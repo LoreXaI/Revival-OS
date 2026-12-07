@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Revival Storage Discovery v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "kernel_version", "distribution", "distribution_version", "devices"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "kernel_version": {"type": ["string", "null"], "pattern": "^[0-9]+[.][0-9]+[.][0-9]+$", "maxLength": 32},
+    "distribution": {"$ref": "#/$defs/token"},
+    "distribution_version": {"$ref": "#/$defs/token"},
+    "devices": {"type": "array", "items": {"$ref": "#/$defs/device"}}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^b[1-9][0-9]*$"},
+    "token": {"type": ["string", "null"], "pattern": "^[A-Za-z0-9._+-]+$", "maxLength": 32},
+    "label": {"type": ["string", "null"], "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._+-]*$", "maxLength": 64},
+    "quantity": {"type": ["integer", "null"], "minimum": 0, "maximum": 9007199254740991},
+    "flag": {"type": ["boolean", "null"]},
+    "capability": {"enum": ["reported", "not_reported", "unknown"]},
+    "setting": {"enum": ["enabled", "disabled", "unknown"]},
+    "device": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "kind", "transport", "parent", "size_sectors_512", "logical_sector_bytes",
+        "physical_sector_bytes", "rotational", "scheduler", "read_ahead_kib", "queue_depth",
+        "block_fua", "raid_level", "raid_degraded", "sata_link_bps", "model", "firmware",
+        "ata_identify", "members", "filesystems"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "kind": {"enum": ["disk", "partition", "md", "dm", "virtual", "unknown"]},
+        "transport": {"enum": ["sata", "ata", "nvme", "usb", "scsi", "virtio", "mmc", "unknown"]},
+        "parent": {"anyOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]},
+        "size_sectors_512": {"$ref": "#/$defs/quantity"},
+        "logical_sector_bytes": {"$ref": "#/$defs/quantity"},
+        "physical_sector_bytes": {"$ref": "#/$defs/quantity"},
+        "rotational": {"$ref": "#/$defs/flag"},
+        "scheduler": {"$ref": "#/$defs/token"},
+        "read_ahead_kib": {"$ref": "#/$defs/quantity"},
+        "queue_depth": {"$ref": "#/$defs/quantity"},
+        "block_fua": {"$ref": "#/$defs/flag"},
+        "raid_level": {"type": ["string", "null"], "pattern": "^(raid[0-9]+|linear|multipath)$", "maxLength": 16},
+        "raid_degraded": {"$ref": "#/$defs/quantity"},
+        "sata_link_bps": {"$ref": "#/$defs/quantity"},
+        "model": {"$ref": "#/$defs/label"},
+        "firmware": {"$ref": "#/$defs/label"},
+        "ata_identify": {"anyOf": [{"$ref": "#/$defs/ata"}, {"type": "null"}]},
+        "members": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+        "filesystems": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[A-Za-z0-9._+-]+$", "maxLength": 32}}
+      }
+    },
+    "ata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ncq", "apm", "aam", "sct_erc", "ata_fua", "trim", "read_lookahead", "write_cache",
+        "flush_cache", "flush_cache_ext", "read_lookahead_enabled", "write_cache_enabled"
+      ],
+      "properties": {
+        "ncq": {"$ref": "#/$defs/capability"},
+        "apm": {"$ref": "#/$defs/capability"},
+        "aam": {"$ref": "#/$defs/capability"},
+        "sct_erc": {"$ref": "#/$defs/capability"},
+        "ata_fua": {"$ref": "#/$defs/capability"},
+        "trim": {"$ref": "#/$defs/capability"},
+        "read_lookahead": {"$ref": "#/$defs/capability"},
+        "write_cache": {"$ref": "#/$defs/capability"},
+        "flush_cache": {"$ref": "#/$defs/capability"},
+        "flush_cache_ext": {"$ref": "#/$defs/capability"},
+        "read_lookahead_enabled": {"$ref": "#/$defs/setting"},
+        "write_cache_enabled": {"$ref": "#/$defs/setting"}
+      }
+    }
+  }
+}

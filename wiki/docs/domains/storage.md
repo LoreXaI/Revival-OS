@@ -27,3 +27,5 @@ Il RAID1 può servire una scansione prevalentemente da un membro. Prima di attri
 ## Qualificazione comunitaria
 
 Il primo profilo informativo riguarda il WD20EARX-00PASB0 con firmware `51.0AB51`, osservato su due unità. Elenca capacità ATA dichiarate e stati registrati da libata. Il rapporto del banco conserva layout RAID, collegamento SATA e prestazioni della configurazione effettiva. Un contributo può aggiungere osservazioni ed evidenze riproducibili anche da un'altra distribuzione Linux. Il profilo serve a documentare l'hardware, mentre la configurazione RC25 resta gestita dalle policy esistenti. [Addendum di fattibilità e profilo](https://github.com/LoreXaI/Revival-OS/blob/main/docs/evidence/storage-native/community-qualification.md)
+
+[Discovery](https://github.com/LoreXaI/Revival-OS/tree/main/kit/storage-discovery) genera un rapporto JSON in sola lettura sul NAS o su un PC Linux. È stato verificato su RC25 e Ubuntu. Il formato usa alias locali alla raccolta e consente di aggiungere modello e firmware dopo aver scelto di includerli.

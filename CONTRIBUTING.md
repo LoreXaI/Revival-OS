@@ -7,3 +7,5 @@ Place optional application integrations and their tests under `apps/<application
 Use `out/` for generated build products and `local/` for private lab records. Add reviewed, shareable qualification summaries to `docs/evidence/` with the accompanying release version. See [wiki development](wiki/README.md) for the documentation build.
 
 Run `make legal-info` whenever changing a packaged dependency or qualifying a binary release. Use the same Buildroot configuration and download cache as the build. Follow the [release procedure](docs/releasing.md) to cover the toolchain, overlays and applications.
+
+To contribute storage observations from Revival or another Linux system, use [Storage Discovery](kit/storage-discovery/README.md). Review the exported JSON and record whether it comes from physical hardware or a virtual machine.

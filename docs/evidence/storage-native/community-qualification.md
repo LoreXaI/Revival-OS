@@ -54,8 +54,15 @@ La prima fase confronta inventari su **Revival e almeno un Linux non Revival**, 
 | Fase | Criterio di uscita | Decisione |
 | --- | --- | --- |
 | 0. Caso di studio e schema minimo | Profilo del WD20EARX validato e riferimenti coerenti con l'audit fisico. Raccomandazioni operative assenti. | **Adottare come documentazione sperimentale.** Costo di manutenzione limitato a schema e review delle fonti. |
-| 1. Raccolta Discovery ed esportazione | Due ambienti Linux con esiti verificabili, incluso un caso senza IDENTIFY o cache Revival. Campi stabili, esportazione ripetibile, test su dati mancanti e revisione privacy. | **Primo lavoro sensato quando serve un kit eseguibile.** Wrapper fuori dal firmware, nessun accesso ATA attivo. |
+| 1. Raccolta Discovery ed esportazione | Due ambienti Linux con esiti verificabili, incluso un caso senza IDENTIFY o cache Revival. Campi stabili, esportazione ripetibile, test su dati mancanti e revisione privacy. | **Disponibile.** [Discovery in sola lettura](../../../kit/storage-discovery/README.md), con schema pubblico e fixture di regressione sul PC. |
 | 2. Benchmark su file | File sintetico, digest indipendente, contatori distinti, casi caldi e freddi osservabili, repliche e documentazione del costo della misura. | **Da aggiungere quando c'è un confronto concreto.** Riusare il metodo della fixture, evitando una duplicazione della telemetria di produzione. |
 | 3. Qualificazione fisica completa e profili applicabili | Banco dedicato, beneficio ripetuto e regressioni verificate, condizioni di applicabilità, ripristino e decisione separata. | **Differita.** Il costo maggiore è la copertura di firmware, controller e carichi, oltre alla gestione del ripristino. Profili dinamici esigono benefici opposti misurati su carichi diversi, inclusi i costi della transizione. |
 
-Questo addendum consegna il caso di studio dichiarativo e la valutazione del kit. La RC25 in servizio resta la baseline di riferimento.
+## Qualifica di Discovery v1
+
+| Ambiente fisico | Riscontro con rapporti validati dallo schema |
+| --- | --- |
+| PC Ubuntu 26.04, kernel 7.0.0 | Due endpoint NVMe e un SSD SATA. Topologia delle partizioni e dei dispositivi virtuali leggibile. IDENTIFY presente sul SATA e assente sui NVMe, senza dipendenze da cache Revival. |
+| TS-419P+, RC25 Buildroot, kernel 6.12.119 | Due WD20EARX rotazionali con IDENTIFY in cache, supporto USB di sistema, due membri del RAID1, zero degradati ed ext4 rilevato sul volume dati. Esecuzione via shell già in immagine. |
+
+I test sintetici coprono anche device mapper, collegamenti ambigui e attributi mancanti o malformati. La qualifica riguarda inventario e privacy del formato. La RC25 in servizio resta la baseline di riferimento. [Istruzioni Discovery](../../../kit/storage-discovery/README.md)
