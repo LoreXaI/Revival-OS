@@ -29,6 +29,15 @@ Un singolo GET OpenSSH da RAID con ChaCha20 ha raggiunto **7,31 MiB/s** e **136,
 
 I template standard CMAC e CCM della Crypto API non accettano gli ECB e CBC del driver CESA come figli. La configurazione conserva CMAC per la firma e il backend già qualificato per AES-128-CCM. OpenSSL e glibc usano già routine scalari ARM sulle rispettive operazioni misurate. [Rapporto ARMv5](https://github.com/LoreXaI/Revival-OS/blob/main/docs/evidence/protocol-efficiency/armv5.md) · [Decisioni dell'audit](https://github.com/LoreXaI/Revival-OS/blob/main/docs/evidence/protocol-efficiency/README.md)
 
+### Dimensione delle richieste Samba sul Kirkwood
+
+| Protezione, 64 → 96 KiB effettivi | GET, mediana MiB/s | PUT, mediana MiB/s | CPU NAS GET / PUT, mediana ms/MiB |
+| --- | ---: | ---: | ---: |
+| CMAC | 7,99 → 7,78 | 7,35 → 8,22 | 137,50 → 142,92 / 148,33 → 134,17 |
+| AES-128-CCM | 6,81 → 6,92 | 5,00 → 6,17 | 130,83 → 138,75 / 200,00 → 161,67 |
+
+Il banco fisico ha usato file sintetici da 12 MiB in RAM e quattro repliche per direzione, protezione e taglia. A 192 KiB, tutti i PDU dati CCM sono passati al software e hanno conservato lo SHA-256 atteso. Il guadagno a 96 KiB riguarda la scrittura nel banco provato. In lettura è aumentata la CPU per MiB, quindi la RC25 conserva i limiti SMB attuali. [Rapporto con conteggi e metodo](https://github.com/LoreXaI/Revival-OS/blob/main/docs/evidence/protocol-efficiency/samba.md#confronto-fisico-delle-richieste-smb)
+
 ## Download Station e aMule
 
 - **Recheck rTorrent con Samba AES-CCM in parallelo.** Nella qualifica del passaggio ad AF_ALG diretto sul Kirkwood, la mediana del recheck è passata da **23,13 a 27,22 MiB/s** su tre repliche bilanciate. Il caso con entrambe le applicazioni attive è ripreso nella [qualifica CESA RC25](rc25.md#cesa-sul-kirkwood).

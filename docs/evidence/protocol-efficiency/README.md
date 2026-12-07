@@ -21,8 +21,8 @@ L’audit parte dal sorgente pubblico Revival RC25 al commit `fc4ebbe`. Le misur
 
 | Percorso | Decisione e motivo |
 | --- | --- |
-| Samba firmato | Conservare CMAC come preferenza e GMAC per compatibilità. In QEMU, con richieste da 32, 64 e 96 KiB, CMAC ha richiesto rispettivamente 120, 95 e 87,5 ms di CPU guest/MiB in lettura. Il prossimo confronto sul NAS è 64 contro 96 KiB effettivi a parità di client, firma e carico. |
-| Samba cifrato | Conservare AES-128-CCM con il backend GnuTLS già qualificato e il suo fallback. I template standard della Crypto API non accettano i due provider `skcipher` CESA ECB e CBC come figli. |
+| Samba firmato | Conservare CMAC come preferenza, GMAC per compatibilità e i limiti SMB della RC25. Sul NAS, 96 KiB migliorano la mediana PUT rispetto a 64 KiB e aumentano leggermente il costo CPU in GET. [Confronto fisico](samba.md#confronto-fisico-delle-richieste-smb) |
+| Samba cifrato | Conservare AES-128-CCM con il backend GnuTLS già qualificato e il suo fallback. Sul NAS il trace attribuisce a CESA tutti i PDU dati da 64 e 96 KiB. Nel controllo a 192 KiB tutti i PDU dati usano il fallback software. [Confronto fisico](samba.md#confronto-fisico-delle-richieste-smb) |
 | Firma GMAC e GHASH | Escludere il trapianto del GHASH ARMv4 di OpenSSL per Samba sulla base della sola velocità. Le due implementazioni misurate hanno proprietà di accesso alla memoria differenti. |
 | Copie e XOR su ARMv5 | Conservare `memcpy` scalare di glibc. Differire l'attivazione mirata di `memxor` Nettle fino a un beneficio end-to-end misurabile. |
 | HTTPS e SFTP dati | Conservare le suite compatibili e la preferenza ChaCha20 dove già applicata. Sul TS-419P+, ChaCha20 è risultato più efficiente di AES-GCM in HTTPS da RAID e di AES-CTR con MAC separato in SFTP da RAM. Le prove fisiche di SFTP usano un listener OpenSSH effimero distinto. |
