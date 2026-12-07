@@ -39,6 +39,8 @@ Tutte le **113 richieste inserite** hanno conservato la priorità del thread, co
 
 **Decisione.** Tenere BE → IDLE come candidata per le sole letture di fondo sotto contesa riproducibile, applicata al thread che le emette. Un eventuale A/B fisico deve identificare la coda contesa, tenere fisso il foreground e misurare p95/p99 del servizio, throughput aggregato e tempo di fine del lavoro di fondo. Cambio del leader, writeback, journal e worker NFS richiedono attribuzioni distinte. Se lo stesso thread disco serve più funzioni di rTorrent, è da verificare l'effetto sulle altre operazioni prima di assegnargli IDLE. [Limiti e precedenti](sata-block.md#priorit%C3%A0-di-processo-e-cgroup)
 
+La [qualificazione applicativa successiva](application-ioprio.md) aggiunge un banco A/B su una coda contesa, l'esame dei worker e la prova funzionale dello scanner ReadyMedia.
+
 ## Distribuzione delle letture RAID1
 
 In Linux 6.12.119, `read_balance()` sceglie un membro eleggibile per BIO. Con i membri rotazionali, la lettura sequenziale privilegia la continuità. Fra gli altri candidati contano le richieste pendenti e la distanza dalla posizione della testina stimata dal driver. Il criterio differisce per le code non rotazionali. Durante la risincronizzazione MD seleziona il primo membro leggibile per le richieste negli intervalli indicati dal percorso di resync. Un membro in recupero è eleggibile solo per gli intervalli già recuperati. Il thread o la connessione del lettore da soli non determinano il membro. [Implementazione Linux RAID1](https://github.com/gregkh/linux/blob/v6.12.119/drivers/md/raid1.c#L620-L891) · [Intervalli di risincronizzazione](https://github.com/gregkh/linux/blob/v6.12.119/drivers/md/raid1-10.c#L279-L295)
