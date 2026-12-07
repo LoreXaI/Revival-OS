@@ -8,9 +8,10 @@ The first source snapshot is **1.0-rc25**. The qualification record identifies t
 
 - **Using a TS-419P+ with QTS?** See the [migration stages and prerequisites](wiki/docs/flows/first-install.md), the [Revival boot chain](wiki/docs/architecture/boot-recovery.md), and the [recovery choices](wiki/docs/flows/update-recovery.md#scegliere-il-percorso-di-recupero).
 - **Already using Revival?** See [system updates and rollback](wiki/docs/flows/update-recovery.md) and the [kernel and driver maintenance notes](wiki/docs/architecture/kernel-maintenance.md).
+- **Building and signing images locally?** Follow the [build and signing kit](kit/README.md) and check the [qualification status](wiki/docs/testing/release.md#stato-del-kit-pubblico).
 - **Evaluating the hardware?** See [measured performance](wiki/docs/testing/performance.md) and [SMART, energy management and failure detection](wiki/docs/domains/preventive-storage.md).
 
-**Release scope.** RC25 is a source and documentation release. The repository includes tools to build, assemble and sign images locally with your own keys. Ready-to-install firmware is still pending. [Build and signing kit](kit/README.md) · [Release procedure](docs/releasing.md).
+**Release scope.** Source, build tools and instructions are public. Ready-to-install firmware stays unpublished until the exact images pass physical qualification from QTS through recovery on the TS-419P+ and the binary distribution review is complete. [Release procedure](docs/releasing.md)
 
 | Directory | Contents |
 | --- | --- |
@@ -19,6 +20,7 @@ The first source snapshot is **1.0-rc25**. The qualification record identifies t
 | [ui](ui/) | Dashboard assets and browser fixtures |
 | [cesa](cesa/README.md) | Shared AF_ALG code and the Samba crypto integration |
 | [recovery](recovery/) | Boot and recovery tooling used by the build and tests |
+| [kit](kit/README.md) | Offline image assembly, per-device provisioning and signed update preparation |
 | [docs](docs/) | Release notes, evidence and release procedure |
 | [wiki](wiki/docs/index.md) | Project documentation in Italian, with architecture, workflows, and qualification evidence. [Build the wiki](wiki/README.md) |
 

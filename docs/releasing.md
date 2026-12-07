@@ -2,12 +2,16 @@
 
 ## Reassembling an installation kit
 
-RC25 is a source and documentation release. The [build and signing kit](../kit/README.md) assembles a Buildroot services base, USB image, matched boot and rescue pair, and a signed update from local inputs. Use the tagged sources and the [qualified RC25 components and evidence](evidence/v1.0-rc25/README.md) as the reference for the fully integrated firmware. A ready-to-install download still requires physical first-install qualification and the binary distribution review below.
+The [build and signing kit](../kit/README.md) on `main` provides the commands to assemble a Buildroot services base, USB image, matched boot and rescue pair, and a signed update from local inputs. The `v1.0-rc25` tag and its [qualification record](evidence/v1.0-rc25/README.md) identify the fully integrated laboratory release and its production overlays.
 
 1. **Build.** Use the pinned [TS-419P+ Buildroot profile](../buildroot/README.md). Select the qualified components and overlays for the target. For a first installation from QTS, assemble the matching [kernel and RootFS1 rescue pair](../wiki/docs/architecture/boot-recovery.md) and its modules.
-2. **Assemble.** Build the USB root with the [ext4 assembly script](../buildroot/full-system/build-ext4-root.sh) and prepare the separate state partition. Use fresh device host keys and enroll the administrator's public key during provisioning.
-3. **Sign.** For a system update, use [`usb-release-update.py plan`](../buildroot/full-system/usb-release-update.py) on an offline USB image to produce the manifest for the target layout, candidate and rollback. Sign `release.json` with the trusted Ed25519 release key and store the detached signature as `release.sig`. Use [`make-system-bundle.py`](../buildroot/full-system/swupdate/make-system-bundle.py) to sign the outer SWUpdate descriptor with the enrolled RSA release key.
-4. **Verify.** Record SHA-256 for the final files. Use [`usb-release-update.py verify`](../buildroot/full-system/usb-release-update.py) to check signatures, images and layout. Test update and rollback on ARM926, then qualify first boot, provisioning and [recovery from QTS](../wiki/docs/flows/first-install.md) on the TS-419P+ before offering the kit for download. Complete the license checks below for the exact binaries.
+2. **Assemble.** Build the USB root and separate state partition with the kit. Generate a device host key and enroll the administrator's public key during provisioning. Use the [ext4 assembly script](../buildroot/full-system/build-ext4-root.sh) when adding the production overlays.
+3. **Sign.** Use [`kit/sign-update.py`](../kit/README.md#sign-an-update) with an offline image of the incumbent USB, the candidate root and the exact incumbent root for rollback. The tool signs the inner release manifest with Ed25519 and the outer SWUpdate descriptor with RSA. Both public keys must match the trust anchors for their respective roles on the installation.
+4. **Verify.** Retain the kit's SHA-256 checksums and test update and rollback on ARM926 with the exact candidate and rollback images. Associate the test results with those image digests. [Kit qualification](../kit/README.md#qualification-and-distribution)
+
+## Publishing installable firmware
+
+Publish ready-to-install firmware only after testing the exact release images on the TS-419P+. Start from the declared QTS configuration and verify first boot into rescue, boot from USB, administrative access, update and rollback, and recovery back to QTS. Complete the license review for the exact components in the candidate before distribution. The historical RC25 results and the generic kit's emulation results document their respective test environments. [First installation from QTS](../wiki/docs/flows/first-install.md) · [Binary distribution review](../THIRD_PARTY_NOTICES.md#binary-distribution-review)
 
 ## Build and evidence
 

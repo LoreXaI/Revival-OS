@@ -22,4 +22,4 @@ Il pacchetto `.swu` della RC25 aggiorna una **installazione Revival già avviabi
 
 ## Cosa serve per distribuire le immagini
 
-Una coppia NOR ricostruibile per la configurazione dichiarata, un'immagine USB generica, manifest e checksum, istruzioni per predisporre autenticazione e soccorso sul proprio dispositivo e un percorso di ritorno a QTS. La prova finale deve partire da QTS, avviare prima il soccorso e poi la root USB, verificare gli accessi, l'adozione del volume e il recupero. Le immagini del dispositivo di laboratorio restano riferimenti per il collaudo. [Criteri di rilascio](../testing/release.md)
+Gli strumenti e le istruzioni pubblici coprono la preparazione della coppia kernel e RootFS1, della USB, delle chiavi e dei checksum. La distribuzione del firmware resta sospesa fino al collaudo fisico delle immagini candidate. La prova deve partire dalla configurazione QTS dichiarata, avviare prima il soccorso e poi la root USB, verificare accessi e adozione del volume, eseguire aggiornamento e rollback e confermare il recupero fino a QTS. [Stato del kit e criteri di rilascio](../testing/release.md#stato-del-kit-pubblico)

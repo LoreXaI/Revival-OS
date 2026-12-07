@@ -2,6 +2,16 @@
 
 Parti da un tag del sorgente e registra profilo Buildroot, toolchain, kernel, overlay e versioni delle applicazioni. Conserva uno SHA-256 per ogni artefatto e associa ogni esito al file provato. Gli hash storici della RC25 identificano gli artefatti di laboratorio. [Procedura di rilascio](https://github.com/LoreXaI/Revival-OS/blob/main/docs/releasing.md) · [Digest della RC25](https://github.com/LoreXaI/Revival-OS/blob/main/docs/evidence/v1.0-rc25/reference-digests.json)
 
+## Stato del kit pubblico
+
+Il ramo `main` contiene gli strumenti e i comandi per compilare la base servizi TS-419P+, preparare la USB con partizioni `p1` e `p2`, assemblare la coppia kernel e RootFS1 e firmare un aggiornamento con le proprie chiavi. Le immagini con il provisioning del dispositivo si preparano e si conservano localmente. [Istruzioni del kit](https://github.com/LoreXaI/Revival-OS/blob/main/kit/README.md)
+
+Sono passati la build Buildroot da zero, la verifica della USB per rilettura e il controllo del bundle con SWUpdate ARM. L'aggiornamento e il rollback in QEMU ARM926 sono stati provati con una fixture separata, incluso il ripristino dopo un'interruzione simulata su `p1`. [Prove del kit](https://github.com/LoreXaI/Revival-OS/blob/main/kit/README.md#qualification-and-distribution)
+
+La pubblicazione del firmware installabile resta sospesa fino al collaudo delle immagini esatte sul TS-419P+, dalla configurazione QTS di partenza fino al recupero. Prima di distribuire i binari va completata anche la verifica delle licenze prevista qui sotto. [Percorso di prima installazione](../flows/first-install.md) · [Criteri di pubblicazione](https://github.com/LoreXaI/Revival-OS/blob/main/docs/releasing.md#publishing-installable-firmware)
+
+## Perimetro delle prove
+
 | Tipo di pubblicazione | Contenuto e lavoro necessario |
 | --- | --- |
 | Snapshot sorgente RC25 | README, wiki, sorgenti, patch, licenze e prove pubblicate nel tag `v1.0-rc25`. Il ramo principale include anche gli strumenti di build, assemblaggio e firma. [Kit di build e firma](https://github.com/LoreXaI/Revival-OS/blob/main/kit/README.md) |

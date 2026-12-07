@@ -4,6 +4,8 @@ Revival mantiene distinti immagine di sistema, configurazione persistente e volu
 
 ## Caricare un aggiornamento in Revival
 
+Per preparare un bundle per il proprio NAS, il kit usa un'immagine offline della USB di destinazione, la root candidata, la root attualmente installata come rollback e le chiavi corrispondenti agli ancoraggi fidati già configurati. [Istruzioni di firma](https://github.com/LoreXaI/Revival-OS/blob/main/kit/README.md#sign-an-update)
+
 1. Identifica versione, destinazione e impronta SHA-256 del bundle per il profilo previsto. La verifica della firma si svolge con le chiavi fidate del sistema.
 2. Nel pannello amministrativo apri **Sistema → Aggiornamenti e pacchetti → Aggiornamento di sistema**. Seleziona il file `.swu` di sistema con **Carica e verifica**. Attendi che il pannello confermi la preparazione del bundle.
 3. Usa **Riavvia in manutenzione** per avviare l'applicazione. Dopo il riavvio ordinato controlla la versione, lo stato dell'installazione e l'accesso amministrativo.
