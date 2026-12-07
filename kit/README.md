@@ -1,0 +1,106 @@
+# Revival OS build and signing kit
+
+The kit builds a TS-419P+ Buildroot **services base**, assembles an offline USB image, packages the direct kernel and rescue environment, and makes a signed system update for an existing installation. The fully integrated RC25 firmware uses additional overlays. See the [production root assembly](../buildroot/full-system/build-ext4-root.sh) for those inputs and the [RC25 evidence](../docs/evidence/v1.0-rc25/README.md) for the exact laboratory release.
+
+Run the tools from a Linux host with Python 3.12 or later and the [Buildroot build dependencies](../buildroot/README.md). Local assembly also uses `fakeroot`, `cpio`, `e2fsprogs`, `sfdisk`, `blkid`, `readelf`, `modinfo`, `openssl`, and `ssh-keygen`. Use a new directory under `out/` for each job and keep provisioned outputs with the device's private records. The kit works on image files. On-device installation and NOR programming are separate operations.
+
+## Build and assemble
+
+The root builder fetches the pinned services profile by default. To retain or reuse the build artifacts, use the existing Buildroot entry point and pass its verified `images/` directory.
+
+```sh
+sh buildroot/phase5/build-services.sh "$PWD/out/services" ts419
+python3 kit/build-root.py out/services-root \
+  --services-images out/services/services_ts419-build/images
+```
+
+`root.ext4` has fresh filesystem UUIDs and the expected state binding. It starts without enrolled SSH keys. Pass a device's Dropbear Ed25519 host key together with its administrator's Ed25519 public key to `build-root.py --host-key ... --authorized-key ...` to prepare an individual root. For a replacement root pass the incumbent `--root-uuid` and `--state-uuid`. Build metadata goes in `root-build.json`.
+
+For stock U-Boot use the compact direct-services kernel. The services profile's standard `zImage` exceeds the 2 MiB NOR kernel slot. Supply the pinned `linux-6.12.119.tar.xz` from the Buildroot download cache, the ARMv5 toolchain's `host/bin`, and a TS-419P+ DTB for the target. For device-specific MACs use [the DTB preparation helper](../buildroot/full-system/kernel/prepare-stage-dtb.py) with `--inventory`, two verified Ethernet addresses with their PHY mappings, and `fdtget` and `fdtput`. Keep that inventory private.
+
+```sh
+bash kit/build-kernel.sh "$REVIVAL_LINUX_ARCHIVE" "$REVIVAL_ARM_HOST_BIN" \
+  "$REVIVAL_TARGET_DTB" out/direct
+python3 kit/build-root.py out/direct-root \
+  --services-images out/services/services_ts419-build/images \
+  --kernel-artifacts out/direct/kernel/artifacts \
+  --host-key "$REVIVAL_DEVICE_HOST_KEY" --authorized-key "$REVIVAL_ADMIN_PUB"
+REVIVAL_KERNEL_RELEASE="$(cat out/direct/kernel/include/config/kernel.release)"
+python3 kit/assemble-usb.py out/direct-root/root.ext4 out/usb \
+  --kernel-release "$REVIVAL_KERNEL_RELEASE"
+```
+
+The assembler checks the kernel module index, creates a clean 256 MiB state partition and verifies both partitions and GPT by readback. The explicit release selects the boot kernel when the root contains more than one module tree. `out/usb/assembly.json` records the generated identities and digests. The default disk image is 512 MiB. Use `--image-bytes` for the target's actual capacity when preparing a complete USB image so the backup GPT and signed layout agree. For initial boot use the provisioned direct root and a matching rescue pair.
+
+## Package the rescue environment
+
+Build the static ARMv5 BusyBox rescue profile with `--usb-maintenance` using the pinned `busybox-1.37.0.tar.bz2` from the Buildroot download cache. Provide a static ARMv5 Dropbear, an Ed25519 device host key in Dropbear format, and the administrator's SSH public key. Provide the [verified ARM rescue runtime](../buildroot/full-system/direct-rootfs1/pack.py) and the enrolled Ed25519 release public key. Build the host archive tool from the same kernel source.
+
+```sh
+bash buildroot/full-system/direct-rootfs1/build-busybox.sh \
+  "$REVIVAL_BUSYBOX_ARCHIVE" buildroot/board/firstboot/busybox.config \
+  "$REVIVAL_ARM_HOST_BIN/arm-linux-" out/rescue-busybox --usb-maintenance
+cc -O2 out/direct/source/usr/gen_init_cpio.c -o out/direct/gen_init_cpio
+python3 kit/pack-rescue.py \
+  --usb-image out/usb/usb.img --kernel-build out/direct/kernel \
+  --gen-init-cpio out/direct/gen_init_cpio --busybox out/rescue-busybox/busybox \
+  --dropbear "$REVIVAL_STATIC_DROPBEAR" --host-key "$REVIVAL_DEVICE_HOST_KEY" \
+  --authorized-key "$REVIVAL_ADMIN_PUB" --update-runtime "$REVIVAL_ARM_RESCUE_RUNTIME" \
+  --release-key "$REVIVAL_ED25519_PUB" --output out/rescue
+```
+
+The tool reads the USB UUIDs, checks the root's p2 binding and module release, and audits the kernel and RootFS1 as a pair. It emits `revival-direct.uImage`, `RootFS1-stock.bin`, equivalent initramfs files, and `SHA256SUMS`. The rescue archives contain the provisioned identity. Use the [migration and recovery guide](../wiki/docs/flows/first-install.md) to understand the first-install and physical qualification stages.
+
+### Prepare the ARM maintenance runtime
+
+Use an ARMv5 glibc cross-compiler with ARM OpenSSL and zlib in its sysroot. The services base alone does not provide the OpenSSL headers. Use matching ARM static builds of Jansson and libblkid. Set `ARM_CC` to the cross-compiler, `ARM_JANSSON` to the Jansson installation prefix, `ARM_BLKID_INCLUDE` to the parent of `blkid/blkid.h` and `ARM_BLKID_A` to the static libblkid archive.
+
+```sh
+set -eu
+umask 077
+REVIVAL_ARM_RESCUE_RUNTIME="$PWD/out/rescue-runtime"
+mkdir "$REVIVAL_ARM_RESCUE_RUNTIME"
+"$ARM_CC" -std=c11 -O2 -Wall -Wextra -Werror \
+  -I"$ARM_JANSSON/include" -I"$ARM_BLKID_INCLUDE" \
+  buildroot/full-system/usb-release-rescue.c \
+  "$ARM_JANSSON/lib/libjansson.a" "$ARM_BLKID_A" -lcrypto -lz \
+  -o "$REVIVAL_ARM_RESCUE_RUNTIME/usb-release-rescue.arm"
+for library in ld-linux.so.3 libc.so.6 libatomic.so.1 libgcc_s.so.1 libcrypto.so.3 libz.so.1; do
+  source=$("$ARM_CC" -print-file-name="$library")
+  test -f "$source"
+  install -m 755 "$source" "$REVIVAL_ARM_RESCUE_RUNTIME/$library"
+done
+(cd "$REVIVAL_ARM_RESCUE_RUNTIME" && sha256sum usb-release-rescue.arm *.so.* > SHA256SUMS)
+```
+
+## Sign an update
+
+Use an offline image of the incumbent USB, a candidate p1, and its exact incumbent p1 as rollback. Use the exact kernel release in service. Supply the Ed25519 private key for the inner manifest and the RSA private key for the outer SWUpdate descriptor, together with the independently trusted public keys enrolled for those roles. For the noninteractive command use PEM keys stored in a private local directory.
+
+For a new installation, generate the two signing pairs before enrolling their public keys. For an existing installation, use the keys already enrolled for it. Keep the private keys off the NAS.
+
+```sh
+umask 077
+mkdir -m 700 out/keys
+openssl genpkey -algorithm ED25519 -out out/keys/release.pem
+openssl pkey -in out/keys/release.pem -pubout -out out/keys/release.pub.pem
+openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out out/keys/swupdate.pem
+openssl pkey -in out/keys/swupdate.pem -pubout -out out/keys/swupdate.pub.pem
+```
+
+```sh
+python3 kit/sign-update.py \
+  --before out/usb/usb.img \
+  --candidate out/candidate/root.ext4 --rollback out/direct-root/root.ext4 \
+  --kernel-release "$REVIVAL_KERNEL_RELEASE" \
+  --ed25519-key "$REVIVAL_ED25519_KEY" --ed25519-public-key "$REVIVAL_ED25519_PUB" \
+  --rsa-key "$REVIVAL_RSA_KEY" --rsa-public-key "$REVIVAL_RSA_PUB" \
+  --output out/signed-update
+(cd out/signed-update && sha256sum -c SHA256SUMS)
+```
+
+The signer checks layout, filesystems, the incumbent root, the two key pairs and the signed outputs before publishing the local directory via Linux `renameat2`. The resulting `system-update.swu` requires a Revival installation with the matching SWUpdate verifier and trust anchors. For the base services profile, retain the resulting images and manifest as build artifacts and use the system's [release assembly procedure](../docs/releasing.md) to integrate runtime update support.
+
+## Qualification and distribution
+
+Run `python3 kit/test-assemble-usb.py` and `python3 kit/test-sign-update.py` for the local regression fixtures. The [ARM926 rescue test](../buildroot/full-system/test-usb-release-rescue-qemu.py) exercises the writer on disposable disk images. Before distributing installable firmware, qualify the exact images and recovery path on the intended hardware, and run and review [`make legal-info`](../docs/releasing.md#buildroot-legal-information) with the app and overlay inventory. The [binary distribution review](../THIRD_PARTY_NOTICES.md#binary-distribution-review) applies separately to the selected SWUpdate and OpenSSL combination.

@@ -28,7 +28,8 @@ USB_ROOT = ("sd_mod", "ext4", "ehci_orion", "usb_storage")
 UUID_PATTERN = r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}"
 APPLET_NAMES = ("sh", "mount", "sleep", "cat", "ls", "awk", "grep", "head", "uname",
                 "dmesg", "sha256sum", "blkid", "insmod", "lsmod")
-MAINTENANCE_APPLETS = ("OD", "STAT", "FEATURE_STAT_FORMAT", "MKDIR", "MKTEMP", "RMDIR", "SYNC")
+MAINTENANCE_APPLETS = ("AWK", "DD", "MV", "OD", "SHA256SUM", "STAT", "FEATURE_STAT_FORMAT",
+                       "MKDIR", "MKTEMP", "RMDIR", "SYNC")
 UPDATE_RUNTIME = ("usb-release-rescue.arm", "ld-linux.so.3", "libc.so.6", "libcrypto.so.3",
                   "libatomic.so.1", "libgcc_s.so.1", "libz.so.1")
 UPDATE_DIRECTORY = "usr/lib/revival/usb-update"
@@ -202,7 +203,7 @@ def make_archive(args, stage, usb_root_auto=False):
             attach(f"bin/{applet}", stat.S_IFLNK | 0o777, data=b"busybox")
     if usb_root_auto:
         bundle = args.busybox.parent
-        applets = ("UMOUNT", *MAINTENANCE_APPLETS) if args.usb_state_uuid else ("UMOUNT",)
+        applets = ("RM", "UMOUNT", *MAINTENANCE_APPLETS) if args.usb_state_uuid else ("RM", "UMOUNT")
         if (args.busybox.name != "busybox" or not (bundle / "SHA256SUMS").is_file()
                 or not {"busybox", ".config"} <= verified_files(bundle)
                 or not {f"CONFIG_{name}=y" for name in applets} <= set((bundle / ".config").read_text().splitlines())):

@@ -17,8 +17,11 @@ FROZEN_DTB_SHA256 = "40fc52aee475eaff6a2b02599fde491156a69c3de98ab8807405be8c5fd
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("base", "frozen", "fdtget", "fdtput", "output"):
+    for name in ("base", "fdtget", "fdtput", "output"):
         parser.add_argument(f"--{name}", type=Path, required=True)
+    identities = parser.add_mutually_exclusive_group(required=True)
+    identities.add_argument("--frozen", type=Path, help="DTB of the original qualified first-boot profile")
+    identities.add_argument("--inventory", type=Path, help="private Ethernet inventory for this NAS")
     args = parser.parse_args()
     os.umask(0o077)
 
@@ -31,7 +34,7 @@ def main():
             [args.fdtget, "-t", kind, dtb, node, name], text=True
         ).split()
 
-    if sha256(args.frozen.read_bytes()).hexdigest() != FROZEN_DTB_SHA256:
+    if args.frozen and sha256(args.frozen.read_bytes()).hexdigest() != FROZEN_DTB_SHA256:
         raise ValueError("frozen physical first-boot DTB differs")
     if prop(args.base, "/", "compatible", "s") != ["qnap,ts419", "marvell,kirkwood"]:
         raise ValueError("base DTB is not QNAP TS-419")
@@ -56,12 +59,14 @@ def main():
     with tempfile.TemporaryDirectory(prefix="revival-stage-dtb-") as directory:
         staged = Path(directory) / "stage.dtb"
         shutil.copyfile(args.base, staged)
-        for port in ports:
-            mac = prop(args.frozen, port, "local-mac-address", "bx")
+        macs = (policy["read_macs"](args.inventory) if args.inventory else
+                tuple(prop(args.frozen, port, "local-mac-address", "bx") for port in ports))
+        for port, mac in zip(ports, macs, strict=True):
             subprocess.run(
                 [args.fdtput, "-t", "bx", staged, port, "local-mac-address", *mac], check=True
             )
-            if prop(staged, port, "local-mac-address", "bx") != mac:
+            written = prop(staged, port, "local-mac-address", "bx")
+            if [int(octet, 16) for octet in written] != [int(octet, 16) for octet in mac]:
                 raise ValueError(f"DTB MAC write did not persist for {port}")
         for node in inhibited:
             subprocess.run([args.fdtput, "-t", "s", staged, node, "status", "disabled"], check=True)

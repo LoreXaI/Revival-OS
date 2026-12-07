@@ -18,11 +18,14 @@ features=(INSMOD LSMOD BLKID)
 if [[ $# -eq 5 ]]; then
     features+=(FEATURE_BLKID_TYPE FEATURE_VOLUMEID_EXT FEATURE_READLINK_FOLLOW MKNOD SWITCH_ROOT)
 fi
+if [[ $# -eq 5 ]]; then
+    features+=(RM)
+fi
 if [[ ${5:-} == --usb-root-auto || ${5:-} == --usb-maintenance ]]; then
     features+=(UMOUNT)
 fi
 if [[ ${5:-} == --usb-maintenance ]]; then
-    features+=(OD STAT FEATURE_STAT_FORMAT MKDIR MKTEMP RMDIR SYNC)
+    features+=(AWK DD MV OD SHA256SUM STAT FEATURE_STAT_FORMAT MKDIR MKTEMP RMDIR SYNC)
 fi
 for feature in "${features[@]}"; do
     sed -i "s/^# CONFIG_${feature} is not set$/CONFIG_${feature}=y/" .config

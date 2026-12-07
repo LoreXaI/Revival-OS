@@ -2,7 +2,7 @@
 
 ## Reassembling an installation kit
 
-RC25 is a source and documentation release. A public ready-to-install kit is not currently provided. Use the tagged sources and the [qualified RC25 components and evidence](evidence/v1.0-rc25/README.md) as the assembly reference.
+RC25 is a source and documentation release. The [build and signing kit](../kit/README.md) assembles a Buildroot services base, USB image, matched boot and rescue pair, and a signed update from local inputs. Use the tagged sources and the [qualified RC25 components and evidence](evidence/v1.0-rc25/README.md) as the reference for the fully integrated firmware. A ready-to-install download still requires physical first-install qualification and the binary distribution review below.
 
 1. **Build.** Use the pinned [TS-419P+ Buildroot profile](../buildroot/README.md). Select the qualified components and overlays for the target. For a first installation from QTS, assemble the matching [kernel and RootFS1 rescue pair](../wiki/docs/architecture/boot-recovery.md) and its modules.
 2. **Assemble.** Build the USB root with the [ext4 assembly script](../buildroot/full-system/build-ext4-root.sh) and prepare the separate state partition. Use fresh device host keys and enroll the administrator's public key during provisioning.

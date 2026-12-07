@@ -1,6 +1,6 @@
 # Prima installazione da QTS
 
-Questa pagina descrive il passaggio qualificato in laboratorio sul **QNAP TS-419P+** e i controlli necessari per ripeterlo. La RC25 è una pubblicazione di sorgenti. Il kit generico di prima installazione, con immagini compatibili e una procedura verificata da un secondo operatore, resta da preparare.
+Questa pagina descrive il passaggio qualificato in laboratorio sul **QNAP TS-419P+** e i controlli necessari per ripeterlo. Gli strumenti pubblici permettono di assemblare una base servizi, la coppia kernel e RootFS1 e la USB con le proprie chiavi. Il percorso completo da QTS con queste immagini resta da qualificare sul dispositivo. [Kit di build e firma](https://github.com/LoreXaI/Revival-OS/blob/main/kit/README.md)
 
 ## Prima di intervenire sul dispositivo
 
@@ -20,6 +20,6 @@ Questa pagina descrive il passaggio qualificato in laboratorio sul **QNAP TS-419
 
 Il pacchetto `.swu` della RC25 aggiorna una **installazione Revival già avviabile**. L'aggiornamento firmware QTS resta il percorso del vendor. L'avvio temporaneo di Revival via prompt U-Boot e TFTP è stato studiato come alternativa alla scrittura iniziale, con un perimetro fisico distinto dalla procedura dimostrata sopra. [Aggiornamenti e recupero](update-recovery.md)
 
-## Cosa deve contenere il kit pubblico
+## Cosa serve per distribuire le immagini
 
 Una coppia NOR ricostruibile per la configurazione dichiarata, un'immagine USB generica, manifest e checksum, istruzioni per predisporre autenticazione e soccorso sul proprio dispositivo e un percorso di ritorno a QTS. La prova finale deve partire da QTS, avviare prima il soccorso e poi la root USB, verificare gli accessi, l'adozione del volume e il recupero. Le immagini del dispositivo di laboratorio restano riferimenti per il collaudo. [Criteri di rilascio](../testing/release.md)

@@ -10,7 +10,7 @@ The first source snapshot is **1.0-rc25**. The qualification record identifies t
 - **Already using Revival?** See [system updates and rollback](wiki/docs/flows/update-recovery.md) and the [kernel and driver maintenance notes](wiki/docs/architecture/kernel-maintenance.md).
 - **Evaluating the hardware?** See [measured performance](wiki/docs/testing/performance.md) and [SMART, energy management and failure detection](wiki/docs/domains/preventive-storage.md).
 
-**Release scope.** RC25 is a source and documentation release. A public ready-to-install kit is not currently provided. [Reassemble, sign and verify a kit from source](docs/releasing.md#reassembling-an-installation-kit).
+**Release scope.** RC25 is a source and documentation release. The repository includes tools to build, assemble and sign images locally with your own keys. Ready-to-install firmware is still pending. [Build and signing kit](kit/README.md) · [Release procedure](docs/releasing.md).
 
 | Directory | Contents |
 | --- | --- |

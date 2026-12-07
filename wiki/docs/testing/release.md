@@ -4,10 +4,10 @@ Parti da un tag del sorgente e registra profilo Buildroot, toolchain, kernel, ov
 
 | Tipo di pubblicazione | Contenuto e lavoro necessario |
 | --- | --- |
-| Snapshot sorgente RC25 | README, wiki, sorgenti, patch, licenze e prove pubblicabili. Creare il commit iniziale e il tag sullo snapshot verificato e pubblicare il ramo. |
+| Snapshot sorgente RC25 | README, wiki, sorgenti, patch, licenze e prove pubblicate nel tag `v1.0-rc25`. Il ramo principale include anche gli strumenti di build, assemblaggio e firma. [Kit di build e firma](https://github.com/LoreXaI/Revival-OS/blob/main/kit/README.md) |
 | Aggiornamento per il NAS di collaudo | Il bundle RC25 firmato è già stato installato e verificato su quel TS-419P+. Le immagini esatte di aggiornamento e rollback sono state provate in ARM926. [Evidenze RC25](rc25.md#immagine-finale-e-aggiornamento-amule) |
 | Aggiornamento per altri NAS già su Revival | Riutilizzare i componenti qualificati quando applicabili, assemblare la root con il provisioning previsto e firmare un bundle che corrisponda al supporto, alla root di partenza e al rollback del destinatario. Verificare licenze e artefatti destinati alla distribuzione. |
-| Prima installazione da QTS | Rendere disponibile il kit con coppia kernel/RootFS1, root USB, provisioning e ripristino QNAP. Verificare l'intera procedura a partire dalla configurazione QTS dichiarata. [Tappe e prerequisiti](../flows/first-install.md) |
+| Prima installazione da QTS | Preparare kernel e RootFS1, root USB e provisioning con gli strumenti pubblici. Qualificare le immagini generate e il ripristino a partire dalla configurazione QTS dichiarata. [Tappe e prerequisiti](../flows/first-install.md) |
 
 ## Build e preparazione delle immagini
 

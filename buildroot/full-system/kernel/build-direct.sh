@@ -16,7 +16,7 @@ esac
 umask 077
 mkdir "$out" "$out/artifacts"
 cp "$config" "$out/.config"
-export PATH="$host:$PATH" ARCH=arm CROSS_COMPILE="$host/arm-linux-"
+export PATH="$PATH:$host" ARCH=arm CROSS_COMPILE="$host/arm-linux-"
 export KBUILD_BUILD_TIMESTAMP='2026-11-29 00:00:00 UTC'
 export KBUILD_BUILD_USER=revival KBUILD_BUILD_HOST=build KBUILD_BUILD_VERSION=1
 set_config=("$src/scripts/config" --file "$out/.config")
@@ -60,7 +60,7 @@ fi
 cp "$out/.config" "$out/artifacts/linux.config"
 cp "$dtb" "$out/artifacts/kirkwood.dtb"
 cp "$out/arch/arm/boot/zImage" "$out/artifacts/zImage"
-repo=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
+repo=$(CDPATH='' cd -- "$(dirname -- "$0")/../../.." && pwd)
 "$python" - "$repo" "$out" "$profile" <<'PY'
 from pathlib import Path
 import runpy

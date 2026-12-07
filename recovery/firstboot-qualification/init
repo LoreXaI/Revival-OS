@@ -1,0 +1,39 @@
+#!/bin/busybox sh
+set -u
+umask 077
+export PATH=/bin:/sbin
+
+idle() { while :; do sleep 60; done; }
+fail() { printf 'REVIVAL_FIRSTBOOT_STOP %s\n' "$1"; idle; }
+
+mount -t proc -o ro,nosuid,nodev,noexec proc /proc || fail proc
+mount -t sysfs -o ro,nosuid,nodev,noexec sysfs /sys || fail sysfs
+mount -t devtmpfs -o ro,nosuid,noexec devtmpfs /dev || fail devtmpfs
+
+for path in /proc/mdstat /proc/partitions /sys/class/block /dev/mtd0 /dev/sda \
+            /dev/mmcblk0 /dev/mem /dev/port /dev/watchdog /dev/ttyS1 /external-overlay; do
+    [ ! -e "$path" ] || fail "unexpected-node=$path"
+done
+[ -r /proc/sys/kernel/random/boot_id ] || fail boot-id
+release=$(uname -r) || fail release
+IFS= read -r boot_id </proc/sys/kernel/random/boot_id || fail boot-id
+printf 'REVIVAL_FIRSTBOOT_RAM_ONLY release=%s boot_id=%s\n' "$release" "$boot_id"
+
+found=
+for zone in /sys/class/thermal/thermal_zone*; do
+    [ -r "$zone/type" ] || continue
+    IFS= read -r kind <"$zone/type" || continue
+    [ "$kind" = kirkwood_thermal ] || continue
+    if IFS= read -r temp <"$zone/temp"; then
+        case "$temp" in
+            ''|*[!0-9]*) continue ;;
+        esac
+        printf 'REVIVAL_FIRSTBOOT_SOC_TEMP_MILLIDEG %s\n' "$temp"
+        found=1
+    fi
+done
+[ -n "$found" ] || printf 'REVIVAL_FIRSTBOOT_SOC_TEMP unavailable\n'
+
+unset REVIVAL_FIXTURE_ROOT
+/sbin/firstboot-network || fail network
+fail network-exited
