@@ -70,6 +70,10 @@ Le statistiche block layer osservano le richieste a ogni livello, con settori da
 
 I riferimenti servono a riusare contratti, documentazione e metodo. Ogni eventuale backport dovrà registrare licenza, dipendenze, versione di ingresso upstream e condizione di rimozione.
 
+## Qualificazione comunitaria
+
+L’[addendum](community-qualification.md) valuta il riuso dei banchi su altri sistemi Linux e include il primo profilo informativo ATA. Modello, firmware e capacità restano nel catalogo. I risultati di RAID, scheduler e carichi appartengono alle evidenze della configurazione provata.
+
 ## Condizioni per un profilo adattivo
 
 Il campionatore storage esistente, lo scheduler di manutenzione, l'attività a blocchi, la telemetria MD, lo stato dei servizi e la policy termica offrono già segnali. L'attività a blocchi separa quiete e traffico, con contributi di richieste ATA dirette e tipologia di carico da attribuire a parte. Prima di automatizzare servono due configurazioni misurate, ognuna migliore nel proprio carico, e un beneficio che rimane anche contando il costo delle transizioni.

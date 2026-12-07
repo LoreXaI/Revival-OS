@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "device": {
+    "manufacturer": "Western Digital",
+    "model": "WDC WD20EARX-00PASB0",
+    "firmware": "51.0AB51"
+  },
+  "observation": {
+    "method": "linux-libata-cached-identify",
+    "environment": "physical",
+    "units_observed": 2,
+    "geometry": {
+      "capacity_bytes": 2000398934016,
+      "logical_sector_bytes": 512,
+      "physical_sector_bytes": 4096,
+      "sata_max_bps": 6000000000
+    },
+    "capabilities": {
+      "ncq": "reported",
+      "apm": "not_reported",
+      "aam": "not_reported",
+      "sct_erc": "not_reported",
+      "ata_fua": "not_reported",
+      "trim": "not_reported",
+      "read_lookahead": "reported",
+      "write_cache": "reported",
+      "flush_cache": "reported",
+      "flush_cache_ext": "reported",
+      "idle3": "unknown"
+    },
+    "cached_settings": {
+      "read_lookahead": "enabled",
+      "write_cache": "enabled"
+    },
+    "evidence": [
+      "docs/evidence/storage-native/ata.md#identita-e-capacita-riscontrate",
+      "docs/evidence/storage-native/README.md#inventario-in-servizio"
+    ]
+  }
+}
