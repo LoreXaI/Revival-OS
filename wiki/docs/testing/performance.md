@@ -31,12 +31,15 @@ I template standard CMAC e CCM della Crypto API non accettano gli ECB e CBC del 
 
 ### Dimensione delle richieste Samba sul Kirkwood
 
+!!! note "Soglia di offload AES-CCM di 128 KiB per messaggio"
+    Il backend conta l'intero messaggio passato al transform, comprese le intestazioni SMB interne. Una richiesta con 128 KiB di dati del file può quindi superare la soglia e usare AES-CCM in software, con verifica del tag. Sul Kirkwood, 64 e 96 KiB di dati hanno usato CESA per tutti i PDU dati. A 192 KiB tutti i PDU dati hanno usato il fallback. [Misure sul filo e confine del backend](https://github.com/LoreXaI/Revival-OS/blob/main/docs/evidence/protocol-efficiency/samba.md#soglia-aes-ccm-di-128-kib)
+
 | Protezione, 64 → 96 KiB effettivi | GET, mediana MiB/s | PUT, mediana MiB/s | CPU NAS GET / PUT, mediana ms/MiB |
 | --- | ---: | ---: | ---: |
 | CMAC | 7,99 → 7,78 | 7,35 → 8,22 | 137,50 → 142,92 / 148,33 → 134,17 |
 | AES-128-CCM | 6,81 → 6,92 | 5,00 → 6,17 | 130,83 → 138,75 / 200,00 → 161,67 |
 
-Il banco fisico ha usato file sintetici da 12 MiB in RAM e quattro repliche per direzione, protezione e taglia. A 192 KiB, tutti i PDU dati CCM sono passati al software e hanno conservato lo SHA-256 atteso. Il guadagno a 96 KiB riguarda la scrittura nel banco provato. In lettura è aumentata la CPU per MiB, quindi la RC25 conserva i limiti SMB attuali. [Rapporto con conteggi e metodo](https://github.com/LoreXaI/Revival-OS/blob/main/docs/evidence/protocol-efficiency/samba.md#confronto-fisico-delle-richieste-smb)
+Il banco fisico ha usato file sintetici da 12 MiB in RAM e quattro repliche per direzione, protezione e taglia a 64 e 96 KiB. Le 46 copie, compreso il controllo a 192 KiB, hanno rispettato lo SHA-256 atteso. Il guadagno a 96 KiB riguarda la scrittura nel banco provato. In lettura è aumentata la CPU per MiB, quindi la RC25 conserva i limiti SMB attuali. [Rapporto con conteggi e metodo](https://github.com/LoreXaI/Revival-OS/blob/main/docs/evidence/protocol-efficiency/samba.md#confronto-fisico-delle-richieste-smb)
 
 ## Download Station e aMule
 

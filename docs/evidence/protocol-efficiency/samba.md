@@ -74,13 +74,19 @@ Il banco sul TS-419P+ usa Samba 4.22.11 e la GnuTLS dedicata della RC25, un clie
 
 La verifica separata dei frame Direct TCP conferma il dialetto SMB 3.1.1, le suite e la dimensione effettiva dei PDU. Per CCM, la lunghezza dichiarata nel transform si confronta con gli eventi del backend, registrati in un namespace di mount privato. Le misure di velocità e CPU usano poi connessioni dirette dal client LAN con il trace disattivato. La CPU totale è quella del NAS da `/proc/stat` e include l'attività di fondo nella finestra.
 
-| Dati per PDU | PDU dati per copia | Esito CCM in GET e PUT |
-| --- | ---: | --- |
-| 64 KiB | 192 | CESA per tutti i PDU dati |
-| 96 KiB | 128 | CESA per tutti i PDU dati |
-| 192 KiB | 64 | Fallback software `shape-fallback` per tutti i PDU dati |
+### Soglia AES-CCM di 128 KiB
 
-Il limite del backend è 128 KiB per il messaggio passato al transform, comprese le intestazioni SMB. Nel controllo a 192 KiB, le lunghezze passate a CCM erano 196.688 B in lettura e 196.720 B in scrittura. Il conteggio esclude i PDU di controllo, che possono conservare l'offload anche quando i PDU dati superano la soglia. CMAC ha firmato tutti i PDU dati a 64 e 96 KiB nelle rispettive copie di verifica.
+**Il backend GnuTLS della RC25 ammette all'offload messaggi fino a 128 KiB (131.072 B), comprese le intestazioni SMB interne al messaggio cifrato.** Sopra la soglia la verifica in `ccm_lab_shape()` seleziona il percorso AES-CCM software, con verifica del tag in ricezione. La dimensione effettiva da confrontare è quella del messaggio passato al transform. [Definizione di `MAX_PAYLOAD`](../../../cesa/src/ccm-batch-fixture.c) · [Controllo della forma del messaggio](../../../cesa/smb-ccm-transform-lab/prepare.py)
+
+| Dati del file per PDU | Messaggio CCM GET / PUT, B | PDU dati per copia | Esito in entrambi i versi |
+| --- | ---: | ---: | --- |
+| 64 KiB | 65.616 / 65.648 | 192 | CESA per tutti i PDU dati |
+| 96 KiB | 98.384 / 98.416 | 128 | CESA per tutti i PDU dati |
+| 192 KiB | 196.688 / 196.720 | 64 | Fallback software `shape-fallback` per tutti i PDU dati |
+
+Con le intestazioni osservate nel banco, 128 KiB di dati del file produrrebbero 131.152 B in GET e 131.184 B in PUT, entrambi oltre soglia. È un calcolo a partire dalle dimensioni osservate. Le prove fisiche hanno usato 64, 96 e 192 KiB. I PDU di controllo, fuori dal conteggio dei dati, possono conservare l'offload anche quando i PDU dati passano al software. CMAC ha firmato tutti i PDU dati a 64 e 96 KiB nelle rispettive copie di verifica.
+
+### Prestazioni e decisione sui default
 
 Le misure temporizzate alternano 64–96–96–64 e 96–64–64–96 KiB, con quattro repliche per modalità, taglia e direzione. Seguono due GET e due PUT CCM da 192 KiB come controllo separato. Tutte le 36 copie temporizzate e le 10 copie di verifica hanno passato SHA-256. La finestra CPU comprende il campionamento via SSH e il carico di fondo, misurato al 37,4% prima della serie. La RAM disponibile ai confini dei trasferimenti è rimasta fra 362 e 377 MiB. I contatori RAID hanno registrato al più 0,53 MiB letti in una singola finestra e zero scritture.
 
@@ -92,7 +98,7 @@ Le misure temporizzate alternano 64–96–96–64 e 96–64–64–96 KiB, con 
 | AES-128-CCM, 96 KiB | 6,92 / 6,17 | 138,75 / 161,67 | 544 / 540 |
 | AES-128-CCM, 192 KiB | 4,77 / 4,61 | 221,25 / 232,08 | 160 / 157 |
 
-A 96 KiB la scrittura è risultata più veloce in tre coppie su quattro con entrambe le protezioni. Le mediane del throughput PUT crescono dell'11,8% con CMAC e del 23,4% con CCM. Le mediane di CPU per MiB scendono del 9,6% e del 19,2%. Le letture sono più veloci a 96 KiB in una sola coppia su quattro per ciascuna protezione. Le mediane cambiano del −2,7% con CMAC e del +1,6% con CCM, con CPU per MiB più alta rispettivamente del 3,9% e del 6,1%. Il vantaggio di scrittura riguarda il client e il carico in RAM misurati. I risultati a 192 KiB mostrano il costo del passaggio a software in questo controllo. Il listener di prova e i suoi file temporanei sono stati rimossi. Al controllo finale Samba produttivo ascoltava, RAID1 era `[UU]` e gli errori ext4 erano zero.
+A 96 KiB la scrittura è risultata più veloce in tre coppie su quattro con entrambe le protezioni. Le mediane del throughput PUT crescono dell'11,8% con CMAC e del 23,4% con CCM. Le mediane di CPU per MiB scendono del 9,6% e del 19,2%. Le letture sono più veloci a 96 KiB in una sola coppia su quattro per ciascuna protezione. Le mediane cambiano del −2,7% con CMAC e del +1,6% con CCM, con CPU per MiB più alta rispettivamente del 3,9% e del 6,1%. Il vantaggio di scrittura riguarda il client e il carico in RAM misurati. Il confronto CCM tra 96 e 192 KiB combina l'aumento della dimensione dei PDU con il passaggio a software. La RC25 conserva i default SMB. Il listener di prova e i suoi file temporanei sono stati rimossi. Al controllo finale Samba produttivo ascoltava, RAID1 era `[UU]` e gli errori ext4 erano zero.
 
 ## Decisioni
 

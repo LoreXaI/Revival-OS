@@ -11,6 +11,8 @@ La RC25 usa Linux **6.12.119** su Kirkwood ARMv5. Il sorgente è fissato dal pro
 
 ## Aggiornare la root e cambiare kernel
 
+Per Samba AES-CCM, la soglia di offload della RC25 è **128 KiB per messaggio passato al transform**, incluse le intestazioni SMB. Quando si aggiorna Samba o la variante GnuTLS, oppure si valutano dimensioni SMB diverse, verifica la lunghezza effettiva dei PDU, l'esecuzione di CESA sotto soglia e l'integrità del fallback software sopra soglia. [Prova sul Kirkwood e soglia del backend](../testing/performance.md#dimensione-delle-richieste-samba-sul-kirkwood)
+
 Un aggiornamento SWUpdate ordinario sostituisce la root USB `p1`. Può consegnare moduli compatibili con il kernel in NOR. La versione e l'ABI del kernel in esecuzione restano il vincolo per i moduli presenti su USB e nel soccorso. Registra anche l'impronta dei file effettivi: due build con la stessa stringa di release possono avere contenuti diversi. [Ciclo SWUpdate](../flows/update-recovery.md) · [Avvio e moduli](../architecture/boot-recovery.md)
 
 Per una nuova versione del **kernel**, qualifica insieme kernel, Device Tree, RootFS1 e gruppi di moduli del soccorso e della root operativa. Verifica gli ingombri degli slot NOR e la disposizione in RAM, poi prova avvio normale, avvio senza USB, recupero, caricamento dei driver e accesso al volume. Usa le prove ARM926 per i confini riproducibili in emulazione e verifica le funzioni specifiche del Kirkwood sul dispositivo. Mantieni disponibile una coppia di recupero compatibile con la relativa root. [Audit della coppia di avvio](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/direct-rootfs1/audit-pair.py) · [Matrice dei collaudi](../testing/index.md)
