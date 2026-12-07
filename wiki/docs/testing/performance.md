@@ -16,6 +16,19 @@ Le misure sono riferite al TS-419P+ con Kirkwood a 1,6 GHz e 512 MiB di RAM. Ind
 
 Confronta direttamente soltanto le configurazioni dello stesso banco. Lettura da HDD e da RAM, file piccoli e grandi, firma e cifratura hanno costi diversi. Il dato Dropbear riguarda SFTP amministrativo. Per OpenSSH SFTP dati sono disponibili le [prove funzionali e di isolamento](index.md#fixture-automatizzate). [Evidenze CESA e applicazioni](https://github.com/LoreXaI/Revival-OS/blob/main/docs/evidence/v1.0-rc25/README.md#cesa-and-application-crypto)
 
+## Audit dell'efficienza dei protocolli
+
+L'audit ricostruisce i percorsi effettivi di Samba, OpenSSH SFTP dati e Lighttpd e verifica le implementazioni scalari presenti nella RC25. Il banco SMB senza firma e cifratura usa dati sintetici e una rete isolata in QEMU ARM926. Serve a confrontare il costo delle protezioni nel guest. Le velocità di quel banco dipendono dall'emulazione e dal PC. [Rapporto Samba](https://github.com/LoreXaI/Revival-OS/blob/main/docs/evidence/protocol-efficiency/samba.md)
+
+| Nuovo banco fisico | GET, mediana MiB/s | CPU NAS, mediana ms/MiB | Carico |
+| --- | ---: | ---: | --- |
+| HTTPS AES-128-GCM → ChaCha20-Poly1305 | 6,35 → 14,67 | 156,78 → 68,28 | Lighttpd statico mTLS, file da 744,10 MiB su RAID1, due repliche per suite |
+| OpenSSH SFTP AES-128-CTR/HMAC-SHA2-256-EtM → ChaCha20-Poly1305 | 3,61 → 6,58 | 284,27 → 161,46 | Listener OpenSSH effimero con `internal-sftp`, file sintetico da 48 MiB in RAM, due repliche per suite |
+
+Un singolo GET OpenSSH da RAID con ChaCha20 ha raggiunto **7,31 MiB/s** e **136,33 ms CPU/MiB** su un file da 744,10 MiB. Per HTTPS e OpenSSH sono passate anche le prove di ripresa e di due letture concorrenti con digest indipendenti. Il banco HTTPS misura il trasporto statico TLS. La pagina Esplora file della dashboard gestisce le operazioni sui file. [Misure e perimetro dei listener](https://github.com/LoreXaI/Revival-OS/blob/main/docs/evidence/protocol-efficiency/sftp-https.md)
+
+I template standard CMAC e CCM della Crypto API non accettano gli ECB e CBC del driver CESA come figli. La configurazione conserva CMAC per la firma e il backend già qualificato per AES-128-CCM. OpenSSL e glibc usano già routine scalari ARM sulle rispettive operazioni misurate. [Rapporto ARMv5](https://github.com/LoreXaI/Revival-OS/blob/main/docs/evidence/protocol-efficiency/armv5.md) · [Decisioni dell'audit](https://github.com/LoreXaI/Revival-OS/blob/main/docs/evidence/protocol-efficiency/README.md)
+
 ## Download Station e aMule
 
 - **Recheck rTorrent con Samba AES-CCM in parallelo.** Nella qualifica del passaggio ad AF_ALG diretto sul Kirkwood, la mediana del recheck è passata da **23,13 a 27,22 MiB/s** su tre repliche bilanciate. Il caso con entrambe le applicazioni attive è ripreso nella [qualifica CESA RC25](rc25.md#cesa-sul-kirkwood).

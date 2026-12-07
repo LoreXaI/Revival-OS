@@ -6,6 +6,7 @@ I dettagli di configurazione, i risultati di collaudo e le procedure di build se
 | --- | --- |
 | Prima versione sorgente | [Note di rilascio 1.0-rc25](https://github.com/LoreXaI/Revival-OS/blob/main/docs/releases/v1.0-rc25.md) |
 | Evidenze e identificazione delle immagini | [Rapporto RC25](https://github.com/LoreXaI/Revival-OS/blob/main/docs/evidence/v1.0-rc25/README.md) e [impronte SHA-256](https://github.com/LoreXaI/Revival-OS/blob/main/docs/evidence/v1.0-rc25/reference-digests.json) |
+| Efficienza dei protocolli e routine ARMv5 | [Audit Samba, SFTP, HTTPS e crittografia scalare](https://github.com/LoreXaI/Revival-OS/blob/main/docs/evidence/protocol-efficiency/README.md) |
 | Build del sistema | [Profili Buildroot TS-419P+ e QEMU](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/README.md) |
 | Assemblaggio e firma con chiavi proprie | [Istruzioni del kit](https://github.com/LoreXaI/Revival-OS/blob/main/kit/README.md) |
 | Aggiornamenti firmati | [Formato del bundle e verifica](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/swupdate/README.md) |
