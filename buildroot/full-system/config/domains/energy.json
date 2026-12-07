@@ -1,0 +1,7 @@
+{
+  "title": "Standby dischi",
+  "description": "Revival applica il timer ai dischi in rotazione di un RAID sano e inattivo. Se un disco è in standby, attende il suo risveglio. In Archiviazione → Dischi e SMART puoi verificare l’esito per ogni disco. Il valore ATA precedente non è leggibile. Per togliere un timer già impostato da Revival, scegli Disattiva il timer ATA.",
+  "fields": [
+    {"key": "standby", "label": "Impostazione del timer ATA", "type": "string", "options": ["default", "off", "30", "60", "90", "120"], "option_labels": ["Mantieni l’impostazione del disco", "Disattiva il timer ATA", "30 minuti", "60 minuti", "90 minuti", "120 minuti"]}
+  ]
+}

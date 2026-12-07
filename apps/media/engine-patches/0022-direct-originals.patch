@@ -1,0 +1,544 @@
+Revival Media: serve original media and omit artwork and resized-image handlers.
+
+--- a/upnphttp.c
++++ b/upnphttp.c
+@@ -97,10 +97,7 @@
+ };
+ 
+ static void SendResp_icon(struct upnphttp *, char * url);
+-static void SendResp_albumArt(struct upnphttp *, char * url);
+ static void SendResp_caption(struct upnphttp *, char * url);
+-static void SendResp_resizedimg(struct upnphttp *, char * url);
+-static void SendResp_thumbnail(struct upnphttp *, char * url);
+ static void SendResp_dlnafile(struct upnphttp *, char * url);
+ static void Process_upnphttp(struct event *ev);
+ 
+@@ -1014,15 +1011,7 @@
+ 		{
+ 			SendResp_dlnafile(h, HttpUrl+12);
+ 		}
+-		else if(strncmp(HttpUrl, "/Thumbnails/", 12) == 0)
+-		{
+-			SendResp_thumbnail(h, HttpUrl+12);
+-		}
+-		else if(strncmp(HttpUrl, "/AlbumArt/", 10) == 0)
+-		{
+-			SendResp_albumArt(h, HttpUrl+10);
+-		}
+-		#ifdef TIVO_SUPPORT
++			#ifdef TIVO_SUPPORT
+ 		else if(strncmp(HttpUrl, "/TiVoConnect", 12) == 0)
+ 		{
+ 			if( GETFLAG(TIVO_MASK) )
+@@ -1045,11 +1034,7 @@
+ 			}
+ 		}
+ 		#endif
+-		else if(strncmp(HttpUrl, "/Resized/", 9) == 0)
+-		{
+-			SendResp_resizedimg(h, HttpUrl+9);
+-		}
+-		else if(strncmp(HttpUrl, "/icons/", 7) == 0)
++			else if(strncmp(HttpUrl, "/icons/", 7) == 0)
+ 		{
+ 			SendResp_icon(h, HttpUrl+7);
+ 		}
+@@ -1470,7 +1455,7 @@
+ }
+ 
+ static void
+-SendResp_albumArt(struct upnphttp * h, char * object)
++SendResp_caption(struct upnphttp * h, char * object)
+ {
+ 	char header[512];
+ 	char *path;
+@@ -1479,23 +1464,16 @@
+ 	int fd;
+ 	struct string_s str;
+ 
+-	if( h->reqflags & (FLAG_XFERSTREAMING|FLAG_RANGE) )
+-	{
+-		DPRINTF(E_WARN, L_HTTP, "Client tried to specify transferMode as Streaming with an image!\n");
+-		Send406(h);
+-		return;
+-	}
+-
+ 	id = strtoll(object, NULL, 10);
+ 
+-	path = sql_get_text_field(db, "SELECT PATH from ALBUM_ART where ID = '%lld'", id);
++	path = sql_get_text_field(db, "SELECT PATH from CAPTIONS where ID = %lld", id);
+ 	if( !path )
+ 	{
+-		DPRINTF(E_WARN, L_HTTP, "ALBUM_ART ID %s not found, responding ERROR 404\n", object);
++		DPRINTF(E_WARN, L_HTTP, "CAPTION ID %s not found, responding ERROR 404\n", object);
+ 		Send404(h);
+ 		return;
+ 	}
+-	DPRINTF(E_INFO, L_HTTP, "Serving album art ID: %lld [%s]\n", id, path);
++	DPRINTF(E_INFO, L_HTTP, "Serving caption ID: %lld [%s]\n", id, path);
+ 
+ 	fd = _open_file(path);
+ 	if( fd < 0 ) {
+@@ -1512,10 +1490,8 @@
+ 
+ 	INIT_STR(str, header);
+ 
+-	start_dlna_header(&str, 200, "Interactive", "image/jpeg");
+-	strcatf(&str, "Content-Length: %jd\r\n"
+-	              "contentFeatures.dlna.org: DLNA.ORG_PN=JPEG_TN\r\n\r\n",
+-	              (intmax_t)size);
++	start_dlna_header(&str, 200, "Interactive", "smi/caption");
++	strcatf(&str, "Content-Length: %jd\r\n\r\n", (intmax_t)size);
+ 
+ 	if( send_data(h, str.data, str.off, MSG_MORE) == 0 )
+ 	{
+@@ -1524,357 +1500,6 @@
+ 	}
+ 	close(fd);
+ 	CloseSocket_upnphttp(h);
+-}
+-
+-static void
+-SendResp_caption(struct upnphttp * h, char * object)
+-{
+-	char header[512];
+-	char *path;
+-	off_t size;
+-	long long id;
+-	int fd;
+-	struct string_s str;
+-
+-	id = strtoll(object, NULL, 10);
+-
+-	path = sql_get_text_field(db, "SELECT PATH from CAPTIONS where ID = %lld", id);
+-	if( !path )
+-	{
+-		DPRINTF(E_WARN, L_HTTP, "CAPTION ID %s not found, responding ERROR 404\n", object);
+-		Send404(h);
+-		return;
+-	}
+-	DPRINTF(E_INFO, L_HTTP, "Serving caption ID: %lld [%s]\n", id, path);
+-
+-	fd = _open_file(path);
+-	if( fd < 0 ) {
+-		sqlite3_free(path);
+-		if (fd == -403)
+-			Send403(h);
+-		else
+-			Send404(h);
+-		return;
+-	}
+-	sqlite3_free(path);
+-	size = lseek(fd, 0, SEEK_END);
+-	lseek(fd, 0, SEEK_SET);
+-
+-	INIT_STR(str, header);
+-
+-	start_dlna_header(&str, 200, "Interactive", "smi/caption");
+-	strcatf(&str, "Content-Length: %jd\r\n\r\n", (intmax_t)size);
+-
+-	if( send_data(h, str.data, str.off, MSG_MORE) == 0 )
+-	{
+-		if( h->req_command != EHead )
+-			send_file(h, fd, 0, size-1);
+-	}
+-	close(fd);
+-	CloseSocket_upnphttp(h);
+-}
+-
+-static void
+-SendResp_thumbnail(struct upnphttp * h, char * object)
+-{
+-	char header[512];
+-	char *path;
+-	long long id;
+-	ExifData *ed;
+-	ExifLoader *l;
+-	struct string_s str;
+-
+-	if( h->reqflags & (FLAG_XFERSTREAMING|FLAG_RANGE) )
+-	{
+-		DPRINTF(E_WARN, L_HTTP, "Client tried to specify transferMode as Streaming with an image!\n");
+-		Send406(h);
+-		return;
+-	}
+-
+-	id = strtoll(object, NULL, 10);
+-	path = sql_get_text_field(db, "SELECT PATH from DETAILS where ID = '%lld'", id);
+-	if( !path )
+-	{
+-		DPRINTF(E_WARN, L_HTTP, "DETAIL ID %s not found, responding ERROR 404\n", object);
+-		Send404(h);
+-		return;
+-	}
+-	DPRINTF(E_INFO, L_HTTP, "Serving thumbnail for ObjectId: %lld [%s]\n", id, path);
+-
+-	if( access(path, F_OK) != 0 )
+-	{
+-		DPRINTF(E_ERROR, L_HTTP, "Error accessing %s\n", path);
+-		Send404(h);
+-		sqlite3_free(path);
+-		return;
+-	}
+-
+-	l = exif_loader_new();
+-	exif_loader_write_file(l, path);
+-	ed = exif_loader_get_data(l);
+-	exif_loader_unref(l);
+-	sqlite3_free(path);
+-
+-	if( !ed || !ed->size )
+-	{
+-		Send404(h);
+-		if( ed )
+-			exif_data_unref(ed);
+-		return;
+-	}
+-
+-	INIT_STR(str, header);
+-
+-	start_dlna_header(&str, 200, "Interactive", "image/jpeg");
+-	strcatf(&str, "Content-Length: %jd\r\n"
+-	              "contentFeatures.dlna.org: DLNA.ORG_PN=JPEG_TN;DLNA.ORG_CI=1\r\n\r\n",
+-	              (intmax_t)ed->size);
+-
+-	if( send_data(h, str.data, str.off, MSG_MORE) == 0 )
+-	{
+-		if( h->req_command != EHead )
+-			send_data(h, (char *)ed->data, ed->size, 0);
+-	}
+-	exif_data_unref(ed);
+-	CloseSocket_upnphttp(h);
+-}
+-
+-static void
+-SendResp_resizedimg(struct upnphttp * h, char * object)
+-{
+-	char header[512];
+-	char buf[128];
+-	struct string_s str;
+-	char **result;
+-	char dlna_pn[22];
+-	uint32_t dlna_flags = DLNA_FLAG_DLNA_V1_5|DLNA_FLAG_HTTP_STALLING|DLNA_FLAG_TM_B|DLNA_FLAG_TM_I;
+-	int width=640, height=480, dstw, dsth, size;
+-	int srcw, srch;
+-	unsigned char * data = NULL;
+-	char *path, *file_path = NULL;
+-	char *resolution = NULL;
+-	char *key, *val;
+-	char *saveptr, *item = NULL;
+-	int rotate = 0;
+-	int pixw = 0, pixh = 0;
+-	long long id;
+-	int rows=0, chunked, ret;
+-	image_s *imsrc = NULL, *imdst = NULL;
+-	int scale = 1;
+-	const char *tmode;
+-
+-	id = strtoll(object, &saveptr, 10);
+-	snprintf(buf, sizeof(buf), "SELECT PATH, RESOLUTION, ROTATION from DETAILS where ID = '%lld'", (long long)id);
+-	ret = sql_get_table(db, buf, &result, &rows, NULL);
+-	if( ret != SQLITE_OK )
+-	{
+-		Send500(h);
+-		return;
+-	}
+-	if( rows )
+-	{
+-		file_path = result[3];
+-		resolution = result[4];
+-                if (result[5])
+-			rotate = atoi(result[5]);
+-	}
+-	if( !file_path || !resolution || (access(file_path, F_OK) != 0) )
+-	{
+-		DPRINTF(E_WARN, L_HTTP, "%s not found, responding ERROR 404\n", object);
+-		sqlite3_free_table(result);
+-		Send404(h);
+-		return;
+-	}
+-
+-	if( saveptr )
+-		saveptr = strchr(saveptr, '?');
+-	path = saveptr ? saveptr + 1 : object;
+-	for( item = strtok_r(path, "&,", &saveptr); item != NULL; item = strtok_r(NULL, "&,", &saveptr) )
+-	{
+-		decodeString(item, 1);
+-		val = item;
+-		key = strsep(&val, "=");
+-		if( !val )
+-			continue;
+-		DPRINTF(E_DEBUG, L_GENERAL, "%s: %s\n", key, val);
+-		if( strcasecmp(key, "width") == 0 )
+-		{
+-			width = atoi(val);
+-		}
+-		else if( strcasecmp(key, "height") == 0 )
+-		{
+-			height = atoi(val);
+-		}
+-		else if( strcasecmp(key, "rotation") == 0 )
+-		{
+-			rotate = (rotate + atoi(val)) % 360;
+-			sql_exec(db, "UPDATE DETAILS set ROTATION = %d where ID = %lld", rotate, id);
+-		}
+-		else if( strcasecmp(key, "pixelshape") == 0 )
+-		{
+-			ret = sscanf(val, "%d:%d", &pixw, &pixh);
+-			if( ret != 2 )
+-				pixw = pixh = 0;
+-		}
+-	}
+-
+-#if USE_FORK
+-	pid_t newpid = 0;
+-	newpid = process_fork(h->req_client);
+-	if (newpid < 0)
+-	{
+-		BuildResp2_upnphttp(h, 503, "Service Unavailable", NULL, 0);
+-		SendResp_upnphttp(h);
+-		CloseSocket_upnphttp(h);
+-		return;
+-	}
+-	if( newpid > 0 )
+-	{
+-		CloseSocket_upnphttp(h);
+-		goto resized_error;
+-	}
+-#endif
+-	if( h->reqflags & (FLAG_XFERSTREAMING|FLAG_RANGE) )
+-	{
+-		DPRINTF(E_WARN, L_HTTP, "Client tried to specify transferMode as Streaming with an image!\n");
+-		Send406(h);
+-		goto resized_error;
+-	}
+-
+-	DPRINTF(E_INFO, L_HTTP, "Serving resized image for ObjectId: %lld [%s]\n", id, file_path);
+-	if( rotate )
+-		DPRINTF(E_DEBUG, L_HTTP, "Rotating image %d degrees\n", rotate);
+-	switch( rotate )
+-	{
+-		case 90:
+-			ret = sscanf(resolution, "%dx%d", &srch, &srcw);
+-			rotate = ROTATE_90;
+-			break;
+-		case 270:
+-			ret = sscanf(resolution, "%dx%d", &srch, &srcw);
+-			rotate = ROTATE_270;
+-			break;
+-		case 180:
+-			ret = sscanf(resolution, "%dx%d", &srcw, &srch);
+-			rotate = ROTATE_180;
+-			break;
+-		default:
+-			ret = sscanf(resolution, "%dx%d", &srcw, &srch);
+-			rotate = ROTATE_NONE;
+-			break;
+-	}
+-	if( ret != 2 )
+-	{
+-		Send500(h);
+-		goto resized_error;
+-	}
+-	/* Figure out the best destination resolution we can use */
+-	dstw = width;
+-	dsth = ((((width<<10)/srcw)*srch)>>10);
+-	if( dsth > height )
+-	{
+-		dsth = height;
+-		dstw = (((height<<10)/srch) * srcw>>10);
+-	}
+-	/* Account for pixel shape */
+-	if( pixw && pixh )
+-	{
+-		if( pixh > pixw )
+-			dsth = dsth * pixw / pixh;
+-		else if( pixw > pixh )
+-			dstw = dstw * pixh / pixw;
+-	}
+-
+-	if( dstw <= 160 && dsth <= 160 )
+-		strcpy(dlna_pn, "DLNA.ORG_PN=JPEG_TN;");
+-	else if( dstw <= 640 && dsth <= 480 )
+-		strcpy(dlna_pn, "DLNA.ORG_PN=JPEG_SM;");
+-	else if( dstw <= 1024 && dsth <= 768 )
+-		strcpy(dlna_pn, "DLNA.ORG_PN=JPEG_MED;");
+-	else
+-		strcpy(dlna_pn, "DLNA.ORG_PN=JPEG_LRG;");
+-
+-	if( srcw>>4 >= dstw && srch>>4 >= dsth)
+-		scale = 8;
+-	else if( srcw>>3 >= dstw && srch>>3 >= dsth )
+-		scale = 4;
+-	else if( srcw>>2 >= dstw && srch>>2 >= dsth )
+-		scale = 2;
+-
+-	INIT_STR(str, header);
+-
+-#if USE_FORK
+-	if( (h->reqflags & FLAG_XFERBACKGROUND) && (setpriority(PRIO_PROCESS, 0, 19) == 0) )
+-		tmode = "Background";
+-	else
+-#endif
+-		tmode = "Interactive";
+-	start_dlna_header(&str, 200, tmode, "image/jpeg");
+-	strcatf(&str, "contentFeatures.dlna.org: %sDLNA.ORG_CI=1;DLNA.ORG_FLAGS=%08X%024X\r\n",
+-	              dlna_pn, dlna_flags, 0);
+-
+-	if( strcmp(h->HttpVer, "HTTP/1.0") == 0 )
+-	{
+-		chunked = 0;
+-		imsrc = image_new_from_jpeg(file_path, 1, NULL, 0, scale, rotate);
+-	}
+-	else
+-	{
+-		chunked = 1;
+-		strcatf(&str, "Transfer-Encoding: chunked\r\n\r\n");
+-	}
+-
+-	if( !chunked )
+-	{
+-		if( !imsrc )
+-		{
+-			DPRINTF(E_WARN, L_HTTP, "Unable to open image %s!\n", file_path);
+-			Send500(h);
+-			goto resized_error;
+-		}
+-
+-		imdst = image_resize(imsrc, dstw, dsth);
+-		data = image_save_to_jpeg_buf(imdst, &size);
+-
+-		strcatf(&str, "Content-Length: %d\r\n\r\n", size);
+-	}
+-
+-	if( (send_data(h, str.data, str.off, 0) == 0) && (h->req_command != EHead) )
+-	{
+-		if( chunked )
+-		{
+-			imsrc = image_new_from_jpeg(file_path, 1, NULL, 0, scale, rotate);
+-			if( !imsrc )
+-			{
+-				DPRINTF(E_WARN, L_HTTP, "Unable to open image %s!\n", file_path);
+-				Send500(h);
+-				goto resized_error;
+-			}
+-			imdst = image_resize(imsrc, dstw, dsth);
+-			data = image_save_to_jpeg_buf(imdst, &size);
+-
+-			ret = sprintf(buf, "%x\r\n", size);
+-			send_data(h, buf, ret, MSG_MORE);
+-			send_data(h, (char *)data, size, MSG_MORE);
+-			send_data(h, "\r\n0\r\n\r\n", 7, 0);
+-		}
+-		else
+-		{
+-			send_data(h, (char *)data, size, 0);
+-		}
+-	}
+-	DPRINTF(E_INFO, L_HTTP, "Done serving %s\n", file_path);
+-	if( imsrc )
+-		image_free(imsrc);
+-	if( imdst )
+-		image_free(imdst);
+-	CloseSocket_upnphttp(h);
+-resized_error:
+-	sqlite3_free_table(result);
+-#if USE_FORK
+-	if( newpid == 0 )
+-		_exit(0);
+-#endif
+ }
+ 
+ static void
+@@ -1903,21 +1528,10 @@
+ #endif
+ 
+ 	id = strtoll(object, NULL, 10);
+-	if( cflags & FLAG_MS_PFS )
+-	{
+-		if( strstr(object, "?albumArt=true") )
+-		{
+-			char *art;
+-			art = sql_get_text_field(db, "SELECT ALBUM_ART from DETAILS where ID = '%lld'", id);
+-			if (art)
+-			{
+-				SendResp_albumArt(h, art);
+-				sqlite3_free(art);
+-			}
+-			else
+-				Send404(h);
+-			return;
+-		}
++	if ((cflags & FLAG_MS_PFS) && strstr(object, "?albumArt=true"))
++	{
++		Send404(h);
++		return;
+ 	}
+ 	if( id != last_file.id || ctype != last_file.client )
+ 	{
+@@ -1970,6 +1584,13 @@
+ 	}
+ #if USE_FORK
+ 	newpid = process_fork(h->req_client);
++	if (newpid < 0)
++	{
++		BuildResp2_upnphttp(h, 503, "Service Unavailable", NULL, 0);
++		SendResp_upnphttp(h);
++		CloseSocket_upnphttp(h);
++		return;
++	}
+ 	if( newpid > 0 )
+ 	{
+ 		CloseSocket_upnphttp(h);
+--- a/scanner.c
++++ b/scanner.c
+@@ -436,7 +436,7 @@
+ 		return 0;
+ 	}
+ 
+-	detailID = GetFolderMetadata(name, path, NULL, NULL, find_album_art(path, NULL, 0));
++	detailID = GetFolderMetadata(name, path, NULL, NULL, 0);
+ 	sql_exec(db, "INSERT into OBJECTS"
+ 	             " (OBJECT_ID, PARENT_ID, DETAIL_ID, CLASS, NAME) "
+ 	             "VALUES"
+@@ -460,8 +460,6 @@
+ 
+ 	if( mtype == TYPE_IMAGE && (types & TYPE_IMAGE) )
+ 	{
+-		if( is_album_art(name) )
+-			return -1;
+ 		strcpy(base, IMAGE_DIR_ID);
+ 		class = "item.imageItem.photo";
+ 		detailID = GetImageMetadata(path, name);
+--- a/metadata.c
++++ b/metadata.c
+@@ -476,7 +476,6 @@
+ 		}
+ 	}
+ 
+-	album_art = find_album_art(path, song.image, song.image_size);
+ 
+ 	ret = sql_exec(db, "INSERT into DETAILS"
+ 	                   " (PATH, SIZE, TIMESTAMP, DURATION, CHANNELS, BITRATE, SAMPLERATE, DATE,"
+@@ -1587,7 +1586,6 @@
+ 		}
+ 	}
+ 
+-	album_art = find_album_art(path, m.thumb_data, m.thumb_size);
+ 	freetags(&video);
+ 	lav_close(ctx);
+ 
+--- a/monitor.c
++++ b/monitor.c
+@@ -152,10 +152,7 @@
+ 	media_types mtype = get_media_type(path);
+ 	struct stat st;
+ 
+-	/* Is it cover art for another file? */
+-	if (mtype == TYPE_IMAGE)
+-		update_if_album_art(path);
+-	else if (mtype == TYPE_CAPTION)
++	if (mtype == TYPE_CAPTION)
+ 		check_for_captions(path, 0);
+ 	else if (mtype == TYPE_PLAYLIST)
+ 		tbl = "PLAYLISTS";

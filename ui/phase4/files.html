@@ -1,0 +1,63 @@
+<section id="files" class="view" aria-labelledby="files-heading" hidden>
+  <div class="view-heading files-heading">
+    <h1 id="files-heading" tabindex="-1">Esplora file</h1>
+    <button id="files-reload" type="button" class="button"><span class="files-icon" data-icon="reload" aria-hidden="true"></span>Ricarica</button>
+  </div>
+  <div class="files-workspace">
+    <section class="files-places" aria-labelledby="files-places-title">
+      <h2 id="files-places-title">Posizioni</h2>
+      <label for="files-share">Origine</label>
+      <select id="files-share" disabled></select>
+      <nav id="files-shortcuts" class="files-shortcuts" aria-label="Cartelle di lavoro" hidden></nav>
+    </section>
+    <div class="files-content">
+      <div class="files-location">
+        <nav id="files-location" class="files-path" aria-label="Percorso corrente"></nav>
+        <span id="files-permission"></span>
+      </div>
+      <div class="files-toolbar">
+        <button id="files-mkdir" type="button" class="button primary" aria-haspopup="dialog" aria-describedby="files-guidance" disabled>
+          <span class="files-icon" data-icon="plus" aria-hidden="true"></span>Nuova cartella
+        </button>
+        <div class="settings-toolbar files-actions" role="group" aria-label="Azioni sull’elemento selezionato" aria-describedby="files-guidance">
+          <button type="button" class="button" data-file-action="rename" aria-haspopup="dialog" disabled>Rinomina</button>
+          <button type="button" class="button" data-file-action="move" aria-haspopup="dialog" disabled>Sposta…</button>
+          <button type="button" class="button danger" data-file-action="delete" aria-haspopup="dialog" disabled>Elimina…</button>
+        </div>
+      </div>
+      <p id="files-guidance" class="field-hint"></p>
+      <p id="files-status" class="action-message" role="status"></p>
+      <div class="table-wrap">
+        <table id="files-table" aria-label="Contenuto della cartella" hidden>
+          <thead>
+            <tr><th scope="col"><span class="files-visually-hidden">Seleziona</span></th><th scope="col">Nome</th><th scope="col">Dimensione</th><th scope="col">Modificato</th><th scope="col"><span class="files-visually-hidden">Sposta</span></th></tr>
+          </thead>
+          <tbody id="files-entries"></tbody>
+        </table>
+      </div>
+      <button id="files-more" type="button" class="button" hidden>Carica altro</button>
+    </div>
+  </div>
+
+  <dialog id="files-operation" aria-labelledby="files-operation-heading" aria-describedby="files-operation-item">
+    <form id="files-operation-form">
+      <h2 id="files-operation-heading"></h2>
+      <p id="files-operation-item"></p>
+      <label id="files-rename-label" for="files-new-name" hidden>Nuovo nome</label>
+      <input id="files-new-name" name="new_name" autocomplete="off" spellcheck="false" maxlength="255" hidden disabled>
+      <div id="files-destination" hidden>
+        <h3>Destinazione</h3>
+        <nav id="files-destination-shortcuts" class="files-shortcuts" aria-label="Destinazioni rapide" hidden></nav>
+        <nav id="files-destination-location" class="files-path" aria-label="Percorso di destinazione"></nav>
+        <ul id="files-destination-entries" aria-label="Cartelle di destinazione"></ul>
+        <button id="files-destination-more" type="button" class="button" hidden>Altre cartelle</button>
+      </div>
+      <p id="files-delete-help" class="field-hint" hidden>L’eliminazione è definitiva. Puoi eliminare file e cartelle vuote.</p>
+      <p id="files-operation-status" class="action-message" role="status"></p>
+      <div class="settings-toolbar">
+        <button id="files-operation-cancel" type="button" class="button">Annulla</button>
+        <button id="files-operation-confirm" type="submit" class="button primary"></button>
+      </div>
+    </form>
+  </dialog>
+</section>

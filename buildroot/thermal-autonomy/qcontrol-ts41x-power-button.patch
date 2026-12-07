@@ -1,0 +1,117 @@
+--- a/ts41x.c
++++ b/ts41x.c
+@@ -22,8 +22,10 @@
+ #include <lualib.h>
+ #include <lauxlib.h>
+ #include <stdlib.h>
++#include <stdint.h>
+ #include <string.h>
+ #include <syslog.h>
++#include <time.h>
+ #include <linux/input.h>
+ 
+ #include "picmodule.h"
+@@ -83,6 +85,25 @@
+ 	return qnap_serial_drain();
+ }
+ 
++static int ts41x_chassis_poweroff(int argc, const char **argv UNUSED)
++{
++	/* Linux qnap-poweroff uses 'A' on the QNAP PIC UART at 19200 baud. */
++	unsigned char command = 'A';
++
++	if (argc != 0 || qnap_serial_write(&command, 1) != 1)
++		return -1;
++	return qnap_serial_drain();
++}
++
++static int64_t monotonic_ms(void)
++{
++	struct timespec now;
++
++	if (clock_gettime(CLOCK_MONOTONIC, &now) != 0)
++		return -1;
++	return (int64_t)now.tv_sec * 1000 + now.tv_nsec / 1000000;
++}
++
+ static int ts41x_chassis_poll(int argc, const char **argv)
+ {
+ 	const char *full[] = { "full" };
+@@ -91,7 +112,10 @@
+ 	unsigned char speed;
+ 	unsigned int indicator_len = 0, power = 0;
+ 	int i, status = 0, signal_error = 0;
++	int watch = argc >= 2 && strcmp(argv[argc - 1], "watch") == 0;
++	int64_t deadline = 0;
+ 
++	argc -= watch;
+-	if (argc != 1 && (argc != 2 || strcmp(argv[0], "keep") != 0))
++	if (argc != 1 && argc != 2)
+ 		return -1;
+ 	if (strcmp(argv[0], "ok") == 0)
+@@ -110,6 +134,8 @@
+ 			speed = QNAP_PICCMD_FAN_MEDIUM;
+ 		else if (strcmp(argv[1], "low") == 0)
+ 			speed = QNAP_PICCMD_FAN_LOW;
++		else if (strcmp(argv[1], "full") == 0)
++			speed = QNAP_PICCMD_FAN_FULL;
+ 		else
+ 			return -1;
+ 		if (qnap_serial_write(&speed, 1) != 1 || qnap_serial_drain() != 0)
+@@ -123,13 +149,33 @@
+ 	     qnap_serial_drain() != 0))
+ 		signal_error = 1;
+ 
+-	/* Wait for the first byte only. A busy PIC cannot delay the fan loop. */
+-	for (i = 0; i < 64; ++i) {
+-		status = qnap_serial_read_event(&event, i == 0 ? 750 : 0);
+-		if (status != 1)
++	if (watch) {
++		deadline = monotonic_ms();
++		if (deadline < 0)
++			return -1;
++		deadline += 4500;
++	}
++	for (i = 0; watch || i < 64; ++i) {
++		int wait_ms = i == 0 ? 750 : 0;
++
++		if (watch) {
++			int64_t now = monotonic_ms();
++			if (now < 0)
++				return -1;
++			if (now >= deadline)
++				break;
++			wait_ms = (int)(deadline - now);
++		}
++		status = qnap_serial_read_event(&event, wait_ms);
++		if (status < 0 || (!watch && status == 0))
+ 			break;
+-		if (event == QNAP_PICSTS_POWER_BUTTON)
++		if (status == 0)
++			continue;
++		if (event == QNAP_PICSTS_POWER_BUTTON) {
+ 			++power;
++			if (watch)
++				break;
++		}
+ 		if (event == QNAP_PICSTS_FAN1_ERROR)
+ 			fan = "fault";
+ 		else if (event == QNAP_PICSTS_FAN1_NORMAL)
+@@ -168,9 +214,14 @@
+ 				       "fanspeed full\n", ts41x_fan_full);
+ 		if (err < 0)
+ 			return err;
+-		return register_command("chassis-poll", "Sample PIC chassis events",
+-					"chassis-poll {keep|ok|fault|alarm} | chassis-poll keep {low|medium|high}\n",
+-					ts41x_chassis_poll);
++		err = register_command("chassis-poll", "Sample PIC chassis events",
++				       "chassis-poll {keep|ok|fault|alarm} [watch] or "
++				       "chassis-poll {keep|ok|fault|alarm} {low|medium|high|full} [watch]\n",
++				       ts41x_chassis_poll);
++		if (err < 0)
++			return err;
++		return register_command("chassis-poweroff", "Request orderly PIC power off",
++					"chassis-poweroff\n", ts41x_chassis_poweroff);
+ 	}
+ 
+ 	err = qnap_register_commands(QNAP_PIC_FEATURE_POWERLED|

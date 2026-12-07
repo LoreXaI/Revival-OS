@@ -1,0 +1,433 @@
+#!/bin/sh
+set -eu
+umask 077
+
+config=/etc/revival/smb-read-only.conf
+runtime=/run/revival-smb
+state=$runtime
+target=/srv/revival/data
+md=/sys/class/block/md0/md
+stock_daemon=/usr/sbin/smbd
+cesa_daemon=/usr/libexec/revival/samba-cesa/smbd
+cesa_library=/usr/lib/revival/samba-cesa/libgnutls.so.30
+cesa_manifest=/usr/share/revival/samba-cesa/SHA256SUMS
+cesa_policy=cesa-enabled
+pidfile=$runtime/managed.pid
+operation=${1:-}
+access=read-only
+policy=enabled
+share_read_only=yes
+if [ "${0##*/}" = revival-smb-read-write ]; then
+    access=read-write
+    policy=write-enabled
+    share_read_only=no
+fi
+
+fail() { printf 'Revival Samba: %s\n' "$1" >&2; exit 1; }
+
+usage="usage: revival-smb-$access {enable|disable|provision|start|stop|restart|status|recover|cesa-enable|cesa-disable}"
+delegate=
+case "$operation:$#" in
+    enable:1|disable:1|provision:1|start:1|stop:1|restart:1|status:1|recover:1|cesa-enable:1|cesa-disable:1|config-active:1) ;;
+    config-active:2|stop:2|start:2)
+        delegate=$2
+        case "$delegate" in ''|*[!0-9]*|0*) fail "$usage" ;; esac
+        [ "${#delegate}" -le 10 ] && [ "$delegate" -ge 20 ] || fail "$usage" ;;
+    access-transaction:2)
+        case "$2" in create|permission|password|revoke) ;; *) fail "$usage" ;; esac ;;
+    access-transaction:3)
+        [ "$2" = sync-native ] || fail "$usage"
+        case "$3" in ''|*[!0-9]*) fail "$usage" ;; esac
+        [ "${#3}" -le 10 ] && [ "$3" -ge 20 ] || fail "$usage" ;;
+    *) fail "$usage" ;;
+esac
+[ "$(id -u)" = 0 ] || fail 'root required'
+mkdir -p "$runtime"
+if [ -n "$delegate" ]; then
+    # Only the numeric descriptor accepted above can be used in a redirection.
+    eval "exec 9>&$delegate" || fail 'invalid Samba lock descriptor'
+    eval "exec $delegate>&-" || fail 'cannot close delegated Samba lock descriptor'
+    [ ! -L "$runtime/lock" ] && [ -f "$runtime/lock" ] &&
+        [ /proc/self/fd/9 -ef "$runtime/lock" ] ||
+        fail 'delegated Samba lock does not refer to the managed runtime'
+else
+    exec 9>"$runtime/lock"
+fi
+flock -n 9 || fail 'another Samba operation is active'
+if [ -r /usr/lib/revival/service-recovery.sh ]; then
+    . /usr/lib/revival/service-recovery.sh
+else
+    recovery_arm() { :; }
+    recovery_disarm() { :; }
+    recovery_claim() { return 3; }
+fi
+
+select_state() {
+    if [ -e /etc/revival/state-uuid ] || [ -L /etc/revival/state-uuid ]; then
+        /usr/sbin/revival-state require
+        state=/var/lib/revival-state/samba
+    fi
+    if [ "$access" = read-write ] && [ "$state" = "$runtime" ]; then
+        fail 'persistent state is required for write access'
+    fi
+}
+
+policy_enabled() {
+    file=$state/${1:-$policy}
+    [ -f "$file" ] && [ ! -L "$file" ] &&
+        ls -ldn "$file" | awk '$1 == "-rw-------" && $3 == 0 && $4 == 0 {ok=1} END {exit !ok}'
+}
+
+data_ready() {
+    expected=
+    if [ "$state" != "$runtime" ]; then
+        [ -r "$md/array_state" ] && [ "$(cat "$md/array_state")" = readonly ] &&
+            [ "$(cat "$md/sync_action")" = idle ] && [ "$(cat "$md/degraded")" = 0 ] ||
+            return 1
+        expected=$(cat "${md%/*}/dev") || return 1
+    fi
+    awk -v path="$target" -v expected="$expected" '
+        $5 == path {
+            seen++
+            if ((expected=="" || ($3==expected && $4=="/")) && $6 ~ /(^|,)ro(,|$)/)
+                for (i=7; i<=NF; i++)
+                    if ($i=="-" && $(i+1)=="ext4" && $(i+3) ~ /(^|,)(norecovery|noload)(,|$)/) ok=1
+        }
+        END { exit !(seen==1 && ok) }
+    ' /proc/self/mountinfo
+}
+
+owned_pid() {
+    [ -s "$pidfile" ] && read -r pid < "$pidfile" || return 1
+    case "$pid" in ''|*[!0-9]*) return 1 ;; esac
+    case "$(readlink "/proc/$pid/exe" 2>/dev/null)" in
+        "$stock_daemon"|"$cesa_daemon") ;;
+        *) return 1 ;;
+    esac
+    printf '%s\n' "$pid"
+}
+
+running_mode() {
+    if [ -f "$runtime/mode" ]; then cat "$runtime/mode"; else printf 'read-only\n'; fi
+}
+
+listening() {
+    netstat -lnt | awk -v endpoint="$address:445" '
+        $4==endpoint && $6=="LISTEN" {found=1} END {exit !found}
+    '
+}
+
+stop_owned() {
+    local pid attempt remaining=5
+    if pid=$(owned_pid); then
+        kill -TERM "$pid" || return 1
+        for attempt in 1 2 3 4 5; do
+            owned_pid >/dev/null || break
+            sleep 1
+        done
+        ! owned_pid >/dev/null || return 1
+    fi
+    [ ! -e "$pidfile" ] || rm -- "$pidfile" || return 1
+    if [ -f "$runtime/mode" ]; then
+        # The parent can exit before the last Samba worker finishes.
+        while pidof smbd >/dev/null; do
+            [ "$remaining" -gt 0 ] || return 1
+            sleep 1
+            remaining=$((remaining - 1))
+        done
+    fi
+    rm -f -- "$runtime/address" "$runtime/mode" "$runtime/backend"
+}
+
+prepare_runtime() {
+    mkdir -p "$runtime/state"
+    if [ "$state" != "$runtime" ]; then
+        temporary=$(mktemp "$runtime/smb-read-only.XXXXXXXX")
+        trap '[ ! -e "$temporary" ] || rm -- "$temporary"' EXIT
+        if [ -e "$state/settings" ] || [ -L "$state/settings" ]; then
+            . /usr/lib/revival/config-data-policy.sh
+            policy_directory "$state" &&
+                policy_samba_read "$state/settings" "$temporary" ||
+                fail 'invalid persistent Samba settings'
+            if [ "$smb_directory" != . ] && [ "$operation" != provision ]; then
+                directory=$target/$smb_directory
+                [ -d "$directory" ] && [ "$(readlink -f -- "$directory")" = "$directory" ] &&
+                    awk -v directory="$directory" '
+                        {location=$5; gsub(/\\040/, " ", location)}
+                        location==directory || index(location,directory "/")==1 {nested=1}
+                        END {exit nested}
+                    ' /proc/self/mountinfo || fail 'share directory is absent or crosses a mount'
+            fi
+            policy_samba_render "$config" "$state" "$share_read_only" "$temporary" ||
+                fail 'could not render persistent Samba settings'
+            if [ "$operation" = provision ]; then
+                policy_samba_check "$temporary" "$runtime/state" || fail 'invalid generated Samba config'
+            else
+                /usr/bin/testparm -s "$temporary" >/dev/null || fail 'invalid generated Samba config'
+            fi
+        else
+            sed -e "s|^    private dir = .*|    private dir = $state/private|" \
+            -e "s|^    state directory = .*|    state directory = $state/state|" \
+            -e "s|^    read only = yes$|    read only = $share_read_only|" \
+            "$config" > "$temporary"
+            grep -Fxq "    private dir = $state/private" "$temporary"
+            grep -Fxq "    state directory = $state/state" "$temporary"
+            grep -Fxq "    read only = $share_read_only" "$temporary"
+        fi
+        if [ -e "$state/access-users.json" ] || [ -L "$state/access-users.json" ] ||
+           [ -e "$state/shares.json" ] || [ -L "$state/shares.json" ]; then
+            /usr/sbin/revival-access --render "$temporary" "$share_read_only" ||
+                fail 'could not restore managed Samba accounts'
+            if [ "$operation" != provision ]; then
+                /usr/bin/testparm -s "$temporary" >/dev/null || fail 'invalid Samba access policy'
+            fi
+        fi
+        config="$runtime/smb-read-only.conf"
+        mv -- "$temporary" "$config"
+        trap - EXIT
+    fi
+}
+
+check_start() {
+    local raid_check=${1:-status}
+    select_state
+    if [ "$state" != "$runtime" ]; then
+        policy_enabled || fail 'persistent Samba is disabled'
+    fi
+    if [ "$access" = read-write ]; then
+        /usr/sbin/revival-raid-read-write "$raid_check" >/dev/null || fail 'expected the owned writable RAID mount'
+    else
+        data_ready || fail 'expected the protected ext4 ro,noload data mount'
+    fi
+    . /etc/revival/network-common
+    [ -s /run/interface ] && read -r iface address mode extra < /run/interface ||
+        fail 'LAN interface unavailable'
+    case "$iface:$mode:$extra" in eth0:dhcp:|eth1:dhcp:|eth0:static:|eth1:static:) ;; *) fail 'LAN interface unavailable' ;; esac
+    unicast_ipv4 "$address" || fail 'LAN address unavailable'
+    test -s "$state/private/passdb.tdb" || fail 'provision the Samba account first'
+}
+
+cesa_transport_packaged() {
+    local release transport
+    release=$(uname -r)
+    case "$release" in
+        6.12.119-hw1-revival-direct-services|6.12.119-lcd-lab-revival-direct-services)
+            transport=extra/revival/algif_skcipher.ko ;;
+        6.12.119-lcd-net-revival-direct-services)
+            transport=kernel/crypto/algif_skcipher.ko ;;
+        *) return 1 ;;
+    esac
+    awk -v module="lib/modules/$release/$transport" '
+        NF==2 && $2==module {found++}
+        END {exit !(found==1)}
+    ' "$cesa_manifest"
+}
+
+select_backend() {
+    daemon=$stock_daemon
+    backend=software
+    [ "$state" != "$runtime" ] || return 0
+    [ -e "$state/$cesa_policy" ] || [ -L "$state/$cesa_policy" ] || return 0
+    if ! policy_enabled "$cesa_policy"; then
+        backend='software (invalid CESA policy)'
+    elif [ ! -x "$cesa_daemon" ] || [ ! -f "$cesa_manifest" ]; then
+        backend='software (CESA payload unavailable)'
+    elif ! cesa_transport_packaged; then
+        backend='software (verified CESA transport absent for this kernel)'
+    elif ! (cd / && sha256sum -c "$cesa_manifest") >/dev/null 2>&1; then
+        backend='software (CESA payload unavailable)'
+    elif ! load_cesa_module marvell_cesa || ! load_cesa_module algif_skcipher; then
+        backend='software (CESA module unavailable)'
+    elif ! awk '
+        $1 == "driver" && $2 == ":" && $3 == "mv-ecb-aes" { ecb=1 }
+        $1 == "driver" && $2 == ":" && $3 == "mv-cbc-aes" { cbc=1 }
+        END { exit !(ecb && cbc) }
+    ' /proc/crypto; then
+        backend='software (CESA AES drivers unavailable)'
+    else
+        daemon=$cesa_daemon
+        backend='isolated GnuTLS (CESA eligible)'
+    fi
+}
+
+load_cesa_module() {
+    [ -d "/sys/module/$1" ] ||
+        timeout -s TERM -k 2 8 modprobe "$1" >/dev/null 2>&1 || return 1
+    [ -d "/sys/module/$1" ]
+}
+
+private_mapping_ready() {
+    [ "$daemon" = "$cesa_daemon" ] || return 0
+    awk -v expected="$cesa_library" '
+        $NF ~ /\/libgnutls\.so\.[0-9.]+$/ { if ($NF == expected) matched=1; else conflict=1 }
+        END { exit !(matched && !conflict) }
+    ' "/proc/$1/maps"
+}
+
+start_owned() {
+    if pidof smbd >/dev/null || listening; then fail 'an SMB server already exists'; fi
+    prepare_runtime
+    select_backend
+    printf '%s\n' "$address" > "$runtime/address"
+    printf '%s\n' "$access" > "$runtime/mode"
+    printf '%s\n' "$backend" > "$runtime/backend"
+    trap 'stop_owned || printf "Revival Samba: startup cleanup incomplete\\n" >&2' EXIT
+    trap 'exit 1' HUP INT TERM
+    (
+        unset LD_LIBRARY_PATH LD_PRELOAD LD_AUDIT REVIVAL_CCM_LAB REVIVAL_CCM_TRACE
+        if [ "$daemon" = "$cesa_daemon" ]; then export REVIVAL_CCM_LAB=afalg; fi
+        exec start-stop-daemon -S -b -m -p "$pidfile" -O "$runtime/start.log" -x "$daemon" -- \
+            -F --no-process-group -l "$runtime/state" -s "$config" "--option=interfaces=$address"
+    ) 9>&-
+    for attempt in 1 2 3 4 5; do
+        if pid=$(owned_pid) && listening && private_mapping_ready "$pid"; then
+            trap - EXIT HUP INT TERM
+            printf 'SMB3.1.1 running on %s (%s), backend %s\n' "$address" "$access" "$backend"
+            return 0
+        fi
+        sleep 1
+    done
+    fail 'smbd did not become ready, see the runtime log'
+}
+
+case "$operation" in
+    access-transaction)
+        select_state
+        [ "$state" != "$runtime" ] && [ -s "$state/private/passdb.tdb" ] || exit 4
+        [ ! -L "$state/private" ] && [ ! -L "$state/state" ] && [ ! -L "$state/private/passdb.tdb" ] ||
+            exit 4
+        ls -ldn -- "$state/private" "$state/state" "$state/private/passdb.tdb" | awk '
+            $1=="drwx------" && $3==0 && $4==0 {directories++}
+            $1=="-rw-------" && $2==1 && $3==0 && $4==0 {files++}
+            END {exit !(NR==3 && directories==2 && files==1)}
+        ' || exit 4
+        credentials=$(mktemp "$runtime/access-smb.XXXXXXXX")
+        trap 'rm -f -- "$credentials"' EXIT
+        sed -e "s|^    private dir = .*|    private dir = $state/private|" \
+            -e "s|^    state directory = .*|    state directory = $state/state|" \
+            "$config" > "$credentials" &&
+            grep -Fxq "    private dir = $state/private" "$credentials" &&
+            grep -Fxq "    state directory = $state/state" "$credentials" || exit 4
+        previous=
+        if owned_pid >/dev/null; then
+            previous=$(running_mode)
+            case "$previous" in read-only|read-write) ;; *) exit 4 ;; esac
+            recovery_disarm || exit 4
+            stop_owned || exit 4
+        elif [ -e "$pidfile" ] || pidof smbd >/dev/null; then
+            exit 4
+        fi
+        delegated=
+        if [ "$2" = sync-native ]; then
+            delegated=$3
+            set -- --synchronize-native "$credentials" "$delegated"
+        else
+            set -- --apply "$2" "$credentials"
+        fi
+        if /usr/sbin/revival-access "$@"; then
+            result=0
+        else
+            result=$?
+        fi
+        # Only the numeric descriptor accepted above can be closed here.
+        # Do it before starting any daemon that may retain inherited descriptors.
+        if [ -n "$delegated" ]; then
+            eval "exec $delegated>&-" || exit 4
+        fi
+        if [ -n "$previous" ]; then
+            exec 9>&-
+            "/usr/sbin/revival-smb-$previous" start || exit 4
+        fi
+        exit "$result"
+        ;;
+    config-active)
+        if owned_pid >/dev/null; then
+            running_mode
+        elif [ -e "$pidfile" ] || pidof smbd >/dev/null; then
+            fail 'Samba ownership is unclear'
+        else
+            exit 3
+        fi
+        ;;
+    cesa-enable|cesa-disable)
+        select_state
+        [ "$state" != "$runtime" ] || fail 'persistent state is required for CESA'
+        if [ "$operation" = cesa-enable ]; then
+            [ -x "$cesa_daemon" ] && [ -f "$cesa_manifest" ] || fail 'the CESA package is unavailable'
+            mkdir -p "$state"
+            if [ ! -e "$state/$cesa_policy" ] && [ ! -L "$state/$cesa_policy" ]; then
+                : > "$state/$cesa_policy"
+            fi
+            policy_enabled "$cesa_policy" || fail 'the CESA marker must be a root-owned mode 0600 file'
+        elif [ -e "$state/$cesa_policy" ] || [ -L "$state/$cesa_policy" ]; then
+            rm -- "$state/$cesa_policy"
+        fi
+        printf '%s\n' 'Revival Samba: CESA policy applies on the next start'
+        ;;
+    enable|disable)
+        select_state
+        [ "$state" != "$runtime" ] || fail 'persistent state is required for this policy'
+        if [ "$operation" = enable ]; then
+            mkdir -p "$state"
+            if [ ! -e "$state/$policy" ] && [ ! -L "$state/$policy" ]; then
+                : > "$state/$policy"
+            fi
+            policy_enabled || fail 'the enable marker must be a root-owned mode 0600 file'
+        else
+            if [ -e "$state/$policy" ] || [ -L "$state/$policy" ]; then rm -- "$state/$policy"; fi
+            if [ "$(running_mode)" = "$access" ]; then
+                recovery_disarm
+                stop_owned || fail 'incomplete stop, retry after checking the runtime log'
+            fi
+        fi
+        ;;
+    provision)
+        select_state
+        prepare_runtime
+        mkdir -p "$state/private" "$state/state"
+        exec smbpasswd -c "$config" -a revival
+        ;;
+    stop)
+        recovery_disarm
+        stop_owned || fail 'incomplete stop, retry after checking the runtime log'
+        ;;
+    status)
+        if ! owned_pid >/dev/null; then printf 'Revival Samba: stopped\n'; exit 1; fi
+        [ "$(running_mode)" = "$access" ] || fail 'the other access mode is running'
+        if [ -x /usr/sbin/revival-storage-health ]; then
+            check_start cached-status
+        else
+            check_start
+        fi
+        if [ "$(cat "$runtime/address")" = "$address" ] && listening; then
+            backend=software
+            if [ -r "$runtime/backend" ]; then backend=$(cat "$runtime/backend"); fi
+            printf 'SMB3.1.1 running on %s (%s), backend %s\n' "$address" "$access" "$backend"
+        else
+            fail 'owned service is incomplete'
+        fi
+        ;;
+    recover)
+        [ ! -e /var/lib/revival-state/storage-layout-hold ] && [ ! -L /var/lib/revival-state/storage-layout-hold ] || exit 3
+        owned_pid >/dev/null && exit 3
+        recovery_claim "$access" || exit "$?"
+        check_start
+        stop_owned || fail 'incomplete recovery cleanup'
+        start_owned
+        exit 10
+        ;;
+    start|restart)
+        [ ! -e /var/lib/revival-state/storage-layout-hold ] && [ ! -L /var/lib/revival-state/storage-layout-hold ] ||
+            fail 'volume smontato per preparazione dischi'
+        check_start
+        if [ "$operation" = restart ]; then
+            if owned_pid >/dev/null && [ "$(running_mode)" != "$access" ]; then
+                fail 'stop the other access mode before restarting'
+            fi
+            recovery_disarm
+            stop_owned || fail 'incomplete stop, retry after checking the runtime log'
+        fi
+        start_owned
+        recovery_arm "$access"
+        ;;
+esac

@@ -1,0 +1,280 @@
+#!/bin/sh
+# Manage the autonomous native TLS identity. A candidate is volatile until confirmed.
+set -efu
+umask 077
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+. /usr/lib/revival/web-access-policy.sh
+
+run=/run/revival-observer-service
+state=/var/lib/revival-state
+store=$state/observer
+pending=$run/tls-trial
+candidate=$run/tls-candidate.pem
+tool=/usr/libexec/revival-observer/web-tls-identity
+certificate=/usr/libexec/revival-observer/web-certificate
+temp=
+
+fail() {
+    printf '{"error":"%s"}\n' "$2"
+    exit "$1"
+}
+
+read_clock() {
+    read -r seconds _ < /proc/uptime || return 1
+    now=${seconds%%.*}
+    case "$now" in ''|*[!0-9]*) return 1 ;; esac
+}
+
+valid_hex() { printf '%s\n' "$1" | grep -Eq "^[a-f0-9]{$2}$"; }
+fingerprint() { sha256sum -- "$1" | cut -d ' ' -f 1; }
+
+read_trial() {
+    private_observer_file "$pending" '-rw-------' &&
+        read -r token mode expected address_trial port_trial starts expires extra < "$pending" &&
+        [ -z "$extra" ] && valid_hex "$token" 32 && valid_hex "$expected" 64 &&
+        web_lan_address "$address_trial" && valid_web_port "$port_trial" || return 1
+    case "$mode" in device|imported) ;; *) return 1 ;; esac
+    [ -n "$starts" ] && [ -n "$expires" ] || return 1
+    case "$starts$expires" in *[!0-9]*) return 1 ;; esac
+    [ "${#starts}" -le 12 ] && [ "${#expires}" -le 12 ] &&
+        [ "$starts" -lt "$expires" ] && [ "$now" -lt "$expires" ]
+}
+
+choose() {
+    mode_current=device
+    path=$store/server.crt
+    rejected=false
+    if private_observer_file "$override" '-rw-------'; then
+        if "$tool" usable "$override" "$address" "$alias" "$hostname"; then
+            mode_current=imported
+            path=$override
+        else
+            rejected=true
+        fi
+    fi
+    if [ "$trial" = true ] && [ "$now" -ge "$starts" ] &&
+        [ "$address" = "$address_trial" ] && [ "$port" = "$port_trial" ]; then
+        path_trial=$store/server.crt
+        if [ "$mode" = imported ]; then path_trial=$candidate; fi
+        if private_observer_file "$path_trial" '-rw-------' &&
+            [ "$(fingerprint "$path_trial")" = "$expected" ]; then
+            mode_current=$mode
+            path=$path_trial
+        fi
+    fi
+}
+
+known_endpoint() {
+    private_observer_file "$run/endpoint" '-rw-r--r--' &&
+        read -r device address network port alias extra < "$run/endpoint" &&
+        [ -z "$extra" ] && web_lan_address "$address" && valid_web_port "$port" &&
+        printf '%s\n' "$alias" | grep -Eq '^revival-[a-f0-9]{12}\.local$'
+}
+
+status() {
+    choose
+    metadata=$("$tool" describe "$path" "$address" "$alias" "$hostname") ||
+        fail 4 identity_unavailable
+    rollback=false
+    if [ "$mode_current" = imported ] || [ "$rejected" = true ] ||
+        private_observer_file "$previous" '-rw-------'; then
+        rollback=true
+    fi
+    printf '{"mode":"%s","certificate":%s,"rollback_available":%s,"override_rejected":%s,"trial":' \
+        "$mode_current" "$metadata" "$rollback" "$rejected"
+    if [ "$trial" = true ]; then
+        wait=0
+        if [ "$now" -lt "$starts" ]; then wait=$((starts-now)); fi
+        confirm=false
+        if [ "$wait" -eq 0 ] && [ "$address" = "$address_trial" ] && [ "$port" = "$port_trial" ] &&
+            private_observer_file "$run/tls-active" '-rw-------' &&
+            grep -Fxq -- "$expected" "$run/tls-active"; then confirm=true; fi
+        printf '{"token":"%s","starts_in":%s,"seconds_left":%s,"can_confirm":%s}' \
+            "$token" "$wait" "$((expires-now))" "$confirm"
+    else
+        printf null
+    fi
+    printf '}\n'
+}
+
+listener_trial_active() {
+    private_observer_file "$run/listener-trial" '-rw-------' &&
+        read -r _ _ _ _ _ _ ending extra < "$run/listener-trial" &&
+        [ -z "$extra" ] || return 1
+    case "$ending" in ''|*[!0-9]*) return 1 ;; esac
+    [ "${#ending}" -le 12 ] && [ "$now" -lt "$ending" ]
+}
+
+atomic_previous() {
+    if private_observer_file "$override" '-rw-------'; then
+        old=$(mktemp "$store/.tls-old.XXXXXXXX") || return 1
+        if cat "$override" > "$old" && sync -f "$old" && mv -Tf -- "$old" "$previous"; then
+            return 0
+        fi
+        rm -f -- "$old"
+        return 1
+    fi
+    rm -f -- "$previous"
+}
+
+observer_stamp() {
+    local file
+    set -- "$store" "$run"
+    for file in "$store/native" "$store/auto-port" "$store/hostname" "$store/server.crt" "$store/native-bundle.pem" \
+                "$store/native/auto-port" "$store/native/hostname" "$store/native/server.crt" "$store/native/native-bundle.pem" \
+                "$run/listener-trial" "$pending" "$candidate"; do
+        if [ -e "$file" ] || [ -L "$file" ]; then set -- "$@" "$file"; fi
+    done
+    stat -c '%n %d %i %f %u %g %h %s %y %z' -- "$@" 2>/dev/null
+}
+
+[ "$(id -u)" = 0 ] || fail 4 requires_root
+verb=${1:-}
+case "$verb:$#" in
+    effective:3|observer-cycle:4|trial-active:1|get:1|status:1|renew:1|import:1|restore:1|confirm:2|cancel:2|recover-device:1) ;;
+    *) fail 2 invalid_operation ;;
+esac
+if [ "$verb" = observer-cycle ]; then
+    case "$2" in eth0|eth1) ;; *) fail 2 invalid_endpoint ;; esac
+    [ -d "$run" ] && [ ! -L "$run" ] || fail 4 runtime_unavailable
+    # Detect replacements and in-place changes without taking writer locks.
+    # The stamp only checks consistency; the existing readers validate policy.
+    observer_store=$store
+    before=$(observer_stamp) || exit 75
+fi
+read_clock || fail 4 clock_unavailable
+trial=false
+if read_trial; then trial=true; fi
+if [ "$verb" = trial-active ]; then [ "$trial" = true ]; exit; fi
+web_load_autonomous_store "$store" || fail 4 legacy_identity
+store=$web_store
+override=$store/native-bundle.pem
+previous=$store/native-bundle.previous
+if [ "$verb" = effective ] || [ "$verb" = observer-cycle ]; then
+    if [ "$verb" = observer-cycle ]; then
+        address=$3 hostname=$4
+        listener=$(web_effective_listener "$run/listener-trial" "$now" "$2" "$address" "$web_listener_policy")
+        port=${listener%% *}
+    else
+        address=$2 port=$3
+        hostname=$(cat /proc/sys/kernel/hostname)
+    fi
+    web_lan_address "$address" && valid_web_port "$port" || fail 2 invalid_endpoint
+    IFS= read -r alias < "$store/hostname" || fail 4 identity_unavailable
+    case "$hostname" in *.*) ;; *) hostname=$hostname.local ;; esac
+    choose
+    digest=$(fingerprint "$path")
+    if [ "$verb" = observer-cycle ]; then
+        store=$observer_store
+        after=$(observer_stamp) && [ "$after" = "$before" ] || exit 75
+        if [ "$trial" = true ] || [ -e "$run/listener-trial" ]; then
+            sampled_at=$now
+            read_clock && [ "$now" = "$sampled_at" ] || exit 75
+        fi
+        printf '%s %s\n' "$listener" "$digest"
+    else
+        printf '%s %s %s\n' "$mode_current" "$path" "$digest"
+    fi
+    exit 0
+fi
+
+/usr/sbin/revival-state require >/dev/null || fail 4 verified_state_unavailable
+if [ "$verb" = recover-device ]; then
+    # Console recovery is independent of the currently reachable web endpoint.
+    [ ! -L "$run" ] && mkdir -p -- "$run" &&
+        private_observer_file "$run" 'drwx------' || fail 4 runtime_unavailable
+    exec 8>"$run/listener.lock"
+    flock -n 8 || fail 3 observer_busy
+    exec 9>"$state/.web-provision.lock"
+    flock -n 9 || fail 3 observer_busy
+    if [ -e "$override" ] || [ -L "$override" ]; then
+        atomic_previous && rm -f -- "$override" && sync -f "$store" || fail 4 persistence_unconfirmed
+    fi
+    rm -f -- "$pending" "$candidate"
+    printf '{"recovered":true}\n'
+    exit 0
+fi
+known_endpoint || fail 4 current_listener_unavailable
+hostname=$(cat /proc/sys/kernel/hostname)
+label=$hostname
+case "$hostname" in *.*) ;; *) hostname=$hostname.local ;; esac
+case "$verb" in get|status) status; exit 0 ;; esac
+
+# Listener changes and TLS changes share the listener lock before taking the provisioning lock.
+exec 8>"$run/listener.lock"
+flock -n 8 || fail 3 observer_busy
+exec 9>"$state/.web-provision.lock"
+flock -n 9 || fail 3 observer_busy
+read_clock && known_endpoint || fail 4 current_listener_unavailable
+trial=false
+if read_trial; then trial=true; fi
+listener_trial_active && fail 3 another_trial_active
+[ ! -e /run/revival-network-edit/pending ] || fail 3 another_trial_active
+trap 'if [ -n "$temp" ]; then rm -f -- "$temp"; fi' EXIT
+trap 'exit 1' HUP INT TERM
+
+case "$verb" in
+    renew)
+        [ "$trial" = false ] || fail 3 another_trial_active
+        choose
+        [ "$mode_current" = device ] || fail 3 renewal_unavailable
+        "$certificate" auto-force-renew "$store" "$address" "$label" &&
+            sync -f "$store" || fail 4 renewal_unavailable
+        ;;
+    import|restore)
+        [ "$trial" = false ] || fail 3 another_trial_active
+        mode=imported
+        temp=$(mktemp "$run/.tls-bundle.XXXXXXXX") || fail 4 runtime_unavailable
+        if [ "$verb" = import ]; then
+            "$tool" receive "$temp" "$address" "$alias" "$hostname" || fail 2 invalid_identity
+        elif private_observer_file "$previous" '-rw-------'; then
+            "$tool" receive "$temp" "$address" "$alias" "$hostname" < "$previous" || fail 2 invalid_identity
+        elif private_observer_file "$override" '-rw-------'; then
+            mode=device
+        else
+            fail 3 no_backup
+        fi
+        choose
+        if [ "$mode" = imported ]; then
+            expected=$(fingerprint "$temp")
+            [ "$expected" != "$(fingerprint "$path")" ] || fail 3 already_configured
+            mv -Tf -- "$temp" "$candidate" || fail 4 runtime_unavailable
+        else
+            expected=$(fingerprint "$store/server.crt")
+            rm -f -- "$temp"
+        fi
+        valid_hex "$expected" 64 || fail 4 identity_unavailable
+        token=$(od -An -tx1 -N16 /dev/urandom | tr -d ' \n')
+        valid_hex "$token" 32 || fail 4 random_unavailable
+        temp=$(mktemp "$run/.tls-trial.XXXXXXXX") || fail 4 runtime_unavailable
+        starts=$((now+4))
+        expires=$((starts+180))
+        address_trial=$address port_trial=$port
+        printf '%s %s %s %s %s %s %s\n' "$token" "$mode" "$expected" "$address" "$port" "$starts" "$expires" > "$temp" &&
+            mv -Tf -- "$temp" "$pending" || fail 4 runtime_unavailable
+        temp=
+        trial=true
+        ;;
+    confirm|cancel)
+        [ "$trial" = true ] && [ "$2" = "$token" ] || fail 3 trial_not_current
+        if [ "$verb" = confirm ]; then
+            [ "$now" -ge "$starts" ] && [ "$address" = "$address_trial" ] && [ "$port" = "$port_trial" ] &&
+                private_observer_file "$run/tls-active" '-rw-------' &&
+                grep -Fxq -- "$expected" "$run/tls-active" || fail 3 candidate_not_active
+            if [ "$mode" = imported ]; then
+                private_observer_file "$candidate" '-rw-------' &&
+                    [ "$(fingerprint "$candidate")" = "$expected" ] || fail 4 identity_unavailable
+                temp=$(mktemp "$store/.native-tls.XXXXXXXX") || fail 4 persistence_unconfirmed
+                cat "$candidate" > "$temp" && sync -f "$temp" && atomic_previous &&
+                    mv -Tf -- "$temp" "$override" || fail 4 persistence_unconfirmed
+                temp=
+            else
+                atomic_previous && rm -f -- "$override" || fail 4 persistence_unconfirmed
+            fi
+            sync -f "$store" || fail 4 persistence_unconfirmed
+        fi
+        rm -f -- "$pending" "$candidate"
+        trial=false
+        ;;
+esac
+status

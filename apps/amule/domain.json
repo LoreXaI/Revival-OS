@@ -1,0 +1,24 @@
+{
+  "title": "aMule",
+  "description": "Configurazione del motore eD2k/Kad. L’applicazione delle modifiche può riavviare il servizio.",
+  "fields": [
+    {"key": "enabled", "label": "Abilita servizio", "type": "boolean"},
+    {"key": "autostart", "label": "Avvia con il NAS", "type": "boolean"},
+    {"key": "nickname", "label": "Nickname", "type": "string", "max_length": 32},
+    {"key": "ed2k", "label": "Rete eD2k", "type": "boolean"},
+    {"key": "kad", "label": "Rete Kad", "type": "boolean"},
+    {"key": "tcp_port", "label": "Porta peer TCP", "type": "integer", "min": 1024, "max": 65532, "description": "La porta UDP server è la porta TCP più tre."},
+    {"key": "udp_port", "label": "Porta peer UDP", "type": "integer", "min": 1024, "max": 65535},
+    {"key": "bind_interface", "label": "Interfaccia P2P", "type": "string", "options": ["auto", "eth0", "eth1"]},
+    {"key": "max_connections", "label": "Connessioni massime", "type": "integer", "min": 10, "max": 300},
+    {"key": "max_sources", "label": "Fonti massime per file", "type": "integer", "min": 10, "max": 400},
+    {"key": "connections_per_five_seconds", "label": "Nuove connessioni ogni 5 secondi", "type": "integer", "min": 1, "max": 50},
+    {"key": "download_kib", "label": "Limite download (KiB/s)", "type": "integer", "min": 0, "max": 32767},
+    {"key": "upload_kib", "label": "Limite upload (KiB/s)", "type": "integer", "min": 0, "max": 32767},
+    {"key": "queue_size", "label": "Dimensione della coda upload (unità da 100)", "type": "integer", "min": 1, "max": 50},
+    {"key": "obfuscation", "label": "Richiedi l’offuscamento supportato dal peer", "type": "boolean"},
+    {"key": "incoming_dir", "label": "Download completati e condivisi", "type": "string", "max_length": 48, "description": "Unica sottocartella del volume dati pubblicata su eD2k/Kad."},
+    {"key": "temp_dir", "label": "Download temporanei", "type": "string", "max_length": 48, "description": "Cartella separata per i frammenti incompleti, esclusa dalle cartelle condivise."},
+    {"key": "min_free_mib", "label": "Spazio libero minimo (MiB)", "type": "integer", "min": 128, "max": 65535}
+  ]
+}

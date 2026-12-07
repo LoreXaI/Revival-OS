@@ -1,0 +1,99 @@
+#!/bin/sh
+set -eu
+
+domain=thermal
+directory=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+. "$directory/../platform.sh"
+. /usr/lib/revival/config-data-policy.sh
+. /usr/libexec/revival/thermal/fan-policy.sh
+
+cfg_files='chassis-startup chassis-fan-thresholds'
+fields='profile low_soc low_hdd medium_soc medium_hdd high_soc high_hdd full_soc full_hdd'
+threshold=$state/thermal-startup
+checkpoint=/usr/libexec/revival/thermal/thermal-checkpoint.sh
+default_curve=$(fan_curve_values)
+
+check_profile() {
+    case "$1" in fan-only|observe|indicators|adaptive) ;; *) config_invalid 'Unknown chassis profile.' ;; esac
+}
+
+emit_profile() { printf 'profile\t%s\n' "$profile"; }
+
+emit_settings() {
+    emit_profile
+    printf '%s\t%s\n' low_soc "$fan_low_soc" low_hdd "$fan_low_hdd" \
+        medium_soc "$fan_medium_soc" medium_hdd "$fan_medium_hdd" \
+        high_soc "$fan_high_soc" high_hdd "$fan_high_hdd" full_soc "$fan_full_soc" full_hdd "$fan_full_hdd"
+}
+
+read_candidate() {
+    cfg_input "$fields"
+    {
+        IFS= read -r profile
+        IFS= read -r low_soc
+        IFS= read -r low_hdd
+        IFS= read -r medium_soc
+        IFS= read -r medium_hdd
+        IFS= read -r high_soc
+        IFS= read -r high_hdd
+        IFS= read -r full_soc
+        IFS= read -r full_hdd
+    } < "$cfg_work/values"
+    check_profile "$profile"
+    fan_curve_configure "$low_soc" "$low_hdd" "$medium_soc" "$medium_hdd" \
+        "$high_soc" "$high_hdd" "$full_soc" "$full_hdd" || config_invalid 'Invalid fan temperature thresholds.'
+}
+
+# This policy takes effect at the next boot.
+cfg_stop() { :; }
+cfg_restart_old() { :; }
+cfg_restart_new() { :; }
+
+case "${1:-}:$#" in
+    validate:1|read:1|apply:1) ;;
+    *) config_fail 'Invalid action.' ;;
+esac
+
+cfg_start
+if [ "$1" = validate ]; then
+    read_candidate
+    exit 0
+fi
+cfg_snapshot $cfg_files || config_fail 'Invalid thermal policy files.'
+profile=fan-only
+if policy_present "$cfg_work/old/1"; then
+    profile=$(single_policy_line "$cfg_work/old/1" 11) || exit 1
+    [ "$profile" != fan-only ] || config_fail 'Fan-only policy is represented by the absence of chassis-startup.'
+fi
+check_profile "$profile"
+fan_curve_read "$cfg_work/old/2" || config_fail 'Invalid fan threshold policy.'
+previous_curve=$(fan_curve_values)
+if [ "$previous_curve" = "$default_curve" ]; then
+    digest=$(emit_profile | sha256sum)
+else
+    digest=$(emit_settings | sha256sum)
+fi
+cfg_native=${digest%% *}
+if [ "$1" = read ]; then
+    cfg_revision
+    emit_settings
+    exit
+fi
+
+previous=$profile
+read_candidate
+curve=$(fan_curve_values)
+if [ "$profile" != fan-only ]; then
+    if [ "$profile" != "$previous" ] || { [ "$profile" = adaptive ] && [ "$curve" != "$previous_curve" ]; }; then
+        [ -x "$checkpoint" ] && [ -x /usr/libexec/revival/thermal/qcontrol-chassis ] ||
+            config_fail 'The native stable chassis controller is unavailable.'
+        limit=$(single_policy_line "$threshold" 7) || exit 1
+        "$checkpoint" --validate-threshold "$limit" || config_fail 'The approved thermal startup threshold is invalid.'
+        "$checkpoint" --check-uart || config_fail 'The PIC UART is unavailable or mismapped.'
+    fi
+    printf '%s\n' "$profile" > "$cfg_work/new/1"
+fi
+if [ "$curve" != "$default_curve" ]; then
+    printf '%s\n' "$curve" > "$cfg_work/new/2"
+fi
+cfg_apply

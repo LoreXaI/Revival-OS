@@ -1,0 +1,46 @@
+#!/bin/sh
+set -eu
+
+domain=energy
+directory=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+. "$directory/../platform.sh"
+
+policy=$state/storage-standby
+
+check_timer() {
+    case "$1" in default|off|30|60|90|120) ;; *) config_invalid 'Unknown disk standby timeout.' ;; esac
+}
+
+read_timer() {
+    require_state
+    timer=default
+    if policy_present "$policy"; then
+        timer=$(single_policy_line "$policy" 4) || exit 1
+        [ "$timer" != default ] || config_fail 'Invalid native standby policy.'
+    fi
+    check_timer "$timer"
+}
+
+read_candidate() {
+    timer=$(config_records standby) || config_invalid 'Invalid standby settings records.'
+    check_timer "$timer"
+}
+
+emit_timer() { printf 'standby\t%s\n' "$timer"; }
+
+case "${1:-}" in
+    read) read_timer; emit_timer ;;
+    validate) read_candidate ;;
+    apply)
+        read_timer
+        emit_timer | expect_native
+        previous=$timer
+        read_candidate
+        [ "$timer" != "$previous" ] || exit 0
+        [ "$timer" != default ] || config_fail 'Choose off to disable a configured timer.'
+        [ -x /usr/sbin/revival-storage-health ] || config_fail 'The native storage sampler is unavailable.'
+        stage_policy
+        printf '%s\n' "$timer" > "$staging" && commit_policy "$policy" || config_fail 'Could not persist disk standby settings.'
+        ;;
+    *) config_fail 'Invalid action.' ;;
+esac

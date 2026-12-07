@@ -1,0 +1,182 @@
+#!/bin/sh
+set -eu
+umask 077
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+
+runtime=/run/revival-discovery
+avahi=/usr/sbin/avahi-daemon
+wsdd=/usr/sbin/wsdd2
+smb_service=$runtime/services/smb.service
+https_service=$runtime/services/https.service
+config=$runtime/avahi.conf
+
+case "$#:${1:-}" in
+    1:refresh|1:stop) action=$1 ;;
+    *) printf 'Usage: %s {refresh|stop}\n' "$0" >&2; exit 2 ;;
+esac
+[ "$(id -u)" = 0 ] && [ ! -L "$runtime" ] || exit 1
+mkdir -p -m 0755 "$runtime" "$runtime/services"
+exec 9>"$runtime/lock"
+flock -n 9 || exit 1
+
+process_pid() {
+    local pid
+    [ -f "$runtime/$1.pid" ] && IFS= read -r pid <"$runtime/$1.pid" || return 1
+    case "$pid" in ''|*[!0-9]*|0|1) return 1 ;; esac
+    [ "/proc/$pid/exe" -ef "$2" ] || return 1
+    printf '%s\n' "$pid"
+}
+
+stop() {
+    local pid remaining=4
+    if pid=$(process_pid "$1" "$2"); then
+        if ! kill -TERM "$pid" && process_pid "$1" "$2" >/dev/null; then return 1; fi
+        while process_pid "$1" "$2" >/dev/null; do
+            [ "$remaining" -gt 0 ] || return 1
+            sleep 1 9>&-
+            remaining=$((remaining - 1))
+        done
+    fi
+    rm -f "$runtime/$1.pid"
+}
+
+stop_all() {
+    stop wsdd2 "$wsdd" && stop avahi "$avahi" &&
+        rm -f "$runtime/current" "$smb_service" "$https_service" "$config"
+}
+
+interface_ready() {
+    [ -f /run/interface ] && [ ! -L /run/interface ] &&
+        IFS=' ' read -r interface address protocol extra </run/interface || return 1
+    case "$interface:$protocol:$extra" in
+        eth0:dhcp:|eth1:dhcp:|eth0:static:|eth1:static:|eth0:link-local:|eth1:link-local:) ;;
+        *) return 1 ;;
+    esac
+    [ "$(cat "/sys/class/net/$interface/carrier" 2>/dev/null)" = 1 ] || return 1
+    ip -4 -o addr show dev "$interface" | awk -v expected="$address" '
+        BEGIN {
+            if (split(expected, ip, ".") != 4 ||
+                !(ip[1]==10 || ip[1]==172 && ip[2]>=16 && ip[2]<=31 ||
+                  ip[1]==192 && ip[2]==168 || ip[1]==169 && ip[2]==254)) exit 1
+        }
+        $3=="inet" {split($4,addr,"/"); if (addr[1]==expected) found=1}
+        END {exit !found}
+    ' || return 1
+    host=$(hostname)
+    printf '%s\n' "$host" | grep -Eq '^[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?$'
+}
+
+smb_listening() {
+    local record=/run/revival-smb/managed.pid pid extra sockets descriptor target inode
+    [ -f "$record" ] && [ ! -L "$record" ] && read -r pid extra < "$record" && [ -z "$extra" ] || return 1
+    case "$pid" in ''|*[!0-9]*|0|1) return 1 ;; esac
+    { [ "/proc/$pid/exe" -ef /usr/sbin/smbd ] ||
+        [ "/proc/$pid/exe" -ef /usr/libexec/revival/samba-cesa/smbd ]; } || return 1
+    sockets=$(awk -v endpoint="$address_hex:01BD" '$2==endpoint && $4=="0A" && $10~/^[0-9]+$/ {print $10}' /proc/net/tcp)
+    [ -n "$sockets" ] || return 1
+    for descriptor in /proc/"$pid"/fd/*; do
+        target=$(readlink "$descriptor" 2>/dev/null) || continue
+        for inode in $sockets; do
+            if [ "$target" = "socket:[$inode]" ]; then return 0; fi
+        done
+    done
+    return 1
+}
+
+https_port() {
+    local record=/run/revival-observer-service/endpoint dev ip network port alias extra uid hex
+    [ -f "$record" ] && [ ! -L "$record" ] && ls -ldn -- "$record" |
+        awk '$1=="-rw-r--r--" && $2==1 && $3==0 && $4==0 && $5<=96 {ok=1} END {exit !ok}' || return 1
+    read -r dev ip network port alias extra < "$record" && [ -z "$extra" ] &&
+        [ "$dev" = "$interface" ] && [ "$ip" = "$address" ] || return 1
+    case "$port" in ''|0*|*[!0-9]*) return 1 ;; esac
+    [ "${#port}" -le 5 ] && [ "$port" -ge 1024 ] && [ "$port" -le 65535 ] || return 1
+    uid=$(id -u revival-web) && [ "$uid" -gt 0 ] || return 1
+    hex=$(printf '%04X' "$port")
+    awk -v endpoint="$address_hex:$hex" -v uid="$uid" '
+        $2==endpoint && $4=="0A" && $8==uid {found=1}
+        END {exit !found}
+    ' /proc/net/tcp || return 1
+    printf '%s\n' "$port"
+}
+
+publish_service() {
+    local destination=$1 type=$2 port=$3 entry temporary
+    entry="  <service><type>$type</type><port>$port</port></service>"
+    if [ -f "$destination" ] && grep -Fxq "$entry" "$destination"; then return 0; fi
+    temporary=$(mktemp "$runtime/.discovery-service.XXXXXXXX")
+    cat >"$temporary" <<EOF
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE service-group SYSTEM "avahi-service.dtd">
+<service-group>
+  <name replace-wildcards="yes">%h</name>
+$entry
+</service-group>
+EOF
+    chmod 0644 "$temporary"
+    mv -f -- "$temporary" "$destination"
+    changed=1
+}
+
+withdraw_service() {
+    if [ -f "$1" ]; then rm -f -- "$1"; changed=1; fi
+}
+
+if [ "$action" = stop ] || ! interface_ready; then
+    stop_all
+    exit
+fi
+
+address_hex=$(printf '%s\n' "$address" | awk -F. '{printf "%02X%02X%02X%02X", $4,$3,$2,$1}')
+current="$interface $address $host"
+if [ "$(cat "$runtime/current" 2>/dev/null || :)" != "$current" ]; then
+    stop_all
+    printf '%s\n' "$current" >"$runtime/current"
+    cat >"$config" <<EOF
+[server]
+host-name=$host
+domain-name=local
+use-ipv4=yes
+use-ipv6=no
+allow-interfaces=$interface
+
+[wide-area]
+enable-wide-area=no
+
+[publish]
+publish-addresses=yes
+publish-hinfo=no
+publish-workstation=no
+publish-aaaa-on-ipv4=no
+
+[reflector]
+enable-reflector=no
+EOF
+    chmod 0644 "$config"
+fi
+
+changed=0
+if smb_listening; then
+    publish_service "$smb_service" _smb._tcp 445
+    if ! process_pid wsdd2 "$wsdd" >/dev/null; then
+        : >"$runtime/wsdd2.log"
+        chown avahi:avahi "$runtime/wsdd2.log"
+        start-stop-daemon -S -b -m -p "$runtime/wsdd2.pid" -O "$runtime/wsdd2.log" -c avahi -x "$wsdd" -- \
+            -4 -w -i "$interface" -N "$host" -G WORKGROUP 9>&-
+    fi
+else
+    stop wsdd2 "$wsdd"
+    withdraw_service "$smb_service"
+fi
+if native_port=$(https_port); then
+    publish_service "$https_service" _https._tcp "$native_port"
+else
+    withdraw_service "$https_service"
+fi
+
+if pid=$(process_pid avahi "$avahi"); then
+    if [ "$changed" -eq 1 ]; then kill -HUP "$pid"; fi
+else
+    start-stop-daemon -S -b -m -p "$runtime/avahi.pid" -O "$runtime/avahi.log" -x "$avahi" -- \
+        --file="$config" 9>&-
+fi

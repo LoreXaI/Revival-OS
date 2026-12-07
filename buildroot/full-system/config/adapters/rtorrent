@@ -1,0 +1,123 @@
+#!/bin/sh
+set -eu
+umask 077
+export LC_ALL=C PATH=/usr/sbin:/usr/bin:/sbin:/bin
+. /usr/lib/revival/config-data-policy.sh
+
+fields='upload_kib download_kib listen_port listen_port_end dht_port bind_interface max_connections download_subdir upload_slots download_slots session_subdir cesa autostart'
+cfg_files='rtorrent-settings rtorrent-cesa rtorrent-autostart rtorrent-preferences rtorrent-cesa-software'
+service=/etc/init.d/S53revival-rtorrent
+
+cfg_stop() {
+    if [ "$mode" = managed ]; then "$service" stop; fi
+}
+
+cfg_restart_old() {
+    if [ "$mode" = managed ]; then "$service" start; fi
+}
+
+cfg_restart_new() {
+    if [ "$autostart" = true ]; then cfg_restart_old; fi
+}
+
+case "${1:-}:$#" in read:1|validate:1|apply:1) ;; *) exit 2 ;; esac
+cfg_start
+cfg_snapshot $cfg_files &&
+    policy_torrent_read "$cfg_work/old/1" "$cfg_work/native_values" &&
+    policy_torrent_preferences_read "$cfg_work/old/4" "$cfg_work/native_preferences" &&
+    policy_torrent_cesa_read "$cfg_work/old/2" "$cfg_work/old/5" ||
+    { policy_error 'Invalid native rTorrent settings or CESA policy.'; exit 1; }
+policy_marker "$cfg_work/old/3" enable ||
+    { policy_error 'Invalid native rTorrent autostart policy.'; exit 1; }
+# Retain fingerprints across rollback. The software override is additionally
+# covered by the effective CESA value and the transaction's native file checks.
+digest=$(sed '/^rtorrent-preferences absent$/d; /^rtorrent-cesa-software /d' "$cfg_work/native" | sha256sum) || exit 1
+cfg_native=${digest%% *}
+if [ "$1" = read ]; then
+    cfg_revision
+    printf 'upload_kib\t%s\ndownload_kib\t%s\nlisten_port\t%s\n' \
+        "$torrent_upload" "$torrent_download" "$torrent_port"
+    printf 'listen_port_end\t%s\nbind_interface\t%s\nmax_connections\t%s\n' \
+        "$torrent_port_end" "$torrent_bind" "$torrent_max_connections"
+    printf 'dht_port\t%s\n' "$torrent_dht_port"
+    printf 'download_subdir\t%s\nupload_slots\t%s\ndownload_slots\t%s\nsession_subdir\t%s\ncesa\t%s\nautostart\t%s\n' \
+        "$torrent_subdir" "$torrent_upload_slots" "$torrent_download_slots" "$torrent_session_subdir" "$cesa" "$marker"
+    exit
+fi
+
+cfg_input "$fields"
+{
+    IFS= read -r torrent_upload
+    IFS= read -r torrent_download
+    IFS= read -r torrent_port
+    IFS= read -r torrent_port_end
+    IFS= read -r torrent_dht_port
+    IFS= read -r torrent_bind
+    IFS= read -r torrent_max_connections
+    IFS= read -r torrent_subdir
+    IFS= read -r torrent_upload_slots
+    IFS= read -r torrent_download_slots
+    IFS= read -r torrent_session_subdir
+    IFS= read -r cesa
+    IFS= read -r autostart
+} < "$cfg_work/values"
+policy_torrent_values && policy_torrent_preferences_values && policy_bool "$cesa" && policy_bool "$autostart" ||
+    policy_invalid 'Invalid bandwidth, listener port or rTorrent policy.'
+if address=$(policy_torrent_bind_address optional); then
+    :
+elif [ "$?" -eq 2 ]; then
+    policy_invalid 'The selected rTorrent interface has no active LAN lease.'
+else
+    policy_error 'Could not verify the active rTorrent interface.'
+fi
+if policy_torrent_peer_range "$address" "$service"; then
+    :
+elif [ "$?" -eq 2 ]; then
+    policy_invalid 'The rTorrent peer port is reserved or already in use.'
+else
+    policy_error 'Could not verify the rTorrent peer port.'
+fi
+if policy_torrent_dht_port "$address" "$service"; then
+    :
+elif [ "$?" -eq 2 ]; then
+    policy_invalid 'The rTorrent DHT port is already in use by another UDP socket.'
+else
+    policy_error 'Could not verify the rTorrent DHT port.'
+fi
+policy_torrent_session "$cfg_state" >/dev/null || policy_invalid 'Invalid managed session directory.'
+if [ "$cesa" = true ] && [ "$cesa_supported" = false ]; then
+    policy_error 'Questa immagine verifica i pezzi rTorrent in software.'
+    exit 1
+fi
+[ "$1" = apply ] || exit 0
+
+if [ "$torrent_upload:$torrent_download:$torrent_port" != 0:0:0 ] || [ -f "$cfg_work/old/1" ]; then
+    printf 'upload_kib\t%s\ndownload_kib\t%s\nlisten_port\t%s\n' \
+        "$torrent_upload" "$torrent_download" "$torrent_port" > "$cfg_work/new/1"
+fi
+if [ "$cesa" = true ]; then
+    printf '%s\n' enable > "$cfg_work/new/2"
+elif [ "$cesa_supported" = true ]; then
+    printf '%s\n' disable > "$cfg_work/new/5"
+else
+    for i in 2 5; do
+        if [ -f "$cfg_work/old/$i" ]; then
+            cp -- "$cfg_work/old/$i" "$cfg_work/new/$i"
+        fi
+    done
+fi
+if [ "$autostart" = true ]; then printf '%s\n' enable > "$cfg_work/new/3"; fi
+if [ "$torrent_subdir:$torrent_upload_slots:$torrent_download_slots:$torrent_port_end:$torrent_bind:$torrent_max_connections:$torrent_session_subdir:$torrent_dht_port" != :0:0:0:auto:0::0 ]; then
+    printf 'download_subdir\t%s\nupload_slots\t%s\ndownload_slots\t%s\n' \
+        "$torrent_subdir" "$torrent_upload_slots" "$torrent_download_slots" > "$cfg_work/new/4"
+    if [ "$torrent_port_end:$torrent_bind:$torrent_max_connections:$torrent_session_subdir:$torrent_dht_port" != 0:auto:0::0 ]; then
+        printf 'listen_port_end\t%s\nbind_interface\t%s\nmax_connections\t%s\nsession_subdir\t%s\n' \
+            "$torrent_port_end" "$torrent_bind" "$torrent_max_connections" "$torrent_session_subdir" >> "$cfg_work/new/4"
+        if [ "$torrent_dht_port" -ne 0 ]; then
+            printf 'dht_port\t%s\n' "$torrent_dht_port" >> "$cfg_work/new/4"
+        fi
+    fi
+fi
+mode=$("$service" config-active) || [ "$?" -eq 3 ] || exit 1
+case "$mode" in ''|managed) ;; *) exit 1 ;; esac
+cfg_apply

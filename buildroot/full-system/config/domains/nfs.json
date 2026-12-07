@@ -1,0 +1,11 @@
+{
+  "title": "NFS",
+  "description": "Export del volume dati a client IPv4 privati. L’accesso in scrittura richiede un volume RAID già autorizzato e montato in scrittura.",
+  "fields": [
+    {"key": "read_client", "label": "Client in lettura", "type": "string", "max_length": 15,
+      "description": "Un indirizzo IPv4 privato. Lascia vuoto per disabilitare l’export in lettura."},
+    {"key": "write_client", "label": "Client in scrittura", "type": "string", "max_length": 15,
+      "description": "Un indirizzo IPv4 privato. Lascia vuoto per disabilitare l’export in scrittura."},
+    {"key": "autostart", "label": "Avvia NFS all’accensione", "type": "boolean"}
+  ]
+}

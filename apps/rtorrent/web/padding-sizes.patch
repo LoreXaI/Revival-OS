@@ -1,0 +1,75 @@
+--- a/src/core/download.cc
++++ b/src/core/download.cc
+@@ -62,12 +62,22 @@
+          root.get_key("rtorrent_meta_download").has_key("revival_payload_locked");
+ }
+ 
++bool
++Download::is_padding_file(torrent::File* file) {
++  // The pinned Rakshasa padding backport uses bit 7 and keeps the File ABI.
++  return file->has_flags(1 << 7);
++}
++
+ Download::Download(download_type d) :
+   m_download(d),
+   m_hashFailed(false),
++  m_paddingBytes(0),
+ 
+   m_resumeFlags(~uint32_t()),
+   m_group(0) {
++  for (auto* file : *m_download.file_list())
++    if (is_padding_file(file))
++      m_paddingBytes += file->size_bytes();
+ 
+   m_download.info()->signal_tracker_success().push_back(std::bind(&Download::receive_tracker_msg, this, ""));
+   m_download.info()->signal_tracker_failed().push_back(std::bind(&Download::receive_tracker_msg, this, std::placeholders::_1));
+--- a/src/core/download.h
++++ b/src/core/download.h
+@@ -97,6 +97,8 @@
+ 
+   file_list_type*       file_list()                            { return m_download.file_list(); }
+   const file_list_type* c_file_list() const                    { return m_download.file_list(); }
++  uint64_t             padding_bytes() const                  { return m_paddingBytes; }
++  static bool          is_padding_file(torrent::File* file);
+ 
+   peer_list_type*       peer_list()                            { return m_download.peer_list(); }
+   const peer_list_type* c_peer_list() const                    { return m_download.peer_list(); }
+@@ -146,6 +148,7 @@
+   download_type       m_download;
+   bool                m_hashFailed;
+   std::string         m_message;
++  uint64_t            m_paddingBytes;
+   uint32_t            m_resumeFlags;
+   unsigned int        m_group;
+ };
+--- a/src/command_download.cc
++++ b/src/command_download.cc
+@@ -864,6 +864,9 @@
+ 
+   CMD2_DL         ("d.size_files",     CMD2_ON_FL(size_files));
+   CMD2_DL         ("d.size_bytes",     CMD2_ON_FL(size_bytes));
++  CMD2_DL         ("d.revival_padding_bytes", [](core::Download* d, const torrent::Object&) {
++    return int64_t(d->padding_bytes());
++  });
+   CMD2_DL         ("d.size_chunks",    CMD2_ON_FL(size_chunks));
+   CMD2_DL         ("d.chunk_size",     CMD2_ON_FL(chunk_size));
+   CMD2_DL         ("d.size_pex",       CMD2_ON_DL(size_pex));
+--- a/src/command_file.cc
++++ b/src/command_file.cc
+@@ -42,6 +42,7 @@
+ #include <torrent/data/file_list.h>
+ #include <torrent/data/file_list_iterator.h>
+ 
++#include "core/download.h"
+ #include "core/manager.h"
+ 
+ #include "globals.h"
+@@ -100,6 +101,8 @@
+ 
+ void
+ initialize_command_file() {
++  CMD2_ANY("revival.padding_sizes.available", [](rpc::target_type, const torrent::Object&) { return int64_t(1); });
++  CMD2_FILE("f.revival_padding",        std::bind(&core::Download::is_padding_file, std::placeholders::_1));
+   CMD2_FILE("f.is_created",             std::bind(&torrent::File::is_created, std::placeholders::_1));
+   CMD2_FILE("f.is_open",                std::bind(&torrent::File::is_open, std::placeholders::_1));
+ 

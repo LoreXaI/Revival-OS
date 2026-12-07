@@ -1,0 +1,47 @@
+#!/bin/sh
+# Stream a bounded copy of the system log over the existing administrative channel.
+set -eu
+
+log_directory=/run/revival-log
+usage() {
+    printf '%s\n' 'Usage: revival-log-snapshot [--persist]' >&2
+    exit 2
+}
+
+case "$#:${1:-}" in
+    0:|1:--persist) ;;
+    *) usage ;;
+esac
+if [ ! -r "$log_directory/messages" ]; then
+    printf '%s\n' 'System log unavailable. Run via the Revival administrative SSH session.' >&2
+    exit 1
+fi
+
+snapshot() {
+    for name in messages.1 messages.0 messages; do
+        path="$log_directory/$name"
+        if [ ! -L "$path" ] && [ -f "$path" ] && [ -r "$path" ]; then
+            printf '\n--- %s ---\n' "$name"
+            # Allow for the last message beyond the 128 KiB rotation threshold.
+            tail -c 132096 "$path"
+        fi
+    done
+}
+
+if [ "$#" -eq 0 ]; then
+    snapshot
+    exit
+fi
+
+/usr/sbin/revival-state require
+umask 077
+saved=/var/lib/revival-state/log
+[ ! -L "$saved" ] || exit 1
+mkdir -p -m 0700 "$saved"
+[ "$(LC_ALL=C ls -ldn "$saved" | awk 'NR == 1 {print $1 ":" $3 ":" $4}')" = drwx------:0:0 ] ||
+    exit 1
+temporary=$(mktemp "$saved/.snapshot.XXXXXX")
+trap 'rm -f -- "$temporary"' EXIT
+trap 'exit 1' HUP INT TERM
+snapshot >"$temporary"
+mv -fT -- "$temporary" "$saved/latest"

@@ -1,0 +1,172 @@
+#!/bin/sh
+# Publish one bounded, structured local storage event.
+set -eu
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+umask 077
+. /usr/lib/revival/storage-events-lib.sh
+
+case "$#:${1:-}" in
+    1:init) action=init ;;
+    1:clear-history)
+        action=clear
+        read -r revision || exit 2
+        [ "${#revision}" -eq 64 ] || exit 2
+        case "$revision" in *[!0-9a-f]*) exit 2 ;; esac ;;
+    3:info|3:warning|3:error)
+        action=append severity=$1 code=$2 message=$3
+        printf '%s\n' "$code" | grep -Eq '^[a-z][a-z0-9-]{0,31}$' || exit 2
+        printf '%s\n' "$message" | grep -Eq '^[A-Za-z0-9 ,.:_+%/()=-]{1,128}$' || exit 2
+        [ "$(printf '%s' "$message" | wc -l)" = 0 ] && [ "$(printf '%s' "$code" | wc -l)" = 0 ] ||
+            exit 2 ;;
+    *) exit 2 ;;
+esac
+guard_runtime || exit 1
+exec 8>"$runtime/event.lock"
+take_lock 8 3 || exit 1
+if [ "$action" = append ] && [ -e "$runtime/stopping" ]; then exit 0; fi
+if [ "$action" = clear ] && [ -e "$runtime/stopping" ]; then exit 1; fi
+
+directory=$state/storage-events
+persistent=$directory/history.tsv
+cache_loaded=$runtime/persistent-loaded
+clear_pending=$runtime/clear-pending
+
+state_directory() {
+    /usr/sbin/revival-state require >/dev/null 2>&1 || return 1
+    if [ ! -e "$directory" ] && [ ! -L "$directory" ]; then
+        mkdir -m 0700 -- "$directory" || return 1
+    fi
+    [ -d "$directory" ] && [ ! -L "$directory" ] &&
+        ls -ldn -- "$directory" | awk '$1=="drwx------" && $3==0 && $4==0 {ok=1} END {exit !ok}'
+}
+
+valid_history() {
+    private_file "$1" 10240 || return 1
+    awk -F '\t' '
+        NF!=4 || length($1)>14 || $1!~/^(0|[1-9][0-9]*)$/ ||
+        $2!~/^(info|warning|error)$/ || length($3)>32 || $3!~/^[a-z][a-z0-9-]*$/ ||
+        length($4)>128 || $4!~/^[A-Za-z0-9 ,.:_+%\/()=-]+$/ {bad=1}
+        END {exit (bad || NR>48)}' "$1"
+}
+
+history_revision() {
+    local sum
+    sum=$(sha256sum < "$1") || return 1
+    printf '%s\n' "${sum%% *}"
+}
+
+history_tmp=$(mktemp "$runtime/.history.XXXXXX")
+json_tmp=$(mktemp "$runtime/.json.XXXXXX")
+merged=$(mktemp "$runtime/.merged.XXXXXX")
+persistent_temp=
+cleanup() {
+    rm -f -- "$history_tmp" "$json_tmp" "$merged"
+    if [ -n "$persistent_temp" ]; then rm -f -- "$persistent_temp"; fi
+}
+trap cleanup EXIT
+trap 'exit 1' HUP INT TERM
+
+persist=false
+if state_directory; then
+    if [ ! -e "$persistent" ] && [ ! -L "$persistent" ]; then
+        persist=true
+    elif valid_history "$persistent"; then
+        persist=true
+        if [ ! -f "$cache_loaded" ]; then cat "$persistent" > "$merged"; fi
+    else
+        logger -p daemon.warning -t revival-storage-events 'Invalid persistent event history' || :
+    fi
+fi
+recovering=false
+if [ -e "$clear_pending" ] || [ -L "$clear_pending" ]; then
+    private_file "$clear_pending" 0 && [ "$persist" = true ] || exit 1
+    if [ -f "$persistent" ] && [ ! -s "$persistent" ]; then
+        # A previous clear reached p2 before publishing the replacement RAM history.
+        recovering=true
+    else
+        rm -f -- "$clear_pending"
+    fi
+fi
+
+if [ "$recovering" = false ] && { [ -e "$history" ] || [ -L "$history" ]; }; then
+    valid_history "$history" || exit 1
+    if [ "$action" = clear ]; then
+        [ "$(history_revision "$history")" = "$revision" ] || exit 3
+    fi
+    cat "$history" >> "$merged"
+fi
+if [ "$action" = clear ]; then
+    [ "$persist" = true ] && [ -f "$history" ] || exit 1
+fi
+if [ "$action" = append ]; then
+    now=$(date +%s)
+    case "$now" in ''|*[!0-9]*) exit 1 ;; esac
+    printf '%s\t%s\t%s\t%s\n' "$now" "$severity" "$code" "$message" >> "$merged"
+fi
+awk '!seen[$0]++' "$merged" | tail -n 48 > "$history_tmp"
+valid_history "$history_tmp" || exit 1
+published_revision=$(history_revision "$history_tmp")
+conflict=false
+if [ "$action" = clear ]; then
+    if [ "$recovering" = false ] && [ "$published_revision" != "$revision" ]; then
+        # State may have become available since the last published RAM sample.
+        # Publish that merged history for review before accepting another clear.
+        action=init conflict=true
+    else
+        : > "$history_tmp"
+        published_revision=$(history_revision "$history_tmp")
+    fi
+fi
+tail -n 32 "$history_tmp" | awk -F '\t' -v revision="$published_revision" '
+    BEGIN {printf "{\"schema\":1,\"revision\":\"%s\",\"events\":[", revision}
+    {
+        if ($3=="sata-errors") {
+            $2="info"; $3="scsi-counter-history"
+            prefix="Contatore SCSI storico da correlare ("
+            $4=prefix substr($4, 1, 127-length(prefix)) ")"
+        }
+        printf "%s{\"time\":%s,\"severity\":\"%s\",\"code\":\"%s\",\"message\":\"%s\"}", comma,$1,$2,$3,$4
+        comma=","
+    }
+    END {print "]}"}' > "$json_tmp"
+chmod 0644 "$json_tmp"
+if [ "$action" = clear ]; then
+    [ ! -d "$runtime/status.json" ] || exit 1
+    persistent_temp=$(mktemp "$directory/.events.XXXXXX")
+    : > "$clear_pending"
+    if ! mv -fT -- "$persistent_temp" "$persistent"; then
+        rm -f -- "$clear_pending"
+        exit 1
+    fi
+fi
+mv -fT -- "$history_tmp" "$history"
+mv -fT -- "$json_tmp" "$runtime/status.json"
+
+if [ "$action" = clear ] || [ "$recovering" = true ]; then
+    : > "$cache_loaded"
+    rm -f -- "$clear_pending"
+fi
+if [ "$persist" = true ] && [ "$action" != clear ]; then
+    if persistent_temp=$(mktemp "$directory/.events.XXXXXX") &&
+        cat "$history" > "$persistent_temp" && mv -fT -- "$persistent_temp" "$persistent"; then
+        : > "$cache_loaded"
+    else
+        logger -p daemon.warning -t revival-storage-events 'Storage event persistence unavailable' || :
+    fi
+fi
+if [ "$conflict" = true ]; then exit 3; fi
+if [ "$action" = append ]; then
+    case "$severity" in info) priority=notice ;; warning) priority=warning ;; error) priority=err ;; esac
+    logger -p "daemon.$priority" -t revival-storage-events -- "$code: $message" || :
+    if [ "$severity" != info ]; then
+        stamp=$(uptime_seconds) || exit 0
+        atomic_line "$runtime/lcd-alert" v1 "$stamp" "$severity" "$code"
+        chmod 0644 "$runtime/lcd-alert"
+    elif [ "$code" = raid-recovered ] || [ "$code" = space-recovered ]; then
+        previous=$(cat "$runtime/lcd-alert" 2>/dev/null) || previous=
+        case "$code:$previous" in
+            raid-recovered:'v1 '*raid-degraded|raid-recovered:'v1 '*raid-failed|space-recovered:'v1 '*space-low)
+                rm -f -- "$runtime/lcd-alert" ;;
+        esac
+    fi
+fi

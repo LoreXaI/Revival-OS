@@ -1,0 +1,33 @@
+#!/bin/sh
+set -eu
+
+domain=maintenance
+. /usr/libexec/revival/config/platform.sh
+. /usr/lib/revival/storage-settings.sh
+
+read_policy() {
+    local source fingerprint
+    source=$(storage_policy_source) || config_fail 'Invalid native maintenance policy.'
+    fingerprint=$(sha256sum "$source") || config_fail 'Maintenance policy not readable.'
+    printf '@native\t%s\n' "${fingerprint%% *}"
+    normalize_storage_settings "$source" || config_fail 'Invalid native maintenance values.'
+}
+
+read_candidate() {
+    candidate=$(normalize_storage_settings -) || config_invalid 'Invalid maintenance settings.'
+}
+
+case "$#:${1:-}" in
+    1:read) require_state; read_policy ;;
+    1:validate) read_candidate ;;
+    1:apply)
+        require_state
+        source=$(storage_policy_source) || config_fail 'Invalid native maintenance policy.'
+        cat "$source" | expect_native
+        read_candidate
+        stage_policy
+        printf '%s\n' "$candidate" > "$staging" &&
+            commit_policy "$storage_policy" || config_fail 'Could not persist maintenance settings.'
+        ;;
+    *) config_fail 'Invalid action.' ;;
+esac

@@ -1,0 +1,24 @@
+#!/bin/sh
+# Native mdadm --program adapter for the owned data array.
+set -eu
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+umask 077
+. /usr/lib/revival/storage-events-lib.sh
+. /usr/lib/revival/storage-topology.sh
+
+[ "$#" -ge 2 ] && [ "$#" -le 3 ] || exit 0
+guard_runtime && [ ! -e "$runtime/stopping" ] || exit 0
+private_file "$runtime/monitor-generation" 80 || exit 0
+read -r expected_boot expected_diskseq extra <"$runtime/monitor-generation" || exit 0
+[ -z "$extra" ] && [ "$expected_boot" = "$(cat "$boot")" ] &&
+    raid_identity && [ "$2" = "$dev/$array_name" ] &&
+    [ "$expected_diskseq" = "$(read_attribute "$array/diskseq")" ] || exit 0
+
+case "$1" in
+    Fail) exec "$notify" error raid-failed 'Guasto di un membro attivo del RAID1' ;;
+    DegradedArray) exec "$notify" warning raid-degraded 'Il RAID1 e degradato' ;;
+    DeviceDisappeared) exec "$notify" error raid-failed 'Il dispositivo RAID1 e scomparso' ;;
+    RebuildStarted) exec "$notify" info raid-sync-start 'Operazione di sincronizzazione RAID1 iniziata' ;;
+    RebuildFinished) exec "$notify" info raid-sync-finish 'Operazione di sincronizzazione RAID1 terminata' ;;
+    *) exit 0 ;;
+esac

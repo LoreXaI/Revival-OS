@@ -1,0 +1,35 @@
+# Collaudi
+
+La qualifica di Revival OS distingue il collaudo sul QNAP TS-419P+, le prove ARM926 in QEMU, il test degli asset in Firefox e le fixture locali. Per ogni risultato registra la versione o l'hash dell'artefatto, la configurazione provata e l'esito. Una stessa funzione può essere coperta in più ambienti, con prove diverse.
+
+La [scheda prestazioni](performance.md) raccoglie le misure di rete, storage, applicazioni e diagnosi SMART con le condizioni dei rispettivi banchi.
+
+| Ambiente | Cosa verifica | Riferimento |
+| --- | --- | --- |
+| **TS-419P+ fisico** | Avvio e riavvio ordinato, recupero dei servizi, RAID1 con due dischi e misure dei percorsi CESA sul Kirkwood. | [Risultati della RC25](rc25.md) |
+| **ARM926 in QEMU** | Avvio dell'immagine, aggiornamento e ritorno alla root precedente, account e servizi effettivi con dischi e rete del guest. | [Evidenze pubbliche della RC25](https://github.com/LoreXaI/Revival-OS/blob/main/docs/evidence/v1.0-rc25/README.md) |
+| **Firefox** | Navigazione, stato dei controlli, moduli e messaggi usando risposte API di fixture. Il test sugli asset estratti verifica anche che l'immagine contenga la dashboard generata con le funzionalità previste. | [test-settings.py](https://github.com/LoreXaI/Revival-OS/blob/main/ui/phase4/test-settings.py) |
+| **Host Linux** | Casi ripetibili con dati sintetici, errori controllati e processi sostitutivi per sensori, storage e servizi. | [Fixture automatizzate](#fixture-automatizzate) |
+
+## Fixture automatizzate
+
+| Area | Copertura | Fixture |
+| --- | --- | --- |
+| Aggiornamento di sistema | Avvio dal soccorso ARM926, convalida dell'immagine scritta, aggiornamento interrotto e rollback. Il percorso per le immagini esatte controlla anche p2 e GPT. | [test-usb-release-rescue-qemu.py](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/test-usb-release-rescue-qemu.py) |
+| HTTPS e amministrazione | API installate in ARM926, origine, ruolo, isolamento fra utente e amministratore, gestione dei log e concorrenza durante lo svuotamento. Per le sessioni con cookie il caso dedicato si seleziona con `--history-actions`. | [test-image-qemu.py](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/package/revival-lan-observer/test-image-qemu.py) · [test-web-auth-qemu.py](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/package/revival-lan-observer/test-web-auth-qemu.py) |
+| RAID e volumi | Dischi virtuali, modalità native MD, crescita, ricostruzione e operazioni selettive su volumi indipendenti. | [test-native-raid-modes-qemu.py](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/storage-layout/test-native-raid-modes-qemu.py) · [test-storage-volumes-qemu.py](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/storage-layout/test-storage-volumes-qemu.py) |
+| SFTP dati | OpenSSH in ARM926, porte, gruppi, chroot, trasferimento, revoca e ritorno del volume. | [test-sftp-data-qemu.py](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/remote-access/test-sftp-data-qemu.py) |
+| SMART, eventi e ventola | Stato e identità dei dischi, cache e protezione standby, retention e presa visione degli avvisi, isteresi e ritorno alla massima velocità quando un dato necessario non è valido. | [test-storage-health.py](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/test-storage-health.py) · [test-storage-events.py](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/storage-events/test-storage-events.py) · [test-adaptive-fan.py](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/thermal-autonomy/test-adaptive-fan.py) |
+| Applicazioni | Confinamento del daemon aMule, streaming diretto con richieste HTTP Range e riuso dei dati rTorrent con controllo dell'integrità e della concorrenza. | [aMule in QEMU](https://github.com/LoreXaI/Revival-OS/blob/main/apps/amule/test-runtime-qemu.py) · [Revival Media in QEMU](https://github.com/LoreXaI/Revival-OS/blob/main/apps/media/test-media-qemu.py) · [verifica del riuso rTorrent](https://github.com/LoreXaI/Revival-OS/blob/main/apps/rtorrent/web/test-rtorrent-reuse.py) |
+
+Dalla radice del repository si possono ripetere queste fixture locali con Python 3 e i programmi indicati nei relativi script.
+
+```sh
+python3 buildroot/full-system/storage-events/test-storage-events.py
+python3 buildroot/full-system/test-storage-health.py
+python3 buildroot/thermal-autonomy/test-adaptive-fan.py
+```
+
+Le prove Firefox richiedono anche `firefox` e `geckodriver`. Per il controllo di rilascio, passa `--public` con la directory degli asset web estratti dall'immagine finale. Per le fixture QEMU, consulta `--help` nella versione dello script che corrisponde al sorgente in prova. Usa immagini e dischi di laboratorio separati. [Test Firefox](https://github.com/LoreXaI/Revival-OS/blob/main/ui/phase4/test-settings.py) · [Profili di build](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/README.md)
+
+Le verifiche dei sensori tramite fixture simulano gli ingressi. I tempi di standby ATA, la risposta del PIC e il comportamento termico dipendono anche dai dischi, dal controller e dallo chassis. La qualifica fisica documentata riguarda il TS-419P+ e il suo RAID1 a due membri. [Perimetro fisico della RC25](rc25.md#perimetro-della-qualifica)

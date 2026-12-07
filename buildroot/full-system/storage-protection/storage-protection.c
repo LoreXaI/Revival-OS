@@ -1,0 +1,947 @@
+#define _GNU_SOURCE
+#include <ctype.h>
+#include <dirent.h>
+#include <errno.h>
+#include <fcntl.h>
+#include <jansson.h>
+#include <limits.h>
+#include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/file.h>
+#include <sys/random.h>
+#include <sys/stat.h>
+#include <sys/statvfs.h>
+#include <sys/sysmacros.h>
+#include <unistd.h>
+
+#define MAX_DISKS 4
+#define MAX_ARRAYS 8
+#define MAX_VOLUMES 8
+#define RUN "/run/revival-storage-protection"
+#define STATE "/var/lib/revival-state"
+#define ALERT "/run/revival-storage-events/active-alert"
+#define PRIMARY "/srv/revival/data"
+#define VOLUMES "/srv/revival/volumes/"
+#define CACHE "/run/revival-storage-health/protection-input"
+
+struct disk {
+    unsigned long long seq;
+    long long at, count, previous_at;
+    int temp, bay, threshold, hits;
+    bool spinning, fresh, hot, timeout_increased;
+    char name[12], fw[16], health[16], identity[65];
+};
+
+struct array {
+    char name[32], level[16], state[20], dev[24], action[16];
+    int missing, remaining, failed_disks;
+    unsigned members, disk_mask;
+    const char *availability;
+};
+
+struct volume {
+    char mount[80], device[32], dev[24];
+    const char *availability;
+    int use;
+};
+
+struct override {
+    char id[65];
+    int critical;
+};
+
+struct settings {
+    bool shutdown;
+    int critical;
+    struct override overrides[MAX_DISKS];
+};
+
+struct alert {
+    const char *code, *subject;
+    int priority, bay;
+};
+
+static const char *fixture="";
+static long long now;
+static long long capacity_interval;
+static struct disk disks[MAX_DISKS];
+static struct array arrays[MAX_ARRAYS];
+static struct volume volumes[MAX_VOLUMES];
+static size_t disks_count, arrays_count, volumes_count;
+
+static bool located(char *path, size_t size, const char *relative)
+{
+    int n=snprintf(path,size,"%s%s",fixture,relative);
+    return n>=0 && (size_t)n<size;
+}
+
+static FILE *open_input(const char *relative)
+{
+    char path[PATH_MAX];
+    if (!located(path,sizeof(path),relative))
+        return NULL;
+    int fd=open(path,O_RDONLY|O_CLOEXEC|O_NOFOLLOW|O_NONBLOCK);
+    if (fd<0)
+        return NULL;
+    FILE *stream=fdopen(fd,"r");
+    if (!stream)
+        close(fd);
+    return stream;
+}
+
+static bool value(const char *relative,char *out,size_t size)
+{
+    FILE *file=open_input(relative);
+    if (!file)
+        return false;
+    bool read_ok=fgets(out,size,file)!=NULL;
+    fclose(file);
+    if (!read_ok)
+        return false;
+    char *end=strchr(out,'\n');
+    if (!end)
+        return false;
+    *end='\0';
+    return true;
+}
+
+static bool exists(const char *relative)
+{
+    char path[PATH_MAX];
+    struct stat status;
+    return located(path,sizeof(path),relative) && lstat(path,&status)==0;
+}
+
+static long long numeric(const char *text)
+{
+    if (!*text || strspn(text,"0123456789")!=strlen(text))
+        return -1;
+    errno=0;
+    long long n=strtoll(text,NULL,10);
+    return errno ? -1 : n;
+}
+
+static long long read_number(const char *relative)
+{
+    char line[48];
+    return value(relative,line,sizeof(line)) ? numeric(line) : -1;
+}
+
+static bool same(const char *a,const char *b)
+{
+    return strcmp(a,b)==0;
+}
+
+static bool hex_id(const char *id,size_t size)
+{
+    return strlen(id)==size && strspn(id,"0123456789abcdef")==size;
+}
+
+static bool safe_word(const char *word)
+{
+    return *word && strspn(word,"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_-")==strlen(word);
+}
+
+static bool disk_name(const char *name)
+{
+    return strncmp(name,"sd",2)==0 && strlen(name)>=3 && strlen(name)<=5 &&
+        strspn(name+2,"abcdefghijklmnopqrstuvwxyz")==strlen(name+2);
+}
+
+static bool valid_threshold(long long value)
+{
+    return value>=45 && value<=60;
+}
+
+/* The configuration adapter and evaluator use the same canonical record. */
+static bool parse_policy(FILE *file, struct settings *out)
+{
+    char line[384], enabled[8], token[MAX_DISKS][72], extra;
+    int critical;
+    if (!file || !fgets(line,sizeof(line),file) || !strchr(line,'\n') || fgetc(file)!=EOF ||
+        sscanf(line,"v1 %7s %d %71s %71s %71s %71s %c",enabled,&critical,
+            token[0],token[1],token[2],token[3],&extra)!=6 ||
+        !(same(enabled,"true") || same(enabled,"false")) || !valid_threshold(critical))
+        return false;
+    struct settings result={.shutdown=same(enabled,"true"),.critical=critical};
+    for (size_t i=0;i<MAX_DISKS;i++) {
+        if (same(token[i],"-"))
+            continue;
+        char *separator=strchr(token[i],':');
+        if (!separator)
+            return false;
+        *separator='\0';
+        long long override=numeric(separator+1);
+        if (!hex_id(token[i],64) || !valid_threshold(override))
+            return false;
+        for (size_t j=0;j<i;j++)
+            if (same(result.overrides[j].id,token[i]))
+                return false;
+        strcpy(result.overrides[i].id,token[i]);
+        result.overrides[i].critical=(int)override;
+    }
+    *out=result;
+    return true;
+}
+
+static struct settings read_policy(void)
+{
+    struct settings settings={.critical=55};
+    FILE *file=open_input(STATE "/storage-protection");
+    if (file) {
+        struct stat st;
+        if (fstat(fileno(file),&st)==0 && S_ISREG(st.st_mode) && st.st_uid==geteuid() &&
+            (st.st_mode&0777)==0600 && st.st_nlink==1 && st.st_size<=384)
+            parse_policy(file,&settings);
+        fclose(file);
+    }
+    return settings;
+}
+
+static bool disk_identity(const char *name,unsigned long long seq)
+{
+    char relative[128], actual[PATH_MAX], path[PATH_MAX];
+    snprintf(relative,sizeof(relative),"/sys/class/block/%s",name);
+    if (!located(path,sizeof(path),relative) || !realpath(path,actual) ||
+        strstr(actual,"/usb") || strstr(actual,"/virtual/"))
+        return false;
+    if (!*fixture && !strstr(actual,"/ata"))
+        return false;
+    snprintf(relative,sizeof(relative),"/sys/class/block/%s/diskseq",name);
+    long long observed=read_number(relative);
+    return observed>0 && (unsigned long long)observed==seq;
+}
+
+static void selected_alert(struct alert *alert,int priority,const char *code,int bay,const char *subject)
+{
+    if (priority>alert->priority ||
+        (priority==alert->priority && strcmp(subject,alert->subject)<0))
+        *alert=(struct alert){code,subject,priority,bay};
+}
+
+static const char *severity(int priority)
+{
+    return priority>=60 ? "error" : priority>=25 ? "warning" : "info";
+}
+
+static void disk_observations(const struct settings *settings)
+{
+    FILE *file=open_input(CACHE);
+    if (!file)
+        return;
+    char line[256];
+    if (!fgets(line,sizeof(line),file)) {
+        fclose(file);
+        return;
+    }
+    line[strcspn(line,"\n")]='\0';
+    long long published=numeric(line);
+    if (published<0 || published>now || now-published>330) {
+        fclose(file);
+        return;
+    }
+    while (disks_count<MAX_DISKS && fgets(line,sizeof(line),file)) {
+        struct disk d={.count=-1,.previous_at=-1};
+        char power[24], at[16], temp[8], bay[8], extra;
+        if (sscanf(line,"%llu %11s %23s %15s %7s %15s %15s %7s %64s %c",
+                &d.seq,d.name,power,at,temp,d.fw,d.health,bay,d.identity,&extra)!=9 ||
+            !disk_name(d.name) || !safe_word(d.fw) || !safe_word(d.health) ||
+            !(hex_id(d.identity,64) || same(d.identity,"-")) || !disk_identity(d.name,d.seq))
+            continue;
+        bool duplicate=false;
+        for (size_t i=0;i<disks_count;i++)
+            if (d.seq==disks[i].seq || same(d.name,disks[i].name))
+                duplicate=true;
+        if (duplicate)
+            continue;
+        d.at=numeric(at);
+        long long temperature=numeric(temp), location=numeric(bay);
+        d.temp=temperature>=1 && temperature<=100 ? (int)temperature : -1;
+        d.bay=location>=1 && location<=4 ? (int)location : 0;
+        d.spinning=same(power,"spinning");
+        d.fresh=d.spinning && d.at>=0 && d.at<=published && now-d.at<=300;
+        d.threshold=settings->critical;
+        for (size_t i=0;i<MAX_DISKS;i++)
+            if (same(d.identity,settings->overrides[i].id))
+                d.threshold=settings->overrides[i].critical;
+        char name[128];
+        snprintf(name,sizeof(name),"/sys/class/block/%s/device/iotmo_cnt",d.name);
+        d.count=read_number(name);
+        disks[disks_count++]=d;
+    }
+    fclose(file);
+}
+
+static int nominal_tolerance(const struct array *array)
+{
+    if (same(array->level,"raid1"))
+        return array->members>=2 ? (int)array->members-1 : -1;
+    if (same(array->level,"raid0"))
+        return 0;
+    if (same(array->level,"raid5"))
+        return 1;
+    if (same(array->level,"raid6"))
+        return 2;
+    if (!same(array->level,"raid10"))
+        return -1;
+    char path[128];
+    snprintf(path,sizeof(path),"/sys/class/block/%s/md/layout",array->name);
+    long long layout=read_number(path);
+    /* Only the near-only layout has a simple conservative minimum. */
+    if (layout<0 || (layout>>8)!=1 || (layout&255)<2 || (layout&255)>(int)array->members)
+        return -1;
+    return (int)(layout&255)-1;
+}
+
+static void array_observations(void)
+{
+    char directory[PATH_MAX];
+    if (!located(directory,sizeof(directory),"/sys/class/block"))
+        return;
+    DIR *folder=opendir(directory);
+    if (!folder)
+        return;
+    struct dirent *entry;
+    while ((entry=readdir(folder)) && arrays_count<MAX_ARRAYS) {
+        if (strlen(entry->d_name)>=sizeof(arrays[0].name) || !safe_word(entry->d_name))
+            continue;
+        struct array a={.missing=-1,.remaining=-1,.availability="unmounted"};
+        strcpy(a.name,entry->d_name);
+        char path[128];
+        snprintf(path,sizeof(path),"/sys/class/block/%s/md/level",a.name);
+        if (!value(path,a.level,sizeof(a.level)) || !safe_word(a.level))
+            continue;
+        snprintf(path,sizeof(path),"/sys/class/block/%s/dev",a.name);
+        if (!value(path,a.dev,sizeof(a.dev)) || strspn(a.dev,"0123456789:")!=strlen(a.dev))
+            continue;
+        snprintf(path,sizeof(path),"/sys/class/block/%s/md/array_state",a.name);
+        if (!value(path,a.state,sizeof(a.state)) || !safe_word(a.state))
+            strcpy(a.state,"unknown");
+        snprintf(path,sizeof(path),"/sys/class/block/%s/md/sync_action",a.name);
+        if (!value(path,a.action,sizeof(a.action)) || !safe_word(a.action))
+            strcpy(a.action,"unknown");
+        snprintf(path,sizeof(path),"/sys/class/block/%s/md/raid_disks",a.name);
+        long long members=read_number(path);
+        if (members>=1 && members<=MAX_ARRAYS)
+            a.members=(unsigned)members;
+        snprintf(path,sizeof(path),"/sys/class/block/%s/md/degraded",a.name);
+        long long missing=read_number(path);
+        if (missing>=0 && missing<=MAX_ARRAYS)
+            a.missing=(int)missing;
+        else if (same(a.level,"raid0") && !same(a.state,"inactive"))
+            a.missing=0;
+        int tolerance=nominal_tolerance(&a);
+        if (tolerance>=0 && a.missing>=0)
+            a.remaining=a.missing>=tolerance ? 0 : tolerance-a.missing;
+        arrays[arrays_count++]=a;
+    }
+    closedir(folder);
+}
+
+static struct array *find_array(const char *device)
+{
+    for (size_t i=0;i<arrays_count;i++)
+        if (same(arrays[i].dev,device))
+            return &arrays[i];
+    return NULL;
+}
+
+static bool volume_path(const char *path)
+{
+    if (same(path,PRIMARY))
+        return true;
+    if (strncmp(path,VOLUMES,strlen(VOLUMES))!=0)
+        return false;
+    const char *id=path+strlen(VOLUMES);
+    return strlen(id)==36 && strspn(id,"0123456789abcdef-")==36;
+}
+
+static bool option(const char *options,const char *name)
+{
+    size_t n=strlen(name);
+    for (const char *position=options; position; ) {
+        if (strncmp(position,name,n)==0 && (position[n]=='\0' || position[n]==','))
+            return true;
+        position=strchr(position,',');
+        if (position)
+            position++;
+    }
+    return false;
+}
+
+static void add_offline(const char *path)
+{
+    if (volumes_count>=MAX_VOLUMES)
+        return;
+    for (size_t i=0;i<volumes_count;i++)
+        if (same(volumes[i].mount,path))
+            return;
+    struct volume *v=&volumes[volumes_count++];
+    snprintf(v->mount,sizeof(v->mount),"%s",path);
+    v->availability="unmounted";
+    v->use=-1;
+}
+
+static void volume_observations(void)
+{
+    FILE *file=open_input("/proc/self/mountinfo");
+    char line[2048];
+    if (file) {
+        while (volumes_count<MAX_VOLUMES && fgets(line,sizeof(line),file)) {
+            char device[24], root[64], mount[80], flags[128], super[128];
+            char *separator=strstr(line," - ext4 ");
+            if (!separator || sscanf(line,"%*u %*u %23s %63s %79s %127s",device,root,mount,flags)!=4 ||
+                sscanf(separator," - ext4 %*s %127s",super)!=1 ||
+                !same(root,"/") || !volume_path(mount))
+                continue;
+            struct volume *v=&volumes[volumes_count++];
+            strcpy(v->mount,mount);
+            strcpy(v->dev,device);
+            v->availability=option(flags,"rw") && option(super,"rw") ? "read-write" : "read-only";
+            v->use=-1;
+            struct array *a=find_array(device);
+            if (a) {
+                strcpy(v->device,a->name);
+                a->availability=v->availability;
+            } else {
+                char path[PATH_MAX], relative[64], resolved[PATH_MAX];
+                snprintf(relative,sizeof(relative),"/sys/dev/block/%s",device);
+                if (located(path,sizeof(path),relative) && realpath(path,resolved)) {
+                    const char *name=strrchr(resolved,'/');
+                    if (name && safe_word(name+1) && strlen(name+1)<sizeof(v->device))
+                        strcpy(v->device,name+1);
+                }
+            }
+        }
+        fclose(file);
+    }
+    if (exists(STATE "/raid-startup"))
+        add_offline(PRIMARY);
+    char path[PATH_MAX];
+    if (!located(path,sizeof(path),STATE "/storage-volumes"))
+        return;
+    DIR *registry=opendir(path);
+    if (!registry)
+        return;
+    struct dirent *entry;
+    while ((entry=readdir(registry)) && volumes_count<MAX_VOLUMES) {
+        if (strlen(entry->d_name)!=36 || strspn(entry->d_name,"0123456789abcdef-")!=36)
+            continue;
+        char mount[80];
+        snprintf(mount,sizeof(mount),VOLUMES "%.36s",entry->d_name);
+        add_offline(mount);
+    }
+    closedir(registry);
+}
+
+static bool member_of(const struct disk *disk,const struct array *array)
+{
+    char relative[128], directory[PATH_MAX];
+    snprintf(relative,sizeof(relative),"/sys/class/block/%.31s/slaves",array->name);
+    if (!located(directory,sizeof(directory),relative))
+        return false;
+    DIR *folder=opendir(directory);
+    if (!folder)
+        return false;
+    struct dirent *entry;
+    bool member=false;
+    size_t prefix=strlen(disk->name);
+    while ((entry=readdir(folder))) {
+        const char *name=entry->d_name;
+        if (!strncmp(name,disk->name,prefix) &&
+            (!name[prefix] || (name[prefix]>='1' && name[prefix]<='9' &&
+                 strspn(name+prefix,"0123456789")==strlen(name+prefix)))) {
+            member=true;
+            break;
+        }
+    }
+    closedir(folder);
+    return member;
+}
+
+static bool publish(const char *relative,const char *buffer,mode_t mode)
+{
+    char path[PATH_MAX], temp[PATH_MAX];
+    if (!located(path,sizeof(path),relative))
+        return false;
+    int n=snprintf(temp,sizeof(temp),"%s.XXXXXX",path);
+    if (n<0 || (size_t)n>=sizeof(temp))
+        return false;
+    int fd=mkstemp(temp);
+    if (fd<0)
+        return false;
+    size_t length=strlen(buffer);
+    bool okay=write(fd,buffer,length)==(ssize_t)length && fchmod(fd,mode)==0;
+    int closed=close(fd);
+    if (okay && closed==0 && rename(temp,path)==0)
+        return true;
+    unlink(temp);
+    return false;
+}
+
+static void remove_runtime(const char *relative)
+{
+    char path[PATH_MAX];
+    if (located(path,sizeof(path),relative))
+        unlink(path);
+}
+
+static bool directory_ready(const char *relative)
+{
+    char path[PATH_MAX];
+    struct stat st;
+    if (!located(path,sizeof(path),relative))
+        return false;
+    if (mkdir(path,0755)==0) {
+        if (chmod(path,0755)<0)
+            return false;
+    } else if (errno!=EEXIST) {
+        return false;
+    }
+    return lstat(path,&st)==0 && S_ISDIR(st.st_mode) && st.st_uid==geteuid() && (st.st_mode&07777)==0755;
+}
+
+static json_t *history_read(void)
+{
+    FILE *file=open_input(RUN "/history");
+    if (!file)
+        return NULL;
+    char line[4096];
+    json_t *history=fgets(line,sizeof(line),file) && fgetc(file)==EOF ?
+        json_loads(line,JSON_REJECT_DUPLICATES,NULL) : NULL;
+    fclose(file);
+    return history;
+}
+
+static void disk_history(struct disk *disk,json_t *previous)
+{
+    const char *identity=json_string_value(json_object_get(previous,"identity"));
+    if (!identity || !same(identity,disk->identity) ||
+        json_integer_value(json_object_get(previous,"threshold"))!=disk->threshold)
+        return;
+    disk->previous_at=json_integer_value(json_object_get(previous,"at"));
+    disk->hits=(int)json_integer_value(json_object_get(previous,"hits"));
+    disk->hot=json_is_true(json_object_get(previous,"hot"));
+    long long previous_count=json_integer_value(json_object_get(previous,"count"));
+    disk->timeout_increased=disk->count>=0 && previous_count>=0 &&
+        (disk->count>previous_count || (disk->count==previous_count &&
+        json_is_true(json_object_get(previous,"timeouts"))));
+}
+
+static bool observe_heat(struct disk *disk)
+{
+    if (!disk->fresh || disk->temp<0)
+        return false;
+    if (disk->temp>=disk->threshold-5)
+        disk->hot=true;
+    else if (disk->temp<=disk->threshold-8)
+        disk->hot=false;
+    if (disk->temp<disk->threshold) {
+        disk->hits=0;
+        return false;
+    }
+    if (!disk->hits || disk->at-disk->previous_at>600) {
+        disk->hits=1;
+        disk->previous_at=disk->at;
+    } else {
+        const int interval=disk->temp>=disk->threshold+5 ? 30 : 60;
+        if (disk->at-disk->previous_at>=interval) {
+            disk->hits=2;
+            disk->previous_at=disk->at;
+        }
+    }
+    return disk->hits>=2 && now-disk->at<=90;
+}
+
+static void remember_disk(json_t *history,const struct disk *disk,const char *key)
+{
+    json_object_set_new(history,key,json_pack("{s:s,s:s,s:s,s:s,s:i,s:i,s:I,s:i,s:b,s:I,s:b}",
+        "identity",disk->identity,"device",disk->name,"firmware",disk->fw,"health",disk->health,"bay",disk->bay,
+        "threshold",disk->threshold,"at",(json_int_t)disk->previous_at,
+        "hits",disk->hits,"hot",disk->hot,"count",(json_int_t)disk->count,"timeouts",disk->timeout_increased));
+}
+
+static void retain_disk_warnings(json_t *previous)
+{
+    const char *key;
+    json_t *record;
+    json_object_foreach(previous,key,record) {
+        if (disks_count>=MAX_DISKS)
+            break;
+        bool hot=json_is_true(json_object_get(record,"hot"));
+        const char *fw=json_string_value(json_object_get(record,"firmware"));
+        const char *health=json_string_value(json_object_get(record,"health"));
+        if (!hot && !(fw && same(fw,"failed")) && !(health &&
+            (same(health,"critical") || same(health,"degrading") || same(health,"attention"))))
+            continue;
+        long long sequence=numeric(key);
+        const char *name=json_string_value(json_object_get(record,"device"));
+        const char *identity=json_string_value(json_object_get(record,"identity"));
+        if (sequence<=0 || !name || !identity || !disk_name(name) ||
+            !(hex_id(identity,64) || same(identity,"-")) || !disk_identity(name,(unsigned long long)sequence))
+            continue;
+        bool seen=false;
+        for (size_t i=0;i<disks_count;i++)
+            if (disks[i].seq==(unsigned long long)sequence)
+                seen=true;
+        if (!seen) {
+            struct disk retained={.seq=(unsigned long long)sequence,.at=-1,.temp=-1,.count=-1,.hot=hot,
+                .threshold=(int)json_integer_value(json_object_get(record,"threshold")),
+                .bay=(int)json_integer_value(json_object_get(record,"bay"))};
+            strcpy(retained.name,name);
+            strcpy(retained.identity,identity);
+            snprintf(retained.fw,sizeof(retained.fw),"%.15s",fw ? fw : "unknown");
+            snprintf(retained.health,sizeof(retained.health),"%.15s",health ? health : "unknown");
+            disks[disks_count++]=retained;
+        }
+    }
+}
+
+static bool json_publish(const char *path,json_t *object,mode_t mode)
+{
+    char *text=json_dumps(object,JSON_COMPACT|JSON_ENSURE_ASCII);
+    if (!text)
+        return false;
+    bool okay=publish(path,text,mode);
+    free(text);
+    return okay;
+}
+
+static void notify(const struct alert *alert,bool change)
+{
+    if (!change || *fixture)
+        return;
+    pid_t pid=fork();
+    if (pid==0) {
+        const char *const command[]={"/usr/libexec/revival/storage-event",severity(alert->priority),
+            alert->code,"Condizione rilevata dalla protezione storage",NULL};
+        execv(command[0],(char *const *)command);
+        _exit(127);
+    }
+}
+
+static void publish_alert(const struct alert *alert,json_t *history,json_t *previous)
+{
+    if (!alert->code) {
+        remove_runtime(ALERT);
+        return;
+    }
+    char key[96];
+    snprintf(key,sizeof(key),"%s:%s:%d:%.42s",alert->code,severity(alert->priority),alert->bay,alert->subject);
+    const char *previous_key=json_string_value(json_object_get(previous,"alert"));
+    const char *previous_id=json_string_value(json_object_get(previous,"alert_id"));
+    char id[33];
+    bool reuse=previous_key && same(previous_key,key) && previous_id && hex_id(previous_id,32);
+    if (reuse) {
+        strcpy(id,previous_id);
+    } else {
+        unsigned char bytes[16];
+        if (getrandom(bytes,sizeof(bytes),GRND_NONBLOCK)!=(ssize_t)sizeof(bytes))
+            return;
+        for (size_t i=0;i<sizeof(bytes);i++)
+            snprintf(id+i*2,3,"%02x",(unsigned)bytes[i]);
+    }
+    json_object_set_new(history,"alert",json_string(key));
+    json_object_set_new(history,"alert_id",json_string(id));
+    char location[8]="-", line[128];
+    if (alert->bay)
+        snprintf(location,sizeof(location),"%d",alert->bay);
+    snprintf(line,sizeof(line),"v2 %lld %s %s %s %s\n",now,severity(alert->priority),alert->code,location,id);
+    if (publish(ALERT,line,0644))
+        notify(alert,!reuse);
+}
+
+static int capacity(const struct volume *volume)
+{
+    if (!same(volume->mount,PRIMARY) || same(volume->availability,"unmounted"))
+        return -1;
+    char line[96], generation[24], extra, path[128];
+    long long stamp;
+    int used;
+    if (!*volume->device || !value("/run/revival-storage-events/protection-capacity",line,sizeof(line)) ||
+        sscanf(line,"%23s %lld %d %c",generation,&stamp,&used,&extra)!=3 ||
+        stamp<0 || stamp>now || now-stamp>3600 || used<0 || used>100)
+        return -1;
+    snprintf(path,sizeof(path),"/sys/class/block/%s/diskseq",volume->device);
+    long long current=read_number(path);
+    return current>=0 && current==numeric(generation) ? used : -1;
+}
+
+static int additional_capacity(const struct volume *v,json_t *previous,json_t *history)
+{
+    if (same(v->availability,"unmounted"))
+        return -1;
+    struct array *array=find_array(v->dev);
+    if (!array)
+        return -1;
+    char path[128];
+    snprintf(path,sizeof(path),"/sys/class/block/%.31s/diskseq",array->name);
+    long long sequence=read_number(path), sampled=-1;
+    if (sequence<=0)
+        return -1;
+    json_t *saved=json_object_get(previous,v->mount);
+    int used=-1;
+    if (json_integer_value(json_object_get(saved,"sequence"))==sequence) {
+        sampled=json_integer_value(json_object_get(saved,"sampled"));
+        used=(int)json_integer_value(json_object_get(saved,"used"));
+    }
+    if (capacity_interval && !*fixture && (sampled<0 || now-sampled>=capacity_interval)) {
+        bool spinning=false;
+        for (size_t i=0;i<disks_count;i++) {
+            if ((array->disk_mask & (1U<<i)) && disks[i].fresh && now-disks[i].at<=90)
+                spinning=true;
+        }
+        unsigned int major_no, minor_no;
+        struct stat st;
+        struct statvfs stats;
+        if (spinning && sscanf(array->dev,"%u:%u",&major_no,&minor_no)==2) {
+            int fd=open(v->mount,O_PATH|O_CLOEXEC|O_NOFOLLOW|O_DIRECTORY);
+            if (fd>=0) {
+                if (fstat(fd,&st)==0 && st.st_dev==makedev(major_no,minor_no) &&
+                    fstatvfs(fd,&stats)==0 && stats.f_blocks>0 && stats.f_bfree<=stats.f_blocks) {
+                    unsigned long long allocated=stats.f_blocks-stats.f_bfree;
+                    double usable=(double)allocated+stats.f_bavail;
+                    if (usable>0) {
+                        double percent=100.0*(double)allocated/usable;
+                        used=(int)percent+((int)percent<percent);
+                        sampled=now;
+                    }
+                }
+                close(fd);
+            }
+        }
+    }
+    if (used<0 || used>100 || sampled<0 || sampled>now)
+        return -1;
+    json_object_set_new(history,v->mount,json_pack("{s:I,s:I,s:i}",
+        "sequence",(json_int_t)sequence,"sampled",(json_int_t)sampled,"used",used));
+    return now-sampled<=3600 ? used : -1;
+}
+
+static json_t *volume_status(const struct volume *volume,const char *media_root)
+{
+    json_t *services=json_array();
+    if (same(volume->mount,PRIMARY)) {
+        static const char *const dependencies[]={"smb","nfs","rtorrent","amule"};
+        for (size_t i=0;i<sizeof(dependencies)/sizeof(dependencies[0]);i++)
+            json_array_append_new(services,json_string(dependencies[i]));
+    }
+    if (same(volume->mount,media_root))
+        json_array_append_new(services,json_string("media"));
+    return json_pack("{s:s,s:s,s:s,s:o,s:o}","mountpoint",volume->mount,"device",volume->device,
+        "availability",volume->availability,"used_percent",volume->use>=0 ? json_integer(volume->use) : json_null(),
+        "services",services);
+}
+
+static bool partition_of(const char *device,const char *disk)
+{
+    size_t length=strlen(disk);
+    return !strncmp(device,disk,length) && (!device[length] ||
+        (isdigit((unsigned char)device[length]) &&
+         strspn(device+length,"0123456789")==strlen(device+length)));
+}
+
+static void evaluate(void)
+{
+    json_auto_t *previous=history_read(), *history=json_object();
+    json_t *array_info=json_array(),*volume_info=json_array();
+    const struct settings settings=read_policy();
+    struct alert alert={0};
+    bool cooling=false, thermal_pause=false, hottest_confirmed=false;
+    bool primary_stop=false, full=false, indexing_hold=false;
+    bool manual_hold=exists(STATE "/storage-layout-hold") ||
+        exists(STATE "/storage-layout-integrity-pending");
+    disk_observations(&settings);
+    retain_disk_warnings(previous);
+    array_observations();
+    volume_observations();
+    char media_root[80]="";
+    value("/run/revival-media/published-mountpoint",media_root,sizeof(media_root));
+
+    for (size_t i=0;i<arrays_count;i++) {
+        struct array *a=&arrays[i];
+        for (size_t j=0;j<disks_count;j++) {
+            const struct disk *disk=&disks[j];
+            if (member_of(disk,a)) {
+                a->disk_mask|=1U<<j;
+                if (same(disk->fw,"failed"))
+                    a->failed_disks++;
+            }
+        }
+        if (a->missing>0)
+            selected_alert(&alert,a->remaining==0 ? 62 : 45,"raid-degraded",0,a->name);
+        else if (same(a->action,"recover") || same(a->action,"resync") || same(a->action,"reshape"))
+            selected_alert(&alert,10,"raid-rebuild",0,a->name);
+        json_array_append_new(array_info,json_pack("{s:s,s:s,s:s,s:s,s:o,s:o,s:s,s:i}",
+            "name",a->name,"level",a->level,"state",a->state,"sync_action",a->action,
+            "missing",a->missing>=0 ? json_integer(a->missing) : json_null(),
+            "tolerance_remaining",a->remaining>=0 ? json_integer(a->remaining) : json_null(),
+            "availability",a->availability,"smart_failed_members",a->failed_disks));
+    }
+    for (size_t i=0;i<volumes_count;i++) {
+        struct volume *v=&volumes[i];
+        bool primary=same(v->mount,PRIMARY);
+        v->use=primary ? capacity(v) : additional_capacity(v,previous,history);
+        char path[128];
+        snprintf(path,sizeof(path),"/sys/fs/ext4/%s/errors_count",v->device);
+        if (*v->device && read_number(path)>0)
+            selected_alert(&alert,65,"ext4-errors",0,v->mount);
+        if (same(v->availability,"read-only") ||
+             (primary && !manual_hold && same(v->availability,"unmounted") &&
+                exists("/run/revival-supervision/snapshot"))) {
+            selected_alert(&alert,72,"filesystem-unavailable",0,v->mount);
+            if (primary && !manual_hold)
+                primary_stop=true;
+            if (same(v->mount,media_root))
+                indexing_hold=true;
+        }
+        if (v->use>=99) {
+            selected_alert(&alert,64,"volume-full",0,v->mount);
+            if (primary) full=true;
+            if (same(v->mount,media_root)) indexing_hold=true;
+        } else if (v->use>=0 && primary) {
+            char previous_space[96];
+            if (value("/run/revival-storage-events/space",previous_space,sizeof(previous_space)) &&
+                strstr(previous_space," warning"))
+                selected_alert(&alert,42,"volume-full",0,v->mount);
+        }
+        json_array_append_new(volume_info,volume_status(v,media_root));
+    }
+
+    for (size_t i=0;i<disks_count;i++) {
+        struct disk *disk=&disks[i];
+        char key[24];
+        snprintf(key,sizeof(key),"%llu",disk->seq);
+        disk_history(disk,json_object_get(previous,key));
+        if (observe_heat(disk)) hottest_confirmed=true;
+        if (disk->hot) {
+            cooling=true;
+            thermal_pause=true;
+            selected_alert(&alert,80,"heat",disk->bay,disk->name);
+        } else if (disk->fresh && disk->temp>=disk->threshold-10) {
+            cooling=true;
+            selected_alert(&alert,53,"heat",disk->bay,disk->name);
+        }
+        bool redundant=true, primary=false, on_array=false;
+        bool primary_on_disk=false;
+        for (size_t v=0;v<volumes_count;v++)
+            if (same(volumes[v].mount,PRIMARY) && partition_of(volumes[v].device,disk->name))
+                primary_on_disk=true;
+        for (size_t j=0;j<arrays_count;j++) {
+            const struct array *array=&arrays[j];
+            if (!(array->disk_mask & (1U<<i))) continue;
+            on_array=true;
+            if (array->remaining<=0 || array->remaining<array->failed_disks ||
+                (array->missing>0 && array->remaining==array->failed_disks))
+                redundant=false;
+            for (size_t v=0;v<volumes_count;v++)
+                if (same(volumes[v].mount,PRIMARY) && same(volumes[v].device,array->name))
+                    primary=true;
+        }
+        redundant=redundant && on_array && !primary_on_disk;
+        if (same(disk->fw,"failed")) {
+            selected_alert(&alert,redundant ? 58 : 78,"smart-failure",disk->bay,disk->name);
+            if ((primary || primary_on_disk) && !redundant)
+                primary_stop=true;
+        } else if (same(disk->health,"degrading") || same(disk->health,"critical")) {
+            selected_alert(&alert,on_array && !redundant ? 62 : 54,"disk-degrading",disk->bay,disk->name);
+        } else if (same(disk->health,"attention")) {
+            selected_alert(&alert,31,"smart-warning",disk->bay,disk->name);
+        }
+        if (disk->timeout_increased)
+            selected_alert(&alert,on_array && !redundant ? 47 : 38,"scsi-timeouts",disk->bay,disk->name);
+        remember_disk(history,disk,key);
+    }
+    bool fan_fault=json_is_true(json_object_get(previous,"fan_fault"));
+    char pic[200], *stamp;
+    if (value("/run/revival-thermal/chassis",pic,sizeof(pic)) &&
+        (stamp=strstr(pic," uptime_s=")) && strstr(pic,"read=sampled") &&
+        numeric(stamp+10)>=0 && numeric(stamp+10)<=now && now-numeric(stamp+10)<=15) {
+        if (strstr(pic," fan_last=fault "))
+            fan_fault=true;
+        else if (strstr(pic," fan_last=normal "))
+            fan_fault=false;
+    }
+    if (fan_fault) {
+        cooling=true;
+        thermal_pause=true;
+        selected_alert(&alert,85,"fan-fault",0,"PIC");
+    }
+    json_object_set_new(history,"fan_fault",json_boolean(fan_fault));
+
+    bool pause=thermal_pause || primary_stop;
+    long long clear_since=-1;
+    if (!pause && json_is_true(json_object_get(previous,"p2p_paused"))) {
+        bool primary_writable=false;
+        for (size_t i=0;i<volumes_count;i++) {
+            if (same(volumes[i].mount,PRIMARY) && same(volumes[i].availability,"read-write"))
+                primary_writable=true;
+        }
+        json_t *record=json_object_get(previous,"p2p_clear_since");
+        long long old=json_is_integer(record) ? json_integer_value(record) : -1;
+        if (primary_writable && !manual_hold)
+            clear_since=(old<0 || old>now) ? now : old;
+        pause=clear_since<0 || now-clear_since<30;
+    }
+    json_object_set_new(history,"p2p_paused",json_boolean(pause));
+    json_object_set_new(history,"p2p_clear_since",json_integer(clear_since));
+
+    bool shutdown=settings.shutdown && hottest_confirmed && !manual_hold &&
+        !exists("/run/revival-supervision/shutdown");
+    if (shutdown)
+        selected_alert(&alert,100,"protective-shutdown",0,"thermal");
+    const char *mode=shutdown ? "shutdown" : pause ? "paused" :
+        full ? "limited" : alert.priority>=25 ? "warning" : "normal";
+    char gate[160];
+    snprintf(gate,sizeof(gate),"v1 %lld %d %d %d %d %d\n",now,
+        pause,thermal_pause || primary_stop || indexing_hold,
+        thermal_pause || primary_stop,full,shutdown);
+    publish(RUN "/gate",gate,0644);
+    if (cooling)
+        publish(RUN "/cooling","full\n",0644);
+    else
+        remove_runtime(RUN "/cooling");
+    publish_alert(&alert,history,previous);
+    json_publish(RUN "/history",history,0600);
+    json_auto_t *status=json_pack("{s:i,s:I,s:s,s:o,s:b,s:o,s:o}","schema",1,"sample_uptime",(json_int_t)now,
+        "mode",mode,"reason",alert.code ? json_string(alert.code) : json_null(),
+        "shutdown_armed",settings.shutdown,"arrays",array_info,"volumes",volume_info);
+    json_publish(RUN "/status.json",status,0644);
+}
+
+int main(int argc,char **argv)
+{
+    if (argc==2 && same(argv[1],"validate")) {
+        struct settings settings;
+        return parse_policy(stdin,&settings) ? 0 : 2;
+    }
+    if (argc==4 && same(argv[2],"--fixture") && argv[3][0]=='/')
+        fixture=argv[3];
+    else if (argc==3 && geteuid()==0 && same(argv[1],"evaluate-capacity")) {
+        capacity_interval=numeric(argv[2]);
+        if (capacity_interval<1 || capacity_interval>60)
+            return 2;
+        capacity_interval*=60;
+    }
+    else if (argc!=2 || geteuid()!=0)
+        return 2;
+    if (!(same(argv[1],"evaluate") || capacity_interval) || !directory_ready(RUN) ||
+        !directory_ready("/run/revival-storage-events"))
+        return 2;
+    char uptime[64], lock[PATH_MAX];
+    if (!value("/proc/uptime",uptime,sizeof(uptime)) || !located(lock,sizeof(lock),RUN "/evaluate.lock"))
+        return 1;
+    uptime[strcspn(uptime,". ")]='\0';
+    now=numeric(uptime);
+    if (now<0)
+        return 1;
+    int fd=open(lock,O_WRONLY|O_CREAT|O_CLOEXEC|O_NOFOLLOW,0600);
+    if (fd<0)
+        return 1;
+    if (flock(fd,LOCK_EX|LOCK_NB)==0)
+        evaluate();
+    close(fd);
+    return 0;
+}

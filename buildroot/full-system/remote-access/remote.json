@@ -1,0 +1,8 @@
+{
+  "title": "Telnet di laboratorio",
+  "description": "Il listener è limitato alla LAN e usa un account senza privilegi. Il protocollo trasmette in chiaro. Imposta prima la credenziale dedicata nella pagina Accesso remoto.",
+  "fields": [
+    {"key":"telnet_enabled","label":"Attiva Telnet sulla LAN","type":"boolean"},
+    {"key":"telnet_port","label":"Porta TCP Telnet","type":"integer","min":1024,"max":65535}
+  ]
+}

@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+
+case "$#:${1:-}" in
+    1:start)
+        cd /
+        /usr/sbin/revival-supervise run </dev/null >/dev/null 2>&1 &
+        ;;
+    1:stop) exec /usr/sbin/revival-supervise quiesce ;;
+    *) exit 2 ;;
+esac

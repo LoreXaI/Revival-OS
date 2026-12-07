@@ -1,0 +1,24 @@
+#!/bin/busybox sh
+set -eu
+bb=/bin/busybox
+
+case "${1:-}:${2:-}" in
+    storage:|raid:|nfs:|cesa:) group=$1 ;;
+    *) printf '%s\n' 'usage: revival-modules storage|raid|nfs|cesa' >&2; exit 2 ;;
+esac
+base=/etc/revival/modules
+[ -r "$base/release" ] && [ -r "$base/$group" ] || {
+    printf '%s\n' 'No audited modules for this group' >&2
+    exit 1
+}
+IFS= read -r release <"$base/release"
+[ "$release" = "$("$bb" uname -r)" ] || {
+    printf '%s\n' 'Module release differs from running kernel' >&2
+    exit 1
+}
+while read -r name file; do
+    [ -n "$file" ] || exit 1
+    [ ! -d "/sys/module/$name" ] || continue
+    "$bb" insmod "/lib/modules/$release/$file"
+done <"$base/$group"
+printf 'REVIVAL_DIRECT_MODULES_LOADED %s\n' "$group"

@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""Exercise the SMB/NFS read-write profiles on a disposable ARM RAID1."""
+
+import argparse
+import os
+from pathlib import Path
+import runpy
+import secrets
+import shutil
+import subprocess
+import tempfile
+
+import pexpect
+
+
+HERE = Path(__file__).resolve().parent
+release = runpy.run_path(str(HERE / "test-release-qemu.py"))
+fixtures = runpy.run_path(str(HERE.parent / "phase5/test-services-qemu.py"))
+shell = fixtures["shell"]
+NFS_MOUNT = ("timeout 8 /sbin/mount.nfs 10.0.2.15:/srv/revival/data /run/client "
+             "-o vers=3,proto=tcp,mountproto=tcp,nolock,rw,soft,timeo=5,retrans=1")
+
+# This isolates the service wrappers from the separate RAID transition tests.
+# It supplies the status contract on an actual virtual mount and synthetic devices.
+STATUS_FIXTURE = """#!/bin/sh
+set -eu
+[ "$1" = status ] && [ -f /run/fixture-rw-approved ]
+md=/sys/class/block/md0
+[ "$(cat "$md/md/degraded")" = 0 ] && [ "$(cat "$md/md/sync_action")" = idle ]
+awk -v device="$(cat "$md/dev")" '
+    $5=="/srv/revival/data" {
+        seen++
+        if ($3==device && $4=="/" && $6 ~ /^rw(,|$)/)
+            for (i=7; i<=NF; i++) if ($i=="-" && $(i+1)=="ext4") good=1
+    }
+    END {exit !(seen==1 && good)}
+' /proc/self/mountinfo
+"""
+
+
+def overlay(root, work):
+    status_fixture = work / "raid-status-fixture"
+    status_fixture.write_text(STATUS_FIXTURE, encoding="ascii")
+    additions = {
+        "/usr/sbin/revival-smb-read-only": HERE / "revival-smb-read-only",
+        "/usr/sbin/revival-nfs-read-only": HERE / "revival-nfs-read-only",
+        "/usr/sbin/revival-raid-read-write": status_fixture,
+        "/etc/init.d/S53revival-nfs": HERE / "S53revival-nfs",
+    }
+    commands = []
+    for target, source in additions.items():
+        inode = subprocess.run(["debugfs", "-R", f"stat {target}", root], check=True, text=True, capture_output=True)
+        if inode.stdout.startswith("Inode:"):
+            commands.append(f"rm {target}")
+        commands.extend((f"write {source} {target}", f"sif {target} mode 0100755"))
+    for name in ("smb", "nfs"):
+        target = f"/usr/sbin/revival-{name}-read-write"
+        inode = subprocess.run(["debugfs", "-R", f"stat {target}", root], check=True, text=True, capture_output=True)
+        if inode.stdout.startswith("Inode:"):
+            if f'Fast link dest: "revival-{name}-read-only"' not in inode.stdout:
+                raise ValueError(f"unexpected preinstalled service alias: {target}")
+        else:
+            commands.append(f"symlink {target} revival-{name}-read-only")
+    batch = work / "debugfs"
+    batch.write_text("\n".join(commands) + "\n", encoding="utf-8")
+    updated = subprocess.run(["debugfs", "-w", "-f", batch, root], check=True, text=True, capture_output=True)
+    if len(updated.stderr.splitlines()) != 1:
+        raise RuntimeError(updated.stderr)
+
+
+def check_samba(guest, work, args, port, password):
+    auth = work / "auth"
+    auth.touch(mode=0o600)
+    auth.write_text(f"username=revival\npassword={password}\n", encoding="ascii")
+    sample, retrieved = work / "sample", work / "retrieved"
+    sample.write_text("authenticated fixture payload\n", encoding="ascii")
+    client = [str(args.smbclient), "-s", "/dev/null", "//127.0.0.1/data", "-p", str(port),
+              "--client-protection=encrypt"]
+    subprocess.run(client + ["-A", str(auth), "-c", f"put {sample} probe/smb; get probe/smb {retrieved}"],
+                   check=True, capture_output=True, timeout=30)
+    assert retrieved.read_bytes() == sample.read_bytes()
+    refused = subprocess.run(client + ["-N", "-U", "%", "-c", "ls"], capture_output=True, timeout=30)
+    assert refused.returncode != 0, "guest access unexpectedly worked"
+    shell(guest, "ls -ln /srv/revival/data/probe/smb | awk '$3==1000 && $4==1000 {ok=1} END {exit !ok}'")
+    return client + ["-A", str(auth)], sample
+
+
+def test_services(guest, console, work, args, port):
+    shell(guest, "mount -t proc proc /proc && mount -t sysfs sysfs /sys && mount -t tmpfs tmpfs /run && "
+          "ip link set lo up && ip link set eth0 up && ip addr add 10.0.2.15/24 dev eth0 && "
+          "printf '%s\\n' 'eth0 10.0.2.15 dhcp' >/run/interface && /usr/sbin/revival-state start && "
+          "! revival-smb-read-write start && ! revival-nfs-read-write start && ! pidof smbd rpcbind")
+    shell(guest, "mdadm --create /dev/md0 --metadata=1.0 --level=1 --raid-devices=2 --assume-clean --run "
+          "/dev/sdb /dev/sdc && mkfs.ext4 -q /dev/md0 && mount /dev/md0 /srv/revival/data && "
+          "mkdir /srv/revival/data/probe && chown revival:revival /srv/revival/data/probe && "
+          "chmod 0700 /srv/revival/data/probe && touch /run/fixture-rw-approved && "
+          "! revival-smb-read-write start && ! revival-nfs-read-write start && ! pidof smbd rpcbind")
+
+    password = secrets.token_hex(20)
+    guest.logfile_read = None
+    try:
+        guest.sendline("revival-smb-read-only provision && printf '\\nREVIVAL_RW_PROVISIONED\\n'")
+        guest.expect_exact("New SMB password:")
+        guest.sendline(password)
+        guest.expect_exact("Retype new SMB password:")
+        guest.sendline(password)
+        guest.expect(r"\r*\nREVIVAL_RW_PROVISIONED\r*\n", timeout=15)
+    finally:
+        guest.logfile_read = console
+    shell(guest, "revival-smb-read-only enable && revival-smb-read-write enable && "
+          "(umask 077; printf '%s\\n' '10.0.2.15' >/var/lib/revival-state/nfs-client; "
+          "printf '%s\\n' '10.0.2.15 10.0.2.16' >/var/lib/revival-state/nfs-write-client) && "
+          "! revival-smb-read-only start && ! revival-nfs-read-only start && ! revival-nfs-read-write start && "
+          "! pidof smbd rpcbind")
+    shell(guest, "printf '%s\\n' 10.0.2.15 >/var/lib/revival-state/nfs-write-client && "
+          "rm /run/fixture-rw-approved && ! revival-smb-read-write start && ! revival-nfs-read-write start && "
+          "touch /run/fixture-rw-approved && umount /srv/revival/data && "
+          "mount --bind /run /srv/revival/data && ! revival-smb-read-write start && ! revival-nfs-read-write start && "
+          "! pidof smbd rpcbind && umount /srv/revival/data && mount /dev/md0 /srv/revival/data")
+    shell(guest, "/etc/init.d/S53revival-nfs start && ! pidof rpcbind && "
+          "revival-smb-read-write start && revival-smb-read-write status && ! revival-smb-read-only status && "
+          "revival-nfs-read-write start && revival-nfs-read-write status && ! revival-nfs-read-only status")
+    smb_client, sample = check_samba(guest, work, args, port, password)
+    shell(guest, f"mkdir /run/client && {NFS_MOUNT} && printf '%s\\n' 'NFS root squash fixture' >/run/client/probe/nfs && "
+          "grep -Fxq 'NFS root squash fixture' /srv/revival/data/probe/nfs && "
+          "ls -ln /srv/revival/data/probe/nfs | awk '$3==1000 && $4==1000 {ok=1} END {exit !ok}' && "
+          "umount /run/client && /etc/init.d/S53revival-nfs stop && ! pidof rpcbind rpc.mountd && "
+          "test -z \"$(exportfs -s)\"")
+    shell(guest, "printf '%s\\n' 10.0.2.16 >/var/lib/revival-state/nfs-write-client && revival-nfs-read-write start")
+    refused = shell(guest, f"! {NFS_MOUNT} && ! grep -q ' /run/client ' /proc/mounts")
+    assert "denied" in refused.lower() or "not permitted" in refused.lower(), refused
+    shell(guest, "/etc/init.d/S53revival-nfs stop && /etc/init.d/S52revival-smb stop && ! pidof smbd && "
+          "revival-smb-read-write disable && test -f /var/lib/revival-state/samba/enabled && "
+          "test -s /var/lib/revival-state/samba/private/passdb.tdb && "
+          "umount /srv/revival/data && mdadm --stop /dev/md0")
+
+    shell(guest, "mdadm --assemble --readonly --config=/dev/null /dev/md0 /dev/sdb /dev/sdc && "
+          "mount -t ext4 -o ro,noload /dev/md0 /srv/revival/data && "
+          "revival-smb-read-only start && revival-smb-read-only status && "
+          "revival-nfs-read-only start && revival-nfs-read-only status")
+    refused = subprocess.run(smb_client + ["-c", f"put {sample} probe/forbidden"], capture_output=True, timeout=30)
+    assert refused.returncode != 0 and b"ACCESS_DENIED" in refused.stdout + refused.stderr
+    shell(guest, f"{NFS_MOUNT} && grep -Fxq 'NFS root squash fixture' /run/client/probe/nfs && "
+          "if (printf x >/run/client/probe/forbidden) 2>/dev/null; then false; "
+          "else test ! -e /run/client/probe/forbidden; fi && "
+          "umount /run/client && /etc/init.d/S53revival-nfs stop && /etc/init.d/S52revival-smb stop && "
+          "umount /srv/revival/data && mdadm --stop /dev/md0")
+    print("PASS independent policies, wrong mount/peer rejected, encrypted SMB write, NFS write squashed, "
+          "orderly stop and both default read-only profiles refused writes")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("root", "state", "kernel", "dtb", "qemu", "qemu-data", "smbclient", "console"):
+        parser.add_argument(f"--{name}", type=Path, required=True)
+    args = parser.parse_args()
+    with tempfile.TemporaryDirectory(prefix="revival-data-write-") as folder, args.console.open("w") as console:
+        work = Path(folder)
+        root, disk = work / "root.ext4", work / "system.raw"
+        shutil.copyfile(args.root, root)
+        overlay(root, work)
+        release["make_disk"](root, args.state, disk)
+        port = release["free_local_port"]()
+        command = ["-L", str(args.qemu_data), "-M", "versatilepb", "-cpu", "arm926", "-m", "256", "-nographic",
+                   "-no-reboot", "-audio", "none", "-kernel", str(args.kernel), "-dtb", str(args.dtb),
+                   "-append", "console=ttyAMA0,115200 root=/dev/sda1 rootwait ro rootflags=noload init=/bin/sh panic=-1",
+                   "-drive", f"file={disk},if=scsi,format=raw", "-snapshot",
+                   "-netdev", f"user,id=lab,restrict=on,hostfwd=tcp:127.0.0.1:{port}-:445",
+                   "-device", "rtl8139,netdev=lab,romfile="]
+        for name in ("member-a", "member-b"):
+            member = work / name
+            with member.open("xb") as stream:
+                stream.truncate(32 * 1024**2)
+            command += ["-drive", f"file={member},if=scsi,format=raw"]
+        guest = pexpect.spawn(str(args.qemu), command, encoding="utf-8", codec_errors="replace", timeout=45,
+                              env=os.environ)
+        guest.logfile_read = console
+        try:
+            guest.expect(r"# $")
+            test_services(guest, console, work, args, port)
+        finally:
+            guest.close(force=True)
+        release["check_root"](root, disk)
+
+
+if __name__ == "__main__":
+    main()

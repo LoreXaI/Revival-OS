@@ -1,0 +1,43 @@
+Keep native hash checks read-only for absent files
+
+The RC25 ARM926 replay observed O_RDONLY|O_CREAT creating an empty
+missing file during d.check_hash. Keep creation queued while inspecting
+existing files, and authorize O_CREAT only during an explicit FileList
+create pass or when mapping writable pieces.
+
+--- a/src/torrent/data/file.cc
++++ b/src/torrent/data/file.cc
+@@ -120,8 +120,9 @@
+   if (is_open() && has_permissions(prot))
+     return true;
+ 
+-  // For now don't allow overridding this check in prepare.
+-  if (m_flags & flag_create_queued)
++  // A read-only mapping for a hash check must leave missing files missing.
++  const bool may_create = (flags & SocketFile::o_create) || (prot & PROT_WRITE);
++  if (may_create && (m_flags & flag_create_queued))
+     flags |= SocketFile::o_create;
+   else
+     flags &= ~SocketFile::o_create;
+@@ -130,7 +131,8 @@
+     return false;
+ 
+   m_flags |= flag_previously_created;
+-  m_flags &= ~flag_create_queued;
++  if (may_create)
++    m_flags &= ~flag_create_queued;
+ 
+   // Replace PROT_WRITE with something prettier.
+   if ((m_flags & flag_resize_queued) && has_permissions(PROT_WRITE)) {
+--- a/src/torrent/data/file_list.cc
++++ b/src/torrent/data/file_list.cc
+@@ -580,7 +580,8 @@
+     return false;
+   }
+ 
+-  return node->prepare(MemoryChunk::prot_read, 0);
++  return node->prepare(MemoryChunk::prot_read,
++                       (flags & open_no_create) ? 0 : SocketFile::o_create);
+ }
+ 
+ MemoryChunk

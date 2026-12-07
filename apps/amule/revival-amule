@@ -1,0 +1,729 @@
+#!/bin/sh
+set -eu
+umask 077
+export LC_ALL=C PATH=/usr/sbin:/usr/bin:/sbin:/bin
+. /usr/lib/revival/config-data-policy.sh
+. /usr/lib/revival/amule-policy.sh
+
+state=/var/lib/revival-state
+store=$state/apps/data/amule
+registry=$state/apps/registry/amule
+runtime=$amule_runtime
+jail=$runtime/jail
+record=$runtime/worker
+enter=/usr/libexec/revival/amule/enter
+storage=/usr/libexec/revival/amule/storage
+raid_owner=/run/revival-raid-write.owner
+service_lock=/run/revival-amule.service.lock
+power_lock=/run/revival-storage-layout-power.lock
+amule_uid=454
+amule_gid=454
+
+remember_failure() {
+    local pending
+    pending=$(mktemp "$runtime/failure.XXXXXXXX") || return
+    if printf '%s\n' "$1" >"$pending"; then mv -fT -- "$pending" "$runtime/last-error"; fi
+    logger -t revival-amule -- "$1" || :
+}
+
+fail() {
+    if [ "${report_errors:-no}" = yes ] && [ "$1" -ge 3 ]; then remember_failure "$2" || :; fi
+    printf '{"error":"%s"}\n' "$2"
+    exit "$1"
+}
+
+proc_start() {
+    local proc
+    case "$1" in ''|0|*[!0-9]*) return 1 ;; esac
+    IFS= read -r proc 2>/dev/null <"/proc/$1/stat" || return 1
+    set -- ${proc##*) }
+    [ "$#" -ge 20 ] && [ "$1" != Z ] || return 1
+    printf '%s\n' "${20}"
+}
+
+generation_matches() {
+    [ -n "$2" ] && [ "$(proc_start "$1")" = "$2" ]
+}
+
+owned_worker() {
+    policy_regular "$record" &&
+        read -r worker worker_start core core_start api api_start peer_address peer_tcp peer_udp observed_phase observed_layout extra < "$record" &&
+        [ -z "$extra" ] && generation_matches "$worker" "$worker_start"
+}
+
+core_alive() {
+    owned_worker && generation_matches "$core" "$core_start" &&
+        [ "/proc/$core/exe" -ef "$jail/app/bin/amuled" ]
+}
+
+api_alive() {
+    generation_matches "$api" "$api_start" &&
+        [ "/proc/$api/exe" -ef "$jail/app/bin/amuleapi" ]
+}
+
+owns_socket() {
+    local process=$1 inode=$2
+    case "$inode" in ''|*[!0-9]*) return 1 ;; esac
+    ls -l "/proc/$process/fd/" 2>/dev/null | grep -Fq -- " -> socket:[$inode]"
+}
+
+local_listener() {
+    local port=$1 process=$2 endpoint inode
+    endpoint=$(printf '0100007F:%04X' "$port")
+    for inode in $(awk -v endpoint="$endpoint" '$2==endpoint && $4=="0A" {print $10}' /proc/net/tcp); do
+        if owns_socket "$process" "$inode"; then return 0; fi
+    done
+    return 1
+}
+
+peer_listener() {
+    local port=$1 protocol=$2 inode
+    for inode in $(policy_torrent_socket_inodes "$peer_address" "$port" "$port" "$protocol" yes); do
+        if owns_socket "$core" "$inode"; then return 0; fi
+    done
+    return 1
+}
+
+scan_peer_ports() {
+    peer_listener "$1" tcp && tcp_bound=true
+    peer_listener "$2" udp && udp_bound=true
+    peer_listener "$(( $1 + 3 ))" udp && server_bound=true
+    return 0
+}
+
+sample_peer_ports() {
+    local cache=$runtime/peer-ports now ignored stamp pid ticks tcp_seen udp_seen server_seen extra pending
+    read -r now ignored </proc/uptime || return 1
+    now=${now%%.*}
+    policy_uint "$now" 2147483647 && policy_directory "$runtime" || return 1
+    if policy_regular "$cache" &&
+        read -r stamp pid ticks tcp_seen udp_seen server_seen extra <"$cache" &&
+        [ -z "$extra" ] && [ "$pid" = "$core" ] && [ "$ticks" = "$core_start" ] &&
+        policy_uint "$stamp" "$now" && [ "$((now - stamp))" -lt 3 ] &&
+        policy_bool "$tcp_seen" && policy_bool "$udp_seen" && policy_bool "$server_seen"; then
+        tcp_bound=$tcp_seen udp_bound=$udp_seen server_bound=$server_seen
+        return 0
+    fi
+    scan_peer_ports "$1" "$2"
+    if ! generation_matches "$core" "$core_start" || ! generation_matches "$worker" "$worker_start"; then
+        tcp_bound=null udp_bound=null server_bound=null
+        return 0
+    fi
+    pending=$(mktemp "$runtime/peer-ports.XXXXXXXX") || return 0
+    if ! printf '%s %s %s %s %s %s\n' "$now" "$core" "$core_start" "$tcp_bound" "$udp_bound" "$server_bound" >"$pending" ||
+        ! mv -fT -- "$pending" "$cache"; then rm -f -- "$pending"; fi
+}
+
+processes_ready() {
+    core_alive && api_alive && local_listener "$amule_port_ec" "$core" &&
+        local_listener "$amule_port_api" "$api"
+}
+
+ready() {
+    processes_ready && [ -f "$amule_gateway/password" ] && [ ! -L "$amule_gateway/password" ]
+}
+
+transition_active() (
+    policy_regular "$runtime/manage.lock" || exit 1
+    exec 3<"$runtime/manage.lock"
+    ! flock -sn 3
+)
+
+active_version() {
+    policy_regular "$registry" || return 1
+    sed -n 's/^.*"current":"\([0-9]\{1,5\}\.[0-9]\{1,5\}\.[0-9]\{1,5\}\)".*$/\1/p' "$registry"
+}
+
+runtime_ok() {
+    [ -e "$runtime" ] || mkdir -m 0700 -- "$runtime"
+    policy_directory "$runtime" &&
+        [ ! -L "$runtime/manage.lock" ] && [ ! -L "$service_lock" ]
+}
+
+jail_mounted() {
+    awk -v jail="$jail" '$5==jail || index($5,jail "/")==1 {f=1} END {exit !f}' /proc/self/mountinfo
+}
+
+record_worker() {
+    local pending stamp
+    stamp=$(proc_start "$$") || return 1
+    pending=$(mktemp "$runtime/worker.XXXXXXXX") || return 1
+    if printf '%s %s %s %s %s %s %s %s %s %s %s\n' "$$" "$stamp" \
+        "$core" "${core_start:-0}" "$api" "${api_start:-0}" "$address" "$tcp_port" "$udp_port" "$worker_phase" "$mount_layout" > "$pending" &&
+        mv -fT -- "$pending" "$record"; then return 0; fi
+    rm -f -- "$pending"
+    return 1
+}
+
+stats() {
+    local process=$1 proc metrics=0 rss=0 label value unit
+    if IFS= read -r proc 2>/dev/null <"/proc/$process/stat"; then
+        set -- ${proc##*) }
+        if [ "$#" -ge 13 ]; then metrics=$(( ${12} + ${13} )); fi
+    fi
+    while read -r label value unit; do
+        if [ "$label" = VmRSS: ]; then rss=$value; break; fi
+    done 2>/dev/null <"/proc/$process/status" || :
+    printf '%s %s\n' "$metrics" "$rss"
+}
+
+raid_ready() {
+    local code
+    raid_error=raid_unavailable
+    if /usr/sbin/revival-raid-read-write "$@" >/dev/null 2>&1; then return 0; else code=$?; fi
+    if [ "$code" -eq 3 ]; then raid_error=thermal_unavailable; fi
+    return 1
+}
+
+status() {
+    local mode=${1:-status} generation=null known_api=false layout=unknown
+    local version installed=false enabled=false autostart=false reason=not_installed
+    local is_running=false api_ready=false changing=false error=null failure
+    local cpu=0 memory=0 core_cpu=0 core_memory=0 api_cpu=0 api_memory=0
+    local tcp_bound=false udp_bound=false server_bound=false
+    local tcp=0 udp=0 server_udp=0 ports=null
+    local settings_file=/etc/revival/amule-defaults.tsv
+    /usr/sbin/revival-state require >/dev/null 2>&1 || fail 4 state_unavailable
+    version=$(active_version) || version=
+    if [ -e "$store/settings" ]; then
+        policy_regular "$store/settings" || fail 4 settings_unavailable
+        settings_file=$store/settings
+    fi
+    read -r enabled autostart <<EOF
+$(awk -F '\t' '$1=="enabled" && $2=="true" {en=1} $1=="autostart" && $2=="true" {au=1} END {print en?"true":"false",au?"true":"false"}' "$settings_file")
+EOF
+    if [ -n "$version" ]; then
+        installed=true reason=stopped
+        if transition_active; then changing=true; fi
+        if core_alive; then
+            is_running=true reason=api_unavailable generation="\"$core:$core_start\""
+            case "$observed_layout" in shared|separate) layout=$observed_layout ;; esac
+            if api_alive; then known_api=true; fi
+            # The worker publishes the gateway password only after verifying ownership of both local listeners.
+            if [ "$known_api" = true ] && [ -f "$amule_gateway/password" ] && [ ! -L "$amule_gateway/password" ] &&
+                { [ "$mode" != status ] || local_listener "$amule_port_api" "$api"; }; then
+                api_ready=true reason=running
+            fi
+            if [ "$observed_phase" = stopping ]; then
+                changing=true reason=stopping api_ready=false
+            fi
+            if [ "$mode" != ports ]; then
+                read -r core_cpu core_memory <<EOF
+$(stats "$core")
+EOF
+                if [ "$known_api" = true ]; then
+                    read -r api_cpu api_memory <<EOF
+$(stats "$api")
+EOF
+                fi
+                cpu=$((core_cpu + api_cpu)) memory=$((core_memory + api_memory))
+            fi
+            tcp=$peer_tcp udp=$peer_udp
+            if [ "$mode" != summary ] && amule_between "$tcp" 1024 65532 && amule_between "$udp" 1024 65535; then
+                case "$mode" in
+                    status) scan_peer_ports "$tcp" "$udp" ;;
+                    ports) sample_peer_ports "$tcp" "$udp" || scan_peer_ports "$tcp" "$udp" ;;
+                esac
+            fi
+        elif owned_worker; then
+            changing=true reason=starting_or_stopping
+            if [ "$observed_phase" = stopping ]; then reason=stopping; fi
+        elif [ "$changing" = true ]; then reason=starting_or_stopping
+        elif [ "$enabled" = false ]; then reason=disabled
+        elif ! raid_ready cached-status; then reason=$raid_error
+        fi
+        if policy_regular "$runtime/last-error" && read -r failure <"$runtime/last-error" &&
+            printf '%s\n' "$failure" | grep -Eq '^[a-z][a-z0-9_]{0,63}$'; then error="\"$failure\""; fi
+        if [ "$mode" != summary ] && [ "$is_running" = false ]; then
+            read -r tcp udp <<EOF
+$(awk -F '\t' '$1=="tcp_port" {tcp=$2} $1=="udp_port" {udp=$2} END {print tcp,udp}' "$settings_file")
+EOF
+        fi
+        if [ "$mode" != summary ] && amule_between "$tcp" 1024 65532 && amule_between "$udp" 1024 65535; then
+            server_udp=$((tcp + 3))
+            ports=$(printf '{"tcp":%s,"udp":%s,"server_udp":%s,"tcp_listening":%s,"udp_listening":%s,"server_udp_bound":%s,"external_reachability":null}' \
+                "$tcp" "$udp" "$server_udp" "$tcp_bound" "$udp_bound" "$server_bound")
+        fi
+    fi
+    if [ "$mode" = ports ]; then
+        printf '{"schema":1,"installed":%s,"running":%s,"generation":%s,"peer_ports":%s}\n' \
+            "$installed" "$is_running" "$generation" "$ports"
+        return 0
+    fi
+    printf '{"schema":1,"installed":%s,"version":"%s","running":%s,"reason":"%s","enabled":%s,"autostart":%s,"api_ready":%s,"transition":%s,"last_error":%s,"cpu_ticks":%s,"rss_kib":%s,"core_rss_kib":%s,"api_rss_kib":%s,"api_port":%s,"peer_ports":%s,"generation":%s,"payload_mounts":"%s"}\n' \
+        "$installed" "$version" "$is_running" "$reason" "$enabled" "$autostart" "$api_ready" "$changing" "$error" "$cpu" "$memory" \
+        "$core_memory" "$api_memory" "$amule_port_api" "$ports" "$generation" "$layout"
+}
+
+validated_settings() {
+    /usr/sbin/revival-state require >/dev/null 2>&1 || fail 4 state_unavailable
+    local work
+    work=$(mktemp "$runtime/settings.XXXXXXXX")
+    if ! amule_read "$state/$amule_settings" "$work"; then
+        rm -- "$work"
+        fail 4 settings_unavailable
+    fi
+    rm -- "$work"
+}
+
+terminate_child() {
+    if generation_matches "$1" "$2"; then kill -TERM "$1" 2>/dev/null || :; fi
+}
+
+stop() {
+    local generation limit=35
+    if owned_worker; then
+        generation=$worker_start
+        kill -TERM "$worker" 2>/dev/null || :
+        while generation_matches "$worker" "$generation" && [ "$limit" -gt 0 ]; do
+            sleep 1
+            limit=$((limit-1))
+        done
+        ! generation_matches "$worker" "$generation" || fail 4 service_stop_timeout
+    fi
+    ! jail_mounted || fail 4 service_mount_busy
+    rm -f -- "$record"
+}
+
+start() {
+    local versions version worker_pid worker_stamp failure limit=45
+    if [ -r /usr/lib/revival/storage-protection.sh ]; then
+        . /usr/lib/revival/storage-protection.sh
+        if storage_guard && [ "$protect_p2p" = 1 ]; then
+            if [ "${1:-}" = boot ]; then return 0; fi
+            fail 3 storage_protection_active
+        fi
+    fi
+    validated_settings
+    if [ "${1:-}" = boot ] && [ "$autostart" != true ]; then return 0; fi
+    [ "$enabled" = true ] || fail 3 service_disabled
+    if core_alive; then
+        [ "$observed_phase" != stopping ] || fail 3 service_starting_or_stopping
+        return 0
+    fi
+    if owned_worker; then fail 3 service_starting_or_stopping; fi
+    ! jail_mounted || fail 4 service_mount_busy
+    version=$(active_version) || fail 3 package_not_installed
+    [ -n "$version" ] || fail 3 package_not_installed
+    [ ! -L "$power_lock" ] || fail 4 lifecycle_lock_invalid
+    exec 7> "$power_lock"
+    flock -sn 7 || fail 3 power_transition_in_progress
+    raid_ready status || fail 4 "$raid_error"
+    /usr/sbin/revival-apps materialize amule >"$runtime/materialized.json" ||
+        fail 4 package_materialization_failed
+    versions=$(cat "$amule_payload/.version")
+    [ "$version" = "$versions" ] || fail 3 package_changed
+    nohup "$0" worker "$version" </dev/null >"$runtime/start.log" 2>&1 7>&- 8>&- &
+    worker_pid=$!
+    worker_stamp=$(proc_start "$worker_pid") || fail 4 service_start_failed
+    while [ "$limit" -gt 0 ]; do
+        if ready; then return 0; fi
+        if ! generation_matches "$worker_pid" "$worker_stamp"; then
+            failure=service_start_failed
+            if policy_regular "$runtime/last-error"; then read -r failure <"$runtime/last-error" || :; fi
+            fail 4 "$failure"
+        fi
+        sleep 1
+        limit=$((limit-1))
+    done
+    terminate_child "$worker_pid" "$worker_stamp"
+    fail 4 service_start_timeout
+}
+
+attach() {
+    local target=$1
+    shift
+    mount "$@" "$target"
+    mounts="$target $mounts"
+}
+
+ro_bind() {
+    attach "$2" --bind "$1"
+    mount -o remount,bind,ro,nosuid,nodev "$2"
+}
+
+rw_bind() {
+    attach "$2" --bind "$1"
+    mount -o remount,bind,rw,nosuid,nodev,noexec "$2"
+}
+
+owned_amule_dir() {
+    [ -d "$1" ] && [ ! -L "$1" ] &&
+        [ "$(stat -c '%u:%g:%a' "$1")" = "$amule_uid:$amule_gid:700" ]
+}
+
+make_amule_dir() {
+    if ! policy_exists "$1"; then install -d -m 0700 -o "$amule_uid" -g "$amule_gid" -- "$1"; fi
+    owned_amule_dir "$1"
+}
+
+submounts() {
+    awk -v directory="$1" '$5==directory || index($5,directory "/")==1 {f=1} END {exit !f}' \
+        /proc/self/mountinfo
+}
+
+as_int() {
+    if [ "$1" = true ]; then printf 1; else printf 0; fi
+}
+
+random_hex() {
+    od -An -v -tx1 -N"$1" /dev/urandom | tr -d ' \n'
+}
+
+render_config() {
+    local ec
+    ec=$(random_hex 16)
+    printf '%s\n' "$ec" | grep -Eq '^[0-9a-f]{32}$' || fail 4 random_unavailable
+    cat > "$jail/etc/managed-amule.conf" <<EOF
+[eMule]
+Nick=$nickname
+Autoconnect=1
+ConnectToED2K=$(as_int "$ed2k")
+ConnectToKad=$(as_int "$kad")
+Address=$address
+NetworkInterface=
+AddressFamilies=0
+AdvertiseIPv6=0
+Port=$tcp_port
+UDPPort=$udp_port
+UDPEnable=1
+MaxDownload=$download_kib
+MaxUpload=$upload_kib
+MaxConnections=$max_connections
+MaxConnectionsPerFiveSeconds=$connections_per_five_seconds
+MaxSourcesPerFile=$max_sources
+QueueSizePref=$queue_size
+IncomingDir=/storage/$incoming_dir
+TempDir=/storage/$temp_dir
+CheckDiskspace=1
+MinFreeDiskSpace=$min_free_mib
+FollowSymlinksInShares=0
+ShareHiddenFiles=0
+UPnPEnabled=0
+Serverlist=0
+AddServerListFromServer=0
+AddServerListFromClient=0
+GeoIPAutoUpdate=0
+ExecOnCompletion=0
+OnlineSignature=0
+[UserEvents/DownloadCompleted]
+CoreEnabled=1
+CoreCommand=/bin/revival-amule-completed $incoming_dir %FILE %SIZE
+[WebServer]
+Enabled=0
+UPnPWebServerEnabled=0
+[AmuleApi]
+Enabled=0
+[ExternalConnect]
+AcceptExternalConnections=1
+RequireEncryption=1
+ECAddress=127.0.0.1
+ECNetworkInterface=
+ECPort=$amule_port_ec
+ECPassword=$ec
+UPnPECEnabled=0
+[Obfuscation]
+IsClientCryptLayerSupported=1
+IsCryptLayerRequested=$(as_int "$obfuscation")
+IsClientCryptLayerRequired=0
+EOF
+    cat > "$jail/etc/amuleapi.conf" <<EOF
+[Server]
+BindAddress=127.0.0.1
+Port=$amule_port_api
+AllowCORS=0
+BasePath=/amule
+StaticRoot=/app/share/amuleapi-static
+[EC]
+Host=127.0.0.1
+Port=$amule_port_ec
+PasswordMD5=$ec
+Encryption=1
+[Streaming]
+EventBusRingCapacity=512
+MaxConcurrentFileResponses=2
+EOF
+    printf '/storage/%s\n' "$incoming_dir" > "$jail/etc/allowed-remote-dirs.dat"
+    printf '/storage/%s\n' "$incoming_dir" > "$jail/etc/shareddir.dat"
+    cp -- "$jail/etc/shareddir.dat" "$jail/etc/shareddir-explicit.dat"
+    : > "$jail/etc/shareddir-recursive.dat"
+    chown root:"$amule_gid" "$jail/etc/managed-amule.conf" "$jail/etc/amuleapi.conf"
+    chmod 0640 "$jail/etc/managed-amule.conf" "$jail/etc/amuleapi.conf"
+    chmod 0644 "$jail/etc/allowed-remote-dirs.dat" "$jail/etc/shareddir"*.dat
+}
+
+prepare_jail() {
+    local directory local_hostname raid_sequence raid_device raid_uuid fs_uuid raid_mount extra
+    mkdir -p "$jail"
+    [ -d "$jail" ] && [ ! -L "$jail" ] || fail 4 service_mount_invalid
+    attach "$jail" -t tmpfs -o mode=0755,size=16m,nosuid,nodev tmpfs
+    mount --make-private "$jail"
+    mkdir -m 0755 "$jail/app" "$jail/bin" "$jail/dev" "$jail/etc" "$jail/etc/ssl" \
+        "$jail/etc/ssl/certs" "$jail/lib" \
+        "$jail/storage" "$jail/usr" "$jail/usr/lib" "$jail/state"
+    mkdir -m 0700 "$jail/tmp" "$jail/logs" "$jail/api-state"
+    chown "$amule_uid:$amule_gid" "$jail/tmp" "$jail/logs" "$jail/api-state"
+    # libcurl resolves the trust bundle inside the jail at its built-in path.
+    install -m 0444 /etc/ssl/certs/ca-certificates.crt "$jail/etc/ssl/certs/ca-certificates.crt" ||
+        fail 4 ca_bundle_unavailable
+    ro_bind "$amule_payload" "$jail/app"
+    ro_bind /lib "$jail/lib"
+    ro_bind /usr/lib "$jail/usr/lib"
+    install -m 0755 /bin/busybox "$jail/bin/busybox"
+    # wxWidgets uses popen() to run uname, which opens /bin/sh.
+    ln -s busybox "$jail/bin/sh"
+    ln -s busybox "$jail/bin/uname"
+    install -m 0555 /usr/libexec/revival/amule/completed "$jail/bin/revival-amule-completed"
+    install -m 0755 /usr/libexec/revival/amule/configure-in-jail "$jail/etc/configure"
+    if [ -r /etc/resolv.conf ]; then
+        install -m 0644 /etc/resolv.conf "$jail/etc/resolv.conf"
+    fi
+    printf '127.0.0.1 localhost\n' > "$jail/etc/hosts"
+    read -r local_hostname < /proc/sys/kernel/hostname
+    case "$local_hostname" in
+        ''|localhost|*[!A-Za-z0-9._-]*) ;;
+        *) printf '127.0.1.1 %s\n' "$local_hostname" >> "$jail/etc/hosts" ;;
+    esac
+    printf '%s\n' 'passwd: files' 'group: files' 'hosts: files dns' > "$jail/etc/nsswitch.conf"
+    printf 'revival-amule:x:%s:%s:aMule:/state:/bin/false\n' "$amule_uid" "$amule_gid" > "$jail/etc/passwd"
+    printf 'revival-amule:x:%s:\n' "$amule_gid" > "$jail/etc/group"
+    chmod 0644 "$jail/etc/hosts" "$jail/etc/nsswitch.conf" "$jail/etc/passwd" "$jail/etc/group"
+    # Bind only the two devices required for discarded I/O and entropy.
+    : > "$jail/dev/null"
+    : > "$jail/dev/urandom"
+    attach "$jail/dev/null" --bind /dev/null
+    attach "$jail/dev/urandom" --bind /dev/urandom
+    amule_config_directory "$state" && make_amule_dir "$store/core" || fail 4 state_unavailable
+    ! submounts "$store/core" || fail 4 state_unavailable
+    rw_bind "$store/core" "$jail/state"
+    policy_regular "$raid_owner" &&
+        read -r raid_sequence raid_device raid_uuid fs_uuid raid_mount extra < "$raid_owner" &&
+        [ -z "$extra" ] || fail 4 raid_unavailable
+    # Keep the original mount alive through the supervisor's working directory.
+    # Even a lazy detach cannot recycle this mount ID while the worker holds it.
+    cd -P /srv/revival/data &&
+        [ "$(awk '$1 == "mnt_id:" { print $2 }' /proc/self/fdinfo/4 4<.)" = "$raid_mount" ] ||
+        fail 4 raid_unavailable
+    raid_snapshot="$raid_sequence $raid_device $raid_uuid $fs_uuid $raid_mount"
+    # Register both possible layouts before attaching any storage, including
+    # the common root if the helper rejects it during post-mount verification.
+    mounts="$jail/storage $mounts"
+    for directory in "$incoming_dir" "$temp_dir"; do
+        mkdir "$jail/storage/$directory"
+        mounts="$jail/storage/$directory $mounts"
+    done
+    "$storage" "$incoming_dir" "$temp_dir" "$min_free_mib" "$raid_device" "$fs_uuid" "$raid_mount" ||
+        fail 4 raid_path_invalid
+    # Read the kernel mount IDs inside the completed jail once per worker.
+    # Separate bind mounts on one device still require a cross-mount copy.
+    mount_layout=$(awk '
+        $1=="mnt_id:" && $2 ~ /^[0-9]+$/ {id[FILENAME]=$2}
+        END {
+            a=id[ARGV[1]]; b=id[ARGV[2]]
+            print a && b ? (a==b ? "shared" : "separate") : "unknown"
+        }' /proc/self/fdinfo/3 /proc/self/fdinfo/4 \
+        3<"$jail/storage/$incoming_dir" 4<"$jail/storage/$temp_dir") || mount_layout=unknown
+    render_config
+}
+
+publish_gateway() {
+    local web_gid pending
+    web_gid=$(id -g revival-web) || return 1
+    ! policy_exists "$amule_gateway" || return 1
+    install -d -m 0750 -o root -g "$web_gid" "$amule_gateway" || return 1
+    gateway_created=yes
+    install -d -m 0700 -o revival-web -g "$web_gid" "$amule_gateway/cache" || return 1
+    pending=$(mktemp "$amule_gateway/.password.XXXXXXXX") || return 1
+    printf '%s\n' "$1" > "$pending" && chown root:"$web_gid" "$pending" &&
+        chmod 0640 "$pending" && processes_ready || return 1
+    mv -fT -- "$pending" "$amule_gateway/password"
+}
+
+remove_gateway() {
+    if [ "$gateway_created" = yes ]; then rm -rf -- "$amule_gateway" || return 1; fi
+    gateway_created=no
+}
+
+start_api() {
+    local limit=10
+    # The API tees its console to the native rotating file inside the jail.
+    "$enter" amuleapi --config-dir=/api-state --log-file=/logs/amuleapi.log >/dev/null 2>&1 9>&- &
+    api=$! ; api_start=$(proc_start "$api") || return 1
+    record_worker || return 1
+    while ! processes_ready; do
+        generation_matches "$api" "$api_start" && [ "$limit" -gt 0 ] || return 1
+        sleep 1
+        limit=$((limit-1))
+    done
+    publish_gateway "$1"
+}
+
+cleanup_worker() {
+    local exit_code=$? target
+    trap - EXIT
+    trap '' HUP INT TERM
+    if [ "$core" -ne 0 ] && [ -n "$core_start" ]; then
+        worker_phase=stopping
+        record_worker || :
+    fi
+    if [ "$exit_code" != 0 ] && [ "$exit_code" != 143 ] && [ ! -e "$runtime/last-error" ]; then
+        remember_failure service_failed || :
+    fi
+    remove_gateway || exit_code=1
+    terminate_child "$api" "$api_start"
+    terminate_child "$core" "$core_start"
+    if [ "$api" -ne 0 ]; then wait "$api" || :; fi
+    if [ "$core" -ne 0 ]; then wait "$core" || :; fi
+    for target in $mounts; do
+        if awk -v target="$target" '$5==target {mounted=1} END {exit !mounted}' /proc/self/mountinfo &&
+            ! umount "$target"; then exit_code=1; fi
+    done
+    if ! jail_mounted; then
+        rmdir "$jail"
+        rm -f -- "$record"
+    fi
+    exit "$exit_code"
+}
+
+worker() {
+    local expected=$1 scratch limit secret next_api_retry=0 now ignored last_error raid_snapshot
+    runtime_ok || fail 4 runtime_unavailable
+    exec 9> "$service_lock"
+    flock -n 9 || fail 3 service_busy
+    report_errors=yes
+    [ "$(active_version)" = "$expected" ] && [ "$(cat "$amule_payload/.version")" = "$expected" ] ||
+        fail 3 package_changed
+    [ -x "$amule_payload/bin/amuled" ] && [ -x "$amule_payload/bin/amuleapi" ] ||
+        fail 4 package_incomplete
+    ! jail_mounted || fail 4 service_mount_busy
+    validated_settings
+    [ "$enabled" = true ] || fail 3 service_disabled
+    raid_ready status || fail 4 "$raid_error"
+    address=$(amule_address) || fail 4 network_unavailable
+    scratch=$(mktemp "$runtime/ports.XXXXXXXX")
+    if ! amule_ports "$address" "$scratch"; then
+        rm -- "$scratch"
+        fail 3 port_conflict
+    fi
+    rm -- "$scratch"
+    core=0 core_start= api=0 api_start= mounts= gateway_created=no worker_phase=running mount_layout=unknown
+    trap cleanup_worker EXIT
+    trap 'exit 143' HUP INT TERM
+    prepare_jail
+    raid_ready watch-status "$raid_snapshot" || fail 4 "$raid_error"
+    "$enter" configure 9>&-
+    # aMule falls back to these native defaults on an invalid download path.
+    # Mask both with an empty read-only directory so no payload reaches p2.
+    mkdir -m 0555 "$jail/disabled-storage"
+    ro_bind "$jail/disabled-storage" "$jail/state/Incoming"
+    ro_bind "$jail/disabled-storage" "$jail/state/Temp"
+    secret=$(random_hex 32)
+    printf '%s\n' "$secret" | grep -Eq '^[0-9a-f]{64}$' || fail 4 random_unavailable
+    printf '%s\n' "$secret" | "$enter" amuleapi --config-dir=/api-state --set-admin-pass-stdin 9>&-
+    "$enter" amuled -c /state --log-file=/logs/amuled.log >/dev/null 2>&1 9>&- &
+    core=$! ; core_start=$(proc_start "$core")
+    limit=10
+    while ! local_listener "$amule_port_ec" "$core"; do
+        generation_matches "$core" "$core_start" && [ "$limit" -gt 0 ] || fail 4 core_listener_unavailable
+        sleep 1
+        limit=$((limit-1))
+    done
+    start_api "$secret" || fail 4 api_listener_unavailable
+    while generation_matches "$core" "$core_start"; do
+        raid_ready watch-status "$raid_snapshot" || fail 4 "$raid_error"
+        if [ "$api" -ne 0 ] && ! generation_matches "$api" "$api_start"; then
+            remove_gateway || :
+            wait "$api" || :
+            api=0 api_start=0
+            # Even the previous record rejects the dead API by its process generation.
+            record_worker || :
+        fi
+        if [ "$api" -eq 0 ] && read -r now ignored </proc/uptime; then
+            now=${now%%.*}
+            if policy_uint "$now" 2147483617 && [ "$now" -ge "$next_api_retry" ]; then
+                next_api_retry=$((now + 30))
+                if remove_gateway && start_api "$secret"; then
+                    if [ -f "$runtime/last-error" ] && read -r last_error <"$runtime/last-error" &&
+                        [ "$last_error" = api_listener_unavailable ]; then
+                        rm -f -- "$runtime/last-error" || :
+                    fi
+                    logger -t revival-amule -- api_recovered || :
+                else
+                    remove_gateway || :
+                    terminate_child "$api" "$api_start"
+                    remember_failure api_listener_unavailable || :
+                fi
+            fi
+        fi
+        (cd / && exec sleep 3) 9>&- &
+        wait $!
+    done
+    fail 4 core_exited
+}
+
+transition() {
+    local marker=/run/revival-storage-protection/resume-amule
+    if owned_worker && [ "$observed_phase" = stopping ]; then
+        case "$1" in stop|storage-pause) ;; *) fail 3 service_starting_or_stopping ;; esac
+    fi
+    report_errors=yes
+    rm -f -- "$runtime/last-error"
+    case "$1" in
+        start) start ;;
+        stop) stop && rm -f -- "$marker" ;;
+        restart) stop; start ;;
+        storage-pause|storage-resume)
+            [ -r /usr/lib/revival/storage-protection.sh ] || return 0
+            . /usr/lib/revival/storage-protection.sh
+            storage_guard || return 0
+            if [ "$1" = storage-pause ]; then
+                [ "$protect_p2p" = 1 ] && owned_worker || return 0
+                : >"$marker"
+                stop
+            elif [ "$protect_p2p" = 0 ] && [ -f "$marker" ]; then
+                start && rm -f -- "$marker"
+            fi
+            ;;
+        *) fail 2 operation_invalid ;;
+    esac
+}
+
+[ "$(id -u)" -eq 0 ] || fail 4 root_required
+case "$#:${1:-}" in
+    1:settings) exec /usr/sbin/revivalctl config get amule ;;
+    1:save) exec /usr/sbin/revivalctl config save amule ;;
+    1:apply) exec /usr/sbin/revivalctl config apply amule ;;
+    1:status|1:summary|1:ports) status "$1"; exit ;;
+    1:config-active)
+        if core_alive; then printf '%s\n' running
+        elif owned_worker || jail_mounted; then exit 4
+        else exit 3
+        fi
+        exit ;;
+    2:config-owns-peer-socket) core_alive && owns_socket "$core" "$2"; exit ;;
+    2:worker) worker "$2"; exit ;;
+    2:transition)
+        [ "/proc/$$/fd/8" -ef "$runtime/manage.lock" ] && flock -n 8 || fail 3 service_busy
+        transition "$2"
+        exit ;;
+    1:boot|1:start|1:stop|1:restart|1:start-web|1:stop-web|1:restart-web|1:storage-pause|1:storage-resume) ;;
+    *) fail 2 operation_invalid ;;
+esac
+runtime_ok || fail 4 runtime_unavailable
+exec 8> "$runtime/manage.lock"
+flock -n 8 || fail 3 service_busy
+case "$1" in
+    boot)
+        [ -n "$(active_version || :)" ] || exit 0
+        start boot
+        ;;
+    *-web)
+        action=${1%-web}
+        nohup "$0" transition "$action" </dev/null >"$runtime/transition.log" 2>&1 &
+        printf '{"accepted":true,"action":"%s"}\n' "$action"
+        exit ;;
+    start|restart) transition "$1" ;;
+    storage-pause|storage-resume) transition "$1"; exit ;;
+    stop) transition stop; printf '{"stopped":true}\n'; exit ;;
+esac
+status

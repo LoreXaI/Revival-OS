@@ -1,0 +1,330 @@
+#!/bin/sh
+# Dedicated network commands for the staged IPv4 editor and confirmed boot.
+set -eu
+umask 077
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+
+run=/run
+state=/var/lib/revival-state
+edit=$run/revival-network-edit
+policy=$state/network-static
+bb=/bin/busybox
+. /etc/revival/network-common
+[ "$(id -u)" = 0 ] || exit 1
+
+address_prefix() {
+    "$bb" ip -4 -o address show dev "$1" | awk -v addr="$2" '
+        $3=="inet" { split($4, ip, "/"); if (ip[1]==addr) print ip[2] }
+    '
+}
+
+current() {
+    [ -r "$run/interface" ] || exit 1
+    read -r device address mode extra < "$run/interface" || exit 1
+    case "$device:$mode:$extra" in eth[01]:dhcp:|eth[01]:static:|eth[01]:link-local:) ;; *) exit 1 ;; esac
+    unicast_ipv4 "$address" || exit 1
+    prefix=$(address_prefix "$device" "$address") || exit 1
+    case "$prefix" in ''|*[!0-9]*) exit 1 ;; esac
+    printf '%s %s %s %s\n' "$device" "$address" "$mode" "$prefix"
+}
+
+read_policy() {
+    [ -f "$policy" ] && [ ! -L "$policy" ] &&
+        "$bb" ls -ldn -- "$policy" | awk '$1=="-rw-------" && $2==1 && $3==0 && $4==0 && $5<=159 {valid=1} END {exit !valid}' &&
+        IFS=' ' read -r device address prefix gateway dns token extra < "$policy" || return 1
+    case "$extra" in ''|native) ;; *) return 1 ;; esac
+    policy_mode=$extra
+    printf '%s\n' "$token" | grep -Eq '^[0-9a-f]{32}$' || return 1
+    suffix=
+    if [ "$policy_mode" = native ]; then suffix=' native'; fi
+    printf '%s %s %s %s %s %s%s\n' "$device" "$address" "$prefix" "$gateway" "$dns" "$token" "$suffix" | cmp -s - "$policy" &&
+        /usr/libexec/revival/network-change check "$device" "$address" "$prefix" "$gateway" "$dns" ${policy_mode:+"$policy_mode"}
+}
+
+pid_generation() {
+    [ -r "/proc/$1/stat" ] &&
+        sed -n 's/^[^)]*) //p' "/proc/$1/stat" | awk 'NF>=20 && $20~/^[0-9]+$/ {print $20}'
+}
+
+remember() {
+    started=$(pid_generation "$2")
+    [ -n "$started" ] || return 1
+    printf '%s %s\n' "$2" "$started" > "$edit/$1"
+}
+
+tracked_process() {
+    [ -f "$edit/$1" ] || return 0
+    read -r target generation < "$edit/$1" || return 1
+    case "$target:$generation" in :*|*:|*[!0-9:]*) return 1 ;; esac
+    [ "$(pid_generation "$target")" = "$generation" ]
+}
+
+retire() {
+    if [ -f "$edit/$1" ] && tracked_process "$1"; then
+        kill -TERM "$target" 2>/dev/null || :
+    fi
+    rm -f -- "$edit/$1"
+}
+
+socket_matches() {
+    "$bb" awk -v address="$1" -v port="$2" -v uid="${3:-}" '
+        BEGIN { split(address, a, "."); expected=sprintf("%02X%02X%02X%02X:%s",a[4],a[3],a[2],a[1],port) }
+        $2==expected && $4=="0A" && (uid=="" || $8==uid) { found=1 }
+        END { exit !found }
+    ' /proc/net/tcp
+}
+
+probe() {
+    "$bb" timeout -s TERM -k 1 5 "$bb" arping -D -f -c 2 -w 3 -I "$1" "$2" >/dev/null
+}
+
+stop_trial_observer() {
+    [ -f "$edit/observer" ] || return 0
+    [ -f "$edit/address" ] || return 1
+    read -r trial_device trial_address trial_prefix < "$edit/address" || return 1
+    unicast_ipv4 "$trial_address" || return 1
+    port_hex=20FB
+    if [ -f "$edit/observer-port" ]; then
+        read -r observer_port < "$edit/observer-port" || return 1
+        . /usr/lib/revival/web-access-policy.sh
+        valid_web_port "$observer_port" || return 1
+        port_hex=$(printf '%04X' "$observer_port")
+    fi
+    retire observer
+    rm -f -- "$edit/observer-port"
+    for attempt in 1 2 3 4; do
+        socket_matches "$trial_address" "$port_hex" || return 0
+        sleep 1
+    done
+    ! socket_matches "$trial_address" "$port_hex"
+}
+
+cleanup_trial() {
+    retire observer
+    retire ssh
+    rm -f -- "$edit/observer-port"
+    if [ -f "$edit/address" ]; then
+        read -r old_device old_address old_prefix < "$edit/address"
+        if [ "$(address_prefix "$old_device" "$old_address")" = "$old_prefix" ]; then
+            "$bb" ip -4 address del "$old_address/$old_prefix" dev "$old_device" || return 1
+        fi
+        rm -f -- "$edit/address"
+    fi
+}
+
+trial() {
+    device=$1 address=$2 prefix=$3
+    [ -S "$run/revival-observer-admin/admin.sock" ] && [ -s /etc/dropbear/host_key ] &&
+        [ "$(cat "/sys/class/net/$device/carrier")" = 1 ] || return 1
+    [ -z "$(address_prefix "$device" "$address")" ] &&
+        probe "$device" "$address" || return 1
+    if ! "$bb" ip -4 address add "$address/$prefix" dev "$device"; then return 1; fi
+    if ! printf '%s %s %s\n' "$device" "$address" "$prefix" > "$edit/address"; then
+        "$bb" ip -4 address del "$address/$prefix" dev "$device"
+        return 1
+    fi
+    setsid /usr/sbin/revival-observer "$address" --state --trial </dev/null >/dev/null 2>&1 &
+    remember observer "$!" || return 1
+    reply=$(ssh_policy) || return 1
+    read -r ssh_enabled ssh_port <<EOF
+$reply
+EOF
+    if [ "$ssh_enabled" = on ]; then
+        setsid /sbin/dropbear -F -E -s -j -k -p "$address:$ssh_port" -r /etc/dropbear/host_key \
+            -P "$edit/dropbear.pid" </dev/null >/dev/null 2>&1 &
+        remember ssh "$!" || return 1
+    fi
+    for attempt in 1 2 3 4 5; do
+        if socket_matches "$address" 20FB && ssh_alias_ready "$address"; then return 0; fi
+        sleep 1
+    done
+    return 1
+}
+
+native_store_ready() {
+    . /usr/lib/revival/web-access-policy.sh
+    observer_state=$(web_autonomous_store "$state/observer") || return 1
+    private_observer_file "$observer_state" 'drwx------' &&
+        web_saved_listener "$observer_state/auto-port" >/dev/null &&
+        /usr/sbin/revival-accounts --published >/dev/null || return 1
+    for file in device-ca.crt device-ca.key server.key hostname; do
+        private_observer_file "$observer_state/$file" '-rw-------' || return 1
+    done
+}
+
+native_listener_ready() {
+    expected_address=$1 expected_port=$2
+    native_store_ready && valid_web_port "$expected_port" || return 1
+    web_run=/run/revival-observer-service
+    private_observer_file "$web_run/endpoint" '-rw-r--r--' &&
+        read -r owner_device owner_address owner_network owner_port _ extra < "$web_run/endpoint" &&
+        [ -z "$extra" ] && [ "$owner_address" = "$expected_address" ] && [ "$owner_port" = "$expected_port" ] &&
+        [ -S "$run/revival-observer-admin/admin.sock" ] || return 1
+    if private_observer_file "$web_run/listener-trial" '-rw-------'; then
+        read -r _ _ _ _ _ _ expiry extra < "$web_run/listener-trial" || return 1
+        read -r now _ < /proc/uptime || return 1
+        case "$expiry" in ''|*[!0-9]*) return 1 ;; esac
+        [ -z "$extra" ] && [ "${#expiry}" -le 12 ] && [ "${now%%.*}" -ge "$expiry" ] || return 1
+    fi
+    if /usr/sbin/revival-web-tls trial-active; then return 1; fi
+    managed=$(web_saved_listener "$observer_state/auto-port") || return 1
+    [ "${managed%% *}" = "$expected_port" ] || return 1
+    case "${managed#* }" in auto|"$owner_device") ;; *) return 1 ;; esac
+    selection=$(/usr/sbin/revival-web-tls effective "$expected_address" "$expected_port") || return 1
+    [ "${selection%% *}" = device ] && private_observer_file "$web_run/tls-active" '-rw-------' &&
+        grep -Fxq -- "${selection##* }" "$web_run/tls-active" || return 1
+    web_uid=$(id -u revival-web) && [ "$web_uid" -gt 0 ] &&
+        socket_matches "$expected_address" "$(printf '%04X' "$expected_port")" "$web_uid"
+}
+
+native_trial() {
+    device=$1 address=$2 prefix=$3 incumbent=$4 port=$5
+    native_listener_ready "$incumbent" "$port" && [ "$owner_device" = "$device" ] &&
+        [ "$(cat "/sys/class/net/$device/carrier")" = 1 ] || return 1
+    [ -z "$(address_prefix "$device" "$address")" ] && probe "$device" "$address" &&
+        "$bb" ip -4 address add "$address/$prefix" dev "$device" || return 1
+    if ! printf '%s %s %s\n' "$device" "$address" "$prefix" > "$edit/address"; then
+        "$bb" ip -4 address del "$address/$prefix" dev "$device"
+        return 1
+    fi
+    printf '%s\n' "$port" > "$edit/observer-port" || return 1
+    setsid /usr/sbin/revival-observer "$address" --state --native-trial "$incumbent" "$port" </dev/null >/dev/null 2>&1 &
+    remember observer "$!" || return 1
+    for attempt in 1 2 3 4 5; do
+        if socket_matches "$address" "$(printf '%04X' "$port")" "$web_uid"; then return 0; fi
+        sleep 1
+    done
+    return 1
+}
+
+verify_native_trial() {
+    [ -f "$edit/observer" ] && tracked_process observer &&
+        [ "$(address_prefix "$1" "$2")" = "$3" ] &&
+        native_listener_ready "$4" "$5" && [ "$owner_device" = "$1" ] &&
+        socket_matches "$2" "$(printf '%04X' "$5")" "$web_uid"
+}
+
+ssh_policy() {
+    if [ -x /usr/libexec/revival/remote-access ]; then
+        /usr/libexec/revival/remote-access ssh-policy
+    else
+        printf '%s\n' 'on 2222'
+    fi
+}
+
+ssh_alias_ready() {
+    ssh_target=$1
+    ssh_config=$(ssh_policy) || return 1
+    read -r ssh_mode ssh_port <<EOF
+$ssh_config
+EOF
+    case "$ssh_mode" in
+        on) [ -f "$edit/ssh" ] && tracked_process ssh && socket_matches "$ssh_target" "$(printf '%04X' "$ssh_port")" ;;
+        off) [ ! -e "$edit/ssh" ] ;;
+        *) return 1 ;;
+    esac
+}
+
+verify_trial() {
+    [ -f "$edit/observer" ] && tracked_process observer &&
+        [ "$(address_prefix "$1" "$2")" = "$3" ] &&
+        socket_matches "$2" 20FB && ssh_alias_ready "$2"
+}
+
+boot_static() {
+    [ ! -e "$policy" ] && [ ! -L "$policy" ] && exit 1
+    boot_started=
+    route_set=
+    own_address=
+    own_interface=
+    resolver=/tmp/resolv.conf
+    dns_file=$run/revival-static-resolv.conf
+    resolver_link=../run/revival-static-resolv.conf
+    data_sftp() {
+        if [ -x /usr/sbin/revival-sftp-data ] && [ -f "$state/sftp-access.json" ]; then
+            /usr/sbin/revival-sftp-data "$1" || logger -t revival-network 'could not reconcile SFTP file access'
+        fi
+    }
+    boot_cleanup() {
+        if [ -n "$own_interface" ]; then data_sftp stop; fi
+        if [ -n "$boot_started" ]; then
+            kill -TERM "$boot_started" 2>/dev/null || :
+            wait "$boot_started" || :
+            rm -f -- "$run/dropbear.pid"
+        fi
+        if [ "$(readlink "$resolver" 2>/dev/null)" = "$resolver_link" ]; then rm -f -- "$resolver"; fi
+        rm -f -- "$dns_file" "$run/interface.static.new"
+        if [ -n "$route_set" ]; then "$bb" ip -4 route del default via "$gateway" dev "$device" proto 241 metric 4261 || :; fi
+        if [ -n "$own_interface" ]; then rm -f -- "$run/interface"; fi
+        if [ -n "$own_address" ]; then "$bb" ip -4 address del "$address/$prefix" dev "$device" || :; fi
+    }
+    trap boot_cleanup EXIT
+    trap 'exit 0' HUP INT TERM
+    : > "$run/revival-network-static-failed"
+    /usr/sbin/revival-state require >/dev/null && read_policy || exit 1
+    ssh_provisioned=no
+    if [ -s /etc/dropbear/host_key ] && [ -s /root/.ssh/authorized_keys ]; then
+        ssh_provisioned=yes
+    elif [ "$policy_mode" != native ]; then
+        exit 1
+    fi
+    "$bb" ip link set lo up && "$bb" ip link set "$device" up || exit 1
+    for attempt in 1 2 3 4 5 6; do
+        [ "$(cat "/sys/class/net/$device/carrier" 2>/dev/null)" = 1 ] && break
+        sleep 1
+    done
+    [ "$(cat "/sys/class/net/$device/carrier" 2>/dev/null)" = 1 ] &&
+        probe "$device" "$address" &&
+        "$bb" ip -4 address add "$address/$prefix" dev "$device" || exit 1
+    own_address=1
+    if [ "$gateway" != '-' ]; then
+        if "$bb" ip -4 route show | grep -q '^default '; then exit 1; fi
+        "$bb" ip -4 route add default via "$gateway" dev "$device" proto 241 metric 4261 || exit 1
+        route_set=1
+    fi
+    if [ "$dns" != '-' ]; then
+        [ ! -e "$resolver" ] && [ ! -L "$resolver" ] || exit 1
+        printf 'nameserver %s\n' "$dns" > "$dns_file"
+        chmod 0644 "$dns_file"
+        ln -s -- "$resolver_link" "$resolver" || exit 1
+    fi
+    if [ "$ssh_provisioned" = no ]; then
+        :
+    elif [ -x /usr/libexec/revival/remote-access ]; then
+        /usr/libexec/revival/remote-access supervise "$address" &
+        boot_started=$!
+    else
+        /sbin/dropbear -F -E -s -j -k -p "$address:2222" -r /etc/dropbear/host_key -P "$run/dropbear.pid" &
+        boot_started=$!
+        for attempt in 1 2 3 4 5; do
+            socket_matches "$address" 08AE && break
+            kill -0 "$boot_started" 2>/dev/null || exit 1
+            sleep 1
+        done
+        socket_matches "$address" 08AE || exit 1
+    fi
+    printf '%s %s static\n' "$device" "$address" > "$run/interface.static.new"
+    mv -fT -- "$run/interface.static.new" "$run/interface"
+    own_interface=1
+    data_sftp start
+    rm -f -- "$run/revival-network-static-failed"
+    while { [ -z "$boot_started" ] || kill -0 "$boot_started" 2>/dev/null; } && [ "$(cat "/sys/class/net/$device/carrier" 2>/dev/null)" = 1 ]; do
+        sleep 2
+    done
+    : > "$run/revival-network-static-failed"
+    exit 1
+}
+
+case "$#:${1:-}" in
+    1:current) current ;;
+    4:trial) trial "$2" "$3" "$4" ;;
+    4:verify-trial) verify_trial "$2" "$3" "$4" ;;
+    3:native-ready) native_listener_ready "$2" "$3" ;;
+    6:native-trial) native_trial "$2" "$3" "$4" "$5" "$6" ;;
+    6:verify-native-trial) verify_native_trial "$2" "$3" "$4" "$5" "$6" ;;
+    1:native-boot-ready) native_store_ready ;;
+    1:cancel) cleanup_trial ;;
+    1:stop-observer) stop_trial_observer ;;
+    1:boot) boot_static ;;
+    *) exit 2 ;;
+esac

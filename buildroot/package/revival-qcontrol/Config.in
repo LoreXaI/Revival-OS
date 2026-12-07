@@ -1,0 +1,10 @@
+config BR2_PACKAGE_REVIVAL_QCONTROL
+	bool "qcontrol"
+	depends on BR2_USE_MMU
+	depends on BR2_TOOLCHAIN_HAS_THREADS
+	depends on BR2_PACKAGE_LUA_5_4
+	help
+	  QNAP enclosure controls using an upstream Lua profile.
+	  The binaries and profiles are installed without autostart.
+
+	  https://www.hellion.org.uk/qcontrol/

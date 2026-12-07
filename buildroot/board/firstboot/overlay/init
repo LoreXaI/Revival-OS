@@ -1,0 +1,36 @@
+#!/bin/busybox sh
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin
+umask 077
+
+idle()
+{
+    while :; do /bin/busybox sleep 60; done
+}
+
+fail()
+{
+    printf 'REVIVAL_FIRSTBOOT_FAIL %s\n' "$1"
+    idle
+}
+
+printf '%s\n' 'REVIVAL_FIRSTBOOT_INIT'
+/bin/busybox mount -t proc -o ro,nosuid,nodev,noexec proc /proc || fail 'proc mount'
+/bin/busybox mount -t sysfs -o ro,nosuid,nodev,noexec sysfs /sys || fail 'sysfs mount'
+/bin/busybox mount -t devtmpfs -o ro,nosuid,noexec devtmpfs /dev || fail 'devtmpfs mount'
+for forbidden in /dev/mem /dev/kmem /dev/port /dev/mtd0 /dev/watchdog /dev/ttyS1 /dev/sda /proc/mdstat /proc/net/dev; do
+    [ ! -e "$forbidden" ] || fail "unexpected resource $forbidden"
+done
+/bin/busybox awk '
+    $3 == "rootfs" || $3 == "ramfs" || $3 == "tmpfs" ||
+    $3 == "devtmpfs" || $3 == "proc" || $3 == "sysfs" { next }
+    { exit 1 }
+' /proc/mounts || fail 'unexpected mount'
+/bin/busybox uname -a
+/bin/busybox grep -E '^(MemTotal|MemAvailable):' /proc/meminfo
+/bin/busybox cat /proc/cpuinfo
+/bin/busybox cat /proc/mounts
+printf '%s\n' 'REVIVAL_FIRSTBOOT_POLICY_OK'
+printf '%s\n' 'Serial diagnostic shell. Exiting returns to the inert wait loop.'
+/bin/busybox sh -i
+printf '%s\n' 'REVIVAL_FIRSTBOOT_SHELL_EXIT'
+idle

@@ -1,0 +1,843 @@
+#!/bin/sh
+# Bounded, non-waking SMART and MD observations of the managed data array.
+set -eu
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+export PATH LC_ALL=C
+umask 077
+
+run=/run
+sys=/sys
+dev=/dev
+proc=/proc
+state=/var/lib/revival-state
+runtime=$run/revival-storage-health
+policy=$state/storage-standby
+
+. /usr/lib/revival/storage-topology.sh
+. /usr/lib/revival/storage-settings.sh
+. /usr/lib/revival/storage-smart.sh
+
+case "$#:${1:-}" in
+    1:status) exec cat "$runtime/status.json" ;;
+    1:start|1:stop|1:sample|1:thermal) action=$1 ;;
+    *) printf 'Usage: %s {start|stop|sample|thermal|status}\n' "$0" >&2; exit 2 ;;
+esac
+[ "$(id -u)" = 0 ] || exit 1
+[ ! -L "$runtime" ] || exit 1
+mkdir -p "$runtime"
+chmod 0755 "$runtime"
+exec 8>"$runtime/sample.lock"
+if [ "$action" = stop ]; then
+    : >"$runtime/stopping"
+    # crond may be gone while an already-started sampler is still running.
+    elapsed=0
+    while ! flock -n 8; do
+        [ "$elapsed" -lt 28 ] || exit 1
+        sleep 1
+        elapsed=$((elapsed + 1))
+    done
+    exit 0
+fi
+flock -n 8 || exit 0
+if [ "$action" = start ]; then
+    rm -f "$runtime/stopping"
+fi
+[ ! -e "$runtime/stopping" ] || exit 0
+
+# The same lock serializes readonly and readwrite transitions. Never wait for it.
+exec 9>"$run/revival-raid-startup.lock"
+flock -n 9 || exit 0
+read -r uptime rest <"$proc/uptime"
+uptime=${uptime%%.*}
+case "$uptime" in ''|*[!0-9]*) exit 1 ;; esac
+
+# Read CPU consumed by this invocation and its reaped children. Linux exposes
+# these in USER_HZ (100 on ARM), independent of the kernel timer frequency.
+storage_cpu_ticks() {
+    local stat_line
+    IFS= read -r stat_line 2>/dev/null <"$proc/$$/stat" || return 1
+    set -- ${stat_line##*) }
+    [ "$#" -ge 15 ] || return 1
+    cpu_ticks=$(( ${12} + ${13} + ${14} + ${15} ))
+}
+
+cpu_ticks=0
+cpu_started=no smart_cpu=0 power_cpu=0
+if storage_cpu_ticks; then
+    cpu_started=yes
+    cpu_start=$cpu_ticks
+fi
+
+# Keep reporting topology if the stored policy becomes invalid. In that case
+# retain the conservative sampling cadence.
+smart_minutes=30
+load_storage_settings || smart_minutes=30
+staging=$(mktemp "$runtime/status.XXXXXX")
+thermal_staging=
+protection_staging=
+trap 'rm -f "$staging" "${thermal_staging:-}" "${protection_staging:-}"' EXIT
+trap 'exit 1' HUP INT TERM
+
+notice() {
+    local file=$runtime/notice-$1 priority=$2 value=$3 previous
+    previous=$(read_attribute "$file")
+    [ "$previous" != "$value" ] || return 0
+    printf '%s\n' "$value" >"$file"
+    if [ "$priority" != quiet ]; then
+        logger -p "daemon.$priority" -t revival-storage-health -- "$1 $value" || :
+    fi
+}
+
+raid_state=absent degraded=null sync_action=null
+if raid_identity; then
+    raid_state=unmanaged
+    if [ "$(read_attribute "$md/level")" = raid1 ] && [ "$(read_attribute "$md/raid_disks")" = 2 ]; then
+        degraded=$(read_attribute "$array/md/degraded")
+        sync_action=$(read_attribute "$array/md/sync_action")
+        case "$degraded" in 0|1|2) ;; *) degraded=null ;; esac
+        case "$sync_action" in idle|check|repair|resync|recover|reshape|frozen) ;; *) sync_action=null ;; esac
+        case "$degraded:$sync_action" in
+            null:*|*:null) raid_state=unavailable ;;
+            1:*|2:*) raid_state=degraded ;;
+            0:idle) raid_state=healthy ;;
+            *) raid_state=busy ;;
+        esac
+    fi
+elif raid_present; then
+    raid_state=unmanaged
+fi
+case "$raid_state" in
+    degraded|unmanaged|unavailable) notice raid warning "$raid_state" ;;
+    absent)
+        priority=quiet
+        if [ -f "$state/raid-startup" ] || [ -f "$state/raid-write-autostart" ]; then priority=warning; fi
+        notice raid "$priority" absent
+        ;;
+    *) notice raid notice "$raid_state" ;;
+esac
+
+timer_code= timer_policy=default
+load_timer() {
+    local value
+    [ -e "$policy" ] || [ -L "$policy" ] || return 0
+    timer_policy=invalid
+    if ! /usr/sbin/revival-state require >/dev/null ||
+        [ ! -f "$policy" ] || [ -L "$policy" ] ||
+        ! ls -ldn -- "$policy" | awk '$1=="-rw-------" && $2==1 && $3==0 && $4==0 && $5<=4 {ok=1} END {exit !ok}'; then
+        notice standby-policy warning invalid
+        return 0
+    fi
+    value=$(cat "$policy")
+    # Exact file normalization rejects trailing blank lines and embedded data.
+    if printf '%s\n' "$value" | cmp -s - "$policy"; then
+        case "$value" in
+            off) timer_code=0 ;;
+            30|60|90|120) timer_code=$((240 + value / 30)) ;;
+        esac
+    fi
+    if [ -n "$timer_code" ]; then
+        timer_policy=$value
+        notice standby-policy quiet configured
+    else
+        notice standby-policy warning invalid
+    fi
+}
+
+apply_timer() {
+    local role=$1 path=$2 sequence=$3 name=$4 power=$5 output status=0
+    local old_sequence old_code old_result old_attempts old_stamp attempts=0
+    local record=$runtime/timer-$role
+    case "$timer_policy" in
+        default|invalid) timer_result=$timer_policy ;;
+        *) timer_result=pending ;;
+    esac
+    [ -n "$timer_code" ] || return 0
+    if [ -r "$record" ] &&
+        read -r old_sequence old_code old_result old_attempts old_stamp <"$record" &&
+        [ "$old_sequence:$old_code" = "$sequence:$timer_code" ]; then
+        case "$old_attempts" in 0|1|2|3) timer_failures=$old_attempts ;; esac
+        case "$old_result" in
+            applied|failed) timer_result=$old_result; return 0 ;;
+            retry)
+                case "$old_stamp" in
+                    ''|0[0-9]*|*[!0-9]*) ;;
+                    *)
+                        if [ "$old_attempts" != 1 ] && [ "$old_attempts" != 2 ]; then
+                            old_attempts=0
+                        fi
+                        attempts=$old_attempts
+                        timer_result=retry
+                        [ "$((uptime - old_stamp))" -ge 300 ] || return 0
+                        ;;
+                esac
+                ;;
+        esac
+    fi
+    [ "$raid_state" = healthy ] && [ "$maintenance" = no ] || return 0
+    [ "$(read_attribute "$array/md/degraded")" = 0 ] &&
+        [ "$(read_attribute "$array/md/sync_action")" = idle ] &&
+        [ "$(read_attribute "$array/md/rd$role/state")" = in_sync ] || return 0
+    case "$power" in
+        spinning) ;;
+        standby) timer_result=standby; return 0 ;;
+        *) timer_result=unknown; return 0 ;;
+    esac
+    [ "$(read_attribute "$path/diskseq")" = "$sequence" ] || return 1
+    timer_attempted=yes
+    output=$(storage_smart -s "standby,$timer_code" "$dev/$name" 2>&1) || status=$?
+    if [ "$(storage_smart_power "$status" "$output")" = standby ]; then
+        timer_result=standby
+        return 0
+    elif [ "$status" -eq 0 ] && printf '%s\n' "$output" |
+        grep -Eq "^Standby timer set to $timer_code [(]"; then
+        timer_result=applied
+        notice "timer-$role" notice "$name applied-ata-code-$timer_code"
+    else
+        attempts=$((attempts + 1))
+        timer_failures=$attempts
+        timer_result=retry
+        if [ "$attempts" -ge 3 ]; then timer_result=failed; fi
+        notice "timer-$role" warning "$name standby-timer-write-failed"
+    fi
+    printf '%s %s %s %s %s\n' "$sequence" "$timer_code" "$timer_result" "$attempts" "$uptime" >"$record"
+}
+
+disk_identities() {
+    local disk wwid
+    for disk in $data_disks; do
+        if IFS= read -r wwid 2>/dev/null <"$disk/device/wwid"; then
+            printf '%s\t%s\n' "$disk" "$wwid"
+        fi
+    done | awk -F '\t' '
+        NF==2 && length($2)>=12 && length($2)<=128 && $2~/^(naa|eui|t10)\.[A-Za-z0-9_. -]+$/ {
+            key[$1]=$2; count[$2]++
+        }
+        END {for(disk in key) if(count[key[disk]]==1) printf "%s\t%s\n",disk,key[disk]}'
+}
+
+disk_identity() {
+    local disk=$1 path wwid digest
+    while IFS="$identity_separator" read -r path wwid; do
+        [ "$path" = "$disk" ] || continue
+        digest=$(printf '%s' "$wwid" | sha256sum) || return 1
+        printf '%s' "${digest%% *}"
+        return
+    done <<IDENTITIES
+$disk_identifiers
+IDENTITIES
+    return 1
+}
+
+scsi_timeouts() {
+    local value digits
+    value=$(read_attribute "$1/device/iotmo_cnt")
+    case "$value" in
+        0x*)
+            digits=${value#0x}
+            case "$digits" in ''|*[!0-9a-fA-F]*) return 1 ;; esac
+            [ "${#digits}" -le 8 ] && printf '%u' "$value"
+            ;;
+        *)
+            case "$value" in ''|*[!0-9]*) return 1 ;; esac
+            [ "${#value}" -le 10 ] || return 1
+            while [ "${value#0}" != "$value" ]; do value=${value#0}; done
+            printf '%s' "${value:-0}"
+            ;;
+    esac
+}
+
+disk_array() {
+    local disk=$1 holder target found=
+    for holder in "$disk"/holders/* "$disk"/"${disk##*/}"[0-9]*/holders/*; do
+        [ -L "$holder" ] || continue
+        target=$(readlink -f "$holder") || continue
+        [ -d "$target/md" ] || continue
+        target=${target##*/}
+        case "$target" in ''|*[!0-9A-Za-z_.-]*) continue ;; esac
+        [ -z "$found" ] || [ "$found" = "$target" ] || return 1
+        found=$target
+    done
+    printf '%s' "$found"
+}
+
+additional_disk() {
+    local disk=$1 controller=$1 driver
+    case "$disk" in
+        */usb[0-9]*/*) return 1 ;;
+        "$sys"/devices/*/ata[0-9]*/*/block/sd*) ;;
+        *) return 1 ;;
+    esac
+    [ -b "$dev/${disk##*/}" ] && [ ! -L "$dev/${disk##*/}" ] || return 1
+    while [ "$controller" != "$sys/devices" ]; do
+        if [ "$(read_attribute "$controller/vendor")" = 0x11ab ] &&
+            [ "$(read_attribute "$controller/device")" = 0x7042 ]; then
+            driver=$(readlink -f "$controller/driver") || return 1
+            [ "$driver" = "$sys/bus/pci/drivers/sata_mv" ]
+            return
+        fi
+        controller=${controller%/*}
+    done
+    return 1
+}
+
+system_usb() {
+    local device path name
+    [ -r "$proc/self/mountinfo" ] || return 1
+    device=$(awk '$4=="/" && $5=="/" {print $3; exit}' "$proc/self/mountinfo") || return 1
+    case "$device" in ''|*[!0-9:]*|:*|*:|*:*:*) return 1 ;; esac
+    path=$(readlink -f "$sys/dev/block/$device") || return 1
+    case "$path" in "$sys"/devices/*/usb[0-9]*/*) ;; *) return 1 ;; esac
+    [ -r "$path/partition" ] && path=${path%/*}
+    name=${path##*/}
+    case "$name" in sd[a-z]|sd[a-z][a-z]|sd[a-z][a-z][a-z]) printf '/dev/%s' "$name" ;; esac
+}
+
+add_evidence() {
+    evidence="${evidence:+$evidence,}\"$1\""
+}
+
+track_smart_failure() {
+    local key=$1 identity=$2 firmware=$3 complete=$4 failed=$5 stored=$6
+    local latch=$runtime/failed-$key passing=$runtime/passing-$key first
+    if [ "$firmware" = failed ]; then
+        rm -f -- "$passing"
+        : >"$latch"
+        [ "$stored" = yes ] || storage_smart_save_failure "$identity" yes || :
+    elif [ "$failed" = yes ]; then
+        if [ "$firmware" != passed ] || [ "$complete" != yes ]; then
+            rm -f -- "$passing"
+        elif [ -f "$passing" ] && read -r first <"$passing" && [ "$((uptime-first))" -ge 30 ]; then
+            if [ "$stored" = no ] || storage_smart_save_failure "$identity" no; then
+                rm -f -- "$passing" "$latch"
+                smart_failure=no
+                return 0
+            fi
+        elif [ ! -f "$passing" ]; then
+            printf '%s\n' "$uptime" >"$passing"
+        fi
+        if [ "$stored" = no ] && [ -n "$identity" ]; then
+            storage_smart_save_failure "$identity" yes || :
+        fi
+    fi
+    if [ "$firmware" = failed ]; then smart_failure=yes; fi
+}
+
+decode_disk() {
+    local result_code=$1 output_text=$2 disk=$3 role=$4 sequence=$5 identity=$6
+    local decoded thresholds error_count last_test spin end_to_end reported crc metrics
+    local rise=0 crc_rise=0 reported_rise=0 trend_data='[]' trend_result= evidence= extra json key complete=yes
+    case "$result_code" in 124|125|126|127) return 1 ;; esac
+    [ "$((result_code & 3))" -eq 0 ] || return 1
+    key=v$sequence
+    if [ -n "$identity" ]; then key=w$identity; fi
+    decoded=$(printf '%s\n' "$output_text" |
+        awk -v failed="$((result_code & 8))" -f /usr/lib/revival/storage-smart-decode.awk) || return 1
+    [ "$(read_attribute "$disk/diskseq")" = "$sequence" ] || return 1
+    {
+        read -r firmware thresholds error_count last_test &&
+            read -r temperature reallocated spin end_to_end reported pending uncorrectable crc &&
+            IFS= read -r attributes && IFS= read -r self_test
+    } <<SMART
+$decoded
+SMART
+    metrics="$temperature $reallocated $spin $end_to_end $reported $pending $uncorrectable $crc"
+    if trend_result=$(storage_smart_trends "$role" "$key" "$metrics"); then
+        {
+            read -r rise crc_rise reported_rise && IFS= read -r trend_data
+        } <<TREND
+$trend_result
+TREND
+    else
+        trend_data='[]'
+    fi
+    # Severity steps are driven by typed evidence. Raw command-timeout values
+    # can contain multiple counters and are displayed without interpretation.
+    health=good result=healthy
+    if [ "$attributes" = '[]' ]; then
+        add_evidence attributes-unavailable
+        health=unknown
+        complete=no
+    fi
+    if [ "$((result_code & 4))" -ne 0 ]; then
+        add_evidence smart-acquisition-incomplete
+        health=unknown
+        complete=no
+    fi
+    if [ "${reallocated:-null}" != null ] && [ "$reallocated" -gt 0 ]; then
+        add_evidence reallocated-sectors; health=attention
+    fi
+    if [ "${spin:-null}" != null ] && [ "$spin" -gt 0 ]; then
+        add_evidence spin-retries; health=attention
+    fi
+    if [ "$crc_rise" = 1 ]; then add_evidence sata-crc; health=attention
+    elif [ "$crc" != null ] && [ "$crc" -gt 0 ]; then add_evidence sata-crc-historical
+    fi
+    if [ "${reported:-null}" != null ] && [ "$reported" -gt 0 ]; then
+        add_evidence media-errors; health=attention
+    fi
+    if [ "$((result_code & 64))" -ne 0 ]; then add_evidence smart-log-errors; health=attention; fi
+    if [ "$timeouts_increased" = yes ]; then add_evidence scsi-timeouts; health=attention; fi
+    if [ "$((result_code & 32))" -ne 0 ]; then add_evidence oem-threshold-history; health=attention; fi
+    if [ "${pending:-null}" != null ] && [ "$pending" -gt 0 ]; then add_evidence pending-sectors; health=degrading; fi
+    if [ "${uncorrectable:-null}" != null ] && [ "$uncorrectable" -gt 0 ]; then
+        add_evidence uncorrectable-sectors; health=degrading
+    fi
+    if [ "$rise" = 1 ]; then add_evidence reallocation-increasing; health=degrading; fi
+    if [ "$reported_rise" = 1 ] && [ "$health" != degrading ]; then health=degrading; fi
+    if [ "$last_test" = failed ] || { [ "$last_test" = unknown ] && [ "$((result_code & 128))" -ne 0 ]; }; then
+        add_evidence self-test-failed; health=degrading
+    fi
+    if [ "${end_to_end:-null}" != null ] && [ "$end_to_end" -gt 0 ]; then
+        add_evidence end-to-end-errors; health=degrading
+    fi
+    if [ "$thresholds" = 1 ] || [ "$((result_code & 16))" -ne 0 ]; then add_evidence oem-threshold; health=degrading; fi
+    if [ "$firmware" = failed ]; then add_evidence firmware-failed; health=critical; result=failed
+    elif { [ "$health" != good ] && [ "$health" != unknown ]; } ||
+         { [ "$temperature" != null ] && [ "$temperature" -ge 50 ]; }; then result=warning
+    fi
+    json=$(printf '{"evidence":[%s],"attributes":%s,"self_test":%s,"error_count":%s,"trends":%s}' \
+        "$evidence" "$attributes" "$self_test" "$error_count" "$trend_data")
+    [ "$(read_attribute "$disk/diskseq")" = "$sequence" ] || return 1
+    extra=$(mktemp "$runtime/.diagnostic.XXXXXX") || return 1
+    if printf '%s %s %s %s %s\n%s\n' "$sequence" "$firmware" "$health" "$uptime" "$complete" "$json" >"$extra" &&
+        mv -f "$extra" "$runtime/diagnostic-$role"; then
+        return 0
+    fi
+    rm -f "$extra"
+    return 1
+}
+
+raid_activity() {
+    local sequence reads writes in_flight previous_array previous_sequence previous_reads previous_writes previous_at
+    read -r sequence 2>/dev/null <"$array/diskseq" || return 0
+    read -r reads _ _ _ writes _ _ _ in_flight _ 2>/dev/null <"$array/stat" || return 0
+    case "$sequence:$reads:$writes" in
+        *[!0-9:]*|:*|*::*|*:) return 0 ;;
+    esac
+    if [ -r "$runtime/raid-io" ] &&
+        read -r previous_array previous_sequence previous_reads previous_writes previous_at <"$runtime/raid-io" &&
+        [ "$previous_array:$previous_sequence" = "$array:$sequence" ] &&
+        [ "$reads" -ge "$previous_reads" ] && [ "$writes" -ge "$previous_writes" ]; then
+        if [ "$reads:$writes" != "$previous_reads:$previous_writes" ]; then
+            raid_io_at=$uptime
+        else
+            raid_io_at=$previous_at
+            if [ "$in_flight" = 0 ] && { [ "$raid_io_at" = null ] ||
+                [ "$((uptime - raid_io_at))" -gt 75 ]; }; then
+                raid_quiet=yes
+            fi
+        fi
+    fi
+    printf '%s %s %s %s %s\n' "$array" "$sequence" "$reads" "$writes" "$raid_io_at" >"$runtime/raid-io"
+}
+
+sample_disk() {
+    local role=$1 disk=$2 name=${2##*/} sequence stats pm
+    local stamp=0 old_sequence= old_stats= last=unavailable
+    local temperature=null reallocated=null pending=null uncorrectable=null
+    local status=0 output result=deferred power=unknown sample_json=null
+    local previous_sequence previous_stats previous_power previous_timeouts elapsed=0 fresh=no fan_temp
+    local previous_probe previous_identity probe_at=- natural_io=no resumed=no phase_cpu=0
+    local quiet_from=$uptime idle_seconds last_activity=null last_attempt=- window_from
+    local acquisitions=0 deferred=0 wakes=0 wake_cause=null power_probes=0 attempts=0
+    local energy_mode=unknown refresh=not-due
+    local quiet_until=-
+    local kernel_timeouts timeouts_increased=no
+    local cache=$runtime/drive-$role identity health firmware diagnostics sample_age model capacity port membership
+    local attr attributes self_test cached_sequence diagnostic_stamp diagnostic_complete=no
+    local failure_key smart_failure=no stored_failure=no protection_firmware
+    local current=$runtime/power-$role
+    sequence=$(read_attribute "$disk/diskseq")
+    case "$sequence" in ''|*[!0-9]*) return 0 ;; esac
+    identity=$(disk_identity "$disk") || identity=
+    failure_key=v$sequence
+    if [ -n "$identity" ]; then
+        failure_key=w$identity
+        case " $failed_identities " in
+            *" $identity "*) stored_failure=yes; smart_failure=yes ;;
+        esac
+    fi
+    if [ -f "$runtime/failed-$failure_key" ]; then smart_failure=yes; fi
+    kernel_timeouts=$(scsi_timeouts "$disk") || kernel_timeouts=null
+    pm=$(read_attribute "$disk/device/power/runtime_status")
+    if [ -f "$cache" ] &&
+        read -r old_sequence old_stats stamp last temperature reallocated pending uncorrectable <"$cache" &&
+        [ "$old_sequence" = "$sequence" ]; then
+        sample_json=$stamp
+    else
+        stamp=0 last=unavailable temperature=null reallocated=null pending=null uncorrectable=null
+    fi
+    stats=$(awk 'NR==1 && NF>=17 &&
+        $1~/^[0-9]+$/ && $5~/^[0-9]+$/ && $9~/^[0-9]+$/ &&
+        $12~/^[0-9]+$/ && $16~/^[0-9]+$/ {print $1 ":" $5 ":" $12 ":" $16 ":" $9}' "$disk/stat" 2>/dev/null) ||
+        return 0
+    [ -n "$stats" ] || return 0
+    if [ -r "$current" ] &&
+        read -r previous_sequence previous_stats previous_power previous_timeouts previous_identity previous_probe \
+            quiet_from last_activity last_attempt acquisitions deferred wakes wake_cause power_probes attempts <"$current" &&
+        [ "$previous_sequence:$previous_identity" = "$sequence:$failure_key" ] &&
+        [ -n "$attempts" ]; then
+        probe_at=$previous_probe
+        case "$previous_timeouts" in
+            ''|*[!0-9]*) ;;
+            *) if [ "$kernel_timeouts" != null ] && [ "$kernel_timeouts" -gt "$previous_timeouts" ]; then
+                    timeouts_increased=yes
+                fi ;;
+        esac
+        if [ "${previous_stats%:*:*:*}" != "${stats%:*:*:*}" ]; then
+            # Only completed data requests authorize opportunistic SMART.
+            natural_io=yes
+            last_activity=$uptime
+        fi
+        if [ "$previous_stats" != "$stats" ] || [ "${stats##*:}" != 0 ]; then
+            # Include discards, flushes and in-flight requests in the quiet window.
+            quiet_from=$uptime
+        fi
+    else
+        previous_power=unknown probe_at=- quiet_from=$uptime last_activity=null
+        last_attempt=- acquisitions=0 deferred=0 wakes=0 wake_cause=null power_probes=0 attempts=0
+    fi
+    idle_seconds=$((uptime - quiet_from))
+    case "$pm" in
+        suspended|suspending|resuming) power=host-suspended ;;
+        *)
+            [ "$(read_attribute "$disk/diskseq")" = "$sequence" ] || return 0
+            if [ "$probe_at" != - ] && [ "$((uptime - probe_at))" -lt 15 ] &&
+                [ "$natural_io" = no ] && [ "$previous_power" != host-suspended ]; then
+                # The health cron and thermal checkpoint may run together.
+                power=$previous_power
+            else
+                if [ "$cpu_started" = yes ] && storage_cpu_ticks; then phase_cpu=$cpu_ticks; fi
+                output=$(storage_smart "$dev/$name" 2>&1) || status=$?
+                power_probes=$((power_probes + 1))
+                power=$(storage_smart_power "$status" "$output") || power=unknown
+                if [ "$cpu_started" = yes ] && storage_cpu_ticks; then
+                    power_cpu=$((power_cpu + cpu_ticks - phase_cpu))
+                fi
+                probe_at=$uptime
+            fi
+            ;;
+    esac
+    if [ "$previous_power:$power" = standby:spinning ]; then
+        resumed=yes
+        wakes=$((wakes + 1))
+        wake_cause=unknown
+        if [ "$natural_io" = yes ]; then wake_cause=block-io; fi
+    fi
+    [ "$(read_attribute "$disk/diskseq")" = "$sequence" ] || return 0
+    local timer_result timer_attempted=no timer_failures=0
+    case "$role" in
+        0|1) apply_timer "$role" "$disk" "$sequence" "$name" "$power" || return 0 ;;
+        *) timer_result=default ;;
+    esac
+    case "$timer_result:$timer_code" in
+        applied:0) energy_mode=disabled ;;
+        applied:*) energy_mode=ata-native ;;
+        default:*) energy_mode=firmware-default ;;
+    esac
+    case "$power" in
+        standby) result=standby; refresh=standby ;;
+        unknown) result=power-unknown; refresh=power-unknown ;;
+        host-suspended) refresh=power-unknown ;;
+    esac
+    if [ "$power" = spinning ]; then
+        local due=$((smart_minutes * 60)) retry_age=21600 hot=no timer_set_at=- end_of_window
+        local thermal_io=$natural_io member_wake=no
+        if [ "$action" = thermal ]; then due=210; fi
+        case "$role" in
+            0|1)
+                # The kernel can serve RAID1 reads from one member. The
+                # spinning peer may also need a fresh temperature. Carry an
+                # observation across the cron and thermal sampler handoff.
+                if [ "$action" = thermal ] && [ "$raid_io_at" != null ] && [ "$uptime" -ge "$raid_io_at" ] &&
+                    [ "$((uptime - raid_io_at))" -le 75 ]; then thermal_io=yes; fi
+                member_wake=$resumed
+                ;;
+        esac
+        # Cooling may be requested ten degrees below an administrator's
+        # critical threshold, whose lowest supported value is 45 °C.
+        if [ "$temperature" != null ] && [ "$temperature" -ge 35 ]; then hot=yes; fi
+        elapsed=$((uptime - stamp))
+        if [ "$last_attempt" != - ]; then retry_age=$((uptime - last_attempt)); fi
+        if [ "$energy_mode" = ata-native ]; then
+            # Allow the firmware its entire standby window, including one
+            # minute for timer granularity and power observations.
+            window_from=$quiet_from
+            if read -r _ _ _ _ timer_set_at <"$runtime/timer-$role"; then
+                case "$timer_set_at" in
+                    ''|*[!0-9]*) ;;
+                    *) if [ "$timer_set_at" -le "$uptime" ] && [ "$timer_set_at" -gt "$window_from" ]; then
+                           window_from=$timer_set_at
+                       fi ;;
+                esac
+            fi
+            if [ "$last_attempt" != - ] && [ "$last_attempt" -gt "$window_from" ]; then window_from=$last_attempt; fi
+            end_of_window=$((window_from + timer_policy * 60 + 60))
+            if [ "$uptime" -lt "$end_of_window" ] && [ "$idle_seconds" -gt 75 ] &&
+                [ "$raid_quiet:$maintenance:$hot:$timeouts_increased:$member_wake" = yes:no:no:no:no ]; then
+                quiet_until=$end_of_window
+            fi
+        fi
+        if [ "$timer_attempted" = yes ]; then
+            refresh=timer-update
+        elif { [ "$hot" = yes ] || [ "$timeouts_increased" = yes ]; } &&
+            [ "$retry_age" -ge 30 ] && { [ "$elapsed" -ge 30 ] || [ "$sample_json" = null ]; }; then
+            # A known hot disk or new I/O timeout warrants immediate confirmation.
+            fresh=yes
+        elif [ "$smart_failure" = yes ] && [ "$retry_age" -ge 210 ]; then
+            fresh=yes
+        elif [ "$member_wake" = yes ] && [ "$retry_age" -ge 30 ]; then
+            # A confirmed wake warrants a new temperature even when the I/O
+            # counters did not move in this sampling cycle.
+            fresh=yes
+        elif [ "$maintenance" = yes ] && { [ "$action" != thermal ] || [ "$thermal_io" = no ]; }; then
+            # During maintenance, let the thermal worker sample when the disk
+            # or its managed array has observed data I/O.
+            refresh=maintenance
+        elif [ "$sample_json" = null ] && [ "$retry_age" -ge 210 ]; then
+            fresh=yes
+        elif [ "$thermal_io" = yes ] &&
+            { [ "$elapsed" -ge "$due" ] || [ "$resumed" = yes ]; } && [ "$retry_age" -ge 30 ]; then
+            fresh=yes
+        elif [ "$elapsed" -ge "$due" ]; then
+            refresh=quiet
+            if [ "$energy_mode" = ata-native ]; then
+                if [ "$uptime" -ge "$end_of_window" ] && [ "$action" = thermal ]; then
+                    # The drive failed to stop in this window. Re-measure it
+                    # once and leave another full window before trying again.
+                    fresh=yes
+                fi
+            elif { [ "$action" = thermal ] && [ "$retry_age" -ge 210 ]; } ||
+                { [ "$elapsed" -ge 21600 ] && [ "$retry_age" -ge 210 ]; }; then
+                # Keep the existing safety refresh when no timer is applied.
+                fresh=yes
+            fi
+        fi
+        if [ "$fresh" = yes ]; then
+            [ "$(read_attribute "$disk/diskseq")" = "$sequence" ] || return 0
+            last_attempt=$uptime
+            refresh=failed
+            attempts=$((attempts + 1))
+            if [ "$cpu_started" = yes ] && storage_cpu_ticks; then phase_cpu=$cpu_ticks; fi
+            status=0
+            output=$(storage_smart -H -A -l error -l selftest "$dev/$name" 2>&1) || status=$?
+            if [ "$(storage_smart_power "$status" "$output")" = standby ]; then
+                power=standby
+                result=standby
+                refresh=standby
+            elif [ "$status" = 91 ] && printf '%s\n' "$output" | grep -Eq 'CHECK POWER MODE.*exit\(91\)'; then
+                power=unknown
+                result=power-unknown
+                refresh=power-unknown
+            else
+                result=unavailable
+                if decode_disk "$status" "$output" "$disk" "$role" "$sequence" "$identity"; then
+                    acquisitions=$((acquisitions + 1))
+                    refresh=acquired
+                    read -r _ firmware _ _ diagnostic_complete <"$runtime/diagnostic-$role"
+                    if [ "$firmware" = failed ] || [ "$smart_failure" = yes ]; then
+                        track_smart_failure "$failure_key" "$identity" "$firmware" "$diagnostic_complete" \
+                            "$smart_failure" "$stored_failure"
+                    fi
+                    if [ "$result" = failed ] && [ "$last" != failed ] &&
+                        [ "$(read_attribute "$disk/diskseq")" = "$sequence" ] &&
+                        [ -x /usr/libexec/revival/storage-event ] &&
+                        /usr/libexec/revival/storage-event error smart-failed "$name: esito SMART non riuscito" \
+                            8>&- 9>&- >/dev/null 2>&1; then
+                        printf '%s %s\n' "$sequence" "$uptime" >"$runtime/critical-smart-$role"
+                    fi
+                    [ "$(read_attribute "$disk/diskseq")" = "$sequence" ] || return 0
+                    last=$result
+                    sample_json=$uptime
+                    printf '%s %s %s %s %s %s %s %s\n' "$sequence" "${stats:-unknown}" "$sample_json" "$last" \
+                        "$temperature" "$reallocated" "$pending" "$uncorrectable" >"$cache"
+                fi
+            fi
+            if [ "$cpu_started" = yes ] && storage_cpu_ticks; then
+                smart_cpu=$((smart_cpu + cpu_ticks - phase_cpu))
+            fi
+        fi
+        if [ "$result" = healthy ]; then
+            notice "smart-$role" notice "$name $result"
+        elif [ "$result" = warning ] || [ "$result" = failed ]; then
+            notice "smart-$role" warning "$name $result"
+        fi
+    fi
+    case "$result" in
+        power-unknown|unavailable) notice "probe-$role" warning "$name $result" ;;
+        healthy|warning|failed|standby) notice "probe-$role" quiet "$name available" ;;
+    esac
+    [ "$(read_attribute "$disk/diskseq")" = "$sequence" ] || return 0
+    case "$refresh" in
+        quiet|maintenance) deferred=$((deferred + 1)) ;;
+        standby|power-unknown) if [ "$((uptime - stamp))" -ge "$((smart_minutes * 60))" ]; then deferred=$((deferred + 1)); fi ;;
+    esac
+    printf '%s %s %s %s %s %s %s %s %s %s %s %s %s %s %s\n' \
+        "$sequence" "$stats" "$power" "$kernel_timeouts" "$failure_key" "$probe_at" "$quiet_from" \
+        "$last_activity" "$last_attempt" "$acquisitions" "$deferred" "$wakes" "$wake_cause" "$power_probes" "$attempts" >"$current"
+    fan_temp=$temperature
+    if [ "$power" = spinning ] && { [ "$result" = unavailable ] || [ "$last" = failed ] ||
+        [ "$(read_attribute "$runtime/notice-probe-$role")" = "$name unavailable" ]; }; then
+        fan_temp=null
+    fi
+    health=unknown firmware=unknown diagnostics='{"evidence":[],"attributes":[],"self_test":null,"error_count":null,"trends":[]}'
+    sample_age=unavailable
+    if [ -f "$runtime/diagnostic-$role" ] &&
+        { read -r cached_sequence firmware health diagnostic_stamp diagnostic_complete &&
+            IFS= read -r diagnostics; } <"$runtime/diagnostic-$role" &&
+        [ "$cached_sequence" = "$sequence" ] && [ "$sample_json" != null ]; then
+        sample_age=fresh
+        if [ "$((uptime - diagnostic_stamp))" -ge "$((smart_minutes * 60))" ]; then sample_age=stale; fi
+    else
+        health=unknown firmware=unknown diagnostic_complete=no
+        diagnostics='{"evidence":[],"attributes":[],"self_test":null,"error_count":null,"trends":[]}'
+    fi
+    protection_firmware=$firmware
+    if [ "$smart_failure" = yes ]; then
+        last=failed health=critical protection_firmware=failed
+        if [ "$firmware" != failed ]; then
+            case "$diagnostics" in
+                '{"evidence":[]'*) diagnostics='{"evidence":["firmware-failure-retained"]'${diagnostics#'{"evidence":[]'} ;;
+                *) diagnostics='{"evidence":["firmware-failure-retained",'${diagnostics#'{"evidence":['} ;;
+            esac
+        fi
+    fi
+    if [ "$diagnostic_complete" != yes ]; then fan_temp=null; fi
+    if [ "$last:$firmware:$health" != healthy:passed:good ] || [ "$fan_temp" = null ]; then
+        quiet_until=-
+    fi
+    case "$role" in
+        0|1) printf '%s %s %s %s %s %s %s\n' "$role" "$name" "$sequence" "$power" "$fan_temp" "$sample_json" \
+            "$quiet_until" >>"$thermal_staging" ;;
+    esac
+    # The protection policy must consume a current successful measurement.
+    # Older values remain visible in the dashboard and are useful in standby.
+    attr=$sample_json
+    if [ "$result" = unavailable ] || [ "$power" != spinning ] ||
+        [ "$(read_attribute "$runtime/notice-probe-$role")" = "$name unavailable" ]; then
+        attr=null
+        fan_temp=null
+    fi
+    if [ "$attr" = null ]; then attr=-; fi
+    if [ "$fan_temp" = null ]; then fan_temp=-; fi
+    printf '%s %s %s %s %s %s %s - %s\n' "$sequence" "$name" "$power" "$attr" "$fan_temp" \
+        "$protection_firmware" "$health" "${identity:--}" >>"$protection_staging"
+    model=$(read_attribute "$disk/device/model")
+    model=$(printf '%s\n' "$model" | awk '{
+        gsub(/[^a-zA-Z0-9_. +()-]/,"?"); sub(/[[:space:]]+$/,"");
+        if ($0!="") printf "\"%s\"",substr($0,1,48); else printf "null"
+    }')
+    capacity=$(read_attribute "$disk/size")
+    capacity=$(printf '%s\n' "$capacity" | awk '
+        /^[0-9]+$/ && length($0)<=13 && $1>0 {printf "%.0f",$1*512; okay=1}
+        END {if(!okay) printf "null"}')
+    port=${disk##*/ata}
+    port=${port%%/*}
+    case "$port" in ''|*[!0-9]*) port=null ;; *) port="\"ata$port\"" ;; esac
+    membership=$(disk_array "$disk") || membership=
+    if [ -z "$membership" ] && { [ "$role" = 0 ] || [ "$role" = 1 ]; }; then membership=$array_name; fi
+    if [ -n "$membership" ]; then membership="\"$membership\""; else membership=null; fi
+    if [ -n "$identity" ]; then identity="\"$identity\""; else identity=null; fi
+    printf '%s{"name":"%s","state":"%s","temperature_c":%s,' "$separator" "$name" "$result" "$temperature"
+    printf '"reallocated_sectors":%s,"pending_sectors":%s,"uncorrectable_sectors":%s,' \
+        "$reallocated" "$pending" "$uncorrectable"
+    printf '"last_smart_state":"%s","sampled_uptime_seconds":%s,"power_state":"%s","timer_state":"%s",' \
+        "$last" "$sample_json" "$power" "$timer_result"
+    printf '"identity":%s,"bay":null,"ata_port":%s,"model":%s,"capacity_bytes":%s,"raid_membership":%s,"kernel_timeouts":%s,' \
+        "$identity" "$port" "$model" "$capacity" "$membership" "$kernel_timeouts"
+    if [ "$wake_cause" != null ]; then wake_cause="\"$wake_cause\""; fi
+    printf '"energy":{"mode":"%s","last_activity_uptime_seconds":%s,"quiet_seconds":%s,"smart_refresh":"%s",' \
+        "$energy_mode" "$last_activity" "$idle_seconds" "$refresh"
+    printf '"smart_acquisitions":%s,"smart_attempts":%s,"smart_deferred":%s,"power_probes":%s,' \
+        "$acquisitions" "$attempts" "$deferred" "$power_probes"
+    printf '"observed_wakes":%s,"last_wake_cause":%s,"timer_failures":%s},' "$wakes" "$wake_cause" "$timer_failures"
+    printf '"diagnostics":{"health":"%s","firmware":"%s","freshness":"%s",%s' \
+        "$health" "$firmware" "$sample_age" "${diagnostics#?}"
+    printf '}'
+
+    separator=,
+}
+
+maintenance=no
+if [ -e "$run/revival-storage-maintenance/active" ]; then maintenance=yes; fi
+thermal_staging=$(mktemp "$runtime/thermal.XXXXXX")
+protection_staging=$(mktemp "$runtime/protection.XXXXXX")
+printf '%s\n' "$uptime" > "$thermal_staging"
+printf '%s\n' "$uptime" > "$protection_staging"
+if [ -e "$policy" ] || [ -L "$policy" ]; then load_timer; fi
+
+member0= member1=
+raid_io_at=null raid_quiet=no
+case "$raid_state" in
+    healthy|busy|degraded)
+        member0=$(ata_member 0) || member0=
+        member1=$(ata_member 1) || member1=
+        ;;
+esac
+if [ -z "$member0" ] || [ -z "$member1" ] || [ "$member0" = "$member1" ]; then
+    timer_code=
+elif [ "$raid_state" = healthy ]; then
+    raid_activity
+fi
+data_disks="$member0 $member1"
+extra_disks= count=0
+for disk in $data_disks; do count=$((count+1)); done
+for entry in "$sys"/block/sd*; do
+    [ "$count" -lt 4 ] || break
+    disk=$(readlink -f "$entry") || continue
+    [ "$disk" != "$member0" ] && [ "$disk" != "$member1" ] || continue
+    additional_disk "$disk" || continue
+    extra_disks="$extra_disks $disk"
+    data_disks="$data_disks $disk"
+    count=$((count+1))
+done
+identity_separator=$(printf '\t')
+disk_identifiers=$(disk_identities)
+failed_identities=
+if [ -s "$state/storage-events/smart-failed-identities" ]; then
+    failed_identities=$(storage_smart_read_failures | tr '\n' ' ')
+fi
+system_device=$(system_usb) || system_device=
+if [ -n "$system_device" ]; then system_device="\"$system_device\""; else system_device=null; fi
+{
+    printf '{"schema":1,"uptime_seconds":%s,"raid":{"state":"%s","degraded":%s,"sync_action":' \
+        "$uptime" "$raid_state" "$degraded"
+    if [ "$sync_action" = null ]; then printf null; else printf '"%s"' "$sync_action"; fi
+    printf '},"timer_policy":"%s","system_device":%s,"bays":[],"disks":[' "$timer_policy" "$system_device"
+    separator=
+    if [ -n "$member0" ]; then sample_disk 0 "$member0"; fi
+    if [ -n "$member1" ] && [ "$member0" != "$member1" ]; then sample_disk 1 "$member1"; fi
+    slot=2
+    for disk in $extra_disks; do
+        # The existing stop path waits up to 28 seconds for a sampler. A
+        # secondary disk may add two guarded commands of at most five seconds.
+        read -r current_uptime _ <"$proc/uptime"
+        if [ "$((${current_uptime%%.*} - uptime))" -ge 17 ]; then break; fi
+        sample_disk "$slot" "$disk"
+        slot=$((slot+1))
+    done
+    printf '],"cpu_usage":'
+    if [ "$cpu_started" = yes ] && storage_cpu_ticks; then
+        power_total=0 smart_total=0 cache_total=0
+        if [ -r "$runtime/cpu-totals" ]; then
+            read -r power_total smart_total cache_total <"$runtime/cpu-totals"
+        fi
+        cache_total=$((cache_total + cpu_ticks - cpu_start - power_cpu - smart_cpu))
+        power_total=$((power_total + power_cpu))
+        smart_total=$((smart_total + smart_cpu))
+        printf '%s %s %s\n' "$power_total" "$smart_total" "$cache_total" >"$runtime/cpu-totals"
+        printf '{"clock_ticks_per_second":100,"power_probe_ticks":%s,"smart_acquisition_ticks":%s,"cache_and_policy_ticks":%s}' \
+            "$power_total" "$smart_total" "$cache_total"
+    else
+        printf null
+    fi
+    printf '}\n'
+} >"$staging"
+chmod 0644 "$staging"
+mv -f "$staging" "$runtime/status.json"
+mv -f "$thermal_staging" "$runtime/thermal"
+mv -f "$protection_staging" "$runtime/protection-input"
+exec 8>&- 9>&-
+if [ ! -e "$runtime/stopping" ] && [ -x /usr/libexec/revival/storage-protection ]; then
+    /usr/libexec/revival/storage-protection evaluate >/dev/null 2>&1 || :
+fi

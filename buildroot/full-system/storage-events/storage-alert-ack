@@ -1,0 +1,16 @@
+#!/bin/sh
+# Acknowledge the currently selected episode. The policy snapshot is read-only here.
+set -eu
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+umask 077
+. /usr/lib/revival/storage-events-lib.sh
+. /usr/lib/revival/storage-alert-cache.sh
+
+[ "$#" -eq 1 ] && storage_alert_id_valid "$1" || exit 2
+guard_runtime || exit 4
+exec 8>"$runtime/alert-ack.lock"
+take_lock 8 3 || exit 4
+uptime=$(uptime_seconds) || exit 4
+storage_alert_read && storage_alert_visible "$uptime" &&
+    [ "$alert_id" = "$1" ] && [ "$alert_severity" != info ] || exit 3
+storage_alert_record alert-acknowledged 0644 || exit 4

@@ -1,0 +1,132 @@
+# Sourced by /init and the narrow USB update coordinator.
+maintenance_root=/state-maintenance
+maintenance_path=$maintenance_root/system-update
+maintenance_runtime=/run/revival-usb-maintenance
+maintenance_lock=$maintenance_runtime.lock
+maintenance_fresh=$maintenance_runtime.fresh
+maintenance_trial=$maintenance_runtime.trial
+maintenance_version=revival-system-update-v1
+
+maintenance_select_state() {
+    local root_sys= state_uuid path parent name node info selected= matches=0
+    IFS= read -r state_uuid </etc/revival/usb-state-uuid || return 1
+    if [ -n "$1" ]; then
+        root_sys=$("$bb" readlink -f "/sys/class/block/${1##*/}") || return 1
+        [ "$("$bb" cat "$root_sys/partition" 2>/dev/null)" = 1 ] || return 1
+    fi
+    for path in /sys/class/block/sd*; do
+        usb_ancestor "$path" || continue
+        [ "$("$bb" cat "$path/partition" 2>/dev/null)" = 2 ] || continue
+        parent=$("$bb" readlink -f "$path") || continue
+        parent=${parent%/*}
+        [ -z "$root_sys" ] || [ "$parent" = "${root_sys%/*}" ] || continue
+        name=${path##*/}
+        node=/dev/$name
+        usb_block_node "$path" "$node" || continue
+        info=$("$bb" blkid "$node") || continue
+        case " $info " in *" UUID=\"$state_uuid\" "*) ;; *) continue ;; esac
+        case " $info " in *' TYPE="ext4" '*) ;; *) continue ;; esac
+        matches=$((matches + 1))
+        selected=$node
+    done
+    [ "$matches" -eq 1 ] || return 1
+    state_device=$selected
+}
+
+maintenance_clean() {
+    # ext4 state must be clean with no error or orphan flags. Reject the
+    # recovery and orphan-present feature bits before any writable mount.
+    "$bb" dd if="$state_device" bs=8 skip=135 count=12 2>/dev/null | "$bb" od -bv | "$bb" awk '
+        { for (i=2; i<=NF; i++) bytes[++n]=64*substr($i,1,1)+8*substr($i,2,1)+substr($i,3,1) }
+        END {
+            exit !(n==96 && bytes[1]==83 && bytes[2]==239 && bytes[3]==1 && bytes[4]==0 &&
+                   int(bytes[37]/4)%2==1 && int(bytes[41]/4)%2==0 && bytes[47]%2==0)
+        }'
+}
+
+maintenance_mode() {
+    [ ! -L "$1" ] && [ "$("$bb" stat -c '%u:%g:%a' "$1" 2>/dev/null)" = "$2" ]
+}
+
+maintenance_marker() {
+    [ -f "$1" ] && maintenance_mode "$1" 0:0:600 &&
+        [ "$("$bb" stat -c '%s:%h' "$1")" = "$((${#maintenance_version} + 1)):1" ] &&
+        [ "$("$bb" sha256sum "$1" | "$bb" awk '{print $1}')" = \
+          "$(printf '%s\n' "$maintenance_version" | "$bb" sha256sum | "$bb" awk '{print $1}')" ]
+}
+
+maintenance_boot_id() {
+    "$bb" grep -E '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$' /proc/sys/kernel/random/boot_id
+}
+
+maintenance_mounted() {
+    "$bb" awk -v target="$maintenance_root" -v device="$state_device" -v mode="$1" '
+        $2 == target { found++ }
+        $1 == device && $2 == target && $3 == "ext4" && $4 ~ ("(^|,)" mode "(,|$)") &&
+            $4 ~ /(^|,)nosuid(,|$)/ && $4 ~ /(^|,)nodev(,|$)/ && $4 ~ /(^|,)noexec(,|$)/ &&
+            (mode == "rw" || $4 ~ /(^|,)norecovery(,|$)/) { ok=1 }
+        END { exit !(found==1 && ok) }' /proc/mounts
+}
+
+maintenance_mount() {
+    local flags=$1,nosuid,nodev,noexec
+    [ "$1" != ro ] || flags=$flags,noload
+    if "$bb" awk -v target="$maintenance_root" '$2==target {found=1} END {exit !found}' /proc/mounts; then
+        return 1
+    fi
+    "$bb" mount -t ext4 -o "$flags" "$state_device" "$maintenance_root" || return 1
+    if ! maintenance_mounted "$1" || ! maintenance_mode "$maintenance_root" 0:0:700; then
+        "$bb" umount "$maintenance_root"
+        return 1
+    fi
+}
+
+maintenance_gate() {
+    local decision=clear
+    [ ! -d "$maintenance_lock" ] || return 1
+    "$bb" rm -f -- "$maintenance_runtime" "$maintenance_trial" "$maintenance_fresh" || return 1
+    if ! maintenance_select_state "$1" || ! maintenance_mount ro; then
+        printf '%s\n' 'REVIVAL_USB_MAINTENANCE blocked state-unavailable'
+        return 1
+    fi
+    if [ -e "$maintenance_path" ] || [ -L "$maintenance_path" ]; then
+        if [ ! -d "$maintenance_path" ] || ! maintenance_mode "$maintenance_path" 0:0:700; then
+            decision=invalid
+        elif [ -e "$maintenance_path/held" ] || [ -L "$maintenance_path/held" ]; then
+            if maintenance_marker "$maintenance_path/held"; then decision=held; else decision=invalid; fi
+        elif maintenance_marker "$maintenance_path/request"; then
+            decision=request
+        fi
+    fi
+    "$bb" umount "$maintenance_root" || return 1
+    case "$decision" in
+        clear) return 0 ;;
+        invalid) printf '%s\n' 'REVIVAL_USB_MAINTENANCE blocked invalid-latch'; return 1 ;;
+        request)
+            if ! maintenance_clean || ! maintenance_mount rw; then
+                printf '%s\n' 'REVIVAL_USB_MAINTENANCE blocked request-state-unavailable-or-dirty'
+                return 1
+            fi
+            if ! maintenance_mode "$maintenance_path" 0:0:700 ||
+                ! maintenance_marker "$maintenance_path/request" ||
+                [ -e "$maintenance_path/held" ] || [ -L "$maintenance_path/held" ] ||
+                ! "$bb" mv -T -- "$maintenance_path/request" "$maintenance_path/held" || ! "$bb" sync; then
+                "$bb" umount "$maintenance_root"
+                return 1
+            fi
+            "$bb" umount "$maintenance_root" && maintenance_clean || return 1
+            ;;
+        held)
+            if ! maintenance_clean; then
+                printf '%s\n' 'REVIVAL_USB_MAINTENANCE blocked held-state-dirty'
+                return 1
+            fi
+            ;;
+    esac
+    ( umask 077; printf '%s\n' "$state_device" >"$maintenance_runtime" ) || return 1
+    printf '%s\n' "REVIVAL_USB_MAINTENANCE retained $decision"
+    if [ "$decision" = request ] && ( umask 077; : >"$maintenance_fresh" ); then
+        /sbin/revival-usb-maintenance install && return 0
+    fi
+    return 1
+}

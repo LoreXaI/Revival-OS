@@ -1,0 +1,140 @@
+Subject: [PATCH] ARM: Feroceon: disable L2 through the outer cache API
+
+ARM soft_restart() calls outer_disable() before its identity-mapped
+handoff. Feroceon did not provide that operation. The historical
+outer_inv_all() hook is absent from current kernels.
+
+Drain the inner caches, clean the outer cache, disable it and
+invalidate its contents. Preserve the original inner cache state;
+the generic ARM restart path will take ownership of L1 afterwards.
+
+This is an experimental patch for the Kirkwood bootstrap.
+
+diff --git a/arch/arm/mm/cache-feroceon-l2.c b/arch/arm/mm/cache-feroceon-l2.c
+--- a/arch/arm/mm/cache-feroceon-l2.c
++++ b/arch/arm/mm/cache-feroceon-l2.c
+@@ -19,6 +19,7 @@
+ #include <asm/hardware/cache-feroceon-l2.h>
+ 
+ #define L2_WRITETHROUGH_KIRKWOOD	BIT(4)
++#define FEROCEON_L2_ENABLE		BIT(22)
+ 
+ /*
+  * Low-level cache maintenance operations.
+@@ -235,7 +236,7 @@
+  * time.  These are necessary because the L2 cache can only be enabled
+  * or disabled while the L1 Dcache and Icache are both disabled.
+  */
+-static int __init flush_and_disable_dcache(void)
++static int flush_and_disable_dcache(void)
+ {
+ 	u32 cr;
+ 
+@@ -252,7 +253,7 @@
+ 	return 0;
+ }
+ 
+-static void __init enable_dcache(void)
++static void enable_dcache(void)
+ {
+ 	u32 cr;
+ 
+@@ -260,12 +261,12 @@
+ 	set_cr(cr | CR_C);
+ }
+ 
+-static void __init __invalidate_icache(void)
++static void __invalidate_icache(void)
+ {
+ 	__asm__("mcr p15, 0, %0, c7, c5, 0" : : "r" (0));
+ }
+ 
+-static int __init invalidate_and_disable_icache(void)
++static int invalidate_and_disable_icache(void)
+ {
+ 	u32 cr;
+ 
+@@ -278,7 +279,7 @@
+ 	return 0;
+ }
+ 
+-static void __init enable_icache(void)
++static void enable_icache(void)
+ {
+ 	u32 cr;
+ 
+@@ -295,9 +296,9 @@
+ 	return u;
+ }
+ 
+-static inline void __init write_extra_features(u32 u)
+-{
+-	__asm__("mcr p15, 1, %0, c15, c1, 0" : : "r" (u));
++static inline void write_extra_features(u32 u)
++{
++	asm volatile("mcr p15, 1, %0, c15, c1, 0" : : "r" (u) : "memory");
+ }
+ 
+ static void __init disable_l2_prefetch(void)
+@@ -320,7 +321,7 @@
+ 	u32 u;
+ 
+ 	u = read_extra_features();
+-	if (!(u & 0x00400000)) {
++	if (!(u & FEROCEON_L2_ENABLE)) {
+ 		int i, d;
+ 
+ 		pr_info("Feroceon L2: Enabling L2\n");
+@@ -328,7 +329,7 @@
+ 		d = flush_and_disable_dcache();
+ 		i = invalidate_and_disable_icache();
+ 		l2_inv_all();
+-		write_extra_features(u | 0x00400000);
++		write_extra_features(u | FEROCEON_L2_ENABLE);
+ 		if (i)
+ 			enable_icache();
+ 		if (d)
+@@ -338,6 +339,35 @@
+ 		       "Feroceon L2: bootloader left the L2 cache on!\n");
+ }
+ 
++static void feroceon_l2_disable(void)
++{
++	u32 features = read_extra_features();
++	int i, d;
++
++	if (!(features & FEROCEON_L2_ENABLE))
++		return;
++
++	/*
++	 * Changing L2 state requires both L1 caches off. Drain dirty L1
++	 * lines into L2 first, then clean L2 before dropping its contents.
++	 */
++	d = flush_and_disable_dcache();
++	i = invalidate_and_disable_icache();
++	dsb();
++	asm volatile("mcr p15, 1, %0, c15, c9, 0" : : "r" (0) : "memory");
++	dsb();
++	write_extra_features(features & ~FEROCEON_L2_ENABLE);
++	dsb();
++	l2_inv_all();
++	dsb();
++
++	/* Preserve the L1 state for the remainder of soft_restart(). */
++	if (i)
++		enable_icache();
++	if (d)
++		enable_dcache();
++}
++
+ void __init feroceon_l2_init(int __l2_wt_override)
+ {
+ 	l2_wt_override = __l2_wt_override;
+@@ -347,6 +377,7 @@
+ 	outer_cache.inv_range = feroceon_l2_inv_range;
+ 	outer_cache.clean_range = feroceon_l2_clean_range;
+ 	outer_cache.flush_range = feroceon_l2_flush_range;
++	outer_cache.disable = feroceon_l2_disable;
+ 
+ 	enable_l2();
+ 

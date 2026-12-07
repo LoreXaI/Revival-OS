@@ -1,0 +1,427 @@
+#!/bin/sh
+set -eu
+umask 077
+export LC_ALL=C PATH=/usr/sbin:/usr/bin:/sbin:/bin
+
+state=/var/lib/revival-state
+store=$state/apps/data/media
+registry=$state/apps/registry/media
+run=/run/revival-media
+jail=$run/jail
+payload=/run/revival-apps/media/payload
+helper=/usr/libexec/revival/media
+maintenance=/run/revival-storage-maintenance
+uid=455
+
+. /usr/lib/revival/config-data-policy.sh
+. /usr/lib/revival/media-config-policy.sh
+
+die() {
+    printf '{"error":"%s"}\n' "$2"
+    exit "$1"
+}
+
+app_version() {
+    policy_regular "$registry" || return 1
+    sed -n 's/^.*"current":"\([0-9]\{1,5\}\.[0-9]\{1,5\}\.[0-9]\{1,5\}\)".*$/\1/p' "$registry"
+}
+
+process_start() {
+    local proc
+    case "$1" in ''|0|*[!0-9]*) return 1 ;; esac
+    IFS= read -r proc <"/proc/$1/stat" || return 1
+    set -- ${proc##*) }
+    [ "$#" -ge 20 ] && [ "$1" != Z ] && printf '%s\n' "${20}"
+}
+
+running() {
+    policy_regular "$run/worker" &&
+        read -r pid started extra <"$run/worker" && [ -z "$extra" ] &&
+        [ "$(process_start "$pid" 2>/dev/null)" = "$started" ] &&
+        [ -n "$started" ] && [ "/proc/$pid/exe" -ef "$payload/bin/minidlnad" ]
+}
+
+setting_values() {
+    local values
+    values=$(mktemp "$run/settings.XXXXXXXX")
+    if ! media_read "$state/$media_settings" "$values"; then
+        rm -- "$values"
+        die 4 media_settings_unavailable
+    fi
+    rm -- "$values"
+}
+
+marker() {
+    local destination=$1 value=$2 temporary
+    temporary=$(mktemp "${destination%/*}/.media.XXXXXXXX") || return 1
+    if printf '%s\n' "$value" >"$temporary" && mv -fT -- "$temporary" "$destination"; then
+        return 0
+    fi
+    rm -f -- "$temporary"
+    return 1
+}
+
+last_index() {
+    last=null
+    if policy_regular "$store/last-index"; then
+        read -r candidate <"$store/last-index" &&
+            policy_uint "$candidate" 9999999999 && last=$candidate
+    fi
+    return 0
+}
+
+status() {
+    local is_running=false installed=false reason=not_installed cpu=0 rss=0 hz last next=null
+    local phase=idle defer=null counts=null rev audio video photo full='' remainder part
+    if [ -n "$version" ]; then
+        installed=true reason=stopped
+        if running; then
+            is_running=true reason=running
+            cpu=$(sed 's/^.*) //' "/proc/$pid/stat" 2>/dev/null | awk 'NF>13 {printf "%.0f",$12+$13}')
+            rss=$(awk '$1=="VmRSS:" {print $2}' "/proc/$pid/status" 2>/dev/null) || rss=0
+            if read -r rev phase audio video photo <<EOF
+$("$helper/runtime" scan 2>/dev/null)
+EOF
+            then
+                if [ -n "$rev" ] && [ "$audio" != - ] && [ "$video" != - ] && [ "$photo" != - ]; then
+                    counts=$(printf '{"audio":%s,"video":%s,"photos":%s}' "$audio" "$video" "$photo")
+                fi
+            fi
+        elif [ "$enabled" = false ]; then
+            reason=disabled
+        elif ! media_volume_identity "$library_root" >/dev/null 2>&1; then
+            reason=media_volume_unavailable
+        elif policy_regular "$run/start-failed"; then
+            reason=start_failed
+        fi
+    fi
+    if [ -n "$library_root" ] && [ -n "$directory" ]; then
+        remainder=$directory
+        while :; do
+            part=${remainder%%,*}
+            full=${full:+$full,}$library_root/$part
+            [ "$part" != "$remainder" ] || break
+            remainder=${remainder#*,}
+        done
+    fi
+    if policy_regular "$run/deferred"; then
+        read -r cause <"$run/deferred" || cause=''
+        case "$cause" in [a-z]*)
+            if printf '%s\n' "$cause" | grep -Eq '^[a-z][a-z-]{0,40}$'; then defer="\"$cause\""; fi
+            ;;
+        esac
+    fi
+    last_index
+    if [ "$enabled" = true ] && [ "$indexing" = adaptive ]; then
+        if [ "$last" = null ]; then next=$(date +%s); else next=$((last + interval_hours * 3600)); fi
+    fi
+    hz=$("$helper/runtime" hz)
+    printf '{"schema":1,"installed":%s,"version":"%s","running":%s,"reason":"%s","enabled":%s,"autostart":%s,"cpu_ticks":%s,"cpu_hz":%s,"rss_kib":%s,"indexed":%s,"index_state":"%s","last_index":%s,"next_index":%s,"defer_reason":%s,"active_streams":null,"port":%s,"directory":"%s"}\n' \
+        "$installed" "$version" "$is_running" "$reason" "$enabled" "$autostart" "${cpu:-0}" "$hz" \
+        "${rss:-0}" "$counts" "${phase:-idle}" "$last" "$next" "$defer" "$port" "$full"
+}
+
+content_allowed() (
+    # A managed download directory can contain in-progress files with the final names.
+    # Only content moved to the configured library is eligible for publication.
+    [ "$library_root" = /srv/revival/data ] || exit 0
+    temporary=temp
+    torrent_directory=downloads
+    if policy_exists "$state/rtorrent-raid"; then
+        policy_regular "$state/rtorrent-raid" &&
+            read -r array_id filesystem_id torrent_directory extra <"$state/rtorrent-raid" &&
+            [ -z "$extra" ] && [ -n "$torrent_directory" ] &&
+            media_relative_path "$torrent_directory" || exit 1
+    fi
+    amule_config=$state/apps/data/amule/settings
+    if policy_exists "$amule_config"; then
+        policy_regular "$amule_config" || exit 1
+        temporary=$(awk -F '\t' '$1=="temp_dir" {print $2}' "$amule_config")
+        media_relative_path "$temporary" || exit 1
+    fi
+    case "$1" in
+        downloads|downloads/*|"$torrent_directory"|"$torrent_directory/"*|amule|"amule/$temporary"|"amule/$temporary/"*) exit 1 ;;
+    esac
+)
+
+catalog_ready() {
+    local key prior='' directory_mode filesystem
+    media_config_directory "$state" || return 1
+    filesystem=$("$helper/runtime" filesystem "$library_root") || return 1
+    key=$(printf '%s\n' "$filesystem" "$library_root" "$directory" "$content_type" | sha256sum | cut -d ' ' -f 1)
+    if policy_regular "$store/library-id"; then
+        read -r prior <"$store/library-id" || prior=''
+    fi
+    if [ "$prior" != "$key" ]; then
+        # Clear only the application's own derived database. Source media is read-only.
+        [ ! -L "$store/catalog" ] || return 1
+        if [ -d "$store/catalog" ]; then rm -r -- "$store/catalog" || return 1; fi
+        rm -f -- "$store/last-index"
+    fi
+    if ! policy_exists "$store/catalog"; then
+        mkdir -m 0700 -- "$store/catalog" && chown "$uid:$uid" "$store/catalog" || return 1
+    fi
+    [ -d "$store/catalog" ] && [ ! -L "$store/catalog" ] || return 1
+    directory_mode=$(stat -c '%u:%g:%a' "$store/catalog") || return 1
+    [ "$directory_mode" = "$uid:$uid:700" ] &&
+        { [ "$prior" = "$key" ] || marker "$store/library-id" "$key"; }
+}
+
+listener_ready() {
+    local address=$1 port=$2 inode
+    for inode in $(policy_torrent_socket_inodes "$address" "$port" "$port" tcp yes); do
+        if ls -l "/proc/$pid/fd" 2>/dev/null | grep -Fq -- " -> socket:[$inode]"; then return 0; fi
+    done
+    return 1
+}
+
+start() {
+    local lane device address cidr remaining part label i media_prefix attempts volume
+    running && return 0
+    [ -n "$version" ] && [ "$enabled" = true ] || die 3 media_disabled_or_not_installed
+    exec 6>/run/revival-storage-layout-power.lock
+    flock -sn 6 || die 3 media_storage_busy
+    volume=$(media_volume_identity "$library_root") || die 4 media_volume_unavailable
+    . /usr/lib/revival/web-access-policy.sh
+    lane=$(web_current_lan) || die 4 media_lan_unavailable
+    read -r device address cidr <<EOF
+$lane
+EOF
+    [ "$device" = "$interface" ] || die 4 media_lan_unavailable
+    if [ ! -x "$payload/bin/minidlnad" ] || [ "$(cat "$payload/.version" 2>/dev/null)" != "$version" ]; then
+        /usr/sbin/revival-apps materialize media >/dev/null || die 4 media_materialization_failed
+    fi
+    exec 8>/run/revival-media.service.lock
+    flock -n 8 || die 3 media_busy
+    [ "$(app_version)" = "$version" ] && [ "$(cat "$payload/.version" 2>/dev/null)" = "$version" ] ||
+        die 3 media_package_changed
+    remaining=$directory
+    set --
+    while :; do
+        part=${remaining%%,*}
+        content_allowed "$part" || die 2 media_directory_excluded
+        set -- "$@" "$part"
+        [ "$part" != "$remaining" ] || break
+        remaining=${remaining#*,}
+    done
+    catalog_ready || die 4 media_catalog_unavailable
+    [ ! -L "$jail" ] || die 4 media_runtime_unavailable
+    if [ -e "$jail" ]; then rm -r -- "$jail"; fi
+    mkdir -m 0755 "$jail"
+    mkdir -m 0755 "$jail/app" "$jail/config" "$jail/lib" "$jail/usr" "$jail/usr/lib" "$jail/db" "$jail/media"
+    mkdir -m 0700 "$jail/tmp" && chown "$uid:$uid" "$jail/tmp"
+    : >"$jail/config/minidlna.conf"
+    case "$content_type" in video) media_prefix=V, ;; audio) media_prefix=A, ;; photos) media_prefix=P, ;; *) media_prefix='' ;; esac
+    {
+        printf 'port=%s\nnetwork_interface=%s\nfriendly_name=%s\n' "$port" "$interface" "$friendly_name"
+        printf 'db_dir=/db\nlog_dir=/tmp\ninotify=no\nenable_tivo=no\nroot_container=B\nstrict_dlna=no\n'
+        i=0
+        for part do
+            i=$((i + 1))
+            label=${part##*/}
+            mkdir -m 0755 "$jail/media/$i" "$jail/media/$i/$label"
+            printf 'media_dir=%s/media/%s/%s\n' "$media_prefix" "$i" "$label"
+        done
+    } >"$run/minidlna.conf"
+    chmod 0444 "$run/minidlna.conf"
+    rm -f -- "$run/start-failed" "$run/worker"
+    # Reset a root-owned log atomically even after the former daemon exited.
+    marker "$run/start.log" ''
+    rm -f -- "$run/start.log.1"
+    "$helper/enter" "$library_root" "$@" </dev/null >>"$run/start.log" 2>&1 6>&- 7>&- 9>&- &
+    pid=$!
+    started=$(process_start "$pid" 2>/dev/null) || started=''
+    if [ -n "$started" ]; then marker "$run/worker" "$pid $started"; fi
+    attempts=0
+    while [ "$attempts" -lt 8 ]; do
+        if running && "$helper/runtime" scan >/dev/null && listener_ready "$address" "$port"; then
+            marker "$run/volume-id" "$volume"
+            marker "$run/published-mountpoint" "$library_root"
+            flock -u 6
+            exec 6>&- 8>&-
+            return 0
+        fi
+        [ -n "$started" ] && [ "$(process_start "$pid" 2>/dev/null)" = "$started" ] || break
+        sleep 1
+        attempts=$((attempts + 1))
+    done
+    if [ -n "$started" ] && [ "$(process_start "$pid" 2>/dev/null)" = "$started" ]; then
+        kill -TERM "$pid" 2>/dev/null || :
+    fi
+    marker "$run/start-failed" yes
+    die 4 media_start_failed
+}
+
+stop() {
+    local attempt=0
+    if running; then
+        kill -TERM "$pid" || return 1
+        while [ "$(process_start "$pid" 2>/dev/null)" = "$started" ]; do
+            [ "$attempt" -lt 20 ] || return 1
+            sleep 1
+            attempt=$((attempt + 1))
+        done
+    fi
+    exec 8>/run/revival-media.service.lock
+    flock -n 8 || return 1
+    rm -f -- "$run/worker" "$run/volume-id" "$run/published-mountpoint"
+    exec 8>&-
+}
+
+watch_scan() {
+    local expected=$1 watched_pid=$2 watched_start=$3 sample rev phase ignored waiting=0
+    while running && [ "$pid:$started" = "$watched_pid:$watched_start" ]; do
+        sample=$("$helper/runtime" scan 2>/dev/null) || sample=''
+        read -r rev phase ignored <<EOF
+$sample
+EOF
+        if [ -n "$rev" ] && [ "$rev" != "$expected" ]; then
+            case "$phase" in
+                idle)
+                    marker "$store/last-index" "$(date +%s)"
+                    rm -f -- "$run/index-request" "$run/deferred"
+                    return
+                    ;;
+                failed) marker "$run/deferred" index-failed; return ;;
+            esac
+        elif [ "$phase" != scanning ]; then
+            waiting=$((waiting + 1))
+            if [ "$waiting" -ge 15 ]; then
+                marker "$run/deferred" index-not-acknowledged
+                return
+            fi
+        fi
+        sleep 2
+    done
+    marker "$run/deferred" service-stopped
+}
+
+index_work() {
+    local mode=adaptive check rev phase ignored sample now free volume live_volume port_hex
+    running || return 0
+    if [ -r /usr/lib/revival/storage-protection.sh ]; then
+        . /usr/lib/revival/storage-protection.sh
+        if storage_guard && [ "$protect_index" = 1 ]; then
+            marker "$run/deferred" storage-protection
+            return 0
+        fi
+    fi
+    if [ -f "$run/index-request" ]; then
+        mode=manual
+    else
+        [ "$indexing" = adaptive ] || return 0
+        [ "$respect_standby" = true ] || mode=adaptive-wake
+        last_index
+        now=$(date +%s)
+        if [ "$last" != null ] && [ "$now" -lt "$((last + interval_hours * 3600))" ]; then return 0; fi
+    fi
+    # Hold the native scheduler lock throughout the scanner child's lifetime.
+    if [ ! -d "$maintenance" ] || [ -L "$maintenance" ]; then marker "$run/deferred" maintenance-unavailable; return; fi
+    exec 7>"$maintenance/lock"
+    if ! flock -n 7; then marker "$run/deferred" maintenance; return; fi
+    if ! check=$("$helper/media-storage" gate "$mode" "$library_root"); then
+        check=$(printf '%s\n' "$check" | sed -n 's/.*"reason":"\([a-z-]*\)".*/\1/p')
+        marker "$run/deferred" "${check:-storage-unavailable}"
+        return
+    fi
+    if ! policy_regular "$run/volume-id" || ! read -r volume <"$run/volume-id" ||
+        ! live_volume=$(printf '%s\n' "$check" | "$helper/runtime" identity "$library_root") ||
+        [ "$volume" != "$live_volume" ]; then
+        marker "$run/deferred" volume-changed
+        return
+    fi
+    port_hex=$(printf ':%04X' "$port")
+    if awk -v suffix="$port_hex" '$4=="01" && substr($2,length($2)-4)==suffix {used=1} END {exit !used}' /proc/net/tcp; then
+        marker "$run/deferred" streaming
+        return
+    fi
+    free=$(df -Pk "$state" | awk 'NR==2 {print $4}')
+    if ! policy_uint "$free" 9999999999 || [ "$free" -lt 16384 ]; then
+        marker "$run/deferred" catalog-space
+        return
+    fi
+    sample=$("$helper/runtime" scan) || return 0
+    read -r rev phase ignored <<EOF
+$sample
+EOF
+    [ "$phase" != scanning ] || return 0
+    rm -f -- "$run/deferred"
+    kill -USR2 "$pid" || return 1
+    watch_scan "$rev" "$pid" "$started" </dev/null >/dev/null 2>&1 6>&- 8>&- 9>&- &
+    exec 7>&-
+}
+
+case "$#:${1:-}" in
+    1:boot|1:start|1:stop|1:shutdown|1:restart|1:status|1:config-active|1:index|1:tick|1:log|1:catalog|2:catalog|1:file-directories|1:volume-root) ;;
+    *) die 2 invalid_media_action ;;
+esac
+[ "$(id -u)" -eq 0 ] || die 4 requires_root
+state_available=true
+if ! /usr/sbin/revival-state require >/dev/null 2>&1; then
+    state_available=false
+    case "$1" in boot|tick) exit 0 ;; stop|shutdown) ;; *) die 4 media_state_unavailable ;; esac
+fi
+[ -d "$run" ] || mkdir -m 0700 "$run"
+policy_directory "$run" || die 4 media_runtime_unavailable
+version=$(app_version) || version=''
+case "$1" in
+    log) exec "$helper/runtime" log ;;
+    catalog)
+        running || die 3 media_not_running
+        setting_values
+        . /usr/lib/revival/web-access-policy.sh
+        lane=$(web_current_lan) || die 4 media_lan_unavailable
+        read -r device address cidr <<EOF
+$lane
+EOF
+        [ "$device" = "$interface" ] && listener_ready "$address" "$port" || die 4 media_lan_unavailable
+        "$helper/runtime" catalog "$address" "$port" "${2:-0}" || die 4 media_catalog_unavailable
+        exit 0
+        ;;
+    volume-root)
+        [ -n "$version" ] || exit 0
+        setting_values
+        if [ "$enabled" = true ]; then printf '%s\n' "$library_root"; fi
+        exit 0
+        ;;
+    file-directories)
+        [ -n "$version" ] || exit 0
+        setting_values
+        [ "$enabled" = true ] && [ "$library_root" = /srv/revival/data ] || exit 0
+        remaining=$directory
+        while [ -n "$remaining" ]; do
+            part=${remaining%%,*}
+            case "$part" in amule|amule/*) ;; *) content_allowed "$part" && printf '%s\n' "$part" ;; esac
+            [ "$part" != "$remaining" ] || break
+            remaining=${remaining#*,}
+        done
+        exit 0
+        ;;
+    config-active) if running; then printf '%s\n' running; fi; exit 0 ;;
+    status) setting_values; status; exit ;;
+    boot|tick) [ -n "$version" ] || exit 0 ;;
+esac
+exec 9>"$run/manage.lock"
+if ! flock -n 9; then
+    case "$1" in boot|tick) exit 0 ;; *) die 3 media_busy ;; esac
+fi
+case "$1" in
+    stop|shutdown) stop || die 4 media_stop_failed ;;
+    *) setting_values ;;
+esac
+case "$1" in
+    boot)
+        if ! running && [ "$enabled" = true ] && [ "$autostart" = true ]; then start; fi
+        ;;
+    tick) if [ "$enabled" = true ]; then index_work; fi ;;
+    start) start; status ;;
+    stop) if [ "$state_available" = true ]; then setting_values; status; fi ;;
+    shutdown) ;;
+    restart) stop || die 4 media_stop_failed; start; status ;;
+    index)
+        running || die 3 media_not_running
+        marker "$run/index-request" manual
+        index_work
+        status
+        ;;
+esac

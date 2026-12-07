@@ -1,0 +1,11 @@
+directory.default.set = /srv/revival/torrents/downloads
+session.path.set = /run/revival-rtorrent/session
+session.use_lock.set = yes
+system.daemon.set = false
+# Bound piece mappings, including virtual padding, to 256 MiB on the 512 MiB NAS.
+pieces.memory.max.set = 268435456
+# The started view is also used by the native scheduler, not just SCGI d.start.
+method.insert = revival.start_allowed,simple,"view.set_not_visible=stopped;d.state.set=1;scheduler.simple.added="
+view.event_added = started,"branch=\"d.custom=revival_hold\",{view.set_not_visible=started},{revival.start_allowed=}"
+method.insert = revival.verify_only.recheck,simple,"branch=\"equal=d.custom=revival_hold,cat=verify\",{d.complete.set=0,d.check_hash=}"
+method.insert = revival.reuse.available,value|const,1

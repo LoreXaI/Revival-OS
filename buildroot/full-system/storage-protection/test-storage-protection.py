@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""Exercise the evaluator on synthetic SMART, kernel and mount observations."""
+
+import argparse
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+
+
+DISK_ID = "a" * 64
+SECOND_ID = "b" * 64
+PRIMARY = "/srv/revival/data"
+EXTRA = "/srv/revival/volumes/2e2f1e4e-9ef7-4240-aaf3-4fdb2ad359f8"
+
+
+class Fixture:
+    def __init__(self, path, command):
+        self.path = Path(path)
+        self.command = command
+        self.write("var/lib/revival-state/raid-startup", "configured\n")
+        self.write("proc/self/mountinfo",
+                   f"30 21 9:17 / {PRIMARY} rw,noatime - ext4 /dev/md17 rw\n"
+                   f"31 21 9:72 / {EXTRA} rw - ext4 /dev/md72 rw\n")
+        self.write("run/revival-supervision/snapshot", "mode=normal\n")
+        self.write("run/revival-media/published-mountpoint", f"{EXTRA}\n")
+        self.write("sys/class/block/sdb/diskseq", "40\n")
+        self.write("sys/class/block/sdc/diskseq", "41\n")
+        self.array("md17", "raid1", 2, 0, "9:17", ["sdb3", "sdc3"])
+        self.array("md72", "raid6", 4, 2, "9:72", ["sdd1", "sde1"])
+
+    def write(self, name, text, mode=0o644):
+        path = self.path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
+        path.chmod(mode)
+
+    def array(self, name, level, count, missing, dev, members):
+        prefix = f"sys/class/block/{name}/"
+        for filename, value in (("md/level", level), ("md/raid_disks", count), ("md/degraded", missing),
+                                ("md/sync_action", "idle"), ("md/array_state", "clean"), ("dev", dev),
+                                ("diskseq", 90)):
+            self.write(prefix + filename, f"{value}\n")
+        for disk in members:
+            self.write(prefix + "slaves/" + disk, "")
+
+    def policy(self, enable=False, overrides="- - - -"):
+        self.write("var/lib/revival-state/storage-protection",
+                   f"v1 {str(enable).lower()} 55 {overrides}\n", 0o600)
+
+    def disk(self, at, temp="28", fw="passed", health="good", power="spinning", index=0):
+        seq, name, identity, bay = (40, "sdb", DISK_ID, 1) if index == 0 else (41, "sdc", SECOND_ID, 2)
+        return f"{seq} {name} {power} {at} {temp} {fw} {health} {bay} {identity}"
+
+    def evaluate(self, now, disks):
+        self.write("proc/uptime", f"{now}.00 0.00\n")
+        if disks is not None:
+            self.write("run/revival-storage-health/protection-input",
+                       "\n".join([str(now), *disks]) + "\n")
+        subprocess.run(self.command + ["evaluate", "--fixture", str(self.path)], check=True, umask=0o077)
+        assert (self.path / "run/revival-storage-protection").stat().st_mode & 0o777 == 0o755
+        assert (self.path / "run/revival-storage-events").stat().st_mode & 0o777 == 0o755
+        data = json.loads((self.path / "run/revival-storage-protection/status.json").read_text())
+        flags = (self.path / "run/revival-storage-protection/gate").read_text().split()[2:]
+        alert = self.path / "run/revival-storage-events/active-alert"
+        return data, flags, alert.read_text().split() if alert.exists() else []
+
+
+def scenarios(f):
+    healthy, flags, _ = f.evaluate(100, [f.disk(100), f.disk(100, index=1)])
+    assert flags == ["0"] * 5 and not healthy["shutdown_armed"], (healthy, flags)
+    arrays = {a["name"]: a for a in healthy["arrays"]}
+    assert arrays["md17"]["tolerance_remaining"] == 1
+    assert arrays["md72"]["tolerance_remaining"] == 0
+    assert next(v for v in healthy["volumes"] if v["mountpoint"] == EXTRA)["services"] == ["media"]
+
+    f.write("sys/class/block/md72/md/degraded", "0\n")
+    data, flags, alert = f.evaluate(105, [f.disk(105, fw="failed", health="critical")])
+    assert flags[0] == "0" and alert[3] == "smart-failure", (data, flags, alert)
+    data, flags, worse = f.evaluate(110, [f.disk(110, fw="failed", health="critical"),
+                                          f.disk(110, fw="failed", health="critical", index=1)])
+    assert flags[0] == "1" and worse[5] != alert[5], (data, flags, worse)
+    array = next(a for a in data["arrays"] if a["name"] == "md17")
+    assert array["smart_failed_members"] == 2
+
+    f.write("sys/class/block/md17/md/degraded", "1\n")
+    data, flags, alert = f.evaluate(120, [f.disk(120, fw="failed", health="critical")])
+    assert flags[0] == "1" and alert[3] == "smart-failure", (data, flags, alert)
+    _, flags, sleeping = f.evaluate(425, [f.disk(120, fw="failed", health="critical", power="standby")])
+    assert flags[0] == "1" and sleeping[3] == "smart-failure"
+    _, flags, recovered = f.evaluate(430, [f.disk(430), f.disk(430, index=1)])
+    assert flags[0] == "1" and recovered[3] == "raid-degraded"
+    _, flags, recovered = f.evaluate(460, [f.disk(460), f.disk(460, index=1)])
+    assert flags[0] == "0" and recovered[3] == "raid-degraded"
+
+    f.write("run/revival-storage-events/protection-capacity", "90 465 99\n")
+    data, flags, _ = f.evaluate(465, [f.disk(465)])
+    assert data["mode"] == "limited" and flags[0] == "0" and flags[3] == "1"
+    f.write("run/revival-storage-events/protection-capacity", "89 470 99\n")
+    _, flags, _ = f.evaluate(470, [f.disk(470)])
+    assert flags[3] == "0"
+
+    f.write("proc/self/mountinfo", f"30 21 9:17 / {PRIMARY} ro - ext4 /dev/md17 ro\n")
+    data, flags, _ = f.evaluate(480, [f.disk(480)])
+    assert data["reason"] == "filesystem-unavailable" and flags[:3] == ["1"] * 3
+    f.write("proc/self/mountinfo", f"30 21 9:17 / {PRIMARY} rw - ext4 /dev/md17 rw\n")
+
+    data, flags, _ = f.evaluate(500, [f.disk(500, temp="61")])
+    assert data["mode"] == "paused" and flags[-1] == "0"
+    _, flags, _ = f.evaluate(550, [f.disk(550, temp="61")])
+    assert flags[-1] == "0"
+    f.policy(True, f"{DISK_ID}:56 - - -")
+    _, flags, _ = f.evaluate(560, [f.disk(560, temp="56")])
+    assert flags[-1] == "0"
+    _, flags, _ = f.evaluate(625, [f.disk(560, temp="56")])
+    assert flags[-1] == "0", "Rereading the same sample must not authorize shutdown"
+    data, flags, event = f.evaluate(630, [f.disk(630, temp="56")])
+    assert data["mode"] == "shutdown" and flags[-1] == "1" and event[3] == "protective-shutdown"
+    _, flags, event = f.evaluate(950, None)
+    assert flags[:3] == ["1"] * 3 and flags[-1] == "0" and event[3] == "heat"
+    _, flags, _ = f.evaluate(960, [f.disk(960, temp="49")])
+    assert flags[0] == "1", "Small temperature swings preserve the pause"
+    _, flags, _ = f.evaluate(965, [f.disk(965, temp="47")])
+    assert flags[0] == "1"
+
+    f.write("run/revival-thermal/chassis", "REVIVAL_PIC_EVENT read=sampled indicator=unchanged fan=fault power=0 fan_last=fault uptime_s=970\n")
+    data, flags, alert = f.evaluate(975, [f.disk(975)])
+    assert data["mode"] == "paused" and alert[3] == "fan-fault" and flags[-1] == "0"
+    f.write("sys/class/block/sdb/diskseq", "45\n")
+    _, flags, alert = f.evaluate(1200, [f.disk(1200, temp="63", fw="failed")])
+    assert flags[0] == "1" and flags[-1] == "0" and alert[3] == "fan-fault"
+    f.write("run/revival-thermal/chassis", "REVIVAL_PIC_EVENT read=sampled indicator=unchanged fan=normal power=0 fan_last=normal uptime_s=1210\n")
+    _, flags, alert = f.evaluate(1210, [f.disk(1210, temp="63", fw="failed")])
+    assert flags[0] == "1" and flags[-1] == "0" and alert[3] == "raid-degraded"
+    _, flags, alert = f.evaluate(1240, [f.disk(1240, temp="63", fw="failed")])
+    assert flags[0] == "0" and flags[-1] == "0" and alert[3] == "raid-degraded"
+    print("PASS MD redundancy, simultaneous SMART failures, capacity, readonly, fan fault, stale readings, replacement and confirmed shutdown gate")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", nargs=argparse.REMAINDER)
+    args = parser.parse_args()
+    with tempfile.TemporaryDirectory(prefix="revival-protection-") as directory:
+        scenarios(Fixture(directory, args.command))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,57 @@
+#!/bin/sh
+set -eu
+PATH=/usr/bin:/bin
+export PATH
+
+error() {
+    printf 'Status: %s\r\nContent-Type: application/json\r\n\r\n{"error":"Telemetry unavailable"}\n' "$1"
+    exit 0
+}
+
+[ "${REQUEST_METHOD:-}" = GET ] || error '405 Method Not Allowed'
+[ "$(id -u)" != 0 ] || error '503 Service Unavailable'
+if ! body=$(/bin/busybox timeout -s TERM -k 1 3 /usr/libexec/revival-telemetry); then
+    error '503 Service Unavailable'
+fi
+case "$body" in
+    '{'*'}') ;;
+    *) error '503 Service Unavailable' ;;
+esac
+snapshot() {
+    local directory=/run/$1 file data
+    file=$directory/status.json
+    if [ ! -L "$directory" ] && [ ! -L "$file" ] && [ -f "$file" ] &&
+        LC_ALL=C ls -ldn -- "$directory" "$file" | awk -v limit="$2" '
+            NR==1 && $1=="drwxr-xr-x" && $3==0 {valid++}
+            NR==2 && $1=="-rw-r--r--" && $2==1 && $3==0 && $5<=limit {valid++}
+            END {exit !(valid==2 && NR==2)}
+        '; then
+        data=$(head -c "$(($2 + 1))" "$file") || data=
+        case "$data" in
+            '{"schema":1,'*'}')
+                if [ "${#data}" -le "$2" ]; then printf '%s' "$data"; return; fi ;;
+        esac
+    fi
+    printf null
+}
+health=$(snapshot revival-storage-health 24576)
+maintenance=$(snapshot revival-storage-maintenance 4096)
+events=$(snapshot revival-storage-events 8192)
+trends=$(snapshot revival-smart-trends 8192)
+protection=$(snapshot revival-storage-protection 4096)
+alert=null
+if [ -r /usr/lib/revival/storage-alert-cache.sh ]; then
+    run=/run
+    . /usr/lib/revival/storage-alert-cache.sh
+    alert=$(storage_alert_json)
+fi
+release=null
+if [ -r /etc/revival/release ]; then
+    IFS= read -r label < /etc/revival/release || label=
+    case "$label" in
+        ''|*[!a-zA-Z0-9.-]*) ;;
+        *) [ "${#label}" -gt 48 ] || release="\"$label\"" ;;
+    esac
+fi
+printf 'Content-Type: application/json; charset=utf-8\r\n\r\n{"runtime":"native","release":%s,"storage_health":%s,"storage_maintenance":%s,"storage_events":%s,"smart_trends":%s,"storage_protection":%s,"storage_alert":%s,%s\n' \
+    "$release" "$health" "$maintenance" "$events" "$trends" "$protection" "$alert" "${body#?}"

@@ -1,0 +1,178 @@
+Revival Media: advertise the source image and read JPEG headers only.
+
+--- a/upnpsoap.c
++++ b/upnpsoap.c
+@@ -729,36 +729,6 @@
+ }
+ 
+ inline static void
+-add_resized_res(int srcw, int srch, int reqw, int reqh, char *dlna_pn,
+-                char *detailID, struct Response *args)
+-{
+-	int dstw = reqw;
+-	int dsth = reqh;
+-
+-	if( (args->flags & FLAG_NO_RESIZE) && reqw > 160 && reqh > 160 )
+-		return;
+-
+-	strcatf(args->str, "&lt;res ");
+-	if( args->filter & FILTER_RES_RESOLUTION )
+-	{
+-		dstw = reqw;
+-		dsth = ((((reqw<<10)/srcw)*srch)>>10);
+-		if( dsth > reqh ) {
+-			dsth = reqh;
+-			dstw = (((reqh<<10)/srch) * srcw>>10);
+-		}
+-		strcatf(args->str, "resolution=\"%dx%d\" ", dstw, dsth);
+-	}
+-	strcatf(args->str, "protocolInfo=\"http-get:*:image/jpeg:"
+-	                          "DLNA.ORG_PN=%s;DLNA.ORG_CI=1;DLNA.ORG_FLAGS=%08X%024X\"&gt;"
+-	                          "http://%s:%d/Resized/%s.jpg?width=%d,height=%d"
+-	                          "&lt;/res&gt;",
+-	                          dlna_pn, DLNA_FLAG_DLNA_V1_5|DLNA_FLAG_HTTP_STALLING|DLNA_FLAG_TM_B|DLNA_FLAG_TM_I, 0,
+-	                          lan_addr[args->iface].str, runtime_vars.port,
+-	                          detailID, dstw, dsth);
+-}
+-
+-inline static void
+ add_res(char *size, char *duration, char *bitrate, char *sampleFrequency,
+         char *nrAudioChannels, char *resolution, char *dlna_pn, char *mime,
+         char *detailID, const char *ext, struct Response *args)
+@@ -1079,28 +1049,7 @@
+ 			ext = mime_to_ext(mime);
+ 			add_res(size, duration, bitrate, sampleFrequency, nrAudioChannels,
+ 			        resolution, dlna_buf, mime, detailID, ext, passed_args);
+-			if( *mime == 'i' ) {
+-				int srcw, srch;
+-				if( resolution && (sscanf(resolution, "%6dx%6d", &srcw, &srch) == 2) )
+-				{
+-					if( srcw > 4096 || srch > 4096 )
+-						add_resized_res(srcw, srch, 4096, 4096, "JPEG_LRG", detailID, passed_args);
+-					if( srcw > 1024 || srch > 768 )
+-						add_resized_res(srcw, srch, 1024, 768, "JPEG_MED", detailID, passed_args);
+-					if( srcw > 640 || srch > 480 )
+-						add_resized_res(srcw, srch, 640, 480, "JPEG_SM", detailID, passed_args);
+-				}
+-				if( !(passed_args->flags & FLAG_RESIZE_THUMBS) && NON_ZERO(tn) && IS_ZERO(rotate) ) {
+-					ret = strcatf(str, "&lt;res protocolInfo=\"http-get:*:%s:%s\"&gt;"
+-					                   "http://%s:%d/Thumbnails/%s.jpg"
+-					                   "&lt;/res&gt;",
+-					                   mime, "DLNA.ORG_PN=JPEG_TN;DLNA.ORG_CI=1", lan_addr[passed_args->iface].str,
+-					                   runtime_vars.port, detailID);
+-				}
+-				else
+-					add_resized_res(srcw, srch, 160, 160, "JPEG_TN", detailID, passed_args);
+-			}
+-			else if( *mime == 'v' ) {
++			if( *mime == 'v' ) {
+ 				switch( passed_args->client ) {
+ 				case EToshibaTV:
+ 					if( dlna_pn &&
+@@ -1189,49 +1138,9 @@
+ 				}
+ 			}
+ 		}
+-		if( NON_ZERO(album_art) )
+-		{
+-			/* Video and audio album art is handled differently */
+-			if( *mime == 'v' && (passed_args->filter & FILTER_RES) && !(passed_args->flags & FLAG_MS_PFS) ) {
+-				ret = strcatf(str, "&lt;res protocolInfo=\"http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_TN\"&gt;"
+-				                   "http://%s:%d/AlbumArt/%s-%s.jpg"
+-				                   "&lt;/res&gt;",
+-				                   lan_addr[passed_args->iface].str, runtime_vars.port, album_art, detailID);
+-				if (passed_args->client == ESamsungSeriesCDE ) {
+-					ret = strcatf(str, "&lt;res dlna:profileID=\"JPEG_SM\" xmlns:dlna=\"urn:schemas-dlna-org:metadata-1-0/\""
+-							   " protocolInfo=\"http-get:*:image/jpeg:DLNA.ORG_PN=JPEG_SM;"
+-							   "DLNA.ORG_OP=01;DLNA.ORG_CI=1;DLNA.ORG_FLAGS=%08X%024X\" resolution=\"320x320\"&gt;"
+-							   "http://%s:%d/AlbumArt/%s-%s.jpg"
+-							   "&lt;/res&gt;",
+-							   DLNA_FLAG_DLNA_V1_5|DLNA_FLAG_TM_B|DLNA_FLAG_TM_I, 0,
+-							   lan_addr[passed_args->iface].str, runtime_vars.port, album_art, detailID);
+-				}
+-			} else if( passed_args->filter & FILTER_UPNP_ALBUMARTURI ) {
+-				ret = strcatf(str, "&lt;upnp:albumArtURI");
+-				if( passed_args->filter & FILTER_UPNP_ALBUMARTURI_DLNA_PROFILEID ) {
+-					ret = strcatf(str, " dlna:profileID=\"JPEG_TN\" xmlns:dlna=\"urn:schemas-dlna-org:metadata-1-0/\"");
+-				}
+-				ret = strcatf(str, "&gt;http://%s:%d/AlbumArt/%s-%s.jpg&lt;/upnp:albumArtURI&gt;",
+-				                   lan_addr[passed_args->iface].str, runtime_vars.port, album_art, detailID);
+-			}
+-		}
+-		if( (passed_args->flags & FLAG_MS_PFS) && *mime == 'i' ) {
+-			if( passed_args->client == EMediaRoom && !album )
+-				ret = strcatf(str, "&lt;upnp:album&gt;%s&lt;/upnp:album&gt;", "[No Keywords]");
+-
+-			/* EVA2000 doesn't seem to handle embedded thumbnails */
+-			if( !(passed_args->flags & FLAG_RESIZE_THUMBS) && NON_ZERO(tn) && IS_ZERO(rotate) ) {
+-				ret = strcatf(str, "&lt;upnp:albumArtURI&gt;"
+-				                   "http://%s:%d/Thumbnails/%s.jpg"
+-				                   "&lt;/upnp:albumArtURI&gt;",
+-				                   lan_addr[passed_args->iface].str, runtime_vars.port, detailID);
+-			} else {
+-				ret = strcatf(str, "&lt;upnp:albumArtURI&gt;"
+-				                   "http://%s:%d/Resized/%s.jpg?width=160,height=160"
+-				                   "&lt;/upnp:albumArtURI&gt;",
+-				                   lan_addr[passed_args->iface].str, runtime_vars.port, detailID);
+-			}
+-		}
++		if ((passed_args->flags & FLAG_MS_PFS) && *mime == 'i' &&
++		    passed_args->client == EMediaRoom && !album)
++			ret = strcatf(str, "&lt;upnp:album&gt;%s&lt;/upnp:album&gt;", "[No Keywords]");
+ 		ret = strcatf(str, "&lt;/item&gt;");
+ 	}
+ 	else if( strncmp(class, "container", 9) == 0 )
+@@ -1266,14 +1175,6 @@
+ 		}
+ 		if( artist && (passed_args->filter & FILTER_UPNP_ARTIST) ) {
+ 			ret = strcatf(str, "&lt;upnp:artist&gt;%s&lt;/upnp:artist&gt;", artist);
+-		}
+-		if( NON_ZERO(album_art) && (passed_args->filter & FILTER_UPNP_ALBUMARTURI) ) {
+-			ret = strcatf(str, "&lt;upnp:albumArtURI ");
+-			if( passed_args->filter & FILTER_UPNP_ALBUMARTURI_DLNA_PROFILEID ) {
+-				ret = strcatf(str, "dlna:profileID=\"JPEG_TN\" xmlns:dlna=\"urn:schemas-dlna-org:metadata-1-0/\"");
+-			}
+-			ret = strcatf(str, "&gt;http://%s:%d/AlbumArt/%s-%s.jpg&lt;/upnp:albumArtURI&gt;",
+-			                   lan_addr[passed_args->iface].str, runtime_vars.port, album_art, detailID);
+ 		}
+ 		if( passed_args->filter & FILTER_AV_MEDIA_CLASS ) {
+ 			char class;
+--- a/metadata.c
++++ b/metadata.c
+@@ -600,24 +600,6 @@
+ 		}
+ 	}
+ 
+-	if( ed->size )
+-	{
+-		/* We might need to verify that the thumbnail is 160x160 or smaller */
+-		if( ed->size > 12000 )
+-		{
+-			imsrc = image_new_from_jpeg(NULL, 0, ed->data, ed->size, 1, ROTATE_NONE);
+-			if( imsrc )
+-			{
+-				if( (imsrc->width <= 160) && (imsrc->height <= 160) )
+-					thumb = 1;
+-				image_free(imsrc);
+-			}
+-		}
+-		else
+-			thumb = 1;
+-	}
+-	//DEBUG DPRINTF(E_DEBUG, L_METADATA, " * thumbnail: %d\n", thumb);
+-
+ 	exif_data_unref(ed);
+ 
+ no_exifdata:
+@@ -634,9 +616,8 @@
+ 				goto error;
+ 			jpeg_stdio_src(&cinfo, infile);
+ 			jpeg_read_header(&cinfo, TRUE);
+-			jpeg_start_decompress(&cinfo);
+-			width = cinfo.output_width;
+-			height = cinfo.output_height;
++			width = cinfo.image_width;
++			height = cinfo.image_height;
+ 			error:
+ 			jpeg_destroy_decompress(&cinfo);
+ 			fclose(infile);

@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+umask 077
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+skip() { printf 'REVIVAL_LCD monitor skipped=%s\n' "$1" >&2; exit 3; }
+. /usr/libexec/revival/chassis/lcd-hardware.sh
+exec 8>"$runtime/revival-lcd-phase.lock"
+flock -n 8 || skip actuator-busy
+exec /usr/libexec/revival/chassis/qcontrol-lcd --direct -c \
+    /usr/libexec/revival/chassis/a125-monitor.lua lcd-monitor

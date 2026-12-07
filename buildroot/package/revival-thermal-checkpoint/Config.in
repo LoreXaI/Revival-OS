@@ -1,0 +1,11 @@
+config BR2_PACKAGE_REVIVAL_THERMAL_CHECKPOINT
+	bool "Revival manual thermal checkpoint"
+	depends on BR2_INIT_BUSYBOX
+	depends on BR2_USE_MMU
+	depends on BR2_TOOLCHAIN_HAS_THREADS
+	depends on BR2_PACKAGE_LUA_5_4
+	help
+	  Install the TS-41x fan-only checkpoint and a local
+	  start/stop/status service outside the boot sequence.
+	  The target BusyBox needs flock, setsid and timeout. The checkpoint
+	  requires a qualified Kirkwood UART1 and a numeric stop threshold.

@@ -1,0 +1,32 @@
+{
+  "title": "rTorrent",
+  "description": "rTorrent scrive nella destinazione del singolo torrent durante il download e conserva lì i file completati. Applicare le impostazioni può riavviare rTorrent.",
+  "fields": [
+    {"key": "upload_kib", "label": "Limite upload (KiB/s)", "type": "integer", "min": 0, "max": 1048576,
+      "description": "0 per velocità illimitata."},
+    {"key": "download_kib", "label": "Limite download (KiB/s)", "type": "integer", "min": 0, "max": 1048576,
+      "description": "0 per velocità illimitata."},
+    {"key": "listen_port", "label": "Prima porta peer BitTorrent", "type": "integer", "min": 0, "max": 65535,
+      "description": "0 con ultima porta a 0 mantiene l’intervallo nativo. Le porte amministrative sono riservate."},
+    {"key": "listen_port_end", "label": "Ultima porta peer BitTorrent", "type": "integer", "min": 0, "max": 65535,
+      "legacy_default": 0, "legacy_since": 2, "description": "0 usa la singola porta indicata sopra. Un intervallo esplicito deve restare fra 1024 e 65535 e non includere porte riservate."},
+    {"key": "dht_port", "label": "Porta UDP DHT", "type": "integer", "min": 0, "max": 65535,
+      "legacy_default": 0, "legacy_since": 3, "description": "0 lascia DHT disattivato. Una porta UDP libera da 1024 a 65535 abilita DHT. Può avere lo stesso numero della porta peer TCP."},
+    {"key": "bind_interface", "label": "Interfaccia peer BitTorrent", "type": "string", "options": ["auto", "eth0", "eth1"],
+      "legacy_default": "auto", "legacy_since": 2, "description": "Auto usa l’interfaccia LAN attiva. LAN 1 e LAN 2 richiedono un IPv4 già assegnato sulla porta scelta."},
+    {"key": "max_connections", "label": "Limite socket di rete", "type": "integer", "min": 0, "max": 4096,
+      "legacy_default": 0, "legacy_since": 2, "description": "Limite nativo di socket per l’intera istanza. 0 mantiene il valore calcolato da rTorrent."},
+    {"key": "download_subdir", "label": "Sottocartella predefinita per i nuovi torrent", "type": "string", "max_length": 64,
+      "legacy_default": "", "description": "Lascia vuoto per usare la cartella approvata sul RAID, per esempio /srv/revival/data/Download. Per usare Download/Serie, crea la sottocartella e inserisci solo Serie. La Download Station mostra la destinazione effettiva."},
+    {"key": "upload_slots", "label": "Slot globali di upload", "type": "integer", "min": 0, "max": 1024,
+      "legacy_default": 0, "description": "Limite di peer serviti contemporaneamente. 0 lascia il controllo al client."},
+    {"key": "download_slots", "label": "Slot globali di download", "type": "integer", "min": 0, "max": 1024,
+      "legacy_default": 0, "description": "Limite di peer da cui scaricare contemporaneamente. 0 lascia il controllo al client."},
+    {"key": "session_subdir", "label": "Sessione rTorrent", "type": "string", "max_length": 64,
+      "legacy_default": "", "legacy_since": 2, "description": "La sessione conserva la coda e lo stato di avanzamento sulla partizione di stato. Lascia vuoto per la sessione originale. Un altro nome seleziona una coda separata."},
+    {"key": "cesa", "label": "Usa accelerazione CESA", "type": "boolean",
+      "description": "Usa CESA nelle immagini che lo supportano. rTorrent verifica in software quando CESA è indisponibile o restituisce un digest inatteso. Disattiva per usare sempre SHA-1 software."},
+    {"key": "autostart", "label": "Abilita istanza gestita", "type": "boolean",
+      "description": "L’istanza abilitata si avvia insieme al volume dati. Disabilitarla arresta l’istanza in corso."}
+  ]
+}

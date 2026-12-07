@@ -1,0 +1,34 @@
+#!/bin/sh
+set -eu
+
+service=/usr/sbin/revival-smb-read-only
+policy=/var/lib/revival-state/samba/enabled
+write_policy=/var/lib/revival-state/samba/write-enabled
+case "$#:${1:-}" in
+    1:start)
+        [ -e "$policy" ] || [ -L "$policy" ] ||
+            [ -e "$write_policy" ] || [ -L "$write_policy" ] || exit 0
+        /usr/sbin/revival-state require
+        if { [ -e "$write_policy" ] || [ -L "$write_policy" ]; } &&
+                /usr/sbin/revival-raid-read-write status >/dev/null 2>&1; then
+            service=/usr/sbin/revival-smb-read-write
+        elif [ ! -e "$policy" ] && [ ! -L "$policy" ]; then
+            exit 0
+        fi
+        for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do
+            if [ -s /run/interface ]; then
+                exec "$service" start
+            fi
+            sleep 1
+        done
+        printf '%s\n' 'Revival SMB: automatic start deferred until the LAN is ready.' >&2
+        exit 1
+        ;;
+    1:stop|1:status)
+        exec "$service" "$1"
+        ;;
+    *)
+        printf '%s\n' 'Usage: S52revival-smb {start|stop|status}' >&2
+        exit 2
+        ;;
+esac

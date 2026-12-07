@@ -1,0 +1,41 @@
+qcontrol: select the Lua pkg-config module and use luaL_newstate
+
+Keep the legacy module as the upstream default, and allow the Buildroot
+recipe to select its Lua 5.4 pkg-config module. luaL_newstate replaced
+the old lua_open convenience macro and remains compatible with Lua 5.1.
+
+Upstream: local integration patch
+
+--- a/Makefile
++++ b/Makefile
+@@ -4,11 +4,12 @@
+ CPPFLAGS += -DQCONTROL_VERSION=\"$(VERSION)\"
+ 
+ PKG_CONFIG ?= pkg-config
++LUA_PC ?= lua5.1
+ LDFLAGS  += -g
+ 
+-CFLAGS       += $(shell $(PKG_CONFIG) --cflags lua5.1)
+-LIBS_DYNAMIC += -lpthread $(shell $(PKG_CONFIG) --libs lua5.1)
+-LIBS_STATIC  += -lpthread $(shell $(PKG_CONFIG) --variable=libdir lua5.1)/liblua5.1.a -lm -ldl
++CFLAGS       += $(shell $(PKG_CONFIG) --cflags $(LUA_PC))
++LIBS_DYNAMIC += -lpthread $(shell $(PKG_CONFIG) --libs $(LUA_PC))
++LIBS_STATIC  += -lpthread $(shell $(PKG_CONFIG) --static --libs $(LUA_PC))
+ 
+ ifeq ($(shell $(PKG_CONFIG) --exists libsystemd-daemon 2>/dev/null && echo 1),1)
+ CPPFLAGS_DYNAMIC += -DHAVE_SYSTEMD
+--- a/qcontrol.c
++++ b/qcontrol.c
+@@ -403,7 +403,11 @@
+ {
+ 	int err;
+ 
+-	lua = lua_open();
++	lua = luaL_newstate();
++	if (lua == NULL) {
++		print_log(LOG_ERR, "Could not allocate Lua state");
++		return -1;
++	}
+ 	atexit(pic_lua_close);
+ 	luaL_openlibs(lua);
+ 

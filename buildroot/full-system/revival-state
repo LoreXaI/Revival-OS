@@ -1,0 +1,89 @@
+#!/bin/sh
+set -eu
+umask 077
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+
+policy=/etc/revival/state-uuid
+mountpoint=/var/lib/revival-state
+
+fail() {
+    printf 'Revival state: %s\n' "$1" >&2
+    exit 1
+}
+
+case "${1:-}" in
+    stop) exit 0 ;;
+    start|require) action=$1 ;;
+    *) printf 'Usage: %s {start|require|stop}\n' "$0" >&2; exit 2 ;;
+esac
+if [ ! -e "$policy" ]; then
+    [ "$action" = start ] && exit 0
+    fail 'no state volume configured'
+fi
+test "$(id -u)" = 0 || fail 'root required'
+if [ "$action" = start ]; then
+    exec 9>/run/revival-state.lock
+    flock -n 9 || fail 'another state mount is in progress'
+fi
+uuid=$(cat "$policy")
+printf '%s\n' "$uuid" | grep -Eq '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$' ||
+    fail 'invalid UUID policy'
+
+# Derive the disk from the running root. Never search other disks for the UUID.
+root_mm=$(awk '$4 == "/" && $5 == "/" && $6 ~ /^ro(,|$)/ {
+    for (i=7; i<=NF; i++)
+        if ($i=="-" && $(i+1)=="ext4" && $(i+3) ~ /(^|,)(norecovery|noload)(,|$)/)
+            print $3
+}' /proc/self/mountinfo)
+[ -n "$root_mm" ] || fail 'expected the ext4 root mounted ro,noload'
+root_sys=$(readlink -f "/sys/dev/block/$root_mm") || fail 'root device unavailable'
+[ "$(cat "$root_sys/partition" 2>/dev/null)" = 1 ] || fail 'root is not partition 1'
+disk=${root_sys%/*}
+case "$disk" in /sys/devices/*) ;; *) fail 'root device path is invalid' ;; esac
+
+partition=
+for entry in "$disk"/*/partition; do
+    [ -r "$entry" ] || continue
+    [ "$(cat "$entry")" = 2 ] || continue
+    [ -z "$partition" ] || fail 'ambiguous state partition'
+    partition=${entry%/partition}
+done
+[ -n "$partition" ] || fail 'partition 2 absent on the root disk'
+device=/dev/${partition##*/}
+device_mm=$(cat "$partition/dev")
+[ -b "$device" ] || fail 'state block device unavailable'
+case " $(blkid "$device") " in
+    *" UUID=\"$uuid\" "*) ;;
+    *) fail 'state UUID mismatch' ;;
+esac
+
+verified_mount() {
+    awk -v target="$mountpoint" -v id="$device_mm" '
+        function option(name) { return $6 ~ ("(^|,)" name "(,|$)") }
+        $5 == target {
+            seen++
+            if ($3 == id && $4 == "/" && option("rw") &&
+                option("nosuid") && option("nodev") && option("noexec"))
+                for (i=7; i<=NF; i++)
+                    if ($i=="-" && $(i+1)=="ext4") ok=1
+        }
+        END { exit !(seen==1 && ok) }
+    ' /proc/self/mountinfo &&
+        ls -ldn "$mountpoint" | awk '$1 == "drwx------" && $3 == 0 {ok=1} END {exit !ok}'
+}
+
+if verified_mount; then
+    exit 0
+fi
+[ "$action" = start ] || fail 'state volume is not mounted with the expected policy'
+if awk -v target="$mountpoint" -v id="$device_mm" '
+    $5 == target || $3 == id { found=1 } END { exit !found }
+' /proc/self/mountinfo; then
+    fail 'state device or mountpoint already in use'
+fi
+[ -d "$mountpoint" ] && [ ! -L "$mountpoint" ] || fail 'state mountpoint missing'
+mount -t ext4 -o rw,nosuid,nodev,noexec "$device" "$mountpoint" || fail 'mount failed'
+if ! verified_mount; then
+    umount "$mountpoint"
+    fail 'state volume failed post-mount checks'
+fi

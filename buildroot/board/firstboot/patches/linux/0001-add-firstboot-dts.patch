@@ -1,0 +1,37 @@
+ARM: dts: add a gated TS419 88F6282 first-boot profile
+
+Upstream: local lab derivative
+
+--- /dev/null
++++ b/arch/arm/boot/dts/marvell/kirkwood-ts419-6282-firstboot.dts
+@@ -0,0 +1,30 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Lab-only derivative for the first RAM-only boot on a TS-419P+.
++ * Keep the verified upstream board identity and reserve the serial console.
++ */
++#include "kirkwood-ts419-6282.dts"
++
++/ {
++	model = "QNAP TS419 88F6282 RAM-only first boot";
++};
++
++&eth0 { status = "disabled"; };
++&eth1 { status = "disabled"; };
++&mdio { status = "disabled"; };
++&pciec { status = "disabled"; };
++&pcie0 { status = "disabled"; };
++&pcie1 { status = "disabled"; };
++&{/gpio_keys} { status = "disabled"; };
++&{/ocp@f1000000/serial@12100} { status = "disabled"; };
++&{/ocp@f1000000/poweroff@12100} { status = "disabled"; };
++&{/ocp@f1000000/i2c@11000} { status = "disabled"; };
++&{/ocp@f1000000/spi@10600} { status = "disabled"; };
++&{/ocp@f1000000/sata@80000} { status = "disabled"; };
++&usb0 { status = "disabled"; };
++&cesa { status = "disabled"; };
++&dma0 { status = "disabled"; };
++&dma1 { status = "disabled"; };
++&wdt { status = "disabled"; };
++&gpio0 { status = "disabled"; };
++&gpio1 { status = "disabled"; };

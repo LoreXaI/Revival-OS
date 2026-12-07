@@ -1,0 +1,9 @@
+{
+  "title": "Identità e orologio",
+  "description": "Il nome host cambia subito. L’opzione RTC vale al prossimo avvio. Il server NTP configurato è utilizzato dal comando revival-time-sync.",
+  "fields": [
+    {"key": "hostname", "label": "Nome host", "type": "string", "max_length": 63, "required": true},
+    {"key": "ntp_server", "label": "Server orario LAN", "type": "string", "max_length": 15, "required": true, "description": "Indirizzo IPv4 privato oppure none."},
+    {"key": "rtc_on_boot", "label": "Ripristina l’ora dall’RTC all’avvio", "type": "boolean"}
+  ]
+}

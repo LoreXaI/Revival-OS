@@ -1,0 +1,16 @@
+Backport libTorrent f78a5ef052fb0cb48b1f9906e6697415b4de4a59.
+
+A transfer whose peer has already disconnected has no request list left
+to cancel it. Release it here and decrement the peer's transfer counter.
+--- a/src/torrent/data/block.cc
++++ b/src/torrent/data/block.cc
+@@ -362,3 +362,8 @@
+-  if (transfer->peer_info()->connection() != NULL)
++  if (transfer->peer_info()->connection() != NULL) {
+     transfer->peer_info()->connection()->cancel_transfer(transfer);
++    return;
++  }
++
++  transfer->set_peer_info(NULL);
++  delete transfer;
+ }

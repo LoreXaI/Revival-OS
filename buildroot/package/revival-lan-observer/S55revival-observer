@@ -1,0 +1,120 @@
+#!/bin/sh
+# Preserve explicit policy and provision autonomous HTTPS only on opt-in roots.
+set -eu
+umask 077
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+
+case "${1:-}:$#" in
+    start:1|stop:1|status:1|recover:1) ;;
+    *) printf '%s\n' 'usage: S55revival-observer {start|stop|status|recover}' >&2; exit 2 ;;
+esac
+[ "$(id -u)" = 0 ] || exit 1
+action=$1
+runtime=/run/revival-observer-service
+[ ! -L "$runtime" ] || exit 1
+mkdir -p "$runtime"
+exec 8>"$runtime/manage.lock"
+flock 8
+if [ -r /usr/lib/revival/service-recovery.sh ]; then
+    . /usr/lib/revival/service-recovery.sh
+else
+    recovery_arm() { :; }
+    recovery_disarm() { :; }
+    recovery_claim() { return 3; }
+fi
+
+running() {
+    ! (exec 6>"$runtime/worker.lock"; flock -n 6)
+}
+
+case "$action" in
+    start|recover)
+        if running; then
+            if [ "$action" = recover ]; then exit 3; fi
+            exit 0
+        fi
+        if [ "$action" = recover ]; then
+            recovery_claim managed || exit "$?"
+        fi
+        rm -f -- "$runtime/stop" "$runtime/status" "$runtime/status.new"
+        if ! /usr/sbin/revival-state require >/dev/null 2>&1; then
+            printf '%s\n' 'Revival observer deferred. Verified state is unavailable.'
+            exit 0
+        fi
+        policy_dir=/var/lib/revival-state/observer
+        policy=$policy_dir/autostart
+        migrated=
+        if [ -d "$policy_dir/native" ] && [ -r /usr/lib/revival/web-access-policy.sh ]; then
+            . /usr/lib/revival/web-access-policy.sh
+            migrated=$(web_autonomous_store "$policy_dir") || migrated=
+        fi
+        if [ "$migrated" = "$policy_dir/native" ] &&
+            [ -x /usr/libexec/revival-observer/revival-observer-auto ]; then
+            set -- /usr/libexec/revival-observer/revival-observer-auto
+        elif [ ! -e "$policy" ] && [ ! -L "$policy" ]; then
+            [ -r /usr/lib/revival/web-access-policy.sh ] &&
+                [ -x /usr/libexec/revival-observer/revival-observer-auto ] || exit 0
+            . /usr/lib/revival/web-access-policy.sh
+            if private_observer_file "$policy_dir" 'drwx------' &&
+                private_observer_file "$policy_dir/auto-port" '-rw-------'; then
+                set -- /usr/libexec/revival-observer/revival-observer-auto
+            elif [ ! -e "$policy_dir" ] && [ ! -L "$policy_dir" ] &&
+                printf 'enabled\n' | cmp -s - /etc/revival/web-autonomous; then
+                set -- /usr/libexec/revival-observer/revival-observer-auto
+            else
+                exit 0
+            fi
+        elif [ -L "$policy_dir" ] || [ -L "$policy" ] || [ ! -f "$policy" ] ||
+            ! LC_ALL=C ls -ldn -- "$policy_dir" "$policy" | awk '
+                $1=="drwx------" && $3==0 && $4==0 { dir=1 }
+                $1=="-rw-------" && $3==0 && $4==0 && $5>=8 && $5<=16 { file=1 }
+                END { exit !(dir && file) }
+            ' ||
+            ! IFS= read -r address < "$policy" ||
+            [ "$(wc -c < "$policy")" -ne "$(( ${#address} + 1 ))" ]; then
+            printf '%s\n' 'Revival observer deferred. Invalid autostart policy.' >&2
+            exit 0
+        else
+            set -- /usr/sbin/revival-observer "$address" --state --managed
+        fi
+        exec 7>"$runtime/worker.lock"
+        flock -n 7
+        setsid "$@" </dev/null >/dev/null 2>&1 8>&- &
+        exec 7>&-
+        if [ "$action" = recover ]; then exit 10; fi
+        recovery_arm managed
+        ;;
+    stop)
+        recovery_disarm
+        if running; then
+            : > "$runtime/stop"
+            for elapsed in 1 2 3 4 5; do
+                if ! running; then break; fi
+                sleep 1
+            done
+            if running; then
+                printf '%s\n' 'Revival observer stopping'
+                exit 1
+            fi
+        fi
+        rm -f -- "$runtime/stop" "$runtime/status" "$runtime/status.new" "$runtime/endpoint" "$runtime/endpoint.new"
+        ;;
+    status)
+        if running; then
+            if [ -e "$runtime/stop" ]; then
+                printf '%s\n' 'stopping'
+            elif [ -r "$runtime/status" ]; then
+                cat "$runtime/status"
+            else
+                printf '%s\n' 'starting'
+            fi
+        else
+            if [ -r "$runtime/status" ] && IFS= read -r status < "$runtime/status" && [ "$status" != running ]; then
+                printf '%s\n' "$status"
+            else
+                printf '%s\n' 'stopped'
+            fi
+            exit 1
+        fi
+        ;;
+esac

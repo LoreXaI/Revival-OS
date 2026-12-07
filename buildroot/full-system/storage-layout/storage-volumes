@@ -1,0 +1,688 @@
+#!/bin/sh
+# Registry and runtime lifecycle for additional, explicitly provisioned arrays.
+set -eu
+umask 077
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+
+state=/var/lib/revival-state
+registry=$state/storage-volumes
+mount_root=/srv/revival/volumes
+media=/usr/sbin/revival-media
+media_identity=/run/revival-media/volume-id
+
+fail() { printf 'Revival volumes: %s\n' "$1" >&2; exit 1; }
+exists() { [ -e "$1" ] || [ -L "$1" ]; }
+uuid_valid() { printf '%s\n' "$1" | grep -Eq '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$'; }
+array_uuid_valid() { printf '%s\n' "$1" | grep -Eq '^[0-9a-f]{8}(:[0-9a-f]{8}){3}$'; }
+name_valid() { printf '%s\n' "$1" | grep -Eq '^[A-Za-z0-9_-]{1,24}$'; }
+private() {
+    [ -f "$1" ] && [ ! -L "$1" ] && ls -ldn -- "$1" |
+        awk '$1=="-rw-------" && $2==1 && $3==0 && $4==0 {ok=1} END{exit !ok}'
+}
+owned_directory() {
+    [ -d "$1" ] && [ ! -L "$1" ] && ls -ldn -- "$1" |
+        awk -v mode="$2" '$1==mode && $3==0 && $4==0 {ok=1} END{exit !ok}'
+}
+
+member_count() {
+    case "$1:$2" in raid0:[2-4]|raid1:[2-4]|raid10:4|raid5:[34]|raid6:4) return 0 ;; esac
+    return 1
+}
+
+members_valid() {
+    local member partition serial seen=' '
+    for member in "$@"; do
+        partition=${member%:*}
+        serial=${member##*:}
+        uuid_valid "$partition" && printf '%s\n' "$serial" | grep -Eq '^[0-9a-f]{64}$' || return 1
+        case "$seen" in *" $partition "*|*" $serial "*) return 1 ;; esac
+        seen="$seen$partition $serial "
+    done
+}
+
+load() {
+    local record=$1
+    id=${record##*/}
+    target=$mount_root/$id
+    uuid_valid "$id" && private "$record" && [ "$(wc -l <"$record")" = 1 ] &&
+        read -r name level array fs desired members <"$record" && name_valid "$name" &&
+        array_uuid_valid "$array" && uuid_valid "$fs" || fail 'Registro del volume non valido.'
+    case "$desired" in mounted|offline|offline-media|pending) ;; *) fail 'Stato del volume non valido.' ;; esac
+    set -f
+    set -- $members
+    set +f
+    member_count "$level" "$#" && members_valid "$@" || fail 'Membri registrati non validi.'
+}
+
+save() {
+    local next=$1 temporary
+    temporary=$(mktemp "$registry/.volume.XXXXXXXX") || return 1
+    if printf '%s %s %s %s %s %s\n' "$name" "$level" "$array" "$fs" "$next" "$members" >"$temporary" &&
+        sync && mv -f -- "$temporary" "$registry/$id"; then
+        sync
+    else
+        rm -f -- "$temporary"
+        return 1
+    fi
+}
+
+proc_mount() {
+    awk -v target="$1" -v device="$2" -v mode="${3:-rw}" '
+        $5==target || (device!="" && $3==device) || index($5,target "/")==1 {
+            seen++
+            if ($5==target && $3==device && $4=="/" && (mode=="any" || $6~/^rw(,|$)/))
+                for (i=7; i<NF; i++)
+                    if ($i=="-" && $(i+1)=="ext4") mount_id=$1
+        }
+        END {if (!seen) print "offline"; else if (seen==1 && mount_id) print mount_id; else exit 1}
+    ' /proc/self/mountinfo
+}
+
+mount_root_ready() {
+    owned_directory "$mount_root" drwxr-xr-x || owned_directory "$mount_root" drwx--x--x || return 1
+    if ! awk -v target="$mount_root" '$5==target {found=1} END{exit !found}' /proc/self/mountinfo; then
+        mount -t tmpfs -o mode=0711,size=64k,nosuid,nodev,noexec revival-volumes "$mount_root" || return 1
+    fi
+    awk -v target="$mount_root" '$5==target {
+        seen++
+        if ($4=="/" && $6~/^rw(,|$)/)
+            for (i=7; i<NF; i++) if ($i=="-" && $(i+1)=="tmpfs" && $(i+2)=="revival-volumes") good=1
+        } END {exit !(good && seen==1)}' /proc/self/mountinfo &&
+        owned_directory "$mount_root" drwx--x--x
+}
+
+node_matches() {
+    local device
+    [ -b "$1" ] && [ ! -L "$1" ] && device=$(cat "$2/dev") || return 1
+    ls -ldn -- "$1" | awk -v device="$device" '
+        {sub(/,$/,"",$5); if ($5 ":" $6==device) valid=1} END{exit !valid}'
+}
+
+md_attr() { mdadm "$1" --export "$2" | awk -F = -v key="$3" '$1==key {print $2}'; }
+
+kernel_uuid() {
+    local value
+    IFS= read -r value <"$1/md/uuid" || return 1
+    # MD sysfs uses byte groups, while mdadm prints four words.
+    value=$(printf '%s' "$value" | tr -d ':-' | tr '[:upper:]' '[:lower:]')
+    printf '%s\n' "$value" | sed -n 's/^\([0-9a-f]\{8\}\)\([0-9a-f]\{8\}\)\([0-9a-f]\{8\}\)\([0-9a-f]\{8\}\)$/\1:\2:\3:\4/p'
+}
+
+locate_array() {
+    local entry path candidate found=''
+    for entry in /sys/class/block/*; do
+        [ -d "$entry/md" ] || continue
+        candidate=${entry##*/}
+        [ "$candidate" != md0 ] && printf '%s\n' "$candidate" | grep -Eq '^md[0-9A-Za-z_-]+$' || continue
+        path=/dev/$candidate
+        node_matches "$path" "$entry" || continue
+        [ "$(kernel_uuid "$entry" 2>/dev/null)" = "$array" ] || continue
+        [ -z "$found" ] || return 1
+        found=$entry
+    done
+    md=$found
+    dev=''
+    if [ -n "$md" ]; then dev=/dev/${md##*/}; fi
+}
+
+
+part_hardware() {
+    local disk=$1 serial identities
+    if command -v timeout >/dev/null; then
+        identities=$(timeout -k 1 4 smartctl -i "/dev/${disk##*/}" 2>/dev/null) || return 1
+    else
+        identities=$(smartctl -i "/dev/${disk##*/}" 2>/dev/null) || return 1
+    fi
+    serial=$(printf '%s\n' "$identities" | awk -F : 'tolower($1)=="serial number" {
+        sub(/^[^:]*:[[:space:]]*/, ""); sub(/[[:space:]]+$/, ""); print
+    }')
+    [ -n "$serial" ] && [ "$(printf '%s\n' "$serial" | wc -l)" = 1 ] || return 1
+    if exists "$state/raid-startup"; then
+        local mode primary_array primary_fs first second extra
+        private "$state/raid-startup" && read -r mode primary_array primary_fs first second extra <"$state/raid-startup" &&
+            [ "$mode" = readonly ] && [ -z "$extra" ] && [ -n "$first" ] && [ -n "$second" ] || return 1
+        [ "$serial" != "$first" ] && [ "$serial" != "$second" ] || return 1
+    fi
+    printf '%s\n' "$serial" | sha256sum | awk '{print $1}'
+}
+
+part_find() {
+    local entry path disk candidate identity part found=''
+    for entry in /sys/class/block/sd*; do
+        [ -r "$entry/partition" ] || continue
+        path=$(readlink -f "$entry") || continue
+        case "$path" in /sys/devices/virtual/*|*/usb[0-9]*/*) continue ;; /sys/devices/*) ;; *) continue ;; esac
+        disk=${path%/*}
+        [ "$disk" != "$system_disk" ] || continue
+        candidate=/dev/${path##*/}
+        node_matches "$candidate" "$entry" || continue
+        part=$(cat "$entry/partition") || continue
+        identity=$(/usr/libexec/revival/storage-layout partuuid "/dev/${disk##*/}" "$part") || continue
+        [ "$identity" = "$1" ] || continue
+        [ -z "$found" ] || return 1
+        found=$candidate
+    done
+    [ -n "$found" ] && printf '%s\n' "$found"
+}
+
+resolve_members() {
+    local member node path hardware holder
+    nodes=''
+    for member in $members; do
+        node=$(part_find "${member%:*}") || return 1
+        path=$(readlink -f "/sys/class/block/${node##*/}") || return 1
+        hardware=$(part_hardware "${path%/*}") || return 1
+        [ "$hardware" = "${member##*:}" ] || return 1
+        [ "$(md_attr --examine "$node" MD_UUID)" = "$array" ] || return 1
+        for holder in "$path"/holders/*; do
+            [ ! -e "$holder" ] || [ "${holder##*/}" = "${md##*/}" ] || return 1
+        done
+        nodes="${nodes:+$nodes }$node"
+    done
+}
+
+array_members_match() {
+    local count=0 node
+    [ -n "$md" ] && node_matches "$dev" "$md" && [ "$(cat "$md/md/level")" = "$level" ] &&
+        [ "$(cat "$md/md/raid_disks")" = "$#" ] || return 1
+    case "$(cat "$md/md/metadata_version")" in 1.0|1.1|1.2) ;; *) return 1 ;; esac
+    for node in "$@"; do
+        [ -e "$md/slaves/${node##*/}" ] || return 1
+    done
+    for node in "$md"/slaves/*; do
+        [ -e "$node" ] || return 1
+        count=$((count+1))
+    done
+    [ "$count" -eq "$#" ]
+}
+
+sysfs_mount() {
+    awk '$5=="/sys" {
+        seen++
+        for (i=7; i<=NF && $i!="-"; i++) {}
+        if ($4=="/" && $(i+1)=="sysfs" && $(i+3)~/^(ro|rw)$/) record=$1 " " $6 " " $(i+3)
+        } END {if (seen!=1 || !record) exit 1; print record}' /proc/self/mountinfo
+}
+
+mdadm_writable() (
+    before=$(sysfs_mount) || exit 1
+    read -r mount_id flags super <<RECORD
+$before
+RECORD
+    case "${flags%%,*}:$super" in
+        rw:rw) exec mdadm "$@" ;;
+        ro:rw) remount=remount,bind ;;
+        ro:ro|rw:ro) remount=remount ;;
+        *) exit 1 ;;
+    esac
+    restore_sysfs() {
+        status=$?
+        trap - EXIT
+        trap '' HUP INT TERM
+        current=$(sysfs_mount) || exit 1
+        [ "${current%% *}" = "$mount_id" ] || exit 1
+        if [ "$current" != "$before" ]; then
+            if [ "${flags%%,*}:$super" = rw:ro ]; then
+                mount -o "remount,ro${flags#rw}" /sys && mount -o "remount,bind,$flags" /sys || exit 1
+            else
+                mount -o "$remount,$flags" /sys || exit 1
+            fi
+            [ "$(sysfs_mount)" = "$before" ] || exit 1
+        fi
+        exit "$status"
+    }
+    trap restore_sysfs EXIT
+    trap 'exit 1' HUP INT TERM
+    writable=rw${flags#??}
+    mount -o "$remount,$writable" /sys && [ "$(sysfs_mount)" = "$mount_id $writable rw" ] || exit 1
+    mdadm "$@"
+)
+
+assemble() {
+    local index label
+    locate_array && resolve_members || return 1
+    if [ -z "$md" ]; then
+        for index in $(seq 1 31); do
+            label=md$index
+            [ ! -e "/sys/class/block/$label" ] || continue
+            dev=/dev/$label
+            break
+        done
+        [ -n "$dev" ] && mdadm_writable --assemble --readonly --config=/dev/null --uuid="$array" "$dev" $nodes >&2 || return 1
+        md=/sys/class/block/${dev##*/}
+    fi
+    [ "$(kernel_uuid "$md")" = "$array" ] && resolve_members && array_members_match $nodes
+}
+
+fs_matches() {
+    local signature
+    signature=$(blkid "$dev") || return 1
+    case " $signature " in *" UUID=\"$fs\" "*) ;; *) return 1 ;; esac
+    case " $signature " in *' TYPE="ext4" '*) return 0 ;; *' TYPE='*) return 1 ;; esac
+    dumpe2fs -h "$dev" 2>/dev/null | awk '$1=="Filesystem" && $2=="features:" {
+        for (i=3; i<=NF; i++) if ($i=="extent") ext4=1
+        } END {exit !ext4}'
+}
+
+array_writable() {
+    case "$(cat "$md/md/array_state")" in
+        readonly|read-auto) mdadm_writable --readwrite "$dev" ;;
+        clean|active|active-idle|write-pending) ;;
+        *) return 1 ;;
+    esac
+    [ "$(cat "$md/ro")" = 0 ]
+}
+
+mount_volume() {
+    [ "$desired" != pending ] || fail 'Verifica o adozione necessaria dopo la formattazione.'
+    if [ -r /sys/firmware/devicetree/base/compatible ] &&
+            tr '\000' '\n' </sys/firmware/devicetree/base/compatible | grep -Fxq qnap,ts419; then
+        /usr/sbin/revival-thermal ready || fail 'La protezione termica non è pronta.'
+    fi
+    mount_root_ready && assemble && fs_matches || fail 'Identità del volume o dei membri non verificabile.'
+    local device where
+    device=$(cat "$md/dev")
+    where=$(proc_mount "$target" "$device") || fail 'Il volume o il percorso è già in uso altrove.'
+    if [ "$where" = offline ]; then
+        [ "$(cat "$md/md/degraded" 2>/dev/null || printf 0)" = 0 ] || fail 'Array degradato. Montaggio automatico sospeso.'
+        if ! exists "$target"; then mkdir -m 000 -- "$target"; fi
+        owned_directory "$target" d--------- ||
+            fail 'Percorso di montaggio non verificabile.'
+        array_writable >&2 && mount -t ext4 -o rw,nosuid,nodev,noexec,errors=remount-ro "$dev" "$target" ||
+            fail 'Montaggio del volume non riuscito.'
+    fi
+    [ "$(proc_mount "$target" "$device")" != offline ] || fail 'Montaggio in scrittura non confermato.'
+    if [ "$desired" = offline-media ]; then
+        media_recovery_record "$(proc_mount "$target" "$device")" "$device" || fail 'Ripristino di Revival Media non registrabile.'
+    fi
+    [ "$desired" = mounted ] || save mounted || fail 'Salvataggio dello stato del volume non riuscito.'
+    recover_volume || fail 'Volume montato. Riavvio di Revival Media non riuscito.'
+}
+
+media_uses() {
+    local mount_id device extra
+    [ -x "$media" ] && private "$media_identity" && read -r mount_id device extra <"$media_identity" &&
+        [ -z "$extra" ] && [ "$mount_id:$device" = "$1:$2" ] && [ "$("$media" config-active)" = running ]
+}
+
+media_recovery_record() {
+    local temporary
+    temporary=$(mktemp /run/.revival-volume-media.XXXXXXXX) || return 1
+    if printf '%s %s\n' "$1" "$2" >"$temporary" && mv -fT -- "$temporary" "/run/revival-volume-media-$id"; then
+        return 0
+    fi
+    rm -f -- "$temporary"
+    return 1
+}
+
+recover_volume() {
+    local record=/run/revival-volume-media-$id previous device extra
+    exists "$record" || return 0
+    private "$record" && read -r previous device extra <"$record" && [ -z "$extra" ] &&
+        locate_array && [ -n "$md" ] && [ "$(cat "$md/dev")" = "$device" ] &&
+        [ "$(proc_mount "$target" "$device")" = "$previous" ] || return 1
+    if [ -x "$media" ] && [ "$("$media" volume-root)" = "$target" ] && ! media_uses "$previous" "$device"; then
+        "$media" start 9>&- >&2 || return 1
+    fi
+    rm -- "$record"
+}
+
+unmount_volume() {
+    local where device restart=no old_mode=rw
+    [ "$desired" != pending ] || fail 'Verifica o adozione necessaria dopo la formattazione.'
+    locate_array || fail 'Identità dell’array ambigua.'
+    device=''
+    if [ -n "$md" ]; then
+        resolve_members && array_members_match $nodes || fail 'Identità dei membri non verificabile.'
+        device=$(cat "$md/dev")
+    fi
+    where=$(proc_mount "$target" "$device" any) || fail 'Il volume è in uso da un altro punto di montaggio.'
+    if [ "$where" != offline ] && ! proc_mount "$target" "$device" >/dev/null; then old_mode=ro; fi
+    if [ "$where" != offline ]; then
+        if media_uses "$where" "$device"; then
+            if [ "${1:-}" != preserve ]; then
+                media_recovery_record "$where" "$device" || fail 'Ripristino di Revival Media non registrabile.'
+                restart=yes
+            fi
+            "$media" shutdown 9>&- >&2 || fail 'Revival Media usa ancora il volume.'
+        fi
+        umount "$target" || fail 'Il volume è occupato. Chiudi gli accessi e riprova.'
+    fi
+    if [ -n "$md" ] && ! mdadm_writable --stop "$dev" >&2; then
+        if [ "$where" != offline ] && mount -t ext4 -o "$old_mode,nosuid,nodev,noexec,errors=remount-ro" "$dev" "$target" &&
+                [ "$restart" = yes ]; then
+            media_recovery_record "$(proc_mount "$target" "$device" any)" "$device" || :
+        fi
+        fail 'Non è stato possibile arrestare l’array.'
+    fi
+    if [ "${1:-}" != preserve ]; then
+        local next=offline
+        if [ "$restart" = yes ] || [ "$desired" = offline-media ]; then next=offline-media; fi
+        [ "$desired" = "$next" ] || save "$next" || fail 'Salvataggio dello stato del volume non riuscito.'
+        rm -f -- "/run/revival-volume-media-$id"
+    fi
+}
+
+register() {
+    name=$1 level=$2 array=$3 fs=$4
+    shift 4
+    name_valid "$name" && array_uuid_valid "$array" && uuid_valid "$fs" && member_count "$level" "$#" ||
+        fail 'Parametri del nuovo volume non validi.'
+    local record previous part node path hardware primary_array primary_fs previous_fs count=0
+    if exists "$state/raid-startup"; then
+        private "$state/raid-startup" && read -r _ primary_array primary_fs _ <"$state/raid-startup" &&
+            [ "$array" != "$primary_array" ] && [ "$fs" != "$primary_fs" ] ||
+            fail 'L’array primario non può essere registrato come volume aggiuntivo.'
+    fi
+    for record in "$registry"/*; do
+        exists "$record" || continue
+        read -r _ _ previous previous_fs _ <"$record" || fail 'Registro dei volumi non verificabile.'
+        [ "$array" != "$previous" ] && [ "$fs" != "$previous_fs" ] || fail 'Array o filesystem già registrati.'
+        count=$((count+1))
+    done
+    [ "$count" -lt 2 ] || fail 'Sono già registrati due volumi aggiuntivi.'
+    members=''
+    for part in "$@"; do
+        uuid_valid "$part" || fail 'PARTUUID del membro non valido.'
+        node=$(part_find "$part") && path=$(readlink -f "/sys/class/block/${node##*/}") &&
+            hardware=$(part_hardware "${path%/*}") || fail 'Identità hardware del membro non verificabile.'
+        members="${members:+$members }$part:$hardware"
+    done
+    members_valid $members || fail 'Membri duplicati.'
+    for record in "$registry"/*; do
+        exists "$record" || continue
+        read -r _ _ _ _ _ previous <"$record" || fail 'Registro dei volumi non verificabile.'
+        for part in $members; do
+            for node in $previous; do
+                [ "${part%:*}" != "${node%:*}" ] && [ "${part##*:}" != "${node##*:}" ] ||
+                    fail 'Il disco è assegnato a un altro volume.'
+            done
+        done
+    done
+    locate_array && [ -n "$dev" ] && resolve_members && array_members_match $nodes && fs_matches ||
+        fail 'Identità del nuovo array non verificabile.'
+    id=$(cat /proc/sys/kernel/random/uuid)
+    uuid_valid "$id" && ! exists "$registry/$id" && [ "$(proc_mount "$mount_root/$id" "$(cat "$md/dev")")" = offline ] ||
+        fail 'Il nuovo array deve essere smontato.'
+    save offline || fail 'Registrazione del nuovo volume non riuscita.'
+    printf '%s\n' "$id"
+}
+
+list() {
+    local record separator='' part member_sep mounted pending recreatable device where
+    printf '{"volumes":['
+    for record in "$registry"/*; do
+        exists "$record" || continue
+        load "$record"
+        mounted=false pending=false recreatable=false
+        if [ "$desired" = pending ]; then pending=true; fi
+        if [ "$level" = raid1 ]; then recreatable=true; fi
+        if locate_array; then
+            device=''
+            if [ -n "$md" ]; then device=$(cat "$md/dev"); fi
+            if where=$(proc_mount "$target" "$device" any); then
+                if [ "$where" != offline ]; then mounted=true; fi
+            else
+                mounted=null
+            fi
+        else
+            mounted=null
+        fi
+        printf '%s{"id":"%s","name":"%s","level":"%s","array_uuid":"%s","filesystem_uuid":"%s","mountpoint":"%s","mounted":%s,"pending":%s,"recreate_supported":%s,"devices":[' \
+            "$separator" "$id" "$name" "$level" "$array" "$fs" "$target" "$mounted" "$pending" "$recreatable"
+        member_sep=''
+        for part in $members; do
+            printf '%s"%s"' "$member_sep" "${part%:*}"
+            member_sep=,
+        done
+        printf ']}'
+        separator=,
+    done
+    printf ']}\n'
+}
+
+check_new() {
+    local node disk hardware record enrolled member seen=' '
+    for node in "$@"; do
+        printf '%s\n' "$node" | grep -Eq '^/dev/sd[a-z]{1,3}$' || fail 'Dispositivo membro non valido.'
+        disk=$(readlink -f "/sys/class/block/${node##*/}") && node_matches "$node" "$disk" &&
+            [ "$disk" != "$system_disk" ] && [ ! -e "$disk/partition" ] || fail 'Disco membro non verificabile.'
+        case "$disk" in
+            /sys/devices/virtual/*|*/usb[0-9]*/*) fail 'Il disco selezionato non è una baia dati.' ;;
+            /sys/devices/*) ;;
+            *) fail 'Disco membro non verificabile.' ;;
+        esac
+        hardware=$(part_hardware "$disk") || fail 'Identità hardware del disco non verificabile o già riservata.'
+        case "$seen" in *" $hardware "*) fail 'Identità hardware duplicata.' ;; esac
+        seen="$seen$hardware "
+        for record in "$registry"/*; do
+            exists "$record" || continue
+            private "$record" && read -r _ _ _ _ _ enrolled <"$record" || fail 'Registro dei volumi non verificabile.'
+            for member in $enrolled; do
+                [ "${member##*:}" != "$hardware" ] || fail 'Il disco è assegnato a un altro volume.'
+            done
+        done
+    done
+}
+
+check_primary() {
+    local entry record candidate known
+    for entry in /sys/class/block/*; do
+        [ -d "$entry/md" ] || continue
+        [ "${entry##*/}" != md0 ] || return 1
+        candidate=$(kernel_uuid "$entry") && array_uuid_valid "$candidate" || return 1
+        known=false
+        for record in "$registry"/*; do
+            exists "$record" || continue
+            load "$record"
+            if [ "$array" = "$candidate" ]; then
+                [ "$(cat "$entry/md/level")" = "$level" ] || return 1
+                known=true
+                break
+            fi
+        done
+        [ "$known" = true ] || return 1
+    done
+}
+
+prepare_format() {
+    [ "$desired" != mounted ] && assemble && [ "$(proc_mount "$target" "$(cat "$md/dev")")" = offline ] ||
+        fail 'Smonta il volume prima della formattazione.'
+    if [ "$desired" != pending ]; then
+        fs_matches && save pending || fail 'Identità del filesystem o registro non verificabili.'
+    fi
+    [ "$(cat "$md/md/degraded" 2>/dev/null || printf 0)" = 0 ] && array_writable >&2 ||
+        fail 'Array non disponibile per la formattazione.'
+    printf '%s\n' "$dev"
+}
+
+unique_filesystem() {
+    local record other
+    if exists "$state/raid-startup"; then
+        private "$state/raid-startup" && read -r _ _ other _ <"$state/raid-startup" && [ "$1" != "$other" ] || return 1
+    fi
+    for record in "$registry"/*; do
+        exists "$record" && [ "$record" != "$registry/$id" ] || continue
+        private "$record" && read -r _ _ _ other _ <"$record" && [ "$1" != "$other" ] || return 1
+    done
+}
+
+write_recreate_intent() {
+    local temporary
+    temporary=$(mktemp "$registry/.intent.XXXXXXXX") || return 1
+    if printf '%s %s %s\n' "$array" "$1" "$2" >"$temporary" && sync &&
+            mv -fT -- "$temporary" "$registry/.recreate-$id"; then
+        sync
+    else
+        rm -f -- "$temporary"
+        return 1
+    fi
+}
+
+adopt() {
+    local intent=$registry/.recreate-$id intent_old intent_new intent_fs extra
+    [ "$desired" = pending ] && uuid_valid "$1" && unique_filesystem "$1" || fail 'Stato di formattazione non verificabile.'
+    if exists "$intent"; then
+        private "$intent" && read -r intent_old intent_new intent_fs extra <"$intent" &&
+            [ "$intent_old" = "$array" ] && array_uuid_valid "$intent_new" && [ "$intent_fs" = "$1" ] &&
+            [ -z "$extra" ] || fail 'Identità della ricreazione non verificabile.'
+        array=$intent_new
+    fi
+    assemble && [ "$(proc_mount "$target" "$(cat "$md/dev")")" = offline ] || fail 'Stato di formattazione non verificabile.'
+    fs=$1
+    fs_matches && e2fsck -f -n "$dev" >&2 && mdadm_writable --stop "$dev" >&2 && save offline ||
+        fail 'Nuovo filesystem non verificabile.'
+    if exists "$intent"; then rm -- "$intent" && sync; fi
+}
+
+format_options() {
+    case "$1:$2" in quick:none|quick:surface|thorough:none|thorough:surface) ;;
+        *) fail 'Profilo di formattazione non valido.' ;;
+    esac
+    command -v mkfs.ext4 >/dev/null && command -v e2fsck >/dev/null ||
+        fail 'Strumenti ext4 non disponibili.'
+    [ "$2" != surface ] || command -v badblocks >/dev/null || fail 'Controllo della superficie non disponibile.'
+}
+
+new_filesystem_uuid() {
+    next_fs=$(cat /proc/sys/kernel/random/uuid)
+    uuid_valid "$next_fs" && unique_filesystem "$next_fs" || fail 'Impossibile generare l’identità del nuovo filesystem.'
+}
+
+format_device() {
+    local profile=$1 check=$2 identity
+    identity=$(cat "$md/diskseq") || fail 'Sequenza del dispositivo non verificabile.'
+    exec 8<>"$dev" || fail 'Impossibile aprire il volume in scrittura.'
+    [ "/proc/self/fd/8" -ef "$dev" ] && [ "$(cat "$md/diskseq")" = "$identity" ] &&
+        [ "$(kernel_uuid "$md")" = "$array" ] || fail 'L’identità del dispositivo è cambiata.'
+    set -- -F -q -U "$next_fs" -O extent -e remount-ro
+    if [ "$profile" = thorough ]; then set -- "$@" -E lazy_itable_init=0,lazy_journal_init=0; fi
+    if [ "$check" = surface ]; then set -- "$@" -c; fi
+    mkfs.ext4 "$@" /proc/self/fd/8 >&2 && e2fsck -f -n /proc/self/fd/8 >&2 ||
+        fail 'Formattazione o verifica ext4 non riuscita: il volume rimane offline.'
+    exec 8>&-
+    fs=$next_fs
+    fs_matches && mdadm_writable --stop "$dev" >&2 && save offline || fail 'Nuovo filesystem non verificabile.'
+}
+
+format_volume() {
+    [ "$1" = "$fs" ] || fail 'L’identità del filesystem è cambiata.'
+    format_options "$2" "$3"
+    new_filesystem_uuid
+    prepare_format >/dev/null
+    format_device "$2" "$3"
+    printf '%s\n' "$fs"
+}
+
+recreate_volume() {
+    local expected=$1 profile=$2 check=$3 metadata bitmap requested position node pinned='' fd
+    [ "$expected" = "$fs" ] && [ "$level" = raid1 ] &&
+        { [ "$desired" = offline ] || [ "$desired" = offline-media ]; } ||
+        fail 'La ricreazione richiede un RAID1 registrato, smontato e verificato.'
+    format_options "$profile" "$check"
+    new_filesystem_uuid
+    requested=$(cat /proc/sys/kernel/random/uuid | tr -d - | sed 's/\(........\)\(........\)\(........\)\(........\)/\1:\2:\3:\4/')
+    array_uuid_valid "$requested" && assemble && fs_matches &&
+        [ "$(proc_mount "$target" "$(cat "$md/dev")")" = offline ] &&
+        [ "$(cat "$md/md/degraded")" = 0 ] && [ "$(cat "$md/md/sync_action")" = idle ] ||
+        fail 'Identità o stato del volume da ricreare non verificabile.'
+    metadata=$(cat "$md/md/metadata_version")
+    bitmap=$(cat "$md/md/bitmap/location")
+    case "$bitmap" in
+        none) ;;
+        +[0-9]*|-[0-9]*) bitmap=internal ;;
+        *) fail 'Tipo di bitmap non supportato per la ricreazione.' ;;
+    esac
+    position=0
+    for node in $nodes; do
+        # Open each explicitly selected partition and retain the descriptor
+        # through array creation so a renamed device node cannot redirect it.
+        fd=$((position+3))
+        case "$fd" in
+            3) exec 3<>"$node" ;;
+            4) exec 4<>"$node" ;;
+            5) exec 5<>"$node" ;;
+            6) exec 6<>"$node" ;;
+            *) fail 'Numero di membri non supportato.' ;;
+        esac
+        [ "/proc/self/fd/$fd" -ef "$node" ] || fail 'Dispositivo membro cambiato durante l’apertura.'
+        pinned="${pinned:+$pinned }/proc/self/fd/$fd"
+        position=$((position+1))
+    done
+    save pending && write_recreate_intent "$requested" "$next_fs" || fail 'Stato della ricreazione non registrabile.'
+    mdadm_writable --stop "$dev" >&2 || fail 'Arresto del RAID da ricreare non riuscito.'
+    md=''
+    resolve_members || fail 'Membri cambiati prima della ricreazione. Il volume rimane offline.'
+    fd=3
+    for node in $nodes; do
+        [ "/proc/self/fd/$fd" -ef "$node" ] || fail 'Il dispositivo membro è cambiato. Il volume rimane offline.'
+        fd=$((fd+1))
+    done
+    mdadm_writable --create "$dev" --config=/dev/null --metadata="$metadata" --level=1 \
+        --raid-devices="$position" --bitmap="$bitmap" --uuid="$requested" --force --run $pinned >&2 ||
+        fail 'Ricreazione RAID non riuscita. Il volume rimane offline.'
+    exec 3>&- 4>&- 5>&- 6>&-
+    array=$requested
+    assemble && array_writable >&2 || fail 'Nuovo array non verificabile. Il volume rimane offline.'
+    format_device "$profile" "$check"
+    rm -- "$registry/.recreate-$id" && sync || fail 'Stato della ricreazione non aggiornabile.'
+    printf '%s\n' "$fs"
+}
+
+[ "$(id -u)" = 0 ] || fail 'Privilegi insufficienti.'
+case "$#:${1:-}" in
+    1:list|1:boot|1:check-primary|1:shutdown|2:mount|2:unmount|2:begin-format|2:recover|3:adopt|5:format|5:recreate) ;;
+    [7-9]:register|[3-5]:check-new) ;;
+    *) fail 'Comando o parametri non validi.' ;;
+esac
+command=$1
+shift
+if ! exists "$registry" && { [ "$command" = list ] || [ "$command" = boot ] || [ "$command" = shutdown ]; }; then
+    [ "$command" != list ] || printf '{"volumes":[]}\n'
+    exit 0
+fi
+/usr/sbin/revival-state require || fail 'Partizione di stato non disponibile.'
+exec 9>/run/revival-storage-volumes.lock
+case "$command" in
+    list|check-primary|check-new) flock -sn 9 || fail 'Registro dei volumi occupato.' ;;
+    *) flock -x 9 || fail 'Registro dei volumi occupato.' ;;
+esac
+if ! exists "$registry" && [ "$command" = register ]; then mkdir -m 0700 -- "$registry"; fi
+if exists "$registry" || [ "$command" != check-new ]; then
+    owned_directory "$registry" drwx------ || fail 'Directory del registro non verificabile.'
+fi
+case "$command" in
+    list) list; exit ;;
+    check-primary) check_primary; exit ;;
+esac
+system_device=$(awk '$5=="/" {print $3}' /proc/self/mountinfo)
+system_partition=$(readlink -f "/sys/dev/block/$system_device") || fail 'Dispositivo di sistema non verificabile.'
+system_disk=${system_partition%/*}
+case "$system_disk" in /sys/devices/*) ;; *) fail 'Dispositivo di sistema non verificabile.' ;; esac
+case "$command" in
+    register) register "$@" ;;
+    check-new) check_new "$@" ;;
+    boot|shutdown)
+        failed=0
+        for entry in "$registry"/*; do
+            exists "$entry" || continue
+            if ! (load "$entry"; if [ "$desired" = mounted ]; then
+                if [ "$command" = boot ]; then mount_volume; else unmount_volume preserve; fi
+            fi); then failed=1; fi
+        done
+        exit "$failed"
+        ;;
+    *)
+        uuid_valid "$1" || fail 'ID del volume non valido.'
+        load "$registry/$1"
+        case "$command" in
+            mount) mount_volume ;;
+            unmount) unmount_volume ;;
+            recover) recover_volume ;;
+            begin-format) prepare_format ;;
+            adopt) adopt "$2" ;;
+            format) format_volume "$2" "$3" "$4" ;;
+            recreate) recreate_volume "$2" "$3" "$4" ;;
+        esac
+        ;;
+esac

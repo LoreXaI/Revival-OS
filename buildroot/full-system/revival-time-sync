@@ -1,0 +1,41 @@
+#!/bin/sh
+set -eu
+umask 077
+
+policy=/var/lib/revival-state/time-server
+managed=/var/lib/revival-state/system-settings
+system_config=/usr/libexec/revival/config/adapters/system
+ntp=/usr/libexec/revival/time/busybox
+
+fail() {
+    printf 'Revival time: %s\n' "$1" >&2
+    exit 1
+}
+
+if [ "$#" -gt 1 ] || [ "${1:-sync}" != sync ]; then
+    fail 'usage: revival-time-sync [sync]'
+fi
+[ "$(id -u)" = 0 ] || fail 'root required'
+/usr/sbin/revival-state require
+[ -x "$ntp" ] || fail 'NTP client missing'
+
+if [ -x "$system_config" ] && { [ -e "$managed" ] || [ -L "$managed" ]; }; then
+    server=$("$system_config" time-server) || fail 'no valid LAN time server configured'
+else
+    [ -f "$policy" ] && [ ! -L "$policy" ] || fail 'no LAN time server configured'
+    ls -ldn "$policy" | awk '$1 == "-rw-------" && $3 == 0 {ok=1} END {exit !ok}' ||
+        fail 'time-server must be a root-owned mode 0600 file'
+    server=$(cat "$policy")
+fi
+
+. /etc/revival/network-common
+unicast_ipv4 "$server" || fail 'expected one private IPv4 address in time-server'
+case "$a:$b" in
+    10:*|192:168|172:1[6-9]|172:2[0-9]|172:3[01]) ;;
+    *) fail 'expected one private IPv4 address in time-server' ;;
+esac
+
+exec 9>/run/revival-time-sync.lock
+flock -n 9 || fail 'another synchronization is active'
+timeout -s TERM -k 2 62 "$ntp" -n -q -p "$server" || fail 'NTP synchronization failed'
+printf 'Revival time: synchronized with %s at %s\n' "$server" "$(date -u +%Y-%m-%dT%H:%M:%SZ)"

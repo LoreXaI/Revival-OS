@@ -1,0 +1,70 @@
+#!/bin/sh
+set -eu
+umask 077
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+
+ethtool=/usr/libexec/revival/chassis/ethtool
+compatible=/sys/firmware/devicetree/base/compatible
+lock=/run/revival-wol.lock
+
+fail() { printf 'Revival WoL: %s\n' "$1" >&2; exit 1; }
+
+case "${1:-}:$#" in
+    status:2|arm:2|disarm:2) action=$1; port=$2 ;;
+    *) printf 'Usage: %s {status|arm|disarm} {eth0|eth1}\n' "$0" >&2; exit 2 ;;
+esac
+case "$port" in
+    eth0) phy=0 ;;
+    eth1) phy=1 ;;
+    *) fail 'expected one of the two onboard Ethernet ports' ;;
+esac
+
+printf 'qnap,ts419\000marvell,kirkwood\000' | cmp -s - "$compatible" ||
+    fail 'expected TS-419 Kirkwood hardware'
+[ "$(id -u)" = 0 ] || fail 'root required to query or configure physical Wake-on-LAN'
+[ -x "$ethtool" ] || fail 'ethtool unavailable'
+if [ "$action" != status ]; then
+    exec 9>"$lock"
+    flock -n 9 || fail 'another Wake-on-LAN change is in progress'
+fi
+
+driver=$(timeout -s TERM -k 1 2 "$ethtool" -i "$port" 9>&-) || fail 'could not identify network driver'
+printf '%s\n' "$driver" | awk '$1=="driver:" {count++; good=($2=="mv643xx_eth" && NF==2)}
+                              END {exit !(count==1 && good)}' ||
+    fail 'expected the Kirkwood Ethernet driver'
+
+get_settings() {
+    result=$(timeout -s TERM -k 1 2 "$ethtool" "$port" 9>&-) || return 1
+    printf '%s\n' "$result" | awk -v phy="$phy" '
+        $1=="PHYAD:" && NF==2 {p++; addr=$2}
+        $1=="Supports" && $2=="Wake-on:" && NF==3 {s++; supported=$3}
+        $1=="Wake-on:" && NF==2 {m++; mode=$2}
+        END {
+            if (p!=1 || addr!=phy || s!=1 || supported!~/^[pumbagsf]+$/ ||
+                m!=1 || mode!~/^(d|[pumbagsf]+)$/) exit 1
+            print supported, mode
+        }'
+}
+
+settings=$(get_settings) || fail 'missing or unexpected PHY or Wake-on-LAN settings'
+read -r supported mode <<EOF
+$settings
+EOF
+
+case "$action" in
+    status) ;;
+    arm|disarm)
+        case "$supported" in *g*) ;; *) fail 'magic packet mode unsupported' ;; esac
+        desired=d
+        if [ "$action" = arm ]; then desired=g; fi
+        if [ "$mode" != "$desired" ]; then
+            timeout -s TERM -k 1 2 "$ethtool" -s "$port" wol "$desired" 9>&- ||
+                fail 'PHY configuration failed'
+            confirmed=$(get_settings) || fail 'could not verify PHY configuration'
+            [ "$confirmed" = "$supported $desired" ] ||
+                fail 'PHY did not confirm the requested mode'
+            mode=$desired
+        fi
+        ;;
+esac
+printf 'REVIVAL_WOL port=%s supported=%s mode=%s poweroff=unverified\n' "$port" "$supported" "$mode"

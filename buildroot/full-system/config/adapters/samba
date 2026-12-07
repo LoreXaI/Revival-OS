@@ -1,0 +1,74 @@
+#!/bin/sh
+set -eu
+umask 077
+export LC_ALL=C PATH=/usr/sbin:/usr/bin:/sbin:/bin
+. /usr/lib/revival/config-data-policy.sh
+
+fields='share_name share_directory cipher_preference cesa'
+cfg_files='samba/settings samba/cesa-enabled'
+read_service=/usr/sbin/revival-smb-read-only
+
+cfg_stop() {
+    if [ -n "$mode" ]; then "$read_service" stop; fi
+}
+
+cfg_restart_old() {
+    if [ -n "$mode" ]; then "/usr/sbin/revival-smb-$mode" start; fi
+}
+
+cfg_restart_new() { cfg_restart_old; }
+
+case "${1:-}:$#" in read:1|validate:1|apply:1) ;; *) exit 2 ;; esac
+cfg_start
+if policy_exists "$cfg_state/samba"; then
+    policy_directory "$cfg_state/samba" || { policy_error 'Unsafe Samba state directory.'; exit 1; }
+fi
+cfg_snapshot $cfg_files || { policy_error 'Invalid Samba policy file.'; exit 1; }
+policy_samba_read "$cfg_work/old/1" "$cfg_work/native_values" &&
+    policy_marker "$cfg_work/old/2" '' ||
+    { policy_error 'Unsupported content in the native Samba settings.'; exit 1; }
+if [ "$1" = read ]; then
+    cfg_revision
+    printf 'share_name\t%s\nshare_directory\t%s\ncipher_preference\t%s\ncesa\t%s\n' \
+        "$smb_share" "$smb_directory" "$smb_cipher" "$marker"
+    exit
+fi
+
+cfg_input "$fields"
+{
+    IFS= read -r smb_share
+    IFS= read -r smb_directory
+    IFS= read -r smb_cipher
+    IFS= read -r cesa
+} < "$cfg_work/values"
+policy_samba_values && policy_bool "$cesa" ||
+    policy_invalid 'Invalid share name, directory, cipher preference or CESA selection.'
+if policy_exists "$cfg_state/samba/shares.json"; then
+    /usr/sbin/revival-access --shares-validate "$smb_share" "$smb_directory" ||
+        policy_invalid 'The primary Samba settings and the saved group shares are incompatible.'
+fi
+if [ "$cesa" = true ]; then
+    [ -x /usr/libexec/revival/samba-cesa/smbd ] &&
+        [ -f /usr/share/revival/samba-cesa/SHA256SUMS ] ||
+        { policy_error 'Samba CESA package is unavailable.'; exit 1; }
+fi
+policy_samba_render /etc/revival/smb-read-only.conf "$cfg_state/samba" yes "$cfg_work/smb.conf" &&
+    policy_samba_check "$cfg_work/smb.conf" "$cfg_work" ||
+    { policy_error 'Generated Samba policy failed validation.'; exit 1; }
+[ "$1" = apply ] || exit 0
+cfg_expected
+
+# Keep existing state and credential directories. The settings file contains
+# only fields managed here and is parsed by the existing smbd launcher.
+if [ "$smb_share:$smb_directory:$smb_cipher" != data:.:ccm ] || [ -f "$cfg_work/old/1" ]; then
+    printf 'share_name\t%s\nshare_directory\t%s\ncipher_preference\t%s\n' \
+        "$smb_share" "$smb_directory" "$smb_cipher" > "$cfg_work/new/1"
+fi
+if [ "$cesa" = true ]; then : > "$cfg_work/new/2"; fi
+if [ -f "$cfg_work/new/1" ] || [ -f "$cfg_work/new/2" ]; then
+    mkdir -p -m 0700 -- "$cfg_state/samba"
+    policy_directory "$cfg_state/samba" || exit 1
+fi
+mode=$("$read_service" config-active) || [ "$?" -eq 3 ] || exit 1
+case "$mode" in ''|read-only|read-write) ;; *) exit 1 ;; esac
+cfg_apply

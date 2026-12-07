@@ -1,0 +1,170 @@
+#!/bin/sh
+# Stage and confirm changes to the autonomous HTTPS listener.
+set -efu
+umask 077
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+. /usr/lib/revival/web-access-policy.sh
+
+run=/run/revival-observer-service
+state=/var/lib/revival-state
+store=$state/observer
+pending=$run/listener-trial
+staged=
+arm_seconds=4
+trial_seconds=60
+
+fail() {
+    printf '{"error":"%s"}\n' "$2"
+    exit "$1"
+}
+[ "$(id -u)" = 0 ] || fail 4 requires_root
+case "${1:-}:$#" in
+    get:1|effective:3|mtls:1|mtls:2|trial:3|cancel:2|confirm:4) ;;
+    *) fail 2 invalid_operation ;;
+esac
+verb=$1
+[ -d "$run" ] && [ ! -L "$run" ] || fail 4 autonomous_listener_unavailable
+if [ "$verb" != effective ]; then
+    /usr/sbin/revival-state require >/dev/null || fail 4 verified_state_unavailable
+    exec 8>"$run/listener.lock"
+    flock -n 8 || fail 3 observer_busy
+fi
+base=$store
+web_load_autonomous_store "$store" || fail 4 autonomous_policy_unavailable
+store=$web_store
+saved=$web_listener_policy
+saved_port=${saved%% *}
+saved_bind=${saved#* }
+read -r now _ < /proc/uptime || fail 4 clock_unavailable
+now=${now%%.*}
+case "$now" in ''|*[!0-9]*) fail 4 clock_unavailable ;; esac
+
+if [ "$verb" = effective ]; then
+    web_effective_listener "$pending" "$now" "$2" "$3" "$saved"
+    exit 0
+fi
+
+active=0
+if web_active_listener_trial "$pending" "$now"; then active=1; fi
+
+view() {
+    printf '{"port":%s,"bind":"%s","trial":' "$saved_port" "$saved_bind"
+    if [ "$active" = 1 ]; then
+        before=0
+        if [ "$now" -lt "$start" ]; then before=$((start-now)); fi
+        printf '{"token":"%s","port":%s,"bind":"%s","address":"%s","starts_in":%s,"seconds_left":%s}' \
+            "$token" "$port" "$bind" "$address" "$before" "$((expires-now))"
+    else
+        printf null
+    fi
+    printf '}\n'
+}
+
+guard_peer_port() {
+    # The configuration manager locks this same directory while applying its
+    # native files. Keep the reservation stable through trial staging or commit.
+    exec 6<"$state"
+    flock -n 6 || fail 3 observer_busy
+    . /usr/lib/revival/config-data-policy.sh
+    scratch=$(mktemp "$run/.peer-range.XXXXXXXX") || fail 4 runtime_unavailable
+    range=$(policy_torrent_saved_range "$state" "$scratch") || {
+        rm -f -- "$scratch"
+        fail 4 peer_policy_unavailable
+    }
+    rm -f -- "$scratch"
+    first=${range%% *}
+    last=${range#* }
+    if [ "$1" -ge "$first" ] && [ "$1" -le "$last" ]; then
+        fail 3 peer_range_conflict
+    fi
+}
+
+persist_listener_policy() {
+    staged=$(mktemp "$store/.port.XXXXXXXX") || fail 4 verified_state_unavailable
+    trap 'rm -f -- "$staged"' EXIT
+    printf '%s\n' "$2" > "$staged" && sync -f "$staged" &&
+        mv -Tf -- "$staged" "$store/$1" && sync -f "$store" || fail 4 persistence_unconfirmed
+}
+
+case "$verb" in
+    get) view ;;
+    mtls)
+        [ "$store" != "$base" ] || fail 4 legacy_certificate_unavailable
+        fallback=$(web_migrated_mtls_port "$store") || fail 4 autonomous_policy_unavailable
+        if [ "$#" -eq 2 ] && [ "$fallback" != "$2" ]; then
+            [ "$active" = 0 ] && [ ! -e /run/revival-network-edit/pending ] || fail 3 another_trial_active
+            if [ "$2" != 0 ]; then
+                valid_web_port "$2" && [ "$2" != "$saved_port" ] && [ "$2" != 2222 ] || fail 2 invalid_listener
+                lease=$(web_current_lan) || fail 4 lan_unavailable
+                address=${lease#* }; address=${address%% *}
+                private_observer_file "$base/autostart" '-rw-------' &&
+                    printf '%s\n' "$address" | cmp -s - "$base/autostart" &&
+                    private_observer_file "$base/client-ca.crt" '-rw-------' &&
+                    /usr/libexec/revival-observer/web-certificate verify "$base" "$address" ||
+                    fail 4 legacy_certificate_unavailable
+                guard_peer_port "$2"
+                occupied=$(policy_torrent_socket_inodes "$address" "$2" "$2" tcp) || fail 4 endpoint_unavailable
+                [ -z "$occupied" ] || fail 3 port_in_use
+            fi
+            persist_listener_policy mtls-port "$2"
+            fallback=$2
+        fi
+        printf '{"mtls_port":%s}\n' "$fallback"
+        ;;
+    trial)
+        [ ! -e /run/revival-network-edit/pending ] || fail 3 another_trial_active
+        [ "$active" = 0 ] || fail 3 another_trial_active
+        if [ -x /usr/sbin/revival-web-tls ] && /usr/sbin/revival-web-tls trial-active; then
+            fail 3 another_trial_active
+        fi
+        valid_web_port "$2" && [ "$2" != 2222 ] && web_valid_bind "$3" || fail 2 invalid_listener
+        if [ "$store" != "$base" ]; then
+            fallback=$(web_migrated_mtls_port "$store") || fail 4 autonomous_policy_unavailable
+            [ "$2" != "$fallback" ] || fail 2 mtls_port_reserved
+        fi
+        lease=$(web_current_lan) || fail 4 lan_unavailable
+        device=${lease%% *}
+        address=${lease#* }; address=${address%% *}
+        web_bind_matches "$3" "$device" "$address" || fail 2 bind_not_on_current_lan
+        [ "$2 $3" != "$saved" ] || fail 3 already_configured
+        guard_peer_port "$2"
+        if [ "$2" != "$saved_port" ]; then
+            occupied=$(policy_torrent_socket_inodes "$address" "$2" "$2" tcp) || fail 4 endpoint_unavailable
+            [ -z "$occupied" ] || fail 3 port_in_use
+        fi
+        [ -r "$run/endpoint" ] &&
+            read -r current_device current_address current_network current_port alias extra < "$run/endpoint" &&
+            [ -z "$extra" ] && [ "$current_device" = "$device" ] && [ "$current_address" = "$address" ] &&
+            [ "$current_port" = "$saved_port" ] || fail 4 current_listener_unavailable
+        token=$(od -An -tx1 -N16 /dev/urandom | tr -d ' \n')
+        web_listener_token "$token" || fail 4 random_unavailable
+        port=$2 bind=$3 start=$((now+arm_seconds)) expires=$((start+trial_seconds))
+        staged=$(mktemp "$run/.listener.XXXXXXXX") || fail 4 runtime_unavailable
+        trap 'rm -f -- "$staged"' EXIT
+        printf '%s %s %s %s %s %s %s\n' "$token" "$port" "$bind" "$device" "$address" "$start" "$expires" > "$staged" &&
+            mv -Tf -- "$staged" "$pending" || fail 4 runtime_unavailable
+        active=1
+        view
+        ;;
+    cancel)
+        [ "$active" = 1 ] && [ "$2" = "$token" ] || fail 3 trial_not_current
+        rm -f -- "$pending"
+        active=0
+        view
+        ;;
+    confirm)
+        [ "$active" = 1 ] && [ "$2" = "$token" ] && [ "$now" -ge "$start" ] || fail 3 trial_not_current
+        [ "$3" = "$address" ] && [ "$4" = "$port" ] || fail 3 use_candidate_https_endpoint
+        lease=$(web_current_lan) || fail 4 lan_unavailable
+        private_observer_file "$run/endpoint" '-rw-r--r--' &&
+            read -r current_device current_address current_network current_port alias extra < "$run/endpoint" &&
+            [ -z "$extra" ] && [ "$current_device" = "$device" ] && [ "$current_address" = "$address" ] &&
+            [ "$current_port" = "$port" ] && [ "$current_device $current_address $current_network" = "$lease" ] ||
+            fail 3 candidate_not_active
+        guard_peer_port "$port"
+        persist_listener_policy auto-port "$port $bind"
+        rm -f -- "$pending"
+        saved_port=$port saved_bind=$bind active=0
+        view
+        ;;
+esac

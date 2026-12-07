@@ -1,0 +1,38 @@
+#!/bin/sh
+set -eu
+umask 077
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+
+[ "$#" -eq 0 ] && [ "$(id -u)" -eq 0 ] || exit 2
+runtime=/run/revival-storage-protection
+[ -d "$runtime" ] && [ ! -L "$runtime" ] || exit 0
+. /usr/lib/revival/storage-protection.sh
+exec 8>"$runtime/actions.lock"
+flock -n 8 || exit 0
+[ ! -e /run/revival-supervision/shutdown ] &&
+    [ ! -e /run/revival-supervision/maintenance ] && storage_guard || exit 0
+
+managed_client() {
+    local name=$1 service=$2 marker=$runtime/resume-$1
+    [ -x "$service" ] || return 0
+    if [ "$protect_p2p" = 1 ]; then
+        timeout -k 3 48 "$service" storage-pause 8>&- >/dev/null 2>&1 ||
+            logger -t revival-storage-protection "$name: sospensione non riuscita"
+    elif [ -f "$marker" ]; then
+        [ ! -e /var/lib/revival-state/storage-layout-hold ] &&
+            [ ! -e /var/lib/revival-state/storage-layout-integrity-pending ] || return 0
+        timeout -k 3 65 "$service" storage-resume 8>&- >/dev/null 2>&1 || :
+    fi
+}
+
+if [ "$protect_shutdown" = 1 ]; then
+    if [ ! -e "$runtime/power-attempt" ] && /usr/sbin/revival-orderly-power can-poweroff 8>&-; then
+        : >"$runtime/power-attempt"
+        nohup /usr/sbin/revival-orderly-power protective-poweroff 8>&- </dev/null >"$runtime/power.log" 2>&1 &
+        exit 0
+    fi
+else
+    rm -f -- "$runtime/power-attempt"
+fi
+managed_client rtorrent /etc/init.d/S53revival-rtorrent
+managed_client amule /usr/sbin/revival-amule

@@ -1,0 +1,297 @@
+#!/bin/sh
+# Stage the signed system update on state. RootFS1 owns every root write.
+set -efu
+umask 077
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+
+state=/var/lib/revival-state
+store=$state/system-update
+run=/run/revival-system-update
+capability=/dev/.revival-usb-maintenance-supported
+trial=/dev/.revival-usb-maintenance-trial
+public=/etc/revival/usb-release-signers.pem
+rsa=/etc/revival/app-signers.pem
+helper=/usr/libexec/revival/usb-release-rescue
+power=/usr/sbin/revival-orderly-power
+marker=revival-system-update-v1
+limit=100663296
+chunk=2097152
+
+# The SSH-only RC10 bridge uses this fixed private RAM directory after RootFS1 is enabled.
+if [ "${REVIVAL_SYSTEM_UPDATE_BOOTSTRAP:-0}" = 1 ]; then
+    bridge=/run/revival-system-bootstrap
+    [ "$(id -u)" = 0 ] || exit 4
+    PATH=$bridge/bin:$PATH
+    public=$bridge/release-ed25519.pub.pem
+    helper=$bridge/usb-release-rescue
+fi
+
+fail() {
+    printf '{"error":"%s"}\n' "$2"
+    exit "$1"
+}
+
+unsigned() {
+    case "$1" in ''|*[!0-9]*|0[0-9]*|??????????*) return 1 ;; esac
+}
+
+token_valid() {
+    [ "${#1}" = 32 ] || return 1
+    case "$1" in *[!0-9a-f]*) return 1 ;; esac
+}
+
+directory() {
+    [ -d "$1" ] && [ ! -L "$1" ] && [ "$(stat -c '%u:%g:%a' "$1")" = 0:0:700 ]
+}
+
+supported() {
+    update_marker "$capability" &&
+        [ -s "$public" ] && [ -s "$rsa" ] && [ -x "$helper" ] && [ -x "$power" ]
+}
+
+filesize() {
+    stat -Lc '%s' "$1"
+}
+
+locked_files() {
+    [ ! -e "$store/held" ] && [ ! -e "$store/request" ] || fail 3 update_armed
+}
+
+protected_file() {
+    [ -f "$1" ] && [ ! -L "$1" ] && [ "$(stat -c '%u:%g:%a:%h' "$1")" = 0:0:600:1 ]
+}
+
+update_marker() {
+    protected_file "$1" && printf '%s\n' "$marker" | cmp -s - "$1"
+}
+
+trial_current() {
+    update_marker "$store/held" &&
+        protected_file "$store/trial" && protected_file "$trial" &&
+        cmp -s "$store/trial" "$trial" && cmp -s "$trial" /proc/sys/kernel/random/boot_id
+}
+
+admin_ready() {
+    if [ -S /run/revival-observer-admin/admin.sock ] &&
+        [ "$(/etc/init.d/S55revival-observer status 2>/dev/null)" = running ]; then
+        return 0
+    fi
+    /usr/sbin/revivalctl remote status | grep -Eq '"ssh":\{[^}]*"active":true'
+}
+
+read_ticket() {
+    [ -f "$store/upload" ] && [ ! -L "$store/upload" ] &&
+        [ -f "$store/ticket" ] && [ ! -L "$store/ticket" ] &&
+        IFS=' ' read -r token total extra <"$store/ticket" &&
+        [ -z "$extra" ] && token_valid "$token" && unsigned "$total" &&
+        [ "$total" -gt 0 ] && [ "$total" -le "$limit" ] || fail 3 upload_not_found
+    [ "$1" = "$token" ] || fail 3 upload_not_current
+}
+
+save_samba_formats() {
+    formats=$(sed -n 's/^REVIVAL_SAMBA_FORMATS //p' "$run/verify.log") || return 1
+    case "$formats" in
+        '1 1'|'1 2'|'2 1'|'2 2') ;;
+        '') [ "${REVIVAL_SYSTEM_UPDATE_BOOTSTRAP:-0}" = 1 ] || return 1; formats='1 1' ;;
+        *) return 1 ;;
+    esac
+    printf '%s\n' "$formats" >"$store/samba-formats.new" &&
+        mv -Tf "$store/samba-formats.new" "$store/samba-formats"
+}
+
+check_samba_formats() {
+    [ "${REVIVAL_SYSTEM_UPDATE_BOOTSTRAP:-0}" != 1 ] || return 0
+    protected_file "$store/samba-formats" &&
+        IFS= read -r formats <"$store/samba-formats" || fail 4 update_state_formats_unavailable
+    case "$formats" in '1 1'|'1 2'|'2 1'|'2 2') ;; *) fail 4 update_state_formats_unavailable ;; esac
+    exec 7<"$state"
+    flock -xn 7 || fail 3 samba_state_busy
+    set -- --state-format-locked 7
+    [ "$formats" = '2 2' ] || set -- "$@" check-legacy-paths
+    required=$(/usr/sbin/revival-access "$@") || fail 4 samba_state_unavailable
+    case "$required" in
+        1) ;;
+        2) [ "$formats" = '2 2' ] || fail 3 samba_state_incompatible ;;
+        legacy_paths_unavailable) fail 3 samba_legacy_paths_unavailable ;;
+        *) fail 4 samba_state_unavailable ;;
+    esac
+}
+
+status() {
+    phase=empty uploaded=0 total=0 token= result=
+    job=$(cat "$run/result" 2>/dev/null || :)
+    if [ "${2:-}" = no-state ]; then
+        phase=shutdown_failed_armed
+    elif directory "$store"; then
+        if [ -f "$store/ticket" ] && [ ! -L "$store/ticket" ] &&
+            IFS=' ' read -r token total extra <"$store/ticket" &&
+            [ -z "$extra" ] && token_valid "$token" && unsigned "$total" && [ "$total" -le "$limit" ]; then
+            phase=uploading
+            if [ -f "$store/upload" ] && [ ! -L "$store/upload" ]; then
+                uploaded=$(filesize "$store/upload" 2>/dev/null) || uploaded=0
+            fi
+            if [ -f "$store/ready" ] && [ -d "$store/bundle" ]; then phase=ready uploaded=$total; fi
+        else token= total=0
+        fi
+        if [ -r "$store/result" ] && [ ! -L "$store/result" ]; then
+            case "$(cat "$store/result" 2>/dev/null || :)" in
+                installed) result=installed ;;
+                rolled-back) result=rolled-back ;;
+            esac
+        fi
+        if [ -e "$store/held" ]; then
+            phase=held
+            if trial_current; then phase=trial; fi
+        elif [ -e "$store/request" ]; then
+            phase=armed
+            if [ "$job" = shutdown_failed_armed ]; then phase=$job; fi
+        elif [ -n "$result" ]; then phase=$result
+        else
+            case "$job" in
+                verifying|verification_failed|shutdown_failed) phase=$job ;;
+            esac
+        fi
+    fi
+    if [ "$1" = status ] && [ "$phase" = ready ] && [ -f "$run/lock" ] &&
+        ! (flock -sn 7) 7<"$run/lock"; then
+        phase=verifying
+    fi
+    avail=false
+    if supported; then avail=true; fi
+    printf '{"schema":1,"capable":%s,"phase":"%s","bytes":%s,"total":%s,"token":"%s","limit":%s,"chunk":%s}\n' \
+        "$avail" "$phase" "$uploaded" "$total" "$token" "$limit" "$chunk"
+}
+
+room() {
+    avail=$(df -Pk "$state" | awk 'NR==2 && $4~/^[0-9]+$/ {print $4}') || fail 4 state_unavailable
+    unsigned "$avail" && [ "$avail" -ge "$(( ($1 * 2 + 1023) / 1024 + 16384 ))" ] ||
+        fail 4 state_space_insufficient
+}
+
+new_ticket() {
+    locked_files
+    [ ! -e "$store/ticket" ] && [ ! -e "$store/bundle" ] || fail 3 update_present
+    unsigned "$1" && [ "$1" -gt 0 ] && [ "$1" -le "$limit" ] || fail 2 invalid_size
+    room "$1"
+    token=$(od -An -tx1 -N16 /dev/urandom | tr -d ' \n')
+    token_valid "$token" || fail 4 runtime_unavailable
+    : >"$store/upload" || fail 4 state_unavailable
+    printf '%s %s\n' "$token" "$1" >"$store/ticket.new" &&
+        mv -Tf "$store/ticket.new" "$store/ticket" || fail 4 state_unavailable
+    rm -f -- "$run/result" "$store/result" "$store/samba-formats"
+}
+
+[ "$(id -u)" = 0 ] || fail 4 requires_root
+case "$#:${1:-}" in
+    1:status|1:cancel|1:confirm-boot|2:begin|2:upload|2:verify|2:arm|3:append) ;;
+    *) fail 2 invalid_operation ;;
+esac
+if ! /usr/sbin/revival-state require >/dev/null; then
+    if [ "$1" = status ] && [ "$(cat "$run/result" 2>/dev/null || :)" = shutdown_failed_armed ]; then
+        status "$1" no-state
+        exit
+    fi
+    fail 4 verified_state_unavailable
+fi
+if [ "$1" = status ]; then status "$1"; exit; fi
+supported || fail 4 maintenance_boot_unavailable
+mkdir -p "$store" "$run" || fail 4 state_unavailable
+directory "$store" && directory "$run" || fail 4 state_unavailable
+exec 8>"$run/lock"
+flock -n 8 || fail 3 update_busy
+if [ "$1" = confirm-boot ]; then
+    trial_current || fail 3 trial_not_current
+    admin_ready || fail 4 admin_service_not_ready
+    printf 'installed\n' >"$store/result.new" && mv -Tf "$store/result.new" "$store/result" &&
+        sync && rm -- "$store/trial" "$store/held" && sync || fail 4 state_unavailable
+    rm -f -- "$trial"
+    status "$1"
+    exit
+fi
+locked_files
+
+case "$1" in
+    begin) new_ticket "$2" ;;
+    upload)
+        [ -f "$2" ] && [ ! -L "$2" ] || fail 2 invalid_input
+        bytes=$(filesize "$2") || fail 2 invalid_input
+        new_ticket "$bytes"
+        head -c "$((bytes + 1))" -- "$2" >"$store/upload" &&
+            [ "$(filesize "$store/upload")" = "$bytes" ] || fail 4 upload_failed
+        ;;
+    append)
+        read_ticket "$2"
+        [ ! -e "$store/bundle" ] || fail 3 update_present
+        [ -f /proc/self/fd/0 ] || fail 2 invalid_input
+        received=$(filesize /proc/self/fd/0) || fail 2 invalid_input
+        unsigned "$3" && unsigned "$received" && [ "$received" -gt 0 ] &&
+            [ "$received" -le "$chunk" ] && [ "$(( $3 + received ))" -le "$total" ] ||
+            fail 2 invalid_chunk
+        [ "$(filesize "$store/upload")" = "$3" ] || fail 3 upload_offset_conflict
+        cat >>"$store/upload" || fail 4 upload_failed
+        ;;
+    verify)
+        read_ticket "$2"
+        [ ! -e "$store/bundle" ] || fail 3 update_present
+        [ "$(filesize "$store/upload")" = "$total" ] || fail 3 upload_incomplete
+        printf 'verifying\n' >"$run/result"
+        (
+            set +e
+            work=$store/.verify
+            if [ -e "$work" ]; then
+                directory "$work" && rm -r -- "$work" || exit 1
+            fi
+            if mkdir "$work" &&
+                timeout -s TERM -k 5 240 "$helper" prepare "$store/upload" "$work" "$rsa" "$public" &&
+                save_samba_formats &&
+                mv -T "$work" "$store/bundle" && sync &&
+                printf '%s\n' "$token" >"$store/ready.new" &&
+                mv -Tf "$store/ready.new" "$store/ready" && sync; then
+                rm -f -- "$store/upload" "$run/result"
+                sync
+            else
+                rm -f -- "$store/ready"
+                [ ! -d "$work" ] || rm -r -- "$work"
+                printf 'verification_failed\n' >"$run/result"
+            fi
+        ) </dev/null >"$run/verify.log" 2>&1 &
+        ;;
+    arm)
+        [ ! -e "$store/result" ] && [ -r "$store/ticket" ] && [ ! -L "$store/ticket" ] &&
+            IFS=' ' read -r token total extra <"$store/ticket" &&
+            [ -z "$extra" ] && token_valid "$token" && [ "$2" = "$token" ] &&
+            directory "$store/bundle" && [ -f "$store/ready" ] &&
+            [ ! -L "$store/ready" ] && [ "$(cat "$store/ready")" = "$token" ] || fail 3 update_not_verified
+        # Hold the same lock as shares-set while recording the persistent latch.
+        check_samba_formats
+        printf '%s\n' "$marker" >"$store/request.new" &&
+            mv -Tf "$store/request.new" "$store/request" && sync || fail 4 state_unavailable
+        exec 7<&-
+        (
+            # Let the broker deliver the accepted reply before stopping HTTPS.
+            cd /
+            sleep 2
+            if ! "$power" reboot; then
+                outcome=shutdown_failed_armed
+                if /usr/sbin/revival-state require >/dev/null && rm -f -- "$store/request" && sync; then
+                    outcome=shutdown_failed
+                fi
+                printf '%s\n' "$outcome" >"$run/result"
+            fi
+        ) </dev/null >"$run/shutdown.log" 2>&1 &
+        ;;
+    cancel)
+        if [ -e "$store/bundle" ]; then
+            directory "$store/bundle" || fail 4 state_unavailable
+            rm -r -- "$store/bundle"
+        fi
+        if [ -e "$store/.verify" ]; then
+            directory "$store/.verify" || fail 4 state_unavailable
+            rm -r -- "$store/.verify"
+        fi
+        rm -f -- "$store/upload" "$store/ticket" "$store/result" "$store/ready" "$run/result" \
+            "$store/samba-formats" "$store/samba-formats.new"
+        sync || fail 4 state_unavailable
+        ;;
+esac
+status "$1"

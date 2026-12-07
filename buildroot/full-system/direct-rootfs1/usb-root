@@ -1,0 +1,122 @@
+# Sourced by the optional USB-root /init. The rescue listener stays up until
+# PID 1 has selected and verified the dedicated, read-only root.
+
+usb_ancestor() {
+    local path bus
+    path=$("$bb" readlink -f "$1") || return 1
+    case "$path" in /sys/devices/*) ;; *) return 1 ;; esac
+    while [ "$path" != /sys/devices ]; do
+        bus=$("$bb" readlink "$path/subsystem") || bus=
+        [ "${bus##*/}" != usb ] || return 0
+        path=${path%/*}
+    done
+    return 1
+}
+
+usb_block_node() {
+    local entry=$1 node=$2 major minor
+    if [ ! -e "$node" ]; then
+        IFS=: read -r major minor <"$entry/dev" || return 1
+        case "$major" in ''|*[!0-9]*) return 1 ;; esac
+        case "$minor" in ''|*[!0-9]*) return 1 ;; esac
+        # A disk enumerated before devtmpfs was writable may lack a node.
+        "$bb" mknod -m 0600 "$node" b "$major" "$minor" || [ -b "$node" ] || return 1
+    fi
+    [ -b "$node" ] && [ ! -L "$node" ]
+}
+
+select_usb_root() {
+    local entry node info
+    device=
+    for entry in /sys/class/block/sd*; do
+        usb_ancestor "$entry" || continue
+        node=/dev/${entry##*/}
+        usb_block_node "$entry" "$node" || continue
+        info=$("$bb" blkid "$node") || continue
+        case " $info " in *" UUID=\"$uuid\" "*) ;; *) continue ;; esac
+        case " $info " in *' TYPE="ext4" '*) ;; *) continue ;; esac
+        [ -z "$device" ] || return 2
+        device=$node
+    done
+    [ -n "$device" ]
+}
+
+usb_root_mount() {
+    local selection=0 trial
+    /sbin/revival-modules usb-root || return 1
+    # Allow storage discovery and any additional LUNs to finish enumerating.
+    "$bb" sleep 10
+    select_usb_root || selection=$?
+    if [ "$selection" -eq 2 ]; then
+        printf '%s\n' 'REVIVAL_USB_ROOT_REJECT duplicate-uuid'
+        return 1
+    fi
+    [ ! -e /proc/mdstat ] || return 1
+    if [ -r /etc/revival/usb-state-uuid ]; then
+        maintenance_gate "$device" || return 1
+        # A verified rollback may have restored a root which was not
+        # selectable when probing the USB before the maintenance gate.
+        if [ "$selection" -ne 0 ]; then
+            selection=0
+            select_usb_root || selection=$?
+        fi
+    fi
+    if [ "$selection" -ne 0 ]; then
+        printf '%s\n' 'REVIVAL_USB_ROOT_REJECT no-matching-usb-ext4'
+        return 1
+    fi
+    "$bb" mount -t ext4 -o ro,noload "$device" /newroot || return 1
+    if [ ! -x /newroot/sbin/init ] || [ ! -d /newroot/dev ] || [ -L /newroot/dev ] ||
+       [ ! -s "/newroot/lib/modules/$("$bb" uname -r)/modules.dep" ] ||
+       ! "$bb" awk '$2=="/newroot" && $3=="ext4" && $4~/(^|,)ro(,|$)/ &&
+                    $4~/(^|,)norecovery(,|$)/ {ok=1} END {exit !ok}' /proc/mounts; then
+        "$bb" umount /newroot
+        return 1
+    fi
+    if [ -r /etc/revival/usb-state-uuid ]; then
+        if ! "$bb" rm -f -- /dev/.revival-usb-maintenance-trial ||
+            ! ( umask 077; printf '%s\n' "$maintenance_version" > /dev/.revival-usb-maintenance-supported ); then
+            "$bb" umount /newroot
+            return 1
+        fi
+        if [ -e "$maintenance_trial" ]; then
+            if ! IFS= read -r trial <"$maintenance_trial" || [ "$trial" != "$(maintenance_boot_id)" ] ||
+                ! ( umask 077; printf '%s\n' "$trial" >/dev/.revival-usb-maintenance-trial ); then
+                "$bb" umount /newroot
+                return 1
+            fi
+        fi
+    fi
+    if ! "$bb" mount -o move /dev /newroot/dev; then
+        "$bb" umount /newroot
+        return 1
+    fi
+}
+
+revival_usb_root() {
+    [ "$$" = 1 ] || return 1
+    network_pid=$1
+    request=/run/revival-usb-root.request
+    IFS= read -r uuid </etc/revival/usb-root-uuid || fail usb-root-uuid
+    printf '%s\n' 'REVIVAL_USB_ROOT_WAITING'
+    while :; do
+        if [ -f "$request" ] && [ ! -L "$request" ]; then
+            "$bb" rm -- "$request" || fail usb-root-request
+            # New block devices need nodes in devtmpfs. Buildroot also
+            # creates devpts and shm there after the handoff.
+            if "$bb" mount -o remount,rw,nosuid,noexec /dev; then
+                if usb_root_mount; then
+                    if [ -n "$network_pid" ]; then
+                        kill "$network_pid" 2>/dev/null || :
+                        wait "$network_pid" 2>/dev/null || :
+                    fi
+                    printf 'REVIVAL_USB_ROOT_SWITCH device=%s\n' "$device"
+                    exec "$bb" switch_root -c /dev/console /newroot /sbin/init
+                fi
+                "$bb" mount -o remount,ro,nosuid,noexec /dev
+            fi
+            printf '%s\n' 'REVIVAL_USB_ROOT_RESCUE retained'
+        fi
+        "$bb" sleep 1
+    done
+}

@@ -1,0 +1,142 @@
+#!/bin/sh
+# Activate the password listener on verified state after reviewing its LAN scope.
+set -eu
+umask 077
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+. /usr/lib/revival/web-access-policy.sh
+die() { printf '%s\n' "$*" >&2; exit 1; }
+
+mode=${1:-}
+case "$mode" in
+    initial|existing) limit=5 ;;
+    migrate) limit=6 ;;
+    *) die 'Usage: revival-web-provision initial|existing|migrate IPV4 SOURCE_CIDR [PORT [MTLS_PORT [MIGRATION_USER]]]' ;;
+esac
+[ "$#" -ge 3 ] && [ "$#" -le "$limit" ] && [ "$(id -u)" = 0 ] || exit 2
+address=$2
+network=$3
+port=${4:-8443}
+mtls=${5:-0}
+valid_web_network "$address/32" && valid_web_policy "$network" "$port" "$mtls" || die 'Invalid private network or port'
+[ "$(date -u +%Y)" -ge 2024 ] || die 'Set a valid system clock before TLS provisioning'
+/usr/sbin/revival-state require >/dev/null || die 'Verified Revival state is required'
+id -u revival-web >/dev/null || die 'The password observer account is missing'
+
+state=/var/lib/revival-state
+exec 7>"$state/.web-provision.lock"
+flock -n 7 || die 'Another web provisioning operation is running'
+source=$state/observer
+stage=$(mktemp -d "$state/.observer.XXXXXXXX")
+trap 'if [ -n "$stage" ]; then rm -r -- "$stage"; fi' EXIT
+trap 'exit 1' HUP INT TERM
+private() {
+    [ ! -L "$1" ] && LC_ALL=C ls -ldn -- "$1" | awk -v mode="$2" '
+        NR==1 && $1==mode && $3==0 && $4==0 { found=1 }
+        END { exit !found }
+    '
+}
+migration_ports_available() {
+    incumbent_uid=$(id -u revival-observer) && [ "$incumbent_uid" -gt 0 ] || return 1
+    address_hex=$(printf '%s\n' "$address" | awk -F. '{printf "%02X%02X%02X%02X",$4,$3,$2,$1}')
+    native_hex=$(printf '%04X' "$port")
+    mtls_hex=$(printf '%04X' "$mtls")
+    set -- /proc/net/tcp
+    if [ -r /proc/net/tcp6 ]; then set -- "$@" /proc/net/tcp6; fi
+    awk -v ip="$address_hex" -v native="$native_hex" -v mtls="$mtls_hex" -v incumbent="$incumbent_uid" '
+        BEGIN { mapped="0000000000000000FFFF0000"; any6="00000000000000000000000000000000" }
+        $4=="0A" {
+            split($2, endpoint, ":")
+            if (endpoint[2]!=native && endpoint[2]!=mtls) next
+            if (endpoint[1]==ip && endpoint[2]=="20FB" && $8==incumbent) next
+            if (endpoint[1]==ip || endpoint[1]=="00000000" ||
+                endpoint[1]==(mapped ip) || endpoint[1]==(mapped "00000000") || endpoint[1]==any6)
+                exit 1
+        }
+    ' "$@"
+}
+migration_reserve_ports() {
+    # Keep the range stable while publishing; native account writes take the same lock.
+    exec 6<"$state"
+    flock -n 6 || die 'Another state configuration operation is running'
+    . /usr/lib/revival/config-data-policy.sh
+    peer_range=$(policy_torrent_saved_range "$state" "$stage/peer-range") ||
+        die 'Existing BitTorrent peer configuration could not be verified'
+    rm -f -- "$stage/peer-range"
+    for selected_port in "$port" "$mtls"; do
+        if [ "$selected_port" -ge "${peer_range%% *}" ] && [ "$selected_port" -le "${peer_range#* }" ]; then
+            die 'An HTTPS port overlaps the saved BitTorrent peer range'
+        fi
+    done
+    migration_ports_available || die 'An HTTPS port is already in use on this LAN address'
+}
+if [ -e "$source" ] || [ -L "$source" ]; then
+    private "$source" 'drwx------' || die 'Invalid observer directory'
+    for file in server.crt server.key; do private "$source/$file" '-rw-------' || die 'Existing TLS identity is incomplete'; done
+    /usr/libexec/revival-observer/web-certificate verify "$source" "$address" ||
+        die 'Existing TLS identity does not match this address or has expired'
+else
+    [ "$mtls" = 0 ] || die 'Install the client CA before choosing mTLS'
+    /usr/libexec/revival-observer/web-certificate create "$stage" "$address" ||
+        die 'Device TLS identity could not be generated'
+fi
+if [ "$mtls" != 0 ]; then
+    private "$source/client-ca.crt" '-rw-------' || die 'Existing client CA is required'
+fi
+if [ "$mode" = migrate ]; then
+    [ "$port" != 2222 ] && [ "$mtls" != 2222 ] ||
+        die 'Select distinct HTTPS and mTLS ports outside the SSH recovery port'
+    [ ! -e "$source/native" ] && [ ! -L "$source/native" ] &&
+        private_observer_file "$source/autostart" '-rw-------' &&
+        printf '%s\n' "$address" | cmp -s - "$source/autostart" ||
+        die 'The RC7 observer must remain on its existing private IPv4 for certificate fallback'
+    lease=$(web_current_lan) && [ "${lease#* }" = "$address $network" ] ||
+        die 'The migration parameters must match the current verified LAN'
+    private_observer_file "$source/admin-client.sha256" '-rw-------' &&
+        [ "$(wc -c < "$source/admin-client.sha256")" -eq 65 ] &&
+        grep -Exq '[a-f0-9]{64}' "$source/admin-client.sha256" ||
+        die 'The RC7 administrator certificate fingerprint is required'
+    migration_reserve_ports
+    exec 6<&-
+    /usr/libexec/revival-observer/web-certificate auto-create "$stage" "$address" "$(cat /proc/sys/kernel/hostname)" ||
+        die 'Device TLS identity could not be generated'
+    if [ ! -e "$state/accounts" ] && [ ! -L "$state/accounts" ]; then
+        if [ "$#" = 6 ]; then
+            /usr/sbin/revival-accounts --migrate-web-admin "$6" ||
+                die 'Alternate native administrator could not be initialized'
+        else
+            /usr/sbin/revival-accounts --migrate-web-admin ||
+                die 'Native admin name is occupied or existing Samba state could not be verified'
+        fi
+    fi
+    /usr/sbin/revival-accounts --published-admin >/dev/null || die 'An active, published native administrator is required'
+    migration_reserve_ports
+    printf '%s auto\n' "$port" > "$stage/auto-port"
+    printf '%s\n' "$mtls" > "$stage/mtls-port"
+    sync -f "$stage"
+    mv -T -- "$stage" "$source/native"
+    stage=
+    sync -f "$source"
+    printf '%s\n' 'Native HTTPS migration saved. Restart the observer deliberately to apply it.'
+    exit 0
+fi
+if [ "$mode" = initial ]; then
+    if ! result=$(/usr/sbin/revival-accounts --initial-web-admin); then
+        printf '%s\n' "$result" >&2
+        die 'Initial admin could not be created'
+    fi
+else
+    /usr/sbin/revival-accounts --published >/dev/null || die 'Current native accounts are unavailable'
+fi
+
+printf '%s\n' "$address" > "$stage/autostart"
+printf '%s %s %s\n' "$network" "$port" "$mtls" > "$stage/web-access"
+if [ -d "$source" ]; then
+    # Publish the listener policy after its prerequisites; preserve certs and accounts.
+    mv -Tf -- "$stage/autostart" "$source/autostart"
+    mv -Tf -- "$stage/web-access" "$source/web-access"
+else
+    mv -T -- "$stage" "$source"
+    stage=
+fi
+sync -f "$source"
+printf '%s\n' 'Revival web policy saved. Restart the observer deliberately to apply it.'

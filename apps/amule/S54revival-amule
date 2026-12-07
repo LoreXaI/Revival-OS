@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+case "$#:${1:-}" in
+    1:start) exec /usr/sbin/revival-amule boot ;;
+    1:stop) exec /usr/sbin/revival-amule stop ;;
+    1:status) exec /usr/sbin/revival-amule status ;;
+    *) exit 2 ;;
+esac

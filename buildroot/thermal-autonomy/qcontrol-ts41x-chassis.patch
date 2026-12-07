@@ -1,0 +1,117 @@
+--- a/qnap-pic.c
++++ b/qnap-pic.c
+@@ -20,6 +20,7 @@
+ 
+ #include <errno.h>
+ #include <fcntl.h>
++#include <poll.h>
+ #include <pthread.h>
+ #include <termios.h>
+ #include <string.h>
+@@ -74,6 +75,24 @@
+ 	return status;
+ }
+ 
++int qnap_serial_read_event(unsigned char *byte, int wait_ms)
++{
++	struct pollfd port = { .fd = serial, .events = POLLIN };
++	int status = poll(&port, 1, wait_ms);
++
++	if (status <= 0)
++		return status;
++	if (port.revents & (POLLERR | POLLHUP | POLLNVAL))
++		return -1;
++	if (!(port.revents & POLLIN))
++		return 0;
++
++	status = read(serial, byte, 1);
++	if (status < 0 && (errno == EAGAIN || errno == EINTR))
++		return 0;
++	return status;
++}
++
+ static void *serial_poll(void *data)
+ {
+ 	qnap_serial_cb cb = data;
+--- a/qnap-pic.h
++++ b/qnap-pic.h
+@@ -25,6 +25,7 @@
+ int qnap_serial_poll(qnap_serial_cb cb);
+ int qnap_serial_write(unsigned char *buf, int len);
+ int qnap_serial_drain(void);
++int qnap_serial_read_event(unsigned char *byte, int wait_ms);
+ int qnap_serial_read(unsigned char *buf, int len);
+ 
+ enum {
+--- a/ts41x.c
++++ b/ts41x.c
+@@ -83,6 +83,53 @@
+ 	return qnap_serial_drain();
+ }
+ 
++static int ts41x_chassis_poll(int argc, const char **argv)
++{
++	const char *full[] = { "full" };
++	const char *fan = "unknown";
++	unsigned char indicator[2], event;
++	unsigned int indicator_len = 0, power = 0;
++	int i, status = 0, signal_error = 0;
++
++	if (argc != 1)
++		return -1;
++	if (strcmp(argv[0], "ok") == 0)
++		indicator[indicator_len++] = QNAP_PICCMD_STATUS_GREEN_ON;
++	else if (strcmp(argv[0], "fault") == 0 || strcmp(argv[0], "alarm") == 0)
++		indicator[indicator_len++] = QNAP_PICCMD_STATUS_RED_2HZ;
++	else if (strcmp(argv[0], "keep") != 0)
++		return -1;
++	if (strcmp(argv[0], "alarm") == 0)
++		indicator[indicator_len++] = QNAP_PICCMD_BUZZER_SHORT;
++
++	if (ts41x_fan_full(1, full) != 0)
++		return -1;
++
++	if (indicator_len &&
++	    (qnap_serial_write(indicator, indicator_len) != (int)indicator_len ||
++	     qnap_serial_drain() != 0))
++		signal_error = 1;
++
++	/* Wait for the first byte only. A busy PIC cannot delay the fan loop. */
++	for (i = 0; i < 64; ++i) {
++		status = qnap_serial_read_event(&event, i == 0 ? 750 : 0);
++		if (status != 1)
++			break;
++		if (event == QNAP_PICSTS_POWER_BUTTON)
++			++power;
++		if (event == QNAP_PICSTS_FAN1_ERROR)
++			fan = "fault";
++		else if (event == QNAP_PICSTS_FAN1_NORMAL)
++			fan = "normal";
++	}
++
++	print_log(LOG_NOTICE, "REVIVAL_PIC_EVENT read=%s indicator=%s fan=%s power=%u",
++		  status < 0 ? "failed" : "sampled",
++		  signal_error ? "failed" : indicator_len ? "submitted" : "unchanged",
++		  fan, power);
++	return 0;
++}
++
+ static int ts41x_init(int argc, const char **argv)
+ {
+ 	int err;
+@@ -104,8 +151,13 @@
+ 			qnap_serial_close();
+ 			return -1;
+ 		}
+-		return register_command("fanspeed", "Set the fan to full speed",
+-					"fanspeed full\n", ts41x_fan_full);
++		err = register_command("fanspeed", "Set the fan to full speed",
++				       "fanspeed full\n", ts41x_fan_full);
++		if (err < 0)
++			return err;
++		return register_command("chassis-poll", "Sample PIC chassis events",
++					"chassis-poll {keep|ok|fault|alarm}\n",
++					ts41x_chassis_poll);
+ 	}
+ 
+ 	err = qnap_register_commands(QNAP_PIC_FEATURE_POWERLED|

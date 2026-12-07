@@ -1,0 +1,33 @@
+--- a/src/data/hash_check_queue.cc
++++ b/src/data/hash_check_queue.cc
+@@ -41,6 +41,7 @@
+ #include "data/hash_chunk.h"
+ #include "torrent/hash_string.h"
+ #include "utils/instrumentation.h"
++#include "revival-cesa-piece.h"
+ 
+ namespace torrent {
+ 
+@@ -127,11 +128,18 @@
+ 
+     pthread_mutex_unlock(&m_lock);
+ 
+-    if (!hash_chunk->perform(~uint32_t(), true))
+-      throw internal_error("HashCheckQueue::perform(): !hash_chunk->perform(~uint32_t(), true).");
++    static thread_local RevivalCesaPiece cesa;
++    HashString hash, accelerated;
++    bool hardware = cesa.digest(hash_chunk->chunk()->chunk(), accelerated.data());
++    if (hardware && !cesa.verify()) {
++      hash = accelerated;
++    } else {
++      if (!hash_chunk->perform(~uint32_t(), true))
++        throw internal_error("HashCheckQueue::perform(): !hash_chunk->perform(~uint32_t(), true).");
+ 
+-    HashString hash;
+-    hash_chunk->hash_c(hash.data());
++      hash_chunk->hash_c(hash.data());
++      if (hardware && hash != accelerated) cesa.mismatch();
++    }
+ 
+     m_slot_chunk_done(hash_chunk, hash);
+     pthread_mutex_lock(&m_lock);

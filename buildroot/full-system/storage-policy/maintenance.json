@@ -1,0 +1,22 @@
+{
+  "title":"Manutenzione storage",
+  "description":"Orari in UTC. I lavori partono con dischi già in rotazione dopo due controlli favorevoli distanziati di almeno cinque minuti. Per SMART esteso e verifica RAID si considera anche il carico di CPU e rete. I lavori partono uno alla volta e saltano il turno se scade la finestra di un’ora.",
+  "fields":[
+    {"key":"smart_minutes","label":"Intervallo monitor salute SMART (minuti)","type":"integer","min":5,"max":120,"description":"Multipli di 5. Il controllo termico può leggere prima la temperatura dei dischi ancora in rotazione. I dischi in standby riusano l’ultimo campione."},
+    {"key":"raid_monitor_seconds","label":"Intervallo monitor RAID (secondi)","type":"integer","min":10,"max":300,"description":"Applicato al prossimo avvio del monitor mdadm."},
+    {"key":"capacity_warn_percent","label":"Avviso spazio a partire da (%)","type":"integer","min":50,"max":99},
+    {"key":"capacity_check_minutes","label":"Intervallo spazio (minuti)","type":"integer","min":1,"max":60},
+    {"key":"kernel_check_minutes","label":"Intervallo timeout SCSI ed errori ext4 (minuti)","type":"integer","min":1,"max":60},
+    {"key":"smart_short_enabled","label":"Pianifica test SMART brevi","type":"boolean"},
+    {"key":"smart_short_weekday","label":"Giorno test breve (1 lunedì, 7 domenica)","type":"integer","min":1,"max":7},
+    {"key":"smart_short_hour","label":"Ora UTC del test breve","type":"integer","min":0,"max":23},
+    {"key":"smart_long_enabled","label":"Pianifica test SMART estesi","type":"boolean"},
+    {"key":"smart_long_day","label":"Giorno del mese per test esteso","type":"integer","min":1,"max":28},
+    {"key":"smart_long_hour","label":"Ora UTC del test esteso","type":"integer","min":0,"max":23},
+    {"key":"raid_check_enabled","label":"Pianifica controllo di coerenza RAID","type":"boolean","description":"Genera letture estese. In caso di errori di lettura il kernel RAID1 può riscrivere settori; non viene richiesto repair."},
+    {"key":"raid_check_day","label":"Giorno del mese per controllo RAID","type":"integer","min":1,"max":28},
+    {"key":"raid_check_hour","label":"Ora UTC del controllo RAID","type":"integer","min":0,"max":23},
+    {"key":"cpu_busy_percent","label":"Rinvio per CPU occupata (%)","type":"integer","min":10,"max":95,"description":"Soglia di avvio per SMART esteso e verifica RAID."},
+    {"key":"network_busy_mib_s","label":"Rinvio per traffico aggregato (MiB/s)","type":"integer","min":1,"max":64,"description":"Soglia di avvio per SMART esteso e verifica RAID. Somma ricezione e invio sulle interfacce Ethernet."}
+  ]
+}

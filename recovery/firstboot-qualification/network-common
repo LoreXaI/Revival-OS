@@ -1,0 +1,43 @@
+# Shared BusyBox shell functions for the diagnostic IPv4 profile.
+
+split_ipv4() {
+    case "$1" in ''|*[!0-9.]*|.*|*.|*..*) return 1 ;; esac
+    saved_ifs=$IFS
+    IFS=.
+    set -- $1
+    IFS=$saved_ifs
+    [ "$#" -eq 4 ] || return 1
+    for octet do
+        case "$octet" in 0[0-9]*|????*) return 1 ;; esac
+        [ "$octet" -le 255 ] || return 1
+    done
+    a=$1 b=$2 c=$3 d=$4
+}
+
+unicast_ipv4() {
+    split_ipv4 "$1" && [ "$a" -gt 0 ] && [ "$a" -ne 127 ] && [ "$a" -lt 224 ]
+}
+
+valid_dhcp_address() {
+    unicast_ipv4 "$1" || return 1
+    [ "$a.$b" != 169.254 ] || return 1
+    ipa=$a ipb=$b ipc=$c ipd=$d
+    split_ipv4 "$2" || return 1
+    full=1
+    for mask in "$a" "$b" "$c" "$d"; do
+        [ "$full" = 1 ] || [ "$mask" = 0 ] || return 1
+        case "$mask" in
+            255) ;;
+            254|252|248|240|224|192|128|0) full=0 ;;
+            *) return 1 ;;
+        esac
+    done
+    [ "$a" -gt 0 ] && [ "$full" = 0 ] || return 1
+    # All host bits zero or all one describe the network or broadcast address.
+    [ "$(( (ipa & (255 ^ a)) | (ipb & (255 ^ b)) | (ipc & (255 ^ c)) | (ipd & (255 ^ d)) ))" -ne 0 ] &&
+        [ "$(( (ipa | a) & (ipb | b) & (ipc | c) & (ipd | d) ))" -ne 255 ]
+}
+
+valid_link_local() {
+    split_ipv4 "$1" && [ "$a" = 169 ] && [ "$b" = 254 ] && [ "$c" -gt 0 ] && [ "$c" -lt 255 ]
+}

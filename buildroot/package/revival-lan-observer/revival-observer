@@ -1,0 +1,371 @@
+#!/bin/sh
+set -eu
+umask 077
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+
+service=
+trial=
+native_trial=
+auto=
+source_network=
+report() {
+    if [ -n "$service" ]; then
+        printf '%s\n' "$*" > "$service/status.new"
+        mv -f -- "$service/status.new" "$service/status"
+    fi
+}
+error() { report "$*"; printf '%s\n' "$*" >&2; exit 1; }
+owner_mode() {
+    LC_ALL=C ls -ldn -- "$1" | awk -v wanted="$2" -v limit="${3:-0}" '
+        NR == 1 && $1 ":" $3 ":" $4 == wanted && (!limit || ($5 > 0 && $5 <= limit)) { ok=1 }
+        END { exit !ok }
+    '
+}
+
+case "$#:${2:-}:${3:-}" in
+    1::|2:--state:|3:--state:--managed|3:--state:--trial|5:--state:--auto|5:--state:--native-trial) ;;
+    *) error 'usage: revival-observer PRIVATE_IPV4 [--state]' ;;
+esac
+[ "$(id -u)" = 0 ] || error 'run from the administrator console'
+if [ "${3:-}" = --managed ]; then
+    flock -n 7 || error 'managed start requires the service supervisor'
+    service=/run/revival-observer-service
+fi
+if [ "${3:-}" = --trial ]; then trial=1; fi
+if [ "${3:-}" = --native-trial ]; then
+    native_trial=1
+    incumbent=$4
+    candidate_port=$5
+    . /usr/lib/revival/web-access-policy.sh
+    /usr/libexec/revival/network-native native-ready "$incumbent" "$candidate_port" ||
+        error 'verified incumbent native listener required'
+fi
+if [ "${3:-}" = --auto ]; then
+    flock -n 7 || error 'autonomous start requires the service supervisor'
+    . /usr/lib/revival/web-access-policy.sh
+    auto=1
+    source_network=$4
+    auto_port=$5
+    { valid_web_network "$source_network" || [ "$source_network" = 169.254.0.0/16 ]; } &&
+        valid_web_port "$auto_port" && web_lan_address "$1" || error 'invalid autonomous LAN endpoint'
+fi
+address=$1
+configured_address=$address
+if [ -z "$auto" ] && ! printf '%s\n' "$address" | awk -F. '
+    NR != 1 || NF != 4 { exit 1 }
+    {
+        for (i = 1; i <= 4; i++)
+            if ($i !~ /^(0|[1-9][0-9]?[0-9]?)$/ || $i > 255) exit 1
+        if ($1 == 10 || ($1 == 172 && $2 >= 16 && $2 <= 31) || ($1 == 192 && $2 == 168)) valid=1
+    }
+    END { if (!valid) exit 1 }
+'; then
+    error 'select an explicit RFC 1918 IPv4 address on the NAS'
+fi
+user=revival-observer
+uid=$(id -u "$user")
+gid=$(id -g "$user")
+[ "$uid" -ne 0 ] && [ "$gid" -ne 0 ] || error 'observer account must be unprivileged'
+runtime=/run/revival-observer
+private=
+config=
+native_config=
+child=
+native_child=
+broker=
+admin_runtime=
+native_uid=
+native_port=
+mtls_port=8443
+cleanup() {
+    if [ -n "$native_child" ]; then
+        kill "$native_child" 2>/dev/null || :
+        wait "$native_child" 2>/dev/null || :
+    fi
+    if [ -n "$child" ]; then
+        kill "$child" 2>/dev/null || :
+        wait "$child" 2>/dev/null || :
+    fi
+    if [ -n "$broker" ]; then
+        kill "$broker" 2>/dev/null || :
+        wait "$broker" 2>/dev/null || :
+    fi
+    if [ -n "$admin_runtime" ]; then
+        rm -f -- "$admin_runtime/admin.sock" "$admin_runtime/client.sha256"
+        rmdir -- "$admin_runtime"
+    fi
+    if [ -n "$config" ]; then rm -f -- "$config"; fi
+    if [ -n "$native_config" ]; then rm -f -- "$native_config"; fi
+    if [ -n "$private" ]; then
+        rm -f -- "$private/server.crt" "$private/server.key" "$private/client-ca.crt" "$private/native.pem" \
+            "$private/native.crt" "$private/native.key" \
+            "$private/lighttpd.pid" "$private/native.pid"
+        rmdir -- "$private"
+    fi
+}
+trap cleanup EXIT
+trap 'exit 1' HUP INT TERM
+
+if [ "$#" -ge 2 ]; then
+    /usr/sbin/revival-state require || error 'verified Revival state volume required'
+    source=/var/lib/revival-state/observer
+    native_source=$source
+    [ ! -L "$source" ] && [ -d "$source" ] && owner_mode "$source" "drwx------:0:0" ||
+        error 'expected the observer state directory with mode 0700, owned by root:root'
+    policy=$source/web-access
+    if [ -n "$native_trial" ]; then
+        native_source=$(web_autonomous_store "$source") || error 'autonomous TLS state unavailable'
+        read -r ignored incumbent_address source_network incumbent_port ignored_alias extra \
+            < /run/revival-observer-service/endpoint
+        [ -z "$extra" ] && [ "$incumbent_address" = "$incumbent" ] && [ "$incumbent_port" = "$candidate_port" ] &&
+            valid_web_network "$source_network" && native_uid=$(id -u revival-web) &&
+            [ "$native_uid" -gt 0 ] && [ "$native_uid" -ne "$uid" ] && [ "$(id -g revival-web)" = "$gid" ] ||
+            error 'verified native trial policy required'
+        native_port=$candidate_port
+        mtls_port=0
+    elif [ -n "$auto" ]; then
+        lease=$(web_current_lan) && read -r auto_device auto_address auto_network <<EOF
+$lease
+EOF
+        [ "$auto_address" = "$address" ] && [ "$source_network" = "$auto_network" ] &&
+            expected=$(/usr/sbin/revival-web-listener effective "$auto_device" "$address") &&
+            [ "${expected%% *}" = "$auto_port" ] && web_bind_matches "${expected#* }" "$auto_device" "$address" &&
+            native_uid=$(id -u revival-web) && [ "$native_uid" -gt 0 ] &&
+            [ "$native_uid" -ne "$uid" ] && [ "$(id -g revival-web)" = "$gid" ] ||
+            error 'verified autonomous policy and unprivileged observer required'
+        native_port=$auto_port
+        mtls_port=0
+        native_source=$(web_autonomous_store "$source") || error 'autonomous identity is unavailable'
+        if [ "$native_source" != "$source" ]; then
+            fallback_port=$(web_migrated_mtls_port "$native_source") || error 'invalid migrated mTLS port'
+            [ "$fallback_port" != "$native_port" ] || error 'native and mTLS listener ports must differ'
+            if [ "$fallback_port" != 0 ] && private_observer_file "$source/autostart" '-rw-------' &&
+                printf '%s\n' "$address" | cmp -s - "$source/autostart" &&
+                /usr/libexec/revival-observer/web-certificate verify "$source" "$address"; then
+                mtls_port=$fallback_port
+            fi
+        fi
+    elif [ -z "$trial" ] && { [ -e "$policy" ] || [ -L "$policy" ]; }; then
+        . /usr/lib/revival/web-access-policy.sh
+        if [ ! -L "$policy" ] && [ -f "$policy" ] && owner_mode "$policy" '-rw-------:0:0' 40 &&
+            read -r candidate_network candidate_port candidate_mtls extra < "$policy" && [ -z "$extra" ] &&
+            [ "$(wc -l < "$policy")" -eq 1 ] &&
+            valid_web_policy "$candidate_network" "$candidate_port" "$candidate_mtls" &&
+            native_uid=$(id -u revival-web 2>/dev/null) &&
+            [ "$native_uid" -gt 0 ] && [ "$native_uid" -ne "$uid" ] && [ "$(id -g revival-web)" = "$gid" ]; then
+            source_network=$candidate_network
+            native_port=$candidate_port
+            mtls_port=$candidate_mtls
+        else
+            native_uid=
+            printf '%s\n' 'Invalid password observer policy or identity. Starting certificate observer.' >&2
+        fi
+    fi
+    private=$(mktemp -d /run/revival-observer.XXXXXXXX)
+    server_source=$source
+    if [ "$mtls_port" = 0 ] && [ -n "$native_uid" ]; then server_source=$native_source; fi
+    if [ -n "$native_trial" ]; then
+        set -- server.key
+    else
+        set -- server.crt server.key
+        if [ "$mtls_port" != 0 ]; then set -- "$@" client-ca.crt; fi
+    fi
+    for file in "$@"; do
+        credential=$server_source/$file
+        [ ! -L "$credential" ] && [ -f "$credential" ] &&
+            owner_mode "$credential" "-rw-------:0:0" 65536 ||
+            error "expected nonempty $file, at most 64 KiB, mode 0600 and root:root"
+        install -g "$gid" -m 0640 -- "$credential" "$private/$file"
+    done
+    if [ -n "$native_trial" ]; then
+        /usr/libexec/revival-observer/web-certificate candidate "$native_source" "$address" \
+            "$(cat /proc/sys/kernel/hostname)" > "$private/server.crt" || error 'candidate leaf unavailable'
+        chgrp "$gid" "$private/server.crt"
+        chmod 0640 "$private/server.crt"
+    elif [ "$native_source" != "$server_source" ]; then
+        for extension in crt key; do
+            credential=$native_source/server.$extension
+            [ ! -L "$credential" ] && [ -f "$credential" ] &&
+                owner_mode "$credential" "-rw-------:0:0" 65536 ||
+                error 'invalid migrated native TLS identity'
+            install -g "$gid" -m 0640 -- "$credential" "$private/native.$extension"
+        done
+    fi
+    if [ -n "$auto" ] && [ -n "${REVIVAL_NATIVE_TLS_BUNDLE:-}" ]; then
+        bundle=$REVIVAL_NATIVE_TLS_BUNDLE
+        case "$bundle" in
+            "$native_source/native-bundle.pem"|/run/revival-observer-service/tls-candidate.pem) ;;
+            *) error 'invalid native TLS identity path' ;;
+        esac
+        [ ! -L "$bundle" ] && [ -f "$bundle" ] &&
+            owner_mode "$bundle" "-rw-------:0:0" 32768 ||
+            error 'invalid native TLS identity'
+        install -g "$gid" -m 0640 -- "$bundle" "$private/native.pem"
+    fi
+    pin=$source/admin-client.sha256
+    verified_pin=
+    if [ -e "$pin" ] || [ -L "$pin" ]; then
+        [ ! -L "$pin" ] && [ -f "$pin" ] && owner_mode "$pin" '-rw-------:0:0' 65 &&
+            [ "$(wc -c < "$pin")" -eq 65 ] && grep -Exq '[a-f0-9]{64}' "$pin" ||
+            error 'invalid administrator certificate fingerprint'
+        verified_pin=$pin
+    fi
+    if [ -n "$trial" ]; then
+        [ -n "$verified_pin" ] && [ -S /run/revival-observer-admin/admin.sock ] &&
+            cmp -s -- "$verified_pin" /run/revival-observer-admin/client.sha256 ||
+            error 'trial requires the existing administrator broker and certificate'
+    elif [ -n "$native_trial" ]; then
+        [ -S /run/revival-observer-admin/admin.sock ] || error 'incumbent session broker unavailable'
+    elif [ -n "$verified_pin$native_uid" ]; then
+        mkdir -m 0750 /run/revival-observer-admin || error 'administrator runtime directory unavailable'
+        admin_runtime=/run/revival-observer-admin
+        chgrp "$gid" "$admin_runtime"
+        if [ -n "$verified_pin" ]; then install -m 0644 -- "$verified_pin" "$admin_runtime/client.sha256"; fi
+        # Child commands must not retain the managed observer lock.
+        /usr/libexec/revival-observer/admin-broker "$uid" "$gid" ${native_uid:+"$native_uid"} 7>&- &
+        broker=$!
+        for attempt in 1 2 3 4 5; do
+            [ ! -S "$admin_runtime/admin.sock" ] || break
+            kill -0 "$broker" 2>/dev/null || error 'administrator broker exited'
+            sleep 0.1 7>&-
+        done
+        [ -S "$admin_runtime/admin.sock" ] || error 'administrator broker did not become ready'
+    fi
+    chgrp "$gid" "$private"
+    chmod 0750 "$private"
+    runtime=$private
+else
+    [ ! -L "$runtime" ] && [ -d "$runtime" ] &&
+        owner_mode "$runtime" "drwxr-x---:0:$gid" ||
+        error 'expected /run/revival-observer with mode 0750, owned by root:revival-observer'
+    for file in server.crt server.key client-ca.crt; do
+        credential=$runtime/$file
+        [ ! -L "$credential" ] && [ -f "$credential" ] &&
+            owner_mode "$credential" "-rw-r-----:0:$gid" 65536 ||
+            error "expected nonempty $file, at most 64 KiB, mode 0640 and root:revival-observer"
+    done
+fi
+if [ -n "$service" ]; then
+    report 'waiting for the configured IPv4 address and system time'
+    elapsed=0
+    while :; do
+        # A static address is published only after the boot provider verifies its listener.
+        # Refresh every iteration so DHCP fallback retains the incumbent configured address.
+        bind_address=$address
+        if [ -r /run/interface ] &&
+            read -r static_device static_address network_mode extra < /run/interface; then
+            case "$static_device:$network_mode:$extra" in
+                eth[01]:static:)
+                    if printf '%s\n' "$static_address" | awk -F. '
+                        NF!=4 {exit 1}
+                        {for(i=1;i<=4;i++) if($i!~/^(0|[1-9][0-9]?[0-9]?)$/ || $i>255) exit 1}
+                    '; then bind_address=$static_address; fi
+                    ;;
+            esac
+        fi
+        if [ "$(date -u +%Y)" -ge 2024 ] && ip -4 address show | awk -v ip="$bind_address" '
+        $1=="inet" { split($2, a, "/"); if (a[1]==ip) found=1 }
+        END { exit !found }
+        '; then
+            address=$bind_address
+            break
+        fi
+        [ ! -e "$service/stop" ] || exit 0
+        [ "$elapsed" -lt 90 ] || error 'configured IPv4 address or system time not available'
+        sleep 1 7>&-
+        elapsed=$((elapsed + 1))
+    done
+    [ ! -e "$service/stop" ] || exit 0
+fi
+observer_template=/usr/share/revival-observer/lighttpd.conf
+if [ "$mtls_port" != 0 ]; then
+    config=$(mktemp "$runtime/lighttpd.XXXXXX")
+    sed -e "s/@ADDRESS@/$address/g" -e "s|@CREDENTIAL_DIR@|$runtime|g" \
+        -e "s/^server.port = 8443$/server.port = $mtls_port/" "$observer_template" > "$config"
+    if [ -n "${source_network:-}" ]; then
+        web_limit_source "$source_network" >> "$config" || error 'invalid certificate listener source network'
+    fi
+    chgrp "$gid" "$config"
+    chmod 0640 "$config"
+    set --
+    if [ -n "$trial" ]; then
+        # A distinct PID file scopes BusyBox matching to the exact trial instance.
+        set -- -m -p "$runtime/lighttpd.pid"
+    fi
+    /bin/busybox start-stop-daemon -S "$@" -c "$uid:$gid" -x /usr/sbin/lighttpd -- -D -f "$config" 7>&- &
+    child=$!
+fi
+if [ -n "$native_uid" ]; then
+    native_config=$(mktemp "$runtime/lighttpd-web.XXXXXX")
+    sed -e "s/@ADDRESS@/$address/g" -e "s|@CREDENTIAL_DIR@|$runtime|g" \
+        -e "s/^server.port = 8443$/server.port = $native_port/" -e '/^ssl.verifyclient\./d' \
+        -e 's|/telemetry\.cgi|/web-session.cgi|' "$observer_template" > "$native_config"
+    cat /usr/share/revival-observer/lighttpd-web.conf >> "$native_config"
+    web_limit_source "$source_network" >> "$native_config" || error 'invalid native listener source network'
+    if [ -f "$runtime/native.pem" ]; then
+        sed -i -e 's|^\(ssl.pemfile = .*\)/server.crt"|\1/native.pem"|' \
+            -e 's|^\(ssl.privkey = .*\)/server.key"|\1/native.pem"|' "$native_config"
+    elif [ -f "$runtime/native.crt" ]; then
+        sed -i -e 's|^\(ssl.pemfile = .*\)/server.crt"|\1/native.crt"|' \
+            -e 's|^\(ssl.privkey = .*\)/server.key"|\1/native.key"|' "$native_config"
+    fi
+    chgrp "$gid" "$native_config"
+    chmod 0640 "$native_config"
+    # Match only this PID even when the certificate listener already runs.
+    /bin/busybox start-stop-daemon -S -m -p "$runtime/native.pid" -c "$native_uid:$gid" \
+        -x /usr/sbin/lighttpd -- -D -f "$native_config" 7>&- &
+    native_child=$!
+fi
+if [ -z "$child" ]; then
+    child=$native_child
+    native_child=
+    primary_port=$native_port
+    primary_uid=$native_uid
+else
+    primary_port=$mtls_port
+    primary_uid=$uid
+fi
+if [ -n "$service" ]; then
+    socket=$(printf '%s\n' "$address" | awk -F. -v port="$primary_port" \
+        '{ printf "%02X%02X%02X%02X:%04X\n",$4,$3,$2,$1,port }')
+    elapsed=0
+    report 'starting'
+    while kill -0 "$child" 2>/dev/null; do
+        [ ! -e "$service/stop" ] || exit 0
+        if [ "$address" != "$configured_address" ] && [ -x /usr/libexec/revival/network-native ] &&
+            ! /usr/libexec/revival/network-native current | awk -v addr="$address" '
+                $2==addr && $3=="static" { found=1 }
+                END { exit !found }
+            '; then
+            report 'static network lost; waiting for the configured DHCP address'
+            cleanup
+            trap - EXIT HUP INT TERM
+            exec "$0" "$configured_address" --state --managed
+        fi
+        if [ "$elapsed" -ge 0 ]; then
+            if awk -v socket="$socket" -v uid="$primary_uid" '
+                $2==socket && $4=="0A" && $8==uid { found=1 }
+                END { exit !found }
+            ' /proc/net/tcp; then
+                report 'running'
+                elapsed=-1
+            elif [ "$elapsed" -ge 40 ]; then
+                error 'TLS listener did not start'
+            else
+                elapsed=$((elapsed + 1))
+            fi
+        fi
+        sleep 1 7>&-
+    done
+fi
+code=0
+if [ -n "$auto" ] && [ -n "$native_child" ]; then
+    # A failed compatibility listener must leave the autonomous HTTPS listener up.
+    wait "$native_child" || code=$?
+    native_child=
+else
+    wait "$child" || code=$?
+    child=
+fi
+if [ "$code" -ne 0 ]; then report 'Lighttpd stopped before or during service'; fi
+exit "$code"

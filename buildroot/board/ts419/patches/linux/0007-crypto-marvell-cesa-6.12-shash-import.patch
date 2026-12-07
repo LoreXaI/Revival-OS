@@ -1,0 +1,11 @@
+--- a/drivers/crypto/marvell/cesa/hash.c
++++ b/drivers/crypto/marvell/cesa/hash.c
+@@ -404,7 +404,7 @@
+ 
+ 	memcpy(inner, req->result, digsize);
+ 	desc->tfm = ctx->outer;
+-	ret = crypto_shash_import_core(desc, &st);
++	ret = crypto_shash_import(desc, &st);
+ 	if (!ret)
+ 		ret = crypto_shash_finup(desc, inner, digsize, req->result);
+ 	WARN_ON_ONCE(ret);

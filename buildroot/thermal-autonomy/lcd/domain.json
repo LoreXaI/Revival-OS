@@ -1,0 +1,9 @@
+{
+  "title": "Display LCD",
+  "description": "La retroilluminazione si riaccende alla pressione di un tasto o in caso di avviso. Il ritardo si applica appena confermi le impostazioni.",
+  "fields": [
+    {"key": "backlight_seconds", "label": "Spegni la retroilluminazione dopo", "type": "integer",
+      "options": [0, 30, 60, 120, 300, 600, 900],
+      "option_labels": ["Sempre accesa", "30 secondi", "1 minuto", "2 minuti", "5 minuti", "10 minuti", "15 minuti"]}
+  ]
+}

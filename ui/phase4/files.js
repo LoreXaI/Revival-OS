@@ -1,0 +1,625 @@
+"use strict";
+
+(() => {
+  const view = document.querySelector("#files");
+  if (!view) return;
+  const find = id => view.querySelector("#files-" + id);
+  const shareSelect = find("share");
+  const table = find("table");
+  const rows = find("entries");
+  const shortcuts = find("shortcuts");
+  const status = find("status");
+  const more = find("more");
+  const mkdir = find("mkdir");
+  const actions = Array.from(view.querySelectorAll("[data-file-action]"));
+  const dialog = find("operation");
+  const form = find("operation-form");
+  const input = find("new-name");
+  const cancel = find("operation-cancel");
+  const confirm = find("operation-confirm");
+  const report = find("operation-status");
+  const destinationMore = find("destination-more");
+  const dateFormat = new Intl.DateTimeFormat("it-IT", {dateStyle: "short", timeStyle: "short"});
+  const numberFormat = new Intl.NumberFormat("it-IT", {maximumFractionDigits: 1});
+  const verbs = {mkdir: "Nuova cartella", rename: "Rinomina", move: "Sposta", delete: "Elimina"};
+  const capability = {rename: "can_rename", move: "can_move", delete: "can_delete"};
+  const shortcutsFolders = ["Download", "Multimedia"];
+  const entryRows = new Map();
+  const renderedEntries = new WeakMap();
+  let shares;
+  let folder;
+  let selected;
+  let gesture;
+  let suppressClick;
+  let highlighted;
+  let operation;
+  let destination;
+  let listing;
+  let choosing;
+  let applying = false;
+  let active = false;
+
+  function node(tag, label, cssClass) {
+    const element = document.createElement(tag);
+    if (label !== undefined) element.textContent = label;
+    if (cssClass) element.className = cssClass;
+    return element;
+  }
+
+  function button(label, action, cssClass) {
+    const control = node("button", label, cssClass);
+    control.type = "button";
+    control.addEventListener("click", action);
+    return control;
+  }
+
+  function icon(kind) {
+    const element = node("span", undefined, "files-icon");
+    element.dataset.icon = kind;
+    element.setAttribute("aria-hidden", "true");
+    return element;
+  }
+
+  function message(target, text, failure = false) {
+    target.textContent = text;
+    target.classList.toggle("settings-notice", failure);
+  }
+
+  function child(path, name) {
+    return path ? path + "/" + name : name;
+  }
+
+  function shareLabel(share) {
+    return share === "@volume" || (folder?.share === share && folder.volume) ? "Volume dati" : share;
+  }
+
+  function pathParts(share, path) {
+    const parts = path ? path.split("/") : [];
+    if (folder?.volume && parts[0] === "amule") parts[0] = "Completati aMule";
+    return [shareLabel(share), ...parts];
+  }
+
+  function isAmulePath(path) {
+    return path.split("/")[0] === "amule";
+  }
+
+  function placeButtons(target, places, path, open) {
+    target.hidden = !places.length;
+    target.replaceChildren(...places.map(([directory, label, kind]) => {
+      const control = button(label, () => open(directory), "files-place");
+      control.prepend(icon(kind));
+      control.dataset.filePath = directory;
+      if (directory === (directory === "" ? path : path.split("/")[0])) {
+        control.setAttribute("aria-current", "location");
+      }
+      return control;
+    }));
+  }
+
+  function breadcrumbs(target, share, path, open) {
+    const parts = pathParts(share, path);
+    const segments = path.split("/");
+    target.replaceChildren();
+    parts.forEach((part, index) => {
+      if (index) {
+        const separator = node("span", "/");
+        separator.setAttribute("aria-hidden", "true");
+        target.append(separator);
+      }
+      if (index === parts.length - 1) {
+        const current = node("span", part);
+        current.setAttribute("aria-current", "location");
+        current.tabIndex = -1;
+        target.append(current);
+      } else {
+        target.append(button(part, () => open(segments.slice(0, index).join("/"))));
+      }
+    });
+  }
+
+  function size(bytes) {
+    if (!Number.isFinite(bytes) || bytes < 0) return "—";
+    const units = ["B", "KiB", "MiB", "GiB", "TiB"];
+    let order = 0;
+    while (bytes >= 1024 && order < units.length - 1) {
+      bytes /= 1024;
+      order += 1;
+    }
+    return numberFormat.format(bytes) + " " + units[order];
+  }
+
+  function time(seconds) {
+    if (!Number.isFinite(seconds)) return "—";
+    const date = new Date(seconds * 1000);
+    return Number.isNaN(date.getTime()) ? "—" : dateFormat.format(date);
+  }
+
+  function validName(name) {
+    return typeof name === "string" && name.length > 0 && name !== "." && name !== ".." &&
+      !name.includes("/") && !name.includes("\u0000");
+  }
+
+  function mediaDestinations() {
+    return folder?.amule_completed && Array.isArray(folder.media_destinations)
+      ? [...new Set(folder.media_destinations.filter(path =>
+          typeof path === "string" && path.split("/").every(validName)))] : [];
+  }
+
+  function canUseAction(action, entry) {
+    return entry?.[capability[action]] === true ||
+      (action === "move" && entry?.can_move_to_media === true && mediaDestinations().length > 0);
+  }
+
+  async function readFolder(share, path, signal, offset = 0) {
+    const query = new URLSearchParams({share, path, offset});
+    const data = await window.revivalDashboard.request("/api/files?" + query, undefined, signal);
+    if (data?.share !== share || data.path !== path || typeof data.writable !== "boolean" ||
+        !Array.isArray(data.entries) || !data.entries.every(entry => validName(entry?.name)) ||
+        (data.next_offset !== null && (!Number.isSafeInteger(data.next_offset) || data.next_offset <= offset))) {
+      throw new Error("Risposta della cartella non valida.");
+    }
+    return data;
+  }
+
+  function guidance() {
+    if (!folder) return "";
+    if (folder.amule_completed) {
+      if (!mediaDestinations().length)
+        return "Qui sono visibili i download completati di aMule. La cartella è in sola lettura.";
+      if (selected && !canUseAction("move", selected))
+        return "Revival non ha una conferma di completamento per il file selezionato.";
+      return "Usa Sposta per trasferire il file nella libreria multimediale.";
+    }
+    if (!folder.writable) return "Puoi consultare questa cartella. Per modificarla serve l’accesso in scrittura.";
+    if (!selected) return "Seleziona un elemento oppure usa la maniglia accanto al nome per spostarlo.";
+    if (selected.can_move) return "Trascina la maniglia su una cartella, oppure scegli Sposta.";
+    if (!selected.can_rename && !selected.can_delete) return "I permessi dell’elemento consentono solo la consultazione.";
+    return "";
+  }
+
+  function updateControls() {
+    const frozen = Boolean(listing) || applying || dialog.open;
+    find("table").setAttribute("aria-busy", String(Boolean(listing)));
+    find("reload").disabled = frozen;
+    mkdir.disabled = frozen || folder?.writable !== true;
+    shareSelect.disabled = frozen || !shares?.length;
+    more.hidden = folder?.next_offset == null;
+    more.disabled = frozen;
+    find("location").querySelectorAll("button").forEach(control => { control.disabled = frozen; });
+    shortcuts.querySelectorAll("button").forEach(control => { control.disabled = frozen; });
+    const permission = find("permission");
+    permission.textContent = folder ? (folder.writable ? "Lettura e scrittura"
+      : mediaDestinations().length ? "Completati aMule" : "Sola lettura") : "";
+    permission.dataset.writable = String(folder?.writable === true);
+    find("guidance").textContent = guidance();
+    for (const control of actions) {
+      control.disabled = frozen || !canUseAction(control.dataset.fileAction, selected);
+    }
+    for (const row of entryRows.values()) {
+      row.querySelector("input").disabled = frozen;
+      for (const control of row.querySelectorAll("button")) control.disabled = frozen;
+    }
+  }
+
+  function select(entry) {
+    if (selected) entryRows.get(selected.name)?.removeAttribute("data-selected");
+    selected = entry;
+    if (entry) {
+      const row = entryRows.get(entry.name);
+      row?.setAttribute("data-selected", "");
+      if (row) row.querySelector("input").checked = true;
+    }
+    updateControls();
+  }
+
+  function renderFolder(preferred) {
+    rows.replaceChildren();
+    entryRows.clear();
+    table.hidden = folder === undefined;
+    find("location").replaceChildren();
+    const places = folder?.volume ? [["", "Volume dati", "volume"],
+      ...shortcutsFolders.map(path => [path, path, "folder"])] : [];
+    if (folder?.amule_visible) places.push(["amule", "Completati aMule", "folder"]);
+    placeButtons(shortcuts, places, folder?.path ?? "", path => openFolder(folder.share, path));
+    if (folder) {
+      shareSelect.value = folder.share;
+      const activeOption = shareSelect.selectedOptions[0];
+      if (activeOption) activeOption.textContent = shareLabel(folder.share);
+      breadcrumbs(find("location"), folder.share, folder.path, path => openFolder(folder.share, path));
+      for (const entry of folder.entries) {
+        const row = node("tr");
+        const visibleName = folder.volume && folder.path === "" && entry.name === "amule" && folder.amule_visible
+          ? "Completati aMule" : entry.name;
+        const chooser = node("input");
+        chooser.type = "radio";
+        chooser.name = "files-selection";
+        chooser.setAttribute("aria-label", "Seleziona " + visibleName);
+        chooser.addEventListener("change", () => select(entry));
+        const picker = node("td");
+        picker.append(chooser);
+        const name = node("td");
+        const label = node("span", undefined, "files-entry-name");
+        label.append(icon(entry.kind === "directory" ? "folder" : "file"));
+        if (entry.kind === "directory") {
+          label.append(button(visibleName, () => openFolder(folder.share, child(folder.path, entry.name)), "files-name"));
+        } else {
+          label.append(node("span", visibleName));
+        }
+        name.append(label);
+        const gripCell = node("td");
+        if (entry.can_move === true) {
+          const grip = button("", event => {
+            if (suppressClick === grip && event.detail) return;
+            select(entry);
+            openOperation("move");
+          }, "files-grip");
+          grip.setAttribute("aria-haspopup", "dialog");
+          grip.setAttribute("aria-label", "Sposta " + visibleName);
+          grip.title = "Trascina oppure scegli la destinazione";
+          grip.append(icon("grip"));
+          gripCell.append(grip);
+        }
+        renderedEntries.set(row, entry);
+        row.append(picker, name, node("td", entry.kind === "file" ? size(entry.size) : "—"),
+          node("td", time(entry.mtime)), gripCell);
+        rows.append(row);
+        entryRows.set(entry.name, row);
+      }
+    }
+    select(folder?.entries.find(entry => entry.name === preferred));
+  }
+
+  async function openFolder(share, path, offset = 0, success = "", preferred = "") {
+    listing?.abort();
+    clearDrag();
+    const request = new AbortController();
+    const focusLocation = !offset && !success &&
+      [rows, shortcuts, find("location")].some(area => area.contains(document.activeElement));
+    listing = request;
+    updateControls();
+    message(status, "Lettura della cartella…");
+    try {
+      const result = await readFolder(share, path, request.signal, offset);
+      if (listing !== request) return;
+      if (offset) {
+        const prior = new Set(folder.entries.map(entry => entry.name));
+        result.entries = folder.entries.concat(result.entries.filter(entry => !prior.has(entry.name)));
+        preferred = selected?.name;
+      }
+      folder = result;
+      renderFolder(preferred);
+      const notice = folder.truncated
+        ? "La cartella è troppo grande per mostrare tutti gli elementi."
+        : folder.entries.length || folder.next_offset !== null ? "" : "La cartella è vuota.";
+      message(status, [success, notice].filter(Boolean).join(" "));
+    } catch (error) {
+      if (listing !== request) return;
+      if (success || [401, 403, 404].includes(error.status)) {
+        folder = undefined;
+        renderFolder();
+      }
+      shareSelect.value = folder?.share ?? share;
+      const detail = errors[error.message] ?? error.message;
+      message(status, success ? success + " " + detail : detail, true);
+    } finally {
+      if (listing === request) {
+        listing = undefined;
+        updateControls();
+        if (focusLocation) (find("location").querySelector("[aria-current]") ?? find("reload")).focus();
+      }
+    }
+  }
+
+  async function loadShares() {
+    listing?.abort();
+    const request = new AbortController();
+    listing = request;
+    updateControls();
+    message(status, "Lettura delle condivisioni…");
+    try {
+      const data = await window.revivalDashboard.request("/api/files", undefined, request.signal);
+      if (listing !== request) return;
+      if (!Array.isArray(data) || data.some(entry => !validName(entry?.name) || !["read", "write"].includes(entry.permission))) {
+        throw new Error("Elenco delle condivisioni non valido.");
+      }
+      shares = data;
+      shareSelect.replaceChildren(...shares.map(share => {
+        const option = node("option", shareLabel(share.name));
+        option.value = share.name;
+        return option;
+      }));
+      const previous = shares.find(share => share.name === folder?.share);
+      if (shares.length) {
+        if (!previous) {
+          folder = undefined;
+          renderFolder();
+        }
+        const volume = shares.find(share => share.name === "@volume");
+        await openFolder((previous ?? volume ?? shares[0]).name, folder?.path ?? "");
+      } else {
+        folder = undefined;
+        renderFolder();
+        message(status, "Nessuna condivisione accessibile.");
+      }
+    } catch (error) {
+      if (listing !== request) return;
+      shares = undefined;
+      shareSelect.replaceChildren();
+      folder = undefined;
+      renderFolder();
+      message(status, error.message, true);
+    } finally {
+      if (listing === request) {
+        listing = undefined;
+        updateControls();
+      }
+    }
+  }
+
+  function invalidDestination(path, parent = operation) {
+    if (path === parent.path || (parent.volume && isAmulePath(path))) return true;
+    const original = child(parent.path, parent.entry.name);
+    return parent.entry.kind === "directory" && (path === original || path.startsWith(original + "/"));
+  }
+
+  function updateDialog() {
+    if (!operation) return;
+    const {action, entry} = operation;
+    cancel.disabled = applying;
+    input.disabled = applying || !["rename", "mkdir"].includes(action);
+    confirm.disabled = applying ||
+      (action === "mkdir" && !validName(input.value)) ||
+      (action === "rename" && (!validName(input.value) || input.value === entry.name)) ||
+      (action === "move" && (Boolean(choosing) || !destination?.writable || invalidDestination(destination.path)));
+    destinationMore.hidden = destination?.next_offset == null;
+    destinationMore.disabled = applying || Boolean(choosing);
+    view.querySelectorAll("#files-destination button").forEach(control => {
+      if (control !== destinationMore) control.disabled = applying || Boolean(choosing);
+    });
+    form.setAttribute("aria-busy", String(applying || Boolean(choosing)));
+  }
+
+  async function chooseDestination(path, offset = 0) {
+    choosing?.abort();
+    const request = new AbortController();
+    const location = find("destination-location");
+    const list = find("destination-entries");
+    const focusLocation = !offset && [location, list, find("destination-shortcuts")]
+      .some(area => area.contains(document.activeElement));
+    choosing = request;
+    updateDialog();
+    message(report, "Lettura della destinazione…");
+    try {
+      const result = await readFolder(operation.share, path, request.signal, offset);
+      if (choosing !== request) return;
+      if (offset) {
+        const prior = new Set(destination.entries.map(entry => entry.name));
+        result.entries = destination.entries.concat(result.entries.filter(entry => !prior.has(entry.name)));
+      }
+      destination = result;
+      breadcrumbs(location, destination.share, destination.path, chooseDestination);
+      const folders = destination.entries.filter(entry => entry.kind === "directory" &&
+        (!operation.volume || !isAmulePath(child(destination.path, entry.name))));
+      list.replaceChildren(...folders.map(entry => {
+        const item = node("li");
+        const control = button(entry.name, () => chooseDestination(child(destination.path, entry.name)), "files-place");
+        control.prepend(icon("folder"));
+        item.append(control);
+        return item;
+      }));
+      const hint = invalidDestination(path) ? "Scegli una destinazione consentita e diversa dall’origine."
+        : destination.writable ? "" : "La destinazione è in sola lettura.";
+      const limit = destination.truncated ? "Alcune cartelle di destinazione non sono elencate." : "";
+      message(report, [hint, limit].filter(Boolean).join(" "));
+    } catch (error) {
+      if (choosing !== request) return;
+      destination = undefined;
+      list.replaceChildren();
+      location.replaceChildren(button("Riprova dalla radice", () => chooseDestination("")));
+      message(report, errors[error.message] ?? error.message, true);
+    } finally {
+      if (choosing === request) {
+        choosing = undefined;
+        updateDialog();
+        if (focusLocation) (location.querySelector("[aria-current], button") ?? cancel).focus();
+      }
+    }
+  }
+
+  function openOperation(action, initialDestination) {
+    if (!folder || applying || listing || dialog.open) return;
+    const create = action === "mkdir";
+    if (create ? !folder.writable : !canUseAction(action, selected)) return;
+    const mediaPaths = action === "move" && folder.amule_completed ? mediaDestinations() : null;
+    const named = create || action === "rename";
+    operation = {action, share: folder.share, path: folder.path, volume: Boolean(folder.volume),
+      entry: selected, opener: document.activeElement};
+    destination = undefined;
+    find("operation-heading").textContent = verbs[action];
+    const affected = create ? folder.path : child(folder.path, selected.name);
+    find("operation-item").textContent = pathParts(folder.share, affected).join(" / ");
+    const label = find("rename-label");
+    label.textContent = create ? "Nome cartella" : "Nuovo nome";
+    input.hidden = label.hidden = !named;
+    find("destination").hidden = action !== "move";
+    find("delete-help").hidden = action !== "delete";
+    find("destination-entries").replaceChildren();
+    find("destination-location").replaceChildren();
+    placeButtons(find("destination-shortcuts"), action === "move" && operation.volume && !mediaPaths
+      ? shortcutsFolders.map(path => [path, path, "folder"]) : [], "", chooseDestination);
+    confirm.textContent = create ? "Crea cartella" : verbs[action];
+    confirm.classList.toggle("danger", action === "delete");
+    confirm.classList.toggle("primary", action !== "delete");
+    input.value = action === "rename" ? selected.name : "";
+    message(report, "");
+    updateDialog();
+    dialog.showModal();
+    updateControls();
+    if (named) {
+      input.focus();
+      input.select();
+    } else {
+      cancel.focus();
+    }
+    if (mediaPaths) {
+      find("destination-entries").replaceChildren(...mediaPaths.map(path => {
+        const item = node("li");
+        const control = button(path, () => {
+          destination = {path, writable: true};
+          for (const other of find("destination-entries").querySelectorAll("button"))
+            other.setAttribute("aria-pressed", String(control === other));
+          updateDialog();
+        }, "files-place");
+        control.setAttribute("aria-pressed", "false");
+        item.append(control);
+        return item;
+      }));
+    } else if (action === "move") {
+      chooseDestination(initialDestination ?? (operation.volume ? operation.path : ""));
+    }
+  }
+
+  const errors = {
+    changed: "L’elemento o la cartella è cambiato. Ricarica e riprova.",
+    name_conflict: "Nella destinazione esiste già un elemento con questo nome.",
+    not_empty: "La cartella contiene ancora elementi.",
+    read_only: "La cartella o il volume è in sola lettura.",
+    forbidden: "Il permesso per questa operazione non è più disponibile.",
+    not_found: "L’elemento o la cartella non è più disponibile.",
+    invalid: "Il nome o la destinazione non sono validi.",
+    amule_completed_unavailable: "La cartella dei download completati di aMule non è disponibile.",
+    completion_unverified: "aMule non ha ancora confermato il completamento di questo file.",
+    media_destination_unavailable: "La cartella multimediale configurata non è disponibile.",
+    media_move_recovery_pending: "Il NAS ha conservato il file dopo un trasferimento interrotto. Ricarica la cartella.",
+    media_move_sync_error: "Il file è nella destinazione. Il NAS non ha confermato il salvataggio dei metadati.",
+    storage_busy: "Il volume dati è occupato. Riprova tra poco.",
+    volume_unavailable: "Il volume dati non è disponibile.",
+  };
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (confirm.disabled) return;
+    const {action, share, path, entry} = operation;
+    const body = {share, path, name: action === "mkdir" ? input.value : entry.name};
+    if (action === "rename") body.new_name = input.value;
+    if (action === "move") body.destination = destination.path;
+    applying = true;
+    updateDialog();
+    message(report, "Operazione in corso…");
+    let focusName;
+    try {
+      const result = await window.revivalDashboard.request("/api/files?action=" + action, body);
+      if (result?.ok !== true) throw new Error("Operazione non confermata. Ricarica la cartella.");
+      const success = {mkdir: "Cartella creata.", rename: "Nome aggiornato.", move: "Elemento spostato.", delete: "Elemento eliminato."};
+      const nextName = action === "rename" ? body.new_name : action === "mkdir" ? body.name : "";
+      dialog.close();
+      if (active) {
+        await openFolder(share, path, 0, success[action], nextName);
+        focusName = nextName;
+      }
+    } catch (error) {
+      message(report, errors[error.message] ?? error.message, true);
+    } finally {
+      applying = false;
+      updateDialog();
+      updateControls();
+      if (active && focusName !== undefined) {
+        (entryRows.get(focusName)?.querySelector("input") ?? rows.querySelector("input") ?? find("reload")).focus();
+      }
+    }
+  });
+
+  dialog.addEventListener("cancel", event => { if (applying) event.preventDefault(); });
+  dialog.addEventListener("close", () => {
+    choosing?.abort();
+    choosing = undefined;
+    const opener = operation?.opener;
+    operation = undefined;
+    destination = undefined;
+    updateControls();
+    if (active && !applying && opener?.isConnected) opener.focus();
+  });
+  cancel.addEventListener("click", () => dialog.close());
+  input.addEventListener("input", updateDialog);
+  destinationMore.addEventListener("click", () => chooseDestination(destination.path, destination.next_offset));
+  mkdir.addEventListener("click", () => openOperation("mkdir"));
+  actions.forEach(control => control.addEventListener("click", () => openOperation(control.dataset.fileAction)));
+
+  function clearDrop() {
+    highlighted?.removeAttribute("data-drop");
+    highlighted = undefined;
+  }
+
+  function clearDrag() {
+    gesture?.grip.removeAttribute("data-dragging");
+    gesture = undefined;
+    clearDrop();
+  }
+
+  function dropTarget(event) {
+    if (!gesture?.dragging || !folder || listing || applying || dialog.open) return;
+    const target = document.elementFromPoint(event.clientX, event.clientY);
+    if (!target || !view.contains(target)) return;
+    const place = target.closest("#files-shortcuts [data-file-path]");
+    const row = target.closest("tr");
+    const entry = renderedEntries.get(row);
+    const path = place?.dataset.filePath ??
+      (entry?.kind === "directory" && entry.can_receive === true ? child(folder.path, entry.name) : undefined);
+    if (path === undefined || invalidDestination(path, {...folder, entry: gesture.entry})) return;
+    return {element: place ?? row, path};
+  }
+
+  rows.addEventListener("pointerdown", event => {
+    const grip = event.target.closest(".files-grip");
+    if (!grip || grip.disabled || !event.isPrimary || event.button !== 0) return;
+    suppressClick = undefined;
+    if (event.pointerType === "touch") return;
+    const entry = renderedEntries.get(grip.closest("tr"));
+    gesture = {grip, entry, pointer: event.pointerId, x: event.clientX, y: event.clientY, dragging: false};
+  });
+  document.addEventListener("pointermove", event => {
+    if (gesture?.pointer !== event.pointerId) return;
+    if (!(event.buttons & 1)) return clearDrag();
+    if (!gesture.dragging) {
+      if (Math.hypot(event.clientX - gesture.x, event.clientY - gesture.y) < 6) return;
+      gesture.dragging = true;
+      gesture.grip.setAttribute("data-dragging", "");
+      select(gesture.entry);
+    }
+    event.preventDefault();
+    const target = dropTarget(event);
+    if (target?.element === highlighted) return;
+    clearDrop();
+    if (!target) return;
+    highlighted = target.element;
+    highlighted.setAttribute("data-drop", "");
+  });
+  document.addEventListener("pointerup", event => {
+    if (gesture?.pointer !== event.pointerId) return;
+    const target = dropTarget(event);
+    if (gesture.dragging) suppressClick = gesture.grip;
+    clearDrag();
+    if (target) openOperation("move", target.path);
+  });
+  document.addEventListener("pointercancel", event => {
+    if (gesture?.pointer === event.pointerId) clearDrag();
+  });
+  window.addEventListener("blur", clearDrag);
+
+  find("reload").addEventListener("click", loadShares);
+  shareSelect.addEventListener("change", () => openFolder(shareSelect.value, ""));
+  more.addEventListener("click", () => openFolder(folder.share, folder.path, folder.next_offset));
+  document.addEventListener("revival-view", ({detail}) => {
+    const showing = detail.view === "files";
+    if (showing === active) return;
+    active = showing;
+    if (active) {
+      loadShares();
+    } else {
+      listing?.abort();
+      listing = undefined;
+      clearDrag();
+      if (dialog.open && !applying) dialog.close();
+    }
+  });
+})();

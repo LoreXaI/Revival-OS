@@ -1,0 +1,24 @@
+{
+  "title": "Revival Media",
+  "description": "I dispositivi sulla rete autorizzata possono riprodurre i contenuti pubblicati via DLNA. Il servizio è disattivato alla prima installazione. Applicare le modifiche può riavviarlo.",
+  "fields": [
+    {"key": "enabled", "label": "Abilita servizio", "type": "boolean"},
+    {"key": "autostart", "label": "Avvia con il NAS", "type": "boolean"},
+    {"key": "friendly_name", "label": "Nome nei client DLNA", "type": "string", "max_length": 64, "required": true},
+    {"key": "library_root", "label": "Punto di montaggio del volume", "type": "string", "max_length": 192,
+      "description": "Inserisci il percorso assoluto di un volume già montato. Il percorso del RAID Revival è /srv/revival/data"},
+    {"key": "directory", "label": "Sottocartelle pubblicate", "type": "string", "max_length": 512,
+      "description": "Indica fino a 8 percorsi relativi di cartelle esistenti, per esempio Multimedia/Video,Multimedia/Musica,Multimedia/Foto. Separa i percorsi con virgole senza spazi attorno alle virgole. Pubblica cartelle con contenuti pronti."},
+    {"key": "content_type", "label": "Contenuti", "type": "string", "options": ["all", "video", "audio", "photos"],
+      "option_labels": ["Tutti", "Video", "Audio", "Immagini"]},
+    {"key": "interface", "label": "Interfaccia LAN", "type": "string", "options": ["eth0", "eth1"],
+      "option_labels": ["LAN 1", "LAN 2"], "description": "L’interfaccia deve appartenere alla rete autorizzata in Revival."},
+    {"key": "port", "label": "Porta HTTP DLNA", "type": "integer", "min": 1024, "max": 65535},
+    {"key": "profile", "label": "Profilo", "type": "string", "options": ["minimal"], "option_labels": ["Minimal"]},
+    {"key": "indexing", "label": "Indicizzazione", "type": "string", "options": ["adaptive", "manual"],
+      "option_labels": ["Adattiva", "Su richiesta"]},
+    {"key": "interval_hours", "label": "Intervallo indicizzazione adattiva (ore)", "type": "integer", "min": 1, "max": 720},
+    {"key": "respect_standby", "label": "Attendi dischi attivi per indicizzare", "type": "boolean",
+      "description": "Usa lo stato dei dischi rilevato da Revival e rinvia l’indicizzazione quando sono in standby."}
+  ]
+}

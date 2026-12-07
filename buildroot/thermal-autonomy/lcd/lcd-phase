@@ -1,0 +1,66 @@
+#!/bin/sh
+# Best-effort view of an already recorded orderly-power phase.
+set -eu
+umask 077
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+
+actuator=/usr/libexec/revival/chassis/qcontrol-lcd
+profile=/usr/libexec/revival/chassis/a125-power.lua
+
+case "$#:${1:-}" in
+    1:checking|1:quiescing|1:stopping-services|1:unmounting-volumes|1:volumes-unmounted|1:safe-poweroff|1:rebooting|1:error)
+        phase=$1 ;;
+    *) exit 2 ;;
+esac
+
+skip() { printf 'REVIVAL_LCD phase=%s skipped=%s\n' "$phase" "$1" >&2; exit 3; }
+. /usr/libexec/revival/chassis/lcd-hardware.sh
+[ -x "$actuator" ] && [ -f "$profile" ] || skip actuator-unavailable
+power=$runtime/revival-orderly-power
+snapshot=$power/status
+private_file() {
+    [ -f "$1" ] && [ ! -L "$1" ] &&
+        ls -ldn -- "$1" | awk '$1=="-rw-------" && $2==1 && $3==0 && $4==0 {ok=1} END {exit !ok}'
+}
+[ -d "$power" ] && [ ! -L "$power" ] &&
+    ls -ldn -- "$power" | awk '$1=="drwx------" && $3==0 && $4==0 {ok=1} END {exit !ok}' &&
+    private_file "$snapshot" &&
+    read -r prefix observed step mode generation extra <"$snapshot" || skip no-power-phase
+boot=$(cat /proc/sys/kernel/random/boot_id) || skip boot-id-unavailable
+[ "$prefix:$observed:$generation:$extra" = "REVIVAL_POWER:phase=$phase:boot=$boot:" ] ||
+    skip stale-or-unmatched-phase
+case "$phase:$mode" in
+    safe-poweroff:mode=prepare|rebooting:mode=reboot) ;;
+    safe-poweroff:*|rebooting:*) skip wrong-power-mode ;;
+    *:mode=prepare|*:mode=reboot) ;;
+    *) skip wrong-power-mode ;;
+esac
+case "$step" in step=?*) ;; *) skip no-power-phase ;; esac
+case "$phase" in
+    safe-poweroff|rebooting)
+        safe=$power/safe-poweroff
+        private_file "$safe" && printf '%s\n' "$boot" | cmp -s - "$safe" &&
+            /usr/sbin/revival-orderly-power status >/dev/null || skip storage-not-parked
+        ;;
+esac
+
+exec 8>"$runtime/revival-lcd-phase.lock"
+if ! flock -n 8; then
+    # One worker owns UART0. Let it finish the last screen before rebooting.
+    ack=$runtime/revival-lcd/ack
+    for attempt in 1 2 3 4 5 6 7 8 9 10; do
+        if private_file "$ack" && printf '%s %s\n' "$boot" "$phase" | cmp -s - "$ack"; then
+            printf 'REVIVAL_LCD phase=%s banner=submitted\n' "$phase"
+            exit 0
+        fi
+        case "$phase" in safe-poweroff|rebooting) sleep 0.1 ;; *) skip monitor-owns-uart ;; esac
+    done
+    skip monitor-no-ack
+fi
+
+if timeout -s TERM -k 1 3 "$actuator" --direct -c "$profile" lcd-power-phase "$phase" 8>&-; then
+    printf 'REVIVAL_LCD phase=%s banner=submitted\n' "$phase"
+else
+    printf 'REVIVAL_LCD phase=%s banner=unconfirmed\n' "$phase" >&2
+    exit 1
+fi

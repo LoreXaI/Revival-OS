@@ -1,0 +1,47 @@
+#!/bin/sh
+set -eu
+umask 077
+export LC_ALL=C PATH=/usr/sbin:/usr/bin:/sbin:/bin
+. /usr/lib/revival/config-data-policy.sh
+. /usr/lib/revival/amule-policy.sh
+
+cfg_files=$amule_settings
+service=/usr/sbin/revival-amule
+
+cfg_stop() {
+    if [ "$mode" = running ]; then "$service" stop >/dev/null; fi
+}
+
+cfg_restart_old() {
+    if [ "$mode" = running ]; then "$service" start >/dev/null; fi
+}
+
+cfg_restart_new() {
+    if [ "$enabled" = true ]; then cfg_restart_old; fi
+}
+
+case "${1:-}:$#" in read:1|validate:1|apply:1) ;; *) exit 2 ;; esac
+cfg_start
+cfg_snapshot "$cfg_files"
+amule_read "$cfg_work/old/1" "$cfg_work/native_values" ||
+    { policy_error 'Invalid native aMule settings.'; exit 1; }
+if [ "$1" = read ]; then
+    cfg_revision
+    if [ -f "$cfg_work/old/1" ]; then
+        cat "$cfg_work/old/1"
+    else
+        cat /etc/revival/amule-defaults.tsv
+    fi
+    exit
+fi
+
+cfg_input "$amule_fields"
+amule_load "$cfg_work/values" || policy_invalid 'Invalid aMule port, limits, directories or service policy.'
+address=$(amule_address optional) || policy_invalid 'The requested interface is unavailable.'
+amule_ports "$address" "$cfg_work/port-check" || policy_invalid 'A port is reserved or is in use.'
+[ "$1" = apply ] || exit 0
+amule_config_directory "$cfg_state" || { policy_error 'aMule configuration directory unavailable.'; exit 1; }
+cp -- "$cfg_work/input" "$cfg_work/new/1"
+mode=$("$service" config-active) || [ "$?" -eq 3 ] || exit 1
+case "$mode" in ''|running) ;; *) exit 1 ;; esac
+cfg_apply

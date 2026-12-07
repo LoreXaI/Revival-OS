@@ -1,0 +1,100 @@
+<section id="share-permissions" class="view" aria-labelledby="share-permissions-heading" hidden>
+  <div class="view-heading">
+    <h1 id="share-permissions-heading" tabindex="-1">Permessi per cartella</h1>
+    <div class="settings-toolbar">
+      <button id="share-permissions-reload" type="button" class="button">Ricarica</button>
+    </div>
+  </div>
+  <p id="share-permissions-read-only" class="settings-notice" hidden>Il volume è in sola lettura. I permessi di scrittura si applicano quando il volume torna scrivibile.</p>
+  <p id="share-permissions-status" class="action-message" role="status"></p>
+  <section id="share-permissions-workspace" hidden>
+    <div class="share-permissions-section-heading">
+      <div>
+        <h2>Condivisione principale</h2>
+        <p id="share-permissions-legacy" class="field-hint"></p>
+      </div>
+      <button id="share-permissions-primary" type="button" class="button" aria-haspopup="dialog" disabled>Modifica</button>
+    </div>
+    <p id="share-permissions-overlap" class="field-hint" hidden>
+      Per limitare una persona alle sole condivisioni dei suoi gruppi, scegli <strong>Solo condivisioni di gruppo</strong> in
+      <a class="share-settings-link" href="#access">Utenti Samba</a>.
+    </p>
+    <div class="share-permissions-section-heading">
+      <div>
+        <h2>Condivisioni per gruppo</h2>
+        <p class="field-hint">L’accesso a una cartella può essere concesso da più condivisioni.</p>
+      </div>
+      <button id="share-permissions-add" type="button" class="button primary" aria-haspopup="dialog" disabled>Nuova condivisione</button>
+    </div>
+    <p id="share-permissions-empty" class="field-hint" hidden>Crea una condivisione per assegnare accessi a una cartella specifica.</p>
+    <div class="table-wrap">
+      <table id="share-permissions-table" class="identity-table" role="table" aria-label="Condivisioni con permessi di gruppo" hidden>
+        <thead role="rowgroup">
+          <tr role="row"><th scope="col" role="columnheader">Nome SMB</th><th scope="col" role="columnheader">Cartella</th><th scope="col" role="columnheader">Permessi</th><th scope="col" role="columnheader">Cifratura</th><th scope="col" role="columnheader">Azioni</th></tr>
+        </thead>
+        <tbody id="share-permissions-shares" role="rowgroup"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <dialog id="share-permissions-editor" aria-labelledby="share-permissions-editor-title">
+    <form id="share-permissions-form">
+      <h2 id="share-permissions-editor-title"></h2>
+      <p id="share-permissions-remove-text" hidden></p>
+      <div id="share-permissions-edit-fields">
+        <div id="share-permissions-primary-mode" hidden>
+          <label><input id="share-permissions-primary-by-group" type="checkbox" aria-describedby="share-permissions-primary-help"> Assegna l’accesso per gruppo</label>
+          <p id="share-permissions-primary-help" class="field-hint">I permessi individuali si impostano in <a class="share-settings-link" href="#access">Utenti Samba</a>.</p>
+          <p id="share-permissions-primary-group-help" class="field-hint" hidden>Il proprietario e i membri dei gruppi autorizzati accedono alla condivisione principale.</p>
+        </div>
+        <div id="share-permissions-location-fields" class="share-permissions-pair">
+          <label for="share-permissions-name">Nome SMB</label>
+          <input id="share-permissions-name" name="name" maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{0,31}"
+            autocomplete="off" spellcheck="false" required>
+          <label for="share-permissions-directory">Cartella</label>
+          <div>
+            <input id="share-permissions-directory" name="directory" maxlength="255"
+              placeholder="Multimedia/Video" autocomplete="off" spellcheck="false" required>
+            <button id="share-permissions-browse" type="button" class="button" aria-expanded="false" aria-controls="share-permissions-folder-browser">Sfoglia</button>
+          </div>
+        </div>
+        <section id="share-permissions-folder-browser" aria-label="Cartelle del volume dati" hidden>
+          <p id="share-permissions-folder-path" tabindex="-1"></p>
+          <div class="settings-toolbar">
+            <button id="share-permissions-folder-back" type="button" class="button">Cartella superiore</button>
+            <button id="share-permissions-folder-use" type="button" class="button">Scegli questa cartella</button>
+          </div>
+          <ul id="share-permissions-folder-list"></ul>
+          <button id="share-permissions-folder-more" type="button" class="button" hidden>Altre cartelle</button>
+          <button id="share-permissions-folder-retry" type="button" class="button" hidden>Riprova</button>
+          <p id="share-permissions-folder-status" class="field-hint" role="status"></p>
+        </section>
+        <div class="share-permissions-pair">
+          <label for="share-permissions-encryption">Cifratura SMB3</label>
+          <select id="share-permissions-encryption" aria-describedby="share-permissions-encryption-help">
+            <option value="required">Obbligatoria</option>
+            <option value="if_required">Su richiesta</option>
+          </select>
+        </div>
+        <p id="share-permissions-encryption-help" class="field-hint" hidden>
+          Consenti trasferimenti firmati senza cifratura sulla LAN fidata. La scelta vale anche per le sottocartelle raggiunte da questa condivisione.
+        </p>
+        <p id="share-permissions-encryption-overlap" class="settings-notice" role="status" hidden></p>
+        <fieldset id="share-permissions-group-fields" aria-describedby="share-permissions-group-help">
+          <legend>Accesso dei gruppi Linux</legend>
+          <p id="share-permissions-group-help" class="field-hint">
+            Il proprietario conserva l’accesso. Tra più gruppi vale il permesso più ampio per questa condivisione.
+            Ogni membro accede con il proprio <a class="share-settings-link" href="#access">account abilitato su Samba</a>.
+          </p>
+          <div id="share-permissions-groups"></div>
+        </fieldset>
+      </div>
+      <p class="field-hint">L’applicazione può interrompere le connessioni SMB.</p>
+      <p id="share-permissions-editor-status" class="action-message" role="status"></p>
+      <div class="settings-toolbar">
+        <button id="share-permissions-cancel" type="button" class="button">Annulla</button>
+        <button id="share-permissions-save" type="submit" class="button primary">Salva</button>
+      </div>
+    </form>
+  </dialog>
+</section>

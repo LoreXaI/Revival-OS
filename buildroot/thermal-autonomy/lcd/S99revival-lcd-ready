@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+umask 077
+panel=/run/revival-lcd
+[ -d "$panel" ] && [ ! -L "$panel" ] || exit 0
+ls -ldn -- "$panel" | awk '$1=="drwx------" && $3==0 && $4==0 {valid=1} END {exit !valid}'
+case "${1:-}" in
+    start)
+        phase=ready
+        adapter=/usr/libexec/revival/config/adapters/lcd
+        if [ -x "$adapter" ]; then
+            "$adapter" boot || printf '%s\n' 'REVIVAL_LCD using default backlight timeout' >&2
+        fi
+        ;;
+    stop) phase=stopping ;;
+    *) exit 2 ;;
+esac
+temporary=$(mktemp "$panel/stage.XXXXXX")
+trap 'rm -f -- "$temporary"' EXIT
+printf '%s\n' "$phase" >"$temporary"
+mv -f -- "$temporary" "$panel/stage"

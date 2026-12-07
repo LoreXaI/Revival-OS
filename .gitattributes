@@ -1,0 +1,5 @@
+# Preserve unified-diff context lines.
+*.patch whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
+
+# TSV rows can have an intentionally empty final field.
+apps/media/defaults.tsv whitespace=-blank-at-eol

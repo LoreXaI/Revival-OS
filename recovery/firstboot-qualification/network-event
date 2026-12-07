@@ -1,0 +1,49 @@
+#!/bin/busybox sh
+set -uf
+umask 077
+
+# REVIVAL_FIXTURE_ROOT is unset by the boot supervisor in the initramfs.
+root=${REVIVAL_FIXTURE_ROOT:-}
+bb=$root/bin/busybox
+state=$root/run/interface
+. "$root/etc/revival/network-common"
+
+case "${interface:-}" in eth0|eth1) ;; *) exit 1 ;; esac
+[ "$interface" = "${REVIVAL_NETWORK_INTERFACE:-}" ] || exit 1
+
+clear_address() {
+    "$bb" rm -f "$state"
+    "$bb" ifconfig "$interface" 0.0.0.0 up
+}
+
+case "${REVIVAL_NETWORK_PROTOCOL:-}:$1" in
+    dhcp:deconfig|dhcp:nak|dhcp:leasefail|link-local:deconfig)
+        clear_address
+        exit "$?"
+        ;;
+    dhcp:bound|dhcp:renew)
+        if ! valid_dhcp_address "${ip:-}" "${subnet:-}"; then
+            clear_address
+            exit 1
+        fi
+        netmask=$subnet
+        ;;
+    link-local:init)
+        exit 0
+        ;;
+    link-local:config)
+        valid_link_local "${ip:-}" || exit 1
+        netmask=255.255.0.0
+        ;;
+    *) exit 0 ;;
+esac
+
+if ! "$bb" ifconfig "$interface" "$ip" netmask "$netmask" up; then
+    clear_address
+    exit 1
+fi
+if ! { printf '%s %s %s\n' "$interface" "$ip" "$REVIVAL_NETWORK_PROTOCOL" > "$state.new" &&
+       "$bb" mv -f "$state.new" "$state"; }; then
+    clear_address
+    exit 1
+fi

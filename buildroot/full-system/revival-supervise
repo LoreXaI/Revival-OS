@@ -1,0 +1,125 @@
+#!/bin/sh
+set -eu
+umask 077
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+
+run=/run/revival-supervision
+md=/sys/class/block/md0/md
+storage_guard() { return 1; }
+if [ -r /usr/lib/revival/storage-protection.sh ]; then
+    . /usr/lib/revival/storage-protection.sh
+fi
+
+fail() { printf 'Revival supervision: %s\n' "$1" >&2; exit 1; }
+[ "$#" -eq 1 ] || fail 'expected run, check, status, maintenance, resume or quiesce'
+[ "$(id -u)" = 0 ] || fail 'root required'
+[ ! -L "$run" ] || fail 'invalid runtime directory'
+mkdir -p -m 0755 "$run"
+ls -ldn -- "$run" | awk '
+    $1=="drwxr-xr-x" && $3==0 && $4==0 {valid=1}
+    END {exit !valid}
+' || fail 'invalid runtime permissions'
+
+raid_health() {
+    if [ ! -d "$md" ]; then printf '%s\n' absent; return; fi
+    local level degraded sync
+    if ! read -r level <"$md/level" || ! read -r degraded <"$md/degraded" ||
+        ! read -r sync <"$md/sync_action" || [ "$level" != raid1 ]; then
+        printf '%s\n' unknown
+        return
+    fi
+    case "$degraded:$sync" in
+        0:idle) printf '%s\n' healthy ;;
+        0:*) printf '%s\n' busy ;;
+        [1-9]:*) printf '%s\n' degraded ;;
+        *) printf '%s\n' unknown ;;
+    esac
+}
+
+recover() {
+    local name=$1 intent=$2 service=$3 mode= result
+    [ -f "$intent" ] && [ ! -L "$intent" ] && read -r mode <"$intent" || return 0
+    case "$mode" in
+        read-only|read-write) service=$service-$mode ;;
+        managed) ;;
+        *) return 0 ;;
+    esac
+    result=0
+    timeout -s TERM -k 2 55 "$service" recover 8>&- 9>&- </dev/null >/dev/null 2>&1 || result=$?
+    case "$result" in
+        3) return 0 ;;
+        4) printf '%s=exhausted\n' "$name" ;;
+        10) printf '%s=retry-started\n' "$name" ;;
+        *) printf '%s=retry-failed\n' "$name" ;;
+    esac
+}
+
+check() (
+    exec 9>"$run/check.lock"
+    flock -n 9 || exit 0
+    local pending mode=normal raid
+    if [ -e "$run/maintenance" ]; then mode=maintenance; fi
+    if [ -e "$run/shutdown" ]; then mode=shutdown; fi
+    raid=$(raid_health)
+    pending=$(mktemp "$run/snapshot.XXXXXX")
+    trap 'rm -f -- "$pending"' EXIT
+    {
+        printf 'mode=%s\nraid=%s\n' "$mode" "$raid"
+        if [ "$mode" = normal ]; then
+            protect_p2p=0
+            protection=/run/revival-storage-protection
+            if storage_guard && { [ "$protect_shutdown" = 1 ] || [ "$protect_p2p" = 1 ] ||
+                [ -e "$protection/resume-rtorrent" ] || [ -e "$protection/resume-amule" ] ||
+                [ -e "$protection/power-attempt" ]; }; then
+                /usr/libexec/revival/storage-protection-actions 8>&- 9>&- </dev/null >/dev/null 2>&1 &
+            fi
+            if [ "$raid" = healthy ] && [ ! -e /var/lib/revival-state/storage-layout-hold ] &&
+                [ ! -L /var/lib/revival-state/storage-layout-hold ]; then
+                recover smb /run/revival-smb/recovery-intent /usr/sbin/revival-smb
+                recover nfs /run/revival-nfs-read-only/recovery-intent /usr/sbin/revival-nfs
+                if [ "$protect_p2p" = 0 ]; then
+                    recover rtorrent /run/revival-rtorrent/recovery-intent /etc/init.d/S53revival-rtorrent
+                fi
+            fi
+            recover observer /run/revival-observer-service/recovery-intent /etc/init.d/S55revival-observer
+            if [ -x /usr/sbin/revival-discovery ]; then
+                timeout -s TERM -k 1 10 /usr/sbin/revival-discovery refresh 8>&- 9>&- ||
+                    printf 'discovery=refresh-failed\n'
+            fi
+        fi
+    } >"$pending"
+    if ! cmp -s "$pending" "$run/snapshot"; then
+        chmod 0644 "$pending"
+        mv -f -- "$pending" "$run/snapshot"
+        logger -t revival-supervision "$(tr '\n' ' ' <"$run/snapshot")" || :
+    fi
+)
+
+case "$1" in
+    run)
+        exec 8>"$run/worker.lock"
+        flock -n 8 || exit 0
+        cd /
+        while [ ! -e "$run/shutdown" ]; do
+            check
+            sleep 15 8>&-
+        done
+        ;;
+    check) check ;;
+    status) cat "$run/snapshot" ;;
+    maintenance|resume|quiesce)
+        exec 9>"$run/check.lock"
+        flock 9
+        case "$1" in
+            maintenance) : >"$run/maintenance" ;;
+            resume)
+                [ ! -e "$run/shutdown" ] || fail 'shutdown in progress'
+                rm -f -- "$run/maintenance"
+                ;;
+            quiesce) : >"$run/shutdown" ;;
+        esac
+        exec 9>&-
+        check
+        ;;
+    *) fail 'expected run, check, status, maintenance, resume or quiesce' ;;
+esac

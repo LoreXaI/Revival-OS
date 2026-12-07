@@ -1,0 +1,221 @@
+#!/bin/sh
+set -eu
+umask 077
+export LC_ALL=C
+
+target=/srv/revival/data
+policy=/var/lib/revival-state/nfs-client
+runtime=/run/revival-nfs-read-only
+nfs_state=/run/nfs
+md=/sys/class/block/md0/md
+access=read-only
+export_mode=ro
+if [ "${0##*/}" = revival-nfs-read-write ]; then
+    access=read-write
+    export_mode=rw
+    policy=/var/lib/revival-state/nfs-write-client
+fi
+
+fail() { printf 'Revival NFS: %s\n' "$1" >&2; exit 1; }
+
+if [ "$#" -ne 1 ]; then
+    printf 'Usage: %s {start|stop|status|recover}\n' "$0" >&2
+    exit 2
+fi
+case "$1" in start|stop|status|recover|config-active) ;; *) exit 2 ;; esac
+[ "$(id -u)" = 0 ] || fail 'root required'
+mkdir -p "$runtime"
+exec 9>"$runtime/lock"
+flock -n 9 || fail 'another NFS operation is active'
+if [ -r /usr/lib/revival/service-recovery.sh ]; then
+    . /usr/lib/revival/service-recovery.sh
+else
+    recovery_arm() { :; }
+    recovery_disarm() { :; }
+    recovery_claim() { return 3; }
+fi
+
+data_ready() {
+    if [ "$access" = read-write ]; then
+        /usr/sbin/revival-raid-read-write "${1:-status}" >/dev/null
+        return
+    fi
+    [ -r "$md/array_state" ] && [ "$(cat "$md/array_state")" = readonly ] &&
+    [ "$(cat "$md/sync_action")" = idle ] && [ "$(cat "$md/degraded")" = 0 ] &&
+    awk -v path="$target" -v id="$(cat "${md%/*}/dev")" '
+        $5 == path {
+            seen++
+            if ($3 == id && $4 == "/" && $6 ~ /(^|,)ro(,|$)/)
+                for (i=7; i<=NF; i++)
+                    if ($i=="-" && $(i+1)=="ext4" && $(i+3) ~ /(^|,)(norecovery|noload)(,|$)/) ok=1
+        }
+        END { exit !(seen==1 && ok) }
+    ' /proc/self/mountinfo
+}
+
+check_policy() {
+    [ -f "$policy" ] && [ ! -L "$policy" ] || fail 'no client configured'
+    /usr/sbin/revival-state require
+    ls -ldn "$policy" | awk '$1 == "-rw-------" && $3 == 0 && $4 == 0 {ok=1} END {exit !ok}' ||
+        fail 'client policy must be a root-owned mode 0600 file'
+    . /etc/revival/network-common
+    client=$(awk 'NR==1 && NF==1 {peer=$1} END {if (NR!=1 || !peer) exit 1; print peer}' "$policy") ||
+        fail 'expected one private IPv4 address in the client policy'
+    unicast_ipv4 "$client" || fail 'expected one private IPv4 address in the client policy'
+    case "$a:$b" in
+        10:*|192:168|172:1[6-9]|172:2[0-9]|172:3[01]) ;;
+        *) fail 'expected one private IPv4 address in the client policy' ;;
+    esac
+    read -r iface address mode extra < /run/interface || fail 'LAN interface unavailable'
+    case "$iface:$mode:$extra" in eth0:dhcp:|eth1:dhcp:|eth0:static:|eth1:static:) ;; *) fail 'LAN interface unavailable' ;; esac
+    unicast_ipv4 "$address" || fail 'LAN address unavailable'
+    uid=$(id -u revival)
+    gid=$(id -g revival)
+    [ "$uid" -ne 0 ] && [ "$gid" -ne 0 ] || fail 'revival must be unprivileged'
+}
+
+threads() {
+    if [ -r /proc/fs/nfsd/threads ]; then cat /proc/fs/nfsd/threads; else printf '0\n'; fi
+}
+
+alive() {
+    start-stop-daemon -K -t -q -p "$runtime/$1.pid" -x "/usr/sbin/$1"
+}
+
+wait_rpc() {
+    for attempt in 1 2 3 4 5; do
+        if timeout 2 /usr/bin/rpcinfo -t "$address" "$1" "$2" 9>&- >/dev/null 2>&1; then return 0; fi
+        sleep 1
+    done
+    return 1
+}
+
+owned_export() {
+    awk -v path="$target" -v peer="$client" '
+        $1==path && index($2,peer "(")==1 {found=1}
+        END {exit !found}
+    '
+}
+
+live_export() {
+    awk -v path="$target" -v peer="$client" -v mode="$export_mode" -v uid="$uid" -v gid="$gid" '
+        function option(name) { return $2 ~ ("[(,]" name "[,)]") }
+        $1==path && index($2,peer "(")==1 && option(mode) && option("secure") && option("sync") &&
+            option("root_squash") && option("all_squash") &&
+            option("anonuid=" uid) && option("anongid=" gid) { found=1 }
+        END { exit !(found && NR==1) }
+    '
+}
+
+stop_daemon() {
+    if alive "$1"; then
+        start-stop-daemon -K -q -p "$runtime/$1.pid" -x "/usr/sbin/$1" || return 1
+        for attempt in 1 2 3 4 5; do
+            alive "$1" || break
+            sleep 1
+        done
+        ! alive "$1" || return 1
+    fi
+    [ ! -e "$runtime/$1.pid" ] || rm -- "$runtime/$1.pid"
+}
+
+stop_owned() {
+    if [ "$(threads)" -ne 0 ]; then
+        timeout -k 2 10 /usr/sbin/rpc.nfsd 0 9>&- || return 1
+        [ "$(threads)" -eq 0 ] || return 1
+    fi
+    table=$(exportfs -s) || return 1
+    if printf '%s\n' "$table" | owned_export; then
+        exportfs -u "$client:$target" || return 1
+    fi
+    stop_daemon rpc.mountd && stop_daemon rpcbind && rm -- "$runtime/owner"
+}
+
+if [ -f "$runtime/owner" ]; then
+    read -r client address owner_access < "$runtime/owner"
+    case "$1" in
+        config-active)
+            owner_access=${owner_access:-read-only}
+            case "$owner_access" in read-only|read-write) ;; *) fail 'NFS ownership is unclear' ;; esac
+            [ "$(threads)" -gt 0 ] && alive rpcbind && alive rpc.mountd || fail 'owned service is incomplete'
+            printf '%s\n' "$owner_access"
+            exit 0
+            ;;
+        stop)
+            recovery_disarm
+            stop_owned || fail 'incomplete stop, retry after checking the runtime log'
+            exit 0
+            ;;
+        status)
+            [ "${owner_access:-read-only}" = "$access" ] || fail 'the other access mode is running'
+            owner_client=$client owner_address=$address
+            check_policy
+            raid_check=status
+            if [ -x /usr/sbin/revival-storage-health ]; then raid_check=cached-status; fi
+            if [ "$client:$address" = "$owner_client:$owner_address" ] && data_ready "$raid_check" &&
+                    [ "$(threads)" -gt 0 ] && alive rpcbind && alive rpc.mountd && exportfs -s | live_export; then
+                printf 'NFSv3 running on %s for %s (%s)\n' "$address" "$client" "$access"
+                exit 0
+            fi
+            fail 'owned service is incomplete'
+            ;;
+        start) fail 'an owned service already exists, use status or stop' ;;
+        recover)
+            [ "$owner_access" = "$access" ] || exit 3
+            if [ "$(threads)" -gt 0 ] && alive rpcbind && alive rpc.mountd; then exit 3; fi
+            recovery_claim "$access" || exit "$?"
+            stop_owned || fail 'incomplete recovery cleanup'
+            ;;
+    esac
+elif [ "$1" = recover ]; then
+    recovery_claim "$access" || exit "$?"
+fi
+
+case "$1" in
+    config-active)
+        if [ "$(threads)" -ne 0 ] || pidof rpcbind rpc.mountd rpc.statd >/dev/null; then
+            fail 'NFS ownership is unclear'
+        fi
+        exit 3
+        ;;
+    stop) recovery_disarm; exit 0 ;;
+    status) printf 'Revival NFS: stopped\n'; exit 1 ;;
+esac
+
+[ ! -e /var/lib/revival-state/storage-layout-hold ] && [ ! -L /var/lib/revival-state/storage-layout-hold ] ||
+    fail 'volume smontato per preparazione dischi'
+data_ready || fail "expected the verified $access data mount"
+check_policy
+
+mkdir -p "$nfs_state"
+[ -e "$nfs_state/etab" ] || : > "$nfs_state/etab"
+table=$(exportfs -s) || fail 'could not inspect existing exports'
+[ -z "$table" ] && [ "$(threads)" -eq 0 ] || fail 'unmanaged exports or NFS threads already exist'
+if pidof rpcbind rpc.mountd rpc.statd >/dev/null; then fail 'an unmanaged RPC service already exists'; fi
+grep -qw nfsd /proc/filesystems || modprobe nfsd || fail 'NFS server module unavailable'
+if [ ! -r /proc/fs/nfsd/versions ]; then
+    mount -t nfsd nfsd /proc/fs/nfsd || fail 'NFS kernel control unavailable'
+fi
+awk '{
+    for (i=1; i<=NF; i++) {
+        if ($i=="+3") found=1
+        else if ($i ~ /^\+/) other=1
+    }
+} END {exit !(found && !other)}' /proc/fs/nfsd/versions || fail 'expected the NFSv3-only kernel profile'
+
+printf '%s %s %s\n' "$client" "$address" "$access" > "$runtime/owner"
+trap 'stop_owned || printf "Revival NFS: startup cleanup incomplete\\n" >&2' EXIT
+trap 'exit 1' HUP INT TERM
+start-stop-daemon -S -b -m -p "$runtime/rpcbind.pid" -O "$runtime/rpcbind.log" \
+    -x /usr/sbin/rpcbind -- -f -h "$address" 9>&-
+wait_rpc 100000 2 || fail 'rpcbind did not respond'
+exportfs -i -o "$export_mode,sync,secure,root_squash,all_squash,anonuid=$uid,anongid=$gid,no_subtree_check,mountpoint" "$client:$target"
+exportfs -s | live_export || fail 'the selected export was not recorded'
+/usr/sbin/rpc.nfsd -H "$address" -V 3 -t -U 2 9>&-
+start-stop-daemon -S -b -m -p "$runtime/rpc.mountd.pid" -O "$runtime/mountd.log" \
+    -x /usr/sbin/rpc.mountd -- -F -p 20048 -V 3 -u 9>&-
+wait_rpc 100005 3 && wait_rpc 100003 3 && [ "$(threads)" -gt 0 ] || fail 'NFSv3 did not become ready'
+trap - EXIT HUP INT TERM
+printf 'NFSv3 running on %s for %s (%s)\n' "$address" "$client" "$access"
+if [ "$1" = recover ]; then exit 10; fi
+recovery_arm "$access"

@@ -1,0 +1,161 @@
+Bound Rakshasa libTorrent failed-block recovery copies on RC25.
+
+Applies after the existing BlockTransfer ownership fix; independent of hash
+backend. All torrents in the process share 8 MiB of credit, with at least
+16 KiB charged per distinct variant. Discarding an incomplete history
+returns the piece to the normal selector. A confirmed piece digest remains
+required for completion.
+
+--- a/src/torrent/data/block.cc
++++ b/src/torrent/data/block.cc
+@@ -51,6 +51,14 @@
+ 
+ namespace torrent {
+ 
++size_t BlockFailed::m_charged_bytes = 0;
++
++BlockFailed::~BlockFailed() {
++  std::for_each(begin(), end(), std::ptr_fun(&BlockFailed::delete_entry));
++  m_charged_bytes -= size() * m_copy_charge;
++}
++
++
+ Block::~Block() {
+   if (m_state != STATE_INCOMPLETE && m_state != STATE_COMPLETED)
+     throw internal_error("Block dtor with 'm_state != STATE_INCOMPLETE && m_state != STATE_COMPLETED'");
+@@ -347,7 +355,11 @@
+   if (transfer == m_leader)
+     throw internal_error("Block::invalidate_transfer(...) transfer == m_leader.");
+ 
+-  // Check if the block is this.
++  // A completed leader was already detached by completed() and the request
++  // list relinquished it before notification. Old leaders from a retry are
++  // owned solely by this block, even if their peer is still connected.
++  if (!transfer->is_valid() && transfer->is_leader() && transfer->is_finished())
++    transfer->set_peer_info(NULL);
+ 
+   transfer->set_block(NULL);
+ 
+--- a/src/torrent/data/block_failed.h
++++ b/src/torrent/data/block_failed.h
+@@ -67,7 +67,13 @@
+ 
+   static const uint32_t invalid_index = ~uint32_t();
+ 
+-  BlockFailed() : m_current(invalid_index) {}
++  explicit BlockFailed(uint32_t block_length) :
++    m_current(invalid_index), m_copy_charge(copy_charge(block_length)) {}
++
++  // Ownership changes run under libTorrent's global lock, on the same paths
++  // as BlockList insertion and destruction. All torrents share this budget.
++  static bool can_store(uint32_t bytes) { return copy_charge(bytes) <= payload_limit - m_charged_bytes; }
++  void record_copy() { m_charged_bytes += m_copy_charge; }
+   ~BlockFailed();
+ 
+   size_type           current() const                   { return m_current; }
+@@ -88,14 +94,15 @@
+   static void         delete_entry(value_type e)                    { delete [] e.first; }
+   static bool         compare_entries(value_type e1, value_type e2) { return e1.second < e2.second; }
+ 
++  // Charge short tail blocks one protocol block too, bounding variant count.
++  static size_t copy_charge(uint32_t length) { return std::max<uint32_t>(16 * 1024, length); }
++  static const size_t payload_limit = 8 * 1024 * 1024;
++  static size_t       m_charged_bytes;
++
+   size_type           m_current;
++  size_t              m_copy_charge;
+ };
+ 
+-inline
+-BlockFailed::~BlockFailed() {
+-  std::for_each(begin(), end(), std::ptr_fun(&BlockFailed::delete_entry));
+-}
+-
+ inline BlockFailed::iterator
+ BlockFailed::max_element() {
+   return std::max_element(begin(), end(), std::ptr_fun(&BlockFailed::compare_entries));
+--- a/src/torrent/data/transfer_list.cc
++++ b/src/torrent/data/transfer_list.cc
+@@ -38,6 +38,7 @@
+ 
+ #include <algorithm>
+ #include <functional>
++#include <memory>
+ #include <set>
+ #include <rak/functional.h>
+ #include <rak/timer.h>
+@@ -183,7 +184,14 @@
+   // list.
+ 
+   if ((*blockListItr)->attempt() == 0) {
+-    unsigned int promoted = update_failed(*blockListItr, chunk);
++    unsigned int promoted = 0;
++    if (!update_failed(*blockListItr, chunk, promoted)) {
++      // A partial history cannot support reconstruction or attribution. Give
++      // the selector this piece back and discard all of its saved variants.
++      m_slot_canceled(index);
++      erase(blockListItr);
++      return;
++    }
+ 
+     if (promoted > 0 || promoted < (*blockListItr)->size()) {
+       // Retry with the most popular blocks.
+@@ -206,27 +214,31 @@
+ 
+ // update_failed(...) either increments the reference count of a
+ // failed entry, or creates a new one if the data differs.
+-unsigned int
+-TransferList::update_failed(BlockList* blockList, Chunk* chunk) {
+-  unsigned int promoted = 0;
++bool
++TransferList::update_failed(BlockList* blockList, Chunk* chunk, unsigned int& promoted) {
+ 
+   blockList->inc_failed();
+ 
+   for (BlockList::iterator itr = blockList->begin(), last = blockList->end(); itr != last; ++itr) {
+     
+     if (itr->failed_list() == NULL)
+-      itr->set_failed_list(new BlockFailed());
++      itr->set_failed_list(new BlockFailed(itr->piece().length()));
+ 
+     BlockFailed::iterator failedItr = std::find_if(itr->failed_list()->begin(), itr->failed_list()->end(),
+                                                    transfer_list_compare_data(chunk, itr->piece()));
+ 
+     if (failedItr == itr->failed_list()->end()) {
+       // We've never encountered this data before, make a new entry.
+-      char* buffer = new char[itr->piece().length()];
++      if (!BlockFailed::can_store(itr->piece().length()))
++        return false;
++
++      std::unique_ptr<char[]> buffer(new char[itr->piece().length()]);
+ 
+-      chunk->to_buffer(buffer, itr->piece().offset(), itr->piece().length());
++      chunk->to_buffer(buffer.get(), itr->piece().offset(), itr->piece().length());
+ 
+-      itr->failed_list()->push_back(BlockFailed::value_type(buffer, 1));
++      itr->failed_list()->push_back(BlockFailed::value_type(buffer.get(), 1));
++      buffer.release();
++      itr->failed_list()->record_copy();
+       failedItr = itr->failed_list()->end() - 1;
+ 
+       // Count how many new data sets?
+@@ -247,7 +259,7 @@
+     itr->leader()->set_failed_index(failedItr - itr->failed_list()->begin());
+   }
+ 
+-  return promoted;
++  return true;
+ }
+ 
+ void
+--- a/src/torrent/data/transfer_list.h
++++ b/src/torrent/data/transfer_list.h
+@@ -101,7 +101,7 @@
+   TransferList(const TransferList&);
+   void operator = (const TransferList&);
+ 
+-  unsigned int        update_failed(BlockList* blockList, Chunk* chunk);
++  bool                update_failed(BlockList* blockList, Chunk* chunk, unsigned int& promoted);
+   void                mark_failed_peers(BlockList* blockList, Chunk* chunk);
+ 
+   void                retry_most_popular(BlockList* blockList, Chunk* chunk);

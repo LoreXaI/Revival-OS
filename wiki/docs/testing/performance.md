@@ -1,0 +1,41 @@
+# Prestazioni misurate
+
+Le misure sono riferite al TS-419P+ con Kirkwood a 1,6 GHz e 512 MiB di RAM. Indicano il comportamento dei carichi provati. Le prove precedenti nel ciclo di sviluppo sono indicate accanto ai valori. MiB/s misura la velocità dei dati e Mb/s la velocità di rete.
+
+## Rete, filesystem e servizi
+
+| Banco | Misura | Condizioni |
+| --- | ---: | --- |
+| Ethernet TCP, RC7 | 902–910 Mb/s dal NAS al PC, 913–918 Mb/s nel verso opposto | `iperf3`, un flusso di 30 s su 1000BASE-T, due repliche per verso. |
+| Lettura locale RAID1, RC7 | 103–110 MiB/s | Due intervalli da 512 MiB con `O_DIRECT`, letture al RAID confermate dai contatori. |
+| NFSv3 da dischi, RC7 | 68,30 MiB/s | Lettura a cache fredda di circa 2,81 GiB in 42,10 s, con 12,59 ms CPU/MiB. Il carico supera la RAM disponibile. |
+| ReadyMedia HTTP, NFSv3, SMB AES-CCM, banco Media 1.0.1 | 86,33 / 48,78 / 4,51 MiB/s | Stessi file e client, 117,88 MiB per condizione da dischi e integrità SHA-256 verificata. Un passaggio per protocollo in questa condizione. |
+| SMB 3.1.1 firmato, qualifica CESA RC25 | 2,84 → 6,04 MiB/s in lettura | GMAC → CMAC, file di 8 MiB in RAM, mediana di tre prove per direzione. |
+| SFTP amministrativo, qualifica CESA RC25 | 4,06 → 8,56 MiB/s in lettura | AES-128-CTR/HMAC-SHA2-256 → ChaCha20-Poly1305, Dropbear, tre copie da 32 MiB per suite. |
+| HTTPS, qualifica CESA RC25 | 7,76 → 24,08 MiB/s | AES-128-GCM → ChaCha20-Poly1305, fixture Lighttpd mTLS con file da 8 MiB in RAM. |
+
+Confronta direttamente soltanto le configurazioni dello stesso banco. Lettura da HDD e da RAM, file piccoli e grandi, firma e cifratura hanno costi diversi. Il dato Dropbear riguarda SFTP amministrativo. Per OpenSSH SFTP dati sono disponibili le [prove funzionali e di isolamento](index.md#fixture-automatizzate). [Evidenze CESA e applicazioni](https://github.com/LoreXaI/Revival-OS/blob/main/docs/evidence/v1.0-rc25/README.md#cesa-and-application-crypto)
+
+## Download Station e aMule
+
+- **Recheck rTorrent con Samba AES-CCM in parallelo.** Nella qualifica del passaggio ad AF_ALG diretto sul Kirkwood, la mediana del recheck è passata da **23,13 a 27,22 MiB/s** su tre repliche bilanciate. Il caso con entrambe le applicazioni attive è ripreso nella [qualifica CESA RC25](rc25.md#cesa-sul-kirkwood).
+- **Download BitTorrent con padding.** La [fixture fisica RC25](rc25.md#padding-virtuale-di-download-station) misura **26.918.912 B di payload ricevuto** per **54.735.763 B di dimensione logica**. I 13 file reali occupano 26.814.926 B di contenuto. I contatori di banda includono il padding dei blocchi misti.
+- **Hash aMule.** Nel banco in RAM, il carico AICH + MD4 è passato da **26,44 a 41,49 MiB/s**, con CPU di processo da 33,23 a 11,38 ms/MiB. L'accelerazione riguarda le foglie AICH. La qualifica del pacchetto completo misura separatamente integrità e ciclo di vita. [Qualifica app](rc25.md#immagine-finale-e-aggiornamento-amule)
+
+## Diagnostica storage e standby
+
+La campagna fisica della **RC25 con rinnovo opportunistico** usa la root SHA-256 `edb7caf48a65d04d5d9a9634466f65dc568f60593f797cc2602dee4083ac21f3` su RAID1 a due membri. Salvo il confronto in quiete e il banco isolato, i valori qui sotto descrivono una raccolta passiva di 24 ore con 289 campioni validi, uno ogni 5 minuti.
+
+| Indicatore | Esito osservato |
+| --- | ---: |
+| Standby stimato per ciascun disco | 19 h 25 min, circa 81% della finestra |
+| Richieste SCSI per disco in 30 minuti di quiete a blocchi | 115 nella baseline → 54 nel collaudo con rinnovo opportunistico |
+| Acquisizioni SMART complete durante quella prova di quiete | 0 |
+| CPU media dell'intero NAS | 23,2% |
+| CPU attribuita al campionatore nella raccolta di 24 ore | circa 3,45% del core, di cui 2,25% cache e policy, 1,16% controlli energetici e 0,03% acquisizioni SMART |
+| Memoria disponibile mediana | circa 390 MiB |
+| Scritture complessive sul supporto USB | circa 133 MiB |
+
+Il banco isolato sullo stesso Kirkwood, svolto in una fase precedente della RC25 con 32 passaggi per variante, ha misurato **308 → 509 ms CPU** per campione dalla cache. A 30 secondi per ciclo, la differenza di 201 ms equivale a circa **0,67 punti percentuali di un core**. Questo è il costo aggiuntivo della modifica in quel banco. La tabella riporta invece il costo dell'intero campionatore e dell'intero sistema nella finestra osservata.
+
+Il banco ha osservato entrambi i dischi entrare in standby con il timer nativo di 30 minuti, restarvi almeno 99 secondi e risvegliarsi con I/O ordinario. La raccolta comprende il normale uso del NAS e una prova programmata SMART breve su ciascun membro. La durata dello standby è stimata dai campioni. Le scritture USB riguardano il sistema complessivo e il consumo elettrico resta da misurare con uno strumento dedicato. Il ciclo fisico completo di standby e ventola sulla revisione RC25 finale ha una [qualifica distinta](rc25.md#perimetro-della-qualifica).

@@ -1,0 +1,170 @@
+#!/bin/busybox sh
+set -uf
+umask 077
+# The LAN supervisor limits PATH to its initramfs applets; state checks use Buildroot tools.
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+
+root=${REVIVAL_FIXTURE_ROOT:-}
+bb=$root/bin/busybox
+lan=$root/etc/revival/network-event-lan
+policy=$root/var/lib/revival-state/network-uplink
+owned=$root/run/revival-uplink
+dns_file=$root/run/revival-uplink-resolv.conf
+resolver=$root/tmp/resolv.conf
+resolver_link=../run/revival-uplink-resolv.conf
+route_proto=240
+route_metric=4260
+event=${1:-}
+. "$root/etc/revival/network-common"
+
+report() { printf 'Revival network uplink: %s\n' "$*" >&2; }
+
+data_sftp() {
+    if [ -x "$root/usr/sbin/revival-sftp-data" ] && [ -f "$root/var/lib/revival-state/sftp-access.json" ]; then
+        "$root/usr/sbin/revival-sftp-data" "$1" || report 'could not reconcile SFTP file access'
+    fi
+}
+
+route_table() { "$bb" ip -4 route show; }
+change_route() {
+    "$bb" ip -4 route "$1" default via "$2" dev "$3" proto "$route_proto" metric "$route_metric"
+}
+
+remove_uplink() {
+    [ -f "$owned" ] || return 0
+    if [ "$("$bb" readlink "$resolver")" = "$resolver_link" ]; then
+        "$bb" rm "$resolver" || return 1
+    fi
+    "$bb" rm -f "$dns_file" || return 1
+    read -r owner_iface owner_gateway < "$owned" || return 1
+    if [ "$owner_gateway" != - ] && ! change_route del "$owner_gateway" "$owner_iface" 2>/dev/null; then
+        # A disappeared link or address may already have removed this route.
+        routes=$(route_table) || return 1
+        if printf '%s\n' "$routes" | "$bb" awk -v gw="$owner_gateway" -v iface="$owner_iface" \
+            -v metric="$route_metric" '$1=="default" && $2=="via" && $3==gw && $4=="dev" && $5==iface {
+                for (i=6; i<NF; i++) if ($i=="metric" && $(i+1)==metric) found=1
+            } END {exit !found}'; then
+            return 1
+        fi
+    fi
+    "$bb" rm "$owned"
+}
+
+on_link_gateway() {
+    local host_a host_b host_c host_d
+    split_ipv4 "$ip" || return 1
+    host_a=$a host_b=$b host_c=$c host_d=$d
+    valid_dhcp_address "$1" "$subnet" && [ "$1" != "$ip" ] &&
+        [ "$(( (host_a ^ ipa) & a | (host_b ^ ipb) & b | (host_c ^ ipc) & c | (host_d ^ ipd) & d ))" -eq 0 ]
+}
+
+install_uplink() {
+    local mode=dhcp gateway=- server candidate dns_servers= count=0 routes
+    "$root/usr/sbin/revival-state" require || return 1
+    if [ -e "$policy" ] || [ -L "$policy" ]; then
+        [ -f "$policy" ] && [ ! -L "$policy" ] &&
+            "$bb" ls -ldn "$policy" | "$bb" awk '$1=="-rw-------" && $3==0 && $4==0 {ok=1} END {exit !ok}' ||
+            { report 'expected a root-owned mode 0600 policy file'; return 1; }
+        if printf 'off\n' | "$bb" cmp -s - "$policy"; then return 0; fi
+        if ! printf 'dhcp\n' | "$bb" cmp -s - "$policy"; then
+            "$bb" awk 'NR==1 && NF==2 {ok=1} END {exit !(ok && NR==1)}' "$policy" &&
+                read -r gateway server < "$policy" &&
+                on_link_gateway "$gateway" && unicast_ipv4 "$server" && [ "$a.$b" != 169.254 ] ||
+                { report 'expected dhcp, off, or one on-link GATEWAY and DNS'; return 1; }
+            mode=manual
+            dns_servers=$server
+        fi
+    fi
+    if [ "$mode" = dhcp ]; then
+        for candidate in ${router:-}; do
+            if on_link_gateway "$candidate"; then gateway=$candidate; break; fi
+        done
+        for server in ${dns:-}; do
+            unicast_ipv4 "$server" && [ "$a.$b" != 169.254 ] || continue
+            case " $dns_servers " in *" $server "*) continue ;; esac
+            dns_servers="${dns_servers:+$dns_servers }$server"
+            count=$((count + 1))
+            [ "$count" -lt 3 ] || break
+        done
+    fi
+    [ "$gateway" != - ] || [ -n "$dns_servers" ] || return 0
+
+    [ ! -e "$resolver" ] && [ ! -L "$resolver" ] || { report 'resolver already configured'; return 1; }
+    if [ "$gateway" != - ]; then
+        routes=$(route_table) || return 1
+        if printf '%s\n' "$routes" | "$bb" awk '$1=="default" || $2=="default" {found=1} END {exit !found}'; then
+            report 'default route already configured'
+            return 1
+        fi
+        change_route add "$gateway" "$interface" || return 1
+    fi
+    if ! printf '%s %s\n' "$interface" "$gateway" > "$owned"; then
+        if [ "$gateway" != - ]; then change_route del "$gateway" "$interface"; fi
+        "$bb" rm -f "$owned"
+        return 1
+    fi
+    if [ -n "$dns_servers" ]; then
+        # Each word was validated as a unicast address with globbing disabled.
+        if ! printf 'nameserver %s\n' $dns_servers > "$dns_file" ||
+            ! "$bb" chmod 0644 "$dns_file" || ! "$bb" ln -s "$resolver_link" "$resolver"; then
+            remove_uplink
+            return 1
+        fi
+    fi
+    report "$mode options enabled on $interface"
+}
+
+if [ "$event" = supervise ]; then
+    if [ -x "$root/usr/libexec/revival/network-change" ] &&
+        { [ -e "$root/var/lib/revival-state/network-static" ] || [ -L "$root/var/lib/revival-state/network-static" ]; }; then
+        "$root/usr/libexec/revival/network-native" boot &
+        child=$!
+        stop_requested=
+        trap 'stop_requested=1; kill -TERM "$child" 2>/dev/null || :' HUP INT TERM
+        if wait "$child"; then exit 0; fi
+        if [ -n "$stop_requested" ]; then
+            wait "$child" 2>/dev/null || :
+            exit 0
+        fi
+        report 'static network unavailable; trying DHCP'
+    fi
+    # Run the existing LAN supervisor and clean up even if udhcpc exits without a deconfig event.
+    REVIVAL_P1_SSH_MANAGER=1 "$bb" sh "$root/sbin/firstboot-network" &
+    child=$!
+    trap 'kill -TERM "$child" 2>/dev/null || :' HUP INT TERM
+    status=0
+    wait "$child" || status=$?
+    if kill -0 "$child" 2>/dev/null; then wait "$child" || :; fi
+    data_sftp stop
+    remove_uplink || report 'could not clean up the owned default route'
+    exit "$status"
+fi
+
+case "${interface:-}:${REVIVAL_NETWORK_INTERFACE:-}:${REVIVAL_NETWORK_PROTOCOL:-}" in
+    eth0:eth0:dhcp|eth1:eth1:dhcp) ;;
+    *) exec "$bb" sh "$lan" "$@" ;;
+esac
+
+case "$event" in
+    bound|renew|deconfig|nak|leasefail)
+        cleaned=1
+        previous=
+        if [ -r "$root/run/interface" ]; then
+            IFS= read -r previous < "$root/run/interface" || previous=
+        fi
+        remove_uplink || { report 'could not clean up the owned default route'; cleaned=0; }
+        "$bb" sh "$lan" "$@" || exit "$?"
+        current=
+        if [ -r "$root/run/interface" ]; then
+            IFS= read -r current < "$root/run/interface" || current=
+        fi
+        if [ "$previous" != "$current" ]; then
+            if [ -n "$previous" ]; then data_sftp stop; fi
+            if [ -n "$current" ]; then data_sftp start; fi
+        fi
+        case "$event:$cleaned" in
+            bound:1|renew:1) install_uplink || report 'leaving the DHCP connection LAN-only' ;;
+        esac
+        ;;
+    *) exec "$bb" sh "$lan" "$@" ;;
+esac

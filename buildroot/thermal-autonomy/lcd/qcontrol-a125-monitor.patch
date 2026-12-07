@@ -1,0 +1,282 @@
+--- a/a125.c
++++ b/a125.c
+@@ -24,8 +24,11 @@
+ #include <lualib.h>
+ #include <lauxlib.h>
+ #include <poll.h>
++#include <signal.h>
++#include <time.h>
+ #include <pthread.h>
+ #include <stdio.h>
++#include <stdint.h>
+ #include <stdlib.h>
+ #include <string.h>
+ #include <sys/ioctl.h>
+@@ -39,6 +42,8 @@
+ static int serial;
+ static int serial_exclusive;
+ static char *phase_device;
++static int monitor_active, monitor_failed, monitor_drawn;
++static volatile sig_atomic_t monitor_stop;
+ static struct termios oldtio, newtio;
+ static pthread_t a125_thread;
+ static int a125_detected = 0;
+@@ -46,47 +51,23 @@
+ 
+ static int serial_read(unsigned char *buf, int len)
+ {
+-	int err, got = 0;
+-	static int empty_count = 0;
++	int got = 0;
+ 
+-	while (len > 0) {
+-		errno = 0;
+-		err = read(serial, buf, len);
+-		if (err >= 0) {
+-			if (err > len)
+-				err = len;
+-			got += err;
+-			buf[err] = 0;
+-			buf += err;
+-			len -= err;
+-			empty_count = 0;
+-		} else if (errno == EAGAIN) {
+-			struct pollfd p = {
+-				.fd = serial,
+-				.events = POLLIN,
+-				.revents = 0
+-			};
+-
+-			empty_count++;
+-			if (empty_count == 5)
+-				print_log(LOG_WARNING,
+-"Contradicting information about data available to be read from A125 LCD.\n"
+-"Please make sure nothing else is reading things there.");
+-			/* as we are doing non-blocking read,
+-			  wait till something is there.
+-			  (If we did not care to detect something eating our
+-			  input, we could just do blocking read, though) */
+-			do {
+-				err = poll(&p, 1, -1);
+-			} while (err < 0 && errno == EAGAIN);
+-			continue;
++	while (got < len) {
++		ssize_t count = read(serial, buf + got, len - got);
++		if (count > 0) {
++			got += count;
++		} else if (count < 0 && errno == EINTR) {
++			if (monitor_stop)
++				return -1;
++		} else if (count < 0 && errno == EAGAIN) {
++			struct pollfd waiting = { .fd = serial, .events = POLLIN };
++			int ready = poll(&waiting, 1, monitor_active ? 200 : -1);
++			if (monitor_stop || ready == 0 || (ready > 0 && !(waiting.revents & POLLIN)))
++				return -1;
++			if (ready < 0 && errno != EINTR)
++				return -1;
+ 		} else {
+-			print_log(LOG_ERR, "Error reading from A125: %s",
+-				strerror(errno));
+-			return err;
+-		}
+-		if (err == 0) {
+-			print_log(LOG_ERR, "EOF from A125????");
+ 			a125_detected = -2;
+ 			return -1;
+ 		}
+@@ -138,6 +119,8 @@
+ 		if (err < 0)
+ 			return -1;
+ 		state = buf[0]*256+buf[1];
++		if (monitor_active && state > 3)
++			return -1;
+ 		if (a125_detected == 0) {
+ 			a125_detected = 1;
+ 		} else {
+@@ -287,6 +270,30 @@
+ }
+ 
+ 
++static int a125_probe(void)
++{
++	unsigned char response[4];
++	size_t received = 0;
++
++	while (received < sizeof(response)) {
++		struct pollfd waiting = { .fd = serial, .events = POLLIN };
++		ssize_t count;
++
++		/* Four bytes at most, so even a fragmented reply is bounded. */
++		if (poll(&waiting, 1, 225) != 1 || !(waiting.revents & POLLIN))
++			return -1;
++		count = read(serial, response + received, sizeof(response) - received);
++		if (count <= 0)
++			return -1;
++		received += count;
++	}
++	if (response[0] != 0x53 || response[1] != 0x05 || response[2] || response[3] > 3)
++		return -1;
++	button_state = response[3];
++	a125_detected = 1;
++	return 0;
++}
++
+ static int a125_power_phase(int argc, const char **argv)
+ {
+ 	static const struct {
+@@ -301,8 +308,7 @@
+ 		{ "rebooting",           "Riavvio",         "Attendere..." },
+ 		{ "error",               "Errore arresto",  "Non spegnere" },
+ 	};
+-	unsigned char response[4];
+-	size_t slot, received = 0;
++	size_t slot;
+ 	int result = -1;
+ 
+ 	if (argc != 1)
+@@ -315,22 +321,11 @@
+ 
+ 	if (serial_open(phase_device, 1) < 0)
+ 		return -1;
+-	while (received < sizeof(response)) {
+-		struct pollfd waiting = { .fd = serial, .events = POLLIN };
+-		ssize_t count;
+-
+-		/* Four bytes at most, so even a fragmented reply is bounded. */
+-		if (poll(&waiting, 1, 225) != 1 || !(waiting.revents & POLLIN))
+-			goto done;
+-		count = read(serial, response + received, sizeof(response) - received);
+-		if (count <= 0)
+-			goto done;
+-		received += count;
+-	}
+-	if (response[0] != 0x53 || response[1] != 0x05)
++	if (a125_probe() < 0)
+ 		goto done;
+ 	if (a125_line(0, banners[slot].top) != 20 ||
+ 	    a125_line(1, banners[slot].bottom) != 20 ||
++	    a125_backlight(1, (const char *[]){"on"}) != 3 ||
+ 	    tcdrain(serial) < 0)
+ 		goto done;
+ 	result = 0;
+@@ -378,11 +373,120 @@
+ 	return serial_write(code, 2);
+ }
+ 
++static void stop_monitor(int signal_number UNUSED)
++{
++	monitor_stop = 1;
++}
++
++static int lcd_text(const char *text)
++{
++	return strlen(text) <= 16 &&
++	       strspn(text, " !\"#$%&'()*+,-./0123456789:;<=>?@"
++	                    "ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~") == strlen(text);
++}
++
++/* The monitor's private Lua program is the only caller while the port is open. */
++static int a125_monitor_panel(int argc, const char **argv)
++{
++	if (!monitor_active)
++		return -1;
++	if (argc != 2 || !lcd_text(argv[0]) || !lcd_text(argv[1]) ||
++	    a125_line(0, argv[0]) != 20 || a125_line(1, argv[1]) != 20 ||
++	    tcdrain(serial) < 0) {
++		monitor_failed = 1;
++	} else {
++		monitor_drawn = 1;
++	}
++	return 0;
++}
++
++static int a125_monitor_backlight(int argc, const char **argv)
++{
++	if (!monitor_active)
++		return -1;
++	if (a125_backlight(argc, argv) != 3 || tcdrain(serial) < 0)
++		monitor_failed = 1;
++	return 0;
++}
++
++static int64_t milliseconds(void)
++{
++	struct timespec now;
++	if (clock_gettime(CLOCK_MONOTONIC, &now) < 0)
++		return -1;
++	return (int64_t)now.tv_sec * 1000 + now.tv_nsec / 1000000;
++}
++
++static int a125_monitor(int argc, const char **argv UNUSED)
++{
++	struct sigaction action = { .sa_handler = stop_monitor }, term;
++	int64_t next = 0;
++	int result = -1;
++
++	if (argc != 0 || sigemptyset(&action.sa_mask) < 0 ||
++	    sigaction(SIGTERM, &action, &term) < 0)
++		return -1;
++	if (serial_open(phase_device, 1) < 0)
++		goto restore;
++	if (a125_probe() < 0 || a125_backlight(1, (const char *[]){"on"}) != 3)
++		goto close_monitor;
++
++	monitor_active = 1;
++	while (!monitor_stop) {
++		int64_t now = milliseconds();
++		if (now < 0)
++			goto close_monitor;
++		if (now >= next) {
++			monitor_drawn = 0;
++			if (call_function("lcd_refresh", "") < 0 || monitor_failed)
++				goto close_monitor;
++			if (monitor_drawn && call_function("lcd_drawn", "") < 0)
++				goto close_monitor;
++			next = now + 300;
++		}
++		struct pollfd waiting = { .fd = serial, .events = POLLIN };
++		int ready = poll(&waiting, 1, (int)(next - now));
++		if (ready < 0 && errno != EINTR)
++			goto close_monitor;
++		if (ready > 0) {
++			if (!(waiting.revents & POLLIN))
++				goto close_monitor;
++			a125_read_serial_events();
++			if (a125_detected < 0)
++				goto close_monitor;
++			/* A button edge can request a different page immediately. */
++			next = 0;
++		}
++	}
++	result = 0;
++
++close_monitor:
++	monitor_active = 0;
++	serial_close();
++restore:
++	sigaction(SIGTERM, &term, NULL);
++	if (result < 0)
++		print_log(LOG_ERR, "a125: Monitor failed to probe or update the panel");
++	return result;
++}
++
+ static int a125_init(int argc, const char **argv)
+ {
+ 	int err;
+ 	const char *devicename;
+ 
++	if (argc == 2 && !strcmp(argv[0], "monitor-only")) {
++		if (phase_device)
++			return -1;
++		phase_device = strdup(argv[1]);
++		if (!phase_device)
++			return -1;
++		if (register_command("lcd-panel", "Draw two LCD lines", "", a125_monitor_panel) < 0 ||
++		    register_command("lcd-backlight", "Set LCD backlight", "on|off",
++				     a125_monitor_backlight) < 0)
++			return -1;
++		return register_command("lcd-monitor", "Monitor LCD state and controls", "", a125_monitor);
++	}
+ 	if (argc == 2 && !strcmp(argv[0], "power-phase-only")) {
+ 		if (phase_device)
+ 			return -1;

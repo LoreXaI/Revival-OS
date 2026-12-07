@@ -1,0 +1,25 @@
+#!/bin/sh
+# Stage the verified, opt-in A125 display and status hooks in an offline root.
+set -eu
+[ "$#" -eq 2 ] || { printf '%s\n' 'Usage: install-lcd.sh STAGED_ROOT QCONTROL_ARM' >&2; exit 2; }
+target=$(realpath -e -- "$1")
+arm=$(realpath -e -- "$2")
+[ "$target" != / ] && test -f "$arm"
+readelf -h "$arm" | grep -Eq 'Machine:[[:space:]]+ARM'
+here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+runtime=$target/usr/libexec/revival/chassis
+install -D -m 0755 "$arm" "$runtime/qcontrol-lcd"
+for entry in lcd-worker lcd-phase; do
+    install -D -m 0755 "$here/$entry" "$runtime/$entry"
+done
+for entry in lcd-hardware.sh a125-power.lua a125-monitor.lua; do
+    install -D -m 0644 "$here/$entry" "$runtime/$entry"
+done
+for entry in S29revival-lcd S99revival-lcd-ready; do
+    install -D -m 0755 "$here/$entry" "$target/etc/init.d/$entry"
+done
+if [ -x "$target/usr/sbin/revivalctl" ]; then
+    config=$target/usr/libexec/revival/config
+    install -D -m 0644 "$here/domain.json" "$config/domains/lcd.json"
+    install -D -m 0755 "$here/config-adapter" "$config/adapters/lcd"
+fi

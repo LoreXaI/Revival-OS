@@ -1,0 +1,15 @@
+{
+  "title": "Ventola e chassis",
+  "description": "La modifica vale dal prossimo avvio. Il profilo adattivo mantiene l’isteresi e torna al massimo in caso di anomalia.",
+  "fields": [
+    {"key": "profile", "label": "Profilo all’avvio", "type": "string", "options": ["fan-only", "observe", "indicators", "adaptive"], "option_labels": ["Ventola al massimo", "Ventola al massimo e lettura PIC", "Ventola al massimo e segnalazioni", "Ventola adattiva"]},
+    {"key": "low_soc", "label": "Low · SoC (°C)", "type": "integer", "min": 1, "max": 50, "legacy_default": 35},
+    {"key": "low_hdd", "label": "Low · dischi (°C)", "type": "integer", "min": 1, "max": 40, "legacy_default": 27},
+    {"key": "medium_soc", "label": "Medium · SoC (°C)", "type": "integer", "min": 1, "max": 50, "legacy_default": 38},
+    {"key": "medium_hdd", "label": "Medium · dischi (°C)", "type": "integer", "min": 1, "max": 40, "legacy_default": 30},
+    {"key": "high_soc", "label": "High · SoC (°C)", "type": "integer", "min": 1, "max": 50, "legacy_default": 44},
+    {"key": "high_hdd", "label": "High · dischi (°C)", "type": "integer", "min": 1, "max": 40, "legacy_default": 35},
+    {"key": "full_soc", "label": "Full · SoC (°C)", "type": "integer", "min": 1, "max": 50, "legacy_default": 50},
+    {"key": "full_hdd", "label": "Full · dischi (°C)", "type": "integer", "min": 1, "max": 40, "legacy_default": 40}
+  ]
+}

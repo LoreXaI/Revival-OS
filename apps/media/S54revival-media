@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+case "$#:${1:-}" in
+    1:start) exec /usr/sbin/revival-media boot ;;
+    1:stop) exec /usr/sbin/revival-media shutdown ;;
+    1:status) exec /usr/sbin/revival-media status ;;
+    *) exit 2 ;;
+esac

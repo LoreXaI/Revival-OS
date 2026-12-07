@@ -1,0 +1,50 @@
+#!/bin/sh
+set -eu
+
+domain=storage-protection
+. /usr/libexec/revival/config/platform.sh
+
+policy=$state/storage-protection
+tool=/usr/libexec/revival/storage-protection
+fields='automatic_shutdown critical_temperature drive_1 drive_2 drive_3 drive_4'
+defaults='v1 false 55 - - - -'
+
+read_policy() {
+    if policy_present "$policy"; then
+        single_policy_line "$policy" 384
+    else
+        printf '%s\n' "$defaults"
+    fi
+}
+
+candidate() {
+    local values
+    values=$(config_records $fields) || config_invalid 'Impostazioni protezione non valide.'
+    record=$(printf 'v1 %s\n' "$(printf '%s\n' "$values" | paste -sd ' ' -)")
+    printf '%s\n' "$record" | "$tool" validate || config_invalid 'Usa una soglia di 45–60 °C e ID distinti nel formato ID:temperatura.'
+}
+
+case "$#:${1:-}" in
+    1:validate) candidate ;;
+    1:read)
+        require_state
+        current=$(read_policy) || exit 1
+        printf '%s\n' "$current" | "$tool" validate || config_fail 'Configurazione protezione non valida.'
+        digest=$(printf '%s\n' "$current" | sha256sum)
+        set -f
+        set -- $current
+        printf '@native\t%s\nautomatic_shutdown\t%s\ncritical_temperature\t%s\ndrive_1\t%s\ndrive_2\t%s\ndrive_3\t%s\ndrive_4\t%s\n' \
+            "${digest%% *}" "$2" "$3" "$4" "$5" "$6" "$7"
+        ;;
+    1:apply)
+        require_state
+        current=$(read_policy) || exit 1
+        printf '%s\n' "$current" | expect_native
+        candidate
+        stage_policy
+        printf '%s\n' "$record" >"$staging"
+        commit_policy "$policy" || config_fail 'Salvataggio protezione non riuscito.'
+        "$tool" evaluate || :
+        ;;
+    *) config_invalid 'Operazione non valida.' ;;
+esac

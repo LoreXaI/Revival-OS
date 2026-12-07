@@ -1,0 +1,576 @@
+#!/bin/sh
+set -eu
+umask 077
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+
+data=/srv/revival/torrents
+policy=/etc/revival/rtorrent-uuid
+runtime=/run/revival-rtorrent
+session=/var/lib/revival-state/rtorrent/session
+autostart=/var/lib/revival-state/rtorrent-autostart
+record=$runtime/managed.pid
+jail=$runtime/jail
+control=$runtime/control
+scgi=
+mounts=
+
+fail() {
+    printf 'Revival rTorrent: %s\n' "$1" >&2
+    exit 1
+}
+
+runtime_mounted() {
+    awk -v session="$runtime/session" -v root="$jail" '
+        $5==session || $5==root || index($5,root "/")==1 {found=1}
+        END {exit !found}
+    ' /proc/self/mountinfo
+}
+
+make_runtime() {
+    [ ! -L "$runtime" ] || fail 'invalid runtime directory'
+    mkdir -p -m 0711 "$runtime"
+    ls -ldn "$runtime" | awk '$1=="drwx--x--x" && $3==0 && $4==0 {ok=1} END {exit !ok}' ||
+        fail 'runtime directory must be root:root mode 0711'
+}
+
+proc_start() {
+    local stat
+    case "$1" in ''|0|*[!0-9]*) return 1 ;; esac
+    IFS= read -r stat 2>/dev/null <"/proc/$1/stat" || return 1
+    set -- ${stat##*) }
+    [ "$#" -ge 20 ] && [ "$1" != Z ] || return 1
+    printf '%s\n' "${20}"
+}
+
+owned_supervisor() {
+    local extra
+    [ -f "$record" ] && [ ! -L "$record" ] &&
+        read -r supervisor generation client client_generation dht_address dht_port extra <"$record" &&
+        [ -z "$extra" ] && [ -n "$generation" ] && [ "$generation" = "$(proc_start "$supervisor")" ]
+}
+
+managed_running() {
+    owned_supervisor && [ -n "$client_generation" ] &&
+        [ "$client_generation" = "$(proc_start "$client")" ] &&
+        [ "/proc/$client/exe" -ef /usr/bin/rtorrent ] && [ -f "$jail$runtime/session/rtorrent.lock" ]
+}
+
+client_owns_socket() {
+    local fd
+    case "$1" in ''|0|*[!0-9]*) return 1 ;; esac
+    for fd in /proc/"$client"/fd/*; do
+        if [ "$(readlink "$fd")" = "socket:[$1]" ]; then return 0; fi
+    done
+    return 1
+}
+
+managed_ready() {
+    local inodes inode
+    managed_running || return 1
+    [ -n "$dht_address$dht_port" ] || return 0
+    . /usr/lib/revival/config-data-policy.sh
+    policy_uint "$dht_port" 65535 && [ "$dht_port" -ge 1024 ] || return 1
+    inodes=$(policy_torrent_socket_inodes "$dht_address" "$dht_port" "$dht_port" udp yes) || return 1
+    for inode in $inodes; do
+        if client_owns_socket "$inode"; then return 0; fi
+    done
+    return 1
+}
+
+stop_worker() {
+    local pid=$1 generation=$2 second
+    [ "$generation" = "$(proc_start "$pid")" ] || return 0
+    kill -TERM "$pid" 2>/dev/null || return 0
+    for second in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do
+        [ "$generation" = "$(proc_start "$pid")" ] || return 0
+        sleep 1
+    done
+    [ "$generation" != "$(proc_start "$pid")" ]
+}
+
+manage() {
+    [ "$(id -u)" = 0 ] || fail 'root required'
+    if [ "$#:${1:-}" = 2:config-owns-peer-socket ]; then
+        managed_running && client_owns_socket "$2"
+        return
+    fi
+    [ "$#" -eq 1 ] || fail 'expected {start|stop|status|recover}'
+    local protected_action= resume_marker=/run/revival-storage-protection/resume-rtorrent
+    storage_guard() { return 1; }
+    if [ -r /usr/lib/revival/storage-protection.sh ]; then
+        . /usr/lib/revival/storage-protection.sh
+    fi
+    case "$1" in
+        storage-pause) protected_action=pause; set -- stop ;;
+        storage-resume) protected_action=resume; set -- start ;;
+    esac
+    case "$1" in
+        network-status)
+            . /usr/lib/revival/rtorrent-network.sh
+            torrent_network_status
+            return
+            ;;
+        crypto-status)
+            running=false requested=null available=false
+            if managed_running; then
+                running=true
+                requested=$(tr '\000' '\n' <"/proc/$client/environ" |
+                    awk '$0=="REVIVAL_LIBTORRENT_CESA=0" {print "false"}
+                         $0=="REVIVAL_LIBTORRENT_CESA=1" {print "true"}') || requested=null
+                case "$requested" in true|false) ;; *) requested=null ;; esac
+            fi
+            if grep -Eq '^driver[[:space:]]*:[[:space:]]*mv-sha1$' /proc/crypto; then available=true; fi
+            printf '{"running":%s,"requested":%s,"driver_available":%s}\n' "$running" "$requested" "$available"
+            return
+            ;;
+        config-active)
+            if managed_running; then
+                printf '%s\n' managed
+            elif owned_supervisor || runtime_mounted || [ -e "$record" ] || pidof rtorrent >/dev/null; then
+                fail 'rTorrent ownership is unclear'
+            else
+                return 3
+            fi
+            return 0
+            ;;
+        status)
+            if managed_ready; then
+                printf '%s\n' 'Revival rTorrent managed instance running'
+                return 0
+            fi
+            if managed_running; then fail 'managed DHT listener is unavailable'; fi
+            printf '%s\n' 'Revival rTorrent managed instance stopped'
+            return 1
+            ;;
+        start|recover)
+            if [ -e /var/lib/revival-state/storage-layout-hold ] || [ -L /var/lib/revival-state/storage-layout-hold ]; then
+                if [ "$1" = recover ]; then return 3; fi
+                fail 'volume smontato per preparazione dischi'
+            fi
+            if [ ! -e "$autostart" ] && [ ! -L "$autostart" ]; then
+                if [ "$1" = recover ]; then return 3; fi
+                return 0
+            fi
+            ;;
+        stop)
+            if [ ! -e "$runtime" ] && [ ! -L "$runtime" ] && [ ! -e "$resume_marker" ]; then return 0; fi
+            ;;
+        *) fail 'expected {start|stop|status|recover}' ;;
+    esac
+    make_runtime
+    exec 8>"$runtime/manage.lock"
+    flock -n 8 || fail 'another managed lifecycle operation is active'
+    if [ "$1" != stop ] && storage_guard && [ "$protect_p2p" = 1 ]; then
+        if [ "$1" = recover ]; then return 3; fi
+        fail 'servizio sospeso dalla protezione storage'
+    fi
+    case "$protected_action" in
+        pause)
+            storage_guard && [ "$protect_p2p" = 1 ] && owned_supervisor || return 0
+            : >"$resume_marker"
+            ;;
+        resume)
+            storage_guard && [ "$protect_p2p" = 0 ] && [ -f "$resume_marker" ] || return 0
+            ;;
+    esac
+    if [ -r /usr/lib/revival/service-recovery.sh ]; then
+        . /usr/lib/revival/service-recovery.sh
+    else
+        recovery_arm() { :; }
+        recovery_disarm() { :; }
+        recovery_claim() { return 3; }
+    fi
+    if [ "$1" = stop ]; then
+        recovery_disarm
+        if owned_supervisor; then
+            stop_worker "$supervisor" "$generation" || fail 'orderly stop did not complete'
+        fi
+        if [ -f "$record" ]; then
+            runtime_mounted && fail 'managed runtime mounts remain after stop'
+            rm -f "$record"
+        fi
+        if [ "$protected_action" != pause ]; then rm -f -- "$resume_marker"; fi
+        return 0
+    fi
+    if [ "$1" = recover ]; then
+        owned_supervisor && return 3
+        runtime_mounted && fail 'managed runtime mounts remain after crash'
+        recovery_claim managed || return "$?"
+    fi
+    if managed_running; then
+        managed_ready || fail 'managed DHT listener is unavailable'
+        if [ "$protected_action" = resume ]; then rm -f -- "$resume_marker"; fi
+        return 0
+    fi
+    if owned_supervisor; then fail 'managed instance is already starting or stopping'; fi
+    nohup /usr/sbin/revival-rtorrent managed </dev/null >/dev/null 2>&1 8>&- &
+    worker=$!
+    worker_generation=$(proc_start "$worker") || fail 'managed launch failed'
+    for second in 1 2 3 4 5; do
+        if managed_ready; then break; fi
+        [ "$worker_generation" = "$(proc_start "$worker")" ] || fail 'managed launch prerequisites failed'
+        sleep 1
+    done
+    if managed_ready; then
+        if [ "$1" = recover ]; then return 10; fi
+        recovery_arm managed
+        if [ "$protected_action" = resume ]; then rm -f -- "$resume_marker"; fi
+        return
+    fi
+    stop_worker "$worker" "$worker_generation" || fail 'managed launch timed out and worker is still active'
+    fail 'managed startup timed out before readiness (including the configured DHT socket)'
+}
+
+if [ "${0##*/}" = S53revival-rtorrent ]; then
+    manage "$@"
+    exit
+fi
+
+operation=${1:-}
+case "$#:$operation" in
+    1:managed) [ "$(id -u)" = 0 ] || fail 'root required' ;;
+    2:run|2:production)
+        seconds=$2
+        case "$seconds" in ''|*[!0-9]*) fail 'expected a duration in seconds' ;; esac
+        [ "${#seconds}" -le 4 ] && [ "$seconds" -ge 1 ] && [ "$seconds" -le 3600 ] ||
+            fail 'duration must be between 1 and 3600 seconds'
+        [ "$(id -u)" = 0 ] && [ -t 0 ] && [ -t 1 ] || fail 'run as root in an interactive terminal'
+        ;;
+    *) printf 'Usage: %s {run|production} SECONDS\n' "$0" >&2; exit 2 ;;
+esac
+[ -x /usr/bin/rtorrent ] && [ -f /etc/revival/rtorrent.rc ] || fail 'rTorrent overlay is incomplete'
+
+/usr/sbin/revival-state require
+if [ "$operation" = managed ]; then
+    [ -f "$autostart" ] && [ ! -L "$autostart" ] &&
+        ls -ldn "$autostart" | awk '$1=="-rw-------" && $2==1 && $3==0 && $4==0 && $5==7 {ok=1} END {exit !ok}' &&
+        printf '%s\n' enable | cmp -s - "$autostart" || fail 'managed launch requires an enabled root-owned mode 0600 rtorrent-autostart'
+fi
+
+make_runtime
+[ ! -L "$runtime/session" ] && [ ! -L "$jail" ] || fail 'invalid runtime directory'
+exec 9>"$runtime/lock"
+flock -n 9 || fail 'an rTorrent launch is already active'
+if runtime_mounted; then fail 'an rTorrent runtime mount is already active'; fi
+
+root_mm=$(awk '$4 == "/" && $5 == "/" {print $3}' /proc/self/mountinfo)
+root_sys=$(readlink -f "/sys/dev/block/$root_mm")
+system_disk=${root_sys%/*}
+
+mount_device() {
+    awk -v target="$data" -v downloads="$downloads" -v external="$1" '
+    function option(name) { return $6 ~ ("(^|,)" name "(,|$)") }
+    $5 == target {
+        seen++
+        if ($4=="/" && option("rw") && (!external || (option("nosuid") && option("nodev") && option("noexec"))))
+            for (i=7; i<=NF; i++)
+                if ($i=="-" && $(i+1)=="ext4" &&
+                    (external || $(i+3) !~ /(^|,)(norecovery|noload)(,|$)/)) device=$3
+    }
+    (external && index($5,target "/")==1) ||
+        (!external && ($5==downloads || index($5,downloads "/")==1)) { nested=1 }
+    END { if (seen==1 && !nested) print device }
+    ' /proc/self/mountinfo
+}
+
+valid_uuid() { printf '%s\n' "$1" | grep -Eq '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$'; }
+
+check_ext4_uuid() {
+    signature=$(blkid "$1") || fail 'download filesystem unavailable'
+    case " $signature " in *" UUID=\"$2\" "*) ;; *) fail 'download UUID mismatch' ;; esac
+}
+
+check_disk() {
+    downloads=$data/downloads
+    [ -f "$policy" ] || fail 'no download volume configured'
+    uuid=$(cat "$policy")
+    valid_uuid "$uuid" || fail 'invalid download UUID'
+    data_mm=$(mount_device 1)
+    [ -n "$data_mm" ] || fail 'mount the dedicated ext4 download volume with rw,nosuid,nodev,noexec'
+    if awk '$5 == "/srv/revival/data" && $6 !~ /(^|,)ro(,|$)/ {found=1} END {exit !found}' /proc/self/mountinfo; then
+        fail 'the existing data volume must stay read-only'
+    fi
+    data_sys=$(readlink -f "/sys/dev/block/$data_mm")
+    case "$data_sys" in
+        "$system_disk"|"$system_disk"/*) fail 'downloads must be on a separate physical disk' ;;
+        /sys/devices/virtual/*) fail 'the download volume must be a direct block device' ;;
+        /sys/devices/*) ;;
+        *) fail 'download block device unavailable' ;;
+    esac
+    device=/dev/${data_sys##*/}
+    [ -b "$device" ] || fail 'download block device unavailable'
+    check_ext4_uuid "$device" "$uuid"
+    if metadata=$(LC_ALL=C mdadm --examine "$device" 2>&1); then
+        fail 'the download device has RAID metadata'
+    fi
+    case "$metadata" in
+        *"No md superblock detected on $device."*) ;;
+        *) fail 'could not verify the download device for RAID metadata' ;;
+    esac
+}
+
+check_raid() {
+    data=/srv/revival/data
+    policy=/var/lib/revival-state/rtorrent-raid
+    session=/var/lib/revival-state/rtorrent/production-session
+    [ -f "$policy" ] && [ ! -L "$policy" ] || fail 'production download volume disabled'
+    ls -ldn "$policy" | awk '$1 == "-rw-------" && $3 == 0 {ok=1} END {exit !ok}' ||
+        fail 'rtorrent-raid must be a root-owned mode 0600 file'
+    awk 'NR==1 && NF==3 {ok=1} END {exit !(ok && NR==1)}' "$policy" ||
+        fail 'expected MD_UUID EXT4_UUID DIRECTORY'
+    read -r array_uuid uuid subdir < "$policy" || fail 'could not read production policy'
+    printf '%s\n' "$array_uuid" | grep -Eq '^[0-9a-f]{8}(:[0-9a-f]{8}){3}$' &&
+        valid_uuid "$uuid" && printf '%s\n' "$subdir" | grep -Eq '^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$' ||
+        fail 'invalid UUID or directory in production policy'
+    downloads=$data/$subdir
+    md=/sys/class/block/md0
+    [ -b /dev/md0 ] && [ -r "$md/md/array_state" ] || fail 'md0 unavailable'
+    case "$(cat "$md/md/array_state")" in
+        clean|active|active-idle) ;;
+        *) fail 'md0 is not writable' ;;
+    esac
+    [ "$(cat "$md/md/level")" = raid1 ] && [ "$(cat "$md/md/raid_disks")" = 2 ] &&
+        [ "$(cat "$md/md/sync_action")" = idle ] && [ "$(cat "$md/md/degraded")" = 0 ] ||
+        fail 'md0 must be a complete idle RAID1'
+    metadata=$(mdadm --detail --export /dev/md0) || fail 'could not identify md0'
+    printf '%s\n' "$metadata" | grep -Fxq "MD_UUID=$array_uuid" || fail 'MD UUID mismatch'
+    check_ext4_uuid /dev/md0 "$uuid"
+    count=0
+    for member in "$md/slaves/"*; do
+        [ -e "$member" ] || fail 'md0 members unavailable'
+        member_sys=$(readlink -f "$member")
+        case "$member_sys" in
+            "$system_disk"|"$system_disk"/*|*/usb[0-9]*/*|/sys/devices/virtual/*)
+                fail 'md0 members must be physical non-USB data disks' ;;
+            /sys/devices/*) ;;
+            *) fail 'md0 member unavailable' ;;
+        esac
+        count=$((count+1))
+    done
+    [ "$count" = 2 ] || fail 'expected two md0 members'
+    raid_device=$(cat "$md/dev")
+    [ "$(mount_device 0)" = "$raid_device" ] || fail 'expected the exact writable md0 ext4 at /srv/revival/data'
+}
+
+case "$operation" in
+    run) check_disk ;;
+    production) check_raid ;;
+    managed)
+        /usr/sbin/revival-raid-read-write status || fail 'an owned writable RAID mount is required'
+        check_raid
+        ;;
+esac
+
+settings=
+download_default=$downloads
+if [ "$operation" != run ]; then
+    . /usr/lib/revival/config-data-policy.sh
+fi
+if [ "$operation" = managed ]; then
+    state=/var/lib/revival-state
+    settings_file=$state/rtorrent-settings
+    preferences_file=$state/rtorrent-preferences
+    values_file=$(mktemp "$runtime/settings.XXXXXXXX")
+    if ! policy_torrent_read "$settings_file" "$values_file" ||
+        ! policy_torrent_preferences_read "$preferences_file" "$values_file"; then
+        rm -f -- "$values_file"
+        fail 'invalid persistent rTorrent settings'
+    fi
+    rm -- "$values_file"
+    address=$(policy_torrent_bind_address) || fail 'the selected rTorrent interface has no active LAN lease'
+    policy_torrent_peer_range "$address" || fail 'the rTorrent peer interval is reserved or already in use'
+    policy_torrent_dht_port "$address" || fail 'the rTorrent DHT UDP port is in use or could not be verified'
+    session=$(policy_torrent_session "$state") || fail 'invalid managed session directory'
+    if policy_exists "$settings_file" || policy_exists "$preferences_file"; then settings=managed; fi
+    if [ -n "$torrent_subdir" ]; then download_default=$downloads/$torrent_subdir; fi
+else
+    . /etc/revival/network-common
+    read -r iface address mode extra < /run/interface
+    case "$iface:$mode:$extra" in eth0:dhcp:|eth1:dhcp:|eth0:static:|eth1:static:) ;; *) fail 'LAN interface unavailable' ;; esac
+    unicast_ipv4 "$address"
+fi
+uid=$(id -u revival)
+gid=$(id -g revival)
+[ "$uid" -ne 0 ] || fail 'the rTorrent account must be unprivileged'
+[ -d "$downloads" ] && [ "$(readlink -f "$downloads")" = "$downloads" ] &&
+    su -s /bin/sh revival -c 'test -w "$1"' revival-rtorrent "$downloads" ||
+    fail 'the dedicated downloads directory must be writable by revival'
+
+[ ! -L "${session%/*}" ] && [ ! -L "$session" ] || fail 'invalid session directory'
+if [ ! -e "$session" ]; then
+    mkdir -p "${session%/*}"
+    install -d -m 0700 -o "$uid" -g "$gid" "$session"
+fi
+ls -ldn "$session" | awk -v u="$uid" -v g="$gid" '
+    $1 == "drwx------" && $3 == u && $4 == g {ok=1} END {exit !ok}
+' || fail 'invalid session ownership or permissions'
+
+attach() {
+    destination=$1
+    shift
+    mount "$@" "$destination"
+    mounts="$destination $mounts"
+}
+
+cleanup() {
+    status=$?
+    released=yes
+    trap - EXIT
+    for mounted in $mounts; do
+        if ! umount "$mounted"; then
+            printf 'Revival rTorrent: could not release %s\n' "$mounted" >&2
+            status=1
+            released=no
+        fi
+    done
+    if [ "$operation" = managed ]; then
+        rm -f "$record.$$"
+        if [ "$released" = yes ]; then rm -f "$record"; fi
+    fi
+    exit "$status"
+}
+
+prepare_jail() {
+    mkdir -p "$jail"
+    attach "$jail" --bind /
+    mount --make-rprivate "$jail"
+    mount -o remount,bind,ro,nosuid,nodev "$jail"
+    attach "$jail$data" -t tmpfs -o mode=0755,size=64k,nosuid,nodev,noexec tmpfs
+    mkdir "$jail$downloads"
+    attach "$jail$downloads" --bind "$downloads"
+    awk -v target="$jail$downloads" -v device="$raid_device" -v root="/$subdir" '
+        $5==target {seen++; if ($3==device && $4==root) ok=1}
+        END {exit !(seen==1 && ok)}
+    ' /proc/self/mountinfo || fail 'production download bind does not match the approved md0 directory'
+    mount -o remount,bind,rw,nosuid,nodev,noexec "$jail$downloads"
+    mount -o remount,ro,nosuid,nodev,noexec "$jail$data"
+    attach "$jail/run" -t tmpfs -o mode=0755,size=64k,nosuid,nodev,noexec tmpfs
+    mkdir -m 0711 "$jail$runtime"
+    mkdir "$jail$runtime/session"
+    attach "$jail$runtime/session" --bind "$session"
+    if [ -n "$scgi" ]; then
+        mkdir "$jail$control"
+        attach "$jail$control" --bind "$control"
+        mount -o remount,bind,nosuid,nodev,noexec "$jail$control"
+    fi
+    mount -o remount,ro,nosuid,nodev,noexec "$jail/run"
+    attach "$jail/dev" -t tmpfs -o mode=0755,size=64k,nosuid,noexec tmpfs
+    mknod -m 666 "$jail/dev/null" c 1 3
+    mknod -m 444 "$jail/dev/urandom" c 1 9
+    mknod -m 666 "$jail/dev/tty" c 5 0
+    mount -o remount,ro,nosuid,noexec "$jail/dev"
+    attach "$jail/tmp" -t tmpfs -o mode=0755,size=64k,nosuid,nodev,noexec tmpfs
+    if [ -r /etc/resolv.conf ]; then
+        install -m 0444 /etc/resolv.conf "$jail/tmp/resolv.conf"
+    fi
+    mount -o remount,ro,nosuid,nodev,noexec "$jail/tmp"
+}
+
+record_client() {
+    if [ "${torrent_dht_port:-0}" -ne 0 ]; then
+        printf '%s %s %s %s %s %s\n' "$$" "$(proc_start "$$")" "$1" "$2" \
+            "$address" "$torrent_dht_port" > "$record.$$"
+    else
+        printf '%s %s %s %s\n' "$$" "$(proc_start "$$")" "$1" "$2" > "$record.$$"
+    fi
+    mv "$record.$$" "$record"
+}
+
+trap cleanup EXIT
+trap 'exit 129' HUP
+trap 'exit 130' INT
+trap 'exit 143' TERM
+daemon=false
+if [ "$operation" = managed ]; then
+    daemon=true
+    record_client 0 0
+    if [ -x /usr/sbin/revival-torrents ]; then
+        # A new instance gets a private socket directory under the supervisor lock.
+        [ ! -L "$control" ] || fail 'invalid control directory'
+        if [ ! -d "$control" ]; then
+            install -d -m 0700 -o 1000 -g 1000 "$control"
+        fi
+        ls -ldn "$control" | awk '$1=="drwx------" && $3==1000 && $4==1000 {ok=1} END {exit !ok}' ||
+            fail 'control directory must be revival mode 0700'
+        scgi=$control/scgi.sock
+        if [ -e "$scgi" ] || [ -L "$scgi" ]; then
+            [ -S "$scgi" ] && [ ! -L "$scgi" ] || fail 'invalid control socket'
+            rm -- "$scgi"
+        fi
+    fi
+fi
+acceleration=0
+if [ "$operation" != run ] &&
+    policy_torrent_cesa_read /var/lib/revival-state/rtorrent-cesa /var/lib/revival-state/rtorrent-cesa-software &&
+    [ "$cesa" = true ]; then
+    acceleration=1
+fi
+set -- /bin/su -s /bin/sh revival -c '
+    export REVIVAL_LIBTORRENT_CESA="$4"
+    unset REVIVAL_LIBTORRENT_CESA_VERIFY REVIVAL_LIBTORRENT_CESA_STATS
+    address=$1 downloads=$2 daemon=$3 settings=$5 upload=$6 download=$7 port=$8
+    upload_slots=$9 download_slots=${10} scgi=${11}
+    port_end=${12} max_connections=${13} dht_port=${14}
+    if [ ! -d "$downloads" ] || [ "$(readlink -f -- "$downloads")" != "$downloads" ] || [ ! -w "$downloads" ]; then
+        printf "%s\n" "Configured rTorrent download directory is unavailable" >&2
+        exit 1
+    fi
+    set -- -n -b "$address" -O import=/etc/revival/rtorrent.rc -d "$downloads" -O "system.daemon.set=$daemon"
+    if [ -n "$scgi" ]; then
+        cd /
+        set -- "$@" -O "network.scgi.open_local=$scgi" -O network.xmlrpc.dialect.set=i8 \
+            -O network.xmlrpc.size_limit.set=1572864
+    fi
+    if [ "$settings" = managed ]; then
+        set -- "$@" -O "throttle.global_up.max_rate.set_kb=$upload" -O "throttle.global_down.max_rate.set_kb=$download"
+        if [ "$port" -ne 0 ]; then
+            if [ "$port_end" -eq 0 ]; then port_end=$port; fi
+            set -- "$@" -O "network.port_range.set=$port-$port_end" -O network.port_random.set=no
+        fi
+        if [ "$max_connections" -ne 0 ]; then set -- "$@" -O "network.max_open_sockets.set=$max_connections"; fi
+        if [ "$dht_port" -ne 0 ]; then
+            # rTorrent loads the DHT cache after parsing arguments. Contact the
+            # bootstrap routers once the DHT manager and UDP socket are ready.
+            set -- "$@" -O "dht.port.set=$dht_port" -O dht.mode.set=on \
+                -O schedule2=revival_dht_transmission,2,0,dht.add_node=dht.transmissionbt.com:6881 \
+                -O schedule2=revival_dht_libtorrent,5,0,dht.add_node=dht.libtorrent.org:25401
+        fi
+        if [ "$upload_slots" -ne 0 ]; then set -- "$@" -O "throttle.max_uploads.global.set=$upload_slots"; fi
+        if [ "$download_slots" -ne 0 ]; then set -- "$@" -O "throttle.max_downloads.global.set=$download_slots"; fi
+    fi
+    exec /usr/bin/rtorrent "$@"
+' revival-rtorrent "$address" "$download_default" "$daemon" "$acceleration" \
+    "$settings" "${torrent_upload:-0}" "${torrent_download:-0}" "${torrent_port:-0}" \
+    "${torrent_upload_slots:-0}" "${torrent_download_slots:-0}" "$scgi" \
+    "${torrent_port_end:-0}" "${torrent_max_connections:-0}" "${torrent_dht_port:-0}"
+if [ "$operation" = run ]; then
+    mkdir -p "$runtime/session"
+    attach "$runtime/session" --bind "$session"
+else
+    prepare_jail
+    set -- /usr/sbin/chroot "$jail" "$@"
+fi
+if [ "$operation" != managed ]; then
+    timeout -s INT -k 15 "$seconds" "$@" 9>&-
+    exit
+fi
+
+# Keep the supervisor alive through the child's normal shutdown and mount cleanup.
+child=
+stop_client() {
+    trap '' HUP INT TERM
+    if [ -n "$child" ]; then
+        if [ "/proc/$child/exe" -ef /usr/bin/rtorrent ] && [ -f "$session/rtorrent.lock" ]; then
+            kill -INT "$child" 2>/dev/null || :
+        else
+            kill -TERM "$child" 2>/dev/null || :
+        fi
+        wait "$child"
+    fi
+    exit
+}
+trap stop_client HUP INT TERM
+"$@" 9>&- &
+child=$!
+record_client "$child" "$(proc_start "$child")"
+wait "$child"

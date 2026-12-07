@@ -1,0 +1,18 @@
+config BR2_PACKAGE_REVIVAL_SFTP
+	bool "OpenSSH sftp-server standalone"
+	depends on BR2_USE_MMU
+	help
+	  Build only the SFTP subsystem from OpenSSH Portable. Dropbear
+	  handles the transport and launches this server after login.
+
+	  https://www.openssh.com/portable.html
+
+if BR2_PACKAGE_REVIVAL_SFTP
+
+config BR2_PACKAGE_REVIVAL_SFTP_DATA
+	bool "Isolated SFTP file service"
+	help
+	  Include the OpenSSH server for opt-in file accounts. Revival
+	  configures and starts it separately from administrative Dropbear.
+
+endif

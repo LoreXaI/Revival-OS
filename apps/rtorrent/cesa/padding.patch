@@ -1,0 +1,145 @@
+Backport upstream libTorrent padding support to the Revival 0.13.8 build
+
+Based on libtorrent d2327ac972082cfba4f6988107cc41245dbcbf6d
+("Add basic padding file support. - kannibalox").
+Preserve the 0.13.8 FileList ABI and resume file slots. Real files continue
+to require unique paths. Padding declared by attr=p uses anonymous chunks.
+--- a/src/download/download_constructor.cc
++++ b/src/download/download_constructor.cc
+@@ -330,7 +330,14 @@
+   fileList->set_multi_file(true);
+ 
+   fileList->initialize(torrentSize, chunkSize);
+-  fileList->split(fileList->begin(), &*splitList.begin(), &*splitList.end());
++  fileList->split(fileList->begin(), splitList.data(), splitList.data() + splitList.size());
++  // Keep the file slots and offsets used by hashing, XML-RPC and the resume data.
++  FileList::iterator file = fileList->begin();
++  for (const Object& entry : objectList) {
++    if (entry.has_key_string("attr") && entry.get_key_string("attr").find('p') != std::string::npos)
++      (*file)->set_padding();
++    ++file;
++  }
+   fileList->update_paths(fileList->begin(), fileList->end());  
+ }
+ 
+--- a/src/torrent/data/file.cc
++++ b/src/torrent/data/file.cc
+@@ -82,6 +82,9 @@
+ 
+ bool
+ File::is_created() const {
++  if (is_padding())
++    return true;
++
+   rak::file_stat fs;
+ 
+   // If we can't even get permission to do fstat, we might as well
+@@ -98,6 +101,9 @@
+ 
+ bool
+ File::is_correct_size() const {
++  if (is_padding())
++    return true;
++
+   rak::file_stat fs;
+ 
+   if (!fs.update(frozen_path()))
+@@ -111,6 +117,9 @@
+ 
+ bool
+ File::prepare(int prot, int flags) {
++  if (is_padding())
++    return true;
++
+   m_lastTouched = cachedTime.usec();
+ 
+   // Check if we got write protection and flag_resize_queued is
+@@ -170,6 +179,9 @@
+ 
+ bool
+ File::resize_file() {
++  if (is_padding())
++    return true;
++
+   if (!is_open())
+     return false;
+ 
+--- a/src/torrent/data/file.h
++++ b/src/torrent/data/file.h
+@@ -56,6 +56,7 @@
+ 
+   static const int flag_prioritize_first   = (1 << 5);
+   static const int flag_prioritize_last    = (1 << 6);
++  static const int flag_attr_padding       = (1 << 7);
+ 
+   File();
+   ~File();
+@@ -68,6 +69,8 @@
+ 
+   bool                is_create_queued() const                 { return m_flags & flag_create_queued; }
+   bool                is_resize_queued() const                 { return m_flags & flag_resize_queued; }
++  bool                is_padding() const                       { return m_flags & flag_attr_padding; }
++  void                set_padding()                            { m_flags |= flag_attr_padding; }
+   bool                is_previously_created() const            { return m_flags & flag_previously_created; }
+ 
+   bool                has_flags(int flags)                     { return m_flags & flags; }
+--- a/src/torrent/data/file_list.cc
++++ b/src/torrent/data/file_list.cc
+@@ -339,7 +339,7 @@
+ 
+     // No need to create directories if the entry has already been
+     // opened.
+-    if (entry->is_open())
++    if (entry->is_padding() || entry->is_open())
+       continue;
+ 
+     if (entry->path()->empty())
+@@ -427,7 +427,7 @@
+       //
+       // Since m_isOpen is set, we know root dir wasn't changed, thus
+       // we can keep the previously opened file.
+-      if (entry->is_open())
++      if (entry->is_padding() || entry->is_open())
+         continue;
+       
+       // Update the path during open so that any changes to root dir
+@@ -593,6 +593,15 @@
+ 
+   // Check that offset != length of file.
+ 
++  if ((*itr)->is_padding()) {
++    // Match upstream's virtual zero-filled padding. The mapping has no file backing.
++    const int flags = MemoryChunk::map_shared | MAP_ANONYMOUS;
++    char* memory = static_cast<char*>(mmap(NULL, length, prot, flags, -1, 0));
++    if (memory == MAP_FAILED)
++      return MemoryChunk();
++    return MemoryChunk(memory, memory, memory + length, prot, flags);
++  }
++
+   if (!(*itr)->prepare(prot))
+     return MemoryChunk();
+ 
+--- a/src/torrent/utils/resume.cc
++++ b/src/torrent/utils/resume.cc
+@@ -99,6 +99,9 @@
+   FileList* fileList = download.file_list();
+ 
+   for (FileList::iterator listItr = fileList->begin(), listLast = fileList->end(); listItr != listLast; ++listItr, ++filesItr) {
++    if ((*listItr)->is_padding())
++      continue;
++
+     std::string file_path = (*listItr)->path()->as_string();
+     unsigned int file_index = std::distance(fileList->begin(), listItr);
+ 
+@@ -237,6 +240,11 @@
+ 
+     filesItr->insert_key("completed", (int64_t)(*listItr)->completed_chunks());
+ 
++    if ((*listItr)->is_padding()) {
++      filesItr->insert_key("mtime", ~int64_t(1));
++      continue;
++    }
++
+     rak::file_stat fs;
+     bool fileExists = fs.update(fileList->root_dir() + (*listItr)->path()->as_string());
+ 

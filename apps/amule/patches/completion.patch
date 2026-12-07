@@ -1,0 +1,317 @@
+--- a/src/ThreadTasks.cpp
++++ b/src/ThreadTasks.cpp
+@@ -42,6 +42,12 @@
+ #include "ScopedPtr.h"        // Needed for CScopedPtr and CScopedArray
+ #include "PlatformSpecific.h" // Needed for CanFSHandleSpecialChars
+ #include "config.h"
++
++#if defined(__linux__) && defined(AMULE_DAEMON)
++#include "RevivalCompletion.h"
++#include <cstring>
++#include <limits>
++#endif
+ 
+ //! This hash represents the value for an empty MD4 hashing
+ const uint8_t g_emptyMD4Hash[16] = {
+@@ -791,6 +797,44 @@
+ 			m_filename % dstName);
+ 	}
+ 
++#if defined(__linux__) && defined(AMULE_DAEMON)
++	// Reserve the final name atomically. An existence check cannot protect
++	// concurrent completion tasks or another writer in the shared directory.
++	const CPath partfilename = m_metPath.RemoveExt();
++	const wxString fromDir = partfilename.GetPath().GetRaw();
++	const wxString fromName = partfilename.GetFullName().GetRaw();
++	const wxString toDir = targetPath.GetRaw();
++	const auto nativeFromDir = fromDir.fn_str();
++	const auto nativeFromName = fromName.fn_str();
++	const auto nativeToDir = toDir.fn_str();
++	if (!nativeFromDir.data() || !nativeFromName.data() || !nativeToDir.data()) {
++		m_error = true;
++		return;
++	}
++	RevivalCompletion::Download completion(nativeFromDir.data(), nativeFromName.data(), nativeToDir.data());
++	CPath newName = targetPath.JoinPaths(dstName);
++	for (unsigned count = 0;; ++count) {
++		const wxString toName = newName.GetFullName().GetRaw();
++		const auto nativeToName = toName.fn_str();
++		int error = nativeToName.data() ? completion.Publish(nativeToName.data()) : EINVAL;
++		if (error == 0) {
++			break;
++		}
++		if (error != EEXIST || count == std::numeric_limits<unsigned>::max()) {
++			AddLogLineC(CFormat("Could not publish the completed file '%s': %s") %
++				newName.GetPrintable() % wxString::FromUTF8(std::strerror(error)));
++			m_error = true;
++			return;
++		}
++		newName = targetPath.JoinPaths(dstName.AddPostfix(CFormat("(%u)") % count));
++	}
++	if (completion.CleanupIncomplete()) {
++		AddLogLineC(CFormat("Published '%s' but could not complete cleanup. Kept the partial metadata for recovery.") %
++			newName.GetPrintable());
++		m_newName = newName;
++		return;
++	}
++#else
+ 	// Avoid saving to an already existing filename
+ 	CPath newName = targetPath.JoinPaths(dstName);
+ 	for (unsigned count = 0; newName.FileExists(); ++count) {
+@@ -799,10 +843,6 @@
+ 		newName = targetPath.JoinPaths(dstName.AddPostfix(postfix));
+ 	}
+ 
+-	if (newName != targetPath.JoinPaths(dstName)) {
+-		AddLogLineC(CFormat(_("WARNING: The file '%s' already exists, new file renamed to '%s'.")) %
+-			    dstName % newName.GetFullName());
+-	}
+ 
+ 	// Move will handle dirs on the same partition, otherwise copy is needed.
+ 	CPath partfilename = m_metPath.RemoveExt();
+@@ -817,6 +857,12 @@
+ 				CFormat("WARNING: Could not remove original '%s' after creating backup") %
+ 					partfilename);
+ 		}
++	}
++#endif
++
++	if (newName != targetPath.JoinPaths(dstName)) {
++		AddLogLineC(CFormat(_("WARNING: The file '%s' already exists, new file renamed to '%s'.")) %
++			    dstName % newName.GetFullName());
+ 	}
+ 
+ 	const char *otherMetExt[] = { "", PARTMET_BAK_EXT, ".seeds", ".tmp", ".bak.tmp", nullptr };
+--- /dev/null
++++ b/src/RevivalCompletion.h
+@@ -0,0 +1,230 @@
++#ifndef REVIVAL_COMPLETION_H
++#define REVIVAL_COMPLETION_H
++
++#include <algorithm>
++#include <cerrno>
++#include <cstdio>
++#include <string>
++#include <memory>
++#include <new>
++
++#include <fcntl.h>
++#include <linux/fs.h>
++#include <sys/stat.h>
++#include <sys/syscall.h>
++#include <sys/xattr.h>
++#include <unistd.h>
++
++namespace RevivalCompletion {
++
++class Descriptor {
++public:
++	explicit Descriptor(int fd = -1) : m_fd(fd) {}
++	~Descriptor() { if (m_fd >= 0) close(m_fd); }
++	Descriptor(const Descriptor &) = delete;
++	Descriptor &operator=(const Descriptor &) = delete;
++	int Get() const { return m_fd; }
++	explicit operator bool() const { return m_fd >= 0; }
++	void Set(int fd) { m_fd = fd; }
++
++private:
++	int m_fd;
++};
++
++inline bool SameInode(const struct stat &left, const struct stat &right)
++{
++	return left.st_dev == right.st_dev && left.st_ino == right.st_ino;
++}
++
++// Returns an errno, or zero after installing the destination name. If the
++// filesystem cannot rename without replacing, linkat commits the name with
++// the same exclusion. Its caller owns any subsequent removal of the source.
++inline int InstallName(int sourceDir, const char *source, int destDir, const char *name, bool &moved)
++{
++	moved = false;
++#ifdef SYS_renameat2
++	if (syscall(SYS_renameat2, sourceDir, source, destDir, name, RENAME_NOREPLACE) == 0) {
++		moved = true;
++		return 0;
++	}
++	if (errno != ENOSYS && errno != EINVAL && errno != EOPNOTSUPP) {
++		return errno;
++	}
++#endif
++	return linkat(sourceDir, source, destDir, name, 0) == 0 ? 0 : errno;
++}
++
++class Download {
++public:
++	Download(const char *sourceDir, const char *source, const char *destDir)
++		: m_source(source)
++	{
++		m_sourceDir.Set(open(sourceDir, O_RDONLY | O_DIRECTORY | O_CLOEXEC));
++		if (!m_sourceDir) {
++			m_error = errno;
++			return;
++		}
++		m_destDir.Set(open(destDir, O_RDONLY | O_DIRECTORY | O_CLOEXEC));
++		if (!m_destDir) {
++			m_error = errno;
++			return;
++		}
++		m_input.Set(openat(m_sourceDir.Get(), m_source.c_str(),
++			O_RDONLY | O_NONBLOCK | O_CLOEXEC | O_NOFOLLOW));
++		if (!m_input || fstat(m_input.Get(), &m_original) != 0) {
++			m_error = errno;
++		} else if (!S_ISREG(m_original.st_mode)) {
++			m_error = EINVAL;
++		}
++	}
++
++
++	// EEXIST means the caller may try a name with another suffix. A prepared
++	// cross-mount payload is kept across retries and copied only once.
++	int Publish(const char *name)
++	{
++		if (m_error) {
++			return m_error;
++		}
++		if (!OriginalIsPresent()) {
++			return ESTALE;
++		}
++		bool moved = false;
++		if (!m_stage) {
++			if (!m_synced) {
++				if (fsync(m_input.Get()) != 0) {
++					return errno;
++				}
++				m_synced = true;
++			}
++			int error = InstallName(m_sourceDir.Get(), m_source.c_str(), m_destDir.Get(), name, moved);
++			if (error == 0) {
++				Finish(moved);
++				return 0;
++			}
++			if (error != EXDEV) {
++				return error;
++			}
++			error = StageCopy();
++			if (error) {
++				m_error = error;
++				return error;
++			}
++		}
++
++		if (!OriginalIsPresent()) {
++			return ESTALE;
++		}
++		// The same unprivileged worker opened this unnamed inode. The kernel
++		// accepts AT_EMPTY_PATH with its open-time credentials. linkat
++		// reserves the name without replacing any existing path.
++		int error = linkat(m_stage.Get(), "", m_destDir.Get(), name, AT_EMPTY_PATH) == 0 ? 0 : errno;
++		if (error == 0) {
++			Finish(false);
++		}
++		return error;
++	}
++
++	bool CleanupIncomplete() const { return m_cleanupIncomplete; }
++
++private:
++	bool OriginalIsPresent() const
++	{
++		struct stat current {};
++		return fstatat(m_sourceDir.Get(), m_source.c_str(), &current, AT_SYMLINK_NOFOLLOW) == 0 &&
++			SameInode(current, m_original) && current.st_size == m_original.st_size &&
++			current.st_mtim.tv_sec == m_original.st_mtim.tv_sec &&
++			current.st_mtim.tv_nsec == m_original.st_mtim.tv_nsec;
++	}
++
++	void Finish(bool movedOriginal)
++	{
++		// Once committed, a cleanup error cannot turn this into a name retry.
++		// A copied source is kept until its complete destination is durable.
++		m_cleanupIncomplete = fsync(m_destDir.Get()) != 0 ||
++			(!movedOriginal && (!OriginalIsPresent() ||
++				unlinkat(m_sourceDir.Get(), m_source.c_str(), 0) != 0)) ||
++			fsync(m_sourceDir.Get()) != 0;
++	}
++
++	int SetPermissions(mode_t permissions)
++	{
++		// If creation inherited an ACL, its restricted group mask takes
++		// precedence. chmod would widen it to the source file's mode bits.
++		for (auto query : {AclQuery{m_destDir.Get(), "system.posix_acl_default"},
++				AclQuery{m_stage.Get(), "system.posix_acl_access"}}) {
++			if (fgetxattr(query.fd, query.name, nullptr, 0) >= 0) {
++				return 0;
++			}
++			if (errno != ENODATA && errno != EOPNOTSUPP) {
++				return errno;
++			}
++		}
++		return fchmod(m_stage.Get(), permissions) == 0 ? 0 : errno;
++	}
++
++	struct AclQuery {
++		int fd;
++		const char *name;
++	};
++
++	int StageCopy()
++	{
++		mode_t permissions = m_original.st_mode & 0777;
++		// Revival requires ext4 for this volume. An unnamed file on the
++		// destination mount inherits its ACL and is reclaimed on process
++		// exit or filesystem recovery if publication has not happened.
++		m_stage.Set(openat(m_destDir.Get(), ".", O_WRONLY | O_TMPFILE | O_CLOEXEC, permissions));
++		if (!m_stage) {
++			return errno;
++		}
++		int error = SetPermissions(permissions);
++		if (error) {
++			return error;
++		}
++
++		constexpr size_t bufferSize = 128 * 1024;
++		std::unique_ptr<char[]> buffer(new (std::nothrow) char[bufferSize]);
++		if (!buffer) {
++			return ENOMEM;
++		}
++		off_t remaining = m_original.st_size;
++		while (remaining > 0) {
++			ssize_t copied = read(m_input.Get(), buffer.get(),
++				static_cast<size_t>(std::min<off_t>(remaining, bufferSize)));
++			if (copied < 0 && errno == EINTR) {
++				continue;
++			}
++			if (copied <= 0) {
++				return copied == 0 ? EIO : errno;
++			}
++			ssize_t offset = 0;
++			while (offset < copied) {
++				ssize_t written = write(m_stage.Get(), buffer.get() + offset, copied - offset);
++				if (written < 0 && errno == EINTR) {
++					continue;
++				}
++				if (written <= 0) {
++					return written == 0 ? EIO : errno;
++				}
++				offset += written;
++			}
++			remaining -= copied;
++		}
++		return fsync(m_stage.Get()) == 0 ? 0 : errno;
++	}
++
++	Descriptor m_sourceDir;
++	std::string m_source;
++	Descriptor m_destDir;
++	Descriptor m_input;
++	struct stat m_original {};
++	int m_error = 0;
++	Descriptor m_stage;
++	bool m_synced = false;
++	bool m_cleanupIncomplete = false;
++};
++
++} // namespace RevivalCompletion
++
++#endif

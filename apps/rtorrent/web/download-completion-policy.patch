@@ -1,0 +1,177 @@
+--- a/src/core/download.h
++++ b/src/core/download.h
+@@ -76,6 +76,7 @@
+ 
+   torrent::DownloadMain* main()                                { return m_download.main(); }
+ 
++  bool                metadata_payload_locked();
+   bool                is_open() const                          { return m_download.info()->is_open(); }
+   bool                is_active() const                        { return m_download.info()->is_active(); }
+   bool                is_done() const                          { return m_download.file_list()->is_done(); }
+--- a/src/core/download.cc
++++ b/src/core/download.cc
+@@ -54,6 +54,13 @@
+ #include "manager.h"
+ 
+ namespace core {
++
++bool
++Download::metadata_payload_locked() {
++  const torrent::Object& root = *bencode();
++  return root.has_key_map("rtorrent_meta_download") &&
++         root.get_key("rtorrent_meta_download").has_key("revival_payload_locked");
++}
+ 
+ Download::Download(download_type d) :
+   m_download(d),
+--- a/src/core/download_factory.cc
++++ b/src/core/download_factory.cc
+@@ -36,6 +36,7 @@
+ 
+ #include "config.h"
+ 
++#include <algorithm>
+ #include <cstdlib>
+ #include <fstream>
+ #include <sstream>
+@@ -228,6 +229,12 @@
+   if (download->download()->info()->is_meta_download() &&
+       (!m_session || !root->has_key_map("rtorrent_meta_download"))) {
+     torrent::Object& meta = root->insert_key("rtorrent_meta_download", torrent::Object::create_map());
++    // Keep the hold in the static magnet descriptor, independent of the
++    // mutable custom sidecar and of the start bit needed to fetch metadata.
++    if (std::find(m_commands.begin(), m_commands.end(),
++                  "d.custom.set=revival_metadata_only,1") != m_commands.end())
++      meta.insert_key("revival_metadata_only", (int64_t)1);
++
+     meta.insert_key("start", m_start);
+     meta.insert_key("print_log", m_printLog);
+  
+@@ -252,6 +259,11 @@
+   torrent::Object& resumeObject = root->insert_preserve_copy("libtorrent_resume", torrent::Object::create_map()).first->second;
+ 
+   initialize_rtorrent(download, rtorrent);
++  if (download->metadata_payload_locked()) {
++    rtorrent->insert_key("state", (int64_t)0);
++    rtorrent->insert_key("hashing", (int64_t)0);
++    m_start = false;
++  }
+ 
+   if (!rtorrent->has_key_string("custom1")) rtorrent->insert_key("custom1", std::string());
+   if (!rtorrent->has_key_string("custom2")) rtorrent->insert_key("custom2", std::string());
+--- a/src/core/download_list.cc
++++ b/src/core/download_list.cc
+@@ -247,6 +247,9 @@
+ DownloadList::open_throw(Download* download) {
+   check_contains(download);
+ 
++  if (download->metadata_payload_locked())
++    throw torrent::input_error("Payload held for metadata inspection.");
++
+   lt_log_print_info(torrent::LOG_TORRENT_INFO, download->info(), "download_list", "Opening download.");
+ 
+   if (download->download()->info()->is_open())
+@@ -334,6 +337,9 @@
+ void
+ DownloadList::resume(Download* download, int flags) {
+   check_contains(download);
++
++  if (download->metadata_payload_locked())
++    return;
+ 
+   lt_log_print_info(torrent::LOG_TORRENT_INFO, download->info(), "download_list", "Resuming download: flags:%0x.", flags);
+ 
+@@ -479,6 +485,9 @@
+ DownloadList::check_hash(Download* download) {
+   check_contains(download);
+ 
++  if (download->metadata_payload_locked())
++    throw torrent::input_error("Payload held for metadata inspection.");
++
+   lt_log_print_info(torrent::LOG_TORRENT_INFO, download->info(), "download_list", "Checking hash.");
+ 
+   try {
+@@ -599,13 +608,25 @@
+   DL_TRIGGER_EVENT(download, "event.download.hash_queued");
+ }
+ 
++static bool
++hash_on_completion(Download* download) {
++  const rpc::target_type target = rpc::make_target(download);
++  if (!rpc::call_command("d.custom", "revival_replaces", target).as_string().empty())
++    return true;
++
++  const std::string policy = rpc::call_command("d.custom", "revival_completion", target).as_string();
++  if (policy.empty() || policy == "inherit")
++    return rpc::call_command_value("pieces.hash.on_completion");
++  return policy != "standard";
++}
++
+ void
+ DownloadList::received_finished(Download* download) {
+   check_contains(download);
+ 
+   lt_log_print_info(torrent::LOG_TORRENT_INFO, download->info(), "download_list", "Received finished.");
+ 
+-  if (rpc::call_command_value("pieces.hash.on_completion"))
++  if (hash_on_completion(download))
+     // Set some 'checking_finished_thingie' variable to make hash_done
+     // trigger correctly, also so it can bork on missing data.
+     hash_queue(download, Download::variable_hashing_last);
+@@ -712,6 +733,19 @@
+   }
+   file.close();
+ 
++  torrent::Object& meta = download->bencode()->get_key("rtorrent_meta_download");
++  if (meta.has_key("revival_metadata_only")) {
++    const torrent::Object& info = bencode->get_key("info");
++    if (!info.is_map() || info.has_key("meta_download") ||
++        torrent::object_sha1(&info) != download->info()->hash().str()) {
++      delete bencode;
++      download->set_message("Received metadata does not match the requested payload.");
++      return;
++    }
++    meta.insert_key("start", (int64_t)0);
++    meta.insert_key("revival_payload_locked", (int64_t)1);
++  }
++
+   // Steal the keys we still need. The old download has no use for them.
+   bencode->insert_key("rtorrent_meta_download", torrent::Object()).swap(download->bencode()->get_key("rtorrent_meta_download"));
+   if (download->bencode()->has_key("announce"))
+--- a/src/core/view.cc
++++ b/src/core/view.cc
+@@ -200,6 +200,10 @@
+ 
+ void
+ View::set_visible(Download* download) {
++  // d.start and d.try_start both enter the scheduler through this view.
++  if (m_name == "started" && download->metadata_payload_locked())
++    return;
++
+   iterator itr = std::find(begin_filtered(), end_filtered(), download);
+ 
+   if (itr == end_filtered())
+--- a/src/command_download.cc
++++ b/src/command_download.cc
+@@ -712,6 +712,11 @@
+   // Control functinos:
+   //
+ 
++  CMD2_DL         ("d.revival_metadata_only", [](core::Download* d, const torrent::Object&) {
++    const torrent::Object& root = *d->bencode();
++    return int64_t(root.has_key_map("rtorrent_meta_download") &&
++                   root.get_key("rtorrent_meta_download").has_key("revival_metadata_only"));
++  });
+   CMD2_DL         ("d.is_open",               CMD2_ON_INFO(is_open));
+   CMD2_DL         ("d.is_active",             CMD2_ON_INFO(is_active));
+   CMD2_DL         ("d.is_hash_checked",       std::bind(&torrent::Download::is_hash_checked, CMD2_BIND_DL));
+--- a/src/command_local.cc
++++ b/src/command_local.cc
+@@ -238,6 +238,7 @@
+   CMD2_ANY         ("system.hostname", std::bind(&system_hostname));
+   CMD2_ANY         ("system.pid",      std::bind(&getpid));
+ 
++  CMD2_ANY("revival.completion.available", [](rpc::target_type, const torrent::Object&) { return int64_t(1); });
+   CMD2_VAR_C_STRING("system.api_version",           (int64_t)API_VERSION);
+   CMD2_VAR_C_STRING("system.client_version",        PACKAGE_VERSION);
+   CMD2_VAR_C_STRING("system.library_version",       torrent::version());

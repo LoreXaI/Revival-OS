@@ -1,0 +1,6 @@
+config BR2_PACKAGE_REVIVAL_TELEMETRY
+	bool "Revival read-only telemetry adapter"
+	depends on BR2_USE_MMU
+	help
+	  Read bounded Linux system data as JSON from procfs and sysfs.
+	  The adapter runs on demand and provides no listener or broker.

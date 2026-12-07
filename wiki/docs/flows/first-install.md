@@ -1,0 +1,25 @@
+# Prima installazione da QTS
+
+Questa pagina descrive il passaggio qualificato in laboratorio sul **QNAP TS-419P+** e i controlli necessari per ripeterlo. La RC25 è una pubblicazione di sorgenti. Il kit generico di prima installazione, con immagini compatibili e una procedura verificata da un secondo operatore, resta da preparare.
+
+## Prima di intervenire sul dispositivo
+
+- Identifica il modello esatto, la versione QTS e il layout di avvio in uso. Il banco ha acquisito QTS 4.3.3.2784 e ha eseguito il collaudo del primo avvio diretto a partire da QTS 4.0.1 ottenuto tramite recupero vendor. La ripetizione del passaggio da altre configurazioni QTS va verificata per il kit di distribuzione. [Note QNAP per QTS 4.3.3.2784](https://www.qnap.com/en-us/release-notes/qts/4.3.3.2784/20240619)
+- Conserva copie verificate di dati, configurazione e riferimenti di avvio del proprio NAS. Prepara il recupero ufficiale con un altro PC e accesso fisico al dispositivo. La guida QNAP include espressamente il TS-419P+. [Recovery ufficiale QNAP per NAS ARM legacy](https://www.qnap.com/en/how-to/faq/article/nas-recovery-guide-for-legacy-arm-based-nas)
+- Usa una coppia identificata di **kernel e RootFS1**, un supporto USB con **root `p1` e stato `p2`**, e moduli corrispondenti al kernel in avvio. Il kit va verificato contro il layout e i digest del manifest. Gli accessi amministrativi e le chiavi del dispositivo si preparano in fase di provisioning. [Avvio e layout](../architecture/boot-recovery.md) · [Creazione delle immagini](../testing/release.md)
+
+## Le tappe dimostrate sul banco
+
+| Fase | Riscontro richiesto |
+| --- | --- |
+| **QTS e recupero** | Il recupero vendor ha riportato a QTS 4.0.1. L'avvio e l'accesso amministrativo sono stati verificati con i vassoi estratti. |
+| **Prima installazione persistente di Revival** | Il laboratorio ha programmato e riletto gli slot kernel `mtd1` e RootFS1 `mtd2`. Sono stati verificati U-Boot, ambiente, configurazione QNAP e RootFS2, conservati rispetto alla baseline. La preparazione dei due slot è una fase di installazione dedicata. |
+| **Soccorso Revival** | Primo avvio ordinario senza USB operativa e senza dischi dati, con RootFS1 in RAM. Verificati SSH amministrativo e rilevamento dei controller. |
+| **Avvio su USB** | Dopo le correzioni del profilo USB, verificati il passaggio automatico a Buildroot, il mount della root in sola lettura e l'accesso amministrativo. |
+| **Adozione dei dati** | L'array preesistente si identifica e si verifica prima dell'accesso. Il RAID1 a due membri con ext4 è il caso fisico documentato. La scrittura segue una transizione esplicita, distinta dalla preparazione di nuovi dischi. [Storage e RAID](../domains/storage.md) |
+
+Il pacchetto `.swu` della RC25 aggiorna una **installazione Revival già avviabile**. L'aggiornamento firmware QTS resta il percorso del vendor. L'avvio temporaneo di Revival via prompt U-Boot e TFTP è stato studiato come alternativa alla scrittura iniziale, con un perimetro fisico distinto dalla procedura dimostrata sopra. [Aggiornamenti e recupero](update-recovery.md)
+
+## Cosa deve contenere il kit pubblico
+
+Una coppia NOR ricostruibile per la configurazione dichiarata, un'immagine USB generica, manifest e checksum, istruzioni per predisporre autenticazione e soccorso sul proprio dispositivo e un percorso di ritorno a QTS. La prova finale deve partire da QTS, avviare prima il soccorso e poi la root USB, verificare gli accessi, l'adozione del volume e il recupero. Le immagini del dispositivo di laboratorio restano riferimenti per il collaudo. [Criteri di rilascio](../testing/release.md)

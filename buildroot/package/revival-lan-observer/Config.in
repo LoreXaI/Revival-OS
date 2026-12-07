@@ -1,0 +1,18 @@
+config BR2_PACKAGE_REVIVAL_LAN_OBSERVER
+	bool "Revival manual LAN observer"
+	depends on BR2_INIT_BUSYBOX
+	depends on BR2_PACKAGE_BUSYBOX
+	depends on BR2_USE_MMU
+	depends on !BR2_STATIC_LIBS
+	select BR2_PACKAGE_LIGHTTPD
+	select BR2_PACKAGE_LIGHTTPD_OPENSSL
+	select BR2_PACKAGE_REVIVAL_TELEMETRY
+	select BR2_PACKAGE_JANSSON
+	select BR2_PACKAGE_UTIL_LINUX
+	select BR2_PACKAGE_UTIL_LINUX_LIBFDISK
+	select BR2_PACKAGE_ZLIB
+	help
+	  Install the dashboard behind a dedicated Lighttpd
+	  listener. Start manually as an unprivileged account, on a
+	  chosen private IPv4 address, with required TLS client certificates.
+	  A pinned administrator certificate can use the local service broker.

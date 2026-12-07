@@ -1,0 +1,15 @@
+--- a/src/core/download_factory.cc
++++ b/src/core/download_factory.cc
+@@ -222,7 +222,11 @@ DownloadFactory::receive_success() {
+ 
+   torrent::Object* root = download->bencode();
+ 
+-  if (download->download()->info()->is_meta_download()) {
++  // A restored magnet retains its original load commands, including the
++  // destination used when the metadata factory hands off to the real torrent.
++  // Commands from externally imported objects are still replaced.
++  if (download->download()->info()->is_meta_download() &&
++      (!m_session || !root->has_key_map("rtorrent_meta_download"))) {
+     torrent::Object& meta = root->insert_key("rtorrent_meta_download", torrent::Object::create_map());
+     meta.insert_key("start", m_start);
+     meta.insert_key("print_log", m_printLog);

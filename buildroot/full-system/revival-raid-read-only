@@ -1,0 +1,197 @@
+#!/bin/sh
+# First import of the known two-member QNAP data array. Invoke manually.
+set -eu
+export LC_ALL=C
+umask 077
+
+fail() { printf 'RAID preview: %s\n' "$*" >&2; exit 1; }
+
+if [ "$#" -eq 6 ] && [ "$1" = inspect ]; then
+    fs_uuid=
+elif [ "$#" -eq 7 ] && [ "$1" = mount ]; then
+    fs_uuid=$7
+    printf '%s\n' "$fs_uuid" | grep -Eq '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$' ||
+        fail 'expected a lowercase ext4 UUID'
+else
+    printf '%s\n' 'Usage: revival-raid-read-only inspect ARRAY_UUID PART_A SERIAL_A PART_B SERIAL_B' \
+        '       revival-raid-read-only mount ARRAY_UUID PART_A SERIAL_A PART_B SERIAL_B EXT4_UUID' >&2
+    exit 2
+fi
+mode=$1 array_uuid=$2 member_a=$3 serial_a=$4 member_b=$5 serial_b=$6
+array=/dev/md0
+target=/srv/revival/data
+
+[ "$(id -u)" = 0 ] || fail 'requires root'
+printf '%s\n' "$array_uuid" | grep -Eq '^[0-9a-f]{8}(:[0-9a-f]{8}){3}$' ||
+    fail 'expected a lowercase MD array UUID'
+[ "$member_a" != "$member_b" ] && [ "$serial_a" != "$serial_b" ] || fail 'members must be distinct'
+
+member_identity() {
+    local member expected_serial entry disk disk_name sys_node serial details metadata number holder
+    member=$1 expected_serial=$2
+    printf '%s\n' "$member" | grep -Eq '^/dev/sd[a-z]+[0-9]+$' || fail 'expected a SCSI/SATA partition path'
+    [ -b "$member" ] && [ ! -L "$member" ] || fail "$member is not a direct block node"
+    entry=$(readlink -f "/sys/class/block/${member##*/}") || fail "$member has no sysfs entry"
+    [ -r "$entry/partition" ] || fail "$member is not a partition"
+    case "$entry" in */usb[0-9]*/*) fail "$member is USB-attached" ;; esac
+    disk=${entry%/*}
+    disk_name=${disk##*/}
+    [ -b "/dev/$disk_name" ] && [ ! -L "/dev/$disk_name" ] || fail "$member has no direct disk node"
+    for sys_node in "$entry" "$disk"; do
+        for holder in "$sys_node/holders/"*; do
+            [ ! -e "$holder" ] || fail "$member or its disk has a holder"
+        done
+        number=$(cat "$sys_node/dev") || fail "$member has no device number"
+        if awk -v number="$number" '$3==number {mounted=1} END{exit !mounted}' /proc/self/mountinfo; then
+            fail "$member or its disk is already mounted"
+        fi
+    done
+    if awk -v part="$member" -v disk="/dev/$disk_name" '
+            $1==part || $1==disk {swap=1} END{exit !swap}' /proc/swaps; then
+        fail "$member or its disk is in use as swap"
+    fi
+    serial=$(smartctl -i "/dev/$disk_name") || fail "$member disk serial unavailable"
+    serial=$(printf '%s\n' "$serial" | awk -F ':' '
+        tolower($1)=="serial number" {sub(/^[^:]*:[[:space:]]*/, ""); sub(/[[:space:]]+$/, ""); print}
+    ')
+    [ -n "$serial" ] && [ "$serial" = "$expected_serial" ] || fail "$member disk serial mismatch"
+    details=$(mdadm --examine "$member") || fail "$member MD metadata unavailable"
+    metadata=$(printf '%s\n' "$details" | awk -F ' : ' -v uuid="$array_uuid" '
+        NF>=2 { key=$1; sub(/^[[:space:]]*/, "", key); fields[key]=$2 }
+        END {
+            if (fields["Version"]!="1.0" || fields["Raid Level"]!="raid1" || fields["Raid Devices"]!="2" ||
+                fields["Array UUID"]!=uuid || fields["State"]!="clean" ||
+                fields["Array State"] !~ /^AA([[:space:]]|$)/ || fields["Checksum"] !~ / - correct$/ ||
+                fields["Events"] !~ /^[0-9]+$/ || fields["Device Role"] !~ /^Active device [01]$/ ||
+                fields["Device UUID"] !~ /^[0-9a-f:]+$/) exit 1
+            printf "%s %s %s\n", substr(fields["Device Role"], 15), fields["Events"], fields["Device UUID"]
+        }
+    ') || fail "$member is not a clean matching RAID1 member"
+    printf '%s %s\n' "$disk_name" "$metadata"
+}
+
+check_members() {
+    local first second
+    first=$(member_identity "$member_a" "$serial_a") || return 1
+    second=$(member_identity "$member_b" "$serial_b") || return 1
+    # Both records contain only a kernel disk name and validated MD fields.
+    set -- $first $second
+    [ "$#" -eq 8 ] && [ "$1" != "$5" ] && [ "$2" != "$6" ] && [ "$3" = "$7" ] && [ "$4" != "$8" ] ||
+        fail 'members must have different disks, roles and device UUIDs, with equal event counters'
+    printf 'PASS RAID1 1.0 %s events=%s members=%s(role %s),%s(role %s)\n' \
+        "$array_uuid" "$3" "$member_a" "$2" "$member_b" "$6"
+}
+
+if [ "$mode" = inspect ]; then
+    check_members
+    exit
+fi
+
+lock=/run/revival-raid-preview.lock
+mkdir "$lock" || fail 'another preview is in progress'
+created=0
+sysfs_changed=0
+
+sysfs_mount() {
+    awk '$5=="/sys" {
+        seen++
+        for (i=7; i<=NF && $i!="-"; i++) {}
+        if ($4=="/" && $(i+1)=="sysfs" && $(i+3)~/^(ro|rw)$/)
+            record=$1 " " $6 " " $(i+3)
+    } END { if (seen!=1 || !record) exit 1; print record }' /proc/self/mountinfo
+}
+
+open_sysfs() {
+    local sysfs_mode writable
+    sysfs_before=$(sysfs_mount) || fail 'could not identify the /sys mount'
+    read -r sysfs_id sysfs_flags sysfs_super_mode <<EOF
+$sysfs_before
+EOF
+    sysfs_mode=${sysfs_flags%%,*}
+    case "$sysfs_mode:$sysfs_super_mode" in
+        rw:rw) return 0 ;;
+        ro:rw) sysfs_remount=remount,bind ;;
+        ro:ro|rw:ro) sysfs_remount=remount ;;
+        *) fail 'unexpected access mode on the /sys mount' ;;
+    esac
+    writable=rw${sysfs_flags#??}
+    sysfs_changed=1
+    mount -o "$sysfs_remount,$writable" /sys || fail 'could not make /sys writable for MD assembly'
+    [ "$(sysfs_mount)" = "$sysfs_id $writable rw" ] || fail 'unexpected /sys flags after remount'
+}
+
+restore_sysfs() {
+    [ "$sysfs_changed" -eq 1 ] || return 0
+    local current
+    current=$(sysfs_mount) || return 1
+    [ "${current%% *}" = "$sysfs_id" ] || return 1
+    if [ "$current" != "$sysfs_before" ]; then
+        if [ "${sysfs_flags%%,*}:$sysfs_super_mode" = rw:ro ]; then
+            # Restore superblock read-only, then clear just the mount's read-only flag.
+            mount -o "remount,ro${sysfs_flags#rw}" /sys || return 1
+            mount -o "remount,bind,$sysfs_flags" /sys || return 1
+        else
+            mount -o "$sysfs_remount,$sysfs_flags" /sys || return 1
+        fi
+        [ "$(sysfs_mount)" = "$sysfs_before" ] || return 1
+    fi
+    sysfs_changed=0
+}
+
+cleanup() {
+    local status=$?
+    trap - EXIT
+    trap '' HUP INT TERM
+    if [ "$created" -eq 1 ] && [ -e /sys/class/block/md0 ]; then
+        if awk -v target="$target" -v device="$array" '
+            $1==device && $2==target {found=1} END{exit !found}' /proc/mounts && ! umount "$target"; then
+            printf 'RAID preview: could not unmount %s, array kept read-only\n' "$target" >&2
+            status=1
+        else
+            if ! mdadm --stop "$array"; then
+                printf 'RAID preview: could not stop %s\n' "$array" >&2
+                status=1
+            fi
+        fi
+    fi
+    if ! restore_sysfs; then
+        printf 'RAID preview: could not restore original /sys mount flags\n' >&2
+        status=1
+    fi
+    rmdir "$lock" || status=1
+    exit "$status"
+}
+trap cleanup EXIT
+trap 'exit 1' HUP INT TERM
+
+[ -r /proc/mdstat ] && grep -q '\[raid1\]' /proc/mdstat || fail 'load the approved RAID1 modules first'
+[ ! -e /sys/class/block/md0 ] || fail "$array already exists"
+if grep -Eq '^md[^ ]*[[:space:]]*:' /proc/mdstat; then
+    /usr/libexec/revival/storage-volumes check-primary || fail 'another MD array already exists'
+fi
+[ -d "$target" ] && [ "$(readlink -f "$target")" = "$target" ] || fail 'data mountpoint missing or redirected'
+[ -z "$(ls -A "$target")" ] || fail 'data mountpoint is not empty'
+if awk -v target="$target" '$5==target {mounted=1} END{exit !mounted}' /proc/self/mountinfo; then
+    fail 'data mountpoint already in use'
+fi
+check_members
+
+open_sysfs
+created=1
+mdadm --assemble --readonly --config=/dev/null --uuid="$array_uuid" "$array" "$member_a" "$member_b" ||
+    fail 'explicit read-only assembly failed'
+md=/sys/class/block/md0/md
+[ "$(cat "$md/array_state")" = readonly ] && [ "$(cat "$md/sync_action")" = idle ] &&
+    [ "$(cat "$md/degraded")" = 0 ] || fail 'array is not read-only, idle and complete'
+restore_sysfs || fail 'could not restore original /sys mount flags'
+signature=$(blkid "$array") || fail 'could not read filesystem signature'
+case " $signature " in *" UUID=\"$fs_uuid\" "*) ;; *) fail 'filesystem UUID mismatch' ;; esac
+mount -t ext4 -o ro,noload "$array" "$target" || fail 'ext4 mount failed'
+awk -v device="$array" -v target="$target" '
+   $1==device && $2==target && $3=="ext4" && $4~/(^|,)ro(,|$)/ &&
+   $4~/(^|,)(norecovery|noload)(,|$)/ {ok=1} END {exit !ok}
+' /proc/mounts || fail 'kernel did not report ext4 ro,noload'
+[ "$(cat "$md/array_state")" = readonly ] && [ "$(cat "$md/sync_action")" = idle ] ||
+    fail 'array changed state after mount'
+created=0
+printf 'PASS ext4 %s mounted ro,noload at %s\n' "$fs_uuid" "$target"

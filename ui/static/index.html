@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QNAP Revival · Console NAS</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#view">Vai ai contenuti</a>
+  <div class="shell">
+    <aside class="rail">
+      <a class="brand" href="#panoramica" aria-label="QNAP Revival, panoramica">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span><b>REVIVAL</b><small>NAS CONSOLE</small></span>
+      </a>
+      <nav id="navigation" aria-label="Amministrazione NAS">
+        <span class="nav-group">Sistema</span>
+        <a href="#panoramica" aria-current="page"><span aria-hidden="true">◫</span>Panoramica</a>
+        <a href="#storage"><span aria-hidden="true">▤</span>Storage e RAID</a>
+        <a href="#smart"><span aria-hidden="true">◎</span>SMART</a>
+        <a href="#monitor"><span aria-hidden="true">⌁</span>Monitoraggio</a>
+        <a href="#chassis"><span aria-hidden="true">▦</span>Chassis</a>
+        <span class="nav-group">Amministrazione</span>
+        <a href="#condivisioni"><span aria-hidden="true">▱</span>Condivisioni</a>
+        <a href="#utenti"><span aria-hidden="true">◉</span>Utenti</a>
+        <a href="#rete"><span aria-hidden="true">◇</span>Rete</a>
+        <a href="#servizi"><span aria-hidden="true">≡</span>Servizi</a>
+        <a href="#backup"><span aria-hidden="true">⇩</span>Backup</a>
+      </nav>
+      <div class="node-label"><span class="indicator"></span><span><strong>TS-419P+</strong><small>ARMv5TE · 512 MiB</small></span></div>
+    </aside>
+    <div class="workspace">
+      <header class="bar">
+        <strong><span aria-hidden="true">⟡</span> Simulazione locale</strong>
+        <label for="role"><span>Ruolo demo</span>
+          <select id="role" aria-label="Ruolo demo">
+            <option>Lettore</option>
+            <option selected>Operatore</option>
+            <option>Amministratore</option>
+          </select>
+        </label>
+      </header>
+      <main id="view" tabindex="-1" aria-busy="true">
+        <p class="loading">Caricamento della console…</p>
+      </main>
+      <footer><span>QNAP Legacy Revival</span><span id="freshness"></span></footer>
+    </div>
+  </div>
+  <dialog id="action-dialog" aria-labelledby="action-title">
+    <form id="action-form">
+      <h2 id="action-title"></h2>
+      <p id="action-copy">L’operazione modifica i dati di prova della console.</p>
+      <div id="input-box" hidden>
+        <label for="action-input">Testo LCD (1–16 caratteri)</label>
+        <input id="action-input" name="value" maxlength="16" autocomplete="off">
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="button" id="cancel">Annulla</button>
+        <button type="submit" class="button primary" id="apply">Conferma</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

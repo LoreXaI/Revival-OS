@@ -1,0 +1,96 @@
+#!/bin/busybox sh
+set -eu
+umask 077
+export PATH=/bin:/sbin
+bb=/bin/busybox
+. /sbin/revival-usb-maintenance-state
+
+case "$#:${1:-}" in
+    1:install|1:rollback) action=$1 ;;
+    *) printf '%s\n' 'Usage: revival-usb-maintenance rollback' >&2; exit 2 ;;
+esac
+[ ! -e /proc/mdstat ] && maintenance_mode "$maintenance_runtime" 0:0:600 &&
+    [ -f "$maintenance_runtime" ] && IFS= read -r state_device <"$maintenance_runtime" || exit 1
+case "$state_device" in /dev/sd*[a-z]2) ;; *) exit 1 ;; esac
+name=${state_device##*/}
+case "${name%2}" in *[!a-z]*) exit 1 ;; esac
+[ -b "$state_device" ] && [ ! -L "$state_device" ] &&
+    [ "$("$bb" cat "/sys/class/block/$name/partition")" = 2 ] || exit 1
+if [ "$action" = install ]; then [ -f "$maintenance_fresh" ] && [ ! -L "$maintenance_fresh" ] || exit 1; fi
+"$bb" mkdir -m 0700 "$maintenance_lock" || exit 1
+
+runtime=/usr/lib/revival/usb-update
+key=$runtime/release-key.pem
+stage=
+mounted=no
+cleanup() {
+    if [ "$mounted" = yes ]; then "$bb" umount "$maintenance_root" || :; fi
+    if [ -n "$stage" ]; then "$bb" rm -rf -- "$stage"; fi
+    "$bb" rmdir "$maintenance_lock"
+}
+trap cleanup EXIT
+trap 'exit 1' HUP INT TERM
+if [ "$action" = install ]; then "$bb" rm -- "$maintenance_fresh" || exit 1; fi
+
+tool() {
+    "$runtime/ld-linux.so.3" --inhibit-cache --library-path "$runtime" \
+        "$runtime/usb-release-rescue.arm" "$@"
+}
+
+lock_state() {
+    maintenance_clean && maintenance_mount "$1" || return 1
+    mounted=yes
+    if ! maintenance_mode "$maintenance_path" 0:0:700 || ! maintenance_marker "$maintenance_path/held"; then
+        close_state
+        return 1
+    fi
+}
+
+close_state() {
+    "$bb" umount "$maintenance_root" || return 1
+    mounted=no
+}
+
+stage_image() {
+    if [ -n "$stage" ]; then "$bb" rm -rf -- "$stage" || return 1; fi
+    stage=$("$bb" mktemp -d /tmp/revival-usb-stage.XXXXXX) || return 1
+    lock_state ro || return 1
+    local result=0
+    tool stage "$1" "$maintenance_path/bundle" "$stage" "$key" || result=$?
+    close_state || return 1
+    return "$result"
+}
+
+write_record() {
+    local temporary
+    temporary=$("$bb" mktemp "$maintenance_path/.record.XXXXXX") || return 1
+    printf '%s\n' "$2" >"$temporary" && "$bb" mv -T -- "$temporary" "$maintenance_path/$1" && "$bb" sync
+}
+
+record_trial() {
+    local generation
+    generation=$(maintenance_boot_id) || return 1
+    lock_state rw && write_record trial "$generation" && close_state && maintenance_clean || return 1
+    printf '%s\n' "$generation" >"$maintenance_trial" || return 1
+    printf '%s\n' 'REVIVAL_USB_MAINTENANCE awaiting-boot-confirmation'
+}
+
+record_rollback() {
+    lock_state rw || return 1
+    write_record result rolled-back && "$bb" rm -f -- "$maintenance_path/trial" && "$bb" sync &&
+        "$bb" rm -- "$maintenance_path/held" && "$bb" sync && close_state && maintenance_clean || return 1
+    "$bb" rm -f -- "$maintenance_runtime" "$maintenance_trial" || return 1
+    printf '%s\n' 'REVIVAL_USB_MAINTENANCE rolled-back'
+}
+
+if stage_image "$action" && tool "$action" "$stage" "$key"; then
+    case "$action" in
+        install) record_trial ;;
+        rollback) record_rollback ;;
+    esac
+elif [ "$action" = install ]; then
+    printf '%s\n' 'REVIVAL_USB_MAINTENANCE attempting-rollback'
+    stage_image rollback && tool rollback "$stage" "$key" && record_rollback
+else
+    exit 1
+fi

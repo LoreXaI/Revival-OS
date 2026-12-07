@@ -1,0 +1,1213 @@
+<!doctype html>
+<!-- Template sorgente Revival. Generare index.html con buildroot/package/revival-lan-observer/render-index.sh per includere le sezioni amministrative e le funzionalità installate. -->
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Telemetria Linux · Revival</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/settings.css">
+  <link rel="stylesheet" href="/login.css">
+  <link rel="stylesheet" href="/files.css">
+  <link rel="stylesheet" href="/share-permissions.css">
+  <script src="/observer.js" defer></script>
+  <script src="/settings.js" defer></script>
+  <script src="/accounts.js" defer></script>
+  <script src="/login.js" defer></script>
+  <script src="/files.js" defer></script>
+  <script src="/share-permissions.js" defer></script>
+</head>
+<body class="revival-dashboard">
+  <a class="skip" href="#observer">Vai al contenuto</a>
+  <div class="shell">
+    <aside class="rail">
+      <a class="brand" href="#overview" aria-label="Revival OS, panoramica">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span><b>REVIVAL</b><small>OS</small></span>
+      </a>
+      <button id="navigation-toggle" class="button" type="button" aria-controls="view-nav" aria-expanded="false"><span class="nav-icon icon-menu" aria-hidden="true"></span>Menu</button>
+      <nav id="view-nav" aria-label="Pannello Revival">
+        <a href="#overview" aria-current="page"><span class="nav-icon icon-overview" aria-hidden="true"></span>Panoramica</a>
+        <div class="nav-section" data-group="storage">
+          <button type="button" aria-expanded="false" aria-controls="nav-storage"><span class="nav-icon icon-storage" aria-hidden="true"></span>Archiviazione</button>
+          <div class="subnav" id="nav-storage" hidden>
+            <a href="#storage">Volumi e RAID</a>
+            <a href="#storage/disks">Dischi e SMART</a>
+            <a href="#storage/maintenance">Manutenzione</a>
+            <a href="#storage/events">Eventi storage</a>
+            <a href="#storage/layout" data-owner hidden>Preparazione dischi</a>
+          </div>
+        </div>
+        <div class="nav-section" data-group="sharing" data-owner hidden>
+          <button type="button" aria-expanded="false" aria-controls="nav-sharing"><span class="nav-icon icon-sharing" aria-hidden="true"></span>Condivisioni</button>
+          <div class="subnav" id="nav-sharing" hidden>
+            <a href="#settings/samba" data-domain="samba">Samba / SMB</a>
+            <a href="#share-permissions" id="share-permissions-nav" hidden>Permessi per cartella</a>
+            <a href="#files" id="files-nav" hidden>Esplora file</a>
+            <a href="#settings/nfs" data-domain="nfs">NFS</a>
+          </div>
+        </div>
+        <div class="nav-section" data-group="accounts" data-owner hidden>
+          <button type="button" aria-expanded="false" aria-controls="nav-accounts"><span class="nav-icon icon-accounts" aria-hidden="true"></span>Utenti e gruppi</button>
+          <div class="subnav" id="nav-accounts" hidden>
+            <a href="#accounts">Utenti e gruppi Linux</a>
+            <a href="#access">Utenti Samba</a>
+          </div>
+        </div>
+        <div class="nav-section" data-group="network">
+          <button type="button" aria-expanded="false" aria-controls="nav-network"><span class="nav-icon icon-network" aria-hidden="true"></span>Rete</button>
+          <div class="subnav" id="nav-network" hidden>
+            <a href="#network-view">Interfacce e traffico</a>
+            <a href="#network-view/address" data-owner hidden>Indirizzamento IPv4</a>
+            <a href="#network-view/https" data-owner hidden>Accesso HTTPS</a>
+          </div>
+        </div>
+        <div class="nav-section" data-group="services" data-owner hidden>
+          <button type="button" aria-expanded="false" aria-controls="nav-services"><span class="nav-icon icon-services" aria-hidden="true"></span>Servizi di rete</button>
+          <div class="subnav" id="nav-services" hidden>
+            <a href="#services">Stato dei servizi</a>
+            <a href="#services/sftp">SFTP</a>
+            <a href="#services/remote">SSH e accesso remoto</a>
+            <a href="#services/torrents">Download Station</a>
+            <a href="#settings/rtorrent" data-domain="rtorrent">Impostazioni rTorrent</a>
+            <a href="#services/media" data-media-runtime="no" hidden>Revival Media</a>
+          </div>
+        </div>
+        <div class="nav-section" data-group="system">
+          <button type="button" aria-expanded="false" aria-controls="nav-system"><span class="nav-icon icon-system" aria-hidden="true"></span>Sistema</button>
+          <div class="subnav" id="nav-system" hidden>
+            <a href="#settings/system" data-owner data-domain="system" hidden>Identità e orario</a>
+            <a href="#hardware">Hardware e ventola</a>
+            <a href="#settings/energy" data-owner data-domain="energy" hidden>Energia e standby</a>
+            <a href="#logs" data-owner hidden>Log e diagnostica</a>
+            <a href="#apps" data-owner data-package-manager="no" hidden>Aggiornamenti e pacchetti</a>
+            <a href="#settings" class="settings-nav" data-owner hidden>Configurazioni</a>
+          </div>
+        </div>
+      </nav>
+      <div id="navigation-shade" aria-hidden="true" hidden></div>
+      <small id="observer-role">Sola lettura · Loopback</small>
+    </aside>
+    <div class="workspace">
+      <header class="bar">
+        <strong id="console-location">Console NAS</strong>
+        <div class="telemetry-meta">
+          <span id="release-label" hidden></span>
+          <span id="connection-state" class="status" data-state="waiting">In attesa</span>
+          <time id="sample-time" aria-label="Ora del campione"></time>
+          <button id="telemetry-refresh" type="button" class="button">Aggiorna dati</button>
+          <button id="theme-toggle" type="button" class="button" aria-pressed="false">Tema chiaro</button>
+          <button id="power-open" type="button" class="button" aria-haspopup="dialog" data-owner hidden><span aria-hidden="true">⏻</span> Alimentazione</button>
+          <div id="native-session-actions" hidden>
+            <span id="native-session-user"></span>
+            <button id="native-password-open" class="button" type="button" aria-haspopup="dialog">Cambia password</button>
+            <button id="native-logout" class="button" type="button">Esci</button>
+          </div>
+        </div>
+      </header>
+      <main id="observer" aria-busy="true" tabindex="-1">
+        <p id="availability" role="status"></p>
+        <p id="power-report" class="action-message" role="status"></p>
+        <p id="native-session-warning" role="status" hidden>La password amministrativa è ancora quella predefinita.</p>
+        <p id="native-session-report" class="action-message" role="status"></p>
+        <section id="overview" class="view" aria-labelledby="overview-heading">
+          <div class="view-heading">
+            <h1 id="overview-heading" tabindex="-1">Panoramica</h1>
+            <p id="source">Lettura della telemetria in corso…</p>
+          </div>
+          <a id="latest-storage-alert" href="#storage/events" class="storage-alert-link" hidden>
+            <span id="latest-storage-alert-label" class="status"></span>
+            <time id="latest-storage-alert-time"></time>
+          </a>
+          <div id="summary" class="summary" aria-label="Metriche principali"></div>
+          <section class="traffic-overview" aria-labelledby="traffic-heading">
+            <div class="volume-heading">
+              <h2 id="traffic-heading">Traffico di rete</h2>
+              <a href="#network-view">Interfacce <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="traffic-legend">
+              <span class="traffic-rx">Ricezione <strong id="traffic-rx">n.d.</strong></span>
+              <span class="traffic-tx">Invio <strong id="traffic-tx">n.d.</strong></span>
+            </div>
+            <div class="chart-stage">
+              <canvas id="traffic-chart" aria-hidden="true"></canvas>
+              <p id="traffic-empty">In attesa di campioni confrontabili.</p>
+            </div>
+            <p id="traffic-period" class="field-hint"></p>
+          </section>
+          <section class="volume-overview" aria-labelledby="volume-heading">
+            <div class="volume-heading">
+              <h2 id="volume-heading">Volume dati</h2>
+              <a href="#storage">Apri archiviazione <span aria-hidden="true">↗</span></a>
+            </div>
+            <div id="volume-overview"><p>In attesa di dati.</p></div>
+          </section>
+        </section>
+        <section id="storage" class="view" aria-labelledby="storage-heading" hidden>
+          <div class="view-heading"><h1 id="storage-heading" tabindex="-1">Archiviazione</h1></div>
+          <div data-page="volumes">
+          <section class="detail-section" aria-labelledby="raid-heading">
+            <h2 id="raid-heading">RAID</h2><div id="raid"></div>
+          </section>
+          <section class="detail-section" aria-labelledby="mounts-heading">
+            <h2 id="mounts-heading">Filesystem</h2><div id="mounts"></div>
+          </section>
+          </div>
+          <div data-page="disks">
+          <section id="storage-health" aria-labelledby="storage-smart-heading">
+            <div class="smart-summary" id="storage-alert" data-health="unknown">
+              <div class="smart-summary-title">
+                <span class="smart-assessment-icon" aria-hidden="true"></span>
+                <div>
+                  <strong id="storage-summary-title">In attesa di dati</strong>
+                  <p id="storage-summary-age" class="field-hint"></p>
+                </div>
+              </div>
+              <dl class="smart-summary-facts">
+                <div><dt>Dischi SMART</dt><dd id="storage-summary-disks">n.d.</dd></div>
+                <div><dt>RAID</dt><dd id="storage-summary-raid">n.d.</dd></div>
+                <div><dt>Filesystem</dt><dd id="storage-summary-filesystems">n.d.</dd></div>
+                <div><dt>Temperature dischi</dt><dd id="storage-summary-temperatures">n.d.</dd></div>
+              </dl>
+            </div>
+            <div id="storage-hardware-alert" class="smart-hardware-alert" hidden>
+              <p id="storage-hardware-message"></p>
+              <button id="storage-hardware-ack" type="button" class="button" hidden>Prendi visione e silenzia</button>
+              <span id="storage-hardware-feedback" class="field-hint" role="status"></span>
+            </div>
+            <details id="storage-protection" class="smart-protection" hidden>
+              <summary>Array, filesystem e protezioni</summary>
+              <p id="storage-protection-mode" class="field-hint"></p>
+              <div id="storage-protection-details"></div>
+            </details>
+            <div class="view-toolbar">
+              <h2 id="storage-smart-heading">Dischi rilevati</h2>
+              <div class="smart-tools">
+                <a id="storage-energy-settings" href="#settings/energy" data-domain="energy" class="button" hidden>Impostazioni standby</a>
+                <a id="storage-protection-settings" href="#settings/storage-protection" data-domain="storage-protection" class="button" hidden>Impostazioni protezione</a>
+                <button id="smart-legend-open" type="button" class="smart-help" aria-label="Legenda della salute SMART" aria-haspopup="dialog" aria-controls="smart-legend">?</button>
+              </div>
+            </div>
+            <p id="storage-standby-policy" class="field-hint" hidden></p>
+            <div id="storage-smart"></div>
+            <div id="storage-system-device" class="smart-system-device" hidden></div>
+            <dialog id="smart-legend" aria-labelledby="smart-legend-heading">
+              <h3 id="smart-legend-heading">Legenda della salute SMART</h3>
+              <dl class="smart-legend-levels">
+                <div data-health="good"><dt>Buono</dt><dd>Nessuna anomalia rilevata nei parametri monitorati.</dd></div>
+                <div data-health="attention"><dt>Attenzione</dt><dd>Una variazione o un errore di comunicazione richiede verifica.</dd></div>
+                <div data-health="degrading"><dt>Degradamento</dt><dd>Gli indicatori mostrano anomalie significative o persistenti.</dd></div>
+                <div data-health="critical"><dt>Critico</dt><dd>Il firmware o la diagnostica ha rilevato un problema grave.</dd></div>
+                <div data-health="unknown"><dt>Non determinato</dt><dd>I dati utili a formulare una valutazione sono insufficienti.</dd></div>
+              </dl>
+              <p class="field-hint">Lo standby indica lo stato energetico. La valutazione resta riferita all’ultimo campione valido.</p>
+              <form method="dialog"><button class="button" autofocus>Chiudi</button></form>
+            </dialog>
+          </section>
+          <section id="smart-trends" class="detail-section" aria-labelledby="smart-trends-heading" hidden>
+            <h2 id="smart-trends-heading">Storico SMART</h2>
+            <p class="field-hint">Ultimi valori e variazioni dal primo campione valido conservato.</p>
+            <div id="smart-trend-list"></div>
+          </section>
+          </div>
+          <div data-page="maintenance">
+          <section id="storage-maintenance" class="detail-section" aria-labelledby="storage-maintenance-heading" hidden>
+            <div class="view-toolbar">
+              <h2 id="storage-maintenance-heading">Manutenzione dischi e RAID</h2>
+              <a id="maintenance-settings" href="#settings/maintenance" data-domain="maintenance" class="button" hidden>Pianificazione</a>
+            </div>
+            <p id="maintenance-status" class="status"></p>
+            <p id="maintenance-next" class="field-hint" hidden></p>
+            <p id="maintenance-deadline" class="field-hint" hidden></p>
+            <p id="maintenance-queued" class="field-hint" hidden></p>
+            <p id="maintenance-last" class="field-hint"></p>
+            <p id="maintenance-missed" class="status" data-level="warning" hidden></p>
+          </section>
+          </div>
+          <div data-page="events">
+          <section id="storage-notifications" class="detail-section" aria-labelledby="storage-notifications-heading" hidden>
+            <div class="view-toolbar">
+              <h2 id="storage-notifications-heading">Notifiche storage</h2>
+              <button id="storage-event-clear" type="button" class="button" hidden disabled>Svuota storico</button>
+            </div>
+            <div class="settings-toolbar">
+              <label for="storage-event-level">Gravità</label>
+              <select id="storage-event-level">
+                <option value="">Tutte</option>
+                <option value="error">Errori</option>
+                <option value="warning">Avvisi</option>
+                <option value="info">Informazioni</option>
+              </select>
+              <label for="storage-event-filter">Cerca</label>
+              <input id="storage-event-filter" type="search" maxlength="128">
+            </div>
+            <p id="storage-event-empty" class="field-hint" hidden></p>
+            <ul id="storage-event-list" aria-label="Eventi storage più recenti"></ul>
+            <p id="storage-event-feedback" class="action-message" role="status"></p>
+          </section>
+          </div>
+        </section>
+        <section id="network-view" class="view" aria-labelledby="network-view-heading" hidden>
+          <div class="view-heading"><h1 id="network-view-heading" tabindex="-1">Rete</h1></div>
+          <div data-page="interfaces">
+          <section class="detail-section" aria-labelledby="network-heading">
+            <h2 id="network-heading">Interfacce e traffico</h2><div id="network"></div>
+          </section>
+          </div>
+          <div data-page="address">
+          <section id="network-management" class="detail-section" aria-labelledby="network-editor-heading" hidden>
+            <div class="view-toolbar">
+              <h2 id="network-editor-heading">Indirizzo IPv4</h2>
+              <button id="network-reload" type="button" class="button">Rileggi stato</button>
+            </div>
+            <div id="network-config-state"></div>
+            <form id="network-form" hidden>
+              <h3>Prova un indirizzo statico</h3>
+              <p class="field-hint">Usa un indirizzo della LAN coperto dal certificato HTTPS.</p>
+              <fieldset class="form-grid" aria-label="Configurazione IPv4">
+                <label>Interfaccia
+                  <select name="interface"><option value="eth0">eth0</option><option value="eth1">eth1</option></select>
+                </label>
+                <label>Indirizzo IP
+                  <input name="address" inputmode="decimal" maxlength="15" required placeholder="192.168.1.10">
+                </label>
+                <label>Prefisso CIDR
+                  <input name="prefix" type="number" min="8" max="30" step="1" required placeholder="24">
+                </label>
+                <label>Gateway (facoltativo)
+                  <input name="gateway" inputmode="decimal" maxlength="15">
+                </label>
+                <label>DNS (facoltativo)
+                  <input name="dns" inputmode="decimal" maxlength="15">
+                </label>
+              </fieldset>
+              <button type="submit" class="button primary">Avvia prova</button>
+            </form>
+            <div id="network-trial" class="trial-panel" hidden>
+              <h3>Prova di rete in corso</h3>
+              <p id="network-deadline"></p>
+              <p id="network-proof"></p>
+              <div class="settings-toolbar">
+                <a id="network-test-link" class="button primary" target="_blank" rel="noopener">Apri indirizzo di prova <span aria-hidden="true">↗</span></a>
+                <button id="network-confirm" type="button" class="button primary" hidden>Conferma indirizzo</button>
+                <button id="network-cancel" type="button" class="button">Annulla prova</button>
+                <a id="network-incumbent-link" class="button" target="_blank" rel="noopener" hidden>Apri indirizzo precedente <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+            <p id="network-message" class="action-message" role="status"></p>
+          </section>
+          </div>
+          <div data-page="https">
+            <section class="detail-section" aria-labelledby="listener-heading">
+              <div class="view-toolbar">
+                <h2 id="listener-heading">Listener del pannello</h2>
+                <button id="https-reload" type="button" class="button">Rileggi stato</button>
+              </div>
+              <p id="https-endpoint"></p>
+              <form id="https-listener-form" hidden>
+                <fieldset class="form-grid" aria-label="Endpoint HTTPS">
+                  <label>Porta HTTPS
+                    <input name="port" type="number" min="1024" max="65535" required>
+                  </label>
+                  <label>Binding
+                    <select name="bind">
+                      <option value="auto">Interfaccia LAN attiva</option>
+                      <option value="eth0">eth0</option>
+                      <option value="eth1">eth1</option>
+                      <option value="ipv4">Indirizzo IPv4</option>
+                    </select>
+                  </label>
+                  <label id="https-bind-address" hidden>Indirizzo IPv4 della LAN attiva
+                    <input name="address" inputmode="decimal" maxlength="15">
+                  </label>
+                </fieldset>
+                <p class="field-hint">Conferma dall’endpoint di prova. Revival ripristina l’endpoint precedente alla scadenza.</p>
+                <button type="submit" class="button primary">Prova endpoint</button>
+              </form>
+              <div id="https-listener-trial" class="trial-panel" hidden>
+                <h3>Prova endpoint</h3>
+                <p id="https-listener-countdown"></p>
+                <div class="settings-toolbar">
+                  <a id="https-listener-link" class="button primary" hidden>Apri l’endpoint di prova</a>
+                  <button id="https-listener-confirm" type="button" class="button primary" hidden>Conferma endpoint</button>
+                  <button id="https-listener-cancel" type="button" class="button">Annulla</button>
+                </div>
+              </div>
+              <p id="https-listener-message" class="action-message" role="status"></p>
+            </section>
+            <section class="detail-section" aria-labelledby="tls-heading">
+              <h2 id="tls-heading">Certificato server</h2>
+              <dl id="tls-metadata" class="settings-runtime"></dl>
+              <div id="tls-controls" hidden>
+                <div class="settings-toolbar">
+                  <button id="tls-renew" type="button" class="button">Rinnova certificato del dispositivo</button>
+                  <button id="tls-restore" type="button" class="button" hidden>Ripristina il certificato precedente</button>
+                </div>
+                <form id="tls-import">
+                  <p>Se il certificato copre solo un nome DNS, apri questa pagina con quel nome prima di iniziare la prova.</p>
+                  <fieldset class="form-grid" aria-label="Importazione certificato PEM">
+                    <label>Certificato e catena PEM
+                      <input name="certificate" type="file" accept=".crt,.cer,.pem" required>
+                    </label>
+                    <label>Chiave privata PEM
+                      <input name="key" type="file" accept=".key,.pem" required>
+                    </label>
+                  </fieldset>
+                  <button class="button primary" type="submit">Importa certificato</button>
+                </form>
+              </div>
+              <div id="tls-trial" class="trial-panel" hidden>
+                <h3>Prova certificato</h3>
+                <p id="tls-trial-clock"></p>
+                <div class="settings-toolbar">
+                  <a id="tls-trial-link" class="button" href="/#network-view/https" hidden>Riapri il pannello</a>
+                  <button id="tls-confirm" type="button" class="button primary" hidden>Conferma certificato</button>
+                  <button id="tls-cancel" type="button" class="button">Annulla</button>
+                </div>
+              </div>
+              <p id="tls-message" class="action-message" role="status"></p>
+            </section>
+          </div>
+        </section>
+        <section id="services" class="view" aria-labelledby="services-heading" hidden>
+          <div class="view-heading"><h1 id="services-heading" tabindex="-1">Servizi</h1></div>
+          <section id="administration" class="detail-section" aria-labelledby="administration-heading" hidden>
+            <div class="view-toolbar">
+              <h2 id="administration-heading">Controlli e diagnostica</h2>
+              <button id="services-reload" type="button" class="button">Rileggi stato</button>
+            </div>
+            <div id="admin-controls" class="table-wrap"></div>
+            <p id="admin-status" class="action-message" role="status"></p>
+          </section>
+        </section>
+        <section id="media" class="view" aria-labelledby="media-heading" hidden>
+          <div class="view-heading">
+            <h1 id="media-heading" tabindex="-1">Revival Media</h1>
+            <button type="button" class="button" id="media-reload">Aggiorna</button>
+          </div>
+          <p id="media-message" class="action-message" role="status" hidden></p>
+          <p id="media-uninstalled" class="detail-section" hidden>
+            Revival Media è un pacchetto opzionale. <a href="#apps">Apri il Centro pacchetti</a>.
+          </p>
+          <div id="media-service" hidden>
+            <section class="detail-section" aria-labelledby="media-service-heading">
+              <header class="view-toolbar">
+                <h2 id="media-service-heading">Server DLNA</h2>
+                <span id="media-status" class="status"></span>
+              </header>
+              <p id="media-reason" class="field-hint" hidden></p>
+              <dl class="media-details">
+                <div><dt>Versione</dt><dd id="media-version"></dd></div>
+                <div><dt>Porta HTTP</dt><dd id="media-port"></dd></div>
+                <div><dt>Riproduzioni attive</dt><dd id="media-streams"></dd></div>
+                <div><dt>Memoria</dt><dd id="media-memory"></dd></div>
+                <div><dt>CPU</dt><dd id="media-cpu"></dd></div>
+              </dl>
+              <div class="settings-toolbar">
+                <button type="button" class="button primary" data-media-action="start" disabled>Avvia</button>
+                <button type="button" class="button" data-media-action="stop" disabled>Arresta</button>
+                <button type="button" class="button" data-media-action="restart" disabled>Riavvia</button>
+                <a class="button" href="#settings/media">Impostazioni</a>
+              </div>
+            </section>
+            <section class="detail-section" aria-labelledby="media-catalog-heading">
+              <header class="view-toolbar">
+                <h2 id="media-catalog-heading">Catalogo e indicizzazione</h2>
+                <button type="button" class="button" data-media-action="index" disabled>Richiedi indicizzazione</button>
+              </header>
+              <dl class="media-details">
+                <div><dt>Contenuti</dt><dd id="media-indexed"></dd></div>
+                <div><dt>Stato</dt><dd id="media-index-state"></dd></div>
+                <div><dt>Ultima scansione</dt><dd id="media-last-index"></dd></div>
+                <div><dt>Prossima scansione</dt><dd id="media-next-index"></dd></div>
+              </dl>
+              <p id="media-defer-reason" class="field-hint" hidden></p>
+              <div id="media-directories" hidden>
+                <h3>Cartelle pubblicate</h3>
+                <ul id="media-directory-list"></ul>
+              </div>
+              <details id="media-playback" class="media-playback" hidden>
+                <summary>Video indicizzati</summary>
+                <p class="field-hint">I video si aprono in una nuova scheda o in un player esterno, secondo i codec supportati. I link usano HTTP e sono accessibili senza login sulla LAN autorizzata.</p>
+                <p id="media-catalog-message" class="field-hint" role="status" hidden></p>
+                <ul id="media-videos" class="media-videos"></ul>
+                <div id="media-catalog-pages" class="settings-toolbar" hidden>
+                  <button type="button" class="button" id="media-catalog-prev">Precedenti</button>
+                  <button type="button" class="button" id="media-catalog-next">Successivi</button>
+                </div>
+              </details>
+            </section>
+            <details id="media-diagnostics" class="detail-section">
+              <summary>Log del servizio</summary>
+              <button type="button" id="media-load-log" class="button">Ricarica log</button>
+              <pre id="media-log" class="media-log" tabindex="0"></pre>
+            </details>
+          </div>
+        </section>
+        <section id="torrents" class="view" aria-labelledby="torrents-heading" hidden>
+          <div class="view-heading">
+            <h1 id="torrents-heading" tabindex="-1">Download Station</h1>
+            <button id="torrents-reload" type="button" class="button">Aggiorna</button>
+          </div>
+          <section id="amule-download-engine" class="detail-section" aria-labelledby="amule-download-heading" hidden>
+            <header class="view-toolbar">
+              <h2 id="amule-download-heading">aMule <span class="field-hint">eD2k · Kad</span></h2>
+              <span id="amule-engine-status" class="status" role="status"></span>
+            </header>
+            <p id="amule-engine-reason" class="field-hint" hidden></p>
+            <dl class="amule-engine-metrics">
+              <div><dt>Download</dt><dd id="amule-engine-download"></dd></div>
+              <div><dt>Upload</dt><dd id="amule-engine-upload"></dd></div>
+              <div><dt>In coda</dt><dd id="amule-engine-queue"></dd></div>
+              <div><dt>RAM</dt><dd id="amule-engine-memory"></dd></div>
+            </dl>
+            <div class="form-actions">
+              <a id="amule-open" class="button" href="/amule/" hidden>Apri aMule</a>
+              <a class="button" href="#settings/amule">Impostazioni aMule</a>
+              <button type="button" class="button" data-amule-action="start" disabled>Avvia</button>
+              <button type="button" class="button" data-amule-action="stop" disabled>Arresta</button>
+              <button type="button" class="button" data-amule-action="restart" disabled>Riavvia</button>
+            </div>
+            <p id="amule-engine-message" class="action-message" role="status" hidden></p>
+            <p id="amule-engine-live-message" class="field-hint" role="status" hidden></p>
+          </section>
+          <div class="torrent-workspace" id="torrents-dropzone">
+            <header class="torrent-status-bar">
+              <h2 class="torrent-engine-label">rTorrent <span class="field-hint">BitTorrent</span></h2>
+              <dl class="torrent-metrics">
+                <div><dt>Download</dt><dd id="torrents-down">n.d.</dd></div>
+                <div><dt>Upload</dt><dd id="torrents-up">n.d.</dd></div>
+                <div><dt>Torrent attivi</dt><dd id="torrents-active">n.d.</dd></div>
+              </dl>
+              <span id="torrents-service" class="status">In attesa</span>
+            </header>
+            <div class="torrent-toolbar">
+              <button id="torrents-open-add" type="button" class="button torrent-primary" aria-label="Aggiungi torrent" aria-haspopup="dialog" aria-controls="torrents-add-panel" disabled>+ Torrent</button>
+              <div class="torrent-commands" role="group" aria-label="Azioni torrent" aria-describedby="torrents-toolbar-target">
+                <button type="button" class="button torrent-command" data-torrent-command="resume" aria-label="Avvia" title="Avvia" disabled><span aria-hidden="true"></span></button>
+                <button type="button" class="button torrent-command" data-torrent-command="pause" aria-label="Metti in pausa" title="Metti in pausa" disabled><span aria-hidden="true"></span></button>
+                <button type="button" class="button torrent-command" data-torrent-command="stop" aria-label="Arresta" title="Arresta" disabled><span aria-hidden="true"></span></button>
+                <button type="button" class="button torrent-command" data-torrent-command="recheck" aria-label="Verifica pezzi" title="Verifica pezzi" disabled><span aria-hidden="true"></span></button>
+                <button type="button" class="button torrent-command" data-torrent-command="remove" aria-label="Rimuovi dalla coda" title="Rimuovi dalla coda" aria-haspopup="dialog" disabled><span aria-hidden="true"></span></button>
+              </div>
+              <p id="torrents-toolbar-target" class="torrent-toolbar-target">Nessun torrent selezionato</p>
+            </div>
+            <p id="torrents-state" role="status" hidden></p>
+            <div class="torrent-filters">
+              <div id="torrents-filters" aria-label="Filtra coda">
+                <button type="button" class="button" data-torrent-filter="all" aria-pressed="true">Tutti</button>
+                <button type="button" class="button" data-torrent-filter="download" aria-pressed="false">Download</button>
+                <button type="button" class="button" data-torrent-filter="seed" aria-pressed="false">Seeding</button>
+                <button type="button" class="button" data-torrent-filter="paused" aria-pressed="false">In pausa</button>
+                <button type="button" class="button" data-torrent-filter="checking" aria-pressed="false">Verifica</button>
+              </div>
+              <label class="torrent-search">Cerca nella coda
+                <input id="torrents-search" type="search" maxlength="128" placeholder="Nome torrent">
+              </label>
+            </div>
+            <div id="torrents-queue" class="table-wrap" aria-label="Coda torrent"></div>
+            <p id="torrents-no-results" class="torrent-empty" hidden>Nessun torrent corrisponde al filtro.</p>
+            <div class="torrent-footnote">
+              <p id="torrents-sample" class="field-hint" hidden>Ultimo aggiornamento <time></time></p>
+              <div id="torrents-pages" class="form-actions" hidden>
+                <span>Ricerca e filtri della pagina corrente</span>
+                <button id="torrents-previous" type="button" class="button">Precedenti</button>
+                <button id="torrents-next" type="button" class="button">Successivi</button>
+              </div>
+            </div>
+            <section id="torrents-inspector" class="torrent-inspector" aria-labelledby="torrents-selection" hidden>
+              <h2 id="torrents-selection"></h2>
+              <div id="torrents-tabs" class="torrent-tabs" role="tablist" aria-label="Dettagli torrent">
+                <button type="button" class="button" role="tab" data-torrent-tab="general" id="torrent-tab-general" aria-controls="torrents-detail" aria-selected="true">Generale</button>
+                <button type="button" class="button" role="tab" data-torrent-tab="files" id="torrent-tab-files" aria-controls="torrents-detail" aria-selected="false" tabindex="-1">File</button>
+                <button type="button" class="button" role="tab" data-torrent-tab="peers" id="torrent-tab-peers" aria-controls="torrents-detail" aria-selected="false" tabindex="-1">Peer</button>
+                <button type="button" class="button" role="tab" data-torrent-tab="trackers" id="torrent-tab-trackers" aria-controls="torrents-detail" aria-selected="false" tabindex="-1">Tracker</button>
+                <button type="button" class="button" role="tab" data-torrent-tab="pieces" id="torrent-tab-pieces" aria-controls="torrents-detail" aria-selected="false" tabindex="-1">Pezzi</button>
+                <button type="button" class="button" role="tab" data-torrent-tab="stats" id="torrent-tab-stats" aria-controls="torrents-detail" aria-selected="false" tabindex="-1">Statistiche</button>
+              </div>
+              <div id="torrents-detail" role="tabpanel" aria-labelledby="torrent-tab-general" tabindex="0"></div>
+            </section>
+            <details id="torrents-connectivity" class="torrent-connectivity">
+              <summary>Connettività BitTorrent</summary>
+              <div id="torrents-network" aria-live="polite"></div>
+              <button id="torrents-network-refresh" type="button" class="button">Rileva listener</button>
+            </details>
+            <footer class="torrent-connection">
+              <p id="torrents-crypto-status" hidden></p>
+              <p id="torrents-peer-status" hidden></p>
+              <label>Aggiornamento
+                <select id="torrents-refresh-period">
+                  <option value="auto">Automatico</option>
+                  <option value="15000">15 secondi</option>
+                  <option value="30000">30 secondi</option>
+                  <option value="60000">60 secondi</option>
+                </select>
+              </label>
+              <a href="#settings/rtorrent">Impostazioni BitTorrent</a>
+              <span>HTTPS <strong id="torrents-web-port"></strong></span>
+            </footer>
+          </div>
+          <dialog id="torrents-add-panel" aria-labelledby="torrents-add-heading">
+            <header class="torrent-add-heading">
+              <h2 id="torrents-add-heading">Aggiungi torrent</h2>
+            </header>
+            <div class="torrent-add-body">
+              <fieldset class="torrent-source">
+                <legend class="torrent-visually-hidden">Origine del torrent</legend>
+                <label><input id="torrents-source-file" type="radio" name="torrent-source" value="file" checked><span>File .torrent</span></label>
+                <label><input id="torrents-source-magnet" type="radio" name="torrent-source" value="magnet"><span>Link magnet</span></label>
+              </fieldset>
+              <form id="torrents-file-form" class="torrent-add-input">
+                <label for="torrents-file">File .torrent <span id="torrents-upload-limit" class="field-hint">fino a 1 MiB</span></label>
+                <input id="torrents-file" name="torrent" type="file" accept=".torrent,application/x-bittorrent" required>
+              </form>
+              <form id="torrents-magnet-form" class="torrent-add-input" hidden>
+                <label for="torrents-magnet">Link magnet</label>
+                <input id="torrents-magnet" name="magnet" type="text" placeholder="magnet:?xt=…" maxlength="2048" autocomplete="off" spellcheck="false" required>
+              </form>
+              <div class="torrent-destination">
+                <span id="torrents-destination-label" class="field-hint">Cartella base</span>
+                <code id="torrents-destination"></code>
+                <a id="torrents-destination-settings" href="#settings/rtorrent">Impostazioni</a>
+              </div>
+              <details id="torrents-add-advanced" class="torrent-add-advanced" hidden>
+                <summary>Opzioni avanzate</summary>
+                <label id="torrents-add-directory-row" class="torrent-add-input" hidden>
+                  Sottocartella facoltativa
+                  <input id="torrents-add-directory" type="text" maxlength="512" placeholder="Raccolta/Versione" autocomplete="off" spellcheck="false">
+                </label>
+                <label id="torrents-add-completion-row" class="torrent-add-check" hidden>
+                  <input id="torrents-add-completion" type="checkbox" aria-describedby="torrents-add-completion-note">
+                  <span>Verifica finale completa<span id="torrents-add-completion-note" class="field-hint torrent-add-hint">Rilegge tutti i pezzi al termine del download.</span></span>
+                </label>
+              </details>
+              <section id="torrents-add-context" aria-label="Decisione per i file esistenti" hidden>
+                <div id="torrents-add-preview" class="torrent-add-preview"></div>
+                <label id="torrents-add-replace-row" class="torrent-add-input" hidden>
+                  Sessione da aggiornare
+                  <select id="torrents-add-replace"></select>
+                </label>
+                <label id="torrents-add-separate-row" class="torrent-add-check" hidden>
+                  <input id="torrents-add-separate" type="checkbox">
+                  <span>Scarica in una cartella separata</span>
+                </label>
+                <label id="torrents-add-check-row" class="torrent-add-check" hidden>
+                  <input id="torrents-add-check" type="checkbox">
+                  <span>Verifica soltanto</span>
+                </label>
+              </section>
+              <p id="torrents-add-feedback" class="action-message torrent-add-feedback" role="status" hidden></p>
+            </div>
+            <footer class="dialog-actions torrent-add-actions">
+              <button id="torrents-close-add" type="button" class="button">Annulla</button>
+              <button id="torrents-add-submit" type="submit" form="torrents-file-form" class="button torrent-primary" disabled>Aggiungi torrent</button>
+            </footer>
+          </dialog>
+          <dialog id="torrents-remove-dialog" aria-labelledby="torrents-remove-heading" aria-describedby="torrents-remove-name torrents-remove-description">
+            <form method="dialog">
+              <h2 id="torrents-remove-heading">Rimuovi dalla coda</h2>
+              <p id="torrents-remove-name"></p>
+              <p id="torrents-remove-description">La sessione verrà rimossa. I file scaricati restano sul volume.</p>
+              <div class="dialog-actions">
+                <button type="submit" class="button" value="cancel" autofocus>Annulla</button>
+                <button type="submit" class="button danger" value="remove">Rimuovi sessione</button>
+              </div>
+            </form>
+          </dialog>
+        </section>
+        <section id="sftp" class="view" aria-labelledby="sftp-heading" hidden>
+          <div class="view-heading sftp-heading">
+            <div>
+              <h1 id="sftp-heading" tabindex="-1">SFTP</h1>
+              <p class="field-hint">Trasferimenti di file cifrati tramite SSH.</p>
+            </div>
+            <button id="sftp-reload" type="button" class="button">Ricarica</button>
+          </div>
+          <p id="sftp-data-load-status" class="action-message" role="status"></p>
+          <section id="sftp-data" aria-labelledby="sftp-data-heading" hidden>
+            <form id="sftp-data-form">
+              <div class="sftp-data-summary">
+                <div>
+                  <h2 id="sftp-data-heading">Accesso ai file</h2>
+                  <p id="sftp-data-state" class="identity-state" role="status"></p>
+                </div>
+                <label class="sftp-data-toggle"><input id="sftp-data-enable" type="checkbox"
+                       aria-describedby="sftp-data-prerequisite"> Abilita il servizio</label>
+                <p id="sftp-data-prerequisite" class="field-hint sftp-data-prerequisite" role="status" hidden></p>
+                <div class="sftp-data-port">
+                  <label for="sftp-data-port">Porta SFTP dati</label>
+                  <input id="sftp-data-port" type="number" min="1024" max="65535" step="1" inputmode="numeric"
+                         aria-describedby="sftp-data-port-message" required>
+                  <p id="sftp-data-port-message" class="action-message" role="status"></p>
+                </div>
+                <div id="sftp-data-connection" class="sftp-copy-row" hidden>
+                  <div>
+                    <small class="field-hint">Indirizzo SFTP dati</small>
+                    <code id="sftp-data-address"></code>
+                  </div>
+                  <button id="sftp-data-copy" class="button" type="button">Copia indirizzo</button>
+                </div>
+              </div>
+              <section class="detail-section" aria-labelledby="sftp-data-accounts-heading">
+                <div class="view-toolbar">
+                  <h2 id="sftp-data-accounts-heading">Utenti abilitati</h2>
+                  <a class="button" href="#accounts">Utenti e gruppi Linux</a>
+                </div>
+                <p class="field-hint">Gli utenti selezionati usano la propria password Linux. La sessione apre soltanto le cartelle assegnate ai loro gruppi.</p>
+                <p id="sftp-data-accounts-empty" class="identity-empty" hidden>Nessun utente Linux disponibile.</p>
+                <ul id="sftp-data-accounts" class="sftp-data-accounts" aria-label="Utenti con accesso SFTP"></ul>
+              </section>
+              <section class="detail-section" aria-labelledby="sftp-data-folders-heading">
+                <div class="view-toolbar">
+                  <h2 id="sftp-data-folders-heading">Permessi per cartella</h2>
+                  <button id="sftp-data-add" type="button" class="button" aria-haspopup="dialog"><span class="identity-add-icon" aria-hidden="true"></span>Aggiungi cartella</button>
+                </div>
+                <p class="field-hint">Assegna i permessi ai gruppi. Nei percorsi pubblicati continuano a valere i permessi Linux.</p>
+                <p id="sftp-data-shares-empty" class="identity-empty" hidden>Nessuna cartella assegnata.</p>
+                <div id="sftp-data-shares-wrap" class="table-wrap" hidden>
+                  <table class="identity-table" role="table">
+                    <thead role="rowgroup">
+                      <tr role="row"><th scope="col" role="columnheader">Nome SFTP</th><th scope="col" role="columnheader">Cartella</th><th scope="col" role="columnheader">Gruppi</th><th scope="col" role="columnheader">Azioni</th></tr>
+                    </thead>
+                    <tbody id="sftp-data-shares" role="rowgroup"></tbody>
+                  </table>
+                </div>
+              </section>
+              <div class="sftp-data-savebar">
+                <p id="sftp-data-message" class="action-message" role="status"></p>
+                <button id="sftp-data-reset" class="button" type="button" disabled>Annulla modifiche</button>
+                <button id="sftp-data-save" class="button primary" type="submit" disabled>Salva configurazione</button>
+              </div>
+            </form>
+            <dialog id="sftp-data-editor" aria-labelledby="sftp-data-editor-heading">
+              <form id="sftp-data-editor-form">
+                <h2 id="sftp-data-editor-heading">Cartella SFTP</h2>
+                <div class="sftp-data-editor-fields">
+                  <label for="sftp-data-name">Nome visibile via SFTP</label>
+                  <input id="sftp-data-name" maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{0,31}" autocomplete="off" spellcheck="false" required>
+                  <label class="sftp-data-toggle"><input id="sftp-data-root" type="checkbox"> Intero volume dati</label>
+                  <label for="sftp-data-directory">Percorso nel volume dati</label>
+                  <input id="sftp-data-directory" maxlength="255" placeholder="Multimedia/Video" autocomplete="off" spellcheck="false" required>
+                </div>
+                <fieldset>
+                  <legend>Accesso dei gruppi Linux</legend>
+                  <div id="sftp-data-group-fields"></div>
+                </fieldset>
+                <p id="sftp-data-editor-message" class="action-message" role="status"></p>
+                <div class="settings-toolbar">
+                  <button id="sftp-data-cancel" class="button" type="button">Annulla</button>
+                  <button class="button primary" type="submit">Conferma cartella</button>
+                </div>
+              </form>
+            </dialog>
+          </section>
+          <details id="sftp-admin" class="identity-reference sftp-admin" open>
+            <summary><h2>Accesso amministrativo</h2> <span id="sftp-status" class="status" role="status">Lettura dello stato…</span></summary>
+            <section class="detail-section" aria-labelledby="sftp-connection-heading">
+              <div class="view-toolbar">
+                <h2 id="sftp-connection-heading">Connessione</h2>
+              </div>
+              <dl id="sftp-endpoint" class="sftp-facts" hidden>
+                <div><dt id="sftp-port-label">Porta SSH condivisa</dt><dd id="sftp-port"></dd></div>
+                <div id="sftp-hostname-row"><dt>Nome del NAS</dt><dd id="sftp-hostname"></dd></div>
+                <div id="sftp-trial-row" hidden><dt>Porta di prova in ascolto</dt><dd id="sftp-trial-port"></dd></div>
+              </dl>
+              <div id="sftp-connect" class="sftp-connect" hidden>
+                <span class="field-hint">Indirizzo per il client SFTP</span>
+                <div class="sftp-copy-row">
+                  <code id="sftp-url"></code>
+                  <button id="sftp-copy-url" class="button" type="button">Copia indirizzo</button>
+                </div>
+                <details>
+                  <summary>Comando da terminale</summary>
+                  <p class="field-hint">Il comando usa l’account amministrativo root.</p>
+                  <div class="sftp-copy-row">
+                    <code id="sftp-command"></code>
+                    <button id="sftp-copy-command" class="button" type="button">Copia comando</button>
+                  </div>
+                </details>
+              </div>
+              <p id="sftp-message" class="action-message" role="status"></p>
+              <a href="#services/remote" class="button">Configura porta e avvio</a>
+            </section>
+            <section id="sftp-access" class="detail-section" aria-labelledby="sftp-access-heading" hidden>
+              <h2 id="sftp-access-heading">Autenticazione e accesso ai file</h2>
+              <dl class="sftp-facts">
+                <div><dt>Autenticazione</dt><dd id="sftp-authentication"></dd></div>
+                <div id="sftp-isolation-row"><dt>Account dedicati al solo SFTP</dt><dd id="sftp-isolation"></dd></div>
+                <div id="sftp-sessions-row" hidden><dt>Sessioni SFTP rilevate</dt><dd id="sftp-sessions"></dd></div>
+              </dl>
+              <p id="sftp-account-policy" class="field-hint"></p>
+              <p class="field-hint">Per gli account Linux valgono i permessi del filesystem e le ACL, dove supportate. L’account root ha accesso amministrativo ai file.</p>
+              <div class="settings-toolbar">
+                <a href="#accounts" class="button">Utenti e gruppi Linux</a>
+                <a href="#logs" class="button">Log e diagnostica</a>
+              </div>
+            </section>
+          </details>
+        </section>
+        <section id="remote" class="view" aria-labelledby="remote-heading" hidden>
+          <div class="view-heading"><h1 id="remote-heading" tabindex="-1">Accesso remoto</h1></div>
+          <section class="detail-section" aria-labelledby="remote-ssh-heading">
+            <div class="view-toolbar">
+              <h2 id="remote-ssh-heading">SSH di amministrazione</h2>
+              <button id="remote-reload" type="button" class="button">Rileggi stato</button>
+            </div>
+            <p id="remote-ssh-status"></p>
+            <p id="remote-recovery" class="field-hint"></p>
+            <p class="field-hint">L’accesso <a href="#services/sftp">SFTP amministrativo</a> usa la stessa porta e le stesse chiavi.</p>
+            <div id="remote-ssh-connect" class="settings-toolbar" hidden>
+              <code id="remote-ssh-command"></code>
+              <button id="remote-copy" class="button" type="button">Copia comando SSH</button>
+            </div>
+            <form id="remote-ssh-form" hidden>
+              <fieldset class="form-grid" aria-label="Prova SSH">
+                <label>Accesso SSH <select name="enabled"><option value="true">Abilitato</option><option value="false">Disabilitato</option></select></label>
+                <label>Porta <input name="port" type="number" min="1024" max="65535" step="1" required></label>
+              </fieldset>
+              <button type="submit" class="button primary">Avvia prova SSH</button>
+            </form>
+            <div id="remote-trial" class="trial-panel" hidden>
+              <h3 id="remote-trial-heading">Prova SSH</h3>
+              <p id="remote-deadline"></p>
+              <p id="remote-trial-instructions"></p>
+              <pre id="remote-trial-command" class="inline-command" hidden></pre>
+              <div class="settings-toolbar">
+                <button id="remote-confirm" type="button" class="button primary" hidden>Conferma disabilitazione</button>
+                <button id="remote-cancel" type="button" class="button">Annulla prova</button>
+              </div>
+            </div>
+            <p id="remote-message" class="action-message" role="status"></p>
+          </section>
+          <section class="detail-section" aria-labelledby="remote-telnet-heading">
+            <div class="view-toolbar">
+              <h2 id="remote-telnet-heading">Telnet</h2>
+              <a id="remote-telnet-policy" href="#settings/remote" class="button" hidden>Configura Telnet</a>
+            </div>
+            <p id="remote-telnet-status"></p>
+            <p id="remote-telnet-warning" class="field-hint" hidden>Profilo LAN di laboratorio. Telnet trasmette in chiaro. Per l'amministrazione usa SSH.</p>
+            <form id="remote-telnet-form" hidden>
+              <fieldset class="form-grid" aria-label="Credenziale Telnet">
+                <label>Password del servizio <input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="72" pattern="[ -~]{12,72}" required></label>
+              </fieldset>
+              <button type="submit" class="button">Imposta credenziale</button>
+            </form>
+          </section>
+        </section>
+        <section id="layout" class="view" aria-labelledby="layout-heading" hidden>
+          <div class="view-heading view-toolbar">
+            <div>
+              <h1 id="layout-heading" tabindex="-1">Preparazione dischi</h1>
+              <p id="layout-controller" role="status">Inventario SATA in attesa.</p>
+            </div>
+            <button id="layout-reload" class="button layout-icon-button" type="button">
+              <span class="layout-icon layout-icon-refresh" aria-hidden="true"></span>Rileggi inventario
+            </button>
+          </div>
+          <p id="layout-message" class="action-message" role="status"></p>
+          <div id="layout-job" aria-live="polite"></div>
+          <section id="layout-existing" class="detail-section" aria-labelledby="layout-existing-heading" hidden>
+            <div class="view-toolbar">
+              <h2 id="layout-existing-heading">Volume dati principale</h2>
+              <div class="settings-toolbar">
+                <a class="button" href="#storage">Volumi e RAID</a>
+                <button id="layout-mount-action" class="button" type="button" hidden></button>
+              </div>
+            </div>
+            <p id="layout-existing-note" class="field-hint"></p>
+          </section>
+          <section id="layout-registered" class="detail-section" aria-labelledby="layout-registered-heading" hidden>
+            <h2 id="layout-registered-heading">Volumi aggiuntivi</h2>
+            <div id="layout-registered-volumes"></div>
+          </section>
+          <section id="layout-options" class="detail-section" aria-labelledby="layout-options-heading" hidden>
+            <h2 id="layout-options-heading">Nuova configurazione</h2>
+            <p id="layout-admission" class="field-hint"></p>
+            <form id="layout-form">
+              <fieldset id="layout-choices"><legend>Operazione</legend></fieldset>
+              <label id="layout-volume-name-field" hidden>Nome del nuovo volume
+                <input id="layout-volume-name" name="name" type="text" maxlength="24" autocomplete="off" spellcheck="false"
+                  aria-describedby="layout-volume-name-hint">
+                <small id="layout-volume-name-hint" class="field-hint">Fino a 24 caratteri. Usa lettere senza accenti, numeri, trattini o trattini bassi.</small>
+              </label>
+              <fieldset id="layout-selection" hidden><legend>Dischi da utilizzare</legend></fieldset>
+              <p id="layout-selection-summary" class="field-hint" role="status" hidden></p>
+              <label id="layout-partition-field" hidden>Partizione di destinazione
+                <select id="layout-partition" name="partition"></select>
+              </label>
+              <fieldset id="layout-format-options" class="form-grid" hidden>
+                <legend>Formattazione ext4</legend>
+                <label>Modalità
+                  <select id="layout-format-profile" name="format_profile"></select>
+                </label>
+                <label id="layout-media-field" hidden>
+                  <span><input id="layout-media-check" name="check_media" type="checkbox"> Controlla i blocchi del volume</span>
+                  <small class="field-hint">Legge l’intero volume RAID e può richiedere ore. I test dei singoli dischi sono in <a href="#storage/disks">Dischi e SMART</a>.</small>
+                </label>
+              </fieldset>
+              <button type="submit" class="button primary">Verifica piano</button>
+            </form>
+          </section>
+          <dialog id="layout-volume-format" aria-labelledby="layout-volume-format-heading" aria-describedby="layout-volume-format-target">
+            <form id="layout-volume-format-form">
+              <h2 id="layout-volume-format-heading">Formatta il volume</h2>
+              <p id="layout-volume-format-target"></p>
+              <label>Modalità ext4
+                <select id="layout-volume-format-profile" name="format_profile" required></select>
+              </label>
+              <label id="layout-volume-format-media" hidden>
+                <span><input id="layout-volume-format-check" name="check_media" type="checkbox"> Controlla i blocchi del volume</span>
+                <small class="field-hint">Legge l’intero volume RAID e può richiedere ore.</small>
+              </label>
+              <div class="settings-toolbar">
+                <button id="layout-volume-format-cancel" type="button" class="button">Annulla</button>
+                <button type="submit" class="button primary">Verifica piano</button>
+              </div>
+            </form>
+          </dialog>
+          <section id="layout-preview" class="detail-section" aria-labelledby="layout-preview-heading" hidden>
+            <h2 id="layout-preview-heading" tabindex="-1">Rivedi destinazione e modifiche</h2>
+            <div id="layout-plan"></div>
+            <form id="layout-commit">
+              <div id="layout-confirm-code">
+                <label id="layout-confirm-label" for="layout-confirmation">Codice di conferma</label>
+                <input id="layout-confirmation" name="confirmation" type="text" autocomplete="off" spellcheck="false" required>
+              </div>
+              <div class="settings-toolbar">
+                <button id="layout-commit-button" type="submit" class="button danger">Conferma preparazione</button>
+                <button id="layout-back" type="button" class="button">Torna alla scelta</button>
+              </div>
+            </form>
+          </section>
+          <section id="layout-inventory" class="detail-section" aria-labelledby="layout-controller-heading">
+            <h2 id="layout-controller-heading">Inventario storage</h2>
+            <section id="layout-raid" aria-labelledby="layout-raid-heading" hidden>
+              <h3 id="layout-raid-heading">Volumi RAID</h3>
+              <div id="layout-arrays"></div>
+            </section>
+            <h3>Dischi e partizioni</h3>
+            <div id="layout-disks"></div>
+            <div id="layout-inspection" class="trial-panel" tabindex="-1" hidden></div>
+          </section>
+        </section>
+        <section id="hardware" class="view" aria-labelledby="hardware-heading" hidden>
+          <div class="view-heading"><h1 id="hardware-heading" tabindex="-1">Hardware e ventola</h1></div>
+          <dl class="hardware-load"><dt>CPU occupata</dt><dd id="hardware-cpu">n.d.</dd></dl>
+          <section class="detail-section" aria-labelledby="sensors-heading">
+            <div class="view-toolbar">
+              <h2 id="sensors-heading">Sensori</h2>
+              <a href="#settings/thermal" data-domain="thermal" class="button" hidden>Profilo ventola</a>
+              <a href="#settings/lcd" data-domain="lcd" class="button" hidden>Retroilluminazione LCD</a>
+            </div>
+            <div id="sensors"></div>
+          </section>
+        </section>
+        <section id="logs" class="view" aria-labelledby="logs-heading" hidden>
+          <div class="view-heading"><h1 id="logs-heading" tabindex="-1">Log</h1></div>
+          <section class="detail-section" aria-labelledby="logs-snapshot-heading">
+            <h2 id="logs-snapshot-heading">Snapshot diagnostico</h2>
+            <p class="field-hint">Salva l'estratto corrente in <code>log/latest</code> sulla partizione di stato. Il file è consultabile via SSH.</p>
+            <div id="log-controls" class="settings-toolbar"></div>
+          </section>
+          <section class="detail-section" aria-labelledby="recent-logs-heading">
+            <div class="view-toolbar">
+              <h2 id="recent-logs-heading">Eventi recenti</h2>
+              <button id="log-reload" type="button" class="button">Rileggi log</button>
+            </div>
+            <div class="settings-toolbar">
+              <label for="log-filter">Filtra righe</label>
+              <input id="log-filter" type="search" maxlength="128">
+              <button id="log-export" type="button" class="button" disabled>Esporta risultati</button>
+              <button id="log-clear" type="button" class="button" hidden disabled>Nascondi righe già viste</button>
+            </div>
+            <p id="log-result" class="field-hint"></p>
+            <pre id="logs-text" tabindex="0" aria-label="Righe del log"></pre>
+            <p id="log-status" class="action-message" role="status"></p>
+          </section>
+        </section>
+        <section id="accounts" class="view" aria-labelledby="accounts-heading" hidden>
+          <div class="view-heading identity-heading">
+            <div>
+              <h1 id="accounts-heading" tabindex="-1">Utenti e gruppi</h1>
+              <p>Gestisci le identità Linux usate da Revival e i loro accessi.</p>
+            </div>
+            <button id="accounts-reload" type="button" class="button">Rileggi</button>
+          </div>
+          <div class="identity-feedback">
+            <p id="accounts-status" class="status"></p>
+            <p id="accounts-message" class="action-message" role="status"></p>
+            <a id="accounts-login" href="/login.html" class="button" hidden>Accedi di nuovo</a>
+          </div>
+          <section class="detail-section identity-section" aria-labelledby="accounts-users-heading">
+            <div class="view-toolbar">
+              <div>
+                <h2 id="accounts-users-heading">Utenti Linux</h2>
+                <p class="field-hint">Ruoli, password e accesso alla condivisione Samba.</p>
+              </div>
+              <button id="accounts-new-user" type="button" class="button primary" disabled><span class="identity-add-icon" aria-hidden="true"></span>Aggiungi utente</button>
+            </div>
+            <div id="accounts-users" aria-labelledby="accounts-users-heading"></div>
+          </section>
+          <section class="detail-section identity-section" aria-labelledby="accounts-groups-heading">
+            <div class="view-toolbar">
+              <div>
+                <h2 id="accounts-groups-heading">Gruppi Linux</h2>
+                <p class="field-hint">Modifica i membri e assegna il ruolo di amministratore web.</p>
+              </div>
+              <button id="accounts-new-group" type="button" class="button" disabled><span class="identity-add-icon" aria-hidden="true"></span>Aggiungi gruppo</button>
+            </div>
+            <div id="accounts-groups" aria-labelledby="accounts-groups-heading"></div>
+          </section>
+          <details class="detail-section identity-section identity-reference">
+            <summary><h2>Accessi ai servizi e permessi Linux</h2></summary>
+            <dl>
+              <div><dt>Pannello web</dt><dd>Il gruppo <code>revival-admin</code> assegna il ruolo amministratore. Il login con password richiede una credenziale attiva e il relativo profilo web abilitato.</dd></div>
+              <div><dt>Samba</dt><dd>Collega un’identità e assegna il permesso da <a href="#access">Utenti Samba</a>. La configurazione della cartella è in <a href="#settings/samba">Impostazioni Samba</a>.</dd></div>
+              <div><dt>Accesso remoto</dt><dd>Consulta <a href="#services/remote">SSH e accesso remoto</a> per i criteri di accesso del servizio.</dd></div>
+              <div><dt>NFS</dt><dd>Gli <a href="#settings/nfs">export NFS</a> autorizzano i client. Il filesystem verifica UID e GID numerici.</dd></div>
+              <div><dt>Filesystem</dt><dd>Valgono proprietario, gruppo e modalità POSIX. La disponibilità delle ACL estese dipende dal filesystem e dal profilo kernel.</dd></div>
+            </dl>
+          </details>
+          <dialog id="accounts-dialog" aria-labelledby="accounts-dialog-title" aria-describedby="accounts-dialog-description">
+            <form id="accounts-editor">
+              <h2 id="accounts-dialog-title"></h2>
+              <p id="accounts-dialog-description"></p>
+              <label id="accounts-name-field" hidden>Nome
+                <input id="accounts-name" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="24">
+              </label>
+              <label id="accounts-password-field" hidden>Nuova password
+                <input id="accounts-password" type="password" autocomplete="new-password" minlength="12" maxlength="128">
+              </label>
+              <fieldset id="accounts-members" hidden>
+                <legend>Membri</legend>
+                <div id="accounts-member-list"></div>
+              </fieldset>
+              <div class="settings-toolbar">
+                <button id="accounts-submit" type="submit" class="button primary">Salva</button>
+                <button id="accounts-cancel" type="button" class="button">Annulla</button>
+              </div>
+            </form>
+          </dialog>
+        </section>
+        <section id="access" class="view" aria-labelledby="access-heading" hidden>
+          <div class="view-heading identity-heading">
+            <div>
+              <h1 id="access-heading" tabindex="-1">Utenti Samba</h1>
+              <p>Gestisci gli accessi alla condivisione configurata.</p>
+            </div>
+            <button id="access-reload" type="button" class="button">Rileggi utenti</button>
+          </div>
+          <section class="identity-share" aria-labelledby="access-share-heading">
+            <div class="view-toolbar">
+              <div class="identity-share-heading">
+                <span class="identity-folder-icon" aria-hidden="true"></span>
+                <div>
+                  <h2 id="access-share-heading">Condivisione Samba</h2>
+                  <p id="access-share"></p>
+                </div>
+              </div>
+              <div class="settings-toolbar">
+                <a href="#settings/samba" data-domain="samba" class="button">Configura Samba</a>
+                <a href="#share-permissions" class="button">Permessi per cartella</a>
+                <a href="#accounts" class="button">Utenti Linux</a>
+              </div>
+            </div>
+            <p id="access-volume" class="field-hint"></p>
+            <p id="access-file-identity" class="field-hint" hidden></p>
+            <details id="access-rename" class="identity-reference">
+              <summary>Rinomina condivisione</summary>
+              <form id="access-rename-form">
+                <label for="access-rename-name">Nome della condivisione Samba</label>
+                <div class="identity-permission-edit">
+                  <input id="access-rename-name" name="share_name" maxlength="32"
+                    pattern="[A-Za-z0-9][A-Za-z0-9_\-]{0,31}" aria-describedby="access-rename-help" required disabled>
+                  <button type="submit" class="button primary" disabled>Salva e applica</button>
+                </div>
+                <p id="access-rename-help" class="field-hint">La rinomina riavvia Samba. Per ricollegarti, usa il nuovo percorso SMB.</p>
+                <p id="access-rename-message" class="action-message" role="status"></p>
+              </form>
+            </details>
+          </section>
+          <section class="detail-section identity-section" aria-labelledby="access-list-heading">
+            <div class="view-toolbar">
+              <div>
+                <h2 id="access-list-heading">Accessi alla condivisione</h2>
+                <p id="access-primary-individual" class="field-hint">Qui imposti l’accesso alla condivisione principale. Con Solo condivisioni di gruppo, l’utente accede alle cartelle assegnate ai suoi gruppi.</p>
+                <p id="access-primary-groups" class="field-hint" hidden>Gli utenti accedono con le proprie credenziali. Le autorizzazioni si assegnano ai gruppi in <a href="#share-permissions">Permessi per cartella</a>.</p>
+              </div>
+            </div>
+            <div id="access-list"></div>
+            <form id="access-password-form" hidden>
+              <h3 id="access-password-heading">Cambia password</h3>
+              <label for="access-password">Nuova password</label>
+              <input id="access-password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+              <div class="settings-toolbar">
+                <button class="button primary" type="submit">Aggiorna password</button>
+                <button id="access-password-cancel" class="button" type="button">Annulla</button>
+              </div>
+            </form>
+            <p id="access-message" class="action-message" role="status"></p>
+          </section>
+          <section id="access-link" class="detail-section identity-section" aria-labelledby="access-link-heading" hidden>
+            <h2 id="access-link-heading">Abilita un utente Linux su Samba</h2>
+            <form id="access-link-form">
+              <fieldset class="form-grid" aria-label="Accesso Samba per un utente Linux esistente">
+                <label>Utente Linux
+                  <select name="name" required></select>
+                </label>
+                <label>Password Linux attuale
+                  <input name="password" type="password" autocomplete="off" minlength="12" maxlength="128" required>
+                </label>
+                <label>Accesso alla condivisione principale
+                  <select name="permission"><option value="groups">Solo condivisioni di gruppo</option><option value="read">Sola lettura</option><option value="write">Lettura e scrittura</option></select>
+                </label>
+              </fieldset>
+              <button type="submit" class="button primary">Abilita accesso Samba</button>
+            </form>
+          </section>
+          <details id="access-create" class="detail-section identity-section identity-reference" hidden>
+            <summary><h2 id="access-create-heading">Aggiungi utente solo Samba</h2></summary>
+            <p class="field-hint">Per usare la stessa identità con più servizi, aggiungi invece un <a href="#accounts">utente Linux</a> e abilitalo su Samba.</p>
+            <form id="access-create-form">
+              <fieldset class="form-grid" aria-label="Nuovo account Samba">
+                <label>Nome utente
+                  <input name="name" autocomplete="off" autocapitalize="none" required maxlength="24" pattern="[a-z][a-z0-9_\-]{0,23}" spellcheck="false">
+                </label>
+                <label>Password
+                  <input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+                  <small class="field-hint">12–128 caratteri ASCII stampabili, spazi inclusi.</small>
+                </label>
+                <label>Permesso
+                  <select name="permission"><option value="read">Sola lettura</option><option value="write">Lettura e scrittura</option></select>
+                </label>
+              </fieldset>
+              <button type="submit" class="button primary">Aggiungi utente</button>
+            </form>
+          </details>
+        </section>
+        <section id="apps" class="view" aria-labelledby="apps-heading" hidden>
+          <div class="view-heading"><h1 id="apps-heading" tabindex="-1">Aggiornamenti e pacchetti</h1></div>
+          <section class="package-system" aria-labelledby="apps-system-heading">
+            <h2 id="apps-system-heading">Versione installata</h2>
+            <p id="apps-release">In attesa della telemetria</p>
+            <div class="package-system-status"><span>Root di sistema</span><span id="apps-root" class="status">Da rilevare</span></div>
+          </section>
+          <section class="package-section" aria-labelledby="system-update-heading">
+            <h2 id="system-update-heading">Aggiornamento di sistema</h2>
+            <p id="system-update-status" class="action-message" role="status"></p>
+            <form id="system-update-upload" class="settings-toolbar" hidden>
+              <label for="system-update-file">Immagine di sistema firmata</label>
+              <input id="system-update-file" type="file" accept=".swu" required>
+              <button type="submit" class="button">Carica e verifica</button>
+            </form>
+            <progress id="system-update-progress" aria-label="Caricamento immagine" hidden></progress>
+            <div class="settings-toolbar">
+              <button id="system-update-arm" type="button" class="button primary" hidden>Riavvia in manutenzione</button>
+              <button id="system-update-cancel" type="button" class="button" hidden>Elimina la preparazione</button>
+            </div>
+          </section>
+          <section class="package-section" aria-labelledby="apps-package-heading">
+            <h2 id="apps-package-heading">Installa da file locale</h2>
+            <form id="apps-upload" class="settings-toolbar">
+              <label for="apps-file">File SWUpdate</label>
+              <input id="apps-file" type="file" accept=".swu" required>
+              <button type="submit" class="button">Verifica firma</button>
+              <button id="apps-install" type="button" class="button primary" disabled>Installa</button>
+            </form>
+            <p id="apps-preview"></p>
+            <p class="field-hint">Da browser fino a 8 MiB. Per file più grandi usa SFTP e revivalctl apps.</p>
+          </section>
+          <section class="package-section" aria-labelledby="apps-installed-heading">
+            <div class="settings-toolbar">
+              <h2 id="apps-installed-heading">Pacchetti installati</h2>
+              <button id="apps-refresh" type="button" class="button">Aggiorna elenco</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Applicazione</th><th scope="col">Versione</th><th scope="col">Azioni</th></tr></thead>
+                <tbody id="apps-list"></tbody>
+              </table>
+            </div>
+            <p id="apps-empty" class="field-hint" hidden>Nessun pacchetto applicativo installato.</p>
+          </section>
+          <p id="apps-message" class="action-message" role="status"></p>
+        </section>
+        <section id="configurations" class="view" aria-labelledby="configurations-heading" hidden>
+          <div class="view-heading"><h1 id="configurations-heading" tabindex="-1">Configurazioni</h1></div>
+          <p>Apri una sezione per consultare, esportare o ripristinare le sue impostazioni.</p>
+          <p id="settings-catalog-message" class="action-message" role="status" hidden></p>
+          <ul id="settings-catalog" class="configuration-catalog"></ul>
+        </section>
+        <section id="settings" class="view" aria-labelledby="settings-heading" hidden>
+          <div class="view-heading"><h1 id="settings-heading" tabindex="-1">Impostazioni</h1></div>
+          <div class="settings-toolbar">
+            <label for="settings-domain">Sezione</label>
+            <select id="settings-domain"></select>
+            <button id="settings-reload" type="button" class="button">Ricarica</button>
+          </div>
+          <p id="settings-runtime"></p>
+          <p id="settings-description" class="settings-description"></p>
+          <p id="settings-samba-permissions" class="field-hint" hidden><a href="#share-permissions">Permessi e cifratura per cartella</a></p>
+          <form id="settings-form" hidden>
+            <fieldset id="settings-fields" aria-label="Valori desiderati"></fieldset>
+            <div class="settings-toolbar settings-actions">
+              <button type="button" class="button" data-settings-action="validate">Verifica</button>
+              <button type="submit" class="button primary" data-settings-action="save">Salva</button>
+              <button type="button" class="button" data-settings-action="apply">Applica</button>
+              <button type="button" class="button" data-settings-action="rollback">Ripristina precedente</button>
+            </div>
+            <div class="settings-toolbar settings-transfer">
+              <button id="settings-export" type="button" class="button">Esporta impostazioni</button>
+              <button id="settings-import" type="button" class="button">Importa impostazioni</button>
+              <input id="settings-import-file" type="file" accept=".json,application/json" hidden>
+            </div>
+          </form>
+          <p id="settings-message" class="action-message" role="status"></p>
+        </section>
+        <!-- files-view -->
+        <!-- share-permissions-view -->
+      </main>
+    </div>
+  </div>
+  <dialog id="native-password-dialog" aria-labelledby="native-password-heading">
+    <h2 id="native-password-heading">Cambia password</h2>
+    <form id="native-password-form" method="post" action="/api/session?action=password">
+      <label>Password corrente
+        <input name="current_password" type="password" autocomplete="current-password" required>
+      </label>
+      <label>Nuova password
+        <input name="new_password" type="password" autocomplete="new-password" minlength="12" required>
+      </label>
+      <label>Conferma nuova password
+        <input name="confirm_password" type="password" autocomplete="new-password" minlength="12" required>
+      </label>
+      <p id="native-password-report" class="action-message" role="status"></p>
+      <div class="settings-toolbar">
+        <button id="native-password-cancel" class="button" type="button">Annulla</button>
+        <button class="button primary" type="submit">Salva password</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="power-dialog" aria-labelledby="power-heading">
+    <div class="view-toolbar">
+      <h2 id="power-heading">Alimentazione</h2>
+      <button id="power-close" type="button" class="button" autofocus>Chiudi</button>
+    </div>
+    <p id="power-state" role="status"></p>
+    <div id="power-choices" class="settings-toolbar" hidden>
+      <button type="button" class="button" data-power-action="reboot"><span aria-hidden="true">↻</span> Riavvia NAS</button>
+      <button type="button" class="button" data-power-action="poweroff" hidden><span aria-hidden="true">⏻</span> Spegni NAS</button>
+      <button type="button" class="button" data-power-action="prepare"><span aria-hidden="true">⏻</span> Prepara spegnimento</button>
+    </div>
+    <div id="power-confirmation" hidden>
+      <h3 id="power-confirm-heading"></h3>
+      <p id="power-consequence"></p>
+      <div class="settings-toolbar">
+        <button id="power-cancel" type="button" class="button">Annulla</button>
+        <button id="power-confirm" type="button" class="button danger">Conferma</button>
+      </div>
+    </div>
+    <button id="power-refresh" type="button" class="button">Rileggi stato</button>
+  </dialog>
+</body>
+</html>

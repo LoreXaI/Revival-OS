@@ -1,0 +1,21 @@
+#!/bin/sh
+# Enumerate the internal SATA controller without assembling or mounting media.
+set -eu
+case "${1:-}" in
+    start)
+        compatible=/sys/firmware/devicetree/base/compatible
+        [ -r "$compatible" ] &&
+            tr '\000' '\n' <"$compatible" | grep -Fxq 'qnap,ts419' || exit 0
+        printf '%s\n' initializing >/run/revival-sata.state
+        if timeout -k 1 8 modprobe pci_mvebu &&
+            timeout -k 1 8 modprobe sata_mv &&
+            timeout -k 1 8 modprobe sd_mod; then
+            printf '%s\n' initialized >/run/revival-sata.state
+        else
+            printf '%s\n' unavailable >/run/revival-sata.state
+            logger -t revival-sata 'Internal storage enumeration unavailable'
+        fi
+        ;;
+    stop) exit 0 ;;
+    *) exit 2 ;;
+esac

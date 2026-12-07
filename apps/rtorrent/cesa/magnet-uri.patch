@@ -1,0 +1,137 @@
+Backport upstream libTorrent magnet URI bounds and hybrid topic selection
+
+Based on 99b9178d06819dc4f63ff2704fc2f917135d8d86 and
+45e68e94b0da0d020724f214ed0715f2e3fd5f7a. Bound reads by the actual URI
+length. Accept a hybrid magnet through its BTIH topic and reject malformed
+parameters and v2-only input without changing the engine's hash ABI.
+--- a/src/download/download_constructor.cc
++++ b/src/download/download_constructor.cc
+@@ -36,7 +36,6 @@
+ 
+ #include "config.h"
+ 
+-#include <cstdio>
+ #include <cstring>
+ #include <string.h>
+ #include <rak/functional.h>
+@@ -376,14 +375,14 @@
+ }
+ 
+ static const char*
+-parse_base32_sha1(const char* pos, HashString& hash) {
++parse_base32_sha1(const char* pos, const char* end, HashString& hash) {
+   HashString::iterator hashItr = hash.begin();
+ 
+   static const int base_shift = 8+8-5;
+   int shift = base_shift;
+   uint16_t decoded = 0;
+ 
+-  while (*pos) {
++  while (pos != end) {
+     char c = *pos++;
+     uint16_t value;
+ 
+@@ -415,34 +414,46 @@
+   return hashItr != hash.end() || shift != base_shift ? NULL : pos;
+ }
+ 
++static int
++magnet_hex_value(char c) {
++  if (c >= '0' && c <= '9')
++    return c - '0';
++  if (c >= 'a' && c <= 'f')
++    return c - 'a' + 10;
++  if (c >= 'A' && c <= 'F')
++    return c - 'A' + 10;
++  return -1;
++}
++
+ void
+ DownloadConstructor::parse_magnet_uri(Object& b, const std::string& uri) {
+-  if (std::strncmp(uri.c_str(), "magnet:?", 8))
++  if (uri.compare(0, 8, "magnet:?") != 0 || uri.find('\0') != std::string::npos)
+     throw input_error("Invalid magnet URI.");
+ 
+   const char* pos = uri.c_str() + 8;
++  const char* end = uri.c_str() + uri.size();
+ 
+   Object trackers(Object::create_list());
+   HashString hash;
+   bool hashValid = false;
+ 
+-  while (*pos) {
++  while (pos != end) {
+     const char* tagStart = pos;
+-    while (*pos != '=')
+-      if (!*pos++)
+-        break;
++    while (pos != end && *pos != '=' && *pos != '&')
++      ++pos;
++    if (pos == end || pos == tagStart || *pos != '=')
++      throw input_error("Invalid magnet URI.");
+ 
+     raw_string tag(tagStart, pos - tagStart);
+-    pos++;
+-
+-    // hash may be base32 encoded (optional in BEP 0009 and common practice)
+-    if (raw_bencode_equal_c_str(tag, "xt")) {
+-      if (strncmp(pos, "urn:btih:", 9))
+-        throw input_error("Invalid magnet URI.");
++    ++pos;
+ 
++    // Hybrid magnets also contain a v2 topic. Only BTIH provides a v1 hash.
++    const bool is_btih = raw_bencode_equal_c_str(tag, "xt") &&
++                         end - pos >= 9 && std::memcmp(pos, "urn:btih:", 9) == 0;
++    if (is_btih) {
+       pos += 9;
+ 
+-      const char* nextPos = parse_base32_sha1(pos, hash);
++      const char* nextPos = parse_base32_sha1(pos, end, hash);
+       if (nextPos != NULL) {
+         pos = nextPos;
+         hashValid = true;
+@@ -452,12 +463,17 @@
+ 
+     // everything else, including sometimes the hash, is url encoded.
+     std::string decoded;
+-    while (*pos) {
++    while (pos != end) {
+       char c = *pos++;
+       if (c == '%') {
+-        if (sscanf(pos, "%02hhx", &c) != 1)
++        if (end - pos < 2)
++          throw input_error("Invalid magnet URI.");
++        const int high = magnet_hex_value(pos[0]);
++        const int low = magnet_hex_value(pos[1]);
++        if (high < 0 || low < 0)
+           throw input_error("Invalid magnet URI.");
+ 
++        c = static_cast<char>((high << 4) | low);
+         pos += 2;
+ 
+       } else if (c == '&') {
+@@ -467,7 +483,7 @@
+       decoded.push_back(c);
+     }
+ 
+-    if (raw_bencode_equal_c_str(tag, "xt")) {
++    if (is_btih) {
+       // url-encoded hash as per magnet URN specs
+       if (decoded.length() == hash.size_data) {
+         hash = *HashString::cast_from(decoded);
+@@ -476,8 +492,13 @@
+       // hex-encoded hash as per BEP 0009
+       } else if (decoded.length() == hash.size_data * 2) {
+         std::string::iterator hexItr = decoded.begin();
+-        for (HashString::iterator itr = hash.begin(), last = hash.end(); itr != last; itr++, hexItr += 2)
+-          *itr = (rak::hexchar_to_value(*hexItr) << 4) + rak::hexchar_to_value(*(hexItr + 1));
++        for (HashString::iterator itr = hash.begin(), last = hash.end(); itr != last; itr++, hexItr += 2) {
++          const int high = magnet_hex_value(*hexItr);
++          const int low = magnet_hex_value(*(hexItr + 1));
++          if (high < 0 || low < 0)
++            throw input_error("Invalid magnet URI.");
++          *itr = static_cast<char>((high << 4) | low);
++        }
+         hashValid = true;
+ 
+       } else {

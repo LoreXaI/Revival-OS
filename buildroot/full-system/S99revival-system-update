@@ -1,0 +1,16 @@
+#!/bin/sh
+# Keep the recovery latch until this boot reaches an administrative listener.
+case "${1:-}" in
+    start)
+        [ -f /dev/.revival-usb-maintenance-trial ] || exit 0
+        (
+            for attempt in $(seq 30); do
+                if /usr/sbin/revival-system-update confirm-boot; then exit 0; fi
+                sleep 2
+            done
+            logger -t revival-system-update 'The boot trial is still held for rescue.'
+        ) </dev/null >/dev/null 2>&1 &
+        ;;
+    stop) ;;
+    *) exit 2 ;;
+esac

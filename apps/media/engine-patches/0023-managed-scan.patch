@@ -1,0 +1,509 @@
+Revival Media: admit catalog scans on request and publish scan results.
+
+--- a/minidlna.c
++++ b/minidlna.c
+@@ -55,6 +55,8 @@
+ #include <sys/socket.h>
+ #include <sys/wait.h>
+ #include <sys/file.h>
++#include <sys/syscall.h>
++#include <sys/prctl.h>
+ #include <sys/time.h>
+ #include <sys/param.h>
+ #include <sys/stat.h>
+@@ -104,6 +106,9 @@
+ #endif
+ 
+ static LIST_HEAD(httplisthead, upnphttp) upnphttphead;
++static volatile sig_atomic_t scan_requested;
++static unsigned scan_revision;
++
+ 
+ /* OpenAndConfHTTPSocket() :
+  * setup the socket used to handle incoming HTTP connections. */
+@@ -213,6 +218,13 @@
+ }
+ 
+ static void
++request_scan(int sig)
++{
++	(void)sig;
++	scan_requested = 1;
++}
++
++static void
+ sigusr1(int sig)
+ {
+ 	signal(sig, sigusr1);
+@@ -227,7 +239,6 @@
+ 	signal(sig, sighup);
+ 	DPRINTF(E_WARN, L_GENERAL, "received signal %d, reloading\n", sig);
+ 
+-	reload_ifaces(1);
+ 	log_reopen();
+ }
+ 
+@@ -344,9 +355,10 @@
+ 		*sq3 = db;
+ 	sqlite3_busy_timeout(db, 5000);
+ 	sql_exec(db, "pragma page_size = 4096");
+-	sql_exec(db, "pragma journal_mode = OFF");
+-	sql_exec(db, "pragma synchronous = OFF;");
+-	sql_exec(db, "pragma default_cache_size = 8192;");
++	sql_exec(db, "pragma journal_mode = WAL;");
++	sql_exec(db, "pragma synchronous = NORMAL;");
++	sql_exec(db, "pragma cache_size = -1024;");
++	sql_exec(db, "pragma trusted_schema = OFF;");
+ 
+ 	return new_db;
+ }
+@@ -434,7 +446,7 @@
+ }
+ 
+ static void
+-check_db(sqlite3 *db, int new_db, pid_t *scanner_pid)
++check_db(sqlite3 *db, int new_db)
+ {
+ 	struct media_dir_s *media_path = NULL;
+ 	char cmd[PATH_MAX*2];
+@@ -501,31 +513,119 @@
+ 		if (CreateDatabase() != 0)
+ 			DPRINTF(E_FATAL, L_GENERAL, "ERROR: Failed to create sqlite database!  Exiting...\n");
+ 	}
+-	if (ret || GETFLAG(RESCAN_MASK))
+-	{
+-#if USE_FORK
++	/* The storage scheduler explicitly admits every initial or incremental scan. */
++	CLEARFLAG(RESCAN_MASK);
++}
++
++static int
++scan_state(const char *state)
++{
++	static const char *sql =
++		"SELECT count(CASE WHEN MIME glob 'audio/*' THEN 1 END),"
++		" count(CASE WHEN MIME glob 'video/*' THEN 1 END),"
++		" count(CASE WHEN MIME glob 'image/*' THEN 1 END) FROM DETAILS";
++	char counts[3][16] = { "-", "-", "-" };
++	char stable[PATH_MAX], pending[PATH_MAX];
++	sqlite3_stmt *query = NULL;
++	FILE *stream;
++	int fd, i, ret;
++
++	if (!pidfilename ||
++	    snprintf(stable, sizeof(stable), "%s.scan", pidfilename) >= sizeof(stable) ||
++	    snprintf(pending, sizeof(pending), "%s.XXXXXX", stable) >= sizeof(pending))
++		return -1;
++	if (sqlite3_prepare_v2(db, sql, -1, &query, NULL) == SQLITE_OK && sqlite3_step(query) == SQLITE_ROW)
++		for (i = 0; i < 3; i++)
++			snprintf(counts[i], sizeof(counts[i]), "%d", sqlite3_column_int(query, i));
++	sqlite3_finalize(query);
++	fd = mkstemp(pending);
++	if (fd < 0)
++		return -1;
++	stream = fdopen(fd, "w");
++	if (!stream)
++	{
++		close(fd);
++		unlink(pending);
++		return -1;
++	}
++	ret = fprintf(stream, "%u %s %s %s %s\n", scan_revision, state,
++	              counts[0], counts[1], counts[2]);
++	if (fclose(stream) != 0 || ret < 0 || rename(pending, stable) != 0)
++	{
++		unlink(pending);
++		return -1;
++	}
++	return 0;
++}
++
++/* Linux v5.9+ close_range ABI, missing from the Bootlin 4.19 headers. */
++#ifndef SYS_close_range
++#define SYS_close_range 436
++#endif
++static void
++launch_scanner(void)
++{
++	sigset_t blocked, previous;
++	pid_t child, serving_pid = getpid();
++
++	scan_revision++;
++	if (scan_state("scanning") != 0)
++	{
++		DPRINTF(E_ERROR, L_SCANNER, "Cannot publish scanner state\n");
++		return;
++	}
++	sigemptyset(&blocked);
++	sigaddset(&blocked, SIGCHLD);
++	sigprocmask(SIG_BLOCK, &blocked, &previous);
++	scanner_child_status = 0;
++	/* Clear SQLite's per-process descriptor cache before forking. */
++	if (sqlite3_close(db) != SQLITE_OK)
++	{
++		sigprocmask(SIG_SETMASK, &previous, NULL);
++		scan_state("failed");
++		return;
++	}
++	db = NULL;
++	child = fork();
++	if (child == 0)
++	{
++		struct stat lock;
++		if (prctl(PR_SET_PDEATHSIG, SIGKILL, 0, 0, 0) != 0 || getppid() != serving_pid)
++			_exit(EXIT_FAILURE);
++		/* In the jail, fd 8 is the inherited lifecycle lock. Discard sockets. */
++		if (fstat(8, &lock) == 0 && S_ISREG(lock.st_mode))
++		{
++			if (syscall(SYS_close_range, 3U, 7U, 0) != 0 ||
++			    syscall(SYS_close_range, 9U, UINT_MAX, 0) != 0)
++				_exit(EXIT_FAILURE);
++		}
++		else if (syscall(SYS_close_range, 3U, UINT_MAX, 0) != 0)
++			_exit(EXIT_FAILURE);
++		sigprocmask(SIG_SETMASK, &previous, NULL);
++		if (log_path[0])
++			_exit(EXIT_FAILURE); /* Revival launches in foreground mode (-S). */
++		db = NULL;
++		open_db(NULL);
++		if (sql_get_int_field(db, "SELECT count(*) FROM SETTINGS WHERE KEY='media_dir'") > 0)
++			SETFLAG(RESCAN_MASK);
++		if (sql_exec(db, "BEGIN IMMEDIATE;") != SQLITE_OK || start_scanner() != 0 ||
++		    sql_exec(db, "COMMIT;") != SQLITE_OK)
++		{
++			sqlite3_close(db);
++			_exit(EXIT_FAILURE);
++		}
+ 		sqlite3_close(db);
+-		*scanner_pid = fork();
+-		open_db(&db);
+-		if (*scanner_pid == 0) /* child (scanner) process */
+-		{
+-			start_scanner();
+-			sqlite3_close(db);
+-			log_close();
+-			freeoptions();
+-			free(children);
+-			exit(EXIT_SUCCESS);
+-		}
+-		else if (*scanner_pid < 0)
+-		{
+-			start_scanner();
+-		}
+-		else
+-			SETFLAG(SCANNING_MASK);
+-#else
+-		start_scanner();
+-#endif
+-	}
++		_exit(EXIT_SUCCESS);
++	}
++	if (child > 0)
++	{
++		scanner_child_pid = child;
++		SETFLAG(SCANNING_MASK);
++	}
++	sigprocmask(SIG_SETMASK, &previous, NULL);
++	open_db(NULL);
++	if (child < 0)
++		scan_state("failed");
+ }
+ 
+ static int
+@@ -1138,7 +1238,8 @@
+ 		DPRINTF(E_FATAL, L_GENERAL, "Failed to set %s handler. EXITING.\n", "SIGPIPE");
+ 	if (signal(SIGHUP, &sighup) == SIG_ERR)
+ 		DPRINTF(E_FATAL, L_GENERAL, "Failed to set %s handler. EXITING.\n", "SIGHUP");
+-	if (signal(SIGUSR2, SIG_IGN) == SIG_ERR)
++	sa.sa_handler = request_scan;
++	if (sigaction(SIGUSR2, &sa, NULL) != 0)
+ 		DPRINTF(E_FATAL, L_GENERAL, "Failed to set %s handler. EXITING.\n", "SIGUSR2");
+ 	signal(SIGUSR1, &sigusr1);
+ 	sa.sa_handler = process_handle_child_termination;
+@@ -1204,7 +1305,6 @@
+ 	struct timeval tv, timeofday, lastnotifytime = {0, 0};
+ 	time_t lastupdatetime = 0, lastdbtime = 0;
+ 	int last_changecnt = 0;
+-	pid_t scanner_pid = 0;
+ 	struct event ssdpev, httpev, monev;
+ #ifdef TIVO_SUPPORT
+ 	uint8_t beacon_interval = 5;
+@@ -1237,7 +1337,9 @@
+ 		if (updateID == -1)
+ 			ret = -1;
+ 	}
+-	check_db(db, ret, &scanner_pid);
++	check_db(db, ret);
++	if (scan_state("idle") != 0)
++		DPRINTF(E_FATAL, L_GENERAL, "Could not publish initial scanner state\n");
+ 	lastdbtime = _get_dbtime();
+ 
+ #ifdef HAVE_WATCH
+@@ -1307,6 +1409,12 @@
+ 	/* main loop */
+ 	while (!quitting)
+ 	{
++		if (scan_requested)
++		{
++			scan_requested = 0;
++			if (!GETFLAG(SCANNING_MASK))
++				launch_scanner();
++		}
+ 		/* Check if we need to send SSDP NOTIFY messages and do it if
+ 		 * needed */
+ 		tv = lastnotifytime;
+@@ -1356,16 +1464,17 @@
+ #endif
+ 
+ 		if (GETFLAG(SCANNING_MASK)) {
+-			if (kill(scanner_pid, 0) != 0) {
+-				DPRINTF(E_INFO, L_GENERAL, "Scanner exited\n");
++			if (scanner_child_status) {
++				int succeeded = scanner_child_status > 0;
+ 				CLEARFLAG(SCANNING_MASK);
+-				if (_get_dbtime() != lastdbtime)
++				scanner_child_pid = 0;
++				scan_state(succeeded ? "idle" : "failed");
++				if (succeeded)
++				{
+ 					updateID++;
+-#ifdef HAVE_WATCH
+-				start_monitor();
+-#endif
+-			} else
+-				/* Keep checking for the scanner every sec. */
++					upnp_event_var_change_notify(EContentDirectory);
++				}
++			} else if (tv.tv_sec > 1)
+ 				tv.tv_sec = 1;
+ 		}
+ 
+@@ -1413,9 +1522,20 @@
+ 	}
+ 
+ shutdown:
+-	/* kill the scanner */
+-	if (GETFLAG(SCANNING_MASK) && scanner_pid)
+-		kill(scanner_pid, SIGKILL);
++	/* Wait for the scanner before releasing the service's mount or locks. */
++	if (scanner_child_pid > 0)
++	{
++		sigset_t blocked;
++		sigemptyset(&blocked);
++		sigaddset(&blocked, SIGCHLD);
++		sigprocmask(SIG_BLOCK, &blocked, NULL);
++		if (!scanner_child_status)
++		{
++			kill(scanner_child_pid, SIGKILL);
++			while (waitpid(scanner_child_pid, NULL, 0) < 0 && errno == EINTR)
++				;
++		}
++	}
+ 
+ 	/* close out open sockets */
+ 	while (upnphttphead.lh_first != NULL)
+--- a/process.c
++++ b/process.c
+@@ -46,6 +46,8 @@
+ 
+ struct child *children = NULL;
+ int number_of_children = 0;
++volatile sig_atomic_t scanner_child_pid;
++volatile sig_atomic_t scanner_child_status;
+ 
+ static void
+ add_process_info(pid_t pid, struct client_cache_s *client)
+@@ -65,7 +67,7 @@
+ 	}
+ }
+ 
+-static inline void
++static inline int
+ remove_process_info(pid_t pid)
+ {
+ 	struct child *child;
+@@ -79,8 +81,9 @@
+ 		child->pid = 0;
+ 		if (child->client)
+ 			child->client->connections--;
+-		break;
+-	}
++		return 1;
++	}
++	return 0;
+ }
+ 
+ pid_t
+@@ -94,6 +97,10 @@
+ 		return -1;
+ 	}
+ 
++	sigset_t blocked, previous;
++	sigemptyset(&blocked);
++	sigaddset(&blocked, SIGCHLD);
++	sigprocmask(SIG_BLOCK, &blocked, &previous);
+ 	pid_t pid = fork();
+ 	if (pid > 0)
+ 	{
+@@ -106,6 +113,7 @@
+ 	else
+ 		DPRINTF(E_FATAL, L_GENERAL, "Fork() failed: %s\n", strerror(errno));
+ 
++	sigprocmask(SIG_SETMASK, &previous, NULL);
+ 	return pid;
+ }
+ 
+@@ -113,8 +121,10 @@
+ process_handle_child_termination(int signal)
+ {
+ 	pid_t pid;
+-
+-	while ((pid = waitpid(-1, NULL, WNOHANG)))
++	int status;
++	int saved_errno = errno;
++
++	while ((pid = waitpid(-1, &status, WNOHANG)))
+ 	{
+ 		if (pid == -1)
+ 		{
+@@ -123,10 +133,12 @@
+ 			else
+ 				break;
+ 		}
+-		if (number_of_children)
++		if (pid == scanner_child_pid)
++			scanner_child_status = WIFEXITED(status) && WEXITSTATUS(status) == 0 ? 1 : -1;
++		else if (remove_process_info(pid))
+ 			number_of_children--;
+-		remove_process_info(pid);
+-	}
++	}
++	errno = saved_errno;
+ }
+ 
+ int
+--- a/process.h
++++ b/process.h
+@@ -30,6 +30,7 @@
+ #define __PROCESS_H__
+ 
+ #include <unistd.h>
++#include <signal.h>
+ #include "clients.h"
+ 
+ struct child {
+@@ -40,6 +41,8 @@
+ 
+ extern struct child *children;
+ extern int number_of_children;
++extern volatile sig_atomic_t scanner_child_pid;
++extern volatile sig_atomic_t scanner_child_status;
+ 
+ /**
+  * Fork a new child (just like fork()) but keep track of how many childs are
+--- a/scanner.c
++++ b/scanner.c
+@@ -832,7 +832,7 @@
+ 	return 0;
+ }
+ 
+-void
++int
+ start_rescan(void)
+ {
+ 	struct media_dir_s *media_path;
+@@ -842,7 +842,7 @@
+ 	const char *sql_dir = "SELECT path, mime FROM details WHERE path NOT NULL AND mime IS NULL;";
+ 	int changes = sqlite3_total_changes(db);
+ 	const char *summary;
+-	int ret;
++	int ret, failed = 0;
+ 
+ 	DPRINTF(E_INFO, L_SCANNER, "Starting rescan\n");
+ 
+@@ -852,6 +852,7 @@
+ 	{
+ 		DPRINTF(E_MAXDEBUG, L_SCANNER, "SQL error: %s\nBAD SQL: %s\n", zErrMsg, sql_dir);
+ 		sqlite3_free(zErrMsg);
++		failed = 1;
+ 	}
+ 
+ 	/* Find and remove any dead file links */
+@@ -860,6 +861,7 @@
+ 	{
+ 		DPRINTF(E_MAXDEBUG, L_SCANNER, "SQL error: %s\nBAD SQL: %s\n", zErrMsg, sql_files);
+ 		sqlite3_free(zErrMsg);
++		failed = 1;
+ 	}
+ 
+ 	/* Rescan media_paths for new and/or modified files */
+@@ -869,7 +871,8 @@
+ 		strncpyt(path, media_path->path, sizeof(path));
+ 		strncpyt(buf, media_path->path, sizeof(buf));
+ 		esc_name = escape_tag(basename(buf), 1);
+-		monitor_insert_directory(0, esc_name, path);
++		if (monitor_insert_directory(0, esc_name, path) < 0)
++			failed = 1;
+ 		free(esc_name);
+ 	}
+ 	fill_playlists();
+@@ -879,10 +882,11 @@
+ 	else
+ 		summary = "no changes";
+ 	DPRINTF(E_INFO, L_SCANNER, "Rescan completed. (%s)\n", summary);
++	return failed ? -1 : 0;
+ }
+ /* end rescan functions */
+ 
+-void
++int
+ start_scanner(void)
+ {
+ 	struct media_dir_s *media_path;
+@@ -929,5 +933,5 @@
+ 
+ 	DPRINTF(E_DEBUG, L_SCANNER, "Initial file scan completed\n");
+ 	//JM: Set up a db version number, so we know if we need to rebuild due to a new structure.
+-	sql_exec(db, "pragma user_version = %d;", DB_VERSION);
+-}
++	return sql_exec(db, "pragma user_version = %d;", DB_VERSION) == SQLITE_OK ? 0 : -1;
++}
+--- a/scanner.h
++++ b/scanner.h
+@@ -80,7 +80,7 @@
+ int
+ CreateDatabase(void);
+ 
+-void
+-start_scanner();
++int
++start_scanner(void);
+ 
+ #endif
+--- a/upnphttp.c
++++ b/upnphttp.c
+@@ -1518,6 +1518,7 @@
+ 	const char *tmode;
+ 	enum client_types ctype = h->req_client ? h->req_client->type->type : 0;
+ 	static struct { int64_t id;
++	                unsigned update_id;
+ 	                enum client_types client;
+ 	                char path[PATH_MAX];
+ 	                char mime[32];
+@@ -1533,7 +1534,7 @@
+ 		Send404(h);
+ 		return;
+ 	}
+-	if( id != last_file.id || ctype != last_file.client )
++	if( id != last_file.id || ctype != last_file.client || updateID != last_file.update_id )
+ 	{
+ 		snprintf(buf, sizeof(buf), "SELECT PATH, MIME, DLNA_PN from DETAILS where ID = '%lld'", (long long)id);
+ 		ret = sql_get_table(db, buf, &result, &rows, NULL);
+@@ -1552,6 +1553,7 @@
+ 		}
+ 		/* Cache the result */
+ 		last_file.id = id;
++		last_file.update_id = updateID;
+ 		last_file.client = ctype;
+ 		strncpy(last_file.path, result[3], sizeof(last_file.path)-1);
+ 		if( result[4] )

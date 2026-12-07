@@ -1,0 +1,6 @@
+#!/bin/sh
+case "$#:${1:-}" in
+    1:start) exec /usr/libexec/revival/storage-volumes boot ;;
+    1:stop) exec /usr/libexec/revival/storage-volumes shutdown ;;
+    *) exit 2 ;;
+esac

@@ -1,0 +1,64 @@
+#!/bin/sh
+set -eu
+umask 077
+export LC_ALL=C PATH=/usr/sbin:/usr/bin:/sbin:/bin
+. /usr/lib/revival/config-data-policy.sh
+
+fields='read_client write_client autostart'
+cfg_files='nfs-client nfs-write-client nfs-autostart'
+read_service=/usr/sbin/revival-nfs-read-only
+
+cfg_stop() {
+    if [ -n "$mode" ]; then "$read_service" stop; fi
+}
+
+cfg_restart_old() {
+    if [ -n "$mode" ]; then "/usr/sbin/revival-nfs-$mode" start; fi
+}
+
+cfg_restart_new() {
+    case "$mode" in
+        read-only) [ -n "$read_client" ] || return 0 ;;
+        read-write) [ -n "$write_client" ] || return 0 ;;
+    esac
+    cfg_restart_old
+}
+
+case "${1:-}:$#" in read:1|validate:1|apply:1) ;; *) exit 2 ;; esac
+cfg_start
+cfg_snapshot $cfg_files &&
+    policy_client_read "$cfg_work/old/1" ||
+    { policy_error 'Invalid native NFS read-only client policy.'; exit 1; }
+read_client=$client
+previous_read=$client
+policy_client_read "$cfg_work/old/2" ||
+    { policy_error 'Invalid native NFS read-write client policy.'; exit 1; }
+write_client=$client
+previous_write=$client
+policy_marker "$cfg_work/old/3" enable ||
+    { policy_error 'Invalid native NFS autostart policy.'; exit 1; }
+if [ "$1" = read ]; then
+    cfg_revision
+    printf 'read_client\t%s\nwrite_client\t%s\nautostart\t%s\n' "$read_client" "$write_client" "$marker"
+    exit
+fi
+
+cfg_input "$fields"
+{
+    IFS= read -r read_client
+    IFS= read -r write_client
+    IFS= read -r autostart
+} < "$cfg_work/values"
+policy_client "$read_client" && policy_client "$write_client" && policy_bool "$autostart" ||
+    policy_invalid 'NFS clients must be single private IPv4 addresses or empty.'
+if [ "$autostart" = true ] && [ -z "$read_client$write_client" ]; then
+    policy_invalid 'Configure at least one client to start NFS at boot.'
+fi
+[ "$1" = apply ] || exit 0
+
+policy_stage_client "$read_client" "$previous_read" "$cfg_work/old/1" "$cfg_work/new/1"
+policy_stage_client "$write_client" "$previous_write" "$cfg_work/old/2" "$cfg_work/new/2"
+if [ "$autostart" = true ]; then printf '%s\n' enable > "$cfg_work/new/3"; fi
+mode=$("$read_service" config-active) || [ "$?" -eq 3 ] || exit 1
+case "$mode" in ''|read-only|read-write) ;; *) exit 1 ;; esac
+cfg_apply

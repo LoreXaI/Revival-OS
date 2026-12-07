@@ -1,0 +1,60 @@
+site_name: Revival OS
+site_description: Documentazione di Revival OS per QNAP TS-419P+
+repo_url: https://github.com/LoreXaI/Revival-OS
+repo_name: LoreXaI/Revival-OS
+edit_uri: edit/main/wiki/docs/
+docs_dir: docs
+site_dir: site
+theme:
+  name: material
+  language: it
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - search.highlight
+plugins:
+  - search:
+      lang: it
+markdown_extensions:
+  - admonition
+  - attr_list
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+  links:
+    not_found: warn
+    anchors: warn
+    unrecognized_links: warn
+nav:
+  - Home: index.md
+  - Architettura:
+      - Panoramica: architecture/index.md
+      - Avvio e soccorso: architecture/boot-recovery.md
+      - Kernel e driver: architecture/kernel-maintenance.md
+  - Domini:
+      - Panoramica: domains/index.md
+      - Storage e SMART: domains/storage.md
+      - Diagnostica preventiva ed energia: domains/preventive-storage.md
+      - Ventola e standby: domains/thermal.md
+      - Dashboard e amministrazione: domains/dashboard.md
+      - Condivisioni e accesso remoto: domains/services.md
+      - Applicazioni: domains/applications.md
+  - Flussi:
+      - Panoramica: flows/index.md
+      - Prima installazione da QTS: flows/first-install.md
+      - Pubblicare una cartella: flows/share-folder.md
+      - Aggiornare una raccolta BitTorrent: flows/torrent-update.md
+      - Aggiornare o recuperare il sistema: flows/update-recovery.md
+  - Collaudi:
+      - Matrice di verifica: testing/index.md
+      - Evidenze RC25: testing/rc25.md
+      - Prestazioni misurate: testing/performance.md
+      - Preparazione del rilascio: testing/release.md
+  - Riferimenti: reference/index.md
+  - Generazione: generation/index.md

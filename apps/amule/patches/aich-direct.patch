@@ -1,0 +1,123 @@
+--- a/src/KnownFile.cpp
++++ b/src/KnownFile.cpp
+@@ -62,6 +62,9 @@
+ #include "Server.h"        // Needed for CServer
+ 
+ #include "CryptoPP_Inc.h" // Needed for MD4
++#if defined(__linux__) && defined(AMULE_DAEMON)
++#include "RevivalAichLeaf.h"
++#endif
+ 
+ #include <common/Format.h>
+ 
+@@ -902,14 +905,25 @@
+ }
+ 
+ void CKnownFile::CreateHashFromFile(
+-	CFileAutoClose &file, uint64 offset, uint32 Length, CMD4Hash *Output, CAICHHashTree *pShaHashOut)
++	CFileAutoClose &file, uint64 offset, uint32 Length, CMD4Hash *Output, CAICHHashTree *pShaHashOut, bool allowAichCesa)
+ {
+ 	wxCHECK_RET(Length, "No input to hash from in CreateHashFromFile");
+ 
+ 	CFileArea area;
+ 	area.ReadAt(file, offset, Length);
+ 
+-	CreateHashFromInput(area.GetBuffer(), Length, Output, pShaHashOut);
++#if defined(__linux__) && defined(AMULE_DAEMON)
++	if (allowAichCesa && pShaHashOut) {
++		RevivalHashAichPart(area.GetBuffer(), Length, *pShaHashOut);
++		// Same Crypto++ part MD4 over the same region as CreateHashFromInput.
++		if (Output) CryptoPP::Weak::MD4().CalculateDigest(Output->GetHash(), area.GetBuffer(), Length);
++	} else
++#else
++	(void)allowAichCesa;
++#endif
++	{
++		CreateHashFromInput(area.GetBuffer(), Length, Output, pShaHashOut);
++	}
+ 	area.CheckError();
+ }
+ 
+--- a/src/KnownFile.h
++++ b/src/KnownFile.h
+@@ -491,7 +491,7 @@
+ 		uint64 offset,
+ 		uint32 Length,
+ 		CMD4Hash *Output,
+-		CAICHHashTree *pShaHashOut);
++		CAICHHashTree *pShaHashOut, bool allowAichCesa = false);
+ 	static void CreateHashFromInput(
+ 		const uint8_t *input, uint32 Length, CMD4Hash *Output, CAICHHashTree *pShaHashOut);
+ 
+--- a/src/SHAHashSet.cpp
++++ b/src/SHAHashSet.cpp
+@@ -295,7 +295,7 @@
+ 	return true;
+ }
+ 
+-void CAICHHashTree::SetBlockHash(uint64 nSize, uint64 nStartPos, CAICHHashAlgo *pHashAlg)
++void CAICHHashTree::SetBlockHash(uint64 nSize, uint64 nStartPos, CAICHHashAlgo *pHashAlg, const CAICHHash *digest)
+ {
+ 	wxASSERT(nSize <= EMBLOCKSIZE);
+ 	CAICHHashTree *pToInsert = FindHash(nStartPos, nSize);
+@@ -313,7 +313,11 @@
+ 		return;
+ 	}
+ 
+-	pHashAlg->Finish(pToInsert->m_Hash);
++	if (digest) {
++		pToInsert->m_Hash = *digest;
++	} else {
++		pHashAlg->Finish(pToInsert->m_Hash);
++	}
+ 	pToInsert->m_bHashValid = true;
+ }
+ 
+--- a/src/SHAHashSet.h
++++ b/src/SHAHashSet.h
+@@ -184,7 +184,7 @@
+ 	bool GetIsLeftBranch() const { return m_bIsLeftBranch; }
+ 	bool GetHashValid() const { return m_bHashValid; }
+ 
+-	void SetBlockHash(uint64 nSize, uint64 nStartPos, CAICHHashAlgo *pHashAlg);
++	void SetBlockHash(uint64 nSize, uint64 nStartPos, CAICHHashAlgo *pHashAlg, const CAICHHash *digest = nullptr);
+ 	bool ReCalculateHash(CAICHHashAlgo *hashalg, bool bDontReplace);
+ 	bool VerifyHashTree(CAICHHashAlgo *hashalg, bool bDeleteBadTrees);
+ 	CAICHHashTree *FindHash(uint64 nStartPos, uint64 nSize)
+--- a/src/ThreadTasks.cpp
++++ b/src/ThreadTasks.cpp
+@@ -62,6 +62,7 @@
+ , m_path(path)
+ , m_filename(filename)
+ , m_toHash(EH_MD4_AND_AICH)
++, m_allowAichCesa(!part || !part->GetAICHHashset()->HasValidMasterHash())
+ , m_owner(part)
+ {
+ 	// We can only create the AICH hashset if the file is a knownfile or the partfile is
+@@ -80,6 +81,7 @@
+ , m_path(toAICHHash->GetFilePath())
+ , m_filename(toAICHHash->GetFileName())
+ , m_toHash(EH_AICH)
++, m_allowAichCesa(!toAICHHash->GetAICHHashset()->HasValidMasterHash())
+ , m_owner(toAICHHash)
+ {
+ }
+@@ -253,7 +255,7 @@
+ 		aichHash = owner->GetAICHHashset()->m_pHashTree.FindHash(offset, partLength);
+ 	}
+ 
+-	owner->CreateHashFromFile(file, offset, partLength, md4Hash, aichHash);
++	owner->CreateHashFromFile(file, offset, partLength, md4Hash, aichHash, m_allowAichCesa);
+ 
+ 	if (toHash & EH_MD4) {
+ 		owner->m_hashlist.push_back(hash);
+--- a/src/ThreadTasks.h
++++ b/src/ThreadTasks.h
+@@ -102,6 +102,7 @@
+ 	CPath m_filename;
+ 	//! Specifies which hash-types should be calculated
+ 	EHashes m_toHash;
++	const bool m_allowAichCesa;
+ 	//! If a partfile or an AICH hashing, this pointer stores it for callbacks.
+ 	const CKnownFile *m_owner;
+ 

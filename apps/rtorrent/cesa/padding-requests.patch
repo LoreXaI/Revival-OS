@@ -1,0 +1,259 @@
+--- a/src/download/delegator.h
++++ b/src/download/delegator.h
+@@ -45,6 +45,7 @@
+ 
+ namespace torrent {
+ 
++class FileList;
+ class Block;
+ class BlockList;
+ class BlockTransfer;
+@@ -59,7 +60,7 @@
+ 
+   static const unsigned int block_size = 1 << 14;
+ 
+-  Delegator() : m_aggressive(false) { }
++  Delegator() : m_aggressive(false), m_files(NULL) { }
+ 
+   TransferList*       transfer_list()                     { return &m_transfers; }
+   const TransferList* transfer_list() const               { return &m_transfers; }
+@@ -70,6 +71,7 @@
+   void               set_aggressive(bool a)               { m_aggressive = a; }
+ 
+   slot_peer_chunk&   slot_chunk_find()                    { return m_slot_chunk_find; }
++  void               set_files(const FileList* files)     { m_files = files; }
+   slot_size&         slot_chunk_size()                    { return m_slot_chunk_size; }
+ 
+   // Don't call this from the outside.
+@@ -86,6 +88,7 @@
+   TransferList       m_transfers;
+ 
+   bool               m_aggressive;
++  const FileList*    m_files;
+ 
+   // Propably should add a m_slotChunkStart thing, which will take
+   // care of enabling etc, and will be possible to listen to.
+--- a/src/download/delegator.cc
++++ b/src/download/delegator.cc
+@@ -43,6 +43,8 @@
+ 
+ #include "torrent/exceptions.h"
+ #include "torrent/bitfield.h"
++#include "torrent/data/file_list.h"
++#include "torrent/data/file.h"
+ #include "torrent/data/block.h"
+ #include "torrent/data/block_list.h"
+ #include "torrent/data/block_transfer.h"
+@@ -202,7 +204,36 @@
+   else
+     (*itr)->set_priority(PRIORITY_NORMAL);
+ 
+-  return &*(*itr)->begin();
++  if (!m_files || !m_files->has_padding())
++    return (*itr)->begin();
++
++  // Compact only descriptors, before delegating the first block. The peer
++  // request offsets still name positions in the original, complete piece.
++  BlockList* blocks = *itr;
++  const uint64_t base = uint64_t(index) * m_files->chunk_size();
++  FileList::const_iterator file = std::partition_point(m_files->begin(), m_files->end(),
++      [base](const File* f) { return f->offset() + f->size_bytes() <= base; });
++  BlockList::iterator next = blocks->begin();
++  for (BlockList::iterator b = blocks->begin(); b != blocks->end(); ++b) {
++    const uint64_t start = base + b->piece().offset();
++    const uint64_t end = start + b->piece().length();
++    while (file != m_files->end() && (*file)->offset() + (*file)->size_bytes() <= start)
++      ++file;
++    FileList::const_iterator part = file;
++    for (; part != m_files->end() && (*part)->offset() < end; ++part)
++      if ((*part)->size_bytes() && !(*part)->is_padding())
++        break;
++    if (part != m_files->end() && (*part)->offset() < end) {
++      next->set_piece(b->piece());
++      ++next;
++    }
++  }
++  blocks->truncate(next - blocks->begin());
++  if (blocks->empty()) {
++    m_transfers.slot_completed()(index);
++    return NULL;
++  }
++  return blocks->begin();
+ }
+ 
+ Block*
+--- a/src/download/download_main.cc
++++ b/src/download/download_main.cc
+@@ -114,6 +114,7 @@
+   m_connectionList = new ConnectionList(this);
+ 
+   m_delegator.slot_chunk_find() = std::bind(&ChunkSelector::find, m_chunkSelector, std::placeholders::_1, std::placeholders::_2);
++  m_delegator.set_files(file_list());
+   m_delegator.slot_chunk_size() = std::bind(&FileList::chunk_index_size, file_list(), std::placeholders::_1);
+ 
+   m_delegator.transfer_list()->slot_canceled()  = std::bind(&ChunkSelector::not_using_index, m_chunkSelector, std::placeholders::_1);
+--- a/src/download/download_wrapper.cc
++++ b/src/download/download_wrapper.cc
+@@ -35,6 +35,7 @@
+ //           3185 Skoppum, NORWAY
+ 
+ #include "config.h"
++#include "torrent/data/block_list.h"
+ 
+ #include <iterator>
+ #include <stdlib.h>
+@@ -163,6 +164,9 @@
+   if (!m_hashChecker->is_checking()) {
+     receive_storage_error("Hash checker was unable to map chunk: " + std::string(rak::error_number(m_hashChecker->error_number()).c_str()));
+ 
++  } else if (m_main->file_list()->missing_padding_chunks(NULL)) {
++    receive_storage_error("Padding-only piece does not match the SHA-1 of zero bytes.");
++
+   } else {
+     m_hashChecker->confirm_checked();
+ 
+@@ -237,7 +241,14 @@
+ 
+     } else {
+       // This needs to ensure the chunk is still valid.
+-      m_main->delegator()->transfer_list()->hash_failed(handle.index(), handle.chunk());
++      TransferList* transfers = m_main->delegator()->transfer_list();
++      TransferList::iterator piece = transfers->find(handle.index());
++      if (piece != transfers->end() && (*piece)->empty()) {
++        m_main->chunk_list()->release(&handle);
++        receive_storage_error("Padding-only piece does not match the SHA-1 of zero bytes.");
++        return;
++      }
++      transfers->hash_failed(handle.index(), handle.chunk());
+     }
+   }
+ 
+--- a/src/torrent/data/block_list.h
++++ b/src/torrent/data/block_list.h
+@@ -63,6 +63,9 @@
+   bool      empty() const { return m_size == 0; }
+ 
+   void resize(size_type s) { clear(); m_size = s; m_values = new value_type[s]; }
++
++  // Keep the initialized prefix before any block is exposed to a peer.
++  void truncate(size_type s) { m_size = s; }
+ 
+   void clear() { delete [] m_values; m_values = NULL; m_size = 0; }
+ 
+--- a/src/torrent/data/file_list.h
++++ b/src/torrent/data/file_list.h
+@@ -40,6 +40,7 @@
+ #include <algorithm>
+ #include <functional>
+ #include <vector>
++#include "torrent/utils/ranges.h"
+ #include <torrent/common.h>
+ #include <torrent/path.h>
+ #include <torrent/data/file.h>
+@@ -95,6 +96,7 @@
+   FileList() LIBTORRENT_NO_EXPORT;
+   ~FileList() LIBTORRENT_NO_EXPORT;
+ 
++  bool                has_padding() const                             { return m_hasPadding; }
+   bool                is_open() const                                 { return m_isOpen; }
+   bool                is_done() const                                 { return completed_chunks() == size_chunks(); }
+   bool                is_valid_piece(const Piece& piece) const;
+@@ -115,6 +117,10 @@
+ 
+   uint32_t            chunk_size() const                              { return m_chunkSize; }
+   uint32_t            chunk_index_size(uint32_t index) const;
++
++  // With a queue, add missing whole padding pieces to the ordinary initial
++  // hash check. With NULL, report the first one that still lacks a valid hash.
++  bool                missing_padding_chunks(ranges<uint32_t>* queue) const LIBTORRENT_NO_EXPORT;
+   uint64_t            chunk_index_position(uint32_t index) const      { return index * chunk_size(); }
+ 
+   const download_data* data() const                                   { return &m_data; }
+@@ -183,6 +189,7 @@
+   download_data       m_data;
+ 
+   bool                m_isOpen;
++  bool                m_hasPadding;
+ 
+   uint64_t            m_torrentSize;
+   uint32_t            m_chunkSize;
+--- a/src/torrent/data/file_list.cc
++++ b/src/torrent/data/file_list.cc
+@@ -84,6 +84,7 @@
+ 
+ FileList::FileList() :
+   m_isOpen(false),
++  m_hasPadding(false),
+ 
+   m_torrentSize(0),
+   m_chunkSize(0),
+@@ -411,6 +412,7 @@
+ 
+   Path lastPath;
+   path_set pathSet;
++  m_hasPadding = false;
+ 
+   iterator itr = end();
+ 
+@@ -427,7 +429,11 @@
+       //
+       // Since m_isOpen is set, we know root dir wasn't changed, thus
+       // we can keep the previously opened file.
+-      if (entry->is_padding() || entry->is_open())
++      if (entry->is_padding()) {
++        m_hasPadding = true;
++        continue;
++      }
++      if (entry->is_open())
+         continue;
+       
+       // Update the path during open so that any changes to root dir
+@@ -584,6 +590,38 @@
+                        (flags & open_no_create) ? 0 : SocketFile::o_create);
+ }
+ 
++bool
++FileList::missing_padding_chunks(ranges<uint32_t>* queue) const {
++  if (!has_padding() || bitfield()->is_all_set())
++    return false;
++
++  bool missing = false;
++  for (const_iterator file = begin(); file != end();) {
++    if (!(*file)->is_padding() || (*file)->size_bytes() == 0) {
++      ++file;
++      continue;
++    }
++    const uint64_t start = (*file)->offset();
++    do { ++file; } while (file != end() && ((*file)->is_padding() || (*file)->size_bytes() == 0));
++    const uint32_t limit = file == end() ? size_chunks() : (*file)->offset() / chunk_size();
++    uint32_t index = start / chunk_size() + (start % chunk_size() != 0);
++    while (index < limit) {
++      if (bitfield()->get(index)) {
++        ++index;
++        continue;
++      }
++      if (!queue)
++        return true;
++      const uint32_t first = index++;
++      while (index < limit && !bitfield()->get(index))
++        ++index;
++      queue->insert(first, index);
++      missing = true;
++    }
++  }
++  return missing;
++}
++
+ MemoryChunk
+ FileList::create_chunk_part(FileList::iterator itr, uint64_t offset, uint32_t length, int prot) {
+   offset -= (*itr)->offset();
+--- a/src/torrent/download.cc
++++ b/src/torrent/download.cc
+@@ -212,6 +212,7 @@
+     m_ptr->hash_checker()->hashing_ranges().insert(0, m_ptr->main()->file_list()->size_chunks());
+   }
+ 
++  m_ptr->main()->file_list()->missing_padding_chunks(&m_ptr->hash_checker()->hashing_ranges());
+   m_ptr->main()->file_list()->update_completed();
+ 
+   return m_ptr->hash_checker()->start(tryQuick);

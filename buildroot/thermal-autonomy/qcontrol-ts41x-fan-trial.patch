@@ -1,0 +1,46 @@
+--- a/ts41x.c
++++ b/ts41x.c
+@@ -88,10 +88,11 @@
+ 	const char *full[] = { "full" };
+ 	const char *fan = "unknown";
+ 	unsigned char indicator[2], event;
++	unsigned char speed;
+ 	unsigned int indicator_len = 0, power = 0;
+ 	int i, status = 0, signal_error = 0;
+ 
+-	if (argc != 1)
++	if (argc != 1 && (argc != 2 || strcmp(argv[0], "keep") != 0))
+ 		return -1;
+ 	if (strcmp(argv[0], "ok") == 0)
+ 		indicator[indicator_len++] = QNAP_PICCMD_STATUS_GREEN_ON;
+@@ -102,8 +103,20 @@
+ 	if (strcmp(argv[0], "alarm") == 0)
+ 		indicator[indicator_len++] = QNAP_PICCMD_BUZZER_SHORT;
+ 
+-	if (ts41x_fan_full(1, full) != 0)
++	if (argc == 2) {
++		if (strcmp(argv[1], "high") == 0)
++			speed = QNAP_PICCMD_FAN_HIGH;
++		else if (strcmp(argv[1], "medium") == 0)
++			speed = QNAP_PICCMD_FAN_MEDIUM;
++		else if (strcmp(argv[1], "low") == 0)
++			speed = QNAP_PICCMD_FAN_LOW;
++		else
++			return -1;
++		if (qnap_serial_write(&speed, 1) != 1 || qnap_serial_drain() != 0)
++			return -1;
++	} else if (ts41x_fan_full(1, full) != 0) {
+ 		return -1;
++	}
+ 
+ 	if (indicator_len &&
+ 	    (qnap_serial_write(indicator, indicator_len) != (int)indicator_len ||
+@@ -156,7 +169,7 @@
+ 		if (err < 0)
+ 			return err;
+ 		return register_command("chassis-poll", "Sample PIC chassis events",
+-					"chassis-poll {keep|ok|fault|alarm}\n",
++					"chassis-poll {keep|ok|fault|alarm} | chassis-poll keep {low|medium|high}\n",
+ 					ts41x_chassis_poll);
+ 	}
+ 

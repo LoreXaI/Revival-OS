@@ -1,0 +1,36 @@
+#!/bin/sh
+set -eu
+export LC_ALL=C
+
+policy=/var/lib/revival-state/raid-write-autostart
+owner=/run/revival-raid-write.owner
+helper=/usr/sbin/revival-raid-read-write
+
+fail() { printf 'Revival RAID write autostart: %s\n' "$1" >&2; exit 1; }
+
+case "$#:${1:-}" in
+    1:start)
+        for marker in storage-layout-hold storage-layout-integrity-pending; do
+            path=/var/lib/revival-state/$marker
+            if [ -e "$path" ] || [ -L "$path" ]; then exit 0; fi
+        done
+        if [ ! -e "$policy" ] && [ ! -L "$policy" ]; then exit 0; fi
+        /usr/sbin/revival-state require || fail 'state partition could not be verified'
+        [ -f "$policy" ] && [ ! -L "$policy" ] &&
+            ls -ldn -- "$policy" | awk '
+                $1=="-rw-------" && $2==1 && $3==0 && $4==0 && $5==7 {ok=1}
+                END {exit !ok}
+            ' && printf '%s\n' enable | cmp -s - "$policy" ||
+            fail 'expected a root:root mode 0600 policy containing enable'
+        if [ -e "$owner" ] || [ -L "$owner" ]; then
+            exec "$helper" status
+        fi
+        exec "$helper" enable
+        ;;
+    1:stop)
+        if [ -e "$owner" ] || [ -L "$owner" ]; then
+            exec "$helper" disable
+        fi
+        ;;
+    *) exit 2 ;;
+esac

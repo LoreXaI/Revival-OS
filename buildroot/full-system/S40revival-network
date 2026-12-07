@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu
+
+pidfile=/run/revival-network.pid
+case "${1:-}" in
+    start)
+        if [ ! -s /root/.ssh/authorized_keys ] || [ ! -s /etc/dropbear/host_key ]; then
+            printf '%s\n' 'Revival network: starting address acquisition before SSH key provisioning' >&2
+        fi
+        start-stop-daemon -S -b -m -p "$pidfile" -x /bin/busybox -- sh /etc/revival/network-event supervise
+        ;;
+    stop)
+        if [ -f "$pidfile" ]; then
+            start-stop-daemon -K -p "$pidfile" -x /bin/busybox || [ "$?" -eq 1 ]
+            rm -f "$pidfile"
+        fi
+        ;;
+    *)
+        printf 'Usage: %s {start|stop}\n' "$0" >&2
+        exit 2
+        ;;
+esac

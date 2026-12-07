@@ -1,0 +1,67 @@
+#!/bin/sh
+set -eu
+umask 077
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+
+policy=/var/lib/revival-state/rtc-time
+managed=/var/lib/revival-state/system-settings
+system_config=/usr/libexec/revival/config/adapters/system
+tree=/sys/firmware/devicetree/base
+rtc=/sys/class/rtc/rtc0
+device=/sys/devices/platform/ocp@f1000000/f1011000.i2c/i2c-0/0-0030
+driver=/sys/bus/i2c/drivers/rtc-s35390a
+
+defer() {
+    printf 'Revival RTC deferred. %s\n' "$1" >&2
+    exit 0
+}
+
+plausible_epoch() {
+    case "$1" in ''|*[!0-9]*) return 1 ;; esac
+    [ "${#1}" -eq 10 ] && [ "$1" -ge 1704067200 ] && [ "$1" -lt 2145916800 ]
+}
+
+case "${1:-}:$#" in
+    start:1) ;;
+    stop:1) exit 0 ;;
+    *) printf '%s\n' 'Usage: S42revival-rtc-time {start|stop}' >&2; exit 2 ;;
+esac
+[ "$(id -u)" = 0 ] || defer 'Root required.'
+if [ ! -e "$policy" ] && [ ! -L "$policy" ] && [ ! -e "$managed" ] && [ ! -L "$managed" ]; then exit 0; fi
+timeout -s TERM -k 1 2 /usr/sbin/revival-state require >/dev/null 2>&1 ||
+    defer 'Verified state is unavailable.'
+if [ -x "$system_config" ] && { [ -e "$managed" ] || [ -L "$managed" ]; }; then
+    "$system_config" boot-rtc || exit 0
+elif [ -L "$policy" ] || [ ! -f "$policy" ] ||
+    ! ls -ldn -- "$policy" | awk '$1 == "-rw-------" && $3 == 0 && $4 == 0 && $5 == 7 {ok=1} END {exit !ok}' ||
+    ! printf '%s\n' enable | cmp -s - "$policy"; then
+    defer 'Invalid rtc-time policy.'
+fi
+
+case "$(uname -r)" in
+    6.12.119-hw1-revival-direct-services|6.12.119-lcd-lab-revival-direct-services|6.12.119-lcd-net-revival-direct-services) ;;
+    *) defer 'Kernel release is outside the supported Kirkwood RTC profiles.' ;;
+esac
+printf 'qnap,ts419\000marvell,kirkwood\000' | cmp -s - "$tree/compatible" &&
+    printf 's35390a\000' | cmp -s - "$tree/ocp@f1000000/i2c@11000/s35390a@30/compatible" ||
+    defer 'The expected Kirkwood RTC is absent from the device tree.'
+
+# Serialize clock changes with the LAN NTP client.
+exec 9>/run/revival-time-sync.lock
+flock -n 9 || defer 'Another time synchronization is active.'
+if plausible_epoch "$(date -u +%s)"; then exit 0; fi
+
+# BusyBox timeout's monitor can outlive its command. Keep the lock in this shell.
+timeout -s TERM -k 1 2 modprobe i2c-mv64xxx 9>&- >/dev/null 2>&1 &&
+    timeout -s TERM -k 1 2 modprobe rtc-s35390a 9>&- >/dev/null 2>&1 ||
+    defer 'The I2C or RTC module could not be loaded.'
+[ "$(readlink -f "$rtc")" = "$device/rtc/rtc0" ] &&
+    [ "$(readlink -f "$device/driver")" = "$driver" ] ||
+    defer 'rtc0 does not match the Seiko chip at I2C address 0x30.'
+epoch=$(timeout -s TERM -k 1 2 cat "$rtc/since_epoch" 9>&- 2>/dev/null) ||
+    defer 'The RTC calendar is unreadable.'
+plausible_epoch "$epoch" || defer 'The RTC calendar is outside 2024–2037 UTC.'
+if plausible_epoch "$(date -u +%s)"; then exit 0; fi
+timeout -s TERM -k 1 2 date -u -s "@$epoch" 9>&- >/dev/null 2>&1 ||
+    defer 'The system clock could not be set.'
+printf 'Revival RTC set the system clock to UTC epoch %s.\n' "$epoch"

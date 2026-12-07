@@ -1,0 +1,35 @@
+#!/bin/sh
+set -eu
+umask 077
+
+policy=/var/lib/revival-state/thermal-startup
+thermal=/usr/sbin/revival-thermal
+owner=/run/revival-thermal-startup
+
+fail() { printf 'Revival thermal startup: %s\n' "$1" >&2; exit 1; }
+
+case "$#:${1:-}" in
+    1:start)
+        if [ ! -e "$policy" ] && [ ! -L "$policy" ]; then exit 0; fi
+        /usr/sbin/revival-state require || fail 'state partition could not be verified'
+        [ -f "$policy" ] && [ ! -L "$policy" ] &&
+            ls -ldn "$policy" | awk '$1=="-rw-------" && $2==1 && $3==0 {ok=1} END {exit !ok}' ||
+            fail 'expected a root-owned mode 0600 threshold file'
+        threshold=$(awk 'NR==1 && NF==1 && $1~/^[0-9]+$/ {print $1; valid=1}
+                         END {exit !(NR==1 && valid)}' "$policy") || fail 'expected one STOP_MC threshold'
+        "$thermal" start "$threshold"
+        : >"$owner"
+        for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do
+            if "$thermal" ready 2>/dev/null; then exit 0; fi
+            sleep 1
+        done
+        fail 'no fresh thermal observation before storage startup'
+        ;;
+    1:stop)
+        if [ -e "$owner" ]; then
+            "$thermal" stop
+            rm "$owner"
+        fi
+        ;;
+    *) printf 'Usage: %s {start|stop}\n' "$0" >&2; exit 2 ;;
+esac

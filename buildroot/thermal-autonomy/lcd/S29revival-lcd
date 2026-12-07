@@ -1,0 +1,29 @@
+#!/bin/sh
+set -eu
+umask 077
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+root=/usr/libexec/revival/chassis
+panel=/run/revival-lcd
+pid=$panel/worker.pid
+skip() { printf 'REVIVAL_LCD service skipped=%s\n' "$1" >&2; exit 0; }
+. "$root/lcd-hardware.sh"
+
+case "${1:-}" in
+    start)
+        [ ! -L "$panel" ] || exit 1
+        mkdir -p -m 0700 "$panel"
+        ls -ldn -- "$panel" | awk '$1=="drwx------" && $3==0 && $4==0 {valid=1} END {exit !valid}'
+        if [ -r "$pid" ] &&
+            start-stop-daemon -K -t -q -p "$pid" -x "$root/qcontrol-lcd"; then
+            exit 0
+        fi
+        rm -f -- "$panel/ack" "$panel/stage" "$pid"
+        start-stop-daemon -S -q -b -m -p "$pid" -x "$root/lcd-worker"
+        ;;
+    stop)
+        [ -r "$pid" ] || exit 0
+        start-stop-daemon -K -q -p "$pid" -x "$root/qcontrol-lcd" || [ "$?" -eq 1 ]
+        rm -f -- "$pid"
+        ;;
+    *) exit 2 ;;
+esac

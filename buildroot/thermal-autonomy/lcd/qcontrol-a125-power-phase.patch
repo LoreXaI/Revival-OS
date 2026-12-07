@@ -1,0 +1,196 @@
+--- a/a125.c
++++ b/a125.c
+@@ -28,6 +28,7 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
++#include <sys/ioctl.h>
+ #include <syslog.h>
+ #include <termios.h>
+ #include <unistd.h>
+@@ -36,6 +37,8 @@
+ #include "picmodule.h"
+ 
+ static int serial;
++static int serial_exclusive;
++static char *phase_device;
+ static struct termios oldtio, newtio;
+ static pthread_t a125_thread;
+ static int a125_detected = 0;
+@@ -193,32 +196,32 @@
+ 	return NULL;
+ }
+ 
+-static int set_nonblock(int fd)
++static void serial_close(void)
+ {
+-	int flags = fcntl(fd, F_GETFL, 0);
+-	if (flags < 0)
+-		flags = 0;
+-	return fcntl(fd, F_SETFL, flags | O_NONBLOCK);
++	tcsetattr(serial, TCSANOW, &oldtio);
++	if (serial_exclusive)
++		ioctl(serial, TIOCNXCL);
++	close(serial);
+ }
+ 
+-static int serial_open(const char *device)
++static int serial_open(const char *device, int exclusive)
+ {
+ 	unsigned char buf[2] = { 0x4D, 0x06 };
+-	int err;
+ 
+-	serial = open(device , O_RDWR);
++	serial = open(device, O_RDWR | O_NOCTTY | O_NONBLOCK | O_CLOEXEC);
+ 	if (serial < 0) {
+ 		print_log(LOG_ERR, "a125: Error opening '%s': %s",
+-			device, strerror(errno));
++			  device, strerror(errno));
+ 		return -1;
+ 	}
+-	err = set_nonblock(serial);
+-	if (err < 0) {
+-		print_log(LOG_ERR, "a125: Error setting nonblock: %s",
+-		          strerror(errno));
+-		return -1;
++	serial_exclusive = 0;
++	if (exclusive) {
++		if (ioctl(serial, TIOCEXCL) < 0)
++			goto fail;
++		serial_exclusive = 1;
+ 	}
+-	tcgetattr(serial, &oldtio);
++	if (tcgetattr(serial, &oldtio) < 0)
++		goto fail;
+ 	memset(&newtio, 0, sizeof(newtio));
+ 
+ 	newtio.c_iflag |= IGNBRK;
+@@ -229,29 +232,24 @@
+ 	cfsetospeed(&newtio, B1200);
+ 	cfsetispeed(&newtio, B1200);
+ 
+-	err = tcsetattr(serial, TCSAFLUSH, &newtio);
+-	if (err < 0) {
+-		print_log(LOG_ERR, "Failed to set attributes for %s: %s",
+-				device, strerror(errno));
+-		return -1;
+-	}
+-	/* tell LCD to get the current button state.
+-	   This also tests if there is a LCD, to avoid fighting with a serial
+-	   console. */
++	if (tcsetattr(serial, TCSAFLUSH, &newtio) < 0)
++		goto fail;
++
++	/* Request the current button state as the A125 discovery exchange. */
+ 	a125_detected = 0;
+-	err = serial_write(buf, 2);
+-	if (err < 0) {
+-		print_log(LOG_ERR, "Error sending commands to A125 LCD at %s: %s",
+-				device, strerror(errno));
++	if (serial_write(buf, sizeof(buf)) != (int)sizeof(buf)) {
++		serial_close();
++		print_log(LOG_ERR, "a125: Button-state request failed for '%s'", device);
+ 		return -1;
+ 	}
+ 	return 0;
+-}
+ 
+-static void serial_close(void)
+-{
+-	tcsetattr(serial, TCSANOW, &oldtio);
++fail:
++	print_log(LOG_ERR, "a125: Cannot prepare '%s': %s", device, strerror(errno));
++	if (serial_exclusive)
++		ioctl(serial, TIOCNXCL);
+ 	close(serial);
++	return -1;
+ }
+ 
+ static int a125_backlight(int argc, const char **argv)
+@@ -289,6 +287,61 @@
+ }
+ 
+ 
++static int a125_power_phase(int argc, const char **argv)
++{
++	static const struct {
++		const char *phase, *top, *bottom;
++	} banners[] = {
++		{ "checking",            "Revival OS",      "Verifica stato" },
++		{ "quiescing",           "Revival OS",      "Attesa arresto" },
++		{ "stopping-services",   "Arresto servizi", "Attendere..." },
++		{ "unmounting-volumes",  "Smontaggio dati", "Attendere..." },
++		{ "volumes-unmounted",   "Volumi smontati", "Verifica finale" },
++		{ "safe-poweroff",       "Fine arresto",    "Spegnere il NAS" },
++		{ "rebooting",           "Riavvio",         "Attendere..." },
++		{ "error",               "Errore arresto",  "Non spegnere" },
++	};
++	unsigned char response[4];
++	size_t slot, received = 0;
++	int result = -1;
++
++	if (argc != 1)
++		return -1;
++	for (slot = 0; slot < sizeof(banners) / sizeof(banners[0]); slot++)
++		if (!strcmp(banners[slot].phase, argv[0]))
++			break;
++	if (slot == sizeof(banners) / sizeof(banners[0]))
++		return -1;
++
++	if (serial_open(phase_device, 1) < 0)
++		return -1;
++	while (received < sizeof(response)) {
++		struct pollfd waiting = { .fd = serial, .events = POLLIN };
++		ssize_t count;
++
++		/* Four bytes at most, so even a fragmented reply is bounded. */
++		if (poll(&waiting, 1, 225) != 1 || !(waiting.revents & POLLIN))
++			goto done;
++		count = read(serial, response + received, sizeof(response) - received);
++		if (count <= 0)
++			goto done;
++		received += count;
++	}
++	if (response[0] != 0x53 || response[1] != 0x05)
++		goto done;
++	if (a125_line(0, banners[slot].top) != 20 ||
++	    a125_line(1, banners[slot].bottom) != 20 ||
++	    tcdrain(serial) < 0)
++		goto done;
++	result = 0;
++
++done:
++	serial_close();
++	if (result < 0)
++		print_log(LOG_ERR, "a125: Probe or LCD banner submission failed");
++	return result;
++}
++
+ static int a125_line0(int argc, const char **argv)
+ {
+ 	if (argc < 0 || argc > 1)
+@@ -330,6 +383,15 @@
+ 	int err;
+ 	const char *devicename;
+ 
++	if (argc == 2 && !strcmp(argv[0], "power-phase-only")) {
++		if (phase_device)
++			return -1;
++		phase_device = strdup(argv[1]);
++		if (!phase_device)
++			return -1;
++		return register_command("lcd-power-phase", "Show an orderly-power phase",
++					"Show a fixed orderly-power phase", a125_power_phase);
++	}
+ 	if (argc > 1) {
+ 		print_log(LOG_ERR, "a125: takes at most one argument");
+ 		return -1;
+@@ -338,7 +400,7 @@
+ 		devicename = argv[0];
+ 	else
+ 		devicename = "/dev/ttyS0";
+-	err = serial_open(devicename);
++	err = serial_open(devicename, 0);
+ 	if (err < 0)
+ 		return err;
+ 

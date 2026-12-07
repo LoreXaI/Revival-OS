@@ -1,0 +1,30 @@
+--- a/src/data/revival-cesa-piece.h
++++ b/src/data/revival-cesa-piece.h
+@@ -49,12 +49,22 @@
+       return false;
+     }
+ 
+-    revival_cesa_sha1_stream stream;
+-    bool sent = revival_cesa_sha1_start(operation, &stream, chunk->chunk_size()) == 0;
+-    for (Chunk::iterator part = chunk->begin(); sent && part != chunk->end(); ++part)
+-      sent = revival_cesa_sha1_push(operation, &stream, part->chunk().begin(), part->size()) == 0;
++    size_t remaining = chunk->chunk_size();
++    bool sent = true;
++    for (Chunk::iterator part = chunk->begin(); sent && part != chunk->end(); ++part) {
++      const size_t count = part->size();
++      if (count == 0)
++        continue;
++      if (count > remaining) {
++        errno = EINVAL;
++        sent = false;
++        break;
++      }
++      sent = af_alg_sha1_send(operation, part->chunk().begin(), count, count < remaining) == 0;
++      remaining -= count;
++    }
+     unsigned char digest[SHA1_BYTES];
+-    bool complete = sent && stream.remaining == 0 && af_alg_sha1_receive(operation, digest) == 0;
++    bool complete = sent && remaining == 0 && af_alg_sha1_receive(operation, digest) == 0;
+     close(operation);
+     if (!complete) {
+       ++m_fallback;

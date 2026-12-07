@@ -1,0 +1,99 @@
+#!/bin/sh
+set -eu
+
+domain=system
+directory=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+. "$directory/../platform.sh"
+. /etc/revival/network-common
+policy=$state/system-settings
+
+valid_hostname() {
+    case "$1" in ''|*[!A-Za-z0-9-]*|-*|*-) return 1 ;; esac
+    [ "${#1}" -le 63 ]
+}
+
+valid_time_server() {
+    [ "$1" != none ] || return 0
+    unicast_ipv4 "$1" || return 1
+    case "$a:$b" in 10:*|192:168|172:1[6-9]|172:2[0-9]|172:3[01]) return 0 ;; esac
+    return 1
+}
+
+validate_system() {
+    valid_hostname "$name" || config_invalid 'Use a single hostname label of at most 63 letters, numbers and hyphens.'
+    valid_time_server "$server" || config_invalid 'Use a private IPv4 address or none for the time server.'
+    case "$rtc" in true|false) ;; *) config_invalid 'Expected true or false for RTC restore.' ;; esac
+}
+
+load_system() {
+    local records
+    records=$(config_records hostname ntp_server rtc_on_boot) || config_invalid 'Invalid system settings records.'
+    {
+        IFS= read -r name
+        IFS= read -r server
+        IFS= read -r rtc
+    } <<EOF
+$records
+EOF
+    validate_system
+}
+
+read_system() {
+    require_state
+    if policy_present "$policy"; then
+        protect_policy "$policy" 160 || config_fail 'Invalid system-settings policy.'
+        load_system < "$policy"
+        return
+    fi
+    IFS= read -r name < /etc/hostname || config_fail 'Could not read the default hostname.'
+    server=none
+    if policy_present "$state/time-server"; then
+        server=$(single_policy_line "$state/time-server" 16) || exit 1
+    fi
+    rtc=false
+    if policy_present "$state/rtc-time"; then
+        [ "$(single_policy_line "$state/rtc-time" 7)" = enable ] || config_fail 'Invalid legacy RTC policy.'
+        rtc=true
+    fi
+    validate_system
+}
+
+emit_system() {
+    printf 'hostname\t%s\nntp_server\t%s\nrtc_on_boot\t%s\n' "$name" "$server" "$rtc"
+}
+
+apply_system() {
+    read_system
+    emit_system | expect_native
+    local previous
+    previous=$(hostname) || config_fail 'Could not read the effective hostname.'
+    load_system
+    stage_policy
+    emit_system > "$staging" || config_fail 'Could not write staged system settings.'
+    hostname "$name" || config_fail 'Could not set the hostname.'
+    if ! commit_policy "$policy"; then
+        hostname "$previous" || config_fail 'Persisting settings failed and restoring the hostname failed.'
+        config_fail 'Could not persist system settings. Restored the previous hostname.'
+    fi
+}
+
+case "${1:-}" in
+    read) read_system; emit_system ;;
+    validate) load_system ;;
+    apply) apply_system ;;
+    boot-hostname)
+        policy_present "$policy" || exit 0
+        read_system
+        hostname "$name"
+        ;;
+    boot-rtc)
+        read_system
+        [ "$rtc" = true ]
+        ;;
+    time-server)
+        read_system
+        [ "$server" != none ]
+        printf '%s\n' "$server"
+        ;;
+    *) config_fail 'Invalid action.' ;;
+esac

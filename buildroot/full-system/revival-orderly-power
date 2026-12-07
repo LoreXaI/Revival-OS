@@ -1,0 +1,280 @@
+#!/bin/sh
+set -eu
+umask 077
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+
+runtime=/run/revival-orderly-power
+phase_file=$runtime/status
+safe_file=$runtime/safe-poweroff
+mounts=/proc/self/mountinfo
+data=/srv/revival/data
+state=/var/lib/revival-state
+lcd=/usr/libexec/revival/chassis/lcd-phase
+thermal=/usr/libexec/revival/thermal
+phase=checking
+step=preflight
+notified=
+
+protective=0
+case "$#:${1:-}" in
+    1:prepare|1:reboot|1:status|1:poweroff|1:can-poweroff) action=$1; mode=$action ;;
+    1:protective-poweroff) action=poweroff; mode=poweroff; protective=1 ;;
+    *) printf 'Usage: %s {prepare|reboot|status|poweroff|can-poweroff}\n' "$0" >&2; exit 2 ;;
+esac
+[ "$(id -u)" = 0 ] || { printf '%s\n' 'Revival power requires root.' >&2; exit 1; }
+[ /proc/self/ns/mnt -ef /proc/1/ns/mnt ] || {
+    printf '%s\n' 'Revival power requires the initial mount namespace.' >&2
+    exit 1
+}
+cd /
+IFS= read -r boot </proc/sys/kernel/random/boot_id
+printf '%s\n' "$boot" | grep -Eq '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$'
+
+can_poweroff() {
+    case "$(uname -r)" in
+        6.12.119-lcd-lab-revival-direct-services|6.12.119-lcd-net-revival-direct-services) ;;
+        *) return 1 ;;
+    esac
+    [ -x "$thermal/qcontrol-chassis" ] &&
+        "$thermal/thermal-checkpoint.sh" --check-uart
+}
+
+if [ "$action" = can-poweroff ]; then
+    can_poweroff
+    exit
+fi
+if [ "$action" = poweroff ]; then
+    can_poweroff || {
+        printf '%s\n' 'Revival PIC power-off is unavailable on this profile.' >&2
+        exit 1
+    }
+    mode=prepare
+fi
+
+mount_present() {
+    awk -v path="$1" '$5==path || index($5,path "/")==1 {found=1} END {exit !found}' "$mounts"
+}
+
+immutable_root() {
+    awk '$4=="/" && $5=="/" && $6~/^ro(,|$)/ {
+        for (i=7;i<=NF;i++)
+            if ($i=="-" && $(i+1)=="ext4" && $(i+3)~/(^|,)(noload|norecovery)(,|$)/) ok=1
+    } END {exit !ok}' "$mounts"
+}
+
+raid_stopped() {
+    [ ! -e /run/revival-raid-startup.owner ] && [ ! -e /run/revival-raid-write.owner ] || return 1
+    [ -d /sys/class/block ] || return 1
+    local path
+    for path in /sys/class/block/*/md; do
+        [ ! -e "$path" ] || return 1
+    done
+    if [ -r /proc/mdstat ]; then
+        awk '$2==":" && $1!="Personalities" {active=1} END {exit active+0}' /proc/mdstat
+        return
+    fi
+    # The LCD profile boots without loading MD when the trays are absent.
+    [ ! -e /proc/mdstat ] && [ ! -e /sys/module/md_mod ]
+}
+
+storage_quiet() {
+    [ -r "$mounts" ] && immutable_root && raid_stopped &&
+        ! mount_present "$data" && ! mount_present "$state" &&
+        awk '$3!~/^0:/ && $6~/^rw(,|$)/ {writable=1} END {exit writable+0}' "$mounts" &&
+        [ -r /proc/swaps ] && awk 'NR>1 && NF {used=1} END {exit used+0}' /proc/swaps
+}
+
+[ ! -L "$runtime" ] || exit 1
+if [ "$mode" = status ]; then
+    [ -d "$runtime" ] || { printf '%s\n' 'REVIVAL_POWER phase=idle'; exit 0; }
+else
+    mkdir -p -m 0700 "$runtime"
+fi
+ls -ldn -- "$runtime" | awk '
+    $1=="drwx------" && $3==0 && $4==0 {valid=1}
+    END {exit !valid}
+' || exit 1
+
+if [ "$mode" = status ]; then
+    if [ ! -f "$phase_file" ]; then printf '%s\n' 'REVIVAL_POWER phase=idle'; exit 0; fi
+    IFS= read -r last <"$phase_file"
+    case "$last" in
+        'REVIVAL_POWER phase=safe-poweroff '*|'REVIVAL_POWER phase=rebooting '*)
+            if ! printf '%s\n' "$boot" | cmp -s - "$safe_file" || ! storage_quiet; then
+                printf '%s\n' 'REVIVAL_POWER phase=error step=safe-state-changed'
+                exit 1
+            fi
+            ;;
+    esac
+    printf '%s\n' "$last"
+    exit 0
+fi
+
+exec 9>"$runtime/lock"
+flock -n 9 || { printf '%s\n' 'A Revival power transition is already running.' >&2; exit 1; }
+rm -f -- "$safe_file"
+
+publish() {
+    local temporary line
+    temporary=$(mktemp "$runtime/status.XXXXXX") || return 1
+    line="REVIVAL_POWER phase=$phase step=$step mode=$mode boot=$boot"
+    if printf '%s\n' "$line" >"$temporary" && mv -f -- "$temporary" "$phase_file"; then
+        printf '%s\n' "$line"
+        if [ "$phase" != "$notified" ] && [ -x "$lcd" ]; then
+            notified=$phase
+            timeout -s TERM -k 1 2 "$lcd" "$phase" 4>&- 5>&- 6>&- 8>&- 9>&- </dev/null >/dev/null 2>&1 || :
+        fi
+        return 0
+    fi
+    rm -f -- "$temporary"
+    return 1
+}
+
+fail() {
+    rm -f -- "$safe_file"
+    phase=error
+    publish || :
+    printf 'Revival power stopped at %s. %s\n' "$step" "$1" >&2
+    exit 1
+}
+
+advance() {
+    phase=$1
+    step=$2
+    publish || fail 'Could not publish the transition phase.'
+    shift 2
+    if [ "$#" -gt 0 ]; then "$@" 8>&- 9>&- || fail 'Shutdown prerequisite failed.'; fi
+}
+
+active_services() {
+    local service count
+    for service in smbd nmbd rpcbind rpc.mountd rpc.nfsd rpc.statd rtorrent amuled amuleapi minidlnad lighttpd avahi-daemon wsdd2 crond; do
+        if pidof "$service" >/dev/null; then printf ' %s' "$service"; fi
+    done
+    if [ -e /proc/fs/nfsd/threads ]; then
+        count=$(cat /proc/fs/nfsd/threads) || count=unknown
+        if [ "$count" != 0 ]; then printf ' nfsd-threads'; fi
+    fi
+}
+
+trap 'fail "Shutdown interrupted."' HUP INT TERM
+exec 8>/run/revival-storage-layout-power.lock
+step=storage-preparation
+flock -n 8 || fail 'A storage preparation is still running.'
+advance checking root
+immutable_root || fail 'Expected an immutable ext4 root.'
+if mount_present "$state"; then
+    advance checking state-ownership /usr/sbin/revival-state require
+    state_device=$(awk -v path="$state" '$5==path {print $3}' "$mounts")
+else
+    state_device=
+fi
+if [ "$protective" -eq 1 ]; then
+    step=storage-protection
+    . /usr/lib/revival/storage-protection.sh
+    storage_guard && [ "$protect_shutdown" = 1 ] &&
+        [ ! -e /run/revival-supervision/maintenance ] &&
+        [ ! -e /run/revival-supervision/shutdown ] ||
+        fail 'The confirmed storage protection request is no longer active.'
+fi
+advance quiescing supervision /etc/init.d/S58revival-supervise stop
+if [ -x /etc/init.d/S57revival-discovery ]; then
+    advance stopping-services discovery /etc/init.d/S57revival-discovery stop
+fi
+advance stopping-services dashboard /etc/init.d/S55revival-observer stop
+if [ -e /run/revival-network-edit/observer ]; then
+    advance stopping-services alternate-dashboard /usr/libexec/revival/network-native stop-observer
+fi
+if [ -x /usr/libexec/revival/remote-access ]; then
+    advance stopping-services telnet /usr/libexec/revival/remote-access telnet-stop
+fi
+advance stopping-services rtorrent /etc/init.d/S53revival-rtorrent stop
+if [ -x /etc/init.d/S54revival-amule ]; then
+    advance stopping-services amule /etc/init.d/S54revival-amule stop
+fi
+if [ -x /etc/init.d/S54revival-media ]; then
+    advance stopping-services media /etc/init.d/S54revival-media stop
+fi
+advance stopping-services nfs /etc/init.d/S53revival-nfs stop
+advance stopping-services samba /etc/init.d/S52revival-smb stop
+if [ -x /usr/sbin/revival-sftp-data ]; then
+    advance stopping-services sftp /usr/sbin/revival-sftp-data stop
+fi
+if pidof crond >/dev/null; then
+    advance stopping-services cron /etc/init.d/S50crond stop
+fi
+advance stopping-services storage-health /etc/init.d/S43revival-storage-health stop
+if [ -x /etc/init.d/S46revival-storage-maintenance ]; then
+    advance stopping-services storage-maintenance /etc/init.d/S46revival-storage-maintenance stop
+fi
+if [ -x /etc/init.d/S44revival-storage-events ]; then
+    advance stopping-services storage-events /etc/init.d/S44revival-storage-events stop
+fi
+advance stopping-services verify
+remaining=5
+while :; do
+    pending=$(active_services)
+    [ -n "$pending" ] || break
+    [ "$remaining" -gt 0 ] || fail "Still active:$pending."
+    sleep 1 8>&- 9>&-
+    remaining=$((remaining - 1))
+done
+if [ -x /etc/init.d/S38revival-storage-volumes ]; then
+    advance unmounting-volumes additional-volumes /etc/init.d/S38revival-storage-volumes stop
+fi
+advance unmounting-volumes data-readonly /etc/init.d/S38revival-raid-read-write stop
+advance unmounting-volumes raid /etc/init.d/S37revival-raid-startup stop
+[ -r "$mounts" ] && ! mount_present "$data" && raid_stopped || fail 'RAID or data mount still active.'
+advance stopping-services thermal /etc/init.d/S36revival-thermal stop
+if [ "$action" = poweroff ]; then
+    advance unmounting-volumes storage-locks
+    exec 4>/run/revival-state.lock 5>/run/revival-raid-startup.lock
+    flock -n 4 || fail 'A state startup operation is still running.'
+    if ! flock -n 5; then
+        flock -u 4
+        fail 'A RAID startup operation is still running.'
+    fi
+    trap 'flock -u 5 || :; flock -u 4 || :' EXIT
+    preview=/run/revival-raid-preview.lock
+    mkdir "$preview" || fail 'A RAID preview is still running.'
+    trap 'rmdir "$preview" || :; flock -u 5 || :; flock -u 4 || :' EXIT
+fi
+advance unmounting-volumes state
+if [ -n "$state_device" ]; then
+    /usr/sbin/revival-state require 8>&- 9>&- || fail 'State ownership changed during shutdown.'
+    [ "$(awk -v path="$state" '$5==path {print $3}' "$mounts")" = "$state_device" ] ||
+        fail 'State mount device changed during shutdown.'
+    umount "$state" 8>&- 9>&- || fail 'State volume is busy or unmount failed.'
+    awk -v id="$state_device" '$3==id {mapped=1} END {exit mapped+0}' "$mounts" ||
+        fail 'State device remains mounted elsewhere.'
+fi
+advance unmounting-volumes synchronize sync
+storage_quiet || fail 'RAID, state, swap or a writable block mount is still active.'
+advance volumes-unmounted verified
+temporary=$(mktemp "$runtime/safe.XXXXXX") || fail 'Could not allocate the safe marker.'
+if ! printf '%s\n' "$boot" >"$temporary" || ! mv -f -- "$temporary" "$safe_file"; then
+    rm -f -- "$temporary"
+    fail 'Could not publish the safe marker.'
+fi
+if [ "$mode" = reboot ]; then
+    storage_quiet || fail 'Verified storage state changed.'
+    advance rebooting kernel /sbin/reboot
+else
+    advance safe-poweroff verified
+fi
+
+if [ "$action" = poweroff ]; then
+    exec 6>/run/revival-ts41x-thermal.lock
+    if ! flock -n 6 || [ -e /run/revival-thermal-startup ] || ! storage_quiet; then
+        printf '%s\n' 'Automatic power-off deferred. Verify the safe state before switching off manually.' >&2
+        exit 1
+    fi
+    if ! timeout -s TERM -k 1 3 "$thermal/qcontrol-chassis" --direct \
+        -c "$thermal/qcontrol-fan.lua" chassis-poweroff 8>&- 9>&-; then
+        printf '%s\n' 'PIC power-off failed. Storage is parked for manual power-off.' >&2
+        exit 1
+    fi
+    sleep 5 4>&- 5>&- 6>&- 8>&- 9>&-
+    printf '%s\n' 'NAS still powered after the PIC request. Storage is parked for manual power-off.' >&2
+    exit 1
+fi

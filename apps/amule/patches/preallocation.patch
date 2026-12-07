@@ -1,0 +1,146 @@
+--- a/src/ThreadTasks.cpp
++++ b/src/ThreadTasks.cpp
+@@ -864,6 +864,7 @@
+ #endif
+ #endif
+ #include <stdlib.h>
++#include <new> // std::nothrow
+ #include <errno.h>
+ 
+ CAllocateFileTask::CAllocateFileTask(CPartFile *file, bool pause)
+@@ -877,7 +878,8 @@
+ 
+ void CAllocateFileTask::Entry()
+ {
+-	if (m_file->GetFileSize() == 0) {
++	const uint64_t size = m_file->GetFileSize();
++	if (size == 0) {
+ 		m_result = 0;
+ 		return;
+ 	}
+@@ -887,14 +889,18 @@
+ 
+ 	// Don't even try to allocate, if there's no space to complete the operation.
+ 	if (freeSpace != wxInvalidOffset) {
+-		if ((uint64_t)freeSpace < m_file->GetFileSize() + minFree) {
++		const auto available = static_cast<uint64_t>(freeSpace);
++		if (minFree > available || size > available - minFree) {
+ 			m_result = ENOSPC;
+ 			return;
+ 		}
+ 	}
+ 
+ 	CFile file;
+-	file.Open(m_file->GetFullName().RemoveExt(), CFile::read_write);
++	if (!file.Open(m_file->GetFullName().RemoveExt(), CFile::read_write)) {
++		m_result = EIO;
++		return;
++	}
+ 
+ #ifdef __WINDOWS__
+ 	try {
+@@ -910,44 +916,48 @@
+ 	}
+ #else
+ #ifdef HAVE_FALLOCATE
+-	m_result = fallocate(file.fd(), 0, 0, m_file->GetFileSize());
++	m_result = fallocate(file.fd(), 0, 0, size) == -1 ? errno : 0;
+ #elif defined HAVE_SYS_FALLOCATE
+-	m_result = syscall(SYS_fallocate, file.fd(), 0, (loff_t)0, (loff_t)m_file->GetFileSize());
+-	if (m_result == -1) {
+-		m_result = errno;
+-	}
++	m_result = syscall(SYS_fallocate, file.fd(), 0, (loff_t)0, (loff_t)size) == -1 ? errno : 0;
+ #elif defined HAVE_POSIX_FALLOCATE
+-	m_result = posix_fallocate(file.fd(), 0, m_file->GetFileSize());
++	m_result = posix_fallocate(file.fd(), 0, size);
+ #endif
+ 
+-	if (m_result != 0 && m_result != ENOSPC) {
+-		// If everything else fails, use slow-and-dirty method of allocating the file: write the whole
+-		// file with zeroes.
+-#define BLOCK_SIZE 1048576 /* Write 1 MB blocks */
+-		void *zero = calloc(1, BLOCK_SIZE);
+-		if (zero != NULL) {
+-			try {
+-				uint64_t size = m_file->GetFileSize();
+-				for (; size >= BLOCK_SIZE; size -= BLOCK_SIZE) {
+-					file.Write(zero, BLOCK_SIZE);
++	bool unsupported = m_result == ENOSYS || m_result == EOPNOTSUPP;
++#if defined ENOTSUP && ENOTSUP != EOPNOTSUPP
++	unsupported = unsupported || m_result == ENOTSUP;
++#endif
++	if (unsupported) {
++		// Only emulate a missing feature on a new, empty part. An existing
++		// partial file may contain download data that zeroes would overwrite.
++		try {
++			errno = 0;
++			if (file.IsEmpty()) {
++				constexpr size_t blockSize = 1024 * 1024;
++				const CScopedArray<uint8_t> zero(new (std::nothrow) uint8_t[blockSize]());
++				if (zero.get()) {
++					uint64_t remaining = size;
++					while (remaining > 0) {
++						const auto chunk = std::min<uint64_t>(remaining, blockSize);
++						file.Write(zero.get(), chunk);
++						remaining -= chunk;
++					}
++					m_result = file.Close() ? 0 : (errno ? errno : EIO);
++				} else {
++					m_result = ENOMEM;
+ 				}
+-				if (size > 0) {
+-					file.Write(zero, size);
+-				}
+-				file.Close();
+-				m_result = 0;
+-			} catch (const CSafeIOException &) {
+-				m_result = errno;
+-			}
+-			free(zero);
+-		} else {
+-			m_result = ENOMEM;
++			}
++		} catch (const CSafeIOException &) {
++			m_result = errno ? errno : EIO;
+ 		}
+ 	}
+ 
+ #endif
+ 	if (file.IsOpened()) {
+-		file.Close();
++		errno = 0;
++		if (!file.Close() && m_result == 0) {
++			m_result = errno ? errno : EIO;
++		}
+ 	}
+ }
+ 
+--- a/src/DownloadCommand.h
++++ b/src/DownloadCommand.h
+@@ -48,8 +48,8 @@
+ 
+ inline bool CanCancelDownload(uint8 status)
+ {
+-	return status != PS_WAITING_FOR_HASH && status != PS_HASHING && status != PS_COMPLETING &&
+-	       status != PS_COMPLETE;
++	return status != PS_ALLOCATING && status != PS_WAITING_FOR_HASH && status != PS_HASHING &&
++	       status != PS_COMPLETING && status != PS_COMPLETE;
+ }
+ 
+ // Resolve at execution time. Neither queued commands nor their callers own a file pointer.
+--- a/src/PartFile.cpp
++++ b/src/PartFile.cpp
+@@ -4933,8 +4933,10 @@
+ 
+ uint8 CPartFile::GetStatus(bool ignorepause) const
+ {
+-	if ((!m_paused && !m_insufficient) || status == PS_ERROR || status == PS_COMPLETING ||
+-		status == PS_COMPLETE || ignorepause) {
++	// The preallocation task owns this file until its completion event arrives.
++	// Pausing must not make it appear cancellable while that task can still run.
++	if ((!m_paused && !m_insufficient) || status == PS_ERROR || status == PS_ALLOCATING ||
++		status == PS_COMPLETING || status == PS_COMPLETE || ignorepause) {
+ 		return status;
+ 	} else if (m_insufficient) {
+ 		return PS_INSUFFICIENT;

@@ -1,0 +1,119 @@
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #10151d;
+  --surface: #19222e;
+  --surface-2: #202c36;
+  --toolbar: #151d27;
+  --border: #2b3a47;
+  --text: #e5ecf1;
+  --text-dim: #abb9c5;
+  --accent: #73cfb2;
+  --accent-contrast: #102620;
+  --ok: #73cfb2;
+  --warn: #efbd68;
+  --bad: #f48984;
+  --low: #efbd68;
+  --sel: #203d3d;
+  --stripe: #171f29;
+  --shadow: none;
+  --radius: 8px;
+  --piece-avail: #579de2;
+  --piece-avail-lo: #345d87;
+}
+
+#app { height: auto; min-height: 100%; }
+.revival-head, .revival-summary, .revival-nav, .revival-view {
+  width: min(100% - 2rem, 85rem);
+  margin-inline: auto;
+}
+.revival-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  flex-direction: row-reverse;
+  gap: 1rem;
+  padding-block: 1.15rem .95rem;
+}
+.revival-brand { display: flex; align-items: center; gap: .75rem; }
+.revival-brand .icon { color: var(--accent); }
+.revival-brand h1 { font-size: 1.22rem; letter-spacing: -.025em; font-weight: 650; margin: 0; }
+.revival-brand p { color: var(--text-dim); margin: .15rem 0 0; font-size: .79rem; }
+.revival-back { color: var(--text-dim); font-size: .82rem; padding-block: .2rem; }
+.revival-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .55rem;
+  margin-block: 0 .45rem;
+}
+.revival-summary div { padding: .62rem .75rem; background: var(--surface); border-radius: var(--radius); }
+.revival-summary dt { color: var(--text-dim); font-size: .79rem; }
+.revival-summary dd {
+  margin: .22rem 0 0;
+  color: var(--accent);
+  font-size: clamp(.85rem, 2.4vw, 1rem);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.revival-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .28rem;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  padding-block: .52rem;
+}
+.revival-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: .32rem;
+  padding: .45rem .63rem;
+  border-radius: var(--radius);
+  color: var(--text-dim);
+  transition: background .15s, color .15s;
+}
+.revival-nav a .icon { width: .86rem; height: .86rem; }
+.revival-nav a[aria-current="page"] { color: var(--text); background: var(--sel); }
+.revival-nav a:hover, .revival-back:hover { color: var(--accent); }
+.revival-nav a:focus-visible, .revival-back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.revival-view { min-height: 0; overflow: visible; padding: .85rem 0 1.5rem; }
+.revival-add { display: flex; gap: .55rem; margin-block-end: .7rem; }
+.revival-add .input { flex: 1; min-width: 0; }
+.revival-add .btn { flex: 0 0 auto; color: var(--accent); }
+.revival-status {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem .8rem;
+  width: min(100% - 2rem, 85rem);
+  color: var(--warn);
+  margin: .35rem auto;
+}
+.revival-status p { margin: 0; }
+@media (max-width: 560px) {
+  .revival-head, .revival-summary, .revival-nav, .revival-view { width: calc(100% - 1.2rem); }
+  .revival-head { flex-direction: column; gap: .45rem; }
+  .revival-nav a { font-size: .80rem; padding-inline: .5rem; }
+  .revival-summary div { padding-inline: .48rem; }
+}
+@media (prefers-reduced-motion: reduce) { .revival-nav a { transition: none; } }
+.revival-pagination {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem;
+  padding-block: .62rem;
+}
+.revival-pagination span { flex: 1 1 12rem; color: var(--text-dim); }
+.revival-connectivity {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: .6rem .8rem;
+  margin-block-end: .75rem;
+}
+.revival-connectivity header { display: flex; justify-content: space-between; gap: .6rem; align-items: center; }
+.revival-connectivity h2 { font-size: .99rem; margin: 0; }
+.revival-connectivity h3 { font-size: .79rem; margin-block: 0 .28rem; color: var(--text-dim); }
+.revival-endpoints { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: .66rem; margin-block-start: .55rem; }
+.revival-endpoints dl, .revival-endpoints dd, .revival-endpoints p { margin: 0; }
+.revival-endpoints dl > div { display: flex; flex-wrap: wrap; gap: .25rem .4rem; }
+.revival-endpoints dt { font-weight: 650; font-variant-numeric: tabular-nums; }

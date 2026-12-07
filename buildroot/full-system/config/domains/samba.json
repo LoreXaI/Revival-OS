@@ -1,0 +1,13 @@
+{
+  "title": "Samba",
+  "description": "SMB3 autenticato con firma obbligatoria. La modalità di cifratura si sceglie in Permessi per cartella. L’accesso in scrittura segue la modalità del volume RAID.",
+  "fields": [
+    {"key": "share_name", "label": "Nome condivisione", "type": "string", "max_length": 32},
+    {"key": "share_directory", "label": "Cartella condivisa", "type": "string", "max_length": 64,
+      "description": "Un nome di cartella sotto il volume dati. Il valore . seleziona l’intero volume."},
+    {"key": "cipher_preference", "label": "Cifratura preferita", "type": "string", "options": ["ccm", "gcm"],
+      "description": "Se la connessione usa la cifratura, i client possono negoziare sia CCM sia GCM."},
+    {"key": "cesa", "label": "Usa accelerazione CESA", "type": "boolean",
+      "description": "Il servizio usa la cifratura software quando il backend hardware non è disponibile."}
+  ]
+}

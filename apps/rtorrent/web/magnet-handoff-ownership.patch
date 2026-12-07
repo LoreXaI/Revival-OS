@@ -1,0 +1,100 @@
+--- a/src/core/download_list.cc
++++ b/src/core/download_list.cc
+@@ -39,6 +39,7 @@
+ #include <algorithm>
+ #include <fstream>
+ #include <iostream>
++#include <memory>
+ #include <rak/functional.h>
+ #include <rak/string_manip.h>
+ #include <torrent/data/file.h>
+@@ -727,10 +728,9 @@
+     return;
+   }
+ 
+-  torrent::Object* bencode = new torrent::Object(torrent::Object::create_map());
++  std::unique_ptr<torrent::Object> bencode(new torrent::Object(torrent::Object::create_map()));
+   file >> bencode->insert_key("info", torrent::Object());
+   if (file.fail()) {
+-    delete bencode;
+     lt_log_print(torrent::LOG_TORRENT_ERROR, "Could not create download, the input is not a valid torrent.");
+     return;
+   }
+@@ -741,7 +741,6 @@
+     const torrent::Object& info = bencode->get_key("info");
+     if (!info.is_map() || info.has_key("meta_download") ||
+         torrent::object_sha1(&info) != download->info()->hash().str()) {
+-      delete bencode;
+       download->set_message("Received metadata does not match the requested payload.");
+       return;
+     }
+@@ -757,7 +756,7 @@
+     bencode->insert_key("announce-list", torrent::Object()).swap(download->bencode()->get_key("announce-list"));
+ 
+   erase_ptr(download);
+-  control->core()->try_create_download_from_meta_download(bencode, metafile);
+-}
+-
+-}
++  control->core()->try_create_download_from_meta_download(*bencode, metafile);
++}
++
++}
+--- a/src/core/manager.h
++++ b/src/core/manager.h
+@@ -128,7 +128,7 @@
+   // Temporary, find a better place for this.
+   void                try_create_download(const std::string& uri, int flags, const command_list_type& commands);
+   void                try_create_download_expand(const std::string& uri, int flags, command_list_type commands = command_list_type());
+-  void                try_create_download_from_meta_download(torrent::Object* bencode, const std::string& metafile);
++  void                try_create_download_from_meta_download(const torrent::Object& bencode, const std::string& metafile);
+ 
+ private:
+   typedef RangeMap<uint32_t, torrent::ThrottlePair> AddressThrottleMap;
+--- a/src/core/manager.cc
++++ b/src/core/manager.cc
+@@ -36,6 +36,8 @@
+ 
+ #include "config.h"
+ 
++#include <memory>
++
+ #include <cstdio>
+ #include <cstring>
+ #include <fstream>
+@@ -348,28 +350,29 @@
+ }
+ 
+ void
+-Manager::try_create_download_from_meta_download(torrent::Object* bencode, const std::string& metafile) {
+-  DownloadFactory* f = new DownloadFactory(this);
++Manager::try_create_download_from_meta_download(const torrent::Object& bencode, const std::string& metafile) {
++  std::unique_ptr<DownloadFactory> f(new DownloadFactory(this));
+ 
+   f->variables()["tied_to_file"] = (int64_t)true;
+   f->variables()["tied_file"] = metafile;
+ 
+-  torrent::Object& meta = bencode->get_key("rtorrent_meta_download");
+-  torrent::Object::list_type& commands = meta.get_key_list("commands");
++  const torrent::Object& meta = bencode.get_key("rtorrent_meta_download");
++  const torrent::Object::list_type& commands = meta.get_key_list("commands");
+   for (torrent::Object::list_type::const_iterator itr = commands.begin(); itr != commands.end(); ++itr)
+     f->commands().insert(f->commands().end(), itr->as_string());
+ 
+   f->set_start(meta.get_key_value("start"));
+   f->set_print_log(meta.get_key_value("print_log"));
+-  f->slot_finished(std::bind(&rak::call_delete_func<core::DownloadFactory>, f));
++  f->slot_finished(std::bind(&rak::call_delete_func<core::DownloadFactory>, f.get()));
+ 
+   // Bit of a waste to create the bencode repesentation here
+   // only to have the DownloadFactory decode it.
+   std::stringstream s;
+   s.imbue(std::locale::classic());
+-  s << *bencode;
++  s << bencode;
+   f->load_raw_data(s.str());
+   f->commit();
++  f.release(); // The scheduled factory deletes itself through slot_finished.
+ }
+ 
+ utils::Directory

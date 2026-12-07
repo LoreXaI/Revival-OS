@@ -1,0 +1,26 @@
+#!/bin/sh
+# Evaluate local system liveness without opening a watchdog device.
+set -eu
+export LC_ALL=C
+
+[ "$#" -eq 0 ] || exit 2
+runtime=/run/revival-supervision
+if [ -e "$runtime/shutdown" ]; then
+    printf '%s\n' 'disarm shutdown'
+    exit 0
+fi
+if [ -e "$runtime/maintenance" ]; then
+    printf '%s\n' 'disarm maintenance'
+    exit 0
+fi
+if ! IFS= read -r stat </proc/1/stat; then
+    printf '%s\n' 'hold init-unavailable'
+    exit 0
+fi
+# The process name in proc stat can include whitespace and parentheses.
+state=${stat##*) }
+state=${state%% *}
+case "$state" in
+    R|S|I) printf '%s\n' 'feed operational' ;;
+    *) printf '%s\n' 'hold init-state' ;;
+esac

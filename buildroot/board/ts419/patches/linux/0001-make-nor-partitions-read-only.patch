@@ -1,0 +1,43 @@
+ARM: dts: kirkwood: make the six QNAP NOR partitions read-only in the lab
+
+This patch is scoped to the experimental hardware image.
+
+Upstream: local lab restriction
+
+--- a/arch/arm/boot/dts/marvell/kirkwood-ts219.dtsi
++++ b/arch/arm/boot/dts/marvell/kirkwood-ts219.dtsi
+@@ -48,28 +48,34 @@
+ 				partition@0 {
+ 					reg = <0x00000000 0x00080000>;
+ 					label = "U-Boot";
++					read-only;
+ 				};
+ 
+ 				partition@200000 {
+ 					reg = <0x00200000 0x00200000>;
+ 					label = "Kernel";
++					read-only;
+ 				};
+ 
+ 				partition@400000 {
+ 					reg = <0x00400000 0x00900000>;
+ 					label = "RootFS1";
++					read-only;
+ 				};
+ 				partition@d00000 {
+ 					reg = <0x00d00000 0x00300000>;
+ 					label = "RootFS2";
++					read-only;
+ 				};
+ 				partition@40000 {
+ 					reg = <0x00080000 0x00040000>;
+ 					label = "U-Boot Config";
++					read-only;
+ 				};
+ 				partition@c0000 {
+ 					reg = <0x000c0000 0x00140000>;
+ 					label = "NAS Config";
++					read-only;
+ 				};
+ 			};
+ 		};

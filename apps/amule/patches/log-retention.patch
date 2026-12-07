@@ -1,0 +1,241 @@
+--- a/src/Logger.cpp
++++ b/src/Logger.cpp
+@@ -30,6 +30,9 @@
+ #include <common/Macros.h>
+ #include <common/MacrosProgramSpecific.h>
+ #include <sstream>
++#include <cstdio>
++#include <memory>
++#include <sys/stat.h>
+ #include <wx/tokenzr.h>
+ #include <wx/wfstream.h>
+ #include <wx/sstream.h>
+@@ -193,8 +196,8 @@
+ 	applog = new wxFFileOutputStream(name, append ? "ab" : "wb");
+ 	bool ret = applog->Ok();
+ 	if (ret) {
+-		FlushApplog();
+ 		m_LogfileName = name;
++		FlushApplog();
+ 		// A daemon's stderr is /dev/null, so the abort handler needs a real file to write to.
+ 		// Reserved rather than looked up on demand: it runs from a signal handler.
+ 		m_crashFd = ReserveCrashFd(m_crashFd, applog->GetFile()->fp());
+@@ -311,8 +314,38 @@
+ void CLogger::FlushApplog()
+ {
+ 	if (applog) { // Wait with output until logfile is actually opened
+-		wxStringInputStream stream(m_ApplogBuf);
+-		(*applog) << stream;
++		if (m_LogfileName == "/logs/amuled.log") {
++			constexpr size_t limit = 256 * 1024;
++			auto bytes = m_ApplogBuf.utf8_str();
++			if (bytes.length() > limit) {
++				m_ApplogBuf = "! Revival: oversized log message omitted\n";
++				bytes = m_ApplogBuf.utf8_str();
++			}
++			const auto position = applog->TellO();
++			if (position == wxInvalidOffset ||
++				static_cast<unsigned long long>(position) + bytes.length() > limit) {
++				// Use stdio here: wx file errors log recursively under m_lineLock.
++				const char *active = "/logs/amuled.log";
++				const char *previous = "/logs/amuled.log.bak";
++				if (std::rename(active, previous) != 0) {
++					m_ApplogBuf.Clear();
++					return;
++				}
++				FILE *file = std::fopen(active, "ab");
++				if (!file) {
++					std::rename(previous, active);
++					m_ApplogBuf.Clear();
++					return;
++				}
++				delete applog;
++				applog = new wxFFileOutputStream(file);
++				m_crashFd = ReserveCrashFd(m_crashFd, applog->GetFile()->fp());
++			}
++			applog->Write(bytes.data(), bytes.length());
++		} else {
++			wxStringInputStream stream(m_ApplogBuf);
++			(*applog) << stream;
++		}
+ 		applog->Sync();
+ 		m_ApplogBuf.Clear();
+ 	}
+@@ -381,11 +414,22 @@
+ 			// is never cleared and EC clients stop seeing new lines after the batch
+ 			// captured at connect time. Reopening gives a stream with no EOF set, and
+ 			// seeking back resumes at the first newly appended byte.
+-			wxFileOffset pos = m_logfile->TellI();
+-			if (pos != wxInvalidOffset) {
++			const wxFileOffset pos = m_logfile->TellI();
++			// Rotation can leave the name briefly absent. Keep the old stream in that case.
++			if (FILE *file = wxFopen(theLogger.GetLogfileName(), "rb")) {
++				auto next = std::make_unique<wxFFileInputStream>(file);
++				struct stat oldFile, newFile;
++				const bool rotated = m_logfile->GetFile()->IsOpened() &&
++					fstat(fileno(m_logfile->GetFile()->fp()), &oldFile) == 0 &&
++					fstat(fileno(next->GetFile()->fp()), &newFile) == 0 &&
++					(oldFile.st_dev != newFile.st_dev || oldFile.st_ino != newFile.st_ino);
++				if (rotated || pos == wxInvalidOffset) {
++					m_pos = 0;
++				} else {
++					next->SeekI(pos, wxFromStart);
++				}
+ 				delete m_logfile;
+-				m_logfile = new wxFFileInputStream(theLogger.GetLogfileName());
+-				m_logfile->SeekI(pos, wxFromStart);
++				m_logfile = next.release();
+ 			}
+ 			break;
+ 		}
+--- a/src/amule.cpp
++++ b/src/amule.cpp
+@@ -3275,6 +3275,11 @@
+ void CamuleApp::AddServerMessageLine(wxString &msg)
+ {
+ 	server_msg += msg + "\n";
++	constexpr size_t limit = 16 * 1024;
++	if (server_msg.size() > limit) {
++		const size_t firstNewline = server_msg.find('\n', server_msg.size() - limit - 1);
++		server_msg.erase(0, firstNewline + 1);
++	}
+ 	AddLogLineN(CFormat(_("ServerMessage: %s")) % msg);
+ }
+ 
+--- a/src/webapi/App.cpp
++++ b/src/webapi/App.cpp
+@@ -69,7 +69,7 @@
+ // Rotation cap for the --log-file tee. amuleapi's normal output is low volume (startup plus
+ // warnings/errors, no per-request access log), so this is a runaway guard rather than a routine
+ // limit; on-disk usage stays under ~2x this.
+-constexpr std::size_t kLogMaxBytes = 10 * 1024 * 1024; // 10 MiB
++constexpr std::size_t kLogMaxBytes = 256 * 1024; // Revival uses a 16 MiB jail
+ 
+ // Signal-safe shutdown gate. SIGINT/SIGTERM flip the flag; the wxApp main loop polls it every 250
+ // ms. A signalfd-driven path would be cleaner, but the polling cost is one atomic load per tick and
+--- a/src/webapi/State.cpp
++++ b/src/webapi/State.cpp
+@@ -131,20 +131,21 @@
+ std::vector<std::string> CState::AmuleLog() const
+ {
+ 	std::shared_lock<std::shared_timed_mutex> lock(m_mu);
+-	return m_amule_log_lines;
++	return std::vector<std::string>(m_amule_log_lines.begin(), m_amule_log_lines.end());
+ }
+ 
+ std::vector<std::string> CState::AmuleLogFrom(
+ 	std::size_t first, std::size_t &total, std::uint64_t *generation) const
+ {
+ 	std::shared_lock<std::shared_timed_mutex> lock(m_mu);
+-	total = m_amule_log_lines.size();
++	total = m_amule_log_first + m_amule_log_lines.size();
+ 	if (generation)
+ 		*generation = m_amule_log_generation;
+ 	if (first >= total)
+ 		return {};
+ 	return std::vector<std::string>(
+-		m_amule_log_lines.begin() + static_cast<std::ptrdiff_t>(first), m_amule_log_lines.end());
++		m_amule_log_lines.begin() + static_cast<std::ptrdiff_t>(std::max(first, m_amule_log_first) - m_amule_log_first),
++		m_amule_log_lines.end());
+ }
+ 
+ ServerInfoLog CState::ServerInfo() const
+@@ -492,17 +493,29 @@
+ void CState::AppendAmuleLog(std::vector<std::string> new_lines)
+ {
+ 	std::unique_lock<std::shared_timed_mutex> lock(m_mu);
+-	// No cap -- see the `m_amule_log_lines` declaration in State.h. Operators
+-	// truncate via DELETE /logs/amule.
+-	m_amule_log_lines.insert(m_amule_log_lines.end(),
+-		std::make_move_iterator(new_lines.begin()),
+-		std::make_move_iterator(new_lines.end()));
++	constexpr std::size_t maxBytes = 256 * 1024;
++	constexpr std::size_t maxLines = 512;
++	for (auto &line : new_lines) {
++		if (line.size() > maxBytes) {
++			line = "Revival: oversized log line omitted";
++		}
++		while (m_amule_log_lines.size() == maxLines ||
++			m_amule_log_bytes + line.size() > maxBytes) {
++			m_amule_log_bytes -= m_amule_log_lines.front().size();
++			m_amule_log_lines.pop_front();
++			++m_amule_log_first;
++		}
++		m_amule_log_bytes += line.size();
++		m_amule_log_lines.push_back(std::move(line));
++	}
+ }
+ 
+ void CState::ClearAmuleLog()
+ {
+ 	std::unique_lock<std::shared_timed_mutex> lock(m_mu);
+ 	m_amule_log_lines.clear();
++	m_amule_log_first = 0;
++	m_amule_log_bytes = 0;
+ 	++m_amule_log_generation;
+ }
+ 
+--- a/src/webapi/State.h
++++ b/src/webapi/State.h
+@@ -25,6 +25,7 @@
+ #ifndef WEBAPI_STATE_H
+ #define WEBAPI_STATE_H
+ 
++#include <deque>
+ #include <chrono>
+ #include <cstdint>
+ #include <ctime>
+@@ -980,8 +981,7 @@
+ // `m_amule_log_lines` in CState caches /logs/amule. amule's EC server piggybacks new
+ // lines on STAT_REQ at EC_DETAIL_FULL (AddLoggerTag in ExternalConn.cpp) via a
+ // per-EC-connection cursor (CLoggerAccess) -- each call returns ONLY lines emitted
+-// since the previous STAT_REQ from the same connection. No cap on history: per
+-// operator preference every line stays in memory until amuleapi restarts.
++// since the previous STAT_REQ from the same connection. Revival retains a bounded tail.
+ 
+ // /logs/server_info. amule has no incremental EC op for this log (no equivalent of
+ // CLoggerAccess for ServerInfoLog), so the refresher fetches the entire string via
+@@ -1538,9 +1538,9 @@
+ 	// Full snapshot of the amule log lines (oldest-first). Handlers slice the
+ 	// tail before serialising via `?tail=N`.
+ 	std::vector<std::string> AmuleLog() const;
+-	//! The lines from `first` on, plus the current total, under one lock. A `first`
+-	//! past the end gives an empty tail, which with `total` is how the caller sees a
+-	//! truncation. Copies nothing when nothing was appended.
++	//! The retained lines from absolute cursor `first` on and the next cursor
++	//! after the last line, under one lock. A cursor before the retained tail sees
++	//! only the latest rows. Copies nothing when nothing was appended.
+ 	//!
+ 	//! `generation`, when asked for, is read under the same lock and is bumped by every
+ 	//! ClearAmuleLog(). Size alone cannot detect a clear: a buffer cleared and refilled
+@@ -1864,7 +1864,9 @@
+ 	std::map<std::uint32_t, FriendSnapshot> m_friends;
+ 	std::vector<ChatSessionSnapshot> m_chats;
+ 	std::uint32_t m_chat_cursor = 0;
+-	std::vector<std::string> m_amule_log_lines;
++	std::deque<std::string> m_amule_log_lines;
++	std::size_t m_amule_log_first = 0;
++	std::size_t m_amule_log_bytes = 0;
+ 	std::uint64_t m_amule_log_generation = 0;
+ 	ServerInfoLog m_server_info;
+ 	StatsTreeNode m_stats_tree;
+--- a/src/webapi/EventDiff.cpp
++++ b/src/webapi/EventDiff.cpp
+@@ -1102,7 +1102,7 @@
+ 	// DELETE handler anyway, the bus having a single-publisher invariant only this tick
+ 	// satisfies.
+ 	//
+-	// Size and tail come from one read: the history is uncapped, so asking AmuleLog() for a
++	// Cursor and tail come from one read. Asking AmuleLog() for a
+ 	// `.size()` that is unchanged on almost every tick copies all of it -- and splitting the
+ 	// two would let that DELETE land in between.
+ 	std::size_t log_size = 0;
+@@ -1132,7 +1132,7 @@
+ 		}
+ 		payload << "]}";
+ 		bus.Publish("log_appended", payload.str());
+-		prev.amule_log_count = prev.amule_log_count + tail.size();
++		prev.amule_log_count = log_size;
+ 	}
+ }
+ 

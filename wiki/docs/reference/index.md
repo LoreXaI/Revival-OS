@@ -1,0 +1,16 @@
+# Riferimenti nel repository
+
+I dettagli di configurazione, i risultati di collaudo e le procedure di build seguono i rispettivi componenti. I collegamenti di questa pagina aprono i file sorgente su GitHub.
+
+| Argomento | Documento |
+| --- | --- |
+| Prima versione sorgente | [Note di rilascio 1.0-rc25](https://github.com/LoreXaI/Revival-OS/blob/main/docs/releases/v1.0-rc25.md) |
+| Evidenze e identificazione delle immagini | [Rapporto RC25](https://github.com/LoreXaI/Revival-OS/blob/main/docs/evidence/v1.0-rc25/README.md) e [impronte SHA-256](https://github.com/LoreXaI/Revival-OS/blob/main/docs/evidence/v1.0-rc25/reference-digests.json) |
+| Build del sistema | [Profili Buildroot TS-419P+ e QEMU](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/README.md) |
+| Aggiornamenti firmati | [Formato del bundle e verifica](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/swupdate/README.md) |
+| Accesso remoto | [SSH amministrativo, server dati SFTP e concessioni](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/remote-access/README.md) |
+| Diagnostica e conservazione degli eventi | [Registro storage e storico SMART](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/storage-events/README.md) |
+| Applicazioni | [Gestore dei pacchetti](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/apps/README.md), [rTorrent](https://github.com/LoreXaI/Revival-OS/blob/main/apps/rtorrent/README.md), [aMule](https://github.com/LoreXaI/Revival-OS/blob/main/apps/amule/README.md) e [Revival Media](https://github.com/LoreXaI/Revival-OS/blob/main/apps/media/README.md) |
+| Marvell CESA | [Integrazione AF_ALG](https://github.com/LoreXaI/Revival-OS/blob/main/cesa/README.md) e [registro dei backport](https://github.com/LoreXaI/Revival-OS/blob/main/docs/cesa-backports.md) |
+| Licenze e rilascio pubblico | [Note sulle licenze](https://github.com/LoreXaI/Revival-OS/blob/main/THIRD_PARTY_NOTICES.md) e [procedura sorgenti e binari](https://github.com/LoreXaI/Revival-OS/blob/main/docs/releasing.md) |
+| Contributi | [Guida alla contribuzione](https://github.com/LoreXaI/Revival-OS/blob/main/CONTRIBUTING.md) e [sorgenti della wiki](https://github.com/LoreXaI/Revival-OS/tree/main/wiki/docs) |

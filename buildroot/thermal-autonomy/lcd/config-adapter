@@ -1,0 +1,63 @@
+#!/bin/sh
+set -eu
+umask 077
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+. /usr/lib/revival/config-data-policy.sh
+
+cfg_files=lcd-backlight
+panel=/run/revival-lcd
+
+valid_timeout() {
+    case "$1" in 0|30|60|120|300|600|900) return 0 ;; *) return 1 ;; esac
+}
+
+read_timeout() {
+    if ! policy_exists "$1"; then
+        printf '300\n'
+    else
+        policy_regular "$1" && [ "$(wc -c <"$1")" -le 4 ] &&
+            IFS= read -r value <"$1" && valid_timeout "$value" &&
+            printf '%s\n' "$value" | cmp -s - "$1" || return 1
+        printf '%s\n' "$value"
+    fi
+}
+
+publish() {
+    local temporary
+    policy_directory "$panel" || return 1
+    temporary=$(mktemp "$panel/.timer.XXXXXXXX") || return 1
+    if printf '%s\n' "$1" >"$temporary" && mv -fT -- "$temporary" "$panel/backlight-timeout"; then
+        return 0
+    fi
+    rm -- "$temporary"
+    return 1
+}
+
+cfg_stop() { :; }
+cfg_restart_old() { publish "$lcd_previous"; }
+cfg_restart_new() { publish "$lcd_desired"; }
+
+case "$#:${1:-}" in
+    1:boot)
+        /usr/sbin/revival-state require >/dev/null || exit 1
+        lcd_previous=$(read_timeout /var/lib/revival-state/lcd-backlight) || exit 1
+        publish "$lcd_previous"
+        exit
+        ;;
+    1:read|1:validate|1:apply) ;;
+    *) exit 2 ;;
+esac
+
+cfg_start
+cfg_snapshot "$cfg_files"
+lcd_previous=$(read_timeout "$cfg_work/old/1") || policy_error 'Timeout LCD nativo non valido.'
+if [ "$1" = read ]; then
+    cfg_revision
+    printf 'backlight_seconds\t%s\n' "$lcd_previous"
+    exit
+fi
+cfg_input backlight_seconds
+IFS= read -r lcd_desired <"$cfg_work/values" && valid_timeout "$lcd_desired" || policy_invalid 'Timeout LCD non valido.'
+[ "$1" = apply ] || exit 0
+printf '%s\n' "$lcd_desired" >"$cfg_work/new/1"
+cfg_apply

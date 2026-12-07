@@ -1,0 +1,322 @@
+#!/bin/sh
+# Notify locally using the owned RAID, kernel counters and existing SMART cache.
+set -eu
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+umask 077
+. /usr/lib/revival/storage-events-lib.sh
+. /usr/lib/revival/storage-topology.sh
+. /usr/lib/revival/storage-settings.sh
+. /usr/lib/revival/storage-smart-trends.sh
+
+evaluate_protection() {
+    local evaluator=/usr/libexec/revival/storage-protection
+    if [ -x "$evaluator" ]; then
+        "$evaluator" evaluate-capacity "${capacity_check_minutes:-5}" 8>&- 9>&- || :
+    fi
+}
+
+case "$#:${1:-}" in
+    1:start|1:stop|1:sample) action=$1 ;;
+    *) exit 2 ;;
+esac
+if [ "$action" = start ] && [ ! -e "$runtime" ] && [ ! -L "$runtime" ]; then
+    [ "$(id -u)" = 0 ] || exit 1
+    mkdir -m 0755 "$runtime"
+fi
+if [ ! -e "$runtime" ] && [ ! -L "$runtime" ] && [ "$action" != start ]; then exit 0; fi
+guard_runtime || exit 1
+exec 8>"$runtime/sample.lock"
+records=$runtime/monitor-owner
+pidfile=$runtime/monitor.pid
+generation_file=$runtime/monitor-generation
+
+process_birth() {
+    case "$1" in ''|*[!0-9]*|0|1) return 1 ;; esac
+    local pid=$1
+    [ "$(readlink "$proc/$pid/exe")" = "$mdadm_binary" ] &&
+        tr '\000' '\n' <"$proc/$pid/cmdline" | grep -Fxq -- "$pidfile" &&
+        tr '\000' '\n' <"$proc/$pid/cmdline" | grep -Fxq -- "$md_hook" ||
+        return 1
+    awk '{sub(/^[0-9]+ \(.*\) /,""); if ($20~/^[0-9]+$/) print $20}' "$proc/$pid/stat"
+}
+
+monitor_owner() {
+    private_file "$records" 128 &&
+        read -r monitor_pid monitor_birth monitor_gen monitor_delay extra <"$records" &&
+        [ -z "$extra" ] && [ -n "$monitor_birth" ] &&
+        [ "$monitor_birth" = "$(process_birth "$monitor_pid" 2>/dev/null)" ]
+}
+
+stop_monitor() {
+    rm -f -- "$generation_file"
+    if monitor_owner; then
+        kill -TERM "$monitor_pid" || return 1
+        local attempt=0
+        while [ "$monitor_birth" = "$(process_birth "$monitor_pid" 2>/dev/null)" ]; do
+            [ "$attempt" -lt 3 ] || return 1
+            sleep 1
+            attempt=$((attempt + 1))
+        done
+    elif private_file "$pidfile" 16 &&
+        [ -n "$(process_birth "$(read_attribute "$pidfile")" 2>/dev/null)" ]; then
+        return 1  # Ambiguous identity. Never signal a process with only a PID.
+    fi
+    rm -f -- "$records" "$pidfile"
+}
+
+if [ "$action" = stop ]; then
+    : >"$runtime/stopping"
+    take_lock 8 20 || exit 1
+    stop_monitor || exit 1
+    # Drain an already admitted callback before unmounting the state volume.
+    exec 7>"$runtime/event.lock"
+    take_lock 7 5 || exit 1
+    exit
+fi
+flock -n 8 || exit 0
+if [ "$action" = start ]; then
+    rm -f -- "$runtime/stopping"
+    "$notify" init || exit 1
+fi
+[ ! -e "$runtime/stopping" ] || exit 0
+trend_ready=false
+if trend_open; then trend_ready=true; fi
+if ! load_storage_settings; then
+    logger -p daemon.warning -t revival-storage-events 'Invalid storage maintenance policy'
+    stop_monitor
+    exit 1
+fi
+
+# The same lock as the array manager protects the mount identity during metrics.
+exec 9>"$run/revival-raid-startup.lock"
+flock -n 9 || exit 0
+if ! raid_identity || [ ! -b "$dev/$array_name" ] || [ -L "$dev/$array_name" ] ||
+    [ "$(read_attribute "$array/md/level")" != raid1 ]; then
+    stop_monitor
+    if [ "$trend_ready" = true ]; then trend_publish '' '' '' ''; fi
+    evaluate_protection
+    exit
+fi
+generation=$(read_attribute "$array/diskseq")
+case "$generation" in ''|*[!0-9]*) exit 1 ;; esac
+uptime=$(uptime_seconds) || exit 1
+
+ensure_monitor() {
+    if monitor_owner &&
+        [ "$monitor_gen:$monitor_delay" = "$generation:$raid_monitor_seconds" ]; then
+        return 0
+    fi
+    stop_monitor || return 1
+    local boot_id pid birth attempt
+    boot_id=$(cat "$boot")
+    printf '%s\n' "$boot_id" | grep -Eq '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$' || return 1
+    atomic_line "$generation_file" "$boot_id" "$generation" || return 1
+    # Explicit device and no configuration prevent discovery, email or spare
+    # migration. Neither lock is inherited by mdadm or its program hook.
+    if ! "$mdadm_binary" --monitor --config=none --no-sharing --delay "$raid_monitor_seconds" \
+        --program "$md_hook" --daemonise --pid-file "$pidfile" "$dev/$array_name" 8>&- 9>&-; then
+        rm -f -- "$generation_file"
+        return 1
+    fi
+    for attempt in 1 2 3; do
+        if private_file "$pidfile" 16; then
+            pid=$(read_attribute "$pidfile")
+            birth=$(process_birth "$pid" 2>/dev/null) || birth=
+            if [ -n "$birth" ]; then
+                atomic_line "$records" "$pid" "$birth" "$generation" "$raid_monitor_seconds"
+                return
+            fi
+        fi
+        sleep 1
+    done
+    rm -f -- "$generation_file"
+    return 1
+}
+
+if ! ensure_monitor; then
+    logger -p daemon.warning -t revival-storage-events 'Native RAID monitor could not be started'
+fi
+
+metric_due() {
+    local file=$runtime/$1 minutes=$2 previous_gen previous_time extra
+    if private_file "$file" 48 &&
+        read -r previous_gen previous_time extra < "$file" &&
+        [ -z "$extra" ] && [ "$previous_gen" = "$generation" ]; then
+        case "$previous_time" in ''|*[!0-9]*) return 0 ;; esac
+        [ "$uptime" -lt "$previous_time" ] || [ "$((uptime - previous_time))" -ge "$((minutes * 60))" ]
+    fi
+}
+
+# Import only bounded numeric counters from a previously verified sysfs path.
+counter_value() {
+    local value=$1 digits
+    case "$value" in
+        0x*)
+            digits=${value#0x}
+            case "$digits" in ''|*[!0-9a-fA-F]*) return 1 ;; esac
+            [ "${#digits}" -le 8 ] && printf '%d\n' "$value" ;;
+        *)
+            case "$value" in ''|*[!0-9]*) return 1 ;; esac
+            [ "${#value}" -le 10 ] && printf '%s\n' "$value" ;;
+    esac
+}
+
+changed_counter() {
+    local target=$runtime/$1 identity=$2 current=$3 severity=$4 code=$5 label=$6
+    local recorded_identity previous extra
+    if ! private_file "$target" 64 ||
+        ! read -r recorded_identity previous extra <"$target" ||
+        [ -n "$extra" ] || [ "$recorded_identity" != "$identity" ]; then
+        if [ "$current" -gt 0 ]; then
+            "$notify" "$severity" "$code" "$label: contatore iniziale $current" || return 0
+        fi
+        atomic_line "$target" "$identity" "$current"
+        return
+    fi
+    case "$previous" in ''|*[!0-9]*) return 0 ;; esac
+    if [ "$current" -gt "$previous" ]; then
+        "$notify" "$severity" "$code" "$label: incremento di $((current - previous))" || return 0
+    fi
+    atomic_line "$target" "$identity" "$current"
+}
+
+raid_observation() {
+    local degraded previous
+    degraded=$(read_attribute "$array/md/degraded")
+    previous=$(read_attribute "$runtime/degraded")
+    case "$degraded" in 0|1|2) ;; *) return 0 ;; esac
+    case "$generation:$degraded:$previous" in
+        "$generation:0:$generation "1|"$generation:0:$generation "2)
+            "$notify" info raid-recovered 'Il RAID1 ha recuperato la ridondanza' || return 0 ;;
+        "$generation:1:$generation "1|"$generation:2:$generation "2) ;;
+        "$generation:1:"*|"$generation:2:"*)
+            # Native mdadm handles active notifications. This observation also
+            # covers an array already degraded before a monitoring restart.
+            "$notify" warning raid-degraded "Membri RAID1 mancanti: $degraded" || return 0 ;;
+    esac
+    atomic_line "$runtime/degraded" "$generation" "$degraded"
+}
+
+cached_smart() {
+    local disk=$1 name=$2 sequence=$3 role=$4 identity=$5 cache=$run/revival-storage-health/drive-$4
+    private_file "$cache" 256 || return 0
+    local observed stats sampled state_code temperature reallocated pending uncorrectable extra change previous value
+    read -r observed stats sampled state_code temperature reallocated pending uncorrectable extra <"$cache" ||
+        return 0
+    [ -z "$extra" ] && [ "$observed" = "$sequence" ] &&
+        [ "$(read_attribute "$disk/diskseq")" = "$sequence" ] || return 0
+    case "$state_code" in healthy|warning|failed) ;; *) return 0 ;; esac
+    case "$sampled" in ''|*[!0-9]*) return 0 ;; esac
+    [ "${#sampled}" -le 12 ] && [ "$uptime" -ge "$sampled" ] &&
+        [ "$((uptime - sampled))" -le 330 ] || return 0
+    for value in "$reallocated" "$pending" "$uncorrectable"; do
+        case "$value" in null) ;; ''|*[!0-9]*) return 0 ;; esac
+        [ "${#value}" -le 12 ] || return 0
+    done
+    if [ -n "$identity" ]; then
+        trend_record "$role" "$identity" "$sampled" "$temperature" "$reallocated" "$pending" "$uncorrectable" || :
+    fi
+    change="$sequence $state_code $reallocated $pending $uncorrectable"
+    previous=$(read_attribute "$runtime/smart-$name")
+    [ "$previous" != "$change" ] || return 0
+    case "$state_code:$reallocated:$pending:$uncorrectable" in
+        failed:*)
+            if [ "$(read_attribute "$run/revival-storage-health/critical-smart-$role")" != "$sequence $sampled" ]; then
+                case "$previous" in
+                    "$sequence failed "*) ;;
+                    *) "$notify" error smart-failed "$name: esito SMART non riuscito" || return 0 ;;
+                esac
+            fi ;;
+        warning:*|*[1-9]*)
+            "$notify" warning smart-warning "$name: riallocati $reallocated, pendenti $pending, non correggibili $uncorrectable" ||
+                return 0 ;;
+        healthy:*)
+            case "$previous" in
+                "$sequence warning "*|"$sequence failed "*)
+                    "$notify" info smart-recovered "$name: ultimo campione SMART nella norma" || return 0 ;;
+            esac ;;
+    esac
+    atomic_line "$runtime/smart-$name" "$change"
+}
+
+raid_observation
+name0= key0= name1= key1= sequence0= sequence1=
+member0=$(ata_member 0) || member0=
+member1=$(ata_member 1) || member1=
+if [ "$member0" = "$member1" ]; then member1=; fi
+if [ -n "$member0" ]; then
+    sequence0=$(read_attribute "$member0/diskseq")
+    case "$sequence0" in ''|*[!0-9]*) member0= ;; esac
+fi
+if [ -n "$member1" ]; then
+    sequence1=$(read_attribute "$member1/diskseq")
+    case "$sequence1" in ''|*[!0-9]*) member1= ;; esac
+fi
+if [ "$trend_ready" = true ]; then
+    if [ -n "$member0" ]; then
+        name0=${member0##*/}
+        key0=$(trend_identity "$member0" "$sequence0") || key0=
+    fi
+    if [ -n "$member1" ]; then
+        name1=${member1##*/}
+        key1=$(trend_identity "$member1" "$sequence1") || key1=
+    fi
+    if [ -n "$key0" ] && [ "$key0" = "$key1" ]; then
+        key0=v$sequence0 key1=v$sequence1
+    fi
+fi
+if [ -n "$member0" ]; then cached_smart "$member0" "${member0##*/}" "$sequence0" 0 "$key0"; fi
+if [ -n "$member1" ]; then cached_smart "$member1" "${member1##*/}" "$sequence1" 1 "$key1"; fi
+if [ "$trend_ready" = true ]; then
+    trend_flush
+    trend_publish "$name0" "$key0" "$name1" "$key1" || :
+fi
+
+if metric_due kernel-check "$kernel_check_minutes"; then
+    ext4=$(counter_value "$(read_attribute "$sys/fs/ext4/$array_name/errors_count")") || ext4=
+    if [ -n "$ext4" ]; then
+        changed_counter ext4-errors "$generation" "$ext4" error ext4-errors ext4
+    fi
+    for role in 0 1; do
+        disk=$(ata_member "$role") || continue
+        name=${disk##*/}
+        sequence=$(read_attribute "$disk/diskseq")
+        case "$sequence" in ''|*[!0-9]*) continue ;; esac
+        # ioerr_cnt also counts successful SAT diagnostic exchanges with CHECK CONDITION.
+        timeouts=$(counter_value "$(read_attribute "$disk/device/iotmo_cnt")") || timeouts=
+        if [ -n "$timeouts" ]; then
+            changed_counter "scsi-timeouts-$name" "$sequence" "$timeouts" warning scsi-timeouts "$name timeout SCSI"
+        fi
+    done
+    atomic_line "$runtime/kernel-check" "$generation" "$uptime"
+fi
+
+if metric_due capacity-check "$capacity_check_minutes"; then
+    use=$(timeout -k 1 5 df -P "$array_mountpoint" | awk '
+        NR==2 && $5~/^[0-9]+%$/ {sub(/%/,"",$5); value=$5}
+        END {if(NR!=2 || value=="") exit 1; print value}') || use=
+    if [ -n "$use" ] && [ "${#use}" -le 3 ]; then
+        previous=$(read_attribute "$runtime/space")
+        if [ "$use" -ge 99 ]; then
+            current=error
+        elif [ "$use" -ge "$capacity_warn_percent" ]; then
+            current=warning
+        elif [ "$use" -gt "$((capacity_warn_percent - 2))" ]; then
+            case "$previous" in "$generation error"|"$generation warning") current=warning ;; *) current=clear ;; esac
+        else
+            current=clear
+        fi
+        if [ "$previous" != "$generation $current" ]; then
+            case "$current:$previous" in
+                "clear:$generation warning"|"clear:$generation error")
+                    "$notify" info space-recovered "Uso del volume dati: $use percento" ;;
+                clear:*) ;;
+                *) "$notify" "$current" space-low "Uso del volume dati: $use percento" ;;
+            esac
+            atomic_line "$runtime/space" "$generation" "$current"
+        fi
+        atomic_line "$runtime/capacity-check" "$generation" "$uptime"
+        atomic_line "$runtime/protection-capacity" "$generation" "$uptime" "$use"
+    fi
+fi
+evaluate_protection

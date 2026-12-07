@@ -1,0 +1,1470 @@
+"use strict";
+const summary = document.querySelector("#summary");
+const status = document.querySelector("#availability");
+const viewer = document.querySelector("#observer");
+const format = new Intl.NumberFormat("it-IT", {maximumFractionDigits: 1});
+const samplePeriod = 10_000;
+let sampleTimer;
+let pending = false;
+let last = null;
+let latestSample;
+let currentRoute;
+let lastAttempt = -Infinity;
+let telemetryGeneration = 0;
+
+const navigationPanel = document.querySelector("#view-nav");
+const navigation = Array.from(navigationPanel.querySelectorAll("a"));
+const groups = Array.from(navigationPanel.querySelectorAll(".nav-section"), item => ({
+  item,
+  toggle: item.querySelector("button"),
+  links: item.querySelector(".subnav"),
+}));
+const navigationToggle = document.querySelector("#navigation-toggle");
+const navigationShade = document.querySelector("#navigation-shade");
+const mobileNavigation = window.matchMedia("(max-width: 760px)");
+const views = Array.from(document.querySelectorAll("main > .view"));
+let administrator = false;
+let nativeFileAccess = false;
+let filesOnly = false;
+
+const routes = new Map([
+  ["overview", {view: "overview", title: "Panoramica"}],
+  ["storage", {view: "storage", group: "storage", page: "volumes", title: "Volumi e RAID"}],
+  ["storage/disks", {view: "storage", group: "storage", page: "disks", title: "Dischi e SMART"}],
+  ["storage/maintenance", {view: "storage", group: "storage", page: "maintenance", title: "Manutenzione storage"}],
+  ["storage/events", {view: "storage", group: "storage", page: "events", title: "Eventi storage"}],
+  ["storage/layout", {view: "layout", group: "storage", title: "Preparazione dischi", owner: true}],
+  ["accounts", {view: "accounts", group: "accounts", title: "Utenti e gruppi", owner: true}],
+  ["access", {view: "access", group: "accounts", title: "Utenti Samba", owner: true}],
+  ["network-view", {view: "network-view", group: "network", page: "interfaces", title: "Interfacce e traffico"}],
+  ["network-view/address", {view: "network-view", group: "network", page: "address", title: "Indirizzamento IPv4", owner: true}],
+  ["network-view/https", {view: "network-view", group: "network", page: "https", title: "Accesso HTTPS", owner: true}],
+  ["services", {view: "services", group: "services", title: "Stato dei servizi", owner: true}],
+  ["services/sftp", {view: "sftp", group: "services", title: "SFTP", owner: true}],
+  ["services/remote", {view: "remote", group: "services", title: "Accesso remoto", owner: true}],
+  ["services/torrents", {view: "torrents", group: "services", title: "Download Station", owner: true}],
+  ["hardware", {view: "hardware", group: "system", title: "Hardware e ventola"}],
+  ["settings", {view: "configurations", group: "system", title: "Configurazioni", owner: true}],
+  ["logs", {view: "logs", group: "system", title: "Log e diagnostica", owner: true}],
+]);
+if (document.querySelector("#share-permissions")) {
+  routes.set("share-permissions", {view: "share-permissions", group: "sharing", title: "Permessi per cartella", owner: true});
+  document.querySelector("#share-permissions-nav").hidden = false;
+}
+const packageMenu = document.querySelector('[data-package-manager="yes"]');
+const mediaMenu = document.querySelector('[data-media-runtime="yes"]');
+if (mediaMenu) routes.set("services/media", {view: "media", group: "services", title: "Revival Media", owner: true});
+
+function enablePackageManager() {
+  if (!packageMenu) return;
+  routes.set("apps", {view: "apps", group: "system", title: "Aggiornamenti e pacchetti", owner: true});
+  if (administrator) {
+    packageMenu.hidden = false;
+    if (location.hash === "#apps") showView();
+  }
+}
+const settingsGroups = new Map([
+  ["samba", "sharing"], ["nfs", "sharing"], ["rtorrent", "services"], ["amule", "services"], ["remote", "services"],
+  ["maintenance", "storage"], ["storage-protection", "storage"], ["media", "services"],
+]);
+
+function routeFor(hash) {
+  if (filesOnly) return {hash: "files", ...routes.get("files")};
+  if (hash === "system") hash = administrator ? "settings/system" : "hardware";
+  const settings = /^settings\/([a-z][a-z0-9-]{0,31})$/.exec(hash);
+  if (settings && administrator) {
+    const domain = settings[1];
+    return {hash, view: "settings", domain, group: settingsGroups.get(domain) ?? "system", title: "Impostazioni"};
+  }
+  const route = routes.get(hash);
+  if (route && (!route.owner || administrator)) return {hash, ...route};
+  return {hash: "overview", ...routes.get("overview")};
+}
+
+function showView(moveFocus = false) {
+  const route = routeFor(location.hash.slice(1));
+  const routeChanged = currentRoute?.hash !== route.hash;
+  currentRoute = route;
+  const {view: next, group, page, domain, title} = route;
+  for (const view of views) {
+    view.hidden = view.id !== next;
+    for (const pane of view.querySelectorAll("[data-page]")) pane.hidden = pane.dataset.page !== page;
+  }
+  for (const branch of groups) {
+    const active = branch.item.dataset.group === group;
+    branch.item.classList.toggle("selected", active);
+    if (active && routeChanged) toggleBranch(branch, true);
+  }
+  const matched = navigation.find(link =>
+    link.getAttribute("href") === "#" + route.hash && !link.hidden && !link.closest(".nav-section[hidden]"));
+  for (const link of navigation) {
+    if (link === matched) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+  const heading = document.querySelector(`#${next} h1`);
+  if (next !== "settings") heading.textContent = title;
+  document.querySelector("#console-location").textContent = title;
+  if (moveFocus) {
+    heading.focus();
+    showNavigation(false);
+    window.scrollTo(0, 0);
+  }
+  document.dispatchEvent(new CustomEvent("revival-view", {detail: {view: next, page, domain, administrator}}));
+  if (latestSample) renderView(latestSample, route);
+}
+
+function toggleBranch({toggle, links}, open) {
+  toggle.setAttribute("aria-expanded", String(open));
+  links.hidden = !open;
+}
+
+for (const branch of groups) {
+  branch.toggle.addEventListener("click", () => toggleBranch(branch, branch.links.hidden));
+}
+
+function showNavigation(open, restoreFocus = false) {
+  navigationToggle.setAttribute("aria-expanded", String(open));
+  navigationShade.hidden = !open;
+  if (restoreFocus) navigationToggle.focus();
+}
+
+function navigationOpen() {
+  return navigationToggle.getAttribute("aria-expanded") === "true";
+}
+
+navigationToggle.addEventListener("click", () => showNavigation(!navigationOpen()));
+navigationShade.addEventListener("click", () => showNavigation(false, true));
+mobileNavigation.addEventListener("change", () => showNavigation(false));
+document.addEventListener("keydown", event => {
+  if (event.key !== "Escape" || !navigationOpen()) return;
+  event.preventDefault();
+  showNavigation(false, true);
+});
+document.addEventListener("focusin", event => {
+  if (!navigationOpen() || navigationPanel.contains(event.target) || event.target === navigationToggle) return;
+  showNavigation(false);
+});
+navigationPanel.addEventListener("click", event => {
+  const link = event.target.closest("a");
+  if (link && link.hash === location.hash) showView(true);
+});
+
+function setFileRole(restricted) {
+  if (!document.querySelector("#files") || (nativeFileAccess && restricted === filesOnly)) return;
+  nativeFileAccess = true;
+  filesOnly = restricted;
+  routes.set("files", {view: "files", group: "sharing", title: "Esplora file"});
+  document.querySelector("#files-nav").hidden = restricted;
+  document.body.classList.toggle("files-only", restricted);
+  if (restricted) {
+    administrator = false;
+    viewer.setAttribute("aria-busy", "false");
+    clearTimeout(sampleTimer);
+  }
+  showView();
+}
+
+window.revivalDashboard = {showView, request: panelRequest, enablePackageManager, setFileRole};
+window.addEventListener("hashchange", () => {
+  if (location.hash !== "#observer") showView(true);
+});
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text ?? "n.d.";
+  if (className) node.className = className;
+  return node;
+}
+
+function measurement(value, unit, factor = 1) {
+  if (typeof value !== "number" || !Number.isFinite(value)) return "n.d.";
+  return format.format(value / factor) + " " + unit;
+}
+
+function metric(name, value) {
+  const node = element("div", undefined, "metric");
+  node.append(element("span", name, "mono-label"), element("strong", value, "metric-data"));
+  return node;
+}
+
+function table(id, labels, values, row, empty) {
+  const section = document.getElementById(id);
+  if (!Array.isArray(values) || values.length === 0) {
+    section.replaceChildren(element("p", values ? empty : "Sorgente non accessibile.", "loading"));
+    return;
+  }
+  const offset = section.querySelector(".table-wrap")?.scrollLeft ?? 0;
+  const wrap = element("div", undefined, "table-wrap");
+  wrap.tabIndex = 0;
+  const table = element("table");
+  table.setAttribute("aria-labelledby", id + "-heading");
+  const thead = element("thead");
+  const header = element("tr");
+  for (const label of labels) {
+    const th = element("th", label);
+    th.scope = "col";
+    header.append(th);
+  }
+  thead.append(header);
+  const tbody = element("tbody");
+  for (const value of [...values].sort((a, b) => a.name.localeCompare(b.name))) {
+    const tr = element("tr");
+    for (const field of row(value)) tr.append(element("td", field));
+    tbody.append(tr);
+  }
+  table.append(thead, tbody);
+  wrap.append(table);
+  section.replaceChildren(wrap);
+  wrap.scrollLeft = offset;
+}
+
+const storageStates = new Map([
+  ["healthy", "Regolare"], ["degraded", "Degradato"], ["busy", "Operazione in corso"],
+  ["absent", "Array assente"], ["unmanaged", "Array non gestito"],
+  ["unavailable", "Non disponibile"], ["warning", "Attenzione"], ["failed", "Errore SMART"],
+  ["standby", "In standby"], ["power-unknown", "Stato energetico sconosciuto"],
+  ["deferred", "Controllo rinviato"],
+]);
+
+const diskPowerStates = new Map([
+  ["spinning", "In rotazione"], ["standby", "In standby"], ["unknown", "Sconosciuto"],
+  ["host-suspended", "Controller in sospensione o transizione"],
+]);
+const diskTimerStates = new Map([
+  ["default", "Impostazione del disco"], ["invalid", "Configurazione non valida"],
+  ["pending", "In attesa del RAID"], ["standby", "Attende il risveglio"], ["unknown", "Stato disco incerto"],
+  ["applied", "Comando accettato"], ["retry", "Nuovo tentativo previsto"], ["failed", "Applicazione non riuscita"],
+]);
+const diskEnergyModes = new Map([
+  ["ata-native", "Timer ATA nativo"], ["disabled", "Timer ATA disattivato"],
+  ["firmware-default", "Standby gestito dal disco"], ["unknown", "Modalità standby non determinata"],
+]);
+const smartRefreshStates = new Map([
+  ["quiet", "Rinnovo SMART rinviato durante la quiete"], ["standby", "Rinnovo SMART rinviato durante lo standby"],
+  ["power-unknown", "Rinnovo SMART rinviato per stato energetico incerto"],
+  ["maintenance", "Rinnovo SMART rinviato per manutenzione"], ["failed", "Rinnovo SMART non riuscito"],
+  ["timer-update", "Rinnovo SMART rinviato durante l’applicazione del timer"],
+]);
+
+const smartHealth = new Map([
+  ["unknown", "Non determinato"], ["good", "Buono"], ["attention", "Attenzione"],
+  ["degrading", "Degradamento"], ["critical", "Critico"],
+]);
+const smartFirmware = new Map([["passed", "Superato"], ["failed", "Fallito"], ["unknown", "Non determinato"]]);
+const smartEvidence = new Map([
+  ["firmware-failed", "Il firmware segnala SMART fallito."],
+  ["firmware-failure-retained", "Guasto SMART rilevato in precedenza. In attesa di due letture valide."],
+  ["oem-threshold", "Un attributo ha raggiunto la soglia del produttore."],
+  ["oem-threshold-history", "Il disco segnala un precedente superamento della soglia SMART."],
+  ["pending-sectors", "Sono presenti settori instabili in attesa di verifica."],
+  ["uncorrectable-sectors", "Sono presenti settori non correggibili."],
+  ["reallocated-sectors", "Il disco registra settori già riallocati."],
+  ["reallocation-increasing", "I settori riallocati sono aumentati."],
+  ["media-errors", "Il disco riporta errori di lettura o scrittura non correggibili."],
+  ["end-to-end-errors", "Il disco segnala errori di integrità nel percorso dei dati."],
+  ["spin-retries", "Il disco registra tentativi di riavvio del motore."],
+  ["command-timeouts", "Il disco registra comandi scaduti. Controlla gli eventi del controller."],
+  ["sata-crc", "Il disco registra errori SATA/CRC. Controlla collegamento e backplane."],
+  ["sata-crc-historical", "Il contatore SATA/CRC conserva errori precedenti del collegamento."],
+  ["scsi-timeouts", "Il kernel ha registrato nuovi timeout del dispositivo."],
+  ["self-test-failed", "L’ultimo self-test registra un errore."],
+  ["smart-log-errors", "Il registro SMART contiene errori."],
+  ["smart-acquisition-incomplete", "Il campionamento SMART è incompleto."],
+  ["attributes-unavailable", "Il disco non ha fornito attributi SMART utilizzabili."],
+  ["temperature-high", "La temperatura del disco richiede attenzione."],
+]);
+const smartAttributeNames = new Map([
+  [5, "Settori riallocati"], [9, "Ore di funzionamento"], [10, "Tentativi di avvio motore"],
+  [12, "Cicli di accensione"], [184, "Errori end-to-end"], [187, "Errori non correggibili"],
+  [188, "Timeout comandi"], [193, "Cicli parcheggio testine"], [194, "Temperatura"],
+  [197, "Settori pendenti"], [198, "Non correggibili offline"], [199, "Errori SATA/CRC"],
+]);
+const alertMessages = new Map([
+  ["smart-warning", "Anomalia SMART"], ["smart-failure", "SMART fallito"], ["disk-degrading", "Deterioramento del disco"],
+  ["raid-degraded", "RAID degradato"], ["raid-rebuild", "Ricostruzione RAID in corso"],
+  ["volume-full", "Spazio del volume esaurito"], ["filesystem-unavailable", "Filesystem non disponibile"],
+  ["heat", "Temperatura elevata"], ["fan-fault", "Guasto ventola"], ["protective-shutdown", "Arresto protettivo"],
+  ["sata-errors", "Errori SATA"], ["scsi-timeouts", "Timeout di I/O"], ["ext4-errors", "Errori ext4"],
+]);
+const smartLegend = document.querySelector("#smart-legend");
+const smartLegendTrigger = document.querySelector("#smart-legend-open");
+smartLegendTrigger.addEventListener("click", () => {
+  smartLegendTrigger.focus({preventScroll: true});
+  smartLegend.showModal();
+});
+
+const smartDiskList = document.querySelector("#storage-smart");
+let smartDiskRevision = "";
+const hardwareAlert = document.querySelector("#storage-hardware-alert");
+const hardwareMessage = document.querySelector("#storage-hardware-message");
+const hardwareAck = document.querySelector("#storage-hardware-ack");
+const hardwareFeedback = document.querySelector("#storage-hardware-feedback");
+let hardwareAlertId = "";
+let lastAcknowledgedAlert = "";
+
+function renderHardwareAlert(alert) {
+  const valid = /^[0-9a-f]{32}$/.test(alert?.id ?? "") && ["warning", "error"].includes(alert?.severity);
+  hardwareAlert.hidden = !valid;
+  const id = valid ? alert.id : "";
+  if (hardwareAlertId !== id) {
+    hardwareAlertId = id;
+    hardwareFeedback.textContent = "";
+    hardwareAck.disabled = false;
+  }
+  if (!valid) return;
+  const acknowledged = alert.acknowledged === true || lastAcknowledgedAlert === id;
+  const bay = Number.isInteger(alert.bay) && alert.bay >= 1 && alert.bay <= 4 ? " · Baia " + alert.bay : "";
+  hardwareAlert.dataset.health = alert.severity === "error" ? "critical" : "attention";
+  hardwareMessage.textContent = (alertMessages.get(alert.code) ?? "Avviso hardware attivo") + bay;
+  hardwareAck.hidden = !administrator || acknowledged;
+  if (acknowledged) hardwareFeedback.textContent = "Presa visione registrata";
+}
+
+hardwareAck.addEventListener("click", async () => {
+  const id = hardwareAlertId;
+  if (!administrator || !id || hardwareAck.disabled) return;
+  hardwareAck.disabled = true;
+  try {
+    const reply = await panelRequest("/api/storage-alert", {id});
+    if (reply.schema !== 1 || reply.acknowledged !== true) throw new Error("Conferma non disponibile.");
+    lastAcknowledgedAlert = id;
+    if (hardwareAlertId === id) {
+      hardwareFeedback.textContent = "Presa visione registrata";
+      hardwareAck.hidden = true;
+    }
+  } catch (error) {
+    if (hardwareAlertId === id) hardwareFeedback.textContent = error.message;
+  } finally {
+    if (hardwareAlertId === id) hardwareAck.disabled = false;
+  }
+});
+
+function smartAgeText(age) {
+  if (!finite(age) || age < 0) return "Campione non disponibile";
+  return "Campione " + (age < 60 ? measurement(age, "s") : duration(age)) + " fa";
+}
+
+function smartLabel(value) {
+  if (typeof value !== "string" || !value.trim()) return "";
+  return value.trim().slice(0, 100);
+}
+
+function smartCell(value) {
+  return typeof value === "number" && Number.isFinite(value) ? format.format(value) : smartLabel(value) || "n.d.";
+}
+
+function smartTable(title, columns, rows) {
+  const wrap = element("div", undefined, "table-wrap");
+  wrap.tabIndex = 0;
+  wrap.setAttribute("role", "region");
+  wrap.setAttribute("aria-label", title);
+  const table = element("table");
+  const thead = element("thead");
+  const heading = element("tr");
+  for (const column of columns) {
+    const th = element("th", column);
+    th.scope = "col";
+    heading.append(th);
+  }
+  thead.append(heading);
+  const tbody = element("tbody");
+  for (const row of rows) {
+    const line = element("tr");
+    for (const value of row) line.append(element("td", smartCell(value)));
+    tbody.append(line);
+  }
+  table.append(thead, tbody);
+  wrap.append(table);
+  return wrap;
+}
+
+function smartDetails(disk, open) {
+  const details = element("details", undefined, "smart-device-details");
+  details.open = open;
+  details.append(element("summary", "Dettagli SMART"));
+  const body = element("div", undefined, "smart-details-content");
+  const diagnosis = disk.diagnostics;
+  const attrs = Array.isArray(diagnosis.attributes) ? diagnosis.attributes.slice(0, 255)
+    .filter(attr => Number.isInteger(attr?.id) && attr.id >= 1 && attr.id <= 255) : [];
+  const labels = new Map(attrs.map(attr => [attr.id, smartLabel(attr.name) || smartAttributeNames.get(attr.id) || "Attributo " + attr.id]));
+  if (attrs.length) {
+    body.append(smartTable("Attributi SMART", ["ID", "Attributo", "Valore grezzo", "Normalizzato", "Soglia OEM"],
+      attrs.map(attr => [attr.id, labels.get(attr.id), attr.raw, attr.normalized, attr.threshold])));
+  } else {
+    body.append(element("p", "Attributi dettagliati non disponibili.", "field-hint"));
+  }
+  const trends = Array.isArray(diagnosis.trends) ? diagnosis.trends.slice(0, 24)
+    .filter(trend => Number.isInteger(trend?.id) && trend.id >= 1 && trend.id <= 255) : [];
+  if (trends.length) {
+    const changes = element("details", undefined, "smart-window-changes");
+    changes.append(element("summary", "Tendenze per intervallo"));
+    changes.append(smartTable("Tendenze SMART", ["Attributo", "Iniziale", "Ultimo", "Δ dal campione precedente", "24 ore", "7 giorni", "30 giorni", "Incrementi", "Ultima variazione"],
+      trends.map(item => [
+        smartAttributeNames.get(item.id) ?? labels.get(item.id) ?? "Attributo " + item.id,
+        item.initial, item.last, item.delta, item.delta_24h, item.delta_7d, item.delta_30d, item.increments,
+        scheduleDate(item.last_change) || null,
+      ])));
+    if (trends.some(item => item.accelerating === true)) {
+      changes.append(element("p", "Incrementi ripetuti in accelerazione.", "field-hint"));
+    }
+    body.append(changes);
+  }
+  const test = diagnosis.self_test;
+  const result = new Map([["passed", "Superato"], ["failed", "Fallito"], ["in-progress", "In corso"],
+    ["interrupted", "Interrotto"], ["aborted", "Interrotto"], ["unknown", "Non determinato"]]).get(test?.result);
+  const lifetime = finite(test?.lifetime_hours) ? " · " + measurement(test.lifetime_hours, "h") + " di funzionamento" : "";
+  body.append(element("p", "Ultimo self-test · " + (result || "Non disponibile") + lifetime, "field-hint"));
+  if (finite(diagnosis.error_count)) {
+    body.append(element("p", "Errori nel registro SMART · " + format.format(diagnosis.error_count), "field-hint"));
+  }
+  if (finite(disk.kernel_timeouts)) {
+    body.append(element("p", "Timeout rilevati dal kernel · " + format.format(disk.kernel_timeouts), "field-hint"));
+  }
+  body.append(element("p", undefined, "field-hint smart-wake-summary"));
+  if (administrator && /^[0-9a-f]{64}$/.test(disk.identity ?? "")) {
+    const identity = element("label", undefined, "smart-device-id");
+    const input = element("input");
+    input.type = "text";
+    input.value = disk.identity;
+    input.readOnly = true;
+    input.addEventListener("focus", () => input.select());
+    identity.append("ID disco per le soglie di protezione", input);
+    body.append(identity);
+  }
+  details.append(body);
+  return details;
+}
+
+function smartDiskMeta(disk) {
+  const timer = disk.timer && !diskEnergyModes.has(disk.energy?.mode)
+    ? "Timer ATA " + disk.timer.toLocaleLowerCase("it-IT") : "";
+  return [
+    disk.power, "Firmware SMART " + smartFirmware.get(disk.firmware).toLocaleLowerCase("it-IT"),
+    smartAgeText(disk.age), disk.freshness === "stale" ? "Campione scaduto" : "",
+    disk.readFailed && disk.energy?.smart_refresh !== "failed" ? "Lettura non riuscita" : "", timer,
+  ].filter(Boolean).join(" · ");
+}
+
+function smartEnergySummary(disk) {
+  const energy = disk.energy;
+  const mode = diskEnergyModes.get(energy?.mode);
+  if (!mode) return "";
+  const quiet = disk.energyActivityAge ?? energy.quiet_seconds;
+  let activity = "";
+  if (disk.energyIsFresh && finite(quiet) && quiet >= 0) {
+    const elapsed = quiet < 60 ? measurement(quiet, "s") : duration(quiet);
+    activity = disk.energyActivityAge === null ? "Quiete osservata da " + elapsed : "Ultima attività dati " + elapsed + " fa";
+  }
+  const timer = disk.timer_state === "default" ? "" : disk.timer;
+  return [mode, timer, activity, disk.energyIsFresh ? smartRefreshStates.get(energy.smart_refresh) : ""]
+    .filter(Boolean).join(" · ");
+}
+
+function renderSmartDiskMeta(node, disk) {
+  const sample = node.querySelector(".smart-sample-summary");
+  sample.textContent = smartDiskMeta(disk);
+  const energy = node.querySelector(".smart-energy-summary");
+  energy.textContent = smartEnergySummary(disk);
+  energy.hidden = !energy.textContent;
+  const wakes = node.querySelector(".smart-wake-summary");
+  const count = disk.energy?.observed_wakes;
+  const cause = disk.energy?.last_wake_cause === "block-io" ? " · Ultimo risveglio associato a I/O" : "";
+  wakes.hidden = !Number.isSafeInteger(count) || count < 0;
+  wakes.textContent = wakes.hidden ? "" : "Risvegli osservati · " + format.format(count) + (count > 0 ? cause : "");
+}
+
+function smartDiskCard(disk, open) {
+  const node = element("article", undefined, "smart-disk");
+  node.dataset.key = disk.key;
+  node.dataset.health = disk.health;
+  const heading = element("div", undefined, "smart-disk-heading");
+  const device = element("div", undefined, "smart-disk-identity");
+  const icon = element("span", undefined, "smart-drive-icon");
+  icon.setAttribute("aria-hidden", "true");
+  const names = element("div");
+  names.append(element("h3", disk.bay ? "Baia " + disk.bay + " · " + disk.name : disk.name));
+  const subtitle = [smartLabel(disk.model), finite(disk.capacity_bytes) ? bytes(disk.capacity_bytes) : "",
+    smartLabel(disk.ata_port), smartLabel(disk.raid_membership)].filter(Boolean);
+  if (subtitle.length) names.append(element("p", subtitle.join(" · "), "field-hint"));
+  device.append(icon, names);
+  const health = element("span", undefined, "smart-assessment");
+  const indicator = element("span", undefined, "smart-assessment-icon");
+  indicator.setAttribute("aria-hidden", "true");
+  health.append(indicator, smartHealth.get(disk.health));
+  heading.append(device, health);
+  node.append(heading);
+  const indicators = element("dl", undefined, "smart-key-metrics");
+  for (const [key, label, unit] of smartAttributes) {
+    const fact = element("div");
+    fact.append(element("dt", label), element("dd", smartValue(disk[key], unit)));
+    indicators.append(fact);
+  }
+  node.append(indicators);
+  if (disk.evidence.length) {
+    const evidence = element("ul", undefined, "smart-evidence");
+    evidence.append(...disk.evidence.map(message => element("li", message)));
+    node.append(evidence);
+  }
+  if (disk.health === "degrading" || disk.health === "critical") {
+    node.append(element("p", "Verifica il backup e valuta la sostituzione del disco.", "smart-recommendation"));
+  }
+  const meta = element("div", undefined, "smart-disk-meta");
+  meta.append(element("p", undefined, "field-hint smart-sample-summary"),
+    element("p", undefined, "field-hint smart-energy-summary"));
+  node.append(meta, smartDetails(disk, open));
+  renderSmartDiskMeta(node, disk);
+  return node;
+}
+
+function smartInventory(data, health) {
+  const disks = new Map();
+  for (const source of [data.disks, health?.disks]) {
+    if (!Array.isArray(source)) continue;
+    for (const row of source.slice(0, 16)) {
+      if (!/^sd[a-z]{1,3}$/.test(row?.name ?? "")) continue;
+      const merged = {...disks.get(row.name), ...row};
+      for (const key of ["model", "capacity_bytes"]) {
+        if (row[key] == null) merged[key] = disks.get(row.name)?.[key] ?? null;
+      }
+      disks.set(row.name, merged);
+    }
+  }
+  const root = data.mounts?.find(mount => mount.name === "/");
+  const systemName = /^(?:\/dev\/)?(sd[a-z]{1,3})(?:[0-9]+)?$/.exec(health?.system_device ?? root?.source ?? "")?.[1];
+  const system = document.querySelector("#storage-system-device");
+  system.hidden = !systemName;
+  if (systemName) {
+    const disk = disks.get(systemName);
+    const label = [systemName, smartLabel(disk?.model), finite(disk?.capacity_bytes) ? bytes(disk.capacity_bytes) : ""];
+    system.replaceChildren(element("strong", "Supporto di sistema"), element("span", label.filter(Boolean).join(" · ")));
+    disks.delete(systemName);
+  }
+  const collectionAge = data.uptime_seconds - health?.uptime_seconds;
+  const powerIsFresh = finite(collectionAge) && collectionAge >= 0 && collectionAge <= 330;
+  return [...disks.values()].map(disk => {
+    const diagnostics = disk.diagnostics ?? {};
+    const age = finite(disk.sampled_uptime_seconds) ? data.uptime_seconds - disk.sampled_uptime_seconds : null;
+    const lastActivity = disk.energy?.last_activity_uptime_seconds;
+    const energyActivityAge = finite(lastActivity) && lastActivity >= 0 && lastActivity <= health?.uptime_seconds
+      ? health.uptime_seconds - lastActivity : null;
+    const firmwareBefore = disk.last_smart_state ?? disk.state;
+    const firmwareFallback = firmwareBefore === "failed" ? "failed" : firmwareBefore === "healthy" ? "passed" : "unknown";
+    const healthFallback = new Map([["healthy", "good"], ["warning", "attention"], ["failed", "critical"]]).get(firmwareBefore) ?? "unknown";
+    const freshness = !finite(age) || age < 0 ? "unavailable"
+      : ["fresh", "stale", "unavailable"].includes(diagnostics.freshness) ? diagnostics.freshness
+        : age > 330 ? "stale" : "fresh";
+    const bay = Number.isInteger(disk.bay) && disk.bay >= 1 && disk.bay <= 4 ? disk.bay : null;
+    const evidence = Array.isArray(diagnostics.evidence) ? diagnostics.evidence.slice(0, 16)
+      .map(code => smartEvidence.get(code)).filter(Boolean) : [];
+    return {...disk, diagnostics, bay, age, freshness, key: smartLabel(disk.identity) || disk.name, evidence,
+      energyActivityAge, energyIsFresh: powerIsFresh,
+      firmware: smartFirmware.has(diagnostics.firmware) ? diagnostics.firmware : firmwareFallback,
+      health: smartHealth.has(diagnostics.health) ? diagnostics.health : healthFallback,
+      readFailed: disk.state === "unavailable" && disk.last_smart_state && disk.last_smart_state !== "unavailable",
+      power: powerIsFresh ? diskPowerStates.get(disk.power_state) ?? "Energia non rilevata" : "Energia non rilevata",
+      timer: diskTimerStates.get(disk.timer_state),
+    };
+  }).sort((a, b) => (a.bay ?? 5) - (b.bay ?? 5) || a.name.localeCompare(b.name));
+}
+
+const protectionSection = document.querySelector("#storage-protection");
+const protectionMode = document.querySelector("#storage-protection-mode");
+const protectionDetails = document.querySelector("#storage-protection-details");
+const protectionSettings = document.querySelector("#storage-protection-settings");
+const protectionModes = new Map([
+  ["normal", "Attività regolare"], ["warning", "Avviso attivo"], ["limited", "Attività limitate"],
+  ["paused", "Attività sospese"], ["shutdown", "Arresto protettivo"],
+]);
+const storageAvailability = new Map([
+  ["read-write", "Lettura e scrittura"], ["read-only", "Sola lettura"],
+  ["unmounted", "Non montato"], ["unknown", "Non determinato"],
+]);
+const arrayHealth = new Map([
+  ["clean", "Regolare"], ["active", "Attivo"], ["active-idle", "Attivo"],
+  ["readonly", "Sola lettura"], ["read-auto", "Sola lettura automatica"],
+  ["inactive", "Inattivo"], ["degraded", "Degradato"], ["recover", "Ricostruzione"],
+  ["resync", "Risincronizzazione"], ["check", "Verifica"], ["reshape", "Riconfigurazione"],
+]);
+const volumeServices = new Map([["smb", "SMB"], ["nfs", "NFS"], ["rtorrent", "rTorrent"], ["amule", "aMule"], ["media", "Revival Media"]]);
+let protectionRevision = "";
+
+function renderStorageProtection(protection) {
+  const mode = protectionModes.get(protection?.mode);
+  protectionSection.hidden = !mode;
+  protectionSettings.hidden = !mode || !administrator;
+  if (!mode) return;
+  protectionMode.textContent = [
+    mode, alertMessages.get(protection.reason), protection.shutdown_armed === true ? "Arresto protettivo abilitato" : "",
+  ].filter(Boolean).join(" · ");
+  const arrays = Array.isArray(protection.arrays) ? protection.arrays.slice(0, 12) : [];
+  const volumes = Array.isArray(protection.volumes) ? protection.volumes.slice(0, 12) : [];
+  const revision = JSON.stringify([arrays, volumes]);
+  if (revision === protectionRevision) return;
+  protectionRevision = revision;
+  protectionDetails.replaceChildren();
+  if (arrays.length) {
+    protectionDetails.append(element("h3", "Array RAID"),
+      smartTable("Array RAID", ["Array", "Livello", "Stato", "Membri mancanti", "Guasti ancora tollerati", "Disponibilità"],
+        arrays.map(array => [
+          array.name, smartLabel(array.level).toUpperCase(), arrayHealth.get(array.state) ?? storageStates.get(array.state) ?? null,
+          array.missing, array.tolerance_remaining, storageAvailability.get(array.availability),
+        ])));
+  }
+  if (volumes.length) {
+    protectionDetails.append(element("h3", "Filesystem"),
+      smartTable("Filesystem", ["Mount", "Dispositivo", "Disponibilità", "Spazio occupato", "Servizi dipendenti"],
+        volumes.map(volume => [
+          volume.mountpoint, volume.device, storageAvailability.get(volume.availability),
+          finite(volume.used_percent) ? measurement(volume.used_percent, "%") : null,
+          Array.isArray(volume.services) ? volume.services.map(service => volumeServices.get(service)).filter(Boolean).join(", ") : null,
+        ])));
+  }
+}
+
+function storageHealth(data) {
+  const health = data.storage_health?.schema === 1 ? data.storage_health : null;
+  const disks = smartInventory(data, health);
+  const empty = Array.isArray(health?.bays) ? health.bays.slice(0, 4)
+    .filter(bay => bay?.state === "empty" && Number.isInteger(bay.number) && bay.number >= 1 && bay.number <= 4 &&
+      !disks.some(disk => disk.bay === bay.number)) : [];
+  const age = health ? data.uptime_seconds - health.uptime_seconds : null;
+  const raid = storageStates.get(health?.raid?.state) ?? "Non determinato";
+  const mounts = Array.isArray(data.mounts) ? data.mounts.filter(mount =>
+    typeof mount.name === "string" && (mount.name === "/srv/revival/data" || /^\/srv\/revival\/volumes\/[^/]+$/.test(mount.name))) : null;
+  const reportedVolumes = Array.isArray(data.storage_protection?.volumes) && data.storage_protection.volumes.length
+    ? data.storage_protection.volumes : null;
+  const confirmed = disks.filter(disk => disk.health === "good" && disk.freshness === "fresh").length;
+  const diskRisk = ["critical", "degrading", "attention"].find(level => disks.some(disk => disk.health === level));
+  const hasHardwareAlert = /^[0-9a-f]{32}$/.test(data.storage_alert?.id ?? "");
+  const raidRisk = health?.raid?.state === "degraded" ? "degrading"
+    : health?.raid?.state === "unavailable" ? "attention" : null;
+  const fsRisk = mounts?.some(mount => mount.readonly) ? "attention" : null;
+  const hardwareRisk = hasHardwareAlert ? data.storage_alert.severity === "error" ? "critical" : "attention" : null;
+  const protectRisk = {warning: "attention", limited: "attention", paused: "degrading", shutdown: "critical"}[data.storage_protection?.mode];
+  const grade = ["critical", "degrading", "attention"].find(item => [diskRisk, raidRisk, fsRisk, hardwareRisk, protectRisk].includes(item))
+    ?? (confirmed > 0 && confirmed === disks.length && health?.raid?.state === "healthy" && mounts?.length ? "good" : "unknown");
+  const titles = {good: "Storage in condizioni regolari", attention: "Storage da verificare",
+    degrading: "Degradamento rilevato", critical: "Anomalia critica", unknown: "Stato dello storage da confermare"};
+  document.querySelector("#storage-alert").dataset.health = grade;
+  document.querySelector("#storage-summary-title").textContent = titles[grade];
+  document.querySelector("#storage-summary-age").textContent = smartAgeText(age);
+  document.querySelector("#storage-summary-disks").textContent = disks.length ? confirmed + " / " + disks.length + " regolari" : "n.d.";
+  document.querySelector("#storage-summary-raid").textContent = raid;
+  const volumeStates = reportedVolumes ? reportedVolumes.map(volume => volume.availability)
+    : mounts?.map(mount => mount.readonly ? "read-only" : "read-write");
+  document.querySelector("#storage-summary-filesystems").textContent = volumeStates
+    ? volumeStates.length ? volumeStates.filter(state => state === "read-write").length + " / " + volumeStates.length + " scrivibili"
+      : "Nessuno montato"
+    : "Non determinato";
+  const temperatures = disks.filter(disk => disk.freshness === "fresh" && finite(disk.temperature_c)).map(disk => disk.temperature_c);
+  const low = Math.min(...temperatures);
+  const high = Math.max(...temperatures);
+  document.querySelector("#storage-summary-temperatures").textContent = temperatures.length
+    ? (low === high ? measurement(low, "°C") : format.format(low) + "–" + measurement(high, "°C")) : "n.d.";
+  document.querySelector("#storage-energy-settings").hidden = !administrator;
+  const policyLabel = document.querySelector("#storage-standby-policy");
+  const policy = health?.timer_policy;
+  const timer = ["30", "60", "90", "120"].includes(policy) ? policy + " minuti richiesti"
+    : policy === "off" ? "Disattivazione richiesta"
+      : policy === "default" ? "Impostazione del disco, intervallo non leggibile" : diskTimerStates.get(policy);
+  policyLabel.hidden = !timer;
+  policyLabel.textContent = timer ? "Timer ATA · " + timer : "";
+  renderHardwareAlert(data.storage_alert);
+  renderStorageProtection(data.storage_protection);
+
+  const revision = JSON.stringify([disks.map(({age, energy, energyActivityAge, energyIsFresh, ...disk}) => disk), empty, administrator]);
+  if (revision === smartDiskRevision) {
+    const cards = smartDiskList.querySelectorAll(".smart-disk");
+    disks.forEach((disk, index) => renderSmartDiskMeta(cards[index], disk));
+    return;
+  }
+  smartDiskRevision = revision;
+  const state = new Map(Array.from(smartDiskList.querySelectorAll(".smart-disk"), node => [
+    node.dataset.key, [node.querySelector(".smart-device-details")?.open, node.querySelector(".smart-window-changes")?.open],
+  ]));
+  const focused = document.activeElement?.closest(".smart-disk");
+  const innerFocus = document.activeElement?.closest(".smart-window-changes");
+  const items = disks.map(disk => smartDiskCard(disk, state.get(disk.key)?.[0] ?? false));
+  for (const item of items) {
+    const inner = item.querySelector(".smart-window-changes");
+    if (inner) inner.open = state.get(item.dataset.key)?.[1] ?? false;
+  }
+  for (const bay of empty) items.push(element("p", "Baia " + bay.number + " · Libera", "smart-empty-bay"));
+  if (!items.length) items.push(element("p", "Nessun disco dati rilevato.", "loading"));
+  smartDiskList.replaceChildren(...items);
+  const current = focused && items.find(item => item.dataset.key === focused.dataset.key);
+  current?.querySelector(innerFocus ? ".smart-window-changes > summary" : ".smart-device-details > summary")?.focus({preventScroll: true});
+}
+
+const maintenanceSection = document.querySelector("#storage-maintenance");
+const maintenanceSettings = document.querySelector("#maintenance-settings");
+const maintenanceStatus = document.querySelector("#maintenance-status");
+const maintenanceNext = document.querySelector("#maintenance-next");
+const maintenanceDeadline = document.querySelector("#maintenance-deadline");
+const maintenanceQueued = document.querySelector("#maintenance-queued");
+const maintenanceLast = document.querySelector("#maintenance-last");
+const maintenanceMissed = document.querySelector("#maintenance-missed");
+const maintenanceDateFormat = new Intl.DateTimeFormat("it-IT", {
+  dateStyle: "short", timeStyle: "short", timeZone: "UTC",
+});
+const maintenanceStates = new Map([
+  ["idle", "In attesa"], ["running", "In corso"], ["deferred", "Rinviata"],
+  ["disabled", "Disabilitata"], ["error", "Errore di manutenzione"], ["missed", "Finestra saltata"],
+]);
+const maintenanceJobs = new Map([
+  ["smart-short", "Test SMART breve"], ["smart-long", "Test SMART esteso"], ["raid-check", "Verifica RAID"],
+]);
+const maintenanceResults = new Map([
+  ["passed", "Completato"], ["failed", "Errore"], ["interrupted", "Interrotto"],
+  ["unverified", "Esito da verificare"], ["mismatch", "Discrepanze rilevate"],
+]);
+const maintenanceReasons = new Map([
+  ["standby", "Dischi in standby"], ["busy", "Dischi o RAID occupati"], ["identity", "Identità dei dischi da verificare"],
+  ["clock", "Orario da verificare"], ["policy", "Pianificazione non valida"], ["state", "Stato storage non disponibile"],
+  ["unsupported", "Test non supportato"], ["readonly", "Volume in sola lettura"], ["stopping", "Spegnimento in corso"],
+  ["network", "Traffico di rete elevato o contatori in aggiornamento"],
+  ["load", "Carico di sistema elevato"], ["settling", "In attesa del secondo campione stabile"],
+  ["storage_layout", "Preparazione del volume in corso"],
+]);
+const eventSection = document.querySelector("#storage-notifications");
+const eventList = document.querySelector("#storage-event-list");
+const eventLevel = document.querySelector("#storage-event-level");
+const eventFilter = document.querySelector("#storage-event-filter");
+const eventEmpty = document.querySelector("#storage-event-empty");
+const eventClear = document.querySelector("#storage-event-clear");
+const eventFeedback = document.querySelector("#storage-event-feedback");
+const eventSummary = document.querySelector("#latest-storage-alert");
+const eventSummaryLabel = document.querySelector("#latest-storage-alert-label");
+const eventSummaryTime = document.querySelector("#latest-storage-alert-time");
+const eventLevels = new Map([["error", "Errore"], ["warning", "Avviso"], ["info", "Informazione"]]);
+const dateFormat = new Intl.DateTimeFormat("it-IT", {dateStyle: "short", timeStyle: "medium"});
+let recentEvents = [];
+let eventRevision = "";
+let eventHistoryRevision = "";
+let eventClearPending = false;
+
+function timestamp(seconds) {
+  return finite(seconds) && seconds > 0 && seconds <= 8.64e12 ? new Date(seconds * 1000) : null;
+}
+
+function scheduleDate(seconds) {
+  const date = timestamp(seconds);
+  return date ? maintenanceDateFormat.format(date) + " UTC" : "";
+}
+
+const trendSection = document.querySelector("#smart-trends");
+const trendList = document.querySelector("#smart-trend-list");
+const smartAttributes = [
+  ["temperature_c", "Temperatura", "°C"], ["reallocated_sectors", "Riallocati", ""],
+  ["pending_sectors", "Pendenti", ""], ["uncorrectable_sectors", "Non correggibili", ""],
+];
+let trendRevision = "";
+
+function smartValue(value, unit) {
+  return finite(value) ? format.format(value) + (unit ? " " + unit : "") : "n.d.";
+}
+
+function trendDate(seconds) {
+  const date = timestamp(seconds);
+  const time = element("time", dateFormat.format(date));
+  time.dateTime = date.toISOString();
+  return time;
+}
+
+function trendHistory(disk, open) {
+  const details = element("details");
+  details.dataset.disk = disk.name;
+  details.open = open;
+  const caption = element("summary", "Campioni datati");
+  caption.setAttribute("aria-label", "Campioni SMART di " + disk.name);
+  const wrap = element("div", undefined, "table-wrap");
+  wrap.tabIndex = 0;
+  const table = element("table");
+  const thead = element("thead");
+  const headings = element("tr");
+  for (const heading of ["Data", ...smartAttributes.map(([, label]) => label)]) {
+    const cell = element("th", heading);
+    cell.scope = "col";
+    headings.append(cell);
+  }
+  thead.append(headings);
+  const tbody = element("tbody");
+  for (const point of disk.points) {
+    const row = element("tr");
+    const when = element("td");
+    when.append(trendDate(point.time));
+    row.append(when, ...smartAttributes.map(([key, , unit]) => element("td", smartValue(point[key], unit))));
+    tbody.append(row);
+  }
+  table.append(thead, tbody);
+  wrap.append(table);
+  details.append(caption, wrap);
+  return details;
+}
+
+function trendDisk(disk, open) {
+  const section = element("article", undefined, "smart-trend");
+  const heading = element("div", undefined, "smart-trend-heading");
+  const latest = disk.points[0];
+  heading.append(element("h3", disk.name), trendDate(latest.time));
+  const metrics = element("dl", undefined, "smart-trend-metrics");
+  for (const [key, label, unit] of smartAttributes) {
+    const value = latest[key];
+    const baseline = disk.points.slice(1).findLast(point => finite(point[key]));
+    const delta = finite(value) && baseline ? value - baseline[key] : null;
+    const item = element("div");
+    const measurement = element("dd", smartValue(value, unit));
+    if (delta !== null) {
+      const difference = element("small", (delta > 0 ? "+" : "") + smartValue(delta, unit));
+      difference.className = "field-hint";
+      difference.setAttribute("aria-label", "Variazione " + smartValue(delta, unit));
+      measurement.append(" ", difference);
+    }
+    item.append(element("dt", label), measurement);
+    metrics.append(item);
+  }
+  section.append(heading, metrics, trendHistory(disk, open));
+  return section;
+}
+
+function storageTrends(data) {
+  const sample = data.smart_trends;
+  const disks = [];
+  if (sample?.schema === 1 && Array.isArray(sample.disks)) {
+    for (const disk of sample.disks.slice(0, 4)) {
+      if (!/^sd[a-z]{1,3}$/.test(disk?.name) || !Array.isArray(disk.points)) continue;
+      const points = disk.points.filter(point => timestamp(point?.time))
+        .sort((first, second) => second.time - first.time).slice(0, 32).map(point => {
+          const values = {time: point.time};
+          for (const [key, , unit] of smartAttributes) {
+            const value = point[key];
+            values[key] = unit ? (finite(value) ? value : null)
+              : (Number.isSafeInteger(value) && value >= 0 ? value : null);
+          }
+          return values;
+        });
+      if (points.length) disks.push({name: disk.name, points});
+    }
+  }
+  trendSection.hidden = !disks.length;
+  const revision = JSON.stringify(disks);
+  if (revision === trendRevision) return;
+  trendRevision = revision;
+  const expanded = new Set(Array.from(trendList.querySelectorAll("details[open]"), node => node.dataset.disk));
+  trendList.replaceChildren(...disks.map(disk => trendDisk(disk, expanded.has(disk.name))));
+}
+
+function storageMaintenance(data) {
+  const sample = data.storage_maintenance;
+  maintenanceSection.hidden = sample?.schema !== 1 || !maintenanceStates.has(sample.status);
+  maintenanceSettings.hidden = !administrator || maintenanceSection.hidden;
+  if (maintenanceSection.hidden) return;
+  const operation = maintenanceJobs.get(sample.job);
+  maintenanceStatus.textContent = [maintenanceStates.get(sample.status), operation, maintenanceReasons.get(sample.reason)]
+    .filter(Boolean).join(" · ");
+  maintenanceStatus.dataset.level = sample.status === "error" ? "error"
+    : ["deferred", "missed"].includes(sample.status) ? "warning" : "info";
+  const next = scheduleDate(sample.next);
+  maintenanceNext.hidden = !next;
+  maintenanceNext.textContent = next
+    ? ["Prossima finestra", maintenanceJobs.get(sample.next_job), next].filter(Boolean).join(" · ") : "";
+  const deadline = scheduleDate(sample.deadline);
+  maintenanceDeadline.hidden = !deadline;
+  maintenanceDeadline.textContent = deadline ? "Scadenza finestra · " + deadline : "";
+  const queued = Array.isArray(sample.queued) ? sample.queued.slice(0, 3).filter(item => item?.job !== sample.job)
+    .map(item => [maintenanceJobs.get(item?.job), scheduleDate(item?.deadline)].filter(Boolean).join(" fino alle "))
+    .filter(Boolean) : [];
+  maintenanceQueued.hidden = queued.length === 0;
+  maintenanceQueued.textContent = queued.length ? "In coda · " + queued.join(" · ") : "";
+  const result = sample.last;
+  if (result) {
+    const job = maintenanceJobs.get(result.job) ?? "Manutenzione";
+    const outcome = maintenanceResults.get(result.result) ?? "Esito non disponibile";
+    const checked = scheduleDate(result.time);
+    const mismatches = result.job === "raid-check" && Number.isSafeInteger(result.mismatches) && result.mismatches >= 0
+      ? `Discrepanze rilevate: ${format.format(result.mismatches)}` : "";
+    maintenanceLast.textContent = ["Ultimo esito", job, outcome, mismatches, checked].filter(Boolean).join(" · ");
+  } else {
+    maintenanceLast.textContent = "Nessun esito registrato.";
+  }
+  const missedJob = maintenanceJobs.get(sample.missed?.job);
+  const missedDeadline = scheduleDate(sample.missed?.deadline);
+  maintenanceMissed.hidden = !missedJob || !missedDeadline;
+  maintenanceMissed.textContent = maintenanceMissed.hidden ? ""
+    : ["Ultima finestra saltata", missedJob, missedDeadline].join(" · ");
+}
+
+function renderEvents() {
+  const search = eventFilter.value.trim().toLocaleLowerCase("it-IT");
+  const matches = recentEvents.filter(event => (!eventLevel.value || event.severity === eventLevel.value) &&
+    (!search || (event.message + " " + event.code).toLocaleLowerCase("it-IT").includes(search)));
+  eventEmpty.textContent = recentEvents.length ? "Nessuna notifica corrisponde ai filtri." : "Nessuna notifica registrata.";
+  eventEmpty.hidden = matches.length !== 0;
+  eventList.replaceChildren(...matches.map(event => {
+    const row = element("li");
+    const level = element("span", eventLevels.get(event.severity), "status");
+    const date = timestamp(event.time);
+    level.dataset.level = event.severity;
+    const time = element("time", date ? dateFormat.format(date) : "Orario non disponibile");
+    if (date) time.dateTime = date.toISOString();
+    row.append(level, element("p", event.message), time);
+    return row;
+  }));
+}
+
+function storageEvents(data, scope) {
+  const sample = data.storage_events;
+  const available = sample?.schema === 1 && Array.isArray(sample.events);
+  const next = available ? sample.events.filter(event => event && eventLevels.has(event.severity) &&
+    typeof event.code === "string" && typeof event.message === "string").slice(-32) : [];
+  next.sort((first, second) => (timestamp(second.time) ?? 0) - (timestamp(first.time) ?? 0));
+  if (scope === "list") {
+    eventSection.hidden = !available;
+    eventHistoryRevision = /^[0-9a-f]{64}$/.test(sample?.revision ?? "") ? sample.revision : "";
+    eventClear.hidden = !administrator || !eventHistoryRevision;
+    eventClear.disabled = eventClearPending || !next.length;
+    const revision = JSON.stringify(next);
+    if (revision !== eventRevision) {
+      eventRevision = revision;
+      recentEvents = next;
+      renderEvents();
+    }
+    return;
+  }
+  const latest = next.find(event => event.severity !== "info");
+  const active = data.storage_alert;
+  const hasActive = /^[0-9a-f]{32}$/.test(active?.id ?? "") && ["warning", "error"].includes(active?.severity);
+  eventSummary.hidden = !latest && !hasActive;
+  if (latest) {
+    const date = timestamp(latest.time);
+    eventSummary.href = "#storage/events";
+    eventSummaryLabel.textContent = "Ultima segnalazione storage · " + latest.message;
+    eventSummaryLabel.dataset.level = latest.severity;
+    eventSummaryTime.textContent = date ? dateFormat.format(date) : "";
+    eventSummaryTime.dateTime = date ? date.toISOString() : "";
+  } else if (hasActive) {
+    eventSummary.href = "#storage/disks";
+    eventSummaryLabel.textContent = alertMessages.get(active.code) ?? "Avviso hardware attivo";
+    eventSummaryLabel.dataset.level = active.severity;
+    eventSummaryTime.textContent = "";
+    eventSummaryTime.removeAttribute("datetime");
+  }
+}
+
+eventLevel.addEventListener("change", renderEvents);
+eventFilter.addEventListener("input", renderEvents);
+eventClear.addEventListener("click", async () => {
+  const revision = eventHistoryRevision;
+  if (!administrator || !revision || eventClear.disabled ||
+      !window.confirm("Svuotare lo storico degli eventi storage? Gli avvisi attivi e lo storico SMART resteranno disponibili.")) return;
+  eventClearPending = true;
+  eventClear.disabled = true;
+  eventFeedback.textContent = "Svuotamento dello storico…";
+  try {
+    const reply = await panelRequest("/api/storage-events?action=clear-history", {revision});
+    if (reply.schema !== 1 || reply.cleared !== true) throw new Error("Conferma non disponibile.");
+    if (latestSample?.storage_events?.revision === revision) {
+      latestSample.storage_events = {...latestSample.storage_events, events: []};
+      renderView(latestSample, currentRoute);
+    }
+    eventFeedback.textContent = "Storico storage svuotato.";
+    telemetryGeneration++;
+    lastAttempt = -Infinity;
+    refresh();
+  } catch (error) {
+    eventFeedback.textContent = error.message;
+    if (error.status === 409) refresh();
+  } finally {
+    eventClearPending = false;
+    eventClear.disabled = !recentEvents.length;
+  }
+});
+
+function finite(value) {
+  return typeof value === "number" && Number.isFinite(value);
+}
+
+function bytes(value) {
+  if (value >= 1e12) return measurement(value, "TB", 1e12);
+  return measurement(value, "GB", 1e9);
+}
+
+function duration(seconds) {
+  if (!finite(seconds) || seconds < 0) return "n.d.";
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor(seconds / 60) % 60;
+  return hours >= 24 ? `${Math.floor(hours / 24)} g ${hours % 24} h`
+    : hours > 0 ? `${hours} h ${minutes} min` : `${minutes} min`;
+}
+
+function showVolume(data) {
+  const mount = data.mounts?.find(item => item.name === "/srv/revival/data");
+  const volume = document.querySelector("#volume-overview");
+  const raid = storageStates.get(data.storage_health?.raid?.state);
+  if (!mount) {
+    volume.replaceChildren(element("p", raid ? `RAID · ${raid}` : "Volume dati non montato.", "volume-mode"));
+    return;
+  }
+  const row = element("div", undefined, "volume-row");
+  row.append(element("strong", mount.source),
+    element("span", [raid, mount.readonly ? "Sola lettura" : "Lettura e scrittura"].filter(Boolean).join(" · "),
+      "volume-mode"));
+  volume.replaceChildren(row);
+  const {available_bytes: available, total_bytes: total} = mount;
+  if (!finite(total) || total <= 0 || !finite(available) || available < 0 || available > total) return;
+  const progress = element("progress");
+  progress.max = total;
+  progress.value = total - available;
+  progress.setAttribute("aria-label", "Utilizzo del volume dati");
+  volume.append(progress, element("p", `${bytes(available)} disponibili su ${bytes(total)}`, "field-hint"));
+}
+
+const trafficChart = document.querySelector("#traffic-chart");
+const trafficSamples = [];
+let previousTraffic;
+
+function speed(value) {
+  if (!finite(value)) return "n.d.";
+  return value >= 1048576 ? measurement(value, "MiB/s", 1048576) : measurement(value, "KiB/s", 1024);
+}
+
+function measureTraffic(data) {
+  const ports = (data.network ?? []).filter(item => /^eth[0-9]+$/.test(item.name))
+    .sort((first, second) => first.name.localeCompare(second.name));
+  if (!finite(data.uptime_seconds) || !ports.length || ports.some(item =>
+    !Number.isSafeInteger(item.rx_bytes) || !Number.isSafeInteger(item.tx_bytes))) {
+    previousTraffic = undefined;
+    trafficSamples.length = 0;
+  } else {
+    const sample = {at: data.uptime_seconds, ports};
+    if (previousTraffic) {
+      const seconds = sample.at - previousTraffic.at;
+      const comparable = previousTraffic.ports.length === ports.length && ports.every((port, index) => {
+        const old = previousTraffic.ports[index];
+        return port.name === old.name && port.rx_bytes >= old.rx_bytes && port.tx_bytes >= old.tx_bytes;
+      });
+      if (!comparable || seconds < 0 || seconds > 60) {
+        trafficSamples.length = 0;
+      } else if (seconds > 0) {
+        const delta = key => ports.reduce((sum, port, index) => sum + port[key] -
+          previousTraffic.ports[index][key], 0) / seconds;
+        trafficSamples.push({at: sample.at, rx: delta("rx_bytes"), tx: delta("tx_bytes")});
+        if (trafficSamples.length > 25) trafficSamples.shift();
+      }
+    }
+    previousTraffic = sample;
+  }
+}
+
+function renderTraffic() {
+  const point = trafficSamples.at(-1);
+  const elapsed = point ? point.at - trafficSamples[0].at : 0;
+  document.querySelector("#traffic-rx").textContent = speed(point?.rx);
+  document.querySelector("#traffic-tx").textContent = speed(point?.tx);
+  document.querySelector("#traffic-period").textContent = point
+    ? (elapsed > 0 ? `Ultimi ${format.format(elapsed)} s` : "Primo intervallo disponibile") : "";
+  document.querySelector("#traffic-empty").hidden = Boolean(point);
+  drawTraffic();
+}
+
+function drawTraffic() {
+  const width = trafficChart.clientWidth;
+  const height = trafficChart.clientHeight;
+  if (!width || !height) return;
+  const pixelRatio = window.devicePixelRatio || 1;
+  trafficChart.width = Math.round(width * pixelRatio);
+  trafficChart.height = Math.round(height * pixelRatio);
+  const context = trafficChart.getContext("2d");
+  if (!context) return;
+  context.scale(pixelRatio, pixelRatio);
+  const colors = getComputedStyle(document.body);
+  const max = Math.max(1, ...trafficSamples.flatMap(({rx, tx}) => [rx, tx])) * 1.12;
+  const plotHeight = height - 17;
+  const end = trafficSamples.at(-1)?.at;
+  const atScale = Math.max(30, end - (trafficSamples[0]?.at ?? end));
+  context.strokeStyle = colors.getPropertyValue("--line");
+  context.lineWidth = 1;
+  for (const fraction of [0, .25, .5, .75, 1]) {
+    const y = Math.floor(5 + fraction * plotHeight) + .5;
+    context.beginPath();
+    context.moveTo(0, y);
+    context.lineTo(width, y);
+    context.stroke();
+  }
+  for (const [series, color] of [["rx", "--accent"], ["tx", "--traffic-tx"]]) {
+    context.strokeStyle = colors.getPropertyValue(color);
+    context.fillStyle = context.strokeStyle;
+    context.lineWidth = 2;
+    context.lineCap = "round";
+    context.lineJoin = "round";
+    context.beginPath();
+    for (const [index, point] of trafficSamples.entries()) {
+      const x = width - 3 - (end - point.at) * (width - 6) / atScale;
+      const y = 5 + plotHeight * (1 - point[series] / max);
+      if (index) context.lineTo(x, y);
+      else context.moveTo(x, y);
+      if (index === trafficSamples.length - 1) {
+        context.stroke();
+        context.beginPath();
+        context.arc(x, y, 2.6, 0, 2 * Math.PI);
+        context.fill();
+      }
+    }
+  }
+}
+window.addEventListener("resize", drawTraffic);
+
+function applyTheme(light) {
+  const toggle = document.querySelector("#theme-toggle");
+  document.body.dataset.theme = light ? "light" : "dark";
+  document.documentElement.dataset.revivalTheme = document.body.dataset.theme;
+  toggle.setAttribute("aria-pressed", String(light));
+  toggle.textContent = light ? "Tema scuro" : "Tema chiaro";
+  drawTraffic();
+}
+try { applyTheme(localStorage.getItem("revival-theme") === "light"); }
+catch { applyTheme(false); }
+document.querySelector("#theme-toggle").addEventListener("click", () => {
+  const light = document.body.dataset.theme !== "light";
+  applyTheme(light);
+  try { localStorage.setItem("revival-theme", light ? "light" : "dark"); }
+  catch { /* Theme remains active for this document. */ }
+});
+
+let previousCpu;
+let cpuUsage;
+
+function display(data) {
+  const cpu = data.cpu;
+  cpuUsage = undefined;
+  if (Number.isSafeInteger(cpu?.busy_ticks) && Number.isSafeInteger(cpu?.total_ticks) &&
+      cpu.busy_ticks >= 0 && cpu.busy_ticks <= cpu.total_ticks && finite(data.uptime_seconds)) {
+    if (previousCpu && data.uptime_seconds > previousCpu.uptime) {
+      const busy = cpu.busy_ticks - previousCpu.busy_ticks;
+      const total = cpu.total_ticks - previousCpu.total_ticks;
+      if (total > 0 && busy >= 0 && busy <= total) cpuUsage = 100 * busy / total;
+    }
+    previousCpu = {...cpu, uptime: data.uptime_seconds};
+  } else {
+    previousCpu = undefined;
+  }
+  latestSample = data;
+  const release = document.querySelector("#release-label");
+  release.hidden = typeof data.release !== "string" || !data.release.trim();
+  release.textContent = release.hidden ? "" : data.release;
+  measureTraffic(data);
+  if (currentRoute) renderView(data, currentRoute);
+}
+
+function renderView(data, {view, page}) {
+  if (view === "overview") {
+    const descriptions = {
+      "qemu-user": "Telemetria QEMU da host",
+      "revival-ssh": "Telemetria NAS via SSH",
+      native: "Telemetria locale",
+    };
+    document.querySelector("#source").textContent =
+      [data.kernel, data.machine, descriptions[data.runtime]].filter(Boolean).join(" · ");
+    const sensor = data.sensors?.find(item => /^kirkwood|^mv64|^soc/i.test(item.label ?? "") &&
+      finite(item.temperature_millicelsius));
+    const cpu = metric("CPU occupata", measurement(cpuUsage, "%"));
+    if (finite(data.load?.[0])) cpu.append(element("small", "Carico · 1 min: " + format.format(data.load[0]), "field-hint"));
+    summary.replaceChildren(
+      cpu,
+      metric("RAM disponibile", measurement(data.memory?.available_bytes, "MiB", 1048576)),
+      metric("Temperatura SoC", measurement(sensor?.temperature_millicelsius, "°C", 1000)),
+      metric("Uptime", duration(data.uptime_seconds)),
+    );
+    showVolume(data);
+    storageEvents(data, "summary");
+    renderTraffic();
+  } else if (view === "apps") {
+    const root = data.mounts?.find(mount => mount.name === "/");
+    const status = document.querySelector("#apps-root");
+    document.querySelector("#apps-release").textContent =
+      typeof data.release === "string" && data.release.trim() ? "Revival OS " + data.release : "Versione non rilevata";
+    status.textContent = root ? (root.readonly ? "Sola lettura" : "Lettura e scrittura") +
+      (root.journal_replay_disabled ? " · noload" : "") : "Stato non rilevato";
+    status.classList.toggle("good", root?.readonly === true && root.journal_replay_disabled === true);
+  } else if (view === "storage") {
+    if (page === "volumes") {
+      table("raid", ["Array", "Livello", "Stato", "Membri", "Degradati"], data.raid, array =>
+        [array.name, array.level, array.state, array.members, array.degraded], "Nessun array rilevato.");
+      table("mounts", ["Percorso", "Sorgente", "Tipo", "Modalità", "Liberi", "Totali"], data.mounts, mount =>
+        [mount.name, mount.source, mount.type,
+          (mount.readonly ? "Sola lettura" : "Lettura e scrittura") + (mount.journal_replay_disabled ? " · noload" : ""),
+          bytes(mount.available_bytes), bytes(mount.total_bytes)], "Nessun filesystem montato rilevato.");
+    } else if (page === "disks") {
+      storageHealth(data);
+      storageTrends(data);
+    } else if (page === "maintenance") {
+      storageMaintenance(data);
+    } else if (page === "events") {
+      storageEvents(data, "list");
+    }
+  } else if (view === "network-view" && page === "interfaces") {
+    table("network", ["Interfaccia", "Stato", "RX", "TX"], data.network, iface =>
+      [iface.name, iface.state, measurement(iface.rx_bytes, "MiB", 1048576), measurement(iface.tx_bytes, "MiB", 1048576)],
+      "Nessuna interfaccia rilevata.");
+  } else if (view === "hardware") {
+    document.querySelector("#hardware-cpu").textContent = measurement(cpuUsage, "%");
+    table("sensors", ["Sensore", "Temperatura", "Ventola"], data.sensors, sensor =>
+      [sensor.label ?? sensor.name, measurement(sensor.temperature_millicelsius, "°C", 1000),
+        measurement(sensor.fan_rpm, "RPM")], "Nessun sensore rilevato.");
+  }
+}
+
+const refreshButton = document.querySelector("#telemetry-refresh");
+const connection = document.querySelector("#connection-state");
+const sampleTime = document.querySelector("#sample-time");
+
+function scheduleRefresh() {
+  clearTimeout(sampleTimer);
+  if (!filesOnly && !document.hidden && !pending) {
+    sampleTimer = setTimeout(refresh, Math.max(0, samplePeriod - (performance.now() - lastAttempt)));
+  }
+}
+
+async function refresh() {
+  if (filesOnly || pending || document.hidden) return;
+  clearTimeout(sampleTimer);
+  pending = true;
+  refreshButton.disabled = true;
+  lastAttempt = performance.now();
+  const generation = telemetryGeneration;
+  try {
+    const response = await fetch("/api/telemetry", {cache: "no-store", signal: AbortSignal.timeout(7000)});
+    if (response.status === 401) window.dispatchEvent(new Event("revival-session-check"));
+    if (!response.ok) throw new Error("Sorgente non accessibile");
+    const sample = await response.json();
+    if (generation !== telemetryGeneration) return;
+    display(sample);
+    last = new Date();
+    sampleTime.dateTime = last.toISOString();
+    sampleTime.textContent = last.toLocaleTimeString("it-IT", {hour: "2-digit", minute: "2-digit"});
+    connection.dataset.state = "online";
+    connection.textContent = "Online";
+    status.textContent = "";
+  } catch {
+    connection.dataset.state = "stale";
+    connection.textContent = last ? "Dati non aggiornati" : "Non disponibile";
+    status.textContent = last
+      ? "Sorgente non accessibile. Ultimi dati del " + last.toLocaleTimeString("it-IT") + "."
+      : "Telemetria non disponibile.";
+  } finally {
+    pending = false;
+    refreshButton.disabled = false;
+    viewer.setAttribute("aria-busy", "false");
+    scheduleRefresh();
+  }
+}
+
+refreshButton.addEventListener("click", refresh);
+document.addEventListener("visibilitychange", scheduleRefresh);
+refresh();
+
+const services = new Map([["smb", "Samba"], ["nfs", "NFS"], ["rtorrent", "rTorrent"]]);
+const adminStatus = document.querySelector("#admin-status");
+const serviceStates = new Map();
+const serviceReload = document.querySelector("#services-reload");
+let servicesRefreshing = false;
+let lastServiceRefresh = -Infinity;
+
+async function panelRequest(path, body, signal, headers = {}) {
+  const options = {cache: "no-store", signal};
+  const binary = body instanceof Blob;
+  if (body !== undefined) Object.assign(options, {
+    method: "POST",
+    headers: {"Content-Type": binary ? "application/octet-stream" : "application/json", "X-Revival-Admin": "1", ...headers},
+    body: binary ? body : JSON.stringify(body),
+  });
+  const response = await fetch(path, options);
+  if (response.status === 401) window.dispatchEvent(new Event("revival-session-check"));
+  const data = await response.json().catch(() => null);
+  if (response.ok && data) return data;
+  const error = new Error(data?.message || data?.error || "Richiesta rifiutata o servizio non disponibile.");
+  error.status = response.status;
+  error.code = data?.error;
+  throw error;
+}
+
+async function adminRequest(query, action) {
+  const data = await panelRequest("/api/admin" + query, action);
+  return data.result;
+}
+
+async function serviceStatus(service) {
+  const target = serviceStates.get(service);
+  try {
+    const online = await adminRequest("?service=" + service) === "ok";
+    target.textContent = online ? "Operativo" : "Non operativo";
+    target.classList.toggle("good", online);
+  } catch {
+    target.textContent = "Stato non disponibile";
+    target.classList.remove("good");
+  }
+}
+
+async function refreshServices(force) {
+  if (servicesRefreshing || document.hidden || (!force && performance.now() - lastServiceRefresh < 30_000) ||
+      document.querySelector("#admin-controls button:disabled")) return;
+  servicesRefreshing = true;
+  serviceReload.disabled = true;
+  try {
+    for (const service of services.keys()) await serviceStatus(service);
+    lastServiceRefresh = performance.now();
+  } finally {
+    servicesRefreshing = false;
+    serviceReload.disabled = false;
+  }
+}
+
+const logStatus = document.querySelector("#log-status");
+
+function actionButton(label, action, service) {
+  const button = element("button", label, "button");
+  button.type = "button";
+  button.addEventListener("click", async () => {
+    const actionStatus = service ? adminStatus : logStatus;
+    const buttons = service ? document.querySelectorAll("#admin-controls button") : [button];
+    for (const control of buttons) control.disabled = true;
+    actionStatus.textContent = "Operazione in corso…";
+    try {
+      if (await adminRequest("", action) !== "ok") throw new Error();
+      actionStatus.textContent = service ? "Operazione completata." : "Snapshot salvato.";
+    } catch {
+      actionStatus.textContent = service
+        ? "Operazione non completata. Verifica i prerequisiti del servizio."
+        : "Impossibile salvare lo snapshot.";
+    } finally {
+      if (service) await serviceStatus(service);
+      for (const control of buttons) control.disabled = false;
+    }
+  });
+  return button;
+}
+
+const logs = document.querySelector("#logs-text");
+const logFilter = document.querySelector("#log-filter");
+const logExport = document.querySelector("#log-export");
+const logReload = document.querySelector("#log-reload");
+const logClear = document.querySelector("#log-clear");
+let logSample = null;
+let logPending = false;
+
+function filterLogs() {
+  if (logSample === null) return;
+  const query = logFilter.value.trim().toLocaleLowerCase("it-IT");
+  const rows = logSample.text.split("\n").filter(row => row && row.toLocaleLowerCase("it-IT").includes(query));
+  logs.textContent = rows.join("\n");
+  logExport.disabled = !rows.length;
+  logClear.hidden = !administrator || !Object.hasOwn(logSample, "cursor");
+  logClear.disabled = logPending || !!query || !rows.length || !logSample.cursor;
+  document.querySelector("#log-result").textContent =
+    `${rows.length} righe${logSample.truncated ? " · estratto limitato agli eventi più recenti" : ""}`;
+}
+
+async function loadLogs(force, message = "") {
+  if (logPending || document.hidden || (!force && logSample !== null)) return;
+  logPending = true;
+  logReload.disabled = true;
+  logClear.disabled = true;
+  logStatus.textContent = "Lettura dei log…";
+  try {
+    const data = await panelRequest("/api/logs");
+    if (typeof data.text !== "string") throw new Error("Risposta dei log non valida.");
+    logSample = data;
+    filterLogs();
+    logStatus.textContent = message;
+  } catch (error) {
+    logStatus.textContent = error.message;
+  } finally {
+    logPending = false;
+    logReload.disabled = false;
+    filterLogs();
+  }
+}
+
+logFilter.addEventListener("input", filterLogs);
+logReload.addEventListener("click", () => loadLogs(true));
+logClear.addEventListener("click", async () => {
+  if (!administrator || logClear.disabled ||
+      !window.confirm("Nascondere le righe già viste? I log di sistema restano disponibili nello snapshot diagnostico.")) return;
+  const cursor = logSample.cursor;
+  logPending = true;
+  logReload.disabled = true;
+  logClear.disabled = true;
+  logStatus.textContent = "Aggiornamento della vista…";
+  let reloadMessage = "";
+  try {
+    const reply = await panelRequest("/api/logs?action=clear-view", {cursor});
+    if (reply.schema !== 1 || reply.cleared !== true) throw new Error("Conferma non disponibile.");
+    logSample = {text: "", truncated: false, cursor: null};
+    reloadMessage = "Righe già viste nascoste.";
+  } catch (error) {
+    logStatus.textContent = error.message;
+    if (error.status === 409) reloadMessage = error.message;
+  } finally {
+    logPending = false;
+    logReload.disabled = false;
+    filterLogs();
+  }
+  if (reloadMessage) loadLogs(true, reloadMessage);
+});
+logExport.addEventListener("click", () => {
+  if (logExport.disabled) return;
+  const url = URL.createObjectURL(new Blob([logs.textContent, "\n"], {type: "text/plain"}));
+  const link = element("a");
+  link.href = url;
+  link.download = "revival-log.txt";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+async function administration() {
+  try {
+    if (await adminRequest("") !== "ok") return;
+  } catch {
+    return;
+  }
+  administrator = true;
+  maintenanceSettings.hidden = maintenanceSection.hidden;
+  const controls = document.querySelector("#admin-controls");
+  const body = element("tbody");
+  const table = element("table");
+  table.setAttribute("aria-labelledby", "administration-heading");
+  for (const [service, name] of services) {
+    const row = element("tr");
+    const heading = element("th", name);
+    heading.scope = "row";
+    const cell = element("span", "Stato in verifica…", "status");
+    serviceStates.set(service, cell);
+    const info = element("td");
+    info.append(cell);
+    const actions = element("td");
+    actions.append(actionButton("Avvia", service + ".start", service), " ",
+      actionButton("Arresta", service + ".stop", service));
+    row.append(heading, info, actions);
+    body.append(row);
+  }
+  table.append(body);
+  controls.append(table);
+  document.querySelector("#log-controls").append(actionButton("Salva snapshot dei log", "logs.snapshot"));
+  document.querySelector("#observer-role").textContent = "Amministrazione · LAN autenticata";
+  document.querySelector("#administration").hidden = false;
+  for (const item of document.querySelectorAll("[data-owner]:not([data-package-manager])")) item.hidden = false;
+  if (packageMenu && routes.has("apps")) packageMenu.hidden = false;
+  if (mediaMenu) mediaMenu.hidden = false;
+  document.querySelector("[data-domain=thermal]").hidden = false;
+  showView();
+}
+
+serviceReload.addEventListener("click", () => refreshServices(true));
+document.addEventListener("revival-view", ({detail}) => {
+  if (detail.view === "services") refreshServices(false);
+  if (detail.view === "logs") loadLogs(false);
+});
+document.addEventListener("DOMContentLoaded", () => {
+  showView();
+  administration();
+});

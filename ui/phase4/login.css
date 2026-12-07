@@ -1,0 +1,26 @@
+.revival-login {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 20px;
+}
+
+.revival-login .login-panel {
+  width: min(100%, 400px);
+  padding: clamp(24px, 6vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.login-panel .brand { margin-bottom: 30px; }
+.login-panel h1 { margin-bottom: 18px; }
+.login-panel fieldset { display: grid; gap: 14px; min-width: 0; border: 0; padding: 0; }
+.login-panel label { display: grid; gap: 5px; }
+.login-panel input { width: 100%; }
+.login-panel button { justify-self: start; }
+
+#native-session-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+#native-session-warning { color: var(--warning); margin-bottom: 12px; }
+#native-password-form label { display: grid; gap: 5px; margin-bottom: 12px; }
+#native-password-form input { width: 100%; }

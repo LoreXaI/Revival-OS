@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""Check the native login controls in Firefox against the typed session contract."""
+
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+from pathlib import Path
+import runpy
+import socket
+import ssl
+import subprocess
+from tempfile import TemporaryDirectory
+import threading
+from urllib.parse import parse_qs, urlsplit
+
+
+HERE = Path(__file__).resolve().parent
+helpers = runpy.run_path(str(HERE / "test-settings.py"))
+browser_request = helpers["browser_request"]
+eventually = helpers["eventually"]
+ASSETS = helpers["ASSETS"] | {
+    "/login.html": (HERE / "login.html", "text/html"),
+    "/login.css": (HERE / "login.css", "text/css"),
+    "/login.js": (HERE / "login.js", "text/javascript"),
+}
+
+
+class Fixture(BaseHTTPRequestHandler):
+    password = "admin"
+    actions = []
+    session_valid = True
+    session_unavailable = False
+    session_reads = 0
+
+    def log_message(self, *_):
+        pass
+
+    def reply(self, value, status=200, cookie=None):
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        if cookie:
+            self.send_header("Set-Cookie", cookie)
+        self.end_headers()
+        self.wfile.write(json.dumps(value).encode())
+
+    def do_GET(self):
+        path = urlsplit(self.path).path
+        if path in ASSETS:
+            file, media_type = ASSETS[path]
+            self.send_response(200)
+            self.send_header("Content-Type", media_type)
+            self.end_headers()
+            self.wfile.write(file.read_bytes())
+        elif path == "/api/session":
+            type(self).session_reads += 1
+            if self.session_unavailable:
+                return self.reply({}, 503)
+            authenticated = self.session_valid and self.headers.get("Cookie") == "__Host-fixture=session"
+            self.reply({"authenticated": authenticated, "username": "admin",
+                        "default_password": type(self).password == "admin"})
+        else:
+            self.reply({}, 404)
+
+    def do_POST(self):
+        request = urlsplit(self.path)
+        assert request.path == "/api/session"
+        assert self.headers.get("Content-Type") == "application/json"
+        assert self.headers.get("X-Revival-Admin") == "1"
+        assert self.headers.get("Origin") == f"https://127.0.0.1:{self.server.server_port}"
+        action = parse_qs(request.query)["action"][0]
+        body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        self.actions.append(action)
+        cookie = "; Path=/; Secure; HttpOnly; SameSite=Strict"
+        if action == "login":
+            if body != {"username": "admin", "password": type(self).password}:
+                return self.reply({}, 401)
+            type(self).session_valid = True
+            return self.reply({"authenticated": True, "username": "admin", "administrator": True},
+                              cookie="__Host-fixture=session" + cookie)
+        assert self.headers.get("Cookie") == "__Host-fixture=session"
+        if action == "password":
+            assert set(body) == {"current_password", "new_password"}
+            assert body["current_password"] == type(self).password
+            type(self).password = body["new_password"]
+        else:
+            assert action == "logout" and body == {}
+        self.reply({"authenticated": False}, cookie="__Host-fixture=; Max-Age=0" + cookie)
+
+
+def exercise(driver, url):
+    session = browser_request(driver, "/session", {"capabilities": {"alwaysMatch": {
+        "browserName": "firefox", "acceptInsecureCerts": True,
+        "moz:firefoxOptions": {"args": ["-headless"], "prefs": {"network.proxy.type": 0}},
+    }}})["sessionId"]
+    path = f"/session/{session}"
+
+    def run(script):
+        return browser_request(driver, path + "/execute/sync", {"script": script, "args": []})
+
+    def login(password):
+        eventually(lambda: run("return document.querySelector('#login-fields')?.disabled === false"))
+        run("const f = document.querySelector('#login-form'); f.elements.username.value = 'admin';"
+            f"f.elements.password.value = {json.dumps(password)}; f.requestSubmit()")
+
+    try:
+        browser_request(driver, path + "/url", {"url": url + "/login.html"})
+        login("wrong-password")
+        eventually(lambda: run("return document.querySelector('#login-report').textContent.includes('Credenziali')"))
+        assert run("return document.querySelector('#login-form').elements.password.value === ''")
+        login("admin")
+        eventually(lambda: run("return document.querySelector('#native-session-warning')?.hidden === false"))
+        assert run("return document.querySelector('#native-session-user').textContent === 'admin'")
+
+        original = browser_request(driver, path + "/window")
+        fresh = browser_request(driver, path + "/window/new", {"type": "tab"})["handle"]
+        browser_request(driver, path + "/window", {"handle": fresh})
+        browser_request(driver, path + "/url", {"url": url + "/#accounts"})
+        eventually(lambda: run("return location.pathname === '/login.html' && location.hash === '#accounts'"))
+        browser_request(driver, path + "/window", method="DELETE")
+        browser_request(driver, path + "/window", {"handle": original})
+        eventually(lambda: run("return document.querySelector('#native-session-user')?.textContent === 'admin'"))
+        browser_request(driver, path + "/refresh", {})
+        eventually(lambda: run("return document.querySelector('#native-session-user')?.textContent === 'admin'"))
+        run("document.querySelector('#native-password-open').click()")
+        assert run("return document.querySelector('#native-password-dialog').open")
+        run("const f = document.querySelector('#native-password-form');"
+            "f.elements.current_password.value = 'admin';"
+            "f.elements.new_password.value = 'fixture-new-password';"
+            "f.elements.confirm_password.value = 'fixture-mismatch';"
+            "f.requestSubmit()")
+        assert run("return document.querySelector('#native-password-report').textContent.includes('coincidono')")
+        assert Fixture.actions == ["login", "login"]
+        run("const f = document.querySelector('#native-password-form');"
+            "f.elements.confirm_password.value = 'fixture-new-password'; f.requestSubmit()")
+        login("fixture-new-password")
+        eventually(lambda: run("return document.querySelector('#native-session-actions')?.hidden === false"))
+        assert run("return document.querySelector('#native-session-warning').hidden")
+
+        # A session check on return from a hidden tab must distinguish a server
+        # error from a confirmed invalid session.
+        reads = Fixture.session_reads
+        Fixture.session_unavailable = True
+        run("location.hash='#hardware'; document.dispatchEvent(new Event('visibilitychange'))")
+        eventually(lambda: Fixture.session_reads > reads)
+        assert run("return location.pathname === '/'")
+        Fixture.session_unavailable = False
+        Fixture.session_valid = False
+        eventually(lambda: run("window.dispatchEvent(new Event('revival-session-check')); "
+                               "return location.pathname === '/login.html' && location.hash === '#hardware'"))
+        assert run("return document.querySelector('#login-report').textContent.includes('sessione è terminata')")
+        login("fixture-new-password")
+        eventually(lambda: run("return location.pathname === '/' && location.hash === '#hardware'"))
+        eventually(lambda: run("return document.querySelector('#native-session-actions')?.hidden === false"))
+        run("document.querySelector('#native-logout').click()")
+        eventually(lambda: run("return location.pathname === '/login.html'"))
+        assert Fixture.actions == ["login", "login", "password", "login", "login", "logout"]
+    finally:
+        browser_request(driver, path, method="DELETE")
+
+
+with TemporaryDirectory(prefix="revival-login-fixture-") as directory:
+    key, cert = (str(Path(directory) / name) for name in ("fixture.key", "fixture.crt"))
+    subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "1", "-subj",
+                    "/CN=127.0.0.1", "-addext", "subjectAltName=IP:127.0.0.1", "-keyout", key, "-out", cert],
+                   check=True, capture_output=True, timeout=10)
+    context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    context.load_cert_chain(cert, key)
+    with ThreadingHTTPServer(("127.0.0.1", 0), Fixture) as server:
+        server.socket = context.wrap_socket(server.socket, server_side=True)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        with socket.create_server(("127.0.0.1", 0)) as endpoint:
+            port = endpoint.getsockname()[1]
+        driver = f"http://127.0.0.1:{port}"
+        with subprocess.Popen(["geckodriver", "--host", "127.0.0.1", "--port", str(port)],
+                              stdout=subprocess.DEVNULL) as process:
+            try:
+                def ready():
+                    try:
+                        return browser_request(driver, "/status")["ready"]
+                    except OSError:
+                        return False
+
+                eventually(ready)
+                exercise(driver, f"https://127.0.0.1:{server.server_port}")
+            finally:
+                process.terminate()
+                server.shutdown()
+print("PASS Firefox native login, tab lifetime, session expiry, password change and logout")

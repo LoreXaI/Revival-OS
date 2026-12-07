@@ -1,0 +1,345 @@
+#!/bin/sh
+set -eu
+export LC_ALL=C
+umask 077
+
+policy=/var/lib/revival-state/raid-write
+replay_policy=/var/lib/revival-state/raid-journal-replay
+replay_pending=/var/lib/revival-state/raid-journal-replay-pending
+ro_owner=/run/revival-raid-startup.owner
+rw_owner=/run/revival-raid-write.owner
+array=/dev/md0
+disk=/sys/class/block/md0
+md=$disk/md
+data=/srv/revival/data
+
+fail() { printf 'Revival RAID write: %s\n' "$1" >&2; exit 1; }
+
+expected_owner=
+case "$#:${1:-}" in
+    1:enable|1:disable|1:status|1:cached-status|1:watch-status) action=$1 ;;
+    2:watch-status) action=$1; expected_owner=$2; [ -n "$expected_owner" ] || fail 'missing startup owner' ;;
+    *) printf 'Usage: %s {enable|disable|status|cached-status|watch-status [OWNER]}\n' "$0" >&2; exit 2 ;;
+esac
+[ "$(id -u)" = 0 ] || fail 'root required'
+
+atomic_record() {
+    local path=$1 temporary
+    shift
+    temporary=$(mktemp "$path.XXXXXX") || return 1
+    if printf '%s\n' "$*" >"$temporary" && mv "$temporary" "$path"; then return 0; fi
+    unlink "$temporary"
+    return 1
+}
+
+consumer_directory() {
+    local path=$1 permissions=$2
+    if [ ! -e "$path" ]; then mkdir -m "$permissions" "$path" || return 1; fi
+    [ -d "$path" ] && [ ! -L "$path" ] && [ ! -L "$path/lock" ] &&
+        ls -ldn "$path" | awk '$3==0 && substr($1,6,1)!="w" && substr($1,9,1)!="w" {ok=1} END {exit !ok}'
+}
+
+lock_transition() {
+    if [ -x /usr/sbin/revival-sftp-data ] && /usr/sbin/revival-sftp-data config-active >/dev/null; then
+        fail 'stop SFTP file access before changing storage mode'
+    fi
+    consumer_directory /run/revival-smb 0700 && consumer_directory /run/revival-nfs-read-only 0700 &&
+        consumer_directory /run/revival-rtorrent 0711 || fail 'consumer lock directories unavailable'
+    exec 6>/run/revival-smb/lock 7>/run/revival-nfs-read-only/lock 8>/run/revival-rtorrent/lock
+    flock -n 6 && flock -n 7 && flock -n 8 || fail 'a data service is changing state or using the volume'
+    if [ -x /usr/sbin/revival-amule ]; then
+        [ ! -L /run/revival-amule.service.lock ] || fail 'invalid aMule lifecycle lock'
+        exec 5>/run/revival-amule.service.lock
+        flock -n 5 || fail 'stop aMule before changing storage mode'
+    fi
+    if pidof smbd nmbd rpc.mountd rpc.nfsd rtorrent amuled amuleapi >/dev/null; then
+        fail 'stop SMB, NFS, rTorrent and aMule before changing storage mode'
+    fi
+    if [ -r /proc/fs/nfsd/threads ] && [ "$(cat /proc/fs/nfsd/threads)" != 0 ]; then
+        fail 'stop active NFS server threads before changing storage mode'
+    fi
+}
+
+mount_view() {
+    awk -v path="$data" -v device="$device" -v exclusive="$1" '
+        $5!=path && $3==device && exclusive { extras++ }
+        $5==path {
+            seen++
+            if ($3!=device || $4!="/") next
+            for (i=7; i<=NF; i++) if ($i=="-" && $(i+1)=="ext4") {
+                super=$(i+3)
+                noreplay=super~/(^|,)(norecovery|noload)(,|$)/
+                if ($6~/^ro(,|$)/) view=$1 (noreplay ? " ro" : " error-ro")
+                if ($6~/^rw(,|$)/ && !noreplay) view=$1 " rw"
+            }
+        }
+        END {
+            if (extras) exit 4
+            if (!seen) print "unmounted"
+            else if (seen==1 && view!="") print view
+            else exit 4
+        }
+    ' /proc/self/mountinfo
+}
+
+same_array_generation() {
+    check=device_node
+    [ -b "$array" ] && [ ! -L "$array" ] || return 1
+    read_attribute "$disk/diskseq" "$sequence" && read_attribute "$disk/dev" "$device"
+}
+
+same_array() {
+    local metadata
+    same_array_generation || return 1
+    metadata=$(mdadm --detail --export "$array") || return 1
+    printf '%s\n' "$metadata" | grep -Fxq "MD_UUID=$uuid"
+}
+
+same_filesystem() {
+    local signature
+    signature=$(blkid "$array") || return 1
+    # Some BusyBox builds report the UUID alone. mountinfo and dumpe2fs validate ext4.
+    case " $signature " in *" UUID=\"$fs_uuid\" "*) ;; *) return 1 ;; esac
+}
+
+read_attribute() {
+    check=${1##*/}
+    { IFS= read -r value <"$1"; } 2>/dev/null && [ -n "$value" ] || return 5
+    [ "$#" -eq 1 ] || [ "$value" = "$2" ]
+}
+
+healthy() {
+    read_attribute "$md/level" raid1 && read_attribute "$md/metadata_version" 1.0 &&
+        read_attribute "$md/raid_disks" 2 && read_attribute "$md/degraded" 0 &&
+        read_attribute "$md/sync_action" &&
+        { [ "$value" = idle ] || { [ "${1:-}" = allow-check ] && [ "$value" = check ] &&
+            read_attribute "$md/mismatch_cnt" 0; }; } &&
+        read_attribute "$md/resync_start" none &&
+        read_attribute "$md/reshape_position" none
+}
+
+write_options() {
+    read_attribute "$md/array_state" || return "$?"
+    case "$value" in
+        clean|active|active-idle) ;;
+        # A native array in MD_RDWR can wait for an ordinary superblock update.
+        write-pending) [ "${1:-}" = allow-pending ] || return 1 ;;
+        *) return 1 ;;
+    esac
+    check=ext4_options
+    local result=0
+    awk '
+        $0=="rw" { rw=1 }
+        $0=="errors=remount-ro" { remount=1 }
+        END { if (!rw || !remount) exit 4 }
+    ' </proc/fs/ext4/md0/options || result=$?
+    case "$result" in 0) ;; 4) return 1 ;; *) return 5 ;; esac
+    read_attribute /sys/fs/ext4/md0/errors_count 0
+}
+
+member_events() {
+    local role=$1 expected_serial=$2 entry name serial metadata
+    [ "$(cat "$md/rd$role/state")" = in_sync ] || return 1
+    entry=$(readlink -f "$md/rd$role/block") || return 1
+    case "$entry" in */usb[0-9]*/*) return 1 ;; /sys/devices/*) ;; *) return 1 ;; esac
+    name=${entry##*/}
+    [ "$(cat "$entry/partition")" = 3 ] && [ -b "/dev/$name" ] && [ ! -L "/dev/$name" ] &&
+        printf '%s\n' "$name" | grep -Eq '^sd[a-z]+3$' || return 1
+    entry=${entry%/*}
+    serial=$(smartctl -i "/dev/${entry##*/}") || return 1
+    serial=$(printf '%s\n' "$serial" | awk -F ':' '
+        tolower($1)=="serial number" {sub(/^[^:]*:[[:space:]]*/, ""); sub(/[[:space:]]+$/, ""); print}')
+    [ "$serial" = "$expected_serial" ] || return 1
+    metadata=$(mdadm --examine "/dev/$name") || return 1
+    printf '%s\n' "$metadata" | awk -F ' : ' -v uuid="$uuid" -v role="$role" '
+        NF>=2 { key=$1; sub(/^[[:space:]]*/, "", key); fields[key]=$2 }
+        END {
+            if (fields["Version"]!="1.0" || fields["Raid Level"]!="raid1" || fields["Raid Devices"]!="2" ||
+                fields["Array UUID"]!=uuid || fields["State"]!="clean" || fields["Feature Map"]!="0x0" ||
+                fields["Array State"] !~ /^AA([[:space:]]|$)/ || fields["Checksum"] !~ / - correct$/ ||
+                fields["Events"] !~ /^[0-9]+$/ || fields["Device Role"] != "Active device " role ||
+                fields["Device UUID"] !~ /^[0-9a-f:]+$/) exit 1
+            print fields["Events"], fields["Device UUID"]
+        }
+    '
+}
+
+ext4_state() {
+    local header
+    header=$(/sbin/dumpe2fs -h "$array") || return 1
+    printf '%s\n' "$header" | awk -F ': *' -v uuid="$fs_uuid" '
+        $1=="Filesystem UUID" {found=($2==uuid)}
+        $1=="Filesystem state" {clean=($2=="clean")}
+        $1=="Filesystem features" {journal=($2~/(^| )has_journal( |$)/); pending=($2~/(^| )needs_recovery( |$)/)}
+        $1=="FS Error count" && $2!=0 { errors=1 }
+        END {
+            if (!(found && clean && journal && !errors)) exit 1
+            print pending ? "replay" : "clean"
+        }
+    '
+}
+
+reserve_replay() {
+    local boot
+    [ -f "$replay_policy" ] && [ ! -L "$replay_policy" ] &&
+        ls -ldn "$replay_policy" | awk '$1=="-rw-------" && $2==1 && $3==0 && $4==0 {ok=1} END {exit !ok}' &&
+        printf '%s\n' journal-only | cmp -s - "$replay_policy" || return 1
+    IFS= read -r boot </proc/sys/kernel/random/boot_id || return 1
+    printf '%s\n' "$boot" | grep -Eq '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$' || return 1
+    atomic_record "$replay_pending" "$boot" "$uuid" "$fs_uuid" && sync
+}
+
+read_rw_owner() {
+    [ -f "$rw_owner" ] && [ ! -L "$rw_owner" ] &&
+        read -r sequence device uuid fs_uuid rw_mount <"$rw_owner"
+}
+
+return_readonly() {
+    local view
+    same_array && same_filesystem || return 1
+    view=$(mount_view 1) || return 1
+    case "$view" in
+        *' rw'|*' error-ro') umount "$data" || return 1; view=unmounted ;;
+    esac
+    if [ "$(cat "$md/array_state")" != readonly ]; then
+        mdadm --readonly "$array" || return 1
+    fi
+    [ "$(cat "$md/array_state")" = readonly ] && healthy || return 1
+    if [ "$view" = unmounted ]; then
+        mount -t ext4 -o ro,noload "$array" "$data" || return 1
+    fi
+    view=$(mount_view 1) || return 1
+    case "$view" in *' ro') ;; *) return 1 ;; esac
+    atomic_record "$ro_owner" "$sequence" "$device" "$uuid" "${view%% *}" && unlink "$rw_owner"
+}
+
+thermal_ready() { /usr/sbin/revival-thermal ready; }
+
+verify_owned_mount() {
+    local view result=0 mode=
+    check=write_owner
+    read_rw_owner || return 1
+    check=startup_owner
+    [ -z "$expected_owner" ] || [ "$expected_owner" = "$sequence $device $uuid $fs_uuid $rw_mount" ] || return 1
+    same_array_generation || return "$?"
+    check=mount_view
+    view=$(mount_view 0) || result=$?
+    case "$result" in 0) ;; 4) return 1 ;; *) return 5 ;; esac
+    [ "$view" = "$rw_mount rw" ] || return 1
+    # A live consumer may coexist with a consistency check on the same
+    # complete, writable array. New consumers and transitions still require idle.
+    [ "$action" != watch-status ] || mode=allow-check
+    healthy "$mode" && write_options allow-pending
+}
+
+case "$action" in
+    status|cached-status|watch-status)
+        result=0
+        verify_owned_mount || result=$?
+        if [ "$action" = watch-status ] && [ "$result" -eq 5 ]; then
+            # A failed read is inconclusive. Retry the full snapshot once.
+            first_check=$check
+            if sleep 1 && verify_owned_mount; then
+                result=0
+                logger -t revival-raid-watch -- "read_recovered check=$first_check" || :
+            else
+                result=$?
+            fi
+        fi
+        if [ "$result" -ne 0 ]; then
+            if [ "$action" = watch-status ]; then
+                logger -t revival-raid-watch -- "write_guard_failed check=$check result=$result" || :
+            fi
+            fail "no healthy owned writable mount (check=$check)"
+        fi
+        if ! thermal_ready; then
+            printf '%s\n' 'Revival RAID write: thermal readiness unavailable' >&2
+            exit 3
+        fi
+        # A polling client needs the live state of the recorded mount. Keep
+        # superblock and metadata reads on the storage and service start paths.
+        if [ "$action" = status ]; then
+            same_array && same_filesystem || fail 'array or filesystem identity changed'
+        fi
+        printf 'Revival RAID write: %s mounted writable at %s\n' "$uuid" "$data"
+        exit 0
+        ;;
+esac
+
+exec 9>/run/revival-raid-startup.lock
+flock -n 9 || fail 'another storage operation is active'
+if [ "$action" = disable ]; then
+    if [ ! -e "$rw_owner" ] && [ ! -L "$rw_owner" ]; then exit 0; fi
+    lock_transition
+    read_rw_owner && return_readonly || fail 'could not restore the owned volume to read-only, inspect before retrying'
+    exit 0
+fi
+
+[ ! -e "$rw_owner" ] && [ ! -L "$rw_owner" ] || fail 'write transition already started, use status or disable'
+lock_transition
+/usr/sbin/revival-state require || fail 'state partition could not be verified'
+[ ! -e "$replay_pending" ] && [ ! -L "$replay_pending" ] ||
+    fail 'previous journal replay remains unresolved, verify from the read-only import'
+[ -f "$policy" ] && [ ! -L "$policy" ] &&
+    ls -ldn "$policy" | awk '$1=="-rw-------" && $2==1 && $3==0 {ok=1} END {exit !ok}' ||
+    fail 'expected a separate root-owned mode 0600 write policy'
+record=$(awk 'NR==1 && NF==5 {print $1, $2, $3, $4, $5; valid=1}
+              END {exit !(NR==1 && valid)}' "$policy") || fail 'expected one write policy line'
+read -r mode expected_uuid fs_uuid serial_0 serial_1 <<EOF
+$record
+EOF
+[ "$mode" = readwrite ] && [ "$serial_0" != "$serial_1" ] || fail 'expected explicit readwrite policy and two distinct serials'
+printf '%s\n' "$expected_uuid" | grep -Eq '^[0-9a-f]{8}(:[0-9a-f]{8}){3}$' || fail 'invalid MD UUID'
+printf '%s\n' "$fs_uuid" | grep -Eq '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$' || fail 'invalid ext4 UUID'
+[ -f "$ro_owner" ] && [ ! -L "$ro_owner" ] && read -r sequence device uuid ro_mount <"$ro_owner" ||
+    fail 'expected an owned read-only import from S37'
+[ "$uuid" = "$expected_uuid" ] && same_array && same_filesystem && healthy &&
+    [ "$(cat "$md/array_state")" = readonly ] && [ "$(mount_view 1)" = "$ro_mount ro" ] ||
+    fail 'expected the complete owned read-only array and exact ext4 volume'
+thermal_ready || fail 'fresh thermal readiness required'
+events_0=$(member_events 0 "$serial_0") && events_1=$(member_events 1 "$serial_1") ||
+    fail 'member role, serial or clean metadata mismatch'
+[ "${events_0%% *}" = "${events_1%% *}" ] && [ "${events_0#* }" != "${events_1#* }" ] ||
+    fail 'member event counters or device UUIDs disagree'
+
+atomic_record "$rw_owner" "$sequence" "$device" "$uuid" "$fs_uuid" pending || fail 'could not reserve recovery record'
+committed=0
+cleanup() {
+    local status=$?
+    trap - EXIT
+    trap '' HUP INT TERM
+    if [ "$committed" -eq 0 ] && ! return_readonly; then
+        printf '%s\n' 'Revival RAID write: recovery incomplete, stop consumers and retry disable' >&2
+        status=1
+    fi
+    exit "$status"
+}
+trap cleanup EXIT
+trap 'exit 1' HUP INT TERM
+
+umount "$data" || fail 'data mount is busy'
+[ "$(mount_view 1)" = unmounted ] || fail 'data volume remains mounted'
+journal=$(ext4_state) || fail 'ext4 superblock is unclean or requires journal replay'
+same_array && healthy && [ "$(cat "$md/array_state")" = readonly ] || fail 'array changed before write transition'
+thermal_ready || fail 'thermal readiness expired before write transition'
+if [ "$journal" = replay ]; then
+    reserve_replay || fail 'ext4 superblock is unclean or requires journal replay'
+fi
+mdadm --readwrite "$array" && healthy || fail 'MD could not enter write mode without resync'
+if [ "$journal" = replay ]; then
+    result=0
+    /sbin/e2fsck -p -E journal_only "$array" || result=$?
+    [ "$result" -le 1 ] && [ "$(ext4_state)" = clean ] && same_array && healthy ||
+        fail 'journal-only replay did not leave the expected clean volume'
+    thermal_ready || fail 'thermal readiness expired after journal-only replay'
+fi
+mount -t ext4 -o rw,noatime,errors=remount-ro "$array" "$data" || fail 'could not mount ext4 writable'
+view=$(mount_view 1) || fail 'unexpected mount after write transition'
+case "$view" in *' rw') ;; *) fail 'writable mount not confirmed' ;; esac
+same_array && healthy && write_options || fail 'array or ext4 write policy changed during transition'
+atomic_record "$rw_owner" "$sequence" "$device" "$uuid" "$fs_uuid" "${view%% *}" || fail 'could not confirm write ownership'
+if [ "$journal" = replay ]; then
+    unlink "$replay_pending" && sync || fail 'could not close the journal-only replay record'
+fi
+committed=1
+printf 'Revival RAID write: %s mounted writable at %s\n' "$uuid" "$data"

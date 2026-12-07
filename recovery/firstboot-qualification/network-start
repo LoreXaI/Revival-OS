@@ -1,0 +1,183 @@
+#!/bin/busybox sh
+set -uf
+umask 077
+export PATH=/bin:/sbin
+
+# The initramfs invokes this with an empty REVIVAL_FIXTURE_ROOT.
+root=${REVIVAL_FIXTURE_ROOT:-}
+bb=$root/bin/busybox
+run=$root/run
+net=$root/sys/class/net
+event=$root/etc/revival/network-event
+host_key=$root/etc/dropbear/host_key
+admin_key=$root/root/.ssh/authorized_keys
+client_pid= ssh_pid= current_ip= selected= mode= available=
+ssh_enabled=0
+. "$root/etc/revival/network-common"
+
+report() { printf 'REVIVAL_FIRSTBOOT_NETWORK %s\n' "$*"; }
+fail() { report "stop $1"; exit 1; }
+
+link_active() {
+    case " $available " in *" $1 "*) ;; *) return 1 ;; esac
+    [ -r "$net/$1/carrier" ] && IFS= read -r carrier < "$net/$1/carrier" && [ "$carrier" = 1 ]
+}
+
+report_port() {
+    mac=unknown carrier=unknown status=unknown
+    IFS= read -r mac < "$net/$1/address" || mac=unknown
+    IFS= read -r carrier < "$net/$1/carrier" || carrier=unknown
+    IFS= read -r status < "$net/$1/operstate" || status=unknown
+    device=$("$bb" readlink "$net/$1/device") || device=unknown
+    report "port=$1 mac=$mac link=$carrier operstate=$status device=$device"
+}
+
+stop_ssh() {
+    if [ -n "$ssh_pid" ]; then
+        kill "$ssh_pid" 2>/dev/null || :
+        wait "$ssh_pid" 2>/dev/null || :
+        ssh_pid=
+    fi
+    current_ip=
+}
+
+close_network() {
+    stop_ssh
+    if [ -n "$client_pid" ]; then
+        kill "$client_pid" 2>/dev/null || :
+        wait "$client_pid" 2>/dev/null || :
+        client_pid=
+    fi
+    "$bb" rm -f "$run/interface" "$run/interface.new" "$run/udhcpc.pid" "$run/dropbear.pid"
+    if [ -n "$selected" ]; then
+        "$bb" ifconfig "$selected" 0.0.0.0 up || :
+        selected=
+    fi
+}
+
+start_client() {
+    selected=$1 mode=$2
+    export REVIVAL_NETWORK_INTERFACE=$selected REVIVAL_NETWORK_PROTOCOL=$mode
+    case "$mode" in
+        dhcp)
+            "$bb" udhcpc -f -n -t 3 -T 2 -i "$selected" -s "$event" -p "$run/udhcpc.pid" &
+            ;;
+        link-local)
+            "$bb" zcip -f "$selected" "$event" &
+            ;;
+    esac
+    client_pid=$!
+}
+
+address_ready() {
+    link_active "$selected" && kill -0 "$client_pid" 2>/dev/null &&
+        [ -s "$run/interface" ] && read -r iface addr protocol extra < "$run/interface" &&
+        [ "$iface" = "$selected" ] && [ "$protocol" = "$mode" ] && [ -z "$extra" ] &&
+        unicast_ipv4 "$addr"
+}
+
+await_address() {
+    remaining=$1
+    while [ "$remaining" -gt 0 ]; do
+        address_ready && return 0
+        link_active "$selected" && kill -0 "$client_pid" 2>/dev/null || return 1
+        "$bb" sleep 1
+        remaining=$((remaining - 1))
+    done
+    address_ready
+}
+
+find_address() {
+    for pass in 1 2; do
+        for iface in eth0 eth1; do
+            link_active "$iface" || continue
+            report "dhcp attempt=$pass port=$iface"
+            start_client "$iface" dhcp
+            await_address 9 && return 0
+            close_network
+        done
+    done
+    if [ "$fallback_iface" = auto ]; then
+        fallback_iface=
+        for iface in eth0 eth1; do
+            if link_active "$iface"; then fallback_iface=$iface; break; fi
+        done
+    fi
+    if [ -n "$fallback_iface" ] && link_active "$fallback_iface"; then
+        report "link-local probe port=$fallback_iface"
+        start_client "$fallback_iface" link-local
+        await_address 20 && return 0
+        close_network
+    fi
+    return 1
+}
+
+if [ -s "$host_key" ] && [ -s "$admin_key" ]; then
+    ssh_enabled=1
+elif [ "${REVIVAL_P1_SSH_MANAGER:-}" != 1 ]; then
+    fail credentials-unprovisioned
+fi
+trap close_network EXIT
+trap 'exit 1' HUP INT TERM
+close_network
+fallback_iface=
+if [ -f "$root/etc/revival/link-local" ]; then
+    read -r fallback_iface extra < "$root/etc/revival/link-local" || fail link-local-policy
+    case "$fallback_iface:$extra" in eth0:|eth1:) ;; *) fail link-local-policy ;; esac
+elif [ "${REVIVAL_P1_SSH_MANAGER:-}" = 1 ]; then
+    fallback_iface=auto
+fi
+
+"$bb" ifconfig lo 127.0.0.1 up || fail loopback
+for iface in eth0 eth1; do
+    [ -d "$net/$iface" ] || continue
+    if "$bb" ifconfig "$iface" 0.0.0.0 up; then
+        available="$available $iface"
+    else
+        report "interface-up-failed port=$iface"
+    fi
+done
+for delay in 1 2 3 4 5 6; do
+    link_active eth0 || link_active eth1 || { "$bb" sleep 1; continue; }
+    break
+done
+for iface in eth0 eth1; do
+    [ -d "$net/$iface" ] && report_port "$iface"
+done
+find_address || fail ipv4-unavailable
+
+if [ "$ssh_enabled" -eq 1 ]; then
+    # Linux 6.12 blocks reads of /dev/random until the kernel CRNG is ready.
+    report entropy-wait
+    [ -c "$root/dev/random" ] && [ -c "$root/dev/null" ] || fail random-device
+    "$bb" timeout -s TERM -k 2 35 "$bb" dd if="$root/dev/random" of="$root/dev/null" bs=1 count=1 \
+        2>/dev/null || fail entropy-unavailable
+    report entropy-ready
+fi
+
+while link_active "$selected" && kill -0 "$client_pid" 2>/dev/null; do
+    if address_ready; then
+        if [ "$addr" != "$current_ip" ]; then
+            stop_ssh
+            current_ip=$addr
+            if [ "$ssh_enabled" -eq 0 ]; then
+                report "address port=$selected address=$current_ip mode=$mode ssh=unprovisioned"
+                continue
+            elif [ "${REVIVAL_P1_SSH_MANAGER:-}" = 1 ] &&
+                [ -x "$root/usr/libexec/revival/remote-access" ]; then
+                "$root/usr/libexec/revival/remote-access" supervise "$current_ip" &
+            else
+                "$root/sbin/dropbear" -F -E -s -j -k -p "$current_ip:2222" -r "$host_key" \
+                    -P "$run/dropbear.pid" &
+            fi
+            ssh_pid=$!
+            report "listener port=$selected address=$current_ip mode=$mode"
+        elif [ "$ssh_enabled" -eq 1 ] && ! kill -0 "$ssh_pid" 2>/dev/null; then
+            fail ssh-exited
+        fi
+    else
+        stop_ssh
+    fi
+    "$bb" sleep 1
+done
+fail link-or-client-lost

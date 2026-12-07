@@ -1,0 +1,165 @@
+Revival Media: pin HTTP and SSDP to the explicitly selected LAN interface.
+
+--- a/minidlna.c
++++ b/minidlna.c
+@@ -114,6 +114,9 @@
+ 	int i = 1;
+ 	struct sockaddr_in listenname;
+ 
++	if (n_lan_addr != 1 || !lan_addr[0].addr.s_addr || !lan_addr[0].mask.s_addr)
++		return -1;
++
+ 	/* Initialize client type cache */
+ 	memset(&clients, 0, sizeof(struct client_cache_s));
+ 
+@@ -130,7 +133,7 @@
+ 	memset(&listenname, 0, sizeof(struct sockaddr_in));
+ 	listenname.sin_family = AF_INET;
+ 	listenname.sin_port = htons(port);
+-	listenname.sin_addr.s_addr = htonl(INADDR_ANY);
++	listenname.sin_addr = lan_addr[0].addr;
+ 
+ 	if (bind(s, (struct sockaddr *)&listenname, sizeof(struct sockaddr_in)) < 0)
+ 	{
+@@ -166,7 +169,15 @@
+ 	}
+ 	else
+ 	{
+-		struct upnphttp * tmp = 0;
++		struct upnphttp *tmp;
++
++		if (n_lan_addr != 1 || !lan_addr[0].mask.s_addr ||
++		    (clientname.sin_addr.s_addr & lan_addr[0].mask.s_addr) !=
++		    (lan_addr[0].addr.s_addr & lan_addr[0].mask.s_addr))
++		{
++			close(shttp);
++			return;
++		}
+ 		DPRINTF(E_DEBUG, L_GENERAL, "HTTP connection from %s:%d\n",
+ 			inet_ntoa(clientname.sin_addr),
+ 			ntohs(clientname.sin_port) );
+@@ -1154,7 +1165,7 @@
+ 		start_monitor();
+ #endif
+ 
+-	smonitor = OpenAndConfMonitorSocket();
++	smonitor = -1;
+ 	if (smonitor > 0)
+ 	{
+ 		monev = (struct event ){ .fd = smonitor, .rdwr = EVENT_READ, .process = ProcessMonitorEvent };
+@@ -1163,17 +1174,13 @@
+ 
+ 	sssdp = OpenAndConfSSDPReceiveSocket();
+ 	if (sssdp < 0)
+-	{
+-		DPRINTF(E_INFO, L_GENERAL, "Failed to open socket for receiving SSDP. Trying to use MiniSSDPd\n");
+-		reload_ifaces(0);	/* populate lan_addr[0].str */
+-		if (SubmitServicesToMiniSSDPD(lan_addr[0].str, runtime_vars.port) < 0)
+-			DPRINTF(E_FATAL, L_GENERAL, "Failed to connect to MiniSSDPd. EXITING");
+-	}
+-	else
+-	{
+-		ssdpev = (struct event ){ .fd = sssdp, .rdwr = EVENT_READ, .process = ProcessSSDPRequest };
+-		event_module.add(&ssdpev);
+-	}
++		DPRINTF(E_FATAL, L_GENERAL, "Could not open the SSDP multicast listener\n");
++	ssdpev = (struct event ){ .fd = sssdp, .rdwr = EVENT_READ, .process = ProcessSSDPRequest };
++	event_module.add(&ssdpev);
++
++	if (!runtime_vars.ifaces[0] || runtime_vars.ifaces[1])
++		DPRINTF(E_FATAL, L_GENERAL, "Revival Media requires one selected interface\n");
++	reload_ifaces(0);
+ 
+ 	/* open socket for HTTP connections. */
+ 	shttpl = OpenAndConfHTTPSocket(runtime_vars.port);
+@@ -1215,7 +1222,6 @@
+ 	}
+ #endif
+ 
+-	reload_ifaces(0);	/* sends SSDP notifies */
+ 	lastnotifytime = timeofday;
+ 
+ 	/* main loop */
+--- a/minissdp.c
++++ b/minissdp.c
+@@ -108,8 +108,14 @@
+ 	if (setsockopt(s, SOL_SOCKET, SO_REUSEADDR, &i, sizeof(i)) < 0)
+ 		DPRINTF(E_WARN, L_SSDP, "setsockopt(udp, SO_REUSEADDR): %s\n", strerror(errno));
+ #ifdef __linux__
+-	if (setsockopt(s, IPPROTO_IP, IP_PKTINFO, &i, sizeof(i)) < 0)
+-		DPRINTF(E_WARN, L_SSDP, "setsockopt(udp, IP_PKTINFO): %s\n", strerror(errno));
++	int multicast_all = 0;
++	if (setsockopt(s, IPPROTO_IP, IP_PKTINFO, &i, sizeof(i)) < 0)
++	{
++		DPRINTF(E_ERROR, L_SSDP, "Could not restrict SSDP multicast: %s\n", strerror(errno));
++		close(s);
++		return -1;
++	}
++	(void)setsockopt(s, IPPROTO_IP, IP_MULTICAST_ALL, &multicast_all, sizeof(multicast_all));
+ #endif
+ 	memset(&sockname, 0, sizeof(struct sockaddr_in));
+ 	sockname.sin_family = AF_INET;
+@@ -328,7 +334,7 @@
+ }
+ 
+ static void
+-ParseUPnPClient(char *location)
++ParseUPnPClient(char *location, struct in_addr peer)
+ {
+ 	char buf[8192];
+ 	struct sockaddr_in dest;
+@@ -358,7 +364,7 @@
+ 	}
+ 
+ 	memset(&dest, '\0', sizeof(dest));
+-	if (!inet_aton(addr, &dest.sin_addr))
++	if (!inet_aton(addr, &dest.sin_addr) || dest.sin_addr.s_addr != peer.s_addr)
+ 		return;
+ 	/* Check if the client is already in cache */
+ 	dest.sin_family = AF_INET;
+@@ -529,6 +535,25 @@
+ 		DPRINTF(E_ERROR, L_SSDP, "recvfrom(udp): %s\n", strerror(errno));
+ 		return;
+ 	}
++	if (n < 8 || sendername.sin_family != AF_INET || n_lan_addr != 1 ||
++	    !lan_addr[0].mask.s_addr ||
++	    (sendername.sin_addr.s_addr & lan_addr[0].mask.s_addr) !=
++	    (lan_addr[0].addr.s_addr & lan_addr[0].mask.s_addr))
++		return;
++#ifdef __linux__
++	struct cmsghdr *received;
++	for (received = CMSG_FIRSTHDR(&mh); received; received = CMSG_NXTHDR(&mh, received))
++	{
++		if (received->cmsg_level != IPPROTO_IP || received->cmsg_type != IP_PKTINFO ||
++		    received->cmsg_len < CMSG_LEN(sizeof(struct in_pktinfo)))
++			continue;
++		const struct in_pktinfo *pi = (const struct in_pktinfo *)CMSG_DATA(received);
++		if (pi->ipi_ifindex == lan_addr[0].ifindex)
++			break;
++	}
++	if (!received)
++		return;
++#endif
+ 	bufr[n] = '\0';
+ 	n -= 2;
+ 
+@@ -595,7 +620,7 @@
+ 					return;
+ 				}
+ 			}
+-			ParseUPnPClient(loc);
++			ParseUPnPClient(loc, sendername.sin_addr);
+ 		}
+ 	}
+ 	else if (memcmp(bufr, "M-SEARCH", 8) == 0)
+--- a/getifaddr.c
++++ b/getifaddr.c
+@@ -151,7 +151,7 @@
+ 		if (ioctl(s, SIOCGIFNETMASK, ifr) < 0)
+ 			continue;
+ 		memcpy(&addr, &(ifr->ifr_addr), sizeof(addr));
+-		memcpy(&lan_addr[n_lan_addr].mask, &addr.sin_addr, sizeof(addr));
++		lan_addr[n_lan_addr].mask = addr.sin_addr;
+ 		lan_addr[n_lan_addr].ifindex = if_nametoindex(ifr->ifr_name);
+ 		lan_addr[n_lan_addr].snotify = OpenAndConfSSDPNotifySocket(&lan_addr[n_lan_addr]);
+ 		if (lan_addr[n_lan_addr].snotify >= 0)

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accedi · Revival OS</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/settings.css">
+  <link rel="stylesheet" href="/login.css">
+  <script src="/login.js" defer></script>
+</head>
+<body class="revival-dashboard revival-login">
+  <main class="login-panel">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span><b>REVIVAL</b><small>OS</small></span>
+    </div>
+    <h1>Accedi al NAS</h1>
+    <form id="login-form" method="post" action="/api/session?action=login">
+      <fieldset id="login-fields" disabled>
+        <label>Nome utente
+          <input name="username" autocomplete="username" maxlength="32" required autofocus>
+        </label>
+        <label>Password
+          <input name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="button primary" type="submit">Accedi</button>
+      </fieldset>
+    </form>
+    <p id="login-report" class="action-message" role="status"></p>
+  </main>
+</body>
+</html>

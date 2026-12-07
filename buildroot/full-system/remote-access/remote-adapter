@@ -1,0 +1,49 @@
+#!/bin/sh
+set -eu
+domain=remote
+directory=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+. "$directory/../platform.sh"
+
+helper=/usr/libexec/revival/remote-access
+policy=$state/remote-telnet
+
+validate() {
+    case "$enabled" in true|false) ;; *) config_invalid 'Booleano Telnet non valido.' ;; esac
+    case "$port" in ""|0*|*[!0-9]*) config_invalid 'Porta Telnet non valida.' ;; esac
+    [ "${#port}" -le 5 ] && [ "$port" -ge 1024 ] && [ "$port" -le 65535 ] ||
+        config_invalid 'La porta Telnet deve essere tra 1024 e 65535.'
+}
+
+read_policy() {
+    require_state
+    enabled=false port=2323
+    if policy_present "$policy"; then
+        record=$(single_policy_line "$policy" 16) || exit 1
+        enabled=${record%% *} port=${record#* }
+        validate
+        [ "$record" = "$enabled $port" ] || config_fail 'Formato nativo Telnet non valido.'
+    fi
+}
+
+candidate() {
+    records=$(config_records telnet_enabled telnet_port) || config_invalid 'Impostazioni Telnet non valide.'
+    enabled=$(printf '%s\n' "$records" | sed -n '1p')
+    port=$(printf '%s\n' "$records" | sed -n '2p')
+    validate
+    [ "$port" -ne 2222 ] && [ "$port" -ne 8443 ] ||
+        config_invalid 'Le porte 2222 e 8443 sono riservate a SSH di soccorso e al pannello.'
+}
+
+emit() { printf 'telnet_enabled\t%s\ntelnet_port\t%s\n' "$enabled" "$port"; }
+
+case "${1:-}" in
+    read) read_policy; emit ;;
+    validate) candidate ;;
+    apply)
+        read_policy
+        emit | expect_native
+        candidate
+        "$helper" telnet-configure "$enabled" "$port"
+        ;;
+    *) config_fail 'Azione Telnet non valida.' ;;
+esac

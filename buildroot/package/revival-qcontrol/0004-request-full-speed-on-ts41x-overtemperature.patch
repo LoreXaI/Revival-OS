@@ -1,0 +1,34 @@
+qcontrol: request full fan speed immediately on TS-41x overtemperature
+
+Use the existing full-speed threshold above 65 degrees for every valid
+sample. The previous profile started at high speed and moved only one
+step per sample from lower states, even above that threshold. Preserve
+the existing hysteresis when temperatures fall.
+
+Upstream: local TS-41x policy correction
+
+--- a/examples/ts41x.lua
++++ b/examples/ts41x.lua
+@@ -209,14 +209,19 @@
+ --    - - < 32 < - - - < 35 < - - - < 45 < - - - < 55 < - - -
+ function temp( temp )
+ 	logtemp(temp)
++	if temp > 65 then
++		if last_fan_setting ~= "full" then
++			setfan(temp, "full")
++		end
++		return
++	end
++
+ 	if last_fan_setting == "full" then
+ 		if temp < 55 then
+ 			setfan(temp, "high")
+ 		end
+ 	elseif last_fan_setting == "high" then
+-		if temp > 65 then
+-			setfan(temp, "full")
+-		elseif temp < 45 then
++		if temp < 45 then
+ 			setfan(temp, "medium")
+ 		end
+ 	elseif last_fan_setting == "medium" then

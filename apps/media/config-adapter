@@ -1,0 +1,54 @@
+#!/bin/sh
+set -eu
+umask 077
+export LC_ALL=C PATH=/usr/sbin:/usr/bin:/sbin:/bin
+. /usr/lib/revival/config-data-policy.sh
+. /usr/lib/revival/media-config-policy.sh
+
+cfg_files=$media_settings
+service=/usr/sbin/revival-media
+
+cfg_stop() {
+    if [ "$mode" = running ]; then "$service" stop >/dev/null; fi
+}
+
+cfg_restart_old() {
+    if [ "$mode" = running ]; then "$service" start >/dev/null; fi
+}
+
+cfg_restart_new() {
+    if [ "$enabled" = true ]; then cfg_restart_old; fi
+}
+
+case "${1:-}:$#" in read:1|validate:1|apply:1) ;; *) exit 2 ;; esac
+cfg_start
+media_config_directory "$cfg_state" existing || policy_error 'Directory di configurazione non valida.'
+cfg_snapshot "$cfg_files"
+media_read "$cfg_work/old/1" "$cfg_work/native_values" ||
+    { policy_error 'Configurazione nativa Revival Media non valida.'; exit 1; }
+if [ "$1" = read ]; then
+    cfg_revision
+    if [ -f "$cfg_work/old/1" ]; then
+        cat "$cfg_work/old/1"
+    else
+        cat "$media_defaults"
+    fi
+    exit
+fi
+
+cfg_input "$media_fields"
+media_load "$cfg_work/values" ||
+    policy_invalid 'Verifica nome, volume, sottocartella, porta e politica di indicizzazione.'
+reserved=$(policy_torrent_web_ports) || policy_error 'Porte amministrative non verificabili.'
+for port_number in 2049 2222 8443 9443 14712 14713 $reserved; do
+    if [ "$port" -eq "$port_number" ]; then policy_invalid 'La porta è riservata.'; fi
+done
+if [ "$enabled" = true ] && ! media_volume_identity "$library_root" >/dev/null 2>&1; then
+    policy_invalid media_volume_unavailable
+fi
+[ "$1" = apply ] || exit 0
+media_config_directory "$cfg_state" || policy_error 'Directory di configurazione non disponibile.'
+cp -- "$cfg_work/input" "$cfg_work/new/1"
+mode=$("$service" config-active) || [ "$?" -eq 3 ] || exit 1
+case "$mode" in ''|running) ;; *) exit 1 ;; esac
+cfg_apply

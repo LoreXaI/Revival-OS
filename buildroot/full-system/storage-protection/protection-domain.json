@@ -1,0 +1,12 @@
+{
+  "title": "Protezione storage",
+  "description": "Revival aumenta la ventilazione e riduce il carico quando i sensori confermano una temperatura anomala. Applica le impostazioni per renderle operative.",
+  "fields": [
+    {"key":"automatic_shutdown","type":"boolean","label":"Arresto protettivo automatico","description":"Richiede due campioni SMART distinti e recenti sopra soglia sullo stesso disco."},
+    {"key":"critical_temperature","type":"integer","min":45,"max":60,"label":"Soglia critica predefinita (°C)","description":"La ventilazione aumenta 10 °C prima e la sospensione delle attività intensive scatta 5 °C prima."},
+    {"key":"drive_1","type":"string","max_length":71,"label":"Soglia specifica disco 1","description":"Incolla l’ID riportato nei dettagli SMART, seguito da : e dalla soglia in °C. Usa - per il valore predefinito."},
+    {"key":"drive_2","type":"string","max_length":71,"label":"Soglia specifica disco 2"},
+    {"key":"drive_3","type":"string","max_length":71,"label":"Soglia specifica disco 3"},
+    {"key":"drive_4","type":"string","max_length":71,"label":"Soglia specifica disco 4"}
+  ]
+}

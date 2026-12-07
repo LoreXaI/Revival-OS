@@ -1,0 +1,58 @@
+#!/bin/sh
+set -eu
+umask 077
+
+# Everything here runs as the dedicated UID inside the jail.
+bb=/bin/busybox
+native=/state/amule.conf
+previous=/dev/null
+if [ -e "$native" ] || [ -L "$native" ]; then
+    [ -f "$native" ] && [ ! -L "$native" ] && [ "$("$bb" wc -c <"$native")" -le 1048576 ]
+    previous=$native
+fi
+scratch=$("$bb" mktemp /state/.amule-conf.XXXXXXXX)
+trap '"$bb" rm -f -- "$scratch"' EXIT
+"$bb" awk '
+    function section(line) { return substr(line, 2, length(line)-2) }
+    function key(line, out) { out=line; sub(/[[:space:]]*=.*/, "", out); return out }
+    function flush(group, j) {
+        if (!(group in written)) {
+            for (j=1; j<=count[group]; j++) print setting[group,j]
+            written[group]=1
+        }
+    }
+    FILENAME=="/etc/managed-amule.conf" {
+        if ($0 ~ /^\[.+\]$/) { managed_group=section($0); order[++groups]=managed_group }
+        else if ($0 ~ /=/) {
+            known[managed_group,key($0)]=1
+            setting[managed_group,++count[managed_group]]=$0
+        }
+        next
+    }
+    /^\[.+\]$/ { flush(current); current=section($0); print; next }
+    !((current,key($0)) in known) { print }
+    END {
+        flush(current)
+        for (i=1; i<=groups; i++) {
+            current=order[i]
+            if (!(current in written)) { print "[" current "]"; flush(current) }
+        }
+    }
+' /etc/managed-amule.conf "$previous" > "$scratch"
+"$bb" mv -fT -- "$scratch" "$native"
+
+write_policy() {
+    scratch=$("$bb" mktemp "/state/.$1.XXXXXXXX")
+    "$bb" cat "/etc/$1" > "$scratch"
+    "$bb" mv -fT -- "$scratch" "/state/$1"
+}
+write_policy allowed-remote-dirs.dat
+write_policy shareddir.dat
+write_policy shareddir-explicit.dat
+write_policy shareddir-recursive.dat
+for blocked in /state/Incoming /state/Temp; do
+    if [ ! -e "$blocked" ] && [ ! -L "$blocked" ]; then "$bb" mkdir -m 0700 "$blocked"; fi
+    [ -d "$blocked" ] && [ ! -L "$blocked" ]
+done
+"$bb" cp /etc/amuleapi.conf /api-state/amuleapi.conf
+"$bb" chmod 0600 /api-state/amuleapi.conf

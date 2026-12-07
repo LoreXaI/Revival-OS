@@ -1,0 +1,51 @@
+--- a/src/core/download_list.cc
++++ b/src/core/download_list.cc
+@@ -611,13 +611,16 @@
+ static bool
+ hash_on_completion(Download* download) {
+   const rpc::target_type target = rpc::make_target(download);
+-  if (!rpc::call_command("d.custom", "revival_replaces", target).as_string().empty())
++  const std::string policy = rpc::call_command("d.custom", "revival_completion", target).as_string();
++  if (policy == "standard")
++    return false;
++  if (!policy.empty() && policy != "inherit")
+     return true;
+ 
+-  const std::string policy = rpc::call_command("d.custom", "revival_completion", target).as_string();
+-  if (policy.empty() || policy == "inherit")
+-    return rpc::call_command_value("pieces.hash.on_completion");
+-  return policy != "standard";
++  // Older in-place sessions inherited the full completion scan.
++  return !rpc::call_command("d.custom", "revival_replaces", target).as_string().empty() ||
++         !rpc::call_command("d.custom", "revival_hold", target).as_string().empty() ||
++         rpc::call_command_value("pieces.hash.on_completion");
+ }
+ 
+ void
+--- a/src/core/manager.cc
++++ b/src/core/manager.cc
+@@ -468,9 +468,9 @@
+     if ((*itr)->is_hash_checking() || (*itr)->is_hash_failed())
+       continue;
+ 
+-    bool tryQuick =
+-      rpc::call_command_value("d.hashing", rpc::make_target(*itr)) == Download::variable_hashing_initial &&
+-      (*itr)->download()->file_list()->bitfield()->empty();
++    const int64_t hashing = rpc::call_command_value("d.hashing", rpc::make_target(*itr));
++    bool tryQuick = hashing == Download::variable_hashing_initial &&
++                    (*itr)->download()->file_list()->bitfield()->empty();
+ 
+     if (!tryQuick && foundHashing)
+       continue;
+@@ -482,7 +482,10 @@
+       // hash start, and unallocated on close, we know that if it it
+       // not empty then we have already loaded any existing resume
+       // data.
+-      if ((*itr)->download()->file_list()->bitfield()->empty())
++      // A restored full recheck can coexist with an older progress sidecar.
++      // Only an ordinary initial check is eligible to trust resume bits.
++      if (hashing == Download::variable_hashing_initial &&
++          (*itr)->download()->file_list()->bitfield()->empty())
+         torrent::resume_load_progress(*(*itr)->download(), (*itr)->download()->bencode()->get_key("libtorrent_resume"));
+ 
+       if (tryQuick) {

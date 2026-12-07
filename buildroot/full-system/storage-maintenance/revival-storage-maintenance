@@ -1,0 +1,682 @@
+#!/bin/sh
+# The cron tick supervises device-native background jobs and never wakes a disk.
+set -eu
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+umask 077
+
+run=/run
+sys=/sys
+dev=/dev
+proc=/proc
+state=/var/lib/revival-state
+runtime=$run/revival-storage-maintenance
+journal=$state/storage-maintenance-journal
+events=/usr/libexec/revival/storage-event
+
+case "$#:${1:-}" in
+    1:status) exec cat "$runtime/status.json" ;;
+    1:start|1:stop|1:tick) action=$1 ;;
+    *) printf '%s\n' 'Usage: revival-storage-maintenance {start|stop|tick|status}' >&2; exit 2 ;;
+esac
+[ "$(id -u)" = 0 ] || exit 1
+
+. /usr/lib/revival/storage-topology.sh
+. /usr/lib/revival/storage-settings.sh
+. /usr/lib/revival/storage-smart.sh
+storage_guard() { return 1; }
+if [ -r /usr/lib/revival/storage-protection.sh ]; then
+    . /usr/lib/revival/storage-protection.sh
+fi
+
+number() {
+    case "$1" in ''|0[0-9]*|*[!0-9]*) return 1 ;; esac
+    [ "${#1}" -le 18 ]
+}
+job_name() {
+    case "$1" in smart-short|smart-long|raid-check) return 0 ;; esac
+    return 1
+}
+result_name() {
+    case "$1" in passed|failed|mismatch|unverified|interrupted) return 0 ;; esac
+    return 1
+}
+private_dir() {
+    [ -d "$1" ] && [ ! -L "$1" ] &&
+        ls -ldn -- "$1" | awk '$1=="drwx------" && $3==0 && $4==0 {ok=1} END {exit !ok}'
+}
+private_file() {
+    [ -f "$1" ] && [ ! -L "$1" ] &&
+        ls -ldn -- "$1" | awk '$1=="-rw-------" && $2==1 && $3==0 && $4==0 && $5<=256 {ok=1} END {exit !ok}'
+}
+
+[ ! -L "$runtime" ] || exit 1
+mkdir -p -m 0755 "$runtime"
+ls -ldn -- "$runtime" | awk '$1=="drwxr-xr-x" && $3==0 && $4==0 {ok=1} END {exit !ok}'
+exec 8>"$runtime/lock"
+if [ "$action" = stop ]; then
+    : > "$runtime/stopping"
+    let_count=0
+    while ! flock -n 8; do
+        [ "$let_count" -lt 60 ] || exit 1
+        sleep 1
+        let_count=$((let_count + 1))
+    done
+else
+    flock -n 8 || exit 0
+    if [ "$action" = start ]; then rm -f -- "$runtime/stopping"; fi
+    [ ! -e "$runtime/stopping" ] || exit 0
+fi
+
+last=null missed=null next=null next_job=null deadline=null queue=
+publish() {
+    local status=$1 job=${2:-} reason=${3:-} job_json=null reason_json=null temporary
+    [ -z "$job" ] || { job_name "$job" && job_json="\"$job\""; } || return 1
+    case "$reason" in
+        '') ;;
+        standby|busy|network|load|identity|clock|policy|state|unsupported|readonly|stopping|settling|storage_layout|storage_protection) reason_json="\"$reason\"" ;;
+        *) return 1 ;;
+    esac
+    temporary=$(mktemp "$runtime/status.XXXXXX") || return 1
+    if printf '{"schema":1,"status":"%s","job":%s,"last":%s,"reason":%s,"next":%s,"next_job":%s,"deadline":%s,"missed":%s,"queued":[%s]}\n' \
+        "$status" "$job_json" "$last" "$reason_json" "$next" "$next_job" "$deadline" "$missed" "$queue" > "$temporary" &&
+        chmod 0644 "$temporary" && mv -fT -- "$temporary" "$runtime/status.json"; then
+        return 0
+    fi
+    rm -f -- "$temporary"
+    return 1
+}
+
+notice() {
+    if [ -x "$events" ]; then "$events" "$1" "$2" "$3" 8>&- 9>&- || :; fi
+}
+save_line() {
+    local temporary
+    temporary=$(mktemp "$journal/.journal.XXXXXX") || return 1
+    if printf '%s\n' "$2" > "$temporary" && mv -fT -- "$temporary" "$1"; then return 0; fi
+    rm -f -- "$temporary"
+    return 1
+}
+sync_journal() {
+    /usr/libexec/revival/storage-maintenance-sync 8>&- 9>&-
+}
+make_last() {
+    local suffix=''
+    job_name "$1" && result_name "$2" && number "$3" || return 1
+    if [ "$4" != '-' ]; then
+        number "$4" || return 1
+        suffix=",\"mismatches\":$4"
+    fi
+    last=$(printf '{"job":"%s","result":"%s","time":%s%s}' "$1" "$2" "$3" "$suffix")
+}
+load_last() {
+    local old_job result stamp sectors extra
+    [ -e "$journal/last" ] || [ -L "$journal/last" ] || return 0
+    private_file "$journal/last" && read -r old_job result stamp sectors extra < "$journal/last" &&
+        [ -z "$extra" ] && make_last "$old_job" "$result" "$stamp" "$sectors"
+}
+slot_name() {
+    case "$1" in
+        [2-9][0-9][0-9][0-9]-[0-9][0-9]) return 0 ;;
+    esac
+    return 1
+}
+current_boot() {
+    printf '%s\n' "$1" | grep -Eq '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$'
+}
+
+# The durable intent exists before the first command to the array or disk.
+save_active() {
+    save_line "$journal/active" "$job $slot $boot $array_id $disk_id0 $disk_id1 $role $phase $started $evidence" &&
+        sync_journal && printf '%s\n' "$job" > "$runtime/active"
+}
+load_active() {
+    local extra
+    private_file "$journal/active" &&
+        read -r job slot old_boot array_id disk_id0 disk_id1 role phase started evidence extra < "$journal/active" &&
+        [ -z "$extra" ] && job_name "$job" && slot_name "$slot" && current_boot "$old_boot" &&
+        number "$array_id" && number "$disk_id0" && number "$disk_id1" && number "$started" || return 1
+    case "$role:$phase:$evidence" in [01]:intent:no|[01]:running:yes|[01]:running:no|1:between:no) ;; *) return 1 ;; esac
+    [ "$job" != raid-check ] || [ "$role" = 0 ]
+}
+finish() {
+    local result=$1 sectors=${2:--}
+    save_line "$journal/last" "$job $result $stamp $sectors" &&
+        rm -f -- "$journal/active" && sync_journal &&
+        make_last "$job" "$result" "$stamp" "$sectors" &&
+        rm -f -- "$runtime/active" || return 1
+    if [ "$sectors" != '-' ] && [ "$sectors" != 0 ]; then
+        notice warning maintenance-mismatch "Verifica RAID con $sectors settori di mismatch."
+    elif [ "$result" = failed ]; then
+        notice warning maintenance-failed "Manutenzione storage $job non riuscita."
+    elif [ "$result" = interrupted ] || [ "$result" = unverified ]; then
+        notice info maintenance-incomplete "Esito manutenzione $job non confermato."
+    fi
+    publish idle
+}
+
+topology() {
+    raid_identity &&
+        [ "$(read_attribute "$md/level")" = raid1 ] &&
+        [ "$(read_attribute "$md/raid_disks")" = 2 ] &&
+        [ "$(read_attribute "$md/degraded")" = 0 ] || return 1
+    disk0=$(ata_member 0) && disk1=$(ata_member 1) && [ "$disk0" != "$disk1" ] || return 1
+    current_array=$(read_attribute "$array/diskseq")
+    id0=$(read_attribute "$disk0/diskseq")
+    id1=$(read_attribute "$disk1/diskseq")
+    number "$current_array" && number "$id0" && number "$id1"
+}
+same_topology() {
+    topology && [ "$array_id:$disk_id0:$disk_id1" = "$current_array:$id0:$id1" ]
+}
+array_writable() {
+    case "$(read_attribute "$md/array_state")" in clean|active|active-idle) ;; *) return 1 ;; esac
+    [ "$(read_attribute "$array/ro")" = 0 ] &&
+        awk -v device="$(read_attribute "$array/dev")" -v path="$array_mountpoint" '
+            $3==device && $4=="/" && $5==path && $6~/^rw(,|$)/ {ok=1}
+            END {exit !ok}
+        ' "$proc/self/mountinfo"
+}
+full_check_range() {
+    [ "$(read_attribute "$md/sync_min")" = 0 ] &&
+        [ "$(read_attribute "$md/sync_max")" = max ]
+}
+disk_counters() {
+    awk 'NR==1 && NF>=11 && $3~/^[0-9]+$/ && $7~/^[0-9]+$/ && $9~/^[0-9]+$/ && $9==0 { print $3 ":" $7; ok=1 }
+         END {exit !ok}' "$1/stat"
+}
+network_counters() {
+    local interface received sent
+    for interface in "$sys"/class/net/eth*; do
+        [ -d "$interface" ] || continue
+        received=$(read_attribute "$interface/statistics/rx_bytes")
+        sent=$(read_attribute "$interface/statistics/tx_bytes")
+        printf '%s %s %s\n' "${interface##*/}" "$received" "$sent"
+    done
+}
+quiet_network() {
+    # Aggregate RX and TX during the same 2s window as disk and CPU sampling.
+    printf '%s\n--\n%s\n' "$1" "$2" | awk -v limit="$((network_busy_mib_s * 2 * 1048576))" '
+        /^--$/ { after=1; next }
+        NF==0 { next }
+        NF!=3 || $2!~/^[0-9]+$/ || $3!~/^[0-9]+$/ || length($2)>20 || length($3)>20 { bad=1; next }
+        !after {
+            if ($1 in rx) bad=1
+            rx[$1]=$2; tx[$1]=$3; expected++
+            next
+        }
+        {
+            if (!($1 in rx) || $1 in seen || $2+0<rx[$1]+0 || $3+0<tx[$1]+0) bad=1
+            else moved+=($2-rx[$1])+($3-tx[$1])
+            seen[$1]=1; count++
+        }
+        END {exit (bad || !after || expected!=count || moved>=limit)}
+    '
+}
+cpu_counters() {
+    awk 'NR==1 && $1=="cpu" && NF>=9 {for(i=2;i<=9;i++) printf "%s%s", $i,(i==9?"\n":" "); ok=1}
+         NR==1 {exit}
+         END {exit !ok}' "$proc/stat"
+}
+quiet_cpu() {
+    # Guest time already appears in user and nice. I/O wait is not idle here.
+    printf '%s\n%s\n' "$1" "$2" | awk -v limit="$cpu_busy_percent" '
+        NF!=8 {bad=1; next}
+        {
+            for(i=1;i<=8;i++) {
+                if ($i!~/^[0-9]+$/ || length($i)>20) bad=1
+                if (NR==1) previous[i]=$i
+                else {
+                    delta=$i-previous[i]
+                    if (delta<0) bad=1
+                    total+=delta
+                    if (i==4) idle+=delta
+                }
+            }
+        }
+        END {exit (bad || NR!=2 || total<=0 || (total-idle)*100>=total*limit)}
+    '
+}
+quiet_load() {
+    local first second net_before cpu_before cpu_after
+    first=$(disk_counters "$disk0") && second=$(disk_counters "$disk1") || return 1
+    # The short drive self-test can share CPU and network load that leaves
+    # both disks quiet. Keep the system load gates for extended jobs.
+    if [ "$job" != smart-short ]; then
+        cpu_before=$(cpu_counters) || { reason=load; return 1; }
+        net_before=$(network_counters)
+    fi
+    sleep 2
+    [ "$first" = "$(disk_counters "$disk0")" ] && [ "$second" = "$(disk_counters "$disk1")" ] || return 1
+    [ "$job" != smart-short ] || return 0
+    if ! cpu_after=$(cpu_counters) || ! quiet_cpu "$cpu_before" "$cpu_after"; then reason=load; return 1; fi
+    if ! quiet_network "$net_before" "$(network_counters)"; then reason=network; return 1; fi
+}
+
+disk_power() {
+    local disk=$1 output rc=0
+    case "$(read_attribute "$disk/device/power/runtime_status")" in
+        suspended|suspending|resuming) printf standby; return 0 ;;
+    esac
+    output=$(storage_smart "$dev/${disk##*/}" 2>&1) || rc=$?
+    storage_smart_power "$rc" "$output" || printf unsupported
+}
+smart_status() {
+    local disk=$1 output rc=0 code
+    case "$(read_attribute "$disk/device/power/runtime_status")" in
+        suspended|suspending|resuming) printf standby; return 0 ;;
+    esac
+    output=$(storage_smart -H -c "$dev/${disk##*/}" 2>&1) || rc=$?
+    if [ "$(storage_smart_power "$rc" "$output")" = standby ]; then printf standby; return 0; fi
+    if [ "$rc" -ge 90 ] || [ "$((rc & 7))" -ne 0 ]; then printf unsupported; return 0; fi
+    if [ "$((rc & 8))" -ne 0 ] && printf '%s\n' "$output" |
+        grep -Eq '^SMART overall-health self-assessment test result: FAILED'; then
+        printf failed
+        return 0
+    fi
+    if [ "$((rc & 8))" -ne 0 ] || ! printf '%s\n' "$output" |
+        grep -Eq '^SMART overall-health self-assessment test result: PASSED$'; then
+        printf unsupported
+        return 0
+    fi
+    code=$(printf '%s\n' "$output" | awk '
+        /^Self-test execution status:/ {
+            code=$0; sub(/^[^(]*\([[:space:]]*/, "", code); sub(/\).*/, "", code)
+            if (code~/^[0-9]+$/ && code+0>=0 && code+0<=255) { print code+0; found++ }
+        }
+        END {exit !(found==1)}
+    ') || { printf unsupported; return 0; }
+    if [ "$code" -ge 240 ]; then
+        printf running
+    elif [ "$code" -lt 16 ]; then
+        printf passed
+    elif [ "$code" -lt 48 ]; then
+        printf interrupted
+    else
+        printf failed
+    fi
+}
+check_members() {
+    local first second probe=$1
+    first=$("$probe" "$disk0")
+    second=$("$probe" "$disk1")
+    case "$first:$second" in
+        *standby*) reason=standby; return 1 ;;
+        *unsupported*) reason=unsupported; return 1 ;;
+        *running*) reason=busy; return 1 ;;
+        *failed*) reason=identity; return 1 ;;
+    esac
+}
+preflight() {
+    if storage_guard && [ "$protect_maintenance" = 1 ]; then
+        reason=storage_protection
+        return 1
+    fi
+    reason=identity
+    same_topology || return 1
+    reason=busy
+    [ "$(read_attribute "$md/sync_action")" = idle ] && quiet_load || return 1
+    check_members disk_power || return 1
+    # Recheck before invoking a mutating native command. The non-waking
+    # SMART flag remains in effect if a drive spun down in the meantime.
+    [ "$(read_attribute "$md/sync_action")" = idle ] &&
+        disk_counters "$disk0" >/dev/null && disk_counters "$disk1" >/dev/null
+}
+start_smart() {
+    local output disk="$disk0"
+    [ "$role" = 0 ] || disk=$disk1
+    phase=intent evidence=no
+    save_active || return 1
+    if ! same_topology || [ "$(read_attribute "$md/sync_action")" != idle ]; then
+        finish interrupted
+        return
+    fi
+    output=$(storage_smart -t "${job#smart-}" "$dev/${disk##*/}" 2>&1) || {
+        if printf '%s\n' "$output" | grep -Eq '^Device is in (STANDBY(_Y)?|SLEEP) mode, exit\(90\)'; then
+            finish interrupted
+        else
+            finish unverified
+        fi
+        return
+    }
+    if ! printf '%s\n' "$output" | grep -Fq 'Testing has begun.'; then
+        finish unverified
+        return
+    fi
+    phase=running
+    if [ "$(smart_status "$disk")" = running ]; then evidence=yes; fi
+    save_active && publish running "$job"
+}
+poll_smart() {
+    local disk="$disk0" limit=2700 result
+    [ "$role" = 0 ] || disk=$disk1
+    [ "$job" = smart-short ] || limit=172800
+    if [ "$stamp" -lt "$started" ] || [ "$((stamp - started))" -ge "$limit" ]; then
+        finish interrupted
+    elif [ "$phase" = between ]; then
+        if preflight && check_members smart_status; then start_smart; else publish deferred "$job" "$reason"; fi
+    else
+        result=$(smart_status "$disk")
+        if [ "$phase" = intent ]; then
+            case "$result" in
+                running) publish deferred "$job" busy ;;
+                standby|unsupported) publish deferred "$job" "$result" ;;
+                *) finish unverified ;;
+            esac
+            return
+        fi
+        case "$result" in
+            running)
+                if [ "$evidence" != yes ]; then phase=running evidence=yes; save_active || return 1; fi
+                publish running "$job"
+                ;;
+            standby|unsupported)
+                publish deferred "$job" "$result"
+                ;;
+            failed|interrupted)
+                finish "$result"
+                ;;
+            passed)
+                if [ "$evidence" != yes ]; then
+                    finish unverified
+                elif [ "$role" = 1 ]; then
+                    finish passed
+                else
+                    role=1 phase=between evidence=no
+                    save_active && publish running "$job"
+                fi
+                ;;
+        esac
+    fi
+}
+start_check() {
+    # RAID1 check may rewrite a block if a member returns a read error.
+    # The opt-in is limited to the already verified writable array.
+    local prior_status next_status
+    if ! array_writable; then publish deferred "$job" readonly; return; fi
+    if ! full_check_range; then publish deferred "$job" unsupported; return; fi
+    phase=intent evidence=no
+    save_active || return 1
+    if ! same_topology || ! array_writable || ! full_check_range ||
+        [ "$(read_attribute "$md/sync_action")" != idle ]; then
+        finish interrupted
+        return
+    fi
+    prior_status=$(smart_status "$disk0")
+    next_status=$(smart_status "$disk1")
+    case "$prior_status:$next_status" in
+        passed:passed|interrupted:passed|passed:interrupted|interrupted:interrupted) ;;
+        *) finish interrupted; return ;;
+    esac
+    if ! printf '%s\n' check > "$md/sync_action"; then finish unverified; return; fi
+    phase=running
+    save_active && publish running "$job"
+}
+poll_check() {
+    local sync completed separator total sectors
+    sync=$(read_attribute "$md/sync_action")
+    if [ "$phase" = intent ]; then
+        if [ "$sync" = check ]; then publish deferred "$job" busy; else finish unverified; fi
+        return
+    fi
+    case "$sync" in
+        check)
+            if [ -r "$md/sync_completed" ] && read -r completed separator total < "$md/sync_completed" &&
+                number "$completed" && number "$total" && [ "$separator" = / ] &&
+                [ "$total" != 0 ] && [ "$completed" = "$total" ] && [ "$evidence" != yes ]; then
+                phase=running evidence=yes
+                save_active || return 1
+            fi
+            publish running "$job"
+            ;;
+        idle)
+            if [ "$(read_attribute "$md/last_sync_action")" != check ]; then finish unverified; return; fi
+            sectors=$(read_attribute "$md/mismatch_cnt")
+            if ! number "$sectors"; then finish unverified; return; fi
+            if [ "$sectors" != 0 ]; then
+                finish mismatch "$sectors"
+            elif [ "$evidence" = yes ]; then
+                finish passed "$sectors"
+            else
+                finish unverified "$sectors"
+            fi
+            ;;
+        '') publish deferred "$job" unsupported ;;
+        *) finish interrupted ;;
+    esac
+}
+stop_scheduler() {
+    local sync=''
+    if raid_identity; then sync=$(read_attribute "$md/sync_action"); fi
+    if [ ! -e "$journal/active" ] && [ ! -L "$journal/active" ]; then
+        [ "$sync" != check ]
+        return
+    fi
+    private_dir "$journal" && load_active || return 1
+    if [ "$job" = raid-check ] && [ "$old_boot" = "$boot" ] &&
+        [ "$sync" = check ]; then
+        # Do not stop an unrelated resync, repair or a check on a replacement
+        # array. An interrupted initiation is ambiguous and cannot own a check.
+        [ "$phase" = running ] && same_topology || return 1
+        printf '%s\n' idle > "$md/sync_action" || return 1
+        [ "$(read_attribute "$md/sync_action")" = idle ] || return 1
+    elif [ "$sync" = check ]; then
+        return 1
+    fi
+    finish interrupted
+}
+
+seen_slot() {
+    local seen_file=$journal/seen-$1 previous
+    [ -e "$seen_file" ] || [ -L "$seen_file" ] || return 1
+    private_file "$seen_file" || return 0
+    previous=$(read_attribute "$seen_file")
+    slot_name "$previous" || return 0
+    # A clock correction must not repeat an earlier scheduled test.
+    [ "$2" = "$previous" ] || [ "$2" \< "$previous" ]
+}
+render_missed() {
+    job_name "$1" && number "$2" && number "$3" || return 1
+    missed=$(printf '{"job":"%s","time":%s,"deadline":%s}' "$1" "$2" "$3")
+}
+load_missed() {
+    local missed_job missed_time missed_deadline extra
+    [ -e "$journal/missed" ] || [ -L "$journal/missed" ] || return 0
+    private_file "$journal/missed" &&
+        read -r missed_job missed_time missed_deadline extra < "$journal/missed" &&
+        [ -z "$extra" ] && render_missed "$missed_job" "$missed_time" "$missed_deadline"
+}
+retire_wait() {
+    local name=$1 enabled=$2 schedule=$3 file=$journal/wait-$1 old_slot end extra format old_schedule
+    [ -e "$file" ] || [ -L "$file" ] || return 0
+    private_file "$file" && read -r old_slot end extra < "$file" &&
+        [ -z "$extra" ] && slot_name "$old_slot" && number "$end" || return 1
+    if [ "$enabled" != true ] || seen_slot "$name" "$old_slot"; then
+        rm -f -- "$file"
+        return
+    fi
+    # Existing wait records store the UTC end time. A changed schedule must
+    # supersede that pending window without consuming the period.
+    format=+%d:%H
+    if [ "$name" = smart-short ]; then format=+%u:%H; fi
+    [ "$end" -ge 3600 ] || return 1
+    old_schedule=$(date -u -d "@$((end - 3600))" "$format") || return 1
+    if [ "$old_schedule" != "$schedule" ]; then
+        rm -f -- "$file"
+    elif [ "$stamp" -ge "$end" ]; then
+        save_line "$journal/missed" "$name $stamp $end" &&
+            save_line "$journal/seen-$name" "$old_slot" &&
+            rm -f -- "$file" && sync_journal && render_missed "$name" "$stamp" "$end" || return 1
+        notice warning maintenance-missed "Finestra manutenzione $name scaduta senza avvio."
+    fi
+}
+observe_window() {
+    local name=$1 period=$2 beginning=$3 ending=$(( $3 + 3600 )) file=$journal/wait-$1
+    if [ "$stamp" -lt "$beginning" ] || [ "$stamp" -ge "$ending" ] || seen_slot "$name" "$period"; then return 0; fi
+    if [ ! -e "$file" ] && [ ! -L "$file" ]; then
+        save_line "$file" "$period $ending" && sync_journal || return 1
+    fi
+    # A newer retained slot can follow a backward clock correction.
+    [ "$(read_attribute "$file")" = "$period $ending" ] || return 0
+    queue="${queue:+$queue,}{\"job\":\"$name\",\"deadline\":$ending}"
+    if [ -z "$candidate" ] || [ "$ending" -lt "$deadline" ]; then
+        candidate=$name candidate_slot=$period deadline=$ending
+    fi
+}
+set_next() {
+    if number "$2" && [ "$2" -gt "$stamp" ] && { [ "$next" = null ] || [ "$2" -lt "$next" ]; }; then
+        next=$2 next_job="\"$1\""
+    fi
+}
+plan_weekly() {
+    [ "$smart_short_enabled" = true ] || return 0
+    local beginning offset next_week
+    offset=$(((smart_short_weekday - weekday + 7) % 7))
+    beginning=$((stamp - stamp % 86400 + offset * 86400 + smart_short_hour * 3600))
+    if [ "$offset" = 0 ]; then observe_window smart-short "$week" "$beginning" || return 1; fi
+    next_week=$(date -u -d "@$beginning" +%G-%V) || return 1
+    if [ "$beginning" -le "$stamp" ] || seen_slot smart-short "$next_week"; then
+        beginning=$((beginning + 604800))
+    fi
+    set_next smart-short "$beginning"
+}
+plan_monthly() {
+    local name=$1 enabled=$2 day=$3 hour=$4 beginning month_index
+    [ "$enabled" = true ] || return 0
+    beginning=$(date -u -d "$month-$(printf '%02d' "$day") $(printf '%02d' "$hour"):00:00" +%s) || return 1
+    number "$beginning" || return 1
+    observe_window "$name" "$month" "$beginning" || return 1
+    if [ "$beginning" -le "$stamp" ] || seen_slot "$name" "$month"; then
+        month_index=${month#*-}
+        month_index=${month_index#0}
+        local next_year=$year
+        if [ "$month_index" = 12 ]; then
+            next_year=$((year + 1)) month_index=1
+        else
+            month_index=$((month_index + 1))
+        fi
+        beginning=$(date -u -d "$next_year-$(printf '%02d-%02d %02d' "$month_index" "$day" "$hour"):00:00" +%s) ||
+            return 1
+    fi
+    set_next "$name" "$beginning"
+}
+ready_after_quiet() {
+    local old_job old_slot old_deadline quiet_since extra file=$runtime/quiet
+    if private_file "$file" && read -r old_job old_slot old_deadline quiet_since extra < "$file" &&
+        [ -z "$extra" ] && [ "$old_job:$old_slot:$old_deadline" = "$job:$slot:$deadline" ] &&
+        number "$quiet_since" && [ "$uptime" -ge "$quiet_since" ]; then
+        [ "$((uptime - quiet_since))" -ge 300 ]
+    else
+        printf '%s %s %s %s\n' "$job" "$slot" "$deadline" "$uptime" > "$file" || return 1
+        return 1
+    fi
+}
+
+current_boot "$(read_attribute "$proc/sys/kernel/random/boot_id")" || { publish error '' identity; exit 1; }
+boot=$(read_attribute "$proc/sys/kernel/random/boot_id")
+clock=$(date -u '+%Y %G-%V %Y-%m %u %d %H %s')
+read -r year week month weekday monthday hour stamp extra <<EOF_CLOCK
+$clock
+EOF_CLOCK
+if [ "$action" != stop ]; then
+    hold=$state/storage-layout-hold
+    if [ -e "$hold" ] || [ -L "$hold" ]; then
+        publish deferred '' storage_layout
+        exit 0
+    fi
+    if ! load_storage_settings; then
+        publish error '' policy
+        exit 0
+    fi
+    read -r uptime idle_time < "$proc/uptime" || { publish deferred '' clock; exit 0; }
+    uptime=${uptime%%.*}
+    number "$uptime" || { publish deferred '' clock; exit 0; }
+    if [ ! -e "$journal" ] && [ ! -L "$journal" ] &&
+        [ "$smart_short_enabled:$smart_long_enabled:$raid_check_enabled" = false:false:false ]; then
+        publish disabled
+        exit 0
+    fi
+    [ -z "$extra" ] && number "$year" && [ "$year" -ge 2024 ] && slot_name "$week" &&
+        slot_name "$month" && number "$weekday" && number "$stamp" || { publish deferred '' clock; exit 0; }
+elif [ ! -e "$journal" ] && [ ! -L "$journal" ]; then
+    exec 9>"$run/revival-raid-startup.lock"
+    flock -n 9 || { publish deferred '' busy; exit 1; }
+    if raid_identity && [ "$(read_attribute "$md/sync_action")" = check ]; then
+        publish error '' stopping
+        exit 1
+    fi
+    publish disabled '' stopping
+    exit 0
+fi
+number "$stamp" || stamp=0
+/usr/sbin/revival-state require >/dev/null || { publish deferred '' state; [ "$action" != stop ]; exit; }
+if [ ! -e "$journal" ] && [ ! -L "$journal" ]; then
+    mkdir -m 0700 "$journal" || { publish error '' state; exit 1; }
+fi
+private_dir "$journal" && load_last && load_missed || { publish error '' state; exit 1; }
+lock_storage() {
+    exec 9>"$run/revival-raid-startup.lock"
+    flock -n 9
+}
+if [ "$action" = stop ]; then
+    lock_storage || { publish deferred '' busy; exit 1; }
+    stop_scheduler || { publish error '' stopping; exit 1; }
+    publish disabled '' stopping
+    exit 0
+fi
+candidate= candidate_slot=
+retire_wait raid-check "$raid_check_enabled" "$(printf '%02d:%02d' "$raid_check_day" "$raid_check_hour")" &&
+    retire_wait smart-long "$smart_long_enabled" "$(printf '%02d:%02d' "$smart_long_day" "$smart_long_hour")" &&
+    retire_wait smart-short "$smart_short_enabled" "$(printf '%d:%02d' "$smart_short_weekday" "$smart_short_hour")" &&
+    plan_weekly &&
+    plan_monthly smart-long "$smart_long_enabled" "$smart_long_day" "$smart_long_hour" &&
+    plan_monthly raid-check "$raid_check_enabled" "$raid_check_day" "$raid_check_hour" || { publish error '' state; exit 1; }
+active=no
+if [ -e "$journal/active" ] || [ -L "$journal/active" ]; then
+    active=yes
+    deadline=null
+    load_active || { publish error '' state; exit 1; }
+else
+    job=$candidate slot=$candidate_slot
+fi
+if [ -z "$job" ]; then
+    rm -f -- "$runtime/quiet"
+    if [ "$smart_short_enabled:$smart_long_enabled:$raid_check_enabled" = false:false:false ]; then
+        publish disabled
+    else
+        publish idle
+    fi
+    exit 0
+fi
+# A short observation may hold this lock. It is not a sample of busy disks.
+lock_storage || { publish deferred "$job" busy; exit 0; }
+if [ -e "$hold" ] || [ -L "$hold" ]; then publish deferred '' storage_layout; exit 0; fi
+if [ "$active" = yes ]; then
+    if [ "$old_boot" != "$boot" ] || ! same_topology; then
+        finish interrupted
+    elif [ "$job" = raid-check ]; then
+        poll_check
+    elif [ "$(read_attribute "$md/sync_action")" != idle ]; then
+        publish deferred "$job" busy
+    else
+        poll_smart
+    fi
+    exit
+fi
+
+defer_admission() {
+    rm -f -- "$runtime/quiet"
+    publish deferred "$job" "$1"
+    exit 0
+}
+if ! topology; then defer_admission identity; fi
+array_id=$current_array disk_id0=$id0 disk_id1=$id1
+if ! preflight; then defer_admission "$reason"; fi
+if [ "$job" = raid-check ] && ! array_writable; then defer_admission readonly; fi
+if [ "$job" = raid-check ] && ! full_check_range; then defer_admission unsupported; fi
+if ! ready_after_quiet; then publish deferred "$job" settling; exit 0; fi
+if [ "$job" != raid-check ] && ! check_members smart_status; then defer_admission "$reason"; fi
+save_line "$journal/seen-$job" "$slot"
+rm -f -- "$journal/wait-$job" "$runtime/quiet"
+deadline=null
+role=0 started=$stamp
+if [ "$job" = raid-check ]; then start_check; else start_smart; fi

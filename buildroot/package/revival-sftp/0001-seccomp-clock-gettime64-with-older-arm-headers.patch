@@ -1,0 +1,22 @@
+From: Revival OS maintainers
+Subject: [PATCH] seccomp: recognize clock_gettime64 with older ARM UAPI headers
+
+Revival's 32-bit ARM toolchain has Linux headers without the time64
+syscall names, while its glibc can call clock_gettime64 on a newer kernel.
+As a result the compiled OpenSSH filter omits its existing rule and the
+preauthentication process receives SIGSYS. The ARM EABI number is 403
+(arch/arm/tools/syscall.tbl). Supply the missing definition on that ABI.
+
+--- a/sandbox-seccomp-filter.c
++++ b/sandbox-seccomp-filter.c
+@@ -59,6 +59,10 @@
+ #include <elf.h>
+ 
+ #include <asm/unistd.h>
++#if defined(__arm__) && defined(__ARM_EABI__) && !defined(__NR_clock_gettime64)
++# define __NR_clock_gettime64 (__NR_SYSCALL_BASE + 403)
++#endif
++
+ #ifdef __s390__
+ #include <asm/zcrypt.h>
+ #endif

@@ -1,0 +1,6 @@
+#!/bin/sh
+case "$#:${1:-}" in
+    1:start) exec /usr/sbin/revival-discovery refresh ;;
+    1:stop) exec /usr/sbin/revival-discovery stop ;;
+    *) printf 'Usage: %s {start|stop}\n' "$0" >&2; exit 2 ;;
+esac

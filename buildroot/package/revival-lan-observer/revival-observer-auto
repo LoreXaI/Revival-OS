@@ -1,0 +1,164 @@
+#!/bin/sh
+# Own the autonomous native listener for the life of the current LAN address.
+set -efu
+umask 077
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+. /usr/lib/revival/web-access-policy.sh
+
+[ "$#" -eq 0 ] && [ "$(id -u)" = 0 ] && flock -n 7 || exit 2
+run=/run/revival-observer-service
+state=/var/lib/revival-state
+observer=$state/observer
+if [ -e "$observer" ]; then
+    selected_store=$(web_autonomous_store "$observer") || exit 1
+    observer=$selected_store
+fi
+certificate=/usr/libexec/revival-observer/web-certificate
+settings=/usr/sbin/revival-web-listener
+tls=/usr/sbin/revival-web-tls
+child=
+stage=
+
+report() {
+    printf '%s\n' "$1" > "$run/status.new"
+    mv -f -- "$run/status.new" "$run/status"
+}
+
+detach() {
+    rm -f -- "$run/endpoint" "$run/endpoint.new" "$run/tls-active" "$run/tls-active.new"
+    if [ -n "$child" ]; then
+        kill -TERM "$child" 2>/dev/null || :
+        wait "$child" 2>/dev/null || :
+        child=
+    fi
+}
+
+cleanup() {
+    detach
+    if [ -n "$stage" ]; then rm -r -- "$stage"; fi
+}
+trap cleanup EXIT
+trap 'exit 0' HUP INT TERM
+
+auto_identity() {
+    if [ -f "$observer/auto-port" ]; then
+        private_observer_file "$observer" 'drwx------' &&
+            private_observer_file "$observer/auto-port" '-rw-------' || return 1
+        for file in device-ca.key device-ca.crt server.key server.crt hostname; do
+            private_observer_file "$observer/$file" '-rw-------' || return 1
+        done
+        /usr/sbin/revival-accounts --published >/dev/null &&
+            "$certificate" auto-renew "$observer" "$address" "$label"
+        return "$?"
+    fi
+    # Existing provisioned policy or credentials belong to the owner.
+    [ ! -e "$observer" ] && [ ! -L "$observer" ] || return 1
+    stage=$(mktemp -d "$state/.observer.XXXXXXXX") || return 1
+    if ! "$certificate" auto-create "$stage" "$address" "$label"; then
+        rm -r -- "$stage"
+        stage=
+        return 1
+    fi
+    if [ ! -e "$state/accounts" ] && [ ! -L "$state/accounts" ]; then
+        if ! /usr/sbin/revival-accounts --initial-web-admin >/dev/null; then
+            rm -r -- "$stage"
+            stage=
+            return 1
+        fi
+    fi
+    if ! /usr/sbin/revival-accounts --published >/dev/null ||
+        ! printf '8443\n' > "$stage/auto-port" || ! sync -f "$stage" ||
+        ! mv -T -- "$stage" "$observer"; then
+        rm -r -- "$stage"
+        stage=
+        return 1
+    fi
+    stage=
+    sync -f "$observer"
+}
+
+listener_ready() {
+    awk -v endpoint="$socket" -v uid="$uid" '
+        $2==endpoint && $4=="0A" && $8==uid {found=1}
+        END {exit !found}
+    ' /proc/net/tcp
+}
+
+uid=$(id -u revival-web) && [ "$uid" -gt 0 ] || exit 1
+while [ ! -e "$run/stop" ]; do
+    if ! /usr/sbin/revival-state require >/dev/null 2>&1 ||
+        ! lease=$(web_current_lan) || [ "$(date -u +%Y)" -lt 2024 ]; then
+        report 'waiting for verified state, LAN address and system time'
+        sleep 2 7>&-
+        continue
+    fi
+    set -- $lease
+    device=$1 address=$2 network=$3
+    label=$(cat /proc/sys/kernel/hostname)
+    exec 9>"$state/.web-provision.lock"
+    if ! flock -n 9 || ! auto_identity; then
+        exec 9>&-
+        report 'native HTTPS waiting for account publication or local TLS identity'
+        sleep 5 7>&-
+        continue
+    fi
+    exec 9>&-
+    effective=$("$settings" effective "$device" "$address") || effective=
+    set -- $effective
+    if [ "$#" -ne 2 ] || ! web_bind_matches "$2" "$device" "$address"; then
+        report 'waiting for the selected HTTPS bind address or interface'
+        sleep 2 7>&-
+        continue
+    fi
+    port=$1
+    IFS= read -r alias < "$observer/hostname"
+    printf '%s\n' "$alias" | grep -Eq '^revival-[0-9a-f]{12}\.local$' || exit 1
+    tls_selection=$("$tls" effective "$address" "$port") || tls_selection=
+    set -- $tls_selection
+    if [ "$#" -ne 3 ]; then
+        report 'waiting for a usable local TLS identity'
+        sleep 2 7>&-
+        continue
+    fi
+    native_bundle=
+    if [ "$1" = imported ]; then native_bundle=$2; fi
+    tls_digest=$3
+    socket=$(printf '%s\n' "$address" | awk -F. -v port="$port" \
+        '{printf "%02X%02X%02X%02X:%04X\n",$4,$3,$2,$1,port}')
+    report 'starting'
+    REVIVAL_NATIVE_TLS_BUNDLE=$native_bundle /usr/sbin/revival-observer "$address" --state --auto "$network" "$port" &
+    child=$!
+    elapsed=0
+    while kill -0 "$child" 2>/dev/null && [ ! -e "$run/stop" ]; do
+        observed=$(web_current_lan) || break
+        IFS= read -r observed_label < /proc/sys/kernel/hostname || break
+        [ "$observed" = "$lease" ] && [ "$observed_label" = "$label" ] || break
+        if selected=$("$tls" observer-cycle "$device" "$address" "$observed_label"); then
+            [ "$selected" = "$effective $tls_digest" ] || break
+        else
+            [ "$?" -eq 75 ] || break
+            [ "$("$settings" effective "$device" "$address")" = "$effective" ] || break
+            selected=$("$tls" effective "$address" "$port") || break
+            [ "${selected##* }" = "$tls_digest" ] || break
+        fi
+        if [ "$elapsed" -ge 0 ]; then
+            if listener_ready; then
+                printf '%s %s %s\n' "$lease" "$port" "$alias" > "$run/endpoint.new"
+                chmod 0644 "$run/endpoint.new"
+                mv -f -- "$run/endpoint.new" "$run/endpoint"
+                printf '%s\n' "$tls_digest" > "$run/tls-active.new"
+                mv -f -- "$run/tls-active.new" "$run/tls-active"
+                report running
+                elapsed=-1
+            elif [ "$elapsed" -ge 10 ]; then
+                break
+            else
+                elapsed=$((elapsed + 1))
+            fi
+        fi
+        sleep 2 7>&-
+    done
+    detach
+    report 'waiting for a usable LAN listener'
+    [ -e "$run/stop" ] || sleep 2 7>&-
+done

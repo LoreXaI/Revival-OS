@@ -1,0 +1,86 @@
+--- a/qnap-pic.c
++++ b/qnap-pic.c
+@@ -64,6 +64,16 @@
+ 	return err;
+ }
+ 
++int qnap_serial_drain(void)
++{
++	int status;
++
++	do {
++		status = tcdrain(serial);
++	} while (status < 0 && errno == EINTR);
++	return status;
++}
++
+ static void *serial_poll(void *data)
+ {
+ 	qnap_serial_cb cb = data;
+--- a/qnap-pic.h
++++ b/qnap-pic.h
+@@ -24,6 +24,7 @@
+ int qnap_serial_open(char *device);
+ int qnap_serial_poll(qnap_serial_cb cb);
+ int qnap_serial_write(unsigned char *buf, int len);
++int qnap_serial_drain(void);
+ int qnap_serial_read(unsigned char *buf, int len);
+ 
+ enum {
+--- a/ts41x.c
++++ b/ts41x.c
+@@ -21,6 +21,7 @@
+ #include <lua.h>
+ #include <lualib.h>
+ #include <lauxlib.h>
++#include <stdlib.h>
+ #include <string.h>
+ #include <syslog.h>
+ #include <linux/input.h>
+@@ -70,12 +71,25 @@
+ 	return -1;
+ }
+ 
+-static int ts41x_init(int argc, const char **argv UNUSED)
++static int ts41x_fan_full(int argc, const char **argv)
++{
++	unsigned char byte = QNAP_PICCMD_FAN_FULL;
++
++	if (argc != 1 || strcmp(argv[0], "full") != 0)
++		return -1;
++
++	if (qnap_serial_write(&byte, 1) != 1)
++		return -1;
++	return qnap_serial_drain();
++}
++
++static int ts41x_init(int argc, const char **argv)
+ {
+ 	int err;
++	int fan_only = argc == 1 && strcmp(argv[0], "fan-only") == 0;
+ 
+-	if (argc > 0) {
+-		print_log(LOG_ERR, "ts41x: module takes no arguments");
++	if (argc > 0 && !fan_only) {
++		print_log(LOG_ERR, "ts41x: expected no arguments or fan-only");
+ 		return -1;
+ 	}
+ 
+@@ -83,6 +97,17 @@
+ 	if (err < 0)
+ 		return err;
+ 
++	/* The thermal checkpoint has one explicitly scoped operation. It
++	 * does not use the asynchronous PIC receiver or the generic commands. */
++	if (fan_only) {
++		if (atexit(qnap_serial_close) != 0) {
++			qnap_serial_close();
++			return -1;
++		}
++		return register_command("fanspeed", "Set the fan to full speed",
++					"fanspeed full\n", ts41x_fan_full);
++	}
++
+ 	err = qnap_register_commands(QNAP_PIC_FEATURE_POWERLED|
+ 				     QNAP_PIC_FEATURE_STATUSLED|
+ 				     QNAP_PIC_FEATURE_USBLED|

@@ -1,0 +1,176 @@
+--- a/src/data/hash_chunk.h
++++ b/src/data/hash_chunk.h
+@@ -38,6 +38,7 @@
+ #define LIBTORRENT_HASH_CHUNK_H
+ 
+ #include "torrent/exceptions.h"
++#include "torrent/hash_string.h"
+ #include "utils/sha1.h"
+ 
+ #include "chunk.h"
+@@ -53,15 +54,19 @@
+ 
+ class lt_cacheline_aligned HashChunk {
+ public:
+-  HashChunk()         {}
+-  HashChunk(ChunkHandle h)  { set_chunk(h); }
+-  
+-  void                set_chunk(ChunkHandle h)                { m_position = 0; m_chunk = h; m_hash.init(); }
++  HashChunk(ChunkHandle handle, const char* expected) : m_position(0), m_chunk(handle) {
++    m_expected_hash.assign(expected);
++    m_hash.init();
++  }
+ 
+   ChunkHandle*        chunk()                                 { return &m_chunk; }
+   ChunkHandle&        handle()                                { return m_chunk; }
+   void                hash_c(char* buffer)                    { m_hash.final_c(buffer); }
+ 
++  bool                matches_expected(const HashString& hash) const {
++    return hash == m_expected_hash;
++  }
++
+   // If force is true, then the return value is always true.
+   bool                perform(uint32_t length, bool force = true);
+ 
+@@ -77,6 +82,7 @@
+ 
+   ChunkHandle         m_chunk;
+   Sha1                m_hash;
++  HashString          m_expected_hash;
+ };
+ 
+ inline uint32_t
+--- a/src/data/hash_queue.h
++++ b/src/data/hash_queue.h
+@@ -78,7 +78,8 @@
+   HashQueue(thread_disk* thread);
+   ~HashQueue() { clear(); pthread_mutex_destroy(&m_done_chunks_lock); }
+ 
+-  void                push_back(ChunkHandle handle, HashQueueNode::id_type id, slot_done_type d);
++  void                push_back(ChunkHandle handle, HashQueueNode::id_type id, slot_done_type d,
++                                const char* expected);
+ 
+   bool                has(HashQueueNode::id_type id);
+   bool                has(HashQueueNode::id_type id, uint32_t index);
+--- a/src/data/hash_queue.cc
++++ b/src/data/hash_queue.cc
+@@ -92,13 +92,14 @@
+ // If we're done immediately, move the chunk to the front of the list so
+ // the next work cycle gets stuff done.
+ void
+-HashQueue::push_back(ChunkHandle handle, HashQueueNode::id_type id, slot_done_type d) {
++HashQueue::push_back(ChunkHandle handle, HashQueueNode::id_type id, slot_done_type d,
++                     const char* expected) {
+   LT_LOG_DATA(id, DEBUG, "Adding index:%" PRIu32 " to queue.", handle.index());
+ 
+   if (!handle.is_loaded())
+     throw internal_error("HashQueue::add(...) received an invalid chunk");
+ 
+-  HashChunk* hash_chunk = new HashChunk(handle);
++  HashChunk* hash_chunk = new HashChunk(handle, expected);
+ 
+   base_type::push_back(HashQueueNode(id, hash_chunk, d));
+ 
+--- a/src/data/hash_check_queue.cc
++++ b/src/data/hash_check_queue.cc
+@@ -131,7 +131,10 @@
+     static thread_local RevivalCesaPiece cesa;
+     HashString hash, accelerated;
+     bool hardware = cesa.digest(hash_chunk->chunk()->chunk(), accelerated.data());
+-    if (hardware && !cesa.verify()) {
++    // A nonmatching accelerator result must be confirmed by software before
++    // it can drive BitTorrent's failure handling. Keep the software digest
++    // authoritative in verification mode even on an accelerator match.
++    if (hardware && !cesa.verify() && hash_chunk->matches_expected(accelerated)) {
+       hash = accelerated;
+     } else {
+       if (!hash_chunk->perform(~uint32_t(), true))
+--- a/src/download/download_wrapper.cc
++++ b/src/download/download_wrapper.cc
+@@ -248,10 +248,13 @@
+ void
+ DownloadWrapper::check_chunk_hash(ChunkHandle handle) {
+   // TODO: Hack...
+-  ChunkHandle new_handle = m_main->chunk_list()->get(handle.index(), ChunkList::get_blocking);
++  const uint32_t index = handle.index();
++  ChunkHandle new_handle = m_main->chunk_list()->get(index, ChunkList::get_blocking);
+   m_main->chunk_list()->release(&handle);
+ 
+-  hash_queue()->push_back(new_handle, data(), std::bind(&DownloadWrapper::receive_hash_done, this, std::placeholders::_1, std::placeholders::_2));
++  hash_queue()->push_back(new_handle, data(),
++                          std::bind(&DownloadWrapper::receive_hash_done, this, std::placeholders::_1, std::placeholders::_2),
++                          chunk_hash(index));
+ }
+ 
+ void
+--- a/test/data/hash_queue_test.cc
++++ b/test/data/hash_queue_test.cc
+@@ -83,7 +83,8 @@
+   hash_queue->slot_has_work() = std::bind(&fill_queue);
+ 
+   torrent::ChunkHandle handle_0 = chunk_list->get(0, torrent::ChunkList::get_blocking);
+-  hash_queue->push_back(handle_0, NULL, std::bind(&chunk_done, chunk_list, &done_chunks, std::placeholders::_1, std::placeholders::_2));
++  hash_queue->push_back(handle_0, NULL, std::bind(&chunk_done, chunk_list, &done_chunks, std::placeholders::_1, std::placeholders::_2),
++                        hash_for_index(0).data());
+   
+   CPPUNIT_ASSERT(hash_queue->size() == 1);
+   CPPUNIT_ASSERT(hash_queue->front().handle().is_blocking());
+@@ -116,7 +117,8 @@
+ 
+   for (unsigned int i = 0; i < 20; i++) {
+     hash_queue->push_back(chunk_list->get(i, torrent::ChunkList::get_blocking),
+-                          NULL, std::bind(&chunk_done, chunk_list, &done_chunks, std::placeholders::_1, std::placeholders::_2));
++                          NULL, std::bind(&chunk_done, chunk_list, &done_chunks, std::placeholders::_1, std::placeholders::_2),
++                          hash_for_index(i).data());
+ 
+     CPPUNIT_ASSERT(hash_queue->size() == i + 1);
+     CPPUNIT_ASSERT(hash_queue->back().handle().is_blocking());
+@@ -148,7 +150,8 @@
+ 
+   for (unsigned int i = 0; i < 20; i++) {
+     hash_queue->push_back(chunk_list->get(i, torrent::ChunkList::get_blocking),
+-                          NULL, std::bind(&chunk_done, chunk_list, &done_chunks, std::placeholders::_1, std::placeholders::_2));
++                          NULL, std::bind(&chunk_done, chunk_list, &done_chunks, std::placeholders::_1, std::placeholders::_2),
++                          hash_for_index(i).data());
+ 
+     CPPUNIT_ASSERT(hash_queue->size() == i + 1);
+   }
+@@ -177,7 +180,8 @@
+   for (unsigned int i = 0; i < 1000; i++) {
+     for (unsigned int i = 0; i < 20; i++) {
+       hash_queue->push_back(chunk_list->get(i, torrent::ChunkList::get_blocking),
+-                            NULL, std::bind(&chunk_done, chunk_list, &done_chunks, std::placeholders::_1, std::placeholders::_2));
++                            NULL, std::bind(&chunk_done, chunk_list, &done_chunks, std::placeholders::_1, std::placeholders::_2),
++                          hash_for_index(i).data());
+ 
+       CPPUNIT_ASSERT(hash_queue->size() == i + 1);
+     }
+--- a/test/data/hash_check_queue_test.cc
++++ b/test/data/hash_check_queue_test.cc
+@@ -92,7 +92,7 @@
+   
+   torrent::ChunkHandle handle_0 = chunk_list->get(0, torrent::ChunkList::get_blocking);
+ 
+-  hash_queue.push_back(new torrent::HashChunk(handle_0));
++  hash_queue.push_back(new torrent::HashChunk(handle_0, hash_for_index(0).data()));
+   
+   CPPUNIT_ASSERT(hash_queue.size() == 1);
+   CPPUNIT_ASSERT(hash_queue.front()->handle().is_blocking());
+@@ -122,7 +122,7 @@
+   for (unsigned int i = 0; i < 20; i++) {
+     handles.push_back(chunk_list->get(i, torrent::ChunkList::get_blocking));
+ 
+-    hash_queue.push_back(new torrent::HashChunk(handles.back()));
++    hash_queue.push_back(new torrent::HashChunk(handles.back(), hash_for_index(i).data()));
+ 
+     CPPUNIT_ASSERT(hash_queue.size() == i + 1);
+     CPPUNIT_ASSERT(hash_queue.back()->handle().is_blocking());
+@@ -193,7 +193,7 @@
+ 
+     torrent::ChunkHandle handle_0 = chunk_list->get(0, torrent::ChunkList::get_blocking);
+ 
+-    hash_queue->push_back(new torrent::HashChunk(handle_0));
++    hash_queue->push_back(new torrent::HashChunk(handle_0, hash_for_index(0).data()));
+     thread_disk->interrupt();
+ 
+     CPPUNIT_ASSERT(wait_for_true(std::bind(&verify_hash, &done_chunks, 0, hash_for_index(0))));

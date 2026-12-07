@@ -1,0 +1,20 @@
+Keep the global lock while taking a hash job out of the disk queue.
+
+HashQueue::work() also runs under the global lock. Releasing it while
+retaining the queue iterator allows work() to consume the same job and
+completion. remove() then waits indefinitely for an already consumed
+completion. The disk queue releases its own lock before publishing a
+completion and the publication does not acquire the global lock.
+
+--- a/src/data/hash_queue.cc
++++ b/src/data/hash_queue.cc
+@@ -125,9 +125,7 @@ HashQueue::remove(HashQueueNode::id_type id) {
+ 
+     LT_LOG_DATA(id, DEBUG, "Removing index:%" PRIu32 " from queue.", hash_chunk->handle().index());
+ 
+-    thread_base::release_global_lock();
+     bool result = m_thread_disk->hash_queue()->remove(hash_chunk);
+-    thread_base::acquire_global_lock();
+ 
+     // The hash chunk was not found, so we need to wait until the hash
+     // check finishes.
