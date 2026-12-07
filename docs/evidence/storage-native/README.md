@@ -80,6 +80,8 @@ Il campionatore storage esistente, lo scheduler di manutenzione, l'attività a b
 
 Se emerge una contesa riproducibile, la prima candidata è una priorità del thread che emette le letture o un suggerimento per il singolo file. Nel confronto best-effort/idle con `mq-deadline`, verificare la classe sui thread che emettono richieste con cache miss e sulle code dei membri. I cache hit non attraversano l'elevator. Il writeback buffered e `mmap` possono essere eseguiti da altri thread. Il server NFS usa worker kernel e la priorità del client non diventa la priorità di quei worker. L'eventuale gestione adattiva avrebbe finestre di osservazione, isteresi, tempi minimi di permanenza e ripristino del valore registrato. Stato degradato, test attivi, allarmi termici o perdita di telemetria imporrebbero il ritorno alla configurazione di riferimento sotto le protezioni esistenti. Profondità ATA, writeback globale e parametri firmware restano fuori da questo percorso. Le prove attuali sostengono la configurazione statica e le automazioni di protezione già presenti.
 
+L’[approfondimento su cache, priorità I/O, RAID1 e interrupt](followup.md) aggiunge tre banchi funzionali ARM926 e una finestra fisica passiva. Le due candidate applicative richiedono una contesa riproducibile sul Kirkwood.
+
 ## Seguito circoscritto
 
 1. **Ciclo naturale del timer sulla revisione in servizio.** Attendere quiete, standby e risveglio ordinario, con i contatori di MD e dei singoli membri e la cache energetica di Revival. Documentare esito, frequenza di campionamento, finestre censurate, LCC e Start/Stop solo ai rinnovi effettivi. Una misura di energia richiede lettura da wattmetro nelle stesse condizioni. Nessuna forzatura dello standby o lettura SMART aggiuntiva.
