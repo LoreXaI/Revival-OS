@@ -131,9 +131,13 @@ L'upstream assegna già nice CPU +15 in `start_scanner()`. Con schedulazione CPU
 
 **Modifica minima condizionata.** Solo se un A/B fisico evidenzia un beneficio, impostare `IOPRIO_WHO_PROCESS`, `who=0`, classe IDLE nel figlio di `launch_scanner()`, dopo il controllo del parent, la chiusura dei descrittori e la verifica di avvio in foreground, prima di `open_db()`. Fare un solo tentativo per job e lasciare continuare la scansione sulla classe originaria se la chiamata fallisce. Il figlio ha vita pari alla scansione e termina dopo `COMMIT` o in errore. Il daemon e i figli HTTP conservano la propria classe senza ripristino esplicito. L'ABI ARM del sysroot Bootlin espone `SYS_ioprio_set`. Il sysroot 4.19 non include `linux/ioprio.h`, da considerare nella scelta delle costanti ABI. La chiamata self in IDLE non richiede privilegi extra su Linux. Confermare in fixture il percorso dopo chroot, UID di servizio e `PR_SET_NO_NEW_PRIVS`, inclusi `ENOSYS` e `EPERM` simulati, e riprovare la cancellazione sulla candidata. [Launcher e isolamento](../../../apps/media/enter.c) · [Permessi ioprio_set(2)](https://www.man7.org/linux/man-pages/man2/ioprio_set.2.html)
 
-## Prossimo confronto applicativo sul TS-419P+
+## Collaudo fisico successivo
 
-Il NAS esponeva il supporto USB di sistema e i due membri del RAID1 produttivo. La qualifica fisica svolta in questo incarico si è limitata a inventario di utility e processi. Non c'era un supporto dedicato visibile né una fixture di contesa riproducibile già autorizzata alla lettura. I valori QEMU descrivono lo scheduler con backend limitato e accessi diretti. La latenza di un client reale dipende da cache, protocollo, contenuti, distribuzione MD e CPU del servizio.
+La [prova ReadyMedia sul TS-419P+](readymedia-ioprio-physical.md) ha verificato l'isolamento della classe nel figlio scanner e ha misurato streaming e indicizzazione in 25 finestre. Le due serie mostrano un beneficio dipendente dal carico e un costo di completamento. La RC25 conserva la priorità ordinaria.
+
+## Piano del confronto applicativo sul TS-419P+
+
+Il NAS esponeva il supporto USB di sistema e i due membri del RAID1 produttivo. Nella fase preliminare sul NAS sono stati rilevati utility e processi. Allora non era disponibile una fixture di contesa già autorizzata. Il successivo collaudo ha usato una cartella sintetica temporanea dedicata a ReadyMedia. I valori QEMU descrivono lo scheduler con backend limitato e accessi diretti. La latenza di un client reale dipende da cache, protocollo, contenuti, distribuzione MD e CPU del servizio.
 
 | Confronto A/B/C, in ordine di priorità | Condizione discriminante e decisione |
 | --- | --- |
