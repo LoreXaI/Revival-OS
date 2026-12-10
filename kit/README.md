@@ -51,6 +51,18 @@ python3 kit/pack-rescue.py \
 
 The tool reads the USB UUIDs, checks the root's p2 binding and module release, and audits the kernel and RootFS1 as a pair. It emits `revival-direct.uImage`, `RootFS1-stock.bin`, equivalent initramfs files, and `SHA256SUMS`. The rescue archives contain the provisioned identity. Use the [migration and recovery guide](../wiki/docs/flows/first-install.md) to understand the first-install and physical qualification stages.
 
+### Check the NOR footprint offline
+
+For the TS-419P+ lab starting from QTS 4.0.1 build 20130604, place the copied `/proc/mtd` table and two independently acquired complete 16 MiB NOR dumps in a private local directory. Run this on the build PC after assembling the rescue pair.
+
+```sh
+python3 kit/preflight-nor.py --mtd-map out/private/mtd.txt \
+  --nor-first out/private/nor-first.bin --nor-second out/private/nor-second.bin \
+  --rescue out/rescue
+```
+
+The JSON report gives the starting and expected SHA-256 for the complete NOR and each region. Keep these device-specific digests with the private captures. The previously qualified footprint replaces the first seven 256 KiB blocks of `mtd1` and all of `mtd2`. The last block of `mtd1` and the other four regions are preserved. The report uses only copied files. The physical procedure must separately establish the NAS model, starting firmware, provenance of the captures and the recovery route. Compare a fresh full readback with the expected digest before the first reboot. Run `python3 kit/test-preflight-nor.py` for the synthetic regression checks.
+
 ### Prepare the ARM maintenance runtime
 
 Use an ARMv5 glibc cross-compiler with ARM OpenSSL and zlib in its sysroot. The services base alone does not provide the OpenSSL headers. Use matching ARM static builds of Jansson and libblkid. Set `ARM_CC` to the cross-compiler, `ARM_JANSSON` to the Jansson installation prefix, `ARM_BLKID_INCLUDE` to the parent of `blkid/blkid.h` and `ARM_BLKID_A` to the static libblkid archive.
@@ -107,4 +119,4 @@ The kit was checked with a clean TS-419P+ Buildroot services build and freshly g
 
 Run `python3 kit/test-assemble-usb.py` and `python3 kit/test-sign-update.py` for the host checks, including invalid keys and changed bundle contents. The [ARM926 rescue test](../buildroot/full-system/test-usb-release-rescue-qemu.py) passed a separate synthetic update and rollback after simulated damage to p1. The test checks the restored disk against the original byte for byte.
 
-Before distributing installable firmware, qualify the exact images and recovery path on the intended hardware. [`make legal-info`](../docs/releasing.md#buildroot-legal-information) ran on the clean services build and reported that the Buildroot source and the Bootlin and Revival telemetry license files require separate collection. Complete the app and overlay inventory and the [binary distribution review](../THIRD_PARTY_NOTICES.md#binary-distribution-review) for the selected SWUpdate and OpenSSL combination.
+Before distributing installable firmware, qualify the exact images and recovery path on the intended hardware. The telemetry recipe collects the repository license through [`make legal-info`](../docs/releasing.md#buildroot-legal-information). Collect the Buildroot archive, Bootlin runtime sources and notices, and the inputs for the app and overlay inventory separately. Complete the binary distribution review for the selected SWUpdate and OpenSSL combination. [Public firmware qualification plan](../docs/firmware-release-plan.md) · [Third-party notices](../THIRD_PARTY_NOTICES.md#binary-distribution-review)
