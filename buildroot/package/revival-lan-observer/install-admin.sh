@@ -103,13 +103,11 @@ package_manager=0
 media_runtime=0
 [ ! -x "$root/usr/sbin/revival-apps" ] || package_manager=1
 [ "${REVIVAL_MEDIA_RUNTIME:-0}" != 1 ] || media_runtime=1
-sh "$here/render-index.sh" "$package_manager" "$media_runtime" >"$build/index.html"
-install -D -m 0644 "$build/index.html" "$public/index.html"
-install -D -m 0644 "$repo/ui/phase4/observer.js" "$public/observer.js"
-install -D -m 0644 "$repo/ui/phase4/settings.js" "$public/settings.js"
-install -D -m 0644 "$repo/ui/phase4/accounts.js" "$public/accounts.js"
-install -D -m 0644 "$repo/ui/phase4/settings.css" "$public/settings.css"
-install -D -m 0644 "$repo/ui/static/style.css" "$public/style.css"
-for file in login.html login.js login.css files.js files.css share-permissions.js share-permissions.css; do
-    install -D -m 0644 "$repo/ui/phase4/$file" "$public/$file"
+sh "$here/render-index.sh" "$package_manager" "$media_runtime" "$build/public"
+rm -f -- "$public/settings.js"
+if [ "$media_runtime" = 0 ]; then
+    rm -f -- "$public/view-media.html" "$public/view-media.js"
+fi
+for asset in "$build/public"/*; do
+    install -D -m 0644 "$asset" "$public/${asset##*/}"
 done

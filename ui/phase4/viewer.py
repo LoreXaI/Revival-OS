@@ -11,11 +11,12 @@ import stat
 import subprocess
 import time
 
+from dashboard_assets import markup
+
 HERE = Path(__file__).resolve().parent
 ASSETS = {
-    "/": (HERE / "observer.html", "text/html"),
+    "/dashboard-assets.js": (HERE / "dashboard-assets.js", "text/javascript"),
     "/observer.js": (HERE / "observer.js", "text/javascript"),
-    "/settings.js": (HERE / "settings.js", "text/javascript"),
     "/settings.css": (HERE / "settings.css", "text/css"),
     "/style.css": (HERE.parent / "static/style.css", "text/css"),
 }
@@ -68,6 +69,8 @@ class ReadOnly(BaseHTTPRequestHandler):
         elif self.path in ASSETS:
             path, mime = ASSETS[self.path]
             self.output(HTTPStatus.OK, path.read_bytes(), mime)
+        elif self.path == "/":
+            self.output(HTTPStatus.OK, self.server.index, "text/html")
         else:
             self.output(HTTPStatus.NOT_FOUND, b'{"error":"Not found"}')
 
@@ -102,6 +105,7 @@ def main():
         command = [str(options.emulator.resolve(strict=True)), "-cpu", "arm926", *command]
     with HTTPServer(("127.0.0.1", options.port), ReadOnly) as server:
         server.address = f"127.0.0.1:{server.server_port}"
+        server.index = markup()[0].encode("utf-8")
         server.adapter = command
         server.snapshot = options.snapshot
         server.runtime = "revival-ssh" if options.snapshot else "qemu-user" if options.emulator else "native"

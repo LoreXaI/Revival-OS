@@ -19,9 +19,6 @@ OBSERVER_FILES = (
     "usr/lib/libssl.so.3",
     "usr/libexec/revival-observer/telemetry.cgi",
     "usr/share/revival-observer/lighttpd.conf",
-    "usr/share/revival-observer/public/index.html",
-    "usr/share/revival-observer/public/observer.js",
-    "usr/share/revival-observer/public/style.css",
 )
 RTORRENT_FILES = (
     "usr/bin/rtorrent",
@@ -135,6 +132,10 @@ def main():
     add_service_user(args.root, "revival-observer", "1001", "Revival LAN observer")
     if args.native_observer:
         add_service_user(args.root, "revival-web", "1002", "Revival password observer", "1001")
+    else:
+        renderer = Path(__file__).resolve().parents[1] / "package/revival-lan-observer/render-index.sh"
+        public = args.root / "usr/share/revival-observer/public"
+        subprocess.run(["sh", renderer, "0", "0", public], check=True)
 
 
 if __name__ == "__main__":

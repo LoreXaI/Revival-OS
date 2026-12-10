@@ -12,19 +12,17 @@ from tempfile import TemporaryDirectory
 import threading
 from urllib.parse import parse_qs, urlsplit
 
+from dashboard_assets import build_public
 
 HERE = Path(__file__).resolve().parent
 helpers = runpy.run_path(str(HERE / "test-settings.py"))
 browser_request = helpers["browser_request"]
 eventually = helpers["eventually"]
-ASSETS = helpers["ASSETS"] | {
-    "/login.html": (HERE / "login.html", "text/html"),
-    "/login.css": (HERE / "login.css", "text/css"),
-    "/login.js": (HERE / "login.js", "text/javascript"),
-}
+ASSETS = helpers["ASSETS"]
 
 
 class Fixture(BaseHTTPRequestHandler):
+    public = None
     password = "admin"
     actions = []
     session_valid = True
@@ -45,11 +43,11 @@ class Fixture(BaseHTTPRequestHandler):
     def do_GET(self):
         path = urlsplit(self.path).path
         if path in ASSETS:
-            file, media_type = ASSETS[path]
+            name, media_type = ASSETS[path]
             self.send_response(200)
             self.send_header("Content-Type", media_type)
             self.end_headers()
-            self.wfile.write(file.read_bytes())
+            self.wfile.write((self.public / name).read_bytes())
         elif path == "/api/session":
             type(self).session_reads += 1
             if self.session_unavailable:
@@ -158,6 +156,8 @@ def exercise(driver, url):
 
 
 with TemporaryDirectory(prefix="revival-login-fixture-") as directory:
+    Fixture.public = Path(directory) / "public"
+    build_public(Fixture.public)
     key, cert = (str(Path(directory) / name) for name in ("fixture.key", "fixture.crt"))
     subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "1", "-subj",
                     "/CN=127.0.0.1", "-addext", "subjectAltName=IP:127.0.0.1", "-keyout", key, "-out", cert],

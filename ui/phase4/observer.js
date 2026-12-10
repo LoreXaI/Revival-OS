@@ -22,7 +22,7 @@ const groups = Array.from(navigationPanel.querySelectorAll(".nav-section"), item
 const navigationToggle = document.querySelector("#navigation-toggle");
 const navigationShade = document.querySelector("#navigation-shade");
 const mobileNavigation = window.matchMedia("(max-width: 760px)");
-const views = Array.from(document.querySelectorAll("main > .view"));
+let viewTransition = 0;
 let administrator = false;
 let nativeFileAccess = false;
 let filesOnly = false;
@@ -47,7 +47,8 @@ const routes = new Map([
   ["settings", {view: "configurations", group: "system", title: "Configurazioni", owner: true}],
   ["logs", {view: "logs", group: "system", title: "Log e diagnostica", owner: true}],
 ]);
-if (document.querySelector("#share-permissions")) {
+const lanDashboard = document.body.dataset.dashboardListener === "lan";
+if (lanDashboard) {
   routes.set("share-permissions", {view: "share-permissions", group: "sharing", title: "Permessi per cartella", owner: true});
   document.querySelector("#share-permissions-nav").hidden = false;
 }
@@ -83,10 +84,38 @@ function routeFor(hash) {
 
 function showView(moveFocus = false) {
   const route = routeFor(location.hash.slice(1));
+  const transition = ++viewTransition;
+  const loading = window.revivalAssets.loadView(route);
+  if (!loading) {
+    showLoadedView(route, moveFocus);
+    return;
+  }
+  const state = document.querySelector("#view-loading");
+  state.querySelector("h1").textContent = route.title;
+  state.querySelector("p").textContent = "Apertura della vista…";
+  state.querySelector("button").hidden = true;
+  for (const view of document.querySelectorAll("main > .view")) view.hidden = view !== state;
+  document.dispatchEvent(new CustomEvent("revival-view", {detail: {view: null, administrator}}));
+  if (moveFocus) {
+    showNavigation(false);
+    state.querySelector("h1").focus();
+  }
+  loading.then(() => {
+    if (transition === viewTransition) showLoadedView(route, moveFocus);
+  }, () => {
+    if (transition !== viewTransition) return;
+    state.querySelector("p").textContent = "Impossibile aprire la vista.";
+    state.querySelector("button").hidden = false;
+  });
+}
+
+document.querySelector("#view-loading button").addEventListener("click", () => showView(true));
+
+function showLoadedView(route, moveFocus) {
   const routeChanged = currentRoute?.hash !== route.hash;
   currentRoute = route;
   const {view: next, group, page, domain, title} = route;
-  for (const view of views) {
+  for (const view of document.querySelectorAll("main > .view")) {
     view.hidden = view.id !== next;
     for (const pane of view.querySelectorAll("[data-page]")) pane.hidden = pane.dataset.page !== page;
   }
@@ -150,7 +179,7 @@ navigationPanel.addEventListener("click", event => {
 });
 
 function setFileRole(restricted) {
-  if (!document.querySelector("#files") || (nativeFileAccess && restricted === filesOnly)) return;
+  if (!lanDashboard || (nativeFileAccess && restricted === filesOnly)) return;
   nativeFileAccess = true;
   filesOnly = restricted;
   routes.set("files", {view: "files", group: "sharing", title: "Esplora file"});
@@ -1466,5 +1495,5 @@ document.addEventListener("revival-view", ({detail}) => {
 });
 document.addEventListener("DOMContentLoaded", () => {
   showView();
-  administration();
+  if (lanDashboard) administration();
 });

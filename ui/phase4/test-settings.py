@@ -16,26 +16,16 @@ import time
 from urllib.parse import parse_qs, urlsplit
 from urllib.request import Request, urlopen
 
+from dashboard_assets import build_public, FRAGMENTS, MODULES, STATIC
 
 HERE = Path(__file__).resolve().parent
 MEDIA = HERE.parent.parent / "apps/media"
-INDEX_RENDERER = HERE.parent.parent / "buildroot/package/revival-lan-observer/render-index.sh"
 CONFIG_CONFLICT = "Configurazione cambiata. Ricaricare prima di modificare."
-ASSETS = {
-    "/": (HERE / "observer.html", "text/html"),
-    "/observer.js": (HERE / "observer.js", "text/javascript"),
-    "/accounts.js": (HERE / "accounts.js", "text/javascript"),
-    "/login.html": (HERE / "login.html", "text/html"),
-    "/login.js": (HERE / "login.js", "text/javascript"),
-    "/login.css": (HERE / "login.css", "text/css"),
-    "/settings.js": (HERE / "settings.js", "text/javascript"),
-    "/settings.css": (HERE / "settings.css", "text/css"),
-    "/files.js": (HERE / "files.js", "text/javascript"),
-    "/files.css": (HERE / "files.css", "text/css"),
-    "/share-permissions.js": (HERE / "share-permissions.js", "text/javascript"),
-    "/share-permissions.css": (HERE / "share-permissions.css", "text/css"),
-    "/style.css": (HERE.parent / "static/style.css", "text/css"),
-}
+MIME = {".css": "text/css", ".html": "text/html", ".js": "text/javascript"}
+ASSETS = {"/": ("index.html", MIME[".html"])}
+for asset in (*STATIC, "style.css", *(f"view-{name}.html" for name in FRAGMENTS.values()),
+              *(f"view-{name}.js" for name in MODULES)):
+    ASSETS["/" + asset] = (asset, MIME[Path(asset).suffix])
 
 
 def torrent_sample(infohash, name, **updates):
@@ -48,7 +38,8 @@ def torrent_sample(infohash, name, **updates):
 
 class Fixture(BaseHTTPRequestHandler):
     public = None
-    index = b""
+    failed_asset = None
+    asset_requests = []
     files_only = False
     energy_telemetry = False
     session_username = "admin"
@@ -185,12 +176,15 @@ class Fixture(BaseHTTPRequestHandler):
         if request.path.startswith("/api/"):
             self.calls.append(request.path)
         if request.path in ASSETS:
-            path, media_type = ASSETS[request.path]
-            if request.path == "/":
-                asset = self.index
+            Fixture.asset_requests.append(request.path)
+            name, media_type = ASSETS[request.path]
+            asset = self.public / name
+            if request.path == self.failed_asset:
+                self.write(503, {"error": "temporarily_unavailable"})
+            elif asset.is_file():
+                self.write(200, asset.read_bytes(), media_type)
             else:
-                asset = (self.public / path.name if self.public else path).read_bytes()
-            self.write(200, asset, media_type)
+                self.write(404, {"error": "not_found"})
         elif request.path == "/api/config":
             domain = parse_qs(request.query).get("domain", [None])[0]
             Fixture.config_reads.append(domain)
@@ -897,7 +891,7 @@ def eventually(check, timeout=7):
 
 def exercise_apps(run, screenshot, screenshots):
     run("location.hash = 'apps'; window.confirm = () => true")
-    eventually(lambda: run("return !document.querySelector('#apps-empty').hidden"))
+    eventually(lambda: run("return document.querySelector('#apps-empty')?.hidden === false"))
     assert run("return document.querySelector('#apps-release').textContent.includes('1.0-stable-rc3') && "
                "document.querySelector('#apps-root').textContent.includes('noload')")
 
@@ -932,7 +926,7 @@ def exercise_apps(run, screenshot, screenshots):
 
 def exercise_media(run, screenshot, screenshots):
     run("location.hash = 'services/media'")
-    eventually(lambda: run("return !document.querySelector('#media-uninstalled').hidden"))
+    eventually(lambda: run("return document.querySelector('#media-uninstalled')?.hidden === false"))
     assert run("return document.querySelector('#media-service').hidden")
     Fixture.media_state.update(installed=True, enabled=True, running=False, version="1.0.0",
                                reason="media_volume_unavailable",
@@ -1042,7 +1036,8 @@ def exercise_torrents(run, screenshot, press, screenshots):
         run(f"document.querySelector({json.dumps(selector)}).click()")
 
     def wait_text(selector, text):
-        eventually(lambda: text in value(selector))
+        eventually(lambda: text in run(
+            f"return document.querySelector({json.dumps(selector)})?.textContent ?? ''"))
 
     def rows():
         return run("return Array.from(document.querySelectorAll('#torrents-queue tr:not([hidden]) .torrent-name'), "
@@ -1583,6 +1578,9 @@ def exercise(driver, browser_url, screenshots=None):
         assert not missing_navigation, f"Installed admin navigation routes hidden: {missing_navigation}"
         assert not {"/api/config", "/api/access", "/api/accounts", "/api/network", "/api/logs", "/api/power",
                     "/api/remote", "/api/sftp-data", "/api/storage-layout"}.intersection(Fixture.calls)
+        assert not any(path.startswith("/view-") or path in ("/files.js", "/share-permissions.js", "/accounts.js")
+                       for path in Fixture.asset_requests), Fixture.asset_requests
+        assert not run("return Boolean(document.querySelector('#files, #settings, #media, #torrents'))")
         assert run("return !document.querySelector('#overview').hidden && "
                    "document.querySelector('#release-label').textContent === '1.0-stable-rc3'")
         assert run(r"return /^\d{2}:\d{2}$/.test(document.querySelector('#sample-time').textContent)")
@@ -1815,7 +1813,7 @@ def exercise(driver, browser_url, screenshots=None):
             account_saved()
 
         run("location.hash = 'accounts'")
-        eventually(lambda: run("return !document.querySelector('#accounts-new-user').disabled"))
+        eventually(lambda: run("return document.querySelector('#accounts-new-user')?.disabled === false"))
         assert run("return document.querySelector('#accounts-users').textContent.includes('Ultimo amministratore') && "
                    "document.querySelector('[aria-label=\"Rimuovi utente · admin\"]').disabled")
         run("document.querySelector('#accounts-new-user').click(); document.querySelector('#accounts-name').value='alice'")
@@ -1861,7 +1859,7 @@ def exercise(driver, browser_url, screenshots=None):
 
         Fixture.access.update(share="dati", revision="a" * 64)
         run("location.hash = 'access'")
-        eventually(lambda: run("return !document.querySelector('#access-create').hidden"))
+        eventually(lambda: run("return document.querySelector('#access-create')?.hidden === false"))
         assert run("return document.querySelector('#access-share').textContent === 'dati' && "
                    "!document.querySelector('#access-create').open && "
                    "document.querySelector('.identity-share a[href=\"#settings/samba\"]') !== null")
@@ -1962,7 +1960,7 @@ def exercise(driver, browser_url, screenshots=None):
                                "row.textContent.includes('media-privata'))"))
         Fixture.accounts["users"].pop()
         run("location.hash = 'network-view/address'")
-        eventually(lambda: run("return !document.querySelector('#network-form').hidden"))
+        eventually(lambda: run("return document.querySelector('#network-form')?.hidden === false"))
         run("const form = document.querySelector('#network-form'); form.elements.address.value = '192.168.1.22';"
             "form.elements.prefix.value = '24'; form.requestSubmit();")
         eventually(lambda: run("return !document.querySelector('#network-trial').hidden"))
@@ -1994,9 +1992,16 @@ def exercise(driver, browser_url, screenshots=None):
                    run("return document.querySelector('#logs-text').textContent === 'revival: Arrived concurrently'"))
 
         assert "/api/listener" not in Fixture.calls and "/api/tls" not in Fixture.calls
+        Fixture.failed_asset = "/view-network-https.js"
         run("location.hash = 'network-view/https'")
-        eventually(lambda: "8443" in run("return document.querySelector('#https-endpoint').textContent") and
+        eventually(lambda: run("return document.querySelector('#view-loading button').hidden === false"))
+        assert "/api/listener" not in Fixture.calls and "/api/tls" not in Fixture.calls
+        Fixture.failed_asset = None
+        run("document.querySelector('#view-loading button').click()")
+        eventually(lambda: "8443" in run("return document.querySelector('#https-endpoint')?.textContent ?? ''") and
                    "Valido" in run("return document.querySelector('#tls-metadata').textContent"))
+        assert Fixture.asset_requests.count("/view-network-https.html") == 1
+        assert Fixture.asset_requests.count("/view-network-https.js") == 2
         assert Fixture.calls.count("/api/listener") == 1 and Fixture.calls.count("/api/tls") == 1
         run("const form = document.querySelector('#https-listener-form'); form.elements.port.value = '9443';"
             "form.elements.bind.value = 'eth0'; form.requestSubmit();")
@@ -2053,7 +2058,7 @@ def exercise(driver, browser_url, screenshots=None):
         assert Fixture.torrent_state["values"]["upload_kib"] == 0
 
         run("document.querySelector('#power-open').click()")
-        eventually(lambda: run("return document.querySelector('#power-dialog').open && "
+        eventually(lambda: run("return document.querySelector('#power-dialog')?.open && "
                                "!document.querySelector('#power-choices').hidden"))
         assert run("return document.querySelector('[data-power-action=poweroff]').hidden")
         run("document.querySelector('[data-power-action=prepare]').click()")
@@ -2086,7 +2091,7 @@ def exercise(driver, browser_url, screenshots=None):
         eventually(lambda: run("return document.activeElement.id === 'power-open'"))
 
         run("location.hash = 'services/sftp'")
-        eventually(lambda: "sftp://192.168.1.12:2222" == run("return document.querySelector('#sftp-url').textContent"))
+        eventually(lambda: "sftp://192.168.1.12:2222" == run("return document.querySelector('#sftp-url')?.textContent"))
         assert run("return document.querySelector('#sftp-command').textContent === 'sftp -P 2222 root@192.168.1.12' && "
                    "document.querySelector('#sftp-hostname').textContent === 'revival-fixture' && "
                    "document.querySelector('#sftp-authentication').textContent === 'Chiave SSH' && "
@@ -2202,7 +2207,7 @@ def exercise(driver, browser_url, screenshots=None):
                                "document.querySelector('#sftp-data-reset').disabled && "
                                "document.querySelector('#sftp-data-address').textContent === 'sftp://192.168.1.12:4233/'"))
         run("location.hash = 'services/remote'")
-        eventually(lambda: "2222" in run("return document.querySelector('#remote-ssh-command').textContent"))
+        eventually(lambda: "2222" in run("return document.querySelector('#remote-ssh-command')?.textContent ?? ''"))
         assert run("return document.querySelector('#remote-telnet-form').hidden && "
                    "document.querySelector('#remote-telnet-status').textContent.includes('non disponibile')")
         run("const form = document.querySelector('#remote-ssh-form'); "
@@ -2227,7 +2232,7 @@ def exercise(driver, browser_url, screenshots=None):
         assert run("return document.querySelector('#sftp-connect').hidden && document.querySelector('#sftp-url').textContent === ''")
 
         run("location.hash = 'storage/layout'")
-        eventually(lambda: "Nessun disco" in run("return document.querySelector('#layout-controller').textContent"))
+        eventually(lambda: "Nessun disco" in run("return document.querySelector('#layout-controller')?.textContent ?? ''"))
         assert run("return document.querySelector('#layout-options').hidden && document.querySelector('#layout-raid').hidden")
         Fixture.layout["arrays"] = []
         run("document.querySelector('#layout-reload').click()")
@@ -2548,7 +2553,7 @@ def exercise(driver, browser_url, screenshots=None):
         # Only the endpoint reached through the candidate HTTPS address allows confirmation.
         with confirmation_fixture() as candidate_url:
             browser_request(driver, path + "/url", {"url": candidate_url + "#network-view/address"})
-            eventually(lambda: run("return !document.querySelector('#network-confirm').hidden"))
+            eventually(lambda: run("return document.querySelector('#network-confirm')?.hidden === false"))
             assert run("return document.querySelector('#network-cancel').hidden && "
                        "document.querySelector('#network-incumbent-link').href === "
                        "'https://127.0.0.1:8443/#network-view/address'")
@@ -2562,7 +2567,7 @@ def exercise(driver, browser_url, screenshots=None):
             browser_request(driver, path + "/url", {"url": fallback})
             eventually(lambda: run("return document.querySelector('.settings-nav')?.hidden === false"))
             assert run("return document.querySelector('[data-package-manager]').hidden && "
-                       "document.querySelector('#apps').hidden")
+                       "!document.querySelector('#apps')")
             assert Fixture.calls.count("/api/apps") == previous
         finally:
             Fixture.native_session = True
@@ -2591,13 +2596,13 @@ def exercise(driver, browser_url, screenshots=None):
             run("const form = document.querySelector('#login-form'); form.elements.username.value = 'fixture'; "
                 "form.elements.password.value = 'example'; form.requestSubmit()")
             eventually(lambda: run("return location.hash === '#files' && document.body.classList.contains('files-only') && "
-                                   "!document.querySelector('#files').hidden"))
+                                   "document.querySelector('#files')?.hidden === false"))
             assert run("return document.querySelector('#native-password-open').hidden && "
                        "!document.querySelector('#native-session-actions').hidden && "
                        "document.querySelector('#power-open').hidden")
             run("location.hash = 'storage/layout'")
             eventually(lambda: run("return location.hash === '#storage/layout' && !document.querySelector('#files').hidden && "
-                                   "document.querySelector('#layout').hidden"))
+                                   "!document.querySelector('#layout')"))
             Fixture.session_username = "another-user"
             run("document.dispatchEvent(new Event('visibilitychange'))")
             eventually(lambda: run("return location.pathname === '/login.html'"))
@@ -2643,11 +2648,20 @@ def main():
     parser.add_argument("--screenshots", type=Path, help="directory for browser screenshots using fixture data")
     parser.add_argument("--public", type=Path, help="web assets extracted from a release image")
     args = parser.parse_args()
-    Fixture.public = args.public
-    Fixture.index = ((args.public / "index.html").read_bytes() if args.public else
-                     subprocess.check_output(["sh", INDEX_RENDERER, "1", "1"]))
-    if args.screenshots:
-        args.screenshots.mkdir(parents=True, exist_ok=True)
+    if args.public:
+        exercise_public(args.public, args.screenshots)
+    else:
+        with TemporaryDirectory(prefix="revival-dashboard-fixture-") as directory:
+            public = Path(directory)
+            build_public(public, packages=True, media=True)
+            exercise_public(public, args.screenshots)
+    print("PASS Firefox navigation, telemetry, settings, users, HTTPS/TLS, IPv4, logs, storage, power, remote access, rTorrent, packages and Revival Media")
+
+
+def exercise_public(public, screenshots):
+    Fixture.public = public
+    if screenshots:
+        screenshots.mkdir(parents=True, exist_ok=True)
     with ThreadingHTTPServer(("127.0.0.1", 0), Fixture) as fixture:
         threading.Thread(target=fixture.serve_forever, daemon=True).start()
         with socket.create_server(("127.0.0.1", 0)) as available:
@@ -2663,11 +2677,10 @@ def main():
                         return False
 
                 eventually(ready)
-                exercise(driver, f"http://127.0.0.1:{fixture.server_port}/", args.screenshots)
+                exercise(driver, f"http://127.0.0.1:{fixture.server_port}/", screenshots)
             finally:
                 process.terminate()
                 fixture.shutdown()
-    print("PASS Firefox navigation, telemetry, settings, users, HTTPS/TLS, IPv4, logs, storage, power, remote access, rTorrent, packages and Revival Media")
 
 
 if __name__ == "__main__":

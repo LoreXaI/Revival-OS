@@ -48,10 +48,7 @@ def test(root, args):
     run.mkdir()
     issue_certificates(run)
     checked("cc", "-std=c11", "-O2", REPO / "ui/phase4/telemetry.c", "-o", root / "telemetry")
-    for source, destination in (("phase4/observer.html", "index.html"), ("phase4/observer.js", "observer.js"),
-                                ("phase4/settings.js", "settings.js"), ("phase4/settings.css", "settings.css"),
-                                ("static/style.css", "style.css")):
-        shutil.copyfile(REPO / "ui" / source, public / destination)
+    checked("sh", HERE / "render-index.sh", "0", "0", public)
 
     wrapper = root / "telemetry.cgi"
     wrapper.write_text((HERE / "telemetry-cgi").read_text().replace("/bin/busybox timeout", shutil.which("timeout"))
@@ -99,8 +96,10 @@ def test(root, args):
                 raise ValueError("authenticated page did not open")
             assert "Telemetria Linux" in page
             assert "content-security-policy:" in (root / "headers").read_text().lower()
-            for endpoint in ("/observer.js", "/settings.js", "/settings.css", "/style.css"):
+            for endpoint in ("/dashboard-assets.js", "/observer.js", "/settings.css", "/style.css",
+                             "/view-settings.js", "/view-network-address.html", "/view-torrents.html"):
                 assert request(endpoint)[::2] == ("200", 0)
+            assert request("/view-media.js")[::2] == ("404", 0)
             status, body, code = request("/api/telemetry")
             assert (status, code) == ("200", 0), body
             metrics = json.loads(body)

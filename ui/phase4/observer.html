@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Template sorgente Revival. Generare index.html con buildroot/package/revival-lan-observer/render-index.sh per includere le sezioni amministrative e le funzionalità installate. -->
+<!-- Template sorgente Revival. Generare gli asset con buildroot/package/revival-lan-observer/render-index.sh. -->
 <html lang="it">
 <head>
   <meta charset="utf-8">
@@ -8,16 +8,11 @@
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/settings.css">
   <link rel="stylesheet" href="/login.css">
-  <link rel="stylesheet" href="/files.css">
-  <link rel="stylesheet" href="/share-permissions.css">
+  <script src="/dashboard-assets.js" defer></script>
   <script src="/observer.js" defer></script>
-  <script src="/settings.js" defer></script>
-  <script src="/accounts.js" defer></script>
   <script src="/login.js" defer></script>
-  <script src="/files.js" defer></script>
-  <script src="/share-permissions.js" defer></script>
 </head>
-<body class="revival-dashboard">
+<body class="revival-dashboard" data-dashboard-listener="loopback">
   <a class="skip" href="#observer">Vai al contenuto</a>
   <div class="shell">
     <aside class="rail">
@@ -1168,8 +1163,11 @@
           </form>
           <p id="settings-message" class="action-message" role="status"></p>
         </section>
-        <!-- files-view -->
-        <!-- share-permissions-view -->
+        <section id="view-loading" class="view" aria-labelledby="view-loading-heading" hidden>
+          <div class="view-heading"><h1 id="view-loading-heading" tabindex="-1"></h1></div>
+          <p role="status"></p>
+          <button type="button" class="button" hidden>Riprova</button>
+        </section>
       </main>
     </div>
   </div>

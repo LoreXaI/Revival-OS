@@ -15,9 +15,10 @@ exec bwrap --die-with-parent --new-session --unshare-all --unshare-user \
     --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64 \
     --proc /proc --dev /dev --tmpfs /tmp --dir /app/phase4 --dir /app/static \
     --ro-bind "$here/viewer.py" /app/phase4/viewer.py \
+    --ro-bind "$here/dashboard_assets.py" /app/phase4/dashboard_assets.py \
+    --ro-bind "$here/dashboard-assets.js" /app/phase4/dashboard-assets.js \
     --ro-bind "$here/observer.html" /app/phase4/observer.html \
     --ro-bind "$here/observer.js" /app/phase4/observer.js \
-    --ro-bind "$here/settings.js" /app/phase4/settings.js \
     --ro-bind "$here/settings.css" /app/phase4/settings.css \
     --ro-bind "$here/../static/style.css" /app/static/style.css \
     --ro-bind "$state" /snapshot \

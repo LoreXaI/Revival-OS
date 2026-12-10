@@ -1,5 +1,6 @@
 "use strict";
 
+// Dashboard module: config-request
 async function configurationRequest(domain, action, body) {
   const query = new URLSearchParams();
   if (domain) query.set("domain", domain);
@@ -8,6 +9,7 @@ async function configurationRequest(domain, action, body) {
   return window.revivalDashboard.request(parameters ? "/api/config?" + parameters : "/api/config", body);
 }
 
+// Dashboard module: settings
 (() => {
   const section = document.querySelector("#settings");
   const catalogList = document.querySelector("#settings-catalog");
@@ -401,7 +403,7 @@ async function configurationRequest(domain, action, body) {
 
   document.addEventListener("revival-view", ({detail}) => {
     selectedDomain = detail.view === "settings" && detail.administrator ? detail.domain : undefined;
-    if (detail.administrator && ["settings", "configurations", "hardware"].includes(detail.view)) start();
+    if (detail.administrator && ["settings", "configurations"].includes(detail.view)) start();
   });
   document.addEventListener("revival-config-applied", ({detail}) => {
     if (detail.domain === current?.domain && !busy && !hasEdits()) {
@@ -411,6 +413,7 @@ async function configurationRequest(domain, action, body) {
   });
 })();
 
+// Dashboard module: network-address
 (() => {
   const section = document.querySelector("#network-management");
   const form = document.querySelector("#network-form");
@@ -570,6 +573,7 @@ async function configurationRequest(domain, action, body) {
   });
 })();
 
+// Dashboard module: access
 (() => {
   const section = document.querySelector("#access");
   const list = document.querySelector("#access-list");
@@ -915,6 +919,7 @@ async function configurationRequest(domain, action, body) {
   });
 })();
 
+// Dashboard module: power
 (() => {
   const opener = document.querySelector("#power-open");
   const dialog = document.querySelector("#power-dialog");
@@ -1002,7 +1007,7 @@ async function configurationRequest(domain, action, body) {
     }
   }
 
-  opener.addEventListener("click", () => {
+  document.addEventListener("revival-power", () => {
     dialog.showModal();
     status();
   });
@@ -1050,6 +1055,7 @@ async function configurationRequest(domain, action, body) {
   });
 })();
 
+// Dashboard module: remote
 (() => {
   const section = document.querySelector("#remote");
   const reload = document.querySelector("#remote-reload");
@@ -1201,6 +1207,7 @@ async function configurationRequest(domain, action, body) {
   });
 })();
 
+// Dashboard module: sftp
 (() => {
   const section = document.querySelector("#sftp");
   const reload = section.querySelector("#sftp-reload");
@@ -1302,6 +1309,7 @@ async function configurationRequest(domain, action, body) {
   });
 })();
 
+// Dashboard module: sftp
 (() => {
   const section = document.querySelector("#sftp");
   const find = id => section.querySelector("#sftp-data-" + id);
@@ -1708,6 +1716,7 @@ async function configurationRequest(domain, action, body) {
   });
 })();
 
+// Dashboard module: layout
 (() => {
   const section = document.querySelector("#layout");
   const reload = document.querySelector("#layout-reload");
@@ -2548,6 +2557,7 @@ async function configurationRequest(domain, action, body) {
   });
 })();
 
+// Dashboard module: torrents
 (() => {
   const view = document.querySelector("#torrents");
   const find = id => view.querySelector("#torrents-" + id);
@@ -3932,6 +3942,7 @@ async function configurationRequest(domain, action, body) {
   });
 })();
 
+// Dashboard module: network-https
 (() => {
   const page = document.querySelector('[data-page="https"]');
   const find = selector => page.querySelector(selector);
@@ -4190,6 +4201,7 @@ async function configurationRequest(domain, action, body) {
   document.addEventListener("visibilitychange", certificateClock);
 })();
 
+// Dashboard module: apps
 (() => {
   const form = document.querySelector("#apps-upload");
   if (!form) return;
@@ -4327,6 +4339,7 @@ async function configurationRequest(domain, action, body) {
   });
 })();
 
+// Dashboard module: apps
 (() => {
   const form = document.querySelector("#system-update-upload");
   if (!form) return;
@@ -4466,6 +4479,7 @@ async function configurationRequest(domain, action, body) {
     else clearTimeout(timer);
   });
 })();
+// Dashboard module: torrents
 (() => {
   const engine = document.querySelector("#amule-download-engine");
   if (!engine) return;
@@ -4715,6 +4729,7 @@ async function configurationRequest(domain, action, body) {
   });
 })();
 
+// Dashboard module: media
 (() => {
   const page = document.querySelector("#media");
   if (!page) return;
