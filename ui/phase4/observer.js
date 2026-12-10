@@ -8,6 +8,7 @@ let sampleTimer;
 let sampleRequest;
 let last = null;
 let latestSample;
+let sampleReceivedAt;
 let currentRoute;
 let nextSample = -Infinity;
 let consecutiveFailures = 0;
@@ -69,7 +70,7 @@ const routes = new Map([
   ["hardware", {view: "hardware", group: "system", title: "Hardware e ventola", telemetry: true}],
   ["settings/energy", {group: "system", title: "Energia e standby", menu: true, returnTo: "storage/disks"}],
   ["logs", {view: "logs", group: "system", title: "Log e diagnostica", owner: true}],
-  ["apps", {view: "apps", group: "system", title: "Aggiornamenti e pacchetti", owner: true, capability: "packages", telemetry: true}],
+  ["apps", {view: "apps", group: "system", title: "Aggiornamenti e pacchetti", owner: true, capability: "packages"}],
   ["settings", {view: "configurations", group: "system", title: "Configurazioni", owner: true}],
   ["settings/maintenance", {group: "storage", title: "Pianificazione della manutenzione", returnTo: "storage/maintenance"}],
   ["settings/storage-protection", {group: "storage", title: "Protezione storage", returnTo: "storage/disks"}],
@@ -390,6 +391,7 @@ function endSession() {
   sessionReads.abort();
   completeSessionValidation();
   latestSample = undefined;
+  sampleReceivedAt = undefined;
   for (const view of viewer.querySelectorAll(":scope > .view")) view.hidden = true;
   document.dispatchEvent(new CustomEvent("revival-view", {detail: {}}));
 }
@@ -431,7 +433,7 @@ async function setSession(mode) {
 }
 
 window.revivalDashboard = {showView, request: panelRequest, setSession, pauseSession, endSession, canRead, hasNativeSession,
-  setConfigurationCatalog, setConfigurationTitle};
+  setConfigurationCatalog, setConfigurationTitle, recentTelemetry};
 function restoreRoute() {
   if (displayedURL !== location.href || history.state?.revivalEntry !== displayedEntry) showView(true);
 }
@@ -1638,8 +1640,14 @@ function display(data) {
     previousCpu = undefined;
   }
   latestSample = data;
+  sampleReceivedAt = performance.now();
   measureTraffic(data);
   if (currentRoute) renderView(data, currentRoute);
+}
+
+function recentTelemetry() {
+  if (canRead() && performance.now() - sampleReceivedAt < samplePeriod)
+    return {data: latestSample, receivedAt: sampleReceivedAt};
 }
 
 const interfaceStates = new Map([
@@ -1660,14 +1668,6 @@ function renderView(data, {view, page}) {
     showVolume(data);
     showOverviewAlert(data.storage_alert);
     renderOverviewTraffic();
-  } else if (view === "apps") {
-    const root = Array.isArray(data.mounts) && data.mounts.find(mount => mount.name === "/");
-    const status = document.querySelector("#apps-root");
-    document.querySelector("#apps-release").textContent =
-      typeof data.release === "string" && data.release.trim() ? "Revival OS " + data.release : "Versione non rilevata";
-    status.textContent = root ? (root.readonly ? "Sola lettura" : "Lettura e scrittura") +
-      (root.journal_replay_disabled ? " · noload" : "") : "Stato non rilevato";
-    status.classList.toggle("good", root?.readonly === true && root.journal_replay_disabled === true);
   } else if (view === "storage") {
     if (page === "volumes") {
       table("raid", ["Array", "Livello", "Stato", "Membri", "Degradati"], data.raid, array =>

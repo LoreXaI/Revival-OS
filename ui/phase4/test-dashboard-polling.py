@@ -67,7 +67,10 @@ CLOCK = b"""
 """
 
 
-class Fixture(helpers["Fixture"]):
+SettingsFixture = helpers["Fixture"]
+
+
+class Fixture(SettingsFixture):
     def log_message(self, *_):
         pass
 
@@ -141,6 +144,9 @@ def exercise(driver, fixture):
         run(("delete document.hidden;" if visible else
              "Object.defineProperty(document, 'hidden', {configurable: true, value: true});") +
             "document.dispatchEvent(new Event('visibilitychange'))")
+
+    def apps_root():
+        return run("return document.querySelector('#apps-root')?.textContent")
 
     try:
         fixture.session_gate = threading.Event()
@@ -278,6 +284,84 @@ def exercise(driver, fixture):
         assert fixture.requests.count("/api/admin") == 2 and "/api/telemetry" not in fixture.requests
 
         fixture.requests.clear()
+        SettingsFixture.telemetry_override = {"mounts": [None, {"name": "/", "journal_replay_disabled": True}]}
+        navigate("?apps=1#apps")
+        eventually(lambda: apps_root() == "Stato non rilevato")
+        assert fixture.requests.count("/api/telemetry") == 1
+        eventually(lambda: "/api/system-update" in fixture.requests)
+        advance(60_000)
+        assert fixture.requests.count("/api/telemetry") == 1
+
+        fixture.telemetry_unavailable = True
+        run("document.querySelector('#apps-system-refresh').click()")
+        eventually(lambda: run("return document.querySelector('#apps-system-message').textContent.includes('Ultimi dati')"))
+        assert apps_root() == "Stato non rilevato" and fixture.requests.count("/api/telemetry") == 2
+        fixture.telemetry_unavailable = False
+
+        SettingsFixture.telemetry_override = {"mounts": [{"name": "/", "readonly": "false"}]}
+        fixture.telemetry_gate = threading.Event()
+        run("const reload = document.querySelector('#apps-system-refresh'); reload.click(); reload.click()")
+        eventually(lambda: fixture.requests.count("/api/telemetry") == 3)
+        fixture.telemetry_gate.set()
+        fixture.telemetry_gate = None
+        eventually(lambda: run("return document.querySelector('#apps-system-message').hidden"))
+        assert apps_root() == "Stato non rilevato" and fixture.requests.count("/api/telemetry") == 3
+
+        SettingsFixture.telemetry_override = {"mounts": [{"name": "/", "readonly": False, "journal_replay_disabled": "true"}]}
+        fixture.telemetry_gate = threading.Event()
+        run("testClock.ignoreNextAbort(); document.querySelector('#apps-system-refresh').click()")
+        eventually(lambda: fixture.requests.count("/api/telemetry") == 4)
+        run("location.hash = 'logs'")
+        eventually(lambda: run("return document.querySelector('#logs')?.hidden === false"))
+        fixture.telemetry_gate.set()
+        fixture.telemetry_gate = None
+        eventually(lambda: run("return testClock.replies.length === 4"))
+        assert apps_root() == "Stato non rilevato"
+        advance(60_000)
+        assert fixture.requests.count("/api/telemetry") == 4
+        run("location.hash = 'apps'")
+        eventually(lambda: apps_root() == "Lettura e scrittura")
+        assert fixture.requests.count("/api/telemetry") == 5
+
+        fixture.telemetry_gate = threading.Event()
+        run("document.querySelector('#apps-system-refresh').click()")
+        eventually(lambda: fixture.requests.count("/api/telemetry") == 6)
+        show_tab(False)
+        eventually(lambda: run("return sessionStorage.getItem('test-telemetry-abort') === '6'"))
+        fixture.telemetry_gate.set()
+        fixture.telemetry_gate = None
+        advance(60_000)
+        assert fixture.requests.count("/api/telemetry") == 6
+        show_tab(True)
+        eventually(lambda: fixture.requests.count("/api/telemetry") == 7 and
+                   run("return document.querySelector('#apps-system-message').hidden"))
+
+        SettingsFixture.telemetry_override = {}
+        fixture.requests.clear()
+        navigate("?apps-cached=1#overview")
+        eventually(ready)
+        advance(0)
+        wait_refresh(1)
+        run("location.hash = 'apps'")
+        eventually(lambda: apps_root() == "Sola lettura · noload")
+        assert fixture.requests.count("/api/telemetry") == 1
+
+        SettingsFixture.update["phase"] = "trial"
+        run("location.hash = 'logs'")
+        eventually(lambda: run("return document.querySelector('#logs')?.hidden === false"))
+        run("location.hash = 'apps'")
+        eventually(lambda: run("return document.querySelector('#system-update-status').textContent.includes('Nuova root avviata')"))
+        SettingsFixture.update["phase"] = "installed"
+        SettingsFixture.telemetry_override = {"release": "test-nuova-root"}
+        advance(2000)
+        eventually(lambda: run("return document.querySelector('#apps-release').textContent === 'Revival OS test-nuova-root'"))
+        assert fixture.requests.count("/api/telemetry") == 2
+        advance(60_000)
+        assert fixture.requests.count("/api/telemetry") == 2
+        SettingsFixture.update["phase"] = "empty"
+        SettingsFixture.telemetry_override = {}
+
+        fixture.requests.clear()
         navigate("?downloads=1#services/torrents")
         eventually(lambda: run("return document.querySelector('#torrents-service')?.dataset.state === 'online'"))
         assert "/api/telemetry" not in fixture.requests
@@ -299,7 +383,7 @@ def main():
     with TemporaryDirectory(prefix="revival-polling-") as directory:
         public = args.public or Path(directory)
         if not args.public:
-            subprocess.run(["sh", helpers["INDEX_RENDERER"], "1", "1", public], check=True)
+            helpers["build_public"](public, packages=True, media=True)
         with ThreadingHTTPServer(("127.0.0.1", 0), Fixture) as fixture:
             fixture.public = public
             fixture.role = "administrator"

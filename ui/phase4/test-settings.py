@@ -899,8 +899,8 @@ def eventually(check, timeout=7):
 def exercise_apps(run, screenshot, screenshots):
     run("location.hash = 'apps'; window.confirm = () => true")
     eventually(lambda: run("return document.querySelector('#apps-empty')?.hidden === false"))
-    assert run("return document.querySelector('#apps-release').textContent.includes('1.0-stable-rc3') && "
-               "document.querySelector('#apps-root').textContent.includes('noload')")
+    eventually(lambda: run("return document.querySelector('#apps-release').textContent.includes('1.0-stable-rc3') && "
+                           "document.querySelector('#apps-root').textContent === 'Sola lettura · noload'"))
 
     def inspect(contents):
         run("const transfer = new DataTransfer();"

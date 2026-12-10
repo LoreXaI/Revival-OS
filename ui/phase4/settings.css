@@ -35,10 +35,15 @@
   --traffic-tx: #2b5eab;
 }
 .revival-dashboard [hidden] { display: none !important; }
-.package-system { padding: 18px; border-radius: 8px; background: var(--panel); }
-.package-system h2 { margin: 0; color: var(--muted); font-size: 13px; font-weight: 500; }
-#apps-release { margin: 6px 0 16px; font-size: clamp(18px, 2.4vw, 26px); font-weight: 650; }
-.package-system-status { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+.package-system { padding: 12px 0; border-block: 1px solid var(--line); }
+.package-system-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.package-system h2 { margin: 0; }
+.package-system-status { display: flex; flex-wrap: wrap; flex: 1; gap: 8px 24px; margin: 0; }
+.package-system-status dt { color: var(--muted); font-size: 13px; }
+.package-system-status dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .package-system-status { flex-basis: 100%; }
+}
 .package-section { padding: 18px 0; border-bottom: 1px solid var(--line); }
 .package-section h2 { margin: 0; }
 .package-section form { margin-top: 12px; }

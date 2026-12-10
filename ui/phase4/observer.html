@@ -1068,17 +1068,23 @@
         <section id="apps" class="view" aria-labelledby="apps-heading" hidden>
           <div class="view-heading"><h1 id="apps-heading" tabindex="-1">Aggiornamenti e pacchetti</h1></div>
           <section class="package-system" aria-labelledby="apps-system-heading">
-            <h2 id="apps-system-heading">Sistema in uso</h2>
-            <p id="apps-release">In attesa della telemetria</p>
-            <div class="package-system-status"><span>Root di sistema</span><span id="apps-root" class="status">Da rilevare</span></div>
+            <div class="package-system-row">
+              <h2 id="apps-system-heading">Sistema in uso</h2>
+              <dl class="package-system-status">
+                <div><dt>Versione in uso</dt><dd id="apps-release">Da rilevare</dd></div>
+                <div><dt>Modalità della root</dt><dd id="apps-root">Da rilevare</dd></div>
+              </dl>
+              <button id="apps-system-refresh" type="button" class="button">Rileggi il sistema</button>
+            </div>
+            <p id="apps-system-message" class="action-message" role="status" hidden></p>
           </section>
           <section class="package-section" aria-labelledby="system-update-heading">
-            <h2 id="system-update-heading">Aggiornamento della root di sistema</h2>
+            <h2 id="system-update-heading">Aggiorna il sistema</h2>
             <p id="system-update-status" class="action-message" role="status"></p>
             <form id="system-update-upload" class="settings-toolbar" hidden>
               <label for="system-update-file">Immagine di sistema firmata</label>
               <input id="system-update-file" type="file" accept=".swu" required>
-              <button type="submit" class="button">Prepara e verifica la root</button>
+              <button type="submit" class="button">Verifica l’immagine di sistema</button>
             </form>
             <progress id="system-update-progress" aria-label="Caricamento immagine" hidden></progress>
             <div class="settings-toolbar">

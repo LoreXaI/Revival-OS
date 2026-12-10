@@ -4379,6 +4379,10 @@ async function configurationRequest(domain, action, body) {
   const progress = document.querySelector("#system-update-progress");
   const arm = document.querySelector("#system-update-arm");
   const cancel = document.querySelector("#system-update-cancel");
+  const release = document.querySelector("#apps-release");
+  const rootMode = document.querySelector("#apps-root");
+  const systemReload = document.querySelector("#apps-system-refresh");
+  const systemMessage = document.querySelector("#apps-system-message");
   const labels = {
     empty: "Seleziona un aggiornamento di sistema firmato.",
     uploading: "Caricamento in corso. Puoi eliminare una preparazione interrotta.",
@@ -4410,6 +4414,76 @@ async function configurationRequest(domain, action, body) {
   let timer;
   let rebootDeadline;
   let reading;
+  let systemReading;
+  let systemReadAt = -Infinity;
+  let systemInvalidatedAt = -Infinity;
+  let systemReadPending = false;
+  let systemForceRead = false;
+
+  function showSystemMessage(text) {
+    systemMessage.textContent = text;
+    systemMessage.hidden = !text;
+  }
+
+  function showSystem(sample, receivedAt) {
+    const root = Array.isArray(sample.mounts) && sample.mounts.find(mount => mount?.name === "/");
+    const mode = root?.readonly === true ? "Sola lettura" : root?.readonly === false ? "Lettura e scrittura" : "";
+    release.textContent = typeof sample.release === "string" && sample.release.trim() ?
+      "Revival OS " + sample.release.trim() : "Versione non rilevata";
+    rootMode.textContent = mode ? mode + (root.journal_replay_disabled === true ? " · noload" : "") : "Stato non rilevato";
+    systemReadAt = receivedAt;
+    showSystemMessage("");
+  }
+
+  async function readSystem() {
+    const dashboard = window.revivalDashboard;
+    if (!active || !systemReadPending || systemReading || !dashboard.canRead()) return;
+    systemReadPending = false;
+    if (!systemForceRead) {
+      const recent = dashboard.recentTelemetry();
+      if (recent && recent.receivedAt > Math.max(systemReadAt, systemInvalidatedAt)) {
+        showSystem(recent.data, recent.receivedAt);
+        return;
+      }
+      if (systemReadAt >= systemInvalidatedAt && performance.now() - systemReadAt < 15_000) return;
+    }
+    const controller = new AbortController();
+    systemReading = controller;
+    const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(7000)]);
+    systemReload.setAttribute("aria-disabled", "true");
+    showSystemMessage("Rilettura del sistema in corso…");
+    try {
+      const sample = await dashboard.request("/api/telemetry", undefined, signal);
+      signal.throwIfAborted();
+      if (sample?.schema !== 1) throw new Error("Risposta di telemetria non valida");
+      showSystem(sample, performance.now());
+      systemForceRead = false;
+    } catch (error) {
+      if (error.status === 401) systemReadPending = false;
+      if (!controller.signal.aborted) {
+        showSystemMessage(Number.isFinite(systemReadAt) ?
+          "Rilettura non riuscita. Ultimi dati disponibili." : "Stato del sistema non disponibile. Riprova.");
+        systemForceRead = false;
+      }
+    } finally {
+      systemReading = undefined;
+      systemReload.removeAttribute("aria-disabled");
+      if (systemReadPending) readSystem();
+    }
+  }
+
+  function suspendSystemRead() {
+    if (!systemReading) return;
+    systemReadPending = active;
+    systemReading.abort();
+    showSystemMessage("");
+  }
+
+  systemReload.addEventListener("click", () => {
+    if (systemReading) return;
+    systemReadPending = systemForceRead = true;
+    readSystem();
+  });
 
   function request(action, body, position) {
     return window.revivalDashboard.request("/api/system-update" + (action ? "?action=" + action : ""),
@@ -4417,8 +4491,15 @@ async function configurationRequest(domain, action, body) {
   }
 
   function render(next) {
+    const lastPhase = state?.phase;
     state = next;
     const {capable, phase, bytes, total} = state;
+    if (lastPhase && lastPhase !== phase && ["installed", "rolled-back"].includes(phase)) {
+      systemInvalidatedAt = performance.now();
+      suspendSystemRead();
+      systemReadPending = systemForceRead = true;
+      readSystem();
+    }
     if (phase === "armed" || phase === "trial") rebootDeadline ??= Date.now() + 180000;
     else rebootDeadline = undefined;
     form.hidden = !capable || phase !== "empty";
@@ -4515,17 +4596,40 @@ async function configurationRequest(domain, action, body) {
   });
   document.addEventListener("revival-view", event => {
     const next = event.detail.administrator === true && event.detail.view === "apps";
+    if (!event.detail.administrator) {
+      systemReadAt = systemInvalidatedAt = -Infinity;
+      systemReadPending = systemForceRead = false;
+      release.textContent = rootMode.textContent = "Da rilevare";
+      showSystemMessage("");
+    }
     if (next === active) return;
     active = next;
-    if (active) refresh();
-    else suspendRead();
+    if (active) {
+      systemReadPending = true;
+      readSystem();
+      refresh();
+    } else {
+      suspendSystemRead();
+      suspendRead();
+    }
   });
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) suspendRead();
-    else refresh();
+    if (document.hidden) {
+      suspendSystemRead();
+      suspendRead();
+    } else if (active) {
+      readSystem();
+      refresh();
+    }
   });
-  document.addEventListener("revival-session-paused", suspendRead);
-  document.addEventListener("revival-session-ready", refresh);
+  document.addEventListener("revival-session-paused", () => {
+    suspendSystemRead();
+    suspendRead();
+  });
+  document.addEventListener("revival-session-ready", () => {
+    readSystem();
+    refresh();
+  });
 })();
 // Dashboard module: torrents
 (() => {
