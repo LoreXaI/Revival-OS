@@ -31,6 +31,8 @@ let administrator = false;
 let filesOnly = false;
 let sessionMode;
 let sessionChecking = true;
+let sessionValidation;
+let finishSessionValidation;
 let focusAfterSessionCheck = false;
 const sessionReads = new AbortController();
 let viewReads = new AbortController();
@@ -354,7 +356,8 @@ function hasNativeSession() {
 
 function pauseSession() {
   sessionChecking = true;
-  suspendViewReads();
+  sessionValidation ??= new Promise(resolve => { finishSessionValidation = resolve; });
+  stopTelemetry();
   scheduleRefresh();
   document.dispatchEvent(new Event("revival-session-paused"));
 }
@@ -363,9 +366,16 @@ function endSession() {
   pauseSession();
   sessionMode = undefined;
   sessionReads.abort();
+  completeSessionValidation();
   latestSample = undefined;
   for (const view of viewer.querySelectorAll(":scope > .view")) view.hidden = true;
   document.dispatchEvent(new CustomEvent("revival-view", {detail: {}}));
+}
+
+function completeSessionValidation() {
+  finishSessionValidation?.();
+  finishSessionValidation = undefined;
+  sessionValidation = undefined;
 }
 
 function resumeView() {
@@ -394,6 +404,7 @@ async function setSession(mode) {
     sessionMode = mode;
   }
   sessionChecking = false;
+  completeSessionValidation();
   resumeView();
 }
 
@@ -1741,6 +1752,7 @@ async function panelRequest(path, body, signal, headers = {}) {
     if (signal) scopes.push(signal);
     signal = AbortSignal.any(scopes);
     signal.throwIfAborted();
+    if (sessionMode && sessionValidation) await confirmedRead(signal);
   }
   const options = {cache: "no-store", signal};
   const binary = body instanceof Blob;
@@ -1753,12 +1765,26 @@ async function panelRequest(path, body, signal, headers = {}) {
   signal?.throwIfAborted();
   const data = await response.json().catch(() => null);
   signal?.throwIfAborted();
+  if (body === undefined && sessionMode && sessionValidation) await confirmedRead(signal);
   if (response.ok && data) return data;
   const error = new Error(data?.message || data?.error || "Richiesta rifiutata o servizio non disponibile.");
   error.status = response.status;
   error.code = data?.error;
   if (error.status === 401) window.dispatchEvent(new Event("revival-session-check"));
   throw error;
+}
+
+async function confirmedRead(signal) {
+  const validation = sessionValidation;
+  const wait = Promise.withResolvers();
+  const abort = () => wait.reject(signal.reason);
+  signal.addEventListener("abort", abort, {once: true});
+  try {
+    await Promise.race([validation, wait.promise]);
+    signal.throwIfAborted();
+  } finally {
+    signal.removeEventListener("abort", abort);
+  }
 }
 
 async function adminRequest(query, action, signal) {

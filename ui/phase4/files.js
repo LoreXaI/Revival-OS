@@ -35,9 +35,7 @@
   let operation;
   let destination;
   let listing;
-  let retryListing;
   let choosing;
-  let retryChoice;
   let applying = false;
   let active = false;
 
@@ -278,10 +276,8 @@
     const focusLocation = !offset && !success &&
       [rows, shortcuts, find("location")].some(area => area.contains(document.activeElement));
     listing = request;
-    retryListing = () => openFolder(share, path, offset, success, preferred);
     updateControls();
     message(status, "Lettura della cartella…");
-    let interrupted = false;
     try {
       const result = await readFolder(share, path, request.signal, offset);
       if (listing !== request) return;
@@ -298,8 +294,6 @@
       message(status, [success, notice].filter(Boolean).join(" "));
     } catch (error) {
       if (listing !== request) return;
-      interrupted = error.name === "AbortError";
-      if (interrupted) return;
       if (success || [401, 403, 404].includes(error.status)) {
         folder = undefined;
         renderFolder();
@@ -310,9 +304,8 @@
     } finally {
       if (listing === request) {
         listing = undefined;
-        if (!interrupted) retryListing = undefined;
         updateControls();
-        if (focusLocation && !interrupted) (find("location").querySelector("[aria-current]") ?? find("reload")).focus();
+        if (focusLocation) (find("location").querySelector("[aria-current]") ?? find("reload")).focus();
       }
     }
   }
@@ -321,10 +314,8 @@
     listing?.abort();
     const request = new AbortController();
     listing = request;
-    retryListing = loadShares;
     updateControls();
     message(status, "Lettura delle condivisioni…");
-    let interrupted = false;
     try {
       const data = await window.revivalDashboard.request("/api/files", undefined, request.signal);
       if (listing !== request) return;
@@ -352,8 +343,6 @@
       }
     } catch (error) {
       if (listing !== request) return;
-      interrupted = error.name === "AbortError";
-      if (interrupted) return;
       shares = undefined;
       shareSelect.replaceChildren();
       folder = undefined;
@@ -362,7 +351,6 @@
     } finally {
       if (listing === request) {
         listing = undefined;
-        if (!interrupted) retryListing = undefined;
         updateControls();
       }
     }
@@ -399,10 +387,8 @@
     const focusLocation = !offset && [location, list, find("destination-shortcuts")]
       .some(area => area.contains(document.activeElement));
     choosing = request;
-    retryChoice = () => chooseDestination(path, offset);
     updateDialog();
     message(report, "Lettura della destinazione…");
-    let interrupted = false;
     try {
       const result = await readFolder(operation.share, path, request.signal, offset);
       if (choosing !== request) return;
@@ -427,8 +413,6 @@
       message(report, [hint, limit].filter(Boolean).join(" "));
     } catch (error) {
       if (choosing !== request) return;
-      interrupted = error.name === "AbortError";
-      if (interrupted) return;
       destination = undefined;
       list.replaceChildren();
       location.replaceChildren(button("Riprova dalla radice", () => chooseDestination("")));
@@ -436,9 +420,8 @@
     } finally {
       if (choosing === request) {
         choosing = undefined;
-        if (!interrupted) retryChoice = undefined;
         updateDialog();
-        if (focusLocation && !interrupted) (location.querySelector("[aria-current], button") ?? cancel).focus();
+        if (focusLocation) (location.querySelector("[aria-current], button") ?? cancel).focus();
       }
     }
   }
@@ -550,7 +533,6 @@
   dialog.addEventListener("close", () => {
     choosing?.abort();
     choosing = undefined;
-    retryChoice = undefined;
     const opener = operation?.opener;
     operation = undefined;
     destination = undefined;
@@ -636,14 +618,8 @@
     } else {
       listing?.abort();
       listing = undefined;
-      retryListing = undefined;
       clearDrag();
       if (dialog.open && !applying) dialog.close();
     }
-  });
-  document.addEventListener("revival-session-ready", () => {
-    if (!active) return;
-    retryListing?.();
-    if (dialog.open && !applying) retryChoice?.();
   });
 })();

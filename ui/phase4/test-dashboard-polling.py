@@ -231,14 +231,19 @@ def exercise(driver, fixture):
         assert fixture.requests == ["/api/session", "/api/files"]
 
         fixture.file_gate = threading.Event()
+        fixture.session_gate = threading.Event()
         run("document.querySelector('#files-reload').click()")
         eventually(lambda: fixture.requests.count("/api/files") == 2)
         run("window.dispatchEvent(new Event('revival-session-check'))")
-        eventually(lambda: fixture.requests.count("/api/files") == 3)
+        eventually(lambda: fixture.requests.count("/api/session") == 2)
         fixture.file_gate.set()
         fixture.file_gate = None
+        assert run("return document.querySelector('#files-status').textContent === 'Lettura delle condivisioni…'")
+        fixture.session_gate.set()
+        fixture.session_gate = None
         eventually(lambda: run("return document.querySelector('#files-status').textContent === "
                                "'Nessuna condivisione accessibile.'"))
+        assert fixture.requests.count("/api/files") == 2
         assert "/api/telemetry" not in fixture.requests
 
         fixture.role = "certificate"
