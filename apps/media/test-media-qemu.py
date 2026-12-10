@@ -2,6 +2,7 @@
 """Verify the signed optional package and direct streaming inside a disposable ARM926 guest."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 from html import unescape
 import http.client
 import json
@@ -18,8 +19,9 @@ import pexpect
 
 
 HERE = Path(__file__).resolve().parent
-RELEASE = runpy.run_path(str(HERE.parent / "test-release-qemu.py"))
-SHELL = runpy.run_path(str(HERE.parents[1] / "buildroot/phase5/test-services-qemu.py"))["shell"]
+BUILDROOT = HERE.parents[1] / "buildroot"
+RELEASE = runpy.run_path(str(BUILDROOT / "full-system/test-release-qemu.py"))
+SHELL = runpy.run_path(str(BUILDROOT / "phase5/test-services-qemu.py"))["shell"]
 DATA = "/srv/revival/data"
 CONTROL = "revivalctl media"
 GIB = 1024**3
@@ -101,6 +103,24 @@ def stream_check(port):
     print("PASS DLNA catalog, media allowlist, seek beyond 4 GiB and two concurrent HTTP Range clients", flush=True)
 
 
+def stream_during_raid_check(guest, port, path):
+    # Keep one HTTP response open while starting the check, then open a fresh one.
+    length = 8 * 1024**2
+    with closing(http.client.HTTPConnection("127.0.0.1", port, timeout=15)) as client:
+        client.request("GET", path, headers={"Range": f"bytes={SIZE - length}-{SIZE - 1}"})
+        reply = client.getresponse()
+        assert reply.status == 206 and reply.read(1) == b"\x00"
+        SHELL(guest, "cd /sys/class/block/md0/md && grep -Fx max sync_max && echo 2048 >sync_max && "
+              "echo check >sync_action && grep -Fx check sync_action && cd / && "
+              f"{CONTROL} index | grep -q '\"defer_reason\":\"raid-busy\"'")
+        assert reply.read() == bytes(length - 2) + b"R"
+    status, _, last = request(port, path, headers={"Range": f"bytes={SIZE - 16}-{SIZE - 1}"})
+    assert status == 206 and last == bytes(15) + b"R"
+    SHELL(guest, "cd /sys/class/block/md0/md && grep -Fx check sync_action && "
+          "echo idle >sync_action && echo max >sync_max && cd /")
+    print("PASS established and new DLNA streams during an MD check while indexing is deferred", flush=True)
+
+
 def verify(guest, port, upgrade):
     SHELL(guest, "mount -t proc proc /proc && mount -t sysfs sysfs /sys && "
           "mount -t tmpfs -o mode=0755,nosuid,nodev tmpfs /run && ip link set lo up && "
@@ -161,6 +181,8 @@ def verify(guest, port, upgrade):
         status, headers, body = request(port, f"/MediaItems/{item['id']}{suffix}", headers={"Range": "bytes=0-31"})
         assert status == 206 and headers["Content-Type"] == item["mime"] and len(body) == 32
     print("PASS MP4, Matroska and MPEG-TS catalog URLs return the original content type and HTTP Range", flush=True)
+    avc = next(item for item in items if item["name"] == "avc.mp4")
+    stream_during_raid_check(guest, port, f"/MediaItems/{avc['id']}.mp4")
     output = SHELL(guest, f"{catalog_command} {items[0]['id']}")
     next_page = next(json.loads(line) for line in output.splitlines() if line.startswith("{"))
     assert next_page["items"] == items[1:]
