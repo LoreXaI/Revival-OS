@@ -352,18 +352,18 @@
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   gap: 12px 24px; padding: 12px 0; margin-bottom: 16px; border-block-end: 1px solid var(--line);
 }
-.smart-summary-title, .smart-disk-identity, .smart-assessment, .smart-tools {
+.smart-summary-title, .smart-assessment, .smart-tools {
   display: flex; align-items: center; gap: .55rem;
 }
 .smart-tools { flex-wrap: wrap; }
-.smart-summary-title > div, .smart-disk-identity > div { min-width: 0; }
-.smart-summary-title p, .smart-disk-identity p { margin: 2px 0 0; overflow-wrap: anywhere; }
+.smart-summary-title > div { min-width: 0; }
+.smart-summary-title p { margin: 2px 0 0; overflow-wrap: anywhere; }
 .smart-summary-title strong { font-size: 1.03rem; }
 .smart-summary-facts, .smart-key-metrics {
   display: flex; flex-wrap: wrap; gap: 9px 16px; margin: 0;
 }
 .smart-summary-facts > div { padding-inline-start: 12px; border-inline-start: 1px solid var(--line); }
-.smart-summary-facts dt, .smart-key-metrics dt { color: var(--muted); font-size: 12px; }
+.smart-summary-facts dt, .smart-key-metrics dt { color: var(--muted); font-size: .85rem; }
 .smart-summary-facts dd, .smart-key-metrics dd { margin: 3px 0 0; font-weight: 650; }
 .smart-assessment { color: var(--smart-color, var(--muted)); font-size: .85rem; font-weight: 650; }
 .smart-assessment-icon {
@@ -398,24 +398,26 @@
 .smart-legend-levels dd { margin: 2px 0 0; font-size: .87rem; }
 #storage-smart { display: grid; }
 .smart-disk { min-width: 0; padding: 12px 0; border-block-start: 1px solid var(--line); }
-.smart-disk[data-selected] { padding-inline-start: 8px; box-shadow: inset 2px 0 0 var(--accent); }
-.smart-disk h3 { overflow-wrap: anywhere; }
-.smart-disk-heading, .smart-system-device, .smart-hardware-alert {
+.smart-disk[data-selected] { box-shadow: -2px 0 0 var(--accent); }
+.smart-system-device, .smart-hardware-alert {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
 }
-.smart-disk h3 { margin: 0; }
-.smart-key-metrics {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 13px 0;
+.smart-disk h3 {
+  margin: 0; font-size: 1.08rem; overflow-wrap: anywhere;
+  scroll-margin-block-start: calc(var(--bar-height) + 12px);
 }
-.smart-key-metrics dd { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-.smart-disk-meta { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 12px; }
-.smart-disk-meta p { margin: 0; }
-.smart-evidence { margin: 0; padding-inline-start: 1.2rem; font-size: .88rem; }
+.smart-key-metrics {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 8px 0;
+}
+.smart-key-metrics dd { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.smart-disk-status { border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.smart-evidence { margin: 6px 0; padding-inline-start: 1.2rem; font-size: .88rem; }
 .smart-recommendation { color: var(--smart-color); margin: 5px 0 0; font-size: .88rem; }
 .smart-device-details > summary, .smart-window-changes > summary, .smart-protection > summary {
   width: fit-content; color: var(--accent); cursor: pointer; margin-top: 7px;
 }
 .smart-details-content { min-width: 0; padding-top: 7px; }
+.smart-details-content p { margin-block: 4px; }
 .smart-details-content .table-wrap, .smart-protection .table-wrap {
   min-width: 0; max-width: 100%; overflow-x: auto; margin: 6px 0;
 }
@@ -438,13 +440,13 @@
 }
 .smart-trend { border-top: 1px solid var(--line); padding: 10px 0; }
 .smart-trend-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 5px 12px; }
-.smart-trend-heading h3 { margin: 0; font-family: var(--mono); }
-.smart-trend-heading time, .smart-trend-metrics dt { color: var(--muted); font-size: 12px; }
+.smart-trend-heading h3 { margin: 0; }
+.smart-trend-heading time, .smart-trend-metrics dt { color: var(--muted); font-size: .85rem; }
 .smart-trend-metrics {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(126px, 1fr));
   gap: 6px 12px; margin: 8px 0;
 }
-.smart-trend-metrics dd { margin: 0; font: 650 14px var(--mono); }
+.smart-trend-metrics dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
 .smart-history-link, .smart-history-back { margin-top: 8px; }
 .smart-history-link, .smart-trend summary { scroll-margin-block: calc(var(--bar-height) + 10px) 20px; }
 .smart-trend summary { color: var(--accent); cursor: pointer; width: fit-content; }
@@ -620,17 +622,12 @@
 }
 
 .torrent-status-bar,
+.torrent-toolbar,
 .torrent-filters,
 .torrent-footnote,
 #media .view-heading,
 #torrents .view-heading { justify-content: space-between; }
-.torrent-workspace {
-  min-width: 0;
-  background: var(--rail);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  overflow: hidden;
-}
+.torrent-workspace { min-width: 0; }
 #amule-download-engine { margin-block-end: 1rem; }
 #amule-download-heading .field-hint { font-weight: normal; margin-inline-start: .35rem; }
 .media-details {
@@ -694,7 +691,7 @@
   font-weight: 650;
 }
 .torrent-workspace[data-drop="true"] { outline: 2px dashed var(--accent); outline-offset: -3px; }
-.torrent-status-bar { padding: .9rem 1rem; }
+.torrent-status-bar { padding-block: .75rem; }
 .torrent-metrics {
   display: flex;
   flex-wrap: wrap;
@@ -706,17 +703,18 @@
 .torrent-metrics dd {
   margin: .15rem 0 0;
   color: var(--accent);
-  font-size: 1.32rem;
+  font-size: 1rem;
   font-weight: 650;
   font-variant-numeric: tabular-nums;
 }
 .torrent-metrics div:nth-child(2) dd { color: var(--traffic-tx); }
 .torrent-metrics div:nth-child(3) dd { color: var(--fg); }
-.torrent-toolbar, .torrent-filters, .torrent-footnote, .torrent-inspector, .torrent-connection {
-  padding: .65rem 1rem;
+.torrent-toolbar, .torrent-commands, .torrent-footnote, .torrent-inspector, .torrent-connection {
+  padding-block: .65rem;
   border-block-start: 1px solid var(--line);
 }
-.torrent-toolbar { background: var(--panel); }
+.torrent-filters { padding-block-end: .65rem; }
+.torrent-toolbar .button { font-size: .94rem; }
 #torrents .torrent-primary { color: var(--accent-text); background: var(--accent); border-color: var(--accent); }
 #torrents-add-panel {
   width: min(35rem, calc(100% - 24px));
@@ -727,7 +725,6 @@
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   gap: .75rem;
-  animation: view-enter 160ms ease-out both;
 }
 .torrent-add-body {
   min-block-size: 0;
@@ -764,7 +761,6 @@
   border-radius: 4px;
   text-align: center;
   cursor: pointer;
-  transition: background-color 140ms ease, color 140ms ease;
 }
 .torrent-source label { margin: 0; }
 .torrent-source span:hover { background: var(--panel); }
@@ -820,8 +816,8 @@
 @media (max-width: 480px) {
   .torrent-add-actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
 }
-.torrent-commands { display: flex; flex-wrap: wrap; gap: .2rem; }
-#torrents .torrent-command { inline-size: 2rem; min-block-size: 2rem; padding: 0; border-color: transparent; }
+.torrent-commands { display: flex; flex-wrap: wrap; gap: .35rem; }
+#torrents .torrent-command { font-size: .85rem; padding: .35rem .55rem; }
 #torrents .torrent-command:not(:disabled):is(:hover, :focus-visible) {
   color: var(--accent); background: var(--accent-bg); border-color: var(--line);
 }
@@ -856,15 +852,14 @@
   block-size: 1.5px; background: currentColor; border-radius: 1px;
 }
 .torrent-toolbar-target {
-  flex: 1 1 10rem; min-inline-size: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
-  font-size: .82rem; color: var(--muted);
+  flex-basis: 100%; margin: 0 0 .1rem; overflow-wrap: anywhere; font-size: .875rem;
 }
 #torrents-remove-name { color: var(--fg); font-weight: 650; overflow-wrap: anywhere; }
 @media (pointer: coarse) {
-  #torrents .torrent-command { inline-size: 2.75rem; min-block-size: 2.75rem; }
+  #torrents :is(.torrent-command, .torrent-primary, #torrents-filters button, .torrent-name) { min-block-size: 2.75rem; }
 }
 #torrents #torrents-filters { display: flex; flex-wrap: wrap; gap: .3rem; }
-#torrents-filters button { padding: .3rem .6rem; }
+#torrents-filters button { padding: .3rem .6rem; font-size: .85rem; }
 #torrents-filters [aria-pressed="true"], .torrent-tabs [aria-selected="true"] {
   color: var(--accent);
   background: var(--accent-bg);
@@ -872,9 +867,10 @@
 .torrent-search { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
 #torrents-search { width: min(100%, 12rem); }
 #torrents .table-wrap { min-width: 0; border-radius: 0; }
+#torrents .table-wrap:focus-visible { outline-offset: -2px; }
 #torrents table { width: 100%; margin: 0; font-variant-numeric: tabular-nums; }
-#torrents th { white-space: nowrap; }
-#torrents-queue th, #torrents-queue td { padding: .48rem .7rem; }
+#torrents th { font: 650 .85rem/1.4 system-ui; letter-spacing: normal; text-transform: none; }
+#torrents-queue th, #torrents-queue td { padding: .4rem .65rem; }
 #torrents th button, #torrents .torrent-name {
   padding: .2rem 0;
   color: inherit;
@@ -882,10 +878,10 @@
   border: 0;
   border-radius: 0;
   text-align: left;
+  font: inherit;
 }
-#torrents .torrent-name { font-weight: 650; overflow-wrap: anywhere; }
+#torrents .torrent-name { font-weight: 650; white-space: normal; overflow-wrap: anywhere; }
 #torrents .torrent-name:hover { text-decoration: underline; }
-#torrents tbody tr { transition: background-color 140ms ease; }
 #torrents tbody tr[data-selected="true"] { background: var(--accent-bg); }
 #torrents td[data-stat="down"] { color: var(--accent); }
 #torrents td[data-stat="up"] { color: var(--traffic-tx); }
@@ -893,13 +889,13 @@
 #torrents td small {
   display: block;
   color: var(--muted);
+  font-size: .8125rem;
   overflow-wrap: anywhere;
 }
 
 #torrents .torrent-activity { min-width: 13rem; }
 .torrent-progress { display: flex; align-items: center; gap: .5rem; }
 .torrent-progress progress { display: block; min-width: 0; max-width: 25rem; }
-#torrents td .torrent-logical-progress { font-size: .73rem; }
 .torrent-progress[data-checking="true"] progress, .torrent-verification progress { accent-color: var(--traffic-tx); }
 .torrent-progress small { flex-shrink: 0; white-space: nowrap; }
 .torrent-verification {
@@ -914,10 +910,13 @@
 }
 .torrent-verification > progress { grid-column: 1 / -1; }
 .torrent-verification > strong { word-break: break-word; }
-.torrent-empty, #torrents-state { padding: .7rem 1rem; margin: 0; }
+.torrent-empty, #torrents-state { padding-block: .7rem; margin: 0; }
 #torrents-state[data-state="error"] { color: var(--warning); }
-.torrent-inspector { background: var(--panel); }
-.torrent-inspector h2 { margin: 0 0 .45rem; font-size: 1.08rem; overflow-wrap: anywhere; }
+.torrent-inspector-heading {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .65rem; margin-bottom: .45rem;
+}
+.torrent-inspector-heading h2 { margin: 0; font-size: 1.08rem; overflow-wrap: anywhere; }
+.torrent-inspector-heading code { color: var(--muted); font-size: .85rem; }
 .torrent-tabs { padding-bottom: .6rem; border-bottom: 1px solid var(--line); }
 #torrents-detail { padding-top: .65rem; }
 .torrent-details-grid {
@@ -932,16 +931,11 @@
 .torrent-piece-map { display: grid; grid-template-columns: repeat(auto-fill, minmax(9px, 1fr)); gap: 2px; margin: .55rem 0; }
 .torrent-piece-map span { height: 8px; background: var(--line); }
 .torrent-piece-map span[data-piece="true"] { background: var(--accent); }
-.torrent-connectivity { padding: .65rem 1rem; border-block-start: 1px solid var(--line); }
+.torrent-connectivity { padding-block: .65rem; border-block-start: 1px solid var(--line); }
 .torrent-connectivity summary { cursor: pointer; font-weight: 650; }
 .torrent-connectivity dl { margin-bottom: .6rem; }
 .torrent-connection > p, .torrent-footnote > p { margin: 0; }
 .torrent-connection a { margin-inline-start: auto; }
-
-@media (prefers-reduced-motion: reduce) {
-  #torrents tbody tr, .torrent-source span { transition: none; }
-  #torrents-add-panel[open] { animation: none; }
-}
 
 #tls-metadata {
   display: grid;

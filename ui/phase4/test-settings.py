@@ -1102,6 +1102,7 @@ def exercise_torrents(run, screenshot, press, screenshots):
     assert value("#torrents-web-port") == run("return location.port")
     assert value("#torrents-queue progress", "value") == .5 and not value("#torrents-sample", "hidden")
     assert value("#torrents-selection") == "Album sintetico"
+    assert value("#torrents-selection-hash") == Fixture.torrent_hash[:8].upper()
     selected_row = '#torrents-queue tr[data-selected=true]'
     assert "1,5 KiB di contenuto" in value(selected_row)
     assert value(selected_row + " .torrent-logical-progress") == "1 KiB / 2 KiB logici validi"
@@ -1113,8 +1114,9 @@ def exercise_torrents(run, screenshot, press, screenshots):
         run("document.querySelector('#torrents-inspector').scrollIntoView({block: 'center', behavior: 'instant'})")
         (screenshots / "revival-torrent-padding.png").write_bytes(b64decode(screenshot()))
     assert "Album sintetico" in value("#torrents-toolbar-target")
-    assert run("return Array.from(document.querySelectorAll('.torrent-command')).every(button => "
-               "button.getAttribute('aria-label') && getComputedStyle(button.firstElementChild, '::before').content === '\"\"')")
+    assert run("return [...document.querySelectorAll('.torrent-command')].every(button => "
+               "button.textContent.trim() && button.getAttribute('aria-describedby') === 'torrents-toolbar-target' && "
+               "getComputedStyle(button.firstElementChild, '::before').content === '\"\"')")
 
     click('#torrents-queue [data-sort="name"]')
     assert rows() == ["Album sintetico", "Download sospeso", "Seed archivio", "Verifica immagine"]
@@ -1158,6 +1160,8 @@ def exercise_torrents(run, screenshot, press, screenshots):
                          !!files[2].querySelector('select');""")
     assert run("return document.activeElement.id === 'torrent-tab-files' && "
                "document.querySelector('#torrents-detail').getAttribute('aria-labelledby') === 'torrent-tab-files'")
+    assert run("const files = document.querySelector('#torrents-detail [role=region]'); files.focus(); "
+               "return document.activeElement === files && files.getAttribute('aria-label') === 'File'")
     assert Fixture.torrent_actions == [("files", {"hash": Fixture.torrent_hash})]
     click('[data-torrent-tab="peers"]')
     wait_text("#torrents-detail", "192.0.2.10:40400")
@@ -1201,13 +1205,13 @@ def exercise_torrents(run, screenshot, press, screenshots):
     wait_text("#torrents-queue tr[data-selected=true]", "In pausa")
     assert Fixture.torrent_actions[-1] == ("pause", {"hash": Fixture.torrent_hash})
     eventually(lambda: not value('[data-torrent-command="stop"]', "disabled"))
-    assert value('[data-torrent-command="resume"]', "getAttribute('aria-label')") == "Riprendi"
+    assert value('[data-torrent-command="resume"]') == "Riprendi"
     click('[data-torrent-command="stop"]')
     wait_text("#torrents-queue tr[data-selected=true]", "Arrestato")
     assert Fixture.torrent_actions[-1] == ("stop", {"hash": Fixture.torrent_hash})
     eventually(lambda: not value('[data-torrent-command="resume"]', "disabled"))
     assert value('[data-torrent-command="stop"]', "disabled")
-    assert value('[data-torrent-command="resume"]', "getAttribute('aria-label')") == "Avvia"
+    assert value('[data-torrent-command="resume"]') == "Avvia"
     click('[data-torrent-command="resume"]')
     wait_text("#torrents-queue tr[data-selected=true]", "In download")
     assert Fixture.torrent_actions[-1] == ("resume", {"hash": Fixture.torrent_hash})
@@ -1390,13 +1394,26 @@ def exercise_torrents(run, screenshot, press, screenshots):
 
     frame = run("""const frame = document.createElement('iframe');
                    frame.src = '/#services/torrents';
-                   frame.style.cssText = 'position:fixed;top:10px;left:10px;width:390px;height:720px;border:0;z-index:9999';
+                   frame.style.cssText = 'position:fixed;top:10px;left:10px;width:390px;height:700px;border:0;z-index:9999';
                    document.body.append(frame);
                    window.torrentMobileFrame = frame;
                    return frame;""")
     try:
         eventually(lambda: run("""return torrentMobileFrame.contentDocument
             .querySelector('#torrents-open-add')?.disabled === false;"""))
+        assert run("""const doc = torrentMobileFrame.contentDocument;
+                      const queue = doc.querySelector('#torrents-queue');
+                      const target = doc.querySelector('#torrents-toolbar-target');
+                      const row = queue.querySelector('[data-selected=true] .torrent-name');
+                      queue.focus();
+                      return doc.activeElement === queue && queue.getAttribute('role') === 'region' &&
+                             row && target.textContent.includes(row.textContent) &&
+                             doc.querySelector('#torrents-selection').textContent === row.textContent &&
+                             doc.documentElement.scrollWidth <= torrentMobileFrame.contentWindow.innerWidth;""")
+        if screenshots:
+            run("""torrentMobileFrame.contentDocument.querySelector('#torrents-toolbar-target')
+                .scrollIntoView({block: 'center', behavior: 'instant'});""")
+            (screenshots / "revival-torrent-queue-mobile.png").write_bytes(b64decode(screenshot(frame)))
         run("""const doc = torrentMobileFrame.contentDocument;
                if (doc.body.dataset.theme !== 'dark') doc.querySelector('#theme-toggle').click();
                doc.querySelector('#torrents-open-add').click();
@@ -1781,8 +1798,8 @@ def exercise(driver, browser_url, screenshots=None):
                    "rows[0].textContent.includes('In rotazione') && rows[1].textContent.includes('In standby') && "
                    "rows[1].textContent.includes('Campione scaduto') && "
                    "rows[1].textContent.includes('collegamento e backplane') && "
-                   "rows[1].querySelectorAll('dd')[2].textContent === 'n.d.' && "
-                   "rows[0].querySelectorAll('dd')[2].textContent === '0';")
+                   "rows[1].querySelectorAll('.smart-key-metrics:not(.smart-disk-status) dd')[2].textContent === 'n.d.' && "
+                   "rows[0].querySelectorAll('.smart-key-metrics:not(.smart-disk-status) dd')[2].textContent === '0';")
         assert run("return document.querySelector('#storage-alert').dataset.health === 'attention' && "
                    "document.querySelector('#storage-summary-disks').textContent === '1 / 2 regolari' && "
                    "document.querySelector('#storage-summary-temperatures').textContent === '26 °C' && "
@@ -1821,12 +1838,44 @@ def exercise(driver, browser_url, screenshots=None):
         assert run("const input = document.querySelector('.smart-disk[data-health=attention] .smart-device-id input');"
                    "input.focus(); return input.readOnly && input.value === 'b'.repeat(64) && input.selectionEnd === 64;")
         assert Fixture.telemetry_samples == samples
-        browser_request(driver, path + "/window/rect", {"width": 390, "height": 790})
-        assert run("return document.documentElement.scrollWidth <= window.innerWidth")
-        if screenshots:
-            run("document.querySelector('#storage-smart').scrollIntoView()")
-            (screenshots / "revival-smart-mobile.png").write_bytes(b64decode(browser_request(driver, path + "/screenshot")))
-        browser_request(driver, path + "/window/rect", {"width": 1270, "height": 890})
+        run("""
+            const frame = document.createElement('iframe');
+            frame.id = 'mobile-smart-fixture';
+            frame.src = '/#overview';
+            frame.style.cssText = 'position:fixed;inset:0;width:390px;height:700px;border:0;z-index:10';
+            document.body.append(frame);
+        """)
+        try:
+            eventually(lambda: run("""
+                const doc = document.querySelector('#mobile-smart-fixture').contentDocument;
+                return doc.querySelector('#latest-storage-alert a')?.hash === '#storage/disks/bay/2';
+            """))
+            run("document.querySelector('#mobile-smart-fixture').contentDocument.querySelector('#latest-storage-alert a').click()")
+            eventually(lambda: run("""
+                const doc = document.querySelector('#mobile-smart-fixture').contentDocument;
+                return doc.activeElement.textContent === 'Baia 2 · sdc';
+            """))
+            assert run("""
+                const win = document.querySelector('#mobile-smart-fixture').contentWindow;
+                const doc = win.document;
+                const row = doc.querySelector('#storage-smart [data-selected]');
+                const status = row.querySelector('.smart-disk-status');
+                const values = [...status.querySelectorAll('dd')].map(node => node.textContent);
+                const details = row.querySelector('.smart-device-details > summary');
+                return doc.documentElement.scrollWidth <= win.innerWidth &&
+                    status.getBoundingClientRect().top >= doc.querySelector('.bar').getBoundingClientRect().bottom &&
+                    status.getBoundingClientRect().bottom < win.innerHeight && !details.parentElement.open &&
+                    details.getAttribute('aria-label') === 'Dettagli SMART · Baia 2 · sdc' &&
+                    values[0] === 'Attenzione' && values[1] === 'Errori SATA/CRC' &&
+                    values[2].startsWith('Campione scaduto') && values[3] === 'In standby';
+            """)
+            if screenshots:
+                frame = browser_request(driver, path + "/element", {"using": "css selector", "value": "#mobile-smart-fixture"})
+                element_id = frame["element-6066-11e4-a52e-4f735466cecf"]
+                (screenshots / "revival-smart-mobile.png").write_bytes(
+                    b64decode(browser_request(driver, path + f"/element/{element_id}/screenshot")))
+        finally:
+            run("document.querySelector('#mobile-smart-fixture').remove()")
         run("document.querySelector('#storage-hardware-ack').click()")
         eventually(lambda: Fixture.storage_alert_acknowledged and run("return document.querySelector('#storage-hardware-ack').hidden"))
         assert run("return !document.querySelector('#storage-hardware-alert').hidden && "
@@ -1838,6 +1887,7 @@ def exercise(driver, browser_url, screenshots=None):
         samples = Fixture.telemetry_samples
         run("document.querySelector('#storage-smart .smart-history-link:not([hidden])').click()")
         assert run("return document.activeElement.closest('details').dataset.disk === 'sdb' && "
+                   "document.activeElement.getAttribute('aria-label') === 'Campioni datati · Baia 1 · sdb' && "
                    "document.querySelector('#smart-trends').textContent.includes('3 giorni rilevati') && "
                    "document.querySelector('#smart-trends').textContent.includes('Giorno UTC')")
         run("document.querySelector('.smart-history-back').click()")

@@ -535,26 +535,26 @@ const smartHealth = new Map([
 ]);
 const smartFirmware = new Map([["passed", "Superato"], ["failed", "Fallito"], ["unknown", "Non determinato"]]);
 const smartEvidence = new Map([
-  ["firmware-failed", "Il firmware segnala SMART fallito."],
-  ["firmware-failure-retained", "Guasto SMART rilevato in precedenza. In attesa di due letture valide."],
-  ["oem-threshold", "Un attributo ha raggiunto la soglia del produttore."],
-  ["oem-threshold-history", "Il disco segnala un precedente superamento della soglia SMART."],
-  ["pending-sectors", "Sono presenti settori instabili in attesa di verifica."],
-  ["uncorrectable-sectors", "Sono presenti settori non correggibili."],
-  ["reallocated-sectors", "Il disco registra settori già riallocati."],
-  ["reallocation-increasing", "I settori riallocati sono aumentati."],
-  ["media-errors", "Il disco riporta errori di lettura o scrittura non correggibili."],
-  ["end-to-end-errors", "Il disco segnala errori di integrità nel percorso dei dati."],
-  ["spin-retries", "Il disco registra tentativi di riavvio del motore."],
-  ["command-timeouts", "Il disco registra comandi scaduti. Controlla gli eventi del controller."],
-  ["sata-crc", "Il disco registra errori SATA/CRC. Controlla collegamento e backplane."],
-  ["sata-crc-historical", "Il contatore SATA/CRC conserva errori precedenti del collegamento."],
-  ["scsi-timeouts", "Il kernel ha registrato nuovi timeout del dispositivo."],
-  ["self-test-failed", "L’ultimo self-test registra un errore."],
-  ["smart-log-errors", "Il registro SMART contiene errori."],
-  ["smart-acquisition-incomplete", "Il campionamento SMART è incompleto."],
-  ["attributes-unavailable", "Il disco non ha fornito attributi SMART utilizzabili."],
-  ["temperature-high", "La temperatura del disco richiede attenzione."],
+  ["firmware-failed", ["SMART fallito", "Il firmware segnala SMART fallito."]],
+  ["firmware-failure-retained", ["Guasto SMART precedente", "Guasto SMART rilevato in precedenza. In attesa di due letture valide."]],
+  ["oem-threshold", ["Soglia del produttore", "Un attributo ha raggiunto la soglia del produttore."]],
+  ["oem-threshold-history", ["Soglia superata in precedenza", "Il disco segnala un precedente superamento della soglia SMART."]],
+  ["pending-sectors", ["Settori pendenti", "Sono presenti settori instabili in attesa di verifica."]],
+  ["uncorrectable-sectors", ["Settori non correggibili", "Sono presenti settori non correggibili."]],
+  ["reallocated-sectors", ["Settori riallocati", "Il disco registra settori già riallocati."]],
+  ["reallocation-increasing", ["Riallocazioni in aumento", "I settori riallocati sono aumentati."]],
+  ["media-errors", ["Errori di lettura o scrittura", "Il disco riporta errori di lettura o scrittura non correggibili."]],
+  ["end-to-end-errors", ["Errori di integrità", "Il disco segnala errori di integrità nel percorso dei dati."]],
+  ["spin-retries", ["Tentativi di riavvio del motore", "Il disco registra tentativi di riavvio del motore."]],
+  ["command-timeouts", ["Comandi scaduti", "Il disco registra comandi scaduti. Controlla gli eventi del controller."]],
+  ["sata-crc", ["Errori SATA/CRC", "Il disco registra errori SATA/CRC. Controlla collegamento e backplane."]],
+  ["sata-crc-historical", ["Errori SATA/CRC storici", "Il contatore SATA/CRC conserva errori precedenti del collegamento."]],
+  ["scsi-timeouts", ["Timeout di I/O", "Il kernel ha registrato nuovi timeout del dispositivo."]],
+  ["self-test-failed", ["Self-test fallito", "L’ultimo self-test registra un errore."]],
+  ["smart-log-errors", ["Errori nel registro SMART", "Il registro SMART contiene errori."]],
+  ["smart-acquisition-incomplete", ["Campione incompleto", "Il campionamento SMART è incompleto."]],
+  ["attributes-unavailable", ["Attributi indisponibili", "Il disco non ha fornito attributi SMART utilizzabili."]],
+  ["temperature-high", ["Temperatura elevata", "La temperatura del disco richiede attenzione."]],
 ]);
 const smartAttributeNames = new Map([
   [5, "Settori riallocati"], [9, "Ore di funzionamento"], [10, "Tentativi di avvio motore"],
@@ -634,9 +634,11 @@ hardwareAck.addEventListener("click", async () => {
   }
 });
 
-function smartAgeText(age) {
+function smartAgeText(age, freshness) {
   if (!finite(age) || age < 0) return "Campione non disponibile";
-  return "Campione " + (age < 60 ? measurement(age, "s") : duration(age)) + " fa";
+  const elapsed = (age < 60 ? measurement(age, "s") : duration(age)) + " fa";
+  if (freshness === "unavailable") return "Campione non disponibile · Ultimo " + elapsed;
+  return (freshness === "stale" ? "Campione scaduto · " : "Campione ") + elapsed;
 }
 
 function smartLabel(value) {
@@ -673,11 +675,27 @@ function smartTable(title, columns, rows) {
   return wrap;
 }
 
+function smartDiskName(disk) {
+  return disk.bay ? "Baia " + disk.bay + " · " + disk.name : disk.name;
+}
+
 function smartDetails(disk, open) {
   const details = element("details", undefined, "smart-device-details");
   details.open = open;
-  details.append(element("summary", "Dettagli SMART"));
+  const summary = element("summary", "Dettagli SMART");
+  summary.setAttribute("aria-label", "Dettagli SMART · " + smartDiskName(disk));
+  details.append(summary);
   const body = element("div", undefined, "smart-details-content");
+  const device = [smartLabel(disk.model), finite(disk.capacity_bytes) ? bytes(disk.capacity_bytes) : "",
+    smartLabel(disk.ata_port), smartLabel(disk.raid_membership)].filter(Boolean);
+  if (device.length) body.append(element("p", device.join(" · "), "field-hint"));
+  body.append(element("p", undefined, "field-hint smart-firmware-summary"),
+    element("p", undefined, "field-hint smart-energy-summary"));
+  if (disk.evidence.length) {
+    const evidence = element("ul", undefined, "smart-evidence");
+    evidence.append(...disk.evidence.map(message => element("li", message)));
+    body.append(evidence);
+  }
   const diagnosis = disk.diagnostics;
   const attrs = Array.isArray(diagnosis.attributes) ? diagnosis.attributes.slice(0, 255)
     .filter(attr => Number.isInteger(attr?.id) && attr.id >= 1 && attr.id <= 255) : [];
@@ -734,8 +752,7 @@ function smartDiskMeta(disk) {
   const timer = disk.timer && !diskEnergyModes.has(disk.energy?.mode)
     ? "Timer ATA " + disk.timer.toLocaleLowerCase("it-IT") : "";
   return [
-    disk.power, "Firmware SMART " + smartFirmware.get(disk.firmware).toLocaleLowerCase("it-IT"),
-    smartAgeText(disk.age), disk.freshness === "stale" ? "Campione scaduto" : "",
+    "Firmware SMART " + smartFirmware.get(disk.firmware).toLocaleLowerCase("it-IT"),
     disk.readFailed && disk.energy?.smart_refresh !== "failed" ? "Lettura non riuscita" : "", timer,
   ].filter(Boolean).join(" · ");
 }
@@ -756,8 +773,8 @@ function smartEnergySummary(disk) {
 }
 
 function renderSmartDiskMeta(node, disk) {
-  const sample = node.querySelector(".smart-sample-summary");
-  sample.textContent = smartDiskMeta(disk);
+  node.querySelector(".smart-sample-summary").textContent = smartAgeText(disk.age, disk.freshness);
+  node.querySelector(".smart-firmware-summary").textContent = smartDiskMeta(disk);
   const energy = node.querySelector(".smart-energy-summary");
   energy.textContent = smartEnergySummary(disk);
   energy.hidden = !energy.textContent;
@@ -773,22 +790,23 @@ function smartDiskCard(disk, open) {
   node.dataset.key = disk.key;
   if (disk.bay) node.dataset.bay = String(disk.bay);
   node.dataset.health = disk.health;
-  const heading = element("div", undefined, "smart-disk-heading");
-  const device = element("div", undefined, "smart-disk-identity");
-  const names = element("div");
-  const title = element("h3", disk.bay ? "Baia " + disk.bay + " · " + disk.name : disk.name);
+  const title = element("h3", smartDiskName(disk));
   title.tabIndex = -1;
-  names.append(title);
-  const subtitle = [smartLabel(disk.model), finite(disk.capacity_bytes) ? bytes(disk.capacity_bytes) : "",
-    smartLabel(disk.ata_port), smartLabel(disk.raid_membership)].filter(Boolean);
-  if (subtitle.length) names.append(element("p", subtitle.join(" · "), "field-hint"));
-  device.append(names);
-  const health = element("span", undefined, "smart-assessment");
+  const health = element("dd", undefined, "smart-assessment");
   const indicator = element("span", undefined, "smart-assessment-icon");
   indicator.setAttribute("aria-hidden", "true");
   health.append(indicator, smartHealth.get(disk.health));
-  heading.append(device, health);
-  node.append(heading);
+  const status = element("dl", undefined, "smart-key-metrics smart-disk-status");
+  for (const [label, value] of [
+    ["Salute", health], ["Causa", element("dd", disk.cause || "—")],
+    ["Campione", element("dd", undefined, "smart-sample-summary")],
+    ["Alimentazione", element("dd", disk.power)],
+  ]) {
+    const fact = element("div");
+    fact.append(element("dt", label), value);
+    status.append(fact);
+  }
+  node.append(title, status);
   const indicators = element("dl", undefined, "smart-key-metrics");
   for (const [key, label, unit] of smartAttributes) {
     const fact = element("div");
@@ -796,22 +814,15 @@ function smartDiskCard(disk, open) {
     indicators.append(fact);
   }
   node.append(indicators);
-  if (disk.evidence.length) {
-    const evidence = element("ul", undefined, "smart-evidence");
-    evidence.append(...disk.evidence.map(message => element("li", message)));
-    node.append(evidence);
-  }
   if (disk.health === "degrading" || disk.health === "critical") {
     node.append(element("p", "Verifica il backup e valuta la sostituzione del disco.", "smart-recommendation"));
   }
-  const meta = element("div", undefined, "smart-disk-meta");
-  meta.append(element("p", undefined, "field-hint smart-sample-summary"),
-    element("p", undefined, "field-hint smart-energy-summary"));
   const history = element("button", "Storico SMART", "button smart-history-link");
   history.type = "button";
+  history.setAttribute("aria-label", "Storico SMART · " + smartDiskName(disk));
   history.dataset.disk = disk.name;
   history.hidden = !trendList.querySelector(`details[data-disk="${disk.name}"]`);
-  node.append(meta, smartDetails(disk, open), history);
+  node.append(smartDetails(disk, open), history);
   renderSmartDiskMeta(node, disk);
   return node;
 }
@@ -856,7 +867,8 @@ function smartInventory(data, health) {
     const bay = Number.isInteger(disk.bay) && disk.bay >= 1 && disk.bay <= 4 ? disk.bay : null;
     const evidence = Array.isArray(diagnostics.evidence) ? diagnostics.evidence.slice(0, 16)
       .map(code => smartEvidence.get(code)).filter(Boolean) : [];
-    return {...disk, diagnostics, bay, age, freshness, key: smartLabel(disk.identity) || disk.name, evidence,
+    return {...disk, diagnostics, bay, age, freshness, key: smartLabel(disk.identity) || disk.name,
+      evidence: evidence.map(([, detail]) => detail), cause: evidence[0]?.[0],
       energyActivityAge, energyIsFresh: powerIsFresh,
       firmware: smartFirmware.has(diagnostics.firmware) ? diagnostics.firmware : firmwareFallback,
       health: smartHealth.has(diagnostics.health) ? diagnostics.health : healthFallback,
@@ -1118,7 +1130,7 @@ function trendHistory(disk, open) {
   details.dataset.disk = disk.name;
   details.open = open;
   const caption = element("summary", "Campioni datati");
-  caption.setAttribute("aria-label", "Campioni SMART di " + disk.name);
+  caption.setAttribute("aria-label", "Campioni datati · " + (disk.context || disk.name));
   const wrap = element("div", undefined, "table-wrap");
   wrap.tabIndex = 0;
   wrap.setAttribute("role", "region");
@@ -1146,7 +1158,7 @@ function trendHistory(disk, open) {
   const back = element("button", "Torna al disco", "button smart-history-back");
   back.type = "button";
   back.dataset.disk = disk.name;
-  back.hidden = !smartDiskList.querySelector(`.smart-history-link[data-disk="${disk.name}"]`);
+  back.hidden = !disk.context;
   details.append(caption, wrap, back);
   return details;
 }
@@ -1184,6 +1196,7 @@ function trendDisk(disk, open) {
 function storageTrends(data) {
   const sample = data.smart_trends;
   const disks = [];
+  const links = Array.from(smartDiskList.querySelectorAll(".smart-history-link"));
   if (sample?.schema === 1 && Array.isArray(sample.disks)) {
     for (const disk of sample.disks.slice(0, 4)) {
       if (!/^sd[a-z]{1,3}$/.test(disk?.name) || !Array.isArray(disk.points)) continue;
@@ -1197,11 +1210,14 @@ function storageTrends(data) {
           }
           return values;
         });
-      if (points.length) disks.push({name: disk.name, points});
+      if (points.length) {
+        const origin = links.find(link => link.dataset.disk === disk.name)?.closest(".smart-disk");
+        disks.push({name: disk.name, points, context: origin?.querySelector("h3").textContent});
+      }
     }
   }
   const names = new Set(disks.map(disk => disk.name));
-  for (const link of smartDiskList.querySelectorAll(".smart-history-link")) link.hidden = !names.has(link.dataset.disk);
+  for (const link of links) link.hidden = !names.has(link.dataset.disk);
   const focus = document.activeElement;
   const parent = focus?.closest("#smart-trend-list details");
   const previous = parent ? Array.from(trendList.querySelectorAll("details")) : [];

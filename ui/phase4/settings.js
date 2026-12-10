@@ -2774,7 +2774,6 @@ async function configurationRequest(domain, action, body) {
     const started = torrent?.started || torrent?.active;
     const name = torrent ? torrentLabel(torrent) : "";
     writeText(commandTarget, name ? "Selezionato · " + name : "Nessun torrent selezionato");
-    commandTarget.title = name || "";
     view.setAttribute("aria-busy", String(active));
     find("reload").disabled = active;
     find("open-add").disabled = active || !available;
@@ -2796,8 +2795,7 @@ async function configurationRequest(domain, action, body) {
         (action === "remove" && hash(torrent.protected_by) && !hash(torrent.superseded_by));
       if (action === "resume") {
         const label = torrent?.verify_only ? "Avvia download" : torrent?.open && !started ? "Riprendi" : "Avvia";
-        control.setAttribute("aria-label", label);
-        control.title = label;
+        writeText(control.lastChild, label);
       }
     }
   }
@@ -3133,7 +3131,10 @@ async function configurationRequest(domain, action, body) {
     });
     details.setAttribute("aria-labelledby", "torrent-tab-" + tab);
     if (!torrent) return;
-    find("selection").textContent = torrent.name || torrent.hash;
+    writeText(find("selection"), torrent.name || torrent.hash);
+    const identity = find("selection-hash");
+    identity.hidden = !torrent.name;
+    writeText(identity, torrent.name ? torrent.hash.slice(0, 8).toUpperCase() : "");
     if (details.dataset.hash !== torrent.hash || details.dataset.tab !== tab) {
       details.replaceChildren();
       details.dataset.hash = torrent.hash;
@@ -3188,6 +3189,9 @@ async function configurationRequest(domain, action, body) {
     } else {
       const wrapper = node("div");
       wrapper.className = "table-wrap";
+      wrapper.tabIndex = 0;
+      wrapper.setAttribute("role", "region");
+      wrapper.setAttribute("aria-label", tabs.find(button => button.dataset.torrentTab === type).textContent);
       const [labels, format] = formats[type];
       const rows = table(wrapper, labels);
       for (const item of data[type]) {

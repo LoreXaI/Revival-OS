@@ -454,30 +454,30 @@
               <span id="torrents-service" class="status">In attesa</span>
             </header>
             <div class="torrent-toolbar">
-              <button id="torrents-open-add" type="button" class="button torrent-primary" aria-label="Aggiungi torrent" aria-haspopup="dialog" aria-controls="torrents-add-panel" disabled>+ Torrent</button>
-              <div class="torrent-commands" role="group" aria-label="Azioni torrent" aria-describedby="torrents-toolbar-target">
-                <button type="button" class="button torrent-command" data-torrent-command="resume" aria-label="Avvia" title="Avvia" disabled><span aria-hidden="true"></span></button>
-                <button type="button" class="button torrent-command" data-torrent-command="pause" aria-label="Metti in pausa" title="Metti in pausa" disabled><span aria-hidden="true"></span></button>
-                <button type="button" class="button torrent-command" data-torrent-command="stop" aria-label="Arresta" title="Arresta" disabled><span aria-hidden="true"></span></button>
-                <button type="button" class="button torrent-command" data-torrent-command="recheck" aria-label="Verifica pezzi" title="Verifica pezzi" disabled><span aria-hidden="true"></span></button>
-                <button type="button" class="button torrent-command" data-torrent-command="remove" aria-label="Rimuovi dalla coda" title="Rimuovi dalla coda" aria-haspopup="dialog" disabled><span aria-hidden="true"></span></button>
-              </div>
-              <p id="torrents-toolbar-target" class="torrent-toolbar-target">Nessun torrent selezionato</p>
+              <button id="torrents-open-add" type="button" class="button torrent-primary" aria-haspopup="dialog" aria-controls="torrents-add-panel" disabled>Aggiungi torrent</button>
+              <label class="torrent-search">Cerca nella coda
+                <input id="torrents-search" type="search" maxlength="128" placeholder="Nome torrent">
+              </label>
             </div>
             <p id="torrents-state" role="status" hidden></p>
             <div class="torrent-filters">
-              <div id="torrents-filters" aria-label="Filtra coda">
+              <div id="torrents-filters" role="group" aria-label="Filtra coda">
                 <button type="button" class="button" data-torrent-filter="all" aria-pressed="true">Tutti</button>
                 <button type="button" class="button" data-torrent-filter="download" aria-pressed="false">Download</button>
                 <button type="button" class="button" data-torrent-filter="seed" aria-pressed="false">Seeding</button>
                 <button type="button" class="button" data-torrent-filter="paused" aria-pressed="false">In pausa</button>
                 <button type="button" class="button" data-torrent-filter="checking" aria-pressed="false">Verifica</button>
               </div>
-              <label class="torrent-search">Cerca nella coda
-                <input id="torrents-search" type="search" maxlength="128" placeholder="Nome torrent">
-              </label>
             </div>
-            <div id="torrents-queue" class="table-wrap" aria-label="Coda torrent"></div>
+            <div class="torrent-commands" role="group" aria-label="Azioni torrent">
+              <p id="torrents-toolbar-target" class="torrent-toolbar-target">Nessun torrent selezionato</p>
+              <button type="button" class="button torrent-command" data-torrent-command="resume" aria-describedby="torrents-toolbar-target" disabled><span aria-hidden="true"></span>Avvia</button>
+              <button type="button" class="button torrent-command" data-torrent-command="pause" aria-describedby="torrents-toolbar-target" disabled><span aria-hidden="true"></span>Metti in pausa</button>
+              <button type="button" class="button torrent-command" data-torrent-command="stop" aria-describedby="torrents-toolbar-target" disabled><span aria-hidden="true"></span>Arresta</button>
+              <button type="button" class="button torrent-command" data-torrent-command="recheck" aria-describedby="torrents-toolbar-target" disabled><span aria-hidden="true"></span>Verifica pezzi</button>
+              <button type="button" class="button torrent-command" data-torrent-command="remove" aria-describedby="torrents-toolbar-target" aria-haspopup="dialog" disabled><span aria-hidden="true"></span>Rimuovi dalla coda</button>
+            </div>
+            <div id="torrents-queue" class="table-wrap" role="region" aria-label="Coda torrent" tabindex="0"></div>
             <p id="torrents-no-results" class="torrent-empty" hidden>Nessun torrent corrisponde al filtro.</p>
             <div class="torrent-footnote">
               <p id="torrents-sample" class="field-hint" hidden>Ultimo aggiornamento <time></time></p>
@@ -488,7 +488,10 @@
               </div>
             </div>
             <section id="torrents-inspector" class="torrent-inspector" aria-labelledby="torrents-selection" hidden>
-              <h2 id="torrents-selection"></h2>
+              <header class="torrent-inspector-heading">
+                <h2 id="torrents-selection"></h2>
+                <code id="torrents-selection-hash" hidden></code>
+              </header>
               <div id="torrents-tabs" class="torrent-tabs" role="tablist" aria-label="Dettagli torrent">
                 <button type="button" class="button" role="tab" data-torrent-tab="general" id="torrent-tab-general" aria-controls="torrents-detail" aria-selected="true">Generale</button>
                 <button type="button" class="button" role="tab" data-torrent-tab="files" id="torrent-tab-files" aria-controls="torrents-detail" aria-selected="false" tabindex="-1">File</button>
