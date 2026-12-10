@@ -174,7 +174,7 @@ async function configurationRequest(domain, action, body) {
     runtime.textContent = `${state} Revisione ${data.revision.slice(0, 12)}.`;
     description.textContent = data.description ?? "";
     sambaPermissions.hidden = domain !== "samba";
-    if (domain === "amule" && controls.has("temp_dir")) {
+    if (domain === "amule" && controls.has("temp_dir") && window.revivalDashboard.hasNativeSession()) {
       const input = controls.get("temp_dir").input;
       const hint = node("small");
       hint.id = input.id + "-mounts";
@@ -1568,7 +1568,8 @@ async function configurationRequest(domain, action, body) {
   }
 
   async function load(discard = false) {
-    if (saving || loading || editor.open || (!discard && (modified() || reloadRequired))) return;
+    if (!window.revivalDashboard.hasNativeSession() || saving || loading || editor.open ||
+        (!discard && (modified() || reloadRequired))) return;
     loading = true;
     controls();
     find("load-status").textContent = "";
@@ -4529,7 +4530,7 @@ async function configurationRequest(domain, action, body) {
 // Dashboard module: torrents
 (() => {
   const engine = document.querySelector("#amule-download-engine");
-  if (!engine) return;
+  if (!engine || !window.revivalDashboard.hasNativeSession()) return;
   const stateLabel = document.querySelector("#amule-engine-status");
   const reasonLabel = document.querySelector("#amule-engine-reason");
   const message = document.querySelector("#amule-engine-message");

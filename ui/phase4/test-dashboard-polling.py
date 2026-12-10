@@ -91,12 +91,15 @@ class Fixture(helpers["Fixture"]):
         if path == "/api/session":
             if server.session_gate:
                 assert server.session_gate.wait(12), "Fixture session gate timed out"
-            if server.role == "certificate":
+            if server.role in ("certificate", "certificate-admin"):
                 return self.write(404, {})
             return self.write(200, {"authenticated": True, "username": server.username,
                                     "administrator": server.role == "administrator"})
-        if path == "/api/admin" and server.role == "certificate":
-            return self.write(403, {"result": "denied"})
+        if path == "/api/admin":
+            if server.role == "certificate":
+                return self.write(403, {"result": "denied"})
+            if server.admin_unavailable:
+                return self.write(503, {})
         if path == "/api/files" and server.file_gate:
             assert server.file_gate.wait(12), "Fixture files gate timed out"
         if path == "/api/telemetry":
@@ -247,10 +250,29 @@ def exercise(driver, fixture):
         assert fixture.requests == ["/api/session", "/api/admin", "/api/telemetry"]
         assert run("return document.querySelector('#native-session-actions').hidden")
 
+        fixture.role = "certificate-admin"
+        fixture.requests.clear()
+        navigate("?certificate-owner=1#services/sftp")
+        eventually(lambda: "/api/remote" in fixture.requests)
+        assert run("return document.title === 'SFTP amministrativo · Revival OS' && "
+                   "document.querySelector('#view-nav a[href=\"#services/media\"]').hidden && "
+                   "document.querySelector('#view-nav a[href=\"#network-view/https\"]').hidden")
+        assert "/api/sftp-data" not in fixture.requests
+
         fixture.role = "administrator"
         fixture.username = "admin"
+        fixture.admin_unavailable = True
         fixture.requests.clear()
         run("sessionStorage.setItem('revival.native-session', 'admin:admin')")
+        navigate("?admin-retry=1#accounts")
+        eventually(lambda: run("return document.querySelector('#native-session-report').textContent.includes('Nuovo tentativo')"))
+        assert fixture.requests == ["/api/session", "/api/admin"]
+        fixture.admin_unavailable = False
+        advance(15_000)
+        eventually(lambda: "/api/accounts" in fixture.requests)
+        assert fixture.requests.count("/api/admin") == 2 and "/api/telemetry" not in fixture.requests
+
+        fixture.requests.clear()
         navigate("?downloads=1#services/torrents")
         eventually(lambda: run("return document.querySelector('#torrents-service')?.dataset.state === 'online'"))
         assert "/api/telemetry" not in fixture.requests
@@ -279,7 +301,7 @@ def main():
             fixture.username = "admin"
             fixture.requests = []
             fixture.session_gate = fixture.telemetry_gate = fixture.file_gate = None
-            fixture.telemetry_unavailable = False
+            fixture.telemetry_unavailable = fixture.admin_unavailable = False
             threading.Thread(target=fixture.serve_forever, daemon=True).start()
             with socket.create_server(("127.0.0.1", 0)) as available:
                 port = available.getsockname()[1]

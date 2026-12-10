@@ -332,6 +332,8 @@ class Fixture(BaseHTTPRequestHandler):
                                         "last": {"job": "smart-short", "result": "passed", "time": 1731731217}},
                 "smart_trends": {"schema": 1, "disks": [
                     {"name": "sdb", "serial": "PRIVATE-FIXTURE-SERIAL", "points": [
+                        {"time": 1731558400, "temperature_c": 31, "reallocated_sectors": 1, "pending_sectors": 0,
+                         "uncorrectable_sectors": 0},
                         {"time": 1731644800, "temperature_c": 35, "reallocated_sectors": 3, "pending_sectors": 0,
                          "uncorrectable_sectors": 0},
                         {"time": 1731731200, "temperature_c": 37, "reallocated_sectors": 4, "pending_sectors": None,
@@ -1790,13 +1792,13 @@ def exercise(driver, browser_url, screenshots=None):
         samples = Fixture.telemetry_samples
         run("document.querySelector('#storage-smart .smart-history-link:not([hidden])').click()")
         assert run("return document.activeElement.closest('details').dataset.disk === 'sdb' && "
-                   "document.querySelector('#smart-trends').textContent.includes('2 giorni rilevati') && "
+                   "document.querySelector('#smart-trends').textContent.includes('3 giorni rilevati') && "
                    "document.querySelector('#smart-trends').textContent.includes('Giorno UTC')")
         run("document.querySelector('.smart-history-back').click()")
         assert run("return document.activeElement.matches('#storage-smart .smart-history-link')")
         run("document.querySelector('#smart-trends summary').click()")
         assert run("return document.querySelector('#smart-trends details').open && "
-                   "document.querySelectorAll('#smart-trends tbody tr').length === 2")
+                   "document.querySelectorAll('#smart-trends tbody tr').length === 3")
         assert Fixture.telemetry_samples == samples
         if screenshots:
             run("document.querySelector('#smart-trends').scrollIntoView()")

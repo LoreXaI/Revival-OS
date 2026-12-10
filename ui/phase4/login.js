@@ -116,7 +116,17 @@
     checking = request;
     dashboard.pauseSession();
     try {
-      const session = await sessionRequest(undefined, undefined, signal);
+      const session = await sessionRequest(undefined, undefined, signal).catch(error => {
+        // The certificate listener has no session endpoint.
+        if (error.status === 404 && !previousPrincipal) return null;
+        throw error;
+      });
+      if (session === null) {
+        await dashboard.setSession("certificate");
+        certificateListener = true;
+        if (report.textContent === unavailable) report.textContent = "";
+        return;
+      }
       const tab = tabSession();
       const principal = session.authenticated ? principalOf(session) : "";
       if (!session.authenticated || (tab !== null && tab !== principal) ||
@@ -133,12 +143,7 @@
       if (!request.signal.aborted) actions.hidden = false;
     } catch (error) {
       if (request.signal.aborted) return;
-      // The certificate listener has no session endpoint.
-      if (error.status === 404 && !previousPrincipal) {
-        certificateListener = true;
-        if (report.textContent === unavailable) report.textContent = "";
-        await dashboard.setSession("certificate");
-      } else if (error.status === 401) {
+      if (error.status === 401) {
         showLogin(Boolean(tabSession() || previousPrincipal), window.location.hash);
       } else {
         report.textContent = unavailable;

@@ -17,6 +17,7 @@
   const primary = find("primary");
   const groupPrimary = find("primary-by-group");
   const browse = find("browse");
+  if (window.revivalDashboard.hasNativeSession?.() === false) browse.hidden = true;
   const folderBrowser = find("folder-browser");
   const add = find("add");
   const cancel = find("cancel");

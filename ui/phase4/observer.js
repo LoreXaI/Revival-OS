@@ -58,10 +58,10 @@ const routes = new Map([
   ["services/sftp", {view: "sftp", group: "access", title: "SFTP dati", owner: true}],
   ["network-view", {view: "network-view", group: "network", page: "interfaces", title: "Interfacce e traffico", telemetry: true}],
   ["network-view/address", {view: "network-view", group: "network", page: "address", title: "Indirizzamento IPv4", owner: true}],
-  ["network-view/https", {view: "network-view", group: "network", page: "https", title: "Accesso HTTPS", owner: true}],
+  ["network-view/https", {view: "network-view", group: "network", page: "https", title: "Accesso HTTPS", owner: true, native: true}],
   ["services/remote", {view: "remote", group: "network", title: "Accesso remoto", owner: true}],
   ["services/torrents", {view: "torrents", group: "applications", title: "Download Station", owner: true}],
-  ["services/media", {view: "media", group: "applications", title: "Revival Media", owner: true, capability: "media"}],
+  ["services/media", {view: "media", group: "applications", title: "Revival Media", owner: true, native: true, capability: "media"}],
   ["services", {view: "services", group: "system", title: "Stato dei servizi", owner: true}],
   ["settings/system", {group: "system", title: "Identità e orario", menu: true}],
   ["hardware", {view: "hardware", group: "system", title: "Hardware e ventola", telemetry: true}],
@@ -94,8 +94,10 @@ for (const [hash, route] of routes) {
 const navigation = Array.from(navigationPanel.querySelectorAll("a"));
 
 function routeAvailable(route) {
+  if (!route) return false;
   if (filesOnly) return route.view === "files";
   if (route.owner && !administrator) return false;
+  if (route.native && !hasNativeSession()) return false;
   if (route.domain && configurationCatalog && !configurationCatalog.has(route.domain)) return false;
   if (route.capability === "packages") return packageEnabled;
   if (route.capability === "media") return document.body.dataset.mediaRuntime === "yes";
@@ -103,6 +105,10 @@ function routeAvailable(route) {
   if (route.capability === "share-permissions")
     return document.body.dataset.dashboardListener === "lan";
   return true;
+}
+
+function routeTitle(route) {
+  return route.view === "sftp" && !hasNativeSession() ? "SFTP amministrativo" : route.title;
 }
 
 function routeFor(requested) {
@@ -116,7 +122,7 @@ function routeFor(requested) {
     title: configurationCatalog?.get(domain) || "Impostazioni",
   });
   const denied = route ? !routeAvailable(route) : false;
-  if (route && !denied) return {hash, bay: bay ? Number(bay) : null, ...route};
+  if (route && !denied) return {hash, bay: bay ? Number(bay) : null, ...route, title: routeTitle(route)};
   const fallback = filesOnly ? "files" : "overview";
   return {
     hash: fallback, ...routes.get(fallback),
@@ -211,7 +217,9 @@ function showLoadedView(route, moveFocus) {
   const {view: next, group, page, domain, title, telemetry} = route;
   for (const link of navigation) {
     const linkHash = link.getAttribute("href").slice(1);
-    link.hidden = !routeAvailable(routes.get(linkHash));
+    const target = routes.get(linkHash);
+    link.hidden = !routeAvailable(target);
+    if (target?.view === "sftp") link.textContent = routeTitle(target);
     if (linkHash === route.hash && !link.hidden) link.setAttribute("aria-current", "page");
     else if (linkHash === "settings" && domain && !routes.get(route.hash)?.menu && group === "system") link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
@@ -340,6 +348,10 @@ function canRead() {
   return Boolean(sessionMode) && !sessionChecking && !document.hidden;
 }
 
+function hasNativeSession() {
+  return sessionMode === "native" || sessionMode === "files";
+}
+
 function pauseSession() {
   sessionChecking = true;
   suspendViewReads();
@@ -385,7 +397,7 @@ async function setSession(mode) {
   resumeView();
 }
 
-window.revivalDashboard = {showView, request: panelRequest, setSession, pauseSession, endSession, canRead,
+window.revivalDashboard = {showView, request: panelRequest, setSession, pauseSession, endSession, canRead, hasNativeSession,
   setConfigurationCatalog, setConfigurationTitle};
 function restoreRoute() {
   if (displayedURL !== location.href || history.state?.revivalEntry !== displayedEntry) showView(true);
@@ -562,7 +574,7 @@ function renderHardwareAlert(alert) {
   hardwareAlert.dataset.health = alert.severity === "error" ? "critical" : "attention";
   hardwareMessage.textContent = [alert.severity === "error" ? "Errore attivo" : "Avviso attivo",
     bay && "Baia " + bay, alertMessages.get(alert.code) ?? "Anomalia hardware"].filter(Boolean).join(" · ");
-  hardwareAck.hidden = !administrator || acknowledged;
+  hardwareAck.hidden = !administrator || !hasNativeSession() || acknowledged;
   if (acknowledged) hardwareFeedback.textContent = "Presa visione registrata";
 }
 
@@ -1116,7 +1128,7 @@ function trendDisk(disk, open) {
   const metrics = element("dl", undefined, "smart-trend-metrics");
   for (const [key, label, unit] of smartAttributes) {
     const value = latest[key];
-    const baseline = disk.points.slice(1).findLast(point => finite(point[key]));
+    const baseline = disk.points.slice(1).find(point => finite(point[key]));
     const delta = finite(value) && baseline ? value - baseline[key] : null;
     const item = element("div");
     const measurement = element("dd", smartValue(value, unit));
@@ -1896,9 +1908,11 @@ logExport.addEventListener("click", () => {
 async function administration() {
   try {
     const data = await panelRequest("/api/admin", undefined, AbortSignal.timeout(7000));
-    if (data.result !== "ok") return;
-  } catch {
-    return;
+    if (data.result === "denied") return;
+    if (data.result !== "ok") throw new Error("Risposta delle funzionalità amministrative non valida.");
+  } catch (error) {
+    if ([403, 404].includes(error.status)) return;
+    throw error;
   }
   administrator = true;
   maintenanceSettings.hidden = maintenanceSection.hidden;
