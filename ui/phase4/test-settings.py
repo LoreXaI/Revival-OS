@@ -1570,6 +1570,7 @@ def exercise(driver, browser_url, screenshots=None):
         browser_request(driver, path + "/window/rect", {"width": 1270, "height": 890})
         browser_request(driver, path + "/url", {"url": browser_url + "login.html"})
         run("sessionStorage.setItem('revival.native-session', 'admin:admin')")
+        first_asset = len(Fixture.asset_requests)
         browser_request(driver, path + "/url", {"url": browser_url})
         eventually(lambda: run("return document.querySelector('#connection-state').dataset.state === 'online' && "
                                "!document.querySelector('.settings-nav').hidden"))
@@ -1584,6 +1585,13 @@ def exercise(driver, browser_url, screenshots=None):
                     "/api/remote", "/api/sftp-data", "/api/storage-layout"}.intersection(Fixture.calls)
         assert not any(path.startswith("/view-") or path in ("/files.js", "/share-permissions.js", "/accounts.js")
                        for path in Fixture.asset_requests), Fixture.asset_requests
+        initial_assets = Fixture.asset_requests[first_asset:]
+        assert len(initial_assets) <= 12, initial_assets
+        asset_bytes = sum((Fixture.public / ASSETS[asset][0]).stat().st_size for asset in initial_assets)
+        assert asset_bytes <= 275_575, (asset_bytes, initial_assets)
+        markup = json.dumps((Fixture.public / "index.html").read_text())
+        assert run(f"return new DOMParser().parseFromString({markup}, 'text/html').querySelectorAll('*').length") <= 600
+        assert run("return performance.getEntriesByType('resource').every(e => new URL(e.name).origin === location.origin)")
         assert not run("return Boolean(document.querySelector('#files, #settings, #media, #torrents'))")
         assert run("return !document.querySelector('#overview').hidden && "
                    "document.title === 'Panoramica · Revival OS'")
