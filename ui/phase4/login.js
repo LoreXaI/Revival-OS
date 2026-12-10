@@ -24,17 +24,24 @@
     return (session.administrator === false ? "files:" : "admin:") + session.username;
   }
 
-  async function sessionRequest(action, data) {
-    const options = { credentials: "same-origin", cache: "no-store", redirect: "error" };
+  async function sessionRequest(action, data, signal) {
+    const options = { credentials: "same-origin", cache: "no-store", redirect: "error", signal };
     if (action) {
       options.method = "POST";
       options.headers = { "Content-Type": "application/json", "X-Revival-Admin": "1" };
       options.body = JSON.stringify(data);
     }
     const response = await fetch(action ? `/api/session?action=${action}` : "/api/session", options);
-    if (!response.ok) throw new Error(String(response.status));
+    if (!response.ok) {
+      const error = new Error(String(response.status));
+      error.status = response.status;
+      throw error;
+    }
     const session = await response.json();
-    if (typeof session.authenticated !== "boolean") throw new Error("invalid");
+    signal?.throwIfAborted();
+    if (typeof session.authenticated !== "boolean" ||
+        (session.authenticated && (typeof session.username !== "string" || !session.username ||
+          typeof session.administrator !== "boolean"))) throw new Error("invalid");
     return session;
   }
 
@@ -76,30 +83,42 @@
   }
 
   const actions = document.querySelector("#native-session-actions");
-  if (!actions) return;
+  const dashboard = window.revivalDashboard;
+  if (!actions || document.body.dataset.dashboardListener === "loopback") return;
   const dialog = document.querySelector("#native-password-dialog");
   const form = document.querySelector("#native-password-form");
   const report = document.querySelector("#native-session-report");
   const passwordReport = document.querySelector("#native-password-report");
   const logout = document.querySelector("#native-logout");
 
-  let checking = false;
+  let checking;
+  let retry;
+  let changing = false;
   let redirecting = false;
+  let certificateListener = false;
   let previousPrincipal;
+  const unavailable = "Il servizio di accesso non risponde. Nuovo tentativo in attesa.";
 
   function showLogin(expired, hash = "") {
     redirecting = true;
+    clearTimeout(retry);
+    checking?.abort();
+    dashboard.endSession();
     setTabSession("");
     window.location.replace("/login.html" + (expired ? "?expired=1" : "") + hash);
   }
 
   async function checkSession() {
-    if (checking || redirecting || document.hidden) return;
-    checking = true;
+    if (checking || changing || redirecting || certificateListener || document.hidden) return;
+    clearTimeout(retry);
+    const request = new AbortController();
+    const signal = AbortSignal.any([request.signal, AbortSignal.timeout(7000)]);
+    checking = request;
+    dashboard.pauseSession();
     try {
-      const session = await sessionRequest();
+      const session = await sessionRequest(undefined, undefined, signal);
       const tab = tabSession();
-      const principal = principalOf(session);
+      const principal = session.authenticated ? principalOf(session) : "";
       if (!session.authenticated || (tab !== null && tab !== principal) ||
           (previousPrincipal && previousPrincipal !== principal)) {
         showLogin(Boolean(!session.authenticated && (tab || previousPrincipal)), window.location.hash);
@@ -109,34 +128,60 @@
       document.querySelector("#native-session-user").textContent = session.username || "";
       document.querySelector("#native-session-warning").hidden = session.default_password !== true;
       document.querySelector("#native-password-open").hidden = session.administrator === false;
-      window.revivalDashboard?.setFileRole?.(session.administrator === false);
-      if (actions.hidden) {
-        actions.hidden = false;
-        if (session.administrator !== false) window.revivalDashboard?.enablePackageManager?.();
+      if (report.textContent === unavailable) report.textContent = "";
+      await dashboard.setSession(session.administrator ? "native" : "files");
+      if (!request.signal.aborted) actions.hidden = false;
+    } catch (error) {
+      if (request.signal.aborted) return;
+      // The certificate listener has no session endpoint.
+      if (error.status === 404 && !previousPrincipal) {
+        certificateListener = true;
+        if (report.textContent === unavailable) report.textContent = "";
+        await dashboard.setSession("certificate");
+      } else if (error.status === 401) {
+        showLogin(Boolean(tabSession() || previousPrincipal), window.location.hash);
+      } else {
+        report.textContent = unavailable;
+        if (!document.hidden) retry = setTimeout(checkSession, 15_000);
       }
-    } catch {
-      // A transport error or a listener without native login cannot confirm expiry.
     } finally {
-      checking = false;
+      if (checking === request) checking = undefined;
     }
   }
 
   window.addEventListener("revival-session-check", checkSession);
-  document.addEventListener("visibilitychange", checkSession);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) clearTimeout(retry);
+    else checkSession();
+  });
   window.addEventListener("pageshow", event => {
     if (event.persisted) checkSession();
   });
   checkSession();
 
+  function changeSession() {
+    changing = true;
+    clearTimeout(retry);
+    checking?.abort();
+    checking = undefined;
+    dashboard.pauseSession();
+  }
+
   logout.addEventListener("click", async () => {
+    if (changing) return;
+    changeSession();
     logout.disabled = true;
     try {
       await sessionRequest("logout", {});
       showLogin(false);
     } catch (error) {
       report.textContent = errorMessage(error, "Sessione scaduta. Accedi di nuovo.");
-      if (error.message === "401") checkSession();
-      logout.disabled = false;
+    } finally {
+      changing = false;
+      if (!redirecting) {
+        logout.disabled = false;
+        checkSession();
+      }
     }
   });
   document.querySelector("#native-password-open").addEventListener("click", () => dialog.showModal());
@@ -145,12 +190,13 @@
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const submit = form.querySelector('button[type="submit"]');
-    if (submit.disabled) return;
+    if (submit.disabled || changing) return;
     const values = new FormData(form);
     if (values.get("new_password") !== values.get("confirm_password")) {
       passwordReport.textContent = "Le nuove password non coincidono.";
       return;
     }
+    changeSession();
     submit.disabled = true;
     passwordReport.textContent = "";
     try {
@@ -161,10 +207,11 @@
       showLogin(false);
     } catch (error) {
       passwordReport.textContent = errorMessage(error, "La password corrente non è valida.");
-      if (error.message === "401") checkSession();
     } finally {
       form.reset();
       submit.disabled = false;
+      changing = false;
+      if (!redirecting) checkSession();
     }
   });
 })();

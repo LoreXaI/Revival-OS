@@ -1,0 +1,292 @@
+#!/usr/bin/env python3
+"""Verify dashboard polling and role transitions in Firefox with a controlled browser clock."""
+
+import argparse
+from http.server import ThreadingHTTPServer
+from pathlib import Path
+import runpy
+import socket
+import subprocess
+from tempfile import TemporaryDirectory
+import threading
+from urllib.parse import urlsplit
+
+
+HERE = Path(__file__).resolve().parent
+helpers = runpy.run_path(str(HERE / "test-settings.py"))
+browser_request = helpers["browser_request"]
+eventually = helpers["eventually"]
+
+CLOCK = b"""
+(() => {
+  let now = 0;
+  let nextTimer = 0;
+  const timers = new Map();
+  const starts = [];
+  const replies = [];
+  let ignoreNextAbort = false;
+  window.setTimeout = (callback, delay = 0, ...args) => {
+    timers.set(++nextTimer, {at: now + delay, callback: () => callback(...args)});
+    return nextTimer;
+  };
+  window.clearTimeout = id => timers.delete(id);
+  Object.defineProperty(performance, "now", {value: () => now});
+  AbortSignal.timeout = delay => {
+    const timer = new AbortController();
+    setTimeout(() => timer.abort(new DOMException("Test timeout", "TimeoutError")), delay);
+    return timer.signal;
+  };
+  const fetchResponse = window.fetch;
+  window.fetch = async (path, options) => {
+    if (path !== "/api/telemetry") return fetchResponse(path, options);
+    starts.push(now);
+    const request = starts.length;
+    options.signal.addEventListener("abort", () => {
+      sessionStorage.setItem("test-telemetry-abort", String(request));
+    }, {once: true});
+    if (ignoreNextAbort) {
+      ignoreNextAbort = false;
+      options = {...options, signal: undefined};
+    }
+    const response = await fetchResponse(path, options);
+    replies.push(now);
+    return response;
+  };
+  window.testClock = {
+    starts, replies,
+    ignoreNextAbort: () => { ignoreNextAbort = true; },
+    advance(milliseconds) {
+      now += milliseconds;
+      const due = [...timers].filter(([, timer]) => timer.at <= now).sort((a, b) => a[1].at - b[1].at);
+      for (const [id, timer] of due) {
+        if (timers.delete(id)) timer.callback();
+      }
+    },
+  };
+})();
+"""
+
+
+class Fixture(helpers["Fixture"]):
+    def log_message(self, *_):
+        pass
+
+    def do_GET(self):
+        request = urlsplit(self.path)
+        path = request.path
+        server = self.server
+        if path == "/":
+            index = (server.public / "index.html").read_bytes()
+            return self.write(200, index.replace(b"</head>", b'<script src="/polling-clock.js"></script></head>'),
+                              "text/html")
+        if path == "/polling-clock.js":
+            return self.write(200, CLOCK, "text/javascript")
+        if not path.startswith("/api/"):
+            asset = server.public / path.lstrip("/")
+            content_types = {".css": "text/css", ".html": "text/html", ".js": "text/javascript"}
+            if asset.parent == server.public and asset.is_file() and asset.suffix in content_types:
+                return self.write(200, asset.read_bytes(), content_types[asset.suffix])
+            return self.write(404, {})
+        server.requests.append(path)
+        if path == "/api/session":
+            if server.session_gate:
+                assert server.session_gate.wait(12), "Fixture session gate timed out"
+            if server.role == "certificate":
+                return self.write(404, {})
+            return self.write(200, {"authenticated": True, "username": server.username,
+                                    "administrator": server.role == "administrator"})
+        if path == "/api/admin" and server.role == "certificate":
+            return self.write(403, {"result": "denied"})
+        if path == "/api/telemetry":
+            if server.telemetry_gate:
+                assert server.telemetry_gate.wait(12), "Fixture telemetry gate timed out"
+            if server.telemetry_unavailable:
+                return self.write(503, {})
+        try:
+            super().do_GET()
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+
+
+def exercise(driver, fixture):
+    session = browser_request(driver, "/session", {"capabilities": {"alwaysMatch": {
+        "browserName": "firefox", "moz:firefoxOptions": {"args": ["-headless"], "prefs": {"network.proxy.type": 0}},
+    }}})["sessionId"]
+    path = f"/session/{session}"
+    url = f"http://127.0.0.1:{fixture.server_port}/"
+
+    def navigate(destination):
+        browser_request(driver, path + "/url", {"url": url + destination})
+
+    def run(script):
+        return browser_request(driver, path + "/execute/sync", {"script": script, "args": []})
+
+    def advance(milliseconds):
+        run(f"testClock.advance({milliseconds})")
+
+    def wait_refresh(count, state="online"):
+        eventually(lambda: fixture.requests.count("/api/telemetry") == count and run(
+            "return document.querySelector('#telemetry-refresh')?.getAttribute('aria-disabled') === 'false' && "
+            f"document.querySelector('#connection-state')?.dataset.state === '{state}'"))
+
+    def ready():
+        return run("return document.querySelector('#telemetry-refresh')?.getAttribute('aria-disabled') === 'false'")
+
+    def show_tab(visible):
+        run(("delete document.hidden;" if visible else
+             "Object.defineProperty(document, 'hidden', {configurable: true, value: true});") +
+            "document.dispatchEvent(new Event('visibilitychange'))")
+
+    try:
+        fixture.session_gate = threading.Event()
+        navigate("login.html")
+        run("sessionStorage.setItem('revival.native-session', 'admin:admin')")
+        navigate("")
+        eventually(lambda: fixture.requests == ["/api/session"])
+        advance(0)
+        assert fixture.requests == ["/api/session"]
+        fixture.session_gate.set()
+        eventually(ready)
+        advance(0)
+        wait_refresh(1)
+        assert fixture.requests[:3] == ["/api/session", "/api/admin", "/api/telemetry"]
+        for count in range(2, 6):
+            advance(14_999)
+            assert fixture.requests.count("/api/telemetry") == count - 1
+            advance(1)
+            wait_refresh(count)
+        assert run("return testClock.starts") == [0, 15_000, 30_000, 45_000, 60_000]
+
+        show_tab(False)
+        advance(60_000)
+        assert fixture.requests.count("/api/telemetry") == 5
+        show_tab(True)
+        eventually(ready)
+        advance(0)
+        wait_refresh(6)
+
+        fixture.telemetry_unavailable = True
+        advance(15_000)
+        wait_refresh(7, "stale")
+        advance(29_999)
+        assert fixture.requests.count("/api/telemetry") == 7
+        advance(1)
+        wait_refresh(8, "stale")
+        advance(59_999)
+        assert fixture.requests.count("/api/telemetry") == 8
+        fixture.telemetry_unavailable = False
+        advance(1)
+        wait_refresh(9)
+        advance(15_000)
+        wait_refresh(10)
+
+        fixture.telemetry_gate = threading.Event()
+        run("const refresh = document.querySelector('#telemetry-refresh'); refresh.click(); refresh.click();")
+        eventually(lambda: fixture.requests.count("/api/telemetry") == 11)
+        advance(6_999)
+        assert not ready()
+        advance(1)
+        wait_refresh(11, "stale")
+        fixture.telemetry_gate.set()
+        fixture.telemetry_gate = None
+
+        fixture.telemetry_gate = threading.Event()
+        run("testClock.ignoreNextAbort(); document.querySelector('#telemetry-refresh').click();")
+        eventually(lambda: fixture.requests.count("/api/telemetry") == 12)
+        run("location.hash = 'logs'")
+        eventually(lambda: run("return document.querySelector('#logs')?.hidden === false"))
+        fixture.telemetry_gate.set()
+        fixture.telemetry_gate = None
+        eventually(lambda: run("return testClock.replies.length === 11"))
+        assert run("return document.querySelector('#connection-state').dataset.state === 'stale'")
+        advance(120_000)
+        assert fixture.requests.count("/api/telemetry") == 12
+
+        run("location.hash = 'overview'")
+        eventually(ready)
+        fixture.telemetry_gate = threading.Event()
+        advance(0)
+        eventually(lambda: fixture.requests.count("/api/telemetry") == 13)
+        fixture.username = "other"
+        run("window.dispatchEvent(new Event('revival-session-check'))")
+        eventually(lambda: run("return location.pathname === '/login.html' && location.hash === '#overview'"))
+        assert run("return sessionStorage.getItem('test-telemetry-abort') === '13'")
+        fixture.telemetry_gate.set()
+        fixture.telemetry_gate = None
+        assert fixture.requests.count("/api/telemetry") == 13
+
+        fixture.role = "files"
+        fixture.username = "reader"
+        fixture.requests.clear()
+        run("sessionStorage.setItem('revival.native-session', 'files:reader')")
+        navigate("#overview")
+        eventually(lambda: fixture.requests.count("/api/files") == 1 and
+                   run("return document.querySelector('#files')?.hidden === false"))
+        advance(120_000)
+        assert fixture.requests == ["/api/session", "/api/files"]
+
+        fixture.role = "certificate"
+        fixture.requests.clear()
+        navigate("?certificate=1#overview")
+        eventually(ready)
+        advance(0)
+        wait_refresh(1)
+        assert fixture.requests == ["/api/session", "/api/admin", "/api/telemetry"]
+        assert run("return document.querySelector('#native-session-actions').hidden")
+
+        fixture.role = "administrator"
+        fixture.username = "admin"
+        fixture.requests.clear()
+        run("sessionStorage.setItem('revival.native-session', 'admin:admin')")
+        navigate("?downloads=1#services/torrents")
+        eventually(lambda: run("return document.querySelector('#torrents-service')?.dataset.state === 'online'"))
+        assert "/api/telemetry" not in fixture.requests
+        show_tab(False)
+        requests = fixture.requests.copy()
+        advance(120_000)
+        assert fixture.requests == requests
+    finally:
+        for gate in (fixture.session_gate, fixture.telemetry_gate):
+            if gate:
+                gate.set()
+        browser_request(driver, path, method="DELETE")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--public", type=Path, help="directory with prepared or extracted dashboard assets")
+    args = parser.parse_args()
+    with TemporaryDirectory(prefix="revival-polling-") as directory:
+        public = args.public or Path(directory)
+        if not args.public:
+            subprocess.run(["sh", helpers["INDEX_RENDERER"], "1", "1", public], check=True)
+        with ThreadingHTTPServer(("127.0.0.1", 0), Fixture) as fixture:
+            fixture.public = public
+            fixture.role = "administrator"
+            fixture.username = "admin"
+            fixture.requests = []
+            fixture.session_gate = fixture.telemetry_gate = None
+            fixture.telemetry_unavailable = False
+            threading.Thread(target=fixture.serve_forever, daemon=True).start()
+            with socket.create_server(("127.0.0.1", 0)) as available:
+                port = available.getsockname()[1]
+            driver = f"http://127.0.0.1:{port}"
+            with subprocess.Popen(["geckodriver", "--host", "127.0.0.1", "--port", str(port)],
+                                  stdout=subprocess.DEVNULL) as process:
+                try:
+                    def ready():
+                        try:
+                            return browser_request(driver, "/status")["ready"]
+                        except OSError:
+                            return False
+
+                    eventually(ready)
+                    exercise(driver, fixture)
+                finally:
+                    process.terminate()
+                    fixture.shutdown()
+    print("PASS Firefox telemetry cadence, backoff, timeout, hidden views, delayed reads and session roles")
+
+
+if __name__ == "__main__":
+    main()

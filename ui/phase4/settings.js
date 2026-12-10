@@ -1812,6 +1812,7 @@ async function configurationRequest(domain, action, body) {
   let active = false;
   let entry = 0;
   let busy = false;
+  let reading;
 
   const actionName = mode => modeLabels.get(mode)?.[0] ?? volumeProfiles.get(mode)?.[0] ?? mountLabels.get(mode) ??
     volumeActions.get(mode) ?? "Preparazione disco";
@@ -1823,7 +1824,7 @@ async function configurationRequest(domain, action, body) {
 
   function watchJob(delay = slowPhases.has(job?.phase) ? 12000 : 4000) {
     clearTimeout(jobTimer);
-    if (active && !document.hidden && runningJob(job))
+    if (active && window.revivalDashboard.canRead() && runningJob(job))
       jobTimer = setTimeout(() => request(undefined, undefined, true), delay);
   }
 
@@ -2415,8 +2416,10 @@ async function configurationRequest(domain, action, body) {
   }
 
   async function request(action, body, background = false) {
-    if (busy || !active || document.hidden) return;
+    if (busy || !active || !window.revivalDashboard.canRead()) return;
     const startedOn = entry;
+    const controller = action ? undefined : new AbortController();
+    reading = controller;
     let refreshInventory = false;
     busy = true;
     clearTimeout(jobTimer);
@@ -2425,7 +2428,8 @@ async function configurationRequest(domain, action, body) {
     if (!background) message.textContent = "Attendi il risultato…";
     updateControls();
     try {
-      const data = await window.revivalDashboard.request("/api/storage-layout" + (action ? "?action=" + action : ""), body);
+      const data = await window.revivalDashboard.request("/api/storage-layout" + (action ? "?action=" + action : ""),
+        body, controller?.signal);
       if (startedOn !== entry) return;
       if (action === "inspect") renderInspection(data);
       else if (action === "plan") renderPlan(data, body);
@@ -2443,7 +2447,7 @@ async function configurationRequest(domain, action, body) {
       message.textContent = action === "commit" && runningJob(job) ? "Preparazione avviata. Lo stato si aggiorna automaticamente." : "";
       watchJob();
     } catch (error) {
-      if (startedOn !== entry) return;
+      if (startedOn !== entry || controller?.signal.aborted) return;
       message.classList.add("settings-notice");
       if (background && (!error.status || error.status >= 500)) {
         message.textContent = "Stato aggiornato in ritardo. Nuova lettura in attesa.";
@@ -2465,9 +2469,11 @@ async function configurationRequest(domain, action, body) {
         ? "Risposta alla preparazione assente. Rileggi l'inventario prima di intervenire."
         : protectionLabels.get(error.message) ?? error.message;
     } finally {
+      reading = undefined;
       busy = false;
       updateControls();
-      if (active && !document.hidden && (startedOn !== entry || refreshInventory)) request();
+      if (active && window.revivalDashboard.canRead() &&
+          (startedOn !== entry || refreshInventory || controller?.signal.aborted)) request();
     }
     if (action === "plan" && candidate) document.querySelector("#layout-preview-heading").focus();
     if (action === "inspect" && !inspection.hidden) inspection.focus();
@@ -2541,6 +2547,7 @@ async function configurationRequest(domain, action, body) {
     active = visible;
     entry++;
     clearTimeout(jobTimer);
+    if (!active) reading?.abort();
     if (volumeFormatDialog.open) volumeFormatDialog.close();
     dropPlan();
     if (active) request();
@@ -2550,11 +2557,17 @@ async function configurationRequest(domain, action, body) {
     if (document.hidden) {
       entry++;
       clearTimeout(jobTimer);
+      reading?.abort();
       if (volumeFormatDialog.open) volumeFormatDialog.close();
       dropPlan();
       updateControls();
     } else request();
   });
+  document.addEventListener("revival-session-paused", () => {
+    clearTimeout(jobTimer);
+    reading?.abort();
+  });
+  document.addEventListener("revival-session-ready", () => request());
 })();
 
 // Dashboard module: torrents
@@ -2615,6 +2628,8 @@ async function configurationRequest(domain, action, body) {
   let available = false;
   let pollTimer;
   let pollController;
+  let pollReading;
+  let activeView = false;
   let detailController;
   let networkController;
   let networkData;
@@ -3253,7 +3268,7 @@ async function configurationRequest(domain, action, body) {
   }
 
   function visible() {
-    return !view.hidden && !document.hidden;
+    return activeView && window.revivalDashboard.canRead();
   }
 
   function cancelPoll() {
@@ -3275,9 +3290,11 @@ async function configurationRequest(domain, action, body) {
     const controller = new AbortController();
     pollController = controller;
     try {
-      await refresh(offset, controller.signal);
+      pollReading = refresh(offset, controller.signal);
+      await pollReading;
     } finally {
       pollController = null;
+      pollReading = undefined;
       if (!busy) setBusy(false);
       schedulePoll();
     }
@@ -3325,7 +3342,7 @@ async function configurationRequest(domain, action, body) {
       sample.hidden = false;
       return true;
     } catch (error) {
-      if (background?.aborted) return false;
+      if (background?.aborted || error.name === "AbortError") return false;
       available = false;
       const service = find("service");
       service.textContent = sample.hidden ? "Indisponibile" : "Dati precedenti";
@@ -3341,6 +3358,7 @@ async function configurationRequest(domain, action, body) {
     cancelPoll();
     setBusy(true);
     try {
+      if (pollReading) await pollReading;
       await operation();
     } catch (error) {
       reportFailure(error);
@@ -3922,7 +3940,10 @@ async function configurationRequest(domain, action, body) {
     }
   });
   document.addEventListener("revival-view", event => {
-    if (event.detail.administrator && event.detail.view === "torrents") {
+    const active = event.detail.administrator === true && event.detail.view === "torrents";
+    if (activeView === active) return;
+    activeView = active;
+    if (activeView) {
       run(() => Promise.all([refresh(), loadCryptoStatus(), loadNetwork()]));
     } else {
       showAdd(false);
@@ -3932,14 +3953,22 @@ async function configurationRequest(domain, action, body) {
       networkController?.abort();
     }
   });
+  function suspendReads() {
+    cancelPoll();
+    detailController?.abort();
+    networkController?.abort();
+  }
+  function resumeReads() {
+    if (!visible()) return;
+    if (sample.hidden) run(() => Promise.all([refresh(), loadCryptoStatus(), loadNetwork()]));
+    else schedulePoll();
+  }
   document.addEventListener("visibilitychange", () => {
-    if (visible()) schedulePoll();
-    else {
-      cancelPoll();
-      detailController?.abort();
-      networkController?.abort();
-    }
+    if (document.hidden) suspendReads();
+    else resumeReads();
   });
+  document.addEventListener("revival-session-paused", suspendReads);
+  document.addEventListener("revival-session-ready", resumeReads);
 })();
 
 // Dashboard module: network-https
@@ -4378,6 +4407,7 @@ async function configurationRequest(domain, action, body) {
   let busy = false;
   let timer;
   let rebootDeadline;
+  let reading;
 
   function request(action, body, position) {
     return window.revivalDashboard.request("/api/system-update" + (action ? "?action=" + action : ""),
@@ -4402,32 +4432,44 @@ async function configurationRequest(domain, action, body) {
     for (const control of [...form.elements, arm, cancel]) control.disabled = busy;
     message.textContent = capable ? labels[phase] ?? "" : errors.maintenance_boot_unavailable;
     clearTimeout(timer);
-    if (capable && active && !document.hidden &&
+    if (capable && active && window.revivalDashboard.canRead() &&
         (phase === "verifying" || Date.now() < rebootDeadline))
       timer = setTimeout(refresh, 2000);
   }
 
   async function refresh() {
+    if (!active || busy || reading || !window.revivalDashboard.canRead()) return;
     clearTimeout(timer);
+    const controller = new AbortController();
+    reading = controller;
     try {
-      const current = await request();
-      if (active) render(current);
+      const current = await window.revivalDashboard.request("/api/system-update", undefined, controller.signal);
+      if (active && !busy && !controller.signal.aborted) render(current);
     } catch (error) {
-      if (!active) return;
+      if (!active || busy || controller.signal.aborted || error.name === "AbortError") return;
       if (state?.phase === "armed" && [401, 403].includes(error.status)) {
         window.location.replace("/login.html");
-      } else if (Date.now() < rebootDeadline && !document.hidden) {
+      } else if (Date.now() < rebootDeadline && window.revivalDashboard.canRead()) {
         timer = setTimeout(refresh, 3000);
       } else {
         message.textContent = state?.phase === "armed" ?
           "Il pannello è ancora irraggiungibile. Lo stato dell’aggiornamento è disponibile nel soccorso SSH." : error.message;
       }
+    } finally {
+      reading = undefined;
+      if (controller.signal.aborted) refresh();
     }
+  }
+
+  function suspendRead() {
+    clearTimeout(timer);
+    reading?.abort();
   }
 
   async function run(action) {
     if (busy) return;
     busy = true;
+    suspendRead();
     render(state);
     let problem;
     try {
@@ -4470,14 +4512,18 @@ async function configurationRequest(domain, action, body) {
       run(async () => render(await request("cancel", {})));
   });
   document.addEventListener("revival-view", event => {
-    active = event.detail.administrator && event.detail.view === "apps";
-    if (active && !busy) refresh();
-    else clearTimeout(timer);
+    const next = event.detail.administrator === true && event.detail.view === "apps";
+    if (next === active) return;
+    active = next;
+    if (active) refresh();
+    else suspendRead();
   });
   document.addEventListener("visibilitychange", () => {
-    if (active && !document.hidden && !busy) refresh();
-    else clearTimeout(timer);
+    if (document.hidden) suspendRead();
+    else refresh();
   });
+  document.addEventListener("revival-session-paused", suspendRead);
+  document.addEventListener("revival-session-ready", refresh);
 })();
 // Dashboard module: torrents
 (() => {
@@ -4609,7 +4655,7 @@ async function configurationRequest(domain, action, body) {
 
   function scheduleRead() {
     clearTimeout(timer);
-    if (!visible || document.hidden) return;
+    if (!visible || !window.revivalDashboard.canRead()) return;
     const transition = state?.transition || state?.reason === "starting_or_stopping";
     const recovering = state?.running && state?.api_ready === false;
     const delay = state?.reason === "stopping" ? 8000 : transition ? 1500 : stale || recovering ? 8000 : 20000;
@@ -4650,7 +4696,7 @@ async function configurationRequest(domain, action, body) {
   }
 
   async function refresh(forceMetrics = false) {
-    if (!visible || document.hidden || reading || busy) return;
+    if (!visible || !window.revivalDashboard.canRead() || reading || busy) return;
     clearTimeout(timer);
     const current = new AbortController();
     reading = current;
@@ -4727,6 +4773,11 @@ async function configurationRequest(domain, action, body) {
       cancelRead();
     } else refresh();
   });
+  document.addEventListener("revival-session-paused", () => {
+    clearTimeout(timer);
+    cancelRead();
+  });
+  document.addEventListener("revival-session-ready", () => refresh());
 })();
 
 // Dashboard module: media
@@ -4874,12 +4925,12 @@ async function configurationRequest(domain, action, body) {
 
   function schedule() {
     clearTimeout(timer);
-    if (visible && !document.hidden && state?.installed) timer = setTimeout(refresh, 20000);
+    if (visible && window.revivalDashboard.canRead() && state?.installed) timer = setTimeout(refresh, 20000);
   }
 
   async function refresh() {
     clearTimeout(timer);
-    if (!visible || document.hidden || reading || busy) return;
+    if (!visible || !window.revivalDashboard.canRead() || reading || busy) return;
     reading = new AbortController();
     renderControls();
     try {
@@ -4906,7 +4957,7 @@ async function configurationRequest(domain, action, body) {
       const stale = reading.signal.aborted;
       reading = undefined;
       renderControls();
-      if (stale && visible && !document.hidden && !busy) refresh();
+      if (stale && visible && window.revivalDashboard.canRead() && !busy) refresh();
       else schedule();
     }
   }
@@ -4935,7 +4986,7 @@ async function configurationRequest(domain, action, body) {
   }
 
   async function readLog() {
-    if (!visible || !diagnostics.open || logReading) return;
+    if (!visible || !window.revivalDashboard.canRead() || !diagnostics.open || logReading) return;
     logReading = new AbortController();
     renderControls();
     write("log", "Caricamento…");
@@ -4952,7 +5003,7 @@ async function configurationRequest(domain, action, body) {
   }
 
   async function readCatalog(pageNumber = 0, after = 0) {
-    if (!visible || document.hidden || !playback.open || !state?.running) return;
+    if (!visible || !window.revivalDashboard.canRead() || !playback.open || !state?.running) return;
     catalogReading?.abort();
     const reading = new AbortController();
     catalogReading = reading;
@@ -5056,13 +5107,17 @@ async function configurationRequest(domain, action, body) {
       note("message", "");
     }
   });
+  function suspendReads() {
+    clearTimeout(timer);
+    reading?.abort();
+    logReading?.abort();
+    catalogReading?.abort();
+    previousCpu = null;
+  }
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-      clearTimeout(timer);
-      reading?.abort();
-      logReading?.abort();
-      catalogReading?.abort();
-      previousCpu = null;
-    } else refresh();
+    if (document.hidden) suspendReads();
+    else refresh();
   });
+  document.addEventListener("revival-session-paused", suspendReads);
+  document.addEventListener("revival-session-ready", refresh);
 })();

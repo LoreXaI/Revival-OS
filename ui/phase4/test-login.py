@@ -54,7 +54,7 @@ class Fixture(BaseHTTPRequestHandler):
                 return self.reply({}, 503)
             authenticated = self.session_valid and self.headers.get("Cookie") == "__Host-fixture=session"
             self.reply({"authenticated": authenticated, "username": "admin",
-                        "default_password": type(self).password == "admin"})
+                        "default_password": type(self).password == "admin", "administrator": True})
         else:
             self.reply({}, 404)
 

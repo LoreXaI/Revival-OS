@@ -3,14 +3,14 @@ const summary = document.querySelector("#summary");
 const status = document.querySelector("#availability");
 const viewer = document.querySelector("#observer");
 const format = new Intl.NumberFormat("it-IT", {maximumFractionDigits: 1});
-const samplePeriod = 10_000;
+const samplePeriod = 15_000;
 let sampleTimer;
-let pending = false;
+let sampleRequest;
 let last = null;
 let latestSample;
 let currentRoute;
-let lastAttempt = -Infinity;
-let telemetryGeneration = 0;
+let nextSample = -Infinity;
+let consecutiveFailures = 0;
 
 const navigationPanel = document.querySelector("#view-nav");
 const navigation = Array.from(navigationPanel.querySelectorAll("a"));
@@ -24,26 +24,30 @@ const navigationShade = document.querySelector("#navigation-shade");
 const mobileNavigation = window.matchMedia("(max-width: 760px)");
 let viewTransition = 0;
 let administrator = false;
-let nativeFileAccess = false;
 let filesOnly = false;
+let sessionMode;
+let sessionChecking = true;
+let focusAfterSessionCheck = false;
+const sessionReads = new AbortController();
+let viewReads = new AbortController();
 
 const routes = new Map([
-  ["overview", {view: "overview", title: "Panoramica"}],
-  ["storage", {view: "storage", group: "storage", page: "volumes", title: "Volumi e RAID"}],
-  ["storage/disks", {view: "storage", group: "storage", page: "disks", title: "Dischi e SMART"}],
-  ["storage/maintenance", {view: "storage", group: "storage", page: "maintenance", title: "Manutenzione storage"}],
-  ["storage/events", {view: "storage", group: "storage", page: "events", title: "Eventi storage"}],
+  ["overview", {view: "overview", title: "Panoramica", telemetry: true}],
+  ["storage", {view: "storage", group: "storage", page: "volumes", title: "Volumi e RAID", telemetry: true}],
+  ["storage/disks", {view: "storage", group: "storage", page: "disks", title: "Dischi e SMART", telemetry: true}],
+  ["storage/maintenance", {view: "storage", group: "storage", page: "maintenance", title: "Manutenzione storage", telemetry: true}],
+  ["storage/events", {view: "storage", group: "storage", page: "events", title: "Eventi storage", telemetry: true}],
   ["storage/layout", {view: "layout", group: "storage", title: "Preparazione dischi", owner: true}],
   ["accounts", {view: "accounts", group: "accounts", title: "Utenti e gruppi", owner: true}],
   ["access", {view: "access", group: "accounts", title: "Utenti Samba", owner: true}],
-  ["network-view", {view: "network-view", group: "network", page: "interfaces", title: "Interfacce e traffico"}],
+  ["network-view", {view: "network-view", group: "network", page: "interfaces", title: "Interfacce e traffico", telemetry: true}],
   ["network-view/address", {view: "network-view", group: "network", page: "address", title: "Indirizzamento IPv4", owner: true}],
   ["network-view/https", {view: "network-view", group: "network", page: "https", title: "Accesso HTTPS", owner: true}],
   ["services", {view: "services", group: "services", title: "Stato dei servizi", owner: true}],
   ["services/sftp", {view: "sftp", group: "services", title: "SFTP", owner: true}],
   ["services/remote", {view: "remote", group: "services", title: "Accesso remoto", owner: true}],
   ["services/torrents", {view: "torrents", group: "services", title: "Download Station", owner: true}],
-  ["hardware", {view: "hardware", group: "system", title: "Hardware e ventola"}],
+  ["hardware", {view: "hardware", group: "system", title: "Hardware e ventola", telemetry: true}],
   ["settings", {view: "configurations", group: "system", title: "Configurazioni", owner: true}],
   ["logs", {view: "logs", group: "system", title: "Log e diagnostica", owner: true}],
 ]);
@@ -58,11 +62,7 @@ if (mediaMenu) routes.set("services/media", {view: "media", group: "services", t
 
 function enablePackageManager() {
   if (!packageMenu) return;
-  routes.set("apps", {view: "apps", group: "system", title: "Aggiornamenti e pacchetti", owner: true});
-  if (administrator) {
-    packageMenu.hidden = false;
-    if (location.hash === "#apps") showView();
-  }
+  routes.set("apps", {view: "apps", group: "system", title: "Aggiornamenti e pacchetti", owner: true, telemetry: true});
 }
 const settingsGroups = new Map([
   ["samba", "sharing"], ["nfs", "sharing"], ["rtorrent", "services"], ["amule", "services"], ["remote", "services"],
@@ -83,6 +83,10 @@ function routeFor(hash) {
 }
 
 function showView(moveFocus = false) {
+  if (!canRead()) {
+    focusAfterSessionCheck ||= moveFocus;
+    return;
+  }
   const route = routeFor(location.hash.slice(1));
   const transition = ++viewTransition;
   const loading = window.revivalAssets.loadView(route);
@@ -90,6 +94,11 @@ function showView(moveFocus = false) {
     showLoadedView(route, moveFocus);
     return;
   }
+  viewReads.abort();
+  viewReads = new AbortController();
+  stopTelemetry();
+  currentRoute = undefined;
+  scheduleRefresh();
   const state = document.querySelector("#view-loading");
   state.querySelector("h1").textContent = route.title;
   state.querySelector("p").textContent = "Apertura della vista…";
@@ -101,7 +110,7 @@ function showView(moveFocus = false) {
     state.querySelector("h1").focus();
   }
   loading.then(() => {
-    if (transition === viewTransition) showLoadedView(route, moveFocus);
+    if (transition === viewTransition && canRead()) showLoadedView(route, moveFocus);
   }, () => {
     if (transition !== viewTransition) return;
     state.querySelector("p").textContent = "Impossibile aprire la vista.";
@@ -113,6 +122,11 @@ document.querySelector("#view-loading button").addEventListener("click", () => s
 
 function showLoadedView(route, moveFocus) {
   const routeChanged = currentRoute?.hash !== route.hash;
+  if (routeChanged) {
+    viewReads.abort();
+    viewReads = new AbortController();
+    stopTelemetry();
+  }
   currentRoute = route;
   const {view: next, group, page, domain, title} = route;
   for (const view of document.querySelectorAll("main > .view")) {
@@ -139,7 +153,8 @@ function showLoadedView(route, moveFocus) {
     window.scrollTo(0, 0);
   }
   document.dispatchEvent(new CustomEvent("revival-view", {detail: {view: next, page, domain, administrator}}));
-  if (latestSample) renderView(latestSample, route);
+  if (latestSample && route.telemetry) renderView(latestSample, route);
+  scheduleRefresh();
 }
 
 function toggleBranch({toggle, links}, open) {
@@ -178,22 +193,57 @@ navigationPanel.addEventListener("click", event => {
   if (link && link.hash === location.hash) showView(true);
 });
 
-function setFileRole(restricted) {
-  if (!lanDashboard || (nativeFileAccess && restricted === filesOnly)) return;
-  nativeFileAccess = true;
-  filesOnly = restricted;
-  routes.set("files", {view: "files", group: "sharing", title: "Esplora file"});
-  document.querySelector("#files-nav").hidden = restricted;
-  document.body.classList.toggle("files-only", restricted);
-  if (restricted) {
-    administrator = false;
-    viewer.setAttribute("aria-busy", "false");
-    clearTimeout(sampleTimer);
-  }
-  showView();
+function canRead() {
+  return Boolean(sessionMode) && !sessionChecking && !document.hidden;
 }
 
-window.revivalDashboard = {showView, request: panelRequest, enablePackageManager, setFileRole};
+function pauseSession() {
+  sessionChecking = true;
+  stopTelemetry();
+  scheduleRefresh();
+  document.dispatchEvent(new Event("revival-session-paused"));
+}
+
+function endSession() {
+  pauseSession();
+  sessionMode = undefined;
+  sessionReads.abort();
+  latestSample = undefined;
+  for (const view of viewer.querySelectorAll(":scope > .view")) view.hidden = true;
+  document.dispatchEvent(new CustomEvent("revival-view", {detail: {}}));
+}
+
+function resumeView() {
+  if (!canRead()) return;
+  if (!currentRoute || focusAfterSessionCheck) {
+    const moveFocus = focusAfterSessionCheck;
+    focusAfterSessionCheck = false;
+    showView(moveFocus);
+  } else {
+    scheduleRefresh();
+    document.dispatchEvent(new Event("revival-session-ready"));
+  }
+}
+
+async function setSession(mode) {
+  if (sessionReads.signal.aborted) return;
+  if (!sessionMode) {
+    filesOnly = mode === "files";
+    if (mode === "native" || filesOnly) {
+      routes.set("files", {view: "files", group: "sharing", title: "Esplora file"});
+      document.querySelector("#files-nav").hidden = filesOnly;
+      document.body.classList.toggle("files-only", filesOnly);
+    }
+    if (mode === "native") enablePackageManager();
+    if (mode === "native" || mode === "certificate") await administration();
+    if (sessionReads.signal.aborted) return;
+    sessionMode = mode;
+  }
+  sessionChecking = false;
+  resumeView();
+}
+
+window.revivalDashboard = {showView, request: panelRequest, setSession, pauseSession, endSession, canRead};
 window.addEventListener("hashchange", () => {
   if (location.hash !== "#observer") showView(true);
 });
@@ -997,9 +1047,9 @@ eventClear.addEventListener("click", async () => {
       renderView(latestSample, currentRoute);
     }
     eventFeedback.textContent = "Storico storage svuotato.";
-    telemetryGeneration++;
-    lastAttempt = -Infinity;
-    refresh();
+    stopTelemetry();
+    nextSample = -Infinity;
+    scheduleRefresh();
   } catch (error) {
     eventFeedback.textContent = error.message;
     if (error.status === 409) refresh();
@@ -1249,48 +1299,83 @@ const sampleTime = document.querySelector("#sample-time");
 
 function scheduleRefresh() {
   clearTimeout(sampleTimer);
-  if (!filesOnly && !document.hidden && !pending) {
-    sampleTimer = setTimeout(refresh, Math.max(0, samplePeriod - (performance.now() - lastAttempt)));
+  const enabled = canRead() && !filesOnly && currentRoute?.telemetry;
+  refreshButton.setAttribute("aria-disabled", String(!enabled || Boolean(sampleRequest)));
+  if (currentRoute && !currentRoute.telemetry) viewer.setAttribute("aria-busy", "false");
+  if (enabled && !sampleRequest) {
+    sampleTimer = setTimeout(() => {
+      if (performance.now() < nextSample) scheduleRefresh();
+      else refresh();
+    }, Math.max(0, nextSample - performance.now()));
   }
 }
 
-async function refresh() {
-  if (filesOnly || pending || document.hidden) return;
+function stopTelemetry() {
   clearTimeout(sampleTimer);
-  pending = true;
-  refreshButton.disabled = true;
-  lastAttempt = performance.now();
-  const generation = telemetryGeneration;
-  try {
-    const response = await fetch("/api/telemetry", {cache: "no-store", signal: AbortSignal.timeout(7000)});
-    if (response.status === 401) window.dispatchEvent(new Event("revival-session-check"));
-    if (!response.ok) throw new Error("Sorgente non accessibile");
-    const sample = await response.json();
-    if (generation !== telemetryGeneration) return;
-    display(sample);
-    last = new Date();
-    sampleTime.dateTime = last.toISOString();
-    sampleTime.textContent = last.toLocaleTimeString("it-IT", {hour: "2-digit", minute: "2-digit"});
-    connection.dataset.state = "online";
-    connection.textContent = "Online";
-    status.textContent = "";
-  } catch {
-    connection.dataset.state = "stale";
-    connection.textContent = last ? "Dati non aggiornati" : "Non disponibile";
-    status.textContent = last
-      ? "Sorgente non accessibile. Ultimi dati del " + last.toLocaleTimeString("it-IT") + "."
-      : "Telemetria non disponibile.";
-  } finally {
-    pending = false;
-    refreshButton.disabled = false;
-    viewer.setAttribute("aria-busy", "false");
-    scheduleRefresh();
+  if (sampleRequest && !latestSample && !consecutiveFailures) nextSample = -Infinity;
+  sampleRequest?.controller.abort();
+}
+
+function refresh() {
+  if (!canRead() || filesOnly || !currentRoute?.telemetry) return;
+  if (sampleRequest) return sampleRequest.promise;
+  clearTimeout(sampleTimer);
+  const controller = new AbortController();
+  const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(7000)]);
+  const route = currentRoute.hash;
+  const current = () => !controller.signal.aborted && canRead() && currentRoute?.hash === route;
+  nextSample = performance.now() + samplePeriod;
+  refreshButton.setAttribute("aria-disabled", "true");
+  const promise = read();
+  sampleRequest = {controller, promise};
+  return promise;
+
+  async function read() {
+    try {
+      const response = await fetch("/api/telemetry", {cache: "no-store", signal});
+      if (!current()) return;
+      if (response.status === 401) window.dispatchEvent(new Event("revival-session-check"));
+      if (!response.ok) throw new Error("Sorgente non accessibile");
+      const sample = await response.json();
+      signal.throwIfAborted();
+      if (!current()) return;
+      if (sample?.schema !== 1) throw new Error("Risposta di telemetria non valida");
+      display(sample);
+      consecutiveFailures = 0;
+      last = new Date();
+      sampleTime.dateTime = last.toISOString();
+      sampleTime.textContent = last.toLocaleTimeString("it-IT", {hour: "2-digit", minute: "2-digit"});
+      connection.dataset.state = "online";
+      connection.textContent = "Online";
+      status.textContent = "";
+    } catch {
+      if (!current()) return;
+      consecutiveFailures++;
+      nextSample = performance.now() + (consecutiveFailures === 1 ? 30_000 : 60_000);
+      connection.dataset.state = "stale";
+      connection.textContent = last ? "Dati non aggiornati" : "Non disponibile";
+      status.textContent = last
+        ? "Sorgente non accessibile. Ultimi dati del " + last.toLocaleTimeString("it-IT") + "."
+        : "Telemetria non disponibile.";
+    } finally {
+      sampleRequest = undefined;
+      if (current()) viewer.setAttribute("aria-busy", "false");
+      scheduleRefresh();
+    }
   }
 }
 
 refreshButton.addEventListener("click", refresh);
-document.addEventListener("visibilitychange", scheduleRefresh);
-refresh();
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    stopTelemetry();
+    scheduleRefresh();
+  } else if (sessionMode === "native" || sessionMode === "files") {
+    window.dispatchEvent(new Event("revival-session-check"));
+  } else {
+    resumeView();
+  }
+});
 
 const services = new Map([["smb", "Samba"], ["nfs", "NFS"], ["rtorrent", "rTorrent"]]);
 const adminStatus = document.querySelector("#admin-status");
@@ -1300,6 +1385,12 @@ let servicesRefreshing = false;
 let lastServiceRefresh = -Infinity;
 
 async function panelRequest(path, body, signal, headers = {}) {
+  if (body === undefined) {
+    const scopes = [viewReads.signal, sessionReads.signal];
+    if (signal) scopes.push(signal);
+    signal = AbortSignal.any(scopes);
+    signal.throwIfAborted();
+  }
   const options = {cache: "no-store", signal};
   const binary = body instanceof Blob;
   if (body !== undefined) Object.assign(options, {
@@ -1308,8 +1399,10 @@ async function panelRequest(path, body, signal, headers = {}) {
     body: binary ? body : JSON.stringify(body),
   });
   const response = await fetch(path, options);
+  signal?.throwIfAborted();
   if (response.status === 401) window.dispatchEvent(new Event("revival-session-check"));
   const data = await response.json().catch(() => null);
+  signal?.throwIfAborted();
   if (response.ok && data) return data;
   const error = new Error(data?.message || data?.error || "Richiesta rifiutata o servizio non disponibile.");
   error.status = response.status;
@@ -1317,34 +1410,42 @@ async function panelRequest(path, body, signal, headers = {}) {
   throw error;
 }
 
-async function adminRequest(query, action) {
-  const data = await panelRequest("/api/admin" + query, action);
+async function adminRequest(query, action, signal) {
+  const data = await panelRequest("/api/admin" + query, action, signal);
   return data.result;
 }
 
-async function serviceStatus(service) {
+async function serviceStatus(service, signal) {
   const target = serviceStates.get(service);
   try {
-    const online = await adminRequest("?service=" + service) === "ok";
+    const online = await adminRequest("?service=" + service, undefined, signal) === "ok";
     target.textContent = online ? "Operativo" : "Non operativo";
     target.classList.toggle("good", online);
-  } catch {
+  } catch (error) {
+    if (error.name === "AbortError") return;
     target.textContent = "Stato non disponibile";
     target.classList.remove("good");
   }
 }
 
 async function refreshServices(force) {
-  if (servicesRefreshing || document.hidden || (!force && performance.now() - lastServiceRefresh < 30_000) ||
+  if (servicesRefreshing || !canRead() || currentRoute?.view !== "services" ||
+      (!force && performance.now() - lastServiceRefresh < 30_000) ||
       document.querySelector("#admin-controls button:disabled")) return;
+  const {signal} = viewReads;
   servicesRefreshing = true;
   serviceReload.disabled = true;
   try {
-    for (const service of services.keys()) await serviceStatus(service);
+    for (const service of services.keys()) {
+      if (signal.aborted || !canRead()) return;
+      await serviceStatus(service, signal);
+    }
+    if (signal.aborted) return;
     lastServiceRefresh = performance.now();
   } finally {
     servicesRefreshing = false;
     serviceReload.disabled = false;
+    if (signal.aborted) refreshServices(false);
   }
 }
 
@@ -1366,7 +1467,7 @@ function actionButton(label, action, service) {
         ? "Operazione non completata. Verifica i prerequisiti del servizio."
         : "Impossibile salvare lo snapshot.";
     } finally {
-      if (service) await serviceStatus(service);
+      if (service && currentRoute?.view === "services" && canRead()) await serviceStatus(service);
       for (const control of buttons) control.disabled = false;
     }
   });
@@ -1394,7 +1495,9 @@ function filterLogs() {
 }
 
 async function loadLogs(force, message = "") {
-  if (logPending || document.hidden || (!force && logSample !== null)) return;
+  if (logPending || !canRead() || currentRoute?.view !== "logs" ||
+      (!force && logSample !== null)) return;
+  const {signal} = viewReads;
   logPending = true;
   logReload.disabled = true;
   logClear.disabled = true;
@@ -1406,11 +1509,12 @@ async function loadLogs(force, message = "") {
     filterLogs();
     logStatus.textContent = message;
   } catch (error) {
-    logStatus.textContent = error.message;
+    if (!signal.aborted) logStatus.textContent = error.message;
   } finally {
     logPending = false;
     logReload.disabled = false;
     filterLogs();
+    if (signal.aborted) loadLogs(false);
   }
 }
 
@@ -1452,7 +1556,8 @@ logExport.addEventListener("click", () => {
 
 async function administration() {
   try {
-    if (await adminRequest("") !== "ok") return;
+    const data = await panelRequest("/api/admin", undefined, AbortSignal.timeout(7000));
+    if (data.result !== "ok") return;
   } catch {
     return;
   }
@@ -1485,15 +1590,15 @@ async function administration() {
   if (packageMenu && routes.has("apps")) packageMenu.hidden = false;
   if (mediaMenu) mediaMenu.hidden = false;
   document.querySelector("[data-domain=thermal]").hidden = false;
-  showView();
 }
 
 serviceReload.addEventListener("click", () => refreshServices(true));
-document.addEventListener("revival-view", ({detail}) => {
-  if (detail.view === "services") refreshServices(false);
-  if (detail.view === "logs") loadLogs(false);
-});
+function resumeServiceReads() {
+  if (currentRoute?.view === "services") refreshServices(false);
+  if (currentRoute?.view === "logs") loadLogs(false);
+}
+document.addEventListener("revival-view", resumeServiceReads);
+document.addEventListener("revival-session-ready", resumeServiceReads);
 document.addEventListener("DOMContentLoaded", () => {
-  showView();
-  if (lanDashboard) administration();
+  if (document.body.dataset.dashboardListener === "loopback") setSession("loopback");
 });
