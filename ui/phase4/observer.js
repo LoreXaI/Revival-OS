@@ -1308,7 +1308,7 @@ eventClear.addEventListener("click", async () => {
     if (reply.schema !== 1 || reply.cleared !== true) throw new Error("Conferma non disponibile.");
     if (latestSample?.storage_events?.revision === revision) {
       latestSample.storage_events = {...latestSample.storage_events, events: []};
-      renderView(latestSample, currentRoute);
+      if (currentRoute?.view === "storage" && currentRoute.page === "events") renderView(latestSample, currentRoute);
     }
     eventFeedback.textContent = "Storico storage svuotato.";
     stopTelemetry();

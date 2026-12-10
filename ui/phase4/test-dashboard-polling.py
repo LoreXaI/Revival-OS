@@ -97,6 +97,8 @@ class Fixture(helpers["Fixture"]):
                                     "administrator": server.role == "administrator"})
         if path == "/api/admin" and server.role == "certificate":
             return self.write(403, {"result": "denied"})
+        if path == "/api/files" and server.file_gate:
+            assert server.file_gate.wait(12), "Fixture files gate timed out"
         if path == "/api/telemetry":
             if server.telemetry_gate:
                 assert server.telemetry_gate.wait(12), "Fixture telemetry gate timed out"
@@ -225,6 +227,17 @@ def exercise(driver, fixture):
         advance(120_000)
         assert fixture.requests == ["/api/session", "/api/files"]
 
+        fixture.file_gate = threading.Event()
+        run("document.querySelector('#files-reload').click()")
+        eventually(lambda: fixture.requests.count("/api/files") == 2)
+        run("window.dispatchEvent(new Event('revival-session-check'))")
+        eventually(lambda: fixture.requests.count("/api/files") == 3)
+        fixture.file_gate.set()
+        fixture.file_gate = None
+        eventually(lambda: run("return document.querySelector('#files-status').textContent === "
+                               "'Nessuna condivisione accessibile.'"))
+        assert "/api/telemetry" not in fixture.requests
+
         fixture.role = "certificate"
         fixture.requests.clear()
         navigate("?certificate=1#overview")
@@ -246,7 +259,7 @@ def exercise(driver, fixture):
         advance(120_000)
         assert fixture.requests == requests
     finally:
-        for gate in (fixture.session_gate, fixture.telemetry_gate):
+        for gate in (fixture.session_gate, fixture.telemetry_gate, fixture.file_gate):
             if gate:
                 gate.set()
         browser_request(driver, path, method="DELETE")
@@ -265,7 +278,7 @@ def main():
             fixture.role = "administrator"
             fixture.username = "admin"
             fixture.requests = []
-            fixture.session_gate = fixture.telemetry_gate = None
+            fixture.session_gate = fixture.telemetry_gate = fixture.file_gate = None
             fixture.telemetry_unavailable = False
             threading.Thread(target=fixture.serve_forever, daemon=True).start()
             with socket.create_server(("127.0.0.1", 0)) as available:

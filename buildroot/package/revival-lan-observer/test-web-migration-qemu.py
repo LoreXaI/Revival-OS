@@ -258,7 +258,8 @@ def verify(args, work):
                 # The stock SCSI HTTPS fixture has no maintenance initramfs.
                 # Substitute only the verifier and the power action here.
                 put_text(guest, "/run/update-verifier", "#!/bin/sh\n"
-                         '[ "$1" = prepare ] && [ "$(cat "$2")" = verified ] && : >"$3/release.json"\n')
+                         '[ "$1" = prepare ] && [ "$(cat "$2")" = verified ] &&\n'
+                         '    : >"$3/release.json" && printf "REVIVAL_SAMBA_FORMATS 2 2\\n"\n')
                 put_text(guest, "/run/update-power", "#!/bin/sh\n"
                          '[ "$1" = reboot ] && [ -f /var/lib/revival-state/system-update/request ] || exit 2\n'
                          'printf called >/run/update-power-called\nexit 1\n')

@@ -274,7 +274,8 @@
     try {
       const result = await window.revivalDashboard.request("/api/accounts" + (kind ? "?action=" + kind : ""), body);
       state = validate(result);
-      const shares = await window.revivalDashboard.request("/api/access").catch(() => null);
+      const shares = panel.hidden || !window.revivalDashboard.canRead() ? null
+        : await window.revivalDashboard.request("/api/access").catch(() => null);
       samba = typeof shares?.share === "string" && typeof shares.writable === "boolean" && Array.isArray(shares.users)
         ? shares : null;
       message.textContent = kind ? "Aggiornamento salvato. L'accesso con password può richiedere un nuovo login." : "";
