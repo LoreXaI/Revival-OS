@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Telemetria Linux · Revival</title>
+  <title>Panoramica · Revival OS</title>
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/settings.css">
   <link rel="stylesheet" href="/login.css">
@@ -12,144 +12,100 @@
   <script src="/observer.js" defer></script>
   <script src="/login.js" defer></script>
 </head>
-<body class="revival-dashboard" data-dashboard-listener="loopback">
+<body class="revival-dashboard" data-dashboard-listener="loopback" data-package-manager="no" data-media-runtime="no">
   <a class="skip" href="#observer">Vai al contenuto</a>
   <div class="shell">
-    <aside class="rail">
+    <header class="bar">
       <a class="brand" href="#overview" aria-label="Revival OS, panoramica">
         <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
         <span><b>REVIVAL</b><small>OS</small></span>
       </a>
       <button id="navigation-toggle" class="button" type="button" aria-controls="view-nav" aria-expanded="false"><span class="nav-icon icon-menu" aria-hidden="true"></span>Menu</button>
-      <nav id="view-nav" aria-label="Pannello Revival">
-        <a href="#overview" aria-current="page"><span class="nav-icon icon-overview" aria-hidden="true"></span>Panoramica</a>
-        <div class="nav-section" data-group="storage">
-          <button type="button" aria-expanded="false" aria-controls="nav-storage"><span class="nav-icon icon-storage" aria-hidden="true"></span>Archiviazione</button>
-          <div class="subnav" id="nav-storage" hidden>
-            <a href="#storage">Volumi e RAID</a>
-            <a href="#storage/disks">Dischi e SMART</a>
-            <a href="#storage/maintenance">Manutenzione</a>
-            <a href="#storage/events">Eventi storage</a>
-            <a href="#storage/layout" data-owner hidden>Preparazione dischi</a>
-          </div>
-        </div>
-        <div class="nav-section" data-group="sharing" data-owner hidden>
-          <button type="button" aria-expanded="false" aria-controls="nav-sharing"><span class="nav-icon icon-sharing" aria-hidden="true"></span>Condivisioni</button>
-          <div class="subnav" id="nav-sharing" hidden>
-            <a href="#settings/samba" data-domain="samba">Samba / SMB</a>
-            <a href="#share-permissions" id="share-permissions-nav" hidden>Permessi per cartella</a>
-            <a href="#files" id="files-nav" hidden>Esplora file</a>
-            <a href="#settings/nfs" data-domain="nfs">NFS</a>
-          </div>
-        </div>
-        <div class="nav-section" data-group="accounts" data-owner hidden>
-          <button type="button" aria-expanded="false" aria-controls="nav-accounts"><span class="nav-icon icon-accounts" aria-hidden="true"></span>Utenti e gruppi</button>
-          <div class="subnav" id="nav-accounts" hidden>
-            <a href="#accounts">Utenti e gruppi Linux</a>
-            <a href="#access">Utenti Samba</a>
-          </div>
-        </div>
-        <div class="nav-section" data-group="network">
-          <button type="button" aria-expanded="false" aria-controls="nav-network"><span class="nav-icon icon-network" aria-hidden="true"></span>Rete</button>
-          <div class="subnav" id="nav-network" hidden>
-            <a href="#network-view">Interfacce e traffico</a>
-            <a href="#network-view/address" data-owner hidden>Indirizzamento IPv4</a>
-            <a href="#network-view/https" data-owner hidden>Accesso HTTPS</a>
-          </div>
-        </div>
-        <div class="nav-section" data-group="services" data-owner hidden>
-          <button type="button" aria-expanded="false" aria-controls="nav-services"><span class="nav-icon icon-services" aria-hidden="true"></span>Servizi di rete</button>
-          <div class="subnav" id="nav-services" hidden>
-            <a href="#services">Stato dei servizi</a>
-            <a href="#services/sftp">SFTP</a>
-            <a href="#services/remote">SSH e accesso remoto</a>
-            <a href="#services/torrents">Download Station</a>
-            <a href="#settings/rtorrent" data-domain="rtorrent">Impostazioni rTorrent</a>
-            <a href="#services/media" data-media-runtime="no" hidden>Revival Media</a>
-          </div>
-        </div>
-        <div class="nav-section" data-group="system">
-          <button type="button" aria-expanded="false" aria-controls="nav-system"><span class="nav-icon icon-system" aria-hidden="true"></span>Sistema</button>
-          <div class="subnav" id="nav-system" hidden>
-            <a href="#settings/system" data-owner data-domain="system" hidden>Identità e orario</a>
-            <a href="#hardware">Hardware e ventola</a>
-            <a href="#settings/energy" data-owner data-domain="energy" hidden>Energia e standby</a>
-            <a href="#logs" data-owner hidden>Log e diagnostica</a>
-            <a href="#apps" data-owner data-package-manager="no" hidden>Aggiornamenti e pacchetti</a>
-            <a href="#settings" class="settings-nav" data-owner hidden>Configurazioni</a>
-          </div>
-        </div>
-      </nav>
-      <div id="navigation-shade" aria-hidden="true" hidden></div>
-      <small id="observer-role">Sola lettura · Loopback</small>
-    </aside>
-    <div class="workspace">
-      <header class="bar">
-        <strong id="console-location">Console NAS</strong>
-        <div class="telemetry-meta">
-          <span id="release-label" hidden></span>
-          <span id="connection-state" class="status" data-state="waiting">In attesa</span>
-          <time id="sample-time" aria-label="Ora del campione"></time>
-          <button id="telemetry-refresh" type="button" class="button">Aggiorna dati</button>
+      <details id="console-menu">
+        <summary class="button">Console</summary>
+        <div class="console-menu-options">
+          <small id="observer-role">Sola lettura · Loopback</small>
           <button id="theme-toggle" type="button" class="button" aria-pressed="false">Tema chiaro</button>
-          <button id="power-open" type="button" class="button" aria-haspopup="dialog" data-owner hidden><span aria-hidden="true">⏻</span> Alimentazione</button>
+          <button id="power-open" type="button" class="button" aria-haspopup="dialog" data-owner hidden>Alimentazione</button>
           <div id="native-session-actions" hidden>
             <span id="native-session-user"></span>
             <button id="native-password-open" class="button" type="button" aria-haspopup="dialog">Cambia password</button>
             <button id="native-logout" class="button" type="button">Esci</button>
           </div>
         </div>
-      </header>
+      </details>
+    </header>
+    <aside class="rail">
+      <nav id="view-nav" aria-label="Viste della console">
+        <a href="#overview" aria-current="page">Panoramica</a>
+        <div class="nav-section" data-group="storage">
+          <button type="button" aria-expanded="false" aria-controls="nav-storage">Archiviazione</button>
+          <div class="subnav" id="nav-storage" hidden></div>
+        </div>
+        <div class="nav-section" data-group="access" hidden>
+          <button type="button" aria-expanded="false" aria-controls="nav-access">File e accessi</button>
+          <div class="subnav" id="nav-access" hidden></div>
+        </div>
+        <div class="nav-section" data-group="network">
+          <button type="button" aria-expanded="false" aria-controls="nav-network">Rete</button>
+          <div class="subnav" id="nav-network" hidden></div>
+        </div>
+        <div class="nav-section" data-group="applications" hidden>
+          <button type="button" aria-expanded="false" aria-controls="nav-applications">Applicazioni</button>
+          <div class="subnav" id="nav-applications" hidden></div>
+        </div>
+        <div class="nav-section" data-group="system">
+          <button type="button" aria-expanded="false" aria-controls="nav-system">Sistema</button>
+          <div class="subnav" id="nav-system" hidden></div>
+        </div>
+      </nav>
+      <div id="navigation-shade" aria-hidden="true" hidden></div>
+    </aside>
+    <div class="workspace">
       <main id="observer" aria-busy="true" tabindex="-1">
-        <p id="availability" role="status"></p>
+        <div id="telemetry-meta" class="telemetry-meta" hidden>
+          <span id="connection-state" role="status" data-state="waiting">Lettura della telemetria…</span>
+          <time id="sample-time" aria-label="Ora di ricezione"></time>
+          <button id="telemetry-refresh" type="button" class="button">Aggiorna dati</button>
+        </div>
+        <p id="availability" class="visually-hidden"></p>
+        <p id="route-notice" class="route-notice" role="status" hidden><span></span> <a href="#overview">Panoramica</a></p>
         <p id="power-report" class="action-message" role="status"></p>
         <p id="native-session-warning" role="status" hidden>La password amministrativa è ancora quella predefinita.</p>
         <p id="native-session-report" class="action-message" role="status"></p>
         <section id="overview" class="view" aria-labelledby="overview-heading">
           <div class="view-heading">
             <h1 id="overview-heading" tabindex="-1">Panoramica</h1>
-            <p id="source">Lettura della telemetria in corso…</p>
           </div>
-          <a id="latest-storage-alert" href="#storage/events" class="storage-alert-link" hidden>
-            <span id="latest-storage-alert-label" class="status"></span>
-            <time id="latest-storage-alert-time"></time>
-          </a>
-          <div id="summary" class="summary" aria-label="Metriche principali"></div>
-          <section class="traffic-overview" aria-labelledby="traffic-heading">
-            <div class="volume-heading">
-              <h2 id="traffic-heading">Traffico di rete</h2>
-              <a href="#network-view">Interfacce <span aria-hidden="true">↗</span></a>
-            </div>
-            <div class="traffic-legend">
-              <span class="traffic-rx">Ricezione <strong id="traffic-rx">n.d.</strong></span>
-              <span class="traffic-tx">Invio <strong id="traffic-tx">n.d.</strong></span>
-            </div>
-            <div class="chart-stage">
-              <canvas id="traffic-chart" aria-hidden="true"></canvas>
-              <p id="traffic-empty">In attesa di campioni confrontabili.</p>
-            </div>
-            <p id="traffic-period" class="field-hint"></p>
+          <div id="latest-storage-alert" class="storage-alert-link" hidden>
+            <span id="latest-storage-alert-label" role="status"></span>
+            <a href="#storage/disks" data-route="storage/disks">Dischi e SMART</a>
+          </div>
+          <section class="overview-row volume-overview" aria-labelledby="volume-heading">
+            <h2 id="volume-heading">Volume dati</h2>
+            <div id="volume-overview"><p>Dati in attesa</p></div>
+            <a href="#storage" data-route="storage">Volumi e RAID</a>
           </section>
-          <section class="volume-overview" aria-labelledby="volume-heading">
-            <div class="volume-heading">
-              <h2 id="volume-heading">Volume dati</h2>
-              <a href="#storage">Apri archiviazione <span aria-hidden="true">↗</span></a>
-            </div>
-            <div id="volume-overview"><p>In attesa di dati.</p></div>
+          <dl id="summary" class="overview-metrics" aria-label="Attività del sistema"></dl>
+          <section class="overview-row traffic-overview" aria-labelledby="traffic-heading">
+            <h2 id="traffic-heading">Rete</h2>
+            <p id="overview-traffic">In attesa di un secondo campione</p>
+            <a href="#network-view" data-route="network-view">Interfacce e traffico</a>
           </section>
         </section>
         <section id="storage" class="view" aria-labelledby="storage-heading" hidden>
-          <div class="view-heading"><h1 id="storage-heading" tabindex="-1">Archiviazione</h1></div>
+          <div class="view-heading"><h1 id="storage-heading" tabindex="-1">Volumi e RAID</h1></div>
           <div data-page="volumes">
           <section class="detail-section" aria-labelledby="raid-heading">
-            <h2 id="raid-heading">RAID</h2><div id="raid"></div>
+            <h2 id="raid-heading" tabindex="-1">RAID</h2><div id="raid"></div>
           </section>
           <section class="detail-section" aria-labelledby="mounts-heading">
-            <h2 id="mounts-heading">Filesystem</h2><div id="mounts"></div>
+            <h2 id="mounts-heading" tabindex="-1">Filesystem</h2><div id="mounts"></div>
           </section>
           </div>
           <div data-page="disks">
           <section id="storage-health" aria-labelledby="storage-smart-heading">
+            <p id="storage-bay-notice" class="field-hint" role="status" hidden></p>
             <div class="smart-summary" id="storage-alert" data-health="unknown">
               <div class="smart-summary-title">
                 <span class="smart-assessment-icon" aria-hidden="true"></span>
@@ -166,8 +122,8 @@
               </dl>
             </div>
             <div id="storage-hardware-alert" class="smart-hardware-alert" hidden>
-              <p id="storage-hardware-message"></p>
-              <button id="storage-hardware-ack" type="button" class="button" hidden>Prendi visione e silenzia</button>
+              <p id="storage-hardware-message" tabindex="-1"></p>
+              <button id="storage-hardware-ack" type="button" class="button" hidden>Prendi visione</button>
               <span id="storage-hardware-feedback" class="field-hint" role="status"></span>
             </div>
             <details id="storage-protection" class="smart-protection" hidden>
@@ -176,7 +132,7 @@
               <div id="storage-protection-details"></div>
             </details>
             <div class="view-toolbar">
-              <h2 id="storage-smart-heading">Dischi rilevati</h2>
+              <h2 id="storage-smart-heading" tabindex="-1">Dischi rilevati</h2>
               <div class="smart-tools">
                 <a id="storage-energy-settings" href="#settings/energy" data-domain="energy" class="button" hidden>Impostazioni standby</a>
                 <a id="storage-protection-settings" href="#settings/storage-protection" data-domain="storage-protection" class="button" hidden>Impostazioni protezione</a>
@@ -222,7 +178,7 @@
           <div data-page="events">
           <section id="storage-notifications" class="detail-section" aria-labelledby="storage-notifications-heading" hidden>
             <div class="view-toolbar">
-              <h2 id="storage-notifications-heading">Notifiche storage</h2>
+              <h2 id="storage-notifications-heading">Registro eventi</h2>
               <button id="storage-event-clear" type="button" class="button" hidden disabled>Svuota storico</button>
             </div>
             <div class="settings-toolbar">
@@ -233,20 +189,39 @@
                 <option value="warning">Avvisi</option>
                 <option value="info">Informazioni</option>
               </select>
-              <label for="storage-event-filter">Cerca</label>
+              <label for="storage-event-filter">Cerca nello storico disponibile</label>
               <input id="storage-event-filter" type="search" maxlength="128">
+              <button id="storage-event-reset" type="button" class="button" hidden>Azzera filtri</button>
             </div>
-            <p id="storage-event-empty" class="field-hint" hidden></p>
+            <p id="storage-event-window" class="field-hint"></p>
+            <p id="storage-event-empty" class="field-hint" role="status" hidden></p>
             <ul id="storage-event-list" aria-label="Eventi storage più recenti"></ul>
             <p id="storage-event-feedback" class="action-message" role="status"></p>
           </section>
           </div>
         </section>
         <section id="network-view" class="view" aria-labelledby="network-view-heading" hidden>
-          <div class="view-heading"><h1 id="network-view-heading" tabindex="-1">Rete</h1></div>
+          <div class="view-heading"><h1 id="network-view-heading" tabindex="-1">Interfacce e traffico</h1></div>
           <div data-page="interfaces">
           <section class="detail-section" aria-labelledby="network-heading">
-            <h2 id="network-heading">Interfacce e traffico</h2><div id="network"></div>
+            <h2 id="network-heading" tabindex="-1">Interfacce</h2><div id="network"></div>
+            <details id="network-traffic">
+              <summary>Andamento del traffico</summary>
+              <p id="traffic-ports" class="field-hint"></p>
+              <div class="traffic-legend">
+                <span class="traffic-rx">Ricezione <strong id="traffic-rx">Dato non disponibile</strong></span>
+                <span class="traffic-tx">Invio <strong id="traffic-tx">Dato non disponibile</strong></span>
+              </div>
+              <div class="chart-stage" hidden>
+                <canvas id="traffic-chart" aria-hidden="true"></canvas>
+              </div>
+              <p id="traffic-empty" class="field-hint">In attesa di un secondo campione</p>
+              <p id="traffic-period" class="field-hint"></p>
+              <details id="traffic-data" hidden>
+                <summary id="traffic-table-heading">Valori degli intervalli</summary>
+                <div id="traffic-table"></div>
+              </details>
+            </details>
           </section>
           </div>
           <div data-page="address">
@@ -891,10 +866,14 @@
         </section>
         <section id="hardware" class="view" aria-labelledby="hardware-heading" hidden>
           <div class="view-heading"><h1 id="hardware-heading" tabindex="-1">Hardware e ventola</h1></div>
-          <dl class="hardware-load"><dt>CPU occupata</dt><dd id="hardware-cpu">n.d.</dd></dl>
+          <dl class="hardware-load">
+            <div><dt>CPU occupata</dt><dd id="hardware-cpu">Dato non disponibile</dd></div>
+            <div><dt>Carico a 1 minuto</dt><dd id="hardware-load-average">Dato non disponibile</dd></div>
+          </dl>
+          <p id="hardware-source" class="field-hint"></p>
           <section class="detail-section" aria-labelledby="sensors-heading">
             <div class="view-toolbar">
-              <h2 id="sensors-heading">Sensori</h2>
+              <h2 id="sensors-heading" tabindex="-1">Sensori</h2>
               <a href="#settings/thermal" data-domain="thermal" class="button" hidden>Profilo ventola</a>
               <a href="#settings/lcd" data-domain="lcd" class="button" hidden>Retroilluminazione LCD</a>
             </div>

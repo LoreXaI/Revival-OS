@@ -13,7 +13,6 @@ let nextSample = -Infinity;
 let consecutiveFailures = 0;
 
 const navigationPanel = document.querySelector("#view-nav");
-const navigation = Array.from(navigationPanel.querySelectorAll("a"));
 const groups = Array.from(navigationPanel.querySelectorAll(".nav-section"), item => ({
   item,
   toggle: item.querySelector("button"),
@@ -22,7 +21,12 @@ const groups = Array.from(navigationPanel.querySelectorAll(".nav-section"), item
 const navigationToggle = document.querySelector("#navigation-toggle");
 const navigationShade = document.querySelector("#navigation-shade");
 const mobileNavigation = window.matchMedia("(max-width: 760px)");
+const consoleMenu = document.querySelector("#console-menu");
+const telemetryMeta = document.querySelector("#telemetry-meta");
+const routeNotice = document.querySelector("#route-notice");
+const brand = document.querySelector(".brand");
 let viewTransition = 0;
+let nativeFileAccess = false;
 let administrator = false;
 let filesOnly = false;
 let sessionMode;
@@ -30,6 +34,13 @@ let sessionChecking = true;
 let focusAfterSessionCheck = false;
 const sessionReads = new AbortController();
 let viewReads = new AbortController();
+let packageEnabled = false;
+let configurationCatalog;
+const contextByEntry = new Map();
+let displayedEntry;
+let displayedURL;
+let nextHistoryEntry = 0;
+let trackingContext;
 
 const routes = new Map([
   ["overview", {view: "overview", title: "Panoramica", telemetry: true}],
@@ -38,48 +49,108 @@ const routes = new Map([
   ["storage/maintenance", {view: "storage", group: "storage", page: "maintenance", title: "Manutenzione storage", telemetry: true}],
   ["storage/events", {view: "storage", group: "storage", page: "events", title: "Eventi storage", telemetry: true}],
   ["storage/layout", {view: "layout", group: "storage", title: "Preparazione dischi", owner: true}],
-  ["accounts", {view: "accounts", group: "accounts", title: "Utenti e gruppi", owner: true}],
-  ["access", {view: "access", group: "accounts", title: "Utenti Samba", owner: true}],
+  ["files", {view: "files", group: "access", title: "Esplora file", capability: "files"}],
+  ["share-permissions", {view: "share-permissions", group: "access", title: "Permessi per cartella", owner: true, capability: "share-permissions"}],
+  ["accounts", {view: "accounts", group: "access", title: "Utenti e gruppi Linux", owner: true}],
+  ["access", {view: "access", group: "access", title: "Utenti Samba", owner: true}],
+  ["settings/samba", {group: "access", title: "Samba (SMB)", menu: true}],
+  ["settings/nfs", {group: "access", title: "NFS", menu: true}],
+  ["services/sftp", {view: "sftp", group: "access", title: "SFTP dati", owner: true}],
   ["network-view", {view: "network-view", group: "network", page: "interfaces", title: "Interfacce e traffico", telemetry: true}],
   ["network-view/address", {view: "network-view", group: "network", page: "address", title: "Indirizzamento IPv4", owner: true}],
   ["network-view/https", {view: "network-view", group: "network", page: "https", title: "Accesso HTTPS", owner: true}],
-  ["services", {view: "services", group: "services", title: "Stato dei servizi", owner: true}],
-  ["services/sftp", {view: "sftp", group: "services", title: "SFTP", owner: true}],
-  ["services/remote", {view: "remote", group: "services", title: "Accesso remoto", owner: true}],
-  ["services/torrents", {view: "torrents", group: "services", title: "Download Station", owner: true}],
+  ["services/remote", {view: "remote", group: "network", title: "Accesso remoto", owner: true}],
+  ["services/torrents", {view: "torrents", group: "applications", title: "Download Station", owner: true}],
+  ["services/media", {view: "media", group: "applications", title: "Revival Media", owner: true, capability: "media"}],
+  ["services", {view: "services", group: "system", title: "Stato dei servizi", owner: true}],
+  ["settings/system", {group: "system", title: "Identità e orario", menu: true}],
   ["hardware", {view: "hardware", group: "system", title: "Hardware e ventola", telemetry: true}],
-  ["settings", {view: "configurations", group: "system", title: "Configurazioni", owner: true}],
+  ["settings/energy", {group: "system", title: "Energia e standby", menu: true}],
   ["logs", {view: "logs", group: "system", title: "Log e diagnostica", owner: true}],
+  ["apps", {view: "apps", group: "system", title: "Aggiornamenti e pacchetti", owner: true, capability: "packages", telemetry: true}],
+  ["settings", {view: "configurations", group: "system", title: "Configurazioni", owner: true}],
+  ["settings/maintenance", {group: "storage", title: "Pianificazione della manutenzione"}],
+  ["settings/storage-protection", {group: "storage", title: "Protezione storage"}],
+  ["settings/remote", {group: "network", title: "Impostazioni accesso remoto"}],
+  ["settings/rtorrent", {group: "applications", title: "Impostazioni rTorrent"}],
+  ["settings/amule", {group: "applications", title: "Impostazioni aMule"}],
+  ["settings/media", {group: "applications", title: "Impostazioni Revival Media"}],
 ]);
-const lanDashboard = document.body.dataset.dashboardListener === "lan";
-if (lanDashboard) {
-  routes.set("share-permissions", {view: "share-permissions", group: "sharing", title: "Permessi per cartella", owner: true});
-  document.querySelector("#share-permissions-nav").hidden = false;
+for (const [hash, route] of routes) {
+  if (!hash.startsWith("settings/")) continue;
+  Object.assign(route, {view: "settings", domain: hash.slice("settings/".length), owner: true});
 }
-const packageMenu = document.querySelector('[data-package-manager="yes"]');
-const mediaMenu = document.querySelector('[data-media-runtime="yes"]');
-if (mediaMenu) routes.set("services/media", {view: "media", group: "services", title: "Revival Media", owner: true});
+for (const [hash, route] of routes) {
+  if (!route.group || (route.domain && !route.menu)) continue;
+  const branch = groups.find(item => item.item.dataset.group === route.group);
+  const link = element("a", route.title);
+  link.href = "#" + hash;
+  if (route.domain) link.dataset.domain = route.domain;
+  if (hash === "settings") link.className = "settings-nav";
+  if (route.capability === "files") link.id = "files-nav";
+  if (route.capability === "share-permissions") link.id = "share-permissions-nav";
+  branch.links.append(link);
+}
+
+function routeAvailable(route) {
+  if (filesOnly) return route.view === "files";
+  if (route.owner && !administrator) return false;
+  if (route.domain && configurationCatalog && !configurationCatalog.has(route.domain)) return false;
+  if (route.capability === "packages") return packageEnabled;
+  if (route.capability === "media") return document.body.dataset.mediaRuntime === "yes";
+  if (route.capability === "files") return nativeFileAccess;
+  if (route.capability === "share-permissions")
+    return document.body.dataset.dashboardListener === "lan";
+  return true;
+}
+
+function routeFor(requested) {
+  let hash = requested || (filesOnly ? "files" : "overview");
+  if (hash === "system") hash = administrator ? "settings/system" : "hardware";
+  const bay = /^storage\/disks\/bay\/([1-4])$/.exec(hash)?.[1];
+  if (bay) hash = "storage/disks";
+  const domain = /^settings\/([a-z][a-z0-9-]{0,31})$/.exec(hash)?.[1];
+  const route = routes.get(hash) ?? (domain && {
+    view: "settings", group: "system", domain, owner: true,
+    title: configurationCatalog?.get(domain) || "Impostazioni",
+  });
+  const denied = route ? !routeAvailable(route) : false;
+  if (route && !denied) return {hash, bay: bay ? Number(bay) : null, ...route};
+  const fallback = filesOnly ? "files" : "overview";
+  return {
+    hash: fallback, ...routes.get(fallback),
+    notice: denied ? "Accesso non disponibile per questa destinazione." : "Destinazione sconosciuta.",
+  };
+}
 
 function enablePackageManager() {
-  if (!packageMenu) return;
-  routes.set("apps", {view: "apps", group: "system", title: "Aggiornamenti e pacchetti", owner: true, telemetry: true});
+  packageEnabled = document.body.dataset.packageManager === "yes";
 }
-const settingsGroups = new Map([
-  ["samba", "sharing"], ["nfs", "sharing"], ["rtorrent", "services"], ["amule", "services"], ["remote", "services"],
-  ["maintenance", "storage"], ["storage-protection", "storage"], ["media", "services"],
-]);
 
-function routeFor(hash) {
-  if (filesOnly) return {hash: "files", ...routes.get("files")};
-  if (hash === "system") hash = administrator ? "settings/system" : "hardware";
-  const settings = /^settings\/([a-z][a-z0-9-]{0,31})$/.exec(hash);
-  if (settings && administrator) {
-    const domain = settings[1];
-    return {hash, view: "settings", domain, group: settingsGroups.get(domain) ?? "system", title: "Impostazioni"};
-  }
-  const route = routes.get(hash);
-  if (route && (!route.owner || administrator)) return {hash, ...route};
-  return {hash: "overview", ...routes.get("overview")};
+function setConfigurationCatalog(domains) {
+  configurationCatalog = new Map(domains.map(item => [item.domain, item.title]));
+  showView();
+}
+
+function setConfigurationTitle(domain, title) {
+  if (currentRoute?.view !== "settings" || currentRoute.domain !== domain) return;
+  const label = routes.get("settings/" + domain)?.title || title || "Impostazioni";
+  document.querySelector("#settings-heading").textContent = label;
+  document.title = label + " · Revival OS";
+}
+
+function historyEntry() {
+  if (Number.isSafeInteger(history.state?.revivalEntry)) return history.state.revivalEntry;
+  const entry = ++nextHistoryEntry;
+  history.replaceState({...history.state, revivalEntry: entry}, "");
+  return entry;
+}
+
+function viewContext() {
+  return {
+    y: window.scrollY,
+    focus: viewer.contains(document.activeElement) ? document.activeElement : null,
+  };
 }
 
 function showView(moveFocus = false) {
@@ -87,16 +158,15 @@ function showView(moveFocus = false) {
     focusAfterSessionCheck ||= moveFocus;
     return;
   }
-  const route = routeFor(location.hash.slice(1));
+  const request = location.hash.slice(1);
+  const route = routeFor(request === "observer" ? "" : request);
   const transition = ++viewTransition;
   const loading = window.revivalAssets.loadView(route);
   if (!loading) {
     showLoadedView(route, moveFocus);
     return;
   }
-  viewReads.abort();
-  viewReads = new AbortController();
-  stopTelemetry();
+  suspendViewReads();
   currentRoute = undefined;
   scheduleRefresh();
   const state = document.querySelector("#view-loading");
@@ -107,12 +177,13 @@ function showView(moveFocus = false) {
   document.dispatchEvent(new CustomEvent("revival-view", {detail: {view: null, administrator}}));
   if (moveFocus) {
     showNavigation(false);
+    consoleMenu.open = false;
     state.querySelector("h1").focus();
   }
   loading.then(() => {
     if (transition === viewTransition && canRead()) showLoadedView(route, moveFocus);
   }, () => {
-    if (transition !== viewTransition) return;
+    if (transition !== viewTransition || !canRead()) return;
     state.querySelector("p").textContent = "Impossibile aprire la vista.";
     state.querySelector("button").hidden = false;
   });
@@ -120,41 +191,74 @@ function showView(moveFocus = false) {
 
 document.querySelector("#view-loading button").addEventListener("click", () => showView(true));
 
+function suspendViewReads() {
+  viewReads.abort();
+  viewReads = new AbortController();
+  stopTelemetry();
+}
+
 function showLoadedView(route, moveFocus) {
-  const routeChanged = currentRoute?.hash !== route.hash;
-  if (routeChanged) {
-    viewReads.abort();
-    viewReads = new AbortController();
-    stopTelemetry();
-  }
+  const routeChanged = currentRoute?.hash !== route.hash || currentRoute?.bay !== route.bay;
+  if (routeChanged) suspendViewReads();
+  const entry = historyEntry();
+  const entryChanged = entry !== displayedEntry;
+  if (entryChanged && displayedEntry !== undefined) contextByEntry.set(displayedEntry, trackingContext ?? viewContext());
+  const previousContext = entryChanged && contextByEntry.get(entry);
   currentRoute = route;
-  const {view: next, group, page, domain, title} = route;
-  for (const view of document.querySelectorAll("main > .view")) {
-    view.hidden = view.id !== next;
-    for (const pane of view.querySelectorAll("[data-page]")) pane.hidden = pane.dataset.page !== page;
+  displayedEntry = entry;
+  displayedURL = location.href;
+  const {view: next, group, page, domain, title, telemetry} = route;
+  for (const link of navigation) {
+    const linkHash = link.getAttribute("href").slice(1);
+    link.hidden = !routeAvailable(routes.get(linkHash));
+    if (linkHash === route.hash && !link.hidden) link.setAttribute("aria-current", "page");
+    else if (linkHash === "settings" && domain && !routes.get(route.hash)?.menu && group === "system") link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
   }
   for (const branch of groups) {
     const active = branch.item.dataset.group === group;
+    branch.item.hidden = !Array.from(branch.links.children).some(link => !link.hidden);
     branch.item.classList.toggle("selected", active);
-    if (active && routeChanged) toggleBranch(branch, true);
+    if (routeChanged) toggleBranch(branch, active);
   }
-  const matched = navigation.find(link =>
-    link.getAttribute("href") === "#" + route.hash && !link.hidden && !link.closest(".nav-section[hidden]"));
-  for (const link of navigation) {
-    if (link === matched) link.setAttribute("aria-current", "page");
-    else link.removeAttribute("aria-current");
+  brand.href = filesOnly ? "#files" : "#overview";
+  brand.setAttribute("aria-label", "Revival OS, " + (filesOnly ? "Esplora file" : "Panoramica"));
+  routeNotice.hidden = !route.notice;
+  if (route.notice) {
+    routeNotice.querySelector("span").textContent = route.notice;
+    const link = routeNotice.querySelector("a");
+    link.href = "#" + route.hash;
+    link.textContent = route.title;
+  }
+  for (const view of viewer.querySelectorAll(":scope > .view")) {
+    view.hidden = view.id !== next;
+    for (const pane of view.querySelectorAll("[data-page]")) pane.hidden = pane.dataset.page !== page;
   }
   const heading = document.querySelector(`#${next} h1`);
-  if (next !== "settings") heading.textContent = title;
-  document.querySelector("#console-location").textContent = title;
+  if (!heading) return;
+  heading.textContent = title;
+  document.title = title + " · Revival OS";
+  if (telemetry) {
+    heading.closest(".view-heading")?.append(telemetryMeta);
+    telemetryMeta.hidden = false;
+  } else {
+    telemetryMeta.hidden = true;
+    viewer.prepend(telemetryMeta);
+  }
+  if (routeChanged && route.bay) pendingBayFocus = route.bay;
+  if (!route.bay) pendingBayFocus = null;
   if (moveFocus) {
-    heading.focus();
     showNavigation(false);
-    window.scrollTo(0, 0);
+    consoleMenu.open = false;
+    heading.focus({preventScroll: true});
+    if (previousContext?.focus?.isConnected && !previousContext.focus.closest("[hidden]"))
+      previousContext.focus.focus({preventScroll: true});
+    window.scrollTo(0, previousContext?.y ?? 0);
   }
   document.dispatchEvent(new CustomEvent("revival-view", {detail: {view: next, page, domain, administrator}}));
   if (latestSample && route.telemetry) renderView(latestSample, route);
   scheduleRefresh();
+  trackingContext = viewContext();
 }
 
 function toggleBranch({toggle, links}, open) {
@@ -163,12 +267,16 @@ function toggleBranch({toggle, links}, open) {
 }
 
 for (const branch of groups) {
-  branch.toggle.addEventListener("click", () => toggleBranch(branch, branch.links.hidden));
+  branch.toggle.addEventListener("click", () => {
+    const open = branch.links.hidden;
+    for (const other of groups) toggleBranch(other, open && other === branch);
+  });
 }
 
 function showNavigation(open, restoreFocus = false) {
   navigationToggle.setAttribute("aria-expanded", String(open));
   navigationShade.hidden = !open;
+  if (open) consoleMenu.open = false;
   if (restoreFocus) navigationToggle.focus();
 }
 
@@ -176,30 +284,64 @@ function navigationOpen() {
   return navigationToggle.getAttribute("aria-expanded") === "true";
 }
 
-navigationToggle.addEventListener("click", () => showNavigation(!navigationOpen()));
+navigationToggle.addEventListener("click", () => {
+  const opening = !navigationOpen();
+  showNavigation(opening);
+  if (opening) {
+    const current = navigationPanel.querySelector("[aria-current=page]");
+    (current && !current.closest("[hidden]") ? current : navigation[0]).focus();
+  }
+});
 navigationShade.addEventListener("click", () => showNavigation(false, true));
+consoleMenu.addEventListener("toggle", () => {
+  if (consoleMenu.open) showNavigation(false);
+});
 mobileNavigation.addEventListener("change", () => showNavigation(false));
 document.addEventListener("keydown", event => {
-  if (event.key !== "Escape" || !navigationOpen()) return;
-  event.preventDefault();
-  showNavigation(false, true);
+  if (event.key !== "Escape" || event.defaultPrevented || document.querySelector("dialog[open]")) return;
+  if (navigationOpen()) {
+    event.preventDefault();
+    showNavigation(false, true);
+  } else if (consoleMenu.open) {
+    event.preventDefault();
+    consoleMenu.open = false;
+    consoleMenu.querySelector("summary").focus();
+  }
 });
 document.addEventListener("focusin", event => {
-  if (!navigationOpen() || navigationPanel.contains(event.target) || event.target === navigationToggle) return;
-  showNavigation(false);
+  if (navigationOpen() && !navigationPanel.contains(event.target) && event.target !== navigationToggle)
+    showNavigation(false);
+  if (displayedURL === location.href && viewer.contains(event.target)) trackingContext = viewContext();
 });
-navigationPanel.addEventListener("click", event => {
-  const link = event.target.closest("a");
-  if (link && link.hash === location.hash) showView(true);
+window.addEventListener("scroll", () => {
+  if (displayedURL === location.href && trackingContext) trackingContext.y = window.scrollY;
+}, {passive: true});
+
+document.addEventListener("click", event => {
+  if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const link = event.target.closest("a[href^='#']");
+  if (!link || link.target || link.hasAttribute("download")) return;
+  const {hash} = link;
+  if (hash === "#observer") {
+    event.preventDefault();
+    viewer.querySelector(":scope > .view:not([hidden]) h1")?.focus();
+    return;
+  }
+  if (!routes.has(hash.slice(1)) && !hash.startsWith("#settings/") && !hash.startsWith("#storage/disks/bay/")) return;
+  event.preventDefault();
+  trackingContext = viewContext();
+  if (hash !== location.hash) history.pushState({revivalEntry: ++nextHistoryEntry}, "", hash);
+  showView(true);
 });
 
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 function canRead() {
   return Boolean(sessionMode) && !sessionChecking && !document.hidden;
 }
 
 function pauseSession() {
   sessionChecking = true;
-  stopTelemetry();
+  suspendViewReads();
   scheduleRefresh();
   document.dispatchEvent(new Event("revival-session-paused"));
 }
@@ -230,8 +372,7 @@ async function setSession(mode) {
   if (!sessionMode) {
     filesOnly = mode === "files";
     if (mode === "native" || filesOnly) {
-      routes.set("files", {view: "files", group: "sharing", title: "Esplora file"});
-      document.querySelector("#files-nav").hidden = filesOnly;
+      nativeFileAccess = true;
       document.body.classList.toggle("files-only", filesOnly);
     }
     if (mode === "native") enablePackageManager();
@@ -243,10 +384,13 @@ async function setSession(mode) {
   resumeView();
 }
 
-window.revivalDashboard = {showView, request: panelRequest, setSession, pauseSession, endSession, canRead};
-window.addEventListener("hashchange", () => {
-  if (location.hash !== "#observer") showView(true);
-});
+window.revivalDashboard = {showView, request: panelRequest, setSession, pauseSession, endSession, canRead,
+  setConfigurationCatalog, setConfigurationTitle};
+function restoreRoute() {
+  if (displayedURL !== location.href || history.state?.revivalEntry !== displayedEntry) showView(true);
+}
+window.addEventListener("popstate", restoreRoute);
+window.addEventListener("hashchange", restoreRoute);
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -256,25 +400,34 @@ function element(tag, text, className) {
 }
 
 function measurement(value, unit, factor = 1) {
-  if (typeof value !== "number" || !Number.isFinite(value)) return "n.d.";
+  if (!finite(value)) return "Dato non disponibile";
   return format.format(value / factor) + " " + unit;
 }
 
 function metric(name, value) {
-  const node = element("div", undefined, "metric");
-  node.append(element("span", name, "mono-label"), element("strong", value, "metric-data"));
+  const node = element("div");
+  node.append(element("dt", name), element("dd", value));
   return node;
 }
 
-function table(id, labels, values, row, empty) {
+function table(id, labels, values, row, empty, sort = true) {
   const section = document.getElementById(id);
+  const oldWrap = section.querySelector(".table-wrap");
   if (!Array.isArray(values) || values.length === 0) {
-    section.replaceChildren(element("p", values ? empty : "Sorgente non accessibile.", "loading"));
+    if (oldWrap?.contains(document.activeElement))
+      document.getElementById(id + "-heading")?.focus({preventScroll: true});
+    section.replaceChildren(element("p", Array.isArray(values) ? empty : "Dato non disponibile", "loading"));
     return;
   }
-  const offset = section.querySelector(".table-wrap")?.scrollLeft ?? 0;
-  const wrap = element("div", undefined, "table-wrap");
+  const records = sort ? [...values].sort((a, b) => String(a.name).localeCompare(String(b.name))) : values;
+  const rows = records.map(row);
+  const revision = JSON.stringify(rows);
+  if (oldWrap?.dataset.revision === revision) return;
+  const wrap = oldWrap ?? element("div", undefined, "table-wrap");
   wrap.tabIndex = 0;
+  wrap.setAttribute("role", "region");
+  wrap.setAttribute("aria-labelledby", id + "-heading");
+  wrap.dataset.revision = revision;
   const table = element("table");
   table.setAttribute("aria-labelledby", id + "-heading");
   const thead = element("thead");
@@ -286,15 +439,18 @@ function table(id, labels, values, row, empty) {
   }
   thead.append(header);
   const tbody = element("tbody");
-  for (const value of [...values].sort((a, b) => a.name.localeCompare(b.name))) {
+  for (const fields of rows) {
     const tr = element("tr");
-    for (const field of row(value)) tr.append(element("td", field));
+    fields.forEach((value, index) => {
+      const field = element(index ? "td" : "th", value);
+      if (!index) field.scope = "row";
+      tr.append(field);
+    });
     tbody.append(tr);
   }
   table.append(thead, tbody);
-  wrap.append(table);
-  section.replaceChildren(wrap);
-  wrap.scrollLeft = offset;
+  wrap.replaceChildren(table);
+  if (!oldWrap) section.replaceChildren(wrap);
 }
 
 const storageStates = new Map([
@@ -374,6 +530,7 @@ smartLegendTrigger.addEventListener("click", () => {
 
 const smartDiskList = document.querySelector("#storage-smart");
 let smartDiskRevision = "";
+let pendingBayFocus;
 const hardwareAlert = document.querySelector("#storage-hardware-alert");
 const hardwareMessage = document.querySelector("#storage-hardware-message");
 const hardwareAck = document.querySelector("#storage-hardware-ack");
@@ -381,8 +538,16 @@ const hardwareFeedback = document.querySelector("#storage-hardware-feedback");
 let hardwareAlertId = "";
 let lastAcknowledgedAlert = "";
 
+function activeStorageAlert(alert) {
+  return /^[0-9a-f]{32}$/.test(alert?.id ?? "") && ["warning", "error"].includes(alert?.severity);
+}
+
+function alertBay(alert) {
+  return Number.isInteger(alert?.bay) && alert.bay >= 1 && alert.bay <= 4 ? alert.bay : null;
+}
+
 function renderHardwareAlert(alert) {
-  const valid = /^[0-9a-f]{32}$/.test(alert?.id ?? "") && ["warning", "error"].includes(alert?.severity);
+  const valid = activeStorageAlert(alert);
   hardwareAlert.hidden = !valid;
   const id = valid ? alert.id : "";
   if (hardwareAlertId !== id) {
@@ -392,9 +557,10 @@ function renderHardwareAlert(alert) {
   }
   if (!valid) return;
   const acknowledged = alert.acknowledged === true || lastAcknowledgedAlert === id;
-  const bay = Number.isInteger(alert.bay) && alert.bay >= 1 && alert.bay <= 4 ? " · Baia " + alert.bay : "";
+  const bay = alertBay(alert);
   hardwareAlert.dataset.health = alert.severity === "error" ? "critical" : "attention";
-  hardwareMessage.textContent = (alertMessages.get(alert.code) ?? "Avviso hardware attivo") + bay;
+  hardwareMessage.textContent = [alert.severity === "error" ? "Errore attivo" : "Avviso attivo",
+    bay && "Baia " + bay, alertMessages.get(alert.code) ?? "Anomalia hardware"].filter(Boolean).join(" · ");
   hardwareAck.hidden = !administrator || acknowledged;
   if (acknowledged) hardwareFeedback.textContent = "Presa visione registrata";
 }
@@ -409,7 +575,9 @@ hardwareAck.addEventListener("click", async () => {
     lastAcknowledgedAlert = id;
     if (hardwareAlertId === id) {
       hardwareFeedback.textContent = "Presa visione registrata";
+      const restoreFocus = document.activeElement === hardwareAck;
       hardwareAck.hidden = true;
+      if (restoreFocus) hardwareMessage.focus({preventScroll: true});
     }
   } catch (error) {
     if (hardwareAlertId === id) hardwareFeedback.textContent = error.message;
@@ -555,13 +723,16 @@ function renderSmartDiskMeta(node, disk) {
 function smartDiskCard(disk, open) {
   const node = element("article", undefined, "smart-disk");
   node.dataset.key = disk.key;
+  if (disk.bay) node.dataset.bay = String(disk.bay);
   node.dataset.health = disk.health;
   const heading = element("div", undefined, "smart-disk-heading");
   const device = element("div", undefined, "smart-disk-identity");
   const icon = element("span", undefined, "smart-drive-icon");
   icon.setAttribute("aria-hidden", "true");
   const names = element("div");
-  names.append(element("h3", disk.bay ? "Baia " + disk.bay + " · " + disk.name : disk.name));
+  const title = element("h3", disk.bay ? "Baia " + disk.bay + " · " + disk.name : disk.name);
+  title.tabIndex = -1;
+  names.append(title);
   const subtitle = [smartLabel(disk.model), finite(disk.capacity_bytes) ? bytes(disk.capacity_bytes) : "",
     smartLabel(disk.ata_port), smartLabel(disk.raid_membership)].filter(Boolean);
   if (subtitle.length) names.append(element("p", subtitle.join(" · "), "field-hint"));
@@ -608,7 +779,7 @@ function smartInventory(data, health) {
       disks.set(row.name, merged);
     }
   }
-  const root = data.mounts?.find(mount => mount.name === "/");
+  const root = Array.isArray(data.mounts) && data.mounts.find(mount => mount.name === "/");
   const systemName = /^(?:\/dev\/)?(sd[a-z]{1,3})(?:[0-9]+)?$/.exec(health?.system_device ?? root?.source ?? "")?.[1];
   const system = document.querySelector("#storage-system-device");
   system.hidden = !systemName;
@@ -714,7 +885,7 @@ function storageHealth(data) {
     ? data.storage_protection.volumes : null;
   const confirmed = disks.filter(disk => disk.health === "good" && disk.freshness === "fresh").length;
   const diskRisk = ["critical", "degrading", "attention"].find(level => disks.some(disk => disk.health === level));
-  const hasHardwareAlert = /^[0-9a-f]{32}$/.test(data.storage_alert?.id ?? "");
+  const hasHardwareAlert = activeStorageAlert(data.storage_alert);
   const raidRisk = health?.raid?.state === "degraded" ? "degrading"
     : health?.raid?.state === "unavailable" ? "attention" : null;
   const fsRisk = mounts?.some(mount => mount.readonly) ? "attention" : null;
@@ -755,14 +926,21 @@ function storageHealth(data) {
   if (revision === smartDiskRevision) {
     const cards = smartDiskList.querySelectorAll(".smart-disk");
     disks.forEach((disk, index) => renderSmartDiskMeta(cards[index], disk));
+    showSelectedBay();
     return;
   }
   smartDiskRevision = revision;
   const state = new Map(Array.from(smartDiskList.querySelectorAll(".smart-disk"), node => [
     node.dataset.key, [node.querySelector(".smart-device-details")?.open, node.querySelector(".smart-window-changes")?.open],
   ]));
-  const focused = document.activeElement?.closest(".smart-disk");
-  const innerFocus = document.activeElement?.closest(".smart-window-changes");
+  const previous = Array.from(smartDiskList.querySelectorAll(".smart-disk"));
+  const focusedControl = document.activeElement;
+  const focused = focusedControl?.closest(".smart-disk");
+  const controls = ".smart-disk h3, summary, input, .table-wrap";
+  const controlList = focused?.querySelectorAll(controls);
+  const controlIndex = controlList ? Array.from(controlList).indexOf(focusedControl) : -1;
+  const offsets = focused ? Array.from(focused.querySelectorAll(".table-wrap"), node => [node.getAttribute("aria-label"), node.scrollLeft]) : [];
+  const selection = focusedControl?.matches("input") ? [focusedControl.selectionStart, focusedControl.selectionEnd] : null;
   const items = disks.map(disk => smartDiskCard(disk, state.get(disk.key)?.[0] ?? false));
   for (const item of items) {
     const inner = item.querySelector(".smart-window-changes");
@@ -771,8 +949,38 @@ function storageHealth(data) {
   for (const bay of empty) items.push(element("p", "Baia " + bay.number + " · Libera", "smart-empty-bay"));
   if (!items.length) items.push(element("p", "Nessun disco dati rilevato.", "loading"));
   smartDiskList.replaceChildren(...items);
-  const current = focused && items.find(item => item.dataset.key === focused.dataset.key);
-  current?.querySelector(innerFocus ? ".smart-window-changes > summary" : ".smart-device-details > summary")?.focus({preventScroll: true});
+  if (focused) {
+    const current = items.find(item => item.dataset.key === focused.dataset.key)
+      ?? items[Math.min(previous.indexOf(focused), disks.length - 1)];
+    const sameDisk = current?.dataset.key === focused.dataset.key;
+    const candidate = sameDisk ? current.querySelectorAll(controls)[controlIndex] : null;
+    const replacement = candidate?.matches(focusedControl.tagName) ? candidate
+      : current?.querySelector(".smart-device-details > summary") ?? document.querySelector("#storage-smart-heading");
+    replacement.focus({preventScroll: true});
+    if (sameDisk) {
+      for (const wrap of current.querySelectorAll(".table-wrap"))
+        wrap.scrollLeft = offsets.find(([name]) => name === wrap.getAttribute("aria-label"))?.[1] ?? 0;
+      if (selection && replacement.matches("input")) replacement.setSelectionRange(...selection);
+    }
+  }
+  showSelectedBay();
+}
+
+function showSelectedBay() {
+  const bay = currentRoute?.bay;
+  let target;
+  for (const disk of smartDiskList.querySelectorAll(".smart-disk")) {
+    const selected = bay === Number(disk.dataset.bay);
+    disk.toggleAttribute("data-selected", selected);
+    if (selected) target = disk.querySelector("h3");
+  }
+  const notice = document.querySelector("#storage-bay-notice");
+  notice.hidden = !bay || Boolean(target);
+  notice.textContent = notice.hidden ? "" : `Baia ${bay} non presente nei dati disponibili.`;
+  if (!bay || pendingBayFocus !== bay) return;
+  if ([document.body, document.querySelector("#storage-heading")].includes(document.activeElement))
+    (target ?? document.querySelector("#storage-smart-heading")).focus();
+  pendingBayFocus = null;
 }
 
 const maintenanceSection = document.querySelector("#storage-maintenance");
@@ -814,7 +1022,9 @@ const eventClear = document.querySelector("#storage-event-clear");
 const eventFeedback = document.querySelector("#storage-event-feedback");
 const eventSummary = document.querySelector("#latest-storage-alert");
 const eventSummaryLabel = document.querySelector("#latest-storage-alert-label");
-const eventSummaryTime = document.querySelector("#latest-storage-alert-time");
+const eventSummaryLink = eventSummary.querySelector("a");
+const eventReset = document.querySelector("#storage-event-reset");
+const eventWindow = document.querySelector("#storage-event-window");
 const eventLevels = new Map([["error", "Errore"], ["warning", "Avviso"], ["info", "Informazione"]]);
 const dateFormat = new Intl.DateTimeFormat("it-IT", {dateStyle: "short", timeStyle: "medium"});
 let recentEvents = [];
@@ -977,7 +1187,8 @@ function renderEvents() {
   const search = eventFilter.value.trim().toLocaleLowerCase("it-IT");
   const matches = recentEvents.filter(event => (!eventLevel.value || event.severity === eventLevel.value) &&
     (!search || (event.message + " " + event.code).toLocaleLowerCase("it-IT").includes(search)));
-  eventEmpty.textContent = recentEvents.length ? "Nessuna notifica corrisponde ai filtri." : "Nessuna notifica registrata.";
+  eventEmpty.textContent = recentEvents.length ? "Nessun evento corrisponde ai filtri" : "Nessun evento registrato";
+  eventReset.hidden = !search && !eventLevel.value;
   eventEmpty.hidden = matches.length !== 0;
   eventList.replaceChildren(...matches.map(event => {
     const row = element("li");
@@ -991,47 +1202,50 @@ function renderEvents() {
   }));
 }
 
-function storageEvents(data, scope) {
+function showOverviewAlert(alert) {
+  const valid = activeStorageAlert(alert);
+  eventSummary.hidden = !valid;
+  if (!valid) return;
+  const bay = alertBay(alert);
+  const acknowledged = alert.acknowledged === true || lastAcknowledgedAlert === alert.id;
+  eventSummary.dataset.level = alert.severity;
+  const label = [alert.severity === "error" ? "Errore attivo" : "Avviso attivo", bay && "Baia " + bay,
+    alertMessages.get(alert.code) ?? "Anomalia hardware", acknowledged && "Presa visione registrata"]
+    .filter(Boolean).join(" · ");
+  if (eventSummaryLabel.textContent !== label) eventSummaryLabel.textContent = label;
+  eventSummaryLink.href = bay ? "#storage/disks/bay/" + bay : "#storage/disks";
+}
+
+function storageEvents(data) {
   const sample = data.storage_events;
   const available = sample?.schema === 1 && Array.isArray(sample.events);
   const next = available ? sample.events.filter(event => event && eventLevels.has(event.severity) &&
     typeof event.code === "string" && typeof event.message === "string").slice(-32) : [];
   next.sort((first, second) => (timestamp(second.time) ?? 0) - (timestamp(first.time) ?? 0));
-  if (scope === "list") {
-    eventSection.hidden = !available;
-    eventHistoryRevision = /^[0-9a-f]{64}$/.test(sample?.revision ?? "") ? sample.revision : "";
-    eventClear.hidden = !administrator || !eventHistoryRevision;
-    eventClear.disabled = eventClearPending || !next.length;
-    const revision = JSON.stringify(next);
-    if (revision !== eventRevision) {
-      eventRevision = revision;
-      recentEvents = next;
-      renderEvents();
-    }
-    return;
-  }
-  const latest = next.find(event => event.severity !== "info");
-  const active = data.storage_alert;
-  const hasActive = /^[0-9a-f]{32}$/.test(active?.id ?? "") && ["warning", "error"].includes(active?.severity);
-  eventSummary.hidden = !latest && !hasActive;
-  if (latest) {
-    const date = timestamp(latest.time);
-    eventSummary.href = "#storage/events";
-    eventSummaryLabel.textContent = "Ultima segnalazione storage · " + latest.message;
-    eventSummaryLabel.dataset.level = latest.severity;
-    eventSummaryTime.textContent = date ? dateFormat.format(date) : "";
-    eventSummaryTime.dateTime = date ? date.toISOString() : "";
-  } else if (hasActive) {
-    eventSummary.href = "#storage/disks";
-    eventSummaryLabel.textContent = alertMessages.get(active.code) ?? "Avviso hardware attivo";
-    eventSummaryLabel.dataset.level = active.severity;
-    eventSummaryTime.textContent = "";
-    eventSummaryTime.removeAttribute("datetime");
+  eventSection.hidden = false;
+  eventHistoryRevision = /^[0-9a-f]{64}$/.test(sample?.revision ?? "") ? sample.revision : "";
+  eventClear.hidden = !administrator || !eventHistoryRevision;
+  eventClear.disabled = eventClearPending || !next.length;
+  const dated = next.map(event => timestamp(event.time)).filter(Boolean);
+  eventWindow.textContent = !available ? "Registro non disponibile"
+    : dated.length ? `Eventi registrati dal ${dateFormat.format(dated.at(-1))} al ${dateFormat.format(dated[0])}` : "";
+  const revision = JSON.stringify([available, next]);
+  if (revision !== eventRevision) {
+    eventRevision = revision;
+    recentEvents = next;
+    renderEvents();
+    if (!available) eventEmpty.hidden = true;
   }
 }
 
 eventLevel.addEventListener("change", renderEvents);
 eventFilter.addEventListener("input", renderEvents);
+eventReset.addEventListener("click", () => {
+  eventLevel.value = "";
+  eventFilter.value = "";
+  eventFilter.focus();
+  renderEvents();
+});
 eventClear.addEventListener("click", async () => {
   const revision = eventHistoryRevision;
   if (!administrator || !revision || eventClear.disabled ||
@@ -1064,12 +1278,13 @@ function finite(value) {
 }
 
 function bytes(value) {
+  if (!finite(value) || value < 0) return "Dato non disponibile";
   if (value >= 1e12) return measurement(value, "TB", 1e12);
   return measurement(value, "GB", 1e9);
 }
 
 function duration(seconds) {
-  if (!finite(seconds) || seconds < 0) return "n.d.";
+  if (!finite(seconds) || seconds < 0) return "Dato non disponibile";
   const hours = Math.floor(seconds / 3600);
   const minutes = Math.floor(seconds / 60) % 60;
   return hours >= 24 ? `${Math.floor(hours / 24)} g ${hours % 24} h`
@@ -1077,76 +1292,117 @@ function duration(seconds) {
 }
 
 function showVolume(data) {
-  const mount = data.mounts?.find(item => item.name === "/srv/revival/data");
+  const hasMounts = Array.isArray(data.mounts);
+  const mount = hasMounts ? data.mounts.find(item => item.name === "/srv/revival/data") : null;
   const volume = document.querySelector("#volume-overview");
-  const raid = storageStates.get(data.storage_health?.raid?.state);
-  if (!mount) {
-    volume.replaceChildren(element("p", raid ? `RAID · ${raid}` : "Volume dati non montato.", "volume-mode"));
-    return;
-  }
-  const row = element("div", undefined, "volume-row");
-  row.append(element("strong", mount.source),
-    element("span", [raid, mount.readonly ? "Sola lettura" : "Lettura e scrittura"].filter(Boolean).join(" · "),
-      "volume-mode"));
-  volume.replaceChildren(row);
-  const {available_bytes: available, total_bytes: total} = mount;
-  if (!finite(total) || total <= 0 || !finite(available) || available < 0 || available > total) return;
+  const raid = storageStates.get(data.storage_health?.raid?.state) ?? "Dato non disponibile";
+  const {available_bytes: available, total_bytes: total} = mount ?? {};
+  const capacityKnown = finite(total) && total > 0 && finite(available) && available >= 0 && available <= total;
+  const access = mount?.readonly === true ? "Sola lettura" : mount?.readonly === false ? "Lettura e scrittura" : "Dato non disponibile";
+  const mountState = mount ? "Montato" : hasMounts ? "Non montato" : "Dato non disponibile";
+  const facts = element("dl", undefined, "volume-facts");
+  facts.append(
+    metric("Mount", mountState),
+    metric("Accesso", access),
+    metric("RAID", raid),
+  );
+  volume.replaceChildren(facts, element("p", capacityKnown
+    ? `${bytes(available)} disponibili su ${bytes(total)}` : "Capacità non disponibile", "volume-capacity"));
+  if (!capacityKnown) return;
   const progress = element("progress");
   progress.max = total;
   progress.value = total - available;
-  progress.setAttribute("aria-label", "Utilizzo del volume dati");
-  volume.append(progress, element("p", `${bytes(available)} disponibili su ${bytes(total)}`, "field-hint"));
+  progress.setAttribute("aria-label", "Spazio usato");
+  volume.append(progress);
 }
 
 const trafficChart = document.querySelector("#traffic-chart");
+const networkTraffic = document.querySelector("#network-traffic");
+const historyTable = document.querySelector("#traffic-data");
 const trafficSamples = [];
 let previousTraffic;
+let trafficTime = 0;
+let trafficUnavailable;
 
 function speed(value) {
-  if (!finite(value)) return "n.d.";
+  if (!finite(value)) return "Dato non disponibile";
   return value >= 1048576 ? measurement(value, "MiB/s", 1048576) : measurement(value, "KiB/s", 1024);
 }
 
 function measureTraffic(data) {
-  const ports = (data.network ?? []).filter(item => /^eth[0-9]+$/.test(item.name))
-    .sort((first, second) => first.name.localeCompare(second.name));
-  if (!finite(data.uptime_seconds) || !ports.length || ports.some(item =>
-    !Number.isSafeInteger(item.rx_bytes) || !Number.isSafeInteger(item.tx_bytes))) {
-    previousTraffic = undefined;
-    trafficSamples.length = 0;
-  } else {
-    const sample = {at: data.uptime_seconds, ports};
-    if (previousTraffic) {
-      const seconds = sample.at - previousTraffic.at;
-      const comparable = previousTraffic.ports.length === ports.length && ports.every((port, index) => {
+  const ports = Array.isArray(data.network) ? data.network.filter(item => /^eth[0-9]+$/.test(item?.name))
+    .sort((first, second) => first.name.localeCompare(second.name)) : [];
+  const uptime = data.uptime_seconds;
+  const received = performance.now();
+  const elapsed = previousTraffic ? uptime - previousTraffic.uptime : 0;
+  const valid = finite(uptime) && uptime >= 0 && ports.length && ports.every(port =>
+    Number.isSafeInteger(port.rx_bytes) && port.rx_bytes >= 0 && Number.isSafeInteger(port.tx_bytes) && port.tx_bytes >= 0);
+  if (valid && previousTraffic?.valid && !trafficUnavailable && elapsed === 0 &&
+      previousTraffic.ports.length === ports.length && ports.every((port, index) => {
         const old = previousTraffic.ports[index];
-        return port.name === old.name && port.rx_bytes >= old.rx_bytes && port.tx_bytes >= old.tx_bytes;
-      });
-      if (!comparable || seconds < 0 || seconds > 60) {
-        trafficSamples.length = 0;
-      } else if (seconds > 0) {
-        const delta = key => ports.reduce((sum, port, index) => sum + port[key] -
-          previousTraffic.ports[index][key], 0) / seconds;
-        trafficSamples.push({at: sample.at, rx: delta("rx_bytes"), tx: delta("tx_bytes")});
-        if (trafficSamples.length > 25) trafficSamples.shift();
-      }
-    }
-    previousTraffic = sample;
+        return port.name === old.name && port.rx_bytes === old.rx_bytes && port.tx_bytes === old.tx_bytes;
+      })) return;
+  const comparable = valid && previousTraffic?.valid && !trafficUnavailable &&
+    elapsed > 0 && elapsed <= 30 && received - previousTraffic.received <= 31_000 &&
+    previousTraffic.ports.length === ports.length && ports.every((port, index) => {
+      const old = previousTraffic.ports[index];
+      return port.name === old.name && port.rx_bytes >= old.rx_bytes && port.tx_bytes >= old.tx_bytes;
+    });
+  if (previousTraffic) {
+    trafficTime += elapsed > 0 ? elapsed : Math.max(1, (received - previousTraffic.received) / 1000);
+    const delta = key => ports.reduce((sum, port, index) =>
+      sum + (port[key] - previousTraffic.ports[index][key]), 0) / elapsed;
+    trafficSamples.push({
+      at: trafficTime, received, duration: elapsed,
+      rx: comparable ? delta("rx_bytes") : null,
+      tx: comparable ? delta("tx_bytes") : null,
+      ports: comparable ? ports.map(port => port.name).join(", ") : "",
+    });
   }
+  previousTraffic = {uptime, ports, valid, received};
+  trafficUnavailable = !valid;
+  while (trafficSamples.length > 25 ||
+      (trafficSamples.length && (trafficTime - trafficSamples[0].at > 300 || received - trafficSamples[0].received > 300_000)))
+    trafficSamples.shift();
+}
+
+function networkRateText() {
+  const latest = trafficSamples.findLast(point => finite(point.rx));
+  const waiting = trafficUnavailable || trafficSamples.length ? "Dato non disponibile" : "In attesa di un secondo campione";
+  return latest ? `Ricezione ${speed(latest.rx)} · Invio ${speed(latest.tx)}` : waiting;
 }
 
 function renderTraffic() {
-  const point = trafficSamples.at(-1);
-  const elapsed = point ? point.at - trafficSamples[0].at : 0;
-  document.querySelector("#traffic-rx").textContent = speed(point?.rx);
-  document.querySelector("#traffic-tx").textContent = speed(point?.tx);
-  document.querySelector("#traffic-period").textContent = point
-    ? (elapsed > 0 ? `Ultimi ${format.format(elapsed)} s` : "Primo intervallo disponibile") : "";
-  document.querySelector("#traffic-empty").hidden = Boolean(point);
+  if (!networkTraffic.open) return;
+  const points = trafficSamples.filter(point => finite(point.rx));
+  const latest = points.at(-1);
+  document.querySelector("#traffic-rx").textContent = speed(latest?.rx);
+  document.querySelector("#traffic-tx").textContent = speed(latest?.tx);
+  document.querySelector("#traffic-ports").textContent = latest ? "Interfacce aggregate · " + latest.ports : "";
+  const period = document.querySelector("#traffic-period");
+  const starting = trafficSamples[0];
+  const elapsed = starting ? trafficTime - starting.at : 0;
+  period.textContent = latest
+    ? `${points.length} intervalli validi · Ultimo intervallo valido di ${format.format(latest.duration)} s` +
+      (elapsed > 0 ? ` · Finestra di ${format.format(elapsed)} s` : "") +
+      (latest.at < trafficTime ? ` · ${format.format(trafficTime - latest.at)} s dall’ultimo valore valido` : "")
+    : "";
+  const empty = document.querySelector("#traffic-empty");
+  empty.hidden = Boolean(latest);
+  empty.textContent = networkRateText();
+  trafficChart.parentElement.hidden = !latest;
+  historyTable.hidden = !latest;
+  if (historyTable.open && latest) {
+    table("traffic-table", ["Fine intervallo", "Durata", "Ricezione", "Invio", "Interfacce"],
+      trafficSamples, point => [point.at === trafficTime ? "Ultimo campione" : `${format.format(trafficTime - point.at)} s prima`,
+        finite(point.rx) ? measurement(point.duration, "s") : "Lacuna", speed(point.rx), speed(point.tx),
+        point.ports || "Dato non disponibile"], "Nessun intervallo disponibile", false);
+  }
   drawTraffic();
 }
 
 function drawTraffic() {
+  if (!networkTraffic.open || trafficChart.parentElement.hidden) return;
   const width = trafficChart.clientWidth;
   const height = trafficChart.clientHeight;
   if (!width || !height) return;
@@ -1157,40 +1413,61 @@ function drawTraffic() {
   if (!context) return;
   context.scale(pixelRatio, pixelRatio);
   const colors = getComputedStyle(document.body);
-  const max = Math.max(1, ...trafficSamples.flatMap(({rx, tx}) => [rx, tx])) * 1.12;
-  const plotHeight = height - 17;
-  const end = trafficSamples.at(-1)?.at;
-  const atScale = Math.max(30, end - (trafficSamples[0]?.at ?? end));
-  context.strokeStyle = colors.getPropertyValue("--line");
-  context.lineWidth = 1;
-  for (const fraction of [0, .25, .5, .75, 1]) {
-    const y = Math.floor(5 + fraction * plotHeight) + .5;
+  const max = Math.max(1024, ...trafficSamples.flatMap(({rx, tx}) => [rx ?? 0, tx ?? 0]));
+  const unit = max >= 1048576 ? "MiB/s" : "KiB/s";
+  const factor = unit === "MiB/s" ? 1048576 : 1024;
+  const ceiling = Math.ceil(2 * max / factor) / 2;
+  const left = 64;
+  const top = 30;
+  const right = width - 7;
+  const bottom = height - 33;
+  const span = Math.max(30, trafficTime - trafficSamples[0].at);
+  const x = at => right - (trafficTime - at) * (right - left) / span;
+  const y = value => bottom - value * (bottom - top) / (ceiling * factor);
+  context.strokeStyle = colors.getPropertyValue("--control-line");
+  context.fillStyle = colors.getPropertyValue("--muted");
+  context.font = "12px system-ui, sans-serif";
+  context.textBaseline = "middle";
+  context.fillText(unit, 0, 11);
+  for (const fraction of [0, .5, 1]) {
+    const row = y(ceiling * factor * fraction);
+    context.fillText(format.format(ceiling * fraction), 0, row);
     context.beginPath();
-    context.moveTo(0, y);
-    context.lineTo(width, y);
+    context.moveTo(left, row);
+    context.lineTo(right, row);
     context.stroke();
   }
-  for (const [series, color] of [["rx", "--accent"], ["tx", "--traffic-tx"]]) {
+  context.textBaseline = "alphabetic";
+  context.fillText(`−${format.format(span)} s`, left, bottom + 18);
+  context.textAlign = "right";
+  context.fillText("Ultimo campione", right, bottom + 18);
+  for (const [series, color, dash] of [["rx", "--accent", []], ["tx", "--traffic-tx", [5, 4]]]) {
     context.strokeStyle = colors.getPropertyValue(color);
     context.fillStyle = context.strokeStyle;
+    context.setLineDash(dash);
     context.lineWidth = 2;
-    context.lineCap = "round";
-    context.lineJoin = "round";
-    context.beginPath();
-    for (const [index, point] of trafficSamples.entries()) {
-      const x = width - 3 - (end - point.at) * (width - 6) / atScale;
-      const y = 5 + plotHeight * (1 - point[series] / max);
-      if (index) context.lineTo(x, y);
-      else context.moveTo(x, y);
-      if (index === trafficSamples.length - 1) {
-        context.stroke();
-        context.beginPath();
-        context.arc(x, y, 2.6, 0, 2 * Math.PI);
-        context.fill();
+    let lastPoint;
+    for (const point of trafficSamples) {
+      if (!finite(point[series])) {
+        lastPoint = null;
+        continue;
       }
+      const coordinates = [x(point.at), y(point[series])];
+      context.beginPath();
+      if (lastPoint) {
+        context.moveTo(...lastPoint);
+        context.lineTo(...coordinates);
+        context.stroke();
+      }
+      context.beginPath();
+      context.arc(...coordinates, 2.5, 0, 2 * Math.PI);
+      context.fill();
+      lastPoint = coordinates;
     }
   }
 }
+networkTraffic.addEventListener("toggle", renderTraffic);
+historyTable.addEventListener("toggle", renderTraffic);
 window.addEventListener("resize", drawTraffic);
 
 function applyTheme(light) {
@@ -1228,37 +1505,30 @@ function display(data) {
     previousCpu = undefined;
   }
   latestSample = data;
-  const release = document.querySelector("#release-label");
-  release.hidden = typeof data.release !== "string" || !data.release.trim();
-  release.textContent = release.hidden ? "" : data.release;
   measureTraffic(data);
   if (currentRoute) renderView(data, currentRoute);
 }
 
+const interfaceStates = new Map([
+  ["up", "Attiva"], ["down", "Inattiva"], ["unknown", "Stato sconosciuto"], ["dormant", "In attesa"],
+  ["lowerlayerdown", "Collegamento inattivo"], ["notpresent", "Assente"],
+]);
+
 function renderView(data, {view, page}) {
   if (view === "overview") {
-    const descriptions = {
-      "qemu-user": "Telemetria QEMU da host",
-      "revival-ssh": "Telemetria NAS via SSH",
-      native: "Telemetria locale",
-    };
-    document.querySelector("#source").textContent =
-      [data.kernel, data.machine, descriptions[data.runtime]].filter(Boolean).join(" · ");
-    const sensor = data.sensors?.find(item => /^kirkwood|^mv64|^soc/i.test(item.label ?? "") &&
+    const sensor = Array.isArray(data.sensors) && data.sensors.find(item => /^kirkwood|^mv64|^soc/i.test(item.label ?? "") &&
       finite(item.temperature_millicelsius));
-    const cpu = metric("CPU occupata", measurement(cpuUsage, "%"));
-    if (finite(data.load?.[0])) cpu.append(element("small", "Carico · 1 min: " + format.format(data.load[0]), "field-hint"));
     summary.replaceChildren(
-      cpu,
+      metric("CPU", measurement(cpuUsage, "%")),
       metric("RAM disponibile", measurement(data.memory?.available_bytes, "MiB", 1048576)),
-      metric("Temperatura SoC", measurement(sensor?.temperature_millicelsius, "°C", 1000)),
-      metric("Uptime", duration(data.uptime_seconds)),
+      metric("SoC", measurement(sensor?.temperature_millicelsius, "°C", 1000)),
+      metric("Tempo di attività", duration(data.uptime_seconds)),
     );
     showVolume(data);
-    storageEvents(data, "summary");
-    renderTraffic();
+    showOverviewAlert(data.storage_alert);
+    document.querySelector("#overview-traffic").textContent = networkRateText();
   } else if (view === "apps") {
-    const root = data.mounts?.find(mount => mount.name === "/");
+    const root = Array.isArray(data.mounts) && data.mounts.find(mount => mount.name === "/");
     const status = document.querySelector("#apps-root");
     document.querySelector("#apps-release").textContent =
       typeof data.release === "string" && data.release.trim() ? "Revival OS " + data.release : "Versione non rilevata";
@@ -1271,7 +1541,8 @@ function renderView(data, {view, page}) {
         [array.name, array.level, array.state, array.members, array.degraded], "Nessun array rilevato.");
       table("mounts", ["Percorso", "Sorgente", "Tipo", "Modalità", "Liberi", "Totali"], data.mounts, mount =>
         [mount.name, mount.source, mount.type,
-          (mount.readonly ? "Sola lettura" : "Lettura e scrittura") + (mount.journal_replay_disabled ? " · noload" : ""),
+          (mount.readonly === true ? "Sola lettura" : mount.readonly === false ? "Lettura e scrittura" : "Dato non disponibile") +
+          (mount.journal_replay_disabled ? " · noload" : ""),
           bytes(mount.available_bytes), bytes(mount.total_bytes)], "Nessun filesystem montato rilevato.");
     } else if (page === "disks") {
       storageHealth(data);
@@ -1279,14 +1550,20 @@ function renderView(data, {view, page}) {
     } else if (page === "maintenance") {
       storageMaintenance(data);
     } else if (page === "events") {
-      storageEvents(data, "list");
+      storageEvents(data);
     }
   } else if (view === "network-view" && page === "interfaces") {
-    table("network", ["Interfaccia", "Stato", "RX", "TX"], data.network, iface =>
-      [iface.name, iface.state, measurement(iface.rx_bytes, "MiB", 1048576), measurement(iface.tx_bytes, "MiB", 1048576)],
-      "Nessuna interfaccia rilevata.");
+    table("network", ["Interfaccia", "Stato", "Ricevuti", "Inviati"], data.network, iface =>
+      [iface.name, interfaceStates.get(iface.state) ?? iface.state, measurement(iface.rx_bytes, "MiB", 1048576),
+        measurement(iface.tx_bytes, "MiB", 1048576)], "Nessuna interfaccia rilevata.");
+    renderTraffic();
   } else if (view === "hardware") {
     document.querySelector("#hardware-cpu").textContent = measurement(cpuUsage, "%");
+    document.querySelector("#hardware-load-average").textContent =
+      finite(data.load?.[0]) ? format.format(data.load[0]) : "Dato non disponibile";
+    const source = {"qemu-user": "Telemetria QEMU da host", "revival-ssh": "Telemetria NAS via SSH", native: "Telemetria locale"};
+    document.querySelector("#hardware-source").textContent =
+      [data.release && "Revival OS " + data.release, data.kernel, data.machine, source[data.runtime]].filter(Boolean).join(" · ");
     table("sensors", ["Sensore", "Temperatura", "Ventola"], data.sensors, sensor =>
       [sensor.label ?? sensor.name, measurement(sensor.temperature_millicelsius, "°C", 1000),
         measurement(sensor.fan_rpm, "RPM")], "Nessun sensore rilevato.");
@@ -1296,6 +1573,10 @@ function renderView(data, {view, page}) {
 const refreshButton = document.querySelector("#telemetry-refresh");
 const connection = document.querySelector("#connection-state");
 const sampleTime = document.querySelector("#sample-time");
+
+function receivedTime(date) {
+  return date.toLocaleTimeString("it-IT", {hour: "2-digit", minute: "2-digit"});
+}
 
 function scheduleRefresh() {
   clearTimeout(sampleTimer);
@@ -1344,16 +1625,18 @@ function refresh() {
       consecutiveFailures = 0;
       last = new Date();
       sampleTime.dateTime = last.toISOString();
-      sampleTime.textContent = last.toLocaleTimeString("it-IT", {hour: "2-digit", minute: "2-digit"});
+      sampleTime.textContent = receivedTime(last);
+      sampleTime.title = last.toLocaleString("it-IT", {dateStyle: "long", timeStyle: "long"});
       connection.dataset.state = "online";
-      connection.textContent = "Online";
+      if (connection.textContent !== "Dati ricevuti alle") connection.textContent = "Dati ricevuti alle";
       status.textContent = "";
     } catch {
       if (!current()) return;
       consecutiveFailures++;
       nextSample = performance.now() + (consecutiveFailures === 1 ? 30_000 : 60_000);
       connection.dataset.state = "stale";
-      connection.textContent = last ? "Dati non aggiornati" : "Non disponibile";
+      trafficUnavailable = true;
+      connection.textContent = last ? "Dati non aggiornati · Ultima ricezione alle" : "Telemetria non disponibile";
       status.textContent = last
         ? "Sorgente non accessibile. Ultimi dati del " + last.toLocaleTimeString("it-IT") + "."
         : "Telemetria non disponibile.";
@@ -1587,8 +1870,6 @@ async function administration() {
   document.querySelector("#observer-role").textContent = "Amministrazione · LAN autenticata";
   document.querySelector("#administration").hidden = false;
   for (const item of document.querySelectorAll("[data-owner]:not([data-package-manager])")) item.hidden = false;
-  if (packageMenu && routes.has("apps")) packageMenu.hidden = false;
-  if (mediaMenu) mediaMenu.hidden = false;
   document.querySelector("[data-domain=thermal]").hidden = false;
 }
 

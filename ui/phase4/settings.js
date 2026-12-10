@@ -146,7 +146,7 @@ async function configurationRequest(domain, action, body) {
       throw new Error("Risposta di configurazione non valida.");
     }
     current = data;
-    document.querySelector("#settings-heading").textContent = data.title || "Impostazioni";
+    window.revivalDashboard.setConfigurationTitle(domain, data.title);
     controls.clear();
     fields.replaceChildren();
     fanThresholds = undefined;
@@ -372,6 +372,7 @@ async function configurationRequest(domain, action, body) {
       if (!Array.isArray(catalog.domains) || !catalog.domains.length || catalog.domains.some(item =>
         !/^[a-z][a-z0-9-]{0,31}$/.test(item?.domain) || typeof item.title !== "string"))
         throw new Error("Impostazioni non disponibili.");
+      window.revivalDashboard.setConfigurationCatalog(catalog.domains);
       const ids = new Set(catalog.domains.map(item => item.domain));
       for (const link of document.querySelectorAll("[data-domain]")) {
         link.hidden = !ids.has(link.dataset.domain);

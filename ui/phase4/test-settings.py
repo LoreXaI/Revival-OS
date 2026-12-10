@@ -1582,17 +1582,58 @@ def exercise(driver, browser_url, screenshots=None):
                        for path in Fixture.asset_requests), Fixture.asset_requests
         assert not run("return Boolean(document.querySelector('#files, #settings, #media, #torrents'))")
         assert run("return !document.querySelector('#overview').hidden && "
-                   "document.querySelector('#release-label').textContent === '1.0-stable-rc3'")
+                   "document.title === 'Panoramica · Revival OS'")
         assert run(r"return /^\d{2}:\d{2}$/.test(document.querySelector('#sample-time').textContent)")
         assert run("return document.querySelector('#latest-storage-alert-label').textContent.includes('Errori SATA')")
         for count in range(2, 7):
             run("document.querySelector('#telemetry-refresh').click()")
             eventually(lambda: Fixture.telemetry_samples >= count and
-                       run("return !document.querySelector('#telemetry-refresh').disabled"))
-        assert run("return document.querySelector('#traffic-rx').textContent !== 'n.d.' && "
+                       run("return document.querySelector('#telemetry-refresh').getAttribute('aria-disabled') !== 'true'"))
+        assert run("return document.querySelector('#overview-traffic').textContent.includes('Ricezione') && "
                    "document.querySelector('#volume-overview progress').value === 500000000000")
+        assert run("""            const alert = document.querySelector('#latest-storage-alert');
+            return alert.textContent.includes('Baia 2') && alert.querySelector('a').hash === '#storage/disks/bay/2'
+                && document.querySelector('#volume-overview').textContent.includes('Regolare')
+                && !document.querySelector('#overview canvas');
+        """)
+        run("""
+            const link = document.querySelector('#latest-storage-alert a');
+            link.focus();
+            link.click();
+        """)
+        eventually(lambda: run("return location.hash === '#storage/disks/bay/2' && "
+                               "document.activeElement.textContent === 'Baia 2 · sdc' && "
+                               "document.querySelector('#storage-smart [data-selected]').dataset.bay === '2' && "
+                               "document.querySelector('#view-nav a[aria-current=page]').hash === '#storage/disks'"))
+        run("history.back()")
+        eventually(lambda: run("return !location.hash && document.activeElement.closest('#latest-storage-alert') !== null"))
+        run("history.forward()")
+        eventually(lambda: run("return location.hash === '#storage/disks/bay/2' && document.activeElement.textContent === 'Baia 2 · sdc'"))
+        run("location.hash = 'storage/disks/bay/4'")
+        eventually(lambda: run("return !document.querySelector('#storage-bay-notice').hidden && "
+                               "document.activeElement.id === 'storage-smart-heading'"))
+        run("location.hash = 'storage';")
+        eventually(lambda: run("return document.activeElement.id === 'storage-heading' && "
+                               "document.querySelector('#raid [role=region]') !== null"))
+        samples = Fixture.telemetry_samples
+        run("document.querySelector('#raid [role=region]').focus(); document.querySelector('#telemetry-refresh').click();")
+        eventually(lambda: Fixture.telemetry_samples > samples and
+                   run("return document.querySelector('#telemetry-refresh').getAttribute('aria-disabled') !== 'true'"))
+        assert run("return document.activeElement === document.querySelector('#raid [role=region]')")
+        run("location.hash = 'network-view'")
+        eventually(lambda: run("return document.activeElement.id === 'network-view-heading' && "
+                               "document.querySelector('#nav-storage').hidden && !document.querySelector('#nav-network').hidden"))
+        run("document.querySelector('#network-traffic').open = true; document.querySelector('#traffic-data').open = true;")
+        eventually(lambda: run("return !document.querySelector('#traffic-chart').parentElement.hidden && "
+                               "document.querySelector('#traffic-ports').textContent.includes('eth0') && "
+                               "document.querySelector('#traffic-table tbody tr') !== null"))
+        run("location.hash = 'destinazione-sconosciuta'")
+        eventually(lambda: run("return !document.querySelector('#route-notice').hidden && "
+                               "document.querySelector('#route-notice').textContent.includes('Destinazione sconosciuta')"))
+        run("document.querySelector('#route-notice a').click()")
+        eventually(lambda: run("return location.hash === '#overview' && document.querySelector('#route-notice').hidden"))
         overview_cpu = run("return document.querySelector('#summary').firstElementChild.textContent")
-        assert "CPU occupata" in overview_cpu and "70 %" in overview_cpu
+        assert "CPU" in overview_cpu and "70 %" in overview_cpu
         samples = Fixture.telemetry_samples
         run("Object.defineProperty(document, 'hidden', {value:true, configurable:true});"
             "document.dispatchEvent(new Event('visibilitychange'));"
@@ -1604,6 +1645,35 @@ def exercise(driver, browser_url, screenshots=None):
         run("document.querySelector('#theme-toggle').click()")
         assert run("return document.body.dataset.theme === 'light' && "
                    "localStorage.getItem('revival-theme') === 'light'")
+        run("""
+            const frame = document.createElement('iframe');
+            frame.id = 'mobile-overview-fixture';
+            frame.src = '/#overview';
+            frame.style.cssText = 'position:fixed;inset:0;width:390px;height:700px;border:0;z-index:10';
+            document.body.append(frame);
+        """)
+        eventually(lambda: run("""
+            const mobile = document.querySelector('#mobile-overview-fixture').contentWindow;
+            const heading = mobile.document.querySelector('#overview-heading');
+            const volume = mobile.document.querySelector('.volume-overview');
+            const alert = mobile.document.querySelector('#latest-storage-alert');
+            return mobile.innerWidth === 390 && mobile.innerHeight === 700 && volume && alert && heading &&
+                heading.getBoundingClientRect().top >= mobile.document.querySelector('.bar').getBoundingClientRect().bottom &&
+                !alert.hidden && alert.getBoundingClientRect().top >= 0 &&
+                alert.getBoundingClientRect().bottom < volume.getBoundingClientRect().top &&
+                volume.querySelector('progress') && volume.getBoundingClientRect().bottom < 700;
+        """))
+        if screenshots:
+            frame = browser_request(driver, path + "/element", {"using": "css selector", "value": "#mobile-overview-fixture"})
+            element_id = frame["element-6066-11e4-a52e-4f735466cecf"]
+            (screenshots / "revival-dashboard-390x700.png").write_bytes(
+                b64decode(browser_request(driver, path + f"/element/{element_id}/screenshot")))
+        run("document.querySelector('#mobile-overview-fixture').style.width = '320px'")
+        assert run("""
+            const mobile = document.querySelector('#mobile-overview-fixture').contentWindow;
+            return mobile.document.documentElement.scrollWidth <= mobile.innerWidth;
+        """)
+        run("document.querySelector('#mobile-overview-fixture').remove()")
         browser_request(driver, path + "/window/rect", {"width": 480, "height": 760})
         assert run("return document.documentElement.scrollWidth <= window.innerWidth")
         if screenshots:
@@ -1719,7 +1789,8 @@ def exercise(driver, browser_url, screenshots=None):
                        "!document.querySelector('#storage-event-list').children.length"))
         run("location.hash = 'overview'")
         eventually(lambda: run("return !document.querySelector('#latest-storage-alert').hidden && "
-                               "document.querySelector('#latest-storage-alert').hash === '#storage/disks'"))
+                               "document.querySelector('#latest-storage-alert a').hash === '#storage/disks/bay/2' && "
+                               "document.querySelector('#latest-storage-alert-label').textContent.includes('Presa visione registrata')"))
         run("location.hash = 'storage/disks'")
         eventually(lambda: run("return !document.querySelector('[data-page=disks]').hidden && "
                                "!document.querySelector('#storage-hardware-alert').hidden && "
@@ -1731,7 +1802,7 @@ def exercise(driver, browser_url, screenshots=None):
         assert all(domain is None for domain in Fixture.config_reads)
         run("document.querySelector('#settings-catalog a[href=\"#settings/system\"]').click()")
         eventually(lambda: run("return !document.querySelector('#settings-form').hidden && "
-                               "document.querySelector('#settings-heading').textContent === 'Identità e orologio'"))
+                               "document.querySelector('#settings-heading').textContent === 'Identità e orario'"))
         run("history.back()")
         eventually(lambda: run("return !document.querySelector('#configurations').hidden && "
                                "document.querySelector('#settings').hidden"))
@@ -1782,7 +1853,7 @@ def exercise(driver, browser_url, screenshots=None):
         assert run("return document.querySelector('#hardware-cpu').textContent") == "70 %"
         run("document.querySelector('#hardware a[data-domain=lcd]').click()")
         eventually(lambda: run("return document.querySelector('#settings-heading').textContent === 'Display LCD' && "
-                               "document.querySelector('#settings-field-0').selectedOptions[0].textContent === '5 minuti'"))
+                               "document.querySelector('#settings-field-0')?.selectedOptions[0]?.textContent === '5 minuti'"))
         run("const timer = document.querySelector('#settings-field-0'); timer.selectedIndex = 1; "
             "timer.dispatchEvent(new Event('input',{bubbles:true})); "
             "document.querySelector('[data-settings-action=save]').click();")
@@ -2057,7 +2128,7 @@ def exercise(driver, browser_url, screenshots=None):
         ], torrent_controls
         assert Fixture.torrent_state["values"]["upload_kib"] == 0
 
-        run("document.querySelector('#power-open').click()")
+        run("document.querySelector('#console-menu').open = true; document.querySelector('#power-open').click()")
         eventually(lambda: run("return document.querySelector('#power-dialog')?.open && "
                                "!document.querySelector('#power-choices').hidden"))
         assert run("return document.querySelector('[data-power-action=poweroff]').hidden")
@@ -2566,7 +2637,7 @@ def exercise(driver, browser_url, screenshots=None):
             fallback = urlsplit(browser_url)._replace(query="mtls=1", fragment="apps").geturl()
             browser_request(driver, path + "/url", {"url": fallback})
             eventually(lambda: run("return document.querySelector('.settings-nav')?.hidden === false"))
-            assert run("return document.querySelector('[data-package-manager]').hidden && "
+            assert run("return document.querySelector('nav a[href=\"#apps\"]').hidden && "
                        "!document.querySelector('#apps')")
             assert Fixture.calls.count("/api/apps") == previous
         finally:
