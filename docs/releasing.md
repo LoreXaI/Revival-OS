@@ -13,6 +13,8 @@ The [build and signing kit](../kit/README.md) on `main` provides the commands to
 
 Publish ready-to-install firmware only after testing the exact release images on the TS-419P+. Start from the declared QTS configuration and verify first boot into rescue, boot from USB, administrative access, update and rollback, and recovery back to QTS. Complete the license review for the exact components in the candidate before distribution. The historical RC25 results and the generic kit's emulation results document their respective test environments. [First installation from QTS](../wiki/docs/flows/first-install.md) · [Binary distribution review](../THIRD_PARTY_NOTICES.md#binary-distribution-review)
 
+The [public firmware qualification plan](firmware-release-plan.md) defines the GitHub assets, per-device provisioning and physical acceptance steps.
+
 ## Build and evidence
 
 Use a tagged source tree and record the exact build profile, toolchain, overlay inputs and app versions. Retain the component versions and test results for each artifact. Verify update and recovery using the exact images and use SHA-256 for artifact checksums.
