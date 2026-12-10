@@ -305,7 +305,7 @@ def exercise(driver, fixture):
         advance(0)
         wait_refresh(1, "stale")
         run("location.hash = 'storage/maintenance'")
-        eventually(lambda: run("return !document.querySelector('#maintenance-settings').closest('[hidden]')"))
+        eventually(lambda: run("return document.querySelector('#maintenance-settings')?.closest('[hidden]') === null"))
         run("location.hash = 'storage/events'")
         eventually(lambda: run("const status = document.querySelector('#storage-event-window'); "
                                "return !status.closest('[hidden]') && status.textContent === 'Registro non disponibile'"))
