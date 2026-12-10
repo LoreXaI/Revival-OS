@@ -3,6 +3,7 @@
 
 import argparse
 from http.server import ThreadingHTTPServer
+import os
 from pathlib import Path
 import runpy
 import socket
@@ -421,7 +422,12 @@ def main():
     with TemporaryDirectory(prefix="revival-polling-") as directory:
         public = args.public or Path(directory)
         if not args.public:
-            helpers["build_public"](public, packages=True, media=True)
+            mask = os.umask(0o077)
+            try:
+                helpers["build_public"](public, packages=True, media=True)
+            finally:
+                os.umask(mask)
+            assert all(asset.stat().st_mode & 0o777 == 0o644 for asset in public.iterdir())
         with ThreadingHTTPServer(("127.0.0.1", 0), Fixture) as fixture:
             fixture.public = public
             fixture.role = "administrator"

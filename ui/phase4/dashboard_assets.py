@@ -123,6 +123,8 @@ def build_public(destination, packages=False, media=False):
     for name in STATIC:
         shutil.copyfile(HERE / name, destination / name)
     shutil.copyfile(HERE.parent / "static/style.css", destination / "style.css")
+    for name in (*assets, *STATIC, "style.css"):
+        (destination / name).chmod(0o644)
 
 
 def main():
