@@ -2,6 +2,7 @@
 """Exercise the managed SFTP policy with a real ARM926 server and disposable RAID1."""
 
 import argparse
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from hashlib import sha256
 from http.cookies import SimpleCookie
@@ -42,7 +43,8 @@ def check(guest, work, port, alternate, https_port):
             value["revision"] = config("revival-accounts get")["revision"]
         return config(f"revival-accounts {action}", value or None)
 
-    def transfer(user, action, *, expect_login=True, kind="sftp", endpoint_port=None):
+    @contextmanager
+    def session(user, action=None, *, kind="sftp", endpoint_port=None):
         chosen = endpoint_port or port
         call = ["-F", "/dev/null", "-o", "ConnectTimeout=5", "-o", "NumberOfPasswordPrompts=1",
                 "-o", "StrictHostKeyChecking=yes", "-o", "HostKeyAlias=revival-qemu",
@@ -56,6 +58,10 @@ def check(guest, work, port, alternate, https_port):
         with pexpect.spawn(kind, call, encoding="utf-8", timeout=12) as client:
             client.expect("password:")
             client.sendline(PASSWORD)
+            yield client
+
+    def transfer(user, action, *, expect_login=True, kind="sftp", endpoint_port=None):
+        with session(user, action, kind=kind, endpoint_port=endpoint_port) as client:
             if kind == "ssh" or not expect_login:
                 client.expect(pexpect.EOF)
                 return client.before
@@ -244,6 +250,29 @@ def check(guest, work, port, alternate, https_port):
     transfer("fixture", f"get /Write/roundtrip {incoming}")
     assert incoming.read_bytes() == payload.read_bytes()
     print("PASS ARM SFTP opt-in, Linux group grants, read-only bind, binary round trip and shell isolation")
+
+    # Hold a real check on the disposable mirror while exercising the listener.
+    md = "/sys/class/block/md0/md"
+    transition_lock = "flock -x /run/revival-raid-startup.lock"
+    with session("fixture") as established:
+        established.expect_exact("sftp> ")
+        shell(guest, f"cd {md} && grep -Fx max sync_max && echo 2048 >sync_max && "
+              "echo check >sync_action && grep -Fx check sync_action && grep -Fx 0 mismatch_cnt && cd /")
+        assert config(f"{SFTP} get") == restored
+        assert config(f"{transition_lock} {SFTP} start", expected=3)["error"] == "sftp_busy"
+        assert config(f"{transition_lock} {SFTP} save", {**desired, "revision": restored["revision"]},
+                      expected=3)["error"] == "sftp_busy"
+        established.sendline(f"put {payload} /Write/during-check")
+        established.expect_exact("sftp> ")
+        transfer("fixture", f"get /Write/during-check {incoming}")
+        assert sha256(incoming.read_bytes()).digest() == sha256(payload.read_bytes()).digest()
+        established.sendline("bye")
+        established.expect(pexpect.EOF)
+    shell(guest, f"{SFTP} stop && {SFTP} start && grep -Fx check {md}/sync_action")
+    assert config(f"{SFTP} get") == restored
+    assert "Public" in transfer("fixture", "ls -1 /")
+    shell(guest, f"cd {md} && echo idle >sync_action && echo max >sync_max && cd /")
+    print("PASS SFTP established and new sessions during an MD check, transition-lock contention and later start")
 
     accounts("group-members", name="writers", members=["unlisted"])
     output = transfer("fixture", "ls -1 /")
