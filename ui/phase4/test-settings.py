@@ -42,6 +42,7 @@ class Fixture(BaseHTTPRequestHandler):
     asset_requests = []
     files_only = False
     energy_telemetry = False
+    telemetry_override = {}
     session_username = "admin"
     config_reads = []
     system_settings = {
@@ -346,6 +347,7 @@ class Fixture(BaseHTTPRequestHandler):
                           {"name": "sdb", "model": "Virtual disk", "capacity_bytes": 2_000_000_000_000},
                           {"name": "sdc", "model": "Virtual disk", "capacity_bytes": 2_000_000_000_000}],
                 "raid": [{"name": "md0", "level": "raid1", "state": "clean", "members": 2, "degraded": 0}],
+                **Fixture.telemetry_override,
             })
         else:
             self.write(404, {})
@@ -1627,11 +1629,40 @@ def exercise(driver, browser_url, screenshots=None):
         eventually(lambda: run("return !document.querySelector('#traffic-chart').parentElement.hidden && "
                                "document.querySelector('#traffic-ports').textContent.includes('eth0') && "
                                "document.querySelector('#traffic-table tbody tr') !== null"))
+        def refresh_telemetry_with(**override):
+            Fixture.telemetry_override = override
+            before = Fixture.telemetry_samples
+            run("document.querySelector('#telemetry-refresh').click()")
+            eventually(lambda: Fixture.telemetry_samples > before and
+                       run("return document.querySelector('#telemetry-refresh').getAttribute('aria-disabled') !== 'true'"))
+
+        ports = [{"name": "eth0", "state": "up", "rx_bytes": 1000, "tx_bytes": 500},
+                 {"name": "eth1", "state": "down", "rx_bytes": 0, "tx_bytes": 0}]
+        try:
+            refresh_telemetry_with(network=ports)
+            assert run("return document.querySelector('#traffic-table tbody tr:last-child').textContent.includes('Lacuna')")
+            refresh_telemetry_with(network=ports)
+            assert run("return document.querySelector('#traffic-rx').textContent === '0 KiB/s' && "
+                       "document.querySelector('#traffic-tx').textContent === '0 KiB/s'")
+            refresh_telemetry_with(network=ports[:1])
+            assert run("return document.querySelector('#traffic-table tbody tr:last-child').textContent.includes('Lacuna')")
+            refresh_telemetry_with(network=[{**ports[0], "rx_bytes": None}])
+            assert run("return document.querySelector('#traffic-table tbody tr:last-child').textContent.includes('Lacuna')")
+        finally:
+            Fixture.telemetry_override = {}
         run("location.hash = 'destinazione-sconosciuta'")
         eventually(lambda: run("return !document.querySelector('#route-notice').hidden && "
                                "document.querySelector('#route-notice').textContent.includes('Destinazione sconosciuta')"))
         run("document.querySelector('#route-notice a').click()")
         eventually(lambda: run("return location.hash === '#overview' && document.querySelector('#route-notice').hidden"))
+        try:
+            refresh_telemetry_with(mounts=[{"name": "/srv/revival/data", "source": "/dev/md0", "readonly": True}])
+            assert run("const volume = document.querySelector('#volume-overview');"
+                       "return volume.textContent.includes('Montato') && volume.textContent.includes('Sola lettura') && "
+                       "volume.textContent.includes('Regolare') && volume.textContent.includes('Capacità non disponibile') && "
+                       "volume.querySelector('progress') === null")
+        finally:
+            refresh_telemetry_with()
         overview_cpu = run("return document.querySelector('#summary').firstElementChild.textContent")
         assert "CPU" in overview_cpu and "70 %" in overview_cpu
         samples = Fixture.telemetry_samples
@@ -1757,6 +1788,12 @@ def exercise(driver, browser_url, screenshots=None):
                    "section.querySelectorAll('dd')[2].textContent === 'n.d.' && "
                    "!section.textContent.includes('PRIVATE-FIXTURE-SERIAL')")
         samples = Fixture.telemetry_samples
+        run("document.querySelector('#storage-smart .smart-history-link:not([hidden])').click()")
+        assert run("return document.activeElement.closest('details').dataset.disk === 'sdb' && "
+                   "document.querySelector('#smart-trends').textContent.includes('2 giorni rilevati') && "
+                   "document.querySelector('#smart-trends').textContent.includes('Giorno UTC')")
+        run("document.querySelector('.smart-history-back').click()")
+        assert run("return document.activeElement.matches('#storage-smart .smart-history-link')")
         run("document.querySelector('#smart-trends summary').click()")
         assert run("return document.querySelector('#smart-trends details').open && "
                    "document.querySelectorAll('#smart-trends tbody tr').length === 2")
@@ -1853,7 +1890,7 @@ def exercise(driver, browser_url, screenshots=None):
         assert run("return document.querySelector('#hardware-cpu').textContent") == "70 %"
         run("document.querySelector('#hardware a[data-domain=lcd]').click()")
         eventually(lambda: run("return document.querySelector('#settings-heading').textContent === 'Display LCD' && "
-                               "document.querySelector('#settings-field-0')?.selectedOptions[0]?.textContent === '5 minuti'"))
+                               "document.querySelector('#settings-field-0')?.selectedOptions?.[0]?.textContent === '5 minuti'"))
         run("const timer = document.querySelector('#settings-field-0'); timer.selectedIndex = 1; "
             "timer.dispatchEvent(new Event('input',{bubbles:true})); "
             "document.querySelector('[data-settings-action=save]').click();")
@@ -2637,7 +2674,7 @@ def exercise(driver, browser_url, screenshots=None):
             fallback = urlsplit(browser_url)._replace(query="mtls=1", fragment="apps").geturl()
             browser_request(driver, path + "/url", {"url": fallback})
             eventually(lambda: run("return document.querySelector('.settings-nav')?.hidden === false"))
-            assert run("return document.querySelector('nav a[href=\"#apps\"]').hidden && "
+            assert run("return document.querySelector('#view-nav a[href=\"#apps\"]').hidden && "
                        "!document.querySelector('#apps')")
             assert Fixture.calls.count("/api/apps") == previous
         finally:

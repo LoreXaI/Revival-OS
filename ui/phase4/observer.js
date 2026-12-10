@@ -91,6 +91,7 @@ for (const [hash, route] of routes) {
   if (route.capability === "share-permissions") link.id = "share-permissions-nav";
   branch.links.append(link);
 }
+const navigation = Array.from(navigationPanel.querySelectorAll("a"));
 
 function routeAvailable(route) {
   if (filesOnly) return route.view === "files";
@@ -553,7 +554,7 @@ function renderHardwareAlert(alert) {
   if (hardwareAlertId !== id) {
     hardwareAlertId = id;
     hardwareFeedback.textContent = "";
-    hardwareAck.disabled = false;
+    hardwareAck.removeAttribute("aria-disabled");
   }
   if (!valid) return;
   const acknowledged = alert.acknowledged === true || lastAcknowledgedAlert === id;
@@ -567,8 +568,8 @@ function renderHardwareAlert(alert) {
 
 hardwareAck.addEventListener("click", async () => {
   const id = hardwareAlertId;
-  if (!administrator || !id || hardwareAck.disabled) return;
-  hardwareAck.disabled = true;
+  if (!administrator || !id || hardwareAck.getAttribute("aria-disabled") === "true") return;
+  hardwareAck.setAttribute("aria-disabled", "true");
   try {
     const reply = await panelRequest("/api/storage-alert", {id});
     if (reply.schema !== 1 || reply.acknowledged !== true) throw new Error("Conferma non disponibile.");
@@ -582,7 +583,7 @@ hardwareAck.addEventListener("click", async () => {
   } catch (error) {
     if (hardwareAlertId === id) hardwareFeedback.textContent = error.message;
   } finally {
-    if (hardwareAlertId === id) hardwareAck.disabled = false;
+    if (hardwareAlertId === id) hardwareAck.removeAttribute("aria-disabled");
   }
 });
 
@@ -727,8 +728,6 @@ function smartDiskCard(disk, open) {
   node.dataset.health = disk.health;
   const heading = element("div", undefined, "smart-disk-heading");
   const device = element("div", undefined, "smart-disk-identity");
-  const icon = element("span", undefined, "smart-drive-icon");
-  icon.setAttribute("aria-hidden", "true");
   const names = element("div");
   const title = element("h3", disk.bay ? "Baia " + disk.bay + " · " + disk.name : disk.name);
   title.tabIndex = -1;
@@ -736,7 +735,7 @@ function smartDiskCard(disk, open) {
   const subtitle = [smartLabel(disk.model), finite(disk.capacity_bytes) ? bytes(disk.capacity_bytes) : "",
     smartLabel(disk.ata_port), smartLabel(disk.raid_membership)].filter(Boolean);
   if (subtitle.length) names.append(element("p", subtitle.join(" · "), "field-hint"));
-  device.append(icon, names);
+  device.append(names);
   const health = element("span", undefined, "smart-assessment");
   const indicator = element("span", undefined, "smart-assessment-icon");
   indicator.setAttribute("aria-hidden", "true");
@@ -761,7 +760,11 @@ function smartDiskCard(disk, open) {
   const meta = element("div", undefined, "smart-disk-meta");
   meta.append(element("p", undefined, "field-hint smart-sample-summary"),
     element("p", undefined, "field-hint smart-energy-summary"));
-  node.append(meta, smartDetails(disk, open));
+  const history = element("button", "Storico SMART", "button smart-history-link");
+  history.type = "button";
+  history.dataset.disk = disk.name;
+  history.hidden = !trendList.querySelector(`details[data-disk="${disk.name}"]`);
+  node.append(meta, smartDetails(disk, open), history);
   renderSmartDiskMeta(node, disk);
   return node;
 }
@@ -936,7 +939,7 @@ function storageHealth(data) {
   const previous = Array.from(smartDiskList.querySelectorAll(".smart-disk"));
   const focusedControl = document.activeElement;
   const focused = focusedControl?.closest(".smart-disk");
-  const controls = ".smart-disk h3, summary, input, .table-wrap";
+  const controls = ".smart-disk h3, summary, input, .table-wrap, .smart-history-link";
   const controlList = focused?.querySelectorAll(controls);
   const controlIndex = controlList ? Array.from(controlList).indexOf(focusedControl) : -1;
   const offsets = focused ? Array.from(focused.querySelectorAll(".table-wrap"), node => [node.getAttribute("aria-label"), node.scrollLeft]) : [];
@@ -1053,9 +1056,11 @@ function smartValue(value, unit) {
   return finite(value) ? format.format(value) + (unit ? " " + unit : "") : "n.d.";
 }
 
+const smartDayFormat = new Intl.DateTimeFormat("it-IT", {dateStyle: "medium", timeZone: "UTC"});
+
 function trendDate(seconds) {
   const date = timestamp(seconds);
-  const time = element("time", dateFormat.format(date));
+  const time = element("time", smartDayFormat.format(date));
   time.dateTime = date.toISOString();
   return time;
 }
@@ -1068,10 +1073,12 @@ function trendHistory(disk, open) {
   caption.setAttribute("aria-label", "Campioni SMART di " + disk.name);
   const wrap = element("div", undefined, "table-wrap");
   wrap.tabIndex = 0;
+  wrap.setAttribute("role", "region");
+  wrap.setAttribute("aria-label", "Campioni SMART di " + disk.name);
   const table = element("table");
   const thead = element("thead");
   const headings = element("tr");
-  for (const heading of ["Data", ...smartAttributes.map(([, label]) => label)]) {
+  for (const heading of ["Giorno UTC", ...smartAttributes.map(([, label]) => label)]) {
     const cell = element("th", heading);
     cell.scope = "col";
     headings.append(cell);
@@ -1080,14 +1087,19 @@ function trendHistory(disk, open) {
   const tbody = element("tbody");
   for (const point of disk.points) {
     const row = element("tr");
-    const when = element("td");
+    const when = element("th");
+    when.scope = "row";
     when.append(trendDate(point.time));
     row.append(when, ...smartAttributes.map(([key, , unit]) => element("td", smartValue(point[key], unit))));
     tbody.append(row);
   }
   table.append(thead, tbody);
   wrap.append(table);
-  details.append(caption, wrap);
+  const back = element("button", "Torna al disco", "button smart-history-back");
+  back.type = "button";
+  back.dataset.disk = disk.name;
+  back.hidden = !smartDiskList.querySelector(`.smart-history-link[data-disk="${disk.name}"]`);
+  details.append(caption, wrap, back);
   return details;
 }
 
@@ -1095,7 +1107,12 @@ function trendDisk(disk, open) {
   const section = element("article", undefined, "smart-trend");
   const heading = element("div", undefined, "smart-trend-heading");
   const latest = disk.points[0];
-  heading.append(element("h3", disk.name), trendDate(latest.time));
+  heading.append(element("h3", disk.name));
+  const windowLabel = element("p", undefined, "field-hint");
+  windowLabel.append(disk.points.length === 1 ? "1 giorno · " : `${disk.points.length} giorni rilevati · `,
+    trendDate(disk.points.at(-1).time));
+  if (disk.points.length > 1) windowLabel.append(" – ", trendDate(latest.time));
+  windowLabel.append(" UTC");
   const metrics = element("dl", undefined, "smart-trend-metrics");
   for (const [key, label, unit] of smartAttributes) {
     const value = latest[key];
@@ -1112,7 +1129,7 @@ function trendDisk(disk, open) {
     item.append(element("dt", label), measurement);
     metrics.append(item);
   }
-  section.append(heading, metrics, trendHistory(disk, open));
+  section.append(heading, windowLabel, metrics, trendHistory(disk, open));
   return section;
 }
 
@@ -1135,13 +1152,46 @@ function storageTrends(data) {
       if (points.length) disks.push({name: disk.name, points});
     }
   }
+  const names = new Set(disks.map(disk => disk.name));
+  for (const link of smartDiskList.querySelectorAll(".smart-history-link")) link.hidden = !names.has(link.dataset.disk);
+  const focus = document.activeElement;
+  const parent = focus?.closest("#smart-trend-list details");
+  const previous = parent ? Array.from(trendList.querySelectorAll("details")) : [];
   trendSection.hidden = !disks.length;
   const revision = JSON.stringify(disks);
   if (revision === trendRevision) return;
   trendRevision = revision;
   const expanded = new Set(Array.from(trendList.querySelectorAll("details[open]"), node => node.dataset.disk));
   trendList.replaceChildren(...disks.map(disk => trendDisk(disk, expanded.has(disk.name))));
+  if (parent) {
+    const row = trendList.querySelector(`details[data-disk="${parent.dataset.disk}"]`)
+      ?? trendList.querySelectorAll("details")[Math.min(previous.indexOf(parent), disks.length - 1)];
+    const replacement = row?.querySelector(focus.matches("button") ? ".smart-history-back:not([hidden])" :
+      focus.matches(".table-wrap") ? ".table-wrap" : "summary") ?? row?.querySelector("summary")
+      ?? document.querySelector("#storage-smart-heading");
+    replacement.focus({preventScroll: true});
+    if (replacement.matches(".table-wrap")) replacement.scrollLeft = focus.scrollLeft;
+  }
 }
+
+smartDiskList.addEventListener("click", event => {
+  const link = event.target.closest(".smart-history-link");
+  if (!link) return;
+  const history = Array.from(trendList.querySelectorAll("details")).find(item => item.dataset.disk === link.dataset.disk);
+  if (!history) return;
+  history.open = true;
+  history.querySelector("summary").focus();
+});
+trendList.addEventListener("click", event => {
+  const back = event.target.closest(".smart-history-back");
+  if (!back) return;
+  const link = Array.from(smartDiskList.querySelectorAll(".smart-history-link"))
+    .find(item => item.dataset.disk === back.dataset.disk);
+  if (link) {
+    back.closest("details").open = false;
+    link.focus();
+  }
+});
 
 function storageMaintenance(data) {
   const sample = data.storage_maintenance;
@@ -1361,12 +1411,17 @@ function measureTraffic(data) {
   }
   previousTraffic = {uptime, ports, valid, received};
   trafficUnavailable = !valid;
+  pruneTraffic(received);
+}
+
+function pruneTraffic(now = performance.now()) {
   while (trafficSamples.length > 25 ||
-      (trafficSamples.length && (trafficTime - trafficSamples[0].at > 300 || received - trafficSamples[0].received > 300_000)))
+      (trafficSamples.length && (trafficTime - trafficSamples[0].at > 300 || now - trafficSamples[0].received > 300_000)))
     trafficSamples.shift();
 }
 
 function networkRateText() {
+  pruneTraffic();
   const latest = trafficSamples.findLast(point => finite(point.rx));
   const waiting = trafficUnavailable || trafficSamples.length ? "Dato non disponibile" : "In attesa di un secondo campione";
   return latest ? `Ricezione ${speed(latest.rx)} · Invio ${speed(latest.tx)}` : waiting;
@@ -1374,6 +1429,7 @@ function networkRateText() {
 
 function renderTraffic() {
   if (!networkTraffic.open) return;
+  pruneTraffic();
   const points = trafficSamples.filter(point => finite(point.rx));
   const latest = points.at(-1);
   document.querySelector("#traffic-rx").textContent = speed(latest?.rx);

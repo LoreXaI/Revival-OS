@@ -97,7 +97,7 @@
 #sample-time { white-space: nowrap; font-variant-numeric: tabular-nums; }
 #sample-time:empty, .action-message:empty { display: none; }
 #telemetry-refresh { margin-inline-start: 4px; }
-#telemetry-refresh[aria-disabled="true"] { opacity: .7; cursor: wait; }
+.revival-dashboard .button[aria-disabled="true"] { opacity: .7; cursor: wait; }
 .revival-dashboard main { max-width: 1240px; padding: 24px clamp(14px, 4vw, 44px) 44px; }
 .revival-dashboard .view { min-width: 0; scroll-margin-block-start: calc(var(--bar-height) + 10px); }
 .revival-dashboard #observer > .view .view-heading {
@@ -392,13 +392,6 @@
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
 }
 .smart-disk h3 { margin: 0; }
-.smart-drive-icon {
-  display: block; position: relative; flex: none; width: 1.09rem; height: .86rem; border: 1px solid currentColor;
-  border-radius: 3px; color: var(--muted); box-sizing: border-box;
-}
-.smart-drive-icon::after {
-  content: ""; position: absolute; inset: auto .16rem .17rem; height: 1px; background: currentColor;
-}
 .smart-key-metrics {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 13px 0;
 }
@@ -440,6 +433,8 @@
   gap: 6px 12px; margin: 8px 0;
 }
 .smart-trend-metrics dd { margin: 0; font: 650 14px var(--mono); }
+.smart-history-link, .smart-history-back { margin-top: 8px; }
+.smart-history-link, .smart-trend summary { scroll-margin-block: calc(var(--bar-height) + 10px) 20px; }
 .smart-trend summary { color: var(--accent); cursor: pointer; width: fit-content; }
 .smart-trend summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .smart-trend details[open] .table-wrap { margin-top: 7px; }
