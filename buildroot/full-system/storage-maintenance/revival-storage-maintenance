@@ -433,6 +433,9 @@ check_members() {
         *unsupported*) reason=unsupported; return 1 ;;
         *running*) reason=busy; return 1 ;;
         *health-failed*) reason=identity; return 1 ;;
+        *failed*)
+            if [ "$job" = raid-check ]; then reason=identity; return 1; fi
+            ;;
         *unknown*) reason=unsupported; return 1 ;;
     esac
 }
