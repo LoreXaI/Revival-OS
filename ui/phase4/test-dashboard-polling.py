@@ -108,8 +108,8 @@ class Fixture(SettingsFixture):
         if path == "/api/telemetry":
             if server.telemetry_gate:
                 assert server.telemetry_gate.wait(12), "Fixture telemetry gate timed out"
-            if server.telemetry_unavailable:
-                return self.write(503, {})
+            if server.telemetry_error:
+                return self.write(server.telemetry_error, {})
         try:
             super().do_GET()
         except (BrokenPipeError, ConnectionResetError):
@@ -176,7 +176,7 @@ def exercise(driver, fixture):
         advance(0)
         wait_refresh(6)
 
-        fixture.telemetry_unavailable = True
+        fixture.telemetry_error = 503
         advance(15_000)
         wait_refresh(7, "stale")
         advance(29_999)
@@ -185,7 +185,7 @@ def exercise(driver, fixture):
         wait_refresh(8, "stale")
         advance(59_999)
         assert fixture.requests.count("/api/telemetry") == 8
-        fixture.telemetry_unavailable = False
+        fixture.telemetry_error = None
         advance(1)
         wait_refresh(9)
         advance(15_000)
@@ -283,6 +283,32 @@ def exercise(driver, fixture):
         eventually(lambda: "/api/accounts" in fixture.requests)
         assert fixture.requests.count("/api/admin") == 2 and "/api/telemetry" not in fixture.requests
 
+        fixture.telemetry_error = 503
+        for route, status, message in (
+            ("maintenance", "#maintenance-status", "Stato della manutenzione non disponibile"),
+            ("events", "#storage-event-window", "Registro non disponibile"),
+        ):
+            fixture.requests.clear()
+            navigate(f"?storage-unavailable={route}#storage/{route}")
+            eventually(ready)
+            advance(0)
+            wait_refresh(1, "stale")
+            assert run(f"const status = document.querySelector('{status}'); "
+                       f"return !status.closest('[hidden]') && status.textContent === '{message}'")
+            if route == "maintenance":
+                assert run("return !document.querySelector('#maintenance-settings').hidden")
+
+        fixture.requests.clear()
+        fixture.telemetry_error = 401
+        navigate("?apps-telemetry-refused=1#apps")
+        eventually(lambda: run("return document.querySelector('#apps-system-message')?.textContent.includes('Riprova')"))
+        eventually(lambda: fixture.requests.count("/api/session") >= 2)
+        assert fixture.requests.count("/api/telemetry") == 1
+        fixture.telemetry_error = None
+        run("document.querySelector('#apps-system-refresh').click()")
+        eventually(lambda: apps_root() == "Sola lettura · noload")
+        assert fixture.requests.count("/api/telemetry") == 2
+
         fixture.requests.clear()
         SettingsFixture.telemetry_override = {"mounts": [None, {"name": "/", "journal_replay_disabled": True}]}
         navigate("?apps=1#apps")
@@ -292,11 +318,11 @@ def exercise(driver, fixture):
         advance(60_000)
         assert fixture.requests.count("/api/telemetry") == 1
 
-        fixture.telemetry_unavailable = True
+        fixture.telemetry_error = 503
         run("document.querySelector('#apps-system-refresh').click()")
         eventually(lambda: run("return document.querySelector('#apps-system-message').textContent.includes('Ultimi dati')"))
         assert apps_root() == "Stato non rilevato" and fixture.requests.count("/api/telemetry") == 2
-        fixture.telemetry_unavailable = False
+        fixture.telemetry_error = None
 
         SettingsFixture.telemetry_override = {"mounts": [{"name": "/", "readonly": "false"}]}
         fixture.telemetry_gate = threading.Event()
@@ -390,7 +416,8 @@ def main():
             fixture.username = "admin"
             fixture.requests = []
             fixture.session_gate = fixture.telemetry_gate = fixture.file_gate = None
-            fixture.telemetry_unavailable = fixture.admin_unavailable = False
+            fixture.telemetry_error = None
+            fixture.admin_unavailable = False
             threading.Thread(target=fixture.serve_forever, daemon=True).start()
             with socket.create_server(("127.0.0.1", 0)) as available:
                 port = available.getsockname()[1]

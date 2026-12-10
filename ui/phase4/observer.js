@@ -1769,6 +1769,10 @@ function refresh() {
       nextSample = performance.now() + (consecutiveFailures === 1 ? 30_000 : 60_000);
       connection.dataset.state = "stale";
       markTrafficUnavailable();
+      if (!latestSample && currentRoute.view === "storage") {
+        if (currentRoute.page === "maintenance") storageMaintenance({});
+        if (currentRoute.page === "events") storageEvents({});
+      }
       connection.textContent = last ? "Dati non aggiornati · Ultima ricezione alle" : "Telemetria non disponibile";
       status.textContent = last
         ? "Sorgente non accessibile. Ultimi dati del " + last.toLocaleTimeString("it-IT") + "."

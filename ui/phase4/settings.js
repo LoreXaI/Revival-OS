@@ -4460,7 +4460,7 @@ async function configurationRequest(domain, action, body) {
       systemForceRead = false;
     } catch (error) {
       if (error.status === 401) systemReadPending = false;
-      if (!controller.signal.aborted) {
+      if (!controller.signal.aborted || error.status === 401) {
         showSystemMessage(Number.isFinite(systemReadAt) ?
           "Rilettura non riuscita. Ultimi dati disponibili." : "Stato del sistema non disponibile. Riprova.");
         systemForceRead = false;
