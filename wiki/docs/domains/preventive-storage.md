@@ -24,6 +24,14 @@ Telemetria, LCD e dashboard condividono i risultati. La presa visione aggiorna l
 
 Il valutatore può chiedere più raffreddamento e sospendere i client rTorrent e aMule gestiti. La ripresa riguarda quelli sospesi dalla protezione, dopo un rientro stabile e con il volume primario accessibile in scrittura. La manutenzione periodica della RC25 riguarda il primario. Lo scheduler può rimandare un test se un membro è in standby. Lo spegnimento termico automatico parte disabilitato e, quando viene abilitato, richiede due campioni distinti che confermino la soglia per lo stesso disco. [Attuazione e ripresa](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/storage-protection/storage-protection-actions) · [Scheduler di manutenzione](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/storage-maintenance/revival-storage-maintenance)
 
+### Turni e disponibilità del NAS
+
+Gli orari UTC indicano quando il lavoro diventa dovuto. Lo scheduler conserva un turno in attesa per ciascun controllo e cerca un’occasione utile anche dopo l’ora preferita o un riavvio. I dischi devono già girare. I lavori sul primario procedono uno alla volta e SMART controlla un membro alla volta. Se il breve accumula due giorni di ritardo, o uno dei mensili sette, compare un avviso e il turno resta visibile. I controlli di ammissione continuano ad applicarsi.
+
+La vista **Archiviazione → Manutenzione** distingue l’ultimo tentativo, l’ultimo esito verificato e il suo eventuale successo. Un’interruzione o un risultato non verificato può dare luogo a una riprova dopo la quiete. Una discrepanza RAID o un self-test fallito richiede attenzione. Il controllo RAID confronta le copie del mirror. Il kernel può riscrivere un settore in risposta a un errore di lettura.
+
+I test SMART di fondo possono convivere con l’uso ordinario. In ARM926, con un check RAID1 sano, i listener Samba e NFS già attivi hanno continuato a servire accessi anche da nuove connessioni. Alcuni nuovi avvii o riavvii dei servizi aspettano una condizione idonea. La latenza sotto contesa e l’impatto sui dischi fisici richiedono un banco TS‑419P+. [Audit, piano e perimetro di qualificazione](https://github.com/LoreXaI/Revival-OS/blob/main/docs/evidence/storage-native/maintenance-audit.md)
+
 La [scheda delle misure](../testing/performance.md#diagnostica-storage-e-standby) riporta i risultati osservati sulla RC25 con SMART opportunistico. Sulla revisione finale è documentato il nuovo stato di quiete termica. La verifica del ciclo completo di standby e della discesa della ventola sulla revisione finale resta aperta.
 
 ## Inventario passivo e usura meccanica

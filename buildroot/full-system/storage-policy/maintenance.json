@@ -1,6 +1,6 @@
 {
   "title":"Manutenzione storage",
-  "description":"Orari in UTC. I lavori partono con dischi già in rotazione dopo due controlli favorevoli distanziati di almeno cinque minuti. Per SMART esteso e verifica RAID si considera anche il carico di CPU e rete. I lavori partono uno alla volta e saltano il turno se scade la finestra di un’ora.",
+  "description":"Gli orari UTC indicano gli appuntamenti preferiti. Un turno rinviato resta in attesa di condizioni favorevoli, anche dopo un riavvio. I lavori partono uno alla volta, con dischi già in rotazione, dopo due controlli favorevoli distanziati di almeno cinque minuti. Per SMART esteso e verifica RAID si considera anche il carico di CPU e rete.",
   "fields":[
     {"key":"smart_minutes","label":"Intervallo monitor salute SMART (minuti)","type":"integer","min":5,"max":120,"description":"Multipli di 5. Il controllo termico può leggere prima la temperatura dei dischi ancora in rotazione. I dischi in standby riusano l’ultimo campione."},
     {"key":"raid_monitor_seconds","label":"Intervallo monitor RAID (secondi)","type":"integer","min":10,"max":300,"description":"Applicato al prossimo avvio del monitor mdadm."},

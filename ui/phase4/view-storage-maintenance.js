@@ -1,0 +1,160 @@
+const maintenanceSection = document.querySelector("#storage-maintenance");
+const maintenanceSettings = document.querySelector("#maintenance-settings");
+const maintenanceStatus = document.querySelector("#maintenance-status");
+const maintenanceNext = document.querySelector("#maintenance-next");
+const maintenanceDeadline = document.querySelector("#maintenance-deadline");
+const maintenanceQueued = document.querySelector("#maintenance-queued");
+const maintenanceLast = document.querySelector("#maintenance-last");
+const maintenanceMissed = document.querySelector("#maintenance-missed");
+const raidAccessNote = document.querySelector("#maintenance-raid-access");
+const maintenanceTable = document.querySelector("#maintenance-jobs");
+const maintenanceRows = maintenanceTable.querySelector("tbody");
+const {formatUTC: scheduleDate} = window.revivalDashboard;
+const maintenanceStates = new Map([
+  ["idle", "In attesa"], ["running", "In corso"], ["deferred", "Rinviata"],
+  ["disabled", "Disabilitata"], ["error", "Errore di manutenzione"], ["missed", "Finestra saltata"],
+]);
+const maintenanceJobs = new Map([
+  ["smart-short", "Test SMART breve"], ["smart-long", "Test SMART esteso"], ["raid-check", "Verifica RAID"],
+]);
+const maintenanceResults = new Map([
+  ["passed", "Completato"], ["failed", "Errore"], ["interrupted", "Interrotto"],
+  ["unverified", "Esito da verificare"], ["mismatch", "Discrepanze rilevate"], ["in_progress", "In corso"],
+]);
+const maintenanceReasons = new Map([
+  ["standby", "Dischi in standby"], ["busy", "Dischi o RAID occupati"], ["identity", "Identità dei dischi da verificare"],
+  ["clock", "Orario da verificare"], ["policy", "Pianificazione non valida"], ["state", "Stato storage non disponibile"],
+  ["unsupported", "Test non supportato"], ["readonly", "Volume in sola lettura"], ["stopping", "Spegnimento in corso"],
+  ["network", "Traffico di rete elevato o contatori in aggiornamento"],
+  ["load", "Carico di sistema elevato"], ["settling", "In attesa del secondo campione stabile"],
+  ["storage_layout", "Preparazione del volume in corso"],
+  ["storage_protection", "Protezione del volume attiva"], ["recovered", "Turno recuperato"],
+  ["activation", "Pianificazione attivata"], ["migration", "Storico da riconfermare"],
+  ["rescheduled", "Pianificazione aggiornata"], ["retry_cooldown", "Intervallo di attesa prima del nuovo tentativo"],
+  ["retry_exhausted", "Tentativi automatici esauriti"], ["failed", "Controllo fallito"], ["mismatch", "Discrepanze rilevate"],
+]);
+const maintenanceJobStates = new Map([
+  ["disabled", "Disabilitato"], ["scheduled", "Pianificato"], ["pending", "In attesa"],
+  ["running", "In corso"], ["retry_wait", "In attesa di riprova"], ["attention", "Da verificare"],
+]);
+const maintenanceNumber = new Intl.NumberFormat("it-IT");
+let maintenanceRevision = null;
+function maintenanceLine(label, value) {
+  return value ? `${label} · ${value}` : "";
+}
+
+function maintenanceOutcome(attempt) {
+  if (!maintenanceResults.has(attempt?.result)) return "";
+  const mismatches = Number.isSafeInteger(attempt.mismatches) && attempt.mismatches >= 0
+    ? `${maintenanceNumber.format(attempt.mismatches)} settori discrepanti` : "";
+  return [maintenanceResults.get(attempt.result), scheduleDate(attempt.time), mismatches].filter(Boolean).join(" · ");
+}
+
+function maintenanceProgress(job) {
+  const {completed, total} = job.progress ?? {};
+  if (!Number.isSafeInteger(completed) || !Number.isSafeInteger(total) || total < 1 ||
+      completed < 0 || completed > total) return "";
+  return job.job === "raid-check"
+    ? (job.state === "running" ? `Avanzamento · ${Math.floor(100 * completed / total)}%` : "")
+    : `Dischi controllati · ${completed}/${total}`;
+}
+
+function maintenanceCell(tag, lines) {
+  const cell = document.createElement(tag);
+  for (const [index, line] of lines.filter(Boolean).entries()) {
+    const text = document.createElement(index ? "div" : "span");
+    if (index) text.className = "field-hint";
+    text.textContent = line;
+    cell.append(text);
+  }
+  return cell;
+}
+
+function renderMaintenanceJobs(jobs) {
+  const byJob = new Map();
+  for (const job of Array.isArray(jobs) ? jobs : []) {
+    if (!maintenanceJobs.has(job?.job)) continue;
+    byJob.set(job.job, byJob.has(job.job) ? null : job);
+  }
+  maintenanceTable.hidden = !Array.isArray(jobs);
+  const rows = [...maintenanceJobs].map(([key, label]) => {
+    const job = byJob.get(key);
+    if (!maintenanceJobStates.has(job?.state)) return [[label], ["Stato non disponibile"], ["—"]];
+    const state = maintenanceJobStates.get(job.state);
+    return [[label], [
+      job.overdue === true ? state + " · In ritardo" : state,
+      maintenanceReasons.get(job.reason), maintenanceProgress(job),
+      maintenanceLine("Turno previsto", scheduleDate(job.due)),
+      maintenanceLine("Finestra preferita fino a", scheduleDate(job.preferred_until)),
+      maintenanceLine("Prossimo appuntamento", scheduleDate(job.next_appointment)),
+      maintenanceLine("Riprova da", scheduleDate(job.next_retry)),
+    ], [
+      maintenanceLine("Ultimo tentativo", maintenanceOutcome(job.last_attempt)),
+      maintenanceLine("Ultimo esito verificato", maintenanceOutcome(job.last_verified)),
+      maintenanceLine("Ultimo successo", scheduleDate(job.last_success)),
+    ]];
+  });
+  const revision = maintenanceTable.hidden ? null : JSON.stringify(rows);
+  if (revision !== maintenanceRevision) {
+    maintenanceRevision = revision;
+    maintenanceRows.replaceChildren(...(revision ? rows.map(([name, status, results]) => {
+      const row = document.createElement("tr");
+      const label = maintenanceCell("th", name);
+      label.scope = "row";
+      row.append(label, maintenanceCell("td", status), maintenanceCell("td", results.some(Boolean) ? results : ["—"]));
+      return row;
+    }) : []));
+  }
+  return !maintenanceTable.hidden;
+}
+
+function renderStorageMaintenance(sample, canConfigure) {
+  maintenanceSection.hidden = false;
+  maintenanceSettings.hidden = !canConfigure;
+  const available = sample?.schema === 1 && maintenanceStates.has(sample.status);
+  const jobs = renderMaintenanceJobs(available ? sample.jobs : null);
+  raidAccessNote.hidden = !available || sample.status !== "running" || sample.job !== "raid-check";
+  raidAccessNote.querySelector("a").hidden = !canConfigure;
+  maintenanceLast.hidden = !available || jobs;
+  const message = available
+    ? [maintenanceStates.get(sample.status), maintenanceJobs.get(sample.job), maintenanceReasons.get(sample.reason)]
+      .filter(Boolean).join(" · ")
+    : "Stato della manutenzione non disponibile";
+  if (maintenanceStatus.textContent !== message) maintenanceStatus.textContent = message;
+  maintenanceStatus.dataset.level = !available || ["deferred", "missed"].includes(sample.status)
+    ? "warning" : sample.status === "error" ? "error" : "info";
+  if (!available || jobs) {
+    for (const field of [maintenanceNext, maintenanceDeadline, maintenanceQueued, maintenanceMissed]) field.hidden = true;
+    return;
+  }
+  const next = scheduleDate(sample.next);
+  maintenanceNext.hidden = !next;
+  maintenanceNext.textContent = next
+    ? ["Prossima finestra", maintenanceJobs.get(sample.next_job), next].filter(Boolean).join(" · ") : "";
+  const deadline = scheduleDate(sample.deadline);
+  maintenanceDeadline.hidden = !deadline;
+  maintenanceDeadline.textContent = deadline ? "Scadenza finestra · " + deadline : "";
+  const queued = Array.isArray(sample.queued) ? sample.queued.slice(0, 3).filter(item => item?.job !== sample.job)
+    .map(item => [maintenanceJobs.get(item?.job), scheduleDate(item?.deadline)].filter(Boolean).join(" fino alle "))
+    .filter(Boolean) : [];
+  maintenanceQueued.hidden = queued.length === 0;
+  maintenanceQueued.textContent = queued.length ? "In coda · " + queued.join(" · ") : "";
+  const result = sample.last;
+  if (result) {
+    const job = maintenanceJobs.get(result.job) ?? "Manutenzione";
+    const outcome = maintenanceResults.get(result.result) ?? "Esito non disponibile";
+    const checked = scheduleDate(result.time);
+    const mismatches = result.job === "raid-check" && Number.isSafeInteger(result.mismatches) && result.mismatches >= 0
+      ? `Discrepanze rilevate: ${maintenanceNumber.format(result.mismatches)}` : "";
+    maintenanceLast.textContent = ["Ultimo esito", job, outcome, mismatches, checked].filter(Boolean).join(" · ");
+  } else {
+    maintenanceLast.textContent = "Nessun esito registrato.";
+  }
+  const missedJob = maintenanceJobs.get(sample.missed?.job);
+  const missedDeadline = scheduleDate(sample.missed?.deadline);
+  maintenanceMissed.hidden = !missedJob || !missedDeadline;
+  maintenanceMissed.textContent = maintenanceMissed.hidden ? ""
+    : ["Ultima finestra saltata", missedJob, missedDeadline].join(" · ");
+}
+
+window.revivalAssets.renderStorageMaintenance = renderStorageMaintenance;

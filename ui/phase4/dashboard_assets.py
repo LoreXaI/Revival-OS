@@ -17,6 +17,7 @@ SECTIONS = (
 NETWORK_PANES = ("address", "https")
 FRAGMENTS = {**{("section", "id", name): name for name in SECTIONS},
              **{("div", "data-page", pane): "network-" + pane for pane in NETWORK_PANES},
+             ("div", "data-page", "maintenance"): "storage-maintenance",
              ("dialog", "id", "power-dialog"): "power"}
 MODULES = {"access", "apps", "config-request", "layout", "media", "network-address",
            "network-https", "power", "remote", "settings", "sftp", "torrents"}
@@ -24,6 +25,7 @@ STATIC = (
     "accounts.js", "dashboard-assets.js", "files.css", "files.html", "files.js",
     "login.css", "login.html", "login.js", "observer.js", "settings.css",
     "share-permissions.css", "share-permissions.html", "share-permissions.js",
+    "view-storage-maintenance.js",
 )
 
 

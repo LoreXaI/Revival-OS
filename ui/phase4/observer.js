@@ -445,6 +445,7 @@ async function setSession(mode, signal) {
 }
 
 window.revivalDashboard = {showView, request: panelRequest, setSession, pauseSession, endSession, canRead, hasNativeSession,
+  formatUTC: scheduleDate,
   setConfigurationCatalog, setConfigurationTitle, recentTelemetry};
 function restoreRoute() {
   if (displayedURL !== location.href || history.state?.revivalEntry !== displayedEntry) showView(true);
@@ -1057,36 +1058,6 @@ function showSelectedBay() {
   pendingBayFocus = null;
 }
 
-const maintenanceSection = document.querySelector("#storage-maintenance");
-const maintenanceSettings = document.querySelector("#maintenance-settings");
-const maintenanceStatus = document.querySelector("#maintenance-status");
-const maintenanceNext = document.querySelector("#maintenance-next");
-const maintenanceDeadline = document.querySelector("#maintenance-deadline");
-const maintenanceQueued = document.querySelector("#maintenance-queued");
-const maintenanceLast = document.querySelector("#maintenance-last");
-const maintenanceMissed = document.querySelector("#maintenance-missed");
-const maintenanceDateFormat = new Intl.DateTimeFormat("it-IT", {
-  dateStyle: "short", timeStyle: "short", timeZone: "UTC",
-});
-const maintenanceStates = new Map([
-  ["idle", "In attesa"], ["running", "In corso"], ["deferred", "Rinviata"],
-  ["disabled", "Disabilitata"], ["error", "Errore di manutenzione"], ["missed", "Finestra saltata"],
-]);
-const maintenanceJobs = new Map([
-  ["smart-short", "Test SMART breve"], ["smart-long", "Test SMART esteso"], ["raid-check", "Verifica RAID"],
-]);
-const maintenanceResults = new Map([
-  ["passed", "Completato"], ["failed", "Errore"], ["interrupted", "Interrotto"],
-  ["unverified", "Esito da verificare"], ["mismatch", "Discrepanze rilevate"],
-]);
-const maintenanceReasons = new Map([
-  ["standby", "Dischi in standby"], ["busy", "Dischi o RAID occupati"], ["identity", "Identità dei dischi da verificare"],
-  ["clock", "Orario da verificare"], ["policy", "Pianificazione non valida"], ["state", "Stato storage non disponibile"],
-  ["unsupported", "Test non supportato"], ["readonly", "Volume in sola lettura"], ["stopping", "Spegnimento in corso"],
-  ["network", "Traffico di rete elevato o contatori in aggiornamento"],
-  ["load", "Carico di sistema elevato"], ["settling", "In attesa del secondo campione stabile"],
-  ["storage_layout", "Preparazione del volume in corso"],
-]);
 const eventSection = document.querySelector("#storage-notifications");
 const eventList = document.querySelector("#storage-event-list");
 const eventLevel = document.querySelector("#storage-event-level");
@@ -1101,6 +1072,7 @@ const eventReset = document.querySelector("#storage-event-reset");
 const eventWindow = document.querySelector("#storage-event-window");
 const eventLevels = new Map([["error", "Errore"], ["warning", "Avviso"], ["info", "Informazione"]]);
 const dateFormat = new Intl.DateTimeFormat("it-IT", {dateStyle: "short", timeStyle: "medium"});
+const utcDateFormat = new Intl.DateTimeFormat("it-IT", {dateStyle: "short", timeStyle: "short", timeZone: "UTC"});
 let recentEvents = [];
 let eventRevision = "";
 let eventHistoryAvailable = false;
@@ -1113,7 +1085,7 @@ function timestamp(seconds) {
 
 function scheduleDate(seconds) {
   const date = timestamp(seconds);
-  return date ? maintenanceDateFormat.format(date) + " UTC" : "";
+  return date ? utcDateFormat.format(date) + " UTC" : "";
 }
 
 const trendSection = document.querySelector("#smart-trends");
@@ -1270,51 +1242,8 @@ trendList.addEventListener("click", event => {
 });
 
 function storageMaintenance(data) {
-  const sample = data.storage_maintenance;
-  maintenanceSection.hidden = false;
-  maintenanceSettings.hidden = !routeAvailable(routes.get("settings/maintenance"));
-  const available = sample?.schema === 1 && maintenanceStates.has(sample.status);
-  maintenanceLast.hidden = !available;
-  const message = available
-    ? [maintenanceStates.get(sample.status), maintenanceJobs.get(sample.job), maintenanceReasons.get(sample.reason)]
-      .filter(Boolean).join(" · ")
-    : "Stato della manutenzione non disponibile";
-  if (maintenanceStatus.textContent !== message) maintenanceStatus.textContent = message;
-  if (!available) {
-    maintenanceStatus.dataset.level = "warning";
-    for (const field of [maintenanceNext, maintenanceDeadline, maintenanceQueued, maintenanceMissed]) field.hidden = true;
-    return;
-  }
-  maintenanceStatus.dataset.level = sample.status === "error" ? "error"
-    : ["deferred", "missed"].includes(sample.status) ? "warning" : "info";
-  const next = scheduleDate(sample.next);
-  maintenanceNext.hidden = !next;
-  maintenanceNext.textContent = next
-    ? ["Prossima finestra", maintenanceJobs.get(sample.next_job), next].filter(Boolean).join(" · ") : "";
-  const deadline = scheduleDate(sample.deadline);
-  maintenanceDeadline.hidden = !deadline;
-  maintenanceDeadline.textContent = deadline ? "Scadenza finestra · " + deadline : "";
-  const queued = Array.isArray(sample.queued) ? sample.queued.slice(0, 3).filter(item => item?.job !== sample.job)
-    .map(item => [maintenanceJobs.get(item?.job), scheduleDate(item?.deadline)].filter(Boolean).join(" fino alle "))
-    .filter(Boolean) : [];
-  maintenanceQueued.hidden = queued.length === 0;
-  maintenanceQueued.textContent = queued.length ? "In coda · " + queued.join(" · ") : "";
-  const result = sample.last;
-  if (result) {
-    const job = maintenanceJobs.get(result.job) ?? "Manutenzione";
-    const outcome = maintenanceResults.get(result.result) ?? "Esito non disponibile";
-    const checked = scheduleDate(result.time);
-    const mismatches = result.job === "raid-check" && Number.isSafeInteger(result.mismatches) && result.mismatches >= 0
-      ? `Discrepanze rilevate: ${format.format(result.mismatches)}` : "";
-    maintenanceLast.textContent = ["Ultimo esito", job, outcome, mismatches, checked].filter(Boolean).join(" · ");
-  } else {
-    maintenanceLast.textContent = "Nessun esito registrato.";
-  }
-  const missedJob = maintenanceJobs.get(sample.missed?.job);
-  const missedDeadline = scheduleDate(sample.missed?.deadline);
-  maintenanceMissed.hidden = !missedJob || !missedDeadline;
-  maintenanceMissed.textContent = maintenanceMissed.hidden ? ""
-    : ["Ultima finestra saltata", missedJob, missedDeadline].join(" · ");
+  window.revivalAssets.renderStorageMaintenance(data.storage_maintenance,
+    routeAvailable(routes.get("settings/maintenance")));
 }
 
 function renderEvents() {
@@ -2031,7 +1960,6 @@ async function administration(signal) {
     throw error;
   }
   administrator = true;
-  maintenanceSettings.hidden = !routeAvailable(routes.get("settings/maintenance"));
   const controls = document.querySelector("#admin-controls");
   const body = element("tbody");
   const table = element("table");

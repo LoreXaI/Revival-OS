@@ -82,6 +82,8 @@ Se emerge una contesa riproducibile, la prima candidata è una priorità del thr
 
 L’[approfondimento su cache, priorità I/O, RAID1 e interrupt](followup.md) aggiunge tre banchi funzionali ARM926 e una finestra fisica passiva. Le due candidate applicative richiedono una contesa riproducibile sul Kirkwood.
 
+L’[audit della manutenzione programmata](maintenance-audit.md) documenta la perdita delle finestre, la coesistenza con i servizi e il piano per recuperare i turni con esiti verificabili.
+
 ## Seguito circoscritto
 
 1. **Ciclo naturale del timer sulla revisione in servizio.** Attendere quiete, standby e risveglio ordinario, con i contatori di MD e dei singoli membri e la cache energetica di Revival. Documentare esito, frequenza di campionamento, finestre censurate, LCC e Start/Stop solo ai rinnovi effettivi. Una misura di energia richiede lettura da wattmetro nelle stesse condizioni. Nessuna forzatura dello standby o lettura SMART aggiuntiva.

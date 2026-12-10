@@ -1775,7 +1775,7 @@ def exercise(driver, browser_url, screenshots=None):
         browser_request(driver, path + "/window/rect", {"width": 1270, "height": 890})
         run("location.hash = 'storage/maintenance'")
         eventually(lambda: run("return !document.querySelector('#storage').hidden && "
-                               "!document.querySelector('#storage-maintenance').hidden"))
+                               "document.querySelector('#storage-maintenance')?.hidden === false"))
         assert run("return document.querySelector('#maintenance-status').textContent.includes('Verifica RAID') && "
                    "document.querySelector('#maintenance-last').textContent.includes('Test SMART breve') && "
                    "!document.querySelector('#maintenance-settings').hidden")
@@ -1783,10 +1783,29 @@ def exercise(driver, browser_url, screenshots=None):
                    "document.querySelector('#maintenance-next').textContent.endsWith('UTC') && "
                    "document.querySelector('#maintenance-deadline').textContent.endsWith('UTC') && "
                    "document.querySelector('#maintenance-missed').textContent.includes('Ultima finestra saltata')")
+        refresh_telemetry_with(storage_maintenance={
+            "schema": 1, "status": "running", "job": "raid-check", "jobs": [
+                {"job": "smart-short", "state": "disabled"},
+                {"job": "smart-long", "state": "retry_wait", "reason": "retry_cooldown",
+                 "due": 1795993200, "overdue": True, "next_retry": 1796680800,
+                 "last_attempt": {"result": "unverified", "time": 1796679000},
+                 "last_verified": {"result": "passed", "time": 1793574000}, "last_success": 1793574000},
+                {"job": "raid-check", "state": "running", "due": 1796679000,
+                 "progress": {"completed": 100, "total": 400}, "next_appointment": 1799271000},
+            ],
+        })
+        assert run("const [short, long, raid] = [...document.querySelectorAll('#maintenance-jobs tbody tr')]; "
+                   "return !document.querySelector('#maintenance-jobs').hidden && "
+                   "document.querySelector('#maintenance-last').hidden && short.textContent.includes('Disabilitato') && "
+                   "long.textContent.includes('In ritardo') && long.textContent.includes('Riprova da') && "
+                   "long.textContent.includes('Ultimo tentativo · Esito da verificare') && "
+                   "long.textContent.includes('Ultimo esito verificato · Completato') && "
+                   "raid.textContent.includes('Avanzamento · 25%') && raid.textContent.includes('Prossimo appuntamento')")
         refresh_telemetry_with(storage_maintenance=None)
         assert run("return document.querySelector('#maintenance-status').textContent.includes('non disponibile') && "
                    "!document.querySelector('#maintenance-settings').hidden && "
-                   "['next', 'deadline', 'queued', 'last', 'missed'].every(id => document.querySelector('#maintenance-' + id).hidden)")
+                   "['jobs', 'next', 'deadline', 'queued', 'last', 'missed'].every("
+                   "id => document.querySelector('#maintenance-' + id).hidden)")
         refresh_telemetry_with()
         assert run("return !document.querySelector('#maintenance-last').hidden && "
                    "document.querySelector('#maintenance-status').textContent.includes('Verifica RAID')")

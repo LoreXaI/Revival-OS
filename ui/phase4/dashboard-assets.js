@@ -14,6 +14,7 @@
     ["remote", {markup: ["remote"]}],
     ["settings", {markup: ["configurations", "settings"], script: "view-settings", depends: "view-config-request"}],
     ["sftp", {markup: ["sftp"]}],
+    ["storage/maintenance", {markup: ["storage-maintenance"], parent: "#storage", selector: '[data-page="maintenance"]'}],
     ["share-permissions", {markup: ["share-permissions"], script: "share-permissions", style: "share-permissions"}],
     ["torrents", {markup: ["torrents"]}],
   ]);
@@ -84,7 +85,7 @@
   }
 
   function loadView({view, page}) {
-    const name = view === "network-view" ? view + "/" + page : view;
+    const name = view === "network-view" || view === "storage" ? view + "/" + page : view;
     const asset = views.get(name);
     if (!asset || loaded.has("view/" + name)) return;
     return once("view/" + name, async () => {

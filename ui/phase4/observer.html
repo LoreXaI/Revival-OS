@@ -176,6 +176,16 @@
               <a id="maintenance-settings" href="#settings/maintenance" data-domain="maintenance" class="button" hidden>Pianificazione</a>
             </div>
             <p id="maintenance-status" class="status" role="status"></p>
+            <p id="maintenance-raid-access" class="field-hint" hidden>
+              I servizi già attivi possono continuare durante un controllo RAID sano. Alcuni avvii attendono la fine del controllo.
+              <a href="#services" hidden>Stato dei servizi</a>
+            </p>
+            <div class="table-wrap" id="maintenance-jobs" role="region" aria-labelledby="storage-maintenance-heading" tabindex="0" hidden>
+              <table aria-labelledby="storage-maintenance-heading">
+                <thead><tr><th scope="col">Controllo</th><th scope="col">Stato e pianificazione (UTC)</th><th scope="col">Esiti (UTC)</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
             <p id="maintenance-next" class="field-hint" hidden></p>
             <p id="maintenance-deadline" class="field-hint" hidden></p>
             <p id="maintenance-queued" class="field-hint" hidden></p>

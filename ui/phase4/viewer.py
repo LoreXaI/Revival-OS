@@ -19,6 +19,7 @@ ASSETS = {
     "/observer.js": (HERE / "observer.js", "text/javascript"),
     "/settings.css": (HERE / "settings.css", "text/css"),
     "/style.css": (HERE.parent / "static/style.css", "text/css"),
+    "/view-storage-maintenance.js": (HERE / "view-storage-maintenance.js", "text/javascript"),
 }
 MAX_SNAPSHOT = 16384
 SNAPSHOT_MAX_AGE = 120
@@ -71,6 +72,8 @@ class ReadOnly(BaseHTTPRequestHandler):
             self.output(HTTPStatus.OK, path.read_bytes(), mime)
         elif self.path == "/":
             self.output(HTTPStatus.OK, self.server.index, "text/html")
+        elif self.path == "/view-storage-maintenance.html":
+            self.output(HTTPStatus.OK, self.server.maintenance, "text/html")
         else:
             self.output(HTTPStatus.NOT_FOUND, b'{"error":"Not found"}')
 
@@ -105,7 +108,9 @@ def main():
         command = [str(options.emulator.resolve(strict=True)), "-cpu", "arm926", *command]
     with HTTPServer(("127.0.0.1", options.port), ReadOnly) as server:
         server.address = f"127.0.0.1:{server.server_port}"
-        server.index = markup()[0].encode("utf-8")
+        shell, fragments = markup()
+        server.index = shell.encode("utf-8")
+        server.maintenance = fragments["view-storage-maintenance.html"].encode("utf-8")
         server.adapter = command
         server.snapshot = options.snapshot
         server.runtime = "revival-ssh" if options.snapshot else "qemu-user" if options.emulator else "native"
