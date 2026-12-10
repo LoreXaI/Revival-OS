@@ -1843,8 +1843,8 @@ def exercise(driver, browser_url, screenshots=None):
                                "!document.querySelector('#storage-hardware-alert').hidden && "
                                "document.querySelector('#storage-hardware-feedback').textContent === 'Presa visione registrata'"))
         run("location.hash = 'settings'")
-        eventually(lambda: run("return !document.querySelector('#configurations').hidden && "
-                               "document.querySelector('#settings').hidden && "
+        eventually(lambda: run("return document.querySelector('#configurations')?.hidden === false && "
+                               "document.querySelector('#settings')?.hidden === true && "
                                "document.querySelector('#settings-catalog a[href=\"#settings/system\"]') !== null"))
         assert all(domain is None for domain in Fixture.config_reads)
         run("document.querySelector('#settings-catalog a[href=\"#settings/system\"]').click()")
