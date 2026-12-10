@@ -309,7 +309,7 @@
                   <label>Porta HTTPS
                     <input name="port" type="number" min="1024" max="65535" required>
                   </label>
-                  <label>Binding
+                  <label>Indirizzo di ascolto
                     <select name="bind">
                       <option value="auto">Interfaccia LAN attiva</option>
                       <option value="eth0">eth0</option>
@@ -621,7 +621,7 @@
               <h1 id="sftp-heading" tabindex="-1">SFTP</h1>
               <p class="field-hint">Trasferimenti di file cifrati tramite SSH.</p>
             </div>
-            <button id="sftp-reload" type="button" class="button">Ricarica</button>
+            <button id="sftp-reload" type="button" class="button">Rileggi stato</button>
           </div>
           <p id="sftp-data-load-status" class="action-message" role="status"></p>
           <section id="sftp-data" aria-labelledby="sftp-data-heading" hidden>
@@ -635,14 +635,18 @@
                        aria-describedby="sftp-data-prerequisite"> Abilita il servizio</label>
                 <p id="sftp-data-prerequisite" class="field-hint sftp-data-prerequisite" role="status" hidden></p>
                 <div class="sftp-data-port">
-                  <label for="sftp-data-port">Porta SFTP dati</label>
+                  <label for="sftp-data-port">Porta da configurare</label>
                   <input id="sftp-data-port" type="number" min="1024" max="65535" step="1" inputmode="numeric"
                          aria-describedby="sftp-data-port-message" required>
                   <p id="sftp-data-port-message" class="action-message" role="status"></p>
                 </div>
+                <dl class="sftp-facts sftp-data-listener">
+                  <div><dt>Porta salvata</dt><dd id="sftp-data-saved-port"></dd></div>
+                  <div><dt>Porta in ascolto</dt><dd id="sftp-data-active-port"></dd></div>
+                </dl>
                 <div id="sftp-data-connection" class="sftp-copy-row" hidden>
                   <div>
-                    <small class="field-hint">Indirizzo SFTP dati</small>
+                    <small class="field-hint">Indirizzo del listener SFTP dati</small>
                     <code id="sftp-data-address"></code>
                   </div>
                   <button id="sftp-data-copy" class="button" type="button">Copia indirizzo</button>
@@ -1088,17 +1092,17 @@
         <section id="apps" class="view" aria-labelledby="apps-heading" hidden>
           <div class="view-heading"><h1 id="apps-heading" tabindex="-1">Aggiornamenti e pacchetti</h1></div>
           <section class="package-system" aria-labelledby="apps-system-heading">
-            <h2 id="apps-system-heading">Versione installata</h2>
+            <h2 id="apps-system-heading">Sistema in uso</h2>
             <p id="apps-release">In attesa della telemetria</p>
             <div class="package-system-status"><span>Root di sistema</span><span id="apps-root" class="status">Da rilevare</span></div>
           </section>
           <section class="package-section" aria-labelledby="system-update-heading">
-            <h2 id="system-update-heading">Aggiornamento di sistema</h2>
+            <h2 id="system-update-heading">Aggiornamento della root di sistema</h2>
             <p id="system-update-status" class="action-message" role="status"></p>
             <form id="system-update-upload" class="settings-toolbar" hidden>
               <label for="system-update-file">Immagine di sistema firmata</label>
               <input id="system-update-file" type="file" accept=".swu" required>
-              <button type="submit" class="button">Carica e verifica</button>
+              <button type="submit" class="button">Prepara e verifica la root</button>
             </form>
             <progress id="system-update-progress" aria-label="Caricamento immagine" hidden></progress>
             <div class="settings-toolbar">
@@ -1107,12 +1111,12 @@
             </div>
           </section>
           <section class="package-section" aria-labelledby="apps-package-heading">
-            <h2 id="apps-package-heading">Installa da file locale</h2>
+            <h2 id="apps-package-heading">Installa un pacchetto applicativo</h2>
             <form id="apps-upload" class="settings-toolbar">
-              <label for="apps-file">File SWUpdate</label>
+              <label for="apps-file">Pacchetto applicativo firmato</label>
               <input id="apps-file" type="file" accept=".swu" required>
-              <button type="submit" class="button">Verifica firma</button>
-              <button id="apps-install" type="button" class="button primary" disabled>Installa</button>
+              <button type="submit" class="button">Verifica il pacchetto</button>
+              <button id="apps-install" type="button" class="button primary" disabled>Installa pacchetto</button>
             </form>
             <p id="apps-preview"></p>
             <p class="field-hint">Da browser fino a 8 MiB. Per file più grandi usa SFTP e revivalctl apps.</p>
@@ -1143,7 +1147,7 @@
           <div class="settings-toolbar">
             <label for="settings-domain">Sezione</label>
             <select id="settings-domain"></select>
-            <button id="settings-reload" type="button" class="button">Ricarica</button>
+            <button id="settings-reload" type="button" class="button">Rileggi valori</button>
           </div>
           <p id="settings-runtime"></p>
           <p id="settings-description" class="settings-description"></p>

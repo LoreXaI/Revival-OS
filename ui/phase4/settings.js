@@ -513,7 +513,7 @@ async function configurationRequest(domain, action, body) {
     trialPanel.hidden = !trial;
     form.hidden = Boolean(data.trial) || data.can_trial === false;
     if (!data.trial && data.can_trial === false)
-      runtime.append(element("p", "Per la prova IPv4 usa il listener attivo con il certificato del dispositivo e binding automatico o per interfaccia.", "field-hint"));
+      runtime.append(element("p", "Per la prova IPv4 usa il listener attivo con il certificato del dispositivo e l’indirizzo di ascolto automatico o per interfaccia.", "field-hint"));
     updateTrial();
   }
 
@@ -1543,9 +1543,12 @@ async function configurationRequest(domain, action, body) {
     marker.dataset.active = String(state.active);
     marker.textContent = state.active ? "In ascolto" : !state.enabled ? "Disattivato"
       : state.available ? "Abilitato · servizio in ascolto non rilevato" : "In attesa del volume dati o degli utenti Linux";
+    const activePort = state.active ? state.active_port ?? state.port : null;
+    find("saved-port").textContent = String(state.port);
+    find("active-port").textContent = activePort === null ? "Servizio fermo" : String(activePort);
     const connected = state.active && validAddress(state.address);
     find("connection").hidden = !connected;
-    find("address").textContent = connected ? `sftp://${state.address}:${state.active_port ?? state.port}/` : "";
+    find("address").textContent = connected ? `sftp://${state.address}:${activePort}/` : "";
     find("enable").checked = draft.enabled;
     port.value = state.port;
     showPortError("");
@@ -1685,6 +1688,7 @@ async function configurationRequest(domain, action, body) {
           const marker = find("state");
           marker.dataset.active = "false";
           marker.textContent = "Stato da rileggere";
+          find("active-port").textContent = "Da rileggere";
           find("connection").hidden = true;
           find("address").textContent = "";
         }
@@ -4141,7 +4145,7 @@ async function configurationRequest(domain, action, body) {
     const fields = listenerForm.elements;
     const bind = fields.bind.value === "ipv4" ? fields.address.value.trim() : fields.bind.value;
     if (!current || !port(fields.port.valueAsNumber) || (!Object.hasOwn(bindings, bind) && !ipv4(bind))) {
-      listenerMessage.textContent = "Inserisci una porta valida e seleziona un binding.";
+      listenerMessage.textContent = "Inserisci una porta valida e scegli dove ascoltare.";
       return;
     }
     run(() => panel("listener", "trial", {port: fields.port.valueAsNumber, bind}));
@@ -4335,7 +4339,7 @@ async function configurationRequest(domain, action, body) {
     empty: "Seleziona un aggiornamento di sistema firmato.",
     uploading: "Caricamento in corso. Puoi eliminare una preparazione interrotta.",
     verifying: "Verifica delle firme, delle immagini e della Transcend in corso.",
-    ready: "Aggiornamento verificato. Conferma quando il NAS può fermare i servizi e riavviarsi.",
+    ready: "Nuova root verificata. Conferma quando il NAS può fermare i servizi e riavviarsi in manutenzione.",
     armed: "Richiesta salvata. Arresto dei servizi e riavvio in manutenzione.",
     held: "Aggiornamento trattenuto in soccorso.",
     trial: "Nuova root avviata. Verifica dell’accesso amministrativo in corso.",

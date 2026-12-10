@@ -4,12 +4,12 @@ La RC25 pubblica i dati del volume primario attraverso Samba, NFSv3 e SFTP dati.
 
 | Servizio | Identità e concessioni | Dove leggere lo stato e la configurazione |
 | --- | --- | --- |
-| Samba / SMB | Identità Samba individuale. La condivisione principale può assegnare accessi individuali o per gruppo. | **Condivisioni → Samba / SMB**, **Permessi per cartella** e **Utenti e gruppi → Utenti Samba** |
-| NFSv3 | Un client IPv4 privato per la modalità selezionata. Il server riconduce le richieste a un’identità locale senza privilegi. | **Condivisioni → NFS**, **Servizi di rete → Stato dei servizi** |
-| SSH e SFTP amministrativi | Identità amministrativa autenticata con chiave SSH tramite Dropbear. I due accessi condividono il listener. | **Servizi di rete → SSH e accesso remoto**, **SFTP → Accesso amministrativo** |
-| SFTP dati | Utenti Linux abilitati con password attiva e cartelle concesse ai loro gruppi. OpenSSH offre il solo sottosistema SFTP in una radice confinata. | **Servizi di rete → SFTP → Accesso ai file** |
+| Samba / SMB | Identità Samba individuale. La condivisione principale può assegnare accessi individuali o per gruppo. | **File e accessi → Samba (SMB)**, **Permessi per cartella** e **Utenti Samba** |
+| NFSv3 | Un client IPv4 privato per la modalità selezionata. Il server riconduce le richieste a un’identità locale senza privilegi. | **File e accessi → NFS**, **Sistema → Stato dei servizi** |
+| SSH e SFTP amministrativi | Identità amministrativa autenticata con chiave SSH tramite Dropbear. I due accessi condividono il listener. | **Rete → Accesso remoto**, **SFTP dati → Accesso amministrativo** |
+| SFTP dati | Utenti Linux abilitati con password attiva e cartelle concesse ai loro gruppi. OpenSSH offre il solo sottosistema SFTP in una radice confinata. | **File e accessi → SFTP dati → Accesso ai file** |
 
-Le voci della tabella seguono le etichette del menu della RC25. [Navigazione del pannello](https://github.com/LoreXaI/Revival-OS/blob/main/ui/phase4/observer.html#L30-L84)
+Le voci della tabella seguono le etichette della dashboard nel sorgente corrente. [Navigazione del pannello](https://github.com/LoreXaI/Revival-OS/blob/main/ui/phase4/observer.js)
 
 ## Samba e permessi per cartella
 
@@ -29,7 +29,7 @@ L’export controlla l’IPv4 del client e abilita `root_squash` e `all_squash`.
 
 Dropbear offre la shell amministrativa SSH e il relativo sottosistema SFTP con autenticazione a chiave. La porta iniziale è 2222, riservata anche all’accesso di soccorso. Il pannello distingue porta configurata, porta in ascolto e porta temporanea di una prova SSH. Una prova di cambio porta ha una finestra di 120 secondi e richiede conferma dalla connessione candidata. Alla scadenza il supervisore ritira il listener temporaneo. [Accesso remoto e soccorso](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/remote-access/README.md#sftp-amministrativo) · [Stato rilevato dei listener](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/remote-access/remote-access.c)
 
-SFTP dati usa un listener OpenSSH dedicato, disattivato nella configurazione iniziale. La porta predefinita è 2223 e il campo accetta valori da 1024 a 65535 compatibili con le riserve e con i listener in uso. L’avvio richiede un volume dati disponibile, almeno una cartella esistente con una concessione e un utente Linux abilitato con password attiva che appartenga a uno dei gruppi autorizzati. Un conflitto di porta e un prerequisito mancante producono esiti distinti. La pagina mostra la porta configurata anche a servizio fermo e offre l’indirizzo di connessione quando rileva il listener effettivo. [Policy SFTP dati](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/remote-access/README.md#sftp-per-i-file) · [Vista di configurazione](https://github.com/LoreXaI/Revival-OS/blob/main/ui/phase4/observer.html#L618-L747)
+SFTP dati usa un listener OpenSSH dedicato, disattivato nella configurazione iniziale. La porta predefinita è 2223 e il campo accetta valori da 1024 a 65535 compatibili con le riserve e con i listener in uso. L’avvio richiede un volume dati disponibile, almeno una cartella esistente con una concessione e un utente Linux abilitato con password attiva che appartenga a uno dei gruppi autorizzati. Un conflitto di porta e un prerequisito mancante producono esiti distinti. La pagina distingue **Porta da configurare**, **Porta salvata** e **Porta in ascolto**. **Copia indirizzo** segue il listener attivo. [Policy SFTP dati](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/remote-access/README.md#sftp-per-i-file) · [Vista di configurazione](https://github.com/LoreXaI/Revival-OS/blob/main/ui/phase4/observer.html)
 
 Ogni utente vede le cartelle pubblicate per i suoi gruppi. Si può pubblicare anche l’intero volume. Le concessioni di sola lettura usano mount in sola lettura e i permessi Linux continuano a valere. Le modifiche agli account o alle concessioni possono chiudere le sessioni per applicare la nuova policy. Uno smontaggio coordinato del volume ferma il servizio. [Confinamento e ciclo di vita](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/remote-access/README.md#sftp-per-i-file)
 

@@ -2179,6 +2179,8 @@ def exercise(driver, browser_url, screenshots=None):
         Fixture.sftp_data["port"] = 4333
         run("document.querySelector('#sftp-reload').click()")
         eventually(lambda: run("return document.querySelector('#sftp-data-port').value === '4333' && "
+                               "document.querySelector('#sftp-data-saved-port').textContent === '4333' && "
+                               "document.querySelector('#sftp-data-active-port').textContent === '4233' && "
                                "document.querySelector('#sftp-data-address').textContent === 'sftp://192.168.1.12:4233/'"))
         if screenshots:
             (screenshots / "revival-sftp-data.png").write_bytes(b64decode(browser_request(driver, path + "/screenshot")))

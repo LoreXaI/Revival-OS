@@ -1,6 +1,6 @@
 # Dashboard e CLI
 
-La dashboard della RC25 riunisce telemetria, configurazioni e controlli dei servizi. Lighttpd espone il pannello HTTPS e instrada le richieste ai gestori nativi. Le azioni amministrative passano attraverso il broker locale, che controlla il ruolo e l’operazione richiesta. Le richieste di modifica dal browser verificano anche l’origine. [Listener HTTPS](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/package/revival-lan-observer/lighttpd.conf) · [Gestione delle richieste](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/package/revival-lan-observer/management-cgi.c) · [Broker locale](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/package/revival-lan-observer/admin-broker.c)
+La dashboard riunisce telemetria, configurazioni e controlli dei servizi. Questa guida segue le etichette del sorgente corrente. L’immagine RC25 già installata può presentare il menu precedente. Lighttpd espone il pannello HTTPS e instrada le richieste ai gestori nativi. Le azioni amministrative passano attraverso il broker locale, che controlla il ruolo e l’operazione richiesta. Le richieste di modifica dal browser verificano anche l’origine. [Piano della dashboard](https://github.com/LoreXaI/Revival-OS/blob/main/docs/dashboard-plan.md) · [Listener HTTPS](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/package/revival-lan-observer/lighttpd.conf) · [Broker locale](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/package/revival-lan-observer/admin-broker.c)
 
 ## Ruoli e navigazione
 
@@ -8,18 +8,18 @@ Sul listener nativo l’autenticazione usa gli account Linux gestiti. L’appart
 
 | Area | Informazioni e funzioni |
 | --- | --- |
-| **Panoramica** | Riepilogo dei volumi, traffico di rete e segnalazioni storage. |
+| **Panoramica** | Avviso storage attivo, disponibilità del volume dati, stato RAID e riepilogo di attività. |
 | **Archiviazione** | Volumi e RAID, dischi e SMART, manutenzione, eventi e preparazione dischi secondo il profilo. |
-| **Condivisioni** e **Utenti e gruppi** | Samba, NFS, permessi per cartella, Esplora file, identità Linux e accessi Samba. |
-| **Rete** | Interfacce, traffico e impostazioni amministrative per IPv4 e HTTPS. |
-| **Servizi di rete** | Stato di Samba, NFS e rTorrent, SFTP dati, accesso amministrativo SSH, Download Station e Revival Media. |
-| **Sistema** | Identità, orario, hardware e ventola, standby, log, configurazioni, aggiornamenti e pacchetti. |
+| **File e accessi** | Esplora file, permessi per cartella, identità Linux, utenti Samba, SMB, NFS e SFTP dati. |
+| **Rete** | Interfacce e traffico, indirizzamento IPv4, accesso HTTPS e accesso remoto. |
+| **Applicazioni** | Download Station e Revival Media, secondo i componenti disponibili. |
+| **Sistema** | Stato dei servizi, identità e orario, hardware e ventola, energia e standby, log, configurazioni, aggiornamenti e pacchetti. |
 
-La [guida ai servizi](services.md) descrive i permessi per protocollo. Le [applicazioni](applications.md) descrivono Download Station e i pacchetti opzionali. [Menu del pannello](https://github.com/LoreXaI/Revival-OS/blob/main/ui/phase4/observer.html#L30-L84)
+Su schermo stretto **Menu** apre le destinazioni, mentre **Console** raccoglie i comandi consentiti dal profilo. La [guida ai servizi](services.md) descrive i permessi per protocollo. Le [applicazioni](applications.md) descrivono Download Station e i pacchetti opzionali. [Menu del pannello](https://github.com/LoreXaI/Revival-OS/blob/main/ui/phase4/observer.js)
 
 ## Come leggere stato e diagnostica
 
-Il browser aggiorna la telemetria a intervalli quando la scheda è visibile. Se una lettura fallisce, segnala che l’ultimo dato disponibile può essere obsoleto e mantiene l’ora del campione precedente. Una configurazione abilitata indica che la policy consente il servizio. La presenza di un listener, la disponibilità del volume e la prontezza dell’API sono osservazioni separate. Per esempio, aMule può avere il motore attivo mentre recupera l’API web e SFTP dati può avere una porta salvata mentre il servizio è fermo. [Aggiornamento della telemetria](https://github.com/LoreXaI/Revival-OS/blob/main/ui/phase4/observer.js#L1221-L1264) · [Stato SFTP](https://github.com/LoreXaI/Revival-OS/blob/main/ui/phase4/settings.js) · [Stato aMule](https://github.com/LoreXaI/Revival-OS/blob/main/apps/amule/revival-amule)
+La telemetria si aggiorna ogni 15 secondi nelle viste che la usano, quando la scheda è visibile. Dopo un errore il browser indica l’ultima ricezione riuscita e dirada i tentativi automatici. L’età SMART appartiene al campione del singolo disco. In **Interfacce e traffico** le velocità derivano dalla differenza fra due campioni validi. Una configurazione abilitata indica che la policy consente il servizio. La presenza di un listener, la disponibilità del volume e la prontezza dell’API sono osservazioni separate. Per esempio, aMule può avere il motore attivo mentre recupera l’API web e SFTP dati può avere una porta salvata mentre il servizio è fermo. [Telemetria](https://github.com/LoreXaI/Revival-OS/blob/main/ui/phase4/observer.js) · [Stato SFTP](https://github.com/LoreXaI/Revival-OS/blob/main/ui/phase4/settings.js) · [Stato aMule](https://github.com/LoreXaI/Revival-OS/blob/main/apps/amule/revival-amule)
 
 **Eventi storage** presenta le 32 voci più recenti di un registro limitato a 48. La presa visione di un avviso riguarda l’episodio attivo. **Svuota storico** usa la revisione visualizzata e lascia consultabili gli avvisi attivi, le prese visione e le serie SMART. **Log e diagnostica** legge il registro di sistema. **Nascondi righe già viste** avanza il cursore della vista, preservando il registro originale. [Registro storage](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/storage-events/README.md) · [Vista dei log](https://github.com/LoreXaI/Revival-OS/blob/main/ui/phase4/observer.html#L905-L926) · [Cursore del registro](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/config/revivalctl.c#L769-L827)
 
