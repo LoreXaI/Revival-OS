@@ -54,6 +54,9 @@ def stage(root, work, web_stage=None):
         "set_inode_field /usr/libexec/revival/network-native mode 0100755\n"
         "rm /usr/lib/revival/service-recovery.sh\n"
         f"write {HERE / 'service-recovery.sh'} /usr/lib/revival/service-recovery.sh\n"
+        "rm /usr/sbin/revival-supervise\n"
+        f"write {HERE / 'revival-supervise'} /usr/sbin/revival-supervise\n"
+        "set_inode_field /usr/sbin/revival-supervise mode 0100755\n"
         f"write {HERE / 'revival-raid-read-write'} {RAID_COMMAND}\n"
         f"set_inode_field {RAID_COMMAND} mode 0100755\n"
         "rm /usr/sbin/revival-thermal\n"
@@ -118,15 +121,22 @@ def verify_guest(guest, web_stage=False):
     shell(guest, f"chroot {RUNTIME}/jail /bin/su -s /bin/sh revival -c '"
           f"printf allowed >{DATA}/allowed/probe && ! (printf escaped >{DATA}/unrelated/probe) 2>/dev/null' && "
           f"grep -qx allowed {DATA}/allowed/probe && test ! -e {DATA}/unrelated/probe")
-    shell(guest, "if [ -x /usr/sbin/revival-supervise ]; then /usr/sbin/revival-supervise maintenance; fi")
+    md = "/sys/class/block/md0/md"
+    shell(guest, f"cd {md} && grep -Fx max sync_max && echo 2048 >sync_max && "
+          "old=$(pidof rtorrent) && echo check >sync_action && grep -Fx check sync_action && "
+          f"{SERVICE} status && test \"$(pidof rtorrent)\" = \"$old\" && cd /")
+    shell(guest, "/usr/sbin/revival-supervise maintenance")
     shell(guest, f"old=$(pidof rtorrent) && kill -KILL \"$old\" && "
           f"for attempt in 1 2 3 4 5; do test -e {RUNTIME}/managed.pid || break; sleep 1; done; "
-          f"test ! -e {RUNTIME}/managed.pid && {{ if [ -x /usr/sbin/revival-supervise ]; then "
+          f"test ! -e {RUNTIME}/managed.pid && "
           "/usr/sbin/revival-supervise check && ! pidof rtorrent && /usr/sbin/revival-supervise resume && "
-          "/usr/sbin/revival-supervise status | grep -Fx rtorrent=retry-started; "
-          f"else result=0; {SERVICE} recover || result=$?; test \"$result\" = 10; fi; }} && "
+          "/usr/sbin/revival-supervise status | grep -Fx raid=checking && "
+          f"! pidof rtorrent && test ! -e {RUNTIME}/recovery-attempts && ! {SERVICE} start && "
+          f"cd {md} && echo idle >sync_action && echo max >sync_max && cd / && "
+          "/usr/sbin/revival-supervise check && /usr/sbin/revival-supervise status | grep -Fx rtorrent=retry-started && "
           f"{SERVICE} status && test \"$(pidof rtorrent)\" != \"$old\" && "
           f"test \"$(cat {RUNTIME}/recovery-attempts)\" = 1 && {RAID_COMMAND} status")
+    print("PASS live rTorrent status during an MD check and crash recovery deferred until idle")
     shell(guest, f"{SERVICE} stop && result=0 && {{ {SERVICE} recover || result=$?; }} && "
           f"test \"$result\" = 3 && ! pidof rtorrent && {SERVICE} start && {SERVICE} status")
     shell(guest, f"rm {OPT_IN} && {SERVICE} stop && {SERVICE} stop && ! {SERVICE} status && ! pidof rtorrent && "
