@@ -24,7 +24,7 @@
   --rail: #edf2f5;
   --panel: #fff;
   --line: #cdd9e0;
-  --control-line: #7d8f9b;
+  --control-line: #7b8d99;
   --fg: #172431;
   --muted: #526372;
   --accent: #126a57;
@@ -81,6 +81,7 @@
 #observer-role, #native-session-user { display: block; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
 #console-menu #native-session-actions { display: grid; gap: 8px; }
 .revival-dashboard :is(.button, select, input:not([type="checkbox"]):not([type="radio"])) { border-color: var(--control-line); }
+.revival-dashboard .button { transition-property: background, border-color; }
 .revival-dashboard :is(a, button, summary, select, input, [tabindex]):focus-visible {
   outline: 2px solid var(--accent); outline-offset: 3px;
 }
