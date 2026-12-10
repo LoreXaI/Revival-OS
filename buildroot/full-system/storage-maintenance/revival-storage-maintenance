@@ -577,8 +577,18 @@ check_observer_owner() {
 check_observer_running() {
     check_observer_owner && /usr/libexec/revival/storage-maintenance-md running "$runtime/md-observation" 8>&- 9>&-
 }
+check_completion() {
+    local result sectors extra observation="$runtime/md-observation"
+    check_observer_owner && private_file "$observation" &&
+        read -r result sectors extra < "$observation" && [ -z "$extra" ] && number "$sectors" || return 1
+    case "$result:$sectors" in
+        mismatch:0) return 1 ;;
+        passed:0|mismatch:*) printf '%s %s\n' "$result" "$sectors" ;;
+        *) return 1 ;;
+    esac
+}
 poll_check() {
-    local sync result sectors extra observation="$runtime/md-observation"
+    local sync completion
     sync=$(read_attribute "$md/sync_action")
     if [ "$phase" = intent ]; then
         if [ "$sync" = check ]; then publish deferred "$job" busy; else finish unverified; fi
@@ -589,14 +599,9 @@ poll_check() {
             if check_observer_running; then publish running "$job"; else publish deferred "$job" unsupported; fi
             ;;
         idle)
-            if check_observer_owner && private_file "$observation" && read -r result sectors extra < "$observation"; then
-                if [ -z "$extra" ] && number "$sectors"; then
-                    case "$result:$sectors" in
-                        passed:0) finish passed 0; return ;;
-                        mismatch:0) ;;
-                        mismatch:*) finish mismatch "$sectors"; return ;;
-                    esac
-                fi
+            if completion=$(check_completion); then
+                finish "${completion% *}" "${completion#* }"
+                return
             elif check_observer_running; then
                 publish running "$job"
                 return
@@ -608,7 +613,7 @@ poll_check() {
     esac
 }
 stop_scheduler() {
-    local sync=''
+    local sync='' completion
     if raid_identity; then sync=$(read_attribute "$md/sync_action"); fi
     if [ ! -e "$journal/active" ] && [ ! -L "$journal/active" ]; then
         [ "$sync" != check ]
@@ -616,6 +621,11 @@ stop_scheduler() {
     fi
     private_dir "$journal" && load_active && load_plan "$job" || return 1
     if resume_finished; then finish "$p_attempt" "$p_attempt_sectors"; return; fi
+    if [ "$job:$phase:$old_boot:$sync" = "raid-check:running:$boot:idle" ] &&
+        same_topology && completion=$(check_completion); then
+        finish "${completion% *}" "${completion#* }"
+        return
+    fi
     if [ "$job" = raid-check ] && [ "$old_boot" = "$boot" ] &&
         [ "$sync" = check ]; then
         # Do not stop an unrelated resync, repair or a check on a replacement

@@ -434,8 +434,10 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
     write(md / "sync_completed", "100 / 100\n")
     assert tick()["status"] == "running"
     raid_complete(witnessed=True)
-    raid = job(tick(), "raid-check")
-    assert raid["state"] == "scheduled" and raid["last_success"] == wall and raid["due"] is None, raid
+    stopped = tick("stop")
+    assert stopped["status"] == "disabled" and stopped["last"]["result"] == "passed", stopped
+    raid = job(tick("start"), "raid-check")
+    assert raid["state"] == "scheduled" and raid["last_success"] == stopped["last"]["time"] and raid["due"] is None, raid
     assert raid["last_verified"]["due"] == original_due, raid
     clock("2027-04-05T06:10:00")
     assert tick()["reason"] == "clock"
