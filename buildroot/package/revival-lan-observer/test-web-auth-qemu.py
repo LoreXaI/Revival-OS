@@ -56,7 +56,8 @@ def test(args, work):
     cert = work / "native-server.crt"
     headers = work / "response-headers"
 
-    def api(path, *, payload=None, cookie=None, foreign=False, certificate=False, alt=False, hostname=None, padding=0):
+    def api(path, *, payload=None, cookie=None, foreign=False, certificate=False, alt=False, hostname=None,
+            padding=0, raw=False):
         renumber = args.autonomous and not args.listener_trial
         tls_port = 9443 if alt and not renumber else 8443
         hostname = hostname or (SECOND_LAN if alt and renumber else LAN)
@@ -80,7 +81,24 @@ def test(args, work):
         if result.returncode:
             return 0, {}
         body, _, code = result.stdout.rpartition(b"\n")
+        if raw:
+            return int(code), body
         return int(code), json.loads(body) if body.startswith((b"{", b"[")) else {}
+
+    def verify_dashboard_assets(**connection):
+        if args.dashboard_public is None:
+            return
+        content_types = {".html": "text/html", ".js": "text/javascript", ".css": "text/css"}
+        assets = sorted(args.dashboard_public.iterdir())
+        assert {"index.html", "dashboard-assets.js", "view-sftp.html", "view-sftp.js"} <= {p.name for p in assets}
+        for asset in assets:
+            assert asset.is_file() and re.fullmatch(r"[a-z][a-z0-9-]*\.(html|js|css)", asset.name), asset.name
+            endpoint = "/" if asset.name == "index.html" else f"/{asset.name}"
+            code, received = api(endpoint, raw=True, **connection)
+            assert code == 200 and received == asset.read_bytes(), (endpoint, code)
+            expected = "content-type: " + content_types[asset.suffix]
+            assert expected in headers.read_text().lower(), (endpoint, expected)
+        print(f"PASS byte-identical dashboard assets over {'mTLS' if connection else 'native HTTPS'} ({len(assets)})")
 
     def login(password, *, username="admin", default=False, alt=False, administrator=True):
         status, body = api("/api/session?action=login", payload={"username": username, "password": password}, alt=alt)
@@ -762,6 +780,7 @@ fi
             assert pem
             cert.write_text(pem.group() + "\n")
             launch()
+            verify_dashboard_assets()
             if args.history_actions:
                 history_actions()
                 BASIC["stop"](guest)
@@ -820,6 +839,7 @@ fi
             assert api("/api/accounts", alt=True)[0] == 0
             assert api("/api/admin", alt=True)[0] == 0
             assert api("/api/session", alt=True, certificate=True)[0] == 404
+            verify_dashboard_assets(alt=True, certificate=True)
             current = login(password)
             assert api("/api/admin", cookie=current) == (200, {"result": "ok"})
             shell(guest, "mv /run/revival-accounts/published /run/revival-accounts/fixture-held")
@@ -915,6 +935,7 @@ if __name__ == "__main__":
                         help="also check the shared observer selection on an image that supports it")
     parser.add_argument("--history-actions", action="store_true",
                         help="focus on cookie authorization and scoped log and storage-history clearing")
+    parser.add_argument("--dashboard-public", type=Path, help="compare installed dashboard assets with a staged directory")
     args = parser.parse_args()
     args.autonomous = args.autonomous or args.listener_trial or args.tls_trial or args.native_ipv4 or args.observer_cycle
     if args.history_actions and (args.autonomous or args.files_samba or args.linked_samba):
