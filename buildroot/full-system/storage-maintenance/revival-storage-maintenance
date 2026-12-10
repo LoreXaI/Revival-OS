@@ -68,17 +68,20 @@ else
 fi
 
 last=null missed=null next=null next_job=null deadline=null queue=
+legacy_job= legacy_result= legacy_time=0 legacy_sectors=- missed_job= missed_time=0 missed_deadline=0 extra=
+active_job= active_due=0 render_plans=no clock_ready=no retry_delay=1800
 publish() {
-    local status=$1 job=${2:-} reason=${3:-} job_json=null reason_json=null temporary
+    local status=$1 job=${2:-} reason=${3:-} job_json=null reason_json=null temporary jobs_json
     [ -z "$job" ] || { job_name "$job" && job_json="\"$job\""; } || return 1
     case "$reason" in
         '') ;;
         standby|busy|network|load|identity|clock|policy|state|unsupported|readonly|stopping|settling|storage_layout|storage_protection) reason_json="\"$reason\"" ;;
         *) return 1 ;;
     esac
+    render_jobs "$status" "$job" "$reason" || jobs_json=
     temporary=$(mktemp "$runtime/status.XXXXXX") || return 1
-    if printf '{"schema":1,"status":"%s","job":%s,"last":%s,"reason":%s,"next":%s,"next_job":%s,"deadline":%s,"missed":%s,"queued":[%s]}\n' \
-        "$status" "$job_json" "$last" "$reason_json" "$next" "$next_job" "$deadline" "$missed" "$queue" > "$temporary" &&
+    if printf '{"schema":1,"status":"%s","job":%s,"last":%s,"reason":%s,"next":%s,"next_job":%s,"deadline":%s,"missed":%s,"queued":[%s],"jobs":[%s]}\n' \
+        "$status" "$job_json" "$last" "$reason_json" "$next" "$next_job" "$deadline" "$missed" "$queue" "$jobs_json" > "$temporary" &&
         chmod 0644 "$temporary" && mv -fT -- "$temporary" "$runtime/status.json"; then
         return 0
     fi
@@ -109,10 +112,10 @@ make_last() {
     last=$(printf '{"job":"%s","result":"%s","time":%s%s}' "$1" "$2" "$3" "$suffix")
 }
 load_last() {
-    local old_job result stamp sectors extra
+    local extra
     [ -e "$journal/last" ] || [ -L "$journal/last" ] || return 0
-    private_file "$journal/last" && read -r old_job result stamp sectors extra < "$journal/last" &&
-        [ -z "$extra" ] && make_last "$old_job" "$result" "$stamp" "$sectors"
+    private_file "$journal/last" && read -r legacy_job legacy_result legacy_time legacy_sectors extra < "$journal/last" &&
+        [ -z "$extra" ] && make_last "$legacy_job" "$legacy_result" "$legacy_time" "$legacy_sectors"
 }
 slot_name() {
     case "$1" in
@@ -126,24 +129,63 @@ current_boot() {
 
 # The durable intent exists before the first command to the array or disk.
 save_active() {
-    save_line "$journal/active" "$job $slot $boot $array_id $disk_id0 $disk_id1 $role $phase $started $evidence" &&
-        sync_journal && printf '%s\n' "$job" > "$runtime/active"
+    save_line "$journal/active" "$job $slot $boot $array_id $disk_id0 $disk_id1 $role $phase $started $evidence $started_uptime $due" &&
+        sync_journal && printf '%s\n' "$job" > "$runtime/active" || return 1
+    active_job=$job active_due=$due
 }
 load_active() {
     local extra
     private_file "$journal/active" &&
-        read -r job slot old_boot array_id disk_id0 disk_id1 role phase started evidence extra < "$journal/active" &&
+        read -r job slot old_boot array_id disk_id0 disk_id1 role phase started evidence started_uptime due extra < "$journal/active" &&
         [ -z "$extra" ] && job_name "$job" && slot_name "$slot" && current_boot "$old_boot" &&
         number "$array_id" && number "$disk_id0" && number "$disk_id1" && number "$started" || return 1
+    if [ "$started_uptime:$due" = : ]; then
+        started_uptime=- due=$((started - started % 3600))
+    fi
+    { [ "$started_uptime" = - ] || number "$started_uptime"; } && number "$due" || return 1
     case "$role:$phase:$evidence" in [01]:intent:no|[01]:running:yes|[01]:running:no|1:between:no) ;; *) return 1 ;; esac
     [ "$job" != raid-check ] || [ "$role" = 0 ]
 }
+clear_active() {
+    rm -f -- "$journal/active" && sync_journal && rm -f -- "$runtime/active" || return 1
+    active_job=
+}
+finished_key() {
+    attempt_key="$old_boot:$started_uptime"
+    if [ "$started_uptime" = - ]; then attempt_key="$old_boot:$started"; fi
+}
+resume_finished() {
+    load_plan "$job" || return 1
+    finished_key
+    [ "$p_finished" = "$attempt_key" ]
+}
 finish() {
-    local result=$1 sectors=${2:--}
-    save_line "$journal/last" "$job $result $stamp $sectors" &&
-        rm -f -- "$journal/active" && sync_journal &&
-        make_last "$job" "$result" "$stamp" "$sectors" &&
-        rm -f -- "$runtime/active" || return 1
+    local result=$1 sectors=${2:--} result_stamp=$stamp next_retry_at
+    load_plan "$job" || return 1
+    finished_key
+    if [ "$p_finished" = "$attempt_key" ]; then
+        result=$p_attempt sectors=$p_attempt_sectors result_stamp=$p_attempt_time
+    else
+        if [ "$job" != raid-check ] && [ "$old_boot" = "$boot" ] && [ "$phase" != between ]; then
+            record_member "$result" || return 1
+        fi
+        if [ "$p_due" = 0 ] && [ "$p_schedule" != disabled ]; then set_pending "$due" migration; fi
+        p_attempt=$result p_attempt_time=$stamp p_attempt_due=$due p_attempt_sectors=$sectors p_finished=$attempt_key
+        case "$result" in
+            passed|failed|mismatch)
+                p_verified=$result p_verified_time=$stamp p_verified_due=$due p_verified_sectors=$sectors
+                if [ "$result" = passed ]; then p_success=$stamp; clear_pending; fi
+                ;;
+            interrupted|unverified)
+                next_retry_at=$((uptime + retry_delay))
+                p_retries=$((p_retries + 1)) p_retry_boot=$boot p_retry_at=$next_retry_at
+                ;;
+        esac
+        if [ "$p_schedule" = disabled ]; then clear_pending; fi
+        write_plan "$job" || return 1
+    fi
+    save_line "$journal/last" "$job $result $result_stamp $sectors" &&
+        clear_active && make_last "$job" "$result" "$result_stamp" "$sectors" || return 1
     if [ "$sectors" != '-' ] && [ "$sectors" != 0 ]; then
         notice warning maintenance-mismatch "Verifica RAID con $sectors settori di mismatch."
     elif [ "$result" = failed ]; then
@@ -152,6 +194,13 @@ finish() {
         notice info maintenance-incomplete "Esito manutenzione $job non confermato."
     fi
     publish idle
+}
+smart_attempt_expired() {
+    if [ "$started_uptime" = - ]; then
+        [ "$stamp" -lt "$started" ] || [ "$((stamp - started))" -ge "$1" ]
+    else
+        [ "$uptime" -lt "$started_uptime" ] || [ "$((uptime - started_uptime))" -ge "$1" ]
+    fi
 }
 
 topology() {
@@ -562,7 +611,8 @@ stop_scheduler() {
         [ "$sync" != check ]
         return
     fi
-    private_dir "$journal" && load_active || return 1
+    private_dir "$journal" && load_active && load_plan "$job" || return 1
+    if resume_finished; then finish "$p_attempt" "$p_attempt_sectors"; return; fi
     if [ "$job" = raid-check ] && [ "$old_boot" = "$boot" ] &&
         [ "$sync" = check ]; then
         # Do not stop an unrelated resync, repair or a check on a replacement
@@ -578,118 +628,392 @@ stop_scheduler() {
     finish interrupted
 }
 
-seen_slot() {
-    local seen_file=$journal/seen-$1 previous
-    [ -e "$seen_file" ] || [ -L "$seen_file" ] || return 1
-    private_file "$seen_file" || return 0
-    previous=$(read_attribute "$seen_file")
-    slot_name "$previous" || return 0
-    # A clock correction must not repeat an earlier scheduled test.
-    [ "$2" = "$previous" ] || [ "$2" \< "$previous" ]
-}
 render_missed() {
     job_name "$1" && number "$2" && number "$3" || return 1
     missed=$(printf '{"job":"%s","time":%s,"deadline":%s}' "$1" "$2" "$3")
 }
 load_missed() {
-    local missed_job missed_time missed_deadline extra
     [ -e "$journal/missed" ] || [ -L "$journal/missed" ] || return 0
     private_file "$journal/missed" &&
         read -r missed_job missed_time missed_deadline extra < "$journal/missed" &&
         [ -z "$extra" ] && render_missed "$missed_job" "$missed_time" "$missed_deadline"
 }
-retire_wait() {
-    local name=$1 enabled=$2 schedule=$3 file=$journal/wait-$1 old_slot end extra format old_schedule
-    [ -e "$file" ] || [ -L "$file" ] || return 0
-    private_file "$file" && read -r old_slot end extra < "$file" &&
-        [ -z "$extra" ] && slot_name "$old_slot" && number "$end" || return 1
-    if [ "$enabled" != true ] || seen_slot "$name" "$old_slot"; then
-        rm -f -- "$file"
+job_policy() {
+    case "$1" in
+        smart-short) index=short order=1 enabled=$smart_short_enabled day=$smart_short_weekday at=$smart_short_hour soft_limit=172800 ;;
+        smart-long) index=long order=2 enabled=$smart_long_enabled day=$smart_long_day at=$smart_long_hour soft_limit=604800 ;;
+        raid-check) index=raid order=3 enabled=$raid_check_enabled day=$raid_check_day at=$raid_check_hour soft_limit=604800 ;;
+    esac
+    schedule=$day:$at
+    [ "$enabled" = true ] || schedule=disabled
+}
+appointments() {
+    local name=$1 reference=$2 day=$3 at=$4 wall_weekday year month current
+    local previous_year previous_month next_year next_month offset
+    if [ "$name" = smart-short ]; then
+        wall_weekday=$(date -u -d "@$reference" +%u) || return 1
+        offset=$(((wall_weekday - day + 7) % 7))
+        latest=$((reference - reference % 86400 - offset * 86400 + at * 3600))
+        if [ "$latest" -gt "$reference" ]; then latest=$((latest - 604800)); fi
+        future=$((latest + 604800))
         return
     fi
-    # Existing wait records store the UTC end time. A changed schedule must
-    # supersede that pending window without consuming the period.
-    format=+%d:%H
-    if [ "$name" = smart-short ]; then format=+%u:%H; fi
-    [ "$end" -ge 3600 ] || return 1
-    old_schedule=$(date -u -d "@$((end - 3600))" "$format") || return 1
-    if [ "$old_schedule" != "$schedule" ]; then
-        rm -f -- "$file"
-    elif [ "$stamp" -ge "$end" ]; then
-        save_line "$journal/missed" "$name $stamp $end" &&
-            save_line "$journal/seen-$name" "$old_slot" &&
-            rm -f -- "$file" && sync_journal && render_missed "$name" "$stamp" "$end" || return 1
-        notice warning maintenance-missed "Finestra manutenzione $name scaduta senza avvio."
+    current=$(date -u -d "@$reference" '+%Y %m') || return 1
+    read -r year month <<EOF_MONTH
+$current
+EOF_MONTH
+    month=${month#0}
+    current=$(date -u -d "$(printf '%04d-%02d-%02d %02d:00:00' "$year" "$month" "$day" "$at")" +%s) || return 1
+    number "$current" || return 1
+    if [ "$current" -gt "$reference" ]; then
+        previous_year=$year previous_month=$((month - 1))
+        if [ "$previous_month" = 0 ]; then previous_year=$((year - 1)) previous_month=12; fi
+        latest=$(date -u -d "$(printf '%04d-%02d-%02d %02d:00:00' "$previous_year" "$previous_month" "$day" "$at")" +%s) || return 1
+        future=$current
+    else
+        next_year=$year next_month=$((month + 1))
+        if [ "$next_month" = 13 ]; then next_year=$((year + 1)) next_month=1; fi
+        latest=$current
+        future=$(date -u -d "$(printf '%04d-%02d-%02d %02d:00:00' "$next_year" "$next_month" "$day" "$at")" +%s) || return 1
     fi
+    number "$latest" && number "$future"
 }
-observe_window() {
-    local name=$1 period=$2 beginning=$3 ending=$(( $3 + 3600 )) file=$journal/wait-$1
-    if [ "$stamp" -lt "$beginning" ] || [ "$stamp" -ge "$ending" ] || seen_slot "$name" "$period"; then return 0; fi
-    if [ ! -e "$file" ] && [ ! -L "$file" ]; then
-        save_line "$file" "$period $ending" && sync_journal || return 1
-    fi
-    # A newer retained slot can follow a backward clock correction.
-    [ "$(read_attribute "$file")" = "$period $ending" ] || return 0
-    queue="${queue:+$queue,}{\"job\":\"$name\",\"deadline\":$ending}"
-    if [ -z "$candidate" ] || [ "$ending" -lt "$deadline" ]; then
-        candidate=$name candidate_slot=$period deadline=$ending
-    fi
+
+# One record per job. The cursor accounts for all newer appointments that
+# have been coalesced into the oldest pending obligation.
+load_plan() {
+    local file=$journal/plan-$1 version extra value
+    p_schedule=unknown p_cursor=0 p_origin=activation p_due=0 p_source=- p_alert=0
+    p_retries=0 p_retry_boot=- p_retry_at=0 p_attempt=- p_attempt_time=0 p_attempt_due=0 p_attempt_sectors=-
+    p_finished=- p_verified=- p_verified_time=0 p_verified_due=0 p_verified_sectors=- p_success=0
+    [ -e "$file" ] || [ -L "$file" ] || return 0
+    private_file "$file" && read -r version p_schedule p_cursor p_origin p_due p_source p_alert \
+        p_retries p_retry_boot p_retry_at p_attempt p_attempt_time p_attempt_due p_attempt_sectors \
+        p_finished p_verified p_verified_time p_verified_due p_verified_sectors p_success extra < "$file" &&
+        [ "$version" = 1 ] && [ -z "$extra" ] || return 1
+    case "$p_schedule" in unknown|disabled|[1-9]:[0-9]|[1-9]:[12][0-9]|[12][0-9]:[0-9]|[12][0-9]:[12][0-9]) ;; *) return 1 ;; esac
+    case "$p_origin" in activation|migration|rescheduled) ;; *) return 1 ;; esac
+    case "$p_source" in -|migration|scheduled|recovered) ;; *) return 1 ;; esac
+    case "$p_alert:$p_retries" in [01]:[012]) ;; *) return 1 ;; esac
+    [ "$p_retry_boot" = - ] || current_boot "$p_retry_boot" || return 1
+    for value in "$p_cursor" "$p_due" "$p_retry_at" "$p_attempt_time" "$p_attempt_due" \
+        "$p_verified_time" "$p_verified_due" "$p_success"; do number "$value" || return 1; done
+    for value in "$p_attempt_sectors" "$p_verified_sectors"; do
+        [ "$value" = - ] || number "$value" || return 1
+    done
+    [ "$p_attempt" = - ] || [ "$p_attempt" = in_progress ] || result_name "$p_attempt" || return 1
+    case "$p_verified" in -|passed|failed|mismatch) ;; *) return 1 ;; esac
+    case "$p_finished" in -) ;; *:*)
+        current_boot "${p_finished%%:*}" && number "${p_finished#*:}" || return 1 ;;
+        *) return 1 ;;
+    esac
 }
-set_next() {
-    if number "$2" && [ "$2" -gt "$stamp" ] && { [ "$next" = null ] || [ "$2" -lt "$next" ]; }; then
-        next=$2 next_job="\"$1\""
-    fi
+plan_line() {
+    printf '%s\n' "1 $p_schedule $p_cursor $p_origin $p_due $p_source $p_alert $p_retries $p_retry_boot $p_retry_at $p_attempt $p_attempt_time $p_attempt_due $p_attempt_sectors $p_finished $p_verified $p_verified_time $p_verified_due $p_verified_sectors $p_success"
 }
-plan_weekly() {
-    [ "$smart_short_enabled" = true ] || return 0
-    local beginning offset next_week
-    offset=$(((smart_short_weekday - weekday + 7) % 7))
-    beginning=$((stamp - stamp % 86400 + offset * 86400 + smart_short_hour * 3600))
-    if [ "$offset" = 0 ]; then observe_window smart-short "$week" "$beginning" || return 1; fi
-    next_week=$(date -u -d "@$beginning" +%G-%V) || return 1
-    if [ "$beginning" -le "$stamp" ] || seen_slot smart-short "$next_week"; then
-        beginning=$((beginning + 604800))
-    fi
-    set_next smart-short "$beginning"
+write_plan() {
+    save_line "$journal/plan-$1" "$(plan_line)" && sync_journal
 }
-plan_monthly() {
-    local name=$1 enabled=$2 day=$3 hour=$4 beginning month_index
-    [ "$enabled" = true ] || return 0
-    beginning=$(date -u -d "$month-$(printf '%02d' "$day") $(printf '%02d' "$hour"):00:00" +%s) || return 1
-    number "$beginning" || return 1
-    observe_window "$name" "$month" "$beginning" || return 1
-    if [ "$beginning" -le "$stamp" ] || seen_slot "$name" "$month"; then
-        month_index=${month#*-}
-        month_index=${month_index#0}
-        local next_year=$year
-        if [ "$month_index" = 12 ]; then
-            next_year=$((year + 1)) month_index=1
-        else
-            month_index=$((month_index + 1))
+clear_pending() {
+    p_due=0 p_source=- p_alert=0 p_retries=0 p_retry_boot=- p_retry_at=0
+}
+set_pending() {
+    clear_pending
+    p_due=$1 p_source=$2
+}
+
+legacy_cursor() {
+    local name=$1 period=$2 year=${2%-*} index=${2#*-} january weekday
+    index=${index#0}
+    if [ "$name" != smart-short ]; then
+        [ "$index" -ge 1 ] && [ "$index" -le 12 ] || return 1
+        date -u -d "$period-$(printf '%02d %02d' "$day" "$at"):00:00" +%s
+        return
+    fi
+    [ "$index" -ge 1 ] && [ "$index" -le 53 ] || return 1
+    january=$(date -u -d "$year-01-04 00:00:00" +%s) || return 1
+    weekday=$(date -u -d "@$january" +%u) || return 1
+    # ISO week 1 is the week containing 4 January.
+    printf '%s\n' "$((january + (day - weekday) * 86400 + (index - 1) * 604800 + at * 3600))"
+}
+# A legacy marker alone says only that the period was consumed. Waiting,
+# missed and active records contain an actual obligation we can carry forward.
+migrate_plan() {
+    local name=$1 file=$journal/wait-$1 seen=$journal/seen-$1 old_slot end extra observed=0 previous consumed
+    if [ -e "$seen" ] || [ -L "$seen" ]; then
+        private_file "$seen" || return 1
+        previous=$(read_attribute "$seen")
+        slot_name "$previous" || return 1
+        consumed=$(legacy_cursor "$name" "$previous") && number "$consumed" || return 1
+        if [ "$consumed" -gt "$p_cursor" ]; then p_cursor=$consumed; fi
+        p_origin=migration
+    fi
+    if [ -e "$file" ] || [ -L "$file" ]; then
+        private_file "$file" && read -r old_slot end extra < "$file" && [ -z "$extra" ] &&
+            slot_name "$old_slot" && number "$end" && [ "$end" -ge 3600 ] || return 1
+        observed=$((end - 3600)) p_origin=migration
+    fi
+    if [ "$missed_job" = "$name" ] && [ "$missed_deadline" -ge 3600 ] &&
+        { [ "$legacy_job" != "$name" ] || [ "$legacy_time" -lt "$missed_deadline" ]; }; then
+        if [ "$observed" = 0 ]; then observed=$((missed_deadline - 3600)); fi
+        p_origin=migration
+    fi
+    if [ "$legacy_job" = "$name" ] && [ "$p_attempt" = - ]; then
+        p_origin=migration
+        p_attempt=$legacy_result p_attempt_time=$legacy_time p_attempt_sectors=$legacy_sectors
+        case "$legacy_result" in
+            passed|mismatch)
+                p_verified=$legacy_result p_verified_time=$legacy_time p_verified_sectors=$legacy_sectors
+                if [ "$legacy_result" = passed ]; then p_success=$legacy_time; fi
+                ;;
+        esac
+    fi
+    if [ "$active_job" = "$name" ]; then
+        observed=$active_due p_origin=migration
+    fi
+    if [ "$p_due" != 0 ]; then return 0; fi
+    if [ "$observed" != 0 ]; then set_pending "$observed" migration; fi
+}
+pending_attention() {
+    [ "$p_due" != 0 ] && [ "$p_attempt_due" = "$p_due" ] || return 1
+    case "$p_attempt" in
+        failed|mismatch) return 0 ;;
+        interrupted|unverified) [ "$p_retries" = 2 ] ;;
+        *) return 1 ;;
+    esac
+}
+queue_reason() {
+    job_policy "$1"
+    # index is set by job_policy from the three fixed job names.
+    eval "observed_$index=\$2"
+}
+plan_job() {
+    local name=$1 previous boundary source alerts=0
+    job_policy "$name"
+    load_plan "$name" || return 1
+    previous=$(plan_line)
+    if [ "$p_schedule" = unknown ]; then migrate_plan "$name" || return 1; fi
+    if [ "$clock_ready" = yes ]; then
+        if [ "$p_schedule" != "$schedule" ]; then
+            case "$p_schedule:$schedule" in
+                unknown:*) ;;
+                disabled:*) p_origin=activation ;;
+                *:disabled) ;;
+                *) p_origin=rescheduled ;;
+            esac
+            p_schedule=$schedule
+            if [ "$stamp" -gt "$p_cursor" ]; then p_cursor=$stamp; fi
+            if [ "$enabled" = false ] && [ "$active_job" != "$name" ]; then clear_pending; fi
+        elif [ "$enabled" = true ]; then
+            appointments "$name" "$stamp" "$day" "$at" || return 1
+            if [ "$latest" -gt "$p_cursor" ]; then
+                p_cursor=$latest
+                if [ "$p_due" = 0 ] || pending_attention; then
+                    source=scheduled
+                    if [ "$stamp" -ge "$((latest + 3600))" ]; then source=recovered; fi
+                    set_pending "$latest" "$source"
+                fi
+            fi
         fi
-        beginning=$(date -u -d "$next_year-$(printf '%02d-%02d %02d' "$month_index" "$day" "$hour"):00:00" +%s) ||
-            return 1
+        if [ "$enabled" = true ] && [ "$p_due" != 0 ] && [ "$p_alert" = 0 ] &&
+            [ "$stamp" -ge "$((p_due + soft_limit))" ]; then
+            p_alert=1 alerts=1
+        fi
     fi
-    set_next "$name" "$beginning"
+    # Migrate observed evidence before boot recovery can replace legacy last.
+    if [ "$previous" != "$(plan_line)" ]; then write_plan "$name" || return 1; fi
+    if [ "$alerts" = 1 ]; then
+        boundary=$((p_due + soft_limit))
+        save_line "$journal/missed" "$name $stamp $boundary" && sync_journal &&
+            render_missed "$name" "$stamp" "$boundary" || return 1
+        notice warning maintenance-missed "Manutenzione storage $name ancora in attesa oltre la soglia prevista."
+    fi
+    future=null
+    if [ "$enabled" = true ]; then
+        boundary=$stamp
+        if [ "$p_cursor" -gt "$boundary" ]; then boundary=$p_cursor; fi
+        appointments "$name" "$boundary" "$day" "$at" || return 1
+        if [ "$next" = null ] || [ "$future" -lt "$next" ]; then next=$future next_job="\"$name\""; fi
+    fi
+    eval "appointment_$index=\$future"
+    if [ "$clock_ready" != yes ] || [ "$enabled" != true ] || [ "$p_due" = 0 ] ||
+        [ "$active_job" = "$name" ] || pending_attention; then return 0; fi
+    if [ "$stamp" -lt "$p_due" ]; then queue_reason "$name" clock; return 0; fi
+    if retry_remaining; then return 0; fi
+    candidates="$candidates$(printf '%s %s %s\n' "$p_due" "$order" "$name")
+"
+}
+retry_remaining() {
+    [ "$p_retries" = 1 ] && [ "$p_attempt_due" = "$p_due" ] || return 1
+    local target=$retry_delay
+    if [ "$p_retry_boot" = "$boot" ]; then target=$p_retry_at; fi
+    [ "$uptime" -lt "$target" ] || return 1
+    remaining=$((target - uptime))
+}
+
+# A clock step must settle before advancing the durable calendar cursor.
+# Runtime anchors are discarded across boots and during clock corrections.
+observe_clock() {
+    local file=$runtime/clock old_boot old_uptime old_stamp extra difference
+    clock_ready=no
+    if private_file "$file" && read -r old_boot old_uptime old_stamp extra < "$file" &&
+        [ -z "$extra" ] && [ "$old_boot" = "$boot" ] && number "$old_uptime" &&
+        number "$old_stamp" && [ "$uptime" -ge "$old_uptime" ]; then
+        difference=$((stamp - old_stamp - uptime + old_uptime))
+        if [ "$difference" -ge -60 ] && [ "$difference" -le 60 ]; then clock_ready=yes; fi
+    fi
+    if [ "$clock_ready" = no ]; then rm -f -- "$runtime"/quiet-*; fi
+    printf '%s %s %s\n' "$boot" "$uptime" "$stamp" > "$file"
 }
 ready_after_quiet() {
-    local old_job old_slot old_deadline quiet_since extra file=$runtime/quiet
-    if private_file "$file" && read -r old_job old_slot old_deadline quiet_since extra < "$file" &&
-        [ -z "$extra" ] && [ "$old_job:$old_slot:$old_deadline" = "$job:$slot:$deadline" ] &&
+    local identity="$boot:$array_id:$disk_id0:$disk_id1" old_id old_due quiet_since extra file=$runtime/quiet-$job
+    if private_file "$file" && read -r old_id old_due quiet_since extra < "$file" &&
+        [ -z "$extra" ] && [ "$old_id:$old_due" = "$identity:$due" ] &&
         number "$quiet_since" && [ "$uptime" -ge "$quiet_since" ]; then
         [ "$((uptime - quiet_since))" -ge 300 ]
     else
-        printf '%s %s %s %s\n' "$job" "$slot" "$deadline" "$uptime" > "$file" || return 1
+        printf '%s %s %s\n' "$identity" "$due" "$uptime" > "$file" || return 1
         return 1
     fi
 }
 
+json_time() {
+    if [ "$1" = 0 ]; then printf null; else printf '%s' "$1"; fi
+}
+render_result() {
+    local result=$1 time=$2 due=$3 sectors=$4 size=''
+    if [ "$result" = - ]; then printf null; return; fi
+    if [ "$sectors" != - ]; then size=",\"mismatches\":$sectors"; fi
+    printf '{"result":"%s","time":%s,"due":%s%s}' "$result" "$time" "$(json_time "$due")" "$size"
+}
+render_active_progress() {
+    local completed separator total extra
+    if [ "$phase" = running ] && [ "$(read_attribute "$md/sync_action")" = check ] &&
+        [ -r "$md/sync_completed" ] && read -r completed separator total extra < "$md/sync_completed" &&
+        [ "$separator" = / ] && [ -z "$extra" ] && number "$completed" && number "$total" &&
+        [ "$total" -gt 0 ] && [ "$completed" -le "$total" ]; then
+        printf '{"completed":%s,"total":%s}' "$completed" "$total"
+    else
+        printf null
+    fi
+}
+render_job() {
+    local name=$1 status=$2 owner=${3:-} guard=${4:-} mode=scheduled why=null preferred=null overdue_at=null overdue=false
+    local retry=null appointment progress=null members=null last_attempt last_verified first second
+    job_policy "$name"
+    load_plan "$name" || return 1
+    eval "why=\${observed_$index:-null} appointment=\${appointment_$index:-null}"
+    if [ "$p_due" != 0 ]; then
+        preferred=$((p_due + 3600)) overdue_at=$((p_due + soft_limit))
+        if [ "$stamp" -ge "$overdue_at" ]; then overdue=true; fi
+    fi
+    if [ "$enabled" = false ]; then
+        mode=disabled
+    elif [ "$active_job" = "$name" ]; then
+        mode=running
+        if [ -n "$guard" ] && [ "$owner" = "$name" ]; then why=$guard; fi
+    elif [ "$p_due" = 0 ]; then
+        why=$p_origin
+    elif pending_attention; then
+        mode=attention
+        case "$p_attempt" in failed|mismatch) why=$p_attempt ;; *) why=retry_exhausted ;; esac
+    elif retry_remaining; then
+        mode=retry_wait why=retry_cooldown retry=$((stamp + remaining))
+    else
+        mode=pending
+        if [ "$why" = null ]; then why=$p_source; fi
+        case "$why" in
+            settling) retry=$((stamp + 300)) ;;
+            busy|network|load|standby|unsupported|readonly|storage_layout|storage_protection|identity|clock) ;;
+            *) if [ "$clock_ready" = yes ]; then retry=$((stamp + 300)); fi ;;
+        esac
+    fi
+    if [ "$clock_ready" != yes ] && [ "$enabled" = true ] && [ "$mode" != running ] && [ "$mode" != attention ]; then why=clock; fi
+    if [ "$why" != null ] && [ "$why" != - ]; then why="\"$why\""; else why=null; fi
+    last_attempt=$(render_result "$p_attempt" "$p_attempt_time" "$p_attempt_due" "$p_attempt_sectors")
+    last_verified=$(render_result "$p_verified" "$p_verified_time" "$p_verified_due" "$p_verified_sectors")
+    if [ "$active_job" = "$name" ]; then
+        last_attempt=$(render_result in_progress "$started" "$active_due" -)
+        if [ "$name" = raid-check ] && [ "$status" = running ]; then progress=$(render_active_progress); fi
+    fi
+    if [ "$name" != raid-check ]; then
+        local result_due=$p_due
+        if [ "$result_due" = 0 ]; then result_due=$p_attempt_due; fi
+        if load_members "$name" && [ "$member_due" = "$result_due" ] &&
+            { [ "$p_due" = 0 ] || [ "$member_boot" = "$boot" ]; }; then
+            first=$member_first second=$member_second
+            if [ "$active_job" = "$name" ]; then
+                if [ "$role" = 1 ]; then second=in_progress; else first=in_progress second=-; fi
+            fi
+        elif [ "$active_job" = "$name" ]; then
+            first=in_progress second=-
+            if [ "$role" = 1 ]; then first=passed second=in_progress; fi
+        else
+            first=- second=-
+        fi
+        if [ "$first:$second" != -:- ]; then
+            local done=0
+            [ "$first" != passed ] || done=1
+            [ "$second" != passed ] || done=$((done + 1))
+            progress="{\"completed\":$done,\"total\":2}"
+            members=$(printf '[%s,%s]' "$(json_member "$first")" "$(json_member "$second")")
+        fi
+    fi
+    printf '{"job":"%s","enabled":%s,"state":"%s","reason":%s,"due":%s,"preferred_until":%s,"overdue_at":%s,"overdue":%s,"next_appointment":%s,"next_retry":%s,"last_attempt":%s,"last_verified":%s,"last_success":%s,"progress":%s,"members":%s}' \
+        "$name" "$enabled" "$mode" "$why" "$(json_time "$p_due")" "$preferred" "$overdue_at" "$overdue" \
+        "$appointment" "$retry" "$last_attempt" "$last_verified" "$(json_time "$p_success")" "$progress" "$members"
+}
+json_member() {
+    if [ "$1" = - ]; then printf null; else printf '"%s"' "$1"; fi
+}
+render_jobs() {
+    local name row
+    jobs_json=
+    [ "$render_plans" = yes ] || return 0
+    for name in smart-short smart-long raid-check; do
+        row=$(render_job "$name" "$@") || return 1
+        jobs_json="${jobs_json:+$jobs_json,}$row"
+    done
+}
+
+load_members() {
+    local file=$journal/members-$1 extra result
+    private_file "$file" && read -r member_due member_boot member_array member_id0 member_id1 \
+        member_first member_second extra < "$file" && [ -z "$extra" ] && current_boot "$member_boot" || return 1
+    number "$member_due" && number "$member_array" && number "$member_id0" && number "$member_id1" || return 1
+    for result in "$member_first" "$member_second"; do
+        [ "$result" = - ] || result_name "$result" || return 1
+    done
+}
+matching_members() {
+    load_members "$job" &&
+        [ "$member_due:$member_boot:$member_array:$member_id0:$member_id1" = "$due:$boot:$array_id:$disk_id0:$disk_id1" ]
+}
+record_member() {
+    local result=$1 first=- second=-
+    if matching_members; then first=$member_first second=$member_second; fi
+    if [ "$role" = 0 ]; then first=$result second=-; else second=$result; fi
+    save_line "$journal/members-$job" "$due $boot $array_id $disk_id0 $disk_id1 $first $second"
+}
+park_smart() {
+    role=0
+    record_member passed && load_plan "$job" || return 1
+    p_attempt=in_progress p_attempt_time=$started p_attempt_due=$due p_attempt_sectors=-
+    if [ "$p_schedule" = disabled ]; then clear_pending; fi
+    write_plan "$job" && clear_active || return 1
+    rm -f -- "$runtime/quiet-$job"
+    queue_reason "$job" settling
+    publish deferred "$job" settling
+}
+
 current_boot "$(read_attribute "$proc/sys/kernel/random/boot_id")" || { publish error '' identity; exit 1; }
 boot=$(read_attribute "$proc/sys/kernel/random/boot_id")
-clock=$(date -u '+%Y %G-%V %Y-%m %u %d %H %s')
-read -r year week month weekday monthday hour stamp extra <<EOF_CLOCK
+clock=$(date -u '+%Y %s')
+read -r year stamp extra <<EOF_CLOCK
 $clock
 EOF_CLOCK
+uptime=0
+if read -r elapsed idle_time < "$proc/uptime" && number "${elapsed%%.*}"; then uptime=${elapsed%%.*}; fi
 if [ "$action" != stop ]; then
     hold=$state/storage-layout-hold
     if [ -e "$hold" ] || [ -L "$hold" ]; then
@@ -700,16 +1024,15 @@ if [ "$action" != stop ]; then
         publish error '' policy
         exit 0
     fi
-    read -r uptime idle_time < "$proc/uptime" || { publish deferred '' clock; exit 0; }
-    uptime=${uptime%%.*}
-    number "$uptime" || { publish deferred '' clock; exit 0; }
     if [ ! -e "$journal" ] && [ ! -L "$journal" ] &&
         [ "$smart_short_enabled:$smart_long_enabled:$raid_check_enabled" = false:false:false ]; then
+        render_plans=yes
         publish disabled
         exit 0
     fi
-    [ -z "$extra" ] && number "$year" && [ "$year" -ge 2024 ] && slot_name "$week" &&
-        slot_name "$month" && number "$weekday" && number "$stamp" || { publish deferred '' clock; exit 0; }
+    [ -z "$extra" ] && number "$year" && [ "$year" -ge 2024 ] && number "$stamp" &&
+        [ "$uptime" -gt 0 ] || { publish deferred '' clock; exit 0; }
+    observe_clock || { publish error '' state; exit 1; }
 elif [ ! -e "$journal" ] && [ ! -L "$journal" ]; then
     exec 9>"$run/revival-raid-startup.lock"
     flock -n 9 || { publish deferred '' busy; exit 1; }
@@ -736,23 +1059,42 @@ if [ "$action" = stop ]; then
     publish disabled '' stopping
     exit 0
 fi
-candidate= candidate_slot=
-retire_wait raid-check "$raid_check_enabled" "$(printf '%02d:%02d' "$raid_check_day" "$raid_check_hour")" &&
-    retire_wait smart-long "$smart_long_enabled" "$(printf '%02d:%02d' "$smart_long_day" "$smart_long_hour")" &&
-    retire_wait smart-short "$smart_short_enabled" "$(printf '%d:%02d' "$smart_short_weekday" "$smart_short_hour")" &&
-    plan_weekly &&
-    plan_monthly smart-long "$smart_long_enabled" "$smart_long_day" "$smart_long_hour" &&
-    plan_monthly raid-check "$raid_check_enabled" "$raid_check_day" "$raid_check_hour" || { publish error '' state; exit 1; }
-active=no
 if [ -e "$journal/active" ] || [ -L "$journal/active" ]; then
-    active=yes
-    deadline=null
-    load_active || { publish error '' state; exit 1; }
-else
-    job=$candidate slot=$candidate_slot
+    load_active && load_plan "$job" || { publish error '' state; exit 1; }
+    active_job=$job active_due=$due
+    if resume_finished; then finish "$p_attempt" "$p_attempt_sectors"; exit; fi
 fi
-if [ -z "$job" ]; then
-    rm -f -- "$runtime/quiet"
+candidates=
+plan_job smart-short && plan_job smart-long && plan_job raid-check || { publish error '' state; exit 1; }
+render_plans=yes
+if [ -n "$candidates" ]; then
+    candidates=$(printf '%s' "$candidates" | sort -n)
+    while read -r due_at order name; do
+        queue="${queue:+$queue,}{\"job\":\"$name\",\"deadline\":$((due_at + 3600))}"
+    done <<EOF_QUEUE
+$candidates
+EOF_QUEUE
+fi
+if [ -n "$active_job" ]; then
+    # The lock also protects the identity recheck before further native work.
+    lock_storage || { publish deferred "$job" busy; exit 0; }
+    if [ -e "$hold" ] || [ -L "$hold" ]; then publish deferred '' storage_layout; exit 0; fi
+    if [ "$old_boot" != "$boot" ] || ! same_topology; then
+        finish interrupted
+    elif [ "$job" = raid-check ]; then
+        poll_check
+    elif [ "$(read_attribute "$md/sync_action")" != idle ]; then
+        publish deferred "$job" busy
+    elif [ "$phase" = between ]; then
+        # Convert the old representation which held the active slot between members.
+        park_smart
+    else
+        poll_smart
+    fi
+    exit
+fi
+if [ "$clock_ready" = no ]; then publish deferred '' clock; exit 0; fi
+if [ -z "$candidates" ]; then
     if [ "$smart_short_enabled:$smart_long_enabled:$raid_check_enabled" = false:false:false ]; then
         publish disabled
     else
@@ -760,36 +1102,55 @@ if [ -z "$job" ]; then
     fi
     exit 0
 fi
-# A short observation may hold this lock. It is not a sample of busy disks.
-lock_storage || { publish deferred "$job" busy; exit 0; }
-if [ -e "$hold" ] || [ -L "$hold" ]; then publish deferred '' storage_layout; exit 0; fi
-if [ "$active" = yes ]; then
-    if [ "$old_boot" != "$boot" ] || ! same_topology; then
-        finish interrupted
-    elif [ "$job" = raid-check ]; then
-        poll_check
-    elif [ "$(read_attribute "$md/sync_action")" != idle ]; then
-        publish deferred "$job" busy
-    else
-        poll_smart
-    fi
-    exit
-fi
 
-defer_admission() {
-    rm -f -- "$runtime/quiet"
-    publish deferred "$job" "$1"
+# An unavailable oldest job must leave the slot available for all younger jobs.
+# Holding the startup lock is neither a quiet sample nor a busy-disk sample.
+read -r oldest_due oldest_order oldest <<EOF_OLDEST
+$candidates
+EOF_OLDEST
+if [ "$stamp" -lt "$((oldest_due + 3600))" ]; then deadline=$((oldest_due + 3600)); fi
+if ! lock_storage; then
+    while read -r due_at order name; do queue_reason "$name" busy; done <<EOF_LOCKED
+$candidates
+EOF_LOCKED
+    publish deferred "$oldest" busy
     exit 0
+fi
+if [ -e "$hold" ] || [ -L "$hold" ]; then publish deferred '' storage_layout; exit 0; fi
+
+admission_reason() {
+    reason=identity
+    topology || return 1
+    array_id=$current_array disk_id0=$id0 disk_id1=$id1
+    preflight || return 1
+    if [ "$job" = raid-check ]; then
+        if ! array_writable; then reason=readonly; return 1; fi
+        if ! full_check_range; then reason=unsupported; return 1; fi
+    fi
+    check_members smart_status
 }
-if ! topology; then defer_admission identity; fi
-array_id=$current_array disk_id0=$id0 disk_id1=$id1
-if ! preflight; then defer_admission "$reason"; fi
-if [ "$job" = raid-check ] && ! array_writable; then defer_admission readonly; fi
-if [ "$job" = raid-check ] && ! full_check_range; then defer_admission unsupported; fi
-if ! ready_after_quiet; then publish deferred "$job" settling; exit 0; fi
-if [ "$job" != raid-check ] && ! check_members smart_status; then defer_admission "$reason"; fi
-save_line "$journal/seen-$job" "$slot"
-rm -f -- "$journal/wait-$job" "$runtime/quiet"
-deadline=null
-role=0 started=$stamp
+oldest_reason=
+while read -r due order job; do
+    if ! admission_reason; then
+        rm -f -- "$runtime/quiet-$job"
+    elif ! ready_after_quiet; then
+        reason=settling
+    else
+        break
+    fi
+    queue_reason "$job" "$reason"
+    if [ "$job" = "$oldest" ]; then oldest_reason=$reason; fi
+    job=
+done <<EOF_CANDIDATES
+$candidates
+EOF_CANDIDATES
+if [ -z "$job" ]; then publish deferred "$oldest" "$oldest_reason"; exit 0; fi
+rm -f -- "$runtime"/quiet-*
+deadline=null role=0 started=$stamp started_uptime=$uptime old_boot=$boot
+if [ "$job" = smart-short ]; then
+    slot=$(date -u -d "@$due" +%G-%V)
+else
+    slot=$(date -u -d "@$due" +%Y-%m)
+fi
+if [ "$job" != raid-check ] && matching_members && [ "$member_first" = passed ]; then role=1; fi
 if [ "$job" = raid-check ]; then start_check; else start_smart; fi
