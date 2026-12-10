@@ -13,6 +13,14 @@
   <script src="/login.js" defer></script>
 </head>
 <body class="revival-dashboard" data-dashboard-listener="loopback" data-package-manager="no" data-media-runtime="no">
+  <dialog id="session-check" aria-labelledby="session-check-heading" open>
+    <div>
+      <h1 id="session-check-heading" tabindex="-1" autofocus>Revival OS</h1>
+      <p id="session-check-message" role="status">Verifica dell’accesso…</p>
+      <button id="session-check-retry" class="button" type="button" hidden>Riprova</button>
+    </div>
+  </dialog>
+  <div id="dashboard-content" hidden>
   <a class="skip" href="#observer">Vai al contenuto</a>
   <div class="shell">
     <header class="bar">
@@ -1204,5 +1212,6 @@
     </div>
     <button id="power-refresh" type="button" class="button">Rileggi stato</button>
   </dialog>
+  </div>
 </body>
 </html>

@@ -27,7 +27,11 @@ class Fixture(BaseHTTPRequestHandler):
     actions = []
     session_valid = True
     session_unavailable = False
+    session_user = "admin"
+    session_admin = True
     session_reads = 0
+    session_gate = None
+    login_status = None
 
     def log_message(self, *_):
         pass
@@ -50,11 +54,14 @@ class Fixture(BaseHTTPRequestHandler):
             self.wfile.write((self.public / name).read_bytes())
         elif path == "/api/session":
             type(self).session_reads += 1
+            gate = self.session_gate
+            if gate:
+                assert gate.wait(10), "Fixture session gate timed out"
             if self.session_unavailable:
                 return self.reply({}, 503)
             authenticated = self.session_valid and self.headers.get("Cookie") == "__Host-fixture=session"
-            self.reply({"authenticated": authenticated, "username": "admin",
-                        "default_password": type(self).password == "admin", "administrator": True})
+            self.reply({"authenticated": authenticated, "username": self.session_user,
+                        "default_password": type(self).password == "admin", "administrator": self.session_admin})
         else:
             self.reply({}, 404)
 
@@ -69,6 +76,8 @@ class Fixture(BaseHTTPRequestHandler):
         self.actions.append(action)
         cookie = "; Path=/; Secure; HttpOnly; SameSite=Strict"
         if action == "login":
+            if self.login_status:
+                return self.reply({}, self.login_status)
             if body != {"username": "admin", "password": type(self).password}:
                 return self.reply({}, 401)
             type(self).session_valid = True
@@ -99,8 +108,31 @@ def exercise(driver, url):
         run("const f = document.querySelector('#login-form'); f.elements.username.value = 'admin';"
             f"f.elements.password.value = {json.dumps(password)}; f.requestSubmit()")
 
+    def navigate(fragment):
+        browser_request(driver, path + "/url", {"url": url + "/" + fragment})
+
+    def assert_access_check():
+        assert run("""return !document.querySelector('.shell').checkVisibility({visibilityProperty: true}) &&
+            document.querySelector('#session-check').checkVisibility() &&
+            document.elementFromPoint(innerWidth / 2, innerHeight / 2).closest('#session-check') !== null
+        """), "The dashboard is visible while the session check is pending"
+
+    def while_session_pending(start):
+        reads = Fixture.session_reads
+        gate = Fixture.session_gate = threading.Event()
+        try:
+            start()
+            eventually(lambda: Fixture.session_reads > reads)
+            assert_access_check()
+        finally:
+            gate.set()
+            Fixture.session_gate = None
+
     try:
-        browser_request(driver, path + "/url", {"url": url + "/login.html"})
+        while_session_pending(lambda: navigate("#accounts"))
+        eventually(lambda: run("return location.pathname === '/login.html' && location.hash === '#accounts'"))
+        assert run("return document.querySelector('#login-fields').checkVisibility() && "
+                   "document.querySelector('#login-report').textContent === ''")
         login("wrong-password")
         eventually(lambda: run("return document.querySelector('#login-report').textContent.includes('Credenziali')"))
         assert run("return document.querySelector('#login-form').elements.password.value === ''")
@@ -111,13 +143,14 @@ def exercise(driver, url):
         original = browser_request(driver, path + "/window")
         fresh = browser_request(driver, path + "/window/new", {"type": "tab"})["handle"]
         browser_request(driver, path + "/window", {"handle": fresh})
-        browser_request(driver, path + "/url", {"url": url + "/#accounts"})
+        while_session_pending(lambda: navigate("#accounts"))
         eventually(lambda: run("return location.pathname === '/login.html' && location.hash === '#accounts'"))
         browser_request(driver, path + "/window", method="DELETE")
         browser_request(driver, path + "/window", {"handle": original})
         eventually(lambda: run("return document.querySelector('#native-session-user')?.textContent === 'admin'"))
-        browser_request(driver, path + "/refresh", {})
-        eventually(lambda: run("return document.querySelector('#native-session-user')?.textContent === 'admin'"))
+        while_session_pending(lambda: browser_request(driver, path + "/refresh", {}))
+        eventually(lambda: run("return !document.querySelector('#session-check').open && "
+                               "document.querySelector('#native-session-user')?.textContent === 'admin'"))
         run("document.querySelector('#native-password-open').click()")
         assert run("return document.querySelector('#native-password-dialog').open")
         run("const f = document.querySelector('#native-password-form');"
@@ -133,24 +166,62 @@ def exercise(driver, url):
         eventually(lambda: run("return document.querySelector('#native-session-actions')?.hidden === false"))
         assert run("return document.querySelector('#native-session-warning').hidden")
 
-        # A session check on return from a hidden tab must distinguish a server
-        # error from a confirmed invalid session.
-        reads = Fixture.session_reads
+        # An interrupted check keeps the console obscured and permits an explicit retry.
         Fixture.session_unavailable = True
-        run("location.hash='#hardware'; document.dispatchEvent(new Event('visibilitychange'))")
-        eventually(lambda: Fixture.session_reads > reads)
+        run("location.hash='#hardware'")
+        eventually(lambda: run("return document.querySelector('#hardware').checkVisibility()"))
+        while_session_pending(lambda: run("document.dispatchEvent(new Event('visibilitychange'))"))
+        eventually(lambda: run("return !document.querySelector('#session-check-retry').hidden && "
+                               "document.querySelector('#session-check-message').textContent.includes('non risponde')"))
+        assert_access_check()
         assert run("return location.pathname === '/'")
         Fixture.session_unavailable = False
+        while_session_pending(lambda: run("document.querySelector('#session-check-retry').click()"))
+        eventually(lambda: run("return !document.querySelector('#session-check').open && "
+                               "document.querySelector('#hardware').checkVisibility()"))
+
+        # Restore a previously rendered page with the session assigned to another user.
+        run("window.dispatchEvent(new PageTransitionEvent('pagehide', {persisted: true}))")
+        assert_access_check()
+        Fixture.session_user = "other-user"
+        while_session_pending(
+            lambda: run("window.dispatchEvent(new PageTransitionEvent('pageshow', {persisted: true}))")
+        )
+        eventually(lambda: run("return location.pathname === '/login.html' && location.hash === '#hardware'"))
+        assert run("return document.querySelector('#login-report').textContent.includes('sessione è cambiata')")
+        Fixture.session_user = "admin"
+        login("fixture-new-password")
+        eventually(lambda: run("return !document.querySelector('#native-session-actions')?.hidden && "
+                               "document.querySelector('#hardware')?.checkVisibility()"))
+
+        # A reload also requires confirmation when the username stayed the same and its role changed.
+        Fixture.session_admin = False
+        while_session_pending(lambda: browser_request(driver, path + "/refresh", {}))
+        eventually(lambda: run("return location.pathname === '/login.html' && location.hash === '#hardware'"))
+        assert run("return document.querySelector('#login-report').textContent.includes('sessione è cambiata')")
+        Fixture.session_admin = True
+        login("fixture-new-password")
+        eventually(lambda: run("return document.querySelector('#hardware')?.checkVisibility() && "
+                               "document.querySelector('#native-session-actions').hidden === false"))
+
         Fixture.session_valid = False
-        eventually(lambda: run("window.dispatchEvent(new Event('revival-session-check')); "
-                               "return location.pathname === '/login.html' && location.hash === '#hardware'"))
+        while_session_pending(lambda: run("window.dispatchEvent(new Event('revival-session-check'))"))
+        eventually(lambda: run("return location.pathname === '/login.html' && location.hash === '#hardware'"))
         assert run("return document.querySelector('#login-report').textContent.includes('sessione è terminata')")
         login("fixture-new-password")
         eventually(lambda: run("return location.pathname === '/' && location.hash === '#hardware'"))
         eventually(lambda: run("return document.querySelector('#native-session-actions')?.hidden === false"))
         run("document.querySelector('#native-logout').click()")
         eventually(lambda: run("return location.pathname === '/login.html'"))
-        assert Fixture.actions == ["login", "login", "password", "login", "login", "logout"]
+        assert Fixture.actions == ["login", "login", "password", "login", "login", "login", "login", "logout"]
+        assert run("return document.querySelector('#login-report').textContent === ''")
+
+        for status, message in [(429, "Troppi tentativi"), (503, "servizio di accesso non risponde")]:
+            Fixture.login_status = status
+            login("fixture-new-password")
+            eventually(lambda: run(f"return document.querySelector('#login-report').textContent.includes({json.dumps(message)})"))
+            assert run("return document.querySelector('#login-form').elements.password.value === '' && "
+                       "!document.querySelector('#login-fields').disabled")
     finally:
         browser_request(driver, path, method="DELETE")
 
@@ -184,4 +255,4 @@ with TemporaryDirectory(prefix="revival-login-fixture-") as directory:
             finally:
                 process.terminate()
                 server.shutdown()
-print("PASS Firefox native login, tab lifetime, session expiry, password change and logout")
+print("PASS Firefox login rendering, delayed session checks, changed identity and role, expiry, retry, password change and logout")

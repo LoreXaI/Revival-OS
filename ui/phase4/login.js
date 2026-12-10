@@ -55,8 +55,11 @@
   if (login) {
     const fields = document.querySelector("#login-fields");
     const report = document.querySelector("#login-report");
-    if (new URLSearchParams(location.search).get("expired") === "1")
+    const notice = new URLSearchParams(location.search);
+    if (notice.get("expired") === "1")
       report.textContent = "La sessione è terminata. Accedi di nuovo per continuare.";
+    else if (notice.get("changed") === "1")
+      report.textContent = "La sessione è cambiata. Accedi di nuovo per continuare.";
     login.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (fields.disabled) return;
@@ -90,6 +93,8 @@
   const report = document.querySelector("#native-session-report");
   const passwordReport = document.querySelector("#native-password-report");
   const logout = document.querySelector("#native-logout");
+  const checkMessage = document.querySelector("#session-check-message");
+  const retryCheck = document.querySelector("#session-check-retry");
 
   let checking;
   let retry;
@@ -99,13 +104,13 @@
   let previousPrincipal;
   const unavailable = "Il servizio di accesso non risponde. Nuovo tentativo in attesa.";
 
-  function showLogin(expired, hash = "") {
+  function showLogin(reason = "", hash = "") {
     redirecting = true;
     clearTimeout(retry);
     checking?.abort();
     dashboard.endSession();
     setTabSession("");
-    window.location.replace("/login.html" + (expired ? "?expired=1" : "") + hash);
+    window.location.replace("/login.html" + (reason ? "?" + reason + "=1" : "") + hash);
   }
 
   async function checkSession() {
@@ -114,6 +119,9 @@
     const request = new AbortController();
     const signal = AbortSignal.any([request.signal, AbortSignal.timeout(7000)]);
     checking = request;
+    if (document.activeElement === retryCheck) document.querySelector("#session-check-heading").focus();
+    retryCheck.hidden = true;
+    if (checkMessage.textContent !== "Verifica dell’accesso…") checkMessage.textContent = "Verifica dell’accesso…";
     dashboard.pauseSession();
     try {
       const session = await sessionRequest(undefined, undefined, signal).catch(error => {
@@ -122,31 +130,33 @@
         throw error;
       });
       if (session === null) {
-        await dashboard.setSession("certificate");
+        await dashboard.setSession("certificate", request.signal);
         certificateListener = true;
-        if (report.textContent === unavailable) report.textContent = "";
         return;
       }
       const tab = tabSession();
       const principal = session.authenticated ? principalOf(session) : "";
-      if (!session.authenticated || (tab !== null && tab !== principal) ||
-          (previousPrincipal && previousPrincipal !== principal)) {
-        showLogin(Boolean(!session.authenticated && (tab || previousPrincipal)), window.location.hash);
+      if (!session.authenticated) {
+        showLogin(tab || previousPrincipal ? "expired" : "", window.location.hash);
+        return;
+      }
+      if ((tab !== null && tab !== principal) || (previousPrincipal && previousPrincipal !== principal)) {
+        showLogin(tab || previousPrincipal ? "changed" : "", window.location.hash);
         return;
       }
       previousPrincipal = principal;
       document.querySelector("#native-session-user").textContent = session.username || "";
       document.querySelector("#native-session-warning").hidden = session.default_password !== true;
       document.querySelector("#native-password-open").hidden = session.administrator === false;
-      if (report.textContent === unavailable) report.textContent = "";
-      await dashboard.setSession(session.administrator ? "native" : "files");
+      await dashboard.setSession(session.administrator ? "native" : "files", request.signal);
       if (!request.signal.aborted) actions.hidden = false;
     } catch (error) {
       if (request.signal.aborted) return;
       if (error.status === 401) {
-        showLogin(Boolean(tabSession() || previousPrincipal), window.location.hash);
+        showLogin(tabSession() || previousPrincipal ? "expired" : "", window.location.hash);
       } else {
-        report.textContent = unavailable;
+        checkMessage.textContent = unavailable;
+        retryCheck.hidden = false;
         if (!document.hidden) retry = setTimeout(checkSession, 15_000);
       }
     } finally {
@@ -155,10 +165,19 @@
   }
 
   window.addEventListener("revival-session-check", checkSession);
+  retryCheck.addEventListener("click", checkSession);
+  function suspendSession() {
+    if (certificateListener || redirecting) return;
+    clearTimeout(retry);
+    checking?.abort();
+    checking = undefined;
+    dashboard.pauseSession();
+  }
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) clearTimeout(retry);
+    if (document.hidden) suspendSession();
     else checkSession();
   });
+  window.addEventListener("pagehide", suspendSession);
   window.addEventListener("pageshow", event => {
     if (event.persisted) checkSession();
   });
@@ -169,7 +188,7 @@
     clearTimeout(retry);
     checking?.abort();
     checking = undefined;
-    dashboard.pauseSession();
+    dashboard.pauseSession({cover: false});
   }
 
   logout.addEventListener("click", async () => {
@@ -178,7 +197,7 @@
     logout.disabled = true;
     try {
       await sessionRequest("logout", {});
-      showLogin(false);
+      showLogin();
     } catch (error) {
       report.textContent = errorMessage(error, "Sessione scaduta. Accedi di nuovo.");
     } finally {
@@ -209,7 +228,7 @@
         current_password: values.get("current_password"),
         new_password: values.get("new_password"),
       });
-      showLogin(false);
+      showLogin();
     } catch (error) {
       passwordReport.textContent = errorMessage(error, "La password corrente non è valida.");
     } finally {

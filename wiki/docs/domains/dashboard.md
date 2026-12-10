@@ -6,6 +6,8 @@ La dashboard riunisce telemetria, configurazioni e controlli dei servizi. Questa
 
 Sul listener nativo l’autenticazione usa gli account Linux gestiti. L’appartenenza a `revival-admin` abilita la sessione amministrativa. Il profilo utente ordinario apre **Esplora file** e limita le operazioni alle concessioni disponibili e ai permessi effettivi sul filesystem. Un profilo di osservazione espone le viste di monitoraggio previste dal listener. Le voci applicative dipendono dalle funzionalità integrate nell’immagine e dallo stato dei pacchetti opzionali. [Ruolo amministrativo nel backend](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/package/revival-lan-observer/web-session.c#L137-L176) · [Profilo Esplora file](https://github.com/LoreXaI/Revival-OS/blob/main/ui/phase4/login.js#L54-L116) · [Visibilità delle viste](https://github.com/LoreXaI/Revival-OS/blob/main/ui/phase4/observer.js#L30-L82)
 
+All’apertura, dopo una ricarica e alla riattivazione della scheda, **Verifica dell’accesso…** copre la dashboard fino alla conferma della sessione. Se la sessione è scaduta o sono cambiati utente o ruolo, il login spiega il motivo e conserva il collegamento di partenza. Quando il servizio è temporaneamente indisponibile, **Riprova** consente di ripetere il controllo. [Prove del login](https://github.com/LoreXaI/Revival-OS/blob/main/ui/phase4/test-login.py)
+
 | Area | Informazioni e funzioni |
 | --- | --- |
 | **Panoramica** | Avviso storage attivo, disponibilità del volume dati, stato RAID e riepilogo di attività. |

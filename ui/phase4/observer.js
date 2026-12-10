@@ -2,6 +2,9 @@
 const summary = document.querySelector("#summary");
 const status = document.querySelector("#availability");
 const viewer = document.querySelector("#observer");
+const dashboardContent = document.querySelector("#dashboard-content");
+const sessionCheck = document.querySelector("#session-check");
+sessionCheck.addEventListener("cancel", event => event.preventDefault());
 const format = new Intl.NumberFormat("it-IT", {maximumFractionDigits: 1});
 const samplePeriod = 15_000;
 let sampleTimer;
@@ -380,8 +383,9 @@ function hasNativeSession() {
   return sessionMode === "native" || sessionMode === "files";
 }
 
-function pauseSession() {
+function pauseSession({cover = true} = {}) {
   sessionChecking = true;
+  if (cover && !sessionCheck.open) sessionCheck.showModal();
   sessionValidation ??= new Promise(resolve => { finishSessionValidation = resolve; });
   stopTelemetry();
   scheduleRefresh();
@@ -390,6 +394,7 @@ function pauseSession() {
 
 function endSession() {
   pauseSession();
+  dashboardContent.hidden = true;
   sessionMode = undefined;
   sessionReads.abort();
   completeSessionValidation();
@@ -417,7 +422,8 @@ function resumeView() {
   }
 }
 
-async function setSession(mode) {
+async function setSession(mode, signal) {
+  signal?.throwIfAborted();
   if (sessionReads.signal.aborted) return;
   if (!sessionMode) {
     filesOnly = mode === "files";
@@ -426,12 +432,15 @@ async function setSession(mode) {
       document.body.classList.toggle("files-only", filesOnly);
     }
     if (mode === "native") enablePackageManager();
-    if (mode === "native" || mode === "certificate") await administration();
+    if (mode === "native" || mode === "certificate") await administration(signal);
+    signal?.throwIfAborted();
     if (sessionReads.signal.aborted) return;
     sessionMode = mode;
   }
   sessionChecking = false;
   completeSessionValidation();
+  dashboardContent.hidden = false;
+  sessionCheck.close();
   resumeView();
 }
 
@@ -2011,9 +2020,10 @@ logExport.addEventListener("click", () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
-async function administration() {
+async function administration(signal) {
   try {
-    const data = await panelRequest("/api/admin", undefined, AbortSignal.timeout(7000));
+    const timeout = AbortSignal.timeout(7000);
+    const data = await panelRequest("/api/admin", undefined, signal ? AbortSignal.any([signal, timeout]) : timeout);
     if (data.result === "denied") return;
     if (data.result !== "ok") throw new Error("Risposta delle funzionalità amministrative non valida.");
   } catch (error) {

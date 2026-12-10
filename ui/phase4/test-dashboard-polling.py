@@ -276,7 +276,7 @@ def exercise(driver, fixture):
         fixture.requests.clear()
         run("sessionStorage.setItem('revival.native-session', 'admin:admin')")
         navigate("?admin-retry=1#accounts")
-        eventually(lambda: run("return document.querySelector('#native-session-report').textContent.includes('Nuovo tentativo')"))
+        eventually(lambda: run("return document.querySelector('#session-check-message').textContent.includes('Nuovo tentativo')"))
         assert fixture.requests == ["/api/session", "/api/admin"]
         fixture.admin_unavailable = False
         advance(15_000)

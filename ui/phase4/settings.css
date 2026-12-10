@@ -35,6 +35,15 @@
   --traffic-tx: #2b5eab;
 }
 .revival-dashboard [hidden] { display: none !important; }
+#session-check[open] {
+  position: fixed; inset: 0; display: grid; place-items: center;
+  box-sizing: border-box; margin: 0; width: 100%; height: 100%;
+  max-width: none; max-height: none; border: 0; border-radius: 0;
+  background: var(--background); text-align: center;
+}
+#session-check[open] + #dashboard-content { visibility: hidden; }
+#session-check h1 { font-size: 24px; }
+#session-check-retry { margin-top: 16px; }
 .package-system { padding: 12px 0; border-block: 1px solid var(--line); }
 .package-system-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
 .package-system h2 { margin: 0; }
