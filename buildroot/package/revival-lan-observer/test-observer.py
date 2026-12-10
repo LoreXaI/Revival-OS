@@ -94,7 +94,7 @@ def test(root, args):
                 time.sleep(0.1)
             else:
                 raise ValueError("authenticated page did not open")
-            assert "Telemetria Linux" in page
+            assert '<h1 id="overview-heading" tabindex="-1">Panoramica</h1>' in page
             assert "content-security-policy:" in (root / "headers").read_text().lower()
             for endpoint in ("/dashboard-assets.js", "/observer.js", "/settings.css", "/style.css",
                              "/view-settings.js", "/view-network-address.html", "/view-torrents.html"):
