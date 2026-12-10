@@ -394,11 +394,7 @@ case "$operation" in
     status)
         if ! owned_pid >/dev/null; then printf 'Revival Samba: stopped\n'; exit 1; fi
         [ "$(running_mode)" = "$access" ] || fail 'the other access mode is running'
-        if [ -x /usr/sbin/revival-storage-health ]; then
-            check_start cached-status
-        else
-            check_start
-        fi
+        check_start live-status
         if [ "$(cat "$runtime/address")" = "$address" ] && listening; then
             backend=software
             if [ -r "$runtime/backend" ]; then backend=$(cat "$runtime/backend"); fi

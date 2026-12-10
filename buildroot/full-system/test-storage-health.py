@@ -730,16 +730,26 @@ fi
     write(sys / "md/sync_action", "check\n")
     write(sys / "md/mismatch_cnt", "0\n")
     status("watch-status", 0, startup_owner)
+    status("live-status", 0)
     status("cached-status", 1)
+    status("status", 1)
+    write(work / "thermal-unready", "")
+    status("live-status", 3)
+    (work / "thermal-unready").unlink()
+    watch_log = (work / "watch-log").read_text()
     write(sys / "md/mismatch_cnt", "8\n")
+    assert "check=mismatch_cnt" in status("live-status", 1).stderr
+    assert (work / "watch-log").read_text() == watch_log
     assert "check=mismatch_cnt" in status("watch-status", 1, startup_owner).stderr
     write(sys / "md/mismatch_cnt", "0\n")
     for action in ("repair", "recover", "resync", "reshape", "frozen"):
         write(sys / "md/sync_action", action + "\n")
         assert "check=sync_action" in status("watch-status", 1, startup_owner).stderr
+        assert "check=sync_action" in status("live-status", 1).stderr
     write(sys / "md/sync_action", "check\n")
     write(sys / "md/degraded", "1\n")
     assert "check=degraded" in status("watch-status", 1, startup_owner).stderr
+    assert "check=degraded" in status("live-status", 1).stderr
     assert (work / "retries").read_text().splitlines() == ["retry", "retry"]
     assert (work / "metadata-reads").read_text().splitlines() == ["mdadm", "blkid"]
 

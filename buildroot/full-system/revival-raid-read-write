@@ -17,9 +17,9 @@ fail() { printf 'Revival RAID write: %s\n' "$1" >&2; exit 1; }
 
 expected_owner=
 case "$#:${1:-}" in
-    1:enable|1:disable|1:status|1:cached-status|1:watch-status) action=$1 ;;
+    1:enable|1:disable|1:status|1:cached-status|1:live-status|1:watch-status) action=$1 ;;
     2:watch-status) action=$1; expected_owner=$2; [ -n "$expected_owner" ] || fail 'missing startup owner' ;;
-    *) printf 'Usage: %s {enable|disable|status|cached-status|watch-status [OWNER]}\n' "$0" >&2; exit 2 ;;
+    *) printf 'Usage: %s {enable|disable|status|cached-status|live-status|watch-status [OWNER]}\n' "$0" >&2; exit 2 ;;
 esac
 [ "$(id -u)" = 0 ] || fail 'root required'
 
@@ -228,12 +228,12 @@ verify_owned_mount() {
     [ "$view" = "$rw_mount rw" ] || return 1
     # A live consumer may coexist with a consistency check on the same
     # complete, writable array. New consumers and transitions still require idle.
-    [ "$action" != watch-status ] || mode=allow-check
+    case "$action" in live-status|watch-status) mode=allow-check ;; esac
     healthy "$mode" && write_options allow-pending
 }
 
 case "$action" in
-    status|cached-status|watch-status)
+    status|cached-status|live-status|watch-status)
         result=0
         verify_owned_mount || result=$?
         if [ "$action" = watch-status ] && [ "$result" -eq 5 ]; then

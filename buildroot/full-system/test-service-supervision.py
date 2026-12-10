@@ -101,6 +101,23 @@ with TemporaryDirectory(prefix="revival-service-supervision-") as temporary:
     execute(command, "claim", "read-write", code=3)
     assert not call_log.exists()
     (md / "degraded").write_text("0\n")
+    (md / "sync_action").write_text("check\n")
+    (md / "mismatch_cnt").write_text("0\n")
+    execute(script, "resume")
+    assert execute(script, "status") == "mode=normal\nraid=checking\nobserver=retry-started\n"
+    assert call_log.read_text().splitlines() == ["observer-command"]
+    call_log.unlink()
+    (md / "mismatch_cnt").write_text("8\n")
+    execute(script, "check")
+    assert execute(script, "status") == "mode=normal\nraid=busy\nobserver=retry-started\n"
+    assert call_log.read_text().splitlines() == ["observer-command"]
+    call_log.unlink()
+    (md / "sync_action").write_text("recover\n")
+    execute(script, "check")
+    assert execute(script, "status") == "mode=normal\nraid=busy\nobserver=retry-started\n"
+    assert call_log.read_text().splitlines() == ["observer-command"]
+    call_log.unlink()
+    (md / "sync_action").write_text("idle\n")
     (fixture / "smb-command-read-write.code").write_text("4\n")
     (fixture / "observer-command.code").write_text("3\n")
     (fixture / "rtorrent-command.code").write_text("1\n")
@@ -135,5 +152,5 @@ with TemporaryDirectory(prefix="revival-service-supervision-") as temporary:
     init_stat.write_text("1 (init) D 0 0\n")
     assert execute(watchdog_policy) == "hold init-state\n"
 
-print("PASS restart budget, intentional stop, degraded RAID hold, maintenance, shutdown and outcomes")
+print("PASS restart budget, intentional stop, RAID check and recovery holds, maintenance, shutdown and outcomes")
 print("PASS watchdog policy distinguishes live init, unavailable init, maintenance and orderly shutdown")

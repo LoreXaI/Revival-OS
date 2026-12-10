@@ -22,7 +22,7 @@ ls -ldn -- "$run" | awk '
 
 raid_health() {
     if [ ! -d "$md" ]; then printf '%s\n' absent; return; fi
-    local level degraded sync
+    local level degraded sync mismatch
     if ! read -r level <"$md/level" || ! read -r degraded <"$md/degraded" ||
         ! read -r sync <"$md/sync_action" || [ "$level" != raid1 ]; then
         printf '%s\n' unknown
@@ -30,6 +30,13 @@ raid_health() {
     fi
     case "$degraded:$sync" in
         0:idle) printf '%s\n' healthy ;;
+        0:check)
+            if IFS= read -r mismatch 2>/dev/null <"$md/mismatch_cnt" && [ "$mismatch" = 0 ]; then
+                printf '%s\n' checking
+            else
+                printf '%s\n' busy
+            fi
+            ;;
         0:*) printf '%s\n' busy ;;
         [1-9]:*) printf '%s\n' degraded ;;
         *) printf '%s\n' unknown ;;

@@ -150,9 +150,7 @@ if [ -f "$runtime/owner" ]; then
             [ "${owner_access:-read-only}" = "$access" ] || fail 'the other access mode is running'
             owner_client=$client owner_address=$address
             check_policy
-            raid_check=status
-            if [ -x /usr/sbin/revival-storage-health ]; then raid_check=cached-status; fi
-            if [ "$client:$address" = "$owner_client:$owner_address" ] && data_ready "$raid_check" &&
+            if [ "$client:$address" = "$owner_client:$owner_address" ] && data_ready live-status &&
                     [ "$(threads)" -gt 0 ] && alive rpcbind && alive rpc.mountd && exportfs -s | live_export; then
                 printf 'NFSv3 running on %s for %s (%s)\n' "$address" "$client" "$access"
                 exit 0

@@ -24,9 +24,14 @@ NFS_MOUNT = ("timeout 8 /sbin/mount.nfs 10.0.2.15:/srv/revival/data /run/client 
 # It supplies the status contract on an actual virtual mount and synthetic devices.
 STATUS_FIXTURE = """#!/bin/sh
 set -eu
-[ "$1" = status ] && [ -f /run/fixture-rw-approved ]
+[ -f /run/fixture-rw-approved ]
 md=/sys/class/block/md0
-[ "$(cat "$md/md/degraded")" = 0 ] && [ "$(cat "$md/md/sync_action")" = idle ]
+[ "$(cat "$md/md/degraded")" = 0 ]
+case "$1:$(cat "$md/md/sync_action")" in
+    status:idle|live-status:idle) ;;
+    live-status:check) [ "$(cat "$md/md/mismatch_cnt")" = 0 ] ;;
+    *) exit 1 ;;
+esac
 awk -v device="$(cat "$md/dev")" '
     $5=="/srv/revival/data" {
         seen++
@@ -85,6 +90,52 @@ def check_samba(guest, work, args, port, password):
     return client + ["-A", str(auth)], sample
 
 
+def check_during_raid_check(guest, work, smb_client, sample):
+    # Keep a real MD check in progress until both protocols have transferred data.
+    # The disposable array has no foreground traffic when the bound is installed.
+    second_mount = NFS_MOUNT.replace("/run/client ", "/run/new-client ")
+    prompt = r"smb: [^>]+> "
+    with pexpect.spawn(smb_client[0], smb_client[1:], encoding="utf-8", timeout=10) as established:
+        established.expect(prompt)
+        shell(guest, "cd /sys/class/block/md0/md && test \"$(cat sync_max)\" = max && "
+              "grep -F '(system)' sync_speed_min sync_speed_max && "
+              "echo 128 >sync_speed_min && echo 512 >sync_speed_max && "
+              "grep -Fx '128 (local)' sync_speed_min && grep -Fx '512 (local)' sync_speed_max && "
+              "cd / && "
+              "echo 2048 >/sys/class/block/md0/md/sync_max && "
+              "echo check >/sys/class/block/md0/md/sync_action && "
+              "grep -Fx check /sys/class/block/md0/md/sync_action && "
+              "revival-smb-read-write status && revival-nfs-read-write status && "
+              "! revival-smb-read-write restart")
+        retrieved = work / "established-smb"
+        established.sendline(f"get probe/smb {retrieved}")
+        established.expect(prompt)
+        assert retrieved.read_bytes() == sample.read_bytes()
+        established.sendline(f"put {sample} probe/established-smb")
+        established.expect(prompt)
+        retrieved_new = work / "new-smb"
+        subprocess.run(smb_client + ["-c", f"get probe/established-smb {retrieved_new}"],
+                       check=True, capture_output=True, timeout=30)
+        assert retrieved_new.read_bytes() == sample.read_bytes()
+        established.sendline("quit")
+        established.expect(pexpect.EOF)
+    shell(guest, f"cp /run/client/probe/smb /run/client/probe/established-nfs && "
+          "mkdir /run/new-client && " + second_mount + " && "
+          "cmp /run/new-client/probe/smb /run/new-client/probe/established-nfs && "
+          "cp /run/new-client/probe/smb /run/new-client/probe/new-nfs && "
+          "cmp /srv/revival/data/probe/new-nfs /srv/revival/data/probe/smb && "
+          "grep -Fx check /sys/class/block/md0/md/sync_action && "
+          "umount /run/new-client && umount /run/client && "
+          "revival-nfs-read-write stop && revival-smb-read-write stop && "
+          "! revival-nfs-read-write start && ! revival-smb-read-write start && "
+          "cd /sys/class/block/md0/md && echo idle >sync_action && echo max >sync_max && "
+          "echo system >sync_speed_max && echo system >sync_speed_min && "
+          "grep -F '(system)' sync_speed_min sync_speed_max && cd / && "
+          "revival-nfs-read-write start && revival-smb-read-write start")
+    print("PASS live SMB/NFS status and established/new data sessions during a healthy MD check, "
+          "cold starts deferred until idle")
+
+
 def test_services(guest, console, work, args, port):
     shell(guest, "mount -t proc proc /proc && mount -t sysfs sysfs /sys && mount -t tmpfs tmpfs /run && "
           "ip link set lo up && ip link set eth0 up && ip addr add 10.0.2.15/24 dev eth0 && "
@@ -123,8 +174,9 @@ def test_services(guest, console, work, args, port):
     smb_client, sample = check_samba(guest, work, args, port, password)
     shell(guest, f"mkdir /run/client && {NFS_MOUNT} && printf '%s\\n' 'NFS root squash fixture' >/run/client/probe/nfs && "
           "grep -Fxq 'NFS root squash fixture' /srv/revival/data/probe/nfs && "
-          "ls -ln /srv/revival/data/probe/nfs | awk '$3==1000 && $4==1000 {ok=1} END {exit !ok}' && "
-          "umount /run/client && /etc/init.d/S53revival-nfs stop && ! pidof rpcbind rpc.mountd && "
+          "ls -ln /srv/revival/data/probe/nfs | awk '$3==1000 && $4==1000 {ok=1} END {exit !ok}'")
+    check_during_raid_check(guest, work, smb_client, sample)
+    shell(guest, "/etc/init.d/S53revival-nfs stop && ! pidof rpcbind rpc.mountd && "
           "test -z \"$(exportfs -s)\"")
     shell(guest, "printf '%s\\n' 10.0.2.16 >/var/lib/revival-state/nfs-write-client && revival-nfs-read-write start")
     refused = shell(guest, f"! {NFS_MOUNT} && ! grep -q ' /run/client ' /proc/mounts")
