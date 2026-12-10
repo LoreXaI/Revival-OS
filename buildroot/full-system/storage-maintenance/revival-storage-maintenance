@@ -806,7 +806,6 @@ plan_job() {
             esac
             p_schedule=$schedule
             if [ "$stamp" -gt "$p_cursor" ]; then p_cursor=$stamp; fi
-            if [ "$enabled" = false ] && [ "$active_job" != "$name" ]; then clear_pending; fi
         elif [ "$enabled" = true ]; then
             appointments "$name" "$stamp" "$day" "$at" || return 1
             if [ "$latest" -gt "$p_cursor" ]; then
@@ -817,6 +816,10 @@ plan_job() {
                     set_pending "$latest" "$source"
                 fi
             fi
+        fi
+        if [ "$enabled" = false ] && [ "$active_job" != "$name" ]; then
+            if [ "$p_attempt" = in_progress ]; then p_attempt=interrupted p_attempt_time=$stamp; fi
+            clear_pending
         fi
         if [ "$enabled" = true ] && [ "$p_due" != 0 ] && [ "$p_alert" = 0 ] &&
             [ "$stamp" -ge "$((p_due + soft_limit))" ]; then
@@ -1002,11 +1005,19 @@ park_smart() {
     role=0
     record_member passed && load_plan "$job" || return 1
     p_attempt=in_progress p_attempt_time=$started p_attempt_due=$due p_attempt_sectors=-
-    if [ "$p_schedule" = disabled ]; then clear_pending; fi
+    job_policy "$job"
+    if [ "$enabled" = false ]; then
+        p_attempt=interrupted p_attempt_time=$stamp
+        clear_pending
+    fi
     write_plan "$job" && clear_active || return 1
     rm -f -- "$runtime/quiet-$job"
-    queue_reason "$job" settling
-    publish deferred "$job" settling
+    if [ "$enabled" = false ]; then
+        publish idle
+    else
+        queue_reason "$job" settling
+        publish deferred "$job" settling
+    fi
 }
 
 current_boot "$(read_attribute "$proc/sys/kernel/random/boot_id")" || { publish error '' identity; exit 1; }

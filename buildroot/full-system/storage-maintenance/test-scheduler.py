@@ -462,6 +462,32 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
     corrupted = tick(expected=1)
     assert corrupted["status"] == "error" and corrupted["reason"] == "state", corrupted
     assert (md / "sync_action").read_text() == "idle\n"
+
+    # Disabling a parked job records interruption and preserves member evidence.
+    shutil.rmtree(journal)
+    settings_for(smart_short_enabled="true")
+    write(work / "sdc-mode", "passed\n")
+    clock("2027-06-05T01:49:00")
+    assert tick()["reason"] == "clock"
+    assert tick()["status"] == "idle"
+    assert tick()["status"] == "idle"
+    assert tick()["reason"] == "settling"
+    assert tick()["job"] == "smart-short"
+    write(work / "sdb-mode", "passed\n")
+    parked = tick()
+    if not native:
+        parked = tick()
+    assert job(parked, "smart-short")["members"] == ["passed", None], parked
+    settings_for()
+    disabled = job(tick(), "smart-short")
+    assert disabled["state"] == "disabled" and disabled["due"] is None, disabled
+    assert disabled["members"] == ["passed", None], disabled
+    assert disabled["last_attempt"]["result"] == "interrupted" and disabled["last_verified"] is None, disabled
+    count = len(calls())
+    settings_for(smart_short_enabled="true")
+    reenabled = job(tick(), "smart-short")
+    assert reenabled["next_appointment"] == epoch("2027-06-12T02:00:00"), reenabled
+    assert reenabled["state"] == "scheduled" and len(calls()) == count, reenabled
     print("PASS durable recovery, clock steps, coalescing, guards, order, finite retries, member progress and journal migration")
 
 
