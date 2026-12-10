@@ -1,6 +1,6 @@
 # Verifica locale dei bundle con SWUpdate
 
-Il profilo usa SWUpdate 2024.12.1 e le patch del pacchetto Buildroot 2025.02.20. Firma RSA PKCS#1 v1.5 con SHA-256 e digest di ogni membro dichiarato sono obbligatori. Il parser è libconfig e l’unico handler del profilo è il `dummy` nativo, che consente la verifica senza una destinazione scrivibile. La CLI resta locale. U-Boot usa il backend in RAM. Web server, download, Suricatta, Lua, script di pacchetto, raw, MTD e archivio sono esclusi. [SWUpdate 2024.12, immagini firmate](https://sbabic.github.io/swupdate/2024.12/signed_images.html)
+Il profilo di riferimento RC25 usa SWUpdate 2024.12.1 e le patch del pacchetto Buildroot 2025.02.20. La candidata per la distribuzione usa SWUpdate 2026.12, che dichiara l’eccezione OpenSSL. Firma RSA PKCS#1 v1.5 con SHA-256 e digest di ogni membro dichiarato sono obbligatori. Il parser è libconfig e l’unico handler del profilo è il `dummy` nativo, che consente la verifica senza una destinazione scrivibile. La CLI resta locale. U-Boot usa il backend in RAM. Web server, download, Suricatta, Lua, CMS, script di pacchetto, raw, MTD e archivio sono esclusi. [SWUpdate 2024.12, immagini firmate](https://sbabic.github.io/swupdate/2024.12/signed_images.html) · [SWUpdate 2026.12, licenza](https://github.com/sbabic/swupdate/blob/2026.12/README.md#license)
 
 Il servizio chiamante usa un file di configurazione fidato e una directory privata e corta per `TMPDIR` e `RUNTIME_DIRECTORY`. Anche in modalità `-c`, SWUpdate apre temporaneamente socket UNIX per controllo e progresso. Su Linux il notifier interno usa anche un socket astratto. La directory privata protegge gli socket associati a percorsi su filesystem. La presenza di `libubootenv` deriva dalle API interne per le variabili e resta necessaria anche con il bootloader persistente disabilitato.
 
@@ -18,9 +18,11 @@ python3 buildroot/full-system/swupdate/test-signed.py \
 sh buildroot/full-system/swupdate/install-staged.sh "$NEW_STAGING/runtime" "$STAGED_ROOT"
 ```
 
+Per la candidata pubblica, salvare l’archivio del commit del tag 2026.12 come `swupdate-2026.12.tar.gz` in `ARCHIVES` ed eseguire gli stessi passi con `REVIVAL_SWUPDATE_VERSION=2026.12` nell’ambiente del primo comando. Le quattro dipendenze restano fissate alle stesse versioni. Il builder controlla l’archivio con il digest in `swupdate-release.hash` e compila il sorgente del tag. [Archivio del commit](https://codeload.github.com/sbabic/swupdate/tar.gz/acf4554c03fff0cec9564e3c257990156959c7d4) · [Digest](swupdate-release.hash)
+
 Il manifest copre versione, configurazione, ELF e librerie. L’installer verifica ARMv5 EABI, il loader glibc soft-float, le dipendenze e l’assenza di RPATH. Installa in `/usr/libexec/revival/swupdate` senza init script. Riusa la `libcrypto.so.3` di sistema quando coincide byte per byte con il runtime verificato. Altrimenti la installa nel percorso privato. Il chiamante passa come `LD_LIBRARY_PATH` soltanto `/usr/libexec/revival/swupdate/lib`.
 
-| Componente ARMv5 dopo strip | Byte |
+| Componente ARMv5 RC25 di riferimento dopo strip | Byte |
 | --- | ---: |
 | `swupdate` | 157.688 |
 | `libconfig.so.11` | 42.212 |

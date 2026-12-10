@@ -15,28 +15,36 @@ staging=$(realpath -s -- "$5")
 here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
 compiler=$toolchain/bin/arm-linux-gcc
 jobs=${REVIVAL_SWUPDATE_JOBS:-4}
+version=${REVIVAL_SWUPDATE_VERSION:-2024.12.1}
 [[ $jobs =~ ^[1-9][0-9]?$ ]]
 [[ -x $compiler && -x $toolchain/bin/arm-linux-strip ]]
 grep -Fxq 'export BR2_VERSION := 2025.02.20' "$buildroot/Makefile"
+case "$version" in
+    2024.12.1) swupdate_hashes=$buildroot/package/swupdate/swupdate.hash ;;
+    2026.12) swupdate_hashes=$here/swupdate-release.hash ;;
+    *) printf 'Unsupported SWUpdate release %s\n' "$version" >&2; exit 2 ;;
+esac
 mkdir -- "$staging"
 
 unpack() {
-    local package=$1 file=$2 output=$3 hash
-    hash=$(awk -v file="$file" '$1=="sha256" && $3==file {print $2}' "$buildroot/package/$package/$package.hash")
+    local package=$1 file=$2 output=$3 hashes=${4:-$buildroot/package/$1/$1.hash} hash
+    hash=$(awk -v file="$file" '$1=="sha256" && $3==file {print $2}' "$hashes")
     [[ $hash =~ ^[0-9a-f]{64}$ ]]
     printf '%s  %s\n' "$hash" "$archives/$file" | sha256sum -c -
     mkdir -- "$output"
     tar -xf "$archives/$file" --strip-components=1 -C "$output"
 }
 
-unpack swupdate swupdate-2024.12.1.tar.gz "$staging/swupdate-source"
+unpack swupdate "swupdate-$version.tar.gz" "$staging/swupdate-source" "$swupdate_hashes"
 unpack libconfig libconfig-1.7.3.tar.gz "$staging/libconfig-source"
 unpack json-c json-c-0.18.tar.gz "$staging/json-c-source"
 unpack libyaml yaml-0.2.5.tar.gz "$staging/yaml-source"
 unpack libubootenv libubootenv-0.3.6.tar.gz "$staging/ubootenv-source"
-for patch in "$buildroot"/package/swupdate/*.patch; do
-    patch --batch -d "$staging/swupdate-source" -p1 < "$patch"
-done
+if [[ $version == 2024.12.1 ]]; then
+    for patch in "$buildroot"/package/swupdate/*.patch; do
+        patch --batch -d "$staging/swupdate-source" -p1 < "$patch"
+    done
+fi
 
 deps=$staging/deps
 deps_usr=$deps/usr
@@ -95,12 +103,12 @@ make -C "$source_tree" olddefconfig >"$staging/swupdate-kconfig.log" 2>&1
 for option in SSL_IMPL_OPENSSL SIGNED_IMAGES HASH_VERIFY SIGALG_RAWRSA LIBCONFIG BOOTLOADER_DEFAULT_NONE; do
     grep -Fxq "CONFIG_$option=y" "$source_tree/.config"
 done
-if grep -Eq '^CONFIG_(RAW|ARCHIVE|MTD|SCRIPTS|LUA|WEBSERVER|SURICATTA|DOWNLOAD|UBOOT)=y$' "$source_tree/.config"; then
+if grep -Eq '^CONFIG_(RAW|ARCHIVE|MTD|SCRIPTS|LUA|WEBSERVER|SURICATTA|DOWNLOAD|UBOOT|SIGALG_CMS)=y$' "$source_tree/.config"; then
     printf 'Unexpected SWUpdate handler or transport enabled\n' >&2
     exit 1
 fi
 make -C "$source_tree" -j "$jobs" CC="$compiler" LD="$compiler" CROSS_COMPILE="$cross" SKIP_STRIP=y \
-    "SWU_VER=2024.12.1 (Buildroot 2025.02.20)" \
+    "SWU_VER=$version (Buildroot 2025.02.20)" \
     "CONFIG_EXTRA_CFLAGS=-Os -I$deps_usr/include -I$ssl_only/include" \
     "CONFIG_EXTRA_LDFLAGS=-L$deps_usr/lib -L$ssl_only/lib -Wl,-rpath-link,$deps_usr/lib -Wl,-rpath-link,$ssl_only/lib" \
     >"$staging/swupdate-build.log" 2>&1

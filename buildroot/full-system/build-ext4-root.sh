@@ -211,7 +211,7 @@ fakeroot -- bash -se -- "$archive" "$host_key" "$authorized_key" "$scratch" "$mo
     "$state_uuid" "$root_uuid" "$observer_target" "$rtorrent_target" "$build_host" "$release_version" \
     "$ca_bundle" "$time_client" "$compat_modules" "$dropbear_binary" "$thermal_qcontrol" "$cesa_libtorrent" \
     "$cesa_gnutls" "$cesa_skcipher" "$observer_admin" "$stable" "$stable_qcontrol" "$stable_ethtool" "$lcd_qcontrol" \
-    "$discovery_target" "$wsdd_binary" "$swupdate_runtime" <<'SCRIPT'
+    "$discovery_target" "$wsdd_binary" "$swupdate_runtime" "$cesa_torrent_opt_in" "$cesa_torrent_default" <<'SCRIPT'
 set -euo pipefail
 archive=$1
 host_key=$2
@@ -241,6 +241,8 @@ lcd_qcontrol=${25}
 discovery_target=${26}
 wsdd_binary=${27}
 swupdate_runtime=${28}
+cesa_torrent_opt_in=${29}
+cesa_torrent_default=${30}
 mkdir "$scratch/root"
 cd "$scratch/root"
 gzip -dc -- "$archive" | cpio --quiet --extract --make-directories --unconditional --no-absolute-filenames

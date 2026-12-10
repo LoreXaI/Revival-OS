@@ -30,7 +30,7 @@ for library in $libraries; do files="$files lib/$library"; done
 for option in SSL_IMPL_OPENSSL SIGNED_IMAGES HASH_VERIFY SIGALG_RAWRSA LIBCONFIG BOOTLOADER_DEFAULT_NONE; do
     grep -Fxq "CONFIG_$option=y" "$runtime/swupdate.config"
 done
-if grep -Eq '^CONFIG_(RAW|ARCHIVE|MTD|SCRIPTS|LUA|WEBSERVER|SURICATTA|DOWNLOAD|UBOOT)=y$' "$runtime/swupdate.config"; then
+if grep -Eq '^CONFIG_(RAW|ARCHIVE|MTD|SCRIPTS|LUA|WEBSERVER|SURICATTA|DOWNLOAD|UBOOT|SIGALG_CMS)=y$' "$runtime/swupdate.config"; then
     printf 'Unexpected SWUpdate handler or transport enabled\n' >&2
     exit 1
 fi
@@ -61,7 +61,14 @@ check_abi() {
 }
 check_abi "$runtime/bin/swupdate"
 readelf -W -l "$runtime/bin/swupdate" | grep -Fq '[Requesting program interpreter: /lib/ld-linux.so.3]'
-strings "$runtime/bin/swupdate" | grep -Fxq 'SWUpdate v2024.12.1 (Buildroot 2025.02.20)'
+version=$(strings "$runtime/bin/swupdate" | awk '
+    $0=="SWUpdate v2024.12.1 (Buildroot 2025.02.20)" { legacy=1 }
+    $0=="SWUpdate v2026.12" { current=1 }
+    END {
+        if (legacy+current!=1) exit 1
+        print legacy ? "2024.12.1" : "2026.12"
+    }
+')
 for library in $libraries; do check_abi "$runtime/lib/$library"; done
 
 install -d -m 0755 "$destination/lib"
@@ -73,5 +80,5 @@ for library in $libraries; do
     fi
     install -m 0644 "$runtime/lib/$library" "$destination/lib/$library"
 done
-printf 'SWUpdate 2024.12.1 · Buildroot 2025.02.20 · signed local verification\n' >"$destination/release"
+printf 'SWUpdate %s · Buildroot 2025.02.20 · signed local verification\n' "$version" >"$destination/release"
 chmod 0644 "$destination/release"
