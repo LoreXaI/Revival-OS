@@ -12,8 +12,9 @@ import pexpect
 
 
 HERE = Path(__file__).resolve().parent
-RELEASE = runpy.run_path(str(HERE.parent / "test-release-qemu.py"))
-SHELL = runpy.run_path(str(HERE.parents[1] / "buildroot/phase5/test-services-qemu.py"))["shell"]
+BUILDROOT = HERE.parents[1] / "buildroot"
+RELEASE = runpy.run_path(str(BUILDROOT / "full-system/test-release-qemu.py"))
+SHELL = runpy.run_path(str(BUILDROOT / "phase5/test-services-qemu.py"))["shell"]
 STATE = "/var/lib/revival-state"
 SERVICE = "/usr/sbin/revival-amule"
 RAID = "/usr/sbin/revival-raid-read-write"
@@ -113,7 +114,7 @@ int main(int argc, char **argv)
         path = overlay / name
         path.write_text(script)
         path.chmod(0o755)
-    shutil.copy2(HERE.parent / "revival-raid-read-write", overlay / RAID.removeprefix("/"))
+    shutil.copy2(BUILDROOT / "full-system/revival-raid-read-write", overlay / RAID.removeprefix("/"))
     commands = work / "overlay.debugfs"
     with commands.open("w") as batch:
         for path in sorted(overlay.rglob("*")):
@@ -251,7 +252,9 @@ def verify(guest):
     for attempt in (1, 2):
         SHELL(guest, 'old_api=$(pidof amuleapi) && kill -KILL "$old_api"')
         if attempt == 2:
-            SHELL(guest, 'sleep 10; test "$(pidof amuled)" = "$original_core"')
+            SHELL(guest, 'cd /sys/class/block/md0/md && grep -Fx max sync_max && echo 2048 >sync_max && '
+                  'echo check >sync_action && grep -Fx check sync_action && cd / && '
+                  'sleep 10 && test "$(pidof amuled)" = "$original_core"')
         SHELL(guest, "for n in $(seq 1 30); do "
               f"status=$({SERVICE} summary); "
               "printf '%s\\n' \"$status\" | grep -q '\"running\":true' || exit 1; "
@@ -261,6 +264,11 @@ def verify(guest):
               'test -n "$new_api" && test "$new_api" != "$old_api" && test "$(pidof amuled)" = "$original_core" && '
               f"{SERVICE} status | grep -q '\"api_ready\":true.*\"last_error\":null' && "
               f'echo "API recovery {attempt}: old=$old_api new=$new_api core=$original_core"')
+    SHELL(guest, 'cd /sys/class/block/md0/md && grep -Fx check sync_action && '
+          f'{SERVICE} stop && ! {SERVICE} start && ! pidof amuled amuleapi && '
+          'echo idle >sync_action && echo max >sync_max && cd / && '
+          f'{SERVICE} start && {SERVICE} status | grep -q \'"api_ready":true\'')
+    print("PASS running aMule and API recovery during a healthy MD check, strict cold start until idle")
     SHELL(guest, "mv /srv/revival/data/amule /srv/revival/data/amule-original && "
           "ln -s /tmp /srv/revival/data/amule && "
           f"test /srv/revival/data/amule-original/incoming -ef {RUNTIME}/jail/storage/incoming")
