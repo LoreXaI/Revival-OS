@@ -8,6 +8,9 @@ cc=$(realpath -s -- "$2")
 tmp=$(mktemp -d)
 trap 'rm -r -- "$tmp"' EXIT
 "$cc" -std=c11 -Os -Wall -Wextra -Werror "$here/sync-journal.c" -o "$tmp/sync"
+"$cc" -std=c11 -Os -Wall -Wextra -Werror "$here/observe-md.c" -o "$tmp/observe-md"
 readelf -h "$tmp/sync" | grep -Eq 'Machine:[[:space:]]+ARM'
+readelf -h "$tmp/observe-md" | grep -Eq 'Machine:[[:space:]]+ARM'
 install -D -m 0755 "$here/revival-storage-maintenance" "$target/usr/sbin/revival-storage-maintenance"
 install -D -m 0755 "$tmp/sync" "$target/usr/libexec/revival/storage-maintenance-sync"
+install -D -m 0755 "$tmp/observe-md" "$target/usr/libexec/revival/storage-maintenance-md"

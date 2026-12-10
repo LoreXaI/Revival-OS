@@ -270,7 +270,7 @@ smart_status() {
     if [ "$rc" -ge 90 ] || [ "$((rc & 7))" -ne 0 ]; then printf unsupported; return 0; fi
     if [ "$((rc & 8))" -ne 0 ] && printf '%s\n' "$output" |
         grep -Eq '^SMART overall-health self-assessment test result: FAILED'; then
-        printf failed
+        printf health-failed
         return 0
     fi
     if [ "$((rc & 8))" -ne 0 ] || ! printf '%s\n' "$output" |
@@ -291,9 +291,82 @@ smart_status() {
         printf passed
     elif [ "$code" -lt 48 ]; then
         printf interrupted
-    else
+    elif [ "$code" -lt 144 ]; then
         printf failed
+    else
+        printf unknown
     fi
+}
+smart_log() {
+    local disk=$1 output rc=0
+    case "$(read_attribute "$disk/device/power/runtime_status")" in
+        suspended|suspending|resuming) return 1 ;;
+    esac
+    # Prefer the ATA extended log and allow smartctl's standard-log fallback.
+    # Historical self-test failures set bit 7 without invalidating the log.
+    output=$(storage_smart -b exit -l xselftest,selftest "$dev/${disk##*/}" 2>&1) || rc=$?
+    [ "$((rc & 7))" = 0 ] || return 1
+    printf '%s\n' "$output" | awk '
+        /^SMART Self-test log structure revision number [0-9]+$/ {
+            header=$0; capacity=21; headers++; next
+        }
+        /^SMART Extended Self-test Log Version: [0-9]+ \([0-9]+ sectors\)$/ {
+            header=$0; headers++
+            sub(/^\(/, "", $7)
+            capacity=($7+0 == 1 ? 19 : 25)
+            if ($7+0 == 0) bad=1
+            next
+        }
+        /^No self-tests have been logged\./ {empty++; next}
+        /^#/ {
+            row=$0
+            sub(/^#[[:space:]]*/, "", row)
+            sub(/[[:space:]]+$/, "", row)
+            if (row !~ /^[0-9]+[[:space:]]+/ || row+0 != ++count) bad=1
+            sub(/^[0-9]+[[:space:]]+/, "", row)
+            gsub(/[[:space:]]+/, " ", row)
+            if (row !~ / [0-9]+% [0-9]+ (-|[0-9]+)$/ || length(row)>120) bad=1
+            rows[count]=row
+        }
+        END {
+            if (bad || headers!=1 || count>capacity || (count==0 ? empty!=1 : empty!=0)) exit 1
+            print capacity, header
+            for (i=1; i<=count; i++) print rows[i]
+        }
+    '
+}
+smart_log_key() {
+    printf '%s %s %s %s %s %s %s %s\n' "$boot" "$job" "$slot" "$array_id" "$disk_id0" "$disk_id1" "$role" "$started"
+}
+smart_log_result() {
+    local before="$runtime/smart-before" key after type=Short
+    storage_smart_private "$before" 4096 && IFS= read -r key < "$before" &&
+        [ "$key" = "$(smart_log_key)" ] || return 1
+    after=$(smart_log "$1") || return 1
+    [ "$job" = smart-short ] || type=Extended
+    # One terminal record must precede the old history. A full ring can only
+    # lose its oldest entry. Identical full snapshots cannot prove a new test.
+    { cat "$before"; printf '\n%s\n' "$after"; } | awk -v type="$type" '
+        NR==1 {next}
+        NR==2 {header=$0; capacity=$1; next}
+        /^$/ {after=1; next}
+        !after {old[++count]=$0; next}
+        !new_header {new_header=$0; next}
+        {new[++entries]=$0}
+        END {
+            if (new_header!=header || entries!= (count<capacity ? count+1 : capacity)) exit 1
+            for (i=2; i<=entries; i++) if (new[i]!=old[i-1]) exit 1
+            changed=(entries!=count)
+            for (i=1; i<=entries; i++) if (new[i]!=old[i]) changed=1
+            prefix=type " offline "
+            if (!changed || index(new[1], prefix)!=1) exit 1
+            status=substr(new[1], length(prefix)+1)
+            if (status~/^Completed without error 00% [0-9]+ -$/) print "passed"
+            else if (status~/^(Aborted by host|Interrupted \(host reset\)) /) print "interrupted"
+            else if (status~/^(Fatal or unknown error|Completed: (unknown failure|electrical failure|servo\/seek failure|read failure|handling damage\?\?)) /) print "failed"
+            else exit 1
+        }
+    '
 }
 check_members() {
     local first second probe=$1
@@ -304,6 +377,7 @@ check_members() {
         *unsupported*) reason=unsupported; return 1 ;;
         *running*) reason=busy; return 1 ;;
         *failed*) reason=identity; return 1 ;;
+        *unknown*) reason=unsupported; return 1 ;;
     esac
 }
 preflight() {
@@ -322,10 +396,25 @@ preflight() {
         disk_counters "$disk0" >/dev/null && disk_counters "$disk1" >/dev/null
 }
 start_smart() {
-    local output disk="$disk0"
+    local output baseline temporary disk="$disk0"
     [ "$role" = 0 ] || disk=$disk1
     phase=intent evidence=no
     save_active || return 1
+    if ! same_topology || [ "$(read_attribute "$md/sync_action")" != idle ]; then
+        finish interrupted
+        return
+    fi
+    if ! baseline=$(smart_log "$disk"); then finish unverified; return; fi
+    temporary=$(mktemp "$runtime/.smart-before.XXXXXX") || return 1
+    if ! { smart_log_key; printf '%s\n' "$baseline"; } > "$temporary" ||
+        ! mv -fT -- "$temporary" "$runtime/smart-before"; then
+        rm -f -- "$temporary"
+        return 1
+    fi
+    case "$(smart_status "$disk")" in
+        passed|interrupted) ;;
+        *) finish unverified; return ;;
+    esac
     if ! same_topology || [ "$(read_attribute "$md/sync_action")" != idle ]; then
         finish interrupted
         return
@@ -338,52 +427,47 @@ start_smart() {
         fi
         return
     }
-    if ! printf '%s\n' "$output" | grep -Fq 'Testing has begun.'; then
+    if ! printf '%s\n' "$output" | grep -Fxq 'Testing has begun.'; then
         finish unverified
         return
     fi
     phase=running
-    if [ "$(smart_status "$disk")" = running ]; then evidence=yes; fi
     save_active && publish running "$job"
 }
 poll_smart() {
-    local disk="$disk0" limit=2700 result
+    local disk="$disk0" limit=2700 result status
     [ "$role" = 0 ] || disk=$disk1
     [ "$job" = smart-short ] || limit=172800
-    if [ "$stamp" -lt "$started" ] || [ "$((stamp - started))" -ge "$limit" ]; then
+    if smart_attempt_expired "$limit"; then
         finish interrupted
     elif [ "$phase" = between ]; then
         if preflight && check_members smart_status; then start_smart; else publish deferred "$job" "$reason"; fi
     else
-        result=$(smart_status "$disk")
+        status=$(smart_status "$disk")
         if [ "$phase" = intent ]; then
-            case "$result" in
+            case "$status" in
                 running) publish deferred "$job" busy ;;
-                standby|unsupported) publish deferred "$job" "$result" ;;
+                standby|unsupported) publish deferred "$job" "$status" ;;
                 *) finish unverified ;;
             esac
             return
         fi
-        case "$result" in
+        case "$status" in
             running)
-                if [ "$evidence" != yes ]; then phase=running evidence=yes; save_active || return 1; fi
                 publish running "$job"
                 ;;
             standby|unsupported)
-                publish deferred "$job" "$result"
+                publish deferred "$job" "$status"
                 ;;
-            failed|interrupted)
-                finish "$result"
-                ;;
-            passed)
-                if [ "$evidence" != yes ]; then
+            *)
+                result=$(smart_log_result "$disk") || result=unverified
+                if ! same_topology || [ "$(read_attribute "$md/sync_action")" != idle ]; then
+                    finish interrupted
+                elif [ "$result:$status" = passed:health-failed ]; then
                     finish unverified
-                elif [ "$role" = 1 ]; then
-                    finish passed
-                else
-                    role=1 phase=between evidence=no
-                    save_active && publish running "$job"
-                fi
+                elif [ "$result" = passed ] && [ "$role" = 0 ]; then
+                    park_smart
+                else finish "$result"; fi
                 ;;
         esac
     fi
@@ -391,7 +475,7 @@ poll_smart() {
 start_check() {
     # RAID1 check may rewrite a block if a member returns a read error.
     # The opt-in is limited to the already verified writable array.
-    local prior_status next_status
+    local prior_status next_status observation
     if ! array_writable; then publish deferred "$job" readonly; return; fi
     if ! full_check_range; then publish deferred "$job" unsupported; return; fi
     phase=intent evidence=no
@@ -407,12 +491,29 @@ start_check() {
         passed:passed|interrupted:passed|passed:interrupted|interrupted:interrupted) ;;
         *) finish interrupted; return ;;
     esac
-    if ! printf '%s\n' check > "$md/sync_action"; then finish unverified; return; fi
+    if ! same_topology || ! array_writable || ! full_check_range ||
+        [ "$(read_attribute "$md/sync_action")" != idle ]; then
+        finish interrupted
+        return
+    fi
+    observation=$(mktemp "$runtime/.md-observation.XXXXXX") || return 1
+    if ! mv -fT -- "$observation" "$runtime/md-observation"; then
+        rm -f -- "$observation"
+        return 1
+    fi
+    if ! /usr/libexec/revival/storage-maintenance-md start "$md" "$runtime/md-observation" \
+        </dev/null >/dev/null 2>&1 8>&- 9>&-; then
+        finish unverified
+        return
+    fi
     phase=running
     save_active && publish running "$job"
 }
+check_observer_running() {
+    /usr/libexec/revival/storage-maintenance-md running "$runtime/md-observation" 8>&- 9>&-
+}
 poll_check() {
-    local sync completed separator total sectors
+    local sync result sectors extra observation="$runtime/md-observation"
     sync=$(read_attribute "$md/sync_action")
     if [ "$phase" = intent ]; then
         if [ "$sync" = check ]; then publish deferred "$job" busy; else finish unverified; fi
@@ -420,25 +521,22 @@ poll_check() {
     fi
     case "$sync" in
         check)
-            if [ -r "$md/sync_completed" ] && read -r completed separator total < "$md/sync_completed" &&
-                number "$completed" && number "$total" && [ "$separator" = / ] &&
-                [ "$total" != 0 ] && [ "$completed" = "$total" ] && [ "$evidence" != yes ]; then
-                phase=running evidence=yes
-                save_active || return 1
-            fi
-            publish running "$job"
+            if check_observer_running; then publish running "$job"; else publish deferred "$job" unsupported; fi
             ;;
         idle)
-            if [ "$(read_attribute "$md/last_sync_action")" != check ]; then finish unverified; return; fi
-            sectors=$(read_attribute "$md/mismatch_cnt")
-            if ! number "$sectors"; then finish unverified; return; fi
-            if [ "$sectors" != 0 ]; then
-                finish mismatch "$sectors"
-            elif [ "$evidence" = yes ]; then
-                finish passed "$sectors"
-            else
-                finish unverified "$sectors"
+            if private_file "$observation" && read -r result sectors extra < "$observation"; then
+                if [ -z "$extra" ] && number "$sectors"; then
+                    case "$result:$sectors" in
+                        passed:0) finish passed 0; return ;;
+                        mismatch:0) ;;
+                        mismatch:*) finish mismatch "$sectors"; return ;;
+                    esac
+                fi
+            elif check_observer_running; then
+                publish running "$job"
+                return
             fi
+            finish unverified
             ;;
         '') publish deferred "$job" unsupported ;;
         *) finish interrupted ;;
@@ -457,7 +555,9 @@ stop_scheduler() {
         # Do not stop an unrelated resync, repair or a check on a replacement
         # array. An interrupted initiation is ambiguous and cannot own a check.
         [ "$phase" = running ] && same_topology || return 1
-        printf '%s\n' idle > "$md/sync_action" || return 1
+        if check_observer_running && [ "$(read_attribute "$md/sync_action")" = check ]; then
+            printf '%s\n' idle > "$md/sync_action" || return 1
+        fi
         [ "$(read_attribute "$md/sync_action")" = idle ] || return 1
     elif [ "$sync" = check ]; then
         return 1
