@@ -49,7 +49,17 @@ storage_smart() {
             printf 'Self-test execution status:      (%s) fixture\\n' "$(cat "$PWD/code")"
             ;;
         -b)
-            [ "$1:$2:$3:$4" = '-b:exit:-l:xselftest,selftest' ]
+            [ "$1:$2:$3" = '-b:exit:-l' ]
+            case "$4" in
+                xselftest,selftest)
+                    if [ "${EXTENDED_BROKEN:-0}" = 1 ]; then
+                        printf 'Read SMART Extended Self-test Log failed\\n'
+                        return 4
+                    fi
+                    ;;
+                selftest) [ "${EXTENDED_BROKEN:-0}" = 1 ] ;;
+                *) return 2 ;;
+            esac
             if [ -e "$PWD/issued" ]; then
                 cat "$PWD/after"
                 if [ -e "$PWD/replaced-when-reading" ]; then : > "$PWD/replaced"; fi
@@ -86,7 +96,7 @@ fi
         work.mkdir()
         (work / "before").write_text(before)
         (work / "after").write_text(after)
-        (work / "code").write_text("0\n")
+        (work / "code").write_text(options.get("BEFORE_CODE", "0") + "\n")
         run = subprocess.run([busybox, "sh", script], cwd=work, capture_output=True, text=True, timeout=5,
                              env=os.environ | options)
         assert run.returncode == 0, (name, run.stderr)
@@ -97,6 +107,8 @@ fi
 
     run_case("quick-extended", log(header=EXTENDED), log(PASSED, header=EXTENDED), "result passed")
     run_case("quick-legacy", log(), log(PASSED), "parked", ROLE="0")
+    run_case("extended-unreadable", log(), log(PASSED), "result passed", EXTENDED_BROKEN="1")
+    run_case("after-failed-test", log(FAILED), log(PASSED, FAILED), "result passed", BEFORE_CODE="112")
     run_case("unchanged", log(PASSED), log(PASSED), "result unverified")
     run_case("no-log", "SMART Self-test Log not supported\n", log(PASSED), "result unverified", issued=False)
     run_case("lost-after", log(), "SMART Self-test Log not supported\n", "result unverified")

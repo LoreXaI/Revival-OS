@@ -305,6 +305,12 @@ smart_log() {
     # Prefer the ATA extended log and allow smartctl's standard-log fallback.
     # Historical self-test failures set bit 7 without invalidating the log.
     output=$(storage_smart -b exit -l xselftest,selftest "$dev/${disk##*/}" 2>&1) || rc=$?
+    if [ "$((rc & 7))" = 4 ] && printf '%s\n' "$output" | grep -Fxq 'Read SMART Extended Self-test Log failed'; then
+        # Some ATA paths advertise the extended log but can read only the
+        # standard log. Require a separately successful guarded read.
+        rc=0
+        output=$(storage_smart -b exit -l selftest "$dev/${disk##*/}" 2>&1) || rc=$?
+    fi
     [ "$((rc & 7))" = 0 ] || return 1
     printf '%s\n' "$output" | awk '
         /^SMART Self-test log structure revision number [0-9]+$/ {
@@ -335,13 +341,14 @@ smart_log() {
         }
     '
 }
-smart_log_key() {
-    printf '%s %s %s %s %s %s %s %s\n' "$boot" "$job" "$slot" "$array_id" "$disk_id0" "$disk_id1" "$role" "$started"
+observation_key() {
+    printf '%s %s %s %s %s %s %s %s %s\n' \
+        "$boot" "$job" "$slot" "$array_id" "$disk_id0" "$disk_id1" "$role" "$started" "${started_uptime:--}"
 }
 smart_log_result() {
     local before="$runtime/smart-before" key after type=Short
     storage_smart_private "$before" 4096 && IFS= read -r key < "$before" &&
-        [ "$key" = "$(smart_log_key)" ] || return 1
+        [ "$key" = "$(observation_key)" ] || return 1
     after=$(smart_log "$1") || return 1
     [ "$job" = smart-short ] || type=Extended
     # One terminal record must precede the old history. A full ring can only
@@ -376,7 +383,7 @@ check_members() {
         *standby*) reason=standby; return 1 ;;
         *unsupported*) reason=unsupported; return 1 ;;
         *running*) reason=busy; return 1 ;;
-        *failed*) reason=identity; return 1 ;;
+        *health-failed*) reason=identity; return 1 ;;
         *unknown*) reason=unsupported; return 1 ;;
     esac
 }
@@ -406,13 +413,13 @@ start_smart() {
     fi
     if ! baseline=$(smart_log "$disk"); then finish unverified; return; fi
     temporary=$(mktemp "$runtime/.smart-before.XXXXXX") || return 1
-    if ! { smart_log_key; printf '%s\n' "$baseline"; } > "$temporary" ||
+    if ! { observation_key; printf '%s\n' "$baseline"; } > "$temporary" ||
         ! mv -fT -- "$temporary" "$runtime/smart-before"; then
         rm -f -- "$temporary"
         return 1
     fi
     case "$(smart_status "$disk")" in
-        passed|interrupted) ;;
+        passed|interrupted|failed) ;;
         *) finish unverified; return ;;
     esac
     if ! same_topology || [ "$(read_attribute "$md/sync_action")" != idle ]; then
@@ -475,7 +482,7 @@ poll_smart() {
 start_check() {
     # RAID1 check may rewrite a block if a member returns a read error.
     # The opt-in is limited to the already verified writable array.
-    local prior_status next_status observation
+    local prior_status next_status observation owner
     if ! array_writable; then publish deferred "$job" readonly; return; fi
     if ! full_check_range; then publish deferred "$job" unsupported; return; fi
     phase=intent evidence=no
@@ -497,8 +504,10 @@ start_check() {
         return
     fi
     observation=$(mktemp "$runtime/.md-observation.XXXXXX") || return 1
-    if ! mv -fT -- "$observation" "$runtime/md-observation"; then
-        rm -f -- "$observation"
+    owner=$(mktemp "$runtime/.md-owner.XXXXXX") || { rm -f -- "$observation"; return 1; }
+    if ! observation_key > "$owner" || ! mv -fT -- "$observation" "$runtime/md-observation" ||
+        ! mv -fT -- "$owner" "$runtime/md-owner"; then
+        rm -f -- "$observation" "$owner"
         return 1
     fi
     if ! /usr/libexec/revival/storage-maintenance-md start "$md" "$runtime/md-observation" \
@@ -509,8 +518,12 @@ start_check() {
     phase=running
     save_active && publish running "$job"
 }
+check_observer_owner() {
+    local key owner="$runtime/md-owner"
+    private_file "$owner" && IFS= read -r key < "$owner" && [ "$key" = "$(observation_key)" ]
+}
 check_observer_running() {
-    /usr/libexec/revival/storage-maintenance-md running "$runtime/md-observation" 8>&- 9>&-
+    check_observer_owner && /usr/libexec/revival/storage-maintenance-md running "$runtime/md-observation" 8>&- 9>&-
 }
 poll_check() {
     local sync result sectors extra observation="$runtime/md-observation"
@@ -524,7 +537,7 @@ poll_check() {
             if check_observer_running; then publish running "$job"; else publish deferred "$job" unsupported; fi
             ;;
         idle)
-            if private_file "$observation" && read -r result sectors extra < "$observation"; then
+            if check_observer_owner && private_file "$observation" && read -r result sectors extra < "$observation"; then
                 if [ -z "$extra" ] && number "$sectors"; then
                     case "$result:$sectors" in
                         passed:0) finish passed 0; return ;;
