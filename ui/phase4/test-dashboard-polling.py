@@ -299,6 +299,18 @@ def exercise(driver, fixture):
                 assert run("return !document.querySelector('#maintenance-settings').hidden")
 
         fixture.requests.clear()
+        navigate("?storage-backoff=1#overview")
+        eventually(ready)
+        advance(0)
+        wait_refresh(1, "stale")
+        run("location.hash = 'storage/maintenance'")
+        eventually(lambda: run("return !document.querySelector('#maintenance-settings').closest('[hidden]')"))
+        run("location.hash = 'storage/events'")
+        eventually(lambda: run("const status = document.querySelector('#storage-event-window'); "
+                               "return !status.closest('[hidden]') && status.textContent === 'Registro non disponibile'"))
+        assert fixture.requests.count("/api/telemetry") == 1
+
+        fixture.requests.clear()
         fixture.telemetry_error = 401
         navigate("?apps-telemetry-refused=1#apps")
         eventually(lambda: run("return document.querySelector('#apps-system-message')?.textContent.includes('Riprova')"))

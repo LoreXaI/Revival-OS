@@ -1199,7 +1199,7 @@ def exercise_torrents(run, screenshot, press, screenshots):
         "document.dispatchEvent(new Event('visibilitychange'))")
     assert not timers()
     run("delete document.hidden; document.dispatchEvent(new Event('visibilitychange'))")
-    assert timers() == [15000]
+    eventually(lambda: timers() == [15000])
 
     click('[data-torrent-command="pause"]')
     wait_text("#torrents-queue tr[data-selected=true]", "In pausa")

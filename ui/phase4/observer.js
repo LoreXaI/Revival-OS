@@ -280,7 +280,10 @@ function showLoadedView(route, moveFocus) {
     window.scrollTo(0, previousContext?.y ?? 0);
   }
   document.dispatchEvent(new CustomEvent("revival-view", {detail: {view: next, page, domain, administrator}}));
-  if (latestSample && route.telemetry) renderView(latestSample, route);
+  if (route.telemetry) {
+    if (latestSample) renderView(latestSample, route);
+    else if (consecutiveFailures) renderUnavailableStorage(route);
+  }
   scheduleRefresh();
   trackingContext = viewContext();
 }
@@ -1719,6 +1722,12 @@ function renderView(data, {view, page}) {
   }
 }
 
+function renderUnavailableStorage({view, page}) {
+  if (view !== "storage") return;
+  if (page === "maintenance") storageMaintenance({});
+  if (page === "events") storageEvents({});
+}
+
 const refreshButton = document.querySelector("#telemetry-refresh");
 const connection = document.querySelector("#connection-state");
 const sampleTime = document.querySelector("#sample-time");
@@ -1785,10 +1794,7 @@ function refresh() {
       nextSample = performance.now() + (consecutiveFailures === 1 ? 30_000 : 60_000);
       connection.dataset.state = "stale";
       markTrafficUnavailable();
-      if (!latestSample && currentRoute.view === "storage") {
-        if (currentRoute.page === "maintenance") storageMaintenance({});
-        if (currentRoute.page === "events") storageEvents({});
-      }
+      if (!latestSample) renderUnavailableStorage(currentRoute);
       connection.textContent = last ? "Dati non aggiornati · Ultima ricezione alle" : "Telemetria non disponibile";
       status.textContent = last
         ? "Sorgente non accessibile. Ultimi dati del " + last.toLocaleTimeString("it-IT") + "."
