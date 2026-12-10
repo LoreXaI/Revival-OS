@@ -1801,6 +1801,14 @@ def exercise(driver, browser_url, screenshots=None):
                    "long.textContent.includes('Ultimo tentativo · Esito da verificare') && "
                    "long.textContent.includes('Ultimo esito verificato · Completato') && "
                    "raid.textContent.includes('Avanzamento · 25%') && raid.textContent.includes('Prossimo appuntamento')")
+        refresh_telemetry_with(storage_maintenance={
+            "schema": 1, "status": "deferred", "reason": "clock", "jobs": [],
+            "last": {"job": "raid-check", "result": "passed", "time": 1796679000, "mismatches": 0},
+        })
+        assert run("return document.querySelector('#maintenance-jobs').hidden && "
+                   "!document.querySelector('#maintenance-last').hidden && "
+                   "document.querySelector('#maintenance-last').textContent.includes('Verifica RAID') && "
+                   "document.querySelector('#maintenance-status').textContent.includes('Orario da verificare')")
         refresh_telemetry_with(storage_maintenance=None)
         assert run("return document.querySelector('#maintenance-status').textContent.includes('non disponibile') && "
                    "!document.querySelector('#maintenance-settings').hidden && "

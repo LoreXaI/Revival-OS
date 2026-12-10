@@ -93,8 +93,10 @@ notice() {
     if [ -x "$events" ]; then "$events" "$1" "$2" "$3" 8>&- 9>&- || :; fi
 }
 save_line() {
-    local temporary
-    temporary=$(mktemp "$journal/.journal.XXXXXX") || return 1
+    # The scheduler lock serializes journal writes. Reuse the same staging
+    # path so an interrupted rename cannot accumulate temporary records.
+    local temporary=$journal/.next
+    rm -f -- "$temporary" || return 1
     if printf '%s\n' "$2" > "$temporary" && mv -fT -- "$temporary" "$1"; then return 0; fi
     rm -f -- "$temporary"
     return 1
@@ -562,7 +564,8 @@ start_check() {
         rm -f -- "$observation" "$owner"
         return 1
     fi
-    if ! /usr/libexec/revival/storage-maintenance-md start "$md" "$runtime/md-observation" \
+    rm -f -- "$runtime/md-control" && mkfifo -m 0600 "$runtime/md-control" || return 1
+    if ! /usr/libexec/revival/storage-maintenance-md start "$md" "$runtime/md-observation" "$runtime/md-control" \
         </dev/null >/dev/null 2>&1 8>&- 9>&-; then
         finish unverified
         return
@@ -577,6 +580,10 @@ check_observer_owner() {
 check_observer_running() {
     check_observer_owner && /usr/libexec/revival/storage-maintenance-md running "$runtime/md-observation" 8>&- 9>&-
 }
+cancel_check() {
+    same_topology && check_observer_owner &&
+        /usr/libexec/revival/storage-maintenance-md cancel "$runtime/md-control" 8>&- 9>&-
+}
 check_completion() {
     local result sectors extra observation="$runtime/md-observation"
     check_observer_owner && private_file "$observation" &&
@@ -587,6 +594,14 @@ check_completion() {
         *) return 1 ;;
     esac
 }
+finish_stopped_check() {
+    local completion
+    if completion=$(check_completion); then
+        finish "${completion% *}" "${completion#* }"
+    else
+        finish interrupted
+    fi
+}
 poll_check() {
     local sync completion
     sync=$(read_attribute "$md/sync_action")
@@ -596,7 +611,18 @@ poll_check() {
     fi
     case "$sync" in
         check)
-            if check_observer_running; then publish running "$job"; else publish deferred "$job" unsupported; fi
+            if storage_guard && [ "$protect_maintenance" = 1 ]; then
+                if cancel_check &&
+                    [ "$(read_attribute "$md/sync_action")" = idle ]; then
+                    finish_stopped_check
+                else
+                    publish deferred "$job" storage_protection
+                fi
+            elif check_observer_running; then
+                publish running "$job"
+            else
+                publish deferred "$job" unsupported
+            fi
             ;;
         idle)
             if completion=$(check_completion); then
@@ -631,10 +657,10 @@ stop_scheduler() {
         # Do not stop an unrelated resync, repair or a check on a replacement
         # array. An interrupted initiation is ambiguous and cannot own a check.
         [ "$phase" = running ] && same_topology || return 1
-        if check_observer_running && [ "$(read_attribute "$md/sync_action")" = check ]; then
-            printf '%s\n' idle > "$md/sync_action" || return 1
-        fi
+        cancel_check || :
         [ "$(read_attribute "$md/sync_action")" = idle ] || return 1
+        finish_stopped_check
+        return
     elif [ "$sync" = check ]; then
         return 1
     fi

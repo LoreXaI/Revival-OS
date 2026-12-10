@@ -65,15 +65,26 @@ static bool record_result(int output, const char *result, unsigned long long mis
     return size > 0 && (size_t)size < sizeof(row) && pwrite(output, row, (size_t)size, 0) == size;
 }
 
-static void observe(const int attrs[ATTRIBUTES], int output)
+static int pending_action(int fd)
+{
+    struct pollfd immediate = {.fd = fd, .events = POLLPRI};
+    return poll(&immediate, 1, 0);
+}
+
+static void observe(const int attrs[ATTRIBUTES], int output, int control)
 {
     struct pollfd notify[] = {{.fd = attrs[ACTION], .events = POLLPRI},
-                              {.fd = attrs[COMPLETED], .events = POLLPRI}};
+                              {.fd = attrs[COMPLETED], .events = POLLPRI},
+                              {.fd = control, .events = POLLIN}};
     unsigned long long previous = 0, expected_total = 0, mismatches = 0;
 
     for (;;) {
         char action[VALUE_LENGTH], value[VALUE_LENGTH];
         unsigned long long current, total, sectors;
+        bool cancel = (notify[2].revents & POLLIN) != 0;
+        // Check before reading sync_action, which consumes its notification.
+        if (cancel && pending_action(attrs[ACTION]) != 0)
+            notify[0].revents |= POLLPRI;
         if (!read_value(attrs[ACTION], action) || !full_range(attrs))
             return;
         if (strcmp(action, "idle") == 0) {
@@ -90,9 +101,9 @@ static void observe(const int attrs[ATTRIBUTES], int output)
         if (strcmp(action, "check") != 0 || !read_value(attrs[COMPLETED], value))
             return;
 
-        // A new action notification with an ongoing check after data has been
-        // scanned can indicate that it stopped and another check took its place.
-        if (previous > 0 && (notify[0].revents & POLLPRI))
+        // A new action notification while observing a check can also mean
+        // that it stopped and another check took its place before we saw it.
+        if (notify[0].revents & POLLPRI)
             return;
         if (position(value, &current, &total)) {
             if (current < previous || (expected_total && total != expected_total))
@@ -111,6 +122,13 @@ static void observe(const int attrs[ATTRIBUTES], int output)
                 return;
             continue;
         } else if (previous > 0 || (strcmp(value, "none") != 0 && strcmp(value, "delayed") != 0)) {
+            return;
+        }
+
+        if (cancel) {
+            if (lseek(attrs[ACTION], 0, SEEK_SET) >= 0 && pending_action(attrs[ACTION]) == 0 &&
+                write(attrs[ACTION], "idle\n", 5) == 5 && mismatches > 0)
+                record_result(output, "mismatch", mismatches);
             return;
         }
 
@@ -139,11 +157,35 @@ static int open_observation(const char *path)
     return -1;
 }
 
-static int start(const char *md_path, int output)
+static int open_control(const char *path, int access)
+{
+    int fd = open(path, access | O_NONBLOCK | O_CLOEXEC | O_NOFOLLOW);
+    if (fd < 0)
+        return -1;
+    struct stat info;
+    if (fstat(fd, &info) == 0 && S_ISFIFO(info.st_mode) && (info.st_mode & 07777) == 0600 &&
+        info.st_uid == 0 && info.st_gid == 0 && info.st_nlink == 1)
+        return fd;
+    close(fd);
+    return -1;
+}
+
+static int cancel_check(const char *path)
+{
+    int fd = open_control(path, O_WRONLY);
+    if (fd < 0 || write(fd, "1", 1) != 1)
+        return 1;
+    struct pollfd reader = {.fd = fd};
+    // The writer sees POLLERR once the observer closes the last reader.
+    return !(poll(&reader, 1, 2000) > 0 && (reader.revents & POLLERR));
+}
+
+static int start(const char *md_path, int output, const char *control_path)
 {
     int md = open(md_path, O_DIRECTORY | O_RDONLY | O_CLOEXEC | O_NOFOLLOW);
+    int control = open_control(control_path, O_RDWR);
     struct statfs fs;
-    if (md < 0 || fstatfs(md, &fs) != 0 || (unsigned long)fs.f_type != SYSFS_MAGIC ||
+    if (control < 0 || md < 0 || fstatfs(md, &fs) != 0 || (unsigned long)fs.f_type != SYSFS_MAGIC ||
         flock(output, LOCK_EX | LOCK_NB) != 0)
         return 1;
 
@@ -174,20 +216,22 @@ static int start(const char *md_path, int output)
     if (write(ack[1], "1", 1) != 1)
         _exit(1);
     close(ack[1]);
-    observe(attrs, output);
+    observe(attrs, output, control);
     _exit(0);
 }
 
 int main(int argc, char **argv)
 {
-    if (geteuid() != 0 || (argc != 3 && argc != 4))
+    if (geteuid() != 0 || (argc != 3 && argc != 5))
         return 1;
-    int output = open_observation(argv[argc - 1]);
+    if (argc == 3 && strcmp(argv[1], "cancel") == 0)
+        return cancel_check(argv[2]);
+    int output = open_observation(argv[argc == 5 ? 3 : 2]);
     if (output < 0)
         return 1;
     if (argc == 3 && strcmp(argv[1], "running") == 0)
         return !(flock(output, LOCK_EX | LOCK_NB) != 0 && errno == EWOULDBLOCK);
-    if (argc == 4 && strcmp(argv[1], "start") == 0)
-        return start(argv[2], output);
+    if (argc == 5 && strcmp(argv[1], "start") == 0)
+        return start(argv[2], output, argv[4]);
     return 1;
 }

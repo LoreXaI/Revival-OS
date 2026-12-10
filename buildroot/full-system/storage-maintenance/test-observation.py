@@ -152,19 +152,25 @@ static void set_value(int fd, const char *value)
 
 int fixture_poll(struct pollfd *fds, nfds_t count, int wait)
 {
-    assert(count == 2 && fds[0].events == POLLPRI && fds[1].events == POLLPRI && wait > 0);
+    if (count == 1) {
+        assert(fds[0].events == POLLPRI && wait == 0);
+        fds[0].revents = 0;
+        return 0;
+    }
+    assert(count == 3 && fds[0].events == POLLPRI && fds[1].events == POLLPRI && fds[2].events == POLLIN && wait > 0);
     assert(next->action && next->progress && next->sectors && next->minimum);
     set_value(descriptors[ACTION], next->action);
     set_value(descriptors[COMPLETED], next->progress);
     set_value(descriptors[MISMATCH], next->sectors);
     set_value(descriptors[MINIMUM], next->minimum);
-    fds[0].revents = next->action_event;
+    fds[0].revents = next->action_event & POLLPRI;
     fds[1].revents = POLLPRI;
+    fds[2].revents = next->action_event & POLLIN;
     next++;
     return 1;
 }
 
-static void run(const struct sample *samples, const char *expected)
+static bool run(const struct sample *samples, const char *expected)
 {
     FILE *inputs[ATTRIBUTES];
     for (size_t i = 0; i < ATTRIBUTES; i++) {
@@ -182,13 +188,16 @@ static void run(const struct sample *samples, const char *expected)
     set_value(descriptors[LAST], "check\n");
     set_value(descriptors[DEGRADED], "0\n");
     next = samples;
-    observe(descriptors, fileno(output));
+    observe(descriptors, fileno(output), -1);
     char result[VALUE_LENGTH] = {0};
     assert(pread(fileno(output), result, sizeof(result) - 1, 0) >= 0);
     assert(strcmp(result, expected) == 0);
+    char action[VALUE_LENGTH];
+    bool idle = read_value(descriptors[ACTION], action) && strncmp(action, "idle", 4) == 0;
     for (size_t i = 0; i < ATTRIBUTES; i++)
         fclose(inputs[i]);
     fclose(output);
+    return idle;
 }
 
 int main(void)
@@ -218,6 +227,20 @@ int main(void)
         {"check\n", "100 / 100\n", "0\n", "0\n", POLLPRI}, {0}
     };
     run(restarted, "");
+    const struct sample restarted_before_progress[] = {
+        {"check\n", "50 / 100\n", "0\n", "0\n", POLLPRI},
+        {"check\n", "100 / 100\n", "0\n", "0\n", 0},
+        {"idle\n", "none\n", "0\n", "0\n", POLLPRI}, {0}
+    };
+    run(restarted_before_progress, "");
+    const struct sample cancelled[] = {
+        {"check\n", "50 / 100\n", "8\n", "0\n", POLLIN}, {0}
+    };
+    assert(run(cancelled, "mismatch 8\n"));
+    const struct sample replaced_before_stop[] = {
+        {"check\n", "50 / 100\n", "0\n", "0\n", POLLPRI | POLLIN}, {0}
+    };
+    assert(!run(replaced_before_stop, ""));
     const struct sample limited[] = {
         {"check\n", "25 / 100\n", "0\n", "25\n", 0}, {0}
     };

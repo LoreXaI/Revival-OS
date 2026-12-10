@@ -33,7 +33,6 @@ def exercise(work, busybox):
     journal = state / "storage-maintenance-journal"
     runtime = run / "revival-storage-maintenance"
     status = runtime / "status.json"
-    native = "storage-maintenance-md" in (HERE / "revival-storage-maintenance").read_text()
     trace = work / "calls"
     notices = work / "notices"
     boot = work / "proc/sys/kernel/random/boot_id"
@@ -59,7 +58,12 @@ def exercise(work, busybox):
     ])
     smart = fixture_source("smart", POLICY / "storage-smart.sh", [
         ("timeout -k 1 4 smartctl", f"{work}/smartctl"),
-    ] + ([("ls -ldn -- ", f"{work}/owners ")] if native else []))
+        ("ls -ldn -- ", f"{work}/owners "),
+    ])
+    protection = fixture_source("protection", HERE.parent / "storage-protection/storage-protection.sh", [
+        ("/run/revival-storage-protection/gate", run / "revival-storage-protection/gate"),
+        ("/proc/uptime", work / "proc/uptime"),
+    ])
     script = fixture_source("scheduler", HERE / "revival-storage-maintenance", [
         ("run=/run", f"run={run}"), ("sys=/sys", f"sys={work}/sys"),
         ("dev=/dev", f"dev={work}/dev"), ("proc=/proc", f"proc={work}/proc"),
@@ -67,12 +71,14 @@ def exercise(work, busybox):
         ("/usr/lib/revival/storage-topology.sh", topology),
         ("/usr/lib/revival/storage-settings.sh", settings),
         ("/usr/lib/revival/storage-smart.sh", smart),
+        ("/usr/lib/revival/storage-protection.sh", protection),
         ("/usr/libexec/revival/storage-maintenance-sync", f"{work}/sync"),
+        ("/usr/libexec/revival/storage-maintenance-md", f"{work}/md-observer"),
         ("/usr/libexec/revival/storage-event", f"{work}/event"),
         ("/usr/sbin/revival-state require", f"{work}/require require"),
         ("ls -ldn -- ", f"{work}/owners "),
         ("sleep 2", f"{work}/sample-window"), ("date -u", f"{work}/clock"),
-    ] + ([("/usr/libexec/revival/storage-maintenance-md", f"{work}/md-observer")] if native else []))
+    ])
     executable(work / "require", f'test "$1" = require && test -f "{work}/verified"\n')
     executable(work / "owners", 'ls -ldn -- "$@" | awk \'{$3=0; $4=0; print}\'\n')
     executable(work / "clock", f'if [ "$1" = -d ]; then exec "{busybox}" date -u "$@"; fi\ncat "{work}/clock-value"\n')
@@ -100,6 +106,10 @@ printf '%s %s %s %s %s %s %s %s %s 0 0\\n' \\
 case "$1" in
     start) printf 'check\\n' > "$2/sync_action" ;;
     running) test -f "$2" && test ! -s "$2" && test "$(cat '{md}/sync_action')" = check ;;
+    cancel)
+        test -p "$2" && test ! -e '{work}/external-check' || exit 1
+        printf 'idle\\n' > '{md}/sync_action'
+        ;;
     *) exit 1 ;;
 esac
 """)
@@ -207,7 +217,7 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
         write(md / "last_sync_action", "check\n")
         write(md / "sync_action", "idle\n")
         write(md / "mismatch_cnt", f"{mismatches}\n")
-        if native and (mismatches or witnessed):
+        if mismatches or witnessed:
             outcome = "mismatch" if mismatches else "passed"
             write(runtime / "md-observation", f"{outcome} {mismatches}\n")
 
@@ -296,8 +306,6 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
     assert tick()["status"] == "running" and calls() == ["-t short sdb"]
     write(work / "sdb-mode", "passed\n")
     parked = tick()
-    if not native:
-        parked = tick()
     assert job(parked, "smart-short")["members"] == ["passed", None], parked
     assert (journal / "members-smart-short").exists() and not (runtime / "active").exists()
     assert tick()["reason"] == "settling" and calls() == ["-t short sdb"]
@@ -477,8 +485,6 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
     assert tick()["job"] == "smart-short"
     write(work / "sdb-mode", "passed\n")
     parked = tick()
-    if not native:
-        parked = tick()
     assert job(parked, "smart-short")["members"] == ["passed", None], parked
     settings_for()
     disabled = job(tick(), "smart-short")
@@ -490,6 +496,34 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
     reenabled = job(tick(), "smart-short")
     assert reenabled["next_appointment"] == epoch("2027-06-12T02:00:00"), reenabled
     assert reenabled["state"] == "scheduled" and len(calls()) == count, reenabled
+
+    # A fresh protection signal can interrupt an owned check. An unrelated
+    # check with identical sysfs state must be left alone.
+    clock("2027-06-05T04:49:00")
+    paired(smart_short_enabled="false", smart_long_enabled="false")
+    assert tick()["reason"] == "clock"
+    assert tick()["status"] == "idle"
+    assert tick()["status"] == "idle"
+    assert tick()["reason"] == "settling"
+    assert tick()["job"] == "raid-check"
+    gate = run / "revival-storage-protection/gate"
+    owner = runtime / "md-owner"
+    witness = owner.read_text()
+    write(owner, "unrelated check\n")
+    write(gate, f"v1 {uptime + 300} 1 1 1 0 0\n")
+    held = tick()
+    assert held["reason"] == "storage_protection" and (md / "sync_action").read_text() == "check\n", held
+    write(owner, witness)
+    write(gate, f"v1 {uptime + 300} 1 1 1 0 0\n")
+    held = job(tick(), "raid-check")
+    assert (md / "sync_action").read_text() == "idle\n", held
+    assert held["state"] == "retry_wait" and held["last_attempt"]["result"] == "interrupted", held
+    gate.unlink()
+    assert tick(seconds=1800)["reason"] == "settling"
+    assert tick()["job"] == "raid-check"
+    write(work / "external-check", "")
+    assert tick("stop", expected=1)["reason"] == "stopping"
+    assert (md / "sync_action").read_text() == "check\n"
     print("PASS durable recovery, clock steps, coalescing, guards, order, finite retries, member progress and journal migration")
 
 

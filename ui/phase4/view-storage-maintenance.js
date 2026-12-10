@@ -76,7 +76,7 @@ function renderMaintenanceJobs(jobs) {
     if (!maintenanceJobs.has(job?.job)) continue;
     byJob.set(job.job, byJob.has(job.job) ? null : job);
   }
-  maintenanceTable.hidden = !Array.isArray(jobs);
+  maintenanceTable.hidden = byJob.size === 0;
   const rows = [...maintenanceJobs].map(([key, label]) => {
     const job = byJob.get(key);
     if (!maintenanceJobStates.has(job?.state)) return [[label], ["Stato non disponibile"], ["—"]];
