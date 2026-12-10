@@ -2670,8 +2670,13 @@ def exercise(driver, browser_url, screenshots=None):
         assert run("return document.querySelector('#layout-preview').hidden && "
                    "document.querySelector('#layout-commit-button').disabled")
         Fixture.layout["revision"] = "e" * 64
-        run("delete document.hidden; document.dispatchEvent(new Event('visibilitychange'))")
-        eventually(lambda: run("return !document.querySelector('#layout-reload').disabled"))
+        run("window.layoutChoiceBeforeResume = document.querySelector('[name=mode][value=format-partition]');"
+            "delete document.hidden; document.dispatchEvent(new Event('visibilitychange'))")
+        eventually(lambda: run("""
+            const choice = document.querySelector('[name=mode][value=format-partition]');
+            return choice && choice !== window.layoutChoiceBeforeResume &&
+                !document.querySelector('#layout-reload').disabled;
+        """))
         run("document.querySelector('[name=mode][value=format-partition]').click();"
             "document.querySelector('#layout-selection input').click();"
             "const select = document.querySelector('#layout-partition'); select.value = '1';"
@@ -2845,7 +2850,8 @@ def exercise(driver, browser_url, screenshots=None):
             previous = Fixture.calls.count("/api/apps")
             fallback = urlsplit(browser_url)._replace(query="mtls=1", fragment="apps").geturl()
             browser_request(driver, path + "/url", {"url": fallback})
-            eventually(lambda: run("return document.querySelector('.settings-nav')?.hidden === false"))
+            eventually(lambda: run("return document.querySelector('#dashboard-content')?.hidden === false && "
+                                   "document.querySelector('.settings-nav')?.hidden === false"))
             assert run("return document.querySelector('#view-nav a[href=\"#apps\"]').hidden && "
                        "!document.querySelector('#apps')")
             assert Fixture.calls.count("/api/apps") == previous
