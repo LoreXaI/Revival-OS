@@ -1586,11 +1586,11 @@ def exercise(driver, browser_url, screenshots=None):
         assert not any(path.startswith("/view-") or path in ("/files.js", "/share-permissions.js", "/accounts.js")
                        for path in Fixture.asset_requests), Fixture.asset_requests
         initial_assets = Fixture.asset_requests[first_asset:]
-        assert len(initial_assets) <= 12, initial_assets
+        assert len(initial_assets) <= 7, initial_assets
         asset_bytes = sum((Fixture.public / ASSETS[asset][0]).stat().st_size for asset in initial_assets)
-        assert asset_bytes <= 275_575, (asset_bytes, initial_assets)
+        assert asset_bytes <= 200 * 1024, (asset_bytes, initial_assets)
         markup = json.dumps((Fixture.public / "index.html").read_text())
-        assert run(f"return new DOMParser().parseFromString({markup}, 'text/html').querySelectorAll('*').length") <= 600
+        assert run(f"return new DOMParser().parseFromString({markup}, 'text/html').querySelectorAll('*').length") <= 300
         assert run("return performance.getEntriesByType('resource').every(e => new URL(e.name).origin === location.origin)")
         assert not run("return Boolean(document.querySelector('#files, #settings, #media, #torrents'))")
         assert run("return !document.querySelector('#overview').hidden && "
@@ -2174,6 +2174,39 @@ def exercise(driver, browser_url, screenshots=None):
             "64", "128", "58990", "0", "0", "0", "0", "", "0", "0", "",
         ], torrent_controls
         assert Fixture.torrent_state["values"]["upload_kib"] == 0
+
+        browser_request(driver, path + "/window/rect", {"width": 480, "height": 760})
+        run("document.querySelector('#navigation-toggle').click()")
+        assert run("""
+            const branch = document.querySelector('#view-nav [data-group=applications] > button');
+            return document.activeElement === branch && branch.getAttribute('aria-expanded') === 'true' &&
+                branch.getAttribute('aria-current') === 'location' &&
+                document.querySelectorAll('#view-nav [aria-current]').length === 1;
+        """)
+        run("document.activeElement.dispatchEvent(new KeyboardEvent('keydown', {key:'Escape', bubbles:true}));")
+        assert run("""
+            const back = document.querySelector('#settings-return');
+            return document.activeElement.id === 'navigation-toggle' && !back.hidden &&
+                back.hash === '#services/torrents' && back.textContent === 'Torna a Download Station';
+        """)
+        run("document.querySelector('#settings-return').click()")
+        eventually(lambda: run("return location.hash === '#services/torrents' && "
+                               "document.querySelector('#torrents-queue .torrent-name')"))
+        run("""
+            document.querySelector('#torrents-queue .torrent-name').click();
+            const link = document.querySelector('#torrents footer a[href="#settings/rtorrent"]');
+            window.testTorrentSelection = document.querySelector('#torrents-selection').textContent;
+            link.focus();
+            link.click();
+        """)
+        eventually(lambda: run("return document.activeElement.id === 'settings-heading'"))
+        run("document.querySelector('#settings-return').click()")
+        eventually(lambda: run("""
+            return location.hash === '#services/torrents' &&
+                document.activeElement.matches('#torrents footer a[href="#settings/rtorrent"]') &&
+                document.querySelector('#torrents-selection').textContent === testTorrentSelection;
+        """))
+        browser_request(driver, path + "/window/rect", {"width": 1270, "height": 890})
 
         run("document.querySelector('#console-menu').open = true; document.querySelector('#power-open').click()")
         eventually(lambda: run("return document.querySelector('#power-dialog')?.open && "

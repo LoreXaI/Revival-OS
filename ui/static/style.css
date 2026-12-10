@@ -202,8 +202,8 @@ main.reveal { animation: appear .18s ease; }
   display: flex; align-items: center; gap: 10px; min-height: 42px; width: 100%;
   padding: 9px 10px; border: 0; border-radius: 6px; background: transparent;
   color: var(--muted); font: 650 13px/1.35 system-ui, sans-serif; text-align: start;
-  transition: background .16s, color .16s;
 }
+.revival-dashboard #view-nav a { transition: none; }
 .revival-dashboard #view-nav .nav-section > button { cursor: pointer; }
 .revival-dashboard #view-nav .nav-section > button::after {
   content: ""; flex: none; width: 6px; height: 6px; margin-inline-start: auto;
@@ -213,11 +213,12 @@ main.reveal { animation: appear .18s ease; }
 .revival-dashboard #view-nav .nav-section > button[aria-expanded="true"]::after { transform: rotate(225deg); }
 .revival-dashboard #view-nav > a:hover,
 .revival-dashboard #view-nav .nav-section > button:hover { color: var(--fg); background: var(--panel); }
-.revival-dashboard #view-nav > a[aria-current="page"] { color: var(--accent); background: var(--accent-bg); }
-.revival-dashboard #view-nav .nav-section.selected > button { color: var(--accent); }
+.revival-dashboard #view-nav a[aria-current="page"],
+.revival-dashboard #view-nav .nav-section > button[aria-current="location"] {
+  color: var(--accent); background: var(--accent-bg); font-weight: 720;
+}
 .revival-dashboard #view-nav .nav-section .subnav { margin-block: 4px 8px; gap: 2px; padding-inline-start: 9px; }
 .revival-dashboard #view-nav .subnav a { min-height: 36px; line-height: 1.4; }
-.revival-dashboard #view-nav .subnav a[aria-current="page"] { box-shadow: inset 2px 0 0 var(--accent); }
 .revival-dashboard .nav-icon {
   display: inline-block; flex: none; position: relative; width: 15px; height: 15px;
 }
@@ -254,13 +255,9 @@ main.reveal { animation: appear .18s ease; }
 .nav-icon.icon-services::after { inset: 7px 3px auto auto; width: 4px; border-top: 1px solid currentColor; }
 .nav-icon.icon-system::before { inset: 1px; border: 1.5px solid currentColor; border-radius: 50%; }
 .nav-icon.icon-system::after { inset: 6px 4px auto; border-top: 1px solid currentColor; transform: rotate(-45deg); }
-.revival-dashboard #observer > .view .view-heading { margin-bottom: clamp(24px, 3vw, 36px); }
 .revival-dashboard #observer > .view h1:focus-visible {
   width: fit-content; outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px;
 }
-.revival-dashboard #observer .detail-section { margin-top: clamp(23px, 3vw, 32px); padding-top: 19px; }
-.revival-dashboard #observer .detail-section > h2 { margin-bottom: 12px; }
-.revival-dashboard #observer .view-toolbar { margin-bottom: 14px; }
 .revival-dashboard .bar .telemetry-meta { flex-wrap: wrap; row-gap: 8px; }
 #navigation-shade { display: none; }
 
@@ -275,7 +272,6 @@ main.reveal { animation: appear .18s ease; }
     display: grid; grid-template-columns: minmax(0, 1fr);
     overflow-y: auto; overscroll-behavior: contain; gap: 4px; padding: 9px;
     border: 1px solid var(--line); border-radius: 0 0 9px 9px; background: var(--rail);
-    box-shadow: 0 14px 28px rgb(6 13 21 / .23); animation: appear .16s ease-out;
   }
   .revival-dashboard .rail #view-nav > a,
   .revival-dashboard .rail #view-nav .nav-section > button { min-height: 44px; }

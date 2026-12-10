@@ -67,16 +67,16 @@ const routes = new Map([
   ["services", {view: "services", group: "system", title: "Stato dei servizi", owner: true}],
   ["settings/system", {group: "system", title: "Identità e orario", menu: true}],
   ["hardware", {view: "hardware", group: "system", title: "Hardware e ventola", telemetry: true}],
-  ["settings/energy", {group: "system", title: "Energia e standby", menu: true}],
+  ["settings/energy", {group: "system", title: "Energia e standby", menu: true, returnTo: "storage/disks"}],
   ["logs", {view: "logs", group: "system", title: "Log e diagnostica", owner: true}],
   ["apps", {view: "apps", group: "system", title: "Aggiornamenti e pacchetti", owner: true, capability: "packages", telemetry: true}],
   ["settings", {view: "configurations", group: "system", title: "Configurazioni", owner: true}],
-  ["settings/maintenance", {group: "storage", title: "Pianificazione della manutenzione"}],
-  ["settings/storage-protection", {group: "storage", title: "Protezione storage"}],
-  ["settings/remote", {group: "network", title: "Impostazioni accesso remoto"}],
-  ["settings/rtorrent", {group: "applications", title: "Impostazioni rTorrent"}],
-  ["settings/amule", {group: "applications", title: "Impostazioni aMule"}],
-  ["settings/media", {group: "applications", title: "Impostazioni Revival Media"}],
+  ["settings/maintenance", {group: "storage", title: "Pianificazione della manutenzione", returnTo: "storage/maintenance"}],
+  ["settings/storage-protection", {group: "storage", title: "Protezione storage", returnTo: "storage/disks"}],
+  ["settings/remote", {group: "network", title: "Impostazioni accesso remoto", returnTo: "services/remote"}],
+  ["settings/rtorrent", {group: "applications", title: "Impostazioni rTorrent", returnTo: "services/torrents"}],
+  ["settings/amule", {group: "applications", title: "Impostazioni aMule", returnTo: "services/torrents"}],
+  ["settings/media", {group: "applications", title: "Impostazioni Revival Media", returnTo: "services/media"}],
 ]);
 for (const [hash, route] of routes) {
   if (!hash.startsWith("settings/")) continue;
@@ -217,19 +217,22 @@ function showLoadedView(route, moveFocus) {
   displayedEntry = entry;
   displayedURL = location.href;
   const {view: next, group, page, domain, title, telemetry} = route;
+  let currentLink;
   for (const link of navigation) {
     const linkHash = link.getAttribute("href").slice(1);
     const target = routes.get(linkHash);
     link.hidden = !routeAvailable(target);
     if (target?.view === "sftp") link.textContent = routeTitle(target);
-    if (linkHash === route.hash && !link.hidden) link.setAttribute("aria-current", "page");
-    else if (linkHash === "settings" && domain && !routes.get(route.hash)?.menu && group === "system") link.setAttribute("aria-current", "page");
-    else link.removeAttribute("aria-current");
+    if (linkHash === route.hash && !link.hidden) {
+      link.setAttribute("aria-current", "page");
+      currentLink = link;
+    } else link.removeAttribute("aria-current");
   }
   for (const branch of groups) {
     const active = branch.item.dataset.group === group;
     branch.item.hidden = !Array.from(branch.links.children).some(link => !link.hidden);
-    branch.item.classList.toggle("selected", active);
+    if (active && !currentLink) branch.toggle.setAttribute("aria-current", "location");
+    else branch.toggle.removeAttribute("aria-current");
     if (routeChanged) toggleBranch(branch, active);
   }
   brand.href = filesOnly ? "#files" : "#overview";
@@ -249,6 +252,15 @@ function showLoadedView(route, moveFocus) {
   if (!heading) return;
   heading.textContent = title;
   document.title = title + " · Revival OS";
+  if (next === "settings") {
+    const link = document.querySelector("#settings-return");
+    const target = routes.get(route.returnTo);
+    link.hidden = !routeAvailable(target);
+    if (!link.hidden) {
+      link.href = "#" + route.returnTo;
+      link.textContent = `Torna a ${routeTitle(target)}`;
+    }
+  }
   if (telemetry) {
     heading.closest(".view-heading")?.append(telemetryMeta);
     telemetryMeta.hidden = false;
@@ -300,7 +312,8 @@ navigationToggle.addEventListener("click", () => {
   showNavigation(opening);
   if (opening) {
     const current = navigationPanel.querySelector("[aria-current=page]");
-    (current && !current.closest("[hidden]") ? current : navigation[0]).focus();
+    const activeGroup = groups.find(branch => branch.item.dataset.group === currentRoute?.group && !branch.item.hidden);
+    (current && !current.closest("[hidden]") ? current : activeGroup?.toggle ?? navigation[0]).focus();
   }
 });
 navigationShade.addEventListener("click", () => showNavigation(false, true));
@@ -340,8 +353,17 @@ document.addEventListener("click", event => {
   }
   if (!routes.has(hash.slice(1)) && !hash.startsWith("#settings/") && !hash.startsWith("#storage/disks/bay/")) return;
   event.preventDefault();
+  if (link.id === "settings-return" && history.state?.revivalFrom === hash) {
+    history.back();
+    return;
+  }
   trackingContext = viewContext();
-  if (hash !== location.hash) history.pushState({revivalEntry: ++nextHistoryEntry}, "", hash);
+  if (hash !== location.hash) {
+    const entry = {revivalEntry: ++nextHistoryEntry};
+    const target = routes.get(hash.slice(1))?.returnTo;
+    if (target && target === currentRoute?.hash) entry.revivalFrom = "#" + target;
+    history.pushState(entry, "", hash);
+  }
   showView(true);
 });
 

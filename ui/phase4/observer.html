@@ -16,9 +16,9 @@
   <a class="skip" href="#observer">Vai al contenuto</a>
   <div class="shell">
     <header class="bar">
-      <a class="brand" href="#overview" aria-label="Revival OS, panoramica">
+      <a class="brand" href="#overview" aria-label="Revival OS, Panoramica">
         <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span><b>REVIVAL</b><small>OS</small></span>
+        <b>Revival OS</b>
       </a>
       <button id="navigation-toggle" class="button" type="button" aria-controls="view-nav" aria-expanded="false"><span class="nav-icon icon-menu" aria-hidden="true"></span>Menu</button>
       <details id="console-menu">
@@ -1117,7 +1117,10 @@
           <ul id="settings-catalog" class="configuration-catalog"></ul>
         </section>
         <section id="settings" class="view" aria-labelledby="settings-heading" hidden>
-          <div class="view-heading"><h1 id="settings-heading" tabindex="-1">Impostazioni</h1></div>
+          <div class="view-heading">
+            <h1 id="settings-heading" tabindex="-1">Impostazioni</h1>
+            <a id="settings-return" class="button" href="#settings" hidden></a>
+          </div>
           <div class="settings-toolbar">
             <label for="settings-domain">Sezione</label>
             <select id="settings-domain"></select>
