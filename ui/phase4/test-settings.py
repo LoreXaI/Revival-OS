@@ -43,6 +43,7 @@ class Fixture(BaseHTTPRequestHandler):
     files_only = False
     energy_telemetry = False
     telemetry_override = {}
+    telemetry_error = False
     session_username = "admin"
     config_reads = []
     system_settings = {
@@ -269,6 +270,8 @@ class Fixture(BaseHTTPRequestHandler):
             })
         elif request.path == "/api/telemetry":
             Fixture.telemetry_samples += 1
+            if Fixture.telemetry_error:
+                return self.write(503, {"message": "Telemetria temporaneamente indisponibile"})
             index = Fixture.telemetry_samples
             self.write(200, {
                 "schema": 1, "mode": "read-only", "runtime": "native", "release": "1.0-stable-rc3",
@@ -1597,6 +1600,7 @@ def exercise(driver, browser_url, screenshots=None):
                    "document.title === 'Panoramica · Revival OS'")
         assert run(r"return /^\d{2}:\d{2}$/.test(document.querySelector('#sample-time').textContent)")
         assert run("return document.querySelector('#latest-storage-alert-label').textContent.includes('Errori SATA')")
+        assert run("return document.querySelector('#overview-traffic').textContent === 'In attesa di un secondo campione'")
         for count in range(2, 7):
             run("document.querySelector('#telemetry-refresh').click()")
             eventually(lambda: Fixture.telemetry_samples >= count and
@@ -1639,25 +1643,52 @@ def exercise(driver, browser_url, screenshots=None):
         eventually(lambda: run("return !document.querySelector('#traffic-chart').parentElement.hidden && "
                                "document.querySelector('#traffic-ports').textContent.includes('eth0') && "
                                "document.querySelector('#traffic-table tbody tr') !== null"))
-        def refresh_telemetry_with(**override):
+        def refresh_telemetry_with(http_error=False, **override):
             Fixture.telemetry_override = override
+            Fixture.telemetry_error = http_error
             before = Fixture.telemetry_samples
-            run("document.querySelector('#telemetry-refresh').click()")
-            eventually(lambda: Fixture.telemetry_samples > before and
-                       run("return document.querySelector('#telemetry-refresh').getAttribute('aria-disabled') !== 'true'"))
+            try:
+                run("document.querySelector('#telemetry-refresh').click()")
+                eventually(lambda: Fixture.telemetry_samples > before and
+                           run("return document.querySelector('#telemetry-refresh').getAttribute('aria-disabled') !== 'true'"))
+            finally:
+                Fixture.telemetry_error = False
 
-        ports = [{"name": "eth0", "state": "up", "rx_bytes": 1000, "tx_bytes": 500},
+        ports = [{"name": "eth0", "state": "up", "rx_bytes": 8 * 1048576, "tx_bytes": 1048576},
                  {"name": "eth1", "state": "down", "rx_bytes": 0, "tx_bytes": 0}]
         try:
             refresh_telemetry_with(network=ports)
             assert run("return document.querySelector('#traffic-table tbody tr:last-child').textContent.includes('Lacuna')")
+            assert run("return !document.querySelector('#traffic-empty').hidden && "
+                       "document.querySelector('#traffic-empty').textContent === 'Velocità non disponibile' && "
+                       "document.querySelector('#traffic-period').textContent.includes('Ultimo intervallo valido di 5 s') && "
+                       "document.querySelector('#traffic-period').textContent.includes('5 s fa') && "
+                       "document.querySelector('#traffic-ports').textContent.includes('eth0') && "
+                       "document.querySelector('#network th:nth-child(3)').textContent === 'Ricevuti cumulati' && "
+                       "document.querySelector('#network tbody tr:first-child td:nth-child(3)').textContent === '8 MiB' && "
+                       "document.querySelector('#network tbody tr:first-child td:nth-child(4)').textContent === '1 MiB'")
             refresh_telemetry_with(network=ports)
             assert run("return document.querySelector('#traffic-rx').textContent === '0 KiB/s' && "
                        "document.querySelector('#traffic-tx').textContent === '0 KiB/s'")
+            run("location.hash = 'overview'")
+            eventually(lambda: run("return !document.querySelector('#overview').hidden && "
+                                   "document.querySelector('#overview-traffic').textContent === 'Ricezione 0 KiB/s · Invio 0 KiB/s'"))
             refresh_telemetry_with(network=ports[:1])
-            assert run("return document.querySelector('#traffic-table tbody tr:last-child').textContent.includes('Lacuna')")
+            assert run("return document.querySelector('#overview-traffic').textContent === 'Velocità non disponibile' && "
+                       "document.querySelector('#connection-state').dataset.state === 'online'")
             refresh_telemetry_with(network=[{**ports[0], "rx_bytes": None}])
-            assert run("return document.querySelector('#traffic-table tbody tr:last-child').textContent.includes('Lacuna')")
+            assert run("return document.querySelector('#overview-traffic').textContent === 'Velocità non disponibile'")
+            refresh_telemetry_with(network=ports)
+            refresh_telemetry_with(network=ports)
+            assert run("return document.querySelector('#overview-traffic').textContent === 'Ricezione 0 KiB/s · Invio 0 KiB/s'")
+            refresh_telemetry_with(http_error=True)
+            assert run("return document.querySelector('#overview-traffic').textContent === 'Velocità non disponibile' && "
+                       "document.querySelector('#connection-state').dataset.state === 'stale'")
+            refresh_telemetry_with(network=ports)
+            assert run("return document.querySelector('#overview-traffic').textContent === 'Velocità non disponibile' && "
+                       "document.querySelector('#connection-state').dataset.state === 'online'")
+            refresh_telemetry_with(network=ports)
+            assert run("return document.querySelector('#overview-traffic').textContent === 'Ricezione 0 KiB/s · Invio 0 KiB/s'")
         finally:
             Fixture.telemetry_override = {}
         run("location.hash = 'destinazione-sconosciuta'")
@@ -1735,6 +1766,13 @@ def exercise(driver, browser_url, screenshots=None):
                    "document.querySelector('#maintenance-next').textContent.endsWith('UTC') && "
                    "document.querySelector('#maintenance-deadline').textContent.endsWith('UTC') && "
                    "document.querySelector('#maintenance-missed').textContent.includes('Ultima finestra saltata')")
+        refresh_telemetry_with(storage_maintenance=None)
+        assert run("return document.querySelector('#maintenance-status').textContent.includes('non disponibile') && "
+                   "!document.querySelector('#maintenance-settings').hidden && "
+                   "['next', 'deadline', 'queued', 'last', 'missed'].every(id => document.querySelector('#maintenance-' + id).hidden)")
+        refresh_telemetry_with()
+        assert run("return !document.querySelector('#maintenance-last').hidden && "
+                   "document.querySelector('#maintenance-status').textContent.includes('Verifica RAID')")
         run("location.hash = 'storage/disks'")
         eventually(lambda: run("return !document.querySelector('[data-page=disks]').hidden"))
         assert run("const rows = [...document.querySelectorAll('#storage-smart > article')]; "
@@ -1822,10 +1860,22 @@ def exercise(driver, browser_url, screenshots=None):
         run("const filter = document.querySelector('#storage-event-filter'); filter.value = 'irreperibile';"
             "filter.dispatchEvent(new Event('input'));")
         assert run("return !document.querySelector('#storage-event-empty').hidden && "
+                   "document.querySelector('#storage-event-empty').textContent === 'Nessun evento corrisponde ai filtri' && "
                    "document.querySelectorAll('#storage-event-list li').length === 0")
         assert Fixture.telemetry_samples == samples
-        run("document.querySelector('#storage-event-filter').value = ''; "
-            "document.querySelector('#storage-event-filter').dispatchEvent(new Event('input'));")
+        refresh_telemetry_with(storage_events=None)
+        run("const filter = document.querySelector('#storage-event-filter'); filter.value = 'raid'; "
+            "filter.dispatchEvent(new Event('input'));")
+        assert run("return document.querySelector('#storage-event-window').textContent === 'Registro non disponibile' && "
+                   "document.querySelector('#storage-event-empty').hidden && "
+                   "document.querySelector('#storage-event-clear').hidden")
+        refresh_telemetry_with()
+        assert run("return document.querySelector('#storage-event-filter').value === 'raid' && "
+                   "document.querySelector('#storage-event-level').value === 'warning' && "
+                   "document.querySelector('#storage-event-empty').textContent === 'Nessun evento corrisponde ai filtri'")
+        run("document.querySelector('#storage-event-reset').click()")
+        assert run("return document.activeElement.id === 'storage-event-filter' && "
+                   "document.querySelectorAll('#storage-event-list li').length === 2")
         if screenshots:
             (screenshots / "revival-storage-light.png").write_bytes(b64decode(browser_request(driver, path + "/screenshot")))
         run("window.confirm = () => false; document.querySelector('#storage-event-clear').click()")
@@ -1833,7 +1883,9 @@ def exercise(driver, browser_url, screenshots=None):
         run("window.confirm = () => true; document.querySelector('#storage-event-clear').click()")
         eventually(lambda: Fixture.storage_events_cleared and
                    run("return document.querySelector('#storage-event-clear').disabled && "
-                       "!document.querySelector('#storage-event-list').children.length"))
+                       "!document.querySelector('#storage-event-list').children.length && "
+                       "!document.querySelector('#storage-event-empty').hidden && "
+                       "document.querySelector('#storage-event-empty').textContent === 'Nessun evento registrato'"))
         run("location.hash = 'overview'")
         eventually(lambda: run("return !document.querySelector('#latest-storage-alert').hidden && "
                                "document.querySelector('#latest-storage-alert a').hash === '#storage/disks/bay/2' && "

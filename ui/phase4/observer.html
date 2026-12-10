@@ -167,7 +167,7 @@
               <h2 id="storage-maintenance-heading">Manutenzione dischi e RAID</h2>
               <a id="maintenance-settings" href="#settings/maintenance" data-domain="maintenance" class="button" hidden>Pianificazione</a>
             </div>
-            <p id="maintenance-status" class="status"></p>
+            <p id="maintenance-status" class="status" role="status"></p>
             <p id="maintenance-next" class="field-hint" hidden></p>
             <p id="maintenance-deadline" class="field-hint" hidden></p>
             <p id="maintenance-queued" class="field-hint" hidden></p>
@@ -193,7 +193,7 @@
               <input id="storage-event-filter" type="search" maxlength="128">
               <button id="storage-event-reset" type="button" class="button" hidden>Azzera filtri</button>
             </div>
-            <p id="storage-event-window" class="field-hint"></p>
+            <p id="storage-event-window" class="field-hint" role="status"></p>
             <p id="storage-event-empty" class="field-hint" role="status" hidden></p>
             <ul id="storage-event-list" aria-label="Eventi storage più recenti"></ul>
             <p id="storage-event-feedback" class="action-message" role="status"></p>
@@ -204,7 +204,9 @@
           <div class="view-heading"><h1 id="network-view-heading" tabindex="-1">Interfacce e traffico</h1></div>
           <div data-page="interfaces">
           <section class="detail-section" aria-labelledby="network-heading">
-            <h2 id="network-heading" tabindex="-1">Interfacce</h2><div id="network"></div>
+            <h2 id="network-heading" tabindex="-1">Interfacce</h2>
+            <p class="field-hint">Contatori cumulati delle interfacce Linux</p>
+            <div id="network"></div>
             <details id="network-traffic">
               <summary>Andamento del traffico</summary>
               <p id="traffic-ports" class="field-hint"></p>

@@ -1077,6 +1077,7 @@ const eventLevels = new Map([["error", "Errore"], ["warning", "Avviso"], ["info"
 const dateFormat = new Intl.DateTimeFormat("it-IT", {dateStyle: "short", timeStyle: "medium"});
 let recentEvents = [];
 let eventRevision = "";
+let eventHistoryAvailable = false;
 let eventHistoryRevision = "";
 let eventClearPending = false;
 
@@ -1240,12 +1241,20 @@ trendList.addEventListener("click", event => {
 
 function storageMaintenance(data) {
   const sample = data.storage_maintenance;
-  maintenanceSection.hidden = sample?.schema !== 1 || !maintenanceStates.has(sample.status);
-  maintenanceSettings.hidden = !administrator || maintenanceSection.hidden;
-  if (maintenanceSection.hidden) return;
-  const operation = maintenanceJobs.get(sample.job);
-  maintenanceStatus.textContent = [maintenanceStates.get(sample.status), operation, maintenanceReasons.get(sample.reason)]
-    .filter(Boolean).join(" · ");
+  maintenanceSection.hidden = false;
+  maintenanceSettings.hidden = !routeAvailable(routes.get("settings/maintenance"));
+  const available = sample?.schema === 1 && maintenanceStates.has(sample.status);
+  maintenanceLast.hidden = !available;
+  const message = available
+    ? [maintenanceStates.get(sample.status), maintenanceJobs.get(sample.job), maintenanceReasons.get(sample.reason)]
+      .filter(Boolean).join(" · ")
+    : "Stato della manutenzione non disponibile";
+  if (maintenanceStatus.textContent !== message) maintenanceStatus.textContent = message;
+  if (!available) {
+    maintenanceStatus.dataset.level = "warning";
+    for (const field of [maintenanceNext, maintenanceDeadline, maintenanceQueued, maintenanceMissed]) field.hidden = true;
+    return;
+  }
   maintenanceStatus.dataset.level = sample.status === "error" ? "error"
     : ["deferred", "missed"].includes(sample.status) ? "warning" : "info";
   const next = scheduleDate(sample.next);
@@ -1284,7 +1293,7 @@ function renderEvents() {
     (!search || (event.message + " " + event.code).toLocaleLowerCase("it-IT").includes(search)));
   eventEmpty.textContent = recentEvents.length ? "Nessun evento corrisponde ai filtri" : "Nessun evento registrato";
   eventReset.hidden = !search && !eventLevel.value;
-  eventEmpty.hidden = matches.length !== 0;
+  eventEmpty.hidden = !eventHistoryAvailable || matches.length !== 0;
   eventList.replaceChildren(...matches.map(event => {
     const row = element("li");
     const level = element("span", eventLevels.get(event.severity), "status");
@@ -1313,23 +1322,23 @@ function showOverviewAlert(alert) {
 
 function storageEvents(data) {
   const sample = data.storage_events;
-  const available = sample?.schema === 1 && Array.isArray(sample.events);
-  const next = available ? sample.events.filter(event => event && eventLevels.has(event.severity) &&
+  eventHistoryAvailable = sample?.schema === 1 && Array.isArray(sample.events);
+  const next = eventHistoryAvailable ? sample.events.filter(event => event && eventLevels.has(event.severity) &&
     typeof event.code === "string" && typeof event.message === "string").slice(-32) : [];
   next.sort((first, second) => (timestamp(second.time) ?? 0) - (timestamp(first.time) ?? 0));
   eventSection.hidden = false;
-  eventHistoryRevision = /^[0-9a-f]{64}$/.test(sample?.revision ?? "") ? sample.revision : "";
+  eventHistoryRevision = eventHistoryAvailable && /^[0-9a-f]{64}$/.test(sample.revision ?? "") ? sample.revision : "";
   eventClear.hidden = !administrator || !eventHistoryRevision;
   eventClear.disabled = eventClearPending || !next.length;
   const dated = next.map(event => timestamp(event.time)).filter(Boolean);
-  eventWindow.textContent = !available ? "Registro non disponibile"
+  const windowText = !eventHistoryAvailable ? "Registro non disponibile"
     : dated.length ? `Eventi registrati dal ${dateFormat.format(dated.at(-1))} al ${dateFormat.format(dated[0])}` : "";
-  const revision = JSON.stringify([available, next]);
+  if (eventWindow.textContent !== windowText) eventWindow.textContent = windowText;
+  const revision = JSON.stringify([eventHistoryAvailable, next]);
   if (revision !== eventRevision) {
     eventRevision = revision;
     recentEvents = next;
     renderEvents();
-    if (!available) eventEmpty.hidden = true;
   }
 }
 
@@ -1415,6 +1424,8 @@ const trafficChart = document.querySelector("#traffic-chart");
 const networkTraffic = document.querySelector("#network-traffic");
 const historyTable = document.querySelector("#traffic-data");
 const trafficSamples = [];
+const trafficMaxInterval = 30;
+const trafficMaxAge = trafficMaxInterval + 1;
 let previousTraffic;
 let trafficTime = 0;
 let trafficUnavailable;
@@ -1429,7 +1440,7 @@ function measureTraffic(data) {
     .sort((first, second) => first.name.localeCompare(second.name)) : [];
   const uptime = data.uptime_seconds;
   const received = performance.now();
-  const elapsed = previousTraffic ? uptime - previousTraffic.uptime : 0;
+  const elapsed = finite(uptime) && finite(previousTraffic?.uptime) ? uptime - previousTraffic.uptime : 0;
   const valid = finite(uptime) && uptime >= 0 && ports.length && ports.every(port =>
     Number.isSafeInteger(port.rx_bytes) && port.rx_bytes >= 0 && Number.isSafeInteger(port.tx_bytes) && port.tx_bytes >= 0);
   if (valid && previousTraffic?.valid && !trafficUnavailable && elapsed === 0 &&
@@ -1438,7 +1449,7 @@ function measureTraffic(data) {
         return port.name === old.name && port.rx_bytes === old.rx_bytes && port.tx_bytes === old.tx_bytes;
       })) return;
   const comparable = valid && previousTraffic?.valid && !trafficUnavailable &&
-    elapsed > 0 && elapsed <= 30 && received - previousTraffic.received <= 31_000 &&
+    elapsed > 0 && elapsed <= trafficMaxInterval && (received - previousTraffic.received) / 1000 <= trafficMaxAge &&
     previousTraffic.ports.length === ports.length && ports.every((port, index) => {
       const old = previousTraffic.ports[index];
       return port.name === old.name && port.rx_bytes >= old.rx_bytes && port.tx_bytes >= old.tx_bytes;
@@ -1465,11 +1476,33 @@ function pruneTraffic(now = performance.now()) {
     trafficSamples.shift();
 }
 
-function networkRateText() {
+function trafficAge(point) {
+  return Math.max(trafficTime - point.at, (performance.now() - point.received) / 1000);
+}
+
+function currentTrafficRate() {
+  const point = trafficSamples.at(-1);
+  return !trafficUnavailable && finite(point?.rx) && trafficAge(point) <= trafficMaxAge ? point : undefined;
+}
+
+function unavailableTrafficText() {
+  return trafficUnavailable || trafficSamples.length ||
+    (previousTraffic && (performance.now() - previousTraffic.received) / 1000 > trafficMaxAge)
+    ? "Velocità non disponibile" : "In attesa di un secondo campione";
+}
+
+function renderOverviewTraffic() {
   pruneTraffic();
-  const latest = trafficSamples.findLast(point => finite(point.rx));
-  const waiting = trafficUnavailable || trafficSamples.length ? "Dato non disponibile" : "In attesa di un secondo campione";
-  return latest ? `Ricezione ${speed(latest.rx)} · Invio ${speed(latest.tx)}` : waiting;
+  const rate = currentTrafficRate();
+  const message = rate ? `Ricezione ${speed(rate.rx)} · Invio ${speed(rate.tx)}` : unavailableTrafficText();
+  const overviewTraffic = document.querySelector("#overview-traffic");
+  if (overviewTraffic.textContent !== message) overviewTraffic.textContent = message;
+}
+
+function markTrafficUnavailable() {
+  trafficUnavailable = true;
+  if (currentRoute.view === "overview") renderOverviewTraffic();
+  if (currentRoute.view === "network-view" && currentRoute.page === "interfaces") renderTraffic();
 }
 
 function renderTraffic() {
@@ -1484,13 +1517,12 @@ function renderTraffic() {
   const starting = trafficSamples[0];
   const elapsed = starting ? trafficTime - starting.at : 0;
   period.textContent = latest
-    ? `${points.length} intervalli validi · Ultimo intervallo valido di ${format.format(latest.duration)} s` +
-      (elapsed > 0 ? ` · Finestra di ${format.format(elapsed)} s` : "") +
-      (latest.at < trafficTime ? ` · ${format.format(trafficTime - latest.at)} s dall’ultimo valore valido` : "")
+    ? `Ultimo intervallo valido di ${format.format(latest.duration)} s · ${format.format(Math.floor(trafficAge(latest)))} s fa` +
+      (elapsed > 0 ? ` · ${points.length} intervalli validi in ${format.format(elapsed)} s` : "")
     : "";
   const empty = document.querySelector("#traffic-empty");
-  empty.hidden = Boolean(latest);
-  empty.textContent = networkRateText();
+  empty.hidden = Boolean(currentTrafficRate());
+  if (!empty.hidden) empty.textContent = unavailableTrafficText();
   trafficChart.parentElement.hidden = !latest;
   historyTable.hidden = !latest;
   if (historyTable.open && latest) {
@@ -1627,7 +1659,7 @@ function renderView(data, {view, page}) {
     );
     showVolume(data);
     showOverviewAlert(data.storage_alert);
-    document.querySelector("#overview-traffic").textContent = networkRateText();
+    renderOverviewTraffic();
   } else if (view === "apps") {
     const root = Array.isArray(data.mounts) && data.mounts.find(mount => mount.name === "/");
     const status = document.querySelector("#apps-root");
@@ -1654,7 +1686,7 @@ function renderView(data, {view, page}) {
       storageEvents(data);
     }
   } else if (view === "network-view" && page === "interfaces") {
-    table("network", ["Interfaccia", "Stato", "Ricevuti", "Inviati"], data.network, iface =>
+    table("network", ["Interfaccia", "Stato", "Ricevuti cumulati", "Inviati cumulati"], data.network, iface =>
       [iface.name, interfaceStates.get(iface.state) ?? iface.state, measurement(iface.rx_bytes, "MiB", 1048576),
         measurement(iface.tx_bytes, "MiB", 1048576)], "Nessuna interfaccia rilevata.");
     renderTraffic();
@@ -1736,7 +1768,7 @@ function refresh() {
       consecutiveFailures++;
       nextSample = performance.now() + (consecutiveFailures === 1 ? 30_000 : 60_000);
       connection.dataset.state = "stale";
-      trafficUnavailable = true;
+      markTrafficUnavailable();
       connection.textContent = last ? "Dati non aggiornati · Ultima ricezione alle" : "Telemetria non disponibile";
       status.textContent = last
         ? "Sorgente non accessibile. Ultimi dati del " + last.toLocaleTimeString("it-IT") + "."
@@ -1963,7 +1995,7 @@ async function administration() {
     throw error;
   }
   administrator = true;
-  maintenanceSettings.hidden = maintenanceSection.hidden;
+  maintenanceSettings.hidden = !routeAvailable(routes.get("settings/maintenance"));
   const controls = document.querySelector("#admin-controls");
   const body = element("tbody");
   const table = element("table");
