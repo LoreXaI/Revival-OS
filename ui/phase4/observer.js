@@ -1739,13 +1739,13 @@ async function panelRequest(path, body, signal, headers = {}) {
   });
   const response = await fetch(path, options);
   signal?.throwIfAborted();
-  if (response.status === 401) window.dispatchEvent(new Event("revival-session-check"));
   const data = await response.json().catch(() => null);
   signal?.throwIfAborted();
   if (response.ok && data) return data;
   const error = new Error(data?.message || data?.error || "Richiesta rifiutata o servizio non disponibile.");
   error.status = response.status;
   error.code = data?.error;
+  if (error.status === 401) window.dispatchEvent(new Event("revival-session-check"));
   throw error;
 }
 
