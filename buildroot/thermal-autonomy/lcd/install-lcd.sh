@@ -8,6 +8,13 @@ arm=$(realpath -e -- "$2")
 readelf -h "$arm" | grep -Eq 'Machine:[[:space:]]+ARM'
 here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
 runtime=$target/usr/libexec/revival/chassis
+inittab=$target/etc/inittab
+# This profile reserves UART0 for the panel. Remove the Buildroot serial getty.
+sed -i '/^[[:space:]]*ttyS0::respawn:.*\/getty .*# GENERIC_SERIAL$/d' "$inittab"
+if grep -Eq '^[[:space:]]*[^#[:space:]].*( |/|:)ttyS0( |:|$)|^[[:space:]]*ttyS0:' "$inittab"; then
+    printf '%s\n' 'LCD profile requires removing the remaining UART0 console entries.' >&2
+    exit 1
+fi
 install -D -m 0755 "$arm" "$runtime/qcontrol-lcd"
 for entry in lcd-worker lcd-phase; do
     install -D -m 0755 "$here/$entry" "$runtime/$entry"

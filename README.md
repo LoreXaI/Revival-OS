@@ -11,7 +11,7 @@ The first source snapshot is **1.0-rc25**. The qualification record identifies t
 - **Building and signing images locally?** Follow the [build and signing kit](kit/README.md) and check the [qualification status](wiki/docs/testing/release.md#stato-del-kit-pubblico).
 - **Evaluating the hardware?** See [measured performance](wiki/docs/testing/performance.md) and [SMART, energy management and failure detection](wiki/docs/domains/preventive-storage.md).
 
-**Release scope.** Source, build tools and instructions are public. Ready-to-install firmware stays unpublished until the exact images pass physical qualification from QTS through recovery on the TS-419P+ and the binary distribution review is complete. [Release procedure](docs/releasing.md)
+**Release scope.** Source, build tools and the generic firmware preview are public. Prepare the preview offline with your own device keys. A ready-to-install release requires physical qualification from QTS through recovery on the TS-419P+. [Firmware preview and instructions](docs/releases/v1.0-rc25-preview.1.md) · [Release procedure](docs/releasing.md)
 
 | Directory | Contents |
 | --- | --- |

@@ -32,6 +32,7 @@ cesa_torrent_opt_in=${REVIVAL_RTORRENT_CESA_OPT_IN:-0}
 cesa_torrent_default=${REVIVAL_RTORRENT_CESA_DEFAULT:-0}
 cesa_gnutls=${REVIVAL_CESA_GNUTLS:-}
 cesa_skcipher=${REVIVAL_CESA_ALGIF_SKCIPHER:-}
+cesa_samba_manifest=${REVIVAL_CESA_SAMBA_MANIFEST:-}
 release_version=${REVIVAL_RELEASE_VERSION:-1.0-rc1}
 stable=${REVIVAL_STABLE:-0}
 stable_qcontrol=${REVIVAL_STABLE_QCONTROL:-}
@@ -40,6 +41,7 @@ lcd_qcontrol=${REVIVAL_LCD_QCONTROL:-}
 discovery_target=${REVIVAL_DISCOVERY_TARGET:-}
 wsdd_binary=${REVIVAL_WSDD2_BINARY:-}
 swupdate_runtime=${REVIVAL_SWUPDATE_RUNTIME:-}
+release_template=${REVIVAL_RELEASE_TEMPLATE:-0}
 here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
 case "$cesa_torrent_opt_in" in
     0) ;;
@@ -61,24 +63,37 @@ case "$cesa_torrent_default" in
         ;;
     *) printf '%s\n' 'REVIVAL_RTORRENT_CESA_DEFAULT must be 0 or 1.' >&2; exit 2 ;;
 esac
+if [[ $release_template != 0 ]]; then
+    [[ $release_template == 1 && -z $host_key && -z ${REVIVAL_SYSTEM_UPDATE_PUBLIC:-} &&
+       -z ${REVIVAL_APP_SIGNER:-} && -n ${REVIVAL_SYSTEM_UPDATE_HELPER:-} ]] || {
+        printf '%s\n' 'A firmware template requires the update helper and empty enrollment inputs.' >&2
+        exit 2
+    }
+fi
 if [[ -n ${REVIVAL_SYSTEM_UPDATE_HELPER:-} || -n ${REVIVAL_SYSTEM_UPDATE_PUBLIC:-} ]]; then
-    [[ -n ${REVIVAL_SYSTEM_UPDATE_HELPER:-} && -n ${REVIVAL_SYSTEM_UPDATE_PUBLIC:-} &&
+    [[ -n ${REVIVAL_SYSTEM_UPDATE_HELPER:-} && ( $release_template == 1 || -n ${REVIVAL_SYSTEM_UPDATE_PUBLIC:-} ) &&
        -n $swupdate_runtime && $stable == 1 && $observer_admin == 1 ]] || {
         printf '%s\n' 'System updates require the ARM helper, Ed25519 public key, SWUpdate and the stable administration profile.' >&2
         exit 2
     }
     REVIVAL_SYSTEM_UPDATE_HELPER=$(realpath -e -- "$REVIVAL_SYSTEM_UPDATE_HELPER")
-    REVIVAL_SYSTEM_UPDATE_PUBLIC=$(realpath -e -- "$REVIVAL_SYSTEM_UPDATE_PUBLIC")
-    export REVIVAL_SYSTEM_UPDATE_HELPER REVIVAL_SYSTEM_UPDATE_PUBLIC
+    if [[ $release_template == 0 ]]; then
+        REVIVAL_SYSTEM_UPDATE_PUBLIC=$(realpath -e -- "$REVIVAL_SYSTEM_UPDATE_PUBLIC")
+        export REVIVAL_SYSTEM_UPDATE_PUBLIC
+    fi
+    export REVIVAL_SYSTEM_UPDATE_HELPER
 fi
 if [[ -n $swupdate_runtime || -n ${REVIVAL_APP_SIGNER:-} ]]; then
-    [[ -n $swupdate_runtime && -n ${REVIVAL_APP_SIGNER:-} && $observer_admin == 1 && -n $state_uuid ]] || {
+    [[ -n $swupdate_runtime && ( $release_template == 1 || -n ${REVIVAL_APP_SIGNER:-} ) &&
+       $observer_admin == 1 && -n $state_uuid ]] || {
         printf '%s\n' 'The application manager requires the SWUpdate runtime, a public signing key, the native dashboard and persistent state.' >&2
         exit 2
     }
     swupdate_runtime=$(realpath -e -- "$swupdate_runtime")
-    REVIVAL_APP_SIGNER=$(realpath -e -- "$REVIVAL_APP_SIGNER")
-    export REVIVAL_APP_SIGNER
+    if [[ $release_template == 0 ]]; then
+        REVIVAL_APP_SIGNER=$(realpath -e -- "$REVIVAL_APP_SIGNER")
+        export REVIVAL_APP_SIGNER
+    fi
 fi
 if [[ ${REVIVAL_MEDIA_RUNTIME:-0} == 1 ]]; then
     [[ -n $swupdate_runtime && $stable == 1 && $observer_admin == 1 ]] || {
@@ -171,13 +186,16 @@ if [[ -n $cesa_libtorrent ]]; then
     readelf -h "$cesa_libtorrent" | grep -Eq 'Machine:[[:space:]]+ARM'
     readelf -d "$cesa_libtorrent" | grep -Fq 'Library soname: [libtorrent.so.21]'
 fi
-if [[ -n $cesa_gnutls || -n $cesa_skcipher ]]; then
+if [[ -n $cesa_gnutls || -n $cesa_skcipher || -n $cesa_samba_manifest ]]; then
     [[ -n $cesa_gnutls && -n $cesa_skcipher && -n $build_host && -n $state_uuid && -n $modules ]] || {
-        printf '%s\n' 'Samba CESA requires both verified inputs and the integrated HW1 release.' >&2
+        printf '%s\n' 'Samba CESA requires verified library and transport inputs and the integrated module tree.' >&2
         exit 2
     }
     cesa_gnutls=$(realpath -e -- "$cesa_gnutls")
     cesa_skcipher=$(realpath -e -- "$cesa_skcipher")
+    if [[ -n $cesa_samba_manifest ]]; then
+        cesa_samba_manifest=$(realpath -e -- "$cesa_samba_manifest")
+    fi
 fi
 for tree in "$modules" "$compat_modules"; do
     if [[ -n $tree ]]; then
@@ -211,7 +229,8 @@ fakeroot -- bash -se -- "$archive" "$host_key" "$authorized_key" "$scratch" "$mo
     "$state_uuid" "$root_uuid" "$observer_target" "$rtorrent_target" "$build_host" "$release_version" \
     "$ca_bundle" "$time_client" "$compat_modules" "$dropbear_binary" "$thermal_qcontrol" "$cesa_libtorrent" \
     "$cesa_gnutls" "$cesa_skcipher" "$observer_admin" "$stable" "$stable_qcontrol" "$stable_ethtool" "$lcd_qcontrol" \
-    "$discovery_target" "$wsdd_binary" "$swupdate_runtime" "$cesa_torrent_opt_in" "$cesa_torrent_default" <<'SCRIPT'
+    "$discovery_target" "$wsdd_binary" "$swupdate_runtime" "$cesa_torrent_opt_in" "$cesa_torrent_default" \
+    "$cesa_samba_manifest" "$release_template" <<'SCRIPT'
 set -euo pipefail
 archive=$1
 host_key=$2
@@ -243,6 +262,8 @@ wsdd_binary=${27}
 swupdate_runtime=${28}
 cesa_torrent_opt_in=${29}
 cesa_torrent_default=${30}
+cesa_samba_manifest=${31}
+release_template=${32}
 mkdir "$scratch/root"
 cd "$scratch/root"
 gzip -dc -- "$archive" | cpio --quiet --extract --make-directories --unconditional --no-absolute-filenames
@@ -267,8 +288,10 @@ if [[ -n $state_uuid ]]; then
     install -D -m 0644 "$here/config/data-policy.sh" usr/lib/revival/config-data-policy.sh
     install -D -m 0755 "$here/S52revival-smb" etc/init.d/S52revival-smb
     install -D -m 0644 "$here/smb-read-only.conf" etc/revival/smb-read-only.conf
-    printf '%s\n' "$state_uuid" >etc/revival/state-uuid
-    chmod 0644 etc/revival/state-uuid
+    if [[ $release_template == 0 ]]; then
+        printf '%s\n' "$state_uuid" >etc/revival/state-uuid
+        chmod 0644 etc/revival/state-uuid
+    fi
 fi
 
 if [[ -n $thermal_qcontrol ]]; then
@@ -320,7 +343,11 @@ for tree in "$modules" "$compat_modules"; do
 done
 
 if [[ -n $cesa_gnutls ]]; then
-    python3 "$here/install-samba-cesa.py" "$scratch/root" "$cesa_gnutls" "$cesa_skcipher" "$build_host/bin/patchelf"
+    samba_options=()
+    if [[ -n $cesa_samba_manifest ]]; then
+        samba_options+=(--lcd-net-manifest "$cesa_samba_manifest")
+    fi
+    python3 "$here/install-samba-cesa.py" "$scratch/root" "$cesa_gnutls" "$cesa_skcipher" "$build_host/bin/patchelf" "${samba_options[@]}"
 fi
 
 if [[ -n $discovery_target ]]; then
@@ -362,7 +389,7 @@ if [[ -n $observer_target ]]; then
                 "$scratch/root/usr/share/revival-observer/public/index.html"
             if [[ -n ${REVIVAL_SYSTEM_UPDATE_HELPER:-} ]]; then
                 sh "$here/install-system-update.sh" "$scratch/root" \
-                    "$REVIVAL_SYSTEM_UPDATE_HELPER" "$REVIVAL_SYSTEM_UPDATE_PUBLIC"
+                    "$REVIVAL_SYSTEM_UPDATE_HELPER" "${REVIVAL_SYSTEM_UPDATE_PUBLIC:--}"
             fi
             if [[ ${REVIVAL_AMULE_RUNTIME:-0} == 1 ]]; then
                 sh "$here/../../apps/amule/install-amule-runtime.sh" "$scratch/root" "$observer_cc"
@@ -406,6 +433,25 @@ if [[ $stable == 1 ]]; then
         install -D -m 0755 "$stable_ethtool" usr/libexec/revival/chassis/ethtool
         install -D -m 0755 "$here/../thermal-autonomy/revival-wol" usr/sbin/revival-wol
     fi
+fi
+if [[ $release_template == 1 ]]; then
+    for path in etc/revival/{state-uuid,app-signers.pem,usb-release-signers.pem} \
+                etc/dropbear/host_key root/.ssh/authorized_keys; do
+        [[ ! -e $path && ! -L $path ]]
+    done
+    rm -f -- usr/lib/libstdc++.so.*-gdb.py
+    python3 "$here/../../kit/clean-preview-link-metadata.py" "$scratch/root" \
+        --prefix /home/ --prefix /tmp/ --prefix /dev/shm/
+    samba_manifest=usr/share/revival/samba-cesa/SHA256SUMS
+    if [[ -f $samba_manifest ]]; then
+        private_gnutls=usr/lib/revival/samba-cesa/libgnutls.so.30
+        sha256sum -- "$private_gnutls" >"$samba_manifest.new"
+        awk -v file="$private_gnutls" '$2 != file' "$samba_manifest" >>"$samba_manifest.new"
+        mv -- "$samba_manifest.new" "$samba_manifest"
+        sha256sum -c "$samba_manifest"
+    fi
+    printf '1\n' >etc/revival/firmware-template
+    chmod 0644 etc/revival/firmware-template
 fi
 fs_options=()
 if [[ -n $root_uuid ]]; then

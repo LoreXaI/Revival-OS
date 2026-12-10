@@ -15,6 +15,8 @@ Publish ready-to-install firmware only after testing the exact release images on
 
 The [public firmware qualification plan](firmware-release-plan.md) defines the GitHub assets, per-device provisioning and physical acceptance steps.
 
+The [firmware preview](releases/v1.0-rc25-preview.1.md) is a GitHub prerelease with generic inputs and corresponding source. It documents the local and emulated qualification and identifies the physical tests still pending for a ready-to-install release. Users assemble the boot and rescue pair and enroll each device offline.
+
 ## Build and evidence
 
 Use a tagged source tree and record the exact build profile, toolchain, overlay inputs and app versions. Retain the component versions and test results for each artifact. Verify update and recovery using the exact images and use SHA-256 for artifact checksums.

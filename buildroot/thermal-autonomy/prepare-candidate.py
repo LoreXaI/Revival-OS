@@ -45,19 +45,7 @@ def rescue_init(baseline, usb_root_auto=False):
     parser = runpy.run_path(str(HERE.parent / "full-system/direct-rootfs1/pack.py"))
     if baseline != parser["rescue_init"](True, True):
         raise ValueError("baseline /init differs from the checked automatic USB policy")
-    guard = b"""if /usr/libexec/revival/thermal/thermal-checkpoint.sh --check-uart; then
-    printf '%s\\n' 'REVIVAL_DIRECT_ROOTFS1_UART1 ready'
-else
-    printf '%s\\n' 'REVIVAL_DIRECT_ROOTFS1_UART1 pending unavailable-or-mismapped'
-fi
-"""
-    prepared = parser["rescue_init"](True, usb_root_auto)
-    forbidden = b'/dev/watchdog /dev/ttyS1;'
-    if prepared.count(forbidden) != 1:
-        raise ValueError("no explicit UART1 guard in the baseline")
-    return prepared.replace(forbidden, b'/dev/watchdog;').replace(
-        b'. /sbin/revival-usb-root\n', guard + b'. /sbin/revival-usb-root\n'
-    )
+    return parser["uart1_rescue_init"](parser["rescue_init"](True, usb_root_auto))
 
 
 def write_archive(baseline, additions, changed, generator):

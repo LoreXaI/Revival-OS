@@ -33,6 +33,26 @@ MAINTENANCE_APPLETS = ("AWK", "DD", "MV", "OD", "SHA256SUM", "STAT", "FEATURE_ST
 UPDATE_RUNTIME = ("usb-release-rescue.arm", "ld-linux.so.3", "libc.so.6", "libcrypto.so.3",
                   "libatomic.so.1", "libgcc_s.so.1", "libz.so.1")
 UPDATE_DIRECTORY = "usr/lib/revival/usb-update"
+THERMAL = ROOT / "buildroot/thermal-autonomy"
+THERMAL_PREFIX = "usr/libexec/revival/thermal"
+UART1_APPLETS = ("FLOCK", "SETSID")
+
+
+def uart1_fan_files(bundle):
+    if not {"qcontrol", "qcontrol-fan.lua", "thermal-checkpoint.sh"} <= verified_files(bundle):
+        raise ValueError("incomplete verified UART1 fan bundle")
+    qcontrol = bundle / "qcontrol"
+    elf = subprocess.check_output(["readelf", "-h", "-l", "-A", qcontrol], text=True)
+    if not re.search(r"Machine:\s+ARM\b", elf) or "INTERP" in elf or "Tag_CPU_arch: v5TE" not in elf:
+        raise ValueError("the UART1 fan actuator must be static ARMv5TE")
+    files = {f"{THERMAL_PREFIX}/qcontrol": (0o700, qcontrol.read_bytes())}
+    for name, mode in (("qcontrol-fan.lua", 0o600), ("thermal-checkpoint.sh", 0o700)):
+        data = (THERMAL / name).read_bytes()
+        if (bundle / name).read_bytes() != data:
+            raise ValueError(f"the UART1 fan bundle differs from its reviewed {name}")
+        files[f"{THERMAL_PREFIX}/{name}"] = (mode, data)
+    files["usr/sbin/revival-thermal"] = (0o700, (THERMAL / "thermal-service.sh").read_bytes())
+    return files
 
 
 def maintenance_files(runtime, key):
@@ -120,7 +140,21 @@ def base_entries(private_base):
         yield name, stat.S_IFCHR | mode, dev, b""
 
 
-def rescue_init(usb_root, usb_root_auto=False, maintenance=False, installed=None):
+def uart1_rescue_init(init):
+    guard = b'/dev/watchdog /dev/ttyS1;'
+    anchor = b'. /sbin/revival-usb-root\n'
+    if init.count(guard) != 1 or init.count(anchor) != 1:
+        raise ValueError("rescue init lacks the UART1 exclusion or USB handoff")
+    diagnostic = b'''if /usr/libexec/revival/thermal/thermal-checkpoint.sh --check-uart; then
+    printf '%s\\n' 'REVIVAL_DIRECT_ROOTFS1_UART1 ready'
+else
+    printf '%s\\n' 'REVIVAL_DIRECT_ROOTFS1_UART1 pending unavailable-or-mismapped'
+fi
+'''
+    return init.replace(guard, b'/dev/watchdog;').replace(anchor, diagnostic + anchor)
+
+
+def rescue_init(usb_root, usb_root_auto=False, maintenance=False, installed=None, uart1=False):
     if installed is not None:
         anchor = b'. /sbin/revival-usb-root\n'
         if not maintenance or installed.count(anchor) != 1 or b'REVIVAL_USB_ROOT_AUTO_ATTEMPT' not in installed:
@@ -141,7 +175,8 @@ def rescue_init(usb_root, usb_root_auto=False, maintenance=False, installed=None
         startup += (b'if ( : > /run/revival-usb-root.request ); then\n'
                     b"    printf '%s\\n' 'REVIVAL_USB_ROOT_AUTO_ATTEMPT'\n"
                     b'fi\n')
-    return prefix + startup + b'revival_usb_root "$!"\n'
+    init = prefix + startup + b'revival_usb_root "$!"\n'
+    return uart1_rescue_init(init) if uart1 else init
 
 
 def module_loader(usb_root):
@@ -203,11 +238,15 @@ def make_archive(args, stage, usb_root_auto=False):
             attach(f"bin/{applet}", stat.S_IFLNK | 0o777, data=b"busybox")
     if usb_root_auto:
         bundle = args.busybox.parent
-        applets = ("RM", "UMOUNT", *MAINTENANCE_APPLETS) if args.usb_state_uuid else ("RM", "UMOUNT")
+        applets = ("DD", "MV", "RM", "UMOUNT", "FEATURE_SH_MATH", "IFCONFIG", "UDHCPC", "ZCIP", "TIMEOUT")
+        if args.usb_state_uuid:
+            applets += tuple(name for name in MAINTENANCE_APPLETS if name not in applets)
+        if args.uart1_fan_bundle:
+            applets += UART1_APPLETS
         if (args.busybox.name != "busybox" or not (bundle / "SHA256SUMS").is_file()
                 or not {"busybox", ".config"} <= verified_files(bundle)
                 or not {f"CONFIG_{name}=y" for name in applets} <= set((bundle / ".config").read_text().splitlines())):
-            raise ValueError("automatic USB boot requires the verified BusyBox build with profile applets")
+            raise ValueError("automatic USB boot requires verified BusyBox applets and shell arithmetic")
     binary = args.busybox.read_bytes()
     elf = subprocess.check_output(["readelf", "-h", "-l", "-A", args.busybox], text=True)
     if "Machine:" not in elf or not re.search(r"Machine:\s+ARM", elf) or "INTERP" in elf or "Tag_CPU_arch: v5TE" not in elf:
@@ -228,7 +267,18 @@ def make_archive(args, stage, usb_root_auto=False):
                 attach(folder, directory)
         for path, data in maintenance_files(args.usb_update_runtime, args.usb_update_key).items():
             attach(path, regular if path.endswith(".pem") else profile, data=data)
-    attach("init", profile, data=rescue_init(bool(args.usb_root_uuid), usb_root_auto, bool(args.usb_state_uuid), installed))
+    if args.uart1_fan_bundle:
+        for folder in ("usr", "usr/libexec", "usr/libexec/revival", THERMAL_PREFIX, "usr/sbin"):
+            if folder not in names:
+                attach(folder, directory)
+        for applet in ("flock", "mkdir", "mv", "rm", "setsid", "timeout"):
+            path = f"bin/{applet}"
+            if path not in names:
+                attach(path, stat.S_IFLNK | 0o777, data=b"busybox")
+        for path, (mode, data) in uart1_fan_files(args.uart1_fan_bundle).items():
+            attach(path, stat.S_IFREG | mode, data=data)
+    attach("init", profile, data=rescue_init(bool(args.usb_root_uuid), usb_root_auto, bool(args.usb_state_uuid),
+                                             installed, uart1=bool(args.uart1_fan_bundle)))
 
     if args.module_tree and not args.usb_update_base:
         release, groups, files = module_files(args.module_tree, bool(args.usb_root_uuid))
@@ -266,6 +316,7 @@ def main():
     parser.add_argument("--usb-update-runtime", type=Path, help="verified ARMv5 rescue tool and shared libraries")
     parser.add_argument("--usb-update-key", type=Path, help="trusted Ed25519 public key for USB releases")
     parser.add_argument("--usb-update-base", type=Path, help="preserve an installed RootFS1 profile with verified SHA256SUMS")
+    parser.add_argument("--uart1-fan-bundle", type=Path, help="verified static fan-only Qcontrol bundle for LCD Net")
     args = parser.parse_args()
     if args.usb_root_auto and not args.usb_root_uuid:
         parser.error("--usb-root-auto requires --usb-root-uuid")
@@ -278,6 +329,8 @@ def main():
         parser.error("USB maintenance requires automatic USB boot, a distinct lowercase state UUID, runtime and trust key")
     if args.usb_update_base and (not args.usb_state_uuid or args.network_base):
         parser.error("an installed maintenance base replaces --network-base")
+    if args.uart1_fan_bundle and (not args.usb_state_uuid or not args.network_base or args.usb_update_base):
+        parser.error("UART1 fan support requires a new automatic USB maintenance profile")
     os.umask(0o077)
     legacy = runpy.run_path(str(ROOT / "recovery/nor-lab/simulate.py"))["legacy"]
     with tempfile.TemporaryDirectory(prefix="revival-direct-rootfs1-") as work:

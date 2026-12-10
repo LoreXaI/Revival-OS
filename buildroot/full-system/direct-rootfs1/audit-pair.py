@@ -4,10 +4,13 @@
 import argparse
 from pathlib import Path
 import re
+import stat
+import subprocess
 import sys
 import zlib
 
-from pack import UPDATE_DIRECTORY, UUID_PATTERN, maintenance_files, module_files, module_loader, rescue_init
+from pack import (THERMAL_PREFIX, UPDATE_DIRECTORY, UUID_PATTERN, maintenance_files,
+                  module_files, module_loader, rescue_init, uart1_fan_files)
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2]))
@@ -19,7 +22,40 @@ RFS_SIZE = 0x00900000
 KERNEL_SLOT = 0x00200000
 
 
-def audit(build, rootfs, usb_root_uuid=None, usb_root_auto=False, usb_state=None, runtime=None, key=None, base=None):
+def audit_lcd_net(config, dtb, fdtget):
+    expected = {"SERIAL_8250_NR_UARTS": "2", "SERIAL_8250_RUNTIME_UARTS": "2", "NULL_TTY": "y",
+                "USB_EHCI_ROOT_HUB_TT": "y", "IP_MULTICAST": "y", "EXT4_FS_POSIX_ACL": "y",
+                "CRYPTO_USER_API_SKCIPHER": "m"}
+    if (any(config.get(name) != value for name, value in expected.items())
+            or config.get("LOCALVERSION") != '"-lcd-net-revival-direct-services"'
+            or not config.get("CMDLINE", "").startswith('"console=ttynull ')
+            or config.get("SERIAL_8250_DMA") in {"y", "m"}
+            or config.get("POWER_RESET") in {"y", "m"}):
+        raise ValueError("UART1 rescue requires the LCD Net kernel, quiet UART0 and PIO serial")
+
+    def property(node, name):
+        return subprocess.check_output([fdtget, "-t", "s", dtb, node, name], text=True).strip()
+
+    soc = "/ocp@f1000000"
+    if (property("/", "compatible").split() != ["qnap,ts419", "marvell,kirkwood"]
+            or property("/aliases", "serial0") != f"{soc}/serial@12000"
+            or property("/aliases", "serial1") != f"{soc}/serial@12100"):
+        raise ValueError("LCD Net DTB lacks the expected Kirkwood board and UART aliases")
+    registers = subprocess.check_output([fdtget, "-t", "x", dtb, f"{soc}/serial@12100", "reg"],
+                                        text=True).split()
+    if [int(address, 16) for address in registers] != [0x12100, 0x100]:
+        raise ValueError("LCD Net DTB changed the PIC UART register window")
+    for node, status in (("serial@12100", "okay"), ("thermal@10078", "okay"),
+                         ("poweroff@12100", "disabled"), ("watchdog-timer@20300", "disabled")):
+        if property(f"{soc}/{node}", "status") != status:
+            raise ValueError(f"LCD Net DTB has an unexpected status for {node}")
+    chosen = subprocess.check_output([fdtget, "-p", dtb, "/chosen"], text=True).splitlines()
+    if {"stdout-path", "linux,stdout-path"} & set(chosen):
+        raise ValueError("LCD Net DTB must reserve UART0 for the panel")
+
+
+def audit(build, rootfs, usb_root_uuid=None, usb_root_auto=False, usb_state=None, runtime=None, key=None, base=None,
+          uart1_fan_bundle=None, fdtget=None):
     images = build / "artifacts"
     if not {"revival-direct.uImage", "kirkwood.dtb", "linux.config"} <= verified_files(images):
         raise ValueError("incomplete kernel bundle manifest")
@@ -40,6 +76,10 @@ def audit(build, rootfs, usb_root_uuid=None, usb_root_auto=False, usb_state=None
         console.append('"console=ttynull')
     if config.get("CMDLINE") not in {line + staging for line in console}:
         raise ValueError("the forced command line does not identify the stock raw RootFS1 window")
+    if uart1_fan_bundle:
+        audit_lcd_net(config, images / "kirkwood.dtb", fdtget)
+    elif not base and usb_root_uuid and config.get("SERIAL_8250_NR_UARTS") != "1":
+        raise ValueError("automatic USB rescue with two UARTs requires the audited UART1 profile")
 
     packed = (rootfs / "initramfs.cpio.gz").read_bytes()
     padded = (rootfs / "RootFS1-stock.bin").read_bytes()
@@ -78,7 +118,8 @@ def audit(build, rootfs, usb_root_uuid=None, usb_root_auto=False, usb_state=None
         if any(entries.get(name) != item for name, item in original.items() if name not in replacements):
             raise ValueError("an existing RootFS1 entry outside the maintenance overlay changed")
         installed = original["init"][-1]
-    if contents.get("init") != rescue_init(bool(usb_root_uuid), usb_root_auto, bool(usb_state), installed):
+    if contents.get("init") != rescue_init(bool(usb_root_uuid), usb_root_auto, bool(usb_state), installed,
+                                          uart1=bool(uart1_fan_bundle)):
         raise ValueError("archive /init differs from the audited user-space policy")
     if b"revival-modules" in contents["init"] or {"bin/modprobe", "sbin/modprobe", "sbin/kexec"} & contents.keys():
         raise ValueError("unexpected module autoload or transition helper")
@@ -111,6 +152,17 @@ def audit(build, rootfs, usb_root_uuid=None, usb_root_auto=False, usb_state=None
             raise ValueError("unexpected file in the USB maintenance runtime")
     elif maintenance_paths & contents.keys() or UPDATE_DIRECTORY in contents:
         raise ValueError("an unrequested USB maintenance profile is present")
+    if uart1_fan_bundle:
+        fan = uart1_fan_files(uart1_fan_bundle)
+        if any(entries.get(path) != (stat.S_IFREG | mode, (0, 0), data) for path, (mode, data) in fan.items()):
+            raise ValueError("the rescue UART1 fan payload differs from the verified bundle")
+        if {path for path in contents if path.startswith(THERMAL_PREFIX + "/")} != {
+                path for path in fan if path.startswith(THERMAL_PREFIX + "/")}:
+            raise ValueError("unexpected file in the UART1 fan profile")
+        for applet in ("flock", "mkdir", "mv", "rm", "setsid", "timeout"):
+            mode, _, data = entries.get(f"bin/{applet}", (0, (0, 0), b""))
+            if not stat.S_ISLNK(mode) or data.rstrip(b"\0") != b"busybox":
+                raise ValueError(f"UART1 fan profile requires the BusyBox {applet} applet")
     if masked:
         release = (build / "include/config/kernel.release").read_text().strip()
         if masked.decode().strip() != release or config.get("MODULES") != "y":
@@ -147,6 +199,8 @@ if __name__ == "__main__":
     parser.add_argument("--usb-update-runtime", type=Path)
     parser.add_argument("--usb-update-key", type=Path)
     parser.add_argument("--usb-update-base", type=Path)
+    parser.add_argument("--uart1-fan-bundle", type=Path)
+    parser.add_argument("--fdtget", type=Path, help="verify the LCD Net DTB when opting into UART1 fan support")
     args = parser.parse_args()
     if args.usb_root_auto and not args.usb_root_uuid:
         parser.error("--usb-root-auto requires --usb-root-uuid")
@@ -158,5 +212,9 @@ if __name__ == "__main__":
         parser.error("USB maintenance requires automatic USB boot, a distinct lowercase state UUID, runtime and trust key")
     if args.usb_update_base and not args.usb_state_uuid:
         parser.error("an installed maintenance base requires --usb-state-uuid")
+    if (args.uart1_fan_bundle or args.fdtget) and not (
+            args.uart1_fan_bundle and args.fdtget and args.usb_state_uuid and not args.usb_update_base):
+        parser.error("UART1 fan support requires a new automatic USB maintenance profile and fdtget")
     audit(args.kernel_build, args.rootfs, args.usb_root_uuid, args.usb_root_auto,
-          args.usb_state_uuid, args.usb_update_runtime, args.usb_update_key, args.usb_update_base)
+          args.usb_state_uuid, args.usb_update_runtime, args.usb_update_key, args.usb_update_base,
+          args.uart1_fan_bundle, args.fdtget)

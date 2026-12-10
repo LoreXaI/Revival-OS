@@ -4,6 +4,8 @@ Parti da un tag del sorgente e registra profilo Buildroot, toolchain, kernel, ov
 
 ## Stato del kit pubblico
 
+La prerelease LCD Net per TS‑419P+ offre componenti generici e sorgenti corrispondenti. L’utente prepara l’immagine USB e il soccorso con le proprie chiavi. Le note indicano le prove locali superate e il percorso fisico ancora da verificare. [Firmware preview](https://github.com/LoreXaI/Revival-OS/releases/tag/v1.0-rc25-preview.1)
+
 Il ramo `main` contiene gli strumenti e i comandi per compilare la base servizi TS-419P+, preparare la USB con partizioni `p1` e `p2`, assemblare la coppia kernel e RootFS1 e firmare un aggiornamento con le proprie chiavi. Le immagini con il provisioning del dispositivo si preparano e si conservano localmente. [Istruzioni del kit](https://github.com/LoreXaI/Revival-OS/blob/main/kit/README.md)
 
 Sono passati la build Buildroot da zero, la verifica della USB per rilettura e il controllo del bundle con SWUpdate ARM. L'aggiornamento e il rollback in QEMU ARM926 sono stati provati con una fixture separata, incluso il ripristino dopo un'interruzione simulata su `p1`. [Prove del kit](https://github.com/LoreXaI/Revival-OS/blob/main/kit/README.md#qualification-and-distribution)
