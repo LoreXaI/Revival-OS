@@ -118,8 +118,27 @@ if [ "$#" = 1 ]; then
     printf '%s\n' 'Device is in ACTIVE or IDLE mode'
     exit 0
 fi
+if [ "$1" = -b ]; then
+    test "$2:$3:$4" = exit:-l:xselftest,selftest
+    log='{work}'/"$disk-log"
+    request='{work}'/"$disk-test"
+    if [ "$mode" = passed ] && [ -f "$request" ]; then
+        type=$(cat "$request")
+        if [ "$type" = short ]; then type=Short; else type=Extended; fi
+        {{
+            printf '# 1 %s offline Completed without error 00%% 1234 -\\n' "$type"
+            if [ -f "$log" ]; then awk '{{$2++; print}}' "$log"; fi
+        }} > "$log.new"
+        mv "$log.new" "$log"
+        rm "$request"
+    fi
+    printf '%s\\n' 'SMART Self-test log structure revision number 1'
+    if [ -f "$log" ]; then cat "$log"; else printf '%s\\n' 'No self-tests have been logged.'; fi
+    exit 0
+fi
 if [ "$1" = -t ]; then
     test "$mode" = passed
+    printf '%s\\n' "$2" > '{work}'/"$disk-test"
     printf '%s\n' running > '{work}'/"$disk-mode"
     printf '%s\n' 'Testing has begun.'
     exit 0
