@@ -177,6 +177,11 @@ if [ "$protective" -eq 1 ]; then
         [ ! -e /run/revival-supervision/shutdown ] ||
         fail 'The confirmed storage protection request is no longer active.'
 fi
+# Resolve storage contention and check ownership while normal service is
+# still available. A successful stop also blocks new maintenance cron ticks.
+if [ -x /etc/init.d/S46revival-storage-maintenance ]; then
+    advance checking storage-maintenance /etc/init.d/S46revival-storage-maintenance stop
+fi
 advance quiescing supervision /etc/init.d/S58revival-supervise stop
 if [ -x /etc/init.d/S57revival-discovery ]; then
     advance stopping-services discovery /etc/init.d/S57revival-discovery stop
@@ -204,9 +209,6 @@ if pidof crond >/dev/null; then
     advance stopping-services cron /etc/init.d/S50crond stop
 fi
 advance stopping-services storage-health /etc/init.d/S43revival-storage-health stop
-if [ -x /etc/init.d/S46revival-storage-maintenance ]; then
-    advance stopping-services storage-maintenance /etc/init.d/S46revival-storage-maintenance stop
-fi
 if [ -x /etc/init.d/S44revival-storage-events ]; then
     advance stopping-services storage-events /etc/init.d/S44revival-storage-events stop
 fi

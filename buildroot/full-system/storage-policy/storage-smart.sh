@@ -1,6 +1,6 @@
 # Use the explicit ATA path so auto-detection cannot wake a resting member.
 storage_smart() {
-    timeout -k 1 4 smartctl -d sat,16 -n standby,90,91 "$@" 8>&- 9>&-
+    timeout -k 1 4 smartctl -d sat,16 -n standby,90,91 "$@" 4>&- 8>&- 9>&-
 }
 
 # Parse only the result of a command with the standby guard above.

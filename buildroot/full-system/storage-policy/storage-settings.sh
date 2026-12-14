@@ -59,11 +59,15 @@ storage_policy_source() {
     printf '%s\n' "$storage_policy"
 }
 
-load_storage_settings() {
-    local source values
+read_storage_settings() {
+    local source
     source=$(storage_policy_source) || return 1
-    values=$(normalize_storage_settings "$source") || return 1
-    set -- $(printf '%s\n' "$values" | cut -f2)
+    normalize_storage_settings "$source"
+}
+
+load_storage_settings() {
+    storage_settings_values=$(read_storage_settings) || return 1
+    set -- $(printf '%s\n' "$storage_settings_values" | cut -f2)
     smart_minutes=$1 raid_monitor_seconds=$2 capacity_warn_percent=$3
     capacity_check_minutes=$4 kernel_check_minutes=$5
     smart_short_enabled=$6 smart_short_weekday=$7 smart_short_hour=$8

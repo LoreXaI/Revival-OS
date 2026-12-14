@@ -6,15 +6,17 @@ import os
 from pathlib import Path
 import shlex
 import subprocess
+import threading
+import time
 from tempfile import TemporaryDirectory
 
 
 SOURCE = Path(__file__).with_name("revival-orderly-power")
 BOOT = "2f14271d-a519-4445-9f84-ee8b15b0265b"
 INIT_SCRIPTS = (
-    "S58revival-supervise", "S55revival-observer", "S53revival-rtorrent",
+    "S46revival-storage-maintenance", "S58revival-supervise", "S55revival-observer", "S53revival-rtorrent",
     "S53revival-nfs", "S52revival-smb", "S50crond", "S43revival-storage-health",
-    "S46revival-storage-maintenance", "S44revival-storage-events",
+    "S44revival-storage-events",
     "S38revival-raid-read-write", "S37revival-raid-startup", "S36revival-thermal",
 )
 
@@ -130,9 +132,9 @@ with TemporaryDirectory(prefix="revival-orderly-power-") as directory:
         for path in root.glob("fail-*"):
             path.unlink()
 
-    def run(action, code=0, error=None):
+    def run(action, code=0, error=None, timeout=8):
         result = subprocess.run(["busybox", "sh", script, action], capture_output=True,
-                                text=True, timeout=8)
+                                text=True, timeout=timeout)
         assert result.returncode == code, result
         if error is not None:
             assert error in result.stderr, result
@@ -252,7 +254,96 @@ with TemporaryDirectory(prefix="revival-orderly-power-") as directory:
     assert not (root / "preview-lock").exists()
     assert "phase=safe-poweroff" in run("status")
 
-print("PASS orderly shutdown, service and volume gates, empty trays, reboot and guarded PIC request")
+    # Exercise the scheduler itself against a mounted, managed RAID1. A
+    # refusal must leave supervision, client services and cron untouched.
+    policy = SOURCE.parent / "storage-policy"
+    scheduler = (SOURCE.parent / "storage-maintenance/revival-storage-maintenance").read_text()
+    substitutions = {
+        "run=/run": f"run={root}", "sys=/sys": f"sys={root}/sys", "proc=/proc": f"proc={root}/proc",
+        "state=/var/lib/revival-state": f"state={state}",
+        "/usr/lib/revival/storage-topology.sh": policy / "storage-topology.sh",
+        "/usr/lib/revival/storage-settings.sh": policy / "storage-settings.sh",
+        "/usr/lib/revival/storage-smart.sh": policy / "storage-smart.sh",
+        "/usr/lib/revival/storage-protection.sh": SOURCE.parent / "storage-protection/storage-protection.sh",
+        "/usr/libexec/revival/storage-maintenance-sync": root / "sync",
+        "/usr/sbin/revival-state": root / "revival-state", '"$(id -u)"': "0",
+        "$3==0 && $4==0": f"$3=={os.geteuid()} && $4=={os.getegid()}",
+    }
+    for before, after in substitutions.items():
+        assert before in scheduler, before
+        scheduler = scheduler.replace(before, str(after))
+    (root / "scheduler").write_text(scheduler)
+    install(init / "S46revival-storage-maintenance", record +
+            f'export data_mountpoint="{data}"\nexec busybox sh "{root}/scheduler" "$1"\n')
+    (root / "proc/sys/kernel/random").mkdir(parents=True)
+    (root / "proc/sys/kernel/random/boot_id").symlink_to(root / "boot")
+    (root / "proc/self").mkdir()
+    (root / "proc/self/mountinfo").symlink_to(mountinfo)
+    (root / "proc/uptime").write_text("800.00 0.00\n")
+    array = root / "sys/class/block/md0"
+    (array / "md").mkdir(parents=True)
+    (root / "sys/dev/block").mkdir(parents=True)
+    (root / "sys/dev/block/9:0").symlink_to(array)
+    (array / "diskseq").write_text("21\n")
+    (array / "dev").write_text("9:0\n")
+    (root / "revival-raid-write.owner").write_text("21 9:0 synthetic-md synthetic-fs 40\n")
+    sync_action = array / "md/sync_action"
+    stopping = root / "revival-storage-maintenance/stopping"
+
+    def refused():
+        output = run("reboot", code=1, timeout=18)
+        assert "phase=error step=storage-maintenance" in output and "phase=quiescing" not in output
+        assert not stopping.exists() and not safe.exists() and (root / "cron").exists()
+        assert mountinfo.read_text() == root_mount + data_mount + state_mount
+        assert [line for line in log.read_text().splitlines() if line.endswith(" stop")] == [
+            "S46revival-storage-maintenance stop"]
+
+    reset()
+    sync_action.write_text("check\n")
+    refused()
+    assert sync_action.read_text() == "check\n"
+    reset()
+    sync_action.write_text("idle\n")
+    with (root / "revival-raid-startup.lock").open("w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        started = time.monotonic()
+        refused()
+        assert time.monotonic() - started >= 10
+    journal = state / "storage-maintenance-journal"
+    journal.mkdir(mode=0o700, parents=True)
+    reset()
+    sync_action.write_text("check\n")
+    refused()
+    assert sync_action.read_text() == "check\n"
+
+    # An earlier check finished durably just before the scheduler exited.
+    # Its leftover active record gives no authority over the current check.
+    reset()
+    active = journal / "active"
+    plan = journal / "plan-raid-check"
+    active.write_text(f"raid-check 2026-12 {BOOT} 21 10 11 0 running 1796436000 no 600 1796436000\n")
+    plan.write_text("1 5:2 1796436000 activation 0 - 0 0 - 0 passed 1796436100 1796436000 0 "
+                    f"{BOOT}:600 passed 1796436100 1796436000 0 1796436100\n")
+    active.chmod(0o600)
+    plan.chmod(0o600)
+    refused()
+    assert sync_action.read_text() == "check\n" and active.exists()
+    with (root / "revival-raid-startup.lock").open("w") as lock:
+        reset()
+        sync_action.write_text("idle\n")
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        release = threading.Timer(1, fcntl.flock, args=(lock, fcntl.LOCK_UN))
+        release.start()
+        try:
+            assert "phase=rebooting step=kernel" in run("reboot")
+        finally:
+            release.cancel()
+            release.join()
+    assert stopping.exists() and safe.exists()
+    assert not active.exists() and (journal / "last").read_text() == "raid-check passed 1796436100 0\n"
+
+print("PASS orderly shutdown, maintenance lock contention, external check refusal, service and volume gates, "
+      "empty trays, reboot and guarded PIC request")
 
 with TemporaryDirectory(prefix="revival-power-button-") as directory:
     run = Path(directory)

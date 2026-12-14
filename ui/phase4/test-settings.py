@@ -1801,6 +1801,43 @@ def exercise(driver, browser_url, screenshots=None):
                    "long.textContent.includes('Ultimo tentativo · Esito da verificare') && "
                    "long.textContent.includes('Ultimo esito verificato · Completato') && "
                    "raid.textContent.includes('Avanzamento · 25%') && raid.textContent.includes('Prossimo appuntamento')")
+        for state, reason, message in (
+            ("observing", "storage_lock", "In attesa di accesso allo storage"),
+            ("running", "busy", "Storage occupato"),
+        ):
+            refresh_telemetry_with(storage_maintenance={
+                "schema": 1, "status": "deferred", "job": "smart-short", "reason": reason, "jobs": [
+                    {"job": "smart-short", "state": state, "reason": reason, "due": 1796679000,
+                     "progress": {"completed": 0, "total": 2},
+                     "last_attempt": {"result": "in_progress", "time": 1796679000}},
+                ],
+            })
+            assert run("const short = document.querySelector('#maintenance-jobs tbody tr'); "
+                       f"return document.querySelector('#maintenance-status').textContent.includes({json.dumps(message)}) && "
+                       "short.textContent.includes('In attesa di verifica') && "
+                       "short.textContent.includes('Dischi controllati · 0/2') && "
+                       "short.textContent.includes('Ultimo tentativo · Avviato') && "
+                       "!short.textContent.includes('In corso')")
+        refresh_telemetry_with(storage_maintenance={
+            "schema": 1, "status": "deferred", "job": "smart-short", "reason": "standby", "jobs": [
+                {"job": "smart-short", "state": "observing", "reason": "standby",
+                 "last_attempt": {"result": "intent", "time": 1796679000}},
+            ],
+        })
+        assert run("const short = document.querySelector('#maintenance-jobs tbody tr'); "
+                   "return short.textContent.includes('Ultimo tentativo · Avvio da confermare') && "
+                   "!short.textContent.includes('Avviato')")
+        refresh_telemetry_with(storage_maintenance={
+            "schema": 1, "status": "deferred", "job": "raid-check", "reason": "disk_stalled", "jobs": [
+                {"job": "smart-short", "state": "pending", "reason": "settling", "admission": "ordinary"},
+                {"job": "raid-check", "state": "pending", "reason": "disk_stalled", "admission": "overdue",
+                 "overdue": True},
+            ],
+        })
+        assert run("const [short, , raid] = [...document.querySelectorAll('#maintenance-jobs tbody tr')]; "
+                   "return short.textContent.includes('Avvio possibile con attività ordinaria') && "
+                   "raid.textContent.includes('Recupero del turno in ritardo') && "
+                   "raid.textContent.includes('Richieste ai dischi senza avanzamento')")
         refresh_telemetry_with(storage_maintenance={
             "schema": 1, "status": "deferred", "reason": "clock", "jobs": [],
             "last": {"job": "raid-check", "result": "passed", "time": 1796679000, "mismatches": 0},

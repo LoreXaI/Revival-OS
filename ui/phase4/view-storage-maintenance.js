@@ -19,23 +19,35 @@ const maintenanceJobs = new Map([
 ]);
 const maintenanceResults = new Map([
   ["passed", "Completato"], ["failed", "Errore"], ["interrupted", "Interrotto"],
-  ["unverified", "Esito da verificare"], ["mismatch", "Discrepanze rilevate"], ["in_progress", "In corso"],
+  ["unverified", "Esito da verificare"], ["mismatch", "Discrepanze rilevate"],
+  ["in_progress", "In corso"], ["intent", "Avvio da confermare"],
 ]);
 const maintenanceReasons = new Map([
-  ["standby", "Dischi in standby"], ["busy", "Dischi o RAID occupati"], ["identity", "Identità dei dischi da verificare"],
+  ["standby", "Dischi in standby"], ["busy", "Storage occupato"], ["identity", "Identità dei dischi da verificare"],
+  ["storage_lock", "In attesa di accesso allo storage"],
+  ["policy_changed", "Pianificazione aggiornata"],
+  ["raid_checkpoint", "Verifica completa bloccata dal punto di ripresa RAID"],
   ["clock", "Orario da verificare"], ["policy", "Pianificazione non valida"], ["state", "Stato storage non disponibile"],
-  ["unsupported", "Test non supportato"], ["readonly", "Volume in sola lettura"], ["stopping", "Spegnimento in corso"],
+  ["unsupported", "Test non supportato"], ["readonly", "Scrittura sul volume non verificata"], ["stopping", "Spegnimento in corso"],
   ["network", "Traffico di rete elevato o contatori in aggiornamento"],
   ["load", "Carico di sistema elevato"], ["settling", "In attesa del secondo campione stabile"],
+  ["disk_stats", "Contatori I/O non verificabili"], ["disk_stalled", "Richieste ai dischi senza avanzamento"],
   ["storage_layout", "Preparazione del volume in corso"],
+  ["protection_pending", "In attesa di uno stato aggiornato delle protezioni"],
   ["storage_protection", "Protezione del volume attiva"], ["recovered", "Turno recuperato"],
   ["activation", "Pianificazione attivata"], ["migration", "Storico da riconfermare"],
   ["rescheduled", "Pianificazione aggiornata"], ["retry_cooldown", "Intervallo di attesa prima del nuovo tentativo"],
   ["retry_exhausted", "Tentativi automatici esauriti"], ["failed", "Controllo fallito"], ["mismatch", "Discrepanze rilevate"],
+  ["slow_smart", "Test SMART ancora attivo oltre la durata prevista"],
+]);
+const maintenanceAdmission = new Map([
+  ["ordinary", "Avvio possibile con attività ordinaria"],
+  ["overdue", "Recupero del turno in ritardo"],
 ]);
 const maintenanceJobStates = new Map([
   ["disabled", "Disabilitato"], ["scheduled", "Pianificato"], ["pending", "In attesa"],
-  ["running", "In corso"], ["retry_wait", "In attesa di riprova"], ["attention", "Da verificare"],
+  ["running", "In corso"], ["observing", "In attesa di verifica"],
+  ["retry_wait", "In attesa di riprova"], ["attention", "Da verificare"],
 ]);
 const maintenanceNumber = new Intl.NumberFormat("it-IT");
 let maintenanceRevision = null;
@@ -43,11 +55,12 @@ function maintenanceLine(label, value) {
   return value ? `${label} · ${value}` : "";
 }
 
-function maintenanceOutcome(attempt) {
-  if (!maintenanceResults.has(attempt?.result)) return "";
+function maintenanceOutcome(attempt, running = true) {
+  const outcome = attempt?.result === "in_progress" && !running ? "Avviato" : maintenanceResults.get(attempt?.result);
+  if (!outcome) return "";
   const mismatches = Number.isSafeInteger(attempt.mismatches) && attempt.mismatches >= 0
     ? `${maintenanceNumber.format(attempt.mismatches)} settori discrepanti` : "";
-  return [maintenanceResults.get(attempt.result), scheduleDate(attempt.time), mismatches].filter(Boolean).join(" · ");
+  return [outcome, scheduleDate(attempt.time), mismatches].filter(Boolean).join(" · ");
 }
 
 function maintenanceProgress(job) {
@@ -70,7 +83,7 @@ function maintenanceCell(tag, lines) {
   return cell;
 }
 
-function renderMaintenanceJobs(jobs) {
+function renderMaintenanceJobs(jobs, deferredJob) {
   const byJob = new Map();
   for (const job of Array.isArray(jobs) ? jobs : []) {
     if (!maintenanceJobs.has(job?.job)) continue;
@@ -80,16 +93,17 @@ function renderMaintenanceJobs(jobs) {
   const rows = [...maintenanceJobs].map(([key, label]) => {
     const job = byJob.get(key);
     if (!maintenanceJobStates.has(job?.state)) return [[label], ["Stato non disponibile"], ["—"]];
-    const state = maintenanceJobStates.get(job.state);
+    const mode = job.state === "running" && key === deferredJob ? "observing" : job.state;
+    const state = maintenanceJobStates.get(mode);
     return [[label], [
       job.overdue === true ? state + " · In ritardo" : state,
-      maintenanceReasons.get(job.reason), maintenanceProgress(job),
+      maintenanceReasons.get(job.reason), maintenanceProgress(job), maintenanceAdmission.get(job.admission),
       maintenanceLine("Turno previsto", scheduleDate(job.due)),
       maintenanceLine("Finestra preferita fino a", scheduleDate(job.preferred_until)),
       maintenanceLine("Prossimo appuntamento", scheduleDate(job.next_appointment)),
       maintenanceLine("Riprova da", scheduleDate(job.next_retry)),
     ], [
-      maintenanceLine("Ultimo tentativo", maintenanceOutcome(job.last_attempt)),
+      maintenanceLine("Ultimo tentativo", maintenanceOutcome(job.last_attempt, mode === "running")),
       maintenanceLine("Ultimo esito verificato", maintenanceOutcome(job.last_verified)),
       maintenanceLine("Ultimo successo", scheduleDate(job.last_success)),
     ]];
@@ -112,7 +126,7 @@ function renderStorageMaintenance(sample, canConfigure) {
   maintenanceSection.hidden = false;
   maintenanceSettings.hidden = !canConfigure;
   const available = sample?.schema === 1 && maintenanceStates.has(sample.status);
-  const jobs = renderMaintenanceJobs(available ? sample.jobs : null);
+  const jobs = renderMaintenanceJobs(available ? sample.jobs : null, available && sample.status === "deferred" ? sample.job : null);
   raidAccessNote.hidden = !available || sample.status !== "running" || sample.job !== "raid-check";
   raidAccessNote.querySelector("a").hidden = !canConfigure;
   maintenanceLast.hidden = !available || jobs;

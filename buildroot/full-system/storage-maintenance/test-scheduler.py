@@ -9,6 +9,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+import threading
 
 HERE = Path(__file__).resolve().parent
 POLICY = HERE.parent / "storage-policy"
@@ -37,6 +38,7 @@ def exercise(work, busybox):
     notices = work / "notices"
     boot = work / "proc/sys/kernel/random/boot_id"
     policy = state / "storage-maintenance"
+    gate = run / "revival-storage-protection/gate"
 
     def fixture_source(name, source, substitutions):
         data = source.read_text()
@@ -83,6 +85,19 @@ def exercise(work, busybox):
     executable(work / "owners", 'ls -ldn -- "$@" | awk \'{$3=0; $4=0; print}\'\n')
     executable(work / "clock", f'if [ "$1" = -d ]; then exec "{busybox}" date -u "$@"; fi\ncat "{work}/clock-value"\n')
     executable(work / "sample-window", f"""
+if [ -f '{work}/replacement-policy' ]; then
+    mv -f '{work}/replacement-policy' '{policy}'
+fi
+if [ -f '{work}/disk-plan' ]; then
+    read -r progress busy weighted < '{work}/disk-plan'
+    for disk in sdb sdc; do
+        path='{work}'/sys/block/"$disk"/stat
+        awk -v progress="$progress" -v busy="$busy" -v weighted="$weighted" '
+            {{$1+=progress; $3+=8*progress; $10+=busy; $11+=weighted; print}}
+        ' "$path" > "$path.new"
+        mv "$path.new" "$path"
+    done
+fi
 if [ -f '{work}/network-plan' ]; then
     while read -r port key amount; do
         printf '%s\\n' "$amount" > '{work}'/sys/class/net/"$port"/statistics/"$key"_bytes
@@ -196,7 +211,7 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
         for marker in runtime.glob("quiet-*"):
             marker.unlink()
 
-    def tick(action="tick", expected=0, seconds=300):
+    def tick(action="tick", expected=0, seconds=300, fresh_protection=True):
         nonlocal uptime, wall, forced_time
         uptime += seconds
         wall = forced_time if forced_time is not None else wall + seconds
@@ -204,7 +219,9 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
         year = datetime.fromtimestamp(wall, timezone.utc).year
         write(work / "clock-value", f"{year} {wall}\n")
         write(work / "proc/uptime", f"{uptime}.00 0.00\n")
-        result = subprocess.run([busybox, "sh", script, action], capture_output=True, text=True, timeout=5,
+        if fresh_protection and (not gate.exists() or gate.read_text().endswith(" 0 0 0 0 0\n")):
+            write(gate, f"v1 {uptime} 0 0 0 0 0\n")
+        result = subprocess.run([busybox, "sh", script, action], capture_output=True, text=True, timeout=30,
                                 env=os.environ | {"data_mountpoint": "/srv/fixture/secondary"})
         assert result.returncode == expected, result
         assert status.stat().st_size < 4096
@@ -268,6 +285,10 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
     mountinfo = work / "proc/self/mountinfo"
     writable = "44 2 9:7 / /srv/fixture/secondary rw - ext4 /dev/md_prova rw\n"
     write(mountinfo, writable)
+    options = work / "proc/fs/ext4/md_prova/options"
+    errors = work / "sys/fs/ext4/md_prova/errors_count"
+    write(options, "rw\nerrors=remount-ro\n")
+    write(errors, "0\n")
     owner = run / "revival-raid-write.owner"
     write(owner, "20 9:7 mock-array mock-fs 44\n")
     assert tick()["reason"] == "identity" and not smart_calls()
@@ -278,7 +299,7 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
     with (run / "revival-raid-startup.lock").open("w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         locked = tick()
-        assert locked["reason"] == "busy" and locked["job"] == "smart-short" and not smart_calls(), locked
+        assert locked["reason"] == "storage_lock" and locked["job"] == "smart-short" and not smart_calls(), locked
         assert locked["deadline"] == short_due + 3600 and locked["next"] == short_due + 604800, locked
     write(work / "network-plan", "eth0 rx 2200100\neth1 tx 2200100\n")
     write(work / "busy-cpu", "")
@@ -293,21 +314,66 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
         fcntl.flock(lock, fcntl.LOCK_EX)
         quiet = runtime / "quiet-smart-short"
         before_lock = quiet.read_text()
-        assert tick(seconds=150)["reason"] == "busy" and not calls()
+        assert tick(seconds=150)["reason"] == "storage_lock" and not calls()
         assert quiet.read_text() == before_lock
     write(work / "busy-cpu", "")
     write(work / "network-plan", "eth0 rx 4400200\neth1 tx 4400200\n")
-    first_start = tick(seconds=150)
+    write(work / "replacement-policy", (POLICY / "defaults.tsv").read_text())
+    changed = tick(seconds=150)
+    assert changed["reason"] == "policy_changed" and not changed["jobs"] and not calls(), changed
+    assert not quiet.exists()
+    settings_for(smart_short_enabled="true")
+    assert tick()["reason"] == "settling" and not calls()
+    first_start = tick()
     assert first_start["job"] == "smart-short" and first_start["status"] == "running", first_start
     assert job(first_start, "smart-short")["last_attempt"]["result"] == "in_progress"
     assert calls() == ["-t short sdb"]
     assert read_lines().index("sync") < read_lines().index("-t short sdb")
     assert (runtime / "active").exists()
     assert tick()["status"] == "running" and calls() == ["-t short sdb"]
+    active_record = (journal / "active").read_text()
+    unconfirmed = active_record.replace(" 0 running ", " 0 intent ")
+    assert unconfirmed != active_record
+    write(journal / "active", unconfirmed)
+    write(work / "sdb-mode", "standby\n")
+    waiting = tick(seconds=30)
+    assert job(waiting, "smart-short")["last_attempt"]["result"] == "intent", waiting
+    write(journal / "active", active_record)
+    waiting = tick(seconds=3000)
+    assert waiting["reason"] == "standby" and (journal / "active").exists(), waiting
+    assert not (runtime / "active").exists()
+    assert calls() == ["-t short sdb"]
     write(work / "sdb-mode", "passed\n")
-    parked = tick()
+    before_poll = read_lines()
+    with (run / "revival-raid-startup.lock").open("w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        blocked = tick(seconds=30)
+        short = job(blocked, "smart-short")
+        assert blocked["status"] == "deferred" and blocked["reason"] == "storage_lock", blocked
+        assert short["state"] == "observing" and short["reason"] == "storage_lock", short
+        assert short["members"] == [None, None] and short["progress"] == {"completed": 0, "total": 2}, short
+        assert read_lines() == before_poll
+        # A sampler releases the lock during the following scheduler tick.
+        release = threading.Timer(1, fcntl.flock, args=(lock, fcntl.LOCK_UN))
+        release.start()
+        try:
+            parked = tick()
+        finally:
+            release.cancel()
+            release.join()
     assert job(parked, "smart-short")["members"] == ["passed", None], parked
     assert (journal / "members-smart-short").exists() and not (runtime / "active").exists()
+    # The member pass and plan were persisted before the process exited.
+    write(journal / "active", active_record)
+    write(work / "sdb-mode", "standby\n")
+    replayed = tick()
+    assert job(replayed, "smart-short")["members"] == ["passed", None], replayed
+    assert not (journal / "active").exists() and not (runtime / "active").exists()
+    # A previous removal can leave the volatile marker behind.
+    write(runtime / "active", "smart-short\n")
+    assert tick()["reason"] == "standby"
+    assert not (runtime / "active").exists()
+    write(work / "sdb-mode", "passed\n")
     assert tick()["reason"] == "settling" and calls() == ["-t short sdb"]
     assert tick()["status"] == "running" and calls() == ["-t short sdb", "-t short sdc"]
     write(work / "sdc-mode", "passed\n")
@@ -342,7 +408,7 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
     write(work / "busy-cpu", "")
     deferred = tick()
     assert job(deferred, "smart-long")["reason"] == "load", deferred
-    assert job(deferred, "raid-check")["reason"] == "unsupported", deferred
+    assert job(deferred, "raid-check")["reason"] == "raid_checkpoint", deferred
     write(md / "sync_min", "0\n")
     assert tick()["reason"] == "settling"
     assert tick()["job"] == "smart-long" and calls()[-1] == "-t long sdb"
@@ -415,6 +481,11 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
     assert tick("start")["status"] == "idle"
     write(md / "sync_action", "check\n")
     assert tick("stop", expected=1)["reason"] == "stopping"
+    assert not (runtime / "stopping").exists()
+    write(runtime / "stopping", "")
+    assert tick("stop", expected=1)["reason"] == "stopping"
+    assert (runtime / "stopping").exists()
+    (runtime / "stopping").unlink()
     assert (md / "sync_action").read_text() == "check\n"
     write(md / "sync_action", "idle\n")
     write(work / "sdc-mode", "standby\n")
@@ -506,7 +577,6 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
     assert tick()["status"] == "idle"
     assert tick()["reason"] == "settling"
     assert tick()["job"] == "raid-check"
-    gate = run / "revival-storage-protection/gate"
     owner = runtime / "md-owner"
     witness = owner.read_text()
     write(owner, "unrelated check\n")
@@ -519,12 +589,153 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
     assert (md / "sync_action").read_text() == "idle\n", held
     assert held["state"] == "retry_wait" and held["last_attempt"]["result"] == "interrupted", held
     gate.unlink()
-    assert tick(seconds=1800)["reason"] == "settling"
+
+    def blocked_raid(reason, seconds=300):
+        sample = tick(seconds=seconds)
+        raid = job(sample, "raid-check")
+        assert sample["status"] == "deferred" and sample["reason"] == reason, sample
+        assert raid["state"] == "pending" and raid["reason"] == reason and raid["next_retry"] is None, raid
+        assert raid["due"] == held["due"] and raid["last_attempt"] == held["last_attempt"], raid
+        assert (md / "sync_action").read_text() == "idle\n" and not (journal / "active").exists()
+
+    # Linux 6.12.119 retained this sync_min after cancelling a check at
+    # 65280 / 522112 on ARM926. The scheduler cannot clear an unknown range.
+    write(md / "sync_min", "65280\n")
+    blocked_raid("raid_checkpoint", seconds=1800)
+    blocked_raid("raid_checkpoint")
+    assert (md / "sync_min").read_text() == "65280\n"
+    write(md / "sync_min", "invalid\n")
+    blocked_raid("unsupported")
+    write(md / "sync_min", "0\n")
+    write(md / "sync_max", "400000\n")
+    blocked_raid("unsupported")
+    write(md / "sync_max", "max\n")
+
+    # Mount and superblock options are independent. ext4 can also report
+    # both as rw after a filesystem error, or lose its policy evidence.
+    for view in (writable.replace(" rw ", " ro "), writable.replace(" rw\n", " ro\n"),
+                 writable.replace(" rw\n", " rw,norecovery\n")):
+        write(mountinfo, view)
+        blocked_raid("readonly")
+    write(mountinfo, writable.replace(" rw ", " rw,noatime shared:12 "))
+    write(errors, "1\n")
+    blocked_raid("readonly")
+    errors.unlink()
+    blocked_raid("readonly")
+    write(errors, "0\n")
+    for value in ("ro\nerrors=remount-ro\n", "rw\nerrors=continue\n"):
+        write(options, value)
+        blocked_raid("readonly")
+    options.unlink()
+    blocked_raid("readonly")
+    write(options, "rw\nerrors=remount-ro\n")
+    assert tick()["reason"] == "settling"
     assert tick()["job"] == "raid-check"
     write(work / "external-check", "")
     assert tick("stop", expected=1)["reason"] == "stopping"
     assert (md / "sync_action").read_text() == "check\n"
-    print("PASS durable recovery, clock steps, coalescing, guards, order, finite retries, member progress and journal migration")
+
+    # A shutdown spans multiple weekly and monthly appointments, including
+    # a year boundary and February. No tick recorded the first missed turns.
+    shutil.rmtree(journal)
+    shutil.rmtree(runtime)
+    (work / "external-check").unlink()
+    write(md / "sync_action", "idle\n")
+    paired(smart_long_day="28", raid_check_day="24", raid_check_hour="1")
+    clock("2027-12-24T00:00:00")
+    assert tick("start")["reason"] == "clock"
+    initial = tick()
+    clock("2027-12-24T01:05:00")
+    assert tick(seconds=3600)["reason"] == "settling"
+    assert tick()["job"] == "raid-check"
+    raid_complete(mismatches=8)
+    terminal = job(tick(), "raid-check")
+    assert terminal["state"] == "attention" and terminal["due"] == epoch("2027-12-24T01:00:00"), terminal
+    # A stale cursor must not reopen an already concluded appointment.
+    plan = journal / "plan-raid-check"
+    fields = plan.read_text().split()
+    fields[2] = str(epoch("2027-12-24T00:05:00"))
+    write(plan, " ".join(fields) + "\n")
+    assert job(tick(), "raid-check") == terminal
+
+    reboot("c1b2c3d4-0102-4344-8192-010203040506")
+    clock("2028-03-04T02:03:00")
+    write(work / "sdc-mode", "standby\n")
+    assert tick("start")["reason"] == "clock"
+    recovered = tick()
+    for name, first_due, latest_due, next_due in (
+        ("smart-short", "2027-12-25T02:00:00", "2028-03-04T02:00:00", "2028-03-11T02:00:00"),
+        ("smart-long", "2027-12-28T05:00:00", "2028-02-28T05:00:00", "2028-03-28T05:00:00"),
+    ):
+        row = job(recovered, name)
+        assert row["due"] == epoch(first_due) == job(initial, name)["next_appointment"], row
+        assert row["overdue"] and row["admission"] == "overdue" and row["next_appointment"] == epoch(next_due), row
+        assert int((journal / f"plan-{name}").read_text().split()[2]) == epoch(latest_due)
+    renewed = job(recovered, "raid-check")
+    assert renewed["due"] == epoch("2028-02-24T01:00:00") and renewed["state"] == "pending", renewed
+    assert renewed["last_verified"] == terminal["last_verified"], renewed
+
+    # A light transfer spans both samples and the end of the quiet preference.
+    shutil.rmtree(journal)
+    shutil.rmtree(runtime)
+    settings_for(smart_short_enabled="true")
+    for member in ("sdb", "sdc"):
+        write(work / f"{member}-mode", "passed\n")
+        (work / f"{member}-log").unlink(missing_ok=True)
+        (work / f"{member}-test").unlink(missing_ok=True)
+    before_calls = len(calls())
+    clock("2028-04-01T01:49:00")
+    assert tick("start")["reason"] == "clock"
+    assert tick()["status"] == "idle"
+    write(work / "disk-plan", "1 4 4\n")
+    preferred = job(tick(seconds=420), "smart-short")
+    assert preferred["admission"] == "preferred" and preferred["reason"] == "busy", preferred
+    blocked = tick(seconds=3600, fresh_protection=False)
+    assert blocked["reason"] == "protection_pending", blocked
+    ordinary = job(tick(), "smart-short")
+    assert ordinary["admission"] == "ordinary" and ordinary["reason"] == "settling", ordinary
+    assert tick()["status"] == "running" and calls()[before_calls:] == ["-t short sdb"]
+    slow = tick(seconds=3000)
+    assert slow["status"] == "running" and slow["reason"] == "slow_smart", slow
+    assert calls()[before_calls:] == ["-t short sdb"]
+    write(work / "sdb-mode", "passed\n")
+    assert job(tick(), "smart-short")["members"] == ["passed", None]
+    assert tick()["reason"] == "settling"
+    started = tick()
+    assert started["status"] == "running" and calls()[before_calls:] == ["-t short sdb", "-t short sdc"]
+    write(work / "sdc-mode", "passed\n")
+    assert job(tick(), "smart-short")["members"] == ["passed", "passed"]
+
+    # Sustained progressing I/O is eligible only in the overdue phase.
+    shutil.rmtree(journal)
+    shutil.rmtree(runtime)
+    paired(smart_short_enabled="false", smart_long_enabled="false")
+    clock("2028-05-05T04:45:00")
+    assert tick("start")["reason"] == "clock"
+    assert tick()["status"] == "idle"
+    write(work / "disk-plan", "1 1600 2600\n")
+    ordinary = job(tick(seconds=4500), "raid-check")
+    assert ordinary["admission"] == "ordinary" and ordinary["reason"] == "busy", ordinary
+    stat = first / "stat"
+    row = stat.read_text().split()
+    row[8] = "1"
+    write(stat, " ".join(row) + "\n")
+    write(work / "disk-plan", "0 1600 2600\n")
+    stalled = job(tick(seconds=604800), "raid-check")
+    assert stalled["admission"] == "overdue" and stalled["reason"] == "disk_stalled", stalled
+    write(gate, f"v1 {uptime + 300} 0 0 1 0 0\n")
+    assert tick()["reason"] == "storage_protection"
+    gate.unlink()
+    write(work / "disk-plan", "1 1600 2600\n")
+    write(work / "busy-cpu", "")
+    write(work / "network-plan", "eth0 rx 55002000\n")
+    assert tick()["reason"] == "settling"
+    assert tick()["job"] == "raid-check" and (md / "sync_action").read_text() == "check\n"
+    assert (work / "sys/class/net/eth0/statistics/rx_bytes").read_text() == "55002000\n"
+    assert (md / "sync_min").read_text() == "0\n" and (md / "sync_max").read_text() == "max\n"
+    raid_complete(witnessed=True)
+    assert job(tick(), "raid-check")["last_verified"]["result"] == "passed"
+    print("PASS durable recovery, clock steps, coalescing, load admission, guards, order, member progress and journal migration")
 
 
 if __name__ == "__main__":

@@ -43,6 +43,10 @@ Il primo rilascio del ripristino copre il RAID1 primario già configurato. La ri
 
 ## Correlazione con la manutenzione
 
+Durante l’arresto ordinato il gestore ferma prima lo scheduler, mentre la supervisione e i servizi sono ancora disponibili. Lo scheduler attende fino a dieci secondi per il lock del RAID. Se il lock rimane occupato o se sul RAID gestito è in corso un check di cui lo scheduler non può confermare la proprietà, l’arresto si interrompe al passo `storage-maintenance`. Il check esterno prosegue. Una volta risolta la causa si può richiedere di nuovo l’arresto.
+
+Se l’arresto fallisce dopo che la supervisione o altri servizi sono stati fermati, il ripristino resta manuale. Prima di riattivare i servizi verificare la fase con `revival-orderly-power status` e controllare lo stato di array e mount. [Fixture di arresto e contesa](../../../buildroot/full-system/test-orderly-power.py)
+
 - **Prima dell’avvio del lavoro** il turno resta pendente. Un crash dopo la registrazione dell’intento e prima della conferma del comando viene trattato come tentativo incerto.
 - **Durante SMART** conservare gli esiti già registrati. Dopo il reboot verificare identità e stato del disco prima di riprovare. Un esito nuovo va attribuito a un tentativo del nuovo boot. L’attuale ripresa dal secondo membro richiede identità e acquisizioni dello stesso boot, quindi il nuovo tentativo può dover ricontrollare entrambi.
 - **Durante un check RAID** Linux MD decide se occorre resync o recupero del mirror per ritornare allo stato utile. Questa fase è distinta dal check periodico. Conservare il turno, rispettare la riprova prevista e avviarlo solo a storage pronto e in quiete. Nessun PASS da progresso precedente, mismatch azzerato o stato inattivo del nuovo boot.

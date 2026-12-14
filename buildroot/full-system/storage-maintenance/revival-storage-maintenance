@@ -1,5 +1,5 @@
 #!/bin/sh
-# The cron tick supervises device-native background jobs and never wakes a disk.
+# The cron tick supervises device-native background jobs using guarded ATA probes.
 set -eu
 export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
 umask 077
@@ -54,7 +54,6 @@ mkdir -p -m 0755 "$runtime"
 ls -ldn -- "$runtime" | awk '$1=="drwxr-xr-x" && $3==0 && $4==0 {ok=1} END {exit !ok}'
 exec 8>"$runtime/lock"
 if [ "$action" = stop ]; then
-    : > "$runtime/stopping"
     let_count=0
     while ! flock -n 8; do
         [ "$let_count" -lt 60 ] || exit 1
@@ -75,7 +74,7 @@ publish() {
     [ -z "$job" ] || { job_name "$job" && job_json="\"$job\""; } || return 1
     case "$reason" in
         '') ;;
-        standby|busy|network|load|identity|clock|policy|state|unsupported|readonly|stopping|settling|storage_layout|storage_protection) reason_json="\"$reason\"" ;;
+        standby|busy|storage_lock|network|load|disk_stats|disk_stalled|identity|clock|policy|policy_changed|state|unsupported|readonly|raid_checkpoint|stopping|settling|storage_layout|storage_protection|protection_pending|slow_smart) reason_json="\"$reason\"" ;;
         *) return 1 ;;
     esac
     render_jobs "$status" "$job" "$reason" || jobs_json=
@@ -90,7 +89,7 @@ publish() {
 }
 
 notice() {
-    if [ -x "$events" ]; then "$events" "$1" "$2" "$3" 8>&- 9>&- || :; fi
+    if [ -x "$events" ]; then "$events" "$1" "$2" "$3" 4>&- 8>&- 9>&- || :; fi
 }
 save_line() {
     # The scheduler lock serializes journal writes. Reuse the same staging
@@ -102,7 +101,7 @@ save_line() {
     return 1
 }
 sync_journal() {
-    /usr/libexec/revival/storage-maintenance-sync 8>&- 9>&-
+    /usr/libexec/revival/storage-maintenance-sync 4>&- 8>&- 9>&-
 }
 make_last() {
     local suffix=''
@@ -129,10 +128,13 @@ current_boot() {
     printf '%s\n' "$1" | grep -Eq '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$'
 }
 
+mark_active() {
+    [ "$(read_attribute "$runtime/active")" = "$job" ] || printf '%s\n' "$job" > "$runtime/active"
+}
 # The durable intent exists before the first command to the array or disk.
 save_active() {
     save_line "$journal/active" "$job $slot $boot $array_id $disk_id0 $disk_id1 $role $phase $started $evidence $started_uptime $due" &&
-        sync_journal && printf '%s\n' "$job" > "$runtime/active" || return 1
+        sync_journal && mark_active || return 1
     active_job=$job active_due=$due
 }
 load_active() {
@@ -149,8 +151,9 @@ load_active() {
     [ "$job" != raid-check ] || [ "$role" = 0 ]
 }
 clear_active() {
-    rm -f -- "$journal/active" && sync_journal && rm -f -- "$runtime/active" || return 1
+    rm -f -- "$journal/active" && rm -f -- "$runtime/active" || return 1
     active_job=
+    sync_journal
 }
 finished_key() {
     attempt_key="$old_boot:$started_uptime"
@@ -197,11 +200,11 @@ finish() {
     fi
     publish idle
 }
-smart_attempt_expired() {
+smart_attempt_age() {
     if [ "$started_uptime" = - ]; then
-        [ "$stamp" -lt "$started" ] || [ "$((stamp - started))" -ge "$1" ]
+        [ "$stamp" -ge "$started" ] && printf '%s\n' "$((stamp - started))"
     else
-        [ "$uptime" -lt "$started_uptime" ] || [ "$((uptime - started_uptime))" -ge "$1" ]
+        [ "$uptime" -ge "$started_uptime" ] && printf '%s\n' "$((uptime - started_uptime))"
     fi
 }
 
@@ -221,19 +224,61 @@ same_topology() {
 }
 array_writable() {
     case "$(read_attribute "$md/array_state")" in clean|active|active-idle) ;; *) return 1 ;; esac
+    # Mount and superblock flags can differ. An ext4 shutdown can also
+    # leave both showing rw, so require the writer's native error checks.
     [ "$(read_attribute "$array/ro")" = 0 ] &&
         awk -v device="$(read_attribute "$array/dev")" -v path="$array_mountpoint" '
-            $3==device && $4=="/" && $5==path && $6~/^rw(,|$)/ {ok=1}
-            END {exit !ok}
-        ' "$proc/self/mountinfo"
+            $5==path {seen++}
+            $3==device && $4=="/" && $5==path && $6~/^rw(,|$)/ {
+                for (i=7; i+3<=NF; i++) if ($i=="-" && $(i+1)=="ext4" &&
+                    $(i+3)~/^rw(,|$)/ && $(i+3)!~/(^|,)(norecovery|noload)(,|$)/) ok=1
+            }
+            END {exit !(seen==1 && ok)}
+        ' "$proc/self/mountinfo" &&
+        awk '
+            $0=="rw" {rw=1}
+            $0=="errors=remount-ro" {remount=1}
+            END {exit !(rw && remount)}
+        ' "$proc/fs/ext4/$array_name/options" &&
+        [ "$(read_attribute "$sys/fs/ext4/$array_name/errors_count")" = 0 ]
 }
-full_check_range() {
-    [ "$(read_attribute "$md/sync_min")" = 0 ] &&
-        [ "$(read_attribute "$md/sync_max")" = max ]
+check_volume() {
+    local minimum
+    if ! array_writable; then reason=readonly; return 1; fi
+    minimum=$(read_attribute "$md/sync_min")
+    # MD saves progress here after an interrupted check. A nonzero start
+    # cannot prove ownership of the checkpoint or a full mirror comparison.
+    if ! number "$minimum"; then reason=unsupported; return 1; fi
+    if [ "$minimum" != 0 ]; then reason=raid_checkpoint; return 1; fi
+    if [ "$(read_attribute "$md/sync_max")" != max ]; then reason=unsupported; return 1; fi
 }
-disk_counters() {
-    awk 'NR==1 && NF>=11 && $3~/^[0-9]+$/ && $7~/^[0-9]+$/ && $9~/^[0-9]+$/ && $9==0 { print $3 ":" $7; ok=1 }
-         END {exit !ok}' "$1/stat"
+disk_sample() {
+    # Linux block stat. Only field 9 (in flight) can decrease. A counter
+    # reset or wrap invalidates this window, not the next one.
+    disk_snapshot=$(awk -v mode="${admission:-preferred}" -v before="${2:-}" '
+        NR!=1 || (NF!=11 && NF!=15 && NF<17) {exit 1}
+        {
+            for (i=1; i<=NF; i++) if ($i!~/^[0-9]+$/ || length($i)>20) exit 1
+            if (mode=="preferred" && $9!=0) {print "busy"; next}
+            if (before=="") {print $0; next}
+            if (split(before,old)!=NF) exit 1
+            for (i=1; i<=NF; i++) if (i!=9 && $i+0<old[i]+0) exit 1
+            if (mode=="preferred") {
+                if ($3!=old[3] || $7!=old[7]) {print "busy"; next}
+            } else {
+                # Elapsed busy time alone is not forward progress.
+                if (old[9]>0 && $9>0 && $1==old[1] && $3==old[3] &&
+                    $5==old[5] && $7==old[7] && (NF<15 || ($12==old[12] && $14==old[14])) &&
+                    (NF<17 || $16==old[16])) {print "disk_stalled"; next}
+                # Per disk over 2 s: under 50% busy and under 2 s of
+                # aggregate request time. Overdue jobs can share higher load.
+                if (mode!="overdue" && ($10-old[10]>=1000 || $11-old[11]>=2000)) {print "busy"; next}
+            }
+            print $0
+        }
+        END {if (NR!=1) exit 1}
+    ' "$1/stat") || { reason=disk_stats; return 1; }
+    case "$disk_snapshot" in busy|disk_stalled) reason=$disk_snapshot; return 1 ;; esac
 }
 network_counters() {
     local interface received sent
@@ -288,17 +333,19 @@ quiet_cpu() {
     '
 }
 quiet_load() {
-    local first second net_before cpu_before cpu_after
-    first=$(disk_counters "$disk0") && second=$(disk_counters "$disk1") || return 1
-    # The short drive self-test can share CPU and network load that leaves
-    # both disks quiet. Keep the system load gates for extended jobs.
-    if [ "$job" != smart-short ]; then
+    local disk_snapshot first second net_before cpu_before cpu_after system_load=no
+    disk_sample "$disk0" || return 1
+    first=$disk_snapshot
+    disk_sample "$disk1" || return 1
+    second=$disk_snapshot
+    if [ "$job" != smart-short ] && [ "${admission:-preferred}" != overdue ]; then
+        system_load=yes
         cpu_before=$(cpu_counters) || { reason=load; return 1; }
         net_before=$(network_counters)
     fi
     sleep 2
-    [ "$first" = "$(disk_counters "$disk0")" ] && [ "$second" = "$(disk_counters "$disk1")" ] || return 1
-    [ "$job" != smart-short ] || return 0
+    disk_sample "$disk0" "$first" && disk_sample "$disk1" "$second" || return 1
+    [ "$system_load" = yes ] || return 0
     if ! cpu_after=$(cpu_counters) || ! quiet_cpu "$cpu_before" "$cpu_after"; then reason=load; return 1; fi
     if ! quiet_network "$net_before" "$(network_counters)"; then reason=network; return 1; fi
 }
@@ -349,19 +396,22 @@ smart_status() {
     fi
 }
 smart_log() {
-    local disk=$1 output rc=0
-    case "$(read_attribute "$disk/device/power/runtime_status")" in
-        suspended|suspending|resuming) return 1 ;;
-    esac
-    # Prefer the ATA extended log and allow smartctl's standard-log fallback.
-    # Historical self-test failures set bit 7 without invalidating the log.
-    output=$(storage_smart -b exit -l xselftest,selftest "$dev/${disk##*/}" 2>&1) || rc=$?
-    if [ "$((rc & 7))" = 4 ] && printf '%s\n' "$output" | grep -Fxq 'Read SMART Extended Self-test Log failed'; then
+    local disk=$1 output rc format
+    # Keep standby (3) distinct from an unavailable or unreadable log (1)
+    # even if the drive stops before a separate standard-log fallback.
+    for format in xselftest,selftest selftest; do
+        case "$(read_attribute "$disk/device/power/runtime_status")" in
+            suspended|suspending|resuming) return 3 ;;
+        esac
+        rc=0
+        output=$(storage_smart -b exit -l "$format" "$dev/${disk##*/}" 2>&1) || rc=$?
+        if [ "$rc" = 90 ] && [ "$(storage_smart_power "$rc" "$output")" = standby ]; then return 3; fi
         # Some ATA paths advertise the extended log but can read only the
         # standard log. Require a separately successful guarded read.
-        rc=0
-        output=$(storage_smart -b exit -l selftest "$dev/${disk##*/}" 2>&1) || rc=$?
-    fi
+        [ "$((rc & 7))" = 4 ] && printf '%s\n' "$output" |
+            grep -Fxq 'Read SMART Extended Self-test Log failed' || break
+    done
+    # Historical self-test failures set bit 7 without invalidating the log.
     [ "$((rc & 7))" = 0 ] || return 1
     printf '%s\n' "$output" | awk '
         /^SMART Self-test log structure revision number [0-9]+$/ {
@@ -397,14 +447,14 @@ observation_key() {
         "$boot" "$job" "$slot" "$array_id" "$disk_id0" "$disk_id1" "$role" "$started" "${started_uptime:--}"
 }
 smart_log_result() {
-    local before="$runtime/smart-before" key after type=Short
+    local before="$runtime/smart-before" observed=$2 key after type=Short result
     storage_smart_private "$before" 4096 && IFS= read -r key < "$before" &&
         [ "$key" = "$(observation_key)" ] || return 1
-    after=$(smart_log "$1") || return 1
+    after=$(smart_log "$1") || return $?
     [ "$job" = smart-short ] || type=Extended
-    # One terminal record must precede the old history. A full ring can only
-    # lose its oldest entry. Identical full snapshots cannot prove a new test.
-    { cat "$before"; printf '\n%s\n' "$after"; } | awk -v type="$type" '
+    # smartctl skips empty descriptors and limits the printed history. Treat
+    # every same-size shift as a rotation, including one at the print limit.
+    result=$({ cat "$before"; printf '\n%s\n' "$after"; } | awk -v type="$type" '
         NR==1 {next}
         NR==2 {header=$0; capacity=$1; next}
         /^$/ {after=1; next}
@@ -412,40 +462,73 @@ smart_log_result() {
         !new_header {new_header=$0; next}
         {new[++entries]=$0}
         END {
-            if (new_header!=header || entries!= (count<capacity ? count+1 : capacity)) exit 1
+            if (new_header!=header || entries>capacity) exit 1
+            if (entries==count) {
+                # Require a fresh head, a unique old head and two retained rows.
+                if (count<3) exit 1
+                for (i=1; i<=count; i++) if (new[1]==old[i]) exit 1
+                for (i=2; i<=count; i++) if (old[1]==old[i]) exit 1
+            } else if (entries!=count+1) exit 1
             for (i=2; i<=entries; i++) if (new[i]!=old[i-1]) exit 1
-            changed=(entries!=count)
-            for (i=1; i<=entries; i++) if (new[i]!=old[i]) changed=1
+            # Even growth can hide a rotation. Reject any other shift with
+            # a matching, nonempty suffix of the new log (at most 25 rows).
+            for (shift=2; shift<entries; shift++) {
+                for (i=shift+1; i<=entries && new[i]==old[i-shift]; i++) {}
+                if (i>entries) exit 1
+            }
             prefix=type " offline "
-            if (!changed || index(new[1], prefix)!=1) exit 1
+            if (index(new[1], prefix)!=1) exit 1
             status=substr(new[1], length(prefix)+1)
             if (status~/^Completed without error 00% [0-9]+ -$/) print "passed"
             else if (status~/^(Aborted by host|Interrupted \(host reset\)) /) print "interrupted"
             else if (status~/^(Fatal or unknown error|Completed: (unknown failure|electrical failure|servo\/seek failure|read failure|handling damage\?\?)) /) print "failed"
             else exit 1
         }
-    '
-}
-check_members() {
-    local first second probe=$1
-    first=$("$probe" "$disk0")
-    second=$("$probe" "$disk1")
-    case "$first:$second" in
-        *standby*) reason=standby; return 1 ;;
-        *unsupported*) reason=unsupported; return 1 ;;
-        *running*) reason=busy; return 1 ;;
-        *health-failed*) reason=identity; return 1 ;;
-        *failed*)
-            if [ "$job" = raid-check ]; then reason=identity; return 1; fi
-            ;;
-        *unknown*) reason=unsupported; return 1 ;;
-    esac
-}
-preflight() {
-    if storage_guard && [ "$protect_maintenance" = 1 ]; then
-        reason=storage_protection
+    ') || return 1
+    # A conflicting failure warrants a warning, but cannot be attributed
+    # to this attempt. Keep the warning distinct from an unreadable log.
+    if [ "$result" != "$observed" ]; then
+        if [ "$result" = failed ] || [ "$observed" = failed ]; then return 2; fi
         return 1
     fi
+    printf '%s\n' "$result"
+}
+check_members() {
+    local first second value probe=$1
+    first=$("$probe" "$disk0") && second=$("$probe" "$disk1") || { reason=unsupported; return 1; }
+    # A previous self-test failure can permit another SMART attempt only
+    # when both probes returned recognized states for this operation.
+    for value in "$first" "$second"; do
+        case "$probe:$value" in
+            disk_power:spinning|disk_power:standby|smart_status:standby|smart_status:running|smart_status:health-failed|smart_status:passed|smart_status:interrupted|smart_status:failed) ;;
+            *) reason=unsupported; return 1 ;;
+        esac
+    done
+    case "$first:$second" in
+        standby:*|*:standby) reason=standby; return 1 ;;
+        running:*|*:running) reason=busy; return 1 ;;
+        health-failed:*|*:health-failed) reason=identity; return 1 ;;
+        failed:*|*:failed)
+            if [ "$job" = raid-check ]; then reason=identity; return 1; fi
+            ;;
+    esac
+}
+maintenance_protected() {
+    protect_fresh=0 protect_maintenance=0
+    storage_guard || :
+    if [ "$protect_maintenance" = 1 ]; then
+        reason=storage_protection
+        return 0
+    fi
+    if [ "${admission:-preferred}" != preferred ] && [ "$protect_fresh" != 1 ]; then
+        reason=protection_pending
+        return 0
+    fi
+    return 1
+}
+preflight() {
+    local disk_snapshot
+    if maintenance_protected; then return 1; fi
     reason=identity
     same_topology || return 1
     reason=busy
@@ -454,7 +537,7 @@ preflight() {
     # Recheck before invoking a mutating native command. The non-waking
     # SMART flag remains in effect if a drive spun down in the meantime.
     [ "$(read_attribute "$md/sync_action")" = idle ] &&
-        disk_counters "$disk0" >/dev/null && disk_counters "$disk1" >/dev/null
+        disk_sample "$disk0" && disk_sample "$disk1"
 }
 start_smart() {
     local output baseline temporary disk="$disk0"
@@ -480,6 +563,10 @@ start_smart() {
         finish interrupted
         return
     fi
+    if maintenance_protected; then
+        clear_active && queue_reason "$job" "$reason" && publish deferred "$job" "$reason"
+        return
+    fi
     output=$(storage_smart -t "${job#smart-}" "$dev/${disk##*/}" 2>&1) || {
         if printf '%s\n' "$output" | grep -Eq '^Device is in (STANDBY(_Y)?|SLEEP) mode, exit\(90\)'; then
             finish interrupted
@@ -496,15 +583,23 @@ start_smart() {
     save_active && publish running "$job"
 }
 poll_smart() {
-    local disk="$disk0" limit=2700 result status
+    local disk="$disk0" limit=2700 age result status log_status
     [ "$role" = 0 ] || disk=$disk1
     [ "$job" = smart-short ] || limit=172800
-    if smart_attempt_expired "$limit"; then
+    if ! age=$(smart_attempt_age); then
+        finish interrupted
+        return
+    fi
+    if [ "$age" -ge "$limit" ] && [ "$phase" != running ]; then
         finish interrupted
     elif [ "$phase" = between ]; then
         if preflight && check_members smart_status; then start_smart; else publish deferred "$job" "$reason"; fi
     else
         status=$(smart_status "$disk")
+        case "$status" in
+            standby) rm -f -- "$runtime/active" || return 1 ;;
+            running) mark_active || return 1 ;;
+        esac
         if [ "$phase" = intent ]; then
             case "$status" in
                 running) publish deferred "$job" busy ;;
@@ -515,20 +610,40 @@ poll_smart() {
         fi
         case "$status" in
             running)
-                publish running "$job"
+                if [ "$age" -ge "$limit" ]; then publish running "$job" slow_smart; else publish running "$job"; fi
                 ;;
-            standby|unsupported)
-                publish deferred "$job" "$status"
+            standby)
+                # All jobs already require both disks awake. Keep the
+                # snapshot for reconciliation when this member wakes naturally.
+                publish deferred "$job" standby
+                ;;
+            unsupported)
+                if [ "$age" -ge "$limit" ]; then finish interrupted; else publish deferred "$job" "$status"; fi
                 ;;
             *)
-                result=$(smart_log_result "$disk") || result=unverified
+                # The deadline bounds uncertain observations. A running test
+                # or a unique terminal record remains attributable afterward.
+                log_status=0
+                result=$(smart_log_result "$disk" "$status") || log_status=$?
                 if ! same_topology || [ "$(read_attribute "$md/sync_action")" != idle ]; then
                     finish interrupted
-                elif [ "$result:$status" = passed:health-failed ]; then
-                    finish unverified
-                elif [ "$result" = passed ] && [ "$role" = 0 ]; then
-                    park_smart
-                else finish "$result"; fi
+                    return
+                fi
+                if [ "$log_status" -eq 3 ]; then
+                    rm -f -- "$runtime/active" && publish deferred "$job" standby
+                    return
+                fi
+                if [ "$log_status" -ne 0 ]; then
+                    result=unverified
+                    if [ "$log_status" -eq 2 ]; then
+                        notice warning maintenance-smart-conflict 'Errore SMART segnalato con esiti discordanti. Tentativo non confermato.'
+                    elif [ "$age" -ge "$limit" ]; then result=interrupted; fi
+                fi
+                if [ "$result" = passed ]; then
+                    if [ "$role" = 0 ]; then park_smart; return; fi
+                    if ! matching_members || [ "$member_first" != passed ]; then result=unverified; fi
+                fi
+                finish "$result"
                 ;;
         esac
     fi
@@ -537,11 +652,10 @@ start_check() {
     # RAID1 check may rewrite a block if a member returns a read error.
     # The opt-in is limited to the already verified writable array.
     local prior_status next_status observation owner
-    if ! array_writable; then publish deferred "$job" readonly; return; fi
-    if ! full_check_range; then publish deferred "$job" unsupported; return; fi
+    if ! check_volume; then queue_reason "$job" "$reason"; publish deferred "$job" "$reason"; return; fi
     phase=intent evidence=no
     save_active || return 1
-    if ! same_topology || ! array_writable || ! full_check_range ||
+    if ! same_topology || ! check_volume ||
         [ "$(read_attribute "$md/sync_action")" != idle ]; then
         finish interrupted
         return
@@ -552,7 +666,7 @@ start_check() {
         passed:passed|interrupted:passed|passed:interrupted|interrupted:interrupted) ;;
         *) finish interrupted; return ;;
     esac
-    if ! same_topology || ! array_writable || ! full_check_range ||
+    if ! same_topology || ! check_volume ||
         [ "$(read_attribute "$md/sync_action")" != idle ]; then
         finish interrupted
         return
@@ -565,8 +679,12 @@ start_check() {
         return 1
     fi
     rm -f -- "$runtime/md-control" && mkfifo -m 0600 "$runtime/md-control" || return 1
+    if maintenance_protected; then
+        clear_active && queue_reason "$job" "$reason" && publish deferred "$job" "$reason"
+        return
+    fi
     if ! /usr/libexec/revival/storage-maintenance-md start "$md" "$runtime/md-observation" "$runtime/md-control" \
-        </dev/null >/dev/null 2>&1 8>&- 9>&-; then
+        </dev/null >/dev/null 2>&1 4>&- 8>&- 9>&-; then
         finish unverified
         return
     fi
@@ -619,7 +737,7 @@ poll_check() {
                     publish deferred "$job" storage_protection
                 fi
             elif check_observer_running; then
-                publish running "$job"
+                mark_active && publish running "$job"
             else
                 publish deferred "$job" unsupported
             fi
@@ -646,7 +764,11 @@ stop_scheduler() {
         return
     fi
     private_dir "$journal" && load_active && load_plan "$job" || return 1
-    if resume_finished; then finish "$p_attempt" "$p_attempt_sectors"; return; fi
+    if resume_finished; then
+        [ "$sync" != check ] || return 1
+        finish "$p_attempt" "$p_attempt_sectors"
+        return
+    fi
     if [ "$job:$phase:$old_boot:$sync" = "raid-check:running:$boot:idle" ] &&
         same_topology && completion=$(check_completion); then
         finish "${completion% *}" "${completion#* }"
@@ -663,6 +785,10 @@ stop_scheduler() {
         return
     elif [ "$sync" = check ]; then
         return 1
+    fi
+    if [ "$old_boot" = "$boot" ] && same_topology && parked_smart; then
+        park_smart
+        return
     fi
     finish interrupted
 }
@@ -685,6 +811,16 @@ job_policy() {
     esac
     schedule=$day:$at
     [ "$enabled" = true ] || schedule=disabled
+}
+admission_mode() {
+    local age=$((stamp - $1))
+    if [ "$age" -ge "$soft_limit" ]; then
+        printf overdue
+    elif [ "$age" -ge 3600 ]; then
+        printf ordinary
+    else
+        printf preferred
+    fi
 }
 appointments() {
     local name=$1 reference=$2 day=$3 at=$4 wall_weekday year month current
@@ -827,7 +963,7 @@ queue_reason() {
     eval "observed_$index=\$2"
 }
 plan_job() {
-    local name=$1 previous boundary source alerts=0
+    local name=$1 previous boundary source alerts=0 new_due
     job_policy "$name"
     load_plan "$name" || return 1
     previous=$(plan_line)
@@ -845,11 +981,20 @@ plan_job() {
         elif [ "$enabled" = true ]; then
             appointments "$name" "$stamp" "$day" "$at" || return 1
             if [ "$latest" -gt "$p_cursor" ]; then
+                boundary=$p_cursor
                 p_cursor=$latest
-                if [ "$p_due" = 0 ] || pending_attention; then
+                if [ "$p_due" = 0 ] || { pending_attention && [ "$latest" -gt "$p_due" ]; }; then
+                    # Coalesce missed periods without resetting the age of
+                    # the first obligation. A terminal attempt stays closed.
+                    new_due=$latest
+                    if [ "$p_due" = 0 ] && [ "$boundary" -gt 0 ]; then
+                        appointments "$name" "$boundary" "$day" "$at" || return 1
+                        [ "$future" -gt "$boundary" ] && [ "$future" -le "$p_cursor" ] || return 1
+                        new_due=$future
+                    fi
                     source=scheduled
-                    if [ "$stamp" -ge "$((latest + 3600))" ]; then source=recovered; fi
-                    set_pending "$latest" "$source"
+                    if [ "$stamp" -ge "$((new_due + 3600))" ]; then source=recovered; fi
+                    set_pending "$new_due" "$source"
                 fi
             fi
         fi
@@ -868,7 +1013,7 @@ plan_job() {
         boundary=$((p_due + soft_limit))
         save_line "$journal/missed" "$name $stamp $boundary" && sync_journal &&
             render_missed "$name" "$stamp" "$boundary" || return 1
-        notice warning maintenance-missed "Manutenzione storage $name ancora in attesa oltre la soglia prevista."
+        notice warning maintenance-missed "Manutenzione storage $name senza esito verificato oltre la soglia prevista."
     fi
     future=null
     if [ "$enabled" = true ]; then
@@ -941,7 +1086,7 @@ render_active_progress() {
 }
 render_job() {
     local name=$1 status=$2 owner=${3:-} guard=${4:-} mode=scheduled why=null preferred=null overdue_at=null overdue=false
-    local retry=null appointment progress=null members=null last_attempt last_verified first second
+    local retry=null appointment progress=null members=null last_attempt last_verified first second active_member=- admission_json=null
     job_policy "$name"
     load_plan "$name" || return 1
     eval "why=\${observed_$index:-null} appointment=\${appointment_$index:-null}"
@@ -952,7 +1097,8 @@ render_job() {
     if [ "$enabled" = false ]; then
         mode=disabled
     elif [ "$active_job" = "$name" ]; then
-        mode=running
+        mode=observing
+        if [ "$status" = running ]; then mode=running active_member=in_progress; fi
         if [ -n "$guard" ] && [ "$owner" = "$name" ]; then why=$guard; fi
     elif [ "$p_due" = 0 ]; then
         why=$p_origin
@@ -963,19 +1109,26 @@ render_job() {
         mode=retry_wait why=retry_cooldown retry=$((stamp + remaining))
     else
         mode=pending
+        if [ "$clock_ready" = yes ] && [ "$stamp" -ge "$p_due" ]; then
+            admission_json="\"$(admission_mode "$p_due")\""
+        fi
         if [ "$why" = null ]; then why=$p_source; fi
         case "$why" in
             settling) retry=$((stamp + 300)) ;;
-            busy|network|load|standby|unsupported|readonly|storage_layout|storage_protection|identity|clock) ;;
+            busy|storage_lock|network|load|disk_stats|disk_stalled|standby|unsupported|readonly|raid_checkpoint|storage_layout|storage_protection|protection_pending|identity|clock) ;;
             *) if [ "$clock_ready" = yes ]; then retry=$((stamp + 300)); fi ;;
         esac
     fi
-    if [ "$clock_ready" != yes ] && [ "$enabled" = true ] && [ "$mode" != running ] && [ "$mode" != attention ]; then why=clock; fi
+    if [ "$clock_ready" != yes ] && [ "$enabled" = true ] && [ "$active_job" != "$name" ] && [ "$mode" != attention ]; then why=clock; fi
     if [ "$why" != null ] && [ "$why" != - ]; then why="\"$why\""; else why=null; fi
     last_attempt=$(render_result "$p_attempt" "$p_attempt_time" "$p_attempt_due" "$p_attempt_sectors")
     last_verified=$(render_result "$p_verified" "$p_verified_time" "$p_verified_due" "$p_verified_sectors")
     if [ "$active_job" = "$name" ]; then
-        last_attempt=$(render_result in_progress "$started" "$active_due" -)
+        if [ "$phase" = intent ]; then
+            last_attempt=$(render_result intent "$started" "$active_due" -)
+        else
+            last_attempt=$(render_result in_progress "$started" "$active_due" -)
+        fi
         if [ "$name" = raid-check ] && [ "$status" = running ]; then progress=$(render_active_progress); fi
     fi
     if [ "$name" != raid-check ]; then
@@ -985,15 +1138,15 @@ render_job() {
             { [ "$p_due" = 0 ] || [ "$member_boot" = "$boot" ]; }; then
             first=$member_first second=$member_second
             if [ "$active_job" = "$name" ]; then
-                if [ "$role" = 1 ]; then second=in_progress; else first=in_progress second=-; fi
+                if [ "$role" = 1 ]; then second=$active_member; else first=$active_member second=-; fi
             fi
         elif [ "$active_job" = "$name" ]; then
-            first=in_progress second=-
-            if [ "$role" = 1 ]; then first=passed second=in_progress; fi
+            first=$active_member second=-
+            if [ "$role" = 1 ]; then first=- second=$active_member; fi
         else
             first=- second=-
         fi
-        if [ "$first:$second" != -:- ]; then
+        if [ "$first:$second" != -:- ] || [ "$active_job" = "$name" ]; then
             local done=0
             [ "$first" != passed ] || done=1
             [ "$second" != passed ] || done=$((done + 1))
@@ -1001,8 +1154,8 @@ render_job() {
             members=$(printf '[%s,%s]' "$(json_member "$first")" "$(json_member "$second")")
         fi
     fi
-    printf '{"job":"%s","enabled":%s,"state":"%s","reason":%s,"due":%s,"preferred_until":%s,"overdue_at":%s,"overdue":%s,"next_appointment":%s,"next_retry":%s,"last_attempt":%s,"last_verified":%s,"last_success":%s,"progress":%s,"members":%s}' \
-        "$name" "$enabled" "$mode" "$why" "$(json_time "$p_due")" "$preferred" "$overdue_at" "$overdue" \
+    printf '{"job":"%s","enabled":%s,"state":"%s","reason":%s,"due":%s,"preferred_until":%s,"overdue_at":%s,"overdue":%s,"admission":%s,"next_appointment":%s,"next_retry":%s,"last_attempt":%s,"last_verified":%s,"last_success":%s,"progress":%s,"members":%s}' \
+        "$name" "$enabled" "$mode" "$why" "$(json_time "$p_due")" "$preferred" "$overdue_at" "$overdue" "$admission_json" \
         "$appointment" "$retry" "$last_attempt" "$last_verified" "$(json_time "$p_success")" "$progress" "$members"
 }
 json_member() {
@@ -1037,17 +1190,28 @@ record_member() {
     if [ "$role" = 0 ]; then first=$result second=-; else second=$result; fi
     save_line "$journal/members-$job" "$due $boot $array_id $disk_id0 $disk_id1 $first $second"
 }
+parked_smart() {
+    [ "$job" != raid-check ] && [ "$role:$phase" = 0:running ] &&
+        matching_members && [ "$member_first" = passed ]
+}
 park_smart() {
     role=0
     record_member passed && load_plan "$job" || return 1
     p_attempt=in_progress p_attempt_time=$started p_attempt_due=$due p_attempt_sectors=-
-    job_policy "$job"
+    if [ "$action" != stop ]; then
+        job_policy "$job"
+    elif [ "$p_schedule" = disabled ]; then
+        enabled=false
+    else
+        enabled=true
+    fi
     if [ "$enabled" = false ]; then
         p_attempt=interrupted p_attempt_time=$stamp
         clear_pending
     fi
     write_plan "$job" && clear_active || return 1
     rm -f -- "$runtime/quiet-$job"
+    [ "$action" != stop ] || return 0
     if [ "$enabled" = false ]; then
         publish idle
     else
@@ -1064,6 +1228,30 @@ $clock
 EOF_CLOCK
 uptime=0
 if read -r elapsed idle_time < "$proc/uptime" && number "${elapsed%%.*}"; then uptime=${elapsed%%.*}; fi
+lock_storage() {
+    local waited=0 elapsed idle_time
+    exec 9>"$run/revival-raid-startup.lock"
+    # The per-minute event sampler can hold this lock at every cron tick.
+    while ! flock -n 9; do
+        [ "$waited" -lt 10 ] || return 1
+        sleep 1
+        waited=$((waited + 1))
+    done
+    # Keep quiet-window and attempt timing aligned with delayed lock entry.
+    if [ "$action" != stop ] && [ "$waited" -gt 0 ]; then
+        if ! read -r elapsed idle_time < "$proc/uptime" || ! number "${elapsed%%.*}" ||
+            [ "${elapsed%%.*}" -lt "$uptime" ]; then
+            publish deferred '' clock
+            exit 0
+        fi
+        stamp=$((stamp + ${elapsed%%.*} - uptime))
+        uptime=${elapsed%%.*}
+    fi
+}
+complete_stop() {
+    publish disabled '' stopping || return 1
+    [ -e "$runtime/stopping" ] || : > "$runtime/stopping"
+}
 if [ "$action" != stop ]; then
     hold=$state/storage-layout-hold
     if [ -e "$hold" ] || [ -L "$hold" ]; then
@@ -1074,7 +1262,7 @@ if [ "$action" != stop ]; then
         publish error '' policy
         exit 0
     fi
-    if [ ! -e "$journal" ] && [ ! -L "$journal" ] &&
+    if [ ! -e "$journal" ] && [ ! -L "$journal" ] && [ ! -e "$runtime/active" ] &&
         [ "$smart_short_enabled:$smart_long_enabled:$raid_check_enabled" = false:false:false ]; then
         render_plans=yes
         publish disabled
@@ -1084,30 +1272,29 @@ if [ "$action" != stop ]; then
         [ "$uptime" -gt 0 ] || { publish deferred '' clock; exit 0; }
     observe_clock || { publish error '' state; exit 1; }
 elif [ ! -e "$journal" ] && [ ! -L "$journal" ]; then
-    exec 9>"$run/revival-raid-startup.lock"
-    flock -n 9 || { publish deferred '' busy; exit 1; }
+    lock_storage || { publish deferred '' storage_lock; exit 1; }
     if raid_identity && [ "$(read_attribute "$md/sync_action")" = check ]; then
         publish error '' stopping
         exit 1
     fi
-    publish disabled '' stopping
-    exit 0
+    rm -f -- "$runtime/active"
+    complete_stop
+    exit
 fi
 number "$stamp" || stamp=0
 /usr/sbin/revival-state require >/dev/null || { publish deferred '' state; [ "$action" != stop ]; exit; }
+if [ ! -e "$journal/active" ] && [ ! -L "$journal/active" ]; then
+    rm -f -- "$runtime/active"
+fi
 if [ ! -e "$journal" ] && [ ! -L "$journal" ]; then
     mkdir -m 0700 "$journal" || { publish error '' state; exit 1; }
 fi
 private_dir "$journal" && load_last && load_missed || { publish error '' state; exit 1; }
-lock_storage() {
-    exec 9>"$run/revival-raid-startup.lock"
-    flock -n 9
-}
 if [ "$action" = stop ]; then
-    lock_storage || { publish deferred '' busy; exit 1; }
+    lock_storage || { publish deferred '' storage_lock; exit 1; }
     stop_scheduler || { publish error '' stopping; exit 1; }
-    publish disabled '' stopping
-    exit 0
+    complete_stop
+    exit
 fi
 if [ -e "$journal/active" ] || [ -L "$journal/active" ]; then
     load_active && load_plan "$job" || { publish error '' state; exit 1; }
@@ -1127,7 +1314,7 @@ EOF_QUEUE
 fi
 if [ -n "$active_job" ]; then
     # The lock also protects the identity recheck before further native work.
-    lock_storage || { publish deferred "$job" busy; exit 0; }
+    lock_storage || { publish deferred "$job" storage_lock; exit 0; }
     if [ -e "$hold" ] || [ -L "$hold" ]; then publish deferred '' storage_layout; exit 0; fi
     if [ "$old_boot" != "$boot" ] || ! same_topology; then
         finish interrupted
@@ -1135,8 +1322,8 @@ if [ -n "$active_job" ]; then
         poll_check
     elif [ "$(read_attribute "$md/sync_action")" != idle ]; then
         publish deferred "$job" busy
-    elif [ "$phase" = between ]; then
-        # Convert the old representation which held the active slot between members.
+    elif [ "$phase" = between ] || parked_smart; then
+        # Recover old split attempts and a pass already persisted before an interruption.
         park_smart
     else
         poll_smart
@@ -1160,10 +1347,10 @@ $candidates
 EOF_OLDEST
 if [ "$stamp" -lt "$((oldest_due + 3600))" ]; then deadline=$((oldest_due + 3600)); fi
 if ! lock_storage; then
-    while read -r due_at order name; do queue_reason "$name" busy; done <<EOF_LOCKED
+    while read -r due_at order name; do queue_reason "$name" storage_lock; done <<EOF_LOCKED
 $candidates
 EOF_LOCKED
-    publish deferred "$oldest" busy
+    publish deferred "$oldest" storage_lock
     exit 0
 fi
 if [ -e "$hold" ] || [ -L "$hold" ]; then publish deferred '' storage_layout; exit 0; fi
@@ -1174,13 +1361,14 @@ admission_reason() {
     array_id=$current_array disk_id0=$id0 disk_id1=$id1
     preflight || return 1
     if [ "$job" = raid-check ]; then
-        if ! array_writable; then reason=readonly; return 1; fi
-        if ! full_check_range; then reason=unsupported; return 1; fi
+        check_volume || return 1
     fi
     check_members smart_status
 }
 oldest_reason=
 while read -r due order job; do
+    job_policy "$job"
+    admission=$(admission_mode "$due")
     if ! admission_reason; then
         rm -f -- "$runtime/quiet-$job"
     elif ! ready_after_quiet; then
@@ -1195,6 +1383,18 @@ done <<EOF_CANDIDATES
 $candidates
 EOF_CANDIDATES
 if [ -z "$job" ]; then publish deferred "$oldest" "$oldest_reason"; exit 0; fi
+# The settings writer locks this state directory exclusively. Acquire a
+# shared lock without waiting and revalidate the snapshot before starting.
+[ -d "$state" ] && [ ! -L "$state" ] || { publish error '' state; exit 1; }
+exec 4<"$state"
+flock -sn 4 || { publish deferred "$job" storage_lock; exit 0; }
+current_settings=$(read_storage_settings) || { publish error '' policy; exit 1; }
+if [ "$current_settings" != "$storage_settings_values" ]; then
+    rm -f -- "$runtime"/quiet-*
+    render_plans=no next=null next_job=null deadline=null queue=
+    publish deferred "$job" policy_changed
+    exit 0
+fi
 rm -f -- "$runtime"/quiet-*
 deadline=null role=0 started=$stamp started_uptime=$uptime old_boot=$boot
 if [ "$job" = smart-short ]; then

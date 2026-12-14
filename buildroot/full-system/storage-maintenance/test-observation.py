@@ -21,30 +21,138 @@ def log(*rows, header=STANDARD):
     return header + ("".join(f"#{index:2}  {row}\n" for index, row in enumerate(rows, 1)) or EMPTY)
 
 
+def exercise_load(directory, busybox):
+    source = (HERE / "revival-storage-maintenance").read_text()
+    helpers = source[source.index("\ndisk_sample() {"):source.index("\ndisk_power() {")]
+    preflight = source[source.index("\nmaintenance_protected() {"):source.index("\nstart_smart() {")]
+    script = directory / "load.sh"
+    script.write_text(helpers + preflight + r"""
+set -eu
+job=$1 admission=$2 disk0=$PWD/sdb disk1=$PWD/sdc proc=$PWD/proc sys=$PWD/sys md=$PWD/md
+cpu_busy_percent=60 network_busy_mib_s=2
+read_attribute() { if [ "$1" = "$md/sync_action" ]; then printf idle; else cat "$1"; fi; }
+same_topology() { return 0; }
+storage_guard() { protect_fresh=1; }
+check_members() {
+    if [ -n "$FINAL" ]; then printf '%s\n' "$FINAL" > "$disk1/stat"; fi
+    return 0
+}
+sleep() {
+    [ "$1" = 2 ]
+    printf '%s\n' "$AFTER" > "$disk1/stat"
+    printf 'cpu %s 0 0 200 0 0 0 0\n' "$CPU" > "$proc/stat"
+    printf '%s\n' "$RX" > "$sys/class/net/eth0/statistics/rx_bytes"
+}
+if preflight; then printf allowed; else printf '%s' "$reason"; fi
+""")
+    for path in ("sdb", "sdc", "proc", "sys/class/net/eth0/statistics"):
+        (directory / path).mkdir(parents=True)
+
+    def stat(reads=10, sectors=80, pending=0, busy=100, weighted=150, flush=0):
+        return f"  {reads}  0 {sectors} 80 10 0 80 20 {pending} {busy} {weighted} 0 0 0 0 {flush} 0"
+
+    def sample(job, mode, expected, before=stat(), after=stat(), final="", cpu=100, rx=0):
+        (directory / "sdb/stat").write_text(stat() + "\n")
+        (directory / "sdc/stat").write_text(before + "\n")
+        (directory / "proc/stat").write_text("cpu 100 0 0 100 0 0 0 0\n")
+        for field in ("rx_bytes", "tx_bytes"):
+            (directory / f"sys/class/net/eth0/statistics/{field}").write_text("0\n")
+        env = os.environ | dict(AFTER=after, FINAL=final, CPU=str(cpu), RX=str(rx))
+        run = subprocess.run([busybox, "sh", script, job, mode], cwd=directory, env=env,
+                             text=True, capture_output=True, timeout=5, check=True)
+        assert run.stdout == expected, (job, mode, expected, run, before, after)
+
+    light = stat(11, 88, busy=104, weighted=154)
+    queued = stat(pending=1)
+    active = stat(11, 88, pending=1, busy=1099, weighted=2149)
+    saturated = stat(80, 640, pending=4, busy=2100, weighted=8150)
+    for job in ("smart-short", "smart-long", "raid-check"):
+        sample(job, "preferred", "allowed")
+        sample(job, "preferred", "busy", after=light)
+        sample(job, "preferred", "busy", final=queued)
+        sample(job, "ordinary", "allowed", after=light)
+        sample(job, "ordinary", "allowed", before=queued, after=active)
+        sample(job, "ordinary", "busy", after=stat(11, 88, busy=1100))
+        sample(job, "ordinary", "busy", after=stat(11, 88, weighted=2150))
+        sample(job, "ordinary", "allowed" if job == "smart-short" else "load", cpu=250)
+        sample(job, "ordinary", "allowed" if job == "smart-short" else "network", rx=4194304)
+        sample(job, "overdue", "allowed", before=queued, after=saturated, cpu=500, rx=8388608)
+    for mode in ("ordinary", "overdue"):
+        sample("smart-short", mode, "disk_stalled", before=queued, after=stat(pending=1, busy=2000))
+        sample("smart-short", mode, "allowed", before=queued, after=stat(pending=1, flush=1))
+        sample("smart-short", mode, "disk_stats", before="0 1 2")
+        sample("smart-short", mode, "disk_stats", after=stat(busy=99))
+        sample("smart-short", mode, "disk_stats", after=stat(sectors=79))
+        sample("smart-short", mode, "disk_stats", final=stat(pending="invalid"))
+
+
+def exercise_member_probes(busybox):
+    source = (HERE / "revival-storage-maintenance").read_text()
+    script = source[source.index("\ncheck_members() {"):source.index("\nmaintenance_protected() {")] + r"""
+set -eu
+job=$1 disk0=$3 disk1=$4
+disk_power() { printf '%s' "$1"; }
+smart_status() { printf '%s' "$1"; [ "$1" != error ]; }
+if check_members "$2"; then printf allowed; else printf '%s' "$reason"; fi
+"""
+    for job, probe, first, second, expected in (
+        ("smart-short", "disk_power", "spinning", "spinning", "allowed"),
+        ("smart-short", "disk_power", "spinning", "standby", "standby"),
+        ("smart-short", "disk_power", "spinning", "passed", "unsupported"),
+        ("smart-short", "smart_status", "failed", "passed", "allowed"),
+        ("smart-long", "smart_status", "interrupted", "failed", "allowed"),
+        ("raid-check", "smart_status", "failed", "passed", "identity"),
+        ("smart-long", "smart_status", "health-failed", "failed", "identity"),
+        ("smart-short", "smart_status", "failed", "running", "busy"),
+        ("smart-long", "smart_status", "failed", "unknown", "unsupported"),
+        ("smart-short", "smart_status", "unknown", "failed", "unsupported"),
+        ("smart-short", "smart_status", "failed", "", "unsupported"),
+        ("smart-short", "smart_status", "passed", "spinning", "unsupported"),
+        ("smart-short", "smart_status", "error", "passed", "unsupported"),
+    ):
+        run = subprocess.run([busybox, "sh", "-c", script, "probe", job, probe, first, second],
+                             text=True, capture_output=True, timeout=5, check=True)
+        assert run.stdout == expected, (job, probe, first, second, run)
+
+
 def exercise_smart(directory, busybox):
     source = (HERE / "revival-storage-maintenance").read_text()
     native = source[source.index("\nsmart_status() {"):source.index("\nstart_check() {")]
     script = directory / "smart.sh"
     script.write_text("""
 set -eu
+. "$1"
 runtime=$PWD/run
 dev=/dev md=/md disk0=/disks/sdb disk1=/disks/sdc
-boot=test-boot job=smart-short slot=2026-49 array_id=2 disk_id0=3 disk_id1=4 role=${ROLE:-1}
+boot=test-boot job=smart-${TEST_TYPE:-short} slot=2026-49 array_id=2 disk_id0=3 disk_id1=4 role=${ROLE:-1}
 started=12345678
 read_attribute() {
+    if [ -e "$PWD/suspended" ] && [ "${1##*/}" = runtime_status ]; then printf suspended; return; fi
     case "$1" in */sync_action) printf idle;; *) printf active;; esac
 }
 same_topology() { [ ! -e "$PWD/replaced" ]; }
+storage_guard() { protect_fresh=${FRESH:-1} protect_maintenance=${PROTECTED:-0}; }
+clear_active() { rm -f "$runtime/active"; }
+queue_reason() { [ "$1" = "$job" ] && [ "$2" = "$reason" ]; }
+matching_members() {
+    member_first=${FIRST_MEMBER:-passed}
+    [ "$member_first" != missing ]
+}
 storage_smart_private() { [ -f "$1" ] && [ ! -L "$1" ]; }
-smart_attempt_expired() { return 1; }
-save_active() { printf '%s\\n' "$phase" >> "$PWD/trace"; }
+smart_attempt_age() {
+    [ "${AGE:-0}" != invalid ] && printf '%s\\n' "${AGE:-0}"
+}
+mark_active() { printf '%s\\n' "$job" > "$runtime/active"; }
+save_active() { mark_active; printf '%s\\n' "$phase" >> "$PWD/trace"; }
 finish() { printf 'result %s\\n' "$1" >> "$PWD/trace"; }
-publish() { printf 'status %s\\n' "$1" >> "$PWD/trace"; }
+notice() { printf 'notice %s %s\\n' "$1" "$2" >> "$PWD/trace"; }
+publish() { printf 'status %s%s\\n' "$1" "${3:+ $3}" >> "$PWD/trace"; }
 park_smart() { printf 'parked\\n' >> "$PWD/trace"; }
 storage_smart() {
     case "$1" in
         -H)
             [ "$2" = -c ]
+            if [ -e "$PWD/issued" ] && [ "${SUSPEND_AFTER_STATUS:-0}" = 1 ]; then : > "$PWD/suspended"; fi
             printf 'SMART overall-health self-assessment test result: PASSED\\n'
             printf 'Self-test execution status:      (%s) fixture\\n' "$(cat "$PWD/code")"
             ;;
@@ -68,7 +176,7 @@ storage_smart() {
             cat "$PWD/before"
             ;;
         -t)
-            [ "$2" = short ]
+            [ "$2" = "${TEST_TYPE:-short}" ]
             : > "$PWD/issued"
             printf 'command\\n' >> "$PWD/trace"
             printf 'Testing has begun.\\n'
@@ -91,27 +199,47 @@ if [ -e "$PWD/issued" ]; then
 fi
 """)
 
-    def run_case(name, before, after, final, issued=True, **options):
+    def run_case(name, before, after, final, issued=True, conflict=False, **options):
         work = directory / name
         work.mkdir()
         (work / "before").write_text(before)
         (work / "after").write_text(after)
         (work / "code").write_text(options.get("BEFORE_CODE", "0") + "\n")
-        run = subprocess.run([busybox, "sh", script], cwd=work, capture_output=True, text=True, timeout=5,
+        smart_policy = HERE.parent / "storage-policy/storage-smart.sh"
+        run = subprocess.run([busybox, "sh", script, smart_policy], cwd=work, capture_output=True, text=True, timeout=5,
                              env=os.environ | options)
         assert run.returncode == 0, (name, run.stderr)
         trace = (work / "trace").read_text().splitlines()
         assert trace[-1] == final and ("command" in trace) == issued, (name, trace)
+        assert trace.count("notice warning maintenance-smart-conflict") == int(conflict), (name, trace)
+        if final == "status deferred standby":
+            assert not (work / "run/active").exists() and (work / "run/smart-before").exists(), (name, trace)
         if issued:
             assert trace.index("intent") < trace.index("command") < trace.index("running"), (name, trace)
 
     run_case("quick-extended", log(header=EXTENDED), log(PASSED, header=EXTENDED), "result passed")
     run_case("quick-legacy", log(), log(PASSED), "parked", ROLE="0")
+    run_case("protection-before-command", log(), log(PASSED), "status deferred storage_protection",
+             issued=False, PROTECTED="1", admission="overdue")
+    run_case("stale-protection-before-command", log(), log(PASSED), "status deferred protection_pending",
+             issued=False, FRESH="0", admission="ordinary")
     run_case("extended-unreadable", log(), log(PASSED), "result passed", EXTENDED_BROKEN="1")
     run_case("after-failed-test", log(FAILED), log(PASSED, FAILED), "result passed", BEFORE_CODE="112")
     run_case("unchanged", log(PASSED), log(PASSED), "result unverified")
     run_case("no-log", "SMART Self-test Log not supported\n", log(PASSED), "result unverified", issued=False)
     run_case("lost-after", log(), "SMART Self-test Log not supported\n", "result unverified")
+    run_case("standby-between-reads", log(), "Device is in STANDBY mode, exit(90)\n",
+             "status deferred standby", LOG_EXIT="90")
+    run_case("late-standby-on-fallback", log(), "Device is in STANDBY_Y mode, exit(90)\n",
+             "status deferred standby", EXTENDED_BROKEN="1", AGE="7800", LOG_EXIT="90")
+    run_case("suspended-between-reads", log(), log(PASSED), "status deferred standby",
+             SUSPEND_AFTER_STATUS="1", AGE="7800")
+    run_case("sleep-is-not-standby", log(), "Device is in SLEEP mode, exit(90)\n",
+             "result interrupted", AGE="7800", LOG_EXIT="90")
+    run_case("unsupported-is-not-standby", log(), "Device is in STANDBY mode, exit(90)\n",
+             "result unverified", LOG_EXIT="91")
+    run_case("missing-first-pass", log(), log(PASSED), "result unverified", FIRST_MEMBER="missing")
+    run_case("failed-first-member", log(), log(PASSED), "result unverified", FIRST_MEMBER="failed")
     run_case("multiple", log(WRONG_TEST), log(PASSED, ABORTED, WRONG_TEST), "result unverified")
     run_case("inserted-in-history", log(WRONG_TEST, ABORTED), log(PASSED, ABORTED, WRONG_TEST), "result unverified")
     run_case("other-type", log(PASSED), log(WRONG_TEST, PASSED), "result unverified")
@@ -120,12 +248,61 @@ fi
     run_case("drive-error", log(), log(FAILED), "result failed", LOG_EXIT="128", AFTER_CODE="112")
     run_case("host-interrupted", log(PASSED), log(ABORTED, PASSED), "result interrupted", AFTER_CODE="32")
     run_case("active", log(), log(PASSED), "status running", AFTER_CODE="249")
+    run_case("late-pass", log(FAILED), log(PASSED, FAILED), "parked", AGE="7800", ROLE="0")
+    run_case("late-failure", log(), log(FAILED), "result failed", AGE="7800", AFTER_CODE="112")
+    run_case("late-ambiguous", log(PASSED), log(PASSED), "result interrupted", AGE="7800")
+    run_case("late-active", log(), log(PASSED), "status running slow_smart", AGE="7800", AFTER_CODE="249")
+    run_case("late-long-active", log(), log(WRONG_TEST), "status running slow_smart",
+             TEST_TYPE="long", AGE="180000", AFTER_CODE="249")
+    run_case("late-inconsistent", log(), log(PASSED), "result unverified", AGE="7800", AFTER_CODE="112", conflict=True)
+    run_case("failure-log-after-success", log(), log(FAILED), "result unverified", LOG_EXIT="128", conflict=True)
+    run_case("late-failure-log-after-success", log(), log(FAILED), "result unverified",
+             AGE="7800", LOG_EXIT="128", conflict=True)
+    run_case("interrupted-log-after-success", log(), log(ABORTED), "result unverified")
+    run_case("replaced-during-conflict", log(), log(FAILED), "result interrupted",
+             AFTER_START="replaced-when-reading", LOG_EXIT="128")
+    run_case("late-unconfirmed-intent", log(), log(PASSED), "result interrupted", AGE="7800", AFTER_START="intent")
+    run_case("backwards-clock", log(), log(PASSED), "result interrupted", AGE="invalid")
+    visible = tuple(WRONG_TEST.replace("1234", str(hour)) for hour in range(1200, 1182, -1))
+    run_case("late-short-extended-ring", log(*visible, header=EXTENDED),
+             log(PASSED, *visible[:-1], header=EXTENDED), "parked", AGE="7800", ROLE="0")
+    run_case("short-standard-ring", log(*visible[:7]), log(PASSED, *visible[:6]), "result passed")
+    multi_sector = EXTENDED.replace("(1 sectors)", "(2 sectors)")
+    run_case("short-multi-sector-ring", log(*visible[:12], header=multi_sector),
+             log(PASSED, *visible[:11], header=multi_sector), "result passed")
+    run_case("short-ring-repeated-head", log(*visible[:-1], PASSED, header=EXTENDED),
+             log(PASSED, *visible[:-1], header=EXTENDED), "result unverified")
+    repeated = (visible[0], visible[0], *visible[2:])
+    run_case("short-ring-repeated-anchor", log(*repeated, header=EXTENDED),
+             log(PASSED, *repeated[:-1], header=EXTENDED), "result unverified")
+    run_case("short-ring-two-new-rows", log(*visible, header=EXTENDED),
+             log(PASSED, ABORTED, *visible[:-2], header=EXTENDED), "result unverified")
+    run_case("short-ring-one-anchor", log(*visible[:2], header=EXTENDED),
+             log(PASSED, visible[0], header=EXTENDED), "result unverified")
     run_case("crash-before-ack", log(), log(PASSED), "result unverified", AFTER_START="intent")
     run_case("missing-baseline", log(), log(PASSED), "result unverified", AFTER_START="removed-baseline")
     run_case("member-changed", log(), log(PASSED), "result unverified", AFTER_START="changed-member")
     run_case("member-replaced-during-log", log(), log(PASSED), "result interrupted", AFTER_START="replaced-when-reading")
-    full = tuple(row.replace("1234", str(hour)) for hour, row in enumerate((PASSED,) * 21, 1000))
-    run_case("legacy-ring", log(*full), log(PASSED, *full[:-1]), "result passed")
+    run_case("same-hour-growth", log(PASSED), log(PASSED, PASSED), "result passed")
+    run_case("ambiguous-growth", log(ABORTED, ABORTED), log(PASSED, ABORTED, ABORTED), "result unverified")
+    periodic = (ABORTED, WRONG_TEST) * 2
+    run_case("ambiguous-periodic-growth", log(*periodic), log(PASSED, *periodic), "result unverified")
+    unique = (*periodic, FAILED)
+    run_case("unique-growth-with-repetitions", log(*unique), log(PASSED, *unique), "result passed")
+    for header, limit in ((EXTENDED, 19), (STANDARD, 21), (multi_sector, 25)):
+        full = tuple(PASSED.replace("1234", str(1200 - i)) for i in range(limit))
+        run_case(f"full-ring-{limit}", log(*full, header=header),
+                 log(PASSED, *full[:-1], header=header), "result passed", AGE="7800")
+        run_case(f"full-long-{limit}", log(*full, header=header),
+                 log(WRONG_TEST, *full[:-1], header=header), "result passed", TEST_TYPE="long", AGE="180000")
+        # A second interruption followed by a successful external test can
+        # look identical to a single successful test in a repetitive log.
+        prior = (ABORTED,) * (limit - 1) + (WRONG_TEST,)
+        after = log(PASSED, ABORTED, *prior[:-2], header=header)
+        run_case(f"ambiguous-full-{limit}", log(*prior, header=header), after, "result unverified")
+        run_case(f"ambiguous-late-full-{limit}", log(*prior, header=header), after,
+                 "result interrupted", AGE="7800")
+        run_case(f"ambiguous-fill-{limit}", log(*prior[:-1], header=header), after, "result unverified")
     run_case("identical-ring", log(*((PASSED,) * 21)), log(*((PASSED,) * 21)), "result unverified")
 
 
@@ -265,6 +442,8 @@ if __name__ == "__main__":
     assert busybox and compiler, "BusyBox and a native C compiler are required"
     with tempfile.TemporaryDirectory(prefix="revival-maintenance-observation-") as temp:
         directory = Path(temp)
+        exercise_load(directory, busybox)
+        exercise_member_probes(busybox)
         exercise_smart(directory, busybox)
         exercise_md(directory, compiler)
-    print("PASS quick and ambiguous ATA results, scoped RAID completion and mismatch evidence")
+    print("PASS load admission, quick and ambiguous ATA results, scoped RAID completion and mismatch evidence")

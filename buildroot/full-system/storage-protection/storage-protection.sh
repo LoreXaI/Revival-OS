@@ -2,7 +2,7 @@
 # authenticated user's acknowledgement of an alert.
 storage_guard() {
     local version stamp extra uptime p2p index maintenance capacity shutdown
-    protect_p2p=0 protect_index=0 protect_maintenance=0 protect_capacity=0 protect_shutdown=0
+    protect_p2p=0 protect_index=0 protect_maintenance=0 protect_capacity=0 protect_shutdown=0 protect_fresh=0
     [ -r /run/revival-storage-protection/gate ] || return 1
     IFS=' ' read -r version stamp p2p index maintenance capacity shutdown extra \
         </run/revival-storage-protection/gate || return 1
@@ -21,6 +21,7 @@ storage_guard() {
         [ "$protect_p2p" = 1 ]
         return
     fi
+    protect_fresh=1
     protect_p2p=$p2p protect_index=$index protect_maintenance=$maintenance protect_capacity=$capacity
     if [ "$((uptime-stamp))" -le 30 ]; then protect_shutdown=$shutdown; fi
 }
