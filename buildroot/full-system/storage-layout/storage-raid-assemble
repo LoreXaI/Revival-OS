@@ -1,0 +1,251 @@
+#!/bin/sh
+# Manually assemble a stopped managed array in a provable degraded read-only state.
+set -eu
+umask 077
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+
+. /usr/libexec/revival/storage-raid-common.sh
+
+target_unmounted() {
+    awk -v target="$target" -v dev="${1:-}" '
+        $5==target || index($5,target "/")==1 || (dev!="" && $3==dev) {used=1}
+        END {exit used}' "$mountinfo"
+}
+
+choose_slot() {
+    local entry index
+    for entry in "$blocks"/md*; do
+        [ -d "$entry/md" ] || continue
+        [ "$(array_uuid "$entry" 2>/dev/null)" != "$wanted" ] || return 1
+    done
+    if [ "$volume" = primary ]; then
+        index=0
+        owner=/run/revival-raid-startup.owner
+        ! exists /run/revival-raid-write.owner || return 1
+    else
+        owner=/run/revival-raid-degraded-$volume
+        for index in $(seq 1 31); do
+            ! exists "$blocks/md$index" && break
+        done
+    fi
+    md=$blocks/md$index
+    array_device=/dev/md$index
+    ! exists "$md" && ! exists "$owner" && ! [ -L "$array_device" ]
+}
+
+enough_members() {
+    local missing=$((expected_count - available_count))
+    [ "$missing" -gt 0 ] && [ "$available_count" -gt 0 ] || return 1
+    case "$level" in
+        raid1) return 0 ;;
+        raid5) [ "$missing" -eq 1 ] ;;
+        raid6) [ "$missing" -le 2 ] ;;
+        # Revival creates this four-member layout with two near copies.
+        raid10) [ "$missing" -eq 1 ] && [ "$layout" = near=2 ] ;;
+        *) return 1 ;;
+    esac
+}
+
+cold_members() {
+    local node number sequence size identity entry path parent info attrs config role uuid events data offset rest
+    local slots=' ' uuids=' ' common='' same_event='' component='' slot_map chunk field_layout start
+    available_nodes= member_evidence= expected_slots=
+    version= layout=
+    while read -r node number sequence size identity; do
+        [ -n "$node" ] || return 1
+        entry=$blocks/${node##*/}
+        path=$(readlink -f "$entry") && parent=${path%/*} &&
+            [ -d "$entry/holders" ] && [ -d "$parent/holders" ] &&
+            unused_device "$entry" && unused_device "$parent" &&
+            [ "$(cat "$parent/diskseq")" = "$sequence" ] || return 1
+        start=$(cat "$entry/start") && decimal "$start" || return 1
+        info=$(mdadm --examine "$node" 2>/dev/null) || return 1
+        if [ -z "$version" ]; then
+            version=$(printf '%s\n' "$info" | awk -F ' : ' '$1~/^[[:space:]]*Version$/ {print $2}')
+            case "$version" in 1.0|1.1|1.2) ;; *) return 1 ;; esac
+            [ "$volume" != primary ] || [ "$version" = 1.0 ] || return 1
+        fi
+        info=$(printf '%s\n' "$info" | examine_member cold) || return 1
+        attrs=$(printf '%s\n' "$info" | sed -n '1p')
+        config=$(printf '%s\n' "$info" | sed -n '2p')
+        [ -n "$common" ] || common=$config
+        [ "$common" = "$config" ] || return 1
+        read -r role uuid events data offset rest <<EOF
+$attrs
+EOF
+        [ -z "$rest" ] && [ "$data" -gt 0 ] && [ "$((data + offset))" -le "$size" ] || return 1
+        [ -n "$same_event" ] || same_event=$events
+        [ -n "$component" ] || component=$data
+        [ "$same_event" = "$events" ] && [ "$component" = "$data" ] || return 1
+        case "$slots:$uuids" in *" $role "*:*|*:*" $uuid "*) return 1 ;; esac
+        slots="$slots$role " uuids="$uuids$uuid "
+        available_nodes="${available_nodes:+$available_nodes }$node"
+        expected_slots="$expected_slots$node $number $sequence $role $offset
+"
+        member_evidence="$member_evidence$node $uuid $events $role $offset $start $data
+"
+    done <<EOF
+$registered_nodes
+EOF
+    IFS='|' read -r chunk field_layout slot_map rest <<EOF
+$common
+EOF
+    [ -n "$slot_map" ] && [ -z "$rest" ] || return 1
+    layout=$field_layout
+    member_evidence="$member_evidence$common"
+    enough_members
+}
+
+probe() {
+    load_record && target_unmounted && choose_slot && scan_members available && cold_members || return 1
+    boot=$(cat /proc/sys/kernel/random/boot_id) && uuid_valid "$boot" &&
+        target_unmounted && choose_slot || return 1
+    fingerprint=$(
+        printf '%s\n' "$boot $wanted $volume $array_device $registry_fingerprint" \
+            "$level $version $available_count/$expected_count" "$registered_nodes" "$member_evidence" | digest
+    ) && fingerprint_valid "$fingerprint"
+}
+
+pin_members() {
+    set -- $available_nodes
+    exec 4<"$1"
+    if [ "$#" -ge 2 ]; then exec 5<"$2"; fi
+    if [ "$#" -ge 3 ]; then exec 6<"$3"; fi
+}
+
+pinned_members_match() {
+    local node number parent_sequence role offset fd=4
+    while read -r node number parent_sequence role offset; do
+        [ -n "$node" ] || continue
+        [ "$(block_number "/proc/self/fd/$fd")" = "$number" ] &&
+            [ "$(cat "$blocks/${node##*/}/../diskseq")" = "$parent_sequence" ] || return 1
+        fd=$((fd + 1))
+    done <<EOF
+$expected_slots
+EOF
+}
+
+snapshot_generation() {
+    array_sequence=$(cat "$md/diskseq") && decimal "$array_sequence" &&
+        array_number=$(cat "$md/dev") && matching_node "$array_device" "$md"
+}
+
+owns_unmounted_array() {
+    local node number parent_sequence role offset member members=0
+    [ -n "$array_sequence" ] && [ -n "$array_number" ] &&
+        matching_node "$array_device" "$md" &&
+        [ "$(cat "$md/diskseq")" = "$array_sequence" ] &&
+        [ "$(cat "$md/dev")" = "$array_number" ] &&
+        [ "$(array_uuid "$md")" = "$wanted" ] &&
+        [ "$(cat "$md/md/level")" = "$level" ] &&
+        [ "$(cat "$md/md/raid_disks")" = "$expected_count" ] &&
+        [ "$(cat "$md/md/metadata_version")" = "$version" ] && target_unmounted "$array_number" || return 1
+    for member in "$md/slaves/"*; do
+        [ -e "$member" ] || return 1
+        members=$((members + 1))
+    done
+    [ "$members" -eq "$available_count" ] || return 1
+    while read -r node number parent_sequence role offset; do
+        [ -n "$node" ] || continue
+        member=${node##*/}
+        [ -e "$md/slaves/$member" ] &&
+            [ "$(cat "$blocks/$member/dev")" = "$number" ] &&
+            [ "$(cat "$blocks/$member/../diskseq")" = "$parent_sequence" ] &&
+            [ "$(cat "$md/md/dev-$member/slot")" = "$role" ] &&
+            [ "$(cat "$md/md/dev-$member/offset")" = "$offset" ] || return 1
+    done <<EOF
+$expected_slots
+EOF
+    unused_device "$md"
+}
+
+recovery_readonly() {
+    local expected_missing=$((expected_count - available_count)) member signature
+    owns_unmounted_array &&
+        [ "$(cat "$md/md/degraded")" = "$expected_missing" ] &&
+        [ "$(cat "$md/md/array_state")" = readonly ] &&
+        [ "$(cat "$md/md/sync_action")" = idle ] && [ "$(cat "$md/ro")" = 1 ] || return 1
+    for member in "$md"/md/dev-*; do [ "$(cat "$member/state")" = in_sync ] || return 1; done
+    signature=$(blkid "$array_device") || return 1
+    case " $signature " in *" UUID=\"$fs\" "*) ;; *) return 1 ;; esac
+    case " $signature " in
+        *' TYPE="ext4" '*) ;;
+        *' TYPE='*) return 1 ;;
+        *) dumpe2fs -h "$array_device" 2>/dev/null | awk -F ': *' -v uuid="$fs" '
+                $1=="Filesystem UUID" {same=($2==uuid)}
+                $1=="Filesystem features" {ext4=($2~/(^| )extent( |$)/)}
+                END {exit !(same && ext4)}' || return 1 ;;
+    esac
+    owns_unmounted_array
+}
+
+cleanup() {
+    local result=$?
+    trap - EXIT
+    trap '' HUP INT TERM
+    if [ "$result" -ne 0 ] && [ "$assembly_attempted" = yes ] && ! exists "$owner" &&
+        { [ -n "$array_sequence" ] && [ -n "$array_number" ] || snapshot_generation; } && owns_unmounted_array; then
+        case "$(cat "$md/md/array_state")" in
+            readonly|inactive) mdadm_writable --stop "$array_device" ||
+                printf '%s\n' 'Revival RAID: arresto del nuovo array non riuscito.' >&2 ;;
+        esac
+    fi
+    rm -f -- "$temporary"
+    return "$result"
+}
+
+platform_ready() {
+    local compatible=/sys/firmware/devicetree/base/compatible
+    if [ -r "$compatible" ] && tr '\000' '\n' <"$compatible" | grep -Fxq 'qnap,ts419'; then
+        /usr/sbin/revival-thermal ready
+    fi
+}
+
+main() {
+    case "$#:${1:-}" in
+        3:probe) ;;
+        4:apply) fingerprint_valid "$4" || fail 'Conferma del piano non valida.' ;;
+        *) fail 'Comando o parametri non validi.' ;;
+    esac
+    [ "$(id -u)" = 0 ] && /usr/sbin/revival-state require >/dev/null || fail 'Partizione di stato non disponibile.'
+    action=$1 volume=$3
+    wanted=$(requested_uuid "$2") || fail 'Identità del RAID non valida.'
+    [ "$volume" = primary ] || uuid_valid "$volume" || fail 'Identità del volume non valida.'
+    probe || fail 'Array o membri superstiti non idonei all’assemblaggio.'
+    if [ "$action" = probe ]; then
+        printf '%s %s %s\n' "$fingerprint" "$available_count" "$expected_count"
+        return
+    fi
+    [ "$fingerprint" = "$4" ] || fail 'L’array o i membri sono cambiati dopo la conferma.'
+    # The caller holds the layout and power locks. Use pinned member nodes
+    # after taking a fresh snapshot of topology, metadata and registry.
+    pin_members
+    probe && [ "$fingerprint" = "$4" ] && pinned_members_match && platform_ready ||
+        fail 'Condizioni o membri cambiati durante la preparazione.'
+    selected_device=$array_device
+    temporary=$(mktemp "$owner.XXXXXX") || fail 'Registro di recupero non disponibile.'
+    array_sequence= array_number= assembly_attempted=no
+    trap cleanup EXIT
+    trap 'exit 1' HUP INT TERM
+    set -- /proc/self/fd/4
+    if [ "$available_count" -ge 2 ]; then set -- "$@" /proc/self/fd/5; fi
+    if [ "$available_count" -ge 3 ]; then set -- "$@" /proc/self/fd/6; fi
+    target_unmounted && choose_slot && [ "$array_device" = "$selected_device" ] &&
+        pinned_members_match || fail 'La destinazione è cambiata.'
+    assembly_attempted=yes
+    if ! mdadm_writable --assemble --readonly --run --config=/dev/null --uuid="$wanted" "$array_device" "$@"; then
+        snapshot_generation || :
+        fail 'Linux MD ha rifiutato l’assemblaggio degradato.'
+    fi
+    snapshot_generation && recovery_readonly ||
+        fail 'Esito dell’assemblaggio da verificare nello stato RAID.'
+    if [ "$volume" = primary ]; then
+        printf '%s %s %s unmounted\n' "$array_sequence" "$array_number" "$wanted" >"$temporary"
+    else
+        printf '%s %s %s\n' "$array_sequence" "$array_number" "$wanted" >"$temporary"
+    fi
+    ! exists "$owner" && mv -- "$temporary" "$owner" ||
+        fail 'Impossibile registrare l’array di recupero.'
+}
+
+main "$@"

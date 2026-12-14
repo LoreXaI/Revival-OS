@@ -136,6 +136,8 @@ class Fixture(BaseHTTPRequestHandler):
     layout_unavailable_once = False
     layout_denied_once = False
     managed_layout_mode = ""
+    rejoin_uuid = ""
+    recovery_plan = None
     management_actions = []
     torrent_hash = "0" * 40
     torrents = [torrent_sample(torrent_hash, "Album sintetico", payload_bytes=1536, padding_bytes=512),
@@ -753,6 +755,47 @@ class Fixture(BaseHTTPRequestHandler):
             return self.write(200, {"schema": 1, "revision": self.layout["revision"], "disk": disk,
                                     "signatures": [{"partition": None, "kind": "partition-table", "type": "gpt"}]})
         if action == "plan":
+            if body["mode"] in {"assemble-degraded", "prepare-replacement", "replace-member", "reconcile-replacement"}:
+                mode = body["mode"]
+                row = next(item for item in self.layout["recoveries"] if item["array_uuid"] == body["array_uuid"])
+                expected = {"revision": self.layout["revision"], "mode": mode, "disks": [], "array_uuid": row["array_uuid"]}
+                plan = {"schema": 1, "mode": mode, "plan_id": "f" * 32, "confirmation": "145d3bccfe29",
+                        "expires_in": 120, "layout": [], "partition_table": "unchanged",
+                        "filesystem": None, "array_uuid": row["array_uuid"]}
+                if row["volume"]:
+                    plan["volume"] = row["volume"]
+                if mode == "assemble-degraded":
+                    assert row["assemble"]
+                    plan.update(available_members=1, expected_members=2)
+                elif mode == "reconcile-replacement":
+                    assert row["reconcile"] and row["replacement_pending"]
+                else:
+                    replacement, = row["candidates"]
+                    partition, = replacement["partitions"]
+                    assert row["replace"] and replacement["blank"] == (mode == "prepare-replacement")
+                    expected.update(disks=[replacement["disk"]], partition=partition["number"])
+                    plan["layout"] = [{**partition, "disk": replacement["disk"], "partition": partition["number"]}]
+                    if mode == "prepare-replacement":
+                        plan["partition_table"] = "gpt"
+                    else:
+                        disk = next(item for item in self.layout["disks"] if item["id"] == replacement["disk"])
+                        plan.update(member=f'{disk["device"]}{partition["number"]}', slot=1)
+                assert body == expected
+                Fixture.recovery_plan = expected
+                return self.write(200, plan)
+            if body["mode"] == "rejoin-member":
+                assert body == {"revision": self.layout["revision"], "mode": "rejoin-member",
+                                "disks": [], "array_uuid": body["array_uuid"]}
+                array = next(row for row in self.layout["arrays"] if row["uuid"] == body["array_uuid"])
+                assert array["rejoin"] and array["sync_action"] == "idle"
+                Fixture.rejoin_uuid = array["uuid"]
+                plan = {"schema": 1, "mode": "rejoin-member", "plan_id": "9" * 32,
+                        "confirmation": "a5c709ab523e", "expires_in": 120, "layout": [],
+                        "partition_table": "unchanged", "filesystem": None, "array_uuid": array["uuid"],
+                        "member": "/dev/sde1" if array["rejoin_volume"] else "/dev/sdd3", "slot": 1}
+                if array["rejoin_volume"]:
+                    plan["volume"] = array["rejoin_volume"]
+                return self.write(200, plan)
             if body["mode"] in {"unmount-volume", "format-volume", "recreate-volume"}:
                 formatting = body["mode"] == "format-volume"
                 recreating = body["mode"] == "recreate-volume"
@@ -807,6 +850,44 @@ class Fixture(BaseHTTPRequestHandler):
                                     "partition_table": "unchanged", "filesystem": "ext4",
                                     "layout": [{"disk": "b" * 64, "partition": 1, "start_bytes": 1048576,
                                                 "size_bytes": 1048576000, "role": "filesystem"}]})
+        if body.get("plan_id") == "f" * 32:
+            assert action == "commit" and body["confirmation"] == "145d3bccfe29"
+            request = self.recovery_plan
+            mode = request["mode"]
+            array_uuid = request["array_uuid"]
+            row = next(item for item in self.layout["recoveries"] if item["array_uuid"] == array_uuid)
+            if mode == "assemble-degraded":
+                row.update(assemble=False, replace=True)
+                self.layout["arrays"].append({"uuid": array_uuid, "device": "/dev/md0", "level": row["level"],
+                                              "member_count": 2, "state": "readonly", "mounted": False,
+                                              "mountpoints": [], "degraded": 1, "sync_action": "idle", "members": []})
+            elif mode == "prepare-replacement":
+                replacement, = row["candidates"]
+                replacement["blank"] = False
+                partition, = replacement["partitions"]
+                self.layout["disks"] = [
+                    {**disk, "partitions": [{"number": partition["number"], "size_bytes": partition["size_bytes"],
+                                            "start_bytes": 1048576}]} if disk["id"] == replacement["disk"] else disk
+                    for disk in self.layout["disks"]
+                ]
+                self.layout["revision"] = "e" * 64
+            elif mode == "reconcile-replacement":
+                assert row["reconcile"] and row["replacement_pending"]
+                row.update(reconcile=False, replacement_pending=False)
+            else:
+                row.update(replace=False, replacement_pending=True)
+                array = next(item for item in self.layout["arrays"] if item["uuid"] == array_uuid)
+                array.update(state="active", sync_action="recover")
+            self.layout["job"] = {"id": "f" * 32, "phase": "prepared", "mode": mode, "array_uuid": array_uuid,
+                                  "message": "Fixture completata."}
+            return self.write(200, {"schema": 1, "job": self.layout["job"]})
+        if body.get("plan_id") == "9" * 32:
+            assert action == "commit" and body["confirmation"] == "a5c709ab523e"
+            array = next(row for row in self.layout["arrays"] if row["uuid"] == self.rejoin_uuid)
+            array.update(rejoin=False, sync_action="recover")
+            self.layout["job"] = {"id": "9" * 32, "phase": "prepared", "mode": "rejoin-member",
+                                  "array_uuid": array["uuid"], "message": "Segui la ricostruzione nello stato del RAID."}
+            return self.write(200, {"schema": 1, "job": self.layout["job"]})
         if body.get("plan_id") == "c" * 32:
             assert action == "commit" and body["confirmation"] == "8dc826370eab"
             mode = self.managed_layout_mode
@@ -2615,6 +2696,138 @@ def exercise(driver, browser_url, screenshots=None):
             run("document.querySelector('#layout-raid-heading').scrollIntoView(); window.scrollBy(0, -70)")
             (screenshots / "revival-layout-inventory-mobile.png").write_bytes(b64decode(browser_request(driver, path + "/screenshot")))
         browser_request(driver, path + "/window/rect", {"width": 1270, "height": 890})
+        primary = Fixture.layout["arrays"][0]
+        primary.update(uuid="4c2564ef-7d2f-8a18-bc30-e9aa18c951df",
+                       state="active", degraded=1, sync_action="idle", rejoin=True, rejoin_volume=None,
+                       members=primary["members"][:1], members_truncated=False)
+        additional = {**primary, "device": "/dev/md1", "uuid": "b4de010e-0223-421f-9f31-90d8ae945d44",
+                      "level": "raid5", "member_count": 3, "rejoin_volume": "2e349190-4565-4efe-a1e8-c258fa6e0245",
+                      "mountpoints": ["/srv/revival/volumes/2e349190-4565-4efe-a1e8-c258fa6e0245"],
+                      "members": [{"device": "/dev/sdb1", "state": "in_sync", "slot": 0},
+                                  {"device": "/dev/sdc1", "state": "in_sync", "slot": 2}]}
+        Fixture.layout["arrays"].append(additional)
+        run("document.querySelector('#layout-reload').click()")
+        eventually(lambda: run("return document.querySelectorAll('button[data-rejoin-array]').length === 2"))
+        run("const array = [...document.querySelectorAll('#layout-arrays details')].at(-1); array.open = true;"
+            "array.querySelector('button').click();")
+        eventually(lambda: run("return !document.querySelector('#layout-preview').hidden"))
+        assert run("return document.querySelector('#layout-plan').textContent.includes('/dev/md1') && "
+                   "document.querySelector('#layout-plan').textContent.includes('/dev/sde1') && "
+                   "document.querySelector('#layout-commit-button').textContent === 'Conferma reintegro'")
+        run("document.querySelector('#layout-back').click()")
+        assert run("return document.activeElement?.dataset.rejoinArray") == additional["uuid"]
+        run("document.querySelector('#layout-arrays details button').click()")
+        eventually(lambda: run("return !document.querySelector('#layout-preview').hidden"))
+        assert run("return document.querySelector('#layout-plan').textContent.includes('/dev/md0') && "
+                   "document.querySelector('#layout-plan').textContent.includes('/dev/sdd3') && "
+                   "document.querySelector('#layout-plan').textContent.includes('Conservato') && "
+                   "!document.querySelector('#layout-confirm-code').hidden && "
+                   "document.querySelector('#layout-commit-button').disabled")
+        action_count = len(Fixture.management_actions)
+        run("const input = document.querySelector('#layout-confirmation'); input.value = 'a5c709ab0000';"
+            "input.dispatchEvent(new Event('input')); document.querySelector('#layout-commit-button').click();")
+        assert len(Fixture.management_actions) == action_count
+        run("const input = document.querySelector('#layout-confirmation'); input.value = 'a5c709ab523e';"
+            "input.dispatchEvent(new Event('input')); document.querySelector('#layout-commit-button').click();")
+        eventually(lambda: run("return document.querySelector('#layout-job').textContent.includes('Richiesta di reintegro accettata') && "
+                               "document.querySelector('#layout-arrays summary').textContent.includes('Ricostruzione') && "
+                               "!document.querySelector('#layout-raid').hidden && "
+                               "!document.querySelector('#layout-arrays details').querySelector('button')"))
+        assert Fixture.management_actions[-1] == ("/api/storage-layout", "commit",
+                                                {"plan_id": "9" * 32, "confirmation": "a5c709ab523e"})
+        primary.update(degraded=0, sync_action="idle")
+        eventually(lambda: run("return !document.querySelector('#layout-arrays summary').textContent.includes('Ricostruzione')"),
+                   timeout=16)
+
+        disks_before_recovery = Fixture.layout["disks"]
+        revision_before_recovery = Fixture.layout["revision"]
+        Fixture.layout["arrays"] = []
+        Fixture.layout["arrays_truncated"] = False
+        Fixture.layout["job"] = None
+        Fixture.layout["recoveries"] = [
+            {"array_uuid": primary["uuid"], "name": "Volume dati principale", "level": "raid1", "volume": None,
+             "assemble": True, "replace": False, "candidates": [
+                 {"disk": "d" * 64, "blank": True, "partitions": [{"number": 3, "size_bytes": 1073741824}]}]},
+        ]
+        run("document.querySelector('#layout-reload').click()")
+        eventually(lambda: run("return !document.querySelector('#layout-recovery').hidden && "
+                               "document.querySelector('#layout-arrays').textContent.includes('Nessun volume RAID rilevato')"))
+        run("document.querySelector('[data-recovery-action=assemble-degraded]').click()")
+        eventually(lambda: run("return !document.querySelector('#layout-preview').hidden"))
+        assert run("return document.querySelector('#layout-plan').textContent.includes('1 di 2') && "
+                   "document.querySelector('#layout-plan').textContent.includes('Il volume rimane smontato') && "
+                   "document.querySelector('#layout-commit-button').textContent === 'Conferma assemblaggio'")
+
+        def confirm_recovery_plan():
+            assert run("return document.querySelector('#layout-commit-button').disabled")
+            run("const input = document.querySelector('#layout-confirmation'); input.value = '145d3bccfe29';"
+                "input.dispatchEvent(new Event('input')); document.querySelector('#layout-commit-button').click();")
+
+        confirm_recovery_plan()
+        eventually(lambda: run("return document.querySelector('#layout-job').textContent.includes('RAID assemblato in sola lettura') && "
+                               "document.querySelector('#layout-arrays summary')?.textContent.includes('Smontato') && "
+                               "document.querySelector('#layout-recoveries select')?.options.length === 2"))
+        assert run("return !document.querySelector('[data-recovery-action=assemble-degraded]') && "
+                   "document.querySelector('[data-recovery-action=replace-member]').disabled")
+        browser_request(driver, path + "/window/rect", {"width": 390, "height": 860})
+        assert run("const section = document.querySelector('#layout-recovery'); return section.scrollWidth <= section.clientWidth")
+        run("const select = document.querySelector('#layout-recoveries select'); select.selectedIndex = 1;"
+            "select.dispatchEvent(new Event('change', {bubbles:true})); "
+            "document.querySelector('[data-recovery-action=prepare-replacement]').click();")
+        eventually(lambda: run("return !document.querySelector('#layout-preview').hidden"))
+        assert run("return document.querySelector('#layout-plan').textContent.includes('GPT nuova') && "
+                   "document.querySelector('#layout-plan').textContent.includes('/dev/sdd') && "
+                   "document.querySelector('#layout-commit-button').textContent === 'Conferma preparazione ricambio'")
+        confirm_recovery_plan()
+        eventually(lambda: run("return document.querySelector('#layout-job').textContent.includes('Partizione di ricambio preparata') && "
+                               "document.querySelector('#layout-recoveries select')?.options.length === 2 && "
+                               "!document.querySelector('#layout-recoveries select').options[1].text.includes('da creare')"))
+        assert run("return document.querySelector('[data-recovery-action=replace-member]').disabled && "
+                   "!document.querySelector('#layout-arrays summary').textContent.includes('Ricostruzione')")
+        assert Fixture.recovery_plan["mode"] == "prepare-replacement"
+        run("const select = document.querySelector('#layout-recoveries select'); select.selectedIndex = 1;"
+            "select.dispatchEvent(new Event('change', {bubbles:true})); "
+            "document.querySelector('[data-recovery-action=replace-member]').click();")
+        eventually(lambda: run("return !document.querySelector('#layout-preview').hidden"))
+        assert run("return document.querySelector('#layout-plan').textContent.includes('/dev/sdd3') && "
+                   "document.querySelector('#layout-plan').textContent.includes('Conservato') && "
+                   "document.querySelector('#layout-commit-button').textContent === 'Conferma sostituzione'")
+        run("document.querySelector('#layout-back').click()")
+        assert run("return document.activeElement?.dataset.recoveryAction") == "replace-member"
+        run("document.querySelector('[data-recovery-action=replace-member]').click()")
+        eventually(lambda: run("return !document.querySelector('#layout-preview').hidden"))
+        confirm_recovery_plan()
+        eventually(lambda: run("return document.querySelector('#layout-job').textContent.includes('Richiesta di sostituzione accettata') && "
+                               "document.querySelector('#layout-arrays summary')?.textContent.includes('Ricostruzione') && "
+                               "document.querySelector('#layout-recovery').textContent.includes('Sostituzione registrata') && "
+                               "!document.querySelector('#layout-recoveries button')"))
+        assert Fixture.recovery_plan == {"revision": "e" * 64, "mode": "replace-member", "disks": ["d" * 64],
+                                         "partition": 3, "array_uuid": primary["uuid"]}
+        Fixture.layout["arrays"][0].update(state="clean", sync_action="idle", degraded=0)
+        Fixture.layout["recoveries"][0]["reconcile"] = True
+        run("document.querySelector('#layout-reload').click()")
+        eventually(lambda: run("return Boolean(document.querySelector('[data-recovery-action=reconcile-replacement]')) && "
+                               "document.querySelector('#layout-arrays summary')?.textContent.includes('RAID1')"))
+        Fixture.layout["arrays"] = []
+        Fixture.layout["job"] = None
+        run("document.querySelector('#layout-reload').click()")
+        eventually(lambda: run("return Boolean(document.querySelector('[data-recovery-action=reconcile-replacement]')) && "
+                               "!document.querySelector('#layout-arrays summary')"))
+        run("document.querySelector('[data-recovery-action=reconcile-replacement]').click()")
+        eventually(lambda: run("return !document.querySelector('#layout-preview').hidden"))
+        assert run("return document.querySelector('#layout-plan').textContent.includes('verifica la sostituzione registrata') && "
+                   "!document.querySelector('#layout-plan li') && "
+                   "document.querySelector('#layout-commit-button').textContent === 'Conferma verifica'")
+        confirm_recovery_plan()
+        eventually(lambda: run("return document.querySelector('#layout-job').textContent.includes('Verifica sostituzione completata') && "
+                               "document.querySelector('#layout-recovery').hidden"))
+        assert Fixture.recovery_plan == {"revision": "e" * 64, "mode": "reconcile-replacement", "disks": [],
+                                         "array_uuid": primary["uuid"]}
+        browser_request(driver, path + "/window/rect", {"width": 1270, "height": 890})
+        Fixture.layout["job"] = None
+        Fixture.layout["disks"] = disks_before_recovery
+        Fixture.layout["revision"] = revision_before_recovery
+        Fixture.layout.pop("recoveries")
         Fixture.layout.pop("arrays")
         Fixture.layout.pop("arrays_truncated")
         layout_choices = [dict(choice) for choice in Fixture.layout["choices"]]

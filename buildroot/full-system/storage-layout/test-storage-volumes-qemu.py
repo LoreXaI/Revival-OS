@@ -48,6 +48,7 @@ def stage_system(images, work, layout_helper, libcrypto, with_media=False):
     for path in ("/usr/libexec", "/usr/libexec/revival", "/srv/revival/volumes"):
         debugfs(root, f"mkdir {path}", write=True)
     programs = [(HERE / "storage-volumes", HELPER), (HERE / "S38revival-storage-volumes", INIT),
+                (HERE / "storage-raid-common.sh", "/usr/libexec/revival/storage-raid-common.sh"),
                 (layout_helper, "/usr/libexec/revival/storage-layout"), (libcrypto, "/usr/lib/libcrypto.so.3")]
     if with_media:
         media = work / "fixture-media"
@@ -101,6 +102,10 @@ def first_boot(guest):
           'kill "$fixture_pid" && { wait "$fixture_pid" 2>/dev/null || true; }')
     SHELL(guest, f'{HELPER} list | grep -F \'"mounted":true\' && '
           f'{HELPER} unmount "$second" && test ! -e /sys/class/block/md2 && '
+          'record=/var/lib/revival-state/storage-volumes/$second && cp -p "$record" /tmp/volume-record && '
+          f'sed "s/{SECONDARY}/{REPLACEMENT}/" /tmp/volume-record >"$record" && '
+          f'! {HELPER} mount "$second" && test ! -e /sys/class/block/md1 && '
+          'cat /tmp/volume-record >"$record" && '
           'mount -o remount,ro,nosuid,nodev,noexec,relatime /sys && '
           'grep -qx primary /srv/revival/data/kept && '
           f'{HELPER} mount "$second" && grep -qx secondary "$secondary/kept" && '
@@ -116,7 +121,33 @@ def second_boot(guest):
           f'{HELPER} list | grep -F \'"mounted":true\'')
     SHELL(guest, 'mdadm --assemble --readonly --run /dev/md0 /dev/sdb1 /dev/sdc1 && '
           'mount -t ext4 -o ro,noload /dev/md0 /srv/revival/data && grep -qx primary /srv/revival/data/kept && '
-          f'! {HELPER} begin-format "$second" && {HELPER} unmount "$second" && '
+          f'! {HELPER} begin-format "$second" && '
+          'array=$(awk -v path="$secondary" \'$2==path {print $1}\' /proc/mounts) && test -b "$array" && '
+          'mdadm --manage "$array" --fail /dev/sde1 --remove /dev/sde1 && '
+          'test "$(cat /sys/class/block/${array##*/}/md/degraded)" = 1 && '
+          f'{HELPER} unmount "$second" && test ! -e /sys/class/block/${{array##*/}} && '
+          'grep -qx primary /srv/revival/data/kept')
+    SHELL(guest,
+          'mdadm --assemble --run /dev/md2 /dev/sdd1 && mdadm --manage /dev/md2 --add /dev/sde1 && '
+          '(mdadm --wait /dev/md2 || test "$(cat /sys/class/block/md2/md/sync_action)" = idle) && '
+          'test "$(cat /sys/class/block/md2/md/degraded)" = 0 && '
+          'echo frozen >/sys/class/block/md2/md/sync_action && '
+          'test "$(cat /sys/class/block/md2/md/sync_action)" = frozen')
+    SHELL(guest,
+          'record=/var/lib/revival-state/storage-volumes/$second && cp -p "$record" /tmp/pre-format-record && '
+          f'! {HELPER} mount "$second" && ! {HELPER} begin-format "$second" && '
+          'cmp "$record" /tmp/pre-format-record && test -b /dev/md2 && '
+          'echo idle >/sys/class/block/md2/md/sync_action')
+    SHELL(guest,
+          'attrs=/sys/class/block/md2/md && mkdir /tmp/md-attrs /tmp/md-shadow && '
+          'mount --bind "$attrs" /tmp/md-attrs && '
+          'for file in /tmp/md-attrs/*; do [ "${file##*/}" = degraded ] || ln -s "$file" /tmp/md-shadow/; done && '
+          'mount --bind /tmp/md-shadow "$attrs" && test ! -e "$attrs/degraded" && '
+          f'! {HELPER} mount "$second" && ! {HELPER} begin-format "$second" && '
+          'cmp "$record" /tmp/pre-format-record && test -b /dev/md2 && '
+          'umount "$attrs" && umount /tmp/md-attrs && mdadm --stop /dev/md2')
+    print("PASS verified degraded unmount, frozen/missing-state refusal and unchanged volume registration")
+    SHELL(guest,
           f'device=$({HELPER} begin-format "$second") && test -b "$device" && '
           f'! {HELPER} mount "$second" && ! {HELPER} adopt "$second" {REPLACEMENT} && '
           f'mkfs.ext4 -Fq -U {REPLACEMENT} "$device" && {HELPER} adopt "$second" {REPLACEMENT} && '

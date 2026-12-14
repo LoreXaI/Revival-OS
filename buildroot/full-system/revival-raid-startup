@@ -26,13 +26,33 @@ fi
 
 hold=/var/lib/revival-state/storage-layout-hold
 pending=/var/lib/revival-state/storage-layout-integrity-pending
+replacement=/var/lib/revival-state/storage-raid-replacement-primary
+replacement_owner=/run/revival-raid-replacement-primary
+replacement_helper=/usr/libexec/revival/storage-raid-replace
+mount_deferred=no
 if [ "$action" = start ]; then
     if [ "$1" = resume ]; then
         [ -f "$hold" ] && [ ! -L "$hold" ] && [ ! -e "$pending" ] && [ ! -L "$pending" ] ||
             fail 'a verified storage hold is required before resuming the RAID'
     elif [ -e "$hold" ] || [ -L "$hold" ] || [ -e "$pending" ] || [ -L "$pending" ]; then
-        exit 0
+        [ -f "$hold" ] && [ ! -L "$hold" ] && [ ! -e "$pending" ] && [ ! -L "$pending" ] &&
+            [ -f "$replacement" ] && [ ! -L "$replacement" ] || exit 0
+        mount_deferred=yes
     fi
+fi
+
+if [ "$action" = stop ] && { [ -e "$replacement_owner" ] || [ -L "$replacement_owner" ]; }; then
+    "$replacement_helper" stop primary || fail 'owned RAID replacement could not be stopped safely'
+fi
+
+reconcile_replacement() {
+    [ ! -e "$replacement" ] && [ ! -L "$replacement" ] && return 0
+    "$replacement_helper" reconcile primary || fail 'RAID replacement is pending verification or recovery'
+}
+
+if [ "$action" = start ] && [ -d "$md" ]; then
+    reconcile_replacement
+    [ "$mount_deferred" = no ] || exit 0
 fi
 
 array_uuid() {
@@ -137,6 +157,14 @@ if [ -r "$compatible" ] && tr '\000' '\n' <"$compatible" | grep -Fxq 'qnap,ts419
     timeout -k 1 8 modprobe sata_mv || fail 'Marvell SATA module unavailable'
     deadline=$(($(monotonic_seconds) + 20))
 fi
+
+if [ -e "$replacement" ] || [ -L "$replacement" ]; then
+    if ! grep -q '\[raid1\]' /proc/mdstat; then
+        modprobe raid1 || fail 'RAID1 module unavailable'
+    fi
+    reconcile_replacement
+fi
+[ "$mount_deferred" = no ] || exit 0
 
 # Only partition 3 of the two named SATA disks can be passed to the import helper.
 root_id=$(awk '$5=="/" {print $3}' /proc/self/mountinfo)

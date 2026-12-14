@@ -41,6 +41,8 @@ Il codice specifico di Revival si limita a collegare ciò che Linux espone alle 
 
 Il primo rilascio del ripristino copre il RAID1 primario già configurato. La ripresa di un array degradato, il recupero di array con parità e le riparazioni dei filesystem richiedono politiche e collaudi propri. Il recupero automatico usa le transizioni normali di Linux MD e il replay già autorizzato. Forzatura dell’assemblaggio, riparazione automatica indiscriminata e cambi di geometria sono esclusi. [Linux MD](https://docs.kernel.org/6.12/admin-guide/md.html) · [Opzioni ext4 e `noload`](https://docs.kernel.org/admin-guide/ext4.html#mount-options)
 
+Per un array gestito e rimasto smontato al boot, la dashboard offre l’assemblaggio degradato in sola lettura dopo conferma. Se esiste già un intento di sostituzione, al boot la riconciliazione verifica il candidato e i superstiti prima della ripresa. [Recupero array e sostituzione membro](raid-recovery.md)
+
 ## Correlazione con la manutenzione
 
 Durante l’arresto ordinato il gestore ferma prima lo scheduler, mentre la supervisione e i servizi sono ancora disponibili. Lo scheduler attende fino a dieci secondi per il lock del RAID. Se il lock rimane occupato o se sul RAID gestito è in corso un check di cui lo scheduler non può confermare la proprietà, l’arresto si interrompe al passo `storage-maintenance`. Il check esterno prosegue. Una volta risolta la causa si può richiedere di nuovo l’arresto.

@@ -110,7 +110,54 @@ def second_boot(guest):
         print("PASS RAID1 recreation reuses the confirmed members and retains the registry ID", flush=True)
 
 
-def new_profile(guest, profile, modules):
+def rejoin_profile(guest, volume):
+    # Keep kernel logs in the ring buffer so they cannot split JSON on the serial console.
+    SHELL(guest, "dmesg -n 1")
+    status = action(guest, "status")
+    array, = status["arrays"]
+    assert array["degraded"] in (0, None) and not array.get("rejoin"), array
+    if volume["level"] == "raid0":
+        action(guest, "plan", {"revision": status["revision"], "mode": "rejoin-member",
+                               "array_uuid": array["uuid"], "disks": []}, 3)
+        print("PASS RAID0 recovery request refused", flush=True)
+        return
+    array_node = shlex.quote(array["device"])
+    member = max(array["members"], key=lambda item: item["slot"])
+    member_node = shlex.quote(member["device"])
+    target = shlex.quote(volume["mountpoint"])
+    SHELL(guest, f"test \"$(cat /sys/block/{Path(array['device']).name}/md/consistency_policy)\" = bitmap || "
+          f"mdadm --grow {array_node} --bitmap=internal")
+    SHELL(guest, f"dd if=/dev/urandom of={target}/payload bs=1M count=2 && "
+          f"sha256sum {target}/payload >/tmp/rejoin.sha && sync && "
+          f"dd if={member_node} of=/tmp/rejoin-member bs=1M")
+    SHELL(guest, f"mdadm --manage {array_node} --fail {member_node} --remove {member_node} && "
+          f"test ! -e /sys/block/{Path(array['device']).name}/slaves/{Path(member['device']).name} && "
+          f"dd if=/tmp/rejoin-member of={member_node} bs=1M conv=fsync && sha256sum -c /tmp/rejoin.sha")
+    degraded, = action(guest, "status")["arrays"]
+    assert degraded["degraded"] == 1 and degraded["rejoin_volume"] == volume["id"], degraded
+    proposal = plan(guest, "rejoin-member", array_uuid=degraded["uuid"])
+    assert proposal["member"] == member["device"] and proposal["slot"] == member["slot"], proposal
+    assert proposal["filesystem"] is None and proposal["partition_table"] == "unchanged", proposal
+    assert proposal["volume"] == volume["id"], proposal
+    md = f"/sys/block/{Path(array['device']).name}/md"
+    try:
+        confirmed(guest, proposal)
+    except AssertionError:
+        SHELL(guest, f"mdadm --detail {array_node}; mdadm --examine {member_node}; "
+              f"cat {md}/bitmap/location {md}/sync_action {md}/degraded")
+        raise
+    SHELL(guest, f'(mdadm --wait {array_node} || test "$(cat {md}/sync_action)" = idle) && '
+          f'test "$(cat {md}/degraded)" = 0 && sha256sum -c /tmp/rejoin.sha')
+    mounted, = action(guest, "status")["volumes"]
+    for key in ("id", "array_uuid", "filesystem_uuid", "devices"):
+        assert mounted[key] == volume[key], mounted
+    confirmed(guest, plan(guest, "unmount-volume", volume=volume["id"]))
+    confirmed(guest, plan(guest, "mount-volume", volume=volume["id"]))
+    SHELL(guest, "sha256sum -c /tmp/rejoin.sha")
+    print(f"PASS {volume['level'].upper()} verified plan, rejoin, unchanged registry and remount digest", flush=True)
+
+
+def new_profile(guest, profile, modules, rejoin=False):
     if modules:
         SHELL(guest, "mkdir -p /tmp/modules && mount -o ro,noload /dev/sdf /tmp/modules")
         for module in modules:
@@ -133,6 +180,9 @@ def new_profile(guest, profile, modules):
     target = shlex.quote(volume["mountpoint"])
     SHELL(guest, f"printf 'qualified\n' >{target}/marker && grep -Fx qualified {target}/marker")
     print(f"PASS admin creation, persistent identity and mount for {profile}", flush=True)
+    if rejoin:
+        rejoin_profile(guest, volume)
+        return
     if level == "raid1":
         confirmed(guest, plan(guest, "unmount-volume", volume=volume["id"]))
         proposal = plan(guest, "recreate-volume", volume=volume["id"], format_profile="quick")
@@ -156,7 +206,10 @@ def main():
     parser.add_argument("--profile", choices=PROFILES)
     parser.add_argument("--module-tree", type=Path, help="optional personalities built for the fixture kernel")
     parser.add_argument("--all-personalities", action="store_true")
+    parser.add_argument("--rejoin", action="store_true", help="test original-member rejoin after creating the profile")
     args = parser.parse_args()
+    if args.rejoin and not args.profile:
+        parser.error("--rejoin requires --profile")
     with tempfile.TemporaryDirectory(prefix="revival-volume-writer-") as temp, args.console.open("w") as log:
         work = Path(temp)
         system = VOLUMES["stage_system"](args.images, work, args.layout_helper, args.libcrypto)
@@ -165,6 +218,10 @@ def main():
         debugfs(root, "rm /bin/busybox", write=True)
         debugfs(root, f"write {args.busybox.resolve()} /bin/busybox", write=True)
         debugfs(root, "set_inode_field /bin/busybox mode 0100755", write=True)
+        if args.rejoin:
+            target = "/usr/libexec/revival/storage-raid-rejoin"
+            debugfs(root, f"write {HERE / 'storage-raid-rejoin'} {target}", write=True)
+            debugfs(root, f"set_inode_field {target} mode 0100755", write=True)
         with system.open("r+b") as disk, root.open("rb") as filesystem:
             disk.seek(VOLUMES["MIB"])
             shutil.copyfileobj(filesystem, disk)
@@ -200,7 +257,7 @@ def main():
                 subprocess.run(["mke2fs", "-Fq", "-d", directory, disk, "16M"], check=True, stdout=subprocess.DEVNULL)
                 command.extend(["-drive", f"id=modules,file={disk},format=raw,if=none,readonly=on", "-device",
                                 "scsi-hd,bus=fixture.0,drive=modules,serial=REVIVAL-MODULES"])
-            FIXTURE["boot"](args.qemu, command, log, lambda guest: new_profile(guest, args.profile, modules))
+            FIXTURE["boot"](args.qemu, command, log, lambda guest: new_profile(guest, args.profile, modules, args.rejoin))
         else:
             FIXTURE["boot"](args.qemu, command, log, first_boot)
             FIXTURE["boot"](args.qemu, command, log, second_boot)

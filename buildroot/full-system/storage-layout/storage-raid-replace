@@ -1,0 +1,561 @@
+#!/bin/sh
+# Replace one missing member of a verified native array without changing its layout.
+set -eu
+umask 077
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+. /usr/libexec/revival/storage-raid-common.sh
+
+layout=/usr/libexec/revival/storage-layout
+
+record_path() {
+    if [ "$volume" = primary ]; then printf '%s\n' "$state/raid-startup"
+    else printf '%s\n' "$state/storage-volumes/$volume"
+    fi
+}
+
+serial_valid() {
+    printf '%s\n' "$1" | grep -Eq '^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$'
+}
+
+thermal_ready() {
+    local compatible=/sys/firmware/devicetree/base/compatible
+    if [ -r "$compatible" ] && tr '\000' '\n' <"$compatible" | grep -Fxq qnap,ts419; then
+        /usr/sbin/revival-thermal ready
+    fi
+}
+
+replace_word() {
+    # All fields in the managed records are single whitespace-free tokens.
+    printf '%s\n' "$1" | awk -v old="$2" -v new="$3" '
+        {for (i=1; i<=NF; i++) if ($i==old) {$i=new; n++}}
+        END {if (n!=1) exit 1; print}
+    '
+}
+
+save_record() {
+    local path=$1 temporary
+    shift
+    temporary=$(mktemp "$path.XXXXXXXX") || return 1
+    if printf '%s\n' "$@" >"$temporary" && sync && mv -fT -- "$temporary" "$path"; then
+        sync
+    else
+        rm -f -- "$temporary"
+        return 1
+    fi
+}
+
+device_identity() {
+    local kind=$1 partition serial
+    candidate_entry=$blocks/${candidate##*/}
+    candidate_path=$(readlink -f "$candidate_entry") || return 1
+    case "$candidate_path" in /sys/devices/virtual/*|*/usb[0-9]*/*) return 1 ;; /sys/devices/*) ;; *) return 1 ;; esac
+    candidate_disk=$candidate_path
+    candidate_partuuid=-
+    if [ "$kind" = part ]; then
+        candidate_disk=${candidate_path%/*}
+        partition=$(cat "$candidate_path/partition") || return 1
+        if [ "$volume" = primary ]; then [ "$partition" = 3 ] || return 1; fi
+        candidate_partuuid=$("$layout" partuuid "/dev/${candidate_disk##*/}" "$partition") &&
+            uuid_valid "$candidate_partuuid" || return 1
+    fi
+    [ "$candidate_disk" != "$system_disk" ] &&
+        matching_node "/dev/${candidate_disk##*/}" "$candidate_disk" &&
+        matching_node "$candidate" "$candidate_entry" || return 1
+    serial=$(read_serial "/dev/${candidate_disk##*/}") || return 1
+    candidate_hash=$(printf '%s\n' "$serial" | digest) && fingerprint_valid "$candidate_hash" || return 1
+    candidate_number=$(cat "$candidate_entry/dev") &&
+        candidate_sequence=$(cat "$candidate_disk/diskseq") && decimal "$candidate_sequence" &&
+        candidate_size=$(cat "$candidate_entry/size") && decimal "$candidate_size" &&
+        candidate_logical=$(cat "$candidate_disk/queue/logical_block_size") || return 1
+    case "$candidate_logical" in 512|4096) ;; *) return 1 ;; esac
+    if [ "$volume" = primary ]; then
+        candidate_identity=$serial
+        serial_valid "$candidate_identity" || return 1
+    else
+        candidate_identity=$candidate_partuuid:$candidate_hash
+    fi
+}
+
+candidate_unassigned() {
+    local path registered member mode id filesystem first second extra marker marker_hash
+    path=$state/raid-startup
+    if exists "$path"; then
+        private "$path" && read -r mode id filesystem first second extra <"$path" &&
+            [ "$mode" = readonly ] && serial_valid "$first" && serial_valid "$second" &&
+            [ -z "$extra" ] || return 1
+        for member in "$first" "$second"; do
+            [ "$(printf '%s\n' "$member" | digest)" != "$candidate_hash" ] || return 1
+        done
+    fi
+    for path in "$state"/storage-volumes/*; do
+        exists "$path" || continue
+        uuid_valid "${path##*/}" && private "$path" &&
+            read -r _ _ _ _ _ registered <"$path" || return 1
+        for member in $registered; do
+            [ "${member#*:}" != "$candidate_hash" ] && [ "${member%:*}" != "$candidate_partuuid" ] || return 1
+        done
+    done
+    for marker in "$state"/storage-raid-replacement-*; do
+        exists "$marker" || continue
+        [ "$marker" != "$intent" ] || continue
+        private "$marker" && read -r _ _ _ _ _ _ _ marker_hash _ _ extra <"$marker" &&
+            fingerprint_valid "$marker_hash" && [ -z "$extra" ] || return 1
+        [ "$marker_hash" != "$candidate_hash" ] || return 1
+    done
+}
+
+candidate_available() {
+    local path kind=$1
+    device_identity "$kind" && candidate_unassigned && unused_device "$candidate_disk" || return 1
+    for path in "$candidate_disk"/sd*; do
+        [ -r "$path/partition" ] || continue
+        unused_device "$path" || return 1
+    done
+    if [ "$kind" = part ]; then
+        "$layout" blank-raid-member "$candidate" || return 1
+    else
+        "$layout" blank-raid-device "$candidate" || return 1
+    fi
+}
+
+# Observe each registered component by its physical identity, native superblock
+# and kernel slot. The proof survives a boot or a change in Linux device names.
+verify_active_members() {
+    local node number sequence size identity info role uuid events data offset rest status entry disk sector
+    local slots=' ' uuids=' ' seen=' ' count=0 all=0 proof='' want=$1
+    minimum_size=0 logical=
+    while read -r node number sequence size identity; do
+        [ -n "$node" ] || return 1
+        case "$seen" in *" $identity "*) return 1 ;; esac
+        seen="$seen$identity "
+        [ -e "$md/slaves/${node##*/}" ] || return 1
+        info=$(mdadm --examine "$node" 2>/dev/null) &&
+            info=$(printf '%s\n' "$info" | examine_member) || return 1
+        read -r role uuid events data offset rest <<EOF
+$(printf '%s\n' "$info" | sed -n '1p')
+EOF
+        [ -z "$rest" ] && [ "$data" -eq "$component_size" ] &&
+            [ "$((data + offset))" -le "$size" ] || return 1
+        case "$slots:$uuids" in *" $role "*:*|*:*" $uuid "*) return 1 ;; esac
+        slots="$slots$role " uuids="$uuids$uuid "
+        status=$md/md/dev-${node##*/}
+        [ "$(cat "$status/slot")" = "$role" ] && [ "$(cat "$status/state")" = in_sync ] &&
+            [ "$(cat "$status/offset")" = "$offset" ] || return 1
+        disk=$(readlink -f "$blocks/${node##*/}") || return 1
+        sector=$(cat "${disk%/*}/queue/logical_block_size") || return 1
+        case "$sector" in 512|4096) ;; *) return 1 ;; esac
+        [ -z "$logical" ] || [ "$logical" = "$sector" ] || return 1
+        logical=$sector
+        if [ "$minimum_size" -eq 0 ] || [ "$size" -lt "$minimum_size" ]; then minimum_size=$size; fi
+        if [ "$want" = complete ] && [ "$identity" = "$replacement_identity" ]; then
+            [ "$role" = "$missing_role" ] || return 1
+        else
+            proof="$proof $role:$uuid:$identity"
+        fi
+        count=$((count + 1))
+    done <<EOF
+$registered_nodes
+EOF
+    for entry in "$md"/md/dev-*; do [ -e "$entry" ] || return 1; all=$((all + 1)); done
+    [ "$count" -eq "$all" ] || return 1
+    if [ "$want" = complete ]; then
+        [ "$count" -eq "$expected_count" ] || return 1
+    else
+        [ "$count" -eq "$((expected_count - 1))" ] || return 1
+        role=0
+        while [ "$role" -lt "$expected_count" ]; do
+            case "$slots" in *" $role "*) ;; *) missing_role=$role ;; esac
+            role=$((role + 1))
+        done
+        lost=
+        for identity in $registered_members; do
+            case "$seen" in *" $identity "*) ;; *) [ -z "$lost" ] || return 1; lost=$identity ;; esac
+        done
+        [ -n "$lost" ] || return 1
+    fi
+    live_proof=$(printf '%s\n' "$proof" | tr ' ' '\n' | sort | tr '\n' ' ')
+}
+
+build_intent() {
+    local write_path=$state/raid-write survivor
+    previous=$(cat "$registry") && next=$(replace_word "$previous" "$lost" "$candidate_identity") || return 1
+    previous_write=- next_write=-
+    if [ "$volume" = primary ] && exists "$write_path"; then
+        private "$write_path" && [ "$(wc -l <"$write_path")" = 1 ] || return 1
+        previous_write=$(cat "$write_path") || return 1
+        # The write policy names the same old components in their native role order.
+        local mode id filesystem zero one extra
+        read -r mode id filesystem zero one extra <"$write_path" || return 1
+        [ "$mode:$id:$filesystem" = "readwrite:$wanted:$fs" ] && [ -z "$extra" ] || return 1
+        if [ "$first" = "$lost" ]; then survivor=$second; else survivor=$first; fi
+        case "$missing_role" in
+            0) [ "$zero" = "$lost" ] && [ "$one" = "$survivor" ] || return 1 ;;
+            1) [ "$one" = "$lost" ] && [ "$zero" = "$survivor" ] || return 1 ;;
+            *) return 1 ;;
+        esac
+        next_write=$(replace_word "$previous_write" "$lost" "$candidate_identity") || return 1
+    fi
+    planned_header="1 $wanted $fs $level $version $missing_role $candidate_partuuid $candidate_hash $candidate_logical $component_size"
+}
+
+probe() {
+    local kind=$1 saved mount_state available
+    load_record replace && locate_array && load_array_state allow-ro || return 1
+    saved="$array_device $array_number $array_sequence $array_mount"
+    mount_state=$(cat "$md/ro") || return 1
+    if [ "$volume" = primary ]; then registered_members="$first $second"; else registered_members=$members; fi
+    scan_members available && verify_active_members missing && candidate_available "$kind" || return 1
+    [ "$candidate_logical" = "$logical" ] && [ "${#candidate_size}" -le 15 ] || return 1
+    if [ "$kind" = disk ]; then
+        # Match the two 1 MiB reservations and rounding used by partition_capacity().
+        available=$(((candidate_size / 2048 - 2) * 2048))
+        [ "$available" -ge "$minimum_size" ] || return 1
+    else
+        [ "$candidate_size" -ge "$minimum_size" ] && build_intent || return 1
+    fi
+    [ "$(array_uuid "$md")" = "$wanted" ] && load_array_state allow-ro &&
+        [ "$array_device $array_number $array_sequence $array_mount" = "$saved" ] &&
+        [ "$(cat "$md/ro")" = "$mount_state" ] || return 1
+    if exists "$intent"; then
+        [ "$kind" = part ] && read_intent &&
+            [ "$header" = "$planned_header" ] && [ "$previous" = "$old_record" ] && [ "$next" = "$new_record" ] &&
+            [ "$previous_write" = "$old_write" ] && [ "$next_write" = "$new_write" ] &&
+            [ "$live_proof" = "$saved_proof" ] || return 1
+    fi
+    fingerprint=$(
+        printf '%s\n' "$wanted $volume $registry_fingerprint $saved $mount_state $version $level $component_size $missing_role" \
+            "$registered_nodes" "$live_proof" "$candidate $candidate_number $candidate_sequence $candidate_size $candidate_partuuid $candidate_hash $candidate_logical" |
+            digest
+    ) && fingerprint_valid "$fingerprint"
+}
+
+read_intent() {
+    local format extra
+    private "$intent" && [ "$(wc -l <"$intent")" = 6 ] || return 1
+    header=$(sed -n '1p' "$intent") && old_record=$(sed -n '2p' "$intent") && new_record=$(sed -n '3p' "$intent") &&
+        old_write=$(sed -n '4p' "$intent") && new_write=$(sed -n '5p' "$intent") && saved_proof=$(sed -n '6p' "$intent") || return 1
+    read -r format recorded_array recorded_fs recorded_level recorded_version recorded_slot recorded_partition recorded_hash \
+        recorded_logical recorded_component extra <<EOF
+$header
+EOF
+    [ "$format" = 1 ] && [ -z "$extra" ] && array_uuid_valid "$recorded_array" &&
+        uuid_valid "$recorded_fs" && uuid_valid "$recorded_partition" && fingerprint_valid "$recorded_hash" &&
+        decimal "$recorded_component" && [ "${#recorded_component}" -le 15 ] &&
+        [ "$recorded_component" -gt 0 ] || return 1
+    case "$recorded_slot:$recorded_logical:$recorded_version" in [0-3]:512:1.[012]|[0-3]:4096:1.[012]) ;; *) return 1 ;; esac
+    [ -n "$old_record" ] && [ -n "$new_record" ] && [ -n "$saved_proof" ]
+}
+
+registry_matches_intent() {
+    local current write_path=$state/raid-write
+    current=$(cat "$registry") && { [ "$current" = "$old_record" ] || [ "$current" = "$new_record" ]; } || return 1
+    if [ "$volume" != primary ]; then
+        [ "$old_write:$new_write" = "-:-" ]
+    elif [ "$old_write:$new_write" = "-:-" ]; then
+        ! exists "$write_path"
+    else
+        private "$write_path" && [ "$(wc -l <"$write_path")" = 1 ] &&
+            current=$(cat "$write_path") && { [ "$current" = "$old_write" ] || [ "$current" = "$new_write" ]; }
+    fi
+}
+
+apply_replacement() {
+    local confirmed=$1 expected_array expected_candidate
+    thermal_ready || fail 'La protezione termica non è pronta.'
+    [ "$fingerprint" = "$confirmed" ] || fail 'RAID o disco sostitutivo cambiati dopo la conferma.'
+    exec 3<"$array_device" 4<"$candidate"
+    probe part && [ "$fingerprint" = "$confirmed" ] &&
+        [ "$(block_number /proc/self/fd/3)" = "$array_number" ] &&
+        [ "$(block_number /proc/self/fd/4)" = "$candidate_number" ] || fail 'Identità cambiata durante la preparazione.'
+    if ! exists "$intent"; then
+        save_record "$intent" "$planned_header" "$previous" "$next" "$previous_write" "$next_write" "$live_proof" ||
+            fail 'Intento di sostituzione non registrabile.'
+    fi
+    expected_array=$array_number:$array_sequence
+    expected_candidate=$candidate_number:$candidate_sequence
+    if [ "$(cat "$md/ro")" = 1 ]; then
+        [ "$array_mount" = offline ] && runtime_own && mdadm_writable --readwrite "$array_device" ||
+            fail 'Linux MD ha rifiutato la modalità necessaria alla ricostruzione.'
+    fi
+    probe part && [ "$expected_array:$expected_candidate" = "$array_number:$array_sequence:$candidate_number:$candidate_sequence" ] &&
+        [ "$(block_number /proc/self/fd/3)" = "$array_number" ] &&
+        [ "$(block_number /proc/self/fd/4)" = "$candidate_number" ] || fail 'Stato cambiato dopo la registrazione dell’intento.'
+    mdadm --manage "$array_device" --add-spare /proc/self/fd/4 ||
+        fail 'Linux MD ha rifiutato il disco sostitutivo.'
+    [ -e "$md/slaves/${candidate##*/}" ] && [ "$(array_uuid "$md")" = "$wanted" ] &&
+        [ "$(cat "$md/diskseq")" = "$array_sequence" ] || fail 'Esito della richiesta da verificare nello stato RAID.'
+}
+
+load_intended_members() {
+    local mode id name current
+    if [ "$volume" = primary ]; then
+        read -r mode id fs first second <<EOF
+$new_record
+EOF
+        [ "$mode:$id:$fs" = "readonly:$wanted:$recorded_fs" ] || return 3
+        replacement_identity=
+        for current in "$first" "$second"; do
+            if [ "$(printf '%s\n' "$current" | digest)" = "$recorded_hash" ]; then replacement_identity=$current; fi
+        done
+    else
+        read -r name level id fs mode members <<EOF
+$new_record
+EOF
+        [ "$level:$id:$fs" = "$recorded_level:$wanted:$recorded_fs" ] || return 3
+        replacement_identity=$recorded_partition:$recorded_hash
+        case " $members " in *" $replacement_identity "*) ;; *) return 3 ;; esac
+    fi
+    [ -n "$replacement_identity" ] && scan_members all
+}
+
+verify_intended_components() {
+    local node number sequence size identity details info role uuid events data offset rest proof='' submitted text count=0 all=0
+    cold_nodes=
+    while read -r node number sequence size identity; do
+        [ -n "$node" ] || return 1
+        if [ "$1" = offline ]; then
+            unused_device "$blocks/${node##*/}" || return 1
+        else
+            [ -e "$md/slaves/${node##*/}" ] || return 1
+        fi
+        details=$(mdadm --examine "$node" 2>/dev/null) || return 1
+        if [ "$1" = offline ]; then
+            case "$level" in
+                raid5|raid6)
+                    # A submitted spare can still be missing from the parity set.
+                    printf '%s\n' "$details" | grep -Eq '^[[:space:]]*State[[:space:]]*:[[:space:]]*clean$' || return 1 ;;
+            esac
+        fi
+        if [ "$identity" = "$replacement_identity" ]; then
+            printf '%s\n' "$details" | awk -F ' : ' -v uuid="$wanted" -v version="$version" \
+                -v level="$level" -v count="$expected_count" -v role="$missing_role" '
+                NF>=2 {key=$1; sub(/^[[:space:]]*/,"",key); if (key in f) bad=1; f[key]=$2}
+                END {exit (bad || f["Version"]!=version || f["Array UUID"]!=uuid || f["Raid Level"]!=level ||
+                    f["Raid Devices"]!=count || f["Checksum"] !~ /^[0-9a-f]+ - correct$/ ||
+                    (tolower(f["Device Role"])!="spare" && f["Device Role"]!="Active device " role) ||
+                    "Reshape pos\047n" in f || "New Offset" in f || "PPL" in f)}' || return 1
+            submitted=yes
+        else
+            info=$(printf '%s\n' "$details" | examine_member) || return 1
+            read -r role uuid events data offset rest <<EOF
+$(printf '%s\n' "$info" | sed -n '1p')
+EOF
+            [ -z "$rest" ] && [ "$data" -eq "$component_size" ] && [ "$((data + offset))" -le "$size" ] || return 1
+            proof="$proof $role:$uuid:$identity"
+        fi
+        cold_nodes="${cold_nodes:+$cold_nodes }$node"
+        count=$((count + 1))
+    done <<EOF
+$registered_nodes
+EOF
+    if [ "$1" = online ]; then
+        for node in "$md"/md/dev-*; do [ -e "$node" ] || return 1; all=$((all + 1)); done
+        [ "$all" -eq "$count" ] || return 1
+    fi
+    text=$(printf '%s\n' "$proof" | tr ' ' '\n' | sort | tr '\n' ' ') || return 1
+    [ "${submitted:-}" = yes ] && [ "$text" = "$saved_proof" ]
+}
+
+runtime_own() {
+    local sequence device
+    sequence=$(cat "$md/diskseq") && device=$(cat "$md/dev") && decimal "$sequence" &&
+        [ "$(cat "$md/md/array_state")" = readonly ] && [ "$(cat "$md/ro")" = 1 ] &&
+        [ "$(array_uuid "$md")" = "$wanted" ] && unused_device "$md" &&
+        awk -v target="$target" '$5==target || index($5,target "/")==1 {live=1} END{exit live}' "$mountinfo" &&
+        matching_node "$array_device" "$md" && [ "$sequence:$device" = "$(cat "$md/diskseq"):$(cat "$md/dev")" ] &&
+        save_record "$runtime_owner" "$sequence $device $wanted"
+}
+
+assemble_intended() {
+    local entry index device personality
+    verify_intended_components offline || return 1
+    for entry in "$blocks"/md*; do
+        [ -d "$entry/md" ] || continue
+        [ "$(array_uuid "$entry")" != "$wanted" ] || return 1
+    done
+    if [ "$volume" = primary ]; then
+        [ ! -e "$blocks/md0" ] || return 1
+        device=/dev/md0
+    else
+        for index in $(seq 1 31); do
+            [ ! -e "$blocks/md$index" ] || continue
+            device=/dev/md$index
+            break
+        done
+    fi
+    if ! grep -Fq "[$level]" /proc/mdstat 2>/dev/null; then
+        case "$level" in raid5|raid6) personality=raid456 ;; *) personality=$level ;; esac
+        modprobe "$personality" || return 1
+    fi
+    [ -n "${device:-}" ] && mdadm_writable --assemble --readonly --run --config=/dev/null --uuid="$wanted" "$device" $cold_nodes || return 1
+    locate_array && [ "$array_device" = "$device" ] &&
+        [ "$(cat "$md/md/array_state")" = readonly ] || return 1
+    if ! runtime_own; then
+        verify_intended_components online && unused_device "$md" && mdadm_writable --stop "$array_device" || :
+        return 1
+    fi
+    verify_intended_components online
+}
+
+confirm_volume() {
+    local current
+    current=$(blkid "$array_device") || return 1
+    case " $current " in *" UUID=\"$fs\" "*) ;; *) return 1 ;; esac
+    case " $current " in *' TYPE="ext4" '*) ;; *' TYPE='*) return 1 ;; esac
+    dumpe2fs -h "$array_device" 2>/dev/null | awk -F ': *' -v uuid="$fs" '
+        $1=="Filesystem UUID" {same=($2==uuid)}
+        $1=="Filesystem features" {ext4=($2~/(^| )extent( |$)/)}
+        END {exit !(same && ext4)}'
+}
+
+owned_recovery() {
+    local sequence device identity extra
+    private "$runtime_owner" && read -r sequence device identity extra <"$runtime_owner" &&
+        [ -z "$extra" ] && [ "$identity" = "$(array_uuid "$md")" ] &&
+        [ "$sequence:$device" = "$(cat "$md/diskseq"):$(cat "$md/dev")" ]
+}
+
+stop_recovery() {
+    local prior line expected sequence device identity extra entry target
+    private "$runtime_owner" && read -r sequence device identity extra <"$runtime_owner" &&
+        [ -z "$extra" ] && decimal "$sequence" && [ "$identity" = "$wanted" ] || return 1
+    case "$device" in *[!0-9:]*|:*|*:|*:*:*) return 1 ;; *:*) ;; *) return 1 ;; esac
+    expected="$sequence $device $identity"
+    if [ "$volume" = primary ]; then
+        prior=/run/revival-raid-startup.owner
+        expected="$expected unmounted"
+        target=/srv/revival/data
+    else
+        prior=/run/revival-raid-degraded-$volume
+        target=/srv/revival/volumes/$volume
+    fi
+    if locate_array; then
+        owned_recovery && unused_device "$md" && mdadm_writable --stop "$array_device" || return 1
+    else
+        # A previous shutdown can have completed the kernel stop without
+        # removing the marker. Never infer that from the MD device name alone.
+        [ ! -e "/sys/dev/block/$device" ] &&
+            awk -v device="$device" -v target="$target" '$3==device || $5==target {live=1} END{exit live}' "$mountinfo" || return 1
+        for entry in "$blocks"/md*; do
+            [ -d "$entry/md" ] || continue
+            [ "$(array_uuid "$entry")" != "$wanted" ] || return 1
+        done
+    fi
+    rm -- "$runtime_owner" || return 1
+    if private "$prior" && line=$(cat "$prior") && [ "$line" = "$expected" ]; then rm -- "$prior"; fi
+}
+
+withdraw_unused_intent() {
+    local node number sequence size identity entry
+    [ "$(cat "$registry")" = "$old_record" ] || return 1
+    if [ "$old_write" != - ]; then [ "$(cat "$state/raid-write")" = "$old_write" ] || return 1; fi
+    candidate=
+    while read -r node number sequence size identity; do
+        if [ "$identity" = "$replacement_identity" ]; then candidate=$node; fi
+    done <<EOF
+$registered_nodes
+EOF
+    [ -n "$candidate" ] && candidate_available part 2>/dev/null &&
+        [ "$candidate_partuuid:$candidate_hash:$candidate_logical" = "$recorded_partition:$recorded_hash:$recorded_logical" ] || return 1
+    if locate_array; then
+        load_record replace && load_array_state allow-ro || return 1
+        if [ "$volume" = primary ]; then registered_members="$first $second"; else registered_members=$members; fi
+        scan_members available && verify_active_members missing && [ "$live_proof" = "$saved_proof" ] || return 1
+        if owned_recovery; then stop_recovery || return 1; fi
+    else
+        for entry in "$blocks"/md*; do
+            [ -d "$entry/md" ] || continue
+            [ "$(array_uuid "$entry")" != "$wanted" ] || return 1
+        done
+    fi
+    rm -- "$intent" && sync
+}
+
+finish_replacement() {
+    local sequence device checkpoint
+    thermal_ready || return 3
+    read_intent || return 3
+    wanted=$recorded_array
+    load_record replace && registry_matches_intent || return 3
+    [ "$recorded_fs:$recorded_level" = "$fs:$level" ] &&
+        [ "$recorded_slot" -lt "$expected_count" ] || return 3
+    missing_role=$recorded_slot version=$recorded_version component_size=$recorded_component
+    load_intended_members || return 3
+    if (withdraw_unused_intent); then return 0; fi
+    locate_array || assemble_intended || return 3
+    sequence=$(cat "$md/diskseq") && decimal "$sequence" && device=$(cat "$md/dev") || return 3
+    [ "$(cat "$md/md/metadata_version")" = "$version" ] && [ "$(cat "$md/md/level")" = "$level" ] &&
+        [ "$(cat "$md/md/raid_disks")" = "$expected_count" ] && [ "$(cat "$md/md/reshape_position")" = none ] &&
+        confirm_volume || return 3
+    if [ "$(cat "$md/md/degraded")" = 1 ] && [ "$(cat "$md/ro")" = 1 ]; then
+        owned_recovery && load_array_state allow-ro && [ "$recorded_version:$recorded_component" = "$version:$component_size" ] &&
+            verify_intended_components online && mdadm_writable --readwrite "$array_device" || return 3
+        return 3
+    fi
+    checkpoint=$(cat "$md/md/resync_start") || return 3
+    case "$checkpoint" in none|18446744073709551615) ;; *) return 3 ;; esac
+    [ "$(cat "$md/md/degraded")" = 0 ] && [ "$(cat "$md/md/sync_action")" = idle ] &&
+        verify_active_members complete && [ "$live_proof" = "$saved_proof" ] &&
+        [ "$(array_uuid "$md")" = "$wanted" ] && [ "$sequence:$device" = "$(cat "$md/diskseq"):$(cat "$md/dev")" ] || return 3
+    if owned_recovery; then stop_recovery || return 3; fi
+    registry_matches_intent && save_record "$registry" "$new_record" || return 3
+    if [ "$new_write" != - ]; then save_record "$state/raid-write" "$new_write" || return 3; fi
+    rm -- "$intent" && sync || return 3
+}
+
+main() {
+    local remaining=8
+    case "$#:${1:-}" in
+        2:reconcile|2:stop) volume=$2 ;;
+        4:probe|4:probe-blank|5:apply)
+            wanted=$(requested_uuid "$2") || fail 'Identità del RAID non valida.'
+            volume=$3 candidate=$4
+            if [ "$1" = probe-blank ]; then
+                printf '%s\n' "$candidate" | grep -Eq '^/dev/sd[a-z]{1,3}$' || fail 'Disco non valido.'
+            else
+                printf '%s\n' "$candidate" | grep -Eq '^/dev/sd[a-z]{1,3}[1-9][0-9]*$' || fail 'Partizione non valida.'
+            fi
+            ;;
+        *) fail 'Comando o parametri non validi.' ;;
+    esac
+    [ "$volume" = primary ] || uuid_valid "$volume" || fail 'Identità del volume non valida.'
+    [ "$(id -u)" = 0 ] && /usr/sbin/revival-state require >/dev/null || fail 'Partizione di stato non disponibile.'
+    registry=$(record_path)
+    intent=$state/storage-raid-replacement-$volume
+    runtime_owner=/run/revival-raid-replacement-$volume
+    if [ "$1" = reconcile ] && ! exists "$intent"; then return 0; fi
+    case "$1" in
+        probe|probe-blank) ;;
+        *)
+            exec 8>>/run/revival-raid-replacement.lock
+            while ! flock -n 8; do
+                [ "$remaining" -gt 0 ] || fail 'Sostituzione in corso.'
+                sleep 1 8>&-
+                remaining=$((remaining - 1))
+            done
+            # A native utility can briefly leave a timeout monitor holding an
+            # inherited descriptor. Release this open-file lock explicitly.
+            trap 'flock -u 8 || :' EXIT
+            trap 'exit 1' HUP INT TERM ;;
+    esac
+    case "$1" in
+        reconcile) finish_replacement ;;
+        stop)
+            if ! exists "$runtime_owner"; then return 0; fi
+            read_intent || fail 'Stato della ricostruzione non verificabile.'
+            wanted=$recorded_array
+            stop_recovery || fail 'Impossibile arrestare la ricostruzione senza smontare il volume.' ;;
+        probe-blank)
+            probe disk || fail 'Disco o RAID non idoneo alla preparazione.'
+            printf '%s %s\n' "$fingerprint" "$missing_role" ;;
+        probe|apply)
+            probe part || fail 'Partizione o RAID non idoneo alla sostituzione.'
+            if [ "$1" = probe ]; then printf '%s %s\n' "$fingerprint" "$missing_role"
+            else
+                apply_replacement "$5"
+                exec 3<&- 4<&-
+                finish_replacement || [ "$?" = 3 ]
+            fi ;;
+    esac
+}
+main "$@"

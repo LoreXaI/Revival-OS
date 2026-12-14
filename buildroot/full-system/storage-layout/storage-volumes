@@ -9,6 +9,7 @@ registry=$state/storage-volumes
 mount_root=/srv/revival/volumes
 media=/usr/sbin/revival-media
 media_identity=/run/revival-media/volume-id
+replacement_helper=/usr/libexec/revival/storage-raid-replace
 
 fail() { printf 'Revival volumes: %s\n' "$1" >&2; exit 1; }
 exists() { [ -e "$1" ] || [ -L "$1" ]; }
@@ -181,11 +182,15 @@ resolve_members() {
     done
 }
 
+array_geometry_matches() {
+    [ -n "$md" ] && node_matches "$dev" "$md" && [ "$(cat "$md/md/level")" = "$level" ] &&
+        [ "$(cat "$md/md/raid_disks")" = "$1" ] || return 1
+    case "$(cat "$md/md/metadata_version")" in 1.0|1.1|1.2) ;; *) return 1 ;; esac
+}
+
 array_members_match() {
     local count=0 node
-    [ -n "$md" ] && node_matches "$dev" "$md" && [ "$(cat "$md/md/level")" = "$level" ] &&
-        [ "$(cat "$md/md/raid_disks")" = "$#" ] || return 1
-    case "$(cat "$md/md/metadata_version")" in 1.0|1.1|1.2) ;; *) return 1 ;; esac
+    array_geometry_matches "$#" || return 1
     for node in "$@"; do
         [ -e "$md/slaves/${node##*/}" ] || return 1
     done
@@ -194,6 +199,46 @@ array_members_match() {
         count=$((count+1))
     done
     [ "$count" -eq "$#" ]
+}
+
+array_generation_matches() {
+    node_matches "$dev" "$md" && [ "$(cat "$md/dev")" = "$1" ] &&
+        [ "$(cat "$md/diskseq")" = "$2" ] && [ "$(kernel_uuid "$md")" = "$array" ]
+}
+
+full_array_idle() {
+    [ "$(cat "$md/md/reshape_position")" = none ] || return 1
+    # RAID0 has no redundancy attributes. The exact member set was verified by assemble.
+    [ "$level" = raid0 ] && return 0
+    [ "$(cat "$md/md/degraded")" = 0 ] && [ "$(cat "$md/md/sync_action")" = idle ] &&
+        [ "$(cat "$md/md/resync_start")" = none ]
+}
+
+degraded_members_match() {
+    local expected missing count=0 slave part path disk number hardware identity seen=' '
+    [ "$level" != raid0 ] || return 1
+    set -- $members
+    expected=$#
+    array_geometry_matches "$expected" && [ "$(kernel_uuid "$md")" = "$array" ] &&
+        [ "$(cat "$md/md/sync_action")" = idle ] && [ "$(cat "$md/md/reshape_position")" = none ] || return 1
+    missing=$(cat "$md/md/degraded") || return 1
+    case "$missing" in [1-3]) [ "$missing" -lt "$expected" ] || return 1 ;; *) return 1 ;; esac
+    for slave in "$md"/slaves/*; do
+        [ -e "$slave" ] || return 1
+        part=${slave##*/}
+        path=$(readlink -f "$slave") && [ "$(readlink -f "/sys/class/block/$part")" = "$path" ] &&
+            node_matches "/dev/$part" "$path" && [ "$(cat "$md/md/dev-$part/state")" = in_sync ] || return 1
+        case "$path" in /sys/devices/virtual/*|*/usb[0-9]*/*) return 1 ;; /sys/devices/*) ;; *) return 1 ;; esac
+        disk=${path%/*}
+        [ "$disk" != "$system_disk" ] && number=$(cat "$path/partition") &&
+            identity=$(/usr/libexec/revival/storage-layout partuuid "/dev/${disk##*/}" "$number") &&
+            hardware=$(part_hardware "$disk") && [ "$(md_attr --examine "/dev/$part" MD_UUID)" = "$array" ] || return 1
+        case " $members " in *" $identity:$hardware "*) ;; *) return 1 ;; esac
+        case "$seen" in *" $identity:$hardware "*) return 1 ;; esac
+        seen="$seen$identity:$hardware "
+        count=$((count+1))
+    done
+    [ "$((count+missing))" -eq "$expected" ]
 }
 
 sysfs_mount() {
@@ -238,6 +283,20 @@ RECORD
     mdadm "$@"
 )
 
+cleanup_assembly() {
+    local result=$? md=$assembled_md dev=$assembled_dev array=$assembled_uuid
+    trap - EXIT
+    [ "$result" -ne 0 ] || return 0
+    if array_generation_matches "$assembled_device" "$assembled_sequence" &&
+            resolve_members && [ "$nodes" = "$assembled_members" ] && array_members_match $nodes &&
+            [ "$(proc_mount "$target" "$assembled_device" any)" = offline ] &&
+            { [ "$(cat "$md/md/array_state")" = readonly ] || full_array_idle; } &&
+            array_generation_matches "$assembled_device" "$assembled_sequence"; then
+        mdadm_writable --stop "$dev" >&2 || printf '%s\n' 'Revival volumes: arresto dell’array appena assemblato non riuscito.' >&2
+    fi
+    return "$result"
+}
+
 assemble() {
     local index label
     locate_array && resolve_members || return 1
@@ -250,6 +309,11 @@ assemble() {
         done
         [ -n "$dev" ] && mdadm_writable --assemble --readonly --config=/dev/null --uuid="$array" "$dev" $nodes >&2 || return 1
         md=/sys/class/block/${dev##*/}
+        assembled_md=$md assembled_dev=$dev assembled_uuid=$array assembled_members=$nodes
+        assembled_device=$(cat "$md/dev") && assembled_sequence=$(cat "$md/diskseq") &&
+            array_generation_matches "$assembled_device" "$assembled_sequence" &&
+            array_members_match $assembled_members || return 1
+        trap cleanup_assembly EXIT
     fi
     [ "$(kernel_uuid "$md")" = "$array" ] && resolve_members && array_members_match $nodes
 }
@@ -264,6 +328,15 @@ fs_matches() {
         } END {exit !ext4}'
 }
 
+replacement_pending() { exists "$state/storage-raid-replacement-$id"; }
+
+replacement_checked() {
+    if replacement_pending; then
+        "$replacement_helper" reconcile "$id" || fail 'Sostituzione RAID in corso o da verificare.'
+        load "$registry/$id"
+    fi
+}
+
 array_writable() {
     case "$(cat "$md/md/array_state")" in
         readonly|read-auto) mdadm_writable --readwrite "$dev" ;;
@@ -274,21 +347,25 @@ array_writable() {
 }
 
 mount_volume() {
+    replacement_checked
     [ "$desired" != pending ] || fail 'Verifica o adozione necessaria dopo la formattazione.'
     if [ -r /sys/firmware/devicetree/base/compatible ] &&
             tr '\000' '\n' </sys/firmware/devicetree/base/compatible | grep -Fxq qnap,ts419; then
         /usr/sbin/revival-thermal ready || fail 'La protezione termica non è pronta.'
     fi
     mount_root_ready && assemble && fs_matches || fail 'Identità del volume o dei membri non verificabile.'
-    local device where
-    device=$(cat "$md/dev")
+    local device sequence where
+    device=$(cat "$md/dev") && sequence=$(cat "$md/diskseq") &&
+        array_generation_matches "$device" "$sequence" || fail 'Generazione dell’array non verificabile.'
     where=$(proc_mount "$target" "$device") || fail 'Il volume o il percorso è già in uso altrove.'
     if [ "$where" = offline ]; then
-        [ "$(cat "$md/md/degraded" 2>/dev/null || printf 0)" = 0 ] || fail 'Array degradato. Montaggio automatico sospeso.'
+        full_array_idle || fail 'Integrità o attività del RAID incompatibile con il montaggio.'
         if ! exists "$target"; then mkdir -m 000 -- "$target"; fi
         owned_directory "$target" d--------- ||
             fail 'Percorso di montaggio non verificabile.'
-        array_writable >&2 && mount -t ext4 -o rw,nosuid,nodev,noexec,errors=remount-ro "$dev" "$target" ||
+        array_generation_matches "$device" "$sequence" && array_writable >&2 && full_array_idle &&
+            array_generation_matches "$device" "$sequence" &&
+            mount -t ext4 -o rw,nosuid,nodev,noexec,errors=remount-ro "$dev" "$target" ||
             fail 'Montaggio del volume non riuscito.'
     fi
     [ "$(proc_mount "$target" "$device")" != offline ] || fail 'Montaggio in scrittura non confermato.'
@@ -328,13 +405,28 @@ recover_volume() {
 }
 
 unmount_volume() {
-    local where device restart=no old_mode=rw
+    local where device sequence restart=no old_mode=rw degraded=no
+    local degraded_owner=/run/revival-raid-degraded-$id owner_line=''
+    # Shutdown preserves the record used by a pending recovery. An explicit
+    # unmount changes desired state and must wait for that recovery to settle.
+    if [ "${1:-}" != preserve ]; then replacement_checked; fi
     [ "$desired" != pending ] || fail 'Verifica o adozione necessaria dopo la formattazione.'
+    if exists "/run/revival-raid-replacement-$id"; then
+        "$replacement_helper" stop "$id" || fail 'Arresto della sostituzione RAID non riuscito.'
+    fi
     locate_array || fail 'Identità dell’array ambigua.'
     device=''
     if [ -n "$md" ]; then
-        resolve_members && array_members_match $nodes || fail 'Identità dei membri non verificabile.'
-        device=$(cat "$md/dev")
+        if ! { resolve_members && array_members_match $nodes; }; then
+            degraded_members_match || fail 'Identità dei membri non verificabile.'
+            degraded=yes
+        fi
+        device=$(cat "$md/dev") && sequence=$(cat "$md/diskseq") &&
+            array_generation_matches "$device" "$sequence" || fail 'Generazione dell’array non verificabile.'
+        if exists "$degraded_owner"; then
+            private "$degraded_owner" && owner_line=$(cat "$degraded_owner") &&
+                [ "$owner_line" = "$sequence $device $array" ] || fail 'Proprietà del RAID degradato non verificabile.'
+        fi
     fi
     where=$(proc_mount "$target" "$device" any) || fail 'Il volume è in uso da un altro punto di montaggio.'
     if [ "$where" != offline ] && ! proc_mount "$target" "$device" >/dev/null; then old_mode=ro; fi
@@ -348,13 +440,29 @@ unmount_volume() {
         fi
         umount "$target" || fail 'Il volume è occupato. Chiudi gli accessi e riprova.'
     fi
+    if [ -n "$md" ]; then
+        array_generation_matches "$device" "$sequence" &&
+            [ "$(proc_mount "$target" "$device" any)" = offline ] &&
+            { if [ "$degraded" = yes ]; then degraded_members_match; else resolve_members && array_members_match $nodes; fi; } &&
+            array_generation_matches "$device" "$sequence" ||
+            fail 'Lo stato dell’array è cambiato. Il volume rimane smontato.'
+    fi
     if [ -n "$md" ] && ! mdadm_writable --stop "$dev" >&2; then
-        if [ "$where" != offline ] && mount -t ext4 -o "$old_mode,nosuid,nodev,noexec,errors=remount-ro" "$dev" "$target" &&
+        [ "$old_mode" != ro ] || old_mode=ro,noload
+        if [ "$where" != offline ] && [ "$degraded" = no ] && array_generation_matches "$device" "$sequence" &&
+                [ "$(proc_mount "$target" "$device" any)" = offline ] &&
+                resolve_members && array_members_match $nodes && full_array_idle &&
+                array_generation_matches "$device" "$sequence" &&
+                mount -t ext4 -o "$old_mode,nosuid,nodev,noexec,errors=remount-ro" "$dev" "$target" &&
                 [ "$restart" = yes ]; then
-            media_recovery_record "$(proc_mount "$target" "$device" any)" "$device" || :
+            local restored
+            if restored=$(proc_mount "$target" "$device" any) && [ "$restored" != offline ]; then
+                media_recovery_record "$restored" "$device" || :
+            fi
         fi
         fail 'Non è stato possibile arrestare l’array.'
     fi
+    if [ -n "$owner_line" ]; then rm -- "$degraded_owner" || fail 'Proprietà del RAID non aggiornabile.'; fi
     if [ "${1:-}" != preserve ]; then
         local next=offline
         if [ "$restart" = yes ] || [ "$desired" = offline-media ]; then next=offline-media; fi
@@ -486,13 +594,19 @@ check_primary() {
 }
 
 prepare_format() {
-    [ "$desired" != mounted ] && assemble && [ "$(proc_mount "$target" "$(cat "$md/dev")")" = offline ] ||
+    local device sequence
+    ! replacement_pending || fail 'Sostituzione RAID in corso o da verificare.'
+    [ "$desired" != mounted ] && assemble && device=$(cat "$md/dev") && sequence=$(cat "$md/diskseq") &&
+        [ "$(proc_mount "$target" "$device")" = offline ] ||
         fail 'Smonta il volume prima della formattazione.'
+    full_array_idle || fail 'Array non disponibile per la formattazione.'
     if [ "$desired" != pending ]; then
-        fs_matches && save pending || fail 'Identità del filesystem o registro non verificabili.'
+        fs_matches || fail 'Identità del filesystem non verificabile.'
     fi
-    [ "$(cat "$md/md/degraded" 2>/dev/null || printf 0)" = 0 ] && array_writable >&2 ||
+    array_generation_matches "$device" "$sequence" && array_writable >&2 && full_array_idle &&
+        array_generation_matches "$device" "$sequence" ||
         fail 'Array non disponibile per la formattazione.'
+    [ "$desired" = pending ] || save pending || fail 'Registro del volume non aggiornabile.'
     printf '%s\n' "$dev"
 }
 
@@ -521,6 +635,7 @@ write_recreate_intent() {
 
 adopt() {
     local intent=$registry/.recreate-$id intent_old intent_new intent_fs extra
+    ! replacement_pending || fail 'Sostituzione RAID in corso o da verificare.'
     [ "$desired" = pending ] && uuid_valid "$1" && unique_filesystem "$1" || fail 'Stato di formattazione non verificabile.'
     if exists "$intent"; then
         private "$intent" && read -r intent_old intent_new intent_fs extra <"$intent" &&
@@ -576,6 +691,7 @@ format_volume() {
 
 recreate_volume() {
     local expected=$1 profile=$2 check=$3 metadata bitmap requested position node pinned='' fd
+    ! replacement_pending || fail 'Sostituzione RAID in corso o da verificare.'
     [ "$expected" = "$fs" ] && [ "$level" = raid1 ] &&
         { [ "$desired" = offline ] || [ "$desired" = offline-media ]; } ||
         fail 'La ricreazione richiede un RAID1 registrato, smontato e verificato.'
@@ -666,8 +782,11 @@ case "$command" in
         failed=0
         for entry in "$registry"/*; do
             exists "$entry" || continue
-            if ! (load "$entry"; if [ "$desired" = mounted ]; then
-                if [ "$command" = boot ]; then mount_volume; else unmount_volume preserve; fi
+            if ! (load "$entry"; if [ "$command" = boot ]; then
+                if [ "$desired" = mounted ]; then mount_volume; else replacement_checked; fi
+            elif [ "$desired" = mounted ] || exists "/run/revival-raid-replacement-$id" ||
+                    exists "/run/revival-raid-degraded-$id"; then
+                unmount_volume preserve
             fi); then failed=1; fi
         done
         exit "$failed"

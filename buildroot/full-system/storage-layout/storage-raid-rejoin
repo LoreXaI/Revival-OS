@@ -1,0 +1,140 @@
+#!/bin/sh
+# Re-admit a verified original member of a running, managed MD array.
+set -eu
+umask 077
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+
+. /usr/libexec/revival/storage-raid-common.sh
+
+stable_role() {
+    local entry=$1 role=$2 member=/dev/${1##*/} parent
+    parent=$(readlink -f "$entry") || return 1
+    parent=${parent%/*}
+    [ -d "$entry/holders" ] && [ -d "$parent/holders" ] &&
+        unused_device "$parent" && unused_device "$entry" &&
+        [ ! -e "$md/slaves/${member##*/}" ] &&
+        [ ! -e "$md/md/dev-${member##*/}" ] || return 1
+    [ "$role" -lt "$expected_count" ]
+}
+
+# Compare a pair of full u64 decimal integers without awk numeric rounding.
+events_at_most() {
+    if [ "${#1}" -lt "${#2}" ]; then return 0; fi
+    if [ "${#1}" -gt "${#2}" ]; then return 1; fi
+    case "$1" in "$2") return 0 ;; esac
+    [ "$(printf '%s\n%s\n' "$1" "$2" | sort | head -n 1)" = "$1" ]
+}
+
+verify_members() {
+    local node number sequence size identity info geometry common='' attrs role uuid events data offset rest status
+    local entry slots=' ' uuids=' ' members_count=0 survivors=0 min_events='' max_events='' missing_events=''
+    returning= returning_role= returning_number= returning_sequence= member_evidence=
+    while read -r node number sequence size identity; do
+        [ -n "$node" ] || return 1
+        entry=$blocks/${node##*/}
+        info=$(mdadm --examine "$node" 2>/dev/null) &&
+            info=$(printf '%s\n' "$info" | examine_member) || return 1
+        attrs=$(printf '%s\n' "$info" | sed -n '1p')
+        geometry=$(printf '%s\n' "$info" | sed -n '2p')
+        [ -n "$common" ] || common=$geometry
+        [ "$common" = "$geometry" ] || return 1
+        read -r role uuid events data offset rest <<EOF
+$attrs
+EOF
+        [ -z "$rest" ] && [ "$data" -eq "$component_size" ] && [ "$((data + offset))" -le "$size" ] || return 1
+        case "$slots:$uuids" in *" $role "*:*|*:*" $uuid "*) return 1 ;; esac
+        slots="$slots$role " uuids="$uuids$uuid "
+        if [ -e "$md/slaves/${node##*/}" ]; then
+            status=$md/md/dev-${node##*/}
+            [ "$(cat "$status/slot")" = "$role" ] &&
+                [ "$(cat "$status/state")" = in_sync ] &&
+                [ "$(cat "$status/offset")" = "$offset" ] || return 1
+            if [ -z "$min_events" ] || events_at_most "$events" "$min_events"; then min_events=$events; fi
+            if [ -z "$max_events" ] || events_at_most "$max_events" "$events"; then max_events=$events; fi
+            survivors=$((survivors + 1))
+        else
+            [ -z "$returning" ] && stable_role "$entry" "$role" || return 1
+            returning=$node returning_role=$role returning_number=$number returning_sequence=$sequence missing_events=$events
+        fi
+        member_evidence="$member_evidence$node $uuid $role $offset $data
+"
+        members_count=$((members_count + 1))
+    done <<EOF
+$registered_nodes
+EOF
+    [ "$members_count" -eq "$expected_count" ] &&
+        [ "$survivors" -eq "$((expected_count - 1))" ] &&
+        [ -n "$returning" ] && events_at_most "$missing_events" "$min_events" || return 1
+    # Without a bitmap, MD cannot re-admit a member older than the active array.
+    # With a bitmap, the kernel checks its own retained event range at admission.
+    [ "$consistency" = bitmap ] || events_at_most "$max_events" "$missing_events" || return 1
+    members_count=0
+    for entry in "$md"/md/dev-*; do [ -e "$entry" ] || return 1; members_count=$((members_count + 1)); done
+    [ "$members_count" -eq "$survivors" ] || return 1
+    member_evidence="$member_evidence$common $missing_events"
+}
+
+array_identity() {
+    printf '%s\n' "$array_device $array_number $array_sequence $array_mount $version $level $consistency $component_size"
+}
+
+probe() {
+    local before
+    load_record && locate_array && load_array_state || return 1
+    before=$(array_identity) && scan_members all && verify_members &&
+        [ "$(array_uuid "$md")" = "$wanted" ] && load_array_state && [ "$(array_identity)" = "$before" ] || return 1
+    fingerprint=$(
+        printf '%s\n' "$wanted $volume $registry_fingerprint" "$before" "$registered_nodes" "$member_evidence" | digest
+    ) && fingerprint_valid "$fingerprint"
+}
+
+accepted_slot() {
+    local path=$1 expected=$2 slot status
+    # Recovery can assign the slot between these two sysfs reads. Observe
+    # state first so a transition from spare to in_sync keeps a valid pair.
+    status=$(cat "$path/state") && slot=$(cat "$path/slot") || return 1
+    case "$slot:$status" in
+        "$expected:in_sync"|"$expected:spare"|none:spare) return 0 ;;
+        *) return 1 ;;
+    esac
+}
+
+main() {
+    case "$#:${1:-}" in
+        3:probe) ;;
+        4:apply) fingerprint_valid "$4" || fail 'Conferma del piano non valida.' ;;
+        *) fail 'Comando o parametri non validi.' ;;
+    esac
+    [ "$(id -u)" = 0 ] && /usr/sbin/revival-state require >/dev/null || fail 'Partizione di stato non disponibile.'
+    action=$1 volume=$3
+    wanted=$(requested_uuid "$2") || fail 'Identità del RAID non valida.'
+    [ "$volume" = primary ] || uuid_valid "$volume" || fail 'Identità del volume non valida.'
+    probe || fail 'RAID o membro originale non idoneo al reintegro.'
+    if [ "$action" = probe ]; then
+        printf '%s %s %s\n' "$fingerprint" "$returning" "$returning_role"
+        return
+    fi
+    [ "$fingerprint" = "$4" ] || fail 'Il RAID o il membro sono cambiati dopo la conferma.'
+    # The caller holds the layout and power locks. Keep both examined devices
+    # open while rechecking their generation and executing mdadm.
+    exec 3<"$array_device" 4<"$returning"
+    probe && [ "$fingerprint" = "$4" ] &&
+        [ "$(block_number /proc/self/fd/3)" = "$array_number" ] &&
+        [ "$(block_number /proc/self/fd/4)" = "$returning_number" ] &&
+        matching_node "$array_device" "$md" && [ "$(cat "$md/diskseq")" = "$array_sequence" ] &&
+        [ "$(cat "$blocks/${returning##*/}/../diskseq")" = "$returning_sequence" ] ||
+        fail 'Il RAID o il membro sono cambiati durante la preparazione.'
+    # mdadm requires an MD device name in Manage mode. The component descriptor
+    # can be passed independently of its device node.
+    mdadm --manage "$array_device" --re-add /proc/self/fd/4 ||
+        fail 'mdadm ha rifiutato il reintegro del membro originale.'
+    [ "$(array_uuid "$md")" = "$wanted" ] &&
+        [ "$(cat "$md/diskseq")" = "$array_sequence" ] &&
+        [ -e "$md/slaves/${returning##*/}" ] &&
+        accepted_slot "$md/md/dev-${returning##*/}" "$returning_role" &&
+        [ "$(cat "$blocks/${returning##*/}/dev")" = "$returning_number" ] &&
+        [ "$(cat "$blocks/${returning##*/}/../diskseq")" = "$returning_sequence" ] ||
+        fail 'Esito del reintegro da verificare nello stato RAID.'
+}
+
+main "$@"

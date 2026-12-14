@@ -1726,6 +1726,8 @@ async function configurationRequest(domain, action, body) {
   const arrays = document.querySelector("#layout-arrays");
   const registered = document.querySelector("#layout-registered");
   const volumes = document.querySelector("#layout-registered-volumes");
+  const recoverySection = document.querySelector("#layout-recovery");
+  const recoveries = document.querySelector("#layout-recoveries");
   const inventory = document.querySelector("#layout-disks");
   const inspection = document.querySelector("#layout-inspection");
   const existing = document.querySelector("#layout-existing");
@@ -1784,6 +1786,19 @@ async function configurationRequest(domain, action, body) {
   const mountLabels = new Map([["unmount-managed", "Smonta volume"], ["mount-managed", "Monta volume"]]);
   const volumeMounts = new Map([["unmount-volume", "Smonta"], ["mount-volume", "Monta"]]);
   const volumeActions = new Map([...volumeMounts, ["format-volume", "Formatta"], ["recreate-volume", "Ricrea RAID"]]);
+  const rejoinMode = "rejoin-member";
+  const assembleMode = "assemble-degraded";
+  const replaceMode = "replace-member";
+  const prepareMode = "prepare-replacement";
+  const reconcileMode = "reconcile-replacement";
+  const recoveryActions = new Map([
+    [rejoinMode, ["Reintegro del membro originale", "Conferma reintegro", "Richiesta di reintegro accettata"]],
+    [assembleMode, ["Assemblaggio degradato", "Conferma assemblaggio", "RAID assemblato in sola lettura"]],
+    [replaceMode, ["Sostituzione del membro", "Conferma sostituzione", "Richiesta di sostituzione accettata"]],
+    [prepareMode, ["Preparazione del ricambio", "Conferma preparazione ricambio", "Partizione di ricambio preparata"]],
+    [reconcileMode, ["Verifica sostituzione", "Conferma verifica", "Verifica sostituzione completata"]],
+  ]);
+  const arrayIdentity = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
   const formatLabels = new Map([["quick", "Rapida · inizializzazione ext4 rinviata"], ["thorough", "Completa · strutture ext4 inizializzate subito"]]);
   const slowPhases = new Set(["synchronizing", "formatting"]);
   const protectionLabels = new Map([
@@ -1816,17 +1831,20 @@ async function configurationRequest(domain, action, body) {
   let busy = false;
   let reading;
 
-  const actionName = mode => modeLabels.get(mode)?.[0] ?? volumeProfiles.get(mode)?.[0] ?? mountLabels.get(mode) ??
-    volumeActions.get(mode) ?? "Preparazione disco";
+  const actionName = mode => recoveryActions.get(mode)?.[0] ??
+    modeLabels.get(mode)?.[0] ?? volumeProfiles.get(mode)?.[0] ?? mountLabels.get(mode) ??
+      volumeActions.get(mode) ?? "Preparazione disco";
   const protectedReason = reason => protectionLabels.get(reason) ?? "Requisiti di preparazione da verificare";
   const selectedMode = () => state?.choices.find(choice => choice.mode === choices.querySelector("input:checked")?.value);
   const selectedDisks = () => Array.from(selection.querySelectorAll("input:checked"), item => item.value);
   const diskById = id => state?.disks.find(disk => disk.id === id);
   const runningJob = item => Boolean(item && !["prepared", "partial"].includes(item.phase));
+  const rebuilding = () => (job?.mode === rejoinMode || job?.mode === replaceMode) && Array.isArray(state?.arrays) && state.arrays.some(array =>
+    array.uuid === job.array_uuid && array.sync_action === "recover");
 
-  function watchJob(delay = slowPhases.has(job?.phase) ? 12000 : 4000) {
+  function watchJob(delay = slowPhases.has(job?.phase) || rebuilding() ? 12000 : 4000) {
     clearTimeout(jobTimer);
-    if (active && window.revivalDashboard.canRead() && runningJob(job))
+    if (active && !candidate && window.revivalDashboard.canRead() && (runningJob(job) || rebuilding()))
       jobTimer = setTimeout(() => request(undefined, undefined, true), delay);
   }
 
@@ -1871,7 +1889,7 @@ async function configurationRequest(domain, action, body) {
   ]);
   const deviceLabel = value => typeof value === "string" && value ? (value.startsWith("/") ? value : `/dev/${value}`) : "n.d.";
 
-  function renderArray(array, open) {
+  function renderArray(array, open, activeJob) {
     const item = element("details", undefined, "layout-array");
     const device = deviceLabel(array.device);
     item.dataset.array = array.uuid || device;
@@ -1916,6 +1934,19 @@ async function configurationRequest(domain, action, body) {
       content.append(members);
     }
     if (array.members_truncated) content.append(element("p", "Elenco dei membri parziale.", "field-hint"));
+    if (!activeJob && array.rejoin === true && arrayIdentity.test(array.uuid ?? "") &&
+        Number.isInteger(array.member_count) && array.member_count > 1) {
+      const action = element("button", "Verifica reintegro", "button");
+      action.type = "button";
+      action.dataset.rejoinArray = array.uuid;
+      action.setAttribute("aria-label", `Verifica reintegro del membro originale di ${device}`);
+      action.addEventListener("click", () => {
+        if (state && !busy) request("plan", {revision: state.revision, mode: rejoinMode, disks: [], array_uuid: array.uuid});
+      });
+      const toolbar = element("div", undefined, "settings-toolbar");
+      toolbar.append(action);
+      content.append(toolbar);
+    }
     item.append(summary, content);
     return item;
   }
@@ -1969,6 +2000,90 @@ async function configurationRequest(domain, action, body) {
     partitions.append(details([["Settore logico", capacity(disk.logical_sector_bytes)],
       ["Settore fisico", capacity(disk.physical_sector_bytes)]]));
     card.append(title, summary, partitions);
+    return card;
+  }
+
+  function replacementPartitions(recovery) {
+    const partitions = [];
+    for (const candidate of Array.isArray(recovery.candidates) ? recovery.candidates : []) {
+      const disk = candidate && diskById(candidate.disk);
+      if (!disk || !Array.isArray(candidate.partitions)) continue;
+      for (const part of candidate.partitions) {
+        if (Number.isInteger(part?.number) && part.number > 0 && Number.isFinite(part.size_bytes) && part.size_bytes > 0)
+          partitions.push({disk, number: part.number, size: part.size_bytes, blank: candidate.blank === true});
+      }
+    }
+    return partitions;
+  }
+
+  function renderRecovery(recovery, activeJob) {
+    const card = element("article", undefined, "layout-disk");
+    const name = recovery.name || recovery.array_uuid;
+    const heading = element("h3", undefined, "layout-inventory-name");
+    heading.append(inventoryIcon("array"), element("span", name));
+    card.append(heading, element("p", `${recovery.level.toUpperCase()} · ${recovery.array_uuid}`, "field-hint"));
+    if (recovery.replacement_pending === true)
+      card.append(element("p", "Sostituzione registrata. Segui lo stato del RAID per verificarne il completamento.", "field-hint"));
+    if (activeJob) return card;
+
+    function action(mode, label, type) {
+      const button = element("button", label, "button");
+      button.type = type;
+      button.dataset.recoveryAction = mode;
+      button.dataset.recoveryArray = recovery.array_uuid;
+      button.setAttribute("aria-label", `${label} per ${name}`);
+      return button;
+    }
+    const checks = [
+      [recovery.assemble, assembleMode, "Verifica assemblaggio"],
+      [recovery.reconcile, reconcileMode, "Verifica sostituzione"],
+    ];
+    for (const [available, mode, label] of checks) {
+      if (available !== true) continue;
+      const verify = action(mode, label, "button");
+      verify.addEventListener("click", () => {
+        if (state && !busy) request("plan", {revision: state.revision, mode, disks: [], array_uuid: recovery.array_uuid});
+      });
+      card.append(verify);
+    }
+    if (recovery.replace === true) {
+      const targets = replacementPartitions(recovery);
+      if (!targets.length) {
+        card.append(element("p", "Nessuna partizione di ricambio idonea.", "field-hint"));
+        return card;
+      }
+      const form = element("form", undefined, "form-grid");
+      const label = element("label", "Destinazione di ricambio");
+      const select = element("select");
+      select.required = true;
+      select.add(new Option("Seleziona destinazione", ""));
+      for (const [index, {disk, number, size, blank}] of targets.entries()) {
+        const device = [disk.device, disk.model, disk.port].filter(Boolean).join(" · ");
+        const destination = blank ? `Disco senza partizioni · Partizione ${number} da creare` : `Partizione ${number}`;
+        select.add(new Option(`${device} · ${destination} · ${capacity(size)}`, String(index)));
+      }
+      const verify = action(replaceMode, "Verifica nuovo membro", "submit");
+      label.append(select);
+      const toolbar = element("div", undefined, "settings-toolbar");
+      toolbar.append(verify);
+      form.append(label, toolbar);
+      select.addEventListener("change", () => {
+        dropPlan();
+        const blank = targets[select.value]?.blank;
+        const text = blank ? "Verifica preparazione ricambio" : "Verifica nuovo membro";
+        verify.dataset.recoveryAction = blank ? prepareMode : replaceMode;
+        verify.textContent = text;
+        verify.setAttribute("aria-label", `${text} per ${name}`);
+        updateControls();
+      });
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        const target = targets[select.value];
+        if (state && !busy && target) request("plan", {revision: state.revision, mode: target.blank ? prepareMode : replaceMode,
+          disks: [target.disk.id], partition: target.number, array_uuid: recovery.array_uuid});
+      });
+      card.append(form);
+    }
     return card;
   }
 
@@ -2068,6 +2183,12 @@ async function configurationRequest(domain, action, body) {
     formatOptions.disabled = busy;
     for (const button of inventory.querySelectorAll("button")) button.disabled = busy || !state;
     for (const button of volumes.querySelectorAll("button")) button.disabled = busy || !state;
+    for (const button of arrays.querySelectorAll("button")) button.disabled = busy || !state;
+    for (const button of recoveries.querySelectorAll("button")) {
+      const picker = button.form?.querySelector("select");
+      if (picker) picker.disabled = busy || !state;
+      button.disabled = busy || !state || (picker && !picker.value);
+    }
     next.disabled = busy || !state || !enough || (!partitionField.hidden && !partitions.value) ||
       (!formatOptions.hidden && !formatProfile.value) ||
       (!volumeNameField.hidden && !/^[A-Za-z0-9_-]{1,24}$/.test(volumeName.value));
@@ -2147,18 +2268,22 @@ async function configurationRequest(domain, action, body) {
       queued: "In coda", partitioning: "Partizionamento", "raid-creating": "Creazione RAID",
       synchronizing: "Sincronizzazione iniziale", formatting: "Formattazione",
       unmounting: "Smontaggio del volume", mounting: "Montaggio del volume", validating: "Verifica del volume",
+      assembling: "Assemblaggio degradato", rejoining: "Reintegro del membro originale",
+      replacing: "Richiesta di sostituzione", reconciling: "Verifica sostituzione",
       "resetting-raid": "Ricreazione RAID1", adopting: "Salvataggio della configurazione",
       prepared: "Preparazione completata", partial: "Incompleta",
     };
     label.replaceChildren();
     if (!job) return;
-    label.append(element("h2", names[job.phase] ?? "Stato da verificare"),
+    const heading = (job.phase === "prepared" && recoveryActions.get(job.mode)?.[2]) || names[job.phase];
+    label.append(element("h2", heading ?? "Stato da verificare"),
       element("p", `${actionName(job.mode)}${job.message ? " · " + job.message : ""}`));
     if (job.phase === "prepared" && job.mode === "raid1-pair")
       label.append(element("p", "Il nuovo RAID1 è pronto per l’adozione. L’adozione verifica UUID, dischi e permessi prima di usare il volume.", "field-hint"));
     if (job.phase === "partial") {
       const advice = job.mode === "unmount-managed" ? "Chiudi eventuali file e sessioni sul volume, poi rileggi l’inventario." :
         job.mode === "mount-managed" ? "Controlla lo stato del volume e dei servizi. Il log riporta l’errore." :
+        recoveryActions.has(job.mode) ? "Rileggi l’inventario e verifica lo stato del RAID prima di riprovare." :
         "Ispeziona le firme dei dischi coinvolti prima di preparare un altro piano.";
       label.append(element("p", advice, "settings-notice"));
     }
@@ -2174,10 +2299,12 @@ async function configurationRequest(domain, action, body) {
     mountAction.dataset.mode = "";
     raidInventory.hidden = true;
     registered.hidden = true;
+    recoverySection.hidden = true;
     inspection.hidden = true;
     inventory.replaceChildren();
     arrays.replaceChildren();
     volumes.replaceChildren();
+    recoveries.replaceChildren();
     inspection.replaceChildren();
     choices.replaceChildren();
     selection.replaceChildren();
@@ -2257,11 +2384,16 @@ async function configurationRequest(domain, action, body) {
     if (!registered.hidden && data.volumes_unavailable === true)
       volumes.replaceChildren(element("p", "Registro dei volumi non leggibile. Rileggi l’inventario.", "field-hint"));
     else volumes.replaceChildren(...(registered.hidden ? [] : volumeRecords.map(renderVolume)));
-    raidInventory.hidden = activeJob || !Array.isArray(data.arrays);
+    const records = Array.isArray(data.recoveries) ? data.recoveries.filter(row => row &&
+      arrayIdentity.test(row.array_uuid ?? "") && typeof row.level === "string" &&
+      (row.assemble === true || row.replace === true || row.reconcile === true || row.replacement_pending === true)) : [];
+    recoverySection.hidden = records.length === 0;
+    recoveries.replaceChildren(...records.map(row => renderRecovery(row, activeJob)));
+    raidInventory.hidden = (activeJob && !recoveryActions.has(data.job?.mode)) || !Array.isArray(data.arrays);
     const openArrays = new Set(Array.from(arrays.querySelectorAll("details[open]"), item => item.dataset.array));
     arrays.replaceChildren();
     if (!raidInventory.hidden) {
-      if (data.arrays.length) arrays.append(...data.arrays.map(array => renderArray(array, openArrays)));
+      if (data.arrays.length) arrays.append(...data.arrays.map(array => renderArray(array, openArrays, activeJob)));
       else arrays.append(element("p", "Nessun volume RAID rilevato.", "field-hint"));
       if (data.arrays_truncated) arrays.append(element("p", "Elenco dei volumi RAID parziale.", "field-hint"));
     }
@@ -2314,7 +2446,32 @@ async function configurationRequest(domain, action, body) {
     inspection.hidden = false;
   }
 
+  function validRecoveryPlan(data, submitted) {
+    if (data.array_uuid !== submitted.array_uuid || data.filesystem !== null ||
+        data.partition_table !== (submitted.mode === prepareMode ? "gpt" : "unchanged")) return false;
+    const memberAndSlot = () => typeof data.member === "string" && /^\/dev\/sd[a-z]{1,3}[1-9][0-9]*$/.test(data.member) &&
+      Number.isInteger(data.slot) && data.slot >= 0;
+    if (submitted.mode === rejoinMode) {
+      const array = state.arrays?.find(row => row.uuid === submitted.array_uuid);
+      return array?.rejoin === true && (data.volume ?? null) === array.rejoin_volume &&
+        memberAndSlot() && data.slot < array.member_count;
+    }
+    const recovery = state.recoveries?.find(row => row.array_uuid === submitted.array_uuid);
+    if (!recovery || (data.volume ?? null) !== recovery.volume) return false;
+    if (submitted.mode === assembleMode) {
+      return recovery.assemble === true && Number.isInteger(data.available_members) && Number.isInteger(data.expected_members) &&
+        data.available_members > 0 && data.available_members < data.expected_members;
+    }
+    if (submitted.mode === reconcileMode) return recovery.reconcile === true;
+    if (recovery.replace !== true) return false;
+    const target = replacementPartitions(recovery).find(({disk, number}) => disk.id === submitted.disks[0] &&
+      number === submitted.partition);
+    if (!target || target.blank !== (submitted.mode === prepareMode)) return false;
+    return submitted.mode === prepareMode || (memberAndSlot() && data.member === `${target.disk.device}${target.number}`);
+  }
+
   function renderPlan(data, submitted) {
+    const recoveryAction = recoveryActions.get(submitted.mode);
     const primaryMount = mountLabels.has(submitted.mode);
     const registeredAction = volumeActions.has(submitted.mode);
     const registeredMount = volumeMounts.has(submitted.mode);
@@ -2332,6 +2489,7 @@ async function configurationRequest(domain, action, body) {
     if (data?.schema !== 1 || !/^[a-f0-9]{32}$/.test(data.plan_id) || !/^[a-f0-9]{12}$/.test(data.confirmation) ||
         !Array.isArray(data.layout) || !Number.isInteger(data.expires_in) || data.expires_in <= 0 ||
         data.mode !== submitted.mode ||
+        (recoveryAction && !validRecoveryPlan(data, submitted)) ||
         (newProfile && (data.raid_level !== newProfile.raid?.level || data.name !== submitted.name)) ||
         (registeredAction && (!volume || data.volume !== volume.id || data.mountpoint !== volume.mountpoint ||
           data.name !== volume.name || data.array_uuid !== volume.array_uuid || data.filesystem_uuid !== volume.filesystem_uuid)) ||
@@ -2349,6 +2507,11 @@ async function configurationRequest(domain, action, body) {
     expires = performance.now() + data.expires_in * 1000;
     const container = planDetails;
     const contents = {
+      [rejoinMode]: "Linux MD reintegra il membro originale e ricostruisce la ridondanza. La ricostruzione può riscrivere i dati sul membro reintegrato.",
+      [assembleMode]: "Linux MD assembla il RAID degradato in sola lettura. Il volume rimane smontato.",
+      [replaceMode]: "Linux MD ricostruisce la ridondanza sulla partizione di ricambio. Il filesystem del volume viene conservato.",
+      [prepareMode]: "Revival crea la tabella GPT e la partizione di ricambio sul disco verificato privo di firme riconoscibili. Potrai confermare la sostituzione in un secondo passaggio.",
+      [reconcileMode]: "Revival verifica la sostituzione registrata rispetto allo stato di Linux MD e aggiorna il registro in base all’esito.",
       "unmount-managed": "Revival ferma i servizi che usano questo volume e lo smonta. Il volume rimane smontato fino a un tuo comando.",
       "mount-managed": "Revival rimonta il volume e riprende i servizi attivi prima dello smontaggio.",
       "mount-volume": "Revival monta soltanto il volume selezionato.",
@@ -2371,7 +2534,20 @@ async function configurationRequest(domain, action, body) {
       for (const id of data.devices) members.append(element("li", `PARTUUID ${id}`));
       container.append(members);
     }
-    if (!simpleMount) {
+    if (recoveryAction) {
+      const array = state.arrays?.find(row => row.uuid === data.array_uuid);
+      const recovery = state.recoveries?.find(row => row.array_uuid === data.array_uuid);
+      const rows = [["UUID RAID", data.array_uuid]];
+      if (recovery?.name || array) rows.unshift(["RAID esistente", recovery?.name || deviceLabel(array.device)]);
+      if (data.mode === assembleMode)
+        rows.push(["Membri disponibili", `${data.available_members} di ${data.expected_members}`], ["Modalità", "Sola lettura"]);
+      else if (data.mode === prepareMode)
+        rows.push(["Tabella", "GPT nuova"], ["Partizione da creare", String(submitted.partition)]);
+      else if (data.mode !== reconcileMode)
+        rows.push([data.mode === rejoinMode ? "Membro originale" : "Partizione sostitutiva", data.member],
+          ["Posizione RAID", String(data.slot)], ["Filesystem", "Conservato"]);
+      container.append(details(rows));
+    } else if (!simpleMount) {
       const rows = [["Operazione", actionName(data.mode)], ["Tabella", data.partition_table === "gpt" ? "GPT nuova" : "Conservata"],
         ["Filesystem", data.filesystem ?? "Nessuno"]];
       if (newProfile) rows.push(["Nome del volume", data.name]);
@@ -2405,15 +2581,17 @@ async function configurationRequest(domain, action, body) {
     phrase.value = "";
     phrase.required = !simpleMount;
     confirmationField.hidden = simpleMount;
-    commitButton.classList.toggle("danger", !simpleMount);
-    commitButton.classList.toggle("primary", simpleMount);
-    commitButton.textContent = simpleMount ? actionName(data.mode) : managedFormat || registeredFormat ? "Conferma formattazione" :
+    commitButton.classList.toggle("danger", (!simpleMount && !recoveryAction) || data.mode === prepareMode);
+    commitButton.classList.toggle("primary", simpleMount || Boolean(recoveryAction && data.mode !== prepareMode));
+    commitButton.textContent = recoveryAction ? recoveryAction[1] : simpleMount ? actionName(data.mode) :
+      managedFormat || registeredFormat ? "Conferma formattazione" :
       managedRecreate ? "Conferma ricreazione RAID1" : registeredRecreate ? "Conferma ricreazione RAID" : "Conferma preparazione";
     preview.hidden = false;
     expiryTimer = setTimeout(() => {
       dropPlan();
       message.textContent = "Il piano è scaduto. Verifica nuovamente prima di confermare.";
       updateControls();
+      watchJob();
     }, data.expires_in * 1000);
   }
 
@@ -2437,16 +2615,18 @@ async function configurationRequest(domain, action, body) {
       else if (action === "plan") renderPlan(data, body);
       else if (action === "commit") {
         if (!data?.job) throw new Error("Esito preparazione non verificabile. Rileggi l'inventario.");
+        const recovery = recoveryActions.has(data.job.mode);
         renderJob(data.job);
         state = null;
         options.hidden = true;
         existing.hidden = true;
-        raidInventory.hidden = true;
+        if (!recovery) raidInventory.hidden = true;
         registered.hidden = true;
-        refreshInventory = !runningJob(data.job);
-      } else if (background && data?.schema === 1 && runningJob(data.job)) renderJob(data.job);
+        refreshInventory = recovery || !runningJob(data.job);
+      } else if (background && data?.schema === 1 && runningJob(data.job) && !recoveryActions.has(data.job.mode)) renderJob(data.job);
       else renderStatus(data);
-      message.textContent = action === "commit" && runningJob(job) ? "Preparazione avviata. Lo stato si aggiorna automaticamente." : "";
+      message.textContent = action === "commit" && runningJob(job) ?
+        (recoveryActions.has(job.mode) ? "Richiesta ricevuta. Segui lo stato del RAID." : "Preparazione avviata. Lo stato si aggiorna automaticamente.") : "";
       watchJob();
     } catch (error) {
       if (startedOn !== entry || controller?.signal.aborted) return;
@@ -2465,6 +2645,7 @@ async function configurationRequest(domain, action, body) {
         existing.hidden = true;
         raidInventory.hidden = true;
         registered.hidden = true;
+        recoverySection.hidden = true;
         document.querySelector("#layout-controller").textContent = "Inventario da rileggere.";
       }
       message.textContent = action === "commit" && !error.status
@@ -2538,9 +2719,14 @@ async function configurationRequest(domain, action, body) {
     const backToMount = mountLabels.has(candidate?.mode);
     const volumeButton = candidate?.volume && [...volumes.querySelectorAll("button[data-volume]")]
       .find(button => button.dataset.volume === candidate.volume && button.dataset.mode === candidate.mode);
+    const rejoinButton = candidate?.mode === rejoinMode && [...arrays.querySelectorAll("button[data-rejoin-array]")]
+      .find(button => button.dataset.rejoinArray === candidate.array_uuid);
+    const recoveryButton = candidate && [...recoveries.querySelectorAll("button[data-recovery-action]")]
+      .find(button => button.dataset.recoveryArray === candidate.array_uuid && button.dataset.recoveryAction === candidate.mode);
     dropPlan();
     updateControls();
-    (volumeButton || (backToMount ? mountAction : next)).focus();
+    (rejoinButton || recoveryButton || volumeButton || (backToMount ? mountAction : next)).focus();
+    watchJob();
   });
   document.addEventListener("revival-view", ({detail}) => {
     const visible = detail.view === "layout" && detail.administrator;

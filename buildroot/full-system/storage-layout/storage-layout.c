@@ -47,6 +47,9 @@
 #define PENDING "storage-layout-integrity-pending"
 #define MANAGED_HELPER "/usr/libexec/revival/storage-layout-managed"
 #define VOLUMES_HELPER "/usr/libexec/revival/storage-volumes"
+#define REJOIN_HELPER "/usr/libexec/revival/storage-raid-rejoin"
+#define ASSEMBLE_HELPER "/usr/libexec/revival/storage-raid-assemble"
+#define REPLACE_HELPER "/usr/libexec/revival/storage-raid-replace"
 #define MD_SYS "/sys/class/block/md0"
 #define DATA_DIR "/srv/revival/data"
 #define MAX_DISKS 12
@@ -63,6 +66,7 @@
 enum rc { OK=0, INVALID=2, CONFLICT, UNAVAILABLE };
 enum mode { PARTITION_ONLY, FORMAT_PARTITION, SINGLE_EXT4, RAID1_PAIR,
     UNMOUNT_MANAGED, MOUNT_MANAGED, FORMAT_MANAGED, RECREATE_MANAGED, CREATE_ARRAY,
+    REJOIN_MEMBER, ASSEMBLE_DEGRADED, PREPARE_REPLACEMENT, REPLACE_MEMBER, RECONCILE_REPLACEMENT,
     MOUNT_VOLUME, UNMOUNT_VOLUME, FORMAT_VOLUME, RECREATE_VOLUME };
 enum managed_state { MANAGED_NONE, MANAGED_UNAVAILABLE, MANAGED_MOUNTED, MANAGED_UNMOUNTED };
 
@@ -143,6 +147,11 @@ static bool volume_mode(enum mode mode)
 }
 
 #ifdef STORAGE_FDISK
+static bool recovery_mode(enum mode mode)
+{
+    return mode>=REJOIN_MEMBER && mode<=RECONCILE_REPLACEMENT;
+}
+
 static bool managed_destructive(enum mode mode)
 {
     return mode==FORMAT_MANAGED || mode==RECREATE_MANAGED;
@@ -181,6 +190,16 @@ static bool equals(const char *left, const char *right)
 }
 
 #ifdef STORAGE_FDISK
+static enum mode recovery_operation(const char *name)
+{
+    if (equals(name,"rejoin-member")) return REJOIN_MEMBER;
+    if (equals(name,"assemble-degraded")) return ASSEMBLE_DEGRADED;
+    if (equals(name,"prepare-replacement")) return PREPARE_REPLACEMENT;
+    if (equals(name,"replace-member")) return REPLACE_MEMBER;
+    if (equals(name,"reconcile-replacement")) return RECONCILE_REPLACEMENT;
+    return PARTITION_ONLY;
+}
+
 static bool lower_hex(const char *text, size_t size)
 {
     return text && strlen(text) == size && strspn(text, "0123456789abcdef") == size;
@@ -698,6 +717,18 @@ static bool path_present(const char *path)
     return lstat(path,&status)==0 || errno!=ENOENT;
 }
 
+static void recovery_intent(char path[128],const char *target)
+{
+    snprintf(path,128,STATE "/storage-raid-replacement-%s",target);
+}
+
+static bool replacement_pending(const char *target)
+{
+    char path[128];
+    recovery_intent(path,target);
+    return path_present(path);
+}
+
 static bool primary_slot_free(void)
 {
     if (path_present(MD_SYS))
@@ -1156,6 +1187,10 @@ static const char *volume_capability(const struct inventory *inv,json_t *volume,
         return "managed_tools_unavailable";
     if (json_is_true(json_object_get(volume,"pending")))
         return "managed_recovery_required";
+    const char *target=field(volume,"id");
+    if ((mode==UNMOUNT_VOLUME || mode==FORMAT_VOLUME || mode==RECREATE_VOLUME) &&
+        (!target || !uuid_text(target,false) || replacement_pending(target)))
+        return "managed_recovery_required";
     json_t *mount_status=json_object_get(volume,"mounted");
     if (!json_is_boolean(mount_status))
         return "identity_unavailable";
@@ -1234,7 +1269,7 @@ static const char *managed_capability(const struct inventory *inv,enum mode mode
 {
     if (access(MANAGED_HELPER,X_OK)<0)
         return "managed_tools_unavailable";
-    if (inv->integrity_pending)
+    if (inv->integrity_pending || replacement_pending("primary"))
         return "managed_recovery_required";
     if (mode==UNMOUNT_MANAGED)
         return inv->managed==MANAGED_MOUNTED && inv->members[0] && inv->members[1] ? NULL : "managed_not_mounted";
@@ -1431,6 +1466,43 @@ static json_t *read_array_members(const char *path,bool *truncated)
     return members;
 }
 
+/* Eligibility for a read-only preflight. The helper verifies the candidate member. */
+#ifdef STORAGE_FDISK
+static const char *rejoin_target(const struct inventory *inv,const struct md_array *array,const char *uuid)
+{
+    if (!uuid || !inv->complete || inv->arrays_truncated || array->mountpoints_truncated ||
+        access(REJOIN_HELPER,X_OK)<0)
+        return NULL;
+    char path[64], level[32], state[32], sync[32];
+    uint64_t missing;
+    snprintf(path,sizeof(path),"/sys/block/%s",array->name);
+    if (!scalar(path,"md/level",level,sizeof(level)) ||
+        !(equals(level,"raid1") || equals(level,"raid5") || equals(level,"raid6") || equals(level,"raid10")) ||
+        !scalar(path,"md/array_state",state,sizeof(state)) ||
+        !(equals(state,"clean") || equals(state,"active") || equals(state,"active-idle")) ||
+        !number(path,"md/degraded",&missing) || missing!=1 ||
+        !scalar(path,"md/sync_action",sync,sizeof(sync)) || !equals(sync,"idle"))
+        return NULL;
+    if (equals(array->name,"md0"))
+        return inv->managed==MANAGED_MOUNTED && !inv->integrity_pending && matching_uuid(uuid,inv->md_uuid) ?
+            "primary" : NULL;
+    const char *target=NULL;
+    size_t index;
+    json_t *record;
+    json_array_foreach(inv->volumes,index,record) {
+        const char *registered=field(record,"array_uuid");
+        if (!registered || !uuid_text(registered,true) || !matching_uuid(uuid,registered))
+            continue;
+        if (target || !json_is_false(json_object_get(record,"pending")) || !equals(level,field(record,"level")))
+            return NULL;
+        target=field(record,"id");
+        if (!target || !uuid_text(target,false))
+            return NULL;
+    }
+    return target;
+}
+#endif
+
 static json_t *array_status(const struct inventory *inv,const struct md_array *array)
 {
     char path[64], md[72], device[40], state[32], level[32], sync[32], uuid[40], disks[48];
@@ -1441,7 +1513,8 @@ static json_t *array_status(const struct inventory *inv,const struct md_array *a
         return NULL;
     bool have_level=scalar(md,"level",level,sizeof(level));
     bool have_sync=scalar(md,"sync_action",sync,sizeof(sync));
-    const char *id=native_array_uuid(path,uuid) ? uuid : NULL;
+    bool native_id=native_array_uuid(path,uuid);
+    const char *id=native_id ? uuid : NULL;
 #ifdef STORAGE_FDISK
     /* If the kernel omits its UUID, only a verified owner can supply it. */
     if (!id && inv->managed==MANAGED_MOUNTED && equals(array->name,"md0") && managed_owner(inv))
@@ -1473,6 +1546,13 @@ static json_t *array_status(const struct inventory *inv,const struct md_array *a
         json_object_set_new(result,"members_truncated",json_true());
     if (array->mountpoints_truncated)
         json_object_set_new(result,"mountpoints_truncated",json_true());
+#ifdef STORAGE_FDISK
+    const char *target=native_id ? rejoin_target(inv,array,id) : NULL;
+    if (target) {
+        json_object_set_new(result,"rejoin",json_true());
+        json_object_set_new(result,"rejoin_volume",equals(target,"primary") ? json_null() : json_string(target));
+    }
+#endif
     return result;
 }
 
@@ -1507,6 +1587,152 @@ static void attach_arrays(json_t *result,const struct inventory *inv)
     if (truncated)
         json_object_set_new(result,"arrays_truncated",json_true());
 }
+
+#ifdef STORAGE_FDISK
+struct recovery_entry {
+    char uuid[37];
+    const char *target,*name,*level;
+    bool assemble,replace,pending,reconcile;
+};
+
+static void recovery_entry(const struct inventory *inv,struct recovery_entry *entry,
+    const char *registered,const char *target,const char *name,const char *level,bool blocked)
+{
+    if (!registered || !uuid_text(registered,true) ||
+        !(equals(level,"raid1") || equals(level,"raid5") || equals(level,"raid6") || equals(level,"raid10")))
+        return;
+    char *uuid=entry->uuid;
+    unsigned digits=0;
+    for (const char *c=registered;*c;c++) {
+        if (*c==':') continue;
+        if (digits==8 || digits==12 || digits==16 || digits==20) *uuid++='-';
+        *uuid++=*c;
+        digits++;
+    }
+    *uuid='\0';
+    entry->target=target;
+    entry->name=name;
+    entry->level=level;
+    entry->pending=replacement_pending(target);
+    if (blocked)
+        return;
+    const struct md_array *found=NULL;
+    char path[64], id[40];
+    bool primary=equals(target,"primary");
+    for (size_t i=0;i<inv->array_count;i++) {
+        const struct md_array *array=&inv->arrays[i];
+        snprintf(path,sizeof(path),"/sys/block/%s",array->name);
+        if (!native_array_uuid(path,id) || !equals(id,entry->uuid))
+            continue;
+        if (found || primary!=equals(array->name,"md0") || array->mountpoints_truncated)
+            return;
+        found=array;
+    }
+    if (!found) {
+        entry->reconcile=entry->pending && access(REPLACE_HELPER,X_OK)==0;
+        entry->assemble=!entry->pending && access(ASSEMBLE_HELPER,X_OK)==0 &&
+            (!primary || (!path_present(MD_SYS) && !inv->data_views));
+        return;
+    }
+    snprintf(path,sizeof(path),"/sys/block/%s",found->name);
+    char sync[32], state[32], actual[32];
+    uint64_t missing;
+    entry->reconcile=entry->pending && access(REPLACE_HELPER,X_OK)==0 &&
+        number(path,"md/degraded",&missing) &&
+        scalar(path,"md/sync_action",sync,sizeof(sync)) && equals(sync,"idle");
+    entry->replace=!entry->pending && access(REPLACE_HELPER,X_OK)==0 &&
+        number(path,"md/degraded",&missing) && missing==1 &&
+        scalar(path,"md/level",actual,sizeof(actual)) && equals(actual,level) &&
+        scalar(path,"md/sync_action",sync,sizeof(sync)) && equals(sync,"idle") &&
+        scalar(path,"md/array_state",state,sizeof(state)) &&
+        (equals(state,"active") || equals(state,"active-idle") || equals(state,"clean") ||
+         (equals(state,"readonly") && !found->mounted));
+}
+
+static size_t read_recoveries(const struct inventory *inv,struct recovery_entry *entries,size_t limit)
+{
+    if (!inv->complete || inv->arrays_truncated || equals(inv->reason,"inventory_unverified"))
+        return 0;
+    size_t count=0,index;
+    if (inv->managed!=MANAGED_NONE && count<limit) {
+        recovery_entry(inv,&entries[count],inv->md_uuid,"primary","Volume dati principale","raid1",
+            inv->integrity_pending || path_present(STATE "/" HOLD));
+        if (entries[count].uuid[0]) count++;
+    }
+    json_t *record;
+    json_array_foreach(inv->volumes,index,record) {
+        if (count==limit) break;
+        const char *target=field(record,"id"), *name=field(record,"name");
+        if (!target || !uuid_text(target,false) || !name) continue;
+        recovery_entry(inv,&entries[count],field(record,"array_uuid"),target,name,field(record,"level"),
+            !json_is_false(json_object_get(record,"pending")));
+        if (entries[count].uuid[0]) count++;
+    }
+    return count;
+}
+
+static json_t *replacement_candidates(const struct inventory *inv,const struct recovery_entry *entry)
+{
+    json_t *candidates=json_array();
+    if (!entry->replace)
+        return candidates;
+    bool primary=equals(entry->target,"primary");
+    /* Inventory suggests a target. Only preflight probes for signatures or ATA identity. */
+    for (size_t i=0;i<inv->count;i++) {
+        const struct disk *disk=&inv->disks[i];
+        if (disk->protected || !supported_geometry(disk))
+            continue;
+        json_auto_t *parts=json_array();
+        if (!disk->count)
+            json_array_append_new(parts,json_pack("{s:i,s:I}","number",primary ? 3 : 1,
+                "size_bytes",(json_int_t)partition_capacity(disk)));
+        for (size_t j=0;j<disk->count && json_array_size(parts)<6;j++) {
+            const struct partition *part=&disk->parts[j];
+            if (supported_partition(part) && (!primary || part->number==3))
+                json_array_append_new(parts,json_pack("{s:i,s:I}","number",(int)part->number,
+                    "size_bytes",(json_int_t)part->size));
+        }
+        if (json_array_size(parts))
+            json_array_append_new(candidates,json_pack("{s:s,s:b,s:O}","disk",disk->id,
+                "blank",disk->count==0,"partitions",parts));
+    }
+    return candidates;
+}
+
+static void attach_recoveries(json_t *result,const struct inventory *inv)
+{
+    struct recovery_entry entries[MAX_ARRAYS]={0};
+    size_t count=read_recoveries(inv,entries,MAX_ARRAYS);
+    json_t *recoveries=json_array();
+    if (!recoveries || json_object_set_new(result,"recoveries",recoveries)<0)
+        return;
+    const size_t flags=JSON_COMPACT|JSON_ENSURE_ASCII;
+    size_t size=json_dumpb(result,NULL,0,flags);
+    if (!size || size>=LIMIT) {
+        json_object_del(result,"recoveries");
+        return;
+    }
+    for (size_t i=0;i<count;i++) {
+        const struct recovery_entry *entry=&entries[i];
+        if (!entry->assemble && !entry->replace && !entry->pending)
+            continue;
+        json_t *row=json_pack("{s:s,s:s,s:s,s:o,s:b,s:b,s:b,s:b,s:o}","array_uuid",entry->uuid,
+            "name",entry->name,"level",entry->level,"volume",
+            equals(entry->target,"primary") ? json_null() : json_string(entry->target),
+            "assemble",entry->assemble,"replace",entry->replace,"replacement_pending",entry->pending,
+            "reconcile",entry->reconcile,
+            "candidates",replacement_candidates(inv,entry));
+        size_t bytes=json_dumpb(row,NULL,0,flags);
+        if (!bytes || size+bytes+(json_array_size(recoveries)>0)>=LIMIT) {
+            json_decref(row);
+            continue;
+        }
+        size+=bytes+(json_array_size(recoveries)>0);
+        if (json_array_append_new(recoveries,row)<0)
+            break;
+    }
+}
+#endif
 
 static void status_response(const struct inventory *inv)
 {
@@ -1580,6 +1806,9 @@ static void status_response(const struct inventory *inv)
     }
 #endif
     attach_arrays(result,inv);
+#ifdef STORAGE_FDISK
+    attach_recoveries(result,inv);
+#endif
     finish(OK,result);
 }
 
@@ -1739,6 +1968,10 @@ struct operation {
     bool quick,check_media,replacement;
     const char *md_uuid,*fs_uuid;
     const struct disk *original[2];
+    const char *recovery_target;
+    char recovery_fingerprint[65], recovery_member[32], recovery_device[32];
+    unsigned recovery_slot, available_members, expected_members;
+    bool recovery_thermal;
 };
 
 static bool new_members_clear(const struct operation *op)
@@ -1824,6 +2057,27 @@ static bool target_clear(const struct disk *disk,const struct partition *part)
     bool clear=signatures(fd,part->number,NULL,NULL,0,NULL)==0;
     close(fd);
     return clear;
+}
+
+static int blank_recovery_device(const char *node,bool whole)
+{
+    struct inventory inv={0};
+    inventory_read(&inv);
+    if (!inv.complete || equals(inv.reason,"inventory_unverified") || !swap_idle())
+        return UNAVAILABLE;
+    for (size_t i=0;i<inv.count;i++) {
+        const struct disk *disk=&inv.disks[i];
+        if (disk->protected || !supported_geometry(disk))
+            continue;
+        if (whole && equals(node,disk->name))
+            return target_clear(disk,NULL) ? OK : UNAVAILABLE;
+        for (size_t j=0;!whole && j<disk->count;j++) {
+            const struct partition *part=&disk->parts[j];
+            if (equals(node,part->name))
+                return supported_partition(part) && target_clear(disk,part) ? OK : UNAVAILABLE;
+        }
+    }
+    return UNAVAILABLE;
 }
 
 static void parse_format_profile(const struct inventory *inv,json_t *body,struct operation *op)
@@ -1928,8 +2182,153 @@ static void parse_volume(const struct inventory *inv,json_t *body,struct operati
         parse_format_profile(inv,body,op);
 }
 
+static bool read_probe(const char *const command[],char *reply,size_t limit)
+{
+    int capture=memfd_create("revival-raid-probe",MFD_CLOEXEC);
+    ssize_t size=capture>=0 && run(command,capture,50)==0 ? pread(capture,reply,limit,0) : -1;
+    if (capture>=0)
+        close(capture);
+    if (size<=0 || (size_t)size>=limit || memchr(reply,'\0',(size_t)size))
+        return false;
+    reply[size]='\0';
+    return true;
+}
+
+static void parse_rejoin(const struct inventory *inv,json_t *body,struct operation *op)
+{
+    const char *requested=field(body,"array_uuid");
+    json_t *disks=json_object_get(body,"disks");
+    if (json_object_size(body)!=4 || !strict_string(body,"array_uuid") ||
+        !uuid_text(requested,false) || !json_is_array(disks) || json_array_size(disks))
+        reject(INVALID,"Selezione del RAID per il reintegro non valida.");
+    for (size_t i=0;i<inv->array_count;i++) {
+        const struct md_array *array=&inv->arrays[i];
+        char path[64], uuid[40];
+        snprintf(path,sizeof(path),"/sys/block/%s",array->name);
+        if (!native_array_uuid(path,uuid) || !equals(uuid,requested))
+            continue;
+        const char *target=rejoin_target(inv,array,uuid);
+        if (!target || op->recovery_target)
+            reject(CONFLICT,"Identità o stato del RAID cambiati.");
+        op->recovery_target=target;
+    }
+    if (!op->recovery_target || (inv->physical_controller && !thermal_ready()))
+        reject(UNAVAILABLE,"Il RAID non è pronto per il reintegro.");
+    op->recovery_thermal=inv->physical_controller;
+    op->md_uuid=requested;
+    const char *const command[]={REJOIN_HELPER,"probe",requested,op->recovery_target,NULL};
+    char reply[128], extra;
+    if (!read_probe(command,reply,sizeof(reply)))
+        reject(UNAVAILABLE,"Membro originale non disponibile per il reintegro. Verifica dischi e stato del RAID.");
+    if (sscanf(reply,"%64s %31s %u %c",op->recovery_fingerprint,op->recovery_member,&op->recovery_slot,&extra)!=3 ||
+        !lower_hex(op->recovery_fingerprint,64) || !begins(op->recovery_member,"/dev/sd") ||
+        op->recovery_slot>=CREATE_MAX_MEMBERS)
+        reject(UNAVAILABLE,"Esito della verifica di reintegro non valido.");
+}
+
+static bool replacement_probe(const struct operation *op,char *fingerprint,unsigned *slot)
+{
+    const char *const command[]={REPLACE_HELPER,op->mode==PREPARE_REPLACEMENT ? "probe-blank" : "probe",
+        op->md_uuid,op->recovery_target,op->recovery_device,NULL};
+    char reply[128], extra;
+    return read_probe(command,reply,sizeof(reply)) && sscanf(reply,"%64s %u %c",fingerprint,slot,&extra)==2 &&
+        lower_hex(fingerprint,64) && *slot<CREATE_MAX_MEMBERS;
+}
+
+static bool intent_fingerprint(const char *target,char fingerprint[65])
+{
+    char path[128], data[4096];
+    recovery_intent(path,target);
+    int fd=open(path,O_RDONLY|O_NOFOLLOW|O_NONBLOCK|O_CLOEXEC);
+    if (fd<0)
+        return false;
+    struct stat status;
+    bool okay=owned_file(fd,S_IFREG,0600,sizeof(data)) && fstat(fd,&status)==0 && status.st_size>0 &&
+        read(fd,data,sizeof(data))==status.st_size;
+    close(fd);
+    if (okay)
+        digest(data,(size_t)status.st_size,fingerprint);
+    return okay;
+}
+
+static void parse_recovery(const struct inventory *inv,json_t *body,struct operation *op)
+{
+    bool assemble=op->mode==ASSEMBLE_DEGRADED, prepare=op->mode==PREPARE_REPLACEMENT;
+    bool reconcile=op->mode==RECONCILE_REPLACEMENT, without_disk=assemble || reconcile;
+    const char *uuid=field(body,"array_uuid");
+    json_t *disks=json_object_get(body,"disks");
+    if (!strict_string(body,"array_uuid") || !uuid_text(uuid,false) ||
+        json_object_size(body)!=(without_disk ? 4U : 5U) ||
+        !json_is_array(disks) || json_array_size(disks)!=(without_disk ? 0U : 1U))
+        reject(INVALID,"Selezione per il recupero RAID non valida.");
+    struct recovery_entry rows[MAX_ARRAYS]={0};
+    size_t count=read_recoveries(inv,rows,MAX_ARRAYS);
+    const struct recovery_entry *entry=NULL;
+    for (size_t i=0;i<count;i++) {
+        if (!equals(rows[i].uuid,uuid)) continue;
+        if (entry)
+            reject(CONFLICT,"Identità del RAID ambigua.");
+        entry=&rows[i];
+    }
+    if (!entry || !(assemble ? entry->assemble : reconcile ? entry->reconcile : entry->replace) ||
+        (inv->physical_controller && !thermal_ready()))
+        reject(UNAVAILABLE,"Il RAID non è pronto per questa operazione di recupero.");
+    op->md_uuid=uuid;
+    op->recovery_target=entry->target;
+    op->level=entry->level;
+    op->recovery_thermal=inv->physical_controller;
+    if (reconcile) {
+        if (!intent_fingerprint(entry->target,op->recovery_fingerprint))
+            reject(CONFLICT,"Lo stato della sostituzione è cambiato.");
+        return;
+    }
+    if (assemble) {
+        const char *const command[]={ASSEMBLE_HELPER,"probe",uuid,entry->target,NULL};
+        char reply[128], extra;
+        if (!read_probe(command,reply,sizeof(reply)) ||
+            sscanf(reply,"%64s %u %u %c",op->recovery_fingerprint,&op->available_members,&op->expected_members,&extra)!=3 ||
+            !lower_hex(op->recovery_fingerprint,64) || !op->available_members ||
+            op->expected_members>CREATE_MAX_MEMBERS || op->available_members>=op->expected_members)
+            reject(UNAVAILABLE,"I membri presenti non permettono un assemblaggio degradato verificabile.");
+        return;
+    }
+    json_t *partition=json_object_get(body,"partition"), *id=json_array_get(disks,0);
+    const char *value=json_string_value(id);
+    const struct disk *disk=value && json_string_length(id)==strlen(value) ? find_disk(inv,value) : NULL;
+    json_int_t part_number=json_integer_value(partition);
+    bool primary=equals(entry->target,"primary");
+    if (!disk || disk->protected || !supported_geometry(disk) || !json_is_integer(partition) ||
+        part_number<1 || part_number>MAX_PARTS || (primary && part_number!=3) ||
+        (prepare && (disk->count || part_number!=(primary ? 3 : 1))))
+        reject(INVALID,"Disco o partizione di ricambio non selezionabile.");
+    const struct partition *part=prepare ? NULL : find_part(disk,(unsigned)part_number);
+    if ((!prepare && !supported_partition(part)) || !target_clear(disk,part))
+        reject(CONFLICT,"Il ricambio deve essere libero e privo di firme riconoscibili.");
+    op->count=1;
+    op->disks[0]=disk;
+    op->part=(unsigned)part_number;
+    op->start=part ? part->start : MIB;
+    op->size=part ? part->size : partition_capacity(disk);
+    snprintf(op->recovery_device,sizeof(op->recovery_device),"/dev/%s",part ? part->name : disk->name);
+    if (part)
+        snprintf(op->recovery_member,sizeof(op->recovery_member),"/dev/%s",part->name);
+    if (!replacement_probe(op,op->recovery_fingerprint,&op->recovery_slot))
+        reject(UNAVAILABLE,"Il ricambio non è compatibile con il ruolo mancante o il RAID è cambiato.");
+}
+
 static void parse_operation(const struct inventory *inv,json_t *body,struct operation *op)
 {
+    const char *name=field(body,"mode");
+    enum mode recovery=recovery_operation(name);
+    if (strict_string(body,"mode") && recovery_mode(recovery)) {
+        op->mode=recovery;
+        op->name=name;
+        if (recovery==REJOIN_MEMBER)
+            parse_rejoin(inv,body,op);
+        else
+            parse_recovery(inv,body,op);
+        return;
+    }
     size_t choice=choice_index(field(body,"mode"));
     if (!strict_string(body,"mode") || choice==sizeof(choices)/sizeof(*choices))
         reject(INVALID,"Operazione storage sconosciuta.");
@@ -2038,14 +2437,14 @@ static void plan_response(const struct inventory *inv,json_t *body,int runtime)
         uint64_t start=managed_mode(op.mode) && !op.replacement ? find_part(op.disks[i],op.part)->start : op.start;
         json_array_append_new(layout,json_pack("{s:s,s:i,s:I,s:I,s:s}",
             "disk",op.disks[i]->id,"partition",(int)op.part,"start_bytes",(json_int_t)start,
-            "size_bytes",(json_int_t)op.size,"role",op.mode==CREATE_ARRAY ? "raid-member" :
+            "size_bytes",(json_int_t)op.size,"role",op.mode==CREATE_ARRAY || recovery_mode(op.mode) ? "raid-member" :
                 op.mode==RAID1_PAIR || managed_mode(op.mode) ? "raid1-member" : "data"));
     }
-    bool creates_filesystem=op.mode!=PARTITION_ONLY && op.mode!=UNMOUNT_MANAGED && op.mode!=MOUNT_MANAGED &&
+    bool creates_filesystem=op.mode!=PARTITION_ONLY && !recovery_mode(op.mode) && op.mode!=UNMOUNT_MANAGED && op.mode!=MOUNT_MANAGED &&
         op.mode!=UNMOUNT_VOLUME && op.mode!=MOUNT_VOLUME;
     json_t *public=json_pack("{s:i,s:s,s:s,s:i,s:s,s:o,s:s,s:o}","schema",1,
         "plan_id",id,"confirmation",confirmation,"expires_in",120,"mode",op.name,"layout",layout,
-        "partition_table",op.mode==FORMAT_PARTITION || volume_mode(op.mode) ||
+        "partition_table",op.mode==FORMAT_PARTITION || (recovery_mode(op.mode) && op.mode!=PREPARE_REPLACEMENT) || volume_mode(op.mode) ||
             (managed_mode(op.mode) && !op.replacement) ? "unchanged" : "gpt",
         "filesystem",creates_filesystem ? json_string("ext4") : json_null());
     if (managed_mode(op.mode)) {
@@ -2088,8 +2487,22 @@ static void plan_response(const struct inventory *inv,json_t *body,int runtime)
                 }
         }
     }
+    if (recovery_mode(op.mode)) {
+        json_object_set_new(public,"array_uuid",json_string(op.md_uuid));
+        if (op.mode==ASSEMBLE_DEGRADED) {
+            json_object_set_new(public,"available_members",json_integer(op.available_members));
+            json_object_set_new(public,"expected_members",json_integer(op.expected_members));
+        } else if (op.mode!=PREPARE_REPLACEMENT && op.mode!=RECONCILE_REPLACEMENT) {
+            json_object_set_new(public,"member",json_string(op.recovery_member));
+            json_object_set_new(public,"slot",json_integer(op.recovery_slot));
+        }
+        if (!equals(op.recovery_target,"primary"))
+            json_object_set_new(public,"volume",json_string(op.recovery_target));
+    }
     json_auto_t *record=json_pack("{s:O,s:O,s:I}", "request",body, "result",public,
         "deadline",(json_int_t)(uptime_seconds()+120));
+    if (recovery_mode(op.mode))
+        json_object_set_new(record,"recovery_fingerprint",json_string(op.recovery_fingerprint));
     if (!save_record(runtime,PLAN,record))
         reject(UNAVAILABLE,"Piano temporaneo non salvato.");
     finish(OK,public);
@@ -2632,6 +3045,61 @@ static bool volume_work(const struct operation *op,int state,json_t *job)
     }
 }
 
+static bool prepare_replacement(const struct operation *op,int state,json_t *job)
+{
+    char fingerprint[65];
+    unsigned slot;
+    if (!replacement_probe(op,fingerprint,&slot) || !equals(fingerprint,op->recovery_fingerprint) ||
+        slot!=op->recovery_slot || !phase(state,job,"partitioning","Preparazione della partizione di ricambio."))
+        return false;
+    const struct disk *disk=op->disks[0];
+    int fd=open_block(disk,NULL,O_RDWR|O_EXCL);
+    if (fd<0)
+        return false;
+    bool okay=write_table(disk,fd,op);
+    close(fd);
+    struct disk actual={0};
+    okay=okay && partition_appeared(disk,op,&actual) && verify_table(&actual,op) &&
+        target_clear(&actual,find_part(&actual,op->part));
+    free(actual.parts);
+    return okay;
+}
+
+static bool recovery_work(const struct operation *op,int state,json_t *job)
+{
+    if (op->recovery_thermal && (!controller_ready() || !thermal_ready()))
+        return false;
+    if (op->mode==PREPARE_REPLACEMENT)
+        return prepare_replacement(op,state,job);
+    if (op->mode==RECONCILE_REPLACEMENT) {
+        char fingerprint[65];
+        const char *const command[]={REPLACE_HELPER,"reconcile",op->recovery_target,NULL};
+        return intent_fingerprint(op->recovery_target,fingerprint) && equals(fingerprint,op->recovery_fingerprint) &&
+            phase(state,job,"reconciling","Verifica del membro ricostruito e registrazione del volume.") &&
+            run(command,-1,105)==0;
+    }
+    bool rejoin=op->mode==REJOIN_MEMBER, assemble=op->mode==ASSEMBLE_DEGRADED;
+    const char *const command[]={rejoin ? REJOIN_HELPER : assemble ? ASSEMBLE_HELPER : REPLACE_HELPER,
+        "apply",op->md_uuid,op->recovery_target,
+        rejoin || assemble ? op->recovery_fingerprint : op->recovery_device,
+        rejoin || assemble ? NULL : op->recovery_fingerprint,NULL};
+    return phase(state,job,assemble ? "assembling" : rejoin ? "rejoining" : "replacing",
+        assemble ? "Assemblaggio del RAID in sola lettura." :
+        rejoin ? "Verifica del membro e richiesta a Linux MD." : "Registrazione della sostituzione del membro.") &&
+        run(command,-1,105)==0;
+}
+
+static const char *recovery_completed(enum mode mode)
+{
+    switch (mode) {
+        case ASSEMBLE_DEGRADED: return "RAID assemblato in sola lettura. Il filesystem è smontato.";
+        case PREPARE_REPLACEMENT: return "Partizione di ricambio pronta. Puoi preparare il piano di sostituzione.";
+        case REPLACE_MEMBER: return "Ricambio affidato a Linux MD. Segui lo stato del RAID e la registrazione del membro.";
+        case RECONCILE_REPLACEMENT: return "Stato della sostituzione verificato. Rileggi lo stato del RAID.";
+        default: return "Richiesta di reintegro accettata. Segui la ricostruzione nello stato del RAID.";
+    }
+}
+
 static void commit_response(const struct inventory *inv,json_t *body,int runtime)
 {
     if (json_object_size(body)!=2 || !strict_string(body,"plan_id") ||
@@ -2651,22 +3119,27 @@ static void commit_response(const struct inventory *inv,json_t *body,int runtime
         !equals(field(summary,"plan_id"),field(body,"plan_id")) ||
         !equals(field(summary,"confirmation"),field(body,"confirmation")))
         reject(CONFLICT,"Piano assente, scaduto o già utilizzato.");
-    size_t mode=choice_index(field(request,"mode"));
-    if (mode>=sizeof(choices)/sizeof(*choices))
+    const char *name=field(request,"mode");
+    enum mode recovery=recovery_operation(name);
+    bool recovering=recovery_mode(recovery);
+    size_t mode=choice_index(name);
+    if (!recovering && mode>=sizeof(choices)/sizeof(*choices))
         reject(CONFLICT,"Operazione confermata non valida.");
-    bool managed=managed_mode(choices[mode].mode);
-    bool secondary=volume_mode(choices[mode].mode);
-    if ((!managed || managed_destructive(choices[mode].mode)) && open_lock_at(AT_FDCWD,RAIDLK)<0)
+    enum mode selected=recovering ? recovery : choices[mode].mode;
+    bool managed=managed_mode(selected), secondary=volume_mode(selected);
+    if ((!managed || managed_destructive(selected)) && open_lock_at(AT_FDCWD,RAIDLK)<0)
         reject(CONFLICT,"Altra operazione storage in corso.");
     int state=open(STATE,O_RDONLY|O_NOFOLLOW|O_DIRECTORY|O_CLOEXEC);
     if (state<0 || flock(state,LOCK_EX|LOCK_NB)<0 || !p2_verified() || !swap_idle() ||
-        (!managed && !secondary && choices[mode].mode!=CREATE_ARRAY && (protected_policy() || foreign_md())))
+        (!recovering && !managed && !secondary && selected!=CREATE_ARRAY && (protected_policy() || foreign_md())))
         reject(CONFLICT,"Stato o topologia storage cambiati.");
     struct inventory checked={0};
     inventory_read(&checked);
     require_revision(request,&checked);
     struct operation op={0};
     parse_operation(&checked,request,&op);
+    if (recovering && !equals(field(plan,"recovery_fingerprint"),op.recovery_fingerprint))
+        reject(CONFLICT,"Membro o stato del RAID cambiati. Rileggi lo stato e prepara un nuovo piano.");
     if ((op.mode==MOUNT_MANAGED || op.mode==MOUNT_VOLUME) && flock(power,LOCK_SH|LOCK_NB)<0)
         reject(CONFLICT,"Spegnimento o preparazione storage in corso.");
     if (!equals(checked.boot,inv->boot) || unlinkat(runtime,PLAN,0)<0 || fsync(runtime)<0)
@@ -2685,12 +3158,14 @@ static void commit_response(const struct inventory *inv,json_t *body,int runtime
         json_auto_t *job=json_pack("{s:s,s:s,s:s,s:s,s:I,s:s}",
             "id",field(body,"plan_id"),"mode",op.name,"phase","queued",
             "message","Operazione confermata.","pid",(json_int_t)getpid(),"boot",checked.boot);
+        if (job && recovering)
+            json_object_set_new(job,"array_uuid",json_string(op.md_uuid));
         if (!job || !save_record(state,JOB,job) || write(ready_pipe[1],"Y",1)!=1)
             _exit(1);
         close(ready_pipe[1]);
         /* Release the p2 configuration lock before a possibly long resync. */
         flock(state,LOCK_UN);
-        bool okay=secondary ? volume_work(&op,state,job) :
+        bool okay=recovering ? recovery_work(&op,state,job) : secondary ? volume_work(&op,state,job) :
             managed ? managed_work(&op,state,job) : media_work(&op,state,job);
         if (!okay && (op.mode==UNMOUNT_MANAGED || op.mode==UNMOUNT_VOLUME) &&
             flock(power,LOCK_SH|LOCK_NB)==0) {
@@ -2700,11 +3175,13 @@ static void commit_response(const struct inventory *inv,json_t *body,int runtime
         }
         if (!okay)
             json_object_set(job,"failed_stage",json_object_get(job,"phase"));
-        const char *completed=op.mode==UNMOUNT_MANAGED || op.mode==UNMOUNT_VOLUME ? "Volume smontato." :
+        const char *completed=recovering ? recovery_completed(op.mode) :
+            op.mode==UNMOUNT_MANAGED || op.mode==UNMOUNT_VOLUME ? "Volume smontato." :
             op.mode==MOUNT_MANAGED || op.mode==MOUNT_VOLUME ? "Volume montato." :
             "Supporto preparato e verificato. Nessun montaggio o attivazione automatica.";
-        phase(state,job,okay ? "prepared" : "partial",okay ? completed :
-            "Operazione incompleta. Verificare le firme e lo stato prima di intervenire.");
+        const char *failed=recovering ? "Esito del recupero da verificare. Rileggi lo stato del RAID." :
+            "Operazione incompleta. Verificare le firme e lo stato prima di intervenire.";
+        phase(state,job,okay ? "prepared" : "partial",okay ? completed : failed);
         _exit(okay ? 0 : 1);
     }
     close(ready_pipe[1]);
@@ -2721,6 +3198,9 @@ int main(int argc,char **argv)
     if (geteuid()!=0)
         reject(INVALID,"Operazione storage non valida.");
 #ifdef STORAGE_FDISK
+    if (argc==3 && begins(argv[2],"/dev/sd") &&
+        (equals(argv[1],"blank-raid-member") || equals(argv[1],"blank-raid-device")))
+        return blank_recovery_device(argv[2]+5,equals(argv[1],"blank-raid-device"));
     if (argc==4 && equals(argv[1],"partuuid") && begins(argv[2],"/dev/") && disk_name(argv[2]+5)) {
         struct disk disk={0};
         uint64_t part=0;

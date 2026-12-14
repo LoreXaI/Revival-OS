@@ -86,6 +86,8 @@ L’[audit della manutenzione programmata](maintenance-audit.md) documenta la pe
 
 La [policy candidata per gli arresti imprevisti](power-recovery-policy.md) estende il piano a recupero del RAID, ritorno dei servizi, correlazione con le manutenzioni e presa visione tramite LCD.
 
+La [review del recupero Linux MD](raid-recovery.md) documenta assemblaggio degradato, reintegro, sostituzione con un disco nuovo e ripresa dopo interruzione, inclusi i controlli di montaggio e smontaggio.
+
 ## Seguito circoscritto
 
 1. **Ciclo naturale del timer sulla revisione in servizio.** Attendere quiete, standby e risveglio ordinario, con i contatori di MD e dei singoli membri e la cache energetica di Revival. Documentare esito, frequenza di campionamento, finestre censurate, LCC e Start/Stop solo ai rinnovi effettivi. Una misura di energia richiede lettura da wattmetro nelle stesse condizioni. Nessuna forzatura dello standby o lettura SMART aggiuntiva.

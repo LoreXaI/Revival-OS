@@ -8,6 +8,14 @@ L’importazione del primario in sola lettura verifica l’array e monta ext4 co
 
 I volumi aggiuntivi hanno registrazioni persistenti, identità proprie e stati di mount indipendenti. Il gestore riconosce RAID0, RAID1, RAID10, RAID5 e RAID6 con le configurazioni di membri previste dal profilo. Le operazioni selettive su volumi aggiuntivi hanno copertura su dischi virtuali, inclusi isolamento dal primario, ripristino dei mount e verifica delle identità. Il registro di qualifica fisica della RC25 riguarda il RAID1 a due membri. [Registro dei volumi](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/storage-layout/storage-volumes) · [Prove dei volumi aggiuntivi in QEMU](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/storage-layout/test-storage-volumes-qemu.py) · [Prove dei livelli MD in QEMU](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/storage-layout/test-native-raid-modes-qemu.py) · [Evidenze RC25](https://github.com/LoreXaI/Revival-OS/blob/main/docs/evidence/v1.0-rc25/README.md)
 
+## Recupero RAID
+
+In **Archiviazione → Preparazione dischi**, **Recupero RAID** mostra le azioni disponibili per i volumi registrati. **Verifica assemblaggio** controlla i superstiti di un array fermo. L’anteprima indica quanti membri sono presenti. Dopo la conferma l’array viene assemblato in sola lettura e il filesystem rimane smontato.
+
+Per un array attivo con un solo membro mancante, seleziona il ricambio. **Verifica preparazione** propone una GPT e una partizione sul disco senza firme. **Verifica nuovo membro** propone la ricostruzione sulla partizione di ricambio. Ogni passo mostra la destinazione e richiede una conferma. In presenza del disco originale puoi usare **Verifica reintegro** dalla scheda dell’array.
+
+Lo stato di Linux MD mostra l’avanzamento. Se la sostituzione resta pendente, **Verifica sostituzione** rivaluta i metadati e l’intento registrato. A ricostruzione conclusa i volumi aggiuntivi smontati tornano disponibili con **Monta volume**. Il primario smontato torna disponibile attraverso il normale avvio con le identità aggiornate. **Ricrea il RAID** crea un nuovo array e cancella i dati del volume indicato. **Verifica RAID** è il controllo di coerenza programmabile. [Perimetro e prove di recupero](https://github.com/LoreXaI/Revival-OS/blob/main/docs/evidence/storage-native/raid-recovery.md) · [Avvio e ripristino](../architecture/boot-recovery.md)
+
 ## SMART, standby ed eventi
 
 La [diagnostica preventiva](preventive-storage.md) descrive come Revival unisce i segnali del disco alla ridondanza residua per valutare l'impatto sul volume e sui servizi.

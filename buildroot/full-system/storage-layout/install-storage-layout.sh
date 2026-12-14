@@ -32,4 +32,8 @@ install -m 0755 "$source_dir/S37revival-sata" "$stage/etc/init.d/S37revival-sata
 install -m 0755 "$source_dir/storage-layout-managed" "$stage/usr/libexec/revival/storage-layout-managed"
 install -d -m 0755 "$stage/srv/revival/volumes"
 install -m 0755 "$source_dir/storage-volumes" "$stage/usr/libexec/revival/storage-volumes"
+install -m 0644 "$source_dir/storage-raid-common.sh" "$stage/usr/libexec/revival/storage-raid-common.sh"
+install -m 0755 "$source_dir/storage-raid-rejoin" "$stage/usr/libexec/revival/storage-raid-rejoin"
+install -m 0755 "$source_dir/storage-raid-assemble" "$stage/usr/libexec/revival/storage-raid-assemble"
+install -m 0755 "$source_dir/storage-raid-replace" "$stage/usr/libexec/revival/storage-raid-replace"
 install -m 0755 "$source_dir/S38revival-storage-volumes" "$stage/etc/init.d/S38revival-storage-volumes"
