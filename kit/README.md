@@ -2,7 +2,9 @@
 
 The kit builds a TS-419P+ Buildroot **services base**, assembles an offline USB image, packages the direct kernel and rescue environment, and makes a signed system update for an existing installation. The fully integrated RC25 firmware uses additional overlays. See the [production root assembly](../buildroot/full-system/build-ext4-root.sh) for those inputs and the [RC25 evidence](../docs/evidence/v1.0-rc25/README.md) for the exact laboratory release.
 
-The [firmware preview guide](../docs/releases/v1.0-rc25-preview.1.md) covers offline enrollment and assembly using the prebuilt LCD Net components. The preview has its own test scope and recovery requirements.
+The [firmware preview guide](../docs/releases/v1.0-rc25-preview.2.md) covers offline enrollment and assembly using the prebuilt LCD Net components. The preview has its own test scope and recovery requirements.
+
+Each preview archive contains the firmware template built for its release tag. To include fixes from a later checkout, rebuild `root-template.ext4` with [`build-preview-template.sh`](../docs/releases/preview-build-inputs.md) and regenerate its checksum. The enrollment, USB assembly and signing commands use the resulting image and the target installation’s own identities and keys.
 
 Run the tools from a Linux host with Python 3.12 or later and the [Buildroot build dependencies](../buildroot/README.md). Local assembly also uses `fakeroot`, `cpio`, `e2fsprogs`, `sfdisk`, `blkid`, `readelf`, `modinfo`, `openssl`, and `ssh-keygen`. Use a new directory under `out/` for each job and keep provisioned outputs with the device's private records. The kit works on image files. On-device installation and NOR programming are separate operations.
 

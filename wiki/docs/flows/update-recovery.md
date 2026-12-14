@@ -4,7 +4,7 @@ Revival mantiene distinti immagine di sistema, configurazione persistente e volu
 
 ## Caricare un aggiornamento in Revival
 
-Per preparare un bundle per il proprio NAS, il kit usa un'immagine offline della USB di destinazione, la root candidata, la root attualmente installata come rollback e le chiavi corrispondenti agli ancoraggi fidati già configurati. [Istruzioni di firma](https://github.com/LoreXaI/Revival-OS/blob/main/kit/README.md#sign-an-update)
+Per aggiornare un TS-419P+ che usa già il profilo Revival LCD Net, scarica il template della preview. Il kit usa un'immagine offline della USB di destinazione, la root candidata, la root attualmente installata come rollback e le chiavi corrispondenti agli ancoraggi fidati già configurati. [Kit generico](https://github.com/LoreXaI/Revival-OS/releases/tag/v1.0-rc25-preview.2) · [Preparazione e firma dell’aggiornamento](https://github.com/LoreXaI/Revival-OS/blob/main/docs/releases/v1.0-rc25-preview.2.md#update-an-existing-revival-lcd-net-installation)
 
 1. Identifica versione, destinazione e impronta SHA-256 del bundle per il profilo previsto. La verifica della firma si svolge con le chiavi fidate del sistema.
 2. Nel pannello amministrativo apri **Sistema → Aggiornamenti e pacchetti → Aggiornamento della root di sistema**. Seleziona il file `.swu` di sistema e usa **Prepara e verifica la root**. Attendi che il pannello confermi la preparazione del bundle.
