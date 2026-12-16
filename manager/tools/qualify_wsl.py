@@ -175,6 +175,7 @@ def check(report):
     report["stage"] = "setup"
     status = wsl.setup_wsl("setup", consent=True, progress=print)
     require(status["ready"] and status["backend"] == "wsl2", "GUEST_PREFLIGHT_FAILED")
+    require(status["tools"]["dtc"].endswith(" 1.7.2"), "DTC_NOT_SELECTED")
     wsl.require_managed()
     report["stage"] = "guest"
     guest = wsl._command(
@@ -211,7 +212,9 @@ def main():
         error = str(exc)
         report["error"] = (
             error
-            if re.fullmatch(r"[A-Z][A-Z_0-9]{1,70}", error)
+            if re.fullmatch(
+                r"[A-Z][A-Z_0-9]{1,70}|KIT_STEP_FAILED [a-z0-9-]+ \([-0-9]+\)", error
+            )
             else type(exc).__name__
         )
         if report["error"] in (

@@ -59,6 +59,12 @@ def test_managed_setup_and_resume(monkeypatch, tmp_path):
     assert wsl.setup_wsl("setup", consent=True)["ready"]
     assert wsl.setup_wsl("setup", consent=True)["ready"]
     assert sum(a[0] == "--import" for a in calls) == 1
+    builds = [a for a in calls if wsl.DTC_URL in a]
+    assert len(builds) == 2
+    for cmd in builds:
+        assert cmd[cmd.index("--user") + 1] == "revival"
+        assert wsl.DTC_SHA256 in cmd
+    assert "PATH=" + wsl.PATH in wsl.guest_command("id", user="root")
     assert not any("--unregister" in a for a in calls)
     monkeypatch.setattr(wsl, "_owned", lambda: False)
     with pytest.raises(ValueError, match="WSL2_UNQUALIFIED"):
@@ -164,3 +170,19 @@ def test_nested_virtualization_is_an_explicit_failure(monkeypatch):
     monkeypatch.setattr(wsl.subprocess, "run", failed)
     with pytest.raises(ValueError, match="WSL_VIRTUALIZATION_UNAVAILABLE"):
         wsl._command("--status")
+
+
+def test_dtc_requires_separate_strings_after_binary_roundtrip(monkeypatch):
+    from revival_manager.platform import _supports_dts_string_lists
+
+    def compiler(argv, *, input, **kwargs):
+        if argv[3] == "dts":
+            return subprocess.CompletedProcess(argv, 0, b"binary")
+        assert input == b"binary"
+        return subprocess.CompletedProcess(argv, 0, rendered)
+
+    monkeypatch.setattr(subprocess, "run", compiler)
+    rendered = rb'compatible = "revival,host\0revival,test";'
+    assert not _supports_dts_string_lists("dtc")
+    rendered = b'compatible = "revival,host", "revival,test";'
+    assert _supports_dts_string_lists("dtc")
