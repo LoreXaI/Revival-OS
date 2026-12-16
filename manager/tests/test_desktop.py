@@ -7,11 +7,13 @@ from PySide6.QtCore import Qt, QObject, QUrl
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtTest import QTest
 from PySide6.QtQuickControls2 import QQuickStyle
+from revival_manager import catalog
 from revival_manager.desktop import Bridge, load
 from revival_manager.core import Journal
 
 
-def test_desktop(tmp_path):
+def test_desktop(tmp_path, monkeypatch):
+    monkeypatch.setattr(catalog, "_PROJECT_ROOT", None)
     QQuickStyle.setStyle("Basic")
     app = QGuiApplication.instance() or QGuiApplication([])
     bridge = Bridge(Journal(tmp_path))

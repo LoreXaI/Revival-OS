@@ -1,14 +1,14 @@
-# Windows x86-64 · Manager 0.3.0
+# Windows x86-64 · Manager 0.3.1
 
 ![Finestra installata su Windows](screenshots/windows.png)
 
 ## Installazione
 
-Il file `RevivalManager-Setup.exe` installa l'applicazione nel profilo dell'utente. Verifica prima origine e impronta SHA-256. Un installer privo di firma Authenticode non autentica l'editore. Il menu Start contiene **Revival OS Manager** e le note sulle licenze. Python e Qt sono inclusi. L'installazione non configura WSL e non modifica il NAS o i supporti esterni. Per la rimozione usa **Impostazioni → App → App installate**. Conserva separatamente backup, identità e file di lavoro.
+Il file [RevivalManager-Setup.exe](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.1/RevivalManager-Setup.exe) installa l'applicazione nel profilo dell'utente. Confronta l’impronta con [SHA256SUMS](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.1/SHA256SUMS) e confermala attraverso una fonte indipendente e attendibile prima di eseguire il file. La radice TUF inclusa nella 0.3.1 serve a verificare il catalogo dopo l’installazione. Un installer privo di firma Authenticode non autentica l'editore. Il menu Start contiene **Revival OS Manager** e le note sulle licenze. Python e Qt sono inclusi. L'installazione non configura WSL e non modifica il NAS o i supporti esterni. Per la rimozione usa **Impostazioni → App → App installate**. Conserva separatamente backup, identità e file di lavoro.
 
 ## Installation
 
-Check the origin and SHA-256 of `RevivalManager-Setup.exe`. An unsigned installer does not authenticate the publisher. Setup is per user and adds Start menu shortcuts for the desktop and notices. Python and Qt are bundled. Setup leaves WSL, the NAS and external media unchanged. Use **Settings → Apps → Installed apps** to remove the program. Keep separate copies of your backups, identity files and work directories.
+Verify the SHA-256 of `RevivalManager-Setup.exe` through an independent trusted channel before running it. The bundled TUF root verifies the catalog after installation. An unsigned installer does not authenticate the publisher. Setup is per user and adds Start menu shortcuts for the desktop and notices. Python and Qt are bundled. Setup leaves WSL, the NAS and external media unchanged. Use **Settings → Apps → Installed apps** to remove the program. Keep separate copies of your backups, identity files and work directories.
 
 ## Build and verification
 

@@ -777,7 +777,7 @@ ApplicationWindow {
                     text: "LoreXaI / Revival-OS"
                 }
                 Help {
-                    onClicked: show(t("Canali di rilascio", "Release channels"), t("Stabili mostra le release definitive. Ultima pubblicata include le anteprime. Sperimentali raccoglie le prerelease. Archivio mostra tutto. Il Manager verifica gli archivi con impronte incluse nella propria versione. Una pubblicazione nuova può essere solo consultabile. Per installare sul NAS occorre comunque la firma del proprietario.", "Stable shows final releases. Latest published includes previews. Experimental lists prereleases. Archive shows all. Manager checks files against bundled digests. New releases may be view-only. The NAS still requires the owner signature."))
+                    onClicked: show(t("Canali di rilascio", "Release channels"), t("Stabili mostra le release definitive. Ultima pubblicata include le anteprime. Sperimentali raccoglie le prerelease. Archivio mostra tutto. Il catalogo TUF autorizza i download. Per la 1.90 il Manager controlla le impronte già incluse. Le altre versioni possono essere solo consultabili. Per installare sul NAS occorre comunque la firma del proprietario.", "Stable shows final releases. Latest published includes previews. Experimental lists prereleases. Archive shows all. The TUF catalog authorizes downloads. For 1.90 Manager checks embedded digests. Other releases may be view-only. The NAS still requires the owner signature."))
                 }
             }
             RowLayout {
@@ -864,7 +864,7 @@ ApplicationWindow {
                 }
                 Sub {
                     visible: !!release.pinned
-                    text: release.trust === "tuf" ? t("Metadati TUF verificati. Il download controlla i file prima di salvarli.", "TUF metadata verified. Files are checked before saving.") : t("Impronte disponibili nel Manager. Il download salva i file sul PC senza installarli.", "Digests included in Manager. Download saves files on this computer without installing them.")
+                    text: release.trust === "tuf" ? t("Metadati TUF verificati. Il download controlla i file prima di salvarli.", "TUF metadata verified. Files are checked before saving.") : t("Versione storica autorizzata da TUF. Il Manager verifica le impronte incluse prima di salvare.", "TUF allows this historical version. Manager checks the embedded digests before saving.")
                 }
                 RowLayout {
                     Act {

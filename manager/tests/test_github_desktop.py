@@ -19,6 +19,7 @@ from PySide6.QtQuickControls2 import QQuickStyle
 from PySide6.QtTest import QTest
 
 from revival_manager import service
+from revival_manager import catalog
 from revival_manager.catalog import CatalogError, public
 from revival_manager.core import Journal
 from revival_manager.desktop import Bridge, load
@@ -35,6 +36,7 @@ def _source(commit):
 
 @pytest.fixture
 def github(tmp_path, monkeypatch):
+    monkeypatch.setattr(catalog, "_PROJECT_ROOT", None)
     commit = "7" * 40
     source = _source(commit)
     kit = b"synthetic data"

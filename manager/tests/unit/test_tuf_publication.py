@@ -251,6 +251,7 @@ def test_enrollment_publication_rotation_and_withdrawal(ceremony, monkeypatch):
     monkeypatch.setattr(transport, "github", fetch)
     monkeypatch.setattr(public, "github", fetch)
     cache = work / "cache"
+    monkeypatch.setattr(catalog, "_PROJECT_ROOT", None)
     client = public.PublicCatalog(cache)
     assert not client.tuf_enabled and not client.refresh()[0]["pinned"]
     monkeypatch.setattr(catalog, "_PROJECT_ROOT", raw)

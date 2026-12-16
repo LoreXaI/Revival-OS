@@ -25,6 +25,11 @@ def check_package(root: Path, work: Path) -> None:
     exe = root / (
         "revival-manager.exe" if sys.platform == "win32" else "revival-manager"
     )
+    anchor = subprocess.check_output(
+        [exe, "--bootstrap-sha256"], cwd=work, text=True, timeout=60
+    ).strip()
+    assert anchor == "5bd6d6ae0a9aff9f43cd786394c0d67f9bb72469d07d26ee669640a8cde1b43e"
+    print("Installed TUF bootstrap SHA-256", anchor)
     result = subprocess.run(
         [exe, "catalog", "--demo", "--preview", "--download"],
         cwd=work,

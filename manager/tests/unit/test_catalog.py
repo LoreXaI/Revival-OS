@@ -32,7 +32,8 @@ def document(fixture):
     return json.loads(next(fixture.glob("*.catalog.json")).read_bytes())
 
 
-def test_demo_offline_and_cache(tmp_path, fixture):
+def test_demo_offline_and_cache(tmp_path, fixture, monkeypatch):
+    monkeypatch.setattr(api, "_PROJECT_ROOT", None)
     client = Catalog(tmp_path, demo=True)
     with pytest.raises(CatalogError, match="cache-miss"):
         client.refresh(offline=True)

@@ -1,10 +1,10 @@
 # Catalog v1 and distribution trust
 
-**Status** — Public GitHub discovery and digest-pinned export tested on the published release set. The enrolled download path was exercised with isolated temporary keys and a simulated GitHub repository. Scheduled online renewal was also exercised on a separate GitHub lab with an empty synthetic catalog. See the [owner procedure](tuf-publication.md). Project enrollment, TUF publication and physical qualification remain pending. The Manager contains no official bootstrap, project signing key, executable fixture or firmware. The TUF command stops with `no-project-root` unless using the demonstration. Desktop and NAS release processes remain independent.
+**Status** — Manager 0.3.1 embeds the approved public Root v1, SHA-256 `5bd6d6ae0a9aff9f43cd786394c0d67f9bb72469d07d26ee669640a8cde1b43e`. The [official catalog](https://github.com/LoreXaI/Revival-OS/releases/tag/manager-catalog-v1) initially authorizes only the historical v1.90 firmware pin. The signed target controls permission to use this pin. The embedded digests verify the source and wiki bytes. Fresh and cached downloads were checked on 16 December 2026. Other tags remain view-only unless authorized. The [owner procedure](tuf-publication.md) describes renewal and recovery.
 
 ## Public GitHub downloads
 
-The desktop and `releases` command query [the project releases](https://github.com/LoreXaI/Revival-OS/releases) and [tag commits](https://api.github.com/repos/LoreXaI/Revival-OS/tags). The Manager does not run or install downloads. It can export the [reviewed baseline](../../src/revival_manager/catalog/public-pins.json) to a fresh folder inside a chosen existing directory. An approved TUF root is still required for the separate authenticated workflow.
+The desktop and `releases` command query [the project releases](https://github.com/LoreXaI/Revival-OS/releases) and [tag commits](https://api.github.com/repos/LoreXaI/Revival-OS/tags). The Manager does not run or install downloads. It can export the [reviewed baseline](../../src/revival_manager/catalog/public-pins.json) to a fresh folder inside a chosen existing directory. Refresh the authenticated catalog online before using the offline cache.
 
 | Channel | Results for the selected type |
 |---|---|
@@ -19,11 +19,13 @@ The default CLI channel is stable. Select Manager separately with `--kind manage
 revival-manager releases --channel latest
 revival-manager releases --channel archive --kind manager
 revival-manager releases --channel stable --tag v1.90 --destination "$PWD"
-revival-manager releases --channel experimental --tag v1.0-rc25-preview.2 --destination "$PWD"
+revival-manager releases --channel experimental
 revival-manager releases --channel stable --tag v1.90 --asset source.tar.gz --destination "$PWD" --offline
 ```
 
 Omit `--asset` to fetch the complete selected release. Supplying an exact filename fetches one asset. The synthetic filename `source.tar.gz` selects the GitHub-generated source archive addressed by the full commit. The resulting `source.tar` removes GitHub's wrapping directory, retains the PAX commit, and has its own SHA-256 in any generated descriptor. Tar serialization differs from a local Git archive. Keep the matching descriptor alongside the output.
+
+The following historical evidence predates enrollment. It does not grant current download rights.
 
 | Baseline reviewed on 16 December 2026 | Contents and limits |
 |---|---|
@@ -89,7 +91,7 @@ The helper checks the tag against commit `d633b8b9388d798132407d3263877e02d12adc
 * Files are streamed to temporary siblings and atomically replaced on successful size and digest checks. Cached files undergo full rehashing. Metadata and demo caches are separate. A failed refresh never silently selects an older release. An interrupted metadata update may require a new synchronization before offline use. Offline use cannot learn about newer withdrawals and stops at expiry. Keep separate recovery media and backups.
 * The transport uses the fixed official GitHub release path and constrained HTTPS redirects. It sends no access tokens. Rate limits or access denial return `access-limited`. Retry after access is available or explicitly request offline mode. The public download path was exercised against live GitHub redirects. TUF metadata hosting still requires validation.
 
-## Proposed publication sequence, pending authorization
+## Publication sequence
 
 1. Build on a trusted tagged commit. Produce the exact archive with `git archive --format=tar COMMIT`. Collect complete release assets, corresponding source, checksums, licenses, SBOM, build record and qualification witnesses under the [firmware release policy](../../../docs/releasing.md). Keep preview limitations explicit.
 2. Run `python tools/check_release.py catalog.json TAG ASSETS --repository ..` from the manager directory for each proposed firmware release. This read-only check compares the tag, source bytes and every declared asset. It outputs the unsigned catalog target digest and length. It cannot certify provenance, licenses, safety or qualification. Check each separately. Never let a successful build or preflight authorize publication.

@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pytest
 
+from revival_manager import catalog
 from revival_manager.catalog import CatalogError, public
 
 COMMIT = "a" * 40
@@ -25,6 +26,7 @@ def archive(commit=COMMIT):
 
 @pytest.fixture
 def repo(tmp_path, monkeypatch):
+    monkeypatch.setattr(catalog, "_PROJECT_ROOT", None)
     requests = []
     data = {"source.tar.gz": archive(), "test-kit.tar": b"data"}
     assets = [
@@ -194,3 +196,20 @@ def test_pins_consistent():
         if pin.get("recipe", {}).get("kit"):
             recipe = pin["recipe"]
             assert assets[recipe["kit"]]["sha256"] == recipe["kit_sha256"]
+
+
+def test_bootstrap_disallows_old_pins_without_verified_cache(repo, tmp_path, monkeypatch):
+    legacy, _, _, requests, _ = repo
+    assert not legacy.tuf_enabled
+    legacy.refresh()
+    assert legacy.list("stable")[0]["pinned"]
+    before = len(requests)
+    monkeypatch.setattr(
+        catalog, "_PROJECT_ROOT", (catalog._FIXTURE / "1.root.json").read_bytes()
+    )
+    enrolled = public.PublicCatalog(tmp_path)
+    assert enrolled.tuf_enabled
+    with pytest.raises(CatalogError, match="cache-miss"):
+        enrolled.refresh(offline=True)
+    assert enrolled.list("archive") == []
+    assert len(requests) == before

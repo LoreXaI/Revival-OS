@@ -1,6 +1,6 @@
 # Catalogo TUF per i responsabili del progetto
 
-**Stato** — Manager 0.3.0 non include il bootstrap ufficiale. Nessuna firma di produzione è stata attivata. Il [laboratorio pubblico separato](https://github.com/LoreXaI/revival-tuf-lab/releases/tag/manager-catalog-v1) contiene solo dati sintetici. Non copiarne la Root. Verificare sempre le identità già custodite prima di generare qualunque chiave.
+**Stato al 16 dicembre 2026** — Il [catalogo ufficiale](https://github.com/LoreXaI/Revival-OS/releases/tag/manager-catalog-v1) è stato pubblicato con le quattro revisioni iniziali a 1. La Root v1 inclusa nel Manager 0.3.1 ha impronta SHA-256 `5bd6d6ae0a9aff9f43cd786394c0d67f9bb72469d07d26ee669640a8cde1b43e`. La 0.3.0 non acquisisce il bootstrap da remoto. Verificate le firme e il download della 1.90 online e da cache. Il primo controllo remoto del monitor è riuscito. Consultare lo stato corrente prima di valutare la scadenza. La prima pubblicazione manuale non prova la continuità del rinnovo automatico. Il [laboratorio pubblico separato](https://github.com/LoreXaI/revival-tuf-lab/releases/tag/manager-catalog-v1) contiene solo dati sintetici. Non copiarne la Root. Verificare sempre le identità già custodite prima di generare qualunque chiave.
 
 ## Quando interviene il proprietario
 
@@ -73,7 +73,7 @@ Dopo l’approvazione indipendente del file finale, impostare `ROOT` al suo perc
 python tools/tuf_catalog.py bootstrap "$WORK/bootstrap.py" --root "$ROOT" --sha256 "$ROOT_SHA"
 ```
 
-**Compatibilità storica**. Il firmware 1.90 è una distribuzione sorgente con pin storico. Valutare `v1.90` come legacy solo previa autorizzazione. Il Manager 0.3.0 non ha un pin in questa baseline. Nessuna delle due release ha un asset `source.tar` nel formato richiesto per una nuova release completa. Non sostituire i file originali e non confondere gli archivi dinamici GitHub con il risultato di git archive. Non usare il template RC25 come firmware 1.90.
+**Compatibilità storica**. Il firmware 1.90 è una distribuzione sorgente con pin storico. Il proprietario ha autorizzato solo `v1.90` come legacy nella prima revisione. Il Manager 0.3.0 non ha un pin in questa baseline. Nessuna delle due release ha un asset `source.tar` nel formato richiesto per una nuova release completa. Non sostituire i file originali e non confondere gli archivi dinamici GitHub con il risultato di git archive. Non usare il template RC25 come firmware 1.90.
 
 **Prima distribuzione**. Concordare un canale indipendente già autenticato per comunicare l’impronta della Root e dei pacchetti della nuova build, per esempio una consegna diretta verificata dal proprietario. Il checksum su GitHub da solo non basta. Controllare i byte della Root inclusi nei pacchetti e verificare sync e download su installazione pulita. La firma Windows e la firma individuale del NAS sono indipendenti.
 
@@ -141,7 +141,7 @@ Solo dopo autorizzazione esplicita alla pubblicazione, ripetere il terzo comando
 | T04–T05 | Due rinnovi su GitHub di laboratorio con timer locale, fino alla revisione 3. Verificate ripresa, immutabilità dei Targets e sincronizzazione nuova e da cache. Interferenze e ritiro riprodotti su fixture. |
 | T06–T07 | Workflow gestiti provati in modalità laboratorio, con lettura pubblica e persistenza su rami separati. Allarme e ripristino simulati. Verificare permessi del publisher, rinnovo schedulato completo e consegna notifiche in produzione. |
 | T08 | Procedura guidata provata con supporti simulati. Separazione fisica da confermare dal proprietario. |
-| T09–T10 | Produzione da autorizzare. Su fixture lo stesso client riceve una nuova release dopo la firma Targets senza nuovi pin. |
+| T09–T10 | Prima sincronizzazione e download legacy verificati. Su fixture lo stesso client riceve una nuova release dopo la firma Targets senza nuovi pin. |
 | T11–T12 | Nessun trigger su push o PR. Verificare questo documento e le scadenze reali alla prima attivazione. |
 
 Per ripetere i test mirati usare `python -m pytest -q tests/unit/test_tuf*.py tests/unit/test*catalog*.py` da `manager/`. La disponibilità del laboratorio non garantisce il rinnovo continuativo del canale ufficiale.
