@@ -30,3 +30,9 @@ I dossier riprendono comportamenti e criteri dal sorgente. Un eventuale riuso di
 - La dashboard usa i campioni esistenti per l’età e l’azione RAID, l’intervallo CPU e il traffico per porta. Icone, indicatori e grafico riprendono la palette e la gerarchia di Revival. [Risultati nel piano dashboard](../../dashboard-plan.md)
 - Cambiare l’avvio automatico NFS a client e accesso invariati aggiorna la preferenza senza riavviare il servizio. La regressione ARM926 verifica i PID, gli export e la continuità del mount del client. [Fixture NFS e Samba](../../../buildroot/full-system/test-data-write-services-qemu.py)
 - Il turno RAID del 15 dicembre ha portato a una correzione distinta della scrivibilità di sysfs e del recupero delle verifiche rimaste senza esito. [Audit della manutenzione](../storage-native/maintenance-audit.md#turno-raid-del-15-dicembre-2026)
+
+## Estensione della candidata
+
+- **Storage.** Il piano di sostituzione spiega i vincoli del disco ricavati dal controllo nativo e offre un aiuto contestuale. In Manutenzione la copertura dei membri attuali è distinta dagli esiti storici. La diagnostica SMART mantiene distinti l’ultimo self-test, le ambiguità di attribuzione e gli errori precedenti. Il preavviso spazio si estende ai volumi aggiuntivi gestiti, con isteresi e campioni già previsti. [Storage, SMART e RAID](storage.md)
+- **Condivisioni.** Il dettaglio della cartella mostra condivisioni SMB dirette e superiori, configurazione dei client NFS ed export riscontrato. L’anteprima SMB usa gli stessi dati per spiegare le conseguenze prima di confermare. [Configurazione e servizi](services.md)
+- **Aggiornamento.** La pagina mostra i riferimenti alle immagini verificate e i blocchi già individuabili, con una lettura esplicita sul rientro dei servizi. La provenienza dell’identità in uso dipende dalla verifica dell’immagine e dalla ricevuta del writer del soccorso. [Aggiornamento e ripristino](updates.md)

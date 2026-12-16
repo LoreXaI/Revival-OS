@@ -248,6 +248,7 @@ def boot(args, archive, disk, sock, log, rollback, prepare=False):
             for operation in (f"{inputs} /rsa.pub /trust.pub", f"/usb-release-rescue preflight {staging} /trust.pub"):
                 result = shell(f"{change_root} {operation}")
                 assert "signed system manifest" in result and "REVIVAL_SAMBA_FORMATS 2 1" in result, result
+                assert args.receipt in result, result
             shell("/bin/busybox umount /newroot/state && /bin/busybox umount /newroot/run && "
                   "/bin/busybox umount /newroot/tmp && /bin/busybox umount /newroot/dev && "
                   "/bin/busybox umount /newroot/sys && /bin/busybox umount /newroot/proc && /bin/busybox umount /newroot")
@@ -276,7 +277,8 @@ def boot(args, archive, disk, sock, log, rollback, prepare=False):
         shell("/bin/busybox umount /state && /bin/busybox rm /tmp/test-p2")
         if not rollback:
             shell(f"{tool} check /staged /trust.pub")
-        assert "PASS p1 readback" in shell(f"{tool} {role} /staged /trust.pub")
+        result = shell(f"{tool} {role} /staged /trust.pub")
+        assert "PASS p1 readback" in result and args.receipt in result, result
         shell("test ! -e /dev/sda1 && test ! -e /dev/sda2 && test ! -e /proc/mdstat")
     finally:
         guest.close(force=True)
@@ -299,6 +301,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="revival-rescue-") as temporary, args.log.open("w") as log:
         work = Path(temporary)
         archives, disk, layout, images = stage(args, work)
+        args.receipt = f"REVIVAL_IMAGES {args.kernel_release} {images['candidate']} {images['rollback']}"
         original = digest(disk)
         p1 = layout["p1"]
 

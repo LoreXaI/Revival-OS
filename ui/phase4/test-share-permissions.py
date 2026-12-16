@@ -77,7 +77,9 @@ class Fixture(BaseHTTPRequestHandler):
                            {"name": "ospiti", "gid": 3102, "members": []}],
             })
         if self.path == "/api/access":
-            return self.reply({"users": [{"name": "lore", "uid": 3001, "linked": True, "syncing": False}]})
+            return self.reply({"share": "data", "revision": "1" * 64,
+                               "users": [{"name": "lore", "uid": 3001, "linked": True,
+                                          "permission": "read", "syncing": False}]})
         url = urlsplit(self.path)
         if url.path == "/api/files":
             query = parse_qs(url.query, keep_blank_values=True)
@@ -239,6 +241,59 @@ def exercise(driver, url):
         click("#share-permissions-save")
         eventually(lambda: run("return !document.querySelector('#share-permissions-editor').open"))
         assert Fixture.calls[-1]["shares"][0]["groups"] == [{"name": "casa", "gid": 3101, "permission": "read"}]
+
+        calls = len(Fixture.calls)
+        reads = list(Fixture.folder_reads)
+        def publications():
+            return run("return document.querySelector('#share-permissions-publications').innerText")
+
+        Fixture.config.update({
+            "access_revision": "1" * 64, "mount": "read-write", "samba": "read-write",
+            "nfs": {"read_client": "10.0.2.15", "write_client": "10.0.2.16", "active": "read-write"},
+            "shares": [
+                {"name": "Foto", "directory": "foto", "groups": [{"name": "nuovo", "gid": 3101, "permission": "write"}]},
+                {"name": "Viaggi", "directory": "foto/viaggi",
+                 "groups": [{"name": "nuovo", "gid": 3101, "permission": "read"},
+                            {"name": "ospiti", "gid": 3102, "permission": "read"}]},
+                {"name": "Altre", "directory": "foto2", "groups": []},
+            ]})
+        click("#share-permissions-reload")
+        eventually(lambda: "Export NFS verificato" in publications())
+        set_value("#share-permissions-path", "foto/viaggi")
+        report = publications()
+        assert all(text in report for text in (
+            "data · Tramite la radice", "Utenti · lore (Sola lettura)", "Foto · Tramite foto",
+            "nuovo (Lettura e scrittura)", "Viaggi · Diretta", "nuovo (Sola lettura)", "ospiti (Sola lettura)",
+            "Sola lettura · 10.0.2.15", "Export NFS verificato · 10.0.2.16 · Lettura e scrittura")), report
+        assert "Altre" not in report
+        set_value("#share-permissions-path", "foto2")
+        assert "Altre · Diretta" in publications() and "Foto · Tramite" not in publications()
+        set_value("#share-permissions-path", "foto/../foto2")
+        assert "percorso relativo valido" in publications()
+        set_value("#share-permissions-path", "foto/viaggi")
+        click('button[data-share-edit="edit"]')
+        set_value("#share-permissions-group-3101", "read")
+        impact = run("return document.querySelector('#share-permissions-impact').textContent")
+        assert "ridotti o rimossi per nuovo" in impact and "riavvia Samba" in impact and "10.0.2.16" in impact
+        click("#share-permissions-cancel")
+        run("document.querySelectorAll('button[data-share-edit=remove]')[1].click()")
+        impact = run("return document.querySelector('#share-permissions-impact').textContent")
+        assert "Foto, data" in impact and "Altre," not in impact and "NFS restano invariate" in impact
+        click("#share-permissions-cancel")
+        Fixture.config.update({"writable": False, "mount": "read-only", "samba": "stopped"})
+        Fixture.config["nfs"]["active"] = "stopped"
+        click("#share-permissions-reload")
+        eventually(lambda: "NFS fermo" in publications())
+        assert "Volume dati · Sola lettura" in publications() and "Lettura e scrittura · 10.0.2.16" in publications()
+        Fixture.config.update({"mount": "unknown", "samba": "unknown", "access_revision": "2" * 64})
+        Fixture.config["nfs"].update({"active": "unknown", "read_client": None})
+        click("#share-permissions-reload")
+        eventually(lambda: "Stato dell’export NFS sconosciuto" in publications())
+        assert "Volume dati · Stato sconosciuto" in publications() and "individuali sconosciuti" in publications()
+        assert "Sola lettura · Sconosciuto" in publications() and "NFS fermo" not in publications()
+        assert len(Fixture.calls) == calls and Fixture.folder_reads == reads
+        run("document.dispatchEvent(new CustomEvent('revival-view', {detail: {view:'share-permissions', administrator:false}}))")
+        assert publications() == ""
     finally:
         browser_request(driver, path, method="DELETE")
 
@@ -263,4 +318,5 @@ if __name__ == "__main__":
             finally:
                 process.terminate()
                 server.shutdown()
-    print("PASS Firefox primary and folder permissions, SMB encryption overlap, nested directory retry and focus, stale groups, and revision conflict")
+    print("PASS Firefox folder permissions, SMB inheritance and revocation, NFS configured/active/unknown, "
+          "nested directory retry, stale groups, and revision conflict")

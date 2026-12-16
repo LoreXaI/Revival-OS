@@ -66,6 +66,7 @@ else
     [ ! -e "$runtime/stopping" ] || exit 0
 fi
 
+coverage_needed=no coverage_ready=no storage_locked=no
 last=null missed=null next=null next_job=null deadline=null queue=
 legacy_job= legacy_result= legacy_time=0 legacy_sectors=- missed_job= missed_time=0 missed_deadline=0 extra=
 active_job= active_due=0 render_plans=no clock_ready=no retry_delay=1800 raid_retry_delay=86400
@@ -179,7 +180,11 @@ finish() {
         case "$result" in
             passed|failed|mismatch)
                 p_verified=$result p_verified_time=$stamp p_verified_due=$due p_verified_sectors=$sectors
-                if [ "$result" = passed ]; then p_success=$stamp; clear_pending; fi
+                if [ "$result" = passed ]; then
+                    p_success=$stamp
+                    clear_pending
+                    record_coverage
+                fi
                 ;;
             interrupted|unverified)
                 next_retry_at=$((uptime + retry_delay))
@@ -223,6 +228,44 @@ topology() {
 same_topology() {
     topology && [ "$array_id:$disk_id0:$disk_id1" = "$current_array:$id0:$id1" ]
 }
+coverage_snapshot() {
+    local disk_identifiers identity_separator generation uuid digest
+    topology || return 1
+    generation=$current_array:$id0:$id1
+    identity_separator=$(printf '\t')
+    disk_identifiers=$(disk_identities "$sys"/block/sd*) || return 1
+    coverage_first=$(disk_identity "$sys/block/${disk0##*/}") &&
+        coverage_second=$(disk_identity "$sys/block/${disk1##*/}") &&
+        [ "$coverage_first" != "$coverage_second" ] || return 1
+    uuid=$(read_attribute "$md/uuid" | tr -d ':-' | tr A-F a-f)
+    topology && [ "$generation" = "$current_array:$id0:$id1" ] || return 1
+    coverage_md=-
+    case "$uuid" in *[!0-9a-f]*|00000000000000000000000000000000) return 0 ;; esac
+    if [ "${#uuid}" = 32 ]; then
+        digest=$(printf '%s %s %s' "$uuid" "$coverage_first" "$coverage_second" | sha256sum) || return 1
+        coverage_md=${digest%% *}
+    fi
+}
+
+# Stage before write_plan() so its existing sync covers both files. The
+# scheduler and rollback images use the unchanged v1 plan alone. A missing
+# or interrupted receipt can only make the display less certain.
+record_coverage() {
+    local first second
+    [ "$old_boot" = "$boot" ] && coverage_snapshot &&
+        [ "$array_id:$disk_id0:$disk_id1" = "$current_array:$id0:$id1" ] || return 0
+    coverage_ready=yes
+    if [ "$job" = raid-check ]; then
+        [ "$coverage_md" != - ] || return 0
+        first=$coverage_md second=-
+    else
+        first=$coverage_first second=$coverage_second
+    fi
+    if save_line "$journal/coverage-$job" "1 $p_finished $p_verified_due $p_verified_time $first $second"; then
+        coverage_needed=yes
+    fi
+}
+
 array_writable() {
     case "$(read_attribute "$md/array_state")" in clean|active|active-idle) ;; *) return 1 ;; esac
     # Mount and superblock flags can differ. An ext4 shutdown can also
@@ -1009,6 +1052,7 @@ plan_job() {
     local name=$1 previous boundary source alerts=0 new_due
     job_policy "$name"
     load_plan "$name" || return 1
+    if [ "$p_verified" = passed ] && [ -f "$journal/coverage-$name" ]; then coverage_needed=yes; fi
     previous=$(plan_line)
     if [ "$p_schedule" = unknown ]; then migrate_plan "$name" || return 1; fi
     if [ "$clock_ready" = yes ]; then
@@ -1142,6 +1186,31 @@ render_active_progress() {
         printf null
     fi
 }
+render_coverage() {
+    local file=$journal/coverage-$1 version attempt verified_due verified_time key0 key1 extra
+    local first=false second=false
+    if [ "$coverage_ready" != yes ] || [ "$p_verified" != passed ] || [ "$p_finished" = - ] ||
+        [ "$p_verified_time" != "$p_success" ] || [ "$p_success" = 0 ] || ! private_file "$file" ||
+        ! read -r version attempt verified_due verified_time key0 key1 extra < "$file" ||
+        [ "$version:$attempt:$verified_due:$verified_time:$extra" != "1:$p_finished:$p_verified_due:$p_verified_time:" ] ||
+        [ "${#key0}" != 64 ]; then
+        printf null
+        return
+    fi
+    case "$key0" in *[!0-9a-f]*) printf null; return ;; esac
+    if [ "$1" = raid-check ]; then
+        if [ "$coverage_md" = - ] || [ "$key1" != - ]; then printf null
+        elif [ "$key0" = "$coverage_md" ]; then printf true
+        else printf false; fi
+    elif [ "${#key1}" != 64 ] || [ "$key0" = "$key1" ]; then
+        printf null
+    else
+        case "$key1" in *[!0-9a-f]*) printf null; return ;; esac
+        case "$coverage_first" in "$key0"|"$key1") first=true ;; esac
+        case "$coverage_second" in "$key0"|"$key1") second=true ;; esac
+        printf '[%s,%s]' "$first" "$second"
+    fi
+}
 render_job() {
     local name=$1 status=$2 owner=${3:-} guard=${4:-} mode=scheduled why=null preferred=null overdue_at=null overdue=false
     local retry=null appointment progress=null members=null last_attempt last_verified first second active_member=- admission_json=null
@@ -1214,9 +1283,9 @@ render_job() {
             members=$(printf '[%s,%s]' "$(json_member "$first")" "$(json_member "$second")")
         fi
     fi
-    printf '{"job":"%s","enabled":%s,"state":"%s","reason":%s,"due":%s,"preferred_until":%s,"overdue_at":%s,"overdue":%s,"admission":%s,"next_appointment":%s,"next_retry":%s,"last_attempt":%s,"last_verified":%s,"last_success":%s,"progress":%s,"members":%s}' \
+    printf '{"job":"%s","enabled":%s,"state":"%s","reason":%s,"due":%s,"preferred_until":%s,"overdue_at":%s,"overdue":%s,"admission":%s,"next_appointment":%s,"next_retry":%s,"last_attempt":%s,"last_verified":%s,"last_success":%s,"progress":%s,"members":%s,"current_coverage":%s}' \
         "$name" "$enabled" "$mode" "$why" "$(json_time "$p_due")" "$preferred" "$overdue_at" "$overdue" "$admission_json" \
-        "$appointment" "$retry" "$last_attempt" "$last_verified" "$(json_time "$p_success")" "$progress" "$members"
+        "$appointment" "$retry" "$last_attempt" "$last_verified" "$(json_time "$p_success")" "$progress" "$members" "$(render_coverage "$name")"
 }
 json_member() {
     if [ "$1" = - ]; then printf null; else printf '"%s"' "$1"; fi
@@ -1225,6 +1294,15 @@ render_jobs() {
     local name row
     jobs_json=
     [ "$render_plans" = yes ] || return 0
+    # A busy inventory leaves coverage unknown. Never wait for the storage
+    # lock, read ATA, or start a job to refresh this display-only information.
+    if [ "$coverage_needed" = yes ] && [ ! -e "$hold" ] && [ ! -L "$hold" ]; then
+        if [ "$storage_locked" != yes ]; then
+            exec 9>"$run/revival-raid-startup.lock"
+            if flock -sn 9; then storage_locked=yes; fi
+        fi
+        if [ "$storage_locked" = yes ] && [ "$coverage_ready" != yes ] && coverage_snapshot; then coverage_ready=yes; fi
+    fi
     for name in smart-short smart-long raid-check; do
         row=$(render_job "$name" "$@") || return 1
         jobs_json="${jobs_json:+$jobs_json,}$row"
@@ -1297,6 +1375,7 @@ lock_storage() {
         sleep 1
         waited=$((waited + 1))
     done
+    storage_locked=yes
     # Keep quiet-window and attempt timing aligned with delayed lock entry.
     if [ "$action" != stop ] && [ "$waited" -gt 0 ]; then
         if ! read -r elapsed idle_time < "$proc/uptime" || ! number "${elapsed%%.*}" ||

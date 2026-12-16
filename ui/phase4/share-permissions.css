@@ -46,6 +46,9 @@
   margin-block: 14px;
 }
 #share-permissions .share-permissions-pair :is(input, select) { width: 100%; min-width: 0; }
+#share-permissions-publications p { margin-block: 8px; overflow-wrap: anywhere; }
+#share-permissions-publications ul { margin-block: 8px; padding-inline-start: 1.25rem; }
+#share-permissions-publications li { margin-block: 4px; overflow-wrap: anywhere; }
 #share-permissions-location-fields[hidden] { display: none; }
 #share-permissions-browse { margin-top: 6px; }
 #share-permissions-folder-browser { margin-block: 12px; padding: 8px; border: 1px solid var(--line); }

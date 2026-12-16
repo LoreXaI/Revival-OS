@@ -12,6 +12,7 @@ DISK_ID = "a" * 64
 SECOND_ID = "b" * 64
 PRIMARY = "/srv/revival/data"
 EXTRA = "/srv/revival/volumes/2e2f1e4e-9ef7-4240-aaf3-4fdb2ad359f8"
+OTHER = "/srv/revival/volumes/2e2f1e4e-9ef7-4240-aaf3-4fdb2ad359f9"
 
 
 class Fixture:
@@ -137,12 +138,73 @@ def scenarios(f):
     print("PASS MD redundancy, simultaneous SMART failures, capacity, readonly, fan fault, stale readings, replacement and confirmed shutdown gate")
 
 
+def volume_capacity(f):
+    f.array("md72", "raid6", 4, 0, "9:72", ["sdd1", "sde1"])
+    f.array("md73", "raid1", 2, 0, "9:73", ["sdb3", "sdc3"])
+    mounts = (f"30 21 9:17 / {PRIMARY} rw - ext4 /dev/md17 rw\n"
+              f"31 21 9:72 / {EXTRA} rw - ext4 /dev/md72 rw\n"
+              f"32 21 9:73 / {OTHER} rw - ext4 /dev/md73 rw\n")
+    f.write("proc/self/mountinfo", mounts)
+    history = "run/revival-storage-protection/history"
+    f.evaluate(499, [])
+
+    def sample(now, used):
+        path = f.path / history
+        data = json.loads(path.read_text()) if path.exists() else {}
+        data["capacity_warning"] = 90
+        for mount, mid, percent in ((EXTRA, 31, used), (OTHER, 32, 63)):
+            data[mount] = dict(data.get(mount, {}), sequence=90, mount_id=mid, sampled=now, used=percent)
+        f.write(history, json.dumps(data) + "\n", 0o600)
+        return f.evaluate(now, [f.disk(now), f.disk(now, index=1)])
+
+    def volume(data, mount):
+        return next(v for v in data["volumes"] if v["mountpoint"] == mount)
+
+    for now, used, level, code in ((500, 89, "normal", None), (600, 90, "warning", "space-low"),
+                                   (700, 89, "warning", "space-low"), (800, 88, "normal", None),
+                                   (900, 99, "critical", "volume-full")):
+        data, flags, alert = sample(now, used)
+        assert volume(data, EXTRA)["space"] == level, data
+        assert volume(data, OTHER)["space"] == "normal", data
+        assert data["reason"] == code and data["reason_volume"] == (EXTRA if code else None), data
+        assert flags == (["0", "1", "0", "0", "0"] if level == "critical" else ["0"] * 5), flags
+        assert not alert or alert[3] == code, alert
+
+    data, flags, _ = f.evaluate(4510, [f.disk(4510)])
+    assert volume(data, EXTRA)["space"] is None and volume(data, EXTRA)["used_percent"] is None, data
+    assert data["reason"] is None and flags == ["0"] * 5, (data, flags)
+
+    sample(4520, 99)
+    f.write("proc/self/mountinfo", "\n".join(line for line in mounts.splitlines() if EXTRA not in line) + "\n")
+    data, _, _ = f.evaluate(4530, [f.disk(4530)])
+    assert data["reason"] is None, data
+    f.write("proc/self/mountinfo", mounts.replace("31 21", "33 21"))
+    data, _, _ = f.evaluate(4540, [f.disk(4540)])
+    assert volume(data, EXTRA)["space"] is None, data
+
+    f.write("proc/self/mountinfo", mounts)
+    sample(4550, 99)
+    f.write("sys/class/block/md72/diskseq", "91\n")
+    data, _, _ = f.evaluate(4560, [f.disk(4560)])
+    assert volume(data, EXTRA)["space"] is None and volume(data, OTHER)["space"] == "normal", data
+    assert data["reason"] is None, data
+
+    f.write("sys/class/block/md72/diskseq", "90\n")
+    sample(4570, 99)
+    data, flags, _ = f.evaluate(4580, [f.disk(4580, temp="64")])
+    assert data["reason"] == "heat" and data["reason_volume"] is None and flags[0] == "1", (data, flags)
+    assert volume(data, EXTRA)["space"] == "critical", data
+    print("PASS independent capacity episodes, hysteresis, stale samples, mount and device generations, and thermal priority")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", nargs=argparse.REMAINDER)
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="revival-protection-") as directory:
         scenarios(Fixture(directory, args.command))
+    with tempfile.TemporaryDirectory(prefix="revival-capacity-") as directory:
+        volume_capacity(Fixture(directory, args.command))
 
 
 if __name__ == "__main__":

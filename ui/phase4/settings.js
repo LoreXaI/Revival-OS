@@ -1728,6 +1728,12 @@ async function configurationRequest(domain, action, body) {
   const volumes = document.querySelector("#layout-registered-volumes");
   const recoverySection = document.querySelector("#layout-recovery");
   const recoveries = document.querySelector("#layout-recoveries");
+  const replacementHelp = document.querySelector("#layout-replacement-help");
+  const replacementTrigger = document.querySelector("#layout-replacement-help-open");
+  replacementTrigger.addEventListener("click", () => {
+    replacementTrigger.focus({preventScroll: true});
+    replacementHelp.showModal();
+  });
   const inventory = document.querySelector("#layout-disks");
   const inspection = document.querySelector("#layout-inspection");
   const existing = document.querySelector("#layout-existing");
@@ -2311,6 +2317,7 @@ async function configurationRequest(domain, action, body) {
     partitions.replaceChildren();
     volumeName.value = "";
     if (volumeFormatDialog.open) volumeFormatDialog.close();
+    if (replacementHelp.open) replacementHelp.close();
     renderJob(null);
   }
 
@@ -2388,6 +2395,7 @@ async function configurationRequest(domain, action, body) {
       arrayIdentity.test(row.array_uuid ?? "") && typeof row.level === "string" &&
       (row.assemble === true || row.replace === true || row.reconcile === true || row.replacement_pending === true)) : [];
     recoverySection.hidden = records.length === 0;
+    replacementTrigger.hidden = !records.some(row => row.replace === true);
     recoveries.replaceChildren(...records.map(row => renderRecovery(row, activeJob)));
     raidInventory.hidden = (activeJob && !recoveryActions.has(data.job?.mode)) || !Array.isArray(data.arrays);
     const openArrays = new Set(Array.from(arrays.querySelectorAll("details[open]"), item => item.dataset.array));
@@ -2737,6 +2745,7 @@ async function configurationRequest(domain, action, body) {
     clearTimeout(jobTimer);
     if (!active) reading?.abort();
     if (volumeFormatDialog.open) volumeFormatDialog.close();
+    if (replacementHelp.open) replacementHelp.close();
     dropPlan();
     if (active) request();
   });
@@ -2747,6 +2756,7 @@ async function configurationRequest(domain, action, body) {
       clearTimeout(jobTimer);
       reading?.abort();
       if (volumeFormatDialog.open) volumeFormatDialog.close();
+      if (replacementHelp.open) replacementHelp.close();
       dropPlan();
       updateControls();
     } else request();
@@ -4569,6 +4579,10 @@ async function configurationRequest(domain, action, body) {
   const progress = document.querySelector("#system-update-progress");
   const arm = document.querySelector("#system-update-arm");
   const cancel = document.querySelector("#system-update-cancel");
+  const images = document.querySelector("#system-update-images");
+  const recheck = document.querySelector("#system-update-recheck");
+  const services = document.querySelector("#system-update-services");
+  const results = document.querySelector("#system-update-results");
   const release = document.querySelector("#apps-release");
   const rootMode = document.querySelector("#apps-root");
   const systemReload = document.querySelector("#apps-system-refresh");
@@ -4584,18 +4598,22 @@ async function configurationRequest(domain, action, body) {
     installed: "Aggiornamento installato e riletto.",
     "rolled-back": "Versione precedente ripristinata e riletta.",
     verification_failed: "Verifica fallita. La root corrente è ancora in uso.",
-    shutdown_failed: "L’arresto ordinato ha restituito un errore. Verifica lo stato del NAS.",
+    shutdown_failed: "Riavvio rifiutato, richiesta rimossa. Controlla lo stato del NAS, elimina la preparazione e ripeti la verifica.",
     shutdown_failed_armed: "Arresto incompleto. La richiesta è ancora salvata e può partire al prossimo riavvio.",
   };
   const errors = {
-    state_space_insufficient: "Spazio insufficiente per verificare le due versioni sulla partizione di stato.",
+    state_space_insufficient: "Spazio insufficiente sulla partizione di stato. Libera spazio e ricontrolla i requisiti.",
+    verified_state_unavailable: "Partizione di stato non verificata. Ripristina il montaggio e ricontrolla i requisiti.",
+    state_unavailable: "Partizione di stato non accessibile. Controlla il montaggio e riprova.",
+    update_not_verified: "Preparazione incompleta o modificata. Eliminala e verifica di nuovo il pacchetto.",
+    update_busy: "Operazione in corso. Attendi e ricontrolla i requisiti.",
     update_present: "Elimina la preparazione precedente prima di caricare un nuovo aggiornamento.",
     upload_offset_conflict: "Il caricamento è stato interrotto. Elimina la preparazione e riprova.",
     maintenance_boot_unavailable: "L’ambiente di soccorso installato richiede l’abilitazione della manutenzione.",
     samba_state_incompatible: "La versione selezionata o quella di ripristino richiede una configurazione Samba compatibile. Controlla la policy in Permessi per cartella prima di riavviare.",
     samba_legacy_paths_unavailable: "La versione selezionata o quella di ripristino richiede che tutte le cartelle pubblicate da Samba siano disponibili. Controlla i percorsi in Permessi per cartella.",
     samba_state_busy: "È in corso una modifica allo stato del NAS. Attendi che termini e riprova.",
-    samba_state_unavailable: "Impossibile verificare il formato dei permessi Samba.",
+    samba_state_unavailable: "Impossibile leggere i permessi Samba. Verifica le condivisioni e riprova.",
     update_state_formats_unavailable: "Ricarica il pacchetto per verificare la compatibilità delle due immagini con lo stato del NAS.",
   };
   let state;
@@ -4604,6 +4622,7 @@ async function configurationRequest(domain, action, body) {
   let timer;
   let rebootDeadline;
   let reading;
+  let serviceReading;
   let systemReading;
   let systemReadAt = -Infinity;
   let systemInvalidatedAt = -Infinity;
@@ -4680,8 +4699,87 @@ async function configurationRequest(domain, action, body) {
       body, undefined, position === undefined ? {} : {"X-Revival-Update": position});
   }
 
+  function stopServiceRead() {
+    serviceReading?.abort();
+    results.hidden = true;
+    results.replaceChildren();
+  }
+
+  // One bounded, serial snapshot. These observations never release the rescue latch.
+  services.addEventListener("click", async () => {
+    const dashboard = window.revivalDashboard;
+    if (busy || serviceReading || !active || !dashboard.canRead() || services.hidden) return;
+    const controller = serviceReading = new AbortController();
+    const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(20000)]);
+    services.disabled = true;
+    results.hidden = false;
+    results.replaceChildren();
+    function line(text) {
+      const row = document.createElement("li");
+      row.textContent = text;
+      results.append(row);
+    }
+    function service(name, expected, running) {
+      const condition = running === true ? "attivo" : running === false ? "non attivo" : "stato non disponibile";
+      const policy = expected === true ? "avvio previsto" : expected === false ?
+        "avvio automatico disabilitato" : "avvio da verificare";
+      line(name + " · " + policy + " · " + condition);
+    }
+    async function read(path) {
+      signal.throwIfAborted();
+      try {
+        return await dashboard.request(path, undefined, signal);
+      } catch (error) {
+        if (error.status === 401 || error.status === 403 || signal.aborted) throw error;
+        return null;
+      }
+    }
+    line("Controllo in corso…");
+    try {
+      const receipt = await read("/api/system-update");
+      if (!receipt || receipt.token !== state.token || receipt.phase !== state.phase) {
+        if (receipt) render(receipt);
+        else results.firstChild.textContent = "Stato non disponibile. Riprova.";
+        return;
+      }
+      const confirmed = {ssh: "SSH", dashboard: "pannello"}[receipt.confirmed_by];
+      line("Pannello raggiungibile" + (confirmed ? " · avvio confermato via " + confirmed : ""));
+      const sample = await read("/api/telemetry");
+      const mounts = Array.isArray(sample?.mounts) ? sample.mounts : null;
+      const volume = mounts?.find(item => item?.name === "/srv/revival/data");
+      line("Volume dati · " + (!mounts ? "stato non disponibile" : !volume ? "non montato" :
+        volume.readonly === true ? "sola lettura" : volume.readonly === false ? "lettura e scrittura" : "montato"));
+      const remote = await read("/api/remote");
+      service("SSH", remote?.ssh?.enabled, remote?.ssh?.active);
+      if (remote?.sftp?.supported) service("SFTP amministrativo", remote.sftp.enabled, remote.sftp.active);
+      for (const [id, name] of [["smb", "Samba"], ["nfs", "NFS"], ["rtorrent", "rTorrent"]]) {
+        const expected = id === "smb" ? receipt.smb_autostart :
+          (await read("/api/config?domain=" + id))?.effective?.autostart;
+        const status = (await read("/api/admin?service=" + id))?.result;
+        service(name, expected, status === "ok" ? true : status === "not-ready" ? false : null);
+      }
+      for (const [id, name] of [["media", "Revival Media"], ["amule", "aMule"]]) {
+        if (id === "media" && document.body.dataset.mediaRuntime !== "yes") continue;
+        const app = await read("/api/" + id + "?action=" + (id === "media" ? "status" : "summary"));
+        if (app?.installed !== false) service(name, app?.enabled && app.autostart, app?.running);
+      }
+      results.firstChild.textContent = "Stato al momento della lettura. Ripeti il controllo se il volume si monta in ritardo.";
+    } catch {
+      if (!controller.signal.aborted && results.firstChild)
+        results.firstChild.textContent = "Lettura interrotta. Riprova.";
+    } finally {
+      serviceReading = undefined;
+      services.disabled = busy;
+    }
+  });
+
+  function problemText(error) {
+    return Object.hasOwn(errors, error.message) ? errors[error.message] : error.message;
+  }
+
   function render(next) {
     const lastPhase = state?.phase;
+    if (state?.token !== next.token || lastPhase !== next.phase) stopServiceRead();
     state = next;
     const {capable, phase, bytes, total} = state;
     if (lastPhase && lastPhase !== phase && ["installed", "rolled-back"].includes(phase)) {
@@ -4698,12 +4796,25 @@ async function configurationRequest(domain, action, body) {
       progress.max = total;
       progress.value = bytes;
     }
-    arm.hidden = !capable || phase !== "ready";
+    const finished = ["installed", "rolled-back"].includes(phase);
+    const blocked = !capable || Boolean(state.blocker);
+    arm.hidden = blocked || phase !== "ready";
+    recheck.hidden = capable && !["empty", "ready"].includes(phase);
+    services.hidden = !finished;
+    services.disabled = busy || Boolean(serviceReading);
+    const pair = state.images;
+    images.hidden = !pair;
+    images.textContent = pair ? "Kernel " + pair.kernel + " · SHA-256 (prefissi) · In uso " +
+      (pair.current || "non verificata") + " · Candidata " + pair.candidate + " · Ripristino " + pair.rollback : "";
     cancel.hidden = !capable || ["empty", "verifying", "held", "armed", "trial", "shutdown_failed_armed"].includes(phase);
     cancel.textContent = ["installed", "rolled-back"].includes(phase) ?
       "Prepara un altro aggiornamento" : "Elimina la preparazione";
     for (const control of [...form.elements, arm, cancel]) control.disabled = busy;
+    recheck.disabled = busy;
+    if (blocked) for (const control of form.elements) control.disabled = true;
     message.textContent = capable ? labels[phase] ?? "" : errors.maintenance_boot_unavailable;
+    if (blocked && ["empty", "ready"].includes(phase))
+      message.textContent = errors[state.blocker] ?? errors.maintenance_boot_unavailable;
     clearTimeout(timer);
     if (capable && active && window.revivalDashboard.canRead() &&
         (phase === "verifying" || Date.now() < rebootDeadline))
@@ -4725,8 +4836,12 @@ async function configurationRequest(domain, action, body) {
       } else if (Date.now() < rebootDeadline && window.revivalDashboard.canRead()) {
         timer = setTimeout(refresh, 3000);
       } else {
+        arm.hidden = form.hidden = cancel.hidden = services.hidden = true;
+        images.hidden = true;
+        stopServiceRead();
+        recheck.hidden = false;
         message.textContent = state?.phase === "armed" ?
-          "Il pannello è ancora irraggiungibile. Lo stato dell’aggiornamento è disponibile nel soccorso SSH." : error.message;
+          "Il pannello è ancora irraggiungibile. Lo stato dell’aggiornamento è disponibile nel soccorso SSH." : problemText(error);
       }
     } finally {
       reading = undefined;
@@ -4737,6 +4852,7 @@ async function configurationRequest(domain, action, body) {
   function suspendRead() {
     clearTimeout(timer);
     reading?.abort();
+    stopServiceRead();
   }
 
   async function run(action) {
@@ -4748,7 +4864,8 @@ async function configurationRequest(domain, action, body) {
     try {
       await action();
     } catch (error) {
-      problem = Object.hasOwn(errors, error.message) ? errors[error.message] : error.message;
+      problem = problemText(error);
+      if (state.phase === "ready") state.blocker = error.message;
     } finally {
       busy = false;
       render(state);
@@ -4756,11 +4873,17 @@ async function configurationRequest(domain, action, body) {
     }
   }
 
+  recheck.addEventListener("click", refresh);
   form.addEventListener("submit", event => {
     event.preventDefault();
     const selected = file.files[0];
     if (!selected || !selected.size || selected.size > state.limit) {
       message.textContent = "Seleziona un file SWUpdate di massimo " + state.limit / 1048576 + " MiB.";
+      return;
+    }
+    const required = Math.ceil(selected.size * 2 / 1024) + 16384;
+    if (Number.isSafeInteger(state.available_kib) && required > state.available_kib) {
+      message.textContent = errors.state_space_insufficient + " Servono " + Math.ceil(required / 1024) + " MiB.";
       return;
     }
     run(async () => {
@@ -4777,7 +4900,7 @@ async function configurationRequest(domain, action, body) {
     });
   });
   arm.addEventListener("click", () => {
-    if (window.confirm("Fermare i servizi e riavviare il NAS per installare l’aggiornamento verificato?"))
+    if (!arm.hidden && window.confirm("Fermare i servizi e riavviare il NAS per installare l’aggiornamento verificato?"))
       run(async () => render(await request("arm", {token: state.token})));
   });
   cancel.addEventListener("click", () => {

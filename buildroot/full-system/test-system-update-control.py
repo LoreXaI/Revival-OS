@@ -5,6 +5,7 @@ import fcntl
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 import time
@@ -22,6 +23,9 @@ def exercise(work):
     state, run = work / "state", work / "run"
     cap, key, helper, power = (work / name for name in ("support", "public", "helper", "power"))
     check, update = work / "check", work / "update"
+    readback = work / "readback"
+    receipt = "6.12.119-rc25 " + "a" * 64 + " " + "b" * 64
+    readback.touch(mode=0o600)
     trial, remote = work / "trial", work / "remote"
     access, required, formats = (work / name for name in ("access", "required", "formats"))
     state.mkdir()
@@ -30,6 +34,9 @@ def exercise(work):
     key.write_text("test public key\n")
     executable(check, f'[ "$1" = require ] && [ ! -e "{work}/unmounted" ]\n')
     executable(helper, '[ "$1" = prepare ]\n[ "$(cat "$2")" = verified ]\n'
+                       'head -c 64 /dev/zero >"$3/release.sig"\n'
+                       'printf payload >"$3/candidate.ext4.gz"\nprintf old >"$3/rollback.ext4.gz"\n'
+                       f'printf "REVIVAL_IMAGES {receipt}\\n"\n'
                        f'printf payload >"$3/release.json"\nprintf "REVIVAL_SAMBA_FORMATS %s\\n" "$(cat "{formats}")"\n')
     executable(access, f'[ "$1" = --state-format-locked ] && [ "$2" = 7 ]\n'
                        f'if flock -xn "{state}" true; then exit 1; fi\ncat "{required}"\n')
@@ -42,6 +49,7 @@ def exercise(work):
         "/var/lib/revival-state": state,
         "/run/revival-system-update": run,
         "/dev/.revival-usb-maintenance-supported": cap,
+        "/dev/.revival-usb-maintenance-images": readback,
         "/dev/.revival-usb-maintenance-trial": trial,
         "/etc/revival/usb-release-signers.pem": key,
         "/etc/revival/app-signers.pem": key,
@@ -55,6 +63,9 @@ def exercise(work):
     source = source.replace('[ "$(id -u)" = 0 ]', 'true')
     source = source.replace("= 0:0:700", f"= {os.geteuid()}:{os.getegid()}:700")
     source = source.replace("= 0:0:600:1", f"= {os.geteuid()}:{os.getegid()}:600:1")
+    space = work / "free"
+    space.write_text("250000\n")
+    source = source.replace('df -Pk "$state"', f'(echo head; echo "dev 0 0 $(cat {space})")')
     executable(update, source)
 
     def call(*args, expected=0, data=None):
@@ -84,6 +95,11 @@ def exercise(work):
     cap.chmod(0o644)
     assert not call("status")["capable"]
     cap.chmod(0o600)
+    space.write_text("16384\n")
+    assert call("status")["available_kib"] == 16384
+    assert call("begin", "8", expected=4)["error"] == "state_space_insufficient"
+    assert not (marker.parent / "ticket").exists()
+    space.write_text("250000\n")
     assert call("begin", "100663297", expected=2)["error"] == "invalid_size"
     token = call("begin", "8")["token"]
     assert call("append", token, "1", expected=3, data=b"veri")["error"] == "upload_offset_conflict"
@@ -94,6 +110,37 @@ def exercise(work):
     assert call("append", token, "4", data=b"fied")["bytes"] == 8
     call("verify", token)
     phase("ready")
+    ready = call("status")
+    assert ready["images"] == {"kernel": "6.12.119-rc25", "current": "b" * 16,
+                               "candidate": "a" * 16, "rollback": "b" * 16}
+    assert not ready["blocker"]
+    for path in ("ready", "images", "bundle/release.json"):
+        entry = marker.parent / path
+        moved = marker.parent / "previous"
+        entry.rename(moved)
+        entry.write_bytes(b"changed")
+        entry.chmod(0o600)
+        invalid = call("status")
+        assert invalid["blocker"] == "update_not_verified" and "images" not in invalid, invalid
+        assert call("arm", token, expected=3)["error"] == "update_not_verified"
+        moved.replace(entry)
+    bundle = marker.parent / "bundle"
+    bundle.rename(work / "old-bundle")
+    shutil.copytree(work / "old-bundle", bundle)
+    assert call("status")["blocker"] == "update_not_verified"
+    assert call("arm", token, expected=3)["error"] == "update_not_verified"
+    bundle.rename(work / "copy")
+    (work / "old-bundle").rename(bundle)
+    images = marker.parent / "images"
+    images.rename(work / "saved")
+    assert call("status")["blocker"] == "update_not_verified"
+    assert call("arm", token, expected=3)["error"] == "update_not_verified"
+    (work / "saved").rename(images)
+    boot = Path("/proc/sys/kernel/random/boot_id").read_text().strip()
+    original = images.read_text()
+    images.write_text(original.replace(boot, "0" * 36))
+    assert call("status")["images"]["current"] == ""
+    images.write_text(original)
     assert not (marker.parent / "upload").exists()
     assert not marker.exists()
     with (run / "lock").open("r+b") as lock:
@@ -101,15 +148,21 @@ def exercise(work):
         assert call("status")["phase"] == "verifying"
         assert call("arm", token, expected=3)["error"] == "update_busy"
     required.write_text("2\n")
+    assert call("status")["blocker"] == "samba_state_incompatible", call("status")
     assert call("arm", token, expected=3)["error"] == "samba_state_incompatible"
     assert not marker.exists() and not (work / "power-called").exists()
     required.write_text("legacy_paths_unavailable\n")
+    assert call("status")["blocker"] == "samba_legacy_paths_unavailable"
     assert call("arm", token, expected=3)["error"] == "samba_legacy_paths_unavailable"
     assert not marker.exists()
     required.write_text("1\n")
     lock = os.open(state, os.O_RDONLY)
     try:
+        fcntl.flock(lock, fcntl.LOCK_SH)
+        assert not call("status")["blocker"]
+        assert call("arm", token, expected=3)["error"] == "samba_state_busy"
         fcntl.flock(lock, fcntl.LOCK_EX)
+        assert call("status")["blocker"] == "samba_state_busy"
         assert call("arm", token, expected=3)["error"] == "samba_state_busy"
     finally:
         os.close(lock)
@@ -159,7 +212,7 @@ def exercise(work):
     (work / "unmounted").unlink()
     assert call("status")["phase"] == "shutdown_failed_armed"
     marker.unlink()
-    assert call("cancel")["phase"] == "empty"
+    assert call("status")["phase"] == "ready"
 
     boot_id = Path("/proc/sys/kernel/random/boot_id").read_bytes()
     hold = marker.parent / "held"
@@ -170,11 +223,45 @@ def exercise(work):
     for path in (hold, staged_trial, trial):
         path.chmod(0o600)
     assert call("status")["phase"] == "trial"
+    assert call("status")["images"]["current"] == ""
+    readback.write_text("install " + receipt + "\n")
+    assert call("status")["images"]["current"] == "a" * 16
     assert call("confirm-boot", expected=4)["error"] == "admin_service_not_ready"
     assert hold.exists()
     (work / "admin-ready").touch()
     assert call("confirm-boot")["phase"] == "installed"
     assert not hold.exists() and not staged_trial.exists() and not trial.exists()
+    assert call("status")["confirmed_by"] == "ssh"
+    assert call("status")["images"]["current"] == "a" * 16
+    (marker.parent / "result").write_text("rolled-back\n")
+    assert call("status")["images"]["current"] == ""
+    readback.write_text("rollback " + receipt + "\n")
+    assert call("status")["images"]["current"] == "b" * 16
+    assert not call("status")["confirmed_by"]
+    readback.unlink()
+    assert call("status")["images"]["current"] == ""
+    images.unlink()
+    legacy = call("status")
+    assert legacy["phase"] == "rolled-back" and "images" not in legacy
+
+    # Legacy verifier and RootFS1 lack image summaries. Existing latch and
+    # confirmation remain usable, without assigning an image to this boot.
+    call("cancel")
+    helper.write_text("\n".join(line for line in helper.read_text().splitlines() if "REVIVAL_IMAGES" not in line) + "\n")
+    token = call("begin", "8")["token"]
+    call("append", token, "0", data=b"verified")
+    call("verify", token)
+    phase("ready")
+    assert not call("status")["blocker"] and "images" not in call("status")
+    assert call("arm", token)["phase"] == "armed"
+    phase("shutdown_failed")
+    hold.write_text("revival-system-update-v1\n")
+    staged_trial.write_bytes(boot_id)
+    trial.write_bytes(boot_id)
+    for path in (hold, staged_trial, trial):
+        path.chmod(0o600)
+    result = call("confirm-boot")
+    assert result["phase"] == "installed" and result["confirmed_by"] == "ssh" and "images" not in result
 
 
 with TemporaryDirectory(prefix="revival-update-controller-") as directory:

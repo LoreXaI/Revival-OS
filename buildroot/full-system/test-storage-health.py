@@ -398,7 +398,8 @@ flock -n '{run_directory}/sample.lock' \
     flock -n '{work}/run/revival-raid-startup.lock' touch '{work}/protection-called'
 """, 0o700)
 
-    def readings(now, epoch, reallocated=2, crc=7, status=0, failed=False, pending=0, uncorrectable=0):
+    def readings(now, epoch, reallocated=2, crc=7, status=0, failed=False, pending=0, uncorrectable=0,
+                 outcome="Completed without error", history=""):
         write(work / "epoch", f"{epoch}\n")
         write(work / "sdd-mode", "healthy\n")
         write(work / "sdd-exit", f"{status}\n")
@@ -412,7 +413,7 @@ flock -n '{run_directory}/sample.lock' \
             f"198 Offline_Uncorrectable 0x0010 200 200 000 Old_age Offline - {uncorrectable}",
             f"199 UDMA_CRC_Error_Count 0x003e 200 200 000 Old_age Always - {crc}",
             "ATA Error Count: 3",
-            "# 1 Extended offline Completed without error       00%     10200         -",
+            f"# 1 Extended offline {outcome}       00%     10200         -{history}",
         ]) + "\n")
         report = sample(now, "thermal")
         return report, next(row for row in report["disks"] if row["name"] == "sdd")
@@ -479,6 +480,24 @@ flock -n '{run_directory}/sample.lock' \
     assert next_pass["diagnostics"]["health"] == "attention" and next_pass["last_smart_state"] == "warning"
     assert not failed_identities.read_text()
 
+    assert "self-test-log-errors" in failed["diagnostics"]["evidence"]
+    for index, (outcome, status, result, evidence, health) in enumerate((
+        ("Reserved", 0, "unknown", None, "good"),
+        ("Reserved", 128, "unknown", "self-test-log-errors", "degrading"),
+        ("Completed: read failure", 128, "failed", "self-test-failed", "degrading"),
+        ("Fatal or unknown error", 128, "incomplete", "self-test-incomplete", "degrading"),
+        ("Interrupted (host reset)", 128, "aborted", "self-test-log-errors", "attention"),
+        ("Completed without error", 128, "passed", "self-test-log-errors", "attention"),
+        ("Completed without error", 0, "passed", "self-test-history", "attention"),
+    )):
+        before = len(command_log())
+        history = "\n# 2 Short offline Completed: read failure 90% 10200 125" if index == 6 else ""
+        _, row = readings(630 + index * 300, 1700001940 + index * 300, status=status, reallocated=0, crc=0,
+                          outcome=outcome, history=history)
+        detail = row["diagnostics"]
+        assert detail["self_test"] == {"result": result, "lifetime_hours": 10200}, detail
+        assert detail["evidence"] == ([evidence] if evidence else []) and detail["health"] == health, detail
+        assert sum(line.endswith("/dev/sdd") for line in command_log()[before:]) == 1
     write(replaced_disk / "diskseq", "30\n")
     write(replaced_disk / "device/wwid", "naa.50014ee201230004\n")
     write(work / "sdd-mode", "standby\n")

@@ -33,7 +33,6 @@ cesa_torrent_default=${REVIVAL_RTORRENT_CESA_DEFAULT:-0}
 cesa_gnutls=${REVIVAL_CESA_GNUTLS:-}
 cesa_skcipher=${REVIVAL_CESA_ALGIF_SKCIPHER:-}
 cesa_samba_manifest=${REVIVAL_CESA_SAMBA_MANIFEST:-}
-release_version=${REVIVAL_RELEASE_VERSION:-1.0-rc1}
 stable=${REVIVAL_STABLE:-0}
 stable_qcontrol=${REVIVAL_STABLE_QCONTROL:-}
 stable_ethtool=${REVIVAL_STABLE_ETHTOOL:-}
@@ -43,6 +42,7 @@ wsdd_binary=${REVIVAL_WSDD2_BINARY:-}
 swupdate_runtime=${REVIVAL_SWUPDATE_RUNTIME:-}
 release_template=${REVIVAL_RELEASE_TEMPLATE:-0}
 here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+release_version=${REVIVAL_RELEASE_VERSION:-$(<"$here/../../VERSION")}
 case "$cesa_torrent_opt_in" in
     0) ;;
     1)

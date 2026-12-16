@@ -14,6 +14,7 @@ WRITER = runpy.run_path(str(HERE / "test-storage-volume-writer-qemu.py"))
 FIXTURE = WRITER["FIXTURE"]
 SHELL, action, plan, confirmed = (WRITER[key] for key in ("SHELL", "action", "plan", "confirmed"))
 MIB = FIXTURE["MIB"]
+MEMBER_SECTORS = 63 * 1024 - 2048
 SERIALS = FIXTURE["SERIALS"]
 DATA_UUID = FIXTURE["DATA_UUID"]
 NEW_SERIAL = "REVIVAL-REPLACEMENT"
@@ -38,6 +39,36 @@ def original_boot(guest):
           f'{SERIALS[0]} {SERIALS[1]} > {STATE}/raid-write) && mdadm --stop /dev/md0')
 
 
+def replacement_limits(guest, uuid):
+    # No request below may write to a candidate, even transiently.
+    def no_writes():
+        SHELL(guest, "awk '$5!=0 || $7!=0 {exit 1}' /sys/block/sd[defg]/stat")
+
+    no_writes()
+    minimum = MEMBER_SECTORS * 512
+    for disk, mode, available in (("/dev/sdd", "prepare-replacement", 30 * MIB),
+                                  ("/dev/sdf", "replace-member", minimum - 512)):
+        refusal = plan(guest, mode, (disk,), expected=4, partition=3, array_uuid=uuid)
+        assert refusal["reason"] == "insufficient_capacity" and refusal["minimum_bytes"] == minimum, refusal
+        assert refusal["available_bytes"] == available and "plan_id" not in refusal, refusal
+    sector = plan(guest, "prepare-replacement", ("/dev/sde",), expected=4, partition=3, array_uuid=uuid)
+    assert sector["reason"] == "logical_sector_mismatch" and sector["required_logical_bytes"] == 512, sector
+    assert sector["candidate_logical_bytes"] == 4096 and "plan_id" not in sector, sector
+    exact = plan(guest, "replace-member", ("/dev/sdg",), partition=3, array_uuid=uuid)
+    assert exact["layout"][0]["size_bytes"] == minimum
+    no_writes()
+    # Re-enumerate the exact-fit disk with the same name and serial but a
+    # fresh kernel generation before submitting the signed plan.
+    SHELL(guest, 'mount -o remount,rw /sys && old=$(cat /sys/block/sdg/diskseq) && '
+          'port=$(basename "$(readlink -f /sys/block/sdg/device)") && echo 1 >/sys/block/sdg/device/delete && '
+          'echo "- - -" >/sys/class/scsi_host/host${port%%:*}/scan && sleep 2 && '
+          'test -b /dev/sdg3 && test "$old" != "$(cat /sys/block/sdg/diskseq)" && mount -o remount,ro /sys')
+    stale = action(guest, "commit", {key: exact[key] for key in ("plan_id", "confirmation")}, expected=3)
+    assert "nuovo piano" in stale["error"], stale
+    no_writes()
+    print("PASS replacement geometry, GPT reservations, exact fit, stale generation and zero writes", flush=True)
+
+
 def restoration_boot(guest):
     SHELL(guest, "dmesg -n 1 && test ! -e /sys/class/block/md0")
     status = action(guest, "status")
@@ -51,6 +82,7 @@ def restoration_boot(guest):
     SHELL(guest, f'test "$(cat {MD}/array_state)" = readonly && test "$(cat {MD}/degraded)" = 1 && '
           "! grep -q ' /srv/revival/data ' /proc/mounts")
     plan(guest, "replace-member", ("/dev/sdb",), expected=2, partition=3, array_uuid=uuid)
+    replacement_limits(guest, uuid)
     proposal = plan(guest, "prepare-replacement", ("/dev/sdc",), partition=3, array_uuid=uuid)
     assert proposal["filesystem"] is None and proposal["partition_table"] == "gpt", proposal
     confirmed(guest, proposal)
@@ -214,7 +246,7 @@ def run(args, work, log):
     ]
     for index in range(2):
         member = work / f"member-{index}.raw"
-        FIXTURE["mbr_disk"](member, 32 * MIB, [(0, 0, 0), (0, 0, 0), (0xfd, 2048, 63 * 1024 - 2048)])
+        FIXTURE["mbr_disk"](member, 32 * MIB, [(0, 0, 0), (0, 0, 0), (0xfd, 2048, MEMBER_SECTORS)])
     blank = work / "replacement.raw"
     with blank.open("xb") as disk:
         disk.truncate(80 * MIB)
@@ -258,7 +290,18 @@ def run(args, work, log):
         for check in (before_add, stop_rebuild, resume_rebuild):
             FIXTURE["boot"](args.qemu, recovered, log, check)
     else:
-        FIXTURE["boot"](args.qemu, recovered, log, restoration_boot)
+        limits = []
+        for index, sectors in enumerate((None, None, MEMBER_SECTORS - 1, MEMBER_SECTORS), start=3):
+            disk = work / f"limit-{index}.raw"
+            with disk.open("xb") as image:
+                image.truncate((32 if index == 3 else 40) * MIB)
+            if sectors:
+                subprocess.run(["sfdisk", "--quiet", str(disk)], text=True, check=True,
+                               input=f"label: gpt\n3 : start=2048, size={sectors}, type=raid\n")
+            limits.extend(device(disk, index, f"REVIVAL-LIMIT-{index}"))
+            if index == 4:
+                limits[-1] += ",logical_block_size=4096,physical_block_size=4096"
+        FIXTURE["boot"](args.qemu, recovered + limits, log, restoration_boot)
     FIXTURE["boot"](args.qemu, recovered, log, final_boot)
 
 

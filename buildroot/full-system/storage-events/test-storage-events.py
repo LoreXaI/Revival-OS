@@ -354,6 +354,15 @@ proc.mkdir()
     assert visible()["acknowledged"]
     active.unlink()
     assert visible() is None
+    call("event", "error", "heat", "Temperature alarm")
+    lcd = (runtime / "lcd-alert").read_bytes()
+    for level, code in (("warning", "volume-space-low"), ("info", "volume-space-recovered"),
+                        ("error", "volume-space-critical")):
+        call("event", level, code, "Volume /srv/revival/volumes/test")
+        assert events()[-1]["code"] == code
+        assert (runtime / "lcd-alert").read_bytes() == lcd
+    write(active, f"v2 112860 warning space-low - {'b' * 32}\n")
+    assert visible()["code"] == "space-low" and visible()["bay"] is None
 
 
 if __name__ == "__main__":

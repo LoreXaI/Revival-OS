@@ -2182,16 +2182,17 @@ static void parse_volume(const struct inventory *inv,json_t *body,struct operati
         parse_format_profile(inv,body,op);
 }
 
-static bool read_probe(const char *const command[],char *reply,size_t limit)
+static int capture_probe(const char *const command[],char *reply,size_t limit)
 {
     int capture=memfd_create("revival-raid-probe",MFD_CLOEXEC);
-    ssize_t size=capture>=0 && run(command,capture,50)==0 ? pread(capture,reply,limit,0) : -1;
+    int result=capture>=0 ? run(command,capture,50) : -1;
+    ssize_t size=result>=0 ? pread(capture,reply,limit,0) : -1;
     if (capture>=0)
         close(capture);
     if (size<=0 || (size_t)size>=limit || memchr(reply,'\0',(size_t)size))
-        return false;
+        return -1;
     reply[size]='\0';
-    return true;
+    return result;
 }
 
 static void parse_rejoin(const struct inventory *inv,json_t *body,struct operation *op)
@@ -2218,7 +2219,7 @@ static void parse_rejoin(const struct inventory *inv,json_t *body,struct operati
     op->md_uuid=requested;
     const char *const command[]={REJOIN_HELPER,"probe",requested,op->recovery_target,NULL};
     char reply[128], extra;
-    if (!read_probe(command,reply,sizeof(reply)))
+    if (capture_probe(command,reply,sizeof(reply))!=0)
         reject(UNAVAILABLE,"Membro originale non disponibile per il reintegro. Verifica dischi e stato del RAID.");
     if (sscanf(reply,"%64s %31s %u %c",op->recovery_fingerprint,op->recovery_member,&op->recovery_slot,&extra)!=3 ||
         !lower_hex(op->recovery_fingerprint,64) || !begins(op->recovery_member,"/dev/sd") ||
@@ -2226,12 +2227,35 @@ static void parse_rejoin(const struct inventory *inv,json_t *body,struct operati
         reject(UNAVAILABLE,"Esito della verifica di reintegro non valido.");
 }
 
-static bool replacement_probe(const struct operation *op,char *fingerprint,unsigned *slot)
+static void replacement_refusal(const struct operation *op,const char *reply)
+{
+    char reason[16], required[21], actual[21], extra, message[200];
+    uint64_t minimum, available;
+    if (sscanf(reply,"%15s %20s %20s %c",reason,required,actual,&extra)!=3 ||
+        !uint_value(required,&minimum) || !uint_value(actual,&available))
+        return;
+    if (equals(reason,"sector") && (minimum==512 || minimum==4096) && minimum!=available &&
+        available==op->disks[0]->logical) {
+        snprintf(message,sizeof(message),"Settori logici diversi. Il RAID richiede %s byte, il ricambio usa %s byte.",required,actual);
+        finish(UNAVAILABLE,json_pack("{s:s,s:s,s:i,s:i}","error",message,"reason","logical_sector_mismatch",
+            "required_logical_bytes",(int)minimum,"candidate_logical_bytes",(int)available));
+    }
+    if (equals(reason,"capacity") && available==op->size && minimum>available && minimum%512==0) {
+        snprintf(message,sizeof(message),"Ricambio troppo piccolo. Servono almeno %s byte, ne sono disponibili %s.",required,actual);
+        finish(UNAVAILABLE,json_pack("{s:s,s:s,s:I,s:I}","error",message,"reason","insufficient_capacity",
+            "minimum_bytes",(json_int_t)minimum,"available_bytes",(json_int_t)available));
+    }
+}
+
+static bool replacement_probe(const struct operation *op,char *fingerprint,unsigned *slot,bool explain)
 {
     const char *const command[]={REPLACE_HELPER,op->mode==PREPARE_REPLACEMENT ? "probe-blank" : "probe",
         op->md_uuid,op->recovery_target,op->recovery_device,NULL};
     char reply[128], extra;
-    return read_probe(command,reply,sizeof(reply)) && sscanf(reply,"%64s %u %c",fingerprint,slot,&extra)==2 &&
+    int result=capture_probe(command,reply,sizeof(reply));
+    if (explain && result==1)
+        replacement_refusal(op,reply);
+    return result==0 && sscanf(reply,"%64s %u %c",fingerprint,slot,&extra)==2 &&
         lower_hex(fingerprint,64) && *slot<CREATE_MAX_MEMBERS;
 }
 
@@ -2285,7 +2309,7 @@ static void parse_recovery(const struct inventory *inv,json_t *body,struct opera
     if (assemble) {
         const char *const command[]={ASSEMBLE_HELPER,"probe",uuid,entry->target,NULL};
         char reply[128], extra;
-        if (!read_probe(command,reply,sizeof(reply)) ||
+        if (capture_probe(command,reply,sizeof(reply))!=0 ||
             sscanf(reply,"%64s %u %u %c",op->recovery_fingerprint,&op->available_members,&op->expected_members,&extra)!=3 ||
             !lower_hex(op->recovery_fingerprint,64) || !op->available_members ||
             op->expected_members>CREATE_MAX_MEMBERS || op->available_members>=op->expected_members)
@@ -2312,8 +2336,8 @@ static void parse_recovery(const struct inventory *inv,json_t *body,struct opera
     snprintf(op->recovery_device,sizeof(op->recovery_device),"/dev/%s",part ? part->name : disk->name);
     if (part)
         snprintf(op->recovery_member,sizeof(op->recovery_member),"/dev/%s",part->name);
-    if (!replacement_probe(op,op->recovery_fingerprint,&op->recovery_slot))
-        reject(UNAVAILABLE,"Il ricambio non è compatibile con il ruolo mancante o il RAID è cambiato.");
+    if (!replacement_probe(op,op->recovery_fingerprint,&op->recovery_slot,true))
+        reject(UNAVAILABLE,"Ricambio o stato del RAID non verificabile. Rileggi lo stato e prepara un nuovo piano.");
 }
 
 static void parse_operation(const struct inventory *inv,json_t *body,struct operation *op)
@@ -3049,7 +3073,7 @@ static bool prepare_replacement(const struct operation *op,int state,json_t *job
 {
     char fingerprint[65];
     unsigned slot;
-    if (!replacement_probe(op,fingerprint,&slot) || !equals(fingerprint,op->recovery_fingerprint) ||
+    if (!replacement_probe(op,fingerprint,&slot,false) || !equals(fingerprint,op->recovery_fingerprint) ||
         slot!=op->recovery_slot || !phase(state,job,"partitioning","Preparazione della partizione di ricambio."))
         return false;
     const struct disk *disk=op->disks[0];

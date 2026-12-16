@@ -158,6 +158,9 @@ if [ "$conflict" = true ]; then exit 3; fi
 if [ "$action" = append ]; then
     case "$severity" in info) priority=notice ;; warning) priority=warning ;; error) priority=err ;; esac
     logger -p "daemon.$priority" -t revival-storage-events -- "$code: $message" || :
+    # Per-volume transitions are kept in history. The protection evaluator
+    # publishes the active alarm with the same ordering as thermal alarms.
+    case "$code" in volume-space-low|volume-space-critical|volume-space-recovered) exit 0 ;; esac
     if [ "$severity" != info ]; then
         stamp=$(uptime_seconds) || exit 0
         atomic_line "$runtime/lcd-alert" v1 "$stamp" "$severity" "$code"

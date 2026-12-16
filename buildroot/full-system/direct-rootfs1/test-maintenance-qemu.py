@@ -110,6 +110,9 @@ printf 'FIXTURE_TRIAL %s\\n' "$trial"
         (seed / "proc").mkdir(exist_ok=True)
         text(seed / "sbin/init", f"""#!/bin/busybox sh
 test "$(/bin/busybox cat /dev/.revival-usb-maintenance-supported)" = revival-system-update-v1 || exit 1
+if test -f /dev/.revival-usb-maintenance-images; then
+    printf 'FIXTURE_IMAGES %s\\n' "$(/bin/busybox cat /dev/.revival-usb-maintenance-images)"
+fi
 {check_trial}
 printf 'FIXTURE_SWITCHED {role}\\n'
 exec /bin/busybox sleep 7200
@@ -152,20 +155,27 @@ def boot(args, ramdisk, disk, log, first, final=None):
     guest = pexpect.spawn(str(args.qemu), argv, encoding="utf-8", codec_errors="replace", timeout=210)
     guest.logfile_read = log
     try:
-        guest.expect_exact(first)
+        if first == "FIXTURE_SWITCHED rollback":
+            assert guest.expect_exact([first, "FIXTURE_IMAGES"]) == 0
+        else:
+            guest.expect_exact(first)
         if final == "manual-rollback":
             guest.expect_exact("# ")
             guest.sendline("/sbin/revival-usb-maintenance rollback")
             guest.expect_exact("REVIVAL_USB_MAINTENANCE rolled-back")
             guest.expect_exact("# ")
             guest.sendline(": >/run/revival-usb-root.request")
+            guest.expect_exact("FIXTURE_IMAGES rollback " + args.receipt)
             guest.expect_exact("FIXTURE_SWITCHED rollback")
         elif final == "trial":
+            guest.expect_exact("FIXTURE_IMAGES install " + args.receipt)
             guest.expect(r"FIXTURE_TRIAL ([0-9a-f-]{36})\r*\n")
             generation = guest.match[1]
             guest.expect_exact("FIXTURE_SWITCHED candidate")
             return generation
         elif final:
+            if final == "FIXTURE_SWITCHED rollback":
+                guest.expect_exact("FIXTURE_IMAGES rollback " + args.receipt)
             guest.expect_exact(final)
     finally:
         guest.close(force=True)
@@ -195,6 +205,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="revival-maintenance-") as temporary, args.log.open("w") as log:
         work = Path(temporary)
         ramdisk, disk, layout, images, state_dir = fixtures(args, work)
+        args.receipt = f"{args.kernel_release} {images['candidate']} {images['rollback']}"
         before = digest(disk)
         boot(args, ramdisk, disk, log, "FIXTURE_SWITCHED rollback")
         assert digest(disk) == before

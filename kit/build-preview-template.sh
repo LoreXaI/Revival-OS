@@ -64,6 +64,5 @@ environment=(
     REVIVAL_AMULE_RUNTIME=1
     REVIVAL_WEB_AUTOSTART=1
     REVIVAL_STABLE=1
-    REVIVAL_RELEASE_VERSION=1.0-stable-rc25
 )
 env "${environment[@]}" bash "$repo/buildroot/full-system/build-ext4-root.sh" "$work/services.cpio.gz" - - "$2" "$modules"

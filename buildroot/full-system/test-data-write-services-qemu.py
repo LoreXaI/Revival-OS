@@ -2,6 +2,7 @@
 """Exercise the SMB/NFS read-write profiles on a disposable ARM RAID1."""
 
 import argparse
+import json
 import os
 from pathlib import Path
 import runpy
@@ -43,7 +44,7 @@ awk -v device="$(cat "$md/dev")" '
 """
 
 
-def overlay(root, work):
+def overlay(root, work, access=None):
     status_fixture = work / "raid-status-fixture"
     status_fixture.write_text(STATUS_FIXTURE, encoding="ascii")
     additions = {
@@ -53,6 +54,8 @@ def overlay(root, work):
         "/etc/init.d/S53revival-nfs": HERE / "S53revival-nfs",
         "/usr/libexec/revival/config/adapters/nfs": HERE / "config/adapters/nfs",
     }
+    if access:
+        additions["/usr/sbin/revival-access"] = access
     commands = []
     for target, source in additions.items():
         inode = subprocess.run(["debugfs", "-R", f"stat {target}", root], check=True, text=True, capture_output=True)
@@ -161,6 +164,14 @@ def check_nfs_autostart(guest):
 
 
 def test_services(guest, console, work, args, port):
+    def publications(mount, samba, active, writer="10.0.2.15"):
+        command = "revival-access shares-view" if args.access else "revival-nfs-read-only inspect"
+        result = json.loads(next(line for line in shell(guest, command).splitlines() if line.startswith("{")))
+        if args.access:
+            assert (result["mount"], result["samba"]) == (mount, samba), result
+            result = result["nfs"]
+        assert result == {"read_client": "10.0.2.15", "write_client": writer, "active": active}, result
+
     shell(guest, "mount -t proc proc /proc && mount -t sysfs sysfs /sys && mount -t tmpfs tmpfs /run && "
           "ip link set lo up && ip link set eth0 up && ip addr add 10.0.2.15/24 dev eth0 && "
           "printf '%s\\n' 'eth0 10.0.2.15 dhcp' >/run/interface && /usr/sbin/revival-state start && "
@@ -187,6 +198,7 @@ def test_services(guest, console, work, args, port):
           "printf '%s\\n' '10.0.2.15 10.0.2.16' >/var/lib/revival-state/nfs-write-client) && "
           "! revival-smb-read-only start && ! revival-nfs-read-only start && ! revival-nfs-read-write start && "
           "! pidof smbd rpcbind")
+    publications("read-write", "stopped", "stopped", None)
     shell(guest, "printf '%s\\n' 10.0.2.15 >/var/lib/revival-state/nfs-write-client && "
           "rm /run/fixture-rw-approved && ! revival-smb-read-write start && ! revival-nfs-read-write start && "
           "touch /run/fixture-rw-approved && umount /srv/revival/data && "
@@ -195,6 +207,22 @@ def test_services(guest, console, work, args, port):
     shell(guest, "/etc/init.d/S53revival-nfs start && ! pidof rpcbind && "
           "revival-smb-read-write start && revival-smb-read-write status && ! revival-smb-read-only status && "
           "revival-nfs-read-write start && revival-nfs-read-write status && ! revival-nfs-read-only status")
+    publications("read-write", "read-write", "read-write")
+    if args.access:
+        cli = json.loads(next(line for line in shell(guest, "revival-access shares-get").splitlines()
+                              if line.startswith("{")))
+        assert "directories" in cli and "samba" not in cli and "nfs" not in cli, cli
+    shell(guest, "exec 7>/run/revival-nfs-read-only/lock && flock -n 7")
+    publications("read-write", "read-write", "unknown")
+    shell(guest, "exec 7>&-")
+    shell(guest, "! su -s /bin/sh revival -c '/usr/sbin/revival-nfs-read-only inspect' >/run/inspect 2>&1 && "
+          "grep -q 'root required' /run/inspect && ! grep -q '10.0.2' /run/inspect")
+    if args.access:
+        shell(guest, "! su -s /bin/sh revival -c '/usr/sbin/revival-access shares-view' >/run/inspect 2>&1 && "
+              "grep -q 'requires_root' /run/inspect && ! grep -q '10.0.2' /run/inspect")
+    shell(guest, "printf '%s\\n' 10.0.2.16 >/var/lib/revival-state/nfs-write-client")
+    publications("read-write", "read-write", "unknown", "10.0.2.16")
+    shell(guest, "printf '%s\\n' 10.0.2.15 >/var/lib/revival-state/nfs-write-client")
     smb_client, sample = check_samba(guest, work, args, port, password)
     shell(guest, f"mkdir /run/client && {NFS_MOUNT} && printf '%s\\n' 'NFS root squash fixture' >/run/client/probe/nfs && "
           "grep -Fxq 'NFS root squash fixture' /srv/revival/data/probe/nfs && "
@@ -203,6 +231,7 @@ def test_services(guest, console, work, args, port):
     check_during_raid_check(guest, work, smb_client, sample)
     shell(guest, "/etc/init.d/S53revival-nfs stop && ! pidof rpcbind rpc.mountd && "
           "test -z \"$(exportfs -s)\"")
+    publications("read-write", "read-write", "stopped")
     shell(guest, "printf '%s\\n' 10.0.2.16 >/var/lib/revival-state/nfs-write-client && revival-nfs-read-write start")
     refused = shell(guest, f"! {NFS_MOUNT} && ! grep -q ' /run/client ' /proc/mounts")
     assert "denied" in refused.lower() or "not permitted" in refused.lower(), refused
@@ -210,11 +239,14 @@ def test_services(guest, console, work, args, port):
           "revival-smb-read-write disable && test -f /var/lib/revival-state/samba/enabled && "
           "test -s /var/lib/revival-state/samba/private/passdb.tdb && "
           "umount /srv/revival/data && mdadm --stop /dev/md0")
+    publications("unmounted", "stopped", "stopped", "10.0.2.16")
 
     shell(guest, "mdadm --assemble --readonly --config=/dev/null /dev/md0 /dev/sdb /dev/sdc && "
           "mount -t ext4 -o ro,noload /dev/md0 /srv/revival/data && "
           "revival-smb-read-only start && revival-smb-read-only status && "
           "revival-nfs-read-only start && revival-nfs-read-only status")
+    publications("read-only", "read-only", "read-only", "10.0.2.16")
+    print("PASS NFS inspection distinguishes malformed, stopped, busy, divergent and verified exports, root only")
     refused = subprocess.run(smb_client + ["-c", f"put {sample} probe/forbidden"], capture_output=True, timeout=30)
     assert refused.returncode != 0 and b"ACCESS_DENIED" in refused.stdout + refused.stderr
     shell(guest, f"{NFS_MOUNT} && grep -Fxq 'NFS root squash fixture' /run/client/probe/nfs && "
@@ -228,6 +260,7 @@ def test_services(guest, console, work, args, port):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--access", type=Path, help="also verify the supplied ARM revival-access shares-view")
     for name in ("root", "state", "kernel", "dtb", "qemu", "qemu-data", "smbclient", "console"):
         parser.add_argument(f"--{name}", type=Path, required=True)
     args = parser.parse_args()
@@ -235,7 +268,7 @@ def main():
         work = Path(folder)
         root, disk = work / "root.ext4", work / "system.raw"
         shutil.copyfile(args.root, root)
-        overlay(root, work)
+        overlay(root, work, args.access)
         release["make_disk"](root, args.state, disk)
         port = release["free_local_port"]()
         command = ["-L", str(args.qemu_data), "-M", "versatilepb", "-cpu", "arm926", "-m", "256", "-nographic",

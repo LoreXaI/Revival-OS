@@ -308,7 +308,12 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
                         ("sync_min", "0"), ("sync_max", "max")):
         write(md / name, value + "\n")
     first = disk(0, "sdb")
-    disk(1, "sdc")
+    second = disk(1, "sdc")
+    original_ids = ("naa.50014ee201230001", "naa.50014ee201230002")
+    def identify(left, right):
+        for path, wwid in zip((first, second), (left, right)):
+            write(path / "device/wwid", wwid + "\n")
+    identify(*original_ids)
     mountinfo = work / "proc/self/mountinfo"
     writable = "44 2 9:7 / /srv/fixture/secondary rw - ext4 /dev/md_prova rw\n"
     write(mountinfo, writable)
@@ -319,7 +324,9 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
     owner = run / "revival-raid-write.owner"
     write(owner, "20 9:7 mock-array mock-fs 44\n")
     assert tick()["reason"] == "identity" and not smart_calls()
-    write(owner, "21 9:7 mock-array mock-fs 44\n")
+    uuid = "00000001:00000002:00000003:00000004"
+    write(owner, f"21 9:7 {uuid} mock-fs 44\n")
+    write(md / "uuid", uuid + "\n")
     write(first / "stat", "2 0 20 0 4 0 40 0 1 0 0\n")
     assert tick()["reason"] == "busy" and not smart_calls()
     write(first / "stat", "2 0 20 0 4 0 40 0 0 0 0\n")
@@ -411,6 +418,39 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
     assert short["last_success"] == wall and short["last_verified"]["due"] == short_due, short
     assert not (runtime / "active").exists()
 
+    assert short["current_coverage"] == [True, True], short
+    saved_plan = journal / "plan-smart-short"
+    recorded = saved_plan.read_text()
+    assert recorded.startswith("1 ") and len(recorded.split()) == 20 and len(recorded) <= 256
+    receipt = journal / "coverage-smart-short"
+    proof = receipt.read_text()
+    assert len(proof) <= 256 and all(value not in proof for value in original_ids)
+    quiet = read_lines()
+    write(journal / ".next", "1 partial transaction")
+    identify(original_ids[0], "naa.50014ee201230003")
+    changed = job(tick(seconds=1), "smart-short")
+    assert changed["last_success"] == short["last_success"] and changed["current_coverage"] == [True, False]
+    assert changed["members"] == ["passed", "passed"] and changed["due"] is None
+    identify(original_ids[0], original_ids[0])
+    assert job(tick(seconds=1), "smart-short")["current_coverage"] is None
+    identify(*original_ids)
+    # Simulate the receipt rename outliving an interrupted plan commit.
+    # Neither a different attempt, another due date, a partial record nor
+    # a pre-upgrade v1 plan with no receipt can grant coverage.
+    for index in (1, 2, 3):
+        fields = proof.split()
+        fields[index] += "1"
+        write(receipt, " ".join(fields) + "\n")
+        assert job(tick(seconds=1), "smart-short")["current_coverage"] is None
+    write(receipt, proof[:-10])
+    assert job(tick(seconds=1), "smart-short")["current_coverage"] is None
+    receipt.unlink()
+    legacy = job(tick(seconds=1), "smart-short")
+    assert legacy["current_coverage"] is None and legacy["last_success"] == short["last_success"]
+    assert read_lines() == quiet and (journal / ".next").read_text() == "1 partial transaction"
+    assert saved_plan.read_text() == recorded
+    write(receipt, proof)
+
     def paired(**overrides):
         settings_for(**({"smart_short_enabled": "true", "smart_long_enabled": "true", "smart_long_day": "5",
                         "smart_long_hour": "5", "raid_check_enabled": "true", "raid_check_day": "5",
@@ -420,7 +460,12 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
     assert tick()["status"] == "idle"
     clock("2026-12-05T06:10:00")
     reboot()
-    assert tick()["reason"] == "clock"
+    identify(*reversed(original_ids))
+    after_boot = tick()
+    assert after_boot["reason"] == "clock"
+    assert job(after_boot, "smart-short")["current_coverage"] == [True, True]
+    assert calls() == ["-t short sdb", "-t short sdc"]
+    identify(*original_ids)
     monthly_due = epoch("2026-12-05T05:00:00")
     write(mountinfo, writable.replace(" rw ", " ro ").replace(" rw\n", " ro\n"))
     write(work / "network-plan", "eth0 rx 11001000\neth1 tx 11001000\n")
@@ -574,6 +619,19 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
     raid = job(tick("start"), "raid-check")
     assert raid["state"] == "scheduled" and raid["last_success"] == stopped["last"]["time"] and raid["due"] is None, raid
     assert raid["last_verified"]["due"] == original_due, raid
+    assert raid["current_coverage"] is True, raid
+    quiet = read_lines()
+    identify(original_ids[0], "naa.50014ee201230003")
+    assert job(tick(), "raid-check")["current_coverage"] is False
+    identify(*original_ids)
+    (md / "uuid").unlink()
+    assert job(tick(), "raid-check")["current_coverage"] is None
+    write(owner, f"21 9:7 {uuid[:-1]}5 mock-fs 44\n")
+    write(md / "uuid", uuid[:-1] + "5\n")
+    assert job(tick(), "raid-check")["current_coverage"] is False
+    write(md / "uuid", uuid + "\n")
+    write(owner, f"21 9:7 {uuid} mock-fs 44\n")
+    assert read_lines() == quiet
     clock("2027-04-05T06:10:00")
     assert tick()["reason"] == "clock"
     assert job(tick(), "raid-check")["due"] is None

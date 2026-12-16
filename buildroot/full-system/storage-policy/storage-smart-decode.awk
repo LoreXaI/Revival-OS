@@ -30,12 +30,17 @@ function expected(id,name) {
 /^SMART overall-health self-assessment test result: FAILED[![:space:]]*$/ { if (firmware=="") firmware="failed"; else firmware="unknown" }
 /^ATA Error Count: [0-9]+([[:space:]]|$)/ { errors=number($4,999999999999) }
 /^No Errors Logged/ { if (errors=="") errors="0" }
+function explicit_failure(line) {
+    return line ~ /Completed: (unknown failure|electrical failure|servo\/seek failure|read failure|handling damage\?\?)[[:space:]]/
+}
+/^# *([2-9]|[1-9][0-9]+) +/ && explicit_failure($0) { previous_failure=1 }
 /^# *1 +/ && !seen_test {
     seen_test=1
     line=$0
     test_result="unknown"
     if (line ~ /Completed without error/) test_result="passed"
-    else if (line ~ /Completed:|Fatal|Failed/) test_result="failed"
+    else if (line ~ /Fatal or unknown error/) test_result="incomplete"
+    else if (explicit_failure(line)) test_result="failed"
     else if (line ~ /Self-test routine in progress/) test_result="in-progress"
     else if (line ~ /Aborted|Interrupted/) test_result="aborted"
     if (line ~ /[[:space:]][0-9][0-9]%[[:space:]]+[0-9]+[[:space:]]/) {
@@ -71,7 +76,7 @@ END {
     if (firmware=="passed" && failed) firmware="unknown"
     if (firmware=="failed" && !failed) firmware="unknown"
     if (firmware!="passed" && firmware!="failed") exit 1
-    printf "%s %d %s %s\n",firmware,failing+0,(errors=="" ? "null" : errors),(test_result=="" ? "unknown" : test_result)
+    printf "%s %d %s %s %d\n",firmware,failing+0,(errors=="" ? "null" : errors),(test_result=="" ? "unknown" : test_result),previous_failure+0
     split("194 5 10 184 187 197 198 199", ids," ")
     for (i=1;i<=8;i++) printf "%s%s",(i==1 ? "" : " "),(ids[i] in values ? values[ids[i]] : "null")
     print ""

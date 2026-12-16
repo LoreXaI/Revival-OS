@@ -25,6 +25,9 @@
 #define PRIMARY "/srv/revival/data"
 #define VOLUMES "/srv/revival/volumes/"
 #define CACHE "/run/revival-storage-health/protection-input"
+#define CAPACITY_CRITICAL 99
+
+enum space_level { SPACE_UNKNOWN, SPACE_NORMAL, SPACE_LOW, SPACE_CRITICAL };
 
 struct disk {
     unsigned long long seq;
@@ -44,7 +47,10 @@ struct array {
 struct volume {
     char mount[80], device[32], dev[24];
     const char *availability;
+    unsigned mount_id;
+    long long sequence;
     int use;
+    enum space_level space;
 };
 
 struct override {
@@ -61,11 +67,13 @@ struct settings {
 struct alert {
     const char *code, *subject;
     int priority, bay;
+    const struct volume *volume;
 };
 
 static const char *fixture="";
 static long long now;
 static long long capacity_interval;
+static int capacity_warning;
 static struct disk disks[MAX_DISKS];
 static struct array arrays[MAX_ARRAYS];
 static struct volume volumes[MAX_VOLUMES];
@@ -214,11 +222,14 @@ static bool disk_identity(const char *name,unsigned long long seq)
     return observed>0 && (unsigned long long)observed==seq;
 }
 
-static void selected_alert(struct alert *alert,int priority,const char *code,int bay,const char *subject)
+static bool selected_alert(struct alert *alert,int priority,const char *code,int bay,const char *subject)
 {
     if (priority>alert->priority ||
-        (priority==alert->priority && strcmp(subject,alert->subject)<0))
-        *alert=(struct alert){code,subject,priority,bay};
+        (priority==alert->priority && strcmp(subject,alert->subject)<0)) {
+        *alert=(struct alert){.code=code,.subject=subject,.priority=priority,.bay=bay};
+        return true;
+    }
+    return false;
 }
 
 static const char *severity(int priority)
@@ -391,14 +402,16 @@ static void volume_observations(void)
     if (file) {
         while (volumes_count<MAX_VOLUMES && fgets(line,sizeof(line),file)) {
             char device[24], root[64], mount[80], flags[128], super[128];
+            unsigned mount_id;
             char *separator=strstr(line," - ext4 ");
-            if (!separator || sscanf(line,"%*u %*u %23s %63s %79s %127s",device,root,mount,flags)!=4 ||
+            if (!separator || sscanf(line,"%u %*u %23s %63s %79s %127s",&mount_id,device,root,mount,flags)!=5 ||
                 sscanf(separator," - ext4 %*s %127s",super)!=1 ||
                 !same(root,"/") || !volume_path(mount))
                 continue;
             struct volume *v=&volumes[volumes_count++];
             strcpy(v->mount,mount);
             strcpy(v->dev,device);
+            v->mount_id=mount_id;
             v->availability=option(flags,"rw") && option(super,"rw") ? "read-write" : "read-only";
             v->use=-1;
             struct array *a=find_array(device);
@@ -609,14 +622,13 @@ static bool json_publish(const char *path,json_t *object,mode_t mode)
     return okay;
 }
 
-static void notify(const struct alert *alert,bool change)
+static void notify(const char *level,const char *code,const char *message)
 {
-    if (!change || *fixture)
+    if (*fixture)
         return;
     pid_t pid=fork();
     if (pid==0) {
-        const char *const command[]={"/usr/libexec/revival/storage-event",severity(alert->priority),
-            alert->code,"Condizione rilevata dalla protezione storage",NULL};
+        const char *const command[]={"/usr/libexec/revival/storage-event",level,code,message,NULL};
         execv(command[0],(char *const *)command);
         _exit(127);
     }
@@ -628,8 +640,12 @@ static void publish_alert(const struct alert *alert,json_t *history,json_t *prev
         remove_runtime(ALERT);
         return;
     }
-    char key[96];
-    snprintf(key,sizeof(key),"%s:%s:%d:%.42s",alert->code,severity(alert->priority),alert->bay,alert->subject);
+    char key[192];
+    if (alert->volume)
+        snprintf(key,sizeof(key),"%s:%s:%.79s:%u:%lld",alert->code,severity(alert->priority),alert->volume->mount,
+            alert->volume->mount_id,alert->volume->sequence);
+    else
+        snprintf(key,sizeof(key),"%s:%s:%d:%.42s",alert->code,severity(alert->priority),alert->bay,alert->subject);
     const char *previous_key=json_string_value(json_object_get(previous,"alert"));
     const char *previous_id=json_string_value(json_object_get(previous,"alert_id"));
     char id[33];
@@ -649,11 +665,11 @@ static void publish_alert(const struct alert *alert,json_t *history,json_t *prev
     if (alert->bay)
         snprintf(location,sizeof(location),"%d",alert->bay);
     snprintf(line,sizeof(line),"v2 %lld %s %s %s %s\n",now,severity(alert->priority),alert->code,location,id);
-    if (publish(ALERT,line,0644))
-        notify(alert,!reuse);
+    if (publish(ALERT,line,0644) && !reuse && !alert->volume)
+        notify(severity(alert->priority),alert->code,"Condizione rilevata dalla protezione storage");
 }
 
-static int capacity(const struct volume *volume)
+static int capacity(struct volume *volume)
 {
     if (!same(volume->mount,PRIMARY) || same(volume->availability,"unmounted"))
         return -1;
@@ -666,10 +682,42 @@ static int capacity(const struct volume *volume)
         return -1;
     snprintf(path,sizeof(path),"/sys/class/block/%s/diskseq",volume->device);
     long long current=read_number(path);
-    return current>=0 && current==numeric(generation) ? used : -1;
+    if (current<=0 || current!=numeric(generation))
+        return -1;
+    volume->sequence=current;
+    volume->space=used>=CAPACITY_CRITICAL ? SPACE_CRITICAL : SPACE_NORMAL;
+    char prior_generation[24], state[8];
+    if (volume->space==SPACE_NORMAL && value("/run/revival-storage-events/space",line,sizeof(line)) &&
+        sscanf(line,"%23s %7s %c",prior_generation,state,&extra)==2 &&
+        same(generation,prior_generation) && same(state,"warning"))
+        volume->space=SPACE_LOW;
+    return used;
 }
 
-static int additional_capacity(const struct volume *v,json_t *previous,json_t *history)
+static enum space_level additional_level(int used,enum space_level prior)
+{
+    if (used>=CAPACITY_CRITICAL)
+        return SPACE_CRITICAL;
+    if (capacity_warning && (used>=capacity_warning ||
+        (used>capacity_warning-2 && prior>=SPACE_LOW)))
+        return SPACE_LOW;
+    return SPACE_NORMAL;
+}
+
+static void capacity_transition(const struct volume *v,enum space_level prior,int used)
+{
+    if (v->space==prior || (v->space==SPACE_NORMAL && prior<SPACE_LOW))
+        return;
+    char message[128];
+    const char *code=v->space==SPACE_CRITICAL ? "volume-space-critical" :
+        v->space==SPACE_LOW ? "volume-space-low" : "volume-space-recovered";
+    const char *title=v->space==SPACE_CRITICAL ? "Spazio critico" :
+        v->space==SPACE_LOW ? "Spazio in esaurimento" : "Spazio ristabilito";
+    snprintf(message,sizeof(message),"%s: %.79s (%d%%)",title,v->mount,used);
+    notify(v->space==SPACE_CRITICAL ? "error" : v->space==SPACE_LOW ? "warning" : "info",code,message);
+}
+
+static int additional_capacity(struct volume *v,json_t *previous,json_t *history)
 {
     if (same(v->availability,"unmounted"))
         return -1;
@@ -678,14 +726,23 @@ static int additional_capacity(const struct volume *v,json_t *previous,json_t *h
         return -1;
     char path[128];
     snprintf(path,sizeof(path),"/sys/class/block/%.31s/diskseq",array->name);
-    long long sequence=read_number(path), sampled=-1;
-    if (sequence<=0)
+    v->sequence=read_number(path);
+    if (v->sequence<=0 || !v->mount_id)
         return -1;
     json_t *saved=json_object_get(previous,v->mount);
+    enum space_level prior=SPACE_UNKNOWN;
+    long long sampled=-1;
     int used=-1;
-    if (json_integer_value(json_object_get(saved,"sequence"))==sequence) {
-        sampled=json_integer_value(json_object_get(saved,"sampled"));
-        used=(int)json_integer_value(json_object_get(saved,"used"));
+    if (json_integer_value(json_object_get(saved,"sequence"))==v->sequence &&
+        json_integer_value(json_object_get(saved,"mount_id"))==v->mount_id) {
+        json_t *stamp=json_object_get(saved,"sampled"), *usage=json_object_get(saved,"used");
+        long long old=json_integer_value(usage), level=json_integer_value(json_object_get(saved,"space"));
+        if (json_is_integer(stamp) && json_is_integer(usage) && old>=0 && old<=100) {
+            sampled=json_integer_value(stamp);
+            used=(int)old;
+            if (level>=SPACE_NORMAL && level<=SPACE_CRITICAL)
+                prior=(enum space_level)level;
+        }
     }
     if (capacity_interval && !*fixture && (sampled<0 || now-sampled>=capacity_interval)) {
         bool spinning=false;
@@ -715,9 +772,15 @@ static int additional_capacity(const struct volume *v,json_t *previous,json_t *h
     }
     if (used<0 || used>100 || sampled<0 || sampled>now)
         return -1;
-    json_object_set_new(history,v->mount,json_pack("{s:I,s:I,s:i}",
-        "sequence",(json_int_t)sequence,"sampled",(json_int_t)sampled,"used",used));
-    return now-sampled<=3600 ? used : -1;
+    bool fresh=now-sampled<=3600;
+    if (fresh) {
+        v->space=additional_level(used,prior);
+        capacity_transition(v,prior,used);
+    }
+    json_object_set_new(history,v->mount,json_pack("{s:I,s:I,s:I,s:i,s:i}",
+        "sequence",(json_int_t)v->sequence,"mount_id",(json_int_t)v->mount_id,
+        "sampled",(json_int_t)sampled,"used",used,"space",fresh ? v->space : prior));
+    return fresh ? used : -1;
 }
 
 static json_t *volume_status(const struct volume *volume,const char *media_root)
@@ -730,9 +793,11 @@ static json_t *volume_status(const struct volume *volume,const char *media_root)
     }
     if (same(volume->mount,media_root))
         json_array_append_new(services,json_string("media"));
-    return json_pack("{s:s,s:s,s:s,s:o,s:o}","mountpoint",volume->mount,"device",volume->device,
+    const char *space=volume->space==SPACE_CRITICAL ? "critical" :
+        volume->space==SPACE_LOW ? "warning" : volume->space==SPACE_NORMAL ? "normal" : NULL;
+    return json_pack("{s:s,s:s,s:s,s:o,s:o,s:o}","mountpoint",volume->mount,"device",volume->device,
         "availability",volume->availability,"used_percent",volume->use>=0 ? json_integer(volume->use) : json_null(),
-        "services",services);
+        "space",space ? json_string(space) : json_null(),"services",services);
 }
 
 static bool partition_of(const char *device,const char *disk)
@@ -746,6 +811,11 @@ static bool partition_of(const char *device,const char *disk)
 static void evaluate(void)
 {
     json_auto_t *previous=history_read(), *history=json_object();
+    long long previous_warning=json_integer_value(json_object_get(previous,"capacity_warning"));
+    if (!capacity_warning && previous_warning>=50 && previous_warning<=CAPACITY_CRITICAL)
+        capacity_warning=(int)previous_warning;
+    if (capacity_warning)
+        json_object_set_new(history,"capacity_warning",json_integer(capacity_warning));
     json_t *array_info=json_array(),*volume_info=json_array();
     const struct settings settings=read_policy();
     struct alert alert={0};
@@ -797,15 +867,12 @@ static void evaluate(void)
             if (same(v->mount,media_root))
                 indexing_hold=true;
         }
-        if (v->use>=99) {
-            selected_alert(&alert,64,"volume-full",0,v->mount);
+        if (v->space==SPACE_CRITICAL) {
+            if (selected_alert(&alert,64,"volume-full",0,v->mount)) alert.volume=v;
             if (primary) full=true;
             if (same(v->mount,media_root)) indexing_hold=true;
-        } else if (v->use>=0 && primary) {
-            char previous_space[96];
-            if (value("/run/revival-storage-events/space",previous_space,sizeof(previous_space)) &&
-                strstr(previous_space," warning"))
-                selected_alert(&alert,42,"volume-full",0,v->mount);
+        } else if (v->space==SPACE_LOW) {
+            if (selected_alert(&alert,42,"space-low",0,v->mount)) alert.volume=v;
         }
         json_array_append_new(volume_info,volume_status(v,media_root));
     }
@@ -905,8 +972,9 @@ static void evaluate(void)
         remove_runtime(RUN "/cooling");
     publish_alert(&alert,history,previous);
     json_publish(RUN "/history",history,0600);
-    json_auto_t *status=json_pack("{s:i,s:I,s:s,s:o,s:b,s:o,s:o}","schema",1,"sample_uptime",(json_int_t)now,
+    json_auto_t *status=json_pack("{s:i,s:I,s:s,s:o,s:o,s:b,s:o,s:o}","schema",1,"sample_uptime",(json_int_t)now,
         "mode",mode,"reason",alert.code ? json_string(alert.code) : json_null(),
+        "reason_volume",alert.volume ? json_string(alert.volume->mount) : json_null(),
         "shutdown_armed",settings.shutdown,"arrays",array_info,"volumes",volume_info);
     json_publish(RUN "/status.json",status,0644);
 }
@@ -919,11 +987,17 @@ int main(int argc,char **argv)
     }
     if (argc==4 && same(argv[2],"--fixture") && argv[3][0]=='/')
         fixture=argv[3];
-    else if (argc==3 && geteuid()==0 && same(argv[1],"evaluate-capacity")) {
+    else if ((argc==3 || argc==4) && geteuid()==0 && same(argv[1],"evaluate-capacity")) {
         capacity_interval=numeric(argv[2]);
         if (capacity_interval<1 || capacity_interval>60)
             return 2;
         capacity_interval*=60;
+        if (argc==4) {
+            long long threshold=numeric(argv[3]);
+            if (threshold<50 || threshold>CAPACITY_CRITICAL)
+                return 2;
+            capacity_warning=(int)threshold;
+        }
     }
     else if (argc!=2 || geteuid()!=0)
         return 2;

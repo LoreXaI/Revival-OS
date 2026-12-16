@@ -398,14 +398,14 @@
 .smart-help:focus-visible, .smart-device-details summary:focus-visible, .smart-protection summary:focus-visible {
   outline: 2px solid var(--accent); outline-offset: 3px;
 }
-#smart-legend {
+.storage-help-dialog {
   box-sizing: border-box; width: min(94vw, 460px); max-height: calc(100dvh - 2rem); margin: auto;
   padding: clamp(16px, 4vw, 24px); color: var(--fg); background: var(--panel);
   border: 1px solid var(--line); border-radius: 8px; overflow: auto;
 }
-#smart-legend::backdrop { background: rgb(6 13 21 / .66); }
-#smart-legend h3 { margin: 0; }
-#smart-legend form { display: flex; justify-content: end; margin-top: 12px; }
+.storage-help-dialog::backdrop { background: rgb(6 13 21 / .66); }
+.storage-help-dialog h3 { margin: 0; }
+.storage-help-dialog form { display: flex; justify-content: end; margin-top: 12px; }
 .smart-legend-levels { display: grid; gap: 9px; margin: 14px 0; }
 .smart-legend-levels > div { border-inline-start: 2px solid var(--smart-color); padding-inline-start: 10px; }
 .smart-legend-levels dt { font-weight: 650; color: var(--smart-color); }

@@ -9,6 +9,7 @@ store=$state/system-update
 run=/run/revival-system-update
 capability=/dev/.revival-usb-maintenance-supported
 trial=/dev/.revival-usb-maintenance-trial
+readback=/dev/.revival-usb-maintenance-images
 public=/etc/revival/usb-release-signers.pem
 rsa=/etc/revival/app-signers.pem
 helper=/usr/libexec/revival/usb-release-rescue
@@ -26,7 +27,9 @@ if [ "${REVIVAL_SYSTEM_UPDATE_BOOTSTRAP:-0}" = 1 ]; then
     helper=$bridge/usb-release-rescue
 fi
 
+preview=no
 fail() {
+    if [ "${preview:-}" = yes ]; then printf '%s' "$2"; exit "$1"; fi
     printf '{"error":"%s"}\n' "$2"
     exit "$1"
 }
@@ -74,8 +77,10 @@ trial_current() {
 admin_ready() {
     if [ -S /run/revival-observer-admin/admin.sock ] &&
         [ "$(/etc/init.d/S55revival-observer status 2>/dev/null)" = running ]; then
+        listener=dashboard
         return 0
     fi
+    listener=ssh
     /usr/sbin/revivalctl remote status | grep -Eq '"ssh":\{[^}]*"active":true'
 }
 
@@ -86,6 +91,80 @@ read_ticket() {
         [ -z "$extra" ] && token_valid "$token" && unsigned "$total" &&
         [ "$total" -gt 0 ] && [ "$total" -le "$limit" ] || fail 3 upload_not_found
     [ "$1" = "$token" ] || fail 3 upload_not_current
+}
+
+# Compare the two small signed metadata files and the identity of the staged
+# archives. Only the rescue writer validates the payload again before writing.
+bundle_stamp() (
+    cd "$1" || exit 1
+    for part in release.json release.sig candidate.ext4.gz rollback.ext4.gz; do
+        [ -f "$part" ] && [ ! -L "$part" ] || exit 1
+    done
+    [ "$(filesize release.json)" -le 16384 ] && [ "$(filesize release.sig)" = 64 ] || exit 1
+    sha256sum release.json release.sig &&
+        stat -c '%i:%s:%Y:%Z:%u:%g:%a:%h' candidate.ext4.gz rollback.ext4.gz
+)
+
+valid_images() {
+    case "$kernel" in ''|*[!0-9A-Za-z._+-]*) return 1 ;; esac
+    case "$candidate$rollback" in *[!0-9a-f]*) return 1 ;; esac
+    [ "${#kernel}" -le 64 ] && [ "${#candidate}" = 64 ] && [ "${#rollback}" = 64 ]
+}
+
+save_images() {
+    images=$(sed -n 's/^REVIVAL_IMAGES //p' "$run/verify.log") || return 1
+    ready=$token
+    # The previous verifier provided only the Samba formats.
+    [ -n "$images" ] || return 0
+    ready="$token images-v1"
+    set -- $images
+    [ "$#" = 3 ] || return 1
+    kernel=$1 candidate=$2 rollback=$3
+    valid_images && IFS= read -r boot </proc/sys/kernel/random/boot_id &&
+        printf '%s %s %s %s %s\n' "$token" "$boot" "$kernel" "$candidate" "$rollback" >"$store/images.new" &&
+        bundle_stamp "$work" >>"$store/images.new" && mv -Tf "$store/images.new" "$store/images"
+}
+
+prepared_images() {
+    kernel=
+    directory "$store/bundle" && protected_file "$store/ready" || return 1
+    # Accept legacy jobs without inventing image evidence. A new job cannot
+    # silently fall back to this path when its receipt goes missing.
+    if printf '%s\n' "$token" | cmp -s - "$store/ready"; then
+        [ ! -e "$store/images" ] && [ ! -L "$store/images" ]
+        return
+    fi
+    printf '%s images-v1\n' "$token" | cmp -s - "$store/ready" &&
+        protected_file "$store/images" && [ "$(filesize "$store/images")" -le 1024 ] &&
+        read -r saved boot kernel candidate rollback <"$store/images" &&
+        [ "$saved" = "$token" ] && valid_images || return 1
+    stamp=$(bundle_stamp "$store/bundle") || return 1
+    printf '%s %s %s %s %s\n%s\n' "$token" "$boot" "$kernel" "$candidate" "$rollback" "$stamp" |
+        cmp -s - "$store/images"
+}
+
+# devtmpfs carries the actual writer result across switch_root for this boot.
+# Never infer the running image from a durable phase or a matching release name.
+image_summary() {
+    current=
+    case "$phase" in
+        ready|shutdown_failed|armed|shutdown_failed_armed)
+            [ -n "$kernel" ] || return 0
+            if printf '%s\n' "$boot" | cmp -s - /proc/sys/kernel/random/boot_id; then current=$rollback; fi ;;
+        trial|installed|rolled-back)
+            action=install
+            if [ "$phase" = rolled-back ]; then action=rollback; fi
+            if protected_file "$readback" && [ "$(filesize "$readback")" -le 208 ] &&
+                read -r written version first second extra <"$readback" &&
+                [ "$written" = "$action" ] && [ -z "$extra" ]; then
+                kernel=$version candidate=$first rollback=$second
+                valid_images || return 0
+                if [ "$action" = install ]; then current=$candidate; else current=$rollback; fi
+            fi ;;
+    esac
+    [ -n "$kernel" ] || return 0
+    printf ',"images":{"kernel":"%s","candidate":"%.16s","rollback":"%.16s","current":"%.16s"}' \
+        "$kernel" "$candidate" "$rollback" "$current"
 }
 
 save_samba_formats() {
@@ -105,7 +184,7 @@ check_samba_formats() {
         IFS= read -r formats <"$store/samba-formats" || fail 4 update_state_formats_unavailable
     case "$formats" in '1 1'|'1 2'|'2 1'|'2 2') ;; *) fail 4 update_state_formats_unavailable ;; esac
     exec 7<"$state"
-    flock -xn 7 || fail 3 samba_state_busy
+    if [ "$preview" = yes ]; then flock -sn 7; else flock -xn 7; fi || fail 3 samba_state_busy
     set -- --state-format-locked 7
     [ "$formats" = '2 2' ] || set -- "$@" check-legacy-paths
     required=$(/usr/sbin/revival-access "$@") || fail 4 samba_state_unavailable
@@ -118,7 +197,11 @@ check_samba_formats() {
 }
 
 status() {
-    phase=empty uploaded=0 total=0 token= result=
+    phase=empty uploaded=0 total=0 token= result= blocker= summary=
+    if [ "$1" = status ] && [ -f "$run/lock" ]; then
+        exec 8<"$run/lock"
+        if ! flock -sn 8; then blocker=update_busy; fi
+    fi
     job=$(cat "$run/result" 2>/dev/null || :)
     if [ "${2:-}" = no-state ]; then
         phase=shutdown_failed_armed
@@ -130,8 +213,10 @@ status() {
             if [ -f "$store/upload" ] && [ ! -L "$store/upload" ]; then
                 uploaded=$(filesize "$store/upload" 2>/dev/null) || uploaded=0
             fi
-            if [ -f "$store/ready" ] && [ -d "$store/bundle" ]; then phase=ready uploaded=$total; fi
-        else token= total=0
+            if [ -e "$store/ready" ] || [ -e "$store/bundle" ]; then phase=ready uploaded=$total; fi
+        else
+            token= total=0
+            if [ -e "$store/ticket" ] || [ -e "$store/bundle" ]; then phase=verification_failed; fi
         fi
         if [ -r "$store/result" ] && [ ! -L "$store/result" ]; then
             case "$(cat "$store/result" 2>/dev/null || :)" in
@@ -152,18 +237,47 @@ status() {
             esac
         fi
     fi
-    if [ "$1" = status ] && [ "$phase" = ready ] && [ -f "$run/lock" ] &&
-        ! (flock -sn 7) 7<"$run/lock"; then
-        phase=verifying
-    fi
+    if [ "$phase" = ready ] && [ "$blocker" = update_busy ]; then phase=verifying; fi
     avail=false
-    if supported; then avail=true; fi
-    printf '{"schema":1,"capable":%s,"phase":"%s","bytes":%s,"total":%s,"token":"%s","limit":%s,"chunk":%s}\n' \
-        "$avail" "$phase" "$uploaded" "$total" "$token" "$limit" "$chunk"
+    if supported; then avail=true; else blocker=maintenance_boot_unavailable; fi
+    case "$phase" in
+        empty)
+            free=$(space_kib) && summary=$(printf ',"available_kib":%s' "$free") || blocker=state_unavailable ;;
+        ready|shutdown_failed|armed|shutdown_failed_armed|trial|installed|rolled-back|held)
+            if [ -n "$token" ] && prepared_images; then
+                summary=$(image_summary)
+                if [ "$phase" = ready ] && [ -z "$blocker" ]; then
+                    blocker=$(preview=yes; check_samba_formats) || blocker=${blocker:-samba_state_unavailable}
+                fi
+            elif [ "$phase" = ready ]; then blocker=update_not_verified
+            elif [ "$phase" = installed ] || [ "$phase" = rolled-back ] || [ "$phase" = trial ]; then
+                # The writer may have recovered a damaged candidate using the
+                # signed rollback. Its live evidence takes precedence.
+                kernel=
+                summary=$(image_summary)
+            fi ;;
+    esac
+    case "$phase" in
+        installed|rolled-back)
+            smb=false
+            if [ -f "$state/samba/enabled" ] || [ -f "$state/samba/write-enabled" ]; then smb=true; fi
+            listener=
+            if [ "$phase" = installed ] && protected_file "$run/confirmed"; then
+                if ! read -r confirmed listener <"$run/confirmed" || [ "$confirmed" != "$token" ]; then listener=; fi
+            fi
+            case "$listener" in ssh|dashboard) ;; *) listener= ;; esac
+            summary=$summary',"smb_autostart":'$smb',"confirmed_by":"'$listener'"' ;;
+    esac
+    printf '{"schema":1,"capable":%s,"phase":"%s","bytes":%s,"total":%s,"token":"%s","limit":%s,"chunk":%s,"blocker":"%s"%s}\n' \
+        "$avail" "$phase" "$uploaded" "$total" "$token" "$limit" "$chunk" "$blocker" "$summary"
+}
+
+space_kib() {
+    df -Pk "$state" | awk 'NR==2 && $4~/^[0-9]+$/ {print $4; ok=1} END {exit !ok}'
 }
 
 room() {
-    avail=$(df -Pk "$state" | awk 'NR==2 && $4~/^[0-9]+$/ {print $4}') || fail 4 state_unavailable
+    avail=$(space_kib) || fail 4 state_unavailable
     unsigned "$avail" && [ "$avail" -ge "$(( ($1 * 2 + 1023) / 1024 + 16384 ))" ] ||
         fail 4 state_space_insufficient
 }
@@ -178,7 +292,7 @@ new_ticket() {
     : >"$store/upload" || fail 4 state_unavailable
     printf '%s %s\n' "$token" "$1" >"$store/ticket.new" &&
         mv -Tf "$store/ticket.new" "$store/ticket" || fail 4 state_unavailable
-    rm -f -- "$run/result" "$store/result" "$store/samba-formats"
+    rm -f -- "$run/result" "$store/result" "$store/samba-formats" "$store/images" "$run/confirmed"
 }
 
 [ "$(id -u)" = 0 ] || fail 4 requires_root
@@ -204,6 +318,10 @@ if [ "$1" = confirm-boot ]; then
     admin_ready || fail 4 admin_service_not_ready
     printf 'installed\n' >"$store/result.new" && mv -Tf "$store/result.new" "$store/result" &&
         sync && rm -- "$store/trial" "$store/held" && sync || fail 4 state_unavailable
+    if protected_file "$store/ticket" && [ "$(filesize "$store/ticket")" -le 44 ] &&
+        read -r token total <"$store/ticket" && token_valid "$token"; then
+        printf '%s %s\n' "$token" "$listener" >"$run/confirmed" || :
+    fi
     rm -f -- "$trial"
     status "$1"
     exit
@@ -243,9 +361,9 @@ case "$1" in
             fi
             if mkdir "$work" &&
                 timeout -s TERM -k 5 240 "$helper" prepare "$store/upload" "$work" "$rsa" "$public" &&
-                save_samba_formats &&
+                save_samba_formats && save_images &&
                 mv -T "$work" "$store/bundle" && sync &&
-                printf '%s\n' "$token" >"$store/ready.new" &&
+                printf '%s\n' "$ready" >"$store/ready.new" &&
                 mv -Tf "$store/ready.new" "$store/ready" && sync; then
                 rm -f -- "$store/upload" "$run/result"
                 sync
@@ -260,8 +378,7 @@ case "$1" in
         [ ! -e "$store/result" ] && [ -r "$store/ticket" ] && [ ! -L "$store/ticket" ] &&
             IFS=' ' read -r token total extra <"$store/ticket" &&
             [ -z "$extra" ] && token_valid "$token" && [ "$2" = "$token" ] &&
-            directory "$store/bundle" && [ -f "$store/ready" ] &&
-            [ ! -L "$store/ready" ] && [ "$(cat "$store/ready")" = "$token" ] || fail 3 update_not_verified
+            prepared_images || fail 3 update_not_verified
         # Hold the same lock as shares-set while recording the persistent latch.
         check_samba_formats
         printf '%s\n' "$marker" >"$store/request.new" &&
@@ -290,7 +407,7 @@ case "$1" in
             rm -r -- "$store/.verify"
         fi
         rm -f -- "$store/upload" "$store/ticket" "$store/result" "$store/ready" "$run/result" \
-            "$store/samba-formats" "$store/samba-formats.new"
+            "$store/samba-formats" "$store/samba-formats.new" "$store/images" "$store/images.new" "$run/confirmed"
         sync || fail 4 state_unavailable
         ;;
 esac

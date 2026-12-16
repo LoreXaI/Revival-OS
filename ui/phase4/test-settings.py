@@ -138,6 +138,7 @@ class Fixture(BaseHTTPRequestHandler):
     managed_layout_mode = ""
     rejoin_uuid = ""
     recovery_plan = None
+    replacement_refusal = None
     management_actions = []
     torrent_hash = "0" * 40
     torrents = [torrent_sample(torrent_hash, "Album sintetico", payload_bytes=1536, padding_bytes=512),
@@ -166,7 +167,7 @@ class Fixture(BaseHTTPRequestHandler):
     native_session = True
     authenticated = True
     update = {"schema": 1, "capable": True, "phase": "empty", "bytes": 0, "total": 0, "token": "",
-              "limit": 96 * 1024**2, "chunk": 4}
+              "limit": 96 * 1024**2, "chunk": 4, "available_kib": 16384}
     update_chunks = []
 
     def write(self, status, value, media_type="application/json"):
@@ -237,7 +238,9 @@ class Fixture(BaseHTTPRequestHandler):
                 self.write(200, self.media_state)
         elif request.path == "/api/system-update":
             if self.update["phase"] == "verifying":
-                self.update["phase"] = "ready"
+                self.update.update(phase="ready", blocker="samba_state_incompatible",
+                                   images={"kernel": "6.12.119", "candidate": "a" * 16,
+                                           "rollback": "b" * 16, "current": "b" * 16})
             self.write(200, self.update)
         elif request.path == "/api/session":
             if self.native_session and self.authenticated:
@@ -312,7 +315,7 @@ class Fixture(BaseHTTPRequestHandler):
                                         "sampled_uptime_seconds": 410011, "temperature_c": 22,
                                         "reallocated_sectors": 23, "pending_sectors": None, "uncorrectable_sectors": 0,
                                         "diagnostics": {"health": "attention", "firmware": "passed", "freshness": "stale",
-                                                        "evidence": ["sata-crc"],
+                                                        "evidence": ["sata-crc", "self-test-history"],
                                                         "attributes": [{"id": 199, "raw": 8, "normalized": 100, "threshold": 0}],
                                                         "self_test": {"result": "passed"},
                                                         "trends": [{"id": 199, "initial": 2, "last": 8, "delta": 3,
@@ -781,6 +784,8 @@ class Fixture(BaseHTTPRequestHandler):
                         disk = next(item for item in self.layout["disks"] if item["id"] == replacement["disk"])
                         plan.update(member=f'{disk["device"]}{partition["number"]}', slot=1)
                 assert body == expected
+                if self.replacement_refusal and mode == "prepare-replacement":
+                    return self.write(503, self.replacement_refusal)
                 Fixture.recovery_plan = expected
                 return self.write(200, plan)
             if body["mode"] == "rejoin-member":
@@ -1109,11 +1114,45 @@ def exercise_system_update(run):
     run("const transfer = new DataTransfer(); transfer.items.add(new File(['fixture'], 'system.swu'));"
         "document.querySelector('#system-update-file').files = transfer.files;"
         "document.querySelector('#system-update-upload').requestSubmit()")
+    def text(selector):
+        return run(f"return document.querySelector('#system-update-{selector}').textContent")
+
+    eventually(lambda: "Spazio insufficiente" in text("status"))
+    assert not Fixture.update_chunks and Fixture.update["phase"] == "empty"
+    Fixture.update["available_kib"] = 230000
+    run("document.querySelector('#system-update-recheck').click()")
+    eventually(lambda: "Seleziona" in text("status"))
+    run("document.querySelector('#system-update-upload').requestSubmit()")
+    eventually(lambda: "Samba" in text("status"))
+    assert run("return document.querySelector('#system-update-arm').hidden")
+    assert "In uso " + "b" * 16 in text("images") and "Candidata " + "a" * 16 in text("images")
+    Fixture.update["blocker"] = ""
+    run("document.querySelector('#system-update-recheck').click()")
     eventually(lambda: run("return !document.querySelector('#system-update-arm').hidden"))
     assert Fixture.update_chunks == [b"fixt", b"ure"]
     run("document.querySelector('#system-update-arm').click()")
     eventually(lambda: "Richiesta salvata" in run("return document.querySelector('#system-update-status').textContent"))
     assert Fixture.update["phase"] == "armed"
+    before = len(Fixture.calls)
+    Fixture.update.update(phase="installed", confirmed_by="ssh", smb_autostart=False)
+    Fixture.update["images"]["current"] = "a" * 16
+    eventually(lambda: run("return !document.querySelector('#system-update-services').hidden"))
+    assert "In uso " + "a" * 16 in text("images")
+    assert not {"/api/remote", "/api/config", "/api/media", "/api/amule"}.intersection(Fixture.calls[before:])
+    Fixture.telemetry_override = {"mounts": [{"name": "/"}]}
+    try:
+        run("document.querySelector('#system-update-services').click()")
+        eventually(lambda: "Stato al momento" in text("results"))
+        report = text("results")
+        assert "Volume dati · non montato" in report and "avvio confermato via SSH" in report
+        assert "Samba · avvio automatico disabilitato · attivo" in report
+        assert "SFTP amministrativo" in report
+    finally:
+        Fixture.telemetry_override = {}
+    run("document.querySelector('#system-update-services').click()")
+    eventually(lambda: "Stato al momento" in text("results"))
+    assert "Volume dati · lettura e scrittura" in text("results")
+    assert Fixture.calls[before:].count("/api/remote") == 2
 
 
 def exercise_torrents(run, screenshot, press, screenshots):
@@ -1897,6 +1936,20 @@ def exercise(driver, browser_url, screenshots=None):
                    "raid.textContent.includes('Avanzamento · 25%') && raid.textContent.includes('Prossimo appuntamento')")
         refresh_telemetry_with(storage_maintenance={
             "schema": 1, "status": "idle", "jobs": [
+                {"job": "smart-short", "state": "scheduled", "last_success": 1793574000,
+                 "progress": {"completed": 2, "total": 2}, "current_coverage": [True, False]},
+                {"job": "smart-long", "state": "disabled", "last_success": 1793574000},
+                {"job": "raid-check", "state": "scheduled", "last_success": 1793574000, "current_coverage": False},
+            ],
+        })
+        assert run("const [short, long, raid] = [...document.querySelectorAll('#maintenance-jobs tbody tr')]; "
+                   "return short.textContent.includes('Esito storico · 2/2') && "
+                   "short.textContent.includes('ultimo successo · 1/2 · Ruolo RAID 0') && "
+                   "long.textContent.includes('Copertura da verificare') && "
+                   "raid.textContent.includes('RAID o membri cambiati')")
+
+        refresh_telemetry_with(storage_maintenance={
+            "schema": 1, "status": "idle", "jobs": [
                 {"job": "raid-check", "state": "retry_wait", "reason": "retry_daily", "due": 1797303600,
                  "preferred_until": 1797307200, "next_retry": 1797392762, "next_appointment": 1799982000,
                  "last_attempt": {"result": "unverified", "time": 1797306362}},
@@ -2010,6 +2063,8 @@ def exercise(driver, browser_url, screenshots=None):
             "row.querySelector('.smart-window-changes > summary').click(); "
             "document.querySelector('#storage-protection > summary').click()")
         assert run("return document.querySelector('.smart-disk[data-health=attention]').textContent.includes('Ultimo self-test · Superato') && "
+                   "document.querySelector('.smart-disk[data-health=attention]').textContent.includes('Una prova precedente ha registrato un errore') && "
+                   "!document.querySelector('.smart-disk[data-health=attention]').textContent.includes('L’ultimo self-test registra un errore') && "
                    "document.querySelector('.smart-window-changes[open]').textContent.includes('30 giorni') && "
                    "document.querySelector('#storage-protection[open]').textContent.includes('Servizi dipendenti')")
         assert run("const input = document.querySelector('.smart-disk[data-health=attention] .smart-device-id input');"
@@ -2076,6 +2131,24 @@ def exercise(driver, browser_url, screenshots=None):
         if screenshots:
             run("document.querySelector('#smart-trends').scrollIntoView()")
             (screenshots / "revival-smart-trends-light.png").write_bytes(b64decode(browser_request(driver, path + "/screenshot")))
+        run("location.hash = 'overview'")
+        eventually(lambda: run("return !document.querySelector('#overview').hidden"))
+        extra_volume = "/srv/revival/volumes/2e2f1e4e-9ef7-4240-aaf3-4fdb2ad359f8"
+        refresh_telemetry_with(
+            storage_alert={"id": "e" * 32, "severity": "warning", "code": "space-low", "bay": None},
+            storage_protection={"schema": 1, "mode": "warning", "reason": "space-low", "reason_volume": extra_volume,
+                                "volumes": [{"mountpoint": extra_volume, "space": "warning"}]},
+            mounts=[{"name": mount, "source": "/dev/md-fixture", "type": "ext4",
+                     "available_bytes": 1024, "total_bytes": 8192, "readonly": False}
+                    for mount in ("/srv/revival/data", extra_volume)],
+        )
+        assert run("const alert = document.querySelector('#latest-storage-alert'); "
+                   "return alert.textContent.includes('Spazio in esaurimento') && alert.querySelector('a').hash === '#storage'")
+        run("document.querySelector('#latest-storage-alert a').click()")
+        eventually(lambda: run("const rows = document.querySelectorAll('#mounts tbody tr'); "
+                               "return rows.length === 2 && !rows[0].textContent.includes('Spazio in esaurimento') && "
+                               "rows[1].textContent.includes('Spazio in esaurimento')"))
+        refresh_telemetry_with()
         run("location.hash = 'storage/events'")
         eventually(lambda: run("return !document.querySelector('[data-page=events]').hidden"))
         assert run("return document.querySelector('#storage-event-list li').textContent.includes('RAID di nuovo integro')")
@@ -2426,13 +2499,13 @@ def exercise(driver, browser_url, screenshots=None):
             route = "/screenshot" if element is None else "/element/" + next(iter(element.values())) + "/screenshot"
             return browser_request(driver, path + route)
 
-        def torrent_key(value):
+        def press_key(value):
             browser_request(driver, path + "/actions", {"actions": [
-                {"type": "key", "id": "torrent-keyboard", "actions": [
+                {"type": "key", "id": "dashboard-keyboard", "actions": [
                     {"type": "keyDown", "value": value}, {"type": "keyUp", "value": value}]}
             ]})
 
-        exercise_torrents(run, torrent_snapshot, torrent_key, screenshots)
+        exercise_torrents(run, torrent_snapshot, press_key, screenshots)
         exercise_apps(run, lambda: browser_request(driver, path + "/screenshot"), screenshots)
         exercise_system_update(run)
         exercise_media(run, lambda: browser_request(driver, path + "/screenshot"), screenshots)
@@ -2803,9 +2876,31 @@ def exercise(driver, browser_url, screenshots=None):
                    "document.querySelector('[data-recovery-action=replace-member]').disabled")
         browser_request(driver, path + "/window/rect", {"width": 390, "height": 860})
         assert run("const section = document.querySelector('#layout-recovery'); return section.scrollWidth <= section.clientWidth")
+        count_before_help = len(Fixture.management_actions)
+        run("document.querySelector('#layout-replacement-help-open').focus()")
+        press_key("\ue007")  # Enter
+        assert run("const help = document.querySelector('#layout-replacement-help'); return help.open && "
+                   "help.scrollWidth <= help.clientWidth && help.textContent.includes('settori logici') && "
+                   "help.textContent.includes('GPT') && help.textContent.includes('senza scrivere')")
+        assert run("return document.activeElement === document.querySelector('#layout-replacement-help button')")
+        press_key("\ue00c")  # Escape
+        assert run("return !document.querySelector('#layout-replacement-help').open && "
+                   "document.activeElement.id === 'layout-replacement-help-open'")
+        assert len(Fixture.management_actions) == count_before_help
         run("const select = document.querySelector('#layout-recoveries select'); select.selectedIndex = 1;"
-            "select.dispatchEvent(new Event('change', {bubbles:true})); "
-            "document.querySelector('[data-recovery-action=prepare-replacement]').click();")
+            "select.dispatchEvent(new Event('change', {bubbles:true}));")
+        for refusal in (
+            {"reason": "insufficient_capacity", "minimum_bytes": 1073742336, "available_bytes": 1073741824,
+             "error": "Ricambio troppo piccolo. Servono almeno 1073742336 byte, ne sono disponibili 1073741824."},
+            {"reason": "logical_sector_mismatch", "required_logical_bytes": 512, "candidate_logical_bytes": 4096,
+             "error": "Settori logici diversi. Il RAID richiede 512 byte, il ricambio usa 4096 byte."},
+        ):
+            Fixture.replacement_refusal = refusal
+            run("document.querySelector('[data-recovery-action=prepare-replacement]').click()")
+            eventually(lambda: run("return document.querySelector('#layout-message').textContent") == refusal["error"])
+            assert run("return document.querySelector('#layout-preview').hidden")
+        Fixture.replacement_refusal = None
+        run("document.querySelector('[data-recovery-action=prepare-replacement]').click()")
         eventually(lambda: run("return !document.querySelector('#layout-preview').hidden"))
         assert run("return document.querySelector('#layout-plan').textContent.includes('GPT nuova') && "
                    "document.querySelector('#layout-plan').textContent.includes('/dev/sdd') && "

@@ -4,6 +4,8 @@
 
 The [build and signing kit](../kit/README.md) on `main` provides the commands to assemble a Buildroot services base, USB image, matched boot and rescue pair, and a signed update from local inputs. The `v1.0-rc25` tag and its [qualification record](evidence/v1.0-rc25/README.md) identify the fully integrated laboratory release and its production overlays.
 
+For Revival OS 1.90 use the source at `v1.90`. The root assembler reads the default version from [`VERSION`](../VERSION). Set `REVIVAL_RELEASE_VERSION` only when labelling an intentionally different build. [1.90 release notes](releases/v1.90.md)
+
 1. **Build.** Use the pinned [TS-419P+ Buildroot profile](../buildroot/README.md). Select the qualified components and overlays for the target. For a first installation from QTS, assemble the matching [kernel and RootFS1 rescue pair](../wiki/docs/architecture/boot-recovery.md) and its modules.
 2. **Assemble.** Build the USB root and separate state partition with the kit. Generate a device host key and enroll the administrator's public key during provisioning. Use the [ext4 assembly script](../buildroot/full-system/build-ext4-root.sh) when adding the production overlays.
 3. **Sign.** Use [`kit/sign-update.py`](../kit/README.md#sign-an-update) with an offline image of the incumbent USB, the candidate root and the exact incumbent root for rollback. The tool signs the inner release manifest with Ed25519 and the outer SWUpdate descriptor with RSA. Both public keys must match the trust anchors for their respective roles on the installation.

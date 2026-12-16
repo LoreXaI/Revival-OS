@@ -205,14 +205,28 @@ probe() {
     mount_state=$(cat "$md/ro") || return 1
     if [ "$volume" = primary ]; then registered_members="$first $second"; else registered_members=$members; fi
     scan_members available && verify_active_members missing && candidate_available "$kind" || return 1
-    [ "$candidate_logical" = "$logical" ] && [ "${#candidate_size}" -le 15 ] || return 1
+    [ "${#candidate_size}" -le 15 ] && [ "${#minimum_size}" -le 15 ] || return 1
+    available=$candidate_size
     if [ "$kind" = disk ]; then
-        # Match the two 1 MiB reservations and rounding used by partition_capacity().
+        # sysfs sizes are in 512-byte units even for 4Kn drives. Match
+        # partition_capacity() including both reservations and MiB rounding.
         available=$(((candidate_size / 2048 - 2) * 2048))
-        [ "$available" -ge "$minimum_size" ] || return 1
-    else
-        [ "$candidate_size" -ge "$minimum_size" ] && build_intent || return 1
+        [ "$available" -gt 0 ] || return 1
     fi
+    if [ "$candidate_logical" != "$logical" ] || [ "$available" -lt "$minimum_size" ]; then
+        # Reject without another filesystem probe. Report geometry only while
+        # the kernel still sees the observed array and candidate generations.
+        [ "$(array_uuid "$md")" = "$wanted" ] && [ "$(cat "$md/diskseq")" = "$array_sequence" ] &&
+            [ "$(cat "$candidate_disk/diskseq")" = "$candidate_sequence" ] &&
+            [ "$(cat "$candidate_entry/size")" = "$candidate_size" ] || return 1
+        if [ "$candidate_logical" != "$logical" ]; then
+            printf 'sector %s %s\n' "$logical" "$candidate_logical"
+        else
+            printf 'capacity %s %s\n' "$((minimum_size * 512))" "$((available * 512))"
+        fi
+        return 1
+    fi
+    if [ "$kind" = part ]; then build_intent || return 1; fi
     [ "$(array_uuid "$md")" = "$wanted" ] && load_array_state allow-ro &&
         [ "$array_device $array_number $array_sequence $array_mount" = "$saved" ] &&
         [ "$(cat "$md/ro")" = "$mount_state" ] || return 1

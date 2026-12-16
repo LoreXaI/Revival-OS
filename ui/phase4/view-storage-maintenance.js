@@ -73,7 +73,23 @@ function maintenanceProgress(job) {
       completed < 0 || completed > total) return "";
   return job.job === "raid-check"
     ? (job.state === "running" ? `Avanzamento · ${Math.floor(100 * completed / total)}%` : "")
-    : `Dischi controllati · ${completed}/${total}`;
+    : ["running", "observing"].includes(job.state) ? `Dischi controllati · ${completed}/${total}`
+    : `Esito storico · ${completed}/${total} test superati`;
+}
+
+function maintenanceCoverage(job) {
+  if (!scheduleDate(job.last_success)) return "";
+  const coverage = job.current_coverage;
+  if (job.job === "raid-check" && typeof coverage === "boolean") {
+    return coverage ? "Ultimo successo sul RAID attuale" : "RAID o membri cambiati dall’ultimo successo";
+  }
+  if (job.job !== "raid-check" && Array.isArray(coverage) && coverage.length === 2 &&
+      coverage.every(value => typeof value === "boolean")) {
+    const count = coverage.filter(Boolean).length;
+    const role = count === 1 ? ` · Ruolo RAID ${coverage.indexOf(true)}` : "";
+    return `Dischi attuali inclusi nell’ultimo successo · ${count}/2${role}`;
+  }
+  return "Copertura da verificare";
 }
 
 function maintenanceCell(tag, lines) {
@@ -110,6 +126,7 @@ function renderMaintenanceJobs(jobs, deferredJob) {
       maintenanceLine("Ultimo tentativo", maintenanceOutcome(job.last_attempt, mode === "running")),
       maintenanceLine("Ultimo esito verificato", maintenanceOutcome(job.last_verified)),
       maintenanceLine("Ultimo successo", scheduleDate(job.last_success)),
+      maintenanceCoverage(job),
     ]];
   });
   const revision = maintenanceTable.hidden ? null : JSON.stringify(rows);

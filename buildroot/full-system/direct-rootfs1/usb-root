@@ -86,6 +86,10 @@ usb_root_mount() {
                 return 1
             fi
         fi
+        # devtmpfs survives switch_root, including after a manual rollback.
+        if [ -f "$maintenance_runtime.images" ] && IFS= read -r receipt <"$maintenance_runtime.images"; then
+            ( umask 077; printf '%s\n' "$receipt" >/dev/.revival-usb-maintenance-images ) || :
+        fi
     fi
     if ! "$bb" mount -o move /dev /newroot/dev; then
         "$bb" umount /newroot

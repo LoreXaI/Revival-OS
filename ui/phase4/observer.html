@@ -159,7 +159,7 @@
             <p id="storage-standby-policy" class="field-hint" hidden></p>
             <div id="storage-smart"></div>
             <div id="storage-system-device" class="smart-system-device" hidden></div>
-            <dialog id="smart-legend" aria-labelledby="smart-legend-heading">
+            <dialog id="smart-legend" class="storage-help-dialog" aria-labelledby="smart-legend-heading">
               <h3 id="smart-legend-heading">Legenda della salute SMART</h3>
               <dl class="smart-legend-levels">
                 <div data-health="good"><dt>Buono</dt><dd>Nessuna anomalia rilevata nei parametri monitorati.</dd></div>
@@ -184,6 +184,7 @@
               <h2 id="storage-maintenance-heading">Manutenzione dischi e RAID</h2>
               <a id="maintenance-settings" href="#settings/maintenance" data-domain="maintenance" class="button" hidden>Pianificazione</a>
             </div>
+            <p class="field-hint">Il piano riguarda solo il RAID1 principale e i suoi due dischi. I volumi aggiuntivi sono esclusi.</p>
             <p id="maintenance-status" class="status" role="status"></p>
             <p id="maintenance-raid-access" class="field-hint" hidden>
               I servizi già attivi possono continuare durante un controllo RAID sano. Alcuni avvii attendono la fine del controllo.
@@ -827,7 +828,18 @@
             <div id="layout-registered-volumes"></div>
           </section>
           <section id="layout-recovery" class="detail-section" aria-labelledby="layout-recovery-heading" hidden>
-            <h2 id="layout-recovery-heading">Recupero RAID</h2>
+            <div class="view-toolbar">
+              <h2 id="layout-recovery-heading">Recupero RAID</h2>
+              <button id="layout-replacement-help-open" type="button" class="smart-help" aria-label="Come scegliere il disco di ricambio" aria-haspopup="dialog" aria-controls="layout-replacement-help">?</button>
+            </div>
+            <dialog id="layout-replacement-help" class="storage-help-dialog" aria-labelledby="layout-replacement-help-title">
+              <h3 id="layout-replacement-help-title">Come scegliere il disco di ricambio</h3>
+              <p>Scegli un disco SATA interno libero, con settori logici della stessa dimensione degli altri membri. Verifica di avere una copia dei dati prima di procedere.</p>
+              <p>La capacità nominale può ingannare. La partizione deve essere grande almeno quanto la più piccola tra quelle dei membri attivi verificati. Su un disco vuoto, Revival riserva spazio per la tabella GPT e l’allineamento.</p>
+              <p>Seleziona un disco vuoto o una partizione GPT libera e senza firme. Per il RAID principale serve la partizione 3. La verifica del piano controlla identità, uso, firme, settori e spazio disponibile senza scrivere sul ricambio.</p>
+              <p>Se prepari un disco vuoto, conferma prima la creazione della partizione. Poi verifica e conferma la sostituzione. Se i dischi cambiano, rileggi l’inventario e prepara un nuovo piano.</p>
+              <form method="dialog"><button class="button" autofocus>Chiudi</button></form>
+            </dialog>
             <div id="layout-recoveries"></div>
           </section>
           <section id="layout-options" class="detail-section" aria-labelledby="layout-options-heading" hidden>
@@ -1115,6 +1127,7 @@
           <section class="package-section" aria-labelledby="system-update-heading">
             <h2 id="system-update-heading">Aggiorna il sistema</h2>
             <p id="system-update-status" class="action-message" role="status"></p>
+            <p id="system-update-images" hidden></p>
             <form id="system-update-upload" class="settings-toolbar" hidden>
               <label for="system-update-file">Immagine di sistema firmata</label>
               <input id="system-update-file" type="file" accept=".swu" required>
@@ -1123,8 +1136,11 @@
             <progress id="system-update-progress" aria-label="Caricamento immagine" hidden></progress>
             <div class="settings-toolbar">
               <button id="system-update-arm" type="button" class="button primary" hidden>Riavvia in manutenzione</button>
+              <button id="system-update-recheck" type="button" class="button" hidden>Ricontrolla i requisiti</button>
+              <button id="system-update-services" type="button" class="button" hidden>Verifica il rientro dei servizi</button>
               <button id="system-update-cancel" type="button" class="button" hidden>Elimina la preparazione</button>
             </div>
+            <ul id="system-update-results" aria-live="polite" hidden></ul>
           </section>
           <section class="package-section" aria-labelledby="apps-package-heading">
             <h2 id="apps-package-heading">Installa un pacchetto applicativo</h2>

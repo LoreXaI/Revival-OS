@@ -83,14 +83,26 @@ record_rollback() {
     printf '%s\n' 'REVIVAL_USB_MAINTENANCE rolled-back'
 }
 
-if stage_image "$action" && tool "$action" "$stage" "$key"; then
+write_image() {
+    local output receipt
+    "$bb" rm -f -- "$maintenance_runtime.images" || :
+    output=$(tool "$1" "$stage" "$key") || { printf '%s\n' "$output"; return 1; }
+    printf '%s\n' "$output"
+    # Optional evidence for this boot only. Never gate recovery on reporting.
+    receipt=$(printf '%s\n' "$output" | "$bb" awk '$1=="REVIVAL_IMAGES" && NF==4 {print $2,$3,$4}') || return 0
+    if [ -n "$receipt" ]; then
+        printf '%s %s\n' "$1" "$receipt" >"$maintenance_runtime.images" || :
+    fi
+}
+
+if stage_image "$action" && write_image "$action"; then
     case "$action" in
         install) record_trial ;;
         rollback) record_rollback ;;
     esac
 elif [ "$action" = install ]; then
     printf '%s\n' 'REVIVAL_USB_MAINTENANCE attempting-rollback'
-    stage_image rollback && tool rollback "$stage" "$key" && record_rollback
+    stage_image rollback && write_image rollback && record_rollback
 else
     exit 1
 fi

@@ -22,11 +22,11 @@ if [ "$#" -ne 1 ]; then
     printf 'Usage: %s {start|stop|status|recover}\n' "$0" >&2
     exit 2
 fi
-case "$1" in start|stop|status|recover|config-active) ;; *) exit 2 ;; esac
+case "$1" in start|stop|status|recover|config-active|inspect) ;; *) exit 2 ;; esac
 [ "$(id -u)" = 0 ] || fail 'root required'
 mkdir -p "$runtime"
 exec 9>"$runtime/lock"
-flock -n 9 || fail 'another NFS operation is active'
+[ "$1" = inspect ] || flock -n 9 || fail 'another NFS operation is active'
 if [ -r /usr/lib/revival/service-recovery.sh ]; then
     . /usr/lib/revival/service-recovery.sh
 else
@@ -66,6 +66,10 @@ check_policy() {
         10:*|192:168|172:1[6-9]|172:2[0-9]|172:3[01]) ;;
         *) fail 'expected one private IPv4 address in the client policy' ;;
     esac
+    check_interface
+}
+
+check_interface() {
     read -r iface address mode extra < /run/interface || fail 'LAN interface unavailable'
     case "$iface:$mode:$extra" in eth0:dhcp:|eth1:dhcp:|eth0:static:|eth1:static:) ;; *) fail 'LAN interface unavailable' ;; esac
     unicast_ipv4 "$address" || fail 'LAN address unavailable'
@@ -131,6 +135,57 @@ stop_owned() {
     stop_daemon rpc.mountd && stop_daemon rpcbind && rm -- "$runtime/owner"
 }
 
+verify_export() {
+    # live_export requires exactly one record. Also reject partial output
+    # from a failed exportfs, without passing the service lock to timeout.
+    data_ready live-status && [ "$(threads)" -gt 0 ] && alive rpcbind && alive rpc.mountd &&
+        { timeout 4 /usr/sbin/exportfs -s 9>&- || printf '\nfailed\n'; } | live_export
+}
+
+# Called by revival-access with the state directory locked. Only validated
+# private addresses enter this reply. Null means unreadable, "" means absent.
+configured_client() (
+    if policy_exists "$1"; then
+        policy_regular "$1" && [ "$(wc -c < "$1")" -le 4096 ] || return 1
+    fi
+    policy_client_read "$1" || return 1
+    printf '"%s"' "$client"
+)
+
+inspect_export() {
+    flock -n 9 || return 1
+    if [ ! -e "$runtime/owner" ] && [ ! -L "$runtime/owner" ]; then
+        [ "$(threads)" = 0 ] && ! pidof rpcbind rpc.mountd rpc.statd >/dev/null &&
+            [ ! -s "$nfs_state/etab" ] || return 1
+        printf 'stopped'
+        return
+    fi
+    [ -f "$runtime/owner" ] && [ ! -L "$runtime/owner" ] && [ "$(wc -c < "$runtime/owner")" -le 64 ] &&
+        [ "$(wc -l < "$runtime/owner")" = 1 ] &&
+        read -r client address owner_access < "$runtime/owner" || return 1
+    case "${owner_access:-read-only}" in
+        read-only) access=read-only export_mode=ro expected=$reader ;;
+        read-write) access=read-write export_mode=rw expected=$writer ;;
+        *) return 1 ;;
+    esac
+    [ -n "$client" ] && [ "\"$client\"" = "$expected" ] || return 1
+    owner_address=$address
+    . /etc/revival/network-common
+    check_interface
+    [ "$address" = "$owner_address" ] && verify_export || return 1
+    printf '%s' "$access"
+}
+
+if [ "$1" = inspect ]; then
+    . /usr/lib/revival/config-data-policy.sh
+    /usr/sbin/revival-state require
+    reader=$(configured_client /var/lib/revival-state/nfs-client) || reader=null
+    writer=$(configured_client /var/lib/revival-state/nfs-write-client) || writer=null
+    active=$(inspect_export) || active=unknown
+    printf '{"read_client":%s,"write_client":%s,"active":"%s"}\n' "$reader" "$writer" "$active"
+    exit 0
+fi
+
 if [ -f "$runtime/owner" ]; then
     read -r client address owner_access < "$runtime/owner"
     case "$1" in
@@ -150,8 +205,7 @@ if [ -f "$runtime/owner" ]; then
             [ "${owner_access:-read-only}" = "$access" ] || fail 'the other access mode is running'
             owner_client=$client owner_address=$address
             check_policy
-            if [ "$client:$address" = "$owner_client:$owner_address" ] && data_ready live-status &&
-                    [ "$(threads)" -gt 0 ] && alive rpcbind && alive rpc.mountd && exportfs -s | live_export; then
+            if [ "$client:$address" = "$owner_client:$owner_address" ] && verify_export; then
                 printf 'NFSv3 running on %s for %s (%s)\n' "$address" "$client" "$access"
                 exit 0
             fi

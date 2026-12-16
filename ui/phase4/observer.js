@@ -567,6 +567,9 @@ const smartEvidence = new Map([
   ["sata-crc-historical", ["Errori SATA/CRC storici", "Il contatore SATA/CRC conserva errori precedenti del collegamento."]],
   ["scsi-timeouts", ["Timeout di I/O", "Il kernel ha registrato nuovi timeout del dispositivo."]],
   ["self-test-failed", ["Self-test fallito", "L’ultimo self-test registra un errore."]],
+  ["self-test-incomplete", ["Self-test incompleto", "L’ultimo self-test è rimasto incompleto per causa incerta."]],
+  ["self-test-log-errors", ["Errori nel registro dei self-test", "Il registro segnala errori che non si possono attribuire all’ultima prova."]],
+  ["self-test-history", ["Errori precedenti nei self-test", "Una prova precedente ha registrato un errore."]],
   ["smart-log-errors", ["Errori nel registro SMART", "Il registro SMART contiene errori."]],
   ["smart-acquisition-incomplete", ["Campione incompleto", "Il campionamento SMART è incompleto."]],
   ["attributes-unavailable", ["Attributi indisponibili", "Il disco non ha fornito attributi SMART utilizzabili."]],
@@ -581,7 +584,8 @@ const smartAttributeNames = new Map([
 const alertMessages = new Map([
   ["smart-warning", "Anomalia SMART"], ["smart-failure", "SMART fallito"], ["disk-degrading", "Deterioramento del disco"],
   ["raid-degraded", "RAID degradato"], ["raid-rebuild", "Ricostruzione RAID in corso"],
-  ["volume-full", "Spazio del volume esaurito"], ["filesystem-unavailable", "Filesystem non disponibile"],
+  ["space-low", "Spazio in esaurimento"], ["volume-full", "Spazio critico"],
+  ["filesystem-unavailable", "Filesystem non disponibile"],
   ["heat", "Temperatura elevata"], ["fan-fault", "Guasto ventola"], ["protective-shutdown", "Arresto protettivo"],
   ["sata-errors", "Errori SATA"], ["scsi-timeouts", "Timeout di I/O"], ["ext4-errors", "Errori ext4"],
 ]);
@@ -752,7 +756,8 @@ function smartDetails(disk, open) {
   }
   const test = diagnosis.self_test;
   const result = new Map([["passed", "Superato"], ["failed", "Fallito"], ["in-progress", "In corso"],
-    ["interrupted", "Interrotto"], ["aborted", "Interrotto"], ["unknown", "Non determinato"]]).get(test?.result);
+    ["interrupted", "Interrotto"], ["aborted", "Interrotto"], ["incomplete", "Non completato per causa incerta"],
+    ["unknown", "Non determinato"]]).get(test?.result);
   const lifetime = finite(test?.lifetime_hours) ? " · " + measurement(test.lifetime_hours, "h") + " di funzionamento" : "";
   body.append(element("p", "Ultimo self-test · " + (result || "Non disponibile") + lifetime, "field-hint"));
   if (finite(diagnosis.error_count)) {
@@ -928,6 +933,7 @@ const arrayHealth = new Map([
   ["inactive", "Inattivo"], ["degraded", "Degradato"], ...raidActions,
 ]);
 const volumeServices = new Map([["smb", "SMB"], ["nfs", "NFS"], ["rtorrent", "rTorrent"], ["amule", "aMule"], ["media", "Revival Media"]]);
+const capacityLabels = new Map([["warning", alertMessages.get("space-low")], ["critical", alertMessages.get("volume-full")]]);
 let protectionRevision = "";
 
 function renderStorageProtection(protection) {
@@ -936,7 +942,8 @@ function renderStorageProtection(protection) {
   protectionSettings.hidden = !mode || !administrator;
   if (!mode) return;
   protectionMode.textContent = [
-    mode, alertMessages.get(protection.reason), protection.shutdown_armed === true ? "Arresto protettivo abilitato" : "",
+    mode, alertMessages.get(protection.reason), smartLabel(protection.reason_volume),
+    protection.shutdown_armed === true ? "Arresto protettivo abilitato" : "",
   ].filter(Boolean).join(" · ");
   const arrays = Array.isArray(protection.arrays) ? protection.arrays.slice(0, 12) : [];
   const volumes = Array.isArray(protection.volumes) ? protection.volumes.slice(0, 12) : [];
@@ -957,7 +964,8 @@ function renderStorageProtection(protection) {
       smartTable("Filesystem", ["Mount", "Dispositivo", "Disponibilità", "Spazio occupato", "Servizi dipendenti"],
         volumes.map(volume => [
           volume.mountpoint, volume.device, storageAvailability.get(volume.availability),
-          finite(volume.used_percent) ? measurement(volume.used_percent, "%") : null,
+          [finite(volume.used_percent) && measurement(volume.used_percent, "%"),
+            capacityLabels.get(volume.space)].filter(Boolean).join(" · "),
           Array.isArray(volume.services) ? volume.services.map(service => volumeServices.get(service)).filter(Boolean).join(", ") : null,
         ])));
   }
@@ -1293,7 +1301,11 @@ function showOverviewAlert(alert) {
     alertMessages.get(alert.code) ?? "Anomalia hardware", acknowledged && "Presa visione registrata"]
     .filter(Boolean).join(" · ");
   if (eventSummaryLabel.textContent !== label) eventSummaryLabel.textContent = label;
-  eventSummaryLink.href = bay ? "#storage/disks/bay/" + bay : "#storage/disks";
+  const capacityAlert = alert.code === "space-low" || alert.code === "volume-full";
+  eventSummaryLink.href = bay ? "#storage/disks/bay/" + bay : capacityAlert ? "#storage" : "#storage/disks";
+  eventSummaryLink.dataset.route = capacityAlert ? "storage" : "storage/disks";
+  const destination = capacityAlert ? "Volumi e RAID" : "Dischi e SMART";
+  if (eventSummaryLink.textContent !== destination) eventSummaryLink.textContent = destination;
 }
 
 function storageEvents(data) {
@@ -1698,11 +1710,15 @@ function renderView(data, {view, page}) {
     if (page === "volumes") {
       table("raid", ["Array", "Livello", "Stato", "Membri", "Degradati"], data.raid, array =>
         [array.name, array.level, array.state, array.members, array.degraded], "Nessun array rilevato.");
+      const volumes = data.storage_protection?.volumes;
+      const capacity = new Map(Array.isArray(volumes) ? volumes.slice(0, 8).map(volume =>
+        [volume?.mountpoint, capacityLabels.get(volume?.space)]) : []);
       table("mounts", ["Percorso", "Sorgente", "Tipo", "Modalità", "Liberi", "Totali"], data.mounts, mount =>
         [mount.name, mount.source, mount.type,
           (mount.readonly === true ? "Sola lettura" : mount.readonly === false ? "Lettura e scrittura" : noData) +
           (mount.journal_replay_disabled ? " · noload" : ""),
-          bytes(mount.available_bytes), bytes(mount.total_bytes)], "Nessun filesystem montato rilevato.");
+          [bytes(mount.available_bytes), capacity.get(mount.name)].filter(Boolean).join(" · "),
+          bytes(mount.total_bytes)], "Nessun filesystem montato rilevato.");
     } else if (page === "disks") {
       storageHealth(data);
       storageTrends(data);

@@ -11,7 +11,7 @@ umask 077
 evaluate_protection() {
     local evaluator=/usr/libexec/revival/storage-protection
     if [ -x "$evaluator" ]; then
-        "$evaluator" evaluate-capacity "${capacity_check_minutes:-5}" 8>&- 9>&- || :
+        "$evaluator" evaluate-capacity "${capacity_check_minutes:-5}" "${capacity_warn_percent:-90}" 8>&- 9>&- || :
     fi
 }
 
@@ -311,7 +311,8 @@ if metric_due capacity-check "$capacity_check_minutes"; then
                 "clear:$generation warning"|"clear:$generation error")
                     "$notify" info space-recovered "Uso del volume dati: $use percento" ;;
                 clear:*) ;;
-                *) "$notify" "$current" space-low "Uso del volume dati: $use percento" ;;
+                error:*) "$notify" error space-low "Spazio critico del volume dati: $use percento" ;;
+                warning:*) "$notify" warning space-low "Spazio in esaurimento sul volume dati: $use percento" ;;
             esac
             atomic_line "$runtime/space" "$generation" "$current"
         fi

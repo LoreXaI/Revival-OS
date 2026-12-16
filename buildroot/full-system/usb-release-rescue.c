@@ -566,6 +566,14 @@ static void verify_normal_source(int bundle, const struct release *release)
     close(usb.disk);
 }
 
+/* Emit only after both source checks or the complete write/readback. */
+static void report_images(json_t *manifest)
+{
+    json_t *images = json_object_get(manifest, "images");
+    printf("REVIVAL_IMAGES %s %s %s\n", string(manifest, "kernel_release"),
+           string(images, "candidate"), string(images, "rollback"));
+}
+
 static void preflight(int bundle, const char *key)
 {
     json_auto_t *manifest = verified_manifest(bundle, key, 0);
@@ -575,6 +583,7 @@ static void preflight(int bundle, const char *key)
     unsigned rollback = inflate_image(bundle, dossier[3], release.root_uuid, release.rollback, -1);
     puts("PASS signed system manifest, candidate and recovery roots, current p1 and p2 layout");
     printf("REVIVAL_SAMBA_FORMATS %u %u\n", candidate, rollback);
+    report_images(manifest);
 }
 
 static void stage_bundle(int rollback, const char *source, const char *destination, const char *key)
@@ -852,6 +861,7 @@ int main(int argc, char **argv)
         if (memcmp(hash, preserved[2], HASH) || !disk_matches(usb.disk, &release))
             failure("backup GPT window or layout changed during update");
         puts("PASS p1 readback, p2 contents and both GPT windows");
+        report_images(manifest);
     }
     close(root);
     close(state);

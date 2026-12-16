@@ -23,6 +23,8 @@
   const cancel = find("cancel");
   const save = find("save");
   const reload = find("reload");
+  const pathInput = find("path");
+  const modes = new Map([["read-only", "Sola lettura"], ["read-write", "Lettura e scrittura"]]);
   const permissions = new Map([
     ["", "Nessun accesso diretto"],
     ["read", "Sola lettura"],
@@ -43,6 +45,7 @@
     volume_unavailable: "Volume dati temporaneamente indisponibile. Riapri Sfoglia tra poco.",
   };
   let state;
+  let individual;
   let memberRights;
   let operation;
   let loading;
@@ -119,7 +122,16 @@
       ? `${state.legacy.name} · ${state.legacy.directory === "." ? "Intero volume" : state.legacy.directory} · ${mainRules} · Cifratura ${encryptionLabels.get(state.legacy.encryption ?? "required").toLowerCase()}` : "";
     primary.setAttribute("aria-label", present ? `Modifica condivisione principale ${state.legacy.name}` : "Modifica condivisione principale");
     find("overlap").hidden = !present || state.primary_groups !== null;
-    find("read-only").hidden = state?.writable !== false;
+    const warning = find("read-only");
+    warning.hidden = state?.writable !== false;
+    warning.textContent = state?.mount === "read-only" ? "Il volume è in sola lettura." :
+      "La disponibilità del volume in scrittura non è confermata.";
+    find("paths").replaceChildren();
+    if (present) {
+      for (const share of [state.legacy, ...state.shares])
+        find("paths").append(option(share.directory, share.name));
+    }
+    renderPublications();
     find("empty").hidden = !present || hasShares;
     find("table").hidden = !hasShares;
     rows.replaceChildren();
@@ -155,6 +167,7 @@
     primary.disabled = unavailable;
     find("group-fields").disabled = Boolean(operation?.remove || (operation?.primary && !groupPrimary.checked));
     updateInheritedGrants();
+    updateImpact();
     reload.disabled = Boolean(loading) || saving || editor.open;
     rows.querySelectorAll("button").forEach(button => {
       button.disabled = unavailable;
@@ -178,6 +191,101 @@
       .some(control => control.value !== (saved.get(Number(control.dataset.gid)) ?? ""));
   }
 
+  function covers(path, directory) {
+    return directory && (path === "." || directory === path || directory.startsWith(path + "/"));
+  }
+
+  function configuredGrants(share) {
+    const groups = share.groups !== null;
+    let rules = share.groups;
+    if (!groups) {
+      if (!individual?.revision || individual.revision !== state.access_revision ||
+          individual.share !== share.name || !Array.isArray(individual.users))
+        return "Accessi individuali sconosciuti";
+      rules = individual.users.filter(user => ["read", "write"].includes(user.permission));
+    }
+    if (!rules.length) return "Solo proprietario";
+    return (groups ? "Gruppi" : "Utenti") + " · " + rules.map(rule => {
+      const missing = groups && !state.groups.some(group => group.gid === rule.gid && group.name === rule.name);
+      const note = missing ? " · gruppo non disponibile" : rule.syncing ? " · in sincronizzazione" : "";
+      return `${rule.name} (${permissions.get(rule.permission)}${note})`;
+    }).join(", ");
+  }
+
+  function nfsExport() {
+    const nfs = state.nfs;
+    if (nfs?.active === "stopped") return "NFS fermo";
+    const mode = modes.get(nfs?.active);
+    const client = nfs?.active === "read-only" ? nfs.read_client : nfs?.write_client;
+    return mode && client && nfs.active === state.mount ?
+      `Export NFS verificato · ${client} · ${mode}` : "Stato dell’export NFS sconosciuto";
+  }
+
+  function renderPublications() {
+    const panel = find("publications");
+    panel.replaceChildren();
+    if (!active || !state) return;
+    const directory = pathInput.value || ".";
+    if (directory !== "." && !validDirectory(directory)) {
+      panel.append(node("p", "Inserisci un percorso relativo valido.", "field-hint"));
+      return;
+    }
+    const mount = state.mount === "unmounted" ? "Smontato" : modes.get(state.mount) ?? "Stato sconosciuto";
+    const samba = state.samba === "stopped" ? "Fermo" : modes.get(state.samba) ?? "Stato sconosciuto";
+    panel.append(node("p", `Volume dati · ${mount}`), node("p", `Servizio SMB · ${samba}`));
+    const shares = [{...state.legacy, groups: state.primary_groups}, ...state.shares];
+    const list = node("ul");
+    for (const share of shares) {
+      if (!covers(share.directory, directory)) continue;
+      const via = share.directory === directory ? "Diretta" :
+        "Tramite " + (share.directory === "." ? "la radice del volume" : share.directory);
+      const protection = encryptionLabels.get(share.encryption ?? "required").toLowerCase();
+      const item = node("li");
+      item.append(node("strong", `${share.name} · ${via}`), node("div", configuredGrants(share)),
+        node("small", `Cifratura ${protection}`, "field-hint"));
+      list.append(item);
+    }
+    panel.append(list.children.length ? list : node("p", "Nessuna condivisione SMB configurata per questa cartella."));
+    const client = value => value === "" ? "Nessuno" : value ?? "Sconosciuto";
+    panel.append(node("p", "NFS · Client configurati per l’intero volume"),
+      node("p", `Sola lettura · ${client(state.nfs?.read_client)}`),
+      node("p", `Lettura e scrittura · ${client(state.nfs?.write_client)}`),
+      node("p", nfsExport()),
+      node("p", "L’accesso NFS vale per il computer autorizzato, indipendentemente dagli utenti e dai gruppi SMB. Ricarica per aggiornare i dati.", "field-hint"));
+  }
+
+  function updateImpact() {
+    if (!active || !state || !operation || !editor.open) return;
+    const {primary: main, index, remove} = operation;
+    const old = main ? {...state.legacy, groups: state.primary_groups} : state.shares[index];
+    const rules = remove || (main && !groupPrimary.checked) ? [] : changedGroups();
+    const revoked = old?.groups?.filter(rule => {
+      const next = rules.find(group => group.gid === rule.gid && group.name === rule.name);
+      return !next || (rule.permission === "write" && next.permission === "read");
+    });
+    const notes = [];
+    if (main && old.groups === null && groupPrimary.checked)
+      notes.push("Le regole individuali saranno sostituite da quelle di gruppo.");
+    if (old && !main && !remove && old.directory !== directoryInput.value)
+      notes.push(`La condivisione non punterà più a ${old.directory}.`);
+    if (revoked?.length)
+      notes.push("Permessi diretti ridotti o rimossi per " + revoked.map(group => group.name).join(", ") + ".");
+    if (old && (remove || revoked?.length || (!main && old.directory !== directoryInput.value))) {
+      const others = state.shares.filter((share, position) => position !== index);
+      if (!main) others.push(state.legacy);
+      const paths = others.filter(share => covers(share.directory, old.directory)).map(share => share.name);
+      if (paths.length) notes.push("Altre condivisioni della stessa cartella o di cartelle superiori · " + paths.join(", ") + ".");
+      notes.push("Le regole NFS restano invariate.");
+    }
+    if (modes.has(state.samba))
+      notes.push("Una modifica alle regole riavvia Samba se ancora attivo.");
+    else if (state.samba === "stopped")
+      notes.push("Samba è fermo. Salvare le regole non lo avvia.");
+    else notes.push("L’applicazione può interrompere le connessioni SMB.");
+    notes.push(nfsExport() + ".");
+    find("impact").textContent = notes.join(" ");
+  }
+
   function updateInheritedGrants() {
     const warning = find("encryption-overlap");
     if (!state || !operation || operation.remove) {
@@ -187,10 +295,7 @@
     const directory = operation.primary ? state.legacy.directory : directoryInput.value;
     const parents = state.shares.filter((share, index) => index !== operation.index);
     if (!operation.primary) parents.push({...state.legacy, groups: state.primary_groups ?? []});
-    const sources = parents.filter(share => {
-      const path = share.directory;
-      return directory && (path === "." || directory === path || directory.startsWith(path + "/"));
-    });
+    const sources = parents.filter(share => covers(share.directory, directory));
     const unencrypted = sources.filter(share => share.encryption === "if_required");
     warning.hidden = encryption.value !== "required" || !unencrypted.length;
     warning.textContent = warning.hidden ? "" : `Chi ha accesso anche da ${unencrypted.map(share => share.name).join(", ")} può raggiungere questa cartella senza cifratura.`;
@@ -221,12 +326,14 @@
       const [accounts, access] = (await eligibility).map(result => result.value);
       if (loading !== request) return;
       memberRights = accountRights(accounts, access);
+      individual = access;
       needsReload = false;
       notice(status, "");
     } catch (error) {
       if (loading !== request) return;
       state = undefined;
       memberRights = undefined;
+      individual = undefined;
       notice(status, errors[error.message] ?? error.message, true);
     } finally {
       if (loading === request) {
@@ -474,6 +581,7 @@
   });
   cancel.addEventListener("click", () => editor.close());
   reload.addEventListener("click", load);
+  pathInput.addEventListener("input", renderPublications);
   add.addEventListener("click", () => openEditor(-1, false, add));
   primary.addEventListener("click", () => openEditor(-1, false, primary, true));
   browse.addEventListener("click", () => {
@@ -504,6 +612,10 @@
     } else {
       loading?.abort();
       loading = undefined;
+      individual = undefined;
+      pathInput.value = "";
+      find("publications").replaceChildren();
+      find("impact").textContent = "";
       if (editor.open && !saving) editor.close();
     }
   });

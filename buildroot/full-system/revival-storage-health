@@ -202,32 +202,6 @@ apply_timer() {
     printf '%s %s %s %s %s\n' "$sequence" "$timer_code" "$timer_result" "$attempts" "$uptime" >"$record"
 }
 
-disk_identities() {
-    local disk wwid
-    for disk in $data_disks; do
-        if IFS= read -r wwid 2>/dev/null <"$disk/device/wwid"; then
-            printf '%s\t%s\n' "$disk" "$wwid"
-        fi
-    done | awk -F '\t' '
-        NF==2 && length($2)>=12 && length($2)<=128 && $2~/^(naa|eui|t10)\.[A-Za-z0-9_. -]+$/ {
-            key[$1]=$2; count[$2]++
-        }
-        END {for(disk in key) if(count[key[disk]]==1) printf "%s\t%s\n",disk,key[disk]}'
-}
-
-disk_identity() {
-    local disk=$1 path wwid digest
-    while IFS="$identity_separator" read -r path wwid; do
-        [ "$path" = "$disk" ] || continue
-        digest=$(printf '%s' "$wwid" | sha256sum) || return 1
-        printf '%s' "${digest%% *}"
-        return
-    done <<IDENTITIES
-$disk_identifiers
-IDENTITIES
-    return 1
-}
-
 scsi_timeouts() {
     local value digits
     value=$(read_attribute "$1/device/iotmo_cnt")
@@ -324,7 +298,7 @@ track_smart_failure() {
 
 decode_disk() {
     local result_code=$1 output_text=$2 disk=$3 role=$4 sequence=$5 identity=$6
-    local decoded thresholds error_count last_test spin end_to_end reported crc metrics
+    local decoded thresholds error_count last_test previous_failure spin end_to_end reported crc metrics
     local rise=0 crc_rise=0 reported_rise=0 trend_data='[]' trend_result= evidence= extra json key complete=yes
     case "$result_code" in 124|125|126|127) return 1 ;; esac
     [ "$((result_code & 3))" -eq 0 ] || return 1
@@ -334,7 +308,7 @@ decode_disk() {
         awk -v failed="$((result_code & 8))" -f /usr/lib/revival/storage-smart-decode.awk) || return 1
     [ "$(read_attribute "$disk/diskseq")" = "$sequence" ] || return 1
     {
-        read -r firmware thresholds error_count last_test &&
+        read -r firmware thresholds error_count last_test previous_failure &&
             read -r temperature reallocated spin end_to_end reported pending uncorrectable crc &&
             IFS= read -r attributes && IFS= read -r self_test
     } <<SMART
@@ -384,8 +358,20 @@ TREND
     fi
     if [ "$rise" = 1 ]; then add_evidence reallocation-increasing; health=degrading; fi
     if [ "$reported_rise" = 1 ] && [ "$health" != degrading ]; then health=degrading; fi
-    if [ "$last_test" = failed ] || { [ "$last_test" = unknown ] && [ "$((result_code & 128))" -ne 0 ]; }; then
-        add_evidence self-test-failed; health=degrading
+    # Bit 7 covers the log. It cannot identify the latest row as a failure.
+    case "$last_test" in
+        failed) add_evidence self-test-failed; health=degrading ;;
+        incomplete) add_evidence self-test-incomplete; health=degrading ;;
+        *)
+            if [ "$((result_code & 128))" -ne 0 ]; then
+                [ "$previous_failure" = 1 ] || add_evidence self-test-log-errors
+                if [ "$last_test" = unknown ]; then health=degrading
+                elif [ "$health" != degrading ]; then health=attention; fi
+            fi ;;
+    esac
+    if [ "$previous_failure" = 1 ]; then
+        add_evidence self-test-history
+        [ "$health" = degrading ] || health=attention
     fi
     if [ "${end_to_end:-null}" != null ] && [ "$end_to_end" -gt 0 ]; then
         add_evidence end-to-end-errors; health=degrading
@@ -792,7 +778,7 @@ for entry in "$sys"/block/sd*; do
     count=$((count+1))
 done
 identity_separator=$(printf '\t')
-disk_identifiers=$(disk_identities)
+disk_identifiers=$(disk_identities $data_disks)
 failed_identities=
 if [ -s "$state/storage-events/smart-failed-identities" ]; then
     failed_identities=$(storage_smart_read_failures | tr '\n' ' ')

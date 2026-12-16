@@ -25,6 +25,34 @@ storage_smart_power() {
     return 1
 }
 
+# Only unique kernel WWIDs can link samples across boots. Neither this
+# enumeration nor fingerprinting opens the block device.
+disk_identities() {
+    local disk wwid
+    for disk in "$@"; do
+        if IFS= read -r wwid 2>/dev/null <"$disk/device/wwid"; then
+            printf '%s\t%s\n' "$disk" "$wwid"
+        fi
+    done | awk -F '\t' '
+        NF==2 && length($2)>=12 && length($2)<=128 && $2~/^(naa|eui|t10)\.[A-Za-z0-9_. -]+$/ {
+            key[$1]=$2; count[$2]++
+        }
+        END {for(disk in key) if(count[key[disk]]==1) printf "%s\t%s\n",disk,key[disk]}'
+}
+
+disk_identity() {
+    local disk=$1 path wwid digest
+    while IFS="$identity_separator" read -r path wwid; do
+        [ "$path" = "$disk" ] || continue
+        digest=$(printf '%s' "$wwid" | sha256sum) || return 1
+        printf '%s' "${digest%% *}"
+        return
+    done <<IDENTITIES
+$disk_identifiers
+IDENTITIES
+    return 1
+}
+
 storage_smart_private() {
     [ -f "$1" ] && [ ! -L "$1" ] &&
         ls -ldn -- "$1" | awk -v limit="$2" '

@@ -2,7 +2,7 @@
 
 Revival OS brings a current Linux and Buildroot system to the QNAP TS-419P+. It includes a web dashboard, RAID and SMART monitoring, Samba, NFS, SFTP, a download station, and signed system updates with rollback.
 
-The first source snapshot is **1.0-rc25**. The qualification record identifies the exact system image and the separate aMule 3.2.7 package tested on the TS-419P+. [Release notes](docs/releases/v1.0-rc25.md) · [Qualification evidence](docs/evidence/v1.0-rc25/README.md)
+**Revival OS 1.90** is the source release for the TS-419P+. It includes clearer RAID recovery and SMART reporting, per-volume capacity warnings, a view of SMB and NFS publication, and verified update details. The RC25 qualification record covers the earlier device-specific system image and the separate aMule 3.2.7 package. [1.90 release notes](docs/releases/v1.90.md) · [RC25 qualification evidence](docs/evidence/v1.0-rc25/README.md)
 
 ## Start here
 

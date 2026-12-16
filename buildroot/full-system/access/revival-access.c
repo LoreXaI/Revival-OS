@@ -19,6 +19,7 @@
 #include <sys/mount.h>
 #include <sys/resource.h>
 #include <sys/stat.h>
+#include <sys/statvfs.h>
 #include <sys/sysmacros.h>
 #include <sys/wait.h>
 #include <sys/xattr.h>
@@ -1172,10 +1173,10 @@ static json_t *linux_candidates(struct state *state)
     return list;
 }
 
-static bool data_writable(void)
+static bool data_write_allowed(void)
 {
     char *const mount_status[] = {"/usr/sbin/revival-raid-read-write", "cached-status", NULL};
-    return passwd_mounts(DATA) == 1 && command(mount_status, -1, -1) == 0;
+    return command(mount_status, -1, -1) == 0;
 }
 
 static json_t *group_candidates(void)
@@ -1251,6 +1252,38 @@ static bool shares_revision(const struct state *state, const json_t *record, cha
     return true;
 }
 
+static int active_samba_mode(char mode[12], char *descriptor);
+
+/* A failed write-policy check alone cannot distinguish a read-only mount
+ * from an unavailable or unverified one. Inspect the managed mount itself. */
+static const char *data_mount(void)
+{
+    int data = data_directory();
+    if (data < 0)
+        return passwd_mounts(DATA) == 0 ? "unmounted" : "unknown";
+    struct statvfs status;
+    int result = fstatvfs(data, &status);
+    close(data);
+    return result < 0 ? "unknown" : (status.f_flag & ST_RDONLY) ? "read-only" : "read-write";
+}
+
+static json_t *nfs_view(void)
+{
+    char *const args[] = {"/usr/sbin/revival-nfs-read-only", "inspect", NULL};
+    int output = memfd_create("revival-nfs-view", MFD_CLOEXEC);
+    if (output < 0)
+        return json_null();
+    char text[128];
+    ssize_t size = command(args, -1, output) == 0 ? pread(output, text, sizeof(text), 0) : -1;
+    close(output);
+    json_auto_t *result = size > 0 && (size_t)size < sizeof(text) ?
+        json_loadb(text, size, JSON_REJECT_DUPLICATES, NULL) : NULL;
+    if (json_object_size(result) != 3 || !field(result, "active") ||
+        !json_object_get(result, "read_client") || !json_object_get(result, "write_client"))
+        return json_null();
+    return json_incref(result);
+}
+
 static int shares_view(const struct state *state, const json_t *record, bool include_directories)
 {
     char revision[65];
@@ -1259,15 +1292,28 @@ static int shares_view(const struct state *state, const json_t *record, bool inc
         return fail(UNAVAILABLE, "samba_shares_unavailable");
     json_t *primary = json_object_get(record, "primary_groups");
     const char *encryption = field(record, "primary_encryption");
+    /* The CLI lists candidate directories. Only the web editor needs the
+     * service snapshot, and a read-only mount needs no write-policy probe. */
+    const char *mount = include_directories ? NULL : data_mount();
+    bool check_write = mount ? !strcmp(mount, "read-write") : passwd_mounts(DATA) == 1;
     json_auto_t *result = json_pack("{s:s,s:{s:s,s:s,s:s},s:O,s:O,s:O,s:b}",
         "revision", revision, "legacy", "name", state->share, "directory", state->legacy_directory,
         "encryption", encryption ? encryption : "required",
         "shares", json_object_get(record, "shares"), "groups", groups,
         "primary_groups", primary ? primary : json_null(),
-        "writable", data_writable());
+        "writable", check_write && data_write_allowed());
     if (include_directories) {
         json_auto_t *directories = directory_candidates();
         if (!directories || json_object_set(result, "directories", directories))
+            return fail(UNAVAILABLE, "samba_shares_unavailable");
+    } else {
+        char mode[12];
+        int active = active_samba_mode(mode, NULL);
+        const char *samba = active < 0 ? "unknown" : active ? mode : "stopped";
+        if (json_object_set_new(result, "mount", json_string(mount)) ||
+            json_object_set_new(result, "samba", json_string(samba)) ||
+            json_object_set_new(result, "access_revision", json_string(state->revision)) ||
+            json_object_set_new(result, "nfs", nfs_view()))
             return fail(UNAVAILABLE, "samba_shares_unavailable");
     }
     return result && json_dumpf(result, stdout, JSON_COMPACT) == 0 && fputc('\n', stdout) != EOF ?
@@ -1558,7 +1604,7 @@ static int view(struct state *state)
             shared |= effective && access_mode(field(user, "permission"));
         }
     }
-    bool writable = data_writable();
+    bool writable = passwd_mounts(DATA) == 1 && data_write_allowed();
     json_auto_t *output = json_pack("{s:s,s:s,s:O,s:O,s:b}", "revision", state->revision,
         "share", state->share, "users", visible, "linux_candidates", candidates, "writable", writable);
     if (output) {

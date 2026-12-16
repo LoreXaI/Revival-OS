@@ -5,7 +5,7 @@
       <button id="share-permissions-reload" type="button" class="button">Ricarica</button>
     </div>
   </div>
-  <p id="share-permissions-read-only" class="settings-notice" hidden>Il volume è in sola lettura. I permessi di scrittura si applicano quando il volume torna scrivibile.</p>
+  <p id="share-permissions-read-only" class="settings-notice" hidden></p>
   <p id="share-permissions-status" class="action-message" role="status"></p>
   <section id="share-permissions-workspace" hidden>
     <div class="share-permissions-section-heading">
@@ -35,6 +35,20 @@
         <tbody id="share-permissions-shares" role="rowgroup"></tbody>
       </table>
     </div>
+    <div class="share-permissions-section-heading">
+      <h2>Pubblicazioni SMB e NFS</h2>
+    </div>
+    <div class="share-permissions-pair">
+      <label for="share-permissions-path">Cartella</label>
+      <input id="share-permissions-path" list="share-permissions-paths" maxlength="255"
+        placeholder="Intero volume" autocomplete="off" spellcheck="false" aria-describedby="share-permissions-path-help">
+      <datalist id="share-permissions-paths"></datalist>
+    </div>
+    <p id="share-permissions-path-help" class="field-hint">
+      Scegli una condivisione o scrivi un percorso, per esempio Foto/Viaggi. Lascia vuoto per la radice del volume.
+      Il confronto riguarda le regole salvate. L’esistenza della cartella e i permessi del filesystem vanno verificati a parte.
+    </p>
+    <div id="share-permissions-publications" role="status"></div>
   </section>
 
   <dialog id="share-permissions-editor" aria-labelledby="share-permissions-editor-title">
@@ -89,7 +103,7 @@
           <div id="share-permissions-groups"></div>
         </fieldset>
       </div>
-      <p class="field-hint">L’applicazione può interrompere le connessioni SMB.</p>
+      <p id="share-permissions-impact" class="field-hint" role="status"></p>
       <p id="share-permissions-editor-status" class="action-message" role="status"></p>
       <div class="settings-toolbar">
         <button id="share-permissions-cancel" type="button" class="button">Annulla</button>
