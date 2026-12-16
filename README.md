@@ -1,5 +1,7 @@
 # Revival OS
 
+[Code signing policy](manager/docs/code-signing.md) · [Candidato 0.3.0 e risultati](manager/docs/candidate-0.3.md)
+
 Revival OS brings a current Linux and Buildroot system to the QNAP TS-419P+. It includes a web dashboard, RAID and SMART monitoring, Samba, NFS, SFTP, a download station, and signed system updates with rollback.
 
 ## Downloads

@@ -1,5 +1,7 @@
 # Qualificazione di Revival OS Manager 0.2.0
 
+Questa matrice riguarda il rilascio 0.2.0. Per gli sviluppi successivi consulta le [prove incrementali della 0.3.0](candidate-0.3.md).
+
 Anteprima desktop del 16 dicembre 2026 per TS-419P+. La verifica del Manager riguarda i file prodotti sul PC, i trasferimenti e l’interfaccia. Il [collaudo fisico RC25 → 1.90](../../docs/evidence/v1.90/README.md) è riuscito tramite il sistema residente. La scheda hardware riporta quel risultato storico. Non dimostra una nuova installazione o un aggiornamento dal desktop.
 
 ## Perimetro e prove ripetibili

@@ -318,3 +318,41 @@ def test_two_backups_and_failed_readback(ceremony, monkeypatch):
     monkeypatch.setattr(Path, "read_bytes", tamper)
     with pytest.raises(ValueError, match="readback"):
         tool.keygen("snapshot", work, first, second)
+
+
+def test_sealed_transfer(ceremony, monkeypatch):
+    from store_backup import archive
+    from types import SimpleNamespace
+
+    tool, root = ceremony
+    owner = new_keys(tool, root, monkeypatch)
+    src = owner / "targets.pem"
+    digest = hashlib.sha256(src.read_bytes()).hexdigest()
+    a, b = root / "local", root / "network"
+    for folder in (a, b):
+        folder.mkdir(mode=0o700)
+    # Simulate a distinct mounted share on POSIX. Windows has no POSIX mode guarantee.
+    if __import__("os").name != "posix":
+        with pytest.raises(ValueError):
+            archive(src, digest, a, b)
+        return
+    with pytest.raises(ValueError, match="filesystem"):
+        archive(src, digest, a, b)
+    original = Path.stat
+
+    def mounted(path, *args, **kwargs):
+        info = original(path, *args, **kwargs)
+        if path == b:
+            return SimpleNamespace(st_mode=info.st_mode, st_dev=info.st_dev + 1)
+        return info
+
+    monkeypatch.setattr(Path, "stat", mounted)
+    with pytest.raises(ValueError, match="digest"):
+        archive(src, "0" * 64, a, b)
+    out = archive(src, digest, a, b)
+    assert archive(src, digest, a, b) == out
+    assert (a / out).read_bytes() == (b / out).read_bytes() == src.read_bytes()
+    (b / out).write_bytes(b"corrupt")
+    with pytest.raises(ValueError, match="verification"):
+        archive(src, digest, a, b)
+    assert (b / out).read_bytes() == b"corrupt"

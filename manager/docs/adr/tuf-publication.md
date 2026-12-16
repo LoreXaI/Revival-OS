@@ -4,7 +4,7 @@
 
 ## Prima della cerimonia
 
-Usare un checkout verificato, Python 3.12 e le dipendenze del Manager. Eseguire i comandi da `manager/`. Lo [strumento](../../tools/tuf_catalog.py) è separato dal desktop. Le variabili negli esempi indicano percorsi scelti dai custodi. Non mettere chiavi o backup nel checkout, nelle directory della build, in GitHub o negli archivi del NAS. Le chiavi di distribuzione sono indipendenti dalle identità dei dispositivi.
+Usare un checkout verificato, Python 3.12 e le dipendenze del Manager. Eseguire i comandi da `manager/`. Lo [strumento](../../tools/tuf_catalog.py) è separato dal desktop. Le variabili negli esempi indicano percorsi scelti dai custodi. Non mettere chiavi private o copie di sicurezza nel checkout, nelle directory della build o in GitHub. Su una destinazione di rete riservata trasferire solo copie già cifrate e verificate. Le chiavi di distribuzione sono indipendenti dalle identità dei dispositivi.
 
 | Ruolo | Accesso | Validità iniziale dei metadati |
 |---|---|---|
@@ -74,3 +74,13 @@ Solo dopo autorizzazione esplicita alla pubblicazione, ripetere il terzo comando
 * Per ritirare una release pubblicare una revisione nuova con `withdrawn: true` e rimuovere eventuali autorizzazioni storiche. Dopo la sincronizzazione il Manager ricontrolla la revisione prima e dopo l’export. Un PC offline non apprende un ritiro finché non si ricollega.
 * Per revocare una chiave preparare una nuova chiave del ruolo e aggiornare i file pubblici. Creare la root successiva senza saltare numeri. Firmarla con la soglia precedente e quella nuova, usando file intermedi separati. Aggiungere `--previous` con la root precedente approvata ai comandi che convalidano la nuova. Rinnovare i ruoli interessati e conservare tutte le root intermedie. Se la soglia precedente non è più disponibile, fermare la distribuzione e ripartire da una build del Manager autenticata indipendentemente.
 * Il comando `python -m pytest -q tests/unit/test_tuf_publication.py` esegue la prova completa con segreti temporanei, copie cifrate, recupero, rotazione, pubblicazione simulata, verifica offline, ritiro e rifiuto di firme alterate. La prova non copre il servizio GitHub reale, la custodia fisica o l’operatività dei rinnovi.
+
+## Replicare le copie cifrate senza sbloccarle sul PC di rete
+
+In fase di generazione offline conservare separatamente il digest SHA-256 di ciascun file PKCS#8 cifrato. Il trasferimento successivo usa solo il file cifrato e la sua impronta. Su Linux predisporre due cartelle private esistenti, con permessi 0700, su filesystem distinti. Verificare che la condivisione attesa sia montata e limitata al proprietario. La conoscenza delle passphrase deve restare separata dai backup.
+
+```sh
+python tools/store_backup.py "$TRANSFER/root-1.pem" "$LOCAL" "$NETWORK"
+```
+
+Inserire l’impronta registrata offline. Ripetere per ogni ruolo. Lo strumento non chiede la passphrase, non sovrascrive i file e rilegge entrambe le destinazioni. Il nome della copia include il digest. Per il recupero usare il comando `recover` con il nome effettivo della copia e la chiave pubblica verificata su un canale indipendente. Provare il recupero sul sistema offline. Dopo una rotazione conservare la relazione tra versione, ruolo, chiave pubblica e digest. Disporre tre chiavi Root sullo stesso supporto sotto un unico proprietario non assicura separazione fisica o indipendenza tra custodi.

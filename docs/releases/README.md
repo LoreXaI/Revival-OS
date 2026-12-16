@@ -1,5 +1,7 @@
 # Download e archivio
 
+[Code signing policy](../../manager/docs/code-signing.md) · [Candidato 0.3.0 e risultati](../../manager/docs/candidate-0.3.md)
+
 [Ultima stabile](https://github.com/LoreXaI/Revival-OS/releases/latest) · [Tutte le pubblicazioni](https://github.com/LoreXaI/Revival-OS/releases) · [Manuale illustrato del Manager](../../manager/docs/Revival-OS-Manager-IT.pdf)
 
 ## Sul PC

@@ -1,5 +1,7 @@
 # Revival OS Manager · 0.2.0
 
+[Code signing policy](docs/code-signing.md) · [Candidato 0.3.0 e risultati](docs/candidate-0.3.md)
+
 [Windows x64 · EXE](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.2.0/RevivalManager-Setup.exe) · [Ubuntu 26.04 x64 · DEB](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.2.0/revival-manager_0.2.0_amd64.deb) · [Manuale italiano · PDF](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.2.0/Revival-OS-Manager-IT.pdf) · [SHA256SUMS](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.2.0/SHA256SUMS)
 
 Anteprima desktop per Windows e Ubuntu x86-64. [English](#quick-start) · [Evidenze e limiti](docs/acceptance.md) · [Kit](docs/kit.md) · [Catalogo](docs/adr/catalog.md) · [Supporti](docs/adr/storage.md)
