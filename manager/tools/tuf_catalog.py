@@ -7,6 +7,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import warnings
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -17,6 +18,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import (
     Ed25519PrivateKey,
     Ed25519PublicKey,
 )
+from filelock import FileLock
 from securesystemslib.signer import CryptoSigner, SSlibKey
 from tuf.api.exceptions import RepositoryError
 from tuf.api.metadata import (
@@ -32,11 +34,21 @@ from tuf.api.metadata import (
 from revival_manager.catalog import CatalogError
 from revival_manager.catalog.distribution import distribution
 from revival_manager.catalog.manifest import HERE, parse_catalog
-from revival_manager.catalog.public import _pages, _release
+from revival_manager.catalog.public import _PINS, _pages, _release
 
 REPO = "LoreXaI/Revival-OS"
 TAG = "manager-catalog-v1"
 ROLES = ("root-1", "root-2", "root-3", "targets", "snapshot", "timestamp")
+
+
+DEFAULT_DAYS = {"root": 365, "targets": 365, "snapshot": 30, "timestamp": 14}
+
+
+def lifetime(role, days=None):
+    value = DEFAULT_DAYS[role] if days is None else days
+    if type(value) is not int or not 1 <= value <= DEFAULT_DAYS[role]:
+        raise ValueError("Invalid metadata lifetime")
+    return timedelta(days=value)
 
 
 def sha(data):
@@ -144,8 +156,8 @@ def recover(backup, trusted_public, destination):
     _copy_key(destination, sealed, secret, trusted_public.read_bytes())
 
 
-def new_root(keys, version):
-    root = Root(version=version, expires=datetime.now(UTC) + timedelta(days=365))
+def new_root(keys, version, *, days=None):
+    root = Root(version=version, expires=datetime.now(UTC) + lifetime("root", days))
     for role in ROLES:
         key = public(keys / (role + ".pub"))
         if key.keyid in root.keys:
@@ -197,16 +209,16 @@ def validate_root(raw, fingerprint, previous=None):
 
 def signed(role, key, root):
     metadata = Metadata(role)
-    metadata.sign(signer(key))
+    metadata.sign(key if isinstance(key, CryptoSigner) else signer(key))
     raw = metadata.to_bytes()
     verified(raw, root, role.type)
     return raw
 
 
-def stage_targets(root, catalog, assets, repository, key, output):
-    """Run on the offline targets host against the reviewed checkout and release mirror."""
-    raw = catalog.read_bytes()
+def preflight_targets(raw, assets, repository):
     parsed = parse_catalog(raw)
+    if not set(parsed.get("legacy_tags", [])) <= _PINS.keys():
+        raise ValueError("No reviewed pin for legacy release")
     for release in parsed["releases"]:
         if release["withdrawn"]:
             continue
@@ -218,10 +230,17 @@ def stage_targets(root, catalog, assets, repository, key, output):
         ):
             raise ValueError("Release incompatible with public export policy")
         check(raw, tag, assets / tag, repository, kind=release["kind"])
+    return parsed
+
+
+def stage_targets(root, catalog, assets, repository, key, output, *, days=None):
+    """Run on the offline targets host against the reviewed checkout and release mirror."""
+    raw = catalog if isinstance(catalog, bytes) else catalog.read_bytes()
+    parsed = preflight_targets(raw, assets, repository)
     target = TargetFile.from_data("catalog.json", raw, ["sha256"])
     role = Targets(
         version=parsed["metadata_version"],
-        expires=datetime.now(UTC) + timedelta(days=90),
+        expires=datetime.now(UTC) + lifetime("targets", days),
         targets={target.path: target},
     )
     proof = signed(role, key, root)
@@ -249,18 +268,29 @@ def validated_targets(directory, root):
     return targets, raw, catalog
 
 
-def finalize(directory, root, root_bytes, version, snapshot_key, timestamp_key, output):
+def finalize(
+    directory,
+    root,
+    root_bytes,
+    version,
+    snapshot_key,
+    timestamp_key,
+    output,
+    *,
+    snapshot_days=None,
+    timestamp_days=None,
+):
     targets, raw, catalog = validated_targets(directory, root)
     now = datetime.now(UTC)
     snapshot = Snapshot(
         version=version,
-        expires=now + timedelta(days=14),
+        expires=now + lifetime("snapshot", snapshot_days),
         meta={"targets.json": MetaFile.from_data(targets.version, raw, ["sha256"])},
     )
     snap = signed(snapshot, snapshot_key, root)
     stamp = Timestamp(
         version=version,
-        expires=now + timedelta(days=3),
+        expires=now + lifetime("timestamp", timestamp_days),
         snapshot_meta=MetaFile.from_data(version, snap, ["sha256"]),
     )
     timestamp = signed(stamp, timestamp_key, root)
@@ -283,6 +313,11 @@ def publication(directory, root, root_bytes, approve=None):
     version = timestamp.version
     snap = (directory / f"{version}.snapshot.json").read_bytes()
     snapshot = verified(snap, root, "snapshot")
+    if set(snapshot.meta) != {"targets.json"} or any(
+        item.length is None or not (item.hashes or {}).get("sha256")
+        for item in (timestamp.snapshot_meta, snapshot.meta["targets.json"])
+    ):
+        raise ValueError("Missing complete metadata binding")
     timestamp.snapshot_meta.verify_length_and_hashes(snap)
     snapshot.meta["targets.json"].verify_length_and_hashes(raw)
     if (
@@ -311,7 +346,14 @@ def publication(directory, root, root_bytes, approve=None):
     # sees them before changing the metadata release.
     tags = {row["name"]: row["commit"]["sha"] for row in _pages("tags")}
     rows = {row["tag_name"]: row for row in _pages("releases") if not row["draft"]}
-    for release in parse_catalog(catalog)["releases"]:
+    parsed = parse_catalog(catalog)
+    for tag in parsed.get("legacy_tags", []):
+        if (
+            tag not in rows
+            or _release(rows[tag], tags.get(tag, ""), legacy=True)["trust"] != "pinned"
+        ):
+            raise ValueError("Legacy release mismatch")
+    for release in parsed["releases"]:
         tag = release["release_id"]
         if not release["withdrawn"] and (
             tag not in rows
@@ -322,9 +364,25 @@ def publication(directory, root, root_bytes, approve=None):
     remote = json.loads(
         subprocess.check_output(["gh", "api", f"repos/{REPO}/releases/tags/{TAG}"])
     )
-    if remote["tag_name"] != TAG or remote["draft"]:
+    if remote["tag_name"] != TAG or remote["draft"] or remote.get("immutable"):
         raise ValueError("Expected existing public metadata release")
-    current = {item["name"]: item.get("digest") for item in remote["assets"]}
+    assets = remote["assets"]
+    if len(assets) >= 100:
+        pages = json.loads(
+            subprocess.check_output(
+                [
+                    "gh",
+                    "api",
+                    "--paginate",
+                    "--slurp",
+                    f"repos/{REPO}/releases/{int(remote['id'])}/assets?per_page=100",
+                ]
+            )
+        )
+        assets = [item for page in pages for item in page]
+    current = {item["name"]: item.get("digest") for item in assets}
+    if len(current) != len(assets) or any(not v for v in current.values()):
+        raise ValueError("Incomplete publication")
     for name, digest in plan.items():
         if (
             name != "timestamp.json"
@@ -359,7 +417,14 @@ def publication(directory, root, root_bytes, approve=None):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    if sys.argv[1:2] in (["renew"], ["monitor"], ["wizard"]):
+        from importlib import import_module
+
+        return import_module("tuf_" + sys.argv[1]).main(sys.argv[2:])
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="Also: wizard, renew, monitor (use --help for each).",
+    )
     commands = parser.add_subparsers(dest="action", required=True)
     for name, args in {
         "keygen": "role owner backup",
@@ -369,10 +434,11 @@ def main():
         "bootstrap": "output",
         "targets": "catalog assets repository key output",
         "finalize": "directory version snapshot_key timestamp_key output",
+        "finalize-online": "directory version output",
         "publish": "directory",
     }.items():
         sub = commands.add_parser(name)
-        if name in {"bootstrap", "targets", "finalize", "publish"}:
+        if name in {"bootstrap", "targets", "finalize", "finalize-online", "publish"}:
             sub.add_argument("--root", type=Path, required=True)
             sub.add_argument(
                 "--sha256", required=True, help="independently reviewed root digest"
@@ -383,9 +449,21 @@ def main():
                 sub.add_argument(arg, choices=ROLES)
             else:
                 sub.add_argument(arg, type=int if arg == "version" else Path)
+        if name in {"targets", "new-root"}:
+            sub.add_argument("--days", type=int)
+        if name == "finalize-online":
+            sub.add_argument("--approved-targets", required=True)
+        if name in {"finalize", "finalize-online"}:
+            sub.add_argument("--snapshot-days", type=int)
+            sub.add_argument("--timestamp-days", type=int)
         if name == "keygen":
             sub.add_argument("--second-backup", type=Path)
         if name == "publish":
+            sub.add_argument(
+                "--state",
+                type=Path,
+                help="Shared publisher state directory required for writes",
+            )
             sub.add_argument(
                 "--approve",
                 help="Upload only after reviewing this exact timestamp digest",
@@ -403,7 +481,7 @@ def main():
     elif a.action == "recover":
         recover(a.backup, a.trusted_public, a.destination)
     elif a.action == "new-root":
-        write(a.output, new_root(a.keys, a.version))
+        write(a.output, new_root(a.keys, a.version, days=a.days))
     elif a.action == "sign-root":
         candidate = a.candidate.read_bytes()
         if input("Type reviewed candidate SHA-256 to authorize signature: ") != sha(
@@ -416,18 +494,48 @@ def main():
     elif a.action == "bootstrap":
         write(a.output, f"PROJECT_ROOT = {raw!r}\n".encode())
     elif a.action == "targets":
-        stage_targets(root, a.catalog, a.assets, a.repository, a.key, a.output)
+        stage_targets(
+            root, a.catalog, a.assets, a.repository, a.key, a.output, days=a.days
+        )
     elif a.action == "finalize":
         finalize(
-            a.directory, root, raw, a.version, a.snapshot_key, a.timestamp_key, a.output
+            a.directory,
+            root,
+            raw,
+            a.version,
+            a.snapshot_key,
+            a.timestamp_key,
+            a.output,
+            snapshot_days=a.snapshot_days,
+            timestamp_days=a.timestamp_days,
         )
+    elif a.action == "finalize-online":
+        # Explicit offline handoff, never invoked by the daily timer.
+        from tuf_renew import finalize_approved
+
+        print(json.dumps(finalize_approved(a, root, raw), indent=2))
     elif a.action == "publish":
-        print(json.dumps(publication(a.directory, root, raw, a.approve), indent=2))
+        if a.approve is None:
+            print(json.dumps(publication(a.directory, root, raw), indent=2))
+            return
+        if not a.state or not a.state.is_dir():
+            parser.error("Use --state on the single publication host")
+        with FileLock(a.state / "publication.lock", timeout=0):
+            if (a.state / "pending").exists():
+                raise ValueError("Resume pending renewal before manual publication")
+            from tuf_managed import manual_reservation
+
+            if publication(a.directory, root, raw)["timestamp.json"] != a.approve:
+                raise ValueError("Review timestamp digest first")
+            release_lock = manual_reservation(a.approve)
+            plan = publication(a.directory, root, raw, a.approve)
+            release_lock()
+            print(json.dumps(plan, indent=2))
 
 
 if __name__ == "__main__":
     try:
-        main()
+        sys.exit(main())
     except (
         ValueError,
         TypeError,

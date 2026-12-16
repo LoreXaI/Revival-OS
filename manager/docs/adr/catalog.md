@@ -1,6 +1,6 @@
 # Catalog v1 and distribution trust
 
-**Status** — Public GitHub discovery and digest-pinned export tested on the published release set. The enrolled download path was exercised with isolated temporary keys and a simulated GitHub repository. See the [owner procedure](tuf-publication.md). Project enrollment, TUF publication and physical qualification remain pending. The Manager contains no official bootstrap, project signing key, executable fixture or firmware. The TUF command stops with `no-project-root` unless using the demonstration. Desktop and NAS release processes remain independent.
+**Status** — Public GitHub discovery and digest-pinned export tested on the published release set. The enrolled download path was exercised with isolated temporary keys and a simulated GitHub repository. Scheduled online renewal was also exercised on a separate GitHub lab with an empty synthetic catalog. See the [owner procedure](tuf-publication.md). Project enrollment, TUF publication and physical qualification remain pending. The Manager contains no official bootstrap, project signing key, executable fixture or firmware. The TUF command stops with `no-project-root` unless using the demonstration. Desktop and NAS release processes remain independent.
 
 ## Public GitHub downloads
 

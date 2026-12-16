@@ -1,5 +1,6 @@
 """Fixed GitHub release locations. No arbitrary URLs, headers or credentials."""
 
+import time
 from pathlib import Path
 from urllib.parse import urljoin
 
@@ -13,6 +14,9 @@ _HOSTS = {"api.github.com", "codeload.github.com", "github.com", "release-assets
 
 
 def github(url: str):
+    # A cached GitHub redirect may still point at the previous timestamp asset.
+    if url == METADATA + "timestamp.json":
+        url += f"?check={time.time_ns()}"
     with httpx.Client(timeout=30, trust_env=False) as client:
         for _ in range(4):
             parsed = httpx.URL(url)

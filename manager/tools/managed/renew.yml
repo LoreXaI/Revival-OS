@@ -1,0 +1,54 @@
+name: TUF daily renewal
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: Rehearsal or standing authorization
+        required: true
+        default: lab
+        options: [lab, production]
+permissions: {}
+concurrency:
+  group: tuf-publisher
+  cancel-in-progress: false
+jobs:
+  renew:
+    if: >-
+      github.repository == 'LoreXaI/revival-tuf-ops' && github.event.repository.private &&
+      github.ref == 'refs/heads/main' &&
+      ((github.event_name == 'workflow_dispatch' && inputs.mode == 'lab') ||
+       (vars.TUF_RENEW_ENABLED == 'true' && vars.TUF_MONITOR_ENABLED == 'true' &&
+        (github.event_name == 'schedule' || inputs.mode == 'production')))
+    environment: ${{ inputs.mode == 'lab' && 'tuf-lab' || 'tuf-online' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --require-hashes -r requirements.txt
+      - name: Public read and private checkpoint rehearsal
+        if: inputs.mode == 'lab'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PYTHONPATH: manager/src
+        run: python manager/tools/tuf_managed.py lab
+      - name: Renew unchanged Targets
+        if: github.event_name == 'schedule' || inputs.mode == 'production'
+        env:
+          PYTHONPATH: manager/src
+          GITHUB_TOKEN: ${{ github.token }}
+          SNAPSHOT_PEM: ${{ secrets.SNAPSHOT_PEM }}
+          SNAPSHOT_PASS: ${{ secrets.SNAPSHOT_PASS }}
+          TIMESTAMP_PEM: ${{ secrets.TIMESTAMP_PEM }}
+          TIMESTAMP_PASS: ${{ secrets.TIMESTAMP_PASS }}
+          PUBLISHER: ${{ secrets.TUF_PUBLISHER }}
+        run: python manager/tools/tuf_managed.py production
