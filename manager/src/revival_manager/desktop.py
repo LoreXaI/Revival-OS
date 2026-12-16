@@ -130,6 +130,16 @@ def load(bridge):
 def main(*, smoke=False):
     QQuickStyle.setStyle("Basic")
     app = QGuiApplication(sys.argv[:1])
+    if smoke and sys.platform == "linux":
+        from PySide6.QtGui import QFont, QFontDatabase
+
+        # Use a known face on headless runners without a desktop font preference.
+        font = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
+        if font.is_file():
+            fid = QFontDatabase.addApplicationFont(str(font))
+            families = QFontDatabase.applicationFontFamilies(fid)
+            if families:
+                app.setFont(QFont(families[0]))
     app.setApplicationName("Revival OS Manager")
     app.setWindowIcon(QIcon(str(UI / "logo.svg")))
     bridge = Bridge(Journal())
@@ -138,12 +148,20 @@ def main(*, smoke=False):
         from PySide6.QtCore import QTimer
         from PySide6.QtGui import QFontMetrics
 
-        def check_window():
-            window = engine.rootObjects()[0]
+        def check_window(window=engine.rootObjects()[0]):
             frame = window.grabWindow()
             ok = window.isVisible() and frame.width() >= 1024 and frame.height() >= 700
             metrics = QFontMetrics(app.font())
             ok = ok and all(metrics.inFont(c) for c in "Revival OS àèìòù")
+            print(
+                "Qt",
+                app.platformName(),
+                frame.size(),
+                metrics.fontDpi(),
+                app.font().family(),
+                "missing:",
+                [c for c in "Revival OS àèìòù" if not metrics.inFont(c)],
+            )
             target = Path("desktop-smoke.png")
             app.exit(0 if ok and not target.exists() and frame.save(str(target)) else 1)
 
