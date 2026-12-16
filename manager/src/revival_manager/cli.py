@@ -59,7 +59,7 @@ def main():
                 args.command,
                 {k: v for k, v in vars(args).items() if k != "command"},
             )
-        print(json.dumps(result, ensure_ascii=False, indent=2, default=str))
+        print(json.dumps(result, ensure_ascii=True, indent=2, default=str))
     except Exception as exc:
         print(
             json.dumps({"error": error_code(exc), "operation": args.command}),
