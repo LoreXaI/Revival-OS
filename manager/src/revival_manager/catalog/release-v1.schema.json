@@ -6,6 +6,7 @@
   "required": ["schema_version", "metadata_version", "releases"],
   "properties": {
     "schema_version": {"const": 1},
+    "legacy_tags": {"$ref": "#/$defs/ids"},
     "metadata_version": {"$ref": "#/$defs/revision"},
     "releases": {"type": "array", "items": {"$ref": "#/$defs/release"}}
   },
@@ -79,6 +80,7 @@
           "required": ["recipe", "runtime", "dependencies", "compile"],
           "properties": {
             "recipe": {"$ref": "#/$defs/id"},
+            "kernel_release": {"$ref": "#/$defs/id"},
             "runtime": {"$ref": "#/$defs/text"},
             "dependencies": {"$ref": "#/$defs/ids"},
             "compile": {"type": "boolean"}

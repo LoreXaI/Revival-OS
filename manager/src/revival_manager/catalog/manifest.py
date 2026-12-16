@@ -73,7 +73,7 @@ def parse_catalog(raw: bytes) -> dict:
         catalog = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique,
                              parse_constant=invalid_number, parse_float=invalid_number)
         _SCHEMA.validate(catalog)
-        ids = set()
+        ids = set(catalog.get('legacy_tags', []))
         for release in catalog["releases"]:
             if release["release_id"] in ids:
                 raise CatalogError("duplicate-release")

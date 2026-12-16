@@ -9,10 +9,10 @@ from pathlib import Path
 from revival_manager.catalog.manifest import CatalogError, parse_catalog
 
 
-def check(raw: bytes, release_id: str, assets: Path, repository: Path):
+def check(raw: bytes, release_id: str, assets: Path, repository: Path, *, kind="firmware"):
     catalog = parse_catalog(raw)
     release = next((r for r in catalog["releases"] if r["release_id"] == release_id), None)
-    if not release or release["kind"] != "firmware" or release["withdrawn"]:
+    if not release or release["kind"] != kind or release["withdrawn"]:
         raise CatalogError("missing-firmware")
     if any(q["scope"] == "fixture" for q in release["qualification"]):
         raise CatalogError("synthetic-release")

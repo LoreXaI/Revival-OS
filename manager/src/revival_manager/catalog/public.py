@@ -1,4 +1,4 @@
-"""Public GitHub discovery and pinned exports, independent of TUF authorization."""
+"""GitHub release discovery with separately authenticated download policy."""
 
 import hashlib
 import json
@@ -9,7 +9,8 @@ from copy import deepcopy
 from datetime import UTC, datetime
 from pathlib import Path, PurePosixPath
 
-from . import CatalogError, _atomic, _blob, _guard
+from . import Catalog, CatalogError, _atomic, _blob, _guard
+from .distribution import distribution
 from .manifest import HERE
 from .transport import DOWNLOADS, Repository, github
 
@@ -39,20 +40,28 @@ def _pages(endpoint):
     raise CatalogError("catalog-size")
 
 
-def _release(row: dict, commit: str) -> dict:
+def _release(
+    row: dict, commit: str, signed: dict | None = None, *, legacy=True
+) -> dict:
     tag = row["tag_name"]
     if not isinstance(tag, str) or type(row["prerelease"]) is not bool:
         raise CatalogError("github-response")
-    pin = _PINS.get(tag)
+    kind = "manager" if tag.startswith("manager-") else "firmware"
+    pin = _PINS.get(tag) if legacy else None
+    if signed is not None and signed["kind"] == kind:
+        pin = distribution(signed)
     matches = bool(
         pin
-        and row["id"] == pin["id"]
         and commit == pin["commit"]
-        and row["prerelease"] == pin["prerelease"]
+        and (
+            row["prerelease"] == (signed["channel"] != "stable")
+            if signed
+            else row["id"] == pin["id"] and row["prerelease"] == pin["prerelease"]
+        )
     )
     expected = {a["name"]: a for a in pin["assets"]} if matches else {}
     assets = []
-    if matches:
+    if matches and signed is None:
         assets.append(dict(expected["source.tar.gz"], pinned=True))
     for raw in row["assets"]:
         name = raw["name"]
@@ -62,7 +71,7 @@ def _release(row: dict, commit: str) -> dict:
         digest = str(raw.get("digest") or "").removeprefix("sha256:")
         pinned = bool(
             baseline
-            and baseline["role"] != "source"
+            and (signed is not None or baseline["role"] != "source")
             and baseline["size"] == raw["size"]
             and raw.get("digest") == "sha256:" + baseline["sha256"]
         )
@@ -84,9 +93,14 @@ def _release(row: dict, commit: str) -> dict:
     return {
         "tag": tag,
         "name": str(row["name"] or tag)[:256],
-        "notes": str(row["body"] or "")[:16384],
-        "kind": "manager" if tag.startswith("manager-") else "firmware",
-        "published_at": str(row["published_at"]),
+        "notes": signed["notes"]
+        if signed and pinned
+        else str(row["body"] or "")[:16384],
+        "kind": kind,
+        "trust": ("tuf" if signed else "pinned") if pinned else "unverified",
+        "published_at": signed["published_at"]
+        if signed and pinned
+        else str(row["published_at"]),
         "prerelease": row["prerelease"],
         "commit": commit,
         "pinned": pinned,
@@ -165,14 +179,31 @@ class _Transport(Repository):
 class PublicCatalog:
     """Browse public releases. Export only the reviewed, byte-pinned set."""
 
-    def __init__(self, cache_dir: Path):
+    def __init__(self, cache_dir: Path, *, tuf_cache_dir: Path | None = None):
+        self._catalog = Catalog(tuf_cache_dir or cache_dir)
+        self._signed = {}
+        self._revision = None
         self._dir = Path(cache_dir) / "github-v1"
         self.last_sync = None
         self._rows = []
 
+    @property
+    def tuf_enabled(self):
+        return self._catalog.enrolled
+
+    def _recheck(self):
+        if self.tuf_enabled:
+            self._catalog.refresh(offline=True)
+            if self._catalog.revision != self._revision:
+                raise CatalogError("selection-changed")
+
     def refresh(self, offline: bool = False) -> list[dict]:
         self._rows = []
         with _guard(self._dir):
+            if self.tuf_enabled:
+                catalog = self._catalog.refresh(offline=offline)
+                self._signed = {r["release_id"]: r for r in catalog}
+                self._revision = self._catalog.revision
             index = self._dir / "index.json"
             if offline:
                 if not index.is_file():
@@ -186,9 +217,15 @@ class PublicCatalog:
                 }
             tags = {t["name"]: t["commit"]["sha"] for t in data["tags"]}
             releases = [
-                _release(r, tags.get(r["tag_name"], ""))
+                _release(
+                    r,
+                    tags.get(r["tag_name"], ""),
+                    self._signed.get(r["tag_name"]),
+                    legacy=not self.tuf_enabled
+                    or r["tag_name"] in self._catalog.legacy_tags,
+                )
                 for r in data["releases"]
-                if not r["draft"]
+                if not r["draft"] and r["tag_name"] != "manager-catalog-v1"
             ]
             if len({r["tag"] for r in releases}) != len(releases):
                 raise CatalogError("duplicate-release")
@@ -226,12 +263,14 @@ class PublicCatalog:
         if not any(r["tag"] == tag and r["pinned"] for r in self._rows):
             raise CatalogError("unpinned-release")
         # No URL, filename or executable instruction ever comes from the API.
-        pin = _PINS[tag]
+        signed = self._signed.get(tag)
+        pin = distribution(signed) if signed else _PINS[tag]
         selected = [a for a in pin["assets"] if asset is None or asset == a["name"]]
         if not selected:
             raise CatalogError("unknown-asset")
         dest = Path(destination).absolute()
         with _guard(self._dir):
+            self._recheck()
             if dest.exists() or dest.is_symlink():
                 raise CatalogError("destination-exists")
             dest.parent.mkdir(parents=True, exist_ok=True)
@@ -241,12 +280,12 @@ class PublicCatalog:
                 for item in selected:
                     url = (
                         _SOURCE + pin["commit"]
-                        if item["role"] == "source"
+                        if signed is None and item["role"] == "source"
                         else DOWNLOADS + tag + "/" + item["name"]
                     )
                     progress(item["name"])
                     path = _blob(
-                        self._dir / "blobs",
+                        self._catalog.blobs if signed else self._dir / "blobs",
                         item["sha256"],
                         item["size"],
                         url,
@@ -257,7 +296,18 @@ class PublicCatalog:
                     if _digest(output) != item["sha256"]:
                         raise CatalogError("digest-mismatch")
                     progress(f"{item['name']} 100%")
-                if (stage / "source.tar.gz").exists():
+                self._recheck()
+                if signed:
+                    recipe = pin.get("recipe")
+                    if (
+                        recipe
+                        and (stage / recipe["source"]).is_file()
+                        and ("kit" not in recipe or (stage / recipe["kit"]).is_file())
+                    ):
+                        (stage / "kit.json").write_text(
+                            json.dumps(recipe, indent=2), encoding="utf-8"
+                        )
+                elif (stage / "source.tar.gz").exists():
                     _prepare_source(stage, pin["commit"], pin.get("recipe"))
                 files = sorted(str(dest / file.name) for file in stage.iterdir())
                 stage.rename(dest)
@@ -266,5 +316,5 @@ class PublicCatalog:
             "directory": str(dest),
             "files": files,
             "commit": pin["commit"],
-            "trust": "pinned",
+            "trust": "tuf" if signed else "pinned",
         }

@@ -16,12 +16,12 @@ from packaging.version import Version
 from tuf.api import exceptions
 from tuf.ngclient import Updater
 
+from .bootstrap import PROJECT_ROOT as _PROJECT_ROOT
 from .manifest import HERE, MAX_CATALOG, CatalogError, compatible, parse_catalog
 from .transport import DOWNLOADS, METADATA, Repository
 
 # An approved bootstrap must arrive in a reviewed Manager build. No path,
 # network response or user setting can enable the fixture for real releases.
-_PROJECT_ROOT: bytes | None = None
 _FIXTURE = HERE / "fixture"
 
 
@@ -90,6 +90,17 @@ class Catalog:
         self.last_sync: str | None = None
         self._releases: list[dict] = []
 
+        self.revision = None
+        self.legacy_tags = frozenset()
+
+    @property
+    def enrolled(self):
+        return self._fixture is None and _PROJECT_ROOT is not None
+
+    @property
+    def blobs(self):
+        return self._dir / "blobs"
+
     def refresh(self, offline: bool = False) -> list[dict]:
         self._releases.clear()
         with _guard(self._dir):
@@ -133,6 +144,8 @@ class Catalog:
             with _atomic(state) as output:
                 output.write(json.dumps({"at": now, "version": revision, "digest": digest}).encode())
             self.last_sync = now
+        self.revision = revision
+        self.legacy_tags = frozenset(catalog.get("legacy_tags", []))
         self._releases = [r for r in catalog["releases"] if not r["withdrawn"]]
 
     def select(self, operation: str = "build", *, channel: str = "stable",
