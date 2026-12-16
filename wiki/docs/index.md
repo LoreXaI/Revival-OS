@@ -4,6 +4,8 @@ Revival OS è un sistema operativo Linux per riportare in servizio il NAS QNAP T
 
 Il sistema integra un pannello di amministrazione, condivisioni Samba, NFS e SFTP, diagnostica RAID e SMART, controllo dello chassis e aggiornamenti firmati con recupero della versione precedente. Download Station gestisce BitTorrent. aMule e Revival Media sono installabili come pacchetti opzionali.
 
+[Windows x64 · EXE](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.2.0/RevivalManager-Setup.exe) · [Ubuntu 26.04 x64 · DEB](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.2.0/revival-manager_0.2.0_amd64.deb) · [Manuale italiano · PDF](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.2.0/Revival-OS-Manager-IT.pdf) · [SHA256SUMS](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.2.0/SHA256SUMS)
+
 | Per iniziare | Dove leggere |
 | --- | --- |
 | Usare il programma desktop | [Revival OS Manager](flows/manager.md) |

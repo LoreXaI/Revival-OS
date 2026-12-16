@@ -54,7 +54,7 @@ CPU 70 % su 15 s   RAM disponibile 236 MiB   SoC 34,3 °C   Tempo di attività 4
 Rete           Ricezione 3 KiB/s · Invio 0 KiB/s     Interfacce e traffico →
 ```
 
-Usare testo visibile per stato e unità. Annunciare le transizioni significative una volta, con aggiornamenti numerici silenziosi. Tenere il controllo espandibile fuori dai nodi ricreati al refresh. Verificare focus, ritorno dalla baia, zoom 200%, entrambi i temi e lettore di schermo secondo il [design](../../../design.md#composizione-densità-e-accessibilità).
+Usare testo visibile per stato e unità. Annunciare le transizioni significative una volta, con aggiornamenti numerici silenziosi. Tenere il controllo espandibile fuori dai nodi ricreati al refresh. Verificare focus, ritorno dalla baia, zoom 200%, entrambi i temi e lettore di schermo secondo il [design](../../design.md#composizione-densità-e-accessibilità).
 
 ## Prova locale e limiti
 

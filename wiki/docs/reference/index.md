@@ -5,7 +5,7 @@ I dettagli di configurazione, i risultati di collaudo e le procedure di build se
 | Argomento | Documento |
 | --- | --- |
 | Sistema 1.90 | [Release](https://github.com/LoreXaI/Revival-OS/releases/tag/v1.90) · [Qualifica hardware](../testing/v1.90.md) |
-| Applicazione desktop | [Manager](https://github.com/LoreXaI/Revival-OS/releases/tag/manager-v0.1.0) · [Procedura](../flows/manager.md) |
+| Applicazione desktop | [Manager](https://github.com/LoreXaI/Revival-OS/releases/tag/manager-v0.2.0) · [Procedura](../flows/manager.md) |
 | Prima versione sorgente | [Note di rilascio 1.0-rc25](https://github.com/LoreXaI/Revival-OS/blob/main/docs/releases/v1.0-rc25.md) |
 | Evidenze e identificazione delle immagini | [Rapporto RC25](https://github.com/LoreXaI/Revival-OS/blob/main/docs/evidence/v1.0-rc25/README.md) e [impronte SHA-256](https://github.com/LoreXaI/Revival-OS/blob/main/docs/evidence/v1.0-rc25/reference-digests.json) |
 | Efficienza dei protocolli e routine ARMv5 | [Audit Samba, SFTP, HTTPS e crittografia scalare](https://github.com/LoreXaI/Revival-OS/blob/main/docs/evidence/protocol-efficiency/README.md) |

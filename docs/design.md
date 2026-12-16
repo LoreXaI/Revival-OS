@@ -1,6 +1,6 @@
 # Design della console Revival OS
 
-La console del TS-419P+ serve a capire se i dati sono accessibili, individuare cosa richiede attenzione e intervenire sul componente giusto. La Panoramica risponde a queste domande prima di mostrare le metriche di attività. La stessa gerarchia guida le viste operative. Ogni vista identifica l’oggetto gestito, espone lo stato utile alla decisione e mette l’azione accanto al suo destinatario. Questo documento descrive il design di riferimento. Evidenze, priorità e sequenza di implementazione sono nel [piano canonico](docs/dashboard-plan.md).
+La console del TS-419P+ serve a capire se i dati sono accessibili, individuare cosa richiede attenzione e intervenire sul componente giusto. La Panoramica risponde a queste domande prima di mostrare le metriche di attività. La stessa gerarchia guida le viste operative. Ogni vista identifica l’oggetto gestito, espone lo stato utile alla decisione e mette l’azione accanto al suo destinatario. Questo documento descrive il design di riferimento. Evidenze, priorità e sequenza di implementazione sono nel [piano canonico](dashboard-plan.md).
 
 ## Profili e compiti
 
@@ -11,7 +11,7 @@ La console del TS-419P+ serve a capire se i dati sono accessibili, individuare c
 | Utente dei file | Esplora file | Trovare una cartella concessa e usare le operazioni disponibili con i permessi effettivi |
 | Operatore da terminale | CLI amministrativa esistente o strumento di sola lettura sul client | Consultare lo stato e usare i percorsi amministrativi già previsti dal prodotto |
 
-Il renderer usa i ruoli e le capability effettive. Il profilo file offre accesso diretto alle cartelle concesse e ai comandi di sessione. L’osservatore dispone delle viste consentite dalla propria modalità, incluso il viewer locale di sola lettura. I listener, le CGI e il broker determinano autorizzazioni ed effetti. [Dashboard e CLI](wiki/docs/domains/dashboard.md) · [Sessione web](buildroot/package/revival-lan-observer/web-session.c) · [Viewer locale](ui/phase4/viewer.py)
+Il renderer usa i ruoli e le capability effettive. Il profilo file offre accesso diretto alle cartelle concesse e ai comandi di sessione. L’osservatore dispone delle viste consentite dalla propria modalità, incluso il viewer locale di sola lettura. I listener, le CGI e il broker determinano autorizzazioni ed effetti. [Dashboard e CLI](../wiki/docs/domains/dashboard.md) · [Sessione web](../buildroot/package/revival-lan-observer/web-session.c) · [Viewer locale](../ui/phase4/viewer.py)
 
 ## Struttura e orientamento
 
@@ -87,7 +87,7 @@ Usare l’italiano per stato e azione e conservare i nomi tecnici RAID, SMART, S
 | Accesso e pacchetti | Messaggi distinti per «Sessione scaduta», «Accesso non disponibile», «Pacchetto non installato», «Servizio fermo» e «API in avvio», quando il backend conferma lo stato. |
 | Operazione | «Richiesta inviata», «In corso», «Completata» o esito specifico, secondo il contratto. Conservare gli input al fallimento e impedire doppi invii. Una conferma nomina entità, effetti, dati coinvolti ed eventuale scadenza. |
 
-**Prendi visione** conserva visibile la condizione finché attiva. **Svuota storico** mostra la portata e usa la revisione visualizzata. Per i log usare **Nascondi righe già viste**. Le azioni di configurazione conservano i verbi **Verifica**, **Salva**, **Applica** e **Ripristina precedente**, con revisione desiderata, applicata e rilevata accanto ai valori pertinenti. [Registro storage](buildroot/full-system/storage-events/README.md) · [Configurazioni](wiki/docs/domains/dashboard.md#configurazione-e-controllo)
+**Prendi visione** conserva visibile la condizione finché attiva. **Svuota storico** mostra la portata e usa la revisione visualizzata. Per i log usare **Nascondi righe già viste**. Le azioni di configurazione conservano i verbi **Verifica**, **Salva**, **Applica** e **Ripristina precedente**, con revisione desiderata, applicata e rilevata accanto ai valori pertinenti. [Registro storage](../buildroot/full-system/storage-events/README.md) · [Configurazioni](../wiki/docs/domains/dashboard.md#configurazione-e-controllo)
 
 ## Composizione, densità e accessibilità
 
@@ -112,11 +112,11 @@ Usare l’italiano per stato e azione e conservare i nomi tecnici RAID, SMART, S
 | Bordo del controllo | `#6a7f8e` | `#7b8d99` |
 | Avviso e criticità | `#f0c281` e `#f3a99f` | `#88550b` e `#9c342c` |
 
-Avviso e criticità associano testo e segno al colore. Le serie di rete usano verde acqua e blu, tratto continuo e tratteggio. Il passaggio di tema aggiorna insieme testo e sfondo. Verificare **4,5:1** per il testo normale e **3:1** per segni grafici e contorni necessari, anche all’apertura di viste e dialoghi. Il movimento si limita al feedback che chiarisce l’interazione e rispetta la preferenza di movimento ridotto. [Palette sorgente](ui/phase4/settings.css)
+Avviso e criticità associano testo e segno al colore. Le serie di rete usano verde acqua e blu, tratto continuo e tratteggio. Il passaggio di tema aggiorna insieme testo e sfondo. Verificare **4,5:1** per il testo normale e **3:1** per segni grafici e contorni necessari, anche all’apertura di viste e dialoghi. Il movimento si limita al feedback che chiarisce l’interazione e rispetta la preferenza di movimento ridotto. [Palette sorgente](../ui/phase4/settings.css)
 
 ### Controllo dei pattern generici
 
-Eliminare griglie di KPI indistinti, pillole e icone ornamentali, gradienti, ombre decorative, animazioni d’ingresso, intestazioni duplicate, testi riempitivi e grafici privi di domanda operativa. Sostituire la scheda della versione installata con una riga di stato e il doppio marcatore nel menu con il trattamento unico di selezione. Conservare la fascia di guasto, il focus sulla baia, la barra di capacità e i dialoghi con effetti da confermare. La review confronta le viste renderizzate sugli stessi compiti. Ogni scelta visiva ha una funzione riconoscibile e l’esito atteso è zero pattern generici confermati. [Criteri di chiusura](docs/dashboard-plan.md#criteri-di-chiusura)
+Eliminare griglie di KPI indistinti, pillole e icone ornamentali, gradienti, ombre decorative, animazioni d’ingresso, intestazioni duplicate, testi riempitivi e grafici privi di domanda operativa. Sostituire la scheda della versione installata con una riga di stato e il doppio marcatore nel menu con il trattamento unico di selezione. Conservare la fascia di guasto, il focus sulla baia, la barra di capacità e i dialoghi con effetti da confermare. La review confronta le viste renderizzate sugli stessi compiti. Ogni scelta visiva ha una funzione riconoscibile e l’esito atteso è zero pattern generici confermati. [Criteri di chiusura](dashboard-plan.md#criteri-di-chiusura)
 
 ## Confine fra client e NAS
 
@@ -124,4 +124,4 @@ Il NAS serve HTML, CSS e JavaScript statici con Lighttpd e risponde con dati e o
 
 Le letture automatiche sono di competenza della vista attiva. La telemetria di base usa al più una richiesta in corso per scheda, con cadenza normale di 15 s nelle viste di monitoraggio, ripresa se serve e rallentamento ai guasti. Una scheda in background sospende i nuovi poll automatici. Esplora file e le viste senza dipendenza dalla telemetria usano le proprie API quando necessario. Aggiornamenti riusa uno snapshot recente o legge una volta versione e modalità della root all’ingresso, con rilettura esplicita e invalidazione a seguito di cambi pertinenti. La procedura di aggiornamento segue la propria API. Il refresh mostra dati già acquisibili dai percorsi passivi. Frequenze e policy dei campionatori, allarmi storage e protezione termica appartengono al NAS.
 
-Il viewer di sola lettura conserva il percorso PC → snapshot → browser su loopback. La CLI resta il percorso testuale operativo. Qualunque TUI terminale dedicata usa un eseguibile installato sul client e riusa i canali e i permessi esistenti, con parità degli stati rilevanti e senza processo residente aggiuntivo sul NAS. Il piano attuale applica questa architettura alla dashboard web e copre la compatibilità del viewer. [Pubblicatore snapshot](ui/phase4/publish-revival.sh) · [Telemetria nativa](buildroot/package/revival-lan-observer/telemetry-cgi) · [Budget della revisione](docs/dashboard-plan.md#criteri-di-chiusura)
+Il viewer di sola lettura conserva il percorso PC → snapshot → browser su loopback. La CLI resta il percorso testuale operativo. Qualunque TUI terminale dedicata usa un eseguibile installato sul client e riusa i canali e i permessi esistenti, con parità degli stati rilevanti e senza processo residente aggiuntivo sul NAS. Il piano attuale applica questa architettura alla dashboard web e copre la compatibilità del viewer. [Pubblicatore snapshot](../ui/phase4/publish-revival.sh) · [Telemetria nativa](../buildroot/package/revival-lan-observer/telemetry-cgi) · [Budget della revisione](dashboard-plan.md#criteri-di-chiusura)

@@ -1,12 +1,24 @@
-# Revival OS Manager · 0.1.0
+# Revival OS Manager · 0.2.0
 
-Anteprima desktop indipendente per Linux x86-64. [English](#quick-start) · [Evidenze e limiti](docs/acceptance.md) · [Kit](docs/kit.md) · [Catalogo](docs/adr/catalog.md) · [Supporti](docs/adr/storage.md)
+[Windows x64 · EXE](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.2.0/RevivalManager-Setup.exe) · [Ubuntu 26.04 x64 · DEB](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.2.0/revival-manager_0.2.0_amd64.deb) · [Manuale italiano · PDF](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.2.0/Revival-OS-Manager-IT.pdf) · [SHA256SUMS](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.2.0/SHA256SUMS)
+
+Anteprima desktop per Windows e Ubuntu x86-64. [English](#quick-start) · [Evidenze e limiti](docs/acceptance.md) · [Kit](docs/kit.md) · [Catalogo](docs/adr/catalog.md) · [Supporti](docs/adr/storage.md)
 
 ![Panoramica](docs/screenshots/hardware.png)
 
 ## Inizia qui
 
-Scarica il [pacchetto Ubuntu 26.04 x86-64](https://github.com/LoreXaI/Revival-OS/releases/tag/manager-v0.1.0). Apri il file .deb con il gestore software, includi i pacchetti consigliati e avvia **Revival OS Manager** dal menu applicazioni. Il sistema gestisce Qt e Python. Per altre distribuzioni è disponibile il wheel Python 3.12+. Il kit richiede un ambiente Linux. Sorgenti e kit restano separati dal programma.
+**Windows** · Il setup per utente include Python e Qt ed è privo di firma Authenticode. Per assemblare apri **Impostazioni → Controlla ambiente**. Se necessario autorizza **Attiva WSL 2**, riavvia e scegli **Configura Linux** con un nuovo consenso. [Installazione Windows](docs/windows.md) · [Ambiente WSL](docs/kit.md#windows-x86-64--wsl-2)
+
+**Ubuntu** · Apri il file .deb con il gestore software, includi i pacchetti consigliati e avvia **Revival OS Manager** dal menu applicazioni. Il sistema gestisce Qt e Python. Per altre distribuzioni è disponibile il wheel Python 3.12+. Il kit richiede un ambiente Linux. Sorgenti e kit restano separati dal programma.
+
+## Scaricare una versione
+
+In **Aggiornamenti** seleziona il prodotto e premi **Cerca versioni**. **Stabili** esclude le anteprime. **Ultima pubblicata** include le anteprime e restituisce una sola versione. **Sperimentali** mostra le anteprime, compreso il Manager 0.2.0. **Archivio** comprende entrambi i canali.
+
+**Scarica e verifica** salva in una nuova cartella solo file con impronte già incluse nel Manager. Per le versioni successive è disponibile il collegamento a GitHub. Dopo il download, **Usa questo kit** apre la preparazione standard e **Build da sorgenti** apre Buildroot quando disponibile. In modalità offline usa **Leggi cache** dopo aver scaricato i file. Il catalogo TUF di prova è separato.
+
+![Canali e file di una release](docs/screenshots/catalog.png)
 
 **La scheda hardware riporta il [collaudo RC25 → 1.90](../docs/evidence/v1.90/README.md)**. La release 1.90 distribuisce sorgenti e strumenti. L’esempio guidato usa il kit generico della preview 2. [Differenze tra le versioni](docs/firmware-1.90.md)
 
@@ -16,17 +28,17 @@ Scarica il [pacchetto Ubuntu 26.04 x86-64](https://github.com/LoreXaI/Revival-OS
 4. Per aggiornare, scegli la copia offline completa della USB in servizio. Il kit legge la tabella delle partizioni, ricava la root per il rollback e confronta le chiavi. Occorrono il nome originale, il vault e la passphrase. Nessuna nuova identità è ammessa per l’aggiornamento.
 5. Solo per la prima installazione puoi richiedere nuove chiavi. Mantieni copie protette di `device.vault`, della chiave SSH privata `administrator`, del nome scelto e della passphrase. Conserva la passphrase separatamente. Scegli una destinazione privata con spazio sufficiente. Apri **l’ultima cartella** per trovare il rapporto in `output/report.json`, l’immagine in `output/usb/usb.img` e la coppia in `output/rescue/`, oppure il bundle in `output/signed/system-update.swu`. In caso di errore controlla le chiavi eventualmente create prima di ricominciare.
 6. Per un aggiornamento Revival già avviabile segui [il percorso della dashboard](../wiki/docs/flows/update-recovery.md). Non caricare il bundle in QTS. Prima installazione persistente, soccorso e recupero QNAP sono guidati. I dati SATA richiedono un backup indipendente. In **Ripristino** puoi anche creare una copia verificata di un file immagine esistente.
-7. Il catalogo ufficiale richiede una radice di progetto approvata. Per provare la verifica seleziona **Catalogo di prova** e **Includi preview**. Verifica e scarica prima di usare **Offline**. La fixture contiene testo sintetico. In **Registro attività** controlla l’anteprima JSON prima di esportare la diagnostica.
+7. Per la distribuzione automatica firmata TUF serve una radice di progetto approvata. Per provare la verifica seleziona **Catalogo di prova** e **Includi preview**. Verifica e scarica prima di usare **Offline**. La fixture contiene testo sintetico. In **Registro attività** controlla l’anteprima JSON prima di esportare la diagnostica.
 
 [Build e firma](docs/screenshots/prepare.png) · [Identificazione](docs/screenshots/inventory.png) · [Installazione](docs/screenshots/install.png) · [Ripristino](docs/screenshots/recovery.png) · [Aiuto](docs/screenshots/help.png)
 
 ## Quick start
 
-[Download the Ubuntu 26.04 amd64 package](https://github.com/LoreXaI/Revival-OS/releases/tag/manager-v0.1.0) and install with recommended dependencies. Launch **Revival OS Manager**. [Hardware profile](docs/screenshots/hardware-en.png) shows the dated firmware qualification. The generic example kit belongs to preview 2. Version 1.90 ships source and tools. In **Add NAS**, browse Bonjour announcements or enter the private IPv4 from the router. Match the MAC and full model on the physical label. This stores an unverified local record. Network discovery does not log in. The PC can work offline.
+[Windows x64 setup](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.2.0/RevivalManager-Setup.exe) includes Python and Qt. It is unsigned. See [Windows setup](docs/windows.md) for verification. On Ubuntu [install the amd64 package](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.2.0/revival-manager_0.2.0_amd64.deb) with recommended dependencies. In Updates choose the product, then Stable, Latest published, Experimental or Archive. Check releases and download verified files before switching to offline mode. Launch **Revival OS Manager**. [Hardware profile](docs/screenshots/hardware-en.png) shows the dated firmware qualification. The generic example kit belongs to preview 2. Version 1.90 ships source and tools. In **Add NAS**, browse Bonjour announcements or enter the private IPv4 from the router. Match the MAC and full model on the physical label. This stores an unverified local record. Network discovery does not log in. The PC can work offline.
 
 In **Build and signing**, choose first installation or update. Select a trusted local folder with kit.json and both matching archives. The local kit runs with your permissions and temporary access to owner keys. For a first installation, enter a stable device name, verified panel and MAC addresses in physical port order. Use **Find USB** and check model, size and serial. The GUI uses the capacity to create a file only. Choose new keys only for an initial installation. Keep the encrypted administrator key, vault, device name and separate passphrase backup safe.
 
-For updates, supply a full offline USB image and the existing owner vault. The adapter extracts the rollback root and checks the enrolled identity. Open the last folder for the report and signed bundle. Use the resident Revival dashboard for application and post-boot checks. Never upload a Revival bundle to QTS. Keep independent SATA backups. Recovery supports local file backup and verification. The official catalog awaits approved project trust. To exercise synthetic data, enable both test catalog and previews. Windows support is preliminary.
+For updates, supply a full offline USB image and the existing owner vault. The adapter extracts the rollback root and checks the enrolled identity. Open the last folder for the report and signed bundle. Use the resident Revival dashboard for application and post-boot checks. Never upload a Revival bundle to QTS. Keep independent SATA backups. Recovery supports local file backup and verification. GitHub downloads require bundled digests. The separate TUF catalog awaits an approved project root. To exercise synthetic data, enable both test catalog and previews. WSL 2 setup and hardware operations require separate field tests.
 
 ## Development
 
@@ -49,3 +61,7 @@ python tools/stage_local.py v1.0-rc25-preview.2 docs/kit-example.json /path/to/a
 Optional Ubuntu helper `tools/local_linux.sh /path/to/apt-packages` checks the five named debs against the local APT index and extracts them next to the development launcher. Use a private, trusted directory with exactly one matching version per package. This local layout is excluded from distribution. The Debian package relies on the OS package manager.
 
 Use `revival-manager --help` for JSON CLI operations. Keep image paths and inventory output private. `revival-manager diff old.json new.json` compares per-check dependencies. `python tools/audit_release.py TAG --repo ..` compares the recorded firmware baseline with an exact Git revision. Review unclassified changes too. See [integration notes](docs/acceptance.md).
+
+## Manuale PDF
+
+Per rigenerare la [guida italiana](docs/Revival-OS-Manager-IT.pdf) esegui `python tools/manual.py` da questa cartella con ReportLab e i font Noto Sans installati su Linux. Le schermate sono in `docs/screenshots`.

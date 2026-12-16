@@ -2,12 +2,24 @@
 
 Revival OS brings a current Linux and Buildroot system to the QNAP TS-419P+. It includes a web dashboard, RAID and SMART monitoring, Samba, NFS, SFTP, a download station, and signed system updates with rollback.
 
+## Downloads
+
+[Guida ai file e archivio delle versioni](docs/releases/README.md)
+
+| Product | Choose a file |
+| --- | --- |
+| **Desktop Manager 0.2.0** · preview | [Windows x64 · EXE](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.2.0/RevivalManager-Setup.exe) · [Ubuntu 26.04 x64 · DEB](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.2.0/revival-manager_0.2.0_amd64.deb) · [Manuale italiano · PDF](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.2.0/Revival-OS-Manager-IT.pdf) · [SHA256SUMS](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.2.0/SHA256SUMS) |
+| **Firmware 1.90** · stable source | [Source archive](https://github.com/LoreXaI/Revival-OS/archive/refs/tags/v1.90.tar.gz) · [Release notes](https://github.com/LoreXaI/Revival-OS/releases/tag/v1.90) · [Offline wiki](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.2.0/Revival-OS-1.90-Manager-0.2.0-wiki-it.zip) |
+| **Firmware kit** · experimental | [RC25 Preview 2](https://github.com/LoreXaI/Revival-OS/releases/tag/v1.0-rc25-preview.2) · [Assembly instructions](docs/releases/v1.0-rc25-preview.2.md) |
+
+Use the desktop installer on your PC. Windows Setup is unsigned. [Windows and WSL 2](manager/docs/windows.md) · [Manager releases](https://github.com/LoreXaI/Revival-OS/releases?q=manager-v) · [Latest stable firmware](https://github.com/LoreXaI/Revival-OS/releases/latest) · [All releases](https://github.com/LoreXaI/Revival-OS/releases)
+
 **[Revival OS 1.90](https://github.com/LoreXaI/Revival-OS/releases/tag/v1.90)** is the current source release. The signed update from RC25 to 1.90 passed on a physical TS-419P+. The booted root matched the candidate, both GPT copies were preserved and RAID1 returned healthy. [Hardware results](docs/evidence/v1.90/README.md) · [Release notes](docs/releases/v1.90.md)
 
 | On the NAS · Revival OS | On your PC · Revival OS Manager |
 | --- | --- |
 | [![Dashboard with example storage and network data](wiki/docs/images/dashboard-1.90.png)](wiki/docs/domains/dashboard.md) | [![Manager showing the dated TS-419P+ lab results](manager/docs/screenshots/hardware.png)](manager/README.md) |
-| [Explore the dashboard](wiki/docs/domains/dashboard.md) with example telemetry | [Download Manager 0.1.0](https://github.com/LoreXaI/Revival-OS/releases/tag/manager-v0.1.0) for Ubuntu 26.04 x86-64 or [read the guide](manager/README.md) |
+| [Explore the dashboard](wiki/docs/domains/dashboard.md) with example telemetry | [Identify your NAS and prepare files](manager/README.md) |
 
 ## Start here
 
@@ -25,7 +37,8 @@ Revival OS brings a current Linux and Buildroot system to the QNAP TS-419P+. It 
 | [manager](manager/README.md) | Desktop app, CLI, device profiles, release verification, tests and packaging |
 | [buildroot](buildroot/README.md) | Build profiles, kernel patches, services, dashboard packaging and update verification |
 | [apps](apps/README.md) | Per-application integrations for aMule, ReadyMedia and rTorrent |
-| [ui](ui/) | Dashboard assets and browser fixtures |
+| [ui](ui/) | Dashboard assets and browser fixtures · [Design](docs/design.md) |
+| [architecture](architecture/phase4/) | First-boot audit shared with the kit |
 | [cesa](cesa/README.md) | Shared AF_ALG code and the Samba crypto integration |
 | [recovery](recovery/) | Boot and recovery tooling used by the build and tests |
 | [kit](kit/README.md) | Offline image assembly, per-device provisioning and signed update preparation |

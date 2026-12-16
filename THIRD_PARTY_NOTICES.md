@@ -1,6 +1,20 @@
 # Third-party notices
 
-The [desktop Manager](manager/README.md) has its own dependencies. The Ubuntu package uses system Qt/PySide6 and Python libraries. It includes upstream Python source for python-tuf 7.0.1 (MIT or Apache-2.0) and jsonschema 4.26.0 (MIT), with their license files in the respective dist-info directories under /usr/lib/revival-manager. The Python wheel includes only project code, assets, public test metadata and the project license. See [catalog](manager/docs/adr/catalog.md) and [storage](manager/docs/adr/storage.md).
+## Desktop Manager 0.2.0
+
+Original [Manager](manager/README.md) code is licensed under [GPL-3.0-or-later](manager/LICENSE). The desktop and NAS have separate release processes. Firmware, user identities, WSL distributions and local build tools are excluded from the desktop packages.
+
+| Artifact | Components and notices |
+| --- | --- |
+| Python wheel | Project code, assets, public release digests, signed demonstration data and project license. Runtime dependencies are declared in [pyproject.toml](manager/pyproject.toml). The source distribution also includes the installer recipes and LGPL text. |
+| Ubuntu package | Uses system Qt, PySide6, Python and other distribution packages. Includes upstream Python source for python-tuf 7.0.1 (MIT or Apache-2.0) and jsonschema 4.26.0 (MIT). Their licenses are in the respective `.dist-info/licenses` directories under `/usr/lib/revival-manager`. The project license is in `/usr/share/doc/revival-manager/copyright`. |
+| Windows installer | Includes the Python runtime, dynamically loaded Qt, PySide6 Essentials, Shiboken and Python dependencies. The [build recipe](manager/tools/freeze.py) installs the project `LICENSE`, [Python terms](https://docs.python.org/3/license.html) in `notices/Python.txt`, Qt identification and source references in `notices/Qt.txt`, `notices/LGPL-3.0.txt`, and available license, notice and SPDX files from installed wheel metadata. |
+
+The 0.2.0 test build used PySide6 Essentials and Shiboken 6.12.1. Their package metadata lists LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only. Check [Qt for Python licensing](https://doc.qt.io/qtforpython-6/licenses.html) and [Qt third-party components](https://doc.qt.io/qt-6/licenses-used-in-qt.html) for the actual modules and plugins included. Compatible shared libraries can be replaced under `_internal`. The discovery component uses [zeroconf](https://pypi.org/project/zeroconf/0.154.1/) (LGPL-2.1-or-later). See [catalog dependencies](manager/docs/adr/catalog.md) for additional versions and licenses. The [storage review](manager/docs/adr/storage.md) describes external candidates evaluated separately. Their writers are excluded from the desktop package.
+
+Preserve applicable [Inno Setup notices](https://jrsoftware.org/files/is/license.txt) and review the [PyInstaller exception](https://pyinstaller.org/en/stable/license.html). The frozen build collects notices from the build environment, which can include development tools and omit native dependencies. Before redistribution, reconcile the executable, plugins and native libraries with those notices, record exact versions and hashes, and provide corresponding source, modifications and build instructions as applicable. Keep source access available alongside downloads. Follow the [Qt redistribution guidance](https://www.qt.io/development/open-source-lgpl-obligations). An upstream URL or a passing installer test alone cannot establish license compliance.
+
+## Firmware and NAS software
 
 Revival OS applies [GPL-3.0-or-later](LICENSE) to its original userspace code where no file-specific license is stated. Imported source, package patches and assets retain their applicable licenses and notices. Check the original source at the version used by each build.
 

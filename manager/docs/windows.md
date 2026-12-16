@@ -1,4 +1,6 @@
-# Windows x86-64 candidate
+# Windows x86-64 · Manager 0.2.0
+
+![Finestra installata su Windows](screenshots/windows.png)
 
 ## Installazione
 
@@ -22,8 +24,8 @@ Get-FileHash -Algorithm SHA256 dist\RevivalManager-Setup.exe
 
 The version comes from `pyproject.toml`. Keep the checkout rules in `.gitattributes` intact. The signed demo catalog must retain exact bytes even on a host using CRLF. PyInstaller includes the Manager adapter sources needed for the WSL exchange. It does not ship a firmware kit.
 
-The Windows job uses an isolated hosted runner. It installs the unsigned candidate into a temporary directory, launches the installed executable from outside the application folder, checks the synthetic preview and download, renders the Qt desktop offscreen, then uninstalls it. A passing job uploads the installer, SHA-256 and `desktop-smoke.png`. The Linux job exercises the standalone build separately. These checks cover installation and startup. Interactive Windows rendering, WSL provisioning, physical USB behavior and NAS operations require separate evidence.
+The Windows job uses an isolated hosted runner. It installs the unsigned candidate into a temporary directory, launches the installed executable from outside the application folder, checks the synthetic preview and download, renders the Qt desktop with the native Windows platform plugin, then uninstalls it. A passing job uploads the installer, SHA-256 and `desktop-smoke.png`. The Linux job exercises the standalone build separately. These checks cover installation and startup. Interactive Windows rendering, WSL provisioning, physical USB behavior and NAS operations require separate evidence.
 
 ## Redistribution checks
 
-The application directory includes the project license, `notices/Qt.txt`, the GNU LGPL v3, available dependency notices and wheel SPDX inventories. Qt remains dynamically loaded in `_internal`. Before public distribution, review every shipped library, preserve applicable third-party notices and arrange access to corresponding source and build instructions for the exact distributed versions. The wheel inventories describe their upstream packages and may include components outside the frozen bundle. See [Qt licensing guidance](https://www.qt.io/development/open-source-lgpl-obligations) and [Qt third-party licenses](https://doc.qt.io/qt-6/licenses-used-in-qt.html).
+The application directory includes the project license, `notices/Python.txt`, `notices/Qt.txt`, the GNU LGPL v3, available dependency notices and wheel SPDX inventories. Qt remains dynamically loaded in `_internal`. Before public distribution, review every shipped library, preserve applicable third-party notices and arrange access to corresponding source and build instructions for the exact distributed versions. The wheel inventories describe their upstream packages and may include components outside the frozen bundle. See [project notices](../../THIRD_PARTY_NOTICES.md), [Qt licensing guidance](https://www.qt.io/development/open-source-lgpl-obligations) and [Qt third-party licenses](https://doc.qt.io/qt-6/licenses-used-in-qt.html).
