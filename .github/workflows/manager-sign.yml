@@ -1,0 +1,107 @@
+name: Manager Authenticode
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: Isolated validation or approved release
+        required: true
+        default: lab
+        options: [lab, signpath]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sign:
+    if: inputs.mode == 'lab' || (startsWith(github.ref, 'refs/tags/manager-v') && github.ref_protected)
+    runs-on: windows-2025
+    environment: ${{ inputs.mode == 'signpath' && 'manager-signing' || 'manager-lab' }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: manager
+    env:
+      HOSTED_ENVIRONMENT: ${{ runner.environment }}
+      PYTHONUTF8: '1'
+      QT_QPA_PLATFORM: offscreen
+      QT_QUICK_BACKEND: software
+      SIGNPATH_CERT_SHA256: ${{ vars.SIGNPATH_CERT_SHA256 }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e ".[dev]"
+      - if: inputs.mode == 'signpath'
+        run: |
+          $version = python -c "from revival_manager import __version__;print(__version__)"
+          if ($env:GITHUB_REF_NAME -ne "manager-v$version" -or $env:SIGNPATH_CERT_SHA256 -notmatch '^[a-fA-F0-9]{64}$') { throw 'Check protected tag and signing configuration' }
+      - run: python -m pytest -q
+      - run: python tools/freeze.py
+      - name: Exercise local app signing and corruption check
+        if: inputs.mode == 'lab'
+        run: ./tools/authenticode.ps1 -File dist/revival-manager/revival-manager.exe -Lab
+      - if: inputs.mode == 'signpath'
+        uses: actions/upload-artifact@v4
+        id: unsigned-app
+        with:
+          name: unsigned-app
+          path: manager/dist/revival-manager/revival-manager.exe
+          if-no-files-found: error
+      - name: Request app signature
+        if: inputs.mode == 'signpath'
+        uses: signpath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_CONFIG_APP }}
+          github-artifact-id: ${{ steps.unsigned-app.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: signed-app
+      - name: Check signed app identity, chain and timestamp
+        if: inputs.mode == 'signpath'
+        run: |
+          Copy-Item ../signed-app/revival-manager.exe dist/revival-manager/revival-manager.exe -Force
+          ./tools/authenticode.ps1 -File dist/revival-manager/revival-manager.exe
+      - name: Package signed launcher
+        run: '& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" tools\windows.iss'
+      - name: Exercise local setup signing and corruption check
+        if: inputs.mode == 'lab'
+        run: ./tools/authenticode.ps1 -File dist/RevivalManager-Setup.exe -Lab
+      - if: inputs.mode == 'signpath'
+        uses: actions/upload-artifact@v4
+        id: unsigned-setup
+        with:
+          name: unsigned-setup
+          path: manager/dist/RevivalManager-Setup.exe
+          if-no-files-found: error
+      - name: Request setup signature
+        if: inputs.mode == 'signpath'
+        uses: signpath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_CONFIG_SETUP }}
+          github-artifact-id: ${{ steps.unsigned-setup.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: signed-setup
+      - name: Check signed setup identity, chain and timestamp
+        if: inputs.mode == 'signpath'
+        run: |
+          Copy-Item ../signed-setup/RevivalManager-Setup.exe dist/RevivalManager-Setup.exe -Force
+          ./tools/authenticode.ps1 -File dist/RevivalManager-Setup.exe
+      - name: Install, open catalog, render native window and uninstall
+        run: python tools/test_package.py
+      - if: inputs.mode == 'signpath'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Authenticode-candidate
+          path: manager/dist/RevivalManager-Setup.exe
+          if-no-files-found: error
