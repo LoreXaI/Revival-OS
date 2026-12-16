@@ -60,6 +60,8 @@ shutil.copyfile("docs/kit-example.json", root / "kit-example.json")
 (root / "VERSION").write_text(project["version"], encoding="ascii")
 notices = root / "notices"
 notices.mkdir(exist_ok=True)
+if sys.platform == "win32":
+    shutil.copyfile(Path(sys.base_prefix) / "LICENSE.txt", notices / "Python.txt")
 shutil.copyfile("tools/LGPL-3.0.txt", notices / "LGPL-3.0.txt")
 for d in distributions():
     for path in d.files or ():
