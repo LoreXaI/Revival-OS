@@ -18,6 +18,16 @@ Il sito statico viene scritto in `wiki/site/`. Per navigarlo in anteprima, avvia
 out/wiki-venv/bin/python -m mkdocs serve -f wiki/mkdocs.yml -a 127.0.0.1:8020
 ```
 
+## Consultazione senza rete
+
+Per generare l’edizione da distribuire come ZIP usa la configurazione offline.
+
+```sh
+out/wiki-venv/bin/python -m mkdocs build --strict -f wiki/mkdocs-offline.yml
+```
+
+Comprimi il contenuto di `wiki/site/` con `index.html` alla radice dello ZIP. Escludi i file del server web `404.html`, `sitemap.xml` e `sitemap.xml.gz`. Per leggere la wiki, estrai tutti i file e apri `index.html` nel browser. Questa edizione usa i caratteri del sistema e la ricerca nella pagina del browser. I collegamenti a GitHub e i download richiedono la rete.
+
 ## Aggiornare le pagine
 
 - Modifica i Markdown sorgente e aggiungi al menu le nuove pagine. Fra pagine MkDocs usa collegamenti Markdown relativi.

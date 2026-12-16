@@ -1,10 +1,10 @@
-# Windows x86-64 · Manager 0.2.0
+# Windows x86-64 · Manager 0.3.0
 
 ![Finestra installata su Windows](screenshots/windows.png)
 
 ## Installazione
 
-Il candidato `RevivalManager-Setup.exe` installa l'applicazione nel profilo dell'utente. Verifica prima origine e impronta SHA-256. Un installer privo di firma Authenticode non autentica l'editore. Il menu Start contiene **Revival OS Manager** e le note sulle licenze. Python e Qt sono inclusi. L'installazione non configura WSL e non modifica il NAS o i supporti esterni. Per la rimozione usa **Impostazioni → App → App installate**. Conserva separatamente backup, identità e file di lavoro.
+Il file `RevivalManager-Setup.exe` installa l'applicazione nel profilo dell'utente. Verifica prima origine e impronta SHA-256. Un installer privo di firma Authenticode non autentica l'editore. Il menu Start contiene **Revival OS Manager** e le note sulle licenze. Python e Qt sono inclusi. L'installazione non configura WSL e non modifica il NAS o i supporti esterni. Per la rimozione usa **Impostazioni → App → App installate**. Conserva separatamente backup, identità e file di lavoro.
 
 ## Installation
 
@@ -24,7 +24,7 @@ Get-FileHash -Algorithm SHA256 dist\RevivalManager-Setup.exe
 
 The version comes from `pyproject.toml`. Keep the checkout rules in `.gitattributes` intact. The signed demo catalog must retain exact bytes even on a host using CRLF. PyInstaller includes the Manager adapter sources needed for the WSL exchange. It does not ship a firmware kit.
 
-The Windows job uses an isolated hosted runner. It installs the unsigned candidate into a temporary directory, launches the installed executable from outside the application folder, checks the synthetic preview and download, renders the Qt desktop with the native Windows platform plugin, then uninstalls it. A passing job uploads the installer, SHA-256 and `desktop-smoke.png`. The Linux job exercises the standalone build separately. These checks cover installation and startup. Interactive Windows rendering, WSL provisioning, physical USB behavior and NAS operations require separate evidence.
+The Windows job uses an isolated hosted runner. It installs the unsigned candidate into a temporary directory, launches the installed executable from outside the application folder, checks the synthetic preview and download, renders the Qt desktop with the native Windows platform plugin, then uninstalls it. A passing manual desktop job uploads the installer, SHA-256 and `desktop-smoke.png`. The Linux job exercises the standalone build separately. These checks cover installation and startup. Interactive Windows rendering, WSL provisioning, physical USB behavior and NAS operations require separate evidence.
 
 ## Redistribution checks
 

@@ -1,14 +1,18 @@
-# Revival OS Manager · 0.2.0
+# Revival OS Manager · 0.3.0
 
-[Code signing policy](docs/code-signing.md) · [Candidato 0.3.0 e risultati](docs/candidate-0.3.md)
+[Code signing policy](docs/code-signing.md) · [Prove della 0.3.0](docs/candidate-0.3.md) · [Contribuire](../CONTRIBUTING.md) · [Segnalazioni di sicurezza](../SECURITY.md)
 
-[Windows x64 · EXE](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.2.0/RevivalManager-Setup.exe) · [Ubuntu 26.04 x64 · DEB](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.2.0/revival-manager_0.2.0_amd64.deb) · [Manuale italiano · PDF](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.2.0/Revival-OS-Manager-IT.pdf) · [SHA256SUMS](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.2.0/SHA256SUMS)
+**[Download 0.3.0](https://github.com/LoreXaI/Revival-OS/releases/tag/manager-v0.3.0)** · [Windows x64 · EXE](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/RevivalManager-Setup.exe) · [Ubuntu 26.04 x64 · DEB](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/revival-manager_0.3.0_amd64.deb) · [Sorgenti Manager · TAR.GZ](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/revival_manager-0.3.0.tar.gz) · [Wheel Python](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/revival_manager-0.3.0-py3-none-any.whl) · [SHA256SUMS](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/SHA256SUMS)
 
-Anteprima desktop per Windows e Ubuntu x86-64. [English](#quick-start) · [Evidenze e limiti](docs/acceptance.md) · [Kit](docs/kit.md) · [Catalogo](docs/adr/catalog.md) · [Supporti](docs/adr/storage.md)
+[Manuale italiano · PDF](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/Revival-OS-Manager-IT.pdf) · [English manual · PDF](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/Revival-OS-Manager-EN.pdf) · [Wiki italiana · ZIP](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/Revival-OS-1.90-Manager-0.3.0-wiki-it.zip)
+
+Anteprima desktop per Windows e Ubuntu x86-64. [English](#quick-start) · [Prove precedenti della 0.2.0](docs/acceptance.md) · [Kit](docs/kit.md) · [Catalogo](docs/adr/catalog.md) · [Supporti](docs/adr/storage.md)
 
 ![Panoramica](docs/screenshots/hardware.png)
 
 ## Inizia qui
+
+Verifica l’origine del download e confronta l’impronta SHA-256 del file con la voce corrispondente in SHA256SUMS. I certificati usati per i test di firma Windows sono temporanei e restano nel laboratorio.
 
 **Windows** · Il setup per utente include Python e Qt ed è privo di firma Authenticode. Per assemblare apri **Impostazioni → Controlla ambiente**. Se necessario autorizza **Attiva WSL 2**, riavvia e scegli **Configura Linux** con un nuovo consenso. [Installazione Windows](docs/windows.md) · [Ambiente WSL](docs/kit.md#windows-x86-64--wsl-2)
 
@@ -16,11 +20,13 @@ Anteprima desktop per Windows e Ubuntu x86-64. [English](#quick-start) · [Evide
 
 ## Scaricare una versione
 
-In **Aggiornamenti** seleziona il prodotto e premi **Cerca versioni**. **Stabili** esclude le anteprime. **Ultima pubblicata** include le anteprime e restituisce una sola versione. **Sperimentali** mostra le anteprime, compreso il Manager 0.2.0. **Archivio** comprende entrambi i canali.
+In **Aggiornamenti** seleziona il prodotto e premi **Cerca versioni**. **Stabili** esclude le anteprime. **Ultima pubblicata** include le anteprime e restituisce una sola versione. **Sperimentali** mostra le anteprime, compreso il Manager 0.3.0. **Archivio** comprende entrambi i canali.
 
 **Scarica e verifica** salva in una nuova cartella solo file con impronte già incluse nel Manager. Per le versioni successive è disponibile il collegamento a GitHub. Dopo il download, **Usa questo kit** apre la preparazione standard e **Build da sorgenti** apre Buildroot quando disponibile. In modalità offline usa **Leggi cache** dopo aver scaricato i file. Il catalogo TUF di prova è separato.
 
 ![Canali e file di una release](docs/screenshots/catalog.png)
+
+## Preparare file sul PC
 
 **La scheda hardware riporta il [collaudo RC25 → 1.90](../docs/evidence/v1.90/README.md)**. La release 1.90 distribuisce sorgenti e strumenti. L’esempio guidato usa il kit generico della preview 2. [Differenze tra le versioni](docs/firmware-1.90.md)
 
@@ -34,13 +40,28 @@ In **Aggiornamenti** seleziona il prodotto e premi **Cerca versioni**. **Stabili
 
 [Build e firma](docs/screenshots/prepare.png) · [Identificazione](docs/screenshots/inventory.png) · [Installazione](docs/screenshots/install.png) · [Ripristino](docs/screenshots/recovery.png) · [Aiuto](docs/screenshots/help.png)
 
+## Amministrare un NAS con Revival
+
+Le operazioni remote sono state provate su un server HTTPS locale con certificati temporanei. L’[aggiornamento fisico alla 1.90](../docs/evidence/v1.90/README.md) ha usato il percorso residente. Per usare il Manager collega solo un TS-419P+ autorizzato con **Revival** già attivo, disattiva **Offline** e **Catalogo di prova** e confronta l’indirizzo. Seleziona il certificato pubblico PEM della dashboard dopo aver verificato l’impronta con una fonte indipendente e attendibile. Non selezionare la chiave privata.
+
+- In **Aggiornamenti**, usa **Leggi stato**. **Invia per verifica** trasferisce sul NAS il bundle di sistema firmato per quel dispositivo. Lo stato `ready` indica che la verifica è terminata. Controlla gli impedimenti nella dashboard, da cui puoi autorizzare il riavvio in manutenzione. Dopo il riavvio verifica versione e servizi.
+- In **Pacchetti**, **Invia per verifica** trasferisce il pacchetto applicativo di massimo 8 MiB. Controlla nome, versione, ABI e SHA-256. Salva i dati e ferma il servizio. **Installa pacchetto** richiede una nuova autenticazione e conferma. Dopo l’installazione verifica servizio e dati nella dashboard.
+
+Se la connessione si interrompe, controlla lo stato residente prima di riprovare. [Procedura e limiti delle prove](docs/candidate-0.3.md)
+
+![Verifica di un pacchetto con inventario dimostrativo](docs/screenshots/resident.png)
+
 ## Quick start
 
-[Windows x64 setup](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.2.0/RevivalManager-Setup.exe) includes Python and Qt. It is unsigned. See [Windows setup](docs/windows.md) for verification. On Ubuntu [install the amd64 package](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.2.0/revival-manager_0.2.0_amd64.deb) with recommended dependencies. In Updates choose the product, then Stable, Latest published, Experimental or Archive. Check releases and download verified files before switching to offline mode. Launch **Revival OS Manager**. [Hardware profile](docs/screenshots/hardware-en.png) shows the dated firmware qualification. The generic example kit belongs to preview 2. Version 1.90 ships source and tools. In **Add NAS**, browse Bonjour announcements or enter the private IPv4 from the router. Match the MAC and full model on the physical label. This stores an unverified local record. Network discovery does not log in. The PC can work offline.
+[Windows x64 setup](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/RevivalManager-Setup.exe) includes Python and Qt. It is unsigned. See [Windows setup](docs/windows.md) for verification. On Ubuntu [install the amd64 package](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/revival-manager_0.3.0_amd64.deb) with recommended dependencies. In Updates choose the product, then Stable, Latest published, Experimental or Archive. Check releases and download verified files before switching to offline mode. Launch **Revival OS Manager**. [Hardware profile](docs/screenshots/hardware-en.png) shows the dated firmware qualification. The generic example kit belongs to preview 2. Version 1.90 ships source and tools. In **Add NAS**, browse Bonjour announcements or enter the private IPv4 from the router. Match the MAC and full model on the physical label. This stores an unverified local record. Network discovery does not log in. The PC can work offline.
 
 In **Build and signing**, choose first installation or update. Select a trusted local folder with kit.json and both matching archives. The local kit runs with your permissions and temporary access to owner keys. For a first installation, enter a stable device name, verified panel and MAC addresses in physical port order. Use **Find USB** and check model, size and serial. The GUI uses the capacity to create a file only. Choose new keys only for an initial installation. Keep the encrypted administrator key, vault, device name and separate passphrase backup safe.
 
-For updates, supply a full offline USB image and the existing owner vault. The adapter extracts the rollback root and checks the enrolled identity. Open the last folder for the report and signed bundle. Use the resident Revival dashboard for application and post-boot checks. Never upload a Revival bundle to QTS. Keep independent SATA backups. Recovery supports local file backup and verification. GitHub downloads require bundled digests. The separate TUF catalog awaits an approved project root. To exercise synthetic data, enable both test catalog and previews. WSL 2 setup and hardware operations require separate field tests.
+For updates, supply a full offline USB image and the existing owner vault. The adapter extracts the rollback root and checks the enrolled identity. Open the last folder for the report and signed bundle.
+
+**Connecting to Revival.** Select the correct NAS running Revival, disable Offline and Test catalog, and supply its public HTTPS certificate in PEM format. Check the fingerprint independently before entering credentials. In **Updates**, check status and send the signed system bundle for verification. The NAS dashboard controls the maintenance reboot and post-boot checks. In **Packages**, review the application identity, version, ABI and digest. Back up the data and stop the service before authenticating and confirming installation separately. These remote operations were tested with a local HTTPS server. Check the dashboard before retrying an interrupted operation.
+
+Never upload a Revival bundle to QTS. Keep independent SATA backups. Recovery supports local file backup and verification. GitHub downloads require bundled digests. The separate TUF catalog awaits an approved project root. To exercise synthetic data, enable both test catalog and previews. Windows Server 2025 tests covered assembly and signing in an imported WSL 2 guest and I/O on a temporary VHDX. Enabling WSL on a PC that requires a restart and writing to physical USB media still need separate tests.
 
 ## Development
 
@@ -62,8 +83,10 @@ python tools/stage_local.py v1.0-rc25-preview.2 docs/kit-example.json /path/to/a
 
 Optional Ubuntu helper `tools/local_linux.sh /path/to/apt-packages` checks the five named debs against the local APT index and extracts them next to the development launcher. Use a private, trusted directory with exactly one matching version per package. This local layout is excluded from distribution. The Debian package relies on the OS package manager.
 
-Use `revival-manager --help` for JSON CLI operations. Keep image paths and inventory output private. `revival-manager diff old.json new.json` compares per-check dependencies. `python tools/audit_release.py TAG --repo ..` compares the recorded firmware baseline with an exact Git revision. Review unclassified changes too. See [integration notes](docs/acceptance.md).
+Use `revival-manager --help` for JSON CLI operations. Keep image paths and inventory output private. `revival-manager diff old.json new.json` compares per-check dependencies. `python tools/audit_release.py TAG --repo ..` compares the recorded firmware baseline with an exact Git revision. Review unclassified changes too. See [0.3.0 test results](docs/candidate-0.3.md).
 
-## Manuale PDF
+## Manuali PDF
 
-Per rigenerare la [guida italiana](docs/Revival-OS-Manager-IT.pdf) esegui `python tools/manual.py` da questa cartella con ReportLab e i font Noto Sans installati su Linux. Le schermate sono in `docs/screenshots`.
+[Manuale italiano · PDF](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/Revival-OS-Manager-IT.pdf) · [English manual · PDF](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/Revival-OS-Manager-EN.pdf)
+
+Per rigenerare i due manuali della versione desktop 0.3.0, esegui `python tools/manual.py` da questa cartella su Linux con ReportLab e i font Noto Sans installati. Le schermate sono in [docs/screenshots](docs/screenshots).

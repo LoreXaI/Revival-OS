@@ -5,7 +5,8 @@ I dettagli di configurazione, i risultati di collaudo e le procedure di build se
 | Argomento | Documento |
 | --- | --- |
 | Sistema 1.90 | [Release](https://github.com/LoreXaI/Revival-OS/releases/tag/v1.90) · [Qualifica hardware](../testing/v1.90.md) |
-| Applicazione desktop | [Manager](https://github.com/LoreXaI/Revival-OS/releases/tag/manager-v0.2.0) · [Procedura](../flows/manager.md) |
+| Applicazione desktop | [Manager](https://github.com/LoreXaI/Revival-OS/releases/tag/manager-v0.3.0) · [Procedura](../flows/manager.md) |
+| Firma, prove e segnalazioni | [Code signing policy](https://github.com/LoreXaI/Revival-OS/blob/main/manager/docs/code-signing.md) · [Prove della 0.3.0](https://github.com/LoreXaI/Revival-OS/blob/main/manager/docs/candidate-0.3.md) · [Contribuire](https://github.com/LoreXaI/Revival-OS/blob/main/CONTRIBUTING.md) · [Segnalazioni di sicurezza](https://github.com/LoreXaI/Revival-OS/blob/main/SECURITY.md) |
 | Prima versione sorgente | [Note di rilascio 1.0-rc25](https://github.com/LoreXaI/Revival-OS/blob/main/docs/releases/v1.0-rc25.md) |
 | Evidenze e identificazione delle immagini | [Rapporto RC25](https://github.com/LoreXaI/Revival-OS/blob/main/docs/evidence/v1.0-rc25/README.md) e [impronte SHA-256](https://github.com/LoreXaI/Revival-OS/blob/main/docs/evidence/v1.0-rc25/reference-digests.json) |
 | Efficienza dei protocolli e routine ARMv5 | [Audit Samba, SFTP, HTTPS e crittografia scalare](https://github.com/LoreXaI/Revival-OS/blob/main/docs/evidence/protocol-efficiency/README.md) |

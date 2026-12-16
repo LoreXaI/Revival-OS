@@ -1,19 +1,23 @@
 # Download e archivio
 
-[Code signing policy](../../manager/docs/code-signing.md) · [Candidato 0.3.0 e risultati](../../manager/docs/candidate-0.3.md)
+[Code signing policy](../../manager/docs/code-signing.md) · [Prove della 0.3.0](../../manager/docs/candidate-0.3.md) · [Contribuire](../../CONTRIBUTING.md) · [Segnalazioni di sicurezza](../../SECURITY.md)
 
-[Ultima stabile](https://github.com/LoreXaI/Revival-OS/releases/latest) · [Tutte le pubblicazioni](https://github.com/LoreXaI/Revival-OS/releases) · [Manuale illustrato del Manager](../../manager/docs/Revival-OS-Manager-IT.pdf)
+[Ultima stabile · firmware 1.90](https://github.com/LoreXaI/Revival-OS/releases/tag/v1.90) · [Tutte le pubblicazioni](https://github.com/LoreXaI/Revival-OS/releases)
 
-## Sul PC
+## Sul PC · Manager 0.3.0 in anteprima
 
 | Obiettivo | File e procedura |
 | --- | --- |
-| Installare su Windows x64 | [RevivalManager-Setup.exe](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.2.0/RevivalManager-Setup.exe) · [Installazione per utente e WSL 2](../../manager/docs/windows.md) |
-| Installare su Ubuntu 26.04 x86-64 | [revival-manager_0.2.0_amd64.deb](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.2.0/revival-manager_0.2.0_amd64.deb) · [Primo avvio](../../manager/README.md) |
-| Consultare le guide senza rete | [Wiki completa con Manager 0.2.0](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.2.0/Revival-OS-1.90-Manager-0.2.0-wiki-it.zip) · Estrai la cartella e apri index.html |
-| Sviluppare il Manager | [Wheel e sorgenti Python](https://github.com/LoreXaI/Revival-OS/releases/tag/manager-v0.2.0) · [Test e limiti](../../manager/docs/acceptance.md) |
+| Installare su Windows x64 | [Windows x64 · EXE](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/RevivalManager-Setup.exe) · [Installazione per utente e WSL 2](../../manager/docs/windows.md) |
+| Installare su Ubuntu 26.04 x86-64 | [Ubuntu 26.04 x64 · DEB](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/revival-manager_0.3.0_amd64.deb) · [Primo avvio](../../manager/README.md) |
+| Consultare i manuali | [Manuale italiano · PDF](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/Revival-OS-Manager-IT.pdf) · [English manual · PDF](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/Revival-OS-Manager-EN.pdf) |
+| Leggere la wiki senza rete | [Wiki italiana · ZIP](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/Revival-OS-1.90-Manager-0.3.0-wiki-it.zip) · Estrai la cartella e apri `index.html` |
+| Sviluppare il Manager | [Sorgenti Manager · TAR.GZ](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/revival_manager-0.3.0.tar.gz) · [Python wheel](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/revival_manager-0.3.0-py3-none-any.whl) · [Test e limiti](../../manager/docs/candidate-0.3.md) |
+| Controllare le impronte | [SHA256SUMS](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/SHA256SUMS) · [Pagina della release](https://github.com/LoreXaI/Revival-OS/releases/tag/manager-v0.3.0) |
 
-Il Manager 0.2.0 è un’anteprima. Confronta il file scelto con [SHA256SUMS](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.2.0/SHA256SUMS). Il setup Windows è privo di firma Authenticode. Il tag del Manager identifica l’intero repository a quella data. Per installare il solo programma scegli il pacchetto della tua piattaforma.
+**L’installer Windows è privo di firma Authenticode.** Verifica l’origine e confronta lo SHA-256 del download con la voce esatta nell’elenco. I certificati temporanei sono serviti per le sole prove di laboratorio. Il pacchetto sorgente del Manager contiene il progetto desktop. Gli archivi automatici del tag includono l’intero repository.
+
+La 0.3.0 permette di inviare un bundle di sistema a Revival per la verifica e di installare un pacchetto applicativo con conferma separata. Il riavvio in manutenzione si autorizza dalla dashboard. Le prove di queste operazioni hanno usato un server HTTPS locale. La verifica su disco virtuale Windows non qualifica le scritture su USB fisica.
 
 ## Per il TS-419P+
 

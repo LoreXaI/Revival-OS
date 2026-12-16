@@ -1,6 +1,6 @@
 # Revival OS
 
-[Code signing policy](manager/docs/code-signing.md) · [Candidato 0.3.0 e risultati](manager/docs/candidate-0.3.md)
+[Code signing policy](manager/docs/code-signing.md) · [Test results and limits](manager/docs/candidate-0.3.md) · [Contributing](CONTRIBUTING.md) · [Report a security issue](SECURITY.md)
 
 Revival OS brings a current Linux and Buildroot system to the QNAP TS-419P+. It includes a web dashboard, RAID and SMART monitoring, Samba, NFS, SFTP, a download station, and signed system updates with rollback.
 
@@ -10,11 +10,16 @@ Revival OS brings a current Linux and Buildroot system to the QNAP TS-419P+. It 
 
 | Product | Choose a file |
 | --- | --- |
-| **Desktop Manager 0.2.0** · preview | [Windows x64 · EXE](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.2.0/RevivalManager-Setup.exe) · [Ubuntu 26.04 x64 · DEB](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.2.0/revival-manager_0.2.0_amd64.deb) · [Manuale italiano · PDF](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.2.0/Revival-OS-Manager-IT.pdf) · [SHA256SUMS](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.2.0/SHA256SUMS) |
-| **Firmware 1.90** · stable source | [Source archive](https://github.com/LoreXaI/Revival-OS/archive/refs/tags/v1.90.tar.gz) · [Release notes](https://github.com/LoreXaI/Revival-OS/releases/tag/v1.90) · [Offline wiki](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.2.0/Revival-OS-1.90-Manager-0.2.0-wiki-it.zip) |
+| **[Desktop Manager 0.3.0](https://github.com/LoreXaI/Revival-OS/releases/tag/manager-v0.3.0)** · preview | [Windows x64 · EXE](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/RevivalManager-Setup.exe) · [Ubuntu 26.04 x64 · DEB](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/revival-manager_0.3.0_amd64.deb) · [SHA256SUMS](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/SHA256SUMS) |
+| **Manager sources and guides** | [Manager source · TAR.GZ](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/revival_manager-0.3.0.tar.gz) · [Python wheel](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/revival_manager-0.3.0-py3-none-any.whl) · [Manuale italiano · PDF](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/Revival-OS-Manager-IT.pdf) · [English manual · PDF](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/Revival-OS-Manager-EN.pdf) · [Wiki italiana · ZIP](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/Revival-OS-1.90-Manager-0.3.0-wiki-it.zip) |
+| **Firmware 1.90** · stable source | [Source archive](https://github.com/LoreXaI/Revival-OS/archive/refs/tags/v1.90.tar.gz) · [Release notes](https://github.com/LoreXaI/Revival-OS/releases/tag/v1.90) |
 | **Firmware kit** · experimental | [RC25 Preview 2](https://github.com/LoreXaI/Revival-OS/releases/tag/v1.0-rc25-preview.2) · [Assembly instructions](docs/releases/v1.0-rc25-preview.2.md) |
 
-Use the desktop installer on your PC. Windows Setup is unsigned. [Windows and WSL 2](manager/docs/windows.md) · [Manager releases](https://github.com/LoreXaI/Revival-OS/releases?q=manager-v) · [Latest stable firmware](https://github.com/LoreXaI/Revival-OS/releases/latest) · [All releases](https://github.com/LoreXaI/Revival-OS/releases)
+Use the desktop installer on your PC. **Windows Setup is unsigned.** Check the download origin and compare its SHA-256 with the published list. The code signing tests used temporary certificates.
+
+Manager 0.3.0 can send a signed system update to Revival for verification and install an application package after a separate review and approval. The maintenance reboot remains in the NAS dashboard. These operations were tested against a local HTTPS server. The [Windows lab checks](manager/docs/candidate-0.3.md) covered WSL 2 and a virtual disk. Physical USB writing remains experimental.
+
+[Windows and WSL 2](manager/docs/windows.md) · [Manager releases](https://github.com/LoreXaI/Revival-OS/releases?q=manager-v) · [Latest stable firmware](https://github.com/LoreXaI/Revival-OS/releases/latest) · [All releases](https://github.com/LoreXaI/Revival-OS/releases)
 
 **[Revival OS 1.90](https://github.com/LoreXaI/Revival-OS/releases/tag/v1.90)** is the current source release. The signed update from RC25 to 1.90 passed on a physical TS-419P+. The booted root matched the candidate, both GPT copies were preserved and RAID1 returned healthy. [Hardware results](docs/evidence/v1.90/README.md) · [Release notes](docs/releases/v1.90.md)
 

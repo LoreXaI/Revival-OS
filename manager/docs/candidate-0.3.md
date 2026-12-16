@@ -1,6 +1,6 @@
-# Manager 0.3.0 · Candidato di sviluppo
+# Manager 0.3.0 · Anteprima desktop
 
-I download della [0.2.0](https://github.com/LoreXaI/Revival-OS/releases/tag/manager-v0.2.0) rimangono invariati. Le nuove funzioni richiedono il candidato. La qualifica del firmware sul TS-419P+ resta [documentata separatamente](../../docs/evidence/v1.90/README.md).
+La [0.3.0](https://github.com/LoreXaI/Revival-OS/releases/tag/manager-v0.3.0) introduce le operazioni descritte qui sotto. La qualifica del firmware sul TS-419P+ resta [documentata separatamente](../../docs/evidence/v1.90/README.md).
 
 ## Operazioni da PC verso Revival
 
