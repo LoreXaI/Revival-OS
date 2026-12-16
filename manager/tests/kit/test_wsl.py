@@ -59,6 +59,12 @@ def test_managed_setup_and_resume(monkeypatch, tmp_path):
     assert wsl.setup_wsl("setup", consent=True)["ready"]
     assert wsl.setup_wsl("setup", consent=True)["ready"]
     assert sum(a[0] == "--import" for a in calls) == 1
+    builds = [a for a in calls if wsl.DTC_URL in a]
+    assert len(builds) == 2
+    for cmd in builds:
+        assert cmd[cmd.index("--user") + 1] == "revival"
+        assert wsl.DTC_SHA256 in cmd
+    assert "PATH=" + wsl.PATH in wsl.guest_command("id", user="root")
     assert not any("--unregister" in a for a in calls)
     monkeypatch.setattr(wsl, "_owned", lambda: False)
     with pytest.raises(ValueError, match="WSL2_UNQUALIFIED"):

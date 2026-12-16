@@ -17,7 +17,11 @@ DISTRO = "Revival-Manager"
 USER = "revival"
 BASE = "https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/release/ubuntu-base-24.04.5-base-amd64.tar.gz"
 BASE_SHA256 = "e77b6f10c2590cef872b33ee9f635a0e3fd1f57fb074c0e52b5c7f56147a0c86"
+DTC_URL = "https://www.kernel.org/pub/software/utils/dtc/dtc-1.7.2.tar.xz"
+DTC_SHA256 = "92d8ca769805ae1f176204230438fe52808f4e1c7944053c9eec0e649b237539"
+DTC_BIN = "/home/revival/.local/dtc-1.7.2/bin"
 PACKAGES = [
+    "pkg-config",
     "python3",
     "python3-cryptography",
     "python3-bcrypt",
@@ -139,6 +143,7 @@ def _owned():
 
 
 def guest_command(*args, user=USER):
+    path = PATH if user == "root" else DTC_BIN + ":" + PATH
     return [
         "--distribution",
         DISTRO,
@@ -149,7 +154,7 @@ def guest_command(*args, user=USER):
         "--exec",
         "/usr/bin/env",
         "-i",
-        f"PATH={PATH}",
+        f"PATH={path}",
         "LANG=C.UTF-8",
         f"HOME={'/root' if user == 'root' else '/home/revival'}",
         *args,
@@ -200,6 +205,42 @@ def _bootstrap(*args):
     result = _command(*guest_command(*args, user="root"), timeout=1800)
     if result.returncode:
         raise ValueError("WSL_SETUP_FAILED")
+
+
+# Noble's dtc 1.7.0 combines compatible strings using an escaped NUL.
+# The tagged UART1 helper needs the newer separate-string DTS representation.
+# Build as the guest user and leave the distribution's /usr/bin tools untouched.
+_BUILD_DTC = """
+import hashlib, os, pathlib, subprocess, sys, tempfile
+url, expected, target = sys.argv[1:]
+dest = pathlib.Path(target)
+dest.mkdir(mode=0o700,parents=True,exist_ok=True)
+with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
+    os.chdir(tmp)
+    subprocess.run(["/usr/bin/curl", "--fail", "--silent", "--show-error",
+                    "--proto", "=https", "--max-time", "120",
+                    "--output", "source.tar.xz", url], check=True)
+    with open("source.tar.xz","rb") as source:
+        if hashlib.file_digest(source,"sha256").hexdigest()!=expected:
+            sys.exit(2)
+    subprocess.run(["tar","-xf","source.tar.xz","--strip-components=1"],check=True)
+    subprocess.run(["make","NO_PYTHON=1","NO_YAML=1","NO_VALGRIND=1","dtc"],check=True)
+    subprocess.run(["./dtc","-v"],check=True)
+    os.replace("dtc",dest/"dtc")
+"""
+
+
+def _install_dtc():
+    result = _command(
+        *guest_command(
+            "/usr/bin/python3", "-I", "-c", _BUILD_DTC, DTC_URL, DTC_SHA256, DTC_BIN
+        ),
+        timeout=300,
+    )
+    if result.returncode == 2:
+        raise ValueError("WSL_DTC_DIGEST")
+    if result.returncode:
+        raise ValueError("WSL_DTC_BUILD_FAILED")
 
 
 def setup_wsl(action: str, *, consent: bool, progress=lambda step: None):
@@ -257,6 +298,8 @@ def setup_wsl(action: str, *, consent: bool, progress=lambda step: None):
         _bootstrap(*apt, "-y", "--no-install-recommends", "install", *PACKAGES)
         if _command(*guest_command("/usr/bin/id", "-u", USER, user="root")).returncode:
             _bootstrap("/usr/sbin/useradd", "-m", "-s", "/bin/bash", USER)
+        progress("wsl-dtc")
+        _install_dtc()
         from . import inspect_host
 
         status = inspect_host(root)
