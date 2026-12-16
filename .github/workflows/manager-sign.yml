@@ -10,34 +10,37 @@ on:
         options: [lab, signpath]
 permissions:
   contents: read
-  actions: read
+defaults:
+  run:
+    shell: pwsh
+env:
+  PYTHONUTF8: '1'
+  QT_QPA_PLATFORM: offscreen
+  QT_QUICK_BACKEND: software
 jobs:
-  sign:
-    if: inputs.mode == 'lab' || (startsWith(github.ref, 'refs/tags/manager-v') && github.ref_protected)
+  build:
+    if: inputs.mode == 'lab' || (inputs.mode == 'signpath' && github.repository == 'LoreXaI/Revival-OS' && startsWith(github.ref, 'refs/tags/manager-v') && github.ref_protected && vars.MANAGER_SIGNING_ENABLED == 'true')
     runs-on: windows-2025
-    environment: ${{ inputs.mode == 'signpath' && 'manager-signing' || 'manager-lab' }}
-    timeout-minutes: 60
+    timeout-minutes: 30
+    outputs:
+      launcher: ${{ steps.unsigned-app.outputs.artifact-id }}
+      bundle: ${{ steps.bundle.outputs.artifact-id }}
     defaults:
       run:
-        shell: pwsh
         working-directory: manager
-    env:
-      PYTHONUTF8: '1'
-      QT_QPA_PLATFORM: offscreen
-      QT_QUICK_BACKEND: software
-      SIGNPATH_CERT_SHA256: ${{ vars.SIGNPATH_CERT_SHA256 }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -e ".[dev]"
-      - if: inputs.mode == 'signpath'
+      - name: Match production tag to checked-out commit and version before build
+        if: inputs.mode == 'signpath'
         run: |
-          $version = python -c "from revival_manager import __version__;print(__version__)"
-          if ($env:GITHUB_REF_NAME -ne "manager-v$version" -or $env:SIGNPATH_CERT_SHA256 -notmatch '^[a-fA-F0-9]{64}$') { throw 'Check protected tag and signing configuration' }
+          $version = python -I -c "import tomllib; print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])"
+          if ($version -notmatch '^[0-9]+[.][0-9]+[.][0-9]+$' -or $env:GITHUB_REF_NAME -cne "manager-v$version" -or (git rev-parse HEAD) -ne $env:GITHUB_SHA) { throw 'Check protected tag and version' }
+      - run: python -m pip install -e ".[dev]"
       - run: python -m pytest -q
       - run: python tools/freeze.py
       - name: Exercise local app signing and corruption check
@@ -47,30 +50,25 @@ jobs:
         if: inputs.mode == 'lab'
         run: ./tools/authenticode.ps1 -File dist/revival-manager/revival-manager.exe -Lab
       - if: inputs.mode == 'signpath'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # upload-artifact@v4
         id: unsigned-app
         with:
           name: unsigned-app
           path: manager/dist/revival-manager/revival-manager.exe
           if-no-files-found: error
-      - name: Request app signature
-        if: inputs.mode == 'signpath'
-        uses: signpath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b
+      - if: inputs.mode == 'signpath'
+        id: bundle
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # upload-artifact@v4
         with:
-          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
-          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
-          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
-          signing-policy-slug: ${{ vars.SIGNPATH_POLICY }}
-          artifact-configuration-slug: ${{ vars.SIGNPATH_CONFIG_APP }}
-          github-artifact-id: ${{ steps.unsigned-app.outputs.artifact-id }}
-          wait-for-completion: true
-          output-artifact-directory: signed-app
-      - name: Check signed app identity, chain and timestamp
-        if: inputs.mode == 'signpath'
-        run: |
-          Copy-Item ../signed-app/revival-manager.exe dist/revival-manager/revival-manager.exe -Force
-          ./tools/authenticode.ps1 -File dist/revival-manager/revival-manager.exe
+          name: frozen-bundle
+          path: |
+            manager/dist/revival-manager
+            manager/dist/manager-version.iss
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
       - name: Package signed launcher
+        if: inputs.mode == 'lab'
         run: '& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" tools\windows.iss'
       - name: Exercise local setup signing and corruption check
         timeout-minutes: 3
@@ -78,15 +76,107 @@ jobs:
           HOSTED_ENVIRONMENT: ${{ runner.environment }}
         if: inputs.mode == 'lab'
         run: ./tools/authenticode.ps1 -File dist/RevivalManager-Setup.exe -Lab
+      - name: Test disposable installation
+        if: inputs.mode == 'lab'
+        run: python tools/test_package.py
+
+  # No checkout, repository scripts, candidate execution or PR access in this job.
+  sign-app:
+    needs: build
+    if: inputs.mode == 'signpath' && github.repository == 'LoreXaI/Revival-OS' && startsWith(github.ref, 'refs/tags/manager-v') && github.ref_protected && vars.MANAGER_SIGNING_ENABLED == 'true'
+    permissions:
+      contents: read
+      actions: read
+    environment: manager-signing
+    runs-on: windows-2025
+    timeout-minutes: 60
+    outputs:
+      signed: ${{ steps.signed.outputs.artifact-id }}
+      fingerprint: ${{ steps.identity.outputs.fingerprint }}
+    steps:
+      - id: identity
+        env:
+          FINGERPRINT: ${{ vars.SIGNPATH_CERT_SHA256 }}
+        run: |
+          if ($env:FINGERPRINT -notmatch '^[a-fA-F0-9]{64}$') { throw 'Missing certificate fingerprint' }
+          "fingerprint=$env:FINGERPRINT" >> $env:GITHUB_OUTPUT
+      - name: Request app signature
+        uses: signpath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_CONFIG_APP }}
+          github-artifact-id: ${{ needs.build.outputs.launcher }}
+          wait-for-completion: true
+          output-artifact-directory: signed-app
+      - id: signed
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # upload-artifact@v4
+        with:
+          name: signed-app
+          path: signed-app/revival-manager.exe
+          if-no-files-found: error
+          retention-days: 1
+
+  package:
+    needs: [build, sign-app]
+    runs-on: windows-2025
+    timeout-minutes: 15
+    outputs:
+      installer: ${{ steps.unsigned-setup.outputs.artifact-id }}
+    defaults:
+      run:
+        working-directory: manager
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.build.outputs.bundle }}
+          merge-multiple: true
+          path: manager/dist
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.sign-app.outputs.signed }}
+          merge-multiple: true
+          path: manager/dist/revival-manager
+      - name: Check signed launcher identity, chain and timestamp
+        env:
+          SIGNPATH_CERT_SHA256: ${{ needs.sign-app.outputs.fingerprint }}
+        run: ./tools/authenticode.ps1 -File dist/revival-manager/revival-manager.exe
+      - name: Package signed launcher
+        run: '& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" tools\windows.iss'
       - if: inputs.mode == 'signpath'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # upload-artifact@v4
         id: unsigned-setup
         with:
           name: unsigned-setup
           path: manager/dist/RevivalManager-Setup.exe
           if-no-files-found: error
+
+  # No checkout, repository scripts, candidate execution or PR access in this job.
+  sign-setup:
+    needs: package
+    if: inputs.mode == 'signpath' && github.repository == 'LoreXaI/Revival-OS' && startsWith(github.ref, 'refs/tags/manager-v') && github.ref_protected && vars.MANAGER_SIGNING_ENABLED == 'true'
+    permissions:
+      contents: read
+      actions: read
+    environment: manager-signing
+    runs-on: windows-2025
+    timeout-minutes: 60
+    outputs:
+      signed: ${{ steps.signed.outputs.artifact-id }}
+      fingerprint: ${{ steps.identity.outputs.fingerprint }}
+    steps:
+      - id: identity
+        env:
+          FINGERPRINT: ${{ vars.SIGNPATH_CERT_SHA256 }}
+        run: |
+          if ($env:FINGERPRINT -notmatch '^[a-fA-F0-9]{64}$') { throw 'Missing certificate fingerprint' }
+          "fingerprint=$env:FINGERPRINT" >> $env:GITHUB_OUTPUT
       - name: Request setup signature
-        if: inputs.mode == 'signpath'
         uses: signpath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
@@ -94,19 +184,51 @@ jobs:
           project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
           signing-policy-slug: ${{ vars.SIGNPATH_POLICY }}
           artifact-configuration-slug: ${{ vars.SIGNPATH_CONFIG_SETUP }}
-          github-artifact-id: ${{ steps.unsigned-setup.outputs.artifact-id }}
+          github-artifact-id: ${{ needs.package.outputs.installer }}
           wait-for-completion: true
           output-artifact-directory: signed-setup
-      - name: Check signed setup identity, chain and timestamp
-        if: inputs.mode == 'signpath'
+      - id: signed
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # upload-artifact@v4
+        with:
+          name: signed-setup
+          path: signed-setup/RevivalManager-Setup.exe
+          if-no-files-found: error
+          retention-days: 1
+
+  verify:
+    needs: sign-setup
+    runs-on: windows-2025
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: manager
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.sign-setup.outputs.signed }}
+          merge-multiple: true
+          path: manager/dist
+      - name: Verify final installer, exercise installation and record final digest
+        env:
+          SIGNPATH_CERT_SHA256: ${{ needs.sign-setup.outputs.fingerprint }}
         run: |
-          Copy-Item ../signed-setup/RevivalManager-Setup.exe dist/RevivalManager-Setup.exe -Force
-          ./tools/authenticode.ps1 -File dist/RevivalManager-Setup.exe
-      - name: Install, open catalog, render native window and uninstall
-        run: python tools/test_package.py
-      - if: inputs.mode == 'signpath'
-        uses: actions/upload-artifact@v4
+          $file = 'dist/RevivalManager-Setup.exe'
+          ./tools/authenticode.ps1 -File $file
+          $digest = (Get-FileHash $file -Algorithm SHA256).Hash.ToLowerInvariant()
+          python tools/test_package.py
+          if ($LASTEXITCODE -ne 0 -or (Get-FileHash $file -Algorithm SHA256).Hash -ne $digest) { throw 'Installer smoke check failed' }
+          "$digest  RevivalManager-Setup.exe" | Set-Content dist/SHA256SUMS -Encoding ascii
+          "Commit $env:GITHUB_SHA · $env:GITHUB_REF_NAME · SHA256 $digest" >> $env:GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # upload-artifact@v4
         with:
           name: Authenticode-candidate
-          path: manager/dist/RevivalManager-Setup.exe
+          path: |
+            manager/dist/RevivalManager-Setup.exe
+            manager/dist/SHA256SUMS
           if-no-files-found: error
