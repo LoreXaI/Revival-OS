@@ -170,3 +170,19 @@ def test_nested_virtualization_is_an_explicit_failure(monkeypatch):
     monkeypatch.setattr(wsl.subprocess, "run", failed)
     with pytest.raises(ValueError, match="WSL_VIRTUALIZATION_UNAVAILABLE"):
         wsl._command("--status")
+
+
+def test_dtc_requires_separate_strings_after_binary_roundtrip(monkeypatch):
+    from revival_manager.platform import _supports_dts_string_lists
+
+    def compiler(argv, *, input, **kwargs):
+        if argv[3] == "dts":
+            return subprocess.CompletedProcess(argv, 0, b"binary")
+        assert input == b"binary"
+        return subprocess.CompletedProcess(argv, 0, rendered)
+
+    monkeypatch.setattr(subprocess, "run", compiler)
+    rendered = rb'compatible = "revival,host\0revival,test";'
+    assert not _supports_dts_string_lists("dtc")
+    rendered = b'compatible = "revival,host", "revival,test";'
+    assert _supports_dts_string_lists("dtc")

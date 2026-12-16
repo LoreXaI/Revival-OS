@@ -50,6 +50,25 @@ def _version(command: list[str]) -> str:
         return ""
 
 
+def _supports_dts_string_lists(dtc: str) -> bool:
+    """Check the DTB round trip required by the release's UART1 helper."""
+    prop = b'compatible = "revival,host", "revival,test";'
+    data = b"/dts-v1/; / { " + prop + b" };"
+    try:
+        for src, dst in (("dts", "dtb"), ("dtb", "dts")):
+            data = subprocess.run(
+                [dtc, "-q", "-I", src, "-O", dst, "-"],
+                input=data,
+                capture_output=True,
+                check=True,
+                timeout=5,
+                env={"PATH": linux_path(), "LC_ALL": "C"},
+            ).stdout
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return prop in data
+
+
 def inspect_host(
     workspace: Path, mode: str = "standard", required_bytes: int = 0
 ) -> dict:
@@ -79,6 +98,8 @@ def inspect_host(
             if not path:
                 blockers.append("MISSING_" + tool)
                 continue
+            if tool == "dtc" and not _supports_dts_string_lists(path):
+                blockers.append("KIT_DTC_STRING_LIST_REQUIRED")
             flag = FLAGS.get(tool, "--version")
             tools[tool] = (_version([path, flag]) if flag else "") or "present"
         version = re.match(r"Python (\d+)\.(\d+)", tools.get("python3", ""))
