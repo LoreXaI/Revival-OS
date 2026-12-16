@@ -9,6 +9,52 @@ def perform(journal: Journal, op: str, params: dict, progress=lambda step: None)
     password = params.pop("password", "")
 
     def work():
+        if op == "wsl":
+            from .platform.wsl import setup_wsl
+
+            return setup_wsl(
+                params["action"],
+                consent=params.get("consent") is True,
+                progress=progress,
+            )
+        if op == "releases":
+            from .catalog.public import PublicCatalog
+            from .catalog import CatalogError
+            from uuid import uuid4
+            import json
+
+            cat = PublicCatalog(CACHE / "github")
+            offline = params.get("offline", False)
+            cat.refresh(offline=offline)
+            items = cat.list(channel=params["channel"], kind=params["kind"])
+            result = dict(items=items, last_sync=cat.last_sync)
+            if params.get("destination"):
+                parent = Path(params["destination"])
+                if not parent.is_absolute() or not parent.is_dir():
+                    raise ValueError("DESTINATION")
+                item = next((x for x in items if x["tag"] == params.get("tag")), None)
+                if not item or not item["pinned"]:
+                    raise CatalogError("selection-changed")
+                dest = parent / ("Revival-download-" + uuid4().hex[:8])
+                report = cat.download(
+                    item["tag"],
+                    dest,
+                    asset=params.get("asset") or None,
+                    offline=offline,
+                    progress=progress,
+                )
+                result["download"] = report
+                journal.put("downloadFolder", str(dest))
+                config = dest / "kit.json"
+                if config.is_file():
+                    mode = json.loads(config.read_bytes())["mode"]
+                    if mode == "standard":
+                        from .kit.guided import inspect_folder
+
+                        result["kit"] = inspect_folder(dest)
+                    elif mode == "developer":
+                        result["developer"] = str(config)
+            return result
         if op == "discover":
             from .device.discovery import discover
 
@@ -141,7 +187,9 @@ def error_code(exc):
 
     if type(exc).__name__ == "CatalogError":
         return exc.code
-    if re.fullmatch(r"(?:KIT_|VAULT_)[A-Z_0-9]{1,60}|MODEL|VERSION|LAN_IPV4", str(exc)):
+    if re.fullmatch(
+        r"(?:KIT_|VAULT_|WSL_|WSL2_)[A-Z_0-9]{1,60}|MODEL|VERSION|LAN_IPV4", str(exc)
+    ):
         return str(exc)
     if re.fullmatch(
         r"KIT_STEP_FAILED [a-z0-9-]+ \([0-9-]+\)|KIT_HOST [a-zA-Z0-9_,.+-]+", str(exc)

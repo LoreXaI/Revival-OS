@@ -2,9 +2,10 @@
 
 import getpass
 import json
+import os
 from pathlib import Path
-from ..device import PROFILE
 
+from ..device import PROFILE
 from ..platform import TOOLS, inspect_host
 from ..secrets import import_identity
 from .runner import Enrollment, Recipe, prepare
@@ -108,6 +109,9 @@ def run_config(
         if "prepared" in config:
             raise ValueError("KIT_LOCAL_CODE_CONSENT_REQUIRED")
         recipe = _catalog(config)
+    if os.name == "nt":
+        from ..platform.bridge import windows_prepare
+        return windows_prepare(recipe, local("output"), mode, target, password, progress)
     return prepare(recipe, local("output"), mode, target, password, progress=progress)
 
 
@@ -138,6 +142,8 @@ def _import(args):
 
 
 def add_commands(subparsers):
+    from ..platform.wsl import add_command
+    add_command(subparsers)
     env = subparsers.add_parser("environment", help="Controlla strumenti e spazio")
     env.add_argument("--workspace", type=Path, default=Path.cwd())
     env.add_argument("--mode", choices=TOOLS, default="standard")

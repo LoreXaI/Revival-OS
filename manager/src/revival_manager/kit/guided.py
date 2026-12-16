@@ -1,17 +1,28 @@
 """Offline local preparation from a reviewed release descriptor and separate archives."""
 
-import json, os, re, subprocess, tempfile, hashlib, shutil
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import tempfile
 from pathlib import Path
+
 from cryptography.hazmat.primitives import serialization as ser
 from cryptography.hazmat.primitives.asymmetric import ed25519, rsa
-from ..secrets import import_identity
+
 from ..platform import linux_path
+from ..secrets import import_identity
 from .archive import digest
 
 
 def new_identity(folder, device, password):
     if len(password) < 12:
         raise ValueError("VAULT_PASSPHRASE_TOO_SHORT")
+    if os.name == "nt":
+        from ..platform.bridge import windows_identity
+        return windows_identity(folder, device, password)
     if os.name != "posix" or os.geteuid() == 0:
         raise ValueError("VAULT_LINUX_REQUIRED")
     admin = ed25519.Ed25519PrivateKey.generate()
@@ -136,7 +147,7 @@ def configure(params, password):
     if create:
         new_identity(target, device, password)
     if config["mode"] == "standard":
-        with (target / "ethernet.ini").open("x") as f:
+        with (target / "ethernet.ini").open("x", newline="\n") as f:
             for i, mac in enumerate(macs):
                 f.write(f"[eth{i}]\naddress={mac}\nPHYAD: {i}\n")
     with (target / "kit.json").open("x", encoding="utf8") as f:
@@ -183,9 +194,10 @@ def inspect_folder(folder: Path):
 
 
 def quick(params, password, progress, on_created=lambda folder: None):
-    from . import run_config
-    from ..platform import inspect_host
     from uuid import uuid4
+
+    from ..platform import inspect_host
+    from . import run_config
 
     mode = params["mode"]
     if mode not in ("standard", "update") or params.get("consent") is not True:
@@ -201,7 +213,7 @@ def quick(params, password, progress, on_created=lambda folder: None):
         raise ValueError("KIT_FOLDER_REQUIRED")
     size = int(params.get("bytes") or 0) if mode == "standard" else 0
     host = inspect_host(parent, mode, (2 << 30) + size)
-    if params.get("create") and not shutil.which("dropbearkey", path=linux_path()):
+    if params.get("create") and os.name != "nt" and not shutil.which("dropbearkey", path=linux_path()):
         host["blockers"].append("MISSING_dropbearkey")
     if host["blockers"]:
         raise ValueError("KIT_HOST " + ",".join(host["blockers"]))

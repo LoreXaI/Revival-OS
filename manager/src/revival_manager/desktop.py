@@ -56,6 +56,12 @@ class Bridge(QObject):
         return self.journal.events()
 
     @Slot()
+    def openDownload(self):
+        path = self.journal.get("downloadFolder")
+        if path and Path(path).is_dir():
+            QDesktopServices.openUrl(QUrl.fromLocalFile(path))
+
+    @Slot()
     def openOutput(self):
         path = self.journal.get("lastFolder")
         if path and Path(path).is_dir():
@@ -121,13 +127,25 @@ def load(bridge):
     return engine
 
 
-def main():
+def main(*, smoke=False):
     QQuickStyle.setStyle("Basic")
     app = QGuiApplication(sys.argv[:1])
     app.setApplicationName("Revival OS Manager")
     app.setWindowIcon(QIcon(str(UI / "logo.svg")))
     bridge = Bridge(Journal())
     engine = load(bridge)
+    if smoke:
+        from PySide6.QtCore import QTimer
+
+        def check_window():
+            window = engine.rootObjects()[0]
+            frame = window.grabWindow()
+            ok = window.isVisible() and frame.width() >= 1024 and frame.height() >= 700
+            target = Path("desktop-smoke.png")
+            app.exit(0 if ok and not target.exists() and frame.save(str(target)) else 1)
+
+        QTimer.singleShot(800, check_window)
+        QTimer.singleShot(15000, lambda: app.exit(1))
     result = app.exec()
     del engine
     return result

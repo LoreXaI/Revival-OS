@@ -9,7 +9,7 @@ from tuf.ngclient.fetcher import FetcherInterface
 
 DOWNLOADS = "https://github.com/LoreXaI/Revival-OS/releases/download/"
 METADATA = DOWNLOADS + "manager-catalog-v1/"
-_HOSTS = {"github.com", "release-assets.githubusercontent.com", "objects.githubusercontent.com"}
+_HOSTS = {"api.github.com", "codeload.github.com", "github.com", "release-assets.githubusercontent.com", "objects.githubusercontent.com"}
 
 
 def github(url: str):

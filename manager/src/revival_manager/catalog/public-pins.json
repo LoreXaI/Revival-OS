@@ -1,0 +1,151 @@
+{
+  "v1.90": {
+    "id": 484118445,
+    "commit": "15850a19714bd41dd13674e608ebdb58d1ec97c7",
+    "prerelease": false,
+    "assets": [
+      {
+        "name": "source.tar.gz",
+        "role": "source",
+        "size": 1450311,
+        "sha256": "eaec896323377dd8c3e2501b60a25f99048fdf2604151636fed0cb1371434858"
+      },
+      {
+        "name": "Revival-OS-1.90-wiki-it.zip",
+        "role": "wiki",
+        "size": 907928,
+        "sha256": "cfe0149bec85c4e880b2ec9240e480e0a266fe84ed381a61de6b51fbfcbfcf6d"
+      }
+    ],
+    "recipe": {
+      "contract": 1,
+      "mode": "developer",
+      "output": "assembly"
+    }
+  },
+  "manager-v0.1.0": {
+    "id": 484135522,
+    "commit": "46028c494267b593f7760593c9558b0d41317dae",
+    "prerelease": true,
+    "assets": [
+      {
+        "name": "source.tar.gz",
+        "role": "source",
+        "size": 2318070,
+        "sha256": "e90179a98dda0457c9114cb76a41346a4655a122bed5708c338cfcd4d5e0591c"
+      },
+      {
+        "name": "revival-manager_0.1.0_amd64.deb",
+        "role": "manager",
+        "size": 154058,
+        "sha256": "7b3372fc53d9d45351a6f92b3dec1c43653faa8201041ad0f7ca921a6631a764"
+      },
+      {
+        "name": "revival_manager-0.1.0-py3-none-any.whl",
+        "role": "manager",
+        "size": 78009,
+        "sha256": "95e6e69a5d4cfedf3e80d414be1dfa474d2cd70e852b2d1ed5f4a0766f38febd"
+      },
+      {
+        "name": "revival_manager-0.1.0.tar.gz",
+        "role": "manager",
+        "size": 787303,
+        "sha256": "87b6ec113b734f6bae9a4865ca534b2757f99a8b93e68c93c5a228aedc7fba9a"
+      },
+      {
+        "name": "SHA256SUMS",
+        "role": "checksums",
+        "size": 298,
+        "sha256": "c9446b99b01a79645fac55c07c7834c7310f7e3fd558c5ae64c943e1436680b3"
+      }
+    ]
+  },
+  "v1.0-rc25-preview.2": {
+    "id": 481271544,
+    "commit": "d633b8b9388d798132407d3263877e02d12adcef",
+    "prerelease": true,
+    "assets": [
+      {
+        "name": "source.tar.gz",
+        "role": "source",
+        "size": 1404370,
+        "sha256": "8c4912e65e153ca827937e432e2a0ddc33526580236a9040cda22c2e60ae0399"
+      },
+      {
+        "name": "Revival-OS-TS419P-plus-Preview-2-Source-Supplement.tar.gz",
+        "role": "supplement",
+        "size": 64912384,
+        "sha256": "8073b314da04aed996242f1f102d8ee4f17b1ecf647020e915fd1703f7b2735d"
+      },
+      {
+        "name": "revival-ts419p-plus-preview-2-kit.tar.xz",
+        "role": "kit",
+        "size": 28757756,
+        "sha256": "a303991df91f93bab8995042f4011b7db9963551febc1b33943afff5998e02a5"
+      },
+      {
+        "name": "SHA256SUMS",
+        "role": "checksums",
+        "size": 231,
+        "sha256": "19df52f735d9a53e381199b5f439efdd2429886ae3da2a9e63fca7b423fe844a"
+      }
+    ],
+    "recipe": {
+      "contract": 1,
+      "mode": "standard",
+      "kit": "revival-ts419p-plus-preview-2-kit.tar.xz",
+      "kit_sha256": "a303991df91f93bab8995042f4011b7db9963551febc1b33943afff5998e02a5",
+      "vault": "device.vault",
+      "device": "synthetic-lab",
+      "kernel_release": "6.12.119-lcd-net-revival-direct-services",
+      "panel": "none",
+      "inventory": "ethernet.ini",
+      "image_bytes": 536870912,
+      "output": "assembly"
+    }
+  },
+  "v1.0-rc25-preview.1": {
+    "id": 477258765,
+    "commit": "f6e813e67fa1b2ec15a990502ef12b98e0a41be9",
+    "prerelease": true,
+    "assets": [
+      {
+        "name": "source.tar.gz",
+        "role": "source",
+        "size": 1349803,
+        "sha256": "6cbfa1285b95d26103930bb13fbab460b8e78e740ae02de82bc4ec96281b6454"
+      },
+      {
+        "name": "Revival-OS-TS419P-plus-Corresponding-Source.tar.gz",
+        "role": "supplement",
+        "size": 695639650,
+        "sha256": "aea5e1bbd40e73b0ab7f2883308f73c8fc4054180e72ce2af0f66e792466707a"
+      },
+      {
+        "name": "revival-ts419p-plus-preview-kit.tar.xz",
+        "role": "kit",
+        "size": 28823956,
+        "sha256": "c34c844a707c0e44496bdfed6f57aae4bb6ef00b4a1ad2ac43cb143c220b1137"
+      },
+      {
+        "name": "SHA256SUMS",
+        "role": "checksums",
+        "size": 222,
+        "sha256": "abcb49b2eb803f4b54cd171f16f841dc53ebb707fa571ebf8ea680ea78ad9bc4"
+      }
+    ]
+  },
+  "v1.0-rc25": {
+    "id": 473031960,
+    "commit": "9679191972e3b6a6bc9a1525c666c05b72f5219b",
+    "prerelease": true,
+    "assets": [
+      {
+        "name": "source.tar.gz",
+        "role": "source",
+        "size": 1145564,
+        "sha256": "aace0339bfdcb0abf4ab0b686bc1859159ab4a9112b48b9f6cdfb71511eef280"
+      }
+    ]
+  }
+}

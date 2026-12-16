@@ -45,7 +45,7 @@ def unpack(
             name = Path(entry.name)
             limit -= entry.size
             if (
-                name.is_absolute()
+                name.anchor or ":" in entry.name
                 or ".." in name.parts
                 or "\\" in entry.name
                 or name in seen

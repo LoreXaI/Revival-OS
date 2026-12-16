@@ -9,8 +9,8 @@ import tempfile
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
-from ..device import PROFILE
 
+from ..device import PROFILE
 from ..platform import inspect_host, linux_path
 from ..secrets import unlock
 from .archive import digest, unpack

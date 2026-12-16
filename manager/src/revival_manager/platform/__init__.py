@@ -50,28 +50,6 @@ def _version(command: list[str]) -> str:
         return ""
 
 
-def _wsl_blockers() -> list[str]:
-    exe = Path(os.environ.get("SystemRoot", r"C:\Windows")) / "System32/wsl.exe"
-    if not exe.is_file():
-        return ["WSL_MISSING"]
-    try:
-        result = subprocess.run(
-            [exe, "--list", "--verbose"], check=False, capture_output=True, timeout=10
-        )
-        if result.returncode:
-            return ["WSL_UNAVAILABLE"]
-        listing = result.stdout.decode(
-            "utf-16-le" if b"\0" in result.stdout else "utf-8", "replace"
-        )
-        if not re.search(
-            r"^\s*\*?\s*Revival-Manager\s+.+\s+2\s*$", listing, re.MULTILINE
-        ):
-            return ["WSL2_DISTRO_MISSING"]
-        return ["WSL2_UNQUALIFIED"]
-    except (OSError, subprocess.TimeoutExpired):
-        return ["WSL_UNAVAILABLE"]
-
-
 def inspect_host(
     workspace: Path, mode: str = "standard", required_bytes: int = 0
 ) -> dict:
@@ -107,7 +85,11 @@ def inspect_host(
         if not version or tuple(map(int, version.groups())) < (3, 12):
             blockers.append("KIT_PYTHON_312_REQUIRED")
     elif backend == "wsl2":
-        blockers.extend(_wsl_blockers())
+        from .wsl import probe
+        guest = probe(mode, required_bytes)
+        blockers.extend(guest["blockers"])
+        tools.update(guest["tools"])
+        free = min(free, guest.get("free_bytes", free))
     else:
         blockers.append("OS_UNSUPPORTED")
     return {

@@ -8,6 +8,16 @@ def main():
     sub = parser.add_subparsers(dest="command")
     for cmd in ("gui", "log", "disks", "discover"):
         sub.add_parser(cmd)
+    p = sub.add_parser("releases", help="GitHub release channels")
+    p.add_argument(
+        "--channel",
+        choices=["stable", "latest", "experimental", "archive"],
+        default="stable",
+    )
+    p.add_argument("--kind", choices=["firmware", "manager"], default="firmware")
+    p.add_argument("--offline", action="store_true")
+    for option in ("tag", "asset", "destination"):
+        p.add_argument("--" + option)
     p = sub.add_parser("inventory")
     for key in ("model", "address", "system", "version"):
         p.add_argument("--" + key, required=True)

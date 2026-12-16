@@ -90,6 +90,11 @@ ApplicationWindow {
                 outputPath = api.read("lastFolder", "");
             if (failed) {
                 detail = error;
+                if (op === "releases") {
+                    remote = {};
+                    status = offline ? t("Cache assente o incompleta. Disattiva Offline e risincronizza.", "Cache missing or incomplete. Turn off Offline and refresh.") : t("Impossibile verificare il download. Controlla rete e cartella, poi riprova.", "Could not verify the download. Check the network and folder, then retry.");
+                    return;
+                }
                 if (error === "KIT_MODEL_MISMATCH") {
                     status = t("Il NAS selezionato non è supportato. Controlla il modello in Panoramica.", "The selected NAS is unsupported. Check its model in Overview.");
                     return;
@@ -118,6 +123,22 @@ ApplicationWindow {
                 return;
             }
             status = t("Controllo locale completato", "Local check complete");
+            if (op === "releases") {
+                remote = result;
+                if (result.download) {
+                    status = t("File scaricati e verificati. Nessuna installazione eseguita.", "Files downloaded and verified. Nothing installed.");
+                    detail = JSON.stringify(result.download, null, 2);
+                } else
+                    status = result.items.length ? (offline ? t("Cache locale", "Local cache") : t("Catalogo aggiornato", "Catalog refreshed")) + "   ·   " + (result.last_sync || "").slice(0, 19).replace("T", " ") : t("Nessuna versione in questo canale. Prova Archivio.", "No release in this channel. Try Archive.");
+                return;
+            }
+            if (op === "wsl") {
+                host = result;
+                failed = !result.ready;
+                status = result.ready ? t("Ambiente Linux pronto", "Linux environment ready") : result.state === "restart-required" ? t("Riavvia Windows e torna in Impostazioni.", "Restart Windows and return to Settings.") : result.blockers.join(" · ");
+                detail = JSON.stringify(result, null, 2);
+                return;
+            }
             if (op === "discover") {
                 found = result;
                 status = result.length ? t("Seleziona un annuncio e controlla il modello.", "Choose an announcement and check the model.") : t("Nessun annuncio compatibile. Puoi inserire l’indirizzo IP.", "No matching announcements. Enter an IP address.");
@@ -328,7 +349,7 @@ ApplicationWindow {
             }
             Sub {
                 Layout.fillWidth: false
-                text: (offline ? "Offline   ·   " : "") + (demo ? t("Catalogo di prova", "Test catalog") : preview ? "Preview" : t("Canale stabile", "Stable channel")) + "   /   Manager " + managerVersion
+                text: (offline ? "Offline   ·   " : "") + (demo ? t("Catalogo di prova", "Test catalog") : (en ? ["Stable", "Latest published", "Experimental", "Archive"] : ["Stabili", "Ultima pubblicata", "Sperimentali", "Archivio"])[distribution]) + "   /   Manager " + managerVersion
             }
         }
     }
@@ -674,7 +695,8 @@ ApplicationWindow {
     }
     component Channel: RowLayout {
         CheckBox {
-            text: t("Includi preview", "Include previews")
+            visible: demo
+            text: t("Preview di prova", "Test preview")
             checked: preview
             enabled: !busy
             onClicked: {
@@ -690,6 +712,7 @@ ApplicationWindow {
             enabled: !busy
             onClicked: {
                 offline = checked;
+                remote = {};
                 api.save("offline", checked);
                 catalog = {};
                 status = "";
@@ -706,27 +729,187 @@ ApplicationWindow {
             }
         }
     }
+    property var remote: ({})
+    property int distribution: 0
+    property int category: 0
+    property int chosen: 0
+    property bool devSelection: false
+    readonly property var release: remote.items?.[chosen] || ({})
+    function refreshReleases(destination) {
+        const tag = release.tag || "";
+        if (!destination) {
+            remote = {};
+            chosen = 0;
+        }
+        run("releases", {
+            channel: ["stable", "latest", "experimental", "archive"][distribution],
+            kind: category === 0 ? "firmware" : "manager",
+            tag: tag,
+            destination: destination || "",
+            offline: offline
+        });
+    }
+    FolderDialog {
+        id: downloadTarget
+        title: t("Dove salvo i file verificati?", "Where should I save verified files?")
+        onAccepted: refreshReleases(api.local(selectedFolder))
+    }
+    component DownloadPanel: Panel {
+        contentItem: ColumnLayout {
+            spacing: 13
+            RowLayout {
+                H {
+                    text: t("Download da GitHub", "GitHub downloads")
+                }
+                Sub {
+                    Layout.fillWidth: false
+                    text: "LoreXaI / Revival-OS"
+                }
+                Help {
+                    onClicked: show(t("Canali di rilascio", "Release channels"), t("Stabili mostra le release definitive. Ultima pubblicata include le anteprime. Sperimentali raccoglie le prerelease. Archivio mostra tutto. Il Manager verifica gli archivi con impronte incluse nella propria versione. Una pubblicazione nuova può essere solo consultabile. Per installare sul NAS occorre comunque la firma del proprietario.", "Stable shows final releases. Latest published includes previews. Experimental lists prereleases. Archive shows all. Manager checks files against bundled digests. New releases may be view-only. The NAS still requires the owner signature."))
+                }
+            }
+            RowLayout {
+                ComboBox {
+                    id: product
+                    objectName: "product"
+                    enabled: !busy
+                    Layout.fillWidth: true
+                    model: ["Revival OS", "Revival OS Manager"]
+                    currentIndex: category
+                    Accessible.name: t("Prodotto", "Product")
+                    onActivated: {
+                        category = currentIndex;
+                        refreshReleases("");
+                    }
+                }
+                ComboBox {
+                    objectName: "channel"
+                    enabled: !busy
+                    Layout.fillWidth: true
+                    model: [t("Stabili", "Stable"), t("Ultima pubblicata", "Latest published"), t("Sperimentali", "Experimental"), t("Archivio", "Archive")]
+                    currentIndex: distribution
+                    Accessible.name: t("Canale", "Channel")
+                    onActivated: {
+                        distribution = currentIndex;
+                        refreshReleases("");
+                    }
+                }
+                Act {
+                    text: offline ? t("Leggi cache", "Read cache") : t("Cerca versioni", "Check releases")
+                    primary: !remote.items
+                    onClicked: refreshReleases("")
+                }
+            }
+            Sub {
+                visible: !remote.items
+                text: t("Scegli un canale e cerca le versioni. Il download richiede una scelta separata.", "Choose a channel and check releases. Download is a separate action.")
+            }
+            ComboBox {
+                visible: (remote.items?.length || 0) > 1
+                enabled: !busy
+                Layout.fillWidth: true
+                model: (remote.items || []).map(function (r) {
+                    return r.tag + "   ·   " + r.name;
+                })
+                currentIndex: chosen
+                Accessible.name: t("Versione", "Release")
+                onActivated: {
+                    chosen = currentIndex;
+                    status = "";
+                    detail = "";
+                    remote = ({
+                            items: remote.items,
+                            last_sync: remote.last_sync
+                        });
+                }
+            }
+            ColumnLayout {
+                visible: !!release.tag
+                spacing: 9
+                Line {}
+                RowLayout {
+                    H {
+                        text: release.name || release.tag || ""
+                    }
+                    Txt {
+                        Layout.fillWidth: false
+                        font.weight: Font.DemiBold
+                        color: release.prerelease ? "#875114" : teal
+                        text: release.prerelease ? t("Anteprima", "Preview") : t("Stabile", "Stable")
+                    }
+                }
+                Sub {
+                    text: (release.published_at || "").slice(0, 10) + "    ·    " + (release.tag || "") + "    ·    " + (release.commit || "").slice(0, 12)
+                }
+                Txt {
+                    text: (release.assets || []).map(function (a) {
+                        return a.name;
+                    }).join("    ·    ")
+                }
+                Tip {
+                    visible: !release.pinned
+                    text: t("Versione consultabile. Le impronte non sono incluse nel Manager. Controlla la pagina ufficiale prima di procedere.", "View only. Digests are not included in Manager. Review the official release page before proceeding.")
+                }
+                Sub {
+                    visible: !!release.pinned
+                    text: t("Impronte disponibili nel Manager. Il download salva i file sul PC senza installarli.", "Digests included in Manager. Download saves files on this computer without installing them.")
+                }
+                RowLayout {
+                    Act {
+                        visible: !!release.pinned
+                        primary: true
+                        text: t("Scarica e verifica…", "Download and verify…")
+                        onClicked: downloadTarget.open()
+                    }
+                    Act {
+                        text: t("Note di rilascio", "Release notes")
+                        onClicked: show(release.name, release.notes || release.tag)
+                    }
+                    Act {
+                        visible: !offline
+                        text: t("Apri GitHub ↗", "Open GitHub ↗")
+                        onClicked: Qt.openUrlExternally("https://github.com/LoreXaI/Revival-OS/releases/tag/" + encodeURIComponent(release.tag))
+                    }
+                }
+                RowLayout {
+                    visible: !!remote.download
+                    Act {
+                        text: t("Apri download", "Open download")
+                        onClicked: api.openDownload()
+                    }
+                    Act {
+                        visible: !!remote.kit || !!remote.developer
+                        primary: true
+                        text: remote.kit ? t("Usa questo kit", "Use this kit") : t("Build da sorgenti", "Build from source")
+                        onClicked: {
+                            devSelection = !!remote.developer;
+                            if (devSelection)
+                                files = {
+                                    config: remote.developer
+                                };
+                            else
+                                releaseData = remote.kit;
+                            openBuild(false, devSelection);
+                        }
+                    }
+                }
+            }
+        }
+    }
     Component {
         id: updates
         ColumnLayout {
             spacing: 16
+            DownloadPanel {}
             Panel {
+                visible: demo
                 contentItem: ColumnLayout {
-                    spacing: 14
-                    RowLayout {
-                        H {
-                            text: t("Catalogo firmware", "Firmware catalog")
-                        }
-                        Help {}
-                    }
-                    Sub {
-                        text: t("Versione dichiarata", "Reported version") + " · " + (device.version || "—") + "     /     " + (demo ? t("Dati sintetici · solo preview", "Synthetic data · preview only") : "GitHub · LoreXaI/Revival-OS")
+                    spacing: 12
+                    H {
+                        text: t("Catalogo di prova · dati sintetici", "Test catalog · synthetic data")
                     }
                     Channel {}
-                    Tip {
-                        visible: !demo
-                        text: t("Radice ufficiale da configurare. Per provare la verifica seleziona il catalogo di prova e includi le preview.", "Official root pending. To try verification select the test catalog and include previews.")
-                    }
                     H {
                         visible: !!catalog.selected
                         text: catalog.selected?.release_id || ""
@@ -909,7 +1092,8 @@ ApplicationWindow {
     property var releaseData: ({})
     property bool updateMode: false
     property string outputPath: api?.read("lastFolder", "") || ""
-    function openBuild(update) {
+    function openBuild(update, developer = false) {
+        devSelection = developer;
         updateMode = update;
         go(5);
     }
@@ -922,7 +1106,7 @@ ApplicationWindow {
             id: easy
             objectName: "quickWizard"
             property int step: 0
-            property bool advanced: false
+            property bool advanced: devSelection
             spacing: 14
             FolderDialog {
                 id: outputFolder
@@ -934,6 +1118,7 @@ ApplicationWindow {
                 }
                 CheckBox {
                     id: advancedButton
+                    checked: easy.advanced
                     objectName: "advanced"
                     text: t("Avanzate", "Advanced")
                     enabled: !busy
@@ -1223,6 +1408,7 @@ ApplicationWindow {
                     }
                     ComboBox {
                         id: mode
+                        currentIndex: devSelection ? 2 : 0
                         Layout.fillWidth: true
                         Accessible.name: names[5]
                         model: ["Standard · Template", t("Aggiornamento · Firma del bundle", "Update · Sign bundle"), t("Sviluppatore · Buildroot", "Developer · Buildroot")]
@@ -1372,6 +1558,41 @@ ApplicationWindow {
                             visible: !!host.backend
                             text: t("Dettagli", "Details")
                             onClicked: show(hostOS, JSON.stringify(host, null, 2))
+                        }
+                    }
+                    ColumnLayout {
+                        visible: hostOS === "Windows"
+                        spacing: 10
+                        Tip {
+                            text: t("Attiva WSL 2 con privilegi amministrativi. Dopo l’eventuale riavvio configura la distribuzione separata Revival-Manager. Servono Internet e spazio su disco.", "Enable WSL 2 as administrator. After any restart, set up the separate Revival-Manager distribution. Internet access and disk space are required.")
+                        }
+                        CheckBox {
+                            id: wslConsent
+                            text: t("Autorizzo la configurazione sul PC", "I authorize setup on this computer")
+                        }
+                        RowLayout {
+                            Act {
+                                text: t("Attiva WSL 2", "Enable WSL 2")
+                                enabled: !busy && wslConsent.checked && !offline
+                                onClicked: {
+                                    run("wsl", {
+                                        action: "enable",
+                                        consent: true
+                                    });
+                                    wslConsent.checked = false;
+                                }
+                            }
+                            Act {
+                                text: t("Configura Linux", "Set up Linux")
+                                enabled: !busy && wslConsent.checked && !offline
+                                onClicked: {
+                                    run("wsl", {
+                                        action: "setup",
+                                        consent: true
+                                    });
+                                    wslConsent.checked = false;
+                                }
+                            }
                         }
                     }
                     Act {

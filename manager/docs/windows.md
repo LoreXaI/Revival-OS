@@ -1,0 +1,29 @@
+# Windows x86-64 candidate
+
+## Installazione
+
+Il candidato `RevivalManager-Setup.exe` installa l'applicazione nel profilo dell'utente. Verifica prima origine e impronta SHA-256. Un installer privo di firma Authenticode non autentica l'editore. Il menu Start contiene **Revival OS Manager** e le note sulle licenze. Python e Qt sono inclusi. L'installazione non configura WSL e non modifica il NAS o i supporti esterni. Per la rimozione usa **Impostazioni → App → App installate**. Conserva separatamente backup, identità e file di lavoro.
+
+## Installation
+
+Check the origin and SHA-256 of `RevivalManager-Setup.exe`. An unsigned installer does not authenticate the publisher. Setup is per user and adds Start menu shortcuts for the desktop and notices. Python and Qt are bundled. Setup leaves WSL, the NAS and external media unchanged. Use **Settings → Apps → Installed apps** to remove the program. Keep separate copies of your backups, identity files and work directories.
+
+## Build and verification
+
+Use a fresh Windows x64 checkout, Python 3.12 x64 in a virtual environment and Inno Setup 6. Run from `manager` in PowerShell.
+
+```powershell
+python -m pip install -e ".[dev]"
+python -m pytest -q
+python tools/freeze.py
+& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" tools\windows.iss
+Get-FileHash -Algorithm SHA256 dist\RevivalManager-Setup.exe
+```
+
+The version comes from `pyproject.toml`. Keep the checkout rules in `.gitattributes` intact. The signed demo catalog must retain exact bytes even on a host using CRLF. PyInstaller includes the Manager adapter sources needed for the WSL exchange. It does not ship a firmware kit.
+
+The Windows job uses an isolated hosted runner. It installs the unsigned candidate into a temporary directory, launches the installed executable from outside the application folder, checks the synthetic preview and download, renders the Qt desktop offscreen, then uninstalls it. A passing job uploads the installer, SHA-256 and `desktop-smoke.png`. The Linux job exercises the standalone build separately. These checks cover installation and startup. Interactive Windows rendering, WSL provisioning, physical USB behavior and NAS operations require separate evidence.
+
+## Redistribution checks
+
+The application directory includes the project license, `notices/Qt.txt`, the GNU LGPL v3, available dependency notices and wheel SPDX inventories. Qt remains dynamically loaded in `_internal`. Before public distribution, review every shipped library, preserve applicable third-party notices and arrange access to corresponding source and build instructions for the exact distributed versions. The wheel inventories describe their upstream packages and may include components outside the frozen bundle. See [Qt licensing guidance](https://www.qt.io/development/open-source-lgpl-obligations) and [Qt third-party licenses](https://doc.qt.io/qt-6/licenses-used-in-qt.html).
