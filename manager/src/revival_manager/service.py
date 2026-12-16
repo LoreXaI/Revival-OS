@@ -23,7 +23,7 @@ def perform(journal: Journal, op: str, params: dict, progress=lambda step: None)
             from uuid import uuid4
             import json
 
-            cat = PublicCatalog(CACHE / "github")
+            cat = PublicCatalog(CACHE / "github", tuf_cache_dir=CACHE / "official")
             offline = params.get("offline", False)
             cat.refresh(offline=offline)
             items = cat.list(channel=params["channel"], kind=params["kind"])
@@ -55,6 +55,10 @@ def perform(journal: Journal, op: str, params: dict, progress=lambda step: None)
                     elif mode == "developer":
                         result["developer"] = str(config)
             return result
+        if op == "resident":
+            from .resident import operate
+
+            return operate(journal.get("device"), params, password, progress)
         if op == "discover":
             from .device.discovery import discover
 
@@ -188,7 +192,8 @@ def error_code(exc):
     if type(exc).__name__ == "CatalogError":
         return exc.code
     if re.fullmatch(
-        r"(?:KIT_|VAULT_|WSL_|WSL2_)[A-Z_0-9]{1,60}|MODEL|VERSION|LAN_IPV4", str(exc)
+        r"(?:KIT_|VAULT_|WSL_|WSL2_|NAS_)[A-Z_0-9]{1,60}|MODEL|VERSION|LAN_IPV4",
+        str(exc),
     ):
         return str(exc)
     if re.fullmatch(

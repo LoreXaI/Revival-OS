@@ -86,6 +86,16 @@ ApplicationWindow {
             busy = false;
             events = api?.history() || [];
             failed = error !== "";
+            if (op === "resident") {
+                const hints = {
+                    NAS_CERTIFICATE: t("Controlla il certificato PEM e la data del PC.", "Check the PEM certificate and PC clock."),
+                    NAS_DENIED: t("Verifica account e ruolo amministratore.", "Check credentials and administrator role."),
+                    NAS_SPACE: t("Spazio insufficiente sul NAS.", "Not enough free space on the NAS."),
+                    NAS_CHANGED: t("Dati cambiati. Ripeti la verifica.", "Inputs changed. Verify again.")
+                };
+                win.status = error ? error + " · " + (hints[error] || t("Controlla lo stato nella dashboard prima di riprovare.", "Check dashboard status before retrying.")) : result.app ? result.app.name + " · " + result.app.version + " · " + (result.installed ? t("Installato. Controlla il servizio.", "Installed. Check service.") : t("Verificato. Controlla i dati prima di installare.", "Verified. Review before installing.")) : t("Stato aggiornamento sul NAS · ", "NAS update status · ") + result.phase;
+                return;
+            }
             if (op === "quick")
                 outputPath = api.read("lastFolder", "");
             if (failed) {
@@ -346,7 +356,7 @@ ApplicationWindow {
             anchors.leftMargin: 24
             anchors.rightMargin: 24
             Sub {
-                text: busy ? t("In corso · ", "Running · ") + action : t("Solo operazioni locali", "Local operations only")
+                text: busy ? t("In corso · ", "Running · ") + action : t("Nessuna operazione in corso", "Idle")
             }
             Sub {
                 Layout.fillWidth: false
@@ -850,11 +860,11 @@ ApplicationWindow {
                 }
                 Tip {
                     visible: !release.pinned
-                    text: t("Versione consultabile. Le impronte non sono incluse nel Manager. Controlla la pagina ufficiale prima di procedere.", "View only. Digests are not included in Manager. Review the official release page before proceeding.")
+                    text: t("Versione consultabile. Nessun elenco verificato dei file per questa versione. Controlla la pagina ufficiale prima di procedere.", "View only. No verified list of files for this version. Review the official release page before proceeding.")
                 }
                 Sub {
                     visible: !!release.pinned
-                    text: t("Impronte disponibili nel Manager. Il download salva i file sul PC senza installarli.", "Digests included in Manager. Download saves files on this computer without installing them.")
+                    text: release.trust === "tuf" ? t("Metadati TUF verificati. Il download controlla i file prima di salvarli.", "TUF metadata verified. Files are checked before saving.") : t("Impronte disponibili nel Manager. Il download salva i file sul PC senza installarli.", "Digests included in Manager. Download saves files on this computer without installing them.")
                 }
                 RowLayout {
                     Act {
@@ -898,11 +908,130 @@ ApplicationWindow {
             }
         }
     }
+    component ResidentPanel: Panel {
+        id: endpoint
+        objectName: "residentPanel"
+        property bool apps: false
+        property var reviewed: ({})
+        property bool available: device.system === "Revival" && !!device.matched && !offline && !demo
+        function clearReview() {
+            reviewed = {};
+            confirm.checked = false;
+        }
+        function send(verb) {
+            const args = {
+                action: verb,
+                address: device.address,
+                user: account.text,
+                password: credential.text,
+                certificate: pem.text,
+                file: bundle.text,
+                offline: offline,
+                consent: confirm.checked,
+                review: reviewed
+            };
+            credential.clear();
+            clearReview();
+            run("resident", args);
+        }
+        Connections {
+            target: win
+            function onDeviceChanged() {
+                credential.clear();
+                endpoint.clearReview();
+                pem.clear();
+            }
+            function onOfflineChanged() {
+                credential.clear();
+                endpoint.clearReview();
+            }
+        }
+        Connections {
+            target: api
+            function onFinished(op, result, error) {
+                if (op === "resident" && !error && result.app && !result.installed && endpoint.apps)
+                    endpoint.reviewed = result;
+            }
+        }
+        contentItem: ColumnLayout {
+            spacing: 10
+            H {
+                text: endpoint.apps ? t("Pacchetto sul NAS", "Package on NAS") : t("Verifica sul NAS", "Verify on NAS")
+            }
+            Sub {
+                text: endpoint.available ? t("Confronta l’indirizzo e usa il certificato pubblico PEM della dashboard già verificato. Le credenziali servono per una sola operazione.", "Check the address and use the previously verified public dashboard PEM certificate. Credentials apply to one operation.") : t("Per connetterti registra un TS-419P+ con sistema Revival. Disattiva Offline e Catalogo di prova.", "Register a TS-419P+ running Revival and disable Offline and Test catalog to connect.")
+            }
+            ColumnLayout {
+                visible: endpoint.available
+                enabled: !busy
+                Layout.fillWidth: true
+                RowLayout {
+                    Field {
+                        id: pem
+                        readOnly: true
+                        placeholderText: t("Certificato HTTPS del NAS (.pem)", "NAS HTTPS certificate (.pem)")
+                        onTextChanged: endpoint.clearReview()
+                    }
+                    Act {
+                        text: t("Certificato…", "Certificate…")
+                        onClicked: picker.pick(pem)
+                    }
+                }
+                RowLayout {
+                    Field {
+                        id: bundle
+                        readOnly: true
+                        placeholderText: endpoint.apps ? t("Pacchetto applicativo .swu", "Application package .swu") : t("Aggiornamento di sistema .swu", "System update .swu")
+                        onTextChanged: endpoint.clearReview()
+                    }
+                    Act {
+                        text: t("File…", "File…")
+                        onClicked: picker.pick(bundle)
+                    }
+                }
+                RowLayout {
+                    Field {
+                        id: account
+                        placeholderText: t("Amministratore NAS", "NAS administrator")
+                        onTextChanged: endpoint.clearReview()
+                    }
+                    Field {
+                        id: credential
+                        echoMode: TextInput.Password
+                        placeholderText: t("Password della dashboard", "Dashboard password")
+                    }
+                }
+                Tip {
+                    text: endpoint.reviewed.app ? endpoint.reviewed.app.name + " · " + endpoint.reviewed.app.version + " · " + endpoint.reviewed.app.abi + "\nSHA-256 " + endpoint.reviewed.sha256 + "\n" + t("Ferma il servizio e salva i dati prima di installare.", "Stop the service and back up data before installation.") : endpoint.apps ? t("La verifica invia il pacchetto. Per installarlo devi confermare di nuovo.", "Verification uploads the package. Installation requires another confirmation.") : t("L’invio occupa spazio sul NAS. Per riavviare in manutenzione usa la dashboard dopo la verifica.", "Upload uses NAS storage. Use the dashboard for the maintenance reboot after verification.")
+                }
+                CheckBox {
+                    id: confirm
+                    text: (endpoint.reviewed.app ? t("Autorizzo l’installazione su ", "I authorize installation on ") : t("Confermo il NAS e l’operazione su ", "I confirm this operation on ")) + (device.address || "") + ":8443"
+                }
+                RowLayout {
+                    property bool ready: confirm.checked && pem.text.length > 0 && credential.text.length > 0 && account.text.length > 0 && endpoint.available
+                    Act {
+                        visible: !endpoint.apps
+                        enabled: parent.ready
+                        text: t("Leggi stato", "Check status")
+                        onClicked: endpoint.send("status")
+                    }
+                    Act {
+                        primary: true
+                        enabled: parent.ready && bundle.text.length > 0
+                        text: endpoint.reviewed.app ? t("Installa pacchetto", "Install package") : t("Invia per verifica", "Send for verification")
+                        onClicked: endpoint.send(endpoint.apps ? (endpoint.reviewed.app ? "install" : "inspect") : "stage")
+                    }
+                }
+            }
+        }
+    }
     Component {
         id: updates
         ColumnLayout {
             spacing: 16
             DownloadPanel {}
+            ResidentPanel {}
             Panel {
                 visible: demo
                 contentItem: ColumnLayout {
@@ -971,6 +1100,9 @@ ApplicationWindow {
     Component {
         id: packages
         ColumnLayout {
+            ResidentPanel {
+                apps: true
+            }
             spacing: 16
             Sub {
                 text: t("Profili del gestore residente documentati sul banco. Versioni installate e disponibilità da verificare sul NAS.", "Resident profiles documented on lab hardware. Check installed versions and availability on the NAS.")

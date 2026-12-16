@@ -1,4 +1,4 @@
-"""Local, single-writer journal. Only observation and file operations are runnable."""
+"""Local, single-writer journal. No secrets are persisted in the event stream."""
 
 import hashlib
 import json
