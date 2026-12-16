@@ -41,6 +41,7 @@ jobs:
       - run: python -m pytest -q
       - run: python tools/freeze.py
       - name: Exercise local app signing and corruption check
+        timeout-minutes: 3
         env:
           HOSTED_ENVIRONMENT: ${{ runner.environment }}
         if: inputs.mode == 'lab'
@@ -72,6 +73,7 @@ jobs:
       - name: Package signed launcher
         run: '& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" tools\windows.iss'
       - name: Exercise local setup signing and corruption check
+        timeout-minutes: 3
         env:
           HOSTED_ENVIRONMENT: ${{ runner.environment }}
         if: inputs.mode == 'lab'

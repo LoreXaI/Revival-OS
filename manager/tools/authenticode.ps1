@@ -17,7 +17,7 @@ if (!$Lab) {
 }
 if ($env:GITHUB_ACTIONS -ne 'true' -or $env:HOSTED_ENVIRONMENT -ne 'github-hosted' -or !$env:ImageVersion) { throw 'Disposable hosted Windows runner required' }
 $certificate = New-SelfSignedCertificate -Type CodeSigningCert -Subject 'CN=Revival disposable CI test only' -KeyExportPolicy NonExportable -CertStoreLocation Cert:\CurrentUser\My -NotAfter (Get-Date).AddDays(1)
-$root = [Security.Cryptography.X509Certificates.X509Store]::new('Root','CurrentUser')
+$root = [Security.Cryptography.X509Certificates.X509Store]::new('Root','LocalMachine')
 try {
     $root.Open('ReadWrite')
     $root.Add([Security.Cryptography.X509Certificates.X509Certificate2]::new($certificate.RawData))
