@@ -101,6 +101,12 @@ def _exercise(path):
         target.truncate(SIZE)
     with image.open("rb") as source:
         expected = hashlib.file_digest(source, "sha256").hexdigest()
+    # OpenVirtualDisk cannot reopen an exclusively held physical disk. Bind the
+    # device GUID to the path first and verify it on the handle used for I/O.
+    with NativeDisk(number) as probe:
+        initial = probe.identity()
+    if not any(initial.guid) or _number(path) != number:
+        raise StorageError("VHDX mapping changed before write")
     with NativeDisk(number) as device:
         observed = device.identity()
         if (
@@ -108,7 +114,7 @@ def _exercise(path):
             or observed.number != number
             or observed.capacity != SIZE
             or observed.sector != 512
-            or _number(path) != number
+            or observed != initial
         ):
             raise StorageError("Only the new file-backed virtual disk is permitted")
         original = _backup(device, SIZE, path.with_suffix(".backup"))
@@ -121,6 +127,11 @@ def _exercise(path):
         device.flush()
         if _transfer(device, SIZE) != expected or device.identity() != observed:
             raise StorageError("VHDX readback failed")
+    if _number(path) != number:
+        raise StorageError("VHDX mapping changed after readback")
+    with NativeDisk(number) as check:
+        if check.identity() != observed or _transfer(check, SIZE) != expected:
+            raise StorageError("VHDX verification after reopen failed")
     print(
         json.dumps(
             {
