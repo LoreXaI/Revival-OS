@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import uuid
+from contextlib import contextmanager
 from pathlib import Path
 
 from revival_manager.storage import StorageError
@@ -30,7 +31,8 @@ $d.Number
 """
 
 
-def _attached_number(path):
+@contextmanager
+def _pinned_image(path):
     """Ask the virtual disk service for the device object backing this exact file."""
     api = c.WinDLL("virtdisk")
     api.OpenVirtualDisk.argtypes = [
@@ -56,25 +58,27 @@ def _attached_number(path):
     if status:
         raise c.WinError(status)
     try:
-        device = c.create_unicode_buffer(512)
-        length = c.c_uint32(c.sizeof(device))
-        status = api.GetVirtualDiskPhysicalPath(handle, c.byref(length), device)
-        if status:
-            raise c.WinError(status)
-        match = re.fullmatch(
-            re.escape(r"\\.\PhysicalDrive") + r"([1-9][0-9]*)",
-            device.value,
-            re.IGNORECASE,
-        )
-        if not match:
-            raise StorageError("No matching virtual disk device")
-        return int(match[1])
+        yield api, handle
     finally:
-        c.WinDLL("kernel32").CloseHandle(handle)
+        if not c.WinDLL("kernel32").CloseHandle(handle):
+            raise StorageError("Virtual disk handle close failed")
 
 
-def _number(path):
-    number = _attached_number(path)
+def _number(binding):
+    api, handle = binding
+    device = c.create_unicode_buffer(512)
+    length = c.c_uint32(c.sizeof(device))
+    status = api.GetVirtualDiskPhysicalPath(handle, c.byref(length), device)
+    if status:
+        raise c.WinError(status)
+    match = re.fullmatch(
+        re.escape(r"\\.\PhysicalDrive") + r"([1-9][0-9]*)",
+        device.value,
+        re.IGNORECASE,
+    )
+    if not match:
+        raise StorageError("No matching virtual disk device")
+    number = int(match[1])
     script = (
         Path(os.environ["SystemRoot"])
         / "System32/WindowsPowerShell/v1.0/powershell.exe"
@@ -91,8 +95,8 @@ def _number(path):
     return number
 
 
-def _exercise(path):
-    number = _number(path)
+def _exercise(path, binding):
+    number = _number(binding)
     image = path.with_suffix(".img")
     # Keep both ends blank so no filesystem or partition table can be discovered.
     with image.open("xb") as target:
@@ -101,11 +105,11 @@ def _exercise(path):
         target.truncate(SIZE)
     with image.open("rb") as source:
         expected = hashlib.file_digest(source, "sha256").hexdigest()
-    # OpenVirtualDisk cannot reopen an exclusively held physical disk. Bind the
-    # device GUID to the path first and verify it on the handle used for I/O.
+    # Keep one Virtual Disk API metadata handle pinned across all rechecks.
+    # Verify the same device GUID on every exclusive physical handle.
     with NativeDisk(number) as probe:
         initial = probe.identity()
-    if not any(initial.guid) or _number(path) != number:
+    if not any(initial.guid) or _number(binding) != number:
         raise StorageError("VHDX mapping changed before write")
     with NativeDisk(number) as device:
         observed = device.identity()
@@ -127,7 +131,7 @@ def _exercise(path):
         device.flush()
         if _transfer(device, SIZE) != expected or device.identity() != observed:
             raise StorageError("VHDX readback failed")
-    if _number(path) != number:
+    if _number(binding) != number:
         raise StorageError("VHDX mapping changed after readback")
     with NativeDisk(number) as check:
         if check.identity() != observed or _transfer(check, SIZE) != expected:
@@ -173,7 +177,8 @@ def main():
                 select,
                 "attach vdisk",
             )
-            _exercise(path)
+            with _pinned_image(path) as binding:
+                _exercise(path, binding)
         finally:
             if path.exists():
                 diskpart(select, "detach vdisk")
