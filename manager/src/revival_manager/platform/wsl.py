@@ -72,7 +72,7 @@ def _root():
 
 
 def _command(*args, timeout=30):
-    return subprocess.run(
+    result = subprocess.run(
         [executable(), *args],
         check=False,
         stdin=subprocess.DEVNULL,
@@ -80,6 +80,20 @@ def _command(*args, timeout=30):
         timeout=timeout,
         creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
     )
+
+    if result.returncode:
+        # Windows diagnostics can be localized and either UTF-8 or UTF-16LE.
+        detail = (result.stdout + result.stderr).replace(b"\0", b"").upper()
+        if any(
+            marker in detail
+            for marker in (
+                b"HCS_E_HYPERV_NOT_INSTALLED",
+                b"0X80370102",
+                b"0X80370114",
+            )
+        ):
+            raise ValueError("WSL_VIRTUALIZATION_UNAVAILABLE")
+    return result
 
 
 def _version():

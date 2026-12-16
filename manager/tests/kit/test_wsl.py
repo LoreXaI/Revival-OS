@@ -150,3 +150,17 @@ def test_real_guest_transport(tmp_path, monkeypatch):
                 "extract-rollback" in steps
                 and "signed/system-update.swu" in report["outputs"]
             )
+
+
+def test_nested_virtualization_is_an_explicit_failure(monkeypatch):
+    def failed(*args, **kwargs):
+        return subprocess.CompletedProcess(
+            args,
+            1,
+            b"",
+            "Wsl/Service/CreateVm/HCS/HCS_E_HYPERV_NOT_INSTALLED".encode("utf-16-le"),
+        )
+
+    monkeypatch.setattr(wsl.subprocess, "run", failed)
+    with pytest.raises(ValueError, match="WSL_VIRTUALIZATION_UNAVAILABLE"):
+        wsl._command("--status")
