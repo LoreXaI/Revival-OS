@@ -410,3 +410,24 @@ def test_manual_claim_blocks_timer_and_other_digest(job, tmp_path, monkeypatch):
     finish = managed.manual_reservation("a" * 64)
     finish()
     assert json.loads(b64decode(blob["content"]))["pending"] is None
+
+
+def test_activation_requires_independent_approval(job, tmp_path):
+    service, args = job
+    activation = importlib.import_module("tuf_activation")
+    raw = args[3]
+    digest = service.t.sha(raw)
+    (tmp_path / "1.root.json").write_bytes(raw)
+    lab = tmp_path / "lab.root.json"
+    lab.write_bytes(raw)
+    (tmp_path / "monitor.json").write_text(json.dumps({"sha256": digest}))
+    with pytest.raises(ValueError):
+        activation.check(tmp_path, digest)
+    lab.write_bytes(b"synthetic lab")
+    for value in ("", "true", "0" * 64):
+        with pytest.raises(ValueError):
+            activation.check(tmp_path, value)
+    activation.check(tmp_path, digest)
+    (tmp_path / "1.root.json").write_bytes(raw + b" ")
+    with pytest.raises(ValueError):
+        activation.check(tmp_path, digest)
