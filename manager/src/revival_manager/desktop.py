@@ -136,11 +136,14 @@ def main(*, smoke=False):
     engine = load(bridge)
     if smoke:
         from PySide6.QtCore import QTimer
+        from PySide6.QtGui import QFontMetrics
 
         def check_window():
             window = engine.rootObjects()[0]
             frame = window.grabWindow()
             ok = window.isVisible() and frame.width() >= 1024 and frame.height() >= 700
+            metrics = QFontMetrics(app.font())
+            ok = ok and all(metrics.inFont(c) for c in "Revival OS àèìòù")
             target = Path("desktop-smoke.png")
             app.exit(0 if ok and not target.exists() and frame.save(str(target)) else 1)
 

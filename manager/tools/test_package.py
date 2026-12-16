@@ -33,6 +33,10 @@ def check_package(root: Path, work: Path) -> None:
         timeout=60,
     )
     assert json.loads(result.stdout)["selected"]["channel"] == "preview"
+    if sys.platform == "win32":
+        # The offscreen plugin has no access to the Windows font database.
+        os.environ["QT_QPA_PLATFORM"] = "windows"
+        assert (root / "notices/Python.txt").is_file()
     subprocess.run([exe, "--smoke-gui"], cwd=work, check=True, timeout=60)
     data = (work / "desktop-smoke.png").read_bytes()
     assert data.startswith(b"\x89PNG\r\n\x1a\n") and len(data) > 10_000
