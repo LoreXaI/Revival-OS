@@ -43,3 +43,9 @@ Read `legal-info/README`, the target and host manifests, and any warnings. Retai
 The signed RC25 update is qualified for the lab TS-419P+. Its candidate and rollback images contain the device's SSH host private key and the enrolled administrator public key. The update manifest binds the images to the USB layout and identities and checks the starting root digest. Keep these artifacts with the device's private records. [RC25 qualification evidence](evidence/v1.0-rc25/README.md)
 
 For distribution, reuse qualified components where applicable. Assemble unprovisioned inputs, enroll each device's own keys, and prepare compatible signed update and rollback images for the target installation. A first installation from QTS also needs the matching boot and rescue pair. Resolve the [SWUpdate license review](../THIRD_PARTY_NOTICES.md#binary-distribution-review) before distributing installable firmware.
+
+## Publication authority
+
+[LoreXaI](https://github.com/LoreXaI) integrates changes and approves each release separately. Record the reviewed commit, protected tag, build run, platform, qualification scope and SHA-256 of every final file. Rebuild from the approved revision in a clean environment. Review the originating workflow and inputs before promoting any candidate. PR artifacts and passing tests alone cannot authorize publication. Create a new tag for a correction. Official tags cannot be moved or deleted.
+
+For Windows follow the [signing policy](../manager/docs/code-signing.md). Verify the installer after signing and compute the published digest last. Identify unsigned previews explicitly. Keep project distribution approval, [catalog authorization](../manager/docs/adr/catalog.md) and each NAS owner's installation signature separate. Updating catalog assets under its fixed tag requires its own signed metadata versions and approval.

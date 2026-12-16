@@ -3,3 +3,7 @@
 
 # TSV rows can have an intentionally empty final field.
 apps/media/defaults.tsv whitespace=-blank-at-eol
+
+# Preserve signed fixture bytes on Windows.
+manager/src/revival_manager/catalog/fixture/** -text
+manager/docs/*.pdf binary

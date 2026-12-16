@@ -11,3 +11,13 @@ Use `out/` for generated build products and `local/` for private lab records. Ad
 Run `make legal-info` whenever changing a packaged dependency or qualifying a binary release. Use the same Buildroot configuration and download cache as the build. Follow the [release procedure](docs/releasing.md) to cover the toolchain, overlays and applications.
 
 To contribute storage observations from Revival or another Linux system, use [Storage Discovery](kit/storage-discovery/README.md). Review the exported JSON and record whether it comes from physical hardware or a virtual machine.
+
+## Submitting changes
+
+Send a focused pull request from your fork to `main`. Explain the user need, supported model or contract affected, and how to reproduce your checks. Discuss broad changes in an issue first. Suitable contributions include documentation, reproducible fixes, tests and features consistent with the supported platforms and recovery paths. Only [LoreXaI](https://github.com/LoreXaI) integrates upstream and authorizes releases. Internal work can proceed directly on main. A merged change grants no publishing or signing rights.
+
+Before building in a new clone, exclude local outputs and private records in `.git/info/exclude` (including `/out/`, `/local/`, `/private/`, `/backups/`, `/manager/dist/` and `/wiki/site/`). Keep keys and backups outside the checkout. Stage individual files and inspect the staged diff. Remove credentials, device identities, network addresses and personal data from logs and screenshots. Report exposures through [Security](SECURITY.md).
+
+## Review depth
+
+For editorial changes check accuracy, links and rendering. For behavior changes run focused regression tests and describe remaining limits. For boot, storage, recovery, trust, dependencies or CI, identify failure and recovery paths and review the exact code, inputs and workflow changes before approving a run. Reuse earlier results where their dependencies are unchanged. Record which checks need repeating and why. External workflow runs require approval. Release decisions follow the [release procedure](docs/releasing.md).

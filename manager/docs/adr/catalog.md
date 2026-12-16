@@ -98,3 +98,7 @@ The helper checks the tag against commit `d633b8b9388d798132407d3263877e02d12adc
 5. Rotate by sequential TUF roots authorized by both old and new thresholds. Remove compromised keys, renew affected roles and mark withdrawn firmware in a newer catalog. Retain intermediate roots. If trusted rotation is impossible, stop use and deliver a newly reviewed Manager bootstrap through an independent authenticated channel. Never bypass expiry by adjusting the clock or deleting history.
 
 Run `python -m pytest -q tests/unit/test_catalog.py` from the manager directory. Tests cover signed fixtures, altered content and signatures, unknown keys, expiry, version rollback, selection, transport failures, interrupted transfers, local developer staging and publication preflight. Production signing, live rotation, real GitHub publication and hardware behavior are outside these tests.
+
+## Custody and authority
+
+The owner controls encrypted custody and separate encrypted recovery copies. Root uses a two-of-three threshold offline. Targets stays offline with separate keys. Snapshot and Timestamp have distinct keys and may be automated only after explicit approval and isolation of their signing service. Release approval alone cannot enroll a root. Follow the [owner procedure](tuf-publication.md) for publication and key changes.

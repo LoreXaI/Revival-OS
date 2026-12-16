@@ -2,7 +2,29 @@ name: Manager desktop
 on:
   workflow_dispatch:
   pull_request:
-    paths: ['manager/**', '.github/workflows/manager.yml']
+    paths:
+      - 'manager/**'
+      - '.github/workflows/manager.yml'
+      - '.gitattributes'
+      - 'LICENSE'
+      - 'VERSION'
+      - 'kit/**'
+      - 'apps/**'
+      - 'buildroot/phase5/build-services.sh'
+      - 'buildroot/full-system/direct-rootfs1'
+      - 'buildroot/full-system/swupdate'
+      - 'buildroot/full-system/revival-system-update'
+      - 'buildroot/full-system/usb-release-update.py'
+      - 'buildroot/full-system/apps/**'
+      - 'buildroot/package/revival-lan-observer/**'
+      - 'recovery/firstboot-qualification/prepare-dtb.py'
+      - 'ui/phase4/settings.js'
+      - 'ui/phase4/login.js'
+      - 'ui/phase4/observer.js'
+      - '!**/*.md'
+      - '!**/docs/**'
+      - '!manager/tools/manual*.py'
+      - 'manager/docs/kit-example.json'
 permissions:
   contents: read
 jobs:
@@ -22,6 +44,8 @@ jobs:
       PYTHONUTF8: '1'
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -44,8 +68,10 @@ jobs:
       - name: Verify packaged catalog and render desktop
         run: python tools/test_package.py
       - name: Record candidate digest
+        if: github.event_name == 'workflow_dispatch'
         run: python -c "import hashlib, pathlib, sys; p, = pathlib.Path('dist').glob('*Setup.exe' if sys.platform == 'win32' else '*.deb'); pathlib.Path('dist/SHA256SUMS').write_text(hashlib.file_digest(p.open('rb'), 'sha256').hexdigest() + '  ' + p.name + '\n', encoding='ascii', newline='\n')"
       - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
         with:
           name: Manager-${{ matrix.os }}
           path: |
