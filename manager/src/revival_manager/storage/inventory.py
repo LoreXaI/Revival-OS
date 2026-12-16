@@ -38,6 +38,13 @@ $items = @(Get-Disk | ForEach-Object {
         $parts = @(Get-Partition -DiskNumber $_.Number)
     }
     @{
+        number = $_.Number
+        uid = $_.UniqueId
+        raw = ($_.PartitionStyle -eq 'RAW' -and $_.NumberOfPartitions -eq 0)
+        available = ($_.IsSystem -eq $false -and $_.IsBoot -eq $false -and
+                     $_.IsClustered -eq $false -and $_.IsOffline -eq $false -and
+                     $_.IsReadOnly -eq $false -and $_.HealthStatus -eq 'Healthy' -and
+                     $_.OperationalStatus -contains 'Online')
         path = $_.Path
         model = $_.FriendlyName
         serial = $_.SerialNumber
@@ -88,7 +95,7 @@ def _disk(row: dict) -> Disk:
     return Disk(row["path"] or "", model, serial, size, sector, bus, mounts, partitions, tuple(reasons))
 
 
-def inventory() -> list[Disk]:
+def _snapshot() -> list[dict]:
     """Collect a fresh snapshot. Never use a previous inventory as write authorization."""
     windows = sys.platform == "win32"
     if windows:
@@ -102,10 +109,19 @@ def inventory() -> list[Disk]:
         result = subprocess.run(argv, capture_output=True, check=True, timeout=20)
         report = json.loads(result.stdout)
         if windows:
-            return [_disk(row) for row in report]
-        return [_disk(row) for row in report["blockdevices"] if row["type"] == "disk"]
+            if not isinstance(report, list) or not all(isinstance(row, dict) for row in report):
+                raise StorageError("Invalid host inventory")
+            return report
+        return [row for row in report["blockdevices"] if row["type"] == "disk"]
     except (OSError, subprocess.SubprocessError, KeyError, TypeError, ValueError,
             AttributeError, RecursionError) as error:
+        raise StorageError("Cannot obtain a complete disk inventory") from error
+
+
+def inventory() -> list[Disk]:
+    try:
+        return [_disk(row) for row in _snapshot()]
+    except (KeyError, TypeError, ValueError, AttributeError, RecursionError) as error:
         raise StorageError("Cannot obtain a complete disk inventory") from error
 
 
