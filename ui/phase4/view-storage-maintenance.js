@@ -27,6 +27,9 @@ const maintenanceReasons = new Map([
   ["storage_lock", "In attesa di accesso allo storage"],
   ["policy_changed", "Pianificazione aggiornata"],
   ["raid_checkpoint", "Verifica completa bloccata dal punto di ripresa RAID"],
+  ["raid_unconfirmed", "Verifica Linux MD in corso · Esito da confermare"],
+  ["sysfs_access", "Comando di verifica RAID indisponibile"],
+  ["sysfs_restore", "Ripristino delle protezioni di sistema da verificare"],
   ["clock", "Orario da verificare"], ["policy", "Pianificazione non valida"], ["state", "Stato storage non disponibile"],
   ["unsupported", "Test non supportato"], ["readonly", "Scrittura sul volume non verificata"], ["stopping", "Spegnimento in corso"],
   ["network", "Traffico di rete elevato o contatori in aggiornamento"],
@@ -37,7 +40,8 @@ const maintenanceReasons = new Map([
   ["storage_protection", "Protezione del volume attiva"], ["recovered", "Turno recuperato"],
   ["activation", "Pianificazione attivata"], ["migration", "Storico da riconfermare"],
   ["rescheduled", "Pianificazione aggiornata"], ["retry_cooldown", "Intervallo di attesa prima del nuovo tentativo"],
-  ["retry_exhausted", "Tentativi automatici esauriti"], ["failed", "Controllo fallito"], ["mismatch", "Discrepanze rilevate"],
+  ["retry_daily", "Riprova giornaliera del turno RAID"], ["retry_exhausted", "Tentativi automatici esauriti"],
+  ["failed", "Controllo fallito"], ["mismatch", "Discrepanze rilevate"],
   ["slow_smart", "Test SMART ancora attivo oltre la durata prevista"],
 ]);
 const maintenanceAdmission = new Map([
@@ -100,8 +104,8 @@ function renderMaintenanceJobs(jobs, deferredJob) {
       maintenanceReasons.get(job.reason), maintenanceProgress(job), maintenanceAdmission.get(job.admission),
       maintenanceLine("Turno previsto", scheduleDate(job.due)),
       maintenanceLine("Finestra preferita fino a", scheduleDate(job.preferred_until)),
-      maintenanceLine("Prossimo appuntamento", scheduleDate(job.next_appointment)),
       maintenanceLine("Riprova da", scheduleDate(job.next_retry)),
+      maintenanceLine("Prossimo appuntamento di calendario", scheduleDate(job.next_appointment)),
     ], [
       maintenanceLine("Ultimo tentativo", maintenanceOutcome(job.last_attempt, mode === "running")),
       maintenanceLine("Ultimo esito verificato", maintenanceOutcome(job.last_verified)),

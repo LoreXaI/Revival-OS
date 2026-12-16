@@ -71,7 +71,20 @@ static int pending_action(int fd)
     return poll(&immediate, 1, 0);
 }
 
-static void observe(const int attrs[ATTRIBUTES], int output, int control)
+// Keep only read descriptors during the check. A live writable descriptor
+// would prevent restoring the sysfs superblock to read-only after the ACK.
+// The directory remains pinned to the original MD object, including on cancel.
+static bool request_action(int md, int action, const char *request)
+{
+    int fd = openat(md, names[ACTION], O_WRONLY | O_CLOEXEC | O_NOFOLLOW);
+    if (fd < 0)
+        return false;
+    size_t size = strlen(request);
+    bool sent = pending_action(action) == 0 && write(fd, request, size) == (ssize_t)size;
+    return close(fd) == 0 && sent;
+}
+
+static void observe(int md, const int attrs[ATTRIBUTES], int output, int control)
 {
     struct pollfd notify[] = {{.fd = attrs[ACTION], .events = POLLPRI},
                               {.fd = attrs[COMPLETED], .events = POLLPRI},
@@ -126,8 +139,7 @@ static void observe(const int attrs[ATTRIBUTES], int output, int control)
         }
 
         if (cancel) {
-            if (lseek(attrs[ACTION], 0, SEEK_SET) >= 0 && pending_action(attrs[ACTION]) == 0 &&
-                write(attrs[ACTION], "idle\n", 5) == 5 && mismatches > 0)
+            if (request_action(md, attrs[ACTION], "idle\n") && mismatches > 0)
                 record_result(output, "mismatch", mismatches);
             return;
         }
@@ -191,11 +203,10 @@ static int start(const char *md_path, int output, const char *control_path)
 
     int attrs[ATTRIBUTES];
     for (size_t i = 0; i < ATTRIBUTES; i++) {
-        attrs[i] = openat(md, names[i], (i == ACTION ? O_RDWR : O_RDONLY) | O_CLOEXEC | O_NOFOLLOW);
+        attrs[i] = openat(md, names[i], O_RDONLY | O_CLOEXEC | O_NOFOLLOW);
         if (attrs[i] < 0)
             return 1;
     }
-    close(md);
     int ack[2];
     if (pipe2(ack, O_CLOEXEC) != 0)
         return 1;
@@ -210,13 +221,12 @@ static int start(const char *md_path, int output, const char *control_path)
 
     close(ack[0]);
     if (setsid() < 0 || !full_range(attrs) || !equals(attrs[COMPLETED], "none") ||
-        !equals(attrs[ACTION], "idle") || lseek(attrs[ACTION], 0, SEEK_SET) < 0 ||
-        write(attrs[ACTION], "check\n", 6) != 6)
+        !equals(attrs[ACTION], "idle") || !request_action(md, attrs[ACTION], "check\n"))
         _exit(1);
     if (write(ack[1], "1", 1) != 1)
         _exit(1);
     close(ack[1]);
-    observe(attrs, output, control);
+    observe(md, attrs, output, control);
     _exit(0);
 }
 

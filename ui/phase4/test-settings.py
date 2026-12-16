@@ -1762,9 +1762,10 @@ def exercise(driver, browser_url, screenshots=None):
                        "document.querySelector('#traffic-period').textContent.includes('Ultimo intervallo valido di 5 s') && "
                        "document.querySelector('#traffic-period').textContent.includes('5 s fa') && "
                        "document.querySelector('#traffic-ports').textContent.includes('eth0') && "
-                       "document.querySelector('#network th:nth-child(3)').textContent === 'Ricevuti cumulati' && "
-                       "document.querySelector('#network tbody tr:first-child td:nth-child(3)').textContent === '8 MiB' && "
-                       "document.querySelector('#network tbody tr:first-child td:nth-child(4)').textContent === '1 MiB'")
+                       "document.querySelector('#network th:nth-child(5)').textContent === 'Ricevuti cumulati' && "
+                       "document.querySelector('#network tbody tr:first-child td:nth-child(3)').textContent === 'Dato non disponibile' && "
+                       "document.querySelector('#network tbody tr:first-child td:nth-child(5)').textContent === '8 MiB' && "
+                       "document.querySelector('#network tbody tr:first-child td:nth-child(6)').textContent === '1 MiB'")
             refresh_telemetry_with(network=ports)
             assert run("return document.querySelector('#traffic-rx').textContent === '0 KiB/s' && "
                        "document.querySelector('#traffic-tx').textContent === '0 KiB/s'")
@@ -1803,7 +1804,7 @@ def exercise(driver, browser_url, screenshots=None):
         finally:
             refresh_telemetry_with()
         overview_cpu = run("return document.querySelector('#summary').firstElementChild.textContent")
-        assert "CPU" in overview_cpu and "70 %" in overview_cpu
+        assert "CPU" in overview_cpu and "70 % su 5 s" in overview_cpu
         samples = Fixture.telemetry_samples
         run("Object.defineProperty(document, 'hidden', {value:true, configurable:true});"
             "document.dispatchEvent(new Event('visibilitychange'));"
@@ -1841,8 +1842,20 @@ def exercise(driver, browser_url, screenshots=None):
         run("document.querySelector('#mobile-overview-fixture').style.width = '320px'")
         assert run("""
             const mobile = document.querySelector('#mobile-overview-fixture').contentWindow;
+            mobile.document.querySelector('#resources').open = true;
             return mobile.document.documentElement.scrollWidth <= mobile.innerWidth;
         """)
+        run("document.querySelector('#mobile-overview-fixture').contentWindow.location.hash = 'network-view'")
+        eventually(lambda: run("""
+            const mobile = document.querySelector('#mobile-overview-fixture').contentWindow;
+            const region = mobile.document.querySelector('#network [role=region]');
+            if (!region) return false;
+            region.focus();
+            return region === mobile.document.activeElement && region.tabIndex === 0 &&
+                region.scrollWidth > region.clientWidth && region.querySelector('th[scope=row]').textContent === 'eth0' &&
+                region.querySelectorAll('th[scope=col]').length === 6 &&
+                mobile.document.documentElement.scrollWidth <= mobile.innerWidth;
+        """))
         run("document.querySelector('#mobile-overview-fixture').remove()")
         browser_request(driver, path + "/window/rect", {"width": 480, "height": 760})
         assert run("return document.documentElement.scrollWidth <= window.innerWidth")
@@ -1882,6 +1895,25 @@ def exercise(driver, browser_url, screenshots=None):
                    "long.textContent.includes('Ultimo tentativo · Esito da verificare') && "
                    "long.textContent.includes('Ultimo esito verificato · Completato') && "
                    "raid.textContent.includes('Avanzamento · 25%') && raid.textContent.includes('Prossimo appuntamento')")
+        refresh_telemetry_with(storage_maintenance={
+            "schema": 1, "status": "idle", "jobs": [
+                {"job": "raid-check", "state": "retry_wait", "reason": "retry_daily", "due": 1797303600,
+                 "preferred_until": 1797307200, "next_retry": 1797392762, "next_appointment": 1799982000,
+                 "last_attempt": {"result": "unverified", "time": 1797306362}},
+            ],
+        })
+        assert run("const raid = document.querySelector('#maintenance-jobs tbody tr:last-child').textContent; "
+                   "return raid.includes('Riprova giornaliera del turno RAID') && "
+                   "raid.includes('Ultimo tentativo · Esito da verificare') && "
+                   "raid.indexOf('Riprova da') >= 0 && "
+                   "raid.indexOf('Riprova da') < raid.indexOf('Prossimo appuntamento di calendario')")
+        refresh_telemetry_with(storage_maintenance={
+            "schema": 1, "status": "deferred", "job": "raid-check", "reason": "raid_unconfirmed", "jobs": [
+                {"job": "raid-check", "state": "observing", "reason": "raid_unconfirmed", "due": 1797303600},
+            ],
+        })
+        assert run("return document.querySelector('#maintenance-jobs tbody tr:last-child').textContent.includes("
+                   "'Verifica Linux MD in corso · Esito da confermare')")
         for state, reason, message in (
             ("observing", "storage_lock", "In attesa di accesso allo storage"),
             ("running", "busy", "Storage occupato"),
@@ -2144,7 +2176,7 @@ def exercise(driver, browser_url, screenshots=None):
         run("location.hash = 'hardware'")
         eventually(lambda: run("return !document.querySelector('#hardware').hidden && "
                                "!document.querySelector('#hardware a[data-domain=lcd]').hidden"))
-        assert run("return document.querySelector('#hardware-cpu').textContent") == "70 %"
+        assert run("return document.querySelector('#hardware-cpu').textContent") == "70 % su 5 s"
         run("document.querySelector('#hardware a[data-domain=lcd]').click()")
         eventually(lambda: run("return document.querySelector('#settings-heading').textContent === 'Display LCD' && "
                                "document.querySelector('#settings-field-0')?.selectedOptions?.[0]?.textContent === '5 minuti'"))

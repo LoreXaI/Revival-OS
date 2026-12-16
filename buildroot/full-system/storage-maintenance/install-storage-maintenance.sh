@@ -12,5 +12,6 @@ trap 'rm -r -- "$tmp"' EXIT
 readelf -h "$tmp/sync" | grep -Eq 'Machine:[[:space:]]+ARM'
 readelf -h "$tmp/observe-md" | grep -Eq 'Machine:[[:space:]]+ARM'
 install -D -m 0755 "$here/revival-storage-maintenance" "$target/usr/sbin/revival-storage-maintenance"
+install -D -m 0644 "$here/../storage-layout/storage-raid-common.sh" "$target/usr/libexec/revival/storage-raid-common.sh"
 install -D -m 0755 "$tmp/sync" "$target/usr/libexec/revival/storage-maintenance-sync"
 install -D -m 0755 "$tmp/observe-md" "$target/usr/libexec/revival/storage-maintenance-md"

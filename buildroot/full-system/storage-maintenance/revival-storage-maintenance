@@ -68,13 +68,13 @@ fi
 
 last=null missed=null next=null next_job=null deadline=null queue=
 legacy_job= legacy_result= legacy_time=0 legacy_sectors=- missed_job= missed_time=0 missed_deadline=0 extra=
-active_job= active_due=0 render_plans=no clock_ready=no retry_delay=1800
+active_job= active_due=0 render_plans=no clock_ready=no retry_delay=1800 raid_retry_delay=86400
 publish() {
     local status=$1 job=${2:-} reason=${3:-} job_json=null reason_json=null temporary jobs_json
     [ -z "$job" ] || { job_name "$job" && job_json="\"$job\""; } || return 1
     case "$reason" in
         '') ;;
-        standby|busy|storage_lock|network|load|disk_stats|disk_stalled|identity|clock|policy|policy_changed|state|unsupported|readonly|raid_checkpoint|stopping|settling|storage_layout|storage_protection|protection_pending|slow_smart) reason_json="\"$reason\"" ;;
+        standby|busy|storage_lock|network|load|disk_stats|disk_stalled|identity|clock|policy|policy_changed|state|unsupported|readonly|raid_checkpoint|raid_unconfirmed|sysfs_access|sysfs_restore|stopping|settling|storage_layout|storage_protection|protection_pending|slow_smart) reason_json="\"$reason\"" ;;
         *) return 1 ;;
     esac
     render_jobs "$status" "$job" "$reason" || jobs_json=
@@ -183,7 +183,8 @@ finish() {
                 ;;
             interrupted|unverified)
                 next_retry_at=$((uptime + retry_delay))
-                p_retries=$((p_retries + 1)) p_retry_boot=$boot p_retry_at=$next_retry_at
+                if [ "$p_retries" -lt 2 ]; then p_retries=$((p_retries + 1)); fi
+                p_retry_boot=$boot p_retry_at=$next_retry_at
                 ;;
         esac
         if [ "$p_schedule" = disabled ]; then clear_pending; fi
@@ -648,6 +649,49 @@ poll_smart() {
         esac
     fi
 }
+# The startup lock covers the temporary sysfs write access as well as MD
+# admission. Keep the layout library's namespace out of scheduler state.
+sysfs_ready() {
+    local marker=$runtime/sysfs-before
+    if [ ! -e "$marker" ] && [ ! -L "$marker" ]; then return 0; fi
+    # A previous command may have died before or during restore. Never
+    # accept the resulting flags as a new baseline, even after a restart.
+    private_file "$marker" && (
+        . /usr/libexec/revival/storage-raid-common.sh
+        current=$(sysfs_mount) && [ "$current" = "$(read_attribute "$marker")" ]
+    )
+}
+md_control() (
+    sysfs_ready || exit 125
+    . /usr/libexec/revival/storage-raid-common.sh
+    original=$(sysfs_mount) || exit 124
+    marker=$runtime/sysfs-before
+    printf '%s\n' "$original" >"$marker" || exit 124
+    rc=0
+    with_writable_sysfs /usr/libexec/revival/storage-maintenance-md "$@" </dev/null >/dev/null 2>&1 4>&- 8>&- 9>&- || rc=$?
+    [ "$(sysfs_mount)" = "$original" ] && rm -f -- "$marker" || exit 125
+    exit "$rc"
+)
+md_command() {
+    local rc=0
+    if ! sysfs_ready; then publish error "$job" sysfs_restore; exit 1; fi
+    md_control "$@" || rc=$?
+    case "$rc" in
+        0) return 0 ;;
+        124)
+            notice warning maintenance-sysfs "Accesso in scrittura a /sys non disponibile per il controllo RAID."
+            if [ "$1" = start ]; then finish unverified || exit 1; fi
+            publish deferred "$job" sysfs_access
+            exit 1 ;;
+        125)
+            # A command may already have reached MD. Keep the durable intent
+            # until idle, without assuming ownership or acknowledging success.
+            notice error maintenance-sysfs "Ripristino delle opzioni di /sys non confermato dopo il comando RAID."
+            publish error "$job" sysfs_restore
+            exit 1 ;;
+        *) return 1 ;;
+    esac
+}
 start_check() {
     # RAID1 check may rewrite a block if a member returns a read error.
     # The opt-in is limited to the already verified writable array.
@@ -683,9 +727,8 @@ start_check() {
         clear_active && queue_reason "$job" "$reason" && publish deferred "$job" "$reason"
         return
     fi
-    if ! /usr/libexec/revival/storage-maintenance-md start "$md" "$runtime/md-observation" "$runtime/md-control" \
-        </dev/null >/dev/null 2>&1 4>&- 8>&- 9>&-; then
-        finish unverified
+    if ! md_command start "$md" "$runtime/md-observation" "$runtime/md-control"; then
+        poll_check
         return
     fi
     phase=running
@@ -700,7 +743,7 @@ check_observer_running() {
 }
 cancel_check() {
     same_topology && check_observer_owner &&
-        /usr/libexec/revival/storage-maintenance-md cancel "$runtime/md-control" 8>&- 9>&-
+        md_command cancel "$runtime/md-control"
 }
 check_completion() {
     local result sectors extra observation="$runtime/md-observation"
@@ -724,7 +767,7 @@ poll_check() {
     local sync completion
     sync=$(read_attribute "$md/sync_action")
     if [ "$phase" = intent ]; then
-        if [ "$sync" = check ]; then publish deferred "$job" busy; else finish unverified; fi
+        if [ "$sync" = check ]; then publish deferred "$job" raid_unconfirmed; else finish unverified; fi
         return
     fi
     case "$sync" in
@@ -739,7 +782,7 @@ poll_check() {
             elif check_observer_running; then
                 mark_active && publish running "$job"
             else
-                publish deferred "$job" unsupported
+                publish deferred "$job" raid_unconfirmed
             fi
             ;;
         idle)
@@ -953,7 +996,7 @@ pending_attention() {
     [ "$p_due" != 0 ] && [ "$p_attempt_due" = "$p_due" ] || return 1
     case "$p_attempt" in
         failed|mismatch) return 0 ;;
-        interrupted|unverified) [ "$p_retries" = 2 ] ;;
+        interrupted|unverified) [ "$1" != raid-check ] && [ "$p_retries" = 2 ] ;;
         *) return 1 ;;
     esac
 }
@@ -983,7 +1026,7 @@ plan_job() {
             if [ "$latest" -gt "$p_cursor" ]; then
                 boundary=$p_cursor
                 p_cursor=$latest
-                if [ "$p_due" = 0 ] || { pending_attention && [ "$latest" -gt "$p_due" ]; }; then
+                if [ "$p_due" = 0 ] || { pending_attention "$name" && [ "$latest" -gt "$p_due" ]; }; then
                     # Coalesce missed periods without resetting the age of
                     # the first obligation. A terminal attempt stays closed.
                     new_due=$latest
@@ -1024,16 +1067,31 @@ plan_job() {
     fi
     eval "appointment_$index=\$future"
     if [ "$clock_ready" != yes ] || [ "$enabled" != true ] || [ "$p_due" = 0 ] ||
-        [ "$active_job" = "$name" ] || pending_attention; then return 0; fi
+        [ "$active_job" = "$name" ] || pending_attention "$name"; then return 0; fi
     if [ "$stamp" -lt "$p_due" ]; then queue_reason "$name" clock; return 0; fi
-    if retry_remaining; then return 0; fi
+    if retry_remaining "$name"; then return 0; fi
     candidates="$candidates$(printf '%s %s %s\n' "$p_due" "$order" "$name")
 "
 }
 retry_remaining() {
-    [ "$p_retries" = 1 ] && [ "$p_attempt_due" = "$p_due" ] || return 1
+    [ "$p_retries" != 0 ] && [ "$p_attempt_due" = "$p_due" ] || return 1
     local target=$retry_delay
     if [ "$p_retry_boot" = "$boot" ]; then target=$p_retry_at; fi
+    retry_reason=retry_cooldown
+    if [ "$1:$p_retries" = raid-check:2 ]; then
+        retry_reason=retry_daily
+        # v1 plans, including previously exhausted turns, store the end of
+        # the 30-minute delay. Extend it without rewriting the journal.
+        if [ "$p_retry_boot" = "$boot" ]; then
+            target=$((target + raid_retry_delay - retry_delay))
+        else
+            # Across boots only the wall clock can credit downtime. Bound
+            # the result by uptime to handle either direction of an RTC step.
+            target=$((uptime + p_attempt_time + raid_retry_delay - stamp))
+            if [ "$target" -lt "$retry_delay" ]; then target=$retry_delay; fi
+            if [ "$target" -gt "$raid_retry_delay" ]; then target=$raid_retry_delay; fi
+        fi
+    fi
     [ "$uptime" -lt "$target" ] || return 1
     remaining=$((target - uptime))
 }
@@ -1102,11 +1160,12 @@ render_job() {
         if [ -n "$guard" ] && [ "$owner" = "$name" ]; then why=$guard; fi
     elif [ "$p_due" = 0 ]; then
         why=$p_origin
-    elif pending_attention; then
+    elif pending_attention "$name"; then
         mode=attention
         case "$p_attempt" in failed|mismatch) why=$p_attempt ;; *) why=retry_exhausted ;; esac
-    elif retry_remaining; then
-        mode=retry_wait why=retry_cooldown retry=$((stamp + remaining))
+    elif retry_remaining "$name"; then
+        mode=retry_wait why=$retry_reason retry=$((stamp + remaining))
+        if [ "$owner:$guard" = "$name:sysfs_access" ]; then why=$guard; fi
     else
         mode=pending
         if [ "$clock_ready" = yes ] && [ "$stamp" -ge "$p_due" ]; then
@@ -1120,6 +1179,7 @@ render_job() {
         esac
     fi
     if [ "$clock_ready" != yes ] && [ "$enabled" = true ] && [ "$active_job" != "$name" ] && [ "$mode" != attention ]; then why=clock; fi
+    if [ "$name" = raid-check ] && ! sysfs_ready; then why=sysfs_restore retry=null; fi
     if [ "$why" != null ] && [ "$why" != - ]; then why="\"$why\""; else why=null; fi
     last_attempt=$(render_result "$p_attempt" "$p_attempt_time" "$p_attempt_due" "$p_attempt_sectors")
     last_verified=$(render_result "$p_verified" "$p_verified_time" "$p_verified_due" "$p_verified_sectors")
@@ -1356,6 +1416,7 @@ fi
 if [ -e "$hold" ] || [ -L "$hold" ]; then publish deferred '' storage_layout; exit 0; fi
 
 admission_reason() {
+    if [ "$job" = raid-check ] && ! sysfs_ready; then reason=sysfs_restore; return 1; fi
     reason=identity
     topology || return 1
     array_id=$current_array disk_id0=$id0 disk_id1=$id1

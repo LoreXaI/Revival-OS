@@ -2,6 +2,12 @@
 
 La tranche operativa parte da `a481122572a66`, revisione installata sul TS-419P+ con la dashboard riorganizzata, gli asset per vista e la telemetria governata da ruolo e rotta. Il lavoro corregge la presentazione dei dati parziali, rifinisce le viste operative e riduce il polling residuo. Le misure della revisione seguente costituiscono la baseline di questo intervento. [Design della console](../design.md) · [Esito della prima candidata](#esito-della-candidata-sorgente)
 
+## Rifinitura dopo il confronto con TrueNAS e OpenMediaVault
+
+La Panoramica combina salute, operazione RAID ed età del campione. La CPU espone la durata della rilevazione e richiede un nuovo intervallo valido dopo una pausa lunga. Il dettaglio espandibile riusa carico, memoria e swap già nel campione. La tabella di rete affianca velocità per porta e contatori cumulati. Icone a tratto incorporato, allineamento tra sezioni, barra di capacità etichettata e intestazione della porta durante lo scorrimento aiutano a leggere lo stato nei due temi. [Dossier dashboard](evidence/nas-source-comparison/dashboard.md) · [Design aggiornato](../design.md)
+
+Nel profilo amministrativo Firefox, la Panoramica passa da 198.120 a **201.004 B grezzi**, con **7 risorse** in entrambi i casi e 290 elementi iniziali nella candidata. Su tre avvii per build, la mediana è 105 ms in entrambi i gruppi, con dispersione elevata. Il conto delle richieste conserva la cadenza precedente e lo stop in background. Sono passati i test Firefox e il viewer locale. Movimento ridotto, contrasto campionato, focus e layout sono stati verificati con fixture tra 320 e 1360 px. Restano da misurare CPU, memoria, I/O e risvegli sul TS-419P+ e da svolgere la prova con un lettore di schermo. [Suite dashboard](../ui/phase4/test-settings.py) · [Suite polling](../ui/phase4/test-dashboard-polling.py)
+
 ## Revisione della dashboard attuale
 
 ### Verifiche svolte il 10 dicembre 2026

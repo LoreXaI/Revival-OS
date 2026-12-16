@@ -148,6 +148,24 @@ esac
     call("nfs", "apply", nfs)
     assert (state / "nfs-client").read_text() == "192.168.1.32\n"
     assert (state / "nfs-autostart").read_text() == "enable\n"
+    nfs_both = nfs.replace("write_client\t\n", "write_client\t192.168.1.34\n")
+    call("nfs", "apply", nfs_both)
+    nfs_active = commands / "nfs-active"
+    for mode in (None, "read-only", "read-write"):
+        if mode:
+            write(nfs_active, mode + "\n")
+        for enabled in (False, True):
+            old = read("nfs")
+            target = nfs_both if enabled else nfs_both.replace("autostart\ttrue", "autostart\tfalse")
+            call("nfs", "apply", target, expected=old["@native"])
+            current = read("nfs")
+            assert current["autostart"] == str(enabled).lower()
+            assert current["read_client"] == old["read_client"] and current["write_client"] == old["write_client"]
+            call("nfs", "apply", target, succeed=False, expected=old["@native"])
+            assert not (commands / "nfs-log").exists()
+            assert (nfs_active.read_text() if nfs_active.exists() else None) == (mode + "\n" if mode else None)
+    nfs_active.unlink()
+    call("nfs", "apply", nfs)
     write(commands / "nfs-active", "read-only\n")
     call("nfs", "apply", nfs.replace("192.168.1.32", "192.168.1.33"))
     assert (commands / "nfs-log").read_text() == "stop\nstart read-only\n"

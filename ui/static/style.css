@@ -201,7 +201,7 @@ main.reveal { animation: appear .18s ease; }
 .revival-dashboard #view-nav .nav-section > button {
   display: flex; align-items: center; gap: 10px; min-height: 42px; width: 100%;
   padding: 9px 10px; border: 0; border-radius: 6px; background: transparent;
-  color: var(--muted); font: 650 13px/1.35 system-ui, sans-serif; text-align: start;
+  color: var(--muted); font: 650 14px/1.35 system-ui, sans-serif; text-align: start;
 }
 .revival-dashboard #view-nav a { transition: none; }
 .revival-dashboard #view-nav .nav-section > button { cursor: pointer; }
@@ -219,46 +219,14 @@ main.reveal { animation: appear .18s ease; }
 }
 .revival-dashboard #view-nav .nav-section .subnav { margin-block: 4px 8px; gap: 2px; padding-inline-start: 9px; }
 .revival-dashboard #view-nav .subnav a { min-height: 36px; line-height: 1.4; }
-.revival-dashboard .nav-icon {
-  display: inline-block; flex: none; position: relative; width: 15px; height: 15px;
+.console-icon {
+  width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor;
+  stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
 }
-.nav-icon::before, .nav-icon::after { content: ""; position: absolute; }
-.nav-icon.icon-menu::before {
-  inset: 3px 1px; border-block: 1.5px solid currentColor;
-}
-.nav-icon.icon-menu::after { inset: 7px 1px auto; border-top: 1.5px solid currentColor; }
-.nav-icon.icon-overview::before {
-  inset: 1px; border: 1.5px solid currentColor; border-radius: 3px;
-  background: linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat,
-    linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
-}
-.nav-icon.icon-storage::before {
-  inset: 2px 0; border: 1.5px solid currentColor; border-radius: 3px;
-  background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
-}
-.nav-icon.icon-sharing::before { inset: 5px 0 1px; border: 1.5px solid currentColor; border-radius: 2px; }
-.nav-icon.icon-sharing::after {
-  inset: 2px auto auto 1px; width: 6px; height: 3px;
-  border: solid currentColor; border-width: 1.5px 1.5px 0; border-radius: 2px 2px 0 0;
-}
-.nav-icon.icon-accounts::before { inset: 1px 5px auto; height: 5px; border: 1.5px solid currentColor; border-radius: 50%; }
-.nav-icon.icon-accounts::after { inset: 8px 2px 1px; border: 1.5px solid currentColor; border-radius: 6px 6px 2px 2px; }
-.nav-icon.icon-network::before {
-  inset: 1px 5px auto; height: 4px; background: currentColor;
-  box-shadow: -5px 9px 0 currentColor, 5px 9px 0 currentColor;
-}
-.nav-icon.icon-network::after { inset: 5px 2px 4px; border: solid currentColor; border-width: 0 1px 1px; }
-.nav-icon.icon-services::before {
-  inset: 2px 1px; border: 1.5px solid currentColor; border-radius: 3px;
-  background: radial-gradient(circle, currentColor 1px, transparent 1.25px) 2px center / 4px 100% no-repeat;
-}
-.nav-icon.icon-services::after { inset: 7px 3px auto auto; width: 4px; border-top: 1px solid currentColor; }
-.nav-icon.icon-system::before { inset: 1px; border: 1.5px solid currentColor; border-radius: 50%; }
-.nav-icon.icon-system::after { inset: 6px 4px auto; border-top: 1px solid currentColor; transform: rotate(-45deg); }
+.button .console-icon { width: 15px; height: 15px; }
 .revival-dashboard #observer > .view h1:focus-visible {
   width: fit-content; outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px;
 }
-.revival-dashboard .bar .telemetry-meta { flex-wrap: wrap; row-gap: 8px; }
 #navigation-shade { display: none; }
 
 @media (max-width: 760px) {
@@ -275,7 +243,6 @@ main.reveal { animation: appear .18s ease; }
   }
   .revival-dashboard .rail #view-nav > a,
   .revival-dashboard .rail #view-nav .nav-section > button { min-height: 44px; }
-  .revival-dashboard .rail #view-nav .subnav a { min-height: 42px; }
   .revival-dashboard .rail #navigation-shade {
     display: block; position: fixed; z-index: 0; inset: 58px 0 0;
     background: rgb(6 13 21 / .45);

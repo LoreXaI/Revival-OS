@@ -6,6 +6,8 @@ const dashboardContent = document.querySelector("#dashboard-content");
 const sessionCheck = document.querySelector("#session-check");
 sessionCheck.addEventListener("cancel", event => event.preventDefault());
 const format = new Intl.NumberFormat("it-IT", {maximumFractionDigits: 1});
+const noData = "Dato non disponibile";
+const waiting = "In attesa di un secondo campione";
 const samplePeriod = 15_000;
 let sampleTimer;
 let sampleRequest;
@@ -398,7 +400,8 @@ function endSession() {
   sessionMode = undefined;
   sessionReads.abort();
   completeSessionValidation();
-  latestSample = undefined;
+  latestSample = previousTraffic = cpuUsage = undefined;
+  trafficSamples.length = 0;
   sampleReceivedAt = undefined;
   for (const view of viewer.querySelectorAll(":scope > .view")) view.hidden = true;
   document.dispatchEvent(new CustomEvent("revival-view", {detail: {}}));
@@ -461,7 +464,7 @@ function element(tag, text, className) {
 }
 
 function measurement(value, unit, factor = 1) {
-  if (!finite(value)) return "Dato non disponibile";
+  if (!finite(value)) return noData;
   return format.format(value / factor) + " " + unit;
 }
 
@@ -477,7 +480,7 @@ function table(id, labels, values, row, empty, sort = true) {
   if (!Array.isArray(values) || values.length === 0) {
     if (oldWrap?.contains(document.activeElement))
       document.getElementById(id + "-heading")?.focus({preventScroll: true});
-    section.replaceChildren(element("p", Array.isArray(values) ? empty : "Dato non disponibile", "loading"));
+    section.replaceChildren(element("p", Array.isArray(values) ? empty : noData, "loading"));
     return;
   }
   const records = sort ? [...values].sort((a, b) => String(a.name).localeCompare(String(b.name))) : values;
@@ -647,9 +650,21 @@ hardwareAck.addEventListener("click", async () => {
   }
 });
 
+// storage-health runs every five minutes. Allow another two polling intervals.
+const storageMaxAge = 330;
+
+function storageAge({uptime_seconds: now, storage_health: health}) {
+  const then = health?.uptime_seconds;
+  if (health?.schema === 1 && finite(then) && then >= 0 && finite(now) && now >= then) return now - then;
+}
+
+function elapsedText(age) {
+  return (age < 60 ? measurement(age, "s") : duration(age)) + " fa";
+}
+
 function smartAgeText(age, freshness) {
   if (!finite(age) || age < 0) return "Campione non disponibile";
-  const elapsed = (age < 60 ? measurement(age, "s") : duration(age)) + " fa";
+  const elapsed = elapsedText(age);
   if (freshness === "unavailable") return "Campione non disponibile · Ultimo " + elapsed;
   return (freshness === "stale" ? "Campione scaduto · " : "Campione ") + elapsed;
 }
@@ -863,8 +878,7 @@ function smartInventory(data, health) {
     system.replaceChildren(element("strong", "Supporto di sistema"), element("span", label.filter(Boolean).join(" · ")));
     disks.delete(systemName);
   }
-  const collectionAge = data.uptime_seconds - health?.uptime_seconds;
-  const powerIsFresh = finite(collectionAge) && collectionAge >= 0 && collectionAge <= 330;
+  const powerIsFresh = storageAge(data) <= storageMaxAge;
   return [...disks.values()].map(disk => {
     const diagnostics = disk.diagnostics ?? {};
     const age = finite(disk.sampled_uptime_seconds) ? data.uptime_seconds - disk.sampled_uptime_seconds : null;
@@ -876,7 +890,7 @@ function smartInventory(data, health) {
     const healthFallback = new Map([["healthy", "good"], ["warning", "attention"], ["failed", "critical"]]).get(firmwareBefore) ?? "unknown";
     const freshness = !finite(age) || age < 0 ? "unavailable"
       : ["fresh", "stale", "unavailable"].includes(diagnostics.freshness) ? diagnostics.freshness
-        : age > 330 ? "stale" : "fresh";
+        : age > storageMaxAge ? "stale" : "fresh";
     const bay = Number.isInteger(disk.bay) && disk.bay >= 1 && disk.bay <= 4 ? disk.bay : null;
     const evidence = Array.isArray(diagnostics.evidence) ? diagnostics.evidence.slice(0, 16)
       .map(code => smartEvidence.get(code)).filter(Boolean) : [];
@@ -904,11 +918,14 @@ const storageAvailability = new Map([
   ["read-write", "Lettura e scrittura"], ["read-only", "Sola lettura"],
   ["unmounted", "Non montato"], ["unknown", "Non determinato"],
 ]);
+const raidActions = new Map([
+  ["recover", "Ricostruzione"], ["repair", "Riparazione"], ["frozen", "Sincronizzazione sospesa"],
+  ["resync", "Risincronizzazione"], ["check", "Verifica"], ["reshape", "Riconfigurazione"],
+]);
 const arrayHealth = new Map([
   ["clean", "Regolare"], ["active", "Attivo"], ["active-idle", "Attivo"],
   ["readonly", "Sola lettura"], ["read-auto", "Sola lettura automatica"],
-  ["inactive", "Inattivo"], ["degraded", "Degradato"], ["recover", "Ricostruzione"],
-  ["resync", "Risincronizzazione"], ["check", "Verifica"], ["reshape", "Riconfigurazione"],
+  ["inactive", "Inattivo"], ["degraded", "Degradato"], ...raidActions,
 ]);
 const volumeServices = new Map([["smb", "SMB"], ["nfs", "NFS"], ["rtorrent", "rTorrent"], ["amule", "aMule"], ["media", "Revival Media"]]);
 let protectionRevision = "";
@@ -952,7 +969,7 @@ function storageHealth(data) {
   const empty = Array.isArray(health?.bays) ? health.bays.slice(0, 4)
     .filter(bay => bay?.state === "empty" && Number.isInteger(bay.number) && bay.number >= 1 && bay.number <= 4 &&
       !disks.some(disk => disk.bay === bay.number)) : [];
-  const age = health ? data.uptime_seconds - health.uptime_seconds : null;
+  const age = storageAge(data);
   const raid = storageStates.get(health?.raid?.state) ?? "Non determinato";
   const mounts = Array.isArray(data.mounts) ? data.mounts.filter(mount =>
     typeof mount.name === "string" && (mount.name === "/srv/revival/data" || /^\/srv\/revival\/volumes\/[^/]+$/.test(mount.name))) : null;
@@ -1341,33 +1358,51 @@ function finite(value) {
 }
 
 function bytes(value) {
-  if (!finite(value) || value < 0) return "Dato non disponibile";
+  if (!finite(value) || value < 0) return noData;
   if (value >= 1e12) return measurement(value, "TB", 1e12);
   return measurement(value, "GB", 1e9);
 }
 
 function duration(seconds) {
-  if (!finite(seconds) || seconds < 0) return "Dato non disponibile";
+  if (!finite(seconds) || seconds < 0) return noData;
   const hours = Math.floor(seconds / 3600);
   const minutes = Math.floor(seconds / 60) % 60;
   return hours >= 24 ? `${Math.floor(hours / 24)} g ${hours % 24} h`
     : hours > 0 ? `${hours} h ${minutes} min` : `${minutes} min`;
 }
 
+function raidSummary(data) {
+  const health = data.storage_health;
+  const raid = health?.schema === 1 ? health.raid : null;
+  const state = raid?.state;
+  let label = storageStates.get(state) ?? noData;
+  if (["healthy", "busy", "degraded"].includes(state)) {
+    const action = raidActions.get(raid.sync_action);
+    if (state === "degraded" || raid.degraded === 1 || raid.degraded === 2)
+      label = action ? "Degradato · " + action : "Degradato";
+    else if (action) label = raid.sync_action === "check" ? "Verifica in corso" : action;
+  }
+  const age = storageAge(data);
+  if (age > storageMaxAge) label = "Ultima rilevazione · " + label;
+  if (!finite(age)) label += " · Età sconosciuta";
+  const status = document.querySelector("#raid-status");
+  if (status.textContent !== "RAID " + label) status.textContent = "RAID " + label;
+  return finite(age) ? label + " · " + elapsedText(age) : label;
+}
+
 function showVolume(data) {
   const hasMounts = Array.isArray(data.mounts);
   const mount = hasMounts ? data.mounts.find(item => item.name === "/srv/revival/data") : null;
   const volume = document.querySelector("#volume-overview");
-  const raid = storageStates.get(data.storage_health?.raid?.state) ?? "Dato non disponibile";
   const {available_bytes: available, total_bytes: total} = mount ?? {};
   const capacityKnown = finite(total) && total > 0 && finite(available) && available >= 0 && available <= total;
-  const access = mount?.readonly === true ? "Sola lettura" : mount?.readonly === false ? "Lettura e scrittura" : "Dato non disponibile";
-  const mountState = mount ? "Montato" : hasMounts ? "Non montato" : "Dato non disponibile";
+  const access = mount?.readonly === true ? "Sola lettura" : mount?.readonly === false ? "Lettura e scrittura" : noData;
+  const mountState = mount ? "Montato" : hasMounts ? "Non montato" : noData;
   const facts = element("dl", undefined, "volume-facts");
   facts.append(
     metric("Mount", mountState),
     metric("Accesso", access),
-    metric("RAID", raid),
+    metric("RAID", raidSummary(data)),
   );
   volume.replaceChildren(facts, element("p", capacityKnown
     ? `${bytes(available)} disponibili su ${bytes(total)}` : "Capacità non disponibile", "volume-capacity"));
@@ -1376,57 +1411,64 @@ function showVolume(data) {
   progress.max = total;
   progress.value = total - available;
   progress.setAttribute("aria-label", "Spazio usato");
-  volume.append(progress);
+  volume.append(element("span", "Spazio usato " + measurement(progress.value / total * 100, "%")), progress);
 }
 
 const trafficChart = document.querySelector("#traffic-chart");
 const networkTraffic = document.querySelector("#network-traffic");
 const historyTable = document.querySelector("#traffic-data");
 const trafficSamples = [];
-const trafficMaxInterval = 30;
-const trafficMaxAge = trafficMaxInterval + 1;
+const maxInterval = 30;
+const maxAge = maxInterval + 1;
 let previousTraffic;
 let trafficTime = 0;
 let trafficUnavailable;
 
 function speed(value) {
-  if (!finite(value)) return "Dato non disponibile";
+  if (!finite(value)) return noData;
   return value >= 1048576 ? measurement(value, "MiB/s", 1048576) : measurement(value, "KiB/s", 1024);
 }
 
-function measureTraffic(data) {
-  const ports = Array.isArray(data.network) ? data.network.filter(item => /^eth[0-9]+$/.test(item?.name))
-    .sort((first, second) => first.name.localeCompare(second.name)) : [];
-  const uptime = data.uptime_seconds;
-  const received = performance.now();
-  const elapsed = finite(uptime) && finite(previousTraffic?.uptime) ? uptime - previousTraffic.uptime : 0;
-  const valid = finite(uptime) && uptime >= 0 && ports.length && ports.every(port =>
-    Number.isSafeInteger(port.rx_bytes) && port.rx_bytes >= 0 && Number.isSafeInteger(port.tx_bytes) && port.tx_bytes >= 0);
-  if (valid && previousTraffic?.valid && !trafficUnavailable && elapsed === 0 &&
-      previousTraffic.ports.length === ports.length && ports.every((port, index) => {
-        const old = previousTraffic.ports[index];
-        return port.name === old.name && port.rx_bytes === old.rx_bytes && port.tx_bytes === old.tx_bytes;
-      })) return;
-  const comparable = valid && previousTraffic?.valid && !trafficUnavailable &&
-    elapsed > 0 && elapsed <= trafficMaxInterval && (received - previousTraffic.received) / 1000 <= trafficMaxAge &&
-    previousTraffic.ports.length === ports.length && ports.every((port, index) => {
-      const old = previousTraffic.ports[index];
-      return port.name === old.name && port.rx_bytes >= old.rx_bytes && port.tx_bytes >= old.tx_bytes;
-    });
+function measureTraffic(data, elapsed, comparable) {
+  const ports = new Map();
+  for (const port of Array.isArray(data.network) ? data.network : []) {
+    if (/^eth[0-9]+$/.test(port?.name)) ports.set(port.name, port);
+  }
+  const valid = finite(data.uptime_seconds) && data.uptime_seconds >= 0 && ports.size &&
+    [...ports.values()].every(port => counter(port.rx_bytes) && counter(port.tx_bytes));
+  const rates = new Map();
+  let rx = 0, tx = 0;
   if (previousTraffic) {
-    trafficTime += elapsed > 0 ? elapsed : Math.max(1, (received - previousTraffic.received) / 1000);
-    const delta = key => ports.reduce((sum, port, index) =>
-      sum + (port[key] - previousTraffic.ports[index][key]), 0) / elapsed;
+    const wallTime = (sampleReceivedAt - previousTraffic.received) / 1000;
+    const samePorts = valid && !trafficUnavailable && ports.size === previousTraffic.ports.size;
+    if (samePorts && elapsed === 0 && [...ports].every(([name, port]) => {
+      const old = previousTraffic.ports.get(name);
+      return old && port.rx_bytes === old.rx_bytes && port.tx_bytes === old.tx_bytes;
+    })) return;
+    comparable &&= samePorts && wallTime <= maxAge;
+    if (comparable) {
+      for (const [name, port] of ports) {
+        const old = previousTraffic.ports.get(name);
+        if (!old || port.rx_bytes < old.rx_bytes || port.tx_bytes < old.tx_bytes) {
+          comparable = false;
+          break;
+        }
+        const rate = {rx: (port.rx_bytes - old.rx_bytes) / elapsed, tx: (port.tx_bytes - old.tx_bytes) / elapsed};
+        rates.set(name, rate);
+        rx += rate.rx;
+        tx += rate.tx;
+      }
+    }
+    trafficTime += elapsed > 0 ? elapsed : Math.max(1, wallTime);
     trafficSamples.push({
-      at: trafficTime, received, duration: elapsed,
-      rx: comparable ? delta("rx_bytes") : null,
-      tx: comparable ? delta("tx_bytes") : null,
-      ports: comparable ? ports.map(port => port.name).join(", ") : "",
+      at: trafficTime, received: sampleReceivedAt, duration: elapsed,
+      rx: comparable ? rx : null, tx: comparable ? tx : null,
+      ports: comparable ? [...ports.keys()].join(", ") : "",
     });
   }
-  previousTraffic = {uptime, ports, valid, received};
+  previousTraffic = {ports, rates, received: sampleReceivedAt};
   trafficUnavailable = !valid;
-  pruneTraffic(received);
+  pruneTraffic(sampleReceivedAt);
 }
 
 function pruneTraffic(now = performance.now()) {
@@ -1441,27 +1483,25 @@ function trafficAge(point) {
 
 function currentTrafficRate() {
   const point = trafficSamples.at(-1);
-  return !trafficUnavailable && finite(point?.rx) && trafficAge(point) <= trafficMaxAge ? point : undefined;
+  return !trafficUnavailable && finite(point?.rx) && trafficAge(point) <= maxAge ? point : undefined;
 }
 
 function unavailableTrafficText() {
   return trafficUnavailable || trafficSamples.length ||
-    (previousTraffic && (performance.now() - previousTraffic.received) / 1000 > trafficMaxAge)
-    ? "Velocità non disponibile" : "In attesa di un secondo campione";
+    (previousTraffic && (performance.now() - previousTraffic.received) / 1000 > maxAge)
+    ? "Velocità non disponibile" : waiting;
 }
 
 function renderOverviewTraffic() {
   pruneTraffic();
   const rate = currentTrafficRate();
-  const message = rate ? `Ricezione ${speed(rate.rx)} · Invio ${speed(rate.tx)}` : unavailableTrafficText();
-  const overviewTraffic = document.querySelector("#overview-traffic");
-  if (overviewTraffic.textContent !== message) overviewTraffic.textContent = message;
-}
-
-function markTrafficUnavailable() {
-  trafficUnavailable = true;
-  if (currentRoute.view === "overview") renderOverviewTraffic();
-  if (currentRoute.view === "network-view" && currentRoute.page === "interfaces") renderTraffic();
+  const output = document.querySelector("#overview-traffic");
+  if (!rate) {
+    output.textContent = unavailableTrafficText();
+    return;
+  }
+  output.replaceChildren(element("span", "Ricezione " + speed(rate.rx), "traffic-rx"),
+    " · ", element("span", "Invio " + speed(rate.tx), "traffic-tx"));
 }
 
 function renderTraffic() {
@@ -1488,7 +1528,7 @@ function renderTraffic() {
     table("traffic-table", ["Fine intervallo", "Durata", "Ricezione", "Invio", "Interfacce"],
       trafficSamples, point => [point.at === trafficTime ? "Ultimo campione" : `${format.format(trafficTime - point.at)} s prima`,
         finite(point.rx) ? measurement(point.duration, "s") : "Lacuna", speed(point.rx), speed(point.tx),
-        point.ports || "Dato non disponibile"], "Nessun intervallo disponibile", false);
+        point.ports || noData], "Nessun intervallo disponibile", false);
   }
   drawTraffic();
 }
@@ -1579,26 +1619,34 @@ document.querySelector("#theme-toggle").addEventListener("click", () => {
   catch { /* Theme remains active for this document. */ }
 });
 
-let previousCpu;
 let cpuUsage;
 
+function counter(value) {
+  return Number.isSafeInteger(value) && value >= 0;
+}
+
+function validCpu(cpu) {
+  return counter(cpu?.busy_ticks) && counter(cpu.total_ticks) && cpu.busy_ticks <= cpu.total_ticks;
+}
+
 function display(data) {
+  const received = performance.now();
+  const then = latestSample?.uptime_seconds;
+  const elapsed = finite(then) && then >= 0 && finite(data.uptime_seconds) ? data.uptime_seconds - then : 0;
+  const comparable = !consecutiveFailures && elapsed > 0 && elapsed <= maxInterval &&
+    received - sampleReceivedAt <= maxAge * 1000;
   const cpu = data.cpu;
-  cpuUsage = undefined;
-  if (Number.isSafeInteger(cpu?.busy_ticks) && Number.isSafeInteger(cpu?.total_ticks) &&
-      cpu.busy_ticks >= 0 && cpu.busy_ticks <= cpu.total_ticks && finite(data.uptime_seconds)) {
-    if (previousCpu && data.uptime_seconds > previousCpu.uptime) {
-      const busy = cpu.busy_ticks - previousCpu.busy_ticks;
-      const total = cpu.total_ticks - previousCpu.total_ticks;
-      if (total > 0 && busy >= 0 && busy <= total) cpuUsage = 100 * busy / total;
-    }
-    previousCpu = {...cpu, uptime: data.uptime_seconds};
-  } else {
-    previousCpu = undefined;
+  const valid = validCpu(cpu) && finite(data.uptime_seconds) && data.uptime_seconds >= 0;
+  cpuUsage = valid ? waiting : noData;
+  if (comparable && valid && validCpu(latestSample.cpu)) {
+    const busy = cpu.busy_ticks - latestSample.cpu.busy_ticks;
+    const total = cpu.total_ticks - latestSample.cpu.total_ticks;
+    if (total > 0 && busy >= 0 && busy <= total)
+      cpuUsage = measurement(100 * busy / total, "%") + " su " + measurement(elapsed, "s");
   }
   latestSample = data;
-  sampleReceivedAt = performance.now();
-  measureTraffic(data);
+  sampleReceivedAt = received;
+  measureTraffic(data, elapsed, comparable);
   if (currentRoute) renderView(data, currentRoute);
 }
 
@@ -1612,15 +1660,36 @@ const interfaceStates = new Map([
   ["lowerlayerdown", "Collegamento inattivo"], ["notpresent", "Assente"],
 ]);
 
+const loadFormat = new Intl.NumberFormat("it-IT", {maximumFractionDigits: 2});
+
+function loadAverage(value) {
+  return finite(value) && value >= 0 ? loadFormat.format(value) : noData;
+}
+
+function mib(value) {
+  return measurement(value, "MiB", 1048576);
+}
+
+function memoryPair(free, total) {
+  return counter(free) && counter(total) && free <= total;
+}
+
 function renderView(data, {view, page}) {
   if (view === "overview") {
     const sensor = Array.isArray(data.sensors) && data.sensors.find(item => /^kirkwood|^mv64|^soc/i.test(item.label ?? "") &&
       finite(item.temperature_millicelsius));
+    const {available_bytes: free, total_bytes: total, swap_total_bytes: swap, swap_free_bytes: unused} = data.memory ?? {};
+    const validRam = total > 0 && memoryPair(free, total);
     summary.replaceChildren(
-      metric("CPU", measurement(cpuUsage, "%")),
-      metric("RAM disponibile", measurement(data.memory?.available_bytes, "MiB", 1048576)),
+      metric("CPU", cpuUsage),
+      metric("RAM disponibile", validRam ? mib(free) : noData),
       metric("SoC", measurement(sensor?.temperature_millicelsius, "°C", 1000)),
       metric("Tempo di attività", duration(data.uptime_seconds)),
+    );
+    document.querySelector("#resources dl").replaceChildren(
+      metric("Carico medio", [1, 5, 15].map((n, i) => n + " min " + loadAverage(data.load?.[i])).join(" · ")),
+      metric("RAM disponibile", validRam ? mib(free) + " su " + mib(total) : noData),
+      metric("Swap", !memoryPair(unused, swap) ? noData : swap ? mib(swap - unused) + " usati su " + mib(swap) : "Assente"),
     );
     showVolume(data);
     showOverviewAlert(data.storage_alert);
@@ -1631,7 +1700,7 @@ function renderView(data, {view, page}) {
         [array.name, array.level, array.state, array.members, array.degraded], "Nessun array rilevato.");
       table("mounts", ["Percorso", "Sorgente", "Tipo", "Modalità", "Liberi", "Totali"], data.mounts, mount =>
         [mount.name, mount.source, mount.type,
-          (mount.readonly === true ? "Sola lettura" : mount.readonly === false ? "Lettura e scrittura" : "Dato non disponibile") +
+          (mount.readonly === true ? "Sola lettura" : mount.readonly === false ? "Lettura e scrittura" : noData) +
           (mount.journal_replay_disabled ? " · noload" : ""),
           bytes(mount.available_bytes), bytes(mount.total_bytes)], "Nessun filesystem montato rilevato.");
     } else if (page === "disks") {
@@ -1643,14 +1712,19 @@ function renderView(data, {view, page}) {
       storageEvents(data);
     }
   } else if (view === "network-view" && page === "interfaces") {
-    table("network", ["Interfaccia", "Stato", "Ricevuti cumulati", "Inviati cumulati"], data.network, iface =>
-      [iface.name, interfaceStates.get(iface.state) ?? iface.state, measurement(iface.rx_bytes, "MiB", 1048576),
-        measurement(iface.tx_bytes, "MiB", 1048576)], "Nessuna interfaccia rilevata.");
+    const point = currentTrafficRate();
+    document.querySelector("#network-period").textContent = point
+      ? "Velocità Ethernet su " + measurement(point.duration, "s") : unavailableTrafficText();
+    table("network", ["Interfaccia", "Stato", "Ricezione", "Invio", "Ricevuti cumulati", "Inviati cumulati"],
+      data.network, iface => {
+        const rate = point && previousTraffic.rates.get(iface.name);
+        return [iface.name, interfaceStates.get(iface.state) ?? iface.state, speed(rate?.rx), speed(rate?.tx),
+          mib(iface.rx_bytes), mib(iface.tx_bytes)];
+      }, "Nessuna interfaccia rilevata.");
     renderTraffic();
   } else if (view === "hardware") {
-    document.querySelector("#hardware-cpu").textContent = measurement(cpuUsage, "%");
-    document.querySelector("#hardware-load-average").textContent =
-      finite(data.load?.[0]) ? format.format(data.load[0]) : "Dato non disponibile";
+    document.querySelector("#hardware-cpu").textContent = cpuUsage;
+    document.querySelector("#hardware-load-average").textContent = loadAverage(data.load?.[0]);
     const source = {"qemu-user": "Telemetria QEMU da host", "revival-ssh": "Telemetria NAS via SSH", native: "Telemetria locale"};
     document.querySelector("#hardware-source").textContent =
       [data.release && "Revival OS " + data.release, data.kernel, data.machine, source[data.runtime]].filter(Boolean).join(" · ");
@@ -1731,7 +1805,10 @@ function refresh() {
       consecutiveFailures++;
       nextSample = performance.now() + (consecutiveFailures === 1 ? 30_000 : 60_000);
       connection.dataset.state = "stale";
-      markTrafficUnavailable();
+      trafficUnavailable = true;
+      cpuUsage = waiting;
+      if (latestSample && ["overview", "network-view", "hardware"].includes(currentRoute.view))
+        renderView(latestSample, currentRoute);
       if (!latestSample) renderUnavailableStorage(currentRoute);
       connection.textContent = last ? "Dati non aggiornati · Ultima ricezione alle" : "Telemetria non disponibile";
       status.textContent = last

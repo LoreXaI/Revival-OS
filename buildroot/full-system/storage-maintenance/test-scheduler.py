@@ -66,6 +66,27 @@ def exercise(work, busybox):
         ("/run/revival-storage-protection/gate", run / "revival-storage-protection/gate"),
         ("/proc/uptime", work / "proc/uptime"),
     ])
+    sysfs_record = work / "sysfs-mountinfo"
+    sysfs_before = "8 2 0:7 / /sys rw,relatime - sysfs sysfs ro\n"
+    write(sysfs_record, sysfs_before)
+    common = fixture_source("raid-common", HERE.parent / "storage-layout/storage-raid-common.sh", [
+        ("/proc/self/mountinfo", sysfs_record), ("mount -o ", f"{work}/fixture-mount -o "),
+    ])
+    executable(work / "fixture-mount", f"""
+test "$1:$3" = "-o:/sys"
+case "$2" in
+    remount,rw,relatime)
+        test ! -e '{work}/sysfs-blocked'
+        mount=rw super=rw ;;
+    remount,ro,relatime)
+        test ! -e '{work}/restore-blocked'
+        if [ -e '{work}/restore-once' ]; then rm '{work}/restore-once'; exit 1; fi
+        mount=ro super=ro ;;
+    remount,bind,rw,relatime) mount=rw super=ro ;;
+    *) exit 1 ;;
+esac
+echo "8 2 0:7 / /sys $mount,relatime - sysfs sysfs $super" >'{sysfs_record}'
+""")
     script = fixture_source("scheduler", HERE / "revival-storage-maintenance", [
         ("run=/run", f"run={run}"), ("sys=/sys", f"sys={work}/sys"),
         ("dev=/dev", f"dev={work}/dev"), ("proc=/proc", f"proc={work}/proc"),
@@ -76,6 +97,7 @@ def exercise(work, busybox):
         ("/usr/lib/revival/storage-protection.sh", protection),
         ("/usr/libexec/revival/storage-maintenance-sync", f"{work}/sync"),
         ("/usr/libexec/revival/storage-maintenance-md", f"{work}/md-observer"),
+        ("/usr/libexec/revival/storage-raid-common.sh", common),
         ("/usr/libexec/revival/storage-event", f"{work}/event"),
         ("/usr/sbin/revival-state require", f"{work}/require require"),
         ("ls -ldn -- ", f"{work}/owners "),
@@ -118,8 +140,11 @@ printf '%s %s %s %s %s %s %s %s %s 0 0\\n' \\
     executable(work / "sync", f"printf 'sync\n' >> '{trace}'\n")
     executable(work / "event", f"printf '%s\n' \"$*\" >> '{notices}'\n")
     executable(work / "md-observer", f"""
+if [ "$1" != running ]; then grep -q 'rw,relatime - sysfs sysfs rw$' '{sysfs_record}'; fi
 case "$1" in
-    start) printf 'check\\n' > "$2/sync_action" ;;
+    start)
+        printf 'check\\n' > "$2/sync_action"
+        test ! -e '{work}/lose-ack' ;;
     running) test -f "$2" && test ! -s "$2" && test "$(cat '{md}/sync_action')" = check ;;
     cancel)
         test -p "$2" && test ! -e '{work}/external-check' || exit 1
@@ -224,6 +249,8 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
         result = subprocess.run([busybox, "sh", script, action], capture_output=True, text=True, timeout=30,
                                 env=os.environ | {"data_mountpoint": "/srv/fixture/secondary"})
         assert result.returncode == expected, result
+        if not (work / "restore-blocked").exists():
+            assert sysfs_record.read_text() == sysfs_before
         assert status.stat().st_size < 4096
         return json.loads(status.read_text())
 
@@ -445,7 +472,7 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
     assert tick(seconds=3600)["status"] == "idle" and (md / "sync_action").read_text() == "idle\n"
 
     # A wall step must settle. The next normal period permits one independent
-    # attempt, and an ambiguous result permits exactly one same-period retry.
+    # attempt. The first ambiguous result permits a retry after 30 minutes.
     clock("2027-01-05T05:03:00")
     assert tick()["reason"] == "clock"
     assert tick()["reason"] == "settling"
@@ -466,9 +493,38 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
     assert tick(seconds=1200)["reason"] == "settling"
     assert tick()["job"] == "raid-check"
     raid_complete()
-    exhausted = job(tick(), "raid-check")
-    assert exhausted["state"] == "attention" and exhausted["reason"] == "retry_exhausted", exhausted
-    assert tick(seconds=3600)["status"] == "idle"
+    delayed = job(tick(), "raid-check")
+    assert delayed["state"] == "retry_wait" and delayed["reason"] == "retry_daily", delayed
+    assert delayed["next_retry"] == wall + 86400 and delayed["last_verified"] == raid["last_verified"]
+    # The existing v1 plan with two inconclusive attempts is already valid.
+    # A reboot credits elapsed wall time but cannot authorize an immediate check.
+    plan = journal / "plan-raid-check"
+    old_plan = plan.read_bytes()
+    assert old_plan.split()[7] == b"2" and int(old_plan.split()[9]) == uptime + 1800
+    reboot("f1b2c3d4-0102-4344-8192-010203040506")
+    assert tick("start", seconds=60)["reason"] == "clock"
+    assert job(tick(seconds=3600), "raid-check") == delayed
+    assert plan.read_bytes() == old_plan
+    assert tick(seconds=86400 - 3661)["status"] == "idle"
+    write(md / "sync_action", "check\n")
+    assert tick(seconds=1)["reason"] == "busy"
+    assert (md / "sync_action").read_text() == "check\n" and plan.read_bytes() == old_plan
+    write(md / "sync_action", "idle\n")
+    assert tick()["reason"] == "settling"
+    write(work / "restore-once", "")
+    assert tick()["status"] == "running"
+    assert not (work / "restore-once").exists()
+    raid_complete()
+    repeated = job(tick(), "raid-check")
+    assert repeated["due"] == delayed["due"] and repeated["next_retry"] == wall + 86400, repeated
+    assert repeated["last_verified"] == delayed["last_verified"] and repeated["last_success"] is None
+    assert plan.read_bytes().split()[7] == b"2"
+    assert tick(seconds=86399)["status"] == "idle"
+    assert tick(seconds=1)["reason"] == "settling"
+    assert tick()["status"] == "running"
+    raid_complete(witnessed=True)
+    verified = job(tick(), "raid-check")
+    assert verified["due"] is None and verified["last_verified"]["due"] == delayed["due"]
     assert notices.read_text().count("maintenance-mismatch") == 1
 
     clock("2027-02-05T05:03:00")
@@ -580,6 +636,9 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
     owner = runtime / "md-owner"
     witness = owner.read_text()
     write(owner, "unrelated check\n")
+    uncertain = job(tick(), "raid-check")
+    assert uncertain["state"] == "observing" and uncertain["reason"] == "raid_unconfirmed", uncertain
+    assert uncertain["last_verified"] is None and (md / "sync_action").read_text() == "check\n"
     write(gate, f"v1 {uptime + 300} 1 1 1 0 0\n")
     held = tick()
     assert held["reason"] == "storage_protection" and (md / "sync_action").read_text() == "check\n", held
@@ -735,6 +794,59 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
     assert (md / "sync_min").read_text() == "0\n" and (md / "sync_max").read_text() == "max\n"
     raid_complete(witnessed=True)
     assert job(tick(), "raid-check")["last_verified"]["result"] == "passed"
+
+    # Upgrade with the v1 plan from the unresolved December turn, including
+    # the original monotonic deadline. A later month must not erase its age.
+    shutil.rmtree(journal)
+    shutil.rmtree(runtime)
+    (work / "disk-plan").unlink()
+    row[8] = "0"
+    write(stat, " ".join(row) + "\n")
+    journal.mkdir(mode=0o700)
+    settings_for(raid_check_enabled="true")
+    write(plan, f"1 15:3 1797303600 activation 1797303600 scheduled 0 2 {BOOT} 74441 "
+                f"unverified 1797306362 1797303600 - {BOOT}:72641 - 0 0 - 0\n")
+    clock("2027-01-16T03:00:00")
+    reboot("b1b2c3d4-0102-4344-8192-010203040506")
+    assert tick("start")["reason"] == "clock"
+    before_missed = notices.read_text().count("maintenance-missed")
+    retry = job(tick(), "raid-check")
+    assert retry["due"] == 1797303600 and retry["overdue"] and retry["reason"] == "retry_daily", retry
+    assert retry["next_retry"] == wall + 1200 and retry["next_appointment"] == epoch("2027-02-15T03:00:00")
+    assert tick(seconds=1200)["reason"] == "settling"
+    write(work / "sysfs-blocked", "")
+    unavailable = tick(expected=1)
+    assert unavailable["reason"] == "sysfs_access" and job(unavailable, "raid-check")["next_retry"] == wall + 86400
+    assert (md / "sync_action").read_text() == "idle\n"
+    (work / "sysfs-blocked").unlink()
+    assert tick(seconds=86400)["reason"] == "settling"
+    write(work / "restore-blocked", "")
+    blocked = tick(expected=1)
+    marker = runtime / "sysfs-before"
+    assert blocked["reason"] == "sysfs_restore" and marker.read_text() == "8 rw,relatime ro\n"
+    assert (md / "sync_action").read_text() == "check\n"
+    assert job(tick(), "raid-check")["last_attempt"]["result"] == "intent"
+    raid_complete(witnessed=True)
+    uncertain = job(tick(), "raid-check")
+    assert uncertain["last_attempt"]["result"] == "unverified" and uncertain["last_verified"] is None
+    assert uncertain["reason"] == "sysfs_restore" and uncertain["next_retry"] is None
+    assert tick("start", seconds=86400)["reason"] == "sysfs_restore"
+    assert (md / "sync_action").read_text() == "idle\n"
+    write(sysfs_record, sysfs_before.replace("8 2 ", "9 2 "))
+    assert tick()["reason"] == "sysfs_restore"
+    write(sysfs_record, sysfs_before)
+    (work / "restore-blocked").unlink()
+    assert tick()["reason"] == "settling"
+    write(work / "lose-ack", "")
+    pending = job(tick(), "raid-check")
+    assert pending["state"] == "observing" and pending["last_attempt"]["result"] == "intent"
+    assert not marker.exists() and (md / "sync_action").read_text() == "check\n"
+    assert tick("stop", expected=1)["reason"] == "stopping"
+    assert (md / "sync_action").read_text() == "check\n"
+    raid_complete(witnessed=True)
+    pending = job(tick(), "raid-check")
+    assert pending["next_retry"] == wall + 86400 and pending["last_verified"] is None
+    assert notices.read_text().count("maintenance-missed") == before_missed + 1
     print("PASS durable recovery, clock steps, coalescing, load admission, guards, order, member progress and journal migration")
 
 

@@ -28,7 +28,7 @@
         <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
         <b>Revival OS</b>
       </a>
-      <button id="navigation-toggle" class="button" type="button" aria-controls="view-nav" aria-expanded="false"><span class="nav-icon icon-menu" aria-hidden="true"></span>Menu</button>
+      <button id="navigation-toggle" class="button" type="button" aria-controls="view-nav" aria-expanded="false"><svg class="console-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Menu</button>
       <details id="console-menu">
         <summary class="button">Console</summary>
         <div class="console-menu-options">
@@ -45,25 +45,25 @@
     </header>
     <aside class="rail">
       <nav id="view-nav" aria-label="Viste della console">
-        <a href="#overview" aria-current="page">Panoramica</a>
+        <a href="#overview" aria-current="page"><svg class="console-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h12q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V5q0-2 2-2ZM2 8h16M8 8v9"/></svg>Panoramica</a>
         <div class="nav-section" data-group="storage">
-          <button type="button" aria-expanded="false" aria-controls="nav-storage">Archiviazione</button>
+          <button type="button" aria-expanded="false" aria-controls="nav-storage"><svg class="console-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h12q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V5q0-2 2-2ZM2 10h16M5 6.5h2M5 13.5h2"/></svg>Archiviazione</button>
           <div class="subnav" id="nav-storage" hidden></div>
         </div>
         <div class="nav-section" data-group="access" hidden>
-          <button type="button" aria-expanded="false" aria-controls="nav-access">File e accessi</button>
+          <button type="button" aria-expanded="false" aria-controls="nav-access"><svg class="console-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5q0-2 2-2h4l2 2h6q2 0 2 2v8q0 2-2 2H4q-2 0-2-2ZM2 8h16"/></svg>File e accessi</button>
           <div class="subnav" id="nav-access" hidden></div>
         </div>
         <div class="nav-section" data-group="network">
-          <button type="button" aria-expanded="false" aria-controls="nav-network">Rete</button>
+          <button type="button" aria-expanded="false" aria-controls="nav-network"><svg class="console-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 2h6v5H7ZM2 13h5v5H2Zm11 0h5v5h-5ZM10 7v3M4.5 13v-3h11v3"/></svg>Rete</button>
           <div class="subnav" id="nav-network" hidden></div>
         </div>
         <div class="nav-section" data-group="applications" hidden>
-          <button type="button" aria-expanded="false" aria-controls="nav-applications">Applicazioni</button>
+          <button type="button" aria-expanded="false" aria-controls="nav-applications"><svg class="console-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h5v5H3Zm9 0h5v5h-5ZM3 12h5v5H3Zm9 0h5v5h-5Z"/></svg>Applicazioni</button>
           <div class="subnav" id="nav-applications" hidden></div>
         </div>
         <div class="nav-section" data-group="system">
-          <button type="button" aria-expanded="false" aria-controls="nav-system">Sistema</button>
+          <button type="button" aria-expanded="false" aria-controls="nav-system"><svg class="console-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6h3m5 0h8M2 14h8m5 0h3M5 6a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M10 14a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0"/></svg>Sistema</button>
           <div class="subnav" id="nav-system" hidden></div>
         </div>
       </nav>
@@ -74,7 +74,7 @@
         <div id="telemetry-meta" class="telemetry-meta" hidden>
           <span id="connection-state" role="status" data-state="waiting">Lettura della telemetria…</span>
           <time id="sample-time" aria-label="Ora di ricezione"></time>
-          <button id="telemetry-refresh" type="button" class="button">Aggiorna dati</button>
+          <button id="telemetry-refresh" type="button" class="button"><svg class="console-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M17 8a7 7 0 1 0-.5 6M17 3v5h-5"/></svg>Aggiorna dati</button>
         </div>
         <p id="availability" class="visually-hidden"></p>
         <p id="route-notice" class="route-notice" role="status" hidden><span></span> <a href="#overview">Panoramica</a></p>
@@ -86,6 +86,7 @@
             <h1 id="overview-heading" tabindex="-1">Panoramica</h1>
           </div>
           <div id="latest-storage-alert" class="storage-alert-link" hidden>
+            <svg class="console-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M9 3q1-2 2 0l7 13q.5 1-1 1H3q-1.5 0-1-1ZM10 8v3m0 3v.1"/></svg>
             <span id="latest-storage-alert-label" role="status"></span>
             <a href="#storage/disks" data-route="storage/disks">Dischi e SMART</a>
           </div>
@@ -94,7 +95,15 @@
             <div id="volume-overview"><p>Dati in attesa</p></div>
             <a href="#storage" data-route="storage">Volumi e RAID</a>
           </section>
-          <dl id="summary" class="overview-metrics" aria-label="Attività del sistema"></dl>
+          <span id="raid-status" class="visually-hidden" role="status"></span>
+          <section class="overview-row" aria-labelledby="activity-heading">
+            <h2 id="activity-heading">Attività del sistema</h2>
+            <dl id="summary" class="overview-metrics"></dl>
+            <details id="resources">
+              <summary>Carico e memoria</summary>
+              <dl class="volume-facts"></dl>
+            </details>
+          </section>
           <section class="overview-row traffic-overview" aria-labelledby="traffic-heading">
             <h2 id="traffic-heading">Rete</h2>
             <p id="overview-traffic">In attesa di un secondo campione</p>
@@ -223,7 +232,7 @@
           <div data-page="interfaces">
           <section class="detail-section" aria-labelledby="network-heading">
             <h2 id="network-heading" tabindex="-1">Interfacce</h2>
-            <p class="field-hint">Contatori cumulati delle interfacce Linux</p>
+            <p id="network-period" class="field-hint"></p>
             <div id="network"></div>
             <details id="network-traffic">
               <summary>Andamento del traffico</summary>

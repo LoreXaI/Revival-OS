@@ -320,6 +320,7 @@ def exercise_md(directory, compiler):
 struct sample { const char *action, *progress, *sectors, *minimum; short action_event; };
 static const struct sample *next;
 static int descriptors[ATTRIBUTES];
+static int until_replaced;
 
 static void set_value(int fd, const char *value)
 {
@@ -331,6 +332,8 @@ int fixture_poll(struct pollfd *fds, nfds_t count, int wait)
 {
     if (count == 1) {
         assert(fds[0].events == POLLPRI && wait == 0);
+        if (until_replaced && --until_replaced == 0)
+            return 1;
         fds[0].revents = 0;
         return 0;
     }
@@ -351,7 +354,7 @@ static bool run(const struct sample *samples, const char *expected)
 {
     FILE *inputs[ATTRIBUTES];
     for (size_t i = 0; i < ATTRIBUTES; i++) {
-        inputs[i] = tmpfile();
+        inputs[i] = i == ACTION ? fopen("sync_action", "w+") : tmpfile();
         assert(inputs[i]);
         descriptors[i] = fileno(inputs[i]);
     }
@@ -365,7 +368,10 @@ static bool run(const struct sample *samples, const char *expected)
     set_value(descriptors[LAST], "check\n");
     set_value(descriptors[DEGRADED], "0\n");
     next = samples;
-    observe(descriptors, fileno(output), -1);
+    int md = open(".", O_RDONLY | O_DIRECTORY);
+    assert(md >= 0);
+    observe(md, descriptors, fileno(output), -1);
+    close(md);
     char result[VALUE_LENGTH] = {0};
     assert(pread(fileno(output), result, sizeof(result) - 1, 0) >= 0);
     assert(strcmp(result, expected) == 0);
@@ -414,6 +420,10 @@ int main(void)
         {"check\n", "50 / 100\n", "8\n", "0\n", POLLIN}, {0}
     };
     assert(run(cancelled, "mismatch 8\n"));
+    // A replacement can arrive while reopening the pinned MD attribute.
+    until_replaced = 2;
+    assert(!run(cancelled, ""));
+    assert(!until_replaced);
     const struct sample replaced_before_stop[] = {
         {"check\n", "50 / 100\n", "0\n", "0\n", POLLPRI | POLLIN}, {0}
     };
@@ -433,7 +443,7 @@ int main(void)
     binary = directory / "exercise-md"
     subprocess.run([compiler, "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror", "-I", HERE,
                     source, "-o", binary], check=True, timeout=30)
-    subprocess.run([binary], check=True, timeout=5)
+    subprocess.run([binary], cwd=directory, check=True, timeout=5)
 
 
 if __name__ == "__main__":

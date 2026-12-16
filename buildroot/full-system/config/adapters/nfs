@@ -59,6 +59,11 @@ fi
 policy_stage_client "$read_client" "$previous_read" "$cfg_work/old/1" "$cfg_work/new/1"
 policy_stage_client "$write_client" "$previous_write" "$cfg_work/old/2" "$cfg_work/new/2"
 if [ "$autostart" = true ]; then printf '%s\n' enable > "$cfg_work/new/3"; fi
-mode=$("$read_service" config-active) || [ "$?" -eq 3 ] || exit 1
-case "$mode" in ''|read-only|read-write) ;; *) exit 1 ;; esac
+# The boot marker does not change the live export. The usual transaction
+# still checks the native revision and handles a failed installation.
+mode=
+if [ "$read_client" != "$previous_read" ] || [ "$write_client" != "$previous_write" ]; then
+    mode=$("$read_service" config-active) || [ "$?" -eq 3 ] || exit 1
+    case "$mode" in ''|read-only|read-write) ;; *) exit 1 ;; esac
+fi
 cfg_apply

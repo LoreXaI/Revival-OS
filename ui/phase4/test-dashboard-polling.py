@@ -146,6 +146,9 @@ def exercise(driver, fixture):
              "Object.defineProperty(document, 'hidden', {configurable: true, value: true});") +
             "document.dispatchEvent(new Event('visibilitychange'))")
 
+    def text(selector):
+        return run(f"return document.querySelector('{selector}').textContent")
+
     def apps_root():
         return run("return document.querySelector('#apps-root')?.textContent")
 
@@ -176,6 +179,8 @@ def exercise(driver, fixture):
         eventually(ready)
         advance(0)
         wait_refresh(6)
+        waiting = "In attesa di un secondo campione"
+        assert text("#summary dd") == waiting  # Long browser pause even though NAS uptime advanced just 5 s.
 
         fixture.telemetry_error = 503
         advance(15_000)
@@ -189,8 +194,10 @@ def exercise(driver, fixture):
         fixture.telemetry_error = None
         advance(1)
         wait_refresh(9)
+        assert text("#summary dd") == waiting
         advance(15_000)
         wait_refresh(10)
+        assert text("#summary dd") == "70 % su 5 s"
 
         fixture.telemetry_gate = threading.Event()
         run("const refresh = document.querySelector('#telemetry-refresh'); refresh.click(); refresh.click();")
@@ -398,6 +405,86 @@ def exercise(driver, fixture):
         advance(60_000)
         assert fixture.requests.count("/api/telemetry") == 2
         SettingsFixture.update["phase"] = "empty"
+        SettingsFixture.telemetry_override = {}
+
+        fixture.requests.clear()
+        navigate("?metrics=1#overview")
+        eventually(ready)
+
+        def sample(delay, uptime, busy, total, state="healthy", action="idle", age=30, **override):
+            SettingsFixture.telemetry_override = {
+                "uptime_seconds": uptime,
+                "cpu": {"busy_ticks": busy, "total_ticks": total},
+                "storage_health": {"schema": 1, "uptime_seconds": uptime - age,
+                                   "raid": {"state": state, "sync_action": action, "degraded": int(state == "degraded")}},
+                **override,
+            }
+            count = fixture.requests.count("/api/telemetry")
+            advance(delay)
+            wait_refresh(count + 1)
+
+        def ports(step):
+            return [{"name": f"eth{i}", "state": "up", "rx_bytes": (1 + i) * 15360 * step, "tx_bytes": 0}
+                    for i in range(2)]
+
+        raid = "#volume-overview .volume-facts div:last-child dd"
+        swap = "#resources dl div:last-child dd"
+        sample(0, 1000, 700, 1000, network=ports(0))
+        assert text("#summary dd") == waiting
+        assert text(raid) == "Regolare · 30 s fa"
+        run("const summary = document.querySelector('#resources summary'); summary.focus(); summary.click()")
+        assert text("#resources dd") == "1 min 0,19 · 5 min 0,16 · 15 min 0,12"
+        assert text("#resources dl div:nth-child(2) dd") == "236 MiB su 506 MiB"
+        assert text(swap) == "Dato non disponibile"
+        sample(15_000, 1015, 1750, 2500, "busy", "check", network=ports(1)[::-1],
+               memory={"swap_total_bytes": 0, "swap_free_bytes": 0})
+        assert text("#summary dd") == "70 % su 15 s"
+        assert text(raid) == "Verifica in corso · 30 s fa"
+        assert text(swap) == "Assente"
+        assert run("return document.activeElement.matches('#resources[open] summary')")
+        assert text("#overview-traffic") == "Ricezione 3 KiB/s · Invio 0 KiB/s"
+        run("location.hash = 'network-view'")
+        eventually(lambda: run("return !document.querySelector('#network-view').hidden"))
+        assert text("#network-period") == "Velocità Ethernet su 15 s"
+        assert run("return Array.from(document.querySelectorAll('#network tbody td:nth-child(3), "
+                   "#network tbody td:nth-child(4)'), cell => cell.textContent)") == [
+                       "1 KiB/s", "0 KiB/s", "2 KiB/s", "0 KiB/s"]
+        run("location.hash = 'overview'")
+        eventually(lambda: run("return !document.querySelector('#overview').hidden"))
+        show_tab(False)
+        advance(600_000)
+        assert fixture.requests.count("/api/telemetry") == 2
+        show_tab(True)
+        eventually(ready)
+        sample(0, 1615, 16750, 62500, age=600, memory={"swap_total_bytes": 1048576, "swap_free_bytes": 2 * 1048576})
+        assert text("#summary dd") == waiting
+        assert text(raid) == "Ultima rilevazione · Regolare · 10 min fa"
+        assert text(swap) == "Dato non disponibile"
+        sample(15_000, 1630, 16750, 64000, "busy", "resync",
+               memory={"swap_total_bytes": 4 * 1048576, "swap_free_bytes": 3 * 1048576})
+        assert text("#summary dd") == "0 % su 15 s"
+        assert text(raid) == "Risincronizzazione · 30 s fa"
+        assert text(swap) == "1 MiB usati su 4 MiB"
+        run("location.hash = 'hardware'")
+        eventually(lambda: run("return !document.querySelector('#hardware').hidden"))
+        assert text("#hardware-cpu") == "0 % su 15 s"
+        sample(15_000, 1661, 18000, 66500)
+        assert text("#hardware-cpu") == waiting
+        run("location.hash = 'overview'")
+        eventually(lambda: run("return !document.querySelector('#overview').hidden"))
+        sample(15_000, 1676, 0, 0, "degraded", "recover", 330)
+        assert text("#summary dd") == waiting
+        assert text(raid) == "Degradato · Ricostruzione · 5 min fa"
+        sample(31_000, 1706, 2100, 3000, "busy", "unknown", 331)
+        assert text("#summary dd") == "70 % su 30 s"
+        assert text(raid) == "Ultima rilevazione · Operazione in corso · 5 min fa"
+        sample(31_001, 1721, 3150, 4500, "unmanaged", "check", -1)
+        assert text("#summary dd") == waiting
+        assert text(raid) == "Array non gestito · Età sconosciuta"
+        for health in (None, {"schema": 2, "raid": {"state": "healthy"}}):
+            sample(15_000, 1736, 4200, 6000, storage_health=health)
+            assert text(raid) == "Dato non disponibile · Età sconosciuta"
+            assert text("#volume-overview span") == "Spazio usato 25 %"
         SettingsFixture.telemetry_override = {}
 
         fixture.requests.clear()

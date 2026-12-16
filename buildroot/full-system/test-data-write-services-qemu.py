@@ -51,6 +51,7 @@ def overlay(root, work):
         "/usr/sbin/revival-nfs-read-only": HERE / "revival-nfs-read-only",
         "/usr/sbin/revival-raid-read-write": status_fixture,
         "/etc/init.d/S53revival-nfs": HERE / "S53revival-nfs",
+        "/usr/libexec/revival/config/adapters/nfs": HERE / "config/adapters/nfs",
     }
     commands = []
     for target, source in additions.items():
@@ -136,6 +137,29 @@ def check_during_raid_check(guest, work, smb_client, sample):
           "cold starts deferred until idle")
 
 
+def check_nfs_autostart(guest):
+    shell(guest, r"""(
+        set -eu
+        adapter=/usr/libexec/revival/config/adapters/nfs
+        before=$(pidof rpc.mountd nfsd)
+        test -n "$before"
+        exportfs -s >/run/exports-before
+        for enabled in true false; do
+            native=$("$adapter" read | awk '$1=="@native" {print $2}')
+            test -n "$native"
+            printf 'read_client\t10.0.2.15\nwrite_client\t10.0.2.15\nautostart\t%s\n' "$enabled" |
+                REVIVAL_CONFIG_EXPECTED_NATIVE="$native" "$adapter" apply
+            test "$("$adapter" read | awk '$1=="autostart" {print $2}')" = "$enabled"
+            test "$(pidof rpc.mountd nfsd)" = "$before"
+            exportfs -s >/run/exports-after
+            cmp /run/exports-before /run/exports-after
+            cp /run/client/probe/nfs /run/client/probe/autostart-$enabled
+            cmp /srv/revival/data/probe/nfs /srv/revival/data/probe/autostart-$enabled
+        done
+    )""")
+    print("PASS NFS autostart changes preserve the live export, processes and mounted client")
+
+
 def test_services(guest, console, work, args, port):
     shell(guest, "mount -t proc proc /proc && mount -t sysfs sysfs /sys && mount -t tmpfs tmpfs /run && "
           "ip link set lo up && ip link set eth0 up && ip addr add 10.0.2.15/24 dev eth0 && "
@@ -175,6 +199,7 @@ def test_services(guest, console, work, args, port):
     shell(guest, f"mkdir /run/client && {NFS_MOUNT} && printf '%s\\n' 'NFS root squash fixture' >/run/client/probe/nfs && "
           "grep -Fxq 'NFS root squash fixture' /srv/revival/data/probe/nfs && "
           "ls -ln /srv/revival/data/probe/nfs | awk '$3==1000 && $4==1000 {ok=1} END {exit !ok}'")
+    check_nfs_autostart(guest)
     check_during_raid_check(guest, work, smb_client, sample)
     shell(guest, "/etc/init.d/S53revival-nfs stop && ! pidof rpcbind rpc.mountd && "
           "test -z \"$(exportfs -s)\"")

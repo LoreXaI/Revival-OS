@@ -292,36 +292,41 @@ sysfs_mount() {
         } END {if (seen!=1 || !record) exit 1; print record}' /proc/self/mountinfo
 }
 
-mdadm_writable() (
-    before=$(sysfs_mount) || exit 1
+# Caller holds the RAID startup lock. The command must release all writable
+# sysfs descriptors before it returns. Reserve 124 for admission failures
+# and 125 for a restore that could not be verified after a second attempt.
+with_writable_sysfs() (
+    before=$(sysfs_mount) || exit 124
     read -r mount_id flags super <<RECORD
 $before
 RECORD
     case "${flags%%,*}:$super" in
-        rw:rw) exec mdadm "$@" ;;
+        rw:rw) exec "$@" ;;
         ro:rw) remount=remount,bind ;;
         ro:ro|rw:ro) remount=remount ;;
-        *) exit 1 ;;
+        *) exit 124 ;;
     esac
     restore_sysfs() {
-        status=$?
-        trap - EXIT
-        trap '' HUP INT TERM
-        current=$(sysfs_mount) || exit 1
-        [ "${current%% *}" = "$mount_id" ] || exit 1
+        current=$(sysfs_mount) || return 1
+        [ "${current%% *}" = "$mount_id" ] || return 1
         if [ "$current" != "$before" ]; then
             if [ "${flags%%,*}:$super" = rw:ro ]; then
-                mount -o "remount,ro${flags#rw}" /sys && mount -o "remount,bind,$flags" /sys || exit 1
+                mount -o "remount,ro${flags#rw}" /sys && mount -o "remount,bind,$flags" /sys || return 1
             else
-                mount -o "$remount,$flags" /sys || exit 1
+                mount -o "$remount,$flags" /sys || return 1
             fi
-            [ "$(sysfs_mount)" = "$before" ] || exit 1
+            [ "$(sysfs_mount)" = "$before" ] || return 1
         fi
-        exit "$status"
     }
-    trap restore_sysfs EXIT
+    trap 'status=$?; trap - EXIT; trap "" HUP INT TERM
+          restore_sysfs || restore_sysfs || exit 125
+          exit "$status"' EXIT
     trap 'exit 1' HUP INT TERM
     writable=rw${flags#??}
-    mount -o "$remount,$writable" /sys && [ "$(sysfs_mount)" = "$mount_id $writable rw" ] || exit 1
-    mdadm "$@"
+    mount -o "$remount,$writable" /sys && [ "$(sysfs_mount)" = "$mount_id $writable rw" ] || exit 124
+    "$@"
 )
+
+mdadm_writable() {
+    with_writable_sysfs mdadm "$@"
+}
