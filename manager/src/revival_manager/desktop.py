@@ -152,7 +152,7 @@ def main(*, smoke=False):
             frame = window.grabWindow()
             ok = window.isVisible() and frame.width() >= 1024 and frame.height() >= 700
             metrics = QFontMetrics(app.font())
-            ok = ok and all(metrics.inFont(c) for c in "Revival OS àèìòù")
+            ok = ok and all(metrics.inFontUcs4(ord(c)) for c in "Revival OS àèìòù")
             print(
                 "Qt",
                 app.platformName(),
@@ -160,7 +160,7 @@ def main(*, smoke=False):
                 metrics.fontDpi(),
                 app.font().family(),
                 "missing:",
-                [c for c in "Revival OS àèìòù" if not metrics.inFont(c)],
+                [c for c in "Revival OS àèìòù" if not metrics.inFontUcs4(ord(c))],
             )
             target = Path("desktop-smoke.png")
             app.exit(0 if ok and not target.exists() and frame.save(str(target)) else 1)
