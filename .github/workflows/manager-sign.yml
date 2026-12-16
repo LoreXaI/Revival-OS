@@ -22,7 +22,6 @@ jobs:
         shell: pwsh
         working-directory: manager
     env:
-      HOSTED_ENVIRONMENT: ${{ runner.environment }}
       PYTHONUTF8: '1'
       QT_QPA_PLATFORM: offscreen
       QT_QUICK_BACKEND: software
@@ -42,6 +41,8 @@ jobs:
       - run: python -m pytest -q
       - run: python tools/freeze.py
       - name: Exercise local app signing and corruption check
+        env:
+          HOSTED_ENVIRONMENT: ${{ runner.environment }}
         if: inputs.mode == 'lab'
         run: ./tools/authenticode.ps1 -File dist/revival-manager/revival-manager.exe -Lab
       - if: inputs.mode == 'signpath'
@@ -71,6 +72,8 @@ jobs:
       - name: Package signed launcher
         run: '& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" tools\windows.iss'
       - name: Exercise local setup signing and corruption check
+        env:
+          HOSTED_ENVIRONMENT: ${{ runner.environment }}
         if: inputs.mode == 'lab'
         run: ./tools/authenticode.ps1 -File dist/RevivalManager-Setup.exe -Lab
       - if: inputs.mode == 'signpath'
