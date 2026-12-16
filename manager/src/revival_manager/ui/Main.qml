@@ -47,7 +47,7 @@ ApplicationWindow {
     function go(i) {
         if (!busy) {
             page = i;
-            status = "";
+            win.status = "";
             detail = "";
             scroll.contentItem.contentY = 0;
         }
@@ -56,7 +56,7 @@ ApplicationWindow {
         if (!busy) {
             busy = true;
             failed = false;
-            status = "";
+            win.status = "";
             detail = "";
             scroll.contentItem.contentY = 0;
             action = op;
@@ -92,15 +92,15 @@ ApplicationWindow {
                 detail = error;
                 if (op === "releases") {
                     remote = {};
-                    status = offline ? t("Cache assente o incompleta. Disattiva Offline e risincronizza.", "Cache missing or incomplete. Turn off Offline and refresh.") : t("Impossibile verificare il download. Controlla rete e cartella, poi riprova.", "Could not verify the download. Check the network and folder, then retry.");
+                    win.status = offline ? t("Cache assente o incompleta. Disattiva Offline e risincronizza.", "Cache missing or incomplete. Turn off Offline and refresh.") : t("Impossibile verificare il download. Controlla rete e cartella, poi riprova.", "Could not verify the download. Check the network and folder, then retry.");
                     return;
                 }
                 if (error === "KIT_MODEL_MISMATCH") {
-                    status = t("Il NAS selezionato non è supportato. Controlla il modello in Panoramica.", "The selected NAS is unsupported. Check its model in Overview.");
+                    win.status = t("Il NAS selezionato non è supportato. Controlla il modello in Panoramica.", "The selected NAS is unsupported. Check its model in Overview.");
                     return;
                 }
                 if (error.startsWith("KIT_HOST")) {
-                    status = t("Mancano strumenti sul PC. Apri i dettagli per vedere quali.", "Required tools are missing. See details.");
+                    win.status = t("Mancano strumenti sul PC. Apri i dettagli per vedere quali.", "Required tools are missing. See details.");
                     return;
                 }
                 const reasons = {
@@ -112,80 +112,80 @@ ApplicationWindow {
                     KIT_SIZE_INVALID: t("Controlla la capacità esatta in byte.", "Check the exact capacity in bytes.")
                 };
                 if (reasons[error]) {
-                    status = reasons[error];
+                    win.status = reasons[error];
                     return;
                 }
                 if (op === "quick" && outputPath) {
-                    status = t("Preparazione interrotta. Apri l’ultima cartella e controlla se contiene le nuove chiavi prima di riprovare.", "Preparation stopped. Check the last folder for new keys before retrying.");
+                    win.status = t("Preparazione interrotta. Apri l’ultima cartella e controlla se contiene le nuove chiavi prima di riprovare.", "Preparation stopped. Check the last folder for new keys before retrying.");
                     return;
                 }
-                status = error + " · " + (error === "no-project-root" ? t("Radice ufficiale assente. Usa il catalogo di prova o il kit locale.", "Official root missing. Use the test catalog or a local kit.") : op === "inventory" ? t("Controlla modello, versione e indirizzo IPv4 privato.", "Check model, version and private IPv4 address.") : t("Controlla gli input e riprova. Consulta il registro.", "Check inputs and retry. See activity log."));
+                win.status = error + " · " + (error === "no-project-root" ? t("Radice ufficiale assente. Usa il catalogo di prova o il kit locale.", "Official root missing. Use the test catalog or a local kit.") : op === "inventory" ? t("Controlla modello, versione e indirizzo IPv4 privato.", "Check model, version and private IPv4 address.") : t("Controlla gli input e riprova. Consulta il registro.", "Check inputs and retry. See activity log."));
                 return;
             }
-            status = t("Controllo locale completato", "Local check complete");
+            win.status = t("Controllo locale completato", "Local check complete");
             if (op === "releases") {
                 remote = result;
                 if (result.download) {
                     chosen = result.items.findIndex(r => r.tag === result.download.tag);
-                    status = t("File scaricati e verificati. Nessuna installazione eseguita.", "Files downloaded and verified. Nothing installed.");
+                    win.status = t("File scaricati e verificati. Nessuna installazione eseguita.", "Files downloaded and verified. Nothing installed.");
                     detail = JSON.stringify(result.download, null, 2);
                 } else
-                    status = result.items.length ? (offline ? t("Cache locale", "Local cache") : t("Catalogo aggiornato", "Catalog refreshed")) + "   ·   " + (result.last_sync || "").slice(0, 19).replace("T", " ") : t("Nessuna versione in questo canale. Prova Archivio.", "No release in this channel. Try Archive.");
+                    win.status = result.items.length ? (offline ? t("Cache locale", "Local cache") : t("Catalogo aggiornato", "Catalog refreshed")) + "   ·   " + (result.last_sync || "").slice(0, 19).replace("T", " ") : t("Nessuna versione in questo canale. Prova Archivio.", "No release in this channel. Try Archive.");
                 return;
             }
             if (op === "wsl") {
                 host = result;
                 failed = !result.ready;
-                status = result.ready ? t("Ambiente Linux pronto", "Linux environment ready") : result.state === "restart-required" ? t("Riavvia Windows e torna in Impostazioni.", "Restart Windows and return to Settings.") : result.blockers.join(" · ");
+                win.status = result.ready ? t("Ambiente Linux pronto", "Linux environment ready") : result.state === "restart-required" ? t("Riavvia Windows e torna in Impostazioni.", "Restart Windows and return to Settings.") : result.blockers.join(" · ");
                 detail = JSON.stringify(result, null, 2);
                 return;
             }
             if (op === "discover") {
                 found = result;
-                status = result.length ? t("Seleziona un annuncio e controlla il modello.", "Choose an announcement and check the model.") : t("Nessun annuncio compatibile. Puoi inserire l’indirizzo IP.", "No matching announcements. Enter an IP address.");
+                win.status = result.length ? t("Seleziona un annuncio e controlla il modello.", "Choose an announcement and check the model.") : t("Nessun annuncio compatibile. Puoi inserire l’indirizzo IP.", "No matching announcements. Enter an IP address.");
             }
             if (op === "folder") {
                 releaseData = result;
-                status = t("Kit e sorgenti verificati con il descrittore locale.", "Kit and sources checked against the local descriptor.");
+                win.status = t("Kit e sorgenti verificati con il descrittore locale.", "Kit and sources checked against the local descriptor.");
             }
             if (op === "quick") {
                 outputPath = result.folder;
-                status = t("File pronti. Apri la cartella e conserva una copia delle chiavi.", "Files ready. Open the folder and back up your keys.");
+                win.status = t("File pronti. Apri la cartella e conserva una copia delle chiavi.", "Files ready. Open the folder and back up your keys.");
                 detail = JSON.stringify(result.report, null, 2);
             }
             if (op === "disks") {
                 usb = result.filter(function (d) {
                     return d.bus === "USB" && d.size > 0 && d.serial && d.model && !d.blockers.includes("SYSTEM_DISK");
                 });
-                status = usb.length ? usb.map(diskText).join("\n") : t("Nessuna unità USB rilevata. Collegala e riprova.", "No USB drive detected. Connect one and retry.");
+                win.status = usb.length ? usb.map(diskText).join("\n") : t("Nessuna unità USB rilevata. Collegala e riprova.", "No USB drive detected. Connect one and retry.");
                 detail = JSON.stringify(usb, null, 2);
             }
             if (op === "configure") {
                 files = result;
-                status = t("Configurazione creata. Verifica gli input prima di preparare.", "Configuration created. Review inputs before preparing.");
+                win.status = t("Configurazione creata. Verifica gli input prima di preparare.", "Configuration created. Review inputs before preparing.");
                 detail = JSON.stringify(result, null, 2);
             }
             if (op === "inventory") {
                 device = result;
-                status = t("Inventario salvato sul PC", "Inventory saved locally");
+                win.status = t("Inventario salvato sul PC", "Inventory saved locally");
             }
             if (op === "host") {
                 host = result;
-                status = result.ready ? t("Strumenti rilevati", "Tools found") : result.blockers.join(" · ");
+                win.status = result.ready ? t("Strumenti rilevati", "Tools found") : result.blockers.join(" · ");
                 failed = !result.ready;
             }
             if (op === "catalog") {
                 catalog = result;
-                status = (demo ? t("Prova · ", "Test · ") : "") + (result.selected ? t("Manifest verificato", "Manifest verified") : t("Nessuna versione compatibile nel canale scelto", "No compatible release in this channel")) + " · " + result.files.length + t(" file scaricati", " files downloaded");
+                win.status = (demo ? t("Prova · ", "Test · ") : "") + (result.selected ? t("Manifest verificato", "Manifest verified") : t("Nessuna versione compatibile nel canale scelto", "No compatible release in this channel")) + " · " + result.files.length + t(" file scaricati", " files downloaded");
             }
             if (op === "plan") {
                 failed = true;
-                status = result.blockers.includes("MODEL") ? t("Identifica prima il NAS e verifica il modello.", "Identify the NAS and check its model first.") : t("La procedura richiede verifiche sul NAS. Consulta i passaggi prima di continuare.", "This procedure requires checks on the NAS. Review the steps before continuing.");
+                win.status = result.blockers.includes("MODEL") ? t("Identifica prima il NAS e verifica il modello.", "Identify the NAS and check its model first.") : t("La procedura richiede verifiche sul NAS. Consulta i passaggi prima di continuare.", "This procedure requires checks on the NAS. Review the steps before continuing.");
                 detail = result.blockers.join(" · ") + "\n\n" + result.steps.join(" → ");
             }
             if (op === "capture" || op === "verify" || op === "assembly" || op === "vault") {
                 detail = JSON.stringify(result, null, 2);
-                status = t("Operazione locale completata", "Local operation completed");
+                win.status = t("Operazione locale completata", "Local operation completed");
             }
         }
     }
@@ -704,7 +704,7 @@ ApplicationWindow {
                 preview = checked;
                 api.save("preview", checked);
                 catalog = {};
-                status = "";
+                win.status = "";
             }
         }
         CheckBox {
@@ -716,7 +716,7 @@ ApplicationWindow {
                 remote = {};
                 api.save("offline", checked);
                 catalog = {};
-                status = "";
+                win.status = "";
             }
         }
         CheckBox {
@@ -726,7 +726,7 @@ ApplicationWindow {
             onClicked: {
                 demo = checked;
                 catalog = {};
-                status = "";
+                win.status = "";
             }
         }
     }
@@ -817,9 +817,9 @@ ApplicationWindow {
                 Accessible.name: t("Versione", "Release")
                 onActivated: {
                     chosen = currentIndex;
-                    status = "";
-                    detail = "";
-                    remote = ({
+                    win.status = "";
+                    win.detail = "";
+                    win.remote = ({
                             items: remote.items,
                             last_sync: remote.last_sync
                         });
@@ -1020,7 +1020,7 @@ ApplicationWindow {
                         Accessible.name: names[4]
                         model: [t("Stato sconosciuto o nessun soccorso", "Unknown state or no rescue"), t("Revival attivo, torno alla root precedente", "Revival running, restore previous root"), t("Prova di avvio in sospeso", "Pending trial boot"), t("Root USB assente, soccorso disponibile", "Missing USB root, rescue available"), t("Problema con un’applicazione", "Application issue"), t("Voglio tornare a QTS", "Return to QTS")]
                         onActivated: {
-                            status = "";
+                            win.status = "";
                             detail = "";
                         }
                     }
@@ -1326,7 +1326,7 @@ ApplicationWindow {
                             onClicked: {
                                 easy.step--;
                                 review.checked = false;
-                                status = "";
+                                win.status = "";
                             }
                         }
                         Act {
@@ -1336,17 +1336,17 @@ ApplicationWindow {
                                 if (easy.step === 1) {
                                     if (!owner.text || panel.currentIndex === 0 || (updateMode ? !before.path : (!mac0.text || !mac1.text || !capacity.text))) {
                                         failed = true;
-                                        status = t("Completa i dati del NAS e del supporto.", "Complete NAS and media details.");
+                                        win.status = t("Completa i dati del NAS e del supporto.", "Complete NAS and media details.");
                                         return;
                                     }
                                     easy.step = 2;
-                                    status = "";
+                                    win.status = "";
                                     return;
                                 }
                                 const create = !updateMode && makeNew.checked;
                                 if (!review.checked || newSecret.text.length < 12 || (create ? newSecret.text !== confirmSecret.text : !existing.path)) {
                                     failed = true;
-                                    status = t("Controlla vault, passphrase e autorizzazione.", "Check vault, passphrase and consent.");
+                                    win.status = t("Controlla vault, passphrase e autorizzazione.", "Check vault, passphrase and consent.");
                                     return;
                                 }
                                 run("quick", {
@@ -1456,7 +1456,7 @@ ApplicationWindow {
                             onClicked: {
                                 if (!consent.checked || !config.text) {
                                     failed = true;
-                                    status = t("Seleziona e verifica la configurazione.", "Select and review the configuration.");
+                                    win.status = t("Seleziona e verifica la configurazione.", "Select and review the configuration.");
                                     return;
                                 }
                                 run("assembly", {
@@ -1602,7 +1602,7 @@ ApplicationWindow {
                         onClicked: {
                             device = {};
                             api.save("device", {});
-                            status = t("Inventario rimosso", "Inventory removed");
+                            win.status = t("Inventario rimosso", "Inventory removed");
                         }
                     }
                 }
@@ -1646,7 +1646,7 @@ ApplicationWindow {
             version.text = device.version || "";
             system.currentIndex = Math.max(0, system.find(device.system || "?"));
             found = [];
-            status = "";
+            win.status = "";
             modelInput.forceActiveFocus();
         }
         ColumnLayout {
@@ -1875,7 +1875,7 @@ ApplicationWindow {
         onAccepted: {
             failed = !api.exportReport(selectedFile, bodyText);
             overlayHelp.close();
-            status = failed ? t("Scegli un nuovo file JSON.", "Choose a new JSON file.") : t("Diagnostica salvata", "Diagnostics saved");
+            win.status = failed ? t("Scegli un nuovo file JSON.", "Choose a new JSON file.") : t("Diagnostica salvata", "Diagnostics saved");
         }
     }
 }
