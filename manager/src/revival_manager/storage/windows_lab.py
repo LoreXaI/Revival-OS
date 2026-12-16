@@ -24,7 +24,8 @@ def _select(serial: str, capacity: int):
     if not re.fullmatch(r"[a-zA-Z0-9._-]{1,128}", serial):
         raise StorageError("Invalid USB serial")
     matches = [
-        row for row in _snapshot()
+        row
+        for row in _snapshot()
         if (row.get("serial") or "").strip().casefold() == serial.casefold()
     ]
     if len(matches) != 1:
@@ -32,20 +33,35 @@ def _select(serial: str, capacity: int):
     row = matches[0]
     disk = _disk(row)
     number = row.get("number")
-    if (type(number) is not int or number <= 0 or not (row.get("uid") or "").strip()
-            or row.get("available") is not True or row.get("raw") is not True
-            or disk.blockers != ("PHYSICAL_IO_UNQUALIFIED",)
-            or disk.serial != serial or disk.size != capacity):
-        raise StorageError("Requires a healthy, empty, unmounted USB of exact image size")
+    if (
+        type(number) is not int
+        or number <= 0
+        or not (row.get("uid") or "").strip()
+        or row.get("available") is not True
+        or row.get("raw") is not True
+        or disk.blockers != ("PHYSICAL_IO_UNQUALIFIED",)
+        or disk.serial != serial
+        or disk.size != capacity
+    ):
+        raise StorageError(
+            "Requires a healthy, empty, unmounted USB of exact image size"
+        )
     return disk, number, row["uid"]
 
 
 def _identity(device: NativeDisk, selected):
     disk, number, _ = selected
     identity = device.identity()
-    if (identity.number != number or identity.flags & 3 or not any(identity.guid)
-            or identity.bus != 7 or not identity.removable or identity.serial != disk.serial
-            or identity.sector != 512 or identity.capacity != disk.size):
+    if (
+        identity.number != number
+        or identity.flags & 3
+        or not any(identity.guid)
+        or identity.bus != 7
+        or not identity.removable
+        or identity.serial != disk.serial
+        or identity.sector != 512
+        or identity.capacity != disk.size
+    ):
         raise StorageError("Native USB identity mismatch")
     return identity, device.change_count()
 
@@ -101,23 +117,33 @@ def _run(device, selected, image: Path, expected: str, backup: Path) -> dict:
             if _stream(source) != expected or source.tell() != disk.size:
                 raise StorageError("Image preflight failed")
             source.seek(0)
-            if (_transfer(device, disk.size) != original
-                    or _select(disk.serial, disk.size) != selected
-                    or _identity(device, selected) != identity):
+            if (
+                _transfer(device, disk.size) != original
+                or _select(disk.serial, disk.size) != selected
+                or _identity(device, selected) != identity
+            ):
                 raise StorageError("USB changed since backup")
             writing = True
             if _transfer(device, disk.size, source=source) != expected:
                 raise StorageError("Image changed during write")
         device.flush()
-        if (_transfer(device, disk.size) != expected
-                or _identity(device, selected) != identity):
+        if (
+            _transfer(device, disk.size) != expected
+            or _identity(device, selected) != identity
+        ):
             raise StorageError("USB readback failed")
     except BaseException as error:
         if not writing:
             raise
-        raise StorageError("RECOVERY_REQUIRED. Do not retry. Inspect media independently.") from error
-    return {"scope": "windows-usb-lab", "bytes": disk.size,
-            "backup_sha256": original, "readback_sha256": expected}
+        raise StorageError(
+            "RECOVERY_REQUIRED. Do not retry. Inspect media independently."
+        ) from error
+    return {
+        "scope": "windows-usb-lab",
+        "bytes": disk.size,
+        "backup_sha256": original,
+        "readback_sha256": expected,
+    }
 
 
 def _stage(assembly: Path, output: Path, expected: str):
@@ -126,11 +152,15 @@ def _stage(assembly: Path, output: Path, expected: str):
         if os.fstat(stream.fileno()).st_size > 1 << 20:
             raise StorageError("Oversized kit report")
         report = json.load(stream)
-    if (not isinstance(report, dict) or report.get("contract") != 1
-            or report.get("profile") != "ts419pplus" or report.get("mode") != "standard"
-            or report.get("scope") != "offline-assembly"
-            or not isinstance(report.get("outputs"), dict)
-            or report["outputs"].get("usb/usb.img") != expected):
+    if (
+        not isinstance(report, dict)
+        or report.get("contract") != 1
+        or report.get("profile") != "ts419pplus"
+        or report.get("mode") != "standard"
+        or report.get("scope") != "offline-assembly"
+        or not isinstance(report.get("outputs"), dict)
+        or report["outputs"].get("usb/usb.img") != expected
+    ):
         raise StorageError("Requires a standard Manager USB assembly")
     verify(assembly / "assembly.json", report["outputs"].get("usb/assembly.json"))
     return simulate(assembly, output, expected)
@@ -143,8 +173,12 @@ def main() -> None:
     parser.add_argument("--serial", required=True)
     parser.add_argument("--sha256", required=True)
     args = parser.parse_args()
-    if (sys.platform != "win32" or platform.machine().lower() not in ("amd64", "x86_64")
-            or not sys.stdin.isatty() or not sys.stdout.isatty()):
+    if (
+        sys.platform != "win32"
+        or platform.machine().lower() not in ("amd64", "x86_64")
+        or not sys.stdin.isatty()
+        or not sys.stdout.isatty()
+    ):
         parser.error("Requires interactive x86-64 Windows")
     try:
         _local(args.backup)

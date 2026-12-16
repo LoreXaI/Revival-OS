@@ -1,10 +1,10 @@
 """Small synchronous Win32 disk interface. No drive letters or arbitrary device paths."""
 
 import ctypes as c
-from ctypes import wintypes as w
-from dataclasses import dataclass
 import struct
 import sys
+from ctypes import wintypes as w
+from dataclasses import dataclass
 
 from .images import StorageError
 
@@ -25,9 +25,15 @@ def _decode(device: bytes, descriptor: bytes, geometry: bytes) -> Identity:
     """Parse the returned bytes, rejecting truncated or ambiguous device records."""
     if len(device) < 40 or len(descriptor) < 36 or len(geometry) < 32:
         raise StorageError("Incomplete Win32 storage data")
-    version, size, flags, kind, number, guid, part = struct.unpack_from("<5I16sI", device)
-    if (version != 40 or not 40 <= size <= len(device) or kind != 7
-            or part not in (0, 0xFFFFFFFF)):
+    version, size, flags, kind, number, guid, part = struct.unpack_from(
+        "<5I16sI", device
+    )
+    if (
+        version != 40
+        or not 40 <= size <= len(device)
+        or kind != 7
+        or part not in (0, 0xFFFFFFFF)
+    ):
         raise StorageError("Expected a whole disk")
     length = struct.unpack_from("<I", descriptor, 4)[0]
     offset, bus = struct.unpack_from("<II", descriptor, 24)
@@ -39,7 +45,9 @@ def _decode(device: bytes, descriptor: bytes, geometry: bytes) -> Identity:
             raise StorageError("Invalid serial descriptor")
         serial = descriptor[offset:length].split(b"\0", 1)[0].decode("ascii").strip()
     sector, capacity = struct.unpack_from("<IQ", geometry, 20)
-    return Identity(number, guid, flags, bus, descriptor[10] == 1, serial, capacity, sector)
+    return Identity(
+        number, guid, flags, bus, descriptor[10] == 1, serial, capacity, sector
+    )
 
 
 class NativeDisk:
@@ -51,8 +59,25 @@ class NativeDisk:
         self.number = number
         self.api = c.WinDLL("kernel32", use_last_error=True)
         for name, result, arguments in (
-            ("CreateFileW", w.HANDLE, (w.LPCWSTR, w.DWORD, w.DWORD, w.LPVOID, w.DWORD, w.DWORD, w.HANDLE)),
-            ("DeviceIoControl", w.BOOL, (w.HANDLE, w.DWORD, w.LPVOID, w.DWORD, w.LPVOID, w.DWORD, w.LPDWORD, w.LPVOID)),
+            (
+                "CreateFileW",
+                w.HANDLE,
+                (w.LPCWSTR, w.DWORD, w.DWORD, w.LPVOID, w.DWORD, w.DWORD, w.HANDLE),
+            ),
+            (
+                "DeviceIoControl",
+                w.BOOL,
+                (
+                    w.HANDLE,
+                    w.DWORD,
+                    w.LPVOID,
+                    w.DWORD,
+                    w.LPVOID,
+                    w.DWORD,
+                    w.LPDWORD,
+                    w.LPVOID,
+                ),
+            ),
             ("SetFilePointerEx", w.BOOL, (w.HANDLE, c.c_longlong, w.LPVOID, w.DWORD)),
             ("ReadFile", w.BOOL, (w.HANDLE, w.LPVOID, w.DWORD, w.LPDWORD, w.LPVOID)),
             ("WriteFile", w.BOOL, (w.HANDLE, w.LPVOID, w.DWORD, w.LPDWORD, w.LPVOID)),
@@ -80,10 +105,17 @@ class NativeDisk:
         data = c.create_string_buffer(size) if size else None
         count = w.DWORD()
         if not self.api.DeviceIoControl(
-            self.handle, code, payload, len(payload or b""), data, size, c.byref(count), None
+            self.handle,
+            code,
+            payload,
+            len(payload or b""),
+            data,
+            size,
+            c.byref(count),
+            None,
         ):
             raise c.WinError(c.get_last_error())
-        return data.raw[:count.value] if data is not None else b""
+        return data.raw[: count.value] if data is not None else b""
 
     def identity(self) -> Identity:
         # Windows SDK winioctl.h, STORAGE_GET_DEVICE_NUMBER_EX,

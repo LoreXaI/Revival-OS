@@ -29,3 +29,9 @@ The Windows job uses an isolated hosted runner. It installs the unsigned candida
 ## Redistribution checks
 
 The application directory includes the project license, `notices/Python.txt`, `notices/Qt.txt`, the GNU LGPL v3, available dependency notices and wheel SPDX inventories. Qt remains dynamically loaded in `_internal`. Before public distribution, review every shipped library, preserve applicable third-party notices and arrange access to corresponding source and build instructions for the exact distributed versions. The wheel inventories describe their upstream packages and may include components outside the frozen bundle. See [project notices](../../THIRD_PARTY_NOTICES.md), [Qt licensing guidance](https://www.qt.io/development/open-source-lgpl-obligations) and [Qt third-party licenses](https://doc.qt.io/qt-6/licenses-used-in-qt.html).
+
+## Scrittura USB sperimentale
+
+Il comando separato `python -m revival_manager.storage.windows_lab --help` è riservato al banco autorizzato. Il desktop resta senza privilegi elevati. Per la prova servono una preparazione standard verificata, la cartella `output/usb`, il rapporto `output/report.json`, l’impronta approvata, il seriale esatto e una nuova destinazione di backup. Il supporto deve essere rimovibile, senza partizioni e interamente a zero. La conferma riguarda la sovrascrittura dell’intero dispositivo. Sono esclusi i supporti in servizio e i dischi dati.
+
+La rilettura verifica i byte scritti. In caso di interruzione, errore o assenza della ricevuta finale conservare il backup e controllare il supporto separatamente prima di qualsiasi altra operazione. Nessun tentativo automatico. Le [prove del backend](adr/storage.md#windows-lab-boundary) distinguono i test sintetici e il VHDX dalle prove fisiche ancora necessarie.
