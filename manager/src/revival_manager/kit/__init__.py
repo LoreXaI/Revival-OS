@@ -111,7 +111,10 @@ def run_config(
         recipe = _catalog(config)
     if os.name == "nt":
         from ..platform.bridge import windows_prepare
-        return windows_prepare(recipe, local("output"), mode, target, password, progress)
+
+        return windows_prepare(
+            recipe, local("output"), mode, target, password, progress
+        )
     return prepare(recipe, local("output"), mode, target, password, progress=progress)
 
 
@@ -143,6 +146,7 @@ def _import(args):
 
 def add_commands(subparsers):
     from ..platform.wsl import add_command
+
     add_command(subparsers)
     env = subparsers.add_parser("environment", help="Controlla strumenti e spazio")
     env.add_argument("--workspace", type=Path, default=Path.cwd())

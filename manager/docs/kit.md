@@ -24,7 +24,28 @@ For updates choose `update`, supply `before` (verified full USB image) and `roll
 
 Set `mode` to `developer` and keep `contract`, `source`, `source_sha256`, `commit` and `output`. Add `--allow-build`. Without extra inputs this invokes the tagged `kit/build-root.py` which runs Buildroot for the services base and downloads build dependencies. For the integrated template supply `prepared` and `prepared_sha256` for a tar of the [prepared ARM inputs](../../docs/releases/preview-build-inputs.md) rooted at their top-level directories. This invokes the release's `kit/build-preview-template.sh`. The archive must be relocatable, under 8 GiB expanded, with no escaping links, hard links or device nodes. Only direct internal links to files are supported. Preparing the separate ARM overlays and toolchains from source remains manual. Neither developer recipe was qualified in this run.
 
-Source and binary archives have independent 512 MiB staging limits. Local sources must carry the Git archive PAX commit. Binary kits must declare the same source commit and contain internal checksums. An authenticated catalog would instead resolve recipe `ts419pplus-kit-v1`, source and kit assets through the official catalog. That path remains blocked pending an approved root and compatible publication. Windows only checks WSL availability and dedicated distribution version. Linux jobs, WSL transfer and physical media remain unqualified on Windows.
+Source and binary archives have independent 512 MiB staging limits. Local sources must carry the Git archive PAX commit. Binary kits must declare the same source commit and contain internal checksums. An authenticated catalog would instead resolve recipe `ts419pplus-kit-v1`, source and kit assets through the official catalog. That path remains blocked pending an approved root and compatible publication. Windows delegates Linux preparation to the dedicated WSL 2 environment below. Windows execution and physical media still require separate qualification.
+
+## Windows x86-64 · WSL 2
+
+**Italiano.** Serve un PC con virtualizzazione abilitata e spazio sia sul volume di sistema sia nella cartella privata di destinazione. Controllare l’ambiente. Se WSL è assente, autorizzare l’attivazione e riavviare se richiesto. Con WSL disponibile autorizzare la configurazione online. Se il PC è gestito o la virtualizzazione è disattivata, seguire la [guida Ubuntu per WSL](https://documentation.ubuntu.com/wsl/latest/howto/install-ubuntu-wsl2/) prima di riprovare. Non avviare tutto il Manager come amministratore.
+
+La configurazione importa Ubuntu Base in una distribuzione dedicata chiamata `Revival-Manager`. Non riutilizza distribuzioni personali. La prima importazione richiede almeno 4 GiB liberi sul volume del profilo Windows. La compilazione richiede spazio ulteriore. Se si interrompe l’installazione dei pacchetti, rilanciare la configurazione. Se esiste già una distribuzione omonima non riconosciuta, fermarsi e verificarne la provenienza. Non eliminarla. Dopo la configurazione gli stessi percorsi guidati e JSON usano automaticamente WSL. Per le immagini private scegliere una cartella Windows accessibile al solo proprietario. Mantenere anche una copia protetta del vault e della chiave SSH cifrata. La preparazione dei file non scrive sulla chiavetta.
+
+**English.** Enable hardware virtualization. [Microsoft’s WSL setup](https://learn.microsoft.com/windows/wsl/basic-commands) may require administrative consent and a reboot. Only run the enable step if needed. Run setup with network access after WSL is available. The equivalent CLI commands are
+
+```powershell
+revival-manager.exe environment
+revival-manager.exe wsl enable --consent
+# Restart if requested, then continue
+revival-manager.exe wsl setup --consent
+revival-manager.exe environment --mode standard
+revival-manager.exe kit kit-example.json --trust-local-code --offline
+```
+
+Setup downloads [Ubuntu Base 24.04.5 amd64](https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/release/) over HTTPS. The embedded [SHA-256](https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/release/SHA256SUMS) is `e77b6f10c2590cef872b33ee9f635a0e3fd1f57fb074c0e52b5c7f56147a0c86`. Only after verification does it [import a dedicated distro](https://learn.microsoft.com/windows/wsl/use-custom-distro) into `%LOCALAPPDATA%\RevivalManager\WSL\system`. The WSL 2 registration path and local import record must match. Setup uses guest root for APT and account provisioning. Ubuntu package versions follow the signed Noble repositories at setup time. Retry setup after a package failure. An occupied location, unrecognized instance or wrong WSL version stops setup. No automatic removal, reset or conversion occurs.
+
+Each job uses the unprivileged Linux account `revival`, a private Linux filesystem directory and the same adapter modules shipped with the desktop. Windows paths stay on the host. The private process pipes carry the job, passphrase, encrypted vault and files. Only invoke reviewed kit code. Treat the guest as trusted local software. Standard and update work offline with local inputs. Developer mode follows the network policy above. Leave space on both volumes for the input copies, assembly and output staging. The guest verifies incoming digests. Windows checks output names, lengths, SHA-256 and the kit report before publishing the new directory. No USB forwarding or physical device access is needed. An interrupted guest may retain private working files under `/home/revival/.manager-*`. Protect the distribution and personal outputs.
 
 ## Reproduction and evidence
 
@@ -34,4 +55,9 @@ On Ubuntu 26.04.1 x86-64, Manager Python 3.12.14, kit Python 3.14.4, device-tree
 REVIVAL_TEST_PREVIEW_2=/private/fixtures python -m pytest -q manager/tests/test_kit.py
 ```
 
-All nine cases passed, including a real preparation and signing cycle. The standalone kit and adapter produced the same platform, kernel release, partition offsets and sizes. The kernel SHA-256 matched exactly. Fresh UUIDs and GPT identifiers change image digests. Both paths passed kit readback and rescue audits. With the identical candidate, rollback, USB and keys, direct signing and Manager signing produced byte-identical release JSON, signature, SWU and checksums. The tagged standalone tests for assemble-usb, sign-update and preflight-nor also passed. No device, project keys, firmware checkout changes or production owner identities were involved. This evidence covers host orchestration only.
+All nine direct adapter cases passed, including a real preparation and signing cycle. The standalone kit and adapter produced the same platform, kernel release, partition offsets and sizes. The kernel SHA-256 matched exactly. Fresh UUIDs and GPT identifiers change image digests. Both paths passed kit readback and rescue audits. With the identical candidate, rollback, USB and keys, direct signing and Manager signing produced byte-identical release JSON, signature, SWU and checksums. The tagged standalone tests for assemble-usb, sign-update and preflight-nor also passed. No device, project keys, firmware checkout changes or production owner identities were involved. This evidence covers host orchestration only.
+
+
+### WSL bridge checks
+
+Run the same command with `manager/tests/kit/test_wsl.py` as the test path. The default tests simulate consent, installation, retry, an existing unrelated instance, digest failures, unsafe paths and truncated transfers. With the opt-in archives and Dropbear key generator on Linux, a separate real subprocess uses the same guest entry point, synthetic identities, USB assembly, automatic p1 extraction, signing and checked transfer to a directory with spaces and Unicode. Only the WSL executable and registration check are replaced in that test. The Ubuntu archive digest was also independently checked. Windows setup, guest package installation and execution through real WSL 2 still require Windows testing.

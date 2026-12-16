@@ -86,6 +86,7 @@ def inspect_host(
             blockers.append("KIT_PYTHON_312_REQUIRED")
     elif backend == "wsl2":
         from .wsl import probe
+
         guest = probe(mode, required_bytes)
         blockers.extend(guest["blockers"])
         tools.update(guest["tools"])

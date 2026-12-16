@@ -1,6 +1,41 @@
 # Catalog v1 and distribution trust
 
-**Status** — Implemented and tested with synthetic data. Project enrollment, online publication and physical qualification remain pending. The Manager contains no official bootstrap, project signing key, executable fixture or firmware. Its official mode stops with `no-project-root`. Desktop and NAS release processes remain independent.
+**Status** — Public GitHub discovery and digest-pinned export tested on the published release set. TUF verification tested with synthetic data. Project enrollment, TUF publication and physical qualification remain pending. The Manager contains no official bootstrap, project signing key, executable fixture or firmware. The TUF command stops with `no-project-root` unless using the demonstration. Desktop and NAS release processes remain independent.
+
+## Public GitHub downloads
+
+The desktop and `releases` command query [the project releases](https://github.com/LoreXaI/Revival-OS/releases) and [tag commits](https://api.github.com/repos/LoreXaI/Revival-OS/tags). The Manager does not run or install downloads. It can export the [reviewed baseline](../../src/revival_manager/catalog/public-pins.json) to a fresh folder inside a chosen existing directory. An approved TUF root is still required for the separate authenticated workflow.
+
+| Channel | Results for the selected type |
+|---|---|
+| stable | All GitHub releases outside the prerelease channel, newest first |
+| latest | Most recently published release, potentially a preview |
+| experimental | Prereleases, newest first |
+| archive | All published releases, including previews |
+
+The default CLI channel is stable. Select Manager separately with `--kind manager`. For example, from a shell in an existing downloads folder use the following commands.
+
+```sh
+revival-manager releases --channel latest
+revival-manager releases --channel archive --kind manager
+revival-manager releases --channel stable --tag v1.90 --destination "$PWD"
+revival-manager releases --channel experimental --tag v1.0-rc25-preview.2 --destination "$PWD"
+revival-manager releases --channel stable --tag v1.90 --asset source.tar.gz --destination "$PWD" --offline
+```
+
+Omit `--asset` to fetch the complete selected release. Supplying an exact filename fetches one asset. The synthetic filename `source.tar.gz` selects the GitHub-generated source archive addressed by the full commit. The resulting `source.tar` removes GitHub's wrapping directory, retains the PAX commit, and has its own SHA-256 in any generated descriptor. Tar serialization differs from a local Git archive. Keep the matching descriptor alongside the output.
+
+| Baseline reviewed on 16 December 2026 | Contents and limits |
+|---|---|
+| [1.90](https://github.com/LoreXaI/Revival-OS/releases/tag/v1.90) | Source and Italian wiki ZIP. The generated developer descriptor requires separate consent for a source build. No ready-to-install kit was published. |
+| [Firmware preview 2](https://github.com/LoreXaI/Revival-OS/releases/tag/v1.0-rc25-preview.2) | Source, provisioning kit, source supplement and checksums. The full download adds a standard descriptor. Supply the actual device identity and inventory through the guided workflow. See preview 1 for inherited sources. |
+| [Firmware preview 1](https://github.com/LoreXaI/Revival-OS/releases/tag/v1.0-rc25-preview.1) | Source, provisioning kit, corresponding sources and checksums. Export only. The large source supplement alone is 695,639,650 bytes. |
+| [RC25](https://github.com/LoreXaI/Revival-OS/releases/tag/v1.0-rc25) | Historical source only |
+| [Manager 0.1.0](https://github.com/LoreXaI/Revival-OS/releases/tag/manager-v0.1.0) | Desktop preview source, Debian package, Python wheel, source distribution and checksums |
+
+**Trust boundary.** GitHub supplies the listing and release notes. The label stable describes the publication channel. It makes no claim about hardware qualification. The Manager contains a snapshot of release IDs, tag commits, channel flags, asset names, lengths and SHA-256 hashes reviewed for the above inputs. This integrity check relies on the Manager distribution itself. It supplies neither a project signature nor protection against a frozen index. Each listing must match the complete pinned set before export. Unknown or modified releases remain view-only. A changed GitHub archive encoding will fail closed until reviewed. A cached index can miss withdrawals. Use `--offline` only with a previously synchronized index and previously downloaded files.
+
+**Validation.** Linux with Python 3.12.17 was used to query GitHub, download all eleven uploaded assets and five source archives, and check each asset against the API digest. Where published, the release checksum files also matched. For each commit the original and rewritten archives matched the local Git archive by paths, member types, modes, link targets and file contents. All five exports succeeded offline from the verified bytes. The kit unpacker accepted both generated source descriptors and the guided inspector accepted the preview 2 folder. This exercise did not build firmware, execute a downloaded program or touch a NAS. Run `python -m pytest -q tests/unit/test_public_catalog.py` for repeatable network-free coverage of selection, cache use, altered assets, changed releases, arbitrary download URLs and missing pins.
 
 ## Decision and evidence
 
@@ -52,7 +87,7 @@ The helper checks the tag against commit `d633b8b9388d798132407d3263877e02d12adc
 * Client-side validation rejects ambiguous JSON, inconsistent tags and commits, cyclic or missing asset dependencies, incompatible contracts during selection and unrecognized fields. Remote strings are data. A verified file in cache confers no authority to run it.
 * Each refresh pins `catalog.json` through TUF and checks its revision against the previous successful sync. Keep the metadata directory, root history and sync record private and persistent. Preserve them during blob cleanup. Local state deletion loses rollback history. The client assumes a reliable host clock and protected application files.
 * Files are streamed to temporary siblings and atomically replaced on successful size and digest checks. Cached files undergo full rehashing. Metadata and demo caches are separate. A failed refresh never silently selects an older release. An interrupted metadata update may require a new synchronization before offline use. Offline use cannot learn about newer withdrawals and stops at expiry. Keep separate recovery media and backups.
-* The transport uses the fixed official GitHub release path and constrained HTTPS redirects. It sends no access tokens. Rate limits or access denial return `access-limited`. Retry after access is available or explicitly request offline mode. The test transport models GitHub redirects. Live asset hosting still requires validation.
+* The transport uses the fixed official GitHub release path and constrained HTTPS redirects. It sends no access tokens. Rate limits or access denial return `access-limited`. Retry after access is available or explicitly request offline mode. The public download path was exercised against live GitHub redirects. TUF metadata hosting still requires validation.
 
 ## Proposed publication sequence, pending authorization
 

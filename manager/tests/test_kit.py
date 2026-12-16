@@ -112,6 +112,9 @@ def test_commit_binding_and_local_consent(tmp_path):
 
 
 def test_wsl_probe_is_read_only_and_blocks_unqualified_runtime(tmp_path, monkeypatch):
+    from revival_manager.platform import wsl
+
+    monkeypatch.setattr(wsl, "_owned", lambda: False)
     monkeypatch.setattr(platform.platform, "system", lambda: "Windows")
     monkeypatch.setenv("SystemRoot", str(tmp_path))
     assert "WSL_MISSING" in platform.inspect_host(tmp_path)["blockers"]

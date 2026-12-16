@@ -16,8 +16,12 @@ def check_package(root: Path, work: Path) -> None:
     assert (root / "VERSION").read_text(encoding="ascii") == version
     assert (root / "notices/Qt.txt").is_file()
     assert (root / "notices/LGPL-3.0.txt").is_file()
-    for module in ("kit", "platform", "device", "secrets"):
-        assert (root / "_internal/revival_manager" / module / "__init__.py").is_file()
+    for module in ("kit", "platform", "device", "secrets", "profiles"):
+        sources = Path("src/revival_manager") / module
+        for source in sources.glob("*.json" if module == "profiles" else "*.py"):
+            frozen = root / "_internal/revival_manager" / module / source.name
+            assert frozen.read_bytes() == source.read_bytes(), source
+
     exe = root / (
         "revival-manager.exe" if sys.platform == "win32" else "revival-manager"
     )

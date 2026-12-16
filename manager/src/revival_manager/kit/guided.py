@@ -22,6 +22,7 @@ def new_identity(folder, device, password):
         raise ValueError("VAULT_PASSPHRASE_TOO_SHORT")
     if os.name == "nt":
         from ..platform.bridge import windows_identity
+
         return windows_identity(folder, device, password)
     if os.name != "posix" or os.geteuid() == 0:
         raise ValueError("VAULT_LINUX_REQUIRED")
@@ -152,12 +153,12 @@ def configure(params, password):
                 f.write(f"[eth{i}]\naddress={mac}\nPHYAD: {i}\n")
     with (target / "kit.json").open("x", encoding="utf8") as f:
         json.dump(config, f, indent=2)
-    return dict(
-        config=str(target / "kit.json"),
-        commit=config["commit"],
-        device=device,
-        new_identity=create,
-    )
+    return {
+        "config": str(target / "kit.json"),
+        "commit": config["commit"],
+        "device": device,
+        "new_identity": create,
+    }
 
 
 def inspect_folder(folder: Path):
@@ -185,12 +186,12 @@ def inspect_folder(folder: Path):
             or digest(file) != data[role + "_sha256"]
         ):
             raise ValueError("KIT_DIGEST_MISMATCH")
-    return dict(
-        folder=str(folder),
-        commit=data["commit"],
-        descriptor_hash=digest(descriptor),
-        kernel=data["kernel_release"],
-    )
+    return {
+        "folder": str(folder),
+        "commit": data["commit"],
+        "descriptor_hash": digest(descriptor),
+        "kernel": data["kernel_release"],
+    }
 
 
 def quick(params, password, progress, on_created=lambda folder: None):
@@ -213,7 +214,11 @@ def quick(params, password, progress, on_created=lambda folder: None):
         raise ValueError("KIT_FOLDER_REQUIRED")
     size = int(params.get("bytes") or 0) if mode == "standard" else 0
     host = inspect_host(parent, mode, (2 << 30) + size)
-    if params.get("create") and os.name != "nt" and not shutil.which("dropbearkey", path=linux_path()):
+    if (
+        params.get("create")
+        and os.name != "nt"
+        and not shutil.which("dropbearkey", path=linux_path())
+    ):
         host["blockers"].append("MISSING_dropbearkey")
     if host["blockers"]:
         raise ValueError("KIT_HOST " + ",".join(host["blockers"]))

@@ -126,6 +126,7 @@ ApplicationWindow {
             if (op === "releases") {
                 remote = result;
                 if (result.download) {
+                    chosen = result.items.findIndex(r => r.tag === result.download.tag);
                     status = t("File scaricati e verificati. Nessuna installazione eseguita.", "Files downloaded and verified. Nothing installed.");
                     detail = JSON.stringify(result.download, null, 2);
                 } else
