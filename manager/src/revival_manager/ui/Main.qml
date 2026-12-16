@@ -1,0 +1,1659 @@
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+import QtQuick.Dialogs
+
+ApplicationWindow {
+    id: win
+    visible: true
+    width: 1200
+    height: 790
+    minimumWidth: 1024
+    minimumHeight: 700
+    title: "Revival OS Manager"
+    color: "#f5f7f9"
+    font.pixelSize: 15
+    readonly property color ink: "#24343e"
+    readonly property color muted: "#51656f"
+    readonly property color teal: "#216f6c"
+    readonly property color line: "#d8e2e5"
+    property bool en: api?.read("en", false) || false
+    function t(it, eng) {
+        return en ? eng : it;
+    }
+    property int page: 0
+    property var device: api?.read("device", {}) || {}
+    property var events: api?.history() || []
+    property var host: ({})
+    property var catalog: ({})
+    property var files: ({})
+    property bool busy: false
+    property string status: ""
+    property bool failed: false
+    property string detail: ""
+    property string topic: ""
+    property string bodyText: ""
+    property string action: ""
+    property bool preview: api?.read("preview", false) || false
+    property bool offline: api?.read("offline", false) || false
+    property bool demo: false
+    property var names: [t("Panoramica", "Overview"), t("Prima installazione", "First installation"), t("Aggiornamenti", "Updates"), t("Pacchetti", "Packages"), t("Ripristino", "Recovery"), t("Build e firma", "Build and signing"), t("Registro attività", "Activity log"), t("Impostazioni", "Settings")]
+    property var help: [t("L’inventario manuale salva il modello e l’indirizzo solo su questo PC. Non apre una sessione e non conferma lo stato dei dischi.", "Manual inventory stores the model and address on this computer. It does not open a session or verify disks."), t("Il supporto USB contiene la root p1 e lo stato p2. Conserva una copia separata dei dati SATA. L’installazione persistente richiede una coppia kernel e RootFS1 verificata.", "USB holds root p1 and state p2. Back up SATA data separately. Persistent installation requires a verified kernel and RootFS1 pair."), t("La firma del progetto autentica la distribuzione. Una preview richiede adesione esplicita. Il bundle root non aggiorna kernel e soccorso. Il NAS verifica la firma del proprietario.", "Project signatures authenticate distribution. Previews require opt-in. A root bundle leaves kernel and rescue untouched. The NAS checks the owner signature."), t("Il gestore residente verifica firma, ABI e dipendenze del pacchetto. Dopo il cambio versione controlla servizio, dati e sessioni.", "The resident manager checks signature, ABI and dependencies. Check service, data and sessions after switching versions."), t("Il rollback della root riguarda p1. Il soccorso richiede kernel e RootFS1 funzionanti. Il recupero QTS dipende dal loader e non garantisce il recupero dei dati.", "Root rollback affects p1. Rescue requires a working kernel and RootFS1. QTS recovery depends on the loader and cannot guarantee data recovery."), t("Standard usa il template. Sviluppatore ricompila dai sorgenti esatti. Il vault protegge le chiavi del NAS. Conserva password e backup separati. Esegui solo kit che hai controllato.", "Standard uses a template. Developer rebuilds exact sources. The vault protects NAS keys. Store passwords and backups separately. Run only reviewed kits."), t("Completato riguarda la singola attività locale. Dopo un’interruzione controlla i file prima di riprovare. L’esportazione esclude percorsi, IP e chiavi.", "Completed refers to the local task only. Check files after interruption before retrying. Export omits paths, IPs and keys."), t("Offline usa la cache locale e continua a verificare firme e scadenze. Le prove usano una radice separata e dati sintetici.", "Offline mode uses cached files and still checks signatures and expiry. Tests use synthetic data and a separate root.")]
+    function show(title, text) {
+        topic = title;
+        bodyText = text;
+        overlayHelp.open();
+    }
+    function go(i) {
+        if (!busy) {
+            page = i;
+            status = "";
+            detail = "";
+            scroll.contentItem.contentY = 0;
+        }
+    }
+    function run(op, args) {
+        if (!busy) {
+            busy = true;
+            failed = false;
+            status = "";
+            detail = "";
+            scroll.contentItem.contentY = 0;
+            action = op;
+            api.run(op, args);
+        }
+    }
+    function inspectPlan(name) {
+        run("plan", {
+            operation: name
+        });
+    }
+    function syncCatalog(download) {
+        catalog = {};
+        run("catalog", {
+            demo: demo,
+            offline: offline,
+            preview: preview,
+            download: download
+        });
+    }
+    Connections {
+        target: api
+        function onStep(step) {
+            action = step;
+        }
+        function onFinished(op, result, error) {
+            busy = false;
+            events = api?.history() || [];
+            failed = error !== "";
+            if (op === "quick")
+                outputPath = api.read("lastFolder", "");
+            if (failed) {
+                detail = error;
+                if (error === "KIT_MODEL_MISMATCH") {
+                    status = t("Il NAS selezionato non è supportato. Controlla il modello in Panoramica.", "The selected NAS is unsupported. Check its model in Overview.");
+                    return;
+                }
+                if (error.startsWith("KIT_HOST")) {
+                    status = t("Mancano strumenti sul PC. Apri i dettagli per vedere quali.", "Required tools are missing. See details.");
+                    return;
+                }
+                const reasons = {
+                    KIT_FOLDER_REQUIRED: t("Scegli la cartella della release che contiene kit.json.", "Select the release folder containing kit.json."),
+                    KIT_MAC_INVALID: t("Inserisci due MAC diversi, nel formato 00:11:22:33:44:55.", "Enter two different MAC addresses such as 00:11:22:33:44:55."),
+                    KIT_DIGEST_MISMATCH: t("Gli archivi non corrispondono alla release. Recupera una copia integra.", "The archives do not match the release. Obtain an intact copy."),
+                    VAULT_UNLOCK_FAILED: t("Verifica nome del NAS, passphrase e vault.", "Check NAS name, passphrase and vault."),
+                    KIT_IDENTITY_MISMATCH: t("Le chiavi non corrispondono alla copia USB. Usa il vault originale.", "Keys differ from the USB copy. Use the original vault."),
+                    KIT_SIZE_INVALID: t("Controlla la capacità esatta in byte.", "Check the exact capacity in bytes.")
+                };
+                if (reasons[error]) {
+                    status = reasons[error];
+                    return;
+                }
+                if (op === "quick" && outputPath) {
+                    status = t("Preparazione interrotta. Apri l’ultima cartella e controlla se contiene le nuove chiavi prima di riprovare.", "Preparation stopped. Check the last folder for new keys before retrying.");
+                    return;
+                }
+                status = error + " · " + (error === "no-project-root" ? t("Radice ufficiale assente. Usa il catalogo di prova o il kit locale.", "Official root missing. Use the test catalog or a local kit.") : op === "inventory" ? t("Controlla modello, versione e indirizzo IPv4 privato.", "Check model, version and private IPv4 address.") : t("Controlla gli input e riprova. Consulta il registro.", "Check inputs and retry. See activity log."));
+                return;
+            }
+            status = t("Controllo locale completato", "Local check complete");
+            if (op === "discover") {
+                found = result;
+                status = result.length ? t("Seleziona un annuncio e controlla il modello.", "Choose an announcement and check the model.") : t("Nessun annuncio compatibile. Puoi inserire l’indirizzo IP.", "No matching announcements. Enter an IP address.");
+            }
+            if (op === "folder") {
+                releaseData = result;
+                status = t("Kit e sorgenti verificati con il descrittore locale.", "Kit and sources checked against the local descriptor.");
+            }
+            if (op === "quick") {
+                outputPath = result.folder;
+                status = t("File pronti. Apri la cartella e conserva una copia delle chiavi.", "Files ready. Open the folder and back up your keys.");
+                detail = JSON.stringify(result.report, null, 2);
+            }
+            if (op === "disks") {
+                usb = result.filter(function (d) {
+                    return d.bus === "USB" && d.size > 0 && d.serial && d.model && !d.blockers.includes("SYSTEM_DISK");
+                });
+                status = usb.length ? usb.map(diskText).join("\n") : t("Nessuna unità USB rilevata. Collegala e riprova.", "No USB drive detected. Connect one and retry.");
+                detail = JSON.stringify(usb, null, 2);
+            }
+            if (op === "configure") {
+                files = result;
+                status = t("Configurazione creata. Verifica gli input prima di preparare.", "Configuration created. Review inputs before preparing.");
+                detail = JSON.stringify(result, null, 2);
+            }
+            if (op === "inventory") {
+                device = result;
+                status = t("Inventario salvato sul PC", "Inventory saved locally");
+            }
+            if (op === "host") {
+                host = result;
+                status = result.ready ? t("Strumenti rilevati", "Tools found") : result.blockers.join(" · ");
+                failed = !result.ready;
+            }
+            if (op === "catalog") {
+                catalog = result;
+                status = (demo ? t("Prova · ", "Test · ") : "") + (result.selected ? t("Manifest verificato", "Manifest verified") : t("Nessuna versione compatibile nel canale scelto", "No compatible release in this channel")) + " · " + result.files.length + t(" file scaricati", " files downloaded");
+            }
+            if (op === "plan") {
+                failed = true;
+                status = result.blockers.includes("MODEL") ? t("Identifica prima il NAS e verifica il modello.", "Identify the NAS and check its model first.") : t("La procedura richiede verifiche sul NAS. Consulta i passaggi prima di continuare.", "This procedure requires checks on the NAS. Review the steps before continuing.");
+                detail = result.blockers.join(" · ") + "\n\n" + result.steps.join(" → ");
+            }
+            if (op === "capture" || op === "verify" || op === "assembly" || op === "vault") {
+                detail = JSON.stringify(result, null, 2);
+                status = t("Operazione locale completata", "Local operation completed");
+            }
+        }
+    }
+    onClosing: function (event) {
+        if (busy)
+            event.accepted = false;
+    }
+    component Txt: Label {
+        color: ink
+        font.pixelSize: 15
+        textFormat: Text.PlainText
+        wrapMode: Text.Wrap
+        Layout.fillWidth: true
+    }
+    component H: Txt {
+        font.pixelSize: 19
+        font.weight: Font.DemiBold
+    }
+    component Sub: Txt {
+        color: muted
+        font.pixelSize: 14
+        lineHeight: 1.18
+    }
+    component Act: Button {
+        id: a
+        property bool primary: false
+        property bool selected: false
+        property bool plain: false
+        property int symbol: -1
+        enabled: !busy
+        implicitHeight: 42
+        leftPadding: 15
+        rightPadding: 15
+        hoverEnabled: true
+        background: Rectangle {
+            radius: 8
+            color: a.primary ? (a.hovered ? "#195d5b" : teal) : a.selected ? "#dcefeb" : a.hovered ? "#edf4f5" : a.plain ? "transparent" : "white"
+            border.width: a.visualFocus ? 2 : a.plain || a.primary ? 0 : 1
+            border.color: a.visualFocus ? "#1166ba" : line
+        }
+        contentItem: RowLayout {
+            spacing: 11
+            Image {
+                visible: a.symbol >= 0
+                source: visible ? "i" + a.symbol + ".svg" : ""
+                sourceSize.width: 20
+                sourceSize.height: 20
+            }
+            Label {
+                text: a.text
+                font.weight: a.selected || a.primary ? Font.DemiBold : Font.Medium
+                color: a.primary ? "white" : a.selected ? teal : ink
+                Layout.fillWidth: true
+                horizontalAlignment: a.symbol >= 0 ? Text.AlignLeft : Text.AlignHCenter
+            }
+        }
+    }
+    component Help: Act {
+        text: "?"
+        implicitWidth: 30
+        implicitHeight: 30
+        leftPadding: 0
+        rightPadding: 0
+        Accessible.name: t("Aiuto per ", "Help for ") + names[page]
+        background: Rectangle {
+            radius: 15
+            color: "white"
+            border.color: parent.visualFocus ? "#1166ba" : teal
+            border.width: parent.visualFocus ? 3 : 1
+        }
+        onClicked: show(names[page], help[page])
+    }
+    component Panel: Pane {
+        Layout.fillWidth: true
+        padding: 22
+        background: Rectangle {
+            radius: 12
+            color: "white"
+            border.color: line
+        }
+    }
+    component Field: TextField {
+        Layout.fillWidth: true
+        implicitHeight: 42
+        selectByMouse: true
+        Accessible.name: placeholderText
+        color: ink
+        placeholderTextColor: muted
+        background: Rectangle {
+            radius: 7
+            color: "white"
+            border.color: parent.activeFocus ? teal : line
+            border.width: parent.activeFocus ? 2 : 1
+        }
+    }
+    component Tip: Txt {
+        padding: 14
+        color: "#75460b"
+        background: Rectangle {
+            color: "#fff2d9"
+            radius: 8
+        }
+    }
+    component MenuItemButton: Act {
+        Layout.fillWidth: true
+        plain: true
+        selected: page === symbol
+        text: names[symbol]
+        onClicked: go(symbol)
+    }
+    header: Rectangle {
+        height: 70
+        color: "white"
+        RowLayout {
+            anchors.fill: parent
+            anchors.leftMargin: 24
+            anchors.rightMargin: 28
+            spacing: 12
+            Image {
+                source: "logo.svg"
+                sourceSize.width: 38
+                sourceSize.height: 38
+            }
+            H {
+                text: win.title
+            }
+            Sub {
+                Layout.fillWidth: false
+                text: hostOS + "   /   " + t("Ambiente locale", "Local workspace")
+            }
+            Act {
+                plain: true
+                text: en ? "IT" : "EN"
+                Accessible.name: en ? "Italiano" : "English"
+                onClicked: {
+                    en = !en;
+                    api.save("en", en);
+                }
+            }
+        }
+        Rectangle {
+            height: 1
+            width: parent.width
+            color: line
+            anchors.bottom: parent.bottom
+        }
+    }
+    footer: Rectangle {
+        height: 38
+        color: "white"
+        Rectangle {
+            height: 1
+            width: parent.width
+            color: line
+        }
+        RowLayout {
+            anchors.fill: parent
+            anchors.leftMargin: 24
+            anchors.rightMargin: 24
+            Sub {
+                text: busy ? t("In corso · ", "Running · ") + action : t("Solo operazioni locali", "Local operations only")
+            }
+            Sub {
+                Layout.fillWidth: false
+                text: (offline ? "Offline   ·   " : "") + (demo ? t("Catalogo di prova", "Test catalog") : preview ? "Preview" : t("Canale stabile", "Stable channel")) + "   /   Manager " + managerVersion
+            }
+        }
+    }
+    RowLayout {
+        anchors.fill: parent
+        spacing: 0
+        Rectangle {
+            Layout.preferredWidth: 244
+            Layout.fillHeight: true
+            color: "#fcfdfd"
+            Rectangle {
+                width: 1
+                height: parent.height
+                anchors.right: parent.right
+                color: line
+            }
+            ColumnLayout {
+                anchors.fill: parent
+                anchors.margins: 16
+                spacing: 5
+                Sub {
+                    text: t("DISPOSITIVO", "DEVICE")
+                    font.pixelSize: 12
+                    font.bold: true
+                    font.letterSpacing: 1.2
+                    Layout.leftMargin: 10
+                    Layout.topMargin: 10
+                    Layout.bottomMargin: 6
+                }
+                Act {
+                    symbol: 8
+                    Layout.fillWidth: true
+                    text: device.model || t("Aggiungi NAS", "Add NAS")
+                    onClicked: editor.open()
+                }
+                Sub {
+                    text: device.model ? t("Inventario locale", "Local inventory") : t("Modalità locale", "Local mode")
+                    Layout.leftMargin: 12
+                    Layout.bottomMargin: 22
+                    Layout.topMargin: 3
+                }
+                Repeater {
+                    model: 7
+                    MenuItemButton {
+                        required property int index
+                        symbol: index
+                    }
+                }
+                Item {
+                    Layout.fillHeight: true
+                }
+                MenuItemButton {
+                    symbol: 7
+                }
+            }
+        }
+        ScrollView {
+            id: scroll
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            clip: true
+            contentWidth: availableWidth
+            ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
+            ColumnLayout {
+                width: scroll.availableWidth - 72
+                x: 36
+                spacing: 16
+                RowLayout {
+                    Layout.topMargin: 30
+                    Layout.bottomMargin: 4
+                    spacing: 12
+                    H {
+                        text: page === 0 ? (device.model ? t("Il tuo NAS", "Your NAS") : t("Profilo hardware", "Hardware profile")) : names[page]
+                        font.pixelSize: 26
+                        Layout.fillWidth: false
+                    }
+                    Help {
+                        objectName: "help"
+                    }
+                    Item {
+                        Layout.fillWidth: true
+                    }
+                    Act {
+                        visible: page === 0
+                        text: device.model ? t("Modifica inventario", "Edit inventory") : t("Aggiungi NAS", "Add NAS")
+                        primary: true
+                        onClicked: editor.open()
+                    }
+                }
+                ProgressBar {
+                    visible: busy
+                    indeterminate: busy
+                    Layout.fillWidth: true
+                }
+                Txt {
+                    visible: status !== ""
+                    text: status
+                    padding: 13
+                    color: failed ? "#75460b" : teal
+                    background: Rectangle {
+                        color: failed ? "#fff2d9" : "#dcefeb"
+                        radius: 8
+                    }
+                }
+                Act {
+                    visible: detail !== ""
+                    text: t("Apri risultato", "View result")
+                    onClicked: show(names[page], detail)
+                }
+                Loader {
+                    Layout.fillWidth: true
+                    sourceComponent: [overview, install, updates, packages, recovery, build, history, settings][page]
+                }
+                Item {
+                    height: 24
+                }
+            }
+        }
+    }
+    component Line: Rectangle {
+        Layout.fillWidth: true
+        height: 1
+        color: line
+    }
+    Component {
+        id: overview
+        ColumnLayout {
+            spacing: 18
+            Panel {
+                contentItem: ColumnLayout {
+                    spacing: 18
+                    RowLayout {
+                        spacing: 18
+                        Image {
+                            source: "nas.svg"
+                            sourceSize.width: 100
+                            sourceSize.height: 88
+                        }
+                        ColumnLayout {
+                            spacing: 6
+                            H {
+                                text: device.model ? (device.matched ? profile.vendor + " " : "") + device.model : profile.vendor + " " + profile.model
+                                font.pixelSize: 22
+                            }
+                            Sub {
+                                text: device.model ? device.system + " " + device.version + "   ·   " + device.address : profile.architecture + "   ·   " + profile.variant
+                            }
+                            Sub {
+                                text: device.model ? t("Inserimento manuale · ", "Manual entry · ") + device.recorded : t("Preparazione offline disponibile", "Offline preparation available")
+                            }
+                        }
+                    }
+                    Line {
+                        visible: record.visible
+                    }
+                    ColumnLayout {
+                        id: record
+                        objectName: "hardwareEvidence"
+                        property var audit: profile.hardware_update
+                        visible: !!audit && (!device.model || device.model === profile.model)
+                        spacing: 12
+                        RowLayout {
+                            Txt {
+                                font.weight: Font.DemiBold
+                                font.pixelSize: 17
+                                text: t("Aggiornamento ", "Update ") + record.audit.from + " → " + record.audit.to
+                            }
+                            Txt {
+                                Layout.fillWidth: false
+                                padding: 7
+                                leftPadding: 12
+                                rightPadding: 12
+                                font.pixelSize: 14
+                                font.weight: Font.DemiBold
+                                color: "#146448"
+                                text: t("✓  Qualificato su hardware", "✓  Hardware qualified")
+                                background: Rectangle {
+                                    color: "#e0f3ea"
+                                    radius: 6
+                                }
+                            }
+                            Help {
+                                Accessible.name: t("Risultati del collaudo", "Qualification results")
+                                onClicked: show(profile.model + "   ·   " + record.audit.date, t("Sul NAS di laboratorio l’aggiornamento firmato ha usato il soccorso USB esistente. L’impronta della root avviata coincide con quella candidata. I servizi sono tornati operativi. Il collaudo riguarda questo aggiornamento. Prima installazione da QTS e nuovo writer RootFS1 hanno prove separate.", "The lab NAS applied the signed update through existing USB rescue. The booted root matched the candidate digest and services resumed. First installation from QTS and the new RootFS1 writer have separate evidence.") + "\n\n" + record.audit.evidence)
+                            }
+                        }
+                        Sub {
+                            text: t("Risultati del banco di prova", "Lab results") + "   ·   " + record.audit.date + "   ·   " + profile.model
+                        }
+                        RowLayout {
+                            spacing: 18
+                            Repeater {
+                                model: record.audit.checks
+                                ColumnLayout {
+                                    required property string modelData
+                                    Layout.fillWidth: true
+                                    Sub {
+                                        text: ({
+                                                "root-sha256": "Root · SHA-256",
+                                                "gpt-both": t("Layout GPT", "GPT layout"),
+                                                "raid1": "RAID 1",
+                                                "ext4": "ext4"
+                                            })[modelData]
+                                    }
+                                    Txt {
+                                        font.weight: Font.Medium
+                                        text: ({
+                                                "root-sha256": t("Corrispondente", "Matched"),
+                                                "gpt-both": t("Invariato", "Unchanged"),
+                                                "raid1": t("Integro", "Healthy"),
+                                                "ext4": t("Nessun errore", "No errors")
+                                            })[modelData]
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            Tip {
+                visible: !!device.model && !device.matched
+                text: t("Modello non supportato. Controlla l’etichetta sul NAS.", "Unsupported model. Check the NAS label.")
+            }
+            H {
+                text: t("Operazioni", "Actions")
+                Layout.topMargin: 6
+            }
+            GridLayout {
+                columns: 2
+                rowSpacing: 12
+                columnSpacing: 12
+                Layout.fillWidth: true
+                Repeater {
+                    model: 4
+                    Act {
+                        id: tile
+                        required property int index
+                        symbol: index + 1
+                        text: names[symbol]
+                        Layout.fillWidth: true
+                        Layout.preferredWidth: 1
+                        implicitHeight: 82
+                        onClicked: go(symbol)
+                        contentItem: RowLayout {
+                            spacing: 16
+                            Image {
+                                source: "i" + tile.symbol + ".svg"
+                                sourceSize.width: 26
+                                sourceSize.height: 26
+                            }
+                            ColumnLayout {
+                                spacing: 4
+                                Txt {
+                                    text: tile.text
+                                    font.weight: Font.DemiBold
+                                    font.pixelSize: 16
+                                }
+                                Sub {
+                                    text: [t("Prepara un NAS da QTS", "Prepare a NAS from QTS"), t("Controlla le release", "Check releases"), t("Gestisci le applicazioni", "Manage applications"), t("Scegli come recuperare il NAS", "Choose a recovery path")][tile.index]
+                                }
+                            }
+                            Label {
+                                text: "›"
+                                font.pixelSize: 25
+                                color: muted
+                            }
+                        }
+                    }
+                }
+            }
+            RowLayout {
+                Sub {
+                    text: t("Prima di assemblare un’immagine, controlla gli strumenti del PC.", "Check the tools on this computer before assembling an image.")
+                }
+                Act {
+                    text: t("Controlla ambiente", "Check environment")
+                    onClicked: run("host", {})
+                }
+            }
+        }
+    }
+    Component {
+        id: install
+        ColumnLayout {
+            id: wizard
+            spacing: 16
+            property int step: 0
+            property var steps: [t("Dispositivo", "Device"), t("Prerequisiti", "Prerequisites"), t("Preparazione", "Preparation"), t("Avvio e verifica", "Boot and verification")]
+            RowLayout {
+                Repeater {
+                    model: wizard.steps
+                    Act {
+                        required property int index
+                        required property string modelData
+                        text: modelData
+                        selected: index === wizard.step
+                        Layout.fillWidth: true
+                        onClicked: wizard.step = index
+                    }
+                }
+            }
+            Panel {
+                contentItem: ColumnLayout {
+                    spacing: 16
+                    H {
+                        text: wizard.steps[wizard.step]
+                    }
+                    Txt {
+                        text: [t("Controlla l’etichetta del NAS, la versione QTS e il pannello. Banco di riferimento", "Check the NAS label, QTS version and panel. Reference hardware") + " · " + profile.model + " / " + profile.variant + " / QTS " + profile.qts_lab, t("Conserva dati, configurazione e due copie indipendenti della NOR. Verifica tabella MTD e disponibilità del recupero QNAP con un secondo PC.", "Save data, configuration and two independent NOR copies. Check the MTD table and QNAP recovery availability on a second PC."), t("Sul PC prepara chiavi, coppia di avvio e USB coerenti. Confronta preflight NOR, digest e rilettura prima di intervenire sul NAS.", "Prepare keys, a matched boot pair and USB on the PC. Compare NOR preflight, digests and readback before touching the NAS."), t("Sul banco si verifica prima il soccorso in RAM senza USB e dischi dati, poi la root USB in sola lettura e l’accesso amministrativo. Valuta il volume dati separatamente.", "Lab checks start with RAM rescue without USB or data drives, then read-only USB root and admin access. Review the data volume separately.")][wizard.step]
+                    }
+                    Sub {
+                        text: (device.model || t("NAS da identificare", "NAS unidentified")) + "   " + (device.system || "") + " " + (device.version || "")
+                    }
+                    RowLayout {
+                        Act {
+                            text: t("Inventario", "Inventory")
+                            onClicked: editor.open()
+                        }
+                        Act {
+                            text: t("Analizza requisiti", "Review requirements")
+                            onClicked: inspectPlan("install")
+                        }
+                        Item {
+                            Layout.fillWidth: true
+                        }
+                        Act {
+                            primary: true
+                            text: wizard.step < 3 ? t("Continua la guida", "Continue guide") : names[5]
+                            onClicked: {
+                                if (wizard.step < 3)
+                                    wizard.step++;
+                                else
+                                    openBuild(false);
+                            }
+                        }
+                    }
+                }
+            }
+            Tip {
+                text: t("Guida senza scritture sul NAS. Avvio, soccorso e ritorno QTS verificati sul banco. La migrazione completa con gli artefatti della preview resta da documentare. Non caricare un bundle Revival in QTS.", "Read-only guide. Boot, rescue and QTS return verified on lab hardware. Full migration with the preview artifacts remains undocumented. Never upload a Revival bundle to QTS.")
+            }
+        }
+    }
+    component Channel: RowLayout {
+        CheckBox {
+            text: t("Includi preview", "Include previews")
+            checked: preview
+            enabled: !busy
+            onClicked: {
+                preview = checked;
+                api.save("preview", checked);
+                catalog = {};
+                status = "";
+            }
+        }
+        CheckBox {
+            text: "Offline"
+            checked: offline
+            enabled: !busy
+            onClicked: {
+                offline = checked;
+                api.save("offline", checked);
+                catalog = {};
+                status = "";
+            }
+        }
+        CheckBox {
+            text: t("Catalogo di prova", "Test catalog")
+            checked: demo
+            enabled: !busy
+            onClicked: {
+                demo = checked;
+                catalog = {};
+                status = "";
+            }
+        }
+    }
+    Component {
+        id: updates
+        ColumnLayout {
+            spacing: 16
+            Panel {
+                contentItem: ColumnLayout {
+                    spacing: 14
+                    RowLayout {
+                        H {
+                            text: t("Catalogo firmware", "Firmware catalog")
+                        }
+                        Help {}
+                    }
+                    Sub {
+                        text: t("Versione dichiarata", "Reported version") + " · " + (device.version || "—") + "     /     " + (demo ? t("Dati sintetici · solo preview", "Synthetic data · preview only") : "GitHub · LoreXaI/Revival-OS")
+                    }
+                    Channel {}
+                    Tip {
+                        visible: !demo
+                        text: t("Radice ufficiale da configurare. Per provare la verifica seleziona il catalogo di prova e includi le preview.", "Official root pending. To try verification select the test catalog and include previews.")
+                    }
+                    H {
+                        visible: !!catalog.selected
+                        text: catalog.selected?.release_id || ""
+                    }
+                    Sub {
+                        visible: !!catalog.selected
+                        text: (catalog.selected?.notes || "") + "\n" + (catalog.selected?.source_commit || "")
+                    }
+                    Sub {
+                        visible: !!catalog.last_sync
+                        text: t("Sincronizzato", "Synced") + " · " + catalog.last_sync
+                    }
+                    RowLayout {
+                        Act {
+                            text: t("Verifica catalogo", "Check catalog")
+                            primary: true
+                            onClicked: syncCatalog(false)
+                        }
+                        Act {
+                            visible: !!catalog.selected
+                            text: t("Scarica e verifica", "Download and verify")
+                            onClicked: syncCatalog(true)
+                        }
+                        Act {
+                            visible: !!catalog.selected
+                            text: t("Dettagli", "Details")
+                            onClicked: show(names[2], JSON.stringify(catalog, null, 2))
+                        }
+                    }
+                }
+            }
+            Panel {
+                contentItem: ColumnLayout {
+                    spacing: 12
+                    H {
+                        text: t("Aggiornamento della root", "Root update")
+                    }
+                    Txt {
+                        text: t("Solo per Revival già avviabile. Prepara il bundle con USB offline, root di rollback e chiavi in servizio. Nella dashboard apri Sistema → Aggiornamenti e pacchetti. Verifica la root prima del riavvio in manutenzione.", "Requires bootable Revival. Prepare the bundle with offline USB, rollback root and current keys. In the dashboard open System → Updates and packages. Verify root before maintenance reboot.")
+                    }
+                    Sub {
+                        text: t("Dopo il riavvio controlla identità, versione, prova di avvio, p2, servizi e volumi.", "After reboot check identity, version, trial boot, p2, services and volumes.")
+                    }
+                    RowLayout {
+                        Act {
+                            text: t("Analizza requisiti", "Review requirements")
+                            onClicked: inspectPlan("update")
+                        }
+                        Act {
+                            text: t("Prepara aggiornamento", "Prepare update")
+                            onClicked: openBuild(true)
+                        }
+                    }
+                }
+            }
+        }
+    }
+    Component {
+        id: packages
+        ColumnLayout {
+            spacing: 16
+            Sub {
+                text: t("Profili del gestore residente documentati sul banco. Versioni installate e disponibilità da verificare sul NAS.", "Resident profiles documented on lab hardware. Check installed versions and availability on the NAS.")
+            }
+            Repeater {
+                model: Object.keys(profile.packages)
+                Panel {
+                    id: pkg
+                    required property string modelData
+                    contentItem: RowLayout {
+                        H {
+                            text: profile.packages[pkg.modelData]
+                        }
+                        Sub {
+                            text: t("Versione ignota", "Unknown version")
+                        }
+                        Act {
+                            text: t("Procedura", "Procedure")
+                            onClicked: show(profile.packages[pkg.modelData], help[3] + "\n\n" + t("Nella dashboard apri Sistema → Aggiornamenti e pacchetti. Arresta il servizio, seleziona il file .swu dell’app e scegli Verifica il pacchetto. Controlla ID e versione prima di installare. Per tornare indietro scegli Ripristina a servizio fermo.", "Open System → Updates and packages in the dashboard. Stop the service, choose the app .swu and verify the package. Check ID and version before installing. To roll back, restore while stopped."))
+                        }
+                    }
+                }
+            }
+            Tip {
+                text: t("Usa solo pacchetti compatibili. Il gestore residente decide se accettare la firma e le dipendenze.", "Use compatible packages only. The resident manager decides whether to accept signatures and dependencies.")
+            }
+            Act {
+                primary: true
+                text: t("Analizza requisiti", "Review requirements")
+                onClicked: inspectPlan("package")
+            }
+        }
+    }
+    Component {
+        id: recovery
+        ColumnLayout {
+            spacing: 16
+            Panel {
+                contentItem: ColumnLayout {
+                    spacing: 14
+                    H {
+                        text: t("Che cosa osservi sul NAS?", "What do you see on the NAS?")
+                    }
+                    ComboBox {
+                        id: condition
+                        Layout.fillWidth: true
+                        Accessible.name: names[4]
+                        model: [t("Stato sconosciuto o nessun soccorso", "Unknown state or no rescue"), t("Revival attivo, torno alla root precedente", "Revival running, restore previous root"), t("Prova di avvio in sospeso", "Pending trial boot"), t("Root USB assente, soccorso disponibile", "Missing USB root, rescue available"), t("Problema con un’applicazione", "Application issue"), t("Voglio tornare a QTS", "Return to QTS")]
+                        onActivated: {
+                            status = "";
+                            detail = "";
+                        }
+                    }
+                    Txt {
+                        text: [t("Fermati e verifica alimentazione, collegamenti e disponibilità del soccorso. Un timeout da solo non identifica il guasto.", "Stop and check power, connections and rescue availability. A timeout alone cannot identify the fault."), t("Serve un bundle di recupero firmato per la root attuale. Usa la procedura di aggiornamento e verifica p1 dopo il riavvio. p2 e SATA restano separati.", "Use a recovery bundle signed for the current root. Follow the update procedure and check p1 after reboot. p2 and SATA are separate."), t("Da RootFS1 usa il rollback associato al bundle in prova. Verifica l’identità della root al riavvio.", "Use the trial bundle’s rollback from RootFS1. Verify root identity after reboot."), t("A NAS spento scollega la USB. Con la coppia di avvio funzionante, avvia normalmente senza Reset. Verifica il soccorso in RAM e l’immagine prima di ripristinare p1.", "Power down before removing USB. With a working boot pair, boot normally without Reset. Check RAM rescue and image before restoring p1."), t("Ferma il servizio e usa il ripristino del singolo pacchetto nella dashboard. Controlla dati e configurazione.", "Stop the service and roll back the individual package in the dashboard. Check data and configuration."), t("Verifica modello, backup e risposta del loader. Segui la guida QNAP con un secondo PC. Rimuovi i vassoi solo a NAS spento e verifica QTS prima di reinserirli. Il recupero non garantisce i dati.", "Check model, backups and loader response. Follow QNAP’s guide with a second PC. Remove trays only with power off and check QTS before reinserting. Data recovery is not guaranteed.")][condition.currentIndex]
+                    }
+                    RowLayout {
+                        Act {
+                            primary: true
+                            text: t("Verifica percorso", "Check path")
+                            onClicked: inspectPlan(["diagnose", "rollback", "trial", "rescue", "package", "vendor"][condition.currentIndex])
+                        }
+                        Act {
+                            visible: condition.currentIndex === 5 && !offline
+                            text: t("Guida QNAP ↗", "QNAP guide ↗")
+                            onClicked: Qt.openUrlExternally(profile.vendor_guide)
+                        }
+                    }
+                }
+            }
+            Panel {
+                contentItem: ColumnLayout {
+                    spacing: 12
+                    H {
+                        text: t("Immagine di sistema sul PC", "System image on this PC")
+                    }
+                    Sub {
+                        text: t("Lavora su file offline. Il backup della USB non include i dati SATA.", "Use offline files. A USB backup excludes SATA data.")
+                    }
+                    RowLayout {
+                        Field {
+                            id: src
+                            placeholderText: t("File immagine", "Image file")
+                        }
+                        Act {
+                            text: t("Sfoglia", "Browse")
+                            onClicked: picker.pick(src)
+                        }
+                    }
+                    Field {
+                        id: sha
+                        placeholderText: t("SHA-256 atteso per la verifica", "Expected SHA-256 for verification")
+                    }
+                    RowLayout {
+                        Act {
+                            text: t("Verifica immagine", "Verify image")
+                            onClicked: run("verify", {
+                                source: src.text,
+                                sha256: sha.text.trim()
+                            })
+                        }
+                        Act {
+                            text: t("Crea copia verificata…", "Create verified copy…")
+                            onClicked: {
+                                copyFile.input = src.text;
+                                copyFile.open();
+                            }
+                        }
+                        Act {
+                            text: t("Elenca unità", "List drives")
+                            onClicked: run("disks", {})
+                        }
+                    }
+                }
+            }
+        }
+    }
+    property var usb: []
+    property var found: []
+    property var releaseData: ({})
+    property bool updateMode: false
+    property string outputPath: api?.read("lastFolder", "") || ""
+    function openBuild(update) {
+        updateMode = update;
+        go(5);
+    }
+    function diskText(d) {
+        return d.model + "   ·   " + (d.size / 1e9).toFixed(2) + " GB   ·   " + d.serial.slice(-8);
+    }
+    Component {
+        id: build
+        ColumnLayout {
+            id: easy
+            objectName: "quickWizard"
+            property int step: 0
+            property bool advanced: false
+            spacing: 14
+            FolderDialog {
+                id: outputFolder
+                onAccepted: workspace.text = api.local(selectedFolder)
+            }
+            RowLayout {
+                H {
+                    text: advancedButton.checked ? t("Configurazione avanzata", "Advanced configuration") : t("Cosa vuoi preparare?", "What would you like to prepare?")
+                }
+                CheckBox {
+                    id: advancedButton
+                    objectName: "advanced"
+                    text: t("Avanzate", "Advanced")
+                    enabled: !busy
+                    onClicked: easy.advanced = checked
+                }
+            }
+            Loader {
+                visible: easy.advanced
+                active: visible
+                sourceComponent: advancedBuild
+                Layout.fillWidth: true
+            }
+            Panel {
+                visible: !easy.advanced
+                contentItem: ColumnLayout {
+                    spacing: 14
+                    enabled: !busy
+                    RowLayout {
+                        Act {
+                            symbol: 1
+                            text: t("Prima installazione", "First installation")
+                            selected: !updateMode
+                            Layout.fillWidth: true
+                            onClicked: {
+                                updateMode = false;
+                                easy.step = 0;
+                            }
+                        }
+                        Act {
+                            symbol: 2
+                            text: t("Aggiornamento", "Update")
+                            selected: updateMode
+                            Layout.fillWidth: true
+                            onClicked: {
+                                updateMode = true;
+                                easy.step = 0;
+                            }
+                        }
+                    }
+                    Line {}
+                    ColumnLayout {
+                        visible: easy.step === 0
+                        spacing: 14
+                        H {
+                            text: t("Scegli la cartella della release", "Choose the release folder")
+                        }
+                        Sub {
+                            text: t("Seleziona la cartella che contiene il kit locale e i sorgenti. Il Manager confronta entrambi con le impronte del descrittore incluso.", "Select the folder with the local kit and source archive. Manager checks both against the enclosed descriptor.")
+                        }
+                        RowLayout {
+                            Act {
+                                text: t("Scegli cartella…", "Choose folder…")
+                                primary: !releaseData.folder
+                                onClicked: releaseFolder.open()
+                            }
+                            Act {
+                                visible: localFolders.length === 1
+                                text: t("Usa copia locale", "Use local copy")
+                                onClicked: {
+                                    releaseData = {};
+                                    run("folder", {
+                                        folder: localFolders[0]
+                                    });
+                                }
+                            }
+                            Sub {
+                                text: releaseData.folder ? releaseData.folder.split(/[\\\/]/).pop() : t("Serve la cartella con kit.json", "Select the folder containing kit.json")
+                            }
+                        }
+                        Sub {
+                            visible: !!releaseData.folder
+                            text: t("Archivi coerenti · ", "Matching archives · ") + (releaseData.kernel || "")
+                        }
+                        Tip {
+                            text: t("Usa solo una copia di provenienza nota. La verifica locale non autentica l’editore.", "Only use a copy from a known source. Local checks do not authenticate the publisher.")
+                        }
+                        Act {
+                            visible: !!releaseData.folder
+                            primary: true
+                            text: t("Continua", "Continue")
+                            onClicked: easy.step = 1
+                        }
+                    }
+                    ColumnLayout {
+                        visible: easy.step === 1
+                        spacing: 12
+                        H {
+                            text: profile.vendor + " " + profile.model
+                        }
+                        Sub {
+                            text: t("Assegna un nome a questo NAS. Se hai già un vault, inserisci il nome scelto alla creazione.", "Name this NAS. For an existing vault, enter the name used when it was created.")
+                        }
+                        RowLayout {
+                            Field {
+                                id: owner
+                                placeholderText: t("Nome breve, es. casa", "Short name, e.g. home")
+                            }
+                            ComboBox {
+                                id: panel
+                                model: [t("Pannello del NAS…", "NAS panel…"), t("Senza opzione LCD", "No LCD option"), "QU43 v1.3 · A125"]
+                                Accessible.name: t("Pannello", "Panel")
+                            }
+                            Help {
+                                onClicked: show(t("Identifica il NAS", "Identify your NAS"), t("Controlla il modello completo sull’etichetta. Abilita A125 solo se scheda e pannello sono confermati. Leggi i MAC delle porte LAN 1 e 2 nella configurazione di rete e verifica l’ordine fisico PHY 0 e 1. Se hai dubbi fermati.", "Read the full model on the label. Enable A125 only on a confirmed board and panel. Find the LAN 1 and 2 MAC addresses in network settings and confirm physical order PHY 0 and 1. Stop if unsure."))
+                            }
+                        }
+                        RowLayout {
+                            visible: !updateMode
+                            Field {
+                                id: mac0
+                                placeholderText: "MAC · LAN 1"
+                            }
+                            Field {
+                                id: mac1
+                                placeholderText: "MAC · LAN 2"
+                            }
+                        }
+                        Sub {
+                            visible: !updateMode
+                            text: t("Collega la USB, premi Rileva USB e controlla modello, capacità e ultime cifre del seriale. Il Manager usa solo la capacità e salva il file sul PC.", "Connect USB, select Find USB and check model, size and serial suffix. Manager uses only the capacity and saves a file locally.")
+                        }
+                        RowLayout {
+                            visible: !updateMode
+                            ComboBox {
+                                id: medium
+                                Layout.fillWidth: true
+                                Accessible.name: "USB"
+                                model: [t("Scegli USB…", "Choose USB…")].concat(usb.map(diskText))
+                                onActivated: capacity.text = currentIndex > 0 ? String(usb[currentIndex - 1].size) : ""
+                            }
+                            Act {
+                                text: t("Rileva USB", "Find USB")
+                                onClicked: {
+                                    capacity.clear();
+                                    medium.currentIndex = 0;
+                                    run("disks", {});
+                                }
+                            }
+                        }
+                        Field {
+                            id: capacity
+                            visible: !updateMode && medium.currentIndex === 0
+                            placeholderText: t("Oppure capacità esatta in byte", "Or enter exact capacity in bytes")
+                        }
+                        FileRow {
+                            id: before
+                            visible: updateMode
+                            hint: t("Copia offline dell’intera USB attuale", "Offline copy of the entire current USB")
+                        }
+                        Sub {
+                            visible: updateMode
+                            text: t("Il Manager ricava la versione di ripristino dalla copia e verifica che le chiavi corrispondano.", "Manager extracts the rollback root from the copy and matches its keys.")
+                        }
+                    }
+                    ColumnLayout {
+                        visible: easy.step === 2
+                        spacing: 12
+                        H {
+                            text: t("Firma per ", "Sign for ") + owner.text
+                        }
+                        CheckBox {
+                            id: makeNew
+                            visible: !updateMode
+                            text: t("È la prima installazione, crea le mie chiavi", "First installation, create my keys")
+                        }
+                        FileRow {
+                            id: existing
+                            visible: updateMode || !makeNew.checked
+                            hint: t("Seleziona il vault delle chiavi", "Select the key vault")
+                        }
+                        Field {
+                            id: newSecret
+                            placeholderText: t("Passphrase del vault · minimo 12 caratteri", "Vault passphrase · at least 12 characters")
+                            echoMode: TextInput.Password
+                        }
+                        Field {
+                            id: confirmSecret
+                            visible: !updateMode && makeNew.checked
+                            placeholderText: t("Ripeti passphrase", "Repeat passphrase")
+                            echoMode: TextInput.Password
+                        }
+                        RowLayout {
+                            Sub {
+                                id: workspace
+                                text: homeFolder
+                            }
+                            Act {
+                                text: t("Cambia destinazione", "Change destination")
+                                onClicked: outputFolder.open()
+                            }
+                        }
+                        Tip {
+                            text: t("Il kit locale viene eseguito sul PC con accesso alle chiavi. Salva il vault e l’eventuale chiave administrator separatamente dalla passphrase.", "The local kit runs on your PC with access to keys. Store the vault and any administrator key separately from the passphrase.")
+                        }
+                        CheckBox {
+                            id: review
+                            text: t("Autorizzo questo kit e confermo il modello e i dati inseriti", "I authorize this kit and confirm the model and inputs")
+                        }
+                    }
+                    RowLayout {
+                        visible: easy.step > 0
+                        Act {
+                            text: t("Indietro", "Back")
+                            onClicked: {
+                                easy.step--;
+                                review.checked = false;
+                                status = "";
+                            }
+                        }
+                        Act {
+                            primary: true
+                            text: easy.step === 1 ? t("Continua", "Continue") : updateMode ? t("Firma aggiornamento", "Sign update") : t("Prepara immagine", "Prepare image")
+                            onClicked: {
+                                if (easy.step === 1) {
+                                    if (!owner.text || panel.currentIndex === 0 || (updateMode ? !before.path : (!mac0.text || !mac1.text || !capacity.text))) {
+                                        failed = true;
+                                        status = t("Completa i dati del NAS e del supporto.", "Complete NAS and media details.");
+                                        return;
+                                    }
+                                    easy.step = 2;
+                                    status = "";
+                                    return;
+                                }
+                                const create = !updateMode && makeNew.checked;
+                                if (!review.checked || newSecret.text.length < 12 || (create ? newSecret.text !== confirmSecret.text : !existing.path)) {
+                                    failed = true;
+                                    status = t("Controlla vault, passphrase e autorizzazione.", "Check vault, passphrase and consent.");
+                                    return;
+                                }
+                                run("quick", {
+                                    folder: releaseData.folder,
+                                    descriptor_hash: releaseData.descriptor_hash,
+                                    device: owner.text,
+                                    mode: updateMode ? "update" : "standard",
+                                    panel: panel.currentIndex === 1 ? "none" : "a125",
+                                    eth0: mac0.text,
+                                    eth1: mac1.text,
+                                    bytes: capacity.text,
+                                    before: before.path,
+                                    vault: existing.path,
+                                    create: create,
+                                    password: newSecret.text,
+                                    parent: workspace.text,
+                                    consent: review.checked
+                                });
+                                newSecret.clear();
+                                confirmSecret.clear();
+                                review.checked = false;
+                            }
+                        }
+                    }
+                }
+            }
+            RowLayout {
+                Act {
+                    text: t("Controlla ambiente", "Check environment")
+                    onClicked: run("host", {
+                        mode: updateMode ? "update" : "standard"
+                    })
+                }
+                Act {
+                    visible: !!outputPath
+                    text: t("Apri ultima cartella", "Open last folder")
+                    onClicked: api.openOutput()
+                }
+            }
+        }
+    }
+    FolderDialog {
+        id: releaseFolder
+        onAccepted: {
+            releaseData = {};
+            run("folder", {
+                folder: api.local(selectedFolder)
+            });
+        }
+    }
+    Component {
+        id: advancedBuild
+        ColumnLayout {
+            spacing: 16
+            Panel {
+                contentItem: ColumnLayout {
+                    spacing: 14
+                    H {
+                        text: t("Preparazione locale", "Local preparation")
+                    }
+                    ComboBox {
+                        id: mode
+                        Layout.fillWidth: true
+                        Accessible.name: names[5]
+                        model: ["Standard · Template", t("Aggiornamento · Firma del bundle", "Update · Sign bundle"), t("Sviluppatore · Buildroot", "Developer · Buildroot")]
+                        onActivated: consent.checked = false
+                    }
+                    Sub {
+                        text: help[5]
+                    }
+                    RowLayout {
+                        Field {
+                            id: config
+                            text: files.config || ""
+                            Connections {
+                                target: win
+                                function onFilesChanged() {
+                                    config.text = files.config || "";
+                                }
+                            }
+                            placeholderText: t("Configurazione del kit (.json)", "Kit configuration (.json)")
+                            onTextChanged: consent.checked = false
+                        }
+                        Act {
+                            text: t("Sfoglia", "Browse")
+                            onClicked: picker.pick(config)
+                        }
+                    }
+                    Field {
+                        id: pass
+                        visible: mode.currentIndex !== 2
+                        echoMode: TextInput.Password
+                        placeholderText: t("Passphrase del vault", "Vault passphrase")
+                    }
+                    Tip {
+                        text: mode.currentIndex === 2 ? t("Buildroot può scaricare sorgenti e occupare molto spazio. Richiede rete.", "Buildroot may download sources and use substantial space. Requires network.") : t("Il kit esegue codice sul PC e usa le chiavi del dispositivo indicato nel JSON. Controlla identità, percorsi e destinazione.", "The kit runs code locally and uses keys for the device in the JSON. Check identity, paths and destination.")
+                    }
+                    CheckBox {
+                        id: consent
+                        text: t("Ho verificato kit e configurazione e ne autorizzo l’esecuzione", "I reviewed the kit and configuration and authorize execution")
+                    }
+                    RowLayout {
+                        Act {
+                            primary: true
+                            text: t("Prepara", "Prepare")
+                            onClicked: {
+                                if (!consent.checked || !config.text) {
+                                    failed = true;
+                                    status = t("Seleziona e verifica la configurazione.", "Select and review the configuration.");
+                                    return;
+                                }
+                                run("assembly", {
+                                    config: config.text,
+                                    password: pass.text,
+                                    mode: ["standard", "update", "developer"][mode.currentIndex],
+                                    offline: offline,
+                                    consent: consent.checked
+                                });
+                                pass.clear();
+                                consent.checked = false;
+                            }
+                        }
+                        Act {
+                            text: t("Controlla ambiente", "Check environment")
+                            onClicked: run("host", {
+                                mode: ["standard", "update", "developer"][mode.currentIndex]
+                            })
+                        }
+                        Act {
+                            text: t("Importa chiavi", "Import keys")
+                            onClicked: vault.open()
+                        }
+                    }
+                    Sub {
+                        visible: !!host.backend
+                        text: (host.backend || "") + "   ·   " + (Number(host.free_bytes) / 1073741824).toFixed(1) + " GiB " + t("liberi", "free")
+                    }
+                }
+            }
+        }
+    }
+    Component {
+        id: history
+        ColumnLayout {
+            spacing: 12
+            RowLayout {
+                Sub {
+                    text: t("Eventi locali · UTC", "Local events · UTC") + "   /   " + events.length
+                }
+                Act {
+                    primary: true
+                    text: t("Anteprima diagnostica", "Preview diagnostics")
+                    onClicked: show("JSON", api.diagnostics())
+                }
+            }
+            Sub {
+                visible: !events.length
+                text: t("Nessuna attività registrata.", "No activity recorded.")
+            }
+            Repeater {
+                model: events.slice(0, 60)
+                Act {
+                    required property var modelData
+                    Layout.fillWidth: true
+                    symbol: 6
+                    text: modelData.at.slice(0, 19).replace("T", " ") + "     " + modelData.operation + "     " + modelData.state + "   " + modelData.code
+                    onClicked: show(modelData.operation, JSON.stringify(modelData, null, 2))
+                }
+            }
+        }
+    }
+    Component {
+        id: settings
+        ColumnLayout {
+            spacing: 16
+            Panel {
+                contentItem: ColumnLayout {
+                    spacing: 14
+                    H {
+                        text: t("Lingua e catalogo", "Language and catalog")
+                    }
+                    ComboBox {
+                        model: ["Italiano", "English"]
+                        currentIndex: en ? 1 : 0
+                        Accessible.name: t("Lingua", "Language")
+                        onActivated: {
+                            en = currentIndex === 1;
+                            api.save("en", en);
+                        }
+                    }
+                    Channel {}
+                    Sub {
+                        text: help[7]
+                    }
+                    Line {}
+                    H {
+                        text: hostOS + "   /   " + t("Strumenti di preparazione", "Preparation tools")
+                    }
+                    Sub {
+                        text: hostOS === "Windows" ? t("Verifica WSL 2 e la distribuzione Revival-Manager. Per assemblare usa il backend Linux.", "Check WSL 2 and the Revival-Manager distribution. Use Linux for assembly.") : t("Controlla dipendenze, architettura e spazio disponibile.", "Check dependencies, architecture and available space.")
+                    }
+                    RowLayout {
+                        Act {
+                            primary: true
+                            text: t("Controlla ambiente", "Check environment")
+                            onClicked: run("host", {})
+                        }
+                        Act {
+                            visible: !!host.backend
+                            text: t("Dettagli", "Details")
+                            onClicked: show(hostOS, JSON.stringify(host, null, 2))
+                        }
+                    }
+                    Act {
+                        text: t("Rimuovi inventario manuale", "Remove manual inventory")
+                        visible: !!device.model
+                        onClicked: {
+                            device = {};
+                            api.save("device", {});
+                            status = t("Inventario rimosso", "Inventory removed");
+                        }
+                    }
+                }
+            }
+        }
+    }
+    component Sheet: Popup {
+        anchors.centerIn: Overlay.overlay
+        width: 560
+        modal: true
+        focus: true
+        padding: 26
+        background: Rectangle {
+            color: "white"
+            border.color: line
+            radius: 14
+        }
+        Overlay.modal: Rectangle {
+            color: "#6523343e"
+        }
+    }
+    component FileRow: RowLayout {
+        property alias path: fieldInput.text
+        property alias hint: fieldInput.placeholderText
+        Layout.fillWidth: true
+        Field {
+            id: fieldInput
+        }
+        Act {
+            text: "…"
+            Accessible.name: fieldInput.placeholderText
+            onClicked: picker.pick(fieldInput)
+        }
+    }
+    Sheet {
+        id: editor
+        objectName: "editor"
+        onOpened: {
+            modelInput.text = device.model || "";
+            address.text = device.address || "";
+            version.text = device.version || "";
+            system.currentIndex = Math.max(0, system.find(device.system || "?"));
+            found = [];
+            status = "";
+            modelInput.forceActiveFocus();
+        }
+        ColumnLayout {
+            width: parent.width
+            spacing: 14
+            H {
+                text: t("Identifica il NAS", "Identify your NAS")
+            }
+            Sub {
+                text: t("Sul router apri Dispositivi connessi e confronta il MAC con l’etichetta del NAS. Copia l’IP e il modello completo, incluso il +. Leggi sistema e versione nella schermata Informazioni del NAS.", "Open Connected devices on the router and match the MAC to the NAS label. Copy the IP and full model, including the +. Check system and version in the NAS information panel.")
+            }
+            RowLayout {
+                Act {
+                    visible: !offline
+                    text: busy ? t("Ricerca…", "Looking…") : t("Cerca in rete", "Find on network")
+                    onClicked: {
+                        found = [];
+                        run("discover", {});
+                    }
+                }
+                Sub {
+                    text: offline ? t("Offline · inserisci i dati manualmente", "Offline · enter details manually") : t("Solo annunci Bonjour. Nessun accesso al NAS.", "Bonjour advertisements only. No NAS login.")
+                }
+            }
+            Sub {
+                visible: !!status
+                text: status
+            }
+            ComboBox {
+                visible: found.length > 0
+                Layout.fillWidth: true
+                Accessible.name: t("Dispositivi rilevati", "Discovered devices")
+                model: [t("Scegli dispositivo…", "Choose a device…")].concat(found.map(function (d) {
+                    return d.name + "   ·   " + d.address;
+                }))
+                onActivated: if (currentIndex > 0) {
+                    address.text = found[currentIndex - 1].address;
+                    modelInput.clear();
+                    version.clear();
+                    system.currentIndex = 0;
+                }
+            }
+            Field {
+                id: modelInput
+                maximumLength: 48
+                placeholderText: t("Modello esatto · ", "Exact model · ") + profile.model
+            }
+            Field {
+                id: address
+                maximumLength: 15
+                placeholderText: t("Indirizzo IPv4 nella rete locale", "LAN IPv4 address")
+            }
+            RowLayout {
+                ComboBox {
+                    id: system
+                    model: ["?", "QTS", "Revival", "RootFS1"]
+                    Accessible.name: t("Sistema", "System")
+                }
+                Field {
+                    id: version
+                    placeholderText: t("Versione osservata", "Observed version")
+                }
+            }
+            RowLayout {
+                Item {
+                    Layout.fillWidth: true
+                }
+                Act {
+                    text: t("Annulla", "Cancel")
+                    onClicked: editor.close()
+                }
+                Act {
+                    primary: true
+                    text: t("Salva sul PC", "Save locally")
+                    onClicked: {
+                        editor.close();
+                        run("inventory", {
+                            model: modelInput.text,
+                            address: address.text,
+                            system: system.currentText,
+                            version: version.text
+                        });
+                    }
+                }
+            }
+        }
+    }
+    Sheet {
+        id: vault
+        onClosed: {
+            secret.clear();
+            repeatSecret.clear();
+        }
+        ColumnLayout {
+            width: parent.width
+            spacing: 12
+            H {
+                text: t("Crea vault dalle chiavi del kit", "Create vault from kit keys")
+            }
+            Sub {
+                text: "host-key, administrator.pub, release.key, release.pub, swupdate.key, swupdate.pub"
+            }
+            RowLayout {
+                Field {
+                    id: keys
+                    placeholderText: t("Cartella delle chiavi", "Key folder")
+                }
+                Act {
+                    text: "…"
+                    Accessible.name: t("Cartella", "Folder")
+                    onClicked: folder.open()
+                }
+            }
+            Field {
+                id: identity
+                placeholderText: t("Identità del dispositivo nel JSON", "Device identity from JSON")
+            }
+            Field {
+                id: out
+                placeholderText: t("Percorso assoluto del nuovo vault", "Absolute path to new vault")
+            }
+            Field {
+                id: secret
+                echoMode: TextInput.Password
+                placeholderText: t("Passphrase · minimo 12 caratteri", "Passphrase · minimum 12 characters")
+            }
+            Field {
+                id: repeatSecret
+                echoMode: TextInput.Password
+                placeholderText: t("Ripeti passphrase", "Repeat passphrase")
+            }
+            Sub {
+                visible: secret.text !== repeatSecret.text
+                text: t("Le passphrase non coincidono", "Passphrases do not match")
+            }
+            RowLayout {
+                Act {
+                    text: t("Annulla", "Cancel")
+                    onClicked: vault.close()
+                }
+                Act {
+                    text: t("Crea vault", "Create vault")
+                    primary: true
+                    enabled: secret.text.length >= 12 && secret.text === repeatSecret.text
+                    onClicked: {
+                        run("vault", {
+                            source: keys.text,
+                            output: out.text,
+                            device: identity.text,
+                            password: secret.text
+                        });
+                        vault.close();
+                    }
+                }
+            }
+        }
+    }
+    Sheet {
+        id: overlayHelp
+        objectName: "overlayHelp"
+        width: 640
+        ColumnLayout {
+            width: parent.width
+            spacing: 18
+            H {
+                text: topic
+            }
+            ScrollView {
+                Layout.fillWidth: true
+                Layout.preferredHeight: Math.min(390, Math.max(100, body.implicitHeight + 12))
+                clip: true
+                TextArea {
+                    id: body
+                    text: bodyText
+                    readOnly: true
+                    selectByMouse: true
+                    wrapMode: TextEdit.Wrap
+                    textFormat: TextEdit.PlainText
+                    color: ink
+                    background: null
+                }
+            }
+            RowLayout {
+                Act {
+                    visible: topic === "JSON"
+                    text: t("Esporta JSON…", "Export JSON…")
+                    onClicked: report.open()
+                }
+                Item {
+                    Layout.fillWidth: true
+                }
+                Act {
+                    primary: true
+                    text: t("Chiudi", "Close")
+                    onClicked: overlayHelp.close()
+                }
+            }
+        }
+    }
+    FolderDialog {
+        id: folder
+        onAccepted: keys.text = api.local(selectedFolder)
+    }
+    FileDialog {
+        id: picker
+        property var field
+        function pick(f) {
+            field = f;
+            open();
+        }
+        onAccepted: field.text = api.local(selectedFile)
+    }
+    FileDialog {
+        id: copyFile
+        property string input
+        fileMode: FileDialog.SaveFile
+        onAccepted: run("capture", {
+            source: input,
+            output: api.local(selectedFile)
+        })
+    }
+    FileDialog {
+        id: report
+        fileMode: FileDialog.SaveFile
+        defaultSuffix: "json"
+        onAccepted: {
+            failed = !api.exportReport(selectedFile, bodyText);
+            overlayHelp.close();
+            status = failed ? t("Scegli un nuovo file JSON.", "Choose a new JSON file.") : t("Diagnostica salvata", "Diagnostics saved");
+        }
+    }
+}

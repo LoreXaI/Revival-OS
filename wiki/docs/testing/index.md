@@ -1,5 +1,7 @@
 # Collaudi
 
+Il [collaudo della 1.90](v1.90.md) documenta l’aggiornamento firmato RC25 → 1.90 sul TS-419P+ fisico e le prove sulle immagini esatte in emulazione.
+
 La qualifica di Revival OS distingue il collaudo sul QNAP TS-419P+, le prove ARM926 in QEMU, il test degli asset in Firefox e le fixture locali. Per ogni risultato registra la versione o l'hash dell'artefatto, la configurazione provata e l'esito. Una stessa funzione può essere coperta in più ambienti, con prove diverse.
 
 La [scheda prestazioni](performance.md) raccoglie le misure di rete, storage, applicazioni e diagnosi SMART con le condizioni dei rispettivi banchi.

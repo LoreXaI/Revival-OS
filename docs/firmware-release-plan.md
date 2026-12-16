@@ -1,5 +1,7 @@
 # Qualificazione del firmware pubblico TS‑419P+
 
+**Stato al 16 dicembre 2026.** Il [passaggio da RC25 a 1.90](evidence/v1.90/README.md) ha superato la prova sul TS-419P+. I criteri seguenti riguardano il diverso obiettivo di distribuire una prima installazione completa.
+
 La release pubblica deve permettere di preparare un’installazione con il proprio provisioning e seguire un percorso di recupero verificato. Il riferimento iniziale è il commit **5139a49**. Il tag **v1.0-rc25** identifica lo snapshot storico. La prima release binaria avrà un tag che identifichi esattamente il sorgente e le ricette qualificate. [Procedura di rilascio](releasing.md) · [Evidenze RC25](evidence/v1.0-rc25/README.md)
 
 ## Contenuto della release

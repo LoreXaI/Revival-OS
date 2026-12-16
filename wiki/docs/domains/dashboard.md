@@ -1,5 +1,9 @@
 # Dashboard e CLI
 
+![Panoramica di Revival OS 1.90 con volume, RAID, risorse e rete](../images/dashboard-1.90.png)
+
+Schermata Firefox degli asset della candidata 1.90 con telemetria di esempio. [Collaudo del NAS fisico](../testing/v1.90.md) · [Programma desktop](../flows/manager.md)
+
 La dashboard riunisce telemetria, configurazioni e controlli dei servizi. Questa guida segue le etichette del sorgente corrente. Le etichette e l’organizzazione del menu possono variare con la build installata. Lighttpd espone il pannello HTTPS e instrada le richieste ai gestori nativi. Le azioni amministrative passano attraverso il broker locale, che controlla il ruolo e l’operazione richiesta. Le richieste di modifica dal browser verificano anche l’origine. [Piano della dashboard](https://github.com/LoreXaI/Revival-OS/blob/main/docs/dashboard-plan.md) · [Listener HTTPS](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/package/revival-lan-observer/lighttpd.conf) · [Broker locale](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/package/revival-lan-observer/admin-broker.c)
 
 ## Ruoli e navigazione

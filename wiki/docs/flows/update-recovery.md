@@ -1,5 +1,7 @@
 # Aggiornare o recuperare il sistema
 
+Il [collaudo RC25 → 1.90](../testing/v1.90.md) ha verificato l’aggiornamento su hardware. Per la preparazione sul PC consulta [Revival OS Manager](manager.md) e usa gli input della versione desiderata.
+
 Revival mantiene distinti immagine di sistema, configurazione persistente e volume dati. L'applicazione di un aggiornamento firmato e il successivo avvio sono due passaggi da verificare. I pacchetti applicativi usano il proprio registro delle versioni e possono essere aggiornati separatamente.
 
 ## Caricare un aggiornamento in Revival

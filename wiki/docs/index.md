@@ -6,6 +6,8 @@ Il sistema integra un pannello di amministrazione, condivisioni Samba, NFS e SFT
 
 | Per iniziare | Dove leggere |
 | --- | --- |
+| Usare il programma desktop | [Revival OS Manager](flows/manager.md) |
+| Verificare il risultato sul NAS fisico | [Aggiornamento RC25 → 1.90](testing/v1.90.md) |
 | Partire da un NAS con QTS | [Prima installazione da QTS](flows/first-install.md) |
 | Compilare e firmare le proprie immagini | [Kit di build e firma](testing/release.md#stato-del-kit-pubblico) |
 | Capire come sono separati avvio, configurazione e dati | [Architettura](architecture/index.md) e [avvio e soccorso](architecture/boot-recovery.md) |

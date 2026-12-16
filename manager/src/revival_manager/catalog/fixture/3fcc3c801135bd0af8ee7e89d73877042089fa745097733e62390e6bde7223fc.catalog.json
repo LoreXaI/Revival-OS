@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "metadata_version": 1,
+  "releases": [
+    {
+      "release_id": "fixture-preview-1",
+      "kind": "firmware",
+      "version": "0.0.0rc1",
+      "channel": "preview",
+      "source_commit": "0000000000000000000000000000000000000000",
+      "source_archive": "source",
+      "supported_profiles": [
+        {
+          "model": "TS-419P+",
+          "profile": "ts419pplus",
+          "architecture": "armv5"
+        }
+      ],
+      "manager_contract": {
+        "min": 1,
+        "max": 1
+      },
+      "supported_operations": [
+        "build"
+      ],
+      "artifacts": [
+        {
+          "id": "source",
+          "role": "source",
+          "name": "demo-source.txt",
+          "type": "text",
+          "sha256": "497bcecbf7469e55053795795a66047364e198ba9a6249f8f129e98c40bbeec7",
+          "size": 72,
+          "dependencies": [],
+          "release_id": "fixture-preview-1",
+          "source_commit": "0000000000000000000000000000000000000000"
+        }
+      ],
+      "workspace_bytes": 72,
+      "build_environment": {
+        "recipe": "demo",
+        "runtime": "none",
+        "dependencies": [],
+        "compile": false
+      },
+      "compatibility": {
+        "install_from": [],
+        "update_from": [],
+        "rollback_from": [],
+        "recovery_from": [],
+        "package_from": []
+      },
+      "qualification": [
+        {
+          "operation": "build",
+          "scope": "fixture",
+          "evidence": "test_catalog.py",
+          "limits": "Dry run only",
+          "requires": [
+            "source"
+          ]
+        }
+      ],
+      "packages": [],
+      "notes": "Synthetic fixture \u00b7 Simulazione \u00b7 No firmware",
+      "published_at": "2026-01-01T00:00:00Z",
+      "withdrawn": false
+    }
+  ]
+}

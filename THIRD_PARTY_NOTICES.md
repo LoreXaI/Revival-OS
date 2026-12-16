@@ -1,5 +1,7 @@
 # Third-party notices
 
+The [desktop Manager](manager/README.md) has its own dependencies. The Ubuntu package uses system Qt/PySide6 and Python libraries. It includes upstream Python source for python-tuf 7.0.1 (MIT or Apache-2.0) and jsonschema 4.26.0 (MIT), with their license files in the respective dist-info directories under /usr/lib/revival-manager. The Python wheel includes only project code, assets, public test metadata and the project license. See [catalog](manager/docs/adr/catalog.md) and [storage](manager/docs/adr/storage.md).
+
 Revival OS applies [GPL-3.0-or-later](LICENSE) to its original userspace code where no file-specific license is stated. Imported source, package patches and assets retain their applicable licenses and notices. Check the original source at the version used by each build.
 
 | Component | Licensing source |

@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "id": "ts419pplus",
+  "model": "TS-419P+",
+  "vendor": "QNAP",
+  "architecture": "Kirkwood ARMv5",
+  "baseline": "d633b8b9388d798132407d3263877e02d12adcef",
+  "variant": "LCD Net",
+  "layout": "kernel + RootFS1 / USB GPT p1 + p2",
+  "qts_lab": "4.0.1",
+  "packages": {
+    "amule": "aMule",
+    "media": "ReadyMedia"
+  },
+  "vendor_guide": "https://www.qnap.com/en/how-to/faq/article/nas-recovery-guide-for-legacy-arm-based-nas",
+  "witness": [
+    "wiki/docs/flows/first-install.md",
+    "wiki/docs/flows/update-recovery.md",
+    "wiki/docs/testing/rc25.md"
+  ],
+  "physical_actions": [],
+  "plans": {
+    "install": [
+      "model",
+      "qts",
+      "layout",
+      "data_backup",
+      "system_backup",
+      "vendor_recovery",
+      "release",
+      "identity",
+      "boot_pair",
+      "usb",
+      "rescue",
+      "first_boot",
+      "volume_review"
+    ],
+    "update": [
+      "model",
+      "revival",
+      "release",
+      "layout",
+      "kernel_modules",
+      "offline_usb",
+      "rollback_root",
+      "trust_anchors",
+      "resident_verify",
+      "maintenance",
+      "post_boot",
+      "p2",
+      "services"
+    ],
+    "package": [
+      "model",
+      "revival",
+      "app_profile",
+      "app_signature",
+      "service_stopped",
+      "resident_inspect",
+      "app_version",
+      "persistent_data"
+    ],
+    "rollback": [
+      "model",
+      "revival",
+      "current_root",
+      "recovery_bundle",
+      "trust_anchors",
+      "post_boot"
+    ],
+    "rescue": [
+      "model",
+      "boot_pair",
+      "verified_image",
+      "usb"
+    ],
+    "trial": [
+      "model",
+      "pending_trial",
+      "associated_rollback",
+      "rescue"
+    ],
+    "vendor": [
+      "model",
+      "loader",
+      "vendor_recovery",
+      "data_backup",
+      "physical_access"
+    ],
+    "diagnose": [
+      "model",
+      "manual_diagnosis"
+    ],
+    "build": [
+      "release",
+      "environment",
+      "template",
+      "identity",
+      "kit_verification"
+    ],
+    "developer": [
+      "release",
+      "source_commit",
+      "toolchain",
+      "environment",
+      "kit_verification"
+    ]
+  },
+  "abi": "armv5",
+  "recipe": "ts419pplus-kit-v1",
+  "hardware_update": {
+    "from": "RC25",
+    "to": "1.90",
+    "date": "2026-12-16",
+    "commit": "15850a19714bd41dd13674e608ebdb58d1ec97c7",
+    "evidence": "https://github.com/LoreXaI/Revival-OS/releases/tag/v1.90",
+    "checks": [
+      "root-sha256",
+      "gpt-both",
+      "raid1",
+      "ext4"
+    ]
+  }
+}

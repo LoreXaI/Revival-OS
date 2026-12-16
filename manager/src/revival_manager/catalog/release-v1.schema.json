@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Revival OS Manager catalog, TUF target catalog.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "metadata_version", "releases"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "metadata_version": {"$ref": "#/$defs/revision"},
+    "releases": {"type": "array", "items": {"$ref": "#/$defs/release"}}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._+-]{0,199}(?![\\s\\S])"},
+    "text": {"type": "string", "minLength": 1, "maxLength": 8192},
+    "revision": {"type": "integer", "minimum": 1},
+    "commit": {"type": "string", "pattern": "^[0-9a-f]{40}(?![\\s\\S])"},
+    "operation": {"enum": ["install", "build", "update", "rollback", "recovery", "package"]},
+    "ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "release_id", "kind", "channel", "version", "source_commit", "source_archive",
+        "supported_profiles", "manager_contract", "supported_operations", "artifacts",
+        "build_environment", "compatibility", "qualification", "packages", "notes",
+        "published_at", "withdrawn", "workspace_bytes"
+      ],
+      "properties": {
+        "release_id": {"$ref": "#/$defs/id"},
+        "kind": {"enum": ["firmware", "manager"]},
+        "channel": {"enum": ["stable", "preview", "developer"]},
+        "version": {"$ref": "#/$defs/id"},
+        "source_commit": {"$ref": "#/$defs/commit"},
+        "source_archive": {"$ref": "#/$defs/id"},
+        "supported_profiles": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["model", "profile", "architecture"],
+            "properties": {
+              "model": {"$ref": "#/$defs/id"},
+              "profile": {"$ref": "#/$defs/id"},
+              "architecture": {"$ref": "#/$defs/id"}
+            }
+          }
+        },
+        "manager_contract": {
+          "type": "object", "additionalProperties": false,
+          "required": ["min", "max"],
+          "properties": {
+            "min": {"$ref": "#/$defs/revision"},
+            "max": {"$ref": "#/$defs/revision"}
+          }
+        },
+        "supported_operations": {
+          "type": "array", "uniqueItems": true,
+          "items": {"$ref": "#/$defs/operation"}
+        },
+        "artifacts": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["id", "release_id", "source_commit", "role", "name", "size", "sha256", "type", "dependencies"],
+            "properties": {
+              "id": {"$ref": "#/$defs/id"},
+              "release_id": {"$ref": "#/$defs/id"},
+              "source_commit": {"$ref": "#/$defs/commit"},
+              "role": {"enum": ["source", "template", "kit", "package", "boot", "rescue", "supplement", "installer"]},
+              "name": {"$ref": "#/$defs/id"},
+              "size": {"$ref": "#/$defs/revision"},
+              "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}(?![\\s\\S])"},
+              "type": {"$ref": "#/$defs/id"},
+              "dependencies": {"$ref": "#/$defs/ids"}
+            }
+          }
+        },
+        "build_environment": {
+          "type": "object", "additionalProperties": false,
+          "required": ["recipe", "runtime", "dependencies", "compile"],
+          "properties": {
+            "recipe": {"$ref": "#/$defs/id"},
+            "runtime": {"$ref": "#/$defs/text"},
+            "dependencies": {"$ref": "#/$defs/ids"},
+            "compile": {"type": "boolean"}
+          }
+        },
+        "compatibility": {
+          "type": "object", "additionalProperties": false,
+          "required": ["update_from", "rollback_from", "recovery_from", "install_from", "package_from"],
+          "properties": {
+            "update_from": {"$ref": "#/$defs/ids"},
+            "rollback_from": {"$ref": "#/$defs/ids"},
+            "recovery_from": {"$ref": "#/$defs/ids"},
+            "install_from": {"$ref": "#/$defs/ids"},
+            "package_from": {"$ref": "#/$defs/ids"}
+          }
+        },
+        "qualification": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["operation", "scope", "evidence", "limits", "requires"],
+            "properties": {
+              "operation": {"$ref": "#/$defs/operation"},
+              "scope": {"enum": ["fixture", "host", "emulated", "physical"]},
+              "evidence": {"$ref": "#/$defs/text"},
+              "limits": {"$ref": "#/$defs/text"},
+              "requires": {"$ref": "#/$defs/ids", "minItems": 1}
+            }
+          }
+        },
+        "packages": {
+          "type": "array", "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["id", "version", "artifact", "compatible_with"],
+            "properties": {
+              "id": {"$ref": "#/$defs/id"},
+              "version": {"$ref": "#/$defs/id"},
+              "artifact": {"$ref": "#/$defs/id"},
+              "compatible_with": {"$ref": "#/$defs/ids", "minItems": 1}
+            }
+          }
+        },
+        "notes": {"$ref": "#/$defs/text"},
+        "published_at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
+        "withdrawn": {"type": "boolean"},
+        "workspace_bytes": {"$ref": "#/$defs/revision"}
+      }
+    }
+  }
+}

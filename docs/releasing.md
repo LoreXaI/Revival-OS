@@ -1,5 +1,7 @@
 # Preparing a release
 
+Firmware and [Manager](../manager/README.md) use separate tags. Keep v1.90 tied to the [tested source](evidence/v1.90/README.md). For Manager use manager-vX.Y.Z, a package version matching the tag, a clean build, asset checksums and a separate release. Do not mark the desktop preview as the latest firmware release.
+
 ## Reassembling an installation kit
 
 The [build and signing kit](../kit/README.md) on `main` provides the commands to assemble a Buildroot services base, USB image, matched boot and rescue pair, and a signed update from local inputs. The `v1.0-rc25` tag and its [qualification record](evidence/v1.0-rc25/README.md) identify the fully integrated laboratory release and its production overlays.

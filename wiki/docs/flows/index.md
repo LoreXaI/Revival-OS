@@ -2,6 +2,7 @@
 
 | Obiettivo | Procedura |
 | --- | --- |
+| Preparare immagini dal PC | [Revival OS Manager](manager.md) |
 | Preparare il passaggio da QTS | [Prima installazione da QTS](first-install.md) |
 | Esporre una cartella con accesso controllato | [Pubblicare una cartella](share-folder.md) |
 | Riutilizzare i dati di una raccolta BitTorrent | [Aggiornare una raccolta BitTorrent](torrent-update.md) |

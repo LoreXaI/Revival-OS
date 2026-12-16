@@ -1,5 +1,7 @@
 # Contributing to Revival OS
 
+Desktop code and tests belong in [manager/](manager/README.md). Review changes to release manifests, build inputs, layout, signing, recovery and resident APIs against the [contract audit](manager/docs/firmware-1.90.md). Publish only synthetic screenshots and reviewed lab summaries.
+
 Start with the [system build profiles](buildroot/README.md) and run the fixtures for the component you change. Keep host, QEMU ARM926 and physical TS-419P+ results distinct. For behavior on a NAS, record the image or component version, the test conditions, and the result.
 
 Place optional application integrations and their tests under `apps/<application>/`. Keep shared services, configuration and kernel packaging under `buildroot/`. Preserve upstream copyright and license notices and record the origin and purpose of backports.

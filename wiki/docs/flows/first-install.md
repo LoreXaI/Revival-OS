@@ -1,5 +1,7 @@
 # Prima installazione da QTS
 
+Per preparare i file dal PC consulta [Revival OS Manager](manager.md). La [qualifica della 1.90](../testing/v1.90.md) riguarda il passaggio da un’installazione Revival già avviabile.
+
 Questa pagina descrive il passaggio qualificato in laboratorio sul **QNAP TS-419P+** e i controlli necessari per ripeterlo. Gli strumenti pubblici permettono di assemblare una base servizi, la coppia kernel e RootFS1 e la USB con le proprie chiavi. Il percorso completo da QTS con queste immagini resta da qualificare sul dispositivo. [Kit di build e firma](https://github.com/LoreXaI/Revival-OS/blob/main/kit/README.md)
 
 ## Prima di intervenire sul dispositivo

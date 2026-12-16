@@ -1,5 +1,7 @@
 # Preparare un rilascio
 
+Il [passaggio da RC25 a 1.90](v1.90.md) è qualificato sul NAS fisico. Il [Manager](../flows/manager.md) è distribuito separatamente. La qualifica dell’aggiornamento non rende intercambiabili i kit.
+
 Parti da un tag del sorgente e registra profilo Buildroot, toolchain, kernel, overlay e versioni delle applicazioni. Conserva uno SHA-256 per ogni artefatto e associa ogni esito al file provato. Gli hash storici della RC25 identificano gli artefatti di laboratorio. [Procedura di rilascio](https://github.com/LoreXaI/Revival-OS/blob/main/docs/releasing.md) · [Digest della RC25](https://github.com/LoreXaI/Revival-OS/blob/main/docs/evidence/v1.0-rc25/reference-digests.json)
 
 ## Stato del kit pubblico
@@ -18,7 +20,7 @@ La pubblicazione del firmware installabile resta sospesa fino al collaudo delle 
 | --- | --- |
 | Snapshot sorgente RC25 | README, wiki, sorgenti, patch, licenze e prove pubblicate nel tag `v1.0-rc25`. Il ramo principale include anche gli strumenti di build, assemblaggio e firma. [Kit di build e firma](https://github.com/LoreXaI/Revival-OS/blob/main/kit/README.md) |
 | Rilascio sorgente 1.90 | Il tag `v1.90` identifica il sorgente e gli strumenti di build e firma della 1.90. Le immagini fisiche RC25 e il kit binario preview conservano la propria versione e le rispettive evidenze. [Note 1.90](https://github.com/LoreXaI/Revival-OS/blob/main/docs/releases/v1.90.md) |
-| Aggiornamento per il NAS di collaudo | Il bundle RC25 firmato è già stato installato e verificato su quel TS-419P+. Le immagini esatte di aggiornamento e rollback sono state provate in ARM926. [Evidenze RC25](rc25.md#immagine-finale-e-aggiornamento-amule) |
+| Aggiornamento per il NAS di collaudo | I bundle firmati RC25 e [1.90](v1.90.md) sono stati installati e verificati su quel TS-419P+ nei rispettivi cicli. Le immagini esatte di aggiornamento e rollback sono state provate in ARM926. [Evidenze RC25](rc25.md#immagine-finale-e-aggiornamento-amule) |
 | Aggiornamento per altri NAS già su Revival | Riutilizzare i componenti qualificati quando applicabili, assemblare la root con il provisioning previsto e firmare un bundle che corrisponda al supporto, alla root di partenza e al rollback del destinatario. Verificare licenze e artefatti destinati alla distribuzione. |
 | Prima installazione da QTS | Preparare kernel e RootFS1, root USB e provisioning con gli strumenti pubblici. Qualificare le immagini generate e il ripristino a partire dalla configurazione QTS dichiarata. [Tappe e prerequisiti](../flows/first-install.md) |
 

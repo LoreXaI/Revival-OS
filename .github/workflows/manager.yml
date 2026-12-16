@@ -1,0 +1,41 @@
+name: Manager desktop
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['manager/**', '.github/workflows/manager.yml']
+permissions:
+  contents: read
+jobs:
+  desktop:
+    strategy:
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: manager
+    env:
+      QT_QPA_PLATFORM: offscreen
+      QT_QUICK_BACKEND: software
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libxkbcommon0 fdisk e2fsprogs
+      - run: python -m pip install -e ".[dev]"
+      - run: python -m pytest -q
+      - run: python tools/freeze.py
+      - run: ./dist/revival-manager/revival-manager catalog --demo --preview --download
+      - if: runner.os == 'Linux'
+        run: tools/deb.sh
+      - if: runner.os == 'Windows'
+        run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" tools\windows.iss'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Manager-${{ matrix.os }}
+          path: |
+            manager/dist/*.deb
+            manager/dist/*Setup.exe
+          if-no-files-found: error
