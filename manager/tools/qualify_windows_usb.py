@@ -1,11 +1,15 @@
 """Hosted Windows runner only. Exercise direct I/O on a new file-backed VHDX."""
 
+import ctypes as c
 import hashlib
 import json
 import os
+import re
+import struct
 import subprocess
 import sys
 import tempfile
+import uuid
 from pathlib import Path
 
 from revival_manager.storage import StorageError
@@ -15,22 +19,76 @@ from revival_manager.storage.windows_lab import _backup, _transfer
 SIZE = 64 << 20
 _QUERY = r"""
 $ErrorActionPreference = 'Stop'
-$items = @(Get-DiskImage -ImagePath $env:REVIVAL_TEST_VHD | Get-Disk)
+$items = @(Get-Disk -Number ([int]$env:REVIVAL_TEST_NUMBER))
 if ($items.Count -ne 1) {throw 'Expected one temporary virtual disk'}
 $d = $items[0]
-if (($d.BusType -ne 'File Backed Virtual') -or ($d.IsSystem -ne $false) -or
+[Console]::Error.WriteLine("VHDX bus=$($d.BusType) style=$($d.PartitionStyle) size=$($d.Size) partitions=$($d.NumberOfPartitions)")
+if (($d.CimInstanceProperties['BusType'].Value -ne 15) -or ($d.IsSystem -ne $false) -or
     ($d.IsBoot -ne $false) -or ($d.NumberOfPartitions -ne 0) -or
     ($d.PartitionStyle -ne 'RAW') -or ($d.Size -ne 64MB)) {throw 'Unexpected disk'}
 $d.Number
 """
 
 
+def _attached_number(path):
+    """Ask the virtual disk service for the device object backing this exact file."""
+    api = c.WinDLL("virtdisk")
+    api.OpenVirtualDisk.argtypes = [
+        c.c_void_p,
+        c.c_wchar_p,
+        c.c_uint32,
+        c.c_uint32,
+        c.c_void_p,
+        c.POINTER(c.c_void_p),
+    ]
+    api.GetVirtualDiskPhysicalPath.argtypes = [
+        c.c_void_p,
+        c.POINTER(c.c_uint32),
+        c.c_wchar_p,
+    ]
+    # VIRTUAL_STORAGE_TYPE_DEVICE_VHDX, VIRTUAL_STORAGE_TYPE_VENDOR_MICROSOFT
+    store = (
+        struct.pack("<I", 3)
+        + uuid.UUID("ec984aec-a0f9-47e9-901f-71415a66345b").bytes_le
+    )
+    handle = c.c_void_p()
+    status = api.OpenVirtualDisk(store, str(path), 0x80000, 0, None, c.byref(handle))
+    if status:
+        raise c.WinError(status)
+    try:
+        device = c.create_unicode_buffer(512)
+        length = c.c_uint32(c.sizeof(device))
+        status = api.GetVirtualDiskPhysicalPath(handle, c.byref(length), device)
+        if status:
+            raise c.WinError(status)
+        match = re.fullmatch(
+            re.escape(r"\\.\PhysicalDrive") + r"([1-9][0-9]*)",
+            device.value,
+            re.IGNORECASE,
+        )
+        if not match:
+            raise StorageError("No matching virtual disk device")
+        return int(match[1])
+    finally:
+        c.WinDLL("kernel32").CloseHandle(handle)
+
+
 def _number(path):
-    script = Path(os.environ["SystemRoot"]) / "System32/WindowsPowerShell/v1.0/powershell.exe"
-    return int(subprocess.check_output(
-        [script, "-NoProfile", "-NonInteractive", "-Command", _QUERY],
-        env={**os.environ, "REVIVAL_TEST_VHD": str(path)}, timeout=45,
-    ))
+    number = _attached_number(path)
+    script = (
+        Path(os.environ["SystemRoot"])
+        / "System32/WindowsPowerShell/v1.0/powershell.exe"
+    )
+    observed = int(
+        subprocess.check_output(
+            [script, "-NoProfile", "-NonInteractive", "-Command", _QUERY],
+            env={**os.environ, "REVIVAL_TEST_NUMBER": str(number)},
+            timeout=45,
+        )
+    )
+    if observed != number:
+        raise StorageError("VHDX mapping changed")
+    return number
 
 
 def _exercise(path):
@@ -45,27 +103,50 @@ def _exercise(path):
         expected = hashlib.file_digest(source, "sha256").hexdigest()
     with NativeDisk(number) as device:
         observed = device.identity()
-        if (observed.bus != 15 or observed.number != number or observed.capacity != SIZE
-                or observed.sector != 512 or _number(path) != number):
+        if (
+            observed.bus != 15
+            or observed.number != number
+            or observed.capacity != SIZE
+            or observed.sector != 512
+            or _number(path) != number
+        ):
             raise StorageError("Only the new file-backed virtual disk is permitted")
         original = _backup(device, SIZE, path.with_suffix(".backup"))
         with image.open("rb") as source:
-            if device.identity() != observed or _transfer(device, SIZE, source=source) != expected:
+            if (
+                device.identity() != observed
+                or _transfer(device, SIZE, source=source) != expected
+            ):
                 raise StorageError("VHDX write failed")
         device.flush()
         if _transfer(device, SIZE) != expected or device.identity() != observed:
             raise StorageError("VHDX readback failed")
-    print(json.dumps({"scope": "windows-vhdx-only", "size": SIZE,
-                      "original_sha256": original, "readback_sha256": expected}))
+    print(
+        json.dumps(
+            {
+                "scope": "windows-vhdx-only",
+                "size": SIZE,
+                "original_sha256": original,
+                "readback_sha256": expected,
+            }
+        )
+    )
 
 
 def main():
-    if (sys.platform != "win32" or os.environ.get("GITHUB_ACTIONS") != "true"
-            or os.environ.get("RUNNER_ENVIRONMENT") != "github-hosted"):
+    if (
+        sys.platform != "win32"
+        or os.environ.get("GITHUB_ACTIONS") != "true"
+        or os.environ.get("RUNNER_ENVIRONMENT") != "github-hosted"
+    ):
         raise SystemExit("Only supported on GitHub-hosted Windows CI")
     with tempfile.TemporaryDirectory(dir=os.environ["RUNNER_TEMP"]) as folder:
         path = (Path(folder) / "blank.vhdx").absolute()
-        if not str(path).isascii() or path.exists() or any(ch in str(path) for ch in '"\r\n'):
+        if (
+            not str(path).isascii()
+            or path.exists()
+            or any(ch in str(path) for ch in '"\r\n')
+        ):
             raise StorageError("Unexpected temporary path")
         program = Path(os.environ["SystemRoot"]) / "System32/diskpart.exe"
 
@@ -76,8 +157,11 @@ def main():
 
         select = f'select vdisk file="{path}"'
         try:
-            diskpart(f'create vdisk file="{path}" maximum=64 type=expandable',
-                     select, "attach vdisk")
+            diskpart(
+                f'create vdisk file="{path}" maximum=64 type=expandable',
+                select,
+                "attach vdisk",
+            )
             _exercise(path)
         finally:
             if path.exists():
