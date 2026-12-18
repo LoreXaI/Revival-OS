@@ -34,6 +34,8 @@ def fixture(work, args):
     shutil.copyfile(args.package, source / "media.swu")
     if args.upgrade:
         shutil.copyfile(args.upgrade, source / "upgrade.swu")
+    if args.fixture_trust:
+        shutil.copyfile(args.fixture_trust, source / "trust.pem")
     cases = (
         ("avc.mp4", ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-movflags", "+faststart"]),
         ("hevc.mkv", ["-c:v", "libx265", "-x265-params", "pools=1:frame-threads=1:log-level=error"]),
@@ -121,7 +123,7 @@ def stream_during_raid_check(guest, port, path):
     print("PASS established and new DLNA streams during an MD check while indexing is deferred", flush=True)
 
 
-def verify(guest, port, upgrade):
+def verify(guest, port, args):
     SHELL(guest, "mount -t proc proc /proc && mount -t sysfs sysfs /sys && "
           "mount -t tmpfs -o mode=0755,nosuid,nodev tmpfs /run && ip link set lo up && "
           "ip link set eth0 up && ip addr add 10.0.2.15/24 dev eth0 && "
@@ -132,8 +134,10 @@ def verify(guest, port, upgrade):
           "/usr/sbin/revival-accounts --initial-web-admin >/dev/null && "
           "/usr/sbin/revival-accounts --published-admin >/dev/null")
     SHELL(guest, f"{CONTROL} status | grep -q 'not_installed' && ! pidof minidlnad && "
-          "mount -o ro,noload /dev/sdd /mnt && revivalctl apps inspect /mnt/media.swu && "
-          "revivalctl apps install /mnt/media.swu")
+          "mount -o ro,noload /dev/sdd /mnt")
+    if args.fixture_trust:
+        SHELL(guest, "mount -o bind /mnt/trust.pem /etc/revival/app-signers.pem")
+    SHELL(guest, "revivalctl apps inspect /mnt/media.swu && revivalctl apps install /mnt/media.swu")
     SHELL(guest, f"! {CONTROL} start && ! pidof minidlnad && "
           "mdadm --create /dev/md0 --metadata=1.0 --level=1 --raid-devices=2 "
           "--assume-clean --run /dev/sdb /dev/sdc && mkfs.ext4 -q /dev/md0 && "
@@ -158,7 +162,7 @@ def verify(guest, port, upgrade):
           f"{CONTROL} start || (cat /run/revival-media/start.log; exit 1)")
     SHELL(guest, "p=$(pidof minidlnad) && grep -Eq '^Uid:[[:space:]]+455([[:space:]]+455){3}$' /proc/$p/status && "
           "grep -E ' /(run/revival-media/jail/)?media/1/Films ro,nosuid,nodev,noexec' /proc/$p/mountinfo")
-    change = "install /mnt/upgrade.swu" if upgrade else "uninstall media"
+    change = "install /mnt/upgrade.swu" if args.upgrade else "uninstall media"
     SHELL(guest, f"result=$(revivalctl apps {change}) && exit 1; "
           "printf '%s\n' \"$result\" | grep -q media_stop_required")
     SHELL(guest, "mkdir -p /run/revival-storage-maintenance && "
@@ -189,11 +193,21 @@ def verify(guest, port, upgrade):
     SHELL(guest, f"! {catalog_command} '-1'")
     SHELL(guest, f"{CONTROL} stop && ! pidof minidlnad")
     SHELL(guest, f"! {catalog_command}")
-    if upgrade:
+    if args.upgrade:
         SHELL(guest, f"revivalctl apps install /mnt/upgrade.swu && {CONTROL} start")
+        if args.scanner_upgrade:
+            SHELL(guest, "grep -Fx scanner /run/revival-apps/media/payload/.background && "
+                  f"{CONTROL} index && "
+                  "for n in $(seq 1 30); do test ! -f /run/revival-media/index-request && break; sleep 1; done; "
+                  "test ! -f /run/revival-media/index-request && "
+                  "grep -Fx 'background scanner nice=15' /run/revival-media/start.log && "
+                  "awk '$19==0 {ok=1} END{exit !ok}' /proc/$(pidof minidlnad)/stat")
+            print("PASS schema 2 launcher delivers nice +15 to the scanner while serving at nice 0", flush=True)
         upgraded = SHELL(guest, catalog_command)
         assert next(json.loads(line) for line in upgraded.splitlines() if line.startswith("{"))["items"] == items
         SHELL(guest, f"{CONTROL} stop && revivalctl apps rollback media")
+        if args.scanner_upgrade:
+            SHELL(guest, f"{CONTROL} start && test ! -e /run/revival-apps/media/payload/.background && {CONTROL} stop")
         print("PASS signed upgrade starts and preserves catalog IDs before rollback", flush=True)
     SHELL(guest, f"{CONTROL} start && {CONTROL} status | grep -q '\"running\":true.*\"indexed\":{{\"audio\":1,\"video\":5,\"photos\":0}}' && "
           f"{CONTROL} stop && revivalctl apps uninstall media && test -s {DATA}/Films/avc.mp4 && "
@@ -206,7 +220,11 @@ def main():
     for name in ("qemu", "root", "state", "kernel", "dtb", "package", "console"):
         parser.add_argument("--" + name, type=lambda value: Path(value).absolute(), required=True)
     parser.add_argument("--upgrade", type=Path, help="optional second version signed by the guest's trusted test key")
+    parser.add_argument("--scanner-upgrade", action="store_true", help="verify schema 1 to scanner=background")
+    parser.add_argument("--fixture-trust", type=Path, help="guest-only read-only bind of an ephemeral test public key")
     args = parser.parse_args()
+    if args.scanner_upgrade and not args.upgrade:
+        parser.error("--scanner-upgrade requires --upgrade")
     with tempfile.TemporaryDirectory(prefix="revival-media-arm-") as directory, args.console.open("w") as console:
         work = Path(directory)
         system = work / "system.raw"
@@ -228,7 +246,7 @@ def main():
         guest.logfile_read = console
         try:
             guest.expect(r"# $")
-            verify(guest, port, args.upgrade is not None)
+            verify(guest, port, args)
         finally:
             guest.close(force=True)
         RELEASE["check_root"](args.root, system)

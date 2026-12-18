@@ -5,6 +5,7 @@ import argparse
 import concurrent.futures
 import http.client
 import json
+import os
 from pathlib import Path
 import shutil
 import signal
@@ -119,6 +120,8 @@ def main():
     parser.add_argument("sysroot", type=Path)
     parser.add_argument("payload", type=Path)
     parser.add_argument("--trace", type=Path)
+    parser.add_argument("--scanner-background", action="store_true",
+                        help="exercise the schema 2 launcher setting on a rebuilt engine")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="revival-media-engine-") as workdir:
         work = Path(workdir)
@@ -148,6 +151,8 @@ def main():
         ]
         if args.trace:
             command.insert(1, "-strace")
+        command[1:1] = (["-E", "REVIVAL_SCANNER=background"] if args.scanner_background
+                        else ["-U", "REVIVAL_SCANNER"])
 
         def scan(server, revision, expected):
             server.send_signal(signal.SIGUSR2)
@@ -162,6 +167,7 @@ def main():
             server = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT)
             try:
                 wait_until(lambda: request_http(port, "/rootDesc.xml")[0] == 200)
+                serving_nice = os.getpriority(os.PRIO_PROCESS, server.pid)
                 assert state.read_text().strip() == "0 idle 0 0 0" and not records(catalog)
                 discover(port)
                 scan(server, 1, "1 5 1")
@@ -231,17 +237,23 @@ def main():
                 scan(server, 5, "1 4 1")
                 indexed = records(catalog)
                 assert "renamed.mkv" in indexed and "hevc.mkv" not in indexed and "av1.mkv" not in indexed
+                assert os.getpriority(os.PRIO_PROCESS, server.pid) == serving_nice
             finally:
                 server.terminate()
                 server.wait(timeout=12)
         assert not pid.exists(), "an orderly stop must remove the daemon PID file"
+        trace_data = trace.read_text(errors="replace")
+        if args.scanner_background:
+            assert trace_data.count(f"background scanner nice={max(15, serving_nice)}") == 5
+        else:
+            assert "background scanner" not in trace_data
         if args.trace:
-            trace_data = trace.read_text(errors="replace")
             assert "sendfile64(" in trace_data or "sendfile(" in trace_data
         print(json.dumps({"scan": [1, 2, 3, 4, 5], "formats": sorted(entries), "http_ranges": len(entries),
                           "large_seek": marker_offset, "concurrent_streams": 2, "ssdp": True,
                           "range_forms": "closed, open, suffix, clipped, 416, invalid, multiple, HEAD",
                           "sendfile_trace": bool(args.trace), "outside_link_excluded": True,
+                          "scanner_background": args.scanner_background, "serving_nice": serving_nice,
                           "late_subtitles_added_replaced_removed": True}))
 
 

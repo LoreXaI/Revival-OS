@@ -18,6 +18,7 @@
 #include <unistd.h>
 
 #include "mountinfo.h"
+#include "../../buildroot/full-system/apps/app-work.h"
 
 #if __has_include(<linux/openat2.h>)
 #include <linux/openat2.h>
@@ -306,10 +307,14 @@ int main(int argc, char **argv)
         if (access(locations[i] + sizeof(JAIL) - 1, R_OK | X_OK))
             fail("media library permissions");
 
+    enum app_background scope = app_background_scope("/app/.background", 0);
+    if (scope == APP_BACKGROUND_SERVICE)
+        app_background_service();
     char *const command[] = { "minidlnad", "-S", "-f", "/config/minidlna.conf",
                               "-P", "/tmp/minidlna.pid", NULL };
     char *const environment[] = { "HOME=/db", "PATH=/app/bin", "LD_LIBRARY_PATH=/app/lib",
-                                  "TMPDIR=/tmp", "LC_ALL=C", NULL };
+                                  "TMPDIR=/tmp", "LC_ALL=C",
+                                  scope == APP_BACKGROUND_SCANNER ? "REVIVAL_SCANNER=background" : NULL, NULL };
     execve("/app/bin/minidlnad", command, environment);
     fail("ReadyMedia");
 }

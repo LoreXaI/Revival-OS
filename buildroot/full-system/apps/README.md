@@ -8,6 +8,23 @@ Il profilo `amule-headless-v1` usa l’ID `amule` e l’ABI ARMv5 glibc. Sostitu
 
 Il profilo `readymedia-v1` riutilizza lo stesso formato per l'ID `media`. Accetta `bin/minidlnad`, librerie ARMv5 e licenze. Aggiornamento, rollback e disinstallazione richiedono che il daemon sia fermo. Lo stato persistente sotto `apps/data/media` sopravvive alla rimozione. [Revival Media](../../../apps/media/README.md)
 
+## Classe di lavoro sperimentale in 1.90rc2
+
+Il builder continua a produrre lo schema 1 quando si omettono le opzioni di priorità. Lo schema 2 conserva i sette campi esistenti, le ABI e le dipendenze API. Aggiunge un solo oggetto firmato, ad esempio `"work":{"default":"ordinary","workloads":{"scanner":"background"}}`. Per richiederlo si aggiunge `--workload scanner=background` a una build con `--id media --tree ...`. La classe predefinita si dichiara con `--work-class ordinary` o `--work-class background`.
+
+| Dichiarazione | Comportamento |
+| --- | --- |
+| Schema 1 o `ordinary` | Conserva il nice e la priorità I/O ereditati. |
+| `background` come default del servizio | Il launcher, già privo dei privilegi di root, porta il proprio nice ad almeno +5 prima di exec. La richiesta coinvolge il daemon Media e quindi anche HTTP, oppure aMuled e le invocazioni di amuleapi, inclusa l'impostazione della password. La configurazione BusyBox resta ordinaria. |
+| Default `ordinary` e `scanner=background` | Solo il figlio scanner del [motore Media aggiornato](../../../apps/media/README.md) anticipa la richiesta nativa di nice +15 a prima dell'apertura di SQLite. Il processo HTTP conserva il proprio nice. |
+| `offline-fixture-v1` | La fixture è priva di launcher di servizio. Il builder e il manager accettano solo lo schema 1. |
+
+`workloads` è obbligatorio e di norma vale `{}`. Solo Media ammette la chiave `scanner`. Le uniche classi valide sono `ordinary` e `background`. Una classe uguale al default è ridondante e conserva il comportamento di servizio. Il manager rifiuta una richiesta che alzi la priorità rispetto al default, valori numerici, classi protette, chiavi sconosciute e duplicati. Nessun campo imposta policy realtime, priorità I/O esplicite, limiti RAID o parametri di sistema. Il launcher conserva un nice ereditato maggiore di +5. Un errore del kernel lascia proseguire il servizio con la priorità disponibile.
+
+`inspect` e `materialize` espongono la richiesta firmata nel campo facoltativo `declared_work`. Il firmware autorizza solo le combinazioni previste per i due profili gestiti e richiede il relativo launcher di sistema. La materializzazione verificata pubblica, quando serve, un marcatore di sola lettura `.background` insieme alla versione sotto `payload`. Il manager scrive soltanto `service` oppure `scanner`. I launcher leggono il file dalla copia montata in sola lettura e ricostruiscono l'ambiente di esecuzione. Il nice effettivo si verifica sul processo in esecuzione (campo 19 di `/proc/PID/stat`). La dichiarazione da sola non prova l'applicazione della priorità, in particolare con motori precedenti.
+
+**Ritorno a un firmware precedente.** Prima del downgrade fermare il servizio e usare `revival-apps rollback ID` se la versione precedente è in schema 1. Il vecchio manager rifiuta un bundle in schema 2 anche durante la materializzazione. Il registro rimane in schema 1, quindi è possibile tornare a un bundle conservato in schema 1 anche dopo il downgrade. In assenza di una versione compatibile conservata, predisporre prima un pacchetto firmato in schema 1 di versione superiore, oppure reinstallare dopo la rimozione una versione compatibile almeno pari al massimo registrato. La rimozione conserva i dati ma elimina entrambe le versioni del pacchetto.
+
 ## Comandi
 
 ```sh
@@ -47,6 +64,6 @@ python3 make-bundle.py --id fixture-app --name "Applicazione di prova" \
 
 `install-app-manager.sh` installa il manager nella root in staging. Usa il compilatore ARM dell'observer con gli header OpenSSL e la stessa Jansson, opzionalmente indicata da `REVIVAL_CONFIG_JANSSON`. `REVIVAL_APP_SIGNER` seleziona la chiave pubblica RSA generica di almeno 2048 bit per l'immagine.
 
-`test-app-manager.py` esercita il ciclo con il verificatore ARM reale sotto QEMU user. Copre pacchetti incompatibili, firma errata, troncamento, handler estranei, corruzione del rollback, anti-downgrade, materializzazione del payload ARM926, invalidazione della copia volatile e conservazione dei dati dell'app.
+`test-app-manager.py` esercita il ciclo con il verificatore ARM reale sotto QEMU user. Copre pacchetti incompatibili, firma errata, troncamento, handler estranei, corruzione del rollback, anti-downgrade, materializzazione del payload ARM926, invalidazione della copia volatile e conservazione dei dati dell'app. Il test delle classi usa una fixture ARM sintetica o un albero Media fornito con `--media-tree PAYLOAD`. Verifica anche richieste illecite firmate, lock del servizio, nice del launcher e ritorno allo schema 1.
 
 [Formato e verifica SWUpdate](https://sbabic.github.io/swupdate/2024.12/signed_images.html) · [Specifiche attributi ELF ARM](https://github.com/ARM-software/abi-aa/blob/main/addenda32/addenda32.rst)

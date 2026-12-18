@@ -1,0 +1,68 @@
+--- a/minidlna.c
++++ b/minidlna.c
+@@ -604,6 +604,17 @@
+ 		sigprocmask(SIG_SETMASK, &previous, NULL);
+ 		if (log_path[0])
+ 			_exit(EXIT_FAILURE); /* Revival launches in foreground mode (-S). */
++		/* Apply the native scanner priority before SQLite only when the
++		 * launcher requested background work for this isolated child. */
++		const char *work = getenv("REVIVAL_SCANNER");
++		if (work && !strcmp(work, "background"))
++		{
++			int effective = scanner_priority();
++			if (effective < 0)
++				perror("background scanner priority unavailable");
++			else
++				fprintf(stderr, "background scanner nice=%d\n", effective);
++		}
+ 		db = NULL;
+ 		open_db(NULL);
+ 		if (sql_get_int_field(db, "SELECT count(*) FROM SETTINGS WHERE KEY='media_dir'") > 0)
+--- a/scanner.c
++++ b/scanner.c
+@@ -16,6 +16,7 @@
+  * along with MiniDLNA. If not, see <http://www.gnu.org/licenses/>.
+  */
+ #include <stdio.h>
++#include <errno.h>
+ #include <string.h>
+ #include <stdlib.h>
+ #include <unistd.h>
+@@ -905,13 +906,24 @@
+ }
+ /* end rescan functions */
+ 
++/* Retain a lower inherited priority, including when called twice. */
++int
++scanner_priority(void)
++{
++	errno = 0;
++	int current = getpriority(PRIO_PROCESS, 0);
++	if (errno || (current < 15 && setpriority(PRIO_PROCESS, 0, 15)))
++		return -1;
++	return getpriority(PRIO_PROCESS, 0);
++}
++
+ int
+ start_scanner(void)
+ {
+ 	struct media_dir_s *media_path;
+ 	char path[MAXPATHLEN];
+ 
+-	if (setpriority(PRIO_PROCESS, 0, 15) == -1)
++	if (scanner_priority() < 0)
+ 		DPRINTF(E_WARN, L_INOTIFY,  "Failed to reduce scanner thread priority\n");
+ 
+ 	setlocale(LC_COLLATE, "");
+--- a/scanner.h
++++ b/scanner.h
+@@ -81,6 +81,9 @@
+ CreateDatabase(void);
+ 
+ int
++scanner_priority(void);
++
++int
+ start_scanner(void);
+ 
+ #endif

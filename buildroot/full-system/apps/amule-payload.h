@@ -230,7 +230,7 @@ static bool remove_tree(int parent, const char *name)
 }
 
 static bool publish_app_tree(int directory, int source, const struct entry *file, const char *version,
-                             const char *revision, bool media)
+                             const char *revision, bool media, json_t *work)
 {
     if (!remove_tree(directory, ".payload.new"))
         return false;
@@ -243,6 +243,19 @@ static bool publish_app_tree(int directory, int source, const struct entry *file
         ok = fd >= 0 && write_all(fd, version, strlen(version)) && write_all(fd, "\n", 1);
         if (fd >= 0 && close(fd) < 0)
             ok = false;
+    }
+    /* Only these fixed values can cross into the jail. Never publish package
+     * supplied arguments, paths or scheduler settings. */
+    if (ok && work) {
+        const char *scanner = string(json_object_get(work, "workloads"), "scanner");
+        const char *scope = !strcmp(string(work, "default"), "background") ? "service\n" :
+                            scanner && !strcmp(scanner, "background") ? "scanner\n" : NULL;
+        if (scope) {
+            int fd = openat(target, ".background", O_WRONLY | O_CLOEXEC | O_CREAT | O_EXCL | O_NOFOLLOW, 0600);
+            ok = fd >= 0 && write_all(fd, scope, strlen(scope)) && fchmod(fd, 0444) == 0;
+            if (fd >= 0 && close(fd) < 0)
+                ok = false;
+        }
     }
     if (ok && revision) {
         /* Publish the verified payload digest atomically with the asset tree.

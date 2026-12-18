@@ -590,6 +590,39 @@ static bool media_is_profile(json_t *metadata)
     return profile && !strcmp(profile, MEDIA_PROFILE);
 }
 
+static bool work_class(const char *name)
+{
+    return name && (!strcmp(name, "ordinary") || !strcmp(name, "background"));
+}
+
+static bool manifest_schema(json_t *metadata)
+{
+    if (schema_one(metadata))
+        return json_object_size(metadata) == 7;
+    const char *profile = string(metadata, "profile");
+    if (!profile || (strcmp(profile, AMULE_PROFILE) && strcmp(profile, MEDIA_PROFILE)))
+        return false;
+    json_t *work = json_object_get(metadata, "work");
+    json_t *hints = json_object_get(work, "workloads");
+    const char *base = string(work, "default");
+    if (json_integer_value(json_object_get(metadata, "schema")) != 2 || json_object_size(metadata) != 8 ||
+        json_object_size(work) != 2 || !work_class(base) || !json_is_object(hints))
+        return false;
+    if (!json_object_size(hints))
+        return true;
+    const char *scanner = string(hints, "scanner");
+    return media_is_profile(metadata) && json_object_size(hints) == 1 && work_class(scanner) &&
+           (strcmp(base, "background") || !strcmp(scanner, base));
+}
+
+/* Preserve the v1 response format when the package made no declaration. */
+static void describe_work(json_t *view, json_t *metadata)
+{
+    json_t *work = json_object_get(metadata, "work");
+    if (work && json_object_set(view, "declared_work", work) < 0)
+        reject(UNAVAILABLE, "memory_unavailable");
+}
+
 #include "amule-payload.h"
 
 static json_t *verify_package(int fd, const char *package, struct entry *executable, char *revision)
@@ -609,7 +642,7 @@ static json_t *verify_package(int fd, const char *package, struct entry *executa
     const char *id = string(metadata, "id"), *name = string(metadata, "name"), *version = string(metadata, "version");
     const char *abi = string(metadata, "abi"), *profile = string(metadata, "profile");
     json_t *requirements = json_object_get(metadata, "requires");
-    if (!schema_one(metadata) || json_object_size(metadata) != 7 ||
+    if (!manifest_schema(metadata) ||
         !valid_id(id) || !valid_name(name) || !valid_version(version) || !abi || !profile ||
         !json_is_array(requirements))
         reject(INVALID, "manifest_invalid");
@@ -774,15 +807,17 @@ static void materialize(struct store store, const char *id)
     const char *profile = string(metadata, "profile");
     bool media = !strcmp(profile, MEDIA_PROFILE);
     if (media || !strcmp(profile, AMULE_PROFILE)) {
-        if (!publish_app_tree(directory, source, &payload, version, media ? NULL : revision, media))
+        if (!publish_app_tree(directory, source, &payload, version, media ? NULL : revision, media,
+                              json_object_get(metadata, "work")))
             reject(INVALID, "application_tree_invalid");
         char path[sizeof(APP_RUN "/revival-apps/media/payload")];
         snprintf(path, sizeof(path), APP_RUN "/revival-apps/%s/payload", media ? "media" : "amule");
         close(source);
         close(packages);
         close(directory);
-        reply(json_pack("{s:i,s:s,s:s,s:s}", "schema", 1, "id", id, "version", version,
-                        "path", path));
+        json_t *view = json_pack("{s:i,s:s,s:s,s:s}", "schema", 1, "id", id, "version", version, "path", path);
+        describe_work(view, metadata);
+        reply(view);
         return;
     }
     if (unlinkat(directory, ".pending", 0) < 0 && errno != ENOENT)
@@ -875,6 +910,7 @@ static void receive_package(struct store store, const char *path, bool install)
             json_object_set(view, "requires", json_object_get(metadata, "requires")) < 0 ||
             json_object_set_new(view, "current_version", current ? json_string(current) : json_null()) < 0)
             reject(UNAVAILABLE, "memory_unavailable");
+        describe_work(view, metadata);
         reply(json_pack("{s:i,s:o}", "schema", 1, "app", view));
         return;
     }

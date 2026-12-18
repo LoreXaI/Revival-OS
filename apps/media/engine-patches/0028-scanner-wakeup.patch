@@ -1,0 +1,56 @@
+--- a/minidlna.c
++++ b/minidlna.c
+@@ -106,7 +106,7 @@
+ #endif
+ 
+ static LIST_HEAD(httplisthead, upnphttp) upnphttphead;
+-static volatile sig_atomic_t scan_requested;
++volatile sig_atomic_t scan_requested;
+ static unsigned scan_revision;
+ 
+ 
+--- a/select.c
++++ b/select.c
+@@ -28,6 +28,7 @@
+ 
+ #include <sys/types.h>
+ #include <sys/select.h>
++#include <signal.h>
+ #include <stdlib.h>
+ #include <assert.h>
+ #include <errno.h>
+@@ -36,6 +37,9 @@
+ 
+ #include "event.h"
+ #include "log.h"
++
++extern volatile sig_atomic_t scan_requested;
++extern volatile short int quitting;
+ 
+ static event_module_init_t select_init;
+ static event_module_fini_t select_fini;
+@@ -157,7 +161,23 @@
+ 	work_read_fd_set = master_read_fd_set;
+ 	work_write_fd_set = master_write_fd_set;
+ 
+-	ready = select(max_fd + 1, &work_read_fd_set, &work_write_fd_set, NULL, tv);
++	/* Scan and stop requests can arrive after the loop checks its flags
++	 * but before the long SSDP wait. Test again with these signals blocked
++	 * and atomically restore the original mask for the wait. */
++	sigset_t blocked, previous;
++	struct timespec timeout = { tv->tv_sec, tv->tv_usec * 1000L };
++	sigemptyset(&blocked);
++	sigaddset(&blocked, SIGUSR2);
++	sigaddset(&blocked, SIGTERM);
++	sigaddset(&blocked, SIGINT);
++	if (sigprocmask(SIG_BLOCK, &blocked, &previous) != 0)
++		DPRINTF(E_FATAL, L_GENERAL, "Cannot block control signals\n");
++	ready = (scan_requested || quitting) ? 0 :
++		pselect(max_fd + 1, &work_read_fd_set, &work_write_fd_set, NULL, &timeout, &previous);
++	int saved_errno = errno;
++	if (sigprocmask(SIG_SETMASK, &previous, NULL) != 0)
++		DPRINTF(E_FATAL, L_GENERAL, "Cannot restore control signal mask\n");
++	errno = saved_errno;
+ 
+ 	if (ready == -1) {
+ 		if (errno == EINTR)

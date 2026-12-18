@@ -19,6 +19,7 @@ AMULE_PROFILE = "amule-headless-v1"
 MEDIA_PROFILE = "readymedia-v1"
 MAX_BUNDLE = 64 * 1024 * 1024
 MAX_PAYLOAD = 16 * 1024 * 1024
+WORK_CLASSES = ("ordinary", "background")
 
 
 def description(version, manifest, executable, payload_name="app.elf"):
@@ -116,11 +117,30 @@ def amule_payload(tree):
     return application_tree(tree, AMULE_PROFILE)
 
 
+def work_hints(profile, default, workloads):
+    if default is None and not workloads:
+        return {}
+    if profile not in (AMULE_PROFILE, MEDIA_PROFILE):
+        raise ValueError("Work classes require a managed aMule or ReadyMedia service")
+    default = default or "ordinary"
+    hints = {}
+    for spec in workloads:
+        name, _, value = spec.partition("=")
+        if profile != MEDIA_PROFILE or name != "scanner" or value not in WORK_CLASSES or name in hints:
+            raise ValueError("Only one scanner=ordinary or scanner=background hint is supported for media")
+        if default == "background" and value != default:
+            raise ValueError("A workload cannot raise its service priority")
+        hints[name] = value
+    return {"schema": 2, "work": {"default": default, "workloads": hints}}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--id", required=True)
     parser.add_argument("--name", required=True)
     parser.add_argument("--version", required=True)
+    parser.add_argument("--work-class", choices=WORK_CLASSES, help="opt into a schema 2 default")
+    parser.add_argument("--workload", action="append", default=[], metavar="NAME=CLASS")
     payload = parser.add_mutually_exclusive_group(required=True)
     payload.add_argument("--elf", type=Path)
     payload.add_argument("--tree", type=Path)
@@ -151,8 +171,12 @@ def main():
         if not armv5_file(args.elf):
             parser.error("Executable must declare ARMv5TE or ARMv5TEJ")
         data, abi, profile, api = args.elf.read_bytes(), ABI, PROFILE, "revival-app-api-v1"
+    try:
+        hints = work_hints(profile, args.work_class, args.workload)
+    except ValueError as error:
+        parser.error(str(error))
     build(args.output, {"schema": 1, "id": args.id, "name": args.name, "version": args.version, "abi": abi,
-                       "profile": profile, "requires": [api]}, data, args.key)
+                       "profile": profile, "requires": [api], **hints}, data, args.key)
 
 
 if __name__ == "__main__":

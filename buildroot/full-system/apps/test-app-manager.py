@@ -49,6 +49,7 @@ def fixture(work, args):
             f'-DAPP_STATE="{state}"', f'-DAPP_TRUST="{trust}"',
             f'-DAPP_RUN="{runtime}"',
             '-DAPP_AMULE_RUNTIME="/usr/bin/true"',
+            '-DAPP_MEDIA_RUNTIME="/usr/bin/true"',
             f'-DAPP_STATE_CHECK="/usr/bin/true"', f'-DAPP_SWUPDATE_CONFIG="{config}"',
             "-I", args.jansson / "include", HERE / "revival-apps.c", args.jansson / "lib/libjansson.a",
             "-lcrypto", "-lz", "-o", binary)
@@ -131,6 +132,21 @@ def fixture(work, args):
     assert invoke("install", archive=second)["app"]["version"] == "1.1.0"
     assert saved_data.read_bytes() == b"persistente"
     assert not (state / "apps/staging/upload.swu").exists()
+
+    # Offline payloads have no priority-aware launcher, even with valid hints.
+    manifests = [{"schema": 2}, {"work": {}}, {"schema": 3, "work": {}}]
+    manifests.extend({"schema": 2, "work": {"default": value, "workloads": {}}}
+                     for value in ("ordinary", "background"))
+    for bad in manifests:
+        assert invoke("install", archive=bundle("1.2.0", 11, **bad), expected=2)["error"] == "manifest_invalid"
+    try:
+        builder["work_hints"](builder["PROFILE"], "background", [])
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("offline fixtures have no priority-aware launcher")
+    materialized("1.1.0", 22)
+    test_media_work(work, args, invoke, key, runtime, state)
     if args.amule_tree:
         amule_payload = builder["amule_payload"](args.amule_tree)
         metadata = {"schema": 1, "id": "amule", "name": "aMule", "version": "3.2.0",
@@ -164,18 +180,25 @@ def fixture(work, args):
         upgraded_payload = builder["amule_payload"](upgraded_tree)
         upgraded_revision = hashlib.sha256(upgraded_payload).hexdigest() + "\n"
         assert upgraded_revision != original_revision
-        builder["build"](upgrade, metadata | {"version": "3.2.1"}, upgraded_payload, key)
+        default = builder["work_hints"](builder["AMULE_PROFILE"], "background", [])
+        builder["build"](upgrade, metadata | {"version": "3.2.1"} | default, upgraded_payload, key)
+        forged = work / "amule-scanner.swu"
+        request = {"default": "ordinary", "workloads": {"scanner": "background"}}
+        builder["build"](forged, metadata | {"schema": 2, "work": request}, upgraded_payload, key)
+        assert invoke("inspect", forged, expected=2)["error"] == "manifest_invalid"
         with (runtime / "revival-amule.service.lock").open("rb") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
             assert invoke("install", upgrade, expected=3)["error"] == "amule_stop_required"
             assert invoke("uninstall", "amule", expected=3)["error"] == "amule_stop_required"
         assert invoke("install", upgrade)["app"]["version"] == "3.2.1"
         assert not installed.exists()
-        invoke("materialize", "amule")
+        assert invoke("materialize", "amule")["declared_work"] == default["work"]
+        assert (installed / ".background").read_bytes() == b"service\n"
         assert marker.read_text() == upgraded_revision
         assert invoke("rollback", "amule")["app"]["version"] == "3.2.0"
         assert not marker.exists()
         invoke("materialize", "amule")
+        assert not (installed / ".background").exists()
         assert marker.read_text() == original_revision
         assert not invoke("uninstall", "amule")["app"]["installed"]
         assert not installed.exists() and state_file.read_text() == "persistent"
@@ -193,11 +216,115 @@ def fixture(work, args):
     print("PASS signed SWU lifecycle, rollback materialization, invalidation, tampering and persistent app data")
 
 
+def test_media_work(work, args, invoke, key, runtime, state):
+    tree = args.media_tree
+    if not tree:
+        tree = work / "media"
+        (tree / "licenses").mkdir(parents=True)
+        (tree / "licenses/fixture").write_text("Synthetic test fixture")
+        (tree / "bin").mkdir()
+        command(args.arm_cc, "-marm", "-march=armv5te", "-nostdlib", "-pie", "-Wl,--build-id=none,-s",
+                work / "exit-11-armv5te.S", "-o", tree / "bin/minidlnad")
+    payload = builder["application_tree"](tree, builder["MEDIA_PROFILE"])
+    metadata = {"schema": 2, "id": "media", "name": "Media", "version": "1.1.0",
+                "abi": builder["AMULE_ABI"], "profile": builder["MEDIA_PROFILE"],
+                "requires": ["revival-app-api-v2"]}
+    # The signed envelope cannot add arbitrary scheduler settings, protected
+    # classes, unknown workloads or a manufactured launcher marker.
+    invalid = [None, {}, {"default": "ordinary", "workloads": {}, "nice": -20}]
+    invalid.extend({"default": value, "workloads": {}} for value in (
+        "protected", "realtime", "P0", "ordinary\0extra", False, 0, None))
+    invalid.extend({"default": base, "workloads": hints} for base, hints in (
+        ("ordinary", []),
+        ("ordinary", {"scanner": "protected"}), ("ordinary", {"../scanner": "background"}),
+        ("ordinary", {"scanner": 7}), ("ordinary", {"scanner": "background", "http": "ordinary"}),
+        ("background", {"scanner": "ordinary"}),
+    ))
+    for i, request in enumerate(invalid):
+        attack = work / f"bad-media-{i}.swu"
+        builder["build"](attack, metadata | {"work": request}, payload, key)
+        assert invoke("install", attack, expected=2)["error"] == "manifest_invalid"
+    forged = work / "forged-marker.swu"
+    files = [(".background", b"service\n"), ("bin/minidlnad", (tree / "bin/minidlnad").read_bytes()),
+             ("licenses/fixture", b"fixture")]
+    builder["build"](forged, metadata | {"work": {"default": "ordinary", "workloads": {}}},
+                     gzip.compress(builder["cpio_crc"](files)), key)
+    assert invoke("install", forged, expected=2)["error"] == "application_tree_invalid"
+
+    def package(version, *options):
+        path = work / f"media-{version}.swu"
+        command("python3", HERE / "make-bundle.py", "--id", "media", "--name", "Media",
+                "--tree", tree, "--version", version, "--key", key, "--output", path, *options)
+        return path
+
+    # Run the same unprivileged launcher logic in a fresh process. The
+    # synthetic fixture does not need a privileged mount namespace or a NAS.
+    probe = work / "priority"
+    command("cc", "-std=c11", "-D_GNU_SOURCE", "-Wall", "-Wextra", "-Werror",
+            "-I", HERE, "-x", "c", "-", "-o", probe, input=b"""
+#include "app-work.h"
+int main(int argc, char **argv) {
+    if (argc != 2) return 1;
+    enum app_background scope = app_background_scope(argv[1], getuid());
+    if (scope == APP_BACKGROUND_SERVICE) app_background_service();
+    printf("%d %d", scope, getpriority(PRIO_PROCESS, 0));
+    return 0;
+}
+""")
+    marker = runtime / "revival-apps/media/payload/.background"
+    initial = os.getpriority(os.PRIO_PROCESS, 0)
+
+    def start(scope, nice):
+        observed = command(probe, marker).stdout.decode()
+        assert observed == f"{scope} {nice}", observed
+        assert os.getpriority(os.PRIO_PROCESS, 0) == initial
+
+    old = package("1.0.0")
+    upgrade = package("1.1.0", "--workload", "scanner=background")
+    service = package("1.2.0", "--work-class", "background")
+    declaration = {"default": "ordinary", "workloads": {"scanner": "background"}}
+    assert "declared_work" not in invoke("inspect", old)["app"]
+    assert invoke("inspect", upgrade)["app"]["declared_work"] == declaration
+    invoke("install", old)
+    invoke("materialize", "media")
+    start(0, initial)
+    invoke("install", upgrade)
+    assert invoke("materialize", "media")["declared_work"] == declaration
+    assert (marker.parent / "bin/minidlnad").read_bytes() == (tree / "bin/minidlnad").read_bytes()
+    assert marker.read_bytes() == b"scanner\n" and marker.stat().st_mode & 0o777 == 0o444
+    start(2, initial)
+    with (runtime / "revival-media.service.lock").open("rb") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        for action in ("install", "materialize", "rollback", "uninstall"):
+            assert invoke(action, service if action == "install" else "media",
+                          expected=3)["error"] == "media_stop_required"
+    invoke("rollback", "media")
+    assert not marker.parent.exists()
+    assert "declared_work" not in invoke("materialize", "media")
+    start(0, initial)
+    invoke("rollback", "media")
+    invoke("materialize", "media")
+    start(2, initial)
+    invoke("install", service)
+    invoke("materialize", "media")
+    start(1, max(initial, 5))
+    assert command("nice", "-n", "10", probe, marker).stdout.decode() == f"1 {min(19, initial + 10)}"
+    marker.chmod(0o644)
+    start(0, initial)
+    marker.unlink()
+    marker.symlink_to(tree / "bin/minidlnad")
+    start(0, initial)
+    invoke("uninstall", "media")
+    assert not marker.parent.exists()
+    (state / "apps/registry/media").unlink()
+    print("PASS signed work hints, profile limits, launcher nice, service locks and schema 1 rollback")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("arm-cc", "swupdate", "jansson"):
         parser.add_argument("--" + name, required=True, type=lambda value: Path(value).absolute())
-    for name in ("qemu", "sysroot", "swupdate-lib", "amule-tree"):
+    for name in ("qemu", "sysroot", "swupdate-lib", "amule-tree", "media-tree"):
         parser.add_argument("--" + name, type=lambda value: Path(value).absolute())
     args = parser.parse_args()
     if args.qemu and not (args.sysroot and args.swupdate_lib):
