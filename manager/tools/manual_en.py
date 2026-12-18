@@ -98,7 +98,7 @@ TEXT = {
         "Prepare the service and connection",
         "Check version, dependencies and the fallback package. Turn off Offline and Test catalog. Confirm the IP and public dashboard PEM certificate as on page 9. Resolve any certificate change before continuing.",
         "Approve Send for verification",
-        "Select the PEM and application package. Sign in, confirm the address and check the name, version, ABI and digest. A declared priority is the package request the NAS accepted. Back up data and configuration and stop the service.",
+        "Select the PEM and application package. Sign in, confirm the address and check the name, version, ABI and digest. The NAS validates the requested priority. Its effect on the process may be unknown. Back up data and configuration and stop the service.",
         "Authorize Install package separately",
         "Authenticate again. Manager repeats the checks and blocks changes. Confirmation installs the app on the NAS. Verify version, service and data in the dashboard. For example, play an indexed item with ReadyMedia.",
         "HTTPS tested with a local server",

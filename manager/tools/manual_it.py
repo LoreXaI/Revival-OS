@@ -110,7 +110,7 @@ TEXT["declared-work"] = [
     "Prepara il servizio e la connessione",
     "Controlla versione, dipendenze e pacchetto di ritorno. Disattiva Offline e Catalogo di prova. Conferma IP e certificato pubblico PEM della dashboard come a pagina 9. Se il certificato è cambiato, chiarisci il motivo prima di continuare.",
     "Autorizza Invia per verifica",
-    "Scegli PEM e pacchetto. Autenticati e conferma l’indirizzo. Confronta nome, versione, ABI e impronta. La priorità dichiarata, quando presente, è la richiesta convalidata dal NAS. Salva dati e configurazione e ferma il servizio.",
+    "Scegli PEM e pacchetto. Autenticati e conferma l’indirizzo. Confronta nome, versione, ABI e impronta. Il NAS convalida la priorità richiesta. L’effetto sul processo può restare ignoto. Salva dati e configurazione e ferma il servizio.",
     "Autorizza separatamente Installa pacchetto",
     "Autenticati di nuovo. Il Manager ripete i controlli e blocca eventuali variazioni. La conferma installa l’app sul NAS. Verifica versione, servizio e dati nella dashboard, ad esempio riproducendo un contenuto con ReadyMedia.",
     "Prova HTTPS con server locale",
