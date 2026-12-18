@@ -12,6 +12,7 @@ state=/var/lib/revival-state
 runtime=$run/revival-storage-maintenance
 journal=$state/storage-maintenance-journal
 events=/usr/libexec/revival/storage-event
+observer=/usr/libexec/revival/workload-observe
 
 case "$#:${1:-}" in
     1:status) exec cat "$runtime/status.json" ;;
@@ -67,9 +68,38 @@ else
 fi
 
 coverage_needed=no coverage_ready=no storage_locked=no
+topology_ready=no
 last=null missed=null next=null next_job=null deadline=null queue=
 legacy_job= legacy_result= legacy_time=0 legacy_sectors=- missed_job= missed_time=0 missed_deadline=0 extra=
 active_job= active_due=0 render_plans=no clock_ready=no retry_delay=1800 raid_retry_delay=86400
+# This optional sample cannot authorize work. Serialize its baseline with
+# the scheduler lock, but release all storage/config locks before observing.
+workload_topology() {
+    flock -sn 9 && topology
+}
+publish_workload() {
+    local temporary
+    exec 4>&- 9>&-
+    set --
+    if [ "$render_plans" = yes ] && ! admission_hold; then
+        if [ "$topology_ready" != yes ]; then
+            array_name=
+            workload_topology 9>"$run/revival-raid-startup.lock" || :
+        fi
+        if [ "$topology_ready" = yes ]; then
+            set -- "$array_name" "${disk0##*/}" "${disk1##*/}" "$current_array" "$id0" "$id1"
+        elif [ -n "$array_name" ] && number "$current_array"; then
+            # raid_identity validated the mount even if a member is missing.
+            set -- "$array_name" "$current_array"
+        fi
+    fi
+    temporary=$(mktemp "$runtime/workload.XXXXXX") || return 1
+    if "$observer" "$@" 8>&- >"$temporary" 2>/dev/null && [ -s "$temporary" ] &&
+        chmod 0644 "$temporary" && mv -fT -- "$temporary" "$runtime/workload.json"; then
+        return 0
+    fi
+    rm -f -- "$temporary"
+}
 publish() {
     local status=$1 job=${2:-} reason=${3:-} job_json=null reason_json=null temporary jobs_json
     [ -z "$job" ] || { job_name "$job" && job_json="\"$job\""; } || return 1
@@ -83,6 +113,9 @@ publish() {
     if printf '{"schema":1,"status":"%s","job":%s,"last":%s,"reason":%s,"next":%s,"next_job":%s,"deadline":%s,"missed":%s,"queued":[%s],"jobs":[%s]}\n' \
         "$status" "$job_json" "$last" "$reason_json" "$next" "$next_job" "$deadline" "$missed" "$queue" "$jobs_json" > "$temporary" &&
         chmod 0644 "$temporary" && mv -fT -- "$temporary" "$runtime/status.json"; then
+        if [ "$action" != stop ] && [ -x "$observer" ]; then
+            trap 'publish_workload || :' EXIT
+        fi
         return 0
     fi
     rm -f -- "$temporary"
@@ -215,15 +248,18 @@ smart_attempt_age() {
 }
 
 topology() {
-    raid_identity &&
-        [ "$(read_attribute "$md/level")" = raid1 ] &&
+    topology_ready=no
+    raid_identity || return 1
+    current_array=$(read_attribute "$array/diskseq")
+    number "$current_array" && [ "$(read_attribute "$md/level")" = raid1 ] &&
         [ "$(read_attribute "$md/raid_disks")" = 2 ] &&
         [ "$(read_attribute "$md/degraded")" = 0 ] || return 1
     disk0=$(ata_member 0) && disk1=$(ata_member 1) && [ "$disk0" != "$disk1" ] || return 1
-    current_array=$(read_attribute "$array/diskseq")
     id0=$(read_attribute "$disk0/diskseq")
     id1=$(read_attribute "$disk1/diskseq")
-    number "$current_array" && number "$id0" && number "$id1"
+    number "$id0" && number "$id1" &&
+        [ "$(read_attribute "$array/diskseq")" = "$current_array" ] || return 1
+    topology_ready=yes
 }
 same_topology() {
     topology && [ "$array_id:$disk_id0:$disk_id1" = "$current_array:$id0:$id1" ]
@@ -387,7 +423,7 @@ quiet_load() {
         cpu_before=$(cpu_counters) || { reason=load; return 1; }
         net_before=$(network_counters)
     fi
-    sleep 2
+    sleep 2 || { reason=load; return 1; }
     disk_sample "$disk0" "$first" && disk_sample "$disk1" "$second" || return 1
     [ "$system_load" = yes ] || return 0
     if ! cpu_after=$(cpu_counters) || ! quiet_cpu "$cpu_before" "$cpu_after"; then reason=load; return 1; fi
@@ -558,25 +594,50 @@ check_members() {
     esac
 }
 maintenance_protected() {
-    protect_fresh=0 protect_maintenance=0
+    if admission_hold; then return 0; fi
+    protect_fresh=0 protect_maintenance=0 protect_shutdown=0
     storage_guard || :
-    if [ "$protect_maintenance" = 1 ]; then
+    if [ "$protect_maintenance" = 1 ] || [ "$protect_shutdown" = 1 ]; then
         reason=storage_protection
         return 0
     fi
-    if [ "${admission:-preferred}" != preferred ] && [ "$protect_fresh" != 1 ]; then
+    if [ "$protect_fresh" != 1 ]; then
         reason=protection_pending
         return 0
     fi
     return 1
 }
+admission_hold() {
+    local marker
+    for marker in "$state/storage-layout-hold" "$state/storage-layout-integrity-pending"; do
+        if [ -e "$marker" ] || [ -L "$marker" ]; then reason=storage_layout; return 0; fi
+    done
+    for marker in "$run/revival-supervision/shutdown" "$run/revival-supervision/maintenance"; do
+        if [ -e "$marker" ] || [ -L "$marker" ]; then reason=storage_protection; return 0; fi
+    done
+    return 1
+}
 preflight() {
-    local disk_snapshot
+    local disk_snapshot sampled=no
     if maintenance_protected; then return 1; fi
     reason=identity
     same_topology || return 1
     reason=busy
-    [ "$(read_attribute "$md/sync_action")" = idle ] && quiet_load || return 1
+    [ "$(read_attribute "$md/sync_action")" = idle ] || return 1
+    # Counter reads alone need no storage reservation. A service, health
+    # sampler or array transition can use the full two-second window.
+    exec 9>&-
+    storage_locked=no topology_ready=no
+    if quiet_load; then sampled=yes; fi
+    exec 9>"$run/revival-raid-startup.lock"
+    flock -n 9 || { reason=storage_lock; return 1; }
+    storage_locked=yes
+    if maintenance_protected; then return 1; fi
+    [ "$sampled" = yes ] || return 1
+    reason=identity
+    same_topology || return 1
+    reason=busy
+    [ "$(read_attribute "$md/sync_action")" = idle ] || return 1
     check_members disk_power || return 1
     # Recheck before invoking a mutating native command. The non-waking
     # SMART flag remains in effect if a drive spun down in the meantime.
@@ -1509,8 +1570,10 @@ oldest_reason=
 while read -r due order job; do
     job_policy "$job"
     admission=$(admission_mode "$due")
-    if ! admission_reason; then
-        rm -f -- "$runtime/quiet-$job"
+    if [ "$storage_locked" != yes ]; then
+        reason=storage_lock
+    elif ! admission_reason; then
+        if [ "$reason" != storage_lock ]; then rm -f -- "$runtime/quiet-$job"; fi
     elif ! ready_after_quiet; then
         reason=settling
     else

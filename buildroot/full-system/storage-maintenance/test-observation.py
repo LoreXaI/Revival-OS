@@ -29,6 +29,7 @@ def exercise_load(directory, busybox):
     script.write_text(helpers + preflight + r"""
 set -eu
 job=$1 admission=$2 disk0=$PWD/sdb disk1=$PWD/sdc proc=$PWD/proc sys=$PWD/sys md=$PWD/md
+run=$PWD/run state=$PWD/state
 cpu_busy_percent=60 network_busy_mib_s=2
 read_attribute() { if [ "$1" = "$md/sync_action" ]; then printf idle; else cat "$1"; fi; }
 same_topology() { return 0; }
@@ -45,7 +46,7 @@ sleep() {
 }
 if preflight; then printf allowed; else printf '%s' "$reason"; fi
 """)
-    for path in ("sdb", "sdc", "proc", "sys/class/net/eth0/statistics"):
+    for path in ("run", "sdb", "sdc", "proc", "sys/class/net/eth0/statistics"):
         (directory / path).mkdir(parents=True)
 
     def stat(reads=10, sectors=80, pending=0, busy=100, weighted=150, flush=0):
@@ -122,7 +123,7 @@ def exercise_smart(directory, busybox):
     script.write_text("""
 set -eu
 . "$1"
-runtime=$PWD/run
+runtime=$PWD/run run=$PWD/run state=$PWD/state
 dev=/dev md=/md disk0=/disks/sdb disk1=/disks/sdc
 boot=test-boot job=smart-${TEST_TYPE:-short} slot=2026-49 array_id=2 disk_id0=3 disk_id1=4 role=${ROLE:-1}
 started=12345678
@@ -223,6 +224,8 @@ fi
              issued=False, PROTECTED="1", admission="overdue")
     run_case("stale-protection-before-command", log(), log(PASSED), "status deferred protection_pending",
              issued=False, FRESH="0", admission="ordinary")
+    run_case("stale-preferred-before-command", log(), log(PASSED), "status deferred protection_pending",
+             issued=False, FRESH="0", admission="preferred")
     run_case("extended-unreadable", log(), log(PASSED), "result passed", EXTENDED_BROKEN="1")
     run_case("after-failed-test", log(FAILED), log(PASSED, FAILED), "result passed", BEFORE_CODE="112")
     run_case("unchanged", log(PASSED), log(PASSED), "result unverified")

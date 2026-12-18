@@ -34,6 +34,7 @@ def exercise(work, busybox):
     journal = state / "storage-maintenance-journal"
     runtime = run / "revival-storage-maintenance"
     status = runtime / "status.json"
+    workload = runtime / "workload.json"
     trace = work / "calls"
     notices = work / "notices"
     boot = work / "proc/sys/kernel/random/boot_id"
@@ -99,6 +100,7 @@ echo "8 2 0:7 / /sys $mount,relatime - sysfs sysfs $super" >'{sysfs_record}'
         ("/usr/libexec/revival/storage-maintenance-md", f"{work}/md-observer"),
         ("/usr/libexec/revival/storage-raid-common.sh", common),
         ("/usr/libexec/revival/storage-event", f"{work}/event"),
+        ("/usr/libexec/revival/workload-observe", f"{work}/observe"),
         ("/usr/sbin/revival-state require", f"{work}/require require"),
         ("ls -ldn -- ", f"{work}/owners "),
         ("sleep 2", f"{work}/sample-window"), ("date -u", f"{work}/clock"),
@@ -107,6 +109,20 @@ echo "8 2 0:7 / /sys $mount,relatime - sysfs sysfs $super" >'{sysfs_record}'
     executable(work / "owners", 'ls -ldn -- "$@" | awk \'{$3=0; $4=0; print}\'\n')
     executable(work / "clock", f'if [ "$1" = -d ]; then exec "{busybox}" date -u "$@"; fi\ncat "{work}/clock-value"\n')
     executable(work / "sample-window", f"""
+# A real flock from an independent descriptor must be possible during sampling.
+exec 6>'{run}/revival-raid-startup.lock'
+flock -n 6
+if [ -f '{work}/sample-takeover' ]; then
+    read -r change < '{work}/sample-takeover'
+    rm '{work}/sample-takeover'
+    case "$change" in
+        recovery) echo recover > '{md}/sync_action' ;;
+        replace) echo 99 > '{work}/sys/block/sdb/diskseq' ;;
+        shutdown) touch '{run}/revival-supervision/shutdown' ;;
+        hold) (sleep 2) </dev/null >/dev/null 2>&1 8>&- & ;;
+        *) exit 1 ;;
+    esac
+fi
 if [ -f '{work}/replacement-policy' ]; then
     mv -f '{work}/replacement-policy' '{policy}'
 fi
@@ -136,6 +152,17 @@ else
 fi
 printf '%s %s %s %s %s %s %s %s %s 0 0\\n' \\
     "$cpu" "$user" "$nice" "$system" "$idle" "$wait" "$irq" "$softirq" "$steal" > '{work}/proc/stat'
+""")
+    executable(work / "observe", f"""
+if [ -e '{work}/observer-fail' ]; then printf '{{'; exit 1; fi
+if [ "$#" -gt 0 ]; then
+    case "$*" in "md_prova sdb sdc 21 10 11"|"md_prova 21") ;; *) exit 1 ;; esac
+    exec 6>'{run}/revival-raid-startup.lock'
+    flock -n 6
+    exec 5<'{state}'
+    flock -n 5
+fi
+printf '{{"devices":"%s"}}\\n' "$*"
 """)
     executable(work / "sync", f"printf 'sync\n' >> '{trace}'\n")
     executable(work / "event", f"printf '%s\n' \"$*\" >> '{notices}'\n")
@@ -289,6 +316,7 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
     clock("2026-12-05T01:49:00")
     assert tick("start")["status"] == "disabled"
     assert not journal.exists() and not read_lines()
+    assert json.loads(workload.read_text()) == {"devices": ""}
     write(work / "verified", "")
     settings_for(smart_short_enabled="true")
     assert tick()["reason"] == "clock"
@@ -330,6 +358,30 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
     write(first / "stat", "2 0 20 0 4 0 40 0 1 0 0\n")
     assert tick()["reason"] == "busy" and not smart_calls()
     write(first / "stat", "2 0 20 0 4 0 40 0 0 0 0\n")
+    write(md / "degraded", "1\n")
+    write(md / "sync_action", "recover\n")
+    assert tick(seconds=1)["reason"] == "identity"
+    assert json.loads(workload.read_text()) == {"devices": "md_prova 21"}
+    write(md / "degraded", "0\n")
+    write(md / "sync_action", "idle\n")
+    # Even inside the preferred hour require fresh protection. A higher
+    # priority transition during the sample must win before any ATA probe.
+    before_probe = read_lines()
+    gate.unlink()
+    assert tick(seconds=1, fresh_protection=False)["reason"] == "protection_pending"
+    for flag in (state / "storage-layout-integrity-pending", run / "revival-supervision/maintenance"):
+        write(flag, "")
+        assert tick(seconds=1)["reason"] == ("storage_layout" if flag.parent == state else "storage_protection")
+        flag.unlink()
+    for change, reason in (("recovery", "busy"), ("replace", "identity"), ("shutdown", "storage_protection")):
+        write(work / "sample-takeover", change + "\n")
+        deferred = tick(seconds=1)
+        assert deferred["reason"] == reason and not (runtime / "quiet-smart-short").exists(), deferred
+        assert not (work / "sample-takeover").exists()
+        write(md / "sync_action", "idle\n")
+        write(first / "diskseq", "10\n")
+        (run / "revival-supervision/shutdown").unlink(missing_ok=True)
+    assert read_lines() == before_probe
     with (run / "revival-raid-startup.lock").open("w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         locked = tick()
@@ -338,15 +390,25 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
     write(work / "network-plan", "eth0 rx 2200100\neth1 tx 2200100\n")
     write(work / "busy-cpu", "")
     assert tick()["reason"] == "settling" and not calls()
+    assert json.loads(workload.read_text()) == {"devices": "md_prova sdb sdc 21 10 11"}
+    write(work / "observer-fail", "")
     write(work / "sdc-mode", "standby\n")
     assert tick()["reason"] == "standby" and not calls()
+    assert json.loads(workload.read_text()) == {"devices": "md_prova sdb sdc 21 10 11"}
+    assert list(runtime.glob("workload.*")) == [workload]
+    (work / "observer-fail").unlink()
     write(work / "sdc-mode", "unsupported\n")
     assert tick()["reason"] == "unsupported" and not calls()
     write(work / "sdc-mode", "passed\n")
     assert tick()["reason"] == "settling" and not calls()
+    quiet = runtime / "quiet-smart-short"
+    untouched = quiet.read_bytes()
+    write(work / "sample-takeover", "hold\n")
+    assert tick(seconds=1)["reason"] == "storage_lock"
+    assert quiet.read_bytes() == untouched and not calls()
+    assert json.loads(workload.read_text()) == {"devices": ""}
     with (run / "revival-raid-startup.lock").open("w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        quiet = runtime / "quiet-smart-short"
         before_lock = quiet.read_text()
         assert tick(seconds=150)["reason"] == "storage_lock" and not calls()
         assert quiet.read_text() == before_lock
@@ -358,8 +420,10 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
     assert not quiet.exists()
     settings_for(smart_short_enabled="true")
     assert tick()["reason"] == "settling" and not calls()
+    workload.unlink()
     first_start = tick()
     assert first_start["job"] == "smart-short" and first_start["status"] == "running", first_start
+    assert json.loads(workload.read_text()) == {"devices": "md_prova sdb sdc 21 10 11"}
     assert job(first_start, "smart-short")["last_attempt"]["result"] == "in_progress"
     assert calls() == ["-t short sdb"]
     assert read_lines().index("sync") < read_lines().index("-t short sdb")
