@@ -4,7 +4,7 @@ import runpy
 import shutil
 import subprocess
 from copy import deepcopy
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import httpx
@@ -80,7 +80,7 @@ def test_unknown_signer(tmp_path, fixture):
 
 
 def test_expired(tmp_path, fixture):
-    generate(fixture, expires=datetime(2001, 1, 1, tzinfo=timezone.utc))
+    generate(fixture, expires=datetime(2001, 1, 1, tzinfo=UTC))
     with pytest.raises(CatalogError, match="expired"):
         Catalog(tmp_path, demo=True).refresh()
 
@@ -128,6 +128,30 @@ def test_rollback_and_withdrawal(tmp_path, fixture, document):
     release = document["releases"][0]
     release["withdrawn"] = True
     assert not api.compatible(release, "build", "preview", "TS-419P+", "ts419pplus", None, True, None)
+
+
+def test_firmware_preview_version_and_physical_update_gate(document):
+    release = document["releases"][0]
+    profile = ("TS-419P+", "ts419pplus")
+    release["version"] = "1.91-rc1"
+    release["qualification"][0]["scope"] = "host"
+    assert api.compatible(release, "build", "preview", *profile, None, False, None)
+    assert not api.compatible(release, "build", "stable", *profile, None, False, None)
+
+    release["supported_operations"].append("update")
+    release["compatibility"]["update_from"] = ["1.90"]
+    record = {
+        "operation": "update", "scope": "host", "evidence": "synthetic gate fixture",
+        "limits": "local test only", "requires": ["source"],
+    }
+    release["qualification"].append(record)
+    assert not api.compatible(release, "update", "preview", *profile, "1.90", False, None)
+
+    record["scope"] = "physical"
+    assert api.compatible(release, "update", "preview", *profile, "1.90", False, None)
+    assert not api.compatible(release, "update", "preview", *profile, "v1.90", False, None)
+    release["version"] = "1.90-rc2"
+    assert not api.compatible(release, "update", "preview", *profile, "1.90", False, None)
 
 
 @pytest.mark.parametrize("field,value", [

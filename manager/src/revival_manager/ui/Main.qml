@@ -87,6 +87,10 @@ ApplicationWindow {
             events = api?.history() || [];
             failed = error !== "";
             if (op === "resident") {
+                if (!error && result.activity) {
+                    win.status = t("Attività NAS · lettura completata", "NAS activity · snapshot received");
+                    return;
+                }
                 const hints = {
                     NAS_CERTIFICATE: t("Controlla il certificato PEM e la data del PC.", "Check the PEM certificate and PC clock."),
                     NAS_DENIED: t("Verifica account e ruolo amministratore.", "Check credentials and administrator role."),
@@ -444,6 +448,13 @@ ApplicationWindow {
                         Layout.fillWidth: true
                     }
                     Act {
+                        objectName: "overviewNasActivity"
+                        visible: page === 0 && device.matched === true && device.system === "Revival" && !offline && !demo
+                        enabled: !busy
+                        text: t("Attività NAS", "NAS activity")
+                        onClicked: win.go(3)
+                    }
+                    Act {
                         visible: page === 0
                         text: device.model ? t("Modifica inventario", "Edit inventory") : t("Aggiungi NAS", "Add NAS")
                         primary: true
@@ -619,7 +630,7 @@ ApplicationWindow {
                                     font.pixelSize: 16
                                 }
                                 Sub {
-                                    text: [t("Prepara un NAS da QTS", "Prepare a NAS from QTS"), t("Controlla le release", "Check releases"), t("Gestisci le applicazioni", "Manage applications"), t("Scegli come recuperare il NAS", "Choose a recovery path")][tile.index]
+                                    text: [t("Prepara un NAS da QTS", "Prepare a NAS from QTS"), t("Controlla le release", "Check releases"), t("Applicazioni e attività NAS", "Apps and NAS activity"), t("Scegli come recuperare il NAS", "Choose a recovery path")][tile.index]
                                 }
                             }
                             Label {
@@ -913,9 +924,68 @@ ApplicationWindow {
         objectName: "residentPanel"
         property bool apps: false
         property var reviewed: ({})
+        property var activity: null
+        property string readAt: ""
         property bool available: device.system === "Revival" && !!device.matched && !offline && !demo
+        function workLabel(value) {
+            return value === "background" ? t("in background", "background") : t("ordinario", "ordinary");
+        }
+        function declarationText(work) {
+            if (!work)
+                return t("Priorità non dichiarata dal pacchetto o non riportata dal NAS.", "The package or NAS provided no priority declaration.");
+            const scanner = work.workloads.scanner;
+            return t("Priorità dichiarata · servizio ", "Declared priority · service ") + workLabel(work.default)
+                + (scanner ? " · scanner " + workLabel(scanner) : "")
+                + "\n" + t("Il NAS decide come applicarla.", "The NAS determines how to apply it.");
+        }
+        function activityText(snapshot) {
+            const states = {
+                idle: t("Inattivo", "Idle"), disabled: t("Disabilitato", "Disabled"),
+                scheduled: t("Pianificato", "Scheduled"), pending: t("In attesa", "Pending"),
+                running: t("In corso", "Running"), observing: t("In verifica", "Observing"),
+                retry_wait: t("Riprova in attesa", "Waiting to retry"), attention: t("Da verificare", "Needs attention"),
+                deferred: t("Rinviato", "Deferred"), error: t("Errore", "Error"),
+                missed: t("Finestra saltata", "Missed window")
+            };
+            const signals = {
+                quiet: t("Carico contenuto", "Low load"), cpu: t("Carico CPU elevato", "High CPU load"),
+                memory: t("Memoria ridotta o sotto pressione", "Low memory or memory pressure"), io: t("Attività disco elevata", "High disk activity"),
+                mixed: t("Carico su più risorse", "Multiple resources busy"), maintenance: t("Attività RAID", "RAID activity")
+            };
+            const jobs = {"smart-short": t("SMART breve", "Short SMART"), "smart-long": t("SMART esteso", "Extended SMART"), "raid-check": t("Verifica RAID", "RAID check")};
+            const results = {passed: t("riuscito", "passed"), failed: t("fallito", "failed"), mismatch: t("discrepanze", "mismatch")};
+            const reasons = {
+                standby: t("dischi in standby", "drives in standby"),
+                busy: t("storage occupato", "storage busy"),
+                network: t("traffico di rete elevato", "high network load"),
+                load: t("carico di sistema elevato", "high system load"),
+                storage_lock: t("accesso allo storage in attesa", "awaiting storage access"),
+                storage_protection: t("protezione storage attiva", "storage protection active"),
+                protection_pending: t("attesa verifica protezioni", "awaiting protection check"),
+                storage_layout: t("preparazione del volume", "volume preparation"),
+                disk_stalled: t("I/O senza avanzamento", "I/O not progressing"),
+                settling: t("attesa di un secondo campione", "awaiting a second sample"),
+                retry_daily: t("riprova giornaliera", "daily retry"),
+                retry_cooldown: t("riprova differita", "retry delayed")
+            };
+            const lines = [t("Manutenzione · ", "Maintenance · ") + (states[snapshot.status] || t("Dati assenti", "Unavailable"))];
+            for (const row of snapshot.jobs) {
+                lines.push(jobs[row.job] + " · " + states[row.state]
+                    + (Number.isInteger(row.percent) ? " " + row.percent + "%" : "")
+                    + (row.overdue ? t(" · in ritardo", " · overdue") : "")
+                    + (reasons[row.reason] ? " · " + reasons[row.reason] : "")
+                    + (Number.isInteger(row.next_event) && row.next_event > 0
+                        ? " · " + new Date(row.next_event * 1000).toISOString().slice(0, 16).replace("T", " ") + " UTC" : "")
+                    + (row.last_verified ? t(" · ultimo esito verificato ", " · last verified result ") + results[row.last_verified] : ""));
+            }
+            lines.push((signals[snapshot.signal] || t("Carico non disponibile", "Load unavailable"))
+                + (snapshot.check_kib_s ? " · " + snapshot.check_kib_s + " KiB/s" : "")
+                + (Number.isInteger(snapshot.sample_age) ? t(" · età alla lettura ", " · age at retrieval ") + snapshot.sample_age + " s" : ""));
+            return lines.join("\n");
+        }
         function clearReview() {
             reviewed = {};
+            activity = null;
             confirm.checked = false;
         }
         function send(verb) {
@@ -927,6 +997,7 @@ ApplicationWindow {
                 certificate: pem.text,
                 file: bundle.text,
                 offline: offline,
+                demo: demo,
                 consent: confirm.checked,
                 review: reviewed
             };
@@ -945,20 +1016,39 @@ ApplicationWindow {
                 credential.clear();
                 endpoint.clearReview();
             }
+            function onDemoChanged() {
+                credential.clear();
+                endpoint.clearReview();
+            }
         }
         Connections {
             target: api
             function onFinished(op, result, error) {
                 if (op === "resident" && !error && result.app && !result.installed && endpoint.apps)
                     endpoint.reviewed = result;
+                if (op === "resident" && !error && result.activity && endpoint.apps && endpoint.available) {
+                    endpoint.activity = result.activity;
+                    endpoint.readAt = Qt.formatDateTime(new Date(), "yyyy-MM-dd hh:mm:ss");
+                }
             }
         }
         contentItem: ColumnLayout {
             spacing: 10
             H {
-                text: endpoint.apps ? t("Pacchetto sul NAS", "Package on NAS") : t("Verifica sul NAS", "Verify on NAS")
+                text: endpoint.activity ? t("Attività NAS", "NAS activity") : endpoint.apps ? t("Pacchetto sul NAS", "Package on NAS") : t("Verifica sul NAS", "Verify on NAS")
+            }
+            Txt {
+                objectName: "nasActivity"
+                visible: !!endpoint.activity
+                text: endpoint.activity ? endpoint.activityText(endpoint.activity) : ""
             }
             Sub {
+                visible: !!endpoint.activity
+                text: t("Lettura del ", "Retrieved ") + endpoint.readAt + " · "
+                    + t("Per i dettagli e la pianificazione apri Manutenzione storage nella dashboard.", "For details and scheduling, open Storage maintenance on the dashboard.")
+            }
+            Sub {
+                visible: !endpoint.activity
                 text: endpoint.available ? t("Confronta l’indirizzo e usa il certificato pubblico PEM della dashboard già verificato. Le credenziali servono per una sola operazione.", "Check the address and use the previously verified public dashboard PEM certificate. Credentials apply to one operation.") : t("Per connetterti registra un TS-419P+ con sistema Revival. Disattiva Offline e Catalogo di prova.", "Register a TS-419P+ running Revival and disable Offline and Test catalog to connect.")
             }
             ColumnLayout {
@@ -1004,12 +1094,24 @@ ApplicationWindow {
                 Tip {
                     text: endpoint.reviewed.app ? endpoint.reviewed.app.name + " · " + endpoint.reviewed.app.version + " · " + endpoint.reviewed.app.abi + "\nSHA-256 " + endpoint.reviewed.sha256 + "\n" + t("Ferma il servizio e salva i dati prima di installare.", "Stop the service and back up data before installation.") : endpoint.apps ? t("La verifica invia il pacchetto. Per installarlo devi confermare di nuovo.", "Verification uploads the package. Installation requires another confirmation.") : t("L’invio occupa spazio sul NAS. Per riavviare in manutenzione usa la dashboard dopo la verifica.", "Upload uses NAS storage. Use the dashboard for the maintenance reboot after verification.")
                 }
+                Txt {
+                    objectName: "declaredWork"
+                    visible: !!endpoint.reviewed.app
+                    text: visible ? endpoint.declarationText(endpoint.reviewed.app.declared_work) : ""
+                }
                 CheckBox {
                     id: confirm
                     text: (endpoint.reviewed.app ? t("Autorizzo l’installazione su ", "I authorize installation on ") : t("Confermo il NAS e l’operazione su ", "I confirm this operation on ")) + (device.address || "") + ":8443"
                 }
                 RowLayout {
                     property bool ready: confirm.checked && pem.text.length > 0 && credential.text.length > 0 && account.text.length > 0 && endpoint.available
+                    Act {
+                        objectName: "readNasActivity"
+                        visible: endpoint.apps && !endpoint.reviewed.app
+                        enabled: parent.ready
+                        text: t("Leggi attività NAS", "Read NAS activity")
+                        onClicked: endpoint.send("activity")
+                    }
                     Act {
                         visible: !endpoint.apps
                         enabled: parent.ready

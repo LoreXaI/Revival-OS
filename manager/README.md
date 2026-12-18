@@ -1,4 +1,6 @@
-# Revival OS Manager · 0.3.1
+# Revival OS Manager · 0.4.0 in sviluppo
+
+I sorgenti del Manager 0.4.0 aggiungono la lettura delle attività NAS e mostrano la priorità dichiarata durante la verifica di un pacchetto. [Compatibilità e prove della 0.4.0](docs/candidate-0.4.md). I download pubblicati restano alla 0.3.1.
 
 [Code signing policy](docs/code-signing.md) · [Prove della 0.3.0](docs/candidate-0.3.md) · [Contribuire](../CONTRIBUTING.md) · [Segnalazioni di sicurezza](../SECURITY.md)
 
@@ -48,12 +50,15 @@ Le operazioni remote sono state provate su un server HTTPS locale con certificat
 
 - In **Aggiornamenti**, usa **Leggi stato**. **Invia per verifica** trasferisce sul NAS il bundle di sistema firmato per quel dispositivo. Lo stato `ready` indica che la verifica è terminata. Controlla gli impedimenti nella dashboard, da cui puoi autorizzare il riavvio in manutenzione. Dopo il riavvio verifica versione e servizi.
 - In **Pacchetti**, **Invia per verifica** trasferisce il pacchetto applicativo di massimo 8 MiB. Controlla nome, versione, ABI e SHA-256. Salva i dati e ferma il servizio. **Installa pacchetto** richiede una nuova autenticazione e conferma. Dopo l’installazione verifica servizio e dati nella dashboard.
+- Con i sorgenti della **0.4.0**, apri **Pacchetti → Leggi attività NAS** dopo aver scelto il certificato e confermato indirizzo e credenziali. Puoi lasciare vuoto il campo del pacchetto. La lettura mostra lo stato delle manutenzioni e, se disponibile, un campione recente del carico. Per cambiare la pianificazione apri **Manutenzione storage** nella dashboard. Nella verifica del pacchetto, la priorità dichiarata dal servizio o dallo scanner descrive la richiesta convalidata dal NAS. La priorità effettiva dipende dal processo avviato.
 
 Se la connessione si interrompe, controlla lo stato residente prima di riprovare. [Procedura e limiti delle prove](docs/candidate-0.3.md)
 
 ![Verifica di un pacchetto con inventario dimostrativo](docs/screenshots/resident.png)
 
 ## Quick start
+
+Manager **0.4.0 is in development**. Published downloads below remain at 0.3.1. In a development build, **Packages → Read NAS activity** takes a single authenticated snapshot with no package upload. Check maintenance jobs, verified results and recent load where available. To change the schedule, use the NAS dashboard. Package verification displays the service and scanner priorities declared by the package when the NAS reports them. These declarations describe requested behavior. Confirm the effective priority on the running NAS.
 
 [Windows x64 setup](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.1/RevivalManager-Setup.exe) includes Python and Qt. It is unsigned. See [Windows setup](docs/windows.md) for verification. On Ubuntu [install the amd64 package](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.1/revival-manager_0.3.1_amd64.deb) with recommended dependencies. Confirm the installer digest through an independent trusted channel before first use.
 
@@ -95,4 +100,4 @@ Use `revival-manager --help` for JSON CLI operations. Keep image paths and inven
 
 [Manuale italiano · PDF](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.1/Revival-OS-Manager-IT.pdf) · [English manual · PDF](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.1/Revival-OS-Manager-EN.pdf)
 
-Per rigenerare i due manuali della versione desktop 0.3.1, esegui `python tools/manual.py` da questa cartella su Linux con ReportLab e i font Noto Sans installati. Le schermate sono in [docs/screenshots](docs/screenshots).
+I manuali del ramo di sviluppo [in italiano](docs/Revival-OS-Manager-IT.pdf) e [in inglese](docs/Revival-OS-Manager-EN.pdf) descrivono anche **Attività NAS** e le priorità dichiarate. Per rigenerarli esegui `python tools/manual.py` da questa cartella su Linux con ReportLab e i font Noto Sans installati. Le schermate sono in [docs/screenshots](docs/screenshots).

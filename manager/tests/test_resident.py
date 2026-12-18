@@ -52,7 +52,52 @@ def certificate(folder):
 
 
 @pytest.fixture
-def local(tmp_path, monkeypatch):
+def nas():
+    return {
+        "app": {
+            "id": "amule",
+            "name": "aMule",
+            "abi": "arm",
+            "version": "2.0",
+            "current_version": None,
+        },
+        "telemetry": {
+            "runtime": "native",
+            "uptime_seconds": 500,
+            "storage_maintenance": {
+                "schema": 1,
+                "status": "running",
+                "job": "raid-check",
+                "jobs": [
+                    {
+                        "job": "raid-check",
+                        "state": "running",
+                        "overdue": True,
+                        "progress": {"completed": 42, "total": 100},
+                        "last_verified": {"result": "mismatch", "time": 1000},
+                    },
+                    {
+                        "job": "smart-long",
+                        "state": "retry_wait",
+                        "reason": "retry_daily",
+                        "next_retry": 1797400000,
+                    },
+                ],
+            },
+            "storage_workload": {
+                "schema": 1,
+                "uptime_s": 170,
+                "signal": "maintenance",
+                "md_action": "check",
+                "md_speed_kib_s": 8192,
+            },
+            "private": "do-not-export",
+        },
+    }
+
+
+@pytest.fixture
+def local(tmp_path, monkeypatch, nas):
     address = "192.168.10.11"
     journal = Journal(tmp_path / "journal")
     journal.put("device", inventory("TS-419P+", address, "Revival", "1.90"))
@@ -71,13 +116,7 @@ def local(tmp_path, monkeypatch):
     }
     log = []
     cookie = resident.SESSION + "=" + "d" * 64
-    app = {
-        "id": "amule",
-        "name": "aMule",
-        "abi": "arm",
-        "version": "2.0",
-        "current_version": None,
-    }
+    app = nas["app"]
     upload = "a" * 32
 
     class Handler(BaseHTTPRequestHandler):
@@ -85,6 +124,13 @@ def local(tmp_path, monkeypatch):
             pass
 
         def do_GET(self):
+            assert self.headers["Cookie"] == cookie
+            if self.path in (resident.TELEMETRY, resident.WORKLOAD):
+                log.append(self.path)
+                if self.path == resident.WORKLOAD and "reject" in nas:
+                    self.send_error(nas["reject"])
+                    return
+                return self.reply(nas["telemetry"])
             assert self.path == resident.SYSTEM
             self.reply(
                 {
@@ -160,6 +206,7 @@ def local(tmp_path, monkeypatch):
 def test_two_consents_and_no_saved_password(local):
     j, p, log = local
     review = perform(j, "resident", p)
+    assert "declared_work" not in review["app"]
     assert log == ["login", "inspect", "logout"]
     assert perform(j, "resident", dict(p, action="install", review=review))["installed"]
     assert log[-4:] == ["login", "inspect", "install", "logout"]
@@ -200,10 +247,120 @@ def test_staging_never_arms_or_reboots(local):
     assert log[2:] == ["login", "begin", "chunk", "chunk", "chunk", "verify", "logout"]
 
 
+def test_review_declared_work_again_before_install(local, nas):
+    journal, params, log = local
+    work = {"default": "ordinary", "workloads": {"scanner": "background"}}
+    nas["app"].update(id="media", name="Media", declared_work=work)
+    review = perform(journal, "resident", params)
+    assert review["app"]["declared_work"] == work
+    install = dict(params, action="install", review=json.loads(json.dumps(review)))
+    nas["app"]["declared_work"] = {"default": "background", "workloads": {}}
+    with pytest.raises(ValueError, match="NAS_CHANGED"):
+        perform(journal, "resident", install)
+    assert "install" not in log and log[-1] == "logout"
+    nas["app"]["declared_work"] = work
+    assert perform(journal, "resident", install)["installed"]
+
+
+@pytest.mark.parametrize(
+    "data",
+    [
+        None,
+        {},
+        {"default": "ordinary", "workloads": []},
+        {"default": "protected", "workloads": {}},
+        {"default": "ordinary", "workloads": {"scanner": "background"}},
+        {"default": "ordinary", "workloads": {}, "command": "ignored"},
+    ],
+)
+def test_invalid_declaration_stops_review(local, nas, data):
+    journal, params, log = local
+    nas["app"]["declared_work"] = data
+    with pytest.raises(ValueError, match="NAS_PROTOCOL"):
+        perform(journal, "resident", params)
+    assert log == ["login", "inspect", "logout"]
+
+
+def test_activity_read_only(local):
+    journal, params, log = local
+    params.pop("file")
+    result = perform(journal, "resident", dict(params, action="activity"))
+    assert log == ["login", "/api/telemetry?workload=1", "logout"]
+    assert result["activity"] == {
+        "status": "running",
+        "jobs": [
+            {
+                "job": "raid-check",
+                "state": "running",
+                "overdue": True,
+                "percent": 42,
+                "last_verified": "mismatch",
+                "reason": None,
+                "next_event": None,
+            },
+            {
+                "job": "smart-long",
+                "state": "retry_wait",
+                "overdue": False,
+                "percent": None,
+                "last_verified": None,
+                "reason": "retry_daily",
+                "next_event": 1797400000,
+            },
+        ],
+        "signal": "maintenance",
+        "sample_age": 330,
+        "check_kib_s": 8192,
+    }
+    for path in journal.root.rglob("*"):
+        if path.is_file():
+            assert b"do-not-export" not in path.read_bytes()
+
+
+def test_legacy_activity(local, nas):
+    journal, params, log = local
+    nas["reject"] = 400
+    del nas["telemetry"]["storage_workload"]
+    result = perform(journal, "resident", dict(params, action="activity"))["activity"]
+    assert log == ["login", resident.WORKLOAD, resident.TELEMETRY, "logout"]
+    assert result["status"] == "running" and result["signal"] is None
+    assert result["sample_age"] is result["check_kib_s"] is None
+
+
+@pytest.mark.parametrize("status", [401, 403, 404, 503])
+def test_no_activity_retry_on_error(local, nas, status):
+    journal, params, log = local
+    nas["reject"] = status
+    with pytest.raises(
+        ValueError, match="NAS_DENIED" if status in (401, 403) else "NAS_REJECTED"
+    ):
+        perform(journal, "resident", dict(params, action="activity"))
+    assert log == ["login", resident.WORKLOAD, "logout"]
+
+
+@pytest.mark.parametrize("stamp", [169, 501, False, None, "170"])
+def test_unusable_sample_preserves_job(nas, stamp):
+    data = nas["telemetry"]
+    data["storage_workload"]["uptime_s"] = stamp
+    view = resident.activity(data)
+    assert view.signal is view.sample_age is view.check_kib_s is None
+    assert view.jobs[0].percent == 42
+
+
+def test_no_misleading_speed_or_progress(nas):
+    data = nas["telemetry"]
+    data["storage_workload"]["md_action"] = "recover"
+    data["storage_maintenance"]["jobs"][0]["progress"]["total"] = 0
+    view = resident.activity(data)
+    assert view.check_kib_s is view.jobs[0].percent is None
+    assert view.signal == "maintenance"
+
+
 @pytest.mark.parametrize(
     "changes",
     [
         {"offline": True},
+        {"action": "activity", "demo": True},
         {"action": "arm"},
         {"consent": False},
         {"address": "192.168.10.12"},

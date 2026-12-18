@@ -5,6 +5,8 @@ import json
 import re
 import ssl
 from contextlib import suppress
+from dataclasses import asdict, dataclass
+from enum import StrEnum
 from http.client import HTTPException, HTTPSConnection
 from pathlib import Path
 
@@ -14,11 +16,182 @@ SESSION = "__Host-revival-session"
 PORT = 8443
 APPS = "/api/apps"
 SYSTEM = "/api/system-update"
+TELEMETRY = "/api/telemetry"
+WORKLOAD = TELEMETRY + "?workload=1"
 
 
 def require(condition, code="PROTOCOL"):
     if not condition:
         raise ValueError("NAS_" + code)
+
+
+class WorkClass(StrEnum):
+    ORDINARY = "ordinary"
+    BACKGROUND = "background"
+
+
+@dataclass(frozen=True)
+class DeclaredWork:
+    default: WorkClass
+    workloads: dict[str, WorkClass]
+
+    @classmethod
+    def parse(cls, app_id: str, data: object) -> "DeclaredWork":
+        require(app_id in ("amule", "media"))
+        require(isinstance(data, dict) and data.keys() == {"default", "workloads"})
+        hints = data["workloads"]
+        require(isinstance(hints, dict))
+        require(not hints or (app_id == "media" and hints.keys() == {"scanner"}))
+        try:
+            base = WorkClass(data["default"])
+            workers = {key: WorkClass(value) for key, value in hints.items()}
+        except ValueError as exc:
+            raise ValueError("NAS_PROTOCOL") from exc
+        require(base != WorkClass.BACKGROUND or workers.get("scanner", base) == base)
+        return cls(base, workers)
+
+
+@dataclass(frozen=True)
+class MaintenanceJob:
+    job: str
+    state: str
+    overdue: bool
+    percent: int | None
+    last_verified: str | None
+    reason: str | None
+    next_event: int | None
+
+
+@dataclass(frozen=True)
+class Activity:
+    status: str | None
+    jobs: list[MaintenanceJob]
+    signal: str | None
+    sample_age: int | None
+    check_kib_s: int | None
+
+
+def version_one(data):
+    return (
+        isinstance(data, dict)
+        and type(data.get("schema")) is int
+        and data["schema"] == 1
+    )
+
+
+def schedule_time(value):
+    return value if type(value) is int and 0 < value <= 253402300799 else None
+
+
+def maintenance_jobs(rows) -> list[MaintenanceJob]:
+    jobs = []
+    remaining = ["smart-short", "smart-long", "raid-check"]
+    if not isinstance(rows, list) or len(rows) > len(remaining):
+        return []
+    for row in rows:
+        if not isinstance(row, dict) or row.get("job") not in remaining:
+            return []
+        remaining.remove(row["job"])
+        state = row.get("state")
+        if state not in (
+            "disabled",
+            "scheduled",
+            "pending",
+            "running",
+            "observing",
+            "retry_wait",
+            "attention",
+        ):
+            continue
+        verified = row.get("last_verified")
+        result = verified.get("result") if isinstance(verified, dict) else None
+        reason = row.get("reason")
+        wait_reasons = (
+            "standby",
+            "busy",
+            "network",
+            "load",
+            "storage_lock",
+            "storage_protection",
+            "protection_pending",
+            "storage_layout",
+            "disk_stalled",
+            "settling",
+            "retry_daily",
+            "retry_cooldown",
+        )
+        next_event = None
+        if state == "scheduled":
+            next_event = schedule_time(row.get("next_appointment"))
+        elif state in ("pending", "retry_wait"):
+            next_event = schedule_time(row.get("next_retry"))
+        progress = row.get("progress")
+        percent = None
+        if (
+            isinstance(progress, dict)
+            and state == "running"
+            and row["job"] == "raid-check"
+        ):
+            done, total = progress.get("completed"), progress.get("total")
+            if (
+                type(done) is int
+                and type(total) is int
+                and 0 <= done <= total
+                and total > 0
+            ):
+                percent = done * 100 // total
+        jobs.append(
+            MaintenanceJob(
+                row["job"],
+                state,
+                row.get("overdue") is True,
+                percent,
+                result if result in ("passed", "failed", "mismatch") else None,
+                reason if reason in wait_reasons else None,
+                next_event,
+            )
+        )
+    return jobs
+
+
+def activity(data: dict) -> Activity:
+    """Keep only displayable status. The NAS owns policy, attribution and results."""
+    require(data.get("runtime") == "native")
+    schedule = data.get("storage_maintenance")
+    status = schedule.get("status") if version_one(schedule) else None
+    if status not in ("idle", "disabled", "deferred", "running", "error", "missed"):
+        status = None
+    jobs = maintenance_jobs(schedule.get("jobs")) if status else []
+    signal = age = speed = None
+    work = data.get("storage_workload")
+    now = data.get("uptime_seconds")
+    if version_one(work) and type(now) in (int, float) and 0 <= now <= 4294967295:
+        stamp = work.get("uptime_s")
+        if type(stamp) is int and 0 <= stamp <= now <= stamp + 330:
+            age = int(now - stamp)
+            if work.get("signal") in (
+                "quiet",
+                "cpu",
+                "io",
+                "memory",
+                "mixed",
+                "maintenance",
+            ):
+                signal = work["signal"]
+            rate = work.get("md_speed_kib_s")
+            if (
+                status == "running"
+                and schedule.get("job") == "raid-check"
+                and work.get("md_action") == "check"
+                and type(rate) is int
+                and 0 < rate <= 1048576
+            ):
+                speed = rate
+    return Activity(status, jobs, signal, age, speed)
+
+
+class _LegacyTelemetry(Exception):
+    """The original native gateway rejects query parameters with HTTP 400."""
 
 
 class Dashboard:
@@ -76,6 +249,8 @@ class Dashboard:
             )
             response = conn.getresponse()
             require(response.status not in (401, 403), "DENIED")
+            if path == WORKLOAD and response.status == 400:
+                raise _LegacyTelemetry
             require(response.status in (200, 202), "REJECTED")
             raw = response.read(1048577)
             require(len(raw) <= 1048576)
@@ -108,6 +283,10 @@ def package(client, action, path, review):
         and info["id"]
         and info["version"]
     )
+    if "declared_work" in app:
+        info["declared_work"] = asdict(
+            DeclaredWork.parse(info["id"], app["declared_work"])
+        )
     result = {
         "sha256": digest,
         "app": info,
@@ -181,14 +360,15 @@ def operate(device, params, password, progress):
     )
     action = params["action"]
     require(
-        action in ("status", "inspect", "install", "stage")
+        action in ("status", "activity", "inspect", "install", "stage")
         and params.get("consent") is True
-        and params.get("offline") is False,
+        and params.get("offline") is False
+        and params.get("demo", False) is False,
         "CONSENT",
     )
     require(password and params.get("user"), "DENIED")
     path = Path(params.get("file", ""))
-    if action != "status":
+    if action not in ("status", "activity"):
         require(
             path.is_absolute()
             and path.is_file()
@@ -217,6 +397,12 @@ def operate(device, params, password, progress):
                 and login.get("username") == params["user"],
                 "DENIED",
             )
+            if action == "activity":
+                try:
+                    data = client.call(WORKLOAD)
+                except _LegacyTelemetry:
+                    data = client.call(TELEMETRY)
+                return {"activity": asdict(activity(data))}
             if action == "status":
                 state = client.call(SYSTEM)
                 return {"phase": state["phase"], "capable": state["capable"]}
