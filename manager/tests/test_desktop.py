@@ -179,6 +179,28 @@ def test_desktop(tmp_path, monkeypatch):
     assert "Effetto sui processi non verificato" in declared.property("text")
     assert "Verificato." in win.property("status")
     shot("declared-work")
+    bridge.finished.emit(
+        "resident",
+        {
+            "app": {
+                "id": "new-service",
+                "profile": "new-profile-v1",
+                "name": "New",
+                "version": "1",
+                "abi": "arm",
+                "declared_work": {
+                    "default": "ordinary",
+                    "workloads": {"preview": "ordinary", "index": "background"},
+                },
+            },
+            "sha256": "c" * 64,
+        },
+        "",
+    )
+    assert "index in background · preview ordinario" in declared.property("text")
+    win.setProperty("en", True)
+    assert "index background · preview ordinary" in declared.property("text")
+    win.setProperty("en", False)
     win.setProperty("demo", True)
     win.setProperty("demo", False)
     assert not declared.property("visible")

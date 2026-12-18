@@ -30,26 +30,35 @@ class WorkClass(StrEnum):
     BACKGROUND = "background"
 
 
+def work_identifier(value):
+    return (
+        isinstance(value, str)
+        and re.fullmatch(r"[a-z][a-z0-9-]{0,31}", value) is not None
+    )
+
+
 @dataclass(frozen=True)
 class DeclaredWork:
     default: WorkClass
     workloads: dict[str, WorkClass]
 
     @classmethod
-    def parse(cls, profile: str, data: object) -> "DeclaredWork":
-        require(profile in ("amule-headless-v1", "readymedia-v1"))
+    def parse(cls, data: object) -> "DeclaredWork":
+        # The authenticated NAS admits the signed payload and profile. Check
+        # the projection against the manifest size and priority vocabulary.
         require(isinstance(data, dict) and data.keys() == {"default", "workloads"})
         hints = data["workloads"]
-        require(isinstance(hints, dict))
-        require(
-            not hints or (profile == "readymedia-v1" and hints.keys() == {"scanner"})
-        )
+        require(isinstance(hints, dict) and all(work_identifier(key) for key in hints))
         try:
             base = WorkClass(data["default"])
             workers = {key: WorkClass(value) for key, value in hints.items()}
         except ValueError as exc:
             raise ValueError("NAS_PROTOCOL") from exc
-        require(base != WorkClass.BACKGROUND or workers.get("scanner", base) == base)
+        require(
+            base != WorkClass.BACKGROUND
+            or all(value == base for value in workers.values())
+        )
+        require(len(json.dumps(data, separators=(",", ":"))) <= 4096)
         return cls(base, workers)
 
 
@@ -339,9 +348,8 @@ def package(client, action, path, review):
     )
     if "declared_work" in app:
         info["profile"] = app.get("profile")
-        info["declared_work"] = asdict(
-            DeclaredWork.parse(info["profile"], app["declared_work"])
-        )
+        require(work_identifier(info["id"]) and work_identifier(info["profile"]))
+        info["declared_work"] = asdict(DeclaredWork.parse(app["declared_work"]))
     result = {
         "sha256": digest,
         "app": info,

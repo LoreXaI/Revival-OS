@@ -548,6 +548,15 @@ class Fixture(BaseHTTPRequestHandler):
                 app.update(profile="readymedia-v1", declared_work={
                     "default": "ordinary", "workloads": {"scanner": "background" if raw == b"signed-work" else "protected"},
                 })
+            elif action == "inspect" and raw in (b"new-profile", b"bad-key", b"elevation", b"bad-id", b"oversized"):
+                jobs = {"preview": "ordinary", "index": "background"}
+                if raw == b"bad-key":
+                    jobs["../private"] = "background"
+                if raw == b"oversized":
+                    jobs = {f"worker-{i}": "background" for i in range(250)}
+                app.update(id="invalid/path" if raw == b"bad-id" else "new-service", profile="new-profile-v1",
+                           declared_work={"default": "background" if raw == b"elevation" else "ordinary",
+                                          "workloads": jobs})
             elif raw != b"signed-fixture":
                 return self.write(400, {"message": "Firma non valida."})
             if action == "install":
@@ -1001,9 +1010,15 @@ def exercise_apps(run, screenshot, screenshots):
     inspect("modified")
     eventually(lambda: "Firma non valida" in run("return document.querySelector('#apps-message').textContent"))
     assert run("return document.querySelector('#apps-install').disabled")
-    inspect("invalid-work")
-    eventually(lambda: "priorità non compatibile" in run("return document.querySelector('#apps-message').textContent"))
-    assert run("return document.querySelector('#apps-install').disabled")
+    invalid = ("invalid-work", "bad-key", "elevation", "bad-id", "oversized")
+    for package in invalid:
+        inspect(package)
+        eventually(lambda: "priorità non compatibile" in run("return document.querySelector('#apps-message').textContent"))
+        assert run("return document.querySelector('#apps-install').disabled && !document.querySelector('#apps-preview').textContent")
+    inspect("new-profile")
+    eventually(lambda: run("return !document.querySelector('#apps-install').disabled"))
+    assert run("return document.querySelector('#apps-preview').textContent.includes("
+               "'servizio ordinario · index in background · preview ordinario')")
     inspect("signed-work")
     eventually(lambda: run("return !document.querySelector('#apps-install').disabled"))
     assert run("const preview = document.querySelector('#apps-preview').textContent; "
@@ -1028,8 +1043,8 @@ def exercise_apps(run, screenshot, screenshots):
     run("document.querySelector('#apps-list button').click()")
     eventually(lambda: "I dati sono conservati" in run("return document.querySelector('#apps-message').textContent"))
     assert run("return document.querySelector('#apps-list').rows.length === 0")
-    assert [action for action, _ in Fixture.app_actions] == ["inspect"] * 4 + ["install", "rollback", "uninstall"]
-    assert Fixture.app_actions[3][1] == Fixture.app_actions[4][1]
+    assert [action for action, _ in Fixture.app_actions] == ["inspect"] * (4 + len(invalid)) + ["install", "rollback", "uninstall"]
+    assert Fixture.app_actions[-4][1] == Fixture.app_actions[-3][1]
 
 
 def exercise_media(run, screenshot, screenshots):

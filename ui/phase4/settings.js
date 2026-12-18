@@ -4495,15 +4495,18 @@ async function configurationRequest(domain, action, body) {
     const work = app.declared_work;
     const jobs = work?.workloads;
     const classes = new Map([["ordinary", "ordinario"], ["background", "in background"]]);
-    if (!["readymedia-v1", "amule-headless-v1"].includes(app.profile) ||
+    // The NAS admits the profile and signed payload. Validate only the display fields.
+    const identifier = name => typeof name === "string" && /^[a-z][a-z0-9-]{0,31}$/.test(name);
+    if (!identifier(app.id) || !identifier(app.profile) ||
         !classes.has(work?.default) || Object.keys(work).length !== 2 ||
         !jobs || typeof jobs !== "object" || Array.isArray(jobs) ||
-        Object.keys(jobs).some(key => key !== "scanner" || app.profile !== "readymedia-v1" ||
-          !classes.has(jobs.scanner) || (work.default === "background" && jobs.scanner !== "background")))
+        Object.entries(jobs).some(([name, value]) => !identifier(name) || !classes.has(value) ||
+          (work.default === "background" && value !== "background")) ||
+        JSON.stringify(work).length > 4096)
       throw new Error("Dichiarazione di priorità non compatibile. Verifica il pacchetto.");
     return [`Richiesta di priorità firmata e ammessa dal NAS · servizio ${classes.get(work.default)}`,
-      jobs.scanner && `scanner ${classes.get(jobs.scanner)}`, "Effetto sui processi non verificato"]
-      .filter(Boolean).join(" · ");
+      ...Object.keys(jobs).sort().map(name => `${name} ${classes.get(jobs[name])}`),
+      "Effetto sui processi non verificato"].join(" · ");
   }
 
   async function refresh() {

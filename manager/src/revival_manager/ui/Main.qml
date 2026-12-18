@@ -941,10 +941,10 @@ ApplicationWindow {
         function declarationText(work) {
             if (!work)
                 return t("Priorità non dichiarata o non riportata dal NAS. Con lo schema 1 il servizio eredita la priorità di avvio.", "No priority declaration reported. Schema 1 services inherit their launch priority.");
-            const scanner = work.workloads.scanner;
-            return t("Richiesta di priorità firmata e ammessa dal NAS · servizio ", "Signed priority request accepted by the NAS · service ") + workLabel(work.default)
-                + (scanner ? " · scanner " + workLabel(scanner) : "")
-                + "\n" + t("Effetto sui processi non verificato.", "Process priority has not been verified.");
+            const labels = [t("Richiesta di priorità firmata e ammessa dal NAS · servizio ", "Signed priority request accepted by the NAS · service ") + workLabel(work.default)];
+            for (const name of Object.keys(work.workloads).sort())
+                labels.push(name + " " + workLabel(work.workloads[name]));
+            return labels.join(" · ") + "\n" + t("Effetto sui processi non verificato.", "Process priority has not been verified.");
         }
         function activityText(snapshot) {
             const states = {

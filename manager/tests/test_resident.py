@@ -264,11 +264,38 @@ def test_review_declared_work_again_before_install(local, nas, identity):
     assert perform(journal, "resident", install)["installed"]
 
 
-@pytest.mark.parametrize("profile", [None, "unknown"])
-def test_unknown_profile_cannot_request_work(local, nas, profile):
+@pytest.mark.parametrize("profile", [None, "../private", "invalid\n", "a" * 33])
+def test_invalid_profile_stops_review(local, nas, profile):
     journal, params, log = local
     work = {"default": "ordinary", "workloads": {}}
     nas["app"].update(profile=profile, declared_work=work)
+    with pytest.raises(ValueError, match="NAS_PROTOCOL"):
+        perform(journal, "resident", params)
+    assert log == ["login", "inspect", "logout"]
+
+
+def test_new_profile_and_tasks_use_the_existing_review(local, nas):
+    journal, params, log = local
+    work = {
+        "default": "ordinary",
+        "workloads": {"preview": "ordinary", "index": "background"},
+    }
+    nas["app"].update(id="new-service", profile="new-profile-v1", declared_work=work)
+    review = perform(journal, "resident", params)
+    assert review["app"]["declared_work"] == work
+    assert review["app"]["profile"] == "new-profile-v1"
+    assert log == ["login", "inspect", "logout"]
+    nas["app"]["declared_work"]["workloads"]["index"] = "ordinary"
+    with pytest.raises(ValueError, match="NAS_CHANGED"):
+        perform(journal, "resident", dict(params, action="install", review=review))
+    assert "install" not in log and log[-1] == "logout"
+
+
+def test_invalid_work_identity_stops_review(local, nas):
+    journal, params, log = local
+    nas["app"].update(
+        id="bad/id", declared_work={"default": "ordinary", "workloads": {}}
+    )
     with pytest.raises(ValueError, match="NAS_PROTOCOL"):
         perform(journal, "resident", params)
     assert log == ["login", "inspect", "logout"]
@@ -291,7 +318,14 @@ def test_review_binds_profile_even_when_class_is_unchanged(local, nas):
         {},
         {"default": "ordinary", "workloads": []},
         {"default": "protected", "workloads": {}},
-        {"default": "ordinary", "workloads": {"scanner": "background"}},
+        {"default": "background", "workloads": {"index": "ordinary"}},
+        {"default": "ordinary", "workloads": {"../private": "background"}},
+        {"default": "ordinary", "workloads": {"scanner": "protected"}},
+        {"default": "ordinary", "workloads": {"a" * 33: "ordinary"}},
+        {
+            "default": "ordinary",
+            "workloads": {f"worker-{i}": "background" for i in range(250)},
+        },
         {"default": "ordinary", "workloads": {}, "command": "ignored"},
     ],
 )
