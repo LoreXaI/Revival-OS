@@ -1,0 +1,62 @@
+name: Firmware service coverage
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/workload.yml'
+      - 'buildroot/**'
+      - 'apps/**'
+      - 'kit/build-preview-template.sh'
+      - '!**/*.md'
+permissions:
+  contents: read
+jobs:
+  dispatch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y busybox
+      - name: Test stock dispatch, inheritance and rejected launch paths
+        run: |
+          builder=buildroot/phase5/build-services.sh
+          version=$(sed -n 's/^version=//p' "$builder")
+          digest=$(sed -n 's/^sha256=//p' "$builder")
+          curl -fsSL "https://buildroot.org/downloads/buildroot-$version.tar.xz" -o upstream.tar.xz
+          printf '%s  upstream.tar.xz\n' "$digest" | sha256sum -c -
+          tar xf upstream.tar.xz
+          python3 buildroot/full-system/workload/test-launch.py "buildroot-$version"
+          python3 buildroot/full-system/test-service-supervision.py
+  services:
+    needs: dispatch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [ts419, qemu]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Buildroot and guest prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bc bison busybox cpio e2fsprogs fakeroot file flex gawk libssl-dev qemu-system-arm rsync unzip
+      - name: Build and audit the merged services root
+        run: sh buildroot/phase5/build-services.sh "$PWD/out/services" ${{ matrix.profile }}
+      - name: Audit the final ext4 image and boot the new service in isolation
+        if: matrix.profile == 'qemu'
+        run: |
+          output="$PWD/out/services/services_qemu-build"
+          python3 buildroot/full-system/workload/test-launch.py out/services/buildroot-*/ \
+            --images "$output/images" --arm-cc "$output/host/bin/arm-linux-gcc"
+      - name: Check the assembled TS-419P+ ext4 image including pre-init
+        if: matrix.profile == 'ts419'
+        run: |
+          bash buildroot/full-system/build-ext4-root.sh out/services/services_ts419-build/images/rootfs.cpio.gz - - out/check.ext4
+          mkdir out/stage
+          fakeroot debugfs -R "rdump / $PWD/out/stage" out/check.ext4
+          python3 buildroot/full-system/workload/launch-audit.py out/stage

@@ -1,0 +1,199 @@
+#!/usr/bin/env python3
+"""Audit the launch surfaces in a trusted, unpacked Revival services root."""
+
+import argparse
+from hashlib import sha256
+import os
+from pathlib import Path
+import re
+import sys
+
+
+# Pinned Buildroot dispatchers. Review changes to the glob, .sh subshells,
+# argument passing and reverse shutdown order when upgrading Buildroot.
+DISPATCH = {
+    "etc/init.d/rcS": "fe972753ee864f1276a2242be93b45ef5854ce54ce828b0c68f51f833b92ae9f",
+    "etc/init.d/rcK": "5219dbe517144b4330bbe7c4af184bee47c141849459ac5f3c03c09af3644779",
+    # BusyBox crond must continue using the rootfs crontabs. The existing
+    # recovery loop owns retry budgets, shutdown holds and protection checks.
+    "etc/init.d/S50crond": "f95a35e05520a86da3770cb051eab3ad411385bb8ae505cb5ec4c7821821aa8a",
+    "usr/sbin/revival-supervise": "992cad39418cd644159d56096b342397f36bf0117291d216f24e4de3e2f15c7e",
+    # fs/cpio/init mounts devtmpfs and execs BusyBox init.
+    "init": "b2b964a5b67f90fece2c83dad0986ae44189fc1b7128c5ed9a38c0ca38e89c90",
+}
+BOOT = """::sysinit:/bin/mount -t proc proc /proc
+::sysinit:/bin/mkdir -p /dev/pts /dev/shm
+::sysinit:/bin/mount -a
+::sysinit:/bin/mkdir -p /run/lock/subsys
+::sysinit:/sbin/swapon -a
+null::sysinit:/bin/ln -sf /proc/self/fd /dev/fd
+null::sysinit:/bin/ln -sf /proc/self/fd/0 /dev/stdin
+null::sysinit:/bin/ln -sf /proc/self/fd/1 /dev/stdout
+null::sysinit:/bin/ln -sf /proc/self/fd/2 /dev/stderr
+::sysinit:/bin/hostname -F /etc/hostname
+::sysinit:/etc/init.d/rcS
+::shutdown:/etc/init.d/rcK
+::shutdown:/sbin/swapoff -a
+::shutdown:/bin/umount -a -r""".splitlines()
+OPTIONAL_BOOT = {
+    "::sysinit:/bin/mount -o remount,rw /": "writable services profile",
+    "ttyAMA0::respawn:/sbin/getty -L  ttyAMA0 0 vt100 # GENERIC_SERIAL": "QEMU console",
+    "ttyS0::respawn:/sbin/getty -L  ttyS0 0 vt100 # GENERIC_SERIAL": "services console",
+}
+# Existing exceptions outside the SysV glob. Each names its own owner.
+TICKS = {
+    "*/5 * * * * /usr/sbin/revival-storage-health sample": "health cache",
+    "* * * * * /usr/sbin/revival-storage-events sample": "event sampler",
+    "1-59/5 * * * * /usr/sbin/revival-storage-maintenance tick": "maintenance scheduler",
+    "*/5 * * * * /usr/sbin/revival-media tick": "Media lifecycle",
+}
+HOOKS = {
+    "etc/network/if-pre-up.d/wait_iface": "ifup link wait",
+    "etc/network/nfs_check": "ifup NFS root guard",
+    "usr/share/udhcpc/default.script": "BusyBox DHCP",
+    "usr/share/zcip/default.script": "BusyBox link-local",
+    "etc/revival/network-event": "native network",
+    "etc/revival/network-event-lan": "firstboot LAN",
+    "etc/profile.d/umask.sh": "login environment",
+    # Rules are packaged but the services profiles use devtmpfs without udevd.
+    "lib/udev/rules.d/62-nut-usbups.rules": "inactive NUT device rules",
+    "usr/lib/udev/rules.d/99-nfs.rules": "inactive NFS readahead rule",
+}
+ALTERNATE = (
+    "etc/cron", "var/spool/cron", "etc/init/", "etc/init.d/", "etc/rc.", "etc/rc.d/",
+    "etc/inetd", "etc/xinetd", "etc/mdev", "etc/hotplug", "etc/udev/", "lib/udev/rules.d/",
+    "usr/lib/udev/rules.d/", "etc/network/", "etc/revival/network-event", "usr/share/udhcpc/",
+    "usr/share/zcip/", "etc/profile.d/", "etc/service/", "etc/sv/", "etc/runit/", "etc/systemd/",
+    "lib/systemd/system/", "usr/lib/systemd/system/", "etc/supervisor", "etc/default/crond",
+    "etc/periodic/", "etc/anacrontab", "etc/smartd_warning.d/", "usr/lib/revival/manual-init/",
+)
+
+
+def audit(root):
+    errors = []
+
+    def fail(path, reason):
+        errors.append(f"/{path}: {reason}")
+
+    def entries(path):
+        source = root / path
+        if source.is_symlink() or not source.is_file():
+            fail(path, "expected a regular file")
+            return
+        for line, text in enumerate(source.read_text().splitlines(), 1):
+            if text.strip() and not text.lstrip().startswith("#"):
+                yield f"{path}:{line}", text.strip()
+
+    def service_target(path, sourced=False):
+        source = root / path
+        if source.is_symlink():
+            link = os.readlink(source)
+            source = root / link.lstrip("/") if link.startswith("/") else source.parent / link
+        # Absolute target links refer to the image, never the build host.
+        if (not source.resolve().is_relative_to(root) or not source.is_file()
+                or (not sourced and not source.stat().st_mode & 0o111)):
+            fail(path, "missing, escaping or non-executable service target")
+
+    def walk_error(exc):
+        raise exc
+
+    files = set()
+    for parent, directories, names in os.walk(root, onerror=walk_error):
+        for name in names + [d for d in directories if (Path(parent) / d).is_symlink()]:
+            files.add(str((Path(parent) / name).relative_to(root)))
+
+    for path, digest in DISPATCH.items():
+        if path not in files and path not in {"etc/init.d/rcS", "etc/init.d/rcK"}:
+            continue
+        target = root / path
+        if (path not in files or target.is_symlink() or not target.is_file()
+                or sha256(target.read_bytes()).hexdigest() != digest):
+            fail(path, "missing or changed launch dispatcher")
+        else:
+            service_target(path)
+    init = root / "sbin/init"
+    if not init.is_symlink() or os.readlink(init) != "../bin/busybox":
+        fail("sbin/init", "expected BusyBox init")
+    else:
+        service_target("sbin/init")
+
+    boot, optional = [], set()
+    for location, line in entries("etc/inittab"):
+        if line in OPTIONAL_BOOT and line not in optional:
+            optional.add(line)
+            print(location, OPTIONAL_BOOT[line])
+        elif line in BOOT:
+            boot.append(line)
+        else:
+            fail(location, "unreviewed BusyBox action outside rcS/rcK")
+    if boot != BOOT:
+        fail("etc/inittab", "missing, duplicate or reordered init action")
+
+    aliases = set()
+    for path in files & {"usr/share/revival-observer/lighttpd.conf", "usr/share/revival-observer/lighttpd-web.conf"}:
+        for location, line in entries(path):
+            if line.startswith("alias.url"):
+                match = re.fullmatch(r'alias.url = \("[^"]+" => "/(usr/libexec/revival-observer/[\w-]+\.cgi)"\)', line)
+                if match:
+                    aliases.add(match[1])
+                else:
+                    fail(location, "alias outside observer CGI dispatch")
+            elif (line.startswith(("include", "fastcgi.", "scgi."))
+                  or (line.startswith("cgi.assign") and line != 'cgi.assign = (".cgi" => "")')):
+                fail(location, "unreviewed lighttpd execution path")
+
+    for path in sorted(aliases - files):
+        # The observer-only profile omits the admin CGI set, and the aMule
+        # gateway needs the optional curl sysroot even in admin images.
+        if (("usr/share/revival-observer/lighttpd-web.conf" not in files
+             and not path.endswith("/telemetry.cgi")) or path.endswith("/amule-gateway.cgi")):
+            print(path, "optional CGI absent")
+        else:
+            fail(path, "observer CGI alias has no target")
+
+    ticks = set()
+    for path in sorted(files):
+        if path in DISPATCH and path != "etc/init.d/S50crond":
+            continue
+        if re.fullmatch(r"(etc/init[.]d|usr/lib/revival/manual-init)/S[0-9]{2}[\w.+-]+", path):
+            service_target(path, sourced=path.endswith(".sh"))
+            owner = "rcS/rcK" if path.startswith("etc/") else "parked, manual only"
+            print(path, owner, "ordinary inheritance")
+        elif path == "etc/cron/crontabs/root":
+            for location, line in entries(path):
+                if line not in TICKS or line in ticks:
+                    fail(location, "unreviewed or duplicate cron action")
+                else:
+                    ticks.add(line)
+                    service_target(line.split()[5][1:])
+                    print(location, TICKS[line])
+        elif path == "etc/network/interfaces":
+            for location, line in entries(path):
+                if line not in {"auto lo", "iface lo inet loopback", "auto eth0", "iface eth0 inet dhcp",
+                                "pre-up /etc/network/nfs_check", "wait-delay 15", "hostname $(hostname)"}:
+                    fail(location, "unreviewed ifup/down action")
+        elif path in HOOKS:
+            print(path, HOOKS[path])
+        elif path.endswith(".cgi"):
+            if path not in aliases:
+                fail(path, "outside observer CGI dispatch")
+            else:
+                service_target(path)
+                print(path, "ordinary observer child")
+        elif (path + "/").startswith(ALTERNATE) or re.match(r"etc/rc\d\.d/", path + "/"):
+            fail(path, "outside standard service dispatch and reviewed hooks")
+    if ticks and "etc/init.d/S50crond" not in files:
+        fail("etc/cron/crontabs/root", "jobs present without BusyBox crond")
+    if "etc/init.d/S58revival-supervise" in files:
+        service_target("usr/sbin/revival-supervise")
+        print("usr/sbin/revival-supervise", "guarded recovery, ordinary inheritance")
+    for error in errors:
+        print(error, file=sys.stderr)
+    return int(bool(errors))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", type=Path)
+    args = parser.parse_args()
+    raise SystemExit(audit(args.root.resolve(strict=True)))
