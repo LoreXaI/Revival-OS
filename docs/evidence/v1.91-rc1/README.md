@@ -75,3 +75,30 @@ Il sistema di partenza era la prima 1.91-rc1. Prima della scrittura è stata ver
 | HTTPS | GET della pagina iniziale con il certificato esatto tramite il contesto TLS del Manager su Python 3.12.14 e 3.14.4, HTTP 200. La verifica generica della CA su 3.14.4 ha rifiutato il certificato per assenza di Authority Key Identifier. Nessun accesso amministrativo simulato. |
 
 Il banco ha ripetuto l’audit sui 59 ingressi registrati nella root estratta, il test di avvio e dei percorsi esclusi, i test di supervisione e pianificazione e la riproduzione dei contatori. Il rollback della coppia esatta resta verificato in ARM926. Non è stato eseguito sul dispositivo in servizio.
+
+### Reattività HTTPS durante copie locali
+
+**Domanda di prova.** Quanto tempo impiega la pagina di ingresso della dashboard ad arrivare al PC mentre il NAS copia un file sullo stesso RAID1? Il confronto riguarda un lavoro isolato, su un solo TS-419P+ con r2, 512 MiB di RAM e MD in stato `idle`. L'attività abituale dei servizi rimane abilitata. Il test è esplorativo e non definisce soglie per attivare regolazioni dinamiche.
+
+**Procedura.** Verificare che il volume di prova sia montato in lettura e scrittura, i due membri siano attivi, il contatore errori ext4 sia a zero e lo spazio libero superi 10 GiB. Su un percorso di prova riservato creare un file sintetico di 640 MiB di zeri con blocchi da 1 MiB e sincronizzazione finale. Eseguire quattro repliche per modalità in ordine `A B C C B A A C B B C A`. Ricontrollare le protezioni e lo stato dell'array prima di ogni replica.
+
+- A misura per otto secondi la pagina senza la copia sintetica.
+- B avvia `/usr/libexec/revival-work-exec ordinary /bin/dd if=synthetic of=copy bs=1M count=640 iflag=direct conv=fsync`.
+- C cambia unicamente `ordinary` in `background`. A un secondo dall'avvio leggere il campo 19 di `/proc/PID/stat` sul processo dd.
+- Alla fine di ogni copia controllare SHA-256 dell'output rispetto alla sequenza nota e rimuovere la copia. Rimuovere anche il file sintetico alla fine. Le verifiche SHA-256 avvengono fra le repliche, fuori dalle finestre di misura.
+
+Il PC Linux usa Python 3.12.14 e apre una nuova connessione HTTPS per ogni GET di `/` sulla porta 8443, con CA del dispositivo e indirizzo verificati. Dopo una richiesta di riscaldamento esclusa, attende 450 ms tra la fine di una richiesta e l'inizio della successiva. La durata include TLS e lettura della risposta, senza autenticazione o rendering. Le richieste iniziate nella finestra sono comprese anche se terminano appena dopo la copia. Un solo flusso di sonde per volta. Le durate lato PC usano un orologio monotono e i segnali di inizio e fine trasmessi su una sessione SSH.
+
+**Lettura dei risultati.** L'ingresso usa I/O diretto. L'uscita è bufferizzata con fsync finale. Nessuno svuotamento forzato delle cache. Le coppie di contatori prima e dopo sono le somme dei settori di lettura e scrittura sui due dischi, in unità da 512 byte, e includono l'attività concorrente. I percentili sono calcolati sul gruppo di richieste riuscite con il metodo del rango più vicino per eccesso. La colonna di intervallo mostra minimo e massimo dei quattro p95 distinti. Durata e velocità sono mediane per copia. [Campioni e contatori](r2-copy-https.json)
+
+| Scenario | HTTP 200 | Errori | Mediana ms | p95 ms | p99 ms | p95 per replica ms | Copia s | MiB/s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| A · Pagina senza copia | 68 | 0 | 9.7 | 21.4 | 35.7 | 20.9–35.7 | — | — |
+| B · Copia ordinaria | 172 | 0 | 14.5 | 47.3 | 63.6 | 43.8–49.0 | 20.45 | 31.30 |
+| C · Copia in background | 205 | 0 | 14.0 | 37.9 | 69.7 | 32.9–49.3 | 24.18 | 26.49 |
+
+**Esito.** Otto copie verificate su otto, per 5 GiB totali, e 445 risposte HTTP 200. I contatori fisici sono avanzati di almeno 640 MiB in lettura e 1.280 MiB in scrittura aggregata per copia. Il processo di copia ha mostrato nice 0 in B e +5 in C in tutte le repliche. Il campione passivo del NAS ha riportato entrambi i membri dell’array anche durante il carico. Terminata la prova, i file sintetici risultano rimossi, i sette servizi sono attivi, l’array è sano e il contatore errori ext4 è a zero.
+
+**Interpretazione.** Da B a C il p95 aggregato scende di 9,4 ms (19,9%), ma il p99 sale di 6,1 ms e il massimo passa da 72,5 a 159,5 ms. La durata mediana della copia aumenta di 3,74 secondi (18,3%). Gli intervalli dei p95 delle repliche si sovrappongono. La misura conferma che il launcher applica la classe richiesta e che la copia progredisce. Non dimostra un vantaggio costante per l’utente. Conserviamo il comportamento ordinario come default e il background per lavori isolati che lo richiedono.
+
+Le finestre includono l’attività dei servizi già avviati. Cambiamenti della cache, del carico e della collocazione fisica delle copie possono contribuire alla dispersione. Questa prova non isola letture e scritture, non misura il rendering della dashboard autenticata e non qualifica copie SMB/NFS/SFTP, streaming concorrente con un check MD reale, recheck dei download, profili dinamici o consumo a riposo.
