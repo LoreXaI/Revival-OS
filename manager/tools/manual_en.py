@@ -93,12 +93,12 @@ TEXT = {
         "If a transfer stops",
         "Check the dashboard for current status and any partial upload before retrying. Manager HTTPS tests used a local server. Firmware qualification is separate.",
     ],
-    "resident": [
+    "declared-work": [
         "Use Packages to send an application .swu up to 8 MiB to a NAS running Revival.",
         "Prepare the service and connection",
         "Check version, dependencies and the fallback package. Turn off Offline and Test catalog. Confirm the IP and public dashboard PEM certificate as on page 9. Resolve any certificate change before continuing.",
         "Approve Send for verification",
-        "Select the PEM and application package. Use NAS administrator credentials and confirm the address. Compare name, version, ABI and digest. Back up service data and configuration and stop the service before installation.",
+        "Select the PEM and application package. Sign in, confirm the address and check the name, version, ABI and digest. A declared priority is the package request the NAS accepted. Back up data and configuration and stop the service.",
         "Authorize Install package separately",
         "Authenticate again. Manager repeats the checks and blocks changes. Confirmation installs the app on the NAS. Verify version, service and data in the dashboard. For example, play an indexed item with ReadyMedia.",
         "HTTPS tested with a local server",
@@ -116,3 +116,14 @@ TEXT = {
         "Check power and connections. To return to QTS, use the QNAP guide on page 7. Restoring firmware cannot guarantee data recovery.",
     ],
 }
+TEXT["nas-activity"] = [
+    "Manager retrieves the current maintenance status on demand.",
+    "Read NAS activity",
+    "Choose NAS activity from Overview. In Packages, select the verified PEM certificate and sign in to the confirmed NAS. Choose Read NAS activity. The package field can be left empty.",
+    "Distinguish progress from the last result",
+    "The summary shows SMART and RAID jobs, postponements and the last verified result. While a check is running, the firmware can report the speed sampled by Linux MD.",
+    "Manage schedules on the NAS",
+    "Open Storage maintenance in the dashboard for individual job details and scheduling. The NAS keeps the schedule and continues working while Manager is closed.",
+    "Compatibility",
+    "Firmware 1.90 reports the existing jobs. Workload sampling requires the newer firmware. Other job information remains available if a sample is absent or stale.",
+]

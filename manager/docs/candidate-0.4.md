@@ -1,0 +1,39 @@
+# Manager 0.4.0 · sviluppo desktop
+
+La 0.4.0 usa il [contratto delle attività](../../docs/contracts/workload-policy.md) della candidata Revival OS 1.91-rc1. Il firmware e il Manager hanno versioni indipendenti. Il numero nei sorgenti identifica il lavoro di sviluppo. I collegamenti nella [guida](../README.md) puntano ancora ai download pubblicati della 0.3.1.
+
+## Leggere le attività
+
+Registra il TS-419P+ con sistema Revival ed esci da Offline e dal Catalogo di prova. Da **Panoramica**, apri **Attività NAS** per raggiungere la lettura in **Pacchetti**. Confronta l’indirizzo e verifica con una fonte indipendente l’impronta del certificato HTTPS pubblico del NAS. Scegli il PEM, inserisci le credenziali di amministratore e conferma il dispositivo. Premi **Leggi attività NAS**. Il campo del pacchetto può restare vuoto.
+
+Il Manager apre una sessione per una singola lettura e chiede la disconnessione al termine. Mostra l’ora locale della lettura, lo stato dei turni, i motivi di rinvio più comuni, la prossima data utile in UTC e l’ultimo esito verificato quando disponibili. Tale esito può appartenere a un turno precedente. La percentuale del check RAID descrive l’avanzamento. La prova del risultato resta nel registro residente.
+
+Il campione di carico è facoltativo. La sua età è calcolata al momento della lettura, usando i tempi di attività del NAS. Il Manager ignora un campione futuro o più vecchio di 330 secondi. Mostra la velocità in KiB/s solo per un check in esecuzione confermato da entrambe le fonti. Per aggiornare la fotografia ripeti la lettura. Per i dettagli del turno e la configurazione usa **Manutenzione storage** nella dashboard.
+
+## Verificare un pacchetto
+
+**Invia per verifica** conserva il percorso di verifica del NAS. Con un pacchetto schema 2 il Manager mostra la classe dichiarata per il servizio e l’eventuale classe dello scanner ReadyMedia. Ad esempio, la classe di fondo del solo scanner lascia ordinario il servizio di streaming. Serve una verifica del processo per conoscere la priorità applicata dal kernel.
+
+L’installazione richiede la seconda conferma e una nuova autenticazione. Il Manager confronta nuovamente indirizzo, certificato, impronta del file e dati ricevuti dal NAS, compresa la dichiarazione. Se cambiano, riparti dalla verifica. Prima di tornare al firmware 1.90 controlla la [compatibilità dei pacchetti](../../docs/contracts/workload-policy.md#ritorno-a-190).
+
+## Compatibilità
+
+| Risposta del NAS | Comportamento del Manager |
+| --- | --- |
+| `GET /api/telemetry?workload=1` riuscito | Mantiene in memoria i soli campi utili al riepilogo. La lettura usa la sessione autenticata già prevista dal client. |
+| HTTP 400 sulla richiesta estesa | Ripete una volta il GET base nella stessa sessione per il gateway 1.90. |
+| Accesso negato, errore di rete o altro errore HTTP | Termina la lettura. Un errore di autenticazione richiede il controllo di account e permessi. |
+| `storage_workload` assente o scaduto | Conserva il riepilogo dei turni. Il carico risulta indisponibile. |
+| `declared_work` assente in `inspect` | Mantiene la verifica dei pacchetti precedenti e indica l’assenza di dichiarazione. |
+| Dichiarazione presente e incompatibile | Blocca la verifica. Le classi riconosciute sono `ordinary` e `background`. Solo ReadyMedia ammette l’eccezione `scanner`. |
+
+## Prove riproducibili
+
+Dalla cartella `manager/` con le dipendenze di sviluppo installate esegui
+
+```sh
+python -m pytest -q tests/test_resident.py tests/test_desktop.py
+python -m pytest -q
+```
+
+Le prove usano un server HTTPS locale, dati sintetici e Qt fuori schermo in italiano e inglese. Coprono la seconda verifica prima di installare, il rifiuto di dichiarazioni inattese, la lettura sul gateway precedente, la scadenza del campione e la pulizia del riepilogo al cambio di contesto. Rimangono da qualificare la coppia Manager e NAS fisico, gli installer della candidata e il percorso di aggiornamento sulle piattaforme supportate.

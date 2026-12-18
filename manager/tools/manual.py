@@ -176,8 +176,8 @@ pages = [
         ],
     ),
     (
-        "resident",
-        (266, 146, 990, 415),
+        "declared-work",
+        (266, 216, 990, 492),
         "Installare un’app via HTTPS",
         "Install an app over HTTPS",
         [
@@ -193,6 +193,16 @@ pages = [
         [
             ("Percorsi di recupero", "Recovery paths", recovery),
             ("Supporto", "Support", base + "issues"),
+        ],
+    ),
+    (
+        "nas-activity",
+        (266, 216, 990, 519),
+        "Leggere le attività del NAS",
+        "Read NAS activity",
+        [
+            ("Contratto delle priorità", "Workload contract", tree + "docs/contracts/workload-policy.md"),
+            ("Manutenzione sul NAS", "On-device maintenance", tree + "wiki/docs/domains/preventive-storage.md"),
         ],
     ),
 ]
@@ -254,8 +264,8 @@ def render(english):
     )
     for i, (_, _, it, en, _) in enumerate(pages):
         link(
-            43 + i // 5 * 263,
-            601 + i % 5 * 27,
+            43 + i // 6 * 263,
+            601 + i % 6 * 23,
             f"{i + 2:02}     " + tr(it, en),
             "#" + str(i + 2),
             mint,

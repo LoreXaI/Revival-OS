@@ -105,14 +105,25 @@ TEXT["verify"] = [
     "Se l’invio si interrompe",
     "Controlla nella dashboard lo stato e l’eventuale invio parziale prima di riprovare. Le prove HTTPS del Manager usano un server locale. Il collaudo del firmware è separato.",
 ]
-TEXT["resident"] = [
+TEXT["declared-work"] = [
     "Pacchetti invia al NAS Revival un’applicazione .swu fino a 8 MiB.",
     "Prepara il servizio e la connessione",
     "Controlla versione, dipendenze e pacchetto di ritorno. Disattiva Offline e Catalogo di prova. Conferma IP e certificato pubblico PEM della dashboard come a pagina 9. Se il certificato è cambiato, chiarisci il motivo prima di continuare.",
     "Autorizza Invia per verifica",
-    "Seleziona PEM e pacchetto applicativo. Usa le credenziali amministrative del NAS e conferma l’indirizzo. Confronta nome, versione, ABI e impronta. Salva dati e configurazione del servizio e arrestalo prima dell’installazione.",
+    "Scegli PEM e pacchetto. Autenticati e conferma l’indirizzo. Confronta nome, versione, ABI e impronta. La priorità dichiarata, quando presente, è la richiesta convalidata dal NAS. Salva dati e configurazione e ferma il servizio.",
     "Autorizza separatamente Installa pacchetto",
     "Autenticati di nuovo. Il Manager ripete i controlli e blocca eventuali variazioni. La conferma installa l’app sul NAS. Verifica versione, servizio e dati nella dashboard, ad esempio riproducendo un contenuto con ReadyMedia.",
     "Prova HTTPS con server locale",
     "Installazione su NAS operativo ancora da collaudare. Se l’esito è incerto, controlla prima registro e stato del servizio. Tieni separati pacchetto applicativo e bundle di sistema.",
+]
+TEXT["nas-activity"] = [
+    "Il Manager consulta le manutenzioni del NAS su richiesta.",
+    "Leggi le attività del NAS",
+    "Da Panoramica apri Attività NAS. In Pacchetti seleziona il certificato PEM verificato e autenticati sul NAS confermato. Premi Leggi attività NAS. Il campo del pacchetto può restare vuoto.",
+    "Distingui avanzamento e ultimo esito",
+    "Il riepilogo indica i turni SMART e RAID, l’eventuale rinvio e l’ultimo esito verificato. Durante il check, il firmware può esporre la velocità campionata da Linux MD.",
+    "Pianifica dalla dashboard",
+    "Apri Manutenzione storage nella dashboard per il dettaglio dei turni e per modificare la pianificazione. Il NAS mantiene il calendario e continua a lavorare quando il Manager è chiuso.",
+    "Compatibilità",
+    "Il firmware 1.90 espone i turni esistenti. Il campione di carico richiede il nuovo firmware. Un campione mancante o scaduto lascia disponibili gli altri dati.",
 ]

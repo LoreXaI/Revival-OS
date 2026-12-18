@@ -5,6 +5,7 @@ and PYTHONPATH=src. Use the Manager environment with Noto Sans installed.
 No network or NAS actions.
 """
 
+import argparse
 import tempfile
 from pathlib import Path
 
@@ -21,7 +22,7 @@ from revival_manager.device import inventory
 from revival_manager.kit.guided import inspect_folder
 
 
-def capture(app, temp, english):
+def capture(app, temp, english, workloads_only=False):
     journal = Journal(temp)
     journal.put("en", english)
     bridge = Bridge(journal)
@@ -41,9 +42,36 @@ def capture(app, temp, english):
         window.go(page)
         QTest.qWait(75)
 
+    def workloads():
+        window.setProperty("device", inventory("TS-419P+", "192.168.10.11", "Revival", "1.91-rc1"))
+        goto(3)
+        panel = window.findChild(QObject, "residentPanel")
+        bridge.finished.emit("resident", {"activity": {
+            "status": "running", "signal": "maintenance", "sample_age": 30, "check_kib_s": 19456,
+            "jobs": [
+                {"job": "smart-short", "state": "scheduled", "next_event": 1797645600},
+                {"job": "smart-long", "state": "pending", "reason": "busy"},
+                {"job": "raid-check", "state": "running", "percent": 72},
+            ],
+        }}, "")
+        panel.setProperty("readAt", "2026-12-18 17:20:30")
+        assert window.findChild(QObject, "nasActivity").property("visible")
+        shot("nas-activity")
+        panel.clearReview()
+        bridge.finished.emit("resident", {"app": {
+            "id": "media", "name": "Revival Media", "version": "1.1.0", "abi": "armv5",
+            "current_version": "1.0.0",
+            "declared_work": {"default": "ordinary", "workloads": {"scanner": "background"}},
+        }, "sha256": "a" * 64}, "")
+        assert window.findChild(QObject, "declaredWork").property("visible")
+        shot("declared-work")
+
     try:
         # Keep host paths synthetic too, without changing the app or the filesystem.
         engine.rootContext().setContextProperty("homeFolder", "/home/demo")
+        if workloads_only:
+            workloads()
+            return
         editor = window.findChild(QObject, "editor")
         editor.open()
         shot("inventory")
@@ -107,6 +135,7 @@ def capture(app, temp, english):
         window.setProperty("updateMode", False)
         wizard.setProperty("step", 2)
         shot("vault")
+        workloads()
     finally:
         window.close()
         bridge.pool.shutdown()
@@ -115,9 +144,12 @@ def capture(app, temp, english):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--workloads-only", action="store_true")
+    args = parser.parse_args()
     QQuickStyle.setStyle("Basic")
     app = QGuiApplication([])
     app.setFont(QFont("Noto Sans"))
     for english in (False, True):
         with tempfile.TemporaryDirectory() as work:
-            capture(app, work, english)
+            capture(app, work, english, args.workloads_only)
