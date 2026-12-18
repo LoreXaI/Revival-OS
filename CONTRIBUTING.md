@@ -21,3 +21,14 @@ Before building in a new clone, exclude local outputs and private records in `.g
 ## Review depth
 
 For editorial changes check accuracy, links and rendering. For behavior changes run focused regression tests and describe remaining limits. For boot, storage, recovery, trust, dependencies or CI, identify failure and recovery paths and review the exact code, inputs and workflow changes before approving a run. Reuse earlier results where their dependencies are unchanged. Record which checks need repeating and why. External workflow runs require approval. Release decisions follow the [release procedure](docs/releasing.md).
+
+## Release branches
+
+| Branch | Purpose |
+| --- | --- |
+| `main` | Reviewed integration. Use the latest stable firmware release tag for production sources. |
+| `maintenance/1.90` | Fixes for the stable firmware, starting at `v1.90`. Apply relevant fixes forward to the candidate and main. |
+| `candidate/1.91` | Stabilization and evidence for the 1.91 series. Each published preview gets its own immutable tag. |
+| `feature/manager-workload` | Follow-up desktop work on activity reporting and package review. The initial implementation is already in the candidate. |
+
+External contributions still use forks and supervised review. Mention the intended line in the PR. Only the integrator publishes release tags. Firmware and Manager versions advance independently. A branch push grants no TUF authorization. Keep provisioned images, signing material and raw device records outside Git.

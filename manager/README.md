@@ -1,12 +1,12 @@
-# Revival OS Manager · 0.4.0 in sviluppo
+# Revival OS Manager · 0.4.0 in anteprima
 
-I sorgenti del Manager 0.4.0 aggiungono la lettura delle attività NAS e mostrano la priorità dichiarata durante la verifica di un pacchetto. [Compatibilità e prove della 0.4.0](docs/candidate-0.4.md). I download pubblicati restano alla 0.3.1.
+Il Manager 0.4.0 aggiunge la lettura delle attività NAS e mostra la priorità dichiarata durante la verifica di un pacchetto. [Compatibilità e prove della 0.4.0](docs/candidate-0.4.md).
 
 [Code signing policy](docs/code-signing.md) · [Prove della 0.3.0](docs/candidate-0.3.md) · [Contribuire](../CONTRIBUTING.md) · [Segnalazioni di sicurezza](../SECURITY.md)
 
-**[Download 0.3.1](https://github.com/LoreXaI/Revival-OS/releases/tag/manager-v0.3.1)** · [Windows x64 · EXE](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.1/RevivalManager-Setup.exe) · [Ubuntu 26.04 x64 · DEB](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.1/revival-manager_0.3.1_amd64.deb) · [Sorgenti Manager · TAR.GZ](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.1/revival_manager-0.3.1.tar.gz) · [Wheel Python](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.1/revival_manager-0.3.1-py3-none-any.whl) · [SHA256SUMS](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.1/SHA256SUMS)
+**[Download 0.4.0](https://github.com/LoreXaI/Revival-OS/releases/tag/manager-v0.4.0)** · [Windows x64 · EXE](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.4.0/RevivalManager-Setup.exe) · [Ubuntu 26.04 x64 · DEB](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.4.0/revival-manager_0.4.0_amd64.deb) · [Sorgenti Manager · TAR.GZ](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.4.0/revival_manager-0.4.0.tar.gz) · [Wheel Python](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.4.0/revival_manager-0.4.0-py3-none-any.whl) · [SHA256SUMS](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.4.0/SHA256SUMS)
 
-[Manuale italiano · PDF](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.1/Revival-OS-Manager-IT.pdf) · [English manual · PDF](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.1/Revival-OS-Manager-EN.pdf) · [Wiki italiana 0.3.0 · ZIP](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/Revival-OS-1.90-Manager-0.3.0-wiki-it.zip)
+[Manuale italiano · PDF](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.4.0/Revival-OS-Manager-IT.pdf) · [English manual · PDF](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.4.0/Revival-OS-Manager-EN.pdf) · [Wiki italiana 0.3.0 · ZIP](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/Revival-OS-1.90-Manager-0.3.0-wiki-it.zip)
 
 Anteprima desktop per Windows e Ubuntu x86-64. [English](#quick-start) · [Prove precedenti della 0.2.0](docs/acceptance.md) · [Kit](docs/kit.md) · [Catalogo](docs/adr/catalog.md) · [Supporti](docs/adr/storage.md)
 
@@ -14,7 +14,7 @@ Anteprima desktop per Windows e Ubuntu x86-64. [English](#quick-start) · [Prove
 
 ## Inizia qui
 
-Verifica l’origine del download e confronta l’impronta SHA-256 del file con la voce corrispondente in SHA256SUMS. Prima di installare la 0.3.1, conferma l’impronta del pacchetto attraverso un canale indipendente e attendibile. Questa versione incorpora la radice pubblica TUF. La 0.3.0 conserva il proprio modello di verifica anche dopo la pubblicazione del catalogo.
+Verifica l’origine del download e confronta l’impronta SHA-256 del file con la voce corrispondente in SHA256SUMS. Prima di installare la 0.4.0, conferma l’impronta del pacchetto attraverso un canale indipendente e attendibile. Questa versione incorpora la radice pubblica TUF. La 0.3.0 conserva il proprio modello di verifica anche dopo la pubblicazione del catalogo.
 
 **Windows** · Il setup per utente include Python e Qt ed è privo di firma Authenticode. Per assemblare apri **Impostazioni → Controlla ambiente**. Se necessario autorizza **Attiva WSL 2**, riavvia e scegli **Configura Linux** con un nuovo consenso. [Installazione Windows](docs/windows.md) · [Ambiente WSL](docs/kit.md#windows-x86-64--wsl-2)
 
@@ -22,7 +22,7 @@ Verifica l’origine del download e confronta l’impronta SHA-256 del file con 
 
 ## Scaricare una versione
 
-In **Aggiornamenti** seleziona il prodotto e premi **Cerca versioni**. **Stabili** esclude le anteprime. **Ultima pubblicata** include le anteprime e restituisce una sola versione. **Sperimentali** mostra le anteprime, compreso il Manager 0.3.1. **Archivio** comprende entrambi i canali.
+In **Aggiornamenti** seleziona il prodotto e premi **Cerca versioni**. **Stabili** esclude le anteprime. **Ultima pubblicata** include le anteprime e restituisce una sola versione. **Sperimentali** mostra le anteprime, compreso il Manager 0.4.0. **Archivio** comprende entrambi i canali.
 
 Per i sorgenti della 1.90 scegli **Revival OS → Stabili → v1.90** e premi **Scarica e verifica**. Il catalogo TUF firmato autorizza inizialmente solo questa versione storica. Il Manager verifica i file con le impronte SHA-256 già incluse nell’applicazione. Per RC25 e Manager puoi consultare le [release su GitHub](https://github.com/LoreXaI/Revival-OS/releases). L’esportazione verificata per questi prodotti è disabilitata.
 
@@ -50,7 +50,7 @@ Le operazioni remote sono state provate su un server HTTPS locale con certificat
 
 - In **Aggiornamenti**, usa **Leggi stato**. **Invia per verifica** trasferisce sul NAS il bundle di sistema firmato per quel dispositivo. Lo stato `ready` indica che la verifica è terminata. Controlla gli impedimenti nella dashboard, da cui puoi autorizzare il riavvio in manutenzione. Dopo il riavvio verifica versione e servizi.
 - In **Pacchetti**, **Invia per verifica** trasferisce il pacchetto applicativo di massimo 8 MiB. Controlla nome, versione, ABI e SHA-256. Salva i dati e ferma il servizio. **Installa pacchetto** richiede una nuova autenticazione e conferma. Dopo l’installazione verifica servizio e dati nella dashboard.
-- Con i sorgenti della **0.4.0**, apri **Pacchetti → Leggi attività NAS** dopo aver scelto il certificato e confermato indirizzo e credenziali. Puoi lasciare vuoto il campo del pacchetto. La lettura mostra lo stato delle manutenzioni e, se disponibile, un campione recente del carico. Per cambiare la pianificazione apri **Manutenzione storage** nella dashboard. Nella verifica del pacchetto, la priorità dichiarata dal servizio o dallo scanner descrive la richiesta convalidata dal NAS. La priorità effettiva dipende dal processo avviato.
+- Con la **0.4.0**, apri **Pacchetti → Leggi attività NAS** dopo aver scelto il certificato e confermato indirizzo e credenziali. Puoi lasciare vuoto il campo del pacchetto. La lettura mostra lo stato delle manutenzioni e, se disponibile, un campione recente del carico. Per cambiare la pianificazione apri **Manutenzione storage** nella dashboard. Nella verifica del pacchetto, la priorità dichiarata dal servizio o dallo scanner descrive la richiesta convalidata dal NAS. La priorità effettiva dipende dal processo avviato.
 
 Se la connessione si interrompe, controlla lo stato residente prima di riprovare. [Procedura e limiti delle prove](docs/candidate-0.3.md)
 
@@ -58,11 +58,11 @@ Se la connessione si interrompe, controlla lo stato residente prima di riprovare
 
 ## Quick start
 
-Manager **0.4.0 is in development**. Published downloads below remain at 0.3.1. In a development build, **Packages → Read NAS activity** takes a single authenticated snapshot with no package upload. Check maintenance jobs, verified results and recent load where available. To change the schedule, use the NAS dashboard. Package verification displays the service and scanner priorities declared by the package when the NAS reports them. These declarations describe requested behavior. Confirm the effective priority on the running NAS.
+In **Manager 0.4.0**, **Packages → Read NAS activity** takes a single authenticated snapshot with no package upload. Check maintenance jobs, verified results and recent load where available. To change the schedule, use the NAS dashboard. Package verification displays the service and scanner priorities declared by the package when the NAS reports them. These declarations describe requested behavior. Confirm the effective priority on the running NAS.
 
-[Windows x64 setup](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.1/RevivalManager-Setup.exe) includes Python and Qt. It is unsigned. See [Windows setup](docs/windows.md) for verification. On Ubuntu [install the amd64 package](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.1/revival-manager_0.3.1_amd64.deb) with recommended dependencies. Confirm the installer digest through an independent trusted channel before first use.
+[Windows x64 setup](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.4.0/RevivalManager-Setup.exe) includes Python and Qt. It is unsigned. See [Windows setup](docs/windows.md) for verification. On Ubuntu [install the amd64 package](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.4.0/revival-manager_0.4.0_amd64.deb) with recommended dependencies. Confirm the installer digest through an independent trusted channel before first use.
 
-Launch **Revival OS Manager**. In **Updates**, select **Revival OS → Stable** for v1.90. Manager 0.3.1 includes the public TUF trust root. The initial signed catalog authorizes only the legacy v1.90 firmware entry. The app verifies the files against built-in SHA-256 values. RC25 and Manager releases remain available directly on GitHub outside verified export. Sync and download before switching to offline mode. If metadata expires, reconnect and refresh.
+Launch **Revival OS Manager**. In **Updates**, select **Revival OS → Stable** for v1.90. Manager 0.4.0 includes the public TUF trust root. The initial signed catalog authorizes only the legacy v1.90 firmware entry. The app verifies the files against built-in SHA-256 values. RC25 and Manager releases remain available directly on GitHub outside verified export. Sync and download before switching to offline mode. If metadata expires, reconnect and refresh.
 
 [Hardware profile](docs/screenshots/hardware-en.png) shows the dated firmware qualification. The generic example kit belongs to preview 2. Version 1.90 ships source and tools. In **Add NAS**, browse Bonjour announcements or enter the private IPv4 from the router. Match the MAC and full model on the physical label. This stores an unverified local record. Network discovery does not log in. The PC can work offline.
 
@@ -98,6 +98,6 @@ Use `revival-manager --help` for JSON CLI operations. Keep image paths and inven
 
 ## Manuali PDF
 
-[Manuale italiano · PDF](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.1/Revival-OS-Manager-IT.pdf) · [English manual · PDF](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.1/Revival-OS-Manager-EN.pdf)
+[Manuale italiano · PDF](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.4.0/Revival-OS-Manager-IT.pdf) · [English manual · PDF](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.4.0/Revival-OS-Manager-EN.pdf)
 
 I manuali del ramo di sviluppo [in italiano](docs/Revival-OS-Manager-IT.pdf) e [in inglese](docs/Revival-OS-Manager-EN.pdf) descrivono anche **Attività NAS** e le priorità dichiarate. Per rigenerarli esegui `python tools/manual.py` da questa cartella su Linux con ReportLab e i font Noto Sans installati. Le schermate sono in [docs/screenshots](docs/screenshots).

@@ -1,10 +1,10 @@
-# Windows x86-64 · Manager 0.3.1
+# Windows x86-64 · Manager 0.4.0
 
 ![Finestra installata su Windows](screenshots/windows.png)
 
 ## Installazione
 
-Il file [RevivalManager-Setup.exe](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.1/RevivalManager-Setup.exe) installa l'applicazione nel profilo dell'utente. Confronta l’impronta con [SHA256SUMS](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.1/SHA256SUMS) e confermala attraverso una fonte indipendente e attendibile prima di eseguire il file. La radice TUF inclusa nella 0.3.1 serve a verificare il catalogo dopo l’installazione. Un installer privo di firma Authenticode non autentica l'editore. Il menu Start contiene **Revival OS Manager** e le note sulle licenze. Python e Qt sono inclusi. L'installazione non configura WSL e non modifica il NAS o i supporti esterni. Per la rimozione usa **Impostazioni → App → App installate**. Conserva separatamente backup, identità e file di lavoro.
+Il file [RevivalManager-Setup.exe](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.4.0/RevivalManager-Setup.exe) installa l'applicazione nel profilo dell'utente. Confronta l’impronta con [SHA256SUMS](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.4.0/SHA256SUMS) e confermala attraverso una fonte indipendente e attendibile prima di eseguire il file. La radice TUF inclusa nella 0.4.0 serve a verificare il catalogo dopo l’installazione. Un installer privo di firma Authenticode non autentica l'editore. Il menu Start contiene **Revival OS Manager** e le note sulle licenze. Python e Qt sono inclusi. L'installazione non configura WSL e non modifica il NAS o i supporti esterni. Per la rimozione usa **Impostazioni → App → App installate**. Conserva separatamente backup, identità e file di lavoro.
 
 ## Installation
 

@@ -1,6 +1,6 @@
-# Manager 0.4.0 · sviluppo desktop
+# Manager 0.4.0 · anteprima desktop
 
-La 0.4.0 usa il [contratto delle attività](../../docs/contracts/workload-policy.md) della candidata Revival OS 1.91-rc1. Il firmware e il Manager hanno versioni indipendenti. Il numero nei sorgenti identifica il lavoro di sviluppo. I collegamenti nella [guida](../README.md) puntano ancora ai download pubblicati della 0.3.1.
+La 0.4.0 usa il [contratto delle attività](../../docs/contracts/workload-policy.md) della candidata Revival OS 1.91-rc1. Il firmware e il Manager hanno versioni indipendenti. [Scarica installer e manuali](https://github.com/LoreXaI/Revival-OS/releases/tag/manager-v0.4.0).
 
 ## Leggere le attività
 
@@ -36,4 +36,4 @@ python -m pytest -q tests/test_resident.py tests/test_desktop.py
 python -m pytest -q
 ```
 
-Le prove usano un server HTTPS locale, dati sintetici e Qt fuori schermo in italiano e inglese. Coprono la seconda verifica prima di installare, il rifiuto di dichiarazioni inattese, la lettura sul gateway precedente, la scadenza del campione e la pulizia del riepilogo al cambio di contesto. Rimangono da qualificare la coppia Manager e NAS fisico, gli installer della candidata e il percorso di aggiornamento sulle piattaforme supportate.
+Le prove usano un server HTTPS locale, dati sintetici e Qt fuori schermo in italiano e inglese. Coprono la seconda verifica prima di installare, il rifiuto di dichiarazioni inattese, la lettura sul gateway precedente, la scadenza del campione e la pulizia del riepilogo al cambio di contesto. La [CI del commit c3604a7](https://github.com/LoreXaI/Revival-OS/actions/runs/50402511474) ha superato 198 test su Ubuntu (4 esclusi) e 186 su Windows (16 esclusi). Su Windows ha installato, avviato e disinstallato il programma. Su Ubuntu ha verificato l’applicazione congelata e prodotto il DEB. Il collaudo desktop non copre il ciclo completo di aggiornamento sul NAS fisico.
