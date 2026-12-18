@@ -48,8 +48,7 @@ int main(int argc, char **argv)
         char *const command[] = {"busybox", "sh", "/etc/configure", NULL};
         execve(path, command, env);
     } else {
-        if (app_background_scope("/app/.background", 0) == APP_BACKGROUND_SERVICE)
-            app_background_service();
+        app_apply_work("/app/.background", 0);
         execve(path, argv + 1, env);
     }
     perror(path);

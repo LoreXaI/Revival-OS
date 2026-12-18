@@ -7,6 +7,7 @@ import http.client
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import signal
 import socket
@@ -120,6 +121,8 @@ def main():
     parser.add_argument("sysroot", type=Path)
     parser.add_argument("payload", type=Path)
     parser.add_argument("--trace", type=Path)
+    parser.add_argument("--sqlite-probe-cc", type=Path,
+                        help="cross-compiler for an ARM test probe at sqlite3_open")
     parser.add_argument("--scanner-background", action="store_true",
                         help="exercise the schema 2 launcher setting on a rebuilt engine")
     args = parser.parse_args()
@@ -149,6 +152,13 @@ def main():
             "-E", f"LD_LIBRARY_PATH={args.payload.resolve() / 'lib'}",
             str(args.payload.resolve() / "bin/minidlnad"), "-S", "-f", str(config), "-P", str(pid),
         ]
+        if args.sqlite_probe_cc:
+            probe = work / "test-sqlite-priority.so"
+            source = Path(__file__).with_name("test-sqlite-priority.c")
+            subprocess.run([args.sqlite_probe_cc, "-marm", "-march=armv5te", "-shared", "-fPIC",
+                            "-Wall", "-Wextra", "-Werror", source, "-ldl", "-o", probe],
+                           check=True, timeout=30)
+            command[1:1] = ["-E", f"LD_PRELOAD={probe}"]
         if args.trace:
             command.insert(1, "-strace")
         command[1:1] = (["-E", "REVIVAL_SCANNER=background"] if args.scanner_background
@@ -243,6 +253,15 @@ def main():
                 server.wait(timeout=12)
         assert not pid.exists(), "an orderly stop must remove the daemon PID file"
         trace_data = trace.read_text(errors="replace")
+        scanner_open_nice = None
+        if args.sqlite_probe_cc:
+            samples = re.findall(r"test sqlite3_open pid=(\d+) parent=(\d+) nice=(-?\d+)", trace_data)
+            daemon = [int(value) for pid, _, value in samples if int(pid) == server.pid]
+            assert daemon and set(daemon) == {serving_nice}, samples
+            children = [(pid, int(value)) for pid, parent, value in samples if int(parent) == server.pid]
+            scanner_open_nice = max(15, serving_nice) if args.scanner_background else serving_nice
+            assert len({pid for pid, _ in children}) == 5, samples
+            assert all(value == scanner_open_nice for _, value in children), samples
         if args.scanner_background:
             assert trace_data.count(f"background scanner nice={max(15, serving_nice)}") == 5
         else:
@@ -254,6 +273,7 @@ def main():
                           "range_forms": "closed, open, suffix, clipped, 416, invalid, multiple, HEAD",
                           "sendfile_trace": bool(args.trace), "outside_link_excluded": True,
                           "scanner_background": args.scanner_background, "serving_nice": serving_nice,
+                          "scanner_sqlite_open_nice": scanner_open_nice,
                           "late_subtitles_added_replaced_removed": True}))
 
 

@@ -20,6 +20,7 @@ MEDIA_PROFILE = "readymedia-v1"
 MAX_BUNDLE = 64 * 1024 * 1024
 MAX_PAYLOAD = 16 * 1024 * 1024
 WORK_CLASSES = ("ordinary", "background")
+WORKLOADS = {AMULE_PROFILE: (), MEDIA_PROFILE: ("scanner",)}
 
 
 def description(version, manifest, executable, payload_name="app.elf"):
@@ -120,14 +121,17 @@ def amule_payload(tree):
 def work_hints(profile, default, workloads):
     if default is None and not workloads:
         return {}
-    if profile not in (AMULE_PROFILE, MEDIA_PROFILE):
-        raise ValueError("Work classes require a managed aMule or ReadyMedia service")
-    default = default or "ordinary"
+    if profile not in WORKLOADS:
+        raise ValueError("Work classes require a managed service")
+    if default is None:
+        default = "ordinary"
+    if default not in WORK_CLASSES:
+        raise ValueError("Unsupported service class")
     hints = {}
     for spec in workloads:
         name, _, value = spec.partition("=")
-        if profile != MEDIA_PROFILE or name != "scanner" or value not in WORK_CLASSES or name in hints:
-            raise ValueError("Only one scanner=ordinary or scanner=background hint is supported for media")
+        if name not in WORKLOADS[profile] or value not in WORK_CLASSES or name in hints:
+            raise ValueError("Unsupported or duplicate workload declaration")
         if default == "background" and value != default:
             raise ValueError("A workload cannot raise its service priority")
         hints[name] = value

@@ -22,6 +22,8 @@
 #include <unistd.h>
 #include <zlib.h>
 
+#include "app-work.h"
+
 #ifndef APP_STATE
 #define APP_STATE "/var/lib/revival-state"
 #endif
@@ -57,10 +59,13 @@
 #define ABI "armv5te-eabi5-softfloat-static"
 #define PROFILE "offline-fixture-v1"
 #define AMULE_PROFILE "amule-headless-v1"
+#ifndef APP_MEDIA_ID
+#define APP_MEDIA_ID "media"
+#endif
 #define MEDIA_PROFILE "readymedia-v1"
 #define TREE_ABI "armv5te-eabi5-softfloat-glibc"
 #define AMULE_LOCK APP_RUN "/revival-amule.service.lock"
-#define MEDIA_LOCK APP_RUN "/revival-media.service.lock"
+#define MEDIA_LOCK APP_RUN "/revival-" APP_MEDIA_ID ".service.lock"
 #define PACKAGE_LIMIT (64U * 1024U * 1024U)
 #define DOCUMENT_LIMIT 4096
 #define APP_LIMIT 32
@@ -584,35 +589,39 @@ static bool elf_compatible(int fd, const struct entry *entry)
     return entrypoint && elf_armv5(fd, entry, &elf);
 }
 
-static bool media_is_profile(json_t *metadata)
-{
-    const char *profile = string(metadata, "profile");
-    return profile && !strcmp(profile, MEDIA_PROFILE);
-}
+/* Launcher capabilities are chosen by firmware. They never authorize a
+ * package ID, ABI, executable, runtime or dependency. */
+enum work_support { LEGACY_ONLY, MANAGED_SERVICE, MANAGED_SCANNER };
 
 static bool work_class(const char *name)
 {
     return name && (!strcmp(name, "ordinary") || !strcmp(name, "background"));
 }
 
-static bool manifest_schema(json_t *metadata)
+static bool admit_work(json_t *metadata, enum work_support support, enum app_background *scope)
 {
+    *scope = APP_ORDINARY;
     if (schema_one(metadata))
         return json_object_size(metadata) == 7;
-    const char *profile = string(metadata, "profile");
-    if (!profile || (strcmp(profile, AMULE_PROFILE) && strcmp(profile, MEDIA_PROFILE)))
-        return false;
     json_t *work = json_object_get(metadata, "work");
     json_t *hints = json_object_get(work, "workloads");
     const char *base = string(work, "default");
-    if (json_integer_value(json_object_get(metadata, "schema")) != 2 || json_object_size(metadata) != 8 ||
-        json_object_size(work) != 2 || !work_class(base) || !json_is_object(hints))
+    if (support == LEGACY_ONLY || json_integer_value(json_object_get(metadata, "schema")) != 2 ||
+        json_object_size(metadata) != 8 || json_object_size(work) != 2 ||
+        !work_class(base) || !json_is_object(hints))
         return false;
-    if (!json_object_size(hints))
-        return true;
-    const char *scanner = string(hints, "scanner");
-    return media_is_profile(metadata) && json_object_size(hints) == 1 && work_class(scanner) &&
-           (strcmp(base, "background") || !strcmp(scanner, base));
+    bool service = !strcmp(base, "background");
+    if (json_object_size(hints)) {
+        const char *scanner = string(hints, "scanner");
+        if (support != MANAGED_SCANNER || json_object_size(hints) != 1 || !work_class(scanner) ||
+            (service && strcmp(scanner, base)))
+            return false;
+        if (!strcmp(scanner, "background"))
+            *scope = APP_BACKGROUND_SCANNER;
+    }
+    if (service)
+        *scope = APP_BACKGROUND_SERVICE;
+    return true;
 }
 
 /* Preserve the v1 response format when the package made no declaration. */
@@ -625,7 +634,13 @@ static void describe_work(json_t *view, json_t *metadata)
 
 #include "amule-payload.h"
 
-static json_t *verify_package(int fd, const char *package, struct entry *executable, char *revision)
+struct verified_payload {
+    struct entry file;
+    char revision[65];
+    enum app_background scope;
+};
+
+static json_t *verify_package(int fd, const char *package, struct verified_payload *result)
 {
     struct stat statbuf;
     struct entry description, signature, manifest, payload, trailer;
@@ -642,19 +657,21 @@ static json_t *verify_package(int fd, const char *package, struct entry *executa
     const char *id = string(metadata, "id"), *name = string(metadata, "name"), *version = string(metadata, "version");
     const char *abi = string(metadata, "abi"), *profile = string(metadata, "profile");
     json_t *requirements = json_object_get(metadata, "requires");
-    if (!manifest_schema(metadata) ||
+    bool amule = profile && !strcmp(profile, AMULE_PROFILE);
+    bool media = profile && !strcmp(profile, MEDIA_PROFILE);
+    enum work_support support = media ? MANAGED_SCANNER : amule ? MANAGED_SERVICE : LEGACY_ONLY;
+    enum app_background admitted;
+    if (!admit_work(metadata, support, &admitted) ||
         !valid_id(id) || !valid_name(name) || !valid_version(version) || !abi || !profile ||
         !json_is_array(requirements))
         reject(INVALID, "manifest_invalid");
     const char *requirement = json_string_value(json_array_get(requirements, 0));
-    bool amule = !strcmp(profile, AMULE_PROFILE);
-    bool media = media_is_profile(metadata);
     bool tree = amule || media;
     if (json_array_size(requirements) != 1 || !requirement ||
         strcmp(requirement, tree ? "revival-app-api-v2" : "revival-app-api-v1") ||
         json_string_length(json_array_get(requirements, 0)) != strlen(requirement) ||
-        (tree ? strcmp(id, amule ? "amule" : "media") || strcmp(abi, TREE_ABI) :
-         !strcmp(id, "amule") || !strcmp(id, "media") || strcmp(abi, ABI) || strcmp(profile, PROFILE)))
+        (tree ? strcmp(id, amule ? "amule" : APP_MEDIA_ID) || strcmp(abi, TREE_ABI) :
+         !strcmp(id, "amule") || !strcmp(id, APP_MEDIA_ID) || strcmp(abi, ABI) || strcmp(profile, PROFILE)))
         reject(UNAVAILABLE, "application_incompatible");
     if (amule && access(APP_AMULE_RUNTIME, X_OK) < 0)
         reject(UNAVAILABLE, "amule_runtime_unavailable");
@@ -690,12 +707,13 @@ static json_t *verify_package(int fd, const char *package, struct entry *executa
                              "-k", APP_TRUST, NULL};
     if (!child_ok(command, true))
         reject(INVALID, "package_signature_invalid");
-    if (tree && !executable && !app_tree(fd, &payload, -1, media))
+    if (tree && !result && !app_tree(fd, &payload, -1, media))
         reject(INVALID, "application_tree_invalid");
-    if (executable)
-        *executable = payload;
-    if (revision)
-        memcpy(revision, payload_sha, sizeof(payload_sha));
+    if (result) {
+        result->file = payload;
+        result->scope = admitted;
+        memcpy(result->revision, payload_sha, sizeof(payload_sha));
+    }
     return metadata;
 }
 
@@ -778,7 +796,7 @@ static void invalidate_runtime(const char *id)
         return;
     if (directory < 0 || (unlinkat(directory, "app.elf", 0) < 0 && errno != ENOENT) ||
         (unlinkat(directory, ".pending", 0) < 0 && errno != ENOENT) ||
-        ((!strcmp(id, "amule") || !strcmp(id, "media")) &&
+        ((!strcmp(id, "amule") || !strcmp(id, APP_MEDIA_ID)) &&
          (!remove_tree(directory, "payload") || !remove_tree(directory, ".payload.new"))))
         reject(UNAVAILABLE, "runtime_invalidation_failed");
     close(directory);
@@ -796,9 +814,9 @@ static void materialize(struct store store, const char *id)
     snprintf(package, sizeof(package), APP_ROOT "/packages/%s/%s", id, name);
     int packages = private_dir(store.packages, id, false);
     int source = packages >= 0 ? openat(packages, name, O_RDONLY | O_NOFOLLOW | O_CLOEXEC | O_NONBLOCK) : -1;
-    struct entry payload;
-    char revision[65];
-    json_auto_t *metadata = verify_package(source, package, &payload, revision);
+    struct verified_payload verified;
+    json_auto_t *metadata = verify_package(source, package, &verified);
+    struct entry payload = verified.file;
     if (strcmp(id, string(metadata, "id")) || strcmp(version, string(metadata, "version")))
         reject(INVALID, "package_identity_mismatch");
     int directory = runtime_dir(id, true);
@@ -807,11 +825,11 @@ static void materialize(struct store store, const char *id)
     const char *profile = string(metadata, "profile");
     bool media = !strcmp(profile, MEDIA_PROFILE);
     if (media || !strcmp(profile, AMULE_PROFILE)) {
-        if (!publish_app_tree(directory, source, &payload, version, media ? NULL : revision, media,
-                              json_object_get(metadata, "work")))
+        if (!publish_app_tree(directory, source, &payload, version, media ? NULL : verified.revision,
+                              media, verified.scope))
             reject(INVALID, "application_tree_invalid");
-        char path[sizeof(APP_RUN "/revival-apps/media/payload")];
-        snprintf(path, sizeof(path), APP_RUN "/revival-apps/%s/payload", media ? "media" : "amule");
+        char path[sizeof(APP_RUN) + 64];
+        snprintf(path, sizeof(path), APP_RUN "/revival-apps/%s/payload", id);
         close(source);
         close(packages);
         close(directory);
@@ -898,7 +916,7 @@ static void check_capacity(int registry)
 static void receive_package(struct store store, const char *path, bool install)
 {
     int fd = spool_upload(store, path);
-    json_auto_t *metadata = verify_package(fd, UPLOAD, NULL, NULL);
+    json_auto_t *metadata = verify_package(fd, UPLOAD, NULL);
     const char *id = string(metadata, "id"), *name = string(metadata, "name"), *version = string(metadata, "version");
     json_auto_t *record = load_record(store.registry, id);
     const char *current = string(record, "current"), *highest = string(record, "highest");
@@ -952,7 +970,7 @@ static void change_package(struct store store, const char *id, bool rollback)
         bundle_name(target, previous);
         snprintf(path, sizeof(path), APP_ROOT "/packages/%s/%s", id, target);
         int fd = openat(packages, target, O_RDONLY | O_CLOEXEC | O_NOFOLLOW | O_NONBLOCK);
-        json_auto_t *metadata = verify_package(fd, path, NULL, NULL);
+        json_auto_t *metadata = verify_package(fd, path, NULL);
         close(fd);
         if (strcmp(id, string(metadata, "id")) || strcmp(previous, string(metadata, "version")))
             reject(INVALID, "rollback_package_mismatch");

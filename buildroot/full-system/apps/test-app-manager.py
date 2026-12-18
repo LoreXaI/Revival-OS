@@ -11,8 +11,10 @@ from pathlib import Path
 import runpy
 import shlex
 import shutil
+import signal
 import subprocess
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 
 HERE = Path(__file__).resolve().parent
@@ -44,18 +46,19 @@ def fixture(work, args):
     config.write_bytes((HERE / config.name).read_bytes())
     config.chmod(0o644)
     binary = work / "revival-apps"
-    command("cc", "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror",
-            f'-DAPP_UID={os.getuid()}', f'-DAPP_SWUPDATE="{checker}"',
-            f'-DAPP_STATE="{state}"', f'-DAPP_TRUST="{trust}"',
-            f'-DAPP_RUN="{runtime}"',
-            '-DAPP_AMULE_RUNTIME="/usr/bin/true"',
-            '-DAPP_MEDIA_RUNTIME="/usr/bin/true"',
-            f'-DAPP_STATE_CHECK="/usr/bin/true"', f'-DAPP_SWUPDATE_CONFIG="{config}"',
-            "-I", args.jansson / "include", HERE / "revival-apps.c", args.jansson / "lib/libjansson.a",
-            "-lcrypto", "-lz", "-o", binary)
+    compiler = ["cc", "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror",
+                f'-DAPP_UID={os.getuid()}', f'-DAPP_SWUPDATE="{checker}"',
+                f'-DAPP_STATE="{state}"', f'-DAPP_TRUST="{trust}"',
+                f'-DAPP_RUN="{runtime}"',
+                '-DAPP_AMULE_RUNTIME="/usr/bin/true"',
+                '-DAPP_MEDIA_RUNTIME="/usr/bin/true"',
+                f'-DAPP_STATE_CHECK="/usr/bin/true"', f'-DAPP_SWUPDATE_CONFIG="{config}"',
+                "-I", args.jansson / "include", HERE / "revival-apps.c", args.jansson / "lib/libjansson.a",
+                "-lcrypto", "-lz"]
+    command(*compiler, "-o", binary)
 
-    def invoke(*args, archive=None, expected=0):
-        result = subprocess.run([binary, *args], input=archive, capture_output=True, timeout=30)
+    def invoke(*args, archive=None, expected=0, manager=binary):
+        result = subprocess.run([manager, *args], input=archive, capture_output=True, timeout=30)
         assert result.returncode == expected, (args, result)
         return json.loads(result.stdout)
 
@@ -146,6 +149,9 @@ def fixture(work, args):
     else:
         raise AssertionError("offline fixtures have no priority-aware launcher")
     materialized("1.1.0", 22)
+    command("cc", "-std=c11", "-Wall", "-Wextra", "-Werror", HERE / "test-work-launch.c",
+            "-o", work / "priority")
+    test_managed_identity(work, args, invoke, key, runtime, state, compiler)
     test_media_work(work, args, invoke, key, runtime, state)
     if args.amule_tree:
         amule_payload = builder["amule_payload"](args.amule_tree)
@@ -216,6 +222,97 @@ def fixture(work, args):
     print("PASS signed SWU lifecycle, rollback materialization, invalidation, tampering and persistent app data")
 
 
+def test_managed_identity(work, args, invoke, key, runtime, state, compiler):
+    # Rebind one existing tree format only in a private test binary. The
+    # standard manager must reject both signed versions under the new ID.
+    identity = "orchid-" + os.urandom(5).hex()
+    alternate = work / "test-manager"
+    command(*compiler, f'-DAPP_MEDIA_ID="{identity}"', "-o", alternate)
+
+    def manage(*args, **kwargs):
+        return invoke(*args, manager=alternate, **kwargs)
+
+    tree = work / identity
+    (tree / "licenses").mkdir(parents=True)
+    (tree / "licenses/fixture").write_text("Synthetic fixture")
+    (tree / "bin").mkdir()
+    source = HERE / "test-work-tree.c"
+    command(args.arm_cc, "-marm", "-march=armv5te", "-pthread", "-Wall", "-Wextra", "-Werror",
+            source, "-o", tree / "bin/minidlnad")
+    profile = builder["MEDIA_PROFILE"]
+    data = builder["application_tree"](tree, profile)
+    manifest = {"schema": 1, "id": identity, "name": "Orchid", "abi": builder["AMULE_ABI"],
+                "profile": profile, "requires": ["revival-app-api-v2"]}
+    old, upgrade = work / "old.swu", work / "upgrade.swu"
+    request = builder["work_hints"](profile, "background", [])
+    builder["build"](old, manifest | {"version": "1.0.0"}, data, key)
+    builder["build"](upgrade, manifest | {"version": "1.1.0"} | request, data, key)
+    for path in (old, upgrade):
+        assert invoke("install", path, expected=4)["error"] == "application_incompatible"
+
+    installed = runtime / "revival-apps" / identity / "payload"
+    marker = installed / ".background"
+    executable = installed / "bin/minidlnad"
+    if args.qemu:
+        payload = [args.qemu, "-cpu", "arm926", "-L", args.sysroot, executable]
+    else:
+        payload = [work / "host-tree"]
+        command("cc", "-pthread", source, "-o", payload[0])
+    probe = work / "priority"
+    initial = os.getpriority(os.PRIO_PROCESS, 0)
+    background = max(5, initial)
+
+    def launch(expected, fault=None):
+        assert executable.read_bytes() == (tree / "bin/minidlnad").read_bytes()
+        env = os.environ.copy()
+        if fault:
+            env[fault] = "1"
+        with subprocess.Popen(["cat"], stdin=subprocess.PIPE, stdout=subprocess.DEVNULL) as sibling:
+            result = command(probe, marker, *payload, env=env)
+            rows = [line.split() for line in result.stdout.decode().splitlines()]
+            assert [r[0] for r in rows] == ["service", "child", "grandchild", "thread"], rows
+            assert len({r[1] for r in rows[:3]}) == 3 and rows[3][1] == rows[2][1], rows
+            assert rows[1][2] == rows[0][1] and rows[2][2] == rows[1][1], rows
+            assert all(int(r[3]) == expected for r in rows), rows
+            assert os.getpriority(os.PRIO_PROCESS, 0) == initial
+            assert os.getpriority(os.PRIO_PROCESS, sibling.pid) == initial
+            if fault:
+                assert b"priority unavailable" in result.stderr, result
+
+    assert "declared_work" not in manage("inspect", old)["app"]
+    manage("install", old)
+    assert "declared_work" not in manage("materialize", identity)
+    assert not marker.exists()
+    launch(initial)
+    assert manage("inspect", upgrade)["app"]["declared_work"] == request["work"]
+    manage("install", upgrade)
+    assert not installed.exists()
+    assert manage("materialize", identity)["declared_work"] == request["work"]
+    assert marker.read_bytes() == b"service\n"
+    launch(background)
+    launch(initial, "TEST_NO_GETPRIORITY")
+    if initial < 5:
+        launch(initial, "TEST_DENY_SETPRIORITY")
+    failed = subprocess.run([probe, marker, work / "missing"], capture_output=True, timeout=5)
+    assert failed.returncode == 127
+    crashed = subprocess.run([probe, marker, "/bin/sh", "-c", "kill -KILL $$"], timeout=5,
+                             capture_output=True)
+    assert crashed.returncode == -signal.SIGKILL
+    # Restart after a failed exec or crash begins from the ordinary supervisor.
+    manage("materialize", identity)
+    launch(background)
+    manage("rollback", identity)
+    assert not installed.exists()
+    assert "declared_work" not in manage("materialize", identity)
+    assert not marker.exists()
+    launch(initial)
+    manage("uninstall", identity)
+    assert not installed.exists()
+    (state / "apps/registry" / identity).unlink()
+    print("PASS signed new ID, exec, setsid, descendants, thread, sibling, fallback, restart, rollback",
+          "ARM926" if args.qemu else "host replica", initial, background, initial)
+
+
 def test_media_work(work, args, invoke, key, runtime, state):
     tree = args.media_tree
     if not tree:
@@ -244,6 +341,21 @@ def test_media_work(work, args, invoke, key, runtime, state):
         attack = work / f"bad-media-{i}.swu"
         builder["build"](attack, metadata | {"work": request}, payload, key)
         assert invoke("install", attack, expected=2)["error"] == "manifest_invalid"
+    # Sign duplicate JSON keys verbatim, before any decoder can coalesce them.
+    duplicate = work / "duplicate.swu"
+    wire = json.dumps(metadata)[:-1] + (
+        ',"work":{"default":"ordinary","workloads":{"scanner":"ordinary","scanner":"background"}}}')
+    with patch.object(json, "dumps", return_value=wire):
+        builder["build"](duplicate, metadata, payload, key)
+    assert invoke("install", duplicate, expected=2)["error"] == "manifest_invalid"
+    for base, hints in [("P0", []), ("background", ["scanner=ordinary"]),
+                        ("ordinary", ["scanner=background"] * 2)]:
+        try:
+            builder["work_hints"](metadata["profile"], base, hints)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError((base, hints))
     forged = work / "forged-marker.swu"
     files = [(".background", b"service\n"), ("bin/minidlnad", (tree / "bin/minidlnad").read_bytes()),
              ("licenses/fixture", b"fixture")]
@@ -260,17 +372,6 @@ def test_media_work(work, args, invoke, key, runtime, state):
     # Run the same unprivileged launcher logic in a fresh process. The
     # synthetic fixture does not need a privileged mount namespace or a NAS.
     probe = work / "priority"
-    command("cc", "-std=c11", "-D_GNU_SOURCE", "-Wall", "-Wextra", "-Werror",
-            "-I", HERE, "-x", "c", "-", "-o", probe, input=b"""
-#include "app-work.h"
-int main(int argc, char **argv) {
-    if (argc != 2) return 1;
-    enum app_background scope = app_background_scope(argv[1], getuid());
-    if (scope == APP_BACKGROUND_SERVICE) app_background_service();
-    printf("%d %d", scope, getpriority(PRIO_PROCESS, 0));
-    return 0;
-}
-""")
     marker = runtime / "revival-apps/media/payload/.background"
     initial = os.getpriority(os.PRIO_PROCESS, 0)
 
@@ -313,6 +414,13 @@ int main(int argc, char **argv) {
     start(0, initial)
     marker.unlink()
     marker.symlink_to(tree / "bin/minidlnad")
+    start(0, initial)
+    invoke("install", package("1.3.0", "--work-class", "background", "--workload", "scanner=background"))
+    invoke("materialize", "media")
+    start(1, max(initial, 5))
+    invoke("install", package("1.4.0", "--work-class", "ordinary", "--workload", "scanner=ordinary"))
+    invoke("materialize", "media")
+    assert not marker.exists()
     start(0, initial)
     invoke("uninstall", "media")
     assert not marker.parent.exists()

@@ -8,7 +8,7 @@ Il profilo `amule-headless-v1` usa l’ID `amule` e l’ABI ARMv5 glibc. Sostitu
 
 Il profilo `readymedia-v1` riutilizza lo stesso formato per l'ID `media`. Accetta `bin/minidlnad`, librerie ARMv5 e licenze. Aggiornamento, rollback e disinstallazione richiedono che il daemon sia fermo. Lo stato persistente sotto `apps/data/media` sopravvive alla rimozione. [Revival Media](../../../apps/media/README.md)
 
-## Classe di lavoro sperimentale in 1.90rc2
+## Classe di lavoro in 1.91
 
 Il builder continua a produrre lo schema 1 quando si omettono le opzioni di priorità. Lo schema 2 conserva i sette campi esistenti, le ABI e le dipendenze API. Aggiunge un solo oggetto firmato, ad esempio `"work":{"default":"ordinary","workloads":{"scanner":"background"}}`. Per richiederlo si aggiunge `--workload scanner=background` a una build con `--id media --tree ...`. La classe predefinita si dichiara con `--work-class ordinary` o `--work-class background`.
 
@@ -22,6 +22,8 @@ Il builder continua a produrre lo schema 1 quando si omettono le opzioni di prio
 `workloads` è obbligatorio e di norma vale `{}`. Solo Media ammette la chiave `scanner`. Le uniche classi valide sono `ordinary` e `background`. Una classe uguale al default è ridondante e conserva il comportamento di servizio. Il manager rifiuta una richiesta che alzi la priorità rispetto al default, valori numerici, classi protette, chiavi sconosciute e duplicati. Nessun campo imposta policy realtime, priorità I/O esplicite, limiti RAID o parametri di sistema. Il launcher conserva un nice ereditato maggiore di +5. Un errore del kernel lascia proseguire il servizio con la priorità disponibile.
 
 `inspect` e `materialize` espongono la richiesta firmata nel campo facoltativo `declared_work`. Il firmware autorizza solo le combinazioni previste per i due profili gestiti e richiede il relativo launcher di sistema. La materializzazione verificata pubblica, quando serve, un marcatore di sola lettura `.background` insieme alla versione sotto `payload`. Il manager scrive soltanto `service` oppure `scanner`. I launcher leggono il file dalla copia montata in sola lettura e ricostruiscono l'ambiente di esecuzione. Il nice effettivo si verifica sul processo in esecuzione (campo 19 di `/proc/PID/stat`). La dichiarazione da sola non prova l'applicazione della priorità, in particolare con motori precedenti.
+
+La lista dei profili ammessi resta nel verificatore. Per un nuovo profilo gestito, dopo la review di identità, formato, ABI e isolamento, il firmware associa al launcher la capacità di servizio. `admit_work` traduce la dichiarazione in uno dei tre esiti fissi senza conoscere l'ID. La pubblicazione del marcatore avviene solo dopo le verifiche di firma e albero. Il launcher chiama [app_apply_work](app-work.h) nel processo dedicato dopo il cambio di credenziali. Il limite CPU del servizio è condiviso con i [lavori isolati del firmware](../workload/work-class.h). L'opzione scanner richiede un confine verificato nel motore Media. Non si applica ai worker condivisi di aMule o rTorrent.
 
 **Ritorno a un firmware precedente.** Prima del downgrade fermare il servizio e usare `revival-apps rollback ID` se la versione precedente è in schema 1. Il vecchio manager rifiuta un bundle in schema 2 anche durante la materializzazione. Il registro rimane in schema 1, quindi è possibile tornare a un bundle conservato in schema 1 anche dopo il downgrade. In assenza di una versione compatibile conservata, predisporre prima un pacchetto firmato in schema 1 di versione superiore, oppure reinstallare dopo la rimozione una versione compatibile almeno pari al massimo registrato. La rimozione conserva i dati ma elimina entrambe le versioni del pacchetto.
 
@@ -65,5 +67,20 @@ python3 make-bundle.py --id fixture-app --name "Applicazione di prova" \
 `install-app-manager.sh` installa il manager nella root in staging. Usa il compilatore ARM dell'observer con gli header OpenSSL e la stessa Jansson, opzionalmente indicata da `REVIVAL_CONFIG_JANSSON`. `REVIVAL_APP_SIGNER` seleziona la chiave pubblica RSA generica di almeno 2048 bit per l'immagine.
 
 `test-app-manager.py` esercita il ciclo con il verificatore ARM reale sotto QEMU user. Copre pacchetti incompatibili, firma errata, troncamento, handler estranei, corruzione del rollback, anti-downgrade, materializzazione del payload ARM926, invalidazione della copia volatile e conservazione dei dati dell'app. Il test delle classi usa una fixture ARM sintetica o un albero Media fornito con `--media-tree PAYLOAD`. Verifica anche richieste illecite firmate, lock del servizio, nice del launcher e ritorno allo schema 1.
+
+### Prova riproducibile su host Linux e QEMU user
+
+Dalla radice del repository utilizzare un compilatore ARMv5TE glibc, il verificatore SWUpdate ARM con le sue librerie e la sua root di riferimento, e una Jansson per **host** in `include` e `lib/libjansson.a`. Il test crea chiavi effimere. Le opzioni `--media-tree` e `--amule-tree` sono facoltative.
+
+```sh
+python3 buildroot/full-system/apps/test-app-manager.py \
+  --arm-cc "$ARM_CC" --qemu "$QEMU_ARM" --sysroot "$SYSROOT" \
+  --swupdate "$SWUPDATE_ARM" --swupdate-lib "$SWUPDATE_LIB" --jansson "$HOST_JANSSON" \
+  --media-tree "$MEDIA_TREE" --amule-tree "$AMULE_TREE"
+```
+
+La prova compila due gestori host. Quello con i vincoli standard rifiuta entrambe le versioni firmate con ID casuale. Solo la seconda compilazione lega il formato `readymedia-v1` a quell'ID tramite `APP_MEDIA_ID`. Il payload sintetico segue il ciclo installazione, materializzazione, aggiornamento, arresto, riavvio, rollback e rimozione. Il [launcher di prova](test-work-launch.c) esegue il codice comune senza privilegi e passa con exec al [programma firmato](test-work-tree.c) in QEMU. Il programma misura il nice nel servizio, nel figlio con nuova sessione, nel nipote e in un thread. Un fratello host resta attivo per il confronto. Si verificano anche la firma, le chiavi duplicate, il rifiuto della priorità, la syscall assente, l'errore di exec e il riavvio dopo un crash. Senza QEMU il test usa una replica host del programma. Il banco esclude i mount e la jail del dispositivo.
+
+Nel controllo locale della candidata 1.91, il nice ha seguito la sequenza 0, +5, 0 nei discendenti, con genitore e fratello a 0. Per la misura prima di SQLite usare la [prova del motore Media](../../../apps/media/README.md#experimental-scanner-priority).
 
 [Formato e verifica SWUpdate](https://sbabic.github.io/swupdate/2024.12/signed_images.html) · [Specifiche attributi ELF ARM](https://github.com/ARM-software/abi-aa/blob/main/addenda32/addenda32.rst)
