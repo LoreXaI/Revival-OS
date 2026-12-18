@@ -187,6 +187,11 @@
             <p class="field-hint">Il piano riguarda solo il RAID1 principale e i suoi due dischi. I volumi aggiuntivi sono esclusi.</p>
             <p id="maintenance-status" class="status" role="status"></p>
             <p id="maintenance-workload" class="field-hint" hidden></p>
+            <details class="field-hint">
+              <summary>Come leggere il carico</summary>
+              Il campione descrive il NAS nel suo insieme. Include il lavoro del RAID e non identifica il servizio che ha generato il traffico.
+              Per conoscere la decisione e l’esito di ogni turno, consulta il registro qui sotto.
+            </details>
             <p id="maintenance-raid-access" class="field-hint" hidden>
               I servizi già attivi possono continuare durante un controllo RAID sano. Alcuni avvii attendono la fine del controllo.
               <a href="#services" hidden>Stato dei servizi</a>
@@ -378,6 +383,13 @@
               <button id="services-reload" type="button" class="button">Rileggi stato</button>
             </div>
             <div id="admin-controls" class="table-wrap"></div>
+            <p class="field-hint">Priorità di avvio predefinita · ordinaria per eredità. Il NAS non riporta la priorità effettiva dei processi.</p>
+            <details class="field-hint">
+              <summary>Servizi e manutenzione</summary>
+              Linux gestisce l’accesso condiviso alle risorse. Un servizio operativo può restare attivo durante una verifica RAID.
+              Lo stato del servizio non misura il carico delle singole operazioni.
+              <a href="#storage/maintenance">Consulta i turni di manutenzione</a>
+            </details>
             <p id="admin-status" class="action-message" role="status"></p>
           </section>
         </section>
@@ -1151,7 +1163,7 @@
               <button type="submit" class="button">Verifica il pacchetto</button>
               <button id="apps-install" type="button" class="button primary" disabled>Installa pacchetto</button>
             </form>
-            <p id="apps-preview"></p>
+            <p id="apps-preview" aria-live="polite"></p>
             <p class="field-hint">Da browser fino a 8 MiB. Per file più grandi usa SFTP e revivalctl apps.</p>
           </section>
           <section class="package-section" aria-labelledby="apps-installed-heading">
@@ -1166,6 +1178,11 @@
               </table>
             </div>
             <p id="apps-empty" class="field-hint" hidden>Nessun pacchetto applicativo installato.</p>
+            <details class="field-hint">
+              <summary>Priorità dei pacchetti</summary>
+              La verifica del pacchetto mostra la richiesta firmata, quando disponibile. Con lo schema 1 il servizio eredita la priorità di avvio.
+              L’elenco delle versioni installate non misura la priorità dei processi.
+            </details>
           </section>
           <p id="apps-message" class="action-message" role="status"></p>
         </section>

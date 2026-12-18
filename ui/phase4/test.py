@@ -168,6 +168,10 @@ def test_viewer(path, emulator=None):
             payload = json.load(response)
         assert payload["mode"] == "read-only"
         assert payload["runtime"] == ("qemu-user" if emulator else "native")
+        with urlopen(url + "/api/telemetry?workload=1", timeout=5) as response:
+            optional = json.load(response)
+        assert optional["runtime"] == payload["runtime"] and optional.get("storage_workload") is None
+        check_error(Request(url + "/api/telemetry?workload=2"), 404)
         check_error(Request(url + "/api/telemetry", method="POST", data=b""), 405)
         check_error(Request(url + "/api/telemetry", headers={"Host": "example.com"}), 403)
         check_error(Request(url + "/api/broker"), 404)

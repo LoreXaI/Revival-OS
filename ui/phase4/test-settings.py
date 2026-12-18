@@ -544,7 +544,11 @@ class Fixture(BaseHTTPRequestHandler):
                "previous_version": "1", "installed": bool(self.apps)}
         if action in {"inspect", "install"}:
             assert self.headers["Content-Type"] == "application/octet-stream"
-            if raw != b"signed-fixture":
+            if action == "inspect" and raw in (b"signed-work", b"invalid-work"):
+                app.update(profile="readymedia-v1", declared_work={
+                    "default": "ordinary", "workloads": {"scanner": "background" if raw == b"signed-work" else "protected"},
+                })
+            elif raw != b"signed-fixture":
                 return self.write(400, {"message": "Firma non valida."})
             if action == "install":
                 app["installed"] = True
@@ -997,9 +1001,20 @@ def exercise_apps(run, screenshot, screenshots):
     inspect("modified")
     eventually(lambda: "Firma non valida" in run("return document.querySelector('#apps-message').textContent"))
     assert run("return document.querySelector('#apps-install').disabled")
+    inspect("invalid-work")
+    eventually(lambda: "priorità non compatibile" in run("return document.querySelector('#apps-message').textContent"))
+    assert run("return document.querySelector('#apps-install').disabled")
+    inspect("signed-work")
+    eventually(lambda: run("return !document.querySelector('#apps-install').disabled"))
+    assert run("const preview = document.querySelector('#apps-preview').textContent; "
+               "return preview.includes('Richiesta di priorità firmata e ammessa dal NAS') && "
+               "preview.includes('servizio ordinario · scanner in background') && "
+               "preview.includes('Effetto sui processi non verificato')")
     inspect("signed-fixture")
     eventually(lambda: run("return !document.querySelector('#apps-install').disabled"))
     assert "Applicazione di prova" in run("return document.querySelector('#apps-preview').textContent")
+    assert run("const preview = document.querySelector('#apps-preview').textContent; "
+               "return preview.includes('eredita la priorità') && !preview.includes('scanner')")
     run("document.querySelector('#apps-install').click()")
     eventually(lambda: "Ripristina 1" in run("return document.querySelector('#apps-list').textContent"))
     if screenshots:
@@ -1013,8 +1028,8 @@ def exercise_apps(run, screenshot, screenshots):
     run("document.querySelector('#apps-list button').click()")
     eventually(lambda: "I dati sono conservati" in run("return document.querySelector('#apps-message').textContent"))
     assert run("return document.querySelector('#apps-list').rows.length === 0")
-    assert [action for action, _ in Fixture.app_actions] == ["inspect", "inspect", "install", "rollback", "uninstall"]
-    assert Fixture.app_actions[1][1] == Fixture.app_actions[2][1]
+    assert [action for action, _ in Fixture.app_actions] == ["inspect"] * 4 + ["install", "rollback", "uninstall"]
+    assert Fixture.app_actions[3][1] == Fixture.app_actions[4][1]
 
 
 def exercise_media(run, screenshot, screenshots):
@@ -1945,7 +1960,36 @@ def exercise(driver, browser_url, screenshots=None):
             "schema": 1, "uptime_s": 415200, "signal": "maintenance",
             "md_action": "check", "md_speed_kib_s": 19456,
         })
-        assert run("return document.querySelector('#maintenance-workload').hidden")
+        assert run("const workload = document.querySelector('#maintenance-workload').textContent; "
+                   "return workload.includes('Campione scaduto') && workload.includes('6 min fa') && "
+                   "!workload.includes('MiB/s') && !workload.includes('Attività RAID')")
+        refresh_telemetry_with(uptime_seconds=415530, storage_workload={
+            "schema": 1, "uptime_s": 415200, "signal": "maintenance",
+            "md_action": "check", "md_speed_kib_s": 0,
+        }, storage_maintenance={"schema": 1, "status": "running", "job": "raid-check", "jobs": [
+            {"job": "smart-short", "state": "pending", "next_retry": 1796680800},
+            {"job": "raid-check", "state": "running", "progress": {"completed": 12, "total": 25}},
+        ]})
+        assert run("const workload = document.querySelector('#maintenance-workload').textContent; "
+                   "const smart = document.querySelector('#maintenance-jobs tbody tr').textContent; "
+                   "return workload.includes('5 min fa') && workload.includes('0 KiB/s') && "
+                   "smart.includes('Verifica RAID in corso') && smart.includes('Rivalutazione da') && "
+                   "document.querySelector('#maintenance-status').textContent.includes('Gestione automatica Linux')")
+        browser_request(driver, path + "/window/rect", {"width": 480, "height": 760})
+        assert run("const details = document.querySelector('#storage-maintenance summary'); details.click(); "
+                   "return details.parentElement.open && document.documentElement.scrollWidth <= innerWidth && "
+                   "document.querySelector('#maintenance-jobs').tabIndex === 0")
+        if screenshots:
+            (screenshots / "maintenance-mobile.png").write_bytes(b64decode(browser_request(driver, path + "/screenshot")))
+        browser_request(driver, path + "/window/rect", {"width": 1270, "height": 890})
+        for sample in (None, {}, {"schema": 1, "uptime_s": -1}, {"schema": 1, "uptime_s": 501}):
+            refresh_telemetry_with(uptime_seconds=500, storage_workload=sample)
+            assert run("return document.querySelector('#maintenance-workload').textContent.includes('non disponibile')")
+        refresh_telemetry_with(uptime_seconds=500, storage_workload={
+            "schema": 1, "uptime_s": 499, "signal": "unknown", "md_action": "recover", "md_speed_kib_s": 4096,
+        })
+        assert run("const workload = document.querySelector('#maintenance-workload').textContent; "
+                   "return workload.includes('Ricostruzione') && !workload.includes('MiB/s') && workload.includes('1 s fa')")
         refresh_telemetry_with(storage_maintenance={
             "schema": 1, "status": "idle", "jobs": [
                 {"job": "smart-short", "state": "scheduled", "last_success": 1793574000,
@@ -2032,6 +2076,10 @@ def exercise(driver, browser_url, screenshots=None):
         refresh_telemetry_with()
         assert run("return !document.querySelector('#maintenance-last').hidden && "
                    "document.querySelector('#maintenance-status').textContent.includes('Verifica RAID')")
+        run("location.hash = 'services'")
+        eventually(lambda: run("return !document.querySelector('#services').hidden"))
+        assert run("return document.querySelector('#administration').textContent.includes('non riporta la priorità effettiva') && "
+                   "document.querySelector('#administration details a').hash === '#storage/maintenance'")
         run("location.hash = 'storage/disks'")
         eventually(lambda: run("return !document.querySelector('[data-page=disks]').hidden"))
         assert run("const rows = [...document.querySelectorAll('#storage-smart > article')]; "

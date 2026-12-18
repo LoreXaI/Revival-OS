@@ -13,6 +13,7 @@ let sampleTimer;
 let sampleRequest;
 let last = null;
 let latestSample;
+let legacyTelemetry = false;
 let sampleReceivedAt;
 let currentRoute;
 let nextSample = -Infinity;
@@ -448,7 +449,7 @@ async function setSession(mode, signal) {
 }
 
 window.revivalDashboard = {showView, request: panelRequest, setSession, pauseSession, endSession, canRead, hasNativeSession,
-  formatUTC: scheduleDate,
+  formatUTC: scheduleDate, elapsedText, raidAction: action => raidActions.get(action),
   setConfigurationCatalog, setConfigurationTitle, recentTelemetry};
 function restoreRoute() {
   if (displayedURL !== location.href || history.state?.revivalEntry !== displayedEntry) showView(true);
@@ -1268,7 +1269,8 @@ trendList.addEventListener("click", event => {
 
 function storageMaintenance(data) {
   window.revivalAssets.renderStorageMaintenance(data.storage_maintenance,
-    routeAvailable(routes.get("settings/maintenance")), data.storage_workload, data.uptime_seconds);
+    routeAvailable(routes.get("settings/maintenance")), data.storage_workload, data.uptime_seconds,
+    data === latestSample ? Math.floor((performance.now() - sampleReceivedAt) / 1000) : 0);
 }
 
 function renderEvents() {
@@ -1790,7 +1792,7 @@ function refresh() {
   const controller = new AbortController();
   const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(7000)]);
   const route = currentRoute.hash;
-  const telemetryUrl = currentRoute.page === "maintenance" ? "/api/telemetry?workload=1" : "/api/telemetry";
+  const withWorkload = currentRoute.page === "maintenance" && !legacyTelemetry;
   const current = () => !controller.signal.aborted && canRead() && currentRoute?.hash === route;
   nextSample = performance.now() + samplePeriod;
   refreshButton.setAttribute("aria-disabled", "true");
@@ -1800,7 +1802,12 @@ function refresh() {
 
   async function read() {
     try {
-      const response = await fetch(telemetryUrl, {cache: "no-store", signal});
+      const options = {cache: "no-store", signal};
+      let response = await fetch(withWorkload ? "/api/telemetry?workload=1" : "/api/telemetry", options);
+      if (!current()) return;
+      // Older gateways reject query parameters. Remember a successful fallback for this page.
+      const fallback = withWorkload && response.status === 400;
+      if (fallback) response = await fetch("/api/telemetry", options);
       if (!current()) return;
       if (response.status === 401) window.dispatchEvent(new Event("revival-session-check"));
       if (!response.ok) throw new Error("Sorgente non accessibile");
@@ -1808,6 +1815,7 @@ function refresh() {
       signal.throwIfAborted();
       if (!current()) return;
       if (sample?.schema !== 1) throw new Error("Risposta di telemetria non valida");
+      if (fallback) legacyTelemetry = true;
       display(sample);
       consecutiveFailures = 0;
       last = new Date();
@@ -1824,7 +1832,8 @@ function refresh() {
       connection.dataset.state = "stale";
       trafficUnavailable = true;
       cpuUsage = waiting;
-      if (latestSample && ["overview", "network-view", "hardware"].includes(currentRoute.view))
+      if (latestSample && (currentRoute.page === "maintenance" ||
+          ["overview", "network-view", "hardware"].includes(currentRoute.view)))
         renderView(latestSample, currentRoute);
       if (!latestSample) renderUnavailableStorage(currentRoute);
       connection.textContent = last ? "Dati non aggiornati · Ultima ricezione alle" : "Telemetria non disponibile";

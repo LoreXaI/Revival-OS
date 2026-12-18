@@ -107,6 +107,9 @@ class Fixture(SettingsFixture):
         if path == "/api/files" and server.file_gate:
             assert server.file_gate.wait(12), "Fixture files gate timed out"
         if path == "/api/telemetry":
+            server.telemetry_queries.append(request.query)
+            if request.query == "workload=1" and server.workload_error:
+                return self.write(server.workload_error, {})
             if server.telemetry_gate:
                 assert server.telemetry_gate.wait(12), "Fixture telemetry gate timed out"
             if server.telemetry_error:
@@ -118,6 +121,8 @@ class Fixture(SettingsFixture):
 
 
 def exercise(driver, fixture):
+    fixture.telemetry_queries = []
+    fixture.workload_error = None
     session = browser_request(driver, "/session", {"capabilities": {"alwaysMatch": {
         "browserName": "firefox", "moz:firefoxOptions": {"args": ["-headless"], "prefs": {"network.proxy.type": 0}},
     }}})["sessionId"]
@@ -291,6 +296,47 @@ def exercise(driver, fixture):
         eventually(lambda: "/api/accounts" in fixture.requests)
         assert fixture.requests.count("/api/admin") == 2 and "/api/telemetry" not in fixture.requests
 
+        fixture.requests.clear()
+        fixture.telemetry_queries.clear()
+        SettingsFixture.telemetry_override = {
+            "uptime_seconds": 500,
+            "storage_workload": {"schema": 1, "uptime_s": 170, "signal": "maintenance",
+                                 "md_action": "check", "md_speed_kib_s": 64},
+        }
+        navigate("?maintenance-cached=1#storage/maintenance")
+        eventually(lambda: "/api/admin" in fixture.requests and ready())
+        advance(0)
+        wait_refresh(1)
+        assert "64 KiB/s" in text("#maintenance-workload")
+        fixture.workload_error = 503
+        advance(15_000)
+        wait_refresh(2, "stale")
+        assert "Campione scaduto" in text("#maintenance-workload")
+        assert "KiB/s" not in text("#maintenance-workload")
+        assert fixture.telemetry_queries == ["workload=1", "workload=1"]
+        SettingsFixture.telemetry_override = {}
+
+        for error in (400, 403, 401):
+            fixture.requests.clear()
+            fixture.telemetry_queries.clear()
+            fixture.workload_error = error
+            navigate(f"?maintenance-gateway={error}#storage/maintenance")
+            eventually(lambda: "/api/admin" in fixture.requests and ready())
+            advance(0)
+            if error == 400:
+                wait_refresh(2)
+                assert "Verifica RAID" in text("#maintenance-status")
+                assert "non disponibile" in text("#maintenance-workload")
+                advance(15_000)
+                wait_refresh(3)
+                assert fixture.telemetry_queries == ["workload=1", "", ""]
+            elif error == 403:
+                wait_refresh(1, "stale")
+                assert fixture.telemetry_queries == ["workload=1"]
+            else:
+                eventually(lambda: fixture.requests.count("/api/session") >= 2)
+                assert fixture.telemetry_queries == ["workload=1"]
+        fixture.workload_error = None
         fixture.telemetry_error = 503
         for route, status, message in (
             ("maintenance", "#maintenance-status", "Stato della manutenzione non disponibile"),
@@ -298,7 +344,7 @@ def exercise(driver, fixture):
         ):
             fixture.requests.clear()
             navigate(f"?storage-unavailable={route}#storage/{route}")
-            eventually(ready)
+            eventually(lambda: "/api/admin" in fixture.requests and ready())
             advance(0)
             wait_refresh(1, "stale")
             assert run(f"const status = document.querySelector('{status}'); "

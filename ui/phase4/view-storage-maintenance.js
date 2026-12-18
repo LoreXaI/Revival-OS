@@ -10,7 +10,7 @@ const maintenanceMissed = document.querySelector("#maintenance-missed");
 const raidAccessNote = document.querySelector("#maintenance-raid-access");
 const maintenanceTable = document.querySelector("#maintenance-jobs");
 const maintenanceRows = maintenanceTable.querySelector("tbody");
-const {formatUTC: scheduleDate} = window.revivalDashboard;
+const {formatUTC: scheduleDate, elapsedText, raidAction} = window.revivalDashboard;
 const maintenanceStates = new Map([
   ["idle", "In attesa"], ["running", "In corso"], ["deferred", "Rinviata"],
   ["disabled", "Disabilitata"], ["error", "Errore di manutenzione"], ["missed", "Finestra saltata"],
@@ -74,13 +74,14 @@ function maintenanceOutcome(attempt, running = true) {
   return [outcome, scheduleDate(attempt.time), mismatches].filter(Boolean).join(" · ");
 }
 
-function maintenanceProgress(job) {
+function maintenanceProgress(job, mode) {
   const {completed, total} = job.progress ?? {};
   if (!Number.isSafeInteger(completed) || !Number.isSafeInteger(total) || total < 1 ||
       completed < 0 || completed > total) return "";
   return job.job === "raid-check"
-    ? (job.state === "running" ? `Avanzamento · ${Math.floor(100 * completed / total)}%` : "")
-    : ["running", "observing"].includes(job.state) ? `Dischi controllati · ${completed}/${total}`
+    ? (mode === "running" ? `Avanzamento · ${Math.floor(100 * completed / total)}%` : "")
+    : total !== 2 ? ""
+    : ["running", "observing"].includes(mode) ? `Dischi controllati · ${completed}/${total}`
     : `Esito storico · ${completed}/${total} test superati`;
 }
 
@@ -110,7 +111,7 @@ function maintenanceCell(tag, lines) {
   return cell;
 }
 
-function renderMaintenanceJobs(jobs, deferredJob) {
+function renderMaintenanceJobs(jobs, activeJob) {
   const byJob = new Map();
   for (const job of Array.isArray(jobs) ? jobs : []) {
     if (!maintenanceJobs.has(job?.job)) continue;
@@ -120,14 +121,16 @@ function renderMaintenanceJobs(jobs, deferredJob) {
   const rows = [...maintenanceJobs].map(([key, label]) => {
     const job = byJob.get(key);
     if (!maintenanceJobStates.has(job?.state)) return [[label], ["Stato non disponibile"], ["—"]];
-    const mode = job.state === "running" && key === deferredJob ? "observing" : job.state;
+    const mode = job.state === "running" && key !== activeJob ? "observing" : job.state;
     const state = maintenanceJobStates.get(mode);
+    const waiting = mode === "pending" && activeJob !== key && maintenanceJobs.has(activeJob)
+      ? `${maintenanceJobs.get(activeJob)} in corso` : "";
     return [[label], [
       job.overdue === true ? state + " · In ritardo" : state,
-      maintenanceReasons.get(job.reason), maintenanceProgress(job), maintenanceAdmission.get(job.admission),
+      waiting, maintenanceReasons.get(job.reason), maintenanceProgress(job, mode), maintenanceAdmission.get(job.admission),
       maintenanceLine("Turno previsto", scheduleDate(job.due)),
       maintenanceLine("Finestra preferita fino a", scheduleDate(job.preferred_until)),
-      maintenanceLine("Riprova da", scheduleDate(job.next_retry)),
+      maintenanceLine(mode === "pending" ? "Rivalutazione da" : "Riprova da", scheduleDate(job.next_retry)),
       maintenanceLine("Prossimo appuntamento di calendario", scheduleDate(job.next_appointment)),
     ], [
       maintenanceLine("Ultimo tentativo", maintenanceOutcome(job.last_attempt, mode === "running")),
@@ -150,32 +153,39 @@ function renderMaintenanceJobs(jobs, deferredJob) {
   return !maintenanceTable.hidden;
 }
 
-function renderWorkload(workload, uptime, raidRunning) {
-  const age = Number.isFinite(uptime) ? uptime - workload?.uptime_s : NaN;
-  const fresh = workload?.schema === 1 && Number.isSafeInteger(workload.uptime_s) && age >= 0 && age <= 330;
-  const speed = workload?.md_speed_kib_s;
-  const rate = fresh && raidRunning && workload.md_action === "check" &&
-    Number.isSafeInteger(speed) && speed > 0 && speed <= 1048576
+function workloadText(workload, uptime, raidRunning, elapsed) {
+  const stamp = workload?.uptime_s;
+  if (workload?.schema !== 1 || !Number.isSafeInteger(stamp) || stamp < 0 ||
+      !Number.isFinite(uptime) || uptime < stamp || uptime > 4294967295) return "Campione di carico non disponibile";
+  const age = uptime - stamp + elapsed;
+  const updated = `ultimo aggiornamento ${elapsedText(age)}`;
+  if (age > 330) return `Campione scaduto · ${updated}`;
+  const speed = workload.md_speed_kib_s;
+  const rate = raidRunning && workload.md_action === "check" &&
+    Number.isSafeInteger(speed) && speed >= 0 && speed <= 1048576
     ? `Velocità RAID · ${speed < 1024
       ? `${maintenanceNumber.format(speed)} KiB/s` : `${maintenanceRate.format(speed / 1024)} MiB/s`}` : "";
-  const signal = fresh ? workloadSignals.get(workload.signal) : "";
-  const detail = [signal && `Ultimo campione · ${signal}`, rate].filter(Boolean).join(" · ");
-  maintenanceWorkload.hidden = !detail;
-  if (maintenanceWorkload.textContent !== detail) maintenanceWorkload.textContent = detail;
+  const signal = workloadSignals.get(workload.signal) ?? "Carico non determinato";
+  const action = raidAction(workload.md_action);
+  return ["Ultimo campione", signal, action, rate, updated].filter(Boolean).join(" · ");
 }
 
-function renderStorageMaintenance(sample, canConfigure, workload, uptime) {
+function renderStorageMaintenance(sample, canConfigure, workload, uptime, elapsed = 0) {
   maintenanceSection.hidden = false;
   maintenanceSettings.hidden = !canConfigure;
   const available = sample?.schema === 1 && maintenanceStates.has(sample.status);
-  const jobs = renderMaintenanceJobs(available ? sample.jobs : null, available && sample.status === "deferred" ? sample.job : null);
-  const raidRunning = available && sample.status === "running" && sample.job === "raid-check";
-  renderWorkload(workload, uptime, raidRunning);
+  const activeJob = available && sample.status === "running" ? sample.job : null;
+  const jobs = renderMaintenanceJobs(available ? sample.jobs : null, activeJob);
+  const raidRunning = activeJob === "raid-check";
+  const detail = workloadText(workload, uptime, raidRunning, elapsed);
+  maintenanceWorkload.hidden = false;
+  if (maintenanceWorkload.textContent !== detail) maintenanceWorkload.textContent = detail;
   raidAccessNote.hidden = !raidRunning;
   raidAccessNote.querySelector("a").hidden = !canConfigure;
   maintenanceLast.hidden = !available || jobs;
   const message = available
-    ? [maintenanceStates.get(sample.status), maintenanceJobs.get(sample.job), maintenanceReasons.get(sample.reason)]
+    ? [maintenanceJobs.get(sample.job), maintenanceStates.get(sample.status), maintenanceReasons.get(sample.reason),
+      raidRunning && "Gestione automatica Linux"]
       .filter(Boolean).join(" · ")
     : "Stato della manutenzione non disponibile";
   if (maintenanceStatus.textContent !== message) maintenanceStatus.textContent = message;

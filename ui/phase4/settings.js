@@ -4489,6 +4489,23 @@ async function configurationRequest(domain, action, body) {
     controls();
   }
 
+  function workSummary(app) {
+    if (!Object.hasOwn(app, "declared_work"))
+      return "Priorità non dichiarata o non riportata dal NAS. Con lo schema 1 il servizio eredita la priorità di avvio.";
+    const work = app.declared_work;
+    const jobs = work?.workloads;
+    const classes = new Map([["ordinary", "ordinario"], ["background", "in background"]]);
+    if (!["readymedia-v1", "amule-headless-v1"].includes(app.profile) ||
+        !classes.has(work?.default) || Object.keys(work).length !== 2 ||
+        !jobs || typeof jobs !== "object" || Array.isArray(jobs) ||
+        Object.keys(jobs).some(key => key !== "scanner" || app.profile !== "readymedia-v1" ||
+          !classes.has(jobs.scanner) || (work.default === "background" && jobs.scanner !== "background")))
+      throw new Error("Dichiarazione di priorità non compatibile. Verifica il pacchetto.");
+    return [`Richiesta di priorità firmata e ammessa dal NAS · servizio ${classes.get(work.default)}`,
+      jobs.scanner && `scanner ${classes.get(jobs.scanner)}`, "Effetto sui processi non verificato"]
+      .filter(Boolean).join(" · ");
+  }
+
   async function refresh() {
     const data = await request();
     const installed = data.apps.filter(app => app.installed);
@@ -4544,13 +4561,14 @@ async function configurationRequest(domain, action, body) {
     }
     run(async () => {
       const {app} = await request("inspect", file);
-      verified = file;
       preview.textContent = [
         app.name + " " + app.version,
         app.current_version ? "Installata " + app.current_version : "",
         app.abi,
         ...(app.requires ?? []),
+        workSummary(app),
       ].filter(Boolean).join(" · ");
+      verified = file;
       return "Firma e compatibilità verificate.";
     }, "Verifica in corso…");
   });
