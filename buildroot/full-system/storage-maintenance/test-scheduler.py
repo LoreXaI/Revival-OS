@@ -104,6 +104,14 @@ echo "8 2 0:7 / /sys $mount,relatime - sysfs sysfs $super" >'{sysfs_record}'
         ("/usr/sbin/revival-state require", f"{work}/require require"),
         ("ls -ldn -- ", f"{work}/owners "),
         ("sleep 2", f"{work}/sample-window"), ("date -u", f"{work}/clock"),
+        ("workload_identity() {\n", f"""workload_identity() {{
+    if [ -e '{work}/observation-race' ]; then
+        if [ -s '{work}/observation-race' ]; then
+            echo 42 >'{work}/sys/block/sdb/diskseq'
+        fi
+        echo snapshot >'{work}/observation-race'
+    fi
+"""),
     ])
     executable(work / "require", f'test "$1" = require && test -f "{work}/verified"\n')
     executable(work / "owners", 'ls -ldn -- "$@" | awk \'{$3=0; $4=0; print}\'\n')
@@ -119,7 +127,9 @@ if [ -f '{work}/sample-takeover' ]; then
         recovery) echo recover > '{md}/sync_action' ;;
         replace) echo 99 > '{work}/sys/block/sdb/diskseq' ;;
         shutdown) touch '{run}/revival-supervision/shutdown' ;;
-        hold) (sleep 2) </dev/null >/dev/null 2>&1 8>&- & ;;
+        hold)
+            touch '{work}/external-storage-lock'
+            (sleep 2) </dev/null >/dev/null 2>&1 8>&- & ;;
         *) exit 1 ;;
     esac
 fi
@@ -157,8 +167,10 @@ printf '%s %s %s %s %s %s %s %s %s 0 0\\n' \\
 if [ -e '{work}/observer-fail' ]; then printf '{{'; exit 1; fi
 if [ "$#" -gt 0 ]; then
     case "$*" in "md_prova sdb sdc 21 10 11"|"md_prova 21") ;; *) exit 1 ;; esac
-    exec 6>'{run}/revival-raid-startup.lock'
-    flock -n 6
+    if [ ! -e '{work}/external-storage-lock' ]; then
+        exec 6>'{run}/revival-raid-startup.lock'
+        flock -n 6
+    fi
     exec 5<'{state}'
     flock -n 5
 fi
@@ -384,9 +396,13 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
     assert read_lines() == before_probe
     with (run / "revival-raid-startup.lock").open("w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
+        write(work / "external-storage-lock", "")
+        workload.unlink()
         locked = tick()
         assert locked["reason"] == "storage_lock" and locked["job"] == "smart-short" and not smart_calls(), locked
         assert locked["deadline"] == short_due + 3600 and locked["next"] == short_due + 604800, locked
+        assert json.loads(workload.read_text()) == {"devices": "md_prova sdb sdc 21 10 11"}
+        (work / "external-storage-lock").unlink()
     write(work / "network-plan", "eth0 rx 2200100\neth1 tx 2200100\n")
     write(work / "busy-cpu", "")
     assert tick()["reason"] == "settling" and not calls()
@@ -404,14 +420,21 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
     quiet = runtime / "quiet-smart-short"
     untouched = quiet.read_bytes()
     write(work / "sample-takeover", "hold\n")
+    workload.unlink()
     assert tick(seconds=1)["reason"] == "storage_lock"
     assert quiet.read_bytes() == untouched and not calls()
-    assert json.loads(workload.read_text()) == {"devices": ""}
+    assert json.loads(workload.read_text()) == {"devices": "md_prova sdb sdc 21 10 11"}
+    (work / "external-storage-lock").unlink()
     with (run / "revival-raid-startup.lock").open("w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
+        write(work / "observation-race", "")
         before_lock = quiet.read_text()
         assert tick(seconds=150)["reason"] == "storage_lock" and not calls()
         assert quiet.read_text() == before_lock
+        assert json.loads(workload.read_text()) == {"devices": ""}
+        assert (first / "diskseq").read_text() == "42\n"
+        (work / "observation-race").unlink()
+        write(first / "diskseq", "10\n")
     write(work / "busy-cpu", "")
     write(work / "network-plan", "eth0 rx 4400200\neth1 tx 4400200\n")
     write(work / "replacement-policy", (POLICY / "defaults.tsv").read_text())

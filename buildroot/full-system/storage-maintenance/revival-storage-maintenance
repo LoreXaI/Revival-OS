@@ -74,18 +74,35 @@ legacy_job= legacy_result= legacy_time=0 legacy_sectors=- missed_job= missed_tim
 active_job= active_due=0 render_plans=no clock_ready=no retry_delay=1800 raid_retry_delay=86400
 # This optional sample cannot authorize work. Serialize its baseline with
 # the scheduler lock, but release all storage/config locks before observing.
+workload_identity() {
+    current_array=
+    topology || :
+    [ -n "$array_name" ] && number "$current_array" || return 1
+    workload_generation=$array_name:$current_array
+    if [ "$topology_ready" = yes ]; then
+        workload_generation=$workload_generation:$disk0:$disk1:$id0:$id1
+    fi
+}
 workload_topology() {
-    flock -sn 9 && topology
+    local workload_generation before lock="$run/revival-raid-startup.lock"
+    if [ -f "$lock" ] && [ ! -L "$lock" ] &&
+        { flock -sn 9 && workload_identity; } 9<"$lock"; then
+        ! admission_hold
+        return
+    fi
+    # A periodic event sampler can hold the storage lock at this exact
+    # tick. Only this read-only path can proceed without that lock. Require
+    # two matching snapshots and let the observer recheck diskseq on read.
+    workload_identity || return 1
+    before=$workload_generation
+    workload_identity && [ "$before" = "$workload_generation" ] && ! admission_hold
 }
 publish_workload() {
     local temporary
     exec 4>&- 9>&-
     set --
-    if [ "$render_plans" = yes ] && ! admission_hold; then
-        if [ "$topology_ready" != yes ]; then
-            array_name=
-            workload_topology 9>"$run/revival-raid-startup.lock" || :
-        fi
+    if [ "$render_plans" = yes ] && ! admission_hold &&
+        { [ "$topology_ready" = yes ] || workload_topology; }; then
         if [ "$topology_ready" = yes ]; then
             set -- "$array_name" "${disk0##*/}" "${disk1##*/}" "$current_array" "$id0" "$id1"
         elif [ -n "$array_name" ] && number "$current_array"; then
