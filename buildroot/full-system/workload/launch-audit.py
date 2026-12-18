@@ -40,12 +40,18 @@ OPTIONAL_BOOT = {
     "ttyAMA0::respawn:/sbin/getty -L  ttyAMA0 0 vt100 # GENERIC_SERIAL": "QEMU console",
     "ttyS0::respawn:/sbin/getty -L  ttyS0 0 vt100 # GENERIC_SERIAL": "services console",
 }
-# Existing exceptions outside the SysV glob. Each names its own owner.
+# Base services images can ship crond alone. Late overlays install a command
+# and a SysV script for each duty, either of which makes the job mandatory.
+CRONTAB = "etc/cron/crontabs/root"
 TICKS = {
-    "*/5 * * * * /usr/sbin/revival-storage-health sample": "health cache",
-    "* * * * * /usr/sbin/revival-storage-events sample": "event sampler",
-    "1-59/5 * * * * /usr/sbin/revival-storage-maintenance tick": "maintenance scheduler",
-    "*/5 * * * * /usr/sbin/revival-media tick": "Media lifecycle",
+    "*/5 * * * * /usr/sbin/revival-storage-health sample": (
+        "health cache", "S43revival-storage-health", "storage"),
+    "* * * * * /usr/sbin/revival-storage-events sample": (
+        "event sampler", "S44revival-storage-events", "storage"),
+    "1-59/5 * * * * /usr/sbin/revival-storage-maintenance tick": (
+        "maintenance scheduler", "S46revival-storage-maintenance", "storage"),
+    "*/5 * * * * /usr/sbin/revival-media tick": (
+        "Media lifecycle", "S54revival-media", "media"),
 }
 HOOKS = {
     "etc/network/if-pre-up.d/wait_iface": "ifup link wait",
@@ -79,7 +85,7 @@ ALTERNATE = (
 )
 
 
-def audit(root):
+def audit(root, required_overlays=()):
     errors = []
 
     def fail(path, reason):
@@ -176,6 +182,7 @@ def audit(root):
             fail(path, "observer CGI alias has no target")
 
     ticks = set()
+    targets = {line: line.split()[5][1:] for line in TICKS}
     for path in sorted(files):
         if path in DISPATCH and path != "etc/init.d/S50crond":
             continue
@@ -183,14 +190,14 @@ def audit(root):
             service_target(path, sourced=path.endswith(".sh"))
             owner = "rcS/rcK" if path.startswith("etc/") else "parked, manual only"
             print(path, owner, "ordinary inheritance")
-        elif path == "etc/cron/crontabs/root":
+        elif path == CRONTAB:
             for location, line in entries(path):
                 if line not in TICKS or line in ticks:
                     fail(location, "unreviewed or duplicate cron action")
                 else:
                     ticks.add(line)
-                    service_target(line.split()[5][1:])
-                    print(location, TICKS[line])
+                    service_target(targets[line])
+                    print(location, TICKS[line][0])
         elif path == "etc/network/interfaces":
             for location, line in entries(path):
                 if line not in {"auto lo", "iface lo inet loopback", "auto eth0", "iface eth0 inet dhcp",
@@ -220,8 +227,12 @@ def audit(root):
                 print(path, "ordinary observer child")
         elif (path + "/").startswith(ALTERNATE) or re.match(r"etc/rc\d\.d/", path + "/"):
             fail(path, "outside standard service dispatch and reviewed hooks")
+    for line, (_, service, overlay) in TICKS.items():
+        installed = targets[line] in files or f"etc/init.d/{service}" in files
+        if line not in ticks and (installed or overlay in required_overlays):
+            fail(CRONTAB, f"missing required cron action: {line}")
     if ticks and "etc/init.d/S50crond" not in files:
-        fail("etc/cron/crontabs/root", "jobs present without BusyBox crond")
+        fail(CRONTAB, "jobs present without BusyBox crond")
     if "etc/init.d/S58revival-supervise" in files:
         service_target("usr/sbin/revival-supervise")
         print("usr/sbin/revival-supervise", "guarded recovery, ordinary inheritance")
@@ -233,5 +244,7 @@ def audit(root):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
+    parser.add_argument("--require-overlay", action="append", choices=("storage", "media"), default=[],
+                        help="require this overlay's cron jobs even if the entire overlay is absent (repeatable)")
     args = parser.parse_args()
-    raise SystemExit(audit(args.root.resolve(strict=True)))
+    raise SystemExit(audit(args.root.resolve(strict=True), args.require_overlay))

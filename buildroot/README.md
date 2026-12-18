@@ -34,6 +34,14 @@ python3 "$tests/launch-audit.py" "$output/target"
 python3 buildroot/full-system/test-service-supervision.py
 ```
 
-The [firmware workflow](../.github/workflows/workload.yml) extracts and audits a TS-419P+ ext4 image assembled from the standard services archive without enrolled keys. The workflow omits the optional persistent state, administrator, application and storage automation overlays. A full build checks those inputs when [the assembler](full-system/build-ext4-root.sh) audits the merged tree immediately before creating ext4. To check a specific release, run `python3 buildroot/full-system/workload/launch-audit.py UNPACKED_ROOT` against its extracted image as well.
+The [firmware workflow](../.github/workflows/workload.yml) extracts and audits a TS-419P+ ext4 image assembled from the standard services archive without enrolled keys. The workflow omits the optional persistent state, administrator, application and storage automation overlays. A full build checks those inputs when [the assembler](full-system/build-ext4-root.sh) audits the merged tree immediately before creating ext4.
+
+Base services images can ship BusyBox crond without a root crontab. The audit requires each reviewed cron job exactly once when its command or init script is present. The assembler also passes `--require-overlay storage` for `REVIVAL_STABLE=1` to require health sampling, event sampling and maintenance ticks. It adds `--require-overlay media` for `REVIVAL_MEDIA_RUNTIME=1` to require the Media tick. These flags catch missing jobs even if the entire corresponding overlay is absent.
+
+For an extracted release, use the same flags as the build. Omit the Media flag for a stable image without Media.
+
+```sh
+python3 buildroot/full-system/workload/launch-audit.py UNPACKED_ROOT --require-overlay storage --require-overlay media
+```
 
 The ordinary service and its isolated child use the same test payload as the package tests. Negative fixtures cover direct respawn, modified dispatcher and supervisor, nonstandard init, cron, altered shell defaults, missing network functions, invalid hook paths and permissions, device hooks and unregistered CGI.

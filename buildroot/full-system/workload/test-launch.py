@@ -40,9 +40,10 @@ def verify(output, expected):
 
 
 def negative(root):
-    def rejected(path, reason=""):
-        result = subprocess.run([AUDIT, root], capture_output=True, text=True, timeout=10)
+    def rejected(path, reason="", *options):
+        result = subprocess.run([AUDIT, root, *options], capture_output=True, text=True, timeout=10)
         assert result.returncode == 1 and f"/{path}:" in result.stderr and reason in result.stderr, result
+        return result.stderr
 
     for path, action in (
         ("etc/inittab", "::respawn:/usr/sbin/unmanaged"),
@@ -96,6 +97,62 @@ def negative(root):
     run(AUDIT, root)
     print("PASS bypasses and invalid hooks rejected with paths and reasons")
 
+    # Stage the remaining launch files without needing the ARM compiler and
+    # sysroot used by the storage automation and optional Media installers.
+    path = "etc/cron/crontabs/root"
+    table = root / path
+    health = table.read_text()
+    table.unlink()
+    rejected(path, "missing required cron action")
+    run("sh", HERE.parent / "storage-events/install-storage-events.sh", root)
+    for source, directory in (
+        (HERE.parent / "storage-maintenance/revival-storage-maintenance", "usr/sbin"),
+        (HERE.parent / "storage-policy/S46revival-storage-maintenance", "etc/init.d"),
+        (BR.parent / "apps/media/revival-media", "usr/sbin"),
+        (BR.parent / "apps/media/S54revival-media", "etc/init.d"),
+    ):
+        install(root / directory / source.name, source.read_text())
+    storage = (health + "* * * * * /usr/sbin/revival-storage-events sample\n"
+               + "1-59/5 * * * * /usr/sbin/revival-storage-maintenance tick\n")
+    media = "*/5 * * * * /usr/sbin/revival-media tick"
+    full = storage + media + "\n"
+    both = ("--require-overlay", "storage", "--require-overlay", "media")
+    install(table, full, 0o600)
+    run(AUDIT, root)
+    run(AUDIT, root, *both)
+    for duty in full.splitlines():
+        table.write_text(full.replace(duty + "\n", ""))
+        rejected(path, f"missing required cron action: {duty}")
+    table.write_text(full + health)
+    rejected(path, "duplicate cron action")
+    table.write_text("")
+    rejected(path, "missing required cron action")
+    table.unlink()
+    rejected(path, "missing required cron action")
+    install(table, storage, 0o600)
+    media_init = root / "etc/init.d/S54revival-media"
+    media_command = root / "usr/sbin/revival-media"
+    for marker in (media_init, media_command):
+        contents = marker.read_text()
+        marker.unlink()
+        rejected(path, f"missing required cron action: {media}")
+        install(marker, contents)
+    media_init.unlink()
+    media_command.unlink()
+    run(AUDIT, root)
+    run(AUDIT, root, "--require-overlay", "storage")
+    rejected(path, f"missing required cron action: {media}", *both)
+    # Explicit build requirements survive the loss of all overlay markers.
+    table.unlink()
+    for service in ("S43revival-storage-health", "S44revival-storage-events", "S46revival-storage-maintenance"):
+        (root / "etc/init.d" / service).unlink()
+        (root / "usr/sbin" / service[3:]).unlink()
+    run(AUDIT, root)
+    errors = rejected(path, "missing required cron action", *both)
+    for duty in full.splitlines():
+        assert f"missing required cron action: {duty}" in errors, errors
+    print("PASS required storage and optional Media cron actions checked")
+
 
 def host(tmp, upstream):
     root = tmp / "target"
@@ -142,6 +199,7 @@ int __wrap_setpriority(int which, unsigned who, int value) { errno = EPERM; retu
     # the packaged BusyBox dispatcher, before mutating this tree.
     shutil.copy(upstream / "package/busybox/S50crond", init)
     (init / "S50crond").chmod(0o755)
+    run(AUDIT, root)  # Services images can ship crond without late overlays.
     run("sh", HERE.parent / "install-supervision.sh", root)
     run("sh", HERE.parent / "install-storage-health.sh", root)
     run("sh", HERE.parent / "install-network.sh", root)

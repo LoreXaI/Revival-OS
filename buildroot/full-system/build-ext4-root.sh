@@ -417,11 +417,14 @@ if [[ -n $observer_target ]]; then
     printf '%s\n' "$release_version" >etc/revival/release
     chmod 0644 etc/revival/release
 fi
+audit_options=()
 if [[ $stable == 1 ]]; then
+    audit_options+=(--require-overlay storage)
     sh "$here/install-storage-health.sh" "$scratch/root"
     sh "$here/install-storage-automation.sh" "$scratch/root" "$observer_cc"
     sh "$here/workload/install-work-exec.sh" "$scratch/root" "$observer_cc"
     if [[ ${REVIVAL_MEDIA_RUNTIME:-0} == 1 ]]; then
+        audit_options+=(--require-overlay media)
         media_sysroot=$("$build_host/bin/arm-linux-gcc" -print-sysroot)
         sh "$here/../../apps/media/install-media-runtime.sh" "$scratch/root" "$observer_cc" "${REVIVAL_CONFIG_JANSSON:-}" "$media_sysroot"
     fi
@@ -455,7 +458,7 @@ if [[ $release_template == 1 ]]; then
     chmod 0644 etc/revival/firmware-template
 fi
 # Check the actual merged root, including overlays installed after Buildroot.
-python3 "$here/workload/launch-audit.py" "$scratch/root"
+python3 "$here/workload/launch-audit.py" "$scratch/root" "${audit_options[@]}"
 fs_options=()
 if [[ -n $root_uuid ]]; then
     fs_options+=(-U "$root_uuid")
