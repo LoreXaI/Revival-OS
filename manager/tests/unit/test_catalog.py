@@ -154,6 +154,27 @@ def test_firmware_preview_version_and_physical_update_gate(document):
     assert not api.compatible(release, "update", "preview", *profile, "1.90", False, None)
 
 
+def test_technical_revision_orders_preview_builds(tmp_path, document):
+    preview = document["releases"][0]
+    revision = deepcopy(preview)
+    for release, tag, version, commit in (
+        (preview, "v1.91-rc1", "1.91-rc1", "1" * 40),
+        (revision, "v1.91-rc1-r2", "1.91rc1.post2", "2" * 40),
+    ):
+        release.update(release_id=tag, version=version, source_commit=commit)
+        for asset in release["artifacts"]:
+            asset.update(release_id=tag, source_commit=commit)
+        release["qualification"][0]["scope"] = "host"
+    document["releases"] = [revision, preview]
+    client = Catalog(tmp_path)
+    client._releases = parse_catalog(json.dumps(document).encode())["releases"]
+
+    assert client.select(channel="preview") == revision
+    assert client.select(channel="preview", release_id=preview["release_id"]) == preview
+    assert client.select(channel="stable") is None
+    assert client.select("update", channel="preview", current="1.91-rc1") is None
+
+
 @pytest.mark.parametrize("field,value", [
     ("source_commit", "f" * 40), ("release_id", "other"), ("name", "../source"), ("name", "source\n"),
     ("dependencies", ["source"]), ("dependencies", ["absent"]), ("size", -1),
