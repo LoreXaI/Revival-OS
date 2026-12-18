@@ -42,7 +42,7 @@ La suite su Linux ha superato **202 test**, incluse le quattro prove opzionali d
 
 ## Rev. tecnica r2 · Copertura delle attività
 
-La r2 mantiene l’etichetta firmware `1.91-rc1`. Il tag pubblico della prima anteprima punta a `c3604a76bec6888ea292639c37f26b80ee9f90da`. La r2 è preparata su `candidate/1.91` come distribuzione preview separata, con una root privata di laboratorio assemblata a partire dalla root della prima anteprima. I risultati qui sotto distinguono il banco ARM926 dal TS-419P+ in servizio. [Identità e ordinamento](../../releases/v1.91-rc1.md#revisione-tecnica-r2) · [Inventario e prova fisica residua](../storage-native/workload.md#inventario-dei-percorsi)
+La r2 mantiene l’etichetta firmware `1.91-rc1`. Il tag pubblico della prima anteprima punta a `c3604a76bec6888ea292639c37f26b80ee9f90da`. La r2 è stata pubblicata da `candidate/1.91` come distribuzione preview separata, con una root privata di laboratorio assemblata a partire dalla root della prima anteprima. I risultati qui sotto distinguono il banco ARM926 dal TS-419P+ in servizio. [Identità e ordinamento](../../releases/v1.91-rc1.md#revisione-tecnica-r2) · [Inventario e prova fisica residua](../storage-native/workload.md#inventario-dei-percorsi)
 
 | Ambito | Prima anteprima | Revisione r2 e verifica |
 | --- | --- | --- |
@@ -51,11 +51,27 @@ La r2 mantiene l’etichetta firmware `1.91-rc1`. Il tag pubblico della prima an
 | SMART e MD | Finestra preferita, recupero arretrati, età di ammissione, registro verificato | La prova BusyBox copre il recupero del turno, i conflitti, le protezioni, la migrazione, il rilevamento dello standby e i PASS per membro. La fixture MD su Linux 6.12.119 ha coperto 18 copie ext4 verificate durante il check, con limiti immutati. Un esito privo di attribuzione è rimasto da verificare. Stop e recovery usano i gestori esistenti. |
 | Osservazione | A fine tick, un lock conteso poteva lasciare solo dati di macchina | Topologia passiva disponibile anche sotto contesa quando verificata due volte. Il replay host e ARM926 verifica dati assenti, reset e generazioni. La fixture del pianificatore dimostra che la contesa conserva il blocco all’avvio e che il cambio di membro rende indisponibile la misura. |
 | Dashboard | Stato dei turni, campione facoltativo e dichiarazione del pacchetto | Distingue motivi, attese, PASS del turno, storico, check/recovery e freschezza. Rendering dei profili ammessi basato sulla dichiarazione verificata dal NAS. Sono passati Firefox, sessioni legacy, schermo stretto e confronto byte per byte delle 42 risorse finali su HTTPS e mTLS in ARM926. |
-| Manager | Prima versione della lettura residente | Stato dei turni e delle riprove, validazione della proiezione anche per nuovi profili e confronto prima dell’installazione. Lettura esplicita, logout e fallback su HTTP 400. Suite Linux con 230 prove superate, incluse quattro prove con archivi locali di Preview 2. Gli installer Windows e Ubuntu pubblicati sono quelli della 0.4.0. La r2 è selezionabile come sorgente preview con una versione catalogo successiva, mentre l’aggiornamento automatico rimane disabilitato per questa distribuzione. |
-| Dispositivo fisico | Aggiornamento e avvio già qualificati sulla prima anteprima | NAS nella prima 1.91-rc1, RAID1 `[UU]`, discrepanze e errori ext4 a zero nell’osservazione. I campioni passivi sono descritti nel [rapporto](../storage-native/workload.md#letture-passive-sulla-191-rc1-installata). La qualifica fisica r2 e le misure sotto carico sostenuto restano aperte. |
+| Manager | Prima versione della lettura residente | Stato dei turni e delle riprove, validazione della proiezione anche per nuovi profili e confronto prima dell’installazione. Lettura esplicita, logout e fallback su HTTP 400. Suite Linux con 230 prove superate, incluse quattro prove con archivi locali di Preview 2. Gli installer aggiornati sono disponibili con il [Manager 0.4.1](../../../manager/docs/candidate-0.4.md). La r2 è selezionabile come sorgente preview con una versione catalogo successiva, mentre l’aggiornamento automatico rimane disabilitato per questa distribuzione. |
+| Dispositivo fisico | Aggiornamento e avvio già qualificati sulla prima anteprima | NAS nella prima 1.91-rc1, RAID1 `[UU]`, discrepanze e errori ext4 a zero nell’osservazione. I campioni passivi sono descritti nel [rapporto](../storage-native/workload.md#letture-passive-sulla-191-rc1-installata). Il collaudo fisico successivo è riportato sotto. |
 
 Il digest SHA-256 della root ext4 r2 di laboratorio è `ff5282e7862c6026af68840c84be928f96247c22e06c9128f99469a1b7ad994e`. La root conserva le dimensioni, le identità dei filesystem e la versione della baseline. Il confronto della struttura e del contenuto di 1.583 voci ha isolato gli 11 file previsti. Controllati anche permessi, proprietari del delta ed `e2fsck -fn`. Il banco ARM926 ha preparato entrambe le immagini con SWUpdate e chiavi temporanee. Installazione e rollback fra queste due root esatte hanno preservato p2 e le due copie GPT. Una ricevuta locale lega commit, versione firmware, ID di distribuzione e digest degli artefatti.
 
 Il ritorno a rc1 usa l’immagine di partenza identificata dal digest `4cb2b09a16a3ba3b0f9bbebf76e040e0f8f77fe89ace5b6297e69f9dc7e3ae1c` e la normale procedura di soccorso. Per tornare alla stabile 1.90 verificare prima la disponibilità dei bundle schema 1 compatibili. Il nuovo helper non richiede stato da migrare. [Procedura di ritorno](../../contracts/workload-policy.md#ritorno-a-190)
 
 La revisione usa Linux MD e le precedenze delle protezioni esistenti. Le misure disponibili lasciano fuori dalla candidata profili dinamici, nuovi controller, priorità I/O IDLE predefinita e limiti MD locali. Il confronto fisico con servizi concorrenti e la verifica a riposo del costo incrementale restano condizioni per proporre un nuovo attuatore.
+
+
+## TS-419P+ · Installazione fisica della r2, 19 dicembre 2026
+
+Il sistema di partenza era la prima 1.91-rc1. Prima della scrittura è stata verificata la copia della preparazione precedente e generato il recupero firmato per la direzione inversa. La confezione locale usa gzip livello 9. Il NAS ha controllato le firme, la root di partenza, il layout e la compatibilità prima del riavvio ordinato. RootFS1 ha eseguito la scrittura.
+
+| Verifica | Esito |
+| --- | --- |
+| Identità della distribuzione | `b47d1c1`, sorgente `source.tar` SHA-256 `f7c53654aa6fd8afb182d74a653db3e6d1eec262471238ded8a437be57fc001e` |
+| Nuovo avvio | `installed`, SHA-256 integrale di p1 uguale alla root r2 riportata sopra. Tutti gli 11 file del delta corrispondono. Il campo `current` della ricevuta era vuoto, quindi fa fede la lettura di p1. |
+| Layout | Primi 34 e ultimi 33 settori GPT identici. p2 di stato e volume dati montati in lettura e scrittura. |
+| RAID e dati | RAID1 con entrambi i membri, nessun degrado, contatore discrepanze e contatore errori ext4 a zero. Il PASS del check è quello storico. |
+| Servizi | SMB, NFS, rTorrent, dashboard e SSH attivi. Ripristinati ReadyMedia e aMule senza modificare la preferenza di avvio manuale. |
+| HTTPS | GET della pagina iniziale con il certificato esatto tramite il contesto TLS del Manager su Python 3.12.14 e 3.14.4, HTTP 200. La verifica generica della CA su 3.14.4 ha rifiutato il certificato per assenza di Authority Key Identifier. Nessun accesso amministrativo simulato. |
+
+Il banco ha ripetuto l’audit sui 59 ingressi registrati nella root estratta, il test di avvio e dei percorsi esclusi, i test di supervisione e pianificazione e la riproduzione dei contatori. Il rollback della coppia esatta resta verificato in ARM926. Non è stato eseguito sul dispositivo in servizio.

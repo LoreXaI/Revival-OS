@@ -1,6 +1,6 @@
-# Manager 0.4.0 · anteprima desktop
+# Manager 0.4.1 · anteprima desktop
 
-La 0.4.0 usa il [contratto delle attività](../../docs/contracts/workload-policy.md) della candidata Revival OS 1.91-rc1. Il firmware e il Manager hanno versioni indipendenti. [Scarica installer e manuali](https://github.com/LoreXaI/Revival-OS/releases/tag/manager-v0.4.0).
+La 0.4.1 usa il [contratto delle attività](../../docs/contracts/workload-policy.md) della candidata Revival OS 1.91-rc1. Il firmware e il Manager hanno versioni indipendenti. [Scarica installer e manuali](https://github.com/LoreXaI/Revival-OS/releases/tag/manager-v0.4.1).
 
 ## Leggere le attività
 
@@ -27,9 +27,9 @@ L’installazione richiede la seconda conferma e una nuova autenticazione. Il Ma
 | `declared_work` assente in `inspect` | Mantiene la verifica dei pacchetti precedenti e indica l’assenza di dichiarazione. |
 | Dichiarazione presente e incompatibile | Blocca la verifica. Le classi riconosciute sono `ordinary` e `background`. Solo ReadyMedia ammette l’eccezione `scanner`. |
 
-### Modifiche nei sorgenti dopo la pubblicazione della 0.4.0
+### Novità della 0.4.1
 
-Queste indicazioni riguardano il checkout della candidata. Gli installer e i manuali pubblicati sopra restano quelli della 0.4.0.
+La 0.4.1 mantiene la compatibilità con i NAS che omettono le nuove misure. La pianificazione resta sulla dashboard.
 
 - Un campione scaduto conserva l’età alla lettura. La velocità zero rimane visibile quando misurata. Una ricostruzione e una verifica RAID hanno etichette distinte.
 - Il riepilogo riporta anche il motivo generale di un blocco, il numero di dischi che hanno superato il test SMART in corso e la prima data di rivalutazione comunicata dal NAS. Un turno in attesa può riportare un’altra attività in corso. L’orario di rivalutazione non garantisce l’avvio.
@@ -50,3 +50,8 @@ python -m pytest -q
 Il 19 dicembre 2026 la revisione locale dei client per la candidata 1.91-rc1 ha superato i 55 test di sessione residente e desktop su Ubuntu 26.04, Python 3.12.14 e PySide6 6.12.1. Quattro prove di kit e installazione richiedono archivi esatti o strumenti di rilascio locali. Il server HTTPS simulato registra per una lettura ordinaria solo accesso, GET e disconnessione. Le fixture simulano l’ammissione di un nuovo profilo con due attività. Coprono anche un cambio di profilo durante la conferma, il valore zero, la soglia inclusiva di 330 secondi e il superamento della soglia di una frazione di secondo.
 
 Le prove usano un server HTTPS locale, dati sintetici e Qt fuori schermo in italiano e inglese. Coprono la seconda verifica prima di installare, il rifiuto di dichiarazioni inattese, la lettura sul gateway precedente, la scadenza del campione e la pulizia del riepilogo al cambio di contesto. La [CI del commit c3604a7](https://github.com/LoreXaI/Revival-OS/actions/runs/50402511474) ha superato 198 test su Ubuntu (4 esclusi) e 186 su Windows (16 esclusi). Su Windows ha installato, avviato e disinstallato il programma. Su Ubuntu ha verificato l’applicazione congelata e prodotto il DEB. Il collaudo desktop non copre il ciclo completo di aggiornamento sul NAS fisico.
+
+
+### Verifica della 0.4.1
+
+Il commit `911185f` ha superato 230 test locali con gli archivi reali. La [CI desktop](https://github.com/LoreXaI/Revival-OS/actions/runs/50408591608) ha superato 226 test su Ubuntu (4 esclusi) e 214 su Windows (16 esclusi). Su Windows ha inoltre verificato installazione per utente, avvio e disinstallazione. Il setup resta privo di firma Authenticode. I due manuali da 12 pagine includono le viste aggiornate di attività e pacchetti.
