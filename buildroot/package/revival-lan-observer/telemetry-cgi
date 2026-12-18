@@ -19,7 +19,7 @@ case "$body" in
 esac
 snapshot() {
     local directory=/run/$1 file data
-    file=$directory/status.json
+    file=$directory/${3:-status.json}
     if [ ! -L "$directory" ] && [ ! -L "$file" ] && [ -f "$file" ] &&
         LC_ALL=C ls -ldn -- "$directory" "$file" | awk -v limit="$2" '
             NR==1 && $1=="drwxr-xr-x" && $3==0 {valid++}
@@ -36,6 +36,10 @@ snapshot() {
 }
 health=$(snapshot revival-storage-health 24576)
 maintenance=$(snapshot revival-storage-maintenance 4096)
+workload=null
+if [ "${QUERY_STRING:-}" = workload=1 ]; then
+    workload=$(snapshot revival-storage-maintenance 2048 workload.json)
+fi
 events=$(snapshot revival-storage-events 8192)
 trends=$(snapshot revival-smart-trends 8192)
 protection=$(snapshot revival-storage-protection 4096)
@@ -53,5 +57,5 @@ if [ -r /etc/revival/release ]; then
         *) [ "${#label}" -gt 48 ] || release="\"$label\"" ;;
     esac
 fi
-printf 'Content-Type: application/json; charset=utf-8\r\n\r\n{"runtime":"native","release":%s,"storage_health":%s,"storage_maintenance":%s,"storage_events":%s,"smart_trends":%s,"storage_protection":%s,"storage_alert":%s,%s\n' \
-    "$release" "$health" "$maintenance" "$events" "$trends" "$protection" "$alert" "${body#?}"
+printf 'Content-Type: application/json; charset=utf-8\r\n\r\n{"runtime":"native","release":%s,"storage_health":%s,"storage_maintenance":%s,"storage_workload":%s,"storage_events":%s,"smart_trends":%s,"storage_protection":%s,"storage_alert":%s,%s\n' \
+    "$release" "$health" "$maintenance" "$workload" "$events" "$trends" "$protection" "$alert" "${body#?}"

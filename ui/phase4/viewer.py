@@ -55,7 +55,7 @@ class ReadOnly(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.headers.get("Host") != self.server.address:
             self.output(HTTPStatus.FORBIDDEN, b'{"error":"Host not allowed"}')
-        elif self.path == "/api/telemetry":
+        elif self.path in ("/api/telemetry", "/api/telemetry?workload=1"):
             try:
                 if self.server.snapshot:
                     payload = read_snapshot(self.server.snapshot)

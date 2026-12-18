@@ -1,6 +1,7 @@
 const maintenanceSection = document.querySelector("#storage-maintenance");
 const maintenanceSettings = document.querySelector("#maintenance-settings");
 const maintenanceStatus = document.querySelector("#maintenance-status");
+const maintenanceWorkload = document.querySelector("#maintenance-workload");
 const maintenanceNext = document.querySelector("#maintenance-next");
 const maintenanceDeadline = document.querySelector("#maintenance-deadline");
 const maintenanceQueued = document.querySelector("#maintenance-queued");
@@ -54,6 +55,12 @@ const maintenanceJobStates = new Map([
   ["retry_wait", "In attesa di riprova"], ["attention", "Da verificare"],
 ]);
 const maintenanceNumber = new Intl.NumberFormat("it-IT");
+const maintenanceRate = new Intl.NumberFormat("it-IT", {maximumFractionDigits: 1});
+const workloadSignals = new Map([
+  ["quiet", "Carico contenuto"], ["cpu", "Carico CPU elevato"],
+  ["memory", "Memoria disponibile ridotta o sotto pressione"], ["io", "Attività disco elevata"],
+  ["mixed", "Carico su più risorse"], ["maintenance", "Attività RAID rilevata"],
+]);
 let maintenanceRevision = null;
 function maintenanceLine(label, value) {
   return value ? `${label} · ${value}` : "";
@@ -143,12 +150,28 @@ function renderMaintenanceJobs(jobs, deferredJob) {
   return !maintenanceTable.hidden;
 }
 
-function renderStorageMaintenance(sample, canConfigure) {
+function renderWorkload(workload, uptime, raidRunning) {
+  const age = Number.isFinite(uptime) ? uptime - workload?.uptime_s : NaN;
+  const fresh = workload?.schema === 1 && Number.isSafeInteger(workload.uptime_s) && age >= 0 && age <= 330;
+  const speed = workload?.md_speed_kib_s;
+  const rate = fresh && raidRunning && workload.md_action === "check" &&
+    Number.isSafeInteger(speed) && speed > 0 && speed <= 1048576
+    ? `Velocità RAID · ${speed < 1024
+      ? `${maintenanceNumber.format(speed)} KiB/s` : `${maintenanceRate.format(speed / 1024)} MiB/s`}` : "";
+  const signal = fresh ? workloadSignals.get(workload.signal) : "";
+  const detail = [signal && `Ultimo campione · ${signal}`, rate].filter(Boolean).join(" · ");
+  maintenanceWorkload.hidden = !detail;
+  if (maintenanceWorkload.textContent !== detail) maintenanceWorkload.textContent = detail;
+}
+
+function renderStorageMaintenance(sample, canConfigure, workload, uptime) {
   maintenanceSection.hidden = false;
   maintenanceSettings.hidden = !canConfigure;
   const available = sample?.schema === 1 && maintenanceStates.has(sample.status);
   const jobs = renderMaintenanceJobs(available ? sample.jobs : null, available && sample.status === "deferred" ? sample.job : null);
-  raidAccessNote.hidden = !available || sample.status !== "running" || sample.job !== "raid-check";
+  const raidRunning = available && sample.status === "running" && sample.job === "raid-check";
+  renderWorkload(workload, uptime, raidRunning);
+  raidAccessNote.hidden = !raidRunning;
   raidAccessNote.querySelector("a").hidden = !canConfigure;
   maintenanceLast.hidden = !available || jobs;
   const message = available

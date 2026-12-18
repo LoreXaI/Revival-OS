@@ -1934,6 +1934,18 @@ def exercise(driver, browser_url, screenshots=None):
                    "long.textContent.includes('Ultimo tentativo · Esito da verificare') && "
                    "long.textContent.includes('Ultimo esito verificato · Completato') && "
                    "raid.textContent.includes('Avanzamento · 25%') && raid.textContent.includes('Prossimo appuntamento')")
+        refresh_telemetry_with(uptime_seconds=415400, storage_workload={
+            "schema": 1, "uptime_s": 415200, "signal": "maintenance",
+            "md_action": "check", "md_speed_kib_s": 19456,
+        })
+        assert run("const workload = document.querySelector('#maintenance-workload'); "
+                   "return !workload.hidden && workload.textContent.includes('Attività RAID rilevata') && "
+                   "workload.textContent.includes('19 MiB/s')")
+        refresh_telemetry_with(uptime_seconds=415600, storage_workload={
+            "schema": 1, "uptime_s": 415200, "signal": "maintenance",
+            "md_action": "check", "md_speed_kib_s": 19456,
+        })
+        assert run("return document.querySelector('#maintenance-workload').hidden")
         refresh_telemetry_with(storage_maintenance={
             "schema": 1, "status": "idle", "jobs": [
                 {"job": "smart-short", "state": "scheduled", "last_success": 1793574000,

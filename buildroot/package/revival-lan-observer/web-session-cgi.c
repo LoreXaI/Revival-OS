@@ -55,7 +55,8 @@ static int session_reply(unsigned char action, const struct web_reply *result)
 
 static int native_telemetry(void)
 {
-    if (strcmp(variable("REQUEST_METHOD"), "GET") || *variable("QUERY_STRING"))
+    const char *query = variable("QUERY_STRING");
+    if (strcmp(variable("REQUEST_METHOD"), "GET") || (*query && strcmp(query, "workload=1")))
         return error_reply("400 Bad Request", "{\"error\":\"invalid\"}");
     const unsigned char request[] = {ADMIN_VERSION, ADMIN_CAPABILITIES};
     unsigned char response;

@@ -787,6 +787,7 @@ fi
                 return
             assert api("/api/session") == (200, {"authenticated": False})
             assert api("/api/telemetry")[0] == 401
+            assert api("/api/telemetry?workload=1")[0] == 401
             assert api("/api/config?domain=system")[0] in (401, 403)
             assert api("/api/session?action=login", payload={"username": "admin", "password": "admin"}, foreign=True)[0] == 403
             assert api("/api/session?action=login", payload={"username": "admin", "password": "invalid-fixture"})[0] == 401
@@ -794,6 +795,12 @@ fi
             peer = login("admin", default=True)
             assert api("/api/admin", cookie=old) == (200, {"result": "ok"})
             assert api("/api/telemetry", cookie=old)[0] == 200
+            assert api("/api/telemetry?workload=unexpected", cookie=old)[0] == 400
+            shell(guest, "/usr/sbin/revival-storage-maintenance start && "
+                  "test -s /run/revival-storage-maintenance/workload.json")
+            status, sample = api("/api/telemetry?workload=1", cookie=old)
+            assert status == 200 and sample["storage_workload"]["schema"] == 1, sample
+            assert api("/api/telemetry", cookie=old)[1]["storage_workload"] is None
             assert api("/api/accounts")[0] in (401, 403)
             status, accounts = api("/api/accounts", cookie=old)
             assert status == 200 and accounts["initialized"] and accounts["published"]

@@ -1268,7 +1268,7 @@ trendList.addEventListener("click", event => {
 
 function storageMaintenance(data) {
   window.revivalAssets.renderStorageMaintenance(data.storage_maintenance,
-    routeAvailable(routes.get("settings/maintenance")));
+    routeAvailable(routes.get("settings/maintenance")), data.storage_workload, data.uptime_seconds);
 }
 
 function renderEvents() {
@@ -1790,6 +1790,7 @@ function refresh() {
   const controller = new AbortController();
   const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(7000)]);
   const route = currentRoute.hash;
+  const telemetryUrl = currentRoute.page === "maintenance" ? "/api/telemetry?workload=1" : "/api/telemetry";
   const current = () => !controller.signal.aborted && canRead() && currentRoute?.hash === route;
   nextSample = performance.now() + samplePeriod;
   refreshButton.setAttribute("aria-disabled", "true");
@@ -1799,7 +1800,7 @@ function refresh() {
 
   async function read() {
     try {
-      const response = await fetch("/api/telemetry", {cache: "no-store", signal});
+      const response = await fetch(telemetryUrl, {cache: "no-store", signal});
       if (!current()) return;
       if (response.status === 401) window.dispatchEvent(new Event("revival-session-check"));
       if (!response.ok) throw new Error("Sorgente non accessibile");
