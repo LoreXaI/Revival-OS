@@ -1,6 +1,6 @@
-# Priorità delle attività di sistema · 1.90rc2
+# Priorità delle attività di sistema · 1.91
 
-La candidata sperimentale parte dal firmware 1.90. La manutenzione mantiene una sola coda con esito verificabile. Il ciclo di avvio delle applicazioni applica le dichiarazioni dei pacchetti compatibili. Il coordinamento avviene nei punti in cui Revival conosce il lavoro, le sue dipendenze e il proprietario dell’operazione.
+Il lavoro sperimentale è partito da 1.90 e ha raggiunto la prima distribuzione 1.91-rc1. La revisione tecnica r2 continua sullo stesso ramo con etichetta firmware 1.91-rc1. [Inventario e prove](evidence/storage-native/workload.md) · [Identità della distribuzione](releases/v1.91-rc1.md#revisione-tecnica-r2) La manutenzione mantiene una sola coda con esito verificabile. Il ciclo di avvio delle applicazioni applica le dichiarazioni dei pacchetti compatibili. Il coordinamento avviene nei punti in cui Revival conosce il lavoro, le sue dipendenze e il proprietario dell’operazione.
 
 ## Evidenze di partenza
 
@@ -44,7 +44,7 @@ La cadenza attuale di cinque minuti è adatta alle decisioni di ammissione e all
 
 ### Osservazione e attuatori
 
-| Risorsa | Candidata 1.90rc2 | Condizione per la promozione |
+| Risorsa | Candidata 1.91-rc1 | Condizione per la promozione |
 | --- | --- | --- |
 | CPU | Campioni cumulativi. Priorità solo riducibile per pacchetti che dichiarano lavoro di fondo in un processo delimitato. | Verificare figli, isolamento dei servizi e progresso P5 sotto carico. |
 | I/O applicativo | Osservazione separata dal controllo. Le policy qualificate dei singoli servizi mantengono il proprio contratto. | Classe IDLE solo sui veri emittenti, con risultati fisici su latenza, avanzamento e durata. |
@@ -53,11 +53,11 @@ La cadenza attuale di cinque minuti è adatta alle decisioni di ammissione e all
 | Rete | Contatori già esistenti come evidenza di carico, protezioni e ammissioni esistenti. | Limiti solo tramite opzioni native di un lavoro identificato e con vantaggio ripetibile per i servizi. |
 | Temperatura | Fonti di protezione esistenti, con verifica di freschezza. | Le protezioni mantengono la precedenza e la responsabilità. |
 
-La saturazione dei membri durante un check è compatibile con un NAS poco usato. Il campione distingue pressione e attività di manutenzione senza attribuire la contesa a un servizio quando mancano dati causali. Per una futura politica Idle/Normal/Busy/Critical servono più campioni coerenti, isteresi, tempi minimi di permanenza, un limite alle modifiche e prove di progresso. In 1.90rc2 i campioni sono informativi.
+La saturazione dei membri durante un check è compatibile con un NAS poco usato. Il campione distingue pressione e attività di manutenzione senza attribuire la contesa a un servizio quando mancano dati causali. Per una futura politica Idle/Normal/Busy/Critical servono più campioni coerenti, isteresi, tempi minimi di permanenza, un limite alle modifiche e prove di progresso. In 1.91-rc1 i campioni sono informativi.
 
 ### Contratto applicativo
 
-Il manifest firmato versione 2 aggiunge una dichiarazione tipizzata per il carico ordinario o di fondo. La validazione compete al gestore già responsabile per ABI, profilo, firma e ciclo di vita. Il valore ordinario conserva le priorità del servizio. Le dichiarazioni dei worker passano per una corrispondenza esplicita con punti di avvio fidati. Il pacchetto può cedere priorità, mentre classi protette, controller, comandi e privilegi appartengono al sistema.
+Il manifest firmato versione 2 aggiunge una dichiarazione tipizzata per il carico ordinario o di fondo. La validazione compete al gestore già responsabile per ABI, profilo, firma e ciclo di vita. Il valore ordinario conserva le priorità ereditate. Il percorso Buildroot standard usa l’ereditarietà di init. Il launcher per i job isolati e i profili dei pacchetti ammessi riusano la stessa definizione delle classi. Le dichiarazioni dei worker passano per una corrispondenza esplicita con punti di avvio fidati. Il pacchetto può cedere priorità, mentre classi protette, controller, comandi e privilegi appartengono al sistema.
 
 Le installazioni che usano il manifest precedente continuano a usare i propri launcher e priorità. Installazione, aggiornamento e rollback spostano i metadati insieme al payload. Disinstallazione e rifiuto di un bundle devono lasciare i dati dell’utente e l’eventuale versione attiva nello stato previsto dal gestore. Il pilota ReadyMedia conserva la separazione fra traffico DLNA e scanner. Un worker che condivide processo e code di un servizio interattivo richiede una qualifica indipendente.
 
@@ -86,4 +86,4 @@ Per M4 utilizzare un flusso DLNA e copie SMB/NFS/SFTP prolungate con working set
 3. Esercitare perdita del campionatore, crash durante un cambio di profilo, azioni MD esterne e sostituzione dei membri. L’attuatore può ripristinare il limite che ha effettivamente acquisito solo con identità verificata e con il contratto di proprietà stabilito. Conservare limiti amministrativi preesistenti.
 4. Rieseguire la matrice su almeno una piattaforma dotata dei controller che si intende usare. Una proprietà verificata in ARM926 o su un’altra combinazione di filesystem e coda resta attribuita al suo banco.
 
-La ripresa per segmenti può ridurre il costo di NAS spesso spenti. Prima dell’adozione deve garantire identità di array e membri, intervalli senza buchi, conservazione delle discrepanze quando il contatore MD viene azzerato e comprensione dell’ownership dopo riavvio. La 1.90rc2 qualifica la catena continua e la riprova del turno. [Audit manutenzioni](evidence/storage-native/maintenance-audit.md)
+La ripresa per segmenti può ridurre il costo di NAS spesso spenti. Prima dell’adozione deve garantire identità di array e membri, intervalli senza buchi, conservazione delle discrepanze quando il contatore MD viene azzerato e comprensione dell’ownership dopo riavvio. Le prove 1.90rc2 hanno qualificato la catena continua e la riprova del turno. La revisione r2 verifica queste garanzie sul percorso attuale e conserva i limiti MD nativi. [Audit manutenzioni](evidence/storage-native/maintenance-audit.md)
