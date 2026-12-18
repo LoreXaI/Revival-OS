@@ -54,7 +54,17 @@ HOOKS = {
     "usr/share/zcip/default.script": "BusyBox link-local",
     "etc/revival/network-event": "native network",
     "etc/revival/network-event-lan": "firstboot LAN",
-    "etc/profile.d/umask.sh": "login environment",
+}
+# The scripts below are sourced, even without execute permission. Pin the
+# reviewed shell content instead of trying to interpret shell syntax here.
+SOURCED = {
+    "etc/default/syslogd": "49f62f8f89a4d97331471c95a7dd757ee9f562ecc4ba51cba6cff0de586d468a",
+    "etc/default/seedrng": "219dd4213a76fbf210bb8597c338fbec6b61b5b1ae1d680f0d773ffd349643d0",
+    "etc/revival/network-common": "673f50e31a4e7394eff84d77b6ee37519d07f6a9bfa16f8955c6b00ca8eee550",
+    "etc/profile": "82aaa6819e07689a9ff2f1bf7fdb306e91bc9fac89dd650d214996b937cf49c6",
+    "etc/profile.d/umask.sh": "9b7dae25ad0e172974b7d845a5d3d76e2f62a06b6556fd9c523031419c78d16a",
+}
+RULES = {
     # Rules are packaged but the services profiles use devtmpfs without udevd.
     "lib/udev/rules.d/62-nut-usbups.rules": "inactive NUT device rules",
     "usr/lib/udev/rules.d/99-nfs.rules": "inactive NFS readahead rule",
@@ -64,7 +74,7 @@ ALTERNATE = (
     "etc/inetd", "etc/xinetd", "etc/mdev", "etc/hotplug", "etc/udev/", "lib/udev/rules.d/",
     "usr/lib/udev/rules.d/", "etc/network/", "etc/revival/network-event", "usr/share/udhcpc/",
     "usr/share/zcip/", "etc/profile.d/", "etc/service/", "etc/sv/", "etc/runit/", "etc/systemd/",
-    "lib/systemd/system/", "usr/lib/systemd/system/", "etc/supervisor", "etc/default/crond",
+    "lib/systemd/system/", "usr/lib/systemd/system/", "etc/supervisor", "etc/default/",
     "etc/periodic/", "etc/anacrontab", "etc/smartd_warning.d/", "usr/lib/revival/manual-init/",
 )
 
@@ -98,9 +108,23 @@ def audit(root):
         raise exc
 
     files = set()
+    optional_files = HOOKS.keys() | SOURCED.keys() | RULES.keys()
     for parent, directories, names in os.walk(root, onerror=walk_error):
-        for name in names + [d for d in directories if (Path(parent) / d).is_symlink()]:
-            files.add(str((Path(parent) / name).relative_to(root)))
+        relative = Path(parent).relative_to(root)
+        files.update(str(relative / name) for name in names)
+        for name in directories:
+            target = Path(parent) / name
+            path = str(target.relative_to(root))
+            if target.is_symlink() or path in optional_files:
+                files.add(path)
+
+    # A linked hook directory would hide its contents from the walk.
+    parents = {str(parent) for path in optional_files for parent in Path(path).parents}
+    for path in sorted(files & parents):
+        fail(path, "expected a real hook directory inside the image")
+    if (files & {"etc/revival/network-event", "etc/revival/network-event-lan"}
+            and "etc/revival/network-common" not in files):
+        fail("etc/revival/network-common", "missing shell functions sourced by network event hook")
 
     for path, digest in DISPATCH.items():
         if path not in files and path not in {"etc/init.d/rcS", "etc/init.d/rcK"}:
@@ -172,8 +196,22 @@ def audit(root):
                 if line not in {"auto lo", "iface lo inet loopback", "auto eth0", "iface eth0 inet dhcp",
                                 "pre-up /etc/network/nfs_check", "wait-delay 15", "hostname $(hostname)"}:
                     fail(location, "unreviewed ifup/down action")
-        elif path in HOOKS:
-            print(path, HOOKS[path])
+        elif path in optional_files:
+            # os.walk never follows directory symlinks. The installers place
+            # regular files at these paths, so do not follow leaf links either.
+            target = root / path
+            if target.is_symlink() or not target.is_file():
+                fail(path, "expected a regular file inside the image")
+            elif path in SOURCED:
+                if sha256(target.read_bytes()).hexdigest() != SOURCED[path]:
+                    fail(path, "changed sourced shell configuration")
+                else:
+                    print(path, "reviewed shell configuration")
+            elif path in HOOKS:
+                service_target(path)
+                print(path, HOOKS[path])
+            else:
+                print(path, RULES[path])
         elif path.endswith(".cgi"):
             if path not in aliases:
                 fail(path, "outside observer CGI dispatch")

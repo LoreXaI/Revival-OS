@@ -40,26 +40,61 @@ def verify(output, expected):
 
 
 def negative(root):
+    def rejected(path, reason=""):
+        result = subprocess.run([AUDIT, root], capture_output=True, text=True, timeout=10)
+        assert result.returncode == 1 and f"/{path}:" in result.stderr and reason in result.stderr, result
+
     for path, action in (
         ("etc/inittab", "::respawn:/usr/sbin/unmanaged"),
         ("etc/init.d/rcS", "/usr/sbin/unmanaged &"),
         ("etc/init.d/local", "/usr/sbin/unmanaged"),
         ("usr/sbin/revival-supervise", "/usr/sbin/unmanaged &"),
         ("etc/cron/crontabs/root", "* * * * * /usr/sbin/unmanaged"),
+        ("etc/default/syslogd", "/usr/sbin/unmanaged &"),
+        ("etc/default/klogd", "/usr/sbin/unmanaged &"),
+        ("etc/revival/network-common", "/usr/sbin/unmanaged &"),
         ("etc/network/if-up.d/extra", "true"),
         ("etc/mdev.conf", ".* 0:0 600 @/usr/sbin/unmanaged"),
         ("usr/libexec/extra.cgi", "true"),
     ):
         target = root / path
         original = target.read_text() if target.exists() else None
-        install(target, (original or "") + "\n" + action + "\n")
-        result = subprocess.run([AUDIT, root], capture_output=True, text=True, timeout=10)
-        assert result.returncode == 1 and f"/{path}:" in result.stderr, result
+        mode = target.stat().st_mode & 0o777 if original is not None else 0o755
+        install(target, (original or "") + "\n" + action + "\n", mode)
+        rejected(path)
         if original is None:
             target.unlink()
         else:
             target.write_text(original)
-    print("PASS bypasses rejected with paths and reasons")
+    hook = root / "etc/revival/network-event"
+    hook.chmod(0o644)
+    rejected("etc/revival/network-event", "non-executable")
+    hook.chmod(0o755)
+    common = root / "etc/revival/network-common"
+    contents = common.read_bytes()
+    common.unlink()
+    rejected("etc/revival/network-common", "missing shell functions")
+    common.write_bytes(contents)
+    common.chmod(0o644)
+    # Optional hooks can be absent, but cannot be links or directories.
+    path = "usr/share/udhcpc/default.script"
+    target = root / path
+    target.parent.mkdir(parents=True)
+    outside = root.parent / "outside"
+    install(outside, "#!/bin/sh\nexit 0\n")
+    for link in ("missing", os.path.relpath(outside, target.parent)):
+        target.symlink_to(link)
+        rejected(path, "regular file inside the image")
+        target.unlink()
+    target.mkdir()
+    rejected(path, "regular file inside the image")
+    target.rmdir()
+    target.parent.rmdir()
+    target.parent.symlink_to(os.path.relpath(root.parent, target.parent.parent))
+    rejected("usr/share/udhcpc", "real hook directory")
+    target.parent.unlink()
+    run(AUDIT, root)
+    print("PASS bypasses and invalid hooks rejected with paths and reasons")
 
 
 def host(tmp, upstream):
@@ -109,6 +144,8 @@ int __wrap_setpriority(int which, unsigned who, int value) { errno = EPERM; retu
     (init / "S50crond").chmod(0o755)
     run("sh", HERE.parent / "install-supervision.sh", root)
     run("sh", HERE.parent / "install-storage-health.sh", root)
+    run("sh", HERE.parent / "install-network.sh", root)
+    install(root / "etc/default/syslogd", (HERE.parent / "syslogd.conf").read_text(), 0o644)
     assert "health cache" in run(AUDIT, root)
     print("PASS host rcS, isolated background, inheritance, rollback and exec errors")
     negative(root)

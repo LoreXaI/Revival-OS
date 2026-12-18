@@ -20,6 +20,8 @@ For a separate deferrable job, have the service select its normal unprivileged i
 
 Both profiles run [the audit](full-system/workload/launch-audit.py) after post-build installation. The ext4 assembler repeats it after all optional overlays. It checks the reviewed dispatchers, enumerates standard services automatically, and reports files and reasons for alternate startup, cron, device, network and observer CGI paths. Review each dispatcher digest against its source before accepting a change. The audit covers entry points in a trusted root. It cannot infer behavior inside arbitrary commands, interactive sessions, the kernel or an already-running process. Probe the actual worker when qualifying effects.
 
+The audit checks optional hooks when installed. Network handlers must be executable regular files inside the image. Both Revival network event handlers source `/etc/revival/network-common`. The audit checks its digest, the login profile and the shell defaults installed for syslogd and seedrng. Review new files under `/etc/default` because init scripts can source them without execute permission. An ordinary service entry needs no registration.
+
 Run these checks from the repository root after building the QEMU services profile. The host test needs BusyBox, a C compiler and the unpacked pinned Buildroot source. The optional guest test needs `debugfs`, `mkfs.ext4` and `qemu-system-arm`. It modifies only a temporary copy and boots without networking.
 
 ```sh
@@ -32,4 +34,6 @@ python3 "$tests/launch-audit.py" "$output/target"
 python3 buildroot/full-system/test-service-supervision.py
 ```
 
-The [firmware workflow](../.github/workflows/workload.yml) also extracts and audits the assembled TS-419P+ ext4 image without enrolled keys. The ordinary service and its isolated child use the same test payload as the package tests. Negative fixtures cover direct respawn, modified dispatcher and supervisor, nonstandard init, cron, network and device hooks, and unregistered CGI.
+The [firmware workflow](../.github/workflows/workload.yml) extracts and audits a TS-419P+ ext4 image assembled from the standard services archive without enrolled keys. The workflow omits the optional persistent state, administrator, application and storage automation overlays. A full build checks those inputs when [the assembler](full-system/build-ext4-root.sh) audits the merged tree immediately before creating ext4. To check a specific release, run `python3 buildroot/full-system/workload/launch-audit.py UNPACKED_ROOT` against its extracted image as well.
+
+The ordinary service and its isolated child use the same test payload as the package tests. Negative fixtures cover direct respawn, modified dispatcher and supervisor, nonstandard init, cron, altered shell defaults, missing network functions, invalid hook paths and permissions, device hooks and unregistered CGI.
