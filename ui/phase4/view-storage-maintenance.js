@@ -39,7 +39,7 @@ const maintenanceReasons = new Map([
   ["storage_layout", "Preparazione del volume in corso"],
   ["protection_pending", "In attesa di uno stato aggiornato delle protezioni"],
   ["storage_protection", "Protezione del volume attiva"], ["recovered", "Turno recuperato"],
-  ["activation", "Pianificazione attivata"], ["migration", "Storico da riconfermare"],
+  ["scheduled", "Turno di calendario"], ["activation", "Pianificazione attivata"], ["migration", "Storico da riconfermare"],
   ["rescheduled", "Pianificazione aggiornata"], ["retry_cooldown", "Intervallo di attesa prima del nuovo tentativo"],
   ["retry_daily", "Riprova giornaliera del turno RAID"], ["retry_exhausted", "Tentativi automatici esauriti"],
   ["failed", "Controllo fallito"], ["mismatch", "Discrepanze rilevate"],
@@ -81,8 +81,8 @@ function maintenanceProgress(job, mode) {
   return job.job === "raid-check"
     ? (mode === "running" ? `Avanzamento · ${Math.floor(100 * completed / total)}%` : "")
     : total !== 2 ? ""
-    : ["running", "observing"].includes(mode) ? `Dischi controllati · ${completed}/${total}`
-    : `Esito storico · ${completed}/${total} test superati`;
+    : ["scheduled", "disabled"].includes(mode) ? `Esito storico · ${completed}/${total} test superati`
+    : `Test superati nel turno · ${completed}/${total}`;
 }
 
 function maintenanceCoverage(job) {

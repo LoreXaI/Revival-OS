@@ -402,6 +402,31 @@ def test_missing_or_partial_sample_preserves_decision(nas, work):
     assert "do-not-export" not in repr(view)
 
 
+@pytest.mark.parametrize(
+    ("state", "reason", "expected"),
+    [
+        ("pending", "recovered", 1),
+        ("pending", "scheduled", 1),
+        ("retry_wait", "retry_cooldown", 1),
+        ("attention", "retry_exhausted", 1),
+        ("scheduled", "activation", None),
+        ("scheduled", "migration", None),
+        ("scheduled", "rescheduled", None),
+        ("disabled", None, None),
+    ],
+)
+def test_current_smart_passes_and_frozen_md(nas, state, reason, expected):
+    data = nas["telemetry"]
+    data["storage_workload"]["md_action"] = "frozen"
+    data["storage_maintenance"]["jobs"][1].update(
+        state=state, reason=reason, progress={"completed": 1, "total": 2}
+    )
+    view = resident.activity(data)
+    assert view.md_action == "frozen" and view.check_kib_s is None
+    assert view.jobs[1].reason == reason
+    assert view.jobs[1].smart_passed == expected
+
+
 def test_zero_is_an_observation(nas):
     data = nas["telemetry"]
     work = data["storage_workload"]

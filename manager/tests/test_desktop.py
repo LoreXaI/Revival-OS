@@ -120,12 +120,34 @@ def test_desktop(tmp_path, monkeypatch):
         "",
     )
     assert "Expired sample" in activity.property("text")
-    assert "drives checked 1/2" in activity.property("text")
+    assert "tests passed this cycle 1/2" in activity.property("text")
     win.setProperty("en", False)
     assert "Campione scaduto" in activity.property("text")
     assert "lettura completata" in win.property("status")
     assert "protezione storage attiva" in activity.property("text")
+    bridge.finished.emit(
+        "resident",
+        {
+            "activity": {
+                "status": "deferred",
+                "md_action": "frozen",
+                "jobs": [
+                    {
+                        "job": "smart-long",
+                        "state": "pending",
+                        "reason": "recovered",
+                        "smart_passed": 1,
+                    }
+                ],
+            }
+        },
+        "",
+    )
+    assert "Sincronizzazione sospesa" in activity.property("text")
+    assert "test superati nel turno 1/2 · turno recuperato" in activity.property("text")
     win.setProperty("en", True)
+    assert "Sync suspended" in activity.property("text")
+    assert "tests passed this cycle 1/2 · missed slot carried forward" in activity.property("text")
     win.setProperty("offline", True)
     assert not activity.property("visible") and not read.property("visible")
     win.setProperty("offline", False)

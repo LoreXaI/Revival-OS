@@ -112,6 +112,11 @@ def maintenance_reason(value):
         "clock",
         "policy",
         "policy_changed",
+        "activation",
+        "migration",
+        "rescheduled",
+        "scheduled",
+        "recovered",
         "state",
         "unsupported",
         "readonly",
@@ -159,7 +164,9 @@ def maintenance_jobs(rows, active_job) -> list[MaintenanceJob]:
             next_event = schedule_time(row.get("next_retry"))
         progress = row.get("progress")
         percent = smart_passed = None
-        if isinstance(progress, dict) and state in ("running", "observing"):
+        # SMART counts successful members of the open turn, even between
+        # attempts. A scheduled or disabled row can refer to an older turn.
+        if isinstance(progress, dict) and state not in ("scheduled", "disabled"):
             done, total = progress.get("completed"), progress.get("total")
             if (
                 type(done) is int
@@ -218,6 +225,7 @@ def activity(data: dict) -> Activity:
             ):
                 signal = work["signal"]
             if work.get("md_action") in (
+                "frozen",
                 "check",
                 "repair",
                 "recover",

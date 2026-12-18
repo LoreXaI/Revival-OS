@@ -964,6 +964,7 @@ ApplicationWindow {
             const actions = {
                 check: t("Verifica", "Check"), repair: t("Riparazione", "Repair"),
                 recover: t("Ricostruzione", "Recovery"), resync: t("Risincronizzazione", "Resync"),
+                frozen: t("Sincronizzazione sospesa", "Sync suspended"),
                 reshape: t("Riconfigurazione", "Reshape")
             };
             const results = {passed: t("riuscito", "passed"), failed: t("fallito", "failed"), mismatch: t("discrepanze", "mismatch")};
@@ -985,6 +986,11 @@ ApplicationWindow {
                 clock: t("orario da verificare", "clock needs verification"),
                 policy: t("pianificazione non valida", "invalid schedule"),
                 policy_changed: t("pianificazione aggiornata", "schedule updated"),
+                activation: t("pianificazione attivata", "schedule activated"),
+                migration: t("storico da riconfermare", "history needs confirmation"),
+                rescheduled: t("pianificazione aggiornata", "schedule updated"),
+                scheduled: t("turno di calendario", "calendar slot"),
+                recovered: t("turno recuperato", "missed slot carried forward"),
                 state: t("stato storage non disponibile", "storage status unavailable"),
                 unsupported: t("test non supportato", "unsupported test"),
                 readonly: t("scrittura non verificata", "write access unverified"),
@@ -1007,7 +1013,7 @@ ApplicationWindow {
             for (const row of snapshot.jobs) {
                 lines.push(jobs[row.job] + " · " + states[row.state]
                     + (Number.isInteger(row.percent) ? " " + row.percent + "%" : "")
-                    + (Number.isInteger(row.smart_passed) ? t(" · dischi controllati ", " · drives checked ") + row.smart_passed + "/2" : "")
+                    + (Number.isInteger(row.smart_passed) ? t(" · test superati nel turno ", " · tests passed this cycle ") + row.smart_passed + "/2" : "")
                     + (row.state === "pending" && active && row.job !== snapshot.job ? " · " + active + t(" in corso", " running") : "")
                     + (row.overdue ? t(" · in ritardo", " · overdue") : "")
                     + (reasons[row.reason] ? " · " + reasons[row.reason] : "")

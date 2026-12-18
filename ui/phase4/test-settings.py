@@ -1967,13 +1967,16 @@ def exercise(driver, browser_url, screenshots=None):
             "schema": 1, "uptime_s": 415200, "signal": "maintenance",
             "md_action": "check", "md_speed_kib_s": 0,
         }, storage_maintenance={"schema": 1, "status": "running", "job": "raid-check", "jobs": [
-            {"job": "smart-short", "state": "pending", "next_retry": 1796680800},
+            {"job": "smart-short", "state": "pending", "next_retry": 1796680800,
+             "progress": {"completed": 1, "total": 2}, "reason": "recovered"},
             {"job": "raid-check", "state": "running", "progress": {"completed": 12, "total": 25}},
         ]})
         assert run("const workload = document.querySelector('#maintenance-workload').textContent; "
                    "const smart = document.querySelector('#maintenance-jobs tbody tr').textContent; "
                    "return workload.includes('5 min fa') && workload.includes('0 KiB/s') && "
                    "smart.includes('Verifica RAID in corso') && smart.includes('Rivalutazione da') && "
+                   "smart.includes('Test superati nel turno · 1/2') && smart.includes('Turno recuperato') && "
+                   "!smart.includes('Esito storico') && "
                    "document.querySelector('#maintenance-status').textContent.includes('Gestione automatica Linux')")
         browser_request(driver, path + "/window/rect", {"width": 480, "height": 760})
         assert run("const details = document.querySelector('#storage-maintenance summary'); details.click(); "
@@ -2006,13 +2009,16 @@ def exercise(driver, browser_url, screenshots=None):
 
         refresh_telemetry_with(storage_maintenance={
             "schema": 1, "status": "idle", "jobs": [
+                {"job": "smart-long", "state": "retry_wait", "reason": "retry_cooldown",
+                 "progress": {"completed": 1, "total": 2}},
                 {"job": "raid-check", "state": "retry_wait", "reason": "retry_daily", "due": 1797303600,
                  "preferred_until": 1797307200, "next_retry": 1797392762, "next_appointment": 1799982000,
                  "last_attempt": {"result": "unverified", "time": 1797306362}},
             ],
         })
-        assert run("const raid = document.querySelector('#maintenance-jobs tbody tr:last-child').textContent; "
-                   "return raid.includes('Riprova giornaliera del turno RAID') && "
+        assert run("const [, smart, raid] = [...document.querySelectorAll('#maintenance-jobs tbody tr')].map(r => r.textContent); "
+                   "return smart.includes('Test superati nel turno · 1/2') && !smart.includes('Esito storico') && "
+                   "raid.includes('Riprova giornaliera del turno RAID') && "
                    "raid.includes('Ultimo tentativo · Esito da verificare') && "
                    "raid.indexOf('Riprova da') >= 0 && "
                    "raid.indexOf('Riprova da') < raid.indexOf('Prossimo appuntamento di calendario')")
@@ -2037,7 +2043,7 @@ def exercise(driver, browser_url, screenshots=None):
             assert run("const short = document.querySelector('#maintenance-jobs tbody tr'); "
                        f"return document.querySelector('#maintenance-status').textContent.includes({json.dumps(message)}) && "
                        "short.textContent.includes('In attesa di verifica') && "
-                       "short.textContent.includes('Dischi controllati · 0/2') && "
+                       "short.textContent.includes('Test superati nel turno · 0/2') && "
                        "short.textContent.includes('Ultimo tentativo · Avviato') && "
                        "!short.textContent.includes('In corso')")
         refresh_telemetry_with(storage_maintenance={
