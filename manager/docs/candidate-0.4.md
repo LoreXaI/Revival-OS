@@ -8,7 +8,7 @@ Registra il TS-419P+ con sistema Revival ed esci da Offline e dal Catalogo di pr
 
 Il Manager apre una sessione per una singola lettura e chiede la disconnessione al termine. Mostra l’ora locale della lettura, lo stato dei turni, i motivi di rinvio più comuni, la prossima data utile in UTC e l’ultimo esito verificato quando disponibili. Tale esito può appartenere a un turno precedente. La percentuale del check RAID descrive l’avanzamento. La prova del risultato resta nel registro residente.
 
-Il campione di carico è facoltativo. La sua età è calcolata al momento della lettura, usando i tempi di attività del NAS. Il Manager ignora un campione futuro o più vecchio di 330 secondi. Mostra la velocità in KiB/s solo per un check in esecuzione confermato da entrambe le fonti. Per aggiornare la fotografia ripeti la lettura. Per i dettagli del turno e la configurazione usa **Manutenzione storage** nella dashboard.
+Il campione di carico è facoltativo. La sua età è calcolata al momento della lettura, usando i tempi di attività del NAS. Il Manager ignora le misure di un campione futuro o più vecchio di 330 secondi. Mostra la velocità in KiB/s solo quando il registro riporta una verifica RAID in corso e il campione indica la stessa azione. Per aggiornare la fotografia ripeti la lettura. Per i dettagli del turno e la configurazione usa **Manutenzione storage** nella dashboard.
 
 ## Verificare un pacchetto
 
@@ -27,6 +27,16 @@ L’installazione richiede la seconda conferma e una nuova autenticazione. Il Ma
 | `declared_work` assente in `inspect` | Mantiene la verifica dei pacchetti precedenti e indica l’assenza di dichiarazione. |
 | Dichiarazione presente e incompatibile | Blocca la verifica. Le classi riconosciute sono `ordinary` e `background`. Solo ReadyMedia ammette l’eccezione `scanner`. |
 
+### Modifiche nei sorgenti dopo la pubblicazione della 0.4.0
+
+Queste indicazioni riguardano il checkout della candidata. Gli installer e i manuali pubblicati sopra restano quelli della 0.4.0.
+
+- Un campione scaduto conserva l’età alla lettura. La velocità zero rimane visibile quando misurata. Una ricostruzione e una verifica RAID hanno etichette distinte.
+- Il riepilogo riporta anche il motivo generale di un blocco, il numero di dischi che hanno superato il test SMART in corso e la prima data di rivalutazione comunicata dal NAS. Un turno in attesa può riportare un’altra attività in corso. L’orario di rivalutazione non garantisce l’avvio.
+- La verifica del pacchetto indica la richiesta firmata e ammessa dal NAS. Il Manager ricontrolla il profilo e la classe prima di installare. Ogni variazione interrompe l’installazione. Il NAS mantiene la responsabilità di autorizzare l’identità e il contenuto. Senza dichiarazione, il pannello ricorda la regola di eredità dello schema 1. La priorità dei singoli processi resta da verificare.
+
+Puoi chiudere il Manager dopo la lettura. Il client non tiene aperto un ciclo di aggiornamento e non invia comandi di pianificazione o arresto. Per tornare alla visualizzazione precedente usa il client pubblicato 0.4.0. Il NAS conserva lo stato dei turni.
+
 ## Prove riproducibili
 
 Dalla cartella `manager/` con le dipendenze di sviluppo installate esegui
@@ -35,5 +45,7 @@ Dalla cartella `manager/` con le dipendenze di sviluppo installate esegui
 python -m pytest -q tests/test_resident.py tests/test_desktop.py
 python -m pytest -q
 ```
+
+Il 18 dicembre 2026 la revisione locale dei client per la candidata 1.91-rc1 ha superato i 39 test di sessione residente e desktop su Ubuntu 26.04, Python 3.12.14 e PySide6 6.12.1. Quattro prove di kit e installazione richiedono archivi esatti o strumenti di rilascio locali. Il server HTTPS simulato registra per una lettura ordinaria solo accesso, GET e disconnessione. Le fixture coprono anche un’identità nuova sul profilo ammesso, un cambio di profilo durante la conferma, il valore zero, la soglia inclusiva di 330 secondi e il superamento della soglia di una frazione di secondo.
 
 Le prove usano un server HTTPS locale, dati sintetici e Qt fuori schermo in italiano e inglese. Coprono la seconda verifica prima di installare, il rifiuto di dichiarazioni inattese, la lettura sul gateway precedente, la scadenza del campione e la pulizia del riepilogo al cambio di contesto. La [CI del commit c3604a7](https://github.com/LoreXaI/Revival-OS/actions/runs/50402511474) ha superato 198 test su Ubuntu (4 esclusi) e 186 su Windows (16 esclusi). Su Windows ha installato, avviato e disinstallato il programma. Su Ubuntu ha verificato l’applicazione congelata e prodotto il DEB. Il collaudo desktop non copre il ciclo completo di aggiornamento sul NAS fisico.

@@ -74,6 +74,7 @@ def test_desktop(tmp_path, monkeypatch):
         {
             "activity": {
                 "status": "running",
+                "job": "raid-check",
                 "signal": "maintenance",
                 "sample_age": 30,
                 "check_kib_s": 8192,
@@ -84,7 +85,12 @@ def test_desktop(tmp_path, monkeypatch):
                         "overdue": True,
                         "percent": 42,
                         "last_verified": "mismatch",
-                    }
+                    },
+                    {
+                        "job": "smart-short",
+                        "state": "pending",
+                        "next_event": 1797400000,
+                    },
                 ],
             }
         },
@@ -95,7 +101,31 @@ def test_desktop(tmp_path, monkeypatch):
     assert "RAID check · Running 42% · overdue" in activity.property("text")
     assert "last verified result mismatch" in activity.property("text")
     assert "8192 KiB/s" in activity.property("text")
+    assert "Managed by Linux" in activity.property("text")
+    assert "Pending · RAID check running · reconsider from" in activity.property("text")
     shot("activity")
+    bridge.finished.emit(
+        "resident",
+        {
+            "activity": {
+                "status": "deferred",
+                "reason": "storage_protection",
+                "jobs": [
+                    {"job": "smart-long", "state": "observing", "smart_passed": 1}
+                ],
+                "sample_expired": True,
+                "sample_age": 480,
+            }
+        },
+        "",
+    )
+    assert "Expired sample" in activity.property("text")
+    assert "drives checked 1/2" in activity.property("text")
+    win.setProperty("en", False)
+    assert "Campione scaduto" in activity.property("text")
+    assert "lettura completata" in win.property("status")
+    assert "protezione storage attiva" in activity.property("text")
+    win.setProperty("en", True)
     win.setProperty("offline", True)
     assert not activity.property("visible") and not read.property("visible")
     win.setProperty("offline", False)
@@ -120,12 +150,23 @@ def test_desktop(tmp_path, monkeypatch):
     declared = win.findChild(QObject, "declaredWork")
     assert declared.property("visible") and not read.property("visible")
     assert "service ordinary · scanner background" in declared.property("text")
+    assert "accepted by the NAS" in declared.property("text")
+    assert "has not been verified" in declared.property("text")
     win.setProperty("en", False)
     assert "servizio ordinario · scanner in background" in declared.property("text")
+    assert "Effetto sui processi non verificato" in declared.property("text")
+    assert "Verificato." in win.property("status")
     shot("declared-work")
     win.setProperty("demo", True)
     win.setProperty("demo", False)
     assert not declared.property("visible")
+    bridge.finished.emit(
+        "resident",
+        {"app": {"name": "Legacy", "version": "1", "abi": "arm"}, "sha256": "b" * 64},
+        "",
+    )
+    assert "eredita la priorità" in declared.property("text")
+    assert "scanner" not in declared.property("text")
     win.setProperty("device", {})
     win.go(5)
     easy = win.findChild(QObject, "quickWizard")

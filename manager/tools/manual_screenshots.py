@@ -47,7 +47,8 @@ def capture(app, temp, english, workloads_only=False):
         goto(3)
         panel = window.findChild(QObject, "residentPanel")
         bridge.finished.emit("resident", {"activity": {
-            "status": "running", "signal": "maintenance", "sample_age": 30, "check_kib_s": 19456,
+            "status": "running", "job": "raid-check", "signal": "maintenance",
+            "md_action": "check", "sample_age": 30, "check_kib_s": 19456,
             "jobs": [
                 {"job": "smart-short", "state": "scheduled", "next_event": 1797645600},
                 {"job": "smart-long", "state": "pending", "reason": "busy"},
@@ -60,7 +61,7 @@ def capture(app, temp, english, workloads_only=False):
         panel.clearReview()
         bridge.finished.emit("resident", {"app": {
             "id": "media", "name": "Revival Media", "version": "1.1.0", "abi": "armv5",
-            "current_version": "1.0.0",
+            "current_version": "1.0.0", "profile": "readymedia-v1",
             "declared_work": {"default": "ordinary", "workloads": {"scanner": "background"}},
         }, "sha256": "a" * 64}, "")
         assert window.findChild(QObject, "declaredWork").property("visible")

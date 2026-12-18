@@ -36,12 +36,14 @@ class DeclaredWork:
     workloads: dict[str, WorkClass]
 
     @classmethod
-    def parse(cls, app_id: str, data: object) -> "DeclaredWork":
-        require(app_id in ("amule", "media"))
+    def parse(cls, profile: str, data: object) -> "DeclaredWork":
+        require(profile in ("amule-headless-v1", "readymedia-v1"))
         require(isinstance(data, dict) and data.keys() == {"default", "workloads"})
         hints = data["workloads"]
         require(isinstance(hints, dict))
-        require(not hints or (app_id == "media" and hints.keys() == {"scanner"}))
+        require(
+            not hints or (profile == "readymedia-v1" and hints.keys() == {"scanner"})
+        )
         try:
             base = WorkClass(data["default"])
             workers = {key: WorkClass(value) for key, value in hints.items()}
@@ -57,6 +59,7 @@ class MaintenanceJob:
     state: str
     overdue: bool
     percent: int | None
+    smart_passed: int | None
     last_verified: str | None
     reason: str | None
     next_event: int | None
@@ -65,9 +68,13 @@ class MaintenanceJob:
 @dataclass(frozen=True)
 class Activity:
     status: str | None
+    job: str | None
+    reason: str | None
     jobs: list[MaintenanceJob]
     signal: str | None
     sample_age: int | None
+    sample_expired: bool
+    md_action: str | None
     check_kib_s: int | None
 
 
@@ -83,9 +90,47 @@ def schedule_time(value):
     return value if type(value) is int and 0 < value <= 253402300799 else None
 
 
-def maintenance_jobs(rows) -> list[MaintenanceJob]:
+JOBS = ("smart-short", "smart-long", "raid-check")
+
+
+def maintenance_reason(value):
+    reasons = (
+        "standby",
+        "busy",
+        "network",
+        "load",
+        "storage_lock",
+        "storage_protection",
+        "protection_pending",
+        "storage_layout",
+        "disk_stalled",
+        "settling",
+        "retry_daily",
+        "retry_cooldown",
+        "retry_exhausted",
+        "identity",
+        "clock",
+        "policy",
+        "policy_changed",
+        "state",
+        "unsupported",
+        "readonly",
+        "raid_checkpoint",
+        "raid_unconfirmed",
+        "sysfs_access",
+        "sysfs_restore",
+        "stopping",
+        "slow_smart",
+        "disk_stats",
+        "mismatch",
+        "failed",
+    )
+    return value if value in reasons else None
+
+
+def maintenance_jobs(rows, active_job) -> list[MaintenanceJob]:
     jobs = []
-    remaining = ["smart-short", "smart-long", "raid-check"]
+    remaining = list(JOBS)
     if not isinstance(rows, list) or len(rows) > len(remaining):
         return []
     for row in rows:
@@ -93,6 +138,8 @@ def maintenance_jobs(rows) -> list[MaintenanceJob]:
             return []
         remaining.remove(row["job"])
         state = row.get("state")
+        if state == "running" and active_job != row["job"]:
+            state = "observing"
         if state not in (
             "disabled",
             "scheduled",
@@ -105,49 +152,35 @@ def maintenance_jobs(rows) -> list[MaintenanceJob]:
             continue
         verified = row.get("last_verified")
         result = verified.get("result") if isinstance(verified, dict) else None
-        reason = row.get("reason")
-        wait_reasons = (
-            "standby",
-            "busy",
-            "network",
-            "load",
-            "storage_lock",
-            "storage_protection",
-            "protection_pending",
-            "storage_layout",
-            "disk_stalled",
-            "settling",
-            "retry_daily",
-            "retry_cooldown",
-        )
         next_event = None
         if state == "scheduled":
             next_event = schedule_time(row.get("next_appointment"))
         elif state in ("pending", "retry_wait"):
             next_event = schedule_time(row.get("next_retry"))
         progress = row.get("progress")
-        percent = None
-        if (
-            isinstance(progress, dict)
-            and state == "running"
-            and row["job"] == "raid-check"
-        ):
+        percent = smart_passed = None
+        if isinstance(progress, dict) and state in ("running", "observing"):
             done, total = progress.get("completed"), progress.get("total")
             if (
                 type(done) is int
                 and type(total) is int
-                and 0 <= done <= total
+                and 0 <= done <= total < 2**53
                 and total > 0
             ):
-                percent = done * 100 // total
+                if row["job"] == "raid-check":
+                    if state == "running":
+                        percent = done * 100 // total
+                elif total == 2:
+                    smart_passed = done
         jobs.append(
             MaintenanceJob(
                 row["job"],
                 state,
                 row.get("overdue") is True,
                 percent,
+                smart_passed,
                 result if result in ("passed", "failed", "mismatch") else None,
-                reason if reason in wait_reasons else None,
+                maintenance_reason(row.get("reason")),
                 next_event,
             )
         )
@@ -161,14 +194,20 @@ def activity(data: dict) -> Activity:
     status = schedule.get("status") if version_one(schedule) else None
     if status not in ("idle", "disabled", "deferred", "running", "error", "missed"):
         status = None
-    jobs = maintenance_jobs(schedule.get("jobs")) if status else []
-    signal = age = speed = None
+    job = schedule.get("job") if status and schedule.get("job") in JOBS else None
+    reason = maintenance_reason(schedule.get("reason")) if status else None
+    active_job = job if status == "running" else None
+    jobs = maintenance_jobs(schedule.get("jobs"), active_job) if status else []
+    signal = age = speed = md_action = None
+    expired = False
     work = data.get("storage_workload")
     now = data.get("uptime_seconds")
     if version_one(work) and type(now) in (int, float) and 0 <= now <= 4294967295:
         stamp = work.get("uptime_s")
-        if type(stamp) is int and 0 <= stamp <= now <= stamp + 330:
+        if type(stamp) is int and 0 <= stamp <= now:
             age = int(now - stamp)
+            expired = now - stamp > 330
+        if age is not None and not expired:
             if work.get("signal") in (
                 "quiet",
                 "cpu",
@@ -178,16 +217,23 @@ def activity(data: dict) -> Activity:
                 "maintenance",
             ):
                 signal = work["signal"]
+            if work.get("md_action") in (
+                "check",
+                "repair",
+                "recover",
+                "resync",
+                "reshape",
+            ):
+                md_action = work["md_action"]
             rate = work.get("md_speed_kib_s")
             if (
-                status == "running"
-                and schedule.get("job") == "raid-check"
-                and work.get("md_action") == "check"
+                active_job == "raid-check"
+                and md_action == "check"
                 and type(rate) is int
-                and 0 < rate <= 1048576
+                and 0 <= rate <= 1048576
             ):
                 speed = rate
-    return Activity(status, jobs, signal, age, speed)
+    return Activity(status, job, reason, jobs, signal, age, expired, md_action, speed)
 
 
 class _LegacyTelemetry(Exception):
@@ -284,8 +330,9 @@ def package(client, action, path, review):
         and info["version"]
     )
     if "declared_work" in app:
+        info["profile"] = app.get("profile")
         info["declared_work"] = asdict(
-            DeclaredWork.parse(info["id"], app["declared_work"])
+            DeclaredWork.parse(info["profile"], app["declared_work"])
         )
     result = {
         "sha256": digest,

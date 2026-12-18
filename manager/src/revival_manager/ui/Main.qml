@@ -88,7 +88,15 @@ ApplicationWindow {
             failed = error !== "";
             if (op === "resident") {
                 if (!error && result.activity) {
-                    win.status = t("Attività NAS · lettura completata", "NAS activity · snapshot received");
+                    win.status = Qt.binding(() => t("Attività NAS · lettura completata", "NAS activity · snapshot received"));
+                    return;
+                }
+                if (!error && result.app) {
+                    const title = result.app.name + " · " + result.app.version + " · ";
+                    const installed = !!result.installed;
+                    win.status = Qt.binding(() => title + (installed
+                        ? t("Installato. Controlla il servizio.", "Installed. Check service.")
+                        : t("Verificato. Controlla i dati prima di installare.", "Verified. Review before installing.")));
                     return;
                 }
                 const hints = {
@@ -97,7 +105,7 @@ ApplicationWindow {
                     NAS_SPACE: t("Spazio insufficiente sul NAS.", "Not enough free space on the NAS."),
                     NAS_CHANGED: t("Dati cambiati. Ripeti la verifica.", "Inputs changed. Verify again.")
                 };
-                win.status = error ? error + " · " + (hints[error] || t("Controlla lo stato nella dashboard prima di riprovare.", "Check dashboard status before retrying.")) : result.app ? result.app.name + " · " + result.app.version + " · " + (result.installed ? t("Installato. Controlla il servizio.", "Installed. Check service.") : t("Verificato. Controlla i dati prima di installare.", "Verified. Review before installing.")) : t("Stato aggiornamento sul NAS · ", "NAS update status · ") + result.phase;
+                win.status = error ? error + " · " + (hints[error] || t("Controlla lo stato nella dashboard prima di riprovare.", "Check dashboard status before retrying.")) : t("Stato aggiornamento sul NAS · ", "NAS update status · ") + result.phase;
                 return;
             }
             if (op === "quick")
@@ -932,11 +940,11 @@ ApplicationWindow {
         }
         function declarationText(work) {
             if (!work)
-                return t("Priorità non dichiarata dal pacchetto o non riportata dal NAS.", "The package or NAS provided no priority declaration.");
+                return t("Priorità non dichiarata o non riportata dal NAS. Con lo schema 1 il servizio eredita la priorità di avvio.", "No priority declaration reported. Schema 1 services inherit their launch priority.");
             const scanner = work.workloads.scanner;
-            return t("Priorità dichiarata · servizio ", "Declared priority · service ") + workLabel(work.default)
+            return t("Richiesta di priorità firmata e ammessa dal NAS · servizio ", "Signed priority request accepted by the NAS · service ") + workLabel(work.default)
                 + (scanner ? " · scanner " + workLabel(scanner) : "")
-                + "\n" + t("Il NAS decide come applicarla.", "The NAS determines how to apply it.");
+                + "\n" + t("Effetto sui processi non verificato.", "Process priority has not been verified.");
         }
         function activityText(snapshot) {
             const states = {
@@ -953,11 +961,16 @@ ApplicationWindow {
                 mixed: t("Carico su più risorse", "Multiple resources busy"), maintenance: t("Attività RAID", "RAID activity")
             };
             const jobs = {"smart-short": t("SMART breve", "Short SMART"), "smart-long": t("SMART esteso", "Extended SMART"), "raid-check": t("Verifica RAID", "RAID check")};
+            const actions = {
+                check: t("Verifica", "Check"), repair: t("Riparazione", "Repair"),
+                recover: t("Ricostruzione", "Recovery"), resync: t("Risincronizzazione", "Resync"),
+                reshape: t("Riconfigurazione", "Reshape")
+            };
             const results = {passed: t("riuscito", "passed"), failed: t("fallito", "failed"), mismatch: t("discrepanze", "mismatch")};
             const reasons = {
                 standby: t("dischi in standby", "drives in standby"),
                 busy: t("storage occupato", "storage busy"),
-                network: t("traffico di rete elevato", "high network load"),
+                network: t("traffico elevato o contatori in aggiornamento", "high network load or counters updating"),
                 load: t("carico di sistema elevato", "high system load"),
                 storage_lock: t("accesso allo storage in attesa", "awaiting storage access"),
                 storage_protection: t("protezione storage attiva", "storage protection active"),
@@ -966,20 +979,47 @@ ApplicationWindow {
                 disk_stalled: t("I/O senza avanzamento", "I/O not progressing"),
                 settling: t("attesa di un secondo campione", "awaiting a second sample"),
                 retry_daily: t("riprova giornaliera", "daily retry"),
-                retry_cooldown: t("riprova differita", "retry delayed")
+                retry_cooldown: t("riprova differita", "retry delayed"),
+                retry_exhausted: t("tentativi esauriti", "no retries left"),
+                identity: t("identità dei dischi da verificare", "drive identity needs verification"),
+                clock: t("orario da verificare", "clock needs verification"),
+                policy: t("pianificazione non valida", "invalid schedule"),
+                policy_changed: t("pianificazione aggiornata", "schedule updated"),
+                state: t("stato storage non disponibile", "storage status unavailable"),
+                unsupported: t("test non supportato", "unsupported test"),
+                readonly: t("scrittura non verificata", "write access unverified"),
+                raid_checkpoint: t("punto di ripresa RAID attivo", "RAID checkpoint active"),
+                raid_unconfirmed: t("verifica Linux MD da confermare", "Linux MD check unconfirmed"),
+                sysfs_access: t("comando RAID non disponibile", "RAID command unavailable"),
+                sysfs_restore: t("ripristino protezioni da verificare", "verify protection restoration"),
+                stopping: t("spegnimento in corso", "shutting down"),
+                slow_smart: t("test SMART oltre la durata prevista", "SMART test taking longer than expected"),
+                disk_stats: t("contatori I/O non verificabili", "I/O counters unverified"),
+                mismatch: t("discrepanze rilevate", "mismatch detected"),
+                failed: t("controllo fallito", "check failed")
             };
-            const lines = [t("Manutenzione · ", "Maintenance · ") + (states[snapshot.status] || t("Dati assenti", "Unavailable"))];
+            const active = snapshot.status === "running" ? jobs[snapshot.job] : "";
+            const listed = snapshot.jobs.some(row => row.job === snapshot.job);
+            const lines = [(!listed && jobs[snapshot.job] || t("Manutenzione", "Maintenance")) + " · "
+                + (states[snapshot.status] || t("Dati assenti", "Unavailable"))
+                + (reasons[snapshot.reason] ? " · " + reasons[snapshot.reason] : "")
+                + (active && snapshot.job === "raid-check" ? t(" · Gestione automatica Linux", " · Managed by Linux") : "")];
             for (const row of snapshot.jobs) {
                 lines.push(jobs[row.job] + " · " + states[row.state]
                     + (Number.isInteger(row.percent) ? " " + row.percent + "%" : "")
+                    + (Number.isInteger(row.smart_passed) ? t(" · dischi controllati ", " · drives checked ") + row.smart_passed + "/2" : "")
+                    + (row.state === "pending" && active && row.job !== snapshot.job ? " · " + active + t(" in corso", " running") : "")
                     + (row.overdue ? t(" · in ritardo", " · overdue") : "")
                     + (reasons[row.reason] ? " · " + reasons[row.reason] : "")
                     + (Number.isInteger(row.next_event) && row.next_event > 0
-                        ? " · " + new Date(row.next_event * 1000).toISOString().slice(0, 16).replace("T", " ") + " UTC" : "")
+                        ? (row.state === "scheduled" ? t(" · appuntamento ", " · scheduled for ") : t(" · rivalutazione da ", " · reconsider from "))
+                            + new Date(row.next_event * 1000).toISOString().slice(0, 16).replace("T", " ") + " UTC" : "")
                     + (row.last_verified ? t(" · ultimo esito verificato ", " · last verified result ") + results[row.last_verified] : ""));
             }
-            lines.push((signals[snapshot.signal] || t("Carico non disponibile", "Load unavailable"))
-                + (snapshot.check_kib_s ? " · " + snapshot.check_kib_s + " KiB/s" : "")
+            lines.push((snapshot.sample_expired ? t("Campione scaduto", "Expired sample")
+                : signals[snapshot.signal] || t("Carico non disponibile", "Load unavailable"))
+                + (actions[snapshot.md_action] ? " · " + actions[snapshot.md_action] : "")
+                + (Number.isInteger(snapshot.check_kib_s) ? " · " + snapshot.check_kib_s + " KiB/s" : "")
                 + (Number.isInteger(snapshot.sample_age) ? t(" · età alla lettura ", " · age at retrieval ") + snapshot.sample_age + " s" : ""));
             return lines.join("\n");
         }

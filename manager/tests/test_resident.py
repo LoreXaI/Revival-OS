@@ -56,6 +56,7 @@ def nas():
     return {
         "app": {
             "id": "amule",
+            "profile": "amule-headless-v1",
             "name": "aMule",
             "abi": "arm",
             "version": "2.0",
@@ -247,10 +248,11 @@ def test_staging_never_arms_or_reboots(local):
     assert log[2:] == ["login", "begin", "chunk", "chunk", "chunk", "verify", "logout"]
 
 
-def test_review_declared_work_again_before_install(local, nas):
+@pytest.mark.parametrize("identity", ["media", "new-fixture"])
+def test_review_declared_work_again_before_install(local, nas, identity):
     journal, params, log = local
     work = {"default": "ordinary", "workloads": {"scanner": "background"}}
-    nas["app"].update(id="media", name="Media", declared_work=work)
+    nas["app"].update(id=identity, profile="readymedia-v1", declared_work=work)
     review = perform(journal, "resident", params)
     assert review["app"]["declared_work"] == work
     install = dict(params, action="install", review=json.loads(json.dumps(review)))
@@ -260,6 +262,26 @@ def test_review_declared_work_again_before_install(local, nas):
     assert "install" not in log and log[-1] == "logout"
     nas["app"]["declared_work"] = work
     assert perform(journal, "resident", install)["installed"]
+
+
+@pytest.mark.parametrize("profile", [None, "unknown"])
+def test_unknown_profile_cannot_request_work(local, nas, profile):
+    journal, params, log = local
+    work = {"default": "ordinary", "workloads": {}}
+    nas["app"].update(profile=profile, declared_work=work)
+    with pytest.raises(ValueError, match="NAS_PROTOCOL"):
+        perform(journal, "resident", params)
+    assert log == ["login", "inspect", "logout"]
+
+
+def test_review_binds_profile_even_when_class_is_unchanged(local, nas):
+    journal, params, log = local
+    nas["app"].update(declared_work={"default": "background", "workloads": {}})
+    review = perform(journal, "resident", params)
+    nas["app"]["profile"] = "readymedia-v1"
+    with pytest.raises(ValueError, match="NAS_CHANGED"):
+        perform(journal, "resident", dict(params, action="install", review=review))
+    assert "install" not in log and log[-1] == "logout"
 
 
 @pytest.mark.parametrize(
@@ -288,12 +310,15 @@ def test_activity_read_only(local):
     assert log == ["login", "/api/telemetry?workload=1", "logout"]
     assert result["activity"] == {
         "status": "running",
+        "job": "raid-check",
+        "reason": None,
         "jobs": [
             {
                 "job": "raid-check",
                 "state": "running",
                 "overdue": True,
                 "percent": 42,
+                "smart_passed": None,
                 "last_verified": "mismatch",
                 "reason": None,
                 "next_event": None,
@@ -303,6 +328,7 @@ def test_activity_read_only(local):
                 "state": "retry_wait",
                 "overdue": False,
                 "percent": None,
+                "smart_passed": None,
                 "last_verified": None,
                 "reason": "retry_daily",
                 "next_event": 1797400000,
@@ -310,6 +336,8 @@ def test_activity_read_only(local):
         ],
         "signal": "maintenance",
         "sample_age": 330,
+        "sample_expired": False,
+        "md_action": "check",
         "check_kib_s": 8192,
     }
     for path in journal.root.rglob("*"):
@@ -338,13 +366,51 @@ def test_no_activity_retry_on_error(local, nas, status):
     assert log == ["login", resident.WORKLOAD, "logout"]
 
 
-@pytest.mark.parametrize("stamp", [169, 501, False, None, "170"])
+@pytest.mark.parametrize("stamp", [-1, 501, False, None, "170"])
 def test_unusable_sample_preserves_job(nas, stamp):
     data = nas["telemetry"]
     data["storage_workload"]["uptime_s"] = stamp
     view = resident.activity(data)
     assert view.signal is view.sample_age is view.check_kib_s is None
     assert view.jobs[0].percent == 42
+
+
+@pytest.mark.parametrize("uptime", [500.01, 501, 650])
+def test_expired_sample_has_only_age(nas, uptime):
+    data = nas["telemetry"]
+    data["uptime_seconds"] = uptime
+    view = resident.activity(data)
+    assert view.sample_expired and view.sample_age == int(uptime - 170)
+    assert view.md_action is view.signal is view.check_kib_s is None
+    assert view.jobs[0].percent == 42
+
+
+@pytest.mark.parametrize("work", [None, {}, {"schema": 1, "uptime_s": 499}])
+def test_missing_or_partial_sample_preserves_decision(nas, work):
+    data = nas["telemetry"]
+    data["storage_workload"] = work
+    schedule = data["storage_maintenance"]
+    schedule.update(status="deferred", reason="storage_protection")
+    schedule["jobs"][1].update(
+        reason="do-not-export", state="observing", progress={"completed": 0, "total": 2}
+    )
+    view = resident.activity(data)
+    assert view.signal is view.check_kib_s is None and not view.sample_expired
+    assert view.reason == "storage_protection"
+    assert view.jobs[0].state == "observing" and view.jobs[0].percent is None
+    assert view.jobs[1].reason is None and view.jobs[1].smart_passed == 0
+    assert "do-not-export" not in repr(view)
+
+
+def test_zero_is_an_observation(nas):
+    data = nas["telemetry"]
+    work = data["storage_workload"]
+    work.update(md_speed_kib_s=0, signal="other")
+    assert resident.activity(data).check_kib_s == 0
+    work.update(md_speed_kib_s=False)
+    assert resident.activity(data).check_kib_s is None
+    work.update(md_speed_kib_s=1048577)
+    assert resident.activity(data).check_kib_s is None
 
 
 def test_no_misleading_speed_or_progress(nas):
