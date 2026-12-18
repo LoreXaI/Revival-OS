@@ -1,8 +1,12 @@
 #!/bin/sh
 # Native Ubuntu package. Keep Qt, crypto, Python and their updates with the OS.
 set -eu
-d=$(mktemp -d)
-trap 'rm -rf "$d"' EXIT
+# The staging tree is private. Installed package directories must be readable
+# by ordinary users even when the caller uses a restrictive umask.
+umask 022
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+d=$work/package
 pkg="$d/usr/lib/revival-manager"
 doc="$d/usr/share/doc/revival-manager"
 mkdir -p "$d/DEBIAN" "$pkg" "$doc" "$d/usr/bin" "$d/usr/share/applications" dist
@@ -24,6 +28,7 @@ for name in ("tuf","jsonschema"):
         shutil.copyfile(dist.locate_file(file),destination)
 PY
 find "$pkg" -type d -name __pycache__ -prune -exec rm -rf {} +
+chmod -R u=rwX,go=rX "$pkg" "$doc"
 cat > "$d/usr/bin/revival-manager" <<'EOF'
 #!/usr/bin/python3 -I
 import sys
