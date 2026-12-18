@@ -55,6 +55,10 @@ def fixture(work, args):
     with image.open("xb") as file:
         file.truncate(128 * 1024**2)
     subprocess.run(["mkfs.ext4", "-q", "-F", "-d", source, image], check=True)
+    if args.fixture_trust:
+        for field in ("uid", "gid"):
+            subprocess.run(["debugfs", "-w", "-R", f"set_inode_field /trust.pem {field} 0", image],
+                           capture_output=True, check=True)
     return image
 
 
