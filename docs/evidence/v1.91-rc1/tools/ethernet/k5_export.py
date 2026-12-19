@@ -269,7 +269,7 @@ CASE_FIELDS = (
     'counter_busy_ns counter_first_span_ns counter_last_span_ns '
     'eth_first_send_ns eth_first_reply_ns eth_last_send_ns eth_last_reply_ns '
     'eth_first_uptime_ns eth_last_uptime_ns smb_post_cutoff_bytes negotiated_read_bytes '
-    'pending_requests first_read_ns max_read_gap_ns irq_cesa'
+    'pending_requests first_read_ns max_read_gap_ns'
 ).split()
 
 
@@ -318,7 +318,7 @@ def window(ref, src, synthetic=False):
         return reasons(row, 'synthetic')
     cpu_unusable = src.get('counter_busy_ns') is not None and row['cpu_ns'] is None
     return reasons(row, provider='no_per_pdu_attribution',
-                   irq_cesa='no_vector', worker_cpu_ns='no_worker_coverage',
+                   worker_cpu_ns='no_worker_coverage',
                    cpu_ns='ticks_exceed_interval' if cpu_unusable else 'not_measured',
                    nfs_offer_Bps='uncapped' if offer == 0 else 'not_measured')
 
@@ -387,7 +387,7 @@ def fields(row, fixed, numeric):
             check(type(row[key]) is bool, 'expected a boolean')
     allowed = {'not_measured', 'no_per_pdu_attribution', 'uncapped', 'no_pair', 'ambiguous',
                'socket_replaced', 'counter_regression', 'missing_tcp_counters',
-               'ticks_exceed_interval', 'no_vector', 'no_worker_coverage'}
+               'ticks_exceed_interval', 'no_worker_coverage'}
     missing = {key for key, value in row.items() if value is None and key != 'stop_reason'}
     check(set(row['missing_reason']) == missing
           and set(row['missing_reason'].values()) <= allowed, 'invalid missing reason')
@@ -419,7 +419,7 @@ def validate_window(w, acquired):
         check(STOPS.get(w['stop_reason']) == w['status'], 'failure without reason')
     check(w['md_state'] in (None, 'idle', 'check') and w['provider'] is None, 'attribution')
     if w['irq'] is not None:
-        check(isinstance(w['irq'], dict) and set(w['irq']) == {'30', '35'}, 'unexpected IRQ')
+        check(isinstance(w['irq'], dict) and set(w['irq']) == {'30', '35', '37'}, 'unexpected IRQ')
     for key, value in (w['irq'] or {}).items():
         check(re.fullmatch('[0-9]{1,3}', key), 'IRQ vector')
         count(value)
@@ -436,7 +436,7 @@ def validate_window(w, acquired):
     counter_ns = interval(w, 'counter_')
     if acquired:
         check(w['percentile_method'] == 'nearest_rank', 'dashboard method')
-        check(w['irq_cesa'] is None and w['worker_cpu_ns'] is None, 'unobserved attribution')
+        check(w['worker_cpu_ns'] is None, 'unobserved attribution')
         check(w['smb_status'] in SMB_STATES | {None}, 'unrecognized transport status')
     if acquired and w['status'] == 'success':
         check(w['smb_status'] in ('complete', 'bench_cutoff'), 'SMB process status')

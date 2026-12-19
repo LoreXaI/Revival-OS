@@ -30,9 +30,10 @@ def dashboard(samples, start, end):
 def endpoints(phase, events):
     before, after = phase['before'], phase['after']
     result = k.counters(before, after)
-    # B1 checked a single matching storage vector for this boot (7042).
+    # This boot has a unique storage vector (7042) and crypto vector (CESA).
     result['irq'] = {'30': result.pop('irq_eth'),
-                     '35': k.delta(before['irq']['storage'], after['irq']['storage'])}
+                     '35': k.delta(before['irq']['storage'], after['irq']['storage']),
+                     '37': k.delta(before['irq']['cesa'], after['irq']['cesa'])}
     result['counter_busy_ns'] = result['cpu_ns']
     if result['cpu_ns'] > result['counter_end_ns'] - result['counter_start_ns']:
         result['cpu_ns'] = None

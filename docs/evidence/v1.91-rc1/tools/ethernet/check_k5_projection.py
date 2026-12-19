@@ -24,6 +24,8 @@ def verify(path):
         check(run_id == row['run_id'] == run['run_id'], 'run reference')
         for field in ('status', 'stop_reason', 'coverage_ns'):
             check(run[field] == w[field], 'run outcome changed')
+        for vector, value in (w['irq'] or {}).items():
+            check(row['raw_deltas'].get('irq_' + vector) == value, 'lost IRQ vector')
         check(row['sample_counts'].get('dashboard') == w['dashboard_count'], 'dashboard count')
         check(row['percentile_method'] == 'nearest_rank', 'dashboard method')
         for metric in ('dashboard_p95_ns', 'dashboard_p99_ns'):
