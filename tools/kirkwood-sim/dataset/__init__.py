@@ -9,6 +9,9 @@ from .rules import (DEFS, SCHEMA, TABLES, audit, check, check_splits, counter_de
 from .views import comparisons, local_rows, static_rows, units
 
 
+SUPPLEMENTS = {"matrix.tsv", "timeline.jsonl"}
+
+
 def lines(rows):
     return "".join(encode(row) + "\n" for row in rows).encode()
 
@@ -90,7 +93,7 @@ class Campaign:
         self._splits = plan
         return plan.copy()
 
-    def write(self, path, *, git_sha, dirty, source_refs, license, generated_utc=None):
+    def write(self, path, *, git_sha, dirty, source_refs, license, generated_utc=None, supplements=None):
         self.freeze()
         # Canonicalize JSON-compatible inputs (tuples, integer histogram bins).
         data = decode(encode(self.data))
@@ -99,6 +102,9 @@ class Campaign:
             rows.sort(key=encode)
         files = {f"{k}.jsonl": lines(data[k]) for k in TABLES}
         files["comparisons.tsv"] = comparisons(data)
+        if supplements:
+            check(supplements.keys() == SUPPLEMENTS, "unknown campaign supplement")
+            files.update(supplements)
         now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         manifest = build_manifest(data, files, git_sha=git_sha, dirty=dirty, source_refs=source_refs,
                                   license=license, generated_utc=generated_utc or now)
@@ -116,6 +122,8 @@ def _load(path):
     schema(manifest, DEFS["manifest"], "manifest")
     files = {name: (src / name).read_bytes() for name in
              [*(f"{k}.jsonl" for k in TABLES), "comparisons.tsv"]}
+    if SUPPLEMENTS.intersection(manifest["file_hashes"]):
+        files.update({name:(src/name).read_bytes() for name in sorted(SUPPLEMENTS)})
     check(hashes(files) == manifest["file_hashes"], "file hashes")
     data = {k: [decode(line) for line in files[f"{k}.jsonl"].splitlines()] for k in TABLES}
     audit(data)

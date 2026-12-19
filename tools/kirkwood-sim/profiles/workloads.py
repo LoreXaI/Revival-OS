@@ -30,3 +30,7 @@ def arrivals(network, disk, seed, mask="all"):
 
 def shifted(offset):
     return sorted([(0, "tx", 32), (3000, "app", 128), (offset, "sata", 0)])
+
+
+def seed_for(split, base):
+    return {"train":0,"validation":100,"test":200}[split] + base
