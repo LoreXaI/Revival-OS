@@ -14,6 +14,16 @@ Il TS-419P+ dispone di due controller SATA. Sulla r4 osservata, **tutte e quattr
 
 I numeri ATA non identificano la posizione fisica dei vassoi. Il cablaggio delle prese eSATA resta da verificare. Nei due Device Tree controllati offline, i gruppi di pin della seconda Ethernet e del SATA integrato si sovrappongono su MPP20–23. Cambiare l’assegnazione potrebbe compromettere la rete. Il conflitto riguarda il controller integrato e lascia operativo il percorso PCIe del RAID.
 
+## SATA-01 · recuperare le eSATA preservando le due LAN
+
+**La patch è compilata e verificata offline.** Sul solo Device Tree TS419 con 6282, il controller SATA smette di richiedere i gruppi di pin ausiliari in conflitto con GE1. La rete conserva MPP20–23. Anche i due ponti PCIe e le protezioni della flash restano invariati. Debian ha risolto un conflitto analogo sul P II assegnando i segnali di attività a MPP15–16. Per questa prima prova sul P+ lasciamo invariata la configurazione di quei due pin.
+
+Il confronto con una copia storica del kernel del NAS ha confermato il Device Tree di partenza dopo la sostituzione dei due MAC con indirizzi sintetici. Il DTB LCD sperimentale misura 11.620 byte, 72 in meno del riferimento. La revisione indipendente e il test di inversione confermano che la differenza riguarda la selezione dei pin SATA.
+
+Per dichiarare recuperate le eSATA occorre verificare fisicamente ogni presa con un disco dedicato, seguire il percorso fino al controller e trasferire dati verificati. La qualifica comprende entrambe le LAN, insieme e separatamente, le quattro baie, i LED e il ritorno alla r4. I dischi di produzione restano scollegati. Il firmware di recupero non protegge i dati dei dischi.
+
+[Studio della scheda e precedenti Debian](https://github.com/LoreXaI/Revival-OS/blob/56bb486a7326969ef323299769ba5337a6293c44/docs/evidence/v1.91-rc1/sata-mv/board-research.md) · [Patch e controllo del DTB](https://github.com/LoreXaI/Revival-OS/blob/56bb486a7326969ef323299769ba5337a6293c44/kernel/experiments/sata-mv/README.md) · [Piano di banco e controlli di ritorno](https://github.com/LoreXaI/Revival-OS/blob/56bb486a7326969ef323299769ba5337a6293c44/docs/evidence/v1.91-rc1/sata-mv/phase2.md)
+
 ## Quanto lavoro segnalano gli interrupt
 
 Il controller trasferisce i dati via DMA. Linux MD gestisce il RAID e verifica il contenuto dei dischi. Sul singolo core del NAS le notifiche dei completamenti competono con la rete e con i servizi. La r4 usa le soglie di aggregazione degli interrupt SATA a zero.
@@ -30,8 +40,12 @@ Le cinque finestre combinano SSH, NFS, video e telemetria. I tassi usano la dura
 
 Aggregare più completamenti può ridurre le interruzioni se i dischi terminano le richieste a breve distanza. Se arrivano distanziate, il primo completamento può attendere il timer senza alcun risparmio. Le misure disponibili non distinguono le due distribuzioni. La prossima verifica utile riguarda la distanza fra i completamenti e il tempo trascorso nell’handler durante un check.
 
-Lo studio ha usato dati già raccolti, un inventario passivo e prove offline. Nessun parametro è stato cambiato sul NAS.
+La sonda temporanea **SATA-00** è stata compilata separatamente per ARM. Una seconda compilazione ha riprodotto il modulo byte per byte dopo aver uniformato con `-fmacro-prefix-map` il percorso del sorgente incorporato. La sonda misura il tempo di servizio nel driver, le risposte per lotto, la profondità all’invio dei comandi e gli arresti del motore EDMA. Più risposte servite insieme possono essere arrivate in istanti diversi. Le misure degli intervalli con interrupt disabilitati richiedono un profilo di tracciamento distinto.
 
-[Rapporto e test riproducibili](https://github.com/LoreXaI/Revival-OS/blob/5b35650ea1d5be628660923639ad40ae0a043814/docs/evidence/v1.91-rc1/sata-mv/README.md) · [Mappa dei controller](https://github.com/LoreXaI/Revival-OS/blob/5b35650ea1d5be628660923639ad40ae0a043814/docs/evidence/v1.91-rc1/sata-mv/hardware.md) · [Driver, NCQ e coalescenza](https://github.com/LoreXaI/Revival-OS/blob/5b35650ea1d5be628660923639ad40ae0a043814/docs/evidence/v1.91-rc1/sata-mv/driver.md) · [Storia upstream](https://github.com/LoreXaI/Revival-OS/blob/5b35650ea1d5be628660923639ad40ae0a043814/docs/evidence/v1.91-rc1/sata-mv/upstream.md) · [15 finestre fisiche](https://github.com/LoreXaI/Revival-OS/blob/5b35650ea1d5be628660923639ad40ae0a043814/docs/evidence/v1.91-rc1/sata-mv/r4-rates.tsv)
+Con gli stessi 7.072 I/O di una finestra r4, il modello prevede zero IRQ evitati con arrivi equidistanti e il 50% con coppie a distanza di 10 µs. Sono due scenari simulati. I profili da 2 a 4 I/O e da 50 a 250 µs attendono la verifica dei tempi reali. Il NAS mantiene le soglie originali 0/0.
+
+[Revisione del driver](https://github.com/LoreXaI/Revival-OS/blob/56bb486a7326969ef323299769ba5337a6293c44/docs/evidence/v1.91-rc1/sata-mv/driver-review.md) · [Profili A–E e riproduzione](https://github.com/LoreXaI/Revival-OS/blob/56bb486a7326969ef323299769ba5337a6293c44/docs/evidence/v1.91-rc1/sata-mv/performance/README.md) · [Misure r4 con CPU, IRQ e percentili](https://github.com/LoreXaI/Revival-OS/blob/56bb486a7326969ef323299769ba5337a6293c44/docs/evidence/v1.91-rc1/sata-mv/performance/observed.tsv) · [Prove sui file dedicati](https://github.com/LoreXaI/Revival-OS/blob/56bb486a7326969ef323299769ba5337a6293c44/docs/evidence/v1.91-rc1/sata-mv/fixture/README.md)
+
+[Rapporto e test riproducibili](https://github.com/LoreXaI/Revival-OS/blob/56bb486a7326969ef323299769ba5337a6293c44/docs/evidence/v1.91-rc1/sata-mv/README.md) · [Mappa dei controller](https://github.com/LoreXaI/Revival-OS/blob/56bb486a7326969ef323299769ba5337a6293c44/docs/evidence/v1.91-rc1/sata-mv/hardware.md) · [Driver, NCQ e coalescenza](https://github.com/LoreXaI/Revival-OS/blob/56bb486a7326969ef323299769ba5337a6293c44/docs/evidence/v1.91-rc1/sata-mv/driver.md) · [Storia upstream](https://github.com/LoreXaI/Revival-OS/blob/56bb486a7326969ef323299769ba5337a6293c44/docs/evidence/v1.91-rc1/sata-mv/upstream.md) · [15 finestre fisiche](https://github.com/LoreXaI/Revival-OS/blob/56bb486a7326969ef323299769ba5337a6293c44/docs/evidence/v1.91-rc1/sata-mv/r4-rates.tsv)
 
 [Kernel e driver](../architecture/kernel-maintenance.md) · [Storage e SMART](../domains/storage.md) · [Prestazioni](performance.md)
