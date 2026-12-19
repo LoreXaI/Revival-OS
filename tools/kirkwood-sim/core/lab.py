@@ -25,9 +25,11 @@ def percentile(values, p=95):
 
 
 class Machine:
+    clock_type = Clock
+
     def __init__(self, stage, credit=64, *, profile="mid", trace=False,
                  cpu_first=False, tx_usec=0, rx_usec=250, holes=0):
-        self.clock = Clock(trace=trace, cpu_first=cpu_first)
+        self.clock = self.clock_type(trace=trace, cpu_first=cpu_first)
         self.cost = costs(profile)
         self.mac = Mac(stage, credit, holes=holes)
         self.sata = Controller("pcie", 0, 0)
