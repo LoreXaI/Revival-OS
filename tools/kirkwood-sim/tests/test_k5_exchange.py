@@ -62,3 +62,53 @@ class Exchange(unittest.TestCase):
         self.d["poll"][0].update(ext_ns=[5000])
         with self.assertRaisesRegex(ValueError,"EXT before MAIN"):
             self.read()
+
+    def test_quality(self):
+        for field,value in (("coverage_ns",1000001),("read_max_bytes",0),("integrity",False)):
+            before=self.w[field]
+            self.w[field]=value
+            with self.assertRaises(ValueError):
+                self.read()
+            self.w[field]=before
+        self.d["windows"].append(dict(self.w,window_id="second"))
+        with self.assertRaisesRegex(ValueError,"overlapping"):
+            self.read()
+
+    def test_explicit_projection(self):
+        from adapters.import_k5 import project
+        from dataset import Campaign, audit
+        c=Campaign()
+        with self.assertRaisesRegex(ValueError,"physical projection only"):
+            project(c,self.m,self.w,"test")
+        self.m["source_kind"]="physical"
+        self.m["clock"]["app"]="different"
+        project(c,self.m,self.w,"test")
+        audit(c.data)
+        self.assertFalse(c.data["decisions"])
+        self.assertNotIn("cpu_ms_MiB",c.data["windows"][0]["metrics"])
+        self.assertEqual(c.data["windows"][0]["raw_deltas"]["counter_cpu_ns"],400000)
+        self.assertEqual(c.data["outcomes"][0]["useful_bytes"],4096)
+        self.w.update(coverage_ns=500000,window_id="w1")
+        project(c,self.m,self.w,"test")
+        audit(c.data)
+        self.assertEqual(c.data["runs"][1]["coverage_ns"],500000)
+        self.assertIsNone(c.data["windows"][1]["end_ns"])
+
+    def test_from_git_in_subdirectory(self):
+        from adapters.import_k5 import from_git, BASE
+        import shutil
+        import subprocess
+        with TemporaryDirectory() as work:
+            folder=Path(work)
+            def git(*args):
+                return subprocess.check_output(["git","-C",work,*args],text=True).strip()
+            git("init","-q")
+            shutil.copytree(ROOT/"fixture",folder/BASE/"example")
+            git("add",BASE)
+            git("-c","user.name=Offline","-c","user.email=test@example.invalid",
+                "-c","commit.gpgsign=false","commit","-qm","fixture")
+            repo=folder/"tools"/"kirkwood-sim"
+            repo.mkdir(parents=True)
+            result=from_git(git("rev-parse","HEAD"),"example",repo)
+            self.assertEqual(result["counts"],dict(windows=1,tcp=1,poll=1))
+            self.assertEqual(result["projected"],[])

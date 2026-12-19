@@ -24,6 +24,11 @@ def window_check(w, m):
         check(w["stop_reason"],"stop reason")
     else:
         check(w["stop_reason"] is None,"success with reason")
+        check(w["integrity"] is not False,"failed integrity")
+    if w["irq"] is not None:
+        for vector,delta in w["irq"].items():
+            check(vector.isdecimal(),"IRQ vector")
+            check(delta is not None or w["missing_reason"].get("irq."+vector),"missing IRQ reason")
     if None not in (w["dashboard_p95_ns"],w["dashboard_p99_ns"]):
         check(w["dashboard_p95_ns"] <= w["dashboard_p99_ns"],"dashboard order")
     for start, end in (("start_ns","end_ns"), ("counter_start_ns","counter_end_ns")):
@@ -31,14 +36,15 @@ def window_check(w, m):
         if a is not None and b is not None:
             check(a <= b and (a < b or w["status"]!="success"), "interval")
             if start=="start_ns":
-                check(w["useful_ns"] is None or w["useful_ns"] <= b-a, "useful duration")
+                for field in ("useful_ns","coverage_ns"):
+                    check(w[field] is None or w[field] <= b-a, "window duration")
             elif w["cpu_ns"] is not None:
                 check(w["cpu_ns"] <= b-a,"single core")
     if w["softirq_ns"] is not None and w["cpu_ns"] is not None:
         check(w["softirq_ns"] <= w["cpu_ns"],"softirq included in CPU")
     for p in ("dashboard_p95_ns","dashboard_p99_ns"):
         check(w[p] is None or w["dashboard_count"], "dashboard count")
-    if w["read_max_bytes"] and w["read_actual_bytes"]:
+    if None not in (w["read_max_bytes"],w["read_actual_bytes"]):
         check(w["read_actual_bytes"] <= w["read_max_bytes"],"READ size")
     for x in w.get("storage",[]):
         check(x["controller_id"] in {c["controller_id"] for c in m["controllers"] if c["bound"]},
@@ -52,7 +58,8 @@ def window_check(w, m):
 def ratios(w, m):
     """CPU is already inclusive. Respect both the domain and exact coverage."""
     a,b=w["start_ns"],w["end_ns"]
-    if (None in (a,b,w["cpu_ns"],w["smb_bytes"],w["nfs_bytes"]) or
+    if (w["status"]!="success" or w["integrity"] is not True or
+            None in (a,b,w["cpu_ns"],w["smb_bytes"],w["nfs_bytes"]) or
             m["clock"]["app"] != m["clock"]["counter"] or
             (a,b) != (w["counter_start_ns"],w["counter_end_ns"]) or
             b-a != w["useful_ns"] or w["coverage_ns"] != w["useful_ns"]):
@@ -114,8 +121,14 @@ def load(path):
         data[name[:-6]]=[decode(line) for line in raw.decode("utf-8").splitlines()]
     windows=unique((ref(w),w) for w in data["windows"])
     check(windows,"empty batch")
+    intervals={}
     for w in windows.values():
         window_check(w,m)
+        if None not in (w["start_ns"],w["end_ns"]):
+            intervals.setdefault(ref(w)[:2],[]).append((w["start_ns"],w["end_ns"]))
+    for group in intervals.values():
+        ordered=sorted(group)
+        check(all(a[1]<=b[0] for a,b in zip(ordered,ordered[1:])),"overlapping windows")
     unique((ref(t)+(t["flow_id"],),t) for t in data["tcp"])
     for t in data["tcp"]:
         row_check(t,"tcp")
