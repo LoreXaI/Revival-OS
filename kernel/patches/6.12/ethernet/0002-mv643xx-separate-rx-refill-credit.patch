@@ -1,9 +1,10 @@
 Subject: [PATCH 3/3] net: mv643xx_eth: give RX refill its own credit and retry
 
-Bound buffer replenishment separately and give established work and old
-holes a chance during sustained receive. Defer allocation or map failures
-to the existing retry timer without publishing an invalid slot. Release
-each outstanding RX mapping in queue teardown after the port stops.
+Bound buffer replenishment separately and give established work and
+old holes a chance during sustained receive. Defer allocation or map
+failures to the existing retry timer without publishing an invalid
+slot. Release each outstanding RX mapping in queue teardown after the
+port stops.
 
 diff --git a/drivers/net/ethernet/marvell/mv643xx_eth.c b/drivers/net/ethernet/marvell/mv643xx_eth.c
 --- a/drivers/net/ethernet/marvell/mv643xx_eth.c

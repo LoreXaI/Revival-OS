@@ -1,8 +1,9 @@
 Subject: [PATCH 2/3] net: mv643xx_eth: separate TX reclaim credit from RX work
 
-Bound normal TX reclaim per callback and let RX make progress in the same
-poll. Retain the common RX and refill accounting here. Serialize interrupt
-masking around the poll ownership transition, including the timer and stop.
+Bound normal TX reclaim per callback and let RX make progress in the
+same poll. Retain the common RX and refill accounting here. Serialize
+interrupt masking around the poll ownership transition, including the
+timer and stop.
 
 diff --git a/drivers/net/ethernet/marvell/mv643xx_eth.c b/drivers/net/ethernet/marvell/mv643xx_eth.c
 --- a/drivers/net/ethernet/marvell/mv643xx_eth.c

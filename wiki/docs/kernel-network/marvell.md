@@ -22,6 +22,6 @@ La [proposta di Nicolas Schichan](https://lists.openwall.net/netdev/2015/03/04/9
 
 Il primo segnale sarebbe un arresto delle conferme del flusso SMB con dati pendenti e finestra del ricevente aperta. Per collegarlo al driver occorrerebbe verificare che un ACK utile fosse disponibile e che il ciclo avesse speso il budget su altro lavoro. Un contatore globale come `time_squeeze` non identifica né il flusso né i descrittori serviti.
 
-Le varianti B e C restano ipotesi su carta. L’[analisi del driver](https://github.com/LoreXaI/Revival-OS/blob/e0b1b7d3753ebab4abcf73236a2f6823b53362a7/docs/evidence/v1.91-rc1/kernel-marvell.md) documenta anche il timer di recupero per scarsità di memoria, il caso di budget nullo e i limiti della ricostruzione del kernel.
+La variante C ha ora una prima serie sperimentale compilata sulla r4. I limiti iniziali sono 64 descrittori TX e 64 slot di refill per callback. Il comportamento sul MAC resta da misurare. [Serie sperimentale](https://github.com/LoreXaI/Revival-OS/blob/experimental/mv643xx-eth/docs/evidence/v1.91-rc1/kernel-mv643xx-experiment.md) · [Analisi originale del timer e del budget nullo](https://github.com/LoreXaI/Revival-OS/blob/e0b1b7d3753ebab4abcf73236a2f6823b53362a7/docs/evidence/v1.91-rc1/kernel-marvell.md)
 
 [Kernel e driver di sistema](../architecture/kernel-maintenance.md) · [Torna alla ricerca sulla r3](index.md)

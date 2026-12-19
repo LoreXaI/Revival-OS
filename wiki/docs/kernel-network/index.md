@@ -42,3 +42,7 @@ python3 tools/kernel_pilot.py | diff -u smb-server-data/kernel-rates.csv -
 [Misure del pilota](https://github.com/LoreXaI/Revival-OS/blob/e0b1b7d3753ebab4abcf73236a2f6823b53362a7/docs/evidence/v1.91-rc1/smb-server-data/physical-idle-controls.json) · [Tempi relativi NFS](https://github.com/LoreXaI/Revival-OS/blob/e0b1b7d3753ebab4abcf73236a2f6823b53362a7/docs/evidence/v1.91-rc1/smb-server-data/kernel-nfs-end-us.json) · [Script](https://github.com/LoreXaI/Revival-OS/blob/e0b1b7d3753ebab4abcf73236a2f6823b53362a7/docs/evidence/v1.91-rc1/tools/kernel_pilot.py) · [Risultati CSV](https://github.com/LoreXaI/Revival-OS/blob/e0b1b7d3753ebab4abcf73236a2f6823b53362a7/docs/evidence/v1.91-rc1/smb-server-data/kernel-rates.csv)
 
 Per i risultati delle versioni rilasciate consulta le [prestazioni misurate](../testing/performance.md).
+
+## Esperimento sulla base r4
+
+Il ramo Ethernet contiene una serie opt-in per `mv643xx_eth`. Tre passaggi aggiungono contatori del poll, un credito separato per TX e un credito separato per il refill RX. Le due build ARM e le fixture host sono complete. Il pilota fisico sulla r4 ha campionato anche la coda TCP della connessione SMB durante una pausa del file locale. [Serie, prove e misura TCP](https://github.com/LoreXaI/Revival-OS/blob/experimental/mv643xx-eth/docs/evidence/v1.91-rc1/kernel-mv643xx-experiment.md)
