@@ -1,0 +1,31 @@
+scope	field	observed
+TS-419P+	date	2026-12-19
+r4	kernel	6.12.119-lcd-lab-revival-direct-services
+PCI	bridge	0000:00:01.0
+PCI	device	0000:01:00.0
+PCI	id	11ab:7042
+PCI	driver	sata_mv
+PCI	ports	ata1,ata2,ata3,ata4
+PCI	irq	35 mvebu-INTx Level
+ata1	raid_member	yes
+ata1	link_Gbps	3.0
+ata1	queue_depth	31
+ata1	ncq_log	31/32
+ata1	ncq_prio_enable	0
+ata2	raid_member	yes
+ata2	link_Gbps	3.0
+ata2	queue_depth	31
+ata2	ncq_log	31/32
+ata2	ncq_prio_enable	0
+sata_mv	irq_coalescing_io_count	0
+sata_mv	irq_coalescing_usecs	0
+sata_mv	msi	0
+f1080000.sata	dt_status	okay
+f1080000.sata	driver	unbound
+f1082000.sata-phy	driver	phy-mvebu-sata
+f1084000.sata-phy	driver	phy-mvebu-sata
+kernel_log	PIN21_owner	f1076000.ethernet-controller
+kernel_log	PIN21_request	f1080000.sata -EINVAL
+kernel_log	ata_link_matches	4
+kernel_log	ata_reset_matches	0
+kernel_log	ata_error_matches	0
