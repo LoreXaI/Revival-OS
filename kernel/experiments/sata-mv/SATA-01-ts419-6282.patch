@@ -1,0 +1,18 @@
+Subject: [EXPERIMENT SATA-01] ARM: dts: kirkwood: leave TS419-6282 SATA sidebands alone
+
+The 6282 SATA pin groups inherited by this board request MPP20-23
+already owned by GE1. Test the two integrated PHYs without selecting
+activity or presence pins. Keep the existing PCIe and Ethernet muxing.
+Limit the experiment to the 6282 DTB. No claim about connector routing.
+
+--- a/arch/arm/boot/dts/marvell/kirkwood-ts419-6282.dts
++++ b/arch/arm/boot/dts/marvell/kirkwood-ts419-6282.dts
+@@ -18,2 +18,8 @@
+ &pciec { status = "okay"; };
+ &pcie1 { status = "okay"; };
++
++/* GE1 owns MPP20-23. Test SATA without auxiliary pin groups. */
++&sata {
++	/delete-property/ pinctrl-0;
++	/delete-property/ pinctrl-names;
++};
