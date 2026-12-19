@@ -160,6 +160,8 @@ La prova successiva ha confrontato cinque limiti di velocità del check con SMB,
 
 Il banco SMB confronta il comportamento del client ordinario con la riproduzione storica a timeout ridotto. La campagna storage parte dalla stessa root e usa un banco separato per distinguere il contributo di Linux MD e delle code a blocchi. Il metodo per misurare il costo per MiB si applica ai controlli sul NAS e ai futuri confronti con peer LAN. [Qualifica SMB](smb-server-qualification.md) · [Piano della concorrenza storage](storage-concurrency-plan.md) · [Qualifica delle geometrie in ARM926](storage-concurrency-qualification.md) · [Costo I/O e confronto LAN](io-cost-method.md)
 
+La [ricerca sul kernel e sulla rete](kernel-preliminary.md) ricostruisce il percorso delle letture SMB cifrate in concorrenza con NFS sul TS-419P+. Include i diagrammi dei servizi, la verifica del driver Marvell e i ricalcoli del pilota fisico a RAID inattivo.
+
 Lo sviluppo successivo sulla base r3 estende le personalità MD e l’ammissione della manutenzione ai volumi registrati. [Contratto per volume, build e prove](storage-volume-maintenance.md)
 
 Il laboratorio ha confrontato il check RAID a profondità 4 con il comportamento nativo in ARM926. La correzione della contabilità MD al tick zero ha un dossier e una fixture propri. [Confronto delle build MD](storage-md-depth4.md) · [Contabilità dei cloni MD](storage-md-accounting.md)
