@@ -1,0 +1,14 @@
+{
+  "train": {
+    "observer": ["r4-off-201950", "r4-c0-base-204308", "r4-c0-base-204617"],
+    "mac": ["r4-c0-base-212357", "c1-c0-base-215002", "c2-c0-base-223425"],
+    "samba": ["gnutls-solo", "gnutls-mixed"]
+  },
+  "validation": {
+    "tcp": ["c2-c0-base-224259", "c2-c0-base-225118", "c2-c0-base-230300", "c2-c0-base-231138", "c2-c0-base-231441"]
+  },
+  "test": {
+    "md": ["md-A", "md-D", "md-B"],
+    "daily": ["duration"]
+  }
+}
