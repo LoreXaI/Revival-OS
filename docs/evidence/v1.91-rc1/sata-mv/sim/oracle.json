@@ -1,0 +1,36 @@
+{
+  "admin_mmio": {
+    "pcie_admin_4R_3W": 12,
+    "pcie_admin_9R_7W": 12,
+    "pcie_restart_issue_11R_14W": 12,
+    "soc_admin_10R_8W": 3,
+    "soc_admin_4R_3W": 6,
+    "soc_admin_9R_7W": 3,
+    "soc_restart_issue_11R_14W": 3,
+    "soc_restart_issue_12R_15W": 3
+  },
+  "flags_checked_c_only": 131072,
+  "input_sha256": "cf77c44f384efd2894f3f40610e584f9f6c835cea0f78ce6d5f6e6a9eb444541",
+  "kernel": "6.12.119",
+  "negative_controls": {
+    "bad_ack": "ack",
+    "lost_read": "reads"
+  },
+  "operations": {
+    "I": 10760,
+    "N": 104,
+    "P": 10766,
+    "Q": 528,
+    "admin": 36,
+    "restart_issue": 18
+  },
+  "output_sha256": "38606ee66494d60e5ed22dbd354128c75eafa9dd1ab2cd54867fcea8d750ca29",
+  "sha256": {
+    "drivers/ata/libata-core.c": "b6e4274855d9d435e3d67d27e3fb0822b80a824032b688ae34900afc0948d3f5",
+    "drivers/ata/libata-sata.c": "898a8b83940b995cd8a61e661d580249282f9187a46e71d86b5a58c3f7407625",
+    "drivers/ata/sata_mv.c": "a66456a982c5907c7fb01edac26da8555cdc0bf0c3777ccac7eb7183540f8577",
+    "include/linux/ata.h": "761fdc9839cdf7f69cabc3a5e9c797197fba49c26737678df39eed06976f071e",
+    "include/linux/libata.h": "2afe502e2a78a017e04b0414d2eacbb99adcd80e818356dd724bc7ccabc86f29"
+  },
+  "steps": 22212
+}

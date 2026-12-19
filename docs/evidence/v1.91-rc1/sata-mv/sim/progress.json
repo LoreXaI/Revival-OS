@@ -1,0 +1,184 @@
+{
+  "boundary": [
+    {
+      "route": "pcie",
+      "profile": "A",
+      "races": 48,
+      "race_success": 96,
+      "peak_exceptions": 7,
+      "error_runs": 4,
+      "injections": 7,
+      "failed_explicitly": 12,
+      "successful_after_recovery": 4
+    },
+    {
+      "route": "pcie",
+      "profile": "B",
+      "races": 48,
+      "race_success": 96,
+      "peak_exceptions": 12,
+      "error_runs": 4,
+      "injections": 7,
+      "failed_explicitly": 12,
+      "successful_after_recovery": 4
+    },
+    {
+      "route": "pcie",
+      "profile": "C",
+      "races": 48,
+      "race_success": 96,
+      "peak_exceptions": 12,
+      "error_runs": 4,
+      "injections": 7,
+      "failed_explicitly": 12,
+      "successful_after_recovery": 4
+    },
+    {
+      "route": "pcie",
+      "profile": "D",
+      "races": 48,
+      "race_success": 96,
+      "peak_exceptions": 12,
+      "error_runs": 4,
+      "injections": 7,
+      "failed_explicitly": 12,
+      "successful_after_recovery": 4
+    },
+    {
+      "route": "pcie",
+      "profile": "E",
+      "races": 48,
+      "race_success": 96,
+      "peak_exceptions": 12,
+      "error_runs": 4,
+      "injections": 7,
+      "failed_explicitly": 12,
+      "successful_after_recovery": 4
+    },
+    {
+      "route": "soc",
+      "profile": "A",
+      "races": 48,
+      "race_success": 96,
+      "peak_exceptions": 10,
+      "error_runs": 3,
+      "injections": 3,
+      "failed_explicitly": 6,
+      "successful_after_recovery": 3
+    },
+    {
+      "route": "soc",
+      "profile": "B",
+      "races": 48,
+      "race_success": 96,
+      "peak_exceptions": 18,
+      "error_runs": 3,
+      "injections": 3,
+      "failed_explicitly": 6,
+      "successful_after_recovery": 3
+    },
+    {
+      "route": "soc",
+      "profile": "C",
+      "races": 48,
+      "race_success": 96,
+      "peak_exceptions": 18,
+      "error_runs": 3,
+      "injections": 3,
+      "failed_explicitly": 6,
+      "successful_after_recovery": 3
+    },
+    {
+      "route": "soc",
+      "profile": "D",
+      "races": 48,
+      "race_success": 96,
+      "peak_exceptions": 18,
+      "error_runs": 3,
+      "injections": 3,
+      "failed_explicitly": 6,
+      "successful_after_recovery": 3
+    },
+    {
+      "route": "soc",
+      "profile": "E",
+      "races": 48,
+      "race_success": 96,
+      "peak_exceptions": 18,
+      "error_runs": 3,
+      "injections": 3,
+      "failed_explicitly": 6,
+      "successful_after_recovery": 3
+    }
+  ],
+  "long": [
+    {
+      "route": "pcie",
+      "profile": "E",
+      "ports": 4,
+      "ios": 131072,
+      "wraps_per_ring": 1024,
+      "flushes": 2048,
+      "stops": 4096,
+      "persisted": 43688,
+      "worst_us": 127271,
+      "max_empty": 0,
+      "last_us": [
+        229621,
+        229621,
+        229621,
+        229621
+      ],
+      "failed": 0,
+      "quiet": true
+    },
+    {
+      "route": "soc",
+      "profile": "E",
+      "ports": 2,
+      "ios": 131072,
+      "wraps_per_ring": 2048,
+      "flushes": 2048,
+      "stops": 4096,
+      "persisted": 43690,
+      "worst_us": 599314,
+      "max_empty": 0,
+      "last_us": [
+        701664,
+        701664
+      ],
+      "failed": 0,
+      "quiet": true
+    }
+  ],
+  "rejected": [
+    {
+      "case": "early-tag",
+      "detector": "unsafe tag"
+    },
+    {
+      "case": "double-post",
+      "detector": "duplicate response"
+    },
+    {
+      "case": "early-flush",
+      "detector": "admin before drain"
+    },
+    {
+      "case": "lost-response",
+      "detector": "CRPB distance"
+    },
+    {
+      "case": "lost-coal-between-main-and-ack",
+      "detector": "pending without wakeup"
+    },
+    {
+      "case": "sticky-line",
+      "detector": "persistent IRQ without progress"
+    },
+    {
+      "case": "lost-after-fetch",
+      "detector": "lost or duplicate"
+    }
+  ]
+}
