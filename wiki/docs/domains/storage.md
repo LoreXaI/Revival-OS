@@ -8,6 +8,12 @@ L’importazione del primario in sola lettura verifica l’array e monta ext4 co
 
 I volumi aggiuntivi hanno registrazioni persistenti, identità proprie e stati di mount indipendenti. Il gestore riconosce RAID0, RAID1, RAID10, RAID5 e RAID6 con le configurazioni di membri previste dal profilo. Le operazioni selettive su volumi aggiuntivi hanno copertura su dischi virtuali, inclusi isolamento dal primario, ripristino dei mount e verifica delle identità. Il registro di qualifica fisica della RC25 riguarda il RAID1 a due membri. [Registro dei volumi](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/storage-layout/storage-volumes) · [Prove dei volumi aggiuntivi in QEMU](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/storage-layout/test-storage-volumes-qemu.py) · [Prove dei livelli MD in QEMU](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/storage-layout/test-native-raid-modes-qemu.py) · [Evidenze RC25](https://github.com/LoreXaI/Revival-OS/blob/main/docs/evidence/v1.0-rc25/README.md)
 
+## Recupero automatico all’avvio
+
+La candidata 1.91 basata sulla r4 ripristina automaticamente i volumi completi già registrati quando la configurazione ne prevede il montaggio. Il percorso copre il RAID1 primario a due membri, RAID0 e RAID1 a due, tre o quattro membri, RAID5 a tre o quattro membri, RAID6 e RAID10 a quattro membri. La qualificazione di questo automatismo usa dischi virtuali in ARM926.
+
+In **Archiviazione → Preparazione dischi → Recupero RAID** puoi seguire l’attesa dei dischi, la risincronizzazione quando prevista, il replay del journal e il rientro dei servizi. Se un membro atteso viene rilevato in ritardo, Revival rivaluta l’importazione. Se manca ancora un membro o i metadati non concordano, il recupero automatico si ferma e la dashboard indica il motivo. Per un RAID degradato usa le azioni di recupero disponibili per i membri superstiti verificati. [Arresto imprevisto e ripristino](../architecture/boot-recovery.md#arresto-imprevisto-e-pannello-frontale)
+
 ## Recupero RAID
 
 In **Archiviazione → Preparazione dischi**, **Recupero RAID** mostra le azioni disponibili per i volumi registrati. **Verifica assemblaggio** controlla i superstiti di un array fermo. L’anteprima indica quanti membri sono presenti. Dopo la conferma l’array viene assemblato in sola lettura e il filesystem rimane smontato.

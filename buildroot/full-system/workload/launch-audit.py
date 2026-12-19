@@ -17,7 +17,7 @@ DISPATCH = {
     # BusyBox crond must continue using the rootfs crontabs. The existing
     # recovery loop owns retry budgets, shutdown holds and protection checks.
     "etc/init.d/S50crond": "f95a35e05520a86da3770cb051eab3ad411385bb8ae505cb5ec4c7821821aa8a",
-    "usr/sbin/revival-supervise": "992cad39418cd644159d56096b342397f36bf0117291d216f24e4de3e2f15c7e",
+    "usr/sbin/revival-supervise": "a55f6a736e597e42ed517be0936648b641482f409659c24f61f6f234f29feb43",
     # fs/cpio/init mounts devtmpfs and execs BusyBox init.
     "init": "b2b964a5b67f90fece2c83dad0986ae44189fc1b7128c5ed9a38c0ca38e89c90",
 }

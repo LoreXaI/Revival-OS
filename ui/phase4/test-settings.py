@@ -2964,6 +2964,28 @@ def exercise(driver, browser_url, screenshots=None):
         Fixture.layout["arrays"] = []
         Fixture.layout["arrays_truncated"] = False
         Fixture.layout["job"] = None
+        Fixture.layout["boot_recovery"] = [
+            {"name": "Volume dati principale", "phase": "resync", "percent": 37, "active": True,
+             "message": "Linux MD sta risincronizzando i membri. Il volume rimane smontato."},
+            {"name": "Archivio RAID6", "phase": "missing", "active": False,
+             "message": "Membro assente o non identificato. Controlla i dischi."},
+        ]
+        boot_recovery_text = "document.querySelector('#layout-recoveries').textContent"
+        count_before_recovery_poll = len(Fixture.management_actions)
+        run("document.querySelector('#layout-reload').click()")
+        eventually(lambda: run(
+            "return !document.querySelector('#layout-recovery').hidden && "
+            f"{boot_recovery_text}.includes('Volume dati principale · 37%') && "
+            f"{boot_recovery_text}.includes('Archivio RAID6 · Membro assente')"
+        ))
+        Fixture.layout["boot_recovery"][0] = {
+            "name": "Volume dati principale", "phase": "complete", "active": False,
+            "message": "Ripristino completato. Volume rimontato.",
+        }
+        eventually(lambda: run(f"return {boot_recovery_text}.includes('Ripristino completato')"),
+                   timeout=16)
+        assert len(Fixture.management_actions) == count_before_recovery_poll
+        Fixture.layout.pop("boot_recovery")
         Fixture.layout["recoveries"] = [
             {"array_uuid": primary["uuid"], "name": "Volume dati principale", "level": "raid1", "volume": None,
              "assemble": True, "replace": False, "candidates": [

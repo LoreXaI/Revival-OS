@@ -165,3 +165,5 @@ Lo sviluppo successivo sulla base r3 estende le personalità MD e l’ammissione
 Il laboratorio ha confrontato il check RAID a profondità 4 con il comportamento nativo in ARM926. La correzione della contabilità MD al tick zero ha un dossier e una fixture propri. [Confronto delle build MD](storage-md-depth4.md) · [Contabilità dei cloni MD](storage-md-accounting.md)
 
 La r4 integra i volumi gestiti, le due modifiche MD e il nuovo registro delle patch del kernel. La qualificazione comprende tre immagini con moduli MD distinti e il recupero firmato verso la r3. [Qualificazione r4](storage-r4.md) · [Registro del kernel Revival](../../../kernel/README.md)
+
+La candidata di sviluppo basata sulla r4 estende il recupero all’avvio ai volumi registrati con tutti i membri verificati. Il banco ARM926 verifica il percorso di recupero, il ripristino del mount e l’integrità dei dati sulle geometrie supportate. [Recupero automatico dopo un arresto imprevisto](storage-boot-recovery.md)
