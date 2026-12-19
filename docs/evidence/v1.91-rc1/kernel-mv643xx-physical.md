@@ -1,6 +1,6 @@
 # Preparazione del confronto fisico Ethernet sul TS-419P+
 
-La serie per la r4 è pronta per il banco offline. Le misure fisiche disponibili sono del kernel in servizio. Il controllo di ritorno richiede una coppia kernel LCD Lab e RootFS1 verificata per la USB r4. [Serie e misure sulla r4](kernel-mv643xx-experiment.md)
+La serie per la r4 ha superato la build ARM e le review indipendenti. Il banco fisico usa ETH-04 con diagnostica attiva, il Device Tree della r4 e la RootFS1 storica abbinata alla USB r4. [Serie e misure sulla r4](kernel-mv643xx-experiment.md)
 
 | Stadio LCD Lab | Diagnostica | zImage B | Wrapper sintetico B |
 | --- | --- | ---: | ---: |
@@ -11,7 +11,6 @@ La serie per la r4 è pronta per il banco offline. Le misure fisiche disponibili
 | ETH-01 | Attiva | 1.654.168 | 1.665.924 |
 | ETH-02 | Spenta | 1.653.176 | 1.664.932 |
 | ETH-02 | Attiva | 1.654.312 | 1.666.068 |
-
 | ETH-03 | Spenta | 1.653.280 | 1.665.036 |
 | ETH-03 | Attiva | 1.654.128 | 1.665.884 |
 | ETH-04 | Spenta | 1.653.224 | 1.664.980 |
@@ -23,14 +22,14 @@ La ricostruzione indipendente coincide su 11 immagini ARM. Gli export coincidono
 
 | Riscontro | Stato |
 | --- | --- |
-| Recovery vendor del TS-419P+ fino a QTS 4.0.1 | Collaudata sul dispositivo nella prima installazione |
+| Recovery vendor del TS-419P+ fino a QTS 4.0.1 | Collaudata nella prima installazione e ripetuta prima della prova ETH-04 |
 | Live CD vendor `live-cd-20130730.iso` | Disponibile, SHA-256 `7b1cbe7d6622d02d1a593b79dd545ab68da4bded05c6f69732e0ba890fb22def` |
 | Immagine vendor `F_TS-419P+_20130611-1.1.10.img` | Verificata nell’ISO, 16 MiB, SHA-256 `1e25aed2176ed66ff1a2600c70338d68733f2f6ffd8abf759e8c87a763e4ec26` |
 | Root USB r4 B | Verificata, SHA-256 `65c00ffdad2cb00efa58563571c1eae24d9935d3dbcceafa3640c78368f345fc` |
-| Coppia LCD Lab effettivamente installata in NOR | Da recuperare da una copia verificata. La build stock di laboratorio ha `.notes` diversa. Le RootFS1 locali esaminate appartengono ad altri profili. |
+| Coppia LCD Lab per il rientro r4 | Recuperata da due copie storiche della NOR. La sezione `.notes` del kernel corrisponde a quella osservata sulla r4 in servizio. La RootFS1 include il percorso USB e la manutenzione dello stato r4, con i dodici moduli USB verificati byte per byte. |
 | RESET con immagine Revival personalizzata | Fuori dal percorso qualificato |
 
-La sequenza senza UART passa dal recupero vendor a QTS e poi dalla procedura storica di installazione Revival. Il RESET vendor ripristina firmware in flash. L’alternativa di avvio in RAM richiede un percorso di caricamento temporaneo già disponibile e verificato; il kernel corrente ha il MAC incorporato e non offre kexec. [Recovery ufficiale QNAP](https://www.qnap.com/en/how-to/faq/article/nas-recovery-guide-for-legacy-arm-based-nas) · [Guida QNAP alla programmazione della flash](https://eu1.qnap.com/Storage/Support/QNAP_x10_x19_NAS_flash_memory_Recovery_Guide.pdf#page=1) · [Esperienza fisica Revival da QTS](../../../wiki/docs/flows/first-install.md)
+La sequenza senza UART passa dal recupero vendor a QTS e poi dalla procedura storica di installazione Revival. Il RESET vendor ripristina il firmware in flash. Il soccorso Revival in RAM si avvia con il kernel e la RootFS1 già installati. Il kernel in servizio ha il driver Ethernet incorporato e non offre kexec. [Recovery ufficiale QNAP](https://www.qnap.com/en/how-to/faq/article/nas-recovery-guide-for-legacy-arm-based-nas) · [Guida QNAP alla programmazione della flash](https://eu1.qnap.com/Storage/Support/QNAP_x10_x19_NAS_flash_memory_Recovery_Guide.pdf#page=1) · [Esperienza fisica Revival da QTS](../../../wiki/docs/flows/first-install.md)
 
 Per la strada NOR preparare prima il ritorno alla coppia r4 e tenere USB e dischi produttivi fuori dalla finestra di recupero. Usare le due copie NOR e la tabella MTD richieste dal preflight. La fase Revival riguarda il prefisso di `mtd1` e `mtd2`; rileggere anche U-Boot, ambiente, configurazione, ultimo blocco di `mtd1` e RootFS2. La preservazione nel recupero vendor va verificata per quella fase distinta. Avviare il soccorso e verificare termica, porte e root di prova prima di collegare i dati. Con una sola prova NOR, usare le fixture offline per attribuire gli stadi e congelare una sola variante fisica dopo le review, riducendo così le riscritture. [Preflight NOR](../../../kit/README.md#check-the-nor-footprint-offline)
 
@@ -48,4 +47,27 @@ Nel precedente banco r4 di circa 29 s, NFS concorrente ha portato Ethernet da 9.
 
 La review del driver ha riapplicato la serie senza fuzz e ripetuto fixture NAPI e refill sotto ASan/UBSan. ETH-03 conserva le tracce di ETH-02. ETH-04 ha superato anche 254 maschere miste di code sane e differite con budget zero fra i poll attivi. Il refill ordinario è limitato a 64 tentativi, o 80 se ci sono buchi idonei all’ingresso. La scadenza del timer è condivisa per le code differite. Il limite TX ordinario esclude il recupero forzato dopo la perdita del link.
 
-La review di avvio ha verificato build, ABI, configurazioni, wrapper, pinmux e la presenza del recupero vendor. L’esito offline consente di conservare le patch sperimentali. Il ritorno alla coppia LCD Lab, le due porte sul NAS, il recupero hardware a ring RX svuotato e il comportamento sotto carico restano verifiche fisiche. Nessun aggiornamento della NOR è stato eseguito.
+La review di avvio ha verificato build, ABI, configurazioni, wrapper, pinmux e disponibilità del recupero vendor. Lo studio delle due copie storiche ha confermato il riempimento a zero nel prefisso scritto di `mtd1`. Il banco ha riprodotto esattamente quella disposizione.
+
+## Sessione fisica del 19 dicembre 2026
+
+Il TS-419P+ ha ricevuto l’immagine ufficiale tramite il recupero RESET ed è tornato in QTS 4.0.1 con USB e vassoi rimossi. In QTS sono state scritte le sole regioni previste dalla procedura Revival, sette blocchi iniziali di `mtd1` e la RootFS1 in `mtd2`. Due letture integrali sono risultate identiche alla ricostruzione verificata. U-Boot, ambiente, configurazione NAS acquisita in QTS, ultimo blocco di `mtd1` e RootFS2 sono rimasti identici alla lettura precedente quella scrittura.
+
+Il successivo avvio con USB e vassoi ancora rimossi ha esposto il soccorso autenticato su `eth0`. La root era in RAM, l’impronta `.notes` corrispondeva a ETH-04 con diagnostica e il SoC riportava 34,5 °C. Entrambe le interfacce erano presenti. Il solo collegamento cablato in questa fase era `eth0`.
+
+Dopo il reinserimento dei supporti a NAS spento, la r4 è ripartita dalla USB. Il banco ha confermato il kernel ETH-04, i 29 contatori NAPI, il RAID1 completo e zero errori ext4 registrati. L’importazione del volume è rimasta in sola lettura. Il superblocco ext4 era marcato `clean` e riportava `needs_recovery`. La guardia del benchmark ha fermato la prova prima della creazione dei file sintetici. Il proprietario ha autorizzato la procedura nativa limitata al replay del journal. Il volume è tornato in lettura-scrittura con zero errori ext4. L’autorizzazione temporanea e il marcatore di replay sono stati rimossi. SMB e NFS sono ripartiti secondo le impostazioni di avvio esistenti.
+
+| Finestra fisica ETH-04 | SMB MiB/s | NFS MiB/s | IRQ Ethernet | IRQ/s osservati | Poll NAPI |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| SMB isolato | 3,20 | — | 427.933 | 15.715 | 4.728 |
+| SMB e NFS, dopo preriscaldamento | 1,28 | 25,48 | 3.309.087 | 122.809 | 36.072 |
+
+Le finestre nominali erano di 25 s. I campioni di IRQ coprono rispettivamente 27,230 s e 26,945 s. Il conteggio IRQ somma la classe Ethernet del sistema. I contatori NAPI provengono da `eth0` e sono acquisiti separatamente. L’esecuzione mista ha letto ancora 1.184 settori da MD e perciò la condizione rigorosa di cache residente è risultata falsa. Le copie completate hanno superato la verifica d’integrità. I contatori `rx_overrun`, `rx_dropped` e `tx_errors` sono rimasti a zero. I totali IRQ e poll differiscono di circa un fattore 91. Le finestre appartengono a sessioni diverse e non isolano il singolo handler, la causa né lo stadio responsabile.
+
+La prova NFS isolata è stata interrotta e il misto su file distinti è stato omesso. La chiusura del banco ha rimosso file sintetici, account isolato e listener di prova, con servizio produttivo verificato invariato. La decisione è tornare al kernel r4 e conservare ETH-04 nel solo ramo sperimentale. [Dati aggregati](smb-server-data/r4-eth04-physical.tsv)
+
+La review indipendente ha confermato il totale con i delta di `/proc/interrupts` e `/proc/stat`. Nel riferimento e in ETH-00 il top half riconosce le cause prima di mascherare la sorgente. Da ETH-01 a ETH-04 il top half verifica causa e maschera, maschera la sorgente e lascia il riconoscimento delle cause al poll. Il percorso dell’IRQ è identico nei quattro stadi. Il contatore di sistema comprende anche le invocazioni che restituiscono `IRQ_NONE`. [Diff ETH-01](../../../kernel/patches/6.12/ethernet/0001-mv643xx-separate-tx-reclaim-credit.patch)
+
+La regressione offline compila i gestori estratti dalle sei versioni del driver e rivaluta la linea otto volte prima di eseguire il poll. Nei 48 casi, il modello in cui ogni evento passa dalla maschera principale produce un ingresso per evento per tutti gli stadi. Nel modello in cui una causa estesa può mantenere la linea attiva con maschera principale azzerata, un solo completamento TX produce otto ingressi per ETH-01–04, sette dei quali restituiscono `IRQ_NONE`. Stock ed ETH-00 ne producono uno. Con riconoscimento anticipato, RX isolato o TX_END isolato, tutti gli stadi rientrano a un ingresso. I due modelli sono ipotesi e non determinano il cablaggio reale di Kirkwood. [Fixture e comando di esecuzione](tools/ethernet/test-irq-level.py)
+
+Prima di un altro caricamento occorrono una baseline per singola linea e una variante che isoli il momento del riconoscimento della causa. Acquisire ingressi, `IRQ_NONE`, riarmi e completamenti NAPI riusciti e attribuirli alla porta e al vettore Linux. Le verifiche attuali contano le chiamate a `napi_complete_done()` e lasciano da misurare i ritorni riusciti.
