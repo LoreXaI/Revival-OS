@@ -22,7 +22,7 @@ import pexpect
 
 HERE = Path(__file__).resolve().parent
 SHELL = runpy.run_path(str(HERE.parents[1] / "buildroot/phase5/test-services-qemu.py"))["shell"]
-TORRENT = runpy.run_path(str(HERE.parent / "test-rtorrent-hash.py"))
+TORRENT = runpy.run_path(str(HERE.parents[1] / "buildroot/full-system/test-rtorrent-hash.py"))
 MIB = 1024**2
 CLIENT = "10.77.0.2"
 PEER = "10.77.0.3"

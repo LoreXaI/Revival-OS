@@ -158,4 +158,4 @@ La prova successiva ha confrontato cinque limiti di velocità del check con SMB,
 
 ## Concorrenza SMB e storage dopo la r3
 
-Il banco SMB confronta il comportamento del client ordinario con la riproduzione storica a timeout ridotto. La campagna storage parte dalla stessa root e usa un banco separato per distinguere il contributo di Linux MD e delle code a blocchi. [Qualifica SMB](smb-server-qualification.md) · [Piano della concorrenza storage](storage-concurrency-plan.md) · [Qualifica delle geometrie in ARM926](storage-concurrency-qualification.md)
+Il banco SMB confronta il comportamento del client ordinario con la riproduzione storica a timeout ridotto. La campagna storage parte dalla stessa root e usa un banco separato per distinguere il contributo di Linux MD e delle code a blocchi. Il metodo per misurare il costo per MiB si applica ai controlli sul NAS e ai futuri confronti con peer LAN. [Qualifica SMB](smb-server-qualification.md) · [Piano della concorrenza storage](storage-concurrency-plan.md) · [Qualifica delle geometrie in ARM926](storage-concurrency-qualification.md) · [Costo I/O e confronto LAN](io-cost-method.md)

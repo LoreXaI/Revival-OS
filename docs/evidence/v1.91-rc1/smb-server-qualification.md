@@ -136,7 +136,7 @@ La copia isolata ha verificato l’intero file a **4,22 MiB/s**, rispetto a 4,42
 
 La ripetizione mirata B con DLNA verificato ha riprodotto il timeout dopo 34,70 s, con 29,5 MiB di prefisso corretto. Il primo incremento era avvenuto in 1,60 s e l’intervallo massimo fra incrementi era 0,60 s. L’uscita è avvenuta 0,40 s dopo l’ultimo incremento, lasciando 30,30 s di finestra senza copia. Anche nella prova iniziale il tratto prima dell’uscita era 0,40 s, seguito da 35,10 s senza copia. NFS ha continuato a 18,48 MiB/s, il check a 7,63 MiB/s e la telemetria p95 a 3.002 ms. Tutti i flussi concorrenti previsti erano attivi. Il riferimento aveva completato le due finestre senza timeout. Questo risultato esclude l’adozione del limite di lettura a 256 KiB come impostazione generale. [Ripetizione fisica](smb-server-data/physical-smbclient-read-256k-repeat.json)
 
-In D il beneficio è stato osservato due volte. I primi incrementi sono entrambi arrivati in 1,10 s e le pause fra incrementi sono scese a 0,60 e 0,90 s. Le due finestre hanno dato 1,20–1,21 MiB/s a SMB, 7,89–7,95 MiB/s a NFS, 10,79–10,99 MiB/s al check e 2.553–2.635 ms di p95 autenticato. Per B si conservano entrambi i timeout, distinguendo la finestra con fixture DLNA assente e la replica valida. I limiti di 1 MiB e 64 KiB hanno soltanto lo screening ARM926. I crediti, WRITE e TRANS non sono stati oggetto di variazioni fisiche.
+In D il beneficio è stato osservato due volte. I primi incrementi sono entrambi arrivati in 1,10 s e le pause fra incrementi sono scese a 0,60 e 0,90 s. Le due finestre hanno dato 1,20–1,21 MiB/s a SMB, 7,89–7,95 MiB/s a NFS, 10,79–10,99 MiB/s al check e 2.553–2.635 ms di p95 autenticato. Per B si conservano entrambi i timeout, distinguendo la finestra con fixture DLNA assente e la replica valida. Il limite di 64 KiB ha soltanto lo screening ARM926. I crediti, WRITE e TRANS sono rimasti invariati nelle prove fisiche.
 
 ## Decisioni di adozione
 
@@ -148,7 +148,44 @@ Al termine sono state rimosse fixture, credenziali, account, gruppi e configuraz
 
 ## Confronti successivi
 
-Il limite da 256 KiB rimane un punto utile della curva. Dopo la prova MD in ARM926, partire da 1 MiB e coprire i valori intermedi a 512 KiB e 2 MiB sul TS-419P+, con 8 MiB come riferimento. Usare un blocco con A per separare la contesa ad array inattivo, B con NFS libero e D con domanda NFS controllata. Alternare le configurazioni e registrare posizione e progresso MD. Confrontare latenze, pause oltre soglia, errori, throughput, CPU per MiB e integrità. Verificare anche la copia isolata in entrambe le direzioni per i finalisti. Lasciare i crediti invariati finché non è disponibile una misura dei READ e dei byte effettivamente pendenti. Lo studio incrociato con un kernel diverso richiede un banco in grado di avviare e recuperare quella variante con la stessa politica dei servizi. [Piano storage e predisposizione del banco](storage-concurrency-plan.md)
+Il seguito fisico confronta i massimi READ da 1 MiB, 512 KiB e 2 MiB con una nuova replica a 8 MiB e un controllo a 256 KiB con MD inattivo. Il blocco A–B–D separa la contesa ad array inattivo, il check con NFS libero e il check con domanda NFS controllata. Le configurazioni sono state provate in sequenza, una finestra per condizione. Scrittura, transazioni, crediti e limiti MD sono rimasti invariati. Ogni blocco variante ha verificato il valore esposto in una nuova negoziazione. Lo studio incrociato con un kernel diverso richiede un banco in grado di avviare e recuperare quella variante con la stessa politica dei servizi. [Piano storage e predisposizione del banco](storage-concurrency-plan.md)
+
+Con NFS libero e check in corso, tutte e tre le varianti intermedie sono andate in timeout. A 2 MiB il timeout si è verificato anche con NFS limitato lato client a 8 MiB/s. Nella replica a 8 MiB il client è rimasto attivo fino al termine pianificato nelle tre finestre. I quattro prefissi interrotti hanno superato la verifica SHA-256 e DLNA ha continuato a riprodurre la fixture. La decisione resta **8 MiB**.
+
+| Massimo READ SMB | A, primo progresso / pausa fra incrementi | B, SMB su 65 s / esito | D, SMB su 65 s / esito |
+| --- | ---: | --- | --- |
+| 8 MiB | 11,90 / 13,60 s | 0,74 MiB/s, fine pianificata | 0,98 MiB/s, fine pianificata |
+| 1 MiB | 4,50 / 3,10 s | 0,23 MiB/s, timeout dopo 28,80 s | 1,22 MiB/s, fine pianificata |
+| 512 KiB | 1,90 / 1,50 s | 0,42 MiB/s, timeout dopo 35,60 s | 1,25 MiB/s, fine pianificata |
+| 2 MiB | 9,00 / 4,60 s | 0,18 MiB/s, timeout dopo 25,80 s | 0,15 MiB/s, timeout dopo 20,90 s |
+| 256 KiB | 1,00 / 2,40 s | — | — |
+
+La pausa fra incrementi esclude l’avvio e il tratto finale. Nelle 13 finestre sono stati verificati i prefissi SMB e NFS e tutte le riproduzioni DLNA. Le finestre con timeout includono da 29,40 a 44,10 s senza la copia SMB dopo l’uscita del client. I tassi globali NFS, MD e CPU descrivono anche quel tratto. Ricalcolando B sui primi 25 s, le tre riproduzioni del timeout risultano tutte censurate. In quella porzione la r3 ha consegnato 16 MiB, contro 15, 22 e 12 MiB rispettivamente a 1 MiB, 512 KiB e 2 MiB. Il confronto esplorativo mostra che un prefisso più avanzato può precedere un timeout. [Dati e negoziazioni](smb-server-data/physical-smbclient-intermediates.json)
+
+| Ipotesi | Osservazione che la mette alla prova |
+| --- | --- |
+| Dimensione dei READ | Limiti intermedi a crediti invariati. Separare le latenze dei singoli READ dal primo avanzamento e dalle pause del file locale |
+| Concorrenza delle richieste | Misurare richieste contemporanee e byte richiesti in sospeso. I contatori e le tracepoint CIFS coprono il client Linux. Serve una misura specifica per `smbclient` e un’osservazione distinta dei crediti concessi |
+| Saturazione delle risorse comuni | CPU per MiB, softirq, context switch, memoria e code fisiche durante carichi di riferimento e carichi sostitutivi con MD inattivo |
+
+### Diagnosi separata a RAID inattivo
+
+Il riferimento a 8 MiB ha mostrato pause anche in A, con MD inattivo. La CPU del NAS è arrivata al 100% durante la contesa misurata. L’origine della saturazione richiede confronti separati. Nel banco il NAS espone due thread `nfsd` e il client monta NFSv3 su TCP con `rsize` e `wsize` a 65.536 byte. Mantenere tali parametri durante la diagnosi.
+
+| Confronto | Quantità da verificare |
+| --- | --- |
+| SMB e NFS isolati | Throughput e CPU totale per MiB, contributo `smbd`/`nfsd`, softirq, code e latenza per protocollo |
+| SMB + NFS su fixture separate | Riproduzione delle pause con gli stessi parametri e misure dei membri |
+| SMB + NFS su fixture residenti in cache | Stessa concorrenza di rete con pochi accessi fisici, confermati dai contatori a blocchi |
+| SMB + NFS sulla stessa fixture | Stesso inode con offset indipendenti. Controllare residenza delle pagine, distribuzione sui membri e posizione |
+| SMB + CPU locale | Competizione di CPU calibrata al carico NFS, con I/O disco e rete minimali |
+| SMB + lettore locale diretto | Contesa disco calibrata al flusso NFS, senza il relativo traffico di rete |
+
+Il banco diagnostico usa il massimo READ nativo a 8 MiB e mantiene il percorso cifrato, il numero di worker, lo scheduler e i limiti MD. DLNA, elenchi e richieste HTTPS del banco A–B–D restano fuori da queste finestre. Il costo complessivo usa i byte utili consegnati ai client SMB e NFS con i tick raccolti fra i due campioni del NAS, compresi lo strumento e i margini temporali. Nei controlli sostitutivi il carico locale pesa nel tempo CPU e i suoi byte sono riportati a parte. I campioni per processo possono perdere worker brevi. Le letture di memoria agli estremi e i contatori di reclaim danno due viste distinte sulla pressione.
+
+Le finestre diagnostiche da 25 s misurano il progresso iniziale e la pressione sulle risorse. Tre dei quattro timeout dello screening sono comparsi oltre quella durata. Il lettore NFS usa `O_DIRECT` sul client. La residenza sul NAS e i settori MD permettono di verificare a parte il ruolo della cache del server. I digest sulle fixture a zero verificano i byte ricevuti rispetto al contenuto atteso, con blocchi identici fra loro. Verificare tasso reale e sovrapposizione prima di interpretare i controlli CPU e disco. La misura del client CIFS può conteggiare i READ e i byte pendenti. Per `smbclient` resta da raccogliere un’osservazione analoga sul client. [Contatori CIFS](tools/README.md#contare-i-read-effettivi-nel-client-cifs) · [Costo I/O e confronto LAN](io-cost-method.md)
+
+Il primo tentativo si è fermato in preparazione con `group_limit`, prima di ogni finestra. La chiusura ha verificato la rimozione dell’account di prova dall’insieme degli account attivi e il ripristino del runtime. La r3 conserva UID e GID ritirati per evitare che un nuovo soggetto erediti autorizzazioni ancora legate a quegli ID. I record ritirati occupano ancora spazio nei limiti di 32 utenti e 16 gruppi, inclusi quelli riservati. Il tentativo ha ritirato un UID appena assegnato. I banchi ripetuti richiedono credenziali effimere in un passdb di laboratorio. [Gestore degli account nativi](../../../buildroot/full-system/access/revival-accounts.c)
 
 ## Regressioni della r3
 

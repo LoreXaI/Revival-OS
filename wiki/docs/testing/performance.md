@@ -89,7 +89,7 @@ Nel banco successivo, con NFS senza limite lato client, SMB ha raggiunto **0,86 
 
 Sulla r3, `smbclient` senza override di timeout o dimensioni I/O ha progredito in sei finestre fisiche con NFS, DLNA e telemetria autenticata. Con NFS libero e check in corso, la pausa fra incrementi ha raggiunto **19,40 s**. Linux CIFS, da un guest x86-64 collegato al NAS vero, ha raggiunto **13,80 s** in una finestra analoga. Entrambi hanno completato la lettura isolata da 768 MiB con digest corretto. La misura del client indica la crescita del file ricevuto. I limiti dei messaggi SMB e la soglia del transform CCM da **128 KiB comprese le intestazioni** sono descritti nel rapporto. [Qualifica e dati grezzi](https://github.com/LoreXaI/Revival-OS/blob/candidate/1.91/docs/evidence/v1.91-rc1/smb-server-qualification.md)
 
-Il limite server di 256 KiB ha ridotto la pausa mediana fra incrementi da **14,10 a 0,75 s** con domanda NFS controllata. Con NFS libero si è riprodotto invece un timeout. Per la r3 si mantengono **8 MiB** come massimo READ e i limiti MD nativi.
+Il limite server di 256 KiB ha ridotto la pausa mediana fra incrementi da **14,10 a 0,75 s** con domanda NFS controllata. Con NFS libero e check in corso si sono osservati timeout a 256 KiB e, nello screening successivo, a **512 KiB, 1 MiB e 2 MiB**. Per la r3 si mantengono **8 MiB** come massimo READ e i limiti MD nativi. Le pause del file locale e i timeout descrivono l’esperienza del client. Per localizzare la contesa serve una misura separata delle risorse e delle richieste. [Confronti fisici](https://github.com/LoreXaI/Revival-OS/blob/candidate/1.91/docs/evidence/v1.91-rc1/smb-server-qualification.md#confronti-successivi)
 
 ### Qualifica storage e livelli RAID
 

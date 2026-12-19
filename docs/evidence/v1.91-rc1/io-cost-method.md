@@ -1,0 +1,39 @@
+# Costo per MiB e confronto LAN con Download Station
+
+**TS-419P+, r3.** Nelle prime finestre B e D con [smbclient ordinario](smb-server-data/physical-smbclient-r3.json) la CPU attiva ha raggiunto il 100% in entrambe. Il costo aggregato è stato rispettivamente 60,35 e 106,91 ms CPU/MiB su 48,22 e 47,04 s campionati. In D l’offerta NFS era limitata dal generatore a 8 MiB/s. Il denominatore comprende i byte SMB e NFS consegnati fra i campioni. Anche MD, DLNA e gestione consumano CPU. Il rapporto descrive quindi l’intero carico e da solo non attribuisce il costo a Samba.
+
+## Letture, copie e verifica
+
+| Percorso documentato | Lavoro da distinguere |
+| --- | --- |
+| [SMB protetto](../protocol-efficiency/samba.md#percorsi-effettivi) e [ReadyMedia](../storage-native/application-ioprio.md#readymedia) | In Samba il ramo `sendfile` esclude le letture firmate o cifrate. Il figlio HTTP di ReadyMedia può usare `sendfile64` o ripiegare su lettura e socket. Cambiano anche le protezioni e il lavoro applicativo. |
+| [rTorrent 0.9.8 e libtorrent 0.13.8, audit RC25](../storage-native/application-ioprio.md#rtorrent) | Il loop dei peer legge i pezzi mappati per il seed e in ricezione trasferisce il payload nelle pagine condivise da socket o buffer. `mmap` lascia possibili fault, copie, sincronizzazione e writeback. Il thread `rtorrent disk` serve la [coda hash](../../../apps/rtorrent/cesa/queue.patch) condivisa fra pezzi ricevuti e recheck. Separare il costo della verifica da quello del trasferimento. |
+| [aMule 3.2.7, motore 3.2.0](../storage-native/application-ioprio.md#amule) | [MMapEnabled](https://github.com/amule-org/amule/blob/0db738ed62ae660de2970db494976ca592bd878b/src/Preferences.cpp#L1237) nasce disattivato. Verificare build e preferenza effettive. In upload il [pool di quattro worker](https://github.com/amule-org/amule/blob/0db738ed62ae660de2970db494976ca592bd878b/src/StorageReadPool.h#L34-L99) ammette una lettura pendente per chiave di storage. La [lettura mappata](https://github.com/amule-org/amule/blob/0db738ed62ae660de2970db494976ca592bd878b/src/UploadDiskIOThread.cpp#L572-L599) anticipa i fault e copia il blocco prima della costruzione dei pacchetti. In ricezione il [buffer della parte](https://github.com/amule-org/amule/blob/0db738ed62ae660de2970db494976ca592bd878b/src/PartFile.h#L82-L107) copia i dati. Writer e verificatore sono distinti e serializzano l’accesso allo stesso handle. [FlushAt](https://github.com/amule-org/amule/blob/0db738ed62ae660de2970db494976ca592bd878b/src/FileArea.cpp#L322-L351) usa `WriteAt` oppure `msync` sul mapping. |
+
+## Contatori e limiti di attribuzione
+
+La [diagnosi a RAID inattivo](smb-server-qualification.md#diagnosi-separata-a-raid-inattivo) confronta SMB e NFS isolati, poi insieme su file distinti, sullo stesso inode e su file residenti. Il carico CPU locale e il lettore diretto calibrati sono controlli separati. I campi seguenti descrivono il metodo diagnostico. Le finestre storiche conservano soltanto i valori effettivamente raccolti.
+
+- **CPU.** Fra due campioni coerenti, calcolare `1000 × Δ(user + nice + system + irq + softirq) / CLK_TCK` e dividere per i MiB utili dello stesso intervallo. Tenere separati iowait e tempo trascorso. Con zero byte riportare lo stallo e il costo assoluto. Confrontare i tick dei processi per PID e istante di avvio, verificando la stabilità dei thread NFS. La stima che include i figli raccolti da Samba è alternativa. La copertura dei worker brevi resta ignota.
+- **Rete e scheduling.** Rilevare eventi IRQ SATA, Ethernet e CESA, softirq, cambi di contesto globali e `Tcp RetransSegs` globali, in valori assoluti e per MiB. I cambi volontari e involontari del leader coprono solo quel task. Confrontare RPC READ/WRITE, byte NFS e code del pool con tempi di coda, RTT ed esecuzione del mount, se disponibili. [Gli arrivi al pool RPC](https://github.com/gregkh/linux/blob/v6.12.119/net/sunrpc/svc_xprt.c#L1461-L1477) e gli interrupt non contano i pacchetti Ethernet. Per il confronto LAN aggiungere byte e pacchetti RX/TX dell’interfaccia, errori, scarti e ritrasmissioni per connessione dove osservabili. Dichiarare traffico estraneo e offload. Per CIFS esiste una [diagnosi separata dei READ](tools/README.md#contare-i-read-effettivi-nel-client-cifs).
+- **Dischi e RAM.** Confrontare residenza delle pagine prima e dopo, fault maggiori, reclaim, swap e settori letti e scritti su MD e sui singoli membri. Confermare le letture dalla cache con pagine residenti e zero settori letti sull’array nella finestra. La residenza istantanea non dà la percentuale di hit. Per stimare la discontinuità degli accessi servono offset e ordine delle richieste per membro in una traccia separata. I contatori aggregati non misurano gli spostamenti delle testine. [Piano storage](storage-concurrency-plan.md)
+
+### Costo per byte, evento e connessione
+
+| Unità | Misura | Confronto necessario |
+| --- | --- | --- |
+| Byte utile | CPU ms/MiB, byte sul filo per MiB utile | Stesso tasso utile, direzione, verifica e persistenza |
+| Evento | Eventi/s, eventi/MiB e CPU per evento della stessa classe, quando attribuibile | A pari tasso utile e numero di connessioni, variare un fattore che cambia la frequenza di READ, pacchetti, IRQ, syscall o risvegli |
+| Connessione | CPU incrementale al secondo, memoria per connessione e costo di apertura | Stessa banda aggregata e stesso contenuto con un peer e più peer |
+
+Dividere la CPU totale per il numero di eventi descrive l’intera finestra. Per stimare il costo marginale di una classe, confrontare l’aumento di CPU con l’aumento di eventi in più repliche a pari byte utili, tenendo stabili le altre classi osservabili. IRQ, pacchetti, risvegli e syscall sono grandezze correlate. I rispettivi rapporti non vanno sommati. Separare le connessioni aperte ma inattive dalle connessioni che trasferiscono dati.
+
+## Confronto futuro a velocità pareggiata
+
+Usare peer sintetici confinati alla LAN, dati identici poco comprimibili e SHA-256 indipendente. Misurare separatamente NAS → PC e PC → NAS, prima con un peer, poi con più peer a pari velocità utile aggregata. Registrare connessioni, blocchi, ordine degli offset, compressione, protezioni e riconnessioni. Pareggiare l’offerta dal generatore e verificare il tasso realmente ricevuto. Tenere distinta la prova libera. Separare RAM, file residenti e file più grandi della RAM con letture fisiche documentate. Alternare le repliche mantenendo invariati sicurezza, durabilità e configurazione dei servizi.
+
+rTorrent è il riferimento sperimentale per un percorso a file mappati già presente in Revival. Il confronto con aMule, NFS, SMB e i controlli TCP e HTTP deve stabilire quanto CPU, memoria e lavoro di rete richiede ciascun trasferimento comparabile.
+
+Misurare dal primo comando alla pubblicazione verificata, distinguendo connessione, primo progresso, pause, fine del trasferimento, verifica e sincronizzazione. Tenere separati seed, download, recheck e hashing dei file condivisi. Separare CPU del NAS e del PC e contare una sola volta il contenuto utile, distinguendo padding, duplicati e byte sul filo. TCP sintetico e HTTP Range isolano aspetti diversi del trasporto. La riproduzione della contesa richiede gli stessi servizi contemporanei e lo stesso stato MD del riferimento.
+
+La finestra fisica r2 ha trasferito 20 MiB in ingresso e 28,7 MiB in uscita con due peer e RAID inattivo. Il recheck RC25 concorrente con SMB ha ricevuto zero byte dai peer. Il banco aMule ARM926 controlla anche la sovrapposizione col recheck e importa l’helper rTorrent dalla sua posizione attuale. [Finestra fisica r2](README.md#ts-419p--finestra-alternata-di-10-minuti-19-dicembre-2026) · [Recheck RC25](../v1.0-rc25/README.md#cesa-and-application-crypto) · [Banco aMule ARM926](../../../apps/amule/bench-local-qemu.py)
