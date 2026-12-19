@@ -10,6 +10,8 @@ Il Manager prepara i file sul PC e può comunicare con il NAS se esegue già Rev
 
 ## Preparare file sul PC
 
+Nel [percorso di prima installazione del ramo di sviluppo](https://github.com/LoreXaI/Revival-OS/blob/main/manager/src/revival_manager/ui/Main.qml) i collegamenti alle guide si aprono nel browser quando la modalità Offline è disattivata. Puoi anche consultare qui i [controlli prima dell’installazione](first-install.md), il [ritorno a QTS](qnap-recovery.md) e le [opzioni di soccorso](update-recovery.md#scegliere-il-percorso-di-recupero).
+
 1. Scarica [Manager 0.3.0](https://github.com/LoreXaI/Revival-OS/releases/tag/manager-v0.3.0). Su Windows x64 verifica il digest prima di avviare il setup per utente, privo di firma Authenticode. Per assemblare usa **Impostazioni → Controlla ambiente**. Se necessario autorizza **Attiva WSL 2**, riavvia e autorizza **Configura Linux**. Su Ubuntu 26.04 x86-64 apri il pacchetto .deb con il gestore software e avvia Revival OS Manager. Il sistema installa le dipendenze. Per l’assemblaggio includi i pacchetti consigliati.
 2. In **Aggiungi NAS** prova **Cerca in rete** o inserisci l’indirizzo IPv4 locale mostrato dal router. Confronta il MAC e il modello completo sull’etichetta. Il nome annunciato in rete non certifica l’identità. L’inventario rimane sul PC.
 3. Leggi la scheda **Profilo hardware**. La [qualifica RC25 → 1.90](../testing/v1.90.md) riporta i risultati del banco alla data indicata. Per lo stato attuale del NAS usa la dashboard.

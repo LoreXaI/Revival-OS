@@ -27,6 +27,8 @@ Per un pacchetto applicativo `.swu` usa la sezione **Installa un pacchetto appli
 
 ## Scegliere il percorso di recupero
 
+Per il [ritorno a QTS](qnap-recovery.md) prepara il Live CD QNAP sul PC. Per il [soccorso Revival in RAM](https://github.com/LoreXaI/Revival-OS/blob/main/recovery/rescue/README.md) verifica quali partizioni e chiavi sono associate a RootFS1.
+
 | Stato del NAS | Percorso | Che cosa recupera |
 | --- | --- | --- |
 | Aggiornamento completato, Revival è avviato e l'interfaccia amministrativa risponde | Per tornare alla versione precedente serve un bundle di recupero firmato per la root attualmente installata. Si carica come aggiornamento e si procede con il riavvio ordinato. | La precedente root Revival su `p1`. I dati su `p2` e SATA hanno un ciclo di ripristino separato. |
