@@ -2,6 +2,8 @@
 
 **19 dicembre 2026 · Ramo sperimentale `experimental/sata-mv` · Base [8e196b6](https://github.com/LoreXaI/Revival-OS/commit/8e196b60a6d73fac3d5d5e93a74d8785533a9250)**
 
+**[Fase 3 · simulazione Orion, PCIe INTx ed EDMA](phase3.md)** · [Banco e dataset riproducibili](sim/README.md) · [Workaround del 7042](workarounds-7042.md) · [S0–S4 e compatibilità C2](qualification.md)
+
 **[Fase 2 · SATA-01, diagnostica e qualificazione](phase2.md)** · [Patch separate e verifica LCD](../../../../kernel/experiments/sata-mv/README.md) · [Misure e profili A–E](performance/README.md)
 
 **Decisione della fase 1.** Conservare NCQ, INTx e le due soglie di coalescenza a zero. La priorità per le baie è misurare i tempi dei completamenti sotto check. Il problema del secondo controller riguarda invece l’assegnazione dei pin. Va studiato separatamente, preservando la seconda Ethernet.
