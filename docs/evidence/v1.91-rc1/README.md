@@ -118,3 +118,32 @@ Il client ha ricevuto e decodificato l'intero video sintetico da 644,6 MiB in 60
 Download Station ha scaricato 20 MiB e servito 28,7 MiB a due peer sintetici locali. I due file sono stati verificati con SHA-256 sul NAS. Il peer di upload ha verificato un ciclo completo di lettura. Il contatore del peer di download ha registrato 34 riconnessioni complessive e il tracciato non distingue quelle successive al completamento. Nei campioni ai confini delle fasi MemAvailable era compresa fra 427.548 e 429.844 KiB. La CPU totale attiva è stata dell'83,6% nella fase SMB e del 46,3% nella fase Download Station. I membri SATA erano a 26–27 °C. Nessuna degradazione RAID, discrepanza o errore ext4 osservato.
 
 La pianificazione ordinaria è stata ripristinata prima dell'avvio della finestra e il turno RAID aggiuntivo non è partito. Dopo la prova sono stati rimossi la condivisione, i file e le due sessioni torrent, e l'accesso temporaneo è stato revocato. Il campione comprende una replica da 10 minuti, con richieste HTTPS di telemetria e riproduzione DLNA decodificata dal client. La campagna precedente misurava la pagina HTTPS e copie locali. I due banchi misurano operazioni differenti.
+
+### TS-419P+ · Ripetizione con verifica RAID attiva sulla r2
+
+Il carico alternato è stato ripetuto con il check MD avviato esplicitamente per la prova. Il primo tentativo ha perso l’attribuzione nell’osservatore appena dopo l’avvio MD. Il check ha continuato a lavorare. Durante il ripristino delle impostazioni di prova, Samba si è fermato e la protezione del montaggio ha rifiutato il riavvio richiesto a check in corso. È ripartito dopo che il check di prova è stato fermato. Al secondo tentativo Samba era già avviato e l'osservazione passiva ha permesso di misurare sei minuti con `sync_action=check`.
+
+| Fase | p95 senza check | p95 con check | Campioni senza/con check |
+| --- | ---: | ---: | ---: |
+| DLNA e telemetria autenticata | 873 ms | 1.426 ms | 40 / 40 |
+| DLNA, SMB cifrato, File Manager e telemetria autenticata | 1.806 ms | 3.135 ms | 80 / 79 |
+
+La copia SMB ha ricevuto circa 480 MiB in 239 secondi di sovrapposizione con il check, pari a circa 2,0 MiB/s. La copia si è conclusa dopo l'interruzione del check con SHA-256 corrispondente. Il riferimento a RAID inattivo era 3,75 MiB/s per la copia completa. L’elenco del File Manager ha restituito tre volte HTTP 503 `volume_unavailable` in presenza del check. La terza fase DLNA e Download Station è iniziata dopo l’interruzione del check. Le misure coprono un confronto esplorativo su due finestre e non consentono di stimare il tempo di completamento del check o l'effetto di un diverso limite di velocità MD.
+
+La prova è terminata con la cancellazione del solo check di test, con offset del check riportato al valore iniziale verificato. Il RAID1 è tornato sano e inattivo, con zero discrepanze osservate e zero errori ext4. I servizi e la pianificazione ordinaria sono stati ripristinati e i dati e gli accessi sintetici sono stati rimossi. Un’interruzione controllata non costituisce un esito di verifica del RAID.
+
+## Revisione tecnica r3 · Qualificazione host e ARM926
+
+| Area | Riscontro |
+| --- | --- |
+| Audit della rootfs | Quattro job riconosciuti nel profilo completo. Rifiutata sia l’assenza del solo tick di manutenzione sia l’assenza di tutti i job. Profilo minimale senza overlay accettato. |
+| Osservatore MD | Un check completo con esito attribuito e 20 copie ext4 verificate durante l’avanzamento. Quattro cancellazioni di check propri con `sync_min` ripristinato a zero, nei quattro casi di mount sysfs. Un check subentrato e un check con richiesta scaduta sono proseguiti senza attribuzione. |
+| Samba | Con check sano in corso, rifiutate prima dell'arresto le modifiche che richiedono riavvio. Connessioni esistenti e nuove hanno trasferito dati. A array inattivo, modifica e revoca si applicano. Con avvio fallito nel banco, ripristinata la condivisione precedente. |
+| NFS e rTorrent | Fixture dei gestori con riavvio impedito. Processo e impostazioni correnti conservati. La rimozione dell’export NFS attivo e l’arresto di rTorrent restano disponibili. |
+| File Manager | Riprodotto il 503 della r2 sul volume sano in `check`. La r3 consente letture e modifiche autorizzate durante `check` e nega l’accesso durante `repair`. Verificati permessi, contesa del lock e operazioni atomiche sul volume. |
+| Dashboard | Passati in Firefox i test di impostazioni, permessi delle cartelle e login. |
+| Immagine finale | Undici file aggiornati e controllo ext4 passato. La root assemblata ha superato l’audit e 15 verifiche HTTPS native. Preparazione SWUpdate firmata con chiavi di prova, installazione e ritorno alla r2 tramite soccorso ARM926. La GPT e la partizione di stato sono risultate identiche. |
+
+L’osservatore abbina l’avvio del worker alla richiesta su `sync_action` e all’inizio di `sync_completed`. Se mancano evidenze coerenti all’avvio o al completamento, l’esito resta da verificare. Dopo un annullamento confermato, un offset ambiguo rimane intatto. Il kernel non assegna un identificativo atomico dell’operazione che permetta di escludere tutte le corse con comandi MD eseguiti direttamente da un altro processo privilegiato. [Linux MD](https://docs.kernel.org/6.12/admin-guide/md.html) · [Implementazione Linux 6.12.119](https://github.com/gregkh/linux/blob/v6.12.119/drivers/md/md.c)
+
+La root r3 locale riusa l’immagine di laboratorio r2 e introduce il delta di servizi, osservatore e dashboard. Le prove ARM926 verificano il comportamento del software su un RAID1 virtuale. Per misurare latenza, avanzamento e throughput della r3 mentre i servizi sono in uso occorre il prossimo check fisico con la r3 installata. Linux MD continua a gestire la contesa con gli altri accessi e con i limiti di velocità della r2. I dati della finestra fisica parziale non giustificano ancora un regolatore aggiuntivo. [Controlli e condizioni di adozione](../storage-native/workload.md#condizioni-per-introdurre-controlli)
