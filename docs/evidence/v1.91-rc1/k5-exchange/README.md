@@ -1,6 +1,6 @@
 # Scambio K5 v1 sul ramo Ethernet
 
-[Contratto del simulatore](https://github.com/LoreXaI/Revival-OS/tree/204446d15deacef234326f52c92be5b8f9cff76e/tools/kirkwood-sim/contracts/k5-v1) · [Esportatore](../tools/ethernet/k5_export.py) · [Test locali](../tools/ethernet/test_k5_export.py)
+[Contratto del simulatore](https://github.com/LoreXaI/Revival-OS/tree/2655d80febe4cf5ee96dab98f1dac6f8235f7ab0/tools/kirkwood-sim/contracts/k5-v1) · [Esportatore](../tools/ethernet/k5_export.py) · [Test locali](../tools/ethernet/test_k5_export.py)
 
 ## Fixture ETH-T0
 
@@ -23,7 +23,7 @@ python3 -B "$K" fixture "$OUT/eth-t0-model-01"
 diff -r "$OUT/eth-t0-model-01" "$E/k5-exchange/eth-t0-model-01"
 python3 -B "$K" historical "$OUT/historical-01"
 mkdir "$OUT/sim"
-git archive 204446d15deacef234326f52c92be5b8f9cff76e:tools/kirkwood-sim | tar -xf - -C "$OUT/sim"
+git archive 2655d80febe4cf5ee96dab98f1dac6f8235f7ab0:tools/kirkwood-sim | tar -xf - -C "$OUT/sim"
 (cd "$OUT/sim"
  python3 -B -m adapters.k5_exchange contracts/k5-v1/fixture
  python3 -B -m adapters.k5_exchange "$OUT/eth-t0-model-01"
@@ -47,10 +47,12 @@ Gli identificativi dei flussi sono ordinali locali alla finestra. `bytes_delta` 
 ```sh
 python3 -B "$E/tools/ethernet/k5_cases.py" pause-01 "$CASES" "$OUT/pause-01" --samba-sha "$SAMBA_SHA"
 python3 -B "$K" validate "$OUT/pause-01"
-(cd "$OUT/sim" && python3 -B -m adapters.k5_exchange "$OUT/pause-01")
+PYTHONPATH="$OUT/sim" python3 -B "$E/tools/ethernet/check_k5_projection.py" "$OUT/pause-01"
 ```
 
-Per una fase interrotta prima della chiusura del record serve il motivo dal registro, per esempio `--stop 3 irq_limit`. Le fasi incomplete prive di un motivo arrestano l'esportazione. Il motivo esplicito ha precedenza e `smb_status` conserva separatamente l'esito del processo. Lo stato `success` richiede i digest dei byte utili e ammette una copia censurata al termine programmato. I byte aggiuntivi nel file locale sono in `smb_post_cutoff_bytes`. Un timeout resta tale anche quando il digest del prefisso ricevuto è valido.
+Il [controllo di proiezione](../tools/ethernet/check_k5_projection.py) verifica che il dataset v1 conservi esito, motivo di arresto, copertura e campioni della dashboard con metodo e percentili originali. Il campo `percentile_method` è presente su ogni finestra di fase 5. Nel test storico la fonte non indica il metodo completo e i percentili restano disponibili soltanto nel pacchetto K5.
+
+Per una fase interrotta prima della chiusura del record serve il motivo dal registro, per esempio `--stop 3 irq_limit`. Se il registro non permette di stabilire la causa, `--stop 3 cause_unavailable` registra una finestra incompleta con questa limitazione. Una fase ancora aperta senza indicazione di arresto blocca l'esportazione. Il motivo esplicito ha precedenza e `smb_status` conserva separatamente l'esito del processo. Lo stato `success` richiede i digest dei byte utili e ammette una copia censurata al termine programmato. I byte aggiuntivi nel file locale sono in `smb_post_cutoff_bytes`. Un timeout resta tale anche quando il digest del prefisso ricevuto è valido.
 
 ### Provenienza e convenzioni
 

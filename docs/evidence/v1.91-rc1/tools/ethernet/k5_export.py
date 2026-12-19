@@ -250,6 +250,7 @@ STOPS = {
     'integrity': 'error', 'timeout': 'timeout', 'no_progress': 'no_progress',
     'missing_telemetry': 'missing_telemetry', 'guard_stop': 'guard_stop',
     'precondition_failed': 'precondition_failed', 'incomplete': 'incomplete',
+    'cause_unavailable': 'incomplete',
     'process_failure': 'error', 'heartbeat_expired': 'guard_stop',
     'irq_limit': 'guard_stop', 'unhandled_changed': 'guard_stop',
 }
@@ -302,6 +303,7 @@ def window(ref, src, synthetic=False):
         row.update({name: src.get(name) for name in CASE_FIELDS})
         row['coverage_ns'] = src.get('coverage_ns')
         row['smb_status'] = src.get('smb_status')
+        row['percentile_method'] = 'nearest_rank'
         if offer is None:
             row['nfs_offer_Bps'] = 0
     if 'md_read_sectors' in src:
@@ -404,7 +406,7 @@ REF = ('session_id', 'run_id', 'window_id')
 
 def validate_window(w, acquired):
     extras = CASE_FIELDS if acquired else ()
-    case_text = ('smb_status',) if acquired else ()
+    case_text = ('smb_status', 'percentile_method') if acquired else ()
     fields(w, (*REF, *case_text, 'pair_id', 'status', 'stop_reason', 'irq', 'md_state', 'provider',
                'integrity', 'censored', 'storage', 'missing_reason'),
            (*WINDOW_FIELDS, *extras, 'replica', 'rx_budget', 'tx_credit', 'refill_credit', 'nfs_offer_Bps'))
@@ -433,6 +435,7 @@ def validate_window(w, acquired):
     app_ns = interval(w)
     counter_ns = interval(w, 'counter_')
     if acquired:
+        check(w['percentile_method'] == 'nearest_rank', 'dashboard method')
         check(w['irq_cesa'] is None and w['worker_cpu_ns'] is None, 'unobserved attribution')
         check(w['smb_status'] in SMB_STATES | {None}, 'unrecognized transport status')
     if acquired and w['status'] == 'success':

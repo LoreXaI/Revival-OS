@@ -100,10 +100,16 @@ class NewCases(unittest.TestCase):
             (directory / 'case.json').write_bytes(k.encode(case))
             with self.assertRaises(ValueError):
                 cases.record(directory, 1)
+            unknown = cases.record(directory, 1, 'cause_unavailable')
+            self.assertEqual(unknown['status'], 'incomplete')
+            self.assertEqual(unknown['stop_reason'], 'cause_unavailable')
             rec = cases.record(directory, 1, 'irq_limit')
             rows = k.physical([rec])
             self.assertNotIn(b'private', k.encode(rows))
             window = rows['windows'][0]
+            self.assertEqual(window['percentile_method'], 'nearest_rank')
+            with self.assertRaisesRegex(ValueError, 'dashboard method'):
+                k.validate_window(dict(window, percentile_method='unknown'), acquired=True)
             self.assertEqual(window['nfs_offer_Bps'], 0)
             self.assertEqual(window['status'], 'guard_stop')
             self.assertEqual(window['stop_reason'], 'irq_limit')
