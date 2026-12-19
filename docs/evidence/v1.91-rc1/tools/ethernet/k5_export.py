@@ -239,6 +239,39 @@ def manifest(batch, sha, *, synthetic=False):
         controllers=controllers(synthetic)), 'synthetic' if synthetic else 'unavailable')
 
 
+RUNNERS = {'pause-01': '58028b871fb2ea6e31b35e555a98cabd9bc53980195f5840c8f7d0acd1012199'}
+GUARD = '9cc02c5bc0c6ea14bcc00c8c8e5138145b23cef09dea207d0185e67078460996'
+DTB = 'd0f1a865bbe99b5a4d41a97827a1626229eb04851b00c481af2d8aea114488bb'
+SMB_ERRORS = {'protocol_timeout': 'timeout', 'interrupted': 'incomplete', 'client_error': 'error',
+              'launch_error': 'error', 'integrity_error': 'error', 'short_file': 'incomplete'}
+SMB_STATES = set(SMB_ERRORS) | {'bench_cutoff', 'complete'}
+STOPS = {
+    **SMB_ERRORS,
+    'integrity': 'error', 'timeout': 'timeout', 'no_progress': 'no_progress',
+    'missing_telemetry': 'missing_telemetry', 'guard_stop': 'guard_stop',
+    'precondition_failed': 'precondition_failed', 'incomplete': 'incomplete',
+    'process_failure': 'error', 'heartbeat_expired': 'guard_stop',
+    'irq_limit': 'guard_stop', 'unhandled_changed': 'guard_stop',
+}
+
+
+def bench_manifest(batch, samba_sha):
+    check(batch in RUNNERS and re.fullmatch('[a-f0-9]{40}', samba_sha), 'unknown batch or SHA')
+    m = manifest(batch, ETH)
+    m.update(dtb_sha=DTB, profile=batch, guard_version=GUARD, runner_sha256=RUNNERS[batch],
+             samba_sha=samba_sha, missing_reason={}, build_source='kernel_notes',
+             clocksource='orion_clocksource', percentile_method='nearest_rank')
+    return m
+
+
+CASE_FIELDS = (
+    'counter_busy_ns counter_first_span_ns counter_last_span_ns '
+    'eth_first_send_ns eth_first_reply_ns eth_last_send_ns eth_last_reply_ns '
+    'eth_first_uptime_ns eth_last_uptime_ns smb_post_cutoff_bytes negotiated_read_bytes '
+    'pending_requests first_read_ns max_read_gap_ns irq_cesa'
+).split()
+
+
 # K5 v1 names on the left. C0 MAC frames are good TX frames, not netdev packets.
 WINDOW_FIELDS = {
     'useful_ns': 'elapsed_ns', 'polls': 'c0_polls', 'mac_frames': 'mac_tx_good_frames',
@@ -265,6 +298,12 @@ def window(ref, src, synthetic=False):
                nfs_offer_Bps=offer * MIB if offer else None, irq=src.get('irq'),
                md_state=src.get('md_state'), provider=None, integrity=src.get('integrity'),
                censored=src.get('censored'), storage=[])
+    if src.get('acquired'):
+        row.update({name: src.get(name) for name in CASE_FIELDS})
+        row['coverage_ns'] = src.get('coverage_ns')
+        row['smb_status'] = src.get('smb_status')
+        if offer is None:
+            row['nfs_offer_Bps'] = 0
     if 'md_read_sectors' in src:
         row['storage'].append(reasons(dict(controller_id='pcie_7042', port=None,
                                            scope='md', read_sectors=src['md_read_sectors']),
@@ -275,7 +314,10 @@ def window(ref, src, synthetic=False):
                                       port='unknown'))
     if synthetic:
         return reasons(row, 'synthetic')
+    cpu_unusable = src.get('counter_busy_ns') is not None and row['cpu_ns'] is None
     return reasons(row, provider='no_per_pdu_attribution',
+                   irq_cesa='no_vector', worker_cpu_ns='no_worker_coverage',
+                   cpu_ns='ticks_exceed_interval' if cpu_unusable else 'not_measured',
                    nfs_offer_Bps='uncapped' if offer == 0 else 'not_measured')
 
 
@@ -342,7 +384,8 @@ def fields(row, fixed, numeric):
         if row.get(key) is not None:
             check(type(row[key]) is bool, 'expected a boolean')
     allowed = {'not_measured', 'no_per_pdu_attribution', 'uncapped', 'no_pair', 'ambiguous',
-               'socket_replaced', 'counter_regression', 'missing_tcp_counters'}
+               'socket_replaced', 'counter_regression', 'missing_tcp_counters',
+               'ticks_exceed_interval', 'no_vector', 'no_worker_coverage'}
     missing = {key for key, value in row.items() if value is None and key != 'stop_reason'}
     check(set(row['missing_reason']) == missing
           and set(row['missing_reason'].values()) <= allowed, 'invalid missing reason')
@@ -359,18 +402,22 @@ def interval(row, prefix=''):
 REF = ('session_id', 'run_id', 'window_id')
 
 
-def validate_window(w):
-    fields(w, (*REF, 'pair_id', 'status', 'stop_reason', 'irq', 'md_state', 'provider',
+def validate_window(w, acquired):
+    extras = CASE_FIELDS if acquired else ()
+    case_text = ('smb_status',) if acquired else ()
+    fields(w, (*REF, *case_text, 'pair_id', 'status', 'stop_reason', 'irq', 'md_state', 'provider',
                'integrity', 'censored', 'storage', 'missing_reason'),
-           (*WINDOW_FIELDS, 'replica', 'rx_budget', 'tx_credit', 'refill_credit', 'nfs_offer_Bps'))
+           (*WINDOW_FIELDS, *extras, 'replica', 'rx_budget', 'tx_credit', 'refill_credit', 'nfs_offer_Bps'))
     for field, regex in zip((*REF, 'pair_id'), (r's\d+', r'r\d+-\d+', 'w1', r'p\d+-\d+')):
         check(re.fullmatch(regex, w[field], re.ASCII), 'invalid pseudonym')
     check(w['replica'] is not None and w['status'] in STATUSES, 'invalid status')
     if w['status'] == 'success':
         check(w['stop_reason'] is None, 'success with stop reason')
     else:
-        check(w['stop_reason'] in STATUSES - {'success'}, 'failure without reason')
+        check(STOPS.get(w['stop_reason']) == w['status'], 'failure without reason')
     check(w['md_state'] in (None, 'idle', 'check') and w['provider'] is None, 'attribution')
+    if w['irq'] is not None:
+        check(isinstance(w['irq'], dict) and set(w['irq']) == {'30', '35'}, 'unexpected IRQ')
     for key, value in (w['irq'] or {}).items():
         check(re.fullmatch('[0-9]{1,3}', key), 'IRQ vector')
         count(value)
@@ -385,6 +432,22 @@ def validate_window(w):
         check(x == expected, 'storage host or fields')
     app_ns = interval(w)
     counter_ns = interval(w, 'counter_')
+    if acquired:
+        check(w['irq_cesa'] is None and w['worker_cpu_ns'] is None, 'unobserved attribution')
+        check(w['smb_status'] in SMB_STATES | {None}, 'unrecognized transport status')
+    if acquired and w['status'] == 'success':
+        check(w['smb_status'] in ('complete', 'bench_cutoff'), 'SMB process status')
+        check(w['smb_bytes'] == w['smb_verified_bytes'] and w['nfs_bytes'] == w['nfs_verified_bytes']
+              and w['smb_bytes'] and w['nfs_bytes'] is not None, 'unverified useful bytes')
+        check(app_ns and counter_ns and w['irq'] and w['coverage_ns'] == w['useful_ns']
+              and w['integrity'] is True and scopes == {'md', 'member0', 'member1'},
+              'incomplete coverage')
+        check(w['eth_first_send_ns'] <= w['eth_first_reply_ns'] <= w['start_ns']
+              < w['end_ns'] <= w['eth_last_send_ns'] <= w['eth_last_reply_ns']
+              and w['eth_first_uptime_ns'] < w['eth_last_uptime_ns'], 'Ethernet interval')
+        check(w['counter_busy_ns'] == w['cpu_ns'] or
+              (w['counter_busy_ns'] > counter_ns and w['cpu_ns'] is None), 'CPU ticks')
+        check(w['nfs_offer_Bps'] != 0 or w['nfs_bytes'] == 0, 'SMB-only with NFS traffic')
     if w['cpu_ns'] is not None:
         check(counter_ns and (w['softirq_ns'] or 0) <= w['cpu_ns'] <= counter_ns, 'CPU time')
     if w['useful_ns'] is not None:
@@ -403,11 +466,14 @@ def validate(directory):
     if m['source_kind'] == 'modeled':
         check(encode([content, tables]) == encode(synthetic()), 'unexpected modeled data')
         return m, tables
-    check(content == manifest('historical-01', ETH), 'unexpected profile')
+    acquired = m['batch_id'] in RUNNERS
+    expected = (bench_manifest(m['batch_id'], m['samba_sha']) if acquired
+                else manifest('historical-01', ETH))
+    check(encode(content) == encode(expected), 'unexpected profile')
     check(set(tables) == {'windows', 'tcp'}, 'poll sample without timing probe')
     windows, flows = set(), set()
     for w in tables['windows']:
-        validate_window(w)
+        validate_window(w, acquired)
         ref = tuple(w[k] for k in REF)
         check(ref not in windows, 'duplicate window')
         windows.add(ref)

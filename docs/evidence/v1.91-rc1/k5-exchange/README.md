@@ -39,3 +39,28 @@ Il test copre 42 finestre ammesse, 840 risposte dashboard e 84 coppie TCP. Gli a
 Gli identificativi dei flussi sono ordinali locali alla finestra. `bytes_delta` deriva da TCP_INFO bytes_sent, `retrans_delta` da total_retrans in segmenti, `bytes_retrans` da bytes_retrans. `elapsed_ns` descrive solo i due campioni TCP dello stesso socket. Cambio di socket, ambiguità o regressione dei contatori escludono i delta. Nessuna identità del socket è esportata.
 
 `mac_frames` conta i buoni frame MAC TX. `tx_descriptors` conta i descrittori recuperati. `rx_processed` e `refill_success` sono due contatori distinti. `rx_discard` può includere scarti di filtro. La CPU cumulativa include softirq. Il rapporto CPU/MiB richiede identità di clock, estremi e copertura utile. `storage` mantiene l'array e i membri su righe separate con settori da 512 B. Un vettore SATA si conta una volta sola. Una porta locale non identifica una baia. Il controller integrato privo di driver resta distinto dal 7042.
+
+## Finestre C2 di fase 5
+
+[Lettore locale dei casi](../tools/ethernet/k5_cases.py) per il profilo `pause-01`. Il coordinatore indica la cartella privata del blocco chiuso, il commit delle riduzioni Samba e una destinazione nuova. Il lettore ignora autenticazione, file delle copie e contenuti di rete. Elabora soltanto gli aggregati numerici e gli esiti previsti. Prima di pubblicare si controllano la corrispondenza con il registro del banco e l'importazione dal simulatore.
+
+```sh
+python3 -B "$E/tools/ethernet/k5_cases.py" pause-01 "$CASES" "$OUT/pause-01" --samba-sha "$SAMBA_SHA"
+python3 -B "$K" validate "$OUT/pause-01"
+(cd "$OUT/sim" && python3 -B -m adapters.k5_exchange "$OUT/pause-01")
+```
+
+Per una fase interrotta prima della chiusura del record serve il motivo dal registro, per esempio `--stop 3 irq_limit`. Le fasi incomplete prive di un motivo arrestano l'esportazione. Il motivo esplicito ha precedenza e `smb_status` conserva separatamente l'esito del processo. Lo stato `success` richiede i digest dei byte utili e ammette una copia censurata al termine programmato. I byte aggiuntivi nel file locale sono in `smb_post_cutoff_bytes`. Un timeout resta tale anche quando il digest del prefisso ricevuto è valido.
+
+### Provenienza e convenzioni
+
+- `acquisition_sha` identifica la parte pubblica usata per l'acquisizione, il [guardiano Ethernet](https://github.com/LoreXaI/Revival-OS/blob/5ae610359aea6580335a93343b0538ef2c437ac5/docs/evidence/v1.91-rc1/tools/ethernet/guard/ethernet_guard.py). `guard_version` è il suo SHA-256. `runner_sha256` copre lo script privato di orchestrazione del blocco. `samba_sha` identifica le riduzioni sul ramo Samba. `build_sha` e `dtb_sha` sono rispettivamente SHA-256 di `/sys/kernel/notes` e `/sys/firmware/fdt`.
+- Il controllo B1 ha osservato un unico vettore storage, 35 per il 7042, e il vettore 30 per Ethernet. L'associazione del delta aggregato storage al 35 vale solo per questo avvio. Mancava una riga IRQ CESA. `irq_cesa` e `provider` restano ignoti. Il profilo NCQ e le soglie derivano dall'inventario citato sopra. Il controllo dei percorsi dei membri confermava ata1 e ata2 su PCIe. In assenza di `port_no` l'ordinale del membro resta separato da `port`, che K5 numera da zero.
+- Ogni caso ha un solo `run_id` e una finestra. Per le coppie della matrice `pair_id` riporta il livello di offerta e il numero di coppia. I controlli senza coppia hanno un identificativo singolo e replica zero. Nel test storico lo stesso ordinale di carico e replica è riutilizzato fra le sette serie. Il limite NFS di 8 MiB/s vale 8.388.608 B/s. Zero indica SMB esclusivo. Il carico libero è nullo con motivo `uncapped`.
+- `read_max_bytes` è il limite del server. `negotiated_read_bytes` è quello negoziato e `read_actual_bytes` il massimo richiesto osservato. Le distribuzioni di richieste e residui restano nelle riduzioni Samba. `first_read_ns` e `max_read_gap_ns` riguardano il completamento READ sul client. `smb_max_pause_ns` usa il massimo fra prima crescita, intervalli di crescita del file e pausa terminale. Le richieste pendenti restano separate. La dashboard include le richieste avviate nell'intervallo utile semiaperto. I percentili seguono il rango superiore sui campioni validi. Errori e numerosità sono separati.
+
+### Orologi
+
+`start_ns` ed `end_ns` delimitano la finestra osservata sul clock monotono del client. La durata utile si ferma al primo fra fine osservata e scadenza programmata. `coverage_ns` indica la copertura applicativa conosciuta. Gli estremi `counter_*` sono i punti medi delle letture di uptime del NAS per CPU, array, membri e IRQ storage. Le due ampiezze delle letture sono registrate in ns. I tick CPU sono a 100 Hz e comprendono user, nice, system, IRQ e softirq. Il valore grezzo convertito è `counter_busy_ns`. Qualora superi l'intervallo stimato su un solo core, `cpu_ns` resta nullo. La copertura dei worker Samba è ignota.
+
+Le letture Ethernet e C0 sono adiacenti a quelle CPU. `eth_first_uptime_ns` ed `eth_last_uptime_ns` hanno granularità 10 ms. I rispettivi `send_ns` e `reply_ns` le delimitano sul client. I due estremi TCP sono sul clock monotono NAS. Con questa strumentazione gli intervalli non coincidono, quindi K5 non fornisce CPU/MiB.

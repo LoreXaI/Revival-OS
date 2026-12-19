@@ -3,6 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
+import k5_cases as cases
 import k5_export as k
 
 
@@ -52,6 +53,63 @@ class Reduction(unittest.TestCase):
         self.assertEqual(sum(len(w['tcp']) for w in rows), 84)
         self.assertEqual(sum(w['dashboard_count'] for w in rows), 840)
         self.assertTrue(all('start_ns' not in w for w in rows))
+
+
+class NewCases(unittest.TestCase):
+    def test_deadline(self):
+        smb = dict(digest_match=True, delivered_bytes=8, local_bytes=10, status='bench_cutoff',
+                   first_progress_s=1, max_between_progress_s=None, terminal_s=3)
+        phase = dict(smb=smb, start=1.5, end=5.6, seconds=4, status='observed',
+                     smb_bytes=8, nfs_bytes=0)
+        case = dict(mode='smb-only')
+        row = cases.application(phase, case, None)
+        self.assertEqual(row['elapsed_ns'], 4*k.NS)
+        self.assertEqual(row['end_ns'], 5_600_000_000)
+        self.assertEqual(row['smb_post_cutoff_bytes'], 2)
+        self.assertEqual(row['smb_verified_bytes'], 8)
+        self.assertEqual(row['smb_pause_ns'], 3*k.NS)
+        self.assertIsNone(cases.stop_reason(row))
+        smb.update(status='protocol_timeout')
+        self.assertEqual(cases.stop_reason(cases.application(phase, case, None)), 'protocol_timeout')
+        smb.update(digest_match=None)
+        phase.update(status='interrupted')
+        row = cases.application(phase, case, None)
+        self.assertIsNone(row['coverage_ns'])
+        self.assertIsNone(row['integrity'])
+        self.assertEqual(cases.stop_reason(row), 'protocol_timeout')
+        smb.update(digest_match=False)
+        self.assertEqual(cases.stop_reason(cases.application(phase, case, None)), 'integrity')
+
+        smb.update(digest_match=True, status='integrity_error', local_bytes=6)
+        row = cases.application(phase, case, None)
+        self.assertFalse(row['integrity'])
+        self.assertEqual(row['smb_verified_bytes'], 6)
+
+    def test_dashboard(self):
+        rows = [dict(start_s=i, ms=value) for i, value in enumerate([8, None, 1, 4, 9])]
+        reduced = cases.dashboard(rows, 1, 4)
+        self.assertEqual(reduced, dict(dashboard_count=2, dashboard_errors=1,
+                                       dashboard_p95_ns=4_000_000, dashboard_p99_ns=4_000_000))
+
+    def test_interruption(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            case = dict(sequence=1, kernel_notes_sha256=k.C2_NOTES, rx_usec=250, tx_usec=0,
+                        nfs_offer=None, pair=None, replica=None, read_max_bytes=8*k.MIB,
+                        mode='smb-only', ignored='private')
+            (directory / 'case.json').write_bytes(k.encode(case))
+            with self.assertRaises(ValueError):
+                cases.record(directory, 1)
+            rec = cases.record(directory, 1, 'irq_limit')
+            rows = k.physical([rec])
+            self.assertNotIn(b'private', k.encode(rows))
+            window = rows['windows'][0]
+            self.assertEqual(window['nfs_offer_Bps'], 0)
+            self.assertEqual(window['status'], 'guard_stop')
+            self.assertEqual(window['stop_reason'], 'irq_limit')
+            self.assertIsNone(window['start_ns'])
+            self.assertIsNone(window['cpu_ns'])
+            k.write(directory / 'batch', k.bench_manifest('pause-01', k.ETH), rows)
 
 
 class Batch(unittest.TestCase):
