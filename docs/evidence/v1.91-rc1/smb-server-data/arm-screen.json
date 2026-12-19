@@ -1,0 +1,342 @@
+{
+  "platform": "QEMU 10.2.1 versatilepb ARM926 256 MiB",
+  "kernel": "6.12.119",
+  "kernel_sha256": "08d1eae07f3530dc5c324fec5a5eee0248640bae8d44f408c3306ad684dceca9",
+  "root_sha256": "413d575b91b29f64b27ed91e7b89fe8dea033c3cdaa856d5dc831cda0cc590e6",
+  "smbd": "4.22.11 software",
+  "arm_client": "4.22.11",
+  "host_client": "4.23.6-Ubuntu-4.23.6+dfsg-1ubuntu2.4",
+  "order": [
+    "S0",
+    "R1",
+    "R2",
+    "R3",
+    "restore"
+  ],
+  "template_sha256": [
+    "b9922de9845e861bb8856266f6cadcb72f7a7dfec91b49655ebe72aabd1c980b",
+    "a13cfbd35dddc46475a06b4c20a664a891f2ab2ce44178b46dc3020fa1fad42d",
+    "3a520fbc3536e27aff02c6b5fe56b55d0bd561537b2097e65e29ff5833941aeb",
+    "2ad5f5416dcdb51f87dc24f97bc656c2b1906104e34a8614ab56a34361019265",
+    "b9922de9845e861bb8856266f6cadcb72f7a7dfec91b49655ebe72aabd1c980b"
+  ],
+  "negotiated_read": [
+    8388608,
+    1048576,
+    262144,
+    65536,
+    8388608
+  ],
+  "negotiated_write": 8388608,
+  "negotiated_trans": 8388608,
+  "negotiated_by": "smbprotocol 1.17.0, fresh independent connection for each server start",
+  "negotiated_dialect": "3.1.1",
+  "server_requires_signing": true,
+  "large_mtu": true,
+  "renderer_matrix": [
+    {
+      "profile": "groups",
+      "mode": "ro",
+      "runtime_sha256": [
+        "c0c8dccac1b99d6afebe28b5779cd235a12a01126d5831aa271d3a83d51769a5",
+        "c419bc95399f9cbf682d45538838fcd9c2e346a44dceace11b60a1c9af2c3dc4",
+        "277dfcd43a5ae83876a86da9ff1369c81b36a2a6edf96c78e522f397b5aac48b",
+        "24b5e30044bb0100fc41728fb119aae4998c2527cb09a12450a914a14106d5c5",
+        "c0c8dccac1b99d6afebe28b5779cd235a12a01126d5831aa271d3a83d51769a5"
+      ]
+    },
+    {
+      "profile": "groups",
+      "mode": "rw",
+      "runtime_sha256": [
+        "6b039790d2394ba1609cad83c099704813bbb0fb440c498e2eb64ac75b76c8cf",
+        "5e023a34272f25bdd0ffb0ff16c88bbffafaf83f1bee66a3c2f8e904d05eb6c2",
+        "b1bafb9d93623f6c8ec13883f489ae50ad1cc3563d4e0e7c8a72a4a099d4aa01",
+        "b3f38f69b53741b670d8d3ef80d7c13f99bc8b1a5d779f97edd17895e9924b85",
+        "6b039790d2394ba1609cad83c099704813bbb0fb440c498e2eb64ac75b76c8cf"
+      ]
+    },
+    {
+      "profile": "legacy",
+      "mode": "ro",
+      "runtime_sha256": [
+        "207c4f0e375de37173b4ca330b5c630f51213e465b3239e873ccbe22c8a6473f",
+        "94a5c169fadd9adb612e86de718abaa4f0f4be00a9378f759c14170e612f3968",
+        "72d7beb3d7da875b8470de36ee6bc8fb00424d73fe9359b85546f99351901635",
+        "0ea0a8aff779ce650706ef8e0af8a6f380eaa48abe8c50ff6e680bec6a46e530",
+        "207c4f0e375de37173b4ca330b5c630f51213e465b3239e873ccbe22c8a6473f"
+      ]
+    },
+    {
+      "profile": "legacy",
+      "mode": "rw",
+      "runtime_sha256": [
+        "f529fae3e6d1d40190f7c9f04ac79ecd16e5e640a52a6ecf15b8095f09d25e22",
+        "d90f4b5a8a11b590c33db6b8658a95bc2d3680c9ca4399058402da5484fdec86",
+        "7ebb5ff16af634b900f6a85267cafa4a44c25d757e60599fc1468fb9cc680460",
+        "852b6a4ae1bba4eddaf9e8b9cbb5067ae3f871ca6292dd9e2e3105ed8f7ed9c9",
+        "f529fae3e6d1d40190f7c9f04ac79ecd16e5e640a52a6ecf15b8095f09d25e22"
+      ]
+    },
+    {
+      "profile": "settings",
+      "mode": "ro",
+      "runtime_sha256": [
+        "34931eccc14a8d075246943ad9f20dcc4bdbe30b29642e94069630992b699a72",
+        "47ede401e500f747818bb0f4fb37c97e93fa050aac37aef0155105df61ae0256",
+        "c9b95d413ac9d8c76b000524d5ea72f6e41bb6d67496685e4c2b2c92a6812ebf",
+        "0ea20b72a7b38459286bb27951ce6eacc29db7b8d72dc74a225d1d781b5112b0",
+        "34931eccc14a8d075246943ad9f20dcc4bdbe30b29642e94069630992b699a72"
+      ]
+    },
+    {
+      "profile": "settings",
+      "mode": "rw",
+      "runtime_sha256": [
+        "42e82df0f220346adb88e1124fb12a408f35671cf0d49094dc91773e17983159",
+        "fbee5bfc92a2cc3aab033c4f21570b5caaaf19c737e7469b764e37388c06990d",
+        "c86142659de487b3531c103df0fc4ef58e90505290813ff6a87dd0608a16163f",
+        "d004d93271b3d918811ab7b4098253fea531fcd279dc54585b8f71797ddd94af",
+        "42e82df0f220346adb88e1124fb12a408f35671cf0d49094dc91773e17983159"
+      ]
+    },
+    {
+      "profile": "settings-groups",
+      "mode": "ro",
+      "runtime_sha256": [
+        "0fb07a25f845ab118201b9350d35d71b0e63e633d75ec07ad90eebb2839c8f96",
+        "75ce47dbf40234c048e3afaa63cdf326e1a7b9c938b542323f6b9e10083e1987",
+        "22680c0b78298d01b96233a700e33e8d90d24ab3faf67d6509f05231aa95add9",
+        "3f42f04c3106e67ee9dc8373568da49df644c507a67e848a91aa907e11e908fc",
+        "0fb07a25f845ab118201b9350d35d71b0e63e633d75ec07ad90eebb2839c8f96"
+      ]
+    },
+    {
+      "profile": "settings-groups",
+      "mode": "rw",
+      "runtime_sha256": [
+        "4207a5399dc0e8b905ce170854301607789d1d03df53349540d7cf7b50cc16a6",
+        "5481457ccb21b8a15cb3cc6d106d55819f7844a207e64de89e506d6c5826ad05",
+        "6678bccd898f5d7ad722433bf95a2edaf2e11c5125e64cc49f01684da60533f5",
+        "9da609cdbdb3e496f62dc2c304f71ce555cd109ea0b34c5e4062e5fe4544bc55",
+        "4207a5399dc0e8b905ce170854301607789d1d03df53349540d7cf7b50cc16a6"
+      ]
+    }
+  ],
+  "guest_settings_groups": {
+    "sha256": "9ccf6c5fcefd621f83024407c95dcc079ab71010ab17a48470cdbd55120e20ef",
+    "sample_bytes": 1048591,
+    "get_rw": 5,
+    "get_ro": 5,
+    "put_rw": 5,
+    "observed_on_separate_tree": [
+      "AES-128-CCM",
+      "AES-128-CMAC"
+    ]
+  },
+  "host_legacy_rw_128mib_zeros": {
+    "interval_ms": 100,
+    "backend": "software",
+    "md": "idle",
+    "diagnostic": false,
+    "rows": [
+      {
+        "variant": "S0",
+        "exit_code": 0,
+        "bytes": 134217728,
+        "duration_s": 11.411319,
+        "first_progress_s": 1.601896,
+        "max_gap_s": 1.301196,
+        "tail_s": 0.0,
+        "mib_s": 11.216933,
+        "sha256": "254bcc3fc4f27172636df4bf32de9f107f620d559b20d760197e452b97453917",
+        "protocol_timeout": false
+      },
+      {
+        "variant": "R1",
+        "exit_code": 0,
+        "bytes": 134217728,
+        "duration_s": 11.009897,
+        "first_progress_s": 0.300581,
+        "max_gap_s": 0.500495,
+        "tail_s": 0.0,
+        "mib_s": 11.625903,
+        "sha256": "254bcc3fc4f27172636df4bf32de9f107f620d559b20d760197e452b97453917",
+        "protocol_timeout": false
+      },
+      {
+        "variant": "R2",
+        "exit_code": 0,
+        "bytes": 134217728,
+        "duration_s": 9.508496,
+        "first_progress_s": 0.20046,
+        "max_gap_s": 0.200168,
+        "tail_s": 0.0,
+        "mib_s": 13.461645,
+        "sha256": "254bcc3fc4f27172636df4bf32de9f107f620d559b20d760197e452b97453917",
+        "protocol_timeout": false
+      },
+      {
+        "variant": "R3",
+        "exit_code": 0,
+        "bytes": 134217728,
+        "duration_s": 12.610666,
+        "first_progress_s": 0.200511,
+        "max_gap_s": 0.700579,
+        "tail_s": 0.0,
+        "mib_s": 10.150138,
+        "sha256": "254bcc3fc4f27172636df4bf32de9f107f620d559b20d760197e452b97453917",
+        "protocol_timeout": false
+      },
+      {
+        "variant": "restore",
+        "exit_code": 0,
+        "bytes": 134217728,
+        "duration_s": 11.010369,
+        "first_progress_s": 1.401611,
+        "max_gap_s": 1.301185,
+        "tail_s": 0.0,
+        "mib_s": 11.625405,
+        "sha256": "254bcc3fc4f27172636df4bf32de9f107f620d559b20d760197e452b97453917",
+        "protocol_timeout": false
+      }
+    ]
+  },
+  "separate_credit_diagnostic_8mib_zeros": {
+    "level": "0 smb2_credits:11",
+    "configured_max": 8192,
+    "initial_grants": [
+      1,
+      1,
+      8192
+    ],
+    "sha256": "2daeb1f36095b44b318410b3f4e8b5d989dcc7bb023d1426c492dab0a3053e74",
+    "rows": [
+      {
+        "variant": "S0",
+        "charged_equals_needed": true,
+        "charge_histogram_all_verifications": {
+          "1": 2,
+          "128": 1
+        },
+        "observed_grants_histogram": {
+          "0": 1,
+          "1": 10,
+          "128": 1,
+          "8192": 1
+        },
+        "inferred_data_mids": [
+          9,
+          9
+        ],
+        "inferred_data_count": 1,
+        "inferred_data_charge": 128
+      },
+      {
+        "variant": "R1",
+        "charged_equals_needed": true,
+        "charge_histogram_all_verifications": {
+          "1": 2,
+          "16": 8
+        },
+        "observed_grants_histogram": {
+          "0": 3,
+          "1": 10,
+          "16": 2,
+          "32": 3,
+          "8192": 1
+        },
+        "inferred_data_mids": [
+          9,
+          121
+        ],
+        "inferred_data_count": 8,
+        "inferred_data_charge": 16
+      },
+      {
+        "variant": "R2",
+        "charged_equals_needed": true,
+        "charge_histogram_all_verifications": {
+          "1": 2,
+          "4": 32
+        },
+        "observed_grants_histogram": {
+          "0": 16,
+          "1": 10,
+          "4": 16,
+          "8": 8,
+          "8192": 1
+        },
+        "inferred_data_mids": [
+          9,
+          133
+        ],
+        "inferred_data_count": 32,
+        "inferred_data_charge": 4
+      },
+      {
+        "variant": "R3",
+        "charged_equals_needed": true,
+        "charge_histogram_all_verifications": {
+          "1": 130
+        },
+        "observed_grants_histogram": {
+          "0": 21,
+          "1": 96,
+          "2": 21,
+          "8192": 1
+        },
+        "inferred_data_mids": [
+          9,
+          136
+        ],
+        "inferred_data_count": 128,
+        "inferred_data_charge": 1
+      },
+      {
+        "variant": "restore",
+        "charged_equals_needed": true,
+        "charge_histogram_all_verifications": {
+          "1": 2,
+          "128": 1
+        },
+        "observed_grants_histogram": {
+          "0": 1,
+          "1": 10,
+          "128": 1,
+          "8192": 1
+        },
+        "inferred_data_mids": [
+          9,
+          9
+        ],
+        "inferred_data_count": 1,
+        "inferred_data_charge": 128
+      }
+    ]
+  },
+  "idle_runtime_reload_legacy_rw": {
+    "applied_order": [
+      "S0",
+      "R1",
+      "R2",
+      "R3",
+      "restore"
+    ],
+    "new_negotiated_read": [
+      8388608,
+      1048576,
+      262144,
+      65536,
+      8388608
+    ],
+    "daemon_pid_unchanged": true,
+    "held_worker_pid_unchanged": true,
+    "held_get_pass": 5,
+    "new_get_pass": 5,
+    "bytes_each": 1048591,
+    "sha256": "9ccf6c5fcefd621f83024407c95dcc079ab71010ab17a48470cdbd55120e20ef",
+    "runtime_config_matches_cold_start": true,
+    "stock_runtime_restored": true
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "date": "2026-12-19",
+  "source": "99b4aa205787e1f21feee88a052f3276838c0548",
+  "r3_source": "a0293d6",
+  "r3_ext4_sha256": "413d575b91b29f64b27ed91e7b89fe8dea033c3cdaa856d5dc831cda0cc590e6",
+  "kernel": "6.12.119",
+  "physical": false,
+  "notes": [
+    "Counts refer to completed program runs. Each check is a printed summary, not an individual assertion.",
+    "Package tests use temporary keys, short paths and executable tmpfs. Longer paths on ext4 caused an inspect failure and the materializer rejected ext4. The launcher used the matching services kernel and umask 022 after an alternative kernel with restrictive umask timed out. A partial Buildroot tree was replaced with inputs from the pinned archive.",
+    "The data service test stages a RAID status fixture on the root copy. The web test uses real mount checks and synthetic RAID members. Forced lock contention and repair expect 503.",
+    "The services launcher and MD workload run on services fixtures. Only the access, data and web tests use the r3 root as a base for disposable disks. No physical deployment, rollback, standby cycle or SMB performance claim."
+  ],
+  "audit": {
+    "program": "buildroot/full-system/workload/launch-audit.py",
+    "arguments": "$ROOT --require-overlay storage --require-overlay media",
+    "summary": "PASS r3 59 entries, 4 cron actions, 4 single omissions rejected, missing table rejected"
+  },
+  "programs": 23,
+  "runs": 24,
+  "results": [
+    {
+      "program": "buildroot/full-system/storage-maintenance/test-scheduler.py",
+      "environment": "host",
+      "result": "pass",
+      "checks": [
+        "PASS durable recovery, clock steps, coalescing, load admission, guards, order, member progress and journal migration"
+      ]
+    },
+    {
+      "program": "buildroot/full-system/storage-maintenance/test-observation.py",
+      "environment": "host",
+      "result": "pass",
+      "checks": [
+        "PASS load admission, quick and ambiguous ATA results, scoped RAID completion and mismatch evidence"
+      ]
+    },
+    {
+      "program": "buildroot/full-system/config/test-data-adapters.py",
+      "environment": "host",
+      "result": "pass",
+      "checks": [
+        "PASS data adapters validate native policies, retain external content and roll back failed startup"
+      ]
+    },
+    {
+      "program": "buildroot/full-system/test-service-supervision.py",
+      "environment": "host",
+      "result": "pass",
+      "checks": [
+        "PASS restart budget, intentional stop, RAID check and recovery holds, maintenance, shutdown and outcomes",
+        "PASS watchdog policy distinguishes live init, unavailable init, maintenance and orderly shutdown"
+      ]
+    },
+    {
+      "program": "buildroot/full-system/test-storage-health.py",
+      "environment": "host",
+      "result": "pass",
+      "checks": [
+        "PASS managed MD identity, four HDDs, guarded SMART and trends, cache, alerts, bounded standby, packaging"
+      ]
+    },
+    {
+      "program": "buildroot/full-system/storage-protection/test-storage-protection-actions.py",
+      "environment": "host",
+      "result": "pass",
+      "checks": [
+        "PASS isolated service suspension/resume, administrative hold, supported shutdown and one-shot latch"
+      ]
+    },
+    {
+      "program": "buildroot/full-system/test-orderly-power.py",
+      "environment": "host",
+      "result": "pass",
+      "checks": [
+        "PASS orderly shutdown, maintenance lock contention, external check refusal, service and volume gates, empty trays, reboot and guarded PIC request",
+        "PASS PIC button ignores stale, duplicate and in-progress requests",
+        "PASS Samba stop waits for workers after the managed parent exits and refuses persistent processes"
+      ]
+    },
+    {
+      "program": "buildroot/full-system/test-raid-write-autostart.py",
+      "environment": "host",
+      "result": "pass",
+      "checks": [
+        "PASS S38 defaults to manual, validates verified state and delegates explicit autostart and stop"
+      ]
+    },
+    {
+      "program": "buildroot/full-system/test-data-service-autostart.py",
+      "environment": "host",
+      "result": "pass",
+      "checks": [
+        "PASS boot data services keep defaults and select only authorized modes"
+      ]
+    },
+    {
+      "program": "buildroot/full-system/storage-policy/test-policy.py",
+      "environment": "host",
+      "result": "pass",
+      "checks": [
+        "PASS canonical policy defaults, strict schedule/range validation, persisted update, stale and unsafe policy refusal"
+      ]
+    },
+    {
+      "program": "buildroot/full-system/storage-events/test-storage-events.py",
+      "environment": "host",
+      "result": "pass",
+      "checks": [
+        "PASS managed MD identity and PID, SMART dedup and trends, SCSI timeout/ext4/capacity events and bounded boot history",
+        "PASS passive active alert validation, critical retention, conflict and bounded acknowledgement",
+        "PASS history clear conflict, state unavailable, active diagnostics, restart and interrupted clear recovery"
+      ]
+    },
+    {
+      "program": "apps/media/test-log-retention.py",
+      "environment": "host",
+      "result": "pass",
+      "checks": [
+        "PASS ReadyMedia two-generation cap, recent bytes, private modes and drain on rotation failure"
+      ]
+    },
+    {
+      "program": "buildroot/full-system/test-system-update-control.py",
+      "environment": "host",
+      "result": "pass",
+      "checks": [
+        "PASS bounded upload, verified state-format lock, both-image rollback compatibility, shutdown and confirm"
+      ]
+    },
+    {
+      "program": "buildroot/full-system/storage-protection/test-storage-protection.py",
+      "environment": "host",
+      "result": "pass",
+      "checks": [
+        "PASS MD redundancy, simultaneous SMART failures, capacity, readonly, fan fault, stale readings, replacement and confirmed shutdown gate",
+        "PASS independent capacity episodes, hysteresis, stale samples, mount and device generations, and thermal priority"
+      ],
+      "arguments": "$PROTECTION_EVALUATOR"
+    },
+    {
+      "program": "buildroot/full-system/access/test-file-operations.c",
+      "environment": "host",
+      "result": "pass",
+      "checks": [
+        "PASS isolated file listing, pagination, POSIX permissions, confinement, mkdir, rename, move and delete"
+      ],
+      "arguments": "$EMPTY_DIRECTORY"
+    },
+    {
+      "program": "buildroot/full-system/workload/test-observe.py",
+      "environment": "host",
+      "result": "pass",
+      "checks": [
+        "Workload counter replay passed (native)"
+      ]
+    },
+    {
+      "program": "buildroot/full-system/workload/test-observe.py",
+      "environment": "ARM926 user",
+      "result": "pass",
+      "checks": [
+        "Workload counter replay passed (ARM926 user mode)"
+      ],
+      "arguments": "--cc $ARM_CC --qemu $QEMU_ARM"
+    },
+    {
+      "program": "buildroot/full-system/workload/test-launch.py",
+      "environment": "host + ARM926",
+      "result": "pass",
+      "checks": [
+        "PASS host rcS, isolated background, inheritance, rollback and exec errors",
+        "PASS bypasses and invalid hooks rejected with paths and reasons",
+        "PASS required storage and optional Media cron actions checked",
+        "PASS ARM926 BusyBox init -> rcS -> unprivileged service, child, grandchild and thread at 0/5/11/0"
+      ],
+      "arguments": "$BUILDROOT --images $SERVICES_IMAGES --arm-cc $ARM_CC --qemu $QEMU_SYSTEM_ARM"
+    },
+    {
+      "program": "buildroot/full-system/apps/test-app-manager.py",
+      "environment": "host + ARM926 user",
+      "result": "pass",
+      "checks": [
+        "PASS signed new ID, exec, setsid, descendants, thread, sibling, fallback, restart, rollback ARM926 0 5 0",
+        "PASS signed work hints, profile limits, launcher nice, service locks and schema 1 rollback",
+        "PASS signed aMule tree, malformed package, running service guard, asset revision, upgrade, rollback and data retention",
+        "PASS signed SWU lifecycle, rollback materialization, invalidation, tampering and persistent app data"
+      ],
+      "arguments": "--arm-cc $ARM_CC --qemu $QEMU_ARM --sysroot $ROOT --swupdate $SWUPDATE_ARM --swupdate-lib $SWUPDATE_LIB --jansson $HOST_JANSSON --media-tree $MEDIA_TREE --amule-tree $AMULE_FIXTURE"
+    },
+    {
+      "program": "buildroot/full-system/swupdate/test-signed.py",
+      "environment": "ARM926 user",
+      "result": "pass",
+      "checks": [
+        "PASS RSA signed bundle, both payload hashes",
+        "PASS untrusted RSA key",
+        "PASS public key required",
+        "PASS missing signature",
+        "PASS changed description with original signature",
+        "PASS changed payload with valid CPIO CRC",
+        "PASS signed description missing payload hash",
+        "PASS raw handler unavailable"
+      ],
+      "arguments": "$SWUPDATE_ARM $ROOT $SWUPDATE_LIB --qemu $QEMU_ARM"
+    },
+    {
+      "program": "buildroot/full-system/storage-maintenance/test-md-load-qemu.py",
+      "environment": "ARM926",
+      "result": "pass",
+      "checks": [
+        "PASS RAID1 32640 to 489600 / 522112 sectors, 18 verified ext4 copies under load, unchanged MD limits. OBSERVED passed. Verified sysfs restoration during check, refused start and cancellation for all four mount modes. Four owned checkpoints cleared. Replacement and expired stop left to finish without attribution."
+      ],
+      "arguments": "$MD_IMAGES --qemu $QEMU_SYSTEM_ARM --cc $ARM_CC --console $OUT/md.console"
+    },
+    {
+      "program": "buildroot/full-system/test-data-write-services-qemu.py",
+      "environment": "ARM926",
+      "result": "pass",
+      "checks": [
+        "PASS NFS autostart changes preserve the live export, processes and mounted client",
+        "PASS Samba changes deferred before disconnect, persistent policy and sessions intact, idle retry succeeded",
+        "PASS live SMB/NFS status and established/new data sessions during a healthy MD check, cold starts deferred until idle",
+        "PASS NFS inspection distinguishes malformed, stopped, busy, divergent and verified exports, root only",
+        "PASS independent policies, wrong mount/peer rejected, encrypted SMB write, NFS write squashed, orderly stop and both default read-only profiles refused writes",
+        "PASS root partition SHA-256 unchanged"
+      ],
+      "arguments": "--qemu $QEMU_SYSTEM_ARM --qemu-data $QEMU_DATA --kernel $KERNEL --dtb $DTB --root $R3_EXT4 --console $OUT/services.console --access $ROOT/usr/sbin/revival-access --accounts $ROOT/usr/sbin/revival-accounts --state $EMPTY_STATE_EXT4 --smbclient $SMBCLIENT"
+    },
+    {
+      "program": "buildroot/package/revival-lan-observer/test-web-auth-qemu.py",
+      "environment": "ARM926",
+      "result": "pass",
+      "checks": [
+        "PASS byte-identical dashboard assets over native HTTPS (42)",
+        "PASS unique TLS identity, native initial login, cookie flags, origin and API boundary",
+        "PASS native password change, old credential rejection and logout",
+        "PASS byte-identical dashboard assets over mTLS (42)",
+        "PASS account and group edits retain the administrator session, revision conflicts and CLI parity",
+        "PASS files-only session cannot access administrator APIs",
+        "PASS HTTPS ordinary user follows Samba read/write entitlement across the volume and POSIX restrictions",
+        "PASS HTTPS administrator maintenance, Linux directory permissions, collision and Download/Multimedia move",
+        "PASS HTTPS aMule lists configured completed data in read-only scope, excluding temporary files",
+        "PASS HTTPS scoped listing and mutations during healthy RAID1 check, denied during repair",
+        "PASS HTTPS grouped files, confined mkdir/rename/move/delete, real data validator and access revocation",
+        "PASS removing the administrator role revokes that account's session",
+        "PASS a full bounded group registry survives publication and HTTPS transport",
+        "PASS listener restart, simultaneous mTLS, and fail-closed missing native projection",
+        "PASS native configured port and denial outside the permitted LAN source"
+      ],
+      "arguments": "--qemu $QEMU_SYSTEM_ARM --kernel $KERNEL --dtb $DTB --dtc $DTC --disk $DISPOSABLE_R3_DISK --log $OUT/web.console --files-samba --dashboard-public $ROOT/usr/share/revival-observer/public"
+    },
+    {
+      "program": "buildroot/full-system/access/test-access-qemu.py",
+      "environment": "ARM926",
+      "result": "pass",
+      "checks": [
+        "PASS owner compatibility, account creation, stale revision, authentic read, and RAID read-only protection",
+        "PASS native Samba read/write permissions on disposable writable fixture",
+        "PASS native user selection, UID continuity, encrypted share access, guarded permissions and common rotation",
+        "PASS write interrupted after passdb, grant suspended, old SMB users available, retry and independent revoke",
+        "PASS required and optional SMB3 encryption on separate shares, signing, matching payloads and legacy state",
+        "PASS authority of groups on data, per-account grants replaced, nested SMB and Files scope, symlink rejected",
+        "PASS independent group access while data still publishes the entire volume",
+        "PASS missing folder excludes only its share and prevents reboot into a legacy root",
+        "PASS group folders, live revoke, separate removal of obsolete grants, read-only and legacy continuity",
+        "PASS reconstructed identities, permission changes, password rotation, revocation and preserved owner"
+      ],
+      "arguments": "--qemu $QEMU_SYSTEM_ARM --kernel $KERNEL --dtb $DTB --dtc $DTC --disk $DISPOSABLE_R3_DISK --log $OUT/access.console --root $R3_EXT4 --overlay $R3_OVERLAY --native-samba --group-samba"
+    }
+  ]
+}

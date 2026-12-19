@@ -84,3 +84,13 @@ Sul TS-419P+ con **1.91-rc1 r3**, dieci finestre hanno confrontato il limite nat
 Con il limite nativo la copia SMB ha raggiunto **1,17 MiB/s** e il check **10,44 MiB/s**. Con il limite a 8 MiB/s la copia è salita a **1,54 MiB/s** e il check è sceso a **8,09 MiB/s**. I tre limiti intermedi erano sopra la velocità effettiva del check sotto il carico misurato. Il confronto riguarda due finestre brevi per limite e la parte iniziale dell’array. Revival usa il limite nativo come impostazione predefinita. [Metodo, risultati e ripristino](https://github.com/LoreXaI/Revival-OS/blob/candidate/1.91/docs/evidence/v1.91-rc1/md-check-limits.md)
 
 Nel banco successivo, con NFS senza limite lato client, SMB ha raggiunto **0,86 MiB/s** durante il check sia con il massimo nativo sia con 8 MiB/s. Il check avanzava già sotto 8 MiB/s. Con domanda NFS a 8 MiB/s, il limite MD ha aumentato SMB da **1,23 a 1,60 MiB/s**. La riproduzione separata del timeout ha evidenziato la sensibilità alla finestra di richieste del client SMB. [Matrice, pause e riproduzione del timeout](https://github.com/LoreXaI/Revival-OS/blob/candidate/1.91/docs/evidence/v1.91-rc1/service-fairness.md)
+
+### Continuità SMB con client ordinari
+
+Sulla r3, `smbclient` senza override di timeout o dimensioni I/O ha progredito in sei finestre fisiche con NFS, DLNA e telemetria autenticata. Con NFS libero e check in corso, la pausa fra incrementi ha raggiunto **19,40 s**. Linux CIFS, da un guest x86-64 collegato al NAS vero, ha raggiunto **13,80 s** in una finestra analoga. Entrambi hanno completato la lettura isolata da 768 MiB con digest corretto. La misura del client indica la crescita del file ricevuto. I limiti dei messaggi SMB e la soglia del transform CCM da **128 KiB comprese le intestazioni** sono descritti nel rapporto. [Qualifica e dati grezzi](https://github.com/LoreXaI/Revival-OS/blob/candidate/1.91/docs/evidence/v1.91-rc1/smb-server-qualification.md)
+
+Il limite server di 256 KiB ha ridotto la pausa mediana fra incrementi da **14,10 a 0,75 s** con domanda NFS controllata. Con NFS libero si è riprodotto invece un timeout. Per la r3 si mantengono **8 MiB** come massimo READ e i limiti MD nativi.
+
+### Qualifica storage e livelli RAID
+
+La qualificazione funzionale usa dischi virtuali in ARM926 per le geometrie previste dal catalogo Revival. Le misure fisiche di concorrenza, latenza e comportamento dei dischi riguardano il RAID1 a due membri del TS-419P+. Linux MD consente di studiare separatamente velocità e profondità della sincronizzazione. La campagna confronta configurazioni prima di proporre impostazioni per la candidata. [Piano e perimetro di qualifica](https://github.com/LoreXaI/Revival-OS/blob/candidate/1.91/docs/evidence/v1.91-rc1/storage-concurrency-plan.md)

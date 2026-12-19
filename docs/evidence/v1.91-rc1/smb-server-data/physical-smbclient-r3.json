@@ -1,0 +1,1407 @@
+{
+  "platform": "TS-419P+",
+  "client": "smbclient 4.23.6",
+  "variant": "r3",
+  "phases": [
+    {
+      "name": "A",
+      "seconds": 65,
+      "wash_in_s": 40,
+      "nfs_offer_mib_s": 0,
+      "smb_bytes": 83886080,
+      "nfs_bytes": 1794113536,
+      "stream_ok": true,
+      "telemetry_errors": 0,
+      "smb_dir_errors": 0,
+      "integrity_ok": true,
+      "smb_mib_s": 1.2308,
+      "nfs_mib_s": 26.3231,
+      "nfs_max_no_bytes_s": 0.511,
+      "attempts": [
+        {
+          "status": "bench_cutoff",
+          "delivered_bytes": 83886080,
+          "local_bytes": 83886080,
+          "digest_match": true,
+          "duration_s": 64.9984,
+          "mib_s": 1.2308,
+          "first_progress_s": 9.2001,
+          "max_between_progress_s": 13.9,
+          "terminal_s": 7.7983,
+          "post_exit_s": null,
+          "pauses_over_s": {
+            "2": 4,
+            "5": 4,
+            "10": 3
+          },
+          "poll_s": 0.1,
+          "direction": "download",
+          "expected_bytes": 805306368,
+          "progress": [
+            [
+              9.200088,
+              8388608
+            ],
+            [
+              9.300088,
+              16777216
+            ],
+            [
+              22.200082,
+              25165824
+            ],
+            [
+              22.500088,
+              33554432
+            ],
+            [
+              33.000083,
+              41943040
+            ],
+            [
+              33.100102,
+              50331648
+            ],
+            [
+              47.00009,
+              58720256
+            ],
+            [
+              47.100087,
+              67108864
+            ],
+            [
+              57.100082,
+              75497472
+            ],
+            [
+              57.200089,
+              83886080
+            ]
+          ]
+        }
+      ],
+      "window_error_count": 0,
+      "telemetry_samples": 22,
+      "telemetry_p95_ms": 2543.1567,
+      "telemetry_ms": [
+        1136.0557,
+        1699.9887,
+        1343.7804,
+        2525.3312,
+        1874.1979,
+        2543.1567,
+        1773.6298,
+        2223.7071,
+        1773.44,
+        1664.208,
+        1274.017,
+        2576.0114,
+        1673.9275,
+        2018.7494,
+        1716.4897,
+        2414.0305,
+        1563.6262,
+        2164.1038,
+        1848.931,
+        1939.4713,
+        1354.1127,
+        1879.8252
+      ],
+      "smb_dir_samples": 8,
+      "smb_dir_p95_ms": 1214.2572,
+      "smb_dir_ms": [
+        364.4966,
+        1114.1589,
+        750.6288,
+        714.2219,
+        664.1584,
+        1214.2572,
+        864.101,
+        750.669
+      ],
+      "storage": {
+        "sample_count": 4,
+        "sampled_s": 47.18,
+        "md_mib_s": null,
+        "member_reads_mib_s": [
+          19.3258,
+          8.4672
+        ],
+        "cpu_percent": {
+          "user_nice": 36.8008,
+          "system": 47.1822,
+          "idle": 0.0,
+          "iowait": 0.0,
+          "irq": 0.0,
+          "softirq": 16.0169
+        },
+        "cpu_ms_per_transfer_mib": 37.504,
+        "endpoint_cpu_percent": {
+          "nfsd": 28.2839,
+          "smbd": 0.0212
+        },
+        "irq_events": {
+          "total": 86330,
+          "storage": 10080,
+          "eth": 70297,
+          "cesa": 312
+        },
+        "softirq_events": {
+          "total": 114698,
+          "storage": 0,
+          "eth": 84470
+        },
+        "min_mem_available_kib": 397084,
+        "disk_temp_c": [
+          [
+            26,
+            26
+          ],
+          [
+            25,
+            25
+          ]
+        ]
+      }
+    },
+    {
+      "name": "B",
+      "seconds": 65,
+      "wash_in_s": 40,
+      "nfs_offer_mib_s": 0,
+      "smb_bytes": 50331648,
+      "nfs_bytes": 1159725056,
+      "stream_ok": true,
+      "telemetry_errors": 0,
+      "smb_dir_errors": 0,
+      "integrity_ok": true,
+      "smb_mib_s": 0.7385,
+      "nfs_mib_s": 17.0154,
+      "nfs_max_no_bytes_s": 0.2174,
+      "attempts": [
+        {
+          "status": "bench_cutoff",
+          "delivered_bytes": 50331648,
+          "local_bytes": 50331648,
+          "digest_match": true,
+          "duration_s": 64.9989,
+          "mib_s": 0.7385,
+          "first_progress_s": 14.8001,
+          "max_between_progress_s": 19.4,
+          "terminal_s": 11.6988,
+          "post_exit_s": null,
+          "pauses_over_s": {
+            "2": 2,
+            "5": 2,
+            "10": 2
+          },
+          "poll_s": 0.1,
+          "direction": "download",
+          "expected_bytes": 805306368,
+          "progress": [
+            [
+              14.800102,
+              8388608
+            ],
+            [
+              15.100096,
+              16777216
+            ],
+            [
+              34.500106,
+              25165824
+            ],
+            [
+              34.800112,
+              33554432
+            ],
+            [
+              53.100077,
+              41943040
+            ],
+            [
+              53.300079,
+              50331648
+            ]
+          ]
+        }
+      ],
+      "window_error_count": 0,
+      "telemetry_samples": 22,
+      "telemetry_p95_ms": 3306.7666,
+      "telemetry_ms": [
+        2209.9699,
+        1840.3055,
+        2085.8212,
+        2307.5108,
+        1919.9695,
+        2756.4046,
+        2572.4293,
+        2695.7768,
+        2742.6506,
+        2448.4813,
+        2766.5948,
+        3140.8001,
+        2774.3395,
+        1868.4193,
+        1996.6173,
+        3193.1014,
+        3306.7666,
+        3438.3686,
+        2674.3774,
+        2357.8574,
+        2699.6739,
+        2046.119
+      ],
+      "smb_dir_samples": 8,
+      "smb_dir_p95_ms": 1364.2171,
+      "smb_dir_ms": [
+        964.6548,
+        864.2038,
+        1250.867,
+        1064.3119,
+        1114.1902,
+        1250.8423,
+        1364.2171,
+        1064.0684
+      ],
+      "storage": {
+        "sample_count": 4,
+        "sampled_s": 48.22,
+        "md_mib_s": 6.5015,
+        "member_reads_mib_s": [
+          13.9232,
+          16.9517
+        ],
+        "cpu_percent": {
+          "user_nice": 30.0062,
+          "system": 60.0747,
+          "idle": 0.0,
+          "iowait": 0.0,
+          "irq": 0.0,
+          "softirq": 9.9191
+        },
+        "cpu_ms_per_transfer_mib": 60.3504,
+        "endpoint_cpu_percent": {
+          "nfsd": 17.7215,
+          "smbd": 0.0208
+        },
+        "irq_events": {
+          "total": 61752,
+          "storage": 8661,
+          "eth": 47112,
+          "cesa": 304
+        },
+        "softirq_events": {
+          "total": 80922,
+          "storage": 0,
+          "eth": 56399
+        },
+        "min_mem_available_kib": 385100,
+        "disk_temp_c": [
+          [
+            26,
+            26
+          ],
+          [
+            25,
+            25
+          ]
+        ]
+      }
+    },
+    {
+      "name": "D",
+      "seconds": 65,
+      "wash_in_s": 40,
+      "nfs_offer_mib_s": 8,
+      "smb_bytes": 83886080,
+      "nfs_bytes": 543162368,
+      "stream_ok": true,
+      "telemetry_errors": 0,
+      "smb_dir_errors": 0,
+      "integrity_ok": true,
+      "smb_mib_s": 1.2308,
+      "nfs_mib_s": 7.9692,
+      "nfs_max_no_bytes_s": 0.2455,
+      "attempts": [
+        {
+          "status": "bench_cutoff",
+          "delivered_bytes": 83886080,
+          "local_bytes": 83886080,
+          "digest_match": true,
+          "duration_s": 64.9987,
+          "mib_s": 1.2308,
+          "first_progress_s": 11.8001,
+          "max_between_progress_s": 13.7,
+          "terminal_s": 4.6986,
+          "post_exit_s": null,
+          "pauses_over_s": {
+            "2": 4,
+            "5": 4,
+            "10": 4
+          },
+          "poll_s": 0.1,
+          "direction": "download",
+          "expected_bytes": 805306368,
+          "progress": [
+            [
+              11.800082,
+              8388608
+            ],
+            [
+              11.900093,
+              16777216
+            ],
+            [
+              22.000077,
+              25165824
+            ],
+            [
+              22.200076,
+              33554432
+            ],
+            [
+              34.800092,
+              41943040
+            ],
+            [
+              35.000079,
+              50331648
+            ],
+            [
+              46.200199,
+              58720256
+            ],
+            [
+              46.400092,
+              67108864
+            ],
+            [
+              60.100079,
+              75497472
+            ],
+            [
+              60.300063,
+              83886080
+            ]
+          ]
+        }
+      ],
+      "window_error_count": 0,
+      "telemetry_samples": 22,
+      "telemetry_p95_ms": 2538.9781,
+      "telemetry_ms": [
+        2644.1525,
+        1765.1358,
+        1959.056,
+        1890.4095,
+        1627.0902,
+        1418.0019,
+        2147.4262,
+        2017.1987,
+        1788.1433,
+        2299.1415,
+        2212.6645,
+        1632.138,
+        2147.4586,
+        1621.9583,
+        1693.9293,
+        2538.9781,
+        2114.8242,
+        2131.6194,
+        2297.537,
+        2226.9967,
+        2323.8657,
+        2044.9949
+      ],
+      "smb_dir_samples": 8,
+      "smb_dir_p95_ms": 1164.4049,
+      "smb_dir_ms": [
+        1164.4049,
+        714.1277,
+        765.8286,
+        864.3424,
+        1007.892,
+        964.5582,
+        813.9747,
+        964.3663
+      ],
+      "storage": {
+        "sample_count": 4,
+        "sampled_s": 47.04,
+        "md_mib_s": 11.1966,
+        "member_reads_mib_s": [
+          15.4509,
+          17.2202
+        ],
+        "cpu_percent": {
+          "user_nice": 37.3804,
+          "system": 56.2832,
+          "idle": 0.0,
+          "iowait": 0.0,
+          "irq": 0.0,
+          "softirq": 6.3364
+        },
+        "cpu_ms_per_transfer_mib": 106.9091,
+        "endpoint_cpu_percent": {
+          "nfsd": 8.9305,
+          "smbd": 0.0213
+        },
+        "irq_events": {
+          "total": 41178,
+          "storage": 6662,
+          "eth": 28763,
+          "cesa": 312
+        },
+        "softirq_events": {
+          "total": 53881,
+          "storage": 0,
+          "eth": 34914
+        },
+        "min_mem_available_kib": 384496,
+        "disk_temp_c": [
+          [
+            26,
+            26
+          ],
+          [
+            25,
+            25
+          ]
+        ]
+      }
+    },
+    {
+      "name": "D",
+      "seconds": 65,
+      "wash_in_s": 40,
+      "nfs_offer_mib_s": 8,
+      "smb_bytes": 67108864,
+      "nfs_bytes": 544210944,
+      "stream_ok": true,
+      "telemetry_errors": 0,
+      "smb_dir_errors": 0,
+      "integrity_ok": true,
+      "smb_mib_s": 0.9846,
+      "nfs_mib_s": 7.9846,
+      "nfs_max_no_bytes_s": 0.2461,
+      "attempts": [
+        {
+          "status": "bench_cutoff",
+          "delivered_bytes": 67108864,
+          "local_bytes": 67108864,
+          "digest_match": true,
+          "duration_s": 64.9988,
+          "mib_s": 0.9846,
+          "first_progress_s": 16.8001,
+          "max_between_progress_s": 14.5,
+          "terminal_s": 8.9987,
+          "post_exit_s": null,
+          "pauses_over_s": {
+            "2": 3,
+            "5": 3,
+            "10": 3
+          },
+          "poll_s": 0.1,
+          "direction": "download",
+          "expected_bytes": 805306368,
+          "progress": [
+            [
+              16.800098,
+              8388608
+            ],
+            [
+              16.900111,
+              16777216
+            ],
+            [
+              27.500093,
+              25165824
+            ],
+            [
+              27.600086,
+              33554432
+            ],
+            [
+              41.200079,
+              41943040
+            ],
+            [
+              41.300085,
+              50331648
+            ],
+            [
+              55.800101,
+              58720256
+            ],
+            [
+              56.000093,
+              67108864
+            ]
+          ]
+        }
+      ],
+      "window_error_count": 0,
+      "telemetry_samples": 22,
+      "telemetry_p95_ms": 2823.4548,
+      "telemetry_ms": [
+        2725.1126,
+        2969.1031,
+        2654.9828,
+        2526.9294,
+        1765.7574,
+        1636.5814,
+        1699.0678,
+        1718.0224,
+        2355.5833,
+        2305.6909,
+        2200.3508,
+        2255.5303,
+        2305.9299,
+        1426.7514,
+        2028.1455,
+        1656.3781,
+        2735.2451,
+        2369.3876,
+        2823.4548,
+        1867.0322,
+        1977.1018,
+        2306.4512
+      ],
+      "smb_dir_samples": 8,
+      "smb_dir_p95_ms": 1314.8966,
+      "smb_dir_ms": [
+        1314.8966,
+        964.2917,
+        914.253,
+        864.1527,
+        1064.0869,
+        964.2239,
+        964.1996,
+        1000.7514
+      ],
+      "storage": {
+        "sample_count": 4,
+        "sampled_s": 47.27,
+        "md_mib_s": 10.0566,
+        "member_reads_mib_s": [
+          18.0373,
+          12.3784
+        ],
+        "cpu_percent": {
+          "user_nice": 36.0864,
+          "system": 57.7298,
+          "idle": 0.0,
+          "iowait": 0.0,
+          "irq": 0.0,
+          "softirq": 6.1838
+        },
+        "cpu_ms_per_transfer_mib": 106.9457,
+        "endpoint_cpu_percent": {
+          "nfsd": 8.8945,
+          "smbd": 0.0424
+        },
+        "irq_events": {
+          "total": 41573,
+          "storage": 6332,
+          "eth": 29453,
+          "cesa": 312
+        },
+        "softirq_events": {
+          "total": 54728,
+          "storage": 0,
+          "eth": 35539
+        },
+        "min_mem_available_kib": 375664,
+        "disk_temp_c": [
+          [
+            26,
+            26
+          ],
+          [
+            25,
+            25
+          ]
+        ]
+      }
+    },
+    {
+      "name": "B",
+      "seconds": 65,
+      "wash_in_s": 40,
+      "nfs_offer_mib_s": 0,
+      "smb_bytes": 50331648,
+      "nfs_bytes": 1193279488,
+      "stream_ok": true,
+      "telemetry_errors": 0,
+      "smb_dir_errors": 0,
+      "integrity_ok": true,
+      "smb_mib_s": 0.7385,
+      "nfs_mib_s": 17.5077,
+      "nfs_max_no_bytes_s": 0.3209,
+      "attempts": [
+        {
+          "status": "bench_cutoff",
+          "delivered_bytes": 50331648,
+          "local_bytes": 50331648,
+          "digest_match": true,
+          "duration_s": 64.9989,
+          "mib_s": 0.7385,
+          "first_progress_s": 14.9001,
+          "max_between_progress_s": 17.1,
+          "terminal_s": 16.5988,
+          "post_exit_s": null,
+          "pauses_over_s": {
+            "2": 2,
+            "5": 2,
+            "10": 2
+          },
+          "poll_s": 0.1,
+          "direction": "download",
+          "expected_bytes": 805306368,
+          "progress": [
+            [
+              14.900079,
+              8388608
+            ],
+            [
+              15.200086,
+              16777216
+            ],
+            [
+              31.000083,
+              25165824
+            ],
+            [
+              31.100085,
+              33554432
+            ],
+            [
+              48.20008,
+              41943040
+            ],
+            [
+              48.400097,
+              50331648
+            ]
+          ]
+        }
+      ],
+      "window_error_count": 0,
+      "telemetry_samples": 22,
+      "telemetry_p95_ms": 2940.9474,
+      "telemetry_ms": [
+        1215.1726,
+        2318.745,
+        2338.4774,
+        2807.465,
+        2505.0868,
+        2424.5608,
+        2528.3569,
+        2010.2219,
+        1805.6692,
+        2850.0313,
+        2189.3829,
+        2267.6293,
+        2519.0791,
+        2671.833,
+        2676.748,
+        2940.9474,
+        3004.624,
+        2812.2563,
+        2777.7814,
+        1952.7705,
+        1897.2816,
+        2371.3255
+      ],
+      "smb_dir_samples": 8,
+      "smb_dir_p95_ms": 1250.8483,
+      "smb_dir_ms": [
+        714.6127,
+        1114.1984,
+        1114.3207,
+        1164.2093,
+        1064.2564,
+        1250.8483,
+        1000.777,
+        964.2219
+      ],
+      "storage": {
+        "sample_count": 4,
+        "sampled_s": 47.61,
+        "md_mib_s": 7.3711,
+        "member_reads_mib_s": [
+          17.6775,
+          16.8925
+        ],
+        "cpu_percent": {
+          "user_nice": 30.6546,
+          "system": 57.3017,
+          "idle": 0.0,
+          "iowait": 0.0,
+          "irq": 0.0,
+          "softirq": 12.0436
+        },
+        "cpu_ms_per_transfer_mib": 53.4944,
+        "endpoint_cpu_percent": {
+          "nfsd": 19.5552,
+          "smbd": 0.042
+        },
+        "irq_events": {
+          "total": 66196,
+          "storage": 9574,
+          "eth": 50750,
+          "cesa": 304
+        },
+        "softirq_events": {
+          "total": 85791,
+          "storage": 0,
+          "eth": 60334
+        },
+        "min_mem_available_kib": 377584,
+        "disk_temp_c": [
+          [
+            26,
+            26
+          ],
+          [
+            25,
+            25
+          ]
+        ]
+      }
+    },
+    {
+      "name": "A",
+      "seconds": 65,
+      "wash_in_s": 40,
+      "nfs_offer_mib_s": 0,
+      "smb_bytes": 83886080,
+      "nfs_bytes": 1907359744,
+      "stream_ok": true,
+      "telemetry_errors": 0,
+      "smb_dir_errors": 0,
+      "integrity_ok": true,
+      "smb_mib_s": 1.2308,
+      "nfs_mib_s": 27.9846,
+      "nfs_max_no_bytes_s": 0.1334,
+      "attempts": [
+        {
+          "status": "bench_cutoff",
+          "delivered_bytes": 83886080,
+          "local_bytes": 83886080,
+          "digest_match": true,
+          "duration_s": 64.9989,
+          "mib_s": 1.2308,
+          "first_progress_s": 10.1001,
+          "max_between_progress_s": 11.7,
+          "terminal_s": 11.1988,
+          "post_exit_s": null,
+          "pauses_over_s": {
+            "2": 4,
+            "5": 4,
+            "10": 3
+          },
+          "poll_s": 0.1,
+          "direction": "download",
+          "expected_bytes": 805306368,
+          "progress": [
+            [
+              10.100088,
+              8388608
+            ],
+            [
+              10.300078,
+              16777216
+            ],
+            [
+              21.100079,
+              25165824
+            ],
+            [
+              21.300091,
+              33554432
+            ],
+            [
+              33.000081,
+              41943040
+            ],
+            [
+              33.100081,
+              50331648
+            ],
+            [
+              43.700081,
+              58720256
+            ],
+            [
+              43.800093,
+              67108864
+            ],
+            [
+              53.600071,
+              75497472
+            ],
+            [
+              53.800076,
+              83886080
+            ]
+          ]
+        }
+      ],
+      "window_error_count": 0,
+      "telemetry_samples": 22,
+      "telemetry_p95_ms": 2260.0094,
+      "telemetry_ms": [
+        2059.296,
+        1725.5785,
+        1294.0242,
+        2260.0094,
+        1711.4953,
+        1644.7964,
+        1899.9412,
+        2137.7249,
+        1784.4399,
+        2050.8207,
+        1274.2022,
+        1406.7684,
+        1773.7982,
+        1379.5098,
+        1535.8944,
+        1593.0433,
+        1600.6848,
+        1249.6371,
+        2760.6392,
+        1899.4162,
+        2251.4053,
+        1791.808
+      ],
+      "smb_dir_samples": 8,
+      "smb_dir_p95_ms": 1000.9462,
+      "smb_dir_ms": [
+        864.577,
+        814.0142,
+        765.8577,
+        914.3226,
+        864.1572,
+        664.083,
+        1000.9462,
+        750.6034
+      ],
+      "storage": {
+        "sample_count": 4,
+        "sampled_s": 46.79,
+        "md_mib_s": null,
+        "member_reads_mib_s": [
+          18.21,
+          13.0926
+        ],
+        "cpu_percent": {
+          "user_nice": 36.9872,
+          "system": 46.9017,
+          "idle": 0.0,
+          "iowait": 0.0,
+          "irq": 0.0,
+          "softirq": 16.1111
+        },
+        "cpu_ms_per_transfer_mib": 33.1139,
+        "endpoint_cpu_percent": {
+          "nfsd": 31.9231,
+          "smbd": 0.0427
+        },
+        "irq_events": {
+          "total": 94624,
+          "storage": 11263,
+          "eth": 77663,
+          "cesa": 312
+        },
+        "softirq_events": {
+          "total": 124224,
+          "storage": 0,
+          "eth": 93519
+        },
+        "min_mem_available_kib": 400732,
+        "disk_temp_c": [
+          [
+            26,
+            26
+          ],
+          [
+            26,
+            26
+          ]
+        ]
+      }
+    }
+  ],
+  "isolated": [
+    {
+      "status": "complete",
+      "delivered_bytes": 805306368,
+      "local_bytes": 805306368,
+      "digest_match": true,
+      "duration_s": 173.8001,
+      "mib_s": 4.4189,
+      "first_progress_s": 3.1001,
+      "max_between_progress_s": 6.3,
+      "terminal_s": 0.0,
+      "post_exit_s": null,
+      "pauses_over_s": {
+        "2": 47,
+        "5": 6,
+        "10": 0
+      },
+      "poll_s": 0.1,
+      "direction": "download",
+      "expected_bytes": 805306368,
+      "progress": [
+        [
+          3.100079,
+          8388608
+        ],
+        [
+          3.200082,
+          16777216
+        ],
+        [
+          6.900088,
+          33554432
+        ],
+        [
+          9.800101,
+          41943040
+        ],
+        [
+          9.900105,
+          50331648
+        ],
+        [
+          13.000076,
+          58720256
+        ],
+        [
+          13.100085,
+          67108864
+        ],
+        [
+          16.300078,
+          75497472
+        ],
+        [
+          16.400081,
+          83886080
+        ],
+        [
+          19.300077,
+          92274688
+        ],
+        [
+          19.400079,
+          100663296
+        ],
+        [
+          24.70008,
+          109051904
+        ],
+        [
+          24.800084,
+          117440512
+        ],
+        [
+          27.800093,
+          125829120
+        ],
+        [
+          27.900085,
+          134217728
+        ],
+        [
+          31.200079,
+          142606336
+        ],
+        [
+          31.300082,
+          150994944
+        ],
+        [
+          34.200092,
+          159383552
+        ],
+        [
+          34.300082,
+          167772160
+        ],
+        [
+          37.400089,
+          184549376
+        ],
+        [
+          41.400079,
+          201326592
+        ],
+        [
+          44.300078,
+          209715200
+        ],
+        [
+          44.400081,
+          218103808
+        ],
+        [
+          47.600086,
+          234881024
+        ],
+        [
+          53.000077,
+          243269632
+        ],
+        [
+          53.100081,
+          251658240
+        ],
+        [
+          56.800076,
+          260046848
+        ],
+        [
+          56.90008,
+          268435456
+        ],
+        [
+          59.700077,
+          276824064
+        ],
+        [
+          59.800083,
+          285212672
+        ],
+        [
+          62.900075,
+          293601280
+        ],
+        [
+          63.000091,
+          301989888
+        ],
+        [
+          65.80008,
+          310378496
+        ],
+        [
+          65.900083,
+          318767104
+        ],
+        [
+          69.000076,
+          327155712
+        ],
+        [
+          69.100082,
+          335544320
+        ],
+        [
+          73.000089,
+          343932928
+        ],
+        [
+          73.100087,
+          352321536
+        ],
+        [
+          76.100064,
+          360710144
+        ],
+        [
+          76.200082,
+          369098752
+        ],
+        [
+          79.200081,
+          377487360
+        ],
+        [
+          79.300081,
+          385875968
+        ],
+        [
+          83.400075,
+          394264576
+        ],
+        [
+          83.500082,
+          402653184
+        ],
+        [
+          87.10007,
+          411041792
+        ],
+        [
+          87.200076,
+          419430400
+        ],
+        [
+          90.800076,
+          427819008
+        ],
+        [
+          90.900083,
+          436207616
+        ],
+        [
+          94.000079,
+          444596224
+        ],
+        [
+          94.100097,
+          452984832
+        ],
+        [
+          97.100077,
+          461373440
+        ],
+        [
+          97.20008,
+          469762048
+        ],
+        [
+          100.200073,
+          478150656
+        ],
+        [
+          100.300077,
+          486539264
+        ],
+        [
+          103.300079,
+          494927872
+        ],
+        [
+          103.400095,
+          503316480
+        ],
+        [
+          107.100075,
+          517996544
+        ],
+        [
+          107.200079,
+          520093696
+        ],
+        [
+          112.400075,
+          528482304
+        ],
+        [
+          112.500078,
+          536870912
+        ],
+        [
+          116.000069,
+          545259520
+        ],
+        [
+          116.100083,
+          553648128
+        ],
+        [
+          122.400078,
+          562036736
+        ],
+        [
+          122.500081,
+          570425344
+        ],
+        [
+          125.300075,
+          578813952
+        ],
+        [
+          125.400092,
+          587202560
+        ],
+        [
+          128.400074,
+          595591168
+        ],
+        [
+          128.500081,
+          603979776
+        ],
+        [
+          131.600079,
+          612368384
+        ],
+        [
+          131.700083,
+          620756992
+        ],
+        [
+          135.20008,
+          629145600
+        ],
+        [
+          135.300083,
+          637534208
+        ],
+        [
+          139.400077,
+          645922816
+        ],
+        [
+          139.500089,
+          654311424
+        ],
+        [
+          142.800079,
+          671088640
+        ],
+        [
+          148.400077,
+          679477248
+        ],
+        [
+          148.500078,
+          687865856
+        ],
+        [
+          151.40008,
+          696254464
+        ],
+        [
+          151.500078,
+          704643072
+        ],
+        [
+          155.300095,
+          713031680
+        ],
+        [
+          155.400081,
+          721420288
+        ],
+        [
+          158.400079,
+          729808896
+        ],
+        [
+          158.500147,
+          738197504
+        ],
+        [
+          161.400075,
+          746586112
+        ],
+        [
+          161.500083,
+          754974720
+        ],
+        [
+          164.700093,
+          763363328
+        ],
+        [
+          164.800094,
+          771751936
+        ],
+        [
+          168.000078,
+          780140544
+        ],
+        [
+          168.100083,
+          788529152
+        ],
+        [
+          173.700094,
+          796917760
+        ],
+        [
+          173.800125,
+          805306368
+        ]
+      ]
+    },
+    {
+      "name": "I",
+      "direction": "upload",
+      "status": "complete",
+      "bytes": 805306368,
+      "duration_s": 178.02080412299983,
+      "digest_match": true,
+      "mib_s": 4.314102521800576
+    }
+  ],
+  "tcp_bulk_connections": [
+    {
+      "receive_bytes_last_sample": 86185721,
+      "samples": 63,
+      "observed_s": 64.1655,
+      "max_between_receive_increments_s": 7.2452,
+      "max_receive_queue_bytes": 21720
+    },
+    {
+      "receive_bytes_last_sample": 52695389,
+      "samples": 63,
+      "observed_s": 64.1414,
+      "max_between_receive_increments_s": 10.3504,
+      "max_receive_queue_bytes": 0
+    },
+    {
+      "receive_bytes_last_sample": 83890641,
+      "samples": 63,
+      "observed_s": 64.0457,
+      "max_between_receive_increments_s": 7.2368,
+      "max_receive_queue_bytes": 0
+    },
+    {
+      "receive_bytes_last_sample": 69473135,
+      "samples": 63,
+      "observed_s": 64.0916,
+      "max_between_receive_increments_s": 8.2732,
+      "max_receive_queue_bytes": 0
+    },
+    {
+      "receive_bytes_last_sample": 52565069,
+      "samples": 62,
+      "observed_s": 63.0622,
+      "max_between_receive_increments_s": 10.3382,
+      "max_receive_queue_bytes": 0
+    },
+    {
+      "receive_bytes_last_sample": 86055401,
+      "samples": 63,
+      "observed_s": 64.0417,
+      "max_between_receive_increments_s": 7.2217,
+      "max_receive_queue_bytes": 0
+    },
+    {
+      "receive_bytes_last_sample": 791176853,
+      "samples": 168,
+      "observed_s": 172.3613,
+      "max_between_receive_increments_s": 4.1253,
+      "max_receive_queue_bytes": 703248
+    }
+  ],
+  "cleanup": {
+    "md": "idle",
+    "checkpoint": 0,
+    "sync_speed_min": "1000 (system)",
+    "sync_speed_max": "200000 (system)",
+    "degraded": 0,
+    "mismatch": 0,
+    "ext4_errors": 0,
+    "smb_operational": true,
+    "original_smb_config": true,
+    "nfs_workers": 2,
+    "removed_fixture": true,
+    "removed_access": true,
+    "removed_accounts": true,
+    "removed_leases": true
+  },
+  "fixture_smb_protection": [
+    "AES-128-CCM",
+    "AES-128-CMAC"
+  ]
+}

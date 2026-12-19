@@ -155,3 +155,7 @@ Il candidato `a0293d6` è stato assemblato nel laboratorio locale e trasferito c
 La partizione di stato era disponibile e il RAID1 era sano, con zero discrepanze e zero errori ext4. Dashboard autenticata, SSH, SMB, NFS e rTorrent operativi. ReadyMedia e aMule sono stati riavviati con le preferenze di avvio manuale già presenti. Il bundle inverso firmato resta custodito localmente. Il ritorno alla r2 è stato provato su ARM926.
 
 La prova successiva ha confrontato cinque limiti di velocità del check con SMB, NFS, DLNA e telemetria attivi. [Confronto fisico dei limiti MD](md-check-limits.md)
+
+## Concorrenza SMB e storage dopo la r3
+
+Il banco SMB confronta il comportamento del client ordinario con la riproduzione storica a timeout ridotto. La campagna storage parte dalla stessa root e usa un banco separato per distinguere il contributo di Linux MD e delle code a blocchi. [Qualifica SMB](smb-server-qualification.md) · [Piano della concorrenza storage](storage-concurrency-plan.md) · [Qualifica delle geometrie in ARM926](storage-concurrency-qualification.md)

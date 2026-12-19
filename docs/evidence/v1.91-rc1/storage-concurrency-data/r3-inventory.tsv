@@ -1,0 +1,43 @@
+kernel	6.12.119-lcd-lab-revival-direct-services
+md.level	raid1
+md.raid_disks	2
+md.degraded	0
+md.sync_action	idle
+md.sync_speed_min	1000 (system)
+md.sync_speed_max	200000 (system)
+md.sync_io_depth	unavailable
+md.consistency_policy	resync
+md.queue.read_ahead_kb	128
+md.queue.max_sectors_kb	1280
+md.queue.nr_requests	unavailable
+md.queue.rotational	1
+md.queue.scheduler	unavailable
+md.queue.wbt_lat_usec	unavailable
+member.0.queue_depth	31
+member.0.queue.read_ahead_kb	128
+member.0.queue.max_sectors_kb	1280
+member.0.queue.nr_requests	62
+member.0.queue.nomerges	0
+member.0.queue.rotational	1
+member.0.queue.scheduler	none [mq-deadline] kyber
+member.0.queue.wbt_lat_usec	unavailable
+member.0.iosched.fifo_batch	16
+member.0.iosched.read_expire	500
+member.0.iosched.write_expire	5000
+member.0.iosched.writes_starved	2
+member.0.iosched.front_merges	1
+member.0.iosched.prio_aging_expire	10000
+member.1.queue_depth	31
+member.1.queue.read_ahead_kb	128
+member.1.queue.max_sectors_kb	1280
+member.1.queue.nr_requests	62
+member.1.queue.nomerges	0
+member.1.queue.rotational	1
+member.1.queue.scheduler	none [mq-deadline] kyber
+member.1.queue.wbt_lat_usec	unavailable
+member.1.iosched.fifo_batch	16
+member.1.iosched.read_expire	500
+member.1.iosched.write_expire	5000
+member.1.iosched.writes_starved	2
+member.1.iosched.front_merges	1
+member.1.iosched.prio_aging_expire	10000
