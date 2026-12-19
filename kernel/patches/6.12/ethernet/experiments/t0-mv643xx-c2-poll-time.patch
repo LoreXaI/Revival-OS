@@ -1,0 +1,337 @@
+Subject: [LAB ETH-T0] net: mv643xx_eth: sample C2 poll through MAIN rearm
+
+Apply after the C0 source overlay for C2. Both the C0 accounting and
+T0 timing switches are optional and independent. For a built-in GE0
+on Kirkwood without netpoll. Do not select in production.
+
+---
+--- a/drivers/net/ethernet/marvell/mv643xx_eth.c
++++ b/drivers/net/ethernet/marvell/mv643xx_eth.c
+@@ -52,6 +52,9 @@
+ #include <linux/of_irq.h>
+ #include <linux/of_net.h>
+ #include <linux/of_mdio.h>
++#ifdef CONFIG_MV643XX_ETH_T0
++#include <linux/timekeeping.h>
++#endif
+ 
+ static char mv643xx_eth_driver_name[] = "mv643xx_eth";
+ static char mv643xx_eth_driver_version[] = "1.4";
+@@ -2340,12 +2343,183 @@
+ 	return done + !!mp->oom;
+ }
+ 
++#ifdef CONFIG_MV643XX_ETH_T0
++#if defined(CONFIG_NETPOLL) || defined(CONFIG_MV643XX_ETH_IRQ_DIAG_MMIO)
++#error "ETH-T0 requires process/softirq NAPI and no C0 MMIO snapshots"
++#endif
++
++struct t0_cause {
++	u64 main_ns, ext_ns;
++	u32 raw, masked, ext;
++};
++
++struct t0_sample {
++	u64 id, entry, request, result, write, tail, pair, reads;
++	u32 budget, tx, rx, refill, failed, links, accepted;
++	const char *reason;
++	struct t0_cause cause[2];
++};
++
++/* Both Kirkwood MACs have port_num 0. Latch one ifindex per capture.
++ * One netns, no port changes during a run. Reserve once, freeze
++ * before export. Neither the samples nor the lock belong to the port.
++ */
++static struct t0_sample t0_slots[256];
++static DEFINE_SPINLOCK(t0_lock);
++static unsigned int t0_stride, t0_period, t0_skip, t0_used, t0_pending;
++static u64 t0_seen, t0_lost;
++static int t0_ifindex, t0_target;
++module_param_named(t0_ifindex, t0_ifindex, int, 0600);
++
++static struct t0_sample *t0_enter(struct mv643xx_eth_private *mp, int budget)
++{
++	struct t0_sample *s = NULL;
++
++	if (!READ_ONCE(t0_stride))
++		return NULL;
++
++	spin_lock_bh(&t0_lock);
++	if (t0_stride && t0_target == mp->dev->ifindex) {
++		t0_seen++;
++		if (t0_skip) {
++			t0_skip--;
++		} else {
++			t0_skip = t0_stride - 1;
++			if (t0_used < ARRAY_SIZE(t0_slots)) {
++				s = &t0_slots[t0_used++];
++				t0_pending++;
++				s->id = t0_seen;
++			} else {
++				t0_lost++;
++			}
++		}
++	}
++	spin_unlock_bh(&t0_lock);
++
++	if (s) {
++		s->entry = ktime_get_ns();
++		s->reads = s->links = s->accepted = 0;
++		s->request = s->result = s->write = 0;
++		s->budget = budget;
++	}
++	return s;
++}
++
++static void t0_finish(struct t0_sample *s)
++{
++	u64 first;
++
++	s->tail = ktime_get_ns();
++	first = ktime_get_ns();
++	s->pair = ktime_get_ns() - first;
++	spin_lock_bh(&t0_lock);
++	t0_pending--;
++	spin_unlock_bh(&t0_lock);
++}
++
++/* T0 control. A positive stride starts a new capture, zero freezes it.
++ * sysfs holds the module parameter mutex across each callback. Read
++ * only when frozen and all reserved slots have been published.
++ */
++static unsigned int t0_offset;
++module_param_named(t0_offset, t0_offset, uint, 0600);
++
++static int t0_set(const char *val, const struct kernel_param *kp)
++{
++	unsigned int stride;
++	int err = kstrtouint(val, 10, &stride);
++
++	if (err)
++		return err;
++	spin_lock_bh(&t0_lock);
++	if (stride && t0_ifindex <= 0) {
++		err = -EINVAL;
++	} else if (stride && (t0_stride || t0_pending)) {
++		err = -EBUSY;
++	} else {
++		WRITE_ONCE(t0_stride, stride);
++		if (stride) {
++			t0_period = stride;
++			t0_target = t0_ifindex;
++			t0_offset = t0_used = t0_skip = 0;
++			t0_seen = t0_lost = 0;
++		}
++	}
++	spin_unlock_bh(&t0_lock);
++	return err;
++}
++
++static int t0_get(char *buf, const struct kernel_param *kp)
++{
++	unsigned int i, j;
++	int n;
++
++	spin_lock_bh(&t0_lock);
++	if (!t0_period || t0_stride || t0_pending) {
++		spin_unlock_bh(&t0_lock);
++		return -EBUSY;
++	}
++	spin_unlock_bh(&t0_lock);
++
++	if (t0_offset >= ARRAY_SIZE(t0_slots))
++		return -ERANGE;
++
++	n = scnprintf(buf, PAGE_SIZE, "t0-v1 %u %llu %u %llu 0\n",
++		      t0_period, t0_seen, t0_used, t0_lost);
++	/* Four rows at most, each under 600 bytes on a 4 KiB page. */
++	for (i = t0_offset; i < t0_used && i < t0_offset + 4; i++) {
++		const struct t0_sample *s = &t0_slots[i];
++
++		n += scnprintf(buf + n, PAGE_SIZE - n,
++			       "%llu %u %u %u %u %u %u %s %u %llu %llu %llu %llu %llu %llu %llu",
++			       s->id, s->budget, s->tx, s->rx, s->refill, s->failed,
++			       s->links, s->reason, s->accepted, s->entry, s->request,
++			       s->result, s->write, s->tail, s->pair, s->reads);
++		for (j = 0; j < 2 && j < s->reads; j++) {
++			const struct t0_cause *c =
++				&s->cause[((s->reads > 1 ? s->reads : 0) + j) & 1];
++
++			n += scnprintf(buf + n, PAGE_SIZE - n, " %llu %u %u %llu %u",
++				       c->main_ns, c->raw, c->masked, c->ext_ns, c->ext);
++		}
++		buf[n++] = '\n';
++	}
++	return n;
++}
++
++static const struct kernel_param_ops t0_ops = {
++	.set = t0_set,
++	.get = t0_get,
++};
++module_param_cb(t0_capture, &t0_ops, NULL, 0600);
++#endif
++
++#ifdef CONFIG_MV643XX_ETH_T0
++static int mv643xx_eth_collect_events(struct mv643xx_eth_private *mp,
++				      struct t0_sample *s)
++#else
+ static int mv643xx_eth_collect_events(struct mv643xx_eth_private *mp)
++#endif
+ {
+ 	u32 int_cause;
+ 	u32 int_cause_ext;
+ 
++#ifdef CONFIG_MV643XX_ETH_T0
++	struct t0_cause *c = NULL;
++
++	int_cause = rdlp(mp, INT_CAUSE);
++	if (s) {
++		c = &s->cause[s->reads++ & 1];
++		c->main_ns = ktime_get_ns();
++		c->raw = int_cause;
++		c->ext_ns = c->ext = 0;
++	}
++	int_cause &= mp->int_mask;
++	if (c)
++		c->masked = int_cause;
++#else
+ 	int_cause = rdlp(mp, INT_CAUSE) & mp->int_mask;
++#endif
+ 	if (int_cause == 0)
+ 		return 0;
+ 
+@@ -2353,6 +2527,12 @@
+ 	if (int_cause & INT_EXT) {
+ 		int_cause &= ~INT_EXT;
+ 		int_cause_ext = rdlp(mp, INT_CAUSE_EXT);
++#ifdef CONFIG_MV643XX_ETH_T0
++		if (c) {
++			c->ext_ns = ktime_get_ns();
++			c->ext = int_cause_ext;
++		}
++#endif
+ 	}
+ 
+ 	if (int_cause) {
+@@ -2381,7 +2561,11 @@
+ 	struct net_device *dev = (struct net_device *)dev_id;
+ 	struct mv643xx_eth_private *mp = netdev_priv(dev);
+ 
++#ifdef CONFIG_MV643XX_ETH_T0
++	if (unlikely(!mv643xx_eth_collect_events(mp, NULL)))
++#else
+ 	if (unlikely(!mv643xx_eth_collect_events(mp)))
++#endif
+ 		return IRQ_NONE;
+ 
+ 	wrlp(mp, INT_MASK, 0);
+@@ -2474,7 +2658,13 @@
+ 	struct mv643xx_c0_poll c0 = {};
+ #endif
+ 
++#ifdef CONFIG_MV643XX_ETH_T0
++	struct t0_sample *s;
++#endif
+ 	mp = container_of(napi, struct mv643xx_eth_private, napi);
++#ifdef CONFIG_MV643XX_ETH_T0
++	s = t0_enter(mp, budget);
++#endif
+ 
+ 	if (unlikely(mp->oom)) {
+ 		mp->oom = 0;
+@@ -2490,6 +2680,10 @@
+ 		if (mp->work_link) {
+ 			mp->work_link = 0;
+ 			handle_link_event(mp);
++#ifdef CONFIG_MV643XX_ETH_T0
++			if (s)
++				s->links++;
++#endif
+ #ifdef CONFIG_MV643XX_ETH_IRQ_DIAG
+ 			c0.link++;
+ #endif
+@@ -2506,19 +2700,33 @@
+ 		if (!queue_mask) {
+ 			/* Leave credit-blocked work for the next poll. */
+ 			if ((!tx_left && mp->work_tx) ||
+-			    (!refill_left && !mp->oom && mp->work_rx_refill))
++			    (!refill_left && !mp->oom && mp->work_rx_refill)) {
+ #ifdef CONFIG_MV643XX_ETH_IRQ_DIAG
+-			{
+ 				c0.failed = !!mp->oom;
+ 				c0.tx = TX_CREDIT - tx_left;
+ 				c0.refill = REFILL_CREDIT - refill_left - c0.failed;
+ 				mv643xx_c0_poll_record(mp, &c0, budget, budget);
++#endif
++#ifdef CONFIG_MV643XX_ETH_T0
++				if (s) {
++					bool tx = !tx_left && mp->work_tx;
++					bool ref = !refill_left && !mp->oom && mp->work_rx_refill;
++
++					s->reason = tx ? (ref ? "both" : "tx") : "refill";
++					s->tx = TX_CREDIT - tx_left;
++					s->rx = work_done - s->links;
++					s->failed = !!mp->oom;
++					s->refill = REFILL_CREDIT - refill_left - s->failed;
++					t0_finish(s);
++				}
++#endif
+ 				return budget;
+ 			}
++#ifdef CONFIG_MV643XX_ETH_T0
++			if (mv643xx_eth_collect_events(mp, s))
+ #else
+-				return budget;
+-#endif
+ 			if (mv643xx_eth_collect_events(mp))
++#endif
+ 				continue;
+ 			break;
+ 		}
+@@ -2571,12 +2779,45 @@
+ 	c0.refill = REFILL_CREDIT - refill_left - c0.failed;
+ 	mv643xx_c0_poll_record(mp, &c0, budget, work_done);
+ #endif
++#ifdef CONFIG_MV643XX_ETH_T0
++	if (s) {
++		s->tx = TX_CREDIT - tx_left;
++		s->rx = work_done - s->links;
++		s->failed = !!mp->oom;
++		s->refill = REFILL_CREDIT - refill_left - s->failed;
++		s->reason = !budget ? "zero" : work_done == budget ? "budget" : "write";
++	}
++#endif
+ 	if (work_done < budget) {
++#ifdef CONFIG_MV643XX_ETH_T0
++		void __iomem *base = mp->base;
++		u32 mask = mp->int_mask;
++		bool accepted;
++
++#endif
+ 		if (mp->oom)
+ 			mod_timer(&mp->rx_oom, jiffies + (HZ / 10));
++#ifdef CONFIG_MV643XX_ETH_T0
++		if (s)
++			s->request = ktime_get_ns();
++		accepted = napi_complete_done(napi, work_done);
++		/* No access to napi, mp or the rings beyond this point. */
++		if (s) {
++			s->result = ktime_get_ns();
++			s->accepted = accepted;
++		}
++		writel(mask, base + INT_MASK);
++		if (s)
++			s->write = ktime_get_ns();
++#else
+ 		napi_complete_done(napi, work_done);
+ 		wrlp(mp, INT_MASK, mp->int_mask);
++#endif
+ 	}
++#ifdef CONFIG_MV643XX_ETH_T0
++	if (s)
++		t0_finish(s);
++#endif
+ 
+ 	return work_done;
+ }
