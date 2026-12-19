@@ -160,10 +160,19 @@ monotonic_seconds() {
 
 deadline=
 thermal=
+thermal_required() {
+    [ -x "$thermal" ] && "$thermal" ready && return 0
+    if [ "$preview_boot" = yes ] && [ -x "$boot_helper" ]; then
+        echo 'missing thermal' >"$boot_status"
+    fi
+    fail "$1"
+}
+preview_boot=yes
+[ "$1" != resume ] || preview_boot=no
 compatible=/sys/firmware/devicetree/base/compatible
 if [ -r "$compatible" ] && tr '\000' '\n' <"$compatible" | grep -Fxq 'qnap,ts419'; then
     thermal=/usr/sbin/revival-thermal
-    [ -x "$thermal" ] && "$thermal" ready || fail 'thermal readiness is required before automatic RAID startup'
+    thermal_required 'thermal readiness is required before automatic RAID startup'
     timeout -k 1 8 modprobe pci_mvebu || fail 'Kirkwood PCIe module unavailable'
     timeout -k 1 8 modprobe sata_mv || fail 'Marvell SATA module unavailable'
     deadline=$(($(monotonic_seconds) + 20))
@@ -221,12 +230,12 @@ if ! grep -q '\[raid1\]' /proc/mdstat; then
     modprobe raid1 || fail 'RAID1 module unavailable'
 fi
 if [ -n "$thermal" ]; then
-    "$thermal" ready || fail 'thermal readiness expired before RAID assembly'
+    thermal_required 'thermal readiness expired before RAID assembly'
 fi
 owner_record=$(mktemp "$owner.XXXXXX") || fail 'could not reserve the runtime ownership record'
 trap 'rm -f "$owner_record"' EXIT
 preview=mount
-if [ "$1" != resume ] && [ -x "$boot_helper" ]; then
+if [ "$preview_boot" = yes ] && [ -x "$boot_helper" ]; then
     preview=startup
     echo metadata >"$boot_status"
 fi

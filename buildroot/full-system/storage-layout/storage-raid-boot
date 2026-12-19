@@ -383,7 +383,12 @@ late_member() {
         rm -f -- "$status"
         return 0
     fi
-    current=$(enumeration) && [ "$stamp" != "$current" ] && /usr/sbin/revival-thermal ready || return 0
+    if [ "$stamp" = thermal ]; then
+        # The platform deferred discovery before any member was probed.
+        /usr/sbin/revival-thermal ready && current=$(enumeration) || return 0
+    else
+        current=$(enumeration) && [ "$stamp" != "$current" ] && /usr/sbin/revival-thermal ready || return 0
+    fi
     publish "$status" "missing $current"
     if [ "$volume" = primary ]; then
         ! exists /run/revival-raid-startup.owner && ! exists /run/revival-raid-write.owner &&

@@ -1756,6 +1756,8 @@ static void boot_status(json_t *list,const char *id,const char *name,const char 
     char *suffix=strchr(phase,' ');
     if (suffix)
         *suffix++='\0';
+    if (equals(phase,"missing") && suffix && equals(suffix,"thermal"))
+        strcpy(phase,"protections");
     for (size_t i=0;i<sizeof(reasons)/sizeof(*reasons);i++) {
         if (!equals(phase,reasons[i].phase))
             continue;

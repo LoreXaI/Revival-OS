@@ -28,7 +28,9 @@ def main():
     parser.add_argument("images", type=Path)
     parser.add_argument("--qemu", required=True)
     parser.add_argument("--bitmap", action="store_true", help="use a native internal bitmap")
-    parser.add_argument("--interrupt", action="store_true", help="exercise the primary upgrade and a second cut")
+    variants = parser.add_mutually_exclusive_group()
+    variants.add_argument("--thermal-delay", action="store_true", help="delay platform readiness before discovery")
+    variants.add_argument("--interrupt", action="store_true", help="exercise the primary upgrade and a second cut")
     parser.add_argument("--profile", required=True, choices=PROFILES)
     for option in ("console", "layout-helper", "libcrypto", "busybox", "module-tree", "protection-helper"):
         parser.add_argument("--" + option, type=Path, required=True)
@@ -77,6 +79,25 @@ def main():
             install(args.module_tree / module, destination)
             with init.open("a") as script:
                 script.write("insmod " + destination + "\n")
+        if args.thermal_delay:
+            FIXTURE["debugfs"](root, "symlink /usr/bin/timeout /bin/busybox", write=True)
+            # Versatile PB has neither Kirkwood modules nor a thermal platform DT.
+            for source, path in [(HERE.parent / "revival-raid-startup", "/usr/sbin/revival-raid-startup"),
+                                 (HERE / "storage-volumes", VOLUME)]:
+                staged = work / source.name
+                staged.write_text(source.read_text().replace("/sys/firmware/devicetree/base/compatible",
+                                                             "/run/fixture-compatible")
+                                  .replace("timeout -k 1 8 modprobe pci_mvebu", "true")
+                                  .replace("timeout -k 1 8 modprobe sata_mv", "true"))
+                install(staged, path)
+            policies = (f"{STATE}/raid-startup {STATE}/raid-write {STATE}/raid-write-autostart"
+                        if primary else f"{STATE}/storage-volumes/*")
+            registered = STATE + ("/raid-startup" if primary else "/fixture-id")
+            counters = "awk '{print $1,$3,$5,$7}' /sys/block/sd[b-e]/stat"
+            with init.open("a") as script:
+                script.write(f"if test -f {registered}; then\n"
+                             "echo qnap,ts419 >/run/fixture-compatible\ntouch /run/hot\n"
+                             f"sha256sum {policies} >/run/config-before\n{counters} >/run/io-before\nfi\n")
         install(init, "/etc/init.d/S36fixture")
         with system.open("r+b") as disk, root.open("rb") as filesystem:
             disk.seek(MIB)
@@ -153,11 +174,22 @@ def main():
                   "cat /run/revival-storage-protection/*gate")
 
         def setup(guest):
+            if args.thermal_delay:
+                shell(guest, f"test ! -e {md} && grep -Fx 'missing thermal' /run/revival-boot-*.status && "
+                      f"/usr/sbin/revival-supervise check && test ! -e {md} && "
+                      f"{counters} | cmp -s - /run/io-before && sha256sum -c /run/config-before")
+                shell(guest, "/usr/libexec/revival/storage-layout status >/run/status && "
+                      "grep -q '\"phase\":\"protections\"' /run/status")
+                shell(guest, "rm /run/hot && /usr/sbin/revival-supervise check && sha256sum -c /run/config-before")
+                record = f"{STATE}/raid-startup" if primary else f"{STATE}/storage-volumes/*"
+                shell(guest, f"uuid=$(awk '{{print ${2 if primary else 3}}}' {record}) && "
+                      f'mdadm --detail --export {device} | grep -Fx "MD_UUID=$uuid"')
             shell(guest, f'mdadm --examine {members.split()[0]} && cat /proc/mdstat && ls /run')
             if not primary:
                 shell(guest, f'id=$(cat {STATE}/fixture-id)')
             setup_gate(guest)
-            shell(guest, f'test "$(cat {md}/array_state)" = readonly && grep -Fx waiting /run/revival-boot-*.status')
+            phase = "protections" if args.thermal_delay else "waiting"
+            shell(guest, f'test "$(cat {md}/array_state)" = readonly && grep -Fx {phase} /run/revival-boot-*.status')
 
         def interrupt(guest):
             setup(guest)
@@ -214,6 +246,9 @@ def main():
                       "test $(grep -Fxc 'revival-smb-read-write start' /run/calls) = 2")
             shell(guest, "/usr/libexec/revival/storage-layout status >/run/status && "
                   "grep -q '\"phase\":\"complete\"' /run/status")
+
+            if args.thermal_delay:
+                shell(guest, "sha256sum -c /run/config-before")
 
             # Exercise the ordinary clean path with the new helper installed.
             if primary:

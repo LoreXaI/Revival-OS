@@ -54,6 +54,17 @@ Il primario è stato inoltre provato con e senza bitmap interna. Il writer accet
 
 Le [fixture host](../../../buildroot/full-system/storage-layout/test-raid-boot.py) coprono anche contatori adiacenti a 64 bit, ruoli e UUID duplicati, parità degradata, checksum e offset errati, errori ext4, marcatori estranei, revoca dei permessi e sospensione P2P. Le regressioni ARM926 dedicate hanno verificato l’avvio ordinario, la promozione manuale, un replay fallito e il relativo blocco di riprova, l’assemblaggio degradato confermato e lo stop con confronto dei digest.
 
+## Attesa della protezione termica
+
+Se la piattaforma richiede il consenso termico prima di rilevare i membri, S37 e S38 segnalano l’attesa. L’API restituisce `protections`. Al rientro di `revival-thermal ready`, S58 richiama il percorso ordinario di identificazione, anche se i dischi erano già presenti. Un membro ancora assente attiva la normale attesa di un cambio di topologia.
+
+Due prove ARM926 supplementari hanno simulato il vincolo termico prima di S37 e S38. Nelle copie degli script della VM si usano un identificativo di piattaforma di prova e un esito positivo per il caricamento dei due moduli Kirkwood, assenti su Versatile PB. La prova verifica che, tra S36 e il primo controllo del supervisore ancora in attesa, nessun array sia attivo e i contatori di richieste e settori letti o scritti dei membri restino invariati. Dopo il consenso, l’UUID dell’array in sola lettura coincide con il registro. La scrittura attende ancora la verifica della salute dei dischi. I digest delle policy restano identici fino al ripristino completo. Il contenuto sopravvive anche al successivo rimontaggio pulito.
+
+| Profilo | Esito | SHA-256 della console |
+| --- | --- | --- |
+| `primary` | Completato | `fb2d565a7ca76077ec592ce38af71f5c203df47357c022ae2d3ccb9e09ee03b3` |
+| `raid1-2` | Completato | `a55ca8f82b4d607130a6335f75c09d981378f14b309fa1aa3bfa0cea9b96b936` |
+
 ## Riproduzione
 
 Usare la fixture ARM926 di [test-raid-startup-qemu.py](../../../buildroot/full-system/test-raid-startup-qemu.py), i moduli dello stesso kernel e gli eseguibili ARM ricostruiti con gli installatori di layout e protezione. Le variabili indicano gli input locali del banco. Le immagini scrivibili vengono create in una directory temporanea.
@@ -78,6 +89,13 @@ do
         --module-tree "$modules" --layout-helper "$layout" --protection-helper "$protection" \
         --busybox "$busybox" --libcrypto "$libcrypto" --profile primary \
         --console "$mode.log" "$@" || exit 1
+done
+for profile in primary raid1-2
+do
+    python3 "$tests/test-raid-boot-qemu.py" "$images" --qemu "$qemu" \
+        --module-tree "$modules" --layout-helper "$layout" --protection-helper "$protection" \
+        --busybox "$busybox" --libcrypto "$libcrypto" --profile "$profile" \
+        --console "thermal-$profile.log" --thermal-delay || exit 1
 done
 ```
 

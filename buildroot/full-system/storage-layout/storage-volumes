@@ -437,7 +437,10 @@ mount_volume() {
     [ "$desired" != pending ] || fail 'Verifica o adozione necessaria dopo la formattazione.'
     if [ -r /sys/firmware/devicetree/base/compatible ] &&
             tr '\000' '\n' </sys/firmware/devicetree/base/compatible | grep -Fxq qnap,ts419; then
-        /usr/sbin/revival-thermal ready || fail 'La protezione termica non è pronta.'
+        /usr/sbin/revival-thermal ready || {
+            if [ "$command" = boot ]; then echo 'missing thermal' >"$boot_status"; fi
+            fail 'La protezione termica non è pronta.'
+        }
     fi
     if [ "$command" = boot ]; then echo metadata >"$boot_status"; fi
     mount_root_ready && assemble && fs_matches || fail 'Identità del volume o dei membri non verificabile.'
