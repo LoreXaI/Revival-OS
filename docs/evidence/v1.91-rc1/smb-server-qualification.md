@@ -144,7 +144,7 @@ In D il beneficio è stato osservato due volte. I primi incrementi sono entrambi
 2. **Linux MD.** Conservare i limiti ereditati. In B il check avanzava sotto 8 MiB/s e manca una modifica SMB adottabile su cui misurare il vantaggio aggiuntivo del tetto. I risultati storici sul tetto restano disponibili per la campagna storage separata. [Misure dei limiti MD](md-check-limits.md) · [Piano storage](storage-concurrency-plan.md)
 3. **Revival OS 1.91.** Confermare la r3 come candidata. Nessuna nuova immagine deriva dallo screening SMB. Restano da qualificare Windows nativo e il carico misto prolungato con più client, scritture e servizi reali durante il check. Per rivalutare un limite server servono almeno quattro repliche per condizione critica e client, un carico misto di almeno 30 minuti e un turno completo attribuito. I check di prova di questa campagna sono stati fermati alla fine delle finestre.
 
-Al termine sono state rimosse fixture, credenziali, account, gruppi e configurazioni temporanee. Verificati la configurazione Samba identica a quella iniziale, il servizio SMB operativo, i due worker NFS, MD in `idle` con checkpoint zero e limiti originali ereditati, RAID1 senza degrado o discrepanze e zero errori ext4. [Ricevuta di chiusura](smb-server-data/physical-smbclient-r3.json)
+Al termine sono state rimosse fixture, credenziali e configurazioni temporanee. Gli account e i gruppi nativi di prova sono stati ritirati dall’insieme attivo. Verificati la configurazione Samba identica a quella iniziale, il servizio SMB operativo, i due worker NFS, MD in `idle` con checkpoint zero e limiti originali ereditati, RAID1 senza degrado o discrepanze e zero errori ext4. [Ricevuta di chiusura](smb-server-data/physical-smbclient-r3.json)
 
 ## Confronti successivi
 
@@ -186,6 +186,28 @@ Il banco diagnostico usa il massimo READ nativo a 8 MiB e mantiene il percorso c
 Le finestre diagnostiche da 25 s misurano il progresso iniziale e la pressione sulle risorse. Tre dei quattro timeout dello screening sono comparsi oltre quella durata. Il lettore NFS usa `O_DIRECT` sul client. La residenza sul NAS e i settori MD permettono di verificare a parte il ruolo della cache del server. I digest sulle fixture a zero verificano i byte ricevuti rispetto al contenuto atteso, con blocchi identici fra loro. Verificare tasso reale e sovrapposizione prima di interpretare i controlli CPU e disco. La misura del client CIFS può conteggiare i READ e i byte pendenti. Per `smbclient` resta da raccogliere un’osservazione analoga sul client. [Contatori CIFS](tools/README.md#contare-i-read-effettivi-nel-client-cifs) · [Costo I/O e confronto LAN](io-cost-method.md)
 
 Il primo tentativo si è fermato in preparazione con `group_limit`, prima di ogni finestra. La chiusura ha verificato la rimozione dell’account di prova dall’insieme degli account attivi e il ripristino del runtime. La r3 conserva UID e GID ritirati per evitare che un nuovo soggetto erediti autorizzazioni ancora legate a quegli ID. I record ritirati occupano ancora spazio nei limiti di 32 utenti e 16 gruppi, inclusi quelli riservati. Il tentativo ha ritirato un UID appena assegnato. I banchi ripetuti richiedono credenziali effimere in un passdb di laboratorio. [Gestore degli account nativi](../../../buildroot/full-system/access/revival-accounts.c)
+
+#### Pilota fisico con Samba isolato
+
+La seconda esecuzione usa una copia identica del binario CESA r3 su una porta di laboratorio, con passdb temporaneo, un solo client ammesso e una share sintetica in sola lettura. La negoziazione ha confermato SMB 3.1.1 con READ, WRITE e TRANS a 8 MiB, multi-credit e firma obbligatoria. Il controllo della sessione ha rilevato AES-128-CCM e AES-128-CMAC. NFS usa il listener nativo. La sigla D in questo pilota indica SMB e NFS senza limite su file distinti. Nel banco A–B–D precedente identificava il caso con domanda NFS controllata. Le misure del pilota descrivono una seconda istanza del server. Lo screening dei limiti ha usato il servizio gestito.
+
+| Carico, una finestra di 25 s | SMB / NFS MiB/s utili | Primo progresso / pausa fra incrementi SMB | CPU attiva / softirq | Cambi di contesto | Letture MD |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| S · Solo SMB | 2,56 / — | 8,10 / 4,80 s | 98,7% / 0,27 s | 19.521 | 82,00 MiB |
+| N · Solo NFS | — / 36,52 | — | 98,9% / 5,11 s | 27.466 | 914,76 MiB |
+| D · File distinti | 1,28 / 27,56 | 10,60 / 10,20 s | 99,6% / 4,01 s | 22.290 | 740,23 MiB |
+| U · Stesso inode | 1,28 / 25,24 | 12,20 / 9,90 s | 98,7% / 3,47 s | 22.974 | 650,17 MiB |
+| H · Due file residenti | 0,96 / 39,80 | 11,20 / 13,50 s | 100,0% / 4,65 s | 23.216 | 0,00 MiB |
+| C · CPU locale | 1,92 / — | 5,50 / 6,50 s | 100,0% / 0,27 s | 21.017 | 66,00 MiB |
+| I · Lettore locale diretto | 1,92 / — | 5,20 / 10,00 s | 99,5% / 0,43 s | 21.799 | 618,75 MiB |
+
+In H entrambi i file da 96 MiB erano interamente residenti prima e dopo e i contatori di lettura dell’array e di entrambi i membri sono rimasti fermi. La contesa si manifesta quindi anche quando quelle letture fisiche sono assenti. H ha un working set più piccolo e NFS ha consegnato più byte al secondo rispetto a D. La differenza fra H e D non quantifica il contributo dei dischi nel carico freddo. Il tempo softirq e il numero di eventi indirizzano la prossima misura sul percorso comune di rete e scheduling. I singoli READ, i byte pendenti e il costo marginale degli eventi restano da isolare.
+
+I due carichi sostitutivi si sono sovrapposti all’osservazione SMB per almeno 24,0 s. Il generatore CPU ha ottenuto **8,77%** di un core a fronte di un obiettivo del 28%. Il lettore locale ha ottenuto **21,79 MiB/s** a fronte di 28 MiB/s. In entrambi i casi SMB ha consegnato 48 MiB, contro 64 MiB in S. Nel controllo I è ricomparsa una pausa di 10 s senza traffico del client NFS. I carichi sostitutivi sono rimasti sotto gli obiettivi e l’equivalenza con il carico NFS resta da qualificare.
+
+La CPU complessiva per MiB consegnato è stata **402,81 ms** con solo SMB, **28,65 ms** con solo NFS, **36,74 ms** in D e **26,44 ms** in H. I campioni coprono da 26,13 a 27,75 s fra gli estremi del NAS per le finestre client di 25 s. Questi costi descrivono il carico della finestra. Per SMB, i worker che terminano durante il campionamento lasciano una copertura incompleta. In D, U e H la stima dei processi riporta zero pur mentre il client riceve dati. La memoria disponibile agli estremi è rimasta sopra 380 MiB e i contatori di swap sono rimasti fermi. Si osserva reclaim anche nel controllo con file residenti.
+
+Tutte le sette finestre hanno raggiunto la scadenza pianificata. Verificati sei prefissi SMB e quattro finestre NFS con confronto SHA-256. La chiusura ha verificato RAID inattivo, listener di produzione invariato e rimozione del materiale di prova. Restano i default r3. La prossima misura causale richiede carichi e working set pareggiati, repliche sufficienti e una traccia dei READ, dei tempi delle risposte e dei byte in sospeso. [Dati e ricevute del pilota](smb-server-data/physical-idle-controls.json)
 
 ## Regressioni della r3
 

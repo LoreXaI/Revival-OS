@@ -1,0 +1,1935 @@
+{
+  "scope": "TS-419P+ on r3, native Linux NFS, isolated copy of the r3 SMB server, stock 8 MiB SMB READ, RAID1 idle",
+  "runs": [
+    {
+      "arms": [],
+      "cleanup": {
+        "verified": true,
+        "md": "idle",
+        "original_runtime": true,
+        "removed_access": true,
+        "removed_files": true,
+        "removed_identities": true
+      }
+    },
+    {
+      "arms": [
+        {
+          "name": "S",
+          "seconds": 25,
+          "status": "observed",
+          "stage": "closed",
+          "smb_bytes": 67108864,
+          "nfs_bytes": 0,
+          "smb_mib_s": 2.56,
+          "nfs_mib_s": 0.0,
+          "md_read_sectors": 167936,
+          "member_read_sectors": [
+            81920,
+            86016
+          ],
+          "warm_verified": false,
+          "cold_start": true,
+          "stats": {
+            "interval_s": 26.125,
+            "busy_pct": 98.736116,
+            "busy_ms": 25780.0,
+            "cpu_ms": {
+              "user": 16310.0,
+              "nice": 0.0,
+              "system": 9200.0,
+              "idle": 140.0,
+              "iowait": 190.0,
+              "irq": 0.0,
+              "softirq": 270.0,
+              "steal": 0.0
+            },
+            "ctxt": 19521,
+            "tcp_retrans": 0,
+            "smbd": {
+              "matched": 1,
+              "appeared": 0,
+              "disappeared": 0,
+              "user_ms": 0.0,
+              "system_ms": 0.0,
+              "leader_vcs": 2,
+              "leader_ics": 1,
+              "matched_ms": 0.0,
+              "matched_ms_per_mib": 0.0,
+              "master_stable": true,
+              "worker_coverage": "unknown",
+              "tree_estimate_ms": 11610.0,
+              "tree_estimate_ms_per_mib": 181.40625,
+              "matched_pct": 0.0
+            },
+            "nfsd": {
+              "matched": 2,
+              "appeared": 0,
+              "disappeared": 0,
+              "user_ms": 0.0,
+              "system_ms": 0.0,
+              "leader_vcs": 0,
+              "leader_ics": 0,
+              "matched_ms": 0.0,
+              "matched_ms_per_mib": null,
+              "thread_set_stable": true,
+              "matched_pct": 0.0
+            },
+            "smb_backend": "isolated_alias_cesa_eligible",
+            "nfsd_pct": 0.0,
+            "smbd_tree_estimate_pct": 44.440191,
+            "irq": {
+              "total": 8817,
+              "storage": 105,
+              "eth": 5713,
+              "cesa": 64
+            },
+            "softirq": {
+              "total": 15721,
+              "storage": 0,
+              "eth": 7456,
+              "cesa": null
+            },
+            "vm": {
+              "pswpin": 0,
+              "pswpout": 0,
+              "pgmajfault": 0,
+              "pgsteal_kswapd": 24892,
+              "pgsteal_direct": 4434,
+              "pgscan_kswapd": 24892,
+              "pgscan_direct": 4434
+            },
+            "nfs": {
+              "read3": 0,
+              "write3": 0,
+              "read_bytes": 0,
+              "write_bytes": 0,
+              "net": 0,
+              "udp": 0,
+              "tcp": 0,
+              "tcp_connections": 0,
+              "calls": 0,
+              "bad": 0,
+              "bad_format": 0,
+              "bad_auth": 0,
+              "bad_client": 0,
+              "v3_active": true,
+              "mean_bytes_per_read3": null,
+              "mean_bytes_per_write3": null,
+              "pool": {
+                "packets": 0,
+                "enqueued": 0,
+                "woken": 0
+              }
+            }
+          },
+          "before": {
+            "coherent": true,
+            "sync_action": "idle",
+            "degraded": 0,
+            "mismatch_cnt": 0,
+            "ext4_errors": 0,
+            "mem_available_kib": 417732,
+            "soc_c": 35.963,
+            "health_age_s": 29,
+            "clk_tck": 100,
+            "snapshot_duration_s": 0.04,
+            "nfs": {
+              "threads": 2,
+              "rpc_threads": 2,
+              "max_block_size": 65536,
+              "v3": true
+            }
+          },
+          "after": {
+            "coherent": true,
+            "sync_action": "idle",
+            "degraded": 0,
+            "mismatch_cnt": 0,
+            "ext4_errors": 0,
+            "mem_available_kib": 417312,
+            "soc_c": 36.697,
+            "health_age_s": 25,
+            "clk_tck": 100,
+            "snapshot_duration_s": 0.07,
+            "nfs": {
+              "threads": 2,
+              "rpc_threads": 2,
+              "max_block_size": 65536,
+              "v3": true
+            }
+          },
+          "cache_before": {
+            "smb-data": {
+              "pages": 196608,
+              "resident": 0,
+              "page_bytes": 4096
+            }
+          },
+          "cache_after": {
+            "smb-data": {
+              "pages": 196608,
+              "resident": 20992,
+              "page_bytes": 4096
+            }
+          },
+          "smb": {
+            "status": "bench_cutoff",
+            "rc": null,
+            "delivered_bytes": 67108864,
+            "local_bytes": 67108864,
+            "sha256": "3b6a07d0d404fab4e23b6d34bc6696a6a312dd92821332385e5af7c01c421351",
+            "digest_match": true,
+            "duration_s": 24.999632475999533,
+            "first_progress_s": 8.100081,
+            "max_between_progress_s": 4.80001,
+            "terminal_s": 3.799550475999535,
+            "post_exit_s": null,
+            "progress": [
+              [
+                8.100081,
+                16777216
+              ],
+              [
+                12.400076,
+                25165824
+              ],
+              [
+                12.500083,
+                33554432
+              ],
+              [
+                16.200075,
+                41943040
+              ],
+              [
+                16.300082,
+                50331648
+              ],
+              [
+                21.100092,
+                58720256
+              ],
+              [
+                21.200082,
+                67108864
+              ]
+            ],
+            "pauses_over_s": {
+              "2": 3,
+              "5": 0,
+              "10": 0
+            }
+          },
+          "nfs_client_before_options": {
+            "vers": 3,
+            "proto": "tcp",
+            "rsize": 65536,
+            "wsize": 65536
+          },
+          "nfs_client_after_options": {
+            "vers": 3,
+            "proto": "tcp",
+            "rsize": 65536,
+            "wsize": 65536
+          },
+          "nfs_client_read_delta": {
+            "ops": 0,
+            "transmissions": 0,
+            "major_timeouts": 0,
+            "sent": 0,
+            "received": 0,
+            "queue_ms": 0,
+            "rtt_ms": 0,
+            "execute_ms": 0,
+            "errors": 0
+          },
+          "array_block_delta": [
+            {
+              "read_ios": 89,
+              "read_merges": 0,
+              "read_sectors": 167936,
+              "read_ms": 3650,
+              "write_ios": 8,
+              "write_merges": 0,
+              "write_sectors": 64,
+              "write_ms": 0,
+              "io_ms": 26110,
+              "weighted_io_ms": 3650
+            }
+          ],
+          "members_block_delta": [
+            {
+              "read_ios": 40,
+              "read_merges": 1,
+              "read_sectors": 81920,
+              "read_ms": 1322,
+              "write_ios": 9,
+              "write_merges": 1,
+              "write_sectors": 68,
+              "write_ms": 137,
+              "io_ms": 910,
+              "weighted_io_ms": 1590
+            },
+            {
+              "read_ios": 48,
+              "read_merges": 0,
+              "read_sectors": 86016,
+              "read_ms": 2233,
+              "write_ios": 9,
+              "write_merges": 1,
+              "write_sectors": 68,
+              "write_ms": 107,
+              "io_ms": 870,
+              "weighted_io_ms": 2441
+            }
+          ]
+        },
+        {
+          "name": "N",
+          "seconds": 25,
+          "status": "observed",
+          "stage": "closed",
+          "smb_bytes": 0,
+          "nfs_bytes": 957349888,
+          "smb_mib_s": 0.0,
+          "nfs_mib_s": 36.52,
+          "md_read_sectors": 1873432,
+          "member_read_sectors": [
+            1737400,
+            136032
+          ],
+          "warm_verified": false,
+          "cold_start": true,
+          "stats": {
+            "interval_s": 26.44,
+            "busy_pct": 98.940998,
+            "busy_ms": 26160.0,
+            "cpu_ms": {
+              "user": 3640.0,
+              "nice": 0.0,
+              "system": 17410.0,
+              "idle": 140.0,
+              "iowait": 140.0,
+              "irq": 0.0,
+              "softirq": 5110.0,
+              "steal": 0.0
+            },
+            "ctxt": 27466,
+            "tcp_retrans": 111,
+            "smbd": {
+              "matched": 1,
+              "appeared": 0,
+              "disappeared": 0,
+              "user_ms": 0.0,
+              "system_ms": 0.0,
+              "leader_vcs": 0,
+              "leader_ics": 0,
+              "matched_ms": 0.0,
+              "matched_ms_per_mib": null,
+              "master_stable": true,
+              "worker_coverage": "unknown",
+              "tree_estimate_ms": 0.0,
+              "tree_estimate_ms_per_mib": null,
+              "matched_pct": 0.0
+            },
+            "nfsd": {
+              "matched": 2,
+              "appeared": 0,
+              "disappeared": 0,
+              "user_ms": 0.0,
+              "system_ms": 10190.0,
+              "leader_vcs": 2386,
+              "leader_ics": 1756,
+              "matched_ms": 10190.0,
+              "matched_ms_per_mib": 11.161008,
+              "thread_set_stable": true,
+              "matched_pct": 38.540091
+            },
+            "smb_backend": "isolated_alias_cesa_eligible",
+            "nfsd_pct": 38.540091,
+            "smbd_tree_estimate_pct": 0.0,
+            "irq": {
+              "total": 62474,
+              "storage": 7462,
+              "eth": 52102,
+              "cesa": 0
+            },
+            "softirq": {
+              "total": 81156,
+              "storage": 0,
+              "eth": 60094,
+              "cesa": null
+            },
+            "vm": {
+              "pswpin": 0,
+              "pswpout": 0,
+              "pgmajfault": 2,
+              "pgsteal_kswapd": 162857,
+              "pgsteal_direct": 53265,
+              "pgscan_kswapd": 162857,
+              "pgscan_direct": 53265
+            },
+            "nfs": {
+              "read3": 14624,
+              "write3": 0,
+              "read_bytes": 958398464,
+              "write_bytes": 0,
+              "net": 14630,
+              "udp": 0,
+              "tcp": 14630,
+              "tcp_connections": 1,
+              "calls": 14630,
+              "bad": 0,
+              "bad_format": 0,
+              "bad_auth": 0,
+              "bad_client": 0,
+              "v3_active": true,
+              "mean_bytes_per_read3": 65536.0,
+              "mean_bytes_per_write3": null,
+              "pool": {
+                "packets": 14630,
+                "enqueued": 15545,
+                "woken": 1656
+              }
+            }
+          },
+          "before": {
+            "coherent": true,
+            "sync_action": "idle",
+            "degraded": 0,
+            "mismatch_cnt": 0,
+            "ext4_errors": 0,
+            "mem_available_kib": 414264,
+            "soc_c": 35.963,
+            "health_age_s": 33,
+            "clk_tck": 100,
+            "snapshot_duration_s": 0.11,
+            "nfs": {
+              "threads": 2,
+              "rpc_threads": 2,
+              "max_block_size": 65536,
+              "v3": true
+            }
+          },
+          "after": {
+            "coherent": true,
+            "sync_action": "idle",
+            "degraded": 0,
+            "mismatch_cnt": 0,
+            "ext4_errors": 0,
+            "mem_available_kib": 417436,
+            "soc_c": 36.697,
+            "health_age_s": 28,
+            "clk_tck": 100,
+            "snapshot_duration_s": 0.07,
+            "nfs": {
+              "threads": 2,
+              "rpc_threads": 2,
+              "max_block_size": 65536,
+              "v3": true
+            }
+          },
+          "cache_before": {
+            "nfs-data": {
+              "pages": 196608,
+              "resident": 0,
+              "page_bytes": 4096
+            }
+          },
+          "cache_after": {
+            "nfs-data": {
+              "pages": 196608,
+              "resident": 88269,
+              "page_bytes": 4096
+            }
+          },
+          "nfs": {
+            "rc": 0,
+            "verified": true,
+            "delivered_bytes": 957349888,
+            "verified_reads": 913,
+            "median_client_read_ms": 23.297210998862283
+          },
+          "nfs_client_before_options": {
+            "vers": 3,
+            "proto": "tcp",
+            "rsize": 65536,
+            "wsize": 65536
+          },
+          "nfs_client_after_options": {
+            "vers": 3,
+            "proto": "tcp",
+            "rsize": 65536,
+            "wsize": 65536
+          },
+          "nfs_client_read_delta": {
+            "ops": 14624,
+            "transmissions": 14624,
+            "major_timeouts": 0,
+            "sent": 2222848,
+            "received": 960270336,
+            "queue_ms": 111,
+            "rtt_ms": 184260,
+            "execute_ms": 184487,
+            "errors": 0
+          },
+          "array_block_delta": [
+            {
+              "read_ios": 7473,
+              "read_merges": 0,
+              "read_sectors": 1873432,
+              "read_ms": 8990,
+              "write_ios": 0,
+              "write_merges": 0,
+              "write_sectors": 0,
+              "write_ms": 0,
+              "io_ms": 26470,
+              "weighted_io_ms": 8990
+            }
+          ],
+          "members_block_delta": [
+            {
+              "read_ios": 6904,
+              "read_merges": 11,
+              "read_sectors": 1737400,
+              "read_ms": 7659,
+              "write_ios": 0,
+              "write_merges": 0,
+              "write_sectors": 0,
+              "write_ms": 0,
+              "io_ms": 6330,
+              "weighted_io_ms": 7659
+            },
+            {
+              "read_ios": 558,
+              "read_merges": 0,
+              "read_sectors": 136032,
+              "read_ms": 1838,
+              "write_ios": 0,
+              "write_merges": 0,
+              "write_sectors": 0,
+              "write_ms": 0,
+              "io_ms": 1000,
+              "weighted_io_ms": 1838
+            }
+          ]
+        },
+        {
+          "name": "D",
+          "seconds": 25,
+          "status": "observed",
+          "stage": "closed",
+          "smb_bytes": 33554432,
+          "nfs_bytes": 722468864,
+          "smb_mib_s": 1.28,
+          "nfs_mib_s": 27.56,
+          "md_read_sectors": 1515984,
+          "member_read_sectors": [
+            1464824,
+            51160
+          ],
+          "warm_verified": false,
+          "cold_start": true,
+          "stats": {
+            "interval_s": 26.615,
+            "busy_pct": 99.586466,
+            "busy_ms": 26490.0,
+            "cpu_ms": {
+              "user": 9880.0,
+              "nice": 0.0,
+              "system": 12600.0,
+              "idle": 0.0,
+              "iowait": 110.0,
+              "irq": 0.0,
+              "softirq": 4010.0,
+              "steal": 0.0
+            },
+            "ctxt": 22290,
+            "tcp_retrans": 586,
+            "smbd": {
+              "matched": 1,
+              "appeared": 0,
+              "disappeared": 0,
+              "user_ms": 0.0,
+              "system_ms": 0.0,
+              "leader_vcs": 1,
+              "leader_ics": 1,
+              "matched_ms": 0.0,
+              "matched_ms_per_mib": 0.0,
+              "master_stable": true,
+              "worker_coverage": "unknown",
+              "tree_estimate_ms": 0.0,
+              "tree_estimate_ms_per_mib": 0.0,
+              "matched_pct": 0.0
+            },
+            "nfsd": {
+              "matched": 2,
+              "appeared": 0,
+              "disappeared": 0,
+              "user_ms": 0.0,
+              "system_ms": 7570.0,
+              "leader_vcs": 1643,
+              "leader_ics": 1044,
+              "matched_ms": 7570.0,
+              "matched_ms_per_mib": 10.986938,
+              "thread_set_stable": true,
+              "matched_pct": 28.442608
+            },
+            "smb_backend": "isolated_alias_cesa_eligible",
+            "nfsd_pct": 28.442608,
+            "smbd_tree_estimate_pct": 0.0,
+            "irq": {
+              "total": 50721,
+              "storage": 5632,
+              "eth": 42105,
+              "cesa": 48
+            },
+            "softirq": {
+              "total": 65408,
+              "storage": 0,
+              "eth": 48187,
+              "cesa": null
+            },
+            "vm": {
+              "pswpin": 0,
+              "pswpout": 0,
+              "pgmajfault": 2,
+              "pgsteal_kswapd": 82218,
+              "pgsteal_direct": 28089,
+              "pgscan_kswapd": 82218,
+              "pgscan_direct": 28089
+            },
+            "nfs": {
+              "read3": 11040,
+              "write3": 0,
+              "read_bytes": 723517440,
+              "write_bytes": 0,
+              "net": 11043,
+              "udp": 0,
+              "tcp": 11043,
+              "tcp_connections": 0,
+              "calls": 11043,
+              "bad": 0,
+              "bad_format": 0,
+              "bad_auth": 0,
+              "bad_client": 0,
+              "v3_active": true,
+              "mean_bytes_per_read3": 65536.0,
+              "mean_bytes_per_write3": null,
+              "pool": {
+                "packets": 11043,
+                "enqueued": 11728,
+                "woken": 1249
+              }
+            }
+          },
+          "before": {
+            "coherent": true,
+            "sync_action": "idle",
+            "degraded": 0,
+            "mismatch_cnt": 0,
+            "ext4_errors": 0,
+            "mem_available_kib": 414552,
+            "soc_c": 36.697,
+            "health_age_s": 4,
+            "clk_tck": 100,
+            "snapshot_duration_s": 0.08,
+            "nfs": {
+              "threads": 2,
+              "rpc_threads": 2,
+              "max_block_size": 65536,
+              "v3": true
+            }
+          },
+          "after": {
+            "coherent": true,
+            "sync_action": "idle",
+            "degraded": 0,
+            "mismatch_cnt": 0,
+            "ext4_errors": 0,
+            "mem_available_kib": 392132,
+            "soc_c": 37.431,
+            "health_age_s": 31,
+            "clk_tck": 100,
+            "snapshot_duration_s": 0.13,
+            "nfs": {
+              "threads": 2,
+              "rpc_threads": 2,
+              "max_block_size": 65536,
+              "v3": true
+            }
+          },
+          "cache_before": {
+            "smb-data": {
+              "pages": 196608,
+              "resident": 0,
+              "page_bytes": 4096
+            },
+            "nfs-data": {
+              "pages": 196608,
+              "resident": 0,
+              "page_bytes": 4096
+            }
+          },
+          "cache_after": {
+            "smb-data": {
+              "pages": 196608,
+              "resident": 4096,
+              "page_bytes": 4096
+            },
+            "nfs-data": {
+              "pages": 196608,
+              "resident": 75119,
+              "page_bytes": 4096
+            }
+          },
+          "smb": {
+            "status": "bench_cutoff",
+            "rc": null,
+            "delivered_bytes": 33554432,
+            "local_bytes": 33554432,
+            "sha256": "83ee47245398adee79bd9c0a8bc57b821e92aba10f5f9ade8a5d1fae4d8c4302",
+            "digest_match": true,
+            "duration_s": 24.999647025997547,
+            "first_progress_s": 10.600079,
+            "max_between_progress_s": 10.200014,
+            "terminal_s": 3.7995530259975467,
+            "post_exit_s": null,
+            "progress": [
+              [
+                10.600079,
+                8388608
+              ],
+              [
+                10.800078,
+                16777216
+              ],
+              [
+                21.000092,
+                25165824
+              ],
+              [
+                21.200094,
+                33554432
+              ]
+            ],
+            "pauses_over_s": {
+              "2": 1,
+              "5": 1,
+              "10": 1
+            }
+          },
+          "nfs": {
+            "rc": 0,
+            "verified": true,
+            "delivered_bytes": 722468864,
+            "verified_reads": 689,
+            "median_client_read_ms": 31.778988002770348
+          },
+          "nfs_client_before_options": {
+            "vers": 3,
+            "proto": "tcp",
+            "rsize": 65536,
+            "wsize": 65536
+          },
+          "nfs_client_after_options": {
+            "vers": 3,
+            "proto": "tcp",
+            "rsize": 65536,
+            "wsize": 65536
+          },
+          "nfs_client_read_delta": {
+            "ops": 11040,
+            "transmissions": 11040,
+            "major_timeouts": 0,
+            "sent": 1678080,
+            "received": 724930560,
+            "queue_ms": 87,
+            "rtt_ms": 171630,
+            "execute_ms": 171808,
+            "errors": 0
+          },
+          "array_block_delta": [
+            {
+              "read_ios": 5637,
+              "read_merges": 0,
+              "read_sectors": 1515984,
+              "read_ms": 11020,
+              "write_ios": 0,
+              "write_merges": 0,
+              "write_sectors": 0,
+              "write_ms": 0,
+              "io_ms": 26610,
+              "weighted_io_ms": 11020
+            }
+          ],
+          "members_block_delta": [
+            {
+              "read_ios": 5514,
+              "read_merges": 5,
+              "read_sectors": 1464824,
+              "read_ms": 7086,
+              "write_ios": 0,
+              "write_merges": 0,
+              "write_sectors": 0,
+              "write_ms": 0,
+              "io_ms": 5580,
+              "weighted_io_ms": 7086
+            },
+            {
+              "read_ios": 118,
+              "read_merges": 0,
+              "read_sectors": 51160,
+              "read_ms": 4092,
+              "write_ios": 0,
+              "write_merges": 0,
+              "write_sectors": 0,
+              "write_ms": 0,
+              "io_ms": 1070,
+              "weighted_io_ms": 4092
+            }
+          ]
+        },
+        {
+          "name": "U",
+          "seconds": 25,
+          "status": "observed",
+          "stage": "closed",
+          "smb_bytes": 33554432,
+          "nfs_bytes": 661651456,
+          "smb_mib_s": 1.28,
+          "nfs_mib_s": 25.24,
+          "md_read_sectors": 1331544,
+          "member_read_sectors": [
+            1195784,
+            135760
+          ],
+          "warm_verified": false,
+          "cold_start": true,
+          "stats": {
+            "interval_s": 27.425,
+            "busy_pct": 98.722161,
+            "busy_ms": 27040.0,
+            "cpu_ms": {
+              "user": 10030.0,
+              "nice": 0.0,
+              "system": 13540.0,
+              "idle": 10.0,
+              "iowait": 340.0,
+              "irq": 0.0,
+              "softirq": 3470.0,
+              "steal": 0.0
+            },
+            "ctxt": 22974,
+            "tcp_retrans": 1371,
+            "smbd": {
+              "matched": 1,
+              "appeared": 0,
+              "disappeared": 0,
+              "user_ms": 0.0,
+              "system_ms": 0.0,
+              "leader_vcs": 1,
+              "leader_ics": 1,
+              "matched_ms": 0.0,
+              "matched_ms_per_mib": 0.0,
+              "master_stable": true,
+              "worker_coverage": "unknown",
+              "tree_estimate_ms": 0.0,
+              "tree_estimate_ms_per_mib": 0.0,
+              "matched_pct": 0.0
+            },
+            "nfsd": {
+              "matched": 2,
+              "appeared": 0,
+              "disappeared": 0,
+              "user_ms": 0.0,
+              "system_ms": 7040.0,
+              "leader_vcs": 1495,
+              "leader_ics": 982,
+              "matched_ms": 7040.0,
+              "matched_ms_per_mib": 11.156894,
+              "thread_set_stable": true,
+              "matched_pct": 25.670009
+            },
+            "smb_backend": "isolated_alias_cesa_eligible",
+            "nfsd_pct": 25.670009,
+            "smbd_tree_estimate_pct": 0.0,
+            "irq": {
+              "total": 54233,
+              "storage": 5066,
+              "eth": 46070,
+              "cesa": 48
+            },
+            "softirq": {
+              "total": 66052,
+              "storage": 0,
+              "eth": 50171,
+              "cesa": null
+            },
+            "vm": {
+              "pswpin": 0,
+              "pswpout": 0,
+              "pgmajfault": 2,
+              "pgsteal_kswapd": 121374,
+              "pgsteal_direct": 37705,
+              "pgscan_kswapd": 121374,
+              "pgscan_direct": 37705
+            },
+            "nfs": {
+              "read3": 10112,
+              "write3": 0,
+              "read_bytes": 662700032,
+              "write_bytes": 0,
+              "net": 10116,
+              "udp": 0,
+              "tcp": 10116,
+              "tcp_connections": 0,
+              "calls": 10116,
+              "bad": 0,
+              "bad_format": 0,
+              "bad_auth": 0,
+              "bad_client": 0,
+              "v3_active": true,
+              "mean_bytes_per_read3": 65536.0,
+              "mean_bytes_per_write3": null,
+              "pool": {
+                "packets": 10116,
+                "enqueued": 10741,
+                "woken": 1111
+              }
+            }
+          },
+          "before": {
+            "coherent": true,
+            "sync_action": "idle",
+            "degraded": 0,
+            "mismatch_cnt": 0,
+            "ext4_errors": 0,
+            "mem_available_kib": 417720,
+            "soc_c": 36.697,
+            "health_age_s": 8,
+            "clk_tck": 100,
+            "snapshot_duration_s": 0.03,
+            "nfs": {
+              "threads": 2,
+              "rpc_threads": 2,
+              "max_block_size": 65536,
+              "v3": true
+            }
+          },
+          "after": {
+            "coherent": true,
+            "sync_action": "idle",
+            "degraded": 0,
+            "mismatch_cnt": 0,
+            "ext4_errors": 0,
+            "mem_available_kib": 389688,
+            "soc_c": 37.431,
+            "health_age_s": 35,
+            "clk_tck": 100,
+            "snapshot_duration_s": 0.14,
+            "nfs": {
+              "threads": 2,
+              "rpc_threads": 2,
+              "max_block_size": 65536,
+              "v3": true
+            }
+          },
+          "cache_before": {
+            "smb-data": {
+              "pages": 196608,
+              "resident": 0,
+              "page_bytes": 4096
+            }
+          },
+          "cache_after": {
+            "smb-data": {
+              "pages": 196608,
+              "resident": 81450,
+              "page_bytes": 4096
+            }
+          },
+          "smb": {
+            "status": "bench_cutoff",
+            "rc": null,
+            "delivered_bytes": 33554432,
+            "local_bytes": 33554432,
+            "sha256": "83ee47245398adee79bd9c0a8bc57b821e92aba10f5f9ade8a5d1fae4d8c4302",
+            "digest_match": true,
+            "duration_s": 24.999616265999066,
+            "first_progress_s": 12.200079,
+            "max_between_progress_s": 9.899997999999998,
+            "terminal_s": 2.899539265999067,
+            "post_exit_s": null,
+            "progress": [
+              [
+                12.200079,
+                16777216
+              ],
+              [
+                22.100077,
+                33554432
+              ]
+            ],
+            "pauses_over_s": {
+              "2": 1,
+              "5": 1,
+              "10": 0
+            }
+          },
+          "nfs": {
+            "rc": 0,
+            "verified": true,
+            "delivered_bytes": 661651456,
+            "verified_reads": 631,
+            "median_client_read_ms": 35.16809299981105
+          },
+          "nfs_client_before_options": {
+            "vers": 3,
+            "proto": "tcp",
+            "rsize": 65536,
+            "wsize": 65536
+          },
+          "nfs_client_after_options": {
+            "vers": 3,
+            "proto": "tcp",
+            "rsize": 65536,
+            "wsize": 65536
+          },
+          "nfs_client_read_delta": {
+            "ops": 10112,
+            "transmissions": 10112,
+            "major_timeouts": 0,
+            "sent": 1537024,
+            "received": 663994368,
+            "queue_ms": 79,
+            "rtt_ms": 179316,
+            "execute_ms": 179479,
+            "errors": 0
+          },
+          "array_block_delta": [
+            {
+              "read_ios": 5074,
+              "read_merges": 0,
+              "read_sectors": 1331544,
+              "read_ms": 7940,
+              "write_ios": 0,
+              "write_merges": 0,
+              "write_sectors": 0,
+              "write_ms": 0,
+              "io_ms": 27370,
+              "weighted_io_ms": 7940
+            }
+          ],
+          "members_block_delta": [
+            {
+              "read_ios": 4611,
+              "read_merges": 7,
+              "read_sectors": 1195784,
+              "read_ms": 5982,
+              "write_ios": 0,
+              "write_merges": 0,
+              "write_sectors": 0,
+              "write_ms": 0,
+              "io_ms": 4580,
+              "weighted_io_ms": 5982
+            },
+            {
+              "read_ios": 455,
+              "read_merges": 1,
+              "read_sectors": 135760,
+              "read_ms": 2254,
+              "write_ios": 0,
+              "write_merges": 0,
+              "write_sectors": 0,
+              "write_ms": 0,
+              "io_ms": 1260,
+              "weighted_io_ms": 2254
+            }
+          ]
+        },
+        {
+          "name": "H",
+          "seconds": 25,
+          "status": "observed",
+          "stage": "closed",
+          "smb_bytes": 25165824,
+          "nfs_bytes": 1043333120,
+          "smb_mib_s": 0.96,
+          "nfs_mib_s": 39.8,
+          "md_read_sectors": 0,
+          "member_read_sectors": [
+            0,
+            0
+          ],
+          "warm_verified": true,
+          "cold_start": false,
+          "stats": {
+            "interval_s": 26.97,
+            "busy_pct": 100.0,
+            "busy_ms": 26940.0,
+            "cpu_ms": {
+              "user": 10380.0,
+              "nice": 0.0,
+              "system": 11910.0,
+              "idle": 0.0,
+              "iowait": 0.0,
+              "irq": 0.0,
+              "softirq": 4650.0,
+              "steal": 0.0
+            },
+            "ctxt": 23216,
+            "tcp_retrans": 492,
+            "smbd": {
+              "matched": 1,
+              "appeared": 0,
+              "disappeared": 0,
+              "user_ms": 0.0,
+              "system_ms": 0.0,
+              "leader_vcs": 1,
+              "leader_ics": 1,
+              "matched_ms": 0.0,
+              "matched_ms_per_mib": 0.0,
+              "master_stable": true,
+              "worker_coverage": "unknown",
+              "tree_estimate_ms": 0.0,
+              "tree_estimate_ms_per_mib": 0.0,
+              "matched_pct": 0.0
+            },
+            "nfsd": {
+              "matched": 2,
+              "appeared": 0,
+              "disappeared": 0,
+              "user_ms": 0.0,
+              "system_ms": 6460.0,
+              "leader_vcs": 1816,
+              "leader_ics": 734,
+              "matched_ms": 6460.0,
+              "matched_ms_per_mib": 6.492462,
+              "thread_set_stable": true,
+              "matched_pct": 23.95254
+            },
+            "smb_backend": "isolated_alias_cesa_eligible",
+            "nfsd_pct": 23.95254,
+            "smbd_tree_estimate_pct": 0.0,
+            "irq": {
+              "total": 56855,
+              "storage": 0,
+              "eth": 53811,
+              "cesa": 44
+            },
+            "softirq": {
+              "total": 89046,
+              "storage": 0,
+              "eth": 67650,
+              "cesa": null
+            },
+            "vm": {
+              "pswpin": 0,
+              "pswpout": 0,
+              "pgmajfault": 0,
+              "pgsteal_kswapd": 5563,
+              "pgsteal_direct": 1261,
+              "pgscan_kswapd": 5563,
+              "pgscan_direct": 1261
+            },
+            "nfs": {
+              "read3": 15936,
+              "write3": 0,
+              "read_bytes": 1044381696,
+              "write_bytes": 0,
+              "net": 15940,
+              "udp": 0,
+              "tcp": 15940,
+              "tcp_connections": 0,
+              "calls": 15940,
+              "bad": 0,
+              "bad_format": 0,
+              "bad_auth": 0,
+              "bad_client": 0,
+              "v3_active": true,
+              "mean_bytes_per_read3": 65536.0,
+              "mean_bytes_per_write3": null,
+              "pool": {
+                "packets": 15940,
+                "enqueued": 16939,
+                "woken": 1814
+              }
+            }
+          },
+          "before": {
+            "coherent": true,
+            "sync_action": "idle",
+            "degraded": 0,
+            "mismatch_cnt": 0,
+            "ext4_errors": 0,
+            "mem_available_kib": 414736,
+            "soc_c": 37.431,
+            "health_age_s": 15,
+            "clk_tck": 100,
+            "snapshot_duration_s": 0.05,
+            "nfs": {
+              "threads": 2,
+              "rpc_threads": 2,
+              "max_block_size": 65536,
+              "v3": true
+            }
+          },
+          "after": {
+            "coherent": true,
+            "sync_action": "idle",
+            "degraded": 0,
+            "mismatch_cnt": 0,
+            "ext4_errors": 0,
+            "mem_available_kib": 390936,
+            "soc_c": 38.165,
+            "health_age_s": 9,
+            "clk_tck": 100,
+            "snapshot_duration_s": 0.17,
+            "nfs": {
+              "threads": 2,
+              "rpc_threads": 2,
+              "max_block_size": 65536,
+              "v3": true
+            }
+          },
+          "cache_before": {
+            "warm-smb": {
+              "pages": 24576,
+              "resident": 24576,
+              "page_bytes": 4096
+            },
+            "warm-nfs": {
+              "pages": 24576,
+              "resident": 24576,
+              "page_bytes": 4096
+            }
+          },
+          "cache_after": {
+            "warm-smb": {
+              "pages": 24576,
+              "resident": 24576,
+              "page_bytes": 4096
+            },
+            "warm-nfs": {
+              "pages": 24576,
+              "resident": 24576,
+              "page_bytes": 4096
+            }
+          },
+          "smb": {
+            "status": "bench_cutoff",
+            "rc": null,
+            "delivered_bytes": 25165824,
+            "local_bytes": 25165824,
+            "sha256": "95aeaae03b56c171cf88753c821630a3c24f1fcf406cec3e17d56781aa3f8369",
+            "digest_match": true,
+            "duration_s": 24.999675416998798,
+            "first_progress_s": 11.200085,
+            "max_between_progress_s": 13.500008,
+            "terminal_s": 0.09958141699879874,
+            "post_exit_s": null,
+            "progress": [
+              [
+                11.200085,
+                8388608
+              ],
+              [
+                11.400086,
+                16777216
+              ],
+              [
+                24.900094,
+                25165824
+              ]
+            ],
+            "pauses_over_s": {
+              "2": 1,
+              "5": 1,
+              "10": 1
+            }
+          },
+          "nfs": {
+            "rc": 0,
+            "verified": true,
+            "delivered_bytes": 1043333120,
+            "verified_reads": 995,
+            "median_client_read_ms": 21.085397998831468
+          },
+          "nfs_client_before_options": {
+            "vers": 3,
+            "proto": "tcp",
+            "rsize": 65536,
+            "wsize": 65536
+          },
+          "nfs_client_after_options": {
+            "vers": 3,
+            "proto": "tcp",
+            "rsize": 65536,
+            "wsize": 65536
+          },
+          "nfs_client_read_delta": {
+            "ops": 15936,
+            "transmissions": 15936,
+            "major_timeouts": 0,
+            "sent": 2422272,
+            "received": 1046421504,
+            "queue_ms": 118,
+            "rtt_ms": 262156,
+            "execute_ms": 262427,
+            "errors": 0
+          },
+          "array_block_delta": [
+            {
+              "read_ios": 0,
+              "read_merges": 0,
+              "read_sectors": 0,
+              "read_ms": 0,
+              "write_ios": 0,
+              "write_merges": 0,
+              "write_sectors": 0,
+              "write_ms": 0,
+              "io_ms": 26930,
+              "weighted_io_ms": 0
+            }
+          ],
+          "members_block_delta": [
+            {
+              "read_ios": 0,
+              "read_merges": 0,
+              "read_sectors": 0,
+              "read_ms": 0,
+              "write_ios": 0,
+              "write_merges": 0,
+              "write_sectors": 0,
+              "write_ms": 0,
+              "io_ms": 0,
+              "weighted_io_ms": 0
+            },
+            {
+              "read_ios": 0,
+              "read_merges": 0,
+              "read_sectors": 0,
+              "read_ms": 0,
+              "write_ios": 0,
+              "write_merges": 0,
+              "write_sectors": 0,
+              "write_ms": 0,
+              "io_ms": 0,
+              "weighted_io_ms": 0
+            }
+          ]
+        },
+        {
+          "name": "C",
+          "seconds": 25,
+          "status": "observed",
+          "stage": "closed",
+          "smb_bytes": 50331648,
+          "nfs_bytes": 0,
+          "smb_mib_s": 1.92,
+          "nfs_mib_s": 0.0,
+          "md_read_sectors": 135168,
+          "member_read_sectors": [
+            95232,
+            39936
+          ],
+          "warm_verified": false,
+          "cold_start": true,
+          "exploratory": true,
+          "calibration": {
+            "cpu_pct": 28,
+            "cpu_source": "D matched nfsd only",
+            "disk_mib_s": 28,
+            "disk_source": "D NFS payload only"
+          },
+          "stats": {
+            "interval_s": 27.24,
+            "busy_pct": 100.0,
+            "busy_ms": 27230.0,
+            "cpu_ms": {
+              "user": 16450.0,
+              "nice": 0.0,
+              "system": 10510.0,
+              "idle": 0.0,
+              "iowait": 0.0,
+              "irq": 0.0,
+              "softirq": 270.0,
+              "steal": 0.0
+            },
+            "ctxt": 21017,
+            "tcp_retrans": 19,
+            "smbd": {
+              "matched": 1,
+              "appeared": 0,
+              "disappeared": 0,
+              "user_ms": 0.0,
+              "system_ms": 0.0,
+              "leader_vcs": 3,
+              "leader_ics": 2,
+              "matched_ms": 0.0,
+              "matched_ms_per_mib": 0.0,
+              "master_stable": true,
+              "worker_coverage": "unknown",
+              "tree_estimate_ms": 9220.0,
+              "tree_estimate_ms_per_mib": 192.083333,
+              "matched_pct": 0.0
+            },
+            "nfsd": {
+              "matched": 2,
+              "appeared": 0,
+              "disappeared": 0,
+              "user_ms": 0.0,
+              "system_ms": 0.0,
+              "leader_vcs": 0,
+              "leader_ics": 0,
+              "matched_ms": 0.0,
+              "matched_ms_per_mib": null,
+              "thread_set_stable": true,
+              "matched_pct": 0.0
+            },
+            "smb_backend": "isolated_alias_cesa_eligible",
+            "nfsd_pct": 0.0,
+            "smbd_tree_estimate_pct": 33.847283,
+            "irq": {
+              "total": 8736,
+              "storage": 94,
+              "eth": 5560,
+              "cesa": 56
+            },
+            "softirq": {
+              "total": 15698,
+              "storage": 0,
+              "eth": 7026,
+              "cesa": null
+            },
+            "vm": {
+              "pswpin": 0,
+              "pswpout": 0,
+              "pgmajfault": 1,
+              "pgsteal_kswapd": 1028,
+              "pgsteal_direct": 0,
+              "pgscan_kswapd": 1028,
+              "pgscan_direct": 0
+            },
+            "nfs": {
+              "read3": 0,
+              "write3": 0,
+              "read_bytes": 0,
+              "write_bytes": 0,
+              "net": 0,
+              "udp": 0,
+              "tcp": 0,
+              "tcp_connections": 0,
+              "calls": 0,
+              "bad": 0,
+              "bad_format": 0,
+              "bad_auth": 0,
+              "bad_client": 0,
+              "v3_active": true,
+              "mean_bytes_per_read3": null,
+              "mean_bytes_per_write3": null,
+              "pool": {
+                "packets": 0,
+                "enqueued": 0,
+                "woken": 0
+              }
+            }
+          },
+          "before": {
+            "coherent": true,
+            "sync_action": "idle",
+            "degraded": 0,
+            "mismatch_cnt": 0,
+            "ext4_errors": 0,
+            "mem_available_kib": 417692,
+            "soc_c": 37.431,
+            "health_age_s": 18,
+            "clk_tck": 100,
+            "snapshot_duration_s": 0.03,
+            "nfs": {
+              "threads": 2,
+              "rpc_threads": 2,
+              "max_block_size": 65536,
+              "v3": true
+            }
+          },
+          "after": {
+            "coherent": true,
+            "sync_action": "idle",
+            "degraded": 0,
+            "mismatch_cnt": 0,
+            "ext4_errors": 0,
+            "mem_available_kib": 417332,
+            "soc_c": 38.899,
+            "health_age_s": 12,
+            "clk_tck": 100,
+            "snapshot_duration_s": 0.07,
+            "nfs": {
+              "threads": 2,
+              "rpc_threads": 2,
+              "max_block_size": 65536,
+              "v3": true
+            }
+          },
+          "cache_before": {
+            "smb-data": {
+              "pages": 196608,
+              "resident": 0,
+              "page_bytes": 4096
+            }
+          },
+          "cache_after": {
+            "smb-data": {
+              "pages": 196608,
+              "resident": 16896,
+              "page_bytes": 4096
+            }
+          },
+          "smb": {
+            "status": "bench_cutoff",
+            "rc": null,
+            "delivered_bytes": 50331648,
+            "local_bytes": 50331648,
+            "sha256": "152ba99dbaf6c7dde5955a8484835194ed4fc0f20a0ea774667f148a25cb03c4",
+            "digest_match": true,
+            "duration_s": 24.999661816000298,
+            "first_progress_s": 5.500087,
+            "max_between_progress_s": 6.499998,
+            "terminal_s": 7.3995818160003,
+            "post_exit_s": null,
+            "progress": [
+              [
+                5.500087,
+                16777216
+              ],
+              [
+                10.800078,
+                25165824
+              ],
+              [
+                10.900082,
+                33554432
+              ],
+              [
+                17.40008,
+                41943040
+              ],
+              [
+                17.60008,
+                50331648
+              ]
+            ],
+            "pauses_over_s": {
+              "2": 2,
+              "5": 2,
+              "10": 0
+            }
+          },
+          "substitute": {
+            "mode": "cpu",
+            "bytes": 0,
+            "cpu_pct": 8.76562765861968,
+            "mib_s": 0.0,
+            "cpu_ns": 2192127380,
+            "elapsed_ns": 25008219210,
+            "smb_overlap_lower_s": 24.11784015000206,
+            "smb_overlap_upper_s": 24.999613685999066,
+            "common_lower_s": 24.121192881999498
+          },
+          "nfs_client_before_options": {
+            "vers": 3,
+            "proto": "tcp",
+            "rsize": 65536,
+            "wsize": 65536
+          },
+          "nfs_client_after_options": {
+            "vers": 3,
+            "proto": "tcp",
+            "rsize": 65536,
+            "wsize": 65536
+          },
+          "nfs_client_read_delta": {
+            "ops": 0,
+            "transmissions": 0,
+            "major_timeouts": 0,
+            "sent": 0,
+            "received": 0,
+            "queue_ms": 0,
+            "rtt_ms": 0,
+            "execute_ms": 0,
+            "errors": 0
+          },
+          "array_block_delta": [
+            {
+              "read_ios": 95,
+              "read_merges": 0,
+              "read_sectors": 135168,
+              "read_ms": 3380,
+              "write_ios": 0,
+              "write_merges": 0,
+              "write_sectors": 0,
+              "write_ms": 0,
+              "io_ms": 27220,
+              "weighted_io_ms": 3380
+            }
+          ],
+          "members_block_delta": [
+            {
+              "read_ios": 64,
+              "read_merges": 1,
+              "read_sectors": 95232,
+              "read_ms": 1819,
+              "write_ios": 0,
+              "write_merges": 0,
+              "write_sectors": 0,
+              "write_ms": 0,
+              "io_ms": 780,
+              "weighted_io_ms": 1819
+            },
+            {
+              "read_ios": 30,
+              "read_merges": 0,
+              "read_sectors": 39936,
+              "read_ms": 1538,
+              "write_ios": 0,
+              "write_merges": 0,
+              "write_sectors": 0,
+              "write_ms": 0,
+              "io_ms": 570,
+              "weighted_io_ms": 1538
+            }
+          ]
+        },
+        {
+          "name": "I",
+          "seconds": 25,
+          "status": "observed",
+          "stage": "closed",
+          "smb_bytes": 50331648,
+          "nfs_bytes": 0,
+          "smb_mib_s": 1.92,
+          "nfs_mib_s": 0.0,
+          "md_read_sectors": 1267200,
+          "member_read_sectors": [
+            1178112,
+            89088
+          ],
+          "warm_verified": false,
+          "cold_start": true,
+          "exploratory": true,
+          "calibration": {
+            "cpu_pct": 28,
+            "cpu_source": "D matched nfsd only",
+            "disk_mib_s": 28,
+            "disk_source": "D NFS payload only"
+          },
+          "stats": {
+            "interval_s": 27.75,
+            "busy_pct": 99.459654,
+            "busy_ms": 27610.0,
+            "cpu_ms": {
+              "user": 16300.0,
+              "nice": 0.0,
+              "system": 10880.0,
+              "idle": 100.0,
+              "iowait": 50.0,
+              "irq": 0.0,
+              "softirq": 430.0,
+              "steal": 0.0
+            },
+            "ctxt": 21799,
+            "tcp_retrans": 0,
+            "smbd": {
+              "matched": 1,
+              "appeared": 0,
+              "disappeared": 0,
+              "user_ms": 0.0,
+              "system_ms": 0.0,
+              "leader_vcs": 1,
+              "leader_ics": 1,
+              "matched_ms": 0.0,
+              "matched_ms_per_mib": 0.0,
+              "master_stable": true,
+              "worker_coverage": "unknown",
+              "tree_estimate_ms": 0.0,
+              "tree_estimate_ms_per_mib": 0.0,
+              "matched_pct": 0.0
+            },
+            "nfsd": {
+              "matched": 2,
+              "appeared": 0,
+              "disappeared": 0,
+              "user_ms": 0.0,
+              "system_ms": 0.0,
+              "leader_vcs": 0,
+              "leader_ics": 0,
+              "matched_ms": 0.0,
+              "matched_ms_per_mib": null,
+              "thread_set_stable": true,
+              "matched_pct": 0.0
+            },
+            "smb_backend": "isolated_alias_cesa_eligible",
+            "nfsd_pct": 0.0,
+            "smbd_tree_estimate_pct": 0.0,
+            "irq": {
+              "total": 9205,
+              "storage": 648,
+              "eth": 5415,
+              "cesa": 60
+            },
+            "softirq": {
+              "total": 15769,
+              "storage": 0,
+              "eth": 7037,
+              "cesa": null
+            },
+            "vm": {
+              "pswpin": 0,
+              "pswpout": 0,
+              "pgmajfault": 0,
+              "pgsteal_kswapd": 0,
+              "pgsteal_direct": 0,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0
+            },
+            "nfs": {
+              "read3": 0,
+              "write3": 0,
+              "read_bytes": 0,
+              "write_bytes": 0,
+              "net": 0,
+              "udp": 0,
+              "tcp": 0,
+              "tcp_connections": 0,
+              "calls": 0,
+              "bad": 0,
+              "bad_format": 0,
+              "bad_auth": 0,
+              "bad_client": 0,
+              "v3_active": true,
+              "mean_bytes_per_read3": null,
+              "mean_bytes_per_write3": null,
+              "pool": {
+                "packets": 0,
+                "enqueued": 0,
+                "woken": 0
+              }
+            }
+          },
+          "before": {
+            "coherent": true,
+            "sync_action": "idle",
+            "degraded": 0,
+            "mismatch_cnt": 0,
+            "ext4_errors": 0,
+            "mem_available_kib": 417128,
+            "soc_c": 38.899,
+            "health_age_s": 19,
+            "clk_tck": 100,
+            "snapshot_duration_s": 0.08,
+            "nfs": {
+              "threads": 2,
+              "rpc_threads": 2,
+              "max_block_size": 65536,
+              "v3": true
+            }
+          },
+          "after": {
+            "coherent": true,
+            "sync_action": "idle",
+            "degraded": 0,
+            "mismatch_cnt": 0,
+            "ext4_errors": 0,
+            "mem_available_kib": 392008,
+            "soc_c": 38.899,
+            "health_age_s": 47,
+            "clk_tck": 100,
+            "snapshot_duration_s": 0.1,
+            "nfs": {
+              "threads": 2,
+              "rpc_threads": 2,
+              "max_block_size": 65536,
+              "v3": true
+            }
+          },
+          "cache_before": {
+            "smb-data": {
+              "pages": 196608,
+              "resident": 0,
+              "page_bytes": 4096
+            },
+            "nfs-data": {
+              "pages": 196608,
+              "resident": 0,
+              "page_bytes": 4096
+            }
+          },
+          "cache_after": {
+            "smb-data": {
+              "pages": 196608,
+              "resident": 18880,
+              "page_bytes": 4096
+            },
+            "nfs-data": {
+              "pages": 196608,
+              "resident": 0,
+              "page_bytes": 4096
+            }
+          },
+          "smb": {
+            "status": "bench_cutoff",
+            "rc": null,
+            "delivered_bytes": 50331648,
+            "local_bytes": 58720256,
+            "sha256": "8afcb7e7189ce4d112fd245eaa60c3cfcf5a5d5e1d6bf4eb85941d73ef8cfbd5",
+            "digest_match": true,
+            "duration_s": 24.999612306000927,
+            "first_progress_s": 5.200078,
+            "max_between_progress_s": 9.999994999999998,
+            "terminal_s": 4.6995263060009265,
+            "post_exit_s": null,
+            "progress": [
+              [
+                5.200078,
+                8388608
+              ],
+              [
+                5.300083,
+                16777216
+              ],
+              [
+                10.100087,
+                25165824
+              ],
+              [
+                10.200087,
+                33554432
+              ],
+              [
+                20.200082,
+                41943040
+              ],
+              [
+                20.300086,
+                50331648
+              ]
+            ],
+            "pauses_over_s": {
+              "2": 2,
+              "5": 1,
+              "10": 0
+            }
+          },
+          "substitute": {
+            "mode": "disk",
+            "bytes": 571473920,
+            "cpu_pct": 9.73347121504591,
+            "mib_s": 21.787717710118777,
+            "cpu_ns": 2434739555,
+            "elapsed_ns": 25014093135,
+            "smb_overlap_lower_s": 24.018769010003158,
+            "smb_overlap_upper_s": 24.999612306000927,
+            "common_lower_s": 24.02632122199822
+          },
+          "nfs_client_before_options": {
+            "vers": 3,
+            "proto": "tcp",
+            "rsize": 65536,
+            "wsize": 65536
+          },
+          "nfs_client_after_options": {
+            "vers": 3,
+            "proto": "tcp",
+            "rsize": 65536,
+            "wsize": 65536
+          },
+          "nfs_client_read_delta": {
+            "ops": 0,
+            "transmissions": 0,
+            "major_timeouts": 0,
+            "sent": 0,
+            "received": 0,
+            "queue_ms": 0,
+            "rtt_ms": 0,
+            "execute_ms": 0,
+            "errors": 0
+          },
+          "array_block_delta": [
+            {
+              "read_ios": 650,
+              "read_merges": 0,
+              "read_sectors": 1267200,
+              "read_ms": 6940,
+              "write_ios": 0,
+              "write_merges": 0,
+              "write_sectors": 0,
+              "write_ms": 0,
+              "io_ms": 27730,
+              "weighted_io_ms": 6940
+            }
+          ],
+          "members_block_delta": [
+            {
+              "read_ios": 587,
+              "read_merges": 0,
+              "read_sectors": 1178112,
+              "read_ms": 5570,
+              "write_ios": 0,
+              "write_merges": 0,
+              "write_sectors": 0,
+              "write_ms": 0,
+              "io_ms": 2750,
+              "weighted_io_ms": 5569
+            },
+            {
+              "read_ios": 61,
+              "read_merges": 2,
+              "read_sectors": 89088,
+              "read_ms": 3032,
+              "write_ios": 0,
+              "write_merges": 0,
+              "write_sectors": 0,
+              "write_ms": 0,
+              "io_ms": 1070,
+              "weighted_io_ms": 3032
+            }
+          ]
+        }
+      ],
+      "cleanup": {
+        "verified": true,
+        "md": "idle",
+        "original_runtime": true,
+        "removed_files": true,
+        "isolated": true,
+        "removed_private_passdb": true,
+        "production_listener_unchanged": true,
+        "production_accounts_untouched": true
+      },
+      "negotiate": {
+        "negotiated_read_write_trans": [
+          8388608,
+          8388608,
+          8388608
+        ],
+        "dialect": "3.1.1",
+        "multi_credit": true,
+        "server_requires_signing": true
+      },
+      "session": {
+        "trees": 1,
+        "ccm128": 1,
+        "cmac": 1
+      },
+      "watcher": {
+        "samples": 61,
+        "failures": [],
+        "exit_code": 0,
+        "max_sample_gap_s": 8.460065740000573
+      },
+      "launcher_exit_code": 0
+    }
+  ]
+}
