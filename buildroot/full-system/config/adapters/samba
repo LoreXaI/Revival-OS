@@ -9,7 +9,7 @@ cfg_files='samba/settings samba/cesa-enabled'
 read_service=/usr/sbin/revival-smb-read-only
 
 cfg_stop() {
-    if [ -n "$mode" ]; then "$read_service" stop; fi
+    if [ -n "$mode" ]; then "/usr/sbin/revival-smb-$mode" config-stop; fi
 }
 
 cfg_restart_old() {

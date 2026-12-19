@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import runpy
 import secrets
+import shlex
 import shutil
 import subprocess
 import tempfile
@@ -29,7 +30,7 @@ set -eu
 md=/sys/class/block/md0
 [ "$(cat "$md/md/degraded")" = 0 ]
 case "$1:$(cat "$md/md/sync_action")" in
-    status:idle|live-status:idle) ;;
+    status:idle|cached-status:idle|live-status:idle) ;;
     live-status:check) [ "$(cat "$md/md/mismatch_cnt")" = 0 ] ;;
     *) exit 1 ;;
 esac
@@ -44,7 +45,7 @@ awk -v device="$(cat "$md/dev")" '
 """
 
 
-def overlay(root, work, access=None):
+def overlay(root, work, access=None, accounts=None):
     status_fixture = work / "raid-status-fixture"
     status_fixture.write_text(STATUS_FIXTURE, encoding="ascii")
     additions = {
@@ -52,10 +53,13 @@ def overlay(root, work, access=None):
         "/usr/sbin/revival-nfs-read-only": HERE / "revival-nfs-read-only",
         "/usr/sbin/revival-raid-read-write": status_fixture,
         "/etc/init.d/S53revival-nfs": HERE / "S53revival-nfs",
+        "/usr/libexec/revival/config/adapters/samba": HERE / "config/adapters/samba",
         "/usr/libexec/revival/config/adapters/nfs": HERE / "config/adapters/nfs",
     }
     if access:
         additions["/usr/sbin/revival-access"] = access
+    if accounts:
+        additions["/usr/sbin/revival-accounts"] = accounts
     commands = []
     for target, source in additions.items():
         inode = subprocess.run(["debugfs", "-R", f"stat {target}", root], check=True, text=True, capture_output=True)
@@ -94,7 +98,79 @@ def check_samba(guest, work, args, port, password):
     return client + ["-A", str(auth)], sample
 
 
-def check_during_raid_check(guest, work, smb_client, sample):
+def management(guest, action, request=None, *, blocked=False):
+    command = action
+    secret = None
+    if request is not None:
+        secret = request.get("password")
+        command = f"printf '%s' {shlex.quote(json.dumps(request))} | {action}"
+    reply = shell(guest, f"{command} >/run/reply; result=$?; cat /run/reply; "
+                  f'test "$result" = {4 if blocked else 0}', password=secret)
+    result = json.loads(next(line for line in reply.splitlines() if line.startswith("{")))
+    if blocked:
+        assert result == {"error": "samba_restart_unavailable"}, result
+    return result
+
+
+def setup_samba_changes(guest):
+    accounts = management(guest, "revivalctl accounts get")
+    password = secrets.token_hex(18)
+    accounts = management(guest, "revivalctl accounts account-create",
+                          {"name": "alice", "revision": accounts["revision"]})
+    accounts = management(guest, "revivalctl accounts account-password",
+                          {"name": "alice", "revision": accounts["revision"], "password": password})
+    access = management(guest, "revivalctl access get")
+    management(guest, "revivalctl access create",
+               {"name": "alice", "revision": access["revision"], "permission": "read",
+                "password": password, "identity": "linux"})
+    group = {"name": "readers", "revision": accounts["revision"]}
+    accounts = management(guest, "revivalctl accounts group-create", group)
+    policy = management(guest, "revivalctl access shares-get")
+    rule = next(group for group in policy["groups"] if group["name"] == "readers")
+    share = {"name": "Work", "directory": "probe", "groups": [{**rule, "permission": "read"}]}
+    saved = management(guest, "revivalctl access shares-set", {"revision": policy["revision"], "shares": [share]})
+    assert saved["shares"] == [share]
+    shell(guest, "revival-smb-read-write status && cd /run/revival-smb && "
+          "sha256sum managed.pid recovery-intent smb-read-only.conf /var/lib/revival-state/samba/shares.json "
+          "/var/lib/revival-state/samba/access-users.json >/run/live-before && cd /")
+    return saved, accounts
+
+
+def blocked_samba_changes(guest, policy, accounts):
+    cleanup = {"revision": policy["revision"], "shares": []}
+    for action in ("revivalctl access shares-set", "revival-access shares-apply"):
+        management(guest, action, cleanup, blocked=True)
+    management(guest, "revivalctl accounts group-remove",
+               {"name": "readers", "revision": accounts["revision"]}, blocked=True)
+    access = management(guest, "revivalctl access get")
+    management(guest, "revivalctl access create",
+               {"name": "reader", "revision": access["revision"], "permission": "read",
+                "password": secrets.token_hex(18)}, blocked=True)
+    management(guest, "revivalctl access revoke", {"name": "alice", "revision": access["revision"]}, blocked=True)
+    management(guest, "revivalctl accounts account-password",
+               {"name": "alice", "revision": accounts["revision"], "password": secrets.token_hex(18)}, blocked=True)
+    assert management(guest, "revivalctl access get")["revision"] == access["revision"]
+    assert management(guest, "revivalctl accounts get")["revision"] == accounts["revision"]
+    assert management(guest, "revivalctl access shares-get")["revision"] == policy["revision"]
+    shell(guest, r"""(
+        set -eu
+        adapter=/usr/libexec/revival/config/adapters/samba
+        native=$("$adapter" read | awk '$1=="@native" {print $2}')
+        test -n "$native"
+        if printf 'share_name\tdata\nshare_directory\t.\ncipher_preference\tgcm\ncesa\tfalse\n' |
+            REVIVAL_CONFIG_EXPECTED_NATIVE="$native" "$adapter" apply 2>/run/adapter-error; then exit 1; fi
+        grep -q 'expected the owned writable RAID mount' /run/adapter-error
+        test ! -e /var/lib/revival-state/samba/settings
+        cd /run/revival-smb
+        sha256sum -c /run/live-before
+        revival-smb-read-write status
+        grep -Fx check /sys/class/block/md0/md/sync_action
+    )""")
+
+
+def check_during_raid_check(guest, work, smb_client, sample, accounts):
+    if accounts:
+        saved, native = setup_samba_changes(guest)
     # Keep a real MD check in progress until both protocols have transferred data.
     # The disposable array has no foreground traffic when the bound is installed.
     second_mount = NFS_MOUNT.replace("/run/client ", "/run/new-client ")
@@ -111,6 +187,8 @@ def check_during_raid_check(guest, work, smb_client, sample):
               "grep -Fx check /sys/class/block/md0/md/sync_action && "
               "revival-smb-read-write status && revival-nfs-read-write status && "
               "! revival-smb-read-write restart")
+        if accounts:
+            blocked_samba_changes(guest, saved, native)
         retrieved = work / "established-smb"
         established.sendline(f"get probe/smb {retrieved}")
         established.expect(prompt)
@@ -136,6 +214,11 @@ def check_during_raid_check(guest, work, smb_client, sample):
           "echo system >sync_speed_max && echo system >sync_speed_min && "
           "grep -F '(system)' sync_speed_min sync_speed_max && cd / && "
           "revival-nfs-read-write start && revival-smb-read-write start")
+    if accounts:
+        restored = management(guest, "revivalctl access shares-set", {"revision": saved["revision"], "shares": []})
+        assert restored["shares"] == []
+        shell(guest, "revival-smb-read-write status && flock -n /run/revival-smb/lock true")
+        print("PASS Samba changes deferred before disconnect, persistent policy and sessions intact, idle retry succeeded")
     print("PASS live SMB/NFS status and established/new data sessions during a healthy MD check, "
           "cold starts deferred until idle")
 
@@ -182,6 +265,8 @@ def test_services(guest, console, work, args, port):
           "chmod 0700 /srv/revival/data/probe && touch /run/fixture-rw-approved && "
           "! revival-smb-read-write start && ! revival-nfs-read-write start && ! pidof smbd rpcbind")
 
+    if args.accounts:
+        shell(guest, "revival-accounts --initial-web-admin")
     password = secrets.token_hex(20)
     guest.logfile_read = None
     try:
@@ -228,7 +313,7 @@ def test_services(guest, console, work, args, port):
           "grep -Fxq 'NFS root squash fixture' /srv/revival/data/probe/nfs && "
           "ls -ln /srv/revival/data/probe/nfs | awk '$3==1000 && $4==1000 {ok=1} END {exit !ok}'")
     check_nfs_autostart(guest)
-    check_during_raid_check(guest, work, smb_client, sample)
+    check_during_raid_check(guest, work, smb_client, sample, args.accounts)
     shell(guest, "/etc/init.d/S53revival-nfs stop && ! pidof rpcbind rpc.mountd && "
           "test -z \"$(exportfs -s)\"")
     publications("read-write", "read-write", "stopped")
@@ -261,14 +346,17 @@ def test_services(guest, console, work, args, port):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--access", type=Path, help="also verify the supplied ARM revival-access shares-view")
+    parser.add_argument("--accounts", type=Path, help="with --access, exercise live Samba policy transactions")
     for name in ("root", "state", "kernel", "dtb", "qemu", "qemu-data", "smbclient", "console"):
         parser.add_argument(f"--{name}", type=Path, required=True)
     args = parser.parse_args()
+    if args.accounts and not args.access:
+        parser.error("--accounts requires --access")
     with tempfile.TemporaryDirectory(prefix="revival-data-write-") as folder, args.console.open("w") as console:
         work = Path(folder)
         root, disk = work / "root.ext4", work / "system.raw"
         shutil.copyfile(args.root, root)
-        overlay(root, work, args.access)
+        overlay(root, work, args.access, args.accounts)
         release["make_disk"](root, args.state, disk)
         port = release["free_local_port"]()
         command = ["-L", str(args.qemu_data), "-M", "versatilepb", "-cpu", "arm926", "-m", "256", "-nographic",

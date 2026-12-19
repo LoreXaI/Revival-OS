@@ -14,22 +14,26 @@ cesa_manifest=/usr/share/revival/samba-cesa/SHA256SUMS
 cesa_policy=cesa-enabled
 pidfile=$runtime/managed.pid
 operation=${1:-}
-access=read-only
-policy=enabled
-share_read_only=yes
-if [ "${0##*/}" = revival-smb-read-write ]; then
-    access=read-write
-    policy=write-enabled
-    share_read_only=no
-fi
+select_mode() {
+    access=$1
+    case "$access" in
+        read-only) policy=enabled share_read_only=yes ;;
+        read-write) policy=write-enabled share_read_only=no ;;
+        *) exit 1 ;;
+    esac
+}
+case "${0##*/}" in
+    revival-smb-read-write) select_mode read-write ;;
+    *) select_mode read-only ;;
+esac
 
 fail() { printf 'Revival Samba: %s\n' "$1" >&2; exit 1; }
 
 usage="usage: revival-smb-$access {enable|disable|provision|start|stop|restart|status|recover|cesa-enable|cesa-disable}"
 delegate=
 case "$operation:$#" in
-    enable:1|disable:1|provision:1|start:1|stop:1|restart:1|status:1|recover:1|cesa-enable:1|cesa-disable:1|config-active:1) ;;
-    config-active:2|stop:2|start:2)
+    enable:1|disable:1|provision:1|start:1|stop:1|restart:1|status:1|recover:1|cesa-enable:1|cesa-disable:1|config-active:1|config-stop:1) ;;
+    config-preflight:2|stop:2|start:2)
         delegate=$2
         case "$delegate" in ''|*[!0-9]*|0*) fail "$usage" ;; esac
         [ "${#delegate}" -le 10 ] && [ "$delegate" -ge 20 ] || fail "$usage" ;;
@@ -64,7 +68,7 @@ fi
 
 select_state() {
     if [ -e /etc/revival/state-uuid ] || [ -L /etc/revival/state-uuid ]; then
-        /usr/sbin/revival-state require
+        /usr/sbin/revival-state require || fail 'persistent state unavailable'
         state=/var/lib/revival-state/samba
     fi
     if [ "$access" = read-write ] && [ "$state" = "$runtime" ]; then
@@ -207,6 +211,15 @@ check_start() {
     test -s "$state/private/passdb.tdb" || fail 'provision the Samba account first'
 }
 
+# Policy writers hold the state directory exclusively through restart.
+# Maintenance needs it shared to start a check. Test cold-start conditions
+# while the old sessions and recovery intent are still intact.
+check_restart() {
+    [ ! -e /var/lib/revival-state/storage-layout-hold ] && [ ! -L /var/lib/revival-state/storage-layout-hold ] ||
+        fail 'volume smontato per preparazione dischi'
+    check_start
+}
+
 cesa_transport_packaged() {
     local release transport
     release=$(uname -r)
@@ -311,7 +324,8 @@ case "$operation" in
         previous=
         if owned_pid >/dev/null; then
             previous=$(running_mode)
-            case "$previous" in read-only|read-write) ;; *) exit 4 ;; esac
+            select_mode "$previous"
+            (check_restart) || exit 5
             recovery_disarm || exit 4
             stop_owned || exit 4
         elif [ -e "$pidfile" ] || pidof smbd >/dev/null; then
@@ -335,14 +349,22 @@ case "$operation" in
             eval "exec $delegated>&-" || exit 4
         fi
         if [ -n "$previous" ]; then
-            exec 9>&-
-            "/usr/sbin/revival-smb-$previous" start || exit 4
+            rm -f -- "$credentials"
+            trap - EXIT
+            check_restart
+            start_owned
+            recovery_arm "$access"
         fi
         exit "$result"
         ;;
-    config-active)
+    config-active|config-preflight)
         if owned_pid >/dev/null; then
-            running_mode
+            previous=$(running_mode)
+            if [ "$operation" = config-preflight ]; then
+                select_mode "$previous"
+                (check_restart) || exit 5
+            fi
+            printf '%s\n' "$previous"
         elif [ -e "$pidfile" ] || pidof smbd >/dev/null; then
             fail 'Samba ownership is unclear'
         else
@@ -387,7 +409,11 @@ case "$operation" in
         mkdir -p "$state/private" "$state/state"
         exec smbpasswd -c "$config" -a revival
         ;;
-    stop)
+    stop|config-stop)
+        if [ "$operation" = config-stop ]; then
+            owned_pid >/dev/null && [ "$(running_mode)" = "$access" ] || fail 'Samba mode changed'
+            check_restart
+        fi
         recovery_disarm
         stop_owned || fail 'incomplete stop, retry after checking the runtime log'
         ;;
@@ -413,9 +439,7 @@ case "$operation" in
         exit 10
         ;;
     start|restart)
-        [ ! -e /var/lib/revival-state/storage-layout-hold ] && [ ! -L /var/lib/revival-state/storage-layout-hold ] ||
-            fail 'volume smontato per preparazione dischi'
-        check_start
+        check_restart
         if [ "$operation" = restart ]; then
             if owned_pid >/dev/null && [ "$(running_mode)" != "$access" ]; then
                 fail 'stop the other access mode before restarting'

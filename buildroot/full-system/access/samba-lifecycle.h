@@ -3,6 +3,9 @@
 
 #include "publication.h"
 
+/* Internal wrapper exit status. No policy change or disconnect was attempted. */
+#define SAMBA_RESTART_UNAVAILABLE 5
+
 /* Preserve the open file description across wrapper calls. The wrapper closes
  * the delegated descriptor before starting a daemon. Acquire after p2 and
  * before any exclusive account-publication lock. */

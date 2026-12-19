@@ -335,7 +335,7 @@ def test(args, work):
             assert saved["shares"] == shared and not saved["writable"]
             shell(guest, f"mkdir /run/group-rollback && cp {SMB} /run/group-rollback/revival-smb-read-only")
             put_text(guest, "/run/group-rollback/once", "#!/bin/sh\n"
-                     'if [ "$1" = config-active ] && [ -f /run/group-rollback/fail-start ]; then\n'
+                     'if [ "$1" = config-preflight ] && [ -f /run/group-rollback/fail-start ]; then\n'
                      "    flock -n /run/revival-smb/lock true && exit 97\n"
                      "    : >/run/group-rollback/lifecycle-held\nfi\n"
                      'if [ "$1" = start ] && [ -f /run/group-rollback/fail-start ]; then\n'

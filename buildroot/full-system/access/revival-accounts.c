@@ -693,7 +693,7 @@ static bool group_samba_lock(int state, int *lifecycle)
     return *lifecycle >= 0;
 }
 
-static bool stop_group_samba(int lifecycle, char mode[12])
+static bool preflight_group_samba(int lifecycle, char mode[12])
 {
     mode[0] = '\0';
     if (lifecycle < 0)
@@ -703,7 +703,7 @@ static bool stop_group_samba(int lifecycle, char mode[12])
         return false;
     char descriptor[16];
     snprintf(descriptor, sizeof(descriptor), "%d", lifecycle);
-    char *const query[] = {SAMBA, "config-active", descriptor, NULL};
+    char *const query[] = {SAMBA, "config-preflight", descriptor, NULL};
     int result = call(query, -1, output);
     ssize_t length = pread(output, mode, 11, 0);
     close(output);
@@ -717,8 +717,7 @@ static bool stop_group_samba(int lifecycle, char mode[12])
     if (strcmp(mode, "read-only\n") && strcmp(mode, "read-write\n"))
         return false;
     mode[length - 1] = '\0';
-    char *const stop[] = {SAMBA, "stop", descriptor, NULL};
-    return call(stop, -1, -1) == 0;
+    return true;
 }
 
 static bool restart_group_samba(int lifecycle, const char *mode)
@@ -945,7 +944,9 @@ int main(int argc,char **argv)
             int linked=call(lookup,-1,-1);
             if (linked==0 && !password_change) return fail(3,"samba_link_must_be_revoked");
             if (linked==0) {
-                if (sync_smb_password(state,request)!=0) return fail(4,"linked_password_unconfirmed");
+                int result=sync_smb_password(state,request);
+                if (result==SAMBA_RESTART_UNAVAILABLE) return fail(4,"samba_restart_unavailable");
+                if (result!=0) return fail(4,"linked_password_unconfirmed");
                 db=(struct accounts){0};
                 if (!load(&db,state,&present)) return fail(4,"invalid_native_accounts");
                 dir=publication_dir(false);
@@ -967,6 +968,9 @@ int main(int argc,char **argv)
     if (changed && (!strcmp(action, "group-members") || !strcmp(action, "group-remove")) &&
         !group_samba_lock(state, &smb_lifecycle))
         return fail(4, "samba_lifecycle_busy");
+    char smb_mode[12] = "";
+    if (!preflight_group_samba(smb_lifecycle, smb_mode))
+        return fail(4, "samba_restart_unavailable");
     bool refresh_sftp = changed && access(SFTP_DATA,X_OK)==0 &&
         access(STATE "/sftp-access.json",F_OK)==0;
     if (refresh_sftp) {
@@ -981,9 +985,13 @@ int main(int argc,char **argv)
         return fail(3,"reserved_admin_group_conflict");
     /* Samba authorizes a live connection with the groups it had when opened.
      * Discard those sessions before changing any published group membership. */
-    char smb_mode[12] = "";
-    if (!stop_group_samba(smb_lifecycle, smb_mode))
-        return fail(4, "samba_stop_unconfirmed");
+    if (*smb_mode) {
+        char descriptor[16];
+        snprintf(descriptor, sizeof(descriptor), "%d", smb_lifecycle);
+        char *const stop[] = {SAMBA, "stop", descriptor, NULL};
+        if (call(stop, -1, -1) != 0)
+            return fail(4, "samba_stop_unconfirmed");
+    }
     if (!invalidate_publication(dir)) return fail(4,"native_publication_unavailable");
     if (!store(&db,state,present)) return fail(4,"native_persistence_unconfirmed");
     if (!publish(&db,true,dir,lock)) return fail(4,"native_projection_failed_restart_required");

@@ -1399,7 +1399,7 @@ static bool store_shares(const struct state *state, const json_t *record)
 
 static int active_samba_mode(char mode[12], char *descriptor)
 {
-    char *const args[] = {SAMBA, "config-active", descriptor, NULL};
+    char *const args[] = {SAMBA, descriptor ? "config-preflight" : "config-active", descriptor, NULL};
     int output = memfd_create("revival-samba-mode", MFD_CLOEXEC);
     if (output < 0)
         return -1;
@@ -1500,7 +1500,11 @@ static int shares_set(struct state *state, const json_t *before, const struct sh
     snprintf(descriptor, sizeof(descriptor), "%d", lifecycle);
     int active = active_samba_mode(mode, descriptor);
     char *const stop[] = {SAMBA, "stop", descriptor, NULL};
-    if (active < 0 || (active && command(stop, -1, -1) != 0)) {
+    if (active < 0) {
+        close(lifecycle);
+        return fail(UNAVAILABLE, "samba_restart_unavailable");
+    }
+    if (active && command(stop, -1, -1) != 0) {
         close(lifecycle);
         return fail(UNAVAILABLE, "samba_stop_unconfirmed");
     }
@@ -1783,6 +1787,8 @@ int main(int argc, char **argv)
             close(fd);
     }
     explicit_bzero(data, sizeof(data));
+    if (result == SAMBA_RESTART_UNAVAILABLE)
+        return fail(UNAVAILABLE, "samba_restart_unavailable");
     if (result != OK)
         return result == INVALID ? fail(INVALID, "invalid_request") :
                result == CONFLICT ? fail(CONFLICT, "revision_or_account_conflict") :
