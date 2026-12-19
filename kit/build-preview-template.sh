@@ -10,6 +10,8 @@ inputs=$(realpath -e -- "$1")
 repo=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
 release=6.12.119-lcd-net-revival-direct-services
 modules=$inputs/kernel/modroot/lib/modules/$release
+check_modules=$repo/buildroot/full-system/kernel/check-raid-modules.py
+python3 "$check_modules" "$modules"
 for variable in "${!REVIVAL_@}"; do unset "$variable"; done
 umask 077
 work=$(mktemp -d)
@@ -66,3 +68,4 @@ environment=(
     REVIVAL_STABLE=1
 )
 env "${environment[@]}" bash "$repo/buildroot/full-system/build-ext4-root.sh" "$work/services.cpio.gz" - - "$2" "$modules"
+python3 "$check_modules" "$modules" --image "$2"

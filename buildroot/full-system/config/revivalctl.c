@@ -890,7 +890,9 @@ static void storage_snapshot(const char *kind)
         (info.st_mode & 07777) != 0755)
         reject(CONFIG_UNAVAILABLE, "Campione storage non disponibile.");
     int fd = openat(base, "status.json", O_RDONLY | O_CLOEXEC | O_NOFOLLOW | O_NONBLOCK);
-    char data[(!strcmp(kind, "health") ? 24576 : CONFIG_MAX_REPLY) + 1];
+    const size_t limit = !strcmp(kind, "health") ? 24576 :
+        !strcmp(kind, "maintenance") ? 16384 : CONFIG_MAX_REPLY;
+    char data[limit + 1];
     if (fd < 0 || fstat(fd, &info) != 0 || !S_ISREG(info.st_mode) ||
         info.st_uid != 0 || info.st_nlink != 1 || (info.st_mode & 07777) != 0644 ||
         !read_text(fd, data, sizeof(data)))

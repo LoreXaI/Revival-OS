@@ -130,7 +130,7 @@ locate_array() {
 part_hardware() {
     local disk=$1 serial identities
     if command -v timeout >/dev/null; then
-        identities=$(timeout -k 1 4 smartctl -i "/dev/${disk##*/}" 2>/dev/null) || return 1
+        identities=$(timeout -k 1 4 smartctl -i "/dev/${disk##*/}" 9>&- 2>/dev/null) || return 1
     else
         identities=$(smartctl -i "/dev/${disk##*/}" 2>/dev/null) || return 1
     fi
@@ -298,6 +298,7 @@ cleanup_assembly() {
 }
 
 assemble() {
+    /usr/libexec/revival/storage-layout ensure-personality "$level" || return 1
     local index label
     locate_array && resolve_members || return 1
     if [ -z "$md" ]; then
@@ -329,6 +330,78 @@ fs_matches() {
 }
 
 replacement_pending() { exists "$state/storage-raid-replacement-$id"; }
+maintenance_owner_path() { printf '/run/revival-volume-owner-%s\n' "$id"; }
+
+# Use the member identity visible in the kernel. The mount path has already
+# validated the registered disks and the filesystem. Cron never reads either.
+maintenance_members() {
+    local slave part block parent sequence device stamps='' count=0
+    for slave in "$md"/slaves/*; do
+        [ -e "$slave" ] || return 1
+        part=${slave##*/}
+        case "$part" in ''|*[!0-9A-Za-z]*) return 1 ;; esac
+        block=$(readlink -f "$slave") && [ "$(readlink -f "/sys/class/block/$part")" = "$block" ] || return 1
+        case "$block" in /sys/devices/*) ;; *) return 1 ;; esac
+        parent=${block%/*}
+        sequence=$(cat "$parent/diskseq") && device=$(cat "$block/dev") || return 1
+        case "$sequence" in ''|*[!0-9]*) return 1 ;; esac
+        case "$device" in *[!0-9:]*|:*|*:|*:*:*) return 1 ;; *:*) ;; *) return 1 ;; esac
+        stamps="${stamps:+$stamps }$part:$device:$sequence"
+        count=$((count + 1))
+    done
+    member_count "$level" "$count" && [ "$count" -eq "$(cat "$md/md/raid_disks")" ] || return 1
+    printf '%s\n' "$stamps"
+}
+
+maintenance_proof() {
+    local device=$1 sequence=$2 where=$3 stamps digest
+    case "$sequence:$where" in *[!0-9:]*|:*|*:|*:*:*) return 1 ;; esac
+    array_generation_matches "$device" "$sequence" &&
+        [ "$(cat "$md/md/level")" = "$level" ] &&
+        [ "$(proc_mount "$target" "$device")" = "$where" ] &&
+        stamps=$(maintenance_members) && array_generation_matches "$device" "$sequence" || return 1
+    digest=$(printf '%s\n' "$members" | sha256sum) || return 1
+    printf '%s %s %s %s %s %s %s %s\n' "$sequence" "$device" "$array" "$fs" "$where" "$level" "${digest%% *}" "$stamps"
+}
+
+maintenance_publish_owner() {
+    local owner proof temporary
+    owner=$(maintenance_owner_path) && proof=$(maintenance_proof "$@") || return 1
+    temporary=$(mktemp /run/.revival-volume-owner.XXXXXXXX) || return 1
+    if printf '%s\n' "$proof" >"$temporary" && mv -fT -- "$temporary" "$owner"; then return 0; fi
+    rm -f -- "$temporary"
+    return 1
+}
+
+maintenance_target() {
+    local owner recorded sequence device uuid filesystem where kind rest actual path
+    [ "$desired" = mounted ] && ! replacement_pending || return 0
+    owner=$(maintenance_owner_path)
+    private "$owner" || return 0
+    recorded=$(cat "$owner") && read -r sequence device uuid filesystem where kind rest <"$owner" || return 0
+    [ "$uuid:$filesystem:$kind" = "$array:$fs:$level" ] && locate_array && [ -n "$md" ] || return 0
+    actual=$(maintenance_proof "$device" "$sequence" "$where") && [ "$recorded" = "$actual" ] || return 0
+    path=$(readlink -f "$md") || return 0
+    case "$path" in /sys/devices/virtual/block/md*) ;; *) return 0 ;; esac
+    printf '%s %s %s %s %s %s\n' "$id" "$name" "$level" "$path" "$where" "$sequence"
+}
+
+maintenance_targets() {
+    local record requested=${1:-}
+    if [ -n "$requested" ]; then
+        uuid_valid "$requested" || return 1
+        record=$registry/$requested
+        exists "$record" || return 0
+        load "$record"
+        maintenance_target
+        return
+    fi
+    for record in "$registry"/*; do
+        exists "$record" || continue
+        load "$record"
+        maintenance_target
+    done
+}
 
 replacement_checked() {
     if replacement_pending; then
@@ -354,7 +427,7 @@ mount_volume() {
         /usr/sbin/revival-thermal ready || fail 'La protezione termica non è pronta.'
     fi
     mount_root_ready && assemble && fs_matches || fail 'Identità del volume o dei membri non verificabile.'
-    local device sequence where
+    local device sequence where newly_mounted=no
     device=$(cat "$md/dev") && sequence=$(cat "$md/diskseq") &&
         array_generation_matches "$device" "$sequence" || fail 'Generazione dell’array non verificabile.'
     where=$(proc_mount "$target" "$device") || fail 'Il volume o il percorso è già in uso altrove.'
@@ -367,12 +440,17 @@ mount_volume() {
             array_generation_matches "$device" "$sequence" &&
             mount -t ext4 -o rw,nosuid,nodev,noexec,errors=remount-ro "$dev" "$target" ||
             fail 'Montaggio del volume non riuscito.'
+        newly_mounted=yes
     fi
-    [ "$(proc_mount "$target" "$device")" != offline ] || fail 'Montaggio in scrittura non confermato.'
+    where=$(proc_mount "$target" "$device") && [ "$where" != offline ] || fail 'Montaggio in scrittura non confermato.'
     if [ "$desired" = offline-media ]; then
-        media_recovery_record "$(proc_mount "$target" "$device")" "$device" || fail 'Ripristino di Revival Media non registrabile.'
+        media_recovery_record "$where" "$device" || fail 'Ripristino di Revival Media non registrabile.'
     fi
     [ "$desired" = mounted ] || save mounted || fail 'Salvataggio dello stato del volume non riuscito.'
+    if [ "$newly_mounted" = yes ]; then
+        array_members_match $nodes && maintenance_publish_owner "$device" "$sequence" "$where" ||
+            fail 'Volume montato. Identità per la manutenzione non registrabile.'
+    fi
     recover_volume || fail 'Volume montato. Riavvio di Revival Media non riuscito.'
 }
 
@@ -406,7 +484,9 @@ recover_volume() {
 
 unmount_volume() {
     local where device sequence restart=no old_mode=rw degraded=no
-    local degraded_owner=/run/revival-raid-degraded-$id owner_line=''
+    local degraded_owner=/run/revival-raid-degraded-$id owner_line='' maintenance_owner had_owner=no proof
+    ! exists "/run/revival-storage-maintenance/$id/active" || fail 'La manutenzione del volume è ancora in corso.'
+    maintenance_owner=$(maintenance_owner_path)
     # Shutdown preserves the record used by a pending recovery. An explicit
     # unmount changes desired state and must wait for that recovery to settle.
     if [ "${1:-}" != preserve ]; then replacement_checked; fi
@@ -417,6 +497,7 @@ unmount_volume() {
     locate_array || fail 'Identità dell’array ambigua.'
     device=''
     if [ -n "$md" ]; then
+        [ "$(cat "$md/md/sync_action" 2>/dev/null || :)" != check ] || fail 'La verifica Linux MD del volume è ancora in corso.'
         if ! { resolve_members && array_members_match $nodes; }; then
             degraded_members_match || fail 'Identità dei membri non verificabile.'
             degraded=yes
@@ -431,6 +512,11 @@ unmount_volume() {
     where=$(proc_mount "$target" "$device" any) || fail 'Il volume è in uso da un altro punto di montaggio.'
     if [ "$where" != offline ] && ! proc_mount "$target" "$device" >/dev/null; then old_mode=ro; fi
     if [ "$where" != offline ]; then
+        if [ "$old_mode" = rw ] && private "$maintenance_owner" &&
+                proof=$(maintenance_proof "$device" "$sequence" "$where") &&
+                [ "$(cat "$maintenance_owner")" = "$proof" ]; then
+            had_owner=yes
+        fi
         if media_uses "$where" "$device"; then
             if [ "${1:-}" != preserve ]; then
                 media_recovery_record "$where" "$device" || fail 'Ripristino di Revival Media non registrabile.'
@@ -438,10 +524,13 @@ unmount_volume() {
             fi
             "$media" shutdown 9>&- >&2 || fail 'Revival Media usa ancora il volume.'
         fi
+        [ "$(cat "$md/md/sync_action" 2>/dev/null || :)" != check ] || fail 'La verifica Linux MD del volume è appena iniziata.'
         umount "$target" || fail 'Il volume è occupato. Chiudi gli accessi e riprova.'
     fi
+    rm -f -- "$maintenance_owner" || fail 'Identità della manutenzione del volume non rimovibile.'
     if [ -n "$md" ]; then
         array_generation_matches "$device" "$sequence" &&
+            [ "$(cat "$md/md/sync_action" 2>/dev/null || :)" != check ] &&
             [ "$(proc_mount "$target" "$device" any)" = offline ] &&
             { if [ "$degraded" = yes ]; then degraded_members_match; else resolve_members && array_members_match $nodes; fi; } &&
             array_generation_matches "$device" "$sequence" ||
@@ -453,11 +542,13 @@ unmount_volume() {
                 [ "$(proc_mount "$target" "$device" any)" = offline ] &&
                 resolve_members && array_members_match $nodes && full_array_idle &&
                 array_generation_matches "$device" "$sequence" &&
-                mount -t ext4 -o "$old_mode,nosuid,nodev,noexec,errors=remount-ro" "$dev" "$target" &&
-                [ "$restart" = yes ]; then
+                mount -t ext4 -o "$old_mode,nosuid,nodev,noexec,errors=remount-ro" "$dev" "$target"; then
             local restored
             if restored=$(proc_mount "$target" "$device" any) && [ "$restored" != offline ]; then
-                media_recovery_record "$restored" "$device" || :
+                if [ "$restart" = yes ]; then media_recovery_record "$restored" "$device" || :; fi
+                if [ "$had_owner:$old_mode" = yes:rw ] && fs_matches; then
+                    maintenance_publish_owner "$device" "$sequence" "$restored" || :
+                fi
             fi
         fi
         fail 'Non è stato possibile arrestare l’array.'
@@ -747,20 +838,22 @@ recreate_volume() {
 
 [ "$(id -u)" = 0 ] || fail 'Privilegi insufficienti.'
 case "$#:${1:-}" in
+    1:maintenance-targets|2:maintenance-targets) ;;
     1:list|1:boot|1:check-primary|1:shutdown|2:mount|2:unmount|2:begin-format|2:recover|3:adopt|5:format|5:recreate) ;;
     [7-9]:register|[3-5]:check-new) ;;
     *) fail 'Comando o parametri non validi.' ;;
 esac
 command=$1
 shift
-if ! exists "$registry" && { [ "$command" = list ] || [ "$command" = boot ] || [ "$command" = shutdown ]; }; then
+if ! exists "$registry" && { [ "$command" = list ] || [ "$command" = boot ] || [ "$command" = shutdown ] ||
+        [ "$command" = maintenance-targets ]; }; then
     [ "$command" != list ] || printf '{"volumes":[]}\n'
     exit 0
 fi
 /usr/sbin/revival-state require || fail 'Partizione di stato non disponibile.'
 exec 9>/run/revival-storage-volumes.lock
 case "$command" in
-    list|check-primary|check-new) flock -sn 9 || fail 'Registro dei volumi occupato.' ;;
+    list|check-primary|check-new|maintenance-targets) flock -sn 9 || fail 'Registro dei volumi occupato.' ;;
     *) flock -x 9 || fail 'Registro dei volumi occupato.' ;;
 esac
 if ! exists "$registry" && [ "$command" = register ]; then mkdir -m 0700 -- "$registry"; fi
@@ -769,6 +862,7 @@ if exists "$registry" || [ "$command" != check-new ]; then
 fi
 case "$command" in
     list) list; exit ;;
+    maintenance-targets) maintenance_targets "$@"; exit ;;
     check-primary) check_primary; exit ;;
 esac
 system_device=$(awk '$5=="/" {print $3}' /proc/self/mountinfo)

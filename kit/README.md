@@ -36,6 +36,26 @@ python3 kit/assemble-usb.py out/direct-root/root.ext4 out/usb \
 
 The assembler checks the kernel module index, creates a clean 256 MiB state partition and verifies both partitions and GPT by readback. The explicit release selects the boot kernel when the root contains more than one module tree. `out/usb/assembly.json` records the generated identities and digests. The default disk image is 512 MiB. Use `--image-bytes` for the target's actual capacity when preparing a complete USB image so the backup GPT and signed layout agree. For initial boot use the provisioned direct root and a matching rescue pair.
 
+## Add MD modules to an existing LCD root
+
+For the 1.91 candidate, use the matching `lib/modules/<release>` directory extracted from an offline r3 root. The command accepts LCD Net or LCD Lab. Both use the unmodified public **LCD Net** `kernel/artifacts/linux.config` as a pinned input. Install host `kmod` for `depmod` and `modinfo`. Use a separate output per release.
+
+```sh
+release=6.12.119-lcd-net-revival-direct-services
+bash kit/build-kernel.sh --raid-modules "$REVIVAL_LINUX_ARCHIVE" "$REVIVAL_ARM_HOST_BIN" \
+  "$LCD_KIT/kernel/artifacts/linux.config" "$R3_ROOT/lib/modules/$release" out/raid-net
+(cd out/raid-net/kernel/modroot && sha256sum -c ../SHA256SUMS)
+```
+
+Use the resulting `kernel/modroot/lib/modules/<release>` as the complete module tree for that release in a fresh staging directory. For an integrated LCD Net build, place it at that path in the prepared template inputs. The prepared boot kernel, rescue image and original r3 rollback root stay unchanged. The additional drivers and dependency indices belong to p1. Check any separately assembled p1 with the following command.
+
+```sh
+python3 buildroot/full-system/kernel/check-raid-modules.py \
+  "out/raid-net/kernel/modroot/lib/modules/$release" --image "$CANDIDATE_ROOT"
+```
+
+See [1.91 module evidence](../docs/evidence/v1.91-rc1/storage-raid-modules.md) for the LCD Lab reconstruction limits and rollback implications.
+
 ## Package the rescue environment
 
 Build the static ARMv5 BusyBox rescue profile with `--usb-maintenance` using the pinned `busybox-1.37.0.tar.bz2` from the Buildroot download cache. Provide a static ARMv5 Dropbear, an Ed25519 device host key in Dropbear format, and the administrator's SSH public key. Provide the [verified ARM rescue runtime](../buildroot/full-system/direct-rootfs1/pack.py) and the enrolled Ed25519 release public key. Build the host archive tool from the same kernel source.

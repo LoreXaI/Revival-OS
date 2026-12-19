@@ -87,11 +87,30 @@ def first_boot(guest):
           f"{HELPER} list | grep -F '\"mounted\":false' && {HELPER} mount \"$second\" && "
           f"{HELPER} list | grep -F '\"mounted\":true' && "
           'secondary=/srv/revival/volumes/$second && printf "%s\\n" secondary >"$secondary/kept"')
+    SHELL(guest, f'target=$({HELPER} maintenance-targets "$second") && set -- $target && '
+          'test "$#:$1:$2:$3" = "6:$second:Archive:raid1" && '
+          'test -d "$4/md" && test "$6" = "$(cat "$4/diskseq")" && '
+          'test "$target" = "$(' + HELPER + ' maintenance-targets)" && '
+          'mkdir -p "/run/revival-storage-maintenance/$second" && '
+          'touch "/run/revival-storage-maintenance/$second/active" && '
+          f'! {HELPER} unmount "$second" && '
+          'rm "/run/revival-storage-maintenance/$second/active"')
+    SHELL(guest, 'attrs="$4/md" && echo 512 >"$attrs/sync_max" && echo check >"$attrs/sync_action" && '
+          'test "$(cat "$attrs/sync_action")" = check && '
+          f'! {HELPER} unmount "$second" && '
+          'test "$(cat "$attrs/sync_action")" = check && grep -qx secondary "$secondary/kept" && '
+          'echo idle >"$attrs/sync_action" && echo max >"$attrs/sync_max"')
+    SHELL(guest, 'record=/var/lib/revival-state/storage-volumes/$second && cp -p "$record" /tmp/owner-registry && '
+          f'sed "s/{MEMBERS[2]}/{MEMBERS[0]}/" /tmp/owner-registry >"$record" && '
+          f'target=$({HELPER} maintenance-targets "$second") && test -z "$target" && '
+          'cat /tmp/owner-registry >"$record" && rm /tmp/owner-registry && '
+          f'{HELPER} maintenance-targets "$second" | grep -F "$second Archive raid1 "')
     SHELL(guest, f'! {HELPER} check-new /dev/sdd /dev/sde')
     SHELL(guest, 'printf "%s\\n" "$secondary" >/run/fixture-media-root && '
           f'{MEDIA_SERVICE} start && rm /run/fixture-media-actions')
     SHELL(guest, 'mkdir -p /tmp/volume-alias && mount --bind "$secondary" /tmp/volume-alias && '
           f'! {HELPER} unmount "$second" && grep -qx secondary /tmp/volume-alias/kept && '
+          f'target=$({HELPER} maintenance-targets "$second") && test -z "$target" && '
           f'{HELPER} list | grep -F \'"mounted":null\' && '
           'test ! -e /run/fixture-media-actions && umount /tmp/volume-alias')
     SHELL(guest, '(cd "$secondary" && exec sleep 120) & fixture_pid=$!; '
@@ -102,15 +121,17 @@ def first_boot(guest):
           'kill "$fixture_pid" && { wait "$fixture_pid" 2>/dev/null || true; }')
     SHELL(guest, f'{HELPER} list | grep -F \'"mounted":true\' && '
           f'{HELPER} unmount "$second" && test ! -e /sys/class/block/md2 && '
-          'record=/var/lib/revival-state/storage-volumes/$second && cp -p "$record" /tmp/volume-record && '
+          f'target=$({HELPER} maintenance-targets "$second") && test -z "$target" && '
+          'test ! -e "/run/revival-volume-owner-$second"')
+    SHELL(guest, 'record=/var/lib/revival-state/storage-volumes/$second && cp -p "$record" /tmp/volume-record && '
           f'sed "s/{SECONDARY}/{REPLACEMENT}/" /tmp/volume-record >"$record" && '
           f'! {HELPER} mount "$second" && test ! -e /sys/class/block/md1 && '
           'cat /tmp/volume-record >"$record" && '
           'mount -o remount,ro,nosuid,nodev,noexec,relatime /sys && '
           'grep -qx primary /srv/revival/data/kept && '
           f'{HELPER} mount "$second" && grep -qx secondary "$secondary/kept" && '
-          'test "$(cat /run/fixture-media-actions)" = "$(printf \'shutdown\\nstart\\nshutdown\\nstart\')" && '
-          "awk '$5==\"/sys\" && $6~/^ro[,]/ && $NF==\"ro\"{ok=1} END{exit !ok}' /proc/self/mountinfo && "
+          'test "$(cat /run/fixture-media-actions)" = "$(printf \'shutdown\\nstart\\nshutdown\\nstart\')"')
+    SHELL(guest, "awk '$5==\"/sys\" && $6~/^ro[,]/ && $NF==\"ro\"{ok=1} END{exit !ok}' /proc/self/mountinfo && "
           'umount /srv/revival/data && mdadm --stop /dev/md0')
     print("PASS additional RAID1 registration, independent mount, busy rollback and isolation")
 
@@ -118,7 +139,8 @@ def first_boot(guest):
 def second_boot(guest):
     SHELL(guest, 'second=$(cat /var/lib/revival-state/test-volume-id) && secondary=/srv/revival/volumes/$second && '
           'grep -qx secondary "$secondary/kept" && test ! -e /sys/class/block/md0 && '
-          f'{HELPER} list | grep -F \'"mounted":true\'')
+          f'{HELPER} list | grep -F \'"mounted":true\' && '
+          f'{HELPER} maintenance-targets "$second" | grep -F "$second Archive raid1 "')
     SHELL(guest, 'mdadm --assemble --readonly --run /dev/md0 /dev/sdb1 /dev/sdc1 && '
           'mount -t ext4 -o ro,noload /dev/md0 /srv/revival/data && grep -qx primary /srv/revival/data/kept && '
           f'! {HELPER} begin-format "$second" && '

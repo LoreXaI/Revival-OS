@@ -2097,6 +2097,40 @@ def exercise(driver, browser_url, screenshots=None):
         refresh_telemetry_with()
         assert run("return !document.querySelector('#maintenance-last').hidden && "
                    "document.querySelector('#maintenance-status').textContent.includes('Verifica RAID')")
+        archive = {
+            "schema": 1, "volume": "03456789-1234-1234-1234-123456789012", "name": "Archive",
+            "level": "raid5", "member_count": 3, "status": "running", "job": "raid-check", "jobs": [
+                {"job": "smart-short", "state": "scheduled", "last_success": 1793574000,
+                 "progress": {"completed": 3, "total": 3}, "current_coverage": [True, False, True]},
+                {"job": "raid-check", "state": "running", "progress": {"completed": 12, "total": 25}},
+            ],
+        }
+        scratch = {
+            "schema": 1, "volume": "13456789-1234-1234-1234-123456789012", "name": "Scratch",
+            "level": "raid0", "member_count": 2, "status": "idle", "jobs": [
+                {"job": "smart-short", "state": "scheduled"}, {"job": "raid-check", "state": "scheduled"},
+            ],
+        }
+        maintenance = {"schema": 1, "status": "idle", "volume": "primary", "level": "raid1", "member_count": 2,
+                       "jobs": [{"job": "raid-check", "state": "scheduled"}]}
+        refresh_telemetry_with(storage_maintenance={**maintenance, "volumes": [archive, scratch]})
+        assert run("const rows = [...document.querySelectorAll('#maintenance-jobs tbody tr')].map(r => r.textContent); "
+                   "return rows.length === 8 && rows.filter(row => row.includes('Volume primario')).length === 3 && "
+                   "rows.some(row => row.includes('Archive') && row.includes('Avanzamento · 48%')) && "
+                   "rows.some(row => row.includes('Archive') && row.includes('Esito storico · 3/3') && row.includes('2/3')) && "
+                   "rows.filter(row => row.includes('Scratch')).length === 2 && "
+                   "rows.every(row => !row.includes('Scratch') || !row.includes('Verifica RAID')) && "
+                   "document.querySelector('#maintenance-status').textContent.includes('Archive · Verifica RAID in corso') && "
+                   "!document.querySelector('#maintenance-raid-access').hidden")
+        refresh_telemetry_with(storage_maintenance={**maintenance, "volumes": [archive, archive]})
+        assert run("return document.querySelectorAll('#maintenance-jobs tbody tr').length === 3 && "
+                   "!document.querySelector('#maintenance-jobs').textContent.includes('Archive')")
+        unavailable = {**scratch, "name": None, "level": None, "status": "deferred", "reason": "identity",
+                       "jobs": [{"job": "smart-short", "state": "attention", "reason": "identity"}]}
+        refresh_telemetry_with(storage_maintenance={**maintenance, "volumes": [unavailable]})
+        assert run("const rows = [...document.querySelectorAll('#maintenance-jobs tbody tr')].map(r => r.textContent); "
+                   "return rows.length === 4 && rows[3].includes('Volume 13456789') && "
+                   "rows[3].includes('Identità dei dischi da verificare') && !rows[3].includes('Verifica RAID')")
         run("location.hash = 'services'")
         eventually(lambda: run("return !document.querySelector('#services').hidden"))
         assert run("return document.querySelector('#administration').textContent.includes('non riporta la priorità effettiva') && "

@@ -49,7 +49,6 @@ def exercise(work, busybox):
         ('"$proc/$$/stat"', '"/proc/$$/stat"'),
         ("state=/var/lib/revival-state", f"state={work}/state"),
         ("id -u", "printf 0"),
-        ('[ -b "$dev/${disk##*/}" ]', '[ -f "$dev/${disk##*/}" ]'),
         ("/usr/lib/revival/storage-smart-decode.awk", str(work / "storage-smart-decode.awk")),
         ("/usr/libexec/revival/storage-protection", str(work / "bin/storage-protection")),
         ("/usr/lib/revival/storage-topology.sh", str(work / "topology")),
@@ -200,10 +199,18 @@ printf '197 Current_Pending_Sector  0x0032   200   200   000    Old_age   Always
     assert len(command_log()) == 2
     (work / "interval").unlink()
     marker = work / "run/revival-storage-maintenance/active"
+    secondary = marker.parent / "11111111-2222-4333-8444-555555555555/active"
     write(marker, "")
     assert sample(322)["disks"][1]["state"] == "deferred"
     assert len(command_log()) == 2
     marker.unlink()
+
+    # An additional array's running test must not mask a primary refresh.
+    write(secondary, "smart-long\n")
+    write(secondary.parent / "resources", " 23 24\n")
+    write(members[1] / "stat", "3 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0\n")
+    assert sample(323)["disks"][1]["sampled_uptime_seconds"] == 323
+    secondary.unlink()
 
     write(members[1] / "stat", "2 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0\n")
     write(work / "sdc-mode", "standby\n")
@@ -421,7 +428,18 @@ flock -n '{run_directory}/sample.lock' \
     # Seed the on-device history format to check migration of known metrics.
     identity = hashlib.sha256(b"naa.50014ee201230003").hexdigest()
     write(work / "run/revival-smart-trends/history.tsv", f"w{identity} 1699395000 31 1 0 0\n")
+    write(secondary, "smart-long\n")
+    write(secondary.parent / "resources", " 23 24\n")
+    reserved = sample(8970)["disks"]
+    assert reserved[0]["energy"]["smart_refresh"] != "maintenance"
+    assert reserved[2]["energy"]["smart_refresh"] == "maintenance"
+    write(work / "sde-mode", "standby\n")
+    before = len(command_log())
     report, first = readings(9000, 1700000000)
+    assert first["sampled_uptime_seconds"] == 9000
+    assert not any(line.endswith("/dev/sde") for line in command_log()[before:])
+    secondary.unlink()
+    write(work / "sde-mode", "healthy\n")
     assert len(report["disks"]) == 4 and report["system_device"] == "/dev/sda", report
     assert first["identity"] == identity and first["capacity_bytes"] == 2_000_398_934_016, first
     assert first["bay"] is None and first["ata_port"] == "ata3" and first["raid_membership"] == "md42"

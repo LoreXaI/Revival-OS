@@ -234,26 +234,6 @@ disk_array() {
     printf '%s' "$found"
 }
 
-additional_disk() {
-    local disk=$1 controller=$1 driver
-    case "$disk" in
-        */usb[0-9]*/*) return 1 ;;
-        "$sys"/devices/*/ata[0-9]*/*/block/sd*) ;;
-        *) return 1 ;;
-    esac
-    [ -b "$dev/${disk##*/}" ] && [ ! -L "$dev/${disk##*/}" ] || return 1
-    while [ "$controller" != "$sys/devices" ]; do
-        if [ "$(read_attribute "$controller/vendor")" = 0x11ab ] &&
-            [ "$(read_attribute "$controller/device")" = 0x7042 ]; then
-            driver=$(readlink -f "$controller/driver") || return 1
-            [ "$driver" = "$sys/bus/pci/drivers/sata_mv" ]
-            return
-        fi
-        controller=${controller%/*}
-    done
-    return 1
-}
-
 system_usb() {
     local device path name
     [ -r "$proc/self/mountinfo" ] || return 1
@@ -418,7 +398,7 @@ raid_activity() {
 }
 
 sample_disk() {
-    local role=$1 disk=$2 name=${2##*/} sequence stats pm
+    local role=$1 disk=$2 name=${2##*/} sequence stats pm maintenance=no
     local stamp=0 old_sequence= old_stats= last=unavailable
     local temperature=null reallocated=null pending=null uncorrectable=null
     local status=0 output result=deferred power=unknown sample_json=null
@@ -435,6 +415,10 @@ sample_disk() {
     local current=$runtime/power-$role
     sequence=$(read_attribute "$disk/diskseq")
     case "$sequence" in ''|*[!0-9]*) return 0 ;; esac
+    # Match the physical disk generation, independent of drive letter or
+    # sampler slot. The primary r3 marker has no resource list.
+    case "$role" in 0|1) maintenance=$primary_maintenance ;; esac
+    case " $reserved_disks " in *" $sequence "*) maintenance=yes ;; esac
     identity=$(disk_identity "$disk") || identity=
     failure_key=v$sequence
     if [ -n "$identity" ]; then
@@ -576,9 +560,10 @@ sample_disk() {
             # A confirmed wake warrants a new temperature even when the I/O
             # counters did not move in this sampling cycle.
             fresh=yes
-        elif [ "$maintenance" = yes ] && { [ "$action" != thermal ] || [ "$thermal_io" = no ]; }; then
-            # During maintenance, let the thermal worker sample when the disk
-            # or its managed array has observed data I/O.
+        elif [ "$maintenance" = yes ] && { [ "$action" != thermal ] ||
+            { [ "$role" -lt 2 ] && [ "$thermal_io" = no ]; }; }; then
+            # Preserve the primary quiet window. Additional disks have no
+            # array I/O handoff, so keep their guarded thermal refresh.
             refresh=maintenance
         elif [ "$sample_json" = null ] && [ "$retry_age" -ge 210 ]; then
             fresh=yes
@@ -744,8 +729,14 @@ sample_disk() {
     separator=,
 }
 
-maintenance=no
-if [ -e "$run/revival-storage-maintenance/active" ]; then maintenance=yes; fi
+primary_maintenance=no reserved_disks=
+if [ -e "$run/revival-storage-maintenance/active" ]; then primary_maintenance=yes; fi
+for marker in "$run"/revival-storage-maintenance/*/active; do
+    [ -f "$marker" ] || continue
+    resources=$(read_attribute "${marker%/*}/resources")
+    case "$resources" in ''|*[!0-9\ ]*) continue ;; esac
+    reserved_disks="$reserved_disks $resources"
+done
 thermal_staging=$(mktemp "$runtime/thermal.XXXXXX")
 protection_staging=$(mktemp "$runtime/protection.XXXXXX")
 printf '%s\n' "$uptime" > "$thermal_staging"

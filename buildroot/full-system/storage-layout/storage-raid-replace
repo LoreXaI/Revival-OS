@@ -381,7 +381,7 @@ runtime_own() {
 }
 
 assemble_intended() {
-    local entry index device personality
+    local entry index device
     verify_intended_components offline || return 1
     for entry in "$blocks"/md*; do
         [ -d "$entry/md" ] || continue
@@ -397,10 +397,7 @@ assemble_intended() {
             break
         done
     fi
-    if ! grep -Fq "[$level]" /proc/mdstat 2>/dev/null; then
-        case "$level" in raid5|raid6) personality=raid456 ;; *) personality=$level ;; esac
-        modprobe "$personality" || return 1
-    fi
+    /usr/libexec/revival/storage-layout ensure-personality "$level" || return 1
     [ -n "${device:-}" ] && mdadm_writable --assemble --readonly --run --config=/dev/null --uuid="$wanted" "$device" $cold_nodes || return 1
     locate_array && [ "$array_device" = "$device" ] &&
         [ "$(cat "$md/md/array_state")" = readonly ] || return 1

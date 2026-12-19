@@ -129,7 +129,6 @@ struct inventory {
     enum managed_state managed;
     json_t *volumes;
     const struct disk *members[2];
-    char personalities[192];
     char md_uuid[36], fs_uuid[37], managed_mount_id[32];
     unsigned data_views,data_mounts;
     bool integrity_pending, state_verified;
@@ -1016,14 +1015,6 @@ static void inventory_read(struct inventory *inv)
             break;
         }
     }
-    if (inv->can_create_volume) {
-        FILE *mdstat=fopen("/proc/mdstat","re");
-        if (mdstat) {
-            if (!fgets(inv->personalities,sizeof(inv->personalities),mdstat))
-                inv->personalities[0]='\0';
-            fclose(mdstat);
-        }
-    }
 #else
     inv->reason="partition_tools_unavailable";
 #endif
@@ -1181,7 +1172,36 @@ static bool media_check_available(void)
     return access("/sbin/badblocks",X_OK)==0 || access("/usr/sbin/badblocks",X_OK)==0;
 }
 
-static const char *volume_capability(const struct inventory *inv,json_t *volume,enum mode mode,bool thermal)
+static bool personality_loaded(const char *level)
+{
+    FILE *mdstat=fopen("/proc/mdstat","re");
+    if (!mdstat)
+        return false;
+    char line[192],pattern[24];
+    snprintf(pattern,sizeof(pattern),"[%s]",level);
+    bool loaded=fgets(line,sizeof(line),mdstat) && begins(line,"Personalities : ") && strstr(line,pattern);
+    fclose(mdstat);
+    return loaded;
+}
+
+/* Inventory is passive. Only boot and explicit operations may load modules.
+ * A successful modprobe alone does not establish support for this level. */
+static bool personality_available(const char *level,bool activate)
+{
+    const char *module;
+    if (equals(level,"raid0") || equals(level,"raid1") || equals(level,"raid10"))
+        module=level;
+    else if (equals(level,"raid5") || equals(level,"raid6"))
+        module="raid456";
+    else
+        return false;
+    if (personality_loaded(level))
+        return true;
+    const char *const command[]={"/sbin/modprobe",module,NULL};
+    return activate && run(command,-1,20)==0 && personality_loaded(level);
+}
+
+static const char *volume_capability(const struct inventory *inv,json_t *volume,enum mode mode,bool thermal,bool activate)
 {
     if (!inv->complete || !json_is_object(volume) || access(VOLUMES_HELPER,X_OK)<0)
         return "managed_tools_unavailable";
@@ -1199,6 +1219,8 @@ static const char *volume_capability(const struct inventory *inv,json_t *volume,
         return mounted ? NULL : "managed_not_mounted";
     if (mounted)
         return "managed_unmount_required";
+    if (!personality_available(field(volume,"level"),activate))
+        return "raid_personality_unavailable";
     if (mode==MOUNT_VOLUME)
         return NULL;
     if (mode==RECREATE_VOLUME && !json_is_true(json_object_get(volume,"recreate_supported")))
@@ -1221,7 +1243,7 @@ static json_t *volume_status(const struct inventory *inv,bool thermal)
             enum mode mode=choices[i].mode;
             if (!volume_mode(mode))
                 continue;
-            const char *reason=volume_capability(inv,volume,mode,thermal);
+            const char *reason=volume_capability(inv,volume,mode,thermal,false);
             if (mode==RECREATE_VOLUME && equals(reason,"managed_tools_unavailable"))
                 continue;
             json_t *choice=json_pack("{s:s,s:b,s:o,s:i,s:s,s:[]}","mode",choices[i].name,
@@ -1236,13 +1258,6 @@ static json_t *volume_status(const struct inventory *inv,bool thermal)
         json_object_set_new(volume,"choices",operations);
     }
     return list;
-}
-
-static bool supported_personality(const struct inventory *inv,const char *level)
-{
-    char pattern[24];
-    snprintf(pattern,sizeof(pattern),"[%s]",level);
-    return strstr(inv->personalities,pattern)!=NULL;
 }
 
 static size_t raid_data_disks(size_t choice)
@@ -1265,7 +1280,7 @@ static bool original_member(const struct inventory *inv,const struct disk *disk)
     return disk && (disk==inv->members[0] || disk==inv->members[1]);
 }
 
-static const char *managed_capability(const struct inventory *inv,enum mode mode)
+static const char *managed_capability(const struct inventory *inv,enum mode mode,bool activate)
 {
     if (access(MANAGED_HELPER,X_OK)<0)
         return "managed_tools_unavailable";
@@ -1275,6 +1290,8 @@ static const char *managed_capability(const struct inventory *inv,enum mode mode
         return inv->managed==MANAGED_MOUNTED && inv->members[0] && inv->members[1] ? NULL : "managed_not_mounted";
     if (inv->managed!=MANAGED_UNMOUNTED)
         return "managed_unmount_required";
+    if (!personality_available("raid1",activate))
+        return "raid_personality_unavailable";
     if (mode==MOUNT_MANAGED)
         return NULL;
     if (!inv->members[0] || !inv->members[1])
@@ -1294,7 +1311,7 @@ static const char *managed_capability(const struct inventory *inv,enum mode mode
 static json_t *managed_choice(const struct inventory *inv,size_t choice,bool thermal)
 {
     enum mode mode=choices[choice].mode;
-    const char *reason=managed_capability(inv,mode);
+    const char *reason=managed_capability(inv,mode,false);
     if (!reason && managed_destructive(mode) && !thermal)
         reason="thermal_readiness_required";
     json_t *candidates=json_array();
@@ -1332,15 +1349,14 @@ static json_t *managed_choice(const struct inventory *inv,size_t choice,bool the
 }
 #endif
 
-static const char *capability(const struct inventory *inv,size_t choice)
+static const char *capability(const struct inventory *inv,size_t choice,bool activate)
 {
     if (choices[choice].mode==CREATE_ARRAY) {
 #ifdef STORAGE_FDISK
         if (!inv->can_create_volume)
             return "managed_tools_unavailable";
-        if (!supported_personality(inv,choices[choice].level))
-            return "raid_personality_unavailable";
 #else
+        (void)activate;
         return "partition_tools_unavailable";
 #endif
     } else if (!inv->can_write)
@@ -1351,15 +1367,17 @@ static const char *capability(const struct inventory *inv,size_t choice)
     if ((choices[choice].mode==RAID1_PAIR || choices[choice].mode==CREATE_ARRAY) &&
         (access("/sbin/mdadm",X_OK)<0 && access("/usr/sbin/mdadm",X_OK)<0))
         return "raid_tools_unavailable";
-    if (choices[choice].mode==RAID1_PAIR && access("/sbin/modprobe",X_OK)<0)
-        return "raid_tools_unavailable";
+#ifdef STORAGE_FDISK
+    if (choices[choice].level && !personality_available(choices[choice].level,activate))
+        return "raid_personality_unavailable";
+#endif
     return NULL;
 }
 
 static json_t *choice_json(const struct inventory *inv,size_t choice,bool thermal)
 {
     enum mode mode=choices[choice].mode;
-    const char *why=capability(inv,choice);
+    const char *why=capability(inv,choice,false);
     json_t *candidates=json_array();
     if (!why) {
         const struct disk *eligible[MAX_DISKS];
@@ -2098,7 +2116,7 @@ static void parse_format_profile(const struct inventory *inv,json_t *body,struct
 static void parse_managed(const struct inventory *inv,json_t *body,struct operation *op)
 {
     bool destructive=managed_destructive(op->mode);
-    const char *reason=managed_capability(inv,op->mode);
+    const char *reason=managed_capability(inv,op->mode,true);
     if (reason)
         reject(UNAVAILABLE,reason);
     json_t *selected=json_object_get(body,"disks"), *check=json_object_get(body,"check_media");
@@ -2166,7 +2184,7 @@ static void parse_volume(const struct inventory *inv,json_t *body,struct operati
     }
     if (!volume)
         reject(CONFLICT,"Il volume selezionato non è più disponibile.");
-    const char *reason=volume_capability(inv,volume,op->mode,true);
+    const char *reason=volume_capability(inv,volume,op->mode,true,true);
     if (reason)
         reject(UNAVAILABLE,reason);
     op->volume_id=id;
@@ -2375,7 +2393,7 @@ static void parse_operation(const struct inventory *inv,json_t *body,struct oper
         3U+(json_object_get(body,"partition")!=NULL);
     if (json_object_size(body)!=fields || (fresh_array && check_media && !explicit_profile))
         reject(INVALID,"Campi del piano non validi.");
-    const char *why=capability(inv,choice);
+    const char *why=capability(inv,choice,true);
     if (why)
         reject(UNAVAILABLE,why);
     op->count=choices[choice].disks;
@@ -2852,12 +2870,11 @@ static bool media_work(const struct operation *op,int state,json_t *job)
     for (size_t i=0;i<op->count;i++)
         whole[i]=parts[i]=-1;
     bool create_array=op->level!=NULL;
-    if (create_array && op->mode!=CREATE_ARRAY) {
-        const char *const module[]={"/sbin/modprobe","raid1",NULL};
-        if (run(module,-1,20)!=0 ||
-            (op->mode==RECREATE_MANAGED ? !primary_slot_free() : foreign_md()))
-            return false;
-    }
+    if (create_array && !personality_available(op->level,true))
+        return false;
+    if (create_array && op->mode!=CREATE_ARRAY &&
+        (op->mode==RECREATE_MANAGED ? !primary_slot_free() : foreign_md()))
+        return false;
     bool okay=true;
     if (op->mode!=FORMAT_PARTITION) {
         /* Acquire and verify every whole disk before writing the first one. */
@@ -3222,6 +3239,8 @@ int main(int argc,char **argv)
     if (geteuid()!=0)
         reject(INVALID,"Operazione storage non valida.");
 #ifdef STORAGE_FDISK
+    if (argc==3 && equals(argv[1],"ensure-personality"))
+        return personality_available(argv[2],true) ? OK : UNAVAILABLE;
     if (argc==3 && begins(argv[2],"/dev/sd") &&
         (equals(argv[1],"blank-raid-member") || equals(argv[1],"blank-raid-device")))
         return blank_recovery_device(argv[2]+5,equals(argv[1],"blank-raid-device"));

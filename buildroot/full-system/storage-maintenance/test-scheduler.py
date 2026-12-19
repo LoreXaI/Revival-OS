@@ -3,6 +3,7 @@
 
 from datetime import datetime, timezone
 import fcntl
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -26,7 +27,7 @@ def executable(path, body):
     write(path, "#!/bin/sh\nset -eu\n" + body, 0o700)
 
 
-def exercise(work, busybox):
+def exercise(work, busybox, volume_tests=False):
     run = work / "run"
     state = work / "state"
     array = work / "sys/class/block/md_prova"
@@ -88,11 +89,19 @@ case "$2" in
 esac
 echo "8 2 0:7 / /sys $mount,relatime - sysfs sysfs $super" >'{sysfs_record}'
 """)
+    volumes = fixture_source("volumes", HERE.parent / "storage-layout/storage-volumes", [
+        ("/var/lib/revival-state", state), ("/usr/sbin/revival-state require", f"{work}/require require"),
+        ("/sys/", f"{work}/sys/"), ("/run/", f"{run}/"), ("/proc/self/mountinfo", work / "proc/self/mountinfo"),
+        ("id -u", "printf 0"), ("ls -ldn -- ", f"{work}/owners "),
+        ("node_matches() {", "node_matches() { return 0; }\nunused_node_matches() {"),
+    ])
+    volumes.chmod(0o700)
     script = fixture_source("scheduler", HERE / "revival-storage-maintenance", [
         ("run=/run", f"run={run}"), ("sys=/sys", f"sys={work}/sys"),
         ("dev=/dev", f"dev={work}/dev"), ("proc=/proc", f"proc={work}/proc"),
         ("state=/var/lib/revival-state", f"state={state}"), ("id -u", "printf 0"),
         ("/usr/lib/revival/storage-topology.sh", topology),
+        ("/usr/libexec/revival/storage-volumes", volumes),
         ("/usr/lib/revival/storage-settings.sh", settings),
         ("/usr/lib/revival/storage-smart.sh", smart),
         ("/usr/lib/revival/storage-protection.sh", protection),
@@ -114,7 +123,16 @@ echo "8 2 0:7 / /sys $mount,relatime - sysfs sysfs $super" >'{sysfs_record}'
 """),
     ])
     executable(work / "require", f'test "$1" = require && test -f "{work}/verified"\n')
-    executable(work / "owners", 'ls -ldn -- "$@" | awk \'{$3=0; $4=0; print}\'\n')
+    # Keep the production major:minor check. Only ls sees synthetic block
+    # numbers, so the node and sysfs can disagree during a hotplug race.
+    executable(work / "owners", """
+if [ -f "$1.block-number" ]; then
+    IFS=: read -r major minor < "$1.block-number"
+    printf 'brw-rw---- 1 0 0 %s, %s\\n' "$major" "$minor"
+else
+    ls -ldn -- "$@" | awk '{$3=0; $4=0; print}'
+fi
+""")
     executable(work / "clock", f'if [ "$1" = -d ]; then exec "{busybox}" date -u "$@"; fi\ncat "{work}/clock-value"\n')
     executable(work / "sample-window", f"""
 # A real flock from an independent descriptor must be possible during sampling.
@@ -126,6 +144,7 @@ if [ -f '{work}/sample-takeover' ]; then
     case "$change" in
         recovery) echo recover > '{md}/sync_action' ;;
         replace) echo 99 > '{work}/sys/block/sdb/diskseq' ;;
+        stale) echo 8:255 > '{work}/dev/sdg.block-number' ;;
         shutdown) touch '{run}/revival-supervision/shutdown' ;;
         hold)
             touch '{work}/external-storage-lock'
@@ -182,12 +201,16 @@ printf '{{"devices":"%s"}}\\n' "$*"
 if [ "$1" != running ]; then grep -q 'rw,relatime - sysfs sysfs rw$' '{sysfs_record}'; fi
 case "$1" in
     start)
+        echo "$2" > "${{3%/*}}/observed-array"
         printf 'check\\n' > "$2/sync_action"
         test ! -e '{work}/lose-ack' ;;
-    running) test -f "$2" && test ! -s "$2" && test "$(cat '{md}/sync_action')" = check ;;
+    running)
+        array=$(cat "${{2%/*}}/observed-array")
+        test -f "$2" && test ! -s "$2" && test "$(cat "$array/sync_action")" = check ;;
     cancel)
         test -p "$2" && test ! -e '{work}/external-check' || exit 1
-        printf 'idle\\n' > '{md}/sync_action'
+        array=$(cat "${{2%/*}}/observed-array")
+        printf 'idle\\n' > "$array/sync_action"
         ;;
     *) exit 1 ;;
 esac
@@ -290,7 +313,7 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
         assert result.returncode == expected, result
         if not (work / "restore-blocked").exists():
             assert sysfs_record.read_text() == sysfs_before
-        assert status.stat().st_size < 4096
+        assert status.stat().st_size < (16384 if volume_tests else 4096)
         return json.loads(status.read_text())
 
     def job(sample, name):
@@ -311,12 +334,14 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
         write(path / "queue/rotational", "1\n")
         write(path / "stat", "2 0 20 0 4 0 40 0 0 0 0\n")
         write(path / "diskseq", f"{10 + role}\n")
+        write(path / "dev", f"8:{16 * role}\n")
         write(path / "device/power/runtime_status", "active\n")
         write(rd / "state", "in_sync\n")
         (rd / "block").symlink_to(path / f"{name}3")
         (work / "sys/block").mkdir(exist_ok=True)
         (work / "sys/block" / name).symlink_to(path)
         write(work / "dev" / name, "")
+        write(work / "dev" / f"{name}.block-number", f"8:{16 * role}\n")
         write(work / f"{name}-mode", "passed\n")
         return path
 
@@ -330,6 +355,7 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
     assert not journal.exists() and not read_lines()
     assert json.loads(workload.read_text()) == {"devices": ""}
     write(work / "verified", "")
+    write(state / "raid-startup", "fixture\n")
     settings_for(smart_short_enabled="true")
     assert tick()["reason"] == "clock"
     initial = job(tick(), "smart-short")
@@ -367,6 +393,202 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
     uuid = "00000001:00000002:00000003:00000004"
     write(owner, f"21 9:7 {uuid} mock-fs 44\n")
     write(md / "uuid", uuid + "\n")
+    if volume_tests:
+        # Provision a secondary array on ordinary partitions. The real registry
+        # and maintenance proof run against a synthetic SATA controller.
+        vid = "11111111-2222-4333-8444-555555555555"
+        secondary = work / "sys/devices/virtual/block/md42"
+        submd = secondary / "md"
+        record = state / "storage-volumes" / vid
+        proof = run / f"revival-volume-owner-{vid}"
+        registry_uuid = "00112233:44556677:8899aabb:ccddeeff"
+        write(secondary / "dev", "9:42\n")
+        write(secondary / "diskseq", "42\n")
+        write(secondary / "ro", "0\n")
+        write(submd / "uuid", registry_uuid + "\n")
+        write(submd / "layout", "258\n")
+        write(submd / "reshape_position", "none\n")
+        for attr in ("sync_min", "sync_max", "array_state"):
+            write(submd / attr, (md / attr).read_text())
+        write(work / "sys/fs/ext4/md42/errors_count", "0\n")
+        write(work / "proc/fs/ext4/md42/options", options.read_text())
+        (work / "sys/class/block/md42").symlink_to(secondary)
+        (secondary / "slaves").mkdir()
+        controller = work / "sys/devices/mock"
+        driver = work / "sys/bus/pci/drivers/sata_mv"
+        driver.mkdir(parents=True)
+        (controller / "driver").symlink_to(driver)
+        write(controller / "vendor", "0x11ab\n")
+        write(controller / "device", "0x7042\n")
+        parts = []
+        stamps = []
+        members = []
+        for i, name in enumerate(("sdd", "sde", "sdf", "sdg")):
+            path = disk(i+2, name)
+            shutil.rmtree(md / f"rd{i+2}")
+            write(path / "device/wwid", f"naa.50014ee20123000{i+3}\n")
+            part = path / f"{name}1"
+            write(part / "partition", "1\n")
+            write(part / "dev", f"8:{49+16*i}\n")
+            (work / "sys/class/block" / part.name).symlink_to(part)
+            parts.append(part)
+            members.append(f"{i:08d}-aaaa-4bbb-8ccc-111111111111:{i+1:064x}")
+            stamps.append(f"{part.name}:8:{49+16*i}:{12+i}")
+        mount = f"57 2 9:42 / /srv/revival/volumes/{vid} rw - ext4 /dev/md42 rw\n"
+        write(mountinfo, writable + mount)
+
+        def configure(kind, count):
+            write(submd / "level", f"{kind}\n")
+            write(submd / "raid_disks", f"{count}\n")
+            for attr, value in (("sync_action", "idle"), ("degraded", "0"), ("resync_start", "none")):
+                if kind == "raid0":
+                    (submd / attr).unlink(missing_ok=True)
+                else:
+                    write(submd / attr, value + "\n")
+            for index, part in enumerate(parts):
+                rd = submd / f"rd{index}"
+                if rd.exists():
+                    shutil.rmtree(rd)
+                link = secondary / "slaves" / part.name
+                link.unlink(missing_ok=True)
+                if index < count:
+                    write(rd / "state", "in_sync\n")
+                    (rd / "block").symlink_to(part)
+                    link.symlink_to(part)
+            roster = " ".join(members[:count])
+            write(record, f"Archivio {kind} {registry_uuid} {BOOT} mounted {roster}\n")
+            record.parent.chmod(0o700)
+            digest = hashlib.sha256(f"{roster}\n".encode()).hexdigest()
+            write(proof, f"42 9:42 {registry_uuid} {BOOT} 57 {kind} {digest} {' '.join(stamps[:count])}\n")
+
+        def other(status):
+            assert len(status["volumes"]) == 1, status
+            sample, = status["volumes"]
+            assert sample["volume"] == vid, sample
+            return sample
+
+        def reset(kind, count):
+            configure(kind, count)
+            for path in (journal, runtime):
+                if path.exists():
+                    shutil.rmtree(path)
+            clock("2026-12-05T01:49:00")
+            assert other(tick("start"))["reason"] == "clock"
+            assert other(tick())["status"] == "idle"
+            return other(tick(seconds=360))
+
+        settings_for(smart_short_enabled="true", raid_check_enabled="true", raid_check_day="5", raid_check_hour="2")
+        write(work / "sdb-mode", "standby\n")
+        striped = reset("raid0", 4)
+        assert [j["job"] for j in striped["jobs"]] == ["smart-short", "smart-long"], striped
+        assert striped["name"] == "Archivio" and striped["level"] == "raid0" and striped["member_count"] == 4
+        assert striped["reason"] == "settling", striped
+        write(work / "sample-takeover", "stale\n")
+        before = smart_calls()
+        assert other(tick())["reason"] == "identity" and smart_calls() == before
+        node = work / "dev/sdg.block-number"
+        write(node, (work / "sys/block/sdg/dev").read_text())
+        assert other(tick())["reason"] == "settling"
+        for role, name in enumerate(("sdd", "sde", "sdf", "sdg")):
+            if role:
+                assert other(tick())["reason"] == "settling"
+            started = tick()
+            assert started["reason"] == "standby" and other(started)["status"] == "running", started
+            assert calls()[-1] == f"-t short {name}"
+            assert (runtime / vid / "active").is_file() and not (runtime / "active").exists()
+            write(work / f"{name}-mode", "passed\n")
+            completed = job(other(tick()), "smart-short")
+            assert completed["members"] == ["passed"] * (role+1) + [None] * (3-role), completed
+            assert completed["progress"] == {"completed": role+1, "total": 4}
+        assert completed["current_coverage"] == [True] * 4
+        assert not (journal / vid / "plan-raid-check").exists() and not (submd / "sync_action").exists()
+
+        # Losing a RAID0 mount during a test does not invent an MD check.
+        assert reset("raid0", 2)["reason"] == "settling"
+        assert other(tick())["status"] == "running"
+        proof.unlink()
+        lost = other(tick())
+        assert lost["name"] is None and lost["level"] is None and lost["reason"] == "identity", lost
+        assert [j["job"] for j in lost["jobs"]] == ["smart-short"] and lost["last"]["result"] == "unverified"
+        assert not (journal / vid / "plan-raid-check").exists()
+        write(work / "sdd-mode", "passed\n")
+
+        settings_for(raid_check_enabled="true", raid_check_day="5", raid_check_hour="2")
+        for kind, count in (("raid1", 2), ("raid1", 3), ("raid1", 4), ("raid10", 4),
+                            ("raid5", 3), ("raid5", 4), ("raid6", 4)):
+            initial = reset(kind, count)
+            assert initial["reason"] == "settling" and initial["member_count"] == count, initial
+            started = other(tick())
+            assert started["job"] == "raid-check" and started["status"] == "running", started
+            assert (submd / "sync_action").read_text() == "check\n" and (md / "sync_action").read_text() == "idle\n"
+            write(submd / "sync_action", "idle\n")
+            write(runtime / vid / "md-observation", "passed 0\n")
+            assert job(other(tick()), "raid-check")["current_coverage"] is True
+
+        # Independent native checks can run concurrently. A busy registry
+        # only defers its own polling, and shutdown still checks both owners.
+        write(work / "sdb-mode", "passed\n")
+        assert reset("raid1", 2)["reason"] == "settling"
+        started = tick()
+        assert started["status"] == other(started)["status"] == "running", started
+        with (run / "revival-storage-volumes.lock").open("w") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            isolated = tick()
+            assert isolated["status"] == "running" and other(isolated)["reason"] == "storage_lock"
+            assert tick("stop", expected=1)["reason"] == "storage_lock"
+        hold = state / "storage-layout-hold"
+        write(hold, "")
+        tick("stop-primary")
+        assert not (runtime / "stopping").exists() and (runtime / vid / "active").is_file()
+        assert (md / "sync_action").read_text() == "idle\n" and (submd / "sync_action").read_text() == "check\n"
+        held = tick()
+        assert held["reason"] == "storage_layout" and other(held)["status"] == "running", held
+        assert tick("stop")["status"] == "disabled"
+        hold.unlink()
+        assert (submd / "sync_action").read_text() == (md / "sync_action").read_text() == "idle\n"
+        write(work / "sdb-mode", "standby\n")
+
+        # A check may not steal a disk from another partition's recovery.
+        assert reset("raid5", 3)["reason"] == "settling"
+        holder = parts[0] / "holders/md_prova"
+        holder.parent.mkdir()
+        holder.symlink_to(array)
+        write(md / "sync_action", "recover\n")
+        before = smart_calls()
+        assert other(tick())["reason"] == "busy" and smart_calls() == before
+        holder.unlink()
+        assert other(tick())["reason"] == "settling"
+        assert other(tick())["status"] == "running"
+        assert (md / "sync_action").read_text() == "recover\n"
+        write(submd / "sync_action", "recover\n")
+        assert other(tick())["last"]["result"] == "interrupted"
+        assert (submd / "sync_action").read_text() == "recover\n"
+
+        # Neither an owner loss nor an array switch authorizes cancellation.
+        assert reset("raid6", 4)["reason"] == "settling"
+        assert other(tick())["status"] == "running"
+        proof.unlink()
+        assert tick("stop", expected=1)["reason"] == "stopping"
+        assert not (runtime / "stopping").exists() and (submd / "sync_action").read_text() == "check\n"
+        write(submd / "sync_action", "idle\n")
+        configure("raid6", 4)
+        assert other(tick())["last"]["result"] in ("interrupted", "unverified")
+
+        # With no configured primary, only the registered array has a plan.
+        owner.unlink()
+        (state / "raid-startup").unlink()
+        assert reset("raid10", 4)["reason"] == "settling"
+        started = tick()
+        assert not list(journal.glob("plan-*")) and not started["jobs"], started
+        assert started["status"] == "disabled" and other(started)["status"] == "running", started
+        reboot()
+        write(submd / "sync_action", "idle\n")
+        write(runtime / vid / "md-observation", "passed 0\n")
+        uncertain = job(other(tick("start")), "raid-check")
+        assert uncertain["last_attempt"]["result"] == "interrupted" and uncertain["last_verified"] is None
+        assert uncertain["due"] == short_due and uncertain["next_retry"]
+        print("PASS per-volume clocks, SMART, all redundant layouts, recovery isolation, owner loss and reboot")
+        return
     write(first / "stat", "2 0 20 0 4 0 40 0 1 0 0\n")
     assert tick()["reason"] == "busy" and not smart_calls()
     write(first / "stat", "2 0 20 0 4 0 40 0 0 0 0\n")
@@ -1000,3 +1222,5 @@ if __name__ == "__main__":
     assert busybox, "BusyBox is required"
     with tempfile.TemporaryDirectory(prefix="revival-storage-maintenance-") as fixture:
         exercise(Path(fixture), busybox)
+    with tempfile.TemporaryDirectory(prefix="revival-per-volume-") as fixture:
+        exercise(Path(fixture), busybox, volume_tests=True)

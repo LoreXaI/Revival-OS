@@ -192,8 +192,8 @@ unmount_volume() {
             "$launcher" stop || fail "Arresto del servizio $service incompleto."
         fi
     done
-    if [ -x /etc/init.d/S46revival-storage-maintenance ]; then
-        /etc/init.d/S46revival-storage-maintenance stop || fail 'La manutenzione del volume è ancora in corso.'
+    if [ -x /usr/sbin/revival-storage-maintenance ]; then
+        /usr/sbin/revival-storage-maintenance stop-primary || fail 'La manutenzione del volume è ancora in corso.'
     fi
     active=$(active_dependents) && [ -z "$active" ] || fail 'Ci sono ancora servizi collegati al volume.'
     "$write" disable && "$startup" stop || fail 'Volume ancora in uso. Chiudi gli accessi e riprova.'

@@ -77,8 +77,9 @@ def verify_root(image, root_uuid, state_uuid, with_keys, modules):
     for key in ("/etc/dropbear/host_key", "/root/.ssh/authorized_keys"):
         if debugfs(image, f"stat {key}").startswith("Inode:") != with_keys:
             raise ValueError(f"unexpected enrollment state for {key}")
-    if modules is not None and not debugfs(image, f"stat /lib/modules/{modules.name}/modules.dep").startswith("Inode:"):
-        raise ValueError("assembled root is missing the selected kernel modules")
+    if modules is not None:
+        subprocess.run(["python3", ROOT_BUILDER.parent / "kernel/check-raid-modules.py",
+                        modules, "--image", image], check=True)
     subprocess.run(["e2fsck", "-fn", image], check=True)
 
 

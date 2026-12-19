@@ -17,7 +17,7 @@ set -eu
 . /mnt/admission
 proc=/proc sys=/sys runtime=/run array=/sys/block/md0 md=/sys/block/md0/md
 array_name=md0 array_mountpoint=/srv/revival/data
-disk0=/sys/block/sdb disk1=/sys/block/sdc job=raid-check admission=overdue
+disks="/sys/block/sdb /sys/block/sdc" job=raid-check admission=overdue level=raid1 shared_runtime=/run
 cd /srv/revival/data
 umask 077
 snapshot() {

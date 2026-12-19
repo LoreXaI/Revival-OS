@@ -212,6 +212,9 @@ main() {
     wanted=$(requested_uuid "$2") || fail 'Identità del RAID non valida.'
     [ "$volume" = primary ] || uuid_valid "$volume" || fail 'Identità del volume non valida.'
     probe || fail 'Array o membri superstiti non idonei all’assemblaggio.'
+    grep -Fq "[$level]" /proc/mdstat 2>/dev/null ||
+        /usr/libexec/revival/storage-layout ensure-personality "$level" ||
+        fail 'Personalità RAID non disponibile.'
     if [ "$action" = probe ]; then
         printf '%s %s %s\n' "$fingerprint" "$available_count" "$expected_count"
         return

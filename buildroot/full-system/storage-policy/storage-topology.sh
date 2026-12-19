@@ -46,7 +46,7 @@ raid_identity() {
             }
             END { exit !(identity && count==1 && found) }
         ' "$proc/self/mountinfo"; then
-            array=$candidate array_name=$name md=$candidate/md array_mountpoint=$path
+            array=$candidate array_name=$name md=$candidate/md array_mountpoint=$path array_mount_id=$mount
             return 0
         fi
     done
@@ -61,22 +61,56 @@ raid_present() {
     return 1
 }
 
-ata_member() {
-    local role=$1 part disk part_name
-    [ "$(read_attribute "$array/md/rd$role/state")" = in_sync ] || return 1
-    part=$(readlink -f "$array/md/rd$role/block") || return 1
+additional_disk() {
+    local disk=$1 controller=$1 driver vendor device
+    case "$disk" in
+        */usb[0-9]*/*) return 1 ;;
+        "$sys"/devices/*/ata[0-9]*/*/block/sd*) ;;
+        *) return 1 ;;
+    esac
+    [ -b "$dev/${disk##*/}" ] && [ ! -L "$dev/${disk##*/}" ] || return 1
+    while [ "$controller" != "$sys/devices" ]; do
+        if IFS= read -r vendor 2>/dev/null < "$controller/vendor" && [ "$vendor" = 0x11ab ] &&
+            IFS= read -r device 2>/dev/null < "$controller/device" && [ "$device" = 0x7042 ]; then
+            driver=$(readlink -f "$controller/driver") || return 1
+            [ "$driver" = "$sys/bus/pci/drivers/sata_mv" ]
+            return
+        fi
+        controller=${controller%/*}
+    done
+    return 1
+}
+
+# The primary QNAP data partitions are always number 3. Additional
+# registered arrays may occupy another data partition on the SATA controller.
+ata_partition_disk() {
+    local part=$1 scope=$2 disk part_name partition
     case "$part" in
         */usb[0-9]*/*) return 1 ;;
-        "$sys"/devices/*/ata[0-9]*/*/block/sd*/sd*3) ;;
+        "$sys"/devices/*/ata[0-9]*/*/block/sd*/sd*) ;;
         *) return 1 ;;
     esac
     part_name=${part##*/}
     disk=${part%/*}
     printf '%s\n' "${disk##*/}" | grep -Eq '^sd[a-z]{1,3}$' || return 1
-    [ "$part_name" = "${disk##*/}3" ] &&
-        [ "$(read_attribute "$part/partition")" = 3 ] &&
+    partition=$(read_attribute "$part/partition")
+    case "$partition" in ''|0*|*[!0-9]*) return 1 ;; esac
+    case "$scope" in
+        primary) [ "$partition" = 3 ] || return 1 ;;
+        registered) additional_disk "$disk" || return 1 ;;
+        *) return 1 ;;
+    esac
+    [ "$part_name" = "${disk##*/}$partition" ] &&
         [ "$(read_attribute "$disk/queue/rotational")" = 1 ] &&
         [ "$(readlink -f "$sys/block/${disk##*/}")" = "$disk" ] &&
         [ -b "$dev/${disk##*/}" ] && [ ! -L "$dev/${disk##*/}" ] || return 1
     printf '%s\n' "$disk"
+}
+
+ata_member() {
+    local role=$1 part
+    case "$role" in [0-3]) ;; *) return 1 ;; esac
+    [ "$(read_attribute "$array/md/rd$role/state")" = in_sync ] || return 1
+    part=$(readlink -f "$array/md/rd$role/block") || return 1
+    ata_partition_disk "$part" "${2:-primary}"
 }

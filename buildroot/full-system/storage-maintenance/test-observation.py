@@ -30,6 +30,9 @@ def exercise_load(directory, busybox):
 set -eu
 job=$1 admission=$2 disk0=$PWD/sdb disk1=$PWD/sdc proc=$PWD/proc sys=$PWD/sys md=$PWD/md
 run=$PWD/run state=$PWD/state
+disks="$disk0 $disk1"
+raid_idle() { return 0; }
+lock_volumes() { return 0; }
 cpu_busy_percent=60 network_busy_mib_s=2
 read_attribute() { if [ "$1" = "$md/sync_action" ]; then printf idle; else cat "$1"; fi; }
 same_topology() { return 0; }
@@ -91,9 +94,11 @@ def exercise_member_probes(busybox):
     source = (HERE / "revival-storage-maintenance").read_text()
     script = source[source.index("\ncheck_members() {"):source.index("\nmaintenance_protected() {")] + r"""
 set -eu
-job=$1 disk0=$3 disk1=$4
-disk_power() { printf '%s' "$1"; }
-smart_status() { printf '%s' "$1"; [ "$1" != error ]; }
+job=$1
+disks="diskA diskB"
+first=$3 second=$4
+disk_power() { if [ "$1" = diskA ]; then printf '%s' "$first"; else printf '%s' "$second"; fi; }
+smart_status() { disk_power "$1"; [ "$(disk_power "$1")" != error ]; }
 if check_members "$2"; then printf allowed; else printf '%s' "$reason"; fi
 """
     for job, probe, first, second, expected in (
@@ -124,7 +129,9 @@ def exercise_smart(directory, busybox):
 set -eu
 . "$1"
 runtime=$PWD/run run=$PWD/run state=$PWD/state
-dev=/dev md=/md disk0=/disks/sdb disk1=/disks/sdc
+dev=/dev md=/md level=raid1 array=/mock member_count=2
+shared_runtime=$runtime sequences="3 4"
+disks="/disks/sdb /disks/sdc"
 boot=test-boot job=smart-${TEST_TYPE:-short} slot=2026-49 array_id=2 disk_id0=3 disk_id1=4 role=${ROLE:-1}
 started=12345678
 read_attribute() {
@@ -135,9 +142,8 @@ same_topology() { [ ! -e "$PWD/replaced" ]; }
 storage_guard() { protect_fresh=${FRESH:-1} protect_maintenance=${PROTECTED:-0}; }
 clear_active() { rm -f "$runtime/active"; }
 queue_reason() { [ "$1" = "$job" ] && [ "$2" = "$reason" ]; }
-matching_members() {
-    member_first=${FIRST_MEMBER:-passed}
-    [ "$member_first" != missing ]
+prior_members_passed() {
+    [ "${FIRST_MEMBER:-passed}" = passed ]
 }
 storage_smart_private() { [ -f "$1" ] && [ ! -L "$1" ]; }
 smart_attempt_age() {

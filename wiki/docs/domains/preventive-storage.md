@@ -58,6 +58,8 @@ Nella revisione tecnica r2, **Manutenzione storage** distingue l’esito storico
 
 Con la r3 puoi usare il File Manager durante una verifica RAID1 sana. Puoi anche aprire una nuova connessione a Samba o NFS se il servizio è già attivo. Se lo storage impedisce il riavvio richiesto da una modifica alle impostazioni, la r3 ne blocca l’applicazione prima di fermare il servizio. Il trasferimento dei file e il check possono proseguire insieme, con velocità che dipendono dalla contesa. [Qualificazione della r3](https://github.com/LoreXaI/Revival-OS/blob/candidate/1.91/docs/evidence/v1.91-rc1/README.md#revisione-tecnica-r3--qualificazione-host-e-arm926) · [Misure sul TS-419P+](../testing/performance.md#verifica-raid1-con-servizi-attivi)
 
+La candidata di sviluppo basata sulla r3 usa il calendario esistente anche per i volumi aggiuntivi gestiti. In **Manutenzione** ciascun volume ha stati, ritardi ed esiti propri. I test SMART riguardano i membri ammessi. La verifica di coerenza riguarda RAID1, RAID10, RAID5 e RAID6 sani e montati in scrittura. Il RAID0 espone i test SMART. Dopo un cambio d’identità, lo scheduler attende una topologia verificata prima di emettere un comando. [Contratto e perimetro di qualifica](https://github.com/LoreXaI/Revival-OS/blob/candidate/1.91/docs/evidence/v1.91-rc1/storage-volume-maintenance.md)
+
 La [scheda delle misure](../testing/performance.md#diagnostica-storage-e-standby) riporta i risultati osservati sulla RC25 con SMART opportunistico. Sulla revisione finale è documentato il nuovo stato di quiete termica. La verifica del ciclo completo di standby e della discesa della ventola sulla revisione finale resta aperta.
 
 ## Inventario passivo e usura meccanica

@@ -27,8 +27,8 @@ set_config=("$src/scripts/config" --file "$out/.config")
     -e PCI -e USB_SUPPORT -d MD_AUTODETECT -d MTD -d POWER_RESET -d WATCHDOG \
     -e SQUASHFS_XZ -e SQUASHFS_ZLIB
 if [[ $profile == services ]]; then
-    extra=(BLK_DEV_MD MD_RAID1 NFSD CRYPTO_DEV_MARVELL_CESA CRYPTO_USER_API_HASH)
-    "${set_config[@]}" -e MODULES -e MD -m BLK_DEV_MD -m MD_RAID1 \
+    extra=(BLK_DEV_MD MD_RAID0 MD_RAID1 MD_RAID10 MD_RAID456 NFSD CRYPTO_DEV_MARVELL_CESA CRYPTO_USER_API_HASH)
+    "${set_config[@]}" -e MODULES -e MD -m BLK_DEV_MD -m MD_RAID0 -m MD_RAID1 -m MD_RAID10 -m MD_RAID456 \
         -m NFSD -m CRYPTO_DEV_MARVELL_CESA -m CRYPTO_USER_API_HASH
 elif [[ $profile == modular ]]; then
     "${set_config[@]}" -e MODULES -d MD

@@ -3,6 +3,12 @@
 set -eu
 case "${1:-}" in
     start)
+        # Register available MD levels even with no configured array. Never
+        # assemble media here or depend on a dashboard poll to load modules.
+        for level in raid1 raid0 raid10 raid5 raid6; do
+            /usr/libexec/revival/storage-layout ensure-personality "$level" ||
+                logger -t revival-sata "MD personality unavailable: $level" || :
+        done
         compatible=/sys/firmware/devicetree/base/compatible
         [ -r "$compatible" ] &&
             tr '\000' '\n' <"$compatible" | grep -Fxq 'qnap,ts419' || exit 0

@@ -35,7 +35,7 @@ snapshot() {
     printf null
 }
 health=$(snapshot revival-storage-health 24576)
-maintenance=$(snapshot revival-storage-maintenance 4096)
+maintenance=$(snapshot revival-storage-maintenance 16384)
 workload=null
 if [ "${QUERY_STRING:-}" = workload=1 ]; then
     workload=$(snapshot revival-storage-maintenance 2048 workload.json)

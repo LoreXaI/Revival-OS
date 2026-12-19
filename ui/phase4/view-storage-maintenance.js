@@ -74,28 +74,28 @@ function maintenanceOutcome(attempt, running = true) {
   return [outcome, scheduleDate(attempt.time), mismatches].filter(Boolean).join(" · ");
 }
 
-function maintenanceProgress(job, mode) {
+function maintenanceProgress(job, mode, members) {
   const {completed, total} = job.progress ?? {};
   if (!Number.isSafeInteger(completed) || !Number.isSafeInteger(total) || total < 1 ||
       completed < 0 || completed > total) return "";
   return job.job === "raid-check"
     ? (mode === "running" ? `Avanzamento · ${Math.floor(100 * completed / total)}%` : "")
-    : total !== 2 ? ""
+    : total !== members ? ""
     : ["scheduled", "disabled"].includes(mode) ? `Esito storico · ${completed}/${total} test superati`
     : `Test superati nel turno · ${completed}/${total}`;
 }
 
-function maintenanceCoverage(job) {
+function maintenanceCoverage(job, members) {
   if (!scheduleDate(job.last_success)) return "";
   const coverage = job.current_coverage;
   if (job.job === "raid-check" && typeof coverage === "boolean") {
     return coverage ? "Ultimo successo sul RAID attuale" : "RAID o membri cambiati dall’ultimo successo";
   }
-  if (job.job !== "raid-check" && Array.isArray(coverage) && coverage.length === 2 &&
+  if (job.job !== "raid-check" && Array.isArray(coverage) && coverage.length === members &&
       coverage.every(value => typeof value === "boolean")) {
     const count = coverage.filter(Boolean).length;
     const role = count === 1 ? ` · Ruolo RAID ${coverage.indexOf(true)}` : "";
-    return `Dischi attuali inclusi nell’ultimo successo · ${count}/2${role}`;
+    return `Dischi attuali inclusi nell’ultimo successo · ${count}/${members}${role}`;
   }
   return "Copertura da verificare";
 }
@@ -111,23 +111,31 @@ function maintenanceCell(tag, lines) {
   return cell;
 }
 
-function renderMaintenanceJobs(jobs, activeJob) {
+function maintenanceJobRows(sample, volumeName) {
+  const activeJob = sample?.status === "running" ? sample.job : null;
+  const members = Number.isInteger(sample?.member_count) && sample.member_count >= 1 && sample.member_count <= 4
+    ? sample.member_count : 2;
+  const redundant = !["raid0", "single-ext4"].includes(sample?.level);
   const byJob = new Map();
-  for (const job of Array.isArray(jobs) ? jobs : []) {
-    if (!maintenanceJobs.has(job?.job)) continue;
+  for (const job of Array.isArray(sample?.jobs) ? sample.jobs : []) {
+    if (!maintenanceJobs.has(job?.job) || (!redundant && job.job === "raid-check")) continue;
     byJob.set(job.job, byJob.has(job.job) ? null : job);
   }
-  maintenanceTable.hidden = byJob.size === 0;
-  const rows = [...maintenanceJobs].map(([key, label]) => {
+  if (!byJob.size) return [];
+  const unavailable = sample.level === null && sample.volume !== "primary";
+  const applicable = [...maintenanceJobs].filter(([key]) =>
+    (!unavailable || byJob.has(key)) && (redundant || key !== "raid-check"));
+  return applicable.map(([key, label]) => {
+    const title = [label, volumeName];
     const job = byJob.get(key);
-    if (!maintenanceJobStates.has(job?.state)) return [[label], ["Stato non disponibile"], ["—"]];
+    if (!maintenanceJobStates.has(job?.state)) return [title, ["Stato non disponibile"], ["—"]];
     const mode = job.state === "running" && key !== activeJob ? "observing" : job.state;
     const state = maintenanceJobStates.get(mode);
     const waiting = mode === "pending" && activeJob !== key && maintenanceJobs.has(activeJob)
       ? `${maintenanceJobs.get(activeJob)} in corso` : "";
-    return [[label], [
+    return [title, [
       job.overdue === true ? state + " · In ritardo" : state,
-      waiting, maintenanceReasons.get(job.reason), maintenanceProgress(job, mode), maintenanceAdmission.get(job.admission),
+      waiting, maintenanceReasons.get(job.reason), maintenanceProgress(job, mode, members), maintenanceAdmission.get(job.admission),
       maintenanceLine("Turno previsto", scheduleDate(job.due)),
       maintenanceLine("Finestra preferita fino a", scheduleDate(job.preferred_until)),
       maintenanceLine(mode === "pending" ? "Rivalutazione da" : "Riprova da", scheduleDate(job.next_retry)),
@@ -136,9 +144,37 @@ function renderMaintenanceJobs(jobs, activeJob) {
       maintenanceLine("Ultimo tentativo", maintenanceOutcome(job.last_attempt, mode === "running")),
       maintenanceLine("Ultimo esito verificato", maintenanceOutcome(job.last_verified)),
       maintenanceLine("Ultimo successo", scheduleDate(job.last_success)),
-      maintenanceCoverage(job),
+      maintenanceCoverage(job, members),
     ]];
   });
+}
+
+function additionalMaintenanceVolumes(entries) {
+  if (!Array.isArray(entries) || entries.length > 2) return [];
+  const byId = new Map();
+  for (const entry of entries) {
+    if (typeof entry?.volume !== "string" ||
+        !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(entry.volume) ||
+        entry.schema !== 1 || !maintenanceStates.has(entry.status)) continue;
+    const managed = typeof entry.name === "string" && /^[A-Za-z0-9_-]{1,24}$/.test(entry.name) &&
+      ["raid0", "raid1", "raid5", "raid6", "raid10", "single-ext4"].includes(entry.level);
+    const unavailable = entry.name === null && entry.level === null && entry.status === "deferred" &&
+      entry.reason === "identity";
+    if (!managed && !unavailable) continue;
+    const volume = unavailable ? {...entry, name: `Volume ${entry.volume.slice(0, 8)}`} : entry;
+    byId.set(entry.volume, byId.has(entry.volume) ? null : volume);
+  }
+  return [...byId.values()].filter(Boolean);
+}
+
+function renderMaintenanceJobs(sample, volumes) {
+  const rows = maintenanceJobRows(sample, volumes.length ? "Volume primario" : null);
+  for (const volume of volumes) {
+    const duplicate = volumes.some(other => other !== volume && other.name === volume.name);
+    const name = duplicate ? `${volume.name} (${volume.volume.slice(0, 8)})` : volume.name;
+    rows.push(...maintenanceJobRows(volume, name));
+  }
+  maintenanceTable.hidden = rows.length === 0;
   const revision = maintenanceTable.hidden ? null : JSON.stringify(rows);
   if (revision !== maintenanceRevision) {
     maintenanceRevision = revision;
@@ -175,19 +211,24 @@ function renderStorageMaintenance(sample, canConfigure, workload, uptime, elapse
   maintenanceSettings.hidden = !canConfigure;
   const available = sample?.schema === 1 && maintenanceStates.has(sample.status);
   const activeJob = available && sample.status === "running" ? sample.job : null;
-  const jobs = renderMaintenanceJobs(available ? sample.jobs : null, activeJob);
-  const raidRunning = activeJob === "raid-check";
-  const detail = workloadText(workload, uptime, raidRunning, elapsed);
+  const volumes = available ? additionalMaintenanceVolumes(sample.volumes) : [];
+  const jobs = renderMaintenanceJobs(available ? sample : null, volumes);
+  const primaryRaidRunning = activeJob === "raid-check";
+  const volumeRaidRunning = volumes.some(volume => volume.status === "running" && volume.job === "raid-check" &&
+    volume.level !== "raid0" && volume.level !== "single-ext4");
+  const detail = workloadText(workload, uptime, primaryRaidRunning, elapsed);
   maintenanceWorkload.hidden = false;
   if (maintenanceWorkload.textContent !== detail) maintenanceWorkload.textContent = detail;
-  raidAccessNote.hidden = !raidRunning;
+  raidAccessNote.hidden = !(primaryRaidRunning || volumeRaidRunning);
   raidAccessNote.querySelector("a").hidden = !canConfigure;
   maintenanceLast.hidden = !available || jobs;
-  const message = available
+  const activeVolumes = volumes.filter(volume => volume.status === "running" && maintenanceJobs.has(volume.job));
+  const statusLine = available
     ? [maintenanceJobs.get(sample.job), maintenanceStates.get(sample.status), maintenanceReasons.get(sample.reason),
-      raidRunning && "Gestione automatica Linux"]
-      .filter(Boolean).join(" · ")
+      primaryRaidRunning && "Gestione automatica Linux"].filter(Boolean).join(" · ")
     : "Stato della manutenzione non disponibile";
+  const message = [statusLine, ...activeVolumes.map(volume =>
+    `${volume.name} · ${maintenanceJobs.get(volume.job)} in corso`)].join(" · ");
   if (maintenanceStatus.textContent !== message) maintenanceStatus.textContent = message;
   maintenanceStatus.dataset.level = !available || ["deferred", "missed"].includes(sample.status)
     ? "warning" : sample.status === "error" ? "error" : "info";
