@@ -9,6 +9,10 @@ cfg_files='nfs-client nfs-write-client nfs-autostart'
 read_service=/usr/sbin/revival-nfs-read-only
 
 cfg_stop() {
+    if [ "$mode" = read-write ] && [ -n "$write_client" ]; then
+        /usr/sbin/revival-raid-read-write status >/dev/null 2>&1 ||
+            { policy_error 'Il volume non consente il riavvio di NFS. Riprova quando torna disponibile.'; return 1; }
+    fi
     if [ -n "$mode" ]; then "$read_service" stop; fi
 }
 

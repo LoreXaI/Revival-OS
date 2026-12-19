@@ -869,8 +869,11 @@ async function configurationRequest(domain, action, body) {
       message.textContent = values?.identity === "linux" ? "Accesso Samba abilitato." : results[action] ?? "";
     } catch (error) {
       if (error.status === 409 || (state && (!error.status || error.status >= 500))) needsReload = true;
-      const detail = values?.identity === "linux" && error.message === "revision_or_account_conflict"
-        ? "Verifica la password Linux e la disponibilità dell’utente." : error.message;
+      let detail = error.message;
+      if (detail === "samba_restart_unavailable")
+        detail = "Samba non può riavviarsi. Verifica lo stato del volume e del servizio, poi riprova.";
+      else if (values?.identity === "linux" && detail === "revision_or_account_conflict")
+        detail = "Verifica la password Linux e la disponibilità dell’utente.";
       message.textContent = needsReload ? `${detail} Rileggi gli utenti prima di riprovare.` : detail;
       message.classList.add("settings-notice");
     } finally {

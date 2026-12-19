@@ -48,7 +48,7 @@ log="${0%/*}"/"$kind-log"
 case "$1" in
     config-active) if [ -e "$active" ]; then cat "$active"; else exit 3; fi ;;
     config-owns-peer-socket) [ "$kind" = rtorrent ] && [ -e "$active" ] && [ "$2" = 777 ] ;;
-    stop) printf 'stop\n' >> "$log"; rm "$active" ;;
+    stop|config-stop) printf 'stop\n' >> "$log"; rm "$active" ;;
     start)
         printf 'start %s\n' "$mode" >> "$log"
         if [ -e "${0%/*}/fail-next" ]; then
@@ -62,6 +62,8 @@ esac
     for name in ("revival-smb-read-only", "revival-smb-read-write", "revival-nfs-read-only",
                  "revival-nfs-read-write", "S53revival-rtorrent"):
         write(commands / name, "#!/bin/sh\nset -eu\n" + service, 0o700)
+    write(commands / "revival-raid-read-write",
+          '#!/bin/sh\n[ "$1" = status ] && [ ! -e "${0%/*}/restart-blocked" ]\n', 0o700)
 
     helper = root / "data-policy.sh"
     write(root / "uptime", "100.00 0.00\n")
@@ -164,8 +166,25 @@ esac
             call("nfs", "apply", target, succeed=False, expected=old["@native"])
             assert not (commands / "nfs-log").exists()
             assert (nfs_active.read_text() if nfs_active.exists() else None) == (mode + "\n" if mode else None)
-    nfs_active.unlink()
+    write(nfs_active, "read-write\n")
+    restart_blocked = commands / "restart-blocked"
+    write(restart_blocked, "check\n")
+    nfs_before = read("nfs")
+    nfs_live_change = nfs_both.replace("192.168.1.34", "192.168.1.35")
+    call("nfs", "apply", nfs_live_change, succeed=False)
+    assert read("nfs") == nfs_before and nfs_active.read_text() == "read-write\n"
+    assert not (commands / "nfs-log").exists()
+    call("nfs", "apply", nfs_both)
+    restart_blocked.unlink()
+    call("nfs", "apply", nfs_live_change)
+    assert (commands / "nfs-log").read_text() == "stop\nstart read-write\n"
+    (commands / "nfs-log").unlink()
+    write(restart_blocked, "check\n")
     call("nfs", "apply", nfs)
+    assert not nfs_active.exists() and not (state / "nfs-write-client").exists()
+    assert (commands / "nfs-log").read_text() == "stop\n"
+    (commands / "nfs-log").unlink()
+    restart_blocked.unlink()
     write(commands / "nfs-active", "read-only\n")
     call("nfs", "apply", nfs.replace("192.168.1.32", "192.168.1.33"))
     assert (commands / "nfs-log").read_text() == "stop\nstart read-only\n"
@@ -311,10 +330,21 @@ esac
     named.unlink()
     call("rtorrent", "validate", advanced)
     assert not named.exists()
+    write(restart_blocked, "check\n")
+    torrent_before = read("rtorrent")
+    call("rtorrent", "apply", torrent.replace("58990", "0"), succeed=False)
+    assert read("rtorrent") == torrent_before
+    assert (commands / "rtorrent-active").read_text() == "managed\n"
+    assert not (commands / "rtorrent-log").exists()
+    call("rtorrent", "apply", torrent)
+    restart_blocked.unlink()
     call("rtorrent", "apply", torrent.replace("58990", "0"))
     assert (commands / "rtorrent-log").read_text() == "stop\nstart managed\n"
+    write(restart_blocked, "check\n")
     call("rtorrent", "apply", torrent.replace("autostart\ttrue", "autostart\tfalse"))
     assert not (commands / "rtorrent-active").exists()
+    assert (commands / "rtorrent-log").read_text() == "stop\nstart managed\nstop\n"
+    restart_blocked.unlink()
     call("rtorrent", "apply", advanced)
     updated = read("rtorrent")
     assert updated["listen_port_end"] == "58994" and updated["bind_interface"] == "eth0"

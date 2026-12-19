@@ -34,6 +34,7 @@
     group_limit: "Sono esauriti gli identificatori disponibili per i gruppi.",
     last_admin: "Deve rimanere almeno un amministratore con password attiva.",
     samba_link_must_be_revoked: "Revoca prima l’accesso a Samba dalla pagina Utenti Samba.",
+    samba_restart_unavailable: "Samba non può riavviarsi. Verifica lo stato del volume e del servizio, poi riprova.",
     linked_password_unconfirmed: "Aggiornamento con Samba non confermato. Controlla lo stato e ripeti l’impostazione della password.",
     invalid_native_account_request: "Controlla il nome, la password o i membri del gruppo.",
     verified_state_or_lock_required: "La partizione di stato non è verificata o è in uso.",

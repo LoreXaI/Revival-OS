@@ -38,6 +38,7 @@
     samba_share_groups_changed: "L’elenco dei gruppi Linux è cambiato.",
     samba_share_directories_unavailable: "Una cartella della configurazione non è più disponibile.",
     samba_shares_unavailable: "La configurazione delle condivisioni non è disponibile.",
+    samba_restart_unavailable: "Samba non può riavviarsi. Verifica lo stato del volume e del servizio, poi riprova.",
     samba_share_change_reverted: "Il NAS ha ripristinato la configurazione precedente.",
     samba_share_rollback_unconfirmed: "Il ripristino della configurazione precedente non è confermato.",
     system_update_in_progress: "Attendi la conclusione dell’aggiornamento prima di salvare i permessi.",

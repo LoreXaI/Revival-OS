@@ -9,7 +9,13 @@ cfg_files='rtorrent-settings rtorrent-cesa rtorrent-autostart rtorrent-preferenc
 service=/etc/init.d/S53revival-rtorrent
 
 cfg_stop() {
-    if [ "$mode" = managed ]; then "$service" stop; fi
+    if [ "$mode" = managed ]; then
+        if [ "$autostart" = true ]; then
+            /usr/sbin/revival-raid-read-write status >/dev/null 2>&1 ||
+                { policy_error 'Il volume non consente il riavvio di rTorrent. Riprova quando torna disponibile.'; return 1; }
+        fi
+        "$service" stop
+    fi
 }
 
 cfg_restart_old() {
