@@ -1,0 +1,93 @@
+Subject: [PATCH] net: mv643xx_eth: bound recovery of outstanding RX holes
+
+At 64 consumed descriptors per poll, refilling 64 can carry old holes
+indefinitely. Add one 16-slot turn only for eligible debt at entry and
+charge allocation and DMA mapping failures against the same limit.
+Keep failed queues on the port retry deadline. Healthy queues can
+continue to refill in round-robin order until credit runs out.
+
+diff --git a/drivers/net/ethernet/marvell/mv643xx_eth.c b/drivers/net/ethernet/marvell/mv643xx_eth.c
+--- a/drivers/net/ethernet/marvell/mv643xx_eth.c
++++ b/drivers/net/ethernet/marvell/mv643xx_eth.c
+@@ -419,6 +419,7 @@
+ 	u8 next_txq;
+ 	u8 next_rxq;
+ 	u8 next_refill;
++	u8 refill_deferred;	/* Failed queues awaiting the port timer */
+ 	u8 work_link;
+ 	u8 work_tx;
+ 	u8 work_tx_end;
+@@ -2499,9 +2500,10 @@
+ static int mv643xx_eth_refill(struct mv643xx_eth_private *mp,
+ 			      struct mv643xx_poll_sample *sample, int credit)
+ {
+-	while (credit && mp->work_rx_refill) {
+-		int queue = mv643xx_eth_next_queue(mp->work_rx_refill,
+-						   &mp->next_refill);
++	u8 pending;
++
++	while (credit && (pending = mp->work_rx_refill & ~mp->refill_deferred)) {
++		int queue = mv643xx_eth_next_queue(pending, &mp->next_refill);
+ 		int limit = min(credit, MV643XX_POLL_QUANTUM);
+ 		int done = rxq_refill(mp->rxq + queue, limit);
+ 
+@@ -2509,12 +2511,14 @@
+ 		sample->refill_calls++;
+ 		credit -= done;
+ 		if (done < limit && (mp->work_rx_refill & BIT(queue))) {
+-			/* A short turn with holes means allocation or map
+-			 * failure. Only the timer may restart refill.
++			/* Charge the failed attempt. Share one deadline
++			 * without postponing retry or blocking other queues.
+ 			 */
++			credit--;
+ 			sample->refill_fail++;
+-			mod_timer(&mp->rx_oom, jiffies + HZ / 10);
+-			return 0;
++			if (!mp->refill_deferred)
++				mod_timer(&mp->rx_oom, jiffies + HZ / 10);
++			mp->refill_deferred |= BIT(queue);
+ 		}
+ 	}
+ 	return credit;
+@@ -2523,9 +2527,19 @@
+ static int mv643xx_eth_rx_poll(struct mv643xx_eth_private *mp,
+ 			       struct mv643xx_poll_sample *sample, int budget)
+ {
+-	int credit = timer_pending(&mp->rx_oom) ? 0 : MV643XX_REFILL_CREDIT;
++	int credit = MV643XX_REFILL_CREDIT;
+ 	int work_done = 0;
+ 
++	/* Only NAPI changes the mask while running. If the timer fires
++	 * during this poll, leave retry to the next positive-budget poll.
++	 */
++	if (!timer_pending(&mp->rx_oom))
++		mp->refill_deferred = 0;
++
++	/* Allow one additional turn for existing debt at full RX load. */
++	if (mp->work_rx_refill & ~mp->refill_deferred)
++		credit += MV643XX_POLL_QUANTUM;
++
+ 	/* Repair old holes first, then top up after every RX batch,
+ 	 * including the last one when RX used exactly its budget.
+ 	 */
+@@ -2547,7 +2561,8 @@
+ {
+ 	/* At exact budget defer completion to the next poll. */
+ 	return work_done == budget || mp->work_tx ||
+-	       (mp->work_rx_refill && !timer_pending(&mp->rx_oom));
++	       (mp->work_rx_refill & ~mp->refill_deferred) ||
++	       (mp->refill_deferred && !timer_pending(&mp->rx_oom));
+ }
+ 
+ static void mv643xx_eth_complete(struct mv643xx_eth_private *mp, int work_done)
+@@ -2779,7 +2794,8 @@
+ 
+ 	spin_lock_irq(&mp->irq_lock);
+ 	mp->port_up = true;
+-	if (mp->work_rx_refill)
++	mp->refill_deferred = mp->work_rx_refill;
++	if (mp->refill_deferred)
+ 		mod_timer(&mp->rx_oom, jiffies + (HZ / 10));
+ 	napi_enable(&mp->napi);
+ 	wrlp(mp, INT_MASK_EXT, INT_EXT_LINK_PHY | INT_EXT_TX);
