@@ -1,0 +1,157 @@
+{
+  "scope": "Offline only. Host fixtures use synthetic events. ARM builds and wrappers are not hardware results.",
+  "base_r4": "8e196b6",
+  "series_base": "9318ffc",
+  "eth03": "780c421",
+  "eth04": "f41fa6c",
+  "reproduction": "tools/ethernet/verify-lab.sh LINUX_ARCHIVE R4_LCD_KERNEL_DIR BASE_DTB NEW_DIR",
+  "sha256": {
+    "linux-6.12.119.tar.xz": "143b287965acb9e270095b95894e59e2eba306d7e1f6b260d4ba74fca70c0333",
+    "base.dtb": "efed24ce092603a520508613507ec0363709bd1fceeb000392086e7a745ba799",
+    "synthetic_lcd.dtb": "5149f1f9ebe725505d1b3e8a78b57f7bee2bdf67e4c91aff77fbc414ea5a9b79",
+    "r4_module_manifest": "56022e41194cac3b2056031199e6a55ddc5962c9ffcc674a4e976325eca07f37",
+    "sorted_vmlinux_exports": "92adb70c79181e8fbf4f7276677b19199b629e71c008a535335f4ddd674f5581",
+    "mv643xx-lab-builds.tsv": "263f3863f1e786f6b0131c317844676998e05278820b3db81aa4ad9854372cc4",
+    "series_files": {
+      "series": "bb0a91b7717e9a49a6ffcdf8b94280a51f3e645cde518059e60c4926f73601e6",
+      "0000-mv643xx-poll-statistics.patch": "69452a34b6eece7ea85842ec0023e00002dd67f90077d38c4f24382b888a5932",
+      "0001-mv643xx-separate-tx-reclaim-credit.patch": "e4f6affa3c7ea4caba2effb877e4488abb547ba8242c5812895f68477bfa23b9",
+      "0002-mv643xx-separate-rx-refill-credit.patch": "c0675bb8373d97c79e8c876eebdfc8de687dde65f758a903c2ed52df0b8f1582",
+      "0003-mv643xx-poll-cleanup.patch": "a4cdd4711ff81cbd21c43b5f9c0acf867fd250177283f762d278c8e7803202da",
+      "0004-mv643xx-recover-rx-refill.patch": "94ed05dbb3f0ada3115155e3f70994b50cbb2f6f735ea7ce89cb6eeead04a693"
+    }
+  },
+  "build": {
+    "ARCH": "arm",
+    "profile": "6.12.119-lcd-lab-revival-direct-services",
+    "compiler": "arm-linux-gcc.br_real (Buildroot 2021.11-12449-g1bef613319) 13.3.0",
+    "KBUILD_BUILD_TIMESTAMP": "Mon Nov 30 16:28:36 CET 2026",
+    "KBUILD_BUILD_HOST": "lab",
+    "KBUILD_BUILD_USER": "revival",
+    "KBUILD_BUILD_VERSION": 1,
+    "W": 1,
+    "jobs": 6,
+    "HZ": 100,
+    "MV643XX_ETH": "y",
+    "Kconfig_delta": "MV643XX_ETH_POLL_STATS only, enabled in -on rows",
+    "matrix_rows": 11,
+    "previous_rows_matching": 7,
+    "driver_warnings": 0,
+    "stock_other_warnings": 20,
+    "checkpatch_errors": 0,
+    "checkpatch_warnings": 0,
+    "equal_export_rows": 6301,
+    "depmod_diagnostics": 0,
+    "eth04_netpoll_object_only_sha256": {
+      "off": {
+        ".config": "d86110691e94e6bee2d37c7ed9e14a764f082894906d6b802c94d38050d8105e",
+        "drivers/net/ethernet/marvell/mv643xx_eth.o": "44a8b8b4a1a45a67b8a32d6dd258960b822cebc5c73dec61a257a8341238b129"
+      },
+      "on": {
+        ".config": "6bb5afacee953936091d06f7b5990ad4c585617bcd6df99feeb8f9356f9ca073",
+        "drivers/net/ethernet/marvell/mv643xx_eth.o": "6f7cfbfa333345a832aaf782583203cf1f60646ffee1f0d75839ddd7156d6411"
+      }
+    },
+    "synthetic_wrapper_checks": [
+      "header and payload CRC",
+      "DTB alignment",
+      "decompressor workspace",
+      "static RAM intervals"
+    ],
+    "scope_limit": "No boot, module load, installed rescue or runtime MAC verification."
+  },
+  "host": {
+    "compiler": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+    "architecture": "x86_64",
+    "sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "eth00_accounting": "pass",
+    "poll_stages": [
+      "eth01",
+      "eth02",
+      "eth03",
+      "eth04"
+    ],
+    "diagnostic_modes": [
+      0,
+      1
+    ],
+    "workloads_per_stage_and_mode": 9504,
+    "cursor_checks_per_stage_and_mode": 2295,
+    "eth02_equals_eth03_trace_sha256": {
+      "off": "33446b74058ef5241f608df4262042dd4df1c64ac9a73708343be7e088a01d38",
+      "on": "a841e40751fd3f08f7a31fae8e49ad7d231f84d6edba509137bf34043503e68f"
+    },
+    "refill_cases_per_stage": 33927,
+    "directed_checks": [
+      "zero and exact budget",
+      "IRQ rearm and refusal",
+      "link down",
+      "one failed queue among eight",
+      "all allocation attempts fail",
+      "timer expiry during poll",
+      "active retry at stop and reopen",
+      "partial 13-slot refill turn at budget one"
+    ],
+    "paired_sustained_rx": {
+      "queues": 1,
+      "ring_slots": 128,
+      "initial_holes": 64,
+      "consumed_rx_per_poll": 64,
+      "remaining_holes": {
+        "eth02": [
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64
+        ],
+        "eth03": [
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64,
+          64
+        ],
+        "eth04": [
+          48,
+          32,
+          16,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "eth04_minus_eth03_holes": [
+        -16,
+        -32,
+        -48,
+        -64,
+        -64,
+        -64,
+        -64,
+        -64
+      ],
+      "eth04_extra_attempts_per_poll": [
+        16,
+        16,
+        16,
+        16,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}
