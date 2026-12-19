@@ -18,6 +18,18 @@ La correzione registra nel clone se l’inizio è stato contabilizzato. Al compl
 
 La matrice combina letture e scritture, completamenti con successo e con errore, contabilità abilitata e disabilitata, commutazione della configurazione durante l’I/O e inizio al tick precedente lo zero, allo zero o al tick successivo. Il completamento avviene due tick dopo l’inizio. In tutte le varianti originali i soli avvii contabilizzati al tick zero lasciano una richiesta residua. Il contatore resta a uno dopo un successivo bio bilanciato. Per gli avvii prima del wrap la durata resta di due tick. Lo stato di errore e le notifiche sono corretti in tutti i casi. [Matrice delle 576 esecuzioni](storage-concurrency-data/md-clone-accounting-arm926.tsv)
 
+## Riscontro con kernel ARM926 completo
+
+Due avvii per ciascuna variante 6.12.119 hanno eseguito 20.480 letture dirette da 4 KiB su un RAID1 ext4 montato in sola lettura. Un clock virtuale accelerato ha portato il guest vicino ai 300 secondi, riferiti a uptime e interrupt del timer. La contabilità era abilitata sull’array e sui due membri. Il check MD era inattivo.
+
+| Configurazione | I/O residui dopo la quiete, repliche 1 e 2 | Letture contabilizzate, repliche 1 e 2 |
+| --- | --- | --- |
+| Originale | 85, 75 | 20.395, 20.405 |
+| Sola correzione contabile | 0, 0 | 20.480, 20.480 |
+| Correzione contabile con profondità 4 | 0, 0 | 20.480, 20.480 |
+
+Tutte le letture si sono concluse. I due membri hanno registrato complessivamente 163.840 settori letti in ciascun avvio. Il digest dei dati e il controllo ext4 sono riusciti anche con il contatore MD rimasto positivo sulla base. Il clock accelerato rende la prova adatta alla riproduzione, con misure di prestazione raccolte a parte usando clock normale. [Prove wrap](storage-concurrency-data/arm926-accounting-wrap.tsv) · [Campioni](storage-concurrency-data/arm926-accounting-wrap-samples.tsv) · [Artefatti](storage-concurrency-data/arm926-accounting-inputs.tsv)
+
 ## Riproduzione e perimetro
 
 La [fixture Python](tools/check_md_clone_accounting.py) estrae le funzioni MD e block dal sorgente specificato e compila con GCC per ARMv5TE. Esegue le funzioni con QEMU in modalità utente, CPU ARM926 ed emulazione di tick, contatori e bio. Il percorso reshape esercita la notifica di completamento. Con `--arch x86_64` la fixture LP64 nativa inietta esplicitamente il timestamp zero e riproduce 16/96 saldi errati su mainline originale e 0/96 con il diff finale.
