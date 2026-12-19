@@ -242,12 +242,15 @@ def manifest(batch, sha, *, synthetic=False):
 
 
 PAUSE = '58028b871fb2ea6e31b35e555a98cabd9bc53980195f5840c8f7d0acd1012199'
+REPLICA = '385e6992809360cf0baa6ccb1cc362e591700e56e594c24b975a8f876b5a8fc3'
 RUNNERS = {
     'pause-01': PAUSE, 'pause-02': PAUSE,
     'threshold-01': 'ffe39ffb3e09e1a007ee050fa8a68769bd0f0859d3fbe8422c4ba456bdf12a4a',
-    'validation-01': '224357be583b36d49557fa53a3da2e70438e4ebc7198ac77d91695589affa270',
+    'rx-01': '6ecd0fba74f64c014bf4293e82bee5a11776b54c5d4fc470f0e6d5cf12047550',
+    'threshold-replicate-01': REPLICA, 'validation-01': REPLICA,
 }
-SESSIONS = {'pause-01': 1, 'pause-02': 1, 'threshold-01': 2, 'validation-01': 3}
+SESSIONS = {'pause-01': 1, 'pause-02': 1, 'threshold-01': 2,
+            'validation-01': 3, 'rx-01': 4, 'threshold-replicate-01': 5}
 GUARD = '9cc02c5bc0c6ea14bcc00c8c8e5138145b23cef09dea207d0185e67078460996'
 DTB = 'd0f1a865bbe99b5a4d41a97827a1626229eb04851b00c481af2d8aea114488bb'
 SMB_ERRORS = {'protocol_timeout': 'timeout', 'interrupted': 'incomplete', 'client_error': 'error',
@@ -264,12 +267,18 @@ STOPS = {
 }
 
 
-def bench_manifest(batch, samba_sha):
-    check(batch in RUNNERS and re.fullmatch('[a-f0-9]{40}', samba_sha), 'unknown batch or SHA')
+def bench_manifest(batch, source_sha):
+    check(batch in RUNNERS and re.fullmatch('[a-f0-9]{40}', source_sha), 'unknown batch or SHA')
     m = manifest(batch, ETH)
     m.update(dtb_sha=DTB, profile=batch, guard_version=GUARD, runner_sha256=RUNNERS[batch],
-             samba_sha=samba_sha, missing_reason={}, build_source='kernel_notes',
+             missing_reason={}, build_source='kernel_notes',
              clocksource='orion_clocksource', percentile_method='nearest_rank')
+    if batch == 'rx-01':
+        del m['percentile_method']
+        m.update(application_protocol='ssh', ethernet_sha=source_sha,
+                 dashboard_summary='median_and_maximum')
+    else:
+        m.update(samba_sha=source_sha)
     if batch != 'pause-01':
         m.update(snapshot_version=1, fit_allowed=False,
                  validation_only=batch == 'validation-01')
@@ -285,6 +294,11 @@ def bench_manifest(batch, samba_sha):
     return m
 
 
+SSH_NUMERIC = ('planned_rx_bytes', 'planned_tx_bytes', 'application_rx_bytes',
+               'application_tx_bytes', 'transfer_ns', 'dashboard_median_ns', 'dashboard_max_ns')
+SSH_ABSENT = ('smb_bytes smb_verified_bytes nfs_bytes nfs_verified_bytes read_max_bytes '
+              'read_actual_bytes smb_max_pause_ns smb_status smb_post_cutoff_bytes '
+              'negotiated_read_bytes pending_requests first_read_ns max_read_gap_ns provider').split()
 CASE_FIELDS = (
     'counter_busy_ns counter_first_span_ns counter_last_span_ns '
     'eth_first_send_ns eth_first_reply_ns eth_last_send_ns eth_last_reply_ns '
@@ -338,11 +352,19 @@ def window(ref, src, synthetic=False):
                                       port='unknown'))
     if synthetic:
         return reasons(row, 'synthetic')
+    if src.get('application_protocol') == 'ssh':
+        row.update(application_protocol='ssh', direction=src['direction'], percentile_method=None)
+        row.update({name: src.get(name) for name in SSH_NUMERIC})
     cpu_unusable = src.get('counter_busy_ns') is not None and row['cpu_ns'] is None
-    return reasons(row, provider='no_per_pdu_attribution',
+    reasons(row, provider='no_per_pdu_attribution',
                    worker_cpu_ns='no_worker_coverage',
                    cpu_ns='ticks_exceed_interval' if cpu_unusable else 'not_measured',
                    nfs_offer_Bps='uncapped' if offer == 0 else 'not_measured')
+    if row.get('application_protocol') == 'ssh':
+        row['missing_reason'].update(dict.fromkeys(SSH_ABSENT, 'not_applicable'))
+        row['missing_reason'].update(dict.fromkeys(
+            ('percentile_method', 'dashboard_p95_ns', 'dashboard_p99_ns'), 'short_window'))
+    return row
 
 
 def flow(ref, protocol, data):
@@ -409,7 +431,7 @@ def fields(row, fixed, numeric):
             check(type(row[key]) is bool, 'expected a boolean')
     allowed = {'not_measured', 'no_per_pdu_attribution', 'uncapped', 'no_pair', 'ambiguous',
                'socket_replaced', 'counter_regression', 'missing_tcp_counters',
-               'ticks_exceed_interval', 'no_worker_coverage'}
+               'ticks_exceed_interval', 'no_worker_coverage', 'not_applicable', 'short_window'}
     missing = {key for key, value in row.items() if value is None and key != 'stop_reason'}
     check(set(row['missing_reason']) == missing
           and set(row['missing_reason'].values()) <= allowed, 'invalid missing reason')
@@ -428,9 +450,20 @@ def interval(row, prefix=''):
 REF = ('session_id', 'run_id', 'window_id')
 
 
-def validate_window(w, acquired, extended=False):
+def validate_window(w, acquired, extended=False, ssh=False):
     extras = CASE_FIELDS if acquired else ()
     case_text = ('smb_status', 'percentile_method') if acquired else ()
+    if ssh:
+        case_text += ('application_protocol', 'direction')
+        extras = [*extras, *SSH_NUMERIC]
+        check(w['application_protocol'] == 'ssh' and w['direction'] in ('rx', 'bidir'),
+              'unexpected SSH transfer')
+        check(w['dashboard_p95_ns'] is None and w['dashboard_p99_ns'] is None,
+              'unexpected SSH percentile')
+        if w['dashboard_count']:
+            check(w['dashboard_median_ns'] <= w['dashboard_max_ns'], 'SSH dashboard')
+        check(all(w[key] is None for key in SSH_ABSENT) and w['nfs_offer_Bps'] == 0,
+              'misattributed SMB or NFS bytes')
     if extended:
         case_text += k5_snapshots.EXTENSIONS
     fields(w, (*REF, *case_text, 'pair_id', 'status', 'stop_reason', 'irq', 'md_state', 'provider',
@@ -463,13 +496,19 @@ def validate_window(w, acquired, extended=False):
     app_ns = interval(w)
     counter_ns = interval(w, 'counter_')
     if acquired:
-        check(w['percentile_method'] == 'nearest_rank', 'dashboard method')
+        check(w['percentile_method'] == (None if ssh else 'nearest_rank'), 'dashboard method')
         check(w['worker_cpu_ns'] is None, 'unobserved attribution')
         check(w['smb_status'] in SMB_STATES | {None}, 'unrecognized transport status')
-    if acquired and w['status'] == 'success':
+    if ssh and w['status'] == 'success':
+        check(w['application_rx_bytes'] == w['planned_rx_bytes'] > 0
+              and w['application_tx_bytes'] == w['planned_tx_bytes']
+              and (w['application_tx_bytes'] > 0) == (w['direction'] == 'bidir'),
+              'SSH transfer length mismatch')
+    if acquired and not ssh and w['status'] == 'success':
         check(w['smb_status'] in ('complete', 'bench_cutoff'), 'SMB process status')
         check(w['smb_bytes'] == w['smb_verified_bytes'] and w['nfs_bytes'] == w['nfs_verified_bytes']
               and w['smb_bytes'] and w['nfs_bytes'] is not None, 'unverified useful bytes')
+    if acquired and w['status'] == 'success':
         check(app_ns and counter_ns and w['irq'] and w['coverage_ns'] == w['useful_ns']
               and w['integrity'] is True and scopes == {'md', 'member0', 'member1'},
               'incomplete coverage')
@@ -478,7 +517,7 @@ def validate_window(w, acquired, extended=False):
               and w['eth_first_uptime_ns'] < w['eth_last_uptime_ns'], 'Ethernet interval')
         check(w['counter_busy_ns'] == w['cpu_ns'] or
               (w['counter_busy_ns'] > counter_ns and w['cpu_ns'] is None), 'CPU ticks')
-        check(w['nfs_offer_Bps'] != 0 or w['nfs_bytes'] == 0, 'SMB-only with NFS traffic')
+        check(ssh or w['nfs_offer_Bps'] != 0 or w['nfs_bytes'] == 0, 'SMB-only with NFS traffic')
     if w['cpu_ns'] is not None:
         check(counter_ns and (w['softirq_ns'] or 0) <= w['cpu_ns'] <= counter_ns, 'CPU time')
     if w['useful_ns'] is not None:
@@ -498,13 +537,15 @@ def validate(directory):
         check(encode([content, tables]) == encode(synthetic()), 'unexpected modeled data')
         return m, tables
     acquired = m['batch_id'] in RUNNERS
-    expected = (bench_manifest(m['batch_id'], m['samba_sha']) if acquired
+    ssh = m['batch_id'] == 'rx-01'
+    expected = (bench_manifest(m['batch_id'], m['ethernet_sha' if ssh else 'samba_sha']) if acquired
                 else manifest('historical-01', ETH))
     check(encode(content) == encode(expected), 'unexpected profile')
     check(set(tables) == {'windows', 'tcp'}, 'poll sample without timing probe')
+    check(not ssh or not tables['tcp'], 'unobserved SSH sockets')
     windows, flows = set(), set()
     for w in tables['windows']:
-        validate_window(w, acquired, 'snapshot_version' in m)
+        validate_window(w, acquired, 'snapshot_version' in m, ssh)
         if acquired:
             check(w['session_id'] == f"s{SESSIONS[m['batch_id']]}", 'wrong physical session')
         ref = tuple(w[k] for k in REF)

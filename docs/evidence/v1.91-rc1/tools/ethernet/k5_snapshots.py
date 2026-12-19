@@ -79,7 +79,7 @@ def observed(phase, events, case):
             nas_ns = event['nas_uptime_cs'] * 10**7
         markers.append(optional(dict(
             ordinal=index, marker=name if name in MARKERS else 'other',
-            client_ns=stamp(event.get('client_s')), send_ns=stamp(event.get('host_send_s')),
+            client_ns=event.get('client_ns', stamp(event.get('client_s'))), send_ns=stamp(event.get('host_send_s')),
             nas_ns=nas_ns, rc=event.get('rc'))))
     initial = optional(dict(
         cold_start=phase.get('cold_start'), warm_verified=phase.get('warm_verified'),

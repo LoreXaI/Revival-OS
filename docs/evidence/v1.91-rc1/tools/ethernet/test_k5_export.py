@@ -4,6 +4,7 @@ import tempfile
 import unittest
 
 import k5_cases as cases
+import k5_rx
 import k5_export as k
 
 
@@ -119,6 +120,46 @@ class NewCases(unittest.TestCase):
 
 
 class Snapshots(unittest.TestCase):
+    def test_frozen_plan(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            meta = dict(block='pause', irq_vector=30, plan=cases.HOLDOUT,
+                        kernel_notes_sha256=k.C2_NOTES)
+            (directory / 'run.json').write_bytes(k.encode(meta))
+            with self.assertRaises(ValueError):
+                cases.check_run('validation-01', directory)
+            meta.update(block='validation', plan=cases.HOLDOUT[::-1])
+            (directory / 'run.json').write_bytes(k.encode(meta))
+            with self.assertRaises(ValueError):
+                cases.check_run('validation-01', directory)
+            meta.update(plan=cases.HOLDOUT)
+            (directory / 'run.json').write_bytes(k.encode(meta))
+            self.assertEqual(len(cases.check_run('validation-01', directory)), 4)
+
+    def test_ssh(self):
+        src = dict(mode='bidir', planned_rx_bytes=10, planned_tx_bytes=10,
+                   status='incomplete', start_ns=100, ignored='private',
+                   dashboard=[{'ms': 1}, {'error': 'private'}, {'ms': 4}])
+        with self.assertRaises(ValueError):
+            k5_rx.transfer(src, [])
+        row = k5_rx.transfer(src, [], 'guard_stop')
+        data = k.physical([row])
+        w = data['windows'][0]
+        self.assertNotIn(b'private', k.encode(data))
+        self.assertEqual(w['application_protocol'], 'ssh')
+        self.assertEqual(w['dashboard_median_ns'], 2_500_000)
+        self.assertEqual(w['dashboard_max_ns'], 4_000_000)
+        self.assertEqual(w['dashboard_errors'], 1)
+        self.assertIsNone(w['dashboard_p99_ns'])
+        self.assertIsNone(w['smb_bytes'])
+        self.assertIsNone(w['nfs_bytes'])
+        self.assertEqual(w['missing_reason']['smb_bytes'], 'not_applicable')
+        with tempfile.TemporaryDirectory() as tmp:
+            k.write(Path(tmp) / 'rx', k.bench_manifest('rx-01', k.ETH), data)
+            w['smb_bytes'] = 1
+            with self.assertRaises(ValueError):
+                k.write(Path(tmp) / 'bad', k.bench_manifest('rx-01', k.ETH), data)
+
     def test_revision(self):
         packages = k.EVIDENCE / 'k5-exchange'
         _, old = k.validate(packages / 'pause-01')

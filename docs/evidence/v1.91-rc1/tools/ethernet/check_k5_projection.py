@@ -27,7 +27,7 @@ def verify(path):
         for vector, value in (w['irq'] or {}).items():
             check(row['raw_deltas'].get('irq_' + vector) == value, 'lost IRQ vector')
         check(row['sample_counts'].get('dashboard') == w['dashboard_count'], 'dashboard count')
-        check(row['percentile_method'] == 'nearest_rank', 'dashboard method')
+        check(row['percentile_method'] == w['percentile_method'], 'dashboard method')
         for metric in ('dashboard_p95_ns', 'dashboard_p99_ns'):
             check(row['metrics'].get(metric) == w[metric], 'dashboard percentile lost')
         check('cpu_ms_MiB' not in row['metrics'], 'unexpected cross-clock ratio')

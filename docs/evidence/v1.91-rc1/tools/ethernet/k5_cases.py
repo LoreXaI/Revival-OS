@@ -47,14 +47,14 @@ def endpoints(phase, events):
         result[f'eth_{prefix}_uptime_ns'] = k.count(sample['nas_uptime_cs']) * 10**7
         result[f'counter_{prefix}_span_ns'] = k.seconds(snapshot['uptime_end'] - snapshot['uptime'])
     result['md_read_sectors'] = k.delta(before['array_stat'][2], after['array_stat'][2])
-    k.check(result['md_read_sectors'] == phase['md_read_sectors']
+    k.check(result['md_read_sectors'] == phase.get('md_read_sectors', result['md_read_sectors'])
             and before['array_diskseq'] == after['array_diskseq'], 'MD snapshots')
     members = []
-    for a, b, sectors in zip(before['members'], after['members'],
-                             phase['member_read_sectors'], strict=True):
-        k.check(a['diskseq'] == b['diskseq'] and a['name'] == b['name']
-                and k.delta(a['stat'][2], b['stat'][2]) == sectors, 'changed member')
-        members.append(dict(sectors=sectors))
+    for a, b in zip(before['members'], after['members'], strict=True):
+        k.check(a['diskseq'] == b['diskseq'] and a['name'] == b['name'], 'changed member')
+        members.append(dict(sectors=k.delta(a['stat'][2], b['stat'][2])))
+    if 'member_read_sectors' in phase:
+        k.check([m['sectors'] for m in members] == phase['member_read_sectors'], 'member reads')
     k.check(len(members) == 2, 'unexpected array')
     result['members'] = members
     return result
@@ -165,9 +165,36 @@ def record(directory, session, stop=None, extended=False):
     return row
 
 
+HOLDOUT = [[256*1024, 8, 1, 60], [8*k.MIB, 8, 1, 60],
+           [8*k.MIB, 0, 1, 60], [256*1024, 0, 1, 60]]
+
+
+def check_run(profile, source):
+    meta = metadata(source / 'run.json')
+    k.check(meta['block'] == profile.rsplit('-', 1)[0] and meta['irq_vector'] == 30
+            and meta['kernel_notes_sha256'] == k.C2_NOTES, 'wrong block or device profile')
+    if profile == 'validation-01':
+        k.check(meta['plan'] == HOLDOUT, 'prospective plan changed')
+    return meta['plan']
+
+
+def check_holdout(rows):
+    # All four sessions use the same monotonic client and NAS boot.
+    if len(rows) < len(HOLDOUT):
+        k.check(rows and rows[-1]['status'] != 'success', 'missing holdout attempts')
+    for batch in ('pause-02', 'threshold-01', 'threshold-replicate-01', 'rx-01'):
+        _, prior = k.validate(k.EVIDENCE / 'k5-exchange' / batch)
+        for key in ('end_ns', 'counter_end_ns'):
+            bounds = [w[key] for w in prior['windows'] if w[key] is not None]
+            starts = [w[key.replace('end', 'start')] for w in rows
+                      if w.get(key.replace('end', 'start')) is not None]
+            if bounds and starts:
+                k.check(max(bounds) <= min(starts), 'overlapping holdout and prior data')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('profile', choices=k.RUNNERS)
+    parser.add_argument('profile', choices=sorted(set(k.RUNNERS) - {'rx-01'}))
     parser.add_argument('source', type=Path)
     parser.add_argument('destination', type=Path)
     parser.add_argument('--samba-sha', required=True)
@@ -175,15 +202,22 @@ def main():
     args = parser.parse_args()
     stops = k.unique((int(idx), reason) for idx, reason in args.stop)
     k.check(set(stops.values()) <= set(k.STOPS), 'unknown stop reason')
+    plan = check_run(args.profile, args.source)
     cases = sorted(args.source.glob('case-*'))
     rows = []
     for idx, case in enumerate(cases, 1):
         k.check(case.name == f'case-{idx:02d}', 'missing case or noncanonical case name')
+        meta = metadata(case / 'case.json')
+        k.check(idx <= len(plan) and plan[idx - 1] == [
+            meta['read_max_bytes'], meta['nfs_offer'], meta['pair'], meta['seconds']]
+            and meta['pair'] == meta['replica'], 'unexpected case or order')
         row = record(case, k.SESSIONS[args.profile], stops.pop(idx, None),
                      extended=args.profile != 'pause-01')
         k.check(row['window'] == idx, 'case number mismatch')
         rows.append(row)
     k.check(not stops, 'stop for unknown case')
+    if args.profile == 'validation-01':
+        check_holdout(rows)
     k.write(args.destination, k.bench_manifest(args.profile, args.samba_sha), k.physical(rows))
 
 

@@ -14,6 +14,14 @@ In `r1-3` erano già residenti 399 pagine NFS su 196.608. Le altre tredici fines
 
 Nel caso `r1-10` i tick indicano 63,180 s di CPU su un intervallo stimato di 63,155 s. Le due istantanee hanno ampiezza 100 e 110 ms. Il valore resta in `counter_busy_ns`, con `cpu_ns` nullo e motivo `ticks_exceed_interval`.
 
+## Blocco soglie
+
+[threshold-01](threshold-01/manifest.json) · [Risultati Samba](https://github.com/LoreXaI/Revival-OS/blob/ae2b47e6cb6abc49f2306351bc0dcc47e77dab10/docs/evidence/v1.91-rc1/smb-k5-physical.md) · [Riduzioni](https://github.com/LoreXaI/Revival-OS/blob/ae2b47e6cb6abc49f2306351bc0dcc47e77dab10/docs/evidence/v1.91-rc1/smb-server-data/k5-physical/threshold.tsv) · [Messaggi osservati in GET separati](https://github.com/LoreXaI/Revival-OS/blob/ae2b47e6cb6abc49f2306351bc0dcc47e77dab10/docs/evidence/v1.91-rc1/smb-server-data/k5-physical/threshold-wire.json)
+
+Tre finestre SMB esclusive e tre miste con NFS libero, tutte a cache fredda. Sono disponibili sei coppie TCP e 87 campioni dashboard validi. In `r2-4` il contatore netdev `tx_bytes` diminuisce. Anche qui i dati pubblicati si limitano alle letture puntuali.
+
+I tre GET supplementari da 16 MiB sono distinti dalle misure temporizzate. Il confronto con la riduzione Samba conferma istogrammi e residui. Sottraendo 80 B per messaggio si ricostruiscono esattamente i byte verificati in ciascun GET. Le dimensioni osservate lasciano aperta l'identità del provider. SHA-256 della riduzione degli istogrammi `3984afb80a9e71a8721044f108551a5aca7e9619494e03e77ef42d9d98317ca5`.
+
 ## Fixture ETH-T0
 
 [eth-t0-model-01](eth-t0-model-01/manifest.json) contiene **otto poll inventati**. La fonte è la [fixture del decodificatore](https://github.com/LoreXaI/Revival-OS/blob/35fd328f47e91cc4a025f7d33ac393b4cdebc062/docs/evidence/v1.91-rc1/tools/ethernet/eth-t0/synthetic.jsonl). Escludere questo pacchetto da taratura e stime fisiche. Il riepilogo è la somma degli otto esempi, incluso un poll a budget zero. Il budget 64 della finestra è quello nominale. Il secondo esempio conserva la scrittura dopo un esito negativo di completamento.
@@ -62,7 +70,7 @@ python3 -B "$K" validate "$OUT/pause-02"
 PYTHONPATH="$OUT/sim" python3 -B "$E/tools/ethernet/check_k5_projection.py" "$OUT/pause-02"
 ```
 
-Il [controllo di proiezione](../tools/ethernet/check_k5_projection.py) verifica che il dataset v1 conservi esito, motivo di arresto, copertura e campioni della dashboard con metodo e percentili originali. Il campo `percentile_method` è presente su ogni finestra di fase 5. Nel test storico la fonte non indica il metodo completo e i percentili restano disponibili soltanto nel pacchetto K5.
+Il [controllo di proiezione](../tools/ethernet/check_k5_projection.py) verifica che il dataset v1 conservi esito, motivo di arresto, copertura e campioni della dashboard con metodo e percentili originali. Il campo `percentile_method` indica il metodo su ogni finestra SMB di fase 5. Nel test storico la fonte non indica il metodo completo e i percentili restano disponibili soltanto nel pacchetto K5.
 
 Per una fase interrotta prima della chiusura del record serve il motivo dal registro, per esempio `--stop 3 irq_limit`. Se il registro non permette di stabilire la causa, `--stop 3 cause_unavailable` registra una finestra incompleta con questa limitazione. Una fase ancora aperta senza indicazione di arresto blocca l'esportazione. Il motivo esplicito ha precedenza e `smb_status` conserva separatamente l'esito del processo. Lo stato `success` richiede i digest dei byte utili e ammette una copia censurata al termine programmato. I byte aggiuntivi nel file locale sono in `smb_post_cutoff_bytes`. Un timeout resta tale anche quando il digest del prefisso ricevuto è valido.
 
@@ -93,3 +101,19 @@ I pacchetti a partire da `pause-02` aggiungono cinque campi a ogni riga di `wind
 Gli ordinali partono da zero e preservano l'ordine di registrazione. Il marker `end` può essere scritto dopo il secondo `ethernet-endpoint` pur riportando un tempo precedente. Ordinare i campioni temporizzati per `client_ns` per ricostruire la sequenza sul client. `send_ns` usa lo stesso clock. `nas_ns` proviene dall'uptime NAS. Non si convertono questi orologi in UTC. Le chiusure prive di tempo e le letture parziali mantengono i campi nulli con motivo.
 
 `cpu_ticks` conserva la sequenza aggregata di `/proc/stat` in tick, nell'ordine utente, nice, sistema, idle, iowait, IRQ, softirq, steal e, se presenti, guest e guest_nice. Gli IRQ sono cumulativi per vettore Linux. I settori di lettura e scrittura sono da 512 B e restano separati per livello. Le letture Ethernet includono i soli campi consentiti di netdev, MAC e C0 base. `unhandled` è un valore puntuale. Un valore cumulativo non nullo di refill falliti all'avvio della prova non implica nuovi errori. Il validatore ricostruisce i delta pubblicati, le durate CPU, gli estremi temporali e il riferimento alla finestra. Non calcola variazioni dei contatori soggetti a regressioni non spiegate.
+
+### Distinzione delle sessioni
+
+| Sessione | Profilo | Scopo e vincoli |
+|---|---|---|
+| s1 | `pause-02` | Revisione del confronto principale, sostituisce `pause-01` |
+| s2 | `threshold-01` | 96, 120 e 128 KiB. I GET aggiuntivi per le dimensioni CCM hanno una sonda separata, identificata nel manifest |
+| s5 | `threshold-replicate-01` | Coppie di controllo 120 e 128 KiB, ordine AB poi BA, NFS libero |
+| s4 | `rx-01` | Copertura RX e bidirezionale indipendente con trasferimenti SSH |
+| s3 | `validation-01` | Riserva prospettica, esclusa da stima e selezione del modello |
+
+Gli ordinali di sessione identificano il blocco e non indicano l'ordine di esecuzione. Il lettore B2 verifica il nome del blocco e la corrispondenza del piano con i singoli casi. Per la riserva controlla anche la sequenza fissata prima delle prove e l'assenza di sovrapposizioni con le sessioni precedenti sia sul client sia sul NAS. L'ordine previsto è 256 KiB poi 8 MiB con NFS limitato, 8 MiB poi 256 KiB con NFS libero. [Modello congelato](https://github.com/LoreXaI/Revival-OS/tree/85fcc996e4d66e0a69399f6d064ca707acbd8c66/tools/kirkwood-sim) · [Protocollo di verifica](https://github.com/LoreXaI/Revival-OS/blob/1c57c802b7aef9337de46d08c19802807d19fdae/tools/kirkwood-sim/HOLDOUT.md)
+
+Il [lettore RX](../tools/ethernet/k5_rx.py) usa come riferimento `ethernet_sha` e identifica il protocollo con `application_protocol=ssh`. Le direzioni sono viste dal NAS. `planned_rx_bytes` e `planned_tx_bytes` identificano le quantità previste, `application_rx_bytes` e `application_tx_bytes` quelle trasferite. `transfer_ns` segue il timer interno del trasferimento, mentre gli estremi osservati delimitano l'operazione sul client. I marker del client provengono dai tempi espliciti del record di trasferimento, affiancati dalle due letture Ethernet. Le quantità SMB e NFS rimangono nulle con motivo `not_applicable`. Il valore zero di `nfs_offer_Bps` indica assenza del generatore NFS. Sulle brevi prove SSH la dashboard riporta numerosità, errori, mediana e massimo, con p95 e p99 nulli. Il flusso TCP di laboratorio SMB/NFS non è campionato su SSH.
+
+La [proiezione v1 verificata](https://github.com/LoreXaI/Revival-OS/blob/2655d80febe4cf5ee96dab98f1dac6f8235f7ab0/tools/kirkwood-sim/adapters/import_k5.py) mantiene i contatori di base e la provenienza. Per tempi e byte SSH, cache, estremi cumulativi e cronologia si consulta direttamente `windows.jsonl`. Il controllo locale ricalcola i delta dagli estremi originali. La validazione lato simulatore verifica anche le chiavi e la proiezione delle finestre.
