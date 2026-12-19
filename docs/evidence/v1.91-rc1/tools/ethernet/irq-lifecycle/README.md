@@ -96,3 +96,35 @@ I passaggi seguenti costituiscono una scomposizione da verificare separatamente.
 Per C0–C3 il controllo deve confrontare estratti e tracce della sequenza IRQ con r4. Cambiamenti nel lavoro effettivo del poll possono cambiare la cadenza dei riarmi, che va misurata separatamente dall'ordine delle operazioni.
 
 Il caso `missed-completion-refused` esercita i poll effettivi r4/A/B contro il ritorno condizionale del modello NAPI. Tutti consegnano un RX in due poll. r4 riabilita MAIN una volta dopo `false`, A e B zero volte. Il caso è separato dagli esperimenti sulla propagazione del controller. [Audit del completamento NAPI, misura IRQ, BQL e page pool](napi-audit.md)
+
+## Progresso intorno al completamento e al riarmo
+
+[check-progress.py](check-progress.py) e [progress.c](progress.c) riusano le estrazioni del driver, il controller Orion, il core IRQ e il modello di propagazione della prova precedente. Il runner crea nella directory temporanea una variante del simulatore che consente una seconda generazione degli eventi. Il comando usa gli stessi alberi sorgente della prova di propagazione e compila solo programmi host con ASan e UBSan.
+
+```sh
+python3 -B "$REVIVAL_REPO/docs/evidence/v1.91-rc1/tools/ethernet/irq-lifecycle/check-progress.py" \
+  --core-tree "$TREE_R4" --r4 "$TREE_R4/$driver" \
+  --a "$TREE_A/$driver" --b "$TREE_B/$driver" > progress.csv
+```
+
+Per ciascuna delle 192 configurazioni di propagazione si incrociano le sette combinazioni non vuote di RX, TX e link iniziali con le sette combinazioni successive. La coda sintetica riutilizza un tipo di evento solo dopo aver verificato il servizio della prima generazione. Si verifica il conteggio consegnato per tipo, anche se le due bitmap sono identiche. Questa prova non rappresenta due descrittori dello stesso tipo contemporaneamente pendenti.
+
+Il secondo gruppo arriva durante il completamento NAPI simulato (`complete`), al momento della scrittura di riarmo MAIN (`main`), durante la scrittura EXT di B (`ext`) oppure al ritorno del poll dopo il completamento accettato (`after-poll`). La visibilità effettiva delle maschere segue ancora i ritardi della configurazione. Il primo completamento può ricevere un `MISSED` forzato. Eventuali richieste di schedulazione mentre NAPI è occupata possono produrre altri rifiuti. `late_on_refusal` distingue le iniezioni sul ramo rifiutato da quelle rinviate al prossimo riarmo. In particolare, r4 può scrivere MAIN subito dopo un rifiuto. A e B attendono un completamento accettato.
+
+Il ciclo osserva fino a 768 tick simulati e completa l'azione o il poll già iniziato. Un limite interno di 4.096 tick e un timeout esterno intercettano callback che non terminano. La quiete richiede NAPI libera, nessun lavoro software pendente, banche svuotate, maschere MAC effettive ripristinate, nessuna scrittura in coda, linea disasserita e vettore Orion libero e riabilitato. La prova richiede altri 64 tick consecutivi in questo stato. La quiete da sola non certifica la consegna. L'assenza di un evento atteso fa fallire la matrice ordinaria anche se tutto tace.
+
+| Variante | Casi ordinari | Eventi serviti su attesi | Tick massimo di inizio quiete | Massimo ingressi senza servizio intermedio | Massimo IRQ_NONE consecutivi senza servizio | Massimo poll vuoti consecutivi |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| r4 | 56.448 | 193.536 / 193.536 | 44 | 5 | 3 | 1 |
+| A | 56.448 | 193.536 / 193.536 | 51 | 5 | 3 | 1 |
+| B | 75.264 | 258.048 / 258.048 | 65 | 3 | 2 | 1 |
+
+La serie di ingressi può includere quello che ha avviato il poll utile. Il servizio di almeno un evento RX, TX o link azzera la serie. Più ingressi prima del servizio sono compatibili con il lavoro differito. Le cifre di B comprendono la fase EXT aggiuntiva. Per confronti omogenei si possono selezionare le tre fasi comuni.
+
+### Controlli avversi separati dalla matrice
+
+- `lost-token` cancella deliberatamente la causa TX appena iniettata al riarmo MAIN dopo un RX. Su tutte le varianti il simulatore rileva quiete con un solo evento servito su due, classificata come `quiet-but-missing`.
+- `hidden-ext` nasconde la causa grezza EXT quando la banca è mascherata. r4 e A servono il TX. B raggiunge l'orizzonte con 43 ingressi rivendicati, 42 poll senza lavoro, zero TX e la causa ancora pendente (`pending-no-service`). In assenza di quiete `max_settle_tick` vale zero.
+- `held-foreign` mantiene un sommario causato da un bit estraneo fino al tick 512. r4 trascorre 504 tick in un solo poll. A e B restituiscono rispettivamente 128 e 103 IRQ_NONE senza avviare poll. La rimozione esterna del bit consente il ritorno alla quiete. Il controllo non dimostra che il bit si liberi autonomamente.
+
+Il runner si arresta se un controllo non produce il verdetto previsto. L'orizzonte vale per questi ordinamenti discreti, con una coda per direzione, letture grezze visibili nella matrice ordinaria, ACK immediato, budget 64, esecuzione sequenziale e nessun nuovo arrivo dopo il secondo gruppo. Il completamento NAPI usa il modello di `propagation.c`. DMA, origine del bit estraneo, persistenza elettrica sul silicio e cause degli incidenti fisici restano fuori dalla prova.

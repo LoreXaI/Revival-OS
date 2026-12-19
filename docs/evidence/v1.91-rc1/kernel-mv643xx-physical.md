@@ -123,6 +123,51 @@ La coppia r4 è stata ripristinata e verificata con due riletture. Al ritorno da
 | --- | --- | --- |
 | C0 base | Contatori cumulativi per azione e per poll su r4, A e B. Le 24 compilazioni ARM comprendono diagnostica spenta, base, snapshot e riferimento nei profili normale e NETPOLL. Le tracce del modello con C0 base coincidono con quelle originali nei 5.443 scenari. | Gli accessi diagnostici e l'esportazione dei contatori hanno un costo da misurare sul NAS. I contatori di lavoro registrano i poll arrivati al punto di rilevazione. |
 | C0 con snapshot | Quattro riletture MAC aggiuntive, abilitate separatamente, distinguono cause osservate ed esiti dell'azione. Nei controlli sintetici hanno cambiato il numero di ingressi in 1.885 scenari. | Le letture possono influire sulla propagazione delle scritture. Questo modo va qualificato in un confronto separato. |
-| C1 | Solo il credito TX nel poll r4. Con budget 64, 63 descrittori TX, 16 RX già assegnati e 16 refill, la fixture osserva un poll contro due del riferimento. Superate quattro compilazioni ARM, 1.750 scenari Orion e 1.635 prove sui ring per variante. | Un RX ancora nel registro può attendere sotto TX continuo. Il diverso `work_done` può cambiare il completamento con differimento NAPI attivo, pur conservando la sequenza locale di ACK, mascheramento e riarmo. |
+| C1 | Solo il credito TX nel poll r4. Con budget 64, 63 descrittori TX, 16 RX già assegnati e 16 refill, la fixture osserva un poll contro due del riferimento. Superate quattro compilazioni ARM, 1.750 scenari Orion e 1.660 prove sui ring per variante. | Un RX ancora nel registro può attendere sotto TX continuo. Il diverso `work_done` può cambiare il completamento con differimento NAPI attivo, pur conservando la sequenza locale di ACK, mascheramento e riarmo. |
 
 C0 e C1 hanno evidenze offline. A resta candidata di ricerca. B resta sospesa dopo l'anomalia osservata in quiete. Il riferimento operativo è la r4 originale. La qualifica futura richiede delta IRQ e byte utili riferiti alla stessa finestra, esiti dell'azione e del completamento, riarmi MAC e avanzamento dei descrittori. BQL, batching TX e Page Pool restano interventi indipendenti, successivi alla stabilizzazione IRQ.
+
+## Sequenza per le prossime qualificazioni
+
+| Fase | Oggetto | Evidenza richiesta |
+| --- | --- | --- |
+| C0 | Qualifica fisica della diagnostica sulla r4 | Confrontare diagnostica spenta e C0 base con lo stesso carico e una misura esterna del progresso. Misurare il costo dello snapshot MMIO in un confronto distinto. |
+| C1 | [Credito TX indipendente](tools/ethernet/c1/README.md) | Gli scenari Orion e sui ring conservano la sequenza locale di ACK, mascheramento e riarmo. Misurare descrittori per poll, riarmi e IRQ per MiB per valutare la diversa cadenza sul silicio. |
+| C2 | [Credito refill indipendente](tools/ethernet/c2-refill.md) | Il modello copre refill a fine budget, esaurimento dei crediti e OOM. Verificare il passaggio di proprietà dei buffer sul codice effettivo prima della prova sul NAS. |
+| C3 | Recupero controllato dei deficit | Confrontare progresso dei ring e costo del recupero sotto RX sostenuto e sotto pressione di memoria. |
+| C4 | Riarmo e aggregazione | Separare l'eventuale correzione di `napi_complete_done()` dagli esperimenti di aggregazione e misurare ciascun cambiamento. |
+| C5 | BQL | Verificare simmetria fra accodamento, completamento e reset anche con TSO o errori. |
+| C6 | Batching TX | Verificare che i descrittori diventino visibili alla periferica anche quando la coda si ferma o termina una raffica. |
+| C7 | Page Pool | Qualificare ownership, mappature DMA, sincronizzazione, allineamento e rilascio durante stop e riapertura. |
+
+Il prossimo banco fisico parte dalla r4. Prima si verificano offline il [guardiano](tools/ethernet/guard/README.md), il differenziale C1 e gli invarianti del progetto C2. I prototipi si provano con una sola modifica per gruppo. I crediti possono spostare il momento in cui NAPI termina anche quando la sequenza locale di ACK e riarmo è identica. La valutazione separa questi due effetti. Per C5–C7 il riferimento progettuale è `mvneta` in Linux 6.12.119. [Audit NAPI, BQL e Page Pool](tools/ethernet/irq-lifecycle/napi-audit.md)
+
+Per C0 confrontare OFF e base con repliche bilanciate e stessa root, Device Tree, link, durata, carico e osservatore. Rilevare contatori di piattaforma e tempi CPU agli estremi. Tenere `ethtool -S` agli estremi della stessa finestra su tutti i gruppi, dato che la chiamata legge i registri MIB. Verificare integrità, throughput, pause dei client, IRQ e CPU per MiB, lavoro per poll e costo del monitoraggio. Un poll che rimane bloccato prima della registrazione richiede la sorveglianza del progresso da parte di un osservatore esterno. Il confronto base con snapshot resta distinto, perché le letture aggiunte possono cambiare il momento in cui diventano visibili le scritture MMIO.
+
+### Controlli di avanzamento
+
+| Proprietà | Cosa osservare nel modello |
+| --- | --- |
+| Accesso al lavoro RX | Distinguere le code RX già acquisite dalle cause ancora nel registro. Ripetere TX e RX su code diverse e sulla stessa coda. Rilevare stati ripetibili che lasciano una RX in attesa. |
+| Deficit RX | Contare slot mancanti all'inizio e alla fine di ogni poll. Con allocazioni disponibili e domanda di refill entro il credito, distinguere nuovo deficit dal debito iniziale che C3 deve recuperare. |
+| Poll senza progresso | Distinguere il rientro nel poll da un singolo poll che continua a rileggere una causa. Esigere quiescenza dopo l'ultimo lavoro consegnato nei carichi finiti. |
+| Consegna al riarmo | Iniettare cause durante completamento e riarmo. Verificare il lavoro servito e quello eventualmente ancora pendente, incluse le transizioni con NAPI già schedulata. |
+| Lavoro per callback | Controllare separatamente limite RX, recupero TX ordinario e tentativi di refill. Annotare i casi ereditati che eludono questi limiti, fra cui il recupero forzato dopo perdita del link e la rilettura di sommari estranei. |
+| Recupero dopo OOM | Far fallire allocazioni consecutive, poi renderle disponibili e verificare il drenaggio del deficit con retry consegnati. Provare a parte il richiamo a budget zero e il caso del timer. |
+
+Un carico finito che si esaurisce entro l'orizzonte del test verifica il progresso per quel carico. Una sequenza prolungata può esporre un limite o un controesempio quando ritorna allo stesso stato con lavoro in attesa. I risultati restano condizionati ad arrivi, disponibilità della memoria e consegna dei retry simulati. Il banco sul NAS dovrà misurare anche la durata dei poll e il progresso dei servizi, perché i crediti contano operazioni e non tempo CPU.
+
+I casi di avanzamento includono [input finiti e TX continuo sui ring](tools/ethernet/c1/README.md), [deficit RX e memoria temporaneamente indisponibile nel modello C2](tools/ethernet/c2-refill.md#avanzamento-e-arresto-nel-modello-c2) e [consegna e quiete dopo completamento e riarmo](tools/ethernet/irq-lifecycle/README.md#progresso-intorno-al-completamento-e-al-riarmo). Il [confronto del lavoro per poll](tools/ethernet/compare-poll-work.md) espone separatamente le operazioni contate negli estratti r4/C1 e quelle modellate per C2 e l'ipotesi C3.
+
+### Matrice fisica da preparare dopo le verifiche offline
+
+| Configurazione | Confronto previsto | Stato |
+| --- | --- | --- |
+| r4 originale | Riferimento con il guardiano aggiornato | Kernel di riferimento disponibile |
+| r4 + C0 base | Costo e comportamento della diagnostica a parità di driver | Prototipo C0 verificato offline |
+| C1 + C0 base | Effetto del credito TX con la stessa strumentazione | Patch e verifica host/ARM disponibili |
+| C1 + C2 + C0 base | Effetto del credito refill | Progetto e modello C2 disponibili. Serve la verifica del driver effettivo. |
+| C1 + C2 + C3 + C0 base | Effetto del solo recupero dei deficit preesistenti | Ipotesi modellata. Inclusione subordinata allo stato di C3. |
+| Configurazione selezionata, diagnostica spenta | Costo e comportamento della candidata per l'uso normale | Dipende dai confronti precedenti |
+
+Lo snapshot MMIO di C0 ha una misura separata. Il guardiano aggiornato va usato prima sulla r4 di riferimento per tenere costanti strumentazione e criteri di arresto. Per ogni configurazione selezionata, preparare e verificare offline l'immagine avviabile e il rientro prima di aprire la finestra fisica. La matrice specifica i differenziali da confrontare. L'assemblaggio delle immagini e il ciclo fisico dipendono dalla qualifica delle singole modifiche e dalla disponibilità di un percorso di avvio verificato.
