@@ -113,6 +113,7 @@
         <section id="storage" class="view" aria-labelledby="storage-heading" hidden>
           <div class="view-heading"><h1 id="storage-heading" tabindex="-1">Volumi e RAID</h1></div>
           <div data-page="volumes">
+          <section id="raid-recovery" class="detail-section" hidden></section>
           <section class="detail-section" aria-labelledby="raid-heading">
             <h2 id="raid-heading" tabindex="-1">RAID</h2><div id="raid"></div>
           </section>
@@ -123,6 +124,11 @@
           <div data-page="disks">
           <section id="storage-health" aria-labelledby="storage-smart-heading">
             <p id="storage-bay-notice" class="field-hint" role="status" hidden></p>
+            <div id="storage-hardware-alert" class="smart-hardware-alert" hidden>
+              <p id="storage-hardware-message" tabindex="-1" role="status"></p>
+              <button id="storage-hardware-ack" type="button" class="button" hidden>Prendi visione</button>
+              <span id="storage-hardware-feedback" class="field-hint" role="status"></span>
+            </div>
             <div class="smart-summary" id="storage-alert" data-health="unknown">
               <div class="smart-summary-title">
                 <span class="smart-assessment-icon" aria-hidden="true"></span>
@@ -132,17 +138,13 @@
                 </div>
               </div>
               <dl class="smart-summary-facts">
-                <div><dt>Dischi SMART</dt><dd id="storage-summary-disks">n.d.</dd></div>
+                <div><dt>Salute SMART</dt><dd id="storage-summary-disks">n.d.</dd></div>
                 <div><dt>RAID</dt><dd id="storage-summary-raid">n.d.</dd></div>
                 <div><dt>Filesystem</dt><dd id="storage-summary-filesystems">n.d.</dd></div>
                 <div><dt>Temperature dischi</dt><dd id="storage-summary-temperatures">n.d.</dd></div>
               </dl>
             </div>
-            <div id="storage-hardware-alert" class="smart-hardware-alert" hidden>
-              <p id="storage-hardware-message" tabindex="-1"></p>
-              <button id="storage-hardware-ack" type="button" class="button" hidden>Prendi visione</button>
-              <span id="storage-hardware-feedback" class="field-hint" role="status"></span>
-            </div>
+            <div id="smart-raid-recovery" class="smart-raid-context" hidden></div>
             <details id="storage-protection" class="smart-protection" hidden>
               <summary>Array, filesystem e protezioni</summary>
               <p id="storage-protection-mode" class="field-hint"></p>
@@ -826,6 +828,31 @@
           </div>
           <p id="layout-message" class="action-message" role="status"></p>
           <div id="layout-job" aria-live="polite"></div>
+          <section id="layout-recovery" class="detail-section" aria-labelledby="layout-recovery-heading" hidden>
+            <div class="view-toolbar">
+              <h2 id="layout-recovery-heading" tabindex="-1">Recupero RAID</h2>
+              <a class="button" href="#storage">Volumi e RAID</a>
+            </div>
+            <dialog id="layout-replacement-help" class="storage-help-dialog" aria-labelledby="layout-replacement-help-title">
+              <h3 id="layout-replacement-help-title">Come scegliere il disco di ricambio</h3>
+              <p>Scegli un disco SATA interno libero, con settori logici della stessa dimensione degli altri membri. Verifica di avere una copia dei dati prima di procedere.</p>
+              <p>La capacità nominale può ingannare. La partizione deve essere grande almeno quanto la più piccola tra quelle dei membri attivi verificati. Su un disco vuoto, Revival riserva spazio per la tabella GPT e l’allineamento.</p>
+              <p>Seleziona un disco vuoto o una partizione GPT libera e senza firme. Per il RAID principale serve la partizione 3. La verifica del piano controlla identità, uso, firme, settori e spazio disponibile senza scrivere sul ricambio.</p>
+              <p>Se prepari un disco vuoto, conferma prima la creazione della partizione. Poi verifica e conferma la sostituzione. Se i dischi cambiano, rileggi l’inventario e prepara un nuovo piano.</p>
+              <form method="dialog"><button class="button" autofocus>Chiudi</button></form>
+            </dialog>
+            <div id="layout-recoveries">
+              <div id="layout-boot-recovery"></div>
+              <div id="layout-md-recovery"></div>
+              <div id="layout-recovery-actions"></div>
+            </div>
+            <div class="settings-toolbar layout-recovery-links">
+              <button id="layout-recovery-rejoin" type="button" class="button" hidden>Mostra le opzioni di reintegro</button>
+              <button id="layout-replacement-help-open" type="button" class="button layout-icon-button" aria-haspopup="dialog" aria-controls="layout-replacement-help" hidden>
+                <span class="smart-assessment-icon" aria-hidden="true"></span>Come scegliere il disco di ricambio
+              </button>
+            </div>
+          </section>
           <section id="layout-existing" class="detail-section" aria-labelledby="layout-existing-heading" hidden>
             <div class="view-toolbar">
               <h2 id="layout-existing-heading">Volume dati principale</h2>
@@ -839,21 +866,6 @@
           <section id="layout-registered" class="detail-section" aria-labelledby="layout-registered-heading" hidden>
             <h2 id="layout-registered-heading">Volumi aggiuntivi</h2>
             <div id="layout-registered-volumes"></div>
-          </section>
-          <section id="layout-recovery" class="detail-section" aria-labelledby="layout-recovery-heading" hidden>
-            <div class="view-toolbar">
-              <h2 id="layout-recovery-heading">Recupero RAID</h2>
-              <button id="layout-replacement-help-open" type="button" class="smart-help" aria-label="Come scegliere il disco di ricambio" aria-haspopup="dialog" aria-controls="layout-replacement-help">?</button>
-            </div>
-            <dialog id="layout-replacement-help" class="storage-help-dialog" aria-labelledby="layout-replacement-help-title">
-              <h3 id="layout-replacement-help-title">Come scegliere il disco di ricambio</h3>
-              <p>Scegli un disco SATA interno libero, con settori logici della stessa dimensione degli altri membri. Verifica di avere una copia dei dati prima di procedere.</p>
-              <p>La capacità nominale può ingannare. La partizione deve essere grande almeno quanto la più piccola tra quelle dei membri attivi verificati. Su un disco vuoto, Revival riserva spazio per la tabella GPT e l’allineamento.</p>
-              <p>Seleziona un disco vuoto o una partizione GPT libera e senza firme. Per il RAID principale serve la partizione 3. La verifica del piano controlla identità, uso, firme, settori e spazio disponibile senza scrivere sul ricambio.</p>
-              <p>Se prepari un disco vuoto, conferma prima la creazione della partizione. Poi verifica e conferma la sostituzione. Se i dischi cambiano, rileggi l’inventario e prepara un nuovo piano.</p>
-              <form method="dialog"><button class="button" autofocus>Chiudi</button></form>
-            </dialog>
-            <div id="layout-recoveries"></div>
           </section>
           <section id="layout-options" class="detail-section" aria-labelledby="layout-options-heading" hidden>
             <h2 id="layout-options-heading">Nuova configurazione</h2>

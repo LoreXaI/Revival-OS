@@ -18,8 +18,10 @@ ASSETS = {
     "/dashboard-assets.js": (HERE / "dashboard-assets.js", "text/javascript"),
     "/observer.js": (HERE / "observer.js", "text/javascript"),
     "/settings.css": (HERE / "settings.css", "text/css"),
+    "/storage.css": (HERE / "storage.css", "text/css"),
     "/style.css": (HERE.parent / "static/style.css", "text/css"),
     "/view-storage-maintenance.js": (HERE / "view-storage-maintenance.js", "text/javascript"),
+    "/view-storage-recovery.js": (HERE / "view-storage-recovery.js", "text/javascript"),
 }
 MAX_SNAPSHOT = 16384
 SNAPSHOT_MAX_AGE = 120

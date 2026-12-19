@@ -2,6 +2,24 @@
 
 La tranche operativa parte da `a481122572a66`, revisione installata sul TS-419P+ con la dashboard riorganizzata, gli asset per vista e la telemetria governata da ruolo e rotta. Il lavoro corregge la presentazione dei dati parziali, rifinisce le viste operative e riduce il polling residuo. Le misure della revisione seguente costituiscono la baseline di questo intervento. [Design della console](design.md) · [Esito della prima candidata](#esito-della-candidata-sorgente)
 
+## Ripristino dello storage nella candidata r4
+
+L’amministratore apre **Volumi e RAID** per sapere quali dati sono accessibili, se Revival sta già tentando il ripristino e quando potrebbe finire la fase in corso. Lo stato del servizio e la fase del RAID hanno etichette distinte. La pagina usa righe e separatori del tema esistente. Lo stato che richiede attenzione viene prima dei dettagli tecnici. Gli aggiornamenti numerici sono silenziosi. Un annuncio accompagna il passaggio a un’altra fase o l’esito.
+
+| Caso | Informazione e azione |
+| --- | --- |
+| Volume sano | Stato ordinario, capacità e accesso. I controlli di recupero compaiono solo in presenza di un’operazione applicabile. |
+| Ripristino automatico | Nome del volume, fase e conseguenze per l’accesso. Mostrare percentuale ed ETA quando Linux MD può fornirle. L’ETA riguarda la fase MD. Il journal, il mount e il riavvio dei servizi hanno una fase propria. |
+| Protezione, disco mancante o metadati da verificare | Mostrare il motivo e il prossimo passo pertinente. Collegare la diagnostica o la procedura disponibile in **Preparazione dischi**. |
+| Intervento manuale | Mostrare le azioni ammesse dal backend per quello specifico volume o membro. La verifica del piano spiega il risultato atteso, come l’assemblaggio in sola lettura con volume smontato. Conservare anteprima, revisione e conferma esistenti. |
+| Ricostruzione già avviata | Mostrare avanzamento e stima dell’array interessato. Attribuire l’avvio a una richiesta dell’utente solo quando il lavoro registrato lo conferma. |
+
+La vista **Dischi e SMART** mette in evidenza baia, stato e diagnostica. Quando un volume richiede attenzione, offre un collegamento contestuale al suo stato RAID. Lo stato in sola lettura rispetta i ruoli esistenti. L’inventario amministrativo usa solo letture passive e la navigazione sospende gli aggiornamenti della vista lasciata. La dashboard conserva i dettagli aperti, la selezione di un ricambio e il focus durante i refresh.
+
+L’accettazione confronta un volume sano, un recupero automatico in più fasi, un blocco e un recupero manuale fino alla conferma. Verifica ETA assente o presente, refresh senza azioni mutative e separazione per array. I controlli Firefox coprono navigazione da tastiera, reflow a 390 CSS px e ruolo osservatore. La misura del costo sul TS-419P+ appartiene alla qualifica fisica della candidata.
+
+La build della Panoramica conserva sette risorse iniziali. Con gli stili dello storage e il monitor caricati dalla vista interessata, il peso grezzo iniziale passa da 203.715 a 198.357 byte. La review Firefox ha verificato l’accesso in sola lettura di un volume secondario durante il ritorno dei servizi, la ripresa dopo una risposta HTTP 503 e la visibilità dell’avanzamento MD corrente anche quando rimane uno stato automatico di avvio da verificare. In ARM926, il primario e un RAID6 aggiuntivo hanno completato il recupero. Un reintegro RAID1 ha verificato anche la sospensione della stima durante la pausa. [Test dashboard](../ui/phase4/test-settings.py) · [Test polling](../ui/phase4/test-dashboard-polling.py) · [Test ARM926](../buildroot/full-system/storage-layout/test-raid-boot-qemu.py)
+
 ## Rifinitura dopo il confronto con TrueNAS e OpenMediaVault
 
 La Panoramica combina salute, operazione RAID ed età del campione. La CPU espone la durata della rilevazione e richiede un nuovo intervallo valido dopo una pausa lunga. Il dettaglio espandibile riusa carico, memoria e swap già nel campione. La tabella di rete affianca velocità per porta e contatori cumulati. Icone a tratto incorporato, allineamento tra sezioni, barra di capacità etichettata e intestazione della porta durante lo scorrimento aiutano a leggere lo stato nei due temi. [Dossier dashboard](evidence/nas-source-comparison/dashboard.md) · [Design aggiornato](design.md)

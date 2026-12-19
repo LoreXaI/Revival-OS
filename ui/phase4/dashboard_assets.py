@@ -25,7 +25,7 @@ STATIC = (
     "accounts.js", "dashboard-assets.js", "files.css", "files.html", "files.js",
     "login.css", "login.html", "login.js", "observer.js", "settings.css",
     "share-permissions.css", "share-permissions.html", "share-permissions.js",
-    "view-storage-maintenance.js",
+    "storage.css", "view-storage-maintenance.js", "view-storage-recovery.js",
 )
 
 

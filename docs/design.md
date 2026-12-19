@@ -61,6 +61,8 @@ Con i dati del caso SATA, la riga mostra **Baia 2 · sdc**, **Attenzione · Erro
 
 ### Continuità dei contenuti
 
+In caso di ripristino, **Volumi e RAID** mostra il nome del volume, la fase e il prossimo passaggio utile. Lo stato di montaggio mantiene la sua fonte e le sue etichette. La barra di avanzamento ha un nome accessibile e il valore è leggibile anche come testo. L’eventuale tempo residuo è una stima della fase MD. In **Preparazione dischi** una separazione visiva distingue l’attività osservata dalle azioni applicabili. Il piano di conferma resta associato al volume e alla destinazione verificati. La rilettura conserva focus e ricambio finché esistono, mentre la perdita del candidato richiede una nuova selezione.
+
 Per ogni modifica tenere traccia di campo, unità, origine, stati, condizioni di accesso e azioni disponibili. Indicare il punto in cui ognuno si consulta prima e dopo. Preservare valori esatti, nomi, filtri, scorciatoie, comandi e messaggi operativi. I dettagli spostati rimangono raggiungibili dalla stessa entità con tastiera e touch. Stato in corso, guasto, freschezza ed effetti dell’azione rimangono visibili al momento della decisione. La ricerca dichiara il suo ambito, per esempio **Cerca nella pagina corrente** quando il filtro è locale alla pagina.
 
 ## Dati, rappresentazioni e testi

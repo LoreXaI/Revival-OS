@@ -162,6 +162,10 @@ def test_viewer(path, emulator=None):
             assert response.headers.get_content_type() == "text/javascript"
         with urlopen(url + "/view-storage-maintenance.html", timeout=5) as response:
             assert b'id="maintenance-jobs"' in response.read()
+        for asset, mime in (("/view-storage-recovery.js", "text/javascript"), ("/storage.css", "text/css")):
+            with urlopen(url + asset, timeout=5) as response:
+                assert response.headers.get_content_type() == mime
+        check_error(Request(url + "/api/storage-layout"), 404)
         check_error(Request(url + "/login.js"), 404)
         check_error(Request(url + "/view-settings.js"), 404)
         with urlopen(url + "/api/telemetry", timeout=5) as response:

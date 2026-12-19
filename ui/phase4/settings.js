@@ -1730,12 +1730,21 @@ async function configurationRequest(domain, action, body) {
   const registered = document.querySelector("#layout-registered");
   const volumes = document.querySelector("#layout-registered-volumes");
   const recoverySection = document.querySelector("#layout-recovery");
-  const recoveries = document.querySelector("#layout-recoveries");
+  const bootRecovery = document.querySelector("#layout-boot-recovery");
+  const mdRecovery = document.querySelector("#layout-md-recovery");
+  const recoveries = document.querySelector("#layout-recovery-actions");
+  const recoveryRejoin = document.querySelector("#layout-recovery-rejoin");
   const replacementHelp = document.querySelector("#layout-replacement-help");
   const replacementTrigger = document.querySelector("#layout-replacement-help-open");
   replacementTrigger.addEventListener("click", () => {
     replacementTrigger.focus({preventScroll: true});
     replacementHelp.showModal();
+  });
+  recoveryRejoin.addEventListener("click", () => {
+    const action = arrays.querySelector("button[data-rejoin-array]");
+    if (!action) return;
+    action.closest("details").open = true;
+    action.focus();
   });
   const inventory = document.querySelector("#layout-disks");
   const inspection = document.querySelector("#layout-inspection");
@@ -1839,6 +1848,9 @@ async function configurationRequest(domain, action, body) {
   let entry = 0;
   let busy = false;
   let reading;
+  let renderedInventory;
+  let renderedRecoveries;
+  let renderedArrays;
 
   const actionName = mode => recoveryActions.get(mode)?.[0] ??
     modeLabels.get(mode)?.[0] ?? volumeProfiles.get(mode)?.[0] ?? mountLabels.get(mode) ??
@@ -1848,8 +1860,8 @@ async function configurationRequest(domain, action, body) {
   const selectedDisks = () => Array.from(selection.querySelectorAll("input:checked"), item => item.value);
   const diskById = id => state?.disks.find(disk => disk.id === id);
   const runningJob = item => Boolean(item && !["prepared", "partial"].includes(item.phase));
-  const rebuilding = () => (job?.mode === rejoinMode || job?.mode === replaceMode) && Array.isArray(state?.arrays) && state.arrays.some(array =>
-    array.uuid === job.array_uuid && array.sync_action === "recover");
+  const rebuilding = () => Array.isArray(state?.arrays) && state.arrays.some(array =>
+    ["recover", "resync"].includes(array.sync_action));
 
   const restoring = () => Array.isArray(state?.boot_recovery) && state.boot_recovery.some(item => item?.active === true);
 
@@ -1956,7 +1968,7 @@ async function configurationRequest(domain, action, body) {
       });
       const toolbar = element("div", undefined, "settings-toolbar");
       toolbar.append(action);
-      content.append(toolbar);
+      content.append(element("p", "Il reintegro riaggiunge il membro originale e può avviare la ricostruzione dopo la conferma.", "field-hint"), toolbar);
     }
     item.append(summary, content);
     return item;
@@ -2027,8 +2039,9 @@ async function configurationRequest(domain, action, body) {
     return partitions;
   }
 
-  function renderRecovery(recovery, activeJob) {
-    const card = element("article", undefined, "layout-disk");
+  function renderRecovery(recovery, activeJob, selected) {
+    const card = element("article", undefined, "layout-recovery-action");
+    card.dataset.recoveryArray = recovery.array_uuid;
     const name = recovery.name || recovery.array_uuid;
     const heading = element("h3", undefined, "layout-inventory-name");
     heading.append(inventoryIcon("array"), element("span", name));
@@ -2046,16 +2059,20 @@ async function configurationRequest(domain, action, body) {
       return button;
     }
     const checks = [
-      [recovery.assemble, assembleMode, "Verifica assemblaggio"],
-      [recovery.reconcile, reconcileMode, "Verifica sostituzione"],
+      [recovery.assemble, assembleMode, "Verifica assemblaggio",
+        "Dopo la conferma, il RAID degradato viene assemblato in sola lettura. Il filesystem resta smontato."],
+      [recovery.reconcile, reconcileMode, "Verifica sostituzione",
+        "Controlla la sostituzione registrata. Dopo la conferma, l’operazione può riprendere la ricostruzione RAID."],
     ];
-    for (const [available, mode, label] of checks) {
+    for (const [available, mode, label, explanation] of checks) {
       if (available !== true) continue;
       const verify = action(mode, label, "button");
       verify.addEventListener("click", () => {
         if (state && !busy) request("plan", {revision: state.revision, mode, disks: [], array_uuid: recovery.array_uuid});
       });
-      card.append(verify);
+      const step = element("div", undefined, "layout-recovery-step");
+      step.append(element("p", explanation, "field-hint"), verify);
+      card.append(step);
     }
     if (recovery.replace === true) {
       const targets = replacementPartitions(recovery);
@@ -2066,30 +2083,45 @@ async function configurationRequest(domain, action, body) {
       const form = element("form", undefined, "form-grid");
       const label = element("label", "Destinazione di ricambio");
       const select = element("select");
+      const hint = element("p", undefined, "field-hint");
+      hint.id = `layout-replacement-destination-${recovery.array_uuid}`;
       select.required = true;
+      select.setAttribute("aria-describedby", hint.id);
       select.add(new Option("Seleziona destinazione", ""));
-      for (const [index, {disk, number, size, blank}] of targets.entries()) {
+      const byTarget = new Map();
+      for (const {disk, number, size, blank} of targets) {
         const device = [disk.device, disk.model, disk.port].filter(Boolean).join(" · ");
         const destination = blank ? `Disco senza partizioni · Partizione ${number} da creare` : `Partizione ${number}`;
-        select.add(new Option(`${device} · ${destination} · ${capacity(size)}`, String(index)));
+        const key = `${disk.id}:${number}:${blank}`;
+        select.add(new Option(`${device} · ${destination} · ${capacity(size)}`, key));
+        byTarget.set(key, {disk, number, blank});
       }
+      if (byTarget.has(selected)) select.value = selected;
       const verify = action(replaceMode, "Verifica nuovo membro", "submit");
       label.append(select);
       const toolbar = element("div", undefined, "settings-toolbar");
       toolbar.append(verify);
-      form.append(label, toolbar);
-      select.addEventListener("change", () => {
-        dropPlan();
-        const blank = targets[select.value]?.blank;
+      form.append(label, hint, toolbar);
+      function updateReplacementAction() {
+        const target = byTarget.get(select.value);
+        const blank = target?.blank;
         const text = blank ? "Verifica preparazione ricambio" : "Verifica nuovo membro";
         verify.dataset.recoveryAction = blank ? prepareMode : replaceMode;
         verify.textContent = text;
         verify.setAttribute("aria-label", `${text} per ${name}`);
+        hint.textContent = blank ? "Dopo la conferma, Revival scrive la tabella GPT e crea la partizione sul disco scelto. Poi verifica il nuovo membro." :
+          target ? "Dopo la conferma, Linux MD scrive sul ricambio per ricostruire il membro del RAID." :
+            "Scegli una partizione libera o un disco da preparare prima di verificare il piano.";
+      }
+      updateReplacementAction();
+      select.addEventListener("change", () => {
+        dropPlan();
+        updateReplacementAction();
         updateControls();
       });
       form.addEventListener("submit", event => {
         event.preventDefault();
-        const target = targets[select.value];
+        const target = byTarget.get(select.value);
         if (state && !busy && target) request("plan", {revision: state.revision, mode: target.blank ? prepareMode : replaceMode,
           disks: [target.disk.id], partition: target.number, array_uuid: recovery.array_uuid});
       });
@@ -2197,7 +2229,7 @@ async function configurationRequest(domain, action, body) {
     for (const button of arrays.querySelectorAll("button")) button.disabled = busy || !state;
     for (const button of recoveries.querySelectorAll("button")) {
       const picker = button.form?.querySelector("select");
-      if (picker) picker.disabled = busy || !state;
+      if (picker) picker.disabled = !state || (busy && document.activeElement !== picker);
       button.disabled = busy || !state || (picker && !picker.value);
     }
     next.disabled = busy || !state || !enough || (!partitionField.hidden && !partitions.value) ||
@@ -2305,6 +2337,7 @@ async function configurationRequest(domain, action, body) {
 
   function clearInventory() {
     state = null;
+    renderedInventory = renderedRecoveries = renderedArrays = undefined;
     options.hidden = true;
     existing.hidden = true;
     mountAction.dataset.mode = "";
@@ -2315,6 +2348,8 @@ async function configurationRequest(domain, action, body) {
     inventory.replaceChildren();
     arrays.replaceChildren();
     volumes.replaceChildren();
+    bootRecovery.replaceChildren();
+    mdRecovery.replaceChildren();
     recoveries.replaceChildren();
     inspection.replaceChildren();
     choices.replaceChildren();
@@ -2338,7 +2373,64 @@ async function configurationRequest(domain, action, body) {
     return label;
   }
 
-  function renderStatus(data) {
+  function renderRecoveryStatus(data, activeJob) {
+    const records = Array.isArray(data.recoveries) ? data.recoveries.filter(row => row &&
+      arrayIdentity.test(row.array_uuid ?? "") && typeof row.level === "string" &&
+      (row.assemble === true || row.replace === true || row.reconcile === true || row.replacement_pending === true)) : [];
+    const {bootRecoveryRows, mdRecoveryRows, renderRaidRecovery} = window.revivalDashboard;
+    const boot = bootRecoveryRows(data.boot_recovery);
+    const md = mdRecoveryRows(data.arrays, boot);
+    const canRejoin = !activeJob && Array.isArray(data.arrays) && data.arrays.some(array =>
+      array.rejoin === true && arrayIdentity.test(array.uuid ?? "") && Number.isInteger(array.member_count) && array.member_count > 1);
+    const showHelp = !activeJob && records.some(row => row.replace === true);
+    recoverySection.hidden = !records.length && !boot.length && !md.length && !canRejoin;
+    recoveryRejoin.hidden = !canRejoin;
+    replacementTrigger.hidden = !showHelp;
+    if (!showHelp && replacementHelp.open) replacementHelp.close();
+    renderRaidRecovery(bootRecovery, boot);
+    renderRaidRecovery(mdRecovery, md);
+
+    const revision = JSON.stringify([activeJob, records, records.map(replacementPartitions)]);
+    if (renderedRecoveries === revision) return;
+    renderedRecoveries = revision;
+    const focused = document.activeElement;
+    const pane = focused?.closest(".layout-recovery-action");
+    const focusArray = pane && pane.dataset.recoveryArray;
+    const focusAction = pane && focused.dataset.recoveryAction;
+    const selected = new Map(Array.from(recoveries.querySelectorAll("select"), input =>
+      [input.closest(".layout-recovery-action").dataset.recoveryArray, input.value]));
+    recoveries.replaceChildren(...records.map(row => renderRecovery(row, activeJob, selected.get(row.array_uuid))));
+    if (!focusArray) return;
+    const nextPane = Array.from(recoveries.children).find(row => row.dataset.recoveryArray === focusArray);
+    const button = nextPane && Array.from(nextPane.querySelectorAll("button")).find(item =>
+      item.dataset.recoveryAction === focusAction && (item.type !== "submit" || item.form.querySelector("select").value));
+    const target = button || nextPane?.querySelector("select") || document.querySelector(recoverySection.hidden ? "#layout-heading" : "#layout-recovery-heading");
+    target.focus({preventScroll: true});
+  }
+
+  function renderRaidInventory(data, activeJob) {
+    raidInventory.hidden = (activeJob && !recoveryActions.has(data.job?.mode)) || !Array.isArray(data.arrays);
+    const records = raidInventory.hidden ? [] : data.arrays.map(({sync_progress, ...array}) => array);
+    const revision = JSON.stringify([raidInventory.hidden, records, data.arrays_truncated, activeJob]);
+    if (renderedArrays === revision) return;
+    renderedArrays = revision;
+
+    const focused = document.activeElement;
+    const focusArray = focused?.closest(".layout-array")?.dataset.array;
+    const openArrays = new Set(Array.from(arrays.querySelectorAll("details[open]"), item => item.dataset.array));
+    arrays.replaceChildren();
+    if (!raidInventory.hidden) {
+      if (records.length) arrays.append(...records.map(array => renderArray(array, openArrays, activeJob)));
+      else arrays.append(element("p", "Nessun volume RAID rilevato.", "field-hint"));
+      if (data.arrays_truncated) arrays.append(element("p", "Elenco dei volumi RAID parziale.", "field-hint"));
+    }
+    if (!focusArray) return;
+    const nextArray = Array.from(arrays.children).find(row => row.dataset.array === focusArray);
+    (nextArray?.querySelector(focused.dataset.rejoinArray ? "button" : "summary") || nextArray?.querySelector("summary") ||
+      document.querySelector("#layout-heading")).focus({preventScroll: true});
+  }
+
+  function renderStatus(data, background) {
     if (data?.schema !== 1 || !/^[a-f0-9]{64}$/.test(data.revision) || !Array.isArray(data.disks) ||
         !Array.isArray(data.choices)) throw new Error("Inventario dischi non valido.");
     data.choices = data.choices.map(choice => {
@@ -2346,8 +2438,16 @@ async function configurationRequest(domain, action, body) {
       return {...choice, candidates: data.candidate_sets?.[choice.candidate_set]};
     });
     state = data;
-    inspection.hidden = true;
+    if (!background) inspection.hidden = true;
     const activeJob = runningJob(data.job);
+    window.revivalDashboard.rememberRecoveryInventory(data);
+    renderRecoveryStatus(data, activeJob);
+    renderRaidInventory(data, activeJob);
+    renderJob(data.job);
+    const {revision, boot_recovery, recoveries: recoveryRecords, arrays: raidRecords, arrays_truncated, job: observed, ...inventoryState} = data;
+    const inventoryRevision = JSON.stringify([activeJob, inventoryState]);
+    if (background && renderedInventory === inventoryRevision) return;
+    renderedInventory = inventoryRevision;
     const internal = data.disks.filter(disk => disk.internal === true);
     const other = data.disks.filter(disk => disk.internal !== true);
     const blockers = new Set(data.choices.map(choice => choice.reason).filter(Boolean));
@@ -2396,25 +2496,6 @@ async function configurationRequest(domain, action, body) {
     if (!registered.hidden && data.volumes_unavailable === true)
       volumes.replaceChildren(element("p", "Registro dei volumi non leggibile. Rileggi l’inventario.", "field-hint"));
     else volumes.replaceChildren(...(registered.hidden ? [] : volumeRecords.map(renderVolume)));
-    const records = Array.isArray(data.recoveries) ? data.recoveries.filter(row => row &&
-      arrayIdentity.test(row.array_uuid ?? "") && typeof row.level === "string" &&
-      (row.assemble === true || row.replace === true || row.reconcile === true || row.replacement_pending === true)) : [];
-    const boot = Array.isArray(data.boot_recovery) ? data.boot_recovery.filter(item =>
-      typeof item?.message === "string" && typeof item.name === "string") : [];
-    recoverySection.hidden = !records.length && !boot.length;
-    replacementTrigger.hidden = !records.some(row => row.replace === true);
-    recoveries.replaceChildren(...boot.map(item => {
-      const percent = Number.isInteger(item.percent) ? ` · ${item.percent}%` : "";
-      return element("p", `${item.name}${percent} · ${item.message}`, "field-hint");
-    }), ...records.map(row => renderRecovery(row, activeJob)));
-    raidInventory.hidden = (activeJob && !recoveryActions.has(data.job?.mode)) || !Array.isArray(data.arrays);
-    const openArrays = new Set(Array.from(arrays.querySelectorAll("details[open]"), item => item.dataset.array));
-    arrays.replaceChildren();
-    if (!raidInventory.hidden) {
-      if (data.arrays.length) arrays.append(...data.arrays.map(array => renderArray(array, openArrays, activeJob)));
-      else arrays.append(element("p", "Nessun volume RAID rilevato.", "field-hint"));
-      if (data.arrays_truncated) arrays.append(element("p", "Elenco dei volumi RAID parziale.", "field-hint"));
-    }
     const openDisks = new Set(Array.from(inventory.querySelectorAll("details[open]"), item => item.dataset.disk));
     inventory.replaceChildren(...internal.map(disk => renderDisk(disk, openDisks)));
     if (other.length) inventory.append(element("h4", "Altri dispositivi rilevati", "layout-other"),
@@ -2442,7 +2523,6 @@ async function configurationRequest(domain, action, body) {
       choices.append(otherOperations);
     }
     renderSelection();
-    renderJob(data.job);
   }
 
   function renderInspection(data) {
@@ -2614,21 +2694,24 @@ async function configurationRequest(domain, action, body) {
   }
 
   async function request(action, body, background = false) {
-    if (busy || !active || !window.revivalDashboard.canRead()) return;
+    if (busy || !active || !window.revivalDashboard.canRead() || (background && (reading || candidate))) return;
+    if (!background) reading?.abort();
     const startedOn = entry;
     const controller = action ? undefined : new AbortController();
     reading = controller;
     let refreshInventory = false;
-    busy = true;
     clearTimeout(jobTimer);
-    dropPlan();
-    message.classList.remove("settings-notice");
-    if (!background) message.textContent = "Attendi il risultato…";
-    updateControls();
+    if (!background) {
+      busy = true;
+      dropPlan();
+      message.classList.remove("settings-notice");
+      message.textContent = "Attendi il risultato…";
+      updateControls();
+    }
     try {
       const data = await window.revivalDashboard.request("/api/storage-layout" + (action ? "?action=" + action : ""),
         body, controller?.signal);
-      if (startedOn !== entry) return;
+      if (startedOn !== entry || controller?.signal.aborted) return;
       if (action === "inspect") renderInspection(data);
       else if (action === "plan") renderPlan(data, body);
       else if (action === "commit") {
@@ -2642,7 +2725,8 @@ async function configurationRequest(domain, action, body) {
         registered.hidden = true;
         refreshInventory = recovery || !runningJob(data.job);
       } else if (background && data?.schema === 1 && runningJob(data.job) && !recoveryActions.has(data.job.mode)) renderJob(data.job);
-      else renderStatus(data);
+      else renderStatus(data, background);
+      message.classList.remove("settings-notice");
       message.textContent = action === "commit" && runningJob(job) ?
         (recoveryActions.has(job.mode) ? "Richiesta ricevuta. Segui lo stato del RAID." : "Preparazione avviata. Lo stato si aggiorna automaticamente.") : "";
       watchJob();
@@ -2670,11 +2754,13 @@ async function configurationRequest(domain, action, body) {
         ? "Risposta alla preparazione assente. Rileggi l'inventario prima di intervenire."
         : protectionLabels.get(error.message) ?? error.message;
     } finally {
-      reading = undefined;
-      busy = false;
-      updateControls();
-      if (active && window.revivalDashboard.canRead() &&
-          (startedOn !== entry || refreshInventory || controller?.signal.aborted)) request();
+      if (reading === controller) reading = undefined;
+      if (!background) {
+        busy = false;
+        updateControls();
+        if (active && window.revivalDashboard.canRead() &&
+            (startedOn !== entry || refreshInventory || controller?.signal.aborted)) request();
+      } else if (!controller?.signal.aborted) updateControls();
     }
     if (action === "plan" && candidate) document.querySelector("#layout-preview-heading").focus();
     if (action === "inspect" && !inspection.hidden) inspection.focus();

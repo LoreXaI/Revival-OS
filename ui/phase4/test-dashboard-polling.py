@@ -273,6 +273,19 @@ def exercise(driver, fixture):
         wait_refresh(1)
         assert fixture.requests == ["/api/session", "/api/admin", "/api/telemetry"]
         assert run("return document.querySelector('#native-session-actions').hidden")
+        SettingsFixture.telemetry_override = {"raid": [
+            {"name": "md0", "level": "raid1", "state": "active", "members": 2, "degraded": 1,
+             "sync_action": "recover"},
+        ]}
+        try:
+            for route in ("storage", "storage/disks"):
+                run(f"location.hash = '{route}'")
+                eventually(lambda: run(f"return location.hash === '#{route}' && !document.querySelector('#storage').hidden"))
+                advance(30_000)
+                assert "/api/storage-layout" not in fixture.requests
+                assert run("return document.querySelector('#raid-open-recovery').hidden")
+        finally:
+            SettingsFixture.telemetry_override = {}
 
         fixture.role = "certificate-admin"
         fixture.requests.clear()
@@ -541,6 +554,33 @@ def exercise(driver, fixture):
         requests = fixture.requests.copy()
         advance(120_000)
         assert fixture.requests == requests
+
+        SettingsFixture.layout_unavailable_once = True
+        SettingsFixture.layout["boot_recovery"] = [{
+            "volume": "primary", "name": "Volume dati principale", "active": False,
+            "phase": "missing", "message": "Membro assente o non identificato.",
+        }]
+        try:
+            fixture.requests.clear()
+            navigate("?recovery=1#storage")
+            eventually(ready)
+            advance(0)
+            eventually(lambda: fixture.requests.count("/api/storage-layout") == 1 and
+                       run("return !document.querySelector('#raid-recovery-freshness').hidden"))
+            advance(15_000)
+            wait_refresh(2)
+            assert fixture.requests.count("/api/storage-layout") == 1
+            advance(15_001)
+            wait_refresh(3)
+            eventually(lambda: fixture.requests.count("/api/storage-layout") == 2 and
+                       "Membro assente" in text("#raid-recovery-list"))
+            show_tab(False)
+            requests = fixture.requests.copy()
+            advance(120_000)
+            assert fixture.requests == requests
+        finally:
+            SettingsFixture.layout.pop("boot_recovery", None)
+            SettingsFixture.layout_unavailable_once = False
     finally:
         for gate in (fixture.session_gate, fixture.telemetry_gate, fixture.file_gate):
             if gate:

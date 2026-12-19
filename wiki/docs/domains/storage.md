@@ -12,11 +12,13 @@ I volumi aggiuntivi hanno registrazioni persistenti, identità proprie e stati d
 
 La candidata 1.91 basata sulla r4 ripristina automaticamente i volumi completi già registrati quando la configurazione ne prevede il montaggio. Il percorso copre il RAID1 primario a due membri, RAID0 e RAID1 a due, tre o quattro membri, RAID5 a tre o quattro membri, RAID6 e RAID10 a quattro membri. La qualificazione di questo automatismo usa dischi virtuali in ARM926.
 
-In **Archiviazione → Preparazione dischi → Recupero RAID** puoi seguire l’attesa dei dischi, la risincronizzazione quando prevista, il replay del journal e il rientro dei servizi. Se un membro atteso viene rilevato in ritardo, Revival rivaluta l’importazione. Se manca ancora un membro o i metadati non concordano, il recupero automatico si ferma e la dashboard indica il motivo. Per un RAID degradato usa le azioni di recupero disponibili per i membri superstiti verificati. [Arresto imprevisto e ripristino](../architecture/boot-recovery.md#arresto-imprevisto-e-pannello-frontale)
+In **Archiviazione → Volumi e RAID** controlla il volume, la fase del recupero e lo stato del montaggio. Quando Linux MD fornisce misure coerenti, la dashboard mostra la percentuale e il tempo residuo stimato per la risincronizzazione o la ricostruzione. Il replay del journal, il montaggio e il rientro dei servizi vengono mostrati come fasi successive quando si applicano.
+
+Se un membro atteso viene rilevato in ritardo, Revival rivaluta l’importazione. Se manca ancora un membro o i metadati non concordano, il recupero si ferma e la dashboard indica il motivo. **Dischi e SMART** permette di verificare la baia. Per un RAID degradato il collegamento a **Preparazione dischi** porta alle azioni disponibili per i membri superstiti verificati. [Arresto imprevisto e ripristino](../architecture/boot-recovery.md#arresto-imprevisto-e-pannello-frontale)
 
 ## Recupero RAID
 
-In **Archiviazione → Preparazione dischi**, **Recupero RAID** mostra le azioni disponibili per i volumi registrati. **Verifica assemblaggio** controlla i superstiti di un array fermo. L’anteprima indica quanti membri sono presenti. Dopo la conferma l’array viene assemblato in sola lettura e il filesystem rimane smontato.
+In **Archiviazione → Preparazione dischi**, **Recupero RAID** mostra le azioni pertinenti al volume e allo stato corrente. **Verifica assemblaggio** controlla i superstiti di un array fermo. L’anteprima indica quanti membri sono presenti. Dopo la conferma l’array viene assemblato in sola lettura e il filesystem rimane smontato.
 
 Per un array attivo con un solo membro mancante, seleziona il ricambio. **Verifica preparazione** propone una GPT e una partizione sul disco senza firme. **Verifica nuovo membro** propone la ricostruzione sulla partizione di ricambio. Ogni passo mostra la destinazione e richiede una conferma. In presenza del disco originale puoi usare **Verifica reintegro** dalla scheda dell’array.
 

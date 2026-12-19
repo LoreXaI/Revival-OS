@@ -628,8 +628,9 @@ function renderHardwareAlert(alert) {
   const acknowledged = alert.acknowledged === true || lastAcknowledgedAlert === id;
   const bay = alertBay(alert);
   hardwareAlert.dataset.health = alert.severity === "error" ? "critical" : "attention";
-  hardwareMessage.textContent = [alert.severity === "error" ? "Errore attivo" : "Avviso attivo",
+  const message = [alert.severity === "error" ? "Errore attivo" : "Avviso attivo",
     bay && "Baia " + bay, alertMessages.get(alert.code) ?? "Anomalia hardware"].filter(Boolean).join(" · ");
+  if (hardwareMessage.textContent !== message) hardwareMessage.textContent = message;
   hardwareAck.hidden = !administrator || !hasNativeSession() || acknowledged;
   if (acknowledged) hardwareFeedback.textContent = "Presa visione registrata";
 }
@@ -1022,6 +1023,7 @@ function storageHealth(data) {
   policyLabel.textContent = timer ? "Timer ATA · " + timer : "";
   renderHardwareAlert(data.storage_alert);
   renderStorageProtection(data.storage_protection);
+  window.revivalDashboard.showSmartRaidContext?.(data);
 
   const revision = JSON.stringify([disks.map(({age, energy, energyActivityAge, energyIsFresh, ...disk}) => disk), empty, administrator]);
   if (revision === smartDiskRevision) {
@@ -1711,7 +1713,10 @@ function renderView(data, {view, page}) {
   } else if (view === "storage") {
     if (page === "volumes") {
       table("raid", ["Array", "Livello", "Stato", "Membri", "Degradati"], data.raid, array =>
-        [array.name, array.level, array.state, array.members, array.degraded], "Nessun array rilevato.");
+        [array.name, smartLabel(array.level).toUpperCase() || noData,
+          arrayHealth.get(array.state) ?? array.state, array.members, array.degraded], "Nessun array rilevato.");
+      window.revivalDashboard.showRaidRecovery?.(data);
+      window.revivalDashboard.readRaidRecovery?.(data);
       const volumes = data.storage_protection?.volumes;
       const capacity = new Map(Array.isArray(volumes) ? volumes.slice(0, 8).map(volume =>
         [volume?.mountpoint, capacityLabels.get(volume?.space)]) : []);

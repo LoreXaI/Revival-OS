@@ -2964,22 +2964,86 @@ def exercise(driver, browser_url, screenshots=None):
         Fixture.layout["arrays"] = []
         Fixture.layout["arrays_truncated"] = False
         Fixture.layout["job"] = None
+        raid6_volume = "32ab419f-ea0c-44d0-8492-77674137b839"
         Fixture.layout["boot_recovery"] = [
-            {"name": "Volume dati principale", "phase": "resync", "percent": 37, "active": True,
+            {"volume": "primary", "array_uuid": primary["uuid"], "name": "Volume dati principale",
+             "phase": "resync", "percent": 37, "eta_seconds": 6240, "active": True, "md_confirmed": True,
              "message": "Linux MD sta risincronizzando i membri. Il volume rimane smontato."},
-            {"name": "Archivio RAID6", "phase": "missing", "active": False,
+            {"volume": raid6_volume, "name": "Archivio RAID6", "phase": "missing", "active": False,
              "message": "Membro assente o non identificato. Controlla i dischi."},
         ]
-        boot_recovery_text = "document.querySelector('#layout-recoveries').textContent"
+        boot_recovery_text = "document.querySelector('#layout-boot-recovery').textContent"
         count_before_recovery_poll = len(Fixture.management_actions)
         run("document.querySelector('#layout-reload').click()")
         eventually(lambda: run(
             "return !document.querySelector('#layout-recovery').hidden && "
-            f"{boot_recovery_text}.includes('Volume dati principale · 37%') && "
-            f"{boot_recovery_text}.includes('Archivio RAID6 · Membro assente')"
+            "document.querySelector('#layout-boot-recovery progress[value=\"37\"]')?.max === 100 && "
+            f"{boot_recovery_text}.includes('Risincronizzazione automatica') && "
+            f"{boot_recovery_text}.includes('Tempo residuo stimato') && "
+            f"{boot_recovery_text}.includes('Archivio RAID6 · Membro assente') && "
+            "document.querySelector('#layout-replacement-help-open').hidden && "
+            "!document.querySelector('#layout-recovery-actions [data-recovery-action]')"
         ))
+        if screenshots:
+            run("document.querySelector('#layout-recovery-heading').scrollIntoView(); window.scrollBy(0, -72)")
+            (screenshots / "revival-recovery-layout.png").write_bytes(b64decode(browser_request(driver, path + "/screenshot")))
+        Fixture.layout["boot_recovery"][1].update(phase="services", active=True,
+                                                 message="Volume disponibile. Attendo la riattivazione dei servizi.")
+        Fixture.telemetry_override = {
+            "mounts": [{"name": "/"}],
+            "storage_protection": {"arrays": [{"name": "md1", "state": "active", "missing": 1,
+                                               "sync_action": "idle"}],
+                                   "volumes": [{"mountpoint": f"/srv/revival/volumes/{raid6_volume}",
+                                                "device": "/dev/md1", "availability": "read-only"}]},
+        }
+        try:
+            run("location.hash = 'storage'")
+            eventually(lambda: run("return !document.querySelector('#raid-recovery').hidden && "
+                                   "document.querySelector('#raid-recovery-list progress[value=\"37\"]')?.max === 100 && "
+                                   "[...document.querySelectorAll('#raid-recovery-list .raid-recovery-row')].some(row => "
+                                   "row.textContent.includes('Archivio RAID6') && row.textContent.includes('Sola lettura'))"))
+            if screenshots:
+                (screenshots / "revival-recovery-volumes.png").write_bytes(b64decode(browser_request(driver, path + "/screenshot")))
+            run("const frame = document.createElement('iframe'); frame.id = 'mobile-recovery-fixture'; frame.src = '/#storage'; "
+                "frame.style.cssText = 'position:fixed;inset:0;width:390px;height:700px;border:0;z-index:10'; document.body.append(frame)")
+            try:
+                eventually(lambda: run("const doc = document.querySelector('#mobile-recovery-fixture').contentDocument; "
+                                       "return doc.querySelector('#raid-recovery-list progress[value=\"37\"]')?.max === 100"))
+                assert run("const win = document.querySelector('#mobile-recovery-fixture').contentWindow; "
+                           "const doc = win.document; const progress = doc.querySelector('#raid-recovery-list progress'); "
+                           "return win.innerWidth === 390 && doc.documentElement.scrollWidth <= win.innerWidth && "
+                           "progress.getBoundingClientRect().bottom < win.innerHeight && progress.getAttribute('aria-label')")
+                if screenshots:
+                    frame = browser_request(driver, path + "/element", {"using": "css selector", "value": "#mobile-recovery-fixture"})
+                    element_id = frame["element-6066-11e4-a52e-4f735466cecf"]
+                    (screenshots / "revival-recovery-mobile.png").write_bytes(
+                        b64decode(browser_request(driver, path + f"/element/{element_id}/screenshot")))
+            finally:
+                run("document.querySelector('#mobile-recovery-fixture').remove()")
+            run("location.hash = 'storage/disks'")
+            eventually(lambda: run("return !document.querySelector('#smart-raid-recovery').hidden && "
+                                   "document.querySelector('#smart-raid-recovery a').hash === '#storage'"))
+        finally:
+            Fixture.telemetry_override = {}
+        run("location.hash = 'storage/layout'")
+        eventually(lambda: run("return !document.querySelector('#layout').hidden && "
+                               "document.querySelector('#layout-boot-recovery progress[value=\"37\"]')?.max === 100"))
+        Fixture.layout["boot_recovery"][0].update(percent=38, eta_seconds=None)
+        eventually(lambda: run("return "
+                               "document.querySelector('#layout-boot-recovery progress[value=\"38\"]')?.max === 100 && "
+                               f"{boot_recovery_text}.includes('Stima in attesa')"), timeout=16)
+        Fixture.layout["boot_recovery"][0].update(md_confirmed=False, percent=None, eta_seconds=None)
+        Fixture.layout["arrays"] = [{**primary, "sync_action": "resync", "sync_progress": {"percent": 43, "eta_seconds": 555}}]
+        run("document.querySelector('#layout-reload').click()")
+        eventually(lambda: run(f"return {boot_recovery_text}.includes('Risincronizzazione da verificare') && "
+                               "document.querySelector('#layout-md-recovery progress[value=\"43\"]')?.max === 100"))
+        Fixture.layout["arrays"] = []
+        Fixture.layout["boot_recovery"][0].update(phase="journal", message="Ripristino del solo journal ext4 in corso.")
+        run("document.querySelector('#layout-reload').click()")
+        eventually(lambda: run(f"return {boot_recovery_text}.includes('Ripristino del journal ext4') && "
+                               "!document.querySelector('#layout-boot-recovery progress:not([hidden])')"))
         Fixture.layout["boot_recovery"][0] = {
-            "name": "Volume dati principale", "phase": "complete", "active": False,
+            "volume": "primary", "name": "Volume dati principale", "phase": "complete", "active": False,
             "message": "Ripristino completato. Volume rimontato.",
         }
         eventually(lambda: run(f"return {boot_recovery_text}.includes('Ripristino completato')"),
@@ -2994,6 +3058,7 @@ def exercise(driver, browser_url, screenshots=None):
         run("document.querySelector('#layout-reload').click()")
         eventually(lambda: run("return !document.querySelector('#layout-recovery').hidden && "
                                "document.querySelector('#layout-arrays').textContent.includes('Nessun volume RAID rilevato')"))
+        assert run("return document.querySelector('#layout-replacement-help-open').hidden")
         run("document.querySelector('[data-recovery-action=assemble-degraded]').click()")
         eventually(lambda: run("return !document.querySelector('#layout-preview').hidden"))
         assert run("return document.querySelector('#layout-plan').textContent.includes('1 di 2') && "
@@ -3024,6 +3089,20 @@ def exercise(driver, browser_url, screenshots=None):
         assert run("return !document.querySelector('#layout-replacement-help').open && "
                    "document.activeElement.id === 'layout-replacement-help-open'")
         assert len(Fixture.management_actions) == count_before_help
+        run("const select = document.querySelector('#layout-recoveries select'); select.selectedIndex = 1;"
+            "select.dispatchEvent(new Event('change', {bubbles:true})); select.focus();")
+        disk_selection = run("return document.querySelector('#layout-recoveries select').value")
+        run("document.querySelector('#layout-reload').click()")
+        eventually(lambda: run("return !document.querySelector('#layout-reload').disabled"))
+        assert run("return document.activeElement.matches('#layout-recoveries select') && document.activeElement.value") == disk_selection
+        replacement_candidates = Fixture.layout["recoveries"][0]["candidates"]
+        Fixture.layout["recoveries"][0]["candidates"] = []
+        run("document.querySelector('#layout-reload').click()")
+        eventually(lambda: run("const select = document.querySelector('#layout-recoveries select'); return !select?.value && "
+                               "document.querySelector('[data-recovery-action=replace-member]')?.disabled !== false"))
+        Fixture.layout["recoveries"][0]["candidates"] = replacement_candidates
+        run("document.querySelector('#layout-reload').click()")
+        eventually(lambda: run("return document.querySelector('#layout-recoveries select')?.options.length === 2"))
         run("const select = document.querySelector('#layout-recoveries select'); select.selectedIndex = 1;"
             "select.dispatchEvent(new Event('change', {bubbles:true}));")
         for refusal in (
@@ -3064,7 +3143,10 @@ def exercise(driver, browser_url, screenshots=None):
         eventually(lambda: run("return document.querySelector('#layout-job').textContent.includes('Richiesta di sostituzione accettata') && "
                                "document.querySelector('#layout-arrays summary')?.textContent.includes('Ricostruzione') && "
                                "document.querySelector('#layout-recovery').textContent.includes('Sostituzione registrata') && "
-                               "!document.querySelector('#layout-recoveries button')"))
+                               "!document.querySelector('#layout-recovery-actions button')"))
+        Fixture.layout["arrays"][0]["sync_progress"] = {"percent": 42, "eta_seconds": 3600}
+        eventually(lambda: run("return document.querySelector('#layout-md-recovery progress[value=\"42\"]')?.max === 100 && "
+                               "document.querySelector('#layout-md-recovery').textContent.includes('Tempo residuo stimato')"), timeout=16)
         assert Fixture.recovery_plan == {"revision": "e" * 64, "mode": "replace-member", "disks": ["d" * 64],
                                          "partition": 3, "array_uuid": primary["uuid"]}
         Fixture.layout["arrays"][0].update(state="clean", sync_action="idle", degraded=0)
