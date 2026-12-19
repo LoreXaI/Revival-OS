@@ -41,6 +41,10 @@ I template standard CMAC e CCM della Crypto API non accettano gli ECB e CBC del 
 
 Il banco fisico ha usato file sintetici da 12 MiB in RAM e quattro repliche per direzione, protezione e taglia a 64 e 96 KiB. Le 46 copie, compreso il controllo a 192 KiB, hanno rispettato lo SHA-256 atteso. Il guadagno a 96 KiB riguarda la scrittura nel banco provato. In lettura è aumentata la CPU per MiB, quindi la RC25 conserva i limiti SMB attuali. [Rapporto con conteggi e metodo](https://github.com/LoreXaI/Revival-OS/blob/main/docs/evidence/protocol-efficiency/samba.md#confronto-fisico-delle-richieste-smb)
 
+### Copie TX di Samba nella r4 sperimentale
+
+Sul TS-419P+ sono state provate risposte cifrate per READ da 8 MiB con l’API CCM incrementale standard di Nettle. Il percorso di laboratorio elimina due copie integrali nel livello vettoriale. In tre coppie da 60 secondi con NFS libero, il picco di memoria residente del worker scende di 7,5–8,2 MiB. La copia SMB avanza di più in due coppie, resta uguale nella terza e verifica l’integrità in tutte. La CPU per MiB aggregato resta vicina al riferimento. CESA conserva il backend qualificato e il suo limite di 128 KiB sul messaggio completo. La gestione dei buffer resta sperimentale. [Prove fisiche e contatori separati](https://github.com/LoreXaI/Revival-OS/blob/experimental/smb-datapath/docs/evidence/v1.91-rc1/smb-copy-qualification.md)
+
 ## Download Station e aMule
 
 - **Recheck rTorrent con Samba AES-CCM in parallelo.** Nella qualifica del passaggio ad AF_ALG diretto sul Kirkwood, la mediana del recheck è passata da **23,13 a 27,22 MiB/s** su tre repliche bilanciate. Il caso con entrambe le applicazioni attive è ripreso nella [qualifica CESA RC25](rc25.md#cesa-sul-kirkwood).
