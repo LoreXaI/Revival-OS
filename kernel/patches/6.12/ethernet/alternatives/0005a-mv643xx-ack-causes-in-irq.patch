@@ -1,0 +1,213 @@
+Subject: [PATCH ETH-05A] net: mv643xx_eth: acknowledge causes in the IRQ handler
+
+Acknowledge supported interrupt causes before masking and scheduling,
+including extended causes seen with the main mask off. Keep separate
+pending bits under irq_lock so NAPI clearing a drained queue cannot
+erase a new IRQ. Merge them with one hardware snapshot per positive
+poll. Keep TX, RX and refill accounting intact.
+
+Only the latest successful completion may rearm interrupts. Mask
+both interrupt banks at shutdown, as already done on stop.
+
+diff --git a/drivers/net/ethernet/marvell/mv643xx_eth.c b/drivers/net/ethernet/marvell/mv643xx_eth.c
+--- a/drivers/net/ethernet/marvell/mv643xx_eth.c
++++ b/drivers/net/ethernet/marvell/mv643xx_eth.c
+@@ -413,8 +413,13 @@
+ 	struct work_struct tx_timeout_task;
+ 
+ 	struct napi_struct napi;
+-	spinlock_t irq_lock;	/* Serializes port_up and interrupt masking. */
++	spinlock_t irq_lock;	/* Port state, masks, causes and poll_seq */
+ 	bool port_up;
++	u8 irq_link;
++	u8 irq_tx;
++	u8 irq_tx_end;
++	u8 irq_rx;
++	u64 poll_seq;
+ 	u32 int_mask;
+ 	u8 next_txq;
+ 	u8 next_rxq;
+@@ -2245,44 +2250,82 @@
+ 
+ 
+ /* netdev ops and related ***************************************************/
+-/* Only the poller acknowledges causes and updates the pending masks.
+- * A stale TX_END is harmless: txq_kick() checks under the TX lock.
++/* Both callers hold irq_lock. Keep W0C causes separate from work_*
++ * so that clearing a drained queue cannot discard a concurrent IRQ.
+  */
+-static void mv643xx_eth_collect_events(struct mv643xx_eth_private *mp)
++static int mv643xx_eth_collect_events(struct mv643xx_eth_private *mp, bool irq)
+ {
+-	u32 int_cause;
+-	u32 int_cause_ext;
++	u32 cause = rdlp(mp, INT_CAUSE) & mp->int_mask;
++	u32 ext = 0;
+ 
+-	int_cause = rdlp(mp, INT_CAUSE) & mp->int_mask;
+-	if (!int_cause)
+-		return;
++	if (!cause)
++		return 0;
++
++	if (cause & INT_EXT) {
++		cause &= ~INT_EXT;
++		ext = rdlp(mp, INT_CAUSE_EXT) & (INT_EXT_LINK_PHY | INT_EXT_TX);
++	}
++
++	/* INT_MASK alone need not silence the extended source. Service
++	 * enabled extended causes even during polling. Do not claim a
++	 * shared IRQ for masked main causes or an empty summary alone.
++	 */
++	if (irq && !ext && !(cause & rdlp(mp, INT_MASK)))
++		return 0;
++
++	if (cause) {
++		wrlp(mp, INT_CAUSE, ~cause);
++		mp->irq_tx_end |= ((cause & INT_TX_END) >> 19) &
++				  ~(rdlp(mp, TXQ_COMMAND) & 0xff);
++		mp->irq_rx |= (cause & INT_RX) >> 2;
++	}
++
++	if (ext) {
++		wrlp(mp, INT_CAUSE_EXT, ~ext);
++		/* Drain posted ACKs before reclaim. TXQ_COMMAND already
++		 * flushes the main ACK. IRQ uses the mask readback below.
++		 */
++		if (!irq)
++			rdlp(mp, INT_CAUSE_EXT);
++		if (ext & INT_EXT_LINK_PHY)
++			mp->irq_link = 1;
++		mp->irq_tx |= ext & GENMASK(mp->txq_count - 1, 0);
++	}
++
++	return 1;
++}
+ 
+-	int_cause_ext = 0;
+-	if (int_cause & INT_EXT) {
+-		int_cause &= ~INT_EXT;
+-		int_cause_ext = rdlp(mp, INT_CAUSE_EXT);
+-	}
+-
+-	if (int_cause) {
+-		wrlp(mp, INT_CAUSE, ~int_cause);
+-		mp->work_tx_end |= ((int_cause & INT_TX_END) >> 19) &
+-				~(rdlp(mp, TXQ_COMMAND) & 0xff);
+-		mp->work_rx |= (int_cause & INT_RX) >> 2;
+-	}
+-
+-	int_cause_ext &= INT_EXT_LINK_PHY | INT_EXT_TX;
+-	if (int_cause_ext) {
+-		wrlp(mp, INT_CAUSE_EXT, ~int_cause_ext);
+-		if (int_cause_ext & INT_EXT_LINK_PHY)
+-			mp->work_link = 1;
+-		mp->work_tx |= int_cause_ext & GENMASK(mp->txq_count - 1, 0);
++/* Merge once per positive-budget poll. A later IRQ sets MISSED or
++ * schedules another poll, including across napi_complete_done().
++ */
++static u64 mv643xx_eth_take_events(struct mv643xx_eth_private *mp)
++{
++	unsigned long flags;
++	u64 seq;
++
++	spin_lock_irqsave(&mp->irq_lock, flags);
++	seq = ++mp->poll_seq;
++	if (mp->port_up) {
++		mv643xx_eth_collect_events(mp, false);
++		mp->work_link |= mp->irq_link;
++		mp->work_tx |= mp->irq_tx;
++		mp->work_tx_end |= mp->irq_tx_end;
++		mp->work_rx |= mp->irq_rx;
++		mp->irq_link = 0;
++		mp->irq_tx = 0;
++		mp->irq_tx_end = 0;
++		mp->irq_rx = 0;
+ 	}
++	spin_unlock_irqrestore(&mp->irq_lock, flags);
++
++	return seq;
+ }
+ 
+ static void mv643xx_eth_schedule(struct mv643xx_eth_private *mp)
+ {
+ 	/* Mask even for MISSED, e.g. if busy polling owns NAPI. */
+ 	wrlp(mp, INT_MASK, 0);
++	rdlp(mp, INT_MASK);
+ 	napi_schedule(&mp->napi);
+ }
+ 
+@@ -2294,7 +2337,7 @@
+ 	unsigned long flags;
+ 
+ 	spin_lock_irqsave(&mp->irq_lock, flags);
+-	if (mp->port_up && (rdlp(mp, INT_CAUSE) & rdlp(mp, INT_MASK))) {
++	if (mp->port_up && mv643xx_eth_collect_events(mp, true)) {
+ 		mv643xx_eth_schedule(mp);
+ 		ret = IRQ_HANDLED;
+ 	}
+@@ -2565,7 +2608,8 @@
+ 	       (mp->refill_deferred && !timer_pending(&mp->rx_oom));
+ }
+ 
+-static void mv643xx_eth_complete(struct mv643xx_eth_private *mp, int work_done)
++static void mv643xx_eth_complete(struct mv643xx_eth_private *mp, int work_done,
++				 u64 seq)
+ {
+ 	struct napi_struct *napi = &mp->napi;
+ 	unsigned long flags;
+@@ -2576,7 +2620,8 @@
+ 	rcu_read_lock();
+ 	if (napi_complete_done(napi, work_done)) {
+ 		spin_lock_irqsave(&mp->irq_lock, flags);
+-		if (mp->port_up && !napi_is_scheduled(napi))
++		/* A newer poll may already have completed with IRQs deferred. */
++		if (mp->port_up && mp->poll_seq == seq && !napi_is_scheduled(napi))
+ 			wrlp(mp, INT_MASK, mp->int_mask);
+ 		spin_unlock_irqrestore(&mp->irq_lock, flags);
+ 	}
+@@ -2588,6 +2633,7 @@
+ 	struct mv643xx_poll_sample sample = {};
+ 	struct mv643xx_eth_private *mp;
+ 	int work_done, returned;
++	u64 seq;
+ 
+ 	mp = container_of(napi, struct mv643xx_eth_private, napi);
+ 
+@@ -2599,7 +2645,7 @@
+ 	}
+ 
+ 	/* Take one snapshot per poll, including when TX is backlogged. */
+-	mv643xx_eth_collect_events(mp);
++	seq = mv643xx_eth_take_events(mp);
+ 	if (mp->work_link) {
+ 		mp->work_link = 0;
+ 		handle_link_event(mp);
+@@ -2616,7 +2662,7 @@
+ 	returned = mv643xx_eth_repoll(mp, work_done, budget) ? budget : work_done;
+ 	poll_finish(mp, &sample, budget, returned);
+ 	if (returned < budget)
+-		mv643xx_eth_complete(mp, work_done);
++		mv643xx_eth_complete(mp, work_done, seq);
+ 
+ 	return returned;
+ }
+@@ -2793,6 +2839,10 @@
+ 	port_start(mp);
+ 
+ 	spin_lock_irq(&mp->irq_lock);
++	mp->irq_link = 0;
++	mp->irq_tx = 0;
++	mp->irq_tx_end = 0;
++	mp->irq_rx = 0;
+ 	mp->port_up = true;
+ 	mp->refill_deferred = mp->work_rx_refill;
+ 	if (mp->refill_deferred)
+@@ -3644,6 +3694,7 @@
+ 	/* Mask all interrupts on ethernet port */
+ 	spin_lock_irq(&mp->irq_lock);
+ 	mp->port_up = false;
++	wrlp(mp, INT_MASK_EXT, 0);
+ 	wrlp(mp, INT_MASK, 0);
+ 	rdlp(mp, INT_MASK);
+ 	spin_unlock_irq(&mp->irq_lock);

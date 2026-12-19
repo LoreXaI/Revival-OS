@@ -1,0 +1,168 @@
+Subject: [PATCH ETH-05B] net: mv643xx_eth: mask both interrupt banks during NAPI
+
+An enabled extended cause may hold the interrupt line asserted even
+with the main mask cleared. Mask both banks and flush the writes before
+scheduling NAPI. Restore both masks together after successful completion.
+
+Keep acknowledgment in the positive-budget poll. Sample extended
+causes directly since disabling their mask may also hide the summary.
+Drain extended ACKs before inspecting rings. Exclude stale completion
+tails from rearming and use one mask order at open, stop and shutdown.
+
+diff --git a/drivers/net/ethernet/marvell/mv643xx_eth.c b/drivers/net/ethernet/marvell/mv643xx_eth.c
+--- a/drivers/net/ethernet/marvell/mv643xx_eth.c
++++ b/drivers/net/ethernet/marvell/mv643xx_eth.c
+@@ -123,6 +123,7 @@
+ #define INT_CAUSE_EXT			0x0064
+ #define  INT_EXT_LINK_PHY		0x00110000
+ #define  INT_EXT_TX			0x000000ff
++#define  INT_EXT_ENABLED		(INT_EXT_LINK_PHY | INT_EXT_TX)
+ #define INT_MASK			0x0068
+ #define INT_MASK_EXT			0x006c
+ #define TX_FIFO_URGENT_THRESHOLD	0x0074
+@@ -413,8 +414,9 @@
+ 	struct work_struct tx_timeout_task;
+ 
+ 	struct napi_struct napi;
+-	spinlock_t irq_lock;	/* Serializes port_up and interrupt masking. */
++	spinlock_t irq_lock;	/* Port state, masks and poll_seq */
+ 	bool port_up;
++	u64 poll_seq;
+ 	u32 int_mask;
+ 	u8 next_txq;
+ 	u8 next_rxq;
+@@ -2253,15 +2255,11 @@
+ 	u32 int_cause;
+ 	u32 int_cause_ext;
+ 
+-	int_cause = rdlp(mp, INT_CAUSE) & mp->int_mask;
+-	if (!int_cause)
+-		return;
+-
+-	int_cause_ext = 0;
+-	if (int_cause & INT_EXT) {
+-		int_cause &= ~INT_EXT;
+-		int_cause_ext = rdlp(mp, INT_CAUSE_EXT);
+-	}
++	/* Masking the extended bank may deassert INT_EXT even with
++	 * pending raw causes. Use the configured masks for both banks.
++	 */
++	int_cause = rdlp(mp, INT_CAUSE) & mp->int_mask & ~INT_EXT;
++	int_cause_ext = rdlp(mp, INT_CAUSE_EXT) & INT_EXT_ENABLED;
+ 
+ 	if (int_cause) {
+ 		wrlp(mp, INT_CAUSE, ~int_cause);
+@@ -2270,19 +2268,32 @@
+ 		mp->work_rx |= (int_cause & INT_RX) >> 2;
+ 	}
+ 
+-	int_cause_ext &= INT_EXT_LINK_PHY | INT_EXT_TX;
+ 	if (int_cause_ext) {
+ 		wrlp(mp, INT_CAUSE_EXT, ~int_cause_ext);
++		/* Drain the ACK before inspecting the rings. A later write
++		 * could otherwise clear a new completion on the same queue.
++		 */
++		(void)rdlp(mp, INT_CAUSE_EXT);
+ 		if (int_cause_ext & INT_EXT_LINK_PHY)
+ 			mp->work_link = 1;
+ 		mp->work_tx |= int_cause_ext & GENMASK(mp->txq_count - 1, 0);
+ 	}
+ }
+ 
++/* Caller holds irq_lock. The extended bank may assert the line
++ * independently. Flush both writes before handing off to NAPI or IRQ.
++ */
++static void mv643xx_eth_set_irq_masks(struct mv643xx_eth_private *mp, bool enable)
++{
++	wrlp(mp, INT_MASK_EXT, enable ? INT_EXT_ENABLED : 0);
++	wrlp(mp, INT_MASK, enable ? mp->int_mask : 0);
++	(void)rdlp(mp, INT_MASK);
++}
++
+ static void mv643xx_eth_schedule(struct mv643xx_eth_private *mp)
+ {
+ 	/* Mask even for MISSED, e.g. if busy polling owns NAPI. */
+-	wrlp(mp, INT_MASK, 0);
++	mv643xx_eth_set_irq_masks(mp, false);
+ 	napi_schedule(&mp->napi);
+ }
+ 
+@@ -2294,7 +2305,9 @@
+ 	unsigned long flags;
+ 
+ 	spin_lock_irqsave(&mp->irq_lock, flags);
+-	if (mp->port_up && (rdlp(mp, INT_CAUSE) & rdlp(mp, INT_MASK))) {
++	if (mp->port_up &&
++	    ((rdlp(mp, INT_CAUSE) & rdlp(mp, INT_MASK) & ~INT_EXT) ||
++	     (rdlp(mp, INT_CAUSE_EXT) & rdlp(mp, INT_MASK_EXT)))) {
+ 		mv643xx_eth_schedule(mp);
+ 		ret = IRQ_HANDLED;
+ 	}
+@@ -2569,15 +2582,24 @@
+ {
+ 	struct napi_struct *napi = &mp->napi;
+ 	unsigned long flags;
++	u64 seq;
+ 
+ 	/* Pair with synchronize_net() on stop. Do not hold irq_lock while
+ 	 * napi_complete_done() may deliver GRO packets up the stack.
+ 	 */
+ 	rcu_read_lock();
++	/* A newer completion may release SCHED but defer hard IRQs.
++	 * Invalidate older tails even when this completion returns false.
++	 */
++	spin_lock_irqsave(&mp->irq_lock, flags);
++	seq = ++mp->poll_seq;
++	spin_unlock_irqrestore(&mp->irq_lock, flags);
++
+ 	if (napi_complete_done(napi, work_done)) {
+ 		spin_lock_irqsave(&mp->irq_lock, flags);
+-		if (mp->port_up && !napi_is_scheduled(napi))
+-			wrlp(mp, INT_MASK, mp->int_mask);
++		if (mp->port_up && mp->poll_seq == seq &&
++		    !napi_is_scheduled(napi))
++			mv643xx_eth_set_irq_masks(mp, true);
+ 		spin_unlock_irqrestore(&mp->irq_lock, flags);
+ 	}
+ 	rcu_read_unlock();
+@@ -2742,6 +2764,9 @@
+ 	int err;
+ 	int i;
+ 
++	spin_lock_irq(&mp->irq_lock);
++	mv643xx_eth_set_irq_masks(mp, false);
++	spin_unlock_irq(&mp->irq_lock);
+ 	wrlp(mp, INT_CAUSE, 0);
+ 	wrlp(mp, INT_CAUSE_EXT, 0);
+ 	rdlp(mp, INT_CAUSE_EXT);
+@@ -2798,8 +2823,7 @@
+ 	if (mp->refill_deferred)
+ 		mod_timer(&mp->rx_oom, jiffies + (HZ / 10));
+ 	napi_enable(&mp->napi);
+-	wrlp(mp, INT_MASK_EXT, INT_EXT_LINK_PHY | INT_EXT_TX);
+-	wrlp(mp, INT_MASK, mp->int_mask);
++	mv643xx_eth_set_irq_masks(mp, true);
+ 	spin_unlock_irq(&mp->irq_lock);
+ 
+ 	return 0;
+@@ -2851,9 +2875,7 @@
+ 	 * rings, so no poll can rearm the timer after cancellation.
+ 	 */
+ 	mp->port_up = false;
+-	wrlp(mp, INT_MASK_EXT, 0x00000000);
+-	wrlp(mp, INT_MASK, 0x00000000);
+-	rdlp(mp, INT_MASK);
++	mv643xx_eth_set_irq_masks(mp, false);
+ 	spin_unlock_irq(&mp->irq_lock);
+ 
+ 	napi_disable(&mp->napi);
+@@ -3644,8 +3666,7 @@
+ 	/* Mask all interrupts on ethernet port */
+ 	spin_lock_irq(&mp->irq_lock);
+ 	mp->port_up = false;
+-	wrlp(mp, INT_MASK, 0);
+-	rdlp(mp, INT_MASK);
++	mv643xx_eth_set_irq_masks(mp, false);
+ 	spin_unlock_irq(&mp->irq_lock);
+ 
+ 	if (netif_running(mp->dev))
