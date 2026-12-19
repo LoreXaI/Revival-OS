@@ -36,4 +36,10 @@ La r4 originale ha completato sei finestre da un minuto con SMB cifrato, NFS e t
 
 La r4 può rivendicare un sommario EXT vuoto senza elaborare descrittori. La fixture usa gli estratti dei driver e del core IRQ Linux 6.12.119 per distinguere il mascheramento MAC, il riarmo Orion e il lavoro effettivo del poll. La ricerca prosegue offline con C0 per la diagnostica e C1 per isolare il credito TX. Il costo dei contatori e l’effetto prestazionale della contabilità TX restano da misurare sul silicio. [Fixture e audit NAPI](https://github.com/LoreXaI/Revival-OS/blob/experimental/mv643xx-eth/docs/evidence/v1.91-rc1/tools/ethernet/irq-lifecycle/README.md)
 
+## C2 sul TS-419P+
+
+C2 separa anche il credito per il refill RX. Con NFS libero, rispetto a C1 il banco ha misurato circa il 28% di IRQ/MiB in meno, con Samba a 1,07 MiB/s. La coalescenza nativa resta RX/TX 250/0 µs. Ripetendo il controllo con gli stessi parametri, il numero di IRQ per MiB è variato da 54,27 a 68,02. Le differenze fra impostazioni vanno quindi confrontate con controlli intercalati. [Rapporto C2 e matrice fisica](https://github.com/LoreXaI/Revival-OS/blob/5ae610359aea6580335a93343b0538ef2c437ac5/docs/evidence/v1.91-rc1/kernel-mv643xx-c-series-results.md)
+
+ETH-T0 è la sonda di laboratorio per distinguere raccolta degli eventi, esito di completamento NAPI e scrittura di riarmo. La durata del poll sul dispositivo richiede una misura dedicata. Prima di sperimentare BQL occorre dimostrare che la contabilità dei byte si chiuda anche nei recuperi forzati. Per il batching TX occorre misurare le sequenze di invio che consentono di raggruppare le scritture. [Studio BQL e batching](https://github.com/LoreXaI/Revival-OS/blob/experimental/mv643xx-eth/docs/evidence/v1.91-rc1/tools/ethernet/bql-tx-batching.md)
+
 [Kernel e driver di sistema](../architecture/kernel-maintenance.md) · [Torna alla ricerca sulla r3](index.md)
