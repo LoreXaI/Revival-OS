@@ -175,6 +175,28 @@ static int poll(int b)
 {
 	int n=mv643xx_eth_poll(&p.napi,b);
 	assert(0<=n && n<=b && !locked && !rcu);
+#ifdef TRACE
+	/* Stream deterministic host state, excluding addresses, after each poll.
+	 * Compare only on the same host with the same diagnostic setting.
+	 */
+	const u32 state[] = {
+		b, n, consumed, gro, completions, kicks, resets, unmaps,
+		p.work_tx, p.work_tx_end, p.work_link, p.work_rx, p.work_rx_refill,
+		p.next_txq, p.next_rxq, p.next_refill, p.rx_oom.due, p.port_up,
+		p.napi.scheduled, reg[INT_CAUSE], reg[INT_CAUSE_EXT], reg[INT_MASK]
+	};
+	assert(fwrite(state, sizeof state, 1, stdout)==1);
+	for (int i=0; i<p.rxq_count; i++) {
+		const u32 ring[] = {
+			p.rxq[i].rx_desc_count, p.rxq[i].rx_curr_desc, p.rxq[i].rx_used_desc,
+			p.txq[i].tx_desc_count, p.txq[i].tx_used_desc, device.q[i].stopped
+		};
+		assert(fwrite(ring, sizeof ring, 1, stdout)==1);
+	}
+#ifdef CONFIG_MV643XX_ETH_POLL_STATS
+	assert(fwrite(&p.poll_stats, sizeof p.poll_stats, 1, stdout)==1);
+#endif
+#endif
 	return n;
 }
 #define irq() mv643xx_eth_irq(0,&device)

@@ -70,7 +70,7 @@ static int rxq_process(struct rx_queue *q,int limit) {
  return done;
 }
 #define unlikely(x) (x)
-#define container_of(p,t,m) (&priv)
+#define container_of(p,t,m) (assert((p)==&priv.m), &priv)
 #define mv643xx_eth_collect_events(mp)
 #define handle_link_event(mp) abort()
 #define txq_kick(q) abort()
