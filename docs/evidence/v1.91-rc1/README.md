@@ -102,3 +102,19 @@ Il PC Linux usa Python 3.12.14 e apre una nuova connessione HTTPS per ogni GET d
 **Interpretazione.** Da B a C il p95 aggregato scende di 9,4 ms (19,9%), ma il p99 sale di 6,1 ms e il massimo passa da 72,5 a 159,5 ms. La durata mediana della copia aumenta di 3,74 secondi (18,3%). Gli intervalli dei p95 delle repliche si sovrappongono. La misura conferma che il launcher applica la classe richiesta e che la copia progredisce. Non dimostra un vantaggio costante per l’utente. Conserviamo il comportamento ordinario come default e il background per lavori isolati che lo richiedono.
 
 Le finestre includono l’attività dei servizi già avviati. Cambiamenti della cache, del carico e della collocazione fisica delle copie possono contribuire alla dispersione. Questa prova non isola letture e scritture, non misura il rendering della dashboard autenticata e non qualifica copie SMB/NFS/SFTP, streaming concorrente con un check MD reale, recheck dei download, profili dinamici o consumo a riposo.
+
+### TS-419P+ · Finestra alternata di 10 minuti, 19 dicembre 2026
+
+Il test fisico sulla r2 ha usato dati sintetici e client LAN. Il RAID1 è rimasto inattivo. La finestra costituisce il riferimento per ripetere lo stesso carico durante un turno ordinario di verifica RAID o di SMART. L'audit aggiornato controlla la presenza del tick condiviso dalle tre manutenzioni. Questa correzione appartiene alla build e alla CI.
+
+| Fase | Durata | Richieste di telemetria autenticata | p50 | p95 |
+| --- | ---: | ---: | ---: | ---: |
+| DLNA e dashboard | 2 min | 40 | 433 ms | 873 ms |
+| DLNA, copia SMB cifrata e File Manager | 4 min | 80 | 854 ms | 1.806 ms |
+| DLNA e Download Station | 4 min | 80 | 415 ms | 1.002 ms |
+
+Il client ha ricevuto e decodificato l'intero video sintetico da 644,6 MiB in 600,007 s. SHA-256 corrispondente. Durante la seconda fase una copia SMB da 644,6 MiB ha mantenuto 3,75 MiB/s con SHA-256 corrispondente. Elenco, creazione, rinomina e rimozione della cartella di prova sono riusciti. Una prova preliminare separata ha verificato la stessa copia SMB senza streaming a 3,42 MiB/s, prima di ricevere un HTTP 503 dal File Manager. Nella finestra alternata le operazioni registrate hanno restituito esito positivo.
+
+Download Station ha scaricato 20 MiB e servito 28,7 MiB a due peer sintetici locali. I due file sono stati verificati con SHA-256 sul NAS. Il peer di upload ha verificato un ciclo completo di lettura. Il contatore del peer di download ha registrato 34 riconnessioni complessive e il tracciato non distingue quelle successive al completamento. Nei campioni ai confini delle fasi MemAvailable era compresa fra 427.548 e 429.844 KiB. La CPU totale attiva è stata dell'83,6% nella fase SMB e del 46,3% nella fase Download Station. I membri SATA erano a 26–27 °C. Nessuna degradazione RAID, discrepanza o errore ext4 osservato.
+
+La pianificazione ordinaria è stata ripristinata prima dell'avvio della finestra e il turno RAID aggiuntivo non è partito. Dopo la prova sono stati rimossi la condivisione, i file e le due sessioni torrent, e l'accesso temporaneo è stato revocato. Il campione comprende una replica da 10 minuti, con richieste HTTPS di telemetria e riproduzione DLNA decodificata dal client. La campagna precedente misurava la pagina HTTPS e copie locali. I due banchi misurano operazioni differenti.
