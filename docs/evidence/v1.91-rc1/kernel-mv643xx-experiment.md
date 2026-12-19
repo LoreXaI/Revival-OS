@@ -9,6 +9,8 @@ Il ramo `experimental/mv643xx-eth` parte dal tag `v1.91-rc1-r4`, commit `8e196b6
 | ETH-00 | Statistiche del poll per porta, via `ethtool -S`, abilitate a compilazione. Distinguono descrittori TX, RX consumati e consegnati a GRO, refill, maschere pendenti e richieste di ripoll. | Driver r4 con contatori. |
 | ETH-01 | Credito di 64 descrittori TX per callback, a turni di 16 e con rotazione delle code. Una coda RX può avanzare nella stessa callback. RX e refill condividono ancora il proprio budget. | Isola la separazione TX. |
 | ETH-02 | Credito separato di 64 slot di refill, anch’esso a turni di 16. Rifornisce buchi precedenti e fra i gruppi RX. Differisce l’allocazione fallita e il mapping RX fallito tramite il timer della porta. | Isola la separazione del refill e la relativa gestione degli errori. |
+| ETH-03 | Riorganizza la selezione delle code e il completamento NAPI. | Tracce host coincidenti con ETH-02. |
+| ETH-04 | Aggiunge un turno limitato per recuperare buchi già presenti e differisce le sole code fallite. | Misura il recupero del ring e il costo aggiuntivo per poll. |
 
 Freebox aveva proposto di addebitare al budget NAPI il solo RX. Revival conserva limiti espliciti ai lavori ausiliari sul single-core ed esercita le transizioni introdotte fra le tre patch. Le 64 unità per credito sono valori di laboratorio. Il conteggio TX è per descrittore, quindi uno skb segmentato può usare più turni. Il reclaim forzato su discesa del link usa il percorso esistente. [Proposta Freebox](https://lists.openwall.net/linux-kernel/2015/03/04/1218)
 
@@ -18,7 +20,7 @@ Se un’allocazione o mapping RX fallisce, il ring mantiene il buco senza cederl
 
 ## Recupero del refill con RX sostenuto
 
-ETH-03 isola la pulizia funzionale del poll. Le tracce delle fixture coincidono con ETH-02, sia a contatori accesi sia a contatori spenti. ETH-04 limita a 16 slot il recupero aggiuntivo per poll in presenza di buchi residui. In una fixture con 64 RX in ogni callback, il debito di 64 slot resta costante con ETH-02 e ETH-03. Con ETH-04 scende a 48, 32, 16 e infine zero. La fixture usa callback, ring e fallimenti sintetici. Il beneficio su softirq, scarti e CPU disponibile per Samba resta da misurare sul MAC. [Contratto Linux NAPI](https://docs.kernel.org/6.12/networking/napi.html)
+ETH-03 separa le responsabilità del poll preservando le decisioni osservate nelle fixture. Le tracce delle fixture coincidono con ETH-02, sia a contatori accesi sia a contatori spenti. ETH-04 limita a 16 slot il recupero aggiuntivo per poll in presenza di buchi residui. In una fixture con 64 RX in ogni callback, il debito di 64 slot resta costante con ETH-02 e ETH-03. Con ETH-04 scende a 48, 32, 16 e infine zero. La fixture usa callback, ring e fallimenti sintetici. Il beneficio su softirq, scarti e CPU disponibile per Samba resta da misurare sul MAC. [Contratto Linux NAPI](https://docs.kernel.org/6.12/networking/napi.html)
 
 ## Riscontro sulla r4 di partenza
 
@@ -61,4 +63,4 @@ Per ripetere ETH-00 prepara lo stadio `eth00` in una directory nuova ed esegui `
 
 Il confronto fisico del candidato parte da SMB e NFS isolati, poi li combina con NFS limitato e libero, e include un controllo con check MD. I criteri sono integrità, avanzamento applicativo, CPU/MiB, andamento delle code e contatori del MAC, con repliche isolate per versione. Equità più aggressiva, riciclo buffer, BQL, coalescenza e sincronizzazione cache restano candidati di ricerca.
 
-La matrice di sette kernel LCD Lab e la sequenza di confronto sono nella [preparazione del banco fisico](kernel-mv643xx-physical.md).
+La matrice di undici kernel LCD Lab, le due review e la sequenza di confronto sono nella [preparazione del banco fisico](kernel-mv643xx-physical.md).
