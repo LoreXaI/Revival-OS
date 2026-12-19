@@ -44,31 +44,46 @@ if [ "$1" = verify ]; then
     mdadm --stop /dev/md0
     exit 0
 fi
-if [ "$1" = cancel ]; then
-    wait_unowned() {
-        # A late startup notification can look like replacement. The watcher
-        # must leave the check alone when it no longer has ownership evidence.
-        step=unowned
+if [ "$1" = replace ] || [ "$1" = timeout ]; then
+    # Hold the watcher while another writer stops and replaces its check.
+    # Even a pending cancellation must leave that new check untouched.
+    step=$1
+    rm /run/observation
+    : >/run/observation
+    md_control start "$md" /run/observation /run/control
+    owner=$(pidof observer)
+    kill -STOP "$owner"
+    if [ "$1" = timeout ]; then
+        # The writer has already closed by the time the watcher resumes.
+        if /mnt/observer cancel /run/control; then exit 1; fi
+        kill -CONT "$owner"
+        sleep .25
         if /mnt/observer running /run/observation; then exit 1; fi
-        test ! -s /run/observation
-        grep -qx check "$md/sync_action"
-        echo "UNOWNED $mode $(cat "$md/sync_completed")"
-        while grep -qx check "$md/sync_action"; do
-            snapshot | cmp /run/sys-before -
-            sleep .25
-        done
+    else
+        echo idle >"$md/sync_action"
         grep -qx idle "$md/sync_action"
-        grep -qx 0 "$md/mismatch_cnt"
-        grep -qx 0 "$md/sync_min"
-        test ! -s /run/observation
-        snapshot | cmp /run/sys-before -
-        echo "FINISHED_UNOWNED $mode"
-        exit 0
-    }
+        until grep -qx none "$md/sync_completed"; do sleep .1; done
+        echo 0 >"$md/sync_min"
+        echo check >"$md/sync_action"
+        /mnt/observer cancel /run/control &
+        caller=$!
+        sleep .1
+        kill -CONT "$owner"
+        wait "$caller"
+    fi
+    grep -qx check "$md/sync_action"
+    test ! -s /run/observation
+    while grep -qx check "$md/sync_action"; do sleep .25; done
+    grep -qx idle "$md/sync_action"
+    grep -qx 0 "$md/sync_min"
+    test ! -s /run/observation
+    echo "FINISHED $1"
+    exit 0
+fi
+if [ "$1" = cancel ]; then
     step=mount
-    # Reset a cancelled checkpoint only on these disposable fixture disks.
-    mount -o remount,rw,nosuid,nodev,noexec,relatime /sys
-    echo 0 >"$md/sync_min"
+    # Each owned cancellation must leave the next full-range check eligible.
+    grep -qx 0 "$md/sync_min"
     mount -o remount,"${mode#*:}",nosuid,nodev,noexec,relatime /sys
     mount -o remount,bind,"${mode%:*}",nosuid,nodev,noexec,relatime /sys
     snapshot >/run/sys-before
@@ -87,16 +102,17 @@ if [ "$1" = cancel ]; then
     snapshot | cmp /run/sys-before -
     grep -qx check "$md/sync_action"
     step=ownership
-    if ! /mnt/observer running /run/observation; then
-        if md_control cancel /run/control; then exit 1; fi
-        wait_unowned
-    fi
+    while :; do
+        /mnt/observer running /run/observation
+        read -r position separator total <"$md/sync_completed"
+        if [ "$separator" = / ] && [ "$position" -gt 0 ]; then break; fi
+        sleep .1
+    done
+    echo "OWNED $mode $position / $total"
     step=cancel
-    cancelled=no
-    if md_control cancel /run/control; then cancelled=yes; fi
-    if grep -qx check "$md/sync_action"; then wait_unowned; fi
+    md_control cancel /run/control
     step=idle
-    test "$cancelled" = yes
+    grep -qx 0 "$md/sync_min"
     grep -qx idle "$md/sync_action"
     test ! -s /run/observation
     step=restore
@@ -160,6 +176,7 @@ while grep -qx check "$md/sync_action"; do
     read -r position separator total <"$md/sync_completed"
     read -r _ _ reads _ _ _ writes _ </sys/block/md0/stat
     if [ "$separator" = / ] && grep -qx check "$md/sync_action"; then
+        if ! /mnt/observer running /run/observation && grep -qx check "$md/sync_action"; then exit 1; fi
         echo "PROGRESS $position $total $reads $writes $(wc -l </run/completed)"
     fi
     sleep .25
@@ -174,8 +191,7 @@ grep -qx 0 "$md/degraded"
 grep -qx 0 /sys/fs/ext4/md0/errors_count
 settings >/run/after
 cmp /run/before /run/after
-# A second action notification or a missed final sample can leave an
-# unverified result despite concurrent progress and data integrity.
+# The final sync_completed value may retire before the observer reads it.
 if [ -s /run/observation ]; then
     grep -qx 'passed 0' /run/observation
     echo OBSERVED passed
@@ -190,16 +206,11 @@ def check(guest):
           "--assume-clean --run /dev/sdb3 /dev/sdc3 && mkfs.ext4 -q /dev/md0 && "
           "mount -o rw,noatime,errors=remount-ro /dev/md0 /srv/revival/data && mount -o ro,noload /dev/sdd /mnt")
     result = shell(guest, "sh /mnt/load load")
-    unowned = 0
     for mode in ("rw:ro", "ro:ro", "ro:rw", "rw:rw"):
-        for _ in range(4):
-            run = shell(guest, f"sh /mnt/load cancel {mode}")
-            if f"RESTORED {mode}" in run:
-                break
-            assert f"FINISHED_UNOWNED {mode}" in run, run
-            unowned += 1
-        else:
-            raise AssertionError(f"Could not exercise owned cancellation for {mode}")
+        run = shell(guest, f"sh /mnt/load cancel {mode}")
+        assert f"OWNED {mode}" in run and f"RESTORED {mode}" in run, run
+    for case in ("replace", "timeout"):
+        assert f"FINISHED {case}" in shell(guest, f"sh /mnt/load {case}")
     shell(guest, "sh /mnt/load verify")
     shell(guest, "umount /mnt")
     rows = [list(map(int, row.split()[1:])) for row in result.splitlines() if row.startswith("PROGRESS ")]
@@ -214,7 +225,7 @@ def check(guest):
     print(f"PASS RAID1 {rows[0][0]} to {rows[-1][0]} / {rows[0][1]} sectors, "
           f"{rows[-1][4] - rows[0][4]} verified ext4 copies under load, unchanged MD limits. {observed}. "
           "Verified sysfs restoration during check, refused start and cancellation for all four mount modes. "
-          f"{unowned} unowned checks left to finish.")
+          "Four owned checkpoints cleared. Replacement and expired stop left to finish without attribution.")
 
 
 def main():

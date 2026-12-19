@@ -324,6 +324,8 @@ struct sample { const char *action, *progress, *sectors, *minimum; short action_
 static const struct sample *next;
 static int descriptors[ATTRIBUTES];
 static int until_replaced;
+static int control[2];
+extern int poll(struct pollfd *, nfds_t, int);
 
 static void set_value(int fd, const char *value)
 {
@@ -334,6 +336,13 @@ static void set_value(int fd, const char *value)
 int fixture_poll(struct pollfd *fds, nfds_t count, int wait)
 {
     if (count == 1) {
+        if (fds[0].events == POLLIN)
+            return poll(fds, count, wait);
+        if (wait > 0) {
+            assert(fds[0].fd == descriptors[COMPLETED] && fds[0].events == POLLPRI);
+            fds[0].revents = POLLPRI | POLLERR;
+            return 1;
+        }
         assert(fds[0].events == POLLPRI && wait == 0);
         if (until_replaced && --until_replaced == 0)
             return 1;
@@ -349,6 +358,8 @@ int fixture_poll(struct pollfd *fds, nfds_t count, int wait)
     fds[0].revents = next->action_event & POLLPRI;
     fds[1].revents = POLLPRI;
     fds[2].revents = next->action_event & POLLIN;
+    if (fds[2].revents)
+        assert(write(control[1], "1", 1) == 1);
     next++;
     return 1;
 }
@@ -357,7 +368,7 @@ static bool run(const struct sample *samples, const char *expected)
 {
     FILE *inputs[ATTRIBUTES];
     for (size_t i = 0; i < ATTRIBUTES; i++) {
-        inputs[i] = i == ACTION ? fopen("sync_action", "w+") : tmpfile();
+        inputs[i] = (i == ACTION || i == STATE) ? fopen("sync_action", "w+") : tmpfile();
         assert(inputs[i]);
         descriptors[i] = fileno(inputs[i]);
     }
@@ -373,7 +384,10 @@ static bool run(const struct sample *samples, const char *expected)
     next = samples;
     int md = open(".", O_RDONLY | O_DIRECTORY);
     assert(md >= 0);
-    observe(md, descriptors, fileno(output), -1);
+    assert(pipe(control) == 0);
+    observe(md, descriptors, fileno(output), control[0], 100);
+    close(control[0]);
+    close(control[1]);
     close(md);
     char result[VALUE_LENGTH] = {0};
     assert(pread(fileno(output), result, sizeof(result) - 1, 0) >= 0);
@@ -386,8 +400,92 @@ static bool run(const struct sample *samples, const char *expected)
     return idle;
 }
 
+static void boundaries(void)
+{
+    FILE *inputs[ATTRIBUTES];
+    for (size_t i = 0; i < ATTRIBUTES; i++) {
+        inputs[i] = fopen(names[i], "w+");
+        assert(inputs[i]);
+        descriptors[i] = fileno(inputs[i]);
+    }
+    int md = open(".", O_RDONLY | O_DIRECTORY);
+    assert(md >= 0);
+    set_value(descriptors[MINIMUM], "0\n");
+    set_value(descriptors[MAXIMUM], "max\n");
+    set_value(descriptors[MISMATCH], "0\n");
+    set_value(descriptors[LAST], "check\n");
+    set_value(descriptors[DEGRADED], "0\n");
+    unsigned long long total;
+    // The startup sample must come from the worker. A replacement starting
+    // at exactly zero must still fail, even with coalesced sysfs events.
+    enum { NORMAL, REPLACED, MISSED_ZERO, NEW_EVENT, HELD_WRITER, READER, CASES };
+    for (int attempt = 0; attempt < CASES; attempt++) {
+        int writes = watch_writes(descriptors[ACTION]);
+        assert(writes >= 0);
+        assert(request_action(md, descriptors[ACTION], "check\n", -1));
+        if (attempt == REPLACED) {
+            assert(request_action(md, descriptors[ACTION], "idle\n", -1));
+            assert(request_action(md, descriptors[ACTION], "check\n", -1));
+        }
+        int writer = -1;
+        if (attempt == HELD_WRITER) {
+            writer = openat(md, names[ACTION], O_WRONLY);
+            assert(writer >= 0);
+            set_value(writer, "idle\n");
+            set_value(writer, "check\n");
+        }
+        if (attempt == READER) {
+            int reader = openat(md, names[ACTION], O_RDONLY);
+            assert(reader >= 0 && equals(reader, "check"));
+            close(reader);
+        }
+        set_value(descriptors[COMPLETED], attempt == MISSED_ZERO ? "40 / 100\n" : "0 / 100\n");
+        if (attempt == NEW_EVENT)
+            until_replaced = 1;
+        assert(worker_started(descriptors, writes, &total) == (attempt == NORMAL || attempt == READER));
+        assert(total == 100);
+        if (writer >= 0)
+            close(writer);
+        close(writes);
+    }
+
+    set_value(descriptors[ACTION], "idle\n");
+    set_value(descriptors[COMPLETED], "none\n");
+    set_value(descriptors[MINIMUM], "8\n");
+    assert(pipe(control) == 0);
+    assert(!restore_minimum(md, descriptors, control[0], 4, 100));
+    set_value(descriptors[MISMATCH], "8\n");
+    assert(!restore_minimum(md, descriptors, control[0], 8, 100));
+    set_value(descriptors[MISMATCH], "0\n");
+    set_value(descriptors[DEGRADED], "1\n");
+    assert(!restore_minimum(md, descriptors, control[0], 8, 100));
+    set_value(descriptors[DEGRADED], "0\n");
+    set_value(descriptors[LAST], "repair\n");
+    assert(!restore_minimum(md, descriptors, control[0], 8, 100));
+    set_value(descriptors[LAST], "check\n");
+    until_replaced = 1;
+    assert(!restore_minimum(md, descriptors, control[0], 8, 100));
+    assert(equals(descriptors[MINIMUM], "8"));
+    assert(restore_minimum(md, descriptors, control[0], 8, 100));
+    assert(equals(descriptors[MINIMUM], "0"));
+    set_value(descriptors[MINIMUM], "8\n");
+    // A second queued request and a closed writer both invalidate the stop.
+    assert(write(control[1], "1", 1) == 1);
+    assert(!restore_minimum(md, descriptors, control[0], 8, 100));
+    char byte;
+    assert(read(control[0], &byte, 1) == 1);
+    close(control[1]);
+    assert(!restore_minimum(md, descriptors, control[0], 8, 100));
+    assert(equals(descriptors[MINIMUM], "8"));
+    close(control[0]);
+    close(md);
+    for (size_t i = 0; i < ATTRIBUTES; i++)
+        fclose(inputs[i]);
+}
+
 int main(void)
 {
+    boundaries();
     const struct sample passed[] = {
         {"check\n", "50 / 100\n", "0\n", "0\n", 0},
         {"check\n", "100 / 100\n", "0\n", "0\n", 0},
@@ -424,13 +522,21 @@ int main(void)
     };
     assert(run(cancelled, "mismatch 8\n"));
     // A replacement can arrive while reopening the pinned MD attribute.
-    until_replaced = 2;
+    until_replaced = 3;
     assert(!run(cancelled, ""));
     assert(!until_replaced);
     const struct sample replaced_before_stop[] = {
         {"check\n", "50 / 100\n", "0\n", "0\n", POLLPRI | POLLIN}, {0}
     };
     assert(!run(replaced_before_stop, ""));
+    const struct sample replaced_at_zero[] = {
+        {"check\n", "0 / 100\n", "0\n", "0\n", POLLPRI | POLLIN}, {0}
+    };
+    assert(!run(replaced_at_zero, ""));
+    const struct sample wrong_action[] = {
+        {"repair\n", "50 / 100\n", "0\n", "0\n", POLLIN}, {0}
+    };
+    assert(!run(wrong_action, ""));
     const struct sample limited[] = {
         {"check\n", "25 / 100\n", "0\n", "25\n", 0}, {0}
     };
