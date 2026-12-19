@@ -1,0 +1,339 @@
+[
+  {
+    "variant": "S0",
+    "negotiated_read": 8388608,
+    "negotiated_write": 8388608,
+    "negotiated_transact": 8388608,
+    "dialect": "3.1.1",
+    "signing_mandatory": true,
+    "cipher": "AES-128-CCM",
+    "signing": "AES-128-CMAC",
+    "original_message_size_histograms": {
+      "server": {
+        "80": 2,
+        "73": 3,
+        "68": 2,
+        "152": 1,
+        "188": 1,
+        "8388688": 2,
+        "124": 1
+      },
+      "client": {
+        "104": 2,
+        "154": 1,
+        "68": 2,
+        "136": 1,
+        "105": 1,
+        "113": 2,
+        "88": 1
+      }
+    },
+    "bulk_server": {
+      "8388688": 2
+    },
+    "bulk_count": 2,
+    "bulk_per_mib": 0.125,
+    "server_total_per_mib": 0.75,
+    "client_total_per_mib": 0.625
+  },
+  {
+    "variant": "2048k",
+    "negotiated_read": 2097152,
+    "negotiated_write": 8388608,
+    "negotiated_transact": 8388608,
+    "dialect": "3.1.1",
+    "signing_mandatory": true,
+    "cipher": "AES-128-CCM",
+    "signing": "AES-128-CMAC",
+    "original_message_size_histograms": {
+      "server": {
+        "80": 2,
+        "73": 9,
+        "68": 2,
+        "152": 1,
+        "188": 1,
+        "2097232": 8,
+        "124": 1
+      },
+      "client": {
+        "104": 2,
+        "154": 1,
+        "68": 2,
+        "136": 1,
+        "105": 1,
+        "113": 8,
+        "88": 1
+      }
+    },
+    "bulk_server": {
+      "2097232": 8
+    },
+    "bulk_count": 8,
+    "bulk_per_mib": 0.5,
+    "server_total_per_mib": 1.5,
+    "client_total_per_mib": 1.0
+  },
+  {
+    "variant": "1024k",
+    "negotiated_read": 1048576,
+    "negotiated_write": 8388608,
+    "negotiated_transact": 8388608,
+    "dialect": "3.1.1",
+    "signing_mandatory": true,
+    "cipher": "AES-128-CCM",
+    "signing": "AES-128-CMAC",
+    "original_message_size_histograms": {
+      "server": {
+        "80": 2,
+        "73": 11,
+        "68": 2,
+        "152": 1,
+        "188": 1,
+        "1048656": 16,
+        "124": 1
+      },
+      "client": {
+        "104": 2,
+        "154": 1,
+        "68": 2,
+        "136": 1,
+        "105": 1,
+        "113": 16,
+        "88": 1
+      }
+    },
+    "bulk_server": {
+      "1048656": 16
+    },
+    "bulk_count": 16,
+    "bulk_per_mib": 1.0,
+    "server_total_per_mib": 2.125,
+    "client_total_per_mib": 1.5
+  },
+  {
+    "variant": "512k",
+    "negotiated_read": 524288,
+    "negotiated_write": 8388608,
+    "negotiated_transact": 8388608,
+    "dialect": "3.1.1",
+    "signing_mandatory": true,
+    "cipher": "AES-128-CCM",
+    "signing": "AES-128-CMAC",
+    "original_message_size_histograms": {
+      "server": {
+        "80": 2,
+        "73": 14,
+        "68": 2,
+        "152": 1,
+        "188": 1,
+        "524368": 32,
+        "124": 1
+      },
+      "client": {
+        "104": 2,
+        "154": 1,
+        "68": 2,
+        "136": 1,
+        "105": 1,
+        "113": 32,
+        "88": 1
+      }
+    },
+    "bulk_server": {
+      "524368": 32
+    },
+    "bulk_count": 32,
+    "bulk_per_mib": 2.0,
+    "server_total_per_mib": 3.3125,
+    "client_total_per_mib": 2.5
+  },
+  {
+    "variant": "256k",
+    "negotiated_read": 262144,
+    "negotiated_write": 8388608,
+    "negotiated_transact": 8388608,
+    "dialect": "3.1.1",
+    "signing_mandatory": true,
+    "cipher": "AES-128-CCM",
+    "signing": "AES-128-CMAC",
+    "original_message_size_histograms": {
+      "server": {
+        "80": 2,
+        "73": 14,
+        "68": 2,
+        "152": 1,
+        "188": 1,
+        "262224": 64,
+        "124": 1
+      },
+      "client": {
+        "104": 2,
+        "154": 1,
+        "68": 2,
+        "136": 1,
+        "105": 1,
+        "113": 64,
+        "88": 1
+      }
+    },
+    "bulk_server": {
+      "262224": 64
+    },
+    "bulk_count": 64,
+    "bulk_per_mib": 4.0,
+    "server_total_per_mib": 5.3125,
+    "client_total_per_mib": 4.5
+  },
+  {
+    "variant": "128k",
+    "negotiated_read": 131072,
+    "negotiated_write": 8388608,
+    "negotiated_transact": 8388608,
+    "dialect": "3.1.1",
+    "signing_mandatory": true,
+    "cipher": "AES-128-CCM",
+    "signing": "AES-128-CMAC",
+    "original_message_size_histograms": {
+      "server": {
+        "80": 2,
+        "73": 16,
+        "68": 2,
+        "152": 1,
+        "188": 1,
+        "131152": 128,
+        "124": 1
+      },
+      "client": {
+        "104": 2,
+        "154": 1,
+        "68": 2,
+        "136": 1,
+        "105": 1,
+        "113": 128,
+        "88": 1
+      }
+    },
+    "bulk_server": {
+      "131152": 128
+    },
+    "bulk_count": 128,
+    "bulk_per_mib": 8.0,
+    "server_total_per_mib": 9.4375,
+    "client_total_per_mib": 8.5
+  },
+  {
+    "variant": "120k",
+    "negotiated_read": 122880,
+    "negotiated_write": 8388608,
+    "negotiated_transact": 8388608,
+    "dialect": "3.1.1",
+    "signing_mandatory": true,
+    "cipher": "AES-128-CCM",
+    "signing": "AES-128-CMAC",
+    "original_message_size_histograms": {
+      "server": {
+        "80": 2,
+        "73": 36,
+        "68": 2,
+        "152": 1,
+        "188": 1,
+        "122960": 136,
+        "65616": 1,
+        "124": 1
+      },
+      "client": {
+        "104": 2,
+        "154": 1,
+        "68": 2,
+        "136": 1,
+        "105": 1,
+        "113": 137,
+        "88": 1
+      }
+    },
+    "bulk_server": {
+      "122960": 136,
+      "65616": 1
+    },
+    "bulk_count": 137,
+    "bulk_per_mib": 8.5625,
+    "server_total_per_mib": 11.25,
+    "client_total_per_mib": 9.0625
+  },
+  {
+    "variant": "96k",
+    "negotiated_read": 98304,
+    "negotiated_write": 8388608,
+    "negotiated_transact": 8388608,
+    "dialect": "3.1.1",
+    "signing_mandatory": true,
+    "cipher": "AES-128-CCM",
+    "signing": "AES-128-CMAC",
+    "original_message_size_histograms": {
+      "server": {
+        "80": 2,
+        "73": 15,
+        "68": 2,
+        "152": 1,
+        "188": 1,
+        "98384": 170,
+        "65616": 1,
+        "124": 1
+      },
+      "client": {
+        "104": 2,
+        "154": 1,
+        "68": 2,
+        "136": 1,
+        "105": 1,
+        "113": 171,
+        "88": 1
+      }
+    },
+    "bulk_server": {
+      "98384": 170,
+      "65616": 1
+    },
+    "bulk_count": 171,
+    "bulk_per_mib": 10.6875,
+    "server_total_per_mib": 12.0625,
+    "client_total_per_mib": 11.1875
+  },
+  {
+    "variant": "restore",
+    "negotiated_read": 8388608,
+    "negotiated_write": 8388608,
+    "negotiated_transact": 8388608,
+    "dialect": "3.1.1",
+    "signing_mandatory": true,
+    "cipher": "AES-128-CCM",
+    "signing": "AES-128-CMAC",
+    "original_message_size_histograms": {
+      "server": {
+        "80": 2,
+        "73": 3,
+        "68": 2,
+        "152": 1,
+        "188": 1,
+        "8388688": 2,
+        "124": 1
+      },
+      "client": {
+        "104": 2,
+        "154": 1,
+        "68": 2,
+        "136": 1,
+        "105": 1,
+        "113": 2,
+        "88": 1
+      }
+    },
+    "bulk_server": {
+      "8388688": 2
+    },
+    "bulk_count": 2,
+    "bulk_per_mib": 0.125,
+    "server_total_per_mib": 0.75,
+    "client_total_per_mib": 0.625
+  }
+]

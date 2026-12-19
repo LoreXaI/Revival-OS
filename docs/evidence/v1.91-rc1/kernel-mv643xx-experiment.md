@@ -2,6 +2,8 @@
 
 Il ramo `experimental/mv643xx-eth` parte dal tag `v1.91-rc1-r4`, commit `8e196b6`. Importa separatamente i due commit della ricerca `e0b1b7d` e `ce2a555`. Le patch del MAC risiedono nella [serie sperimentale](../../../kernel/patches/6.12/ethernet/series). La serie ordinaria di Buildroot e del kit continua a descrivere la r4.
 
+Le prove successive di C0, C1, C2 e dei parametri di coalescenza sul TS-419P+ sono nel [rapporto della serie C](kernel-mv643xx-c-series-results.md). La [matrice delle taglie READ](smb-arm926-read.md) riporta i risultati funzionali in ARM926.
+
 ## Modifiche
 
 | Patch | Intervento | Confronto |

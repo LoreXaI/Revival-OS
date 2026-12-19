@@ -1,5 +1,7 @@
 # Serie C, condizioni per la prova fisica
 
+Il [rapporto del banco fisico](../../kernel-mv643xx-c-series-results.md) riporta l'avvio e i confronti completati sul TS-419P+. Le condizioni sotto descrivono la preparazione e i limiti delle prove.
+
 **Stato offline.** Sono disponibili il rientro storico r4 e quattro immagini ricostruite per il confronto. L'identità dopo l'avvio resta da verificare sul dispositivo. L'esecuzione della matrice su NOR comporta più cicli di riprogrammazione. Il soccorso in RAM usa il kernel già in flash, con Ethernet incorporata. Un avvio volatile da console richiede ancora la verifica sul dispositivo. [Sessione fisica, limiti e recovery](../../kernel-mv643xx-physical.md#recovery-e-abbinamento-con-la-usb-r4)
 
 ## Quale riferimento usare
