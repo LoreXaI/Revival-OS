@@ -2,7 +2,9 @@
 
 Policy candidata per il TS‑419P+ e il RAID1 primario già adottato. Il backend deve riportare automaticamente online i servizi autorizzati quando storage e rete sono pronti. La presa visione sul display riguarda esclusivamente l’avviso. Questa policy è il riferimento per l’implementazione e i collaudi, a partire dalla RC25 locale `10d8448`.
 
-## Evidenze dal sorgente
+Per la candidata 1.91 basata sulla r4, il [dossier del recupero automatico](../v1.91-rc1/storage-boot-recovery.md) aggiorna le decisioni su MD, ext4 e servizi e include i dieci profili aggiuntivi. Le proposte di ricevuta e conferma dell’incidente riportate sotto restano distinte dal recupero dei volumi.
+
+## Evidenze dal sorgente RC25
 
 | Percorso | Comportamento attuale |
 | --- | --- |
