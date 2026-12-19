@@ -6,6 +6,8 @@ La qualifica di Revival OS distingue il collaudo sul QNAP TS-419P+, le prove ARM
 
 La [scheda prestazioni](performance.md) raccoglie le misure di rete, storage, applicazioni e diagnosi SMART con le condizioni dei rispettivi banchi.
 
+La [ricerca sul SATA Marvell della r4](sata-mv.md) identifica il controller dei due membri RAID1 e confronta gli interrupt di storage e rete durante il check.
+
 | Ambiente | Cosa verifica | Riferimento |
 | --- | --- | --- |
 | **TS-419P+ fisico** | Avvio e riavvio ordinato, recupero dei servizi, RAID1 con due dischi e misure dei percorsi CESA sul Kirkwood. | [Risultati della RC25](rc25.md) |
