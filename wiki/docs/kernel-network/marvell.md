@@ -24,4 +24,8 @@ Il primo segnale sarebbe un arresto delle conferme del flusso SMB con dati pende
 
 La variante C ha ora una prima serie sperimentale compilata sulla r4. I limiti iniziali sono 64 descrittori TX e 64 slot di refill per callback. Il comportamento sul MAC resta da misurare. [Serie sperimentale](https://github.com/LoreXaI/Revival-OS/blob/experimental/mv643xx-eth/docs/evidence/v1.91-rc1/kernel-mv643xx-experiment.md) · [Analisi originale del timer e del budget nullo](https://github.com/LoreXaI/Revival-OS/blob/e0b1b7d3753ebab4abcf73236a2f6823b53362a7/docs/evidence/v1.91-rc1/kernel-marvell.md)
 
+## Quando il ring RX conserva dei buchi
+
+Con 64 ricezioni per ciclo e 64 rifornimenti, il driver può conservare il debito già presente. Nella fixture host, 64 slot mancanti rimangono invariati dopo quattro cicli con ETH-02 e ETH-03. ETH-04 aggiunge un recupero limitato a 16 slot per ciclo e chiude il debito in quattro cicli. La pulizia ETH-03 conserva le tracce di comportamento di ETH-02 nel banco. Le build ARM sono pronte. Per ora CPU, IRQ e scarti sul TS-419P+ sono documentati solo per il riferimento r4. [Esperimento e verifiche](https://github.com/LoreXaI/Revival-OS/blob/experimental/mv643xx-eth/docs/evidence/v1.91-rc1/kernel-mv643xx-experiment.md)
+
 [Kernel e driver di sistema](../architecture/kernel-maintenance.md) · [Torna alla ricerca sulla r3](index.md)

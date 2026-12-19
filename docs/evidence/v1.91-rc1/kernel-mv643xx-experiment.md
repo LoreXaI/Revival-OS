@@ -16,6 +16,10 @@ In ETH-01 il poll positivo conferma e trasferisce le cause hardware alle mascher
 
 Se un’allocazione o mapping RX fallisce, il ring mantiene il buco senza cederlo alla DMA. Il timer ritenta dopo circa 100 ms e la porta può servire gli slot già disponibili. Un fallimento può rinviare il refill anche sulle altre code della stessa porta. Con 64 RX in ogni poll per un intervallo sostenuto, il credito 64 può mantenere un deficit precedente. Il teardown rilascia le mappature RX rimaste dopo l’arresto della porta. Questi limiti e l’effetto dell’aggiornamento delle cause sulla frequenza IRQ richiedono riscontro sul MAC.
 
+## Recupero del refill con RX sostenuto
+
+ETH-03 isola la pulizia funzionale del poll. Le tracce delle fixture coincidono con ETH-02, sia a contatori accesi sia a contatori spenti. ETH-04 limita a 16 slot il recupero aggiuntivo per poll in presenza di buchi residui. In una fixture con 64 RX in ogni callback, il debito di 64 slot resta costante con ETH-02 e ETH-03. Con ETH-04 scende a 48, 32, 16 e infine zero. La fixture usa callback, ring e fallimenti sintetici. Il beneficio su softirq, scarti e CPU disponibile per Samba resta da misurare sul MAC. [Contratto Linux NAPI](https://docs.kernel.org/6.12/networking/napi.html)
+
 ## Riscontro sulla r4 di partenza
 
 Una prova fisica di 25 s con RAID inattivo ha riutilizzato la Samba 3.1.1 cifrata del NAS in un’istanza temporanea a sola lettura, limitata al client del banco. I due file sintetici da 96 MiB erano residenti ai due estremi della prova. Durante la finestra l’array ha comunque registrato 1.464 settori letti. File, condivisione temporanea e credenziali effimere sono stati rimossi e il listener Samba ordinario è rimasto operativo.
