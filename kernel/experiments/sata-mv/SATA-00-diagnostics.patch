@@ -1,0 +1,286 @@
+Subject: [LAB SATA-00] ata: sata_mv: sample service intervals under the host lock
+
+For Linux 6.12.119 only. Opt in with diag=1 at module load. Export
+cumulative, read-only host and port counters via the SCSI host class.
+Keep normal interrupt acknowledgment and request completion ordering.
+The timestamps describe software service, not hardware arrival times.
+
+---
+diff --git a/drivers/ata/sata_mv.c b/drivers/ata/sata_mv.c
+--- a/drivers/ata/sata_mv.c
++++ b/drivers/ata/sata_mv.c
+@@ -37,6 +37,7 @@
+  */
+ 
+ #include <linux/kernel.h>
++#include <linux/timekeeping.h>
+ #include <linux/module.h>
+ #include <linux/pci.h>
+ #include <linux/init.h>
+@@ -73,6 +74,11 @@
+ MODULE_PARM_DESC(msi, "Enable use of PCI MSI (0=off, 1=on)");
+ #endif
+ 
++/* SATA-00: diagnostic build only. Never change mode in flight. */
++static bool diag;
++module_param(diag, bool, 0444);
++MODULE_PARM_DESC(diag, "Collect per-host and per-port service histograms");
++
+ static int irq_coalescing_io_count;
+ module_param(irq_coalescing_io_count, int, S_IRUGO);
+ MODULE_PARM_DESC(irq_coalescing_io_count,
+@@ -513,6 +519,25 @@
+ 	u32			unknown_rsvd;
+ };
+ 
++/* All updates and snapshot copies use the existing ATA host lock. */
++struct mv_time {
++	u64 count, sum, max_ns;
++	u64 bins[10];
++};
++
++struct mv_port_diag {
++	struct mv_time service, gap, issue, stop;
++	u64 last_service;
++	u64 depth[MV_MAX_Q_DEPTH + 1], batch[MV_MAX_Q_DEPTH + 1];
++	u64 cmd[6]; /* NCQ, DMA, SMART, CHECK POWER MODE, FLUSH, other */
++};
++
++struct mv_host_diag {
++	struct mv_time irq, gap;
++	u64 last_irq;
++	u32 drains;
++};
++
+ struct mv_port_priv {
+ 	struct mv_crqb		*crqb;
+ 	dma_addr_t		crqb_dma;
+@@ -527,6 +552,7 @@
+ 	u32			pp_flags;
+ 	struct mv_cached_regs	cached;
+ 	unsigned int		delayed_eh_pmp_map;
++	struct mv_port_diag	diag;
+ };
+ 
+ struct mv_port_signal {
+@@ -571,6 +597,7 @@
+ 	struct dma_pool		*crqb_pool;
+ 	struct dma_pool		*crpb_pool;
+ 	struct dma_pool		*sg_tbl_pool;
++	struct mv_host_diag	diag;
+ };
+ 
+ struct mv_hw_ops {
+@@ -665,7 +692,120 @@
+ 	.dma_boundary		= MV_DMA_BOUNDARY,
+ };
+ #endif
++static void mv_time_add(struct mv_time *t, u64 ns)
++{
++	static const u32 limits[] = {
++		5000, 10000, 20000, 50000, 100000,
++		250000, 500000, 1000000, 10000000,
++	};
++	unsigned int i;
++
++	BUILD_BUG_ON(ARRAY_SIZE(t->bins) != ARRAY_SIZE(limits) + 1);
++	for (i = 0; i < ARRAY_SIZE(limits) && ns > limits[i]; i++)
++		;
++	t->bins[i]++;
++	t->count++;
++	t->sum += ns;
++	t->max_ns = max(t->max_ns, ns);
++}
++
++static int mv_diag_values(char *buf, int n, const u64 *values, unsigned int nr)
++{
++	unsigned int i;
++
++	for (i = 0; i < nr; i++)
++		n += sysfs_emit_at(buf, n, " %llu", values[i]);
++	return n + sysfs_emit_at(buf, n, "\n");
++}
++
++static int mv_diag_time(char *buf, int n, const char *name, const struct mv_time *t)
++{
++	n += sysfs_emit_at(buf, n, "%s_ns %llu %llu %llu", name,
++			   t->count, t->sum, t->max_ns);
++	return mv_diag_values(buf, n, t->bins, ARRAY_SIZE(t->bins));
++}
++
++static ssize_t mv_diag_show(struct device *dev, struct device_attribute *attr,
++			    char *buf)
++{
++	struct ata_port *ap = ata_shost_to_port(class_to_shost(dev));
++	struct mv_host_priv *hp = ap->host->private_data;
++	struct mv_port_priv *pp = ap->private_data;
++	struct mv_host_diag h;
++	struct mv_port_diag *p;
++	unsigned long flags;
++	int n;
++
++	if (ata_port_is_dummy(ap) || !pp)
++		return -ENODEV;
++
++	/* Avoid a large stack frame on ARM. Format outside the lock. */
++	p = kmalloc(sizeof(*p), GFP_KERNEL);
++	if (!p)
++		return -ENOMEM;
++	spin_lock_irqsave(ap->lock, flags);
++	h = hp->diag;
++	*p = pp->diag;
++	spin_unlock_irqrestore(ap->lock, flags);
++
++	n = sysfs_emit(buf, "version 1\nenabled %u\nport %u\n", diag, ap->port_no);
++	n = mv_diag_time(buf, n, "irq", &h.irq);
++	n = mv_diag_time(buf, n, "host_gap", &h.gap);
++	n = mv_diag_time(buf, n, "service", &p->service);
++	n = mv_diag_time(buf, n, "gap", &p->gap);
++	n = mv_diag_time(buf, n, "issue", &p->issue);
++	n = mv_diag_time(buf, n, "stop", &p->stop);
++	n += sysfs_emit_at(buf, n, "depth");
++	n = mv_diag_values(buf, n, p->depth, ARRAY_SIZE(p->depth));
++	n += sysfs_emit_at(buf, n, "batch");
++	n = mv_diag_values(buf, n, p->batch, ARRAY_SIZE(p->batch));
++	n += sysfs_emit_at(buf, n, "cmd");
++	n = mv_diag_values(buf, n, p->cmd, ARRAY_SIZE(p->cmd));
++	kfree(p);
++	return n;
++}
++static DEVICE_ATTR_RO(mv_diag);
++
++static struct attribute *mv_diag_attrs[] = {
++	&dev_attr_mv_diag.attr,
++	NULL,
++};
++ATTRIBUTE_GROUPS(mv_diag);
++
++static unsigned int mv_diag_issue(struct ata_queued_cmd *qc)
++{
++	struct mv_port_priv *pp = qc->ap->private_data;
++	unsigned int kind, rc;
++	u64 start;
++
++	if (!diag)
++		return mv_qc_issue(qc);
++
++	switch (qc->tf.command) {
++	case ATA_CMD_SMART:
++		kind = 2;
++		break;
++	case ATA_CMD_CHK_POWER:
++		kind = 3;
++		break;
++	case ATA_CMD_FLUSH:
++	case ATA_CMD_FLUSH_EXT:
++		kind = 4;
++		break;
++	default:
++		kind = qc->tf.protocol == ATA_PROT_NCQ ? 0 :
++		       qc->tf.protocol == ATA_PROT_DMA ? 1 : 5;
++	}
++	pp->diag.cmd[kind]++;
++	pp->diag.depth[hweight32((u32)ata_qc_get_active(qc->ap))]++;
++	start = ktime_get_ns();
++	rc = mv_qc_issue(qc);
++	mv_time_add(&pp->diag.issue, ktime_get_ns() - start);
++	return rc;
++}
++
+ static const struct scsi_host_template mv6_sht = {
++	.shost_groups		= mv_diag_groups,
+ 	__ATA_BASE_SHT(DRV_NAME),
+ 	.can_queue		= MV_MAX_Q_DEPTH - 1,
+ 	.sg_tablesize		= MV_MAX_SG_CT / 2,
+@@ -703,7 +843,7 @@
+ 
+ 	.qc_defer		= mv_qc_defer,
+ 	.qc_prep		= mv_qc_prep,
+-	.qc_issue		= mv_qc_issue,
++	.qc_issue		= mv_diag_issue,
+ 
+ 	.dev_config             = mv6_dev_config,
+ 
+@@ -1204,9 +1344,14 @@
+ 	void __iomem *port_mmio = mv_ap_base(ap);
+ 	struct mv_port_priv *pp = ap->private_data;
+ 	int err = 0;
++	bool measure;
++	u64 start;
+ 
+ 	if (!(pp->pp_flags & MV_PP_FLAG_EDMA_EN))
+ 		return 0;
++	/* Delayed PMP recovery can freeze a port outside the host lock. */
++	measure = diag && !sata_pmp_attached(ap);
++	start = measure ? ktime_get_ns() : 0;
+ 	pp->pp_flags &= ~MV_PP_FLAG_EDMA_EN;
+ 	mv_wait_for_edma_empty_idle(ap);
+ 	if (mv_stop_edma_engine(port_mmio)) {
+@@ -1214,6 +1359,8 @@
+ 		err = -EIO;
+ 	}
+ 	mv_edma_cfg(ap, 0, 0);
++	if (measure)
++		mv_time_add(&pp->diag.stop, ktime_get_ns() - start);
+ 	return err;
+ }
+ 
+@@ -2770,6 +2917,8 @@
+ 	bool work_done = false;
+ 	u32 done_mask = 0;
+ 	int ncq_enabled = (pp->pp_flags & MV_PP_FLAG_NCQ_EN);
++	unsigned int first = pp->resp_idx;
++	u64 start = diag ? ktime_get_ns() : 0;
+ 
+ 	/* Get the hardware queue position index */
+ 	in_index = (readl(port_mmio + EDMA_RSP_Q_IN_PTR)
+@@ -2801,6 +2950,16 @@
+ 		writelfl((pp->crpb_dma & EDMA_RSP_Q_BASE_LO_MASK) |
+ 			 (pp->resp_idx << EDMA_RSP_Q_PTR_SHIFT),
+ 			 port_mmio + EDMA_RSP_Q_OUT_PTR);
++		if (diag) {
++			struct mv_port_diag *d = &pp->diag;
++
++			mv_time_add(&d->service, ktime_get_ns() - start);
++			if (d->last_service)
++				mv_time_add(&d->gap, start - d->last_service);
++			d->last_service = start;
++			d->batch[(pp->resp_idx - first) & MV_MAX_Q_DEPTH_MASK]++;
++			hpriv->diag.drains++;
++		}
+ 	}
+ }
+ 
+@@ -2972,8 +3131,14 @@
+ 	unsigned int handled = 0;
+ 	int using_msi = hpriv->hp_flags & MV_HP_FLAG_MSI;
+ 	u32 main_irq_cause, pending_irqs;
++	u32 drains = 0;
++	u64 start = 0;
+ 
+ 	spin_lock(&host->lock);
++	if (diag) {
++		drains = hpriv->diag.drains;
++		start = ktime_get_ns();
++	}
+ 
+ 	/* for MSI:  block new interrupts while in here */
+ 	if (using_msi)
+@@ -2996,6 +3161,17 @@
+ 	if (using_msi)
+ 		mv_write_main_irq_mask(hpriv->main_irq_mask, hpriv);
+ 
++	if (diag && handled) {
++		struct mv_host_diag *d = &hpriv->diag;
++
++		mv_time_add(&d->irq, ktime_get_ns() - start);
++		/* Count each IRQ with responses once, even across ports. */
++		if (drains != d->drains) {
++			if (d->last_irq)
++				mv_time_add(&d->gap, start - d->last_irq);
++			d->last_irq = start;
++		}
++	}
+ 	spin_unlock(&host->lock);
+ 
+ 	return IRQ_RETVAL(handled);
