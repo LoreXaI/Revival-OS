@@ -67,6 +67,17 @@ class Fixture:
         return data, flags, alert.read_text().split() if alert.exists() else []
 
 
+def recovery_gate(f):
+    # The unmounted primary blocks maintenance while cold recovery remains
+    # eligible. A simultaneous SMART failure still excludes that generation.
+    recovery = f.path / "run/revival-storage-protection/recovery-gate"
+    f.write("proc/self/mountinfo", "")
+    _, flags, _ = f.evaluate(101, [f.disk(101), f.disk(101, index=1)])
+    assert flags[2] == "1" and recovery.read_text().split() == ["v1", "101", "0", "40", "41"]
+    _, _, _ = f.evaluate(102, [f.disk(102, fw="failed"), f.disk(102, index=1)])
+    assert recovery.read_text().split() == ["v1", "102", "0", "41"]
+
+
 def scenarios(f):
     healthy, flags, _ = f.evaluate(100, [f.disk(100), f.disk(100, index=1)])
     assert flags == ["0"] * 5 and not healthy["shutdown_armed"], (healthy, flags)
@@ -75,6 +86,7 @@ def scenarios(f):
     assert arrays["md72"]["tolerance_remaining"] == 0
     assert next(v for v in healthy["volumes"] if v["mountpoint"] == EXTRA)["services"] == ["media"]
 
+    recovery = f.path / "run/revival-storage-protection/recovery-gate"
     f.write("sys/class/block/md72/md/degraded", "0\n")
     data, flags, alert = f.evaluate(105, [f.disk(105, fw="failed", health="critical")])
     assert flags[0] == "0" and alert[3] == "smart-failure", (data, flags, alert)
@@ -107,6 +119,7 @@ def scenarios(f):
     f.write("proc/self/mountinfo", f"30 21 9:17 / {PRIMARY} rw - ext4 /dev/md17 rw\n")
 
     data, flags, _ = f.evaluate(500, [f.disk(500, temp="61")])
+    assert recovery.read_text().split()[:3] == ["v1", "500", "1"]
     assert data["mode"] == "paused" and flags[-1] == "0"
     _, flags, _ = f.evaluate(550, [f.disk(550, temp="61")])
     assert flags[-1] == "0"
@@ -203,6 +216,8 @@ def main():
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="revival-protection-") as directory:
         scenarios(Fixture(directory, args.command))
+    with tempfile.TemporaryDirectory(prefix="revival-recovery-") as directory:
+        recovery_gate(Fixture(directory, args.command))
     with tempfile.TemporaryDirectory(prefix="revival-capacity-") as directory:
         volume_capacity(Fixture(directory, args.command))
 

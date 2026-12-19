@@ -1201,11 +1201,20 @@ static bool personality_available(const char *level,bool activate)
     return activate && run(command,-1,20)==0 && personality_loaded(level);
 }
 
+static bool boot_owned(const char *id)
+{
+    char path[96];
+    if (!id || (!equals(id,"primary") && !uuid_text(id,false)))
+        return false;
+    snprintf(path,sizeof(path),"/run/revival-boot-%s.owner",id);
+    return path_present(path);
+}
+
 static const char *volume_capability(const struct inventory *inv,json_t *volume,enum mode mode,bool thermal,bool activate)
 {
     if (!inv->complete || !json_is_object(volume) || access(VOLUMES_HELPER,X_OK)<0)
         return "managed_tools_unavailable";
-    if (json_is_true(json_object_get(volume,"pending")))
+    if (json_is_true(json_object_get(volume,"pending")) || boot_owned(field(volume,"id")))
         return "managed_recovery_required";
     const char *target=field(volume,"id");
     if ((mode==UNMOUNT_VOLUME || mode==FORMAT_VOLUME || mode==RECREATE_VOLUME) &&
@@ -1284,7 +1293,7 @@ static const char *managed_capability(const struct inventory *inv,enum mode mode
 {
     if (access(MANAGED_HELPER,X_OK)<0)
         return "managed_tools_unavailable";
-    if (inv->integrity_pending || replacement_pending("primary"))
+    if (inv->integrity_pending || replacement_pending("primary") || boot_owned("primary"))
         return "managed_recovery_required";
     if (mode==UNMOUNT_MANAGED)
         return inv->managed==MANAGED_MOUNTED && inv->members[0] && inv->members[1] ? NULL : "managed_not_mounted";
@@ -1632,7 +1641,7 @@ static void recovery_entry(const struct inventory *inv,struct recovery_entry *en
     entry->name=name;
     entry->level=level;
     entry->pending=replacement_pending(target);
-    if (blocked)
+    if (blocked || boot_owned(target))
         return;
     const struct md_array *found=NULL;
     char path[64], id[40];
@@ -1715,6 +1724,69 @@ static json_t *replacement_candidates(const struct inventory *inv,const struct r
                 "blank",disk->count==0,"partitions",parts));
     }
     return candidates;
+}
+
+/* Read only the bounded status projection, never the private ownership
+ * evidence. No SMART, member metadata or filesystem probes on dashboard polls. */
+static void boot_status(json_t *list,const char *id,const char *name,const char *level)
+{
+    static const struct { const char *phase,*message; bool active; } reasons[]={
+        {"waiting","RAID completo in sola lettura. Attendo le verifiche di sicurezza.",true},
+        {"protections","Ripristino sospeso. Controlla temperatura, ventola e salute SMART dei dischi.",true},
+        {"resync","Linux MD sta risincronizzando i membri. Il volume rimane smontato.",true},
+        {"journal","Ripristino del solo journal ext4 in corso.",true},
+        {"mounting","Verifica del volume prima di riattivare i servizi.",true},
+        {"services","Volume disponibile. Attendo le protezioni o il riavvio dei servizi configurati.",true},
+        {"complete","Ripristino completato. Volume rimontato.",false},
+        {"readonly","Scrittura non autorizzata. Verifica la policy di avvio in scrittura prima di riavviare.",false},
+        {"metadata","Verifica identità, ruoli, geometria e contatori dei membri. Non forzare l’assemblaggio.",false},
+        {"topology","Stato del RAID cambiato. Controlla membri e attività MD prima di riprovare.",false},
+        {"filesystem","Identità o stato ext4 non verificati. Controlla il volume offline.",false},
+        {"journal_failed","Journal irrisolto. Richiedi una verifica offline del filesystem prima di riavviare.",false},
+        {"mount_failed","Montaggio non confermato. Verifica il volume e le policy di avvio.",false},
+        {"service_failed","Volume montato. Verifica i servizi configurati e riavvia quelli fermi.",false},
+        {"missing","Membro assente o non identificato. Controlla i dischi e le opzioni di recupero degradato.",false},
+    };
+    if (!id || !name || !level || (!equals(id,"primary") && !uuid_text(id,false)))
+        return;
+    char path[80],phase[80];
+    snprintf(path,sizeof(path),"revival-boot-%s.status",id);
+    if (!scalar("/run",path,phase,sizeof(phase)))
+        return;
+    char *suffix=strchr(phase,' ');
+    if (suffix)
+        *suffix++='\0';
+    for (size_t i=0;i<sizeof(reasons)/sizeof(*reasons);i++) {
+        if (!equals(phase,reasons[i].phase))
+            continue;
+        const char *message=reasons[i].message;
+        if (equals(phase,"missing") && equals(level,"raid0"))
+            message="RAID0 richiede tutti i membri originali. Controlla i collegamenti o ripristina dal backup.";
+        json_t *row=json_pack("{s:s,s:s,s:s,s:b}","name",name,"phase",phase,
+            "message",message,"active",reasons[i].active);
+        uint64_t percent;
+        if (suffix && equals(phase,"resync") && uint_value(suffix,&percent) && percent<=100)
+            json_object_set_new(row,"percent",json_integer((json_int_t)percent));
+        json_array_append_new(list,row);
+        return;
+    }
+}
+
+static void attach_boot_status(json_t *result,const struct inventory *inv)
+{
+    json_auto_t *list=json_array();
+    boot_status(list,"primary","Volume dati principale","raid1");
+    size_t i;
+    json_t *volume;
+    json_array_foreach(inv->volumes,i,volume)
+        boot_status(list,field(volume,"id"),field(volume,"name"),field(volume,"level"));
+    if (!json_array_size(list))
+        return;
+    json_object_set(result,"boot_recovery",list);
+    while (json_array_size(list) && json_dumpb(result,NULL,0,JSON_COMPACT|JSON_ENSURE_ASCII)>=LIMIT)
+        json_array_remove(list,json_array_size(list)-1);
+    if (!json_array_size(list))
+        json_object_del(result,"boot_recovery");
 }
 
 static void attach_recoveries(json_t *result,const struct inventory *inv)
@@ -1822,6 +1894,7 @@ static void status_response(const struct inventory *inv)
             "array_uuid",inv->md_uuid,"filesystem_uuid",inv->fs_uuid,"members",members,
             "integrity_pending",inv->integrity_pending));
     }
+    attach_boot_status(result,inv);
 #endif
     attach_arrays(result,inv);
 #ifdef STORAGE_FDISK

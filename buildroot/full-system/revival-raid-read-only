@@ -8,7 +8,7 @@ fail() { printf 'RAID preview: %s\n' "$*" >&2; exit 1; }
 
 if [ "$#" -eq 6 ] && [ "$1" = inspect ]; then
     fs_uuid=
-elif [ "$#" -eq 7 ] && [ "$1" = mount ]; then
+elif [ "$#" -eq 7 ] && { [ "$1" = mount ] || [ "$1" = startup ]; }; then
     fs_uuid=$7
     printf '%s\n' "$fs_uuid" | grep -Eq '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$' ||
         fail 'expected a lowercase ext4 UUID'
@@ -56,11 +56,11 @@ member_identity() {
     ')
     [ -n "$serial" ] && [ "$serial" = "$expected_serial" ] || fail "$member disk serial mismatch"
     details=$(mdadm --examine "$member") || fail "$member MD metadata unavailable"
-    metadata=$(printf '%s\n' "$details" | awk -F ' : ' -v uuid="$array_uuid" '
+    metadata=$(printf '%s\n' "$details" | awk -F ' : ' -v uuid="$array_uuid" -v mode="$mode" '
         NF>=2 { key=$1; sub(/^[[:space:]]*/, "", key); fields[key]=$2 }
         END {
             if (fields["Version"]!="1.0" || fields["Raid Level"]!="raid1" || fields["Raid Devices"]!="2" ||
-                fields["Array UUID"]!=uuid || fields["State"]!="clean" ||
+                fields["Array UUID"]!=uuid || (fields["State"]!="clean" && !(mode=="startup" && fields["State"]=="active")) ||
                 fields["Array State"] !~ /^AA([[:space:]]|$)/ || fields["Checksum"] !~ / - correct$/ ||
                 fields["Events"] !~ /^[0-9]+$/ || fields["Device Role"] !~ /^Active device [01]$/ ||
                 fields["Device UUID"] !~ /^[0-9a-f:]+$/) exit 1
@@ -186,6 +186,10 @@ md=/sys/class/block/md0/md
 restore_sysfs || fail 'could not restore original /sys mount flags'
 signature=$(blkid "$array") || fail 'could not read filesystem signature'
 case " $signature " in *" UUID=\"$fs_uuid\" "*) ;; *) fail 'filesystem UUID mismatch' ;; esac
+if [ "$mode" = startup ]; then
+    /usr/libexec/revival/storage-raid-boot inspect primary "$array_uuid" || fail 'cold recovery refused'
+    if [ -e /run/revival-boot-primary.owner ]; then created=0; exit 0; fi
+fi
 mount -t ext4 -o ro,noload "$array" "$target" || fail 'ext4 mount failed'
 awk -v device="$array" -v target="$target" '
    $1==device && $2==target && $3=="ext4" && $4~/(^|,)ro(,|$)/ &&

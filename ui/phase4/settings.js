@@ -1851,9 +1851,11 @@ async function configurationRequest(domain, action, body) {
   const rebuilding = () => (job?.mode === rejoinMode || job?.mode === replaceMode) && Array.isArray(state?.arrays) && state.arrays.some(array =>
     array.uuid === job.array_uuid && array.sync_action === "recover");
 
-  function watchJob(delay = slowPhases.has(job?.phase) || rebuilding() ? 12000 : 4000) {
+  const restoring = () => Array.isArray(state?.boot_recovery) && state.boot_recovery.some(item => item?.active === true);
+
+  function watchJob(delay = slowPhases.has(job?.phase) || restoring() || rebuilding() ? 12000 : 4000) {
     clearTimeout(jobTimer);
-    if (active && !candidate && window.revivalDashboard.canRead() && (runningJob(job) || rebuilding()))
+    if (active && !candidate && window.revivalDashboard.canRead() && (runningJob(job) || restoring() || rebuilding()))
       jobTimer = setTimeout(() => request(undefined, undefined, true), delay);
   }
 
@@ -2397,9 +2399,14 @@ async function configurationRequest(domain, action, body) {
     const records = Array.isArray(data.recoveries) ? data.recoveries.filter(row => row &&
       arrayIdentity.test(row.array_uuid ?? "") && typeof row.level === "string" &&
       (row.assemble === true || row.replace === true || row.reconcile === true || row.replacement_pending === true)) : [];
-    recoverySection.hidden = records.length === 0;
+    const boot = Array.isArray(data.boot_recovery) ? data.boot_recovery.filter(item =>
+      typeof item?.message === "string" && typeof item.name === "string") : [];
+    recoverySection.hidden = !records.length && !boot.length;
     replacementTrigger.hidden = !records.some(row => row.replace === true);
-    recoveries.replaceChildren(...records.map(row => renderRecovery(row, activeJob)));
+    recoveries.replaceChildren(...boot.map(item => {
+      const percent = Number.isInteger(item.percent) ? ` · ${item.percent}%` : "";
+      return element("p", `${item.name}${percent} · ${item.message}`, "field-hint");
+    }), ...records.map(row => renderRecovery(row, activeJob)));
     raidInventory.hidden = (activeJob && !recoveryActions.has(data.job?.mode)) || !Array.isArray(data.arrays);
     const openArrays = new Set(Array.from(arrays.querySelectorAll("details[open]"), item => item.dataset.array));
     arrays.replaceChildren();

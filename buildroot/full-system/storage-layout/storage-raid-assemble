@@ -6,12 +6,6 @@ export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
 
 . /usr/libexec/revival/storage-raid-common.sh
 
-target_unmounted() {
-    awk -v target="$target" -v dev="${1:-}" '
-        $5==target || index($5,target "/")==1 || (dev!="" && $3==dev) {used=1}
-        END {exit used}' "$mountinfo"
-}
-
 choose_slot() {
     local entry index
     for entry in "$blocks"/md*; do
@@ -123,40 +117,6 @@ pinned_members_match() {
     done <<EOF
 $expected_slots
 EOF
-}
-
-snapshot_generation() {
-    array_sequence=$(cat "$md/diskseq") && decimal "$array_sequence" &&
-        array_number=$(cat "$md/dev") && matching_node "$array_device" "$md"
-}
-
-owns_unmounted_array() {
-    local node number parent_sequence role offset member members=0
-    [ -n "$array_sequence" ] && [ -n "$array_number" ] &&
-        matching_node "$array_device" "$md" &&
-        [ "$(cat "$md/diskseq")" = "$array_sequence" ] &&
-        [ "$(cat "$md/dev")" = "$array_number" ] &&
-        [ "$(array_uuid "$md")" = "$wanted" ] &&
-        [ "$(cat "$md/md/level")" = "$level" ] &&
-        [ "$(cat "$md/md/raid_disks")" = "$expected_count" ] &&
-        [ "$(cat "$md/md/metadata_version")" = "$version" ] && target_unmounted "$array_number" || return 1
-    for member in "$md/slaves/"*; do
-        [ -e "$member" ] || return 1
-        members=$((members + 1))
-    done
-    [ "$members" -eq "$available_count" ] || return 1
-    while read -r node number parent_sequence role offset; do
-        [ -n "$node" ] || continue
-        member=${node##*/}
-        [ -e "$md/slaves/$member" ] &&
-            [ "$(cat "$blocks/$member/dev")" = "$number" ] &&
-            [ "$(cat "$blocks/$member/../diskseq")" = "$parent_sequence" ] &&
-            [ "$(cat "$md/md/dev-$member/slot")" = "$role" ] &&
-            [ "$(cat "$md/md/dev-$member/offset")" = "$offset" ] || return 1
-    done <<EOF
-$expected_slots
-EOF
-    unused_device "$md"
 }
 
 recovery_readonly() {

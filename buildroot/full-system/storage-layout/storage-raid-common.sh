@@ -68,12 +68,15 @@ load_record() {
             private "$record" && [ "$(wc -l <"$record")" = 1 ] &&
             read -r name level registered fs mode members <"$record" || return 1
         case "$mode" in mounted|offline|offline-media) ;; *) return 1 ;; esac
+        if [ "$action" = boot ]; then [ "$mode" = mounted ] || return 1; fi
         target=/srv/revival/volumes/$volume
         set -f
         set -- $members
         set +f
         expected_count=$#
-        case "$level:$expected_count" in raid1:[2-4]|raid10:4|raid5:[34]|raid6:4) ;; *) return 1 ;; esac
+        case "$level:$expected_count" in
+            raid0:[2-4]) [ "$action" = boot ] || return 1 ;;
+            raid1:[2-4]|raid10:4|raid5:[34]|raid6:4) ;; *) return 1 ;; esac
         for member in "$@"; do
             partition=${member%:*}
             hardware=${member##*:}
@@ -177,13 +180,22 @@ examine_member() {
                 split(f["Array State"], role_map, " ")<1 ||
                 length(role_map[1])!=count || role_map[1] !~ /^[A.]+$/) exit 1
             if (cold=="cold" && (f["State"]!="clean" || f["Feature Map"] !~ /^0x[0189]$/)) exit 1
+            suffix=""
+            if (cold=="cold") suffix="|" role_map[1]
+            if (cold=="boot") {
+                if (role_map[1] !~ /^A+$/) exit 1
+                if (level=="raid0") {
+                    if (f["Feature Map"]!="0x1000" || f["Layout"]!="original") exit 1
+                } else if (f["Feature Map"] !~ /^0x[01]$/) exit 1
+                suffix="|" f["State"] "|" f["Feature Map"]
+            }
             role=substr(f["Device Role"], 15)
             if (role>=count || substr(role_map[1],1+role,1)!="A") exit 1
             component=sectors(("Used Dev Size" in f) ? f["Used Dev Size"] : f["Avail Dev Size"])
             offset=("Data Offset" in f) ? sectors(f["Data Offset"]) : "0"
             if (length(component)>15 || length(offset)>15) exit 1
             printf "%s %s %s %s %s\n%s\n", role, f["Device UUID"], f["Events"], component, offset,
-                f["Chunk Size"] "|" f["Layout"] (cold=="cold" ? "|" role_map[1] : "")
+                f["Chunk Size"] "|" f["Layout"] suffix
         }
     '
 }
@@ -329,4 +341,44 @@ RECORD
 
 mdadm_writable() {
     with_writable_sysfs mdadm "$@"
+}
+
+target_unmounted() {
+    awk -v target="$target" -v dev="${1:-}" '
+        $5==target || index($5,target "/")==1 || (dev!="" && $3==dev) {used=1}
+        END {exit used}' "$mountinfo"
+}
+
+snapshot_generation() {
+    array_sequence=$(cat "$md/diskseq") && decimal "$array_sequence" &&
+        array_number=$(cat "$md/dev") && matching_node "$array_device" "$md"
+}
+
+owns_unmounted_array() {
+    local node number parent_sequence role offset member members=0
+    [ -n "$array_sequence" ] && [ -n "$array_number" ] &&
+        matching_node "$array_device" "$md" &&
+        [ "$(cat "$md/diskseq")" = "$array_sequence" ] &&
+        [ "$(cat "$md/dev")" = "$array_number" ] &&
+        [ "$(array_uuid "$md")" = "$wanted" ] &&
+        [ "$(cat "$md/md/level")" = "$level" ] &&
+        [ "$(cat "$md/md/raid_disks")" = "$expected_count" ] &&
+        [ "$(cat "$md/md/metadata_version")" = "$version" ] && target_unmounted "$array_number" || return 1
+    for member in "$md/slaves/"*; do
+        [ -e "$member" ] || return 1
+        members=$((members + 1))
+    done
+    [ "$members" -eq "$available_count" ] || return 1
+    while read -r node number parent_sequence role offset; do
+        [ -n "$node" ] || continue
+        member=${node##*/}
+        [ -e "$md/slaves/$member" ] &&
+            [ "$(cat "$blocks/$member/dev")" = "$number" ] &&
+            [ "$(cat "$blocks/$member/../diskseq")" = "$parent_sequence" ] &&
+            [ "$(cat "$md/md/dev-$member/slot")" = "$role" ] &&
+            [ "$(cat "$md/md/dev-$member/offset")" = "$offset" ] || return 1
+    done <<EOF
+$expected_slots
+EOF
+    unused_device "$md"
 }

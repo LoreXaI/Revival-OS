@@ -966,6 +966,19 @@ static void evaluate(void)
         pause,thermal_pause || primary_stop || indexing_hold,
         thermal_pause || primary_stop,full,shutdown);
     publish(RUN "/gate",gate,0644);
+
+    /* Recovery expects an unmounted filesystem. Keep the preventive
+     * maintenance gate intact and admit only observed disk generations
+     * without a critical health report, under the same cooling policy. */
+    char recovery[192];
+    size_t used=(size_t)snprintf(recovery,sizeof(recovery),"v1 %lld %d",now,thermal_pause || shutdown);
+    for (size_t i=0;i<disks_count;i++) {
+        const struct disk *disk=&disks[i];
+        if (!same(disk->fw,"failed") && !same(disk->health,"critical") && !disk->hot)
+            used+=(size_t)snprintf(recovery+used,sizeof(recovery)-used," %llu",disk->seq);
+    }
+    snprintf(recovery+used,sizeof(recovery)-used,"\n");
+    publish(RUN "/recovery-gate",recovery,0644);
     if (cooling)
         publish(RUN "/cooling","full\n",0644);
     else

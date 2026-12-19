@@ -10,6 +10,10 @@ fail() { printf 'Revival RAID write autostart: %s\n' "$1" >&2; exit 1; }
 
 case "$#:${1:-}" in
     1:start)
+        [ ! -e /run/revival-boot-primary.owner ] || exit 0
+        if [ -f /run/revival-boot-primary.status ]; then
+            case "$(cat /run/revival-boot-primary.status)" in readonly|filesystem) exit 0 ;; esac
+        fi
         for marker in storage-layout-hold storage-layout-integrity-pending; do
             path=/var/lib/revival-state/$marker
             if [ -e "$path" ] || [ -L "$path" ]; then exit 0; fi

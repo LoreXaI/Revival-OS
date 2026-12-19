@@ -80,6 +80,24 @@ check() (
                 [ -e "$protection/power-attempt" ]; }; then
                 /usr/libexec/revival/storage-protection-actions 8>&- 9>&- </dev/null >/dev/null 2>&1 &
             fi
+            for report in /run/revival-boot-*.status; do
+                [ -f "$report" ] && read -r phase rest <"$report" && [ "$phase" = missing ] || continue
+                volume=${report#/run/revival-boot-}
+                /usr/libexec/revival/storage-raid-boot late "${volume%.status}" 8>&- 9>&- ||
+                    printf 'storage=enumeration-deferred\n'
+            done
+            for clients in /run/revival-boot-*.clients/services; do
+                [ -f "$clients" ] || continue
+                volume=${clients#/run/revival-boot-}
+                /usr/libexec/revival/storage-raid-boot clients "${volume%.clients/services}" 8>&- 9>&- ||
+                    printf 'storage=services-deferred\n'
+            done
+            for owner in /run/revival-boot-*.owner; do
+                [ -f "$owner" ] || continue
+                volume=${owner#/run/revival-boot-}
+                /usr/libexec/revival/storage-raid-boot advance "${volume%.owner}" 8>&- 9>&- ||
+                    printf 'storage=deferred\n'
+            done
             if [ "$raid" = healthy ] && [ ! -e /var/lib/revival-state/storage-layout-hold ] &&
                 [ ! -L /var/lib/revival-state/storage-layout-hold ]; then
                 recover smb /run/revival-smb/recovery-intent /usr/sbin/revival-smb

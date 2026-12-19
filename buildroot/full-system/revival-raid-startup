@@ -13,7 +13,7 @@ fail() { printf 'Revival RAID startup: %s\n' "$1" >&2; exit 1; }
 
 case "$#:${1:-}" in
     1:start|1:stop|1:status) action=$1 ;;
-    1:resume) action=start ;;
+    1:resume|1:retry) action=start ;;
     *) printf 'Usage: %s {start|stop|status}\n' "$0" >&2; exit 2 ;;
 esac
 [ "$(id -u)" = 0 ] || fail 'root required'
@@ -29,6 +29,16 @@ pending=/var/lib/revival-state/storage-layout-integrity-pending
 replacement=/var/lib/revival-state/storage-raid-replacement-primary
 replacement_owner=/run/revival-raid-replacement-primary
 replacement_helper=/usr/libexec/revival/storage-raid-replace
+boot_helper=/usr/libexec/revival/storage-raid-boot
+boot_owner=/run/revival-boot-primary.owner
+boot_status=/run/revival-boot-primary.status
+if [ -e "$boot_owner" ]; then
+    case "$action" in
+        stop) exec "$boot_helper" stop primary ;;
+        start) [ "$1" = start ] && exit 0 ;;
+    esac
+    fail 'cold recovery owns the unmounted array'
+fi
 mount_deferred=no
 if [ "$action" = start ]; then
     if [ "$1" = resume ]; then
@@ -103,6 +113,7 @@ if [ -f "$owner" ]; then
         stop)
             stop_owned || fail 'owned RAID could not be stopped safely'
             rm "$owner"
+            rm -f -- "$boot_status"
             exit 0
             ;;
         start|status)
@@ -115,7 +126,7 @@ if [ -f "$owner" ]; then
 fi
 
 case "$action" in
-    stop) exit 0 ;;
+    stop) rm -f -- "$boot_status"; exit 0 ;;
     status) printf 'Revival RAID startup: stopped\n'; exit 1 ;;
 esac
 if [ ! -e "$policy" ] && [ ! -L "$policy" ]; then exit 0; fi
@@ -197,8 +208,12 @@ discover_members() {
         [ "$(cat "$disk_b/${member_b##*/}/partition" 2>/dev/null)" = 3 ]
 }
 
+if [ "$1" = retry ] && [ -n "$deadline" ]; then deadline=0; fi
 while ! discover_members; do
-    [ -n "$deadline" ] && [ "$(monotonic_seconds)" -lt "$deadline" ] || fail 'expected two matching data disks'
+    [ -n "$deadline" ] && [ "$(monotonic_seconds)" -lt "$deadline" ] || {
+        if [ -x "$boot_helper" ]; then "$boot_helper" missing primary; fi
+        fail 'expected two matching data disks'
+    }
     sleep 1
 done
 
@@ -210,7 +225,17 @@ if [ -n "$thermal" ]; then
 fi
 owner_record=$(mktemp "$owner.XXXXXX") || fail 'could not reserve the runtime ownership record'
 trap 'rm -f "$owner_record"' EXIT
-/usr/sbin/revival-raid-read-only mount "$uuid" "$member_a" "$serial_a" "$member_b" "$serial_b" "$fs_uuid"
+preview=mount
+if [ "$1" != resume ] && [ -x "$boot_helper" ]; then
+    preview=startup
+    echo metadata >"$boot_status"
+fi
+/usr/sbin/revival-raid-read-only "$preview" "$uuid" "$member_a" "$serial_a" "$member_b" "$serial_b" "$fs_uuid"
+[ ! -e "$boot_owner" ] || exit 0
+case "$(cat "$boot_status" 2>/dev/null || :)" in
+    readonly|filesystem) ;;
+    *) rm -f -- "$boot_status" ;;
+esac
 sequence=$(cat "$md/diskseq") || fail 'could not record the assembled RAID generation'
 device=$(cat "$md/dev") || fail 'could not record the assembled RAID device'
 mount_id=$(data_mount) || fail 'could not identify the new read-only mount'

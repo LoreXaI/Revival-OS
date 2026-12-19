@@ -1,0 +1,454 @@
+#!/bin/sh
+# Cold recovery for a newly assembled, complete, explicitly registered array.
+# S37/S38 own admission. S58 advances one transition, never waits for MD.
+set -eu
+umask 077
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+. /usr/libexec/revival/storage-raid-common.sh
+
+publish() {
+    local tmp
+    tmp=$(mktemp "$1.XXXXXX") || return 1
+    printf '%s\n' "$2" >"$tmp" && mv -f -- "$tmp" "$1"
+}
+
+blocked() {
+    publish "$status" "$1"
+    fail "cold recovery $volume: $1"
+}
+
+# Keep the persistent proof independent of /dev names and diskseq, which
+# change at reboot. Pin those separately for every live transition.
+members_snapshot() {
+    local node number seq size identity details fields config role member events sectors offset
+    local slots=' ' ids=' ' common='' evidence='' chunk layout features component=''
+    epoch=''
+    local serial0='' serial1='' rest
+    expected_slots=
+    if [ "$action" = preflight ]; then
+        version=
+    else
+        version=$(cat "$md/md/metadata_version") || return 1
+    fi
+    scan_members all || return 1
+    while read -r node number seq size identity; do
+        details=$(mdadm --examine "$node") || return 1
+        if [ -z "$version" ]; then
+            version=$(printf '%s\n' "$details" | awk -F ' : ' '$1~/^[[:space:]]*Version$/ {print $2}')
+        fi
+        case "$volume:$version" in primary:1.0) ;; primary:*) return 1 ;; *:1.0|*:1.1|*:1.2) ;; *) return 1 ;; esac
+        fields=$(printf '%s\n' "$details" | examine_member boot) || return 1
+        read -r role member events sectors offset rest <<EOF
+${fields%%'
+'*}
+EOF
+        config=${fields#*'
+'}
+        [ -z "$rest" ] && array_uuid_valid "$member" && [ "$sectors" -gt 0 ] &&
+            [ "$((sectors + offset))" -le "$size" ] || return 1
+        case "$slots:$ids" in *" $role "*:*|*:*" $member "*) return 1 ;; esac
+        slots="$slots$role " ids="$ids$member "
+        [ -n "$common" ] || common=$config
+        [ -n "$epoch" ] || epoch=$events
+        [ -n "$component" ] || component=$sectors
+        [ "$common" = "$config" ] && [ "$epoch" = "$events" ] &&
+            { [ "$level" = raid0 ] || [ "$component" = "$sectors" ]; } || return 1
+        [ "$role" != 0 ] || serial0=$identity
+        [ "$role" != 1 ] || serial1=$identity
+        expected_slots="$expected_slots$node $number $seq $role $offset
+"
+        evidence="$evidence$role $identity $member $sectors $offset $size
+"
+    done <<EOF
+$registered_nodes
+EOF
+    IFS='|' read -r chunk layout metadata features rest <<EOF
+$common
+EOF
+    [ -z "$rest" ] || return 1
+    if [ "$action" = preflight ]; then return 0; fi
+    case "$level:$(cat "$md/md/layout")" in
+        raid1:0|raid5:2|raid6:2|raid10:258|raid0:1) ;;
+        *) return 1 ;;
+    esac
+    case "$level:$layout" in
+        raid1:) ;;
+        raid5:left-symmetric|raid6:left-symmetric|raid10:near=2|raid0:original)
+            case "$chunk" in *K) chunk=${chunk%K} ;; *) return 1 ;; esac
+            decimal "$chunk" && [ "$chunk" -gt 0 ] && [ "${#chunk}" -lt 8 ] &&
+                [ "$(cat "$md/md/chunk_size")" = "$((chunk * 1024))" ] || return 1 ;;
+        *) return 1 ;;
+    esac
+    if [ "$level" != raid0 ]; then
+        [ "$component" = "$(( $(cat "$md/md/component_size") * 2 ))" ] || return 1
+        case "$features:$(cat "$md/md/consistency_policy")" in 0x0:resync|0x1:bitmap) ;; *) return 1 ;; esac
+    fi
+    if [ "$volume" = primary ]; then
+        [ "$features" = 0x0 ] || return 1
+        write_hash=$(printf 'readwrite %s %s %s %s\n' "$wanted" "$fs" "$serial0" "$serial1" | digest) || return 1
+    fi
+    stable=$({ printf '%s\n' "$registry_fingerprint $version $level $chunk $layout $features"
+               printf '%s' "$evidence" | sort; } | digest) && fingerprint_valid "$stable" &&
+        live=$(printf '%s\n' "$stable" "$expected_slots" | digest) && fingerprint_valid "$live" &&
+        owns_unmounted_array
+}
+
+filesystem() {
+    local header
+    header=$(/sbin/dumpe2fs -h "$1" 2>/dev/null) || return 1
+    printf '%s\n' "$header" | awk -F ': *' -v uuid="$fs" '
+        $1=="Filesystem UUID" {found=($2==uuid)}
+        $1=="Filesystem state" {clean=($2=="clean")}
+        $1=="Filesystem features" {
+            journal=($2~/(^| )has_journal( |$)/)
+            extent=($2~/(^| )extent( |$)/)
+            pending=($2~/(^| )needs_recovery( |$)/)
+        }
+        $1=="FS Error count" && $2!=0 {errors=1}
+        $1=="Journal device" {errors=1}
+        END {
+            if (!(found && clean && journal && extent && !errors)) exit 1
+            print pending ? "replay" : "clean"
+        }'
+}
+
+check_fs() {
+    local node rest
+    journal=$(filesystem "$array_device") || return 1
+    # Metadata 1.0 RAID1 has a complete filesystem starting at sector zero.
+    if [ "$level:$version" = raid1:1.0 ]; then
+        while read -r node rest; do
+            filesystem "$node" >/dev/null || return 1
+        done <<EOF
+$registered_nodes
+EOF
+    fi
+}
+
+authorized() {
+    [ "$(digest <"$record")" = "$registry_fingerprint" ] &&
+        ! exists "$state/storage-raid-replacement-$volume" &&
+        ! exists "/run/revival-raid-replacement-$volume" || return 1
+    if [ "$volume" = primary ]; then
+        ! exists "$state/storage-layout-hold" && ! exists "$state/storage-layout-integrity-pending" &&
+        private "$state/raid-write" && private "$state/raid-write-autostart" &&
+            [ "$(digest <"$state/raid-write")" = "$write_hash" ] &&
+            printf '%s\n' enable | cmp -s - "$state/raid-write-autostart" &&
+            ! exists /run/revival-raid-write.owner && ! exists /run/revival-raid-startup.owner
+    else
+        ! exists "/run/revival-raid-degraded-$volume"
+    fi
+}
+
+ready() {
+    local version stamp unsafe allowed uptime node number seq rest
+    ! exists /run/revival-supervision/maintenance && ! exists /run/revival-supervision/shutdown &&
+        ! exists "/run/revival-storage-maintenance/$volume/active" &&
+        /usr/sbin/revival-thermal ready || return 1
+    read -r version stamp unsafe allowed </run/revival-storage-protection/recovery-gate &&
+        [ "$version:$unsafe" = v1:0 ] && decimal "$stamp" && read -r uptime rest </proc/uptime &&
+        [ "${uptime%%.*}" -ge "$stamp" ] && [ "$((${uptime%%.*} - stamp))" -le 330 ] || return 1
+    while read -r node number seq rest; do
+        [ -n "$node" ] || continue
+        case " $allowed " in *" $seq "*) ;; *) return 1 ;; esac
+    done <<EOF
+$expected_slots
+EOF
+}
+
+topology() {
+    local entry
+    [ "$(cat "$md/md/reshape_position")" = none ] || return 1
+    if [ "$level" = raid0 ]; then operation=idle checkpoint=none; return; fi
+    [ "$(cat "$md/md/degraded")" = 0 ] || return 1
+    for entry in "$md"/md/dev-*; do [ "$(cat "$entry/state")" = in_sync ] || return 1; done
+    operation=$(cat "$md/md/sync_action") && checkpoint=$(cat "$md/md/resync_start") || return 1
+    case "$operation" in idle|resync) ;; *) return 1 ;; esac
+}
+
+admit() {
+    [ "$(cat "$md/ro")" = 1 ] && [ "$(cat "$md/md/array_state")" = readonly ] &&
+        topology && [ "$operation" = idle ] || blocked topology
+    members_snapshot || blocked metadata
+    if ! check_fs; then
+        # A clean primary still permits its usual ro,noload preview. S38
+        # independently rejects an invalid superblock before enabling writes.
+        if [ "$volume:$metadata:$checkpoint" = primary:clean:none ] && ! exists "$pending"; then
+            publish "$status" filesystem
+            return 0
+        fi
+        blocked filesystem
+    fi
+    if [ "$metadata:$checkpoint:$journal" = clean:none:clean ] && ! exists "$pending"; then return 0; fi
+    if ! authorized; then
+        publish "$status" readonly
+        if [ "$volume:$metadata:$checkpoint" = primary:clean:none ]; then return 0; fi
+    else
+        publish "$status" waiting
+    fi
+    reserve_owner
+}
+
+reserve_owner() {
+    publish "$owner" "$array_sequence $array_number $wanted $live $epoch $version $registry_fingerprint $level $expected_count ${write_hash:--}
+$expected_slots"
+}
+
+verify_pending() {
+    local marker previous proof extra
+    ! exists "$pending" && return 0
+    private "$pending" && read -r marker previous proof extra <"$pending" || return 1
+    # S38 before boot-v1 persisted exactly the boot, array and ext4 UUIDs.
+    # Accept that primary-only intent across boots, after full admission.
+    if [ "$volume" = primary ] && uuid_valid "$marker"; then
+        [ "$marker" != "$boot" ] && printf '%s\n' "$marker $wanted $fs" | cmp -s - "$pending"
+        return
+    fi
+    [ "$marker" = boot-v1 ] && uuid_valid "$previous" &&
+        [ "$proof" = "$stable" ] && [ -z "$extra" ] &&
+        printf '%s\n' "boot-v1 $previous $proof" | cmp -s - "$pending" &&
+        { [ "$previous" != "$boot" ] || { check_fs && [ "$journal" = clean ]; }; }
+}
+
+replay() {
+    local result=0
+    check_fs || blocked filesystem
+    if [ "$journal" = replay ]; then
+        publish "$status" journal
+        publish "$pending" "boot-v1 $boot $stable" && sync || blocked journal_failed
+        owns_unmounted_array && topology && [ "$operation:$checkpoint" = idle:none ] &&
+            authorized && ready || blocked protections
+        /sbin/e2fsck -p -E journal_only "$array_device" || result=$?
+        if ! { [ "$result" -le 1 ] && check_fs && [ "$journal" = clean ]; }; then
+            publish "$pending" "failed $boot $stable" && sync
+            blocked journal_failed
+        fi
+    fi
+    owns_unmounted_array && topology && [ "$operation:$checkpoint" = idle:none ] &&
+        authorized && ready || blocked topology
+    if exists "$pending"; then unlink "$pending" && sync || blocked journal_failed; fi
+}
+
+progress() {
+    local percent
+    percent=$(awk 'NF==3 && $1~/^[0-9]+$/ && $2=="/" && $3~/^[0-9]+$/ && $3>0 && $1<=$3 {
+        print int(100*$1/$3)
+    }' "$md/md/sync_completed") || percent=
+    publish "$status" "resync${percent:+ $percent}"
+}
+
+advance() {
+    local access
+    boot=$(cat /proc/sys/kernel/random/boot_id) && uuid_valid "$boot" || blocked metadata
+    topology || blocked topology
+    access=$(cat "$md/md/array_state") || blocked topology
+    if ! load_record boot || [ "$registry" != "$registry_fingerprint" ] || ! authorized; then
+        if [ "$access" != readonly ]; then mdadm_writable --readonly "$array_device" || blocked topology; fi
+        blocked readonly
+    fi
+    if ! ready; then
+        if [ "$access" != readonly ]; then
+            mdadm_writable --readonly "$array_device" && members_snapshot &&
+                [ "$live" = "$identity" ] && reserve_owner || blocked topology
+        fi
+        publish "$status" protections
+        return 0
+    fi
+    if [ "$operation" = resync ]; then
+        progress
+        return 0
+    fi
+    members_snapshot && [ "$live" = "$identity" ] || blocked metadata
+    authorized || blocked readonly
+    verify_pending || blocked journal_failed
+    ready || { publish "$status" protections; return 0; }
+    case "$access" in
+        readonly)
+            [ "$epoch" = "$original_epoch" ] || blocked metadata
+            check_fs || blocked filesystem
+            owns_unmounted_array && topology && [ "$operation" = idle ] && authorized && ready &&
+                mdadm_writable --readwrite "$array_device" || blocked topology
+            ;;
+        active|clean|active-idle) ;;
+        *) blocked topology ;;
+    esac
+    owns_unmounted_array && topology || blocked topology
+    if [ "$operation:$checkpoint" != idle:none ]; then
+        progress
+        return 0
+    fi
+    replay
+    # Flush the MD superblocks and hand a clean cold start back to the
+    # normal mount/ownership path, including its independent write gates.
+    mdadm_writable --stop "$array_device" || blocked topology
+    rm -f -- "$owner"
+    exec 7>&- 9>&-
+    publish "$status" mounting
+    if [ "$volume" = primary ]; then
+        /usr/sbin/revival-raid-startup start && ! exists "$owner" &&
+            /etc/init.d/S38revival-raid-read-write start &&
+            /usr/sbin/revival-raid-read-write status || blocked mount_failed
+    else
+        /usr/libexec/revival/storage-volumes restore "$volume" || blocked mount_failed
+    fi
+    arm_services
+}
+
+arm_services() {
+    local services=S54revival-media proof
+    if [ "$volume" = primary ]; then
+        services='S52revival-smb S53revival-nfs S53revival-rtorrent S54revival-amule S54revival-media'
+    fi
+    mkdir -p -m 0700 "$runtime"
+    . /usr/lib/revival/service-recovery.sh
+    if [ "$volume" = primary ]; then
+        proof=$(digest </run/revival-raid-write.owner)
+    else
+        proof=$(digest <"/run/revival-volume-owner-$volume")
+    fi
+    recovery_arm "$proof"
+    publish "$runtime/services" "$services"
+    publish "$status" services
+    resume_services
+}
+
+# The init scripts read their own autostart settings. Keep only the ones
+# still waiting and reuse the per-service retry budget after an actual error.
+resume_services() {
+    local service remaining='' failed=no proof guard=/usr/lib/revival/storage-protection.sh
+    local protect_p2p=0 protect_index=0 mounted=/run/revival-raid-write.owner
+    . /usr/lib/revival/service-recovery.sh
+    [ "$volume" = primary ] || mounted=/run/revival-volume-owner-$volume
+    if ! private "$mounted" || ! proof=$(digest <"$mounted") ||
+            ! printf '%s\n' "$proof" | cmp -s - "$runtime/recovery-intent"; then
+        recovery_disarm
+        rm -f -- "$runtime/services"
+        blocked service_failed
+    fi
+    if [ -r "$guard" ]; then
+        . "$guard"
+        storage_guard && [ "$protect_fresh:$protect_shutdown" = 1:0 ] || return 0
+    fi
+    for service in $(cat "$runtime/services"); do
+        case "$service" in
+            S52revival-smb|S53revival-nfs) paused=0 ;;
+            S53revival-rtorrent|S54revival-amule) paused=$protect_p2p ;;
+            S54revival-media)
+                [ -x /usr/sbin/revival-media ] &&
+                    [ "$(/usr/sbin/revival-media volume-root)" = "$target" ] || continue
+                paused=$protect_index ;;
+            *) blocked service_failed ;;
+        esac
+        [ -x "/etc/init.d/$service" ] || continue
+        if [ "$paused" = 0 ]; then
+            if "/etc/init.d/$service" start 6>&-; then continue; fi
+            failed=yes
+        fi
+        remaining="${remaining:+$remaining }$service"
+    done
+    if [ -z "$remaining" ]; then
+        recovery_disarm
+        rm -f -- "$runtime/services"
+        publish "$status" complete
+    elif [ "$failed" = yes ] && ! recovery_claim "$proof"; then
+        recovery_disarm
+        rm -f -- "$runtime/services"
+        blocked service_failed
+    else
+        publish "$runtime/services" "$remaining"
+        publish "$status" services
+    fi
+}
+
+# Only a change of physical partition generations earns a new import.
+# Read cached sysfs generation numbers. The normal startup path rechecks
+# serials, partition identity and the desired mount mode before assembly.
+enumeration() {
+    local entry sequence path
+    for entry in "$blocks"/sd*; do
+        [ -r "$entry/partition" ] && read -r sequence <"$entry/../diskseq" &&
+            path=$(readlink -f "$entry") || continue
+        case "$path" in */usb[0-9]*/*|*/virtual/*) continue ;; esac
+        printf '%s %s\n' "${entry##*/}" "$sequence"
+    done | digest
+}
+
+late_member() {
+    local previous stamp current
+    private "$status" && read -r previous stamp <"$status" && [ "$previous" = missing ] || return 0
+    exec 6>/run/revival-storage-layout-power.lock
+    flock -n 6 && ! exists "$owner" || return 0
+    if exists "$state/storage-raid-replacement-$volume" || exists "/run/revival-raid-degraded-$volume" ||
+        { [ "$volume" = primary ] && { exists "$state/storage-layout-hold" ||
+            exists "$state/storage-layout-integrity-pending" || exists /run/revival-raid-startup.owner; }; }; then
+        rm -f -- "$status"
+        return 0
+    fi
+    current=$(enumeration) && [ "$stamp" != "$current" ] && /usr/sbin/revival-thermal ready || return 0
+    publish "$status" "missing $current"
+    if [ "$volume" = primary ]; then
+        ! exists /run/revival-raid-startup.owner && ! exists /run/revival-raid-write.owner &&
+            ! exists "$blocks/md0" && /usr/sbin/revival-raid-startup retry || return 0
+        ! exists "$owner" && exists /run/revival-raid-startup.owner || return 0
+        /etc/init.d/S38revival-raid-read-write start || blocked mount_failed
+        exists /run/revival-raid-write.owner || return 0
+    else
+        /usr/libexec/revival/storage-volumes retry "$volume" && ! exists "$owner" || return 0
+    fi
+    arm_services
+}
+
+main() {
+    action=$1 volume=$2
+    [ "$volume" = primary ] || uuid_valid "$volume" || exit 2
+    owner=/run/revival-boot-$volume.owner
+    status=/run/revival-boot-$volume.status
+    runtime=/run/revival-boot-$volume.clients
+    target=/srv/revival/volumes/$volume
+    [ "$volume" != primary ] || target=/srv/revival/data
+    case "$action" in
+        missing) publish "$status" "missing $(enumeration)"; return ;;
+        late) late_member; return ;;
+        preflight)
+            wanted=$3
+            load_record boot && members_snapshot || blocked metadata
+            return ;;
+    esac
+    if [ "$action" = clients ]; then
+        exec 6>/run/revival-storage-layout-power.lock
+        flock -n 6 || return 0
+        resume_services
+        return
+    fi
+    pending=$state/raid-journal-replay-pending
+    [ "$volume" = primary ] || pending=$pending-$volume
+    if [ "$action" = advance ]; then
+        case "$(cat "$status" 2>/dev/null || :)" in readonly|journal_failed|metadata|topology|filesystem) exit 0 ;; esac
+        exec 6>/run/revival-storage-layout-power.lock 9>/run/revival-raid-startup.lock 7>/run/revival-storage-volumes.lock
+        flock -n 6 && flock -n 9 && flock -n 7 || exit 0
+    fi
+    if [ "$action" != stop ]; then /usr/sbin/revival-state require || blocked metadata; fi
+    case "$action" in
+        inspect) wanted=$3; ! exists "$owner" && load_record boot || blocked topology ;;
+        advance|stop)
+            private "$owner" && read -r seq number wanted identity original_epoch version registry level expected_count write_hash <"$owner" || blocked topology ;;
+        *) exit 2 ;;
+    esac
+    array_uuid_valid "$wanted" && locate_array && snapshot_generation || blocked metadata
+    record=$state/storage-volumes/$volume
+    [ "$volume" != primary ] || record=$state/raid-startup
+    if [ "$action" = inspect ]; then admit; return; fi
+    available_count=$expected_count
+    expected_slots=$(sed '1d' "$owner") || blocked topology
+    [ "$seq:$number" = "$array_sequence:$array_number" ] &&
+        [ "$(printf '%s\n' "$expected_slots" | wc -l)" = "$expected_count" ] &&
+        owns_unmounted_array || blocked topology
+    if [ "$action" = stop ]; then
+        mdadm_writable --stop "$array_device" || blocked topology
+        rm -f -- "$owner" "$status"
+    else
+        advance
+    fi
+}
+
+main "$@"

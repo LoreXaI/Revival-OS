@@ -10,6 +10,7 @@ mount_root=/srv/revival/volumes
 media=/usr/sbin/revival-media
 media_identity=/run/revival-media/volume-id
 replacement_helper=/usr/libexec/revival/storage-raid-replace
+boot_helper=/usr/libexec/revival/storage-raid-boot
 
 fail() { printf 'Revival volumes: %s\n' "$1" >&2; exit 1; }
 exists() { [ -e "$1" ] || [ -L "$1" ]; }
@@ -300,8 +301,15 @@ cleanup_assembly() {
 assemble() {
     /usr/libexec/revival/storage-layout ensure-personality "$level" || return 1
     local index label
-    locate_array && resolve_members || return 1
+    locate_array || return 1
+    if ! resolve_members; then
+        if [ "$command" = boot ] && [ -x "$boot_helper" ]; then "$boot_helper" missing "$id"; fi
+        return 1
+    fi
     if [ -z "$md" ]; then
+        if [ "$command" = boot ] && [ -x "$boot_helper" ]; then
+            "$boot_helper" preflight "$id" "$array" || return 1
+        fi
         for index in $(seq 1 31); do
             label=md$index
             [ ! -e "/sys/class/block/$label" ] || continue
@@ -420,17 +428,27 @@ array_writable() {
 }
 
 mount_volume() {
+    local boot_owner=/run/revival-boot-$id.owner boot_status=/run/revival-boot-$id.status
+    if exists "$boot_owner"; then
+        [ "$command" = boot ] && return 0
+        fail 'Ripristino del volume ancora in corso.'
+    fi
     replacement_checked
     [ "$desired" != pending ] || fail 'Verifica o adozione necessaria dopo la formattazione.'
     if [ -r /sys/firmware/devicetree/base/compatible ] &&
             tr '\000' '\n' </sys/firmware/devicetree/base/compatible | grep -Fxq qnap,ts419; then
         /usr/sbin/revival-thermal ready || fail 'La protezione termica non è pronta.'
     fi
+    if [ "$command" = boot ]; then echo metadata >"$boot_status"; fi
     mount_root_ready && assemble && fs_matches || fail 'Identità del volume o dei membri non verificabile.'
     local device sequence where newly_mounted=no
     device=$(cat "$md/dev") && sequence=$(cat "$md/diskseq") &&
         array_generation_matches "$device" "$sequence" || fail 'Generazione dell’array non verificabile.'
     where=$(proc_mount "$target" "$device") || fail 'Il volume o il percorso è già in uso altrove.'
+    if [ "$command" = boot ] && [ -n "${assembled_md:-}" ] && [ -x "$boot_helper" ]; then
+        "$boot_helper" inspect "$id" "$array" || fail 'Ripristino automatico non consentito.'
+        if exists "$boot_owner"; then trap - EXIT; return 0; fi
+    fi
     if [ "$where" = offline ]; then
         full_array_idle || fail 'Integrità o attività del RAID incompatibile con il montaggio.'
         if ! exists "$target"; then mkdir -m 000 -- "$target"; fi
@@ -451,6 +469,7 @@ mount_volume() {
         array_members_match $nodes && maintenance_publish_owner "$device" "$sequence" "$where" ||
             fail 'Volume montato. Identità per la manutenzione non registrabile.'
     fi
+    rm -f -- "$boot_status"
     recover_volume || fail 'Volume montato. Riavvio di Revival Media non riuscito.'
 }
 
@@ -483,6 +502,11 @@ recover_volume() {
 }
 
 unmount_volume() {
+    if exists "/run/revival-boot-$id.owner"; then
+        [ "${1:-}" = preserve ] || fail 'Ripristino del volume ancora in corso.'
+        "$boot_helper" stop "$id" || fail 'Arresto del recupero non riuscito.'
+        return
+    fi
     local where device sequence restart=no old_mode=rw degraded=no
     local degraded_owner=/run/revival-raid-degraded-$id owner_line='' maintenance_owner had_owner=no proof
     ! exists "/run/revival-storage-maintenance/$id/active" || fail 'La manutenzione del volume è ancora in corso.'
@@ -558,7 +582,7 @@ unmount_volume() {
         local next=offline
         if [ "$restart" = yes ] || [ "$desired" = offline-media ]; then next=offline-media; fi
         [ "$desired" = "$next" ] || save "$next" || fail 'Salvataggio dello stato del volume non riuscito.'
-        rm -f -- "/run/revival-volume-media-$id"
+        rm -f -- "/run/revival-volume-media-$id" "/run/revival-boot-$id.status"
     fi
 }
 
@@ -839,7 +863,7 @@ recreate_volume() {
 [ "$(id -u)" = 0 ] || fail 'Privilegi insufficienti.'
 case "$#:${1:-}" in
     1:maintenance-targets|2:maintenance-targets) ;;
-    1:list|1:boot|1:check-primary|1:shutdown|2:mount|2:unmount|2:begin-format|2:recover|3:adopt|5:format|5:recreate) ;;
+    1:list|1:boot|1:check-primary|1:shutdown|2:mount|2:restore|2:retry|2:unmount|2:begin-format|2:recover|3:adopt|5:format|5:recreate) ;;
     [7-9]:register|[3-5]:check-new) ;;
     *) fail 'Comando o parametri non validi.' ;;
 esac
@@ -878,7 +902,8 @@ case "$command" in
             exists "$entry" || continue
             if ! (load "$entry"; if [ "$command" = boot ]; then
                 if [ "$desired" = mounted ]; then mount_volume; else replacement_checked; fi
-            elif [ "$desired" = mounted ] || exists "/run/revival-raid-replacement-$id" ||
+            elif [ "$desired" = mounted ] || exists "/run/revival-boot-$id.owner" ||
+                    exists "/run/revival-raid-replacement-$id" ||
                     exists "/run/revival-raid-degraded-$id"; then
                 unmount_volume preserve
             fi); then failed=1; fi
@@ -889,6 +914,11 @@ case "$command" in
         uuid_valid "$1" || fail 'ID del volume non valido.'
         load "$registry/$1"
         case "$command" in
+            retry)
+                [ "$desired" = mounted ] && locate_array && [ -z "$md" ] || exit 1
+                command=boot
+                mount_volume ;;
+            restore) [ "$desired" = mounted ] || exit 1; mount_volume ;;
             mount) mount_volume ;;
             unmount) unmount_volume ;;
             recover) recover_volume ;;
