@@ -4,9 +4,13 @@
 
 ## Blocco pause
 
-[pause-01](pause-01/manifest.json) · [Risultati Samba](https://github.com/LoreXaI/Revival-OS/blob/5d164ba993f3ce40127950156b5f9f7c9586ff15/docs/evidence/v1.91-rc1/smb-k5-physical.md) · [Riduzioni per caso](https://github.com/LoreXaI/Revival-OS/blob/5d164ba993f3ce40127950156b5f9f7c9586ff15/docs/evidence/v1.91-rc1/smb-server-data/k5-physical/pause.tsv)
+[pause-02](pause-02/manifest.json) · [Risultati Samba](https://github.com/LoreXaI/Revival-OS/blob/5d164ba993f3ce40127950156b5f9f7c9586ff15/docs/evidence/v1.91-rc1/smb-k5-physical.md) · [Riduzioni per caso](https://github.com/LoreXaI/Revival-OS/blob/5d164ba993f3ce40127950156b5f9f7c9586ff15/docs/evidence/v1.91-rc1/smb-server-data/k5-physical/pause.tsv)
+
+**Usare solo `pause-02` per l'analisi di questo blocco.** Sostituisce [pause-01](pause-01/manifest.json) senza aggiungere repliche. Il test locale verifica l'uguaglianza di tutti i campi originali e delle righe TCP.
 
 Due GET isolati e dodici prove miste. Tutte le 14 finestre hanno raggiunto il termine previsto con verifica del prefisso ricevuto. Le copie SMB sono censurate. In ognuno dei sette GET a 256 KiB il file verificato include altri 262.144 B oltre il termine utile. Totale escluso 1.835.008 B. Le 24 coppie TCP nelle prove miste hanno continuità verificata. Le 258 richieste dashboard risultano valide. Il controllo di proiezione conserva entrambi i percentili e i tre vettori IRQ per ogni finestra.
+
+In `r1-3` erano già residenti 399 pagine NFS su 196.608. Le altre tredici finestre riportano cache iniziale fredda. Il contatore netdev `tx_bytes` diminuisce tra le letture in `r1-6`, `r1-10` e `r1-13`. I valori puntuali restano visibili. Non viene stimato un delta in assenza di una prova del riporto.
 
 Nel caso `r1-10` i tick indicano 63,180 s di CPU su un intervallo stimato di 63,155 s. Le due istantanee hanno ampiezza 100 e 110 ms. Il valore resta in `counter_busy_ns`, con `cpu_ns` nullo e motivo `ticks_exceed_interval`.
 
@@ -50,12 +54,12 @@ Gli identificativi dei flussi sono ordinali locali alla finestra. `bytes_delta` 
 
 ## Finestre C2 di fase 5
 
-[Lettore locale dei casi](../tools/ethernet/k5_cases.py) per il profilo `pause-01`. Il coordinatore indica la cartella privata del blocco chiuso, il commit delle riduzioni Samba e una destinazione nuova. Il lettore ignora autenticazione, file delle copie e contenuti di rete. Elabora soltanto gli aggregati numerici e gli esiti previsti. Prima di pubblicare si controllano la corrispondenza con il registro del banco e l'importazione dal simulatore.
+[Lettore locale dei casi](../tools/ethernet/k5_cases.py) per il profilo `pause-02`. Il coordinatore indica la cartella privata del blocco chiuso, il commit delle riduzioni Samba e una destinazione nuova. Il lettore ignora autenticazione, file delle copie e contenuti di rete. Elabora soltanto gli aggregati numerici e gli esiti previsti. Prima di pubblicare si controllano la corrispondenza con il registro del banco e l'importazione dal simulatore.
 
 ```sh
-python3 -B "$E/tools/ethernet/k5_cases.py" pause-01 "$CASES" "$OUT/pause-01" --samba-sha "$SAMBA_SHA"
-python3 -B "$K" validate "$OUT/pause-01"
-PYTHONPATH="$OUT/sim" python3 -B "$E/tools/ethernet/check_k5_projection.py" "$OUT/pause-01"
+python3 -B "$E/tools/ethernet/k5_cases.py" pause-02 "$CASES" "$OUT/pause-02" --samba-sha "$SAMBA_SHA"
+python3 -B "$K" validate "$OUT/pause-02"
+PYTHONPATH="$OUT/sim" python3 -B "$E/tools/ethernet/check_k5_projection.py" "$OUT/pause-02"
 ```
 
 Il [controllo di proiezione](../tools/ethernet/check_k5_projection.py) verifica che il dataset v1 conservi esito, motivo di arresto, copertura e campioni della dashboard con metodo e percentili originali. Il campo `percentile_method` è presente su ogni finestra di fase 5. Nel test storico la fonte non indica il metodo completo e i percentili restano disponibili soltanto nel pacchetto K5.
@@ -74,3 +78,18 @@ Per una fase interrotta prima della chiusura del record serve il motivo dal regi
 `start_ns` ed `end_ns` delimitano la finestra osservata sul clock monotono del client. La durata utile si ferma al primo fra fine osservata e scadenza programmata. `coverage_ns` indica la copertura applicativa conosciuta. Gli estremi `counter_*` sono i punti medi delle letture di uptime del NAS per CPU, array, membri e IRQ storage. Le due ampiezze delle letture sono registrate in ns. I tick CPU sono a 100 Hz e comprendono user, nice, system, IRQ e softirq. Il valore grezzo convertito è `counter_busy_ns`. Qualora superi l'intervallo stimato su un solo core, `cpu_ns` resta nullo. La copertura dei worker Samba è ignota.
 
 Le letture Ethernet e C0 sono adiacenti a quelle CPU. `eth_first_uptime_ns` ed `eth_last_uptime_ns` hanno granularità 10 ms. I rispettivi `send_ns` e `reply_ns` le delimitano sul client. I due estremi TCP sono sul clock monotono NAS. Con questa strumentazione gli intervalli non coincidono, quindi K5 non fornisce CPU/MiB.
+
+### Estensione snapshot versione 1
+
+I pacchetti a partire da `pause-02` aggiungono cinque campi a ogni riga di `windows.jsonl`. Il manifest identifica il blocco, l'eventuale revisione sostituita e il vincolo `fit_allowed=false`. Per la riserva prospettica `validation_only=true` e i riferimenti al modello e al protocollo congelati devono accompagnare la sessione distinta. Le riduzioni si possono riprodurre dalle sole informazioni autorizzate con il [lettore degli estremi](../tools/ethernet/k5_snapshots.py).
+
+| Campo | Contenuto |
+|---|---|
+| `initial` | Durata prevista, flag di preparazione della cache e pagine residenti, totali e dimensione della pagina per servizio |
+| `cache_after` | Stesse grandezze a fine intervallo per le fixture presenti |
+| `markers` | Ordinale del registro, fase, tempi monotoni e codice di chiusura dove osservato |
+| `before`, `after` | Letture originali di CPU, IRQ, memoria disponibile, Ethernet, MD, membri e stato ext4 |
+
+Gli ordinali partono da zero e preservano l'ordine di registrazione. Il marker `end` può essere scritto dopo il secondo `ethernet-endpoint` pur riportando un tempo precedente. Ordinare i campioni temporizzati per `client_ns` per ricostruire la sequenza sul client. `send_ns` usa lo stesso clock. `nas_ns` proviene dall'uptime NAS. Non si convertono questi orologi in UTC. Le chiusure prive di tempo e le letture parziali mantengono i campi nulli con motivo.
+
+`cpu_ticks` conserva la sequenza aggregata di `/proc/stat` in tick, nell'ordine utente, nice, sistema, idle, iowait, IRQ, softirq, steal e, se presenti, guest e guest_nice. Gli IRQ sono cumulativi per vettore Linux. I settori di lettura e scrittura sono da 512 B e restano separati per livello. Le letture Ethernet includono i soli campi consentiti di netdev, MAC e C0 base. `unhandled` è un valore puntuale. Un valore cumulativo non nullo di refill falliti all'avvio della prova non implica nuovi errori. Il validatore ricostruisce i delta pubblicati, le durate CPU, gli estremi temporali e il riferimento alla finestra. Non calcola variazioni dei contatori soggetti a regressioni non spiegate.

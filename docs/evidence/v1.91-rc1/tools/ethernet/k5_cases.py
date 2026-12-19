@@ -6,6 +6,7 @@ import math
 from pathlib import Path
 
 import k5_export as k
+import k5_snapshots
 
 
 def metadata(path):
@@ -111,7 +112,7 @@ def stop_reason(row):
     return None
 
 
-def record(directory, session, stop=None):
+def record(directory, session, stop=None, extended=False):
     case = metadata(directory / 'case.json')
     idx = k.count(case['sequence'])
     k.check(case['kernel_notes_sha256'] == k.C2_NOTES
@@ -120,6 +121,8 @@ def record(directory, session, stop=None):
     k.check(case['mode'] in {'mixed', 'smb-only'} and offer in (None, 0, 8)
             and (case['mode'] == 'smb-only') == (offer is None), 'unrecognized offer')
     pair_id = f'p{offer}-{k.count(pair)}' if pair else f'p1-{idx}'
+    if session != 1:
+        pair_id = f'p{session}' + pair_id[1:]
     row = dict(series=session, window=idx, replica=case['replica'] or 0,
                pair_id=pair_id, read_max_bytes=case['read_max_bytes'],
                nfs_offer=offer, rx_usec=case['rx_usec'], tx_usec=case['tx_usec'],
@@ -128,6 +131,8 @@ def record(directory, session, stop=None):
     k.check(len(phases) <= 1, 'unexpected phase count')
     phase = phases[0] if phases else {}
     events = lines(directory / 'events.jsonl')
+    if extended:
+        row['snapshots'] = k5_snapshots.observed(phase, events, case)
     observed = phase.get('status') == 'observed'
     if not observed and not stop:
         raise ValueError(f'case {idx} incomplete, specify --stop for interrupted cases')
@@ -150,6 +155,12 @@ def record(directory, session, stop=None):
                         and stream['end_s'] == phase['end'], 'TCP endpoints from another case')
             row['tcp'] = {p: k.socket_delta(stream.get('points', []), p) for p in ('smb', 'nfs')}
     if stop:
+        if extended and 'start_ns' not in row:
+            for marker in row['snapshots']['markers']:
+                if marker['marker'] == 'begin':
+                    row['start_ns'] = marker['client_ns']
+                if marker['marker'] == 'end':
+                    row['end_ns'] = marker['client_ns']
         row.update(stop_reason=stop, status=k.STOPS[stop])
     return row
 
@@ -168,7 +179,8 @@ def main():
     rows = []
     for idx, case in enumerate(cases, 1):
         k.check(case.name == f'case-{idx:02d}', 'missing case or noncanonical case name')
-        row = record(case, 1, stops.pop(idx, None))
+        row = record(case, k.SESSIONS[args.profile], stops.pop(idx, None),
+                     extended=args.profile != 'pause-01')
         k.check(row['window'] == idx, 'case number mismatch')
         rows.append(row)
     k.check(not stops, 'stop for unknown case')

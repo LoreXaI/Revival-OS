@@ -118,6 +118,59 @@ class NewCases(unittest.TestCase):
             k.write(directory / 'batch', k.bench_manifest('pause-01', k.ETH), rows)
 
 
+class Snapshots(unittest.TestCase):
+    def test_revision(self):
+        packages = k.EVIDENCE / 'k5-exchange'
+        _, old = k.validate(packages / 'pause-01')
+        m, new = k.validate(packages / 'pause-02')
+        self.assertEqual(m['supersedes'], 'pause-01')
+        self.assertEqual(old['tcp'], new['tcp'])
+        for original, revised in zip(old['windows'], new['windows'], strict=True):
+            self.assertEqual(original, {key: revised[key] for key in original})
+        self.assertEqual(new['windows'][2]['initial']['cache']['nfs']['resident'], 399)
+
+    def test_snapshot_reject(self):
+        _, data = k.read(k.EVIDENCE / 'k5-exchange/pause-02')
+        raw = k.encode(data['windows'][0])
+        for change in (
+                lambda w: w['before']['irq'].update({'37': 0}),
+                lambda w: w['before']['storage'][1].update(controller_id='soc_kirkwood'),
+                lambda w: w['after']['cpu_ticks'].__setitem__(0, 0),
+                lambda w: w['after']['ethernet'].update(c0_napi_polls=1),
+                lambda w: w['initial']['cache']['smb'].update(inode=1),
+                lambda w: w['markers'][0].update(marker='private'),
+                lambda w: w['markers'][2].update(client_ns=0)):
+            row = k.decode(raw)
+            change(row)
+            with self.assertRaises(ValueError):
+                k.validate_window(row, True, True)
+
+    def test_start_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            case = dict(sequence=1, kernel_notes_sha256=k.C2_NOTES, rx_usec=250, tx_usec=0,
+                        nfs_offer=8, pair=1, replica=1, read_max_bytes=8*k.MIB,
+                        mode='mixed', seconds=60)
+            (directory / 'case.json').write_bytes(k.encode(case))
+            event = dict(marker='begin', client_s=2, ignored='private')
+            (directory / 'events.jsonl').write_bytes(k.encode(event))
+            phase = dict(before=dict(irq={'storage': 20}, members=[dict(name='private')]))
+            (directory / 'phases.jsonl').write_bytes(k.encode(phase))
+            record = cases.record(directory, 3, 'timeout', extended=True)
+            data = k.physical([record])
+            self.assertNotIn(b'private', k.encode(data))
+            w = data['windows'][0]
+            self.assertEqual(w['start_ns'], 2*k.NS)
+            self.assertIsNone(w['end_ns'])
+            self.assertIsNone(w['after'])
+            self.assertEqual(w['before']['irq']['35'], 20)
+            self.assertIsNone(w['irq'])
+            m = k.bench_manifest('validation-01', k.ETH)
+            self.assertTrue(m['validation_only'])
+            self.assertFalse(m['fit_allowed'])
+            k.write(directory / 'batch', m, data)
+
+
 class Batch(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()

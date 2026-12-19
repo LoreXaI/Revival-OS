@@ -13,6 +13,8 @@ import re
 import subprocess
 import tempfile
 
+import k5_snapshots
+
 
 EVIDENCE = Path(__file__).resolve().parents[2]
 ETH = '5ae610359aea6580335a93343b0538ef2c437ac5'
@@ -239,7 +241,13 @@ def manifest(batch, sha, *, synthetic=False):
         controllers=controllers(synthetic)), 'synthetic' if synthetic else 'unavailable')
 
 
-RUNNERS = {'pause-01': '58028b871fb2ea6e31b35e555a98cabd9bc53980195f5840c8f7d0acd1012199'}
+PAUSE = '58028b871fb2ea6e31b35e555a98cabd9bc53980195f5840c8f7d0acd1012199'
+RUNNERS = {
+    'pause-01': PAUSE, 'pause-02': PAUSE,
+    'threshold-01': 'ffe39ffb3e09e1a007ee050fa8a68769bd0f0859d3fbe8422c4ba456bdf12a4a',
+    'validation-01': '224357be583b36d49557fa53a3da2e70438e4ebc7198ac77d91695589affa270',
+}
+SESSIONS = {'pause-01': 1, 'pause-02': 1, 'threshold-01': 2, 'validation-01': 3}
 GUARD = '9cc02c5bc0c6ea14bcc00c8c8e5138145b23cef09dea207d0185e67078460996'
 DTB = 'd0f1a865bbe99b5a4d41a97827a1626229eb04851b00c481af2d8aea114488bb'
 SMB_ERRORS = {'protocol_timeout': 'timeout', 'interrupted': 'incomplete', 'client_error': 'error',
@@ -262,6 +270,18 @@ def bench_manifest(batch, samba_sha):
     m.update(dtb_sha=DTB, profile=batch, guard_version=GUARD, runner_sha256=RUNNERS[batch],
              samba_sha=samba_sha, missing_reason={}, build_source='kernel_notes',
              clocksource='orion_clocksource', percentile_method='nearest_rank')
+    if batch != 'pause-01':
+        m.update(snapshot_version=1, fit_allowed=False,
+                 validation_only=batch == 'validation-01')
+        m['units'].update(cpu_ticks='CLK_TCK', mem_available_kib='KiB', write_sectors='512 B')
+    if batch == 'pause-02':
+        m.update(supersedes='pause-01',
+                 superseded_git_sha='6c405bb087850471627ec7fdb0860542c143d473')
+    if batch == 'threshold-01':
+        m.update(wire_probe_sha256='44b4cdf94b3cb91c86d932fdfe6f0e84b3b55810fe29818c21b7e8a2fab5ebb6')
+    if batch == 'validation-01':
+        m.update(model_freeze_sha='85fcc996e4d66e0a69399f6d064ca707acbd8c66',
+                 validation_protocol_sha='1c57c802b7aef9337de46d08c19802807d19fdae')
     return m
 
 
@@ -306,6 +326,8 @@ def window(ref, src, synthetic=False):
         row['percentile_method'] = 'nearest_rank'
         if offer is None:
             row['nfs_offer_Bps'] = 0
+        if 'snapshots' in src:
+            row.update(src['snapshots'])
     if 'md_read_sectors' in src:
         row['storage'].append(reasons(dict(controller_id='pcie_7042', port=None,
                                            scope='md', read_sectors=src['md_read_sectors']),
@@ -397,6 +419,8 @@ def interval(row, prefix=''):
     start, end = row[prefix + 'start_ns'], row[prefix + 'end_ns']
     if start is None and end is None:
         return None
+    if row.get('status') in STATUSES - {'success'} and end is None:
+        return None
     check(start is not None and end is not None and start < end, 'invalid interval')
     return end - start
 
@@ -404,9 +428,11 @@ def interval(row, prefix=''):
 REF = ('session_id', 'run_id', 'window_id')
 
 
-def validate_window(w, acquired):
+def validate_window(w, acquired, extended=False):
     extras = CASE_FIELDS if acquired else ()
     case_text = ('smb_status', 'percentile_method') if acquired else ()
+    if extended:
+        case_text += k5_snapshots.EXTENSIONS
     fields(w, (*REF, *case_text, 'pair_id', 'status', 'stop_reason', 'irq', 'md_state', 'provider',
                'integrity', 'censored', 'storage', 'missing_reason'),
            (*WINDOW_FIELDS, *extras, 'replica', 'rx_budget', 'tx_credit', 'refill_credit', 'nfs_offer_Bps'))
@@ -432,6 +458,8 @@ def validate_window(w, acquired):
                                 read_sectors=count(x['read_sectors'])),
                            port='array' if x['scope'] == 'md' else 'unknown')
         check(x == expected, 'storage host or fields')
+    if extended:
+        k5_snapshots.validate(w)
     app_ns = interval(w)
     counter_ns = interval(w, 'counter_')
     if acquired:
@@ -476,7 +504,9 @@ def validate(directory):
     check(set(tables) == {'windows', 'tcp'}, 'poll sample without timing probe')
     windows, flows = set(), set()
     for w in tables['windows']:
-        validate_window(w, acquired)
+        validate_window(w, acquired, 'snapshot_version' in m)
+        if acquired:
+            check(w['session_id'] == f"s{SESSIONS[m['batch_id']]}", 'wrong physical session')
         ref = tuple(w[k] for k in REF)
         check(ref not in windows, 'duplicate window')
         windows.add(ref)
