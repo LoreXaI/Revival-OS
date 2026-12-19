@@ -6,7 +6,7 @@ Nel percorso MD che contabilizza un bio logico, `bio_start_io_acct()` può incre
 
 Il controllo del sorgente del 19 dicembre 2026 ha confermato il problema anche in 6.18.68 e in mainline al commit `01501348095533e86c662735e2b45e32950f77a6` (7.4-rc7). Nei due kernel stabili i controlli si trovano in `md_end_clone_io()` e `md_free_cloned_bio()`. Nella revisione mainline il controllo comune in `md_end_clone_io()` precede anche la notifica del completamento di reshape. [Linux 6.18.68](https://github.com/gregkh/linux/blob/v6.18.68/drivers/md/md.c) · [Mainline 015013480955](https://github.com/torvalds/linux/blob/01501348095533e86c662735e2b45e32950f77a6/drivers/md/md.c#L9493-L9534)
 
-Il caso del tick zero e l’uso di un flag esplicito erano già stati segnalati il 2 agosto 2026 nella discussione Linux RAID sulla memoria riciclata di un clone. La correzione di quel caso inizializza `start_time` quando la contabilità è disabilitata. Le tre revisioni provate conservano il test booleano sul timestamp. [Discussione Linux RAID](https://kernelthread.org/m/20260802204518.5BE7C1F00A3A@smtp.kernel.org/raw) · [Commit d81822fd5fa81](https://github.com/torvalds/linux/commit/d81822fd5fa81)
+Il caso del tick zero e l’uso di un flag esplicito erano già stati segnalati il 2 agosto 2026 nella discussione Linux RAID sulla memoria riciclata di un clone. La correzione di quel caso inizializza `start_time` quando la contabilità è disabilitata. Il controllo booleano su `start_time` è stato introdotto da `c687297b8845`. Le tre revisioni provate lo conservano. [Discussione Linux RAID](https://kernelthread.org/m/20260802204518.5BE7C1F00A3A@smtp.kernel.org/raw) · [Introduzione del controllo](https://github.com/torvalds/linux/commit/c687297b8845) · [Correzione su mainline](https://github.com/torvalds/linux/commit/45102fc83305) · [Commit d81822fd5fa81](https://github.com/torvalds/linux/commit/d81822fd5fa81)
 
 La correzione registra nel clone se l’inizio è stato contabilizzato. Al completamento usa il flag salvato e il timestamp originale. Una modifica di `queue/iostats` durante la richiesta lascia coerente la coppia inizio/fine. Ogni diff si applica direttamente al proprio sorgente originale.
 
@@ -32,7 +32,7 @@ python3 "$tool" "$TREE" out/md-acct-corrected --patch "$PATCH"
 
 Le directory di output devono essere nuove. `CROSS_COMPILE` e `QEMU_ARM` permettono di indicare il prefisso del compilatore e l’emulatore. Gli output contengono il C generato, il binario, la matrice CSV e il riepilogo. La correzione viene applicata a copie temporanee dei due file MD.
 
-- [Diff autonomo per 6.12.119](storage-concurrency-data/linux-6.12.119-md-clone-accounting.patch)
+- [Diff autonomo per 6.12.119](../../../buildroot/board/ts419/patches/linux/0008-md-fix-zero-tick-accounting.patch)
 - [Diff di verifica per 6.18.68](storage-concurrency-data/linux-6.18.68-md-clone-accounting.patch)
 - [Bozza di diff per mainline 015013480955](storage-concurrency-data/linux-mainline-0150134-md-clone-accounting.patch)
 

@@ -1,6 +1,6 @@
 # Linux MD 6.12.119 con profondità 4 per il check RAID
 
-L’esperimento verifica se la r3 può recuperare la regolazione dell’I/O di sincronizzazione introdotta da Linux 6.16. Usa la [variante circoscritta a Linux 6.12.119](storage-concurrency-data/linux-6.12.119-md-check-depth4.patch) e il [confronto sorgente con Linux 6.18.68](storage-md-upstream.md). Le build della r3 e della candidata per più volumi conservano il comportamento MD precedente. Il guest ARM926 prova MD integrato nel kernel. Per i profili LCD si è verificata staticamente la ricompilazione di `md-mod.ko`.
+L’esperimento verifica se la r3 può recuperare la regolazione dell’I/O di sincronizzazione introdotta da Linux 6.16. Usa la [variante circoscritta a Linux 6.12.119](../../../buildroot/board/ts419/patches/linux/0009-md-check-depth-4.patch) e il [confronto sorgente con Linux 6.18.68](storage-md-upstream.md). Le build della r3 e della candidata per più volumi conservano il comportamento MD precedente. Il guest ARM926 prova MD integrato nel kernel. Per i profili LCD si è verificata staticamente la ricompilazione di `md-mod.ko`.
 
 ## Perimetro dell’adattamento
 

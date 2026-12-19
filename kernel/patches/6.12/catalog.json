@@ -1,0 +1,244 @@
+{
+  "schema": 1,
+  "patches": [
+    {
+      "id": "nor-ro",
+      "file": "buildroot/board/ts419/patches/linux/0001-make-nor-partitions-read-only.patch",
+      "class": "BUGFIX",
+      "subsystem": "board",
+      "base": "6.12.119",
+      "sha256": "6117d2125dacaa4f77aab222c6bf14250052ccf50b10711dbf603ef2a6d49090",
+      "status": "inherited",
+      "upstream": null,
+      "requires": [],
+      "purpose": "Conserva in sola lettura le sei partizioni NOR esposte dal DTS del QNAP.",
+      "constraints": "Verificare il DTB effettivo e la protezione NOR in avvio e recupero.",
+      "reproducer": [
+        "wiki/docs/architecture/boot-recovery.md"
+      ],
+      "evidence": [
+        "wiki/docs/architecture/boot-recovery.md"
+      ],
+      "platform": "ARMv5 Kirkwood su TS-419P+",
+      "retire_when": "Ritirare quando la protezione equivalente è presente nel DTS adottato e verificata sul dispositivo."
+    },
+    {
+      "id": "cesa-dma-cache",
+      "file": "buildroot/board/ts419/patches/linux/0002-crypto-marvell-cesa-dma-cache-cleanup.patch",
+      "class": "UPSTREAM",
+      "subsystem": "driver",
+      "base": "6.12.119",
+      "sha256": "ee368d2311cde5c4a6defe5613127c97a2c89904656e7a49cba7f759d8ebb28e",
+      "status": "inherited",
+      "upstream": "https://git.kernel.org/pub/scm/linux/kernel/git/herbert/cryptodev-2.6.git/commit/?id=23073a888ba1cea46d025443a946ad19115540f4",
+      "requires": [],
+      "purpose": "Rilascia la cache DMA nella gestione degli errori del driver CESA.",
+      "constraints": "Rivalidare il driver e il percorso DMA con il collaudo CESA esistente.",
+      "reproducer": [
+        "docs/cesa-backports.md"
+      ],
+      "evidence": [
+        "docs/evidence/v1.0-rc25/README.md#cesa-and-application-crypto"
+      ],
+      "platform": "ARMv5 Kirkwood su TS-419P+",
+      "retire_when": "Ritirare dopo verifica della correzione equivalente nella base kernel."
+    },
+    {
+      "id": "cesa-dma-padding-init",
+      "file": "buildroot/board/ts419/patches/linux/0003-crypto-marvell-cesa-dma-padding-setup-cleanup.patch",
+      "class": "UPSTREAM",
+      "subsystem": "driver",
+      "base": "6.12.119",
+      "sha256": "bc8cdee0c7d4013f802b1528cdd5c877cdcc24be2354b7542586ecf01ac4d3e5",
+      "status": "inherited",
+      "upstream": "https://git.kernel.org/pub/scm/linux/kernel/git/herbert/cryptodev-2.6.git/commit/?id=e3e30b405e0ba8daf36aef343460d6eae1c6817c",
+      "requires": [],
+      "purpose": "Completa il rilascio del padding DMA quando la preparazione non riesce.",
+      "constraints": "Rivalidare il driver e il percorso DMA con il collaudo CESA esistente.",
+      "reproducer": [
+        "docs/cesa-backports.md"
+      ],
+      "evidence": [
+        "docs/evidence/v1.0-rc25/README.md#cesa-and-application-crypto"
+      ],
+      "platform": "ARMv5 Kirkwood su TS-419P+",
+      "retire_when": "Ritirare dopo verifica della correzione equivalente nella base kernel."
+    },
+    {
+      "id": "cesa-dma-padding-queue",
+      "file": "buildroot/board/ts419/patches/linux/0004-crypto-marvell-cesa-dma-padding-queue-cleanup.patch",
+      "class": "UPSTREAM",
+      "subsystem": "driver",
+      "base": "6.12.119",
+      "sha256": "672732ed2a7336e241bbd8b3aaf628539eeaace50ddd7b585053c8ac2e433161",
+      "status": "inherited",
+      "upstream": "https://git.kernel.org/pub/scm/linux/kernel/git/herbert/cryptodev-2.6.git/commit/?id=f523d3ccd581a31810daabc3f0a3600f77705758",
+      "requires": [
+        "cesa-dma-padding-init"
+      ],
+      "purpose": "Completa il rilascio del padding DMA alla mancata accettazione della richiesta.",
+      "constraints": "Mantenere coerente la gestione del padding con il passaggio precedente.",
+      "reproducer": [
+        "docs/cesa-backports.md"
+      ],
+      "evidence": [
+        "docs/evidence/v1.0-rc25/README.md#cesa-and-application-crypto"
+      ],
+      "platform": "ARMv5 Kirkwood su TS-419P+",
+      "retire_when": "Ritirare dopo verifica della correzione equivalente nella base kernel."
+    },
+    {
+      "id": "cesa-final-sram",
+      "file": "buildroot/board/ts419/patches/linux/0005-crypto-marvell-cesa-hash-last-full-sram-chunk.patch",
+      "class": "BACKPORT",
+      "subsystem": "driver",
+      "base": "6.12.119",
+      "sha256": "809c528f8f087090fc5473f95624c9c8620b29bb63f746eb4ba193002025b5f0",
+      "status": "inherited",
+      "upstream": "https://lore-kernel.gnuweeb.org/linux-crypto/20261203020733.260995-1-rosenp%40gmail.com/T/",
+      "requires": [],
+      "purpose": "Porta l’intervento upstream v2 3/8 sul completamento delle richieste hash TDMA.",
+      "constraints": "Qualificata insieme alla serie CESA del TS-419P+.",
+      "reproducer": [
+        "docs/cesa-backports.md"
+      ],
+      "evidence": [
+        "docs/evidence/v1.0-rc25/README.md#cesa-and-application-crypto"
+      ],
+      "platform": "ARMv5 Kirkwood su TS-419P+",
+      "retire_when": "Ritirare quando il kernel adottato integra il comportamento equivalente ed è qualificato sul Kirkwood."
+    },
+    {
+      "id": "cesa-hmac-outer",
+      "file": "buildroot/board/ts419/patches/linux/0006-crypto-marvell-cesa-finish-hmac-outer-hash.patch",
+      "class": "BACKPORT",
+      "subsystem": "driver",
+      "base": "6.12.119",
+      "sha256": "ac2c2576d4cc92cd48cd73679d008cbcec23e1ef9376bcfc3e69afc14d4c72b4",
+      "status": "inherited",
+      "upstream": "https://lore-kernel.gnuweeb.org/linux-crypto/20261203020733.260995-1-rosenp%40gmail.com/T/",
+      "requires": [],
+      "purpose": "Porta l’intervento upstream v2 4/8 sulla finalizzazione HMAC.",
+      "constraints": "La coppia con l’adattamento della Crypto API 6.12 costituisce l’unità di build.",
+      "reproducer": [
+        "docs/cesa-backports.md"
+      ],
+      "evidence": [
+        "docs/evidence/v1.0-rc25/README.md#cesa-and-application-crypto"
+      ],
+      "platform": "ARMv5 Kirkwood su TS-419P+",
+      "retire_when": "Ritirare con l’adattamento quando il kernel integra il comportamento equivalente ed è qualificato."
+    },
+    {
+      "id": "cesa-shash-import-612",
+      "file": "buildroot/board/ts419/patches/linux/0007-crypto-marvell-cesa-6.12-shash-import.patch",
+      "class": "BACKPORT",
+      "subsystem": "driver",
+      "base": "6.12.119",
+      "sha256": "7ef934a8caf5cda3a81abf5fa0855a30d46063eadd0e083d5bddec7d10c737a1",
+      "status": "inherited",
+      "upstream": null,
+      "requires": [
+        "cesa-hmac-outer"
+      ],
+      "purpose": "Adatta l’importazione dello stato HMAC alle API shash di 6.12.",
+      "constraints": "Specifico delle API disponibili su Linux 6.12.",
+      "reproducer": [
+        "docs/cesa-backports.md"
+      ],
+      "evidence": [
+        "docs/evidence/v1.0-rc25/README.md#cesa-and-application-crypto"
+      ],
+      "platform": "ARMv5 Kirkwood su TS-419P+",
+      "retire_when": "Ritirare quando il backport del driver è rimosso o il kernel espone l’API già usata upstream."
+    },
+    {
+      "id": "md-zero-tick-accounting",
+      "file": "buildroot/board/ts419/patches/linux/0008-md-fix-zero-tick-accounting.patch",
+      "class": "BUGFIX",
+      "subsystem": "md",
+      "base": "6.12.119",
+      "sha256": "0f2bbe9ee88bcd66fbf8b08b894eed2f7730a3bebeb0e97d451f3d65d2abb2b0",
+      "status": "candidate-r4",
+      "upstream": "https://github.com/torvalds/linux/commit/c687297b8845",
+      "requires": [],
+      "purpose": "Associa la chiusura contabile al flag salvato, anche quando il timestamp vale zero.",
+      "constraints": "La qualifica del modulo sul TS-419P+ e la proposta mainline sono trattate nel dossier autonomo.",
+      "reproducer": [
+        "docs/evidence/v1.91-rc1/tools/check_md_clone_accounting.py"
+      ],
+      "evidence": [
+        "docs/evidence/v1.91-rc1/storage-md-accounting.md"
+      ],
+      "platform": "ARM926 emulato e moduli LCD verificati staticamente",
+      "retire_when": "Ritirare quando la base include una chiusura contabile equivalente, confermata dal riproduttore."
+    },
+    {
+      "id": "md-check-depth4",
+      "file": "buildroot/board/ts419/patches/linux/0009-md-check-depth-4.patch",
+      "class": "EXPERIMENTAL",
+      "subsystem": "md",
+      "base": "6.12.119",
+      "sha256": "b37f345e5a6acb35b4910eae22454739c0a73a1c5b671cfb908a893dabc74d28",
+      "status": "candidate-r4",
+      "upstream": "https://github.com/torvalds/linux/commit/03720d82d730d49f517b7ae04a4a4b6a90f5082a",
+      "requires": [
+        "md-zero-tick-accounting"
+      ],
+      "purpose": "Recupera rilevamento della contesa e soglia fissa di quattro durante check MD nativo ARM32.",
+      "constraints": "La dipendenza è di qualifica. Il rilevatore usa contatori affidabili. La prova prestazionale riguarda RAID1 emulato.",
+      "reproducer": [
+        "docs/evidence/v1.91-rc1/storage-md-depth4.md"
+      ],
+      "evidence": [
+        "docs/evidence/v1.91-rc1/storage-md-depth4.md"
+      ],
+      "platform": "RAID1, RAID10, RAID5 e RAID6 in ARM926 e moduli LCD verificati staticamente",
+      "retire_when": "Ritirare quando è qualificata la regolazione nativa equivalente nel kernel adottato, oppure al termine dell’esperimento."
+    },
+    {
+      "id": "qnap-firstboot-dts",
+      "file": "buildroot/board/firstboot/patches/linux/0001-add-firstboot-dts.patch",
+      "class": "EXPERIMENTAL",
+      "subsystem": "firstboot",
+      "base": "6.12.119",
+      "sha256": "9284b5f9244724304b90d4bec0bfbb03b0404b22c07fc3a3da7cfee67c202afc",
+      "status": "lab-only",
+      "upstream": null,
+      "requires": [
+        "nor-ro"
+      ],
+      "purpose": "Prepara un Device Tree ridotto per il primo avvio in RAM di laboratorio.",
+      "constraints": "Patch addizionale del profilo firstboot TS-419P+. I riferimenti riguardano il percorso di avvio.",
+      "reproducer": [
+        "wiki/docs/architecture/kernel-maintenance.md"
+      ],
+      "evidence": [
+        "wiki/docs/architecture/boot-recovery.md"
+      ],
+      "platform": "Profilo TS-419P+ di laboratorio",
+      "retire_when": "Ritirare quando il banco di avvio in RAM non usa più il profilo o adotta un DTB equivalente."
+    },
+    {
+      "id": "feroceon-l2-handoff",
+      "file": "buildroot/full-system/kernel/feroceon-l2-disable.patch",
+      "class": "EXPERIMENTAL",
+      "subsystem": "bootstrap",
+      "base": "6.12.119",
+      "sha256": "04d1f7cca7d8c53390cfa1857c08d8661ca6fc3d7b7e36c9e84e1f2691aafc4c",
+      "status": "lab-only",
+      "upstream": null,
+      "requires": [],
+      "purpose": "Aggiunge una possibile disattivazione L2 per lo studio del passaggio di controllo soft_restart.",
+      "constraints": "Conservata fuori dalla serie TS-419P+. Nessuna qualifica produttiva attribuita.",
+      "reproducer": [
+        "buildroot/full-system/kernel/test-handoff-qemu.py"
+      ],
+      "evidence": [
+        "wiki/docs/architecture/kernel-maintenance.md"
+      ],
+      "platform": "Esperimento storico Kirkwood",
+      "retire_when": "Archiviare quando non serve più ripetere l’esperimento o il percorso nativo equivalente è qualificato."
+    }
+  ]
+}
