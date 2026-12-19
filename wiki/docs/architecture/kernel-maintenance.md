@@ -2,6 +2,8 @@
 
 La RC25 usa Linux **6.12.119** su Kirkwood ARMv5. Il sorgente è fissato dal profilo Buildroot per il TS-419P+. Occorre distinguere le patch al codice Linux, i frammenti di configurazione e le modifiche a programmi e librerie della root USB. [Profilo TS-419P+](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/configs/revival_services_ts419_armv5_defconfig) · [Hash del sorgente Linux](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/patches/linux/linux.hash)
 
+Il ramo `kernel/revival-6.12` raccoglie la serie applicata da Buildroot e dal kit per il TS-419P+, con il manifest del sorgente originale e una scheda per ciascuna patch. Per una migrazione di versione, verifica provenienza, ordine, riproduttori e condizioni di rimozione prima di riutilizzare i backport. [Serie e ricostruzione del kernel Revival](https://github.com/LoreXaI/Revival-OS/tree/kernel/revival-6.12/kernel)
+
 | Modifica | Dove si mantiene | Cosa verificare quando si aggiorna |
 | --- | --- | --- |
 | **Partizioni NOR in sola lettura** | Patch locale al Device Tree QNAP per contrassegnare le sei partizioni NOR. | Verificare che il DTB effettivo mantenga la stessa protezione. [Patch DTS](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/board/ts419/patches/linux/0001-make-nor-partitions-read-only.patch) |

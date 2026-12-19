@@ -9,6 +9,7 @@ import tempfile
 
 
 parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--arch", choices=("arm926", "x86_64"), default="arm926")
 parser.add_argument("source", type=Path, help="Linux source tree")
 parser.add_argument("output", type=Path, help="new directory for generated files")
 parser.add_argument("--patch", type=Path, help="apply the tested MD diff to a temporary copy")
@@ -49,7 +50,11 @@ code=r"""
 #include <assert.h>
 #include <limits.h>
 #include <stddef.h>
+#ifdef SIMULATE_WIDE_JIFFIES
+_Static_assert(sizeof(unsigned long) == 8, "LP64");
+#else
 _Static_assert(sizeof(unsigned long) == 4, "ARM32");
+#endif
 enum req_op { READ, WRITE };
 unsigned long jiffies;
 typedef unsigned long long sector_t;
@@ -116,7 +121,13 @@ for fn in ['static void md_end_clone_io(', 'static void md_clone_bio(', 'void md
         code+=extract('drivers/md/md.c',fn)
 code+=r"""
 int main(void) {
-    unsigned long ts[]={INITIAL_JIFFIES+300UL*HZ-1,INITIAL_JIFFIES+300UL*HZ, INITIAL_JIFFIES+300UL*HZ+1};
+#ifdef SIMULATE_WIDE_JIFFIES
+    assert(INITIAL_JIFFIES + 300UL*HZ == (1UL << 32));
+    unsigned long ts[] = {ULONG_MAX, 0, 1};
+#else
+    unsigned long ts[] = {INITIAL_JIFFIES + 300UL*HZ - 1, INITIAL_JIFFIES + 300UL*HZ,
+                          INITIAL_JIFFIES + 300UL*HZ + 1};
+#endif
     assert(ts[0]==ULONG_MAX && !ts[1] && ts[2]==1);
     int tests=0, leaks=0, count[2][3]={0}, sticky=0;
     puts("path,op,start,finish,start_enabled,end_enabled,error,inflight,ios,sectors,ticks");
@@ -168,19 +179,21 @@ if modern:
         b->bi_end_io(b);
         assert(reshape.done==path);""").replace('path?"free"', 'path?"reshape"').replace(' free[max,zero,one]',' reshape[max,zero,one]')
 cfile = output / "fixture.c"
-executable = output / "fixture.arm"
+executable = output / "fixture"
 cfile.write_text(code)
-compiler = os.getenv("CROSS_COMPILE", "arm-linux-gnueabi-") + "gcc"
-qemu = os.getenv("QEMU_ARM", "qemu-arm")
-subprocess.run(
-    [compiler, "-O2", "-Wall", "-Werror", "-static", "-fwrapv", "-march=armv5te",
-     "-marm", cfile, "-o", executable],
-    check=True,
-)
+options = ["-O2", "-Wall", "-Werror", "-fwrapv"]
+if args.arch == "arm926":
+    compiler = os.getenv("CROSS_COMPILE", "arm-linux-gnueabi-") + "gcc"
+    options.extend(["-static", "-march=armv5te", "-marm"])
+    runner = [os.getenv("QEMU_ARM", "qemu-arm"), "-cpu", "arm926", executable]
+else:
+    compiler = os.getenv("REVIVAL_HOST_CC", "gcc")
+    options.extend(["-m64", "-DSIMULATE_WIDE_JIFFIES"])
+    runner = [executable]
+subprocess.run([compiler, *options, cfile, "-o", executable], check=True)
 with (output / "cases.csv").open("w") as stream:
     run = subprocess.run(
-        [qemu, "-cpu", "arm926", executable],
-        stdout=stream, stderr=subprocess.PIPE, text=True, check=True,
+        runner, stdout=stream, stderr=subprocess.PIPE, text=True, check=True,
     )
 (output / "summary.txt").write_text(run.stderr)
 print(run.stderr, end="")

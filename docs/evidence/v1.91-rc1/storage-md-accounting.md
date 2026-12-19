@@ -20,7 +20,9 @@ La matrice combina letture e scritture, completamenti con successo e con errore,
 
 ## Riproduzione e perimetro
 
-La [fixture Python](tools/check_md_clone_accounting.py) estrae le funzioni MD e block dal sorgente specificato e compila con GCC per ARMv5TE. Esegue le funzioni con QEMU in modalità utente, CPU ARM926 ed emulazione di tick, contatori e bio. Il percorso reshape esercita la notifica di completamento. Una prova end-to-end con wrap reale e array in funzione resta fuori da questa matrice. La build completa e la verifica della dimensione della struttura riguardano il prototipo 6.12.119 ARM32. Un’eventuale proposta mainline richiede verifica della build e del layout anche a 64 bit.
+La [fixture Python](tools/check_md_clone_accounting.py) estrae le funzioni MD e block dal sorgente specificato e compila con GCC per ARMv5TE. Esegue le funzioni con QEMU in modalità utente, CPU ARM926 ed emulazione di tick, contatori e bio. Il percorso reshape esercita la notifica di completamento. Con `--arch x86_64` la fixture LP64 nativa inietta esplicitamente il timestamp zero e riproduce 16/96 saldi errati su mainline originale e 0/96 con il diff finale.
+
+Su mainline `015013480955`, Kbuild ha compilato con `W=1` gli oggetti MD e RAID0/1/10/456 su configurazioni ARM926 e x86-64. Il DWARF di `md.o` conferma che il diff finale conserva dimensione di `md_io_clone` e offset di `bio_clone`, rispettivamente 104/32 byte su ARM926 e 168/48 su x86-64. La prima collocazione del flag aumentava di 8 byte la struttura a 64 bit. La prova riguarda gli oggetti compilati e le funzioni estratte. La riproduzione con kernel completo è trattata a parte per Linux 6.12.119. [Misure del layout e hash Kbuild](storage-concurrency-data/md-clone-accounting-mainline-layout.tsv)
 
 Con `TREE` impostato al sorgente originale e `PATCH` alla correzione corrispondente, dalla radice Revival:
 
@@ -36,4 +38,4 @@ Le directory di output devono essere nuove. `CROSS_COMPILE` e `QEMU_ARM` permett
 - [Diff di verifica per 6.18.68](storage-concurrency-data/linux-6.18.68-md-clone-accounting.patch)
 - [Bozza di diff per mainline 015013480955](storage-concurrency-data/linux-mainline-0150134-md-clone-accounting.patch)
 
-La riproduzione deterministica su mainline rende utile una proposta Linux RAID focalizzata sulla contabilità, con riferimento alla discussione precedente. Le misure disponibili lasciano aperta la causa dei timeout SMB. La bozza resta separata dalla selezione di profondità Revival.
+La bozza Linux RAID include `Fixes: c687297b8845`, il riferimento alla discussione precedente, il riproduttore e la qualifica sulle due architetture. Ha superato `git apply --check` e `checkpatch.pl --no-signoff`. Le misure disponibili lasciano aperta la causa dei timeout SMB. La proposta riguarda esclusivamente la contabilità MD.
