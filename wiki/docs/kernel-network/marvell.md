@@ -30,4 +30,10 @@ Con 64 ricezioni per ciclo e 64 rifornimenti, il driver può conservare il debit
 
 Sul TS-419P+ abbiamo avviato ETH-04 con diagnostica attiva, prima con il soccorso in RAM e poi con la r4 dalla USB. La finestra mista ha misurato circa 3,3 milioni di interrupt Ethernet a livello di sistema e 36 mila poll sulla porta collegata, `eth0`. L’aumento anomalo ha fermato il banco. La serie resta sperimentale mentre si verifica quale stadio produce il comportamento. [Rapporto del banco fisico](https://github.com/LoreXaI/Revival-OS/blob/experimental/mv643xx-eth/docs/evidence/v1.91-rc1/kernel-mv643xx-physical.md)
 
+## Confronto di ETH-05A ed ETH-05B
+
+La r4 originale ha completato sei finestre da un minuto con SMB cifrato, NFS e telemetria HTTPS. ETH-05A ha completato le prove brevi. Il banco ha interrotto la sua prima finestra sostenuta e il core IRQ ha registrato esiti non gestiti. ETH-05B ha prodotto circa 1.056 IRQ/s con pochi pacchetti già in quiete e il banco si è fermato prima dei trasferimenti. Il NAS è tornato in servizio sulla r4 originale. [Misure e rientro operativo](https://github.com/LoreXaI/Revival-OS/blob/experimental/mv643xx-eth/docs/evidence/v1.91-rc1/kernel-mv643xx-physical.md#confronto-r4-eth-05a-ed-eth-05b)
+
+La r4 può rivendicare un sommario EXT vuoto senza elaborare descrittori. La fixture usa gli estratti dei driver e del core IRQ Linux 6.12.119 per distinguere il mascheramento MAC, il riarmo Orion e il lavoro effettivo del poll. La ricerca prosegue offline con C0 per la diagnostica e C1 per isolare il credito TX. Il costo dei contatori e l’effetto prestazionale della contabilità TX restano da misurare sul silicio. [Fixture e audit NAPI](https://github.com/LoreXaI/Revival-OS/blob/experimental/mv643xx-eth/docs/evidence/v1.91-rc1/tools/ethernet/irq-lifecycle/README.md)
+
 [Kernel e driver di sistema](../architecture/kernel-maintenance.md) · [Torna alla ricerca sulla r3](index.md)
