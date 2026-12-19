@@ -39,11 +39,15 @@ class Machine:
         self.orion = Orion(self.clock, self.stats, self.cost, {11: self.mac_irq, 9: self.sata_irq})
         self.clock.snapshot = lambda: dict(main=self.sata.main, visible=self.orion.visible,
                                            raw=self.orion.raw, scheduled=self.mac.scheduled,
+                                           mac_masked=self.mac.masked, raw_rx=self.mac.raw_rx,
+                                           raw_tx=self.mac.raw_tx, ext=self.mac.ext,
+                                           sata_mask=self.sata.hw_mask, hc=self.sata.hc,
                                            **self.mac.pending())
         self.polling = False
         self.decisions = []
         self.sata_pending = {}
         self.first_fault = None
+        self.retry_version = 0
 
     def _batch(self, key):
         seq = self.timers[key]
@@ -145,6 +149,8 @@ class Machine:
         state = m.state()
         args = self.first_fault or {}
         self.first_fault = None
+        self.retry_version += 1
+        version = self.retry_version
         delta = m.poll(**args)
         # Snapshot/publish at entry. Client service is credited only at CPU completion.
         self.orion.drive(11, m.line)
@@ -173,7 +179,8 @@ class Machine:
                                         for _ in range(delta[key]))
             self.polling = False
             if m.timer:
-                self.clock.at(self.clock.now+100_000_000, "retry", self.retry, resource="mac")
+                self.clock.at(self.clock.now+100_000_000, "retry", self.retry, resource="mac",
+                              valid=lambda: self.retry_version == version)
             self.enable_poll()
         # __netif_tx_lock_bh excludes bottom halves, not hard IRQ delivery.
         return Slice(ns, 0, finish)
@@ -212,9 +219,9 @@ class Machine:
         if self.status == "event_limit":
             self.status = "no_progress"
         if self.status == "success":
-            if self.orion.raw or self.orion.visible or self.clock.current or self.clock.ready or \
-                    self.mac.scheduled or self.mac.timer or any(
-                    stats["pending_"+k] for k in self.delays):
+            if (self.orion.raw or self.orion.visible or self.clock.current or self.clock.ready or
+                    self.mac.scheduled or self.mac.timer or
+                    any(stats["pending_"+k] for k in self.delays)):
                 self.status = "timeout"
             elif stats["drops"] or stats["map_errors"]:
                 self.status = "error"
