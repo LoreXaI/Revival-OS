@@ -1,8 +1,18 @@
 # SATA Marvell sul TS-419P+
 
-**Ricerca sperimentale · 1.91-rc1 r4 · 19 dicembre 2026**
+**Ricerca sperimentale · 1.91-rc1 r4 · 20 dicembre 2026**
 
 Il TS-419P+ dispone di due controller SATA. Sulla r4 osservata, **tutte e quattro le porte ATA registrate appartengono al Marvell 88SX7042 PCIe**. Il controller integrato nel Kirkwood non ha completato l’inizializzazione.
+
+## Fase 5 · isolare i due controller
+
+Con la configurazione r4 il PCIe del 7042 arriva all'ingresso 9 della banca Orion e serve i dischi dell'array. L'ingresso 21 appartiene al controller integrato. In assenza di binding i valori di I/O del secondo host restano sconosciuti. Nel laboratorio offline si può invece simulare un host associato senza dischi, oppure con due porte attive. Quando entrambi segnalano lavoro nella stessa fotografia, Orion serve prima il 21 e poi il 9. La conferma di un controller deve lasciare intatti causa e tag dell'altro.
+
+Sul solo 7042 bastano due risposte per distinguere le ipotesi sul contatore di coalescenza. Con soglie 2 I/O e 50 µs, una risposta sulla seconda porta fra lettura di MAIN e conferma HC può restare pendente se la conferma cancella anche il nuovo conteggio. Un interrupt residuo può occultare il problema. È una sequenza sintetica. Sulla r4 resta il controllo 0/0.
+
+La futura qualifica di SATA-01 cambia soltanto il Device Tree, con dischi di prova, entrambe le Gigabit e verifica di ciascuna presa a macchina spenta fra i collegamenti. La compilazione non conferma il cablaggio delle prese posteriori. MPP20–23 restano destinati a GE1.
+
+[Studio e risultati riproducibili](https://github.com/LoreXaI/Revival-OS/blob/12e54f2eaa2b3f826e2174d1f8cb88e06dbf00c4/docs/evidence/v1.91-rc1/sata-mv/k5/README.md) · [Scheda di qualifica e rientro](https://github.com/LoreXaI/Revival-OS/blob/12e54f2eaa2b3f826e2174d1f8cb88e06dbf00c4/docs/evidence/v1.91-rc1/sata-mv/k5/qualification.md)
 
 ## Fase 3 · simulare gli interrupt e le code SATA
 
