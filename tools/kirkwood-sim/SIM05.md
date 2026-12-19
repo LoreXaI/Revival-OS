@@ -17,10 +17,10 @@ python3 -B -m adapters.k5_exchange contracts/k5-v1/fixture
 python3 -B -m adapters.k5_ethernet.validate > "$OUT/validation.tsv"
 cmp "$OUT/validation.tsv" adapters/k5_ethernet/validation.tsv
 python3 -B runner.py physical "$OUT/physical"
-python3 -B sim05.py sample "$OUT/small" --physical-v1 "$OUT/physical"
-python3 -B sim05.py validate "$OUT/small"
-python3 -B sim05.py full "$OUT/campaign" --physical-v1 "$OUT/physical"
-python3 -B sim05.py validate "$OUT/campaign"
+python3 -B sim05.py sample "$OUT/sample5" --physical-v1 "$OUT/physical"
+python3 -B sim05.py validate "$OUT/sample5"
+python3 -B sim05.py full "$OUT/full5" --physical-v1 "$OUT/physical"
+python3 -B sim05.py validate "$OUT/full5"
 ```
 
 Per ripetere anche il controllo storico e i test C con l'albero 6.12.119 r4 preparato seguire il [README](README.md) e la [scheda della callback](devices/timed_mac.md). Dalla stessa directory aggiungere
@@ -68,6 +68,13 @@ La [specifica 1.1](schemas/v1.1.json) aggiunge un manifest e una tabella di temp
 - I semi base sono 17, 47 e 83. I carichi NFS riservati usano +100, le raffiche di test +200. Le osservazioni usate per taratura o validazione non diventano test indipendenti di apprendimento. Non viene addestrata alcuna politica.
 - Lo [scambio con B](contracts/k5-v1/README.md) è versionato separatamente. Un nuovo batch si valida sullo SHA di consegna senza alterare retroattivamente questa popolazione.
 
-Per confrontare i file scientifici tra due generazioni usare la stessa versione Python e lo stesso commit pulito. Confrontare tutti i contenuti di `campaign/` escluso il solo timestamp `generated_utc` nel manifest v1. Gli aggregati della fase 4 restano riproducibili tramite `runner.py`. I nuovi file cambiano impronta per l'estensione delle acquisizioni, le tracce aggiunte e la diversa granularità di servizio.
+Per confrontare i file scientifici tra due generazioni usare la stessa versione Python e lo stesso commit pulito. Confrontare tutti i contenuti di `full5/` escluso il solo timestamp `generated_utc` nel manifest v1. Gli aggregati della fase 4 restano riproducibili tramite `runner.py`. I nuovi file cambiano impronta per l'estensione delle acquisizioni, le tracce aggiunte e la diversa granularità di servizio.
 
-Il comando `python3 -B -m adapters.analyze_sim05 "$OUT/campaign"` rilegge una campagna validata e ricostruisce le tabelle essenziali. Il campo `phase_ns_sweep` contiene nell'ordine fase in ns, minimo, mediana, massimo del delta CPU C2 meno C1 in ns e indicazione di confronto. Per verificare anche l'allegato SATA separato, con il commit completo disponibile localmente, usare `python3 -B -m adapters.k5_sata "$SHA_SATA"`. La procedura legge i blob di quel commit, verifica impronte, sequenza discriminante, ordine degli host e conteggi. Non esegue codice da un ramo esterno.
+Il comando `python3 -B -m adapters.analyze_sim05 "$OUT/full5"` rilegge una campagna validata e ricostruisce le tabelle essenziali. Il campo `phase_ns_sweep` contiene nell'ordine fase in ns, minimo, mediana, massimo del delta CPU C2 meno C1 in ns e indicazione di confronto. Per verificare anche l'allegato SATA separato, con il commit completo disponibile localmente, usare `python3 -B -m adapters.k5_sata "$SHA_SATA"`. La procedura legge i blob di quel commit, verifica impronte, sequenza discriminante, ordine degli host e conteggi. Non esegue codice da un ramo esterno.
+
+Per confrontare le 26 impronte con quelle pubblicate, dopo i comandi iniziali
+
+```bash
+(cd "$OUT" && sha256sum -c "$OLDPWD/examples/k5/scientific.sha256")
+python3 -B sim05.py validate examples/k5/sample
+```
