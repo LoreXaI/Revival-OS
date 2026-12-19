@@ -1,0 +1,36 @@
+{
+  "unit": "ns",
+  "clock": "integer, synthetic",
+  "origin": "exploratory lower, middle and upper scenarios, not confidence bounds",
+  "confidence": "unidentified on hardware",
+  "values": {
+    "irq_entry": [450, 1200, 3600],
+    "mac_irq": [550, 1700, 4000],
+    "poll_base": [350, 1300, 6900],
+    "tx_desc": [110, 340, 700],
+    "tx_lock": [90, 280, 1100],
+    "rx_frame": [320, 870, 1800],
+    "refill_attempt": [110, 210, 900],
+    "refill_publish": [60, 180, 680],
+    "collect": [100, 370, 950],
+    "rearm": [75, 220, 780],
+    "sata_isr": [390, 1250, 4100],
+    "read_mmio": [120, 310, 900],
+    "write_mmio": [80, 175, 450],
+    "retire": [200, 600, 1600],
+    "deferred": [470, 1600, 5000]
+  },
+  "propagation": {
+    "source": "synthetic phase 3, not measured",
+    "confidence": "low",
+    "bridge": [0, 1000, 2000],
+    "orion": [0, 2000, 4000]
+  },
+  "software": {
+    "source": "a7ea1b4ac7088a586804c0d31ba2ab07faddc455 docs/evidence/v1.91-rc1/smb-server-data/r4-smb-mixed-vs-solo.json",
+    "confidence": "observed medians at 8388608 B only, linear projection exploratory",
+    "solo_calls": 10,
+    "mixed_calls": 4,
+    "cpu_ns_per_8MiB": [1064351600,1064351600,1144782020]
+  }
+}
