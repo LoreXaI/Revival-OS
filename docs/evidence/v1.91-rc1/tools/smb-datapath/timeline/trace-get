@@ -1,0 +1,12 @@
+#!/bin/bash
+set -eu
+[ "$#" -ge 3 ] || { echo 'trace-get NEW.csv LOCAL_DOWNLOAD SMBCLIENT [args...]' >&2; exit 64; }
+test -z "${LD_PRELOAD:-}"
+lib=$(dirname "$(realpath "$0")")/timeline.so
+test -r "$lib"
+hash=$(sha256sum -- "$3")
+test "${hash%% *}" = 05b8a3f871e5748a2a3dcba73cc3ec1e33255a3187922058f15aa4d20737821c || { echo "unexpected smbclient binary" >&2; exit 65; }
+export R4_TIMELINE="$1" R4_LOCAL_GET="$2"
+shift 2
+export LD_PRELOAD="$lib"
+exec "$@"

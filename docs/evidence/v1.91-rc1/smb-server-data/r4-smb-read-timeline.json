@@ -1,0 +1,401 @@
+{
+  "begin_us": 315599,
+  "last_event_us": 24766195,
+  "end_of_observation_us": 25000000,
+  "pull_ended": false,
+  "excluded_late": 0,
+  "file_size": 100663296,
+  "window_arg": 0,
+  "max_read": [
+    8388608
+  ],
+  "cipher_ids": [
+    1
+  ],
+  "reads": 6,
+  "full_read_count": 6,
+  "completions": 4,
+  "unresolved": [
+    5,
+    6
+  ],
+  "peak_depth": 2,
+  "peak_bytes": 16777216,
+  "delivered": 33554432,
+  "errors": [],
+  "out_of_order": [],
+  "debit_counts": {
+    "128": 6
+  },
+  "min_submit_balance": 7936,
+  "blocked_checks": 0,
+  "zero_after_submit": 0,
+  "credit_checks": [
+    {
+      "at_us": 315626,
+      "available": 8192,
+      "max_dynamic": 536870912,
+      "eligible": true
+    },
+    {
+      "at_us": 315652,
+      "available": 8064,
+      "max_dynamic": 528482304,
+      "eligible": true
+    },
+    {
+      "at_us": 13372799,
+      "available": 8192,
+      "max_dynamic": 536870912,
+      "eligible": true
+    },
+    {
+      "at_us": 13523161,
+      "available": 8064,
+      "max_dynamic": 528482304,
+      "eligible": true
+    },
+    {
+      "at_us": 24642160,
+      "available": 8192,
+      "max_dynamic": 536870912,
+      "eligible": true
+    },
+    {
+      "at_us": 24766171,
+      "available": 8064,
+      "max_dynamic": 528482304,
+      "eligible": true
+    }
+  ],
+  "requests": [
+    {
+      "seq": 1,
+      "offset": 0,
+      "length": 8388608,
+      "pre": 8192,
+      "post": 8064,
+      "debit": 128,
+      "full": true,
+      "submit_us": 315631,
+      "submitted_us": 315647,
+      "recv_us": 13368520,
+      "returned": 8388608,
+      "status": 0,
+      "credit_at_recv": 8192,
+      "lower_offsets_open": []
+    },
+    {
+      "seq": 2,
+      "offset": 8388608,
+      "length": 8388608,
+      "pre": 8064,
+      "post": 7936,
+      "debit": 128,
+      "full": true,
+      "submit_us": 315656,
+      "submitted_us": 315672,
+      "recv_us": 13514491,
+      "returned": 8388608,
+      "status": 0,
+      "credit_at_recv": 8064,
+      "lower_offsets_open": []
+    },
+    {
+      "seq": 3,
+      "offset": 16777216,
+      "length": 8388608,
+      "pre": 8192,
+      "post": 8064,
+      "debit": 128,
+      "full": true,
+      "submit_us": 13372806,
+      "submitted_us": 13372823,
+      "recv_us": 24637693,
+      "returned": 8388608,
+      "status": 0,
+      "credit_at_recv": 8192,
+      "lower_offsets_open": []
+    },
+    {
+      "seq": 4,
+      "offset": 25165824,
+      "length": 8388608,
+      "pre": 8064,
+      "post": 7936,
+      "debit": 128,
+      "full": true,
+      "submit_us": 13523170,
+      "submitted_us": 13523186,
+      "recv_us": 24756375,
+      "returned": 8388608,
+      "status": 0,
+      "credit_at_recv": 8064,
+      "lower_offsets_open": []
+    },
+    {
+      "seq": 5,
+      "offset": 33554432,
+      "length": 8388608,
+      "pre": 8192,
+      "post": 8064,
+      "debit": 128,
+      "full": true,
+      "submit_us": 24642164,
+      "submitted_us": 24642182,
+      "recv_us": null
+    },
+    {
+      "seq": 6,
+      "offset": 41943040,
+      "length": 8388608,
+      "pre": 8064,
+      "post": 7936,
+      "debit": 128,
+      "full": true,
+      "submit_us": 24766179,
+      "submitted_us": 24766195,
+      "recv_us": null
+    }
+  ],
+  "writes": [
+    {
+      "offset": 0,
+      "length": 8388608,
+      "start_us": 13368533,
+      "end_us": 13372169,
+      "stat_us": 13372172,
+      "file_bytes": 8388608
+    },
+    {
+      "offset": 8388608,
+      "length": 8388608,
+      "start_us": 13514502,
+      "end_us": 13521937,
+      "stat_us": 13521940,
+      "file_bytes": 16777216
+    },
+    {
+      "offset": 16777216,
+      "length": 8388608,
+      "start_us": 24637708,
+      "end_us": 24642149,
+      "stat_us": 24642153,
+      "file_bytes": 25165824
+    },
+    {
+      "offset": 25165824,
+      "length": 8388608,
+      "start_us": 24756386,
+      "end_us": 24764032,
+      "stat_us": 24764036,
+      "file_bytes": 33554432
+    }
+  ],
+  "gaps": [
+    {
+      "start_us": 0,
+      "end_us": 13372169,
+      "duration_us": 13372169,
+      "boundary": "sink",
+      "active_at_start": [],
+      "submitted": [
+        1,
+        2
+      ],
+      "completed": [
+        1
+      ],
+      "blocked_us": [],
+      "active_at_end": [
+        2
+      ]
+    },
+    {
+      "start_us": 13372169,
+      "end_us": 13521937,
+      "duration_us": 149768,
+      "boundary": "sink",
+      "active_at_start": [
+        2
+      ],
+      "submitted": [
+        3
+      ],
+      "completed": [
+        2
+      ],
+      "blocked_us": [],
+      "active_at_end": [
+        3
+      ]
+    },
+    {
+      "start_us": 13521937,
+      "end_us": 24642149,
+      "duration_us": 11120212,
+      "boundary": "sink",
+      "active_at_start": [
+        3
+      ],
+      "submitted": [
+        4
+      ],
+      "completed": [
+        3
+      ],
+      "blocked_us": [],
+      "active_at_end": [
+        4
+      ]
+    },
+    {
+      "start_us": 24642149,
+      "end_us": 24764032,
+      "duration_us": 121883,
+      "boundary": "sink",
+      "active_at_start": [
+        4
+      ],
+      "submitted": [
+        5
+      ],
+      "completed": [
+        4
+      ],
+      "blocked_us": [],
+      "active_at_end": [
+        5
+      ]
+    },
+    {
+      "start_us": 24764032,
+      "end_us": 25000000,
+      "duration_us": 235968,
+      "boundary": "deadline",
+      "active_at_start": [
+        5
+      ],
+      "submitted": [
+        6
+      ],
+      "completed": [],
+      "blocked_us": [],
+      "active_at_end": [
+        5,
+        6
+      ]
+    }
+  ],
+  "phase_start_to_observer_us": 1517,
+  "warm_verified": false,
+  "md_read_sectors": 360,
+  "resident_both_ends": true,
+  "observer_progress": [
+    [
+      13401595,
+      8388608
+    ],
+    [
+      13601597,
+      16777216
+    ],
+    [
+      24701598,
+      25165824
+    ],
+    [
+      24801602,
+      33554432
+    ]
+  ],
+  "tcp_increases": [
+    {
+      "prev_us": 6483676,
+      "sample_us": 6888427,
+      "bytes": 46336
+    },
+    {
+      "prev_us": 12961787,
+      "sample_us": 13366557,
+      "bytes": 8342408
+    },
+    {
+      "prev_us": 13366557,
+      "sample_us": 13771365,
+      "bytes": 8389002
+    },
+    {
+      "prev_us": 19035018,
+      "sample_us": 19439768,
+      "bytes": 1838960
+    },
+    {
+      "prev_us": 24297302,
+      "sample_us": 24702078,
+      "bytes": 11529456
+    }
+  ],
+  "submit_to_next_completion_or_deadline": [
+    {
+      "seq": 1,
+      "first_recv": 1,
+      "duration_us": 13052873,
+      "nfs_1MiB_returns": 474,
+      "tcp_samples": 33,
+      "tcp_first_us": 407052,
+      "tcp_last_us": 13366557,
+      "tcp_received_delta": 8388744
+    },
+    {
+      "seq": 2,
+      "first_recv": 1,
+      "duration_us": 13052849,
+      "nfs_1MiB_returns": 474,
+      "tcp_samples": 33,
+      "tcp_first_us": 407052,
+      "tcp_last_us": 13366557,
+      "tcp_received_delta": 8388744
+    },
+    {
+      "seq": 3,
+      "first_recv": 2,
+      "duration_us": 141668,
+      "nfs_1MiB_returns": 5,
+      "tcp_samples": 0,
+      "tcp_first_us": null,
+      "tcp_last_us": null,
+      "tcp_received_delta": null
+    },
+    {
+      "seq": 4,
+      "first_recv": 3,
+      "duration_us": 11114507,
+      "nfs_1MiB_returns": 508,
+      "tcp_samples": 27,
+      "tcp_first_us": 13771365,
+      "tcp_last_us": 24297302,
+      "tcp_received_delta": 1838960
+    },
+    {
+      "seq": 5,
+      "first_recv": 4,
+      "duration_us": 114193,
+      "nfs_1MiB_returns": 4,
+      "tcp_samples": 1,
+      "tcp_first_us": 24702078,
+      "tcp_last_us": 24702078,
+      "tcp_received_delta": null
+    },
+    {
+      "seq": 6,
+      "first_recv": null,
+      "duration_us": 233805,
+      "nfs_1MiB_returns": 8,
+      "tcp_samples": 0,
+      "tcp_first_us": null,
+      "tcp_last_us": null,
+      "tcp_received_delta": null
+    }
+  ]
+}
