@@ -4,6 +4,8 @@
 
 Il TS-419P+ dispone di due controller SATA. Sulla r4 osservata, **tutte e quattro le porte ATA registrate appartengono al Marvell 88SX7042 PCIe**. Il controller integrato nel Kirkwood non ha completato l’inizializzazione.
 
+La [fase 4 sul core condiviso](kirkwood-sim.md) integra il 7042 e il MAC Ethernet in un laboratorio offline separato.
+
 ## Fase 3 · simulare gli interrupt e le code SATA
 
 Il ramo SATA contiene un banco autonomo per il PC. Abbiamo adattato il modello Orion di Ethernet e aggiunto la gestione del ponte PCIe, degli anelli EDMA e dei completamenti NCQ. Il 7042 passa attraverso INTx e l’ingresso Orion 9. Il SATA integrato usa l’ingresso 21 direttamente. La seconda configurazione è simulata in attesa della verifica fisica.
