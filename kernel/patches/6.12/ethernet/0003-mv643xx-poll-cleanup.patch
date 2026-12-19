@@ -1,0 +1,218 @@
+Subject: [PATCH] net: mv643xx_eth: separate RX turns, refill and completion
+
+Keep the existing round-robin cursors, refill and TX limits and timer
+semantics. Count RX once, decide whether to repoll before handing off
+NAPI ownership, and keep the IRQ rearm in the RCU-protected tail.
+Document the DMA, IRQ and teardown ordering.
+
+diff --git a/drivers/net/ethernet/marvell/mv643xx_eth.c b/drivers/net/ethernet/marvell/mv643xx_eth.c
+--- a/drivers/net/ethernet/marvell/mv643xx_eth.c
++++ b/drivers/net/ethernet/marvell/mv643xx_eth.c
+@@ -678,6 +678,9 @@
+ 
+ 		rx_desc = rxq->rx_desc_area + rx;
+ 
++		/* Publish only mapped slots. The descriptor and skb must
++		 * be set up before handing ownership to the device.
++		 */
+ 		rx_desc->buf_ptr = addr;
+ 		rx_desc->buf_size = size;
+ 		rxq->rx_skb[rx] = skb;
+@@ -2354,6 +2357,9 @@
+ #define MV643XX_TX_CREDIT	64
+ #define MV643XX_REFILL_CREDIT	64
+ 
++/* The caller supplies a non-empty pending mask. A cursor past the
++ * last queue wraps to the first pending bit, also after a queue resize.
++ */
+ static int mv643xx_eth_next_queue(u8 mask, u8 *next)
+ {
+ 	u8 remaining = mask & (0xff << *next);
+@@ -2387,6 +2393,7 @@
+ 
+ 	return MV643XX_TX_CREDIT - credit;
+ }
++
+ struct mv643xx_poll_sample {
+ 	u64 start_ns;
+ 	unsigned long drops;
+@@ -2489,80 +2496,65 @@
+ 			       int budget, int returned) { }
+ #endif
+ 
+-static int mv643xx_eth_poll(struct napi_struct *napi, int budget)
++static int mv643xx_eth_refill(struct mv643xx_eth_private *mp,
++			      struct mv643xx_poll_sample *sample, int credit)
+ {
+-	struct mv643xx_poll_sample sample = {};
+-	struct mv643xx_eth_private *mp;
+-	unsigned long flags;
+-	int work_done = 0;
+-	int credit;
+-
+-	mp = container_of(napi, struct mv643xx_eth_private, napi);
+-
+-	poll_start(mp, &sample, budget);
+-	if (unlikely(!budget)) {
+-		sample.tx_desc = mv643xx_eth_tx_poll(mp, true);
+-		poll_finish(mp, &sample, budget, 0);
+-		return 0;
+-	}
++	while (credit && mp->work_rx_refill) {
++		int queue = mv643xx_eth_next_queue(mp->work_rx_refill,
++						   &mp->next_refill);
++		int limit = min(credit, MV643XX_POLL_QUANTUM);
++		int done = rxq_refill(mp->rxq + queue, limit);
+ 
+-	/* Take one snapshot per poll, including when TX is backlogged. */
+-	mv643xx_eth_collect_events(mp);
+-	if (mp->work_link) {
+-		mp->work_link = 0;
+-		handle_link_event(mp);
+-		sample.link++;
+-	}
+-	while (mp->work_tx_end) {
+-		txq_kick(mp->txq + __ffs(mp->work_tx_end));
+-		sample.tx_kick++;
++		sample->refill_ok += done;
++		sample->refill_calls++;
++		credit -= done;
++		if (done < limit && (mp->work_rx_refill & BIT(queue))) {
++			/* A short turn with holes means allocation or map
++			 * failure. Only the timer may restart refill.
++			 */
++			sample->refill_fail++;
++			mod_timer(&mp->rx_oom, jiffies + HZ / 10);
++			return 0;
++		}
+ 	}
++	return credit;
++}
+ 
+-	sample.tx_desc = mv643xx_eth_tx_poll(mp, false);
++static int mv643xx_eth_rx_poll(struct mv643xx_eth_private *mp,
++			       struct mv643xx_poll_sample *sample, int budget)
++{
++	int credit = timer_pending(&mp->rx_oom) ? 0 : MV643XX_REFILL_CREDIT;
++	int work_done = 0;
+ 
+ 	/* Repair old holes first, then top up after every RX batch,
+ 	 * including the last one when RX used exactly its budget.
+ 	 */
+-	credit = timer_pending(&mp->rx_oom) ? 0 : MV643XX_REFILL_CREDIT;
+ 	for (;;) {
+-		int queue, limit, done;
+-
+-		if (credit && mp->work_rx_refill) {
+-			queue = mv643xx_eth_next_queue(mp->work_rx_refill,
+-						       &mp->next_refill);
+-			limit = min(credit, MV643XX_POLL_QUANTUM);
+-			done = rxq_refill(mp->rxq + queue, limit);
+-			sample.refill_ok += done;
+-			sample.refill_calls++;
+-			credit -= done;
+-			if (done < limit && (mp->work_rx_refill & BIT(queue))) {
+-				/* Allocation or DMA mapping failed. Even a full
+-				 * TX or RX turn must leave the retry armed.
+-				 */
+-				sample.refill_fail++;
+-				mod_timer(&mp->rx_oom, jiffies + HZ / 10);
+-				credit = 0;
+-			}
+-			continue;
+-		}
++		int queue, limit;
+ 
++		credit = mv643xx_eth_refill(mp, sample, credit);
+ 		if (!mp->work_rx || work_done == budget)
+-			break;
++			return work_done;
+ 
+ 		queue = mv643xx_eth_next_queue(mp->work_rx, &mp->next_rxq);
+ 		limit = min(budget - work_done, MV643XX_POLL_QUANTUM);
+-		done = rxq_process(mp->rxq + queue, limit);
+-		sample.rx_desc += done;
+-		work_done += done;
++		work_done += rxq_process(mp->rxq + queue, limit);
+ 	}
++}
+ 
+-	if (work_done == budget || mp->work_tx ||
+-	    (mp->work_rx_refill && !timer_pending(&mp->rx_oom))) {
+-		poll_finish(mp, &sample, budget, budget);
+-		return budget;
+-	}
++static bool mv643xx_eth_repoll(struct mv643xx_eth_private *mp,
++			       int work_done, int budget)
++{
++	/* At exact budget defer completion to the next poll. */
++	return work_done == budget || mp->work_tx ||
++	       (mp->work_rx_refill && !timer_pending(&mp->rx_oom));
++}
++
++static void mv643xx_eth_complete(struct mv643xx_eth_private *mp, int work_done)
++{
++	struct napi_struct *napi = &mp->napi;
++	unsigned long flags;
+ 
+-	poll_finish(mp, &sample, budget, work_done);
+ 	/* Pair with synchronize_net() on stop. Do not hold irq_lock while
+ 	 * napi_complete_done() may deliver GRO packets up the stack.
+ 	 */
+@@ -2574,8 +2566,44 @@
+ 		spin_unlock_irqrestore(&mp->irq_lock, flags);
+ 	}
+ 	rcu_read_unlock();
++}
++
++static int mv643xx_eth_poll(struct napi_struct *napi, int budget)
++{
++	struct mv643xx_poll_sample sample = {};
++	struct mv643xx_eth_private *mp;
++	int work_done, returned;
++
++	mp = container_of(napi, struct mv643xx_eth_private, napi);
++
++	poll_start(mp, &sample, budget);
++	if (unlikely(!budget)) {
++		sample.tx_desc = mv643xx_eth_tx_poll(mp, true);
++		poll_finish(mp, &sample, budget, 0);
++		return 0;
++	}
+ 
+-	return work_done;
++	/* Take one snapshot per poll, including when TX is backlogged. */
++	mv643xx_eth_collect_events(mp);
++	if (mp->work_link) {
++		mp->work_link = 0;
++		handle_link_event(mp);
++		sample.link++;
++	}
++	while (mp->work_tx_end) {
++		txq_kick(mp->txq + __ffs(mp->work_tx_end));
++		sample.tx_kick++;
++	}
++
++	sample.tx_desc = mv643xx_eth_tx_poll(mp, false);
++	work_done = mv643xx_eth_rx_poll(mp, &sample, budget);
++	sample.rx_desc = work_done;
++	returned = mv643xx_eth_repoll(mp, work_done, budget) ? budget : work_done;
++	poll_finish(mp, &sample, budget, returned);
++	if (returned < budget)
++		mv643xx_eth_complete(mp, work_done);
++
++	return returned;
+ }
+ 
+ static inline void oom_timer_wrapper(struct timer_list *t)
+@@ -2802,6 +2830,10 @@
+ 	int i;
+ 
+ 	spin_lock_irq(&mp->irq_lock);
++	/* Serialize with IRQ, timer and post-completion rearm. Drain
++	 * NAPI and its RCU tail before cancelling retries and freeing
++	 * rings, so no poll can rearm the timer after cancellation.
++	 */
+ 	mp->port_up = false;
+ 	wrlp(mp, INT_MASK_EXT, 0x00000000);
+ 	wrlp(mp, INT_MASK, 0x00000000);
