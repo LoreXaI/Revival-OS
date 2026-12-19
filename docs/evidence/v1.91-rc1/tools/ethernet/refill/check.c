@@ -317,8 +317,65 @@ static void recovery(void){
  assert(unmaps==maps-1 && freed==allocs-1);
  puts("PASS sustained debt, fairness, allocation/map failures, timer, stop and reopen");
 }
+/* Mix healthy and deferred queues through the shared retry deadline. */
+static void mixed_deferred_masks(void)
+{
+ for (int deferred = 1; deferred < 255; ++deferred) {
+  init(8, 128);
+  priv.port_up = true;
+  int delayed_holes = 0, eligible_holes = 0;
+  for (int q = 0; q < 8; ++q) {
+   assert(rxq_refill(&priv.rxq[q], INT_MAX) == 128);
+   if (deferred & BIT(q)) {
+    consume(&priv.rxq[q], q + 5);
+    delayed_holes += q + 5;
+   }
+  }
+  reject_all = true;
+  step(64);
+  assert(priv.refill_deferred == deferred && timer_pending(&priv.rx_oom));
+  reject_all = false;
+  for (int q = 0; q < 8; ++q) {
+   if (!(deferred & BIT(q))) {
+    consume(&priv.rxq[q], q + 5);
+    eligible_holes += q + 5;
+   }
+  }
+  for (int poll = 0; poll < 12; ++poll) {
+   if (poll == 6) {
+    priv.rx_oom.expiry = 0;
+    oom_timer_wrapper(&priv.rx_oom);
+    eligible_holes += delayed_holes;
+   }
+   rx_ready = 64;
+   priv.work_rx = 255 ^ deferred;
+   int before = allocs;
+   step(64);
+   int recovered = min(eligible_holes, 16);
+   assert(rx_seen == 64 && allocs - before == 64 + recovered);
+   eligible_holes -= recovered;
+   int remaining = 0;
+   for (int q = 0; q < 8; ++q) {
+    int debt = 128 - priv.rxq[q].rx_desc_count;
+    if (poll < 6 && (deferred & BIT(q)))
+     assert(debt == q + 5);
+    else
+     remaining += debt;
+   }
+   assert(remaining == eligible_holes);
+   assert(priv.refill_deferred == (poll < 6 ? deferred : 0));
+   step(0);
+  }
+  step(64);
+  assert(priv.work_rx_refill == 0);
+  drain();
+ }
+ puts("PASS 254 mixed deferred masks with sustained RX, zero budget and retry expiry");
+}
 int main(void){
  recovery();
+ if (RECOVER)
+  mixed_deferred_masks();
  int cases=0;
  for(int n=1;n<=MAX_RING;n++){
   for(int failure=0;failure<2;failure++) for(int bad=1;bad<=n;bad++){
