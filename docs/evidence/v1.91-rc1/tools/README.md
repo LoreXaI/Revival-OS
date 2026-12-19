@@ -50,6 +50,14 @@ test "$(sha256sum "$DEST" | cut -d' ' -f1)" = \
 
 Per le finestre a tempo avviare il campionamento del file di destinazione insieme al processo `cp`. Applicare le stesse definizioni di avanzamento e scadenza e verificare separatamente il prefisso. Misurare il mount prima della copia. In una VM tenere separati anche avvio del guest, durata del trasferimento e finestra comune sul banco. La procedura di copia intera qui sopra verifica interoperabilità e contenuto. Per la stabilità durante check servono anche il carico concorrente e la sorveglianza del NAS.
 
+### Contare i READ effettivi nel client CIFS
+
+Su un client dedicato con una sola share e un solo lettore, acquisire la differenza di `Reads`, letture fallite e `Bytes read` in `/proc/fs/cifs/Stats` prima e dopo la copia. Leggere a mount già stabilito. Conservare il numero di rinnovi della sessione e l’eventuale interruzione, che possono invalidare l'attribuzione. Le statistiche globali restano intatte.
+
+Per misurare anche le dimensioni, usare una replica diagnostica in un guest effimero con tracefs. Verificare i formati del kernel guest e abilitare solo gli eventi `cifs/smb3_read_enter`, `smb3_read_done`, `smb3_read_err` e gli equivalenti `smb3_cmd_*` con filtro `cmd == 8`. Conservare timestamp, dimensioni e coppie richiesta-risposta, scartando identificativi della sessione dal rapporto. Controllare perdite del buffer e richieste ancora in corso alla fine della finestra. Ripetere infine la misura prestazionale senza tracing.
+
+Su un guest Linux 7.0.0-48 senza NIC, una copia CIFS cifrata da 8 MiB verso un server ksmbd su loopback ha registrato cinque READ con integrità verificata e un solo incremento osservato di `cp`. C’erano fino a due richieste in corso, per 6 MiB logici richiesti. Questa prova verifica l’osservabilità del client Linux. I dati non misurano il TS-419P+, `smbclient` o il piano dei crediti SMB.
+
 ## Misura fisica con il client CIFS in VM
 
 Il [registro CIFS della r3](../smb-server-data/physical-cifs-r3.json) riguarda il TS-419P+ sulla LAN. Il client è Linux x86-64 7.0.0-48-generic, `cifs-utils` 7.4 e `cp` di BusyBox in una VM QEMU/KVM 10.2.1 con due CPU virtuali, 2560 MiB di RAM e rete SLIRP. Ogni tentativo parte con un guest nuovo. Le credenziali sintetiche transitano nella RAM del guest. La procedura verifica `ro`, `vers=3.1.1` e `seal` nel mount effettivo. Gli elenchi concorrenti usano sessioni separate di smbclient 4.23.6. I dati del guest non descrivono Windows o un client Linux installato direttamente sul PC.

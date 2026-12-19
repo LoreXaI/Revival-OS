@@ -30,7 +30,19 @@ Confronto esplorativo su RAID1 virtuale con dischi SCSI limitati a 32 MiB/s per 
 
 Il valore 4 ha ridotto il p95 di circa il 20% rispetto alla media dei due riferimenti e aumentato il throughput del singolo lettore, con un check più lungo di circa 0,32 s. Il risultato riguarda una sola replica per ciascuna profondità locale. La misura osserva il risultato dell’intero percorso, senza contare quante volte il kernel è entrato nel ramo di attesa che usa la soglia. Il log registra zero scritture sul dispositivo MD e 15–16 settori scritti per membro nelle finestre del check. Sono stati confermati quattro esiti attribuiti, zero mismatch, limite MD nativo, ritorno a `system`, digest dopo rimontaggio e arresto ordinato. Un primo pilota con ext4 scrivibile aveva registrato scritture anche sul dispositivo MD. I due banchi restano separati. [Dati con mount in sola lettura](storage-concurrency-data/arm926-depth-ro.json) · [Pilota con mount scrivibile](storage-concurrency-data/arm926-depth-pilot-rw.json)
 
-La profondità 4 è il primo valore da replicare nel banco virtuale esteso. Il confronto non qualifica una nuova impostazione sul TS-419P+ e non collega il miglioramento SMB osservato con 256 KiB al nuovo regolatore MD. Un confronto incrociato richiede un avvio fisico con kernel e recupero qualificati.
+### Repliche bilanciate
+
+| Profondità | Check attribuiti | Lettore MiB/s | p95 lettore | p99 lettore | Durata check | Check MiB/s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 32 ereditata | 8/8 | 1,10 | 80,01 ms | 90,05 ms | 8,343 s | 30,56 |
+| 4 locale | 4/4 | 2,77 | 60,01 ms | 62,88 ms | 8,672 s | 29,40 |
+| 1 locale | 4/4 | 1,48 | 60,56 ms | 64,92 ms | 8,447 s | 30,18 |
+
+Mediane per profondità su quattro avvii. Le sequenze sono ABCA, BAAC, CAAB e ACBA, con A a 32, B a 4 e C a 1. ABCA è la sequenza sopra. La tabella bilanciata la include una sola volta. Per ogni posizione compaiono due condizioni A, una B e una C. La mediana dei confronti di 4 con il riferimento medio dello stesso blocco è **+154,0% di throughput del lettore, −24,9% di p95 e +3,9% di durata del check**. Per profondità 1 i valori corrispondenti sono +35,7%, −24,3% e +1,2%.
+
+Tutti i 16 check sono stati attribuiti e ripristinati. Sono state verificate 3.855 letture da 64 KiB, di cui 3.320 incluse negli intervalli misurati. I 1.184 campioni registrano zero settori scritti su MD e 242 su ciascun membro nell’insieme delle finestre. Le prove usano un solo lettore diretto su un array con limitazione I/O per dischi virtuali. [Dati e impronte dei tracciati per prova](storage-concurrency-data/arm926-depth-balanced.tsv)
+
+La profondità 4 è la prima da portare in un banco più rappresentativo. Il confronto non qualifica una nuova impostazione sul TS-419P+ e non collega il miglioramento SMB osservato con 256 KiB al nuovo regolatore MD. Un confronto incrociato richiede un avvio fisico con kernel e recupero qualificati.
 
 ## Perimetro della candidata
 
