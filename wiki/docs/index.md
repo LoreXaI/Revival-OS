@@ -23,6 +23,7 @@ L’installer Windows è privo di firma Authenticode. Verifica la provenienza e 
 | Aggiornare una raccolta riutilizzando i file presenti | [Aggiornare una raccolta BitTorrent](flows/torrent-update.md) |
 | Consultare lo stato di storage e ventola | [Diagnostica preventiva ed energia](domains/preventive-storage.md) e [ventola e standby](domains/thermal.md) |
 | Verificare cosa è stato provato e misurato | [Evidenze RC25](testing/rc25.md) e [prestazioni misurate](testing/performance.md) |
+| Seguire la ricerca sperimentale sulla 1.91-rc1 r3 | [Kernel e rete · SMB e NFS](kernel-network/index.md) |
 | Contribuire alla documentazione | [Riferimenti](reference/index.md) e [generazione della wiki](generation/index.md) |
 
 La [matrice dei collaudi](testing/index.md) documenta la copertura per ambiente del TS-419P+, comprese le configurazioni RAID aggiuntive e le verifiche di recupero. Le evidenze RC25 restano associate alle immagini storiche. La [preparazione del rilascio](testing/release.md) descrive la qualificazione necessaria per distribuire un’immagine installabile.
