@@ -417,6 +417,21 @@ def test(args, work):
             assert api("/api/share-permissions?action=save", cookie=owner, padding=4000,
                        payload={"revision": result[1]["revision"], "shares": [share]}) == result
             assert {"name": "Project", "permission": "write"} in api("/api/files", cookie=user)[1]
+            # Keep a real check in progress across the HTTPS requests on the
+            # two disposable members. Only the live mount guard should pass.
+            md = "/sys/class/block/md0/md"
+            shell(guest, f"cd {md} && echo 2048 >sync_max && echo check >sync_action && "
+                  "grep -Fx check sync_action && grep -Fx 0 mismatch_cnt && cd / && "
+                  "revival-raid-read-write live-status && ! revival-raid-read-write cached-status && "
+                  f"inode=$(stat -c %i {data}/Team/sample)")
+            status, readonly = files_page(primary, cookie=user)
+            assert status == 200 and not readonly["writable"], (status, readonly)
+            assert change_file("mkdir", primary, "", "denied", cookie=user)[0] == 403
+            shell(guest, "exec 8</run/revival-raid-startup.lock && flock -n 8")
+            busy = (503, {"error": "storage_busy"})
+            assert files_page("Project", cookie=user) == busy
+            assert change_file("mkdir", "Project", "", "denied", cookie=user) == busy
+            shell(guest, "exec 8>&-")
             state, listed = api("/api/files?share=Project&path=&offset=0", cookie=user)
             assert state == 200 and listed["writable"] and {row["name"] for row in listed["entries"]} == {"Album", "sample"}, listed
             assert api("/api/files?share=Private", cookie=user)[0] == 403
@@ -424,12 +439,22 @@ def test(args, work):
             assert change_file("mkdir", "Project", "Album", "Scoped folder", cookie=user)[0] == 200
             assert change_file("mkdir", "Project", "Album", "Scoped folder", cookie=user)[0] == 409
             item = {"share": "Project", "path": "", "name": "sample"}
+            assert api("/api/files?action=rename", cookie=user, payload={**item, "new_name": "Album"})[0] == 409
             assert api("/api/files?action=rename", cookie=user, payload={**item, "new_name": "renamed"})[0] == 200
             assert api("/api/files?action=move", cookie=user,
                        payload={**item, "name": "renamed", "destination": "Album"})[0] == 200
-            shell(guest, f"grep -qx revival-files {data}/Team/Album/renamed")
+            shell(guest, f"grep -qx revival-files {data}/Team/Album/renamed && "
+                  f'test "$inode" = "$(stat -c %i {data}/Team/Album/renamed)"')
             assert api("/api/files?action=delete", cookie=user,
                        payload={**item, "path": "Album", "name": "renamed"})[0] == 200
+            shell(guest, f"cd {md} && grep -Fx check sync_action && grep -Fx 0 mismatch_cnt && "
+                  "echo idle >sync_action && echo repair >sync_action && grep -Fx repair sync_action && cd /")
+            unavailable = (503, {"error": "volume_unavailable"})
+            assert files_page("Project", cookie=user) == unavailable
+            assert change_file("mkdir", "Project", "", "denied", cookie=user) == unavailable
+            shell(guest, f"test ! -e {data}/Team/denied && cd {md} && grep -Fx repair sync_action && "
+                  "echo idle >sync_action && echo max >sync_max && cd / && revival-raid-read-write cached-status")
+            print("PASS HTTPS scoped listing and mutations during healthy RAID1 check, denied during repair")
             nested = {**share, "name": "ProjectAlbum", "directory": "Team/Album", "encryption": "required"}
             grants = [{**group, "permission": "write"}]
             status, configured = api("/api/share-permissions?action=save", cookie=owner,

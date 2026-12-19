@@ -752,6 +752,17 @@ fi
     status("live-status", 0)
     status("cached-status", 1)
     status("status", 1)
+    for path, invalid, check in (
+        (sys / "diskseq", "8\n", "diskseq"),
+        (sys / "md/array_state", "readonly\n", "array_state"),
+        (sys / "md/mismatch_cnt", "", "mismatch_cnt"),
+        (mount, "82 1 9:0 / /srv/revival/data rw - ext4 /dev/md0 rw\n", "mount_view"),
+        (work / "sys/fs/ext4/md0/errors_count", "1\n", "errors_count"),
+    ):
+        valid = path.read_text()
+        write(path, invalid)
+        assert f"check={check}" in status("live-status", 1).stderr
+        write(path, valid)
     write(work / "thermal-unready", "")
     status("live-status", 3)
     (work / "thermal-unready").unlink()

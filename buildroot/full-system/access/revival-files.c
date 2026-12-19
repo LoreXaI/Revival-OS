@@ -683,7 +683,9 @@ int main(int argc, char **argv)
     char device[32];
     if (base < 0 || !data_mount(base, &view, device))
         return report(CONFIG_UNAVAILABLE, "volume_unavailable");
-    char *const verify_raid[] = {RAID_CHECK, "cached-status", NULL};
+    /* These requests use the existing owned mount under the RAID lock.
+     * A healthy consistency check does not require stopping file access. */
+    char *const verify_raid[] = {RAID_CHECK, "live-status", NULL};
     if (view.writable ? command(verify_raid, -1, -1) != 0 : !verified_read_only(&view, device))
         return report(CONFIG_UNAVAILABLE, "volume_unavailable");
     writable = writable && view.writable;
