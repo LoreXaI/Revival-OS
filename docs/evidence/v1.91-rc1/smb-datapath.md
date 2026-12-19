@@ -65,3 +65,5 @@ Per verificare le quattro associazioni ABI effettive, passare a `timeline/verify
 ## Decisione
 
 Conservare il limite SMB READ da 8 MiB e il backend qualificato. Il prossimo confronto va centrato sulla disponibilità di CPU per `smbd` e sul costo per MiB della costruzione delle risposte. Il confronto del driver Ethernet rimane separato e deve misurare se il suo costo di softirq e DMA cambia sul TS-419P+. I campioni di questo banco non bastano per attribuire il ritardo al driver.
+
+La [qualificazione successiva delle copie TX](smb-copy-qualification.md) include il riscontro sul NAS e i delta appaiati di memoria, CPU e IRQ Ethernet, SATA e CESA.

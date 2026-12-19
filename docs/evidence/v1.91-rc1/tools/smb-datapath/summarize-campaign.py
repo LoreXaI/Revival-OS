@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Reduce isolated physical Samba windows to public metrics."""
+import argparse
 import csv
 import json
 from pathlib import Path
@@ -89,9 +90,46 @@ def window_rows(run):
     result = []
     for window, (phase, (mode, workload)) in enumerate(zip(phases, plan), 1):
         check(phase['name'] == workload, 'workload mismatch')
-        result.append(summarize(run, phase, mode, window))
+        record = summarize(run, phase, mode, window)
+        if params.get('nfs_offer_mib_s'):
+            record['nfs_offer_mib_s'] = params['nfs_offer_mib_s']
+        result.append(record)
+    return result
+
+
+def paired_rows(rows):
+    check(len(rows) % 2 == 0, 'unpaired trial')
+    fields = ('smb_mib_s', 'nfs_mib_s', 'first_read_s', 'max_sink_gap_s',
+              'peak_worker_rss_kib', 'global_cpu_ms_per_aggregate_mib',
+              'global_softirq_ms_per_aggregate_mib', 'array_read_sectors')
+    result = []
+    for index in range(0, len(rows), 2):
+        pair = rows[index:index + 2]
+        stock, stream = sorted(pair, key=lambda row: row['mode'])
+        check(stock['mode'] == 'stock-clean' and stream['mode'] == 'stream32-clean'
+              and all(stock.get(key) == stream.get(key)
+                      for key in ('workload', 'window_s', 'nfs_offer_mib_s')), 'different trial conditions')
+        result.append({
+            'pair': index // 2 + 1,
+            'order': [row['mode'] for row in pair],
+            'workload': stock['workload'],
+            'nfs_offer_mib_s': stock.get('nfs_offer_mib_s', 0),
+            'delta_stream_minus_stock': {
+                key: (stream[key] - stock[key] if None not in (stream[key], stock[key]) else None)
+                for key in fields
+            },
+            'irq_s_stream_minus_stock': {
+                key: stream[key]/stream['global_interval_s'] - stock[key]/stock['global_interval_s']
+                for key in ('irq_eth', 'irq_storage', 'irq_cesa')
+            },
+        })
     return result
 
 
 if __name__ == '__main__':
-    print(json.dumps([row for path in sys.argv[1:] for row in window_rows(Path(path))], indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--pairs', action='store_true')
+    parser.add_argument('paths', nargs='+', type=Path)
+    args = parser.parse_args()
+    rows = [row for path in args.paths for row in window_rows(path)]
+    print(json.dumps(paired_rows(rows) if args.pairs else rows, indent=2))

@@ -1,0 +1,74 @@
+[
+  {
+    "pair": 1,
+    "order": [
+      "stock-clean",
+      "stream32-clean"
+    ],
+    "workload": "D",
+    "nfs_offer_mib_s": 0,
+    "delta_stream_minus_stock": {
+      "smb_mib_s": 0.2666666666666666,
+      "nfs_mib_s": -0.2666666666666657,
+      "first_read_s": -0.000268000000000157,
+      "max_sink_gap_s": -0.9999970000000005,
+      "peak_worker_rss_kib": -7660,
+      "global_cpu_ms_per_aggregate_mib": 0.3039702233250594,
+      "global_softirq_ms_per_aggregate_mib": -0.2481389578163773,
+      "array_read_sectors": 6872
+    },
+    "irq_s_stream_minus_stock": {
+      "irq_eth": -34.80983002735684,
+      "irq_storage": -1.5594505572568664,
+      "irq_cesa": 0.12213597328221204
+    }
+  },
+  {
+    "pair": 2,
+    "order": [
+      "stream32-clean",
+      "stock-clean"
+    ],
+    "workload": "D",
+    "nfs_offer_mib_s": 0,
+    "delta_stream_minus_stock": {
+      "smb_mib_s": 0.2666666666666666,
+      "nfs_mib_s": 1.9166666666666679,
+      "first_read_s": -1.6627729999999996,
+      "max_sink_gap_s": -0.7999959999999966,
+      "peak_worker_rss_kib": -7904,
+      "global_cpu_ms_per_aggregate_mib": -0.7939830312711607,
+      "global_softirq_ms_per_aggregate_mib": -0.2508192677684207,
+      "array_read_sectors": 264648
+    },
+    "irq_s_stream_minus_stock": {
+      "irq_eth": 125.18286739623386,
+      "irq_storage": 6.372266495774028,
+      "irq_cesa": 0.08343615540663452
+    }
+  },
+  {
+    "pair": 3,
+    "order": [
+      "stock-clean",
+      "stream32-clean"
+    ],
+    "workload": "D",
+    "nfs_offer_mib_s": 0,
+    "delta_stream_minus_stock": {
+      "smb_mib_s": 0.0,
+      "nfs_mib_s": -0.06666666666666643,
+      "first_read_s": -0.7592639999999999,
+      "max_sink_gap_s": -0.10001199999999599,
+      "peak_worker_rss_kib": -8432,
+      "global_cpu_ms_per_aggregate_mib": 0.4566320517115159,
+      "global_softirq_ms_per_aggregate_mib": 0.033343258768501194,
+      "array_read_sectors": -17408
+    },
+    "irq_s_stream_minus_stock": {
+      "irq_eth": 47.86363142873711,
+      "irq_storage": -2.4094425713610406,
+      "irq_cesa": -0.008031041462482458
+    }
+  }
+]

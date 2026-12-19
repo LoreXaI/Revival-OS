@@ -34,12 +34,31 @@ Una finestra SMB isolata da 25 s per variante, su file sintetici, con due richie
 
 La replica strumentata registra 45,72 ms mediani di CPU per raccolta e allocazione, 995,61 ms nel provider, 24,29 ms per ridistribuzione e rilascio. Il tempo completo include parti aggiuntive e le singole mediane non sono additive. Lo streaming software usa un percorso diverso di ingresso alla libreria. La differenza CPU complessiva non isola da sola il costo delle copie. I lotti da 32 KiB passano al confronto appaiato per throughput e latenza osservati nel pilota. [Dati del pilota, IRQ e processo](smb-server-data/r4-smb-copy-pilot.json)
 
+## Tre coppie da 60 s con NFS libero
+
+Con le sonde interne TX disattivate, lo streaming software ha consegnato 80 MiB SMB in ognuna delle tre finestre. Stock ha consegnato 64, 64 e 80 MiB nei casi appaiati. I byte consegnati sono stati tutti verificati. L’ordine è stock–stream, stream–stock, stock–stream, con file distinti a cache fredda e READ da 8 MiB.
+
+| Variazione appaiata, stream meno stock | Coppia 1 | Coppia 2 | Coppia 3 |
+| --- | ---: | ---: | ---: |
+| SMB, MiB/s | +0,27 | +0,27 | 0,00 |
+| NFS, MiB/s | −0,27 | +1,92 | −0,07 |
+| Prima risposta, s | −0,00 | −1,66 | −0,76 |
+| Pausa massima fra due progressi, s | −1,00 | −0,80 | −0,10 |
+| Picco RSS osservato, MiB | −7,48 | −7,72 | −8,23 |
+| CPU NAS per MiB aggregato, ms | +0,30 | −0,79 | +0,46 |
+| IRQ/s Ethernet | −35 | +125 | +48 |
+| IRQ/s SATA | −1,56 | +6,37 | −2,41 |
+| IRQ/s CESA | +0,12 | +0,08 | −0,01 |
+
+La riduzione della memoria si ripete in tutte le coppie. La CPU aggregata per MiB resta vicina al riferimento. Nella seconda coppia le letture MD e la domanda NFS effettivamente servita crescono insieme, quindi anche l’aumento degli IRQ di rete e SATA risente del volume di lavoro. Il tempo della prima risposta e l’intervallo massimo aiutano a giudicare la continuità con poche richieste complete. I dati non sostengono una stima del p99. [Finestre verificate](smb-server-data/r4-smb-copy-nfs-free.json) · [Delta appaiati](smb-server-data/r4-smb-copy-nfs-free-pairs.json)
+
 ## Ripetere i controlli
 
 Il [supervisore di prova](tools/smb-datapath/tx-buffers/serve-tx.c) deve essere avviato soltanto dal banco che verifica la build r4, il socket isolato, i processi e la pulizia. Usa il binario Samba privato e le librerie già verificate sul NAS. Per i confronti senza le sonde AEAD e buffer compilare con `CLEAN_MEASURE`. Le credenziali effimere, i percorsi e le tracce locali restano nel banco privato.
 
 ```sh
 python3 -B tools/smb-datapath/summarize-campaign.py "$BASELINE" "$PILOT"
+python3 -B tools/smb-datapath/summarize-campaign.py --pairs "$NFS_FREE"
 ```
 
 [Rapporto dei READ sulla r4](smb-datapath.md) · [Qualificazione separata del MAC](https://github.com/LoreXaI/Revival-OS/blob/experimental/mv643xx-eth/docs/evidence/v1.91-rc1/kernel-mv643xx-physical.md)
