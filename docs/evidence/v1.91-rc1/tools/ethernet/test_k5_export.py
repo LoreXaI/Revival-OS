@@ -1,0 +1,115 @@
+"""Public inputs, private-input stand-ins and negative tests for K5."""
+from pathlib import Path
+import tempfile
+import unittest
+
+import k5_export as k
+
+
+class Reduction(unittest.TestCase):
+    def test_sockets(self):
+        def sample(t, token, value):
+            data = {field: value for field in k.TCP}
+            sockets = {token: data} if token else {}
+            return {'smb': {'nas_us': t, 'sockets': sockets}}
+
+        first = sample(10, 'private', 5)
+        for last, reason in ((sample(20, 'other', 15), 'socket_replaced'),
+                             (sample(20, 'private', 4), 'counter_regression'),
+                             (sample(20, None, 15), 'no_pair')):
+            got = k.socket_delta([first, last], 'smb')
+            self.assertEqual(got['reason'], reason)
+            self.assertTrue(set(got).isdisjoint(k.TCP))
+            self.assertNotIn(b'private', k.encode(got))
+        good = sample(20, 'private', 15)
+        pair = k.socket_delta([first, good], 'smb')
+        self.assertEqual(pair['bytes_retrans'], 10)
+        self.assertEqual(pair['elapsed_ns'], 10000)
+        self.assertNotIn(b'private', k.encode(pair))
+        with self.assertRaises(ValueError):
+            k.socket_delta([first, first], 'smb')
+
+    def test_cpu(self):
+        def snapshot(t):
+            port = dict.fromkeys(('irq good_frames_sent c0_napi_polls c0_napi_complete_calls '
+                                  'c0_tx_reclaimed c0_rx_processed c0_rx_refilled '
+                                  'c0_rx_refill_failed rx_discard rx_overrun').split(), t)
+            port.update(c0_irq_snapshots=0, private='private')
+            return dict(coherent=True, uptime=t, uptime_end=t + .02, clk_tck=100,
+                        port_eth0=port, sync_action='idle', cpu=[t] * 8)
+
+        result = k.counters(snapshot(1), snapshot(2))
+        self.assertEqual(result['cpu_ns'], 50_000_000)
+        self.assertEqual(result['softirq_ns'], 10_000_000)
+        self.assertEqual(result['counter_start_ns'], 1_010_000_000)
+        self.assertNotIn(b'private', k.encode(result))
+        with self.assertRaises(ValueError):
+            k.counters(snapshot(2), snapshot(1))
+
+    def test_historical_counts(self):
+        rows = list(k.historical())
+        self.assertEqual(len(rows), 42)
+        self.assertEqual(sum(len(w['tcp']) for w in rows), 84)
+        self.assertEqual(sum(w['dashboard_count'] for w in rows), 840)
+        self.assertTrue(all('start_ns' not in w for w in rows))
+
+
+class Batch(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.path = Path(tmp.name) / 'batch'
+
+    def test_synthetic(self):
+        k.write(self.path, *k.synthetic())
+        m, rows = k.validate(self.path)
+        self.assertEqual(m['source_kind'], 'modeled')
+        self.assertEqual(len(rows['poll']), 8)
+        self.assertIsNone(rows['poll'][0]['exit_ns'])
+        self.assertEqual(rows['poll'][1]['complete_result'], False)
+        self.assertIsNotNone(rows['poll'][1]['rearm_ns'])
+        with self.assertRaises(ValueError):
+            k.write(self.path, *k.synthetic())
+        (self.path / 'tcp.jsonl').write_bytes(b'changed')
+        with self.assertRaisesRegex(ValueError, 'digest'):
+            k.validate(self.path)
+
+    def test_historical(self):
+        k.write(self.path, k.manifest('historical-01', k.ETH), k.physical(k.historical()))
+        m, rows = k.validate(self.path)
+        self.assertEqual(m['source_kind'], 'physical')
+        self.assertNotIn('poll', rows)
+        self.assertEqual(len(rows['tcp']), 84)
+        self.assertTrue(all(w['start_ns'] is w['cpu_ns'] is w['provider'] is None
+                            for w in rows['windows']))
+        self.assertEqual(rows['windows'][1]['missing_reason']['nfs_offer_Bps'], 'uncapped')
+        (self.path / 'private.txt').touch()
+        with self.assertRaises(ValueError):
+            k.validate(self.path)
+
+    def test_reject(self):
+        changes = (
+            lambda w, t: w.update(cookie=1),
+            lambda w, t: w.update(irq={'private': 1}),
+            lambda w, t: w.update(start_ns=10, end_ns=2),
+            lambda w, t: w.update(status='timeout'),
+            lambda w, t: w.update(provider='unknown'),
+            lambda w, t: w.update(read_actual_bytes=9*k.MIB),
+            lambda w, t: w['storage'][0].update(controller_id='soc_kirkwood'),
+            lambda w, t: w['missing_reason'].update(provider='private'),
+            lambda w, t: t.update(continuous=False),
+            lambda w, t: t.update(window_id='w4'),
+            lambda w, t: t.update(flow_id='private'),
+        )
+        for change in changes:
+            rows = k.physical([next(k.historical())])
+            change(rows['windows'][0], rows['tcp'][0])
+            with self.assertRaises(ValueError):
+                k.write(self.path, k.manifest('historical-01', k.ETH), rows)
+            self.assertFalse(self.path.exists())
+        with self.assertRaises(ValueError):
+            k.decode(b'{"a":1,"a":2}')
+
+
+if __name__ == '__main__':
+    unittest.main()
