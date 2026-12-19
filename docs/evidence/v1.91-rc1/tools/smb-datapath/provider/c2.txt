@@ -1,0 +1,16 @@
+.config: OK
+zImage: OK
+notes: OK
+# CONFIG_CRYPTO_CCM is not set
+# CONFIG_CRYPTO_CTR is not set
+# CONFIG_CRYPTO_USER_API_AEAD is not set
+# CONFIG_CRYPTO_USER_API_SKCIPHER is not set
+CONFIG_CRYPTO_DEV_MARVELL_CESA=m
+modules.dep: OK
+kernel/crypto/af_alg.ko: OK
+kernel/drivers/crypto/marvell/cesa/marvell-cesa.ko: OK
+extra/revival/algif_skcipher.ko: OK
+extra/revival/algif_skcipher.ko: kernel/crypto/af_alg.ko
+crypto_register_ahash
+crypto_register_skcipher
+C2 archive + r4 LCD Lab: retain software for full 8 MiB READ
