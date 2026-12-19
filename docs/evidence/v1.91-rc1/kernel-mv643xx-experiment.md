@@ -56,3 +56,5 @@ python3 "$tests/refill/check.py" "$driver"
 Per ripetere ETH-00 prepara lo stadio `eth00` in una directory nuova ed esegui `python3 "$tests/test-eth00.py" "$driver"` sul file di quello stadio. Per la build con diagnostica abilita `CONFIG_MV643XX_ETH_POLL_STATS` con `scripts/config`, poi riesegui `olddefconfig` e la compilazione. Usa `stock`, `eth00`, `eth01` ed `eth02` per confronti incrementali.
 
 Il confronto fisico del candidato parte da SMB e NFS isolati, poi li combina con NFS limitato e libero, e include un controllo con check MD. I criteri sono integrità, avanzamento applicativo, CPU/MiB, andamento delle code e contatori del MAC, con repliche isolate per versione. Equità più aggressiva, riciclo buffer, BQL, coalescenza e sincronizzazione cache restano candidati di ricerca.
+
+La matrice di sette kernel LCD Lab e la sequenza di confronto sono nella [preparazione del banco fisico](kernel-mv643xx-physical.md).
