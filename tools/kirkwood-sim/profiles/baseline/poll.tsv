@@ -1,0 +1,25 @@
+scope	workload	variant	polls	mmio_reads	mmio_writes	tx_queue_locks	main_rearms	completion_requests	collections	alloc_attempts	rx_offered	rx_admitted	tx_reclaimed	rx_processed	refill_published	peak_tx_rx	peak_work	max_service_wait_polls	oldest_pending_polls	pending_at_end	holes_at_end	first_no_holes_poll	first_rx_ack_poll
+poll-model	mixed	r4	3					1	1	40	40	40	63	40	40	64	64	2		0	0		
+poll-model	mixed	C1	2					1	1	40	40	40	63	40	40	103	127	1		0	0		
+poll-model	mixed	C2	1					1	1	40	40	40	63	40	40	103	143	1		0	0		
+poll-model	mixed	C3-hypothesis	1					1	1	40	40	40	63	40	40	103	143	1		0	0		
+poll-model	rx-full	r4	5					1	1	128	128	128	0	128	128	64	64	2		0	0		
+poll-model	rx-full	C1	5					1	1	128	128	128	0	128	128	64	64	2		0	0		
+poll-model	rx-full	C2	3					1	1	128	128	128	0	128	128	64	128	2		0	0		
+poll-model	rx-full	C3-hypothesis	3					1	1	128	128	128	0	128	128	64	128	2		0	0		
+poll-model	old-debt-rx	r4	8					0	0	256	512	256	0	256	256	64	64	3	1	64	64		
+poll-model	old-debt-rx	C1	8					0	0	256	512	256	0	256	256	64	64	3	1	64	64		
+poll-model	old-debt-rx	C2	8					0	0	512	512	512	0	512	512	64	128	1	0	64	64		
+poll-model	old-debt-rx	C3-hypothesis	8					0	0	576	512	512	0	512	576	64	144	1		0	0	4	
+poll-model	repeated-oom	r4	5					3	3	66	16	16	65	16	64	64	64	4		0	0	4	
+poll-model	repeated-oom	C1	5					3	3	67	16	16	65	16	64	80	81	4		0	0	4	
+poll-model	repeated-oom	C2	5					3	3	67	16	16	65	16	64	80	81	4		0	0	4	
+poll-model	repeated-oom	C3-hypothesis	5					3	3	67	16	16	65	16	64	80	81	4		0	0	4	
+poll-model	raw-rx-under-tx	r4	16					0	0	0	1	1	1024	0	0	64	64	2	16	2	0		
+poll-model	raw-rx-under-tx	C1	16					0	0	0	1	1	1024	0	0	64	64	2	16	2	0		
+poll-model	raw-rx-under-tx	C2	16					0	0	0	1	1	1024	0	0	64	64	2	16	2	0		
+poll-model	raw-rx-under-tx	C3-hypothesis	16					0	0	0	1	1	1024	0	0	64	64	2	16	2	0		
+ring-source	mixed	r4	3	4	4	4	1			40			63	40	40	64	64						0
+ring-source	rx-full	r4	5	4	4	1	1			128			0	128	128	64	64						0
+ring-source	mixed	C1	2	4	4	4	1			40			63	40	40	103	127						0
+ring-source	rx-full	C1	5	4	4	1	1			128			0	128	128	64	64						0
