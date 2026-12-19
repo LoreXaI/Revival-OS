@@ -1,0 +1,43 @@
+diff --git a/drivers/md/md.h b/drivers/md/md.h
+--- a/drivers/md/md.h
++++ b/drivers/md/md.h
+@@ -878,6 +878,7 @@
+ 	struct mddev	*mddev;
+ 	struct bio	*orig_bio;
+ 	unsigned long	start_time;
++	bool		accounted;
+ 	sector_t	offset;
+ 	unsigned long	sectors;
+ 	enum stat_group	rw;
+diff --git a/drivers/md/md.c b/drivers/md/md.c
+--- a/drivers/md/md.c
++++ b/drivers/md/md.c
+@@ -9330,7 +9330,7 @@
+ 	if (bio->bi_status && !orig_bio->bi_status)
+ 		orig_bio->bi_status = bio->bi_status;
+ 
+-	if (md_io_clone->start_time)
++	if (md_io_clone->accounted)
+ 		bio_end_io_acct(orig_bio, md_io_clone->start_time);
+ 
+ 	bio_put(bio);
+@@ -9349,7 +9349,9 @@
+ 	md_io_clone->orig_bio = *bio;
+ 	md_io_clone->mddev = mddev;
+ 	md_io_clone->sectors = 0;
+-	if (blk_queue_io_stat(bdev->bd_disk->queue))
++	/* Jiffies can be zero when accounting begins. */
++	md_io_clone->accounted = blk_queue_io_stat(bdev->bd_disk->queue);
++	if (md_io_clone->accounted)
+ 		md_io_clone->start_time = bio_start_io_acct(*bio);
+ 	else
+ 		md_io_clone->start_time = 0;
+@@ -9386,7 +9388,7 @@
+ 	if (bio->bi_status && !orig_bio->bi_status)
+ 		orig_bio->bi_status = bio->bi_status;
+ 
+-	if (md_io_clone->start_time)
++	if (md_io_clone->accounted)
+ 		bio_end_io_acct(orig_bio, md_io_clone->start_time);
+ 
+ 	bio_put(bio);
