@@ -44,7 +44,7 @@ python3 "$tool" "$TREE" out/md-acct-original
 python3 "$tool" "$TREE" out/md-acct-corrected --patch "$PATCH"
 ```
 
-Le directory di output devono essere nuove. `CROSS_COMPILE` e `QEMU_ARM` permettono di indicare il prefisso del compilatore e l’emulatore. Gli output contengono il C generato, il binario, la matrice CSV e il riepilogo. La correzione viene applicata a copie temporanee dei due file MD.
+Le directory di output devono essere nuove. `CROSS_COMPILE` e `QEMU_ARM` permettono di indicare il prefisso del compilatore e l’emulatore. Gli output contengono il C generato, il binario, la matrice CSV e il riepilogo. La correzione viene applicata a copie temporanee dei due file MD. Quando una futura base include già la correzione, usa `--expect-leaks 0` direttamente sul sorgente da qualificare.
 
 - [Diff autonomo per 6.12.119](../../../buildroot/board/ts419/patches/linux/0008-md-fix-zero-tick-accounting.patch)
 - [Diff di verifica per 6.18.68](storage-concurrency-data/linux-6.18.68-md-clone-accounting.patch)

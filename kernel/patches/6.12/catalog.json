@@ -160,18 +160,20 @@
       "base": "6.12.119",
       "sha256": "0f2bbe9ee88bcd66fbf8b08b894eed2f7730a3bebeb0e97d451f3d65d2abb2b0",
       "status": "candidate-r4",
-      "upstream": "https://github.com/torvalds/linux/commit/c687297b8845",
+      "upstream": "https://kernelthread.org/m/20260802204518.5BE7C1F00A3A@smtp.kernel.org/raw",
       "requires": [],
       "purpose": "Associa la chiusura contabile al flag salvato, anche quando il timestamp vale zero.",
-      "constraints": "La qualifica del modulo sul TS-419P+ e la proposta mainline sono trattate nel dossier autonomo.",
+      "constraints": "La proposta mainline è autonoma. Il rapporto r4 documenta il percorso LCD e le prove hardware.",
       "reproducer": [
         "docs/evidence/v1.91-rc1/tools/check_md_clone_accounting.py"
       ],
       "evidence": [
-        "docs/evidence/v1.91-rc1/storage-md-accounting.md"
+        "docs/evidence/v1.91-rc1/storage-md-accounting.md",
+        "docs/evidence/v1.91-rc1/storage-r4.md"
       ],
       "platform": "ARM926 emulato e moduli LCD verificati staticamente",
-      "retire_when": "Ritirare quando la base include una chiusura contabile equivalente, confermata dal riproduttore."
+      "retire_when": "Ritirare quando la base include una chiusura contabile equivalente, confermata dal riproduttore.",
+      "introduced_by": "https://github.com/torvalds/linux/commit/c687297b8845"
     },
     {
       "id": "md-check-depth4",

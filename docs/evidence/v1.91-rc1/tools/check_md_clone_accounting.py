@@ -13,6 +13,7 @@ parser.add_argument("--arch", choices=("arm926", "x86_64"), default="arm926")
 parser.add_argument("source", type=Path, help="Linux source tree")
 parser.add_argument("output", type=Path, help="new directory for generated files")
 parser.add_argument("--patch", type=Path, help="apply the tested MD diff to a temporary copy")
+parser.add_argument("--expect-leaks", type=int, choices=(0, 16), help="override the expected case count")
 args = parser.parse_args()
 source = args.source.resolve()
 output = args.output.resolve()
@@ -197,6 +198,8 @@ with (output / "cases.csv").open("w") as stream:
     )
 (output / "summary.txt").write_text(run.stderr)
 print(run.stderr, end="")
-expected_leaks = 0 if args.patch else 16
+expected_leaks = args.expect_leaks
+if expected_leaks is None:
+    expected_leaks = 0 if args.patch else 16
 if f"leaks={expected_leaks} " not in run.stderr:
     raise SystemExit(f"Unexpected result. Expected {expected_leaks} accounting leaks.")

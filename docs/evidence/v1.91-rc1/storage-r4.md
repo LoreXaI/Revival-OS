@@ -17,7 +17,7 @@ La differenza fra A, D e B è il modulo `md-mod.ko` delle due ABI LCD e i suoi m
 
 ## ARM926
 
-Le tre root esatte hanno superato la verifica SWUpdate, l’installazione e il ripristino della r3 da soccorso in emulazione. La rilettura ha confermato la root prevista, la partizione di stato e la GPT. Dopo ciascun recupero l’intero disco virtuale risultava identico alla r3 di partenza. Nei boot funzionali B → r3 → B si sono conservati registro, journal primario e sentinella RAID1. Il percorso per volumi nel guest ha concluso i check RAID1 e RAID5 con zero discrepanze. Sul RAID0 coesistente sono disponibili le manutenzioni dei membri.
+Le tre root esatte hanno superato la verifica SWUpdate, l’installazione e il ripristino della r3 da soccorso in emulazione. La rilettura ha confermato la root prevista, la partizione di stato e la GPT. Dopo ciascun recupero l’intero disco virtuale risultava identico alla r3 di partenza. La sequenza di boot funzionale B → r3 → B usa una root B adattata con i moduli ARM926 (`070f73900b2213e2089fede1d93c9412143508b8aff484d9695adda7b140cc6e`) e un kernel guest con MD e RAID1 incorporati. Registro, journal primario e sentinella RAID1 si sono conservati. Il percorso per volumi nel guest ha concluso i check RAID1 e RAID5 con zero discrepanze. Sul RAID0 coesistente sono disponibili le manutenzioni dei membri.
 
 ### Effetto separato della contabilità e della profondità
 
