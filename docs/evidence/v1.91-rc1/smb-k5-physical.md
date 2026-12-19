@@ -36,3 +36,21 @@ I GET isolati hanno misurato primo READ a 7,105 s con 8 MiB e a 1,256 s con 256 
 In tutte le sei coppie, 256 KiB ha ridotto il tempo del primo READ e la pausa massima del file. Con NFS libero il throughput SMB è salito in tre coppie su tre. Con NFS limitato la riduzione delle pause si accompagna a più IRQ per MiB stimati e a un p95 dashboard leggermente più alto. Le due serie non stabiliscono quale componente abbia determinato le pause. Le osservazioni sono specifiche della C2, dei client e del carico provato con RAID inattivo.
 
 Il wrapper locale conserva SHA-256 `58028b871fb2ea6e31b35e555a98cabd9bc53980195f5840c8f7d0acd1012199`. Identità `.notes` C2 `7c25219c0186714a822db6d9b274cd7888ac63595f4d834e90472f2fcb5678e9`. Il lavoro futuro deve verificare carichi più lunghi, osservare il provider effettivo e ripetere una coppia durante una verifica RAID già programmata. [Dati per finestra](smb-server-data/k5-physical/pause.tsv) · [Metodo di osservazione delle pause](smb-datapath.md)
+
+### Differenze appaiate
+
+Per 256 KiB meno 8 MiB, mediana e intervallo min–max. Con NFS a 8 MiB/s il primo READ scende di 4,736 s [4,138–6,733] e la pausa massima del file di 7,500 s [7,200–8,900]. Il throughput SMB varia di +0,071 MiB/s [−0,017,+0,158]. Con NFS libero il primo READ scende di 9,905 s [9,193–12,712] e la pausa massima del file di 11,300 s [10,900–11,900]. Il throughput SMB cresce di 0,129 MiB/s [0,125–0,163]. I percentili dashboard sono nearest rank, con 20 campioni per finestra mista e 9 in ciascun GET isolato, 258 risposte valide in totale.
+
+## Dimensioni attorno alla soglia del backend
+
+Tre GET sintetici completi da 16 MiB hanno usato un relay TCP temporaneo che inoltra invariati i frame SMB e riduce in memoria le lunghezze dei transform. Il relay è usato esclusivamente in una verifica separata dalle finestre di prestazione. Non sono pubblicati i frame o il contenuto. I tre digest e le lunghezze dei messaggi sono verificati sul TS-419P+.
+
+| READ | Messaggi pieni B × numero | Coda B | SMB isolato, MiB/s | SMB con NFS libero, MiB/s | NFS libero, MiB/s |
+|---|---:|---:|---:|---:|---:|
+| 96 KiB | 98.384 × 170 | 65.616 | 5,771 | 2,428 | 24,167 |
+| 120 KiB | 122.960 × 136 | 65.616 | 5,231 | 2,441 | 21,850 |
+| 128 KiB | 131.152 × 128 | — | 2,815 | 1,177 | 23,200 |
+
+Le colonne di throughput provengono da sei finestre distinte senza relay, una per taglia e offerta, con digest verificati. Il vettore CESA 37 ha totalizzato rispettivamente 6.694, 4.972 e 1.512 IRQ nelle finestre isolate. Nelle finestre miste ha totalizzato 6.994, 5.666 e 1.342 IRQ. Sono delta globali inclusivi delle altre operazioni della finestra. Per READ da 128 KiB il messaggio completo supera 131.072 B di 80 B. La lunghezza osservata e il contatore CESA non identificano il provider del singolo PDU. Il banco conserva perciò l'attribuzione come ignota. La replica bilanciata confronta successivamente 120 e 128 KiB a NFS libero.
+
+[Finestre soglie](smb-server-data/k5-physical/threshold.tsv) · [Framing verificato](smb-server-data/k5-physical/threshold-wire.json) · [Audit del provider C2](tools/smb-datapath/provider/c2.md)
