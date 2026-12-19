@@ -131,11 +131,11 @@ Filesystem features: extent has_journal needs_recovery
 def transitions(root):
     (root / "md").mkdir()
     (root / "md/array_state").write_text("active\n")
-    (root / "md/sync_completed").write_text("37 / 100\n")
     actions = root / "actions"
     commands = """
 registry=bound
 registry_fingerprint=bound
+array_sequence=37
 topology() { operation=resync; checkpoint=0; }
 load_record() { return 0; }
 authorized() { return 0; }
@@ -143,7 +143,7 @@ ready() { return 0; }
 members_snapshot() { exit 11; }
 """
     run(root, commands + "advance")
-    assert (root / "status").read_text() == "resync 37\n" and not actions.exists()
+    assert (root / "status").read_text() == "resync generation 37\n" and not actions.exists()
     for gate in ("load_record", "authorized"):
         run(root, commands + gate + "() { return 1; }; advance", False)
         assert actions.read_text() == "--readonly\n"

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Cut power on disposable ARM926 arrays, then exercise the installed boot path."""
 import argparse
+import json
 from pathlib import Path
 import runpy
 import shutil
@@ -217,6 +218,28 @@ def main():
             setup_gate(guest)
             shell(guest, f'{supervise} check && grep "^resync" {status} && '
                   f'test "$(cat {md}/sync_action)" = resync && cat /proc/mdstat')
+
+            def sample():
+                output = shell(guest, "/usr/libexec/revival/storage-layout status")
+                payload = json.loads(next(line for line in output.splitlines() if line.startswith("{")))
+                cold = next(row for row in payload["boot_recovery"] if row["volume"] == "primary")
+                array = next(row for row in payload["arrays"] if row["device"] == device)
+                assert cold["array_uuid"] == array["uuid"] and cold["phase"] == "resync", payload
+                assert array["sync_action"] == "resync" and "sync_progress" in array, array
+                return cold, array["sync_progress"]
+
+            for _ in range(5):
+                shell(guest, "sleep 1")
+                cold, live = sample()
+                if cold["eta_seconds"] is not None:
+                    break
+            assert cold["md_confirmed"] is True and 0 <= cold["percent"] < 100 and cold["eta_seconds"] > 0, cold
+            assert live == {key: cold[key] for key in ("percent", "eta_seconds")}, (cold, live)
+            for stale in ("resync generation 9000", "resync 99"):
+                shell(guest, f'echo "{stale}" >{status}')
+                cold, live = sample()
+                assert cold["md_confirmed"] is False and cold["percent"] is None and cold["eta_seconds"] is None, cold
+                assert live["percent"] is not None, live
 
         if args.interrupt:
             guest = pexpect.spawn(args.qemu, command, encoding="utf-8", codec_errors="replace", timeout=120)

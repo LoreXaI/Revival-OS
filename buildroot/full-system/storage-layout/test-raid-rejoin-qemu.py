@@ -56,7 +56,17 @@ def verify(guest):
     assert array["rejoin"] and array["rejoin_volume"] is None, array
     proposal = WRITER["plan"](guest, "rejoin-member", array_uuid=array["uuid"])
     assert proposal["member"] == "/dev/sdc3" and proposal["slot"] == 1 and "volume" not in proposal, proposal
+    shell(guest, "echo 0 >/sys/block/md0/md/sync_max")
     WRITER["confirmed"](guest, proposal)
+    shell(guest, 'for i in 1 2 3 4 5; do '
+          'test "$(cat /sys/block/md0/md/sync_action)" = recover && break; sleep 1; done && '
+          'test "$(cat /sys/block/md0/md/sync_action)" = recover')
+    status = WRITER["action"](guest, "status")
+    rebuilding, = status["arrays"]
+    assert rebuilding["uuid"] == array["uuid"] and rebuilding["sync_action"] == "recover", rebuilding
+    assert rebuilding["sync_progress"]["eta_seconds"] is None, rebuilding
+    assert status["job"]["phase"] == "prepared" and status["job"]["array_uuid"] == array["uuid"], status["job"]
+    shell(guest, "echo max >/sys/block/md0/md/sync_max")
     shell(guest, f'{NATIVE["WAIT"]} && {NATIVE["health"](2)} && sha256sum -c /tmp/payload.sha')
     shell(guest, f'! {helper} apply "$array" primary "$fingerprint" && '
           "umount /srv/revival/data && e2fsck -fn /dev/md0 && mdadm --stop /dev/md0 && "

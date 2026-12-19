@@ -793,7 +793,112 @@ static bool native_array_uuid(const char *path,char uuid[40])
     return scalar(path,"md/uuid",uuid,40) && uuid_text(uuid,false) && strspn(uuid,"0-")!=strlen(uuid);
 }
 
+struct sync_progress {
+    uint64_t completed,total,speed;
+};
+
+struct boot_sync_sample {
+    struct sync_progress progress;
+    char uuid[37];
+};
+
+static bool sync_count(const char *path,uint64_t *completed,uint64_t *total)
+{
+    char text[48];
+    if (!scalar(path,"md/sync_completed",text,sizeof(text)))
+        return false;
+    char *separator=strstr(text," / ");
+    if (!separator)
+        return false;
+    *separator='\0';
+    return uint_value(text,completed) && uint_value(separator+3,total) && *total>0 && *completed<=*total;
+}
+
+static bool md_sync_progress(const char *path,const struct md_array *array,const char *uuid,
+    const char *action,struct sync_progress *progress)
+{
+    if (!uuid || !(equals(action,"resync") || equals(action,"recover")))
+        return false;
+    char current_action[32], current_uuid[40];
+    if (!scalar(path,"md/sync_action",current_action,sizeof(current_action)) || !equals(current_action,action))
+        return false;
+
+    struct sync_progress sample={0};
+    uint64_t start,total;
+    if (sync_count(path,&start,&total)) {
+        uint64_t speed=0, completed,end_total;
+        number(path,"md/sync_speed",&speed);
+        /* Even the combined bandwidth of the supported SATA links is below 4 GiB/s.
+         * Ignore implausible rates, including wraps of the ARM kernel's speed counter. */
+        if (speed>4*1024*1024)
+            speed=0;
+        /* Bound the speed reading by two coherent snapshots of the same counters. */
+        if (sync_count(path,&completed,&end_total) && end_total==total && completed>=start) {
+            char limit[48];
+            uint64_t max;
+            /* A sync_max checkpoint can pause an otherwise active operation. */
+            if (speed && (!scalar(path,"md/sync_max",limit,sizeof(limit)) ||
+                !(equals(limit,"max") || (uint_value(limit,&max) && max>=end_total))))
+                speed=0;
+            sample=(struct sync_progress){completed,total,speed};
+        }
+    }
+
+    dev_t device;
+    uint64_t sequence;
+    if (!scalar(path,"md/sync_action",current_action,sizeof(current_action)) || !equals(current_action,action) ||
+        !native_array_uuid(path,current_uuid) || !equals(current_uuid,uuid) ||
+        !device_id(path,&device) || device!=array->device ||
+        !number(path,"diskseq",&sequence) || sequence!=array->sequence)
+        return false;
+    *progress=sample;
+    return true;
+}
+
+static json_t *sync_percent(const struct sync_progress *progress)
+{
+    if (!progress->total)
+        return json_null();
+    unsigned low=0, high=100;
+    while (low<high) {
+        unsigned middle=(low+high+1)/2;
+        /* Compare against ceil(total * middle / 100) without overflowing. */
+        uint64_t threshold=(progress->total/100)*middle + ((progress->total%100)*middle+99)/100;
+        if (progress->completed>=threshold)
+            low=middle;
+        else
+            high=middle-1;
+    }
+    return json_integer(low);
+}
+
+static json_t *sync_eta(const struct sync_progress *progress)
+{
+    if (!progress->total || progress->completed>=progress->total || !progress->speed)
+        return json_null();
+    /* MD exposes 512-byte sectors and integer KiB/s. Round seconds up. */
+    uint64_t remaining=progress->total-progress->completed;
+    uint64_t kib=remaining/2;
+    uint64_t seconds=kib/progress->speed + (kib%progress->speed!=0 || remaining%2!=0);
+    return json_integer((json_int_t)seconds);
+}
+
 #ifdef STORAGE_FDISK
+static bool canonical_raid_uuid(const char *registered,char uuid[37])
+{
+    if (!registered || !uuid_text(registered,true))
+        return false;
+    unsigned digits=0;
+    for (const char *c=registered;*c;c++) {
+        if (*c==':') continue;
+        if (digits==8 || digits==12 || digits==16 || digits==20) *uuid++='-';
+        *uuid++=*c;
+        digits++;
+    }
+    *uuid='\0';
+    return true;
+}
+
 static bool matching_uuid(const char *actual,const char *expected)
 {
     if (!actual)
@@ -1615,6 +1720,46 @@ static void attach_arrays(json_t *result,const struct inventory *inv)
         json_object_set_new(result,"arrays_truncated",json_true());
 }
 
+static void attach_array_progress(json_t *result,const struct inventory *inv,const struct boot_sync_sample *boot)
+{
+    const size_t flags=JSON_COMPACT|JSON_ENSURE_ASCII;
+    json_t *arrays=json_object_get(result,"arrays"), *row;
+    size_t index, size=0;
+    json_array_foreach(arrays,index,row) {
+        const char *device=field(row,"device"), *uuid=field(row,"uuid"), *action=field(row,"sync_action");
+        if (!device || !begins(device,"/dev/") || !uuid || !(equals(action,"resync") || equals(action,"recover")))
+            continue;
+        for (size_t i=0;i<inv->array_count;i++) {
+            const struct md_array *array=&inv->arrays[i];
+            if (!equals(device+5,array->name))
+                continue;
+            struct sync_progress progress={0};
+            if (equals(action,"resync") && equals(boot[i].uuid,uuid))
+                progress=boot[i].progress;
+            else {
+                char path[64];
+                snprintf(path,sizeof(path),"/sys/block/%s",array->name);
+                if (!md_sync_progress(path,array,uuid,action,&progress))
+                    break;
+            }
+            if (!size) {
+                size=json_dumpb(result,NULL,0,flags);
+                if (!size || size>=LIMIT)
+                    return;
+            }
+            json_t *metrics=json_pack("{s:o,s:o}","percent",sync_percent(&progress),"eta_seconds",sync_eta(&progress));
+            if (!metrics)
+                break;
+            size_t bytes=json_dumpb(metrics,NULL,0,flags)+sizeof(",\"sync_progress\":")-1;
+            if (size+bytes>=LIMIT)
+                json_decref(metrics);
+            else if (json_object_set_new(row,"sync_progress",metrics)==0)
+                size+=bytes;
+            break;
+        }
+    }
+}
+
 #ifdef STORAGE_FDISK
 struct recovery_entry {
     char uuid[37];
@@ -1625,18 +1770,9 @@ struct recovery_entry {
 static void recovery_entry(const struct inventory *inv,struct recovery_entry *entry,
     const char *registered,const char *target,const char *name,const char *level,bool blocked)
 {
-    if (!registered || !uuid_text(registered,true) ||
-        !(equals(level,"raid1") || equals(level,"raid5") || equals(level,"raid6") || equals(level,"raid10")))
+    if (!(equals(level,"raid1") || equals(level,"raid5") || equals(level,"raid6") || equals(level,"raid10")) ||
+        !canonical_raid_uuid(registered,entry->uuid))
         return;
-    char *uuid=entry->uuid;
-    unsigned digits=0;
-    for (const char *c=registered;*c;c++) {
-        if (*c==':') continue;
-        if (digits==8 || digits==12 || digits==16 || digits==20) *uuid++='-';
-        *uuid++=*c;
-        digits++;
-    }
-    *uuid='\0';
     entry->target=target;
     entry->name=name;
     entry->level=level;
@@ -1728,7 +1864,8 @@ static json_t *replacement_candidates(const struct inventory *inv,const struct r
 
 /* Read only the bounded status projection, never the private ownership
  * evidence. No SMART, member metadata or filesystem probes on dashboard polls. */
-static void boot_status(json_t *list,const char *id,const char *name,const char *level)
+static void boot_status(json_t *list,const struct inventory *inv,struct boot_sync_sample *boot,const char *id,
+    const char *name,const char *level,const char *registered)
 {
     static const struct { const char *phase,*message; bool active; } reasons[]={
         {"waiting","RAID completo in sola lettura. Attendo le verifiche di sicurezza.",true},
@@ -1737,7 +1874,7 @@ static void boot_status(json_t *list,const char *id,const char *name,const char 
         {"journal","Ripristino del solo journal ext4 in corso.",true},
         {"mounting","Verifica del volume prima di riattivare i servizi.",true},
         {"services","Volume disponibile. Attendo le protezioni o il riavvio dei servizi configurati.",true},
-        {"complete","Ripristino completato. Volume rimontato.",false},
+        {"complete","Ripristino completato. Il volume è stato rimontato.",false},
         {"readonly","Scrittura non autorizzata. Verifica la policy di avvio in scrittura prima di riavviare.",false},
         {"metadata","Verifica identità, ruoli, geometria e contatori dei membri. Non forzare l’assemblaggio.",false},
         {"topology","Stato del RAID cambiato. Controlla membri e attività MD prima di riprovare.",false},
@@ -1764,29 +1901,71 @@ static void boot_status(json_t *list,const char *id,const char *name,const char 
         const char *message=reasons[i].message;
         if (equals(phase,"missing") && equals(level,"raid0"))
             message="RAID0 richiede tutti i membri originali. Controlla i collegamenti o ripristina dal backup.";
-        json_t *row=json_pack("{s:s,s:s,s:s,s:b}","name",name,"phase",phase,
-            "message",message,"active",reasons[i].active);
-        uint64_t percent;
-        if (suffix && equals(phase,"resync") && uint_value(suffix,&percent) && percent<=100)
-            json_object_set_new(row,"percent",json_integer((json_int_t)percent));
+        char uuid[37];
+        bool have_uuid=canonical_raid_uuid(registered,uuid);
+        bool md_confirmed=false;
+        struct sync_progress progress={0};
+        uint64_t sequence;
+        if (have_uuid && equals(phase,"resync") && suffix && begins(suffix,"generation ") &&
+            uint_value(suffix+sizeof("generation ")-1,&sequence) && sequence>0) {
+            for (size_t j=0;j<inv->array_count;j++) {
+                const struct md_array *array=&inv->arrays[j];
+                if (array->sequence!=sequence || equals(id,"primary")!=equals(array->name,"md0"))
+                    continue;
+                char path[64];
+                snprintf(path,sizeof(path),"/sys/block/%s",array->name);
+                if (md_sync_progress(path,array,uuid,"resync",&progress)) {
+                    md_confirmed=true;
+                    boot[j].progress=progress;
+                    strcpy(boot[j].uuid,uuid);
+                }
+                break;
+            }
+        }
+        if (equals(phase,"resync") && !progress.total)
+            message="Attendo l’avanzamento della risincronizzazione Linux MD.";
+        json_t *row=json_pack("{s:s,s:s,s:s,s:b,s:s,s:o,s:o}","name",name,"phase",phase,
+            "message",message,"active",reasons[i].active,"volume",id,
+            "percent",sync_percent(&progress),"eta_seconds",sync_eta(&progress));
+        if (have_uuid)
+            json_object_set_new(row,"array_uuid",json_string(uuid));
+        if (equals(phase,"resync"))
+            json_object_set_new(row,"md_confirmed",json_boolean(md_confirmed));
         json_array_append_new(list,row);
         return;
     }
 }
 
-static void attach_boot_status(json_t *result,const struct inventory *inv)
+static void attach_boot_status(json_t *result,const struct inventory *inv,struct boot_sync_sample *boot)
 {
+    const size_t flags=JSON_COMPACT|JSON_ENSURE_ASCII;
     json_auto_t *list=json_array();
-    boot_status(list,"primary","Volume dati principale","raid1");
+    boot_status(list,inv,boot,"primary","Volume dati principale","raid1",inv->md_uuid);
     size_t i;
     json_t *volume;
     json_array_foreach(inv->volumes,i,volume)
-        boot_status(list,field(volume,"id"),field(volume,"name"),field(volume,"level"));
+        boot_status(list,inv,boot,field(volume,"id"),field(volume,"name"),field(volume,"level"),
+            field(volume,"array_uuid"));
     if (!json_array_size(list))
         return;
     json_object_set(result,"boot_recovery",list);
-    while (json_array_size(list) && json_dumpb(result,NULL,0,JSON_COMPACT|JSON_ENSURE_ASCII)>=LIMIT)
-        json_array_remove(list,json_array_size(list)-1);
+    /* Preserve stages and volume IDs when the disk inventory fills the response. */
+    if (json_dumpb(result,NULL,0,flags)>=LIMIT) {
+        json_t *row;
+        json_array_foreach(list,i,row) {
+            json_object_del(row,"array_uuid");
+            json_object_del(row,"percent");
+            json_object_del(row,"eta_seconds");
+        }
+    }
+    while (json_array_size(list) && json_dumpb(result,NULL,0,flags)>=LIMIT) {
+        i=json_array_size(list)-1;
+        while (i && json_is_true(json_object_get(json_array_get(list,i),"active")))
+            i--;
+        if (json_is_true(json_object_get(json_array_get(list,i),"active")))
+            i=json_array_size(list)-1;
+        json_array_remove(list,i);
+    }
     if (!json_array_size(list))
         json_object_del(result,"boot_recovery");
 }
@@ -1828,6 +2007,8 @@ static void attach_recoveries(json_t *result,const struct inventory *inv)
 
 static void status_response(const struct inventory *inv)
 {
+    /* Share any cold resync sample with the corresponding inventory generation. */
+    struct boot_sync_sample boot[MAX_ARRAYS]={0};
     json_t *disks=json_array(), *modes=json_array();
     json_auto_t *candidate_sets=json_object();
     /* Keep candidate IDs and at least one selectable partition within the API limit. */
@@ -1896,12 +2077,13 @@ static void status_response(const struct inventory *inv)
             "array_uuid",inv->md_uuid,"filesystem_uuid",inv->fs_uuid,"members",members,
             "integrity_pending",inv->integrity_pending));
     }
-    attach_boot_status(result,inv);
+    attach_boot_status(result,inv,boot);
 #endif
     attach_arrays(result,inv);
 #ifdef STORAGE_FDISK
     attach_recoveries(result,inv);
 #endif
+    attach_array_progress(result,inv,boot);
     finish(OK,result);
 }
 
