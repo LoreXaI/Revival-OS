@@ -1,0 +1,66 @@
+workload	phase_ns	engine	profile	mask_pct	mmio_ns	tail_ns	probe_ns	cpu_first	metric	replicas	valid	r4	c1	c2	c2_minus_c1_min	c2_minus_c1_median	c2_minus_c1_max	c1_c2
+hidden	0	timed	mid	50	0	0	0	0	cpu_ns	1	1	330100	330100	330100	0	0	0	tie
+hidden	0	timed	mid	50	0	0	0	0	rx_p95_ns	1	1	326100	326100	326100	0	0	0	tie
+hidden	0	timed	mid	50	0	0	0	0	app_wait_p95_ns	1	0							abstain
+hidden	0	timed	mid	50	0	0	0	0	sata_p95_ns	1	0							abstain
+hidden	0	timed	mid	50	0	0	0	0	fairness	1	1	1.0	1.0	1.0	0.0	0.0	0.0	tie
+phase	80000	atomic	high	50	0	0	0	0	cpu_ns	1	1	3864076	3864076	3781276	-82800	-82800	-82800	abstain
+phase	80000	atomic	high	50	0	0	0	0	rx_p95_ns	1	1	404020	404020	431030	27010	27010	27010	abstain
+phase	80000	atomic	high	50	0	0	0	0	app_wait_p95_ns	1	1	260660	260660	253760	-6900	-6900	-6900	abstain
+phase	80000	atomic	high	50	0	0	0	0	sata_p95_ns	1	1	184861	184861	177961	-6900	-6900	-6900	abstain
+phase	80000	atomic	high	50	0	0	0	0	fairness	1	1	1.0	1.0	1.0	0.0	0.0	0.0	tie
+phase	80000	atomic	mid	50	0	0	0	0	cpu_ns	1	1	1925421	1925421	1909821	-15600	-15600	-15600	abstain
+phase	80000	atomic	mid	50	0	0	0	0	rx_p95_ns	1	1	306395	306395	313225	6830	6830	6830	abstain
+phase	80000	atomic	mid	50	0	0	0	0	app_wait_p95_ns	1	1	68970	68970	67670	-1300	-1300	-1300	abstain
+phase	80000	atomic	mid	50	0	0	0	0	sata_p95_ns	1	1	61482	61482	60182	-1300	-1300	-1300	abstain
+phase	80000	atomic	mid	50	0	0	0	0	fairness	1	1	1.0	1.0	1.0	0.0	0.0	0.0	tie
+phase	80000	timed	high	50	0	0	0	0	cpu_ns	1	1	3864076	3864076	3781276	-82800	-82800	-82800	abstain
+phase	80000	timed	high	50	0	0	0	0	rx_p95_ns	1	1	404020	404020	431030	27010	27010	27010	abstain
+phase	80000	timed	high	50	0	0	0	0	app_wait_p95_ns	1	1	260660	260660	253760	-6900	-6900	-6900	abstain
+phase	80000	timed	high	50	0	0	0	0	sata_p95_ns	1	1	184861	184861	177961	-6900	-6900	-6900	abstain
+phase	80000	timed	high	50	0	0	0	0	fairness	1	1	1.0	1.0	1.0	0.0	0.0	0.0	tie
+phase	80000	timed	mid	50	0	0	0	0	cpu_ns	1	1	1925421	1925421	1909821	-15600	-15600	-15600	abstain
+phase	80000	timed	mid	50	0	0	0	0	rx_p95_ns	1	1	306395	306395	313225	6830	6830	6830	abstain
+phase	80000	timed	mid	50	0	0	0	0	app_wait_p95_ns	1	1	68970	68970	67670	-1300	-1300	-1300	abstain
+phase	80000	timed	mid	50	0	0	0	0	sata_p95_ns	1	1	61482	61482	60182	-1300	-1300	-1300	abstain
+phase	80000	timed	mid	50	0	0	0	0	fairness	1	1	1.0	1.0	1.0	0.0	0.0	0.0	tie
+phase	320000	atomic	high	50	0	0	0	0	cpu_ns	1	1	3763516	3680716	3777676	96960	96960	96960	abstain
+phase	320000	atomic	high	50	0	0	0	0	rx_p95_ns	1	1	404020	404020	438630	34610	34610	34610	abstain
+phase	320000	atomic	high	50	0	0	0	0	app_wait_p95_ns	1	1	252280	245380	253760	8380	8380	8380	abstain
+phase	320000	atomic	high	50	0	0	0	0	sata_p95_ns	1	1	241211	234311	242691	8380	8380	8380	abstain
+phase	320000	atomic	high	50	0	0	0	0	fairness	1	1	1.0	1.0	1.0	0.0	0.0	0.0	tie
+phase	320000	atomic	mid	50	0	0	0	0	cpu_ns	1	1	1925421	1925421	1909821	-15600	-15600	-15600	abstain
+phase	320000	atomic	mid	50	0	0	0	0	rx_p95_ns	1	1	306395	306395	313225	6830	6830	6830	abstain
+phase	320000	atomic	mid	50	0	0	0	0	app_wait_p95_ns	1	1	96300	96300	95000	-1300	-1300	-1300	abstain
+phase	320000	atomic	mid	50	0	0	0	0	sata_p95_ns	1	1	61482	61482	60182	-1300	-1300	-1300	abstain
+phase	320000	atomic	mid	50	0	0	0	0	fairness	1	1	1.0	1.0	1.0	0.0	0.0	0.0	tie
+phase	320000	timed	high	50	0	0	0	0	cpu_ns	1	1	3763516	3680716	3597916	-82800	-82800	-82800	abstain
+phase	320000	timed	high	50	0	0	0	0	rx_p95_ns	1	1	404020	404020	480480	76460	76460	76460	abstain
+phase	320000	timed	high	50	0	0	0	0	app_wait_p95_ns	1	1	252280	245380	238480	-6900	-6900	-6900	abstain
+phase	320000	timed	high	50	0	0	0	0	sata_p95_ns	1	1	241211	234311	227411	-6900	-6900	-6900	abstain
+phase	320000	timed	high	50	0	0	0	0	fairness	1	1	1.0	1.0	1.0	0.0	0.0	0.0	tie
+phase	320000	timed	mid	50	0	0	0	0	cpu_ns	1	1	1925421	1925421	1909821	-15600	-15600	-15600	abstain
+phase	320000	timed	mid	50	0	0	0	0	rx_p95_ns	1	1	306395	306395	313225	6830	6830	6830	abstain
+phase	320000	timed	mid	50	0	0	0	0	app_wait_p95_ns	1	1	96300	96300	95000	-1300	-1300	-1300	abstain
+phase	320000	timed	mid	50	0	0	0	0	sata_p95_ns	1	1	61482	61482	60182	-1300	-1300	-1300	abstain
+phase	320000	timed	mid	50	0	0	0	0	fairness	1	1	1.0	1.0	1.0	0.0	0.0	0.0	tie
+shift	2000	atomic	mid	50	0	0	0	0	cpu_ns	1	1	38991	38991	38991	0	0	0	tie
+shift	2000	atomic	mid	50	0	0	0	0	rx_p95_ns	1	0							abstain
+shift	2000	atomic	mid	50	0	0	0	0	app_wait_p95_ns	1	1	21750	21750	21750	0	0	0	tie
+shift	2000	atomic	mid	50	0	0	0	0	sata_p95_ns	1	1	22750	22750	22750	0	0	0	tie
+shift	2000	atomic	mid	50	0	0	0	0	fairness	1	1	1.0	1.0	1.0	0.0	0.0	0.0	tie
+shift	2000	timed	mid	50	0	0	0	0	cpu_ns	1	1	38991	38991	38991	0	0	0	tie
+shift	2000	timed	mid	50	0	0	0	0	rx_p95_ns	1	0							abstain
+shift	2000	timed	mid	50	0	0	0	0	app_wait_p95_ns	1	1	21750	21750	21750	0	0	0	tie
+shift	2000	timed	mid	50	0	0	0	0	sata_p95_ns	1	1	22750	22750	22750	0	0	0	tie
+shift	2000	timed	mid	50	0	0	0	0	fairness	1	1	1.0	1.0	1.0	0.0	0.0	0.0	tie
+shift	60000	atomic	mid	50	0	0	0	0	cpu_ns	1	1	38991	38991	38991	0	0	0	tie
+shift	60000	atomic	mid	50	0	0	0	0	rx_p95_ns	1	0							abstain
+shift	60000	atomic	mid	50	0	0	0	0	app_wait_p95_ns	1	1	15510	15510	15510	0	0	0	tie
+shift	60000	atomic	mid	50	0	0	0	0	sata_p95_ns	1	1	9240	9240	9240	0	0	0	tie
+shift	60000	atomic	mid	50	0	0	0	0	fairness	1	1	1.0	1.0	1.0	0.0	0.0	0.0	tie
+shift	60000	timed	mid	50	0	0	0	0	cpu_ns	1	1	38991	38991	38991	0	0	0	tie
+shift	60000	timed	mid	50	0	0	0	0	rx_p95_ns	1	0							abstain
+shift	60000	timed	mid	50	0	0	0	0	app_wait_p95_ns	1	1	15510	15510	15510	0	0	0	tie
+shift	60000	timed	mid	50	0	0	0	0	sata_p95_ns	1	1	9240	9240	9240	0	0	0	tie
+shift	60000	timed	mid	50	0	0	0	0	fairness	1	1	1.0	1.0	1.0	0.0	0.0	0.0	tie

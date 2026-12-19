@@ -1,0 +1,219 @@
+{
+  "commit": "1b7533208bc9498c16ecc1eca9234e6cd9d28187",
+  "historic": {
+    "clear_ok": 448,
+    "clear_pending": 32,
+    "preserve_ok": 480
+  },
+  "path": "docs/evidence/v1.91-rc1/sata-mv/k5/results.json",
+  "profiles": [
+    {
+      "hosts": [
+        {
+          "active_ports": [
+            0,
+            1
+          ],
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_linux": null,
+          "metrics": {
+            "actions": 64,
+            "issued": 128,
+            "per_port": [
+              {
+                "completed": 64,
+                "port": 0
+              },
+              {
+                "completed": 64,
+                "port": 1
+              }
+            ],
+            "reads": 512,
+            "retired": 128,
+            "writes": 320
+          },
+          "missing_reason": "physical mapping and Linux vector unobserved",
+          "ncq_limit": 31,
+          "orion_hwirq": 9,
+          "path": "PCIe_INTx",
+          "physical_mapping": null,
+          "ports": 4,
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "active_ports": null,
+          "binding": "unbound",
+          "controller_id": "soc_kirkwood",
+          "irq_linux": null,
+          "metrics": null,
+          "missing_reason": "unbound controller, no measurements",
+          "ncq_limit": null,
+          "orion_hwirq": 21,
+          "path": "SoC",
+          "physical_mapping": null,
+          "ports": 2,
+          "sata_count": null,
+          "sata_usec": null
+        }
+      ],
+      "order": [
+        9
+      ],
+      "profile": "r4_unbound",
+      "rounds": 64,
+      "snapshots": 64
+    },
+    {
+      "hosts": [
+        {
+          "active_ports": [
+            0,
+            1
+          ],
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_linux": null,
+          "metrics": {
+            "actions": 64,
+            "issued": 128,
+            "per_port": [
+              {
+                "completed": 64,
+                "port": 0
+              },
+              {
+                "completed": 64,
+                "port": 1
+              }
+            ],
+            "reads": 512,
+            "retired": 128,
+            "writes": 320
+          },
+          "missing_reason": "physical mapping and Linux vector unobserved",
+          "ncq_limit": 31,
+          "orion_hwirq": 9,
+          "path": "PCIe_INTx",
+          "physical_mapping": null,
+          "ports": 4,
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "active_ports": [],
+          "binding": "bound",
+          "controller_id": "soc_kirkwood",
+          "irq_linux": null,
+          "metrics": {
+            "actions": 0,
+            "issued": 0,
+            "per_port": [],
+            "reads": 0,
+            "retired": 0,
+            "writes": 0
+          },
+          "missing_reason": "physical mapping and Linux vector unobserved, no drive to negotiate NCQ",
+          "ncq_limit": null,
+          "orion_hwirq": 21,
+          "path": "SoC",
+          "physical_mapping": null,
+          "ports": 2,
+          "sata_count": 0,
+          "sata_usec": 0
+        }
+      ],
+      "order": [
+        9
+      ],
+      "profile": "sata01_empty",
+      "rounds": 64,
+      "snapshots": 64
+    },
+    {
+      "hosts": [
+        {
+          "active_ports": [
+            0,
+            1
+          ],
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_linux": null,
+          "metrics": {
+            "actions": 64,
+            "issued": 128,
+            "per_port": [
+              {
+                "completed": 64,
+                "port": 0
+              },
+              {
+                "completed": 64,
+                "port": 1
+              }
+            ],
+            "reads": 512,
+            "retired": 128,
+            "writes": 320
+          },
+          "missing_reason": "physical mapping and Linux vector unobserved",
+          "ncq_limit": 31,
+          "orion_hwirq": 9,
+          "path": "PCIe_INTx",
+          "physical_mapping": null,
+          "ports": 4,
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "active_ports": [
+            0,
+            1
+          ],
+          "binding": "bound",
+          "controller_id": "soc_kirkwood",
+          "irq_linux": null,
+          "metrics": {
+            "actions": 64,
+            "issued": 128,
+            "per_port": [
+              {
+                "completed": 64,
+                "port": 0
+              },
+              {
+                "completed": 64,
+                "port": 1
+              }
+            ],
+            "reads": 512,
+            "retired": 128,
+            "writes": 320
+          },
+          "missing_reason": "physical mapping and Linux vector unobserved",
+          "ncq_limit": 31,
+          "orion_hwirq": 21,
+          "path": "SoC",
+          "physical_mapping": null,
+          "ports": 2,
+          "sata_count": 0,
+          "sata_usec": 0
+        }
+      ],
+      "order": [
+        21,
+        9
+      ],
+      "profile": "sata01_active",
+      "rounds": 64,
+      "snapshots": 64
+    }
+  ],
+  "sha256": "2a17ab985586b846e0edba99a45edffbb7c99fb37cb5c5377fc3f079e29fce6d",
+  "shortest_responses": 2,
+  "source_kind": "simulated",
+  "verified_sources": 9
+}

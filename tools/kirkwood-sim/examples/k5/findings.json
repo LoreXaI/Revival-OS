@@ -1,0 +1,1226 @@
+{
+  "backlog": {
+    "censored-c1": [
+      {
+        "pending_rx": 1,
+        "polls": 3,
+        "rx_p95_ns": null,
+        "seed": 17,
+        "status": "timeout"
+      },
+      {
+        "pending_rx": 1,
+        "polls": 3,
+        "rx_p95_ns": null,
+        "seed": 47,
+        "status": "timeout"
+      },
+      {
+        "pending_rx": 1,
+        "polls": 3,
+        "rx_p95_ns": null,
+        "seed": 83,
+        "status": "timeout"
+      }
+    ],
+    "censored-c2": [
+      {
+        "pending_rx": 1,
+        "polls": 3,
+        "rx_p95_ns": null,
+        "seed": 17,
+        "status": "timeout"
+      },
+      {
+        "pending_rx": 1,
+        "polls": 3,
+        "rx_p95_ns": null,
+        "seed": 47,
+        "status": "timeout"
+      },
+      {
+        "pending_rx": 1,
+        "polls": 3,
+        "rx_p95_ns": null,
+        "seed": 83,
+        "status": "timeout"
+      }
+    ],
+    "censored-r4": [
+      {
+        "pending_rx": 1,
+        "polls": 3,
+        "rx_p95_ns": null,
+        "seed": 17,
+        "status": "timeout"
+      },
+      {
+        "pending_rx": 1,
+        "polls": 3,
+        "rx_p95_ns": null,
+        "seed": 47,
+        "status": "timeout"
+      },
+      {
+        "pending_rx": 1,
+        "polls": 3,
+        "rx_p95_ns": null,
+        "seed": 83,
+        "status": "timeout"
+      }
+    ],
+    "hidden-c1": [
+      {
+        "pending_rx": 0,
+        "polls": 14,
+        "rx_p95_ns": 326100,
+        "seed": 17,
+        "status": "success"
+      },
+      {
+        "pending_rx": 0,
+        "polls": 14,
+        "rx_p95_ns": 326100,
+        "seed": 47,
+        "status": "success"
+      },
+      {
+        "pending_rx": 0,
+        "polls": 14,
+        "rx_p95_ns": 326100,
+        "seed": 83,
+        "status": "success"
+      }
+    ],
+    "hidden-c2": [
+      {
+        "pending_rx": 0,
+        "polls": 14,
+        "rx_p95_ns": 326100,
+        "seed": 17,
+        "status": "success"
+      },
+      {
+        "pending_rx": 0,
+        "polls": 14,
+        "rx_p95_ns": 326100,
+        "seed": 47,
+        "status": "success"
+      },
+      {
+        "pending_rx": 0,
+        "polls": 14,
+        "rx_p95_ns": 326100,
+        "seed": 83,
+        "status": "success"
+      }
+    ],
+    "hidden-r4": [
+      {
+        "pending_rx": 0,
+        "polls": 14,
+        "rx_p95_ns": 326100,
+        "seed": 17,
+        "status": "success"
+      },
+      {
+        "pending_rx": 0,
+        "polls": 14,
+        "rx_p95_ns": 326100,
+        "seed": 47,
+        "status": "success"
+      },
+      {
+        "pending_rx": 0,
+        "polls": 14,
+        "rx_p95_ns": 326100,
+        "seed": 83,
+        "status": "success"
+      }
+    ]
+  },
+  "contrast": {
+    "atomic-high-320000": {
+      "c1": {
+        "app_wait_p95_ns": {
+          "high": 245380,
+          "low": 245380,
+          "median": 245380,
+          "n": 3
+        },
+        "cpu_ns": {
+          "high": 3680716,
+          "low": 3664416,
+          "median": 3664416,
+          "n": 3
+        },
+        "irq_eth": {
+          "high": 12,
+          "low": 12,
+          "median": 12,
+          "n": 3
+        },
+        "polls": {
+          "high": 24,
+          "low": 24,
+          "median": 24,
+          "n": 3
+        },
+        "rx_p95_ns": {
+          "high": 404020,
+          "low": 404020,
+          "median": 404020,
+          "n": 3
+        }
+      },
+      "c2": {
+        "app_wait_p95_ns": {
+          "high": 253760,
+          "low": 253760,
+          "median": 253760,
+          "n": 3
+        },
+        "cpu_ns": {
+          "high": 3777676,
+          "low": 3761376,
+          "median": 3764976,
+          "n": 3
+        },
+        "irq_eth": {
+          "high": 24,
+          "low": 24,
+          "median": 24,
+          "n": 3
+        },
+        "polls": {
+          "high": 24,
+          "low": 24,
+          "median": 24,
+          "n": 3
+        },
+        "rx_p95_ns": {
+          "high": 438630,
+          "low": 438630,
+          "median": 438630,
+          "n": 3
+        }
+      },
+      "r4": {
+        "app_wait_p95_ns": {
+          "high": 252280,
+          "low": 252280,
+          "median": 252280,
+          "n": 3
+        },
+        "cpu_ns": {
+          "high": 3763516,
+          "low": 3747216,
+          "median": 3747216,
+          "n": 3
+        },
+        "irq_eth": {
+          "high": 12,
+          "low": 12,
+          "median": 12,
+          "n": 3
+        },
+        "polls": {
+          "high": 36,
+          "low": 36,
+          "median": 36,
+          "n": 3
+        },
+        "rx_p95_ns": {
+          "high": 404020,
+          "low": 404020,
+          "median": 404020,
+          "n": 3
+        }
+      }
+    },
+    "atomic-high-80000": {
+      "c1": {
+        "app_wait_p95_ns": {
+          "high": 260660,
+          "low": 260660,
+          "median": 260660,
+          "n": 3
+        },
+        "cpu_ns": {
+          "high": 3864076,
+          "low": 3847776,
+          "median": 3847776,
+          "n": 3
+        },
+        "irq_eth": {
+          "high": 24,
+          "low": 24,
+          "median": 24,
+          "n": 3
+        },
+        "polls": {
+          "high": 36,
+          "low": 36,
+          "median": 36,
+          "n": 3
+        },
+        "rx_p95_ns": {
+          "high": 404020,
+          "low": 404020,
+          "median": 404020,
+          "n": 3
+        }
+      },
+      "c2": {
+        "app_wait_p95_ns": {
+          "high": 253760,
+          "low": 253760,
+          "median": 253760,
+          "n": 3
+        },
+        "cpu_ns": {
+          "high": 3781276,
+          "low": 3764976,
+          "median": 3764976,
+          "n": 3
+        },
+        "irq_eth": {
+          "high": 24,
+          "low": 24,
+          "median": 24,
+          "n": 3
+        },
+        "polls": {
+          "high": 24,
+          "low": 24,
+          "median": 24,
+          "n": 3
+        },
+        "rx_p95_ns": {
+          "high": 431030,
+          "low": 431030,
+          "median": 431030,
+          "n": 3
+        }
+      },
+      "r4": {
+        "app_wait_p95_ns": {
+          "high": 260660,
+          "low": 260660,
+          "median": 260660,
+          "n": 3
+        },
+        "cpu_ns": {
+          "high": 3864076,
+          "low": 3847776,
+          "median": 3847776,
+          "n": 3
+        },
+        "irq_eth": {
+          "high": 24,
+          "low": 24,
+          "median": 24,
+          "n": 3
+        },
+        "polls": {
+          "high": 36,
+          "low": 36,
+          "median": 36,
+          "n": 3
+        },
+        "rx_p95_ns": {
+          "high": 404020,
+          "low": 404020,
+          "median": 404020,
+          "n": 3
+        }
+      }
+    },
+    "atomic-mid-320000": {
+      "c1": {
+        "app_wait_p95_ns": {
+          "high": 96300,
+          "low": 96300,
+          "median": 96300,
+          "n": 3
+        },
+        "cpu_ns": {
+          "high": 1925421,
+          "low": 1925421,
+          "median": 1925421,
+          "n": 3
+        },
+        "irq_eth": {
+          "high": 24,
+          "low": 24,
+          "median": 24,
+          "n": 3
+        },
+        "polls": {
+          "high": 36,
+          "low": 36,
+          "median": 36,
+          "n": 3
+        },
+        "rx_p95_ns": {
+          "high": 309640,
+          "low": 306395,
+          "median": 309640,
+          "n": 3
+        }
+      },
+      "c2": {
+        "app_wait_p95_ns": {
+          "high": 95000,
+          "low": 95000,
+          "median": 95000,
+          "n": 3
+        },
+        "cpu_ns": {
+          "high": 1909821,
+          "low": 1909821,
+          "median": 1909821,
+          "n": 3
+        },
+        "irq_eth": {
+          "high": 24,
+          "low": 24,
+          "median": 24,
+          "n": 3
+        },
+        "polls": {
+          "high": 24,
+          "low": 24,
+          "median": 24,
+          "n": 3
+        },
+        "rx_p95_ns": {
+          "high": 316470,
+          "low": 313225,
+          "median": 316470,
+          "n": 3
+        }
+      },
+      "r4": {
+        "app_wait_p95_ns": {
+          "high": 96300,
+          "low": 96300,
+          "median": 96300,
+          "n": 3
+        },
+        "cpu_ns": {
+          "high": 1925421,
+          "low": 1925421,
+          "median": 1925421,
+          "n": 3
+        },
+        "irq_eth": {
+          "high": 24,
+          "low": 24,
+          "median": 24,
+          "n": 3
+        },
+        "polls": {
+          "high": 36,
+          "low": 36,
+          "median": 36,
+          "n": 3
+        },
+        "rx_p95_ns": {
+          "high": 309640,
+          "low": 306395,
+          "median": 309640,
+          "n": 3
+        }
+      }
+    },
+    "atomic-mid-80000": {
+      "c1": {
+        "app_wait_p95_ns": {
+          "high": 68970,
+          "low": 68970,
+          "median": 68970,
+          "n": 3
+        },
+        "cpu_ns": {
+          "high": 1925421,
+          "low": 1925421,
+          "median": 1925421,
+          "n": 3
+        },
+        "irq_eth": {
+          "high": 24,
+          "low": 24,
+          "median": 24,
+          "n": 3
+        },
+        "polls": {
+          "high": 36,
+          "low": 36,
+          "median": 36,
+          "n": 3
+        },
+        "rx_p95_ns": {
+          "high": 309640,
+          "low": 306395,
+          "median": 309640,
+          "n": 3
+        }
+      },
+      "c2": {
+        "app_wait_p95_ns": {
+          "high": 67670,
+          "low": 67670,
+          "median": 67670,
+          "n": 3
+        },
+        "cpu_ns": {
+          "high": 1909821,
+          "low": 1909821,
+          "median": 1909821,
+          "n": 3
+        },
+        "irq_eth": {
+          "high": 24,
+          "low": 24,
+          "median": 24,
+          "n": 3
+        },
+        "polls": {
+          "high": 24,
+          "low": 24,
+          "median": 24,
+          "n": 3
+        },
+        "rx_p95_ns": {
+          "high": 316470,
+          "low": 313225,
+          "median": 316470,
+          "n": 3
+        }
+      },
+      "r4": {
+        "app_wait_p95_ns": {
+          "high": 68970,
+          "low": 68970,
+          "median": 68970,
+          "n": 3
+        },
+        "cpu_ns": {
+          "high": 1925421,
+          "low": 1925421,
+          "median": 1925421,
+          "n": 3
+        },
+        "irq_eth": {
+          "high": 24,
+          "low": 24,
+          "median": 24,
+          "n": 3
+        },
+        "polls": {
+          "high": 36,
+          "low": 36,
+          "median": 36,
+          "n": 3
+        },
+        "rx_p95_ns": {
+          "high": 309640,
+          "low": 306395,
+          "median": 309640,
+          "n": 3
+        }
+      }
+    },
+    "timed-high-320000": {
+      "c1": {
+        "app_wait_p95_ns": {
+          "high": 245380,
+          "low": 245380,
+          "median": 245380,
+          "n": 3
+        },
+        "cpu_ns": {
+          "high": 3680716,
+          "low": 3664416,
+          "median": 3664416,
+          "n": 3
+        },
+        "irq_eth": {
+          "high": 12,
+          "low": 12,
+          "median": 12,
+          "n": 3
+        },
+        "polls": {
+          "high": 24,
+          "low": 24,
+          "median": 24,
+          "n": 3
+        },
+        "rx_p95_ns": {
+          "high": 404020,
+          "low": 404020,
+          "median": 404020,
+          "n": 3
+        }
+      },
+      "c2": {
+        "app_wait_p95_ns": {
+          "high": 238480,
+          "low": 238480,
+          "median": 238480,
+          "n": 3
+        },
+        "cpu_ns": {
+          "high": 3597916,
+          "low": 3581616,
+          "median": 3581616,
+          "n": 3
+        },
+        "irq_eth": {
+          "high": 12,
+          "low": 12,
+          "median": 12,
+          "n": 3
+        },
+        "polls": {
+          "high": 12,
+          "low": 12,
+          "median": 12,
+          "n": 3
+        },
+        "rx_p95_ns": {
+          "high": 480480,
+          "low": 480480,
+          "median": 480480,
+          "n": 3
+        }
+      },
+      "r4": {
+        "app_wait_p95_ns": {
+          "high": 252280,
+          "low": 252280,
+          "median": 252280,
+          "n": 3
+        },
+        "cpu_ns": {
+          "high": 3763516,
+          "low": 3747216,
+          "median": 3747216,
+          "n": 3
+        },
+        "irq_eth": {
+          "high": 12,
+          "low": 12,
+          "median": 12,
+          "n": 3
+        },
+        "polls": {
+          "high": 36,
+          "low": 36,
+          "median": 36,
+          "n": 3
+        },
+        "rx_p95_ns": {
+          "high": 404020,
+          "low": 404020,
+          "median": 404020,
+          "n": 3
+        }
+      }
+    },
+    "timed-high-80000": {
+      "c1": {
+        "app_wait_p95_ns": {
+          "high": 260660,
+          "low": 260660,
+          "median": 260660,
+          "n": 3
+        },
+        "cpu_ns": {
+          "high": 3864076,
+          "low": 3847776,
+          "median": 3847776,
+          "n": 3
+        },
+        "irq_eth": {
+          "high": 24,
+          "low": 24,
+          "median": 24,
+          "n": 3
+        },
+        "polls": {
+          "high": 36,
+          "low": 36,
+          "median": 36,
+          "n": 3
+        },
+        "rx_p95_ns": {
+          "high": 404020,
+          "low": 404020,
+          "median": 404020,
+          "n": 3
+        }
+      },
+      "c2": {
+        "app_wait_p95_ns": {
+          "high": 253760,
+          "low": 253760,
+          "median": 253760,
+          "n": 3
+        },
+        "cpu_ns": {
+          "high": 3781276,
+          "low": 3764976,
+          "median": 3764976,
+          "n": 3
+        },
+        "irq_eth": {
+          "high": 24,
+          "low": 24,
+          "median": 24,
+          "n": 3
+        },
+        "polls": {
+          "high": 24,
+          "low": 24,
+          "median": 24,
+          "n": 3
+        },
+        "rx_p95_ns": {
+          "high": 431030,
+          "low": 431030,
+          "median": 431030,
+          "n": 3
+        }
+      },
+      "r4": {
+        "app_wait_p95_ns": {
+          "high": 260660,
+          "low": 260660,
+          "median": 260660,
+          "n": 3
+        },
+        "cpu_ns": {
+          "high": 3864076,
+          "low": 3847776,
+          "median": 3847776,
+          "n": 3
+        },
+        "irq_eth": {
+          "high": 24,
+          "low": 24,
+          "median": 24,
+          "n": 3
+        },
+        "polls": {
+          "high": 36,
+          "low": 36,
+          "median": 36,
+          "n": 3
+        },
+        "rx_p95_ns": {
+          "high": 404020,
+          "low": 404020,
+          "median": 404020,
+          "n": 3
+        }
+      }
+    },
+    "timed-mid-320000": {
+      "c1": {
+        "app_wait_p95_ns": {
+          "high": 96300,
+          "low": 96300,
+          "median": 96300,
+          "n": 3
+        },
+        "cpu_ns": {
+          "high": 1925421,
+          "low": 1925421,
+          "median": 1925421,
+          "n": 3
+        },
+        "irq_eth": {
+          "high": 24,
+          "low": 24,
+          "median": 24,
+          "n": 3
+        },
+        "polls": {
+          "high": 36,
+          "low": 36,
+          "median": 36,
+          "n": 3
+        },
+        "rx_p95_ns": {
+          "high": 309640,
+          "low": 306395,
+          "median": 309640,
+          "n": 3
+        }
+      },
+      "c2": {
+        "app_wait_p95_ns": {
+          "high": 95000,
+          "low": 95000,
+          "median": 95000,
+          "n": 3
+        },
+        "cpu_ns": {
+          "high": 1909821,
+          "low": 1909821,
+          "median": 1909821,
+          "n": 3
+        },
+        "irq_eth": {
+          "high": 24,
+          "low": 24,
+          "median": 24,
+          "n": 3
+        },
+        "polls": {
+          "high": 24,
+          "low": 24,
+          "median": 24,
+          "n": 3
+        },
+        "rx_p95_ns": {
+          "high": 316470,
+          "low": 313225,
+          "median": 316470,
+          "n": 3
+        }
+      },
+      "r4": {
+        "app_wait_p95_ns": {
+          "high": 96300,
+          "low": 96300,
+          "median": 96300,
+          "n": 3
+        },
+        "cpu_ns": {
+          "high": 1925421,
+          "low": 1925421,
+          "median": 1925421,
+          "n": 3
+        },
+        "irq_eth": {
+          "high": 24,
+          "low": 24,
+          "median": 24,
+          "n": 3
+        },
+        "polls": {
+          "high": 36,
+          "low": 36,
+          "median": 36,
+          "n": 3
+        },
+        "rx_p95_ns": {
+          "high": 309640,
+          "low": 306395,
+          "median": 309640,
+          "n": 3
+        }
+      }
+    },
+    "timed-mid-80000": {
+      "c1": {
+        "app_wait_p95_ns": {
+          "high": 68970,
+          "low": 68970,
+          "median": 68970,
+          "n": 3
+        },
+        "cpu_ns": {
+          "high": 1925421,
+          "low": 1925421,
+          "median": 1925421,
+          "n": 3
+        },
+        "irq_eth": {
+          "high": 24,
+          "low": 24,
+          "median": 24,
+          "n": 3
+        },
+        "polls": {
+          "high": 36,
+          "low": 36,
+          "median": 36,
+          "n": 3
+        },
+        "rx_p95_ns": {
+          "high": 309640,
+          "low": 306395,
+          "median": 309640,
+          "n": 3
+        }
+      },
+      "c2": {
+        "app_wait_p95_ns": {
+          "high": 67670,
+          "low": 67670,
+          "median": 67670,
+          "n": 3
+        },
+        "cpu_ns": {
+          "high": 1909821,
+          "low": 1909821,
+          "median": 1909821,
+          "n": 3
+        },
+        "irq_eth": {
+          "high": 24,
+          "low": 24,
+          "median": 24,
+          "n": 3
+        },
+        "polls": {
+          "high": 24,
+          "low": 24,
+          "median": 24,
+          "n": 3
+        },
+        "rx_p95_ns": {
+          "high": 316470,
+          "low": 313225,
+          "median": 316470,
+          "n": 3
+        }
+      },
+      "r4": {
+        "app_wait_p95_ns": {
+          "high": 68970,
+          "low": 68970,
+          "median": 68970,
+          "n": 3
+        },
+        "cpu_ns": {
+          "high": 1925421,
+          "low": 1925421,
+          "median": 1925421,
+          "n": 3
+        },
+        "irq_eth": {
+          "high": 24,
+          "low": 24,
+          "median": 24,
+          "n": 3
+        },
+        "polls": {
+          "high": 36,
+          "low": 36,
+          "median": 36,
+          "n": 3
+        },
+        "rx_p95_ns": {
+          "high": 309640,
+          "low": 306395,
+          "median": 309640,
+          "n": 3
+        }
+      }
+    }
+  },
+  "edge_first": {
+    "complete_request_ns": 474026,
+    "complete_result": true,
+    "cpu_ns": 193280,
+    "decision_id": "d0",
+    "entry_ns": 263876,
+    "exit_ns": 474806,
+    "ext_ns": [
+      406926
+    ],
+    "irq_overlap_ns": 17650,
+    "last_main_to_write_ns": 1340,
+    "main_ns": [
+      405976,
+      473076
+    ],
+    "no_write": null,
+    "rearm_ns": 474416,
+    "run_id": "87f7cdbfc75d752b26e1e4347ff87f818727694c521822c7679d1e96a57a829e",
+    "work": {
+      "attempts": 40,
+      "refill": 40,
+      "rx": 40,
+      "tx": 63
+    }
+  },
+  "pareto_eligible": 410,
+  "phase_ns_sweep": {
+    "high": [
+      [
+        386000,
+        -82800,
+        -82800,
+        -82800,
+        "c2"
+      ],
+      [
+        388000,
+        -82800,
+        -82800,
+        -82800,
+        "c2"
+      ],
+      [
+        390000,
+        -82800,
+        -82800,
+        -82800,
+        "c2"
+      ],
+      [
+        392000,
+        -82800,
+        -82800,
+        -82800,
+        "c2"
+      ],
+      [
+        394000,
+        -82800,
+        -82800,
+        -82800,
+        "c2"
+      ],
+      [
+        396000,
+        -82800,
+        -82800,
+        -82800,
+        "c2"
+      ],
+      [
+        398000,
+        -82800,
+        -67520,
+        -52240,
+        "c2"
+      ],
+      [
+        400000,
+        -21680,
+        -21680,
+        8880,
+        "abstain"
+      ],
+      [
+        402000,
+        39440,
+        39440,
+        39440,
+        "c1"
+      ],
+      [
+        404000,
+        24160,
+        39440,
+        39440,
+        "c1"
+      ],
+      [
+        406000,
+        -6400,
+        -6400,
+        -6400,
+        "abstain"
+      ],
+      [
+        408000,
+        -67520,
+        -67520,
+        -21680,
+        "abstain"
+      ],
+      [
+        410000,
+        -82800,
+        -82800,
+        -82800,
+        "c2"
+      ],
+      [
+        412000,
+        -82800,
+        -82800,
+        -82800,
+        "c2"
+      ],
+      [
+        414000,
+        -82800,
+        -82800,
+        -82800,
+        "c2"
+      ],
+      [
+        416000,
+        -82800,
+        -67520,
+        -36960,
+        "c2"
+      ]
+    ],
+    "mid": [
+      [
+        292000,
+        -15600,
+        -15600,
+        -15600,
+        "c2"
+      ],
+      [
+        294000,
+        -15600,
+        -15600,
+        -15600,
+        "c2"
+      ],
+      [
+        296000,
+        -15600,
+        -15600,
+        -15600,
+        "c2"
+      ],
+      [
+        298000,
+        -15600,
+        -15600,
+        -15600,
+        "c2"
+      ],
+      [
+        300000,
+        -15600,
+        -15600,
+        -15600,
+        "c2"
+      ],
+      [
+        302000,
+        -15600,
+        -15600,
+        -6760,
+        "c2"
+      ],
+      [
+        304000,
+        -11180,
+        -2340,
+        2080,
+        "abstain"
+      ],
+      [
+        306000,
+        -11180,
+        -6760,
+        2080,
+        "abstain"
+      ],
+      [
+        308000,
+        -15600,
+        -15600,
+        -15600,
+        "c2"
+      ],
+      [
+        310000,
+        -15600,
+        -15600,
+        -15600,
+        "c2"
+      ],
+      [
+        312000,
+        -15600,
+        -15600,
+        -6760,
+        "c2"
+      ],
+      [
+        314000,
+        -15600,
+        -15600,
+        -15600,
+        "c2"
+      ],
+      [
+        316000,
+        -15600,
+        -15600,
+        -11180,
+        "c2"
+      ],
+      [
+        318000,
+        -15600,
+        -15600,
+        -15600,
+        "c2"
+      ],
+      [
+        322000,
+        -15600,
+        -15600,
+        -15600,
+        "c2"
+      ]
+    ]
+  },
+  "shifts": {
+    "atomic": {
+      "app_wait_ns": {
+        "high": 21750,
+        "low": 15510,
+        "median": 21750,
+        "n": 31
+      },
+      "cpu_ns": {
+        "high": 38991,
+        "low": 38991,
+        "median": 38991,
+        "n": 31
+      },
+      "delta_2000_60000_ns": 6240
+    },
+    "timed": {
+      "app_wait_ns": {
+        "high": 21750,
+        "low": 15510,
+        "median": 21750,
+        "n": 31
+      },
+      "cpu_ns": {
+        "high": 38991,
+        "low": 38991,
+        "median": 38991,
+        "n": 31
+      },
+      "delta_2000_60000_ns": 6240
+    }
+  },
+  "sources": {
+    "physical": 99,
+    "simulated": 771
+  },
+  "status": {
+    "error": 9,
+    "success": 753,
+    "timeout": 9
+  },
+  "verdict": {
+    "abstain": 371,
+    "dominated": 116,
+    "exclude": 204,
+    "preferred": 17,
+    "tie": 63
+  }
+}
