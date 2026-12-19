@@ -4,6 +4,16 @@
 
 Il TS-419P+ dispone di due controller SATA. Sulla r4 osservata, **tutte e quattro le porte ATA registrate appartengono al Marvell 88SX7042 PCIe**. Il controller integrato nel Kirkwood non ha completato l’inizializzazione.
 
+## Fase 3 · simulare gli interrupt e le code SATA
+
+Il ramo SATA contiene un banco autonomo per il PC. Abbiamo adattato il modello Orion di Ethernet e aggiunto la gestione del ponte PCIe, degli anelli EDMA e dei completamenti NCQ. Il 7042 passa attraverso INTx e l’ingresso Orion 9. Il SATA integrato usa l’ingresso 21 direttamente. La seconda configurazione è simulata in attesa della verifica fisica.
+
+**La coalescenza resta a 0/0.** In 104 dei 192 confronti con il controllo diminuiscono le chiamate al gestore IRQ. In tutti e 104 aumenta anche il p99 simulato fra richiesta e completamento. Il banco non misura i cicli CPU del NAS. Il tempo eventualmente recuperato dal processore potrebbe cambiare il risultato fisico.
+
+Una prova su due porte ha evidenziato un’incertezza precisa. Se un completamento arriva mentre il driver conferma un interrupt precedente, il controller deve conservarne la segnalazione o generare un altro risveglio. In una delle due ipotesi provate, 32 sequenze su 480 lasciano una richiesta in sospeso. Nell’altra, tutte le 480 sequenze avanzano. Le due ipotesi descrivono lo stesso codice Linux con regole hardware diverse. Sul NAS non è stato osservato questo stallo.
+
+[Rapporto della fase 3](https://github.com/LoreXaI/Revival-OS/blob/8192ebe27ffa14f9c86c1f30c0051d4f20ccc517/docs/evidence/v1.91-rc1/sata-mv/phase3.md) · [Simulatore e test riproducibili](https://github.com/LoreXaI/Revival-OS/blob/8192ebe27ffa14f9c86c1f30c0051d4f20ccc517/docs/evidence/v1.91-rc1/sata-mv/sim/README.md) · [Confronti con Linux](https://github.com/LoreXaI/Revival-OS/blob/8192ebe27ffa14f9c86c1f30c0051d4f20ccc517/docs/evidence/v1.91-rc1/sata-mv/sim/oracle.md) · [Risultati completi](https://github.com/LoreXaI/Revival-OS/blob/8192ebe27ffa14f9c86c1f30c0051d4f20ccc517/docs/evidence/v1.91-rc1/sata-mv/sim/results.tsv) · [Workaround del 7042](https://github.com/LoreXaI/Revival-OS/blob/8192ebe27ffa14f9c86c1f30c0051d4f20ccc517/docs/evidence/v1.91-rc1/sata-mv/workarounds-7042.md) · [Compatibilità con C2 e prove S0–S4](https://github.com/LoreXaI/Revival-OS/blob/8192ebe27ffa14f9c86c1f30c0051d4f20ccc517/docs/evidence/v1.91-rc1/sata-mv/qualification.md)
+
 ## Quali porte servono il RAID
 
 | Componente | Evidenza sul NAS |
