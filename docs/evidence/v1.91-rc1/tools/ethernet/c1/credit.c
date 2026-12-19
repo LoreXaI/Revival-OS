@@ -275,6 +275,10 @@ static void start(void) {
     assert(!reg[INT_MASK] && p.napi.scheduled);
 }
 
+#ifndef TEST_TX_CREDIT
+#define TEST_TX_CREDIT 64
+#endif
+
 static int peak_work, peak_tx_rx;
 static int poll(int b) {
     ++polls;
@@ -288,9 +292,9 @@ static int poll(int b) {
     int ret = mv643xx_eth_poll(&p.napi, b);
     int regular = dev.stats.rx_packets - rx_start + refs - ref_start + initial;
     assert(regular >= 0 && regular <= b && ret >= regular && ret <= b);
-    assert(txdone - tx_start <= (C1 && b ? 64 : b) && armed == completed);
+    assert(txdone - tx_start <= (C1 && b ? TEST_TX_CREDIT : b) && armed == completed);
     int work = regular + txdone - tx_start;
-    assert(work <= b + (C1 && b ? 64 : 0));
+    assert(work <= b + (C1 && b ? TEST_TX_CREDIT : 0));
     if (b == 64) {
         int tx_rx = txdone - tx_start + dev.stats.rx_packets - rx_start;
         if (work > peak_work) peak_work = work;
@@ -300,7 +304,7 @@ static int poll(int b) {
     if (ret < b && C1) assert(ret == regular);
     if (ret == b) {
         assert(armed == before && p.napi.scheduled);
-        if (b && regular < b && C1) assert(p.work_tx && txdone - tx_start == 64);
+        if (b && regular < b && C1) assert(p.work_tx && txdone - tx_start == TEST_TX_CREDIT);
     } else {
         assert(armed == before + 1 && reg[INT_MASK] == p.int_mask);
     }
@@ -550,7 +554,73 @@ static void cost_case(const char *name, int transmit, int receive) {
            peak_work, first_rx);
 }
 
+// Compare credits with a fixed NAPI budget and equal offered work. The
+// register-only RX is exposed after the first group of TX reclaims.
+static void compare_case(const char *name, int transmit, int receive,
+                         int injections, bool raw) {
+    int first_service = 0, first_refill = 0, last_tx = 0;
+    int peak_tx = 0, peak_rx = 0, peak_refill = 0;
+    int pending = 0, peak_locks = 0;
+    const int total = transmit + injections * 64;
+    reset();
+    peak_work = peak_tx_rx = 0;
+    if (transmit) add_tx(0, transmit);
+    if (receive) add_rx(0, receive);
+    if (raw) {
+        reg[INT_CAUSE] = 0;
+        raw_after = 1;
+    }
+    start();
+    assert(p.work_rx == !!(receive && !raw));
+    assert(p.work_tx == !!transmit);
+    while (p.napi.scheduled) {
+        unsigned locks = queue_locks;
+        int ret = poll(64);
+        int reclaimed = txdone - tx_start;
+        int received = dev.stats.rx_packets - rx_start;
+        int published = refs - ref_start;
+        int acquired = queue_locks - locks;
+        assert(reclaimed <= TEST_TX_CREDIT && received + published <= 64);
+        if (reclaimed > peak_tx) peak_tx = reclaimed;
+        if (received > peak_rx) peak_rx = received;
+        if (published > peak_refill) peak_refill = published;
+        if (acquired > peak_locks) peak_locks = acquired;
+        if (received && !first_service) first_service = polls;
+        if (published && !first_refill) first_refill = polls;
+        if (reclaimed) last_tx = polls;
+
+        if (polls <= injections) {
+            assert(ret == 64 && !completed && p.work_tx);
+            assert(reclaimed == TEST_TX_CREDIT);
+            if (raw) assert(!first_service && reg[INT_CAUSE] == INT_RX_0);
+            add_tx(0, 64);
+            pending = p.txq[0].tx_desc_count;
+            assert(pending == transmit + polls * (64 - TEST_TX_CREDIT));
+        }
+    }
+    drain(64);
+    assert(completed == 1 && armed == 1 && polls > injections);
+    assert(txdone == total && freed == total && !forced && !raw_after);
+    assert(dev.stats.rx_packets == receive && refs == receive);
+    assert(alloc_attempts == (unsigned)receive && !dev.stats.rx_dropped);
+    assert(first_service && first_refill);
+    assert(!raw || first_rx == first_service);
+    printf("%s,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%u,%u,%u,%d,%d,%d,%d\n",
+           name, total, receive, refs, polls, injections, pending, last_tx,
+           first_rx, first_service, first_refill, peak_tx, peak_rx, peak_refill,
+           peak_tx_rx, peak_work, peak_locks, mmio_reads, mmio_writes, queue_locks,
+           completed, armed, accepts, polls - injections);
+}
+
 int main(int argc, char **argv) {
+    if (argc == 2 && !strcmp(argv[1], "credits")) {
+        compare_case("mixed", 63, 40, 0, false);
+        compare_case("balanced", 129, 64, 0, false);
+        compare_case("rx-only", 0, 128, 0, false);
+        compare_case("sustained-ready", 65, 40, 8, false);
+        compare_case("sustained-raw", 65, 40, 8, true);
+        return 0;
+    }
     if (argc == 2 && !strcmp(argv[1], "cost")) {
         cost_case("mixed", 63, 40);
         cost_case("rx-full", 0, 128);

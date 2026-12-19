@@ -57,3 +57,50 @@ Con una singola TX, r4 passa uno a `napi_complete_done()` e C1 passa zero. Con i
 - Il riarmo dopo `false` contrasta con la [guida NAPI](../irq-lifecycle/napi-audit.md). Con budget zero entrambe le versioni saltano il recupero TX e il completamento. Se OOM è impostato all'ingresso cancellano il timer anche a budget zero. Un richiamo isolato può lasciare un refill pendente senza timer. Se OOM coincide con l'esaurimento del credito TX, il repoll precede la programmazione del timer e il successivo poll positivo può ritentare.
 - La riasserzione di TX senza altro descrittore dopo il riarmo dà due IRQ rivendicate e un solo recupero.
 - In una verifica distinta, la compilazione dei quattro oggetti ARMv5TE con e senza NETPOLL ha dato un simbolo poll di 1.348 byte per r4 e 1.420 per C1. Il simbolo IRQ misura 80 byte in entrambe. Il runner host esegue solo i test software. Il numero di poll non misura latenza, costo CPU, IRQ per MiB o sicurezza del caricamento sul NAS.
+
+## Confronto fra crediti TX
+
+Per ripetere il confronto a budget NAPI 64 con lo stesso albero stock, salvare il TSV fuori dal repository.
+
+```sh
+python3 -B docs/evidence/v1.91-rc1/tools/ethernet/c1/compare-credits.py "$TREE_R4" > "$OUT/c1-credits.tsv"
+```
+
+[Il runner](compare-credits.py) applica C1 alla copia temporanea, verifica il sorgente e varia in memoria solo `TX_CREDIT`. Compila r4 e i quattro poll con ASan e UBSan, conservando il gruppo TX da 16. Stampa gli hash su stderr e 25 righe dati su stdout. Come nella prova di avanzamento, RX e refill riusciti condividono il budget 64. Una sola coda, descrittori pronti, allocazioni riuscite, nessun link, OOM, rifiuto del completamento o ingresso IRQ aggiuntivo. Ogni riga termina con il lavoro esaurito, un completamento accettato e un riarmo MAIN.
+
+La tabella riporta il numero di callback fino alla chiusura e il massimo di TX recuperati + RX elaborati + refill pubblicati in **una sola callback**. Le colonne TSV `peak_tx`, `peak_rx` e `peak_refill` sono massimi individuali e possono riferirsi a callback diverse.
+
+| Variante | 63 TX e 40 RX, poll / picco | 129 TX e 64 RX, poll / picco | Solo 128 RX, poll / picco |
+| --- | ---: | ---: | ---: |
+| r4 | 3 / 64 | 5 / 64 | 5 / 64 |
+| C1-16 | 4 / 80 | 9 / 80 | 5 / 64 |
+| C1-32 | 2 / 96 | 5 / 96 | 5 / 64 |
+| C1-48 | 2 / 112 | 3 / 112 | 5 / 64 |
+| C1-64 | 2 / 127 | 3 / 128 | 5 / 64 |
+
+Con 63 TX e 40 RX, C1-32 è il credito minimo provato che chiude in due poll. I suoi picchi separati sono 32 TX, 40 RX e 24 refill. I 63 TX finiscono al secondo poll con C1-32 e C1-48, al primo con C1-64 e r4. Con 129 TX e 64 RX, C1-48 raggiunge i tre poll di C1-64 con un picco inferiore di 16 unità.
+
+### Arrivi sostenuti a volume fissato
+
+Si parte da 65 TX e si aggiungono 64 TX alla fine di ciascuno dei primi otto poll, per 577 TX totali. Le otto aggiunte entrano nel ring da 512 anche con il credito più basso. Si offrono 40 RX già acquisite dall'IRQ (`sustained-ready`) oppure visibili solo nel registro dopo il primo gruppo di recuperi TX (`sustained-raw`). Il primo servizio RX è il numero del poll che elabora il primo descrittore. L'ACK avviene nell'IRQ iniziale, indicata da zero nel TSV, oppure al primo servizio per la causa tardiva. La prima pubblicazione di refill coincide con il primo servizio RX in questi due scenari.
+
+| Variante | TX pendenti dopo 8 aggiunte | RX acquisita, primo servizio / poll totali | RX tardiva, primo servizio / poll totali | Picco lavoro, acquisita / tardiva | Picco lock TX per poll |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| r4 | 65 | 10 / 11 | 10 / 11 | 64 / 64 | 4 |
+| C1-16 | 449 | 1 / 37 | 37 / 38 | 80 / 65 | 2 |
+| C1-32 | 321 | 1 / 19 | 19 / 20 | 96 / 65 | 2 |
+| C1-48 | 193 | 1 / 13 | 13 / 14 | 112 / 65 | 3 |
+| C1-64 | 65 | 1 / 10 | 10 / 11 | 128 / 65 | 4 |
+
+Tutti i crediti separati portano il primo servizio dell'RX acquisita al primo poll. Con l'RX tardiva, solo C1-64 conserva il primo servizio al poll 10 di r4. Per C1-32, una volta cessate le aggiunte servono ancora 11 poll nel primo scenario e 12 nel secondo. Il picco con RX tardiva scende a 65 per i quattro crediti perché rimane un solo TX da recuperare nel poll che raccoglie la causa.
+
+Le letture e scritture MMIO comprendono l'IRQ iniziale e il poll fino al riarmo. I lock contano le acquisizioni della coda TX, incluse le verifiche di un ring già vuoto. Il runner verifica che i totali coincidano fra tutte le varianti dello stesso caso.
+
+| Carico | Letture MMIO | Scritture MMIO | Lock TX | Riarmi MAIN |
+| --- | ---: | ---: | ---: | ---: |
+| 63 TX e 40 RX | 4 | 4 | 4 | 1 |
+| 129 TX e 64 RX | 4 | 4 | 9 | 1 |
+| Solo 128 RX | 3 | 3 | 0 | 1 |
+| 577 TX e 40 RX, entrambi gli arrivi | 6 | 5 | 38 | 1 |
+
+Il controllo con sola RX omette del tutto la causa TX. Il caso storico `rx-full` di `compare-poll-work.py` inietta anche una causa TX senza descrittori. Gli arrivi sono indicizzati per poll, quindi il confronto fissa il lavoro offerto e non un tasso in pacchetti al secondo. Tempi d'attesa, occupazione della CPU, contesa dei lock e costo per MiB richiedono misure fisiche.

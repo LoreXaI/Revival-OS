@@ -86,7 +86,7 @@ def run_orion(source, tmp):
     return result
 
 
-def compile_rings(source, candidate, tmp):
+def compile_rings(source, candidate, tmp, *, credit=64):
     definitions = (
         section(source, "#define PORT_STATUS", "#define TXQ_BW_TOKENS")
         + section(source, "/*\n * RX/TX descriptors.", "#define GEN_CRC")
@@ -101,7 +101,8 @@ def compile_rings(source, candidate, tmp):
     (tmp / "helpers.h").write_text(helpers)
     (tmp / "ops.h").write_text(section(source, "/* netdev ops and related", "static void port_start("))
     binary = tmp / "rings"
-    subprocess.run([*CC, "-I", tmp, f"-DC1={int(candidate)}", HERE / "credit.c", "-o", binary],
+    subprocess.run([*CC, "-I", tmp, f"-DC1={int(candidate)}", f"-DTEST_TX_CREDIT={credit}",
+                    HERE / "credit.c", "-o", binary],
                    check=True)
     return binary
 

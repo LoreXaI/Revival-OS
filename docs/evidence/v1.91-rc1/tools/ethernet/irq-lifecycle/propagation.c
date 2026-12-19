@@ -17,7 +17,7 @@ struct work_struct { int unused; };
 struct timer_list { unsigned due; };
 struct napi_struct { bool scheduled, missed; };
 struct tx_queue { int unused; };
-struct rx_queue { int unused; };
+struct rx_queue { int rx_ring_size, rx_desc_count; };
 
 #define __iomem
 #include "defs.h"

@@ -1,25 +1,43 @@
 # C2, credito indipendente per il refill RX di mv643xx_eth
 
-**Proposta da verificare offline.** Partire da [C1](c1/README.md) su Linux 6.12.119 r4. Assegnare alla porta fino a 64 tentativi di refill per callback con budget positivo, in turni da 16 al massimo. Al raggiungimento del budget RX usare il credito residuo per le code con refill pendente prima di uscire. Nessun credito aggiuntivo per i buchi precedenti. Il [modello eseguibile](check-c2-refill.py) confronta questa scelta con il solo scorporo del credito e con i riferimenti. C2 è un progetto. Le patch di firmware e il driver restano invariati.
+La [patch sperimentale C2](../../../../../kernel/patches/6.12/ethernet/experiments/c2-mv643xx-native-refill-credit.patch) si applica dopo [C1](c1/README.md) della revisione `4d6984b` sul driver r4 di Linux 6.12.119. La porta dispone di 64 tentativi di refill per callback con budget positivo, in turni da 16 al massimo. Al raggiungimento del budget RX il poll usa il credito residuo per le code con refill pendente. Il deficit iniziale non dà credito aggiuntivo. C2 rimane fuori dalla serie della distribuzione. Le verifiche qui riportate sono offline.
+
+**Esito.** Gli estratti del driver corrispondono al modello su 8.575 carichi finiti. Il beneficio sul NAS è da misurare. Il controllo di mappatura fallita e lo stop con buffer ancora mappati riproducono due limiti DMA ereditati da r4. La patch isola la contabilità del refill e conserva questi comportamenti per il confronto.
 
 ## Riproduzione
 
-Dalla radice del ramo sperimentale, con Python 3 e sola libreria standard.
+Dalla radice del ramo sperimentale eseguire il [modello](check-c2-refill.py) con Python 3 e sola libreria standard.
 
 ```sh
 tests=docs/evidence/v1.91-rc1/tools/ethernet
 python3 -B "$tests/check-c2-refill.py"
 ```
 
-Per controllare a parte il riferimento C1 sul codice estratto servono il sorgente r4, GNU patch e un compilatore host con ASan e UBSan. [Preparazione dell'albero e verifica C1](c1/README.md#riproduzione)
+Per il [banco del driver](c2/check.py) servono GNU patch, un compilatore host con ASan e UBSan e un albero stock r4. Il runner applica C1 e C2 senza fuzz a una copia temporanea, verifica le impronte e riusa i controlli C1 su sorgente e completamento NAPI. Se il sorgente stock esiste già, omettere il primo comando.
 
 ```sh
-python3 -B "$tests/c1/check.py" "$TREE_R4"
+kernel/scripts/prepare-mv643xx-lab.sh "$LINUX_6_12_119_TAR_XZ" "$TREE_R4" stock
+python3 -B "$tests/c2/check.py" "$TREE_R4"
 ```
 
 Il modello riproduce la selezione del lavoro in forma ridotta. Usa ring RX da 128 slot, un contatore di TX recuperabili e bit software distinti dai descrittori e da una causa RX ancora da raccogliere. Ogni pubblicazione simulata assume una mappatura valida. Le prove con errori simulano un'allocazione fallita. Link, TX_END, DMA, sincronizzazione, registri, timer reali e costo CPU richiedono verifiche distinte. La chiamata di completamento è un evento del modello, senza simulare la decisione del core.
 
-## Differenziale proposto
+## Verifica degli estratti C2
+
+L'impronta SHA-256 del driver C1 di partenza è `f52d4cb79ddeeee88383b229d45a50422c885685d2afd995d58a2130a643cee4`. C2 produce `7473c97b7e578c6c7984bc3245a78ee8523ba1e3ef6a15e0a601081cf55be08d`. Il runner verifica che le parti esterne al nuovo helper e alla contabilità del poll rimangano identiche a C1. Compila gli estratti effettivi di IRQ, raccolta, poll, RX, TX, refill, timer, stop e `napi_complete_done()` con la [fixture dei ring](c2/ring.h), il [controllo delle mappature](c2/dma.h) e i [casi di prova](c2/test.c). La simulazione è sequenziale. Non riproduce le interruzioni durante il teardown, la coerenza cache o la latenza hardware.
+
+| Prova | Risultato |
+| --- | --- |
+| [Propagazione Orion](irq-lifecycle/README.md#propagazione-mac-e-controller) | 1.750 righe CSV identiche fra r4 e C2 sui casi di singoli eventi. |
+| Confronto col modello | 8.575 carichi C2, ciascuno preceduto da una chiamata a zero. Corrispondenza su 65.318 callback positive, al massimo 129 per carico. Verificati ritorno, TX, RX, tentativi, pubblicazioni, buchi, OOM, timer e bit residui. |
+| Saturazione con 64 TX e 64 RX per poll | Due sequenze di 4.096 callback, con 0 o 64 buchi iniziali. Il deficit resta costante. Dopo l'ultimo lotto servono rispettivamente 1 o 2 poll per completare. |
+| Credito condiviso | 65 prove con 13 buchi su q7 e 65 su q0, senza errori o con un fallimento in ciascuna delle 64 posizioni. Il limite vale per tutta la porta. |
+| Progresso con q7 e q0 | Tre sequenze di 4.096 callback riproducono l'attesa della coda bassa sotto RX continuo e la differenza tra RX assegnata e ancora nel registro sotto TX continuo. Il banco C interrompe le iniezioni dopo l'ultimo poll pieno. Il modello dei cicli lascia un altro lotto già presente nel ring. |
+| OOM e completamento | 256 allocazioni fallite, un repoll diretto e 255 consegne del timer, poi recupero in 2 callback. Esercitati anche fallimento all'ultimo tentativo con entrambi i crediti esauriti, budget zero interposto, scarto RX, perdita di link, TX_END e riarmo dopo MISSED. |
+
+In una verifica separata, i comandi Kbuild registrati per ARMv5TE con `-Werror` hanno compilato l'oggetto nei profili LCD e NETPOLL. In entrambi il simbolo poll misura 1.656 byte su C2, 1.420 su C1 e 1.348 su r4. L'IRQ misura 80 byte nei tre casi. `checkpatch.pl --no-tree --no-signoff` ha riportato zero errori e avvisi per C2. Queste misure degli oggetti non attestano un avvio o un costo CPU.
+
+## Differenziale implementato
 
 Il budget `B` viene dal core NAPI. Il peso ordinario è 64. Conservare il lavoro di link addebitato da r4 e il suo recupero TX forzato fuori credito. Nel poll C2 restano a carico di `work_done` i descrittori RX consumati, inclusi gli scarti, e il servizio di link. Tenere un contatore RX distinto per il confronto con il contratto NAPI. TX ordinario resta soggetto al credito C1. Il refill ha un terzo contatore locale alla callback. I valori 64 e 16 sono parametri di laboratorio.
 
@@ -28,7 +46,7 @@ Il budget `B` viene dal core NAPI. Il peso ordinario è 64. Conservare il lavoro
 3. Per RX mantenere `min(16, B - work_done)`. Per il refill usare `min(16, 64 - tentativi)`. Chiamare `rxq_refill()` solo con quota positiva e OOM assente. Su r4 l'addebito è il ritorno della funzione più uno se la chiamata ha appena impostato `mp->oom`. Un ritorno breve a ring pieno consuma solo i successi. Una chiamata di conferma a ring pieno può costare CPU senza tentativi di allocazione. Contare anche le chiamate.
 4. Se la maschera è vuota e rimane un bit escluso per esaurimento TX o refill, restituire `B` prima di `collect_events()`. Con OOM, i bit refill bloccati per errore non forzano da soli un altro poll. In assenza di lavoro escluso per credito conservare la raccolta r4 e la sua decisione di proseguire o completare.
 5. Se `work_done == B > 0`, servire soltanto il refill pendente finché restano tentativi e OOM è assente, nello stesso ordine di coda. Non raccogliere nuove cause in questo tratto. Poi restituire `B` anche se l'ultimo slot è stato pubblicato. Il prossimo poll controllerà i bit residui. Questa fase è l'unica estensione del lavoro dopo l'esaurimento del budget ordinario.
-6. In uscita breve conservare `mod_timer` se OOM, `napi_complete_done(napi, work_done)` e la scrittura MAIN di r4. Prima di ogni uscita registrare separatamente il lavoro effettivo, i crediti consumati e le ragioni del ritorno. Il valore `B` può richiedere un altro poll anche con zero RX.
+6. In uscita breve conservare `mod_timer` se OOM, `napi_complete_done(napi, work_done)` e la scrittura MAIN di r4. La diagnostica futura dovrà registrare separatamente il lavoro effettivo, i crediti consumati e le ragioni del ritorno. Il valore `B` può richiedere un altro poll anche con zero RX.
 
 L'IRQ mantiene raccolta e ACK immediati, mascheramento MAIN e `napi_schedule()`. Apertura, stop e timer mantengono le operazioni r4. La frequenza e il momento delle chiamate possono cambiare. In particolare un poll che esegue solo refill può completare con zero, mentre C1 addebita i successi. Verificare il differimento degli IRQ e GRO con il [core NAPI](irq-lifecycle/napi-audit.md), poiché il valore passato al core conta. Resta il riarmo MAIN ereditato anche dopo `false`. Correggerlo richiederebbe un differenziale dedicato.
 
@@ -36,7 +54,7 @@ L'IRQ mantiene raccolta e ACK immediati, mascheramento MAIN e `napi_schedule()`.
 
 | Stato al termine del lavoro eleggibile | Uscita prevista | Origine |
 | --- | --- | --- |
-| Budget ordinario esaurito | Consumare soltanto l'eventuale residuo refill, poi restituire `B`, senza completare | Tratto finale proposto da C2 |
+| Budget ordinario esaurito | Consumare soltanto l'eventuale residuo refill, poi restituire `B`, senza completare | Tratto finale C2 |
 | TX escluso per credito, con RX o refill già assegnati | Servire il lavoro eleggibile, poi richiedere un altro poll se TX resta pendente | C1 |
 | Solo refill pendente a quota esaurita, OOM assente | Richiedere un altro poll anche se l'ultimo turno esatto ha lasciato un bit a ring pieno | Nuovo motivo di ritorno in C2 |
 | Fallimento al tentativo 64, nessun altro limite attivo | Con 63 pubblicazioni e 1 errore, consentire uscita breve e timer se la raccolta non trova altro lavoro | OOM r4, limite C2 |
@@ -119,20 +137,22 @@ Il test `cycles()` osserva ciascuna delle tre sequenze per 4.096 callback a budg
 
 Il reintegro non forza nuove IRQ. Un ultimo lotto è già presente quando l'offerta si interrompe. Due callback ulteriori completano ciascun caso. **L'avanzamento della porta non implica quello di ogni coda.** Per garantire il servizio di q0 servono occasioni in cui le code superiori lascino budget e credito disponibili. Per le cause raw serve anche una raccolta effettiva. Se il carico non concede queste occasioni, C2 da sola non offre quella garanzia.
 
+La review indipendente ha ripetuto il primo caso sugli estratti di C1, C2 e C3. Con una RX pronta in q0 e fino a 64 nuove RX su q7 prima di ogni poll, C1 serve q0 al quinto poll. C2 e C3 mantengono q0 pendente per tutte le 64 callback sotto offerta e la servono al primo poll dopo lo stop. Il refill finale mantiene alimentata q7 e rende persistente l'effetto della precedenza fissa anche in assenza di nuove IRQ. Una qualifica su porta a coda singola copre un percorso diverso. L'estensione a più code dipende dalla verifica dell'equità.
+
 ## Proprietà dei descrittori e vincoli DMA
 
-Per coda e con ring stabile, `D = rx_ring_size - rx_desc_count` misura gli slot da ripristinare. A ogni poll deve valere `D_fine = D_inizio + RX_consumati - refill_pubblicati`, con `0 ≤ D ≤ rx_ring_size`. Il bit software di refill può restare impostato dopo un turno esatto anche con `D = 0`. Distinguere il bit dal deficit reale. All'apertura r4 chiama il refill con `INT_MAX`. Un fallimento iniziale può impostare OOM senza impostare il bit di lavoro della coda. Il modello parte da buchi già segnalati. L'apertura parziale richiede un controllo dedicato.
+Per coda e con ring stabile, `D = rx_ring_size - rx_desc_count` misura gli slot da ripristinare. A ogni poll deve valere `D_fine = D_inizio + RX_consumati - refill_pubblicati`, con `0 ≤ D ≤ rx_ring_size`. Il bit software di refill può restare impostato dopo un turno esatto anche con `D = 0`. Distinguere il bit dal deficit reale. All'apertura r4 chiama il refill con `INT_MAX`. Un fallimento iniziale può impostare OOM senza impostare il bit di lavoro della coda. Il modello parte da buchi già segnalati. Nel controllo sull'helper estratto il secondo tentativo di `rxq_refill(..., INT_MAX)` fallisce su una coda vuota. Il poll indotto dal timer lascia 127 buchi senza bit di lavoro. La prova isola questa chiamata di apertura, senza eseguire l'intero `open()`.
 
-Il differenziale di credito usa gli helper r4 invariati. In una verifica distinta della durata delle mappature occorre controllare questi punti di Linux 6.12.119 in `drivers/net/ethernet/marvell/mv643xx_eth.c`.
+Il differenziale di credito usa gli helper r4 invariati. La fixture assegna ad ogni slot un indirizzo sintetico distinto. Controlla che l'allocazione avvenga su uno slot libero, che le due barriere racchiudano la cessione dell'ownership, che i buffer consumati siano smappati con indirizzo, direzione e dimensione attesi e che gli indici siano coerenti anche dopo il wrap. Due controlli negativi rendono osservabili le lacune di `drivers/net/ethernet/marvell/mv643xx_eth.c`.
 
 - In `rxq_process()` leggere l'ownership prima dei dati, rispettare `rmb()` e smappare una sola volta sul dispositivo padre con direzione `DMA_FROM_DEVICE` e dimensione originale. Ogni consumo libera uno slot, inclusi i frame scartati.
-- In `rxq_refill()` preservare allineamento cache, taglia multipla di otto, due byte aggiunti dal MAC, ordine fra indirizzo, taglia, SKB, barriere e cessione dell'ownership. Il codice r4 incrementa conteggio e indice **prima** di `dma_map_single()` e non controlla `dma_mapping_error()`. La contabilità di successi è valida solo se le mappe riescono. Un errore DMA non è rilevabile dal solo flag OOM.
-- In `rxq_deinit()` r4 libera le SKB rimaste senza esplicita smappatura dei buffer RX. Prima di proporre l'adozione occorre qualificare separatamente mappa fallita, indice invariato, rilascio della SKB, nessuna pubblicazione invalida, wrap, apertura parziale, stop e riapertura con una smappatura per ogni mappa riuscita. Tenere separati correzione e confronto sul credito. La [fixture di refill storica](refill/check.py) dipende dai simboli della vecchia serie e va adattata per esercitare l'effettivo codice r4/C2.
+- In `rxq_refill()` preservare allineamento cache, taglia multipla di otto, due byte aggiunti dal MAC, ordine fra indirizzo, taglia, SKB, barriere e cessione dell'ownership. Il codice r4 incrementa conteggio e indice **prima** di `dma_map_single()` e non controlla `dma_mapping_error()`. La contabilità di successi è valida solo se le mappe riescono. Nel test con errore di mappatura sintetico la sentinella `UINT32_MAX` viene pubblicata con ownership DMA, OOM resta a zero e il conteggio indica il ring pieno. La prova termina prima del riuso dello slot.
+- In `rxq_deinit()` r4 libera le SKB rimaste senza esplicita smappatura dei buffer RX. Con otto code da 128 slot, lo stop simulato dopo un poll pieno lascia 1.024 mappe registrate nella fixture. Con OOM, 64 buchi e un timer attivo ne lascia 960. Il banco controlla maschere, disabilitazione NAPI, cancellazione del timer e rilascio delle code in sequenza. Prima di proporre l'adozione occorre qualificare separatamente mappa fallita, indice invariato, rilascio della SKB, nessuna pubblicazione invalida, wrap, apertura parziale, stop e riapertura con una smappatura per ogni mappa riuscita. Tenere separati correzione e confronto sul credito. La [fixture di refill storica](refill/check.py) dipende dai simboli della vecchia serie e va adattata per esercitare l'effettivo codice r4/C2.
 
 ## Confine con C3 e condizioni di adozione
 
-Con 64 buchi iniziali, 64 RX e 64 pubblicazioni per callback il modello conserva 64 buchi per otto callback consecutive. Con budget superiore a 64 anche il nuovo debito può crescere. Una successiva C3 potrà valutare un turno extra limitato al deficit reale all'ingresso, oppure una selezione più equa. Variare una sola regola per volta. Le politiche di rotazione, differimento per coda e recupero dei [precedenti ETH-02 ed ETH-04](../../kernel-mv643xx-experiment.md) restano fuori da C2.
+Con 64 buchi iniziali, 64 RX e 64 pubblicazioni per callback il modello conserva 64 buchi per otto callback consecutive. Con budget superiore a 64 anche il nuovo debito può crescere. Il confronto con C3 riguarda un turno extra limitato al deficit iniziale. L'equità nella selezione delle code richiede una verifica distinta. Variare una sola regola per volta. Le politiche di rotazione, differimento per coda e recupero dei [precedenti ETH-02 ed ETH-04](../../kernel-mv643xx-experiment.md) restano fuori da C2.
 
 Al peso ordinario una callback C2 può sommare 64 TX, 64 RX e 64 tentativi di refill. Un budget piccolo può comunque consentire entrambi i crediti ausiliari per intero. I limiti riguardano operazioni eterogenee e non fissano una durata massima. Restano fuori il reclaim forzato, i kick, i controlli di ring pieno e le riletture di cause, compreso il [sommario EXT persistente](c1/README.md#limiti-ereditati).
 
-Prima della selezione per un banco fisico servono codice estratto e verificato contro queste previsioni, build ARM con diagnostica spenta e accesa, prove NETPOLL, confronti di sequenze IRQ/ACK/NAPI e verifica DMA dedicata. Misurare separatamente per coda debito iniziale e finale, picco, chiamate, tentativi, pubblicazioni, fallimenti, retry, poll senza progresso, motivi sovrapposti di repoll, esiti di completamento e riarmi. Confrontare C1 e C2 a parità di carico e osservatori, includendo RX sostenuto e bidirezionale, poi SMB/NFS. Rapportare CPU, softirq, IRQ e riarmi ai MiB utili verificati sugli stessi estremi. Valutare anche durata dei poll, scarti, overrun, pause applicative e costo della diagnostica. Debito crescente, regressioni dei servizi, errori DMA, arresti della guardia o integrità incerta escludono l'adozione. Il modello da solo non qualifica alcuna immagine.
+Per il banco fisico servono immagini ARM qualificate con diagnostica spenta e accesa, verifica delle sequenze IRQ/ACK/NAPI e controllo DMA dedicato. Misurare separatamente per coda debito iniziale e finale, picco, chiamate, tentativi, pubblicazioni, fallimenti, retry, poll senza progresso, motivi sovrapposti di repoll, esiti di completamento e riarmi. Confrontare C1 e C2 a parità di carico e osservatori, includendo RX sostenuto e bidirezionale, poi SMB/NFS. Rapportare CPU, softirq, IRQ e riarmi ai MiB utili verificati sugli stessi estremi. Valutare anche durata dei poll, scarti, overrun, pause applicative e costo della diagnostica. Debito crescente, regressioni dei servizi, errori DMA, arresti della guardia o integrità incerta escludono l'adozione. Il modello da solo non qualifica alcuna immagine.

@@ -1,0 +1,82 @@
+Subject: [LAB C3] net: mv643xx_eth: bound the extra RX deficit recovery turn
+
+Apply after the C2 refill credit experiment. When a poll consumes RX and
+exhausts both the NAPI budget and the normal refill credit, allow up to
+16 extra attempts based on the deficit at entry. Share the credit
+across queues.
+
+Keep the completion, IRQ, timer and DMA paths from C2.
+
+---
+--- a/drivers/net/ethernet/marvell/mv643xx_eth.c
++++ b/drivers/net/ethernet/marvell/mv643xx_eth.c
+@@ -2144,6 +2144,24 @@
+ 
+ 
+ /* netdev ops and related ***************************************************/
++/* The extra turn is limited to the reported deficit at callback entry. */
++static int mv643xx_eth_refill_debt(struct mv643xx_eth_private *mp)
++{
++	enum { RECOVERY_QUANTUM = 16 };
++	u8 pending = mp->work_rx_refill;
++	int debt = 0;
++
++	while (pending && debt < RECOVERY_QUANTUM) {
++		int queue = fls(pending) - 1;
++		struct rx_queue *rxq = mp->rxq + queue;
++
++		debt += rxq->rx_ring_size - rxq->rx_desc_count;
++		pending &= ~BIT(queue);
++	}
++
++	return min(debt, RECOVERY_QUANTUM);
++}
++
+ /* Called with positive credit and no pending allocation failure. */
+ static int mv643xx_eth_refill_turn(struct mv643xx_eth_private *mp,
+ 				   int queue, int credit)
+@@ -2260,6 +2278,8 @@
+ 	struct mv643xx_eth_private *mp;
+ 	int refill_left = REFILL_CREDIT;
+ 	int tx_left = TX_CREDIT;
++	bool rx_serviced = false;
++	int recovery_left;
+ 	int work_done;
+ 
+ 	mp = container_of(napi, struct mv643xx_eth_private, napi);
+@@ -2269,6 +2289,7 @@
+ 		del_timer(&mp->rx_oom);
+ 	}
+ 
++	recovery_left = budget > 0 ? mv643xx_eth_refill_debt(mp) : 0;
+ 	work_done = 0;
+ 	while (work_done < budget) {
+ 		u8 queue_mask;
+@@ -2312,7 +2333,10 @@
+ 					       min(tx_left, TX_QUANTUM), 0);
+ 			txq_maybe_wake(mp->txq + queue);
+ 		} else if (mp->work_rx & queue_mask) {
+-			work_done += rxq_process(mp->rxq + queue, work_tbd);
++			int received = rxq_process(mp->rxq + queue, work_tbd);
++
++			rx_serviced |= received != 0;
++			work_done += received;
+ 		} else if (refill_left && !mp->oom &&
+ 			   (mp->work_rx_refill & queue_mask)) {
+ 			refill_left -= mv643xx_eth_refill_turn(mp, queue,
+@@ -2328,6 +2352,15 @@
+ 		int queue = fls(mp->work_rx_refill) - 1;
+ 
+ 		refill_left -= mv643xx_eth_refill_turn(mp, queue, refill_left);
++	}
++
++	/* Recover old debt only after consuming the ordinary refill credit. */
++	while (rx_serviced && work_done == budget && !refill_left &&
++	       recovery_left && !mp->oom && mp->work_rx_refill) {
++		int queue = fls(mp->work_rx_refill) - 1;
++
++		recovery_left -= mv643xx_eth_refill_turn(mp, queue,
++						      recovery_left);
+ 	}
+ 
+ 	if (work_done < budget) {
