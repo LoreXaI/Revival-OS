@@ -2,7 +2,9 @@
 
 **19 dicembre 2026 · Ramo sperimentale `experimental/sata-mv` · Base [8e196b6](https://github.com/LoreXaI/Revival-OS/commit/8e196b60a6d73fac3d5d5e93a74d8785533a9250)**
 
-**Decisione.** Conservare NCQ, INTx e le due soglie di coalescenza a zero. La priorità per le baie è misurare i tempi dei completamenti sotto check. Il problema del secondo controller riguarda invece l’assegnazione dei pin. Va studiato separatamente, preservando la seconda Ethernet.
+**[Fase 2 · SATA-01, diagnostica e qualificazione](phase2.md)** · [Patch separate e verifica LCD](../../../../kernel/experiments/sata-mv/README.md) · [Misure e profili A–E](performance/README.md)
+
+**Decisione della fase 1.** Conservare NCQ, INTx e le due soglie di coalescenza a zero. La priorità per le baie è misurare i tempi dei completamenti sotto check. Il problema del secondo controller riguarda invece l’assegnazione dei pin. Va studiato separatamente, preservando la seconda Ethernet.
 
 | Domanda | Riscontro sul TS-419P+ | Cosa resta da stabilire |
 | --- | --- | --- |
@@ -97,8 +99,8 @@ python3 check_pins.py "$DTB_R4"
 
 **Esito e revisione.** Cinque test di replay superati. Ricalcolo indipendente di 13 colonne numeriche per 15 finestre dai grezzi, concordanti alla precisione del TSV. [40 casi su funzioni C estratte](test_thresholds.py) superati fra i due kernel, con MMIO simulato su host. Due verifiche DTB concordi. Nessun test sintetico dimostra il comportamento temporale del silicio.
 
-## Prossime decisioni
+## Decisioni alla chiusura della fase 1
 
 1. **Completamenti e interferenza con la rete.** Durante una futura qualifica autorizzata, conservare kernel, driver di rete, geometria e stato cache. Registrare IRQ per riga, I/O e byte per disco, avanzamento MD, CPU, throughput, pause e p95/p99 del servizio con e senza check, sulla stessa scala temporale. Separare attività SMART, flush e recuperi. La telemetria ordinaria non basta per gli intervalli fra completamenti. Servirebbe una successiva misura mirata del costo IRQ e della distribuzione dei completamenti EDMA con costo della sonda noto.
 2. **Coalescenza condizionata.** Solo se si osservano raffiche aggregabili e costo fisso significativo, confrontare su banco dedicato avvii di controllo e sperimentali alternati, a parità di carico servito e impostazioni Ethernet. Verificare i parametri dopo il primo caricamento. Il profilo LCD non consente lo scaricamento del modulo. Nessuna rimozione del driver in servizio. Scartare in caso di reset, errori, perdita di integrità, peggioramento ripetibile della latenza o minor lavoro utile. Rientro con avvio della root originale, verifica di soglie, link, NCQ e stato MD.
-3. **SATA integrato e cablaggio.** Prima ottenere schema della scheda o evidenza equivalente. Valutare offline i segnali ausiliari senza sottrarre MPP20–23 a GE1. Un futuro banco isolato dovrà verificare entrambi i MAC, collegamento delle prese, segnali chassis e ordine delle baie con dischi dedicati. Nessuna modifica di pinmux, DTB o firmware inclusa in questo ramo.
+3. **SATA integrato e cablaggio.** Prima ottenere schema della scheda o evidenza equivalente. Valutare offline i segnali ausiliari senza sottrarre MPP20–23 a GE1. Un futuro banco isolato dovrà verificare entrambi i MAC, collegamento delle prese, segnali chassis e ordine delle baie con dischi dedicati. La fase 1 si è conclusa senza modifiche al DTB o al firmware.

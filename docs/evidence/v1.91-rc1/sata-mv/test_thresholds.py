@@ -83,7 +83,7 @@ int main(void)
 """
 
 
-def check(path):
+def check(path, checks=CHECKS):
     data = path.read_bytes()
     version = VERSIONS.get(hashlib.sha256(data).hexdigest())
     if not version:
@@ -103,7 +103,7 @@ def check(path):
         section("static inline void writelfl(", "static inline void __iomem *mv_port_base("),
         section("static void mv_write_main_irq_mask(", "static void mv_enable_port_irqs("),
         section("static void mv_set_irq_coalescing(", "/*\n *      mv_start_edma"),
-        CHECKS,
+        checks,
     ))
     print(f"Linux {version} ({path})", flush=True)
     with tempfile.TemporaryDirectory() as tmp:
