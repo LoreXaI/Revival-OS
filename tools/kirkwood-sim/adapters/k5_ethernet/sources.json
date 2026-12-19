@@ -1,0 +1,530 @@
+{
+  "additions_sha256": "0e6169712df2e8c0004db0755127706e83f4f55e9bf4b7eab34955def9969aad",
+  "commit": "5ae610359aea6580335a93343b0538ef2c437ac5",
+  "inputs": {
+    "5ae610359aea6580335a93343b0538ef2c437ac5:docs/evidence/v1.91-rc1/smb-server-data/ethernet-c-series/coalescence-windows.tsv": "61a12dea065a402606760a4aa9b94879e7378a107d4653567179f7378d5ffe61",
+    "5ae610359aea6580335a93343b0538ef2c437ac5:docs/evidence/v1.91-rc1/smb-server-data/ethernet-c-series/native-windows.tsv": "af6361ec16d7c50b23bce2197425f80053e1a5ef876bd5126b6e35aab7fd3067",
+    "5ae610359aea6580335a93343b0538ef2c437ac5:docs/evidence/v1.91-rc1/smb-server-data/ethernet-c-series/tcp-windows.tsv": "d316f03f0304db9b60670d6dc236310cbd68a717e2da9813e49b15225b75b1c4",
+    "archive/c1-c0-base-215002/phases.jsonl": "03acc2879c9eeb3c61059e1110880a1cc55285a79ad40a6578c1b49de10e6430",
+    "archive/c2-c0-base-223425/phases.jsonl": "8c0f44f8704ecc65591fcfb8b4c09b7a7b27a5a258c4b80a6848476ba7dddfa1",
+    "archive/c2-c0-base-224259/phases.jsonl": "8e0146433eba60a72e7181bec25b9488a5d059b5c086510caf6e241c7a6fdc62",
+    "archive/c2-c0-base-225118/phases.jsonl": "e3ef11a6fda3c7c0fd1e8d56ad1f90e0f7454297976dd594ede488ec4d8db96c",
+    "archive/c2-c0-base-230300/phases.jsonl": "17c98b6fd395e249247bccf30d0bd2c12f7762c9c4bc34ead4581fb0c6ab1280",
+    "archive/c2-c0-base-231138/phases.jsonl": "8df9f58573ca392bb92c34ea7147879af5fca5a4b0da05322828f7a06daad27a",
+    "archive/c2-c0-base-231441/phases.jsonl": "c68526d61d3e944037c3b65b0025319ae9aa5f520f9aa272aaf691d52ea6e9c1",
+    "archive/c2-c0-base-232304/cleanup.json": "73e6707f46038676909c0969348f968a9d1997c949906cc65aba54beddf28233",
+    "archive/c2-c0-base-232304/events.jsonl": "4f3bd219bc85733e96608287efbc7ca58c85ad74f31b54b54a22f7796f537c61",
+    "archive/c2-c0-base-232304/irq-guard.json": "9b8d14f32276ef8ba83fd210995f2df19ed88243c8689c425538f30af1a25f4e",
+    "archive/c2-c0-base-232304/phases.jsonl": "54ed9bbcad11a32eb1349211d9420ff77641b39bd44fef39f6fc429b4860f99a",
+    "archive/c2-c0-base-232304/run.json": "878fcdbfd0b928c08066bdccaabb8b3663f473c56e8ab9d644b4d6fb8d4a6702",
+    "archive/c2-c0-base-232304/tcp-1.json": "f3fbedc90c0ef343a5b3a965293034a0202658ce766ffb61f477e94095e20c37",
+    "archive/c2-c0-base-232304/tcp-2.json": "37e7a79801434f97abef2edc47448fdcb7c223a04703461e326055cd20aac738",
+    "archive/c2-c0-base-232304/tcp-3.json": "7e8f648a9e5d814cd0d7712645f17d60f41aa2782bb063632294a9d842966ac5",
+    "archive/c2-c0-base-232304/tcp-4.json": "85d550e70e773a70e63cff0f46f0376881b474049a8441c19e77ec835476397c",
+    "archive/c2-c0-base-232304/tcp-5.json": "00ce03e568ef20c56dd2505580cb2eaffd84743b4f69d04452d2b73dce73e688",
+    "archive/c2-c0-base-232304/tcp-6.json": "0754df7ba7fc48b5059ce1233ed0b0ef5b5794a077df8f44419cf1d5c79d17d2",
+    "archive/c2-c0-base-232304/telemetry-1.json": "7c188c0ea8ed9604bccf25c725f61e94dbf1d5563a1bf76a7c7dbd6e06bb3c09",
+    "archive/c2-c0-base-232304/telemetry-2.json": "c1de43118a9071bd319bacec7ba1e5cbafcacf82144e923268438a8a2eedb395",
+    "archive/c2-c0-base-232304/telemetry-3.json": "45368e3e2565ebe7539c6703029e8deb5e1a2a0b2a26ebfd742a0785c79e5373",
+    "archive/c2-c0-base-232304/telemetry-4.json": "5f6ae3d4b4177284e2b5f6f4c0e4d318c947d9314ed8522dc2a1c4f5cf68791b",
+    "archive/c2-c0-base-232304/telemetry-5.json": "5ce304d761dd94a2db6c586839ce92fb81035166e608876dfca659d32f96f15f",
+    "archive/c2-c0-base-232304/telemetry-6.json": "5e0a275ec42bf1a270304dc05fe21eb3447db66343376ef41afd112d1912ecbb",
+    "archive/c2-c0-base-233136/cleanup.json": "73e6707f46038676909c0969348f968a9d1997c949906cc65aba54beddf28233",
+    "archive/c2-c0-base-233136/events.jsonl": "3c4086693c325af64a160e826943b58bb91fd3a9221fca5fdf94806ec0dcac93",
+    "archive/c2-c0-base-233136/irq-guard.json": "b0f1f4e46df5be48399c530c3ba0fb6736f741b20432b234d82cf99a58e8ad56",
+    "archive/c2-c0-base-233136/phases.jsonl": "f00174d74419e5d70a08cdd7651febaf1d239a06ffd0077887255b885cb3ffc5",
+    "archive/c2-c0-base-233136/run.json": "3b65ad9daaa5ccfca6c4a461dcd4a4995ec359ebdd8c9b07cdaeacbd929a1eee",
+    "archive/c2-c0-base-233136/tcp-1.json": "241a3ed34b2584b4d29807a78f624c416fd0204f7dd948ace30427a002ac20ba",
+    "archive/c2-c0-base-233136/tcp-2.json": "6276c4b4ed7ff7311073bcbf29a88d17a95159c5c930c80240737eb207406b94",
+    "archive/c2-c0-base-233136/tcp-3.json": "f1479b12d1697d42211e31d4cbf533ebdf5869cfbc2b8ef5e7d2c964d5536ca6",
+    "archive/c2-c0-base-233136/tcp-4.json": "efdf805133f00c63fee0f91658a053de7abe6583d8ce3aea5ca6a2d0c210ae1e",
+    "archive/c2-c0-base-233136/tcp-5.json": "f418615aaa5a3b8c96547d6e21f264c4251e80b3aaf79e6a0015e8b8c1416f56",
+    "archive/c2-c0-base-233136/tcp-6.json": "e505620dd9fd8b813df92b47eb0321ab21567d4db37c3b46156a5f3f93a692f4",
+    "archive/c2-c0-base-233136/telemetry-1.json": "2bb916cc8a9b8f3edb5df21cda7370ac1c66f0a40157c5275486dd406f861168",
+    "archive/c2-c0-base-233136/telemetry-2.json": "32587250326b0872b19ec5554a6772ffbd03295d05dee9f369667fbfb8d3d749",
+    "archive/c2-c0-base-233136/telemetry-3.json": "b139e830112698e2bad798d589955db5b822c7f00fbb576b01d087fd65b87123",
+    "archive/c2-c0-base-233136/telemetry-4.json": "e1497eee08231a666e6aafdd306b969de7f59814d5677cdd5a6e94db5a047f67",
+    "archive/c2-c0-base-233136/telemetry-5.json": "95c16ff5ec700e98feddea5e9c4489e546e4b4b865333e4b0b6a4327222ed0e0",
+    "archive/c2-c0-base-233136/telemetry-6.json": "47c458eb1b84c992d08caa0f0054257196178e29732a91b6772d384762a58d11",
+    "archive/c2-c0-base-234003/cleanup.json": "73e6707f46038676909c0969348f968a9d1997c949906cc65aba54beddf28233",
+    "archive/c2-c0-base-234003/events.jsonl": "7f18ca4ff112b3013a0a5cd1461990a5b163acd8eeab8aa1cfcecabb873ae36c",
+    "archive/c2-c0-base-234003/irq-guard.json": "9ce421c40b56981e7b9d1cb6c37498d4f23b5f9b968f9b424983073dac9ffb3e",
+    "archive/c2-c0-base-234003/phases.jsonl": "aee24fcfe463dc847af77f22ee162e5ab6f634218e320e7c1add2b4696abd14c",
+    "archive/c2-c0-base-234003/run.json": "e4ef8bfdf5528bd1719b944aaee8d4bb2a2f175c04379fcb9133008a860ef41f",
+    "archive/c2-c0-base-234003/tcp-1.json": "276059eb6b8eb131e8426a73d4c3d7e6bd881ca0a98cbd06da8fb6313860e521",
+    "archive/c2-c0-base-234003/tcp-2.json": "78313cd9c3453bf26f327c828699c8d4d902d1af72b74abec7680e29f154bc41",
+    "archive/c2-c0-base-234003/tcp-3.json": "80db8f70f62f96a8c3af8636a5c012c1d2cb3bf975cf93185746c2c3fc93f448",
+    "archive/c2-c0-base-234003/telemetry-1.json": "17fb3a9b4ed3536344e8397748dec91002d3d9b4cdf8f9e63df678077405a008",
+    "archive/c2-c0-base-234003/telemetry-2.json": "3daadecdaaf26562ebd19d1915b9ddaedc7cc49b4b7a4ea328ae4dd56b55823e",
+    "archive/c2-c0-base-234003/telemetry-3.json": "9d16a039405b72a4673e62f65256c457db0359c2094992a2b3204e737f585160",
+    "archive/c2-c0-base-234421/cleanup.json": "73e6707f46038676909c0969348f968a9d1997c949906cc65aba54beddf28233",
+    "archive/c2-c0-base-234421/events.jsonl": "c588841f969b8612741f00b443603934f30dffea13ae41d38d3eb87fe6286bc3",
+    "archive/c2-c0-base-234421/irq-guard.json": "3cacb30e149cddf4b0871761aa95cd4b1893745e5f2c3b576ed0e7af083c795c",
+    "archive/c2-c0-base-234421/phases.jsonl": "94f0c44ff937c36e32cfd75cbe15fccb7eb43ff53d2234eeb3f1ca2df647986d",
+    "archive/c2-c0-base-234421/run.json": "44f5f867106e842a206d028904393ac0701560cffd9e594e5f7e189fb9dd3cd8",
+    "archive/c2-c0-base-234421/tcp-1.json": "3c0bd24078eaca4d6c0435842caec0db78fa1d4a29bb2ccbe1238e802fb83214",
+    "archive/c2-c0-base-234421/tcp-2.json": "15aec7c2ce728ac03fbf8f785169b3a91016318e1299c449abda56b98d668001",
+    "archive/c2-c0-base-234421/telemetry-1.json": "5e970645ffa3aed15c6b36aabffe729902f83e2d8bad5034f14cf8c554108545",
+    "archive/c2-c0-base-234421/telemetry-2.json": "c50fbc3da46395a9692538e1d047b3aba9f1bb8afe03a7f562432a1f57c134bc",
+    "archive/c2-c0-base-234729/cleanup.json": "73e6707f46038676909c0969348f968a9d1997c949906cc65aba54beddf28233",
+    "archive/c2-c0-base-234729/events.jsonl": "23230399848dc6707017a62709b769a496b92ae25898bb7518a2141bc008ad7a",
+    "archive/c2-c0-base-234729/irq-guard.json": "a1df2943aeea2c224b94d5dac098c44bbc22f25a305076524cb4b657ae83718b",
+    "archive/c2-c0-base-234729/phases.jsonl": "789ddd05792afb94e9c4c3ff5f973ac20dea272a02c85aa3079b43240085d21b",
+    "archive/c2-c0-base-234729/run.json": "4c61aa50696c1a7c4aa3c8dbea5f627b6cda00d7d93fef3b1d3a38a82a96cd8b",
+    "archive/c2-c0-base-234729/tcp-1.json": "26299a27eef78bdcbc14c0a9332c30501f365988ede1c780417b3999f215aae0",
+    "archive/c2-c0-base-234729/tcp-2.json": "52fcf25a46040d524ada7060e6154707cb354a712730bd179242e9af05b6e752",
+    "archive/c2-c0-base-234729/tcp-3.json": "5cca92d2ce96189969b99dd6d8920a840fd8f2aa2327a2e778d47d9c15a279ec",
+    "archive/c2-c0-base-234729/tcp-4.json": "de19b411edbf29f78944f77464b4388b9cda6da85dc69eaef226fe7a2e9432dd",
+    "archive/c2-c0-base-234729/tcp-5.json": "1d056789ea91fc59bb3e75bbac8cd0672874036c3859613a2fe2035933bfd90e",
+    "archive/c2-c0-base-234729/tcp-6.json": "03782143f83ff3d942ca35145d7b56344ac788c0a4ddfe864b451b2c9c53026a",
+    "archive/c2-c0-base-234729/telemetry-1.json": "e3f29f61e395a7566215717614475e797b6a8f1c186f8ea682c02a709e0ba3d6",
+    "archive/c2-c0-base-234729/telemetry-2.json": "0790ea8c098e007f518f8ec003e2019a7fc3e8c64781e50ab6c337c8cb7d63a1",
+    "archive/c2-c0-base-234729/telemetry-3.json": "48fbdf1ed3a9db8ea7dbebf0271fbe527aeab2169d9af4711525a81fcfe0563f",
+    "archive/c2-c0-base-234729/telemetry-4.json": "128a0163bc2fc87f19df14090f6d37d190d3e16cbe97cfbbabe5c6b6d0c5dd72",
+    "archive/c2-c0-base-234729/telemetry-5.json": "dc50d7a51bb7a67b38bbae9039f79a1be58791abda94b2f00d2da41f6caa028d",
+    "archive/c2-c0-base-234729/telemetry-6.json": "27792e422741c9730d4a275b4b5bb5af502619bc6e1081223c18a662f22b3d40",
+    "archive/c2-rx125-tx0-tcp.log": "eefc4c5fca6b24eceac44cba44b4a6ca184e79092a122cb7cf0630e46a52db18",
+    "archive/c2-rx250-tx0-final-retry-tcp.log": "738f99550840f7b3bb6dc8925303c6181cedc91a8a1e093b4c37ef990af15fb1",
+    "archive/c2-rx250-tx0-final-tcp.log": "247870a42fbc17203ebc4c71420dec8a0e8794383f24748beec6412da644a64a",
+    "archive/c2-rx500-tx0-tcp.log": "95c3b5ba82c288c6daee4855eea8ee16d46519a564f1b8ac6986d2e40e8ebd85",
+    "archive/c2-rx64-tx0-tcp.log": "f5cbd71c6f3db053b4d9e56fd5def00e5a7eab7a6eeb52a1975a529bcbf8de74",
+    "archive/images.tsv": "415472a7d0681558b133e7edeadd3f786436d4bd036ff5d4aa0c34fc8bf95499",
+    "archive/r4-c0-base-212357/phases.jsonl": "7143c56fa0f5bdbedf2bde64962326604dce578625e033aa0a47463c1b0b690a"
+  },
+  "intervals": {
+    "c1-c0-base-215002": [
+      {
+        "duration_ns": 60000076014,
+        "nominal_s": 60,
+        "start_offset_ns": 0,
+        "window": 1
+      },
+      {
+        "duration_ns": 60000037249,
+        "nominal_s": 60,
+        "start_offset_ns": 69929282964,
+        "window": 2
+      },
+      {
+        "duration_ns": 60000069299,
+        "nominal_s": 60,
+        "start_offset_ns": 140272813575,
+        "window": 3
+      },
+      {
+        "duration_ns": 60000084480,
+        "nominal_s": 60,
+        "start_offset_ns": 211422145678,
+        "window": 4
+      },
+      {
+        "duration_ns": 60000089138,
+        "nominal_s": 60,
+        "start_offset_ns": 284028750381,
+        "window": 5
+      },
+      {
+        "duration_ns": 60000087852,
+        "nominal_s": 60,
+        "start_offset_ns": 356935559789,
+        "window": 6
+      }
+    ],
+    "c2-c0-base-223425": [
+      {
+        "duration_ns": 60000079322,
+        "nominal_s": 60,
+        "start_offset_ns": 0,
+        "window": 1
+      },
+      {
+        "duration_ns": 60000070462,
+        "nominal_s": 60,
+        "start_offset_ns": 73794951265,
+        "window": 2
+      },
+      {
+        "duration_ns": 60000073312,
+        "nominal_s": 60,
+        "start_offset_ns": 144492121532,
+        "window": 3
+      },
+      {
+        "duration_ns": 60000072190,
+        "nominal_s": 60,
+        "start_offset_ns": 217648948605,
+        "window": 4
+      },
+      {
+        "duration_ns": 60000077882,
+        "nominal_s": 60,
+        "start_offset_ns": 290221290578,
+        "window": 5
+      },
+      {
+        "duration_ns": 60000078812,
+        "nominal_s": 60,
+        "start_offset_ns": 362237933570,
+        "window": 6
+      }
+    ],
+    "c2-c0-base-224259": [
+      {
+        "duration_ns": 60000087252,
+        "nominal_s": 60,
+        "start_offset_ns": 0,
+        "window": 1
+      },
+      {
+        "duration_ns": 60000078145,
+        "nominal_s": 60,
+        "start_offset_ns": 73403308380,
+        "window": 2
+      },
+      {
+        "duration_ns": 60000087139,
+        "nominal_s": 60,
+        "start_offset_ns": 147790482691,
+        "window": 3
+      },
+      {
+        "duration_ns": 60000087182,
+        "nominal_s": 60,
+        "start_offset_ns": 220494362641,
+        "window": 4
+      },
+      {
+        "duration_ns": 60000083314,
+        "nominal_s": 60,
+        "start_offset_ns": 291107229537,
+        "window": 5
+      },
+      {
+        "duration_ns": 60000067297,
+        "nominal_s": 60,
+        "start_offset_ns": 363439388740,
+        "window": 6
+      }
+    ],
+    "c2-c0-base-225118": [
+      {
+        "duration_ns": 60000068450,
+        "nominal_s": 60,
+        "start_offset_ns": 0,
+        "window": 1
+      },
+      {
+        "duration_ns": 60000076915,
+        "nominal_s": 60,
+        "start_offset_ns": 73242440477,
+        "window": 2
+      },
+      {
+        "duration_ns": 60000085473,
+        "nominal_s": 60,
+        "start_offset_ns": 146248017863,
+        "window": 3
+      },
+      {
+        "duration_ns": 60000075958,
+        "nominal_s": 60,
+        "start_offset_ns": 218660514311,
+        "window": 4
+      },
+      {
+        "duration_ns": 60000069565,
+        "nominal_s": 60,
+        "start_offset_ns": 290123632614,
+        "window": 5
+      },
+      {
+        "duration_ns": 60000079609,
+        "nominal_s": 60,
+        "start_offset_ns": 362529330493,
+        "window": 6
+      }
+    ],
+    "c2-c0-base-230300": [
+      {
+        "duration_ns": 60000093675,
+        "nominal_s": 60,
+        "start_offset_ns": 0,
+        "window": 1
+      },
+      {
+        "duration_ns": 60000098441,
+        "nominal_s": 60,
+        "start_offset_ns": 73471560673,
+        "window": 2
+      },
+      {
+        "duration_ns": 60000067782,
+        "nominal_s": 60,
+        "start_offset_ns": 145837914183,
+        "window": 3
+      },
+      {
+        "duration_ns": 60000066445,
+        "nominal_s": 60,
+        "start_offset_ns": 217047724552,
+        "window": 4
+      },
+      {
+        "duration_ns": 60000075150,
+        "nominal_s": 60,
+        "start_offset_ns": 290590687290,
+        "window": 5
+      },
+      {
+        "duration_ns": 60000078943,
+        "nominal_s": 60,
+        "start_offset_ns": 363957149592,
+        "window": 6
+      }
+    ],
+    "c2-c0-base-231138": [
+      {
+        "duration_ns": 60000106029,
+        "nominal_s": 60,
+        "start_offset_ns": 0,
+        "window": 1
+      },
+      {
+        "duration_ns": 8469015553,
+        "nominal_s": 60,
+        "start_offset_ns": 72401701064,
+        "window": 2
+      }
+    ],
+    "c2-c0-base-231441": [
+      {
+        "duration_ns": 60000071681,
+        "nominal_s": 60,
+        "start_offset_ns": 0,
+        "window": 1
+      },
+      {
+        "duration_ns": 60000085181,
+        "nominal_s": 60,
+        "start_offset_ns": 72979964062,
+        "window": 2
+      },
+      {
+        "duration_ns": 60000071702,
+        "nominal_s": 60,
+        "start_offset_ns": 145286565503,
+        "window": 3
+      },
+      {
+        "duration_ns": 60000084228,
+        "nominal_s": 60,
+        "start_offset_ns": 220091197766,
+        "window": 4
+      },
+      {
+        "duration_ns": 60000069426,
+        "nominal_s": 60,
+        "start_offset_ns": 293048219709,
+        "window": 5
+      },
+      {
+        "duration_ns": 60000082889,
+        "nominal_s": 60,
+        "start_offset_ns": 363487779064,
+        "window": 6
+      }
+    ],
+    "c2-c0-base-232304": [
+      {
+        "duration_ns": 60000116608,
+        "nominal_s": 60,
+        "start_offset_ns": 0,
+        "window": 1
+      },
+      {
+        "duration_ns": 60000069977,
+        "nominal_s": 60,
+        "start_offset_ns": 71576298385,
+        "window": 2
+      },
+      {
+        "duration_ns": 60000083912,
+        "nominal_s": 60,
+        "start_offset_ns": 143595412269,
+        "window": 3
+      },
+      {
+        "duration_ns": 60000090490,
+        "nominal_s": 60,
+        "start_offset_ns": 215843427364,
+        "window": 4
+      },
+      {
+        "duration_ns": 60000088605,
+        "nominal_s": 60,
+        "start_offset_ns": 286956760151,
+        "window": 5
+      },
+      {
+        "duration_ns": 60000091161,
+        "nominal_s": 60,
+        "start_offset_ns": 359510022494,
+        "window": 6
+      }
+    ],
+    "c2-c0-base-233136": [
+      {
+        "duration_ns": 60000089798,
+        "nominal_s": 60,
+        "start_offset_ns": 0,
+        "window": 1
+      },
+      {
+        "duration_ns": 60000085439,
+        "nominal_s": 60,
+        "start_offset_ns": 70264706796,
+        "window": 2
+      },
+      {
+        "duration_ns": 60000096904,
+        "nominal_s": 60,
+        "start_offset_ns": 143337633983,
+        "window": 3
+      },
+      {
+        "duration_ns": 60000067977,
+        "nominal_s": 60,
+        "start_offset_ns": 217642634917,
+        "window": 4
+      },
+      {
+        "duration_ns": 60000066294,
+        "nominal_s": 60,
+        "start_offset_ns": 289107442618,
+        "window": 5
+      },
+      {
+        "duration_ns": 60000075358,
+        "nominal_s": 60,
+        "start_offset_ns": 361173618082,
+        "window": 6
+      }
+    ],
+    "c2-c0-base-234003": [
+      {
+        "duration_ns": 60000085191,
+        "nominal_s": 60,
+        "start_offset_ns": 0,
+        "window": 1
+      },
+      {
+        "duration_ns": 60000090346,
+        "nominal_s": 60,
+        "start_offset_ns": 70746683344,
+        "window": 2
+      },
+      {
+        "duration_ns": 26590279316,
+        "nominal_s": 60,
+        "start_offset_ns": 144124899164,
+        "window": 3
+      }
+    ],
+    "c2-c0-base-234421": [
+      {
+        "duration_ns": 60000072429,
+        "nominal_s": 60,
+        "start_offset_ns": 0,
+        "window": 1
+      },
+      {
+        "duration_ns": 30791084208,
+        "nominal_s": 60,
+        "start_offset_ns": 70946088995,
+        "window": 2
+      }
+    ],
+    "c2-c0-base-234729": [
+      {
+        "duration_ns": 60000071111,
+        "nominal_s": 60,
+        "start_offset_ns": 0,
+        "window": 1
+      },
+      {
+        "duration_ns": 60000088906,
+        "nominal_s": 60,
+        "start_offset_ns": 72555265962,
+        "window": 2
+      },
+      {
+        "duration_ns": 60000066455,
+        "nominal_s": 60,
+        "start_offset_ns": 143882720166,
+        "window": 3
+      },
+      {
+        "duration_ns": 60000087950,
+        "nominal_s": 60,
+        "start_offset_ns": 218455307205,
+        "window": 4
+      },
+      {
+        "duration_ns": 60000067399,
+        "nominal_s": 60,
+        "start_offset_ns": 292585793910,
+        "window": 5
+      },
+      {
+        "duration_ns": 60000084444,
+        "nominal_s": 60,
+        "start_offset_ns": 363085628525,
+        "window": 6
+      }
+    ],
+    "r4-c0-base-212357": [
+      {
+        "duration_ns": 60000087138,
+        "nominal_s": 60,
+        "start_offset_ns": 0,
+        "window": 1
+      },
+      {
+        "duration_ns": 60000082981,
+        "nominal_s": 60,
+        "start_offset_ns": 73114823407,
+        "window": 2
+      },
+      {
+        "duration_ns": 60000090230,
+        "nominal_s": 60,
+        "start_offset_ns": 145318049289,
+        "window": 3
+      },
+      {
+        "duration_ns": 60000085360,
+        "nominal_s": 60,
+        "start_offset_ns": 218943969714,
+        "window": 4
+      },
+      {
+        "duration_ns": 60000084988,
+        "nominal_s": 60,
+        "start_offset_ns": 292292927346,
+        "window": 5
+      },
+      {
+        "duration_ns": 60000083628,
+        "nominal_s": 60,
+        "start_offset_ns": 361662366027,
+        "window": 6
+      }
+    ]
+  },
+  "plan_sha256": "a45501de60c3ff24bf79e73db932f48f780aa51980fef82a72a0f4727b70f84e",
+  "tables": {
+    "coalescence": "61a12dea065a402606760a4aa9b94879e7378a107d4653567179f7378d5ffe61",
+    "native": "af6361ec16d7c50b23bce2197425f80053e1a5ef876bd5126b6e35aab7fd3067",
+    "tcp": "d316f03f0304db9b60670d6dc236310cbd68a717e2da9813e49b15225b75b1c4"
+  }
+}
