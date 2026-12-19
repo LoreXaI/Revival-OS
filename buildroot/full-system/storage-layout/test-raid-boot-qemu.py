@@ -27,6 +27,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("images", type=Path)
     parser.add_argument("--qemu", required=True)
+    parser.add_argument("--bitmap", action="store_true", help="use a native internal bitmap")
     parser.add_argument("--interrupt", action="store_true", help="exercise the primary upgrade and a second cut")
     parser.add_argument("--profile", required=True, choices=PROFILES)
     for option in ("console", "layout-helper", "libcrypto", "busybox", "module-tree", "protection-helper"):
@@ -36,6 +37,8 @@ def main():
     if args.interrupt and not primary:
         parser.error("--interrupt requires --profile primary")
     level, count = ("raid1-2" if primary else args.profile).split("-")
+    if args.bitmap and level == "raid0":
+        parser.error("--bitmap requires a redundant level")
     members = " ".join("/dev/sd" + letter + ("3" if primary else "1") for letter in "bcde"[:int(count)])
     device = "/dev/md0" if primary else "/dev/md1"
     md = "/sys/block/" + device.split("/")[-1] + "/md"
@@ -108,8 +111,9 @@ def main():
             guest.sendline("root")
             guest.expect(r"# $", timeout=15)
             metadata = "1.0" if primary else "1.2"
+            bitmap = "--bitmap=internal " if args.bitmap else ""
             shell(guest, f"mdadm --create {device} --metadata={metadata} --level={level} --raid-devices={count} "
-                  f"--run {members}")
+                  f"{bitmap}--run {members}")
             if level != "raid0":
                 shell(guest, f'(mdadm --wait {device} || test "$(cat {md}/sync_action)" = idle) && '
                       f'echo 3600 >{md}/safe_mode_delay')
@@ -129,6 +133,8 @@ def main():
                       f'{VOLUME} mount "$id" && echo "$id" >{STATE}/fixture-id')
             shell(guest, f'echo survivor >{target}/marker && sync && mdadm --examine {members.split()[0]} && '
                   f'cat {md}/layout {md}/component_size && dumpe2fs -h {device} | grep -w needs_recovery')
+            if args.bitmap:
+                shell(guest, f'test "$(cat {md}/consistency_policy)" = bitmap')
             if level != "raid0":
                 for node in members.split():
                     shell(guest, f"mdadm --examine {node} | grep -E 'State *: active$'")

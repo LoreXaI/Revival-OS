@@ -84,7 +84,6 @@ EOF
         case "$features:$(cat "$md/md/consistency_policy")" in 0x0:resync|0x1:bitmap) ;; *) return 1 ;; esac
     fi
     if [ "$volume" = primary ]; then
-        [ "$features" = 0x0 ] || return 1
         write_hash=$(printf 'readwrite %s %s %s %s\n' "$wanted" "$fs" "$serial0" "$serial1" | digest) || return 1
     fi
     stable=$({ printf '%s\n' "$registry_fingerprint $version $level $chunk $layout $features"

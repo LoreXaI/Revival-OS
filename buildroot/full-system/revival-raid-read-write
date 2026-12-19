@@ -138,7 +138,12 @@ write_options() {
 }
 
 member_events() {
-    local role=$1 expected_serial=$2 entry name serial metadata
+    local role=$1 expected_serial=$2 entry name serial metadata expected_features
+    case "$(cat "$md/consistency_policy")" in
+        resync) expected_features=0x0 ;;
+        bitmap) expected_features=0x1 ;;
+        *) return 1 ;;
+    esac
     [ "$(cat "$md/rd$role/state")" = in_sync ] || return 1
     entry=$(readlink -f "$md/rd$role/block") || return 1
     case "$entry" in */usb[0-9]*/*) return 1 ;; /sys/devices/*) ;; *) return 1 ;; esac
@@ -151,11 +156,11 @@ member_events() {
         tolower($1)=="serial number" {sub(/^[^:]*:[[:space:]]*/, ""); sub(/[[:space:]]+$/, ""); print}')
     [ "$serial" = "$expected_serial" ] || return 1
     metadata=$(mdadm --examine "/dev/$name") || return 1
-    printf '%s\n' "$metadata" | awk -F ' : ' -v uuid="$uuid" -v role="$role" '
+    printf '%s\n' "$metadata" | awk -F ' : ' -v uuid="$uuid" -v role="$role" -v features="$expected_features" '
         NF>=2 { key=$1; sub(/^[[:space:]]*/, "", key); fields[key]=$2 }
         END {
             if (fields["Version"]!="1.0" || fields["Raid Level"]!="raid1" || fields["Raid Devices"]!="2" ||
-                fields["Array UUID"]!=uuid || fields["State"]!="clean" || fields["Feature Map"]!="0x0" ||
+                fields["Array UUID"]!=uuid || fields["State"]!="clean" || fields["Feature Map"]!=features ||
                 fields["Array State"] !~ /^AA([[:space:]]|$)/ || fields["Checksum"] !~ / - correct$/ ||
                 fields["Events"] !~ /^[0-9]+$/ || fields["Device Role"] != "Active device " role ||
                 fields["Device UUID"] !~ /^[0-9a-f:]+$/) exit 1
