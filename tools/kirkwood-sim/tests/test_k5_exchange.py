@@ -53,3 +53,12 @@ class Exchange(unittest.TestCase):
         self.m["controllers"][1]["sata_count"]=0
         with self.assertRaisesRegex(ValueError,"inactive"):
             self.read()
+
+    def test_order(self):
+        self.w.update(dashboard_count=2,dashboard_p95_ns=9,dashboard_p99_ns=5)
+        with self.assertRaisesRegex(ValueError,"dashboard order"):
+            self.read()
+        self.w.update(dashboard_p95_ns=3)
+        self.d["poll"][0].update(ext_ns=[5000])
+        with self.assertRaisesRegex(ValueError,"EXT before MAIN"):
+            self.read()

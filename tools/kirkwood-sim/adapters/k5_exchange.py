@@ -22,6 +22,10 @@ def window_check(w, m):
     row_check(w,"windows")
     if w["status"]!="success":
         check(w["stop_reason"],"stop reason")
+    else:
+        check(w["stop_reason"] is None,"success with reason")
+    if None not in (w["dashboard_p95_ns"],w["dashboard_p99_ns"]):
+        check(w["dashboard_p95_ns"] <= w["dashboard_p99_ns"],"dashboard order")
     for start, end in (("start_ns","end_ns"), ("counter_start_ns","counter_end_ns")):
         a, b = w[start], w[end]
         if a is not None and b is not None:
@@ -40,6 +44,9 @@ def window_check(w, m):
         check(x["controller_id"] in {c["controller_id"] for c in m["controllers"] if c["bound"]},
               "storage host")
         check("port" in x and (x["port"] is not None or x["missing_reason"].get("port")), "storage port")
+        if x["port"] is not None:
+            limit=4 if x["controller_id"]=="pcie_7042" else 2
+            check(type(x["port"]) is int and 0 <= x["port"] < limit,"local port")
 
 
 def ratios(w, m):
@@ -68,6 +75,9 @@ def poll_check(p):
     for key in ("main_ns","ext_ns"):
         stamps=p[key] or []
         check(stamps == sorted(stamps),"cause order")
+    if p["main_ns"] is not None and p["ext_ns"] is not None:
+        main,ext=p["main_ns"],p["ext_ns"]
+        check(len(ext)<=len(main) and all(a<=b for a,b in zip(main,ext)),"EXT before MAIN")
     causes=sorted((p["main_ns"] or [])+(p["ext_ns"] or []))
     times=[p["entry_ns"],*causes,p["complete_request_ns"],p["rearm_ns"],p["exit_ns"]]
     known=[t for t in times if t is not None]
@@ -94,6 +104,7 @@ def load(path):
     names=set(m["file_hashes"])
     check({"windows.jsonl","tcp.jsonl"} <= names <= {"windows.jsonl","tcp.jsonl","poll.jsonl"},
           "data file names")
+    check({f.name for f in path.glob("*.jsonl")}==names,"unlisted data")
     data={"poll":[]}
     for name in sorted(names):
         f=path/name
