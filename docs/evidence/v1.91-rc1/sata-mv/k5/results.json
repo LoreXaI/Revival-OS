@@ -1,0 +1,917 @@
+{
+  "controls": [
+    {
+      "actions": 2,
+      "arrival": "between",
+      "controller_id": "pcie_7042",
+      "issued": 2,
+      "lag_us": 0,
+      "port": 1,
+      "preserve": false,
+      "profile": "A",
+      "retired": 2,
+      "status": "success",
+      "trace": [
+        {
+          "at_us": 0,
+          "count": 0,
+          "hc": "0x1",
+          "live": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "main": "0x2",
+          "retired": 0,
+          "step": "response_0",
+          "timer_us": null,
+          "wakeup_us": 3
+        },
+        {
+          "at_us": 3,
+          "count": 0,
+          "hc": "0x1",
+          "live": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "main": "0x2",
+          "retired": 0,
+          "step": "main",
+          "timer_us": null,
+          "wakeup_us": 6
+        },
+        {
+          "at_us": 3,
+          "count": 0,
+          "hc": "0x3",
+          "live": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "main": "0xa",
+          "retired": 0,
+          "step": "response_1",
+          "timer_us": null,
+          "wakeup_us": 6
+        },
+        {
+          "at_us": 3,
+          "count": 0,
+          "hc": "0x2",
+          "live": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "main": "0x8",
+          "retired": 0,
+          "step": "ack",
+          "timer_us": null,
+          "wakeup_us": 6
+        },
+        {
+          "at_us": 6,
+          "count": 0,
+          "hc": "0x2",
+          "live": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "main": "0x8",
+          "retired": 1,
+          "step": "main",
+          "timer_us": null,
+          "wakeup_us": 9
+        },
+        {
+          "at_us": 6,
+          "count": 0,
+          "hc": "0x0",
+          "live": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "main": "0x0",
+          "retired": 1,
+          "step": "ack",
+          "timer_us": null,
+          "wakeup_us": null
+        },
+        {
+          "at_us": 70,
+          "count": 0,
+          "hc": "0x0",
+          "live": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "main": "0x0",
+          "retired": 2,
+          "step": "end",
+          "timer_us": null,
+          "wakeup_us": null
+        }
+      ]
+    },
+    {
+      "actions": 1,
+      "arrival": "none",
+      "controller_id": "pcie_7042",
+      "issued": 1,
+      "lag_us": 0,
+      "port": null,
+      "preserve": false,
+      "profile": "B",
+      "retired": 1,
+      "status": "success",
+      "trace": [
+        {
+          "at_us": 0,
+          "count": 1,
+          "hc": "0x1",
+          "live": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "main": "0x2",
+          "retired": 0,
+          "step": "response_0",
+          "timer_us": 50,
+          "wakeup_us": null
+        },
+        {
+          "at_us": 53,
+          "count": 1,
+          "hc": "0x11",
+          "live": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "main": "0x102",
+          "retired": 0,
+          "step": "main",
+          "timer_us": null,
+          "wakeup_us": 56
+        },
+        {
+          "at_us": 53,
+          "count": 0,
+          "hc": "0x0",
+          "live": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "main": "0x0",
+          "retired": 0,
+          "step": "ack",
+          "timer_us": null,
+          "wakeup_us": null
+        },
+        {
+          "at_us": 117,
+          "count": 0,
+          "hc": "0x0",
+          "live": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "main": "0x0",
+          "retired": 1,
+          "step": "end",
+          "timer_us": null,
+          "wakeup_us": null
+        }
+      ]
+    },
+    {
+      "actions": 2,
+      "arrival": "after",
+      "controller_id": "pcie_7042",
+      "issued": 2,
+      "lag_us": 0,
+      "port": 1,
+      "preserve": false,
+      "profile": "B",
+      "retired": 2,
+      "status": "success",
+      "trace": [
+        {
+          "at_us": 0,
+          "count": 1,
+          "hc": "0x1",
+          "live": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "main": "0x2",
+          "retired": 0,
+          "step": "response_0",
+          "timer_us": 50,
+          "wakeup_us": null
+        },
+        {
+          "at_us": 53,
+          "count": 1,
+          "hc": "0x11",
+          "live": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "main": "0x102",
+          "retired": 0,
+          "step": "main",
+          "timer_us": null,
+          "wakeup_us": 56
+        },
+        {
+          "at_us": 53,
+          "count": 0,
+          "hc": "0x0",
+          "live": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "main": "0x0",
+          "retired": 0,
+          "step": "ack",
+          "timer_us": null,
+          "wakeup_us": null
+        },
+        {
+          "at_us": 53,
+          "count": 1,
+          "hc": "0x2",
+          "live": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "main": "0x8",
+          "retired": 0,
+          "step": "response_1",
+          "timer_us": 103,
+          "wakeup_us": null
+        },
+        {
+          "at_us": 106,
+          "count": 1,
+          "hc": "0x12",
+          "live": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "main": "0x108",
+          "retired": 1,
+          "step": "main",
+          "timer_us": null,
+          "wakeup_us": 109
+        },
+        {
+          "at_us": 106,
+          "count": 0,
+          "hc": "0x0",
+          "live": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "main": "0x0",
+          "retired": 1,
+          "step": "ack",
+          "timer_us": null,
+          "wakeup_us": null
+        },
+        {
+          "at_us": 170,
+          "count": 0,
+          "hc": "0x0",
+          "live": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "main": "0x0",
+          "retired": 2,
+          "step": "end",
+          "timer_us": null,
+          "wakeup_us": null
+        }
+      ]
+    },
+    {
+      "actions": 2,
+      "arrival": "between",
+      "controller_id": "pcie_7042",
+      "issued": 2,
+      "lag_us": 4,
+      "port": 1,
+      "preserve": false,
+      "profile": "B",
+      "retired": 2,
+      "status": "success",
+      "trace": [
+        {
+          "at_us": 0,
+          "count": 1,
+          "hc": "0x1",
+          "live": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "main": "0x2",
+          "retired": 0,
+          "step": "response_0",
+          "timer_us": 50,
+          "wakeup_us": null
+        },
+        {
+          "at_us": 53,
+          "count": 1,
+          "hc": "0x11",
+          "live": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "main": "0x102",
+          "retired": 0,
+          "step": "main",
+          "timer_us": null,
+          "wakeup_us": 56
+        },
+        {
+          "at_us": 53,
+          "count": 2,
+          "hc": "0x13",
+          "live": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "main": "0x10a",
+          "retired": 0,
+          "step": "response_1",
+          "timer_us": null,
+          "wakeup_us": 56
+        },
+        {
+          "at_us": 53,
+          "count": 0,
+          "hc": "0x2",
+          "live": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "main": "0x8",
+          "retired": 0,
+          "step": "ack",
+          "timer_us": null,
+          "wakeup_us": 56
+        },
+        {
+          "at_us": 56,
+          "count": 0,
+          "hc": "0x2",
+          "live": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "main": "0x8",
+          "retired": 1,
+          "step": "main",
+          "timer_us": null,
+          "wakeup_us": 59
+        },
+        {
+          "at_us": 56,
+          "count": 0,
+          "hc": "0x0",
+          "live": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "main": "0x0",
+          "retired": 1,
+          "step": "ack",
+          "timer_us": null,
+          "wakeup_us": 59
+        },
+        {
+          "at_us": 123,
+          "count": 0,
+          "hc": "0x0",
+          "live": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "main": "0x0",
+          "retired": 2,
+          "step": "end",
+          "timer_us": null,
+          "wakeup_us": null
+        }
+      ]
+    }
+  ],
+  "historic": {
+    "clear_ok": 448,
+    "clear_pending": 32,
+    "preserve_ok": 480
+  },
+  "profiles": [
+    {
+      "hosts": [
+        {
+          "active_ports": [
+            0,
+            1
+          ],
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_linux": null,
+          "metrics": {
+            "actions": 64,
+            "issued": 128,
+            "per_port": [
+              {
+                "completed": 64,
+                "port": 0
+              },
+              {
+                "completed": 64,
+                "port": 1
+              }
+            ],
+            "reads": 512,
+            "retired": 128,
+            "writes": 320
+          },
+          "missing_reason": "physical mapping and Linux vector unobserved",
+          "ncq_limit": 31,
+          "orion_hwirq": 9,
+          "path": "PCIe_INTx",
+          "physical_mapping": null,
+          "ports": 4,
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "active_ports": null,
+          "binding": "unbound",
+          "controller_id": "soc_kirkwood",
+          "irq_linux": null,
+          "metrics": null,
+          "missing_reason": "unbound controller, no measurements",
+          "ncq_limit": null,
+          "orion_hwirq": 21,
+          "path": "SoC",
+          "physical_mapping": null,
+          "ports": 2,
+          "sata_count": null,
+          "sata_usec": null
+        }
+      ],
+      "order": [
+        9
+      ],
+      "profile": "r4_unbound",
+      "rounds": 64,
+      "snapshots": 64
+    },
+    {
+      "hosts": [
+        {
+          "active_ports": [
+            0,
+            1
+          ],
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_linux": null,
+          "metrics": {
+            "actions": 64,
+            "issued": 128,
+            "per_port": [
+              {
+                "completed": 64,
+                "port": 0
+              },
+              {
+                "completed": 64,
+                "port": 1
+              }
+            ],
+            "reads": 512,
+            "retired": 128,
+            "writes": 320
+          },
+          "missing_reason": "physical mapping and Linux vector unobserved",
+          "ncq_limit": 31,
+          "orion_hwirq": 9,
+          "path": "PCIe_INTx",
+          "physical_mapping": null,
+          "ports": 4,
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "active_ports": [],
+          "binding": "bound",
+          "controller_id": "soc_kirkwood",
+          "irq_linux": null,
+          "metrics": {
+            "actions": 0,
+            "issued": 0,
+            "per_port": [],
+            "reads": 0,
+            "retired": 0,
+            "writes": 0
+          },
+          "missing_reason": "physical mapping and Linux vector unobserved, no drive to negotiate NCQ",
+          "ncq_limit": null,
+          "orion_hwirq": 21,
+          "path": "SoC",
+          "physical_mapping": null,
+          "ports": 2,
+          "sata_count": 0,
+          "sata_usec": 0
+        }
+      ],
+      "order": [
+        9
+      ],
+      "profile": "sata01_empty",
+      "rounds": 64,
+      "snapshots": 64
+    },
+    {
+      "hosts": [
+        {
+          "active_ports": [
+            0,
+            1
+          ],
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_linux": null,
+          "metrics": {
+            "actions": 64,
+            "issued": 128,
+            "per_port": [
+              {
+                "completed": 64,
+                "port": 0
+              },
+              {
+                "completed": 64,
+                "port": 1
+              }
+            ],
+            "reads": 512,
+            "retired": 128,
+            "writes": 320
+          },
+          "missing_reason": "physical mapping and Linux vector unobserved",
+          "ncq_limit": 31,
+          "orion_hwirq": 9,
+          "path": "PCIe_INTx",
+          "physical_mapping": null,
+          "ports": 4,
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "active_ports": [
+            0,
+            1
+          ],
+          "binding": "bound",
+          "controller_id": "soc_kirkwood",
+          "irq_linux": null,
+          "metrics": {
+            "actions": 64,
+            "issued": 128,
+            "per_port": [
+              {
+                "completed": 64,
+                "port": 0
+              },
+              {
+                "completed": 64,
+                "port": 1
+              }
+            ],
+            "reads": 512,
+            "retired": 128,
+            "writes": 320
+          },
+          "missing_reason": "physical mapping and Linux vector unobserved",
+          "ncq_limit": 31,
+          "orion_hwirq": 21,
+          "path": "SoC",
+          "physical_mapping": null,
+          "ports": 2,
+          "sata_count": 0,
+          "sata_usec": 0
+        }
+      ],
+      "order": [
+        21,
+        9
+      ],
+      "profile": "sata01_active",
+      "rounds": 64,
+      "snapshots": 64
+    }
+  ],
+  "reference": "16f0401fae4cf247e626e9d286f1d2ab44a0ad4f",
+  "schema_version": "sata-k5-local-v1",
+  "search": {
+    "clear": {
+      "actions": 1,
+      "arrival": "between",
+      "controller_id": "pcie_7042",
+      "issued": 2,
+      "lag_us": 0,
+      "port": 1,
+      "preserve": false,
+      "profile": "B",
+      "retired": 1,
+      "status": "no_progress",
+      "trace": [
+        {
+          "at_us": 0,
+          "count": 1,
+          "hc": "0x1",
+          "live": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "main": "0x2",
+          "retired": 0,
+          "step": "response_0",
+          "timer_us": 50,
+          "wakeup_us": null
+        },
+        {
+          "at_us": 53,
+          "count": 1,
+          "hc": "0x11",
+          "live": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "main": "0x102",
+          "retired": 0,
+          "step": "main",
+          "timer_us": null,
+          "wakeup_us": 56
+        },
+        {
+          "at_us": 53,
+          "count": 2,
+          "hc": "0x13",
+          "live": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "main": "0x10a",
+          "retired": 0,
+          "step": "response_1",
+          "timer_us": null,
+          "wakeup_us": 56
+        },
+        {
+          "at_us": 53,
+          "count": 0,
+          "hc": "0x2",
+          "live": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "main": "0x8",
+          "retired": 0,
+          "step": "ack",
+          "timer_us": null,
+          "wakeup_us": null
+        },
+        {
+          "at_us": 53,
+          "count": 0,
+          "hc": "0x2",
+          "live": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "main": "0x8",
+          "retired": 1,
+          "step": "end",
+          "timer_us": null,
+          "wakeup_us": null
+        }
+      ]
+    },
+    "controller_id": "pcie_7042",
+    "distinct_progress": 12,
+    "one_response_pairs": 5,
+    "preserve": {
+      "actions": 2,
+      "arrival": "between",
+      "controller_id": "pcie_7042",
+      "issued": 2,
+      "lag_us": 0,
+      "port": 1,
+      "preserve": true,
+      "profile": "B",
+      "retired": 2,
+      "status": "success",
+      "trace": [
+        {
+          "at_us": 0,
+          "count": 1,
+          "hc": "0x1",
+          "live": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "main": "0x2",
+          "retired": 0,
+          "step": "response_0",
+          "timer_us": 50,
+          "wakeup_us": null
+        },
+        {
+          "at_us": 53,
+          "count": 1,
+          "hc": "0x11",
+          "live": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "main": "0x102",
+          "retired": 0,
+          "step": "main",
+          "timer_us": null,
+          "wakeup_us": 56
+        },
+        {
+          "at_us": 53,
+          "count": 2,
+          "hc": "0x13",
+          "live": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "main": "0x10a",
+          "retired": 0,
+          "step": "response_1",
+          "timer_us": null,
+          "wakeup_us": 56
+        },
+        {
+          "at_us": 53,
+          "count": 1,
+          "hc": "0x2",
+          "live": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "main": "0x8",
+          "retired": 0,
+          "step": "ack",
+          "timer_us": 103,
+          "wakeup_us": null
+        },
+        {
+          "at_us": 106,
+          "count": 1,
+          "hc": "0x12",
+          "live": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "main": "0x108",
+          "retired": 1,
+          "step": "main",
+          "timer_us": null,
+          "wakeup_us": 109
+        },
+        {
+          "at_us": 106,
+          "count": 0,
+          "hc": "0x0",
+          "live": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "main": "0x0",
+          "retired": 1,
+          "step": "ack",
+          "timer_us": null,
+          "wakeup_us": null
+        },
+        {
+          "at_us": 170,
+          "count": 0,
+          "hc": "0x0",
+          "live": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "main": "0x0",
+          "retired": 2,
+          "step": "end",
+          "timer_us": null,
+          "wakeup_us": null
+        }
+      ]
+    },
+    "shortest_responses": 2,
+    "two_response_pairs": 60
+  },
+  "source_kind": "simulated",
+  "sources": {
+    "k5/storage.py": "4c5d30da28264dac165cbfd8c2791034febff2274473047b50780a5149c287fb",
+    "performance/study.py": "86b4ad3335625ff615194801a1da5f37e00323de1d7f043a5fbbcd1f02cfcdf1",
+    "replay.py": "66f2da7e68ebd6b9725856651cfbcc97551f473f519f88057099a7b3f4e7548b",
+    "sim/campaign.py": "ad4f3f70aafc0ab6fa949bad716ec88ad1ca4f813be6761c9c06cb0f57bf30d5",
+    "sim/edma.py": "f2fed2c2283200949d19ef647ed59ddac52f05790c373d6594d800d083c070d2",
+    "sim/irq.py": "7ce158548256a708ac456de41b6226b9068511bba43f3f5ebc9b8485bb763832",
+    "sim/progress.py": "0ebbd614a747c6fff15963a2eb7f2966f4b26f6ca04eddfc28041196b9a54095",
+    "sim/sensitivity.py": "d2056c1d956c43aadbc65843acaee1e5c15faa0f715c4b0401fdbcc6fb85d183",
+    "sim/sensitivity.tsv": "124dcae57f5baa2fd8969f5ec265e0267072ca91bb25958667273f3e0e428e6e"
+  },
+  "units": {
+    "io": "requests",
+    "mmio": "accesses",
+    "time": "us"
+  }
+}
