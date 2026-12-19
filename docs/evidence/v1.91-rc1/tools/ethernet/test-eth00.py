@@ -192,5 +192,6 @@ int main(void)
 with tempfile.TemporaryDirectory(dir=".") as d:
     exe = str(Path(d) / "fixture")
     subprocess.run(["cc", "-std=gnu11", "-O2", "-Wall", "-Werror", "-x", "c",
+                    "-fsanitize=address,undefined", "-fno-sanitize-recover=all", "-no-pie",
                     "-", "-o", exe], input=prefix + poll + tests, text=True, check=True)
-    subprocess.run([exe], check=True)
+    subprocess.run([exe], check=True, timeout=15)

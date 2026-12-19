@@ -6,7 +6,7 @@ import tempfile
 
 
 def extract(source, signature):
-    start = source.index("static " + signature + "(")
+    start = source.rindex("static " + signature + "(")
     return source[start:source.index("\n}", start) + 2] + "\n"
 
 
@@ -18,9 +18,12 @@ def verify(path):
     if "static int mv643xx_eth_refill(" in source:
         signatures.extend(["int mv643xx_eth_refill", "int mv643xx_eth_rx_poll",
                            "bool mv643xx_eth_repoll", "void mv643xx_eth_complete"])
-    signatures.append("int mv643xx_eth_poll")
+    signatures.extend(["int mv643xx_eth_poll", "inline void oom_timer_wrapper",
+                       "int mv643xx_eth_open", "int mv643xx_eth_stop"])
     body = shared + "".join(extract(source, sig) for sig in signatures)
     flags = ["-DSAMPLE"] if "poll_start(" in source else []
+    if "u8 refill_deferred;" in source:
+        flags.append("-DRECOVER=1")
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
         (root / "refill.inc").write_text(body)

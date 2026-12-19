@@ -58,7 +58,7 @@ struct mv643xx_eth_private {
 	struct tx_queue txq[8];
 	struct rx_queue rxq[8];
 	int txq_count,rxq_count;
-	u8 next_refill,next_txq,next_rxq,work_tx,work_rx,work_tx_end,work_link,work_rx_refill,oom;
+	u8 refill_deferred,next_refill,next_txq,next_rxq,work_tx,work_rx,work_tx_end,work_link,work_rx_refill,oom;
 	u32 int_mask;
 	bool port_up;
 #ifdef CONFIG_MV643XX_ETH_POLL_STATS
