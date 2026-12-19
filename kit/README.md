@@ -38,7 +38,7 @@ The assembler checks the kernel module index, creates a clean 256 MiB state part
 
 ## Add MD modules to an existing LCD root
 
-For the 1.91 candidate, use the matching `lib/modules/<release>` directory extracted from an offline r3 root. The command accepts LCD Net or LCD Lab. Both use the unmodified public **LCD Net** `kernel/artifacts/linux.config` as a pinned input. Install host `kmod` for `depmod` and `modinfo`. Use a separate output per release.
+For 1.91-rc1 r4, use the matching `lib/modules/<release>` directory extracted from an offline r3 root. The command accepts LCD Net or LCD Lab. Both use the unmodified public **LCD Net** `kernel/artifacts/linux.config` as a pinned input. Install host `kmod` for `depmod` and `modinfo`. Use a separate output per release.
 
 ```sh
 release=6.12.119-lcd-net-revival-direct-services
@@ -47,10 +47,14 @@ bash kit/build-kernel.sh --raid-modules "$REVIVAL_LINUX_ARCHIVE" "$REVIVAL_ARM_H
 (cd out/raid-net/kernel/modroot && sha256sum -c ../SHA256SUMS)
 ```
 
-Use the resulting `kernel/modroot/lib/modules/<release>` as the complete module tree for that release in a fresh staging directory. For an integrated LCD Net build, place it at that path in the prepared template inputs. The prepared boot kernel, rescue image and original r3 rollback root stay unchanged. The additional drivers and dependency indices belong to p1. Check any separately assembled p1 with the following command.
+Use the resulting `kernel/modroot/lib/modules/<release>` as the complete module tree for that release in a fresh staging directory. For an integrated LCD Net build, place it at that path in the prepared template inputs. The prepared boot kernel, rescue image and original r3 rollback root stay unchanged.
+
+The build installs the [r4 MD patches](../kernel/README.md) in `md-mod.ko` alongside the additional drivers and dependency indices in p1. The core accounts for I/O started at tick zero and uses a fixed depth of 4 for explicit native MD checks on ARM32. Recovery, resync, repair and reshape keep the existing activity detector. Both LCD profiles disable module unloading and symbol versioning. The new core takes effect at cold boot.
+
+The build checks the kernel image, RAID1 module, loader ABI, imported and exported symbols, and the original and updated MD core digests for the selected profile. Check any separately assembled p1 with the following command.
 
 ```sh
-python3 buildroot/full-system/kernel/check-raid-modules.py \
+python3 buildroot/full-system/kernel/check-raid-modules.py --lcd-r4 \
   "out/raid-net/kernel/modroot/lib/modules/$release" --image "$CANDIDATE_ROOT"
 ```
 

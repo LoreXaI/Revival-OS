@@ -2,6 +2,7 @@
 """Check the MD module ABI and depmod closure, optionally against a p1 readback."""
 
 import argparse
+import hashlib
 from pathlib import Path
 import runpy
 import subprocess
@@ -11,9 +12,13 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 module_info = runpy.run_path(str(HERE.parent / "direct-rootfs1/pack.py"))["module_info"]
 PERSONALITIES = ("raid0", "raid1", "raid10", "raid456")
+LCD_R4_CORE = {
+    "6.12.119-lcd-lab-revival-direct-services": "49d31b9489efe34fa69d70c2446d51f668d745d18bfd0eda290f3286a409247f",
+    "6.12.119-lcd-net-revival-direct-services": "1cabb0891cdc4b00979b3e32eff8a17cdd383b35e37c844aa521cb2ade30c53b",
+}
 
 
-def check(tree):
+def check(tree, lcd_r4=False):
     indexed = {}
     for line in (tree / "modules.dep").read_text().splitlines():
         path, deps = line.split(":", 1)
@@ -54,6 +59,10 @@ def check(tree):
         visit(name)
     if "md_mod" not in closures:
         raise ValueError("missing MD core")
+    if lcd_r4:
+        core = tree / indexed["md_mod"][0]
+        if hashlib.sha256(core.read_bytes()).hexdigest() != LCD_R4_CORE.get(tree.name):
+            raise ValueError(f"expected the qualified r4 LCD MD core: {core}")
     print(f"PASS {tree.name} MD personalities and dependencies ({len(closures)} modules)")
 
 
@@ -76,7 +85,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("tree", type=Path)
     parser.add_argument("--image", type=Path)
+    parser.add_argument("--lcd-r4", action="store_true", help="require the qualified 1.91-rc1 r4 LCD MD core")
     args = parser.parse_args()
-    check(args.tree)
+    check(args.tree, args.lcd_r4)
     if args.image:
         readback(args.tree, args.image)
