@@ -1,0 +1,107 @@
+--- a/drivers/md/md.c
++++ b/drivers/md/md.c
+@@ -8748,6 +8748,77 @@
+ 	return idle;
+ }
+ 
++/*
++ * Native 32-bit MD, Linux 6.12.119.  The virtual disk is bio-based.
++ * Count ordinary I/O from bio_start_io_acct(), not requests in the
++ * member drivers.  Like bdev_count_inflight() after c007062188d8,
++ * clamp negative cross-CPU samples separately in each direction.
++ */
++static bool md_normal_io_inflight(struct block_device *part)
++{
++	int read = 0, write = 0;
++	int cpu;
++
++	for_each_possible_cpu(cpu) {
++		read += part_stat_local_read_cpu(part, in_flight[READ], cpu);
++		write += part_stat_local_read_cpu(part, in_flight[WRITE], cpu);
++	}
++
++	return read > 0 || write > 0;
++}
++
++#define MD_SYNC_IO_DEPTH 4
++
++static bool md_sync_may_continue(struct mddev *mddev, enum sync_action action,
++				 unsigned long *normal_io_events, bool init)
++{
++	struct gendisk *disk = mddev->gendisk;
++	struct md_rdev *rdev;
++	unsigned long events;
++	bool idle = true;
++	int level = mddev->level;
++	int sectors = level >= 4 && level <= 6 ? 8 : 128;
++
++	/*
++	 * Use the action selected by md_do_sync() at thread start. In 6.12
++	 * MD_RECOVERY_CHECK distinguishes explicit checks from repairs.
++	 * DM has no native MD gendisk. Keep all other paths unchanged.
++	 */
++	if (!IS_ENABLED(CONFIG_ARM) || !disk || action != ACTION_CHECK)
++		return is_mddev_idle(mddev, init);
++
++	/* Don't advance any baseline below the threshold (03720d82d730). */
++	if (!init && atomic_read(&mddev->recovery_active) <
++	    MD_SYNC_IO_DEPTH * sectors)
++		return true;
++
++	/* e5797ae7033f: check completions and outstanding foreground I/O. */
++	events = part_stat_read_accum(disk->part0, sectors);
++	if (!init && (events > *normal_io_events ||
++		      md_normal_io_inflight(disk->part0)))
++		idle = false;
++	*normal_io_events = events;
++
++	/* Sample every partition, even if a different device is busy. */
++	rcu_read_lock();
++	rdev_for_each_rcu(rdev, mddev) {
++		struct block_device *part = rdev->bdev;
++
++		if (!bdev_is_partition(part))
++			continue;
++
++		events = part_stat_read_accum(part->bd_disk->part0, sectors) -
++			 part_stat_read_accum(part, sectors);
++		/* Preserve all unsigned-long bits in the existing ARM32 int. */
++		if (!init && events > (unsigned int)rdev->last_events)
++			idle = false;
++		rdev->last_events = events;
++	}
++	rcu_read_unlock();
++
++	return idle;
++}
++
+ void md_done_sync(struct mddev *mddev, int blocks, int ok)
+ {
+ 	/* another "blocks" (512byte) blocks have been synced */
+@@ -9105,6 +9176,7 @@
+ 	unsigned int currspeed = 0, window;
+ 	sector_t max_sectors,j, io_sectors, recovery_done;
+ 	unsigned long mark[SYNC_MARKS];
++	unsigned long normal_io_events = 0;
+ 	unsigned long update_time;
+ 	sector_t mark_cnt[SYNC_MARKS];
+ 	int last_mark,m;
+@@ -9227,7 +9299,7 @@
+ 	pr_debug("md: using maximum available idle IO bandwidth (but not more than %d KB/sec) for %s.\n",
+ 		 speed_max(mddev), desc);
+ 
+-	is_mddev_idle(mddev, 1); /* this initializes IO event counters */
++	md_sync_may_continue(mddev, action, &normal_io_events, true);
+ 
+ 	io_sectors = 0;
+ 	for (m = 0; m < SYNC_MARKS; m++) {
+@@ -9370,7 +9442,8 @@
+ 				msleep(500);
+ 				goto repeat;
+ 			}
+-			if (!is_mddev_idle(mddev, 0)) {
++			if (!md_sync_may_continue(mddev, action,
++						  &normal_io_events, false)) {
+ 				/*
+ 				 * Give other IO more of a chance.
+ 				 * The faster the devices, the less we wait.

@@ -60,6 +60,8 @@ Con la r3 puoi usare il File Manager durante una verifica RAID1 sana. Puoi anche
 
 La candidata di sviluppo basata sulla r3 usa il calendario esistente anche per i volumi aggiuntivi gestiti. In **Manutenzione** ciascun volume ha stati, ritardi ed esiti propri. I test SMART riguardano i membri ammessi. La verifica di coerenza riguarda RAID1, RAID10, RAID5 e RAID6 sani e montati in scrittura. Il RAID0 espone i test SMART. Dopo un cambio d’identità, lo scheduler attende una topologia verificata prima di emettere un comando. [Contratto e perimetro di qualifica](https://github.com/LoreXaI/Revival-OS/blob/candidate/1.91/docs/evidence/v1.91-rc1/storage-volume-maintenance.md)
 
+Il laboratorio ha misurato in ARM926 una variante Linux MD che riduce la latenza delle letture concorrenti durante il check RAID1. La r3 usa la politica nativa. Il rapporto raccoglie le misure del guest e la qualifica funzionale delle geometrie, con la prova sul TS‑419P+ ancora da eseguire per questa variante. [Risultati sulla profondità di verifica](https://github.com/LoreXaI/Revival-OS/blob/candidate/1.91/docs/evidence/v1.91-rc1/storage-md-depth4.md)
+
 La [scheda delle misure](../testing/performance.md#diagnostica-storage-e-standby) riporta i risultati osservati sulla RC25 con SMART opportunistico. Sulla revisione finale è documentato il nuovo stato di quiete termica. La verifica del ciclo completo di standby e della discesa della ventola sulla revisione finale resta aperta.
 
 ## Inventario passivo e usura meccanica
