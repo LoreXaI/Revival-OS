@@ -88,3 +88,16 @@ T=tools/smb-datapath/closure
 python3 -B "$T/reconcile.py" "$T"/sim06/closure-os-*
 python3 -B "$T/pairs.py" "$T"/sim06/closure-os-*
 ```
+
+## Screening S/O con le altre due offerte
+
+Ciascuna serie comprende i due controlli O e una sola coppia. Tutte le otto finestre si chiudono con digest e lunghezza verificati, con 20 osservazioni dashboard valide per finestra e senza errori. Il singolo ordine osservato per carico limita la generalizzazione.
+
+| Carico e ordine | SMB O / S, MiB/s | NFS O / S, MiB/s | Δ S−O pausa massima, s | Δ p95 dashboard, ms |
+|---|---:|---:|---:|---:|
+| [Isolato](../../../tools/smb-datapath/closure/sim06/closure-screen-solo/manifest.json) · O poi S | 2,667 / 2,933 | 0 / 0 | +0,400 | +36,195 |
+| [NFS libero](../../../tools/smb-datapath/closure/sim06/closure-screen-free/manifest.json) · S poi O | 1,067 / 1,067 | 22,433 / 23,400 | −1,800 | −50,096 |
+
+In isolamento il guadagno SMB di 16 MiB supera il margine di 8 MiB. L'aumento della pausa rimane entro la deriva dei controlli di 1,100112 s. Non è stato offerto traffico NFS. Il socket del mount è assente ai due estremi TCP nelle prime tre finestre e compare solo alla seconda osservazione in r4. Il campo `closure.nfs_tcp_status` conserva la distinzione tra `absent` e `missing_first`. Nessun delta TCP attribuito a NFS.
+
+A NFS libero S e O consegnano 64 MiB SMB ciascuno. L'aggregato passa da 23,500 a 24,467 MiB/s per la differenza NFS di 58 MiB. La quota SMB scende dal 4,54% al 4,36%. La deriva dei controlli O di 51 MiB NFS è vicina al guadagno. La pausa massima si riduce da 14,400 a 12,600 s, oltre il margine di 1 s. La variazione di carico NFS limita l'attribuzione.
