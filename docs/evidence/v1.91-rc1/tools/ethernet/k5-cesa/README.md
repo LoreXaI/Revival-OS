@@ -37,6 +37,14 @@ Per i quattro timeout `read_observation.failures` conserva la richiesta READ e l
 - **Copertura.** Le finestre s9 riuscite hanno 58 letture in circa 57 s. La quinta ne ha 12 e il campionatore termina con codice 255. `host_launch_ns` e `host_reaped_ns` delimitano sul client l'avvio e la raccolta del processo di osservazione. Il costo CPU cumulativo della sonda è quello all'ultima lettura. I fault riguardano il processo, i context switch il solo leader. La somma dei valori RSS simultanei può contare pagine condivise più volte.
 - **Intersezioni.** `intersections` usa il clock monotono NAS comune a TCP e campionatore. Si prendono solo letture interamente interne alla coppia TCP dello stesso socket. `inner_span_ns` è il limite inferiore fra fine della prima lettura e inizio dell'ultima. Tick e IRQ sono differenze fra letture, senza interpolazione ai bordi. Le intersezioni dei due socket possono sovrapporsi e non si sommano. Non si allineano uptime, monotono NAS e monotono client tramite offset presunti. Nessun costo CPU/MiB di sistema deriva da finestre disallineate.
 
+## GET programmati
+
+[Il lotto s12](../../../k5-exchange/cesa-matched-01/manifest.json) contiene tre coppie, sei finestre riuscite e 18 GET completi. Ogni finestra ha 48 MiB SMB verificati. L'offerta NFS è costante, i byte NFS verificati variano tra 469 e 480 MiB. Il piano usa gli istanti +2, +22 e +42 s e ammette 250 ms di ritardo massimo. [Risultati Samba di s12](https://github.com/LoreXaI/Revival-OS/blob/74cf8512ab86ed71e8fd6c403d96af2317f5c6d8/docs/evidence/v1.91-rc1/smb-k5-cesa-performance.md)
+
+Il profilo `scheduled_gets` documenta appuntamenti, decisione di invio, trasferimento, controllo del digest e scadenza per ogni GET di 16 MiB. L'obiettivo è la stessa domanda SMB nella coppia. NFS ha l'offerta fissata a 8 MiB/s e il numeratore verificato misurato separatamente. Le pause globali includono le attese programmate. Il massimo intervallo fra scritture dentro al singolo GET è `max_active_sink_gap_us`. Il programma ridotto e gli eventuali piloti costituiscono gruppi distinti.
+
+Il worker isolato è identificato per albero SMB e parentela prima e dopo i GET. Si esportano i tick propri, gli intervalli di lettura sui due clock e gli incrementi dei fault. L'RSS del worker è osservato ai due estremi in modo indipendente. Non si stima un picco dai due valori. Il primo riscontro termina prima del carico e il secondo parte dopo la scadenza. La differenza include l'attesa fra comandi ed esclude il login, la chiusura del client, il master e i figli terminati. Non si trasferisce questa attribuzione ai campioni periodici delle prove a tempo. La residenza del file SMB dopo la preparazione non è misurata.
+
 ## Controlli pubblici
 
 Dalla radice del repository, con Python 3.10 o successivo, i comandi seguenti verificano file, popolazione, contatori, campi ammessi e coperture.
@@ -48,6 +56,7 @@ python3 -B "$T/preflight.py" "$E/k5-exchange/cesa-preflight-01"
 for batch in "$E"/k5-exchange/cesa-same-read-*; do
     python3 -B "$T/timed.py" "$batch"
 done
+python3 -B "$T/matched.py" "$E/k5-exchange/cesa-matched-01"
 python3 -B -m unittest discover -s "$T"
 ```
 
