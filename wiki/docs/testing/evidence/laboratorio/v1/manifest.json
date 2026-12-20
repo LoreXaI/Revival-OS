@@ -1,0 +1,112 @@
+{
+  "attachments": {
+    "campagne.json": "39d3266f42fba997fc9baac4fe29c02e9f1a71d2371640a583c1a8522ebdecd1",
+    "lots.json": "f118dce381d4f7f9834c55fa79e8535b43765f2567ae70165773fa5ebaec77b3"
+  },
+  "date": "2026-12-20",
+  "limits": "Nessuna validazione temporale del NAS tramite simulazione. Repliche e misure grezze restano legate al protocollo di origine. Immagini e file privati esclusi.",
+  "reproduce": "git show COMMIT:CHEMIN | sha256sum sulle revisioni indicate. Vedere i protocolli dei dossier per la ripetizione delle prove.",
+  "scope": "TS-419P+, dossier sperimentali 1.91. Ricerca, qualifica fisica e distribuzione hanno stati indipendenti.",
+  "sources": {
+    "C1/C2": {
+      "branch": "experimental/mv643xx-eth",
+      "path": "docs/evidence/v1.91-rc1/kernel-mv643xx-c-series-results.md",
+      "sha": "389ded37b221669903200be7f369efce8482325c",
+      "sha256": "8e8d3f636ead32444a431d61c455cf7d0417e25f746ca7ae5af93806e295471e"
+    },
+    "ETH-01": {
+      "branch": "experimental/mv643xx-eth",
+      "path": "docs/evidence/v1.91-rc1/kernel-mv643xx-physical.md",
+      "sha": "389ded37b221669903200be7f369efce8482325c",
+      "sha256": "b232c113ad195a9d6154a675d0edb11c86724647ae23a3ae9c35df29b51bea51"
+    },
+    "ETH-05A": {
+      "branch": "experimental/mv643xx-eth",
+      "path": "docs/evidence/v1.91-rc1/kernel-mv643xx-physical.md",
+      "sha": "389ded37b221669903200be7f369efce8482325c",
+      "sha256": "b232c113ad195a9d6154a675d0edb11c86724647ae23a3ae9c35df29b51bea51"
+    },
+    "ETH-05B": {
+      "branch": "experimental/mv643xx-eth",
+      "path": "docs/evidence/v1.91-rc1/kernel-mv643xx-physical.md",
+      "sha": "389ded37b221669903200be7f369efce8482325c",
+      "sha256": "b232c113ad195a9d6154a675d0edb11c86724647ae23a3ae9c35df29b51bea51"
+    },
+    "MEM-01": {
+      "branch": "experimental/ethernet-consolidation",
+      "path": "wiki/docs/testing/ethernet-mem01.md",
+      "sha": "8862a08a48305f1b35a0b4e94f209da9ad6551fb",
+      "sha256": "bdaaaff142fe8b08aa1fc94b0f85a7a8dc2c8ac3123aeeaa39bc147450ece971"
+    },
+    "ML-01": {
+      "branch": "experimental/kirkwood-policy",
+      "path": "tools/kirkwood-policy/diagnosis/README.md",
+      "sha": "73a727824138d6410ce479260c6f961c47977ed6",
+      "sha256": "db60984c9170eb2677589e32fbf607b9189884dc9c66d3f85e5dcb84b2365005"
+    },
+    "ML-02": {
+      "branch": "experimental/kirkwood-policy",
+      "path": "tools/kirkwood-policy/ml02/README.md",
+      "sha": "73a727824138d6410ce479260c6f961c47977ed6",
+      "sha256": "529a9cc574dafc9e1d3c814c16fc6e67dda32276d9f01f125d66c56990c16891"
+    },
+    "ML-03": {
+      "branch": "experimental/kirkwood-policy",
+      "path": "tools/kirkwood-policy/ml03/README.md",
+      "sha": "73a727824138d6410ce479260c6f961c47977ed6",
+      "sha256": "ac8e162deb00512fc8d0876323f2083d3447c8ccadbe1b0e450ba789d2e723b3"
+    },
+    "QK-01": {
+      "branch": "experimental/qemu-kirkwood-bridge",
+      "path": "wiki/docs/testing/qk01.md",
+      "sha": "174b2cfd0d7ae93f27d7656d7f0de9072908ad67",
+      "sha256": "e52e877614e9ed75875920a01dbbedaf430738a27b2493e67879008bc4be9f72"
+    },
+    "RC-INT-01": {
+      "branch": "experimental/1.91-integration",
+      "path": "wiki/docs/testing/rc-int-01.md",
+      "sha": "8749da7f210011050a734c7de2965ce50638701d",
+      "sha256": "e7592856bc6d105b855c79b6ecbbc29810c1665be51a1a24a54fbb91f8b2630b"
+    },
+    "S1": {
+      "branch": "experimental/1.91-smb-integration",
+      "path": "wiki/docs/testing/smb-s1.md",
+      "sha": "2585177c3138561cf1ae0c77b980ac81a8328055",
+      "sha256": "a7fa467897f7560188814ec6a2e0be29344e22e026ebd986a87b01a440261a1b"
+    },
+    "SATA-01": {
+      "branch": "experimental/sata-mv",
+      "path": "docs/evidence/v1.91-rc1/sata-mv/phase2.md",
+      "sha": "610c292ea8ada622f184970c5bdf1729f4715460",
+      "sha256": "f405df5bf9c98adb7e79a56195bde4c9efa48c257bbcb2de32de91595d712f66"
+    },
+    "SIM-06": {
+      "branch": "experimental/kirkwood-sim",
+      "path": "tools/kirkwood-sim/k6/HANDOFF-A6.md",
+      "sha": "ee95a8b1243a0d8f0f71a6054ba265b4a4733552",
+      "sha256": "64b96ddd73b86834ac964b3a502ad5050d6887714252936d676e824431840c7c"
+    },
+    "SIM-07": {
+      "branch": "experimental/qemu-kirkwood-bridge",
+      "path": "tools/kirkwood-sim/qk01/calibration/README.md",
+      "sha": "174b2cfd0d7ae93f27d7656d7f0de9072908ad67",
+      "sha256": "12f63b1a5116666a9ce663d882e6770835a0551acde0d896dfe7d86971269b62"
+    },
+    "SMB/CESA": {
+      "branch": "experimental/smb-datapath",
+      "path": "docs/evidence/v1.91-rc1/smb-closure-results.md",
+      "sha": "138d4fc84636ec1a53ae347e3f36a475d4835ae0",
+      "sha256": "aed17e801d25667fec521817d941e5e061152740bccca9e8c07bb83a4ca5d0f4"
+    },
+    "XOR-DMA-01": {
+      "branch": "experimental/async-tx-dma",
+      "path": "wiki/docs/testing/xor-dma-01.md",
+      "sha": "69f765eca8aa67ee07dc12d0590006484b780ba4",
+      "sha256": "8f7cac833542214b6cf4b38c35286560d5c593e2111556f19584f20c4370c221"
+    }
+  },
+  "topic": "laboratorio",
+  "transformation": "Sintesi redazionali per campagna senza aggregazione statistica. I quattro manifesti dei lotti sono riportati in JSON con impronte degli originali prima della formattazione.",
+  "units": "Percentuali di CPU simulata, IRQ al secondo, dimensioni in KiB e MiB, tempi in secondi o microsecondi secondo la riga.",
+  "version": "v1"
+}

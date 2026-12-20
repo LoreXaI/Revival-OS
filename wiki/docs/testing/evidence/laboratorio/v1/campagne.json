@@ -1,0 +1,178 @@
+[
+  {
+    "branch": "experimental/mv643xx-eth",
+    "env": "Host e modello IRQ",
+    "id": "ETH-01",
+    "path": "docs/evidence/v1.91-rc1/kernel-mv643xx-physical.md",
+    "reopen": "Tracciare maschera, causa e riarmo nello stesso ciclo prima di riusare l'ordine degli accessi.",
+    "result": "Con il riconoscimento ritardato una simulazione riproduce sette rientri senza lavoro su otto invocazioni. Un’altra ipotesi produce una sola invocazione. La causa hardware resta aperta.",
+    "sha": "389ded37b221669903200be7f369efce8482325c",
+    "sha256": "b232c113ad195a9d6154a675d0edb11c86724647ae23a3ae9c35df29b51bea51",
+    "state": "Archiviata"
+  },
+  {
+    "branch": "experimental/mv643xx-eth",
+    "env": "TS-419P+",
+    "id": "ETH-05A",
+    "path": "docs/evidence/v1.91-rc1/kernel-mv643xx-physical.md",
+    "reopen": "Registrare l'esito del guardiano e gli IRQ non gestiti anche all'arresto.",
+    "result": "Quattro trasferimenti brevi integri. Il guardiano termina dopo 9,9 s del primo carico sostenuto. La causa esatta non è registrata.",
+    "sha": "389ded37b221669903200be7f369efce8482325c",
+    "sha256": "b232c113ad195a9d6154a675d0edb11c86724647ae23a3ae9c35df29b51bea51",
+    "state": "Archiviata con arresto"
+  },
+  {
+    "branch": "experimental/mv643xx-eth",
+    "env": "TS-419P+",
+    "id": "ETH-05B",
+    "path": "docs/evidence/v1.91-rc1/kernel-mv643xx-physical.md",
+    "reopen": "Richiedere avanzamento e quiete verificabili prima del carico.",
+    "result": "In quiete 2.143 IRQ in 2,03 s per 25 pacchetti. Interrotta la prova breve. Nessuna finestra sostenuta.",
+    "sha": "389ded37b221669903200be7f369efce8482325c",
+    "sha256": "b232c113ad195a9d6154a675d0edb11c86724647ae23a3ae9c35df29b51bea51",
+    "state": "Archiviata con arresto"
+  },
+  {
+    "branch": "experimental/mv643xx-eth",
+    "env": "TS-419P+ con C0",
+    "id": "C1/C2",
+    "path": "docs/evidence/v1.91-rc1/kernel-mv643xx-c-series-results.md",
+    "reopen": "Misurare R0 a root invariata. Separare ingressi RX, TX e operazioni di refill.",
+    "result": "C2 con sonde resta il riferimento storico a RX/TX 250/0 µs. Il controllo R0 usa crediti 64/64/64 e sonde spente.",
+    "sha": "389ded37b221669903200be7f369efce8482325c",
+    "sha256": "8e8d3f636ead32444a431d61c455cf7d0417e25f746ca7ae5af93806e295471e",
+    "state": "Consolidamento"
+  },
+  {
+    "branch": "experimental/ethernet-consolidation",
+    "env": "Fixture ARM e piano sul NAS",
+    "id": "MEM-01",
+    "path": "wiki/docs/testing/ethernet-mem01.md",
+    "reopen": "Chiudere la sequenza R0, ETH-H, R1, ETH-H, R0 con misure RX e TX appaiate. Una sola salita non decide l'adozione.",
+    "result": "ETH-H isola le guardie e R1 la scelta dell'allocatore. R1B e Page Pool restano fuori. Non attribuire a R1 il beneficio delle guardie.",
+    "sha": "8862a08a48305f1b35a0b4e94f209da9ad6551fb",
+    "sha256": "bdaaaff142fe8b08aa1fc94b0f85a7a8dc2c8ac3123aeeaa39bc147450ece971",
+    "state": "Qualifica in corso"
+  },
+  {
+    "branch": "experimental/smb-datapath",
+    "env": "Listener isolato sul NAS",
+    "id": "SMB/CESA",
+    "path": "docs/evidence/v1.91-rc1/smb-closure-results.md",
+    "reopen": "Verificare il pacchetto S1 col massimo READ invariato e attribuzione separata dai costi senza sonda.",
+    "result": "Nei diagnostici le READ piene automatiche da 8 MiB passano al software. A 120 KiB i messaggi dati osservati usano CESA. Non dedurre il provider dalle sole IRQ.",
+    "sha": "138d4fc84636ec1a53ae347e3f36a475d4835ae0",
+    "sha256": "aed17e801d25667fec521817d941e5e061152740bccca9e8c07bb83a4ca5d0f4",
+    "state": "Consolidamento"
+  },
+  {
+    "branch": "experimental/1.91-smb-integration",
+    "env": "Pacchetto e prove ARM",
+    "id": "S1",
+    "path": "wiki/docs/testing/smb-s1.md",
+    "reopen": "Confrontare S0 e S1 sul medesimo avvio e ripristinare S0 prima del cambio di kernel.",
+    "result": "Un solo messaggio autenticato, porzioni interne TX da 120 KiB. S0 predefinito. Il caricamento della libreria da solo non prova l'intervento hardware.",
+    "sha": "2585177c3138561cf1ae0c77b980ac81a8328055",
+    "sha256": "a7fa467897f7560188814ec6a2e0be29344e22e026ebd986a87b01a440261a1b",
+    "state": "Qualifica in corso"
+  },
+  {
+    "branch": "experimental/kirkwood-policy",
+    "env": "Simulazione",
+    "id": "ML-01",
+    "path": "tools/kirkwood-policy/diagnosis/README.md",
+    "reopen": "Calcolare prima il vantaggio teorico. Solo un dominio nuovo con margine sufficiente giustifica altro addestramento.",
+    "result": "144 astensioni su 144. Vantaggio ideale in validazione 0,00132519% rispetto a C2. Conservare il criterio e i casi negativi.",
+    "sha": "73a727824138d6410ce479260c6f961c47977ed6",
+    "sha256": "db60984c9170eb2677589e32fbf607b9189884dc9c66d3f85e5dcb84b2365005",
+    "state": "Chiusa"
+  },
+  {
+    "branch": "experimental/kirkwood-policy",
+    "env": "Simulazione",
+    "id": "ML-02",
+    "path": "tools/kirkwood-policy/ml02/README.md",
+    "reopen": "Richiedere beneficio ulteriore rispetto al miglior fisso e rispetto dei limiti di latenza.",
+    "result": "384 terne. Risparmio CPU simulato dell'albero 0,524% su cinque carichi nuovi e vincolo di durata violato in validazione. Resta 64/64/64.",
+    "sha": "73a727824138d6410ce479260c6f961c47977ed6",
+    "sha256": "529a9cc574dafc9e1d3c814c16fc6e67dda32276d9f01f125d66c56990c16891",
+    "state": "Chiusa"
+  },
+  {
+    "branch": "experimental/kirkwood-policy",
+    "env": "Host e simulazione",
+    "id": "ML-03",
+    "path": "tools/kirkwood-policy/ml03/README.md",
+    "reopen": "Ricalibrare il costo osservato prima di aumentare la scala. Misurare anche le code.",
+    "result": "10.000 replay. Turni TX da 32 riducono le chiamate, ma il guadagno medio sul test è 0,288% e la sezione critica massima cresce in 376 episodi su 500. Resta 16.",
+    "sha": "73a727824138d6410ce479260c6f961c47977ed6",
+    "sha256": "ac8e162deb00512fc8d0876323f2083d3447c8ccadbe1b0e450ba789d2e723b3",
+    "state": "Chiusa"
+  },
+  {
+    "branch": "experimental/qemu-kirkwood-bridge",
+    "env": "Guest ARM926 e simulazione",
+    "id": "QK-01",
+    "path": "wiki/docs/testing/qk01.md",
+    "reopen": "A ogni modifica agli ingressi verificare identità, conteggi, completamenti, barriere e residui.",
+    "result": "Il ponte acquisisce le operazioni per membro dopo la ripartizione MD. Una seconda espansione RAID duplicherebbe il lavoro.",
+    "sha": "174b2cfd0d7ae93f27d7656d7f0de9072908ad67",
+    "sha256": "e52e877614e9ed75875920a01dbbedaf430738a27b2493e67879008bc4be9f72",
+    "state": "Permanente"
+  },
+  {
+    "branch": "experimental/async-tx-dma",
+    "env": "Build e guest",
+    "id": "XOR-DMA-01",
+    "path": "wiki/docs/testing/xor-dma-01.md",
+    "reopen": "Preparare due profili col supporto loop, RAID5 su fixture e prova di completamento XOR. Separare da RAID1 e dalle misure Ethernet.",
+    "result": "X0 e X1 distinguono la configurazione MD dal selettore DMA. Il ripiego software con zero canali non attesta offload. I kernel di integrazione non hanno loop.",
+    "sha": "69f765eca8aa67ee07dc12d0590006484b780ba4",
+    "sha256": "8f7cac833542214b6cf4b38c35286560d5c593e2111556f19584f20c4370c221",
+    "state": "Prova fisica pendente"
+  },
+  {
+    "branch": "experimental/sata-mv",
+    "env": "DTB e piano",
+    "id": "SATA-01",
+    "path": "docs/evidence/v1.91-rc1/sata-mv/phase2.md",
+    "reopen": "Dopo il consolidamento, provare le eSATA preservando GE1 e le quattro baie del 7042. Isolare la coalescenza.",
+    "result": "Togliere la richiesta dei gruppi MPP20–23 al SATA preserva la descrizione delle due Ethernet. Rimane da verificare la destinazione fisica delle porte.",
+    "sha": "610c292ea8ada622f184970c5bdf1729f4715460",
+    "sha256": "f405df5bf9c98adb7e79a56195bde4c9efa48c257bbcb2de32de91595d712f66",
+    "state": "Ricerca attiva, prova rinviata"
+  },
+  {
+    "branch": "experimental/kirkwood-sim",
+    "env": "Confronto fra simulazione ed evidenze",
+    "id": "SIM-06",
+    "path": "tools/kirkwood-sim/k6/HANDOFF-A6.md",
+    "reopen": "Separare cadenza, dimensione effettiva, costo del produttore e domanda concorrente.",
+    "result": "A 8 MiB con NFS limitato l'errore di pausa sale da 0,20 a 2,50 s. Il modello non spiega il segno del delta aggregato.",
+    "sha": "ee95a8b1243a0d8f0f71a6054ba265b4a4733552",
+    "sha256": "64b96ddd73b86834ac964b3a502ad5050d6887714252936d676e824431840c7c",
+    "state": "Conservata"
+  },
+  {
+    "branch": "experimental/qemu-kirkwood-bridge",
+    "env": "Interfacce di calibrazione",
+    "id": "SIM-07",
+    "path": "tools/kirkwood-sim/qk01/calibration/README.md",
+    "reopen": "Richiedere campioni separati, miglioramento predittivo verificato, regressioni su campagne passate e profilo ripristinabile.",
+    "result": "Nessun aggiornamento automatico dei coefficienti. K5 e le riserve indipendenti restano congelati.",
+    "sha": "174b2cfd0d7ae93f27d7656d7f0de9072908ad67",
+    "sha256": "12f63b1a5116666a9ce663d882e6770835a0551acde0d896dfe7d86971269b62",
+    "state": "Pianificata"
+  },
+  {
+    "branch": "experimental/1.91-integration",
+    "env": "Laboratorio e integrazione",
+    "id": "RC-INT-01",
+    "path": "wiki/docs/testing/rc-int-01.md",
+    "reopen": "Alla chiusura del banco integrare i lotti fisici, gli arresti, il rientro e le decisioni per componente e combinazione.",
+    "result": "36 casi MD, 8 avvii USB essenziali, 4 rollback. Corretto il crontab incompleto. Arresti NFS in emulazione seguiti da due coppie complete. Causa aperta.",
+    "sha": "8749da7f210011050a734c7de2965ce50638701d",
+    "sha256": "e7592856bc6d105b855c79b6ecbbc29810c1665be51a1a24a54fbb91f8b2630b",
+    "state": "Consegna G2"
+  }
+]

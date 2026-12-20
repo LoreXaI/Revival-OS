@@ -1,0 +1,142 @@
+{
+  "QK-01": {
+    "commit": "174b2cfd0d7ae93f27d7656d7f0de9072908ad67",
+    "manifest": {
+      "attachments": {
+        "comparison.json": "72143a76a5465223e180f97824474c698fceaafb4bea8bdc2fb9e24fc3a40886",
+        "external.json": "cb4be7fcc719d8f1d3813d04f44578a23daeb9f1dd48546e51827c5d2470e8c3",
+        "faults.json": "bae33839474016fe1ffeaa0d3b4090a3d7917e663b7ac05b04bbc870eb6b8e4c",
+        "files.json": "35f1157429dcb94712fc0c5e731bb49d858b56c7ae72358410b135e06cb32d5d",
+        "independent.json": "ba81fd09cf923ffb19774a855e3d1a5870e200961eaa8ca3bea5ebc4bf6e3af8",
+        "raw.sha256.txt": "088b0b9fd7e28d17e35ec084dfa57493b058f8874e52b5f10817e83f829d67b0",
+        "report.json": "48dfc91c6eb4086a1f3a3db21f918f1b37cdd4537d69f4dae8f47f86f09d6559"
+      },
+      "campaign": "QK-01",
+      "fit_allowed": false,
+      "limits": "Raw captures and images held separately. No NAS timing validation.",
+      "reproduce": [
+        "python3 -B report.py evidence",
+        "python3 -B audit/export_wiki.py NEW_DIR"
+      ],
+      "scope": "ARM926 virtual members, H0 model, retrospective physical comparison only",
+      "sources": {
+        "capture": "4aa6ddcabd413523ff2b713011ee3bddb0f909bd",
+        "folder": "tools/kirkwood-sim/qk01",
+        "independent": "audit/independent.json",
+        "inventory": "files.json",
+        "legacy_check": "7df0657c1bd10c599ca8cd6da76fd75ac9aadfe5",
+        "raw": "raw.sha256.txt"
+      },
+      "topic": "qk01",
+      "transform": "Byte copies of receipts, renamed raw inventory for offline text readers",
+      "units": "bytes, 512-byte sectors, host ns and model ns in distinct domains",
+      "version": "v1"
+    },
+    "path": "wiki/docs/testing/evidence/qk01/v1/manifest.json",
+    "sha256": "9e021b24acf2973777289ac891ed4ab6b08d12cc8f8caea4fd76f6b9231b8c31"
+  },
+  "RC-INT-01": {
+    "commit": "8749da7f210011050a734c7de2965ce50638701d",
+    "manifest": {
+      "attachments": {
+        "arm926.json": "3a2b2e396dff2198c28604b2f538912b489ec5947c39a25651ed84cce5360096",
+        "ethernet.json": "7b568b7695cf98d5d386c97ebc38a24f37827e7719e6910d32c8a3ed77360b5c",
+        "kernel.json": "0041f0bb85591476846d881bacb85af2c2b2c033c685f8f55ef437eefa0ec803",
+        "method.json": "0fb894567bb1ecc3992f5f94aa8f6b25cbb86b59d05e7de6f6db12d84f6b5c50",
+        "qk-attempts.json": "c21e5a30f8a6c590e66150ef926fcb160118e9e3b2a5635427bb2ea0372750cd",
+        "qk-control.json": "cfb4a0430ce3b6cccd44c4ccb727299544045be5e91e188c71f0b1cb04eb3a7c",
+        "qk-results.json": "29bae7b87a1a9638bc78b2d1a7a9f152ce8eedc94048ed8b533c5badb985405e",
+        "xor.json": "9b39d274e1a52f67c7304fb5e469d86dfc8a9826934b526a16f18d73821219e1"
+      },
+      "environment": "TS-419P+ static build checks, host fixtures, ARM926 guests and synthetic replay",
+      "fit_allowed": false,
+      "limits": "No physical timings, Marvell provider attribution or NOR qualification",
+      "physical": false,
+      "reproduce": "python3 -B tools/rc-int-01/wiki.py from this Git history. Original logs and target images remain private. See tools/rc-int-01/README.md.",
+      "sources": {
+        "arm926.json": "a6937950e0dbd5725e508827a3f38e0b5bc1a4c1:tools/rc-int-01/qualification/report.json",
+        "ethernet.json": "a6937950e0dbd5725e508827a3f38e0b5bc1a4c1:tools/rc-int-01/ethernet/evidence/summary.json",
+        "kernel.json": "a6937950e0dbd5725e508827a3f38e0b5bc1a4c1:tools/rc-int-01/kernel/result.json",
+        "method.json": "a6937950e0dbd5725e508827a3f38e0b5bc1a4c1:tools/rc-int-01/ethernet/evidence/bench-review.json",
+        "qk-attempts.json": "a6937950e0dbd5725e508827a3f38e0b5bc1a4c1:tools/rc-int-01/root/qk-attempts.json",
+        "qk-control.json": "a6937950e0dbd5725e508827a3f38e0b5bc1a4c1:tools/rc-int-01/root/qk-control.json",
+        "qk-results.json": "a6937950e0dbd5725e508827a3f38e0b5bc1a4c1:tools/rc-int-01/root/qk-results.json",
+        "xor.json": "a6937950e0dbd5725e508827a3f38e0b5bc1a4c1:tools/rc-int-01/xor/evidence/summary.json"
+      },
+      "topic": "rc-int-01",
+      "version": "rev2"
+    },
+    "path": "wiki/docs/testing/evidence/rc-int-01/rev2/manifest.json",
+    "sha256": "8c0455fbb7615bd84470b527244ea3277f3aa6926866770e49230dfaf346c3b3"
+  },
+  "S1": {
+    "commit": "2585177c3138561cf1ae0c77b980ac81a8328055",
+    "manifest": {
+      "base": "71e19781e4201df817714b7ea17e2b5a3f271e82",
+      "campaign": "RC-INT-01/B1/G1",
+      "conditions": "Samba 4.22.11, private GnuTLS 3.8.13, Nettle 3.10, one TX, 122880 B per operation, file data up to 8388608 B. Synthetic public vectors only.",
+      "date_utc": "2026-12-20",
+      "limits": "No NAS, hardware attribution, guest service, network or throughput claim. The fixture provider and host AF_ALG are separate from the integrated ARM binary.",
+      "method": "tools/smb-s1/replay.sh S0.ext4 NEW_DIR, tools/smb-s1/image.py NEW_DIR S1.ext4 S1_SHA256",
+      "package_source": "3e385350c6c4752915f14213835db377798b1e11",
+      "prior_lab": "138d4fc84636ec1a53ae347e3f36a475d4835ae0",
+      "replay_source": "c7b46611518fed490837a84053aefbe78ee3766e",
+      "result": "PASS. Three core runs, real ARM ABI and software fallback. Full fixture TX used 69 CBC and 69 ECB operations. Injected partial failure discarded before tag publication.",
+      "results_sha256": "cae79f4fa47e8beb5e171732bb85cb4ac2575c745647224ca181654aa7a9365f",
+      "s0_image_sha256": "48097b28ac2c99a0235a6b77abfc74c9e09e283bdfa04b58df4385eb1fbf0272",
+      "s1_image_sha256": "1cce02efa5ba7a1230fbe6efb1fbc4b4a3f8d7028183176a0d14dfef0cb9bc3d",
+      "scope": "Offline TX integration, Linux host and QEMU ARM926 user mode",
+      "source_data": "docs/evidence/v1.91-rc1/smb-s1",
+      "tool_sha256": {
+        "arm-linux-gcc-13.3.0": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+        "patchelf-0.13": "11aaea069965f9a384f4d9c09ddf93fa99a9a3a634560a9e6efa726a60a75d7e",
+        "qemu-arm-10.2.1": "fb33bdb2d95dcbe87c958c98edba56ff3370fac56b9d9555d1c7c09ca60e130c"
+      },
+      "trace_columns": [
+        "route",
+        "message_B",
+        "gnutls_rc",
+        "cbc_ops",
+        "ecb_ops",
+        "cbc_B",
+        "ecb_B",
+        "max_operation_B",
+        "gather_B",
+        "xor_B",
+        "heap_wipe_B"
+      ],
+      "transform": "Selected text receipts copied byte-for-byte. results.sha256 covers the complete source data from replay.sh. SHA256SUMS covers this extract including image.txt."
+    },
+    "path": "wiki/docs/testing/evidence/smb-s1/rc-int-01/manifest.json",
+    "sha256": "3dbed08b572d728047946e881f6bc4d0e4c146509f5350162a84cb35abf87f76"
+  },
+  "XOR-DMA-01": {
+    "commit": "69f765eca8aa67ee07dc12d0590006484b780ba4",
+    "manifest": {
+      "attachments": {
+        "arm.json": "2b29c67750367007a96c4700b0ef875935d09b9b4a3abe2e9b962723ec924003",
+        "channel.json": "71879d80dac7c5fbe16fd976a783f9e9d9a48e4a5b2c499d582f62d8d048aed5",
+        "md.json": "82e88e06032a31fdd6a3f1dcf6bf8e62184d1110419f64ef123b5415c2a03c2e"
+      },
+      "campaign": "XOR-DMA-01",
+      "fit_allowed": false,
+      "limits": "Static LCD build, host fixture and ARM926. No physical DMA or timing evidence.",
+      "reproduce": [
+        "cd tools/async-tx-dma",
+        "python3 -B export_wiki.py NEW_DIR"
+      ],
+      "sources": {
+        "arm/reports": "1cc2d9d60e43b19789fff39cbc44b0726d6bfd8c",
+        "channel/evidence": "e2d855de05d5c7e4e4c913541411e3defaa91fb4",
+        "channel/summary input recipe": "5ebb51e5f42e3919e8d7ec74b72ef235646bba0c",
+        "md/report.json": "e734e1ad873172ca589e9e4f2ced2966f71d9628"
+      },
+      "topic": "xor-dma-01",
+      "transform": "Three summary scripts. See receipt hashes and per-profile checks.",
+      "units": "bytes, map and descriptor counts, checks and boots",
+      "version": "v1"
+    },
+    "path": "wiki/docs/testing/evidence/xor-dma-01/v1/manifest.json",
+    "sha256": "350f25e8440ccffcb240248e6b9151d68389f7494bae8e6050ce960a18b0b324"
+  }
+}

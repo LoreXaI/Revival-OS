@@ -25,4 +25,6 @@ L’installer Windows è privo di firma Authenticode. Verifica la provenienza e 
 | Verificare cosa è stato provato e misurato | [Evidenze RC25](testing/rc25.md) e [prestazioni misurate](testing/performance.md) |
 | Contribuire alla documentazione | [Riferimenti](reference/index.md) e [generazione della wiki](generation/index.md) |
 
+Per le prove sperimentali e i risultati negativi consulta [Laboratorio e ricerca](testing/laboratorio.md).
+
 La [matrice dei collaudi](testing/index.md) documenta la copertura per ambiente del TS-419P+, comprese le configurazioni RAID aggiuntive e le verifiche di recupero. Le evidenze RC25 restano associate alle immagini storiche. La [preparazione del rilascio](testing/release.md) descrive la qualificazione necessaria per distribuire un’immagine installabile.
