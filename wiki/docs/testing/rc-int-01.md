@@ -1,8 +1,34 @@
 # Integrazione sperimentale 1.91
 
-**RC-INT-01 v2 · TS-419P+ · 20 dicembre 2026.** Il lotto G2/rev2 è pronto per il controllo fisico di B. Nessun risultato di questa pagina autorizza la promozione della candidata. Il [piano di integrazione](https://github.com/LoreXaI/Revival-OS/tree/a6937950e0dbd5725e508827a3f38e0b5bc1a4c1/tools/rc-int-01) parte da `71e1978` e separa la macchina di servizio dalla nuova immagine.
+**r5 sperimentale · TS-419P+ · 20 dicembre 2026.** A e B hanno verificato offline la nuova root e il ritorno alla rev2. S0 parte al boot. La qualifica fisica di H3 e la decisione su S1 restano aperte. Le misure sul NAS qui riportate appartengono alla rev2.
 
-## Quale combinazione è pronta
+## Che cosa contiene la r5
+
+Il [rapporto della build](evidence/rc-int-01/r5-offline/report.json) identifica la p1 con il pacchetto S1 (`6312a8a4`), la root di controllo senza pacchetto (`f3560248`) e il kernel H3 (`.notes` `9ce679ae`). Ricostruzioni identiche delle due root, controllo di 63 file dei moduli LCD, cinque alterazioni di avvio respinte. Il kernel conserva Linux 6.12.119, configurazione, esportazioni, RAID, DTB e RootFS1. Il margine nel prefisso NOR è 169.692 byte.
+
+| Componente | Evidenza e limite |
+|---|---|
+| C2 con guardie H1, H2, H3 | Crediti 64/64/64. H1 conserva il retry dopo esaurimento memoria. H2 controlla il mapping prima della pubblicazione e rilascia quelli residui. H3 scarta lunghezze non valide. La [prova host](evidence/rc-int-01/r5-offline/h3.json) misura 649 mapping e 649 rilasci, 15 scatti del timer e sei lunghezze respinte. Concorrenza IRQ e arresto DMA reali da verificare. H4, R1 e Page Pool restano fuori. |
+| Cron, manutenzione, Media | L'audit controlla anche gli avvii obbligatori. S58 può riprendere Media al passaggio successivo con lock condiviso e serializzazione per volume. La contesa non consuma il budget dei tentativi. I test host separano proprietà del volume, guardie termiche, riavvio NFS, arresto e manutenzione. |
+| Samba S1 | READ 8 MiB con blocchi interni fino a 120 KiB. Se fallisce la prima apertura prima di inviare dati, il percorso ordinario riceve la richiesta intatta. Dopo un tentativo di invio si scarta la risposta. Vedere [i due errori iniettati](evidence/rc-int-01/r5-offline/accept-errors.csv). Verificate tutte le otto voci del manifesto e 13 risultati di replay identici fra A e B. |
+| ARM926 e ripristino | Quattro avvii con verifica di crond e stato persistente. Le dodici geometrie hanno superato 11 check, 63 controlli SHA, quattro sostituzioni di membri e 12 verifiche ext4. Con chiavi del guest la sequenza rev2 → r5 → rev2 conserva p2 e GPT. Il ritorno USB lascia il kernel NOR invariato. |
+| QK e servizi | Due repliche RAID1 complete, 4.172 e 4.195 richieste simulate concluse. Sei carichi per replica verificati, zero mismatch. Client NFS sintetico con timeo=50. Nessuna taratura né attribuzione di prestazioni al NAS. |
+
+### Due arresti degli strumenti di prova
+
+Il runner ARM926 creava il programma di prova con i permessi privati del compilatore. L'utente di servizio non poteva eseguirlo. Il programma temporaneo ora ha modo 0755 e le priorità osservate sono 0/5/11/0. In Firefox un clic su Rileggi poteva arrivare prima del completamento della seconda risposta di configurazione. Il test sincronizzato supera le due suite anche con 500 ms di ritardo introdotti nella fixture. Le 44 risorse della dashboard coincidono con la rev2. Il primo tentativo e il tentativo invariato restano separati.
+
+La [ricetta di laboratorio](https://github.com/LoreXaI/Revival-OS/blob/experimental/1.91-integration/tools/rc-int-01/r5.md), il [manifesto](evidence/rc-int-01/r5-offline/manifest.json) e le [impronte](evidence/rc-int-01/r5-offline/SHA256SUMS.txt) documentano la ripetizione. I log completi, le immagini e le identità della macchina rimangono privati.
+
+## Esito fisico precedente e decisione G4
+
+I [dati del TS-419P+ sulla rev2](evidence/rc-int-01/r5-offline/rev2-physical.tsv) e il [dossier di B](https://github.com/LoreXaI/Revival-OS/blob/90b7e118f7d057eeb2844481364ae862befefc56/docs/evidence/v1.91-rc1/rc-int-01-f0.md) coprono R0 → ETH-H → R1 → ETH-H → R0. Integrità confermata in 15 prove funzionali RX e 15 download. La deriva dei controlli impedisce di scegliere ETH-H o R1 per prestazioni. H3 è il sottoinsieme funzionale da qualificare separatamente.
+
+Sul primo R0, S1 raggiungeva 6,40–7,20 MiB/s contro 2,40–2,67 con S0 in isolamento. La variazione della pausa massima del controllo era 2,50 s contro un margine ammesso di 2,00 s. Il risultato F2 resta inconcludente. Il provider delle finestre senza sonde rimane ignoto. Prima di scegliere S1 servono un controllo software ripetibile, coperture CPU comparabili, prove di convivenza e resilienza F3. I lotti interrotti o sospesi restano esclusi.
+
+## Archivio G2 della rev2
+
+La [distinta storica](https://github.com/LoreXaI/Revival-OS/tree/a6937950e0dbd5725e508827a3f38e0b5bc1a4c1/tools/rc-int-01) parte da `71e1978`. La tabella riporta lo stato prima delle prove fisiche.
 
 | Elemento | Evidenza locale | Decisione al passaggio G2 |
 |---|---|---|
@@ -33,7 +59,7 @@ Il [registro dei sei tentativi](evidence/rc-int-01/rev2/qk-attempts.json) compre
 
 Il replay per membro completa tutte le richieste di ciascuna acquisizione, senza perdite né residui. Ciascuna replica supera le sei verifiche di servizio. Il ritorno al timeout breve riesce anch'esso. La causa dell'errore intermittente rimane aperta. I tempi virtuali hanno coefficienti sintetici, senza taratura o impiego delle riserve. Nessun cambio del timeout sul NAS.
 
-## Cosa decide il banco
+## Piano originario del banco rev2
 
 La [review del piano](evidence/rc-int-01/rev2/method.json) copre controlli sintetici e finestre temporali. B misura la ripetibilità su R0/S0 prima delle alternative. Segue il confronto R0 → ETH-H → R1 → ETH-H → R0. Sul primo R0 si confrontano anche S0 e S1, poi si ripristina S0. Si ripete il confronto Samba sul driver scelto se diverso da R0. Le 289 o 339 posizioni previste includono la verifica finale di resilienza. Servono integrità, stabilità e misure appaiate. Dove manca una sonda il provider resta ignoto.
 
@@ -50,7 +76,7 @@ d=wiki/docs/testing/evidence/rc-int-01/rev2
 python3 -B tools/rc-int-01/qualification/public/check.py "$d/arm926.json"
 ~~~
 
-Alla revisione congiunta A e B allegheranno i lotti fisici separati e il verdetto. Il trasferimento dei risultati consolidati nell'indice Collaudi della wiki principale spetta ai responsabili dell'integrazione autorizzata.
+Il trasferimento dei risultati consolidati nell'indice Collaudi della wiki principale spetta ai responsabili dell'integrazione autorizzata.
 
 ## Review indipendente successiva a G2
 

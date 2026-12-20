@@ -1,0 +1,37 @@
+{
+  "fit_allowed": false,
+  "guard_replay": {
+    "bad_dma_publication": 0,
+    "checksum": 2134543168,
+    "driver_sha256": "1898d6741ad3be5a6d1d08d7750cec2e9ea6f0c15a7a70fe94de29a90bcb86dd",
+    "empty_recovered_slots": 128,
+    "forced_link_down": 1,
+    "invalid_put_calls": 0,
+    "mtu_reopens": [
+      1500,
+      3772,
+      3773,
+      9500,
+      1500
+    ],
+    "napi_refills": 0,
+    "partial_recovered_slots": 128,
+    "predicates": 0,
+    "residual_maps": 0,
+    "retry_after_zero": 1,
+    "rx_with_tx": 2048,
+    "stale_work_on_open": 0,
+    "timer_after_failed_open": 0,
+    "tx_reclaimed": 2048
+  },
+  "retry": {
+    "driver_sha256": "1898d6741ad3be5a6d1d08d7750cec2e9ea6f0c15a7a70fe94de29a90bcb86dd",
+    "maps": 649,
+    "rejected_lengths": 6,
+    "ring_wraps": 4,
+    "timer_fires": 15,
+    "unmaps": 649,
+    "valid_lengths": 3
+  },
+  "scope": "host-only"
+}

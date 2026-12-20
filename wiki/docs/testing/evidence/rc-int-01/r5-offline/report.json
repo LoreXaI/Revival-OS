@@ -1,0 +1,93 @@
+{
+  "assets_sha256": "ec4ec1ebf36ae2e9fc735d389faa26f8dae353f06935ac84316ba6d99c835d04",
+  "boot_negative": [
+    "header_crc",
+    "payload_crc",
+    "wrong_dtb",
+    "wrong_load",
+    "wrong_rootfs"
+  ],
+  "default": "S0",
+  "ehci_boots": 4,
+  "fallback": [
+    [
+      "1",
+      "0",
+      "decline"
+    ],
+    [
+      "2",
+      "1",
+      "discard"
+    ]
+  ],
+  "fit_allowed": false,
+  "geometries": [
+    "single-ext4",
+    "raid1-pair",
+    "raid0-2",
+    "raid0-3",
+    "raid0-4",
+    "raid1-2",
+    "raid1-3",
+    "raid1-4",
+    "raid10-4",
+    "raid5-3",
+    "raid5-4",
+    "raid6-4"
+  ],
+  "host_suites": [
+    "storage-events/test-storage-events.py",
+    "storage-layout/test-raid-assemble.py",
+    "storage-layout/test-raid-boot.py",
+    "storage-layout/test-raid-rejoin.py",
+    "storage-maintenance/test-scheduler.py",
+    "storage-protection/test-storage-protection-actions.py",
+    "test-raid-write-autostart.py",
+    "test-storage-health.py"
+  ],
+  "irq_rows": 1750,
+  "kernel": {
+    "config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+    "ethernet": "1898d6741ad3be5a6d1d08d7750cec2e9ea6f0c15a7a70fe94de29a90bcb86dd",
+    "exports": "daf240c89b4283916ac8cb6ac37858da63297f35cbfb91575d5b1247d50cf9fb",
+    "md": "49d31b9489efe34fa69d70c2446d51f668d745d18bfd0eda290f3286a409247f",
+    "notes": "9ce679ae4df0c0a17b2d8946589cc843e12a625c8c52ed77a16dbae2bb9fd7b7",
+    "prefix_margin": 169692,
+    "profile": "H3",
+    "wrapper_bytes": 1665316,
+    "zimage": "2f75e1e13ab658aad9e11211d98b3ce45f85730a00e8546495d586c24a38e50f"
+  },
+  "p1": {
+    "S0": "f35602483a5360ba38b09661183f7a4dd1b6b21a3b4133827628c6d3233998c2",
+    "S1": "6312a8a4bc722ce571069265bd9421e6bc6faec09405e3604b6743a8c306bcee",
+    "rollback": "f89c806db4b41391f4c4b6fc2f5999b5081e829f562f270ffff373bd86da30be"
+  },
+  "physical": false,
+  "qk": [
+    4172,
+    4195
+  ],
+  "rx": {
+    "driver_sha256": "1898d6741ad3be5a6d1d08d7750cec2e9ea6f0c15a7a70fe94de29a90bcb86dd",
+    "maps": 649,
+    "rejected_lengths": 6,
+    "ring_wraps": 4,
+    "timer_fires": 15,
+    "unmaps": 649,
+    "valid_lengths": 3
+  },
+  "samba_replay_files": 13,
+  "scope": "r5 offline",
+  "storage": {
+    "checks": 11,
+    "e2fsck": 12,
+    "replacements": 4,
+    "sha_checks": 63
+  },
+  "swupdate": "rev2 to r5 to rev2",
+  "ui_suites": [
+    "test-dashboard-polling.py",
+    "test-settings.py"
+  ]
+}

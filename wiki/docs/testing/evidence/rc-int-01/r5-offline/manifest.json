@@ -1,0 +1,23 @@
+{
+  "attachments": {
+    "accept-errors.csv": "00f553a19619b44c983abe45aa1b7320165b2c065e3be87c2f25d13175360210",
+    "h3.json": "6d9c894f9d79cb96e2f6b9e0d4db01683be98270f88247eae172b8f35010c532",
+    "report.json": "6cfc555cedb2ed8cb21ea745eafbcce5cd0c6c02e21c236e690f1718b6c984c5",
+    "rev2-physical.tsv": "1404ad68f9003cba2cb5bd59334817c04d57e8f67393010fb94828b9aabbdabd"
+  },
+  "campaign": "RC-INT-01 r5 offline",
+  "environment": "Host software fixtures and ARM926. Only rev2-physical.tsv is physical and covers the previous firmware.",
+  "firmware": "fa90289ee1a8e3f9b2740d2200a73ada5cd8c0e5",
+  "fit_allowed": false,
+  "limits": "No r5 NAS or Marvell timing, no model fitting. R0 and ETH-H are distinct from H3. Prior timing inconclusive.",
+  "reproduce": "See tools/rc-int-01/r5.md. Attachments are byte copies. The verifier reduces private run receipts. Physical rev2 summary from the immutable B dossier.",
+  "sources": {
+    "accept-errors.csv": "361aa1a7d8aca18b767a47caa646a25a27cf9046:tools/smb-s1/replay.sh",
+    "h3.json": "8105c61dfbdb99d6d57202d39b80abcffcd74edd:tools/rc-int-01/ethernet/r5/check.py",
+    "report.json": "b6074e0663c4f7d4b5375ed871e5c16984b416ae:tools/rc-int-01/qualification/r5.py",
+    "rev2-physical.tsv": "90b7e118f7d057eeb2844481364ae862befefc56:wiki/docs/testing/evidence/rc-int-01/f0/physical.tsv"
+  },
+  "topic": "rc-int-01",
+  "units": "Byte sizes, SHA-256 and event counts. rev2-physical.tsv gives units per row.",
+  "version": "r5-offline"
+}

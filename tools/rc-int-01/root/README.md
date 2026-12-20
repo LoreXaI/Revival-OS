@@ -1,6 +1,8 @@
 # Riprodurre la root e verificare il rientro
 
-**Ramo di review indipendente.** Per riprodurre G2/rev2 usare il commit `8749da7`. In questa revisione il delta residente atteso contiene 21 file, incluso `usr/sbin/revival-media`, e il digest del selettore SMB è aggiornato. Costruire esclusivamente in una destinazione nuova. I risultati G2 sotto non qualificano queste modifiche.
+**r5.** Seguire la [build a due root](../r5.md) e il [ritorno alla rev2](rescue-rev2.md). I comandi storici per G2 si riferiscono a `8749da7`.
+
+**Review confluita nella r5.** Per riprodurre G2/rev2 usare il commit `8749da7`. In questa revisione il delta residente atteso contiene 21 file, incluso `usr/sbin/revival-media`, e il digest del selettore SMB è aggiornato. Costruire esclusivamente in una destinazione nuova. I risultati G2 sotto non qualificano queste modifiche.
 
 La revisione di banco **G2/rev2** usa una sola p1 `S1.ext4` con S0 attivo all'avvio su R0, ETH-H e R1. Il selettore temporaneo sceglie S1 solo a servizio fermo con policy CESA già valida. La scelta scompare al riavvio. La p1 `S0.ext4` senza il pacchetto è un riferimento separato. Non sostituirla tra due misure S0/S1. Le p1 X0 e X1 derivano entrambe dal profilo S0 senza pacchetto S1 e contengono i moduli propri.
 

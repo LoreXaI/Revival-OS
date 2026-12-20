@@ -1,5 +1,7 @@
 # RC-INT-01 v2 · integrazione per TS-419P+
 
+**r5.** Vedere la [procedura H3 e S1](r5.md). Il piano v2 sotto rimane il riferimento storico.
+
 **Proposta sperimentale per 1.91.** La [scheda di qualifica](../../wiki/docs/testing/rc-int-01.md) distingue ciò che è riprodotto offline dai controlli che competono a B sul NAS. Nessuna release, distribuzione o promozione automatica.
 
 | Domanda | Riferimento |
