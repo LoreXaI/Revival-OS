@@ -38,3 +38,18 @@ Prima di qualsiasi intervento identificare in un servizio reale la copia elimina
 ## Soglia di convenienza CPU
 
 Per ciascuna coppia a identico sfasamento dischi, indicare con T il costo CPU medio di una singola copia incluso lo stallo FIFO in ns, e con P le pagine per invio. La soglia di pareggio del costo di prestito per pagina è (T − 1.000) / P ns. Una soglia più alta in presenza di contesa può dipendere dal core fermo in attesa, anche senza alcun guadagno di capacità fisica del bus. Sia il prestito sia la copia liberano la pagina solo quando terminano gli intervalli modellati. La convenienza CPU non basta a dimostrare la convenienza del prestito se il suo costo più basso coincide con un maggiore vincolo sulla cache.
+
+## Esiti
+
+[512 replay su 128 gruppi](results.json), rigenerati due volte con digest identici. Sette test. Il prestito senza sfalsamento riduce CPU del produttore e p99 GE0 in 84 gruppi e domina la copia in 64. In 32 gruppi aumenta il picco di memoria complessiva vincolata. La riduzione di 2 MiB sul traffico logico di bus per MiB inviato deriva direttamente dalla lettura e scrittura di staging eliminate. Nessun risparmio CPU di sistema è stato misurato.
+
+Lo sfalsamento isolato anticipa GE0 in 40 gruppi ma ritarda il disco più lento in tutti i 128. Nessuna scadenza disco mancata nella griglia. Un test decisivo dovrebbe alternare la porta posticipata e limitare la crescita della coda di manutenzione.
+
+| Profilo high, fase 40 µs, rilascio 3,2 ms, 8 pagine, 0,5 µs per pagina | CPU produttore ms | p99 GE0 µs | p99 disco più lento µs | Picco KiB |
+|---|---:|---:|---:|---:|
+| Copia | 19,058 | 318,208 | 314,912 | 176 |
+| Sfalsamento | 9,620 | 170,752 | 376,208 | 176 |
+| Prestito | 0,320 | 275,344 | 314,912 | 288 |
+| Entrambi | 0,320 | 127,888 | 367,456 | 288 |
+
+Qui l'attesa della copia sul bus occupa il core per ipotesi e rende estremo il contrasto. Il prestito elimina l'allocazione di staging ma trattiene più memoria. Senza misurare vita e riferimenti delle pagine su un percorso realmente compatibile, il risultato rimane un limite di scenario.
