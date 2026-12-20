@@ -71,3 +71,10 @@ python3 -B "$T/native-abi/report.py" "$T"/sim06/closure-h-proof-*
 ```
 
 Per lo screening a sonde spente il programma mantiene i due controlli O separati. Riporta lo scarto di ciascun profilo H da ognuno dei controlli, la deriva fra controlli e il margine per metrica. Il campo `outside_both` indica se entrambi gli scarti superano il margine nello stesso verso. Usare il segno con la metrica corrispondente. Una perdita NFS o un aumento di latenza oltre soglia limita l'interpretazione anche se SMB aumenta.
+
+Il blocco di conferma `closure-h-compare-reverse` mantiene l'offerta NFS a 8 MiB/s e usa l'ordine O, H120, H32, O. Per il controllo pubblico occorre avere già validato i due GET e la prima serie nello stesso albero. Il secondo manifest collega per digest il piano, le ricevute e le quattro fasi della prima serie. La riduzione verifica la separazione temporale e ricostruisce i margini all'interno di ciascuna sessione.
+
+```sh
+T=tools/smb-datapath/closure
+python3 -B "$T/native-abi/report.py" "$T"/sim06/closure-h-compare*
+```

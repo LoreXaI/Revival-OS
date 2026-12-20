@@ -66,5 +66,5 @@ if __name__=="__main__":
     args=parser.parse_args()
     for folder in args.folder:
         rows=h.load(folder)
-        info=screen(rows) if rows[0]["session_id"]==h.COMPARE else proof(rows[0])
+        info=screen(rows) if rows[0]["session_id"] in h.SCREENS else proof(rows[0])
         print(json.dumps(info,sort_keys=True,allow_nan=False))

@@ -17,6 +17,8 @@ sys.path.pop(0)
 CAP, SIZE = 8388608, 16777216
 SIZES = (32,120)
 COMPARE = "closure-h-compare"
+REVERSE = COMPARE+"-reverse"
+SCREENS = (COMPARE,REVERSE)
 PROOF = "closure-h-proof-"
 BUILD = {k:v for v,k in map(str.split,(HERE/"listener.sha256").read_text().splitlines())}
 NATIVE = {k:v for v,k in map(str.split,(HERE/"probe.sha256").read_text().splitlines())}
@@ -30,6 +32,7 @@ def plans():
     result = {PROOF+str(k):[dict(row(k,"h-proof"),get_bytes=SIZE,offer=None)] for k in SIZES}
     result[COMPARE] = [dict(row(k,stage),offer=8,block=1,pair=None,comparison=None,seconds=60,observed=False)
                        for k,stage in ((0,"opening"),(32,"screen"),(120,"screen"),(0,"closing"))]
+    result[REVERSE] = [result[COMPARE][j] for j in (0,2,1,3)]
     return result
 
 
@@ -81,13 +84,21 @@ def sources_for(src,batch,schedule):
             and h["sha256"]["listener.sha256"] == sha((HERE/"listener.sha256").read_bytes())
             and h["sha256"]["evidence.py"] == sha((HERE/"evidence.py").read_bytes())
             and h["sha256"]["closure.py"] == common["sha256"]["closure.py"],"H prerequisites")
-    require(len(h["proof_refs"]) == (2 if batch == COMPARE else 0), "diagnostic count")
+    require(len(h["proof_refs"]) == (2 if batch in SCREENS else 0), "diagnostic count")
     result = {f"proof-{i}":v for i,v in enumerate(r.PROOFS,1)}
     for names in (common["sha256"], h["sha256"], BUILD):
         result.update({"artifact-"+k:v for k,v in names.items()})
     result.update(NATIVE)
     for k,v in zip(SIZES,h["proof_refs"]):
         result[f"H{k}-proof"] = v
+    if batch == REVERSE:
+        link = read(src/"h-reverse.json")
+        require(link["runner"] == h["sha256"]["closure_h.py"] and
+                link["wrapper"] == "5d97d0e01e88800735bfccf2ff9c3a7ee135d7a82a3e746c4b3e464f89dd8409",
+                "reverse runner")
+        result["artifact-closure_h_reverse.py"] = link["wrapper"]
+        result["h-reverse.json"] = sha((src/"h-reverse.json").read_bytes())
+        result.update(link["forward"])
     for name in ("run.json","cleanup.json","close-provenance.json","h-provenance.json"):
         result[name] = sha((src/name).read_bytes())
     return result
@@ -95,13 +106,14 @@ def sources_for(src,batch,schedule):
 
 def metadata(batch, rows, sources, windows, tcp):
     m = x.metadata(batch, rows, sources, windows, tcp)
-    diag = batch != COMPARE
+    diag = batch not in SCREENS
     m["clock"]["native_messages"] = "nas-monotonic"
     m.update(source_base=plan.BASE, planned_windows=len(plans()[batch]), timing_eligible=False,
              attribution="two_data_messages" if diag else "requested_profile_only",
              probes="TX and wire" if diag else "off",
              uncertainty="client brackets include protocol and observation; no cross-clock conversion" if diag
-                         else "unpaired O H32 H120 O screen; 100 ms file samples; 10 ms ticks")
+                         else ("unpaired O H120 H32 O screen; 100 ms file samples; 10 ms ticks"
+                               if batch == REVERSE else "unpaired O H32 H120 O screen; 100 ms file samples; 10 ms ticks"))
     return m
 
 
@@ -113,7 +125,7 @@ def create(src,folder,batch):
     require(0 < count <= len(schedule),"case count")
     for i,p in enumerate(schedule[:count],1):
         case = src/f"case-{i:02d}"
-        if batch != COMPARE:
+        if batch not in SCREENS:
             row = proof(case,batch,p)
         else:
             missing = [k for k in r.BASIC if not (case/k).is_file()]
@@ -145,12 +157,23 @@ def validate(folder,m,windows,tcp):
     require(all(sources["artifact-"+k] == v for k,v in BUILD.items())
             and all(sources[k] == v for k,v in NATIVE.items())
             and all(sources[f"proof-{i}"] == v for i,v in enumerate(r.PROOFS,1)), "gates")
-    if batch == COMPARE:
+    if batch in SCREENS:
         for k in SIZES:
             previous = folder.parent/(PROOF+str(k))
             prev, = load(previous)
             ref = read(previous/"manifest.json")["source_sha256"]
             require(prev["status"] == "success" and sources[f"H{k}-proof"] == ref["r1-proof.json"],"proof link")
+        if batch == REVERSE:
+            forward = folder.parent/COMPARE
+            primary = load(forward)
+            source = read(forward/"manifest.json")["source_sha256"]
+            require(len(primary) == 4 and all(v["status"]=="success" for v in primary),"incomplete primary")
+            for key in ("run.json","cleanup.json","close-provenance.json","h-provenance.json"):
+                require(sources["forward-"+key]==source[key], "forward provenance")
+            for i in range(1,5):
+                require(sources[f"forward-r{i}"]==source[f"r{i}-phases.jsonl"],"forward receipt")
+            if rows[0].get("start_ns") is not None:
+                require(primary[-1]["end_ns"] <= rows[0]["start_ns"],"forward overlap")
         r.validate_plan(batch,rows,list(map(x.decode,tcp.splitlines())),sources,schedule)
         return rows
     row, = rows
