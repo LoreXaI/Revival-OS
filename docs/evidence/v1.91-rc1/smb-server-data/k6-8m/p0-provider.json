@@ -1,0 +1,707 @@
+{
+  "fixture_verified_bytes_per_get": 16777216,
+  "kernel_notes_sha256": "7c25219c0186714a822db6d9b274cd7888ac63595f4d834e90472f2fcb5678e9",
+  "profile": "p0-provider",
+  "rows": [
+    {
+      "proof": {
+        "arm": "software",
+        "binary_verified": true,
+        "cesa_message_bytes": 0,
+        "cesa_ops": 0,
+        "data_parts": [
+          {
+            "cesa_ops": 0,
+            "expected_ops": 136,
+            "fallback_ops": 0,
+            "message_bytes": 122960,
+            "part": "full",
+            "wire_ops": 136
+          },
+          {
+            "cesa_ops": 0,
+            "expected_ops": 1,
+            "fallback_ops": 0,
+            "message_bytes": 65616,
+            "part": "residue",
+            "wire_ops": 1
+          }
+        ],
+        "env_verified": true,
+        "events": [],
+        "evidence": "environment_and_binary",
+        "fallback_message_bytes": 0,
+        "fallback_ops": 0,
+        "isolated": true,
+        "provider_actual": "nettle",
+        "provider_missing_reason": null,
+        "read_cap_bytes": 122880,
+        "synthetic": false,
+        "trace_matches": null,
+        "verified_bytes": 16777216,
+        "wire_matches": true
+      },
+      "sequence": 1,
+      "wire": {
+        "client_message_bytes_histogram": {
+          "104": 1,
+          "105": 1,
+          "113": 137,
+          "122": 1,
+          "140": 1,
+          "172": 1,
+          "68": 2,
+          "88": 1
+        },
+        "direction": "nas-to-client",
+        "message_bytes_histogram": {
+          "122960": 136,
+          "65616": 1
+        },
+        "provider_actual": null,
+        "provider_missing_reason": "wire framing does not identify provider",
+        "read_cap_bytes": 122880,
+        "server_control_bytes_histogram": {
+          "124": 1,
+          "152": 1,
+          "192": 1,
+          "68": 2,
+          "73": 126,
+          "80": 2
+        },
+        "single_read_geometry_matches": true,
+        "transform_overhead_bytes": 52,
+        "verified_bytes": 16777216
+      }
+    },
+    {
+      "proof": {
+        "arm": "afalg",
+        "binary_verified": true,
+        "cesa_message_bytes": 16788176,
+        "cesa_ops": 137,
+        "data_parts": [
+          {
+            "cesa_ops": 136,
+            "expected_ops": 136,
+            "fallback_ops": 0,
+            "message_bytes": 122960,
+            "part": "full",
+            "wire_ops": 136
+          },
+          {
+            "cesa_ops": 1,
+            "expected_ops": 1,
+            "fallback_ops": 0,
+            "message_bytes": 65616,
+            "part": "residue",
+            "wire_ops": 1
+          }
+        ],
+        "env_verified": true,
+        "events": [
+          {
+            "data_candidate": false,
+            "direction": "client-to-nas",
+            "event": "decrypt",
+            "events": 2,
+            "message_bytes": 68,
+            "total_message_bytes": 136
+          },
+          {
+            "data_candidate": false,
+            "direction": "client-to-nas",
+            "event": "decrypt",
+            "events": 1,
+            "message_bytes": 88,
+            "total_message_bytes": 88
+          },
+          {
+            "data_candidate": false,
+            "direction": "client-to-nas",
+            "event": "decrypt",
+            "events": 1,
+            "message_bytes": 104,
+            "total_message_bytes": 104
+          },
+          {
+            "data_candidate": false,
+            "direction": "client-to-nas",
+            "event": "decrypt",
+            "events": 1,
+            "message_bytes": 105,
+            "total_message_bytes": 105
+          },
+          {
+            "data_candidate": false,
+            "direction": "client-to-nas",
+            "event": "decrypt",
+            "events": 137,
+            "message_bytes": 113,
+            "total_message_bytes": 15481
+          },
+          {
+            "data_candidate": false,
+            "direction": "client-to-nas",
+            "event": "decrypt",
+            "events": 1,
+            "message_bytes": 122,
+            "total_message_bytes": 122
+          },
+          {
+            "data_candidate": false,
+            "direction": "client-to-nas",
+            "event": "decrypt",
+            "events": 1,
+            "message_bytes": 140,
+            "total_message_bytes": 140
+          },
+          {
+            "data_candidate": false,
+            "direction": "client-to-nas",
+            "event": "decrypt",
+            "events": 1,
+            "message_bytes": 172,
+            "total_message_bytes": 172
+          },
+          {
+            "data_candidate": false,
+            "direction": "nas-to-client",
+            "event": "encrypt",
+            "events": 2,
+            "message_bytes": 68,
+            "total_message_bytes": 136
+          },
+          {
+            "data_candidate": false,
+            "direction": "nas-to-client",
+            "event": "encrypt",
+            "events": 40,
+            "message_bytes": 73,
+            "total_message_bytes": 2920
+          },
+          {
+            "data_candidate": false,
+            "direction": "nas-to-client",
+            "event": "encrypt",
+            "events": 2,
+            "message_bytes": 80,
+            "total_message_bytes": 160
+          },
+          {
+            "data_candidate": false,
+            "direction": "nas-to-client",
+            "event": "encrypt",
+            "events": 1,
+            "message_bytes": 124,
+            "total_message_bytes": 124
+          },
+          {
+            "data_candidate": false,
+            "direction": "nas-to-client",
+            "event": "encrypt",
+            "events": 1,
+            "message_bytes": 152,
+            "total_message_bytes": 152
+          },
+          {
+            "data_candidate": false,
+            "direction": "nas-to-client",
+            "event": "encrypt",
+            "events": 1,
+            "message_bytes": 192,
+            "total_message_bytes": 192
+          },
+          {
+            "data_candidate": true,
+            "direction": "nas-to-client",
+            "event": "encrypt",
+            "events": 1,
+            "message_bytes": 65616,
+            "total_message_bytes": 65616
+          },
+          {
+            "data_candidate": true,
+            "direction": "nas-to-client",
+            "event": "encrypt",
+            "events": 136,
+            "message_bytes": 122960,
+            "total_message_bytes": 16722560
+          }
+        ],
+        "evidence": "backend_and_wire",
+        "fallback_message_bytes": 0,
+        "fallback_ops": 0,
+        "isolated": true,
+        "provider_actual": "cesa",
+        "provider_missing_reason": null,
+        "read_cap_bytes": 122880,
+        "synthetic": false,
+        "trace_matches": true,
+        "verified_bytes": 16777216,
+        "wire_matches": true
+      },
+      "sequence": 2,
+      "wire": {
+        "client_message_bytes_histogram": {
+          "104": 1,
+          "105": 1,
+          "113": 137,
+          "122": 1,
+          "140": 1,
+          "172": 1,
+          "68": 2,
+          "88": 1
+        },
+        "direction": "nas-to-client",
+        "message_bytes_histogram": {
+          "122960": 136,
+          "65616": 1
+        },
+        "provider_actual": null,
+        "provider_missing_reason": "wire framing does not identify provider",
+        "read_cap_bytes": 122880,
+        "server_control_bytes_histogram": {
+          "124": 1,
+          "152": 1,
+          "192": 1,
+          "68": 2,
+          "73": 40,
+          "80": 2
+        },
+        "single_read_geometry_matches": true,
+        "transform_overhead_bytes": 52,
+        "verified_bytes": 16777216
+      }
+    },
+    {
+      "proof": {
+        "arm": "afalg",
+        "binary_verified": true,
+        "cesa_message_bytes": 0,
+        "cesa_ops": 0,
+        "data_parts": [
+          {
+            "cesa_ops": 0,
+            "expected_ops": 128,
+            "fallback_ops": 128,
+            "message_bytes": 131152,
+            "part": "full",
+            "wire_ops": 128
+          }
+        ],
+        "env_verified": true,
+        "events": [
+          {
+            "data_candidate": false,
+            "direction": "client-to-nas",
+            "event": "decrypt",
+            "events": 2,
+            "message_bytes": 68,
+            "total_message_bytes": 136
+          },
+          {
+            "data_candidate": false,
+            "direction": "client-to-nas",
+            "event": "decrypt",
+            "events": 1,
+            "message_bytes": 88,
+            "total_message_bytes": 88
+          },
+          {
+            "data_candidate": false,
+            "direction": "client-to-nas",
+            "event": "decrypt",
+            "events": 1,
+            "message_bytes": 104,
+            "total_message_bytes": 104
+          },
+          {
+            "data_candidate": false,
+            "direction": "client-to-nas",
+            "event": "decrypt",
+            "events": 1,
+            "message_bytes": 105,
+            "total_message_bytes": 105
+          },
+          {
+            "data_candidate": false,
+            "direction": "client-to-nas",
+            "event": "decrypt",
+            "events": 128,
+            "message_bytes": 113,
+            "total_message_bytes": 14464
+          },
+          {
+            "data_candidate": false,
+            "direction": "client-to-nas",
+            "event": "decrypt",
+            "events": 1,
+            "message_bytes": 122,
+            "total_message_bytes": 122
+          },
+          {
+            "data_candidate": false,
+            "direction": "client-to-nas",
+            "event": "decrypt",
+            "events": 1,
+            "message_bytes": 140,
+            "total_message_bytes": 140
+          },
+          {
+            "data_candidate": false,
+            "direction": "client-to-nas",
+            "event": "decrypt",
+            "events": 1,
+            "message_bytes": 172,
+            "total_message_bytes": 172
+          },
+          {
+            "data_candidate": false,
+            "direction": "nas-to-client",
+            "event": "encrypt",
+            "events": 2,
+            "message_bytes": 68,
+            "total_message_bytes": 136
+          },
+          {
+            "data_candidate": false,
+            "direction": "nas-to-client",
+            "event": "encrypt",
+            "events": 3,
+            "message_bytes": 73,
+            "total_message_bytes": 219
+          },
+          {
+            "data_candidate": false,
+            "direction": "nas-to-client",
+            "event": "encrypt",
+            "events": 2,
+            "message_bytes": 80,
+            "total_message_bytes": 160
+          },
+          {
+            "data_candidate": false,
+            "direction": "nas-to-client",
+            "event": "encrypt",
+            "events": 1,
+            "message_bytes": 124,
+            "total_message_bytes": 124
+          },
+          {
+            "data_candidate": false,
+            "direction": "nas-to-client",
+            "event": "encrypt",
+            "events": 1,
+            "message_bytes": 152,
+            "total_message_bytes": 152
+          },
+          {
+            "data_candidate": false,
+            "direction": "nas-to-client",
+            "event": "encrypt",
+            "events": 1,
+            "message_bytes": 192,
+            "total_message_bytes": 192
+          },
+          {
+            "data_candidate": true,
+            "direction": "nas-to-client",
+            "event": "shape-fallback",
+            "events": 128,
+            "message_bytes": 131152,
+            "total_message_bytes": 16787456
+          }
+        ],
+        "evidence": "backend_and_wire",
+        "fallback_message_bytes": 16787456,
+        "fallback_ops": 128,
+        "isolated": true,
+        "provider_actual": "nettle",
+        "provider_missing_reason": null,
+        "read_cap_bytes": 131072,
+        "synthetic": false,
+        "trace_matches": true,
+        "verified_bytes": 16777216,
+        "wire_matches": true
+      },
+      "sequence": 3,
+      "wire": {
+        "client_message_bytes_histogram": {
+          "104": 1,
+          "105": 1,
+          "113": 128,
+          "122": 1,
+          "140": 1,
+          "172": 1,
+          "68": 2,
+          "88": 1
+        },
+        "direction": "nas-to-client",
+        "message_bytes_histogram": {
+          "131152": 128
+        },
+        "provider_actual": null,
+        "provider_missing_reason": "wire framing does not identify provider",
+        "read_cap_bytes": 131072,
+        "server_control_bytes_histogram": {
+          "124": 1,
+          "152": 1,
+          "192": 1,
+          "68": 2,
+          "73": 3,
+          "80": 2
+        },
+        "single_read_geometry_matches": true,
+        "transform_overhead_bytes": 52,
+        "verified_bytes": 16777216
+      }
+    },
+    {
+      "proof": {
+        "arm": "afalg",
+        "binary_verified": true,
+        "cesa_message_bytes": 0,
+        "cesa_ops": 0,
+        "data_parts": [
+          {
+            "cesa_ops": 0,
+            "expected_ops": 2,
+            "fallback_ops": 2,
+            "message_bytes": 8388688,
+            "part": "full",
+            "wire_ops": 2
+          }
+        ],
+        "env_verified": true,
+        "events": [
+          {
+            "data_candidate": false,
+            "direction": "client-to-nas",
+            "event": "decrypt",
+            "events": 2,
+            "message_bytes": 68,
+            "total_message_bytes": 136
+          },
+          {
+            "data_candidate": false,
+            "direction": "client-to-nas",
+            "event": "decrypt",
+            "events": 1,
+            "message_bytes": 88,
+            "total_message_bytes": 88
+          },
+          {
+            "data_candidate": false,
+            "direction": "client-to-nas",
+            "event": "decrypt",
+            "events": 1,
+            "message_bytes": 104,
+            "total_message_bytes": 104
+          },
+          {
+            "data_candidate": false,
+            "direction": "client-to-nas",
+            "event": "decrypt",
+            "events": 1,
+            "message_bytes": 105,
+            "total_message_bytes": 105
+          },
+          {
+            "data_candidate": false,
+            "direction": "client-to-nas",
+            "event": "decrypt",
+            "events": 2,
+            "message_bytes": 113,
+            "total_message_bytes": 226
+          },
+          {
+            "data_candidate": false,
+            "direction": "client-to-nas",
+            "event": "decrypt",
+            "events": 1,
+            "message_bytes": 122,
+            "total_message_bytes": 122
+          },
+          {
+            "data_candidate": false,
+            "direction": "client-to-nas",
+            "event": "decrypt",
+            "events": 1,
+            "message_bytes": 140,
+            "total_message_bytes": 140
+          },
+          {
+            "data_candidate": false,
+            "direction": "client-to-nas",
+            "event": "decrypt",
+            "events": 1,
+            "message_bytes": 172,
+            "total_message_bytes": 172
+          },
+          {
+            "data_candidate": false,
+            "direction": "nas-to-client",
+            "event": "encrypt",
+            "events": 2,
+            "message_bytes": 68,
+            "total_message_bytes": 136
+          },
+          {
+            "data_candidate": false,
+            "direction": "nas-to-client",
+            "event": "encrypt",
+            "events": 3,
+            "message_bytes": 73,
+            "total_message_bytes": 219
+          },
+          {
+            "data_candidate": false,
+            "direction": "nas-to-client",
+            "event": "encrypt",
+            "events": 2,
+            "message_bytes": 80,
+            "total_message_bytes": 160
+          },
+          {
+            "data_candidate": false,
+            "direction": "nas-to-client",
+            "event": "encrypt",
+            "events": 1,
+            "message_bytes": 124,
+            "total_message_bytes": 124
+          },
+          {
+            "data_candidate": false,
+            "direction": "nas-to-client",
+            "event": "encrypt",
+            "events": 1,
+            "message_bytes": 152,
+            "total_message_bytes": 152
+          },
+          {
+            "data_candidate": false,
+            "direction": "nas-to-client",
+            "event": "encrypt",
+            "events": 1,
+            "message_bytes": 192,
+            "total_message_bytes": 192
+          },
+          {
+            "data_candidate": true,
+            "direction": "nas-to-client",
+            "event": "shape-fallback",
+            "events": 2,
+            "message_bytes": 8388688,
+            "total_message_bytes": 16777376
+          }
+        ],
+        "evidence": "backend_and_wire",
+        "fallback_message_bytes": 16777376,
+        "fallback_ops": 2,
+        "isolated": true,
+        "provider_actual": "nettle",
+        "provider_missing_reason": null,
+        "read_cap_bytes": 8388608,
+        "synthetic": false,
+        "trace_matches": true,
+        "verified_bytes": 16777216,
+        "wire_matches": true
+      },
+      "sequence": 4,
+      "wire": {
+        "client_message_bytes_histogram": {
+          "104": 1,
+          "105": 1,
+          "113": 2,
+          "122": 1,
+          "140": 1,
+          "172": 1,
+          "68": 2,
+          "88": 1
+        },
+        "direction": "nas-to-client",
+        "message_bytes_histogram": {
+          "8388688": 2
+        },
+        "provider_actual": null,
+        "provider_missing_reason": "wire framing does not identify provider",
+        "read_cap_bytes": 8388608,
+        "server_control_bytes_histogram": {
+          "124": 1,
+          "152": 1,
+          "192": 1,
+          "68": 2,
+          "73": 3,
+          "80": 2
+        },
+        "single_read_geometry_matches": true,
+        "transform_overhead_bytes": 52,
+        "verified_bytes": 16777216
+      }
+    },
+    {
+      "proof": {
+        "arm": "software",
+        "binary_verified": true,
+        "cesa_message_bytes": 0,
+        "cesa_ops": 0,
+        "data_parts": [
+          {
+            "cesa_ops": 0,
+            "expected_ops": 2,
+            "fallback_ops": 0,
+            "message_bytes": 8388688,
+            "part": "full",
+            "wire_ops": 2
+          }
+        ],
+        "env_verified": true,
+        "events": [],
+        "evidence": "environment_and_binary",
+        "fallback_message_bytes": 0,
+        "fallback_ops": 0,
+        "isolated": true,
+        "provider_actual": "nettle",
+        "provider_missing_reason": null,
+        "read_cap_bytes": 8388608,
+        "synthetic": false,
+        "trace_matches": null,
+        "verified_bytes": 16777216,
+        "wire_matches": true
+      },
+      "sequence": 5,
+      "wire": {
+        "client_message_bytes_histogram": {
+          "104": 1,
+          "105": 1,
+          "113": 2,
+          "122": 1,
+          "140": 1,
+          "172": 1,
+          "68": 2,
+          "88": 1
+        },
+        "direction": "nas-to-client",
+        "message_bytes_histogram": {
+          "8388688": 2
+        },
+        "provider_actual": null,
+        "provider_missing_reason": "wire framing does not identify provider",
+        "read_cap_bytes": 8388608,
+        "server_control_bytes_histogram": {
+          "124": 1,
+          "152": 1,
+          "192": 1,
+          "68": 2,
+          "73": 3,
+          "80": 2
+        },
+        "single_read_geometry_matches": true,
+        "transform_overhead_bytes": 52,
+        "verified_bytes": 16777216
+      }
+    }
+  ],
+  "timestamps": "setup and closure only; this relay is diagnostic"
+}
