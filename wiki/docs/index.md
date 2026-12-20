@@ -1,5 +1,7 @@
 # Revival OS
 
+**Integrazione sperimentale 1.91.** Consulta [le prove dei kernel e delle root](testing/rc-int-01.md). Per le decisioni successive sul servizio gestito vedi [candidata r5](https://github.com/LoreXaI/Revival-OS/blob/d6d3286878136ba77f5cbbb78daa9b6342ef4c23/wiki/docs/testing/samba-s1.md). Per la documentazione consolidata consulta la [wiki ufficiale su main](https://github.com/LoreXaI/Revival-OS/blob/main/wiki/docs/index.md).
+
 Revival OS è un sistema operativo Linux per riportare in servizio il NAS QNAP TS-419P+. Il rilascio sorgente **1.90** usa il profilo TS-419P+ basato su Linux 6.12.119 e Buildroot 2025.02.20 per Kirkwood ARMv5. [Note del rilascio 1.90](https://github.com/LoreXaI/Revival-OS/blob/main/docs/releases/v1.90.md)
 
 Il sistema integra un pannello di amministrazione, condivisioni Samba, NFS e SFTP, diagnostica RAID e SMART, controllo dello chassis e aggiornamenti firmati con recupero della versione precedente. Download Station gestisce BitTorrent. aMule e Revival Media sono installabili come pacchetti opzionali.

@@ -1,5 +1,7 @@
 # Integrazione sperimentale 1.91
 
+**Perimetro del ramo.** Qui S0 è il riferimento dell’integrazione iniziale. La [candidata successiva](https://github.com/LoreXaI/Revival-OS/blob/d6d3286878136ba77f5cbbb78daa9b6342ef4c23/wiki/docs/testing/samba-s1.md) documenta separatamente i GET autenticati e l’avvio automatico di S1 sulla root aggiornata.
+
 **r5 sperimentale · TS-419P+ · 20 dicembre 2026.** Il NAS ha avviato H3 con la root r5 e Samba S0. S1 con CESA incrementale ha superato le tre prove funzionali su un servizio isolato. Restano aperti la verifica del servizio gestito e il carico durante il check RAID1. S0 rimane il profilo di avvio.
 
 ## Prove fisiche r5
