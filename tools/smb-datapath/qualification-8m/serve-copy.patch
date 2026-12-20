@@ -1,0 +1,51 @@
+--- serve-tx.c
++++ serve-copy.c
+@@ -44,29 +44,28 @@
+         if(fd<0 || dup2(fd,0)<0 || dup2(fd,1)<0 || dup2(fd,2)<0)_exit(3);
+         if(fd>2)close(fd);
+         unsetenv("LD_LIBRARY_PATH");unsetenv("LD_PRELOAD");unsetenv("LD_AUDIT");unsetenv("REVIVAL_CCM_TRACE");
+-        setenv("REVIVAL_CCM_LAB","afalg",1);
+-        char conf[160],exe[160],logs[160];
+-        if(strlen(argv[1])>120)_exit(3);
++        const char *mode = getenv("K5_SMB_TX");
++        if (!mode || (strcmp(mode,"stock") && strcmp(mode,"stream32"))) _exit(3);
++        if (unsetenv("REVIVAL_CCM_LAB") || unsetenv("REVIVAL_SMB_TX_LOG") ||
++            unsetenv("REVIVAL_SMB_AEAD_TIMINGS") ||
++            setenv("REVIVAL_SMB_TX",mode,1)) _exit(3);
++        const char *trace = getenv("K5_SMB_TX_TRACE");
++        if (!trace || (strcmp(trace,"0") && strcmp(trace,"1"))) _exit(3);
++        int n=strlen(argv[1]);
++        if (n<7 || n>120 || strcmp(argv[1]+n-6,"/samba")) _exit(3);
++        char conf[160],exe[160],logs[160],preload[160],path[160];
+         snprintf(conf,sizeof(conf),"%s/smb.conf",argv[1]);
+         snprintf(exe,sizeof(exe),"%s/revival-lab-smb",argv[1]);
+         snprintf(logs,sizeof(logs),"%s/state",argv[1]);
+-        /* Only the privately built isolated listener receives these probes. */
+-        char preload[320], timings[160], copies[160];
+-        snprintf(preload,sizeof(preload),"%s/../aead-timing.so:%s/../tx-buffers.so",argv[1],argv[1]);
+-        snprintf(timings,sizeof(timings),"%s/state/aead.csv",argv[1]);
+-        snprintf(copies,sizeof(copies),"%s/state/tx.csv",argv[1]);
+-#ifndef CLEAN_MEASURE
+-        int trace=open(timings,O_WRONLY|O_CREAT|O_EXCL|O_CLOEXEC|O_NOFOLLOW,0600);
+-        if(trace<0 || close(trace))_exit(3);
+-        trace=open(copies,O_WRONLY|O_CREAT|O_EXCL|O_CLOEXEC|O_NOFOLLOW,0600);
+-        if(trace<0 || close(trace))_exit(3);
+-        if(setenv("REVIVAL_SMB_AEAD_TIMINGS",timings,1) || setenv("REVIVAL_SMB_TX_LOG",copies,1))_exit(3);
+-#else
+-        snprintf(preload,sizeof(preload),"%s/../tx-buffers.so",argv[1]);
+-        unsetenv("REVIVAL_SMB_AEAD_TIMINGS");
+-        unsetenv("REVIVAL_SMB_TX_LOG");
+-#endif
+-        if(setenv("LD_PRELOAD",preload,1) || setenv("REVIVAL_SMB_TX",TX_MODE,1))_exit(3);
++        if (snprintf(preload,sizeof(preload),"%.*s/tx-buffers.so",n-6,argv[1]) >= (int)sizeof(preload) ||
++            setenv("LD_PRELOAD",preload,1)) _exit(3);
++        if (!strcmp(trace,"1")) {
++            if (snprintf(path,sizeof(path),"%s/copies-%ld.csv",logs,(long)getpid()) >= (int)sizeof(path))
++                _exit(3);
++            int log_fd=open(path,O_WRONLY|O_CREAT|O_EXCL|O_CLOEXEC|O_NOFOLLOW,0600);
++            if (log_fd<0 || close(log_fd) || setenv("REVIVAL_SMB_TX_LOG",path,1)) _exit(3);
++        }
++        if (unsetenv("K5_SMB_TX") || unsetenv("K5_SMB_TX_TRACE")) _exit(3);
+         execl(exe,exe,"-F","--no-process-group","-s",conf,"-l",logs,(char*)NULL);
+         _exit(4);
+     }
