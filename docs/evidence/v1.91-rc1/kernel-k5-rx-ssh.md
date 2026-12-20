@@ -7,6 +7,9 @@ Sul TS-419P+ è stata usata la stessa C2+C0, RX/TX 250/0 µs, con RAID1 inattivo
 | Durata, s | 26,04 | 35,70 |
 | Ricevuti dal NAS, MiB | 64 | 64 |
 | Inviati dal NAS, MiB | 0 | 64 |
+| Velocità verso il NAS, MiB/s | 2,458 | 1,793 |
+| Velocità dal NAS, MiB/s | — | 1,793 |
+| Velocità aggregata, MiB/s | 2,458 | 3,585 |
 | RX elaborati / refill | 48.605 / 48.605 | 56.618 / 56.618 |
 | Fallimenti refill / overrun RX | 0 / 0 | 0 / 0 |
 | Scarti MAC RX grezzi | 14 | 6 |
