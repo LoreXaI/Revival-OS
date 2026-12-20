@@ -1,0 +1,24 @@
+{
+  "attachments": {
+    "arm.json": "2b29c67750367007a96c4700b0ef875935d09b9b4a3abe2e9b962723ec924003",
+    "channel.json": "71879d80dac7c5fbe16fd976a783f9e9d9a48e4a5b2c499d582f62d8d048aed5",
+    "md.json": "82e88e06032a31fdd6a3f1dcf6bf8e62184d1110419f64ef123b5415c2a03c2e"
+  },
+  "campaign": "XOR-DMA-01",
+  "fit_allowed": false,
+  "limits": "Static LCD build, host fixture and ARM926. No physical DMA or timing evidence.",
+  "reproduce": [
+    "cd tools/async-tx-dma",
+    "python3 -B export_wiki.py NEW_DIR"
+  ],
+  "sources": {
+    "arm/reports": "1cc2d9d60e43b19789fff39cbc44b0726d6bfd8c",
+    "channel/evidence": "e2d855de05d5c7e4e4c913541411e3defaa91fb4",
+    "channel/summary input recipe": "5ebb51e5f42e3919e8d7ec74b72ef235646bba0c",
+    "md/report.json": "e734e1ad873172ca589e9e4f2ced2966f71d9628"
+  },
+  "topic": "xor-dma-01",
+  "transform": "Three summary scripts. See receipt hashes and per-profile checks.",
+  "units": "bytes, map and descriptor counts, checks and boots",
+  "version": "v1"
+}

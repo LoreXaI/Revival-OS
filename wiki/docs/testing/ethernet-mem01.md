@@ -2,6 +2,8 @@
 
 **Stato sperimentale, review offline.** Sul TS-419P+ il controllo proposto è C2 senza sonde, con recupero TX fino a 64 descrittori, budget RX NAPI ordinario di 64 e fino a 64 tentativi di refill. Il turno interno TX è di 16 descrittori. La coalescenza RX/TX resta a 250/0 µs. Queste impostazioni sono già nel riferimento. Il ramo non modifica la candidata.
 
+Il [confronto dei profili RAID e DMA](xor-dma-01.md) usa lo stesso riferimento Ethernet C2 per isolare il cambiamento nello storage.
+
 ## Quale confronto risponde alla domanda
 
 | Domanda | Confronto necessario |

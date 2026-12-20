@@ -1,0 +1,381 @@
+{
+  "campaign": "XOR-DMA-01",
+  "columns": [
+    "maps",
+    "submitted",
+    "done",
+    "failed",
+    "CPU_XOR",
+    "CPU_PQ",
+    "CPU_recov",
+    "outcome"
+  ],
+  "fit_allowed": false,
+  "kernel": "6.12.119",
+  "limits": "No CPU timing, IRQ, cache coherency or NAS execution. Synthetic provider.",
+  "origin": "LCD ARM static analysis and host C fixture, 4 KiB pages, one logical CPU",
+  "performance": null,
+  "physical_MD": null,
+  "profiles": {
+    "OFF": {
+      "arm_lookup_relocation": false,
+      "config_sha256": "ff135405b734a73028a369654b766785514839248722642ca5383340b63c2215",
+      "selected": {
+        "D+D": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          "ok"
+        ],
+        "D+P": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          "ok"
+        ],
+        "D+Q": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          "ok"
+        ],
+        "PQ-check": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          "ok"
+        ],
+        "PQ-gen": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          "ok"
+        ],
+        "Q-only-check": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          "ok"
+        ],
+        "RAID5-3": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          "ok"
+        ],
+        "RAID5-4": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          "ok"
+        ],
+        "RAID5-RMW": [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          "ok"
+        ],
+        "RAID5-missing": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          "ok"
+        ],
+        "existing-compatible-dependency": [
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          "ok"
+        ],
+        "page": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          "ok"
+        ],
+        "partial-after-submit": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          "ok"
+        ],
+        "persistent-XOR-refusal": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          "ok"
+        ],
+        "raid5-check-P": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          "ok"
+        ],
+        "skip-copy": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          "ok"
+        ],
+        "two-providers-one-cpu": [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          "ok"
+        ]
+      },
+      "test_sha256": "54c19f798d886838d2b28c91a9e59e204f8565c3303779f7b544eb8ad9548745",
+      "total_cases": 42
+    },
+    "ON": {
+      "arm_lookup_relocation": true,
+      "config_sha256": "836ce6dfeefb6ae78a88aacb82eda73fb327dd49bd623ebf4c3e1a81191a26a8",
+      "selected": {
+        "D+D": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          "ok"
+        ],
+        "D+P": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          "ok"
+        ],
+        "D+Q": [
+          3,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          "ok"
+        ],
+        "PQ-check": [
+          3,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          "ok"
+        ],
+        "PQ-gen": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          "ok"
+        ],
+        "Q-only-check": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          "ok"
+        ],
+        "RAID5-3": [
+          3,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          "ok"
+        ],
+        "RAID5-4": [
+          4,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          "ok"
+        ],
+        "RAID5-RMW": [
+          8,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          "ok"
+        ],
+        "RAID5-missing": [
+          3,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          "ok"
+        ],
+        "existing-compatible-dependency": [
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          "ok"
+        ],
+        "page": [
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          "ok"
+        ],
+        "partial-after-submit": [
+          2,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          "panic-intercepted-no-retry"
+        ],
+        "persistent-XOR-refusal": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          "guard-stop-no-progress"
+        ],
+        "raid5-check-P": [
+          4,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          "ok"
+        ],
+        "skip-copy": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          "ok"
+        ],
+        "two-providers-one-cpu": [
+          8,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          "ok"
+        ]
+      },
+      "test_sha256": "d0cb453688d2e0b517765184ac686acaea3409d1336ccbd15c046cbd59ad5642",
+      "total_cases": 42
+    }
+  },
+  "report_sha256": "636558f279c6881c9fd5029a6c90b752feebb8c0b6cb145168b1af19e0f83d02",
+  "schema": "channel-summary-v1",
+  "source": "5ebb51e5f42e3919e8d7ec74b72ef235646bba0c",
+  "units": "counts per scenario and outcome label"
+}

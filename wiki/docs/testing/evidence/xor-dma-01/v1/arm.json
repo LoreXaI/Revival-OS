@@ -1,0 +1,146 @@
+{
+  "base": "8862a08a48305f1b35a0b4e94f209da9ad6551fb",
+  "changed_objects_off_on": [
+    "crypto/async_tx/async_raid6_recov",
+    "crypto/async_tx/async_tx",
+    "drivers/dma/dmaengine"
+  ],
+  "config_changes": {
+    "off_to_on": {
+      "ASYNC_TX_DMA": "y"
+    },
+    "ref_to_off": {
+      "ASYNC_CORE": "m",
+      "ASYNC_MEMCPY": "m",
+      "ASYNC_PQ": "m",
+      "ASYNC_RAID6_RECOV": "m",
+      "ASYNC_XOR": "m",
+      "LIBCRC32C": "m",
+      "MD_RAID0": "m",
+      "MD_RAID10": "m",
+      "MD_RAID456": "m",
+      "RAID6_PQ": "m",
+      "RAID6_PQ_BENCHMARK": "y",
+      "XOR_BLOCKS": "m"
+    }
+  },
+  "domain": "ARM cross-build, TS-419P+, LCD Lab, Linux 6.12.119",
+  "id": "XOR-DMA-01",
+  "installable": false,
+  "physical": false,
+  "profiles": {
+    "OFF": {
+      "async_tx_dma": "n",
+      "channel_imports": [],
+      "ethernet": "C2 probe-free",
+      "external_module_trial": {
+        "bytes": 8204,
+        "depends": "af_alg",
+        "intree": "",
+        "name": "algif_skcipher",
+        "sha256": "ab9a6558daa94cf627efe471f8011436ad195649fb6d223ed737eeb2201cb21f",
+        "vermagic": "6.12.119-lcd-lab-revival-direct-services ARMv5 p2v8"
+      },
+      "generic_dtb": {
+        "bytes": 11620,
+        "sha256": "efed24ce092603a520508613507ec0363709bd1fceeb000392086e7a745ba799"
+      },
+      "intree_trial": {
+        "bytes": 8248,
+        "depends": "af_alg",
+        "intree": "Y",
+        "name": "algif_skcipher",
+        "sha256": "a72906c19182b94d7a12100f0a4d721fe8cb200f133d2f9741dd31b7c595dcf3",
+        "vermagic": "6.12.119-lcd-lab-revival-direct-services ARMv5 p2v8"
+      },
+      "kernel_slot_free_bytes": 432068,
+      "minimal_rootfs1_free_bytes": 7918671,
+      "module_tree_bytes": 3185989,
+      "seven_block_prefix_free_bytes": 169924,
+      "transport": {
+        "bytes": 8256,
+        "depends": "af_alg",
+        "intree": "",
+        "name": "algif_skcipher",
+        "sha256": "0f11125fa86b1162ed87dc7609e876474e1312666c5123e66d9441c907e5245f",
+        "vermagic": "6.12.119-lcd-lab-revival-direct-services ARMv5 p2v8"
+      },
+      "transport_matches_r4": true,
+      "uImage": {
+        "bytes": 1665084,
+        "sha256": "48718818c46960029a4506c106e1e13f7b2eaed90f258f54713e6b4701044c1a"
+      },
+      "zImage": {
+        "bytes": 1653400,
+        "sha256": "526592f0be8ec9aa321ba181a42239f640e5daae996e827ab7fefcc88806fdc1"
+      }
+    },
+    "ON": {
+      "async_tx_dma": "y",
+      "channel_imports": [
+        "dma_find_channel",
+        "dmaengine_get"
+      ],
+      "ethernet": "C2 probe-free",
+      "external_module_trial": {
+        "bytes": 8204,
+        "depends": "af_alg",
+        "intree": "",
+        "name": "algif_skcipher",
+        "sha256": "ab9a6558daa94cf627efe471f8011436ad195649fb6d223ed737eeb2201cb21f",
+        "vermagic": "6.12.119-lcd-lab-revival-direct-services ARMv5 p2v8"
+      },
+      "generic_dtb": {
+        "bytes": 11620,
+        "sha256": "efed24ce092603a520508613507ec0363709bd1fceeb000392086e7a745ba799"
+      },
+      "intree_trial": {
+        "bytes": 8248,
+        "depends": "af_alg",
+        "intree": "Y",
+        "name": "algif_skcipher",
+        "sha256": "a72906c19182b94d7a12100f0a4d721fe8cb200f133d2f9741dd31b7c595dcf3",
+        "vermagic": "6.12.119-lcd-lab-revival-direct-services ARMv5 p2v8"
+      },
+      "kernel_slot_free_bytes": 432044,
+      "minimal_rootfs1_free_bytes": 7918671,
+      "module_tree_bytes": 3191903,
+      "seven_block_prefix_free_bytes": 169900,
+      "transport": {
+        "bytes": 8256,
+        "depends": "af_alg",
+        "intree": "",
+        "name": "algif_skcipher",
+        "sha256": "0f11125fa86b1162ed87dc7609e876474e1312666c5123e66d9441c907e5245f",
+        "vermagic": "6.12.119-lcd-lab-revival-direct-services ARMv5 p2v8"
+      },
+      "transport_matches_r4": true,
+      "uImage": {
+        "bytes": 1665108,
+        "sha256": "397729e7798d2f7ec2da535843e847ba2d953050f5c182d6db876bc0efc29bbc"
+      },
+      "zImage": {
+        "bytes": 1653424,
+        "sha256": "9d549461a0ac8812bf55073f74690cdd8993664539da684b97eb55edf904be50"
+      }
+    },
+    "REF": {
+      "async_tx_dma": "n",
+      "channel_imports": [],
+      "ethernet": "historical",
+      "module_tree_bytes": 3185225,
+      "transport_matches_r4": true,
+      "zImage": {
+        "bytes": 1653264,
+        "sha256": "58fe7dd5eb837bd23ace00593e7da98313b056f8d6b993fd4469dba8e6d54039"
+      }
+    }
+  },
+  "receipt_sha256": {
+    "OFF.json": "c9d3f5b35661e7b5e2c2a1e8a49aac88aa71d469b4a257f5a511f6e230929a8d",
+    "ON.json": "9ab53900f86522bb46a934a3c90794a6f4e9a77865f7de081c68da39461de8cb",
+    "REF.json": "3d886cf799678e7fa106b7f9491a07e5aa5727200697a4ba0fc7a6560eef3fea",
+    "compare.json": "ebdc068623d57d8a531a9646e0cd738ab9d98d2b32b4e8faa1f549ed190fcb9d",
+    "inputs.json": "235813258483f2c9dafec34c493a87a0480580b20266433c378e013c8afdb06b"
+  }
+}

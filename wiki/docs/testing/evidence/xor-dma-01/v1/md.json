@@ -1,0 +1,46 @@
+{
+  "calibration": false,
+  "file_sha256": "b0396ffaa1b9159fbc4fc4397f3ac418b83b9b2cd49c7125575c1fc73296b39a",
+  "geometry_sha256": "9a3b40677cd166cebbe5cb02f73b2019c1c55a445853e5d236ed569c3eb99e8e",
+  "hardware_observed": false,
+  "historical_rescue_attested": true,
+  "profiles": {
+    "OFF": {
+      "boots": 12,
+      "config_sha256": "376d84ea5a2cf333cfe17c264302354c62fff304a39e86e283a4e4e0e3a1cdd1",
+      "digest_checks": 63,
+      "filesystems_ok": 12,
+      "healthy_checks": 11,
+      "imports": [],
+      "readonly_reassembly": 11,
+      "replacements": {
+        "raid5-3": 1,
+        "raid5-4": 1,
+        "raid6-4": 2
+      },
+      "zImage_sha256": "76c3f33785e7b465b86664c25ef52f55e159fa6bf19a1391f3db192daa20f73a"
+    },
+    "ON": {
+      "boots": 12,
+      "config_sha256": "df1440688fe888bf3869542a636016a0b8bcb82abe9e11b7a1d054467b5e6683",
+      "digest_checks": 63,
+      "filesystems_ok": 12,
+      "healthy_checks": 11,
+      "imports": [
+        "dma_find_channel",
+        "dmaengine_get",
+        "dmaengine_put"
+      ],
+      "readonly_reassembly": 11,
+      "replacements": {
+        "raid5-3": 1,
+        "raid5-4": 1,
+        "raid6-4": 2
+      },
+      "zImage_sha256": "0da13124bd130562c124e61a0b17176dbb680a0fd649a506d96e6678cfcfc9b4"
+    }
+  },
+  "schema": "xor-guest-excerpt-v1",
+  "scope": "ARM926 VersatilePB software path, DMA class empty, 24 independent boots",
+  "source_sha256": "b690ad8d8ae04cfdbe37dcd831b23858c7dbdb0e03114dc638323e4d7533f894"
+}
