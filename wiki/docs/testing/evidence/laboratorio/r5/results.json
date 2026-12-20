@@ -1,0 +1,107 @@
+{
+  "platform": "TS-419P+",
+  "release": "1.91 r5 candidate",
+  "fit_allowed": false,
+  "performance_eligible": false,
+  "rev2_controls": [
+    "F1\tR0/S0+ETH-H/S0+R1/S0\tdownload_SSH\tfinestre_integre\t15\tcinque_avvii",
+    "RXFUNC\tR0/S0+ETH-H/S0+R1/S0\ttrasferimenti_RX\tfinestre_integre\t15\tcinque_avvii",
+    "F1\tETH-H/S0\tdifferenza_controllo_CPU_TX_r1\tns/MiB\t27812500\tlimite_26250000_superato",
+    "F1\tETH-H/S0\tdifferenza_controllo_dashboard_p95_r1\tns\t476111303\tlimite_450171883_superato",
+    "F1\tR0/S0\tdifferenza_controllo_memoria_r1\tKiB\t5160\tlimite_4808_superato"
+  ],
+  "initial_H3": {
+    "rx_integrity_MiB": {
+      "upload": 64,
+      "tcp_large": 128,
+      "tcp_small": 2
+    },
+    "tcp_small_shape_confirmed": false,
+    "diagnostic": [
+      {
+        "stack": "S0",
+        "payload_B": 51380224,
+        "provider": [
+          "nettle"
+        ],
+        "messages": 7
+      },
+      {
+        "stack": "S1",
+        "payload_B": 51380224,
+        "provider": [
+          "marvell"
+        ],
+        "messages": 7
+      }
+    ],
+    "control": {
+      "stack": "S0",
+      "windows": 12,
+      "memavailable_pair_abs_delta_KiB": [
+        26600,
+        420,
+        688,
+        164,
+        26044,
+        2204
+      ],
+      "limit_KiB": 16384,
+      "decision": "inconclusive"
+    }
+  },
+  "authenticated": {
+    "p1": "d9cbf831f7330850b6461c6c48e55d671d37c88be49d27a20cdbda551451e258",
+    "GET_bytes": [
+      51380224,
+      51380224,
+      51380224
+    ],
+    "profiles": [
+      "S0",
+      "S1",
+      "S0"
+    ],
+    "sha256": "aad1a238b705cba837f47119f42a40f58d4271ebc33fff0be04eed37bc908c62",
+    "provider": null,
+    "cleanup": true
+  },
+  "default": {
+    "p1": "52406872483181f1054ea7b4d05a53a5201ab9584983feaa0c200ad67665a7a4",
+    "GET": 0,
+    "provider": null,
+    "profiles": [
+      "S1",
+      "S0",
+      "S1"
+    ],
+    "same_boot": true,
+    "raid_check": false,
+    "smb_policy_preserved": true,
+    "negotiated_read_bytes": [
+      8388608,
+      8388608,
+      8388608
+    ]
+  },
+  "ARM926": {
+    "checks": {
+      "boots": 3,
+      "cannot_write_while_mounted": 2,
+      "exact_pair": 4,
+      "formats": 2,
+      "partition_checks": 2,
+      "staged": 2,
+      "trusted_system_manifests": 2,
+      "untrusted_rsa_rejected": 1
+    },
+    "cpu": "ARM926",
+    "sequence": [
+      "prior_p1",
+      "tested_p1",
+      "prior_p1"
+    ],
+    "synthetic_state": true,
+    "temporary_keys": true
+  }
+}

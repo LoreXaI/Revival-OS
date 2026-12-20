@@ -1,5 +1,11 @@
 # Generare la wiki
 
+## Mantenere la wiki ufficiale
+
+Organizza la guida per domande. La home distingue stabile, candidata e ricerca. Usa **Collaudi e qualifiche** per le verifiche di versione e **Laboratorio e ricerca** per stato, limiti e decisioni. Conserva i dettagli di sviluppo nel ramo che li produce. Porta qui solo una sintesi verificata, il riferimento immutabile e le [prove essenziali](../testing/metodo-laboratorio.md#dove-depositare-le-prove), compresi gli esiti negativi che cambiano una decisione.
+
+Aggiorna la pagina tematica e il suo indice. Riusa gli allegati identici e crea una nuova cartella solo se cambiano le prove. Verifica entrambe le edizioni con `--strict`, i collegamenti locali e i digest prima della pubblicazione.
+
 La wiki usa MkDocs con Material. Le pagine sono in `wiki/docs/`, il menu in `wiki/mkdocs.yml` e le dipendenze Python con le versioni fissate in `wiki/requirements.txt`.
 
 ## Compilazione e anteprima

@@ -1,12 +1,15 @@
-# Collaudi
+# Collaudi e qualifiche
 
-[Laboratorio e ricerca](laboratorio.md) raccoglie le campagne, le decisioni e i criteri per riaprirle. Il [metodo di verifica](metodo-laboratorio.md) distingue prove su hardware, emulazione e simulazione.
+| Ambito | Dove trovare le prove |
+| --- | --- |
+| Stabile 1.90 | [Aggiornamento dalla RC25 sul TS-419P+ e prove in QEMU](v1.90.md) |
+| Candidata 1.91 r5 | [Componenti integrati, verifiche e limiti della r5](laboratorio.md#candidata-191-r5) |
+| Ricerca sperimentale | [Registro delle campagne](laboratorio.md), inclusi i risultati negativi e i criteri per riaprire una ricerca |
+| Archivio RC25 | [Qualifica e identità delle immagini storiche](rc25.md) |
 
-Il [collaudo della 1.90](v1.90.md) documenta l’aggiornamento firmato RC25 → 1.90 sul TS-419P+ fisico e le prove sulle immagini esatte in emulazione.
+Per confrontare le [prestazioni misurate](performance.md) verifica versione, carico e banco di prova. Per documentare una campagna segui il [metodo di deposito degli allegati](metodo-laboratorio.md#dove-depositare-le-prove).
 
-La qualifica di Revival OS distingue il collaudo sul QNAP TS-419P+, le prove ARM926 in QEMU, il test degli asset in Firefox e le fixture locali. Per ogni risultato registra la versione o l'hash dell'artefatto, la configurazione provata e l'esito. Una stessa funzione può essere coperta in più ambienti, con prove diverse.
-
-La [scheda prestazioni](performance.md) raccoglie le misure di rete, storage, applicazioni e diagnosi SMART con le condizioni dei rispettivi banchi.
+## Copertura per ambiente
 
 | Ambiente | Cosa verifica | Riferimento |
 | --- | --- | --- |

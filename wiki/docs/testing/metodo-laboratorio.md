@@ -19,8 +19,16 @@ Per il [contratto K5](https://github.com/LoreXaI/Revival-OS/tree/ee95a8b1243a0d8
 
 Per le [prove Ethernet](https://github.com/LoreXaI/Revival-OS/tree/8862a08a48305f1b35a0b4e94f209da9ad6551fb/tools/ethernet-consolidation) distinguere le correzioni valutate sul driver Linux originale dalla serie integrata in Revival. Le varianti U partono dall'originale. Le guardie H si applicano alla serie C. Sovrapporre le due serie vanificherebbe il confronto. Conservare la provenienza e la base di ogni patch anche quando resta sperimentale.
 
+## Dove depositare le prove
+
+La wiki di `main` raccoglie le decisioni consolidate. Il ramo sperimentale conserva il protocollo e le varianti. Per una candidata identifica l’immagine provata e le verifiche ancora aperte. Per la stabile collega la [qualifica della versione distribuita](v1.90.md).
+
+1. Crea `wiki/docs/testing/evidence/<tema>/<versione>/` per ogni nuova serie. Conserva gli allegati già pubblicati con le loro impronte.
+2. Deposita un [estratto leggibile](evidence/laboratorio/v1/campagne.json), un [manifesto](evidence/laboratorio/v1/manifest.json) e le [impronte SHA-256](evidence/laboratorio/v1/SHA256SUMS.txt). Indica nel manifesto campagna, commit, file di origine, condizioni, unità, esito, limiti e procedura per ricavare l’estratto. Lascia dati privati, immagini di dispositivo e log integrali nell’archivio di laboratorio.
+3. Collega i file dalla pagina tematica con percorsi relativi, per esempio `[Manifesto](evidence/laboratorio/v1/manifest.json)` da `testing/laboratorio.md`. Riusa lo stesso allegato per tutti i rimandi. Verifica link e impronte nelle due [edizioni della wiki](../generation/index.md), aprendo quella offline senza rete.
+
 ## Quando aggiornare la wiki
 
 Al termine di un lotto verificato, collegare dal registro la revisione immutabile del dossier, riportare la decisione e spiegare quale nuova osservazione la potrebbe cambiare. Separare una correzione di integrità, un miglioramento prestazionale e la scelta di distribuire una modifica. Trasferire nella pagina tematica solo il comportamento confermato per la versione interessata.
 
-Prima di ritirare una directory di lavoro, verificare la disponibilità della storia Git, delle prove e degli ingressi privati necessari alla ripetizione. Provare il recupero in uno spazio separato. Gli allegati della wiki contengono solo estratti pubblicabili. Per le istruzioni operative vedere [generazione della wiki](../generation/index.md) e [preparazione del rilascio](release.md).
+Prima di ritirare una directory di lavoro, verificare la disponibilità della storia Git, delle prove e degli ingressi privati necessari alla ripetizione. Provare il recupero in uno spazio separato. Per le istruzioni operative vedere [generazione della wiki](../generation/index.md) e [preparazione del rilascio](release.md).

@@ -1,0 +1,37 @@
+{
+  "topic": "laboratorio",
+  "version": "r5",
+  "sources": {
+    "G4": {
+      "commit": "337fb49b2d0e5d9e19355c0ffa2517dd85e8366c",
+      "path": "wiki/docs/testing/evidence/rc-int-01/r5-offline/rev2-physical.tsv",
+      "sha256": "1404ad68f9003cba2cb5bd59334817c04d57e8f67393010fb94828b9aabbdabd"
+    },
+    "H3": {
+      "commit": "d6d3286878136ba77f5cbbb78daa9b6342ef4c23",
+      "path": "wiki/docs/testing/evidence/rc-int-01/r5-h3-f3-01/results.json",
+      "sha256": "d343f155a28fc2f6d34b57d91acc4a941d460d0b9c5119c1d04ceaf44eca1dc0"
+    },
+    "GET": {
+      "commit": "d6d3286878136ba77f5cbbb78daa9b6342ef4c23",
+      "path": "wiki/docs/testing/evidence/samba-s1/r5-managed-auth-02/result.json",
+      "sha256": "b2d0348136965ed42dcce78cfcae8c61f128c5660f12f4cd2db8130cfde82c08"
+    },
+    "boot": {
+      "commit": "d6d3286878136ba77f5cbbb78daa9b6342ef4c23",
+      "path": "wiki/docs/testing/evidence/samba-s1/r5-default-01/service.json",
+      "sha256": "a0d4aac40e66eba1fb26adb13349bd5863bc6f7f742d83be7d283bf44384521a"
+    },
+    "guest": {
+      "commit": "d6d3286878136ba77f5cbbb78daa9b6342ef4c23",
+      "path": "wiki/docs/testing/evidence/samba-s1/r5-default-01/manifest.json",
+      "sha256": "33ef6ae5470d6231872aa3cd7073a49b18ef03d0c262e8e3293d38e356ed48de"
+    }
+  },
+  "attachments": {
+    "results.json": "5850345f45a74aa3a05138a43ec458f6ab9eeef02e447523d74c98c578834ca9"
+  },
+  "scope": "RC-INT-01 e Samba S1 sul TS-419P+. I controlli rev2 precedono H3. Test del servizio a RAID inattivo.",
+  "limits": "Nessun confronto prestazionale ammesso. Provider identificato solo nel diagnostico. Stato e chiavi sintetici nel guest.",
+  "reproduce": "Verificare ciascuna fonte con git show COMMIT:PERCORSO | sha256sum. Nel TSV selezionare cinque_avvii e differenza_controllo_. Nei JSON mantenere distinti diagnostica, GET e avvio. Ordine dei profili e limiti READ seguono le fasi. Controllare il digest dei GET con 51380224 byte nulli."
+}
