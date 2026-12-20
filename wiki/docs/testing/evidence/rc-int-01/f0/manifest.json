@@ -1,0 +1,27 @@
+{
+  "campaign": "RC-INT-01 v2",
+  "extraction": "Righe F0 dai controlli di avvio e dalle ricevute. Coppie A/A dai delta fra estremi MAC. Frazione di frame fino a 127 B sul totale dei sei intervalli aggregati per finestra. Per RX large i massimi sono le differenze interne alle sei coppie. Per F2 i provider corrispondono alle tracce dei due messaggi di dati con digest di file verificato.",
+  "file_hashes": {
+    "physical.tsv": "9eaa00895ff706d86af3124f5d0b576914f8a0f4bb144cc59bb90303206357e8"
+  },
+  "fit_allowed": false,
+  "integration_commit": "8749da7f210011050a734c7de2965ce50638701d",
+  "limitations": [
+    "Controllo di avvio, nessun confronto fra driver.",
+    "Le taglie MAC aggregano RX e TX.",
+    "Il lotto di ripetizione resta distinto dal primo tentativo interrotto.",
+    "Gli originali e i dati con identità del banco sono nell’archivio privato.",
+    "F2 diagnostica con sonde attive. Nessuna misura di prestazione o adozione."
+  ],
+  "source": "TS-419P+",
+  "source_kind": "physical",
+  "source_sha256": {
+    "aa_large": "04ccba4db46053d0b947b78c591efacfc1d2295515c608c18e6b750a314414ac",
+    "aa_small_retry": "ecdb8f605b5a2ce063890026469eafbf3f13dea3b280b0b995230b377aee6ace",
+    "f2_provider": "1307dfecaeac7ac0a3dd1d9876afb70a403547e29e65c74dbe89efabb563f1f4",
+    "g2": "8a8b70a947258159e8c1fc29966aae8facc1d353de6f6399cdb219f343618ac0",
+    "r0_ram_receipt": "b63f8bbde3950a6e2cbd2c452ad7818c018f383f261e410dd6e9183ff169b613"
+  },
+  "stage": "F0, AA RX TCP and F2 provider diagnostics",
+  "verification": "sha256sum physical.tsv e confronto con file_hashes"
+}
