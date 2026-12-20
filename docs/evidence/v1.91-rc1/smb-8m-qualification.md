@@ -198,3 +198,14 @@ Il CSV privato e i record esportati concordano per sequenza, tempi, CPU e totali
 Il [primo lotto](../../../tools/smb-datapath/qualification-8m/sim06/b1-sites-01/manifest.json) si è arrestato durante la riduzione del caso software. La risposta corta da 65.616 B occupava il posto 135 su 137 nella sequenza delle chiamate TX. Il lettore esigeva che fosse l'ultima. Il riscontro privato ha confermato 136 risposte da 122.960 B e una da 65.616 B, gli stessi conteggi osservati dal relay e 14 siti in tutte le chiamate. Il record resta interrotto, escluso dalle statistiche. Nessuna finestra successiva è stata completata nello stesso lotto.
 
 Per le **nuove** ripetizioni continue con sonda il controllo richiede il multinsieme esatto delle dimensioni, la sequenza originale dei numeri progressivi, i tempi ordinati senza sovrapposizioni e la corrispondenza con l'istogramma del relay. L'ordine di ingresso nel percorso TX non identifica gli offset dei READ. Il lettore rifiuta ancora una risposta mancante o di dimensione diversa. I controlli delle prove precedenti restano identici.
+
+### Revisione tecnica B3 della prova diagnostica P2
+
+Il [lotto diagnostico](../../../tools/smb-datapath/qualification-8m/sim06/p2-diagnostic-01/manifest.json) ha verificato due GET da 16 MiB, ciascuno con due risposte protette da 8.388.688 B prima del framing. Il tracciato registra il percorso richiesto per tutte e quattro le risposte. Entrambi i bracci usano Nettle in software, senza selettore hardware. Il profilo stock passa per GnuTLS. Il profilo stream32 impiega il cursore. La prova ha usato il runner `a1ccc3a1`, il launcher `a310a780` e la DSO TX `c599541d`. Il manifest conserva gli SHA-256 completi e i digest delle due ricevute e delle tracce numeriche.
+
+| Braccio | CPU thread TX 1 / 2, ms | CPU totale TX, ms | Tempo trascorso nelle due chiamate NAS, ms | Intervallo client del GET, s |
+|---|---:|---:|---:|---:|
+| Stock | 1.054,966 / 1.065,043 | 2.120,009 | 5.654,518 | 7,221 |
+| Stream32 | 984,263 / 985,008 | 1.969,271 | 5.019,030 | 7,019 |
+
+La differenza di CPU del thread sulle due chiamate è −150,738 ms, pari a −7,11%. Per ogni risposta stream32 la prova conferma zero byte di raccolta e ridistribuzione esplicita, zero allocazioni nel cursore, 232 B di memoria ausiliaria contabilizzata, 257 lotti e 259 chiamate interne. In stock i contatori interni delle copie restano ignoti. Il tempo client comprende il relay e i controlli diagnostici. La variazione di CPU riguarda solo la funzione TX nella singola coppia osservata. Restano distinti costo del worker, carico del sistema, tempo di produzione dell'intera risposta e prestazioni con NFS concorrente.
