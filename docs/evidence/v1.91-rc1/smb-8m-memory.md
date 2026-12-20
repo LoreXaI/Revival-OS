@@ -121,7 +121,7 @@ Le chiamate vettoriali spiegano temporalmente sul thread il 44,47% e 45,23% dei 
 | AF_ALG 2 | 4,823 | 41,51 | −2.500 | −1.480 | −1.580 |
 | Software 2 | 15,142 | 129,74 | +300 | −180 | −110 |
 
-L'ordine cambia il segno del confronto AF_ALG. Il relay, il controllo del worker e le altre attività del sistema restano inclusi nelle misure esterne. La dispersione e le durate diverse non consentono di correggere la CPU del thread con queste differenze. L'assenza di fault nell'intervallo a vuoto non esclude altri effetti della sonda.
+Il segno del confronto AF_ALG cambia fra i due ordini. Il relay, il controllo del worker e le altre attività del sistema restano inclusi nelle misure esterne. La dispersione e le durate diverse non consentono di correggere la CPU del thread con queste differenze. L'assenza di fault nell'intervallo a vuoto non esclude altri effetti della sonda.
 
 ### Decisione P1 dopo il primo controllo interno
 
@@ -164,7 +164,7 @@ I campioni mincore coprono il temporaneo iniziale di M byte dopo l'allocazione, 
 | Software ON | 864 | 630 | 458,11 | 44,439 | 475 |
 | AF_ALG ON | 922 | 390 | 150,38 | 27,891 | 468 |
 
-**Il maggior numero di fault si concentra durante la copia dei dati nel temporaneo GnuTLS in entrambi i bracci.** Si contano, per ciascun braccio ON, 785 fault nel tratto della memcpy di 122.880 B e 29 durante l'allocazione iniziale del messaggio. Con AF_ALG si aggiungono 60 fault nella prima chiamata contigua e zero nelle altre. I restanti siti, compresa la crescita per il tag, riportano zero. Su 58 risposte i 812 eventi osservati coincidono con i 14 previsti per chiamata. Il thread TX conta quindi 814 e 874 fault, interamente conciliati coi siti. La differenza fra i totali worker e le chiamate sul thread include anche lavoro esterno e concorrente. Nessun fault maggiore del worker o del thread. Nessun fault nelle misure a vuoto. Il confronto ON meno OFF sul worker vale −7 e −2 fault, +20 e 0 ms di CPU. Il singolo confronto per braccio non separa il costo della sonda dalla variazione fra esecuzioni.
+**Il maggior numero di fault si concentra durante la copia dei dati nel temporaneo GnuTLS in entrambi i bracci.** Si contano, per ciascun braccio ON, 785 fault nel tratto della memcpy di 122.880 B e 29 durante l'allocazione iniziale del messaggio. Con AF_ALG si aggiungono 60 fault nella prima chiamata contigua e zero nelle altre. I restanti siti, compresa la crescita per il tag, riportano zero. Su 58 risposte gli 812 eventi osservati coincidono con i 14 previsti per chiamata. Il thread TX conta quindi 814 e 874 fault, interamente conciliati coi siti. La differenza fra i totali worker e le chiamate sul thread include anche lavoro esterno e concorrente. Nessun fault maggiore del worker o del thread. Nessun fault nelle misure a vuoto. Il confronto ON meno OFF sul worker vale −7 e −2 fault, +20 e 0 ms di CPU. Il singolo confronto per braccio non separa il costo della sonda dalla variazione fra esecuzioni.
 
 Per ogni braccio sono state osservate 87 richieste all'allocatore, 58 rilasci e 7.133.072 B richiesti cumulativamente. Il temporaneo di raccolta cresce sul posto in tutte le risposte. Il picco logico dei due store è 123.008 B. Le copie di raccolta e ridistribuzione totalizzano 7.131.680 B per braccio, escluse le copie più piccole di AAD e tag.
 
@@ -180,3 +180,11 @@ Il contatore della copia e l'aumento della residenza coincidono numericamente in
 ### Confronto continuo con la sonda dei siti
 
 Nel [primo tentativo](../../../tools/smb-datapath/qualification-8m/sim06/b1-sites-01/windows.jsonl) il riduttore richiedeva erroneamente la coda da 65.616 B all'ultima posizione. La risposta di coda compare alla posizione 135 su 137. Le lunghezze sul relay e quelle osservate coincidevano, il digest era valido. Il tentativo interrotto rimane escluso. Il [controllo successivo](../../../tools/smb-datapath/memory-8m/sites_continuous.py) esige ancora esattamente 136 risposte da 122.960 B e una da 65.616 B, con la stessa distribuzione sul relay. Conserva l'ordine reale delle chiamate senza dedurne gli offset del file.
+
+### Riuso effettivamente disponibile per P1
+
+Il [codice GnuTLS](https://github.com/gnutls/gnutls/blob/3.8.13/lib/crypto-api.c#L1603-L1710) inizializza due store locali vuoti e ne libera i buffer su uscita. Nessun oggetto sopravvive per contratto alla chiamata. La [replica gather](tools/smb-datapath/tx-buffers/tx.c) conserva le tre richieste all'allocatore e i due rilasci. Il suo filtro classifica inoltre come small i messaggi fino a 131.072 B e li delega alla versione originale. Lo stesso vale per il cursore software a vettori. Il temporaneo staged delle [coppie sintetiche](tools/smb-datapath/tx-pairs/README.md) è allocato dal test. Non implementa la gestione fra richieste di Samba.
+
+Il [backend AF_ALG](../../../cesa/smb-ccm-transform-lab/prepare.py) protegge con lock e pulisce le proprie aree statiche nel tratto interno. La memoria di raccolta ha un proprietario e una durata diversi e deve già esistere prima che il provider ottenga quel lock. L'ulteriore scratch in caso di contesa appartiene al percorso RX. Nessuna delle varianti verificate offre un temporaneo TX riusabile fra richieste con pulizia e rilascio dimostrati.
+
+Le osservazioni localizzano una parte del costo ma non qualificano una modifica P1. Un buffer persistente da 122.976 B per worker potrebbe evitare il ripopolamento a 120 KiB solo se le pagine rimanessero residenti. Il riuso da solo conserverebbe entrambe le copie. Occorre isolare la proprietà fra chiamate sovrapposte, definire il comportamento su errore, annullamento, fork e uscita, cancellare i dati senza ottimizzazione della pulizia e misurare il relativo costo, la memoria trattenuta e il reclaim a più worker. P1 rimane differito. Le misure a 8 MiB del cursore software restano un confronto separato.
