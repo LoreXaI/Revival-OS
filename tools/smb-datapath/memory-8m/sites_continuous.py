@@ -1,5 +1,6 @@
 """One private 16 MiB GET per arm, using the guarded K5 diagnostic runner."""
 import argparse
+from collections import Counter
 import os
 from pathlib import Path
 import tempfile
@@ -17,7 +18,12 @@ def reduce_site(original, raw, wire, proof, arm):
     if raw is None:
         return None
     records = sites.parse_site(raw, 137)
-    sites.check([r["message_bytes"] for r in records] == [122960]*136+[65616], "READ geometry")
+    # Asynchronous READs can finish out of file-offset order. Keep the
+    # actual callback sequence and require an exact three-way histogram.
+    observed = dict(Counter(str(r["message_bytes"]) for r in records))
+    relay = {str(k): v for k, v in wire["message_bytes_histogram"].items()}
+    sites.check(observed == relay == {"122960": 136, "65616": 1}
+                and wire["verified_bytes"] == 16*1024**2, "READ geometry")
     result = sites.summarize(records)
     return dict(result, minor=result["thread_minflt"],
                 thread_cpu_ns=sum(r["thread_cpu_ns"] for r in records))

@@ -27,14 +27,21 @@ class TestSites(unittest.TestCase):
         import sites_continuous
         raw = b"".join(line(i) for i in range(1, 137)) + line(137, {
             3: 65616, 20: 17, 21: 17, 22: 17})
-        result = sites_continuous.reduce_site(lambda *a: None, raw, {}, {}, "software")
+        wire = dict(message_bytes_histogram={"122960":136,"65616":1}, verified_bytes=16*1024**2)
+        result = sites_continuous.reduce_site(lambda *a: None, raw, wire, {}, "software")
         self.assertEqual(result["records"], 137)
         self.assertEqual(result["minor"], 137*30)
         self.assertEqual(result["realloc_calls"], 411)
         self.assertEqual(result["free_calls"], 274)
         self.assertIsNone(sites_continuous.reduce_site(lambda *a: None, None, {}, {}, "software"))
         with self.assertRaises(ValueError):
-            sites_continuous.reduce_site(lambda *a: None, raw.replace(b"65616", b"122960"), {}, {}, "software")
+            sites_continuous.reduce_site(lambda *a: None, raw.replace(b"65616", b"122960"), wire, {}, "software")
+        unordered = b"".join(line(i, {3:65616,20:17,21:17,22:17} if i == 135 else {})
+                             for i in range(1,138))
+        self.assertEqual(sites_continuous.reduce_site(lambda *a: None, unordered, wire, {}, "software"), result)
+        with self.assertRaises(ValueError):
+            sites_continuous.reduce_site(lambda *a: None, raw, wire | dict(message_bytes_histogram={"122960":137}),
+                                         {}, "software")
 
     def test_public_reduction(self):
         import json
