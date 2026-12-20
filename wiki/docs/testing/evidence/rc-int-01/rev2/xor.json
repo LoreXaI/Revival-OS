@@ -1,0 +1,154 @@
+{
+  "fit_allowed": false,
+  "fixture_sha256": "636558f279c6881c9fd5029a6c90b752feebb8c0b6cb145168b1af19e0f83d02",
+  "reports": {
+    "OFF": {
+      "arm_objects": {
+        "crypto/async_tx/async_memcpy": "f7dbdfc9f15473131aee877fdc6e4832726615f61a69664275771d213262a089",
+        "crypto/async_tx/async_pq": "501ef0b9ff7b59d4c5ac6b573737ba4db6e9939e52a2a32c38d3d5dc9b25b1fc",
+        "crypto/async_tx/async_raid6_recov": "92ebf9bcec10352842f73142024417c0c205412080da85089e75f17a00ee3092",
+        "crypto/async_tx/async_tx": "50d8dd95c3b500e8ce3a4f7eba344bd196f9056d42619400ba6d99a841f461c6",
+        "crypto/async_tx/async_xor": "a9963577c98c413dbf3777f053f21a2ed9cf36d8ebe8ed2676617b3cd73badda",
+        "drivers/dma/dmaengine": "2a3e05473fa2ee9b890e01511b46f5a81352cd77f5902759dd91390c02bee656",
+        "drivers/dma/mv_xor": "768286a2429c347a5605708ce9f40715013ecc96ec320935111ff010066e5a5e",
+        "drivers/md/raid5": "a690d83ac35b6826a161d65a41273ac224aad8ed0c1ba49a3258d4be28d85fa6"
+      },
+      "assembly_sha256": "75fa52d3a1659b57c1b1e43f67ee31ab299626ea580e2671fb24aa323584a1a5",
+      "cases": 42,
+      "config_sha256": "ff135405b734a73028a369654b766785514839248722642ca5383340b63c2215",
+      "generated_sha256": "468a02ca8a4f9964be9dfb14e669dab205f8ff1394aa888d276d26ab38cbd7f4",
+      "historical_config_pair": true,
+      "negatives": {
+        "partial-after-submit": {
+          "CPU_PQ": "0",
+          "CPU_XOR": "0",
+          "CPU_recov": "0",
+          "callbacks": "1",
+          "case": "partial-after-submit",
+          "done": "0",
+          "failed": "0",
+          "lookups": "0",
+          "maps": "0",
+          "model_unmaps": "0",
+          "outcome": "ok",
+          "profile": "OFF",
+          "refusals": "0",
+          "submitted": "0",
+          "unmap_requests": "0",
+          "waits": "0"
+        },
+        "persistent-XOR-refusal": {
+          "CPU_PQ": "0",
+          "CPU_XOR": "1",
+          "CPU_recov": "0",
+          "callbacks": "1",
+          "case": "persistent-XOR-refusal",
+          "done": "0",
+          "failed": "0",
+          "lookups": "0",
+          "maps": "0",
+          "model_unmaps": "0",
+          "outcome": "ok",
+          "profile": "OFF",
+          "refusals": "0",
+          "submitted": "0",
+          "unmap_requests": "0",
+          "waits": "0"
+        }
+      },
+      "selector_sha256": "897974123c74788169236eb4065dd7dd843cacd0ea9ef85b7ec3c7c5ca4eb64e",
+      "slices": 25,
+      "switches": [
+        "#define CONFIG_ASYNC_CORE_MODULE 1",
+        "#define CONFIG_ASYNC_MEMCPY_MODULE 1",
+        "#define CONFIG_ASYNC_PQ_MODULE 1",
+        "#define CONFIG_ASYNC_RAID6_RECOV_MODULE 1",
+        "#define CONFIG_ASYNC_TX_ENABLE_CHANNEL_SWITCH 1",
+        "#define CONFIG_ASYNC_XOR_MODULE 1",
+        "#define CONFIG_DMA_ENGINE 1",
+        "#define CONFIG_DMA_ENGINE_RAID 1",
+        "#define CONFIG_MV_XOR 1"
+      ],
+      "tsv_sha256": "54c19f798d886838d2b28c91a9e59e204f8565c3303779f7b544eb8ad9548745"
+    },
+    "ON": {
+      "arm_objects": {
+        "crypto/async_tx/async_memcpy": "f7dbdfc9f15473131aee877fdc6e4832726615f61a69664275771d213262a089",
+        "crypto/async_tx/async_pq": "501ef0b9ff7b59d4c5ac6b573737ba4db6e9939e52a2a32c38d3d5dc9b25b1fc",
+        "crypto/async_tx/async_raid6_recov": "b594c6f78e641aac317b00585d5cc8a5bd6f050464e17bb9c47a3e8223b54089",
+        "crypto/async_tx/async_tx": "8d4b8920764936bef97a7a49c641424c85164f211ea7b5500368721594c1ba5a",
+        "crypto/async_tx/async_xor": "a9963577c98c413dbf3777f053f21a2ed9cf36d8ebe8ed2676617b3cd73badda",
+        "drivers/dma/dmaengine": "e24a0d9ab7267a16d129e9e2165218711f287540deedbd849a019d359b144dfe",
+        "drivers/dma/mv_xor": "768286a2429c347a5605708ce9f40715013ecc96ec320935111ff010066e5a5e",
+        "drivers/md/raid5": "a690d83ac35b6826a161d65a41273ac224aad8ed0c1ba49a3258d4be28d85fa6"
+      },
+      "assembly_sha256": "8f9b43d9d3c8fb9b2ac90853848e7a8ca7f046f434196a8359cafc20a1eea0d6",
+      "cases": 42,
+      "config_sha256": "836ce6dfeefb6ae78a88aacb82eda73fb327dd49bd623ebf4c3e1a81191a26a8",
+      "generated_sha256": "939e9b7a381369822044a49dbd882cdacf6c30af0c6ff866e07d744c02b36791",
+      "historical_config_pair": true,
+      "negatives": {
+        "partial-after-submit": {
+          "CPU_PQ": "0",
+          "CPU_XOR": "0",
+          "CPU_recov": "0",
+          "callbacks": "0",
+          "case": "partial-after-submit",
+          "done": "0",
+          "failed": "1",
+          "lookups": "1",
+          "maps": "2",
+          "model_unmaps": "2",
+          "outcome": "panic-intercepted-no-retry",
+          "profile": "ON",
+          "refusals": "0",
+          "submitted": "1",
+          "unmap_requests": "1",
+          "waits": "1"
+        },
+        "persistent-XOR-refusal": {
+          "CPU_PQ": "0",
+          "CPU_XOR": "0",
+          "CPU_recov": "0",
+          "callbacks": "0",
+          "case": "persistent-XOR-refusal",
+          "done": "0",
+          "failed": "0",
+          "lookups": "1",
+          "maps": "3",
+          "model_unmaps": "3",
+          "outcome": "guard-stop-no-progress",
+          "profile": "ON",
+          "refusals": "8",
+          "submitted": "0",
+          "unmap_requests": "1",
+          "waits": "0"
+        }
+      },
+      "selector_sha256": "ad670d2702659c0a27e2b32fa19d7dd8be414404239e275531800dd734438b8f",
+      "slices": 25,
+      "switches": [
+        "#define CONFIG_ASYNC_CORE_MODULE 1",
+        "#define CONFIG_ASYNC_MEMCPY_MODULE 1",
+        "#define CONFIG_ASYNC_PQ_MODULE 1",
+        "#define CONFIG_ASYNC_RAID6_RECOV_MODULE 1",
+        "#define CONFIG_ASYNC_TX_DMA 1",
+        "#define CONFIG_ASYNC_TX_ENABLE_CHANNEL_SWITCH 1",
+        "#define CONFIG_ASYNC_XOR_MODULE 1",
+        "#define CONFIG_DMA_ENGINE 1",
+        "#define CONFIG_DMA_ENGINE_RAID 1",
+        "#define CONFIG_MV_XOR 1"
+      ],
+      "tsv_sha256": "d0cb453688d2e0b517765184ac686acaea3409d1336ccbd15c046cbd59ad5642"
+    }
+  },
+  "scope": "synthetic host provider, no hardware or MD array",
+  "scripts": {
+    "cases.h": "98198b1ba13875763db6595d740cbfd3fa2ceb7116b623560494fcb0541ce548",
+    "extract.py": "47bd4620f267495198132801391902fb8179d3381d3a1f3de43037bfe13f9d65",
+    "provider.h": "84426cafb042cb356292ec38439df2340055ecd1765f7ba221e69edabbb72a48",
+    "run.py": "20f12cdec7e49f41ecb95f7c9b3c9a138e3fece72cbd5ccef6044ce97220e81b",
+    "stripe.h": "8e24cc2f67b8ba949fe742bbe2524d4c11691aff5c1c84be84ad48d292fe3644"
+  },
+  "source": "69f765eca8aa67ee07dc12d0590006484b780ba4"
+}

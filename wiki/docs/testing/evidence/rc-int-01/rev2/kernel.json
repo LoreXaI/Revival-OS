@@ -1,0 +1,245 @@
+{
+  "boot_negative_sha256": "25ad85a98a8cfb5f41fc590de30ae65593c0e551f3415d84bbe0d4e1a585cf31",
+  "boot_rejections": {
+    "header_crc": "bad legacy length or CRC",
+    "payload_crc": "bad legacy length or CRC",
+    "wrong_dtb": "DTB",
+    "wrong_load": "unexpected direct kernel uImage staging",
+    "wrong_rootfs": "pair pins"
+  },
+  "campaign": "RC-INT-01 v2",
+  "candidate": "71e19781e4201df817714b7ea17e2b5a3f271e82",
+  "clean_replay": "1586f2257b381db4148c8fdb7c76ec078387f61d",
+  "domain": "ARM cross-build, static checks",
+  "loop_driver": false,
+  "matrix_sha256": "bba63fa832472245d8371f34b36d74101dc9c6bccd2c3dce910ca8e927b540b5",
+  "p1_readback": {
+    "S0": {
+      "af_alg": "aa6237411d0d68ec73c6ee0eabad387b8431dcbdec7ba322fe8b12ebf57e2078",
+      "algif_skcipher": "0f11125fa86b1162ed87dc7609e876474e1312666c5123e66d9441c907e5245f",
+      "marvell-cesa": "5c4a931254fae006e299d8be4d3b80ecda5a0ff69365400138148fa56cc40ca5",
+      "samba-cesa": {
+        "manifest": "3e84260d95d048064e600ebcef411ad17435a6a88c0e96e9f6f8a10df8a3c57c",
+        "verified": 7
+      }
+    },
+    "S1": {
+      "af_alg": "aa6237411d0d68ec73c6ee0eabad387b8431dcbdec7ba322fe8b12ebf57e2078",
+      "algif_skcipher": "0f11125fa86b1162ed87dc7609e876474e1312666c5123e66d9441c907e5245f",
+      "marvell-cesa": "5c4a931254fae006e299d8be4d3b80ecda5a0ff69365400138148fa56cc40ca5",
+      "samba-cesa": {
+        "manifest": "3e84260d95d048064e600ebcef411ad17435a6a88c0e96e9f6f8a10df8a3c57c",
+        "verified": 7
+      },
+      "samba-s1": {
+        "manifest": "c57a802c24ec35af83e721c57fa4a34f896c202a478ec6566cef3bde52ca78a4",
+        "verified": 8
+      }
+    },
+    "X0": {
+      "af_alg": "aa6237411d0d68ec73c6ee0eabad387b8431dcbdec7ba322fe8b12ebf57e2078",
+      "algif_skcipher": "0f11125fa86b1162ed87dc7609e876474e1312666c5123e66d9441c907e5245f",
+      "marvell-cesa": "5c4a931254fae006e299d8be4d3b80ecda5a0ff69365400138148fa56cc40ca5",
+      "samba-cesa": {
+        "manifest": "3e84260d95d048064e600ebcef411ad17435a6a88c0e96e9f6f8a10df8a3c57c",
+        "verified": 7
+      }
+    },
+    "X1": {
+      "af_alg": "aa6237411d0d68ec73c6ee0eabad387b8431dcbdec7ba322fe8b12ebf57e2078",
+      "algif_skcipher": "0f11125fa86b1162ed87dc7609e876474e1312666c5123e66d9441c907e5245f",
+      "marvell-cesa": "5c4a931254fae006e299d8be4d3b80ecda5a0ff69365400138148fa56cc40ca5",
+      "samba-cesa": {
+        "manifest": "3e84260d95d048064e600ebcef411ad17435a6a88c0e96e9f6f8a10df8a3c57c",
+        "verified": 7
+      }
+    }
+  },
+  "pair_report": {
+    "boot": "static only",
+    "passed": [
+      {
+        "boot": "offline checks",
+        "files": 63,
+        "firmware_manifest": "24814418f374c7c5cb328cd1a29bea204498c2cf7cb8a4fd67034e3717fdf231",
+        "kernel": "R0",
+        "notes": "ffc080d08956009b542228c0e9e7787e2e6ae95cf75c0c286e6eaf75cc3af155",
+        "p1": "6e680d830d713737a2c91866f69a73f4d30685bf97ae569b7fb8319680b29d33",
+        "root": "S0",
+        "wrapper": "bb7cad51be7b50dabadb51b3e3620b9c7fe3b48578c35b2370c80040a341c622"
+      },
+      {
+        "boot": "offline checks",
+        "files": 63,
+        "firmware_manifest": "418aa1d14e16980114742a4b2e622dcf5483cd88d9fe22bcb63ee6fb94d1d355",
+        "kernel": "ETH-H",
+        "notes": "31ead43686152413bde3f572f66e28bfabe601536aa0aab79d164ccaea6f7bf7",
+        "p1": "6e680d830d713737a2c91866f69a73f4d30685bf97ae569b7fb8319680b29d33",
+        "root": "S0",
+        "wrapper": "12e89bdbebd723ef98ed97f4c6deabcb2a78f0b31d7a163658a54414924a0f13"
+      },
+      {
+        "boot": "offline checks",
+        "files": 63,
+        "firmware_manifest": "1602d9b93f51b84cdd28910aeb357de782325196ff90cab6f8feed2d18875835",
+        "kernel": "R1",
+        "notes": "9b1c68bf28a3071b6daa1679e72800f453421f4a082a410d7fad5b061e0f3c70",
+        "p1": "6e680d830d713737a2c91866f69a73f4d30685bf97ae569b7fb8319680b29d33",
+        "root": "S0",
+        "wrapper": "dffec1a10c3999b575b67d7a25297a70ac5ffa285417ad47202d3fc028dc1b0f"
+      },
+      {
+        "boot": "offline checks",
+        "files": 63,
+        "firmware_manifest": "16820b65c2e171734ee069a7381979eea8a256dfda4418ea214644db51394ff8",
+        "kernel": "X0",
+        "notes": "d76035e3900c7991417c6d0cce951c4510f28ad4336b6345b6ef7d9837231b05",
+        "p1": "4c170ca46bb3f703644569aa84e773b4564f8dc4d6937580153f4a81c409a43f",
+        "root": "X0",
+        "wrapper": "4b76d3b7dc3f566f45be619254e79c831277869983fdbed10e2638610146aad7"
+      },
+      {
+        "boot": "offline checks",
+        "files": 63,
+        "firmware_manifest": "66ee8f01693d0f079043302783342823d33a0b57787b6010a82704cee45cf073",
+        "kernel": "X1",
+        "notes": "d9938e57a29dc07914d2ffc52df6734cf0e8e0a6554679f54834a8af5d12b886",
+        "p1": "f5fea7acf21ca684376d39872ce6650ad1f8131a3b6968f8acec8b1bb24a3c14",
+        "root": "X1",
+        "wrapper": "8e8e31baf77d524eb66022020608230761ff957f4aa64085c7262f46c20aad00"
+      },
+      {
+        "boot": "offline checks",
+        "files": 63,
+        "firmware_manifest": "24814418f374c7c5cb328cd1a29bea204498c2cf7cb8a4fd67034e3717fdf231",
+        "kernel": "R0",
+        "notes": "ffc080d08956009b542228c0e9e7787e2e6ae95cf75c0c286e6eaf75cc3af155",
+        "p1": "f89c806db4b41391f4c4b6fc2f5999b5081e829f562f270ffff373bd86da30be",
+        "root": "S1",
+        "wrapper": "bb7cad51be7b50dabadb51b3e3620b9c7fe3b48578c35b2370c80040a341c622"
+      },
+      {
+        "boot": "offline checks",
+        "files": 63,
+        "firmware_manifest": "418aa1d14e16980114742a4b2e622dcf5483cd88d9fe22bcb63ee6fb94d1d355",
+        "kernel": "ETH-H",
+        "notes": "31ead43686152413bde3f572f66e28bfabe601536aa0aab79d164ccaea6f7bf7",
+        "p1": "f89c806db4b41391f4c4b6fc2f5999b5081e829f562f270ffff373bd86da30be",
+        "root": "S1",
+        "wrapper": "12e89bdbebd723ef98ed97f4c6deabcb2a78f0b31d7a163658a54414924a0f13"
+      },
+      {
+        "boot": "offline checks",
+        "files": 63,
+        "firmware_manifest": "1602d9b93f51b84cdd28910aeb357de782325196ff90cab6f8feed2d18875835",
+        "kernel": "R1",
+        "notes": "9b1c68bf28a3071b6daa1679e72800f453421f4a082a410d7fad5b061e0f3c70",
+        "p1": "f89c806db4b41391f4c4b6fc2f5999b5081e829f562f270ffff373bd86da30be",
+        "root": "S1",
+        "wrapper": "dffec1a10c3999b575b67d7a25297a70ac5ffa285417ad47202d3fc028dc1b0f"
+      }
+    ],
+    "physical": false,
+    "rejected": [
+      {
+        "profile": "X0",
+        "reason": "p1 kernel/modules mismatch",
+        "root": "X1"
+      },
+      {
+        "profile": "X1",
+        "reason": "p1 kernel/modules mismatch",
+        "root": "X0"
+      },
+      {
+        "profile": "X1",
+        "reason": "p1 kernel/modules mismatch",
+        "root": "S0"
+      },
+      {
+        "profile": "R0",
+        "reason": "p1 kernel/modules mismatch",
+        "root": "X0"
+      }
+    ]
+  },
+  "physical": false,
+  "profiles": {
+    "ETH-H": {
+      "config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+      "ethernet": "b325d7d574b9beb20cd0bfa408f73c60a3dedb7f16cc80c27b2bbdd9ab91e3ff",
+      "index": "c7fbee1d60ef5740d316d4f10321fc4ef15a6dd1acfd7594d864799b74ff53b1",
+      "md": "49d31b9489efe34fa69d70c2446d51f668d745d18bfd0eda290f3286a409247f",
+      "module_set": "REF",
+      "notes": "31ead43686152413bde3f572f66e28bfabe601536aa0aab79d164ccaea6f7bf7",
+      "prefix_margin": 169700,
+      "replayed_files": 77,
+      "slot_margin": 431844,
+      "wrapper": "12e89bdbebd723ef98ed97f4c6deabcb2a78f0b31d7a163658a54414924a0f13",
+      "wrapper_bytes": 1665308,
+      "zimage": "bea3e5c25cdb84be23b4792fb5d007caf69f9661ee679cad6d8685d59048ac95",
+      "zimage_bytes": 1653552
+    },
+    "R0": {
+      "config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+      "ethernet": "7473c97b7e578c6c7984bc3245a78ee8523ba1e3ef6a15e0a601081cf55be08d",
+      "index": "c7fbee1d60ef5740d316d4f10321fc4ef15a6dd1acfd7594d864799b74ff53b1",
+      "md": "49d31b9489efe34fa69d70c2446d51f668d745d18bfd0eda290f3286a409247f",
+      "module_set": "REF",
+      "notes": "ffc080d08956009b542228c0e9e7787e2e6ae95cf75c0c286e6eaf75cc3af155",
+      "prefix_margin": 169980,
+      "replayed_files": 77,
+      "slot_margin": 432124,
+      "wrapper": "bb7cad51be7b50dabadb51b3e3620b9c7fe3b48578c35b2370c80040a341c622",
+      "wrapper_bytes": 1665028,
+      "zimage": "bdd1972aef35348a5370bd1385e9b81cfe7c8dbbf6cc3852e4c02043a717a0a5",
+      "zimage_bytes": 1653272
+    },
+    "R1": {
+      "config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+      "ethernet": "80625c31c3ab54c76d7ad3a487d7d8e52ce658b6c839df8abd9005591311f01b",
+      "index": "c7fbee1d60ef5740d316d4f10321fc4ef15a6dd1acfd7594d864799b74ff53b1",
+      "md": "49d31b9489efe34fa69d70c2446d51f668d745d18bfd0eda290f3286a409247f",
+      "module_set": "REF",
+      "notes": "9b1c68bf28a3071b6daa1679e72800f453421f4a082a410d7fad5b061e0f3c70",
+      "prefix_margin": 170252,
+      "replayed_files": 77,
+      "slot_margin": 432396,
+      "wrapper": "dffec1a10c3999b575b67d7a25297a70ac5ffa285417ad47202d3fc028dc1b0f",
+      "wrapper_bytes": 1664756,
+      "zimage": "45bfd135723342bb783bc2ac9b0057ee0b71ee37a7e361558f78ad17b366a68a",
+      "zimage_bytes": 1653000
+    },
+    "X0": {
+      "config": "ff135405b734a73028a369654b766785514839248722642ca5383340b63c2215",
+      "ethernet": "7473c97b7e578c6c7984bc3245a78ee8523ba1e3ef6a15e0a601081cf55be08d",
+      "index": "7ca744914ff8cfa09078d45a3ae8d0ee3a4cb2ad6bbb38a28d76b1f9e06b6131",
+      "md": "49d31b9489efe34fa69d70c2446d51f668d745d18bfd0eda290f3286a409247f",
+      "module_set": "OFF",
+      "notes": "d76035e3900c7991417c6d0cce951c4510f28ad4336b6345b6ef7d9837231b05",
+      "prefix_margin": 169852,
+      "replayed_files": 77,
+      "slot_margin": 431996,
+      "wrapper": "4b76d3b7dc3f566f45be619254e79c831277869983fdbed10e2638610146aad7",
+      "wrapper_bytes": 1665156,
+      "zimage": "526592f0be8ec9aa321ba181a42239f640e5daae996e827ab7fefcc88806fdc1",
+      "zimage_bytes": 1653400
+    },
+    "X1": {
+      "config": "836ce6dfeefb6ae78a88aacb82eda73fb327dd49bd623ebf4c3e1a81191a26a8",
+      "ethernet": "7473c97b7e578c6c7984bc3245a78ee8523ba1e3ef6a15e0a601081cf55be08d",
+      "index": "097e748f0cdfcdd9abb213c2bed0450365e5d1e401d08c0377175d26127fe5b5",
+      "md": "49d31b9489efe34fa69d70c2446d51f668d745d18bfd0eda290f3286a409247f",
+      "module_set": "ON",
+      "notes": "d9938e57a29dc07914d2ffc52df6734cf0e8e0a6554679f54834a8af5d12b886",
+      "prefix_margin": 169828,
+      "replayed_files": 77,
+      "slot_margin": 431972,
+      "wrapper": "8e8e31baf77d524eb66022020608230761ff957f4aa64085c7262f46c20aad00",
+      "wrapper_bytes": 1665180,
+      "zimage": "9d549461a0ac8812bf55073f74690cdd8993664539da684b97eb55edf904be50",
+      "zimage_bytes": 1653424
+    }
+  },
+  "release": "6.12.119-lcd-lab-revival-direct-services"
+}

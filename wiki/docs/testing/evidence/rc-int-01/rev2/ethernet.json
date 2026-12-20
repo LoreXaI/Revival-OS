@@ -1,0 +1,461 @@
+{
+  "allocation": {
+    "ETH-H-align0": {
+      "cases": 24,
+      "helper_sha256": "6079ece229833aef23ce6cf5de9f16b4a588a1adae8347cd04812e79f53f47ab",
+      "napi_contexts": []
+    },
+    "ETH-H-align2": {
+      "cases": 24,
+      "helper_sha256": "6079ece229833aef23ce6cf5de9f16b4a588a1adae8347cd04812e79f53f47ab",
+      "napi_contexts": []
+    },
+    "R1-align0": {
+      "cases": 24,
+      "helper_sha256": "2d1133cf6a446e7c7c3a3648cd9efd473e53486a49ef31c4f5e591335fa2578e",
+      "napi_contexts": []
+    },
+    "R1-align2": {
+      "cases": 24,
+      "helper_sha256": "2d1133cf6a446e7c7c3a3648cd9efd473e53486a49ef31c4f5e591335fa2578e",
+      "napi_contexts": [
+        1
+      ]
+    }
+  },
+  "c2": [
+    "r4 and C2: 1750 identical Orion rows",
+    "C2/model: 8575 workloads, 65318 positive callbacks, longest 129",
+    "C2 full budget: 4096 polls each with debt 0/64, drained in 1/2 more",
+    "C2 q7/q0: 65 shared-credit cases and three 4096-poll service traces",
+    "C2 OOM: 256 failures, 255 timer deliveries, 2 recovery polls; zero cancels retry",
+    "C2 MISSED: rearm after refusal retained; discarded RX, link and TX_END OK",
+    "C2 inherited controls: initial holes without retry bit, failed map published; stop releases SKBs without RX unmap"
+  ],
+  "fit_allowed": false,
+  "guards": {
+    "H": {
+      "bad_dma_publication": 0,
+      "checksum": 2134543168,
+      "driver_sha256": "b325d7d574b9beb20cd0bfa408f73c60a3dedb7f16cc80c27b2bbdd9ab91e3ff",
+      "empty_recovered_slots": 128,
+      "forced_link_down": 1,
+      "invalid_put_calls": 0,
+      "mtu_reopens": [
+        1500,
+        3772,
+        3773,
+        9500,
+        1500
+      ],
+      "napi_refills": 0,
+      "partial_recovered_slots": 128,
+      "predicates": 0,
+      "residual_maps": 0,
+      "retry_after_zero": 1,
+      "rx_with_tx": 2048,
+      "stale_work_on_open": 0,
+      "timer_after_failed_open": 0,
+      "tx_reclaimed": 2048
+    },
+    "H1": {
+      "bad_dma_publication": 1,
+      "checksum": 2134543168,
+      "driver_sha256": "7cf0ca83539645d2931d60d0f9863441113d62ba06fb50db28d2986dffab5814",
+      "empty_recovered_slots": 128,
+      "forced_link_down": 1,
+      "invalid_put_calls": 3,
+      "mtu_reopens": [
+        1500,
+        3772,
+        3773,
+        9500,
+        1500
+      ],
+      "napi_refills": 0,
+      "partial_recovered_slots": 128,
+      "predicates": 0,
+      "residual_maps": 128,
+      "retry_after_zero": 1,
+      "rx_with_tx": 2048,
+      "stale_work_on_open": 0,
+      "timer_after_failed_open": 0,
+      "tx_reclaimed": 2048
+    },
+    "H2": {
+      "bad_dma_publication": 0,
+      "checksum": 2134543168,
+      "driver_sha256": "6057fddb68e524a6526f4c494e7df546f9e3f1a0c1cf393cae1d287c762fb05e",
+      "empty_recovered_slots": 128,
+      "forced_link_down": 1,
+      "invalid_put_calls": 3,
+      "mtu_reopens": [
+        1500,
+        3772,
+        3773,
+        9500,
+        1500
+      ],
+      "napi_refills": 0,
+      "partial_recovered_slots": 128,
+      "predicates": 0,
+      "residual_maps": 0,
+      "retry_after_zero": 1,
+      "rx_with_tx": 2048,
+      "stale_work_on_open": 0,
+      "timer_after_failed_open": 0,
+      "tx_reclaimed": 2048
+    },
+    "H3": {
+      "bad_dma_publication": 0,
+      "checksum": 2134543168,
+      "driver_sha256": "1898d6741ad3be5a6d1d08d7750cec2e9ea6f0c15a7a70fe94de29a90bcb86dd",
+      "empty_recovered_slots": 128,
+      "forced_link_down": 1,
+      "invalid_put_calls": 0,
+      "mtu_reopens": [
+        1500,
+        3772,
+        3773,
+        9500,
+        1500
+      ],
+      "napi_refills": 0,
+      "partial_recovered_slots": 128,
+      "predicates": 0,
+      "residual_maps": 0,
+      "retry_after_zero": 1,
+      "rx_with_tx": 2048,
+      "stale_work_on_open": 0,
+      "timer_after_failed_open": 0,
+      "tx_reclaimed": 2048
+    },
+    "R0": {
+      "bad_dma_publication": 1,
+      "checksum": 2134543168,
+      "driver_sha256": "7473c97b7e578c6c7984bc3245a78ee8523ba1e3ef6a15e0a601081cf55be08d",
+      "empty_recovered_slots": 0,
+      "forced_link_down": 1,
+      "invalid_put_calls": 3,
+      "mtu_reopens": [
+        1500,
+        3772,
+        3773,
+        9500,
+        1500
+      ],
+      "napi_refills": 0,
+      "partial_recovered_slots": 3,
+      "predicates": 0,
+      "residual_maps": 128,
+      "retry_after_zero": 0,
+      "rx_with_tx": 2048,
+      "stale_work_on_open": 1,
+      "timer_after_failed_open": 1,
+      "tx_reclaimed": 2048
+    },
+    "R1": {
+      "bad_dma_publication": 0,
+      "checksum": 2134543168,
+      "driver_sha256": "80625c31c3ab54c76d7ad3a487d7d8e52ce658b6c839df8abd9005591311f01b",
+      "empty_recovered_slots": 128,
+      "forced_link_down": 1,
+      "invalid_put_calls": 0,
+      "mtu_reopens": [
+        1500,
+        3772,
+        3773,
+        9500,
+        1500
+      ],
+      "napi_refills": 2048,
+      "partial_recovered_slots": 128,
+      "predicates": 2048,
+      "residual_maps": 0,
+      "retry_after_zero": 1,
+      "rx_with_tx": 2048,
+      "stale_work_on_open": 0,
+      "timer_after_failed_open": 0,
+      "tx_reclaimed": 2048
+    },
+    "R1-align0": {
+      "bad_dma_publication": 0,
+      "checksum": 2134543168,
+      "driver_sha256": "80625c31c3ab54c76d7ad3a487d7d8e52ce658b6c839df8abd9005591311f01b",
+      "empty_recovered_slots": 128,
+      "forced_link_down": 1,
+      "invalid_put_calls": 0,
+      "mtu_reopens": [
+        1500,
+        3772,
+        3773,
+        9500,
+        1500
+      ],
+      "napi_refills": 0,
+      "partial_recovered_slots": 128,
+      "predicates": 0,
+      "residual_maps": 0,
+      "retry_after_zero": 1,
+      "rx_with_tx": 2048,
+      "stale_work_on_open": 0,
+      "timer_after_failed_open": 0,
+      "tx_reclaimed": 2048
+    }
+  },
+  "irq": {
+    "ETH-H": {
+      "netpoll_sha256": "367568d2c1e4640ea6d11e19710760152f802eadc9b770154763b4ac0f009801",
+      "orion_sha256": "8297f2c899398137a8818b2e2635455509b9ff708f96e8604d5d391e8e581950",
+      "rows": 1750,
+      "zero_keeps_retry": 1
+    },
+    "R0": {
+      "netpoll_sha256": "367568d2c1e4640ea6d11e19710760152f802eadc9b770154763b4ac0f009801",
+      "orion_sha256": "8297f2c899398137a8818b2e2635455509b9ff708f96e8604d5d391e8e581950",
+      "rows": 1750,
+      "zero_keeps_retry": 0
+    },
+    "R1": {
+      "netpoll_sha256": "367568d2c1e4640ea6d11e19710760152f802eadc9b770154763b4ac0f009801",
+      "orion_sha256": "8297f2c899398137a8818b2e2635455509b9ff708f96e8604d5d391e8e581950",
+      "rows": 1750,
+      "zero_keeps_retry": 1
+    }
+  },
+  "mainline": "1e61db4fe7c354e8414e0ea90424301678ab0d41",
+  "mainline_driver_sha256": "3568530a2f1c3d6945a3d4ea8e29ddba96952bb96301c607deb745468167e6d4",
+  "matches": {
+    "c2.txt": "c0f554dde0f315abd91e13c49df66445f421c2834f13ee81679405d74ca56d3a",
+    "guards/host.json": "6333a560f02819ce0a41cc59517b587eea9d0d167d3e3e6aef479c9e30391e34",
+    "upstream/host.json": "ab742d84128f37c383ce2a30ca4e364b0273defc32982ae5b6dc3ca83b80df88"
+  },
+  "scope": "offline host fixtures only",
+  "series_sha256": "d7710117c3fd619d6ca64cba504cdf5c7c5c10508ac1d046fc0a765d00ce9a79",
+  "transitions_patch_count": {
+    "ETH-H>ETH-H": 0,
+    "ETH-H>R0": 4,
+    "ETH-H>R1": 1,
+    "ETH-H>stock": 6,
+    "R0>ETH-H": 4,
+    "R0>R0": 0,
+    "R0>R1": 5,
+    "R0>stock": 2,
+    "R1>ETH-H": 1,
+    "R1>R0": 5,
+    "R1>R1": 0,
+    "R1>stock": 7,
+    "stock>ETH-H": 6,
+    "stock>R0": 2,
+    "stock>R1": 7,
+    "stock>stock": 0
+  },
+  "upstream": {
+    "6.12.119": {
+      "U1-preserve-refill": {
+        "bad_dma_publication": 1,
+        "empty_recovered_slots": 128,
+        "invalid_put_calls": 3,
+        "partial_recovered_slots": 128,
+        "residual_maps": 128,
+        "retry_after_zero": 0,
+        "stale_work_on_open": 1,
+        "timer_after_failed_open": 1
+      },
+      "U2-zero-budget": {
+        "bad_dma_publication": 1,
+        "empty_recovered_slots": 0,
+        "invalid_put_calls": 3,
+        "partial_recovered_slots": 3,
+        "residual_maps": 128,
+        "retry_after_zero": 1,
+        "stale_work_on_open": 1,
+        "timer_after_failed_open": 1
+      },
+      "U3-defer-timer": {
+        "bad_dma_publication": 1,
+        "empty_recovered_slots": 0,
+        "invalid_put_calls": 3,
+        "partial_recovered_slots": 3,
+        "residual_maps": 128,
+        "retry_after_zero": 0,
+        "stale_work_on_open": 1,
+        "timer_after_failed_open": 0
+      },
+      "U4-reopen": {
+        "bad_dma_publication": 1,
+        "empty_recovered_slots": 0,
+        "invalid_put_calls": 3,
+        "partial_recovered_slots": 3,
+        "residual_maps": 128,
+        "retry_after_zero": 0,
+        "stale_work_on_open": 0,
+        "timer_after_failed_open": 1
+      },
+      "U5-map": {
+        "bad_dma_publication": 0,
+        "empty_recovered_slots": 0,
+        "invalid_put_calls": 3,
+        "partial_recovered_slots": 3,
+        "residual_maps": 128,
+        "retry_after_zero": 0,
+        "stale_work_on_open": 1,
+        "timer_after_failed_open": 1
+      },
+      "U5-plus-U6": {
+        "bad_dma_publication": 0,
+        "empty_recovered_slots": 0,
+        "invalid_put_calls": 3,
+        "partial_recovered_slots": 3,
+        "residual_maps": 0,
+        "retry_after_zero": 0,
+        "stale_work_on_open": 1,
+        "timer_after_failed_open": 1
+      },
+      "U7-length": {
+        "bad_dma_publication": 1,
+        "empty_recovered_slots": 0,
+        "invalid_put_calls": 0,
+        "partial_recovered_slots": 3,
+        "residual_maps": 128,
+        "retry_after_zero": 0,
+        "stale_work_on_open": 1,
+        "timer_after_failed_open": 1
+      },
+      "combined": {
+        "bad_dma_publication": 0,
+        "empty_recovered_slots": 128,
+        "invalid_put_calls": 0,
+        "partial_recovered_slots": 128,
+        "residual_maps": 0,
+        "retry_after_zero": 1,
+        "stale_work_on_open": 0,
+        "timer_after_failed_open": 0
+      },
+      "stock": {
+        "bad_dma_publication": 1,
+        "empty_recovered_slots": 0,
+        "invalid_put_calls": 3,
+        "partial_recovered_slots": 3,
+        "residual_maps": 128,
+        "retry_after_zero": 0,
+        "stale_work_on_open": 1,
+        "timer_after_failed_open": 1
+      }
+    },
+    "mainline": {
+      "U1-preserve-refill": {
+        "bad_dma_publication": 1,
+        "empty_recovered_slots": 128,
+        "invalid_put_calls": 3,
+        "partial_recovered_slots": 128,
+        "residual_maps": 128,
+        "retry_after_zero": 0,
+        "stale_work_on_open": 1,
+        "timer_after_failed_open": 1
+      },
+      "U2-zero-budget": {
+        "bad_dma_publication": 1,
+        "empty_recovered_slots": 0,
+        "invalid_put_calls": 3,
+        "partial_recovered_slots": 3,
+        "residual_maps": 128,
+        "retry_after_zero": 1,
+        "stale_work_on_open": 1,
+        "timer_after_failed_open": 1
+      },
+      "U3-defer-timer": {
+        "bad_dma_publication": 1,
+        "empty_recovered_slots": 0,
+        "invalid_put_calls": 3,
+        "partial_recovered_slots": 3,
+        "residual_maps": 128,
+        "retry_after_zero": 0,
+        "stale_work_on_open": 1,
+        "timer_after_failed_open": 0
+      },
+      "U4-reopen": {
+        "bad_dma_publication": 1,
+        "empty_recovered_slots": 0,
+        "invalid_put_calls": 3,
+        "partial_recovered_slots": 3,
+        "residual_maps": 128,
+        "retry_after_zero": 0,
+        "stale_work_on_open": 0,
+        "timer_after_failed_open": 1
+      },
+      "U5-map": {
+        "bad_dma_publication": 0,
+        "empty_recovered_slots": 0,
+        "invalid_put_calls": 3,
+        "partial_recovered_slots": 3,
+        "residual_maps": 128,
+        "retry_after_zero": 0,
+        "stale_work_on_open": 1,
+        "timer_after_failed_open": 1
+      },
+      "U5-plus-U6": {
+        "bad_dma_publication": 0,
+        "empty_recovered_slots": 0,
+        "invalid_put_calls": 3,
+        "partial_recovered_slots": 3,
+        "residual_maps": 0,
+        "retry_after_zero": 0,
+        "stale_work_on_open": 1,
+        "timer_after_failed_open": 1
+      },
+      "U7-length": {
+        "bad_dma_publication": 1,
+        "empty_recovered_slots": 0,
+        "invalid_put_calls": 0,
+        "partial_recovered_slots": 3,
+        "residual_maps": 128,
+        "retry_after_zero": 0,
+        "stale_work_on_open": 1,
+        "timer_after_failed_open": 1
+      },
+      "combined": {
+        "bad_dma_publication": 0,
+        "empty_recovered_slots": 128,
+        "invalid_put_calls": 0,
+        "partial_recovered_slots": 128,
+        "residual_maps": 0,
+        "retry_after_zero": 1,
+        "stale_work_on_open": 0,
+        "timer_after_failed_open": 0
+      },
+      "stock": {
+        "bad_dma_publication": 1,
+        "empty_recovered_slots": 0,
+        "invalid_put_calls": 3,
+        "partial_recovered_slots": 3,
+        "residual_maps": 128,
+        "retry_after_zero": 0,
+        "stale_work_on_open": 1,
+        "timer_after_failed_open": 1
+      }
+    }
+  },
+  "worksheets": {
+    "ETH-H": {
+      "rows": 92,
+      "sha256": "891e358ef1b8fbe7f1dfb398b49b651d04512c4c2cd4268f12d0ec7594a47fec"
+    },
+    "R0": {
+      "rows": 92,
+      "sha256": "d2f0ca7700f7a99c3269e13ecf17513b609531f0974dd6fad867d1e97d5ec723"
+    },
+    "R1": {
+      "rows": 92,
+      "sha256": "5c4f0f46bb19dec3c0ca4083964a057b9b97c0581dd72bf6188f6472a1b07af2"
+    },
+    "R1+R0": {
+      "rows": 124,
+      "sha256": "e5705fe2b0bbab86c446ccdacb52231c7becedc84536c4bf0567ced59aa176f5"
+    },
+    "driver": {
+      "rows": 60,
+      "sha256": "76ab5bb22dadba9bbcec17111c69eb20d7d5db284876a2a881efcdd6ef47a5e9"
+    }
+  }
+}

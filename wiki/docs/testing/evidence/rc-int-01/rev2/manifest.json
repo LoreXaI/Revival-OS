@@ -1,0 +1,29 @@
+{
+  "attachments": {
+    "arm926.json": "3a2b2e396dff2198c28604b2f538912b489ec5947c39a25651ed84cce5360096",
+    "ethernet.json": "7b568b7695cf98d5d386c97ebc38a24f37827e7719e6910d32c8a3ed77360b5c",
+    "kernel.json": "0041f0bb85591476846d881bacb85af2c2b2c033c685f8f55ef437eefa0ec803",
+    "method.json": "0fb894567bb1ecc3992f5f94aa8f6b25cbb86b59d05e7de6f6db12d84f6b5c50",
+    "qk-attempts.json": "c21e5a30f8a6c590e66150ef926fcb160118e9e3b2a5635427bb2ea0372750cd",
+    "qk-control.json": "cfb4a0430ce3b6cccd44c4ccb727299544045be5e91e188c71f0b1cb04eb3a7c",
+    "qk-results.json": "29bae7b87a1a9638bc78b2d1a7a9f152ce8eedc94048ed8b533c5badb985405e",
+    "xor.json": "9b39d274e1a52f67c7304fb5e469d86dfc8a9826934b526a16f18d73821219e1"
+  },
+  "environment": "TS-419P+ static build checks, host fixtures, ARM926 guests and synthetic replay",
+  "fit_allowed": false,
+  "limits": "No physical timings, Marvell provider attribution or NOR qualification",
+  "physical": false,
+  "reproduce": "python3 -B tools/rc-int-01/wiki.py from this Git history. Original logs and target images remain private. See tools/rc-int-01/README.md.",
+  "sources": {
+    "arm926.json": "a6937950e0dbd5725e508827a3f38e0b5bc1a4c1:tools/rc-int-01/qualification/report.json",
+    "ethernet.json": "a6937950e0dbd5725e508827a3f38e0b5bc1a4c1:tools/rc-int-01/ethernet/evidence/summary.json",
+    "kernel.json": "a6937950e0dbd5725e508827a3f38e0b5bc1a4c1:tools/rc-int-01/kernel/result.json",
+    "method.json": "a6937950e0dbd5725e508827a3f38e0b5bc1a4c1:tools/rc-int-01/ethernet/evidence/bench-review.json",
+    "qk-attempts.json": "a6937950e0dbd5725e508827a3f38e0b5bc1a4c1:tools/rc-int-01/root/qk-attempts.json",
+    "qk-control.json": "a6937950e0dbd5725e508827a3f38e0b5bc1a4c1:tools/rc-int-01/root/qk-control.json",
+    "qk-results.json": "a6937950e0dbd5725e508827a3f38e0b5bc1a4c1:tools/rc-int-01/root/qk-results.json",
+    "xor.json": "a6937950e0dbd5725e508827a3f38e0b5bc1a4c1:tools/rc-int-01/xor/evidence/summary.json"
+  },
+  "topic": "rc-int-01",
+  "version": "rev2"
+}
