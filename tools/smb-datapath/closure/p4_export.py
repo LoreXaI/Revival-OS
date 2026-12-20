@@ -11,7 +11,7 @@ import reduce as r
 from reduce import x, require, read, encode, sha
 
 EPISODES = {"both":(48,49), "mixed":(48,1), "cut":(49,48), "reconnect":(0,48)}
-PROFILES = {"closure-p4-"+arm.lower():arm for arm in "OSC"}
+PROFILES = {"closure-p4-"+extra+arm.lower():arm for arm in "OSC" for extra in ("", "samba-")}
 
 
 def python_events(events, cap, length, cut):
@@ -46,9 +46,10 @@ def python_events(events, cap, length, cut):
                 last_event_ns=events[-1]["ns"], negotiated_read_bytes=cap, ccm=True)
 
 
-def samba_events(records, cap, length):
+def samba_events(records, cap, length, cut_seq=None):
     require(records[0]["event"] == "begin" and int(records[0]["length"]) == length
-            and records[-1]["event"] == "end" and int(records[-1]["status"]) == 0, "Samba incomplete")
+            and ((records[-1]["event"] == "end" and int(records[-1]["status"]) == 0)
+                 if cut_seq is None else records[-1]["event"] != "end"), "Samba incomplete")
     sent, received, sink, pending = Counter(), Counter(), [], {}
     offset = written = 0
     for row in records:
@@ -72,22 +73,38 @@ def samba_events(records, cap, length):
             require(pos == written and got == size and int(row["file_bytes"]) == pos+got, "Samba sink")
             written += size
             sink.append((t, written))
+    if cut_seq is not None:
+        require(cut_seq in pending and 0 < written < length and offset <= length, "Samba pending")
+        t = next(int(e["end_ns"]) for e in records if e["event"] == "submit" and int(e["seq"])==cut_seq)
+        return dict(requests=dict(sent), replies=dict(received), bytes=written, first_submit_ns=first,
+                    pending=len(pending), pending_submit_ns=t, negotiated_read_bytes=cap, ccm=True), sink
     require(sent and sent == received and not pending and offset == written == length, "Samba geometry")
     return dict(requests=dict(sent), replies=dict(received), bytes=length, first_submit_ns=first,
                 last_write_ns=sink[-1][0], negotiated_read_bytes=cap, ccm=True), sink
 
 
-def check_episode(folder, receipt, cap, label):
-    sa_mib, py_mib = EPISODES[label]
+def check_episode(folder, receipt, cap, label, fallback):
+    sa_mib, other_mib = EPISODES[label]
     require(receipt["label"] == label, "episode order")
-    py = python_events([x.decode(s) for s in (folder/"python.jsonl").read_bytes().splitlines()],
-                       cap,py_mib*plan.MIB,label=="cut")
-    require(all(py[k] == receipt["python"][k] for k in ("bytes","pending","verified","requests")),
-            "Python receipt")
-    clocks = x.take(receipt, "begin_ns end_ns py_begin_ns py_end_ns")
-    require(clocks["begin_ns"] <= clocks["py_begin_ns"] <= py["first_submit_ns"] <= py["last_event_ns"]
-            <= clocks["py_end_ns"] <= clocks["end_ns"], "client clocks")
-    result = dict(python=py, clocks=clocks)
+    if fallback:
+        key, clock = "second", "second"
+        with (folder/"second.csv").open() as fo:
+            client, _ = samba_events(list(csv.DictReader(fo)),cap,other_mib*plan.MIB,
+                                     receipt["pending_seq"] if label=="cut" else None)
+        client.update(verified=label!="cut")
+        last = client["pending_submit_ns"] if label=="cut" else client["last_write_ns"]
+    else:
+        key, clock = "python", "py"
+        client = python_events([x.decode(s) for s in (folder/"python.jsonl").read_bytes().splitlines()],
+                               cap,other_mib*plan.MIB,label=="cut")
+        last = client["last_event_ns"]
+    keys = ("bytes","verified","requests") + (("pending",) if "pending" in client else ())
+    require(all(client[k] == receipt[key][k] for k in keys),"second client receipt")
+    clocks = x.take(receipt, f"begin_ns end_ns {clock}_begin_ns {clock}_end_ns")
+    reap = clocks[clock+"_end_ns"]
+    require(clocks["begin_ns"] <= clocks[clock+"_begin_ns"] <= client["first_submit_ns"] <= last
+            <= reap <= clocks["end_ns"], "client clocks")
+    result = {key:client, "clocks":clocks}
     if sa_mib:
         clocks.update(x.take(receipt,"sa_end_ns"))
         with (folder/"read-timeline.csv").open() as fo:
@@ -95,15 +112,15 @@ def check_episode(folder, receipt, cap, label):
         require(receipt["samba"]["verified"] is True and all(receipt["samba"][k] == sa[k]
                 for k in ("bytes","requests","first_submit_ns","last_write_ns")), "Samba receipt")
         require(clocks["begin_ns"] <= sa["first_submit_ns"] <= sa["last_write_ns"] <= clocks["sa_end_ns"]
-                <= clocks["end_ns"] and sa["first_submit_ns"] < py["last_event_ns"]
-                and py["first_submit_ns"] < sa["last_write_ns"], "overlap")
+                <= clocks["end_ns"] and sa["first_submit_ns"] < last
+                and client["first_submit_ns"] < sa["last_write_ns"], "overlap")
         result["samba"] = dict(sa, verified=True)
         if label == "cut":
             cancelled = x.take(receipt, "pending_submit_ns signal_ns signal_sent_ns sa_bytes_at_signal")
-            require(py["last_event_ns"] == cancelled["pending_submit_ns"] <= cancelled["signal_ns"]
-                    <= cancelled["signal_sent_ns"] <= clocks["py_end_ns"] < sa["last_write_ns"]
+            require(last == cancelled["pending_submit_ns"] <= cancelled["signal_ns"]
+                    <= cancelled["signal_sent_ns"] <= reap < sa["last_write_ns"]
                     and 0 < cancelled["sa_bytes_at_signal"] < sa["bytes"], "cancellation timing")
-            prior = max((n for t,n in sink if t<=clocks["py_end_ns"]), default=0)
+            prior = max((n for t,n in sink if t<=reap), default=0)
             result["cancellation"] = dict(cancelled, survivor_sink_bytes_after_reap=sa["bytes"]-prior)
     return result
 
@@ -144,11 +161,11 @@ def collect(case, batch, arm, attempt):
         require(read(folder/"receipt.json") == receipt, "receipt mismatch")
         row = row_for(batch,i,label,arm)
         cap = row["read_max_bytes"]
-        info = check_episode(folder,receipt,cap,label)
+        info = check_episode(folder,receipt,cap,label,"-samba-" in batch)
         start, end = receipt["begin_ns"], receipt["end_ns"]
         require(prior <= start < end <= attempt["end_ns"], "episode timing")
         prior = end
-        clients = [info[k] for k in ("samba","python") if k in info]
+        clients = [info[k] for k in ("samba","python","second") if k in info]
         useful = sum(c["bytes"] for c in clients if c["verified"])
         row.update(status="success", smb_verified_bytes=useful, smb_bytes=useful, integrity=True,
                    negotiated_read_bytes=cap, read_actual_bytes=max(int(k) for c in clients for k in c["requests"]),
@@ -185,6 +202,8 @@ def export(batch, source, folder):
     proof = read(source/"close-provenance.json")
     require(proof["proofs"] == r.PROOFS and proof["sha256"]["tx-buffers.arm.so"] == r.COPY["tx"], "proof linkage")
     p4 = read(source/"p4-provenance.json")
+    fallback = "-samba-" in batch
+    require(p4["client"] == ("two Samba processes" if fallback else "smbprotocol 1.17.0"), "client type")
     case = source/"case-01"
     config = read(case/"case.json")
     require(config["arm"] == arm and config["kernel_notes_sha256"] == x.KERNEL
@@ -207,7 +226,7 @@ def export(batch, source, folder):
         if (case/name).is_file():
             sources["case-"+name] = sha((case/name).read_bytes())
     for label in EPISODES:
-        for name in ("receipt.json","read-timeline.csv","python.jsonl","cancel.json"):
+        for name in ("receipt.json","read-timeline.csv","second.csv","python.jsonl","cancel.json"):
             path = case/label/name
             if path.is_file():
                 sources[label+"-"+name] = sha(path.read_bytes())
@@ -216,7 +235,7 @@ def export(batch, source, folder):
     manifest.update(source_base=plan.BASE, planned_episodes=4, completed_episodes=len(attempt["episodes"]),
                     group_scope="master and direct children, snapshots on first record only",
                     outcome=attempt["status"], timing_eligible=False, attribution="requested_profile_only",
-                    clients=["Samba timeline","smbprotocol 1.17.0"], probes="client and group samples",
+                    clients=["Samba timeline", "Samba timeline" if fallback else "smbprotocol 1.17.0"], probes="client and group samples",
                     uncertainty="client callback observations, server release time not observed")
     folder.mkdir(mode=0o700,parents=True,exist_ok=False)
     (folder/"windows.jsonl").write_bytes(windows)

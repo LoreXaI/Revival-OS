@@ -36,6 +36,11 @@ class TestTwoClients(unittest.TestCase):
         sa,sink = p.samba_events(records,8388608,10)
         self.assertEqual(sa["bytes"],10)
         self.assertEqual(sink,[(6,6),(7,10)])
+        partial = [records[i] for i in (0,1,2,4,5)]
+        second,_ = p.samba_events(partial,8388608,10,cut_seq=1)
+        self.assertEqual((second["pending"],second["bytes"],second["pending_submit_ns"]),(1,6,2))
+        with self.assertRaises(ValueError):
+            p.samba_events(partial,8388608,10,cut_seq=2)
         with self.assertRaises(ValueError):
             p.samba_events(records,122880,10)
 
