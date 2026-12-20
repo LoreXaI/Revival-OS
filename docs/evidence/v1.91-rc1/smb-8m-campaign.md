@@ -2,6 +2,8 @@
 
 Base sorgente `9131d2989d3b01e17fb86486ccf0ddc3f273c942`. Banco r4, C2+C0, MMIO disattivati, RX/TX 250/0 µs, RAID1 inattivo. Il listener di laboratorio usa SMB 3.1.1 su Samba 4.22.11, con AES-128-CCM e firma obbligatorie. I client, i timeout e la configurazione di produzione appartengono alla r4. Il massimo READ del confronto principale e della produzione è 8 MiB.
 
+[Risultati e decisione](smb-8m-results.md) · [Analisi memoria B1](smb-8m-memory.md) · [Verifica provider B2](smb-8m-provider.md) · [Qualifica indipendente B3](smb-8m-qualification.md)
+
 ## Sequenza fissata prima delle prove
 
 | Blocco | Bracci e ordine | Uso dei dati |
