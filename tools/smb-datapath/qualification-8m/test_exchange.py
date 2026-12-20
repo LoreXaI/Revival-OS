@@ -205,6 +205,17 @@ class Evidence(unittest.TestCase):
             self.assertEqual([pair[k] for k in ("smb_gain","nfs_loss","dashboard_increase")], [bool(extra)]*3)
         self.assertEqual(pairs.screen(rows,[a,dict(b,status="interrupted")])["pairs"], [])
 
+    def test_site_tail_before_full(self):
+        import site_records as site
+        from test_sites import line
+        data = site.reduced(site.sites.parse_site(line(1,{3:65616,20:17,21:17,22:17})+line(2),2))
+        with self.assertRaises(ValueError):
+            site.verify(data,[122960,65616])
+        site.verify(data,[122960,65616], ordered=False)
+        self.assertEqual(data["site_records"][0]["message_bytes"],65616)
+        with self.assertRaises(ValueError):
+            site.verify(data,[122960,122960], ordered=False)
+
     def test_available_batches(self):
         for folder in (e.HERE/"sim06").glob("*"):
             if folder.is_dir():

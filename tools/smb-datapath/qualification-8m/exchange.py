@@ -677,7 +677,7 @@ def verify_probe(row):
         import site_records
         site_records.audit_cpu(row)
     if row["instrumented"] and row["session_id"] in SITE:
-        site_records.verify(row, [122960]*136+[65616])
+        site_records.verify(row, [122960]*136+[65616], ordered=row["session_id"]=="b1-sites-01")
     elif row["instrumented"]:
         calls = row["calls"]
         require([c["message_bytes"] for c in calls] == [122960]*136+[65616]

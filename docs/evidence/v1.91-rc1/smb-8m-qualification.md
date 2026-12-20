@@ -192,3 +192,9 @@ Nel [secondo pilota da una coppia](../../../tools/smb-datapath/qualification-8m/
 | Chiamata contigua | 0 | 60 |
 
 Il CSV privato e i record esportati concordano per sequenza, tempi, CPU e totali. Le 58 risposte hanno tutte la sorgente completamente residente. In entrambi i bracci, durante la raccolta dei dati nel temporaneo, la residenza sale da 2 a 31 pagine nella prima chiamata e da 4 a 31 nelle altre 28. I delta corrispondono in tutti i casi ai fault del thread durante la copia. La stessa base virtuale torna in 28 confronti su 28 per braccio, senza spostamenti nella crescita. I 60 fault in più del thread con AF_ALG compaiono solo nella prima chiamata contigua. Nessun fault maggiore. Il riuso della base virtuale è compatibile con la perdita di residenza fra GET. Manca l'osservazione dell'istante e della causa di tale perdita.
+
+### Arresto del primo GET continuo con sonda
+
+Il [primo lotto](../../../tools/smb-datapath/qualification-8m/sim06/b1-sites-01/manifest.json) si è arrestato durante la riduzione del caso software. La risposta corta da 65.616 B occupava il posto 135 su 137 nella sequenza delle chiamate TX. Il lettore esigeva che fosse l'ultima. Il riscontro privato ha confermato 136 risposte da 122.960 B e una da 65.616 B, gli stessi conteggi osservati dal relay e 14 siti in tutte le chiamate. Il record resta interrotto, escluso dalle statistiche. Nessuna finestra successiva è stata completata nello stesso lotto.
+
+Per le **nuove** ripetizioni continue con sonda il controllo richiede il multinsieme esatto delle dimensioni, la sequenza originale dei numeri progressivi, i tempi ordinati senza sovrapposizioni e la corrispondenza con l'istogramma del relay. L'ordine di ingresso nel percorso TX non identifica gli offset dei READ. Il lettore rifiuta ancora una risposta mancante o di dimensione diversa. I controlli delle prove precedenti restano identici.

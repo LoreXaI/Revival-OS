@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Validate anonymous process-local counters for the isolated observer."""
+from collections import Counter
 import sys
 
 import exchange as e
@@ -17,9 +18,10 @@ def reduced(calls):
                 gnutls_thread_cpu_ns=sum(r["thread_cpu_ns"] for r in records))
 
 
-def verify(row, lengths):
+def verify(row, lengths, *, ordered=True):
     calls = row["site_records"]
-    require([c["message_bytes"] for c in calls] == lengths
+    actual = [c["message_bytes"] for c in calls]
+    require((actual == lengths if ordered else Counter(actual) == Counter(lengths))
             and all(a["end_ns"] <= b["start_ns"] for a,b in zip(calls,calls[1:]))
             and all(row[k] == v for k,v in reduced(calls).items()), "site records")
     for i,c in enumerate(calls,1):
