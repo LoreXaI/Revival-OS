@@ -25,7 +25,8 @@ def parameters(override=None):
 
 class Storage:
     """Open arrivals at relative backend acceptance ticks. No guest completion is scheduled."""
-    def __init__(self, names, prices):
+    def __init__(self, names, prices, retired=None):
+        self.retired = retired
         self.prices = prices
         self.clock = Clock()
         self.counters = Counter()
@@ -117,6 +118,9 @@ class Storage:
         m["flushes"] += int(row["op"] == "flush")
         m["completion_ns"] = self.end = self.clock.now
         self.latencies.append(self.clock.now - t)
+        if self.retired is not None:
+            require(row["id"] not in self.retired, "duplicate retirement")
+            self.retired[row["id"]] = self.clock.now - t
         self.trace.update(canonical([row["id"], t, self.clock.now]) + b"\n")
         if q:
             self.issue(port)

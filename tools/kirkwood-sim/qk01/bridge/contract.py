@@ -151,7 +151,12 @@ def jobs(scenario, observed, windows):
                         "SMB read extent or tail")
                 require(obs["smb_submit_ns"] <= uint(get["start_ns"]) <= uint(get["end_ns"])
                         <= obs["smb_complete_ns"], "SMB GET chronology")
-        if nfs != "off":
+        if nfs != "off" and scenario.get("network") == "host":
+            from .network import host_job
+            host_job(intent, obs)
+            begins.append(obs["nfs_submit_ns"])
+            ends.append(obs["nfs_join_ns"])
+        elif nfs != "off":
             require(obs["nfs_clock"] == "guest_uptime_10ms" and
                     uint(obs["nfs_submit_ns"]) <= uint(obs["nfs_join_ns"]), "NFS clock")
             uint(obs["nfs_generator_ticks"])
@@ -358,6 +363,13 @@ def validate(packet):
             require("phase_windows" not in obs["guest"] and "scenario_sha256" not in packet["run"]
                     and "receipts" not in obs["storage"], "mislabelled guest capture")
         functional = jobs(plan, obs["services"], windows)
+        require(("network" in plan) == ("network" in obs["guest"]), "NIC plan mismatch")
+        if "network" in plan:
+            from . import network
+            network.validate(plan, obs, windows)
+        else:
+            require("recheck" not in plan and all("nic" not in row["observations"]
+                    for row in obs["services"]), "unplanned NIC observation")
         return dict(services=functional, **storage(plan, obs))
     except (KeyError, TypeError, AttributeError, IndexError, OverflowError) as err:
         raise ValueError(f"invalid QK packet: {err}") from err

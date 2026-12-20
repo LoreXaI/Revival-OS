@@ -20,17 +20,24 @@ def replay(packet, costs=None):
     params = parameters(costs)
     recorded = packet["guest"]
     timeline = None
+    retired = {} if "network" in packet["scenario"] else None
     if recorded["events"]:
-        timeline = Storage(functional["members"], params).simulate(recorded["events"])
+        timeline = Storage(functional["members"], params, retired).simulate(recorded["events"])
         for name, row in functional["member_io"].items():
             modeled = timeline["by_member"][name]
             require(modeled["requests"] == recorded["storage"]["counts"][name] and
                     modeled["bytes"] == row["read_B"] + row["write_B"] and
                     modeled["flushes"] == row["flushes"] and modeled["fua"] == row["fua"],
                     "import balance by member")
-    return dict(input_sha256=packet["digest"], functional=functional,
+    result = dict(input_sha256=packet["digest"], functional=functional,
                 quality=packet["quality"].copy(), costs=params, cost_origin="synthetic_unfitted",
                 storage=timeline, feedback=feedback(), nas_prediction_error=None)
+    if retired is not None:
+        from .network import correlate
+        from net_replay import replay as replay_mac
+        result["network"] = replay_mac(recorded["guest"]["network"]["frames"])
+        result["correlation"] = correlate(recorded, retired)
+    return result
 
 
 def invariants(packet, result):
@@ -46,6 +53,9 @@ def invariants(packet, result):
     stable["services"] = result["services"]
     stable["service_binary"] = [s["observations"].get("guest_sha256")
                                 for s in guest["services"]]
+    if packet["scenario"].get("network") == "host":
+        stable["nfs_client"] = [s["observations"]["nfs_host"]["library_sha256"]
+                                for s in guest["services"] if s["nfs"] != "off"]
     stable["offsets"] = guest["storage"]["offset_sectors"]
     stable["metadata"] = guest["storage"]["metadata"]
     stable["maintenance"] = {k:v for k,v in result["maintenance"].items()

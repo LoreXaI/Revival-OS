@@ -1,4 +1,5 @@
 """Client workloads for the existing disposable data-write-services fixture."""
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import os
 from pathlib import Path
@@ -73,6 +74,7 @@ echo good >/run/qk.ok
 class Services:
     def __init__(self, scenario):
         self.plan = scenario
+        self.host = scenario.get("network") == "host"
         self.cap = None
         self.started = self.nfs = False
 
@@ -86,7 +88,9 @@ class Services:
         token = secrets.token_hex(20)
         console = ctx.guest
         old = console.logfile_read
-        console.logfile_read = None
+        # DumpGuard only retains a bounded error sentinel and never logs text.
+        if not hasattr(ctx, "guard"):
+            console.logfile_read = None
         try:
             console.sendline("revival-smb-read-only provision && printf '\\nQK_PROVISIONED\\n'")
             console.expect_exact("New SMB password:")
@@ -100,16 +104,24 @@ class Services:
             console.logfile_read = old
         self.auth.touch(mode=0o600, exist_ok=False)
         self.auth.write_text(f"username=revival\npassword={token}\n", encoding="ascii")
+        peer = "10.0.2.2" if self.host else "10.0.2.15"
         sh("revival-smb-read-write enable && revival-smb-read-only enable && umask 077 && "
-           "printf '10.0.2.15\\n' >/var/lib/revival-state/nfs-write-client && "
+           f"printf '{peer}\\n' >/var/lib/revival-state/nfs-write-client && "
            "chmod 600 /var/lib/revival-state/nfs-write-client")
-        if any(case["nfs"] != "off" for case in self.plan["services"]):
+        if self.host:
+            from net_guest import start_nfs
+            start_nfs(ctx)
+            self.nfs = True
+        elif any(case["nfs"] != "off" for case in self.plan["services"]):
             self.old["fixtures"]["put_text"](console, "/run/qk.nfs", NFS_JOB)
             sh("revival-nfs-read-write start && revival-nfs-read-write status && "
                "mkdir /run/client && " + self.old["NFS_MOUNT"])
             sh("grep ' /run/client ' /proc/mounts | grep 'vers=3' | grep 'proto=tcp' && "
                "grep -q 'lo:' /proc/net/dev")
             self.nfs = True
+        if "recheck" in self.plan:
+            from guest import recheck
+            recheck.prepare(ctx)
         self.started = True
 
     def stop_smb(self, sh):
@@ -139,6 +151,12 @@ class Services:
         return dict(zip(["smbd", "gnutls", "effective_config"], hashes))
 
     def case(self, ctx, job):
+        if not self.host or job["nfs"] == "off":
+            return self.transfer(ctx, job)
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            return self.transfer(ctx, job, pool)
+
+    def transfer(self, ctx, job, pool=None):
         cap, nfs = job["smb_read_B"], job["nfs"]
         data = fixture(self.plan["seed"], job["bytes"])
         require(hashlib.sha256(data).hexdigest() == job["sha256"], "fixture")
@@ -154,15 +172,35 @@ class Services:
             src.write_bytes(data)
             dst = ctx.work / "qk.download"
             dst.unlink(missing_ok=True)
-        if nfs != "off":
+        if pool:
+            sh(f"rm -f {DATA}/qk/nfs && test ! -e {DATA}/qk/nfs")
+            opened, release = (ctx.work / ("nfs-" + job["id"] + ext) for ext in (".ready", ".go"))
+        elif nfs != "off":
             blocks, remainder = divmod(len(data)-16, 65536)
             require(remainder == 0, "aligned fixture prefix")
             sh(f"rm -f {DATA}/qk/nfs && dd if=/dev/zero of=/run/qk.data bs=65536 count={blocks} && "
                f"printf 'QK01-{self.plan['seed']:010d}\\n' >>/run/qk.data && "
                f"sha256sum /run/qk.data | grep '^{job['sha256']}' && "
                "rm -f /run/qk.ready /run/qk.ok")
+        future = None
+
         def launch_nfs():
+            nonlocal future
             obs["nfs_submit_ns"] = time.monotonic_ns()
+            if pool:
+                import host_nfs
+                future = pool.submit(host_nfs.transfer, ctx.mount_port, ctx.nfs_port, data, nfs,
+                                     self.plan["timeout_s"], opened, release)
+                while not opened.is_file():
+                    if future.done():
+                        future.result()
+                        raise RuntimeError("NFS exited before barrier")
+                    time.sleep(.002)
+                if "recheck" in self.plan:
+                    from guest import recheck
+                    recheck.start(ctx)
+                release.touch(exist_ok=False)
+                return
             sh(f"sh /run/qk.nfs {(len(data)+1048575)//1048576} {nfs} >/run/qk.log 2>&1 & qkpid=$!; "
                "while ! test -s /run/qk.ready; do kill -0 $qkpid || break; sleep .01; done; "
                "test -s /run/qk.ready", timeout=10)
@@ -191,7 +229,7 @@ class Services:
                     if ready.exists():
                         get.stdin.write(b"G")
                         get.stdin.flush()
-                        if nfs != "off":
+                        if nfs != "off" and not pool:
                             # Bracket a guest observation. Never subtract clocks.
                             while not (ctx.work/"qk.reading").exists() and get.poll() is None:
                                 if time.monotonic() > deadline:
@@ -213,7 +251,19 @@ class Services:
             sh(f"sha256sum {DATA}/qk/smb | grep '^{job['sha256']}'")
         elif nfs != "off":
             launch_nfs()
-        if nfs != "off":
+        if pool:
+            info = future.result()
+            obs.update(nfs_join_ns=time.monotonic_ns(), nfs_clock="host_monotonic_ns",
+                       nfs_protocol="NFSv3 TCP host usernet", nfs_host=info)
+            if "recheck" in self.plan:
+                from guest import recheck
+                obs["recheck"] = recheck.stop(ctx)
+            sh(f"sha256sum {DATA}/qk/nfs | grep '^{job['sha256']}'")
+            if cap:
+                obs["overlap_observed"] = (max(info["read_start_ns"], obs["get"]["start_ns"]) <
+                                           min(info["read_end_ns"], obs["get"]["end_ns"]))
+                require(obs["overlap_observed"], "no host reader overlap")
+        elif nfs != "off":
             reply = sh("wait $qkpid && grep -Fx good /run/qk.ok && "
                        "printf 'QK_NFS %s %s %s %s %s %s %s %s\\n' $(cat /run/qk.t0 /run/qk.t1) "
                        "$(awk '{print $1}' /run/qk.start /run/qk.end) $(cat /run/qk.lo0 /run/qk.lo1)",
@@ -240,10 +290,17 @@ class Services:
         tasks = [case for case in self.plan["services"] if case["phase"] == phase]
         if tasks and not self.started:
             self.setup(ctx)
-        rows = [self.case(ctx, task) for task in tasks]
+        if "network" in self.plan:
+            from net_guest import measure
+            rows = [measure(ctx, task, self.case) for task in tasks]
+        else:
+            rows = [self.case(ctx, task) for task in tasks]
         if phase == "done" and self.started:
             self.stop_smb(ctx.sh)
-            if self.nfs:
+            if self.host:
+                from net_guest import HOST_SERVER
+                ctx.sh(f"sh {HOST_SERVER} stop")
+            elif self.nfs:
                 ctx.sh("umount /run/client && revival-nfs-read-write stop")
             ctx.sh(f"cmp {TEMPLATE} /run/qk.template && sync")
             self.auth.unlink()

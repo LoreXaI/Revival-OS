@@ -34,7 +34,7 @@ def read(path):
     return decode(raw)
 
 
-def plan(name):
+def plan(name, network=None, recheck=False):
     config = decode((HERE / "scenario.json").read_bytes())
     variants = config.pop("profiles")
     options, ids = variants[name]
@@ -45,6 +45,15 @@ def plan(name):
         phase, cap, nfs, size = cases[key]
         payload = fixture(config["seed"], size)
         jobs.append(dict(id=key, phase=phase, smb_read_B=cap, nfs=nfs, bytes=size, sha256=digest(payload)))
+    if network:
+        require(options["geometry"] == "raid1" and jobs, "NIC probe requires RAID1 services")
+        config["network"] = network
+        if recheck:
+            require(network == "host" and name == "raid1-fast", "recheck needs RAID1 fast and host NFS")
+            config["recheck"] = "rtorrent-v1"
+        if network == "host":
+            from net_guest import HOST_CLIENT
+            config["clients"]["nfs"] = HOST_CLIENT
     return dict(config, id=name, services=jobs)
 
 
@@ -55,7 +64,12 @@ def revision():
 def code_digest():
     files = [p for p in HERE.rglob("*.py")
              if not set(p.relative_to(HERE).parts).intersection({"audit","evidence","calibration"})]
-    return digest(canonical({str(p.relative_to(HERE)):sha(p) for p in files}))
+    for subdir in ("core", "devices"):
+        files.extend((HERE.parent/subdir).glob("*.py"))
+    files.extend([HERE.parent/"profiles/costs.json", HERE.parent/"k6/common.py"])
+    files.extend([HERE.parents[2]/"buildroot/full-system/test-rtorrent-hash.py",
+                  HERE.parents[2]/"cesa/src/fixture.py"])
+    return digest(canonical({str(p.relative_to(HERE.parents[2])):sha(p) for p in files}))
 
 
 def stamp(plan, num, lab):
@@ -130,6 +144,8 @@ def main():
     cli.add_argument("--scenario", choices=decode((HERE/"scenario.json").read_bytes())["profiles"],
                      default="raid1-fast")
     cli.add_argument("--replica", type=int, default=1)
+    cli.add_argument("--network", choices=("local","host"), help="capture NIC, choose NFS path")
+    cli.add_argument("--recheck", action="store_true", help="run a guest rTorrent recheck with both host readers")
     cli.add_argument("--resume", action="store_true")
     cli.add_argument("--costs", type=Path)
     cli.add_argument("--unpaired", action="store_true")
@@ -140,17 +156,21 @@ def main():
         cli.error("wrong input count")
     if a.resume and a.mode != "pipeline":
         cli.error("--resume is for pipeline checkpoints")
+    if a.recheck and not a.network:
+        cli.error("--recheck requires --network")
+    if a.network and a.mode not in ("capture","once","pipeline"):
+        cli.error("--network requires acquisition")
     if a.mode == "once":
         if not a.out:
             cli.error("--out required")
         a.out.parent.mkdir(parents=True, exist_ok=True)
-        run_one(a.out, a.lab, plan(a.scenario), a.replica, False)
+        run_one(a.out, a.lab, plan(a.scenario, a.network, a.recheck), a.replica, False)
         return
     if a.mode != "validate":
         if not a.out:
             cli.error("--out required")
         a.out.mkdir(parents=True, exist_ok=a.resume)
-    spec = plan(a.scenario)
+    spec = plan(a.scenario, a.network, a.recheck)
     if a.mode == "capture":
         capture(a.out, a.lab, spec, a.replica)
         return

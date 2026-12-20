@@ -113,11 +113,16 @@ def prepare(ctx, root, disks):
            "-append", "console=ttyAMA0,115200 root=/dev/sda1 rootwait ro rootflags=noload init=/bin/sh panic=-1",
            "-netdev", f"user,id=lab,restrict=on,hostfwd=tcp:127.0.0.1:{ctx.port}-:445",
            "-device", "rtl8139,netdev=lab,romfile="]
+    if "network" in ctx.scenario:
+        import net_guest
+        net_guest.options(ctx, cli, RELEASE["free_local_port"])
     for member in disks:
         member.listen()
         cli += member.cli()
     ctx.guest = pexpect.spawn(str(paths["qemu"]), cli, timeout=45, encoding="utf-8",
                               codec_errors="replace", env=dict(os.environ, TMPDIR=str(work)))
+    if hasattr(ctx, "guard"):
+        ctx.guest.logfile_read = ctx.guard
     ctx.guest.delaybeforesend = .01
     for member in disks:
         member.thread.start()
@@ -340,6 +345,9 @@ def acquire(paths, scenario, services):
         allocated = sum(f.stat().st_blocks * 512 for f in work.iterdir() if f.is_file())
         identity.update(inputs_unchanged=True, closed=True, phase_windows=ctx.windows,
                         mem_samples_kib=memory, fixture_bytes=allocated)
+        if "network" in scenario:
+            import net_guest
+            identity["network"] = net_guest.finalize(ctx, rows)
         return dict(events=events, storage=storage, services=rows, guest=identity)
 
 
