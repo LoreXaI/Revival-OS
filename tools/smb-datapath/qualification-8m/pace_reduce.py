@@ -211,3 +211,33 @@ def convert(folder, batch):
             hashes[f"r{i}-"+file.split(".")[0]] = sha((case/file).read_bytes())
     verify(rows, batch)
     return rows, hashes, tcp
+
+
+def report(rows):
+    from statistics import median
+
+    def span(values):
+        return [min(values),median(values),max(values)]
+
+    result = []
+    for row in rows:
+        case = {k:row[k] for k in ("run_id","pair_id","status","provider_requested")}
+        result.append(case)
+        if row["status"] == "interrupted":
+            continue
+        case.update({k:row[k] for k in ("smb_bytes","nfs_bytes","worker_cpu_ns","cesa_ops")})
+        case.update({k:row["worker"][k] for k in ("minor","major")})
+        case.update({k:span(row["cadence"][k]) for k in ("submit_intervals_ns","submit_lag_ns",
+                     "read_response_ns","command_to_first_read_ns")})
+        if "pair_differences" in row:
+            case["absolute_paired_difference"] = {k:span(list(map(abs,row["pair_differences"][k])))
+                                                  for k in ("interval_ns","submit_lag_ns")}
+    return result
+
+
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("batch", choices=e.PACE)
+    args = parser.parse_args()
+    print(e.encode(report(e.validate(e.HERE/"sim06"/args.batch))).decode(), end="")

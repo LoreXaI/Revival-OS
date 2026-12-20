@@ -151,3 +151,21 @@ A parità di 48 MiB, passando da uno a dodici GET i fault minori in AF_ALG riman
 Il lettore dei [contatori per risposta](../../../tools/smb-datapath/qualification-8m/site_records.py) usa il [decodificatore della sonda](../../../tools/smb-datapath/memory-8m/sites.py). Richiede una sequenza completa di 14 siti per risposta. Per la prova continua senza NFS si cercano 136 risposte da 122.960 B e una da 65.616 B, per quella a cadenza imposta una risposta da 122.960 B per GET. Ogni finestra ammette un solo tipo di strumentazione. Le letture di residenza non disponibili sono assenti con motivo.
 
 L'export conserva i conteggi delle pagine e la ricorrenza osservata sul thread, escludendo gli offset entro la pagina. Ogni riepilogo è ricalcolabile dai record numerici. Il controllo di continuità ricostruisce anche i tick fra gli estremi NAS dei GET diagnostici. La somma dei fault locali ai singoli siti più il residuo deve uguagliare il totale del thread nell'intervallo osservato. Questi contatori si sovrappongono a quelli del processo. Il totale dei byte richiesti all'allocatore comprende le richieste di crescita. Il picco logico descrive gli oggetti richiesti dal chiamante ed esclude memoria interna e copie dell'allocatore.
+
+### Revisione tecnica B3 della cadenza senza sonda dei siti
+
+Nel [pilota da una coppia](../../../tools/smb-datapath/qualification-8m/sim06/pace-2s-basic-1pair-01/manifest.json) sono completi i 29 GET di ciascun braccio. Si contano 3.563.520 B SMB per braccio, nessuna sovrapposizione, 29 operazioni dati CESA confermate nel secondo braccio e nessun fault maggiore del worker. La traccia del provider è attiva solo in AF_ALG. Il primo GET di ciascuna finestra rientra nei conteggi.
+
+| Misura | Software | AF_ALG |
+|---|---:|---:|
+| Intervallo fra submission, min / mediana / max, ms | 1.985,943 / 1.999,006 / 2.014,071 | 1.976,128 / 2.000,090 / 2.021,561 |
+| Ritardo dall'appuntamento alla submission, mediana, ms | 6,525 | 12,982 |
+| Tempo da submission a ricezione, mediana, ms | 45,835 | 21,357 |
+| Tempo da comando a ricezione, mediana, ms | 51,923 | 32,111 |
+| CPU worker, ms | 610 | 390 |
+| Fault minori worker | 871 | 924 |
+| NFS, MiB | 472 | 470 |
+
+Le differenze assolute fra bracci hanno mediana 10,986 ms e massimo 26,003 ms per gli istanti relativi di submission. Per gli intervalli fra submission la mediana è 12,892 ms e il massimo 30,735 ms. Il programma e i byte coincidono, la cadenza effettiva differisce. In questa singola coppia con una sola richiesta in volo lo scarto fra i fault del worker è 53, pari a 1,83 per GET. Ogni GET comporta anche apertura e chiusura del file, mentre la sessione resta attiva. Le differenze rispetto ai GET lunghi comprendono questi costi, il parallelismo e i ritardi osservati.
+
+Per riprodurre le statistiche del pilota dalla radice usare `python3 -B tools/smb-datapath/qualification-8m/pace_reduce.py pace-2s-basic-1pair-01`. Le terne in ns riportano minimo, mediana e massimo. La chiave `absolute_paired_difference` è presente solo nel secondo record di ciascuna coppia completa.
