@@ -93,6 +93,14 @@ Il limite server di 256 KiB ha ridotto la pausa mediana fra incrementi da **14,1
 
 In un pilota a RAID inattivo, SMB è passato da **2,56 MiB/s** da solo a **1,28 MiB/s** con NFS su file distinti. Con entrambi i file residenti in RAM, la pausa SMB ha raggiunto **13,5 s** a CPU satura, con zero settori letti dall’array e dai membri. Il pilota usa una seconda istanza del binario r3 e una finestra di 25 s per carico. File residenti, file freddi e controlli locali hanno pressioni differenti. Questi risultati circoscrivono la contesa e lasciano aperta la causa dei timeout. [Metodo, controlli e dati](https://github.com/LoreXaI/Revival-OS/blob/candidate/1.91/docs/evidence/v1.91-rc1/smb-server-qualification.md#pilota-fisico-con-samba-isolato)
 
+### Come separare Ethernet e Samba nella 1.91
+
+**RC-INT-01 v2, piano sperimentale per TS-419P+.** La selezione è aperta. Il piano confronta prima le guardie Ethernet e l’allocazione in ricezione a Samba invariato. Sei coppie di controllo per carico misurano il rumore. La sequenza R0 → ETH-H → R1 → ETH-H → R0 verifica entrambi gli ordini. I trasferimenti verso il NAS e dal NAS hanno costi per MiB distinti. I contatori privati assenti con diagnostica spenta restano ignoti.
+
+Il confronto Samba mantiene READ fino a 8 MiB. I 120 KiB di S1 riguardano il lavoro interno alla singola risposta. Quattro coppie per classe alternano S0 e S1 con prove dedicate a NFS e a due client. Per ciascun client si verifica il prefisso al taglio e si distingue la pausa del file dall’intervallo fra READ. Il controllo durante la manutenzione RAID1 richiede un turno sano autorizzato. Il metodo e il piano non attestano prestazioni fisiche né autorizzano un’installazione.
+
+I tre scenari sono alternativi. Le durate escludono avvii, preparazione e prove senza durata fissa. [Finestre e tempi previsti](evidence/rc-int-01/g1-v2/plan.tsv) · [Origine, digest e riproduzione](evidence/rc-int-01/g1-v2/manifest.json) · [Procedura e soglie](https://github.com/LoreXaI/Revival-OS/blob/8966e39bed146a1a3cd49373a27c161a7f783408/tools/rc-int-01/bench/README.md)
+
 ### Qualifica storage e livelli RAID
 
 La qualificazione funzionale usa dischi virtuali in ARM926 per le geometrie previste dal catalogo Revival. Le misure fisiche di concorrenza, latenza e comportamento dei dischi riguardano il RAID1 a due membri del TS-419P+. Linux MD consente di studiare separatamente velocità e profondità della sincronizzazione. La campagna confronta configurazioni prima di proporre impostazioni per la candidata. [Piano e perimetro di qualifica](https://github.com/LoreXaI/Revival-OS/blob/candidate/1.91/docs/evidence/v1.91-rc1/storage-concurrency-plan.md)

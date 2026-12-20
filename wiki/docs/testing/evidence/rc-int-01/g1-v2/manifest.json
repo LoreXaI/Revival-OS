@@ -1,0 +1,41 @@
+{
+  "base": "71e19781e4201df817714b7ea17e2b5a3f271e82",
+  "board": "TS-419P+",
+  "campaign": "rc-int-01-v2",
+  "files": {
+    "plan.tsv": "03a68bce79e55cf4126d75f8216a8e29e536c702015848fd331057f487bec04f"
+  },
+  "generator_sha256": "5884049cc8049ad003f7888ca58fed21601276b7294f3d8e2ea966cc257d381f",
+  "limits": "No physical data. Excludes undetermined durations, transitions and setup. Do not sum scenarios.",
+  "plan_manifest_sha256": {
+    "ETH-H": "f9934ac352e59d871fe62cbf64a317e68b64d8f55ec8853129ca403e2fad24a9",
+    "R0": "eeaf86e2312e5709b31bf5be39ed0f42f7a9ea43eacaf787d6dc5242a9aba6e3",
+    "R1": "d98aa973d52da862e1cae1277d485f37967da4cb75d06bf563650a597ab8ff33"
+  },
+  "policy_sha256": "575e128685d7d62a96ca43a26a9b8f642291141fa2aa44ba442389c308a2b232",
+  "reproduce": "From tools/rc-int-01/bench run python3 -B wiki_plan.py",
+  "scenarios": {
+    "ETH-H": {
+      "fixed_and_settle_s": 14601,
+      "windows": 339
+    },
+    "R0": {
+      "fixed_and_settle_s": 12051,
+      "windows": 289
+    },
+    "R1": {
+      "fixed_and_settle_s": 14601,
+      "windows": 339
+    }
+  },
+  "scope": "Alternative scenarios. OFF. S0 and S1 at 8 MiB external READ. S1 internal 120 KiB.",
+  "source_commit": "8966e39bed146a1a3cd49373a27c161a7f783408",
+  "source_kind": "offline_plan",
+  "source_path": "tools/rc-int-01/bench",
+  "status": "G1_proposed_not_authorized",
+  "transform": "Group plan.json by step, image, phase and load. Sum non-null durations and settle.",
+  "units": {
+    "time": "s",
+    "windows": "count"
+  }
+}
