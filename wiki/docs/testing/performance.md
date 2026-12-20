@@ -113,7 +113,9 @@ A parità di 48 MiB SMB verificati per finestra, CESA ha ridotto la CPU mediana 
 
 Con RAID1 inattivo e NFS offerto a 8 MiB/s, entrambi gli ordini di prova hanno dato **6,13 MiB/s SMB per H120, 5,07 per H32 e 2,13 per stock**. Le pause massime del file scendono da 9,7–11,7 s a 3,4–3,7 s con H120. H32 richiede 88 KiB in meno di spazio temporaneo per operazione. La conferma segue il ripristino delle librerie del client. È conservato il tentativo precedente, interrotto al login stock prima dei GET. [Misure e interruzioni in TSV](evidence/smb-cesa/r4/smb-h-r4.tsv) · [Origine, unità e verifica](evidence/smb-cesa/r4/manifest.json)
 
-Nel confronto separato con **READ limitata a 120 KiB**, il riuso P1 ha ridotto i fault diagnostici senza dimostrare un risparmio netto. Il massimo ridotto ha penalizzato NFS libero rispetto a stream32. Il compromesso fra servizi è rinviato a SCHED-01. [Metodo, vincoli e ripristino](https://github.com/LoreXaI/Revival-OS/blob/experimental/smb-datapath/docs/evidence/v1.91-rc1/smb-closure-results.md)
+Con **READ limitata a 120 KiB**, il [riuso P1](https://github.com/LoreXaI/Revival-OS/blob/experimental/smb-datapath/docs/evidence/v1.91-rc1/smb-close-ram.md) resta escluso dalla candidata. Nell'unica coppia completa con AF_ALG a parità di 48 MiB, i fault minori del worker scendono da 11.581 a 5.318, ma la CPU resta a 3,01 s e i tre GET richiedono in totale 1,85 s in più. Il risparmio netto non è dimostrato.
+
+Il massimo ridotto ha penalizzato NFS libero rispetto a stream32. Il compromesso fra servizi è rinviato a SCHED-01. [Metodo, vincoli e ripristino](https://github.com/LoreXaI/Revival-OS/blob/experimental/smb-datapath/docs/evidence/v1.91-rc1/smb-closure-results.md)
 
 ### Qualifica storage e livelli RAID
 
