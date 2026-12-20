@@ -72,3 +72,26 @@ O="$REPLAY" QEMU="$QEMU" bash smoke.sh
 ```
 
 La build con `-O2 -Wall -Wextra -Werror -fPIC -shared` e `-ldl` ha prodotto un oggetto ARM EABI5 soft-float con SHA-256 `eed725a8698d57d84ba2faae24f550af19978247ac6daef2ab58488a7a107e96` dal [sorgente](../../../tools/smb-datapath/memory-8m/aead-faults.c) `109b4a9b201122444ccec44bb55cbab643c81f4b1bd4d535fcdc1bb6bf68485e`. Lo [smoke test](../../../tools/smb-datapath/memory-8m/smoke.sh) ha verificato sullo stub host propagazione degli errori ed errno con e senza log. Sotto QEMU ARM926 le cinque chiamate software su Samba r4 hanno conservato il risultato di riferimento, apertura e rifiuto delle alterazioni. La copertura della chiamata interna è risultata 5/5. Questi esiti qualificano il funzionamento dell'osservatore. I conteggi di QEMU non stimano i fault sul NAS.
+
+## Preflight fisico prima di B1
+
+Tra P0 e B1 il coordinatore ha confermato una pagina da 4 KiB in `/proc/self/smaps`, MemAvailable 477.928 KiB, swap a zero, 1.365.663.716 KiB disponibili sul volume e guardia C2 verificata. Questo campione a riposo è separato dagli estremi delle finestre. Con questa granularità 48 MiB utili corrispondono a 12.288 unità di pagina.
+
+## Pilota B1 fisico a 120 KiB
+
+[Quattro finestre da 60 s](../../../tools/smb-datapath/qualification-8m/sim06/b1-pilot-01/windows.jsonl) chiuse con controllo di ripristino, due attive e due senza GET, tutte con offerta NFS a 8 MiB/s. Il runner ha SHA-256 `35696e117638ec252e1564a1443b1bc52ce31d86149eeeec49e1390f771e6ae9`. Tre digest da 16 MiB verificati per braccio attivo. I campioni NFS confermano 4.096 B per pagina prima e dopo ciascuna finestra. I due worker attivi hanno ricevuto gli stessi 411 READ dati. La traccia TX AF_ALG comprende 408 successi da 122.960 B e 3 da 65.616 B. L'attribuzione software usa binario e configurazione del worker. La traccia con controllo delle lunghezze non misura il tempo dei singoli messaggi.
+
+| Ordine e profilo | NFS MiB | CPU worker user + sys, s | Minflt nei tre segmenti | Minflt/MiB | VmRSS iniziale → finale, KiB | VmHWM finale, KiB |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 software | 479 | 6,40 + 0,64 | 1.372 / 1.668 / 167 | 66,81 | 12.928 → 20.900 | 21.464 |
+| 2 AF_ALG | 471 | 1,48 + 1,61 | 4.020 / 3.956 / 3.963 | 248,73 | 12.748 → 13.092 | 13.572 |
+| 3 AF_ALG inattivo | 477 | 0 + 0 | 0 / 0 / 0 | — | 12.864 → 12.864 | 12.864 |
+| 4 software inattivo | 476 | 0 + 0 | 0 / 0 / 0 | — | 12.640 → 12.640 | 12.640 |
+
+Il pilota riproduce gli intervalli storici di CPU (146,67 e 64,38 ms/MiB) e fault (3.207 e 11.939, cioè 0,261 e 0,972 per pagina utile). Con AF_ALG i segmenti successivi conservano quasi tutto il costo del primo. La sola inizializzazione della sessione non lo spiega. La coda fra l'ultima lettura e l'estremo finale non registra nuovi fault. Nessun fault maggiore del worker o incremento di OOM, swap o refault anonimi. Lo zero della CPU inattiva è alla risoluzione di 10 ms dei tick. Sul worker software l'RSS anonimo aumenta di 7.972 KiB, su AF_ALG di 344 KiB. RSS file e condiviso rimangono invariati ai due estremi.
+
+Nell'intero sistema pgscan_direct e pgsteal_direct crescono di 2.997 pagine nel primo caso e 5.415 nel secondo, ma anche di 1.425 e 1.652 con il solo albero SMB inattivo e NFS in corso. I refault file aumentano di 294 nel primo caso e zero negli altri. MemAvailable passa da 464.068 a 453.556 KiB nel primo e da 466.896 a 461.844 KiB nel secondo. PSI memoria non disponibile. La differenza NFS di 8 MiB e il diverso costo dei controlli escludono una stima del risparmio di sistema a pari lavoro da questa coppia.
+
+Il primo READ del primo GET termina rispettivamente a 180,89 e 94,44 ms dall'invio del comando. Con il software 131 completamenti su 411 hanno offset inferiori ancora in sospeso, con AF_ALG zero. Il massimo intervallo fra completamenti nello stesso GET è 332,27 e 84,63 ms. La pausa massima del progresso contiguo, includendo il ritardo iniziale per GET, è 1.637,24 e 96,18 ms. Una sola coppia con sonde non determina il vantaggio prestazionale.
+
+Il campione SSH successivo a ogni GET dura 3,48–5,32 s sul client. Un periodo di 5 s fra comandi renderebbe l'osservatore incompatibile con la domanda. Il piano geometry mantiene per ciascun braccio solo i due estremi del worker, registra `sample_after_get=false` e conserva le verifiche di ogni READ. Il pilota mantiene i segmenti intermedi e resta un lotto a parte.
