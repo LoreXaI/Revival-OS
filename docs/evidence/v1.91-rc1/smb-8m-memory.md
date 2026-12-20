@@ -55,6 +55,7 @@ python3 -B fault_runner.py --plan shape
 python3 -B memory_model.py
 python3 -B contrast.py b1-pilot-01
 python3 -B contrast.py b1-probe-01
+python3 -B contrast.py b1-geometry-01
 python3 -B -m unittest discover
 ```
 
@@ -127,3 +128,21 @@ L'ordine cambia il segno del confronto AF_ALG. Il relay, il controllo del worker
 Rinviare il riuso aggiuntivo. Il backend riusa già i propri array e non presenta fault ricorrenti nel tratto interno del thread. Trattenere un ulteriore buffer nel worker impegnerebbe RAM per una causa non ancora isolata. Nessuna patch RAM è stata applicata a 120 KiB. I byte evitati da una tale modifica rimangono ignoti.
 
 La misura minima successiva è una build diagnostica isolata che conti i fault del thread prima e dopo ciascuna richiesta di memoria in append_from_iov e iov_store_grow, separando la raccolta dei vettori e indicando soltanto dimensioni, spostamento o riuso, picco e sito. Per la quota esterna serve un contatore separato attorno al pread nel thread che lo esegue. Ripetere sullo stesso schema persistente con e senza NFS e controlli della strumentazione spenti. Prima di scegliere la patch servono riallocazioni o primi accessi ripetibili nello stesso sito e misure dei costi di pulizia, dei picchi per worker e del reclaim.
+
+## Variazione della dimensione e del numero di GET
+
+[Dieci finestre verificate](../../../tools/smb-datapath/qualification-8m/sim06/b1-geometry-01/windows.jsonl) da 60 s, in ordine AB BA AB BA AB. Il runner ha SHA-256 `a2584c229b59e854aace92e6c58778ba408846a10ce9d90d69df0708bc9dbfa1`. I GET dello stesso braccio mantengono lo stesso worker, mentre il braccio successivo riparte con un worker nuovo. La sessione da un solo GET di 16 MiB verifica il caso di worker nuovo alla taglia storica. Tutti i bracci hanno completato i comandi e verificato i digest, inclusi i dodici GET da 4 MiB. La finestra dei contatori contiene le attese imposte. Il pilota con campionamento intermedio resta separato.
+
+| GET × MiB | Minflt software → AF_ALG | Minflt/MiB | Minflt/GET | CPU worker ms/MiB | VmHWM KiB | NFS effettivo MiB |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 × 48 | 1.961 → 11.961 | 40,85 → 249,19 | 1.961 → 11.961 | 146,88 → 65,00 | 17.508 → 13.816 | 475 → 475 |
+| 3 × 16 | 3.191 → 11.843 | 66,48 → 246,73 | 1.063,67 → 3.947,67 | 145,83 → 64,58 | 18.508 → 13.740 | 475 → 476 |
+| 3 × 4 | 2.125 → 3.079 | 177,08 → 256,58 | 708,33 → 1.026,33 | 148,33 → 65,83 | 14.384 → 13.412 | 474 → 477 |
+| 1 × 16 | 1.102 → 4.050 | 68,88 → 253,13 | 1.102 → 4.050 | 146,25 → 64,38 | 16.300 → 13.412 | 475 → 472 |
+| 12 × 4 | 2.681 → 11.933 | 55,85 → 248,60 | 223,42 → 994,42 | 146,67 → 65,42 | 17.440 → 13.696 | 468 → 477 |
+
+Zero fault maggiori del worker. Nei bracci AF_ALG tutti i 410, 411, 105, 137 e 420 messaggi dati attesi, code comprese, hanno un evento TX corrispondente e nessun fallback dati.
+
+**A numero di GET fisso** l'incremento tra 16 e 48 MiB su un GET è di 26,84 fault/MiB in software e 247,22 con AF_ALG. Fra 12 e 48 MiB su tre GET è di 29,61 e 243,44. Le differenze di traffico NFS sono rispettivamente 0 e +3 MiB, +1 e −1 MiB. Nel profilo AF_ALG il costo cresce quasi come il numero di blocchi utili da 4 KiB.
+
+**A 48 MiB fissi** da uno a tre GET cambiano in media +615 e −59 fault per GET aggiunto. Da tre a dodici GET cambiano −56,67 e +10. Fra gli estremi uno e dodici si ottengono +65,45 e −2,55, con −7 e +2 MiB NFS. Le differenze cambiano segno. Non identificano un costo costante di apertura. Dimensioni del file, cadenza, code e stato dell'allocatore variano insieme. Si tratta di differenze finite tra singole osservazioni, senza repliche indipendenti per cella.
