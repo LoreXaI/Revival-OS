@@ -1,6 +1,6 @@
 # B2 · Riuso del temporaneo TX a 120 KiB
 
-**P1 resta un prototipo offline.** Su una READ piena idonea elimina due richieste all'allocatore GnuTLS. Restano 245.920 B di copie del messaggio e si aggiungono 122.976 B di pulizia. Manca una misura del costo netto sul Kirkwood. Il vincolo emerso al fork in emulazione richiede un controllo nativo separato. Nessun cambio alla r4, al servizio ordinario, al provider, ai limiti negoziati o alla sicurezza.
+**P1 resta un prototipo di laboratorio.** Su una READ piena idonea elimina due richieste all'allocatore GnuTLS. Restano 245.920 B di copie del messaggio e si aggiungono 122.976 B di pulizia. Sulla r4 i primi quattro GET strumentati confermano un calo dei fault minori, con CPU del thread più alta in entrambi i confronti. Nessun cambio alla r4 installata, al servizio ordinario, al provider, ai limiti globali o alla sicurezza.
 
 [Previsione prima del replay](../../../tools/smb-datapath/p1/PREDICTION.md) · [Codice reversibile](../../../tools/smb-datapath/p1/reuse.c) · [Evidenza storica](smb-8m-memory.md). Base `f5d0fb125865539cc2de4867d8305f29dbcf39e2`. La prova usa le librerie già verificate e una propria interposizione privata. Nessuna modifica alle sorgenti crittografiche, al generatore CESA, a stream32 o ai lotti precedenti.
 
@@ -55,13 +55,53 @@ python3 -B "$D/account.py"
 
 **Vincolo emerso al fork.** Nel primo stress ARM il test stretto si è fermato. QEMU user ha restituito successo per madvise DONTFORK, poi mincore nel figlio ha visto la prima pagina ancora mappata. Su host Linux si è ottenuto ENOMEM come atteso. Di conseguenza il figlio di un worker caldo ora deve passare a stock anche in presenza di una vecchia mappatura. Il test di emulazione distingue questa condizione e la segnala. Il test nativo resta stretto. Per riprodurre lo stop in emulazione usare `"$QEMU" -cpu arm926 -L "$REPLAY/root" "$O/native.arm"`. Uscita 7 indica che almeno una verifica di assenza nel figlio è fallita. Nessun risultato temporale di QEMU entra nel confronto.
 
-## Decisione e confronto fisico ancora necessario
+## Verifica su r4 e primo GET in un worker nuovo
 
-[Guida dell'adattatore isolato, helper e controlli](../../../tools/smb-datapath/p1/RUN.md). Prima di ammettere P1 servono verifica nativa delle 31 pagine assenti nel figlio e profili integri con copertura completa dei GET diagnostici. L'assenza di prove fisiche P1 lascia ignoti risparmi di fault, CPU, RSS, PSS e progresso. Nessuna deduzione dai 205 contro 1.629 fault storici nella copia continua o dai 785 per braccio a passo di due secondi.
+[Guida dell'adattatore isolato, helper e controlli](../../../tools/smb-datapath/p1/RUN.md). Nei quattro ambienti diagnostici iniziali l'helper autonomo ha confermato pagine da 4.096 B, assenza di tutte le 31 pagine nel figlio e 122.976 B azzerati nel padre. Il controllo riguarda un fork a riposo. Non riproduce un distacco TCP o un fork durante la chiamata. Il supervisore ha verificato l'eseguibile, le librerie, l'ambiente e l'identità di master e worker del solo servizio privato. Ogni sessione negozia SMB 3.1.1 con massimo READ 120 KiB, firma obbligatoria e AES-128-CCM.
 
-Con massimo fisso 120 KiB confrontare stock e riuso a provider invariato, prima software poi automatico, invertendo gli ordini nella replica. Ogni sessione deve usare stessi dati, protezioni e cadenza. Separare GET continuo, 29 GET da una READ ogni circa due secondi e tre GET da 16 MiB a +2, +22 e +42 s con NFS a 8 MiB/s. Distinguere prima risposta, regime, riaperture, idle e worker nuovi. Rilevare ritardi di invio effettivi. Le tracce P1 distinguono i cinque tratti del riuso. Le tracce stock non misurano i siti interni, che richiedono una prova dedicata. Verificare gli stessi profili prima e dopo le coppie a sonde spente.
+Quattro GET integri da 16 MiB, senza NFS, ciascuno in un ambiente e worker nuovi. Nei lotti `closure-p1-proof-1`…`4` la traccia del temporaneo copre per ciascun GET 136 messaggi da 122.960 B e uno da 65.616 B. I due profili software sono identificati da binari e selettore. Per ciascun profilo AF_ALG la traccia del provider e le lunghezze sul filo confermano 137 TX CESA, zero fallback. I due casi stock riportano 137 chiamate stock ciascuno. I due riusi riportano ciascuno una nuova mappatura e 136 prestiti successivi. La contabilità applicabile per GET è quella della riga 16 MiB. Si evitano 274 richieste di riallocazione.
 
-Valutare su byte verificati CPU user/sys, fault per MiB, avanzamento, code dei servizi e memoria dopo inattività. Pubblicare simultaneamente gruppo e figli con copertura e granularità. Non sommare tempi del thread, del worker e del sistema. Con più client e una disconnessione pendente verificare integrità, pulizia e progresso degli altri. Se cala solo il numero dei fault e cresce la RAM trattenuta, scartare. Nessuna proposta di promozione senza vantaggio netto replicato sopra deriva e sicurezza concorrente verificata.
+| Ordine e profilo | CPU thread ms | Fault minori prima risposta | Successive 136 | Fault/MiB |
+|---|---:|---:|---:|---:|
+| 1 · software stock | 2.062,12 | 30 | 92 | 7,63 |
+| 2 · software P1 | 2.087,30 | 31 | 0 | 1,94 |
+| 3 · AF_ALG P1 | 684,80 | 91 | 0 | 5,69 |
+| 4 · AF_ALG stock | 658,77 | 90 | 1.599 | 105,56 |
+
+| CPU thread P1 in ms | Preparazione | Raccolta | Chiamata contigua | Ridistribuzione | Pulizia e rilascio |
+|---|---:|---:|---:|---:|---:|
+| Software | 2,50 | 34,86 | 1.992,48 | 39,56 | 17,89 |
+| AF_ALG | 4,13 | 36,58 | 583,08 | 43,68 | 17,33 |
+
+In entrambi i casi P1 i 31 fault di raccolta si concentrano sulla prima risposta. AF_ALG aggiunge 60 fault nella prima chiamata contigua. Gli altri tratti P1 non registrano fault. Lo stock fornisce i soli estremi. I delta del thread coprono il solo intervallo interno alla funzione, con quattro punti interni aggiuntivi nel riuso. La pulizia è compresa nel costo finale e non viene sottratta. I tempi delle due diagnosi con riuso superano i rispettivi controlli di 25,17 e 26,02 ms. Il client aveva affinità limitata a una parte del PC condiviso. Sono dati diagnostici, inadatti a stimare un vantaggio temporale. Non si trasferiscono al worker o all'intero sistema.
+
+## Confronto a sonde interne spente e decisione
+
+Ogni finestra completa di 60 s del confronto `fixed` comprende tre GET SMB integri da 16 MiB a +2, +22 e +42 s sullo stesso worker con NFS offerto a 8 MiB/s. Il worker è nuovo a ogni finestra. Massimo READ 120 KiB, stesso DSO privato e stessi dati. Sonde del temporaneo e del provider spente. Restano tracciamento del client, contatori agli estremi e guardiani. Si confrontano i **profili richiesti**. Il provider e il prestito effettivi per singola risposta restano ignoti. Non attribuire la rotta alle IRQ. Il volume SMB è imposto, quindi dividere 48 MiB per 60 s non misura la velocità disponibile.
+
+| Lotto e ordine | Profilo | Worker user + sys, s | ms CPU/MiB | Minflt | Minflt/MiB | RSS inizio → fine, KiB | Anon inizio → fine, KiB | HWM KiB |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 1.1 | Software stock | 6,51 + 0,46 | 145,21 | 2.288 | 47,67 | 12.920 → 15.344 | 1.656 → 3.928 | 18.036 |
+| 1.2 | Software P1 | 6,52 + 0,58 | 147,92 | 2.999 | 62,48 | 12.504 → 18.088 | 1.660 → 7.156 | 19.344 |
+
+| Lotto e ordine | Prima READ ms | Primo GET s | Mediana dei due GET successivi s | Somma GET s | Pausa max s | Inattività finale SMB s | NFS MiB | Dashboard p95 s |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1.1 | 22,35 | 5,360 | 6,489 | 18,338 | 1,292 | 9,760 | 475 | 1,753 |
+| 1.2 | 57,48 | 8,699 | 6,550 | 21,800 | 1,093 | 12,088 | 470 | 1,518 |
+
+La CPU del worker ha granularità di 10 ms fra estremi che includono l'attesa, escludono login, uscita, master e figli già attesi. RSS e VmHWM sono valori del processo agli estremi. La durata GET va dal comando al termine del trasferimento, prima del controllo del digest. La prima READ è relativa al comando. La pausa massima considera l'avanzamento contiguo entro ciascun GET, incluso il primo progresso ed esclusi gli intervalli pianificati. L'inattività SMB va da fine trasferimento finale a fine finestra, con carico NFS ancora presente. Dati SMB preparati con lettura preliminare senza misura di residenza, cache fredda richiesta per NFS.
+
+**Primo blocco.** Nel software il riuso aggiunge 130 ms di CPU del worker, 711 fault minori e 2.744 KiB di RSS finale. La distanza in RSS supera di molto i 124 KiB del mapping e non è spiegata dalla sola area P1. I tre GET richiedono in totale 3,461 s in più e NFS serve 5 MiB in meno, benché pausa e p95 siano minori. Dashboard 20 campioni utili per finestra senza errori. Ritardo massimo di invio entro 0,114 ms. Contatori TCP continui con zero ritrasmissioni SMB e 47 → 81 segmenti ritrasmessi NFS. Il tempo occupato del sistema è 54,85 su 67,255 s e 55,19 su 68,375 s. I suoi estremi sono più larghi di quelli applicativi. Pagine esaminate in recupero diretto 1.848 → 3.752, zero scambi in swap, fault maggiori od OOM registrati. Un thread agli estremi, contatori dei figli attesi invariati. Nessun dato PSS o PSI disponibile. Nessun risparmio netto nel confronto software.
+
+La finestra 1.3, AF_ALG P1, è interrotta al primo controllo dell'albero dopo la sonda di negoziazione a 122.880 B. Nessuna sessione confermata, traccia READ o misura di GET. La finestra 1.4, AF_ALG stock, non è iniziata. Il controllo accorpa annullamento e indisponibilità del processo client. Non si conserva il codice di uscita in quel punto. I due guardiani riportano codice 0, nessuna variazione delle IRQ non gestite e salute regolare all'ultimo campione. Anche i tre supervisori sono usciti con codice 0. La pulizia ha confermato rilascio, rimozione dell'area privata e servizio ordinario invariato. Causa irrisolta. Il caso rimane nel denominatore dei tentativi, con byte sconosciuti. Non è un errore osservato del prestito e non permette un confronto AF_ALG.
+
+Per ripetere il controllo sull'archivio privato di `closure-p1-fixed-1`, la ricevuta di negoziazione ha impronta nel manifest. Il SHA-256 degli eventi del caso 1.3 è `58a52d56bf712c07301b645f272422f588a6df77318674263adbceb661c62fbd`, quello della sorveglianza IRQ è `8b6fa1805b4ca4b1382b1ded07e3a4aec198b4cdcc2d7e1725f00683e34b2145` e quello degli eventi dei supervisori è `bcc4d48cda68f4a04e5e665840334c9ef7b0ec67f196ec1ce7f0eff31992b9c2`. Per gli eventuali lotti successivi il solo cambiamento del supervisore di misura riguarda l'eccezione di controllo dell'albero. Prima di fermare il processo registra il codice di uscita se presente, il flag di annullamento e la presenza della traccia. Non ricostruisce a posteriori il caso 1.3.
+
+## Riproduzione delle tabelle e perimetro
+
+I manifest in `tools/smb-datapath/p1/sim06` identificano ogni estratto, con SHA-256 di build, script, fonti ed export, ordine e stato. Le fonti originali restano nell'archivio privato. Verificare ogni lotto con le istruzioni della [guida](../../../tools/smb-datapath/p1/RUN.md). CPU del thread da `p1.thread.total`, fault del regime per differenza rispetto a `p1.first.total`. Per le finestre complete dividere `worker_cpu_ns` per 10⁶ e per i MiB verificati, leggere `worker.minflt` e gli estremi in `worker.points`. Per ciascun elemento di `gets` usare `pull_end_ns − sent_ns`. Non sommare CPU del thread, del worker e del sistema. Non trasferire queste misure ai lotti precedenti o alla riserva K5.
+
+Riferimento stabile consultato in `main` a `8791b53a3867d55b9c648b61bcb85d4208e19049`, sezioni collaudi e prestazioni. Le misure RC25 con carichi e protezioni diversi e la prova sperimentale di stream32 a 8 MiB non sostituiscono P1. Il prototipo usa il launcher privato su r4 e un singolo eseguibile ARM nel replay QEMU. Non modifica immagini, pacchetti, aggiornamento, recupero, Manager o dashboard. Per il ritorno chiudere il servizio privato e verificarne la rimozione. Il listener normale resta col profilo precedente. Una proposta richiederebbe vantaggio netto replicato sopra deriva, più worker nativi, disconnessione pendente, controllo di pulizia e progresso degli altri client. Nessuna modifica alla candidata.
 
 ## Review incrociata
 
