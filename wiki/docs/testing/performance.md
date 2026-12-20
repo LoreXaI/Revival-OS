@@ -103,6 +103,8 @@ Sul banco K5 con Ethernet C2 sperimentale, RAID1 inattivo e NFS libero, ridurre 
 
 La riserva fisica per il simulatore ha ripetuto una coppia per offerta NFS con lo stesso NAS. A 256 KiB le pause SMB si sono accorciate in entrambe le coppie. Con NFS a 8 MiB/s, SMB è passato da 2,40 a 1,95 MiB/s e il p95 della dashboard è salito da 1,76 a 2,17 s. La riserva è stata raccolta a modello già congelato. [Protocollo, risultati e dati della riserva](https://github.com/LoreXaI/Revival-OS/blob/experimental/smb-datapath/docs/evidence/v1.91-rc1/smb-k5-holdout.md)
 
+A READ fisso di 120 KiB i GET diagnostici hanno confermato Nettle con il selettore software e CESA con AF_ALG. Per il GET hardware, CESA ha elaborato 136 messaggi pieni e una risposta residua. A READ di 128 KiB le risposte piene superano la soglia del backend e passano al software. Il percorso di produzione mantiene il limite da 8 MiB. [Verifica del provider sul TS-419P+](https://github.com/LoreXaI/Revival-OS/blob/experimental/smb-datapath/docs/evidence/v1.91-rc1/smb-k5-cesa-provider.md)
+
 ### Qualifica storage e livelli RAID
 
 La qualificazione funzionale usa dischi virtuali in ARM926 per le geometrie previste dal catalogo Revival. Le misure fisiche di concorrenza, latenza e comportamento dei dischi riguardano il RAID1 a due membri del TS-419P+. Linux MD consente di studiare separatamente velocità e profondità della sincronizzazione. La campagna confronta configurazioni prima di proporre impostazioni per la candidata. [Piano e perimetro di qualifica](https://github.com/LoreXaI/Revival-OS/blob/candidate/1.91/docs/evidence/v1.91-rc1/storage-concurrency-plan.md)
