@@ -50,6 +50,10 @@ def extract(image, out):
 
 def write(image, entries, temp):
     commands = []
+    parents = {str(Path(name).parent) for name in entries}
+    for path in sorted(parents):
+        if path.endswith("/samba-s1"):
+            commands.extend([f"mkdir /{path}", f"set_inode_field /{path} mode 040755"])
     for i, (path, entry) in enumerate(entries.items()):
         src, mode, old = entry
         require(re.fullmatch(r"[a-zA-Z0-9_+./-]+", path) and ".." not in path, path)
@@ -71,7 +75,7 @@ def write(image, entries, temp):
                 and "Links: 1 " in data and "Type: regular" in data, path)
 
 
-def build(r4, out, stage, modules=None):
+def build(r4, out, stage, modules=None, overlay=None):
     out = out.absolute()
     require(sha(r4) == R4 and r4.stat().st_size == 128 << 20, "wrong base")
     require(not out.exists() and not out.is_symlink(), "new output required")
@@ -98,11 +102,27 @@ def build(r4, out, stage, modules=None):
                 expected[name] = value
             if folder == stage:
                 require(set(delta) == S0, f"unexpected resident delta {set(delta) ^ S0}")
+        if overlay:
+            require(not modules, "XOR requires unchanged S0")
+            pins = {name: ("regular", digest) for digest, name in
+                    (line.split() for line in (HERE/"s1.sha256").read_text().splitlines())}
+            require(len(pins) == 5 and inventory(overlay) == pins, "S1 overlay drift")
+            for name in sorted(pins):
+                src = overlay/name
+                old = before.get(name)
+                require(name not in delta and (old is None) == ("/samba-s1/" in name), name)
+                mode = 0o644 if name.endswith("/SHA256SUMS") else 0o755
+                require(stat.S_IMODE(src.stat().st_mode) == mode, name)
+                delta[name] = src.resolve(strict=True), mode, old
+                expected[name] = pins[name]
         image = temp/"system.ext4"
         shutil.copyfile(r4, image)
         write(image, delta, temp)
         actual = extract(image, temp/"verify")
         require(expected == actual, "readback mismatch")
+        audit = HERE.parents[2]/"buildroot/full-system/workload/launch-audit.py"
+        sp.run(["python3", "-B", audit, temp/"verify", "--require-overlay", "storage",
+                "--require-overlay", "media"], check=True, stdout=sp.DEVNULL)
         require(sha(r4) == R4, "input drift")
         report = dict(base=R4, sha256=sha(image), size=image.stat().st_size,
                       regular_and_link_count=len(actual),
@@ -119,6 +139,6 @@ if __name__ == "__main__":
     os.umask(0o077)
     os.environ.update(LC_ALL="C", E2FSPROGS_FAKE_TIME=CLOCK)
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("r4", "out", "stage", "--modules"):
+    for name in ("r4", "out", "stage", "--modules", "--overlay"):
         parser.add_argument(name, type=Path)
     build(**vars(parser.parse_args()))

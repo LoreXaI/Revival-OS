@@ -33,3 +33,19 @@ for file in storage-layout storage-protection; do
     diff -u <(readelf -d "$base/usr/libexec/revival/$file" | grep NEEDED) \
         <(readelf -d "$stage/usr/libexec/revival/$file" | grep NEEDED)
 done
+# The r4 volume overlay shipped only the health entry. Keep the four r3
+# jobs in their original order, checking them against today's installers.
+cron="$root/tools/rc-int-01/root/crontab"
+test "$(sha256sum <"$cron" | cut -d' ' -f1)" = 343be260a53d9ae5d48c91587e30c3a6e4e8db57003284258ec4b4d964ad99ce
+while read -r entry; do
+    case "$entry" in
+        *storage-health*) recipe=$fs/install-storage-health.sh ;;
+        *storage-events*|*storage-maintenance*) recipe=$fs/install-storage-automation.sh ;;
+        *revival-media*) recipe=$root/apps/media/install-media-runtime.sh ;;
+        *) exit 1 ;;
+    esac
+    grep -Fq "'$entry'" "$recipe"
+    command_path=${entry#* /}
+    test -x "$base/${command_path%% *}"
+done <"$cron"
+install -Dm600 "$cron" "$stage/etc/cron/crontabs/root"
