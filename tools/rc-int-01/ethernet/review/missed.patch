@@ -1,0 +1,13 @@
+--- a/drivers/net/ethernet/marvell/mv643xx_eth.c
++++ b/drivers/net/ethernet/marvell/mv643xx_eth.c
+@@ -2333,8 +2333,8 @@
+ 	if (work_done < budget) {
+ 		if (mp->oom)
+ 			mod_timer(&mp->rx_oom, jiffies + (HZ / 10));
+-		napi_complete_done(napi, work_done);
+-		wrlp(mp, INT_MASK, mp->int_mask);
++		if (napi_complete_done(napi, work_done))
++			wrlp(mp, INT_MASK, mp->int_mask);
+ 	}
+ 
+ 	return work_done;
