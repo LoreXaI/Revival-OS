@@ -155,6 +155,7 @@ static void test_length(enum provider mode, size_t n)
         CHECK(tx_read(t, f.key) == SEALED);
     }
     CHECK(!tx_cancel(t));
+    CHECK(atomic_load(&t->gate) == PUBLISHED);
     oracle(&f, n == 131073);
     const struct counters *s = &t->stats;
     size_t padded = (n + 15) / 16 * 16;
@@ -194,9 +195,10 @@ static void rejected(enum provider mode)
         case 9: f.header[20] = f.plain[20] = 1; break;
         case 10: f.body[2] = f.plain[66] = 81; break;
         case 11: fault.no_memory = true; break;
-        case 12: fault.no_provider = true; break;
+        case 12: t->provider = NO_PROVIDER; break;
         }
         CHECK(tx_read(t, f.key) == DECLINE);
+        CHECK(atomic_load(&t->gate) == DECIDED);
         intact(&f);
         CHECK(!t->stats.cbc && !t->stats.ecb && !t->stats.xored);
         drop(&f);
@@ -205,6 +207,7 @@ static void rejected(enum provider mode)
 
 static void discarded(struct tx *t)
 {
+    CHECK(atomic_load(&t->gate) != PUBLISHED);
     CHECK(t->stats.wipe == sizeof(struct workspace));
     for (size_t i = 4; i < 20; ++i)
         CHECK(t->tf[i] == 0xa5);
@@ -273,19 +276,28 @@ static void *run(void *arg)
     return NULL;
 }
 
+static void before_tag(struct tx *t)
+{
+    CHECK(atomic_load(&t->gate) == DECIDED);
+    CHECK(!tx_cancel(t));
+    for (size_t i = 4; i < 20; ++i)
+        CHECK(t->tf[i] == 0xa5);
+}
+
 static void concurrent(enum provider mode)
 {
     struct fixture f[2];
     pthread_t threads[2];
     pthread_barrier_t gate;
     CHECK(!pthread_barrier_init(&gate, NULL, 3));
-    struct faults fault = {.after = hold, .arg = &gate};
+    struct faults fault = {.after = hold, .before_tag = before_tag, .arg = &gate};
     for (int i = 0; i < 2; ++i) {
         init(&f[i], mode, 131073 + i, 120 + i);
         f[i].tx.test = &fault;
         CHECK(!pthread_create(&threads[i], NULL, run, &f[i]));
     }
     rendezvous(&gate);
+    CHECK(atomic_load(&f[0].tx.gate) == PENDING && atomic_load(&f[1].tx.gate) == PENDING);
     CHECK(tx_cancel(&f[0].tx));
     rendezvous(&gate);
     for (int i = 0; i < 2; ++i)
@@ -293,6 +305,7 @@ static void concurrent(enum provider mode)
     CHECK(f[0].result == DISCARD && f[0].tx.stats.xored > 0);
     discarded(&f[0].tx);
     CHECK(f[1].result == SEALED);
+    CHECK(atomic_load(&f[1].tx.gate) == PUBLISHED);
     oracle(&f[1], false);
     CHECK(!pthread_barrier_destroy(&gate));
     drop(f);

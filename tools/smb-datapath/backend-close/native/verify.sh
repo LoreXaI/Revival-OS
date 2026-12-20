@@ -41,11 +41,15 @@ grep -F 'libnettle.so.8 => /usr/lib/libnettle.so.8 ' <<< "$loaded"
 "${run[@]}" "$tmp/arm" > "$dst/arm.csv"
 cmp "$dst/arm.csv" "$dst/host.csv"
 echo "PASS host ASan+UBSan and ARM926 differential"
+gcc "${flags[@]}" "$here/trace.c" host.o -l:libnettle.so.8 -o trace
+"$CC" "${flags[@]}" "$here/trace.c" arm.o "-L$lib" "-Wl,-rpath-link,$lib:$REPLAY/root/lib" \
+    -l:libnettle.so.8 -o trace-arm
+./trace
+"${run[@]}" "$tmp/trace-arm"
+echo "PASS single READ with separate host and ARM926 objects"
 if [[ ${CHECK_HOST_AFALG:-0} == 1 ]]; then
-    gcc "${flags[@]}" "$here/trace.c" -l:libnettle.so.8 -o trace
     strace -qq -c -e trace=socket,bind,setsockopt,accept4,sendmsg,recvfrom,close \
-        -o counts.txt ./trace > trace.csv
-    tail -1 "$dst/afalg.csv" | cmp trace.csv -
+        -o counts.txt ./trace host-aesni
     awk '$NF ~ /^(socket|bind|setsockopt|accept4|sendmsg|recvfrom|close)$/ {
         if(NF!=5)exit 1
         print $NF "," $4

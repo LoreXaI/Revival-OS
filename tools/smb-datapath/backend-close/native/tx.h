@@ -10,9 +10,9 @@
 #include <sys/uio.h>
 
 enum { BLOCK = 16, NONCE = 11, AAD = 32, PREFIX = 64, LIMIT = 8388608 + 80, BATCH = 32768 };
-enum provider { NETTLE_FIXTURE, HOST_AESNI, MARVELL_CESA };
+enum provider { NO_PROVIDER, NETTLE_FIXTURE, HOST_AESNI, MARVELL_CESA };
 enum outcome { DISCARD, DECLINE, SEALED };
-enum gate { PENDING, CANCELLED, FINISHED };
+enum gate { PENDING, CANCELLED, DECIDED, PUBLISHED };
 
 struct counters {
     size_t cbc, ecb, cbc_bytes, ecb_bytes, largest, gathered, xored;
@@ -24,7 +24,7 @@ struct tx {
     size_t count, length;
     uint8_t tf[52];                 /* transform, tag [4,20), AAD [20,52) */
     enum provider provider;
-    atomic_int gate;                /* cancellation arbitration, not publication */
+    atomic_int gate;                /* DECIDED closes cancellation, not readiness */
     struct counters stats;
 #ifdef OFFLINE_CHECKS
     struct faults *test;

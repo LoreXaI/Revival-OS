@@ -26,9 +26,10 @@ struct cipher_pair {
 
 #ifdef OFFLINE_CHECKS
 struct faults {
-    bool no_memory, no_provider;
+    bool no_memory;
     size_t short_send, short_receive;    /* 1-based operation number */
     void (*after)(struct tx *, size_t);
+    void (*before_tag)(struct tx *);
     void *arg;
 };
 #endif
@@ -64,10 +65,6 @@ static int keyed_socket(struct counters *s, const char *driver, const uint8_t *k
 
 static bool start(struct tx *t, struct cipher_pair *p, const uint8_t *key)
 {
-#ifdef OFFLINE_CHECKS
-    if (t->test && t->test->no_provider)
-        return false;
-#endif
     if (t->provider == NETTLE_FIXTURE) {
         aes128_set_encrypt_key(&p->fixture, key);
         return true;
@@ -298,10 +295,15 @@ static bool valid(const struct tx *t, const uint8_t *key)
 static enum outcome resolve(struct tx *t, enum outcome result, struct workspace *w)
 {
     int expected = PENDING;
-    if (!atomic_compare_exchange_strong(&t->gate, &expected, FINISHED))
+    if (!atomic_compare_exchange_strong(&t->gate, &expected, DECIDED))
         result = DISCARD;
-    if (result == SEALED)
+    if (result == SEALED) {
+#ifdef OFFLINE_CHECKS
+        if (t->test && t->test->before_tag)
+            t->test->before_tag(t);
+#endif
         memcpy(t->tf + 4, w->tag, BLOCK);
+    }
     if (result == DISCARD && w) {
         for (size_t i = 0; i < t->count; ++i)
             explicit_bzero(t->v[i].iov_base, t->v[i].iov_len);
@@ -311,6 +313,8 @@ static enum outcome resolve(struct tx *t, enum outcome result, struct workspace 
         t->stats.wipe = sizeof(*w);
         free(w);
     }
+    if (result == SEALED)
+        atomic_store_explicit(&t->gate, PUBLISHED, memory_order_release);
     return result;
 }
 
