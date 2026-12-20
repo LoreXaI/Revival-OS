@@ -11,6 +11,7 @@ out=$(realpath -m "$3")
 test -f "$r4"
 test "$(sha256sum <"$r4"|cut -d' ' -f1)" = 65c00ffdad2cb00efa58563571c1eae24d9935d3dbcceafa3640c78368f345fc
 test "$(sha256sum <"$PATCHELF"|cut -d' ' -f1)" = 11aaea069965f9a384f4d9c09ddf93fa99a9a3a634560a9e6efa726a60a75d7e
+if [[ $# != 3 && ( $# != 4 || $4 != --r5 ) ]]; then exit 2; fi
 mkdir "$out"
 tmp=$(mktemp -d "$out/.stage-XXXXXXXX")
 trap 'rm -rf -- "$tmp"' EXIT
@@ -25,7 +26,9 @@ build() {
     python3 -B "$here/assemble.py" "$r4" "$out/$id.ext4" "$tmp/resident" "$@"
 }
 build S0
-for id in X0 X1; do
+profiles=(X0 X1)
+if [[ ${4-} == --r5 ]]; then profiles=(); fi
+for id in "${profiles[@]}"; do
     (cd "$kernel/$id" && sha256sum --quiet -c SHA256SUMS)
     build "$id" --modules "$kernel/$id/modroot"
 done
