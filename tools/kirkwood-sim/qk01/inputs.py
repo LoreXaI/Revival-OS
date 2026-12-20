@@ -52,17 +52,13 @@ def check(base):
 
 def inventory(paths):
     def output(*args):
-        p = subprocess.run(args, timeout=10, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-        # QEMU can exit 1 after listing the available netdev backends.
-        if p.returncode and not (args[1:] == ("-netdev","help") and p.returncode == 1
-                                 and "user" in p.stdout.split()):
-            p.check_returncode()
-        return p.stdout
+        return subprocess.check_output(args, timeout=10, stderr=subprocess.STDOUT, text=True)
     q = paths["qemu"]
     checks = {}
     for arg, key in [("-machine", "versatilepb"), ("-cpu", "arm926"),
                      ("-device", "rtl8139"), ("-netdev", "user")]:
-        checks[key] = key in output(q, arg, "help")
+        machine = ("-M", "versatilepb") if arg == "-netdev" else ()
+        checks[key] = key in output(q, *machine, arg, "help")
     checks["icount"] = "-icount" in output(q, "-help")
     if not all(checks.values()):
         raise ValueError(checks)
