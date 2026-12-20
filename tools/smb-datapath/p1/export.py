@@ -268,6 +268,17 @@ def project(source,batch):
                        absent=absent,integrity=None,smb_bytes=None,smb_verified_bytes=None,nfs_bytes=None)
             if diag:
                 row["diagnostic_lines"]=len((case/"p1.csv").read_bytes().splitlines()) if "p1.csv" not in absent else 0
+            elif (case/"confirm-stop.json").is_file():
+                receipt=(case/"confirm-stop.json").read_bytes()
+                state=x.decode(receipt)
+                require(set(state)=={"client_poll","cancelled","trace_present"} and
+                        all(type(state[k]) is bool for k in ("cancelled","trace_present")) and
+                        (state["client_poll"] is None or type(state["client_poll"]) is int),
+                        "unexpected failure metadata")
+                sources[f"r{i}-confirm-stop.json"]=sha(receipt)
+                if state["client_poll"] is None:
+                    state["missing_reason"]={"client_poll":"still_running_at_sample"}
+                row.update(stop_reason="confirm_tree",confirm_stop=state)
             row["missing_reason"]={k:"incomplete" for k,v in row.items() if v is None}
             rows.append(x.complete(row))
             continue

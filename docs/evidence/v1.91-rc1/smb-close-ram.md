@@ -1,6 +1,6 @@
 # B2 · Riuso del temporaneo TX a 120 KiB
 
-**P1 resta un prototipo di laboratorio.** Su una READ piena idonea elimina due richieste all'allocatore GnuTLS. Restano 245.920 B di copie del messaggio e si aggiungono 122.976 B di pulizia. Sulla r4 i primi quattro GET strumentati confermano un calo dei fault minori, con CPU del thread più alta in entrambi i confronti. Nessun cambio alla r4 installata, al servizio ordinario, al provider, ai limiti globali o alla sicurezza.
+**P1 resta un prototipo di laboratorio.** Su una READ piena idonea elimina due richieste all'allocatore GnuTLS. Restano 245.920 B di copie del messaggio e si aggiungono 122.976 B di pulizia. A 48 MiB con NFS su r4 la coppia AF_ALG valida ha 6.263 fault minori in meno, CPU del worker uguale, RSS finale più alto di 896 KiB e 6 MiB in meno serviti via NFS. In software una sola coppia utilizzabile suggerisce un beneficio. Manca una replica che distingua l'effetto dal rumore e dall'ordine. Nessun cambio alla r4 installata, al servizio ordinario, al provider, ai limiti globali o alla sicurezza.
 
 [Previsione prima del replay](../../../tools/smb-datapath/p1/PREDICTION.md) · [Codice reversibile](../../../tools/smb-datapath/p1/reuse.c) · [Evidenza storica](smb-8m-memory.md). Base `f5d0fb125865539cc2de4867d8305f29dbcf39e2`. La prova usa le librerie già verificate e una propria interposizione privata. Nessuna modifica alle sorgenti crittografiche, al generatore CESA, a stream32 o ai lotti precedenti.
 
@@ -83,19 +83,73 @@ Ogni finestra completa di 60 s del confronto `fixed` comprende tre GET SMB integ
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | 1.1 | Software stock | 6,51 + 0,46 | 145,21 | 2.288 | 47,67 | 12.920 → 15.344 | 1.656 → 3.928 | 18.036 |
 | 1.2 | Software P1 | 6,52 + 0,58 | 147,92 | 2.999 | 62,48 | 12.504 → 18.088 | 1.660 → 7.156 | 19.344 |
+| 2.1 | Software P1 | 6,44 + 0,61 | 146,88 | 2.049 | 42,69 | 12.724 → 15.184 | 1.656 → 4.056 | 16.924 |
+| 2.2 | Software stock | 6,55 + 0,56 | 148,13 | 3.860 | 80,42 | 12.728 → 24.664 | 1.656 → 13.508 | 25.748 |
+| 2.3 | AF_ALG stock | 1,41 + 1,60 | 62,71 | 11.581 | 241,27 | 12.648 → 13.100 | 1.680 → 2.016 | 13.716 |
+| 2.4 | AF_ALG P1 | 1,24 + 1,77 | 62,71 | 5.318 | 110,79 | 12.652 → 13.996 | 1.680 → 2.880 | 13.996 |
 
 | Lotto e ordine | Prima READ ms | Primo GET s | Mediana dei due GET successivi s | Somma GET s | Pausa max s | Inattività finale SMB s | NFS MiB | Dashboard p95 s |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 1.1 | 22,35 | 5,360 | 6,489 | 18,338 | 1,292 | 9,760 | 475 | 1,753 |
 | 1.2 | 57,48 | 8,699 | 6,550 | 21,800 | 1,093 | 12,088 | 470 | 1,518 |
+| 2.1 | 51,53 | 6,792 | 5,007 | 16,807 | 0,364 | 12,767 | 475 | 1,307 |
+| 2.2 | 76,57 | 4,995 | 7,608 | 20,211 | 4,302 | 12,098 | 472 | 1,848 |
+| 2.3 | 49,89 | 2,699 | 2,447 | 7,594 | 0,060 | 15,455 | 477 | 1,087 |
+| 2.4 | 30,21 | 3,598 | 2,922 | 9,441 | 0,073 | 15,687 | 471 | 1,465 |
 
 La CPU del worker ha granularità di 10 ms fra estremi che includono l'attesa, escludono login, uscita, master e figli già attesi. RSS e VmHWM sono valori del processo agli estremi. La durata GET va dal comando al termine del trasferimento, prima del controllo del digest. La prima READ è relativa al comando. La pausa massima considera l'avanzamento contiguo entro ciascun GET, incluso il primo progresso ed esclusi gli intervalli pianificati. L'inattività SMB va da fine trasferimento finale a fine finestra, con carico NFS ancora presente. Dati SMB preparati con lettura preliminare senza misura di residenza, cache fredda richiesta per NFS.
 
-**Primo blocco.** Nel software il riuso aggiunge 130 ms di CPU del worker, 711 fault minori e 2.744 KiB di RSS finale. La distanza in RSS supera di molto i 124 KiB del mapping e non è spiegata dalla sola area P1. I tre GET richiedono in totale 3,461 s in più e NFS serve 5 MiB in meno, benché pausa e p95 siano minori. Dashboard 20 campioni utili per finestra senza errori. Ritardo massimo di invio entro 0,114 ms. Contatori TCP continui con zero ritrasmissioni SMB e 47 → 81 segmenti ritrasmessi NFS. Il tempo occupato del sistema è 54,85 su 67,255 s e 55,19 su 68,375 s. I suoi estremi sono più larghi di quelli applicativi. Pagine esaminate in recupero diretto 1.848 → 3.752, zero scambi in swap, fault maggiori od OOM registrati. Un thread agli estremi, contatori dei figli attesi invariati. Nessun dato PSS o PSI disponibile. Nessun risparmio netto nel confronto software.
+**Primo blocco escluso dalla stima dell'effetto netto e della deriva.** I dati restano integri e descrittivi. Nel software la seconda finestra registra 130 ms in più di CPU del worker, 711 fault minori in più e 2.744 KiB in più di RSS finale. La distanza in RSS supera di molto i 124 KiB del mapping e non è spiegata dalla sola area P1. I tre GET richiedono in totale 3,461 s in più e NFS serve 5 MiB in meno, benché pausa e p95 siano minori. Dashboard 20 campioni utili per finestra senza errori. Ritardo massimo di invio entro 0,114 ms. Contatori TCP continui con zero ritrasmissioni SMB e 47 → 81 segmenti ritrasmessi NFS. Il tempo occupato del sistema è 54,85 su 67,255 s e 55,19 su 68,375 s. I suoi estremi sono più larghi di quelli applicativi. Pagine esaminate in recupero diretto 1.848 → 3.752, zero scambi in swap, fault maggiori od OOM registrati. Un thread agli estremi, contatori dei figli attesi invariati. Nessun dato PSS o PSI disponibile.
+
+La [ricevuta di esclusione](../../../tools/smb-datapath/p1/fixed-1-context.json) conserva i riferimenti senza duplicare le finestre. Il log dpkg del PC registra la sostituzione di tre librerie client da revisione .4 a .8 alle 05:24:58–59 UTC. Con lo scarto fra orologio monotono e civile misurato successivamente dall'operatore, il primo campione IRQ della finestra 1.3 a 58.070,615950225 s corrisponde a circa 05:26:14,633 UTC. Applicando le differenze monotone, 1.2 copre circa 05:24:48,437–05:25:48,437 e il primo GET 05:24:50,437–05:24:59,136. La sostituzione coincide quindi con la finestra P1 e probabilmente con il primo GET. La conversione è retrospettiva, con deriva sconosciuta e log a risoluzione di un secondo. Non misura il disturbo né collega clock del NAS e del PC.
+
+Nella diagnosi successiva lo stesso eseguibile falliva già alla richiesta di versione per incompatibilità ABI. Ripristinate nel solo ambiente privato le librerie .4 da archivio firmato, il controllo di accesso ha avuto esito positivo. La sequenza è compatibile con il successivo arresto di 1.3. Il codice di uscita osservato nella diagnosi non identifica quello del tentativo originario.
 
 La finestra 1.3, AF_ALG P1, è interrotta al primo controllo dell'albero dopo la sonda di negoziazione a 122.880 B. Nessuna sessione confermata, traccia READ o misura di GET. La finestra 1.4, AF_ALG stock, non è iniziata. Il controllo accorpa annullamento e indisponibilità del processo client. Non si conserva il codice di uscita in quel punto. I due guardiani riportano codice 0, nessuna variazione delle IRQ non gestite e salute regolare all'ultimo campione. Anche i tre supervisori sono usciti con codice 0. La pulizia ha confermato rilascio, rimozione dell'area privata e servizio ordinario invariato. Causa irrisolta. Il caso rimane nel denominatore dei tentativi, con byte sconosciuti. Non è un errore osservato del prestito e non permette un confronto AF_ALG.
 
 Per ripetere il controllo sull'archivio privato di `closure-p1-fixed-1`, la ricevuta di negoziazione ha impronta nel manifest. Il SHA-256 degli eventi del caso 1.3 è `58a52d56bf712c07301b645f272422f588a6df77318674263adbceb661c62fbd`, quello della sorveglianza IRQ è `8b6fa1805b4ca4b1382b1ded07e3a4aec198b4cdcc2d7e1725f00683e34b2145` e quello degli eventi dei supervisori è `bcc4d48cda68f4a04e5e665840334c9ef7b0ec67f196ec1ce7f0eff31992b9c2`. Per gli eventuali lotti successivi il solo cambiamento del supervisore di misura riguarda l'eccezione di controllo dell'albero. Prima di fermare il processo registra il codice di uscita se presente, il flag di annullamento e la presenza della traccia. Non ricostruisce a posteriori il caso 1.3.
+
+**Secondo blocco.** Le quattro finestre nell'ordine inverso previsto per ciascun provider sono complete dopo il ripristino delle librerie private. Per ciascuna, tre GET, 411 READ e 48 MiB verificati, con ritardo massimo di invio inferiore a 0,118 ms e 20 campioni dashboard senza errore. A parità di provider resta una sola coppia utilizzabile. I numeri che seguono sono differenze P1 meno stock.
+
+- Software, P1 per primo. La CPU del worker cala di 60 ms, con 110 ms in meno in spazio utente e 50 ms in più nel kernel. Si osservano 1.811 fault minori in meno, RSS finale inferiore di 9.480 KiB, picco inferiore di 8.824 KiB e NFS superiore di 3 MiB. La somma dei GET cala di 3,404 s, la pausa massima di 3,939 s. La pausa stock più lunga da sola supera la differenza di durata. L'ampia escursione di RSS supera la capacità trattenibile dal singolo mapping. Non si può separare l'effetto delle altre allocazioni e delle code.
+- AF_ALG, stock per primo. La CPU del worker rimane a 3,01 s. I 170 ms risparmiati in spazio utente ricompaiono nel kernel. Si osservano 6.263 fault minori in meno, RSS finale superiore di 896 KiB, picco superiore di 280 KiB, NFS inferiore di 6 MiB. I GET richiedono 1,848 s in più e la pausa massima cresce di 13 ms. La riduzione dei fault, anche oltre il 50%, non basta a giustificare il riuso.
+
+| Finestra | CPU occupata sistema / intervallo s | Pagine esaminate in recupero diretto | TCP SMB / NFS ritrasmissioni | Settori MD letti |
+|---|---:|---:|---:|---:|
+| 2.1 | 53,18 / 66,325 | 4.928 | 41 / 543 | 973.136 |
+| 2.2 | 52,84 / 66,570 | 3.414 | 11 / 226 | 966.912 |
+| 2.3 | 49,86 / 67,215 | 3.216 | 0 / 23 | 977.160 |
+| 2.4 | 49,68 / 66,840 | 3.258 | 12 / 32 | 964.864 |
+
+Tutti gli otto flussi TCP del secondo blocco sono continui. Le differenze di ritrasmissioni, di recupero pagine e di NFS servito sconsigliano di attribuire i tempi del client al solo P1. Nessun incremento di swap, fault maggiori o OOM osservato. Un thread per worker agli estremi e nessuna variazione dei contatori dei figli attesi. Mancano PSS e PSI. Nessun campionamento interno nelle attese. Il dato finale è relativo a un worker ancora attivo a distanza di 12–16 s dall'ultimo GET, senza misura del singolo mapping.
+
+## Ventinove richieste distanziate
+
+Il lotto `closure-p1-pace` controlla se la riduzione dei fault con lo stesso worker si conserva quando la cadenza non dipende dal completamento dell'ultima risposta. Quattro finestre integre a sonde interne spente, 29 aperture e GET da una READ ciascuno a +2, +4, …, +58 s, pari a 3.563.520 B per finestra. Stessa offerta NFS e stessi profili. Tra comandi consecutivi passano 1,999979–2,000023 s, tra prime submission READ 1,96298–2,04439 s. Il ritardo massimo di invio è inferiore a 0,135 ms. Dopo l'ultimo GET rimangono circa 1,97–1,98 s. Non esiste un intervallo interno fra due READ dello stesso GET.
+
+| Ordine e profilo | Worker user + sys, ms | CPU ms/MiB | Minflt | Minflt/MiB | RSS inizio → fine, KiB | Anon inizio → fine, KiB | HWM KiB |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 · software stock | 550 + 60 | 179,49 | 869 | 255,71 | 12.668 → 12.908 | 1.656 → 1.740 | 13.020 |
+| 2 · software P1 | 540 + 60 | 176,55 | 84 | 24,72 | 12.940 → 13.188 | 1.660 → 1.856 | 13.188 |
+| 3 · AF_ALG P1 | 140 + 220 | 105,93 | 141 | 41,49 | 12.704 → 13.212 | 1.684 → 2.120 | 13.212 |
+| 4 · AF_ALG stock | 180 + 200 | 111,82 | 924 | 271,89 | 12.548 → 12.976 | 1.684 → 2.004 | 13.088 |
+
+| Ordine | Prima READ ms | Primo GET ms | Mediana dei 28 successivi ms | Somma GET ms | Pausa max ms | NFS MiB | TCP SMB / NFS ritrasmissioni | Dashboard p95 ms |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 22,19 | 22,29 | 34,06 | 1.254,53 | 143,10 | 475 | 0 / 201 | 1.097 |
+| 2 | 34,02 | 34,10 | 56,71 | 1.716,23 | 114,92 | 477 | 16 / 952 | 1.070 |
+| 3 | 38,01 | 38,10 | 36,68 | 1.164,81 | 112,35 | 476 | 0 / 734 | 1.132 |
+| 4 | 56,69 | 56,77 | 32,75 | 1.068,61 | 72,42 | 473 | 1 / 870 | 926 |
+
+Le quattro finestre hanno 20 campioni dashboard ciascuna senza errori, otto flussi TCP continui in totale, nessun incremento di fault maggiori, swap od OOM. I tempi occupati del sistema sui rispettivi intervalli sono 46,21/66,380, 47,94/68,415, 48,28/66,805 e 47,59/67,865 s. Il numero di ritrasmissioni NFS varia molto anche a pari domanda.
+
+P1 registra 785 fault minori in meno in software e 783 in meno con AF_ALG. Il segno concorda con la previsione sul ripopolamento. La vicinanza ai 785 fault di raccolta per braccio del controllo storico non prova che tutti i fault evitati siano di quel sito. Qui i contatori comprendono l'intero worker. Il calo di CPU è di uno e due tick, mentre la somma dei GET cresce di 462 e 96 ms. NFS serve 2 e 3 MiB in più. Il valore finale di RssAnon è maggiore di 116 KiB in entrambe le coppie. Rispetto alla propria base la crescita aggiuntiva è di 112 e 116 KiB. Non si può identificare l'area tramite RSS.
+
+## Decisione
+
+Sette ambienti isolati, sette verifiche native riuscite. Dei 16 casi previsti nei sette lotti eseguiti, 14 integri, uno interrotto e uno mai iniziato. Fra gli integri si distinguono quattro diagnosi, due finestre conservate solo come descrizione e otto finestre utili distribuite su due carichi differenti. Le diagnosi con worker nuovi provano il riuso e l'assenza di fault interni dopo la prima risposta in quei GET. Nelle finestre pulite il conteggio dei prestiti resta condizionato al modello. Manca una seconda serie diagnostica al termine.
+
+**Scartare P1 per la candidata.** Con AF_ALG il minore numero di fault a parità di lavoro non produce un vantaggio netto. Per il software il dato favorevole a tre GET resta singolo, con una lunga pausa nel controllo e senza ordine inverso affidabile. Le 29 aperture danno un forte calo di fault ma memoria anonima finale più alta e tempi complessivi di trasferimento maggiori. Non emerge un risparmio netto replicato per uno dei due profili. Nessuna copia esplicita viene rimossa. Non installare il DSO, conservare il percorso stock per queste risposte.
 
 ## Riproduzione delle tabelle e perimetro
 

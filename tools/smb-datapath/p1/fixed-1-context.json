@@ -1,0 +1,36 @@
+{
+  "schema_version": "p1-exclusion-v1",
+  "session_id": "closure-p1-fixed-1",
+  "manifest_sha256": "d9dc186f8365b87302b8aaaee30da7470e7fee9f20f5e2364cf8fec4aac59256",
+  "windows_sha256": "27d8c6e56fcf061a36c6b382d9842d3d2aeac1a34efbd27fcdacd8d72ff11fca",
+  "additional_source_sha256": {
+    "r3-irq-guard.json": "8b6fa1805b4ca4b1382b1ded07e3a4aec198b4cdcc2d7e1725f00683e34b2145",
+    "r3-events.jsonl": "58a52d56bf712c07301b645f272422f588a6df77318674263adbceb661c62fbd",
+    "events.jsonl": "bcc4d48cda68f4a04e5e665840334c9ef7b0ec67f196ec1ce7f0eff31992b9c2"
+  },
+  "scope": "host_monotonic_only",
+  "utc_estimate": {
+    "method": "retrospective_host_wall_offset_from_operator",
+    "contemporaneous_calibration": false,
+    "uncertainty_ns": null,
+    "missing_reason": {"uncertainty_ns": "offset_drift_unknown"},
+    "anchor": "r3-irq-guard.json client_s first and last",
+    "monotonic_ns": [58070615950225, 58072444414926],
+    "utc_time_of_day": ["05:26:14.633", "05:26:16.461"],
+    "r2_window": ["05:24:48.437", "05:25:48.437"],
+    "r2_first_get": ["05:24:50.437", "05:24:59.136"]
+  },
+  "host_event": {
+    "source": "operator_private_dpkg_log",
+    "event": "three_client_libraries_replaced",
+    "utc_time_of_day": ["05:24:58", "05:24:59"],
+    "timestamp_resolution_s": 1,
+    "later_abi_failure_reproduced": true,
+    "later_private_original_libraries_login_passed": true
+  },
+  "decisions": [
+    {"runs": ["r1", "r2"], "exclude_from": ["net_effect", "drift", "timing", "fit"], "reason": "host_update_overlaps_r2_estimate", "keep_verified_counts": true},
+    {"runs": ["r3"], "status": "interrupted", "reason": "client_unavailable_before_confirmed_session", "cause": "unresolved", "original_exit_code": null, "missing_reason": {"original_exit_code": "not_recorded"}},
+    {"runs": ["r4"], "status": "not_started"}
+  ]
+}

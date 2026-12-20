@@ -172,3 +172,72 @@ class TestP1(unittest.TestCase):
             path.write_bytes(path.read_bytes()+b" ")
             with self.assertRaises(ValueError):
                 e.load(target)
+
+    def test_confirm_stop(self):
+        batch="closure-p1-fixed-2"
+        common(self.root,batch)
+        p=e.plans()[batch][0]
+        folder=case(self.root,p)
+        write(folder/"attempt.json",dict(status="interrupted"))
+        row=e.project(self.root,batch)[0][0]
+        self.assertNotIn("confirm_stop",row)
+        receipt=folder/"confirm-stop.json"
+        for poll in (None,1,-9):
+            state=dict(client_poll=poll,cancelled=poll is None,trace_present=False)
+            write(receipt,state)
+            row=e.project(self.root,batch)[0][0]
+            self.assertEqual(row["stop_reason"],"confirm_tree")
+            self.assertEqual(row["confirm_stop"]["client_poll"],poll)
+            self.assertIsNone(row["smb_bytes"])
+        write(receipt,dict(state,unexpected="opaque"))
+        with self.assertRaises(ValueError):
+            e.project(self.root,batch)
+
+class TestPublicArchive(unittest.TestCase):
+    def test_receipt_and_timeline(self):
+        context=x.read(e.HERE/"fixed-1-context.json")
+        base=e.HERE/"sim06"
+        folder=base/context["session_id"]
+        for name,field in (("manifest.json","manifest_sha256"),("windows.jsonl","windows_sha256")):
+            self.assertEqual(x.sha((folder/name).read_bytes()),context[field])
+        first,second,stopped=e.load(folder)
+        self.assertEqual([r["status"] for r in (first,second,stopped)],["success","success","interrupted"])
+        self.assertNotIn("confirm_stop",stopped)
+        self.assertEqual(context["decisions"][0]["runs"],[first["run_id"],second["run_id"]])
+        timing=context["utc_estimate"]
+
+        def ms(clock):
+            h,m,s=clock.split(":")
+            return (int(h)*3600+int(m)*60)*1000+round(float(s)*1000)
+
+        anchor,final=timing["monotonic_ns"]
+        def wall(t):
+            return ms(timing["utc_time_of_day"][0])+round((t-anchor)/10**6)
+        self.assertEqual(wall(final),ms(timing["utc_time_of_day"][1]))
+        for pair,obj,fields in (("r2_window",second,["start_ns","end_ns"]),
+                                ("r2_first_get",second["gets"][0],["sent_ns","pull_end_ns"])):
+            self.assertEqual([wall(obj[k]) for k in fields],list(map(ms,timing[pair])))
+        start,end=map(ms,timing["r2_window"])
+        self.assertTrue(all(start<=ms(t)<end for t in context["host_event"]["utc_time_of_day"]))
+
+    def test_public_batches(self):
+        base=e.HERE/"sim06"
+        manifests={p.name:x.read(p/"manifest.json") for p in base.glob("closure-p1-*")}
+        expected=[manifests[f"closure-p1-proof-{i}"]["source_sha256"]["r1-proof.json"] for i in range(1,5)]
+        last=0
+        for name,m in sorted(manifests.items(),key=lambda item:item[1]["native_check"]["begin_ns"]):
+            rows=e.load(base/name)
+            self.assertEqual(m["batch_id"],name)
+            src=m["source_sha256"]
+            for path,digest in e.ASSETS.items():
+                self.assertEqual(src["arm-"+Path(path).name],digest)
+            if not rows[0]["internal_probes"]:
+                self.assertEqual([src[f"diagnostic-{i}"] for i in range(1,5)],expected)
+            gate=m["native_check"]
+            self.assertTrue(last<=gate["begin_ns"]<gate["end_ns"])
+            last=gate["end_ns"]
+            for row in rows:
+                if row["status"]=="success":
+                    a,b=("client_start_ns","client_end_ns") if row["internal_probes"] else ("start_ns","end_ns")
+                    self.assertTrue(last<=row[a]<row[b])
+                    last=row[b]
