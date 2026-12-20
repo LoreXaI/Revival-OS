@@ -131,3 +131,17 @@ Il [lettore della cadenza](../../../tools/smb-datapath/qualification-8m/pace_red
 Il lettore verifica il digest per GET e la corrispondenza fra i timestamp della traccia del client e il programma eseguito. Richiede un solo READ da 120 KiB, con offset zero e un completamento integrale. L'intervallo interno fra READ è quindi assente. La pausa attiva va dall'invio del comando fino alla scrittura osservata dal client, escludendo l'attesa programmata prima del prossimo comando. Il primo istante di submission misura l'ingresso nella funzione di invio, sul monotono del client. Restano distinti il ritorno della funzione, la consegna al callback di ricezione e la scrittura.
 
 Il campo `cadence` conserva gli istanti relativi alla finestra, gli scarti dagli appuntamenti, gli intervalli effettivi tra due submission e le latenze sul client. Il secondo record di ciascuna coppia completa conserva le differenze punto per punto in `pair_differences`, sempre AF_ALG meno software. L'uguaglianza del numero di READ e dei byte esprime il lavoro completato. Gli intervalli effettivi e i relativi scarti servono per valutare la comparabilità del ritmo. Rimane sconosciuto il momento in cui ogni richiesta entra nel server.
+
+### Revisione tecnica B3 della geometria B1
+
+Il [lotto con due estremi del worker](../../../tools/smb-datapath/qualification-8m/sim06/b1-geometry-01/manifest.json) è chiuso con 10 finestre complete, 40 GET, 20 confronti TCP continui e 200 campioni dashboard validi. Il controllo aggiuntivo sulle tracce private ricostruisce 2.966 richieste e altrettanti completamenti con identici offset e lunghezze. Per ciascun GET il prefisso copre l'intero file, con digest verificato. Sono presenti 1.483 risposte dati attribuite a CESA, comprese le code. Nessun fault maggiore del worker.
+
+| GET × MiB | READ per braccio | CPU worker software / AF_ALG, ms | Fault minori software / AF_ALG | NFS software / AF_ALG, MiB |
+|---|---:|---:|---:|---:|
+| 1 × 48 | 410 | 7.050 / 3.120 | 1.961 / 11.961 | 475 / 475 |
+| 3 × 16 | 411 | 7.000 / 3.100 | 3.191 / 11.843 | 475 / 476 |
+| 3 × 4 | 105 | 1.780 / 790 | 2.125 / 3.079 | 474 / 477 |
+| 1 × 16 | 137 | 2.340 / 1.030 | 1.102 / 4.050 | 475 / 472 |
+| 12 × 4 | 420 | 7.040 / 3.140 | 2.681 / 11.933 | 468 / 477 |
+
+A parità di 48 MiB, passando da uno a dodici GET i fault minori in AF_ALG rimangono fra 11.843 e 11.961. Il conteggio varia di 118 contro un divario minimo di 8.652 fra bracci nelle stesse coppie. La frammentazione in più GET lascia quindi aperta l'ipotesi di una causa legata alle singole risposte. Il confronto non localizza il sito e non pareggia la cadenza dei READ in volo.

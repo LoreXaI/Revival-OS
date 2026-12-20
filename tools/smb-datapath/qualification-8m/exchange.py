@@ -406,6 +406,29 @@ def audit_worker(row):
 
 
 
+def audit_geometry(rows):
+    # SHA-256 of the scoped zero-filled fixtures. Keys are sizes in MiB.
+    digests = {4:"bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+               16:"080acf35a507ac9849cfcba47dc2ad83e01b75663a516279c8b9d243b719643e",
+               48:"152ba99dbaf6c7dde5955a8484835194ed4fc0f20a0ea774667f148a25cb03c4"}
+    require(len(rows) == 10 or (len(rows)<10 and rows[-1]["status"]=="interrupted"), "geometry coverage")
+    for i, row in enumerate(rows):
+        if row["status"]=="interrupted":
+            require(i+1==len(rows) and row["planned_windows"]==10, "geometry interruption")
+            break
+        pair = i//2
+        n,mib = [(1,48),(3,16),(3,4),(1,16),(12,4)][pair]
+        arm = "afalg" if i%2 != pair%2 else "software"
+        full, tail = divmod(mib*MIB,122880)
+        require(len(row["gets"])==n and row["provider_requested"]==arm and row["nfs_offer_Bps"]==8*MIB
+                and row["worker"]["sample_after_get"] is False and row["pair_id"]==f"{row['session_id']}-{pair+1}"
+                and row["cesa_ops"] == (n*(full+1) if arm=="afalg" else 0), "geometry plan")
+        for j,g in enumerate(row["gets"]):
+            require(g["planned_ns"]==row["start_ns"]+(2+j*(60//n))*10**9 and g["slot"]==j+1
+                    and g["sha256"]==digests[mib] and g["read_lengths"]=={"122880":full,str(tail):1},
+                    "geometry READ")
+
+
 def memory(folder, batch):
     sys.path.insert(0, str(HERE.parent/"memory-8m"))
     import reduce_b1
@@ -710,6 +733,8 @@ def validate(folder):
         require(not sockets, "unexpected TCP")
         verify_copy(rows)
         return rows
+    if batch == "b1-geometry-01":
+        audit_geometry(rows)
     if batch in PACE:
         import pace_reduce
         pace_reduce.verify(rows, batch)
