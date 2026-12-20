@@ -1,0 +1,53 @@
+Subject: [LAB C1] net: mv643xx_eth: account ordinary TX reclaim separately
+
+Use 64 descriptors per positive-budget callback in chunks of up to
+16. Keep pending TX bits after consuming the credit while servicing
+eligible work in stock priority order. Request a repoll if TX remains.
+
+Keep the stock IRQ, OOM, zero-budget and completion behavior for an
+offline differential experiment. This includes known limitations
+of the stock driver on a refused completion and a zero budget.
+
+---
+--- a/drivers/net/ethernet/marvell/mv643xx_eth.c
++++ b/drivers/net/ethernet/marvell/mv643xx_eth.c
+@@ -2244,7 +2244,9 @@
+ 
+ static int mv643xx_eth_poll(struct napi_struct *napi, int budget)
+ {
++	enum { TX_CREDIT = 64, TX_QUANTUM = 16 };
+ 	struct mv643xx_eth_private *mp;
++	int tx_left = TX_CREDIT;
+ 	int work_done;
+ 
+ 	mp = container_of(napi, struct mv643xx_eth_private, napi);
+@@ -2267,11 +2269,16 @@
+ 			continue;
+ 		}
+ 
+-		queue_mask = mp->work_tx | mp->work_tx_end | mp->work_rx;
++		queue_mask = mp->work_tx_end | mp->work_rx;
++		if (tx_left)
++			queue_mask |= mp->work_tx;
+ 		if (likely(!mp->oom))
+ 			queue_mask |= mp->work_rx_refill;
+ 
+ 		if (!queue_mask) {
++			/* Keep the TX work bits for the next poll. */
++			if (!tx_left && mp->work_tx)
++				return budget;
+ 			if (mv643xx_eth_collect_events(mp))
+ 				continue;
+ 			break;
+@@ -2286,8 +2293,9 @@
+ 
+ 		if (mp->work_tx_end & queue_mask) {
+ 			txq_kick(mp->txq + queue);
+-		} else if (mp->work_tx & queue_mask) {
+-			work_done += txq_reclaim(mp->txq + queue, work_tbd, 0);
++		} else if (tx_left && (mp->work_tx & queue_mask)) {
++			tx_left -= txq_reclaim(mp->txq + queue,
++					       min(tx_left, TX_QUANTUM), 0);
+ 			txq_maybe_wake(mp->txq + queue);
+ 		} else if (mp->work_rx & queue_mask) {
+ 			work_done += rxq_process(mp->rxq + queue, work_tbd);

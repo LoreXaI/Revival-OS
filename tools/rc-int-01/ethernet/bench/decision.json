@@ -1,0 +1,44 @@
+{
+  "status": "awaiting_joint_review",
+  "historical_control": {
+    "ethernet": "C2+C0",
+    "rx_tx_usecs": [250, 0],
+    "samba_commit": "f5d0fb125865539cc2de4867d8305f29dbcf39e2",
+    "report": "docs/evidence/v1.91-rc1/smb-8m-results.md",
+    "full_read_bytes": 8388608,
+    "full_read_data_provider": "Nettle",
+    "fit_allowed": false
+  },
+  "before_opening": {
+    "fixed_stack_manifest_sha256": null,
+    "return_manifest_sha256": null,
+    "repeatability_windows_sha256": null,
+    "frozen_margins_by_load_sha256": null,
+    "provider_attribution_sha256": null,
+    "stop_thresholds_sha256": null
+  },
+  "B": {
+    "winner": null,
+    "provider_data": null,
+    "provider_control": null,
+    "fallback_data_bytes": null,
+    "samba_version": null,
+    "samba_sha256": null,
+    "gnutls_version": null,
+    "gnutls_sha256": null,
+    "backend_sha256": null,
+    "stack_manifest_sha256": null,
+    "compatibility": null,
+    "worker_peak_rss_KiB": null,
+    "worker_peak_pss_KiB": null,
+    "residual_tests": null,
+    "evidence_commit": null,
+    "missing_reason": "No final reviewed B decision in this snapshot"
+  },
+  "A": {
+    "selected_off_image": null,
+    "B_changes_tx_pattern": null,
+    "joint_verification": null,
+    "missing_reason": "Offline review only"
+  }
+}

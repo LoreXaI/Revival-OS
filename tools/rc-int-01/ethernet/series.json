@@ -1,0 +1,100 @@
+{
+  "driver": "drivers/net/ethernet/marvell/mv643xx_eth.c",
+  "origin": {
+    "C1": "389ded37b221669903200be7f369efce8482325c:kernel/patches/6.12/ethernet/experiments/c1-mv643xx-native-tx-credit.patch",
+    "C2": "389ded37b221669903200be7f369efce8482325c:kernel/patches/6.12/ethernet/experiments/c2-mv643xx-native-refill-credit.patch",
+    "H-to-R1": "29214f170259a58575da8ffac3a038b355db3cd1:tools/kirkwood-sim/mem01/patches/H-to-R1.patch"
+  },
+  "eth": "389ded37b221669903200be7f369efce8482325c",
+  "mem": "29214f170259a58575da8ffac3a038b355db3cd1",
+  "base": "71e19781e4201df817714b7ea17e2b5a3f271e82",
+  "source": "8862a08a48305f1b35a0b4e94f209da9ad6551fb",
+  "upstream_manifest_sha256": "57aa82b5f3cc43ec3ee54fde543d0deb049ceb9e1bf8b570c738cfa30f587b65",
+  "profiles": {
+    "r4-firmware": {
+      "sha256": "4342e279b6d1f2013d977bc9ff2423d9b1600cd8eba54c89fd0b28040e28737b",
+      "parent": null,
+      "lab": false,
+      "flags": []
+    },
+    "C1": {
+      "parent": "r4-firmware",
+      "file": "patches/C1.patch",
+      "file_sha256": "2ea927e3c232996f3e15fb65f7135b016d1f60a65a425b92cce0f88aedf46f1f",
+      "sha256": "f52d4cb79ddeeee88383b229d45a50422c885685d2afd995d58a2130a643cee4",
+      "lab": false,
+      "flags": [],
+      "undo": "patch -R -F0 -p1"
+    },
+    "R0": {
+      "parent": "C1",
+      "file": "patches/C2.patch",
+      "file_sha256": "356934c48ca573388142d44119d2e883b8cddf2d2b110182cbcb6f8d67769e40",
+      "sha256": "7473c97b7e578c6c7984bc3245a78ee8523ba1e3ef6a15e0a601081cf55be08d",
+      "lab": false,
+      "flags": [],
+      "undo": "patch -R -F0 -p1"
+    },
+    "H1": {
+      "parent": "R0",
+      "file": "patches/H1.patch",
+      "file_sha256": "2a2d77e76171695bbbd8d8322a6f4b28e00581d0b10606882c0f42502ceb65a5",
+      "sha256": "7cf0ca83539645d2931d60d0f9863441113d62ba06fb50db28d2986dffab5814",
+      "lab": false,
+      "flags": [],
+      "undo": "patch -R -F0 -p1"
+    },
+    "H2": {
+      "parent": "H1",
+      "file": "patches/H2.patch",
+      "file_sha256": "117915889f7963cdf7e10b5f626c400d6897693e6526ef673fdf00dded9f6119",
+      "sha256": "6057fddb68e524a6526f4c494e7df546f9e3f1a0c1cf393cae1d287c762fb05e",
+      "lab": false,
+      "flags": [],
+      "undo": "patch -R -F0 -p1"
+    },
+    "H3": {
+      "parent": "H2",
+      "file": "patches/H3.patch",
+      "file_sha256": "69ebd5819e894e28caaa45788235373e01ad7cb72c56c672949446eedbd4e8d0",
+      "sha256": "1898d6741ad3be5a6d1d08d7750cec2e9ea6f0c15a7a70fe94de29a90bcb86dd",
+      "lab": false,
+      "flags": [],
+      "undo": "patch -R -F0 -p1"
+    },
+    "ETH-H": {
+      "parent": "H3",
+      "file": "patches/H4.patch",
+      "file_sha256": "edf762f8defd9ddf37c14384e6959e3ea1d01c7ec33d33d0146b3baab8e96f7c",
+      "sha256": "b325d7d574b9beb20cd0bfa408f73c60a3dedb7f16cc80c27b2bbdd9ab91e3ff",
+      "lab": false,
+      "flags": [],
+      "undo": "patch -R -F0 -p1"
+    },
+    "R1": {
+      "parent": "ETH-H",
+      "file": "patches/H-to-R1.patch",
+      "file_sha256": "21674c9486012656cf012a31df8d9476733c347a6d52bf05141a8107cf0f072d",
+      "sha256": "80625c31c3ab54c76d7ad3a487d7d8e52ce658b6c839df8abd9005591311f01b",
+      "lab": false,
+      "flags": [],
+      "undo": "patch -R -F0 -p1"
+    }
+  },
+  "controls": {
+    "probes": false,
+    "tx_credit": 64,
+    "rx_napi_nominal": 64,
+    "refill_credit": 64,
+    "rx_tx_usecs": [
+      250,
+      0
+    ],
+    "mtu": 1500,
+    "rx_ring": 128
+  },
+  "bench": {
+    "decision.json": "01ff264ac67281dd3e1946a208aeaaccd44ab0641432f957f255aefb158155b0",
+    "plan.py": "bbc5f679a5ba30adfb608dd02701199674474b18ac225842b9f94857ab17c599"
+  }
+}
