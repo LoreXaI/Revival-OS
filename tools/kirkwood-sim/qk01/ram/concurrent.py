@@ -22,6 +22,27 @@ def common(*records):
     return dict(overlap_ns=span, coverage=[span/(b-a) for a,b in zip(starts, ends)])
 
 
+def copy_cpu_window(tx, copy):
+    """Single-core bounds assuming exact samples of two distinct contexts.
+
+    At most the time outside TX can be spent on copying outside TX. In the
+    shared span the copy can use at most the time not used by the TX thread.
+    These are conditional bounds. CPU clocks and wall clocks are not atomic.
+    """
+    check(tx["cpu_scope"] == "thread" and copy["cpu_scope"] == "process", "CPU contexts")
+    span = common(tx, copy)["overlap_ns"]
+    first, second = tx["cpu_ns"], copy["cpu_ns"]
+    tx_wall = tx["end_ns"] - tx["start_ns"]
+    copy_wall = copy["end_ns"] - copy["start_ns"]
+    if first is None or second is None:
+        return None
+    low = max(0, second - (copy_wall - span))
+    high = min(second, span, tx_wall - first)
+    if low > high:
+        return dict(consistent=False)
+    return dict(consistent=True, lower_ns=low, upper_ns=high)
+
+
 def metrics(record):
     start, end = interval(record)
     size, cpu = record["useful_B"], record["cpu_ns"]
@@ -96,6 +117,9 @@ def reduce(data):
                       "post-TX duration")
                 follow = dict(start_ns=first["end_ns"], end_ns=first["end_ns"]+duration)
                 joint["after_tx"] = {r["work"]:common(follow,r) for r in t["runs"][1:]}
+                joint["copy_cpu_bounds"] = {
+                    r["work"]:copy_cpu_window(first,r) for r in t["runs"][1:]
+                    if r["work"] in ("copy","copy-32") and r["cpu_scope"] == "process"}
                 joint["within_tx"] = all(first["start_ns"] <= r["start_ns"]
                                          and r["end_ns"] <= first["end_ns"] for r in t["runs"][1:])
             overlaps.append(dict(id=t["id"], **joint))

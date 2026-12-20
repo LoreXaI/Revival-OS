@@ -55,3 +55,11 @@ python3 -B -m ram.concurrent ../../../wiki/docs/testing/evidence/qk01/bus-v1/pai
 Per ogni serie `bus-pairs-v1` i tempi in ns condividono il clock monotono del NAS entro la prova, con origine traslata all'inizio del primo carico. Lo stesso identificatore `work` richiede stessa operazione, geometria e domanda. Gli intervalli di controllo sono distinti da quelli in concorrenza. Ogni rapporto divide la mediana delle prove con intersezione positiva per la mediana di tutti i controlli corrispondenti. Il campo `coverage` segue l'ordine dei carichi. Per `after_tx` il primo denominatore è il blocco di verifica e il secondo il carico associato. `within_tx` verifica il contenimento completo. Nessun campione senza intersezione viene perso, ma la sua durata resta fuori da quel confronto. Non sommare tempi CPU di scope sovrapposti, né convertire il calo di throughput in un contatore di contesa MBus.
 
 Per tornare ai profili precedenti basta usare gli allegati `core-v1` e `dma-v1`. BUS-01 non aggiorna coefficienti, firmware o servizi. Conservare soltanto aggregati e tempi relativi nella wiki, controllando digest, piano e integrità sui grezzi privati. Gli script di analisi non contattano il banco.
+
+Con due contesti distinti su un core si può delimitare la CPU della copia dentro il TX. Siano `I` la durata comune, `C` e `T` i tempi CPU di copia e thread TX, `Wc` e `Wt` le rispettive durate. Fuori dal TX si possono consumare al massimo `Wc − I` unità di CPU della copia. Dentro il TX, al massimo `Wt − T`. Quindi l'intervallo condizionato ai campioni è
+
+```text
+max(0, C − (Wc − I)) ≤ CPU copia durante TX ≤ min(C, I, Wt − T)
+```
+
+Gli estremi presuppongono clock esatti e finestre CPU coincidenti con quelle monotone. Le chiamate di lettura avvengono in sequenza. Segnalare casi incompatibili e non interpretare scarti dell'ordine del campionamento. Una quota positiva dimostra disponibilità del core per altro lavoro durante la richiesta, senza misurare il tempo di attività autonoma del motore. Un limite inferiore nullo lascia la domanda aperta.

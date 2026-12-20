@@ -54,3 +54,11 @@ class TestConcurrency(unittest.TestCase):
         self.assertTrue(second["within_tx"])
         with self.assertRaises(ValueError):
             c.reduce(dict(data,concurrent=[trial(5,tx,b)]))
+
+    def test_partial_and_complete_copy(self):
+        tx = dict(job("tx-chip",0,10),cpu_scope="thread",cpu_ns=5)
+        b = dict(job("copy",5,15),cpu_scope="process",cpu_ns=8)
+        self.assertEqual(c.copy_cpu_window(tx,b), dict(consistent=True,lower_ns=3,upper_ns=5))
+        self.assertEqual(c.copy_cpu_window(tx,dict(b,cpu_ns=4,end_ns=10)),
+                         dict(consistent=True,lower_ns=4,upper_ns=4))
+        self.assertEqual(c.copy_cpu_window(tx,dict(b,end_ns=10)),dict(consistent=False))
