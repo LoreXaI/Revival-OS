@@ -1,0 +1,15 @@
+{
+  "sim05": "d2e34187354970327c84348bb04cd34e37b64ccb",
+  "matrix_sha256": "3da32981672be4d88b4d0e849308fc7868d78076d6a6ab395634ee98ddb1a8ce",
+  "sim06_sha256": "0f7ce96e797f06b813060a55720cf69ad901f170f040b460299717706635cd98",
+  "train": {"families": ["tx", "rx", "mixed"], "seeds": [[701,719],[709,727]]},
+  "validation": {"families":["tx-burst"], "seeds":[[733,739]]},
+  "test": {"families":["intermittent"], "seeds":[[743,751]]},
+  "sensitivity": [601,607,613],
+  "forest_seed": 761,
+  "costs": ["low","mid","high"],
+  "phase_ns": [80000,320000,400000,402000],
+  "mask_pct": [0,50,100],
+  "conditions": [[1,0,false,false],[2,0,true,false],[1,48,true,false],[2,48,false,true]],
+  "horizon_ns": 6000000
+}
