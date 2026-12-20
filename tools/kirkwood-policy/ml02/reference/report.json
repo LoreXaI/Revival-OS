@@ -1,0 +1,63 @@
+{
+  "above_weight_first_rx": [
+    65,
+    64
+  ],
+  "callbacks_sha256": "7f29a421657e18f65d0af92bb340980f85bc38c8180249970360347b80d531eb",
+  "credit_tuples": 384,
+  "distinguishable": 383,
+  "fields": [
+    "turn",
+    "ret",
+    "tx",
+    "rx",
+    "refill",
+    "attempts",
+    "complete",
+    "completed",
+    "rearm",
+    "holes",
+    "work_tx",
+    "work_rx",
+    "work_refill",
+    "timer",
+    "oom",
+    "raw_rx",
+    "raw_tx",
+    "scheduled",
+    "missed",
+    "masked"
+  ],
+  "fixture_commit": "3d40776c54bf49a00fc706f52dc1fc9c4d3e793c",
+  "historical_c2": {
+    "callbacks": 1387,
+    "sha256": "c36cf9048dbfda4732902d45f7e6dc7496bf1a73a2e657dd23a5e86cde3971fa"
+  },
+  "schema": "ml02-c2-reference-v1",
+  "source": {
+    "__main__.py": "55117d68af2a1591239f86ccce46c21a7b93f01852e2b954604305c5f851081b",
+    "c2": "7473c97b7e578c6c7984bc3245a78ee8523ba1e3ef6a15e0a601081cf55be08d",
+    "callbacks.h": "00b3e9ca77826ee530c2d8a861f34d7e9ac8c273248d6cb30a6207341d925199",
+    "engine.py": "035da3f05cc50aafc203e5b931124af6fb3fd824572b916069cd87e0c4038605",
+    "eth_inputs.json": "00fe83a9532a9b65b6ef1b3f55c0d127a8571ba720b9fda59c2b35a97850f7a7",
+    "eth_probe.c": "4f3bed86099027d208753e7814cdfa1217867dd97a06db74366b23f5d0f0da33",
+    "eth_reference.py": "229fa3c7bfcdf84322f31fd8f42412f2b674f975945d6b15198da0b0b4d96d5a",
+    "host.py": "fc083a667445a238cc80e52116ae268e25329a819fa38e5f7636a2cc25ee7683",
+    "host_variant": "b6ca9819e9c56a3933d6fdcbafd493bbf248a66b7a2d9b65e512d885b0c4c1f9",
+    "mac.py": "490dc5de0570586b0f48c40ec8a665dca22a3b83fe21f9ede008b8b4e7969d02",
+    "original_poll": "e3130b107e78a09eed2fed636f76386043b89b99fb2422dbcb728d1a19d03369",
+    "timed_mac.py": "056c5cb47f43171aee68ee57cee37980284434cdbfb69001b3c7a1249de61f81"
+  },
+  "source_kind": "host_extract",
+  "summary": {
+    "candidate_callbacks": 55776,
+    "cases": 9504,
+    "changed_cases": 7721,
+    "changed_turns": 38503,
+    "missed_calls": 768,
+    "oom_calls": 1776,
+    "original_callbacks": 37456,
+    "timer_calls": 1056,
+    "zero_calls": 384
+  }
+}

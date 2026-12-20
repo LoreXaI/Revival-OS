@@ -1,0 +1,235 @@
+{
+  "arms": 384,
+  "expand": false,
+  "fixed": [
+    64,
+    64,
+    64
+  ],
+  "input_plan_sha256": "dfff9ef064c844d0c7fc10efd7335d0f6eb81487531b9b8058857decb975b73f",
+  "input_sha256": "8c2d1fe0d72ec76c0b4db1efd53095bd643608d9e86c708925cd3d4d0265a493",
+  "inputs": {
+    "train": "1bdef96223334604a6dfc6bc2fc9d6c3ccd1e32dfc74320678bf5ee9c7a39a75",
+    "validation": "10bc31865b375a1d96406da36c89569f36db7affddabb22b56742ae63fc0131c"
+  },
+  "train": {
+    "cases": [
+      {
+        "name": "light",
+        "optimum": [
+          64,
+          64,
+          64
+        ],
+        "optimum_ties": 384,
+        "oracle_vs_c2": 0.0,
+        "oracle_vs_static": 0.0,
+        "static_gain": 0.0,
+        "static_invalid": [],
+        "valid": 384
+      },
+      {
+        "name": "tx-sustained",
+        "optimum": [
+          64,
+          64,
+          64
+        ],
+        "optimum_ties": 35,
+        "oracle_vs_c2": 0.0,
+        "oracle_vs_static": 0.0,
+        "static_gain": 0.0,
+        "static_invalid": [],
+        "valid": 240
+      },
+      {
+        "name": "tx-stairs",
+        "optimum": [
+          64,
+          64,
+          64
+        ],
+        "optimum_ties": 35,
+        "oracle_vs_c2": 0.0,
+        "oracle_vs_static": 0.0,
+        "static_gain": 0.0,
+        "static_invalid": [],
+        "valid": 129
+      },
+      {
+        "name": "rx-sustained",
+        "optimum": [
+          64,
+          64,
+          64
+        ],
+        "optimum_ties": 21,
+        "oracle_vs_c2": 0.0,
+        "oracle_vs_static": 0.0,
+        "static_gain": 0.0,
+        "static_invalid": [],
+        "valid": 264
+      },
+      {
+        "name": "duplex",
+        "optimum": [
+          96,
+          64,
+          64
+        ],
+        "optimum_ties": 6,
+        "oracle_vs_c2": 0.6253006253006252,
+        "oracle_vs_static": 0.6253006253006252,
+        "static_gain": 0.0,
+        "static_invalid": [],
+        "valid": 264
+      },
+      {
+        "name": "raid-check",
+        "optimum": [
+          96,
+          64,
+          64
+        ],
+        "optimum_ties": 70,
+        "oracle_vs_c2": 0.8325861406430127,
+        "oracle_vs_static": 0.8325861406430127,
+        "static_gain": 0.0,
+        "static_invalid": [],
+        "valid": 326
+      },
+      {
+        "name": "sata-overlap",
+        "optimum": [
+          128,
+          64,
+          64
+        ],
+        "optimum_ties": 8,
+        "oracle_vs_c2": 1.288756070227867,
+        "oracle_vs_static": 1.288756070227867,
+        "static_gain": 0.0,
+        "static_invalid": [],
+        "valid": 149
+      },
+      {
+        "name": "refill-debt",
+        "optimum": [
+          96,
+          64,
+          64
+        ],
+        "optimum_ties": 8,
+        "oracle_vs_c2": 0.5409982593969046,
+        "oracle_vs_static": 0.5409982593969046,
+        "static_gain": 0.0,
+        "static_invalid": [],
+        "valid": 263
+      },
+      {
+        "name": "refill-oom",
+        "optimum": [
+          96,
+          64,
+          64
+        ],
+        "optimum_ties": 6,
+        "oracle_vs_c2": 0.3363257703153701,
+        "oracle_vs_static": 0.3363257703153701,
+        "static_gain": 0.0,
+        "static_invalid": [],
+        "valid": 384
+      }
+    ],
+    "oracle_vs_c2": {
+      "max_pct": 1.288756070227867,
+      "mean_pct": 0.40266298509819776,
+      "n": 9
+    },
+    "oracle_vs_static": {
+      "max_pct": 1.288756070227867,
+      "mean_pct": 0.40266298509819776,
+      "n": 9
+    },
+    "static_gain": {
+      "max_pct": 0.0,
+      "mean_pct": 0.0,
+      "n": 9
+    }
+  },
+  "validation": {
+    "cases": [
+      {
+        "name": "nfs-capped",
+        "optimum": [
+          64,
+          64,
+          64
+        ],
+        "optimum_ties": 336,
+        "oracle_vs_c2": 0.0,
+        "oracle_vs_static": 0.0,
+        "static_gain": 0.0,
+        "static_invalid": [],
+        "valid": 384
+      },
+      {
+        "name": "nfs-free",
+        "optimum": [
+          64,
+          64,
+          64
+        ],
+        "optimum_ties": 24,
+        "oracle_vs_c2": 0.0,
+        "oracle_vs_static": 0.0,
+        "static_gain": 0.0,
+        "static_invalid": [],
+        "valid": 188
+      },
+      {
+        "name": "dlna",
+        "optimum": [
+          64,
+          64,
+          64
+        ],
+        "optimum_ties": 240,
+        "oracle_vs_c2": 0.0,
+        "oracle_vs_static": 0.0,
+        "static_gain": 0.0,
+        "static_invalid": [],
+        "valid": 384
+      },
+      {
+        "name": "tx-burst",
+        "optimum": [
+          96,
+          64,
+          64
+        ],
+        "optimum_ties": 16,
+        "oracle_vs_c2": 2.1783970365381378,
+        "oracle_vs_static": 2.1783970365381378,
+        "static_gain": 0.0,
+        "static_invalid": [],
+        "valid": 147
+      }
+    ],
+    "oracle_vs_c2": {
+      "max_pct": 2.1783970365381378,
+      "mean_pct": 0.5445992591345344,
+      "n": 4
+    },
+    "oracle_vs_static": {
+      "max_pct": 2.1783970365381378,
+      "mean_pct": 0.5445992591345344,
+      "n": 4
+    },
+    "static_gain": {
+      "max_pct": 0.0,
+      "mean_pct": 0.0,
+      "n": 4
+    }
+  }
+}
