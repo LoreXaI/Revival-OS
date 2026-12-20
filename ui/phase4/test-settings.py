@@ -192,6 +192,9 @@ class Fixture(BaseHTTPRequestHandler):
                 self.write(404, {"error": "not_found"})
         elif request.path == "/api/config":
             domain = parse_qs(request.query).get("domain", [None])[0]
+            # Exercise the split reload with the rename response behind the user list.
+            if domain == "samba" and self.access.get("primary_by_group"):
+                time.sleep(0.5)
             Fixture.config_reads.append(domain)
             data = {
                 "samba": self.state, "rtorrent": self.torrent_state, "media": self.media_settings,
@@ -1736,6 +1739,13 @@ def exercise(driver, browser_url, screenshots=None):
     def run(script):
         return browser_request(driver, path + "/execute/sync", {"script": script, "args": []})
 
+    def reload_access():
+        # An open rename panel also refreshes the Samba configuration.
+        # The list can render while the next click is still disabled.
+        assert run("return !document.querySelector('#access-reload').disabled")
+        run("document.querySelector('#access-reload').click()")
+        eventually(lambda: run("return !document.querySelector('#access-reload').disabled"))
+
     try:
         browser_request(driver, path + "/window/rect", {"width": 1270, "height": 890})
         browser_request(driver, path + "/url", {"url": browser_url + "login.html"})
@@ -2454,7 +2464,7 @@ def exercise(driver, browser_url, screenshots=None):
         assert run("return document.querySelector('#access-rename-name').disabled")
         Fixture.state.update(revision="e" * 64, dirty=False, drift=False,
                              values={**Fixture.state["values"], "share_name": "dati"})
-        run("document.querySelector('#access-reload').click()")
+        reload_access()
         eventually(lambda: run("const name = document.querySelector('#access-rename-name');"
                                "return !name.disabled && name.value === 'dati'"))
         commands = len(Fixture.actions)
@@ -2489,14 +2499,14 @@ def exercise(driver, browser_url, screenshots=None):
         assert run("return document.querySelector('#access-list select').disabled && "
                    "!document.querySelector('#access-reload').disabled")
         Fixture.access_restart_failure = False
-        run("document.querySelector('#access-reload').click()")
+        reload_access()
         eventually(lambda: run("const select = document.querySelector('#access-list select'); "
                                "return !select.disabled && select.value === 'read'"))
         assert run("return document.querySelector('#access-file-identity').hidden && "
                    "!document.querySelector('.access-linux-identity')")
         Fixture.access.update(file_identity="shared", filesystem_user="revival")
         Fixture.access["users"][0].update(uid=2001, gid=2000, groups=["media", "archivio"])
-        run("document.querySelector('#access-reload').click()")
+        reload_access()
         eventually(lambda: run("return document.querySelector('#access-file-identity').textContent.includes('revival') && "
                                "document.querySelector('.access-linux-identity').textContent.includes('UID 2001') && "
                                "document.querySelector('.access-linux-identity').textContent.includes('GID 2000') && "
@@ -2510,11 +2520,11 @@ def exercise(driver, browser_url, screenshots=None):
         eventually(lambda: "Accesso revocato" in run("return document.querySelector('#access-message').textContent"))
         Fixture.access["file_identity"] = "native"
         Fixture.access.pop("filesystem_user")
-        run("document.querySelector('#access-reload').click()")
+        reload_access()
         eventually(lambda: run("return document.querySelector('#access-file-identity').textContent.includes('utente autenticato')"))
 
         Fixture.access["linux_candidates"] = [{"name": "alice", "uid": 3001}]
-        run("document.querySelector('#access-reload').click()")
+        reload_access()
         eventually(lambda: run("return !document.querySelector('#access-link').hidden"))
         run("const form = document.querySelector('#access-link-form'); "
             "form.elements.name.value='alice'; form.elements.permission.value='write'; "
@@ -2530,12 +2540,12 @@ def exercise(driver, browser_url, screenshots=None):
         eventually(lambda: Fixture.access["users"][0]["permission"] == "groups")
         eventually(lambda: run("return document.querySelector('#access-list [data-permission]').dataset.permission === 'groups'"))
         Fixture.access["primary_by_group"] = True
-        run("document.querySelector('#access-reload').click()")
+        reload_access()
         eventually(lambda: run("return document.querySelector('#access-list').textContent.includes('Ereditato dai gruppi') && "
                                "!document.querySelector('#access-list select')"))
         Fixture.access["primary_by_group"] = False
         Fixture.access["users"][0]["syncing"] = True
-        run("document.querySelector('#access-reload').click()")
+        reload_access()
         eventually(lambda: run("return document.querySelector('#access-list').textContent.includes('Accesso sospeso') && "
                                "document.querySelector('#access-list select').disabled"))
         Fixture.accounts["users"].append({"name": "alice", "uid": 3001, "gid": 65534, "password_configured": True})
