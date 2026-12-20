@@ -1,0 +1,22 @@
+{
+  "topic": "kirkwood-policy",
+  "version": "ml01-03",
+  "commit": "73a727824138d6410ce479260c6f961c47977ed6",
+  "sources": {
+    "tools/kirkwood-policy/results/test.tsv": "9063eff0ca1844526f89a23fb05c0f3a2946709f5dee7799ccc23de8a5cecdeb",
+    "tools/kirkwood-policy/diagnosis/results/margins.tsv": "e7ef3bb6936e89b7866efad3ce34ed29e32945d2e9f33a1a01eda8e3790ce1ac",
+    "tools/kirkwood-policy/ml02/results/comparisons.tsv": "4698992c524bec64d4642b6f87f0cfcbfe3d24d974b5f4a6c05a377e4efbdc25",
+    "tools/kirkwood-policy/ml02/results/failures.json": "8e5fbc9448894a93c9ff9e4f4a843a289c54106ea56e9d6e4ac8c2740b6c0e1b",
+    "tools/kirkwood-policy/ml03/results/effects.tsv": "5e15eab6af39aebd9a6fa18ee4304a072e24f2d1c2b9910b9a3dc6ec79e54b55"
+  },
+  "attachments": {
+    "results.json": "ca7a3afa1b4f894e5602d649fc1f687d5affb329628a1b32ad3f9b3727160228"
+  },
+  "reproduce": [
+    "Verificare ogni SHA-256 con git show COMMIT:PERCORSO | sha256sum.",
+    "ML-01. In test.tsv scegliere group=all, tree e oracle. In margins.tsv usare mean_pct di validation/constrained.",
+    "ML-02. Verificare total in failures.json. In comparisons.tsv scegliere tree, mask_pct=0. Media di saved_vs_c2_pct su test e motivi di esclusione in validation.",
+    "ML-03. In effects.tsv usare family=all e sommare total su tutte le righe filtrate per i replay. Per turn32 sommare total e longer_lock separatamente per visibilità. Leggere cpu_ns_mean_pct sul test. Le due ipotesi danno gli stessi valori."
+  ],
+  "limits": "ML-02 e ML-03 arrotondate a tre decimali. I replay riutilizzano gli stessi carichi fra varianti. Nessuna misura sul NAS né promozione nel firmware."
+}

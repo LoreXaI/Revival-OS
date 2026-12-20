@@ -1,5 +1,7 @@
 # Collaudi
 
+Le [prove ML-01–03](kirkwood-policy.md) confrontano le politiche Ethernet in simulazione e spiegano perché mantenere C2.
+
 Il [laboratorio Kirkwood](kirkwood-sim.md) riproduce offline la contesa fra Ethernet, SATA e lavoro applicativo sulla r4.
 
 Il [collaudo della 1.90](v1.90.md) documenta l’aggiornamento firmato RC25 → 1.90 sul TS-419P+ fisico e le prove sulle immagini esatte in emulazione.

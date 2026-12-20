@@ -1,0 +1,26 @@
+{
+  "baseline": "C2 64/64/64, turno 16",
+  "scope": "Risparmio medio di CPU simulata rispetto a C2, in percentuale",
+  "ML-01": {
+    "validation_oracle_pct": 0.00132519,
+    "test_cases": 144,
+    "test_abstentions": 144,
+    "test_oracle_pct": 0.0
+  },
+  "ML-02": {
+    "triples": 384,
+    "test_cases": 5,
+    "test_tree_pct": 0.524,
+    "validation_exclusion": "nfs-free",
+    "reason": [
+      "late_max_poll_ns"
+    ]
+  },
+  "ML-03": {
+    "runs": 10000,
+    "test_cases_per_visibility": 100,
+    "test_turn32_pct": 0.288,
+    "episodes_per_visibility": 500,
+    "longer_lock_per_visibility": 376
+  }
+}
