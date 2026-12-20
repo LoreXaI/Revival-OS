@@ -21,13 +21,13 @@ In QEMU ARM926, Linux 6.12.119 e mdadm 4.3 hanno esercitato crescita RAID1, pass
 
 ## Samba e rTorrent sulla RC8
 
-Il banco fisico HW1 ha confrontato 16 coppie con CESA abilitato o disabilitato separatamente per servizio. Ogni trasferimento SMB cifrato di 24 MiB in RAM correva insieme alla verifica locale di 385 pezzi BitTorrent, senza traffico verso peer.
+Il banco fisico HW1 ha eseguito 16 finestre A/B. Per ciascuna direzione ha ripetuto due volte le quattro combinazioni di CESA attivo o disattivo nei due servizi. Ogni trasferimento SMB cifrato di 24 MiB in RAM correva insieme alla verifica locale di 385 pezzi BitTorrent, senza traffico verso peer.
 
 Nella serie prolungata entrambi i servizi usavano CESA. I **66 cicli alternati** comprendono 33 GET e 33 PUT. I rapporti registrano SHA-256 concordi per 1.584 MiB SMB e 25.410 pezzi verificati. Le mediane SMB sono 4,84 MiB/s in lettura e 4,36 in scrittura. La sovrapposizione confermata dura 222,55 s su 601,68 s, circa il 37%. Il resto include apertura delle sessioni e verifiche.
 
 Per confrontare previsioni storiche separare la direzione e il lavoro concorrente. Contare una volta sola gli IRQ condivisi. Il banco non misura la latenza interna di CESA o la temperatura dei dischi sotto carico. Per S1 della 1.91 valgono le [prove della candidata](laboratorio.md#candidata-191-r5).
 
-[16 confronti e 66 cicli RC8](evidence/archivio-hw1/v1/cesa-rc8.tsv)
+[16 finestre A/B e 66 cicli RC8](evidence/archivio-hw1/v1/cesa-rc8.tsv)
 
 ## Effetto della cache su Media 1.0.1
 

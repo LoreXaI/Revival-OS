@@ -4,9 +4,11 @@
 
 Le prove sul NAS, i controlli funzionali in QEMU e le stime del simulatore hanno scopi diversi. Le righe collegano il dossier alla revisione esaminata. Le campagne in corso riportano solo risultati già documentati.
 
+**Sigle del registro.** RX e TX indicano ricezione e trasmissione. NAPI è il meccanismo Linux che elabora gli eventi di rete con un budget per ciclo. MD gestisce il RAID software di Linux. C2 è il profilo Ethernet con crediti separati per ricezione, recupero TX e rifornimento dei buffer RX. H3 aggiunge le guardie usate nella r5. S0 è il percorso Samba precedente. S1 usa il percorso incrementale di cifratura delle risposte idonee. QK-01 collega le catture del guest ARM926 al simulatore Kirkwood. K5 e K6 identificano le campagne e i relativi contratti di scambio dati.
+
 ## Candidata 1.91 r5
 
-Sul TS-419P+ il kernel H3 conserva C2 con tre crediti da 64 e aggiunge i controlli funzionali su memoria, DMA e lunghezze RX. La root USB `52406872` sceglie S1 quando CESA è abilitato e verificato. La versione distribuita resta la 1.90.
+Sul TS-419P+ il kernel H3 conserva C2 con tre crediti da 64 e aggiunge i controlli funzionali su memoria, DMA e lunghezze RX. La root USB `52406872` sceglie S1 quando CESA è abilitato e verificato. La versione stabile è la 1.90 e l’ultima anteprima sorgente pubblicata è la [1.91-rc1 r4](https://github.com/LoreXaI/Revival-OS/releases/tag/v1.91-rc1-r4). La r5 è documentata sul ramo di sviluppo.
 
 | Qualifica | Risultato e limite |
 |---|---|
@@ -41,7 +43,7 @@ Il confronto di velocità resta inconcludente. La verifica durante il check RAID
 
 | Campagna e fonte | Stato e ambiente | Risultato e decisione | Condizione per proseguire |
 |---|---|---|---|
-| [QK-01](https://github.com/LoreXaI/Revival-OS/blob/174b2cfd0d7ae93f27d7656d7f0de9072908ad67/wiki/docs/testing/qk01.md) | Permanente · Guest ARM926 e simulazione | Il ponte acquisisce le operazioni per membro dopo la ripartizione MD. Una seconda espansione RAID duplicherebbe il lavoro. | A ogni modifica agli ingressi verificare identità, conteggi, completamenti, barriere e residui. |
+| [QK-01](https://github.com/LoreXaI/Revival-OS/blob/a2c5d4e5c591a3006f55a404384d9bc215663ac8/wiki/docs/testing/qk01.md) | Permanente · Guest ARM926 e simulazione | Replay per membro dopo la ripartizione MD e replay Ethernet separato. Il banco include NFS via scheda virtuale e un recheck rTorrent in RAM. | Verificare identità, conteggi, completamenti, barriere e residui quando cambiano gli ingressi. I tempi del NAS richiedono una calibrazione indipendente. |
 | [SIM-06](https://github.com/LoreXaI/Revival-OS/blob/ee95a8b1243a0d8f0f71a6054ba265b4a4733552/tools/kirkwood-sim/k6/HANDOFF-A6.md) | Conservata · Confronto fra simulazione ed evidenze | A 8 MiB con NFS limitato l'errore di pausa sale da 0,20 a 2,50 s. Il modello non spiega il segno del delta aggregato. | Separare cadenza, dimensione effettiva, costo del produttore e domanda concorrente. |
 | [SIM-07](https://github.com/LoreXaI/Revival-OS/blob/174b2cfd0d7ae93f27d7656d7f0de9072908ad67/tools/kirkwood-sim/qk01/calibration/README.md) | Pianificata · Interfacce di calibrazione | Nessun aggiornamento automatico dei coefficienti. K5 e le riserve indipendenti restano congelati. | Richiedere campioni separati, miglioramento predittivo verificato, regressioni su campagne passate e profilo ripristinabile. |
 | [ML-01](https://github.com/LoreXaI/Revival-OS/blob/73a727824138d6410ce479260c6f961c47977ed6/tools/kirkwood-policy/diagnosis/README.md) | Chiusa · Simulazione | 144 astensioni su 144. Vantaggio ideale in validazione 0,00132519% rispetto a C2. Conservare il criterio e i casi negativi. | Calcolare prima il vantaggio teorico. Solo un dominio nuovo con margine sufficiente giustifica altro addestramento. |
