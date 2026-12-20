@@ -55,7 +55,7 @@ Nelle due coppie complete il p95 della dashboard cresce rispettivamente di 207 e
 
 ## CPU a pari byte SMB verificati
 
-Tre coppie alternano software e CESA, tutte a READ massimo di 120 KiB. Ogni finestra offre tre GET da 16 MiB agli stessi istanti e completa 48 MiB SMB verificati. NFS ha la stessa offerta di 8 MiB/s nei sei bracci. I byte effettivi variano da 469 a 480 MiB. Il client mantiene una sola sessione SMB durante le letture del worker. PID e istante d'avvio coincidono ai due estremi di ciascuna finestra. [Dettaglio per finestra](smb-server-data/k5-cesa/matched-01.tsv)
+Tre coppie alternano software e CESA, tutte a READ massimo di 120 KiB. Ogni finestra offre tre GET da 16 MiB a +2, +22 e +42 s e completa 48 MiB SMB verificati. NFS ha la stessa offerta di 8 MiB/s nei sei bracci. I byte effettivi variano da 469 a 480 MiB. Il client mantiene una sola sessione SMB durante le letture del worker. PID e istante d'avvio coincidono ai due estremi di ciascuna finestra. [Dettaglio per finestra](smb-server-data/k5-cesa/matched-01.tsv)
 
 | Coppia | NFS effettivo, software → CESA, MiB | CPU worker, s | CPU worker per MiB SMB, ms | CPU NAS occupata, % |
 |---|---:|---:|---:|---:|
@@ -76,6 +76,6 @@ Otto GET completi da 16 MiB senza NFS, sempre a READ da 120 KiB. Per ogni provid
 | 1 | 129,49 → 41,88 | 15,13 → 4,87 |
 | 2 | 129,26 → 41,82 | 15,09 → 4,85 |
 
-La CPU per MiB nella chiamata si riduce di circa il 68% nelle due repliche. Il tempo di sistema nella finestra diagnostica include relay, controlli via SSH e guardie. L'effetto osservato della sola sonda AEAD, calcolato come CPU del banco con sonda attiva meno CPU senza sonda, varia da −310 a +1.050 ms sui quattro confronti. Questa dispersione non offre una correzione utilizzabile per il tempo all'interno di GnuTLS. Il tempo del thread resta distinto dalla CPU del worker nel confronto a pari byte.
+La CPU per MiB nella chiamata si riduce di circa il 68% nelle due repliche. La durata lato client comprende relay e verifica del worker. I tick occupati del NAS comprendono i controlli via SSH, le guardie e gli altri carichi. Nei quattro confronti fra sonda attiva e spenta, la differenza di CPU occupata sul NAS va da −310 a +1.050 ms su intervalli di durata diversa. Questa dispersione non offre una correzione utilizzabile per il tempo all'interno di GnuTLS. Il tempo del thread resta distinto dalla CPU del worker nel confronto a pari byte.
 
 Il banco qualifica il vantaggio di CESA a 120 KiB su questo TS-419P+, a RAID inattivo. Il limite di produzione rimane 8 MiB. Le letture durante manutenzione RAID, gli upload e una distribuzione con dimensione diversa richiedono una qualifica distinta.
