@@ -44,7 +44,13 @@ def offer(load):
     return None
 
 
+def is_common(row):
+    return row["step"]<=5 and row["phase"]!="F3"
+
+
 def schedule(selected):
+    if selected=="common":
+        return [r for r in schedule("R0") if is_common(r)]
     need(selected in ("R0", "ETH-H", "R1"), "unsupported selection")
     reference = plan.plan(False, selected, False)
     f1 = [r for r in reference if r[2] == "driver"]
@@ -60,7 +66,7 @@ def schedule(selected):
                     "rx-tcp-large": 128*MIB, "rx-tcp-small": 2*MIB}.get(load, 64*MIB)
             if load in LOADS and d == "TX":
                 size, mode = 768*MIB, "timed"
-        sid = f"{C}-b{step}-{phase}-{load}".lower()
+        sid = f"{C}-b{step}-{image}-{phase}-{load}".lower()
         row = dict(step=step, image=image, compare=phase, stack=stack, load=load,
                    replicate=rep, order=position, phase=phase, condition=condition,
                    session_id=sid, run_id=f"r{rep}-{position}", window_id="w1",
@@ -133,17 +139,24 @@ def metrics(load):
 def calibrate(load, rows):
     """Require every predeclared pair, no pruning, metric values in integer units."""
     expected = [r for r in schedule("R0") if r["phase"]=="AA" and r["load"]==load]
-    need(len(rows) == len(expected), "AA coverage")
+    def suspend(reason):
+        return dict(load=load,aa_sha256=sha(encode(rows)),policy_sha256=sha((HERE/"policy.json").read_bytes()),
+                    limits={},suspended=True,reason=reason)
+    if len(rows)!=len(expected):
+        return suspend("incomplete_pairs")
     for row, item in zip(rows, expected):
-        need(all(row[k]==item[k] for k in ("session_id","run_id","window_id","pair_id","stack_order"))
-             and row["eligible"] is True, "AA order or admission")
+        need(all(row[k]==item[k] for k in ("session_id","run_id","window_id","pair_id","stack_order")),
+             "AA order")
+        if row.get("eligible") is not True:
+            return suspend("ineligible_control")
     limits = {}
     for key in metrics(load):
         p = P["aa_limits"][key]
-        values = [r["metrics"][key] for r in rows]
-        resolution = [r["resolution"][key] for r in rows]
-        need(all(type(v) is int and v >= 0 for v in values)
-             and all(type(v) is int and v > 0 for v in resolution), "invalid observation")
+        values = [(r.get("metrics") or {}).get(key) for r in rows]
+        resolution = [(r.get("resolution") or {}).get(key) for r in rows]
+        if not (all(type(v) is int and v >= 0 for v in values)
+                and all(type(v) is int and v > 0 for v in resolution)):
+            return suspend("missing_or_invalid_"+key)
         diffs = [abs(a-b) for a,b in zip(values[::2], values[1::2])]
         floor = p["floor"] * (2 if key=="smb_bytes" and "two-clients" in load else 1)
         margin = max(floor, max(resolution), max(diffs))
@@ -167,7 +180,9 @@ def freeze(path, selected):
     policy = (HERE/"policy.json").read_bytes()
     (path/"policy.json").write_bytes(policy)
     decision["before_opening"]["stop_thresholds_sha256"] = sha(policy)
-    decision.update(scenario=selected, plan_sha256=sha(encode(rows)), approved=False,
+    common = schedule("common")
+    need(len(common)==284 and rows[:len(common)]==common, "prefix drift")
+    decision.update(plan_revision=2, common_sha256=sha(encode(common)), scenario=selected, plan_sha256=sha(encode(rows)), approved=False,
                     method_sha256=sha(Path(__file__).read_bytes()))
     (path/"decision.json").write_bytes(encode(decision))
     hashes = {f.name:sha(f.read_bytes()) for f in sorted(path.iterdir())}
@@ -179,7 +194,7 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     sub = cli.add_subparsers(dest="action", required=True)
     f = sub.add_parser("freeze")
-    f.add_argument("selected", choices=["R0","ETH-H","R1"])
+    f.add_argument("selected", choices=["common","R0","ETH-H","R1"])
     f.add_argument("dest", type=Path)
     c = sub.add_parser("calibrate")
     c.add_argument("load", choices=(*DRIVER,*LOADS))

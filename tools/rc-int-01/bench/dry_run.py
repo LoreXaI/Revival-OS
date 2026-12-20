@@ -53,7 +53,8 @@ def main():
         result = book.apply(event)
         m.need(not result["fit_allowed"] and result["archived"]==m.sha(files["manifest.json"]), "QK index")
         print("QK synthetic index",json.dumps(result,sort_keys=True))
-    subprocess.run([sys.executable,"-B",str(m.HERE/"test_bench.py")],check=True)
+    for suite in ("test_bench.py","test_pairs.py"):
+        subprocess.run([sys.executable,"-B",str(m.HERE/suite)],check=True)
     subprocess.run([sys.executable,"-B",str(m.HERE.parents[2]/"docs/evidence/v1.91-rc1/tools/test_monitor_smb.py")],
                    check=True)
 

@@ -16,6 +16,20 @@ def hashes(names):
     return {k:m.sha(m.encode(k)) for k in names}
 
 
+def points(start,seconds,tx=300):
+    def make(i):
+        t = start+(seconds+2)*i*o.NS-o.NS
+        sec = t//o.NS
+        mib = dict.fromkeys(o.MIB_NAMES+o.ERRORS,0)
+        mib.update(good_frames_received=250*sec,good_frames_sent=tx*sec,frames_1024_to_max_octets=200*sec)
+        return dict(clk_tck=100,cpu_ticks=[sec*k for k in (40,0,0,40,10,5,5,0)],
+                    uptime_ns=t,uptime_end_ns=t+10000000,mem_available_kib=10000,
+                    irq={"30":50*sec,"35":20*sec,"37":sec},ethernet=mib,eth_uptime_ns=t,
+                    eth_irq=50*sec,eth_send_ns=t,eth_reply_ns=t+10000000)
+    return dict(before=make(0),after=make(1),memavail_min_kib=10000,
+                dashboard=[dict(start_ns=start+i*o.NS,latency_ns=10) for i in range(0,seconds,3)])
+
+
 def closed(directory):
     ref = m.schedule("R1")
     specs = [r for r in ref if r["phase"]=="F2" and r["load"]=="SMB+two-clients+NFS8" and r["step"]==6]
@@ -42,7 +56,7 @@ def closed(directory):
                     useful_ns=60*o.NS,coverage_ns=60*o.NS,clients_detail=clients,
                     nfs_bytes=1,nfs_verified_bytes=1,source_row_sha256=m.sha(m.encode(spec)),
                     negotiated_read_bytes=8*m.MIB,read_max_bytes=8*m.MIB,
-                    dashboard=[dict(start_ns=start,latency_ns=10)])
+                    worker_peak_rss_kib=1000,**points(start,60))
         result["windows"].append(item)
         counts = dict.fromkeys(o.TCP,1)
         for proto,num in (("smb",2),("nfs",1)):
@@ -83,6 +97,53 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             m.schedule("R1B")
 
+    def test_common(self):
+        base = m.schedule("common")
+        self.assertEqual(len(base),284)
+        ids = set()
+        for selected in ("R0","ETH-H","R1"):
+            all_rows = m.schedule(selected)
+            self.assertEqual(all_rows[:284],base)
+            suffix = {tuple(r[k] for k in x.IDS) for r in all_rows[284:]}
+            self.assertFalse(suffix & ids)
+            ids |= suffix
+        for spec in (r for r in m.schedule("R1") if r["phase"] in ("proof","F3")):
+            item = dict({k:spec[k] for k in x.IDS},source_row_sha256="b"*64,
+                        integrity=True,status="success",guard_causes=[],md_state=spec["md_expected"])
+            with self.assertRaises(ValueError):
+                x.record(spec,item)
+            item["phase_receipt_sha256"]="c"*64
+            self.assertEqual(x.record(spec,item)["review_scope"],"index_only")
+
+    def test_early(self):
+        spec = next(r for r in m.schedule("common") if r["phase"]=="F1")
+        d = closed(self.path)
+        del d["selected"]
+        d.update(tcp=[],session_id=spec["session_id"],batch_id=spec["session_id"]+"-01")
+        d["source_sha256"]["plan"]=m.sha(m.encode(m.schedule("common")))
+        start=10*o.NS
+        w = dict({k:spec[k] for k in x.IDS},source_row_sha256="a"*64,integrity=True,
+                 status="success",guard_causes=[],md_state="idle",loss=[],cache_matched=True,
+                 tx_bytes=0,rx_bytes=64*m.MIB,nfs_bytes=0,nfs_verified_bytes=0,start_ns=start,
+                 end_ns=start+32*o.NS,coverage_ns=32*o.NS,useful_ns=32*o.NS,
+                 digest_expected="d"*64,digest_observed="d"*64,**points(start,32))
+        d["windows"]=[w,dict(w,run_id="r2-1",source_row_sha256="b"*64,status="interrupted",
+                            before=None,after=None,stop_reason="heartbeat-expired")]
+        files,_=x.build(d)
+        self.assertEqual(json.loads(files["manifest.json"])["plan_scope"],"common")
+        self.assertEqual(json.loads(files["windows.jsonl"].splitlines()[0])["cpu_ns"],17*o.NS)
+        for which in ("plan","single","overrun","missing","cpu","irq"):
+            z=deepcopy(d)
+            item=z["windows"][0]
+            if which=="plan": z["source_sha256"]["plan"]=m.sha(m.encode(m.schedule("R1")))
+            if which=="single": item["dashboard"]=item["dashboard"][:1]
+            if which=="overrun": item["after"]["ethernet"]["rx_overrun"]=1
+            if which=="missing": del item["before"]
+            if which=="cpu": item["cpu_ns"]=1
+            if which=="irq": item["irq"]={}
+            with self.assertRaises(ValueError,msg=which):
+                x.build(z)
+
     def test_limits(self):
         for load in (*m.DRIVER,*m.LOADS):
             rows = [r for r in m.schedule("R0") if r["phase"]=="AA" and r["load"]==load]
@@ -90,6 +151,10 @@ class Tests(unittest.TestCase):
                 r.update(eligible=True,metrics=dict.fromkeys(m.metrics(load),10**8),
                          resolution=dict.fromkeys(m.metrics(load),1))
             self.assertFalse(m.calibrate(load,rows)["suspended"])
+            self.assertTrue(m.calibrate(load,rows[:-1])["suspended"])
+            rows[0]["resolution"]["dashboard_p95_ns"]=None
+            self.assertTrue(m.calibrate(load,rows)["suspended"])
+            rows[0]["resolution"]["dashboard_p95_ns"]=1
             rows[0]["metrics"]["dashboard_p95_ns"] += 2*o.NS
             self.assertTrue(m.calibrate(load,rows)["suspended"])
             with self.assertRaises(ValueError):

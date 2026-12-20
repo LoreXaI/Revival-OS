@@ -104,6 +104,14 @@ def endpoint(point, event, vectors):
 
 def counters(a,b,rx_bytes,tx_bytes):
     need(a["irq"].keys()==b["irq"].keys() and uint(rx_bytes) and uint(tx_bytes), "endpoints")
+    for point in (a,b):
+        need(point["clk_tck"]==100 and len(point["cpu_ticks"])==8 and
+             all(map(uint,point["cpu_ticks"])) and len(point["irq"])==3 and
+             all(k.isdecimal() for k in point["irq"]) and
+             all(uint(point[k]) for k in ("uptime_ns","uptime_end_ns","mem_available_kib",
+                 "eth_send_ns","eth_reply_ns","eth_irq","eth_uptime_ns")) and
+             point["uptime_ns"]<=point["uptime_end_ns"] and point["eth_send_ns"]<=point["eth_reply_ns"]
+             and point["ethernet"].keys()==set(MIB_NAMES+ERRORS),"invalid OFF point")
     t = [y-x for x,y in zip(a["cpu_ticks"],b["cpu_ticks"],strict=True)]
     start,end = [(p["uptime_ns"]+p["uptime_end_ns"])//2 for p in (a,b)]
     eth_ns = b["eth_uptime_ns"]-a["eth_uptime_ns"]
@@ -114,7 +122,10 @@ def counters(a,b,rx_bytes,tx_bytes):
     loss = [k for k in ERRORS+["rx_discard","rx_overrun"] if e[k]]
     rx = e["good_frames_received"]
     valid_cpu = busy<=end-start
-    return optional(dict(irq=delta(a["irq"],b["irq"],a["irq"]), eth_delta=e, loss=loss,
+    vectors = delta(a["irq"],b["irq"],a["irq"])
+    return optional(dict(irq=vectors, eth_delta=e, loss=loss,
+                irq_per_rx_mib={k:v*MIB/rx_bytes for k,v in vectors.items()} if rx_bytes else None,
+                irq_per_tx_mib={k:v*MIB/tx_bytes for k,v in vectors.items()} if tx_bytes else None,
                 eth_irq=b["eth_irq"]-a["eth_irq"], eth_span_ns=eth_ns,
                 counter_start_ns=start, counter_end_ns=end,
                 counter_first_span_ns=a["uptime_end_ns"]-a["uptime_ns"],
@@ -126,6 +137,7 @@ def counters(a,b,rx_bytes,tx_bytes):
                 cpu_ns_per_tx_mib=busy*MIB//tx_bytes if tx_bytes and valid_cpu else None,
                 tx_frames_per_s=e["good_frames_sent"]*NS//eth_ns,
                 polls=None,refill_success=None,refill_failed=None,rx_descriptors=None),
+                irq_per_rx_mib="zero_denominator",irq_per_tx_mib="zero_denominator",
                 cpu_ns="tick_span_mismatch", polls="off",refill_success="off",
                 refill_failed="off",rx_descriptors="off",
                 **{k:"tick_span_mismatch" if not valid_cpu else "zero_denominator"

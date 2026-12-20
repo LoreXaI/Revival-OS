@@ -8,12 +8,13 @@ Da questa directory in un clone con gli oggetti dei rami sperimentali. Gli origi
 
 ```sh
 python3 -B dry_run.py
+python3 -B matrix.py freeze common "$D/common"
 python3 -B matrix.py freeze R0 "$D/r0"
 python3 -B matrix.py freeze ETH-H "$D/eth-h"
 python3 -B matrix.py freeze R1 "$D/r1"
 ```
 
-Congelare i tre manifest alternativi prima delle prove. Archiviarne i digest con codice, [policy.json](policy.json), configurazione effettiva, firme A/B e identità del client. Confrontare `plan.json` per macchina e `plan.tsv` per revisione. Nel TSV il campo NFS vuoto indica assenza, 0 offerta libera, 8388608 B/s offerta limitata. Gli ID comuni identificano una sola misura. La sezione storica di `decision.json` descrive unicamente il vecchio confronto. Su r4+C2+C0 il [listener H120](https://github.com/LoreXaI/Revival-OS/blob/138d4fc/docs/evidence/v1.91-rc1/smb-closure-results.md) ha raggiunto 6,133 contro 2,133 MiB/s con NFS8. Rimane da verificare il pacchetto integrato con Ethernet OFF. Nessuna finestra storica sostituisce un controllo.
+Revisione 2 del metodo. Congelare il prefisso comune e i tre manifest alternativi prima delle prove. Le prime 284 finestre coincidono byte per byte. I lotti comuni usano sempre il digest del solo `common/plan.json` in `source_sha256.plan`, senza `selected`. Il suffisso contiene l’immagine nell’ID di sessione. Richiede `selected` e digest del piano completo corrispondente. Non ripubblicare il prefisso nei lotti successivi. Archiviarne i digest con codice, [policy.json](policy.json), configurazione effettiva, firme A/B e identità del client. Confrontare `plan.json` per macchina e `plan.tsv` per revisione. Nel TSV il campo NFS vuoto indica assenza, 0 offerta libera, 8388608 B/s offerta limitata. Gli ID comuni identificano una sola misura. La sezione storica di `decision.json` descrive unicamente il vecchio confronto. Su r4+C2+C0 il [listener H120](https://github.com/LoreXaI/Revival-OS/blob/138d4fc/docs/evidence/v1.91-rc1/smb-closure-results.md) ha raggiunto 6,133 contro 2,133 MiB/s con NFS8. Rimane da verificare il pacchetto integrato con Ethernet OFF. Nessuna finestra storica sostituisce un controllo.
 
 ## Impegno minimo previsto
 
@@ -63,3 +64,9 @@ Il guardiano `389ded37` impone due risposte IRQ valide a intervallo positivo e u
 ## Scambio
 
 [exchange.py](exchange.py) impacchetta soltanto ingressi già ridotti e anonimizzati da B0 a lotto chiuso. L’esempio sintetico eseguibile è `test_bench.closed`. Eseguire `python3 -B exchange.py CLOSED.json DEST` su una destinazione nuova. Conservare sorgenti e digest dei grezzi privati fuori da Git. Verificare manualmente gli oggetti annidati prima della condivisione. Manifest SIM-06, finestre e socket hanno hash distinti, clock monotono client, uptime NAS e clock worker espliciti, null motivati e stop conservati. Le posizioni non partite restano nel manifest. Il record QK-01 stampato è un singolo indice di esclusione senza previsione appaiata. Usarlo solo dopo review del custode e verifica delle fonti. Nessun fit, selezione sulla riserva o nuova copia delle 102 finestre storiche. K5 e K6 restano congelati.
+
+### Ammissibilità e contrasti della seconda revisione
+
+Un successo A/A, F1 o F2 esige entrambi gli estremi OFF, tutti i contatori, nessuna perdita e clock congruenti. L’esportatore ricalcola CPU, IRQ, errori, overrun e denominatori da tali estremi. I valori già dichiarati devono coincidere. Richiede almeno una risposta dashboard per ogni periodo intero di 3 s, minimo una, senza distanze fra osservazioni superiori a due periodi. Errori o lacune si registrano come interruzioni con motivo esplicito, conservando gli estremi disponibili. Una calibrazione priva di coppie complete, valori validi o risoluzioni resta sospesa. Per proof e F3 l’export è solo un **indice**. Serve il digest separato `phase_receipt_sha256` della prova specifica, verificata a parte da B0 e A0. Il campo `success` indica la chiusura del tentativo. Non attesta qualifica del provider, resilienza, check o pacchetto.
+
+`python3 -B pairs.py R1 AA_LIMITS.json DIR1 DIR2 DIR3 DIR4 DIR5` confronta per un carico F1 i cinque lotti in ordine di avvio, con differenze per replica, deriva e istogrammi. Per F2 passare una sola directory per kernel e classe. Le direzioni sono ETH-H meno R0, R1 meno ETH-H o S1 meno S0 anche in ordine inverso. L’output registra differenze oltre margine e deriva. Leggerlo solo dopo verifica degli ingressi, controlli di residenza, pressione e condizioni. Un istogramma incompatibile o una deriva eccessiva invalida il confronto. Non usare il rapporto per deliberare in automatico. Gli arresti restano nel registro SIM-06 e fanno fallire l’analisi per coppie complete.
