@@ -180,6 +180,24 @@ class Snapshots(unittest.TestCase):
             with self.assertRaises(ValueError):
                 k.write(Path(tmp) / 'bad', k.bench_manifest('rx-01', k.ETH), data)
 
+    def test_published_sessions(self):
+        prior_ends = {}
+        for profile in ('pause-02', 'threshold-01', 'threshold-replicate-01', 'rx-01',
+                        'validation-01'):
+            m, tables = k.validate(k.EVIDENCE / 'k5-exchange' / profile)
+            self.assertFalse(m['fit_allowed'])
+            self.assertEqual(m['validation_only'], profile == 'validation-01')
+            for w in tables['windows']:
+                for first, last in (('start_ns', 'end_ns'), ('counter_start_ns', 'counter_end_ns'),
+                                    ('eth_first_uptime_ns', 'eth_last_uptime_ns')):
+                    if w[first] is not None:
+                        self.assertGreaterEqual(w[first], prior_ends.get(last, 0))
+                    if w[last] is not None:
+                        prior_ends[last] = w[last]
+        actual = [[w['read_actual_bytes'], (w['nfs_offer_Bps'] or 0) // k.MIB,
+                   w['replica'], w['useful_ns'] // k.NS] for w in tables['windows']]
+        self.assertEqual(actual, cases.HOLDOUT)
+
     def test_revision(self):
         packages = k.EVIDENCE / 'k5-exchange'
         _, old = k.validate(packages / 'pause-01')

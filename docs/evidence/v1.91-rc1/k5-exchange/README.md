@@ -37,6 +37,14 @@ Il [pacchetto rx-01](rx-01/manifest.json), collegato al [rapporto Ethernet](http
 
 Nessun incremento di overrun o refill falliti. L'uguaglianza dei conteggi di RX e refill tra gli estremi non misura eventuali deficit transitori. La durata del campionamento non consente di stimare percentili estremi.
 
+## Riserva prospettica
+
+[validation-01](validation-01/manifest.json) · [Rapporto Samba](https://github.com/LoreXaI/Revival-OS/blob/c682a2ec9c0e429eb563d31c1bfe7e877f58e7a2/docs/evidence/v1.91-rc1/smb-k5-holdout.md) · [Quattro finestre](https://github.com/LoreXaI/Revival-OS/blob/c682a2ec9c0e429eb563d31c1bfe7e877f58e7a2/docs/evidence/v1.91-rc1/smb-server-data/k5-physical/validation.tsv)
+
+Sessione s3 riservata alla valutazione. Le quattro finestre da 60 secondi rispettano il piano congelato. Gli intervalli applicativi, quelli dei contatori di sistema e quelli Ethernet sono disgiunti dalle sessioni precedenti nei rispettivi domini. Le otto coppie TCP e gli 80 campioni dashboard sono disponibili. Il primo caso esclude 262.144 B dal denominatore utile. In `r3-2` erano residenti 564 pagine NFS su 196.608. Questa osservazione è inclusa con `cold_start=false`.
+
+In `r3-4` la CPU cumulativa ammonta a 62,150 s. La distanza fra i punti medi delle istantanee è 62,135 s e le due letture durano 60 e 130 ms. La differenza di 15 ms resta visibile con `counter_busy_ns=62150000000`, tick originali, `cpu_ns=null` e motivo `ticks_exceed_interval`. Nella stessa finestra il contatore netdev `tx_bytes` diminuisce. Si conservano entrambi gli estremi senza attribuire la regressione a una causa specifica.
+
 ## Fixture ETH-T0
 
 [eth-t0-model-01](eth-t0-model-01/manifest.json) contiene **otto poll inventati**. La fonte è la [fixture del decodificatore](https://github.com/LoreXaI/Revival-OS/blob/35fd328f47e91cc4a025f7d33ac393b4cdebc062/docs/evidence/v1.91-rc1/tools/ethernet/eth-t0/synthetic.jsonl). Escludere questo pacchetto da taratura e stime fisiche. Il riepilogo è la somma degli otto esempi, incluso un poll a budget zero. Il budget 64 della finestra è quello nominale. Il secondo esempio conserva la scrittura dopo un esito negativo di completamento.
@@ -132,3 +140,17 @@ Gli ordinali di sessione identificano il blocco e non indicano l'ordine di esecu
 Il [lettore RX](../tools/ethernet/k5_rx.py) usa come riferimento `ethernet_sha` e identifica il protocollo con `application_protocol=ssh`. Le direzioni sono viste dal NAS. `planned_rx_bytes` e `planned_tx_bytes` identificano le quantità previste, `application_rx_bytes` e `application_tx_bytes` quelle trasferite. `transfer_ns` segue il timer interno del trasferimento, mentre gli estremi osservati delimitano l'operazione sul client. I marker del client provengono dai tempi espliciti del record di trasferimento, affiancati dalle due letture Ethernet. Le quantità SMB e NFS rimangono nulle con motivo `not_applicable`. Il valore zero di `nfs_offer_Bps` indica assenza del generatore NFS. Sulle brevi prove SSH la dashboard riporta numerosità, errori, mediana e massimo, con p95 e p99 nulli. Il flusso TCP di laboratorio SMB/NFS non è campionato su SSH.
 
 La [proiezione v1 verificata](https://github.com/LoreXaI/Revival-OS/blob/2655d80febe4cf5ee96dab98f1dac6f8235f7ab0/tools/kirkwood-sim/adapters/import_k5.py) mantiene i contatori di base e la provenienza. Per tempi e byte SSH, cache, estremi cumulativi e cronologia si consulta direttamente `windows.jsonl`. Il controllo locale ricalcola i delta dagli estremi originali. La validazione lato simulatore verifica anche le chiavi e la proiezione delle finestre.
+
+### Verifica incrociata di tutti i lotti
+
+Dalla radice del ramo Ethernet con la revisione dei lotti disponibile in Git e una directory temporanea nuova, il seguente controllo usa il [validatore indipendente](https://github.com/LoreXaI/Revival-OS/blob/5a8ebd66f9b23cf487c33c128cbf4c6cab9c24cd/tools/kirkwood-sim/adapters/bench_audit.py). Le 31 osservazioni comprendono 30 finestre riuscite e la precondizione RX fallita. La prima revisione delle pause e la fixture sintetica sono escluse.
+
+```sh
+set -eu
+OUT=$(mktemp -d)
+REV=$(git rev-parse HEAD)
+git archive 5a8ebd66f9b23cf487c33c128cbf4c6cab9c24cd:tools/kirkwood-sim | tar -xf - -C "$OUT"
+PYTHONPATH="$OUT" python3 -B -m adapters.bench_audit \
+  "$REV:pause-02" "$REV:threshold-01" "$REV:threshold-replicate-01" \
+  "$REV:rx-01" "$REV:validation-01"
+```
