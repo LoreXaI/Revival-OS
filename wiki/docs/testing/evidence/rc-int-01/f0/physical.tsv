@@ -33,3 +33,9 @@ F2	R0/S1	SMB_isolato_throughput	MiB/s_min_max	6.40–7.20	4_finestre_integre
 F2	R0/S0_vs_S1	SMB_isolato_delta_byte_ordine_01	MiB_mediana	264	osservato
 F2	R0/S0_vs_S1	SMB_isolato_delta_byte_ordine_10	MiB_mediana	240	osservato
 F2	R0/S0	SMB_isolato_deriva_pausa_massima	ns	2500071411	limite_2000000730_superato
+F0	ETH-H/S0	soccorso_RAM_TX_RX	byte_per_verso	4194304	integri
+RXFUNC	ETH-H/S0	trasferimenti_RX	finestre_integre	3	fuori_dal_confronto_prestazionale
+F1	ETH-H/S0	download_SSH	finestre_integre	3	andata
+F0	R1/S0	soccorso_RAM_TX_RX	byte_per_verso	4194304	integri
+RXFUNC	R1/S0	trasferimenti_RX	finestre_integre	3	fuori_dal_confronto_prestazionale
+F1	R1/S0	download_SSH	finestre_integre	3	andata

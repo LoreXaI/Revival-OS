@@ -60,3 +60,16 @@ Le otto finestre da 60 s hanno concluso i trasferimenti e la verifica dei prefis
 La mediana dei delta S1–S0 è +264 MiB in ordine 01 e +240 MiB in ordine 10. Il p95 dashboard cresce rispettivamente di 138 e 438 ms, entro il margine appaiato. La cadenza TX cresce oltre il margine. La pausa massima del controllo S0 scende di 2,50 s tra il primo e l’ultimo riferimento. Supera il margine di circa 2,00 s, quindi il confronto resta inconcludente ai fini della qualifica. Il guadagno osservato riguarda SMB in isolamento. Le classi con NFS, due client e upload restano sospese. La pulizia e il servizio ordinario sono stati verificati al termine.
 
 Il report del confronto, ricalcolato dalla review offline del lotto chiuso, ha SHA-256 `ecab225c91c19ac01af038e74739b6df4de6232b46e085639b12907a5d85211c`. Inventario delle fonti private `cfae1dee1faf21ad0d88eff7faabe4776ca109fec1885c72133ad227e30743cf`.
+
+## Andata ETH-H e R1 sul TS-419P+
+
+Per ETH-H e R1, l'arresto ordinato ha confermato lo smontaggio e l'arresto del RAID prima dell'estrazione dei supporti. Il recupero QNAP ha avviato QTS 4.0.1 senza USB né vassoi. La NOR è stata letta due volte prima e due volte dopo ciascun intervento. Le riletture finali coincidono con il modello di sessione e verificano U-Boot, il suo ambiente, RootFS2, l’ultimo blocco di mtd1 e la configurazione QTS acquisita prima della scrittura Revival. Entrambe le immagini hanno superato il soccorso in RAM, con 4 MiB integri in ricezione e trasmissione per immagine.
+
+Al rientro con i supporti, entrambe le sessioni hanno verificato il digest p1 S1 rev2, GPT, build ID MD, RAID1 `[UU]` inattivo, zero errori ext4, Samba S0, NFS, SSH, rTorrent, cron e dashboard. Il primo controllo R1 è partito durante l'avvio dei servizi e si è fermato. La verifica completa ha atteso root USB montata, RAID sano e monitoraggio termico pronto. [Estratto fisico](../../../wiki/docs/testing/evidence/rc-int-01/f0/physical.tsv)
+
+| Immagine | RX funzionale | F1 download SSH | SHA-256 manifest F1 |
+|---|---:|---:|---|
+| ETH-H | 3 su 3 integri | 3 su 3 integri | `ffabfb21623cbc1941ce21a9512bbeb22f432404b8ca3abe61a5d5e5444cf181` |
+| R1 | 3 su 3 integri | 3 su 3 integri | `3809007b2d287fc6c1867ca17b83a6d65f9e41cde99037c0ae28a7574ad3886c` |
+
+Il carico TCP RX ha confermato la prevalenza dei frame grandi nelle prove da 128 MiB. Le prove da 2 MiB con scritture da 64 B applicativi hanno mantenuto l’integrità, con distribuzione MAC fuori dal criterio per la classe piccola. Entrambi i riscontri sono esclusi dal confronto prestazionale. F1 ammette il download. Nel confronto di andata ETH-H e R0, gli istogrammi sono compatibili nelle tre coppie. Una coppia supera il margine del p95 dashboard di circa 6 ms e una supera quello di cadenza TX di 4 frame/s. La review congiunta ha ammesso il controllo funzionale R1. Il verdetto prestazionale richiede i passaggi di ritorno.

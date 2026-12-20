@@ -2,7 +2,7 @@
   "campaign": "RC-INT-01 v2",
   "extraction": "F0 e F2 dalle rispettive ricevute. A/A da sei coppie appaiate per classe e calibrazioni congelate, senza combinare tentativi e retry. Forma MAC valutata sui contatori aggregati. Le differenze riportate sono massimi interni alle coppie.",
   "file_hashes": {
-    "physical.tsv": "19d210251a3cb4e6b207e84d245e22538becadc02b3411608d3c1fd952404d61"
+    "physical.tsv": "28f3a1de411218ccaa0d606e8a2131fd079ba275583eca7942f5901d16692768"
   },
   "fit_allowed": false,
   "integration_commit": "8749da7f210011050a734c7de2965ce50638701d",
@@ -12,7 +12,8 @@
     "Il lotto di ripetizione resta distinto dal primo tentativo interrotto.",
     "Gli originali e i dati con identità del banco sono nell’archivio privato.",
     "F2 diagnostica con sonde attive. Nessuna misura di prestazione o adozione.",
-    "F2 isolato a sonde spente, provider ignoto per finestra. Deriva S0 oltre margine, qualifica aperta. Altre classi sospese dopo A/A."
+    "F2 isolato a sonde spente, provider ignoto per finestra. Deriva S0 oltre margine, qualifica aperta. Altre classi sospese dopo A/A.",
+    "ETH-H e R1, solo andata. RXFUNC verifica integrità e copertura senza concorrere al verdetto prestazionale."
   ],
   "source": "TS-419P+",
   "source_kind": "physical",
@@ -26,13 +27,16 @@
     "aa_small_retry": "ecdb8f605b5a2ce063890026469eafbf3f13dea3b280b0b995230b377aee6ace",
     "aa_upload_initial": "ee2cdf66c3c7b1593a41c972467be71e2e67dc0004590aaf0bbc746ec89fe096",
     "aa_upload_retry": "5f0cf77b1bd669455ee4622c62f741a90ade370ded08c6e967c51abc908b4bfc",
+    "eth_h_first_f1": "ffabfb21623cbc1941ce21a9512bbeb22f432404b8ca3abe61a5d5e5444cf181",
+    "eth_h_forward_review": "8b6bc28f2b82e60abf518fa13b136923463c0296f5a4424df9cd1a229e2a21ef",
     "f2_provider": "1307dfecaeac7ac0a3dd1d9876afb70a403547e29e65c74dbe89efabb563f1f4",
     "g2": "8a8b70a947258159e8c1fc29966aae8facc1d353de6f6399cdb219f343618ac0",
     "r0_ram_receipt": "b63f8bbde3950a6e2cbd2c452ad7818c018f383f261e410dd6e9183ff169b613",
+    "r1_f1": "3809007b2d287fc6c1867ca17b83a6d65f9e41cde99037c0ae28a7574ad3886c",
     "samba_aa_r0": "5a56f5163b66186ab608e2bf583653d8cf323ab610c411b7a27cfcab3f2b6654",
     "samba_f2_isolated_inventory": "cfae1dee1faf21ad0d88eff7faabe4776ca109fec1885c72133ad227e30743cf",
     "samba_f2_pair_review": "ecab225c91c19ac01af038e74739b6df4de6232b46e085639b12907a5d85211c"
   },
-  "stage": "F0, six driver A/A classes on R0, F2 provider diagnostics and isolated F2 comparison",
+  "stage": "F0, R0 driver A/A, R0 F2 and first F0/RXFUNC/F1 on ETH-H and R1",
   "verification": "sha256sum physical.tsv e confronto con file_hashes"
 }
