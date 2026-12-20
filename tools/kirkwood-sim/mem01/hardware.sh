@@ -33,3 +33,5 @@ python3 -B assembly.py "$out/objects" "$out/side" "$build" "$out/build/cross" "$
 cmp "$out/assembly.tsv" results/assembly.tsv
 python3 -B -m frag.diff "$linux" > "$out/frag.json"
 cmp "$out/frag.json" frag/diff.json
+python3 -B paths.py "$out/objects" "$out/side" "$build" "$out/build/cross" "$out/paths.tsv"
+cmp "$out/paths.tsv" results/paths.tsv
