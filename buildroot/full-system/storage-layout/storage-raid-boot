@@ -305,13 +305,14 @@ arm_services() {
     recovery_arm "$proof"
     publish "$runtime/services" "$services"
     publish "$status" services
-    resume_services
+    # Let the clients pass reopen the power lock shared. Media and aMule
+    # acquire their own shared locks and cannot run under our exclusive one.
 }
 
 # The init scripts read their own autostart settings. Keep only the ones
 # still waiting and reuse the per-service retry budget after an actual error.
 resume_services() {
-    local service remaining='' failed=no proof guard=/usr/lib/revival/storage-protection.sh
+    local library service remaining='' failed=no proof guard=/usr/lib/revival/storage-protection.sh
     local protect_p2p=0 protect_index=0 mounted=/run/revival-raid-write.owner
     . /usr/lib/revival/service-recovery.sh
     [ "$volume" = primary ] || mounted=/run/revival-volume-owner-$volume
@@ -330,14 +331,26 @@ resume_services() {
             S52revival-smb|S53revival-nfs) paused=0 ;;
             S53revival-rtorrent|S54revival-amule) paused=$protect_p2p ;;
             S54revival-media)
-                [ -x /usr/sbin/revival-media ] &&
-                    [ "$(/usr/sbin/revival-media volume-root)" = "$target" ] || continue
-                paused=$protect_index ;;
+                [ -x /etc/init.d/S54revival-media ] || continue
+                paused=1
+                if library=$(/usr/sbin/revival-media volume-root 5>&- 6>&-); then
+                    [ "$library" = "$target" ] || continue
+                    if [ "$protect_index" = 0 ]; then
+                        if /usr/sbin/revival-media resume-volume "$target" 5>&- 6>&-; then
+                            continue
+                        else
+                            # Lock contention defers this service without spending a retry.
+                            [ "$?" = 75 ] || failed=yes
+                        fi
+                    fi
+                else
+                    failed=yes
+                fi ;;
             *) blocked service_failed ;;
         esac
         [ -x "/etc/init.d/$service" ] || continue
         if [ "$paused" = 0 ]; then
-            if "/etc/init.d/$service" start 6>&-; then continue; fi
+            if "/etc/init.d/$service" start 5>&- 6>&-; then continue; fi
             failed=yes
         fi
         remaining="${remaining:+$remaining }$service"
@@ -417,7 +430,10 @@ main() {
     esac
     if [ "$action" = clients ]; then
         exec 6>/run/revival-storage-layout-power.lock
-        flock -n 6 || return 0
+        flock -sn 6 || return 0
+        [ -f "$runtime/services" ] || return 0
+        exec 5>"$runtime/clients.lock"
+        flock -n 5 && [ -f "$runtime/services" ] || return 0
         resume_services
         return
     fi
