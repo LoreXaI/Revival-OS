@@ -51,3 +51,23 @@ python3 -B tools/rc-int-01/qualification/public/check.py "$d/arm926.json"
 ~~~
 
 Alla revisione congiunta A e B allegheranno i lotti fisici separati e il verdetto. Il trasferimento dei risultati consolidati nell'indice Collaudi della wiki principale spetta ai responsabili dell'integrazione autorizzata.
+
+## Review indipendente successiva a G2
+
+**Sperimentale, solo host.** Per riprodurre la revisione congelata usare `8749da7`. Le immagini e i risultati G2 sopra restano associati a quel commit. Le [prove della review](evidence/rc-int-01/review-01/host.json) e il [digest](evidence/rc-int-01/review-01/SHA256SUMS.txt) riguardano il solo ramo di revisione.
+
+- Un cron completo poteva convivere con un servizio SysV assente. Ora l'audit dei profili richiesti controlla anche S43, S44, S46 e S54. Media rimane opzionale nei profili privi del pacchetto.
+- Il selettore S1 controllava i digest elencati ma accettava anche un sottoinsieme corretto. Ora richiede tutte le otto voci distinte. La verifica di completezza integra quella del contenuto. Verificare anche la selezione S0/S1 e il ritorno con i file reali prima di adottarla.
+- Il rientro tardivo dei servizi conservava un lock esclusivo incompatibile con il lock condiviso chiesto da Media. Ora S58 riprende la lista nella fase clienti, con protezione condivisa e serializzazione per volume. Una sonda fallita consuma un tentativo. Un lock di gestione Media occupato conserva il lavoro senza consumare un tentativo. Il nuovo comando e il chiamante devono essere distribuiti insieme. Verificare su guest più servizi, proprietà del volume, spegnimento e ripristino prima di una prova fisica.
+- Il prototipo MISSED resta fuori dalla serie kernel. In due giri con una sola accettazione NAPI, il riarmo subordinato al completamento passa da due scritture a una. Restano da verificare IRQ reali, arresto, NETPOLL e ripresa sotto pressione. Nessuna inferenza sulle prestazioni del silicio.
+
+Dalla radice del ramo, con sorgenti Buildroot e Linux già disponibili e gli oggetti Git Ethernet storici
+
+```sh
+python3 -B buildroot/full-system/workload/test-launch.py "$BUILDROOT"
+python3 -B buildroot/full-system/samba-s1/test-manifest.py
+python3 -B buildroot/full-system/storage-layout/test-raid-media.py
+python3 -B tools/rc-int-01/ethernet/review/missed.py "$LINUX" --repo "$PWD"
+```
+
+Per il rientro usare la serie e le immagini originali G2. Conservare separatamente i nuovi artefatti. La procedura di rollback alla root r4 ripristina anche la sua tabella cron ridotta.

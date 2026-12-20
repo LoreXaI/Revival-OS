@@ -1,0 +1,14 @@
+{
+  "campaign": "RC-INT-01 independent review 01",
+  "source_kind": "offline_host",
+  "base": "8749da7f210011050a734c7de2965ce50638701d",
+  "fit_allowed": false,
+  "hardware_qualification": false,
+  "results": [
+    {"commit":"1a2dc01","test":"workload/test-launch.py","fixture":"Buildroot 2025.02.20 host","before":"missing S43 accepted with complete crontab","after":"PASS including S43 S44 S46 S54 individual omission and optional Media absent"},
+    {"commit":"f55fe48","test":"samba-s1/test-manifest.py","fixture":"synthetic inputs","before_failures":12,"after_failures":0,"cases":15,"after_host_busybox_pass":15},
+    {"commit":"975fe40","test":"ethernet/review/missed.py","fixture":"C2 host extracts 6.12.119","cases":4,"accepted_per_case":1,"attempted_per_case":2,"original_rearms":2,"guarded_rearms":1,"late_rx_serviced":true,"physical_interrupts":false},
+    {"commit":"5b3b630","test":"storage-layout/test-raid-media.py","fixture":"isolated files, real flock, stub startup","after":"PASS probe failure, busy, resume and different volume. Existing services() P2P subset passed."}
+  ],
+  "limits":["no new guest or hardware run","no requalification of private root images","no automatic promotion"]
+}
