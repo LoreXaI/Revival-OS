@@ -52,3 +52,17 @@ Il terzo lotto ha completato il piano dopo l'arresto della prima sessione. Il te
 | 3 | 1,063 → 2,484 | 22,767 → 23,367 | 9,300 → 2,000 |
 
 Nelle due coppie complete il p95 della dashboard cresce rispettivamente di 207 e 261 ms. Il braccio software della seconda coppia consegna 24.821.760 B verificati fino al timeout a 29,896 s. Il suo throughput in tabella usa la finestra pianificata. Il vantaggio di CESA a READ invariato si ripete in entrambe le coppie complete. I tre controlli software a 128 KiB hanno consegnato fra 16.384.000 e 55.967.744 B di prefisso prima del timeout. L'esito conferma la dipendenza dal provider in questo banco e documenta la contesa residua con NFS libero.
+
+## CPU a pari byte SMB verificati
+
+Tre coppie alternano software e CESA, tutte a READ massimo di 120 KiB. Ogni finestra offre tre GET da 16 MiB agli stessi istanti e completa 48 MiB SMB verificati. NFS ha la stessa offerta di 8 MiB/s nei sei bracci. I byte effettivi variano da 469 a 480 MiB. Il client mantiene una sola sessione SMB durante le letture del worker. PID e istante d'avvio coincidono ai due estremi di ciascuna finestra. [Dettaglio per finestra](smb-server-data/k5-cesa/matched-01.tsv)
+
+| Coppia | NFS effettivo, software → CESA, MiB | CPU worker, s | CPU worker per MiB SMB, ms | CPU NAS occupata, % |
+|---|---:|---:|---:|---:|
+| 1 | 480 → 475 | 7,05 → 3,09 | 146,9 → 64,4 | 81,89 → 74,53 |
+| 2 | 475 → 469 | 7,09 → 3,08 | 147,7 → 64,2 | 80,76 → 73,90 |
+| 3 | 475 → 474 | 7,00 → 3,14 | 145,8 → 65,4 | 79,59 → 74,84 |
+
+Il tempo CPU del worker per MiB cala fra il 55,1% e il 56,6%. Il valore mediano passa da 146,9 a 64,4 ms/MiB. Il minor costo del worker è misurato sugli stessi 48 MiB. La CPU totale occupata scende di 4,75–7,37 punti percentuali con 1–6 MiB NFS effettivi in meno. Quest'ultimo confronto riguarda pari domanda offerta, con il lavoro totale verificato indicato per ciascun braccio.
+
+I fault minori del worker passano da 2.223–3.461 a 11.917–11.956. I fault maggiori sono zero. L'RSS osservato a fine misura scende da 16.816–23.020 a 12.876–13.268 KiB. Le letture RSS sono puntuali. Gli intervalli fra i GET includono le attese imposte dal banco. Il TSV conserva anche la pausa massima interna al singolo GET.
