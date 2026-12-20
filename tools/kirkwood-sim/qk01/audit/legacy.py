@@ -15,13 +15,18 @@ from guest import make_state, seed_dtb
 
 REPO = QK.parents[2]
 RUNNERS = {
-    "md": ("buildroot/full-system/storage-layout/test-raid-personalities-qemu.py", "root_md", 1),
-    "services": ("buildroot/full-system/test-data-write-services-qemu.py", "root", 4),
+    "md": ("buildroot/full-system/storage-layout/test-raid-personalities-qemu.py", "root_md",
+           ("PASS passive status,",)),
+    "services": ("buildroot/full-system/test-data-write-services-qemu.py", "root",
+                 ("PASS NFS inspection distinguishes", "PASS independent policies,",
+                  "PASS NFS autostart changes", "PASS live SMB/NFS status",
+                  "PASS root partition SHA-256 unchanged")),
 }
 
 
 def run(profile, paths, manifest):
-    runner, root, count = RUNNERS[profile]
+    runner, root, checks = RUNNERS[profile]
+    count = len(checks)
     digest = manifest["runner_sha256"][runner]
     with tempfile.TemporaryDirectory(prefix="qk-legacy-") as name:
         work = Path(name)
@@ -44,7 +49,8 @@ def run(profile, paths, manifest):
         frames = re.findall(r'File "[^"]*/([\w.-]+\.py)", line (\d+)', result.stderr)
     if sha(paths[root]) != manifest["sha256"][root] or work.exists():
         raise ValueError(f"{profile} base or cleanup")
-    if result.returncode or len(passed) != count:
+    if (result.returncode or len(passed) != count
+            or any(sum(row.startswith(prefix) for row in passed) != 1 for prefix in checks)):
         raise ValueError(f"{profile} rc={result.returncode} checks={len(passed)}/{count} {frames}")
     return dict(runner=runner, runner_sha256=digest, root=root, base_unchanged=True, checks=passed,
                 accounts=False, access=False, status_fixture=profile == "services",
