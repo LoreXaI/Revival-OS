@@ -4,6 +4,8 @@
 
 Sul Kirkwood il lavoro di rete può ritardare la consegna di una lettura già terminata dal disco. Il laboratorio riproduce sul PC una porta Ethernet, il percorso PCIe del Marvell 7042 con due porte attive e la domanda CPU di un produttore. Il SATA integrato rimane inattivo come nella [configurazione r4](sata-mv.md).
 
+Per passare da questi scenari sintetici alle richieste prodotte da Linux MD consultare [QEMU e Kirkwood](qk01.md).
+
 ## Fase 5 · la lettura delle cause cambia il risultato
 
 Il modello precedente applicava gli effetti del poll all'ingresso. Il nuovo fa avanzare il tempo durante recupero TX, RX e refill e distingue la lettura MAIN dalla successiva scrittura di riarmo. Un interrupt SATA può sospendere il poll. Un arrivo Ethernet a linea mascherata resta nel registro finché il driver raccoglie la causa.

@@ -1,0 +1,31 @@
+{
+  "attachments": {
+    "comparison.json": "72143a76a5465223e180f97824474c698fceaafb4bea8bdc2fb9e24fc3a40886",
+    "external.json": "cb4be7fcc719d8f1d3813d04f44578a23daeb9f1dd48546e51827c5d2470e8c3",
+    "faults.json": "bae33839474016fe1ffeaa0d3b4090a3d7917e663b7ac05b04bbc870eb6b8e4c",
+    "files.json": "35f1157429dcb94712fc0c5e731bb49d858b56c7ae72358410b135e06cb32d5d",
+    "independent.json": "ba81fd09cf923ffb19774a855e3d1a5870e200961eaa8ca3bea5ebc4bf6e3af8",
+    "raw.sha256.txt": "088b0b9fd7e28d17e35ec084dfa57493b058f8874e52b5f10817e83f829d67b0",
+    "report.json": "48dfc91c6eb4086a1f3a3db21f918f1b37cdd4537d69f4dae8f47f86f09d6559"
+  },
+  "campaign": "QK-01",
+  "fit_allowed": false,
+  "limits": "Raw captures and images held separately. No NAS timing validation.",
+  "reproduce": [
+    "python3 -B report.py evidence",
+    "python3 -B audit/export_wiki.py NEW_DIR"
+  ],
+  "scope": "ARM926 virtual members, H0 model, retrospective physical comparison only",
+  "sources": {
+    "capture": "4aa6ddcabd413523ff2b713011ee3bddb0f909bd",
+    "folder": "tools/kirkwood-sim/qk01",
+    "independent": "audit/independent.json",
+    "inventory": "files.json",
+    "legacy_check": "7df0657c1bd10c599ca8cd6da76fd75ac9aadfe5",
+    "raw": "raw.sha256.txt"
+  },
+  "topic": "qk01",
+  "transform": "Byte copies of receipts, renamed raw inventory for offline text readers",
+  "units": "bytes, 512-byte sectors, host ns and model ns in distinct domains",
+  "version": "v1"
+}

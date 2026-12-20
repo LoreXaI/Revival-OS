@@ -28,6 +28,8 @@ Solo TS-419P+. Questo ramo aggiunge adattatori al banco ufficiale ARM926 e al si
 
 Dalla radice di questo ramo entrare in `tools/kirkwood-sim/qk01`. Linux x86-64, Python 3.12 con librerie del banco per i boot, Git, e2fsprogs con debugfs e mkfs.ext4, strumenti GPT richiesti dal runner di rilascio, QEMU system ARM con usernet, SCSI e backend NBD, dtc e smbclient. Usare l'ambiente e la gerarchia di file fidati descritti in [inputs.json](inputs.json) sotto la directory privata LAB. Verificare che il wrapper QEMU trovi le proprie librerie. I percorsi di uscita sono nuovi, assoluti ed esterni al repository. Una pipeline serializza i guest. Riservare lo spazio per il disco di sistema, lo stato, gli snapshot e fino a tre membri. Eseguire fuori dalle finestre fisiche.
 
+Per il client Samba verificare anche la [compatibilità delle librerie host](audit/README.md#riprodurre-il-client-del-banco) prima dei boot.
+
 ```sh
 set -eu
 umask 077
@@ -67,7 +69,7 @@ python3 -B -m calibration catalog "$K6" > "$OUT/catalog.json"
 "$PY" -B report.py "$OUT/reduced" --build-from "$OUT"
 ```
 
-Le ultime verifiche richiedono anche l'archivio privato K6 e gli oggetti Git elencati in [audit](audit/README.md). Per rigenerare K6 seguire il [protocollo K6](../k6/README.md) nel suo checkout fissato, con la versione Python di riferimento. Per la pagina wiki eseguire `PYTHON=/percorso/venv-mkdocs/bin/python bash wiki.sh "$OUT/doc"`. L'overlay viene applicato solo a una copia temporanea. Sono prodotti i siti online e offline in modalità rigorosa, senza pubblicare altri rami.
+Le ultime verifiche richiedono anche l'archivio privato K6 e gli oggetti Git elencati in [audit](audit/README.md). Per rigenerare K6 seguire il [protocollo K6](../k6/README.md) nel suo checkout fissato, con la versione Python di riferimento. Per la pagina wiki eseguire `PYTHON=/percorso/venv-mkdocs/bin/python bash wiki.sh "$OUT/doc"`. La sorgente è la wiki tematica del ramo. Sono prodotti i siti online e offline in modalità rigorosa, senza pubblicare altri rami.
 
 Per ogni finestra mista il processo del GET registra l'inizio del lettore e la ricezione della risposta corta. L'orchestratore racchiude una lettura di uptime del guest tra due tick monotoni host. L'intero intervallo host deve cadere nel GET e il campione guest deve risultare strettamente interno all'esecuzione del generatore NFS. Una prova ambigua viene esclusa. Questo verifica la sovrapposizione delle attività dei client alla risoluzione disponibile, senza convertire fra clock o attribuire i pacchetti ai dischi.
 
@@ -97,3 +99,7 @@ Per ogni finestra mista il processo del GET registra l'inizio del lettore e la r
 Il client NFS interno permette l'uso del mount ufficiale con identità locale e root squash. Si registrano tick del generatore e figli attesi, non la CPU totale NFS del kernel. La finestra mista apre prima il file SMB e rilascia il GET dopo l'avvio del client NFS. Questo dimostra concorrenza dei client, senza assumere simultaneità di pacchetti o di singole richieste al disco. La modalità limitata introduce una pausa fra blocchi, senza garantire 8 MiB/s effettivi. Per spostare il client sarebbe possibile collegare un secondo guest su segmento virtuale privato senza routing, con identità ammessa, RPC, mountd e nfsd raggiungibili. Il singolo inoltro TCP 445 corrente non basta. Servirebbe ripetere l'integrità e misurare il carico dell'altro generatore.
 
 Una sonda di tracepoint richiederebbe una variante del kernel perché FTRACE è disabilitato. NBD preserva l'immagine e rileva operazioni per membro anche senza CONFIG_BLK_DEV_NBD nel guest. Un plugin TCG avrebbe introduzione e costi diversi senza fornire direttamente i legami fra richieste di servizio e journal. Per discriminare il limite, confrontare in futuro a parità di scenario un kernel diagnostico con eventi di blocco all'ingresso e all'uscita MD, misurando la perturbazione contro sonda spenta, split, merge e profondità prima del backend. Finché mancano questi dati il mapping logico resta fuori dominio.
+
+## Consultazione tematica
+
+[Consultare il ponte e le prove](../../../wiki/docs/testing/qk01.md). Per rigenerare gli allegati da questa directory eseguire `python3 -B audit/export_wiki.py "$OUT/estratto"` e confrontare con `diff -r ../../../wiki/docs/testing/evidence/qk01/v1 "$OUT/estratto"`. Il controllo della wiki apre gli allegati direttamente dagli HTML e valida inventario e digest. Le immagini del laboratorio e i grezzi privati [censiti per digest](audit/captures.sha256) servono solo per la verifica integrale della cattura o per nuovi avvii. Ogni nuova campagna riceve una versione separata.

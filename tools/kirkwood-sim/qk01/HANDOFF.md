@@ -27,3 +27,13 @@ A e B dovranno fissare commit, manifest, ABI e configurazione realmente accesi. 
 | H1, RAID6, streaming e P2P | Nessuna previsione qualificata | Campagne dedicate e riserve indipendenti |
 
 Per tutte le righe mancano un confronto controfattuale validato e una misura compatibile della deriva. La prova QK-01B muove il generatore esterno. Il kernel guest non reagisce alle decisioni del simulatore.
+
+## Conservazione della conoscenza
+
+La pagina [QEMU e Kirkwood](../../../wiki/docs/testing/qk01.md) e i suoi allegati appartengono alla wiki tematica di questo ramo. Alla promozione o prima del ritiro, il responsabile dell'integrazione trasferirà i risultati durevoli sotto Collaudi nella wiki di main, collegandoli al simulatore e ai flussi di verifica delle candidate. Conservare separatamente condizioni, correzioni, limiti e riscontri negativi della base r4. La futura replica della candidata richiede un nuovo manifesto.
+
+## Ultimo scambio fisico ricevuto
+
+B ha comunicato la [chiusura Samba](https://github.com/LoreXaI/Revival-OS/blob/138d4fc84636ec1a53ae347e3f36a475d4835ae0/docs/evidence/v1.91-rc1/smb-closure-results.md). A ha verificato la punta remota, il documento e i digest di 52 file relativi ai 26 manifest di `tools/smb-datapath/{closure,p1}/sim06`, poi ha confermato a B. [Ricevuta](audit/closure.json). Per ripetere su repository contenente entrambi i commit Samba, eseguire `python3 -B audit/closure.py | diff -u audit/closure.json -` da qk01. Il sottoalbero dei dodici lotti precedenti è invariato. Si contano 100 esiti positivi, due interruzioni e 153 record TCP. Nessun aggiornamento K5/K6, nessun fit.
+
+Per READ da 8 MiB e NFS offerto a 8 MiB/s i confronti H32/H120 misurano il profilo richiesto. Solo la diagnostica separata dimostra CESA nei due messaggi di dati. Nei confronti mantenere provider nullo. Non attribuire a P1 un risparmio CPU generalizzabile dalle differenze a ritmo pareggiato. Nel dominio NFS libero a 120 KiB verificare individualmente la progressione dei due servizi, anche quando il totale varia poco. Vincolo per la futura review SCHED-01. Questa acquisizione rimane esterna alla verifica temporale del banco.
