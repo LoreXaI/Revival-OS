@@ -24,6 +24,10 @@ MARGINS = {
     "file_pause_ns": 1_000_000_000,
     "peak_rss_kib": 4096,
 }
+FIXED = {
+    "closure-fixed-48": ((2, 22, 42), 16, ("SC", "CS")),
+    "closure-fixed-49": ((2,), 49, ("CS",)),
+}
 
 
 def block(offer, session, trials):
@@ -57,5 +61,20 @@ def plans():
     return result
 
 
+def fixed_plans():
+    result = {}
+    for name, (offsets, size, orders) in FIXED.items():
+        rows = []
+        for pair, order in enumerate(orders, 1):
+            for arm in order:
+                kib, provider, tx = CONFIGURATIONS[arm]
+                rows.append(dict(arm=arm, cap=kib*1024, provider=provider, tx=tx, offer=8,
+                                 pair=pair, block=1, stage="fixed", comparison="C-S", observed=True,
+                                 get_offsets_s=list(offsets), get_bytes=size*MIB,
+                                 planned_bytes=len(offsets)*size*MIB, seconds=SECONDS))
+        result[name] = rows
+    return result
+
+
 if __name__ == "__main__":
-    print(json.dumps({"base": BASE, "margins": MARGINS, "blocks": plans()}, indent=2))
+    print(json.dumps({"base": BASE, "margins": MARGINS, "blocks": plans(), "fixed": fixed_plans()}, indent=2))
