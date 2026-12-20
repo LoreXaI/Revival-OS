@@ -152,3 +152,31 @@ Zero fault maggiori del worker. Nei bracci AF_ALG tutti i 410, 411, 105, 137 e 4
 La [sonda dei singoli siti](../../../tools/smb-datapath/memory-8m/sites.md) distingue in ogni chiamata le due allocazioni iniziali, le copie dei vettori, la crescita, la funzione contigua, la ridistribuzione e i due rilasci. Il [controllo ARM926](../../../tools/smb-datapath/memory-8m/verify-sites.sh) ha verificato 42 eventi su 42 in due risposte piene e un residuo, usando la GnuTLS privata e la libreria Samba della r4. Il confronto con e senza sonda conserva il codice di ritorno e errno, la verifica contro il riferimento e i test di apertura e rifiuto. Sorgente `sites.c` SHA-256 `02ec1d7a5cd5e293811bb4d4ae1f93e2579faea7a698127ddae45dd27d628dd1`, DSO `b6b6cb3d5565cc6e0700c9d5080d9040c2a7ec8f15a4d68d5f5e27b8b94dab82`.
 
 I campioni mincore coprono il temporaneo iniziale di M byte dopo l'allocazione, poi dopo le prime scritture visibili a offset 0, 64 e 80 B. Per una risposta piena le tre lunghezze sono 64, 16 e 122.880 B. Dopo la crescita il temporaneo misura 122.976 B. I controlli registrano separatamente l'offset di pagina della sorgente, del temporaneo iniziale e di quello cresciuto. I riscontri di residenza si riferiscono a pagine intere, comprese quelle di bordo. Il primo store dell'allocatore o del kernel e l'esatta pagina del fault restano ignoti. Un indirizzo virtuale usato di nuovo non dimostra il riuso della stessa memoria fisica.
+
+### GET singoli da 120 KiB a passo 2 s
+
+[Controllo senza sonda dei siti](../../../tools/smb-datapath/qualification-8m/sim06/pace-2s-basic-1pair-01/windows.jsonl) e [controllo strumentato](../../../tools/smb-datapath/qualification-8m/sim06/pace-2s-sites-1pair-01/windows.jsonl). Un GET con una sola risposta dati ogni 2 s da +2 a +58 s sullo stesso worker. Ciascun braccio completa 29 GET, con 3.563.520 B verificati e NFS offerto a 8 MiB/s. La traccia del provider AF_ALG rimane attiva in entrambi i confronti. In assenza della sonda dei siti lo scarto assoluto fra i 28 intervalli di invio appaiati ha mediana 12,89 ms e massimo 30,73 ms. Con la sonda si osservano 12,57 e 34,42 ms. Il banco pareggia le scadenze dei GET, lasciando al client la sottomissione effettiva dei READ.
+
+| Profilo e sonda dei siti | Fault minori worker | CPU worker, ms | CPU thread TX, ms | Mediana submit → completamento READ, ms | NFS MiB |
+|---|---:|---:|---:|---:|---:|
+| Software OFF | 871 | 610 | — | 45,835 | 472 |
+| AF_ALG OFF | 924 | 390 | — | 21,357 | 470 |
+| Software ON | 864 | 630 | 458,11 | 44,439 | 475 |
+| AF_ALG ON | 922 | 390 | 150,38 | 27,891 | 468 |
+
+**Il maggior numero di fault si concentra durante la copia dei dati nel temporaneo GnuTLS in entrambi i bracci.** Si contano, per ciascun braccio ON, 785 fault nel tratto della memcpy di 122.880 B e 29 durante l'allocazione iniziale del messaggio. Con AF_ALG si aggiungono 60 fault nella prima chiamata contigua e zero nelle altre. I restanti siti, compresa la crescita per il tag, riportano zero. Su 58 risposte i 812 eventi osservati coincidono con i 14 previsti per chiamata. Il thread TX conta quindi 814 e 874 fault, interamente conciliati coi siti. La differenza fra i totali worker e le chiamate sul thread include anche lavoro esterno e concorrente. Nessun fault maggiore del worker o del thread. Nessun fault nelle misure a vuoto. Il confronto ON meno OFF sul worker vale −7 e −2 fault, +20 e 0 ms di CPU. Il singolo confronto per braccio non separa il costo della sonda dalla variazione fra esecuzioni.
+
+Per ogni braccio sono state osservate 87 richieste all'allocatore, 58 rilasci e 7.133.072 B richiesti cumulativamente. Il temporaneo di raccolta cresce sul posto in tutte le risposte. Il picco logico dei due store è 123.008 B. Le copie di raccolta e ridistribuzione totalizzano 7.131.680 B per braccio, escluse le copie più piccole di AAD e tag.
+
+Nel registro privato ciascun braccio presenta un solo offset di pagina per sorgente, temporaneo iniziale e temporaneo cresciuto. Le tre basi virtuali corrispondono ciascuna a quella della risposta precedente in 28 confronti su 28. Gli offset puntuali restano esclusi dall'esportazione. Il riscontro di residenza è identico nei due bracci.
+
+| Risposta per braccio | Sorgente residente | Temporaneo appena allocato | Dopo 64 + 16 B di header | Dopo 122.880 B di dati | Dopo la crescita | Minflt nella copia dati |
+|---|---:|---:|---:|---:|---:|---:|
+| Prima | 31/31 | 2/31 | 2/31 | 31/31 | 31/31 | 29 |
+| Successive 28 | 31/31 | 4/31 | 4/31 | 31/31 | 31/31 | 27 ciascuna |
+
+Il contatore della copia e l'aumento della residenza coincidono numericamente in 58 risposte su 58. Il medesimo indirizzo virtuale non ha mantenuto tutte le pagine residenti fra i GET. Il riscontro non distingue rilascio del mapping, restituzione di pagine all'allocatore o altri meccanismi fra due chiamate. Il buffer sorgente in tabella è la iovec utente di Samba, distinta dalla cache file del kernel. Nessuna deduzione della residenza della fixture SMB dai settori dell'array.
+
+### Confronto continuo con la sonda dei siti
+
+Nel [primo tentativo](../../../tools/smb-datapath/qualification-8m/sim06/b1-sites-01/windows.jsonl) il riduttore richiedeva erroneamente la coda da 65.616 B all'ultima posizione. La risposta di coda compare alla posizione 135 su 137. Le lunghezze sul relay e quelle osservate coincidevano, il digest era valido. Il tentativo interrotto rimane escluso. Il [controllo successivo](../../../tools/smb-datapath/memory-8m/sites_continuous.py) esige ancora esattamente 136 risposte da 122.960 B e una da 65.616 B, con la stessa distribuzione sul relay. Conserva l'ordine reale delle chiamate senza dedurne gli offset del file.
