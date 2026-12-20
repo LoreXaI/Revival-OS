@@ -1,0 +1,89 @@
+{
+  "cases": [
+    {
+      "name": "smb-software",
+      "optimum": [
+        64,
+        64,
+        64
+      ],
+      "optimum_ties": 336,
+      "oracle_vs_c2": 0.0,
+      "oracle_vs_static": 0.0,
+      "static_gain": 0.0,
+      "static_invalid": [],
+      "valid": 384
+    },
+    {
+      "name": "smb-cesa",
+      "optimum": [
+        64,
+        64,
+        64
+      ],
+      "optimum_ties": 336,
+      "oracle_vs_c2": 0.0,
+      "oracle_vs_static": 0.0,
+      "static_gain": 0.0,
+      "static_invalid": [],
+      "valid": 384
+    },
+    {
+      "name": "rtorrent",
+      "optimum": [
+        128,
+        64,
+        64
+      ],
+      "optimum_ties": 3,
+      "oracle_vs_c2": 1.4338543388509175,
+      "oracle_vs_static": 1.4338543388509175,
+      "static_gain": 0.0,
+      "static_invalid": [],
+      "valid": 231
+    },
+    {
+      "name": "amule",
+      "optimum": [
+        64,
+        64,
+        64
+      ],
+      "optimum_ties": 12,
+      "oracle_vs_c2": 0.0,
+      "oracle_vs_static": 0.0,
+      "static_gain": 0.0,
+      "static_invalid": [],
+      "valid": 232
+    },
+    {
+      "name": "transition",
+      "optimum": [
+        128,
+        64,
+        64
+      ],
+      "optimum_ties": 3,
+      "oracle_vs_c2": 1.1857299972504811,
+      "oracle_vs_static": 1.1857299972504811,
+      "static_gain": 0.0,
+      "static_invalid": [],
+      "valid": 125
+    }
+  ],
+  "oracle_vs_c2": {
+    "max_pct": 1.4338543388509175,
+    "mean_pct": 0.5239168672202797,
+    "n": 5
+  },
+  "oracle_vs_static": {
+    "max_pct": 1.4338543388509175,
+    "mean_pct": 0.5239168672202797,
+    "n": 5
+  },
+  "static_gain": {
+    "max_pct": 0.0,
+    "mean_pct": 0.0,
+    "n": 5
+  }
+}
