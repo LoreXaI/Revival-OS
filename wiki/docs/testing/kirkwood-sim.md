@@ -14,6 +14,14 @@ Sul banco occorre sincronizzare ingresso, letture MAIN e scrittura del riarmo ne
 
 [Metodo SIM-05](https://github.com/LoreXaI/Revival-OS/blob/c82a97f9a78e56ed4a2f725c6ff07a33591aa09f/tools/kirkwood-sim/SIM05.md) · [Confronti e intervalli](https://github.com/LoreXaI/Revival-OS/blob/c82a97f9a78e56ed4a2f725c6ff07a33591aa09f/tools/kirkwood-sim/examples/k5/contrast.tsv) · [Importazione delle 99 finestre storiche](https://github.com/LoreXaI/Revival-OS/blob/c82a97f9a78e56ed4a2f725c6ff07a33591aa09f/tools/kirkwood-sim/adapters/k5_ethernet/README.md) · [Studio SATA](https://github.com/LoreXaI/Revival-OS/blob/12e54f2eaa2b3f826e2174d1f8cb88e06dbf00c4/docs/evidence/v1.91-rc1/sata-mv/k5/README.md)
 
+## Riserva fisica · due coppie C2
+
+B ha acquisito quattro nuove finestre da 60 secondi dopo il congelamento del modello. Con NFS a 8 MiB/s, passando da READ di 8 MiB a 256 KiB la pausa massima del file scende da 8,70 a 1,70 s e la velocità SMB scende da 2,40 a 1,95 MiB/s. Con NFS libero la pausa scende da 14,10 a 0,70 s e la velocità sale da 1,07 a 1,21 MiB/s. Il totale SMB più NFS diminuisce in entrambi i casi. Una sola coppia per carico. Il riferimento aggregato di fase 4 prevedeva parità sulle pause perché non distingue il limite READ. SIM-05 non rappresenta la retroazione del client.
+
+Nel caso libero il 7042 registra 185,2 e 184,8 IRQ/s. Il tasso quasi invariato non misura la durata degli interrupt. In tutte le 30 finestre complete i settori letti sull'array coincidono con la somma dei settori letti sui due membri. Il preflight SSH fallito rimane separato. Nessuna modifica al profilo SATA 0/0 o al limite READ di produzione.
+
+[Rapporto esterno, errori e riproduzione](https://github.com/LoreXaI/Revival-OS/blob/60a2292803c0fa23290ff9ab5be4b8f60faf3fed/tools/kirkwood-sim/EXTERNAL.md) · [Consegna ad Astra B](https://github.com/LoreXaI/Revival-OS/blob/60a2292803c0fa23290ff9ab5be4b8f60faf3fed/tools/kirkwood-sim/HANDOFF.md)
+
 ## Fase 4 · controllo atomico
 
 ### Cosa cambia quando gli interrupt si sovrappongono
