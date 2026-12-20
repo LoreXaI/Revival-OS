@@ -49,7 +49,7 @@ Per la prova CESA usare la sonda standalone e il validatore di [Samba 138d4fc](h
 
 ```sh
 python3 -B -m unittest test_bus
-python3 -B -m ram.concurrent ../../../wiki/docs/testing/evidence/qk01/bus-v1/pairs.json
+python3 -B -m ram.coactivity ../../../wiki/docs/testing/evidence/qk01/bus-v1/pairs.json
 ```
 
 Per ogni serie `bus-pairs-v1` i tempi in ns condividono il clock monotono del NAS entro la prova, con origine traslata all'inizio del primo carico. Lo stesso identificatore `work` richiede stessa operazione, geometria e domanda. Gli intervalli di controllo sono distinti da quelli in concorrenza. Ogni rapporto divide la mediana delle prove con intersezione positiva per la mediana di tutti i controlli corrispondenti. Il campo `coverage` segue l'ordine dei carichi. Per `after_tx` il primo denominatore è il blocco di verifica e il secondo il carico associato. `within_tx` verifica il contenimento completo. Nessun campione senza intersezione viene perso, ma la sua durata resta fuori da quel confronto. Non sommare tempi CPU di scope sovrapposti, né convertire il calo di throughput in un contatore di contesa MBus.

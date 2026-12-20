@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 import unittest
 if __package__:
-    from .ram import concurrent as c
+    from .ram import coactivity as c
 else:
-    from ram import concurrent as c
+    from ram import coactivity as c
 
 
 def job(name, a, b):
