@@ -1,0 +1,25 @@
+{
+  "campaign": "1.91 r5 Samba S1",
+  "source_git": "4dd9fb36d0e238f83bb5294e016fa8a51e61d88c",
+  "integration_git": "171885afddaedfe044ce21ef25cc15e8f7db5eef",
+  "origin_git": "361aa1a7d8aca18b767a47caa646a25a27cf9046",
+  "environment": "Host Linux + ARM926 user-mode QEMU. Reference r5 S0 and S1 ext4 images.",
+  "physical": false,
+  "fit_allowed": false,
+  "s0_sha256": "f35602483a5360ba38b09661183f7a4dd1b6b21a3b4133827628c6d3233998c2",
+  "s1_sha256": "6312a8a4bc722ce571069265bd9421e6bc6faec09405e3604b6743a8c306bcee",
+  "package_checks": 15,
+  "matched_files": 5,
+  "matched_receipts": 13,
+  "boot": "S0",
+  "attachments_sha256": {
+    "accept-errors.csv": "00f553a19619b44c983abe45aa1b7320165b2c065e3be87c2f25d13175360210",
+    "checks.csv": "57252055c1b25b5c51442041edfb34a7737a16ff376945b66972ba0bdfee5287",
+    "overlay.sha256": "2445886b5bbfcab0683fad1357ab98b439867d8f64dc911475c835189ab43d68",
+    "results.sha256": "07b88a658d323881917233f477e9d1c6508b24f16ab4548c0501cf000602f049",
+    "service.txt": "88db19f25d1c2c921719281c614b1bcad3d7b31e7e421cf04922d3418a58922a"
+  },
+  "transformation": "Unchanged output files. The digest lists refer to the private replay directory and the five files in its overlay. No images or live credentials included.",
+  "reproduce": "Run buildroot/full-system/samba-s1/test-manifest.py, tools/smb-s1/replay.sh and tools/smb-s1/image.py as documented in testing/samba-s1.md.",
+  "limits": "Package equivalence only. No full candidate image build, managed NAS service qualification, throughput comparison or concurrent RAID check."
+}

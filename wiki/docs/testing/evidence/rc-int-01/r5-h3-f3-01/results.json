@@ -1,0 +1,86 @@
+{
+  "campaign": "RC-INT-01 r5 H3",
+  "platform": "TS-419P+",
+  "default": "S0",
+  "fit_allowed": false,
+  "performance_eligible": false,
+  "read_max_bytes": 8388608,
+  "rx_integrity_MiB": {
+    "upload": 64,
+    "tcp_large": 128,
+    "tcp_small": 2
+  },
+  "tcp_small_shape_confirmed": false,
+  "diagnostic": [
+    {
+      "stack": "S0",
+      "payload_B": 51380224,
+      "provider": [
+        "nettle"
+      ],
+      "messages": 7
+    },
+    {
+      "stack": "S1",
+      "payload_B": 51380224,
+      "provider": [
+        "marvell"
+      ],
+      "messages": 7
+    }
+  ],
+  "control": {
+    "stack": "S0",
+    "windows": 12,
+    "memavailable_pair_abs_delta_KiB": [
+      26600,
+      420,
+      688,
+      164,
+      26044,
+      2204
+    ],
+    "limit_KiB": 16384,
+    "decision": "inconclusive"
+  },
+  "isolated": {
+    "software": {
+      "bytes": 51380224,
+      "forced": true,
+      "hardware_failure_injected": false
+    },
+    "coexist": {
+      "md": "idle",
+      "smb_B": 318767104,
+      "nfs_B": 494927872,
+      "dashboard_samples": 20,
+      "provider_actual": null
+    },
+    "cancel_01": "interrupted before cut, SSH inventory timeout",
+    "cancel_retry": {
+      "pending_observed_at": "client",
+      "verified_prefix_B": 16777216,
+      "survivor_B": 50331648,
+      "after_exit_B": 41943040,
+      "reconnect_B": 51380224,
+      "idle_fds": [
+        68,
+        68,
+        68
+      ],
+      "idle_group_rss_KiB": [
+        22960,
+        22960,
+        22960
+      ],
+      "dashboard_samples": 11,
+      "offline_reduction_corrected": true,
+      "provider_actual": null
+    }
+  },
+  "pending": [
+    "managed_service",
+    "raid_check_S0",
+    "raid_check_S1"
+  ]
+}

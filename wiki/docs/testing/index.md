@@ -1,5 +1,7 @@
 # Collaudi
 
+[Samba S1 nella candidata 1.91](samba-s1.md) raccoglie verifiche del pacchetto, prove fisiche isolate e limiti.
+
 Il [collaudo della 1.90](v1.90.md) documenta l’aggiornamento firmato RC25 → 1.90 sul TS-419P+ fisico e le prove sulle immagini esatte in emulazione.
 
 La qualifica di Revival OS distingue il collaudo sul QNAP TS-419P+, le prove ARM926 in QEMU, il test degli asset in Firefox e le fixture locali. Per ogni risultato registra la versione o l'hash dell'artefatto, la configurazione provata e l'esito. Una stessa funzione può essere coperta in più ambienti, con prove diverse.

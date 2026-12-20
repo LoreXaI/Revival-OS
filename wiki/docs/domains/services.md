@@ -2,6 +2,8 @@
 
 La RC25 pubblica i dati del volume primario attraverso Samba, NFSv3 e SFTP dati. Ogni servizio applica una propria regola di accesso. Il montaggio del volume, la modalità di accesso e lo stato del listener determinano quali operazioni sono effettivamente disponibili. [Configurazione Samba](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/config/domains/samba.json) · [Configurazione NFS](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/config/domains/nfs.json) · [Accesso remoto](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/remote-access/README.md)
 
+Nella candidata 1.91 il pacchetto [Samba S1](../testing/samba-s1.md) è selezionabile per il collaudo. Il profilo di avvio resta S0.
+
 | Servizio | Identità e concessioni | Dove leggere lo stato e la configurazione |
 | --- | --- | --- |
 | Samba / SMB | Identità Samba individuale. La condivisione principale può assegnare accessi individuali o per gruppo. | **File e accessi → Samba (SMB)**, **Permessi per cartella** e **Utenti Samba** |

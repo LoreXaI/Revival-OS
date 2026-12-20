@@ -1,0 +1,32 @@
+{
+  "campaign": "RC-INT-01 r5 H3",
+  "date": "2026-12-20",
+  "source_kind": "physical",
+  "firmware_git": "fa90289ee1a8e3f9b2740d2200a73ada5cd8c0e5",
+  "kernel_sha256": "2f75e1e13ab658aad9e11211d98b3ce45f85730a00e8546495d586c24a38e50f",
+  "root_sha256": "6312a8a4bc722ce571069265bd9421e6bc6faec09405e3604b6743a8c306bcee",
+  "kernel_notes_sha256": "9ce679ae4df0c0a17b2d8946589cc843e12a625c8c52ed77a16dbae2bb9fd7b7",
+  "private_records_sha256": {
+    "boot": "98c74d1f8b58d50d743d466932366578ebd84cad75ac571a22d77bba3519541f",
+    "rx": "62b361c2183f2065d3389bb1971a80ad2e448c8032ff6fd415aed5914a6a9182",
+    "provider": "1731cbac4edbfa8246b6772d3400288e01429a6675cabb804b5670fbd4cac375",
+    "provider_raw": "1255687979e5630ee41c2bc730334a17c5c361cb299f0a71b41982a99cd801c9",
+    "aa_close": "0087043537ecc7a4b10f479bc3032c2a684e633803ce6bb34a08e679e2bf8901",
+    "aa_control": "5819010994e5c5f61ba7ffb79cd483f9ac4051f3dbe332ef294deaa25a19d4eb",
+    "addendum": "1ecb21caacd1ffdf00d38610a3b7ac7bbbdaef46f705b989597d377317840b85",
+    "cancel_first": "9b239645f15d2075fcb018d7e36562858e97aad09135c89c6a88d2024f6e1ca4",
+    "cancel_retry": "3029db9708444c311d5a96a2e6c5f2325a15f09583a32a3fee240509e110610c",
+    "cancel_raw": "ffc90be35e12a7cd22ef15d735dd2380ad24ce8a7fb2ba4efe91771289c4e884",
+    "software": "b971e5cdd480712582189c9d346c097a2724723a47c568a8953129b6b577a272",
+    "coexist": "d7aa03923c323e9bb0b39a9ab36bfb0ef71917826af701236702be6a0ed537ce",
+    "H3-01": "9dd9c03fb25068ed487f3dd02e085460ccd5c1289da6ed6c8e41416f6687c1fa",
+    "AA-S0-01": "b6cc6aa0de12d5f07c43c51fb6efa97e3de3b1811367c98aae2375cb7f0dc780",
+    "F3-REVIEW-01": "5cd81b2b176fee24118a555f4487878c677425090513004b156490bea80a60f3",
+    "F3-REVIEW-02": "dc037ab8eb7be789de6ad17f322297a25f24c1a26c701307aae1c90878bc7067",
+    "F3-REVIEW-03": "c9ff8c59dea83c6f0b0fa13161806b04a8aa5f94137b957dbb9277d64757d251"
+  },
+  "results_sha256": "d343f155a28fc2f6d34b57d91acc4a941d460d0b9c5119c1d04ceaf44eca1dc0",
+  "transformation": "Selected counters and outcomes. Compare the lower MemAvailable endpoint of each run within each pair. Sum RSS across matching idle processes. Retain the interrupted attempt separately.",
+  "reproduce": "Verify SHA256SUMS.txt. For a full replay use the private manifests and the five independent reviews. Match the root, H3, arm, listeners, read size and idle RAID1. Only the diagnostic pair reports providers measured by probes.",
+  "limits": "Isolated functionality only. No timing comparison, driver ranking, default change or fit. The full service and concurrent RAID check remain open."
+}
