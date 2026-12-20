@@ -46,13 +46,15 @@ A 8 MiB un READ pieno stock supera la soglia hardware. [Contatori ARM](tools/smb
 
 ## Protocollo B1 e attribuzione
 
-Il [runner](../../../tools/smb-datapath/memory-8m/fault_runner.py) è un adattatore del banco privato matched K5. L'avvio fisico resta al coordinatore. La pianificazione, il modello dei byte e i test sintetici usano solo la libreria standard.
+Il [runner](../../../tools/smb-datapath/memory-8m/fault_runner.py) è un adattatore del banco privato matched K5. L'avvio fisico resta al coordinatore. La pianificazione, il modello dei byte, i [confronti ricostruiti dalle finestre pubbliche](../../../tools/smb-datapath/memory-8m/contrast.py) e i test sintetici usano solo la libreria standard.
 
 ```sh
 cd tools/smb-datapath/memory-8m
 python3 -B fault_runner.py --plan pilot
 python3 -B fault_runner.py --plan shape
 python3 -B memory_model.py
+python3 -B contrast.py b1-pilot-01
+python3 -B contrast.py b1-probe-01
 python3 -B -m unittest discover
 ```
 
