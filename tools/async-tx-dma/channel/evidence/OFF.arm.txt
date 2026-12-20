@@ -1,0 +1,34 @@
+struct dma_async_tx_descriptor *depend_tx = submit->depend_tx; if (depend_tx && __dma_has_cap((tx_type), &(depend_tx->chan->device->cap_mask))) return depend_tx->chan; return async_dma_find_channel(tx_type);
+async_dmaengine_get(); ({ do {} while (0); _printk("\001" "6" "async_tx: api initialized (async)\n"); }); return 0;
+return ((void *)0);
+0000004c <__async_tx_find_channel>:
+  4c:	e1a0c00d 	mov	ip, sp
+  50:	e92dd800 	push	{fp, ip, lr, pc}
+  54:	e24cb004 	sub	fp, ip, #4
+  58:	e1a03000 	mov	r3, r0
+  5c:	e5933004 	ldr	r3, [r3, #4]
+  60:	e1a00001 	mov	r0, r1
+  64:	e3530000 	cmp	r3, #0
+  68:	0a000005 	beq	84 <__async_tx_find_channel+0x38>
+  6c:	e593200c 	ldr	r2, [r3, #12]
+  70:	e5921000 	ldr	r1, [r2]
+  74:	e2811028 	add	r1, r1, #40	@ 0x28
+  78:	ebffffea 	bl	28 <__dma_has_cap>
+  7c:	e3500000 	cmp	r0, #0
+  80:	1a000000 	bne	88 <__async_tx_find_channel+0x3c>
+  84:	e3a02000 	mov	r2, #0
+  88:	e1a00002 	mov	r0, r2
+  8c:	e89da800 	ldm	sp, {fp, sp, pc}
+00000000 <init_module>:
+   0:	e1a0c00d 	mov	ip, sp
+   4:	e92dd800 	push	{fp, ip, lr, pc}
+   8:	e24cb004 	sub	fp, ip, #4
+   c:	e59f0008 	ldr	r0, [pc, #8]	@ 1c <init_module+0x1c>
+  10:	ebfffffe 	bl	0 <_printk>
+			10: R_ARM_CALL	_printk
+  14:	e3a00000 	mov	r0, #0
+  18:	e89da800 	ldm	sp, {fp, sp, pc}
+  1c:	00000000 	.word	0x00000000
+			1c: R_ARM_ABS32	.rodata.str1.1
+
+			384: R_ARM_CALL	async_tx_submit

@@ -23,6 +23,8 @@ Il [riferimento CPU](../../../buildroot/full-system/kernel/dma-cpu-bench.c) eseg
 
 Il rapporto JSON della [prova](README.md) include `source.memcpy_text`, un censimento lessicale nelle unità C e intestazioni del kernel di build. Il dato comprende definizioni e rami non raggiungibili. Le frequenze sul TS-419P+ sono tutte ignote. Le occorrenze nel codice e i contatori della fixture non stimano le frequenze di produzione.
 
+Su questa build il censimento produce dieci righe. Escluse dichiarazione e definizione, rimangono otto punti di invocazione. Cinque sono in `drivers/md/raid5.c`, uno in `drivers/md/raid5-ppl.c`, due in `crypto/async_tx/async_raid6_recov.c`. Gli ultimi due sono esclusi in assenza di PQ. Il conteggio considera l'identificatore seguito dalla parentesi sulla stessa riga.
+
 | Consumer e punto | Taglia e frequenza condizionale | Mapping di Async TX | Possibilità di evitare lavoro |
 |---|---|---|---|
 | raid456, [biodrain e biofill](https://github.com/gregkh/linux/blob/v6.12.119/drivers/md/raid5.c#L1370) | Una copia per tratto bio positivo limitato alla stripe, da segmenti a pagina | Se accettata, una sorgente TO_DEVICE e una destinazione FROM_DEVICE | Con `skip_copy`, scrittura da offset zero su entrambe le pagine, tratto pari alla stripe e nessun divieto, MD adotta direttamente la pagina. Il writeback del journal inibisce il riuso. In lettura l'helper copia verso il bio solo se MD ha scelto quel percorso. |

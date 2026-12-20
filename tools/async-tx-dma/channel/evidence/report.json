@@ -1,0 +1,968 @@
+{
+  "compiler": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "profiles": {
+    "OFF": {
+      "arm": {
+        "crypto/async_tx/async_memcpy": {
+          "calls": {
+            "async_memcpy": [
+              "__async_tx_find_channel",
+              "async_tx_submit",
+              "dmaengine_unmap_put"
+            ]
+          },
+          "object_sha256": "f7dbdfc9f15473131aee877fdc6e4832726615f61a69664275771d213262a089",
+          "pp_symbol_mentions": [
+            "__async_tx_find_channel",
+            "async_gen_syndrome",
+            "async_memcpy",
+            "async_raid6_2data_recov",
+            "async_raid6_datap_recov",
+            "async_syndrome_val",
+            "async_trigger_callback",
+            "async_tx_submit",
+            "async_xor_offs",
+            "async_xor_val_offs",
+            "dma_async_device_register",
+            "dma_find_channel",
+            "dma_run_dependencies",
+            "dmaengine_get",
+            "dmaengine_unmap_put"
+          ]
+        },
+        "crypto/async_tx/async_pq": {
+          "calls": {
+            "async_gen_syndrome": [
+              "__async_tx_find_channel",
+              "dmaengine_unmap_put",
+              "dmaengine_unmap_put",
+              "async_tx_submit"
+            ],
+            "async_syndrome_val": [
+              "__async_tx_find_channel",
+              "async_tx_submit",
+              "dmaengine_unmap_put",
+              "async_xor_offs",
+              "async_gen_syndrome"
+            ]
+          },
+          "object_sha256": "501ef0b9ff7b59d4c5ac6b573737ba4db6e9939e52a2a32c38d3d5dc9b25b1fc",
+          "pp_symbol_mentions": [
+            "__async_tx_find_channel",
+            "async_gen_syndrome",
+            "async_memcpy",
+            "async_raid6_2data_recov",
+            "async_raid6_datap_recov",
+            "async_syndrome_val",
+            "async_trigger_callback",
+            "async_tx_submit",
+            "async_xor_offs",
+            "async_xor_val_offs",
+            "dma_async_device_register",
+            "dma_find_channel",
+            "dma_run_dependencies",
+            "dmaengine_get",
+            "dmaengine_unmap_put"
+          ]
+        },
+        "crypto/async_tx/async_raid6_recov": {
+          "calls": {},
+          "object_sha256": "92ebf9bcec10352842f73142024417c0c205412080da85089e75f17a00ee3092",
+          "pp_symbol_mentions": [
+            "__async_tx_find_channel",
+            "async_gen_syndrome",
+            "async_memcpy",
+            "async_raid6_2data_recov",
+            "async_raid6_datap_recov",
+            "async_syndrome_val",
+            "async_trigger_callback",
+            "async_tx_submit",
+            "async_xor_offs",
+            "async_xor_val_offs",
+            "dma_async_device_register",
+            "dma_find_channel",
+            "dma_run_dependencies",
+            "dmaengine_get",
+            "dmaengine_unmap_put"
+          ]
+        },
+        "crypto/async_tx/async_tx": {
+          "calls": {
+            "async_trigger_callback": [
+              "async_tx_submit"
+            ]
+          },
+          "object_sha256": "50d8dd95c3b500e8ce3a4f7eba344bd196f9056d42619400ba6d99a841f461c6",
+          "pp_symbol_mentions": [
+            "__async_tx_find_channel",
+            "async_gen_syndrome",
+            "async_memcpy",
+            "async_raid6_2data_recov",
+            "async_raid6_datap_recov",
+            "async_syndrome_val",
+            "async_trigger_callback",
+            "async_tx_submit",
+            "async_xor_offs",
+            "async_xor_val_offs",
+            "dma_async_device_register",
+            "dma_find_channel",
+            "dma_run_dependencies",
+            "dmaengine_get",
+            "dmaengine_unmap_put"
+          ]
+        },
+        "crypto/async_tx/async_xor": {
+          "calls": {
+            "async_xor": [
+              "async_xor_offs"
+            ],
+            "async_xor_offs": [
+              "__async_tx_find_channel",
+              "dmaengine_unmap_put",
+              "async_tx_submit",
+              "dmaengine_unmap_put"
+            ],
+            "async_xor_val": [
+              "async_xor_val_offs"
+            ],
+            "async_xor_val_offs": [
+              "__async_tx_find_channel",
+              "async_tx_submit",
+              "dmaengine_unmap_put",
+              "async_xor_offs"
+            ]
+          },
+          "object_sha256": "a9963577c98c413dbf3777f053f21a2ed9cf36d8ebe8ed2676617b3cd73badda",
+          "pp_symbol_mentions": [
+            "__async_tx_find_channel",
+            "async_gen_syndrome",
+            "async_memcpy",
+            "async_raid6_2data_recov",
+            "async_raid6_datap_recov",
+            "async_syndrome_val",
+            "async_trigger_callback",
+            "async_tx_submit",
+            "async_xor_offs",
+            "async_xor_val_offs",
+            "dma_async_device_register",
+            "dma_find_channel",
+            "dma_run_dependencies",
+            "dmaengine_get",
+            "dmaengine_unmap_put"
+          ]
+        },
+        "drivers/dma/dmaengine": {
+          "calls": {
+            "dmaenginem_async_device_register": [
+              "dma_async_device_register"
+            ]
+          },
+          "object_sha256": "2a3e05473fa2ee9b890e01511b46f5a81352cd77f5902759dd91390c02bee656",
+          "pp_symbol_mentions": [
+            "dma_async_device_register",
+            "dma_find_channel",
+            "dma_run_dependencies",
+            "dmaengine_get",
+            "dmaengine_unmap_put"
+          ]
+        },
+        "drivers/dma/mv_xor": {
+          "calls": {
+            "mv_chan_slot_cleanup": [
+              "dmaengine_unmap_put",
+              "dma_run_dependencies"
+            ],
+            "mv_xor_channel_add.constprop.0": [
+              "dmaengine_unmap_put",
+              "dmaengine_unmap_put",
+              "dma_async_device_register"
+            ]
+          },
+          "object_sha256": "768286a2429c347a5605708ce9f40715013ecc96ec320935111ff010066e5a5e",
+          "pp_symbol_mentions": [
+            "dma_async_device_register",
+            "dma_find_channel",
+            "dma_run_dependencies",
+            "dmaengine_get",
+            "dmaengine_unmap_put"
+          ]
+        },
+        "drivers/md/raid5": {
+          "calls": {
+            "async_copy_data": [
+              "async_memcpy"
+            ],
+            "handle_stripe": [
+              "async_memcpy"
+            ],
+            "ops_run_check_pq": [
+              "async_syndrome_val"
+            ],
+            "raid_run_ops": [
+              "async_trigger_callback",
+              "async_memcpy",
+              "async_xor_offs",
+              "async_gen_syndrome",
+              "async_xor_offs",
+              "async_raid6_datap_recov",
+              "async_raid6_2data_recov",
+              "async_xor_offs",
+              "async_gen_syndrome",
+              "async_memcpy",
+              "async_xor_offs",
+              "async_gen_syndrome",
+              "async_xor_val_offs",
+              "async_trigger_callback"
+            ]
+          },
+          "object_sha256": "a690d83ac35b6826a161d65a41273ac224aad8ed0c1ba49a3258d4be28d85fa6",
+          "pp_symbol_mentions": [
+            "__async_tx_find_channel",
+            "async_gen_syndrome",
+            "async_memcpy",
+            "async_raid6_2data_recov",
+            "async_raid6_datap_recov",
+            "async_syndrome_val",
+            "async_trigger_callback",
+            "async_tx_submit",
+            "async_xor_offs",
+            "async_xor_val_offs",
+            "dma_async_device_register",
+            "dma_find_channel",
+            "dma_run_dependencies",
+            "dmaengine_get",
+            "dmaengine_unmap_put"
+          ]
+        }
+      },
+      "assembly_sha256": "75fa52d3a1659b57c1b1e43f67ee31ab299626ea580e2671fb24aa323584a1a5",
+      "cases": 42,
+      "config_sha256": "ff135405b734a73028a369654b766785514839248722642ca5383340b63c2215",
+      "generated_sha256": "468a02ca8a4f9964be9dfb14e669dab205f8ff1394aa888d276d26ab38cbd7f4",
+      "non_success": {},
+      "slices": [
+        {
+          "first": 51,
+          "lines": 21,
+          "sha256": "aeb35fad80dbeef98f42db09b3cbca0524c79e5619c9c3c39d303a070e643a93",
+          "src": "include/linux/dmaengine.h"
+        },
+        {
+          "first": 204,
+          "lines": 12,
+          "sha256": "839e07a929ee80d02de114f48c8c6c263439f37842d079fde167f950c4923b8d",
+          "src": "include/linux/dmaengine.h"
+        },
+        {
+          "first": 220,
+          "lines": 4,
+          "sha256": "f8e47b3247bcc79a1d2057dd708ee04e44051d839d0da16f4746fe6d4ea10d0b",
+          "src": "include/linux/dmaengine.h"
+        },
+        {
+          "first": 230,
+          "lines": 4,
+          "sha256": "fd51e574f202b897076cc6aa330362e59c5d9e40120a628b27f9ce72a1a902cb",
+          "src": "include/linux/dmaengine.h"
+        },
+        {
+          "first": 744,
+          "lines": 11,
+          "sha256": "16b401a04748d8ee3d7beeab7478ff948337b8d11212667895d5ab0c367706a4",
+          "src": "include/linux/dmaengine.h"
+        },
+        {
+          "first": 19,
+          "lines": 2,
+          "sha256": "0389e92ce31ef34635d2e3ef8e1017086da9ba23614f4490b55b7b59c816dded",
+          "src": "drivers/dma/mv_xor.h"
+        },
+        {
+          "first": 302,
+          "lines": 90,
+          "sha256": "f85bc00be910a12da8a5f8480f9bb7dcfee708818a81eaa0967914f89f765698",
+          "src": "drivers/dma/dmaengine.c"
+        },
+        {
+          "first": 969,
+          "lines": 34,
+          "sha256": "d34853c5688f1f319607a08ea7e23e7a7354eb17d161e4837210fbdb3509dadb",
+          "src": "drivers/dma/dmaengine.c"
+        },
+        {
+          "first": 551,
+          "lines": 4,
+          "sha256": "44c26566543ca6579835d7872a2923eaba77ddeb6a08772b31399eca207218b2",
+          "src": "drivers/dma/dmaengine.c"
+        },
+        {
+          "first": 1027,
+          "lines": 39,
+          "sha256": "041d0253bf1f6309549a230c344d8edb503f78085692aeab8daf61d385608ebf",
+          "src": "drivers/dma/dmaengine.c"
+        },
+        {
+          "first": 1249,
+          "lines": 24,
+          "sha256": "6cc6e627b17a5577e5e9672401f4597c6b120db38a763b80d6542af233301bba",
+          "src": "include/linux/dmaengine.h"
+        },
+        {
+          "first": 1374,
+          "lines": 21,
+          "sha256": "a45aacf77dc2e39fb9e9f347c5f222bda25b8d6cfbf310fd060b160753c52a27",
+          "src": "include/linux/dmaengine.h"
+        },
+        {
+          "first": 1398,
+          "lines": 15,
+          "sha256": "847d4f6860a21d20a4db1e72704ae86d42a8f872817c7c9ec9e9cf5e17d141f6",
+          "src": "include/linux/dmaengine.h"
+        },
+        {
+          "first": 53,
+          "lines": 155,
+          "sha256": "86e26e68e8cfe2435fa6be54b4f3008bf5511f81829e8f7c8b31d56ac5e40e7f",
+          "src": "include/linux/async_tx.h"
+        },
+        {
+          "first": 554,
+          "lines": 73,
+          "sha256": "62d9736348454088889c57f28fca33bf153c6a5dbebba56bbeb8ede6df8cac13",
+          "src": "drivers/dma/mv_xor.c"
+        },
+        {
+          "first": 18,
+          "lines": 261,
+          "sha256": "7ef47182ae54bee1bc772fc208534b4b16dc178661e479f6b94d9861ca4b50d3",
+          "src": "crypto/async_tx/async_tx.c"
+        },
+        {
+          "first": 31,
+          "lines": 64,
+          "sha256": "8613536b0100e4b54ad0d7182cdfae4c5c2d3b47b9bd63e26f613e74ed6635ef",
+          "src": "crypto/async_tx/async_memcpy.c"
+        },
+        {
+          "first": 21,
+          "lines": 397,
+          "sha256": "d674b4176b34be9ff66b10e1bd2c23a82a969112c777a4ac13954ba3bd5c0612",
+          "src": "crypto/async_tx/async_xor.c"
+        },
+        {
+          "first": 18,
+          "lines": 424,
+          "sha256": "d4bbf15bade204ed3e583dc2c73a0b10d0e9f7eee11081e1a7f7fa2e38dd1684",
+          "src": "crypto/async_tx/async_pq.c"
+        },
+        {
+          "first": 392,
+          "lines": 200,
+          "sha256": "8ec1b23fe700fbc8484097f81945a59f6648be3fbd75fa0f17650b4429688f69",
+          "src": "crypto/async_tx/async_raid6_recov.c"
+        },
+        {
+          "first": 1369,
+          "lines": 65,
+          "sha256": "0551ad3f703f20cfa875629d076e933ef94acbd492e07eb860bfbe4e3f0dec23",
+          "src": "drivers/md/raid5.c"
+        },
+        {
+          "first": 1559,
+          "lines": 41,
+          "sha256": "3e9dfbd9fe4e06268acb6f4eca3888ab4fad6b6af841cf5fe37a099c92aa1abe",
+          "src": "drivers/md/raid5.c"
+        },
+        {
+          "first": 1855,
+          "lines": 41,
+          "sha256": "622f06dba6490a57fce4d5c8d2000b639904fc32c1bc08d1effadf138f6f98ce",
+          "src": "drivers/md/raid5.c"
+        },
+        {
+          "first": 2038,
+          "lines": 97,
+          "sha256": "6178156874667edd677951291d6894b218dd3f3e886f63c635ba16e5587be987",
+          "src": "drivers/md/raid5.c"
+        },
+        {
+          "first": 2211,
+          "lines": 40,
+          "sha256": "09f9ede871b7488e834e9a484642ef2acb4b14f608a84d68e18d857bd39eb233",
+          "src": "drivers/md/raid5.c"
+        }
+      ],
+      "switches": [
+        "#define CONFIG_ASYNC_CORE_MODULE 1",
+        "#define CONFIG_ASYNC_MEMCPY_MODULE 1",
+        "#define CONFIG_ASYNC_PQ_MODULE 1",
+        "#define CONFIG_ASYNC_RAID6_RECOV_MODULE 1",
+        "#define CONFIG_ASYNC_TX_ENABLE_CHANNEL_SWITCH 1",
+        "#define CONFIG_ASYNC_XOR_MODULE 1",
+        "#define CONFIG_DMA_ENGINE 1",
+        "#define CONFIG_DMA_ENGINE_RAID 1",
+        "#define CONFIG_MV_XOR 1"
+      ],
+      "test_sha256": "54c19f798d886838d2b28c91a9e59e204f8565c3303779f7b544eb8ad9548745",
+      "topology": {
+        "dtb_sha256": "efed24ce092603a520508613507ec0363709bd1fceeb000392086e7a745ba799",
+        "node_interrupt_cells": {
+          "xor@60800": [
+            5,
+            6
+          ],
+          "xor@60900": [
+            7,
+            8
+          ]
+        }
+      }
+    },
+    "ON": {
+      "arm": {
+        "crypto/async_tx/async_memcpy": {
+          "calls": {
+            "async_memcpy": [
+              "__async_tx_find_channel",
+              "async_tx_submit",
+              "dmaengine_unmap_put"
+            ]
+          },
+          "object_sha256": "f7dbdfc9f15473131aee877fdc6e4832726615f61a69664275771d213262a089",
+          "pp_symbol_mentions": [
+            "__async_tx_find_channel",
+            "async_gen_syndrome",
+            "async_memcpy",
+            "async_raid6_2data_recov",
+            "async_raid6_datap_recov",
+            "async_syndrome_val",
+            "async_trigger_callback",
+            "async_tx_submit",
+            "async_xor_offs",
+            "async_xor_val_offs",
+            "dma_async_device_register",
+            "dma_find_channel",
+            "dma_run_dependencies",
+            "dmaengine_get",
+            "dmaengine_unmap_put"
+          ]
+        },
+        "crypto/async_tx/async_pq": {
+          "calls": {
+            "async_gen_syndrome": [
+              "__async_tx_find_channel",
+              "dmaengine_unmap_put",
+              "dmaengine_unmap_put",
+              "async_tx_submit"
+            ],
+            "async_syndrome_val": [
+              "__async_tx_find_channel",
+              "async_tx_submit",
+              "dmaengine_unmap_put",
+              "async_xor_offs",
+              "async_gen_syndrome"
+            ]
+          },
+          "object_sha256": "501ef0b9ff7b59d4c5ac6b573737ba4db6e9939e52a2a32c38d3d5dc9b25b1fc",
+          "pp_symbol_mentions": [
+            "__async_tx_find_channel",
+            "async_gen_syndrome",
+            "async_memcpy",
+            "async_raid6_2data_recov",
+            "async_raid6_datap_recov",
+            "async_syndrome_val",
+            "async_trigger_callback",
+            "async_tx_submit",
+            "async_xor_offs",
+            "async_xor_val_offs",
+            "dma_async_device_register",
+            "dma_find_channel",
+            "dma_run_dependencies",
+            "dmaengine_get",
+            "dmaengine_unmap_put"
+          ]
+        },
+        "crypto/async_tx/async_raid6_recov": {
+          "calls": {
+            "async_mult.constprop.0": [
+              "__async_tx_find_channel",
+              "dmaengine_unmap_put",
+              "async_tx_submit",
+              "dmaengine_unmap_put"
+            ],
+            "async_raid6_2data_recov": [
+              "dma_find_channel",
+              "async_gen_syndrome",
+              "async_xor_offs",
+              "async_xor_offs",
+              "async_xor_offs",
+              "async_memcpy",
+              "async_xor_offs",
+              "async_xor_offs"
+            ],
+            "async_raid6_datap_recov": [
+              "dma_find_channel",
+              "async_memcpy",
+              "async_xor_offs",
+              "async_xor_offs",
+              "async_gen_syndrome"
+            ],
+            "async_sum_product.constprop.0": [
+              "__async_tx_find_channel",
+              "async_tx_submit",
+              "dmaengine_unmap_put",
+              "dmaengine_unmap_put"
+            ]
+          },
+          "object_sha256": "b594c6f78e641aac317b00585d5cc8a5bd6f050464e17bb9c47a3e8223b54089",
+          "pp_symbol_mentions": [
+            "__async_tx_find_channel",
+            "async_gen_syndrome",
+            "async_memcpy",
+            "async_raid6_2data_recov",
+            "async_raid6_datap_recov",
+            "async_syndrome_val",
+            "async_trigger_callback",
+            "async_tx_submit",
+            "async_xor_offs",
+            "async_xor_val_offs",
+            "dma_async_device_register",
+            "dma_find_channel",
+            "dma_run_dependencies",
+            "dmaengine_get",
+            "dmaengine_unmap_put"
+          ]
+        },
+        "crypto/async_tx/async_tx": {
+          "calls": {
+            "__async_tx_find_channel": [
+              "dma_find_channel"
+            ],
+            "async_trigger_callback": [
+              "async_tx_submit"
+            ],
+            "init_module": [
+              "dmaengine_get"
+            ]
+          },
+          "object_sha256": "8d4b8920764936bef97a7a49c641424c85164f211ea7b5500368721594c1ba5a",
+          "pp_symbol_mentions": [
+            "__async_tx_find_channel",
+            "async_gen_syndrome",
+            "async_memcpy",
+            "async_raid6_2data_recov",
+            "async_raid6_datap_recov",
+            "async_syndrome_val",
+            "async_trigger_callback",
+            "async_tx_submit",
+            "async_xor_offs",
+            "async_xor_val_offs",
+            "dma_async_device_register",
+            "dma_find_channel",
+            "dma_run_dependencies",
+            "dmaengine_get",
+            "dmaengine_unmap_put"
+          ]
+        },
+        "crypto/async_tx/async_xor": {
+          "calls": {
+            "async_xor": [
+              "async_xor_offs"
+            ],
+            "async_xor_offs": [
+              "__async_tx_find_channel",
+              "dmaengine_unmap_put",
+              "async_tx_submit",
+              "dmaengine_unmap_put"
+            ],
+            "async_xor_val": [
+              "async_xor_val_offs"
+            ],
+            "async_xor_val_offs": [
+              "__async_tx_find_channel",
+              "async_tx_submit",
+              "dmaengine_unmap_put",
+              "async_xor_offs"
+            ]
+          },
+          "object_sha256": "a9963577c98c413dbf3777f053f21a2ed9cf36d8ebe8ed2676617b3cd73badda",
+          "pp_symbol_mentions": [
+            "__async_tx_find_channel",
+            "async_gen_syndrome",
+            "async_memcpy",
+            "async_raid6_2data_recov",
+            "async_raid6_datap_recov",
+            "async_syndrome_val",
+            "async_trigger_callback",
+            "async_tx_submit",
+            "async_xor_offs",
+            "async_xor_val_offs",
+            "dma_async_device_register",
+            "dma_find_channel",
+            "dma_run_dependencies",
+            "dmaengine_get",
+            "dmaengine_unmap_put"
+          ]
+        },
+        "drivers/dma/dmaengine": {
+          "calls": {
+            "dmaenginem_async_device_register": [
+              "dma_async_device_register"
+            ]
+          },
+          "object_sha256": "e24a0d9ab7267a16d129e9e2165218711f287540deedbd849a019d359b144dfe",
+          "pp_symbol_mentions": [
+            "dma_async_device_register",
+            "dma_find_channel",
+            "dma_run_dependencies",
+            "dmaengine_get",
+            "dmaengine_unmap_put"
+          ]
+        },
+        "drivers/dma/mv_xor": {
+          "calls": {
+            "mv_chan_slot_cleanup": [
+              "dmaengine_unmap_put",
+              "dma_run_dependencies"
+            ],
+            "mv_xor_channel_add.constprop.0": [
+              "dmaengine_unmap_put",
+              "dmaengine_unmap_put",
+              "dma_async_device_register"
+            ]
+          },
+          "object_sha256": "768286a2429c347a5605708ce9f40715013ecc96ec320935111ff010066e5a5e",
+          "pp_symbol_mentions": [
+            "dma_async_device_register",
+            "dma_find_channel",
+            "dma_run_dependencies",
+            "dmaengine_get",
+            "dmaengine_unmap_put"
+          ]
+        },
+        "drivers/md/raid5": {
+          "calls": {
+            "async_copy_data": [
+              "async_memcpy"
+            ],
+            "handle_stripe": [
+              "async_memcpy"
+            ],
+            "ops_run_check_pq": [
+              "async_syndrome_val"
+            ],
+            "raid_run_ops": [
+              "async_trigger_callback",
+              "async_memcpy",
+              "async_xor_offs",
+              "async_gen_syndrome",
+              "async_xor_offs",
+              "async_raid6_datap_recov",
+              "async_raid6_2data_recov",
+              "async_xor_offs",
+              "async_gen_syndrome",
+              "async_memcpy",
+              "async_xor_offs",
+              "async_gen_syndrome",
+              "async_xor_val_offs",
+              "async_trigger_callback"
+            ]
+          },
+          "object_sha256": "a690d83ac35b6826a161d65a41273ac224aad8ed0c1ba49a3258d4be28d85fa6",
+          "pp_symbol_mentions": [
+            "__async_tx_find_channel",
+            "async_gen_syndrome",
+            "async_memcpy",
+            "async_raid6_2data_recov",
+            "async_raid6_datap_recov",
+            "async_syndrome_val",
+            "async_trigger_callback",
+            "async_tx_submit",
+            "async_xor_offs",
+            "async_xor_val_offs",
+            "dma_async_device_register",
+            "dma_find_channel",
+            "dma_run_dependencies",
+            "dmaengine_get",
+            "dmaengine_unmap_put"
+          ]
+        }
+      },
+      "assembly_sha256": "8f9b43d9d3c8fb9b2ac90853848e7a8ca7f046f434196a8359cafc20a1eea0d6",
+      "cases": 42,
+      "config_sha256": "836ce6dfeefb6ae78a88aacb82eda73fb327dd49bd623ebf4c3e1a81191a26a8",
+      "generated_sha256": "939e9b7a381369822044a49dbd882cdacf6c30af0c6ff866e07d744c02b36791",
+      "non_success": {
+        "partial-after-submit": "panic-intercepted-no-retry",
+        "persistent-XOR-refusal": "guard-stop-no-progress"
+      },
+      "slices": [
+        {
+          "first": 51,
+          "lines": 21,
+          "sha256": "aeb35fad80dbeef98f42db09b3cbca0524c79e5619c9c3c39d303a070e643a93",
+          "src": "include/linux/dmaengine.h"
+        },
+        {
+          "first": 204,
+          "lines": 12,
+          "sha256": "839e07a929ee80d02de114f48c8c6c263439f37842d079fde167f950c4923b8d",
+          "src": "include/linux/dmaengine.h"
+        },
+        {
+          "first": 220,
+          "lines": 4,
+          "sha256": "f8e47b3247bcc79a1d2057dd708ee04e44051d839d0da16f4746fe6d4ea10d0b",
+          "src": "include/linux/dmaengine.h"
+        },
+        {
+          "first": 230,
+          "lines": 4,
+          "sha256": "fd51e574f202b897076cc6aa330362e59c5d9e40120a628b27f9ce72a1a902cb",
+          "src": "include/linux/dmaengine.h"
+        },
+        {
+          "first": 744,
+          "lines": 11,
+          "sha256": "16b401a04748d8ee3d7beeab7478ff948337b8d11212667895d5ab0c367706a4",
+          "src": "include/linux/dmaengine.h"
+        },
+        {
+          "first": 19,
+          "lines": 2,
+          "sha256": "0389e92ce31ef34635d2e3ef8e1017086da9ba23614f4490b55b7b59c816dded",
+          "src": "drivers/dma/mv_xor.h"
+        },
+        {
+          "first": 302,
+          "lines": 90,
+          "sha256": "f85bc00be910a12da8a5f8480f9bb7dcfee708818a81eaa0967914f89f765698",
+          "src": "drivers/dma/dmaengine.c"
+        },
+        {
+          "first": 969,
+          "lines": 34,
+          "sha256": "d34853c5688f1f319607a08ea7e23e7a7354eb17d161e4837210fbdb3509dadb",
+          "src": "drivers/dma/dmaengine.c"
+        },
+        {
+          "first": 551,
+          "lines": 4,
+          "sha256": "44c26566543ca6579835d7872a2923eaba77ddeb6a08772b31399eca207218b2",
+          "src": "drivers/dma/dmaengine.c"
+        },
+        {
+          "first": 1027,
+          "lines": 39,
+          "sha256": "041d0253bf1f6309549a230c344d8edb503f78085692aeab8daf61d385608ebf",
+          "src": "drivers/dma/dmaengine.c"
+        },
+        {
+          "first": 1249,
+          "lines": 24,
+          "sha256": "6cc6e627b17a5577e5e9672401f4597c6b120db38a763b80d6542af233301bba",
+          "src": "include/linux/dmaengine.h"
+        },
+        {
+          "first": 1374,
+          "lines": 21,
+          "sha256": "a45aacf77dc2e39fb9e9f347c5f222bda25b8d6cfbf310fd060b160753c52a27",
+          "src": "include/linux/dmaengine.h"
+        },
+        {
+          "first": 1398,
+          "lines": 15,
+          "sha256": "847d4f6860a21d20a4db1e72704ae86d42a8f872817c7c9ec9e9cf5e17d141f6",
+          "src": "include/linux/dmaengine.h"
+        },
+        {
+          "first": 53,
+          "lines": 155,
+          "sha256": "86e26e68e8cfe2435fa6be54b4f3008bf5511f81829e8f7c8b31d56ac5e40e7f",
+          "src": "include/linux/async_tx.h"
+        },
+        {
+          "first": 554,
+          "lines": 73,
+          "sha256": "62d9736348454088889c57f28fca33bf153c6a5dbebba56bbeb8ede6df8cac13",
+          "src": "drivers/dma/mv_xor.c"
+        },
+        {
+          "first": 18,
+          "lines": 261,
+          "sha256": "7ef47182ae54bee1bc772fc208534b4b16dc178661e479f6b94d9861ca4b50d3",
+          "src": "crypto/async_tx/async_tx.c"
+        },
+        {
+          "first": 31,
+          "lines": 64,
+          "sha256": "8613536b0100e4b54ad0d7182cdfae4c5c2d3b47b9bd63e26f613e74ed6635ef",
+          "src": "crypto/async_tx/async_memcpy.c"
+        },
+        {
+          "first": 21,
+          "lines": 397,
+          "sha256": "d674b4176b34be9ff66b10e1bd2c23a82a969112c777a4ac13954ba3bd5c0612",
+          "src": "crypto/async_tx/async_xor.c"
+        },
+        {
+          "first": 18,
+          "lines": 424,
+          "sha256": "d4bbf15bade204ed3e583dc2c73a0b10d0e9f7eee11081e1a7f7fa2e38dd1684",
+          "src": "crypto/async_tx/async_pq.c"
+        },
+        {
+          "first": 392,
+          "lines": 200,
+          "sha256": "8ec1b23fe700fbc8484097f81945a59f6648be3fbd75fa0f17650b4429688f69",
+          "src": "crypto/async_tx/async_raid6_recov.c"
+        },
+        {
+          "first": 1369,
+          "lines": 65,
+          "sha256": "0551ad3f703f20cfa875629d076e933ef94acbd492e07eb860bfbe4e3f0dec23",
+          "src": "drivers/md/raid5.c"
+        },
+        {
+          "first": 1559,
+          "lines": 41,
+          "sha256": "3e9dfbd9fe4e06268acb6f4eca3888ab4fad6b6af841cf5fe37a099c92aa1abe",
+          "src": "drivers/md/raid5.c"
+        },
+        {
+          "first": 1855,
+          "lines": 41,
+          "sha256": "622f06dba6490a57fce4d5c8d2000b639904fc32c1bc08d1effadf138f6f98ce",
+          "src": "drivers/md/raid5.c"
+        },
+        {
+          "first": 2038,
+          "lines": 97,
+          "sha256": "6178156874667edd677951291d6894b218dd3f3e886f63c635ba16e5587be987",
+          "src": "drivers/md/raid5.c"
+        },
+        {
+          "first": 2211,
+          "lines": 40,
+          "sha256": "09f9ede871b7488e834e9a484642ef2acb4b14f608a84d68e18d857bd39eb233",
+          "src": "drivers/md/raid5.c"
+        }
+      ],
+      "switches": [
+        "#define CONFIG_ASYNC_CORE_MODULE 1",
+        "#define CONFIG_ASYNC_MEMCPY_MODULE 1",
+        "#define CONFIG_ASYNC_PQ_MODULE 1",
+        "#define CONFIG_ASYNC_RAID6_RECOV_MODULE 1",
+        "#define CONFIG_ASYNC_TX_DMA 1",
+        "#define CONFIG_ASYNC_TX_ENABLE_CHANNEL_SWITCH 1",
+        "#define CONFIG_ASYNC_XOR_MODULE 1",
+        "#define CONFIG_DMA_ENGINE 1",
+        "#define CONFIG_DMA_ENGINE_RAID 1",
+        "#define CONFIG_MV_XOR 1"
+      ],
+      "test_sha256": "d0cb453688d2e0b517765184ac686acaea3409d1336ccbd15c046cbd59ad5642",
+      "topology": {
+        "dtb_sha256": "efed24ce092603a520508613507ec0363709bd1fceeb000392086e7a745ba799",
+        "node_interrupt_cells": {
+          "xor@60800": [
+            5,
+            6
+          ],
+          "xor@60900": [
+            7,
+            8
+          ]
+        }
+      }
+    }
+  },
+  "scripts": {
+    "cases.h": "98198b1ba13875763db6595d740cbfd3fa2ceb7116b623560494fcb0541ce548",
+    "extract.py": "47bd4620f267495198132801391902fb8179d3381d3a1f3de43037bfe13f9d65",
+    "provider.h": "84426cafb042cb356292ec38439df2340055ecd1765f7ba221e69edabbb72a48",
+    "run.py": "20f12cdec7e49f41ecb95f7c9b3c9a138e3fece72cbd5ccef6044ce97220e81b",
+    "stripe.h": "8e24cc2f67b8ba949fe742bbe2524d4c11691aff5c1c84be84ad48d292fe3644"
+  },
+  "source": {
+    "capabilities": [
+      "DMA_MEMCPY",
+      "DMA_XOR",
+      "DMA_INTERRUPT"
+    ],
+    "engine_counter": [
+      "static unsigned int mv_xor_engine_count;",
+      "if (mv_xor_engine_count >= max_engines)"
+    ],
+    "memcpy_text": [
+      {
+        "line": 32,
+        "match": "async_memcpy(struct page *dest, struct page *src, unsigned int dest_offset,",
+        "path": "crypto/async_tx/async_memcpy.c"
+      },
+      {
+        "line": 248,
+        "match": "tx = async_memcpy(dp, g, dp_off, g_off, bytes, submit);",
+        "path": "crypto/async_tx/async_raid6_recov.c"
+      },
+      {
+        "line": 548,
+        "match": "tx = async_memcpy(p, g, p_off, g_off, bytes, submit);",
+        "path": "crypto/async_tx/async_raid6_recov.c"
+      },
+      {
+        "line": 196,
+        "match": "tx = async_memcpy(sh->ppl_page, srcs[0], 0, 0, PAGE_SIZE,",
+        "path": "drivers/md/raid5-ppl.c"
+      },
+      {
+        "line": 1417,
+        "match": "tx = async_memcpy(*page, bio_page, page_offset + poff,",
+        "path": "drivers/md/raid5.c"
+      },
+      {
+        "line": 1420,
+        "match": "tx = async_memcpy(bio_page, *page, b_offset,",
+        "path": "drivers/md/raid5.c"
+      },
+      {
+        "line": 1592,
+        "match": "tx = async_memcpy(xor_dest, xor_srcs[0], off_dest, off_srcs[0],",
+        "path": "drivers/md/raid5.c"
+      },
+      {
+        "line": 2123,
+        "match": "tx = async_memcpy(xor_dest, xor_srcs[0], off_dest, off_srcs[0],",
+        "path": "drivers/md/raid5.c"
+      },
+      {
+        "line": 4603,
+        "match": "tx = async_memcpy(sh2->dev[dd_idx].page,",
+        "path": "drivers/md/raid5.c"
+      },
+      {
+        "line": 182,
+        "match": "async_memcpy(struct page *dest, struct page *src, unsigned int dest_offset,",
+        "path": "include/linux/async_tx.h"
+      }
+    ],
+    "sha256": {
+      "block/bio.c": "7e8790371f286589f992af217ce4f91e0c3b667b1bb0e5e83f91792816673e58",
+      "crypto/async_tx/async_memcpy.c": "da0cdd5f2dbe571e3d4b0966f58aa545cd6e91bdfdaabda78d9cee0bbd477cd8",
+      "crypto/async_tx/async_pq.c": "65e4dcd7707e55fb31b350328f2981825c7bc60079b53cb42be34b3974c07a76",
+      "crypto/async_tx/async_raid6_recov.c": "a02b7f259d33f953291e3b0fd9ad245853677345974ca53d00188a08eb511288",
+      "crypto/async_tx/async_tx.c": "c7183e3eb68cacb3dfdf820794385dcb2c5f23d49b17d92df04f4b7dcc1d033e",
+      "crypto/async_tx/async_xor.c": "76a65cdf45ff1f337d0dd88582f151b551aff275fc8d1ccbec7134409ec4ab0d",
+      "drivers/dma/Kconfig": "54691218d4dcaf357f2daaa388035dd632d4ebf5d40410c650cc4fa29d3683d5",
+      "drivers/dma/dmaengine.c": "75c36220acddc2884ad1b19c01c7f3716004c3857a4a19cf03e817ccc3acd978",
+      "drivers/dma/dmatest.c": "a3e7d7e596f78fa56147b94f1b7b926241edbfc8d208100100510fc0b8174952",
+      "drivers/dma/mv_xor.c": "ced6d16959fdd754b79178fabddd397390c501355b580f58ee7b0ec3b7869920",
+      "drivers/dma/mv_xor.h": "f9c1aeb4185c92add3f87cd8452927eba7832db323ce112bcd040d3f80831848",
+      "drivers/md/raid0.c": "5b9aa0824ce3b4b6cb75b11cd59e0bf6a50e6769afefebab2fb0970a03415fe3",
+      "drivers/md/raid1.c": "2b3105f8fdb2005a36ad3fe5dce3c1525f293bc583eb9a208144b06d148a8d00",
+      "drivers/md/raid10.c": "b14f1b9bec6e9f36cf2f1f86b5028508679af24ad8071291e4acf847edd5efae",
+      "drivers/md/raid5.c": "095aa34a89d5d408ba17aa8b86b627e3791b868ff331a43534955d2ad1353a5a",
+      "include/linux/async_tx.h": "6dd32afc1ae196ee0bee0c6a15cb2cbcdeb4655a4777804c85328b442e5ae742",
+      "include/linux/dmaengine.h": "db97da63a81931e2d9f34adf9f7c01f1fd1f910e13be4e333b4d78f32dd494d3"
+    }
+  }
+}

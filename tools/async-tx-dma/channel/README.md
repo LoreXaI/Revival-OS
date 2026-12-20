@@ -4,6 +4,8 @@ Esperimento host su estratti della coppia LCD OFF/ON. La scheda non viene contat
 
 ## Riproduzione
 
+[Rapporto, estratti ARM e tabelle complete](evidence/README.md) della campagna XOR-DMA-01. Il codice della prova è congelato a `5ebb51e5f42e3919e8d7ec74b72ef235646bba0c`.
+
 Dalla radice del checkout, dopo le due build, mantenere il medesimo `CROSS_COMPILE` di A1. Impostare `work` alla directory con `src/`, `OFF/` e `ON/`. Scegliere una directory di destinazione nuova ed esterna alla build. Servono Python 3.10+, un GCC host con UBSan, ripgrep, objdump ARM della toolchain e il dtc costruito da Kbuild. Il runner legge gli alberi senza rigenerarli.
 
 ```sh
@@ -22,6 +24,8 @@ Il secondo comando prepara un estratto per la wiki. `acquisition_sha` è il comm
 - [stripe.h](stripe.h) offre una stripe singola, senza batch, journal o esecuzione concorrente. Le prove RMW concatenano il prexor, `async_copy_data` per 512 B e la ricostruzione finale su 4 KiB. La fixture assegna direttamente i bit di stato e il bio. La scelta di strategia da parte di MD, il percorso di blocco completo e la persistenza esulano dalla prova. Il caso D+Q riproduce la sequenza di helper. Non esegue il dispatcher MD RAID6.
 
 ## Dove si decide
+
+I risultati della coppia LCD mostrano in OFF l'istruzione `mov r2, #0` all'offset 0x84 del testo di `async_tx.o` sul ramo senza riuso. In ON le rilocazioni `R_ARM_CALL` puntano a `dmaengine_get` a 0x0c nella sezione di inizializzazione e a `dma_find_channel` a 0x6c nel testo ordinario. La prova host registra 42 casi OFF con esito ordinario e 40 casi ON con esito ordinario, più due arresti diagnostici attesi. Nella RMW simulata di 512 B, ON effettua una ricerca, otto mapping e tre invii in dipendenza. Nella ricostruzione della parità di una stripe completa a tre o quattro membri effettua rispettivamente tre o quattro mapping e un invio. Questi sono conteggi, non risparmi temporali.
 
 | Passaggio | Condizione, prima uscita e verifica |
 |---|---|
