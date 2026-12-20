@@ -1,0 +1,33 @@
+{
+  "topic": "qk01",
+  "version": "core-v1",
+  "campaign": "QK-01",
+  "source_kind": "simulated",
+  "fit_allowed": false,
+  "feedback": false,
+  "sources": {
+    "code": "3123ace0ad591884569500a5031409eca6050d1b",
+    "acquisition": "2265074bcab1c3e206f55b605d6cf970b3fe82f3",
+    "guest": "QEMU ARM926 r4 raid1-fast host recheck",
+    "packet_sha256": "226c2dc4de3e035fb9b47ec9bc3553f9686cabbc148b0be248998b07a0309ca6",
+    "companion": "net-v1/geometry.json.gz",
+    "companion_sha256": "1598fbd70f95950c765576254dedee77d0e19f19e7601a87023a6efc5c470f81"
+  },
+  "units": {
+    "time": "integer ns",
+    "bytes": "B",
+    "bandwidth": "MiB/s",
+    "queue_wait": "sum across requests"
+  },
+  "limits": [
+    "No cross-clock subtraction or guest feedback",
+    "Synthetic prices, no physical ranking",
+    "Only work intervals for NIC (9317 of 9329 frames), all 3404 member requests",
+    "Differences of paired probe delays during GET, not differences of percentiles"
+  ],
+  "reproduce": "cd tools/kirkwood-sim/qk01 && python3 -B audit/contention.py ../../../wiki/docs/testing/evidence/qk01/core-v1",
+  "attachments": {
+    "members.json.gz": "3eda9786a4b5d54cb33987d22290ba2ceb6a5927e7793d938d3a5c94fabd684f",
+    "results.json": "a31d714fa8766d91102cfea37a93bbd4861de3286355458cb5de58037c38eca9"
+  }
+}
