@@ -255,6 +255,37 @@ def progress_stats(progress, duration):
                 smb_first_progress_ns=gaps[0] if gaps else None)
 
 
+
+def interrupted(case, row, planned):
+    attempt = read(case/"attempt.json")
+    require(attempt["status"] == "interrupted", "missing interruption record")
+    exc = attempt.get("exception")
+    if exc not in ("ValueError", "OSError", "RuntimeError", "TimeoutError", "CalledProcessError",
+                   "TimeoutExpired", "BrokenPipeError", "KeyboardInterrupt", "AssertionError"):
+        exc = "other"
+    row.update(status="interrupted", stop_reason="case_incomplete", exception_class=exc,
+               planned_windows=planned, attempt_sha256=sha((case/"attempt.json").read_bytes()),
+               smb_bytes=None, integrity=None, smb_verified_bytes=None)
+    if (case/"phases.jsonl").exists():
+        phase, = [decode(s) for s in (case/"phases.jsonl").read_bytes().splitlines()]
+        require(phase["stage"] in ("preflight", "endpoint_before", "clients", "endpoint_after",
+                                   "validation", "closed"), "phase stage")
+        row.update(stop_stage=phase["stage"], nfs_bytes=phase.get("nfs_bytes"),
+                   nfs_verified=phase.get("nfs", {}).get("verified"),
+                   start_ns=ns(phase["start"]) if "start" in phase else None,
+                   end_ns=ns(phase["end"]) if "end" in phase else None)
+        if row["nfs_bytes"] is not None:
+            require(uint(row["nfs_bytes"]), "partial NFS")
+        require(row["nfs_verified"] is None or type(row["nfs_verified"]) is bool, "NFS verification")
+    for key in ("client_start_ns", "client_end_ns"):
+        if attempt.get(key) is not None:
+            require(uint(attempt[key]), "attempt time")
+            row[key] = attempt[key]
+    row["missing_reason"] = {k:"interrupted" for k,v in row.items() if v is None}
+    return complete(row)
+
+
+
 def timed_case(case, session, plan):
     c = read(case/"case.json")
     i = c["sequence"]
@@ -311,9 +342,16 @@ def timed(folder, batch):
     run, cleanup = read(folder/"run.json"), read(folder/"cleanup.json")
     require(cleanup["verified"] is True and not (folder/"scope.private.json").exists(), "batch open")
     rows, tcp, sources = [], [], {}
-    require(len(list(folder.glob("case-*"))) == len(run["plan"]), "extra or missing cases")
-    for i, plan in enumerate(run["plan"], 1):
+    count = len(list(folder.glob("case-*")))
+    require(0 < count <= len(run["plan"]), "extra or missing cases")
+    for i, plan in enumerate(run["plan"][:count], 1):
         case = folder/f"case-{i:02d}"
+        if (case/"attempt.json").exists():
+            require(i == count and plan["provider"] in ("software","afalg"), "interrupted sequence")
+            rows.append(interrupted(case, dict(session_id=batch, run_id=f"r{i}", window_id="w1",
+                       pair_id=f"{batch}-{plan['pair'] or plan['stage']}", provider_requested=plan["provider"],
+                       read_max_bytes=plan["cap"], tx_profile=plan.get("tx","r4")), len(run["plan"])))
+            continue
         row, sockets = timed_case(case, batch, plan)
         require(row["run_id"] == f"r{i}", "case sequence")
         rows.append(row)
@@ -377,8 +415,8 @@ def memory(folder, batch):
         ids = dict(session_id=batch, run_id=f"r{i}", window_id="w1")
         sources[f"reduction_{i}"] = sha(encode(dict(item, sample_after_get=item.get("sample_after_get", True))))
         if item["status"] == "interrupted":
-            rows.append(complete(dict(ids, status="interrupted", stop_reason="case_incomplete",
-                       provider_requested=item["arm"], pair_id=f"{batch}-{program['plan'][i-1]['replica']}")))
+            rows.append(interrupted(case, dict(ids, provider_requested=item["arm"],
+                       pair_id=f"{batch}-{program['plan'][i-1]['replica']}"), len(program["plan"])))
             continue
         row, phase = observed(case, ids)
         settings = read(case/"case.json")
@@ -434,6 +472,10 @@ def copy_rows(folder):
     rows = []
     for i, mode in enumerate(run["plan"], 1):
         case = folder/f"case-{i:02d}"
+        if (case/"attempt.json").exists():
+            rows.append(interrupted(case, dict(session_id=COPY_DIAG, run_id=f"r{i}", window_id="w1",
+                       pair_id="d-copy", provider_requested="software", tx_profile=mode), 2))
+            break
         proof = read(case/"proof.json")
         raw = (case/"copies.csv").read_bytes()
         wire = proof["wire"]
@@ -478,8 +520,12 @@ def copy_rows(folder):
 
 
 def verify_copy(rows):
-    require(len(rows) == 2, "copy cases")
+    require(len(rows) == 2 or (len(rows)==1 and rows[0]["status"]=="interrupted"), "copy cases")
     for row, mode in zip(rows, ["stock","stream32"]):
+        if row["status"] == "interrupted":
+            require(row["tx_profile"] == mode and row["planned_windows"] == 2 and row["integrity"] is None,
+                    "incomplete copy proof")
+            continue
         calls = row["calls"]
         require(row["tx_profile"] == mode and len(calls) == 2 and row["outer_start_ns"] < row["outer_end_ns"]
                 and row["integrity"] and row["provider"] == "nettle" and row["smb_bytes"] == 16*MIB
@@ -518,7 +564,7 @@ def probe(folder, batch):
                    pair_id=f"{batch}-{item['arm']}-{run['plan'][i-1]['replica']}",
                    provider_requested=item["arm"], md_state="idle", nfs_offer_Bps=0, nfs_bytes=0)
         if item["status"] == "interrupted":
-            row.update(status="interrupted", stop_reason="case_incomplete")
+            row = interrupted(case, row, len(run["plan"]))
         else:
             row.update(status="success", smb_bytes=16*MIB, smb_verified_bytes=16*MIB,
                        read_max_bytes=122880, integrity=True, tx_message_bytes_histogram=geometry(122880),
@@ -527,15 +573,31 @@ def probe(folder, batch):
                        clock_hz=item["clk_tck"], nas_span_ms=item["nas_span_ms"],
                        nas_busy_ticks=item["nas_busy_ticks"], nas_softirq_ticks=item["nas_softirq_ticks"],
                        instrumented=item["timing"])
+            proof = read(case/"proof.json")["proof"]
+            require(proof["cesa_ops"] == (137 if item["arm"] == "afalg" else 0)
+                    and proof["fallback_ops"] == 0 and proof["verified_bytes"] == 16*MIB
+                    and proof["provider_actual"] == row["provider"], "probe proof")
+            row.update(cesa_ops=proof["cesa_ops"], fallback_ops=0,
+                       negotiated_read_bytes=read(case/"negotiate.json")["negotiated_read_write_trans"][0])
             if item["timing"]:
                 records = []
+                faults = {"minor": [0,0,0,0], "major": [0,0,0,0]}
                 for line in (case/"aead.csv").read_bytes().splitlines():
                     fields = list(map(int, line.split(b",")))
                     if fields[3] < 32768:
                         continue
+                    for label, top, nested, empty in (("minor", 7, 16, 20), ("major", 11, 18, 21)):
+                        timeline = [fields[k] for k in (empty, top, nested, nested+1, top+1)]
+                        require(sorted(timeline) == timeline, "probe stage")
+                        for n in range(4):
+                            faults[label][n] += timeline[n+1]-timeline[n]
                     records.append(dict(nas_start_ns=fields[0], nas_end_ns=fields[1],
                                         thread_cpu_ns=fields[2], message_bytes=fields[3]))
 
+                for label in faults:
+                    stages = item["aead"][label]["thread_by_stage"]
+                    names = ("empty", "before_contiguous", "inside_contiguous", "after_contiguous")
+                    require(faults[label] == [stages[k]["total"] for k in names], "fault stage sums")
                 hashes[f"calls_{i}"] = sha((case/"aead.csv").read_bytes())
                 row.update(gnutls_thread_cpu_ns=item["aead"]["thread_cpu_ns"], calls=records,
                            minor=item["aead"]["minor"], major=item["aead"]["major"])
@@ -655,12 +717,16 @@ def validate(folder):
                     for mode in (("stock", "stream32") if pair != 2 else ("stream32", "stock"))]
     if batch == OBSERVED:
         sequence = sequence[:2]
-    require(batch in B1 or len(rows) == len(sequence), "plan coverage")
+    require(batch in B1 or len(rows) == len(sequence) or
+            (rows[-1]["status"] == "interrupted" and len(rows) < len(sequence)
+             and rows[-1]["planned_windows"] == len(sequence)), "plan coverage")
     prior = last_counter = last_eth = 0
     expected = set()
     for i, row in enumerate(rows, 1):
-        if batch in B1 and row["status"] == "interrupted":
-            require(row["stop_reason"] == "case_incomplete" and row["worker_cpu_ns"] is None,
+        if row["status"] == "interrupted":
+            require(row["session_id"] == batch and row["run_id"] == f"r{i}" and row["window_id"]=="w1"
+                    and row["stop_reason"] == "case_incomplete" and row["worker_cpu_ns"] is None
+                    and row["integrity"] is None and row["smb_bytes"] is None and row["planned_windows"] >= i,
                     "incomplete case")
             continue
         require(row["session_id"] == batch and row["run_id"] == f"r{i}" and row["window_id"]=="w1"

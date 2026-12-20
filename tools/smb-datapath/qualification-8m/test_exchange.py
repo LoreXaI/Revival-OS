@@ -112,6 +112,20 @@ class Evidence(unittest.TestCase):
         self.assertEqual(stats["child_user_ns"], 10000000)
         self.assertEqual(stats["child_minor_faults"], 1)
 
+    def test_interruption(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            case = Path(tmp)
+            (case/"attempt.json").write_bytes(e.encode(dict(status="interrupted", exception="TimeoutError")))
+            (case/"phases.jsonl").write_bytes(e.encode(dict(stage="clients", start=1.2, end=2.3,
+                                                         nfs_bytes=8128, nfs={"verified":False})))
+            row = e.interrupted(case, {}, 10)
+            self.assertEqual(row["planned_windows"], 10)
+            self.assertEqual(row["status"], "interrupted")
+            self.assertEqual(row["nfs_bytes"], 8128)
+            self.assertIsNone(row["integrity"])
+            self.assertIsNone(row["worker_cpu_ns"])
+            self.assertIsNone(row["smb_bytes"])
+
     def test_available_batches(self):
         for folder in (e.HERE/"sim06").glob("*"):
             if folder.is_dir():

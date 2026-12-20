@@ -29,12 +29,16 @@ def subtract(lhs, rhs):
 def summary(rows):
     results, pairs = [], {}
     for row in rows:
+        if row["status"] == "interrupted":
+            results.append(dict(kind="window", key=row["run_id"], status="interrupted",
+                                arm=row["tx_profile"] if row["tx_profile"] != "r4" else row["provider_requested"]))
+            continue
         mode = row["tx_profile"] if row["stage"] == "copies" else row["provider_requested"]
         data = metrics(row)
         results.append(dict(kind="window", key=row["run_id"], status=row["status"], arm=mode, **data))
         if row["stage"] in ("comparison", "copies") and row["status"] == "success":
             pairs.setdefault(row["pair_id"], {})[mode] = data
-    if rows[0]["stage"] == "opening" and all(r["status"]=="success" for r in (rows[0],rows[-1])):
+    if rows[0].get("stage") == "opening" and all(r["status"]=="success" for r in (rows[0],rows[-1])):
         results.append(dict(kind="drift", key="closing-opening", status="success", arm="afalg",
                             **subtract(metrics(rows[-1]), metrics(rows[0]))))
 

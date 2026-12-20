@@ -108,3 +108,18 @@ Il [pilota con campioni dopo ciascun GET](../../../tools/smb-datapath/qualificat
 | Software inattivo | 0 | 0, 0, 0, 0 | 476 |
 
 Zero fault maggiori per il worker. Il valore zero della CPU inattiva indica zero tick osservati, a 100 Hz. La differenza NFS fra i due bracci attivi esclude l'attribuzione diretta della variazione globale a CESA. I segmenti includono il costo delle attese in programma. Le finestre del piano `b1-geometry-01` usano solo i due estremi del worker, con `sample_after_get=false`. Vanno confrontate all'interno di quel piano.
+
+### Revisione tecnica B3 della sonda B1
+
+Il [lotto diagnostico separato](../../../tools/smb-datapath/qualification-8m/sim06/b1-probe-01/manifest.json) comprende otto GET verificati senza NFS. Quattro hanno la sonda attiva. Le 548 chiamate dati osservate conservano gli estremi sul monotono NAS e la CPU del thread. La riproduzione conferma separatamente le differenze dei contatori prima, dentro e dopo la chiamata contigua, per i soli intervalli del thread. L'ordine delle due coppie si inverte fra repliche.
+
+| Braccio | Fault minori prima della chiamata contigua | Dentro | Dopo | Intervallo processo fra inizio della prima e fine dell'ultima risposta dati |
+|---|---:|---:|---:|---:|
+| Software 1 | 1.024 | 0 | 0 | 3.934 |
+| AF_ALG 1 | 1.629 | 60 | 0 | 3.798 |
+| AF_ALG 2 | 1.663 | 60 | 0 | 3.809 |
+| Software 2 | 846 | 0 | 0 | 3.979 |
+
+I 60 fault interni con AF_ALG avvengono tutti alla prima risposta dati. L'intervallo vuoto di controllo ha zero fault. I totali del processo includono le attività fra le chiamate e degli altri thread. In questo carico il contributo ricorrente del thread è precedente all'ingresso contiguo. Il contatore non distingue allocazione, riuso, raccolta delle iovec o sito di memoria. Le frequenze osservate nel GET diagnostico non vanno applicate ai tre GET con NFS del pilota.
+
+Il replay completo del [test software](../../../tools/smb-datapath/qualification-8m/verify.sh) è stato ripetuto dalla revisione `5a5e6ae` estratta in una directory pulita, con le stesse dipendenze esterne verificate. Tutti i risultati funzionali e strutturali del confronto coincidono.
