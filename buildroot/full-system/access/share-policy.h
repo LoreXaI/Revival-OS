@@ -6,7 +6,11 @@
 #include <sys/types.h>
 
 #define SHARE_POLICY_MAX_SHARES 16
+/* Grants per share and concurrent native groups stay bounded independently
+ * of the lifetime allocation range. */
 #define SHARE_POLICY_MAX_GROUPS 16
+#define MANAGED_FIRST_GID 3100
+#define MANAGED_LAST_GID 3355
 #define SHARE_POLICY_MAX_NAME 32
 #define SHARE_POLICY_MAX_DIRECTORY 64
 #define SHARE_POLICY_MAX_PATH 255

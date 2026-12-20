@@ -23,6 +23,7 @@
 #include <sys/wait.h>
 #include <unistd.h>
 #include "publication.h"
+#include "share-policy.h"
 #include "samba-lifecycle.h"
 
 #define STATE "/var/lib/revival-state"
@@ -32,9 +33,12 @@
 #define SAMBA "/usr/sbin/revival-smb-read-only"
 #define SFTP_DATA "/usr/sbin/revival-sftp-data"
 #define MAX_USERS 32
-#define MAX_GROUPS 16
+#define MAX_ACTIVE_GROUPS 16
 #define FIRST_UID 3000
-#define FIRST_GID 3100
+#define FIRST_GID MANAGED_FIRST_GID
+#define LAST_LEGACY_GID 3115
+#define LEGACY_GROUPS (LAST_LEGACY_GID - FIRST_GID + 1)
+#define GROUP_IDS "group-ids"
 #define ADMIN "revival-admin"
 #define LIMIT 8192
 #define GROUP_STORE_LIMIT 16384
@@ -51,7 +55,9 @@ struct role_group {
 struct accounts {
     size_t users, groups;
     struct person person[MAX_USERS];
-    struct role_group group[MAX_GROUPS];
+    struct role_group group[LEGACY_GROUPS + MAX_ACTIVE_GROUPS];
+    unsigned issued;
+    char reserved[MANAGED_LAST_GID - LAST_LEGACY_GID][25];
     char revision[65], generation[33];
 };
 
@@ -187,17 +193,17 @@ static bool read_shadow(FILE *fp,struct accounts *db)
 static bool read_group(FILE *fp,struct accounts *db)
 {
     char line[1024], *field[4];
-    unsigned next=FIRST_GID;
+    unsigned next=FIRST_GID, active=0;
     db->groups=0;
     while (fgets(line,sizeof(line),fp)) {
         if (!split(line,field,4) || !valid_name(field[0]) ||
             (strcmp(field[1],"x") && strcmp(field[1],"!")) ||
-            db->groups>=MAX_GROUPS || which_group(db,field[0])>=0 ||
+            db->groups>=LEGACY_GROUPS+MAX_ACTIVE_GROUPS || which_group(db,field[0])>=0 ||
             (!db->groups && (strcmp(field[0],ADMIN) || strcmp(field[1],"x"))))
             return false;
         char *end;
         unsigned long gid=strtoul(field[2],&end,10);
-        if (*end || gid<next || gid>=FIRST_GID+MAX_GROUPS ||
+        if (*end || gid<next || gid>MANAGED_LAST_GID ||
             (!db->groups && gid!=FIRST_GID) || !digits(field[2],(unsigned)gid))
             return false;
         next=(unsigned)gid+1;
@@ -205,7 +211,8 @@ static bool read_group(FILE *fp,struct accounts *db)
         strcpy(row->name,field[0]);
         row->gid=(unsigned)gid;
         row->retired=!strcmp(field[1],"!");
-        if (row->retired && *field[3]) return false;
+        if (row->retired && (*field[3] || gid>LAST_LEGACY_GID)) return false;
+        if (!row->retired && ++active>MAX_ACTIVE_GROUPS) return false;
         if (*field[3]) {
             char *member;
             while ((member=strsep(&field[3],","))) {
@@ -267,6 +274,73 @@ static bool revision(struct accounts *db)
     return ok;
 }
 
+/* Old roots replace accounts/ as a unit. Keep permanent reservations beside
+ * it, under the same state lock. Only live extended groups go into group.
+ * The immutable legacy ceiling row prevents old roots allocating more names. */
+static bool read_ids(FILE *fp,struct accounts *db)
+{
+    char line[64], *part[2];
+    if (!fgets(line,sizeof(line),fp) || !split(line,part,2) ||
+        strcmp(part[0],"v1")) return false;
+    unsigned long count=strtoul(part[1],NULL,10);
+    if (!count || count>MANAGED_LAST_GID-LAST_LEGACY_GID || !digits(part[1],count))
+        return false;
+    for (unsigned i=0;i<count;i++) {
+        unsigned gid=LAST_LEGACY_GID+1+i;
+        if (!fgets(line,sizeof(line),fp) || !split(line,part,2) ||
+            !digits(part[0],gid) || !valid_name(part[1])) return false;
+        int idx=which_group(db,part[1]);
+        if (idx>=0 && db->group[idx].gid!=gid) return false;
+        for (unsigned j=0;j<i;j++)
+            if (!strcmp(db->reserved[j],part[1])) return false;
+        strcpy(db->reserved[i],part[1]);
+    }
+    db->issued=(unsigned)count;
+    return fgetc(fp)==EOF && feof(fp);
+}
+
+static bool load_ids(struct accounts *db,int state)
+{
+    int fd=openat(state,GROUP_IDS,O_RDONLY|O_NONBLOCK|O_NOFOLLOW|O_CLOEXEC);
+    if (fd<0) return errno==ENOENT && db->group[db->groups-1].gid<=LAST_LEGACY_GID;
+    FILE *fp=mode_owner(fd,S_IFREG,0600,LIMIT) ? fdopen(fd,"r") : NULL;
+    if (!fp) { close(fd); return false; }
+    bool ok=read_ids(fp,db);
+    if (fclose(fp) || !ok) return false;
+    bool ceiling=false;
+    for (size_t i=0;i<db->groups;i++) {
+        const struct role_group *g=&db->group[i];
+        if (g->gid==LAST_LEGACY_GID) ceiling=true;
+        if (g->gid>LAST_LEGACY_GID &&
+            (g->gid>LAST_LEGACY_GID+db->issued ||
+             strcmp(g->name,db->reserved[g->gid-LAST_LEGACY_GID-1]))) return false;
+    }
+    return ceiling;
+}
+
+/* Durable before the account swap. A failed create may burn an ID but can
+ * never publish an unreserved one. Existing reservations are never edited. */
+static bool reserve_id(int state,const struct accounts *db)
+{
+    char tmp[]=STATE "/.group-ids.XXXXXX";
+    int fd=mkostemp(tmp,O_CLOEXEC);
+    if (fd<0) return false;
+    FILE *fp=fdopen(fd,"w");
+    bool ok=false;
+    if (fp) {
+        fprintf(fp,"v1:%u\n",db->issued);
+        for (unsigned i=0;i<db->issued;i++)
+            fprintf(fp,"%u:%s\n",LAST_LEGACY_GID+1+i,db->reserved[i]);
+        ok=!ferror(fp) && fflush(fp)==0 && fsync(fd)==0;
+        if (fclose(fp)) ok=false;
+    } else close(fd);
+    if (!ok || renameat(AT_FDCWD,tmp,state,GROUP_IDS)) {
+        unlink(tmp);
+        return false;
+    }
+    return fsync(state)==0;
+}
+
 static bool load(struct accounts *db,int state,bool *found)
 {
     int root=openat(state,"accounts",O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC);
@@ -276,7 +350,7 @@ static bool load(struct accounts *db,int state,bool *found)
         db->groups=1;
         db->group[0]=(struct role_group){.name=ADMIN,.gid=FIRST_GID};
         memset(db->generation,'0',32);
-        return revision(db);
+        return load_ids(db,state) && revision(db);
     }
     *found=true;
     bool ok=mode_owner(root,S_IFDIR,0700,0);
@@ -300,7 +374,7 @@ static bool load(struct accounts *db,int state,bool *found)
         }
     }
     close(root);
-    return ok && revision(db);
+    return ok && load_ids(db,state) && revision(db);
 }
 
 static bool store(struct accounts *db,int state,bool present)
@@ -791,10 +865,18 @@ static int modify(struct accounts *db,const char *action,json_t *request,const c
         if (!password_valid(field(request,"password"),false)) return 2;
     } else if (!strcmp(action,"group-create") && keys==2) {
         unsigned gid=db->group[db->groups-1].gid+1;
-        if (db->groups==MAX_GROUPS || gid>=FIRST_GID+MAX_GROUPS) {
+        if (db->issued) gid=LAST_LEGACY_GID+db->issued+1;
+        size_t active=0;
+        for (size_t i=0;i<db->groups;i++) active+=!db->group[i].retired;
+        if (active>=MAX_ACTIVE_GROUPS || gid>MANAGED_LAST_GID) {
             *error="group_limit";
             return 3;
         }
+        for (unsigned i=0;i<db->issued;i++)
+            if (!strcmp(name,db->reserved[i])) {
+                *error="identity_conflict";
+                return 3;
+            }
         if (group>=0 || getgrnam(name) || getgrgid(gid)) {
             *error="identity_conflict";
             return 3;
@@ -802,10 +884,18 @@ static int modify(struct accounts *db,const char *action,json_t *request,const c
         struct role_group *g=&db->group[db->groups++];
         strcpy(g->name,name);
         g->gid=gid;
+        if (gid>LAST_LEGACY_GID) strcpy(db->reserved[db->issued++],name);
     } else if (!strcmp(action,"group-remove") && keys==2) {
         if (group<=0 || db->group[group].retired) return 2;
-        db->group[group].retired=true;
-        db->group[group].membership=0;
+        if (db->group[group].gid>LAST_LEGACY_GID) {
+            db->groups--;
+            memmove(&db->group[group],&db->group[group+1],
+                    (db->groups-group)*sizeof(db->group[0]));
+            db->group[db->groups]=(struct role_group){0};
+        } else {
+            db->group[group].retired=true;
+            db->group[group].membership=0;
+        }
     } else if (!strcmp(action,"group-members") && keys==3) {
         json_t *members=json_object_get(request,"members");
         if (group<0 || db->group[group].retired || !json_is_array(members) || json_array_size(members)>MAX_USERS) return 2;
@@ -963,6 +1053,8 @@ int main(int argc,char **argv)
             return fail(4,"password_hash_unavailable");
     }
     if (!revision(&db)) return fail(4,"revision_unavailable");
+    if (!strcmp(action,"group-create") && db.group[db.groups-1].gid>LAST_LEGACY_GID &&
+        !reserve_id(state,&db)) return fail(4,"group_reservation_unconfirmed");
     bool changed = strcmp(previous, db.revision) != 0;
     int smb_lifecycle = -1;
     if (changed && (!strcmp(action, "group-members") || !strcmp(action, "group-remove")) &&

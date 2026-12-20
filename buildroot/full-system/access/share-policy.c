@@ -5,7 +5,6 @@
 #include <string.h>
 #include <strings.h>
 
-#define MANAGED_FIRST_GID 3100
 #define ADMIN_GROUP "revival-admin"
 
 static const char *string_field(const json_t *object, const char *key, size_t max)
@@ -96,7 +95,7 @@ static bool parse_group(const json_t *record, struct share_group *group)
     json_int_t gid = json_integer_value(id);
     enum share_permission permission = parse_permission(string_field(record, "permission", 5));
     if (!valid_group_name(name) || !json_is_integer(id) || gid < MANAGED_FIRST_GID ||
-        gid >= MANAGED_FIRST_GID + SHARE_POLICY_MAX_GROUPS ||
+        gid > MANAGED_LAST_GID ||
         ((gid == MANAGED_FIRST_GID) != (!strcmp(name, ADMIN_GROUP))) || permission == SHARE_NONE)
         return false;
 

@@ -247,7 +247,7 @@ static bool parse_policy(const json_t *record, bool request, struct policy *out)
             unsigned gid;
             const char *permission = string(grant, "permission");
             if (!json_is_object(grant) || json_object_size(grant) != 2 ||
-                !extract_id(json_object_get(grant, "gid"), 3100, 3115, &gid) ||
+                !extract_id(json_object_get(grant, "gid"), MANAGED_FIRST_GID, MANAGED_LAST_GID, &gid) ||
                 !permission || (strcmp(permission, "read") && strcmp(permission, "write")))
                 return false;
             for (size_t j = 0; j < group_index; ++j)
