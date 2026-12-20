@@ -209,3 +209,22 @@ Il [lotto diagnostico](../../../tools/smb-datapath/qualification-8m/sim06/p2-dia
 | Stream32 | 984,263 / 985,008 | 1.969,271 | 5.019,030 | 7,019 |
 
 La differenza di CPU del thread sulle due chiamate è −150,738 ms, pari a −7,11%. Per ogni risposta stream32 la prova conferma zero byte di raccolta e ridistribuzione esplicita, zero allocazioni nel cursore, 232 B di memoria ausiliaria contabilizzata, 257 lotti e 259 chiamate interne. In stock i contatori interni delle copie restano ignoti. Il tempo client comprende il relay e i controlli diagnostici. La variazione di CPU riguarda solo la funzione TX nella singola coppia osservata. Restano distinti costo del worker, carico del sistema, tempo di produzione dell'intera risposta e prestazioni con NFS concorrente.
+
+### Revisione tecnica B3 della ripetizione continua con sonda
+
+Il [secondo lotto continuo](../../../tools/smb-datapath/qualification-8m/sim06/b1-sites-02/manifest.json) ha completato entrambi i GET da 16 MiB, senza NFS. L'istogramma delle 137 risposte coincide con il relay per ciascun braccio. La risposta corta, di 65.616 B, compare al posto 132 in software e 137 con AF_ALG. Per il secondo braccio sono confermate 137 operazioni dati CESA. I 274 record numerici concordano con i CSV privati su successione, CPU del thread e contatori.
+
+| Conteggio nelle chiamate TX | Software | AF_ALG |
+|---|---:|---:|
+| Fault minori durante l'allocazione iniziale del messaggio | 7 | 61 |
+| Fault minori durante la copia dell'intestazione | 0 | 2 |
+| Fault minori durante la raccolta dei dati | 205 | 1.629 |
+| Fault minori durante la chiamata contigua | 0 | 60 |
+| Totale fault minori del thread | 212 | 1.752 |
+| CPU totale thread, ms | 2.087,849 | 675,426 |
+| Ricorrenze della base iniziale, su 136 confronti | 118 | 72 |
+| Temporaneo già interamente residente, su 136 risposte piene | 127 | 78 |
+
+Su ogni risposta piena la sorgente è interamente residente al campionamento. Il temporaneo diventa interamente residente entro la fine della raccolta. L'aumento delle pagine residenti durante la copia dei dati corrisponde ai fault del thread in tutte le 272 risposte piene. I totali per le sole risposte piene sono 205 e 1.626. La risposta corta aggiunge tre fault nel secondo braccio. I 60 fault osservati dentro la chiamata contigua si concentrano sulla prima risposta AF_ALG. Nessun fault maggiore, residuo non attribuito o movimento del temporaneo durante la crescita.
+
+Nel flusso continuo la differenza dei fault durante la raccolta è 1.424. Nelle finestre a un GET breve per appuntamento è zero. I due disegni cambiano anche lunghezza dei GET, richieste contemporanee e presenza di NFS. I contatori individuano l'intervallo in cui i fault si manifestano, lasciando aperta la causa della diversa residenza iniziale. Il [riepilogo B1](../../../tools/smb-datapath/memory-8m/site_summary.py) distingue i cambi di base virtuale dalle osservazioni di residenza.
