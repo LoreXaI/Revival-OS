@@ -228,7 +228,10 @@ def audit(root, required_overlays=()):
         elif (path + "/").startswith(ALTERNATE) or re.match(r"etc/rc\d\.d/", path + "/"):
             fail(path, "outside standard service dispatch and reviewed hooks")
     for line, (_, service, overlay) in TICKS.items():
-        installed = targets[line] in files or f"etc/init.d/{service}" in files
+        init = f"etc/init.d/{service}"
+        if overlay in required_overlays and init not in files:
+            fail(init, "missing required overlay init script")
+        installed = targets[line] in files or init in files
         if line not in ticks and (installed or overlay in required_overlays):
             fail(CRONTAB, f"missing required cron action: {line}")
     if ticks and "etc/init.d/S50crond" not in files:

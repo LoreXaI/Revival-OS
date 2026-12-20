@@ -120,6 +120,17 @@ def negative(root):
     install(table, full, 0o600)
     run(AUDIT, root)
     run(AUDIT, root, *both)
+    for service in ("S43revival-storage-health", "S44revival-storage-events",
+                    "S46revival-storage-maintenance", "S54revival-media"):
+        relative = f"etc/init.d/{service}"
+        script = root / relative
+        original = script.read_bytes()
+        mode = script.stat().st_mode & 0o777
+        script.unlink()
+        rejected(relative, "missing required overlay init script", *both)
+        script.write_bytes(original)
+        script.chmod(mode)
+    run(AUDIT, root, *both)
     for duty in full.splitlines():
         table.write_text(full.replace(duty + "\n", ""))
         rejected(path, f"missing required cron action: {duty}")
