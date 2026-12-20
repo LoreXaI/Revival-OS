@@ -33,7 +33,6 @@ cesa_torrent_default=${REVIVAL_RTORRENT_CESA_DEFAULT:-0}
 cesa_gnutls=${REVIVAL_CESA_GNUTLS:-}
 cesa_skcipher=${REVIVAL_CESA_ALGIF_SKCIPHER:-}
 cesa_samba_manifest=${REVIVAL_CESA_SAMBA_MANIFEST:-}
-samba_s1=${REVIVAL_SAMBA_S1:-0}
 stable=${REVIVAL_STABLE:-0}
 stable_qcontrol=${REVIVAL_STABLE_QCONTROL:-}
 stable_ethtool=${REVIVAL_STABLE_ETHTOOL:-}
@@ -186,6 +185,14 @@ if [[ -n $cesa_libtorrent ]]; then
     test -f "$cesa_libtorrent"
     readelf -h "$cesa_libtorrent" | grep -Eq 'Machine:[[:space:]]+ARM'
     readelf -d "$cesa_libtorrent" | grep -Fq 'Library soname: [libtorrent.so.21]'
+fi
+# Only the integrated release template defaults to packaging S1.
+samba_s1=${REVIVAL_SAMBA_S1:-}
+if [[ -z $samba_s1 ]]; then
+    samba_s1=0
+    if [[ $release_template == 1 && -n $cesa_gnutls && -n $discovery_target ]]; then
+        samba_s1=1
+    fi
 fi
 case "$samba_s1" in
     0) ;;

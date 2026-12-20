@@ -15,7 +15,7 @@ cesa_policy=cesa-enabled
 s1_daemon=/usr/libexec/revival/samba-s1/smbd
 s1_library=/usr/lib/revival/samba-s1/tx.so
 s1_manifest=/usr/share/revival/samba-s1/SHA256SUMS
-s1_policy=s1-enabled
+s1_disabled=$runtime/s1-disabled
 pidfile=$runtime/managed.pid
 operation=${1:-}
 select_mode() {
@@ -288,7 +288,8 @@ select_backend() {
     else
         daemon=$cesa_daemon
         backend='isolated GnuTLS (CESA eligible)'
-        if (state=$runtime; policy_enabled "$s1_policy") && s1_packaged; then
+        # Only an absent override permits S1, including on a fresh /run.
+        if [ ! -e "$s1_disabled" ] && [ ! -L "$s1_disabled" ] && s1_packaged; then
             daemon=$s1_daemon
             backend='isolated GnuTLS (S1 TX eligible)'
         fi
@@ -310,10 +311,8 @@ private_mapping_ready() {
     ' "/proc/$1/maps"
 }
 
-start_owned() {
-    if pidof smbd >/dev/null || listening; then fail 'an SMB server already exists'; fi
-    prepare_runtime
-    select_backend
+launch_selected() {
+    ready=no
     printf '%s\n' "$address" > "$runtime/address"
     printf '%s\n' "$access" > "$runtime/mode"
     printf '%s\n' "$backend" > "$runtime/backend"
@@ -328,11 +327,32 @@ start_owned() {
     for attempt in 1 2 3 4 5; do
         if pid=$(owned_pid) && listening && private_mapping_ready "$pid"; then
             trap - EXIT HUP INT TERM
+            ready=yes
             printf 'SMB3.1.1 running on %s (%s), backend %s\n' "$address" "$access" "$backend"
             return 0
         fi
         sleep 1
     done
+}
+
+start_owned() {
+    local ready
+    if pidof smbd >/dev/null || listening; then fail 'an SMB server already exists'; fi
+    prepare_runtime
+    select_backend
+    launch_selected
+    [ "$ready" = yes ] && return 0
+    [ "$daemon" = "$s1_daemon" ] || fail 'smbd did not become ready, see the runtime log'
+
+    # Keep errexit active during launch. Only a readiness timeout reaches
+    # here. Never retry a live connection or overlap two listeners.
+    stop_owned || fail 'S1 cleanup incomplete, refusing S0'
+    trap - EXIT HUP INT TERM
+    if pidof smbd >/dev/null || listening; then fail 'Samba still busy, refusing S0'; fi
+    daemon=$cesa_daemon
+    backend='isolated GnuTLS (S0 after S1 startup timeout)'
+    launch_selected
+    [ "$ready" = yes ] && return 0
     fail 'smbd did not become ready, see the runtime log'
 }
 
@@ -405,7 +425,7 @@ case "$operation" in
         fi
         ;;
     s1-enable|s1-disable)
-        # One-boot opt-in. No write to the persistent Samba or CESA policy.
+        # The S0 override lasts for this boot only. Keep the CESA policy intact.
         if [ -e "$pidfile" ] || [ -L "$pidfile" ] || pidof smbd >/dev/null; then
             fail 'stop Samba before selecting S0 or S1'
         fi
@@ -414,13 +434,13 @@ case "$operation" in
             [ "$state" != "$runtime" ] && policy_enabled "$cesa_policy" ||
                 fail 'the active persistent CESA policy is required'
             s1_packaged || fail 'the S1 package is unavailable'
-            state=$runtime
-            if [ ! -e "$runtime/$s1_policy" ] && [ ! -L "$runtime/$s1_policy" ]; then
-                : > "$runtime/$s1_policy"
-            fi
-            policy_enabled "$s1_policy" || fail 'invalid S1 marker'
+            rm -f -- "$s1_disabled"
         else
-            rm -f -- "$runtime/$s1_policy"
+            if [ ! -e "$s1_disabled" ] && [ ! -L "$s1_disabled" ]; then
+                : > "$s1_disabled"
+            fi
+            state=$runtime
+            policy_enabled s1-disabled || fail 'invalid S0 override'
         fi
         printf '%s\n' 'Revival Samba: TX policy applies on the next start until reboot'
         ;;

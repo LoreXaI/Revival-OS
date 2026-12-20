@@ -1,13 +1,14 @@
 #!/bin/bash
 # Assemble the LCD Net firmware template from the prepared TS-419P+ build inputs.
 set -euo pipefail
-samba_s1=0
-if [[ ${1:-} == --samba-s1 ]]; then
-    samba_s1=1
-    shift
-fi
+samba_s1=1
+case ${1:-} in
+    --samba-s1) shift ;; # Retain the former explicit selection.
+    --samba-s0) samba_s1=0; shift ;;
+    --*) printf 'Unknown option: %s\n' "$1" >&2; exit 2 ;;
+esac
 if [[ $# != 2 ]]; then
-    printf 'Usage: %s [--samba-s1] PREPARED_BUILD_INPUTS NEW_TEMPLATE_EXT4\n' "$0" >&2
+    printf 'Usage: %s [--samba-s0|--samba-s1] PREPARED_BUILD_INPUTS NEW_TEMPLATE_EXT4\n' "$0" >&2
     exit 2
 fi
 
