@@ -1,0 +1,18 @@
+# Verifica incrociata di A3 sul modello RX
+
+Il confronto riguarda la macchina a stati A2 e il prototipo A1. I nomi delle funzioni rimandano ai sorgenti Linux 6.12.119 del laboratorio. I valori ARM derivano dal rilevamento offline della struttura dei tipi. Non sono un censimento della RAM occupata sul NAS.
+
+| Controllo | Evidenza | Conseguenza |
+|---|---|---|
+| R0 e R1 | net/core/skbuff.c, __netdev_alloc_skb e napi_alloc_skb, mm/page_alloc.c, __page_frag_alloc_align | In softirq i dati possono provenire dalla stessa cache di frammenti. Differiscono i percorsi dei metadati. Non imputare una nuova pagina fisica per ogni allocazione SKB. |
+| R2, R3 | net/core/skbuff.c, napi_build_skb, skb_pp_recycle e rilascio del buffer | Il clone aggiunge un riferimento e metadati. La pagina dati è unica fino all'ultimo rilascio. Un riferimento esterno può sopravvivere all'ultimo SKB e impedire il riciclo. |
+| Restituzioni | net/core/page_pool.c, page_pool_create, page_pool_napi_local e page_pool_put_unrefed_netmem | Il prototipo non imposta napi e usa cpuid −1. L'ultimo rilascio via stack con allow_direct falso passa dalla coda di restituzioni, anche in softirq. Il copybreak R3 può restituire direttamente nel contesto consentito. |
+| DMA | net/core/page_pool.c, page_pool_dma_map e __page_pool_put_page | Non sommare una seconda pagina per un mapping persistente. Distinguere le sincronizzazioni dai mapping. Una restituzione respinta per coda piena può già aver effettuato la sincronizzazione per dispositivo. |
+| Coda | include/linux/ptr_ring.h, __ptr_ring_set_size e __ptr_ring_discard_one | Con puntatore da 4 B e linea da 32 B, le celle ritirate vengono liberate in gruppi di 16 per dimensioni almeno 32, altrimenti una alla volta. Un residuo di puntatore non è un proprietario aggiuntivo. |
+| XArray | include/linux/mm.h, include/linux/poison.h e include/linux/xarray.h | Nel profilo a PAGE_OFFSET 0xc0000000, firma 0x40, nessun delta di poison e BASE_SMALL disattivata, il campo indice ha 23 bit e un nodo copre 64 slot. Il volume stimato al massimo indice compatto non equivale a una misura di SLUB. |
+
+Il layout ordinario ha skb_shared_info di 248 B, quindi 256 B dopo l'allineamento, più 1.568 B di testa e dati. Con 1.824 B per frammento su 32 KiB entrano 17 frammenti. A partire da cache vuota servono otto blocchi di ordine 3 per 128 descrittori e 64 pagine dati sottostanti. In ordine zero ci stanno due frammenti per pagina. Anche qui sono necessarie 64 pagine per 128 descrittori, con diversa distribuzione temporale dei rilasci. Il pool a pagine intere usa invece 128 pagine dati prima di trattenere copie, riferimenti o restituzioni aggiuntive. Una parte del divario è compensata dai metadati SKB non preallocati nel ring del pool.
+
+Due punti emersi dalla revisione sono stati trasmessi ad A2. Se fallisce un mapping transitorio il driver restituisce la pagina al pool e non pubblica il descrittore. Nel conteggio delle pagine persistenti distaccate, un frammento R3 copiato e trattenuto da un altro utente non va sottratto due volte. Il caso esplicito è un frame da 64 B con rilascio dello SKB e riferimento esterno residuo. Il modello ora distingue detached_pool dalle pagine e dai frammenti distaccati complessivi.
+
+I calcoli restano sensibili alla dimensione delle classi SLUB, alla frammentazione delle pagine, alla memoria preesistente delle cache per CPU e alla distribuzione delle restituzioni. Il modello A3 misura separatamente le pagine di lavoro vincolate. Si collega ad A2 solo tramite differenze contemporanee rispetto a C2 e non somma due picchi ottenuti in istanti diversi.
