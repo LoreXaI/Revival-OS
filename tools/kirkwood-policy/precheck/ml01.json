@@ -1,0 +1,39 @@
+{
+  "decision": "NO_GO",
+  "fixed": "c2",
+  "inputs": {
+    "train": "d0b1818ee6f8e369352ca6b8d8baec9044f8dc9093854f6345576d94d3946f8a",
+    "validation": "1e5e9b014abd391f7d30651da2c0d227c528e400066e7d0eeb47051c7b7fb1f7"
+  },
+  "results": {
+    "train": {
+      "above_floor": 18,
+      "distinct_traces": 96,
+      "eligible": 864,
+      "family_count": 3,
+      "fixed_invalid": 0,
+      "max_gain_pct": 4.46217006299221,
+      "mean_gain_pct": 0.06563498116452895,
+      "n": 864,
+      "positive": {
+        "c1": 18
+      }
+    },
+    "validation": {
+      "above_floor": 0,
+      "distinct_traces": 16,
+      "eligible": 144,
+      "family_count": 1,
+      "fixed_invalid": 0,
+      "max_gain_pct": 0.033697057327884625,
+      "mean_gain_pct": 0.001325189914078206,
+      "n": 144,
+      "positive": {
+        "r4": 6
+      }
+    }
+  },
+  "schema": "oracle-first-v1",
+  "source_sha256": "a1bd013c050c471c5a7c656ccf6f51170c7cfd20e00149f1347b710b7f1a40f7",
+  "threshold_pct": 1.0
+}
