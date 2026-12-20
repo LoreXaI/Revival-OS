@@ -228,3 +228,17 @@ Il [secondo lotto continuo](../../../tools/smb-datapath/qualification-8m/sim06/b
 Su ogni risposta piena la sorgente è interamente residente al campionamento. Il temporaneo diventa interamente residente entro la fine della raccolta. L'aumento delle pagine residenti durante la copia dei dati corrisponde ai fault del thread in tutte le 272 risposte piene. I totali per le sole risposte piene sono 205 e 1.626. La risposta corta aggiunge tre fault nel secondo braccio. I 60 fault osservati dentro la chiamata contigua si concentrano sulla prima risposta AF_ALG. Nessun fault maggiore, residuo non attribuito o movimento del temporaneo durante la crescita.
 
 Nel flusso continuo la differenza dei fault durante la raccolta è 1.424. Nelle finestre a un GET breve per appuntamento è zero. I due disegni cambiano anche lunghezza dei GET, richieste contemporanee e presenza di NFS. I contatori individuano l'intervallo in cui i fault si manifestano, lasciando aperta la causa della diversa residenza iniziale. Il [riepilogo B1](../../../tools/smb-datapath/memory-8m/site_summary.py) distingue i cambi di base virtuale dalle osservazioni di residenza.
+
+### Revisione tecnica B3 di P2 con NFS limitato
+
+Le [sei finestre](../../../tools/smb-datapath/qualification-8m/sim06/p2-copy-limit-01/manifest.json) hanno copertura di 60 s al taglio, prefissi SMB verificati senza crescita successiva e dati NFS verificati. Tutti i 12 confronti TCP hanno continuità confermata. La [tabella per finestra e coppia](../../../tools/smb-datapath/qualification-8m/p2-copy-limit-01.tsv) si ottiene con `pairs.py` senza opzioni sullo stesso lotto. Il software è richiesto in entrambe le configurazioni, la misura diretta del percorso appartiene al lotto diagnostico separato.
+
+| Coppia e ordine | Δ SMB, MiB/s | Δ NFS, MiB/s | Δ pausa file massima, s | Δ p95 dashboard, ms |
+|---|---:|---:|---:|---:|
+| 1 · stock, stream32 | +0,267 | +0,017 | −0,400 | +36,121 |
+| 2 · stream32, stock | 0 | 0 | −1,700 | +16,825 |
+| 3 · stock, stream32 | +0,533 | +0,017 | −1,900 | +74,269 |
+
+La differenza è sempre stream32 meno stock. Il guadagno SMB supera 8 MiB complessivi in due coppie, entrambe con stock per primo. Nella coppia inversa i due bracci consegnano 144 MiB ciascuno. Il progresso SMB in byte resta quindi da confermare nell'ordine inverso. La pausa massima del file è minore in tutte e tre le coppie. Il p95 dashboard cresce in tutte, entro 400 ms di scarto, con 20 osservazioni valide per finestra e zero errori. Nessuna perdita NFS. Le differenze di occupazione NAS hanno segno variabile.
+
+Nella finestra r5 stock risultano già residenti 35 pagine SMB su 196.608. Questa finestra concentra 72 dei 104 scarti RX del lotto. Le altre cinque hanno residenza SMB iniziale nulla. La residenza NFS iniziale è nulla in tutte. In r4 stock il delta TCP `total_retrans` arriva a 524 segmenti SMB e 882 NFS. Rimangono zero overrun, errori e drop netdev in tutte le finestre. Conserviamo anche i due casi con maggiori anomalie. Le differenze dei contatori non bastano a spiegare l'andamento delle pause.
