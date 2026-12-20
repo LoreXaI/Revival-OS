@@ -1,0 +1,174 @@
+{
+  "H": {
+    "sha256": "214820a231517618c4ac0187cb38c7939275722ca87291206b202294a9db5a3a",
+    "sites": {
+      "mv643xx_eth_open": [
+        "request_threaded_irq",
+        "netdev_err",
+        "napi_enable",
+        "add_timer",
+        "add_timer",
+        "ioremap",
+        "netdev_err",
+        "napi_disable",
+        "free_irq",
+        "dma_alloc_attrs",
+        "memset",
+        "dma_free_attrs",
+        "iounmap",
+        "ioremap",
+        "netdev_err",
+        "dma_alloc_attrs",
+        "memset",
+        "dma_alloc_attrs",
+        "kfree",
+        "iounmap",
+        "dma_free_attrs"
+      ],
+      "mv643xx_eth_poll": [
+        "timer_delete",
+        "netdev_info",
+        "netif_carrier_off",
+        "netdev_info",
+        "netif_carrier_on",
+        "mod_timer",
+        "napi_complete_done",
+        "netif_tx_wake_queue",
+        "dma_unmap_page_attrs",
+        "skb_put",
+        "eth_type_trans",
+        "napi_gro_receive",
+        "net_ratelimit",
+        "netdev_err",
+        "sk_skb_reason_drop"
+      ],
+      "rxq_refill": [
+        "__netdev_alloc_skb",
+        "dev_kfree_skb_any_reason"
+      ]
+    }
+  },
+  "R0": {
+    "sha256": "88f992231538653018d8f4d3f11ad2e4d22dc34c462031f6f1bf66af7178253f",
+    "sites": {
+      "mv643xx_eth_open": [
+        "request_threaded_irq",
+        "netdev_err",
+        "napi_enable",
+        "add_timer",
+        "add_timer",
+        "ioremap",
+        "netdev_err",
+        "napi_disable",
+        "free_irq",
+        "dma_alloc_attrs",
+        "memset",
+        "dma_free_attrs",
+        "iounmap",
+        "ioremap",
+        "netdev_err",
+        "dma_alloc_attrs",
+        "memset",
+        "dma_alloc_attrs",
+        "kfree",
+        "iounmap",
+        "dma_free_attrs"
+      ],
+      "mv643xx_eth_poll": [
+        "timer_delete",
+        "netdev_info",
+        "netif_carrier_off",
+        "netdev_info",
+        "netif_carrier_on",
+        "mod_timer",
+        "napi_complete_done",
+        "netif_tx_wake_queue",
+        "dma_unmap_page_attrs",
+        "net_ratelimit",
+        "netdev_err",
+        "sk_skb_reason_drop",
+        "skb_put",
+        "eth_type_trans",
+        "napi_gro_receive"
+      ],
+      "rxq_refill": [
+        "__netdev_alloc_skb"
+      ]
+    }
+  },
+  "R1": {
+    "sha256": "644f5ed776ae421051c0ad9e6d6317ac35b3f0ece1382e81e51c79fe7949f10a",
+    "sites": {
+      "mv643xx_eth_open": [
+        "request_threaded_irq",
+        "netdev_err",
+        "napi_enable",
+        "add_timer",
+        "add_timer",
+        "ioremap",
+        "netdev_err",
+        "napi_disable",
+        "free_irq",
+        "dma_alloc_attrs",
+        "memset",
+        "dma_free_attrs",
+        "iounmap",
+        "ioremap",
+        "netdev_err",
+        "dma_alloc_attrs",
+        "memset",
+        "dma_alloc_attrs",
+        "kfree",
+        "iounmap",
+        "dma_free_attrs"
+      ],
+      "mv643xx_eth_poll": [
+        "timer_delete",
+        "netdev_info",
+        "netif_carrier_off",
+        "netdev_info",
+        "netif_carrier_on",
+        "mod_timer",
+        "napi_complete_done",
+        "netif_tx_wake_queue",
+        "dma_unmap_page_attrs",
+        "skb_put",
+        "eth_type_trans",
+        "napi_gro_receive",
+        "net_ratelimit",
+        "netdev_err",
+        "sk_skb_reason_drop"
+      ],
+      "rxq_refill": [
+        "napi_alloc_skb",
+        "__netdev_alloc_skb",
+        "dev_kfree_skb_any_reason"
+      ]
+    }
+  },
+  "skbuff": {
+    "sha256": "8600a9a61ffdb31bd539edc0c29ccba1bed2b64254abb025b46e60ed768a0573",
+    "sites": {
+      "__build_skb": [
+        "kmem_cache_alloc_noprof",
+        "memset"
+      ],
+      "__netdev_alloc_skb": [
+        "__alloc_skb",
+        "__page_frag_alloc_align",
+        "__build_skb",
+        "page_frag_free",
+        "__page_frag_alloc_align"
+      ],
+      "napi_alloc_skb": [
+        "__alloc_skb",
+        "page_frag_free",
+        "__page_frag_alloc_align"
+      ],
+      "napi_skb_cache_get": [
+        "kmem_cache_size",
+        "kmem_cache_alloc_bulk_noprof"
+      ]
+    }
+  }
+}

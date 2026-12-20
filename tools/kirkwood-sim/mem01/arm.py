@@ -49,7 +49,7 @@ def compile_one(job):
     tool=cmd[0].removesuffix("gcc")
     symbols=run([tool+"nm",obj]).decode()
     for symbol,expected in [("mv643xx_c0_names",c0),("t0_slots",diag!="off"),
-                            ("mt_slots",diag=="mem"),("page_pool_create",variant in ("R2","R3"))]:
+                            ("mt_slots",diag=="mem"),("page_pool_create",variant.startswith(("R2","R3","R4")))]:
         if (symbol in symbols)!=expected:
             raise ValueError(f"{name} {symbol} mismatch")
     text,data,bss=map(int,run([tool+"size",obj]).decode().splitlines()[-1].split()[:3])

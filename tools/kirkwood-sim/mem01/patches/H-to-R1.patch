@@ -1,0 +1,22 @@
+--- a/drivers/net/ethernet/marvell/mv643xx_eth.c
++++ b/drivers/net/ethernet/marvell/mv643xx_eth.c
+@@ -609,9 +609,16 @@
+ 	struct device *dev = mp->dev->dev.parent;
+ 	struct sk_buff *skb;
+ 
+-	skb = netdev_alloc_skb(mp->dev, mp->skb_size);
+-	if (skb)
+-		skb_reserve(skb, SKB_DMA_REALIGN + 2);
++	if (NET_IP_ALIGN == 2 && in_serving_softirq() &&
++	    !irqs_disabled() && !in_hardirq()) {
++		skb = napi_alloc_skb(&mp->napi, mp->skb_size - 2);
++		if (skb && SKB_DMA_REALIGN)
++			skb_reserve(skb, SKB_DMA_REALIGN);
++	} else {
++		skb = netdev_alloc_skb(mp->dev, mp->skb_size);
++		if (skb)
++			skb_reserve(skb, SKB_DMA_REALIGN + 2);
++	}
+ 	if (!skb)
+ 		return NULL;
+ 

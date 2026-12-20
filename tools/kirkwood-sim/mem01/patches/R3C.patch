@@ -1,0 +1,414 @@
+--- a/drivers/net/ethernet/marvell/mv643xx_eth.c
++++ b/drivers/net/ethernet/marvell/mv643xx_eth.c
+@@ -31,6 +31,7 @@
+ #include <linux/in.h>
+ #include <linux/ip.h>
+ #include <net/tso.h>
++#include <net/page_pool/helpers.h>
+ #include <linux/tcp.h>
+ #include <linux/udp.h>
+ #include <linux/etherdevice.h>
+@@ -334,7 +335,8 @@
+ 	struct rx_desc *rx_desc_area;
+ 	dma_addr_t rx_desc_dma;
+ 	int rx_desc_area_size;
+-	struct sk_buff **rx_skb;
++	void **rx_buf;
++	struct page_pool *pool;
+ };
+ 
+ struct tx_queue {
+@@ -503,6 +505,116 @@
+ 	}
+ }
+ 
++/* MEM-01. One pool per queue and one page per descriptor.
++ * Never reinterpret an existing slot if a fresh allocation fails.
++ */
++#ifndef MEM01_COPYBREAK
++#define MEM01_COPYBREAK 128
++#endif
++#if MEM01_COPYBREAK < 64 || MEM01_COPYBREAK > 512
++#error "MEM01_COPYBREAK must be between 64 and 512"
++#endif
++
++#ifndef MEM01_POOL_SIZE
++#define MEM01_POOL_SIZE 128
++#endif
++
++#define MEM01_PAD (NET_SKB_PAD + SKB_DMA_REALIGN)
++
++static void mem01_pool_init(struct rx_queue *rxq)
++{
++	struct mv643xx_eth_private *mp = rxq_to_mp(rxq);
++	struct page_pool_params params = {
++		.order = 0,
++		.pool_size = MEM01_POOL_SIZE,
++		.nid = NUMA_NO_NODE,
++		.dev = mp->dev->dev.parent,
++		.netdev = mp->dev,
++		.queue_idx = rxq->index,
++		.dma_dir = DMA_FROM_DEVICE,
++		.offset = MEM01_PAD,
++		.max_len = ALIGN(mp->skb_size - SKB_DMA_REALIGN, SMP_CACHE_BYTES),
++#ifndef MEM01_TRANSIENT
++		.flags = PP_FLAG_DMA_MAP | PP_FLAG_DMA_SYNC_DEV,
++#endif
++	};
++
++	BUILD_BUG_ON(MEM01_POOL_SIZE < 8 || MEM01_POOL_SIZE > 512);
++	rxq->pool = NULL;
++	if (NET_IP_ALIGN != 2 || MEM01_PAD % SMP_CACHE_BYTES ||
++	    dma_get_cache_alignment() > SMP_CACHE_BYTES ||
++	    params.offset + params.max_len > SKB_WITH_OVERHEAD(PAGE_SIZE))
++		return;
++
++	rxq->pool = page_pool_create(&params);
++	if (IS_ERR(rxq->pool)) {
++		netdev_warn(mp->dev, "RX%d pool unavailable, using SKBs\n",
++			    rxq->index);
++		rxq->pool = NULL;
++	}
++}
++
++static struct page *mem01_get_page(struct rx_queue *rxq,
++				   dma_addr_t *dma, int *size)
++{
++	struct page_pool *pool = rxq->pool;
++	struct page *page = page_pool_dev_alloc_pages(pool);
++
++	if (!page)
++		return NULL;
++	*size = pool->p.max_len;
++#ifdef MEM01_TRANSIENT
++	*dma = dma_map_page(pool->p.dev, page, MEM01_PAD, *size,
++			    DMA_FROM_DEVICE);
++	if (dma_mapping_error(pool->p.dev, *dma)) {
++		page_pool_put_full_page(pool, page, false);
++		return NULL;
++	}
++#else
++	*dma = page_pool_get_dma_addr(page) + MEM01_PAD;
++#endif
++	return page;
++}
++
++static void mem01_take_page(struct rx_queue *rxq, struct page *page,
++			    struct rx_desc *desc)
++{
++#ifdef MEM01_TRANSIENT
++	dma_unmap_page(rxq->pool->p.dev, desc->buf_ptr, desc->buf_size,
++		       DMA_FROM_DEVICE);
++#else
++	page_pool_dma_sync_for_cpu(rxq->pool, page, 0, rxq->pool->p.max_len);
++#endif
++}
++
++static struct sk_buff *mem01_build(struct rx_queue *rxq, struct page *page,
++				   unsigned int frame)
++{
++	struct mv643xx_eth_private *mp = rxq_to_mp(rxq);
++	bool local = in_serving_softirq() && !irqs_disabled() && !in_hardirq();
++	struct sk_buff *skb;
++
++	if (frame <= MEM01_COPYBREAK) {
++		skb = local ? napi_alloc_skb(&mp->napi, frame) :
++			      netdev_alloc_skb_ip_align(mp->dev, frame);
++		if (skb) {
++			memcpy(skb->data, page_address(page) + MEM01_PAD + 2,
++			       frame);
++			page_pool_put_full_page(rxq->pool, page, local);
++			return skb;
++		}
++	}
++	skb = local ? napi_build_skb(page_address(page), PAGE_SIZE) :
++		      build_skb(page_address(page), PAGE_SIZE);
++	if (!skb) {
++		page_pool_put_full_page(rxq->pool, page, local);
++		return NULL;
++	}
++	skb_reserve(skb, MEM01_PAD + 2);
++	skb->dev = mp->dev;
++	skb_mark_for_recycle(skb);
++	return skb;
++}
+ static int rxq_process(struct rx_queue *rxq, int budget)
+ {
+ 	struct mv643xx_eth_private *mp = rxq_to_mp(rxq);
+@@ -514,6 +626,7 @@
+ 		struct rx_desc *rx_desc;
+ 		unsigned int cmd_sts;
+ 		struct sk_buff *skb;
++		void *buf;
+ 		u16 byte_cnt;
+ 
+ 		rx_desc = &rxq->rx_desc_area[rxq->rx_curr_desc];
+@@ -523,15 +636,21 @@
+ 			break;
+ 		rmb();
+ 
+-		skb = rxq->rx_skb[rxq->rx_curr_desc];
+-		rxq->rx_skb[rxq->rx_curr_desc] = NULL;
++		buf = rxq->rx_buf[rxq->rx_curr_desc];
++		rxq->rx_buf[rxq->rx_curr_desc] = NULL;
+ 
+ 		rxq->rx_curr_desc++;
+ 		if (rxq->rx_curr_desc == rxq->rx_ring_size)
+ 			rxq->rx_curr_desc = 0;
+ 
+-		dma_unmap_single(mp->dev->dev.parent, rx_desc->buf_ptr,
+-				 rx_desc->buf_size, DMA_FROM_DEVICE);
++		if (rxq->pool) {
++			mem01_take_page(rxq, buf, rx_desc);
++			skb = NULL;
++		} else {
++			dma_unmap_single(mp->dev->dev.parent, rx_desc->buf_ptr,
++					 rx_desc->buf_size, DMA_FROM_DEVICE);
++			skb = buf;
++		}
+ 		rxq->rx_desc_count--;
+ 		rx++;
+ 
+@@ -548,7 +667,8 @@
+ 		 * byte CRC at the end of the packet (which we do count).
+ 		 */
+ 		stats->rx_packets++;
+-		stats->rx_bytes += byte_cnt - 2;
++		if (byte_cnt >= 2)
++			stats->rx_bytes += byte_cnt - 2;
+ 
+ 		/*
+ 		 * In case we received a packet without first / last bits
+@@ -563,6 +683,17 @@
+ 		 * The -4 is for the CRC in the trailer of the
+ 		 * received packet
+ 		 */
++		if (unlikely(byte_cnt < ETH_HLEN + 6 || byte_cnt > rx_desc->buf_size))
++			goto err;
++
++		if (rxq->pool) {
++			skb = mem01_build(rxq, buf, byte_cnt - 6);
++			if (!skb) {
++				stats->rx_dropped++;
++				continue;
++			}
++		}
++
+ 		skb_put(skb, byte_cnt - 2 - 4);
+ 
+ 		if (cmd_sts & LAYER_4_CHECKSUM_OK)
+@@ -586,7 +717,10 @@
+ 		if (cmd_sts & ERROR_SUMMARY)
+ 			stats->rx_errors++;
+ 
+-		dev_kfree_skb(skb);
++		if (rxq->pool)
++			page_pool_put_full_page(rxq->pool, buf, false);
++		else
++			dev_kfree_skb(skb);
+ 	}
+ 
+ 	if (rx < budget)
+@@ -595,62 +729,68 @@
+ 	return rx;
+ }
+ 
++static struct sk_buff *mem01_get_skb(struct mv643xx_eth_private *mp,
++				     dma_addr_t *dma, int *size)
++{
++	struct device *dev = mp->dev->dev.parent;
++	struct sk_buff *skb;
++
++	skb = netdev_alloc_skb(mp->dev, mp->skb_size);
++	if (skb)
++		skb_reserve(skb, SKB_DMA_REALIGN + 2);
++	if (!skb)
++		return NULL;
++
++	*size = skb_end_pointer(skb) - (skb->data - 2);
++	*dma = dma_map_single(dev, skb->data - 2, *size, DMA_FROM_DEVICE);
++	if (dma_mapping_error(dev, *dma)) {
++		dev_kfree_skb_any(skb);
++		return NULL;
++	}
++	return skb;
++}
++
+ static int rxq_refill(struct rx_queue *rxq, int budget)
+ {
+ 	struct mv643xx_eth_private *mp = rxq_to_mp(rxq);
+-	int refilled;
+-
+-	refilled = 0;
++	int refilled = 0;
++
+ 	while (refilled < budget && rxq->rx_desc_count < rxq->rx_ring_size) {
+-		struct sk_buff *skb;
+-		int rx;
+ 		struct rx_desc *rx_desc;
+-		int size;
+-
+-		skb = netdev_alloc_skb(mp->dev, mp->skb_size);
+-
+-		if (skb == NULL) {
++		dma_addr_t dma;
++		void *buf;
++		int rx, size;
++
++		if (rxq->pool)
++			buf = mem01_get_page(rxq, &dma, &size);
++		else
++			buf = mem01_get_skb(mp, &dma, &size);
++		if (!buf) {
++			mp->work_rx_refill |= 1 << rxq->index;
+ 			mp->oom = 1;
+-			goto oom;
++			return refilled;
+ 		}
+-
+-		if (SKB_DMA_REALIGN)
+-			skb_reserve(skb, SKB_DMA_REALIGN);
+ 
+ 		refilled++;
+ 		rxq->rx_desc_count++;
+-
+ 		rx = rxq->rx_used_desc++;
+ 		if (rxq->rx_used_desc == rxq->rx_ring_size)
+ 			rxq->rx_used_desc = 0;
+ 
+ 		rx_desc = rxq->rx_desc_area + rx;
+-
+-		size = skb_end_pointer(skb) - skb->data;
+-		rx_desc->buf_ptr = dma_map_single(mp->dev->dev.parent,
+-						  skb->data, size,
+-						  DMA_FROM_DEVICE);
++		rx_desc->buf_ptr = dma;
+ 		rx_desc->buf_size = size;
+-		rxq->rx_skb[rx] = skb;
++		rxq->rx_buf[rx] = buf;
+ 		wmb();
+ 		rx_desc->cmd_sts = BUFFER_OWNED_BY_DMA | RX_ENABLE_INTERRUPT;
+ 		wmb();
+-
+-		/*
+-		 * The hardware automatically prepends 2 bytes of
+-		 * dummy data to each received packet, so that the
+-		 * IP header ends up 16-byte aligned.
+-		 */
+-		skb_reserve(skb, 2);
+ 	}
+ 
+ 	if (refilled < budget)
+ 		mp->work_rx_refill &= ~(1 << rxq->index);
+ 
+-oom:
+ 	return refilled;
+ }
+-
+ 
+ /* tx ***********************************************************************/
+ static inline unsigned int has_tiny_unaligned_frags(struct sk_buff *skb)
+@@ -1970,11 +2110,12 @@
+ 	memset(rxq->rx_desc_area, 0, size);
+ 
+ 	rxq->rx_desc_area_size = size;
+-	rxq->rx_skb = kcalloc(rxq->rx_ring_size, sizeof(*rxq->rx_skb),
++	rxq->rx_buf = kcalloc(rxq->rx_ring_size, sizeof(*rxq->rx_buf),
+ 				    GFP_KERNEL);
+-	if (rxq->rx_skb == NULL)
++	if (rxq->rx_buf == NULL)
+ 		goto out_free;
+ 
++	mem01_pool_init(rxq);
+ 	rx_desc = rxq->rx_desc_area;
+ 	for (i = 0; i < rxq->rx_ring_size; i++) {
+ 		int nexti;
+@@ -2010,8 +2151,20 @@
+ 	rxq_disable(rxq);
+ 
+ 	for (i = 0; i < rxq->rx_ring_size; i++) {
+-		if (rxq->rx_skb[i]) {
+-			dev_consume_skb_any(rxq->rx_skb[i]);
++		if (rxq->rx_buf[i]) {
++			struct rx_desc *desc = &rxq->rx_desc_area[i];
++
++			if (rxq->pool) {
++				struct page *page = rxq->rx_buf[i];
++
++				mem01_take_page(rxq, page, desc);
++				page_pool_put_full_page(rxq->pool, page, false);
++			} else {
++				dma_unmap_single(mp->dev->dev.parent, desc->buf_ptr,
++						 desc->buf_size, DMA_FROM_DEVICE);
++				dev_consume_skb_any(rxq->rx_buf[i]);
++			}
++			rxq->rx_buf[i] = NULL;
+ 			rxq->rx_desc_count--;
+ 		}
+ 	}
+@@ -2028,7 +2181,10 @@
+ 		dma_free_coherent(mp->dev->dev.parent, rxq->rx_desc_area_size,
+ 				  rxq->rx_desc_area, rxq->rx_desc_dma);
+ 
+-	kfree(rxq->rx_skb);
++	page_pool_destroy(rxq->pool);
++	rxq->pool = NULL;
++	kfree(rxq->rx_buf);
++	rxq->rx_buf = NULL;
+ }
+ 
+ static int txq_init(struct mv643xx_eth_private *mp, int index)
+@@ -2263,6 +2419,9 @@
+ 	int work_done;
+ 
+ 	mp = container_of(napi, struct mv643xx_eth_private, napi);
++	/* NETPOLL must not cancel the sole outstanding RX allocation retry. */
++	if (unlikely(!budget && mp->oom))
++		return 0;
+ 
+ 	if (unlikely(mp->oom)) {
+ 		mp->oom = 0;
+@@ -2470,6 +2629,9 @@
+ 
+ 	mv643xx_eth_recalc_skb_size(mp);
+ 
++	mp->work_rx = 0;
++	mp->work_rx_refill = 0;
++	mp->oom = 0;
+ 	napi_enable(&mp->napi);
+ 
+ 	mp->int_mask = INT_EXT;
+@@ -2484,11 +2646,6 @@
+ 
+ 		rxq_refill(mp->rxq + i, INT_MAX);
+ 		mp->int_mask |= INT_RX_0 << i;
+-	}
+-
+-	if (mp->oom) {
+-		mp->rx_oom.expires = jiffies + (HZ / 10);
+-		add_timer(&mp->rx_oom);
+ 	}
+ 
+ 	for (i = 0; i < mp->txq_count; i++) {
+@@ -2503,6 +2660,11 @@
+ 
+ 	add_timer(&mp->mib_counters_timer);
+ 	port_start(mp);
++
++	if (mp->oom) {
++		mp->rx_oom.expires = jiffies + (HZ / 10);
++		add_timer(&mp->rx_oom);
++	}
+ 
+ 	wrlp(mp, INT_MASK_EXT, INT_EXT_LINK_PHY | INT_EXT_TX);
+ 	wrlp(mp, INT_MASK, mp->int_mask);
+--- a/drivers/net/ethernet/marvell/Kconfig
++++ b/drivers/net/ethernet/marvell/Kconfig
+@@ -23,6 +23,7 @@
+ 	depends on INET
+ 	select PHYLIB
+ 	select MVMDIO
++	select PAGE_POOL
+ 	help
+ 	  This driver supports the gigabit ethernet MACs in the
+ 	  Marvell Discovery PPC/MIPS chipset family (MV643XX) and

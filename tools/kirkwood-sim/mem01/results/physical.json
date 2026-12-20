@@ -4,6 +4,665 @@
   "observed_only": true,
   "records": [
     {
+      "batch": "pace-2s-basic-1pair-01",
+      "clock": {
+        "app": "client-monotonic",
+        "counter": "nas-uptime",
+        "tcp": "nas-monotonic",
+        "worker": "nas-uptime"
+      },
+      "counter_end_ns": 17877505000000,
+      "counter_start_ns": 17810440000000,
+      "coverage_ns": 60000000000,
+      "cpu_ns": 48390000000,
+      "end_ns": 47572991300836,
+      "gnutls_thread_cpu_ns": null,
+      "integrity": true,
+      "irq": {
+        "cesa": 0,
+        "eth": 32460,
+        "storage": 3800
+      },
+      "mem_available_kib": [
+        468188,
+        466328
+      ],
+      "missing": {
+        "gnutls_thread_cpu_ns": "not_recorded",
+        "tx_message_bytes_histogram": "not_recorded"
+      },
+      "nfs_bytes": 494927872,
+      "nfs_offer_Bps": 8388608,
+      "pair_id": "pace-2s-basic-1pair-01-1",
+      "polls": 40030,
+      "provider": "nettle_by_verified_process_configuration",
+      "provider_evidence": "worker_configuration",
+      "provider_requested": "software",
+      "read_actual_bytes": 122880,
+      "read_max_bytes": 122880,
+      "record": 1,
+      "run_id": "r1",
+      "session_id": "pace-2s-basic-1pair-01",
+      "smb_bytes": 3563520,
+      "smb_max_pause_ns": 112093990,
+      "smb_verified_bytes": 3563520,
+      "start_ns": 47512991209674,
+      "status": "success",
+      "tx_message_bytes_histogram": null,
+      "window_id": "w1",
+      "worker_cpu_ns": 610000000,
+      "worker_minflt": 871,
+      "worker_rss_kib": [
+        12768,
+        12968
+      ]
+    },
+    {
+      "batch": "pace-2s-basic-1pair-01",
+      "clock": {
+        "app": "client-monotonic",
+        "counter": "nas-uptime",
+        "tcp": "nas-monotonic",
+        "worker": "nas-uptime"
+      },
+      "counter_end_ns": 17978265000000,
+      "counter_start_ns": 17911035000000,
+      "coverage_ns": 60000000000,
+      "cpu_ns": 46900000000,
+      "end_ns": 47673663246486,
+      "gnutls_thread_cpu_ns": null,
+      "integrity": true,
+      "irq": {
+        "cesa": 468,
+        "eth": 28907,
+        "storage": 3772
+      },
+      "mem_available_kib": [
+        467764,
+        466952
+      ],
+      "missing": {
+        "gnutls_thread_cpu_ns": "not_recorded"
+      },
+      "nfs_bytes": 492830720,
+      "nfs_offer_Bps": 8388608,
+      "pair_id": "pace-2s-basic-1pair-01-1",
+      "polls": 37476,
+      "provider": "cesa_for_observed_full_size",
+      "provider_evidence": "worker_and_trace",
+      "provider_requested": "afalg",
+      "read_actual_bytes": 122880,
+      "read_max_bytes": 122880,
+      "record": 2,
+      "run_id": "r2",
+      "session_id": "pace-2s-basic-1pair-01",
+      "smb_bytes": 3563520,
+      "smb_max_pause_ns": 82637708,
+      "smb_verified_bytes": 3563520,
+      "start_ns": 47613663157458,
+      "status": "success",
+      "tx_message_bytes_histogram": {
+        "122960": 29
+      },
+      "window_id": "w1",
+      "worker_cpu_ns": 390000000,
+      "worker_minflt": 924,
+      "worker_rss_kib": [
+        12680,
+        13180
+      ]
+    },
+    {
+      "batch": "b1-geometry-01",
+      "clock": {
+        "app": "client-monotonic",
+        "counter": "nas-uptime",
+        "tcp": "nas-monotonic",
+        "worker": "nas-uptime"
+      },
+      "counter_end_ns": 16693940000000,
+      "counter_start_ns": 16625290000000,
+      "coverage_ns": 60000000000,
+      "cpu_ns": 54240000000,
+      "end_ns": 46388894210552,
+      "gnutls_thread_cpu_ns": null,
+      "integrity": true,
+      "irq": {
+        "cesa": 0,
+        "eth": 37122,
+        "storage": 3824
+      },
+      "mem_available_kib": [
+        465552,
+        464016
+      ],
+      "missing": {
+        "gnutls_thread_cpu_ns": "not_recorded",
+        "tx_message_bytes_histogram": "not_recorded"
+      },
+      "nfs_bytes": 498073600,
+      "nfs_offer_Bps": 8388608,
+      "pair_id": "b1-geometry-01-1",
+      "polls": 45625,
+      "provider": "nettle_by_verified_process_configuration",
+      "provider_evidence": "worker_configuration",
+      "provider_requested": "software",
+      "read_actual_bytes": 122880,
+      "read_max_bytes": 122880,
+      "record": 1,
+      "run_id": "r1",
+      "session_id": "b1-geometry-01",
+      "smb_bytes": 50331648,
+      "smb_max_pause_ns": 2055094400,
+      "smb_verified_bytes": 50331648,
+      "start_ns": 46328894122585,
+      "status": "success",
+      "tx_message_bytes_histogram": null,
+      "window_id": "w1",
+      "worker_cpu_ns": 7050000000,
+      "worker_minflt": 1961,
+      "worker_rss_kib": [
+        12592,
+        15444
+      ]
+    },
+    {
+      "batch": "b1-geometry-01",
+      "clock": {
+        "app": "client-monotonic",
+        "counter": "nas-uptime",
+        "tcp": "nas-monotonic",
+        "worker": "nas-uptime"
+      },
+      "counter_end_ns": 16796490000000,
+      "counter_start_ns": 16729230000000,
+      "coverage_ns": 60000000000,
+      "cpu_ns": 51380000000,
+      "end_ns": 46491471826700,
+      "gnutls_thread_cpu_ns": null,
+      "integrity": true,
+      "irq": {
+        "cesa": 1876,
+        "eth": 37680,
+        "storage": 3803
+      },
+      "mem_available_kib": [
+        467624,
+        466372
+      ],
+      "missing": {
+        "gnutls_thread_cpu_ns": "not_recorded"
+      },
+      "nfs_bytes": 498073600,
+      "nfs_offer_Bps": 8388608,
+      "pair_id": "b1-geometry-01-1",
+      "polls": 45985,
+      "provider": "cesa_for_observed_full_size",
+      "provider_evidence": "worker_and_trace",
+      "provider_requested": "afalg",
+      "read_actual_bytes": 122880,
+      "read_max_bytes": 122880,
+      "record": 2,
+      "run_id": "r2",
+      "session_id": "b1-geometry-01",
+      "smb_bytes": 50331648,
+      "smb_max_pause_ns": 86997138,
+      "smb_verified_bytes": 50331648,
+      "start_ns": 46431471732668,
+      "status": "success",
+      "tx_message_bytes_histogram": {
+        "122960": 409,
+        "73808": 1
+      },
+      "window_id": "w1",
+      "worker_cpu_ns": 3120000000,
+      "worker_minflt": 11961,
+      "worker_rss_kib": [
+        12996,
+        13336
+      ]
+    },
+    {
+      "batch": "b1-geometry-01",
+      "clock": {
+        "app": "client-monotonic",
+        "counter": "nas-uptime",
+        "tcp": "nas-monotonic",
+        "worker": "nas-uptime"
+      },
+      "counter_end_ns": 16901985000000,
+      "counter_start_ns": 16835060000000,
+      "coverage_ns": 60000000000,
+      "cpu_ns": 49930000000,
+      "end_ns": 46597575083939,
+      "gnutls_thread_cpu_ns": null,
+      "integrity": true,
+      "irq": {
+        "cesa": 1886,
+        "eth": 35086,
+        "storage": 3819
+      },
+      "mem_available_kib": [
+        467724,
+        467120
+      ],
+      "missing": {
+        "gnutls_thread_cpu_ns": "not_recorded"
+      },
+      "nfs_bytes": 499122176,
+      "nfs_offer_Bps": 8388608,
+      "pair_id": "b1-geometry-01-2",
+      "polls": 43843,
+      "provider": "cesa_for_observed_full_size",
+      "provider_evidence": "worker_and_trace",
+      "provider_requested": "afalg",
+      "read_actual_bytes": 122880,
+      "read_max_bytes": 122880,
+      "record": 3,
+      "run_id": "r3",
+      "session_id": "b1-geometry-01",
+      "smb_bytes": 50331648,
+      "smb_max_pause_ns": 97713638,
+      "smb_verified_bytes": 50331648,
+      "start_ns": 46537574981867,
+      "status": "success",
+      "tx_message_bytes_histogram": {
+        "122960": 408,
+        "65616": 3
+      },
+      "window_id": "w1",
+      "worker_cpu_ns": 3100000000,
+      "worker_minflt": 11843,
+      "worker_rss_kib": [
+        12732,
+        13136
+      ]
+    },
+    {
+      "batch": "b1-geometry-01",
+      "clock": {
+        "app": "client-monotonic",
+        "counter": "nas-uptime",
+        "tcp": "nas-monotonic",
+        "worker": "nas-uptime"
+      },
+      "counter_end_ns": 17003420000000,
+      "counter_start_ns": 16936460000000,
+      "coverage_ns": 60000000000,
+      "cpu_ns": 54110000000,
+      "end_ns": 46698928609732,
+      "gnutls_thread_cpu_ns": null,
+      "integrity": true,
+      "irq": {
+        "cesa": 0,
+        "eth": 32493,
+        "storage": 3810
+      },
+      "mem_available_kib": [
+        467584,
+        464532
+      ],
+      "missing": {
+        "gnutls_thread_cpu_ns": "not_recorded",
+        "tx_message_bytes_histogram": "not_recorded"
+      },
+      "nfs_bytes": 498073600,
+      "nfs_offer_Bps": 8388608,
+      "pair_id": "b1-geometry-01-2",
+      "polls": 41799,
+      "provider": "nettle_by_verified_process_configuration",
+      "provider_evidence": "worker_configuration",
+      "provider_requested": "software",
+      "read_actual_bytes": 122880,
+      "read_max_bytes": 122880,
+      "record": 4,
+      "run_id": "r4",
+      "session_id": "b1-geometry-01",
+      "smb_bytes": 50331648,
+      "smb_max_pause_ns": 789163547,
+      "smb_verified_bytes": 50331648,
+      "start_ns": 46638928519449,
+      "status": "success",
+      "tx_message_bytes_histogram": null,
+      "window_id": "w1",
+      "worker_cpu_ns": 7000000000,
+      "worker_minflt": 3191,
+      "worker_rss_kib": [
+        13020,
+        16364
+      ]
+    },
+    {
+      "batch": "b1-geometry-01",
+      "clock": {
+        "app": "client-monotonic",
+        "counter": "nas-uptime",
+        "tcp": "nas-monotonic",
+        "worker": "nas-uptime"
+      },
+      "counter_end_ns": 17106815000000,
+      "counter_start_ns": 17040310000000,
+      "coverage_ns": 60000000000,
+      "cpu_ns": 47620000000,
+      "end_ns": 46802209828058,
+      "gnutls_thread_cpu_ns": null,
+      "integrity": true,
+      "irq": {
+        "cesa": 0,
+        "eth": 31800,
+        "storage": 3803
+      },
+      "mem_available_kib": [
+        467752,
+        466340
+      ],
+      "missing": {
+        "gnutls_thread_cpu_ns": "not_recorded",
+        "tx_message_bytes_histogram": "not_recorded"
+      },
+      "nfs_bytes": 497025024,
+      "nfs_offer_Bps": 8388608,
+      "pair_id": "b1-geometry-01-3",
+      "polls": 40183,
+      "provider": "nettle_by_verified_process_configuration",
+      "provider_evidence": "worker_configuration",
+      "provider_requested": "software",
+      "read_actual_bytes": 122880,
+      "read_max_bytes": 122880,
+      "record": 5,
+      "run_id": "r5",
+      "session_id": "b1-geometry-01",
+      "smb_bytes": 12582912,
+      "smb_max_pause_ns": 144807913,
+      "smb_verified_bytes": 12582912,
+      "start_ns": 46742209736333,
+      "status": "success",
+      "tx_message_bytes_histogram": null,
+      "window_id": "w1",
+      "worker_cpu_ns": 1780000000,
+      "worker_minflt": 2125,
+      "worker_rss_kib": [
+        12552,
+        13728
+      ]
+    },
+    {
+      "batch": "b1-geometry-01",
+      "clock": {
+        "app": "client-monotonic",
+        "counter": "nas-uptime",
+        "tcp": "nas-monotonic",
+        "worker": "nas-uptime"
+      },
+      "counter_end_ns": 17213275000000,
+      "counter_start_ns": 17146410000000,
+      "coverage_ns": 60000000000,
+      "cpu_ns": 48850000000,
+      "end_ns": 46908854418043,
+      "gnutls_thread_cpu_ns": null,
+      "integrity": true,
+      "irq": {
+        "cesa": 498,
+        "eth": 37230,
+        "storage": 3818
+      },
+      "mem_available_kib": [
+        467532,
+        467352
+      ],
+      "missing": {
+        "gnutls_thread_cpu_ns": "not_recorded"
+      },
+      "nfs_bytes": 500170752,
+      "nfs_offer_Bps": 8388608,
+      "pair_id": "b1-geometry-01-3",
+      "polls": 44163,
+      "provider": "cesa_for_observed_full_size",
+      "provider_evidence": "worker_and_trace",
+      "provider_requested": "afalg",
+      "read_actual_bytes": 122880,
+      "read_max_bytes": 122880,
+      "record": 6,
+      "run_id": "r6",
+      "session_id": "b1-geometry-01",
+      "smb_bytes": 12582912,
+      "smb_max_pause_ns": 72694139,
+      "smb_verified_bytes": 12582912,
+      "start_ns": 46848854331196,
+      "status": "success",
+      "tx_message_bytes_histogram": {
+        "122960": 102,
+        "16464": 3
+      },
+      "window_id": "w1",
+      "worker_cpu_ns": 790000000,
+      "worker_minflt": 3079,
+      "worker_rss_kib": [
+        12596,
+        13056
+      ]
+    },
+    {
+      "batch": "b1-geometry-01",
+      "clock": {
+        "app": "client-monotonic",
+        "counter": "nas-uptime",
+        "tcp": "nas-monotonic",
+        "worker": "nas-uptime"
+      },
+      "counter_end_ns": 17317360000000,
+      "counter_start_ns": 17249400000000,
+      "coverage_ns": 60000000000,
+      "cpu_ns": 48070000000,
+      "end_ns": 47012012814996,
+      "gnutls_thread_cpu_ns": null,
+      "integrity": true,
+      "irq": {
+        "cesa": 624,
+        "eth": 38042,
+        "storage": 3800
+      },
+      "mem_available_kib": [
+        467348,
+        467248
+      ],
+      "missing": {
+        "gnutls_thread_cpu_ns": "not_recorded"
+      },
+      "nfs_bytes": 494927872,
+      "nfs_offer_Bps": 8388608,
+      "pair_id": "b1-geometry-01-4",
+      "polls": 44518,
+      "provider": "cesa_for_observed_full_size",
+      "provider_evidence": "worker_and_trace",
+      "provider_requested": "afalg",
+      "read_actual_bytes": 122880,
+      "read_max_bytes": 122880,
+      "record": 7,
+      "run_id": "r7",
+      "session_id": "b1-geometry-01",
+      "smb_bytes": 16777216,
+      "smb_max_pause_ns": 65855329,
+      "smb_verified_bytes": 16777216,
+      "start_ns": 46952012723398,
+      "status": "success",
+      "tx_message_bytes_histogram": {
+        "122960": 136,
+        "65616": 1
+      },
+      "window_id": "w1",
+      "worker_cpu_ns": 1030000000,
+      "worker_minflt": 4050,
+      "worker_rss_kib": [
+        12464,
+        12932
+      ]
+    },
+    {
+      "batch": "b1-geometry-01",
+      "clock": {
+        "app": "client-monotonic",
+        "counter": "nas-uptime",
+        "tcp": "nas-monotonic",
+        "worker": "nas-uptime"
+      },
+      "counter_end_ns": 17416770000000,
+      "counter_start_ns": 17349900000000,
+      "coverage_ns": 60000000000,
+      "cpu_ns": 48750000000,
+      "end_ns": 47112297583822,
+      "gnutls_thread_cpu_ns": null,
+      "integrity": true,
+      "irq": {
+        "cesa": 0,
+        "eth": 29935,
+        "storage": 3805
+      },
+      "mem_available_kib": [
+        467804,
+        460660
+      ],
+      "missing": {
+        "gnutls_thread_cpu_ns": "not_recorded",
+        "tx_message_bytes_histogram": "not_recorded"
+      },
+      "nfs_bytes": 498073600,
+      "nfs_offer_Bps": 8388608,
+      "pair_id": "b1-geometry-01-4",
+      "polls": 38727,
+      "provider": "nettle_by_verified_process_configuration",
+      "provider_evidence": "worker_configuration",
+      "provider_requested": "software",
+      "read_actual_bytes": 122880,
+      "read_max_bytes": 122880,
+      "record": 8,
+      "run_id": "r8",
+      "session_id": "b1-geometry-01",
+      "smb_bytes": 16777216,
+      "smb_max_pause_ns": 234139624,
+      "smb_verified_bytes": 16777216,
+      "start_ns": 47052297492355,
+      "status": "success",
+      "tx_message_bytes_histogram": null,
+      "window_id": "w1",
+      "worker_cpu_ns": 2340000000,
+      "worker_minflt": 1102,
+      "worker_rss_kib": [
+        12760,
+        15612
+      ]
+    },
+    {
+      "batch": "b1-geometry-01",
+      "clock": {
+        "app": "client-monotonic",
+        "counter": "nas-uptime",
+        "tcp": "nas-monotonic",
+        "worker": "nas-uptime"
+      },
+      "counter_end_ns": 17521520000000,
+      "counter_start_ns": 17454870000000,
+      "coverage_ns": 60000000000,
+      "cpu_ns": 53270000000,
+      "end_ns": 47217636150577,
+      "gnutls_thread_cpu_ns": null,
+      "integrity": true,
+      "irq": {
+        "cesa": 0,
+        "eth": 38015,
+        "storage": 3787
+      },
+      "mem_available_kib": [
+        466628,
+        463416
+      ],
+      "missing": {
+        "gnutls_thread_cpu_ns": "not_recorded",
+        "tx_message_bytes_histogram": "not_recorded"
+      },
+      "nfs_bytes": 490733568,
+      "nfs_offer_Bps": 8388608,
+      "pair_id": "b1-geometry-01-5",
+      "polls": 45642,
+      "provider": "nettle_by_verified_process_configuration",
+      "provider_evidence": "worker_configuration",
+      "provider_requested": "software",
+      "read_actual_bytes": 122880,
+      "read_max_bytes": 122880,
+      "record": 9,
+      "run_id": "r9",
+      "session_id": "b1-geometry-01",
+      "smb_bytes": 50331648,
+      "smb_max_pause_ns": 583686680,
+      "smb_verified_bytes": 50331648,
+      "start_ns": 47157636056833,
+      "status": "success",
+      "tx_message_bytes_histogram": null,
+      "window_id": "w1",
+      "worker_cpu_ns": 7040000000,
+      "worker_minflt": 2681,
+      "worker_rss_kib": [
+        12504,
+        15484
+      ]
+    },
+    {
+      "batch": "b1-geometry-01",
+      "clock": {
+        "app": "client-monotonic",
+        "counter": "nas-uptime",
+        "tcp": "nas-monotonic",
+        "worker": "nas-uptime"
+      },
+      "counter_end_ns": 17626165000000,
+      "counter_start_ns": 17557975000000,
+      "coverage_ns": 60000000000,
+      "cpu_ns": 50920000000,
+      "end_ns": 47320997515800,
+      "gnutls_thread_cpu_ns": null,
+      "integrity": true,
+      "irq": {
+        "cesa": 1988,
+        "eth": 39360,
+        "storage": 3835
+      },
+      "mem_available_kib": [
+        467800,
+        466812
+      ],
+      "missing": {
+        "gnutls_thread_cpu_ns": "not_recorded"
+      },
+      "nfs_bytes": 500170752,
+      "nfs_offer_Bps": 8388608,
+      "pair_id": "b1-geometry-01-5",
+      "polls": 46967,
+      "provider": "cesa_for_observed_full_size",
+      "provider_evidence": "worker_and_trace",
+      "provider_requested": "afalg",
+      "read_actual_bytes": 122880,
+      "read_max_bytes": 122880,
+      "record": 10,
+      "run_id": "r10",
+      "session_id": "b1-geometry-01",
+      "smb_bytes": 50331648,
+      "smb_max_pause_ns": 96897161,
+      "smb_verified_bytes": 50331648,
+      "start_ns": 47260997425486,
+      "status": "success",
+      "tx_message_bytes_histogram": {
+        "122960": 408,
+        "16464": 12
+      },
+      "window_id": "w1",
+      "worker_cpu_ns": 3140000000,
+      "worker_minflt": 11933,
+      "worker_rss_kib": [
+        12748,
+        13216
+      ]
+    },
+    {
       "batch": "p0-diagnostic-01",
       "clock": {
         "app": "client-monotonic",
@@ -11,9 +670,12 @@
         "tcp": "nas-monotonic",
         "worker": "nas-uptime"
       },
+      "counter_end_ns": null,
+      "counter_start_ns": null,
       "coverage_ns": null,
       "cpu_ns": null,
       "end_ns": null,
+      "gnutls_thread_cpu_ns": null,
       "integrity": true,
       "irq": null,
       "mem_available_kib": [
@@ -21,9 +683,12 @@
         null
       ],
       "missing": {
+        "counter_end_ns": "not_recorded",
+        "counter_start_ns": "not_recorded",
         "coverage_ns": "not_recorded",
         "cpu_ns": "not_recorded",
         "end_ns": "not_recorded",
+        "gnutls_thread_cpu_ns": "not_recorded",
         "irq": "not_recorded",
         "mem_available_kib": "no comparable observation",
         "polls": "not_recorded",
@@ -68,9 +733,12 @@
         "tcp": "nas-monotonic",
         "worker": "nas-uptime"
       },
+      "counter_end_ns": null,
+      "counter_start_ns": null,
       "coverage_ns": null,
       "cpu_ns": null,
       "end_ns": null,
+      "gnutls_thread_cpu_ns": null,
       "integrity": true,
       "irq": null,
       "mem_available_kib": [
@@ -78,9 +746,12 @@
         null
       ],
       "missing": {
+        "counter_end_ns": "not_recorded",
+        "counter_start_ns": "not_recorded",
         "coverage_ns": "not_recorded",
         "cpu_ns": "not_recorded",
         "end_ns": "not_recorded",
+        "gnutls_thread_cpu_ns": "not_recorded",
         "irq": "not_recorded",
         "mem_available_kib": "no comparable observation",
         "polls": "not_recorded",
@@ -125,9 +796,12 @@
         "tcp": "nas-monotonic",
         "worker": "nas-uptime"
       },
+      "counter_end_ns": null,
+      "counter_start_ns": null,
       "coverage_ns": null,
       "cpu_ns": null,
       "end_ns": null,
+      "gnutls_thread_cpu_ns": null,
       "integrity": true,
       "irq": null,
       "mem_available_kib": [
@@ -135,9 +809,12 @@
         null
       ],
       "missing": {
+        "counter_end_ns": "not_recorded",
+        "counter_start_ns": "not_recorded",
         "coverage_ns": "not_recorded",
         "cpu_ns": "not_recorded",
         "end_ns": "not_recorded",
+        "gnutls_thread_cpu_ns": "not_recorded",
         "irq": "not_recorded",
         "mem_available_kib": "no comparable observation",
         "polls": "not_recorded",
@@ -181,9 +858,12 @@
         "tcp": "nas-monotonic",
         "worker": "nas-uptime"
       },
+      "counter_end_ns": null,
+      "counter_start_ns": null,
       "coverage_ns": null,
       "cpu_ns": null,
       "end_ns": null,
+      "gnutls_thread_cpu_ns": null,
       "integrity": true,
       "irq": null,
       "mem_available_kib": [
@@ -191,9 +871,12 @@
         null
       ],
       "missing": {
+        "counter_end_ns": "not_recorded",
+        "counter_start_ns": "not_recorded",
         "coverage_ns": "not_recorded",
         "cpu_ns": "not_recorded",
         "end_ns": "not_recorded",
+        "gnutls_thread_cpu_ns": "not_recorded",
         "irq": "not_recorded",
         "mem_available_kib": "no comparable observation",
         "polls": "not_recorded",
@@ -237,9 +920,12 @@
         "tcp": "nas-monotonic",
         "worker": "nas-uptime"
       },
+      "counter_end_ns": null,
+      "counter_start_ns": null,
       "coverage_ns": null,
       "cpu_ns": null,
       "end_ns": null,
+      "gnutls_thread_cpu_ns": null,
       "integrity": true,
       "irq": null,
       "mem_available_kib": [
@@ -247,9 +933,12 @@
         null
       ],
       "missing": {
+        "counter_end_ns": "not_recorded",
+        "counter_start_ns": "not_recorded",
         "coverage_ns": "not_recorded",
         "cpu_ns": "not_recorded",
         "end_ns": "not_recorded",
+        "gnutls_thread_cpu_ns": "not_recorded",
         "irq": "not_recorded",
         "mem_available_kib": "no comparable observation",
         "polls": "not_recorded",
@@ -293,9 +982,12 @@
         "tcp": "nas-monotonic",
         "worker": "nas-uptime"
       },
+      "counter_end_ns": 15038585000000,
+      "counter_start_ns": 14976305000000,
       "coverage_ns": 60000000000,
       "cpu_ns": 62200000000,
       "end_ns": 44736694615278,
+      "gnutls_thread_cpu_ns": null,
       "integrity": true,
       "irq": {
         "cesa": 96,
@@ -307,6 +999,7 @@
         468036
       ],
       "missing": {
+        "gnutls_thread_cpu_ns": "probe_off",
         "provider": "probe_off",
         "read_actual_bytes": "probe_off",
         "tx_message_bytes_histogram": "probe_off",
@@ -345,9 +1038,12 @@
         "tcp": "nas-monotonic",
         "worker": "nas-uptime"
       },
+      "counter_end_ns": 15121260000000,
+      "counter_start_ns": 15059260000000,
       "coverage_ns": 60000000000,
       "cpu_ns": null,
       "end_ns": 44819305367211,
+      "gnutls_thread_cpu_ns": null,
       "integrity": true,
       "irq": {
         "cesa": 0,
@@ -360,6 +1056,7 @@
       ],
       "missing": {
         "cpu_ns": "ticks_exceed_interval",
+        "gnutls_thread_cpu_ns": "probe_off",
         "provider": "probe_off",
         "read_actual_bytes": "probe_off",
         "tx_message_bytes_histogram": "probe_off",
@@ -398,9 +1095,12 @@
         "tcp": "nas-monotonic",
         "worker": "nas-uptime"
       },
+      "counter_end_ns": 15203330000000,
+      "counter_start_ns": 15140490000000,
       "coverage_ns": 60000000000,
       "cpu_ns": 61220000000,
       "end_ns": 44901430870347,
+      "gnutls_thread_cpu_ns": null,
       "integrity": true,
       "irq": {
         "cesa": 10218,
@@ -412,6 +1112,7 @@
         464400
       ],
       "missing": {
+        "gnutls_thread_cpu_ns": "probe_off",
         "provider": "probe_off",
         "read_actual_bytes": "probe_off",
         "tx_message_bytes_histogram": "probe_off",
@@ -450,9 +1151,12 @@
         "tcp": "nas-monotonic",
         "worker": "nas-uptime"
       },
+      "counter_end_ns": 15284820000000,
+      "counter_start_ns": 15222500000000,
       "coverage_ns": 60000000000,
       "cpu_ns": 60640000000,
       "end_ns": 44983072826513,
+      "gnutls_thread_cpu_ns": null,
       "integrity": true,
       "irq": {
         "cesa": 10438,
@@ -464,6 +1168,7 @@
         464404
       ],
       "missing": {
+        "gnutls_thread_cpu_ns": "probe_off",
         "provider": "probe_off",
         "read_actual_bytes": "probe_off",
         "tx_message_bytes_histogram": "probe_off",
@@ -502,9 +1207,12 @@
         "tcp": "nas-monotonic",
         "worker": "nas-uptime"
       },
+      "counter_end_ns": 15368265000000,
+      "counter_start_ns": 15304675000000,
       "coverage_ns": 60000000000,
       "cpu_ns": 63540000000,
       "end_ns": 45064938247717,
+      "gnutls_thread_cpu_ns": null,
       "integrity": true,
       "irq": {
         "cesa": 0,
@@ -516,6 +1224,7 @@
         449292
       ],
       "missing": {
+        "gnutls_thread_cpu_ns": "probe_off",
         "provider": "probe_off",
         "read_actual_bytes": "probe_off",
         "tx_message_bytes_histogram": "probe_off",
@@ -554,9 +1263,12 @@
         "tcp": "nas-monotonic",
         "worker": "nas-uptime"
       },
+      "counter_end_ns": 15453120000000,
+      "counter_start_ns": 15390680000000,
       "coverage_ns": 60000000000,
       "cpu_ns": 62320000000,
       "end_ns": 45150609822946,
+      "gnutls_thread_cpu_ns": null,
       "integrity": true,
       "irq": {
         "cesa": 0,
@@ -568,6 +1280,7 @@
         464680
       ],
       "missing": {
+        "gnutls_thread_cpu_ns": "probe_off",
         "provider": "probe_off",
         "read_actual_bytes": "probe_off",
         "tx_message_bytes_histogram": "probe_off",
@@ -606,9 +1319,12 @@
         "tcp": "nas-monotonic",
         "worker": "nas-uptime"
       },
+      "counter_end_ns": 15536150000000,
+      "counter_start_ns": 15474470000000,
       "coverage_ns": 60000000000,
       "cpu_ns": 60130000000,
       "end_ns": 45234592282024,
+      "gnutls_thread_cpu_ns": null,
       "integrity": true,
       "irq": {
         "cesa": 10400,
@@ -620,6 +1336,7 @@
         464972
       ],
       "missing": {
+        "gnutls_thread_cpu_ns": "probe_off",
         "provider": "probe_off",
         "read_actual_bytes": "probe_off",
         "tx_message_bytes_histogram": "probe_off",
@@ -658,9 +1375,12 @@
         "tcp": "nas-monotonic",
         "worker": "nas-uptime"
       },
+      "counter_end_ns": 15619745000000,
+      "counter_start_ns": 15557550000000,
       "coverage_ns": 60000000000,
       "cpu_ns": 62100000000,
       "end_ns": 45317709215824,
+      "gnutls_thread_cpu_ns": null,
       "integrity": true,
       "irq": {
         "cesa": 96,
@@ -672,6 +1392,7 @@
         467664
       ],
       "missing": {
+        "gnutls_thread_cpu_ns": "probe_off",
         "provider": "probe_off",
         "read_actual_bytes": "probe_off",
         "tx_message_bytes_histogram": "probe_off",
@@ -710,9 +1431,12 @@
         "tcp": "nas-monotonic",
         "worker": "nas-uptime"
       },
+      "counter_end_ns": 15878145000000,
+      "counter_start_ns": 15810040000000,
       "coverage_ns": 60000000000,
       "cpu_ns": 59730000000,
       "end_ns": 45572927957843,
+      "gnutls_thread_cpu_ns": null,
       "integrity": true,
       "irq": {
         "cesa": 0,
@@ -724,6 +1448,7 @@
         455680
       ],
       "missing": {
+        "gnutls_thread_cpu_ns": "not_recorded",
         "tx_message_bytes_histogram": "not_recorded"
       },
       "nfs_bytes": 502267904,
@@ -763,9 +1488,12 @@
         "tcp": "nas-monotonic",
         "worker": "nas-uptime"
       },
+      "counter_end_ns": 15980570000000,
+      "counter_start_ns": 15913020000000,
       "coverage_ns": 60000000000,
       "cpu_ns": 54630000000,
       "end_ns": 45675923487566,
+      "gnutls_thread_cpu_ns": null,
       "integrity": true,
       "irq": {
         "cesa": 1884,
@@ -776,7 +1504,9 @@
         468264,
         467300
       ],
-      "missing": {},
+      "missing": {
+        "gnutls_thread_cpu_ns": "not_recorded"
+      },
       "nfs_bytes": 493879296,
       "nfs_offer_Bps": 8388608,
       "pair_id": "b1-pilot-01-1",
@@ -817,9 +1547,12 @@
         "tcp": "nas-monotonic",
         "worker": "nas-uptime"
       },
+      "counter_end_ns": 16084295000000,
+      "counter_start_ns": 16015650000000,
       "coverage_ns": 60000000000,
       "cpu_ns": 52280000000,
       "end_ns": 45778338206090,
+      "gnutls_thread_cpu_ns": null,
       "integrity": true,
       "irq": {
         "cesa": 0,
@@ -831,6 +1564,7 @@
         466508
       ],
       "missing": {
+        "gnutls_thread_cpu_ns": "not_recorded",
         "provider": "idle",
         "read_actual_bytes": "idle",
         "smb_max_pause_ns": "idle",
@@ -873,9 +1607,12 @@
         "tcp": "nas-monotonic",
         "worker": "nas-uptime"
       },
+      "counter_end_ns": 16189360000000,
+      "counter_start_ns": 16122670000000,
       "coverage_ns": 60000000000,
       "cpu_ns": 50670000000,
       "end_ns": 45885295608003,
+      "gnutls_thread_cpu_ns": null,
       "integrity": true,
       "irq": {
         "cesa": 0,
@@ -887,6 +1624,7 @@
         467288
       ],
       "missing": {
+        "gnutls_thread_cpu_ns": "not_recorded",
         "provider": "idle",
         "read_actual_bytes": "idle",
         "smb_max_pause_ns": "idle",
@@ -929,9 +1667,12 @@
         "tcp": "nas-monotonic",
         "worker": "nas-uptime"
       },
+      "counter_end_ns": null,
+      "counter_start_ns": null,
       "coverage_ns": null,
       "cpu_ns": null,
       "end_ns": null,
+      "gnutls_thread_cpu_ns": null,
       "integrity": true,
       "irq": null,
       "mem_available_kib": [
@@ -939,9 +1680,12 @@
         null
       ],
       "missing": {
+        "counter_end_ns": "not_recorded",
+        "counter_start_ns": "not_recorded",
         "coverage_ns": "not_recorded",
         "cpu_ns": "not_recorded",
         "end_ns": "not_recorded",
+        "gnutls_thread_cpu_ns": "not_recorded",
         "irq": "not_recorded",
         "mem_available_kib": "no comparable observation",
         "polls": "not_recorded",
@@ -986,9 +1730,12 @@
         "tcp": "nas-monotonic",
         "worker": "nas-uptime"
       },
+      "counter_end_ns": null,
+      "counter_start_ns": null,
       "coverage_ns": null,
       "cpu_ns": null,
       "end_ns": null,
+      "gnutls_thread_cpu_ns": 2073998010,
       "integrity": true,
       "irq": null,
       "mem_available_kib": [
@@ -996,6 +1743,8 @@
         null
       ],
       "missing": {
+        "counter_end_ns": "not_recorded",
+        "counter_start_ns": "not_recorded",
         "coverage_ns": "not_recorded",
         "cpu_ns": "not_recorded",
         "end_ns": "not_recorded",
@@ -1043,9 +1792,12 @@
         "tcp": "nas-monotonic",
         "worker": "nas-uptime"
       },
+      "counter_end_ns": null,
+      "counter_start_ns": null,
       "coverage_ns": null,
       "cpu_ns": null,
       "end_ns": null,
+      "gnutls_thread_cpu_ns": 671850265,
       "integrity": true,
       "irq": null,
       "mem_available_kib": [
@@ -1053,6 +1805,8 @@
         null
       ],
       "missing": {
+        "counter_end_ns": "not_recorded",
+        "counter_start_ns": "not_recorded",
         "coverage_ns": "not_recorded",
         "cpu_ns": "not_recorded",
         "end_ns": "not_recorded",
@@ -1100,9 +1854,12 @@
         "tcp": "nas-monotonic",
         "worker": "nas-uptime"
       },
+      "counter_end_ns": null,
+      "counter_start_ns": null,
       "coverage_ns": null,
       "cpu_ns": null,
       "end_ns": null,
+      "gnutls_thread_cpu_ns": null,
       "integrity": true,
       "irq": null,
       "mem_available_kib": [
@@ -1110,9 +1867,12 @@
         null
       ],
       "missing": {
+        "counter_end_ns": "not_recorded",
+        "counter_start_ns": "not_recorded",
         "coverage_ns": "not_recorded",
         "cpu_ns": "not_recorded",
         "end_ns": "not_recorded",
+        "gnutls_thread_cpu_ns": "not_recorded",
         "irq": "not_recorded",
         "mem_available_kib": "no comparable observation",
         "polls": "not_recorded",
@@ -1157,9 +1917,12 @@
         "tcp": "nas-monotonic",
         "worker": "nas-uptime"
       },
+      "counter_end_ns": null,
+      "counter_start_ns": null,
       "coverage_ns": null,
       "cpu_ns": null,
       "end_ns": null,
+      "gnutls_thread_cpu_ns": null,
       "integrity": true,
       "irq": null,
       "mem_available_kib": [
@@ -1167,9 +1930,12 @@
         null
       ],
       "missing": {
+        "counter_end_ns": "not_recorded",
+        "counter_start_ns": "not_recorded",
         "coverage_ns": "not_recorded",
         "cpu_ns": "not_recorded",
         "end_ns": "not_recorded",
+        "gnutls_thread_cpu_ns": "not_recorded",
         "irq": "not_recorded",
         "mem_available_kib": "no comparable observation",
         "polls": "not_recorded",
@@ -1214,9 +1980,12 @@
         "tcp": "nas-monotonic",
         "worker": "nas-uptime"
       },
+      "counter_end_ns": null,
+      "counter_start_ns": null,
       "coverage_ns": null,
       "cpu_ns": null,
       "end_ns": null,
+      "gnutls_thread_cpu_ns": 664187245,
       "integrity": true,
       "irq": null,
       "mem_available_kib": [
@@ -1224,6 +1993,8 @@
         null
       ],
       "missing": {
+        "counter_end_ns": "not_recorded",
+        "counter_start_ns": "not_recorded",
         "coverage_ns": "not_recorded",
         "cpu_ns": "not_recorded",
         "end_ns": "not_recorded",
@@ -1271,9 +2042,12 @@
         "tcp": "nas-monotonic",
         "worker": "nas-uptime"
       },
+      "counter_end_ns": null,
+      "counter_start_ns": null,
       "coverage_ns": null,
       "cpu_ns": null,
       "end_ns": null,
+      "gnutls_thread_cpu_ns": 2075887540,
       "integrity": true,
       "irq": null,
       "mem_available_kib": [
@@ -1281,6 +2055,8 @@
         null
       ],
       "missing": {
+        "counter_end_ns": "not_recorded",
+        "counter_start_ns": "not_recorded",
         "coverage_ns": "not_recorded",
         "cpu_ns": "not_recorded",
         "end_ns": "not_recorded",
@@ -1328,9 +2104,12 @@
         "tcp": "nas-monotonic",
         "worker": "nas-uptime"
       },
+      "counter_end_ns": null,
+      "counter_start_ns": null,
       "coverage_ns": null,
       "cpu_ns": null,
       "end_ns": null,
+      "gnutls_thread_cpu_ns": null,
       "integrity": true,
       "irq": null,
       "mem_available_kib": [
@@ -1338,9 +2117,12 @@
         null
       ],
       "missing": {
+        "counter_end_ns": "not_recorded",
+        "counter_start_ns": "not_recorded",
         "coverage_ns": "not_recorded",
         "cpu_ns": "not_recorded",
         "end_ns": "not_recorded",
+        "gnutls_thread_cpu_ns": "not_recorded",
         "irq": "not_recorded",
         "mem_available_kib": "no comparable observation",
         "polls": "not_recorded",
@@ -1379,6 +2161,10 @@
     }
   ],
   "source": {
+    "b1-geometry-01": [
+      "e8ed1a3a8896349d12edd4cb56d42b1943b94350",
+      "f082d39bf4f050fecf0d43f9093ffb8ec6b41be2925bd15ea89d8d6adfe32f1b"
+    ],
     "b1-pilot-01": [
       "03d7aa3ea513e3bc6773784df605625cadc1a806",
       "3d751b0531fffff38f660282767b03d714a9d65ce08043f7008295a94ec15377"
@@ -1394,6 +2180,10 @@
     "p0-reference-01": [
       "981d81d1c03a1d9c702c7af6b445fea001053c92",
       "cce30f819e482d2a605a544dcd30dbaaf3164dce38601fd1b057fef023bd14e8"
+    ],
+    "pace-2s-basic-1pair-01": [
+      "2c78ec4a31a9494e2a6c91a8caf764a4255ea3e2",
+      "c9988b578d7945c1b987d044cc481ad7a32e2d77ea3b985783ad589be2242128"
     ]
   }
 }

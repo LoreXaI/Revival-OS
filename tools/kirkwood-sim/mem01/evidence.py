@@ -4,6 +4,8 @@ import json
 
 B1="9bfd8d293dc65e344dc0e92cfd3c6c4899386685"
 SOURCES={
+ "pace-2s-basic-1pair-01":("2c78ec4a31a9494e2a6c91a8caf764a4255ea3e2","c9988b578d7945c1b987d044cc481ad7a32e2d77ea3b985783ad589be2242128"),
+ "b1-geometry-01":("e8ed1a3a8896349d12edd4cb56d42b1943b94350","f082d39bf4f050fecf0d43f9093ffb8ec6b41be2925bd15ea89d8d6adfe32f1b"),
  "p0-diagnostic-01":(P0,"a77e031ef1bc1accee95698b194a41690b3ee4c78cfe9a163b02a7aeb6c9cce3"),
  "p0-reference-01":(P0,"cce30f819e482d2a605a544dcd30dbaaf3164dce38601fd1b057fef023bd14e8"),
  "b1-pilot-01":("03d7aa3ea513e3bc6773784df605625cadc1a806","3d751b0531fffff38f660282767b03d714a9d65ce08043f7008295a94ec15377"),
@@ -38,7 +40,7 @@ def extract():
             keys="""session_id window_id run_id pair_id status integrity start_ns end_ns
             coverage_ns provider_requested provider provider_evidence read_actual_bytes
             read_max_bytes tx_message_bytes_histogram smb_bytes smb_verified_bytes
-            nfs_bytes nfs_offer_Bps worker_cpu_ns cpu_ns irq polls smb_max_pause_ns""".split()
+            nfs_bytes nfs_offer_Bps counter_start_ns counter_end_ns gnutls_thread_cpu_ns worker_cpu_ns cpu_ns irq polls smb_max_pause_ns""".split()
             rec={k:row.get(k) for k in keys}
             rec["mem_available_kib"]=[(row.get(side) or {}).get("mem_available_kib") for side in ("before","after")]
             w=row.get("worker") or {}

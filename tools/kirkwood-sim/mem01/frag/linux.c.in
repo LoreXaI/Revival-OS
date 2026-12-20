@@ -1,0 +1,107 @@
+/* Compile the control paths from the supplied Linux source, without kernel headers.
+ * Sequential stub. Allocate one page at a time, FIFO returns, no OOM or rejection.
+ */
+#include <assert.h>
+#include <limits.h>
+#include <stdalign.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+#define BIAS_MAX (INT32_MAX >> 1)
+#define PAGE_SIZE 4096u
+static int WARN_ON(int x) { return x; }
+#define likely(x) (x)
+#define unlikely(x) (x)
+#define ALIGN(v, a) (((v) + (a) - 1) & ~((a) - 1))
+#define max_t(t, a, b) ((t)(a) > (t)(b) ? (t)(a) : (t)(b))
+#define dma_get_cache_alignment() 32u
+#define BUILD_BUG_ON(x) ((void)0)
+#define alloc_stat_inc(x, y) ((void)0)
+#define atomic_long_read(x) (*(x))
+#define atomic_long_set(x, v) ((void)(*(x) = (v)))
+#define atomic_long_sub_return(v, x) (sub++, *(x) -= (v))
+
+typedef int32_t atomic_long_t;
+typedef int gfp_t;
+struct skb_shared_info { int data; };
+struct pg { unsigned id; atomic_long_t refs; };
+typedef struct pg *netmem_ref;
+struct page_pool {
+    struct { unsigned order; } p;
+    unsigned frag_offset, frag_users;
+    netmem_ref frag_page;
+};
+static struct pg pages[1024];
+static netmem_ref fifo[1024], held[1024], cache[64];
+static unsigned count;
+static unsigned head, tail, fresh, syncs, sub, tokens;
+static atomic_long_t *netmem_get_pp_ref_count_ref(netmem_ref p)
+{
+    return &p->refs;
+}
+static void page_pool_fragment_netmem(netmem_ref p, long n)
+{
+    assert(p->refs == 1);
+    p->refs = n;
+}
+static int __page_pool_page_can_be_recycled(netmem_ref p)
+{
+    assert(p->refs == 1);
+    return 1;
+}
+static void page_pool_dma_sync_for_device(struct page_pool *q, netmem_ref p, int len)
+{
+    assert(q && p->refs == 1 && len == -1);
+    syncs++;
+}
+static void page_pool_return_page(struct page_pool *q, netmem_ref p)
+{
+    assert(q && p->refs == 1);
+}
+static netmem_ref page_pool_alloc_netmems(struct page_pool *q, gfp_t gfp)
+{
+    assert(q && !gfp);
+    if (!count)
+        while (head != tail && count < 64)
+            cache[count++] = fifo[head++];
+    if (count)
+        return cache[--count];
+    assert(++fresh < 1024);
+    pages[fresh] = (struct pg){fresh, 1};
+    syncs++;
+    return &pages[fresh];
+}
+
+/*UNREF*/
+/*FRAG*/
+
+int main(void)
+{
+    struct page_pool pool = {0};
+    int op;
+    while (scanf("%d", &op) == 1) {
+        unsigned offset = 0;
+        netmem_ref p;
+        if (op == 0) {
+            assert(++tokens < 1024);
+            p = page_pool_alloc_frag_netmem(&pool, &offset, 2048, 0);
+            held[tokens] = p;
+        } else if (op > 0) {
+            assert(op < 1024 && held[op]);
+            p = held[op];
+            held[op] = NULL;
+            if (!page_pool_unref_netmem(p, 1)) {
+                page_pool_dma_sync_for_device(&pool, p, -1);
+                assert(tail < 1024);
+                fifo[tail++] = p;
+            }
+        } else {
+            p = pool.frag_page;
+            page_pool_free_frag(&pool);
+        }
+        printf("%u %u %u %d %u %u %u %u\n", p->id, offset, fresh, p->refs,
+               pool.frag_page ? pool.frag_users : 0, syncs, sub, tail-head);
+    }
+    return 0;
+}

@@ -29,5 +29,11 @@ python3 -B assess.py "$out/run" dev
 cmp "$out/run/gate.json" results/gate.json
 python3 -B campaign.py test "$out/run" --jobs "${JOBS:-2}"
 python3 -B assess.py "$out/run" test
-for study in stress feedback panels graphs; do python3 -B "$study.py" "$out/run"; done
+for study in stress feedback panels graphs ablate diagnose outlook; do python3 -B "$study.py" "$out/run"; done
 (cd "$out/run" && sha256sum -c "$OLDPWD/results/SHA256SUMS")
+bash copy/verify.sh "$scratch/copy"
+python3 -B -m unittest -v frag.test_frag
+python3 -B -m frag.panel > "$scratch/frag.json"
+cmp "$scratch/frag.json" frag/panel.json
+python3 -B hybrid.py "$out/hybrid" "${JOBS:-2}"
+for name in summary.tsv manifest.json; do cmp "$out/hybrid/$name" "results/hybrid/$name"; done

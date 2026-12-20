@@ -1,0 +1,175 @@
+{
+  "by_scale": {
+    "cheap": {
+      "actions": 364,
+      "best_tie_R1_ns_B": -0.345968,
+      "both_cpu": 0,
+      "cpu_win_R1": 0,
+      "cpu_win_R2": 10,
+      "eligible": 88,
+      "peak_win_R1": 24,
+      "peak_win_R2": 55
+    },
+    "expensive": {
+      "actions": 364,
+      "best_tie_R1_ns_B": 83.507056,
+      "both_cpu": 35,
+      "cpu_win_R1": 96,
+      "cpu_win_R2": 35,
+      "eligible": 96,
+      "peak_win_R1": 24,
+      "peak_win_R2": 57
+    },
+    "middle": {
+      "actions": 364,
+      "best_tie_R1_ns_B": 25.916331,
+      "both_cpu": 2,
+      "cpu_win_R1": 20,
+      "cpu_win_R2": 27,
+      "eligible": 96,
+      "peak_win_R1": 24,
+      "peak_win_R2": 57
+    }
+  },
+  "calibration": "pre-MEM-T0",
+  "cost_rows": 2856,
+  "expanded": 952,
+  "pairs": [
+    {
+      "delta_cpu_ns_R1": 67836,
+      "delta_cpu_ns_R2": 127483,
+      "delta_peak_B_R1": 190848,
+      "delta_peak_B_R2": -246080,
+      "gate_R0": "",
+      "pattern": "ack",
+      "release": "all-100us",
+      "tie_R1_ns_B": 0.791797,
+      "tie_R2_ns_B": -1.149837
+    },
+    {
+      "delta_cpu_ns_R1": 67836,
+      "delta_cpu_ns_R2": -109721,
+      "delta_peak_B_R1": -87680,
+      "delta_peak_B_R2": -984640,
+      "gate_R0": "",
+      "pattern": "ack",
+      "release": "all-20000us",
+      "tie_R1_ns_B": 0.791797,
+      "tie_R2_ns_B": 6.571647
+    },
+    {
+      "delta_cpu_ns_R1": 67836,
+      "delta_cpu_ns_R2": 8881,
+      "delta_peak_B_R1": -321152,
+      "delta_peak_B_R2": -512640,
+      "gate_R0": "",
+      "pattern": "ack",
+      "release": "packed",
+      "tie_R1_ns_B": 0.791797,
+      "tie_R2_ns_B": 2.710905
+    },
+    {
+      "delta_cpu_ns_R1": 67836,
+      "delta_cpu_ns_R2": 8881,
+      "delta_peak_B_R1": -87680,
+      "delta_peak_B_R2": -279168,
+      "gate_R0": "",
+      "pattern": "ack",
+      "release": "spread",
+      "tie_R1_ns_B": 0.791797,
+      "tie_R2_ns_B": 2.710905
+    },
+    {
+      "delta_cpu_ns_R1": 33601,
+      "delta_cpu_ns_R2": 93248,
+      "delta_peak_B_R1": 445120,
+      "delta_peak_B_R2": 8192,
+      "gate_R0": "p99|maximum|rx",
+      "pattern": "ack-data",
+      "release": "all-100us",
+      "tie_R1_ns_B": 0.916605,
+      "tie_R2_ns_B": -2.781746
+    },
+    {
+      "delta_cpu_ns_R1": 152203,
+      "delta_cpu_ns_R2": -25354,
+      "delta_peak_B_R1": 535872,
+      "delta_peak_B_R2": -361088,
+      "gate_R0": "peak_bytes|p95|p99|maximum|rx",
+      "pattern": "ack-data",
+      "release": "all-20000us",
+      "tie_R1_ns_B": -6.43719,
+      "tie_R2_ns_B": 4.572049
+    },
+    {
+      "delta_cpu_ns_R1": 33601,
+      "delta_cpu_ns_R2": -25706,
+      "delta_peak_B_R1": -120128,
+      "delta_peak_B_R2": -456000,
+      "gate_R0": "p99|maximum|rx",
+      "pattern": "ack-data",
+      "release": "small-long",
+      "tie_R1_ns_B": 0.916605,
+      "tie_R2_ns_B": 4.593874
+    },
+    {
+      "delta_cpu_ns_R1": 152203,
+      "delta_cpu_ns_R2": 92896,
+      "delta_peak_B_R1": 380224,
+      "delta_peak_B_R2": 44352,
+      "gate_R0": "p95|p99|maximum|rx",
+      "pattern": "ack-data",
+      "release": "large-long",
+      "tie_R1_ns_B": -6.43719,
+      "tie_R2_ns_B": -2.759921
+    }
+  ],
+  "prices": {
+    "cheap": [
+      140,
+      32,
+      35,
+      100,
+      125,
+      32,
+      35,
+      95,
+      85,
+      5
+    ],
+    "expensive": [
+      920,
+      185,
+      210,
+      310,
+      175,
+      270,
+      240,
+      385,
+      335,
+      2
+    ],
+    "middle": [
+      460,
+      95,
+      125,
+      235,
+      145,
+      100,
+      90,
+      220,
+      160,
+      3
+    ]
+  },
+  "replays": 532,
+  "schema": "mem01-copy-v1",
+  "sha256": {
+    "campaign_functions": "ace8d26f52fbee17c36a433a146d6b9d0259cad28c1f0002a0a13891d4c444e5",
+    "model/pages.py": "dbc6c91dea417d9dfaa9b11179bf2e322172b5111130c7079a84fb25b17991e6",
+    "results.csv": "d3d9d87c20922d72845292593cbb1de8b5c9893b3f6f3689a11a24a7a44ad473",
+    "study.py": "8fa377cb71a4abed487ba3eb1ed4e7df16c3489d6525f221f94ba7dbcbfe2da2"
+  },
+  "synthetic": true,
+  "workloads": 28
+}
