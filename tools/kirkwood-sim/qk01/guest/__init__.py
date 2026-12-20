@@ -295,7 +295,7 @@ def acquire(paths, scenario, services):
     root = Path(paths[root_key])
     before = verify(paths, root_key)
     members = ["sdb", "sdc", "sdd"][:LEVELS[geometry]]
-    with tempfile.TemporaryDirectory(prefix="qk-arm-", dir="/tmp") as name:
+    with tempfile.TemporaryDirectory(prefix="qk-arm-", dir=os.getenv("QK_TMPDIR", "/tmp")) as name:
         work = Path(name)
         ctx = Console(guest=None, work=work, scenario=scenario, paths=paths,
                       port=RELEASE["free_local_port"](), windows={})
