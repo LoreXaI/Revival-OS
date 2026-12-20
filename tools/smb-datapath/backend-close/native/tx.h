@@ -9,19 +9,20 @@
 #include <stdint.h>
 #include <sys/uio.h>
 
-enum { BLOCK = 16, NONCE = 11, AAD = 32, PREFIX = 64, LIMIT = 8388608 + 80, BATCH = 32768 };
+enum { BLOCK = 16, NONCE = 11, AAD = 32, PREFIX = 64, LIMIT = 8388608 + 80 };
 enum provider { NO_PROVIDER, NETTLE_FIXTURE, HOST_AESNI, MARVELL_CESA };
 enum outcome { DISCARD, DECLINE, SEALED };
 enum gate { PENDING, CANCELLED, DECIDED, PUBLISHED };
 
 struct counters {
     size_t cbc, ecb, cbc_bytes, ecb_bytes, largest, gathered, xored;
+    size_t first_cbc, first_ecb, last_cbc, last_ecb;
     size_t setup, accepts, sends, receives, closes, wipe;
 };
 
 struct tx {
     struct iovec v[3];
-    size_t count, length;
+    size_t count, length, batch;     /* bytes, fixed per request before start */
     uint8_t tf[52];                 /* transform, tag [4,20), AAD [20,52) */
     enum provider provider;
     atomic_int gate;                /* DECIDED closes cancellation, not readiness */

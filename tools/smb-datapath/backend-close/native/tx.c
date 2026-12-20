@@ -14,10 +14,21 @@
 #include "format.h"
 
 struct workspace {
-    uint8_t blocks[BATCH];
     uint8_t chain[BLOCK], tag[BLOCK];
+    uint8_t blocks[];
 };
-_Static_assert(BATCH > PREFIX && BATCH % BLOCK == 0, "aligned batch");
+
+/* Deliberately finite list. Checked before any allocation or adjustment. */
+static bool supported(size_t batch)
+{
+    return batch == 32 * 1024 || batch == 64 * 1024 ||
+           batch == 96 * 1024 || batch == 120 * 1024 || batch == 128 * 1024;
+}
+
+static size_t workspace_bytes(const struct tx *t)
+{
+    return sizeof(struct workspace) + t->batch;
+}
 
 struct cipher_pair {
     int cbc, ecb;
@@ -148,7 +159,7 @@ static bool afalg(struct tx *t, int fd, uint8_t *blocks, size_t bytes,
 static bool encrypt_blocks(struct tx *t, const struct cipher_pair *p,
                            struct workspace *w, size_t n, bool cbc)
 {
-    if (!n || n % BLOCK || n > BATCH || atomic_load(&t->gate) != PENDING)
+    if (!n || n % BLOCK || n > t->batch || atomic_load(&t->gate) != PENDING)
         return false;
     struct counters *s = &t->stats;
     size_t tx_size = n, rx_size = n;
@@ -178,10 +189,16 @@ static bool encrypt_blocks(struct tx *t, const struct cipher_pair *p,
                       tx_size, rx_size))
         return false;
     if (cbc) {
+        if (!s->cbc)
+            s->first_cbc = n;
+        s->last_cbc = n;
         ++s->cbc;
         s->cbc_bytes += n;
         memcpy(w->chain, w->blocks + n - BLOCK, BLOCK);
     } else {
+        if (!s->ecb)
+            s->first_ecb = n;
+        s->last_ecb = n;
         ++s->ecb;
         s->ecb_bytes += n;
     }
@@ -230,7 +247,7 @@ static bool ccm_mac(struct tx *t, const struct cipher_pair *p, struct workspace 
     prefix(w->blocks, nonce, aad, t->length);
     size_t used = PREFIX, left = t->length;
     do {
-        size_t n = left < BATCH - used ? left : BATCH - used;
+        size_t n = left < t->batch - used ? left : t->batch - used;
         visit(t, &c, w->blocks + used, n, true);
         used += n;
         /* The prefix and every non-final lot are whole blocks. */
@@ -249,7 +266,7 @@ static bool ccm_stream(struct tx *t, const struct cipher_pair *p, struct workspa
     struct cursor c = {0};
     size_t first = 0, used = BLOCK, left = t->length;
     do {
-        size_t n = left < BATCH - used ? left : BATCH - used;
+        size_t n = left < t->batch - used ? left : t->batch - used;
         size_t bytes = used + block_round(n);
         counters(w->blocks, nonce, first, bytes);
         if (!encrypt_blocks(t, p, w, bytes, false))
@@ -309,8 +326,8 @@ static enum outcome resolve(struct tx *t, enum outcome result, struct workspace 
             explicit_bzero(t->v[i].iov_base, t->v[i].iov_len);
     }
     if (w) {
-        explicit_bzero(w, sizeof(*w));
-        t->stats.wipe = sizeof(*w);
+        explicit_bzero(w, workspace_bytes(t));
+        t->stats.wipe = workspace_bytes(t);
         free(w);
     }
     if (result == SEALED)
@@ -325,11 +342,13 @@ static enum outcome seal(struct tx *t, const uint8_t *key, const uint8_t *nonce,
 {
     if (atomic_load(&t->gate) != PENDING)
         return DISCARD;
+    if (!supported(t->batch))
+        return resolve(t, DECLINE, NULL);
 #ifdef OFFLINE_CHECKS
     if (t->test && t->test->no_memory)
         return resolve(t, DECLINE, NULL);
 #endif
-    struct workspace *w = malloc(sizeof(*w));
+    struct workspace *w = malloc(workspace_bytes(t));
     if (!w)
         return resolve(t, DECLINE, NULL);
     memset(w->chain, 0, BLOCK);

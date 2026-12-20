@@ -8,7 +8,12 @@
 
 int main(int argc, char **argv)
 {
-    if (argc != 1 && (argc != 2 || strcmp(argv[1], "host-aesni")))
+    if (argc != 3 || (strcmp(argv[1], "nettle") && strcmp(argv[1], "host-aesni")))
+        return 2;
+    size_t b = !strcmp(argv[2], "32") ? 32768 : !strcmp(argv[2], "64") ? 65536 :
+               !strcmp(argv[2], "96") ? 98304 : !strcmp(argv[2], "120") ? 122880 :
+               !strcmp(argv[2], "128") ? 131072 : 0;
+    if (!b)
         return 2;
     const uint8_t key[BLOCK] = {0x42};
     uint8_t *m = calloc(1, LIMIT), *ref = malloc(LIMIT + BLOCK);
@@ -17,7 +22,7 @@ int main(int argc, char **argv)
         free(ref);
         return 1;
     }
-    struct tx t = {.provider = argc == 1 ? NETTLE_FIXTURE : HOST_AESNI,
+    struct tx t = {.batch = b, .provider = !strcmp(argv[1], "nettle") ? NETTLE_FIXTURE : HOST_AESNI,
                    .length = LIMIT, .count = 3,
                    .v = {{m, 64}, {m + 64, 16}, {m + 80, LIMIT - 80}}};
     memcpy(t.tf, "\xfdSMB", 4);
@@ -39,10 +44,12 @@ int main(int argc, char **argv)
     ccm_aes128_set_key(&ctx, key);
     ccm_aes128_encrypt_message(&ctx, NONCE, t.tf + 20, AAD, t.tf + 20,
                                BLOCK, LIMIT + BLOCK, ref, m);
-    size_t ops = argc == 1 ? 0 : 514;
+    size_t cbc = (LIMIT + 64 + b - 1) / b;
+    size_t ecb = (LIMIT + 16 + b - 1) / b;
+    size_t ops = t.provider == NETTLE_FIXTURE ? 0 : cbc + ecb;
     bool ok = tx_read(&t, key) == SEALED && atomic_load(&t.gate) == PUBLISHED &&
               !memcmp(m, ref, LIMIT) && !memcmp(t.tf + 4, ref + LIMIT, BLOCK) &&
-              t.stats.cbc == 257 && t.stats.ecb == 257 &&
+              t.stats.cbc == cbc && t.stats.ecb == ecb && t.stats.wipe == b + 32 &&
               t.stats.accepts == ops && t.stats.sends == ops &&
               t.stats.receives == ops && t.stats.closes == (ops ? ops + 2 : 0);
     free(m);

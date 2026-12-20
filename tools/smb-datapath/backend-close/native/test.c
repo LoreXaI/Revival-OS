@@ -9,12 +9,15 @@
 #include <stdio.h>
 #define CHECK(x) do { if (!(x)) { fprintf(stderr,"FAIL line %d\n", __LINE__); exit(1); } } while (0)
 
+/* Set once by this standalone test process, immutable across worker threads. */
+static size_t batch;
+
 static void known_answers(enum provider mode)
 {
 #include "vector.h"
     uint8_t input[32];
     memcpy(input, kat_input, sizeof(input));
-    struct tx t = {.provider = mode, .count = 1, .length = sizeof(input),
+    struct tx t = {.batch = batch, .provider = mode, .count = 1, .length = sizeof(input),
                    .v = {{input, sizeof(input)}}};
     CHECK(valid(&t, key));
     CHECK(seal(&t, key, nonce, aad) == SEALED);
@@ -22,8 +25,9 @@ static void known_answers(enum provider mode)
     CHECK(!memcmp(t.tf + 4, kat_sealed + sizeof(input), BLOCK));
 
     /* NIST SP 800-38A F.2.1, first two blocks on separate operations. */
-    struct tx c = {.provider = mode};
-    struct workspace w = {0};
+    struct tx c = {.batch = batch, .provider = mode};
+    struct workspace *w = calloc(1, workspace_bytes(&c));
+    CHECK(w);
     struct cipher_pair pair = {.ecb = -1, .cbc = -1};
     const uint8_t k[] = "\x2b\x7e\x15\x16\x28\xae\xd2\xa6\xab\xf7\x15\x88\x09\xcf\x4f\x3c";
     const uint8_t p[] = "\x6b\xc1\xbe\xe2\x2e\x40\x9f\x96\xe9\x3d\x7e\x11\x73\x93\x17\x2a"
@@ -32,13 +36,14 @@ static void known_answers(enum provider mode)
                                "\x50\x86\xcb\x9b\x50\x72\x19\xee\x95\xdb\x11\x3a\x91\x76\x78\xb2";
     CHECK(start(&c, &pair, k));
     for (size_t i = 0; i < BLOCK; ++i)
-        w.chain[i] = i;
+        w->chain[i] = i;
     for (size_t i = 0; i < 2; ++i) {
-        memcpy(w.blocks, p + i * BLOCK, BLOCK);
-        CHECK(encrypt_blocks(&c, &pair, &w, BLOCK, true));
-        CHECK(!memcmp(w.blocks, expected + i * BLOCK, BLOCK));
+        memcpy(w->blocks, p + i * BLOCK, BLOCK);
+        CHECK(encrypt_blocks(&c, &pair, w, BLOCK, true));
+        CHECK(!memcmp(w->blocks, expected + i * BLOCK, BLOCK));
     }
     CHECK(finish(&c, &pair));
+    free(w);
 }
 
 struct fixture {
@@ -60,6 +65,7 @@ static void init(struct fixture *f, enum provider mode, size_t length, int id)
     memset(f, 0, sizeof(*f));
     struct tx *t = &f->tx;
     atomic_init(&t->gate, PENDING);
+    t->batch = batch;
     t->provider = mode;
     t->length = length;
     t->count = 3;
@@ -125,7 +131,7 @@ static void oracle(struct fixture *f, bool tamper)
         memcpy(nonce, a, NONCE);
         CHECK(ccm_aes128_decrypt_message(&ctx, NONCE, nonce, AAD, aad, BLOCK, n, out, ref));
         CHECK(!memcmp(out, f->plain, n));
-        uint8_t *cases[] = {nonce, aad + 31, ref + BATCH, ref + n};
+        uint8_t *cases[] = {nonce, aad + 31, ref + batch, ref + n};
         for (size_t i = 0; i < 4; ++i) {
             *cases[i] ^= 1;
             CHECK(!ccm_aes128_decrypt_message(&ctx, NONCE, nonce, AAD, aad, BLOCK, n, out, ref));
@@ -159,24 +165,27 @@ static void test_length(enum provider mode, size_t n)
     oracle(&f, n == 131073);
     const struct counters *s = &t->stats;
     size_t padded = (n + 15) / 16 * 16;
-    CHECK(s->gathered == n && s->xored == n && s->wipe == sizeof(struct workspace));
+    CHECK(s->gathered == n && s->xored == n && s->wipe == (batch + 2 * BLOCK));
     CHECK(s->cbc_bytes == padded + 64 && s->ecb_bytes == padded + 16);
-    CHECK(s->cbc == (padded + 64 + BATCH - 1) / BATCH);
-    CHECK(s->ecb == (padded + 16 + BATCH - 1) / BATCH);
+    CHECK(s->cbc == (padded + 64 + batch - 1) / batch);
+    CHECK(s->ecb == (padded + 16 + batch - 1) / batch);
     size_t ops = mode == NETTLE_FIXTURE ? 0 : s->cbc + s->ecb;
     CHECK(s->accepts == ops && s->sends == ops && s->receives == ops);
     CHECK(s->closes == (ops ? ops + 2 : 0) && s->setup == (ops ? 6 : 0));
-    CHECK(s->largest <= BATCH);
-    printf("%zu,%s,%zu,%zu,%zu,%zu,%zu,%zu,%zu,%zu,%zu,%zu,%zu,%zu,%zu\n",
-           n, n > 131072 ? "read" : "core", s->cbc, s->ecb, s->cbc_bytes, s->ecb_bytes,
-           s->largest, s->gathered, s->xored, s->wipe, s->setup, s->accepts,
+    CHECK(s->largest <= batch);
+    CHECK((s->cbc - 1) * batch + s->last_cbc == s->cbc_bytes);
+    CHECK((s->ecb - 1) * batch + s->last_ecb == s->ecb_bytes);
+    printf("%zu,%zu,%s,%zu,%zu,%zu,%zu,%zu,%zu,%zu,%zu,%zu,%zu,%zu,%zu,%zu,%zu,%zu,%zu,%zu\n",
+           batch, n, n > 131072 ? "read" : "core", s->cbc, s->ecb, s->cbc_bytes, s->ecb_bytes,
+           s->largest, s->gathered, s->xored, s->wipe,
+           s->first_cbc, s->first_ecb, s->last_cbc, s->last_ecb, s->setup, s->accepts,
            s->sends, s->receives, s->closes);
     drop(&f);
 }
 
 static void rejected(enum provider mode)
 {
-    for (int i = 0; i < 13; ++i) {
+    for (int i = 0; i < 16; ++i) {
         struct fixture f;
         init(&f, mode, 131073, 70 + i);
         struct tx *t = &f.tx;
@@ -196,6 +205,9 @@ static void rejected(enum provider mode)
         case 10: f.body[2] = f.plain[66] = 81; break;
         case 11: fault.no_memory = true; break;
         case 12: t->provider = NO_PROVIDER; break;
+        case 13: t->batch = 0; break;
+        case 14: t->batch = 131088; break;
+        case 15: t->batch = SIZE_MAX; break;
         }
         CHECK(tx_read(t, f.key) == DECLINE);
         CHECK(atomic_load(&t->gate) == DECIDED);
@@ -208,7 +220,7 @@ static void rejected(enum provider mode)
 static void discarded(struct tx *t)
 {
     CHECK(atomic_load(&t->gate) != PUBLISHED);
-    CHECK(t->stats.wipe == sizeof(struct workspace));
+    CHECK(t->stats.wipe == (batch + 2 * BLOCK));
     for (size_t i = 4; i < 20; ++i)
         CHECK(t->tf[i] == 0xa5);
     for (size_t i = 0; i < 3; ++i) {
@@ -222,13 +234,15 @@ static void discarded(struct tx *t)
 
 static void stop_late(struct tx *t, size_t op)
 {
-    if (op == 10)
+    size_t n = block_round(t->length);
+    if (op == (n + 64 + batch - 1) / batch + (n + 16 + batch - 1) / batch)
         CHECK(tx_cancel(t));
 }
 
 static void aborts(enum provider mode)
 {
-    /* M=131073 produces 5 CBC and 5 ECB lots. */
+    size_t cbc = (131088 + 64 + batch - 1) / batch;
+    size_t ecb = (131088 + 16 + batch - 1) / batch;
     for (int i = 0; i < 6; ++i) {
         struct fixture f;
         init(&f, mode, 131073, 90 + i);
@@ -238,8 +252,8 @@ static void aborts(enum provider mode)
         switch (i) {
         case 0: fault.short_send = 1; break;
         case 1: fault.short_receive = 2; break;
-        case 2: fault.short_send = 7; break;
-        case 3: fault.short_receive = 10; break;
+        case 2: fault.short_send = cbc + 2; break;
+        case 3: fault.short_receive = cbc + ecb; break;
         case 4: fault.after = stop_late; break;
         case 5: CHECK(tx_cancel(t)); break;
         }
@@ -263,7 +277,7 @@ static void rendezvous(pthread_barrier_t *b)
 
 static void hold(struct tx *t, size_t op)
 {
-    if (op == 7) {
+    if (op == t->stats.cbc + 2) {
         rendezvous(t->test->arg);
         rendezvous(t->test->arg);
     }
@@ -284,7 +298,7 @@ static void before_tag(struct tx *t)
         CHECK(t->tf[i] == 0xa5);
 }
 
-static void concurrent(enum provider mode)
+static size_t concurrent(enum provider mode)
 {
     struct fixture f[2];
     pthread_t threads[2];
@@ -292,7 +306,7 @@ static void concurrent(enum provider mode)
     CHECK(!pthread_barrier_init(&gate, NULL, 3));
     struct faults fault = {.after = hold, .before_tag = before_tag, .arg = &gate};
     for (int i = 0; i < 2; ++i) {
-        init(&f[i], mode, 131073 + i, 120 + i);
+        init(&f[i], mode, LIMIT - 1 + i, 120 + i);
         f[i].tx.test = &fault;
         CHECK(!pthread_create(&threads[i], NULL, run, &f[i]));
     }
@@ -302,37 +316,51 @@ static void concurrent(enum provider mode)
     rendezvous(&gate);
     for (int i = 0; i < 2; ++i)
         CHECK(!pthread_join(threads[i], NULL));
-    CHECK(f[0].result == DISCARD && f[0].tx.stats.xored > 0);
+    CHECK(f[0].result == DISCARD && f[0].tx.stats.xored == batch - BLOCK);
     discarded(&f[0].tx);
     CHECK(f[1].result == SEALED);
     CHECK(atomic_load(&f[1].tx.gate) == PUBLISHED);
     oracle(&f[1], false);
+    size_t revoked = f[0].tx.stats.xored;
     CHECK(!pthread_barrier_destroy(&gate));
     drop(f);
     drop(f + 1);
+    return revoked;
 }
 
 int main(int argc, char **argv)
 {
+    CHECK(argc == 3);
+    batch = !strcmp(argv[2], "32") ? 32768 : !strcmp(argv[2], "64") ? 65536 :
+            !strcmp(argv[2], "96") ? 98304 : !strcmp(argv[2], "120") ? 122880 :
+            !strcmp(argv[2], "128") ? 131072 : 0;
+    CHECK(batch);
     enum provider mode = NETTLE_FIXTURE;
-    if (argc == 2 && !strcmp(argv[1], "host-aesni"))
+    if (!strcmp(argv[1], "host-aesni"))
         mode = HOST_AESNI;
-    else if (argc == 2 && !strcmp(argv[1], "marvell"))
+    else if (!strcmp(argv[1], "marvell"))
         mode = MARVELL_CESA;
     else
-        CHECK(argc == 1);
+        CHECK(!strcmp(argv[1], "nettle"));
     CHECK(nettle_version_major() == 3 && nettle_version_minor() == 10);
     known_answers(mode);
-    printf("message_B,entry,cbc,ecb,cbc_B,ecb_B,max_B,gather_B,inplace_B,workspace_wipe_B,setup,accept,send,recv,close\n");
-    const size_t cases[] = {81, 95, 96, 97, 32703, 32704, 32705, 32751, 32752, 32753,
-                            32767, 32768, 32769, 122960, 131071, 131072, 131073, 131152,
+    printf("batch_B,message_B,entry,cbc,ecb,cbc_B,ecb_B,max_B,gather_B,inplace_B,workspace_wipe_B,"
+           "first_cbc_B,first_ecb_B,last_cbc_B,last_ecb_B,setup,accept,send,recv,close\n");
+    const size_t cases[] = {81, 95, 96, 97, batch-65, batch-64, batch-63,
+                            batch-17, batch-16, batch-15, batch-1, batch, batch+1, 122960, 131071, 131072, 131073, 131152,
                             262224, LIMIT - 1, LIMIT};
     for (size_t i = 0; i < sizeof(cases) / sizeof(*cases); ++i)
         test_length(mode, cases[i]);
     rejected(mode);
     aborts(mode);
-    concurrent(mode);
-    fprintf(stderr, "PASS %s workspace=%zu pair=%zu, KAT x2, differential x21, declines x13, aborts x6, two workers\n",
-            mode == NETTLE_FIXTURE ? "nettle" : argv[1], sizeof(struct workspace), sizeof(struct cipher_pair));
+    size_t revoked = concurrent(mode);
+#ifdef __arm__
+    const char *target = "arm926";
+#else
+    const char *target = "host";
+#endif
+    fprintf(stderr, "%s,%s,%zu,2,21,16,6,%zu,%u,%u,%zu,%zu\n",
+            target, argv[1], batch, revoked, LIMIT - 1, LIMIT,
+            batch + 2 * BLOCK, sizeof(struct cipher_pair));
     return 0;
 }
