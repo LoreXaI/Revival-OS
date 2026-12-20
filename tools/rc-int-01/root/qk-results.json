@@ -1,0 +1,174 @@
+{
+  "comparison_sha256": "3cc1893b4bb654b8b62fada8f534491702bfb7bb68d3b2df618d296d8ea535c3",
+  "fit_allowed": false,
+  "paired": true,
+  "runs": [
+    {
+      "files": {
+        "capture.json": "4b626cca86aa72e14680003a893c7197f05aefbae9f06d5dc2c02e65125ee926",
+        "inputs.json": "0a7c95f54f4f07178e0697fa8894d2fcf2903e0d6f379ec95b585601943f7625",
+        "packet.json": "d369b3bcf3aab9c899ace67087a730805c77b4f18e314ec5e43c3ecdcfa5dded",
+        "prediction.json": "782a8d842a76a4201a248664bca238f702023be6d0d708f956c800c4e7953081",
+        "resources.json": "b1b5436df1b19b863cd5d16bc4b977237ab16fafb247e18b9348f7a7c4a0d3bf",
+        "schema.json": "42df7591cc2bd2120bb0ed3e54508924c0e1619c61589f25bc5c5aee386e0554"
+      },
+      "guest": {
+        "check": {
+          "admission": "overdue",
+          "degraded": 0,
+          "end": "idle",
+          "last": "check",
+          "mismatch": 0,
+          "observer": "passed",
+          "position": 32768,
+          "requested": true,
+          "start": "check",
+          "total": 262016
+        },
+        "closed": true,
+        "inputs_unchanged": true,
+        "requests": 4174,
+        "root": "f89c806db4b41391f4c4b6fc2f5999b5081e829f562f270ffff373bd86da30be",
+        "verified": [
+          "free",
+          "limit",
+          "nfs",
+          "post",
+          "pre",
+          "smb"
+        ]
+      },
+      "simulation": {
+        "by_member": {
+          "sdb": {
+            "bytes": 186103808,
+            "completion_ns": 63562323625,
+            "flushes": 85,
+            "fua": 73,
+            "hdd_ns": 2506170000,
+            "queue_peak": 8,
+            "requests": 2208
+          },
+          "sdc": {
+            "bytes": 182736896,
+            "completion_ns": 63562365816,
+            "flushes": 85,
+            "fua": 73,
+            "hdd_ns": 2412790000,
+            "queue_peak": 8,
+            "requests": 1966
+          }
+        },
+        "completed": 4174,
+        "cost_origin": "synthetic_unfitted",
+        "dropped": 0,
+        "residual": 0,
+        "trace_sha256": "77f6f0c73edc6ce6205715767033ebb89cce08755176c7ba5dde61dc6d6ad83f"
+      },
+      "source": {
+        "acquisition_sha": "174b2cfd0d7ae93f27d7656d7f0de9072908ad67",
+        "build_sha": "2c0e1ba396acbaff5b01d05bbde7bfcb185c194026034667d1f4860631116819",
+        "campaign": "QK-01",
+        "code_sha256": "4711167d9673be71855eaeefdf828d931486a0cea5add20070d86deba97fac9a",
+        "config_id": "daef3450734d75bcbfb16eca6e53be5da7000f9fc87006c648806414793627a1",
+        "cpu": "arm926",
+        "dtb_sha": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "family": "RC-INT-01.virtual-md-v1",
+        "fit_allowed": false,
+        "id": "66d489ec-4520-44d2-bce9-e7a05bec38e2",
+        "machine": "versatilepb",
+        "profile": "raid1-full",
+        "ram_MiB": 256,
+        "replica": 1,
+        "reserve": "development",
+        "scenario_sha256": "bf1302c1c519c24cca3fe9b5d5483aeaa9d24326572dfb2a107cb44aea8b2120",
+        "simulator_sha": "ee95a8b1243a0d8f0f71a6054ba265b4a4733552",
+        "source_kind": "emulated"
+      }
+    },
+    {
+      "files": {
+        "capture.json": "f990fda1a486f0380e3d2bdd16eed33cdb50ffc9dd956f5e5613e1dfb2cb82e8",
+        "inputs.json": "0a7c95f54f4f07178e0697fa8894d2fcf2903e0d6f379ec95b585601943f7625",
+        "packet.json": "1692584135ab1cb199a89f58d05abe5bcf542099c120178d627b3fba93d7abeb",
+        "prediction.json": "ec8b02c6691291bc24061b18ebb5640c022f26c53d70942d0132b4c7663c5c9a",
+        "resources.json": "80f8e0d9eeaa0c3c1b8b6590f4c1293952063dfb762f4f3f8349e9f5fea0fa13",
+        "schema.json": "42df7591cc2bd2120bb0ed3e54508924c0e1619c61589f25bc5c5aee386e0554"
+      },
+      "guest": {
+        "check": {
+          "admission": "overdue",
+          "degraded": 0,
+          "end": "idle",
+          "last": "check",
+          "mismatch": 0,
+          "observer": "passed",
+          "position": 32768,
+          "requested": true,
+          "start": "check",
+          "total": 262016
+        },
+        "closed": true,
+        "inputs_unchanged": true,
+        "requests": 4141,
+        "root": "f89c806db4b41391f4c4b6fc2f5999b5081e829f562f270ffff373bd86da30be",
+        "verified": [
+          "free",
+          "limit",
+          "nfs",
+          "post",
+          "pre",
+          "smb"
+        ]
+      },
+      "simulation": {
+        "by_member": {
+          "sdb": {
+            "bytes": 185994240,
+            "completion_ns": 58749712832,
+            "flushes": 86,
+            "fua": 73,
+            "hdd_ns": 2500600000,
+            "queue_peak": 8,
+            "requests": 2187
+          },
+          "sdc": {
+            "bytes": 182856704,
+            "completion_ns": 58749744772,
+            "flushes": 86,
+            "fua": 73,
+            "hdd_ns": 2411710000,
+            "queue_peak": 8,
+            "requests": 1954
+          }
+        },
+        "completed": 4141,
+        "cost_origin": "synthetic_unfitted",
+        "dropped": 0,
+        "residual": 0,
+        "trace_sha256": "2687f0c36ecef4878299fa93b37f4d7c965eb5c9f69a1ca63e4abc28909c3259"
+      },
+      "source": {
+        "acquisition_sha": "174b2cfd0d7ae93f27d7656d7f0de9072908ad67",
+        "build_sha": "2c0e1ba396acbaff5b01d05bbde7bfcb185c194026034667d1f4860631116819",
+        "campaign": "QK-01",
+        "code_sha256": "4711167d9673be71855eaeefdf828d931486a0cea5add20070d86deba97fac9a",
+        "config_id": "daef3450734d75bcbfb16eca6e53be5da7000f9fc87006c648806414793627a1",
+        "cpu": "arm926",
+        "dtb_sha": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "family": "RC-INT-01.virtual-md-v1",
+        "fit_allowed": false,
+        "id": "ba6146de-2792-493b-8716-d662be067c2e",
+        "machine": "versatilepb",
+        "profile": "raid1-full",
+        "ram_MiB": 256,
+        "replica": 2,
+        "reserve": "development",
+        "scenario_sha256": "bf1302c1c519c24cca3fe9b5d5483aeaa9d24326572dfb2a107cb44aea8b2120",
+        "simulator_sha": "ee95a8b1243a0d8f0f71a6054ba265b4a4733552",
+        "source_kind": "emulated"
+      }
+    }
+  ],
+  "temporal_validation": false
+}

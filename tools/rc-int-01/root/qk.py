@@ -19,6 +19,8 @@ def main():
     for name in ("bridge", "lab", "image", "output"):
         parser.add_argument(name, type=Path)
     parser.add_argument("digest")
+    parser.add_argument("--nfs-timeo", choices=("5", "50"), default="5")
+    parser.add_argument("--scenario", choices=("raid1-fast", "raid1-full"), default="raid1-full")
     a = parser.parse_args()
     base = a.lab.resolve(strict=True)
     image = a.image.resolve(strict=True)
@@ -66,11 +68,20 @@ def main():
             reply = sh("grep -Fx good /run/qk.ok && " """
     if source_text.count(hook) != 1:
         raise ValueError("NFS diagnostics drift")
+    mount_hook = 'self.old["NFS_MOUNT"]'
+    if source_text.count(mount_hook) != 1:
+        raise ValueError("NFS mount drift")
+    source_text = source_text.replace(mount_hook, mount_hook +
+        '.replace("timeo=5,retrans=1", "timeo=' + a.nfs_timeo + ',retrans=1")')
+    # Only the loopback NFS client parameter changes in the sensitivity run.
+    source_text = source_text.replace("grep 'proto=tcp' && ", "grep 'proto=tcp' | grep 'timeo="+a.nfs_timeo+",' && ")
+    guard = guard.replace("df -k /run; true", "grep -E 'WRITE:|COMMIT:' /proc/self/mountstats; "
+                          "dmesg | grep -Ei 'NFS:|still trying|not responding' | tail -4; true")
     services.write_text(source_text.replace(hook, guard.rstrip()))
     env = dict(os.environ, GIT_DIR=sp.check_output(git+["rev-parse", "--absolute-git-dir"],
                                                   text=True).strip())
     cmd = [base/"smb-191-server/env/bin/python", "-B", script, "pipeline",
-           "--lab", mount, "--scenario", "raid1-full", "--out", out/"pair"]
+           "--lab", mount, "--scenario", a.scenario, "--out", out/"pair"]
     sp.run(cmd, check=True, env=env, cwd=cwd)
     if sha(image) != a.digest:
         raise ValueError("p1 drift")

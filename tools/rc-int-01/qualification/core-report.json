@@ -1,0 +1,552 @@
+{
+  "fit_allowed": false,
+  "host": {
+    "boot_recovery": {
+      "busybox": "2140553f24b1b34d1e29cba688e003dab85dca619bee1d67102a1e748979a897",
+      "interrupt.log": "d858c13226fe361321d05b6f7fbeb83a9a74689175af5d8abf7c665ce729b003",
+      "interrupt.verdict": "22ee4fac502642365b6f338fa899adaed01da5605fc0869d1107e595b0ae183e",
+      "libcrypto.so.3": "8e2f9112134c98bcca5d78d51e522307f4848178f5248dc6d4cc0c94f4241446",
+      "protection.arm": "39a940105c8db8aafb4337e63307587f78d598f053d9cda40fe7b7f839b41e62",
+      "rootfs.ext4": "53d0f3c3965a621775a082bafcff5872c04f40272eb51cee35f3010e702d2f66",
+      "storage-layout": "253f7b9ba299c5a3e3c0bf041a3493f9a932493f0c77e8b360cb05cc29998260",
+      "test-raid-boot-qemu.py": "765ab89de9d9d2c2bdf94d8f13dbbc93337f66361707bcb34490e223397311e3",
+      "thermal-delay.log": "d6bacc197521981fc6dabdc6f9c03845b5cd1955f759f2dd778ef7c3e3424bad",
+      "thermal-delay.verdict": "f2f52879dacf5d4d6094d60fa6da2cca44777800bccfe618db1ac305d8917be9",
+      "versatile-pb.dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+      "zImage": "08d1eae07f3530dc5c324fec5a5eee0248640bae8d44f408c3306ad684dceca9"
+    },
+    "browser": {
+      "test-dashboard-polling.py": {
+        "log": "871ceebf87bc3b9d288a2a9a49a4bf6c554d72cb6152f2aa6409963d946b3ace",
+        "script": "679006e3e62d7726b9f34d254097face410abc8a3f33047020b866faf9a483b4"
+      },
+      "test-settings.py": {
+        "log": "bc380fd49aa5e522623fb889aa7bef0878cd9b17b3ae87c2f422b0105945d4b5",
+        "script": "b510b24244c30031cf7babcc2c7f60dd111e9868828d66383d7b1f4921301cc5"
+      }
+    },
+    "host": {
+      "storage-events/test-storage-events.py": {
+        "log": "7e984a0061a6f801088a3b30f5a976e6041b4ec714dfcfa886ec416828c1c8b5",
+        "script": "49e8e21815e724f7f0f0157c9b09d2e6a9c65f12cfc0dc7cd914a636933584d8"
+      },
+      "storage-layout/test-raid-assemble.py": {
+        "log": "1b5914e8a62b357aef1c263de31225acee0f40e53b553b2242ad14d2d67c985e",
+        "script": "c48909882a6139272a47e8083cf6f06da91e6f8d18d0155afd03e215165dcaed"
+      },
+      "storage-layout/test-raid-boot.py": {
+        "log": "98d1c6c2d91539f8088fea501d5263e705f3ab50a6092adc5b03ebe00d760d14",
+        "script": "d0d78a7f0575d5354c9bdb1437e3abab1568a0e8fda0d2e516c2e5bd921346b4"
+      },
+      "storage-layout/test-raid-rejoin.py": {
+        "log": "639cae48827f36a15e151e3c85b8e19ccb680171f279f7480cab713206fba089",
+        "script": "99568912672216c6745f99b58d4f29b94aca296bbeb6b5f4383f167b86b03a8a"
+      },
+      "storage-maintenance/test-scheduler.py": {
+        "log": "56d2807f2778e8d90eae3dbb1bd950be7f73e49572a37027a11d9639340cf448",
+        "script": "fa434b00111d3630b0a10fd17a7a75e87c4d765b07975ba30b2d7f06c70ad348"
+      },
+      "storage-protection/test-storage-protection-actions.py": {
+        "log": "7b97ae8bdaf581028fb347a6de96568be944064a1352f6e59c3e5c257cd20e41",
+        "script": "209b4967a4f4ebff4e35b1ca5f030e8b74f27f87f87865f97a50abadf3e0d5d6"
+      },
+      "test-raid-write-autostart.py": {
+        "log": "820ae8c126535a49b9cb9299f7d9ad218753f1880a0bd98f40215310bc7063ea",
+        "script": "84bf8b11c3b337bc2c79ff74cf30012976d716ee7a9f46d9f7403b4d2ad9f5d6"
+      },
+      "test-storage-health.py": {
+        "log": "3b8ede38ebe7ae9339c2be7677af36ae59bbd322699616ac8a4799afef3b4e98",
+        "script": "52b6cefba4f269fe158e9f316bc10db338472558a7162295314e0b042127409d"
+      }
+    },
+    "md_evidence": {
+      "arm926-candidate/cases.csv": "d55c1ad9cb351f89ad742f079897f9fe66bf119df4f3eb1a3f3d562afa4f7aa0",
+      "arm926-candidate/summary.txt": "9dbfafca55fb179529af7c3f2664e6307c67d5b8b9de4390b7ed5730dfdafe79",
+      "arm926-upstream/cases.csv": "7015f3fecacbdc2063ac5f31611d9b3744d02e1fb6e669cc5cc6a03f7127bd67",
+      "arm926-upstream/summary.txt": "26067711751fd9f317a7bf6f8395e577093fda98eb3ad94ebd1c66d7253175d4",
+      "scope.log": "430d7e94009e104feda1d41684f4051728ec3c288c6a7daaac5f1e46e08b0dd0",
+      "scope/decisions.arm": "0586cca3b125551a9ad18ae671e0d2bfc188dabcbb56b5f7e258c84049456d31",
+      "scope/decisions.c": "254c34d03871dd44012220d03d567fab6915536f40bd35aa10eaca3f6bda2d7d",
+      "x86_64-candidate/cases.csv": "90e30f5f54a25178d5c697a97333eb076f5b0fbfd7ec8708b85a5d8f0bfd3faf",
+      "x86_64-candidate/summary.txt": "9dbfafca55fb179529af7c3f2664e6307c67d5b8b9de4390b7ed5730dfdafe79",
+      "x86_64-upstream/cases.csv": "30f9edf37acf01c1e9c219060c5a05e8e88ff31211d19ba0eed45ebb6255bc6f",
+      "x86_64-upstream/summary.txt": "26067711751fd9f317a7bf6f8395e577093fda98eb3ad94ebd1c66d7253175d4"
+    },
+    "md_scope": "PASS ARM32 extracted Linux 6.18.68 vs 6.12.119 check helpers: 500000 decisions, 265502 busy, 166633 bypasses; 14 fallbacks",
+    "md_sources_sha256": "e6c1b7dac215f45852ed70655fca0ad42a45d4315519814ba665ed36c5654ba1",
+    "public_asset_count": 44,
+    "public_assets_sha256": "ec4ec1ebf36ae2e9fc735d389faa26f8dae353f06935ac84316ba6d99c835d04",
+    "storage": {
+      "observation.log": "af4c4615357ea34b7f2b782db5733e1d60cb73873196ed0e958565e43eb0b1dc",
+      "protection-asan.log": "e39964204f6f0581f40941d9c2ad760f565a46faf53a6c8a50673e616ce76aed"
+    },
+    "tick_zero": {
+      "arm926-candidate": "tested=96 leaks=0 sticky_after_another_bio=0 endio[max,zero,one]=[0,0,0] free[max,zero,one]=[0,0,0]",
+      "arm926-upstream": "tested=96 leaks=16 sticky_after_another_bio=16 endio[max,zero,one]=[0,8,0] free[max,zero,one]=[0,8,0]",
+      "x86_64-candidate": "tested=96 leaks=0 sticky_after_another_bio=0 endio[max,zero,one]=[0,0,0] free[max,zero,one]=[0,0,0]",
+      "x86_64-upstream": "tested=96 leaks=16 sticky_after_another_bio=16 endio[max,zero,one]=[0,8,0] free[max,zero,one]=[0,8,0]"
+    }
+  },
+  "md": {
+    "adapter": {
+      "base.py": "8c4df9b1aaa89219d89584addc937c793127d797ab72d36ba663a90de5ba3526",
+      "base.sh": "62f310ccb564f1ceb6b73b7a61527817e50cab8b002d8abb1db4a02a932f491d",
+      "build.sh": "2dffc9dd293076675a72f9922bbf1f8c3f159d55e18a501c2606f2643a99c0d7",
+      "matrix.py": "490bbb6db18b54f2acd893a70aed6cf0472d0a964798b3e005a06e8853b26e71",
+      "rescue-r4.patch": "db59ed217513b32356c3adfcfdfcd911000fce9e04658870bff26339b3d4fda7",
+      "rescue.sh": "4ebf7dec8099ef863464732b4d8fcb8e393d873d45ae55e12926296a4cfea8d8",
+      "summary.py": "4edab140764f26baf6315f68833e8415484b08b3c7ad3a444e1aa41005ddc8ad"
+    },
+    "fixture_sha256": {
+      "file_sha256": "b0396ffaa1b9159fbc4fc4397f3ac418b83b9b2cd49c7125575c1fc73296b39a",
+      "raw_full_sha256": "29abda2344eca46493841a5817a33f8e912f26d3a50207f6e3195ef85eea3930",
+      "raw_partial_sha256": "ef732334141c2f93a06cfc3fbc9978e7e4ed68b7df236f425eeb9b60fc4b2c49"
+    },
+    "historical_sha256": "9a3b40677cd166cebbe5cb02f73b2019c1c55a445853e5d236ed569c3eb99e8e",
+    "inputs": {
+      ".config": "da0aea5b6e0b6d62968af93788c2bab469319255c1dbda427b79514bf7f0c019",
+      "arm-linux-gcc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00"
+    },
+    "profiles": {
+      "S1": {
+        "build": {
+          "async-imports.txt": "cd343ba7462d2db2964f44338f310c9ce3984d00a7c3e26970d5fde471a7d097",
+          "kernel/.config": "da0aea5b6e0b6d62968af93788c2bab469319255c1dbda427b79514bf7f0c019",
+          "kernel/Module.symvers": "531b9c9099ab91ce2d2972d53378abc65156a7cb617bb78d018b3ef48cf7bfc1",
+          "kernel/arch/arm/boot/zImage": "2c0e1ba396acbaff5b01d05bbde7bfcb185c194026034667d1f4860631116819",
+          "kernel/include/config/auto.conf": "551d2dbb105559a62373f03011ccd3e7f3f1721b56a2af808b08b3457ebcb0d0",
+          "kernel/include/generated/autoconf.h": "7852bd8af341988ea826f67ceb358e3480b69874054a11fcded935939c1630c0",
+          "modroot/lib/modules/modules.sha256": "51f1faeb98a8af58c3640bc0ca6c7476c63b901c3e9dfaefccf252e9770edc2d",
+          "modules.ext4": "38d5b1a274f4e86a5e90d88d6472d131f4de156bce942b5043197881f8c008a5"
+        },
+        "cases": [
+          {
+            "case": "single-ext4",
+            "checks": 0,
+            "console_sha256": "5df8e1920d8c4c18383924572e8c5e3617413032c24f1e80a19fc9ae99b6bd93",
+            "direct_read_sectors": {
+              "sdb3": 8192
+            },
+            "e2fsck": true,
+            "members": 1,
+            "metadata": null,
+            "reassembled_ro": false,
+            "replacements": 0,
+            "sha_checks": 5
+          },
+          {
+            "case": "raid1-pair",
+            "check_read_sectors": {
+              "sdb3": 62336,
+              "sdc3": 62336
+            },
+            "checks": 1,
+            "console_sha256": "e8d75b328a8db8553a4e7a72ab58d89da1a38fa8b066d9e46372e38c9c908c27",
+            "direct_read_sectors": {
+              "sdb3": 8192,
+              "sdc3": 0
+            },
+            "e2fsck": true,
+            "members": 2,
+            "metadata": "1.0",
+            "reassembled_ro": true,
+            "replacements": 0,
+            "sha_checks": 5
+          },
+          {
+            "case": "raid0-2",
+            "checks": 0,
+            "console_sha256": "0e44475d5db133a6f33ac2ec939d548badd63cd3f3f7e1dde65d503a32c9ec14",
+            "direct_read_sectors": {
+              "sdb3": 4096,
+              "sdc3": 4096
+            },
+            "e2fsck": true,
+            "members": 2,
+            "metadata": "1.2",
+            "reassembled_ro": true,
+            "replacements": 0,
+            "sha_checks": 5
+          },
+          {
+            "case": "raid0-3",
+            "checks": 0,
+            "console_sha256": "75791c302af02540ec319776e9f438841f5d569fbbec846d619a94bc9fcf6f68",
+            "direct_read_sectors": {
+              "sdb3": 2688,
+              "sdc3": 2814,
+              "sdd3": 2690
+            },
+            "e2fsck": true,
+            "members": 3,
+            "metadata": "1.2",
+            "reassembled_ro": true,
+            "replacements": 0,
+            "sha_checks": 5
+          },
+          {
+            "case": "raid0-4",
+            "checks": 0,
+            "console_sha256": "38c873ac754ef3fb801dc1a94af10e00ca261e1f8fd953c3f75ee739c5dab325",
+            "direct_read_sectors": {
+              "sdb3": 2048,
+              "sdc3": 2048,
+              "sdd3": 2048,
+              "sde3": 2048
+            },
+            "e2fsck": true,
+            "members": 4,
+            "metadata": "1.2",
+            "reassembled_ro": true,
+            "replacements": 0,
+            "sha_checks": 5
+          },
+          {
+            "case": "raid1-2",
+            "check_read_sectors": {
+              "sdb3": 60416,
+              "sdc3": 60416
+            },
+            "checks": 1,
+            "console_sha256": "53967d831c0a585c469f26eecfb05d944f42358f5611d7d138a70c7a147d81df",
+            "direct_read_sectors": {
+              "sdb3": 8192,
+              "sdc3": 0
+            },
+            "e2fsck": true,
+            "members": 2,
+            "metadata": "1.2",
+            "reassembled_ro": true,
+            "replacements": 0,
+            "sha_checks": 5
+          },
+          {
+            "case": "raid1-3",
+            "check_read_sectors": {
+              "sdb3": 60416,
+              "sdc3": 60416,
+              "sdd3": 60416
+            },
+            "checks": 1,
+            "console_sha256": "13629a84593bbc6b222888a667c076071855905683eff8ee5bfaaadea8499ace",
+            "direct_read_sectors": {
+              "sdb3": 8192,
+              "sdc3": 0,
+              "sdd3": 0
+            },
+            "e2fsck": true,
+            "members": 3,
+            "metadata": "1.2",
+            "reassembled_ro": true,
+            "replacements": 0,
+            "sha_checks": 5
+          },
+          {
+            "case": "raid1-4",
+            "check_read_sectors": {
+              "sdb3": 60416,
+              "sdc3": 60416,
+              "sdd3": 60416,
+              "sde3": 60416
+            },
+            "checks": 1,
+            "console_sha256": "6ed9ced8307b26e12f263106ed4abef4440f016074292097c12c4947af36d7f6",
+            "direct_read_sectors": {
+              "sdb3": 8192,
+              "sdc3": 0,
+              "sdd3": 0,
+              "sde3": 0
+            },
+            "e2fsck": true,
+            "members": 4,
+            "metadata": "1.2",
+            "reassembled_ro": true,
+            "replacements": 0,
+            "sha_checks": 5
+          },
+          {
+            "case": "raid10-4",
+            "check_read_sectors": {
+              "sdb3": 60416,
+              "sdc3": 60416,
+              "sdd3": 60416,
+              "sde3": 60416
+            },
+            "checks": 1,
+            "console_sha256": "517eb33e72973fbb6615746247f7e40eec0a89efa3bc2986c92cdf51f27ae416",
+            "direct_read_sectors": {
+              "sdb3": 4096,
+              "sdc3": 0,
+              "sdd3": 4096,
+              "sde3": 0
+            },
+            "e2fsck": true,
+            "members": 4,
+            "metadata": "1.2",
+            "reassembled_ro": true,
+            "replacements": 0,
+            "sha_checks": 5
+          },
+          {
+            "case": "raid5-3",
+            "check_read_sectors": {
+              "sdb3": 60416,
+              "sdc3": 60416,
+              "sde3": 60416
+            },
+            "checks": 2,
+            "console_sha256": "b3927dddfecf7c9d12d5e7be916ec2a479ed7205ffe364b184a00fb0684c6243",
+            "direct_read_sectors": {
+              "sdb3": 2688,
+              "sdc3": 2814,
+              "sdd3": 2690
+            },
+            "e2fsck": true,
+            "members": 3,
+            "metadata": "1.2",
+            "reassembled_ro": true,
+            "replacement_write_sectors": {
+              "sde3": 60436
+            },
+            "replacements": 1,
+            "sha_checks": 6
+          },
+          {
+            "case": "raid5-4",
+            "check_read_sectors": {
+              "sdb3": 60416,
+              "sdc3": 60416,
+              "sdd3": 60416,
+              "sdf3": 60416
+            },
+            "checks": 2,
+            "console_sha256": "a17420cbee31e9c43ec38e2f7626c4e5ddfda4d46f8a3b89d33b62f9260772b3",
+            "direct_read_sectors": {
+              "sdb3": 2048,
+              "sdc3": 2048,
+              "sdd3": 2048,
+              "sde3": 2048
+            },
+            "e2fsck": true,
+            "members": 4,
+            "metadata": "1.2",
+            "reassembled_ro": true,
+            "replacement_write_sectors": {
+              "sdf3": 60436
+            },
+            "replacements": 1,
+            "sha_checks": 6
+          },
+          {
+            "case": "raid6-4",
+            "check_read_sectors": {
+              "sdb3": 60416,
+              "sdc3": 60416,
+              "sdf3": 60416,
+              "sdg3": 60416
+            },
+            "checks": 2,
+            "console_sha256": "a29662aca4101c076cd3bdd989c16b5284094ceeed1e4b76b875ca70eb78d1da",
+            "direct_read_sectors": {
+              "sdb3": 2048,
+              "sdc3": 2048,
+              "sdd3": 2048,
+              "sde3": 2048
+            },
+            "e2fsck": true,
+            "members": 4,
+            "metadata": "1.2",
+            "reassembled_ro": true,
+            "replacement_write_sectors": {
+              "sdf3": 60437,
+              "sdg3": 60436
+            },
+            "replacements": 2,
+            "sha_checks": 6
+          }
+        ],
+        "checks": 11,
+        "config_delta": [],
+        "dma_channels": 0,
+        "dma_imports": [],
+        "e2fsck": 12,
+        "guest": "BASE",
+        "module_manifest": {
+          "6.12.119-arm926-md-lab/kernel/crypto/async_tx/async_memcpy.ko": "33c7f7fee0d94d2c495fda841b9d54f7db8114178428b979c5be441b0f2c4576",
+          "6.12.119-arm926-md-lab/kernel/crypto/async_tx/async_pq.ko": "3e4258a8ad080df9ed9aa2645b9fb7a4ce4cfe720b81ff2f9397d9a7ea9ea2a7",
+          "6.12.119-arm926-md-lab/kernel/crypto/async_tx/async_raid6_recov.ko": "b11dc7d959497e469ea0c73d56c7069c198bdcc37cf43c71da8d49b32045a1ae",
+          "6.12.119-arm926-md-lab/kernel/crypto/async_tx/async_tx.ko": "d0f9015ac007a674bb519989d01cf8b155dce81b4c0b0328dbc010fa95ea29cb",
+          "6.12.119-arm926-md-lab/kernel/crypto/async_tx/async_xor.ko": "ad410a98277648421f8afa3bfd621f5253f51a7ad9776918e95948be416d761f",
+          "6.12.119-arm926-md-lab/kernel/crypto/xor.ko": "40a665cc2408b174706aee40d3516a8e3ac01a85a9190d1d6a6f4d3ad56a9a47",
+          "6.12.119-arm926-md-lab/kernel/drivers/md/raid0.ko": "1d2fccfeb9b86943dc5fc25e32fe640ecca5146f291f68ae1a909f85c6b5ad72",
+          "6.12.119-arm926-md-lab/kernel/drivers/md/raid10.ko": "0fef70ba1df069dcaa99b32aed0e237c43fd929bbe972ab9a6c364319d9ae46d",
+          "6.12.119-arm926-md-lab/kernel/drivers/md/raid456.ko": "1235168cc9f1fbb6dc703f5aaaa42dd2ce7af5e608886062f13165292baa0c03",
+          "6.12.119-arm926-md-lab/kernel/lib/libcrc32c.ko": "46906c238f1e1ba5d0e374e8c211942483815bfa188fc06f394038b48c0e6aa0",
+          "6.12.119-arm926-md-lab/kernel/lib/raid6/raid6_pq.ko": "c316cc8efb8c1ddb94b66ef34155521ed9dd4728622bbb9af2affe6058c00c16"
+        },
+        "replacements": 4,
+        "sha_checks": 63,
+        "zImage_bytes": 3843312
+      }
+    },
+    "source": "69f765eca8aa67ee07dc12d0590006484b780ba4",
+    "sources": {
+      "crypto/async_tx/async_memcpy.c": "da0cdd5f2dbe571e3d4b0966f58aa545cd6e91bdfdaabda78d9cee0bbd477cd8",
+      "crypto/async_tx/async_pq.c": "65e4dcd7707e55fb31b350328f2981825c7bc60079b53cb42be34b3974c07a76",
+      "crypto/async_tx/async_raid6_recov.c": "a02b7f259d33f953291e3b0fd9ad245853677345974ca53d00188a08eb511288",
+      "crypto/async_tx/async_tx.c": "c7183e3eb68cacb3dfdf820794385dcb2c5f23d49b17d92df04f4b7dcc1d033e",
+      "crypto/async_tx/async_xor.c": "76a65cdf45ff1f337d0dd88582f151b551aff275fc8d1ccbec7134409ec4ab0d",
+      "crypto/async_tx/raid6test.c": "4794f232c1af2035bf4d5ac90596084746f1e905f732903aab08f04040d0d950",
+      "drivers/dma/Kconfig": "54691218d4dcaf357f2daaa388035dd632d4ebf5d40410c650cc4fa29d3683d5",
+      "drivers/dma/dmaengine.c": "75c36220acddc2884ad1b19c01c7f3716004c3857a4a19cf03e817ccc3acd978",
+      "drivers/md/md.c": "a35c725362a78ab10d8df88ec8b8823107c49895931f9a8905f97bde1112ced1",
+      "drivers/md/raid5.c": "095aa34a89d5d408ba17aa8b86b627e3791b868ff331a43534955d2ad1353a5a",
+      "include/linux/dmaengine.h": "db97da63a81931e2d9f34adf9f7c01f1fd1f910e13be4e333b4d78f32dd494d3"
+    }
+  },
+  "physical": false,
+  "roots": {
+    "S1": {
+      "declared_changes": 25,
+      "lcd_lab_delta": [],
+      "manifest_sha256": "2e1bacc4e875dc8c80b93b0234489aff2ddaa0926571fe508f7c030dbc92bcb9",
+      "md_core_sha256": {
+        "lib/modules/6.12.119-lcd-lab-revival-direct-services/kernel/drivers/md/md-mod.ko": "49d31b9489efe34fa69d70c2446d51f668d745d18bfd0eda290f3286a409247f",
+        "lib/modules/6.12.119-lcd-net-revival-direct-services/kernel/drivers/md/md-mod.ko": "1cabb0891cdc4b00979b3e32eff8a17cdd383b35e37c844aa521cb2ade30c53b"
+      },
+      "root_sha256": "f89c806db4b41391f4c4b6fc2f5999b5081e829f562f270ffff373bd86da30be"
+    }
+  },
+  "samba": {
+    "acquisition": {
+      "abort.csv": "2717c9533950d5b0c7d849289fa719daefa585835c66018404afd9ca1af187fd",
+      "arm.csv": "b05ef4ee5333486cc1e0dc9b678ef6186490321a536228d0d313130b8ca21fd6",
+      "bindings.txt": "706a145bc256c062bb7efbe523a6cffee377459440582ac74dcb7c084bbb356b",
+      "checks.csv": "57252055c1b25b5c51442041edfb34a7737a16ff376945b66972ba0bdfee5287",
+      "fixture.csv": "19bf735b426d8cb2c2d9b0bc0269d17ada79abfb158dd60f04ec5e3ac93ee08d",
+      "host-afalg.csv": "602b38ba0f180a89d9018a5b1a3860589b618795c6161b1484c64d75a105faa1",
+      "host.csv": "b05ef4ee5333486cc1e0dc9b678ef6186490321a536228d0d313130b8ca21fd6",
+      "nomem.csv": "d812ba6f990b7f9711967494c79fd32ca506d5042210980c21ccbfdd0bee85a4",
+      "overlay.sha256": "a4f420c7e3842a96b9db3d700e4e980910779640ab1e95e4d382f20739f5959a",
+      "regular.csv": "a03d8c06ebe976db4a6eb0c6bf06e52ba7a768f4f8220a739c3b60103003e6cb",
+      "service.txt": "88db19f25d1c2c921719281c614b1bcad3d7b31e7e421cf04922d3418a58922a",
+      "stack.tsv": "f09b733597dd89a24c5f2a1420ca10d9f26c02e25c4ae1a8da5b6773f0c606ff"
+    },
+    "image_review": "5275776afbb564ad4978efd0e998f7c37da0dec235b81fec5d771da43f70af23",
+    "overlay": {
+      "usr/lib/revival/samba-s1/tx.so": "ef36fc9d768363467e2199b7bb26e002b8993e15bebcb4e001e5ceee4e13d362",
+      "usr/libexec/revival/samba-s1/smbd": "320d0384a177378d55b8ea92d7e2d2c347fcb43033153ddf467ae0119146c5c6",
+      "usr/sbin/revival-discovery": "d02431794fe95eea921cb266361c5c9c730a41c4c1418b513815737dbeb43afb",
+      "usr/sbin/revival-smb-read-only": "30f044e1040d0320e26fa7fd7aa2094652b9ddc2dd938cc950b38eccbefeb64c",
+      "usr/share/revival/samba-s1/SHA256SUMS": "c57a802c24ec35af83e721c57fa4a34f896c202a478ec6566cef3bde52ca78a4"
+    },
+    "replay_source": "c881c5917c340ec94b3b7ee0dcdef8bb3c8adb17",
+    "samples": [
+      {
+        "aborts": "6",
+        "batch_B": "122880",
+        "changed_before_cancel_B": "122864",
+        "declines": "19",
+        "differentials": "30",
+        "discarded_B": "8388687",
+        "known_answers": "2",
+        "pair_B": "184",
+        "peer_verified_B": "8388688",
+        "provider": "nettle",
+        "target": "host",
+        "workspace_B": "122912"
+      },
+      {
+        "aborts": "6",
+        "batch_B": "122880",
+        "changed_before_cancel_B": "122864",
+        "declines": "19",
+        "differentials": "30",
+        "discarded_B": "8388687",
+        "known_answers": "2",
+        "pair_B": "184",
+        "peer_verified_B": "8388688",
+        "provider": "host-aesni",
+        "target": "host",
+        "workspace_B": "122912"
+      },
+      {
+        "aborts": "6",
+        "batch_B": "122880",
+        "changed_before_cancel_B": "122864",
+        "declines": "19",
+        "differentials": "30",
+        "discarded_B": "8388687",
+        "known_answers": "2",
+        "pair_B": "184",
+        "peer_verified_B": "8388688",
+        "provider": "nettle",
+        "target": "arm926",
+        "workspace_B": "122912"
+      }
+    ],
+    "suite": {
+      "tools/smb-s1/abort.c": "7cebff74db6943f01623241649c6f5ac4c0af9460c78e1dcd18b912b9889e4e6",
+      "tools/smb-s1/check.py": "0f0d942ead3b3bd5749c66357def48e0b66f8913a9aa34e9fc635996d5d0253e",
+      "tools/smb-s1/fixture.c": "3809fb6618050ca5db685c7540708092adf8ca631026f3251bc6650af31b6fea",
+      "tools/smb-s1/headers.sha256": "0d876ff1176fd7a8b1b59bae433a1b429a705b83aba18a18b8d3410dc15dc13c",
+      "tools/smb-s1/image.py": "62a4086750ef6168027fd5dc4ff409d411b69c6135e78dbafce9bff170c1001b",
+      "tools/smb-s1/replay.sh": "67acd92d94cf768c76fea6e42e57e9576f6bb11ae753234d5a3f3176ea07b5ae",
+      "tools/smb-s1/service.py": "d4863907cf59c2552e80040a10207dfe5bed65df2685ff94e55777be8268f1f7",
+      "tools/smb-s1/shapes.c": "b1b4bbda2d58d102abc8a66b8e7b3915fcd2e09ad218139b6f9e2876e247e7a4",
+      "tools/smb-s1/test.c": "134efc89828b0e467e29d93a9aaec21ca35cbf3e2e8622378927cbc6125d5b38",
+      "tools/smb-s1/vector.h": "1cb522b77d8e867d03c722630be501681686777f4ba0bd8cb4c5cad2c3f8c6c7"
+    }
+  },
+  "schema": "rc-int-01-a3-v2",
+  "scope": "S1-only",
+  "scripts": {
+    "browser.sh": "e5e52ed74993f7f9a9df5f19a319bcda88317b55249f4ba9065b9690bafc3a93",
+    "check_scope.py": "7846dc90e27c9a9c276481b1e7849ba5e706c3b2a3b453890b375b9734e3112a",
+    "ehci.py": "414e074febcf7b21ce688ba8a9d017e538b9b794fb33444f1c8d8652c223f222",
+    "host.sh": "459d00de0262aa5f07c510c8135ff6c49a51876b06dacb21c3124bcfa71a42e0",
+    "md.sh": "f0db7d017d7d60b89e3147cc592a2d3eafb1f9be8c31b6cd6311541985fdc01b",
+    "prepare.py": "f533ab8b3aefb7b0ff9fa244673d0483fe35b07b418fa45bfe2d6b8a9118d97d",
+    "profile.sh": "dcb41a48f9f5c5e16ca0a18f34a3df01bcb1dd38d18369372e82e5d011c93090",
+    "recovery.sh": "b28670c6e568c1ceb53eac20dc2b2a3be7e95b7c396dad21145ad8324a8d9895",
+    "report.py": "eeb071c41ebb0bcac6b5d298f8dea2900dced5ea57c50037c18d472766054197",
+    "roots.py": "2d7ff32027f2dcaa339af1927447ac8878eceaf79f4ac8ac7050c542e057f08e",
+    "samba.sh": "43e2d57ed3e59cd6d35cc8e0a6af837315439268ad7193353fa1dc4ee29778db",
+    "samba_service.py": "0a90ec259b9b88ddb65b4e3f47140e8d92f5db8b03e490c8c00c263e47806802",
+    "storage.sh": "a7bb1f835f2b5c7ad68f87db28886af2bfad211d38adb96d0587c27e57ed38b8"
+  },
+  "usb": {
+    "S1": {
+      "cron_start_stop": 2,
+      "ehci": {
+        "S1.ext4": "f89c806db4b41391f4c4b6fc2f5999b5081e829f562f270ffff373bd86da30be",
+        "ehci.py": "414e074febcf7b21ce688ba8a9d017e538b9b794fb33444f1c8d8652c223f222",
+        "first.log": "effc224640187a98e96a2687236f7ad342ec0a30e3d7cf8a2e9466307accfab4",
+        "qemu-system-arm": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+        "reboot.log": "fa28f92b60408c450c9316cf7b24232807dc5f4f994f21339d3d75d17e106a8f",
+        "samba_service.py": "0a90ec259b9b88ddb65b4e3f47140e8d92f5db8b03e490c8c00c263e47806802",
+        "test-release-qemu.py": "47cbfdf1a3e382a22294da19d0af6b27f57834c55dad7dc920995b6ab9bcac21",
+        "versatile-pb.dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+        "zImage": "4e87cb81859f48581c16f26da2f5654c82ee847c09e88e6bcf1d925ff9617f2d"
+      },
+      "rescue": {
+        "evidence": {
+          "console.log": "9126f14a3165c96f7d9a95e91061aeee4ffc642be6190bac9adfd84505679224",
+          "rescue-r4.patch": "db59ed217513b32356c3adfcfdfcd911000fce9e04658870bff26339b3d4fda7",
+          "rescue-r4.py": "48421c6dc45c928bdb32287a79b1c687d1e6f6ea5947a44caeb746ddfb510ef2",
+          "test-usb-release-rescue-qemu.py": "3477c020b3a375076084041d998a6aa62b3d3459d37197938dbb914093a450ed",
+          "usb-release-rescue.arm": "ebf4db61980b68f8601762d7306e0ff69ef99c2ad8f1a40aa5f860037a06c758",
+          "verdict.log": "8423a7aa1b61eb8dec122590e3bde87314c2322558fab7a8a4408a288f7e360d",
+          "zImage": "4e87cb81859f48581c16f26da2f5654c82ee847c09e88e6bcf1d925ff9617f2d"
+        },
+        "full_disk_rollback": true,
+        "incumbent": "65c00ffdad2cb00efa58563571c1eae24d9935d3dbcceafa3640c78368f345fc",
+        "invalid_rsa_refused": true,
+        "p1_readbacks": 2,
+        "prepare": true
+      },
+      "state_persistent": true,
+      "usb_boots": 2
+    }
+  }
+}

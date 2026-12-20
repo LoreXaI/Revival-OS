@@ -1,0 +1,150 @@
+{
+  "F1": {
+    "mutations_per_window": [
+      "missing before",
+      "missing after",
+      "false CPU",
+      "false IRQ",
+      "one dashboard sample",
+      "RX overrun",
+      "RX discard"
+    ],
+    "rejected_mutations": 630,
+    "valid_windows": 90
+  },
+  "combined_unique_window_ids": 399,
+  "common_prefix_preserved": true,
+  "dry_run_pass": {
+    "bench": 9,
+    "guard": 13,
+    "monitor_smb": 6,
+    "pairs": 2
+  },
+  "fit_allowed": false,
+  "limits": [
+    "Synthetic timestamps and counters only. No NAS, traffic generator, client or hardware measurements.",
+    "Review does not verify physical identity, clock quality, receipts, rescues, firmware or service readiness.",
+    "Proof and F3 require independent review of their actual evidence. No automatic G2 approval."
+  ],
+  "offline_code_sha256": {
+    "dry_run.py": "c1b15c8d96ae1ac8e60c812fcdb3c23881212a6a5f573f921cdb0413c576a03e",
+    "exchange.py": "f55db8bc498b54ad6ac94222c10c703154d08e6e3e55319796c109342974c48a",
+    "matrix.py": "6e1ef68b5773c04b1832e144b2762e05420d839daf5bacf70644a45e9cd87c65",
+    "offline.py": "d472f4023d808e831c9d7b6625d8338416f3ed4dc05937491665d6ff54af32bc",
+    "pairs.py": "c291370d7ffe1bbb8bfe1dc4370cdf3929a630817172505dd56c021741480e6b",
+    "test_bench.py": "f4b24901667013a1158d82ca1e354bbb8259518da07c23e8f07fa195c56e31ad"
+  },
+  "origin": "8e4de4161d14bddef0639469cbb7d4dce5173ea1",
+  "outcome": "PASS on the two reported timing regressions and three earlier review findings",
+  "physical_run_authorized": false,
+  "plans": {
+    "ETH-H": {
+      "manifest_sha256": "82a7f2cce3525d5d405cfbb3f68d76bd3e1c65a257e30a3a71a7536bcbe612c6",
+      "phase_counts": {
+        "AA": 144,
+        "F1": 90,
+        "F2": 96,
+        "F3": 5,
+        "proof": 4
+      },
+      "plan_sha256": "1e18666275eb4c3773e520012cf880547a2c9c325d599393105776b9abd75b87",
+      "positions": 339,
+      "session_ids": 60,
+      "unique_window_ids": 339
+    },
+    "R0": {
+      "manifest_sha256": "a544515d322003e654184cdcd538f6ad9af10780e2fc39d972a5c35f89b960ac",
+      "phase_counts": {
+        "AA": 144,
+        "F1": 90,
+        "F2": 48,
+        "F3": 5,
+        "proof": 2
+      },
+      "plan_sha256": "ac9d95747aad532408140ed39fdf5277ca8296895b72dc0e66d8d3cda1d6ef4a",
+      "positions": 289,
+      "session_ids": 53,
+      "unique_window_ids": 289
+    },
+    "R1": {
+      "manifest_sha256": "b48b46d4a2e44098eca6c18527de8897823128d987d90772447d5fabbde6cf67",
+      "phase_counts": {
+        "AA": 144,
+        "F1": 90,
+        "F2": 96,
+        "F3": 5,
+        "proof": 4
+      },
+      "plan_sha256": "d3b5168abcd4cd6e86e9a1690286c92367e4f12fbfba2b189cfb883d82ae6880",
+      "positions": 339,
+      "session_ids": 60,
+      "unique_window_ids": 339
+    },
+    "common": {
+      "manifest_sha256": "87f242e90798c643bd6be769d12507a8c78db5b7de58feec26743d2c8b3e6717",
+      "phase_counts": {
+        "AA": 144,
+        "F1": 90,
+        "F2": 48,
+        "proof": 2
+      },
+      "plan_sha256": "a5807b12de5fee69c4573245ae59079ffd87045c0c23854ebd541595a564894b",
+      "positions": 284,
+      "session_ids": 49,
+      "unique_window_ids": 284
+    }
+  },
+  "policy_sha256": "575e128685d7d62a96ca43a26a9b8f642291141fa2aa44ba442389c308a2b232",
+  "previous_clock_review": "c881c5917c340ec94b3b7ee0dcdef8bb3c8adb17",
+  "proof_and_F3": {
+    "duplicate_definition": "phase_receipt_sha256 equals source_row_sha256",
+    "index_only": 21,
+    "missing_or_duplicate_receipt_rejected": 42
+  },
+  "repeat": [
+    "python3 -B dry_run.py",
+    "python3 -B matrix.py freeze <common|R0|ETH-H|R1> <new directory>"
+  ],
+  "repository_path": "tools/rc-int-01/bench",
+  "scope": "RC-INT-01 v2, review A of B, synthetic host only",
+  "time_checks": {
+    "accepted": 630,
+    "boundary_recipe": "Shift after.eth_uptime_ns by +/-54010000 ns or after.uptime_ns and after.uptime_end_ns together by +/-44010000 ns, then exceed each limit by 1 ns. For CPU vary idle by +/-9 ticks then +/-10 ticks. Keep host clocks fixed. For NAS_3s shorten post counters and CPU ticks consistently.",
+    "endpoint_span_ns": 34000000000,
+    "negative_variants_per_window": {
+      "Ethernet_1ns": "Ethernet host/uptime span mismatch",
+      "NAS_3s_both": "Ethernet host/uptime span mismatch",
+      "NAS_3s_counter_only": "counter host/uptime mismatch",
+      "after_counter_before_cutoff": "missing counter host coverage",
+      "after_eth_reply_before_send": "invalid OFF point",
+      "counter_long_out": "counter host/uptime mismatch",
+      "counter_pair_reversed": "counter host bounds",
+      "counter_short_out": "counter host/uptime mismatch",
+      "eth_long_out": "Ethernet host/uptime span mismatch",
+      "eth_short_out": "Ethernet host/uptime span mismatch",
+      "missing_counter_clock": "missing counter host coverage",
+      "ticks_long_out": "CPU tick coverage",
+      "ticks_short_out": "CPU tick coverage"
+    },
+    "positive_variants_per_window": [
+      "NAS_epoch_plus_5000s",
+      "counter_long_limit",
+      "counter_short_limit",
+      "eth_long_limit",
+      "eth_short_limit",
+      "ticks_long_limit",
+      "ticks_short_limit"
+    ],
+    "rejected": 1170,
+    "single_sample_width_ns": 10000000,
+    "template": "test_bench.points(10 * NS, 32) for every common F1 ID. Run exchange.record with matching fixed bytes and equal test digests.",
+    "tolerance_ns": 44010000,
+    "useful_ns": 32000000000,
+    "windows": 90
+  },
+  "window_id_fields": [
+    "session_id",
+    "run_id",
+    "window_id"
+  ]
+}
