@@ -62,3 +62,29 @@ python3 -B "$T/pairs.py" "$dest"
 Il [riduttore](../../../tools/smb-datapath/closure/reduce.py) aggiunge lotti `sim06-smb-v1` con `fit_allowed=false`. Le otto prove diagnostiche sono collegate per hash. La chiave `closure.plan` conserva la posizione progettata, `run_id` il numero progressivo, `pair_id` la coppia entro la sessione. Le prove a sonde spente hanno provider richiesto noto ed effettivo nullo. Le CPU di sistema, dei figli e del worker non si sommano. Il campionamento del file circa ogni 100 ms esclude dal numeratore le eccedenze alla verifica finale. La dashboard usa il rango superiore sui campioni validi. I delta TCP richiedono continuità del socket. I contatori NAS sono adiacenti alla finestra client. Non si presume sincronismo fra clock. Nel gruppo osservato si somma RSS del master e dei figli diretti stabili per campione, poi si prende il massimo. Le pagine condivise possono essere ricontate e i picchi fra campioni possono sfuggire.
 
 Le [differenze](../../../tools/smb-datapath/closure/pairs.py) seguono il verso della colonna confronto anche se cambia l'ordine di acquisizione. Solo le coppie complete con digest e copertura di 60 s concorrono alle mediane per carico e ordine. Gli arresti, le scadenze e le posizioni non raggiunte restano distinti. I margini usano la deriva assoluta fra controlli O e i minimi preregistrati prima di arrotondare. L'indice sopra margine vale −1 o +1 secondo il segno e zero entro il margine, uguaglianza inclusa. Un valore nullo indica che la verifica manca. Le coppie con osservatore e i [GET programmati a byte uguali](../../../tools/smb-datapath/closure/fixed.py) hanno differenze separate. Per questi ultimi il tempo attivo somma dal comando alla fine della lettura di ciascun GET. Le pause si misurano entro ciascun GET e la CPU del worker include le attese programmate.
+
+## S/O bilanciato con NFS offerto a 8 MiB/s
+
+La [prima sessione](../../../tools/smb-datapath/closure/sim06/closure-os-1/manifest.json) e la [seconda sessione indipendente](../../../tools/smb-datapath/closure/sim06/closure-os-2/manifest.json) hanno completato 12 finestre da 60 s su 12, inclusi i quattro controlli O. Zero timeout e interruzioni. Ho ripetuto entrambe le riduzioni dai lotti chiusi con esito identico byte per byte. Verificati sugli originali taglio, prefissi SMB, esiti di integrità, NFS, massima pausa tra campioni di progresso includendo gli estremi, p95 e settori. Il piano acquisito ha SHA-256 `cbd1699763e9cff8e1f41b93e5385fe3d893490fb913a4b570998c15b1510046` in entrambe le sessioni.
+
+| Sessione e ordine | SMB O / S, MiB | Δ S−O SMB, MiB/s | Δ NFS, MiB/s | Δ pausa massima, s | Δ p95 dashboard, ms |
+|---|---:|---:|---:|---:|---:|
+| 1 · O poi S | 128 / 128 | 0 | +0,033 | −1,000 | +243,794 |
+| 1 · S poi O | 128 / 144 | +0,267 | +0,033 | −0,900 | +228,495 |
+| 2 · S poi O | 128 / 144 | +0,267 | +0,067 | −0,700 | +96,824 |
+| 2 · O poi S | 128 / 144 | +0,267 | 0 | −1,800 | −85,659 |
+| Mediana appaiata | | +0,267 | +0,033 | −0,950 | +162,660 |
+
+S consegna 560 MiB contro 512 MiB in quattro finestre per braccio. Tre coppie superano il margine di 8 MiB. La quarta è pari. Gli estremi O consegnano sempre 128 MiB SMB. Le mediane dei guadagni per sessione sono +8 e +16 MiB. Per ordine sono +8 MiB con O prima e +16 MiB con S prima. Il primo valore uguaglia esattamente il margine, anche se la seconda sessione supera la soglia in entrambi gli ordini. Non emerge un'inversione di segno. Resta senza conferma un guadagno strettamente oltre soglia ripetuto in tutti gli ordini e sessioni.
+
+Le pause diminuiscono in tutte le coppie. La deriva assoluta dei controlli O è 1,300002 e 1,499936 s, superiore al minimo di 1 s. Solo l'ultima coppia supera la deriva della propria sessione. Le mediane di variazione delle pause per ordine valgono −1,400 s con O prima e −0,800 s con S prima. Le differenze NFS sono comprese fra 0 e +4 MiB per finestra. Per il p95, 20 campioni validi in ogni finestra, 240 complessivi, nessun errore. Nessuna variazione oltre 400 ms.
+
+In r3 della prima sessione la verifica finale di S trova 8 MiB in più rispetto al campionamento. Non entrano nei 560 MiB. In r4 della stessa sessione S parte con 203 pagine SMB già residenti su 196.608. Negli altri casi le due fixture risultano inizialmente non residenti. I settori MD coincidono con la somma dei membri in 12 finestre su 12. Tutte le 24 coppie di estremi TCP risultano continue. Gli scarti RX sono 71 e 58 per sessione, senza overrun, errori o drop netdev. Si mantengono le finestre con ritrasmissioni e differenze di residenza. L'assenza di sonde interne impedisce di attribuire ogni risposta al provider o stimare da queste finestre il picco di memoria del worker.
+
+[Controllo indipendente della riduzione](../../../tools/smb-datapath/closure/reconcile.py) su prefissi, pause, rango p95, tick, differenze con segno, mediane, minimi e massimi. I confronti fra sessioni richiedono intervalli disgiunti.
+
+```sh
+T=tools/smb-datapath/closure
+python3 -B "$T/reconcile.py" "$T"/sim06/closure-os-*
+python3 -B "$T/pairs.py" "$T"/sim06/closure-os-*
+```
