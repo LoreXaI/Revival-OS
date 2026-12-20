@@ -1,0 +1,49 @@
+# Qualifica indipendente delle risposte SMB fino a 8 MiB
+
+Revisione B3 della base `9131d2989d3b01e17fb86486ccf0ddc3f273c942`. I test qualificano la correttezza funzionale del [cursore TX Nettle](tools/smb-datapath/tx-buffers/stream.h). Il limite del server resta 8.388.608 B per READ. [Piano e criteri del banco](smb-8m-campaign.md).
+
+## Riferimento storico
+
+Il [ricalcolo degli estremi s12](../../../tools/smb-datapath/qualification-8m/check_history.py) legge in Git le sei finestre di `cesa-matched-01` alla revisione `389ded37b221669903200be7f369efce8482325c`, verifica il digest del JSONL e confronta i risultati con la [tabella pubblica](smb-server-data/k5-cesa/matched-01.tsv). Include tutti i 18 GET da 16 MiB. Per ogni GET ricostruisce 136 risposte da 120 KiB e una coda da 64 KiB. La mediana dei tick propri del worker per MiB SMB corrisponde a 146,875 ms in software e 64,375 ms con AF_ALG. Per le tre repliche i fault minori sono rispettivamente 2.223, 3.461, 2.927 e 11.917, 11.938, 11.956. I fault maggiori sono zero.
+
+La percentuale di occupazione NAS pubblicata usa come denominatore i primi otto contatori di sistema sommati per differenza. L'intervallo in secondi usa i punti medi delle letture. I tick occupati comprendono user, nice, system, IRQ e softirq. Il controllo esclude la percentuale nfsd, priva degli estremi del gruppo in questo lotto. Ogni finestra ha lavoro SMB comparabile e byte NFS propri. La riproduzione storica resta separata da P0 e dalla riserva K5.
+
+## Prove funzionali senza rete
+
+| Test per architettura | Host x86-64 | QEMU ARM926 |
+| --- | ---: | ---: |
+| RFC 3610 §8, vettori 1 e 2 | 2 | 2 |
+| Confronti storici Nettle/GnuTLS | 72 | 72 |
+| Aperture GnuTLS valide, alterate respinte | 18, 53 | 18, 53 |
+| Nuove uscite identiche a GnuTLS, tag incluso | 125 | 125 |
+| Aperture indipendenti valide, alterate respinte | 125, 370 | 125, 370 |
+| Righe strutturali identiche del replay staged/direct | 32 | 32 |
+
+[Produttore C](../../../tools/smb-datapath/qualification-8m/differential.c) · [Verificatore indipendente](../../../tools/smb-datapath/qualification-8m/independent.py) · [Conteggi comuni](../../../tools/smb-datapath/qualification-8m/results.json) · [Vettori RFC](tools/smb-datapath/provider/ccm-api.c). Il riferimento GnuTLS condivide il backend Nettle. La decifratura indipendente usa `cryptography` 46.0.5 con AESCCM sul PC, anche per gli output ARM. I risultati sintetici passano in una pipe anonima. Si conservano solo i conteggi. Nessuna chiamata AF_ALG, nessuna misura prestazionale da emulazione.
+
+La matrice copre cinque lotti interni da 32, 64, 96, 120 e 128 KiB. Per ogni lotto usa lunghezze 0, 1, 15, 16, 17 B, ciascuno dei cinque confini con scostamento −1, 0 e +1 B, quindi i messaggi da 120, 128, 256, 1.024 e 8.192 KiB più 80 B. I primi venti casi per lotto sono input di API. I restanti cinque rappresentano le dimensioni di una risposta singola. Il lotto interno da 120 KiB esiste solo nella prova software. Ogni messaggio ha nonce sintetico distinto, AAD di 32 B e tag di 16 B. Per ogni serie si riutilizza lo stesso handle di riferimento e si cambia chiave fra serie. Le iovec in-place sono disgiunte, con vettori vuoti, inizio disallineato e bordi interni al blocco. Si verificano i due byte sentinella e l'intero risultato. Si richiede il rifiuto di tag e AAD alterati e, sui 120 messaggi non vuoti per architettura, del dato alterato.
+
+## Durata e proprietà dei buffer
+
+Il [selettore Samba](tools/smb-datapath/tx-buffers/tx.c) appartiene alla sola ABI verificata di Samba 4.22.11. La risposta privata deve rimanere viva e scrivibile fino alla conclusione della chiamata sincrona. Il contesto locale al thread conserva per quel tratto il riferimento alla chiave e ai vettori, poi ripristina quello esterno. Il controllo di forma esige quattro vettori, lunghezze coerenti e intervalli disgiunti del transform e delle tre parti del messaggio. Con questo contratto gli offset a 32 bit sono rappresentabili anche per 8.388.688 B. Il controllo dell'indirizzo finale previene il riporto nell'esame delle sovrapposizioni. Proprietà della risposta e destinazione del tag dipendono dal chiamante. Il cursore isolato presuppone che il chiamante verifichi gli alias.
+
+- Il test host con ASan e UBSan copre il codice dell'eseguibile e il cursore incluso. Le librerie esterne usano i rispettivi binari ordinari. [Il test storico](tools/smb-datapath/tx-buffers/check.c) ha superato 88 casi, forme delegate incluso alias, tre errori locali, due thread con richieste consecutive e un processo figlio.
+- [Le coppie concorrenti](tools/smb-datapath/tx-pairs/README.md) interrompono una richiesta prima del secondo lotto mentre l'altra completa. Invertendo i ruoli si controllano il tag intatto e la diversa proprietà dei dati parziali. Il cursore pulisce il contesto e il blocco ausiliario all'uscita. Il buffer modificato in-place resta a carico del chiamante. In errore va scartata l'intera risposta. Nessuna ripetizione sul buffer già trasformato.
+- [Il test Samba ARM](tools/smb-datapath/tx-buffers/check-samba.c) usa tre errori locali prima dei lotti 1, 2 e 3 a 64 KiB. Samba restituisce errore senza scrivere il tag. Nei percorsi integri verifica anche un controllo, i messaggi da 131.072 e 131.073 B, un residuo e la risposta da 8 MiB più intestazioni. Il limite è inclusivo per la delega a GnuTLS. Anche sul profilo stream un READ singolo fino a 130.992 B segue il percorso ordinario.
+- Con sonde temporali e traccia disattivate hanno superato la prova ARM `stock`, `stream32` e `stream96`. Su 8 MiB l'osservatore dell'eseguibile rileva in stock 8.388.688 B raccolti e altrettanti ridistribuiti, con tre richieste di riallocazione. Entrambi i cursori evitano queste due copie e le tre richieste. Questi contatori riguardano il solo confine osservato. Per P2 mantenere uguali librerie e DSO precaricato, trasferimento, crediti e profilo software con selettore CESA assente. Solo il modo TX varia fra `stock` e `stream32`. Questa coppia cambia anche l'ingresso in Nettle. Il confronto che isola le sole copie resta [staged/direct](tools/smb-datapath/tx-pairs/README.md).
+
+Per la qualifica del listener servono un GET isolato integro e una prova distinta di disconnessione con richiesta pendente, prima della consegna. Verificare assenza di invio della risposta incompleta, fine del worker, chiusura dei descrittori e ritorno della memoria del gruppo a riposo. Nuova connessione e nuovo digest completo. Ripetere con due client, una richiesta interrotta e una riuscita, verificando corrispondenza dei risultati, consistenza del servizio e picco simultaneo. Gli errori locali del replay non dimostrano cancellazione asincrona né scarto sulla coda TCP. Le prove d'indisponibilità del backend, transazioni parziali e memoria insufficiente restano specifiche di ciascun futuro percorso hardware.
+
+## Riproduzione
+
+Dalla radice del checkout, con la revisione Ethernet disponibile localmente. Usare l'output già verificato della [procedura TX](tools/smb-datapath/tx-buffers/README.md) e le stesse variabili assolute `CC`, `QEMU`, `HEADERS`. La prova ha usato GCC ARM 13.3.0, QEMU 10.2.1, GnuTLS 3.8.12 su host e 3.8.13 privata r4 su ARM, Nettle 3.10 su entrambi. Il replay controlla gli SHA-256 prima di usare gli artefatti r4. Il processo Python richiede il pacchetto `cryptography`.
+
+```sh
+set -eu
+T=tools/smb-datapath/qualification-8m
+python3 -B "$T/check_history.py"
+export REPLAY="$out/tx-replay"
+export O="$out/qualification-8m"
+bash "$T/verify.sh"
+cmp "$T/results.json" "$O/host.json"
+```
