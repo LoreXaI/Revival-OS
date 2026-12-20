@@ -177,6 +177,34 @@ class Evidence(unittest.TestCase):
             with self.assertRaises(ValueError):
                 p.one_read(dict(get,sha256="0"*64), trace)
 
+    def test_cutoff_without_progress(self):
+        import pairs
+        rows = e.validate(e.HERE/"sim06"/"p0-reference-01")
+        r = rows[0]
+        r.update(smb_bytes=0,smb_verified_bytes=0,smb_post_cutoff_bytes=0,
+                 smb_progress=[], status="timeout", smb_status="protocol_timeout",integrity=None,
+                 **e.progress_stats([],r["smb_duration_ns"]))
+        r["missing_reason"].update(smb_first_progress_ns="no_progress",integrity="no_local_bytes")
+        e.verify_timed(r)
+        self.assertIsNone(pairs.metrics(r)["first_progress_s"])
+        self.assertEqual(pairs.summary([r])[0]["status"],"timeout")
+        self.assertIsNone(e.observer.read_stats([],0)["first_read_ns"])
+        self.assertIsNone(e.observer.read_stats([["submit",1,1,0,8,0]],0)["max_read_gap_ns"])
+
+    def test_p2_strict_screen(self):
+        import pairs
+        rows = e.validate(e.HERE/"sim06"/"p0-reference-01")
+        a = dict(rows[0],stage="copies",tx_profile="stock")
+        b = dict(a,tx_profile="stream32",smb_bytes=a["smb_bytes"]+8*e.MIB,
+                 nfs_bytes=a["nfs_bytes"]-6*e.MIB,dashboard_p95_ns=a["dashboard_p95_ns"]+400_000_000)
+        for extra in (0,1):
+            b["smb_bytes"] += extra
+            b["nfs_bytes"] -= extra
+            b["dashboard_p95_ns"] += extra
+            pair, = pairs.screen(rows,[b,a])["pairs"]
+            self.assertEqual([pair[k] for k in ("smb_gain","nfs_loss","dashboard_increase")], [bool(extra)]*3)
+        self.assertEqual(pairs.screen(rows,[a,dict(b,status="interrupted")])["pairs"], [])
+
     def test_available_batches(self):
         for folder in (e.HERE/"sim06").glob("*"):
             if folder.is_dir():

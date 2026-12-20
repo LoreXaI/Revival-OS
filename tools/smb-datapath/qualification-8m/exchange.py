@@ -269,7 +269,7 @@ def interrupted(case, row, planned, filename="attempt.json"):
     if (case/"phases.jsonl").exists():
         phase, = [decode(s) for s in (case/"phases.jsonl").read_bytes().splitlines()]
         require(phase["stage"] in ("preflight", "endpoint_before", "clients", "endpoint_after",
-                                   "validation", "closed"), "phase stage")
+                                   "validation", "cache_after", "closed"), "phase stage")
         row.update(stop_stage=phase["stage"], nfs_bytes=phase.get("nfs_bytes"),
                    nfs_verified=phase.get("nfs", {}).get("verified"),
                    start_ns=ns(phase["start"]) if "start" in phase else None,
@@ -307,22 +307,30 @@ def timed_case(case, session, plan):
     require(neg["negotiated_read_write_trans"][0] == cap and neg["dialect"] == "3.1.1"
             and neg["server_requires_signing"] and sess["ccm128"] == sess["cmac"] == 1, "SMB configuration")
     s = phase["smb"]
-    require(s["digest_match"] and s["delivered_bytes"] == phase["smb_bytes"] <= s["local_bytes"]
-            and s["status"] in ("bench_cutoff", "complete", "timeout"), "SMB outcome")
+    require((s["digest_match"] is True or (s["digest_match"] is None and not s["local_bytes"]))
+            and s["delivered_bytes"] == phase["smb_bytes"] <= s["local_bytes"]
+            and s["status"] in ("bench_cutoff", "complete", "timeout", "protocol_timeout"), "SMB outcome")
     if offer is not None:
         require(phase["nfs"]["verified"] and phase["nfs"]["delivered_bytes"] == phase["nfs_bytes"], "NFS bytes")
 
     progress = [[ns(t), n] for t,n in s["progress"]]
-    require(progress and progress[-1][1] == phase["smb_bytes"], "progress coverage")
+    require((progress[-1][1] if progress else 0) == phase["smb_bytes"], "progress coverage")
     result.update(progress_stats(progress, ns(s["duration_s"])))
-    result.update(pair_id=f"{session}-{pair}", status="timeout" if s["status"]=="timeout" else "success",
+    status = "success" if progress else "no_progress"
+    if s["status"] in ("timeout","protocol_timeout"):
+        status = "timeout"
+    result.update(pair_id=f"{session}-{pair}", status=status,
                   smb_status=s["status"], smb_progress=progress, smb_duration_ns=ns(s["duration_s"]),
-                  smb_start_ns=ns(s["started_at"]), integrity=True, smb_verified_bytes=phase["smb_bytes"],
+                  smb_start_ns=ns(s["started_at"]), integrity=s["digest_match"], smb_verified_bytes=phase["smb_bytes"],
                   smb_post_cutoff_bytes=s["local_bytes"]-s["delivered_bytes"], stage=c["stage"],
                   nfs_offer_Bps=0 if offer is None else (offer*MIB if offer else None),
                   read_max_bytes=cap, negotiated_read_bytes=cap, tx_profile=c.get("tx","r4"),
                   provider_requested=arm, provider_evidence="separate_diagnostic")
     missing = result.setdefault("missing_reason", {})
+    if not progress:
+        missing["smb_first_progress_ns"] = "no_progress"
+        if result["integrity"] is None:
+            missing["integrity"] = "no_local_bytes"
     if offer == 0:
         missing["nfs_offer_Bps"] = "uncapped"
     for key in ("provider", "tx_message_bytes_histogram", "cesa_ops", "fallback_ops", "worker",
@@ -333,7 +341,10 @@ def timed_case(case, session, plan):
         result.update(observer.reads(case, result))
         result["child_group"] = observer.children(case)
         for key in ("first_read_ns", "max_read_gap_ns", "read_actual_bytes"):
-            del missing[key]
+            if result[key] is not None:
+                del missing[key]
+            else:
+                missing[key] = "insufficient_events"
         missing["worker_cpu_ns"] = missing["worker"] = "group_only"
     return complete(result), flows(case, ids)
 
@@ -366,6 +377,11 @@ def timed(folder, batch):
         sources[name] = sha((folder/name).read_bytes())
     proof = read(folder/(batch[:2]+"-provenance.json"))
     sources["runner"] = proof["runner"] if batch.startswith("p2") else proof["sha256"]["p0.py"]
+    if batch.startswith("p2"):
+        require(len(proof["proofs"])==2 and folder.name.startswith(batch[:-2]), "copy proof sources")
+        sources.update(launcher=proof["copy_launcher"], tx=proof["tx_buffers"],
+                       r1_proof=proof["proofs"][0], r2_proof=proof["proofs"][1])
+        validate_copy_sources(sources)
     return rows, sources, tcp
 
 
@@ -487,6 +503,12 @@ def memory(folder, batch):
 
 
 COPY_DIAG = "p2-diagnostic-01"
+
+
+def validate_copy_sources(sources):
+    diag = read(HERE/"sim06"/COPY_DIAG/"manifest.json")["source_sha256"]
+    require(all(diag[k] == sources[k] for k in ("runner","launcher","tx","r1_proof","r2_proof")),
+            "diagnostic and timed artifacts differ")
 
 
 def copy_rows(folder):
@@ -698,9 +720,9 @@ def verify_timed(row):
         require(all(row[k] == value for k, value in metrics.items()), "READ summary")
         require(row["child_group"] == observer.summarize(row["child_group"]["records"]), "group")
     require(set(row) == set(fields.split()) | set(FIELDS), "timed fields")
-    require(row["status"] in ("success", "timeout") and row["md_state"] == "idle"
-            and row["smb_status"] in ("bench_cutoff","complete","timeout")
-            and (row["status"] == "timeout") == (row["smb_status"] == "timeout")
+    require(row["status"] in ("success", "timeout","no_progress") and row["md_state"] == "idle"
+            and row["smb_status"] in ("bench_cutoff","complete","timeout","protocol_timeout")
+            and (row["status"] == "timeout") == (row["smb_status"] in ("timeout","protocol_timeout"))
             and all(uint(row[k]) for k in ("smb_bytes", "smb_post_cutoff_bytes", "nfs_bytes"))
             and row["provider_evidence"] == "separate_diagnostic", "outcome")
     for key in ("cache_before","cache_after"):
@@ -715,8 +737,10 @@ def verify_timed(row):
                 and set(endpoint["irq"]) == {"storage", "eth", "cesa"}
                 and uint(endpoint["mem_available_kib"]), "endpoint fields")
     require(set(row["missing_reason"]) == {k for k, v in row.items() if v is None}, "missingness")
-    require(row["integrity"] is True and row["smb_bytes"] == row["smb_verified_bytes"]
-            and row["smb_progress"][-1][1] == row["smb_bytes"] and row["provider"] is None
+    require(row["integrity"] is (True if row["smb_bytes"]+row["smb_post_cutoff_bytes"] else None)
+            and row["smb_bytes"] == row["smb_verified_bytes"] and row["provider"] is None
+            and (row["smb_progress"][-1][1] if row["smb_progress"] else 0) == row["smb_bytes"]
+            and (row["status"]=="timeout" or (row["status"]=="success")==bool(row["smb_progress"]))
             and row["worker_cpu_ns"] is None and (row["session_id"] == OBSERVED or row["read_actual_bytes"] is None)
             and row["negotiated_read_bytes"] == row["read_max_bytes"], "timed attribution")
     require(row["useful_ns"] == row["coverage_ns"] == min(row["end_ns"]-row["start_ns"], 60*10**9)
@@ -750,6 +774,8 @@ def validate(folder):
         require(not sockets, "unexpected TCP")
         verify_copy(rows)
         return rows
+    if batch.startswith("p2-"):
+        validate_copy_sources(sources)
     if batch == "b1-geometry-01":
         audit_geometry(rows)
     if batch in PACE:

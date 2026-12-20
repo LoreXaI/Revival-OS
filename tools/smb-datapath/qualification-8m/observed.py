@@ -92,10 +92,10 @@ def read_stats(events, start_ns):
             sink += result
         else:
             raise ValueError("unexpected client event")
-    require(len(received) >= 2 and sink <= contiguous)
-    return dict(first_read_ns=received[0]-start_ns,
-                max_read_gap_ns=max(b-a for a,b in zip(received, received[1:])),
-                read_actual_bytes=max(n for _, n in requests.values()),
+    require(sink <= contiguous)
+    return dict(first_read_ns=received[0]-start_ns if received else None,
+                max_read_gap_ns=max((b-a for a,b in zip(received, received[1:])),default=None),
+                read_actual_bytes=max((n for _, n in requests.values()),default=None),
                 read_completions=len(received), pending_requests=len(pending),
                 completed_bytes=contiguous+sum(ordered.values()), contiguous_bytes=contiguous,
                 sink_bytes=sink, out_of_order_count=unordered,
