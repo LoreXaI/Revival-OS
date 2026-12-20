@@ -1,0 +1,285 @@
+{
+  "effects_sha256": "5e15eab6af39aebd9a6fa18ee4304a072e24f2d1c2b9910b9a3dc6ec79e54b55",
+  "gate_check": {
+    "batch_credits": false,
+    "batch_policies": false,
+    "early_credits": false,
+    "early_policies": false
+  },
+  "reuse": {
+    "test_batch": {
+      "0": {
+        "avoided_pct": 83.15789473684211,
+        "peak_tokens": 42,
+        "reused": 11850,
+        "successful": 14250
+      },
+      "100000": {
+        "avoided_pct": 70.3578947368421,
+        "peak_tokens": 74,
+        "reused": 10026,
+        "successful": 14250
+      },
+      "1000000": {
+        "avoided_pct": 66.66666666666667,
+        "peak_tokens": 74,
+        "reused": 9500,
+        "successful": 14250
+      },
+      "5000000": {
+        "avoided_pct": 21.74035087719298,
+        "peak_tokens": 242,
+        "reused": 3098,
+        "successful": 14250
+      }
+    },
+    "test_early": {
+      "0": {
+        "avoided_pct": 83.15789473684211,
+        "peak_tokens": 42,
+        "reused": 11850,
+        "successful": 14250
+      },
+      "100000": {
+        "avoided_pct": 70.3578947368421,
+        "peak_tokens": 74,
+        "reused": 10026,
+        "successful": 14250
+      },
+      "1000000": {
+        "avoided_pct": 66.66666666666667,
+        "peak_tokens": 74,
+        "reused": 9500,
+        "successful": 14250
+      },
+      "5000000": {
+        "avoided_pct": 21.74035087719298,
+        "peak_tokens": 242,
+        "reused": 3098,
+        "successful": 14250
+      }
+    },
+    "train_batch": {
+      "0": {
+        "avoided_pct": 68.33527163980727,
+        "peak_tokens": 48,
+        "reused": 41131,
+        "successful": 60190
+      },
+      "100000": {
+        "avoided_pct": 61.07492939026417,
+        "peak_tokens": 100,
+        "reused": 36761,
+        "successful": 60190
+      },
+      "1000000": {
+        "avoided_pct": 49.11613224788171,
+        "peak_tokens": 148,
+        "reused": 29563,
+        "successful": 60190
+      },
+      "5000000": {
+        "avoided_pct": 18.125934540621365,
+        "peak_tokens": 532,
+        "reused": 10910,
+        "successful": 60190
+      }
+    },
+    "train_early": {
+      "0": {
+        "avoided_pct": 68.33527163980727,
+        "peak_tokens": 48,
+        "reused": 41131,
+        "successful": 60190
+      },
+      "100000": {
+        "avoided_pct": 61.07492939026417,
+        "peak_tokens": 100,
+        "reused": 36761,
+        "successful": 60190
+      },
+      "1000000": {
+        "avoided_pct": 49.11613224788171,
+        "peak_tokens": 148,
+        "reused": 29563,
+        "successful": 60190
+      },
+      "5000000": {
+        "avoided_pct": 18.125934540621365,
+        "peak_tokens": 532,
+        "reused": 10910,
+        "successful": 60190
+      }
+    },
+    "validation_batch": {
+      "0": {
+        "avoided_pct": 67.0,
+        "peak_tokens": 48,
+        "reused": 16080,
+        "successful": 24000
+      },
+      "100000": {
+        "avoided_pct": 59.5,
+        "peak_tokens": 100,
+        "reused": 14280,
+        "successful": 24000
+      },
+      "1000000": {
+        "avoided_pct": 44.81666666666667,
+        "peak_tokens": 100,
+        "reused": 10756,
+        "successful": 24000
+      },
+      "5000000": {
+        "avoided_pct": 17.433333333333334,
+        "peak_tokens": 416,
+        "reused": 4184,
+        "successful": 24000
+      }
+    },
+    "validation_early": {
+      "0": {
+        "avoided_pct": 67.0,
+        "peak_tokens": 48,
+        "reused": 16080,
+        "successful": 24000
+      },
+      "100000": {
+        "avoided_pct": 59.5,
+        "peak_tokens": 100,
+        "reused": 14280,
+        "successful": 24000
+      },
+      "1000000": {
+        "avoided_pct": 44.81666666666667,
+        "peak_tokens": 100,
+        "reused": 10756,
+        "successful": 24000
+      },
+      "5000000": {
+        "avoided_pct": 17.433333333333334,
+        "peak_tokens": 416,
+        "reused": 4184,
+        "successful": 24000
+      }
+    }
+  },
+  "sensitivity": {
+    "test": {
+      "counts": {
+        "c2": {
+          "same_order": 100
+        },
+        "debt": {
+          "same_order": 100
+        },
+        "pace": {
+          "same_order": 100
+        },
+        "refill25": {
+          "same_order": 100
+        },
+        "refill50": {
+          "same_order": 100
+        },
+        "rx100": {
+          "same_order": 100
+        },
+        "slice": {
+          "same_order": 100
+        },
+        "tail": {
+          "same_order": 100
+        },
+        "turn32": {
+          "same_order": 100
+        },
+        "tx50": {
+          "ineligible_both": 84,
+          "same_order": 16
+        }
+      },
+      "first_reversal": {}
+    },
+    "train": {
+      "counts": {
+        "c2": {
+          "same_order": 300
+        },
+        "debt": {
+          "same_order": 300
+        },
+        "pace": {
+          "ineligible_both": 12,
+          "same_order": 288
+        },
+        "refill25": {
+          "same_order": 300
+        },
+        "refill50": {
+          "same_order": 300
+        },
+        "rx100": {
+          "ineligible_both": 33,
+          "same_order": 267
+        },
+        "slice": {
+          "same_order": 300
+        },
+        "tail": {
+          "ineligible_both": 19,
+          "same_order": 281
+        },
+        "turn32": {
+          "same_order": 300
+        },
+        "tx50": {
+          "ineligible_both": 252,
+          "same_order": 48
+        }
+      },
+      "first_reversal": {}
+    },
+    "validation": {
+      "counts": {
+        "c2": {
+          "same_order": 100
+        },
+        "debt": {
+          "same_order": 100
+        },
+        "pace": {
+          "same_order": 100
+        },
+        "refill25": {
+          "same_order": 100
+        },
+        "refill50": {
+          "same_order": 100
+        },
+        "rx100": {
+          "ineligible_both": 22,
+          "same_order": 78
+        },
+        "slice": {
+          "same_order": 100
+        },
+        "tail": {
+          "same_order": 100
+        },
+        "turn32": {
+          "same_order": 100
+        },
+        "tx50": {
+          "ineligible_both": 87,
+          "same_order": 13
+        }
+      },
+      "first_reversal": {}
+    }
+  },
+  "source": {
+    "development.jsonl": "5438f9e8ce27a97f012c58dab37a52f5d259ea5534cc853e290d17e0a51b65d4",
+    "test.jsonl": "3aac2ec7f8fcd414196c33f81d0866ff75c9eeeb76a3d16f06e034e84d3d12ad"
+  }
+}
