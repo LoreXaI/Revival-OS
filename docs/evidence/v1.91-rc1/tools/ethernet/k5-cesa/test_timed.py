@@ -38,6 +38,25 @@ class Timed(unittest.TestCase):
         self.assertEqual(marker['client_ns'] - marker['send_ns'], 6642486740)
         self.assertEqual(marker['client_ns'] - row['start_ns'], 7162362930)
 
+    def test_uncapped(self):
+        data = t.validate(t.PROBE.parent / t.BATCHES[11])
+        self.assertEqual(len(data['tcp']), 18)
+        rows = data['windows']
+        self.assertEqual(len(rows), 9)
+        self.assertEqual([w['cesa_trial']['attempt'] for w in rows], [2]+[1]*8)
+        self.assertEqual([i for i, w in enumerate(rows, 1) if w['status'] == 'timeout'], [3,5,6,9])
+        for w in rows:
+            self.assertIsNone(w['nfs_offer_Bps'])
+            self.assertTrue(w['integrity'])
+            self.assertEqual(w['smb_verified_bytes'], w['smb_bytes'])
+            self.assertEqual(w['coverage_ns'], 60*t.k.NS)
+            if w['status'] == 'timeout':
+                self.assertEqual(w['stop_reason'], 'protocol_timeout')
+                failure, end = w['cesa_trial']['read_observation']['failures']
+                self.assertEqual((failure['event'], end['event']), ('recv', 'end'))
+                self.assertEqual(failure['offset'], w['smb_verified_bytes'])
+                self.assertLess(failure['end_ns'], w['end_ns'])
+
     def test_failed_callback(self):
         row = dict(start_ns=0, useful_ns=99, read_max_bytes=122880, pending_requests=1,
                    smb_status='protocol_timeout', status='timeout')
