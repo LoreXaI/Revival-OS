@@ -334,7 +334,7 @@ def timed(folder, batch):
 TIMED = ("p0-reference-01", "p2-copy-limit-01", "p2-copy-solo-01", "p2-copy-free-01")
 
 
-B1 = tuple("b1-"+stage+"-01" for stage in ("pilot", "historical", "idle", "shape", "fixed", "fresh"))
+B1 = tuple("b1-"+stage+"-01" for stage in ("pilot", "historical", "idle", "shape", "fixed", "fresh", "geometry"))
 
 
 def audit_worker(row):
@@ -353,8 +353,11 @@ def audit_worker(row):
             and w["minor"] == deltas["minflt"] and w["major"] == deltas["majflt"], "worker delta")
     gets = row["gets"]
     require(sum(g["local_bytes"] for g in gets) == row["smb_bytes"], "GET total")
+    per_get = w.get("sample_after_get", True)
+    require(type(per_get) is bool and (len(points) == 2 or per_get), "worker mode")
     for i, g in enumerate(gets):
-        require(points[i]["reply_ns"] <= g["sent_ns"] < g["pull_end_ns"] <= points[i+1]["send_ns"]
+        left, right = (points[i], points[i+1]) if per_get else (points[0], points[-1])
+        require(left["reply_ns"] <= g["sent_ns"] < g["pull_end_ns"] <= right["send_ns"]
                 and g["digest_match"] and g["first_read_ns"] == g["first_recv_ns"] - g["sent_ns"]
                 and sum(int(k)*v for k,v in g["read_lengths"].items()) == g["local_bytes"], "GET")
     require(row["first_read_ns"] == (gets[0]["first_read_ns"] if gets else None), "first READ")
@@ -365,13 +368,14 @@ def memory(folder, batch):
     sys.path.insert(0, str(HERE.parent/"memory-8m"))
     import reduce_b1
     program = read(folder/"b1-program.json")
+    require(folder.name.startswith(batch[:-2]), "B1 folder")
     rows, tcp = [], []
     sources = {"runner":program["runner_sha256"], "program":sha((folder/"b1-program.json").read_bytes())}
     for item in reduce_b1.read_batch(folder):
         i = item["sequence"]
         case = folder/f"case-{i:02d}"
         ids = dict(session_id=batch, run_id=f"r{i}", window_id="w1")
-        sources[f"reduction_{i}"] = sha(encode(item))
+        sources[f"reduction_{i}"] = sha(encode(dict(item, sample_after_get=item.get("sample_after_get", True))))
         if item["status"] == "interrupted":
             rows.append(complete(dict(ids, status="interrupted", stop_reason="case_incomplete",
                        provider_requested=item["arm"], pair_id=f"{batch}-{program['plan'][i-1]['replica']}")))
@@ -383,6 +387,7 @@ def memory(folder, batch):
                 "worker attribution")
         gets = item["gets"]
         worker = {k:item[k] for k in ("points","worker_continuous","segments","minor","major","close","page_bytes")}
+        worker["sample_after_get"] = item.get("sample_after_get", True)
         row.update(pair_id=f"{batch}-{item['replica']}", status="success", smb_verified_bytes=item["verified_bytes"],
                    integrity=True, nfs_offer_Bps=8*MIB, read_max_bytes=122880, provider_requested=item["arm"],
                    provider=item["provider"], provider_evidence="worker_and_trace" if gets else "idle",
@@ -392,12 +397,28 @@ def memory(folder, batch):
             row.update(max_read_gap_ns=max(g["max_read_gap_ns"] for g in gets),
                        smb_max_pause_ns=max(g["max_contiguous_gap_ns"] for g in gets),
                        read_actual_bytes=max(int(k) for g in gets for k in g["read_lengths"]))
+            hist = Counter()
+            for g in gets:
+                hist.update({int(length)+80: count for length, count in g["read_lengths"].items()})
+            if item["arm"] == "afalg":
+                trace = (case/"trace.txt").read_bytes()
+                sources[f"trace_{i}"] = sha(trace)
+                events = Counter(int(line.split()[1]) for line in trace.splitlines()
+                                 if line.startswith(b"encrypt ") and int(line.split()[1]) >= 16384)
+                require(events == hist, "READ and TX count")
+                row.update(cesa_ops=sum(events.values()), fallback_ops=0,
+                           tx_message_bytes_histogram={str(k):n for k,n in events.items()})
+            else:
+                row.update(cesa_ops=0, fallback_ops=0, provider_evidence="worker_configuration")
+        else:
+            missing = row.setdefault("missing_reason", {})
+            for field in ("provider","first_read_ns","max_read_gap_ns","read_actual_bytes",
+                          "smb_max_pause_ns","tx_message_bytes_histogram","cesa_ops","fallback_ops"):
+                missing[field] = "idle"
         audit_worker(row)
         rows.append(complete(row))
         tcp.extend(flows(case, ids))
     return rows, sources, tcp
-
-
 
 
 COPY_DIAG = "p2-diagnostic-01"

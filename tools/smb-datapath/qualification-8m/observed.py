@@ -125,4 +125,3 @@ def reads(case, row):
     require(result["read_lengths"] == summary["actual_completed_lengths"]
             and summary["negotiated_read_bytes"] == 8388608 and summary["ccm_cipher"])
     return dict(result, read_events=events)
-

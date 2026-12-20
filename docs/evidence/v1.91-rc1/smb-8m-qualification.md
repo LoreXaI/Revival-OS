@@ -95,3 +95,16 @@ Il convertitore riconosce i profili seguenti per lotti chiusi. La presenza di un
 | `p2-copy-observed-01` | Una sola coppia con strumentazione, esclusa dalle prestazioni. Il [lettore](../../../tools/smb-datapath/qualification-8m/observed.py) distingue callback, prefisso contiguo disponibile, scritture e crescita campionata del file. I delta del gruppo sommano i soli figli diretti stabili presenti in due campioni adiacenti, inclusi eventuali ausiliari. La CPU del singolo worker rimane ignota |
 
 I tempi interni del provider e gli eventi del client restano su clock separati. La latenza del primo READ usa il comando GET nei casi B1 e l'inizio della finestra client nella coppia P2 osservata. Per P2 la misura a campioni della crescita del file conserva il proprio tempo iniziale. Il conteggio fuori ordine riguarda callback riuscite iniziate a un offset oltre il prefisso contiguo disponibile in quel momento. Il lettore esclude l'attività oltre il taglio temporale.
+
+### Revisione tecnica B3 del pilota B1
+
+Il [pilota con campioni dopo ciascun GET](../../../tools/smb-datapath/qualification-8m/sim06/b1-pilot-01/manifest.json) contiene quattro finestre, otto osservazioni TCP e pagine NFS da 4.096 B. La riproduzione ha verificato la continuità dichiarata del worker, il perimetro di ogni GET, le differenze degli estremi e il riscontro delle 411 operazioni CESA, comprese le tre code. Il totale SMB è 48 MiB per ciascun braccio attivo.
+
+| Braccio | CPU worker, ms | Fault minori per segmento fino al GET 1, 2, 3 e alla chiusura della finestra | NFS, MiB |
+|---|---:|---|---:|
+| Software | 7.040 | 1.372, 1.668, 167, 0 | 479 |
+| AF_ALG | 3.090 | 4.020, 3.956, 3.963, 0 | 471 |
+| AF_ALG inattivo | 0 | 0, 0, 0, 0 | 477 |
+| Software inattivo | 0 | 0, 0, 0, 0 | 476 |
+
+Zero fault maggiori per il worker. Il valore zero della CPU inattiva indica zero tick osservati, a 100 Hz. La differenza NFS fra i due bracci attivi esclude l'attribuzione diretta della variazione globale a CESA. I segmenti includono il costo delle attese in programma. Le finestre del piano `b1-geometry-01` usano solo i due estremi del worker, con `sample_after_get=false`. Vanno confrontate all'interno di quel piano.
