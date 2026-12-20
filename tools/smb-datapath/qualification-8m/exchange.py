@@ -719,6 +719,7 @@ def verify_timed(row):
         metrics = observer.read_stats(row["read_events"], row["start_ns"])
         require(all(row[k] == value for k, value in metrics.items()), "READ summary")
         require(row["child_group"] == observer.summarize(row["child_group"]["records"]), "group")
+        observer.report(row)
     require(set(row) == set(fields.split()) | set(FIELDS), "timed fields")
     require(row["status"] in ("success", "timeout","no_progress") and row["md_state"] == "idle"
             and row["smb_status"] in ("bench_cutoff","complete","timeout","protocol_timeout")

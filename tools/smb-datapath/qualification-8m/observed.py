@@ -125,3 +125,50 @@ def reads(case, row):
     require(result["read_lengths"] == summary["actual_completed_lengths"]
             and summary["negotiated_read_bytes"] == 8388608 and summary["ccm_cipher"])
     return dict(result, read_events=events)
+
+
+def report(row):
+    """Client cut-off versus sampling, and adjacent child counters on the NAS."""
+    start = row["start_ns"]
+    first = start
+    sink = []
+    peak = inflight = 0
+    for kind, t, _, _, length, _ in row["read_events"]:
+        require(first <= t <= start + row["useful_ns"])
+        first = t
+        if kind == "sink":
+            sink.append(t-start)
+        else:
+            inflight += length if kind=="submit" else -length
+            require(inflight >= 0)
+            peak = max(peak,inflight)
+    records = row["child_group"]["records"]
+    sums = {}
+    previous = {}
+    for point in records:
+        tasks = {child["ordinal"]:child for child in point["children"]}
+        for k, task in tasks.items():
+            total = sums.setdefault(k, dict(points=0, intervals=0, minor=0, major=0, ticks=0,
+                                             peak_rss_kib=0, max_reported_hwm_kib=0))
+            total["points"] += 1
+            total["peak_rss_kib"] = max(total["peak_rss_kib"],task["VmRSS"])
+            total["max_reported_hwm_kib"] = max(total["max_reported_hwm_kib"],task["VmHWM"])
+            if k in previous:
+                total["intervals"] += 1
+                for field, column in [("minflt","minor"),("majflt","major"),("ut","ticks"),("st","ticks")]:
+                    total[column] += task[field]-previous[k][field]
+        previous = tasks
+    group = row["child_group"]
+    require(sum(s["ticks"] for s in sums.values())*10**7==group["child_user_ns"]+group["child_system_ns"]
+            and sum(s["minor"] for s in sums.values())==group["child_minor_faults"]
+            and sum(s["major"] for s in sums.values())==group["child_major_faults"])
+    return dict(tx_profile=row["tx_profile"], children=sums,
+                child_span_ns=records[-1]["end_ns"]-records[0]["begin_ns"], peak_outstanding_bytes=peak,
+                first_sink_ns=sink[0] if sink else None, last_sink_ns=sink[-1] if sink else None,
+                sink_minus_sampled_bytes=row["sink_bytes"]-row["smb_bytes"])
+
+
+if __name__ == "__main__":
+    import exchange as e
+    for row in e.validate(e.HERE/"sim06"/e.OBSERVED):
+        print(e.encode(report(row) if row["status"]=="success" else {"status":row["status"]}).decode(),end="")
