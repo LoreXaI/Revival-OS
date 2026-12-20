@@ -10,6 +10,10 @@ Prima si ripete la prova del provider con sei GET completi negoziati e si verifi
 
 A byte uguali si verificano due ordini C/S con 48 MiB per braccio, tre GET da 16 MiB avviati a +2, +22 e +42 s sullo stesso albero. Un GET da 49 MiB a +2 s verifica il residuo in un blocco separato. Gli estremi del worker, il digest per GET e le submission effettive accompagnano i contatori NFS. Gli intervalli fra appuntamenti dichiarati restano distinti dalle pause interne a un GET. [Procedura con due client e interruzione](../../../tools/smb-datapath/closure/P4.md)
 
+Dopo S/O il banco esegue gli screening aggiuntivi isolato e a NFS libero. Per C/S l'ordine dei blocchi è NFS limitato, isolato, NFS libero, poi NFS libero, isolato, NFS limitato nelle nuove sessioni. La replica S/O a NFS limitato copre già quel carico. I blocchi osservati, i confronti di attribuzione e il lavoro a byte uguali si leggono a parte rispetto alle medie C/S.
+
+L'addendum B1 autorizza la prototipazione offline dell'adattatore aggregato in un worktree indipendente. La prova della callback Nettle e il riferimento CESA a 120 KiB restano documentati separatamente. La qualifica offline richiede equivalenza dei risultati con la libreria di riferimento, conteggi e limiti misurati, errori e ritiro dell'output, concorrenza, host e ARM926. Il provider simulato rappresenta solo il contratto verificato. L'attribuzione CESA e i costi sul Kirkwood richiedono un banco fisico successivo.
+
 ## Soglie e arresti
 
 Il margine deriva dai controlli O di entrambi gli estremi. I minimi della decisione sono 8 MiB di SMB verificato e 6 MiB di NFS per finestra da 60 s, 0,40 s per il p95 dashboard, 1,0 s per la pausa massima del file e 4 MiB per il massimo RSS osservato di un figlio. I margini sulla banda richiedono superamento stretto. Se la cadenza, i byte NFS o la residenza differiscono, si conserva la differenza e si limita l'attribuzione. Il campione delle pause usa esclusivamente finestre con copertura effettiva. PSS, quando disponibile, rappresenta la memoria del gruppo. RSS per figlio resta una misura distinta.
