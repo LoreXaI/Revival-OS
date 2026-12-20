@@ -1,0 +1,13 @@
+if tx <= 32:
+    if irq_eth <= 15:
+        if polls <= 14:
+            return tie  # n=18
+        else:
+            return c1  # n=18
+    else:
+        if irq_sata <= 0:
+            return tie  # n=60
+        else:
+            return tie  # n=48
+else:
+    return tie  # n=720
