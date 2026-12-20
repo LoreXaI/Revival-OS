@@ -131,14 +131,16 @@ def probe(folder, sequence, program):
         return dict(item, aead=None)
     rows = []
     for line in (folder / "aead.csv").read_bytes().splitlines():
-        check(re.fullmatch(rb"(?:[0-9]{1,20},){13}[0-9]{1,10}", line), "probe CSV row")
+        check(re.fullmatch(rb"(?:[0-9]{1,20},){21}[0-9]{1,10}", line), "probe CSV row")
         fields = list(map(int, line.split(b",")))
         check(fields[5] == 0 and fields[0] <= fields[1], "probe call failed")
         if fields[3] >= 32768:
+            check(fields[15] == fields[3], "inner data length")
             rows.append(fields)
     check([x[3] for x in rows] == [122960]*136+[65616] and all(x[4] == 3 for x in rows)
           and all(a[1] <= b[0] for a, b in zip(rows, rows[1:])), "probe geometry")
-    aead = dict(minor=fault_probe.faults(rows, 6), major=fault_probe.faults(rows, 10),
+    counters = [x[6:] for x in rows]
+    aead = dict(minor=fault_probe.split_faults(counters), major=fault_probe.split_faults(counters, True),
                 thread_cpu_ns=sum(x[2] for x in rows), full_median_cpu_ns=median(x[2] for x in rows[:-1]),
                 message_bytes=sum(x[3] for x in rows), calls=len(rows))
     checked = r["aead"]

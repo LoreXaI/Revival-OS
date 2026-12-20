@@ -20,6 +20,16 @@ class TestProbe(unittest.TestCase):
             with self.assertRaises(ValueError):
                 p.faults(rows+[row], 0)
 
+    def test_inner(self):
+        row = [10, 4, 10, 17, 0, 0, 0, 0, 1, 122960, 6, 9, 0, 0, 3, 0]
+        stages = p.split_faults([row])["thread_by_stage"]
+        self.assertEqual([x["total"] for x in stages.values()], [1, 2, 3, 1])
+        for pos, value in ((8, 0), (8, 2), (10, 3), (11, 11), (14, 5)):
+            bad = row.copy()
+            bad[pos] = value
+            with self.assertRaises(ValueError):
+                p.split_faults([bad])
+
     def test_strict(self):
         for raw in (b"", b"12,14,1,122960,3,0\n", b"12,14,1,122960,3,0,1,1,1,1,0,0,0,-1\n",
                     b"12,14,1,122960,3,0,1,1,1,1,0,0,0,0\n"):
@@ -39,7 +49,7 @@ class TestProbe(unittest.TestCase):
             raw = None
             if result["timing"]:
                 lines = (folder / "aead.csv").read_bytes().splitlines()
-                raw = b"".join(line+f",{3*i},0,1,{3*i+2},0,0,0,0\n".encode() for i, line in enumerate(lines))
+                raw = b"".join(line+f",{3*i},0,1,{3*i+2},0,0,0,0,1,{int(line.split(b',')[3])},0,1,0,0,0,0\n".encode() for i, line in enumerate(lines))
             reduced = p.reduce_probe(original, raw, info["wire"], info["proof"], result["arm"])
             if raw:
                 self.assertEqual(reduced.pop("minor")["thread_inside_brackets"], 137)

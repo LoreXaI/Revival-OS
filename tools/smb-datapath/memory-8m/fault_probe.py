@@ -47,6 +47,26 @@ def faults(rows, offset):
                 process_full_histogram=dict(Counter(by_process[:-1])))
 
 
+def split_faults(rows, major=False):
+    """Thread-only partitions, plus an outer process interval and empty control."""
+    offset = 4 if major else 0
+    result = faults(rows, offset)
+    values = {k: [] for k in ("empty", "before_contiguous", "inside_contiguous", "after_contiguous")}
+    for row in rows:
+        t0, t1 = row[offset+1:offset+3]
+        inner = 12 if major else 10
+        a, b = row[inner:inner+2]
+        empty = row[15 if major else 14]
+        check = 0 <= empty <= t0 <= a <= b <= t1
+        b1.check(check and row[8] == 1, "missing, multiple or nonmonotone nested call")
+        for key, n in zip(values, (t0-empty, a-t0, b-a, t1-b)):
+            values[key].append(n)
+    result["thread_by_stage"] = {
+        key: dict(total=sum(items), first=items[0], tail=items[-1], full_histogram=dict(Counter(items[:-1])))
+        for key, items in values.items()}
+    return result
+
+
 def reduce_probe(original, raw, wire, proof, arm):
     if raw is None:
         return original(None, wire, proof, arm)
@@ -55,14 +75,15 @@ def reduce_probe(original, raw, wire, proof, arm):
     stripped, data = [], []
     for line in raw.split(b"\n")[:-1]:
         fields = line.split(b",")
-        b1.check(len(fields) == 14 and all(f.isdigit() and len(f) <= 10 and int(f) < 2**31
+        b1.check(len(fields) == 22 and all(f.isdigit() and len(f) <= 10 and int(f) < 2**31
                                           for f in fields[6:]), "invalid fault row")
         stripped.append(b",".join(fields[:6]))
         if fields[3] in (b"122960", b"65616"):
+            b1.check(fields[15] == fields[3], "contiguous call size differs")
             data.append(list(map(int, fields[6:])))
     result = original(b"\n".join(stripped)+b"\n", wire, proof, arm)
     b1.check(len(data) == 137, "incomplete data-call coverage")
-    return dict(result, minor=faults(data, 0), major=faults(data, 4))
+    return dict(result, minor=split_faults(data), major=split_faults(data, True))
 
 
 def load(provider):
