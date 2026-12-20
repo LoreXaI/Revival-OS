@@ -1,0 +1,90 @@
+{
+  "configs": {
+    "off_to_on": {
+      "ASYNC_TX_DMA": "y"
+    },
+    "ref_to_off": {
+      "ASYNC_CORE": "m",
+      "ASYNC_MEMCPY": "m",
+      "ASYNC_PQ": "m",
+      "ASYNC_RAID6_RECOV": "m",
+      "ASYNC_XOR": "m",
+      "LIBCRC32C": "m",
+      "MD_RAID0": "m",
+      "MD_RAID10": "m",
+      "MD_RAID456": "m",
+      "RAID6_PQ": "m",
+      "RAID6_PQ_BENCHMARK": "y",
+      "XOR_BLOCKS": "m"
+    }
+  },
+  "off_on": {
+    "abi": [
+      "kernel/crypto/async_tx/async_raid6_recov.ko",
+      "kernel/crypto/async_tx/async_tx.ko"
+    ],
+    "modules": [
+      "kernel/crypto/async_tx/async_raid6_recov.ko",
+      "kernel/crypto/async_tx/async_tx.ko",
+      "modules.dep",
+      "modules.dep.bin"
+    ],
+    "output": [
+      ".config",
+      "System.map",
+      "arch/arm/boot/zImage",
+      "include/config/auto.conf",
+      "include/generated/autoconf.h",
+      "modules.tar.gz",
+      "vmlinux"
+    ],
+    "sections": [
+      "crypto/async_tx/async_raid6_recov",
+      "crypto/async_tx/async_tx",
+      "drivers/dma/dmaengine"
+    ]
+  },
+  "p1": {
+    "block": 4096,
+    "budget": 1597,
+    "cesa_manifest": {
+      "lib/modules/6.12.119-hw1-revival-direct-services/extra/revival/algif_skcipher.ko": "0e2c7da0e72b7047b61d498097147274f7c316b2d1120ba0a491ce6a3b01f643",
+      "lib/modules/6.12.119-lcd-lab-revival-direct-services/extra/revival/algif_skcipher.ko": "0f11125fa86b1162ed87dc7609e876474e1312666c5123e66d9441c907e5245f",
+      "lib/modules/6.12.119-lcd-net-revival-direct-services/kernel/crypto/algif_skcipher.ko": "97c775cd869e396b6fb80c5a95b6e3b1014d62a4dac5b4d5151a73588ccc8331",
+      "usr/lib/libgnutls.so.30.42.0": "83c6166584db7907eebea947e21a49133e4d258ab607a4634384212b653fb0b2",
+      "usr/lib/revival/samba-cesa/libgnutls.so.30": "6da01d2a6bac1c2646c1d00fa6007a8ea883f51b7c3cd4ddab22b42ce6b449e4",
+      "usr/libexec/revival/samba-cesa/smbd": "c1782d08c9a0ff5915cc8f9949c0b96e775d324c6c03f0eb0354ff45001bf564",
+      "usr/sbin/smbd": "ae67674c9ad714cfd8704a3001b0d34bca473640d8baebaee038d3edf570f37a"
+    },
+    "free_blocks": 3235,
+    "inodes": 31147,
+    "transport": "0f11125fa86b1162ed87dc7609e876474e1312666c5123e66d9441c907e5245f"
+  },
+  "ref_off": {
+    "abi": [
+      "kernel/lib/raid6/raid6_pq.ko"
+    ],
+    "modules": [
+      "kernel/lib/raid6/raid6_pq.ko",
+      "modules.alias",
+      "modules.alias.bin",
+      "modules.dep",
+      "modules.dep.bin",
+      "modules.order",
+      "modules.symbols.bin"
+    ],
+    "output": [
+      ".config",
+      "System.map",
+      "arch/arm/boot/zImage",
+      "include/config/auto.conf",
+      "include/generated/autoconf.h",
+      "vmlinux"
+    ],
+    "sections": [
+      "drivers/dma/dmaengine",
+      "drivers/net/ethernet/marvell/mv643xx_eth",
+      "lib/raid6/raid6_pq"
+    ]
+  }
+}

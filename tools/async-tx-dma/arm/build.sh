@@ -110,8 +110,6 @@ side() {
     if [[ -s $out/depmod.log ]]; then cat "$out/depmod.log" >&2; exit 1; fi
     python3 "$checker" "$tree"
     test -z "$(find "$tree" ! -type d ! -type f -print -quit)"
-    tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner \
-        -czf "$out/modules.tar.gz" -C "$stage" lib/modules
     python3 "$repo/buildroot/full-system/direct-rootfs1/pack.py" \
         --gen-init-cpio "$work/gen_init_cpio" --busybox "$BUSYBOX" \
         --module-tree "$tree" --output "$out/rescue"
@@ -121,12 +119,17 @@ OFF() {
     side OFF
 }
 ON() { side ON; }
+transport() {
+    bash "$here/transport.sh" "$work"
+    bash "$here/identity.sh" "$work"
+}
 review() {
     python3 "$here/audit.py" "$work" review
 }
-case "$phase" in all|REF|pair|OFF|ON|review) ;; *) exit 2 ;; esac
+case "$phase" in all|REF|pair|OFF|ON|transport|review) ;; *) exit 2 ;; esac
 milestone REF
 milestone pair REF
 milestone OFF pair
 milestone ON OFF
-milestone review ON
+milestone transport ON
+milestone review transport

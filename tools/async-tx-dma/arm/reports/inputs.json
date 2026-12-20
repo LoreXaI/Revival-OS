@@ -1,0 +1,298 @@
+{
+  "base": "8862a08a48305f1b35a0b4e94f209da9ad6551fb",
+  "env": {
+    "ARCH": "arm",
+    "KBUILD_BUILD_HOST": "lab",
+    "KBUILD_BUILD_TIMESTAMP": "Mon Nov 30 16:28:36 CET 2026",
+    "KBUILD_BUILD_USER": "revival",
+    "KBUILD_BUILD_VERSION": "1"
+  },
+  "incumbent": {
+    "extra/revival/algif_skcipher.ko": {
+      "bytes": 8256,
+      "sha256": "0f11125fa86b1162ed87dc7609e876474e1312666c5123e66d9441c907e5245f"
+    },
+    "kernel/block/bsg.ko": {
+      "bytes": 8012,
+      "sha256": "a341a1a4fa503f95f9bd35c752796c3a0b47f50e5b6dc085889606b0091f558c"
+    },
+    "kernel/crypto/af_alg.ko": {
+      "bytes": 18644,
+      "sha256": "aa6237411d0d68ec73c6ee0eabad387b8431dcbdec7ba322fe8b12ebf57e2078"
+    },
+    "kernel/crypto/algif_hash.ko": {
+      "bytes": 8864,
+      "sha256": "40d482acdf5435f827ec687f1607f44742bec9e178752185c9da743226b3a0dc"
+    },
+    "kernel/crypto/ecb.ko": {
+      "bytes": 5604,
+      "sha256": "c416a73651f00b19bf85db74296f4fa15fb56ac3ecf0047ec502214746244bd1"
+    },
+    "kernel/crypto/md5.ko": {
+      "bytes": 7840,
+      "sha256": "b5e7d37bc8e8b935cab3d11f35b2c21c259cf14db6912ed3c3283fd6f2cbcc1d"
+    },
+    "kernel/crypto/sha1_generic.ko": {
+      "bytes": 6340,
+      "sha256": "a725efcee15d472c1e482e095bb1c90e59441327cce86b5b92ea6efa59881810"
+    },
+    "kernel/drivers/ata/libata.ko": {
+      "bytes": 236564,
+      "sha256": "905d7ec3383b9e5f345859e5a6716017c88b526356b6e0b594472563357496f0"
+    },
+    "kernel/drivers/ata/sata_mv.ko": {
+      "bytes": 37884,
+      "sha256": "5602fdb349bd6f4842f71c6f33419deddd190b955d671a4ceda3ed81e7c73b68"
+    },
+    "kernel/drivers/crypto/marvell/cesa/marvell-cesa.ko": {
+      "bytes": 43504,
+      "sha256": "5c4a931254fae006e299d8be4d3b80ecda5a0ff69365400138148fa56cc40ca5"
+    },
+    "kernel/drivers/i2c/busses/i2c-mv64xxx.ko": {
+      "bytes": 15020,
+      "sha256": "3c49fc676a5dd92efaec56f7710c7ee3bc4993c39584308d43866ab5c222115f"
+    },
+    "kernel/drivers/i2c/i2c-core.ko": {
+      "bytes": 52060,
+      "sha256": "a8458eeabac74220cab5f0bb35a09e84f165e4a04c84a8300f4f52c0de81a43b"
+    },
+    "kernel/drivers/md/md-mod.ko": {
+      "bytes": 155388,
+      "sha256": "212c0b97a5dd1718cb6ec135deccc915ffec3f81f4b0984e01f4b6c5f502131c"
+    },
+    "kernel/drivers/md/raid1.ko": {
+      "bytes": 40124,
+      "sha256": "017fd7f2f4536cc85999a25dcfb543bb4effbc64737bba65c945603f5e0de073"
+    },
+    "kernel/drivers/pci/controller/pci-mvebu.ko": {
+      "bytes": 18536,
+      "sha256": "39b175eaedd8de19899ead6764799ab0376744fb5be2a5d93171754c07350d1e"
+    },
+    "kernel/drivers/rtc/rtc-s35390a.ko": {
+      "bytes": 9364,
+      "sha256": "d3183803d7eed89fb33df17e7c5bd567542831f9b365fa0f191dd9ffcaa07f82"
+    },
+    "kernel/drivers/scsi/scsi_common.ko": {
+      "bytes": 7736,
+      "sha256": "095d997edcd2103e1aa836521828057a298dd55564a89a8fe362832e88e22b36"
+    },
+    "kernel/drivers/scsi/scsi_mod.ko": {
+      "bytes": 170600,
+      "sha256": "734548f646a0fbb16085519393b25e0010c95ba59e95fdb94301ef38ed3852b4"
+    },
+    "kernel/drivers/scsi/sd_mod.ko": {
+      "bytes": 51028,
+      "sha256": "e2fd502867257ad045e6577909a24f84ee2bde26f3138a693bad79ed3c93769b"
+    },
+    "kernel/drivers/usb/common/usb-common.ko": {
+      "bytes": 11620,
+      "sha256": "ed16c84aa369cebccf3685554e15ef2b6bfe42b14f896e860dad6acaee783307"
+    },
+    "kernel/drivers/usb/core/usbcore.ko": {
+      "bytes": 252420,
+      "sha256": "db6175ff6b18b762f7efea1f254ba148814881ef9a0777e0ab2dc51abc539c4e"
+    },
+    "kernel/drivers/usb/host/ehci-hcd.ko": {
+      "bytes": 47828,
+      "sha256": "afdaac1063266e30df2cf86104aa51062919af5bb8f96ce9437abec360e1eaab"
+    },
+    "kernel/drivers/usb/host/ehci-orion.ko": {
+      "bytes": 8696,
+      "sha256": "98a639730449f21669bfd1ac0106068513f9991b446743a027d1be5f84700afd"
+    },
+    "kernel/drivers/usb/host/ehci-pci.ko": {
+      "bytes": 8288,
+      "sha256": "fa0b65ba75f67aac1e9f3e7b1868b4b7286f57a3484f062071b51cb70d609fc8"
+    },
+    "kernel/drivers/usb/storage/usb-storage.ko": {
+      "bytes": 98848,
+      "sha256": "57f0232a1188c6186b4ea16cf734ba99ca0a8343456031225b413d8582f2bbe8"
+    },
+    "kernel/fs/ext4/ext4.ko": {
+      "bytes": 534180,
+      "sha256": "20a9f76d3c237ed75f976884f4d1347a3d856288370b1cc35967c218cdf7cd36"
+    },
+    "kernel/fs/jbd2/jbd2.ko": {
+      "bytes": 95468,
+      "sha256": "d6249170cee5811c4c26016e8953b6deabe6a35e2e082acc19d30997ce9aa237"
+    },
+    "kernel/fs/lockd/lockd.ko": {
+      "bytes": 85520,
+      "sha256": "90e941b6d706755905aebc682e71f1cc65a3ae214566619f0a922fbf58487c79"
+    },
+    "kernel/fs/mbcache.ko": {
+      "bytes": 9672,
+      "sha256": "eed9a172148eaba56da3095fe3db73dec97ffa21e97f3997445f3de076d9022a"
+    },
+    "kernel/fs/nfs_common/grace.ko": {
+      "bytes": 5904,
+      "sha256": "2a20c03bd3c71b6981c5ab635bb39eeab7b76bb81d132ac4c90a3f99cead500a"
+    },
+    "kernel/fs/nfsd/nfsd.ko": {
+      "bytes": 129504,
+      "sha256": "770e957fa7024952429f6393a0db0e2cd52ee700df0ec577841ee7f86fb6a8de"
+    },
+    "kernel/fs/squashfs/squashfs.ko": {
+      "bytes": 42980,
+      "sha256": "1e89ab12b8c95370bf5c57bc5042a06b7d82bd5d4800802322381b8bd0cbccee"
+    },
+    "kernel/lib/crypto/libaes.ko": {
+      "bytes": 7900,
+      "sha256": "7e98cdf7c994285ad0cf9817c511f9acbe41f132a7b195078bedbb12bf708c02"
+    },
+    "kernel/lib/crypto/libdes.ko": {
+      "bytes": 19408,
+      "sha256": "b650f1245cf22246e98a195dabd46be39f3d48a4165e52b1eec62dccfef7b37f"
+    },
+    "kernel/lib/oid_registry.ko": {
+      "bytes": 6088,
+      "sha256": "457de76ef27d2d25a210b68b6f381329d4595af56b6354a74da623e9bf4fb2cf"
+    },
+    "kernel/net/sunrpc/auth_gss/auth_rpcgss.ko": {
+      "bytes": 62144,
+      "sha256": "f9290d3cad13106379f50859c136e1463575c37e5fa2ef8c9473a32a246fc749"
+    },
+    "kernel/net/sunrpc/auth_gss/rpcsec_gss_krb5.ko": {
+      "bytes": 22632,
+      "sha256": "130ea65620c9f316f8fbeb49275de510b77c6069beb8b1e037c310fd53245608"
+    },
+    "kernel/net/sunrpc/sunrpc.ko": {
+      "bytes": 295484,
+      "sha256": "41a21b99d0fc95c3b902a0928396172b90d4ca7a06072ad79eb398d66f0f380c"
+    },
+    "modules.alias": {
+      "bytes": 29061,
+      "sha256": "60f88a43d97e4310e2c91437d0410a8ba62d61c1ac8955b70c02299bb171cef4"
+    },
+    "modules.alias.bin": {
+      "bytes": 37025,
+      "sha256": "410c383d46cff27c0061c0cf27fbfc7196e727f5b50f1229f0eabcfb47feb718"
+    },
+    "modules.builtin": {
+      "bytes": 2028,
+      "sha256": "e3fd3ab46f22fc08d5c1fee0ca71c265cc6d1080e49b20655c7ff4af4cdacbce"
+    },
+    "modules.builtin.alias.bin": {
+      "bytes": 708,
+      "sha256": "08da3e725edeae63a0f2b0fb4bfc72b586d7fbec4e26d6285757d03280539fac"
+    },
+    "modules.builtin.bin": {
+      "bytes": 2686,
+      "sha256": "ceada46f3b8563c9187fbcb7b59540d4abfa3d33326a50fabc8a0efc26e1dddb"
+    },
+    "modules.builtin.modinfo": {
+      "bytes": 13095,
+      "sha256": "0235602ca8b4a6175d8090380c89bb493365a1bfc2efc64dd5f6d618aa81999a"
+    },
+    "modules.dep": {
+      "bytes": 2602,
+      "sha256": "76b69a3161bba90ca6bca1d5d1c2231bdc605afd782525dea0505c9e41f06d77"
+    },
+    "modules.dep.bin": {
+      "bytes": 4139,
+      "sha256": "7cf78db68575004cf5cf58b35f5f1dfc81ce0444b7da6783232b903da0b0bc86"
+    },
+    "modules.devname": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "modules.order": {
+      "bytes": 1157,
+      "sha256": "fd214c7a0b359ea4ffff41a0c9bf51f019e772b9c9a1a22caab54c3dc7179afe"
+    },
+    "modules.softdep": {
+      "bytes": 80,
+      "sha256": "342e4030ecb75dfdd87de09170b44e72ec9f45baea0e26fdee417619d3893382"
+    },
+    "modules.symbols": {
+      "bytes": 41898,
+      "sha256": "01480c041bb1203b60720b58a4e020fbc66f4c5ae57cfb7ae931993457af882e"
+    },
+    "modules.symbols.bin": {
+      "bytes": 51672,
+      "sha256": "a9fb942fd2d973b2bae8d2538f1afa803dd3dde974e82af1274f20fb57fec433"
+    },
+    "modules.weakdep": {
+      "bytes": 55,
+      "sha256": "a1fffe1059d8150b5d402b3f284f507025a8d4b5881810cb17b3fda8b8ab9304"
+    }
+  },
+  "media": {
+    "BUSYBOX": {
+      "bytes": 1004164,
+      "sha256": "ad01fc9a585c73020d796659d549105801de01ef45c62191dbfeaff1aaf11e55"
+    },
+    "LCD_NET": {
+      "bytes": 87377,
+      "sha256": "74c5925c2cb4d1d837b88ada3cef177e409f11ae8ae02953b96874085e44df7f"
+    },
+    "LINUX_ARCHIVE": {
+      "bytes": 149117636,
+      "sha256": "143b287965acb9e270095b95894e59e2eba306d7e1f6b260d4ba74fca70c0333"
+    },
+    "P1": {
+      "bytes": 134217728,
+      "sha256": "65c00ffdad2cb00efa58563571c1eae24d9935d3dbcceafa3640c78368f345fc"
+    }
+  },
+  "patches": [
+    "buildroot/board/ts419/patches/linux/0001-make-nor-partitions-read-only.patch",
+    "buildroot/board/ts419/patches/linux/0002-crypto-marvell-cesa-dma-cache-cleanup.patch",
+    "buildroot/board/ts419/patches/linux/0003-crypto-marvell-cesa-dma-padding-setup-cleanup.patch",
+    "buildroot/board/ts419/patches/linux/0004-crypto-marvell-cesa-dma-padding-queue-cleanup.patch",
+    "buildroot/board/ts419/patches/linux/0005-crypto-marvell-cesa-hash-last-full-sram-chunk.patch",
+    "buildroot/board/ts419/patches/linux/0006-crypto-marvell-cesa-finish-hmac-outer-hash.patch",
+    "buildroot/board/ts419/patches/linux/0007-crypto-marvell-cesa-6.12-shash-import.patch",
+    "buildroot/board/ts419/patches/linux/0008-md-fix-zero-tick-accounting.patch",
+    "buildroot/board/ts419/patches/linux/0009-md-check-depth-4.patch"
+  ],
+  "profile": "C1 -> C2 (R0, instrumentation off)",
+  "source": {
+    "buildroot/board/ts419/patches/linux/0001-make-nor-partitions-read-only.patch": "6117d2125dacaa4f77aab222c6bf14250052ccf50b10711dbf603ef2a6d49090",
+    "buildroot/board/ts419/patches/linux/0002-crypto-marvell-cesa-dma-cache-cleanup.patch": "ee368d2311cde5c4a6defe5613127c97a2c89904656e7a49cba7f759d8ebb28e",
+    "buildroot/board/ts419/patches/linux/0003-crypto-marvell-cesa-dma-padding-setup-cleanup.patch": "bc8cdee0c7d4013f802b1528cdd5c877cdcc24be2354b7542586ecf01ac4d3e5",
+    "buildroot/board/ts419/patches/linux/0004-crypto-marvell-cesa-dma-padding-queue-cleanup.patch": "672732ed2a7336e241bbd8b3aaf628539eeaace50ddd7b585053c8ac2e433161",
+    "buildroot/board/ts419/patches/linux/0005-crypto-marvell-cesa-hash-last-full-sram-chunk.patch": "809c528f8f087090fc5473f95624c9c8620b29bb63f746eb4ba193002025b5f0",
+    "buildroot/board/ts419/patches/linux/0006-crypto-marvell-cesa-finish-hmac-outer-hash.patch": "ac2c2576d4cc92cd48cd73679d008cbcec23e1ef9376bcfc3e69afc14d4c72b4",
+    "buildroot/board/ts419/patches/linux/0007-crypto-marvell-cesa-6.12-shash-import.patch": "7ef934a8caf5cda3a81abf5fa0855a30d46063eadd0e083d5bddec7d10c737a1",
+    "buildroot/board/ts419/patches/linux/0008-md-fix-zero-tick-accounting.patch": "0f2bbe9ee88bcd66fbf8b08b894eed2f7730a3bebeb0e97d451f3d65d2abb2b0",
+    "buildroot/board/ts419/patches/linux/0009-md-check-depth-4.patch": "b37f345e5a6acb35b4910eae22454739c0a73a1c5b671cfb908a893dabc74d28",
+    "buildroot/full-system/direct-rootfs1/pack.py": "efcdc3ef82b63b8f7355852768885ed2dfe283381e915d5e2e15c2641ebc3537",
+    "buildroot/full-system/kernel/build-direct.sh": "79bcdd2bf092a2904481f20d4b802dc7c91dc63cd269f1b5864ada20e2bee1d2",
+    "buildroot/full-system/kernel/build-raid-modules.sh": "02c68ca4b533ce4923c8d4f566b69a1379a285519d421b9610390334a29af56d",
+    "buildroot/full-system/kernel/check-raid-modules.py": "086c5848134fcae252b9d3dacdd1f3be37bc669ed1048c2cd5386cdfdc1e7953",
+    "buildroot/full-system/revival-smb-read-only": "732dc30115b72675bdb883b5e422fe818cdca30e89d854ff658851cda0e9c0d7",
+    "kernel/patches/6.12/series": "3e3dcfb6b6b03493262bad90c8be5c99521d0f090da9b0f212345c8b5ac01197",
+    "kit/build-kernel.sh": "be02bb7dec70a843c4c5a7868e7c5f1aaef7b714c1a5f4da7599d23debc178ae",
+    "kit/preflight-nor.py": "5f7c9ec36f4d8d6450d95b33085a23279cad748ed4d296e3f759562246060cbf",
+    "recovery/nor-lab/simulate.py": "9355a8d1a683deda998bf8758d9eb43a80e946de0fa920b8a9fee8f6136b9b76",
+    "tools/ethernet-consolidation/env.sh": "993bc22062979d0c84f9025788290e9b5277530721e85e96e2c78d7ba13491e0",
+    "tools/ethernet-consolidation/lcd.config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+    "tools/ethernet-consolidation/manifest.json": "57aa82b5f3cc43ec3ee54fde543d0deb049ceb9e1bf8b570c738cfa30f587b65",
+    "tools/ethernet-consolidation/patches/C1.patch": "2ea927e3c232996f3e15fb65f7135b016d1f60a65a425b92cce0f88aedf46f1f",
+    "tools/ethernet-consolidation/patches/C2.patch": "356934c48ca573388142d44119d2e883b8cddf2d2b110182cbcb6f8d67769e40"
+  },
+  "tools": {
+    "ar": "bc7933d589c67b74c9bed936381143c5098b931c5c78004e86d3c4f2f6ee277c",
+    "as": "d6e1a26905c1a6ffd23e6f2886457479921df0c35292f3267f14eb7b69e557d8",
+    "cc1": "ae497722ea8469460f7066ce5848bb0886de3f5e6cd35154d6d34a141565275e",
+    "gcc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+    "gcc.br_real": "a6b36a7420d4cbe7e0becb4159ff27467ff37f110721e6080d8b8a00cb93a303",
+    "host_bison": "04ac29615a8e61878e03c6af45add6c24c42de9f6af993c78c851a45c898b1d0",
+    "host_depmod": "6edf62330978627d75d8de7e903f243b6ba765f8b54baa914ec83e21cd85bdc7",
+    "host_flex": "380517b969e8c6e6d0ec8bf60b58f29d0779e45f63613f78efaa679de3900153",
+    "host_gcc": "b5f1b773a7c733738352000c92a077dc5852a1a2fc6d836b1e411be1e9ec5f88",
+    "host_m4": "3c0b17f66bae68d643b5b01a6895ab061b0c6dd5c4ae568f37ca88c21b0e686d",
+    "host_make": "27c9f6d806aee15882b01c2c61848f7aa75caa14bc7b6f608ba422f9e46a7d49",
+    "host_modinfo": "6edf62330978627d75d8de7e903f243b6ba765f8b54baa914ec83e21cd85bdc7",
+    "ld": "d8974b07fdc0b6e97e323b8e00caa51c36cbb475a745f95ad560c1a992c6570d",
+    "nm": "1c69195d431de2696cd54e86fe4282ead4a6440cb7539bafd61decb2e864173d",
+    "objcopy": "0b7f70b745a1b3729a9ec95b2bd2de01727db5394ea9077beed07f95ddd74e58",
+    "objdump": "63e6626b690afed3937c2b62d40cf5d70fdc7085a782c467fa6b918f49e096b5",
+    "strip": "388b93a515fca9c9da85ad8dd7215a577d740ecc8cb4f32920b46e4dfb04069d"
+  },
+  "versions": {
+    "gcc": "arm-linux-gcc.br_real (Buildroot 2021.11-12449-g1bef613319) 13.3.0",
+    "ld": "GNU ld (GNU Binutils) 2.41"
+  }
+}

@@ -196,7 +196,10 @@ def envelope(work, name):
     tree = work/("stage-"+name)/"lib/modules"/RELEASE
     z = (out/"arch/arm/boot/zImage").read_bytes()
     dtb = (out/DTB).read_bytes()
-    need(dtb[:4] == bytes.fromhex("d00dfeed") and int.from_bytes(dtb[4:8], "big") == len(dtb), "DTB")
+    offset = nor["check_dtb"](z+dtb, dtb)
+    resident = nor["check_decompression"](z+dtb, offset, out/"vmlinux",
+                                           out/"arch/arm/boot/compressed/vmlinux")
+    need(0x8000+resident < pack["ROOTFS1_RAM"], "kernel overlaps RootFS1")
     image = nor["legacy"](z+dtb, 2, 0, nor["Z_ENTRY"], b"Revival Kirkwood direct")
     (stage/kit["KERNEL_NAME"]).write_bytes(image)
     names = sorted(f.name for f in stage.iterdir() if f.name != "SHA256SUMS")
@@ -205,10 +208,19 @@ def envelope(work, name):
     _, _, minimal = pack["module_files"](tree)
     _, groups, usb = pack["module_files"](tree, True)
     usb_extra = set(usb)-set(minimal)
+    historical = work/"historical/kernel/modroot/lib/modules"/RELEASE
+    _, ref_groups, ref_usb = pack["module_files"](historical, True)
+    need(ref_groups == groups, "USB boot dependency list changed")
+    current = {f.relative_to(tree):sha(f) for f in usb}
+    previous = {f.relative_to(historical):sha(f) for f in ref_usb}
+    need(set(previous) == set(current), "USB boot module set changed")
     return dict(assembled=table(stage), prefix_margin=kit["KERNEL_PREFIX"]-len(image),
+                resident=resident, resident_margin=pack["ROOTFS1_RAM"]-0x8000-resident,
                 kernel_slot_margin=0x200000-len(image), rootfs1_margin=pack["ROOTFS1_SLOT"]-
                 (stage/"initramfs.cpio.gz").stat().st_size, usb_root_extras=len(usb_extra),
-                usb_extra_raw_bytes=sum(f.stat().st_size for f in usb_extra), usb_groups=groups)
+                usb_extra_raw_bytes=sum(f.stat().st_size for f in usb_extra), usb_groups=groups,
+                usb_module_count=len(usb),
+                usb_changed_modules=sorted(str(p) for p in previous if previous[p] != current[p]))
 
 
 def inspect_p1():
@@ -217,10 +229,26 @@ def inspect_p1():
     def field(name):
         return int(re.search("^"+name+r":\s+(\d+)", stats, re.M)[1])
     manifest = run("debugfs", "-R", "cat /usr/share/revival/samba-cesa/SHA256SUMS", p1)
-    matched = [x.split()[0] for x in manifest.splitlines() if x.endswith(f"  lib/modules/{RELEASE}/{TRANSPORT}")]
-    need(len(matched) == 1, "CESA transport not packaged in r4")
+    checked = {}
+    for line in manifest.splitlines():
+        match = re.fullmatch(r"([0-9a-f]{64})  ((?:usr|lib)/[a-zA-Z0-9_./-]+)", line)
+        need(match and ".." not in match[2] and match[2] not in checked, "CESA manifest entry")
+        data = sp.check_output(["debugfs", "-R", "cat /"+match[2], p1], stderr=sp.DEVNULL)
+        need(data and hashlib.sha256(data).hexdigest() == match[1], "CESA readback "+match[2])
+        checked[match[2]] = match[1]
+    target = f"lib/modules/{RELEASE}/{TRANSPORT}"
+    need(target in checked, "CESA transport not packaged in r4")
     return dict(free_blocks=field("Free blocks"), budget=field("Free blocks")-field("Reserved block count"),
-                block=field("Block size"), inodes=field("Free inodes"), transport=matched[0])
+                block=field("Block size"), inodes=field("Free inodes"), transport=checked[target],
+                cesa_manifest=checked)
+
+
+def transport(path):
+    fields = ("vermagic", "name", "depends", "intree")
+    meta = {k: run("modinfo", "-F", k, path) for k in fields}
+    need(meta["name"] == "algif_skcipher" and meta["depends"] == "af_alg" and
+         meta["vermagic"] == RELEASE+" ARMv5 p2v8", "transport identity")
+    return dict(describe(path), **meta)
 
 
 def review(work):
@@ -234,6 +262,23 @@ def review(work):
         files = row["modules"]
         need(set(files) == set(rows["REF"]["modules"]), "tree composition changed")
         row["transport_matches_r4"] = files[TRANSPORT]["sha256"] == p1["transport"]
+        if name != "REF":
+            extra = work/("stage-"+name)/"lib/modules"/RELEASE/TRANSPORT
+            ext = work/("ext-"+name)
+            row["transport"] = transport(extra)
+            row["external_trial"] = transport(ext/"portable.ko")
+            row["intree_trial"] = transport(ext/"intree.ko")
+            for f in ("stripped.ko", "portable.ko", "intree.ko"):
+                need(sha(ext/f) != p1["transport"], "unexpected historical identity")
+            full = work/("full-"+name)/"lib/modules"/RELEASE
+            all_modules = modules(full, work/name)
+            extras = {"kernel/crypto/sha256_generic.ko", "kernel/lib/crypto/libsha256.ko"}
+            need(set(all_modules) == set(row["abi"]) | extras, "unexpected full module set")
+            need(all(all_modules[k] == m and sha(full/k) == files[k]["sha256"]
+                     for k, m in row["abi"].items()), "staging changed required modules")
+            row["full_only"] = {k:dict(describe(full/k), **all_modules[k]) for k in extras}
+            row["full_tree"] = table(full)
+            need(row["transport_matches_r4"], "CESA manifest would reject transport")
         n = p1["block"]
         row["module_bytes"] = sum(x["bytes"] for x in files.values())
         row["file_blocks"] = sum((x["bytes"] + n - 1)//n for x in files.values())

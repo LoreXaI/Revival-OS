@@ -11,6 +11,10 @@ def load(path):
     return json.loads(path.read_text())
 
 
+def check_tree(actual, profile):
+    need(actual == profile["modules"], "staged modules differ from profile")
+
+
 def verify(work, expected):
     for name in ("inputs", "compare", "REF", "OFF", "ON"):
         rel = name+".json"
@@ -23,10 +27,11 @@ def verify(work, expected):
             need(describe(out/output) == pinned, name+" "+output)
         if name != "REF":
             need(table(out/"rescue") == row["boot"]["assembled"], name+" boot files")
+            need(table(work/("full-"+name)/"lib/modules"/RELEASE) == row["full_tree"], name+" full tree")
         root = out/"modroot" if name == "REF" else work/("stage-"+name)
         tree = root/"lib/modules"/RELEASE
         need(not any(f.is_symlink() for f in tree.rglob("*")), "unexpected link")
-        need(table(tree) == row["modules"], name+" staged modules")
+        check_tree(table(tree), row)
         print(name, "verified", len(row["modules"]), "files in module tree")
     off, on = [load(expected/(x+".json")) for x in ("OFF","ON")]
     path = "kernel/crypto/async_tx/async_tx.ko"
@@ -34,6 +39,14 @@ def verify(work, expected):
          "expected identical vermagic but different async_tx modules")
     need(off["output"]["arch/arm/boot/zImage"] != on["output"]["arch/arm/boot/zImage"],
          "expected different kernels")
+    # A mixed inventory is enough to test rejection. Never write into a tree.
+    for wanted, other in ((off, on), (on, off)):
+        try:
+            check_tree(wanted["modules"] | {path:other["modules"][path]}, wanted)
+        except ValueError:
+            continue
+        raise ValueError("accepted mixed module manifest")
+    print("Both mixed inventories rejected despite matching vermagic")
 
 
 if __name__ == "__main__":
