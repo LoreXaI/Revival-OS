@@ -1,6 +1,6 @@
 # MEM-01 · Riciclo RX su Kirkwood
 
-**Decisione dopo M1.** Mantenere C2 64/64/64 come riferimento e provare per prima l'allocazione NAPI a geometria invariata, se B apre un banco dedicato. Nessun Page Pool a pagina intera ha superato i limiti in tutte le tracce confrontabili di una singola famiglia. Il risultato è condizionato ai vincoli pubblicati prima della prova. Nessuna promozione di driver e nessun caricamento fisico.
+**Decisione dopo M1.** Mantenere C2 64/64/64 come riferimento e provare per prima l'allocazione NAPI a geometria invariata, se B apre un banco dedicato. Nessun Page Pool a pagina intera ha superato i limiti in tutte le tracce confrontabili della campagna. Il risultato è condizionato ai vincoli pubblicati prima della prova. Nessuna promozione di driver e nessun caricamento fisico.
 
 [Protocollo M1](PROTOCOL.md) · [Origine e schema](ORIGINS.md) · [R1 e costi](R1.md) · [Audit del driver](driver/README.md) · [Modello](model/README.md) · [Storage](storage/README.md) · [Estensione ibrida](HYBRID.md) · [Piano per B](LAB.md) · [Riproduzione](REPLAY.md)
 
