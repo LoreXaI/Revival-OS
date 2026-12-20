@@ -62,3 +62,13 @@ python3 -B account.py --mode stock --log "$private/control.csv" --get 16777216 1
 [account.py](account.py) accetta una sola sessione con un solo worker nuovo e il multinsieme previsto di READ completi. Campi `model` calcolati per i due percorsi ideali, `first` e `sum_cpu_ns_minflt` misurati nella singola traccia. Rifiutare i confronti con `busy`, `fork`, `unavailable`, errore, contatori mancanti, copertura incoerente o cambio di worker. Un duplicato che sostituisce una risposta della stessa dimensione non è distinguibile con la sola distribuzione. Gli errori e le finestre incomplete devono restare nel denominatore dell'affidabilità. I dati grezzi restano privati.
 
 Per i confronti puliti riavviare ciascun profilo `clean` e verificare assenza delle sonde. Controllare nuova sessione, massimo 120 KiB e digest. Ripetere i controlli diagnostici prima e dopo. A fine prova attendere terminazione del supervisore, controllare il rilascio dei figli e lo stato dei servizi ordinari. Eliminare soltanto helper, log, fixture e credenziali creati nella propria area dopo averne riconfermato identità e proprietà. Applicare stop e recupero del banco anche in presenza di fallimenti della diagnosi.
+
+## Impronte e risultati del controllo offline
+
+[Dieci SHA-256 ARM](arm.sha256) riprodotti su due directory di output nuove con GCC ARM 13.3.0. Il manifest ha SHA-256 `4360e2ef975e546f879af890eb84fc452e0c65c247a2a516ede28159641ca8b0`. La verifica richiede uguaglianza byte per byte del manifest. Su ogni file impiegato nel laboratorio ricontrollare l'impronta dopo la preparazione. Il file `p1.arm.so` va verificato nell'area privata anche dopo il cambio del nome in `p1.so`.
+
+```sh
+(cd "$O" && sha256sum -c arm.sha256)
+```
+
+Doppio replay riuscito per ciclo vita host e ARM, sedici risposte per ciascuna combinazione log e modo, conteggi ed esclusioni. [Profili e guardiani](check-guard.py) verificati su otto alberi sintetici con controlli negativi. Gli otto supervisori sono compilati senza esecuzione sul NAS. L'helper ha dato esito 0 su host e 7 su QEMU ARM926. La modalità di sola segnalazione della differenza è del test sintetico di ciclo vita in emulazione. L'helper rifiuta sempre la condizione con uscita 7. Restano da verificare l'esecuzione nativa, l'ambiente del worker e le quattro combinazioni nel listener isolato.
