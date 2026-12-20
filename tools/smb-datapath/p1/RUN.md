@@ -72,3 +72,19 @@ Per i confronti puliti riavviare ciascun profilo `clean` e verificare assenza de
 ```
 
 Doppio replay riuscito per ciclo vita host e ARM, sedici risposte per ciascuna combinazione log e modo, conteggi ed esclusioni. [Profili e guardiani](check-guard.py) verificati su otto alberi sintetici con controlli negativi. Gli otto supervisori sono compilati senza esecuzione sul NAS. L'helper ha dato esito 0 su host e 7 su QEMU ARM926. La modalità di sola segnalazione della differenza è del test sintetico di ciclo vita in emulazione. L'helper rifiuta sempre la condizione con uscita 7. Restano da verificare l'esecuzione nativa, l'ambiente del worker e le quattro combinazioni nel listener isolato.
+
+## Esportazione additiva
+
+[export.py](export.py) legge soltanto archivi di laboratorio chiusi. Nessun accesso al banco. Utilizza `sim06-smb-v1` con estensioni locali, `fit_allowed=false` e `timing_eligible=false`. Aggiungere una cartella nuova per ogni lotto. Esempio nella cartella di questo file.
+
+```sh
+python3 -B -m unittest test_export
+python3 -B export.py "$target" --create closure-p1-proof-1 --source "$closed"
+python3 -B export.py "$target"
+```
+
+Gli identificatori sono `closure-p1-proof-1`…`4` e `closure-p1-end-1`…`4` per i GET singoli iniziali e finali. Ciascuna serie diagnostica usa, in ordine, software stock, software reuse, AF_ALG reuse e AF_ALG stock. Ogni GET ha un nuovo scope. I blocchi `closure-p1-fixed-1` e `closure-p1-fixed-2` hanno tre GET da 16 MiB per finestra a +2, +22 e +42 s con NFS offerto a 8 MiB/s. Il secondo inverte i due ordini a provider fisso. `closure-p1-pace` riprende il primo ordine con 29 GET da una risposta a intervalli di due secondi. Nessun lotto è dato per eseguito dalla sola presenza del piano.
+
+- Il manifest contiene l'esito nativo, l'intervallo in cui l'helper è stato eseguito, le impronte delle build verificate, delle fonti e degli export. Un controllo nativo fallito prima del primo GET resta un record di preflight interrotto. Confrontare `planned_windows`, `records` e `successful_windows`. Ogni tentativo incompleto conserva un esito separato, inclusi i file di telemetria mancanti. Non imputare valori alle prove assenti.
+- Il lettore riconcilia la geometria e gli eventi del provider per le diagnosi, insieme a hash del CSV, riusi ed esiti. La sezione `p1.thread` conserva delta di CPU e fault minori per tratto, inclusivo del costo delle sonde interne. Il totale è interno alla chiamata e non è sommabile alla CPU del worker. La contabilità in byte è derivata dal codice per le rotte verificate.
+- A sonde interne spente il provider effettivo e il riuso effettivo rimangono ignoti. `p1.model` mostra i costi condizionati all'applicazione integrale delle rispettive rotte. Controllare le corrispondenze con i profili prima e dopo. Il tempo dei GET riguarda il client, il carico CPU di sistema e quello del worker hanno estremi propri. Il massimo intervallo di progresso contiguo è il massimo entro i singoli GET, esclusi i tempi pianificati fra GET. Nel profilo a una READ l'intervallo interno fra completamenti è assente. RSS e VmHWM agli estremi sono dati per processo. I valori opzionali non disponibili sono omessi dai sottocampi di memoria. Non vengono esportati identificativi dei processi, chiavi dei socket, indirizzi o nomi delle fixture.
