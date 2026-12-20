@@ -86,3 +86,19 @@ dma = cpu_dma_overlap + idle_dma
 `autonomous_ns` misura l’unione di DMA, calcolo CESA e attività dei dischi. `media_port_sum_ns` somma le durate delle singole porte anche quando sono contemporanee. `neither_ns` può includere l’attesa software della memoria. `cpu_queue` separa l’attesa fino alla prima esecuzione e il tempo dopo una prelazione. Le attese di più richieste possono superare il tempo trascorso. Il tempo dei produttori in `transfer_ns` comprende già la coda del bus. Anche `irq_off_ns` è parte del tempo CPU.
 
 Una sentinella di durata zero entra ogni millisecondo nella coda task di ciascun lavoro. `get_probes` considera le sole sentinelle che cadono nelle letture SMB. Le differenze sono calcolate per ID, indice e istante di rilascio, prima dei percentili. Valori positivi indicano maggiore attesa nel primo termine del nome della differenza. Il risultato descrive la disponibilità simulata del core. Non predice la durata dei GET, il throughput del NAS o la politica migliore. Nessuna taratura sulle riserve o sui verbali funzionali r5.
+
+### Dove si forma la coda del bus? · dma-v1
+
+```sh
+E=../../../wiki/docs/testing/evidence/qk01
+python3 -B audit/dma.py "$E/core-v1" --check "$E/dma-v1/results.json"
+```
+
+L’osservatore legge lo stato fra due eventi già previsti. Il controllo confronta le impronte delle tre matrici complete con `core-v1` e ricostruisce i contatori nelle 15 configurazioni con banda finita. I nove controlli istantanei rimangono nel confronto delle impronte. Non è definita una banda fisica per questi controlli.
+
+- **Occupazione.** `busy_by_user_ns` misura gli intervalli di trasferimento concessi sul bus unico. Ethernet raggruppa RX e TX, SATA i due membri. Nel profilo CESA il calcolo e la coda del motore sono separati dalle concessioni DMA. Nel profilo software il traffico dei produttori rimane nella voce `software`. Nessun invio XOR fa parte dello scenario RAID1.
+- **Banda.** `bytes` conta i byte modellati che attraversano il canale, anche per la porzione di un turno che interseca un GET. `effective_MiB_s` divide il volume per il tempo trascorso. Per aggregare GET di durata diversa sommare separatamente byte e durate. `high_ms` conta gli intervalli completi da 1 ms occupati per almeno il 90%, a partire dall'inizio di ciascuna finestra. Il resto finale entra comunque nel volume. Non sono incluse tutte le transazioni DRAM, le scritture differite, i descrittori e il traffico delle cache.
+- **Attese.** Ogni riga di `wait_by_client_server_ns` identifica chi attende, ogni colonna chi detiene il bus. La diagonale conta la coda nella stessa famiglia. `other_user_wait_ns` include anche le interferenze con il software, `other_device_wait_ns` solo quelle fra periferiche diverse. Un intervallo può ritardare diverse richieste. `queued_wall_ns` lo conta una volta sola. Le code a monte del bus, ad esempio un frame dietro il precedente nella stessa direzione, sono escluse.
+- **Lavoro indipendente.** `idle_dma_total_ns` misura l’intersezione fra core inattivo e trasferimenti DMA. `idle_cesa_by_source_ns` ne dettaglia la quota CESA. `contiguous_slots` contiene tre limiti alternativi. Per ogni intervallo continuo L si contano le unità intere di 10, 50 oppure 100 µs che vi entrerebbero, senza sommare le tre alternative. Il calcolo ipotizza lavoro già pronto, senza altri accessi al bus, dipendenze o spese di dispatch. `cpu_and_bus_idle_ns` richiede entrambe le risorse libere, anche quando il disco o il motore stanno ancora lavorando.
+
+`drained` comprende avvio, intervalli fra lavori e drenaggio. `get.pre` e `get.post` ritagliano il medesimo calendario agli estremi delle due letture, prima e durante il check RAID. Per riprodurre le differenze conservare l'allineamento e il profilo di arbitraggio.

@@ -98,11 +98,12 @@ def paired(a, b):
     return stats([b[k] - a[k] for k in a])
 
 
-def simulate(source, mode="none", bandwidth=None, quantum=None, period=1_000_000):
+def simulate(source, mode="none", bandwidth=None, quantum=None, period=1_000_000, *, observe=None):
     frames, events, jobs = source["frames"], source["events"], source["jobs"]
     require(type(period) is int and period > 0, "probe interval")
     m = Shared(bandwidth, quantum)
     clock = m.clock
+    clock.observe = observe
     members = source["members"]
     retired = {}
     storage = clock.storage = bridge.Storage(members, bridge.parameters(), retired, machine=m,
@@ -155,14 +156,15 @@ def simulate(source, mode="none", bandwidth=None, quantum=None, period=1_000_000
                 producers=app, memory=bus, storage=sata, nic=nic), probes, selected
 
 
-def matrix(projection):
+def matrix(projection, *, observers=None):
     variants = [("base", "none", None, None), ("bus", "none", 256, None)]
     for mode in ("software", "cesa"):
         variants += [(mode+"_ideal", mode, None, None), (mode, mode, 256, None),
                      (mode+"_rr", mode, 256, 4096)]
     scenarios, waits, get = {}, {}, {}
     for key, mode, bw, q in variants:
-        scenarios[key], waits[key], get[key] = simulate(projection, mode, bw, q)
+        scenarios[key], waits[key], get[key] = simulate(
+            projection, mode, bw, q, observe=observers.get(key) if observers else None)
     comparisons = {}
     for first, second in [("base", "bus"), ("software_ideal", "software"),
                           ("cesa_ideal", "cesa"), ("software", "cesa"),

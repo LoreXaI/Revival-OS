@@ -52,7 +52,7 @@ def export(packet, outputs, target):
                                       feedback=False, alignments=results))
 
 
-def verify(folder):
+def verify(folder, *, observer_factory=None):
     raw = (folder.parent/"net-v1/geometry.json.gz").read_bytes()
     require(digest(raw) == GEOMETRY, "companion capture")
     original = [dict(t_us=t, direction=d, length=n, service=s)
@@ -68,8 +68,12 @@ def verify(folder):
             placement = core_inputs._place(window, j, alignment, frames)
             jobs.append(dict(j, placement=placement))
         p = dict(base, frames=frames, jobs=jobs, events=events, alignment=alignment)
-        actual = shared.matrix(p)
+        observers = observer_factory(p) if observer_factory else None
+        actual = shared.matrix(p, observers=observers)
         require(compact(actual) == result["alignments"][alignment], "matrix mismatch")
+        if observers:
+            for name, observer in observers.items():
+                observer.check(actual["scenarios"][name])
         print("PASS", alignment, len(frames), "frames", len(events), "member operations",
               len(actual["scenarios"]), "schedules")
 

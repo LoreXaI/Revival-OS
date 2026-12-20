@@ -19,6 +19,7 @@ class Timeline(PhaseClock):
         self.jobs = deque(maxlen=0)
         self.storage = self.memory = self.load = None
         self.pending_detail = dict
+        self.observe = None
         self.wall = Counter()
         self.waits = Counter()
         self.cpu_wait_integral = 0
@@ -29,6 +30,8 @@ class Timeline(PhaseClock):
         dt = t - self.now
         if dt:
             a = self.memory.active if self.memory else None
+            if self.observe is not None:
+                self.observe(self, t)
             # A software memory demand delays its consumer. It is not DMA.
             software = a and a.owner in ("smb", "rtorrent") and self.load.mode == "software"
             dma = bool(a and not software)
