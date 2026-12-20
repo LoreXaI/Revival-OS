@@ -168,6 +168,18 @@ python3 -B "$T/reconcile.py" "$T"/sim06/closure-cs-*-[12]
 python3 -B "$T/pairs.py" "$T"/sim06/closure-cs-*-[12]
 ```
 
+### Conferma separata a NFS libero
+
+Il [blocco supplementare](../../../tools/smb-datapath/closure/sim06/closure-cs-free-confirm/manifest.json) chiude sei finestre integre con 120 campioni dashboard validi, nessun errore e nessun timeout di protocollo. Le sei finestre sono disgiunte dalle 36 primarie e mantengono le stesse regole. La verifica dei settori coincide in tutti i casi. La differenza NFS fra gli estremi O, 1.417 e 1.429 MiB, alza il margine da 6 a 12 MiB.
+
+| Ordine | SMB MiB/s | NFS MiB/s | Totale MiB/s | Quota, pp | Pausa, s | p95, ms | Busy, s | Idle, s |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| CS | +1,149 | −1,883 | −0,734 | +4,73 | −10,500 | +139,5 | −0,54 | +0,05 |
+| SC | +1,453 | −1,350 | +0,103 | +5,75 | −10,500 | +82,1 | −0,09 | 0 |
+| Mediana | +1,301 | −1,617 | −0,316 | +5,24 | −10,500 | +110,8 | −0,315 | +0,025 |
+
+**Il beneficio aggregato rimane inconcludente.** Entrambi gli ordini confermano la perdita NFS oltre margine, 113 e 81 MiB. Il saldo totale di −44,055 MiB in CS e +6,172 MiB in SC ha di nuovo segno opposto. Il valore positivo è inferiore alla deriva dei controlli O e anche alla dimensione di una risposta piena di S. In questa seconda coppia la verifica di S rileva 8 MiB aggiuntivi dopo il taglio. C presenta 368.640 B aggiuntivi in ciascuna coppia. Queste eccedenze restano escluse.
+
 ### Decisione sulla comparativa
 
 **Conservare O con READ massimo a 8 MiB.** La prova S/O conferma un risparmio di copie nel percorso ammesso. La replica a NFS 8 non dimostra un aumento di banda oltre soglia in ogni ordine e sessione. L'interposizione su ABI private resta sperimentale. La riduzione del temporaneo logico va distinta dal picco RSS del servizio.
