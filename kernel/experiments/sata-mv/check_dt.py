@@ -54,7 +54,7 @@ def lcd(work, dtb, config):
     return transform(uart.read_bytes(), dtc, config)
 
 
-def inspect(path):
+def inspect(path, groups=()):
     def get(node, prop, kind="s"):
         return run("fdtget", "-t", kind, path, node, prop, text=True).split()
 
@@ -80,7 +80,11 @@ def inspect(path):
     require(get(sata, "phys", "x") == list(map(handle, phys)) and
             get(sata, "nr-ports", "u") == ["2"], "SATA PHYs")
     props = run("fdtget", "-p", path, sata, text=True).split()
-    require(not any(p.startswith("pinctrl-") for p in props), "SATA pinctrl")
+    if groups:
+        require(get(sata, "pinctrl-names") == ["default"], "SATA state")
+        require(get(sata, "pinctrl-0", "x") == list(map(handle, groups)), "SATA groups")
+    else:
+        require(not any(p.startswith("pinctrl-") for p in props), "SATA pinctrl")
     flash = SOC + "spi@10600/m25p128@0"
     partitions = []
     for name in run("fdtget", "-l", path, flash, text=True).split():
