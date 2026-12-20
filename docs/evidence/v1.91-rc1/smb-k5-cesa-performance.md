@@ -40,3 +40,15 @@ Il lotto di ripresa ha completato le ultime otto finestre con NFS assente o limi
 | CPU dei figli osservati del servizio, ms | 22.860 → 18.870 | 19.010 → 15.320 |
 
 Con NFS limitato la velocità SMB aumenta in tutte le coppie, da +1,863 a +2,291 MiB/s. La variazione del p95 dashboard va da −0,235 a +0,377 s. Il p99 è il massimo di 20 campioni di ciascuna finestra. I tick della finestra software della prima coppia NFS limitato eccedono di 15 ms l'intervallo stimato e restano grezzi. I tempi dei figli osservati hanno una copertura adiacente registrata per processo e il loro costo non si somma alla CPU di sistema.
+
+## NFS libero
+
+Il terzo lotto ha completato il piano dopo l'arresto della prima sessione. Il termine previsto è stato raggiunto senza timeout SMB in tre bracci CESA a 120 KiB e due bracci software a 120 KiB. Un braccio software a 120 KiB e i tre controlli software a 128 KiB sono terminati con timeout SMB e prefisso verificato. Il tempo dei timeout è distinto dalla durata programmata di 60 s. NFS ha continuato a trasferire dati fino al termine previsto. [Dati e stati di tutte le finestre](smb-server-data/k5-cesa/same-read-03.tsv)
+
+| Coppia | SMB software → CESA, MiB/s | NFS software → CESA, MiB/s | Pausa massima file SMB, s |
+|---|---:|---:|---:|
+| 1 | 1,074 → 2,281 | 21,633 → 21,633 | 8,900 → 1,400 |
+| 2, software in timeout | 0,395 → 2,545 | 27,183 → 23,783 | 8,800 → 0,500 |
+| 3 | 1,063 → 2,484 | 22,767 → 23,367 | 9,300 → 2,000 |
+
+Nelle due coppie complete il p95 della dashboard cresce rispettivamente di 207 e 261 ms. Il braccio software della seconda coppia consegna 24.821.760 B verificati fino al timeout a 29,896 s. Il suo throughput in tabella usa la finestra pianificata. Il vantaggio di CESA a READ invariato si ripete in entrambe le coppie complete. I tre controlli software a 128 KiB hanno consegnato fra 16.384.000 e 55.967.744 B di prefisso prima del timeout. L'esito conferma la dipendenza dal provider in questo banco e documenta la contesa residua con NFS libero.
