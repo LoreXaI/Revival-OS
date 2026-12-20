@@ -175,3 +175,20 @@ Per riprodurre le statistiche del pilota dalla radice usare `python3 -B tools/sm
 Il lettore incrocia gli SHA-256 del runner, del launcher, della DSO e delle due prove diagnostiche fra il manifest P2 diagnostico e ciascuna serie di misure. Il processo richiede il profilo software per entrambi i bracci. La prova del percorso TX vale nei GET diagnostici. Nelle misure a sonde spente gli eventi del provider rimangono assenti. Il lettore conserva gli arresti con il rispettivo stadio quando disponibile. Le finestre senza avanzamento e i timeout rimangono in tabella, esclusi dalle differenze appaiate.
 
 Per il profilo a NFS limitato eseguire `python3 -B tools/smb-datapath/qualification-8m/pairs.py --screen tools/smb-datapath/qualification-8m/sim06/p2-copy-limit-01`. Il confronto usa differenze stream32 meno stock in unità intere sulle coppie complete. Alle derive assolute fra i due controlli P0 si applicano margini minimi di 8 MiB SMB e 6 MiB NFS per finestra da 60 s e 400.000.000 ns per il p95 della dashboard. Il superamento richiede disuguaglianza stretta prima dell'arrotondamento. Il conteggio delle coppie oltre soglia va interpretato insieme a ordine, integrità, progressione e campioni disponibili.
+
+### Revisione tecnica B3 della cadenza con sonda dei siti
+
+Nel [secondo pilota da una coppia](../../../tools/smb-datapath/qualification-8m/sim06/pace-2s-sites-1pair-01/manifest.json) si confermano 29 READ pieni da 120 KiB per braccio. Lo scarto assoluto degli intervalli di submission fra i due bracci ha mediana 12,574 ms e massimo 34,421 ms. Gli istanti di submission relativi alla finestra differiscono in valore assoluto di 9,934 ms in mediana e fino a 39,145 ms. La latenza mediana fra submission e ricezione è 44,439 ms in software e 27,891 ms in AF_ALG.
+
+| Grandezza | Software | AF_ALG |
+|---|---:|---:|
+| NFS, MiB | 475 | 468 |
+| CPU worker, ms | 630 | 390 |
+| CPU thread nelle chiamate, ms | 458,106 | 150,381 |
+| Fault minori worker | 864 | 922 |
+| Fault minori thread nelle chiamate | 814 | 874 |
+| Allocazione iniziale del messaggio | 29 | 29 |
+| Copia dei dati nel temporaneo | 785 | 785 |
+| Chiamata contigua | 0 | 60 |
+
+Il CSV privato e i record esportati concordano per sequenza, tempi, CPU e totali. Le 58 risposte hanno tutte la sorgente completamente residente. In entrambi i bracci, durante la raccolta dei dati nel temporaneo, la residenza sale da 2 a 31 pagine nella prima chiamata e da 4 a 31 nelle altre 28. I delta corrispondono in tutti i casi ai fault del thread durante la copia. La stessa base virtuale torna in 28 confronti su 28 per braccio, senza spostamenti nella crescita. I 60 fault in più del thread con AF_ALG compaiono solo nella prima chiamata contigua. Nessun fault maggiore. Il riuso della base virtuale è compatibile con la perdita di residenza fra GET. Manca l'osservazione dell'istante e della causa di tale perdita.
