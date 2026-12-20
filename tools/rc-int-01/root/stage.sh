@@ -26,6 +26,9 @@ sh "$fs/storage-protection/install-storage-protection.sh" "$stage" "$CC"
 for file in revival-raid-read-only revival-raid-read-write revival-raid-startup revival-supervise; do
     install -Dm755 "$fs/$file" "$stage/usr/sbin/$file"
 done
+# The delayed resume command must ship together with storage-raid-boot.
+test -x "$base/usr/sbin/revival-media"
+install -m755 "$root/apps/media/revival-media" "$stage/usr/sbin/"
 install -m755 "$fs/S38revival-raid-read-write" "$stage/etc/init.d/"
 sh "$root/buildroot/package/revival-lan-observer/render-index.sh" 1 1 "$stage/usr/share/revival-observer/public"
 for file in storage-layout storage-protection; do
