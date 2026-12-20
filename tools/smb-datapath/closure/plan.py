@@ -48,6 +48,7 @@ def plans():
     result = {
         "closure-os-1": block(8, 1, [("OS", "S-O", False), ("SO", "S-O", False)]),
         "closure-os-2": block(8, 2, [("SO", "S-O", False), ("OS", "S-O", False)]),
+        "closure-cs-free-confirm": block(0, 3, [("CS", "C-S", False), ("SC", "C-S", False)]),
         "closure-observed": block(8, 1, [("SO", "S-O", True), ("CS", "C-S", True)]),
         "closure-controls": block(8, 1, [("WC", "C-W", False), ("FW", "W-F", False),
                                         ("CO", "C-O", False), ("OC", "C-O", False),
