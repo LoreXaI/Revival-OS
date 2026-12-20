@@ -18,7 +18,12 @@ CAP, SIZE = 8388608, 16777216
 SIZES = (32,120)
 COMPARE = "closure-h-compare"
 REVERSE = COMPARE+"-reverse"
-SCREENS = (COMPARE,REVERSE)
+RETRY = COMPARE+"-retry"
+SCREENS = (COMPARE,REVERSE,RETRY)
+CLIENT = "05b8a3f871e5748a2a3dcba73cc3ec1e33255a3187922058f15aa4d20737821c"
+RETRY_WRAPPER = "2af1456ece61c5a18d4d1832260d3e60ea4c0246804150c2c1d6bc78e6169f3b"
+OBJECTS = "46f6ea6e6149dfcd0449440a81b9ccb4826cd2375eabeb279951e815c8a6bb5e"
+PACKAGES = "b78a4f5bbcd7e4ad0f2197eca83de4624f757729ac3b3cf4cdcddc1c659113c3"
 PROOF = "closure-h-proof-"
 BUILD = {k:v for v,k in map(str.split,(HERE/"listener.sha256").read_text().splitlines())}
 NATIVE = {k:v for v,k in map(str.split,(HERE/"probe.sha256").read_text().splitlines())}
@@ -33,6 +38,7 @@ def plans():
     result[COMPARE] = [dict(row(k,stage),offer=8,block=1,pair=None,comparison=None,seconds=60,observed=False)
                        for k,stage in ((0,"opening"),(32,"screen"),(120,"screen"),(0,"closing"))]
     result[REVERSE] = [result[COMPARE][j] for j in (0,2,1,3)]
+    result[RETRY] = result[REVERSE]
     return result
 
 
@@ -91,7 +97,7 @@ def sources_for(src,batch,schedule):
     result.update(NATIVE)
     for k,v in zip(SIZES,h["proof_refs"]):
         result[f"H{k}-proof"] = v
-    if batch == REVERSE:
+    if batch in (REVERSE, RETRY):
         link = read(src/"h-reverse.json")
         require(link["runner"] == h["sha256"]["closure_h.py"] and
                 link["wrapper"] == "5d97d0e01e88800735bfccf2ff9c3a7ee135d7a82a3e746c4b3e464f89dd8409",
@@ -99,6 +105,16 @@ def sources_for(src,batch,schedule):
         result["artifact-closure_h_reverse.py"] = link["wrapper"]
         result["h-reverse.json"] = sha((src/"h-reverse.json").read_bytes())
         result.update(link["forward"])
+    if batch == RETRY:
+        retry = read(src/"h-retry.json")
+        require(retry["client"] == CLIENT and retry["runner"] == RETRY_WRAPPER
+                and len(retry["loaded"]) == 82 and sha(encode(retry["loaded"]).rstrip()) == OBJECTS
+                and sha(encode(retry["sha256"]).rstrip()) == PACKAGES
+                and set(retry["prior"]) == {"interrupted","interrupted-cleanup","login","login-cleanup"},
+                "client overlay provenance")
+        result.update({"restore-"+k:v for k,v in (retry["prior"] | retry["sha256"]).items()})
+        result.update({"artifact-smbclient":CLIENT, "artifact-closure_h_retry.py":RETRY_WRAPPER,
+                       "loaded-map":OBJECTS, "h-retry.json":sha((src/"h-retry.json").read_bytes())})
     for name in ("run.json","cleanup.json","close-provenance.json","h-provenance.json"):
         result[name] = sha((src/name).read_bytes())
     return result
@@ -113,7 +129,11 @@ def metadata(batch, rows, sources, windows, tcp):
              probes="TX and wire" if diag else "off",
              uncertainty="client brackets include protocol and observation; no cross-clock conversion" if diag
                          else ("unpaired O H120 H32 O screen; 100 ms file samples; 10 ms ticks"
-                               if batch == REVERSE else "unpaired O H32 H120 O screen; 100 ms file samples; 10 ms ticks"))
+                               if batch in (REVERSE, RETRY) else "unpaired O H32 H120 O screen; 100 ms file samples; 10 ms ticks"))
+    if batch == RETRY:
+        m.update(runtime=dict(client_sha256=CLIENT,overlay_objects=82,packages=6,
+                              observations="local executable mappings during login and GET"),
+                 probes="TX and READ off; local client loader check on")
     return m
 
 
@@ -134,6 +154,14 @@ def create(src,folder,batch):
             else:
                 row,sockets = r.timed(case,batch,i,p)
                 tcp.extend(sockets)
+        if batch == RETRY and (case/"client-runtime.json").is_file():
+            observed = read(case/"client-runtime.json")
+            points = observed["observations"]
+            require(observed["expected"]==82 and len(points)<=2,"loader coverage")
+            row["closure"]["loader"] = [dict(stage=s["stage"],verified=s["verified"],start_ns=s["start_ns"],
+                                                **(x.take(s,"objects check_ns") if s["verified"] else {}))
+                                         for s in points]
+            sources[f"r{i}-client-runtime.json"] = sha((case/"client-runtime.json").read_bytes())
         rows.append(row)
         for name in (*r.BASIC,"native.csv","attempt.json","proof.json"):
             if (case/name).is_file():
@@ -163,7 +191,7 @@ def validate(folder,m,windows,tcp):
             prev, = load(previous)
             ref = read(previous/"manifest.json")["source_sha256"]
             require(prev["status"] == "success" and sources[f"H{k}-proof"] == ref["r1-proof.json"],"proof link")
-        if batch == REVERSE:
+        if batch in (REVERSE, RETRY):
             forward = folder.parent/COMPARE
             primary = load(forward)
             source = read(forward/"manifest.json")["source_sha256"]
@@ -174,6 +202,20 @@ def validate(folder,m,windows,tcp):
                 require(sources[f"forward-r{i}"]==source[f"r{i}-phases.jsonl"],"forward receipt")
             if rows[0].get("start_ns") is not None:
                 require(primary[-1]["end_ns"] <= rows[0]["start_ns"],"forward overlap")
+        if batch == RETRY:
+            stopped, = load(folder.parent/REVERSE)
+            require(stopped["status"]=="interrupted" and stopped["attempt_sha256"]==sources["restore-interrupted"]
+                    and sources["artifact-smbclient"]==CLIENT and sources["artifact-closure_h_retry.py"]==RETRY_WRAPPER
+                    and sources["loaded-map"]==OBJECTS,"prior interruption and runtime")
+            for row in rows:
+                points = row["closure"].get("loader",[])
+                require(all(s["stage"] in ("login","get") and type(s["verified"]) is bool and x.uint(s["start_ns"])
+                            for s in points),"runtime marker")
+                if row["status"]!="interrupted":
+                    require([s["stage"] for s in points]==["login","get"]
+                            and all(s["verified"] and s["objects"]==82 and s["start_ns"]<=s["check_ns"] for s in points)
+                            and points[0]["check_ns"] <= row["start_ns"] <= points[1]["start_ns"]
+                            and points[1]["check_ns"] <= row["end_ns"],"runtime mapping")
         r.validate_plan(batch,rows,list(map(x.decode,tcp.splitlines())),sources,schedule)
         return rows
     row, = rows
