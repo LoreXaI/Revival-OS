@@ -136,6 +136,26 @@ class Snapshots(unittest.TestCase):
             (directory / 'run.json').write_bytes(k.encode(meta))
             self.assertEqual(len(cases.check_run('validation-01', directory)), 4)
 
+    def test_preflight(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            phase = dict(mode='rx', status='preflight_failed', cleanup_verified=True,
+                         stop_reason='endpoint_ssh_exit_255_before_transfer',
+                         start_ns=None, end_ns=None, before=None, after=None,
+                         rx_bytes=None, tx_bytes=None, digest_verified=None)
+            (directory / 'preflight.json').write_bytes(k.encode(phase))
+            sample = dict(sample=1, host_send_s=1, client_s=2, ignored='private')
+            (directory / 'health.json').write_bytes(k.encode(dict(rows=[sample], rc=0)))
+            (directory / 'irq-guard.json').write_bytes(k.encode([dict(sample, irq=10)]))
+            data = k.physical([k5_rx.preflight(directory)])
+            self.assertNotIn(b'private', k.encode(data))
+            row = data['windows'][0]
+            self.assertEqual(row['status'], 'precondition_failed')
+            self.assertEqual(row['markers'][0]['irq_30'], 10)
+            self.assertEqual(row['missing_reason']['start_ns'], 'not_started')
+            self.assertIsNone(row['application_rx_bytes'])
+            k.write(directory / 'batch', k.bench_manifest('rx-01', k.ETH), data)
+
     def test_ssh(self):
         src = dict(mode='bidir', planned_rx_bytes=10, planned_tx_bytes=10,
                    status='incomplete', start_ns=100, ignored='private',

@@ -49,6 +49,27 @@ def transfer(src, samples, stop=None):
     return row
 
 
+def preflight(source):
+    phase = k5_cases.metadata(source / 'preflight.json')
+    k.check(phase['mode'] == 'rx' and phase['status'] == 'preflight_failed'
+            and phase['stop_reason'] == 'endpoint_ssh_exit_255_before_transfer'
+            and phase['cleanup_verified'] is True
+            and all(phase[key] is None for key in ('before', 'after', 'start_ns', 'end_ns',
+                                                   'rx_bytes', 'tx_bytes', 'digest_verified')),
+            'unexpected RX precondition')
+    health = k5_cases.metadata(source / 'health.json')
+    # No global journal order across the two guards. Merge by the host receipt clock.
+    events = [dict(e, marker='guard-irq') for e in k5_cases.metadata(source / 'irq-guard.json')]
+    events.extend(dict(e, marker='guard-health') for e in health['rows'])
+    events.sort(key=lambda e: e['client_s'])
+    events.extend(k5_cases.lines(source / 'events.jsonl'))
+    events.append(dict(marker='watcher-closed', rc=health['rc']))
+    return dict(series=k.SESSIONS['rx-01'], window=0, pair_id='p4-0', replica=0,
+                status='precondition_failed', stop_reason=phase['stop_reason'], acquired=True,
+                application_protocol='ssh', direction='rx', tcp={}, rx_usec=250, tx_usec=0,
+                snapshots=k5_snapshots.observed(phase, events, {}))
+
+
 def records(source, stops):
     samples = [e for e in k5_cases.lines(source / 'events.jsonl')
                if e['marker'] == 'ethernet-endpoint']
@@ -69,12 +90,13 @@ def main():
     parser.add_argument('source', type=Path)
     parser.add_argument('destination', type=Path)
     parser.add_argument('--ethernet-sha', required=True)
+    parser.add_argument('--preflight', type=Path, required=True)
     parser.add_argument('--stop', nargs=2, action='append', metavar=('MODE', 'REASON'), default=[])
     args = parser.parse_args()
     stops = k.unique(args.stop)
     k.check(set(stops.values()) <= set(k.STOPS), 'unknown stop reason')
     k.write(args.destination, k.bench_manifest('rx-01', args.ethernet_sha),
-            k.physical(records(args.source, stops)))
+            k.physical([preflight(args.preflight), *records(args.source, stops)]))
 
 
 if __name__ == '__main__':

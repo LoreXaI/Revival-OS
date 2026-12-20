@@ -246,7 +246,7 @@ REPLICA = '385e6992809360cf0baa6ccb1cc362e591700e56e594c24b975a8f876b5a8fc3'
 RUNNERS = {
     'pause-01': PAUSE, 'pause-02': PAUSE,
     'threshold-01': 'ffe39ffb3e09e1a007ee050fa8a68769bd0f0859d3fbe8422c4ba456bdf12a4a',
-    'rx-01': '6ecd0fba74f64c014bf4293e82bee5a11776b54c5d4fc470f0e6d5cf12047550',
+    'rx-01': 'ae141d51e4a75d760dfe551a02967e5e6ce646f3334e493a86ffdb205693c9ed',
     'threshold-replicate-01': REPLICA, 'validation-01': REPLICA,
 }
 SESSIONS = {'pause-01': 1, 'pause-02': 1, 'threshold-01': 2,
@@ -262,6 +262,7 @@ STOPS = {
     'missing_telemetry': 'missing_telemetry', 'guard_stop': 'guard_stop',
     'precondition_failed': 'precondition_failed', 'incomplete': 'incomplete',
     'cause_unavailable': 'incomplete',
+    'endpoint_ssh_exit_255_before_transfer': 'precondition_failed',
     'process_failure': 'error', 'heartbeat_expired': 'guard_stop',
     'irq_limit': 'guard_stop', 'unhandled_changed': 'guard_stop',
 }
@@ -276,6 +277,7 @@ def bench_manifest(batch, source_sha):
     if batch == 'rx-01':
         del m['percentile_method']
         m.update(application_protocol='ssh', ethernet_sha=source_sha,
+                 preflight_runner_sha256='6ecd0fba74f64c014bf4293e82bee5a11776b54c5d4fc470f0e6d5cf12047550',
                  dashboard_summary='median_and_maximum')
     else:
         m.update(samba_sha=source_sha)
@@ -364,6 +366,10 @@ def window(ref, src, synthetic=False):
         row['missing_reason'].update(dict.fromkeys(SSH_ABSENT, 'not_applicable'))
         row['missing_reason'].update(dict.fromkeys(
             ('percentile_method', 'dashboard_p95_ns', 'dashboard_p99_ns'), 'short_window'))
+        if row['status'] == 'precondition_failed':
+            for field in ('start_ns', 'end_ns', 'coverage_ns', 'useful_ns', 'application_rx_bytes',
+                          'application_tx_bytes', 'integrity', 'transfer_ns'):
+                row['missing_reason'][field] = 'not_started'
     return row
 
 
@@ -431,7 +437,8 @@ def fields(row, fixed, numeric):
             check(type(row[key]) is bool, 'expected a boolean')
     allowed = {'not_measured', 'no_per_pdu_attribution', 'uncapped', 'no_pair', 'ambiguous',
                'socket_replaced', 'counter_regression', 'missing_tcp_counters',
-               'ticks_exceed_interval', 'no_worker_coverage', 'not_applicable', 'short_window'}
+               'ticks_exceed_interval', 'no_worker_coverage', 'not_applicable', 'short_window',
+               'not_started'}
     missing = {key for key, value in row.items() if value is None and key != 'stop_reason'}
     check(set(row['missing_reason']) == missing
           and set(row['missing_reason'].values()) <= allowed, 'invalid missing reason')

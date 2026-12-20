@@ -26,6 +26,17 @@ I tre GET supplementari da 16 MiB sono distinti dalle misure temporizzate. Il co
 
 Le quattro repliche da 60 secondi sono distinte dalla prima esplorazione e dalla riserva prospettica. Due coppie 120 e 128 KiB in ordine inverso, otto coppie TCP e 80 risposte dashboard valide. Cache iniziale fredda. Il contatore netdev `tx_bytes` diminuisce in `r5-1` e `r5-4`. La [verifica indipendente degli estremi](https://github.com/LoreXaI/Revival-OS/blob/5a8ebd66f9b23cf487c33c128cbf4c6cab9c24cd/tools/kirkwood-sim/adapters/k5_snapshots.py) conferma l'assenza di sovrapposizioni sui tre intervalli registrati e la corrispondenza dei delta pubblicati.
 
+## Copertura RX su SSH
+
+Il [pacchetto rx-01](rx-01/manifest.json), collegato al [rapporto Ethernet](https://github.com/LoreXaI/Revival-OS/blob/4105cd7632e522b191b0a221b08f44cb7ad84cf6/docs/evidence/v1.91-rc1/kernel-k5-rx-ssh.md), conserva tre righe per due trasferimenti verificati. Il primo tentativo `r4-0` si è interrotto prima del trasferimento per uscita 255 della lettura SSH. Sono conservati i due campioni IRQ e il campione di salute, ordinati per ricezione sul client e seguiti dai marcatori di chiusura. Gli estremi applicativi sono ignoti e i byte trasferiti non sono stimati. Il manifest distingue lo script di quel tentativo da quello usato per il rilancio.
+
+| Prova | MiB verso il NAS | MiB dal NAS | RX elaborati | Refill riusciti | Scarti MAC | Campioni dashboard | Mediana e massimo, ms |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| RX | 64 | 0 | 48.605 | 48.605 | 14 | 9 | 1.086,83 e 1.306,15 |
+| Bidirezionale | 64 | 64 | 56.618 | 56.618 | 6 | 12 | 1.201,01 e 1.726,47 |
+
+Nessun incremento di overrun o refill falliti. L'uguaglianza dei conteggi di RX e refill tra gli estremi non misura eventuali deficit transitori. La durata del campionamento non consente di stimare percentili estremi.
+
 ## Fixture ETH-T0
 
 [eth-t0-model-01](eth-t0-model-01/manifest.json) contiene **otto poll inventati**. La fonte è la [fixture del decodificatore](https://github.com/LoreXaI/Revival-OS/blob/35fd328f47e91cc4a025f7d33ac393b4cdebc062/docs/evidence/v1.91-rc1/tools/ethernet/eth-t0/synthetic.jsonl). Escludere questo pacchetto da taratura e stime fisiche. Il riepilogo è la somma degli otto esempi, incluso un poll a budget zero. Il budget 64 della finestra è quello nominale. Il secondo esempio conserva la scrittura dopo un esito negativo di completamento.

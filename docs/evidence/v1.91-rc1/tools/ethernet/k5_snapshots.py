@@ -16,7 +16,7 @@ COUNTERS = {
     'mac_frames': 'good_frames_sent', 'rx_discard': 'rx_discard', 'rx_overrun': 'rx_overrun',
 }
 MARKERS = {'attempt', 'ethernet-endpoint', 'begin', 'end', 'closed', 'irq-watcher-closed',
-           'watcher-closed', 'other'}
+           'watcher-closed', 'guard-irq', 'guard-health', 'other'}
 EXTENSIONS = ('initial', 'markers', 'before', 'after', 'cache_after')
 
 
@@ -77,10 +77,15 @@ def observed(phase, events, case):
         nas_ns = stamp(event.get('nas_s'))
         if event.get('nas_uptime_cs') is not None:
             nas_ns = event['nas_uptime_cs'] * 10**7
+        tags = {}
+        if name in ('guard-irq', 'guard-health'):
+            tags['sample'] = event['sample']
+            if name == 'guard-irq':
+                tags['irq_30'] = event.get('irq')
         markers.append(optional(dict(
             ordinal=index, marker=name if name in MARKERS else 'other',
             client_ns=event.get('client_ns', stamp(event.get('client_s'))), send_ns=stamp(event.get('host_send_s')),
-            nas_ns=nas_ns, rc=event.get('rc'))))
+            nas_ns=nas_ns, rc=event.get('rc'), **tags)))
     initial = optional(dict(
         cold_start=phase.get('cold_start'), warm_verified=phase.get('warm_verified'),
         planned_ns=stamp(case.get('seconds')), cache=cache(phase.get('cache_before'))))
@@ -137,7 +142,12 @@ def validate(w):
     check_cache(initial['cache'])
     check_cache(w['cache_after'])
     for i, event in enumerate(w['markers']):
-        shape(event, ('ordinal', 'marker', 'rc'), ('client_ns', 'nas_ns', 'send_ns'))
+        numeric = ['client_ns', 'nas_ns', 'send_ns']
+        if event['marker'] in ('guard-irq', 'guard-health'):
+            numeric.append('sample')
+            if event['marker'] == 'guard-irq':
+                numeric.append('irq_30')
+        shape(event, ('ordinal', 'marker', 'rc'), numeric)
         require(event['ordinal'] == i and event['marker'] in MARKERS)
         require(event['rc'] is None or type(event['rc']) is int)
         if None not in (event['client_ns'], event['send_ns']):
