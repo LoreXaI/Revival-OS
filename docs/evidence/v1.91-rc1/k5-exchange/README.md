@@ -22,6 +22,10 @@ Tre finestre SMB esclusive e tre miste con NFS libero, tutte a cache fredda. Son
 
 I tre GET supplementari da 16 MiB sono distinti dalle misure temporizzate. Il confronto con la riduzione Samba conferma istogrammi e residui. Sottraendo 80 B per messaggio si ricostruiscono esattamente i byte verificati in ciascun GET. Le dimensioni osservate lasciano aperta l'identità del provider. SHA-256 della riduzione degli istogrammi `3984afb80a9e71a8721044f108551a5aca7e9619494e03e77ef42d9d98317ca5`.
 
+[threshold-replicate-01](threshold-replicate-01/manifest.json) · [Due coppie a NFS libero](https://github.com/LoreXaI/Revival-OS/blob/5fc315f0f9c0e619e512fcfbd22941d65b9c92d3/docs/evidence/v1.91-rc1/smb-k5-physical.md) · [Dati per caso](https://github.com/LoreXaI/Revival-OS/blob/5fc315f0f9c0e619e512fcfbd22941d65b9c92d3/docs/evidence/v1.91-rc1/smb-server-data/k5-physical/threshold-replicate.tsv)
+
+Le quattro repliche da 60 secondi sono distinte dalla prima esplorazione e dalla riserva prospettica. Due coppie 120 e 128 KiB in ordine inverso, otto coppie TCP e 80 risposte dashboard valide. Cache iniziale fredda. Il contatore netdev `tx_bytes` diminuisce in `r5-1` e `r5-4`. La [verifica indipendente degli estremi](https://github.com/LoreXaI/Revival-OS/blob/5a8ebd66f9b23cf487c33c128cbf4c6cab9c24cd/tools/kirkwood-sim/adapters/k5_snapshots.py) conferma l'assenza di sovrapposizioni sui tre intervalli registrati e la corrispondenza dei delta pubblicati.
+
 ## Fixture ETH-T0
 
 [eth-t0-model-01](eth-t0-model-01/manifest.json) contiene **otto poll inventati**. La fonte è la [fixture del decodificatore](https://github.com/LoreXaI/Revival-OS/blob/35fd328f47e91cc4a025f7d33ac393b4cdebc062/docs/evidence/v1.91-rc1/tools/ethernet/eth-t0/synthetic.jsonl). Escludere questo pacchetto da taratura e stime fisiche. Il riepilogo è la somma degli otto esempi, incluso un poll a budget zero. Il budget 64 della finestra è quello nominale. Il secondo esempio conserva la scrittura dopo un esito negativo di completamento.
