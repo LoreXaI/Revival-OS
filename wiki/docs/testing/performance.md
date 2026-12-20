@@ -107,6 +107,12 @@ A READ fisso di 120 KiB i GET diagnostici hanno confermato Nettle con il seletto
 
 A parità di 48 MiB SMB verificati per finestra, CESA ha ridotto la CPU mediana del worker da 146,9 a 64,4 ms/MiB. NFS ha mantenuto la stessa offerta, con 1–6 MiB effettivi in meno nei bracci CESA. Con NFS libero, tutti e tre i bracci CESA a 120 KiB hanno raggiunto il termine previsto. Il banco ha registrato un timeout software a 120 KiB e tre a 128 KiB. [Matrice, confronto a pari byte e diagnostica GnuTLS](https://github.com/LoreXaI/Revival-OS/blob/experimental/smb-datapath/docs/evidence/v1.91-rc1/smb-k5-cesa-performance.md)
 
+### CESA incrementale sul listener sperimentale r4
+
+Sul TS-419P+ con RAID1 inattivo e SMB 3.1.1 cifrato, il prototipo H mantiene READ da 8 MiB e usa lotti interni da 32 o 120 KiB. Due GET integri da 16 MiB hanno confermato il percorso Marvell sulle quattro risposte dati. Con NFS offerto a 8 MiB/s e sonde interne spente, SMB ha raggiunto **5,07 e 6,13 MiB/s** contro 2,13 in entrambi i controlli stock. NFS ha mantenuto 7,95 MiB/s. La prima conferma in ordine inverso si è fermata al login del controllo stock prima di qualunque GET. [Finestre e interruzioni con unità e digest, TSV locale](smb-h-r4.tsv)
+
+Nel confronto a 120 KiB per READ, il riuso P1 ha ridotto i fault diagnostici. A parità di 48 MiB software il worker ha consumato 7,10 s di CPU contro 6,97 s e ha registrato 711 fault minori in più. Il beneficio netto resta da dimostrare. Il massimo READ ridotto ha inoltre penalizzato NFS libero nel confronto separato con stream32. Il compromesso fra servizi è rinviato a SCHED-01. **Il servizio ordinario conserva il profilo stock a 8 MiB.** [Metodo, vincoli e ripristino](https://github.com/LoreXaI/Revival-OS/blob/experimental/smb-datapath/docs/evidence/v1.91-rc1/smb-closure-results.md)
+
 ### Qualifica storage e livelli RAID
 
 La qualificazione funzionale usa dischi virtuali in ARM926 per le geometrie previste dal catalogo Revival. Le misure fisiche di concorrenza, latenza e comportamento dei dischi riguardano il RAID1 a due membri del TS-419P+. Linux MD consente di studiare separatamente velocità e profondità della sincronizzazione. La campagna confronta configurazioni prima di proporre impostazioni per la candidata. [Piano e perimetro di qualifica](https://github.com/LoreXaI/Revival-OS/blob/candidate/1.91/docs/evidence/v1.91-rc1/storage-concurrency-plan.md)

@@ -78,3 +78,15 @@ Il blocco di conferma `closure-h-compare-reverse` mantiene l'offerta NFS a 8 MiB
 T=tools/smb-datapath/closure
 python3 -B "$T/native-abi/report.py" "$T"/sim06/closure-h-compare*
 ```
+
+## Copia consultabile offline
+
+La [tabella TSV della wiki](../../../../wiki/docs/testing/smb-h-r4.tsv) deriva dai lotti H, incluso il tentativo interrotto. Si rigenera dai manifest, dalle finestre e dai delta TCP anonimi inclusi in Git. Ogni riga conserva l'identificativo della sessione, del tentativo e il digest del relativo manifest. I campi vuoti indicano misure assenti o non applicabili. La colonna `unstarted_in_session` riguarda l'intero lotto. Le sonde interne sono spente e il provider effettivo per risposta rimane ignoto. I confronti temporali non includono i GET di attribuzione. Per ricostruire il materiale a monte dei manifest occorre invece l'archivio privato delle sessioni concluse.
+
+```sh
+T=tools/smb-datapath/closure
+python3 -B "$T/native-abi/wiki_tsv.py" | cmp - wiki/docs/testing/smb-h-r4.tsv
+sha256sum wiki/docs/testing/smb-h-r4.tsv
+```
+
+SHA-256 dell'estratto `00f56a25cddc2a5391ec02f4b2127701320b06229f99c083bba85e63e7ff88d4`. La prima sessione completa quattro finestre. Con O a 2,133 MiB/s in apertura e in chiusura, H32 migliora SMB di 2,933 MiB/s e H120 di 4,000. Il primo progresso e la riduzione della pausa massima descrivono aspetti distinti. H32 mostra il primo progresso a 3,00 s e la pausa massima di 4,60 s. Per H120 entrambi i valori sono 3,70 s. I controlli O registrano pause di 10,40 e 9,70 s. I p95 dashboard derivano da 20 campioni validi per finestra. Nel primo blocco di conferma si interrompe il login iniziale di O prima della fase dati. Nessuna osservazione H da questo tentativo.
