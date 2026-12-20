@@ -25,13 +25,20 @@ def parameters(override=None):
 
 class Storage:
     """Open arrivals at relative backend acceptance ticks. No guest completion is scheduled."""
-    def __init__(self, names, prices, retired=None):
+    def __init__(self, names, prices, retired=None, *, machine=None, transfer=None):
         self.retired = retired
         self.prices = prices
-        self.clock = Clock()
-        self.counters = Counter()
-        self.orion = Orion(self.clock, self.counters, prices, {9: self.irq})
-        self.hc = Controller("pcie", 0, 0)
+        self.transfer = transfer
+        self.media_active = 0
+        if machine is None:
+            self.clock = Clock()
+            self.counters = Counter()
+            self.orion = Orion(self.clock, self.counters, prices, {9: self.irq})
+            self.hc = Controller("pcie", 0, 0)
+        else:
+            self.clock, self.counters = machine.clock, machine.stats
+            self.orion, self.hc = machine.orion, machine.sata
+            self.orion.handlers[9] = self.irq
         self.names = names
         self.queues = [deque() for _ in names]
         self.members = [dict(requests=0, bytes=0, flushes=0, fua=0, queue_peak=0,
@@ -71,7 +78,21 @@ class Storage:
                 self.hc.post(port, 0, ident=ident)
                 self.orion.drive(9, bool(self.hc.main & self.hc.hw_mask))
         self.members[port]["hdd_ns"] += ns
-        self.clock.at(self.clock.now + ns, "H0.post", post)
+        # Only the data phase occupies the bus. A write fetches before
+        # media service, a read delivers after it. No DMA for a flush.
+        if self.transfer is None or row["op"] == "flush":
+            self.media(ns, "H0.post", post)
+        elif row["op"] == "write":
+            self.transfer("sata", row["sectors"] * 512, lambda: self.media(ns, "H0.post", post))
+        else:
+            self.media(ns, "H0.post", lambda: self.transfer("sata", row["sectors"] * 512, post))
+
+    def media(self, ns, name, done):
+        self.media_active += 1
+        def finish():
+            self.media_active -= 1
+            done()
+        self.clock.at(self.clock.now + ns, name, finish)
 
     def irq(self):
         # Orion is sole owner of propagation and CPU dispatch, as in core.lab.
@@ -107,7 +128,7 @@ class Storage:
             self.hc.now = self.clock.now // 1000
             self.hc.finish_admin(port)
             self.done(port)
-        self.clock.at(self.clock.now + ns, "H0.fua", finish)
+        self.media(ns, "H0.fua", finish)
 
     def done(self, port):
         q = self.queues[port]
@@ -133,7 +154,11 @@ class Storage:
         while self.clock.events:
             self.clock.run(self.clock.events[0][0], limit=2_000_000)
             require(self.clock.stopped is None, "virtual clock guard")
+        return self.summary(events)
+
+    def summary(self, events):
         self.hc.verify()
+        require(self.media_active == 0, "active media")
         n = len(events)
         require(not self.pending and not any(self.queues) and self.hc.quiet(), "pending storage")
         fua = sum(m["fua"] for m in self.members)
@@ -144,7 +169,7 @@ class Storage:
                     residual=0, bytes=sum(m["bytes"] for m in self.members),
                     by_member=dict(zip(self.names, self.members)), queue_wait_ns=sum(self.waits),
                     p95_ns=percentile(self.latencies), p99_ns=percentile(self.latencies, 99),
-                    max_ns=max(self.latencies), finish_ns=self.end,
+                    max_ns=max(self.latencies, default=None), finish_ns=self.end,
                     cpu_ns=self.clock.now - self.clock.totals["idle"], irq=self.hc.callbacks,
                     irq_off_ns=self.clock.blocked, mmio_reads=self.hc.reads,
                     mmio_writes=self.hc.writes, flushes=self.hc.flushes-fua, fua=fua,

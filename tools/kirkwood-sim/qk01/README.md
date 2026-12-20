@@ -5,6 +5,7 @@
 Solo TS-419P+. Questo ramo aggiunge adattatori al banco ufficiale ARM926 e al simulatore. Linux nel guest decide come distribuire gli I/O. Per ogni membro un backend locale registra le richieste effettivamente ricevute. Il simulatore può sostituire i costi successivi a quel confine. Nessun accesso al NAS, modifica a QEMU o componente diagnostico da installare nel firmware.
 
 La figura rappresenta il profilo originale. Il [percorso di rete](NETWORK.md) opzionale porta anche il client NFS sull'host, associa la geometria Ethernet alle fasi di I/O e riproduce le trame nel modello C2. Il client locale resta il controllo.
+Il [replay su core condiviso](NETWORK.md#contesa-su-un-solo-core--core-v1) distingue CPU, attese e sovrapposizioni fra DMA, motore e dischi a parità di arrivi.
 
 ```text
                    scenario.json → piano risolto, seed e digest

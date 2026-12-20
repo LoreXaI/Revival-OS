@@ -77,6 +77,10 @@ def _run(frames, serialize, counts, sizes):
     # directions may finish in a different order than they were submitted.
     last = max(ns for ns, _, _ in events)
     m = _Capture().run(events, last + 100_000_000)
+    return _mac_summary(m, last, counts, sizes)
+
+
+def _mac_summary(m, last, counts, sizes):
     require(not m.clock.stopped, "incomplete network replay")
     s = m.stats
     result = dict(status=m.status, last_offer_ns=last, holes=m.mac.holes,

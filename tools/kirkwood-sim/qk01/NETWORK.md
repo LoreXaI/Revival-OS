@@ -54,3 +54,35 @@ Il caso locale riusa il client del kernel e `sync`. Il client host usa libnfs e 
 - Ogni calendario MAC gira autonomamente. `--costs` rimane riservato allo storage, il MAC usa `mid`. Non sommare le due occupazioni CPU come se fossero una simulazione con arbitraggio comune. Il guest non riceve risposte simulate. Né H3 né CESA sono eseguiti nel guest. Le ricevute r5 vengono verificate separatamente per il catalogo storico e rimangono escluse dalla taratura.
 
 Per tornare al controllo usare `--network local`. Per disattivare del tutto la sonda omettere entrambi i nuovi flag. Non resta alcun servizio installato sull'host o sulla scheda fisica.
+
+## Contesa su un solo core · core-v1
+
+Dalla cartella `tools/kirkwood-sim/qk01`, con Python 3.11 o successivo, il primo comando usa solo gli allegati del ramo. Il secondo parte dal pacchetto privato con la sua impronta, accetta anche gli altri due avvii di rete e richiede una nuova destinazione.
+
+```sh
+python3 -B audit/contention.py ../../../wiki/docs/testing/evidence/qk01/core-v1
+python3 -B shared.py "$RUN/packet.json" "$OUT"
+```
+
+Per rigenerare il solo estratto del recheck originale usare `audit/contention.py NUOVO --export "$RUN/packet.json" "$OUT"` accanto a `net-v1`. Riusa `geometry.json.gz`. In `members.json.gz` ogni riga NBD contiene ID, membro, operazione, settore, numero di settori, FUA, invio e completamento in ns relativi. I settori appartengono alle immagini sintetiche del guest. La proiezione conserva le richieste dei membri anche fuori dai lavori. Il completamento osservato fissa il limite della cattura e resta separato da quello H0.
+
+### Allineamento e ipotesi
+
+- Il tempo di riferimento parte dal marcatore host di boot. Ogni blocco di trame del lavoro può traslare rigidamente entro i suoi limiti interni. Si provano primo, mediano inferiore e ultimo scostamento compatibile. Lo spazio TX massimo di una trama TCP è stimato in `max(0, length − 54)` byte. Le letture SMB e NFS host devono avere entrambe abbastanza capienza nel proprio intervallo. Il filtro è ottimistico, include eventuali ritrasmissioni e non attribuisce i dati alle singole richieste. Se manca una posizione compatibile il replay si ferma.
+- Tutti i bracci usano SIM-05 C2 e H0 con costi `mid`, un core, un Orion e un canale di memoria. `base` e `bus` isolano NIC e dischi senza lavoro applicativo aggiuntivo, prima con trasferimenti istantanei e poi con 256 MiB/s. Per `software` e `cesa` lo stesso lavoro è ripetuto con bus ideale, FIFO e turni da 4 KiB fra richieste, con cambio turno gratuito. Sono ipotesi di sensibilità. Ogni trasferimento attivo detiene il canale in esclusiva.
+- Ciascuna direzione NIC ha una FIFO illimitata prima del timer e del ring. Una trama richiede un trasferimento e un descrittore ipotetico. Anche una trama poi scartata ha impegnato il bus. Il traffico immesso non dipende dalle risposte del modello. Una diluizione degli arrivi può nascondere saturazione. H0 serializza per porta. DMA prima del servizio del disco in scrittura, dopo in lettura. Flush e barriera FUA occupano il disco senza un secondo trasferimento. I prezzi H0 del supporto restano aggregati e separati dal costo aggiunto del bus.
+- Nel solo intervallo GET si offrono due passaggi per risposta SMB e un passaggio per pezzo del recheck, con avanzamento proporzionale ai byte e una sola unità in volo per produttore e lavoro. Il ritmo dei pezzi è ipotetico. I pezzi residui possono finire oltre il GET. In software il produttore attende i dati prima del calcolo, lasciando disponibile il core. È un limite ottimistico, senza stalli di cache. In CESA il task di invio precede la FIFO condivisa. Una sola operazione possiede il percorso dal trasferimento DMA al termine del calcolo. L’IRQ finale richiede CPU. Il modello non emula il routing CESA o la crittografia. I coefficienti in `core_load.PRICES` sono sintetici.
+
+### Leggere i contatori
+
+`observed` si chiude al più tardo fra fine lavori e completamenti NBD osservati. `pending_at_end` mostra più viste, talvolta sovrapposte, delle operazioni sospese. `total` include il drenaggio. Tutte le durate sono in ns. Il modello riconcilia quattro intervalli disgiunti per ogni tratto del calendario.
+
+```text
+elapsed = cpu_only + device_only + cpu_device_overlap + neither
+cpu_busy = irq + napi + deferred + task
+dma = cpu_dma_overlap + idle_dma
+```
+
+`autonomous_ns` misura l’unione di DMA, calcolo CESA e attività dei dischi. `media_port_sum_ns` somma le durate delle singole porte anche quando sono contemporanee. `neither_ns` può includere l’attesa software della memoria. `cpu_queue` separa l’attesa fino alla prima esecuzione e il tempo dopo una prelazione. Le attese di più richieste possono superare il tempo trascorso. Il tempo dei produttori in `transfer_ns` comprende già la coda del bus. Anche `irq_off_ns` è parte del tempo CPU.
+
+Una sentinella di durata zero entra ogni millisecondo nella coda task di ciascun lavoro. `get_probes` considera le sole sentinelle che cadono nelle letture SMB. Le differenze sono calcolate per ID, indice e istante di rilascio, prima dei percentili. Valori positivi indicano maggiore attesa nel primo termine del nome della differenza. Il risultato descrive la disponibilità simulata del core. Non predice la durata dei GET, il throughput del NAS o la politica migliore. Nessuna taratura sulle riserve o sui verbali funzionali r5.
