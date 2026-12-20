@@ -1,0 +1,330 @@
+{
+  "6.12.119": {
+    "U1-preserve-refill": {
+      "bad_dma_publication": 1,
+      "driver_sha256": "fbb0ff069cc49414ccae3e892b95469066d6fb13bf15165d7e8d99a6b7bbcfbc",
+      "empty_recovered_slots": 128,
+      "invalid_put_calls": 3,
+      "mtu_reopens": [
+        1500,
+        3772,
+        3773,
+        9500,
+        1500
+      ],
+      "partial_recovered_slots": 128,
+      "residual_maps": 128,
+      "retry_after_zero": 0,
+      "stale_work_on_open": 1,
+      "timer_after_failed_open": 1
+    },
+    "U2-zero-budget": {
+      "bad_dma_publication": 1,
+      "driver_sha256": "15edfb3513d4bfe804db3c69eaf0a308130224ae2d55abdfe8813e38ad229aed",
+      "empty_recovered_slots": 0,
+      "invalid_put_calls": 3,
+      "mtu_reopens": [
+        1500,
+        3772,
+        3773,
+        9500,
+        1500
+      ],
+      "partial_recovered_slots": 3,
+      "residual_maps": 128,
+      "retry_after_zero": 1,
+      "stale_work_on_open": 1,
+      "timer_after_failed_open": 1
+    },
+    "U3-defer-timer": {
+      "bad_dma_publication": 1,
+      "driver_sha256": "1599878a7423b34d01e3042dceff102d0c08b5fa9396f68b39692e13d4157011",
+      "empty_recovered_slots": 0,
+      "invalid_put_calls": 3,
+      "mtu_reopens": [
+        1500,
+        3772,
+        3773,
+        9500,
+        1500
+      ],
+      "partial_recovered_slots": 3,
+      "residual_maps": 128,
+      "retry_after_zero": 0,
+      "stale_work_on_open": 1,
+      "timer_after_failed_open": 0
+    },
+    "U4-reopen": {
+      "bad_dma_publication": 1,
+      "driver_sha256": "4127d87337e4ac7e2ee72600ddae8e018b4d566e6b7c36e7ef20fa4f1f82de53",
+      "empty_recovered_slots": 0,
+      "invalid_put_calls": 3,
+      "mtu_reopens": [
+        1500,
+        3772,
+        3773,
+        9500,
+        1500
+      ],
+      "partial_recovered_slots": 3,
+      "residual_maps": 128,
+      "retry_after_zero": 0,
+      "stale_work_on_open": 0,
+      "timer_after_failed_open": 1
+    },
+    "U5-map": {
+      "bad_dma_publication": 0,
+      "driver_sha256": "982b12e3496578e8b430404303ad640ee0bc905d52f2749ec900a46b7025303a",
+      "empty_recovered_slots": 0,
+      "invalid_put_calls": 3,
+      "mtu_reopens": [
+        1500,
+        3772,
+        3773,
+        9500,
+        1500
+      ],
+      "partial_recovered_slots": 3,
+      "residual_maps": 128,
+      "retry_after_zero": 0,
+      "stale_work_on_open": 1,
+      "timer_after_failed_open": 1
+    },
+    "U5-plus-U6": {
+      "bad_dma_publication": 0,
+      "driver_sha256": "dca92e78eaa2079e40f3af1fc87d8dff0468e0289b3af965c5e802a6fc520fed",
+      "empty_recovered_slots": 0,
+      "invalid_put_calls": 3,
+      "mtu_reopens": [
+        1500,
+        3772,
+        3773,
+        9500,
+        1500
+      ],
+      "partial_recovered_slots": 3,
+      "residual_maps": 0,
+      "retry_after_zero": 0,
+      "stale_work_on_open": 1,
+      "timer_after_failed_open": 1
+    },
+    "U7-length": {
+      "bad_dma_publication": 1,
+      "driver_sha256": "c6a63cfa40ff1b6c459fdea0d40bcbb7fa788804b6b4d0e6743e50f50f124117",
+      "empty_recovered_slots": 0,
+      "invalid_put_calls": 0,
+      "mtu_reopens": [
+        1500,
+        3772,
+        3773,
+        9500,
+        1500
+      ],
+      "partial_recovered_slots": 3,
+      "residual_maps": 128,
+      "retry_after_zero": 0,
+      "stale_work_on_open": 1,
+      "timer_after_failed_open": 1
+    },
+    "combined": {
+      "bad_dma_publication": 0,
+      "driver_sha256": "fc8402d43ece08578661cc5e0d3deff53abfdf41778bc094162ccff1dab81a95",
+      "empty_recovered_slots": 128,
+      "invalid_put_calls": 0,
+      "mtu_reopens": [
+        1500,
+        3772,
+        3773,
+        9500,
+        1500
+      ],
+      "partial_recovered_slots": 128,
+      "residual_maps": 0,
+      "retry_after_zero": 1,
+      "stale_work_on_open": 0,
+      "timer_after_failed_open": 0
+    },
+    "stock": {
+      "bad_dma_publication": 1,
+      "driver_sha256": "4342e279b6d1f2013d977bc9ff2423d9b1600cd8eba54c89fd0b28040e28737b",
+      "empty_recovered_slots": 0,
+      "invalid_put_calls": 3,
+      "mtu_reopens": [
+        1500,
+        3772,
+        3773,
+        9500,
+        1500
+      ],
+      "partial_recovered_slots": 3,
+      "residual_maps": 128,
+      "retry_after_zero": 0,
+      "stale_work_on_open": 1,
+      "timer_after_failed_open": 1
+    }
+  },
+  "mainline": {
+    "U1-preserve-refill": {
+      "bad_dma_publication": 1,
+      "driver_sha256": "754edfd4db02dfe3a2d26959c04d16c2eb6941179ef321f9d231123d71b7f61e",
+      "empty_recovered_slots": 128,
+      "invalid_put_calls": 3,
+      "mtu_reopens": [
+        1500,
+        3772,
+        3773,
+        9500,
+        1500
+      ],
+      "partial_recovered_slots": 128,
+      "residual_maps": 128,
+      "retry_after_zero": 0,
+      "stale_work_on_open": 1,
+      "timer_after_failed_open": 1
+    },
+    "U2-zero-budget": {
+      "bad_dma_publication": 1,
+      "driver_sha256": "2d4ac9f67bd56f445515402229527d7b63f1dd14d464113c117fde66adba7666",
+      "empty_recovered_slots": 0,
+      "invalid_put_calls": 3,
+      "mtu_reopens": [
+        1500,
+        3772,
+        3773,
+        9500,
+        1500
+      ],
+      "partial_recovered_slots": 3,
+      "residual_maps": 128,
+      "retry_after_zero": 1,
+      "stale_work_on_open": 1,
+      "timer_after_failed_open": 1
+    },
+    "U3-defer-timer": {
+      "bad_dma_publication": 1,
+      "driver_sha256": "6859b38a939db07cb32233f246a4697d713fc1a4cd469e3537c9013e0141db12",
+      "empty_recovered_slots": 0,
+      "invalid_put_calls": 3,
+      "mtu_reopens": [
+        1500,
+        3772,
+        3773,
+        9500,
+        1500
+      ],
+      "partial_recovered_slots": 3,
+      "residual_maps": 128,
+      "retry_after_zero": 0,
+      "stale_work_on_open": 1,
+      "timer_after_failed_open": 0
+    },
+    "U4-reopen": {
+      "bad_dma_publication": 1,
+      "driver_sha256": "36f1bedbf98b1b8cd45619475490f4c101db47870bdf916ac5a71b33263f0ad6",
+      "empty_recovered_slots": 0,
+      "invalid_put_calls": 3,
+      "mtu_reopens": [
+        1500,
+        3772,
+        3773,
+        9500,
+        1500
+      ],
+      "partial_recovered_slots": 3,
+      "residual_maps": 128,
+      "retry_after_zero": 0,
+      "stale_work_on_open": 0,
+      "timer_after_failed_open": 1
+    },
+    "U5-map": {
+      "bad_dma_publication": 0,
+      "driver_sha256": "79d1575221808a7f6e28d252bd152212e1630284f5535636a6df07b826745704",
+      "empty_recovered_slots": 0,
+      "invalid_put_calls": 3,
+      "mtu_reopens": [
+        1500,
+        3772,
+        3773,
+        9500,
+        1500
+      ],
+      "partial_recovered_slots": 3,
+      "residual_maps": 128,
+      "retry_after_zero": 0,
+      "stale_work_on_open": 1,
+      "timer_after_failed_open": 1
+    },
+    "U5-plus-U6": {
+      "bad_dma_publication": 0,
+      "driver_sha256": "6c41d26b8c0414e25198666f2fd7cc5d345916c0b75fc83bcebe5698a96ccf5c",
+      "empty_recovered_slots": 0,
+      "invalid_put_calls": 3,
+      "mtu_reopens": [
+        1500,
+        3772,
+        3773,
+        9500,
+        1500
+      ],
+      "partial_recovered_slots": 3,
+      "residual_maps": 0,
+      "retry_after_zero": 0,
+      "stale_work_on_open": 1,
+      "timer_after_failed_open": 1
+    },
+    "U7-length": {
+      "bad_dma_publication": 1,
+      "driver_sha256": "332a162be9571a0539a4e1a66516dc96c2137e92b4e78e91c4eeee48c61f5beb",
+      "empty_recovered_slots": 0,
+      "invalid_put_calls": 0,
+      "mtu_reopens": [
+        1500,
+        3772,
+        3773,
+        9500,
+        1500
+      ],
+      "partial_recovered_slots": 3,
+      "residual_maps": 128,
+      "retry_after_zero": 0,
+      "stale_work_on_open": 1,
+      "timer_after_failed_open": 1
+    },
+    "combined": {
+      "bad_dma_publication": 0,
+      "driver_sha256": "4a3d3e5b22b1ae8ea6a28d195e3bb4a2a6437409a8839a5ed4e8421940e07699",
+      "empty_recovered_slots": 128,
+      "invalid_put_calls": 0,
+      "mtu_reopens": [
+        1500,
+        3772,
+        3773,
+        9500,
+        1500
+      ],
+      "partial_recovered_slots": 128,
+      "residual_maps": 0,
+      "retry_after_zero": 1,
+      "stale_work_on_open": 0,
+      "timer_after_failed_open": 0
+    },
+    "stock": {
+      "bad_dma_publication": 1,
+      "driver_sha256": "3568530a2f1c3d6945a3d4ea8e29ddba96952bb96301c607deb745468167e6d4",
+      "empty_recovered_slots": 0,
+      "invalid_put_calls": 3,
+      "mtu_reopens": [
+        1500,
+        3772,
+        3773,
+        9500,
+        1500
+      ],
+      "partial_recovered_slots": 3,
+      "residual_maps": 128,
+      "retry_after_zero": 0,
+      "stale_work_on_open": 1,
+      "timer_after_failed_open": 1
+    }
+  }
+}

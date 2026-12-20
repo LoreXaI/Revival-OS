@@ -1,0 +1,26 @@
+--- a/drivers/net/ethernet/marvell/mv643xx_eth.c
++++ b/drivers/net/ethernet/marvell/mv643xx_eth.c
+@@ -2450,11 +2450,6 @@
+ 		mp->int_mask |= INT_RX_0 << i;
+ 	}
+ 
+-	if (mp->oom) {
+-		mp->rx_oom.expires = jiffies + (HZ / 10);
+-		add_timer(&mp->rx_oom);
+-	}
+-
+ 	for (i = 0; i < mp->txq_count; i++) {
+ 		err = txq_init(mp, i);
+ 		if (err) {
+@@ -2467,6 +2462,11 @@
+ 
+ 	add_timer(&mp->mib_counters_timer);
+ 	port_start(mp);
++
++	if (mp->oom) {
++		mp->rx_oom.expires = jiffies + (HZ / 10);
++		add_timer(&mp->rx_oom);
++	}
+ 
+ 	wrlp(mp, INT_MASK_EXT, INT_EXT_LINK_PHY | INT_EXT_TX);
+ 	wrlp(mp, INT_MASK, mp->int_mask);

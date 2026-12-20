@@ -1,0 +1,188 @@
+--- a/drivers/net/ethernet/marvell/mv643xx_eth.c
++++ b/drivers/net/ethernet/marvell/mv643xx_eth.c
+@@ -334,7 +334,7 @@
+ 	struct rx_desc *rx_desc_area;
+ 	dma_addr_t rx_desc_dma;
+ 	int rx_desc_area_size;
+-	struct sk_buff **rx_skb;
++	void **rx_buf;
+ };
+ 
+ struct tx_queue {
+@@ -514,6 +514,7 @@
+ 		struct rx_desc *rx_desc;
+ 		unsigned int cmd_sts;
+ 		struct sk_buff *skb;
++		void *buf;
+ 		u16 byte_cnt;
+ 
+ 		rx_desc = &rxq->rx_desc_area[rxq->rx_curr_desc];
+@@ -523,15 +524,18 @@
+ 			break;
+ 		rmb();
+ 
+-		skb = rxq->rx_skb[rxq->rx_curr_desc];
+-		rxq->rx_skb[rxq->rx_curr_desc] = NULL;
++		buf = rxq->rx_buf[rxq->rx_curr_desc];
++		rxq->rx_buf[rxq->rx_curr_desc] = NULL;
+ 
+ 		rxq->rx_curr_desc++;
+ 		if (rxq->rx_curr_desc == rxq->rx_ring_size)
+ 			rxq->rx_curr_desc = 0;
+ 
+-		dma_unmap_single(mp->dev->dev.parent, rx_desc->buf_ptr,
+-				 rx_desc->buf_size, DMA_FROM_DEVICE);
++		{
++			dma_unmap_single(mp->dev->dev.parent, rx_desc->buf_ptr,
++					 rx_desc->buf_size, DMA_FROM_DEVICE);
++			skb = buf;
++		}
+ 		rxq->rx_desc_count--;
+ 		rx++;
+ 
+@@ -599,71 +603,65 @@
+ 	return rx;
+ }
+ 
++static struct sk_buff *mem01_get_skb(struct mv643xx_eth_private *mp,
++				     dma_addr_t *dma, int *size)
++{
++	struct device *dev = mp->dev->dev.parent;
++	struct sk_buff *skb;
++
++	skb = netdev_alloc_skb(mp->dev, mp->skb_size);
++	if (skb)
++		skb_reserve(skb, SKB_DMA_REALIGN + 2);
++	if (!skb)
++		return NULL;
++
++	*size = skb_end_pointer(skb) - (skb->data - 2);
++	*dma = dma_map_single(dev, skb->data - 2, *size, DMA_FROM_DEVICE);
++	if (dma_mapping_error(dev, *dma)) {
++		dev_kfree_skb_any(skb);
++		return NULL;
++	}
++	return skb;
++}
++
+ static int rxq_refill(struct rx_queue *rxq, int budget)
+ {
+ 	struct mv643xx_eth_private *mp = rxq_to_mp(rxq);
+-	int refilled;
+-
+-	refilled = 0;
++	int refilled = 0;
++
+ 	while (refilled < budget && rxq->rx_desc_count < rxq->rx_ring_size) {
+-		struct sk_buff *skb;
+-		int rx;
+ 		struct rx_desc *rx_desc;
+-		int size;
+ 		dma_addr_t dma;
+-
+-		skb = netdev_alloc_skb(mp->dev, mp->skb_size);
+-
+-		if (skb == NULL) {
++		void *buf;
++		int rx, size;
++
++		buf = mem01_get_skb(mp, &dma, &size);
++		if (!buf) {
+ 			mp->work_rx_refill |= 1 << rxq->index;
+ 			mp->oom = 1;
+-			goto oom;
+-		}
+-
+-		if (SKB_DMA_REALIGN)
+-			skb_reserve(skb, SKB_DMA_REALIGN);
+-
+-		size = skb_end_pointer(skb) - skb->data;
+-		dma = dma_map_single(mp->dev->dev.parent, skb->data, size,
+-				     DMA_FROM_DEVICE);
+-		if (dma_mapping_error(mp->dev->dev.parent, dma)) {
+-			dev_kfree_skb_any(skb);
+-			mp->work_rx_refill |= 1 << rxq->index;
+-			mp->oom = 1;
+-			goto oom;
++			return refilled;
+ 		}
+ 
+ 		refilled++;
+ 		rxq->rx_desc_count++;
+-
+ 		rx = rxq->rx_used_desc++;
+ 		if (rxq->rx_used_desc == rxq->rx_ring_size)
+ 			rxq->rx_used_desc = 0;
+ 
+ 		rx_desc = rxq->rx_desc_area + rx;
+-
+ 		rx_desc->buf_ptr = dma;
+ 		rx_desc->buf_size = size;
+-		rxq->rx_skb[rx] = skb;
++		rxq->rx_buf[rx] = buf;
+ 		wmb();
+ 		rx_desc->cmd_sts = BUFFER_OWNED_BY_DMA | RX_ENABLE_INTERRUPT;
+ 		wmb();
+-
+-		/*
+-		 * The hardware automatically prepends 2 bytes of
+-		 * dummy data to each received packet, so that the
+-		 * IP header ends up 16-byte aligned.
+-		 */
+-		skb_reserve(skb, 2);
+ 	}
+ 
+ 	if (refilled < budget)
+ 		mp->work_rx_refill &= ~(1 << rxq->index);
+ 
+-oom:
+ 	return refilled;
+ }
+-
+ 
+ /* tx ***********************************************************************/
+ static inline unsigned int has_tiny_unaligned_frags(struct sk_buff *skb)
+@@ -1983,9 +1981,9 @@
+ 	memset(rxq->rx_desc_area, 0, size);
+ 
+ 	rxq->rx_desc_area_size = size;
+-	rxq->rx_skb = kcalloc(rxq->rx_ring_size, sizeof(*rxq->rx_skb),
++	rxq->rx_buf = kcalloc(rxq->rx_ring_size, sizeof(*rxq->rx_buf),
+ 				    GFP_KERNEL);
+-	if (rxq->rx_skb == NULL)
++	if (rxq->rx_buf == NULL)
+ 		goto out_free;
+ 
+ 	rx_desc = rxq->rx_desc_area;
+@@ -2023,13 +2021,15 @@
+ 	rxq_disable(rxq);
+ 
+ 	for (i = 0; i < rxq->rx_ring_size; i++) {
+-		if (rxq->rx_skb[i]) {
++		if (rxq->rx_buf[i]) {
+ 			struct rx_desc *desc = &rxq->rx_desc_area[i];
+ 
+-			dma_unmap_single(mp->dev->dev.parent, desc->buf_ptr,
+-					 desc->buf_size, DMA_FROM_DEVICE);
+-			dev_consume_skb_any(rxq->rx_skb[i]);
+-			rxq->rx_skb[i] = NULL;
++			{
++				dma_unmap_single(mp->dev->dev.parent, desc->buf_ptr,
++						 desc->buf_size, DMA_FROM_DEVICE);
++				dev_consume_skb_any(rxq->rx_buf[i]);
++			}
++			rxq->rx_buf[i] = NULL;
+ 			rxq->rx_desc_count--;
+ 		}
+ 	}
+@@ -2046,8 +2046,8 @@
+ 		dma_free_coherent(mp->dev->dev.parent, rxq->rx_desc_area_size,
+ 				  rxq->rx_desc_area, rxq->rx_desc_dma);
+ 
+-	kfree(rxq->rx_skb);
+-	rxq->rx_skb = NULL;
++	kfree(rxq->rx_buf);
++	rxq->rx_buf = NULL;
+ }
+ 
+ static int txq_init(struct mv643xx_eth_private *mp, int index)

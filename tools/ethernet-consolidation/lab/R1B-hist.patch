@@ -1,0 +1,145 @@
+--- a/drivers/net/ethernet/marvell/mv643xx_eth.c
++++ b/drivers/net/ethernet/marvell/mv643xx_eth.c
+@@ -603,8 +603,86 @@
+ 	return rx;
+ }
+ 
++/* Lab only. One fixed ifindex in init_net. One row per successful refill count. */
++#if defined(CONFIG_SMP) || defined(CONFIG_NETPOLL) || !defined(CONFIG_PREEMPT_NONE)
++#error "refill histogram requires UP PREEMPT_NONE without NETPOLL"
++#endif
++struct refill_bin {
++	u64 calls, open, full, fallback, alloc_fail, map_fail, attempts, full_napi;
++};
++
++static struct refill_bin bins[18];
++static int refill_target;
++static DEFINE_SPINLOCK(refill_lock);
++
++static void count_refill(int ifindex, int n, int budget, int fallback, int error)
++{
++	struct refill_bin *b = &bins[n > 16 ? 17 : n];
++
++	spin_lock_bh(&refill_lock);
++	if (refill_target > 0 && refill_target == ifindex) {
++		b->calls++;
++		b->open += budget == INT_MAX;
++		b->full += n == budget;
++		b->fallback += fallback;
++		b->alloc_fail += error == 1;
++		b->map_fail += error == 2;
++		b->attempts += n + !!error;
++		b->full_napi += n > 0 && n == budget && !fallback && !error;
++	}
++	spin_unlock_bh(&refill_lock);
++}
++
++static int refill_select(const char *val, const struct kernel_param *kp)
++{
++	int n;
++
++	if (kstrtoint(val, 10, &n) || n < 0)
++		return -EINVAL;
++	spin_lock_bh(&refill_lock);
++	if (n > 0 && refill_target) {
++		spin_unlock_bh(&refill_lock);
++		return -EBUSY;
++	}
++	if (n)
++		memset(bins, 0, sizeof(bins));
++	refill_target = n;
++	spin_unlock_bh(&refill_lock);
++	return 0;
++}
++
++static int refill_read(char *buf, const struct kernel_param *kp)
++{
++	static struct refill_bin snapshot[18];
++	int i, len = 0;
++
++	spin_lock_bh(&refill_lock);
++	if (refill_target) {
++		spin_unlock_bh(&refill_lock);
++		return -EBUSY;
++	}
++	memcpy(snapshot, bins, sizeof(snapshot));
++	spin_unlock_bh(&refill_lock);
++	for (i = 0; i < ARRAY_SIZE(snapshot); i++) {
++		const struct refill_bin *b = snapshot + i;
++
++		len += scnprintf(buf + len, PAGE_SIZE - len,
++				 "%d %llu %llu %llu %llu %llu %llu %llu %llu\n",
++				 i, b->calls, b->open, b->full, b->fallback,
++				 b->alloc_fail, b->map_fail, b->attempts, b->full_napi);
++	}
++	return len;
++}
++
++static const struct kernel_param_ops refill_ops = {
++	.set = refill_select,
++	.get = refill_read,
++};
++module_param_cb(refill_hist, &refill_ops, NULL, 0600);
++
+ static struct sk_buff *mem01_get_skb(struct mv643xx_eth_private *mp,
+-				     dma_addr_t *dma, int *size, bool use_napi)
++				     dma_addr_t *dma, int *size, bool use_napi,
++				     int *fallback, int *error)
+ {
+ 	struct device *dev = mp->dev->dev.parent;
+ 	struct sk_buff *skb;
+@@ -614,16 +692,20 @@
+ 		if (skb && SKB_DMA_REALIGN)
+ 			skb_reserve(skb, SKB_DMA_REALIGN);
+ 	} else {
++		(*fallback)++;
+ 		skb = netdev_alloc_skb(mp->dev, mp->skb_size);
+ 		if (skb)
+ 			skb_reserve(skb, SKB_DMA_REALIGN + 2);
+ 	}
+-	if (!skb)
++	if (!skb) {
++		*error = 1;
+ 		return NULL;
++	}
+ 
+ 	*size = skb_end_pointer(skb) - (skb->data - 2);
+ 	*dma = dma_map_single(dev, skb->data - 2, *size, DMA_FROM_DEVICE);
+ 	if (dma_mapping_error(dev, *dma)) {
++		*error = 2;
+ 		dev_kfree_skb_any(skb);
+ 		return NULL;
+ 	}
+@@ -635,7 +717,7 @@
+ 	struct mv643xx_eth_private *mp = rxq_to_mp(rxq);
+ 	const bool use_napi = NET_IP_ALIGN == 2 && in_serving_softirq() &&
+ 	    !irqs_disabled() && !in_hardirq();
+-	int refilled = 0;
++	int refilled = 0, fallback = 0, error = 0;
+ 
+ 	while (refilled < budget && rxq->rx_desc_count < rxq->rx_ring_size) {
+ 		struct rx_desc *rx_desc;
+@@ -643,11 +725,11 @@
+ 		void *buf;
+ 		int rx, size;
+ 
+-		buf = mem01_get_skb(mp, &dma, &size, use_napi);
++		buf = mem01_get_skb(mp, &dma, &size, use_napi, &fallback, &error);
+ 		if (!buf) {
+ 			mp->work_rx_refill |= 1 << rxq->index;
+ 			mp->oom = 1;
+-			return refilled;
++			goto record;
+ 		}
+ 
+ 		refilled++;
+@@ -668,6 +750,9 @@
+ 	if (refilled < budget)
+ 		mp->work_rx_refill &= ~(1 << rxq->index);
+ 
++record:
++	if (net_eq(dev_net(mp->dev), &init_net))
++		count_refill(mp->dev->ifindex, refilled, budget, fallback, error);
+ 	return refilled;
+ }
+ 

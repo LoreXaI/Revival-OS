@@ -1,0 +1,84 @@
+Subject: [LAB C2] net: mv643xx_eth: account RX refill attempts separately
+
+Apply after the C1 TX credit experiment. Share 64 allocation attempts
+across a port's queues, charging failed allocations as well. Use any
+remaining credit after a full RX turn before requesting another poll.
+
+Preserve the stock IRQ, timer and DMA helpers for an offline comparison.
+This retains the known limitations of r4 on DMA errors, zero budget and
+refused NAPI completions.
+
+---
+--- a/drivers/net/ethernet/marvell/mv643xx_eth.c
++++ b/drivers/net/ethernet/marvell/mv643xx_eth.c
+@@ -2144,6 +2144,18 @@
+ 
+ 
+ /* netdev ops and related ***************************************************/
++/* Called with positive credit and no pending allocation failure. */
++static int mv643xx_eth_refill_turn(struct mv643xx_eth_private *mp,
++				   int queue, int credit)
++{
++	enum { REFILL_QUANTUM = 16 };
++	int done;
++
++	done = rxq_refill(mp->rxq + queue, min(credit, REFILL_QUANTUM));
++	/* rxq_refill() counts successes but also stops at the first OOM. */
++	return done + !!mp->oom;
++}
++
+ static int mv643xx_eth_collect_events(struct mv643xx_eth_private *mp)
+ {
+ 	u32 int_cause;
+@@ -2244,8 +2256,9 @@
+ 
+ static int mv643xx_eth_poll(struct napi_struct *napi, int budget)
+ {
+-	enum { TX_CREDIT = 64, TX_QUANTUM = 16 };
++	enum { TX_CREDIT = 64, TX_QUANTUM = 16, REFILL_CREDIT = 64 };
+ 	struct mv643xx_eth_private *mp;
++	int refill_left = REFILL_CREDIT;
+ 	int tx_left = TX_CREDIT;
+ 	int work_done;
+ 
+@@ -2272,12 +2285,13 @@
+ 		queue_mask = mp->work_tx_end | mp->work_rx;
+ 		if (tx_left)
+ 			queue_mask |= mp->work_tx;
+-		if (likely(!mp->oom))
++		if (refill_left && likely(!mp->oom))
+ 			queue_mask |= mp->work_rx_refill;
+ 
+ 		if (!queue_mask) {
+-			/* Keep the TX work bits for the next poll. */
+-			if (!tx_left && mp->work_tx)
++			/* Leave credit-blocked work for the next poll. */
++			if ((!tx_left && mp->work_tx) ||
++			    (!refill_left && !mp->oom && mp->work_rx_refill))
+ 				return budget;
+ 			if (mv643xx_eth_collect_events(mp))
+ 				continue;
+@@ -2299,11 +2313,21 @@
+ 			txq_maybe_wake(mp->txq + queue);
+ 		} else if (mp->work_rx & queue_mask) {
+ 			work_done += rxq_process(mp->rxq + queue, work_tbd);
+-		} else if (!mp->oom && (mp->work_rx_refill & queue_mask)) {
+-			work_done += rxq_refill(mp->rxq + queue, work_tbd);
++		} else if (refill_left && !mp->oom &&
++			   (mp->work_rx_refill & queue_mask)) {
++			refill_left -= mv643xx_eth_refill_turn(mp, queue,
++							      refill_left);
+ 		} else {
+ 			BUG();
+ 		}
++	}
++
++	/* Even a full RX turn can leave room to replace consumed buffers. */
++	while (budget > 0 && work_done == budget && refill_left &&
++	       !mp->oom && mp->work_rx_refill) {
++		int queue = fls(mp->work_rx_refill) - 1;
++
++		refill_left -= mv643xx_eth_refill_turn(mp, queue, refill_left);
+ 	}
+ 
+ 	if (work_done < budget) {

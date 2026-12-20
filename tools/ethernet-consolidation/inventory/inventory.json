@@ -1,0 +1,277 @@
+{
+  "base": "8e196b60a6d73fac3d5d5e93a74d8785533a9250",
+  "candidate": "71e19781e4201df817714b7ea17e2b5a3f271e82",
+  "catalog": [
+    {
+      "class": "BUGFIX",
+      "file": "buildroot/board/ts419/patches/linux/0001-make-nor-partitions-read-only.patch",
+      "id": "nor-ro",
+      "requires": [],
+      "series_index": 1,
+      "sha256": "6117d2125dacaa4f77aab222c6bf14250052ccf50b10711dbf603ef2a6d49090",
+      "upstream": null
+    },
+    {
+      "class": "UPSTREAM",
+      "file": "buildroot/board/ts419/patches/linux/0002-crypto-marvell-cesa-dma-cache-cleanup.patch",
+      "id": "cesa-dma-cache",
+      "requires": [],
+      "series_index": 2,
+      "sha256": "ee368d2311cde5c4a6defe5613127c97a2c89904656e7a49cba7f759d8ebb28e",
+      "upstream": "https://git.kernel.org/pub/scm/linux/kernel/git/herbert/cryptodev-2.6.git/commit/?id=23073a888ba1cea46d025443a946ad19115540f4"
+    },
+    {
+      "class": "UPSTREAM",
+      "file": "buildroot/board/ts419/patches/linux/0003-crypto-marvell-cesa-dma-padding-setup-cleanup.patch",
+      "id": "cesa-dma-padding-init",
+      "requires": [],
+      "series_index": 3,
+      "sha256": "bc8cdee0c7d4013f802b1528cdd5c877cdcc24be2354b7542586ecf01ac4d3e5",
+      "upstream": "https://git.kernel.org/pub/scm/linux/kernel/git/herbert/cryptodev-2.6.git/commit/?id=e3e30b405e0ba8daf36aef343460d6eae1c6817c"
+    },
+    {
+      "class": "UPSTREAM",
+      "file": "buildroot/board/ts419/patches/linux/0004-crypto-marvell-cesa-dma-padding-queue-cleanup.patch",
+      "id": "cesa-dma-padding-queue",
+      "requires": [
+        "cesa-dma-padding-init"
+      ],
+      "series_index": 4,
+      "sha256": "672732ed2a7336e241bbd8b3aaf628539eeaace50ddd7b585053c8ac2e433161",
+      "upstream": "https://git.kernel.org/pub/scm/linux/kernel/git/herbert/cryptodev-2.6.git/commit/?id=f523d3ccd581a31810daabc3f0a3600f77705758"
+    },
+    {
+      "class": "BACKPORT",
+      "file": "buildroot/board/ts419/patches/linux/0005-crypto-marvell-cesa-hash-last-full-sram-chunk.patch",
+      "id": "cesa-final-sram",
+      "requires": [],
+      "series_index": 5,
+      "sha256": "809c528f8f087090fc5473f95624c9c8620b29bb63f746eb4ba193002025b5f0",
+      "upstream": "https://lore-kernel.gnuweeb.org/linux-crypto/20261203020733.260995-1-rosenp%40gmail.com/T/"
+    },
+    {
+      "class": "BACKPORT",
+      "file": "buildroot/board/ts419/patches/linux/0006-crypto-marvell-cesa-finish-hmac-outer-hash.patch",
+      "id": "cesa-hmac-outer",
+      "requires": [],
+      "series_index": 6,
+      "sha256": "ac2c2576d4cc92cd48cd73679d008cbcec23e1ef9376bcfc3e69afc14d4c72b4",
+      "upstream": "https://lore-kernel.gnuweeb.org/linux-crypto/20261203020733.260995-1-rosenp%40gmail.com/T/"
+    },
+    {
+      "class": "BACKPORT",
+      "file": "buildroot/board/ts419/patches/linux/0007-crypto-marvell-cesa-6.12-shash-import.patch",
+      "id": "cesa-shash-import-612",
+      "requires": [
+        "cesa-hmac-outer"
+      ],
+      "series_index": 7,
+      "sha256": "7ef934a8caf5cda3a81abf5fa0855a30d46063eadd0e083d5bddec7d10c737a1",
+      "upstream": null
+    },
+    {
+      "class": "BUGFIX",
+      "file": "buildroot/board/ts419/patches/linux/0008-md-fix-zero-tick-accounting.patch",
+      "id": "md-zero-tick-accounting",
+      "requires": [],
+      "series_index": 8,
+      "sha256": "0f2bbe9ee88bcd66fbf8b08b894eed2f7730a3bebeb0e97d451f3d65d2abb2b0",
+      "upstream": "https://kernelthread.org/m/20260802204518.5BE7C1F00A3A@smtp.kernel.org/raw"
+    },
+    {
+      "class": "EXPERIMENTAL",
+      "file": "buildroot/board/ts419/patches/linux/0009-md-check-depth-4.patch",
+      "id": "md-check-depth4",
+      "requires": [
+        "md-zero-tick-accounting"
+      ],
+      "series_index": 9,
+      "sha256": "b37f345e5a6acb35b4910eae22454739c0a73a1c5b671cfb908a893dabc74d28",
+      "upstream": "https://github.com/torvalds/linux/commit/03720d82d730d49f517b7ae04a4a4b6a90f5082a"
+    },
+    {
+      "class": "EXPERIMENTAL",
+      "file": "buildroot/board/firstboot/patches/linux/0001-add-firstboot-dts.patch",
+      "id": "qnap-firstboot-dts",
+      "requires": [
+        "nor-ro"
+      ],
+      "series_index": null,
+      "sha256": "9284b5f9244724304b90d4bec0bfbb03b0404b22c07fc3a3da7cfee67c202afc",
+      "upstream": null
+    },
+    {
+      "class": "EXPERIMENTAL",
+      "file": "buildroot/full-system/kernel/feroceon-l2-disable.patch",
+      "id": "feroceon-l2-handoff",
+      "requires": [],
+      "series_index": null,
+      "sha256": "04d1f7cca7d8c53390cfa1857c08d8661ca6fc3d7b7e36c9e84e1f2691aafc4c",
+      "upstream": null
+    }
+  ],
+  "ethernet": "389ded37b221669903200be7f369efce8482325c",
+  "experiments": [
+    {
+      "file": "kernel/patches/6.12/ethernet/0000-mv643xx-poll-statistics.patch",
+      "last_change": "7f80f74b6b41d2700b4a2f4cf19efb250b739ca9",
+      "sha256": "69452a34b6eece7ea85842ec0023e00002dd67f90077d38c4f24382b888a5932"
+    },
+    {
+      "file": "kernel/patches/6.12/ethernet/0001-mv643xx-separate-tx-reclaim-credit.patch",
+      "last_change": "7f80f74b6b41d2700b4a2f4cf19efb250b739ca9",
+      "sha256": "e4f6affa3c7ea4caba2effb877e4488abb547ba8242c5812895f68477bfa23b9"
+    },
+    {
+      "file": "kernel/patches/6.12/ethernet/0002-mv643xx-separate-rx-refill-credit.patch",
+      "last_change": "7f80f74b6b41d2700b4a2f4cf19efb250b739ca9",
+      "sha256": "c0675bb8373d97c79e8c876eebdfc8de687dde65f758a903c2ed52df0b8f1582"
+    },
+    {
+      "file": "kernel/patches/6.12/ethernet/0003-mv643xx-poll-cleanup.patch",
+      "last_change": "780c4211278ac0e9d9571a486243de7468de4741",
+      "sha256": "a4cdd4711ff81cbd21c43b5f9c0acf867fd250177283f762d278c8e7803202da"
+    },
+    {
+      "file": "kernel/patches/6.12/ethernet/0004-mv643xx-recover-rx-refill.patch",
+      "last_change": "f41fa6c2a39d6cf62d743ef6feb2c19d62031afd",
+      "sha256": "94ed05dbb3f0ada3115155e3f70994b50cbb2f6f735ea7ce89cb6eeead04a693"
+    },
+    {
+      "file": "kernel/patches/6.12/ethernet/alternatives/0005a-mv643xx-ack-causes-in-irq.patch",
+      "last_change": "319588fc13e9f607788786aa8dfbe8a242926c6d",
+      "sha256": "5c95ce6c60d1e6655e4feee26588ec4e94102d80549875a5cc8ddf5cbdfa0720"
+    },
+    {
+      "file": "kernel/patches/6.12/ethernet/alternatives/0005b-mv643xx-mask-both-interrupt-banks.patch",
+      "last_change": "319588fc13e9f607788786aa8dfbe8a242926c6d",
+      "sha256": "9a59e062ebeab4b300b0a027a55c9fa60b3997556d4b2d206025c4a7b22c7c6d"
+    },
+    {
+      "file": "kernel/patches/6.12/ethernet/experiments/c1-mv643xx-native-tx-credit.patch",
+      "last_change": "4d6984b3b3c2fe750de27a031ee2a672c60ab3d9",
+      "sha256": "2ea927e3c232996f3e15fb65f7135b016d1f60a65a425b92cce0f88aedf46f1f"
+    },
+    {
+      "file": "kernel/patches/6.12/ethernet/experiments/c2-mv643xx-native-refill-credit.patch",
+      "last_change": "3d40776c54bf49a00fc706f52dc1fc9c4d3e793c",
+      "sha256": "356934c48ca573388142d44119d2e883b8cddf2d2b110182cbcb6f8d67769e40"
+    },
+    {
+      "file": "kernel/patches/6.12/ethernet/experiments/c3-mv643xx-refill-debt-turn.patch",
+      "last_change": "3d40776c54bf49a00fc706f52dc1fc9c4d3e793c",
+      "sha256": "4b7fcc5c90fc39c32e49ceaa969b4ef88d0b6d4ea59190373f41e41e0d58c287"
+    },
+    {
+      "file": "kernel/patches/6.12/ethernet/experiments/t0-mv643xx-c2-poll-time.patch",
+      "last_change": "e173fdb3b415f7775a19369017e31f843f4d30f6",
+      "sha256": "6c8f5be398c96c659ad35e0b8b9b51f7219de35795624408339a59dbd05f4681"
+    },
+    {
+      "file": "kernel/patches/6.12/ethernet/series",
+      "last_change": "f41fa6c2a39d6cf62d743ef6feb2c19d62031afd",
+      "sha256": "bb0a91b7717e9a49a6ffcdf8b94280a51f3e645cde518059e60c4926f73601e6"
+    },
+    {
+      "file": "docs/evidence/v1.91-rc1/tools/ethernet/c0/overlay.py",
+      "last_change": "3d40776c54bf49a00fc706f52dc1fc9c4d3e793c",
+      "sha256": "9c4227757c8fcd9bd95ee6f4f1a3f9e856e3299aa7cfea6121644b8a6ed60335"
+    },
+    {
+      "file": "kernel/scripts/prepare-mv643xx-lab.sh",
+      "last_change": "3d40776c54bf49a00fc706f52dc1fc9c4d3e793c",
+      "sha256": "2cfa3da71d81cd7f7e1d6b264bc68ccec8d17acca661731fa9f4a7b9d809a1f8"
+    }
+  ],
+  "lab": {
+    "c1-c0-base": {
+      "files": {
+        ".config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+        "System.map": "dff4fb584af143e0a7a389399ab760107b3777e25772199acc1e16a4ce2eb8ca",
+        "compressed-vmlinux": "2120a8080700302f9d1543479dce18fd31015052e7d0f727681bcbe352ee1ef1",
+        "mv643xx_eth.c": "a4662013bc32b067f4bde6eaf605ac8a71bffb3a69fac879e3223f52dc180c1c",
+        "mv643xx_eth.o": "a7e56efd703d50cfc43caa4278c34ab064b9e382947a89fd9f7f49e4435d4a33",
+        "notes": "d7484001188fbd7007d7e709b13f6b77dcb02e33621ce3b9288069fbd669a052",
+        "vmlinux": "eb14c70b133c7dd66e596a826311b9009d4af4c5c3b6ed05fcfc783a0d60dcaf",
+        "vmlinux.symvers": "10870567d0fe42df5792cc4edc298776cc617963d13dae0185bff2d5ece0aa3c",
+        "zImage": "828761e3bd77124ebf2bea3955eaf5d7d05024d633827500fb05ab7b602c5a72"
+      },
+      "pristine": "f52d4cb79ddeeee88383b229d45a50422c885685d2afd995d58a2130a643cee4",
+      "vmlinux_exports": 6301,
+      "wrapper_B": 1665820,
+      "zImage_B": 1654064
+    },
+    "c2-c0-base": {
+      "files": {
+        ".config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+        "System.map": "ca8ee4aea5745e0ef5359815a0cca6fceced768d9e154f6c0d0be55905eb47e3",
+        "compressed-vmlinux": "1d3d67936598c76c613bdda1ad9e4edecc59b3cb8881d6a9ca54972d0a4b0f75",
+        "mv643xx_eth.c": "53f8dc298bc90f03d8c0438df4fcbed4a4ee242ee7c215b40ec565a09914c189",
+        "mv643xx_eth.o": "5a3b884bd5c43dc72958d5ce26cfa167ee8140b66e9653793cc6d4bb45b9d315",
+        "notes": "7c25219c0186714a822db6d9b274cd7888ac63595f4d834e90472f2fcb5678e9",
+        "vmlinux": "5354aece9dbbc90fd9707efd99eb2cc772a148ea1eb31c72d3f272fb7dbef519",
+        "vmlinux.symvers": "10870567d0fe42df5792cc4edc298776cc617963d13dae0185bff2d5ece0aa3c",
+        "zImage": "2df1393de4a8df2577603eecf9d02db97e45f8dbcae77aec8c599623cce6ed9b"
+      },
+      "pristine": "7473c97b7e578c6c7984bc3245a78ee8523ba1e3ef6a15e0a601081cf55be08d",
+      "vmlinux_exports": 6301,
+      "wrapper_B": 1665452,
+      "zImage_B": 1653696
+    },
+    "r4-c0-base": {
+      "files": {
+        ".config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+        "System.map": "52947b8cbed1d48db73a560665b8817c7d10899f573be3add4c601f7175cd23b",
+        "compressed-vmlinux": "894b231e38edf1018f8f74d53c47476a444b840e9bd59056deea9908f7c57b59",
+        "mv643xx_eth.c": "971e1ac9b3ba2257bf27ce0d026326cef42b45d82867786021ec7a33d76523b0",
+        "mv643xx_eth.o": "2cf4c6a25dcdec94f6fc20c63ad0e49e97ea1b3129f85c9abcd1ec864edbc3ce",
+        "notes": "f1bc8ad9115b6b528e38bdaf62f127ac6e8464aacbd87d6458194529494298b1",
+        "vmlinux": "f8deb839487d246606d0f97a0146e2fb5c974bdea63686e1e3847d5918413343",
+        "vmlinux.symvers": "10870567d0fe42df5792cc4edc298776cc617963d13dae0185bff2d5ece0aa3c",
+        "zImage": "895de219240efd194aef1c1b337c2683ca135e7475121a0d4496639b694ff464"
+      },
+      "pristine": "4342e279b6d1f2013d977bc9ff2423d9b1600cd8eba54c89fd0b28040e28737b",
+      "vmlinux_exports": 6301,
+      "wrapper_B": 1665340,
+      "zImage_B": 1653584
+    },
+    "r4-off": {
+      "files": {
+        ".config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+        "System.map": "c8c7a1d5f0781de084125480533ba463fda9b819be64ad62d04bcd4b832f1c4c",
+        "compressed-vmlinux": "9c89260c4868735b4caab8053b373f87ca2a20125e13adc17ef9719edbcdb0ec",
+        "mv643xx_eth.c": "4342e279b6d1f2013d977bc9ff2423d9b1600cd8eba54c89fd0b28040e28737b",
+        "mv643xx_eth.o": "018c068dd54cebe093053c4bb03898e07d77602ba005ac8bb1c9ae1f3ab9a7de",
+        "notes": "04cb150c538379d65dd46de961c9aaef2b87b7242089ff43d123776ae929b007",
+        "vmlinux": "38190beda1b187eeb7b80ecc7e7c637b366298a47ff4b8fb5c81bb0532584719",
+        "vmlinux.symvers": "10870567d0fe42df5792cc4edc298776cc617963d13dae0185bff2d5ece0aa3c",
+        "zImage": "58fe7dd5eb837bd23ace00593e7da98313b056f8d6b993fd4469dba8e6d54039"
+      },
+      "pristine": "4342e279b6d1f2013d977bc9ff2423d9b1600cd8eba54c89fd0b28040e28737b",
+      "vmlinux_exports": 6301,
+      "wrapper_B": 1665020,
+      "zImage_B": 1653264
+    }
+  },
+  "linux": {
+    "archive": "linux-6.12.119.tar.xz",
+    "buildroot_hashes": "buildroot/patches/linux/linux.hash",
+    "checksum_source": "https://cdn.kernel.org/pub/linux/kernel/v6.x/sha256sums.asc",
+    "schema": 1,
+    "sha256": "143b287965acb9e270095b95894e59e2eba306d7e1f6b260d4ba74fca70c0333",
+    "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.12.119.tar.xz",
+    "version": "6.12.119"
+  },
+  "same_paths": [
+    "buildroot/board/ts419",
+    "buildroot/board/firstboot",
+    "buildroot/full-system/kernel",
+    "buildroot/patches/linux",
+    "kit",
+    "kernel/patches/6.12/series",
+    "kernel/patches/6.12/catalog.json",
+    "kernel/upstream",
+    "kernel/scripts/verify-patches.py"
+  ],
+  "schema": 1
+}

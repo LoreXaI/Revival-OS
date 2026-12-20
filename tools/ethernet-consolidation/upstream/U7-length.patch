@@ -1,0 +1,22 @@
+--- a/drivers/net/ethernet/marvell/mv643xx_eth.c
++++ b/drivers/net/ethernet/marvell/mv643xx_eth.c
+@@ -548,7 +548,8 @@
+ 		 * byte CRC at the end of the packet (which we do count).
+ 		 */
+ 		stats->rx_packets++;
+-		stats->rx_bytes += byte_cnt - 2;
++		if (byte_cnt >= 2)
++			stats->rx_bytes += byte_cnt - 2;
+ 
+ 		/*
+ 		 * In case we received a packet without first / last bits
+@@ -563,6 +564,9 @@
+ 		 * The -4 is for the CRC in the trailer of the
+ 		 * received packet
+ 		 */
++		if (unlikely(byte_cnt < ETH_HLEN + 6 || byte_cnt > rx_desc->buf_size))
++			goto err;
++
+ 		skb_put(skb, byte_cnt - 2 - 4);
+ 
+ 		if (cmd_sts & LAYER_4_CHECKSUM_OK)

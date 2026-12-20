@@ -1,0 +1,39 @@
+--- a/drivers/net/ethernet/marvell/mv643xx_eth.c
++++ b/drivers/net/ethernet/marvell/mv643xx_eth.c
+@@ -606,6 +606,7 @@
+ 		int rx;
+ 		struct rx_desc *rx_desc;
+ 		int size;
++		dma_addr_t dma;
+ 
+ 		skb = netdev_alloc_skb(mp->dev, mp->skb_size);
+ 
+@@ -617,6 +618,16 @@
+ 		if (SKB_DMA_REALIGN)
+ 			skb_reserve(skb, SKB_DMA_REALIGN);
+ 
++		size = skb_end_pointer(skb) - skb->data;
++		dma = dma_map_single(mp->dev->dev.parent, skb->data, size,
++				     DMA_FROM_DEVICE);
++		if (dma_mapping_error(mp->dev->dev.parent, dma)) {
++			dev_kfree_skb_any(skb);
++			mp->work_rx_refill |= 1 << rxq->index;
++			mp->oom = 1;
++			goto oom;
++		}
++
+ 		refilled++;
+ 		rxq->rx_desc_count++;
+ 
+@@ -626,10 +637,7 @@
+ 
+ 		rx_desc = rxq->rx_desc_area + rx;
+ 
+-		size = skb_end_pointer(skb) - skb->data;
+-		rx_desc->buf_ptr = dma_map_single(mp->dev->dev.parent,
+-						  skb->data, size,
+-						  DMA_FROM_DEVICE);
++		rx_desc->buf_ptr = dma;
+ 		rx_desc->buf_size = size;
+ 		rxq->rx_skb[rx] = skb;
+ 		wmb();

@@ -1,0 +1,12 @@
+--- a/drivers/net/ethernet/marvell/mv643xx_eth.c
++++ b/drivers/net/ethernet/marvell/mv643xx_eth.c
+@@ -2434,6 +2434,9 @@
+ 
+ 	mv643xx_eth_recalc_skb_size(mp);
+ 
++	mp->work_rx = 0;
++	mp->work_rx_refill = 0;
++	mp->oom = 0;
+ 	napi_enable(&mp->napi);
+ 
+ 	mp->int_mask = INT_EXT;

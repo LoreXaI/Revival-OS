@@ -1,0 +1,10 @@
+--- a/drivers/net/ethernet/marvell/mv643xx_eth.c
++++ b/drivers/net/ethernet/marvell/mv643xx_eth.c
+@@ -610,6 +610,7 @@
+ 		skb = netdev_alloc_skb(mp->dev, mp->skb_size);
+ 
+ 		if (skb == NULL) {
++			mp->work_rx_refill |= 1 << rxq->index;
+ 			mp->oom = 1;
+ 			goto oom;
+ 		}

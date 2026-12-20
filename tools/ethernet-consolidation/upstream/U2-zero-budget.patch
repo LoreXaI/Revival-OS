@@ -1,0 +1,12 @@
+--- a/drivers/net/ethernet/marvell/mv643xx_eth.c
++++ b/drivers/net/ethernet/marvell/mv643xx_eth.c
+@@ -2244,6 +2244,9 @@
+ 	int work_done;
+ 
+ 	mp = container_of(napi, struct mv643xx_eth_private, napi);
++	/* NETPOLL must not cancel the sole outstanding RX allocation retry. */
++	if (unlikely(!budget && mp->oom))
++		return 0;
+ 
+ 	if (unlikely(mp->oom)) {
+ 		mp->oom = 0;

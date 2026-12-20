@@ -1,0 +1,13 @@
+napi_complete_done: 9675675c2f1eab23b2f144551196693c0c49834a30c4610fccc30f10dff953a4
+r4: 4342e279b6d1f2013d977bc9ff2423d9b1600cd8eba54c89fd0b28040e28737b
+patching file drivers/net/ethernet/marvell/mv643xx_eth.c
+C1: f52d4cb79ddeeee88383b229d45a50422c885685d2afd995d58a2130a643cee4
+patching file drivers/net/ethernet/marvell/mv643xx_eth.c
+C2: 7473c97b7e578c6c7984bc3245a78ee8523ba1e3ef6a15e0a601081cf55be08d
+r4 and C2: 1750 identical Orion rows
+C2/model: 8575 workloads, 65318 positive callbacks, longest 129
+C2 full budget: 4096 polls each with debt 0/64, drained in 1/2 more
+C2 q7/q0: 65 shared-credit cases and three 4096-poll service traces
+C2 OOM: 256 failures, 255 timer deliveries, 2 recovery polls; zero cancels retry
+C2 MISSED: rearm after refusal retained; discarded RX, link and TX_END OK
+C2 inherited controls: initial holes without retry bit, failed map published; stop releases SKBs without RX unmap

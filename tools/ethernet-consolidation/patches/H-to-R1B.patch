@@ -1,0 +1,45 @@
+--- a/drivers/net/ethernet/marvell/mv643xx_eth.c
++++ b/drivers/net/ethernet/marvell/mv643xx_eth.c
+@@ -604,14 +604,20 @@
+ }
+ 
+ static struct sk_buff *mem01_get_skb(struct mv643xx_eth_private *mp,
+-				     dma_addr_t *dma, int *size)
++				     dma_addr_t *dma, int *size, bool use_napi)
+ {
+ 	struct device *dev = mp->dev->dev.parent;
+ 	struct sk_buff *skb;
+ 
+-	skb = netdev_alloc_skb(mp->dev, mp->skb_size);
+-	if (skb)
+-		skb_reserve(skb, SKB_DMA_REALIGN + 2);
++	if (use_napi) {
++		skb = napi_alloc_skb(&mp->napi, mp->skb_size - 2);
++		if (skb && SKB_DMA_REALIGN)
++			skb_reserve(skb, SKB_DMA_REALIGN);
++	} else {
++		skb = netdev_alloc_skb(mp->dev, mp->skb_size);
++		if (skb)
++			skb_reserve(skb, SKB_DMA_REALIGN + 2);
++	}
+ 	if (!skb)
+ 		return NULL;
+ 
+@@ -627,6 +633,8 @@
+ static int rxq_refill(struct rx_queue *rxq, int budget)
+ {
+ 	struct mv643xx_eth_private *mp = rxq_to_mp(rxq);
++	const bool use_napi = NET_IP_ALIGN == 2 && in_serving_softirq() &&
++	    !irqs_disabled() && !in_hardirq();
+ 	int refilled = 0;
+ 
+ 	while (refilled < budget && rxq->rx_desc_count < rxq->rx_ring_size) {
+@@ -635,7 +643,7 @@
+ 		void *buf;
+ 		int rx, size;
+ 
+-		buf = mem01_get_skb(mp, &dma, &size);
++		buf = mem01_get_skb(mp, &dma, &size, use_napi);
+ 		if (!buf) {
+ 			mp->work_rx_refill |= 1 << rxq->index;
+ 			mp->oom = 1;
