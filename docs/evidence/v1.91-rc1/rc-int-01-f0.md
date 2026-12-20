@@ -75,3 +75,20 @@ Al rientro con i supporti, entrambe le sessioni hanno verificato il digest p1 S1
 Il carico TCP RX ha confermato la prevalenza dei frame grandi nelle prove da 128 MiB. Le prove da 2 MiB con scritture da 64 B applicativi hanno mantenuto l’integrità, con distribuzione MAC fuori dal criterio per la classe piccola. Entrambi i riscontri sono esclusi dal confronto prestazionale. F1 ammette il download. Nel confronto di andata ETH-H e R0, gli istogrammi sono compatibili nelle tre coppie. Una coppia supera il margine del p95 dashboard di circa 6 ms e una supera quello di cadenza TX di 5 frame/s. La prima riduzione provvisoria aveva accoppiato due repliche secondo l’ordine di acquisizione. La review ha ricalcolato il confronto per ID di replica a partire dai lotti originali.
 
 Con lo stesso abbinamento per ID, il p95 dashboard cresce su R1 rispetto a ETH-H di 647, 214 e 501 ms. Due coppie superano il margine di 450,17 ms. Questi sono risultati di andata. Per il verdetto sul driver servono i controlli in ritorno. Il ricalcolo di andata ha SHA-256 `a8da3fbe822e4a0b0ca55fe8e494bbeb2e36a05e3c7fa5a82b9e1db33aafac17`.
+
+## Ritorno e chiusura del banco
+
+La sequenza fisica si è chiusa con R0 → ETH-H → R1 → ETH-H → R0. Durante la prima preparazione del ritorno a ETH-H, due RESET sono avvenuti con il cavo Ethernet male inserito. Il router ha registrato il trasferimento dopo il reinserimento del cavo e il nuovo RESET. I due rientri hanno superato le verifiche di NOR, il soccorso in RAM con 4 MiB integri in ciascun verso e l'avvio da USB. [Estratto fisico](../../../wiki/docs/testing/evidence/rc-int-01/f0/physical.tsv)
+
+In totale sono riusciti **15 trasferimenti RX funzionali e 15 download F1**. I cinque test TCP da 128 MiB confermano la prevalenza dei frame grandi. I cinque test TCP da 2 MiB confermano il digest, con distribuzione MAC fuori dal criterio per la classe piccola. Anche i cinque upload via SSH sono integri. Le classi RX restano fuori dai contrasti prestazionali in base ai riferimenti A/A. Il download conserva tre repliche appaiate per ciascuna permanenza e istogrammi compatibili.
+
+| Contrasto download | CPU sistema per MiB TX, delta mediano | Dashboard p95, delta mediano |
+|---|---:|---:|
+| ETH-H meno R0, andata | −7,81 ms | −60,34 ms |
+| ETH-H meno R0, ritorno | −4,53 ms | +109,79 ms |
+| R1 meno ETH-H, andata | −4,38 ms | +500,72 ms |
+| R1 meno ETH-H, ritorno | −15,94 ms | +238,70 ms |
+
+Il p95 di queste finestre corrisponde al massimo su 11 campioni. In una replica, tra i due controlli ETH-H variano oltre margine CPU per MiB TX, p95 dashboard, durata e cadenza TX. I due R0 variano per memoria disponibile oltre margine in una replica. I benefici misurati sul TX rimangono inconcludenti. R1 supera il controllo funzionale, con prestazioni RX ancora indeterminate. Il p95 dashboard peggiore nell’andata R1 merita una verifica in una futura campagna. Il verdetto sul pacchetto S1 resta inconcludente per la deriva del riferimento in F2. La resilienza F3 e il comportamento durante un check RAID1 restano pendenti per la combinazione sperimentale. CESA incrementale resta una priorità di qualifica.
+
+Per scelta dell’operatore resta in servizio **R0/S0 con root rev2**. La verifica da una nuova sessione ha confermato il kernel, RAID1 `[UU]` inattivo, zero errori ext4, i quattro job cron e i servizi. Router e listener temporanei sono stati ripuliti. Gli SHA-256 per gli indici privati sono `58b153cf0b862b8362a9ae84bda6c17b25b4350f264700742bad744889c24371` per il confronto TX, `3b925d9bd2b0c678c6b1f0632200948f0ded69a298c0e42bd8f4c1a7e2003f8b` per la consegna G3 e `aeb60b7d0b88141aee9d6238e70accabe4df9dbb7d924b491cb8c7d539ea3705` per lo stato finale del NAS.

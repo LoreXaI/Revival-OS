@@ -39,3 +39,15 @@ F1	ETH-H/S0	download_SSH	finestre_integre	3	andata
 F0	R1/S0	soccorso_RAM_TX_RX	byte_per_verso	4194304	integri
 RXFUNC	R1/S0	trasferimenti_RX	finestre_integre	3	fuori_dal_confronto_prestazionale
 F1	R1/S0	download_SSH	finestre_integre	3	andata
+F0	ETH-H/S0	soccorso_RAM_TX_RX	byte_per_verso	4194304	integri_ritorno
+RXFUNC	ETH-H/S0	trasferimenti_RX	finestre_integre	3	fuori_dal_confronto_prestazionale_ritorno
+F1	ETH-H/S0	download_SSH	finestre_integre	3	ritorno
+F0	R0/S0	soccorso_RAM_TX_RX	byte_per_verso	4194304	integri_ritorno
+RXFUNC	R0/S0	trasferimenti_RX	finestre_integre	3	fuori_dal_confronto_prestazionale_ritorno
+F1	R0/S0	download_SSH	finestre_integre	3	ritorno
+F1	R0/S0+ETH-H/S0+R1/S0	download_SSH	finestre_integre	15	cinque_avvii
+RXFUNC	R0/S0+ETH-H/S0+R1/S0	trasferimenti_RX	finestre_integre	15	cinque_avvii
+F1	ETH-H/S0	differenza_controllo_CPU_TX_r1	ns/MiB	27812500	limite_26250000_superato
+F1	ETH-H/S0	differenza_controllo_dashboard_p95_r1	ns	476111303	limite_450171883_superato
+F1	R0/S0	differenza_controllo_memoria_r1	KiB	5160	limite_4808_superato
+F4	R0/S0	job_cron	voci	4	integri_in_servizio
