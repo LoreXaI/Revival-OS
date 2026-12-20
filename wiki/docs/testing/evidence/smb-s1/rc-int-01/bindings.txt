@@ -1,0 +1,5 @@
+binding file /usr/lib/samba/libcli-smb-common-private-samba.so [0] to /usr/lib/revival/samba-s1/tx.so [0]: normal symbol `smb2_signing_encrypt_pdu' [SAMBA_4.22.11_PRIVATE_SAMBA]
+binding file /usr/lib/samba/libcli-smb-common-private-samba.so [0] to /usr/lib/revival/samba-s1/tx.so [0]: normal symbol `gnutls_aead_cipher_encryptv2' [GNUTLS_3_6_10]
+binding file /usr/lib/samba/libsmbd-base-private-samba.so [0] to /usr/lib/revival/samba-s1/tx.so [0]: normal symbol `smb2_signing_encrypt_pdu' [SAMBA_4.22.11_PRIVATE_SAMBA]
+binding file /usr/lib/revival/samba-s1/tx.so [0] to /usr/lib/samba/libcli-smb-common-private-samba.so [0]: normal symbol `smb2_signing_encrypt_pdu' [SAMBA_4.22.11_PRIVATE_SAMBA]
+binding file /usr/lib/revival/samba-s1/tx.so [0] to /usr/lib/revival/samba-cesa/libgnutls.so.30 [0]: normal symbol `gnutls_aead_cipher_encryptv2' [GNUTLS_3_6_10]

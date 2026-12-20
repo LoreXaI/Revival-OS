@@ -17,6 +17,7 @@ La [scheda prestazioni](performance.md) raccoglie le misure di rete, storage, ap
 
 | Area | Copertura | Fixture |
 | --- | --- | --- |
+| Samba S1 sperimentale | Build privata, massimo READ da 8 MiB, verifica ARM926, ripiego e scarto dopo errore. | [Risposte autenticate e allegati](smb-s1.md) |
 | Aggiornamento di sistema | Avvio dal soccorso ARM926, convalida dell'immagine scritta, aggiornamento interrotto e rollback. Il percorso per le immagini esatte controlla anche p2 e GPT. | [test-usb-release-rescue-qemu.py](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/test-usb-release-rescue-qemu.py) |
 | HTTPS e amministrazione | API installate in ARM926, origine, ruolo, isolamento fra utente e amministratore, gestione dei log e concorrenza durante lo svuotamento. Per le sessioni con cookie il caso dedicato si seleziona con `--history-actions`. | [test-image-qemu.py](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/package/revival-lan-observer/test-image-qemu.py) · [test-web-auth-qemu.py](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/package/revival-lan-observer/test-web-auth-qemu.py) |
 | RAID e volumi | Dischi virtuali, modalità native MD, crescita, ricostruzione e operazioni selettive su volumi indipendenti. | [test-native-raid-modes-qemu.py](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/storage-layout/test-native-raid-modes-qemu.py) · [test-storage-volumes-qemu.py](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/storage-layout/test-storage-volumes-qemu.py) |

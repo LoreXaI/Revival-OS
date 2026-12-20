@@ -1,0 +1,24 @@
+{
+  "campaign": "RC-INT-01/B1/G1",
+  "date_utc": "2026-12-20",
+  "scope": "Offline TX integration, Linux host and QEMU ARM926 user mode",
+  "base": "71e19781e4201df817714b7ea17e2b5a3f271e82",
+  "prior_lab": "138d4fc84636ec1a53ae347e3f36a475d4835ae0",
+  "package_source": "3e385350c6c4752915f14213835db377798b1e11",
+  "replay_source": "c7b46611518fed490837a84053aefbe78ee3766e",
+  "s0_image_sha256": "48097b28ac2c99a0235a6b77abfc74c9e09e283bdfa04b58df4385eb1fbf0272",
+  "s1_image_sha256": "1cce02efa5ba7a1230fbe6efb1fbc4b4a3f8d7028183176a0d14dfef0cb9bc3d",
+  "tool_sha256": {
+    "arm-linux-gcc-13.3.0": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+    "qemu-arm-10.2.1": "fb33bdb2d95dcbe87c958c98edba56ff3370fac56b9d9555d1c7c09ca60e130c",
+    "patchelf-0.13": "11aaea069965f9a384f4d9c09ddf93fa99a9a3a634560a9e6efa726a60a75d7e"
+  },
+  "method": "tools/smb-s1/replay.sh S0.ext4 NEW_DIR, tools/smb-s1/image.py NEW_DIR S1.ext4 S1_SHA256",
+  "source_data": "docs/evidence/v1.91-rc1/smb-s1",
+  "transform": "Selected text receipts copied byte-for-byte. results.sha256 covers the complete source data from replay.sh. SHA256SUMS covers this extract including image.txt.",
+  "results_sha256": "cae79f4fa47e8beb5e171732bb85cb4ac2575c745647224ca181654aa7a9365f",
+  "trace_columns": ["route","message_B","gnutls_rc","cbc_ops","ecb_ops","cbc_B","ecb_B","max_operation_B","gather_B","xor_B","heap_wipe_B"],
+  "conditions": "Samba 4.22.11, private GnuTLS 3.8.13, Nettle 3.10, one TX, 122880 B per operation, file data up to 8388608 B. Synthetic public vectors only.",
+  "result": "PASS. Three core runs, real ARM ABI and software fallback. Full fixture TX used 69 CBC and 69 ECB operations. Injected partial failure discarded before tag publication.",
+  "limits": "No NAS, hardware attribution, guest service, network or throughput claim. The fixture provider and host AF_ALG are separate from the integrated ARM binary."
+}
