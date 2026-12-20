@@ -45,3 +45,29 @@ python3 -B "$T/native-abi/export_h.py" "$dest/$batch"
 ```
 
 Per una ricostruzione integra usare directory sorelle, prima `closure-h-proof-32`, poi `closure-h-proof-120`. Il successivo `closure-h-compare` richiede entrambe le prove valide e le referenzia per digest. Ordine O, H32, H120, O con NFS offerto a 8 MiB/s. È uno screening senza coppie bilanciate, escluso dalle mediane C/S. Non sono ammesse tarature. In caso di interruzione rimane il record del tentativo con la sua copertura disponibile.
+
+## Primo GET completo sul listener isolato
+
+I sei controlli autonomi hanno verificato KAT, limite e messaggio pieno con entrambi i tetti. Sui messaggi pieni i quattro budget dei socket osservati nel collaudo autonomo erano tutti pari a 180.224 B. Il profilo H può quindi passare alle prove su Samba con entrambe le taglie. Ciascuna prova usa un'istanza nuova, un GET integro da 16 MiB con due richieste da 8 MiB e il controllo del processo durante il trasferimento. La traccia TX e le lunghezze sul filo concordano su due messaggi da 8.388.688 B, con altri 52 B di intestazione di trasformazione ciascuno. I 22 record aggiuntivi per istanza restano fuori dalle somme relative ai dati.
+
+| Metrica | [H32](../sim06/closure-h-proof-32/manifest.json) | [H120](../sim06/closure-h-proof-120/manifest.json) |
+|---|---:|---:|
+| Messaggi dati sul percorso Marvell | 2/2 | 2/2 |
+| Lotti CBC + ECB per messaggio | 257 + 257 | 69 + 69 |
+| Chiamate di trasporto per messaggio | 2.064 | 560 |
+| Byte per direzione AF_ALG per messaggio | 16.777.456 | 16.777.456 |
+| Byte di lavoro privati per messaggio | 32.800 | 122.912 |
+| CPU del thread nei due passaggi TX, ms | 548,864 | 456,312 |
+| CPU del thread per MiB utile, ms | 34,304 | 28,520 |
+| Durata totale dei due passaggi TX, ms | 2.423,787 | 1.521,506 |
+| Durata TX meno CPU del thread, ms | 1.874,924 | 1.065,194 |
+| Intervallo client con relay e controlli, ms | 8.321,375 | 7.920,224 |
+
+Il numero di chiamate somma setup, accept, send, recv e close dai contatori interni. Ogni messaggio raccoglie 8.388.688 B e ne trasforma altrettanti sul posto. L'incremento dello spazio di lavoro di 88 KiB in H120 si accompagna a una diminuzione osservata di 92,552 ms di CPU del thread e di 902,281 ms di durata totale nei due messaggi. La differenza fra durata e CPU comprende attese e prelazioni. L'intervallo client comprende il controllo del worker e il trasferimento con proxy. Non è possibile attribuire una frazione precisa di questo intervallo a CESA. Un solo GET per tetto non misura la dispersione.
+
+```sh
+T=tools/smb-datapath/closure
+python3 -B "$T/native-abi/report.py" "$T"/sim06/closure-h-proof-*
+```
+
+Per lo screening a sonde spente il programma mantiene i due controlli O separati. Riporta lo scarto di ciascun profilo H da ognuno dei controlli, la deriva fra controlli e il margine per metrica. Il campo `outside_both` indica se entrambi gli scarti superano il margine nello stesso verso. Usare il segno con la metrica corrispondente. Una perdita NFS o un aumento di latenza oltre soglia limita l'interpretazione anche se SMB aumenta.
