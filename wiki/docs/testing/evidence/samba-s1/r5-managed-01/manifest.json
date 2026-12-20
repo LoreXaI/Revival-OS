@@ -1,0 +1,17 @@
+{
+  "campaign": "RC-INT-01 r5 H3 managed service activation",
+  "date": "2026-12-20",
+  "source_kind": "physical",
+  "result_sha256": "c94a59cac6cc89abd4fd01f26d49e444d23f743ef07e0c1f533318183d77414f",
+  "sources_sha256": {
+    "live_preflight": "e17638935f360b892ca96c955adee6418f431ad7611c028a2c59b49999862c85",
+    "original_manifest": "af974abf8c7921fb36130836b0ad833f8f6cab511ad7d1a3b92c830743417a7d",
+    "retry_manifest": "05aa3f0d3619a73fd225642bddc8150dd9324b9713da79c7726d78ad424304e2",
+    "retry_runner": "dd545a90d38b3e5e8441c11de40c320dbcecb1265e659c82fc7b36b5e51b756a",
+    "joint_review": "c05767e980d090090e5d5060b053aaf945fe42319ae11bf1bbea8d2d65934072",
+    "independent_review": "5ac3d7d29b1c97470c7930a2bbdead0f38000afc5ce1be431bf70e68c9b250ae"
+  },
+  "transformation": "Extract the three stage records from the verified retry and compare boot, mode and package with the initial state. No machine or account identifiers.",
+  "reproduce": "Use the private receipts to verify digests and compare daemon, library mappings, marker, SMB parameters and mDNS in all three stages. Verify public files via SHA256SUMS.txt.",
+  "limits": "No logged-in transfer, CESA operation timing or concurrent RAID check. Discovery times in ms are elapsed probe observations, not the length of an outage."
+}

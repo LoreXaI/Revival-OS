@@ -1,0 +1,113 @@
+{
+  "platform": "TS-419P+",
+  "candidate_git": "4213aa28e433f342f46e493b4e384c05dc5bae00",
+  "p1_sha256": "6312a8a4bc722ce571069265bd9421e6bc6faec09405e3604b6743a8c306bcee",
+  "same_boot": true,
+  "live_package_files": 5,
+  "mode_unchanged": true,
+  "first_attempt": "interrupted during discovery observation",
+  "retry": "verified",
+  "stages": [
+    {
+      "stage": "initial",
+      "profile": "S0",
+      "daemon_sha256": "c1782d08c9a0ff5915cc8f9949c0b96e775d324c6c03f0eb0354ff45001bf564",
+      "bridge_mapped": false,
+      "marker": false,
+      "private_gnutls": true,
+      "nettle": true,
+      "guard_verified": true,
+      "protocol": {
+        "dialect": "3.1.1",
+        "multi_credit": true,
+        "negotiated_read_write_trans": [
+          8388608,
+          8388608,
+          8388608
+        ],
+        "server_requires_signing": true
+      },
+      "discovery": {
+        "avahi_verified": true,
+        "mdns_ptr": true,
+        "mdns_srv_port": 445,
+        "wsdd_process_verified": true
+      },
+      "discovery_attempts": [
+        {
+          "elapsed_ms": 829,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "stage": "enabled",
+      "profile": "S1",
+      "daemon_sha256": "320d0384a177378d55b8ea92d7e2d2c347fcb43033153ddf467ae0119146c5c6",
+      "bridge_mapped": true,
+      "marker": true,
+      "private_gnutls": true,
+      "nettle": true,
+      "guard_verified": true,
+      "protocol": {
+        "dialect": "3.1.1",
+        "multi_credit": true,
+        "negotiated_read_write_trans": [
+          8388608,
+          8388608,
+          8388608
+        ],
+        "server_requires_signing": true
+      },
+      "discovery": {
+        "avahi_verified": true,
+        "mdns_ptr": true,
+        "mdns_srv_port": 445,
+        "wsdd_process_verified": true
+      },
+      "discovery_attempts": [
+        {
+          "elapsed_ms": 646,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "stage": "restored",
+      "profile": "S0",
+      "daemon_sha256": "c1782d08c9a0ff5915cc8f9949c0b96e775d324c6c03f0eb0354ff45001bf564",
+      "bridge_mapped": false,
+      "marker": false,
+      "private_gnutls": true,
+      "nettle": true,
+      "guard_verified": true,
+      "protocol": {
+        "dialect": "3.1.1",
+        "multi_credit": true,
+        "negotiated_read_write_trans": [
+          8388608,
+          8388608,
+          8388608
+        ],
+        "server_requires_signing": true
+      },
+      "discovery": {
+        "avahi_verified": true,
+        "mdns_ptr": true,
+        "mdns_srv_port": 445,
+        "wsdd_process_verified": true
+      },
+      "discovery_attempts": [
+        {
+          "elapsed_ms": 609,
+          "status": "verified"
+        }
+      ]
+    }
+  ],
+  "default_changed": false,
+  "authenticated_get": false,
+  "raid_check": false,
+  "fit_allowed": false,
+  "performance_eligible": false
+}

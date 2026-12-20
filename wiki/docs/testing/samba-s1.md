@@ -20,7 +20,15 @@ Se la prima apertura del canale di lavoro fallisce prima di qualsiasi invio, la 
 |---|---|---|
 | Candidata, host e ARM926 | 15 controlli del manifesto superati. I cinque file prodotti coincidono con la root r5, comprese proprietà e modalità. Le 13 ricevute coincidono con quelle indipendenti di B. | Equivalenza del pacchetto. Il collaudo completo riguarda la specifica immagine r5. |
 | TS-419P+ H3/r5 | Con sonde attive, 49 MiB integri per profilo, S0 Nettle e S1 Marvell. In isolamento superate disconnessione, riconnessione, percorso software e convivenza con NFS a RAID inattivo. | Il primo annullamento si è interrotto per timeout del censimento. La replica ha richiesto la correzione offline del calcolo sui dati originali. |
-| Servizio ordinario e RAID | Rimangono da provare il servizio gestito e la convivenza durante un check RAID1 autorizzato. | L’accesso SMB al servizio ordinario falliva già con S0. Nessuna modifica dell’account. |
+| Servizio Samba ordinario | Sul NAS, S0 → S1 → S0 nello stesso avvio. In tutte e tre le fasi la porta 445 ha negoziato SMB 3.1.1 con firma obbligatoria e limite di lettura di 8 MiB. | L’attivazione del servizio e la lettura autenticata sono verifiche distinte. La manutenzione RAID1 concorrente resta da provare. |
+
+### Attivazione sulla porta 445
+
+I cinque file già installati sul NAS coincidevano con la candidata `4213aa2`. Il banco ha attivato il demone S1 dalla root residente. La libreria `tx.so` e il selettore temporaneo erano presenti soltanto nella fase S1. Dopo il ritorno a S0 il modo di accesso era invariato. La prova non ha trasferito dati utente.
+
+Al primo tentativo il controllo immediato dell’annuncio di rete si è interrotto. Il supervisore aggiorna periodicamente il servizio di scoperta. La replica ha osservato la ricomparsa dell’annuncio mDNS per un massimo di 30 secondi senza forzarne l’aggiornamento. Tutte le prime osservazioni sono riuscite. Le durate registrate descrivono le sonde e non misurano il tempo di indisponibilità del servizio.
+
+[Esito per fase](evidence/samba-s1/r5-managed-01/activation.json) · [Manifesto delle ricevute](evidence/samba-s1/r5-managed-01/manifest.json) · [Impronte](evidence/samba-s1/r5-managed-01/SHA256SUMS.txt)
 
 Per i dati [fisici](evidence/rc-int-01/r5-h3-f3-01/results.json) consultare [provenienza](evidence/rc-int-01/r5-h3-f3-01/manifest.json) e [impronte](evidence/rc-int-01/r5-h3-f3-01/SHA256SUMS.txt). La variabilità di MemAvailable ha superato il margine in due delle sei coppie S0. Il confronto prestazionale resta inconcludente. I risultati a sonde spente mantengono il provider ignoto. Nessuna taratura.
 
