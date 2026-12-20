@@ -1,8 +1,13 @@
 #!/bin/bash
 # Assemble the LCD Net firmware template from the prepared TS-419P+ build inputs.
 set -euo pipefail
+samba_s1=0
+if [[ ${1:-} == --samba-s1 ]]; then
+    samba_s1=1
+    shift
+fi
 if [[ $# != 2 ]]; then
-    printf 'Usage: %s PREPARED_BUILD_INPUTS NEW_TEMPLATE_EXT4\n' "$0" >&2
+    printf 'Usage: %s [--samba-s1] PREPARED_BUILD_INPUTS NEW_TEMPLATE_EXT4\n' "$0" >&2
     exit 2
 fi
 
@@ -39,6 +44,7 @@ install -m 755 "$inputs/rtorrent-web/root/usr/bin/rtorrent" "$work/target/usr/bi
 
 environment=(
     REVIVAL_RELEASE_TEMPLATE=1
+    "REVIVAL_SAMBA_S1=$samba_s1"
     "REVIVAL_ROOT_UUID=$(python3 -c 'import uuid; print(uuid.uuid4())')"
     "REVIVAL_STATE_UUID=$(python3 -c 'import uuid; print(uuid.uuid4())')"
     "REVIVAL_OBSERVER_TARGET=$inputs/observer/target"

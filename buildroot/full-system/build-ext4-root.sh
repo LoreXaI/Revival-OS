@@ -33,6 +33,7 @@ cesa_torrent_default=${REVIVAL_RTORRENT_CESA_DEFAULT:-0}
 cesa_gnutls=${REVIVAL_CESA_GNUTLS:-}
 cesa_skcipher=${REVIVAL_CESA_ALGIF_SKCIPHER:-}
 cesa_samba_manifest=${REVIVAL_CESA_SAMBA_MANIFEST:-}
+samba_s1=${REVIVAL_SAMBA_S1:-0}
 stable=${REVIVAL_STABLE:-0}
 stable_qcontrol=${REVIVAL_STABLE_QCONTROL:-}
 stable_ethtool=${REVIVAL_STABLE_ETHTOOL:-}
@@ -186,6 +187,16 @@ if [[ -n $cesa_libtorrent ]]; then
     readelf -h "$cesa_libtorrent" | grep -Eq 'Machine:[[:space:]]+ARM'
     readelf -d "$cesa_libtorrent" | grep -Fq 'Library soname: [libtorrent.so.21]'
 fi
+case "$samba_s1" in
+    0) ;;
+    1)
+        [[ -n $cesa_gnutls && -n $discovery_target ]] || {
+            printf '%s\n' 'S1 requires the verified private Samba and discovery packages.' >&2
+            exit 2
+        }
+        ;;
+    *) printf '%s\n' 'REVIVAL_SAMBA_S1 must be 0 or 1.' >&2; exit 2 ;;
+esac
 if [[ -n $cesa_gnutls || -n $cesa_skcipher || -n $cesa_samba_manifest ]]; then
     [[ -n $cesa_gnutls && -n $cesa_skcipher && -n $build_host && -n $state_uuid && -n $modules ]] || {
         printf '%s\n' 'Samba CESA requires verified library and transport inputs and the integrated module tree.' >&2
@@ -230,7 +241,7 @@ fakeroot -- bash -se -- "$archive" "$host_key" "$authorized_key" "$scratch" "$mo
     "$ca_bundle" "$time_client" "$compat_modules" "$dropbear_binary" "$thermal_qcontrol" "$cesa_libtorrent" \
     "$cesa_gnutls" "$cesa_skcipher" "$observer_admin" "$stable" "$stable_qcontrol" "$stable_ethtool" "$lcd_qcontrol" \
     "$discovery_target" "$wsdd_binary" "$swupdate_runtime" "$cesa_torrent_opt_in" "$cesa_torrent_default" \
-    "$cesa_samba_manifest" "$release_template" <<'SCRIPT'
+    "$cesa_samba_manifest" "$release_template" "$samba_s1" <<'SCRIPT'
 set -euo pipefail
 archive=$1
 host_key=$2
@@ -264,6 +275,7 @@ cesa_torrent_opt_in=${29}
 cesa_torrent_default=${30}
 cesa_samba_manifest=${31}
 release_template=${32}
+samba_s1=${33}
 mkdir "$scratch/root"
 cd "$scratch/root"
 gzip -dc -- "$archive" | cpio --quiet --extract --make-directories --unconditional --no-absolute-filenames
@@ -456,6 +468,10 @@ if [[ $release_template == 1 ]]; then
     fi
     printf '1\n' >etc/revival/firmware-template
     chmod 0644 etc/revival/firmware-template
+fi
+if [[ $samba_s1 == 1 ]]; then
+    python3 -B "$here/samba-s1/install.py" "$scratch/root" "$build_host/bin/arm-linux-gcc" "$build_host/bin/patchelf"
+    sha256sum -c usr/share/revival/samba-s1/SHA256SUMS
 fi
 # Check the actual merged root, including overlays installed after Buildroot.
 python3 "$here/workload/launch-audit.py" "$scratch/root" "${audit_options[@]}"
