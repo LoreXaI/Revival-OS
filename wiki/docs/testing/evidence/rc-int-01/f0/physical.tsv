@@ -14,6 +14,16 @@ AA	R0/S0	RX_TCP_large	byte_per_finestra	134217728	integri
 AA	R0/S0	differenza_CPU_RX_max	ns/frame	19887	limite_18219_superato
 AA	R0/S0	differenza_CPU_RX_max	ns/MiB	14687500	limite_13500000_superato
 AA	R0/S0	differenza_cadenza_TX_max	frame/s	28	limite_25_superato
+AA	R0/S0	SSH_upload_primo_lotto	finestre_osservate_interrotte_non_avviate	4/1/7	arresto_al_controllo_finale
+AA	R0/S0	SSH_upload_ripetizione	finestre_integre	12	integre
+AA	R0/S0	SSH_upload_differenza_CPU_RX_max	ns/frame	78573	limite_58199_superato
+AA	R0/S0	SSH_upload_differenza_CPU_RX_max	ns/MiB	49375000	limite_43703125_superato
+AA	R0/S0	SSH_upload_differenza_cadenza_TX_max	frame/s	65	limite_44_superato
+AA	R0/S0	SSH_download	finestre_integre	12	ammesso_al_confronto
+AA	R0/S0	SSH_bidirezionale	finestre_integre	12	integre
+AA	R0/S0	SSH_bidirezionale_differenza_dashboard_p95_max	ns	1446286359	limite_1000000000_superato
+AA	R0/S0	SSH_intermittente	finestre_integre	12	integre
+AA	R0/S0	SSH_intermittente_concordanza_frame_TX	coppie_entro_il_limite	0/6	criterio_non_soddisfatto
 F2-diagnosi	R0/S0	GET	byte	9437184	integri_Nettle
 F2-diagnosi	R0/S1	GET	byte	9437184	integri_Marvell
 F2-diagnosi	R0/S1	READ_pieno	operazioni_CBC_e_ECB	69+69	zero_fallback

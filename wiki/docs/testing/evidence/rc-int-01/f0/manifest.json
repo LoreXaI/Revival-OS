@@ -1,8 +1,8 @@
 {
   "campaign": "RC-INT-01 v2",
-  "extraction": "Righe F0 dai controlli di avvio e dalle ricevute. Coppie A/A dai delta fra estremi MAC. Frazione di frame fino a 127 B sul totale dei sei intervalli aggregati per finestra. Per RX large i massimi sono le differenze interne alle sei coppie. Per F2 i provider corrispondono alle tracce dei due messaggi di dati con digest di file verificato.",
+  "extraction": "F0 e F2 dalle rispettive ricevute. A/A da sei coppie appaiate per classe e calibrazioni congelate, senza combinare tentativi e retry. Forma MAC valutata sui contatori aggregati. Le differenze riportate sono massimi interni alle coppie.",
   "file_hashes": {
-    "physical.tsv": "9eaa00895ff706d86af3124f5d0b576914f8a0f4bb144cc59bb90303206357e8"
+    "physical.tsv": "87fae61fb9338303117fffb27aafd34caa135299f4e7894a58b4feb7a447f873"
   },
   "fit_allowed": false,
   "integration_commit": "8749da7f210011050a734c7de2965ce50638701d",
@@ -16,12 +16,19 @@
   "source": "TS-419P+",
   "source_kind": "physical",
   "source_sha256": {
+    "aa_bidir": "1eefc3224a8c1c2c49e9d888142daa30118df0807e844fb269d7d55f16a5dae2",
+    "aa_download": "b03e5bebc44244b7710520fc207e69fe8ee843dc2545919f68c4181d3313a321",
     "aa_large": "04ccba4db46053d0b947b78c591efacfc1d2295515c608c18e6b750a314414ac",
+    "aa_light": "067c03359287bc2e567185bd134f9ed98aa582adb159a6fb97fa5b054d455f91",
+    "aa_policy": "575e128685d7d62a96ca43a26a9b8f642291141fa2aa44ba442389c308a2b232",
+    "aa_small_initial": "69ca71137b7aa625febba2487e9ceb745db8d85ced7d5d56e10da1c131530b65",
     "aa_small_retry": "ecdb8f605b5a2ce063890026469eafbf3f13dea3b280b0b995230b377aee6ace",
+    "aa_upload_initial": "ee2cdf66c3c7b1593a41c972467be71e2e67dc0004590aaf0bbc746ec89fe096",
+    "aa_upload_retry": "5f0cf77b1bd669455ee4622c62f741a90ade370ded08c6e967c51abc908b4bfc",
     "f2_provider": "1307dfecaeac7ac0a3dd1d9876afb70a403547e29e65c74dbe89efabb563f1f4",
     "g2": "8a8b70a947258159e8c1fc29966aae8facc1d353de6f6399cdb219f343618ac0",
     "r0_ram_receipt": "b63f8bbde3950a6e2cbd2c452ad7818c018f383f261e410dd6e9183ff169b613"
   },
-  "stage": "F0, AA RX TCP and F2 provider diagnostics",
+  "stage": "F0, six driver A/A classes on R0 and F2 provider diagnostics",
   "verification": "sha256sum physical.tsv e confronto con file_hashes"
 }
