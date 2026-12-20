@@ -28,3 +28,8 @@ F2-diagnosi	R0/S0	GET	byte	9437184	integri_Nettle
 F2-diagnosi	R0/S1	GET	byte	9437184	integri_Marvell
 F2-diagnosi	R0/S1	READ_pieno	operazioni_CBC_e_ECB	69+69	zero_fallback
 F2-diagnosi	R0/S1	READ_residuo	operazioni_CBC_e_ECB	9+9	zero_fallback
+F2	R0/S0	SMB_isolato_throughput	MiB/s_min_max	2.40–2.67	4_finestre_integre
+F2	R0/S1	SMB_isolato_throughput	MiB/s_min_max	6.40–7.20	4_finestre_integre
+F2	R0/S0_vs_S1	SMB_isolato_delta_byte_ordine_01	MiB_mediana	264	osservato
+F2	R0/S0_vs_S1	SMB_isolato_delta_byte_ordine_10	MiB_mediana	240	osservato
+F2	R0/S0	SMB_isolato_deriva_pausa_massima	ns	2500071411	limite_2000000730_superato

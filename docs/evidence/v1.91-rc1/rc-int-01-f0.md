@@ -16,3 +16,47 @@ Durante l'integrazione l'audit dell'immagine r4 ha rilevato l'assenza di tre voc
 La root è stata aggiornata con il kernel C2+C0 già in servizio. Il primo RESET è arrivato prima del completamento dello staging sul router. La procedura di banco ora richiede conferma di attivazione e rilettura completa via TFTP prima di RESET. Un nuovo tentativo ha ricevuto l'immagine QNAP con digest verificato indipendentemente dal PC. QTS 4.0.1 ha avviato il banco senza supporti. Per il ritorno a Revival, le due letture NOR prima e le due letture dopo corrispondono al modello integrale. L'intervento ha conservato U-Boot, il suo ambiente, RootFS2, l’ultimo blocco di mtd1 e la configurazione acquisita all'inizio della sessione QTS. [Recupero QNAP](https://github.com/LoreXaI/Revival-OS/blob/8791b53a3867d55b9c648b61bcb85d4208e19049/wiki/docs/flows/qnap-recovery.md)
 
 Il primo avvio R0 in RAM ha verificato l'identità della build, entrambe le interfacce e 4 MiB integri in ricezione e trasmissione. Zero incrementi di IRQ non gestiti nel campione del controllo breve. Tornata la USB con i vassoi nelle posizioni originali, R0 è ripartito con root in sola lettura e Samba S0 attivo. I parametri RX/TX sono 250/0 µs, il ring RX è 128 e la porta del banco ha negoziato 1 GbE full-duplex. Il TFTP temporaneo è stato rimosso e la configurazione ordinaria del router verificata. Le ricevute originali, compresi trasferimenti e letture NOR, restano nell'archivio privato.
+
+## Riferimento Ethernet su R0
+
+Il download SSH era l’unica classe ammessa dalla calibrazione A/A. Ha completato tutte e tre le repliche di riferimento F1 da 64 MiB con digest verificato. Il confronto con ETH-H e R1 richiede le relative acquisizioni negli altri avvii. [Esiti delle sei classi A/A](../../../wiki/docs/testing/evidence/rc-int-01/f0/physical.tsv)
+
+Tre trasferimenti RX funzionali hanno verificato 64 MiB via SSH, 128 MiB via TCP e 2 MiB via TCP con scritture applicative da 64 B. Tutti i digest e i controlli finali corrispondono. Il caso da 128 MiB ha confermato la prevalenza dei frame MAC grandi. Nel caso da 2 MiB la distribuzione MAC resta sotto il criterio per la classe piccola. I contatori di classe MAC sommano entrambe le direzioni. Queste tre prove hanno identificativi separati dalle misure F1.
+
+| Ricevuta privata | SHA-256 del manifest |
+|---|---|
+| R0 F1 download SSH | `752de39f6809d401fb2fa951656986d7c24776f862dca1c853b82c9f3b471f58` |
+| R0 RX funzionale, upload | `5b85d3db998e4e51d117ce6aeddfcb182eccf526ffdd8057e471c4dc88d81f18` |
+| R0 RX funzionale, TCP 128 MiB | `e6c26b0d5e44339af3dd430e69e1c2a771de4acc259f3afb33ec7ba49eb087ea` |
+| R0 RX funzionale, TCP 2 MiB | `599225a3048391e3ccb73a717ba7328a25a23e926d9f57e7a3ea5be1a50dabc2` |
+
+## Ripetibilità Samba su R0
+
+| Carico | Finestre del primo lotto | Esito |
+|---|---:|---|
+| SMB isolato | 12 su 12 integre | Ammesso al confronto S0/S1 |
+| SMB con NFS a 8 MiB/s | 12 su 12 integre | Sospeso. Differenza massima interna alle coppie di 4,30 s per la pausa massima SMB e di 24.856 KiB per la memoria disponibile, oltre i limiti di 3 s e 16.384 KiB |
+| SMB con NFS libero | 3 integre, 1 interrotta, 8 non avviate | Sospeso. Scadenza del segnale del guardiano di salute nella quarta finestra. Chiusura e servizio ordinario verificati |
+| Due client SMB | 1 integra ammessa, 1 interrotta, 10 non avviate | Sospeso. Nella seconda finestra 64 MiB integri per client. I tick occupati (67,630 s) superano di 30 ms il valore centrale dei contatori (67,600 s), entro l’intervallo temporale campionato (67,460–67,740 s). Il criterio congelato richiede coerenza con il valore centrale |
+| Due client SMB con NFS a 8 MiB/s | 12 non avviate | Classe con due client incompleta |
+| Upload SMB | 1 interrotta, 11 non avviate | Digest del primo PUT verificato. Un errore nello strumento ha richiesto la revisione del controllo finale, che cercava due GET al termine del PUT |
+| Upload SMB, secondo lotto | 6 integre ammesse, 1 interrotta, 5 non avviate | Sospeso. Il settimo PUT è integro, con 10,060 s di tick CPU occupati su 10,055 s fra i punti centrali. Zero errori, drop e overrun MAC. Pulizia e servizio ordinario verificati |
+
+Gli esiti sospesi restano esclusi dal confronto cronometrato. La prova diagnostica a 9 MiB per stack attribuisce a Marvell le due risposte S1 e a Nettle le due risposte S0. È distinta dai tempi OFF, durante i quali il provider per finestra resta ignoto.
+
+La correzione del banco PUT è stata testata offline su 11 casi. Il secondo lotto riparte dalla prima finestra ed è legato all’inventario SHA-256 del primo. Le soglie e il criterio dei contatori sono quelli già fissati. La ricevuta di calibrazione `5a56f5163b66186ab608e2bf583653d8cf323ab610c411b7a27cfcab3f2b6654` vincola i sei esiti e ammette il solo SMB isolato.
+
+## Confronto S0/S1 isolato su R0
+
+Le otto finestre da 60 s hanno concluso i trasferimenti e la verifica dei prefissi. I quattro confronti appaiati alternano 01, 10, 10 e 01. Il NAS usa RAID1 inattivo e file inizialmente freddi. Il listener di produzione resta su S0. Durante la misura la diagnostica provider è spenta.
+
+| Indicatore | S0 | S1 |
+|---|---:|---:|
+| Throughput SMB, minimo–massimo | 2,40–2,67 MiB/s | 6,40–7,20 MiB/s |
+| CPU NAS per MiB nella finestra dei contatori, mediana | 412 ms | 151 ms |
+| CPU worker per MiB sul tratto campionato, mediana | 147 ms | 40 ms |
+| Pausa massima di avanzamento locale, minimo–massimo | 7,10–9,60 s | 4,00–4,60 s |
+
+La mediana dei delta S1–S0 è +264 MiB in ordine 01 e +240 MiB in ordine 10. Il p95 dashboard cresce rispettivamente di 138 e 438 ms, entro il margine appaiato. La cadenza TX cresce oltre il margine. La pausa massima del controllo S0 scende di 2,50 s tra il primo e l’ultimo riferimento. Supera il margine di circa 2,00 s, quindi il confronto resta inconcludente ai fini della qualifica. Il guadagno osservato riguarda SMB in isolamento. Le classi con NFS, due client e upload restano sospese. La pulizia e il servizio ordinario sono stati verificati al termine.
+
+Il report del confronto, ricalcolato dalla review offline del lotto chiuso, ha SHA-256 `ecab225c91c19ac01af038e74739b6df4de6232b46e085639b12907a5d85211c`. Inventario delle fonti private `cfae1dee1faf21ad0d88eff7faabe4776ca109fec1885c72133ad227e30743cf`.
