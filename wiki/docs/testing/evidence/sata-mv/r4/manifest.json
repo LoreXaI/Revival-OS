@@ -1,0 +1,17 @@
+{
+  "topic": "sata-mv",
+  "version": "r4",
+  "attachments": {
+    "inventory.tsv": "dcaaa2289e87fcf895a8cbd57d4b153b9f1051183f75739768974f37d57ae139"
+  },
+  "sources": [
+    {
+      "commit": "610c292ea8ada622f184970c5bdf1729f4715460",
+      "path": "docs/evidence/v1.91-rc1/sata-mv/inventory.tsv",
+      "sha256": "7cb062d17c8cbad6335e9c2d3d7896fa253960125c435978dc78872e9f4cd3eb"
+    }
+  ],
+  "scope": "Inventario passivo TS-419P+ r4, unità in numero di richieste e microsecondi",
+  "limits": "Nessuna mappa fisica delle baie, controller integrato senza driver associato.",
+  "reproduce": "Estrarre dal TSV di origine le righe con i nomi di campo riportati nella seconda colonna, mantenendo ordine e intestazione."
+}

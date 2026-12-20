@@ -1,5 +1,7 @@
 # SATA Marvell sul TS-419P+
 
+[Inventario r4](evidence/sata-mv/r4/inventory.tsv) · [Origine e limiti](evidence/sata-mv/r4/manifest.json) · [Impronte](evidence/sata-mv/r4/SHA256SUMS.txt)
+
 **Ricerca sperimentale · 1.91-rc1 r4 · 20 dicembre 2026**
 
 Il TS-419P+ dispone di due controller SATA. Sulla r4 osservata, **tutte e quattro le porte ATA registrate appartengono al Marvell 88SX7042 PCIe**. Il controller integrato nel Kirkwood non ha completato l’inizializzazione.

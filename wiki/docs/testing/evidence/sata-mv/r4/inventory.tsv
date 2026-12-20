@@ -1,0 +1,15 @@
+scope	field	observed
+r4	kernel	6.12.119-lcd-lab-revival-direct-services
+PCI	id	11ab:7042
+PCI	driver	sata_mv
+PCI	ports	ata1,ata2,ata3,ata4
+PCI	irq	35 mvebu-INTx Level
+ata1	queue_depth	31
+ata2	queue_depth	31
+sata_mv	irq_coalescing_io_count	0
+sata_mv	irq_coalescing_usecs	0
+f1080000.sata	driver	unbound
+f1082000.sata-phy	driver	phy-mvebu-sata
+f1084000.sata-phy	driver	phy-mvebu-sata
+kernel_log	PIN21_owner	f1076000.ethernet-controller
+kernel_log	PIN21_request	f1080000.sata -EINVAL
