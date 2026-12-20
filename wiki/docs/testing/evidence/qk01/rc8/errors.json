@@ -1,0 +1,88 @@
+{
+  "event": {
+    "schema": "qk-cal-v1",
+    "source_kind": "physical",
+    "op": "index",
+    "data": {
+      "contract": "rc8-hw1-v1",
+      "manifest": "de457e807013c81e98817aef8b5660319d2bcaf43c729ab69ee29c79f4af1ccb",
+      "reason": "observed-single-session-no-forecast"
+    }
+  },
+  "receipt": {
+    "archived": "de457e807013c81e98817aef8b5660319d2bcaf43c729ab69ee29c79f4af1ccb",
+    "fit_allowed": false,
+    "comparable": false
+  },
+  "attachment_sha256": "a770057cd03be7363c8f1385f8f5c4d95fbb38039fd229477e2ca664c1016fb4",
+  "retrospective": [
+    {
+      "direction": "get",
+      "metric": "smb_MiB_s",
+      "n": 33,
+      "pooled": {
+        "reference": 4.598424510450624,
+        "mae": 0.21739807717376491,
+        "bias": -0.21359494783682256,
+        "max_abs": 0.3612991146044555
+      },
+      "directional": {
+        "reference": 4.821466737616431,
+        "mae": 0.06891149038698088,
+        "bias": 0.009447279328984889,
+        "max_abs": 0.2857938612253559
+      }
+    },
+    {
+      "direction": "put",
+      "metric": "smb_MiB_s",
+      "n": 33,
+      "pooled": {
+        "reference": 4.598424510450624,
+        "mae": 0.2731267062978643,
+        "bias": 0.2731267062978643,
+        "max_abs": 0.45337506821452145
+      },
+      "directional": {
+        "reference": 4.361310624845823,
+        "mae": 0.05874832481086231,
+        "bias": 0.03601282069306335,
+        "max_abs": 0.2162611826097205
+      }
+    },
+    {
+      "direction": "get",
+      "metric": "recheck_MiB_s",
+      "n": 33,
+      "pooled": {
+        "reference": 31.599848823152364,
+        "mae": 1.901535498145372,
+        "bias": 1.8952356877740086,
+        "max_abs": 5.1363499378434305
+      },
+      "directional": {
+        "reference": 30.58541026334785,
+        "mae": 1.2983668685209284,
+        "bias": 0.8807971279694947,
+        "max_abs": 4.1219113780389165
+      }
+    },
+    {
+      "direction": "put",
+      "metric": "recheck_MiB_s",
+      "n": 33,
+      "pooled": {
+        "reference": 31.599848823152364,
+        "mae": 2.8941877937219735,
+        "bias": 2.868673561717585,
+        "max_abs": 7.218503403438408
+      },
+      "directional": {
+        "reference": 32.19700935848931,
+        "mae": 3.465834097054532,
+        "bias": 3.465834097054532,
+        "max_abs": 7.815663938775355
+      }
+    }
+  ]
+}

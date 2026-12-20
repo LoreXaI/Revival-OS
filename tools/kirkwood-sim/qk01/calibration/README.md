@@ -45,3 +45,25 @@ python3 -B -m calibration review "$D/book" "$D/review.json"
 python3 -B -m calibration append "$D/book" "$D/restore.json"
 python3 -B -m calibration status "$D/book"
 ```
+
+## RC8 su HW1 · controllo retrospettivo
+
+Dal percorso `tools/kirkwood-sim/qk01`, con `MAIN` impostato alla radice del checkout ufficiale che contiene [l'estratto pubblico](https://github.com/LoreXaI/Revival-OS/tree/925a55ab45a341757f16c56fc66a710a6b2b33cb/wiki/docs/testing/evidence/archivio-hw1/v1), eseguire il confronto senza scritture.
+
+```bash
+SERIE="$MAIN/wiki/docs/testing/evidence/archivio-hw1/v1"
+python3 -B -m calibration.rc8 "$SERIE"
+python3 -B -m unittest calibration.test_rc8
+```
+
+Il comando controlla il digest del TSV sia nel manifesto sia contro il valore fissato nel codice. Verifica gli 82 ID ordinati, le modalità dei due servizi, il carico costante e il divieto di taratura. Le quattro righe A/B con entrambi i percorsi CESA attivi definiscono le mediane di riferimento di ciascun servizio. Il controllo riporta per i 33 GET e i 33 PUT prolungati media degli errori assoluti, errore medio con segno (riferimento meno osservazione) e massimo assoluto, tutti in MiB/s. La [scheda QK-01](../../../../wiki/docs/testing/qk01.md) riporta i risultati e i limiti.
+
+L'opzione `--event` restituisce unicamente la voce `index` del manifesto per un catalogo fisico. Se occorre controllarne l'importazione, usare un registro di prova vuoto nella propria directory temporanea, con `OUT` impostato a tale directory.
+
+```bash
+python3 -B -m calibration.rc8 "$SERIE" --event > "$OUT/rc8.json"
+python3 -B -m calibration append "$OUT/history.json" "$OUT/rc8.json" --source physical
+python3 -B -m calibration status "$OUT/history.json" --source physical
+```
+
+L'esito atteso è un evento di catalogo con `fit_allowed=false` e `comparable=false`, senza profili o punteggi ufficiali. Per il ripristino basta ritirare il registro temporaneo a prova conclusa. K5 e K6 restano invariati.

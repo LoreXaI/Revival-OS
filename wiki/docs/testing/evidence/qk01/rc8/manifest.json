@@ -1,0 +1,32 @@
+{
+  "topic": "qk01",
+  "version": "rc8",
+  "sources": {
+    "measurement": {
+      "commit": "568aee4f59b2272d1325f4aa5c818bf2e0b2d0e7",
+      "path": "cesa/smb-rtorrent-ab.md",
+      "lines": "57-80",
+      "origin": "Documento storico nel deposito riservato. Il commit si riferisce al testo.",
+      "sha256": "18cba02e1ad6b0fc0f06adad363770f2515ddea367f4f0134ebd0957ee9ebf4b"
+    },
+    "public": {
+      "branch": "main",
+      "path": "wiki/docs/testing/evidence/archivio-hw1/v1/cesa-rc8.tsv",
+      "sha256": "a770057cd03be7363c8f1385f8f5c4d95fbb38039fd229477e2ca664c1016fb4",
+      "manifest_sha256": "de457e807013c81e98817aef8b5660319d2bcaf43c729ab69ee29c79f4af1ccb",
+      "commit": "925a55ab45a341757f16c56fc66a710a6b2b33cb"
+    },
+    "method": {
+      "path": "tools/kirkwood-sim/qk01/calibration/rc8.py",
+      "sha256": "aff198e19ec3712433f4b578ebf14418a0e250998ff77f39862953983cd3e1da"
+    }
+  },
+  "attachments": {
+    "errors.json": "380dcb9d82443610e5c962e6b466bd9ee150014f2a1469141cf76d65086c4874"
+  },
+  "fit_allowed": false,
+  "scope": "RC8, HW1, Samba cifrato in RAM e recheck rTorrent locale. Entrambi i percorsi CESA attivi. Una sola sessione storica.",
+  "reproduce": "Da tools/kirkwood-sim/qk01 eseguire python3 -B -m calibration.rc8 \"$MAIN/wiki/docs/testing/evidence/archivio-hw1/v1\" con MAIN alla radice della wiki ufficiale. Confrontare lo standard output con errors.json.",
+  "units": "MiB/s. Errore pari al riferimento meno la misura. MAE è la media dei moduli, bias la media con segno e max_abs il massimo modulo.",
+  "limits": "66 cicli già osservati. Senza previsioni ufficiali abbinate, nessuna validazione hardware indipendente o stima del costo CPU."
+}
