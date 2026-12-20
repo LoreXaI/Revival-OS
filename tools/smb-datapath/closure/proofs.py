@@ -10,6 +10,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "qualification-8m"))
 import exchange
+from plan import BASE
 
 
 PROVIDER_SEQUENCE = [("afalg", 120), ("afalg", 128), ("afalg", 8192),
@@ -51,6 +52,7 @@ def write(batch, source, target):
     windows = b"".join(exchange.encode(row) for row in rows)
     tcp = b""
     manifest = exchange.metadata(batch, rows, hashes, windows, tcp)
+    manifest["source_base"] = BASE
     target.mkdir()
     for name,value in (("manifest.json",exchange.encode(manifest)), ("windows.jsonl",windows), ("tcp.jsonl",tcp)):
         (target/name).write_bytes(value)
