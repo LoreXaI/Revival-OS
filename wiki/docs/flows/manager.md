@@ -1,5 +1,7 @@
 # Revival OS Manager
 
+**Sorgenti del ramo 0.4.1.** In Panoramica, [Attività NAS](https://github.com/LoreXaI/Revival-OS/blob/911185fde5bbecd325317366e4ecb8adbecb1968/manager/docs/candidate-0.4.md) distingue verifica e ricostruzione RAID. Conserva l’età dei campioni scaduti e mostra lo zero misurato. Il NAS decide quali attività autorizzare. Le istruzioni e i download della 0.3.0 sotto si riferiscono alla precedente anteprima.
+
 **[Manager 0.3.0 · anteprima](https://github.com/LoreXaI/Revival-OS/releases/tag/manager-v0.3.0)** · [Windows x64 · EXE](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/RevivalManager-Setup.exe) · [Ubuntu 26.04 x64 · DEB](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/revival-manager_0.3.0_amd64.deb) · [Sorgenti Manager · TAR.GZ](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/revival_manager-0.3.0.tar.gz) · [Wheel Python](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/revival_manager-0.3.0-py3-none-any.whl) · [SHA256SUMS](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/SHA256SUMS)
 
 [Manuale italiano · PDF](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/Revival-OS-Manager-IT.pdf) · [English manual · PDF](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/Revival-OS-Manager-EN.pdf) · [Wiki italiana · ZIP](https://github.com/LoreXaI/Revival-OS/releases/download/manager-v0.3.0/Revival-OS-1.90-Manager-0.3.0-wiki-it.zip)

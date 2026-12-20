@@ -1,5 +1,11 @@
 # Generare la wiki
 
+## Aggiornare la guida di questo ramo
+
+La [wiki ufficiale su main](https://github.com/LoreXaI/Revival-OS/blob/main/wiki/docs/index.md) raccoglie le decisioni consolidate. Qui documenta soltanto il contesto di `feature/manager-workload`, con versione, limiti e collegamenti dalle sezioni interessate. Distingui sempre prove fisiche, emulazione e simulazione.
+
+Per nuove qualifiche collega dall’[indice](../testing/index.md) la pagina tematica. Da quella pagina collega con percorsi relativi il minimo necessario in `wiki/docs/testing/evidence/<tema>/<versione>/` (estratto, `manifest.json`, `SHA256SUMS.txt`). Preserva le serie precedenti. Segui il [metodo ufficiale](https://github.com/LoreXaI/Revival-OS/blob/main/wiki/docs/testing/metodo-laboratorio.md#dove-depositare-le-prove) per fonti e verifica. Compila in modalità rigorosa anche con `-f wiki/mkdocs-offline.yml` e controlla i collegamenti senza rete.
+
 La wiki usa MkDocs con Material. Le pagine sono in `wiki/docs/`, il menu in `wiki/mkdocs.yml` e le dipendenze Python con le versioni fissate in `wiki/requirements.txt`.
 
 ## Compilazione e anteprima
