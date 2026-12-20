@@ -101,6 +101,8 @@ In un pilota a RAID inattivo, SMB è passato da **2,56 MiB/s** da solo a **1,28 
 
 Sul banco K5 con Ethernet C2 sperimentale, RAID1 inattivo e NFS libero, ridurre il massimo READ da 8 MiB a 256 KiB nel solo server isolato ha portato la pausa massima mediana del file da **14,0 a 2,7 s** e la velocità SMB da **1,07 a 1,20 MiB/s**. NFS è rimasto a circa 23,6 MiB/s. Le sei coppie con NFS limitato e libero sono state osservate per 60 secondi a braccio, con verifica dei prefissi ricevuti. La configurazione Samba pubblica usa il riferimento da 8 MiB. [Banco fisico K5, limiti e dati](https://github.com/LoreXaI/Revival-OS/blob/experimental/smb-datapath/docs/evidence/v1.91-rc1/smb-k5-physical.md)
 
+La riserva fisica per il simulatore ha ripetuto una coppia per offerta NFS con lo stesso NAS. A 256 KiB le pause SMB si sono accorciate in entrambe le coppie. Con NFS a 8 MiB/s, SMB è passato da 2,40 a 1,95 MiB/s e il p95 della dashboard è salito da 1,76 a 2,17 s. La riserva è stata raccolta a modello già congelato. [Protocollo, risultati e dati della riserva](https://github.com/LoreXaI/Revival-OS/blob/experimental/smb-datapath/docs/evidence/v1.91-rc1/smb-k5-holdout.md)
+
 ### Qualifica storage e livelli RAID
 
 La qualificazione funzionale usa dischi virtuali in ARM926 per le geometrie previste dal catalogo Revival. Le misure fisiche di concorrenza, latenza e comportamento dei dischi riguardano il RAID1 a due membri del TS-419P+. Linux MD consente di studiare separatamente velocità e profondità della sincronizzazione. La campagna confronta configurazioni prima di proporre impostazioni per la candidata. [Piano e perimetro di qualifica](https://github.com/LoreXaI/Revival-OS/blob/candidate/1.91/docs/evidence/v1.91-rc1/storage-concurrency-plan.md)
