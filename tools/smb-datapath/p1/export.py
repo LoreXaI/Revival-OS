@@ -125,11 +125,15 @@ def worker(phase,attempt,check,p):
         require(values["clk_tck"]==100 and values["uptime_ns"]<=values["uptime_end_ns"]
                 and values["send_ns"] < values["reply_ns"], "endpoint")
         for group,keys in (("status_kib","VmRSS VmHWM RssAnon RssFile RssShmem VmSwap VmData"),
-                           ("vmstat","pswpin pswpout pgscan_direct pgsteal_direct pgmajfault oom_kill"),
+                           ("vmstat","pswpin pswpout pgscan_direct pgsteal_direct pgmajfault oom_kill "
+                                     "workingset_refault_anon workingset_refault_file"),
+                           ("pressure_total_us","some full"),
                            ("memory_kib","MemAvailable SwapFree SwapTotal")):
-            optional={k:src[group].get(k) for k in keys.split()}
+            optional={k:src.get(group,{}).get(k) for k in keys.split()}
             require(all(v is None or x.uint(v) for v in optional.values()),"memory counters")
             values[group]={k:v for k,v in optional.items() if v is not None}
+        if "threads" in src:
+            values.update(x.take(src,"threads cminflt cmajflt cutime cstime"))
         require(values["status_kib"]["VmRSS"]==values["rss_kib"],"worker RSS")
         points.append(values)
     delta={k:b[k]-a[k] for k in ("user","system","minflt","majflt")}
