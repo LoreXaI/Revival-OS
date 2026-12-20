@@ -1,0 +1,14 @@
+# SATA-01 · finestra futura riservata al coordinatore del banco
+
+**In fase 6 si verificano soltanto copie locali.** Nessun uso del NAS, flash, avvio di immagine o variazione dei servizi. Questa scheda riprende la [procedura congelata](../k5/qualification.md) e i suoi controlli di recupero.
+
+| Fase | Cosa registrare | Arresto o passaggio |
+|---|---|---|
+| Prima del banco | Operatore, disponibilità esclusiva esplicita, backup dati con verifica indipendente, coppia di recupero e root dedicata verificate, geometria e SHA-256 attesi, dischi di produzione scollegati a macchina spenta | Rinviare in caso di dubbio sulle copie, sul percorso di recupero o sulla presenza di supporti di produzione |
+| Controllo r4 | Senza dischi, niente montaggio o assemblaggio automatico, kernel, moduli, rete, crediti e profili IRQ bloccati, SATA 0/0, DTB iniziale r4 | Confermare i due PHY SATA, GE0 e GE1, proprietario GE1 dei pin MPP20–23, entrambi i ponti PCIe e le quattro porte del 7042 |
+| Solo SATA-01 | A parità del resto cambiare esclusivamente il DTB nella finestra autorizzata. Verificare sul sistema stato dei pin e driver tramite gli strumenti supportati | L’host integrato deve acquisire il driver oltre ai due PHY. Nessuna scrittura diretta di registri. Stop in caso di regressione dei link, di un’identità o del 7042 |
+| Porte singole | Spegnere tra le posizioni. Provare una presa posteriore alla volta con supporto dedicato e dati sintetici verificabili. Registrare antenato, porta locale, negoziazione, contatori e SHA-256 alla rilettura. Ripetere per le quattro baie | Due percorsi SoC distinti e quattro PCIe distinti. Un indice sdX, un LED o l’ordine di enumerazione non prova il cablaggio |
+| Due link e due LAN | Dopo la mappa individuale provare entrambi i link SATA. Verificare trasferimenti e digest in entrambe le direzioni prima su GE0 e GE1 singolarmente, poi insieme. Confrontare separatamente supporti, rete e carico combinato | Fermare il lavoro per caduta di link, digest discordante, errore o reset storage, allarme termico, perdita di controllo o telemetria |
+| Rientro | Ripristinare la coppia iniziale con il DTB r4. Ricontrollare impronte, pin, PHY, porte, route delle due LAN, ventilazione, servizi, salute e digest. Annotare esito e ora di chiusura | Nessun ricollegamento dei dischi di produzione fino all’accettazione dell’operatore. Conservare i tentativi falliti e la causa |
+
+Allegare solo riduzioni anonime. Distinguere sempre `pcie_7042` e `soc_kirkwood` con intervalli e porte espliciti. Separare i settori MD dai settori dei membri. Il collaudo del cablaggio resta indipendente da tuning, sonda di rete e offload. Verificare prima del banco le [precauzioni di ripristino](../phase2.md) e la [preparazione del kit](../../../../../kit/README.md#check-the-nor-footprint-offline).

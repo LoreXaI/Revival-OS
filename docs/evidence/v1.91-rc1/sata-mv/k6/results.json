@@ -1,0 +1,5106 @@
+{
+  "baseline": {
+    "commit": "c6033672f863268b6b09c48972534d5944078812",
+    "historic": {
+      "clear_ok": 448,
+      "clear_pending": 32,
+      "preserve_ok": 480
+    },
+    "sha256": "2a17ab985586b846e0edba99a45edffbb7c99fb37cb5c5377fc3f079e29fce6d",
+    "shortest_responses": 2
+  },
+  "code_sha256": {
+    "arbiter.py": "c00845706ef4bc57f787cf7e8c73cd5e9273851dedd33d7d4bd1737c754a990d",
+    "sata06.py": "c137ab4d1386106aa2c148d0b34f38c9da64d9b385c2cb5502fb4460cd77e81d"
+  },
+  "cost_bus_memory_shared": {
+    "high": [
+      4096,
+      512,
+      true
+    ],
+    "low": [
+      1024,
+      128,
+      true
+    ],
+    "none": [
+      1024,
+      128,
+      false
+    ],
+    "off": [
+      0,
+      0,
+      false
+    ]
+  },
+  "cpu": {
+    "deferred_per_io_ns": 1600,
+    "entry_ns": 1200,
+    "mac_batch_ns": 8000,
+    "mac_irq_ns": 1700,
+    "sample_after_ns": 1000,
+    "sata_irq_ns": 3440
+  },
+  "load": {
+    "mac_bytes": 16384,
+    "mac_dma_ns": 2000,
+    "period_ns": 400000,
+    "port_bytes": 131072,
+    "rounds": 64,
+    "sata_dma_ns": 20000
+  },
+  "quantum_bytes": 4096,
+  "schema_version": "sata-k6-v1",
+  "simulations": [
+    {
+      "cpu_deferred_ns": 716800,
+      "cpu_irq_ns": 482560,
+      "devices": [
+        {
+          "binding": "bound",
+          "controller_id": "GE0",
+          "irq_actions": 64,
+          "orion_hwirq": 11,
+          "ports": [
+            {
+              "bus_ns": 0,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 5000,
+              "memory_ns": 0,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "absent",
+          "controller_id": "GE1",
+          "irq_actions": null,
+          "missing_reason": "LAN omitted",
+          "orion_hwirq": 15,
+          "ports": []
+        },
+        {
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_actions": 64,
+          "mmio_reads": 512,
+          "mmio_writes": 320,
+          "orion_hwirq": 9,
+          "ports": [
+            {
+              "bus_ns": 0,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 24000,
+              "memory_ns": 0,
+              "peak_ncq": 1,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 0,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 24000,
+              "memory_ns": 0,
+              "peak_ncq": 1,
+              "port": 1,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "binding": "absent",
+          "controller_id": "soc_kirkwood",
+          "irq_actions": null,
+          "missing_reason": "unbound controller",
+          "orion_hwirq": 21,
+          "ports": []
+        }
+      ],
+      "elapsed_ns": 25231840,
+      "first_round": [
+        {
+          "bus_ns": 0,
+          "dma_ns": 2000,
+          "end_ns": 2000,
+          "memory_ns": 0,
+          "owner": "GE0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 0,
+          "dma_ns": 20000,
+          "end_ns": 20000,
+          "memory_ns": 0,
+          "owner": "pcie_7042.0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 0,
+          "dma_ns": 20000,
+          "end_ns": 20000,
+          "memory_ns": 0,
+          "owner": "pcie_7042.1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        }
+      ],
+      "idle_ns": 24032480,
+      "order": "forward",
+      "profile": "off",
+      "snapshots": {
+        "11": 64,
+        "9": 64
+      },
+      "source_kind": "simulated",
+      "status": "success",
+      "topology": "lan1_7042"
+    },
+    {
+      "cpu_deferred_ns": 716800,
+      "cpu_irq_ns": 482560,
+      "devices": [
+        {
+          "binding": "bound",
+          "controller_id": "GE0",
+          "irq_actions": 64,
+          "orion_hwirq": 11,
+          "ports": [
+            {
+              "bus_ns": 0,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 5000,
+              "memory_ns": 0,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "absent",
+          "controller_id": "GE1",
+          "irq_actions": null,
+          "missing_reason": "LAN omitted",
+          "orion_hwirq": 15,
+          "ports": []
+        },
+        {
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_actions": 64,
+          "mmio_reads": 512,
+          "mmio_writes": 320,
+          "orion_hwirq": 9,
+          "ports": [
+            {
+              "bus_ns": 0,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 24000,
+              "memory_ns": 0,
+              "peak_ncq": 1,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 0,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 24000,
+              "memory_ns": 0,
+              "peak_ncq": 1,
+              "port": 1,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "binding": "absent",
+          "controller_id": "soc_kirkwood",
+          "irq_actions": null,
+          "missing_reason": "unbound controller",
+          "orion_hwirq": 21,
+          "ports": []
+        }
+      ],
+      "elapsed_ns": 25231840,
+      "first_round": [
+        {
+          "bus_ns": 0,
+          "dma_ns": 20000,
+          "end_ns": 20000,
+          "memory_ns": 0,
+          "owner": "pcie_7042.1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 0,
+          "dma_ns": 20000,
+          "end_ns": 20000,
+          "memory_ns": 0,
+          "owner": "pcie_7042.0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 0,
+          "dma_ns": 2000,
+          "end_ns": 2000,
+          "memory_ns": 0,
+          "owner": "GE0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        }
+      ],
+      "idle_ns": 24032480,
+      "order": "reverse",
+      "profile": "off",
+      "snapshots": {
+        "11": 64,
+        "9": 64
+      },
+      "source_kind": "simulated",
+      "status": "success",
+      "topology": "lan1_7042"
+    },
+    {
+      "cpu_deferred_ns": 716800,
+      "cpu_irq_ns": 482560,
+      "devices": [
+        {
+          "binding": "bound",
+          "controller_id": "GE0",
+          "irq_actions": 64,
+          "orion_hwirq": 11,
+          "ports": [
+            {
+              "bus_ns": 262144,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 9608,
+              "memory_ns": 32768,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "absent",
+          "controller_id": "GE1",
+          "irq_actions": null,
+          "missing_reason": "LAN omitted",
+          "orion_hwirq": 15,
+          "ports": []
+        },
+        {
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_actions": 64,
+          "mmio_reads": 512,
+          "mmio_writes": 320,
+          "orion_hwirq": 9,
+          "ports": [
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 60864,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 60864,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 1,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "binding": "absent",
+          "controller_id": "soc_kirkwood",
+          "irq_actions": null,
+          "missing_reason": "unbound controller",
+          "orion_hwirq": 21,
+          "ports": []
+        }
+      ],
+      "elapsed_ns": 25268704,
+      "first_round": [
+        {
+          "bus_ns": 4096,
+          "dma_ns": 2000,
+          "end_ns": 6608,
+          "memory_ns": 512,
+          "owner": "GE0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 56864,
+          "memory_ns": 4096,
+          "owner": "pcie_7042.0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 56864,
+          "memory_ns": 4096,
+          "owner": "pcie_7042.1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        }
+      ],
+      "idle_ns": 24069344,
+      "order": "forward",
+      "profile": "none",
+      "snapshots": {
+        "11": 64,
+        "9": 64
+      },
+      "source_kind": "simulated",
+      "status": "success",
+      "topology": "lan1_7042"
+    },
+    {
+      "cpu_deferred_ns": 716800,
+      "cpu_irq_ns": 482560,
+      "devices": [
+        {
+          "binding": "bound",
+          "controller_id": "GE0",
+          "irq_actions": 64,
+          "orion_hwirq": 11,
+          "ports": [
+            {
+              "bus_ns": 262144,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 9608,
+              "memory_ns": 32768,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "absent",
+          "controller_id": "GE1",
+          "irq_actions": null,
+          "missing_reason": "LAN omitted",
+          "orion_hwirq": 15,
+          "ports": []
+        },
+        {
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_actions": 64,
+          "mmio_reads": 512,
+          "mmio_writes": 320,
+          "orion_hwirq": 9,
+          "ports": [
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 60864,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 60864,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 1,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "binding": "absent",
+          "controller_id": "soc_kirkwood",
+          "irq_actions": null,
+          "missing_reason": "unbound controller",
+          "orion_hwirq": 21,
+          "ports": []
+        }
+      ],
+      "elapsed_ns": 25268704,
+      "first_round": [
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 56864,
+          "memory_ns": 4096,
+          "owner": "pcie_7042.1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 56864,
+          "memory_ns": 4096,
+          "owner": "pcie_7042.0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 4096,
+          "dma_ns": 2000,
+          "end_ns": 6608,
+          "memory_ns": 512,
+          "owner": "GE0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        }
+      ],
+      "idle_ns": 24069344,
+      "order": "reverse",
+      "profile": "none",
+      "snapshots": {
+        "11": 64,
+        "9": 64
+      },
+      "source_kind": "simulated",
+      "status": "success",
+      "topology": "lan1_7042"
+    },
+    {
+      "cpu_deferred_ns": 716800,
+      "cpu_irq_ns": 779520,
+      "devices": [
+        {
+          "binding": "bound",
+          "controller_id": "GE0",
+          "irq_actions": 64,
+          "orion_hwirq": 11,
+          "ports": [
+            {
+              "bus_ns": 262144,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 9608,
+              "memory_ns": 32768,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "absent",
+          "controller_id": "GE1",
+          "irq_actions": null,
+          "missing_reason": "LAN omitted",
+          "orion_hwirq": 15,
+          "ports": []
+        },
+        {
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_actions": 128,
+          "mmio_reads": 640,
+          "mmio_writes": 384,
+          "orion_hwirq": 9,
+          "ports": [
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 4608,
+              "max_to_handler_ns": 65472,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 0,
+              "queue_ns": 294912,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 41472,
+              "max_to_handler_ns": 102336,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 1,
+              "queue_ns": 2654208,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "binding": "absent",
+          "controller_id": "soc_kirkwood",
+          "irq_actions": null,
+          "missing_reason": "unbound controller",
+          "orion_hwirq": 21,
+          "ports": []
+        }
+      ],
+      "elapsed_ns": 25308576,
+      "first_round": [
+        {
+          "bus_ns": 4096,
+          "dma_ns": 2000,
+          "end_ns": 6608,
+          "memory_ns": 512,
+          "owner": "GE0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 61472,
+          "memory_ns": 4096,
+          "owner": "pcie_7042.0",
+          "queue_ns": 4608,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 98336,
+          "memory_ns": 4096,
+          "owner": "pcie_7042.1",
+          "queue_ns": 41472,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        }
+      ],
+      "idle_ns": 23812256,
+      "order": "forward",
+      "profile": "low",
+      "snapshots": {
+        "11": 64,
+        "9": 128
+      },
+      "source_kind": "simulated",
+      "status": "success",
+      "topology": "lan1_7042"
+    },
+    {
+      "cpu_deferred_ns": 716800,
+      "cpu_irq_ns": 779520,
+      "devices": [
+        {
+          "binding": "bound",
+          "controller_id": "GE0",
+          "irq_actions": 64,
+          "orion_hwirq": 11,
+          "ports": [
+            {
+              "bus_ns": 262144,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 73728,
+              "max_to_handler_ns": 83336,
+              "memory_ns": 32768,
+              "port": 0,
+              "queue_ns": 4718592,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "absent",
+          "controller_id": "GE1",
+          "irq_actions": null,
+          "missing_reason": "LAN omitted",
+          "orion_hwirq": 15,
+          "ports": []
+        },
+        {
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_actions": 128,
+          "mmio_reads": 640,
+          "mmio_writes": 384,
+          "orion_hwirq": 9,
+          "ports": [
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 36864,
+              "max_to_handler_ns": 97728,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 0,
+              "queue_ns": 2359296,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 60864,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 1,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "binding": "absent",
+          "controller_id": "soc_kirkwood",
+          "irq_actions": null,
+          "missing_reason": "unbound controller",
+          "orion_hwirq": 21,
+          "ports": []
+        }
+      ],
+      "elapsed_ns": 25303968,
+      "first_round": [
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 56864,
+          "memory_ns": 4096,
+          "owner": "pcie_7042.1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 93728,
+          "memory_ns": 4096,
+          "owner": "pcie_7042.0",
+          "queue_ns": 36864,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 4096,
+          "dma_ns": 2000,
+          "end_ns": 80336,
+          "memory_ns": 512,
+          "owner": "GE0",
+          "queue_ns": 73728,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        }
+      ],
+      "idle_ns": 23807648,
+      "order": "reverse",
+      "profile": "low",
+      "snapshots": {
+        "11": 64,
+        "9": 128
+      },
+      "source_kind": "simulated",
+      "status": "success",
+      "topology": "lan1_7042"
+    },
+    {
+      "cpu_deferred_ns": 716800,
+      "cpu_irq_ns": 779520,
+      "devices": [
+        {
+          "binding": "bound",
+          "controller_id": "GE0",
+          "irq_actions": 64,
+          "orion_hwirq": 11,
+          "ports": [
+            {
+              "bus_ns": 1048576,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 23432,
+              "memory_ns": 131072,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "absent",
+          "controller_id": "GE1",
+          "irq_actions": null,
+          "missing_reason": "LAN omitted",
+          "orion_hwirq": 15,
+          "ports": []
+        },
+        {
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_actions": 128,
+          "mmio_reads": 640,
+          "mmio_writes": 384,
+          "orion_hwirq": 9,
+          "ports": [
+            {
+              "bus_ns": 8388608,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 18432,
+              "max_to_handler_ns": 189888,
+              "memory_ns": 1048576,
+              "peak_ncq": 1,
+              "port": 0,
+              "queue_ns": 1179648,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 8388608,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 165888,
+              "max_to_handler_ns": 337344,
+              "memory_ns": 1048576,
+              "peak_ncq": 1,
+              "port": 1,
+              "queue_ns": 10616832,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "binding": "absent",
+          "controller_id": "soc_kirkwood",
+          "irq_actions": null,
+          "missing_reason": "unbound controller",
+          "orion_hwirq": 21,
+          "ports": []
+        }
+      ],
+      "elapsed_ns": 25543584,
+      "first_round": [
+        {
+          "bus_ns": 16384,
+          "dma_ns": 2000,
+          "end_ns": 20432,
+          "memory_ns": 2048,
+          "owner": "GE0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 131072,
+          "dma_ns": 20000,
+          "end_ns": 185888,
+          "memory_ns": 16384,
+          "owner": "pcie_7042.0",
+          "queue_ns": 18432,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 131072,
+          "dma_ns": 20000,
+          "end_ns": 333344,
+          "memory_ns": 16384,
+          "owner": "pcie_7042.1",
+          "queue_ns": 165888,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        }
+      ],
+      "idle_ns": 24047264,
+      "order": "forward",
+      "profile": "high",
+      "snapshots": {
+        "11": 64,
+        "9": 128
+      },
+      "source_kind": "simulated",
+      "status": "success",
+      "topology": "lan1_7042"
+    },
+    {
+      "cpu_deferred_ns": 716800,
+      "cpu_irq_ns": 702720,
+      "devices": [
+        {
+          "binding": "bound",
+          "controller_id": "GE0",
+          "irq_actions": 64,
+          "orion_hwirq": 11,
+          "ports": [
+            {
+              "bus_ns": 1048576,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 294912,
+              "max_to_handler_ns": 318344,
+              "memory_ns": 131072,
+              "port": 0,
+              "queue_ns": 18874368,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "absent",
+          "controller_id": "GE1",
+          "irq_actions": null,
+          "missing_reason": "LAN omitted",
+          "orion_hwirq": 15,
+          "ports": []
+        },
+        {
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_actions": 128,
+          "mmio_reads": 640,
+          "mmio_writes": 384,
+          "orion_hwirq": 9,
+          "ports": [
+            {
+              "bus_ns": 8388608,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 219648,
+              "issued": 64,
+              "max_queue_ns": 147456,
+              "max_to_handler_ns": 318344,
+              "memory_ns": 1048576,
+              "peak_ncq": 1,
+              "port": 0,
+              "queue_ns": 9437184,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 8388608,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 171456,
+              "memory_ns": 1048576,
+              "peak_ncq": 1,
+              "port": 1,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "binding": "absent",
+          "controller_id": "soc_kirkwood",
+          "irq_actions": null,
+          "missing_reason": "unbound controller",
+          "orion_hwirq": 21,
+          "ports": []
+        }
+      ],
+      "elapsed_ns": 25534284,
+      "first_round": [
+        {
+          "bus_ns": 131072,
+          "dma_ns": 20000,
+          "end_ns": 167456,
+          "memory_ns": 16384,
+          "owner": "pcie_7042.1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 131072,
+          "dma_ns": 20000,
+          "end_ns": 314912,
+          "memory_ns": 16384,
+          "owner": "pcie_7042.0",
+          "queue_ns": 147456,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 16384,
+          "dma_ns": 2000,
+          "end_ns": 315344,
+          "memory_ns": 2048,
+          "owner": "GE0",
+          "queue_ns": 294912,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        }
+      ],
+      "idle_ns": 24114764,
+      "order": "reverse",
+      "profile": "high",
+      "snapshots": {
+        "11,9": 64,
+        "9": 64
+      },
+      "source_kind": "simulated",
+      "status": "success",
+      "topology": "lan1_7042"
+    },
+    {
+      "cpu_deferred_ns": 1228800,
+      "cpu_irq_ns": 591360,
+      "devices": [
+        {
+          "binding": "bound",
+          "controller_id": "GE0",
+          "irq_actions": 64,
+          "orion_hwirq": 11,
+          "ports": [
+            {
+              "bus_ns": 0,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 5000,
+              "memory_ns": 0,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "GE1",
+          "irq_actions": 64,
+          "orion_hwirq": 15,
+          "ports": [
+            {
+              "bus_ns": 0,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 5000,
+              "memory_ns": 0,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_actions": 64,
+          "mmio_reads": 512,
+          "mmio_writes": 320,
+          "orion_hwirq": 9,
+          "ports": [
+            {
+              "bus_ns": 0,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 24000,
+              "memory_ns": 0,
+              "peak_ncq": 1,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 0,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 24000,
+              "memory_ns": 0,
+              "peak_ncq": 1,
+              "port": 1,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "binding": "absent",
+          "controller_id": "soc_kirkwood",
+          "irq_actions": null,
+          "missing_reason": "unbound controller",
+          "orion_hwirq": 21,
+          "ports": []
+        }
+      ],
+      "elapsed_ns": 25233440,
+      "first_round": [
+        {
+          "bus_ns": 0,
+          "dma_ns": 2000,
+          "end_ns": 2000,
+          "memory_ns": 0,
+          "owner": "GE0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 0,
+          "dma_ns": 2000,
+          "end_ns": 2000,
+          "memory_ns": 0,
+          "owner": "GE1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 0,
+          "dma_ns": 20000,
+          "end_ns": 20000,
+          "memory_ns": 0,
+          "owner": "pcie_7042.0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 0,
+          "dma_ns": 20000,
+          "end_ns": 20000,
+          "memory_ns": 0,
+          "owner": "pcie_7042.1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        }
+      ],
+      "idle_ns": 23413280,
+      "order": "forward",
+      "profile": "off",
+      "snapshots": {
+        "15,11": 64,
+        "9": 64
+      },
+      "source_kind": "simulated",
+      "status": "success",
+      "topology": "lan2_7042"
+    },
+    {
+      "cpu_deferred_ns": 1228800,
+      "cpu_irq_ns": 591360,
+      "devices": [
+        {
+          "binding": "bound",
+          "controller_id": "GE0",
+          "irq_actions": 64,
+          "orion_hwirq": 11,
+          "ports": [
+            {
+              "bus_ns": 0,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 5000,
+              "memory_ns": 0,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "GE1",
+          "irq_actions": 64,
+          "orion_hwirq": 15,
+          "ports": [
+            {
+              "bus_ns": 0,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 5000,
+              "memory_ns": 0,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_actions": 64,
+          "mmio_reads": 512,
+          "mmio_writes": 320,
+          "orion_hwirq": 9,
+          "ports": [
+            {
+              "bus_ns": 0,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 24000,
+              "memory_ns": 0,
+              "peak_ncq": 1,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 0,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 24000,
+              "memory_ns": 0,
+              "peak_ncq": 1,
+              "port": 1,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "binding": "absent",
+          "controller_id": "soc_kirkwood",
+          "irq_actions": null,
+          "missing_reason": "unbound controller",
+          "orion_hwirq": 21,
+          "ports": []
+        }
+      ],
+      "elapsed_ns": 25233440,
+      "first_round": [
+        {
+          "bus_ns": 0,
+          "dma_ns": 20000,
+          "end_ns": 20000,
+          "memory_ns": 0,
+          "owner": "pcie_7042.1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 0,
+          "dma_ns": 20000,
+          "end_ns": 20000,
+          "memory_ns": 0,
+          "owner": "pcie_7042.0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 0,
+          "dma_ns": 2000,
+          "end_ns": 2000,
+          "memory_ns": 0,
+          "owner": "GE1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 0,
+          "dma_ns": 2000,
+          "end_ns": 2000,
+          "memory_ns": 0,
+          "owner": "GE0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        }
+      ],
+      "idle_ns": 23413280,
+      "order": "reverse",
+      "profile": "off",
+      "snapshots": {
+        "15,11": 64,
+        "9": 64
+      },
+      "source_kind": "simulated",
+      "status": "success",
+      "topology": "lan2_7042"
+    },
+    {
+      "cpu_deferred_ns": 1228800,
+      "cpu_irq_ns": 591360,
+      "devices": [
+        {
+          "binding": "bound",
+          "controller_id": "GE0",
+          "irq_actions": 64,
+          "orion_hwirq": 11,
+          "ports": [
+            {
+              "bus_ns": 262144,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 9608,
+              "memory_ns": 32768,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "GE1",
+          "irq_actions": 64,
+          "orion_hwirq": 15,
+          "ports": [
+            {
+              "bus_ns": 262144,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 9608,
+              "memory_ns": 32768,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_actions": 64,
+          "mmio_reads": 512,
+          "mmio_writes": 320,
+          "orion_hwirq": 9,
+          "ports": [
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 60864,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 60864,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 1,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "binding": "absent",
+          "controller_id": "soc_kirkwood",
+          "irq_actions": null,
+          "missing_reason": "unbound controller",
+          "orion_hwirq": 21,
+          "ports": []
+        }
+      ],
+      "elapsed_ns": 25268704,
+      "first_round": [
+        {
+          "bus_ns": 4096,
+          "dma_ns": 2000,
+          "end_ns": 6608,
+          "memory_ns": 512,
+          "owner": "GE0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 4096,
+          "dma_ns": 2000,
+          "end_ns": 6608,
+          "memory_ns": 512,
+          "owner": "GE1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 56864,
+          "memory_ns": 4096,
+          "owner": "pcie_7042.0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 56864,
+          "memory_ns": 4096,
+          "owner": "pcie_7042.1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        }
+      ],
+      "idle_ns": 23448544,
+      "order": "forward",
+      "profile": "none",
+      "snapshots": {
+        "15,11": 64,
+        "9": 64
+      },
+      "source_kind": "simulated",
+      "status": "success",
+      "topology": "lan2_7042"
+    },
+    {
+      "cpu_deferred_ns": 1228800,
+      "cpu_irq_ns": 591360,
+      "devices": [
+        {
+          "binding": "bound",
+          "controller_id": "GE0",
+          "irq_actions": 64,
+          "orion_hwirq": 11,
+          "ports": [
+            {
+              "bus_ns": 262144,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 9608,
+              "memory_ns": 32768,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "GE1",
+          "irq_actions": 64,
+          "orion_hwirq": 15,
+          "ports": [
+            {
+              "bus_ns": 262144,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 9608,
+              "memory_ns": 32768,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_actions": 64,
+          "mmio_reads": 512,
+          "mmio_writes": 320,
+          "orion_hwirq": 9,
+          "ports": [
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 60864,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 60864,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 1,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "binding": "absent",
+          "controller_id": "soc_kirkwood",
+          "irq_actions": null,
+          "missing_reason": "unbound controller",
+          "orion_hwirq": 21,
+          "ports": []
+        }
+      ],
+      "elapsed_ns": 25268704,
+      "first_round": [
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 56864,
+          "memory_ns": 4096,
+          "owner": "pcie_7042.1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 56864,
+          "memory_ns": 4096,
+          "owner": "pcie_7042.0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 4096,
+          "dma_ns": 2000,
+          "end_ns": 6608,
+          "memory_ns": 512,
+          "owner": "GE1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 4096,
+          "dma_ns": 2000,
+          "end_ns": 6608,
+          "memory_ns": 512,
+          "owner": "GE0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        }
+      ],
+      "idle_ns": 23448544,
+      "order": "reverse",
+      "profile": "none",
+      "snapshots": {
+        "15,11": 64,
+        "9": 64
+      },
+      "source_kind": "simulated",
+      "status": "success",
+      "topology": "lan2_7042"
+    },
+    {
+      "cpu_deferred_ns": 1228800,
+      "cpu_irq_ns": 965120,
+      "devices": [
+        {
+          "binding": "bound",
+          "controller_id": "GE0",
+          "irq_actions": 64,
+          "orion_hwirq": 11,
+          "ports": [
+            {
+              "bus_ns": 262144,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 9608,
+              "memory_ns": 32768,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "GE1",
+          "irq_actions": 64,
+          "orion_hwirq": 15,
+          "ports": [
+            {
+              "bus_ns": 262144,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 4608,
+              "max_to_handler_ns": 14216,
+              "memory_ns": 32768,
+              "port": 0,
+              "queue_ns": 294912,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_actions": 128,
+          "mmio_reads": 640,
+          "mmio_writes": 384,
+          "orion_hwirq": 9,
+          "ports": [
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 9216,
+              "max_to_handler_ns": 70080,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 0,
+              "queue_ns": 589824,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 46080,
+              "max_to_handler_ns": 106944,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 1,
+              "queue_ns": 2949120,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "binding": "absent",
+          "controller_id": "soc_kirkwood",
+          "irq_actions": null,
+          "missing_reason": "unbound controller",
+          "orion_hwirq": 21,
+          "ports": []
+        }
+      ],
+      "elapsed_ns": 25313184,
+      "first_round": [
+        {
+          "bus_ns": 4096,
+          "dma_ns": 2000,
+          "end_ns": 6608,
+          "memory_ns": 512,
+          "owner": "GE0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 4096,
+          "dma_ns": 2000,
+          "end_ns": 11216,
+          "memory_ns": 512,
+          "owner": "GE1",
+          "queue_ns": 4608,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 66080,
+          "memory_ns": 4096,
+          "owner": "pcie_7042.0",
+          "queue_ns": 9216,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 102944,
+          "memory_ns": 4096,
+          "owner": "pcie_7042.1",
+          "queue_ns": 46080,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        }
+      ],
+      "idle_ns": 23119264,
+      "order": "forward",
+      "profile": "low",
+      "snapshots": {
+        "11": 64,
+        "15": 64,
+        "9": 128
+      },
+      "source_kind": "simulated",
+      "status": "success",
+      "topology": "lan2_7042"
+    },
+    {
+      "cpu_deferred_ns": 1228800,
+      "cpu_irq_ns": 965120,
+      "devices": [
+        {
+          "binding": "bound",
+          "controller_id": "GE0",
+          "irq_actions": 64,
+          "orion_hwirq": 11,
+          "ports": [
+            {
+              "bus_ns": 262144,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 78336,
+              "max_to_handler_ns": 87944,
+              "memory_ns": 32768,
+              "port": 0,
+              "queue_ns": 5013504,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "GE1",
+          "irq_actions": 64,
+          "orion_hwirq": 15,
+          "ports": [
+            {
+              "bus_ns": 262144,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 73728,
+              "max_to_handler_ns": 83336,
+              "memory_ns": 32768,
+              "port": 0,
+              "queue_ns": 4718592,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_actions": 128,
+          "mmio_reads": 640,
+          "mmio_writes": 384,
+          "orion_hwirq": 9,
+          "ports": [
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 36864,
+              "max_to_handler_ns": 97728,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 0,
+              "queue_ns": 2359296,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 60864,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 1,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "binding": "absent",
+          "controller_id": "soc_kirkwood",
+          "irq_actions": null,
+          "missing_reason": "unbound controller",
+          "orion_hwirq": 21,
+          "ports": []
+        }
+      ],
+      "elapsed_ns": 25311376,
+      "first_round": [
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 56864,
+          "memory_ns": 4096,
+          "owner": "pcie_7042.1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 93728,
+          "memory_ns": 4096,
+          "owner": "pcie_7042.0",
+          "queue_ns": 36864,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 4096,
+          "dma_ns": 2000,
+          "end_ns": 80336,
+          "memory_ns": 512,
+          "owner": "GE1",
+          "queue_ns": 73728,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 4096,
+          "dma_ns": 2000,
+          "end_ns": 84944,
+          "memory_ns": 512,
+          "owner": "GE0",
+          "queue_ns": 78336,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        }
+      ],
+      "idle_ns": 23117456,
+      "order": "reverse",
+      "profile": "low",
+      "snapshots": {
+        "11": 64,
+        "15": 64,
+        "9": 128
+      },
+      "source_kind": "simulated",
+      "status": "success",
+      "topology": "lan2_7042"
+    },
+    {
+      "cpu_deferred_ns": 1228800,
+      "cpu_irq_ns": 965120,
+      "devices": [
+        {
+          "binding": "bound",
+          "controller_id": "GE0",
+          "irq_actions": 64,
+          "orion_hwirq": 11,
+          "ports": [
+            {
+              "bus_ns": 1048576,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 23432,
+              "memory_ns": 131072,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "GE1",
+          "irq_actions": 64,
+          "orion_hwirq": 15,
+          "ports": [
+            {
+              "bus_ns": 1048576,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 18432,
+              "max_to_handler_ns": 41864,
+              "memory_ns": 131072,
+              "port": 0,
+              "queue_ns": 1179648,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_actions": 128,
+          "mmio_reads": 640,
+          "mmio_writes": 384,
+          "orion_hwirq": 9,
+          "ports": [
+            {
+              "bus_ns": 8388608,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 36864,
+              "max_to_handler_ns": 208320,
+              "memory_ns": 1048576,
+              "peak_ncq": 1,
+              "port": 0,
+              "queue_ns": 2359296,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 8388608,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 184320,
+              "max_to_handler_ns": 355776,
+              "memory_ns": 1048576,
+              "peak_ncq": 1,
+              "port": 1,
+              "queue_ns": 11796480,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "binding": "absent",
+          "controller_id": "soc_kirkwood",
+          "irq_actions": null,
+          "missing_reason": "unbound controller",
+          "orion_hwirq": 21,
+          "ports": []
+        }
+      ],
+      "elapsed_ns": 25562016,
+      "first_round": [
+        {
+          "bus_ns": 16384,
+          "dma_ns": 2000,
+          "end_ns": 20432,
+          "memory_ns": 2048,
+          "owner": "GE0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 16384,
+          "dma_ns": 2000,
+          "end_ns": 38864,
+          "memory_ns": 2048,
+          "owner": "GE1",
+          "queue_ns": 18432,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 131072,
+          "dma_ns": 20000,
+          "end_ns": 204320,
+          "memory_ns": 16384,
+          "owner": "pcie_7042.0",
+          "queue_ns": 36864,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 131072,
+          "dma_ns": 20000,
+          "end_ns": 351776,
+          "memory_ns": 16384,
+          "owner": "pcie_7042.1",
+          "queue_ns": 184320,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        }
+      ],
+      "idle_ns": 23368096,
+      "order": "forward",
+      "profile": "high",
+      "snapshots": {
+        "11": 64,
+        "15": 64,
+        "9": 128
+      },
+      "source_kind": "simulated",
+      "status": "success",
+      "topology": "lan2_7042"
+    },
+    {
+      "cpu_deferred_ns": 1228800,
+      "cpu_irq_ns": 888320,
+      "devices": [
+        {
+          "binding": "bound",
+          "controller_id": "GE0",
+          "irq_actions": 64,
+          "orion_hwirq": 11,
+          "ports": [
+            {
+              "bus_ns": 1048576,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 313344,
+              "max_to_handler_ns": 336776,
+              "memory_ns": 131072,
+              "port": 0,
+              "queue_ns": 20054016,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "GE1",
+          "irq_actions": 64,
+          "orion_hwirq": 15,
+          "ports": [
+            {
+              "bus_ns": 1048576,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 294912,
+              "max_to_handler_ns": 318344,
+              "memory_ns": 131072,
+              "port": 0,
+              "queue_ns": 18874368,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_actions": 128,
+          "mmio_reads": 640,
+          "mmio_writes": 384,
+          "orion_hwirq": 9,
+          "ports": [
+            {
+              "bus_ns": 8388608,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 219648,
+              "issued": 64,
+              "max_queue_ns": 147456,
+              "max_to_handler_ns": 318344,
+              "memory_ns": 1048576,
+              "peak_ncq": 1,
+              "port": 0,
+              "queue_ns": 9437184,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 8388608,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 171456,
+              "memory_ns": 1048576,
+              "peak_ncq": 1,
+              "port": 1,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "binding": "absent",
+          "controller_id": "soc_kirkwood",
+          "irq_actions": null,
+          "missing_reason": "unbound controller",
+          "orion_hwirq": 21,
+          "ports": []
+        }
+      ],
+      "elapsed_ns": 25547676,
+      "first_round": [
+        {
+          "bus_ns": 131072,
+          "dma_ns": 20000,
+          "end_ns": 167456,
+          "memory_ns": 16384,
+          "owner": "pcie_7042.1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 131072,
+          "dma_ns": 20000,
+          "end_ns": 314912,
+          "memory_ns": 16384,
+          "owner": "pcie_7042.0",
+          "queue_ns": 147456,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 16384,
+          "dma_ns": 2000,
+          "end_ns": 315344,
+          "memory_ns": 2048,
+          "owner": "GE1",
+          "queue_ns": 294912,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 16384,
+          "dma_ns": 2000,
+          "end_ns": 333776,
+          "memory_ns": 2048,
+          "owner": "GE0",
+          "queue_ns": 313344,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        }
+      ],
+      "idle_ns": 23430556,
+      "order": "reverse",
+      "profile": "high",
+      "snapshots": {
+        "11": 64,
+        "15,9": 64,
+        "9": 64
+      },
+      "source_kind": "simulated",
+      "status": "success",
+      "topology": "lan2_7042"
+    },
+    {
+      "cpu_deferred_ns": 1228800,
+      "cpu_irq_ns": 591360,
+      "devices": [
+        {
+          "binding": "bound",
+          "controller_id": "GE0",
+          "irq_actions": 64,
+          "orion_hwirq": 11,
+          "ports": [
+            {
+              "bus_ns": 0,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 5000,
+              "memory_ns": 0,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "GE1",
+          "irq_actions": 64,
+          "orion_hwirq": 15,
+          "ports": [
+            {
+              "bus_ns": 0,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 5000,
+              "memory_ns": 0,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_actions": 64,
+          "mmio_reads": 512,
+          "mmio_writes": 320,
+          "orion_hwirq": 9,
+          "ports": [
+            {
+              "bus_ns": 0,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 24000,
+              "memory_ns": 0,
+              "peak_ncq": 1,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 0,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 24000,
+              "memory_ns": 0,
+              "peak_ncq": 1,
+              "port": 1,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "binding": "bound",
+          "controller_id": "soc_kirkwood",
+          "irq_actions": 0,
+          "mmio_reads": 0,
+          "mmio_writes": 0,
+          "orion_hwirq": 21,
+          "ports": [],
+          "sata_count": 0,
+          "sata_usec": 0
+        }
+      ],
+      "elapsed_ns": 25233440,
+      "first_round": [
+        {
+          "bus_ns": 0,
+          "dma_ns": 2000,
+          "end_ns": 2000,
+          "memory_ns": 0,
+          "owner": "GE0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 0,
+          "dma_ns": 2000,
+          "end_ns": 2000,
+          "memory_ns": 0,
+          "owner": "GE1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 0,
+          "dma_ns": 20000,
+          "end_ns": 20000,
+          "memory_ns": 0,
+          "owner": "pcie_7042.0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 0,
+          "dma_ns": 20000,
+          "end_ns": 20000,
+          "memory_ns": 0,
+          "owner": "pcie_7042.1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        }
+      ],
+      "idle_ns": 23413280,
+      "order": "forward",
+      "profile": "off",
+      "snapshots": {
+        "15,11": 64,
+        "9": 64
+      },
+      "source_kind": "simulated",
+      "status": "success",
+      "topology": "lan2_empty"
+    },
+    {
+      "cpu_deferred_ns": 1228800,
+      "cpu_irq_ns": 591360,
+      "devices": [
+        {
+          "binding": "bound",
+          "controller_id": "GE0",
+          "irq_actions": 64,
+          "orion_hwirq": 11,
+          "ports": [
+            {
+              "bus_ns": 0,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 5000,
+              "memory_ns": 0,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "GE1",
+          "irq_actions": 64,
+          "orion_hwirq": 15,
+          "ports": [
+            {
+              "bus_ns": 0,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 5000,
+              "memory_ns": 0,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_actions": 64,
+          "mmio_reads": 512,
+          "mmio_writes": 320,
+          "orion_hwirq": 9,
+          "ports": [
+            {
+              "bus_ns": 0,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 24000,
+              "memory_ns": 0,
+              "peak_ncq": 1,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 0,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 24000,
+              "memory_ns": 0,
+              "peak_ncq": 1,
+              "port": 1,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "binding": "bound",
+          "controller_id": "soc_kirkwood",
+          "irq_actions": 0,
+          "mmio_reads": 0,
+          "mmio_writes": 0,
+          "orion_hwirq": 21,
+          "ports": [],
+          "sata_count": 0,
+          "sata_usec": 0
+        }
+      ],
+      "elapsed_ns": 25233440,
+      "first_round": [
+        {
+          "bus_ns": 0,
+          "dma_ns": 20000,
+          "end_ns": 20000,
+          "memory_ns": 0,
+          "owner": "pcie_7042.1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 0,
+          "dma_ns": 20000,
+          "end_ns": 20000,
+          "memory_ns": 0,
+          "owner": "pcie_7042.0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 0,
+          "dma_ns": 2000,
+          "end_ns": 2000,
+          "memory_ns": 0,
+          "owner": "GE1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 0,
+          "dma_ns": 2000,
+          "end_ns": 2000,
+          "memory_ns": 0,
+          "owner": "GE0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        }
+      ],
+      "idle_ns": 23413280,
+      "order": "reverse",
+      "profile": "off",
+      "snapshots": {
+        "15,11": 64,
+        "9": 64
+      },
+      "source_kind": "simulated",
+      "status": "success",
+      "topology": "lan2_empty"
+    },
+    {
+      "cpu_deferred_ns": 1228800,
+      "cpu_irq_ns": 591360,
+      "devices": [
+        {
+          "binding": "bound",
+          "controller_id": "GE0",
+          "irq_actions": 64,
+          "orion_hwirq": 11,
+          "ports": [
+            {
+              "bus_ns": 262144,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 9608,
+              "memory_ns": 32768,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "GE1",
+          "irq_actions": 64,
+          "orion_hwirq": 15,
+          "ports": [
+            {
+              "bus_ns": 262144,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 9608,
+              "memory_ns": 32768,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_actions": 64,
+          "mmio_reads": 512,
+          "mmio_writes": 320,
+          "orion_hwirq": 9,
+          "ports": [
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 60864,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 60864,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 1,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "binding": "bound",
+          "controller_id": "soc_kirkwood",
+          "irq_actions": 0,
+          "mmio_reads": 0,
+          "mmio_writes": 0,
+          "orion_hwirq": 21,
+          "ports": [],
+          "sata_count": 0,
+          "sata_usec": 0
+        }
+      ],
+      "elapsed_ns": 25268704,
+      "first_round": [
+        {
+          "bus_ns": 4096,
+          "dma_ns": 2000,
+          "end_ns": 6608,
+          "memory_ns": 512,
+          "owner": "GE0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 4096,
+          "dma_ns": 2000,
+          "end_ns": 6608,
+          "memory_ns": 512,
+          "owner": "GE1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 56864,
+          "memory_ns": 4096,
+          "owner": "pcie_7042.0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 56864,
+          "memory_ns": 4096,
+          "owner": "pcie_7042.1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        }
+      ],
+      "idle_ns": 23448544,
+      "order": "forward",
+      "profile": "none",
+      "snapshots": {
+        "15,11": 64,
+        "9": 64
+      },
+      "source_kind": "simulated",
+      "status": "success",
+      "topology": "lan2_empty"
+    },
+    {
+      "cpu_deferred_ns": 1228800,
+      "cpu_irq_ns": 591360,
+      "devices": [
+        {
+          "binding": "bound",
+          "controller_id": "GE0",
+          "irq_actions": 64,
+          "orion_hwirq": 11,
+          "ports": [
+            {
+              "bus_ns": 262144,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 9608,
+              "memory_ns": 32768,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "GE1",
+          "irq_actions": 64,
+          "orion_hwirq": 15,
+          "ports": [
+            {
+              "bus_ns": 262144,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 9608,
+              "memory_ns": 32768,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_actions": 64,
+          "mmio_reads": 512,
+          "mmio_writes": 320,
+          "orion_hwirq": 9,
+          "ports": [
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 60864,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 60864,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 1,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "binding": "bound",
+          "controller_id": "soc_kirkwood",
+          "irq_actions": 0,
+          "mmio_reads": 0,
+          "mmio_writes": 0,
+          "orion_hwirq": 21,
+          "ports": [],
+          "sata_count": 0,
+          "sata_usec": 0
+        }
+      ],
+      "elapsed_ns": 25268704,
+      "first_round": [
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 56864,
+          "memory_ns": 4096,
+          "owner": "pcie_7042.1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 56864,
+          "memory_ns": 4096,
+          "owner": "pcie_7042.0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 4096,
+          "dma_ns": 2000,
+          "end_ns": 6608,
+          "memory_ns": 512,
+          "owner": "GE1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 4096,
+          "dma_ns": 2000,
+          "end_ns": 6608,
+          "memory_ns": 512,
+          "owner": "GE0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        }
+      ],
+      "idle_ns": 23448544,
+      "order": "reverse",
+      "profile": "none",
+      "snapshots": {
+        "15,11": 64,
+        "9": 64
+      },
+      "source_kind": "simulated",
+      "status": "success",
+      "topology": "lan2_empty"
+    },
+    {
+      "cpu_deferred_ns": 1228800,
+      "cpu_irq_ns": 965120,
+      "devices": [
+        {
+          "binding": "bound",
+          "controller_id": "GE0",
+          "irq_actions": 64,
+          "orion_hwirq": 11,
+          "ports": [
+            {
+              "bus_ns": 262144,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 9608,
+              "memory_ns": 32768,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "GE1",
+          "irq_actions": 64,
+          "orion_hwirq": 15,
+          "ports": [
+            {
+              "bus_ns": 262144,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 4608,
+              "max_to_handler_ns": 14216,
+              "memory_ns": 32768,
+              "port": 0,
+              "queue_ns": 294912,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_actions": 128,
+          "mmio_reads": 640,
+          "mmio_writes": 384,
+          "orion_hwirq": 9,
+          "ports": [
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 9216,
+              "max_to_handler_ns": 70080,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 0,
+              "queue_ns": 589824,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 46080,
+              "max_to_handler_ns": 106944,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 1,
+              "queue_ns": 2949120,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "binding": "bound",
+          "controller_id": "soc_kirkwood",
+          "irq_actions": 0,
+          "mmio_reads": 0,
+          "mmio_writes": 0,
+          "orion_hwirq": 21,
+          "ports": [],
+          "sata_count": 0,
+          "sata_usec": 0
+        }
+      ],
+      "elapsed_ns": 25313184,
+      "first_round": [
+        {
+          "bus_ns": 4096,
+          "dma_ns": 2000,
+          "end_ns": 6608,
+          "memory_ns": 512,
+          "owner": "GE0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 4096,
+          "dma_ns": 2000,
+          "end_ns": 11216,
+          "memory_ns": 512,
+          "owner": "GE1",
+          "queue_ns": 4608,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 66080,
+          "memory_ns": 4096,
+          "owner": "pcie_7042.0",
+          "queue_ns": 9216,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 102944,
+          "memory_ns": 4096,
+          "owner": "pcie_7042.1",
+          "queue_ns": 46080,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        }
+      ],
+      "idle_ns": 23119264,
+      "order": "forward",
+      "profile": "low",
+      "snapshots": {
+        "11": 64,
+        "15": 64,
+        "9": 128
+      },
+      "source_kind": "simulated",
+      "status": "success",
+      "topology": "lan2_empty"
+    },
+    {
+      "cpu_deferred_ns": 1228800,
+      "cpu_irq_ns": 965120,
+      "devices": [
+        {
+          "binding": "bound",
+          "controller_id": "GE0",
+          "irq_actions": 64,
+          "orion_hwirq": 11,
+          "ports": [
+            {
+              "bus_ns": 262144,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 78336,
+              "max_to_handler_ns": 87944,
+              "memory_ns": 32768,
+              "port": 0,
+              "queue_ns": 5013504,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "GE1",
+          "irq_actions": 64,
+          "orion_hwirq": 15,
+          "ports": [
+            {
+              "bus_ns": 262144,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 73728,
+              "max_to_handler_ns": 83336,
+              "memory_ns": 32768,
+              "port": 0,
+              "queue_ns": 4718592,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_actions": 128,
+          "mmio_reads": 640,
+          "mmio_writes": 384,
+          "orion_hwirq": 9,
+          "ports": [
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 36864,
+              "max_to_handler_ns": 97728,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 0,
+              "queue_ns": 2359296,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 60864,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 1,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "binding": "bound",
+          "controller_id": "soc_kirkwood",
+          "irq_actions": 0,
+          "mmio_reads": 0,
+          "mmio_writes": 0,
+          "orion_hwirq": 21,
+          "ports": [],
+          "sata_count": 0,
+          "sata_usec": 0
+        }
+      ],
+      "elapsed_ns": 25311376,
+      "first_round": [
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 56864,
+          "memory_ns": 4096,
+          "owner": "pcie_7042.1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 93728,
+          "memory_ns": 4096,
+          "owner": "pcie_7042.0",
+          "queue_ns": 36864,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 4096,
+          "dma_ns": 2000,
+          "end_ns": 80336,
+          "memory_ns": 512,
+          "owner": "GE1",
+          "queue_ns": 73728,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 4096,
+          "dma_ns": 2000,
+          "end_ns": 84944,
+          "memory_ns": 512,
+          "owner": "GE0",
+          "queue_ns": 78336,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        }
+      ],
+      "idle_ns": 23117456,
+      "order": "reverse",
+      "profile": "low",
+      "snapshots": {
+        "11": 64,
+        "15": 64,
+        "9": 128
+      },
+      "source_kind": "simulated",
+      "status": "success",
+      "topology": "lan2_empty"
+    },
+    {
+      "cpu_deferred_ns": 1228800,
+      "cpu_irq_ns": 965120,
+      "devices": [
+        {
+          "binding": "bound",
+          "controller_id": "GE0",
+          "irq_actions": 64,
+          "orion_hwirq": 11,
+          "ports": [
+            {
+              "bus_ns": 1048576,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 23432,
+              "memory_ns": 131072,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "GE1",
+          "irq_actions": 64,
+          "orion_hwirq": 15,
+          "ports": [
+            {
+              "bus_ns": 1048576,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 18432,
+              "max_to_handler_ns": 41864,
+              "memory_ns": 131072,
+              "port": 0,
+              "queue_ns": 1179648,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_actions": 128,
+          "mmio_reads": 640,
+          "mmio_writes": 384,
+          "orion_hwirq": 9,
+          "ports": [
+            {
+              "bus_ns": 8388608,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 36864,
+              "max_to_handler_ns": 208320,
+              "memory_ns": 1048576,
+              "peak_ncq": 1,
+              "port": 0,
+              "queue_ns": 2359296,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 8388608,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 184320,
+              "max_to_handler_ns": 355776,
+              "memory_ns": 1048576,
+              "peak_ncq": 1,
+              "port": 1,
+              "queue_ns": 11796480,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "binding": "bound",
+          "controller_id": "soc_kirkwood",
+          "irq_actions": 0,
+          "mmio_reads": 0,
+          "mmio_writes": 0,
+          "orion_hwirq": 21,
+          "ports": [],
+          "sata_count": 0,
+          "sata_usec": 0
+        }
+      ],
+      "elapsed_ns": 25562016,
+      "first_round": [
+        {
+          "bus_ns": 16384,
+          "dma_ns": 2000,
+          "end_ns": 20432,
+          "memory_ns": 2048,
+          "owner": "GE0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 16384,
+          "dma_ns": 2000,
+          "end_ns": 38864,
+          "memory_ns": 2048,
+          "owner": "GE1",
+          "queue_ns": 18432,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 131072,
+          "dma_ns": 20000,
+          "end_ns": 204320,
+          "memory_ns": 16384,
+          "owner": "pcie_7042.0",
+          "queue_ns": 36864,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 131072,
+          "dma_ns": 20000,
+          "end_ns": 351776,
+          "memory_ns": 16384,
+          "owner": "pcie_7042.1",
+          "queue_ns": 184320,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        }
+      ],
+      "idle_ns": 23368096,
+      "order": "forward",
+      "profile": "high",
+      "snapshots": {
+        "11": 64,
+        "15": 64,
+        "9": 128
+      },
+      "source_kind": "simulated",
+      "status": "success",
+      "topology": "lan2_empty"
+    },
+    {
+      "cpu_deferred_ns": 1228800,
+      "cpu_irq_ns": 888320,
+      "devices": [
+        {
+          "binding": "bound",
+          "controller_id": "GE0",
+          "irq_actions": 64,
+          "orion_hwirq": 11,
+          "ports": [
+            {
+              "bus_ns": 1048576,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 313344,
+              "max_to_handler_ns": 336776,
+              "memory_ns": 131072,
+              "port": 0,
+              "queue_ns": 20054016,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "GE1",
+          "irq_actions": 64,
+          "orion_hwirq": 15,
+          "ports": [
+            {
+              "bus_ns": 1048576,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 294912,
+              "max_to_handler_ns": 318344,
+              "memory_ns": 131072,
+              "port": 0,
+              "queue_ns": 18874368,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_actions": 128,
+          "mmio_reads": 640,
+          "mmio_writes": 384,
+          "orion_hwirq": 9,
+          "ports": [
+            {
+              "bus_ns": 8388608,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 219648,
+              "issued": 64,
+              "max_queue_ns": 147456,
+              "max_to_handler_ns": 318344,
+              "memory_ns": 1048576,
+              "peak_ncq": 1,
+              "port": 0,
+              "queue_ns": 9437184,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 8388608,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 171456,
+              "memory_ns": 1048576,
+              "peak_ncq": 1,
+              "port": 1,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "binding": "bound",
+          "controller_id": "soc_kirkwood",
+          "irq_actions": 0,
+          "mmio_reads": 0,
+          "mmio_writes": 0,
+          "orion_hwirq": 21,
+          "ports": [],
+          "sata_count": 0,
+          "sata_usec": 0
+        }
+      ],
+      "elapsed_ns": 25547676,
+      "first_round": [
+        {
+          "bus_ns": 131072,
+          "dma_ns": 20000,
+          "end_ns": 167456,
+          "memory_ns": 16384,
+          "owner": "pcie_7042.1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 131072,
+          "dma_ns": 20000,
+          "end_ns": 314912,
+          "memory_ns": 16384,
+          "owner": "pcie_7042.0",
+          "queue_ns": 147456,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 16384,
+          "dma_ns": 2000,
+          "end_ns": 315344,
+          "memory_ns": 2048,
+          "owner": "GE1",
+          "queue_ns": 294912,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 16384,
+          "dma_ns": 2000,
+          "end_ns": 333776,
+          "memory_ns": 2048,
+          "owner": "GE0",
+          "queue_ns": 313344,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        }
+      ],
+      "idle_ns": 23430556,
+      "order": "reverse",
+      "profile": "high",
+      "snapshots": {
+        "11": 64,
+        "15,9": 64,
+        "9": 64
+      },
+      "source_kind": "simulated",
+      "status": "success",
+      "topology": "lan2_empty"
+    },
+    {
+      "cpu_deferred_ns": 1433600,
+      "cpu_irq_ns": 811520,
+      "devices": [
+        {
+          "binding": "bound",
+          "controller_id": "GE0",
+          "irq_actions": 64,
+          "orion_hwirq": 11,
+          "ports": [
+            {
+              "bus_ns": 0,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 5000,
+              "memory_ns": 0,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "GE1",
+          "irq_actions": 64,
+          "orion_hwirq": 15,
+          "ports": [
+            {
+              "bus_ns": 0,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 5000,
+              "memory_ns": 0,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_actions": 64,
+          "mmio_reads": 512,
+          "mmio_writes": 320,
+          "orion_hwirq": 9,
+          "ports": [
+            {
+              "bus_ns": 0,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 23000,
+              "memory_ns": 0,
+              "peak_ncq": 1,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 0,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 23000,
+              "memory_ns": 0,
+              "peak_ncq": 1,
+              "port": 1,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "binding": "bound",
+          "controller_id": "soc_kirkwood",
+          "irq_actions": 64,
+          "mmio_reads": 512,
+          "mmio_writes": 320,
+          "orion_hwirq": 21,
+          "ports": [
+            {
+              "bus_ns": 0,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 23000,
+              "memory_ns": 0,
+              "peak_ncq": 1,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 0,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 23000,
+              "memory_ns": 0,
+              "peak_ncq": 1,
+              "port": 1,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        }
+      ],
+      "elapsed_ns": 25240080,
+      "first_round": [
+        {
+          "bus_ns": 0,
+          "dma_ns": 2000,
+          "end_ns": 2000,
+          "memory_ns": 0,
+          "owner": "GE0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 0,
+          "dma_ns": 2000,
+          "end_ns": 2000,
+          "memory_ns": 0,
+          "owner": "GE1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 0,
+          "dma_ns": 20000,
+          "end_ns": 20000,
+          "memory_ns": 0,
+          "owner": "pcie_7042.0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 0,
+          "dma_ns": 20000,
+          "end_ns": 20000,
+          "memory_ns": 0,
+          "owner": "pcie_7042.1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 0,
+          "dma_ns": 20000,
+          "end_ns": 20000,
+          "memory_ns": 0,
+          "owner": "soc_kirkwood.0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 0,
+          "dma_ns": 20000,
+          "end_ns": 20000,
+          "memory_ns": 0,
+          "owner": "soc_kirkwood.1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        }
+      ],
+      "idle_ns": 22994960,
+      "order": "forward",
+      "profile": "off",
+      "snapshots": {
+        "15,11": 64,
+        "21,9": 64
+      },
+      "source_kind": "simulated",
+      "status": "success",
+      "topology": "lan2_dual"
+    },
+    {
+      "cpu_deferred_ns": 1433600,
+      "cpu_irq_ns": 811520,
+      "devices": [
+        {
+          "binding": "bound",
+          "controller_id": "GE0",
+          "irq_actions": 64,
+          "orion_hwirq": 11,
+          "ports": [
+            {
+              "bus_ns": 0,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 5000,
+              "memory_ns": 0,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "GE1",
+          "irq_actions": 64,
+          "orion_hwirq": 15,
+          "ports": [
+            {
+              "bus_ns": 0,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 5000,
+              "memory_ns": 0,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_actions": 64,
+          "mmio_reads": 512,
+          "mmio_writes": 320,
+          "orion_hwirq": 9,
+          "ports": [
+            {
+              "bus_ns": 0,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 23000,
+              "memory_ns": 0,
+              "peak_ncq": 1,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 0,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 23000,
+              "memory_ns": 0,
+              "peak_ncq": 1,
+              "port": 1,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "binding": "bound",
+          "controller_id": "soc_kirkwood",
+          "irq_actions": 64,
+          "mmio_reads": 512,
+          "mmio_writes": 320,
+          "orion_hwirq": 21,
+          "ports": [
+            {
+              "bus_ns": 0,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 23000,
+              "memory_ns": 0,
+              "peak_ncq": 1,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 0,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 23000,
+              "memory_ns": 0,
+              "peak_ncq": 1,
+              "port": 1,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        }
+      ],
+      "elapsed_ns": 25240080,
+      "first_round": [
+        {
+          "bus_ns": 0,
+          "dma_ns": 20000,
+          "end_ns": 20000,
+          "memory_ns": 0,
+          "owner": "soc_kirkwood.1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 0,
+          "dma_ns": 20000,
+          "end_ns": 20000,
+          "memory_ns": 0,
+          "owner": "soc_kirkwood.0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 0,
+          "dma_ns": 20000,
+          "end_ns": 20000,
+          "memory_ns": 0,
+          "owner": "pcie_7042.1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 0,
+          "dma_ns": 20000,
+          "end_ns": 20000,
+          "memory_ns": 0,
+          "owner": "pcie_7042.0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 0,
+          "dma_ns": 2000,
+          "end_ns": 2000,
+          "memory_ns": 0,
+          "owner": "GE1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 0,
+          "dma_ns": 2000,
+          "end_ns": 2000,
+          "memory_ns": 0,
+          "owner": "GE0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        }
+      ],
+      "idle_ns": 22994960,
+      "order": "reverse",
+      "profile": "off",
+      "snapshots": {
+        "15,11": 64,
+        "21,9": 64
+      },
+      "source_kind": "simulated",
+      "status": "success",
+      "topology": "lan2_dual"
+    },
+    {
+      "cpu_deferred_ns": 1433600,
+      "cpu_irq_ns": 811520,
+      "devices": [
+        {
+          "binding": "bound",
+          "controller_id": "GE0",
+          "irq_actions": 64,
+          "orion_hwirq": 11,
+          "ports": [
+            {
+              "bus_ns": 262144,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 9608,
+              "memory_ns": 32768,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "GE1",
+          "irq_actions": 64,
+          "orion_hwirq": 15,
+          "ports": [
+            {
+              "bus_ns": 262144,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 9608,
+              "memory_ns": 32768,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_actions": 64,
+          "mmio_reads": 512,
+          "mmio_writes": 320,
+          "orion_hwirq": 9,
+          "ports": [
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 59864,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 59864,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 1,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "binding": "bound",
+          "controller_id": "soc_kirkwood",
+          "irq_actions": 64,
+          "mmio_reads": 512,
+          "mmio_writes": 320,
+          "orion_hwirq": 21,
+          "ports": [
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 59864,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 59864,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 1,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        }
+      ],
+      "elapsed_ns": 25274344,
+      "first_round": [
+        {
+          "bus_ns": 4096,
+          "dma_ns": 2000,
+          "end_ns": 6608,
+          "memory_ns": 512,
+          "owner": "GE0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 4096,
+          "dma_ns": 2000,
+          "end_ns": 6608,
+          "memory_ns": 512,
+          "owner": "GE1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 56864,
+          "memory_ns": 4096,
+          "owner": "pcie_7042.0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 56864,
+          "memory_ns": 4096,
+          "owner": "pcie_7042.1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 56864,
+          "memory_ns": 4096,
+          "owner": "soc_kirkwood.0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 56864,
+          "memory_ns": 4096,
+          "owner": "soc_kirkwood.1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        }
+      ],
+      "idle_ns": 23029224,
+      "order": "forward",
+      "profile": "none",
+      "snapshots": {
+        "15,11": 64,
+        "21,9": 64
+      },
+      "source_kind": "simulated",
+      "status": "success",
+      "topology": "lan2_dual"
+    },
+    {
+      "cpu_deferred_ns": 1433600,
+      "cpu_irq_ns": 811520,
+      "devices": [
+        {
+          "binding": "bound",
+          "controller_id": "GE0",
+          "irq_actions": 64,
+          "orion_hwirq": 11,
+          "ports": [
+            {
+              "bus_ns": 262144,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 9608,
+              "memory_ns": 32768,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "GE1",
+          "irq_actions": 64,
+          "orion_hwirq": 15,
+          "ports": [
+            {
+              "bus_ns": 262144,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 9608,
+              "memory_ns": 32768,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_actions": 64,
+          "mmio_reads": 512,
+          "mmio_writes": 320,
+          "orion_hwirq": 9,
+          "ports": [
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 59864,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 59864,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 1,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "binding": "bound",
+          "controller_id": "soc_kirkwood",
+          "irq_actions": 64,
+          "mmio_reads": 512,
+          "mmio_writes": 320,
+          "orion_hwirq": 21,
+          "ports": [
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 59864,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 59864,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 1,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        }
+      ],
+      "elapsed_ns": 25274344,
+      "first_round": [
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 56864,
+          "memory_ns": 4096,
+          "owner": "soc_kirkwood.1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 56864,
+          "memory_ns": 4096,
+          "owner": "soc_kirkwood.0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 56864,
+          "memory_ns": 4096,
+          "owner": "pcie_7042.1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 56864,
+          "memory_ns": 4096,
+          "owner": "pcie_7042.0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 4096,
+          "dma_ns": 2000,
+          "end_ns": 6608,
+          "memory_ns": 512,
+          "owner": "GE1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 4096,
+          "dma_ns": 2000,
+          "end_ns": 6608,
+          "memory_ns": 512,
+          "owner": "GE0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        }
+      ],
+      "idle_ns": 23029224,
+      "order": "reverse",
+      "profile": "none",
+      "snapshots": {
+        "15,11": 64,
+        "21,9": 64
+      },
+      "source_kind": "simulated",
+      "status": "success",
+      "topology": "lan2_dual"
+    },
+    {
+      "cpu_deferred_ns": 1433600,
+      "cpu_irq_ns": 1559040,
+      "devices": [
+        {
+          "binding": "bound",
+          "controller_id": "GE0",
+          "irq_actions": 64,
+          "orion_hwirq": 11,
+          "ports": [
+            {
+              "bus_ns": 262144,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 9608,
+              "memory_ns": 32768,
+              "port": 0,
+              "queue_ns": 0,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "GE1",
+          "irq_actions": 64,
+          "orion_hwirq": 15,
+          "ports": [
+            {
+              "bus_ns": 262144,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 4608,
+              "max_to_handler_ns": 14216,
+              "memory_ns": 32768,
+              "port": 0,
+              "queue_ns": 294912,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_actions": 128,
+          "mmio_reads": 640,
+          "mmio_writes": 384,
+          "orion_hwirq": 9,
+          "ports": [
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 9216,
+              "max_to_handler_ns": 70080,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 0,
+              "queue_ns": 589824,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 46080,
+              "max_to_handler_ns": 106944,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 1,
+              "queue_ns": 2949120,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "binding": "bound",
+          "controller_id": "soc_kirkwood",
+          "irq_actions": 128,
+          "mmio_reads": 640,
+          "mmio_writes": 384,
+          "orion_hwirq": 21,
+          "ports": [
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 82944,
+              "max_to_handler_ns": 142808,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 0,
+              "queue_ns": 5308416,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 119808,
+              "max_to_handler_ns": 179672,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 1,
+              "queue_ns": 7667712,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        }
+      ],
+      "elapsed_ns": 25385912,
+      "first_round": [
+        {
+          "bus_ns": 4096,
+          "dma_ns": 2000,
+          "end_ns": 6608,
+          "memory_ns": 512,
+          "owner": "GE0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 4096,
+          "dma_ns": 2000,
+          "end_ns": 11216,
+          "memory_ns": 512,
+          "owner": "GE1",
+          "queue_ns": 4608,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 66080,
+          "memory_ns": 4096,
+          "owner": "pcie_7042.0",
+          "queue_ns": 9216,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 102944,
+          "memory_ns": 4096,
+          "owner": "pcie_7042.1",
+          "queue_ns": 46080,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 139808,
+          "memory_ns": 4096,
+          "owner": "soc_kirkwood.0",
+          "queue_ns": 82944,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 176672,
+          "memory_ns": 4096,
+          "owner": "soc_kirkwood.1",
+          "queue_ns": 119808,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        }
+      ],
+      "idle_ns": 22393272,
+      "order": "forward",
+      "profile": "low",
+      "snapshots": {
+        "11": 64,
+        "15": 64,
+        "21": 128,
+        "9": 128
+      },
+      "source_kind": "simulated",
+      "status": "success",
+      "topology": "lan2_dual"
+    },
+    {
+      "cpu_deferred_ns": 1433600,
+      "cpu_irq_ns": 1559040,
+      "devices": [
+        {
+          "binding": "bound",
+          "controller_id": "GE0",
+          "irq_actions": 64,
+          "orion_hwirq": 11,
+          "ports": [
+            {
+              "bus_ns": 262144,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 152064,
+              "max_to_handler_ns": 161672,
+              "memory_ns": 32768,
+              "port": 0,
+              "queue_ns": 9732096,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "GE1",
+          "irq_actions": 64,
+          "orion_hwirq": 15,
+          "ports": [
+            {
+              "bus_ns": 262144,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 147456,
+              "max_to_handler_ns": 157064,
+              "memory_ns": 32768,
+              "port": 0,
+              "queue_ns": 9437184,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_actions": 128,
+          "mmio_reads": 640,
+          "mmio_writes": 384,
+          "orion_hwirq": 9,
+          "ports": [
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 110592,
+              "max_to_handler_ns": 171456,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 0,
+              "queue_ns": 7077888,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 73728,
+              "max_to_handler_ns": 134592,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 1,
+              "queue_ns": 4718592,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "binding": "bound",
+          "controller_id": "soc_kirkwood",
+          "irq_actions": 128,
+          "mmio_reads": 640,
+          "mmio_writes": 384,
+          "orion_hwirq": 21,
+          "ports": [
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 36864,
+              "max_to_handler_ns": 96728,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 0,
+              "queue_ns": 2359296,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 2097152,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 0,
+              "max_to_handler_ns": 59864,
+              "memory_ns": 262144,
+              "peak_ncq": 1,
+              "port": 1,
+              "queue_ns": 0,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        }
+      ],
+      "elapsed_ns": 25385104,
+      "first_round": [
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 56864,
+          "memory_ns": 4096,
+          "owner": "soc_kirkwood.1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 93728,
+          "memory_ns": 4096,
+          "owner": "soc_kirkwood.0",
+          "queue_ns": 36864,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 130592,
+          "memory_ns": 4096,
+          "owner": "pcie_7042.1",
+          "queue_ns": 73728,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 32768,
+          "dma_ns": 20000,
+          "end_ns": 167456,
+          "memory_ns": 4096,
+          "owner": "pcie_7042.0",
+          "queue_ns": 110592,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 4096,
+          "dma_ns": 2000,
+          "end_ns": 154064,
+          "memory_ns": 512,
+          "owner": "GE1",
+          "queue_ns": 147456,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 4096,
+          "dma_ns": 2000,
+          "end_ns": 158672,
+          "memory_ns": 512,
+          "owner": "GE0",
+          "queue_ns": 152064,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        }
+      ],
+      "idle_ns": 22392464,
+      "order": "reverse",
+      "profile": "low",
+      "snapshots": {
+        "11": 64,
+        "15": 64,
+        "21": 128,
+        "9": 128
+      },
+      "source_kind": "simulated",
+      "status": "success",
+      "topology": "lan2_dual"
+    },
+    {
+      "cpu_deferred_ns": 1433600,
+      "cpu_irq_ns": 1483440,
+      "devices": [
+        {
+          "binding": "bound",
+          "controller_id": "GE0",
+          "irq_actions": 64,
+          "orion_hwirq": 11,
+          "ports": [
+            {
+              "bus_ns": 1048576,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 164784,
+              "issued": 64,
+              "max_queue_ns": 14281344,
+              "max_to_handler_ns": 14304344,
+              "memory_ns": 131072,
+              "port": 0,
+              "queue_ns": 457003008,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "GE1",
+          "irq_actions": 64,
+          "orion_hwirq": 15,
+          "ports": [
+            {
+              "bus_ns": 1048576,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 14299776,
+              "max_to_handler_ns": 14323208,
+              "memory_ns": 131072,
+              "port": 0,
+              "queue_ns": 458182656,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_actions": 128,
+          "mmio_reads": 640,
+          "mmio_writes": 384,
+          "orion_hwirq": 9,
+          "ports": [
+            {
+              "bus_ns": 8388608,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 14318208,
+              "max_to_handler_ns": 14489664,
+              "memory_ns": 1048576,
+              "peak_ncq": 24,
+              "port": 0,
+              "queue_ns": 459362304,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 8388608,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 14465664,
+              "max_to_handler_ns": 14637120,
+              "memory_ns": 1048576,
+              "peak_ncq": 24,
+              "port": 1,
+              "queue_ns": 468799488,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "binding": "bound",
+          "controller_id": "soc_kirkwood",
+          "irq_actions": 128,
+          "mmio_reads": 640,
+          "mmio_writes": 384,
+          "orion_hwirq": 21,
+          "ports": [
+            {
+              "bus_ns": 8388608,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 14613120,
+              "max_to_handler_ns": 14783576,
+              "memory_ns": 1048576,
+              "peak_ncq": 24,
+              "port": 0,
+              "queue_ns": 478236672,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 8388608,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 14760576,
+              "max_to_handler_ns": 14931032,
+              "memory_ns": 1048576,
+              "peak_ncq": 24,
+              "port": 1,
+              "queue_ns": 487673856,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        }
+      ],
+      "elapsed_ns": 40137272,
+      "first_round": [
+        {
+          "bus_ns": 16384,
+          "dma_ns": 2000,
+          "end_ns": 20432,
+          "memory_ns": 2048,
+          "owner": "GE0",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 16384,
+          "dma_ns": 2000,
+          "end_ns": 38864,
+          "memory_ns": 2048,
+          "owner": "GE1",
+          "queue_ns": 18432,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 131072,
+          "dma_ns": 20000,
+          "end_ns": 204320,
+          "memory_ns": 16384,
+          "owner": "pcie_7042.0",
+          "queue_ns": 36864,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 131072,
+          "dma_ns": 20000,
+          "end_ns": 351776,
+          "memory_ns": 16384,
+          "owner": "pcie_7042.1",
+          "queue_ns": 184320,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 131072,
+          "dma_ns": 20000,
+          "end_ns": 499232,
+          "memory_ns": 16384,
+          "owner": "soc_kirkwood.0",
+          "queue_ns": 331776,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 131072,
+          "dma_ns": 20000,
+          "end_ns": 646688,
+          "memory_ns": 16384,
+          "owner": "soc_kirkwood.1",
+          "queue_ns": 479232,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        }
+      ],
+      "idle_ns": 37220232,
+      "order": "forward",
+      "profile": "high",
+      "snapshots": {
+        "11": 1,
+        "15": 64,
+        "21": 65,
+        "21,11": 63,
+        "9": 128
+      },
+      "source_kind": "simulated",
+      "status": "success",
+      "topology": "lan2_dual"
+    },
+    {
+      "cpu_deferred_ns": 1433600,
+      "cpu_irq_ns": 1482240,
+      "devices": [
+        {
+          "binding": "bound",
+          "controller_id": "GE0",
+          "irq_actions": 64,
+          "orion_hwirq": 11,
+          "ports": [
+            {
+              "bus_ns": 1048576,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 14889600,
+              "max_to_handler_ns": 14913032,
+              "memory_ns": 131072,
+              "port": 0,
+              "queue_ns": 495931392,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "GE1",
+          "irq_actions": 64,
+          "orion_hwirq": 15,
+          "ports": [
+            {
+              "bus_ns": 1048576,
+              "completed": 64,
+              "dma_ns": 128000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 14871168,
+              "max_to_handler_ns": 14894600,
+              "memory_ns": 131072,
+              "port": 0,
+              "queue_ns": 494751744,
+              "size_bytes": 1048576
+            }
+          ]
+        },
+        {
+          "binding": "bound",
+          "controller_id": "pcie_7042",
+          "irq_actions": 128,
+          "mmio_reads": 640,
+          "mmio_writes": 384,
+          "orion_hwirq": 9,
+          "ports": [
+            {
+              "bus_ns": 8388608,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 219648,
+              "issued": 64,
+              "max_queue_ns": 14723712,
+              "max_to_handler_ns": 14894600,
+              "memory_ns": 1048576,
+              "peak_ncq": 24,
+              "port": 0,
+              "queue_ns": 485314560,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 8388608,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 256000,
+              "issued": 64,
+              "max_queue_ns": 14576256,
+              "max_to_handler_ns": 14747712,
+              "memory_ns": 1048576,
+              "peak_ncq": 24,
+              "port": 1,
+              "queue_ns": 475877376,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        },
+        {
+          "binding": "bound",
+          "controller_id": "soc_kirkwood",
+          "irq_actions": 128,
+          "mmio_reads": 640,
+          "mmio_writes": 384,
+          "orion_hwirq": 21,
+          "ports": [
+            {
+              "bus_ns": 8388608,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 14428800,
+              "max_to_handler_ns": 14599256,
+              "memory_ns": 1048576,
+              "peak_ncq": 24,
+              "port": 0,
+              "queue_ns": 466440192,
+              "size_bytes": 8388608
+            },
+            {
+              "bus_ns": 8388608,
+              "completed": 64,
+              "dma_ns": 1280000,
+              "irq_wait_ns": 192000,
+              "issued": 64,
+              "max_queue_ns": 14281344,
+              "max_to_handler_ns": 14451800,
+              "memory_ns": 1048576,
+              "peak_ncq": 24,
+              "port": 1,
+              "queue_ns": 457003008,
+              "size_bytes": 8388608
+            }
+          ],
+          "sata_count": 0,
+          "sata_usec": 0
+        }
+      ],
+      "elapsed_ns": 40123932,
+      "first_round": [
+        {
+          "bus_ns": 131072,
+          "dma_ns": 20000,
+          "end_ns": 167456,
+          "memory_ns": 16384,
+          "owner": "soc_kirkwood.1",
+          "queue_ns": 0,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 131072,
+          "dma_ns": 20000,
+          "end_ns": 314912,
+          "memory_ns": 16384,
+          "owner": "soc_kirkwood.0",
+          "queue_ns": 147456,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 131072,
+          "dma_ns": 20000,
+          "end_ns": 462368,
+          "memory_ns": 16384,
+          "owner": "pcie_7042.1",
+          "queue_ns": 294912,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 131072,
+          "dma_ns": 20000,
+          "end_ns": 609824,
+          "memory_ns": 16384,
+          "owner": "pcie_7042.0",
+          "queue_ns": 442368,
+          "ready_ns": 0,
+          "size_bytes": 131072
+        },
+        {
+          "bus_ns": 16384,
+          "dma_ns": 2000,
+          "end_ns": 610256,
+          "memory_ns": 2048,
+          "owner": "GE1",
+          "queue_ns": 589824,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        },
+        {
+          "bus_ns": 16384,
+          "dma_ns": 2000,
+          "end_ns": 628688,
+          "memory_ns": 2048,
+          "owner": "GE0",
+          "queue_ns": 608256,
+          "ready_ns": 0,
+          "size_bytes": 16384
+        }
+      ],
+      "idle_ns": 37208092,
+      "order": "reverse",
+      "profile": "high",
+      "snapshots": {
+        "11": 64,
+        "15,9": 64,
+        "21": 128,
+        "9": 64
+      },
+      "source_kind": "simulated",
+      "status": "success",
+      "topology": "lan2_dual"
+    }
+  ],
+  "source_kind": "simulated",
+  "units": {
+    "irq": "actions",
+    "mmio": "accesses",
+    "size": "B",
+    "time": "ns"
+  }
+}
