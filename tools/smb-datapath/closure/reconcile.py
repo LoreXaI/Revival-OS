@@ -73,7 +73,8 @@ def audit(groups):
     require(all(b<=c for (_,b),(c,_) in zip(seen,seen[1:])), "overlapping client windows")
     for item in report["paired"]:
         samples = [delta for batch,load,comparison,order,delta in complete if
-                   item["session"] in ("all",batch) and item["load"]==load and item["comparison"]==comparison
+                   (item["session"]==batch or (item["session"]=="all" and batch!=pairs.CONFIRM))
+                   and item["load"]==load and item["comparison"]==comparison
                    and item["order"] in (order,"all")]
         for k in ("smb_bytes","nfs_bytes","smb_max_pause_ns","dashboard_p95_ns"):
             v = sorted(s[k] for s in samples if k in s)

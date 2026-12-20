@@ -33,6 +33,22 @@ class TestClosure(unittest.TestCase):
         self.rows[-1]["smb_bytes"] = 32*plan.MIB
         self.assertEqual(pairs.summarize(self.rows)["pairs"][1]["above_margin"]["smb_bytes"],0)
 
+    def test_confirmation_separate(self):
+        batch = "closure-cs-free-1"
+        schedule = plan.plans()[batch]
+        def make(name):
+            return [sample(p,i) | r.design(name,i,p) for i,p in enumerate(schedule,1)]
+        with patch.object(r,"plans",return_value={batch:schedule,pairs.CONFIRM:schedule}):
+            primary = make(batch)
+            confirmation = make(pairs.CONFIRM)
+            confirmation[1]["smb_bytes"] = 100*plan.MIB
+            expected = pairs.report([primary])
+            with_extra = pairs.report([primary,confirmation])
+            pooled = lambda d:[row for row in d["paired"] if row["session"]=="all"]
+            self.assertEqual(pooled(expected),pooled(with_extra))
+            self.assertEqual(pooled(pairs.report([confirmation])),[])
+            self.assertEqual(with_extra["excluded_from_pooled"],[pairs.CONFIRM])
+
     def test_timeout_and_short_block(self):
         self.rows[1]["status"] = "timeout"
         self.rows[2]["status"] = "no_progress"

@@ -8,6 +8,7 @@ import sys
 import plan
 import reduce as r
 
+CONFIRM = "closure-cs-free-confirm"
 FLOORS = {key:plan.MARGINS[name] for key, name in (
     ("smb_bytes", "smb_bytes_per_window"), ("nfs_bytes", "nfs_bytes_per_window"),
     ("dashboard_p95_ns", "dashboard_p95_ns"), ("smb_max_pause_ns", "file_pause_ns"))}
@@ -91,7 +92,9 @@ def report(blocks):
             if pair["delta"] is None:
                 continue
             for order in (pair["order"], "all"):
-                for session in (batch, "all"):
+                # Always retain the supplementary block by name. Even wildcard
+                # CLI input must leave the preregistered primary aggregates unchanged.
+                for session in ((batch,) if batch == CONFIRM else (batch, "all")):
                     grouped[(data["load"],pair["comparison"],order,session)].append(pair["delta"])
     stats = []
     for (load, comparison, order, session), deltas in sorted(grouped.items()):
@@ -101,7 +104,10 @@ def report(blocks):
             if values:
                 table[k] = dict(n=len(values), low=min(values), median=median(values), high=max(values))
         stats.append(dict(load=load, comparison=comparison, order=order, session=session, metrics=table))
-    return dict(sessions=sessions, paired=stats)
+    result = dict(sessions=sessions, paired=stats)
+    if any(s["batch_id"] == CONFIRM for s in sessions):
+        result["excluded_from_pooled"] = [CONFIRM]
+    return result
 
 
 if __name__ == "__main__":
