@@ -1,0 +1,101 @@
+{
+  "attachments": {
+    "alignment.json": "8c9a4dc8e031a7a0c5999e3068270f1287e99d36df5b28d40e9914462d4a299d",
+    "geometry.json": "6caf8920131535b5bb435e1849ee4d3febb28b272bc8171b88281a16caf34169",
+    "layout-grid.json": "2cc52cae7f9c668695aeaa19206ec5c8a571e8ca974f92fad47b4cf2dff1082e",
+    "lines.json": "67eb0715d16d956dcd84dd43049e3a675b50c62fe5f2c4c396c01d38193f0c69",
+    "net.json": "7b38a4075ac4eaf1a316caa93b98c8cc82c70de5b75bb325c9034d38c5ae491f",
+    "net24.json": "5a2b51b17c97126fca61d94b45668dd029b1f62994b984c64523bef6ff756607",
+    "observed.json": "87dfed32ec4df24b6fad67203408ada3b593911a765b176e99c3c38890a8f5bb",
+    "prologue.json": "8624b92b5712fe0f63b75119dafa271b7d17c5536c48d4a3e3c92df4c460c56c",
+    "word-grid.json": "2dc9b7d6a18112a5e209a74d5579bd9887a57a65be1a45bbf2af34f00fe0c0f7"
+  },
+  "code": "8eaf17deb41d713e57e1a1c2c504eb49b81684d2",
+  "conditions": {
+    "cpu": "single core",
+    "kernel": "6.12.119",
+    "kernel_config_sha256": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+    "kernel_notes_sha256": "9ce679ae4df0c0a17b2d8946589cc843e12a625c8c52ed77a16dbae2bb9fd7b7",
+    "machine": "TS-419P+",
+    "memory_KiB": 514616,
+    "p1_installed_prefix": "52406872483181f1",
+    "profile": "H3 r5 S1",
+    "storage": "RAID1 7042, no check"
+  },
+  "fit_allowed": false,
+  "limits": "Nessuna attribuzione di costo al kernel o di throughput al servizio. Validazione dei grezzi privati separata.",
+  "profile_update": false,
+  "reproduce": "Da tools/kirkwood-sim/qk01 eseguire python3 -B -m mem02.review ../../../wiki/docs/testing/evidence/qk01/mem-v1",
+  "scope": "598 copie misurate per lotto e geometria, 7 messaggi di un GET, 35 prove autonome. Clock relativi per lotto.",
+  "sources": {
+    "alignment-01": {
+      "completed": 80,
+      "plan_sha256": "396889f3fc38768436b217fcc076d070edb8b33c6a0c38878dce7443f47b35a4",
+      "probe.jsonl": "17667d45769a580e54ee6538a5b21b153fb1fadeb10dc50ccee6bc86600f0ea4",
+      "probe_sha256": "dacd8d056a5a946dc3c87fa83b6a56f12ce00286a586d1143c13e2823e77339c",
+      "report.json": "30717e51a56f4dfbcb27e20899d8b3d2e3f1ee802de241fd475a842993903d9b"
+    },
+    "layout-01": {
+      "completed": 12,
+      "plan_sha256": "4f6b3a2fd382e0c60254c76b19bcef37f2630d3635e21c53ba52612ce78d5d1d",
+      "probe.jsonl": "bd2ed3797f7704bfa339bfe44d9704afc795fff9ce01aac2ac649b5377892c33",
+      "probe_sha256": "d699d857d5838aa9503553cd1a485c680fe7b953fcdf4ab60d052e6d3b218bb0",
+      "report.json": "1289c7e2e7fa7b3fc2dbf960bc1a799301a2455f0fd5c6068bb92c6da5b1f594"
+    },
+    "lines-01": {
+      "completed": 384,
+      "plan_sha256": "5eb2957309a3e07209c82ed618a562dfa967c94e50f639a548e0859a56e63f45",
+      "probe.jsonl": "103a1f6c47880c12d8a32959ee0c8dcd978980e9d80f581e80d268da52a2827a",
+      "probe_sha256": "7dcbe9d91a27a052b41f9c7d602246871839c4a54e56e0171681f10bf346e2de",
+      "report.json": "e89a3d4aac462e696ed59a3e5fe490709909e8376f8d266a77b4ffa408ce464f"
+    },
+    "net-01": {
+      "binary": "51393633457b08bbeb713eb92fd0e22434d8301542863caa89589438715dabef",
+      "completed": [
+        "functional",
+        "full"
+      ],
+      "full": "3940726bbe59bec96df883d4665401991932674f5bafe7cca27c3bfe21f3d764",
+      "functional": "7c65e83f5dc6fc88dcc5b086df78797d1469c415db5dbdda9333ffd25362db21",
+      "plan.json": "fdad5df2ffa8a00f5c75741c7d3eb95df021a9c496c9df3a9b51806daca059e6",
+      "plan_sha256": "fdad5df2ffa8a00f5c75741c7d3eb95df021a9c496c9df3a9b51806daca059e6",
+      "report.json": "d04e62393ad1ec03a769b06d62e1c5272befc0711b329f304a29ed9c90492361"
+    },
+    "net24-01": {
+      "binary": "4c06957e916e753d100b91d551040733e388e6c76fbb272c9a69cf73a61581f3",
+      "full/probe.jsonl": "db9cddfaad3f84cb0843576904f811714a642e90e67a4789d0f4732822208c4f",
+      "full/report.json": "0327deb26ff410dd621ad2a428cbdd3623ddf1a94b234fce740aace46c8bc092",
+      "plan.json": "10f7344eff7b20007e1435671a6bcd953a0c26d3d22e47bceba481b69d5d369f"
+    },
+    "observe-01": {
+      "module": "c84068570b603790269830e989885ae866398b5b0e2c8483f43cfd6bb4b3b0c4",
+      "plan.json": "4d32dfaed7ff5582148bd5cb17960a3b7690190469510ef22db9571874b11cd9",
+      "result.json": "02c6816375ec9fe2ddbf912c2ccbdb4ffa8f69959e5f397b0762ba3c07b30e6d",
+      "trace": "154c0546abb98a8061f809cc5134a4271cdd10aa76fa931fb0400eb9488135cd"
+    },
+    "observed-01": {
+      "completed": 24,
+      "plan_sha256": "c0a552a431bcacce759a818d7734c5c06ddce634cf766726c596de8b3272fa65",
+      "probe.jsonl": "ff324d6251f07b76911fb5b6d07783996670834c6abd68e83ce6c3430650cb8e",
+      "probe_sha256": "0b4229d8cd54a95982544e313b7349117f54b324fa274866a8c9f8e973109728",
+      "report.json": "8f3b1acc85717846cb343c2e94690aa13deb015de88da9a70343a35bc5b8606a"
+    },
+    "prologue-01": {
+      "completed": 48,
+      "plan_sha256": "a6e7dab87e2d1b3915bd5fe1efe973876285d1152bb3b8e9bad5ca8430a5ae51",
+      "probe.jsonl": "ccad303fa3ce1c819d55a40115e68af4a34732ce0876e3d925bfdc5261331a74",
+      "probe_sha256": "7dcbe9d91a27a052b41f9c7d602246871839c4a54e56e0171681f10bf346e2de",
+      "report.json": "35e829c46919ad77f3740929bf1f9c910a192317bbd06422df122dc7c0805b53"
+    },
+    "words-01": {
+      "completed": 50,
+      "plan_sha256": "312d54d52a4979de690618579cee6d17e58bd36f0834cf15c0a76d279ba06db0",
+      "probe.jsonl": "38932fc70ba41ad78548e00d4a118a5ebd1b3a9a34aabfe02d24bd20d264c782",
+      "probe_sha256": "2b154376c064f5f6141676acd49699478e908027757ed8c09bc487f770ac800e",
+      "report.json": "bd32b1e25afab02f3bf9d6569ba6474ad3716fa69b8c40b1938afbc6f8fcb8b5"
+    }
+  },
+  "topic": "qk01",
+  "units": "B, ns, offsets modulo 64, MiB = 2^20 B",
+  "version": "mem-v1"
+}
