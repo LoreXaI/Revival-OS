@@ -6,6 +6,7 @@ import hashlib
 import json
 import re
 import sys
+import observed as observer
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -15,6 +16,7 @@ BASE = "9131d2989d3b01e17fb86486ccf0ddc3f273c942"
 MIB = 1 << 20
 PLAN = [("software", 120), ("afalg", 120), ("afalg", 128), ("afalg", 8192), ("software", 8192)]
 DIAG = "p0-diagnostic-01"
+OBSERVED = "p2-copy-observed-01"
 CONFIG = dict(config_id="r4-c2-c0", rx_usec=250, tx_usec=0, mmio_snapshots=False,
               dialect="3.1.1", cipher="AES-128-CCM", signing_required=True)
 CLOCK = dict(app="client-monotonic", counter="nas-uptime", worker="nas-uptime")
@@ -261,7 +263,8 @@ def timed_case(case, session, plan):
             and arm in ("software", "afalg") and cap in (122880, 8388608)
             and offer in (None, 0, 8) and c["seconds"] == 60 and c.get("tx") in (None, "stock", "stream32")
             and c["stage"] in ("opening", "closing", "comparison", "copies"), "configuration")
-    require(c["probe"] == "provider and READ trace disabled", "unexpected instrumentation")
+    probe = "client READ trace and worker samples; provider trace disabled" if session == OBSERVED else "provider and READ trace disabled"
+    require(c["probe"] == probe, "unexpected instrumentation")
     require((cap, offer, arm, c["stage"], c["pair"], c.get("tx")) ==
             (plan["cap"], plan["offer"], plan["provider"], plan["stage"], plan["pair"], plan.get("tx")),
             "case plan")
@@ -295,6 +298,12 @@ def timed_case(case, session, plan):
                 "worker_cpu_ns", "first_read_ns", "max_read_gap_ns", "read_actual_bytes",
                 "gnutls_thread_cpu_ns", "response_production_ns", "explicit_copy_bytes", "scratch_peak_bytes"):
         missing[key] = "probe_off"
+    if session == OBSERVED:
+        result.update(observer.reads(case, result))
+        result["child_group"] = observer.children(case)
+        for key in ("first_read_ns", "max_read_gap_ns", "read_actual_bytes"):
+            del missing[key]
+        missing["worker_cpu_ns"] = missing["worker"] = "group_only"
     return complete(result), flows(case, ids)
 
 
@@ -309,7 +318,10 @@ def timed(folder, batch):
         require(row["run_id"] == f"r{i}", "case sequence")
         rows.append(row)
         tcp.extend(sockets)
-        for file in ("case.json", "phases.jsonl", "telemetry-1.json", "tcp-1.json", "events.jsonl"):
+        files = ["case.json", "phases.jsonl", "telemetry-1.json", "tcp-1.json", "events.jsonl"]
+        if batch == OBSERVED:
+            files.extend(["workers.jsonl", "worker-sampler.json", "read-timeline.csv", "read-summary.json"])
+        for file in files:
             sources[f"r{i}-{file}"] = sha((case/file).read_bytes())
 
     for name in ("run.json","cleanup.json",batch[:2]+"-provenance.json"):
@@ -387,6 +399,156 @@ def memory(folder, batch):
 
 
 
+
+COPY_DIAG = "p2-diagnostic-01"
+
+
+def copy_rows(folder):
+    run = read(folder/"run.json")
+    require(run["plan"] == ["stock", "stream32"] and read(folder/"cleanup.json")["verified"]
+            and not (folder/"scope.private.json").exists(), "copy proof cleanup")
+    require(run["tx_sha256"] == "c599541dccef6dc73c01e6239ce5703c5cdaae8af41ecdcc4acba45aa5b7f8bd",
+            "copy DSO")
+    sources = {"tx":run["tx_sha256"], "runner":run["runner_sha256"], "launcher":run["launcher_sha256"]}
+    rows = []
+    for i, mode in enumerate(run["plan"], 1):
+        case = folder/f"case-{i:02d}"
+        proof = read(case/"proof.json")
+        raw = (case/"copies.csv").read_bytes()
+        wire = proof["wire"]
+        cap = 8*MIB
+        hist = geometry(cap)
+        require(proof["tx"] == mode and proof["route_verified"] and wire["verified_bytes"] == 16*MIB
+                and wire["message_bytes_histogram"] == hist and wire["single_read_geometry_matches"]
+                and wire["read_cap_bytes"] == cap, "copy proof")
+        calls = []
+        for line in raw.splitlines():
+            route, *raw_fields = line.decode("ascii").split(",")
+            fields = list(map(int, raw_fields))
+            require(len(fields) == 15 and min(fields) >= 0 and not fields[2], "trace completeness")
+            if fields[1] != cap+80:
+                continue
+            require(route == ("stream" if mode == "stream32" else "stock")
+                    and fields[0] == (32768 if mode == "stream32" else 0), "copy selector")
+            if mode == "stream32":
+                require(fields[3:8] == [0,0,232,257,259], "copy metrics")
+            calls.append(dict(nas_start_ns=fields[8], nas_elapsed_ns=sum(fields[9:12]),
+                              thread_cpu_ns=sum(fields[12:15]), message_bytes=fields[1]))
+
+        require(len(calls) == len(proof["records"]) == 2, "response count")
+        for record, checked in zip(calls, proof["records"]):
+            require(all(checked[k] == v for k,v in record.items()), "CPU or wall mismatch")
+        start, end = proof["client_start_ns"], proof["client_end_ns"]
+        row = dict(session_id=COPY_DIAG, run_id=f"r{i}", window_id="w1", pair_id="d-copy",
+                   status="success", integrity=True, md_state="idle", nfs_bytes=0, nfs_offer_Bps=0,
+                   smb_bytes=16*MIB, smb_verified_bytes=16*MIB, read_max_bytes=cap,
+                   negotiated_read_bytes=read(case/"negotiate.json")["negotiated_read_write_trans"][0],
+                   tx_message_bytes_histogram=hist, provider="nettle", provider_requested="software",
+                   tx_profile=mode, provider_evidence="verified_tx_route", calls=calls,
+                   outer_start_ns=start, outer_end_ns=end,
+                   tx_entry_thread_cpu_ns=sum(c["thread_cpu_ns"] for c in calls))
+        if mode == "stream32":
+            row.update(explicit_copy_bytes=0, scratch_peak_bytes=232, internal_limit=32768,
+                       batches_per_response=257, encrypt_calls_per_response=259)
+        rows.append(complete(row))
+        sources[f"r{i}_trace"] = sha(raw)
+        sources[f"r{i}_proof"] = sha((case/"proof.json").read_bytes())
+    return rows, sources, []
+
+
+def verify_copy(rows):
+    require(len(rows) == 2, "copy cases")
+    for row, mode in zip(rows, ["stock","stream32"]):
+        calls = row["calls"]
+        require(row["tx_profile"] == mode and len(calls) == 2 and row["outer_start_ns"] < row["outer_end_ns"]
+                and row["integrity"] and row["provider"] == "nettle" and row["smb_bytes"] == 16*MIB
+                and row["negotiated_read_bytes"] == 8*MIB and row["tx_message_bytes_histogram"] == geometry(8*MIB)
+                and all(x["message_bytes"] == 8*MIB+80 and x["thread_cpu_ns"] > 0 and x["nas_elapsed_ns"] > 0
+                        for x in calls), "copy verification")
+
+        require(calls[0]["nas_start_ns"] + calls[0]["nas_elapsed_ns"] <= calls[1]["nas_start_ns"]
+                and row["tx_entry_thread_cpu_ns"] == sum(x["thread_cpu_ns"] for x in calls),
+                "response overlap or CPU mismatch")
+        if mode == "stock":
+            require(row["explicit_copy_bytes"] is row["scratch_peak_bytes"] is None, "unknown copies")
+        else:
+            require(row["explicit_copy_bytes"] == 0 and row["scratch_peak_bytes"] == 232
+                    and row["internal_limit"] == 32768 and row["batches_per_response"] == 257
+                    and row["encrypt_calls_per_response"] == 259, "stream quantities")
+
+
+
+
+PROBE = ("b1-probe-01", "b1-probe-02")
+
+
+def probe(folder, batch):
+    sys.path.insert(0, str(HERE.parent/"memory-8m"))
+    import reduce_b1
+    run = read(folder/"run.json")
+    rows = []
+    hashes = {"probe":run["probe_sha256"], "runner":run["hashes"]["fault_probe.py"],
+              "plan":sha((folder/"run.json").read_bytes())}
+    for item in reduce_b1.read_batch(folder):
+        i = item["sequence"]
+        case = folder/f"case-{i:02d}"
+        hashes[f"reduction_{i}"] = sha(encode(item))
+        row = dict(session_id=batch, run_id=f"r{i}", window_id="w1",
+                   pair_id=f"{batch}-{item['arm']}-{run['plan'][i-1]['replica']}",
+                   provider_requested=item["arm"], md_state="idle", nfs_offer_Bps=0, nfs_bytes=0)
+        if item["status"] == "interrupted":
+            row.update(status="interrupted", stop_reason="case_incomplete")
+        else:
+            row.update(status="success", smb_bytes=16*MIB, smb_verified_bytes=16*MIB,
+                       read_max_bytes=122880, integrity=True, tx_message_bytes_histogram=geometry(122880),
+                       provider=item["provider"], provider_evidence="verified_diagnostic",
+                       outer_start_ns=item["client_start_ns"], outer_end_ns=item["client_end_ns"],
+                       clock_hz=item["clk_tck"], nas_span_ms=item["nas_span_ms"],
+                       nas_busy_ticks=item["nas_busy_ticks"], nas_softirq_ticks=item["nas_softirq_ticks"],
+                       instrumented=item["timing"])
+            if item["timing"]:
+                records = []
+                for line in (case/"aead.csv").read_bytes().splitlines():
+                    fields = list(map(int, line.split(b",")))
+                    if fields[3] < 32768:
+                        continue
+                    records.append(dict(nas_start_ns=fields[0], nas_end_ns=fields[1],
+                                        thread_cpu_ns=fields[2], message_bytes=fields[3]))
+
+                hashes[f"calls_{i}"] = sha((case/"aead.csv").read_bytes())
+                row.update(gnutls_thread_cpu_ns=item["aead"]["thread_cpu_ns"], calls=records,
+                           minor=item["aead"]["minor"], major=item["aead"]["major"])
+        rows.append(complete(row))
+    return rows, hashes, []
+
+
+def verify_probe(row):
+    if row["status"] == "interrupted":
+        require(row["stop_reason"] == "case_incomplete" and row["gnutls_thread_cpu_ns"] is None,
+                "incomplete probe")
+        return
+    require(row["outer_start_ns"] < row["outer_end_ns"] and row["integrity"]
+            and row["smb_bytes"] == row["smb_verified_bytes"] == 16*MIB, "probe bytes")
+    if row["instrumented"]:
+        calls = row["calls"]
+        require([c["message_bytes"] for c in calls] == [122960]*136+[65616]
+                and all(a["nas_end_ns"] <= b["nas_start_ns"] for a,b in zip(calls,calls[1:]))
+                and sum(c["thread_cpu_ns"] for c in calls) == row["gnutls_thread_cpu_ns"], "probe calls")
+        for field in ("minor", "major"):
+            p = row[field]
+            parts = p["thread_by_stage"]
+            require(p["process_span"] == p["process_between_brackets"] + p["process_inside_brackets"]
+                    and p["thread_inside_brackets"] == sum(parts[k]["total"] for k in
+                        ("before_contiguous","inside_contiguous","after_contiguous")), "probe fault totals")
+            for stage in parts.values():
+                hist = stage["full_histogram"]
+                require(sum(hist.values()) == 136 and stage["tail"] + sum(int(k)*v for k,v in hist.items())
+                        == stage["total"], "probe fault histogram")
+    else:
+        require("calls" not in row and row["gnutls_thread_cpu_ns"] is None, "probe off")
+
+
+
 def metadata(batch, rows, sources, windows, tcp):
     return dict(schema_version="sim06-smb-v1", campaign_id="smb-8m", batch_id=batch,
                 source_kind="physical", source_base=BASE, source_sha256=sources,
@@ -402,6 +564,12 @@ def verify_timed(row):
               "counter_busy_ns eth_delta smb_first_progress_ns pair_id status smb_status smb_progress "
               "smb_duration_ns smb_start_ns integrity smb_verified_bytes smb_post_cutoff_bytes stage "
               "nfs_offer_Bps read_max_bytes tx_profile provider_requested provider_evidence missing_reason")
+    if row["session_id"] == OBSERVED:
+        fields += (" read_completions pending_requests completed_bytes contiguous_bytes sink_bytes"
+                   " out_of_order_count read_lengths read_events child_group")
+        metrics = observer.read_stats(row["read_events"], row["start_ns"])
+        require(all(row[k] == value for k, value in metrics.items()), "READ summary")
+        require(row["child_group"] == observer.summarize(row["child_group"]["records"]), "group")
     require(set(row) == set(fields.split()) | set(FIELDS), "timed fields")
     require(row["status"] in ("success", "timeout") and row["md_state"] == "idle"
             and row["smb_status"] in ("bench_cutoff","complete","timeout")
@@ -422,7 +590,7 @@ def verify_timed(row):
     require(set(row["missing_reason"]) == {k for k, v in row.items() if v is None}, "missingness")
     require(row["integrity"] is True and row["smb_bytes"] == row["smb_verified_bytes"]
             and row["smb_progress"][-1][1] == row["smb_bytes"] and row["provider"] is None
-            and row["worker_cpu_ns"] is None and row["read_actual_bytes"] is None
+            and row["worker_cpu_ns"] is None and (row["session_id"] == OBSERVED or row["read_actual_bytes"] is None)
             and row["negotiated_read_bytes"] == row["read_max_bytes"], "timed attribution")
     require(row["useful_ns"] == row["coverage_ns"] == min(row["end_ns"]-row["start_ns"], 60*10**9)
             and all(row["start_ns"] <= s["start_ns"] < row["start_ns"] + row["useful_ns"]
@@ -444,8 +612,17 @@ def validate(folder):
     if batch == DIAG:
         require((rows, sources, sockets) == diagnostic(), "diagnostic mismatch")
         return rows
-    require(batch in TIMED + B1, "unknown batch")
+    require(batch in TIMED + B1 + PROBE + (COPY_DIAG, OBSERVED), "unknown batch")
     require(all(re.fullmatch(r"[a-f0-9]{64}", s) for s in sources.values()), "source hash")
+    if batch in PROBE:
+        require(not sockets, "unexpected TCP")
+        for row in rows:
+            verify_probe(row)
+        return rows
+    if batch == COPY_DIAG:
+        require(not sockets, "unexpected TCP")
+        verify_copy(rows)
+        return rows
     if batch.startswith("p0"):
         sequence = [("opening", "afalg", "r4", 8*MIB, "opening")]
         for pair in (1, 2, 3):
@@ -455,6 +632,8 @@ def validate(folder):
     else:
         sequence = [("copies", "software", mode, 8*MIB, str(pair)) for pair in (1,2,3)
                     for mode in (("stock", "stream32") if pair != 2 else ("stream32", "stock"))]
+    if batch == OBSERVED:
+        sequence = sequence[:2]
     require(batch in B1 or len(rows) == len(sequence), "plan coverage")
     prior = last_counter = last_eth = 0
     expected = set()
@@ -513,7 +692,7 @@ def publish(dest, batch, rows, sources, sockets):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--create", choices=[DIAG, *TIMED, *B1])
+    parser.add_argument("--create", choices=[DIAG, COPY_DIAG, OBSERVED, *TIMED, *B1, *PROBE])
     parser.add_argument("--source", type=Path, help="closed private timed directory")
     args = parser.parse_args()
     if args.source and args.create == DIAG:
@@ -522,7 +701,14 @@ def main():
         if args.create != DIAG and not args.source:
             parser.error("--source is required for timed batches")
         convert = memory if args.create in B1 else timed
-        data = diagnostic() if args.create == DIAG else convert(args.source, args.create)
+        if args.create == DIAG:
+            data = diagnostic()
+        elif args.create in PROBE:
+            data = probe(args.source, args.create)
+        elif args.create == COPY_DIAG:
+            data = copy_rows(args.source)
+        else:
+            data = convert(args.source, args.create)
         publish(args.output, args.create, *data)
     rows = validate(args.output)
     print("Validated", len(rows), "windows, manifest", sha((args.output/"manifest.json").read_bytes()))

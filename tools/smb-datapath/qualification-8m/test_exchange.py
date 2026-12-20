@@ -77,6 +77,41 @@ class Evidence(unittest.TestCase):
                 with tempfile.TemporaryDirectory() as tmp, self.assertRaises(ValueError):
                     e.publish(Path(tmp)/"bad", meta["batch_id"], changed, meta["source_sha256"], sockets)
 
+    def test_reordered_reads(self):
+        events = [["submit", 1, 1, 0, 100, 0], ["submit", 2, 2, 100, 100, 0],
+                  ["recv", 5, 2, 100, 100, 100], ["recv", 15, 1, 0, 100, 100],
+                  ["sink", 16, 1, 0, 100, 100], ["sink", 18, 2, 100, 100, 100]]
+        stats = e.observer.read_stats(events, 0)
+        self.assertEqual(stats["first_read_ns"], 5)
+        self.assertEqual(stats["max_read_gap_ns"], 10)
+        self.assertEqual(stats["contiguous_bytes"], 200)
+        self.assertEqual(stats["out_of_order_count"], 1)
+        with self.assertRaises(ValueError):
+            e.observer.read_stats(events + [events[3]], 0)
+
+    def test_no_fabricated_stock_metrics(self):
+        calls = [dict(message_bytes=8*e.MIB+80, nas_start_ns=100*i, nas_elapsed_ns=99, thread_cpu_ns=50)
+                 for i in [1,2]]
+        row = dict(calls=calls, status="success", outer_start_ns=1, outer_end_ns=301,
+                   integrity=True, provider="nettle", smb_bytes=16*e.MIB, negotiated_read_bytes=8*e.MIB,
+                   tx_entry_thread_cpu_ns=100, tx_message_bytes_histogram=e.geometry(8*e.MIB))
+        stock = dict(row, tx_profile="stock", explicit_copy_bytes=None, scratch_peak_bytes=None)
+        stream = dict(row, tx_profile="stream32", explicit_copy_bytes=0, scratch_peak_bytes=232,
+                      internal_limit=32768, batches_per_response=257, encrypt_calls_per_response=259)
+        e.verify_copy([stock, stream])
+        with self.assertRaises(ValueError):
+            e.verify_copy([stock | {"explicit_copy_bytes":0}, stream])
+
+    def test_worker_sampling(self):
+        def sample(i, num):
+            return dict(begin_ns=2*i, end_ns=2*i+1,
+                        children=[dict(ordinal=num, ut=i, st=i, minflt=i, majflt=0, VmRSS=1024)])
+        records = [sample(0,1), sample(1,1), sample(2,2), sample(3,1)]
+        stats = e.observer.summarize(records)
+        self.assertEqual(stats["child_matches"], 1)
+        self.assertEqual(stats["child_user_ns"], 10000000)
+        self.assertEqual(stats["child_minor_faults"], 1)
+
     def test_available_batches(self):
         for folder in (e.HERE/"sim06").glob("*"):
             if folder.is_dir():
