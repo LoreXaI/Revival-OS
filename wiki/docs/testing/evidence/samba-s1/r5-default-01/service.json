@@ -1,0 +1,113 @@
+{
+  "accounts_created": 0,
+  "boot": {
+    "ext4_errors": 0,
+    "installed": true,
+    "override": false,
+    "raid": "[UU] idle",
+    "stack": "S1"
+  },
+  "gets": 0,
+  "performance_eligible": false,
+  "persistent_samba_policy_preserved": true,
+  "phases": [
+    {
+      "bridge_mapped": true,
+      "daemon_sha256": "320d0384a177378d55b8ea92d7e2d2c347fcb43033153ddf467ae0119146c5c6",
+      "discovery": {
+        "avahi_verified": true,
+        "mdns_ptr": true,
+        "mdns_srv_port": 445,
+        "wsdd_process_verified": true
+      },
+      "discovery_observed_ms": 788,
+      "discovery_samples": 1,
+      "guard_verified": true,
+      "marker_disabled": false,
+      "mode": "read-write",
+      "nettle": true,
+      "private_gnutls": true,
+      "profile": "S1",
+      "protocol": {
+        "dialect": "3.1.1",
+        "multi_credit": true,
+        "negotiated_read_write_trans": [
+          8388608,
+          8388608,
+          8388608
+        ],
+        "server_requires_signing": true
+      },
+      "stage": "boot_s1"
+    },
+    {
+      "bridge_mapped": false,
+      "daemon_sha256": "c1782d08c9a0ff5915cc8f9949c0b96e775d324c6c03f0eb0354ff45001bf564",
+      "discovery": {
+        "avahi_verified": true,
+        "mdns_ptr": true,
+        "mdns_srv_port": 445,
+        "wsdd_process_verified": true
+      },
+      "discovery_observed_ms": 15457,
+      "discovery_samples": 6,
+      "guard_verified": true,
+      "marker_disabled": true,
+      "mode": "read-write",
+      "nettle": true,
+      "private_gnutls": true,
+      "profile": "S0",
+      "protocol": {
+        "dialect": "3.1.1",
+        "multi_credit": true,
+        "negotiated_read_write_trans": [
+          8388608,
+          8388608,
+          8388608
+        ],
+        "server_requires_signing": true
+      },
+      "stage": "override_s0"
+    },
+    {
+      "bridge_mapped": true,
+      "daemon_sha256": "320d0384a177378d55b8ea92d7e2d2c347fcb43033153ddf467ae0119146c5c6",
+      "discovery": {
+        "avahi_verified": true,
+        "mdns_ptr": true,
+        "mdns_srv_port": 445,
+        "wsdd_process_verified": true
+      },
+      "discovery_observed_ms": 779,
+      "discovery_samples": 1,
+      "guard_verified": true,
+      "marker_disabled": false,
+      "mode": "read-write",
+      "nettle": true,
+      "private_gnutls": true,
+      "profile": "S1",
+      "protocol": {
+        "dialect": "3.1.1",
+        "multi_credit": true,
+        "negotiated_read_write_trans": [
+          8388608,
+          8388608,
+          8388608
+        ],
+        "server_requires_signing": true
+      },
+      "stage": "restored_s1"
+    }
+  ],
+  "previous": {
+    "actuation_started": false,
+    "phase": "before-output-and-lease",
+    "session_id": "rc191-r5-h3-f3-s1-default-01",
+    "status": "interrupted"
+  },
+  "provider": null,
+  "raid_check": false,
+  "same_boot": true,
+  "session_id": "rc191-r5-h3-f3-s1-default-02",
+  "status": "verified"
+}

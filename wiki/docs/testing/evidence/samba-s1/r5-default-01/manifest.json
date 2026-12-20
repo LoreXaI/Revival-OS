@@ -1,0 +1,57 @@
+{
+  "fit_allowed": false,
+  "guest": {
+    "checks": {
+      "boots": 3,
+      "cannot_write_while_mounted": 2,
+      "exact_pair": 4,
+      "formats": 2,
+      "partition_checks": 2,
+      "staged": 2,
+      "trusted_system_manifests": 2,
+      "untrusted_rsa_rejected": 1
+    },
+    "cpu": "ARM926",
+    "sequence": [
+      "prior_p1",
+      "tested_p1",
+      "prior_p1"
+    ],
+    "synthetic_state": true,
+    "temporary_keys": true
+  },
+  "packaging_and_test_commit": "a36c63b3f0f309b912fb53244b8e8dd560ded3be",
+  "performance_eligible": false,
+  "physical_sha256": {
+    "f0": "e985659bc3b32d9225e82301c662c0a91199d15030e6855f56421964dc8aaf62",
+    "preflight_interrupted": "49c799dd6c9ed39dd3f8c1a8043dbb9cadaaf4bf191873432ec8b298fe8490da",
+    "previous_authenticated": "cb3df6739012ffcf1ac4566b450477c9c4f728338f4305d2a1c83e92805aa4ce",
+    "receipt": "1cf12afc828b23df72c8b270d0129fc5ae178c0e8ba922e4864c9794c9ccc544",
+    "result": "2dc46cd47a791c10e4f0af4bee248adc1d0e9a672f45bc6cb48118cb7057d9c1"
+  },
+  "selector_commit": "6e86468bb23069bcac2708f7b1167269df08be53",
+  "sha256": {
+    "offline_kit_review": "2dea7e9af699faf77f6f1341729350857e6978f0af62310a4cdd490c757ee9ac",
+    "prior_p1": "d9cbf831f7330850b6461c6c48e55d671d37c88be49d27a20cdbda551451e258",
+    "replay_input_s0": "f35602483a5360ba38b09661183f7a4dd1b6b21a3b4133827628c6d3233998c2",
+    "rescue_report": "7e6177f3d9408f2abf96f998d287806f034937d5134d445134a118fb269009db",
+    "selector": "66efb61eb939da5b73931503bbf93e28d44e309ec0f43320d2ca6e0a7bc1b247",
+    "tested_p1": "52406872483181f1054ea7b4d05a53a5201ab9584983feaa0c200ad67665a7a4",
+    "usb_checks": "9c86d5756c6fbb8c02f7941d7912b12def14f38cb738d0d235bd52ae3aa55d3f"
+  },
+  "staging_checks": [
+    "read-write-link",
+    "all-other-entries",
+    "8-S1-files",
+    "63-H3-module-files",
+    "root-delta",
+    "readback",
+    "mode-owner",
+    "e2fsck",
+    "launch",
+    "usb-layout",
+    "p2",
+    "GPT",
+    "reverse"
+  ]
+}

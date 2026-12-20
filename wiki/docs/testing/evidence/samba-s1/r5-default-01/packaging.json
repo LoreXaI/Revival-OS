@@ -1,0 +1,37 @@
+{
+  "arm926_bindings": 5,
+  "arm926_user": [
+    "S0",
+    "S1",
+    "S0"
+  ],
+  "arm926_version": "4.22.11",
+  "auto_kit": "S0",
+  "auto_r5_template": "S1",
+  "explicit_s0_r5_template": "S0",
+  "explicit_s1_kit": "refused",
+  "explicit_s1_r5_template": "S1",
+  "files": {
+    "buildroot/full-system/build-ext4-root.sh": "122f3d13e9616a66de2c68be953075a5ebcfe89d25b46e3feb09826a104ae440",
+    "buildroot/full-system/revival-smb-read-only": "66efb61eb939da5b73931503bbf93e28d44e309ec0f43320d2ca6e0a7bc1b247",
+    "buildroot/full-system/samba-s1/install.py": "bdbcbb5fbba3a8916d455d42ebce89530bd12a044f40690f488ef6aad31d682c",
+    "kit/build-preview-template.sh": "b0f253eb847860e3bfe0e15fb596cd6fe5884b643f320d321dbc004f7928e30e",
+    "tools/smb-s1/service.py": "8c3d23580743f4f07e2cdcfee229ad163c4cae7f1d468c60928a398bd178d78a"
+  },
+  "host_startup_checks": {
+    "busybox_sh": 8,
+    "sh": 8
+  },
+  "kit_gnutls": "cdb521057f26bd116a2a61d65354a5ab5afb0cb2e39be3eb33f2befd9c739ea6",
+  "manager_full_build": false,
+  "negative_checks": {
+    "empty_cesa_manifest": 1,
+    "incompatible_overlay_flags": 2,
+    "stale_files_or_links": 6,
+    "template_pin_in_private": 1
+  },
+  "r5_gnutls": "6da01d2a6bac1c2646c1d00fa6007a8ea883f51b7c3cd4ddab22b42ce6b449e4",
+  "r5_template_gnutls": "98aad495e1b972ba04188d1fe8b0e1c596798f099c7e9a225f0a53accc47a328",
+  "scope": "Staging and manifest checks only",
+  "source_kit": "d633b8b9388d798132407d3263877e02d12adcef"
+}

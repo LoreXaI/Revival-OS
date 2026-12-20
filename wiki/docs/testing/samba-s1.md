@@ -1,20 +1,50 @@
 # Samba S1 nella candidata 1.91
 
-**S1 è incluso come opzione di build.** Il profilo r5 mantiene S0 all’avvio. S1 usa CESA per elaborare in blocchi fino a 120 KiB le risposte SMB cifrate idonee, mantenendo la lettura da 8 MiB del client. Questa decisione riguarda la candidata 1.91. La stabile 1.90 resta invariata.
+**Nella r5 con p1 `52406872`, Samba sceglie S1 all’avvio quando CESA è già abilitato e verificato.** S1 elabora le risposte SMB cifrate idonee in blocchi fino a 120 KiB. Il client può continuare a richiedere 8 MiB per lettura. Rimangono invariati i permessi, la scelta persistente di CESA e la stabile 1.90.
 
 ## Costruzione e selezione
 
-Con gli ingressi preparati del profilo LCD Net, aggiungere `--samba-s1` al comando di assemblaggio. Senza l’opzione si conserva il modello precedente. La costruzione diretta con `build-ext4-root.sh` accetta `REVIVAL_SAMBA_S1=1` e richiede il pacchetto Samba CESA verificato e il servizio di discovery.
+Con gli ingressi preparati, il comando ordinario sceglie automaticamente il pacchetto in base alla libreria GnuTLS privata. L’installazione di S1 richiede anche il pacchetto CESA, il servizio di discovery e la verifica delle dipendenze. Il kit LCD Net storico usa un’altra libreria e conserva S0.
 
 ~~~bash
-bash kit/build-preview-template.sh --samba-s1 "$INPUTS" "$NEW_TEMPLATE_EXT4"
+bash kit/build-preview-template.sh "$INPUTS" "$NEW_TEMPLATE_EXT4"
 ~~~
 
-Per il collaudo del servizio gestito usare il selettore del modo di accesso corrente, a servizio fermo. `s1-enable` richiede la politica CESA già attiva e la verifica degli otto file. Al riavvio di Samba la scelta vale fino al riavvio del NAS. Per il ritorno anticipato fermare Samba, usare `s1-disable`, riavviare nello stesso modo di accesso e verificare S0 da una nuova sessione. La scelta temporanea resta in memoria.
+Per richiedere S1 e interrompere la build se gli ingressi sono incompatibili, anteporre `--samba-s1` ai due argomenti. Con `--samba-s0` si esclude S1 dall’immagine. Le scelte corrispondenti per `build-ext4-root.sh` sono `REVIVAL_SAMBA_S1=auto`, `1` e `0`. La prova sul kit copre l’installazione e i manifesti in una copia della root. Resta da verificare la costruzione integrale tramite Manager.
+
+| Condizione al lancio | Servizio scelto |
+|---|---|
+| Politica CESA assente o invalida, pacchetto CESA non verificato, trasporto o driver indisponibili | Samba di sistema, percorso software |
+| CESA disponibile, ma S1 escluso, manifesto degli otto file invalido o marcatore di esclusione presente | S0, GnuTLS privata |
+| CESA e pacchetto S1 verificati, nessuna esclusione | S1, GnuTLS privata con modulo incrementale |
+
+**Ritorno temporaneo a S0.** Verificare che non vi siano sessioni attive. Con il comando di servizio del modo corrente (`revival-smb-read-only` o `revival-smb-read-write`) eseguire nell’ordine `stop`, `s1-disable`, `start` e `status`. L’esclusione in `/run/revival-smb/s1-disabled` dura fino al riavvio del NAS. Per annullarla prima ripetere la sequenza con `s1-enable`, che verifica la politica persistente e il pacchetto. Il comando separato `cesa-disable` cambia la politica persistente.
+
+Se S1 non risulta pronto dopo cinque controlli, il servizio verifica l’arresto del demone e la disponibilità della porta prima di tentare S0 una sola volta con la stessa configurazione. Un errore immediato di lancio o un arresto incerto interrompe la procedura. Questo recupero riguarda solo l’avvio del servizio.
 
 Se la prima apertura del canale di lavoro fallisce prima di qualsiasi invio, la richiesta intatta può tornare a GnuTLS. Dopo un tentativo di invio, un errore comporta lo scarto della risposta. Gli [errori simulati](evidence/samba-s1/r5/accept-errors.csv) coprono entrambi i casi.
 
-## Che cosa è verificato
+## Avvio automatico verificato su H3
+
+**Il TS-419P+ ha concluso la prova in servizio su S1.** L’aggiornamento firmato della sola p1 da `d9cbf831` a `52406872` ha sostituito il lanciatore Samba. Le altre 1.618 voci sono identiche. Il controllo dopo il riavvio ha confermato il kernel H3, la tabella GPT e il modulo MD originali, il RAID1 completo e inattivo e zero errori ext4. Nessuna scrittura in NOR.
+
+La sessione `rc191-r5-h3-f3-s1-default-02` ha verificato nello stesso avvio la modalità lettura e scrittura, GnuTLS privata, Nettle, la negoziazione SMB 3.1.1 con firma obbligatoria e limiti di 8 MiB, Avahi, mDNS e il processo WS-Discovery. La politica Samba su p2 è rimasta invariata.
+
+| Fase | Profilo | Esclusione temporanea | Modulo incrementale |
+|---|---|---|---|
+| Avvio ordinario | S1 | Assente | Caricato |
+| Dopo `s1-disable` e avvio del servizio | S0 | Presente | Assente |
+| Dopo `s1-enable` e avvio del servizio | S1 | Assente | Caricato |
+
+L’annuncio di rete di S0 è stato confermato al sesto campione dopo 15,457 s, entro i 30 s previsti. Il tempo riguarda la scoperta in rete e non misura la durata di indisponibilità di Samba. Il tentativo `-01` si era fermato prima della commutazione per due comandi concatenati nello script di controllo. La correzione ha aggiunto il separatore di riga nel solo banco.
+
+Il controllo ha verificato la selezione del servizio senza creare account o trasferire file. Per i dati vale la [prova autenticata sulla root precedente](#lettura-autenticata-sul-servizio-ordinario), con gli stessi eseguibili. Il provider effettivo durante questa sessione resta ignoto. Nessun confronto di velocità o prova durante il check RAID.
+
+**Ripristino della root precedente.** La coppia firmata di ritorno ripristina `d9cbf831` con S0 all’avvio e lo stesso supporto per i gruppi estesi. Conservare p2 e il registro delle identità. Il soccorso in QEMU ARM926 ha verificato le due immagini esatte in tre avvii con chiavi di prova e stato sintetico. In entrambe le direzioni ha rifiutato la scrittura con p2 montata e verificato p1, p2 e le due copie GPT. Dopo il ritorno il disco emulato coincideva con quello iniziale. Il banco fisico ha eseguito solo l’andata.
+
+[Esiti delle tre fasi](evidence/samba-s1/r5-default-01/service.json) · [Identità delle immagini e prove ARM926](evidence/samba-s1/r5-default-01/manifest.json) · [Compatibilità dei kit](evidence/samba-s1/r5-default-01/packaging.json)
+
+## Prove precedenti con S0 all’avvio
 
 | Ambiente | Risultato | Limite |
 |---|---|---|
@@ -23,7 +53,7 @@ Se la prima apertura del canale di lavoro fallisce prima di qualsiasi invio, la 
 | Servizio Samba ordinario | Sul NAS, S0 → S1 → S0 nello stesso avvio. In tutte e tre le fasi la porta 445 ha negoziato SMB 3.1.1 con firma obbligatoria e limite di lettura di 8 MiB. | L’attivazione precede la prova autenticata sulla root corretta. La manutenzione RAID1 concorrente resta da provare. |
 | Servizio autenticato, H3 e p1 `d9cbf831` | Tre GET da 49 MiB con SHA-256 identico in S0 → S1 → S0. Rimossi tutti gli accessi temporanei. | RAID inattivo, provider non osservato, prestazioni escluse. |
 
-### Attivazione sulla porta 445
+### Prima attivazione sulla porta 445
 
 I cinque file già installati sul NAS coincidevano con la candidata `4213aa2`. Il banco ha attivato il demone S1 dalla root residente. La libreria `tx.so` e il selettore temporaneo erano presenti soltanto nella fase S1. Dopo il ritorno a S0 il modo di accesso era invariato. La prova non ha trasferito dati utente.
 
@@ -81,16 +111,18 @@ Il controllo negativo usa la stessa procedura con la vecchia p1 anche come `--ro
 
 ## Ripetere le verifiche offline
 
-Usare Bash, percorsi assoluti, una destinazione nuova e le immagini r5 identificate nel [manifesto del pacchetto](evidence/samba-s1/r5/manifest.json). Il replay richiede `CC` ARMv5, `HEADERS` del target, `QEMU` per ARM e `PATCHELF` di Buildroot. I file completi restano nel laboratorio.
+Usare Bash, percorsi assoluti, una destinazione nuova e le immagini r5 identificate nel [manifesto della nuova root](evidence/samba-s1/r5-default-01/manifest.json). Il replay richiede `CC` ARMv5, `HEADERS` del target, `QEMU` per ARM e `PATCHELF` di Buildroot. I file completi restano nel laboratorio.
 
 ~~~bash
 python3 -B buildroot/full-system/samba-s1/test-manifest.py
 bash tools/smb-s1/replay.sh "$S0_IMAGE" "$REPLAY"
-python3 -B tools/smb-s1/image.py "$REPLAY" "$S1_IMAGE" 6312a8a4bc722ce571069265bd9421e6bc6faec09405e3604b6743a8c306bcee
-d=wiki/docs/testing/evidence/samba-s1/r5
+python3 -B tools/smb-s1/image.py "$REPLAY" "$S1_IMAGE" 52406872483181f1054ea7b4d05a53a5201ab9584983feaa0c200ad67665a7a4
+d=wiki/docs/testing/evidence/samba-s1/r5-default-01
 cmp "$REPLAY/overlay.sha256" "$d/overlay.sha256"
 cmp "$REPLAY/results.sha256" "$d/results.sha256"
 (cd "$d" && sha256sum -c SHA256SUMS.txt)
 ~~~
 
-Consultare [controlli](evidence/samba-s1/r5/checks.csv), [selettore](evidence/samba-s1/r5/service.txt), [file del pacchetto](evidence/samba-s1/r5/overlay.sha256), [ricevute del replay](evidence/samba-s1/r5/results.sha256) e [impronte locali](evidence/samba-s1/r5/SHA256SUMS.txt). Alla chiusura della release A e B trasferiranno il risultato definitivo nelle sezioni Servizi e Collaudi della wiki di main.
+[Test del selettore](evidence/samba-s1/r5-default-01/service.txt) · [File prodotti](evidence/samba-s1/r5-default-01/overlay.sha256) · [Ricevute del replay](evidence/samba-s1/r5-default-01/results.sha256) · [Impronte](evidence/samba-s1/r5-default-01/SHA256SUMS.txt)
+
+Per ripetere la prima campagna con S0 all’avvio consultare il [manifesto storico](evidence/samba-s1/r5/manifest.json) e i [controlli originari](evidence/samba-s1/r5/checks.csv).
