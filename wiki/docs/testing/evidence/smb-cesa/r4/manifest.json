@@ -1,0 +1,139 @@
+{
+  "archive": "I manifest SIM-06 elencano gli hash delle sorgenti. La ricostruzione delle finestre prima della proiezione anonima richiede l'archivio privato e le ricevute originali.",
+  "artifact": "smb-h-r4.tsv",
+  "attribution": "Percorso Marvell osservato nei due GET diagnostici separati con sonde accese.",
+  "branch": "experimental/smb-datapath",
+  "bridge_commit": "6e00e04ab4e466d5a040bbd79a45fc11e305726d",
+  "bridge_sha256": "2d82f81873b6394782ce157eb72d005e079fd6dff85867586bddd1aa2296592c",
+  "campaign_id": "smb-8m",
+  "canonical_path": "tools/smb-datapath/closure/sim06/<session_id>/manifest.json",
+  "conditions": [
+    "TS-419P+, RAID1 inattivo, C2+C0, RX/TX 250/0 µs",
+    "SMB 3.1.1 firmato, AES-128-CCM, GET, massimo READ 8 MiB, NFS offerto a 8 MiB/s",
+    "O stock, H32 e H120 prototipo con tetti interni da 32 e 120 KiB"
+  ],
+  "diagnostics": {
+    "H120": "95d792dd47e9df90b1eea2d73180a350b15999c0a4da8b9287d7ec2945cf70ab",
+    "H32": "574531731151519fcf1c8dd673f2d4a363328b9952598f36dd2fd727bfbd4eba"
+  },
+  "generator_sha256": "6401b4af51ba1774301718cffe7e73787b33582e90630ba1ad1f76cc20b45bac",
+  "kernel_notes_sha256": "7c25219c0186714a822db6d9b274cd7888ac63595f4d834e90472f2fcb5678e9",
+  "limits": [
+    "Solo carico NFS limitato. Nessuna stima per il servizio distribuito.",
+    "Provider per risposta ignoto nelle finestre temporali. Sonde TX spente.",
+    "Campioni del file ogni 100 ms circa. Contatori adiacenti da tick di 10 ms.",
+    "Interruzione al primo login stock della serie inversa prima dei GET. Tre posizioni successive non avviate. Il nuovo tentativo resta separato."
+  ],
+  "restored_client": {
+    "objects_per_check": 82,
+    "observed": "Login e GET del solo blocco di conferma successivo al ripristino.",
+    "overlay_packages": 6,
+    "sha256": "05b8a3f871e5748a2a3dcba73cc3ec1e33255a3187922058f15aa4d20737821c"
+  },
+  "schema": "revival-wiki-extract-v1",
+  "sessions": [
+    {
+      "canonical_files": {
+        "tcp.jsonl": "9a09d233a7687353965dabc8612982e5c8c851e35c5ec30a548b3209de6ce21d",
+        "windows.jsonl": "77d123bae820dc7225b709462abe70e62121d28520e047f591e380fa05a56bd6"
+      },
+      "manifest_sha256": "5d28cbd2594f12394867ec9be564e88ab599439714de919f8bfd9b3776f4c652",
+      "outcomes": {
+        "success": 4
+      },
+      "plan_sha256": "2ed7d2af5f1534296bdf196e2c4f0cd845ebc51151bcebd8ee3d21426c217511",
+      "probes": "off",
+      "records": 4,
+      "runner_sha256": "dc159f3201f633b93d07d3093fea7899a403b6aa16ffb7fec3d26749e8d671c6",
+      "session_id": "closure-h-compare",
+      "unstarted": 0
+    },
+    {
+      "canonical_files": {
+        "tcp.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "windows.jsonl": "f36b4dc8b90a16c8096c86ac7bc0c15aff8be9d4ea9f4621103a4bce81b897e9"
+      },
+      "manifest_sha256": "668963384ea3583b7649b247ed2a2a11a98eaf0cef86858354690f643c10c02e",
+      "outcomes": {
+        "interrupted": 1
+      },
+      "plan_sha256": "f6663deb43527903169900ec45434b83645a6ab0145af6cfadf0e85e4ffa3915",
+      "probes": "off",
+      "records": 1,
+      "runner_sha256": "dc159f3201f633b93d07d3093fea7899a403b6aa16ffb7fec3d26749e8d671c6",
+      "session_id": "closure-h-compare-reverse",
+      "unstarted": 3
+    },
+    {
+      "canonical_files": {
+        "tcp.jsonl": "8ff82a61ebd924ab25318a8111194d4ab27188f256cf2fc5498c9f343450eda8",
+        "windows.jsonl": "ac7feef0c1f1e9fc6f3100414e7c05fa7b6f047d08de0a3267a73ef95f2778d1"
+      },
+      "manifest_sha256": "738a0fd40848c127d3f59bdcfc204d085a106595452a46e130ebc2f50d06f41b",
+      "outcomes": {
+        "success": 4
+      },
+      "plan_sha256": "f6663deb43527903169900ec45434b83645a6ab0145af6cfadf0e85e4ffa3915",
+      "probes": "TX and READ off; local client loader check on",
+      "records": 4,
+      "runner_sha256": "dc159f3201f633b93d07d3093fea7899a403b6aa16ffb7fec3d26749e8d671c6",
+      "session_id": "closure-h-compare-retry",
+      "unstarted": 0
+    }
+  ],
+  "sha256": "508528d21389260547e0aa8676b76bf83fb92eb10de1d2f1d96420aebd5a1be5",
+  "source_base": "f5d0fb125865539cc2de4867d8305f29dbcf39e2",
+  "source_kind": "physical",
+  "status": "Sperimentale, listener isolato su r4",
+  "transformation": "Una riga per posizione tentata. Prefissi integri entro 60 s divisi per durata e MiB. Senza arrotondamento dei byte. Celle vuote per metriche assenti o non applicabili.",
+  "units": {
+    "B": "byte",
+    "KiB": "1024 B",
+    "MiB_s": "1048576 B/s",
+    "count": "campioni",
+    "ns": "nanosecondi"
+  },
+  "verified_results": {
+    "closure-h-compare": [
+      {
+        "arm": "O",
+        "smb_MiB": 128.0
+      },
+      {
+        "arm": "H32",
+        "smb_MiB": 304.0
+      },
+      {
+        "arm": "H120",
+        "smb_MiB": 368.0
+      },
+      {
+        "arm": "O",
+        "smb_MiB": 128.0
+      }
+    ],
+    "closure-h-compare-retry": [
+      {
+        "arm": "O",
+        "smb_MiB": 128.0
+      },
+      {
+        "arm": "H120",
+        "smb_MiB": 368.0
+      },
+      {
+        "arm": "H32",
+        "smb_MiB": 304.0
+      },
+      {
+        "arm": "O",
+        "smb_MiB": 128.0
+      }
+    ],
+    "closure-h-compare-reverse": []
+  },
+  "verify": [
+    "python3 -B tools/smb-datapath/closure/native-abi/wiki_tsv.py | cmp - wiki/docs/testing/evidence/smb-cesa/r4/smb-h-r4.tsv",
+    "python3 -B tools/smb-datapath/closure/native-abi/wiki_tsv.py --manifest | cmp - wiki/docs/testing/evidence/smb-cesa/r4/manifest.json"
+  ]
+}

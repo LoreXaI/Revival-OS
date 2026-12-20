@@ -81,12 +81,23 @@ python3 -B "$T/native-abi/report.py" "$T"/sim06/closure-h-compare*
 
 ## Copia consultabile offline
 
-La [tabella TSV della wiki](../../../../wiki/docs/testing/smb-h-r4.tsv) deriva dai lotti H, incluso il tentativo interrotto. Si rigenera dai manifest, dalle finestre e dai delta TCP anonimi inclusi in Git. Ogni riga conserva l'identificativo della sessione, del tentativo e il digest del relativo manifest. I campi vuoti indicano misure assenti o non applicabili. La colonna `unstarted_in_session` riguarda l'intero lotto. Le sonde interne sono spente e il provider effettivo per risposta rimane ignoto. I confronti temporali non includono i GET di attribuzione. Per ricostruire il materiale a monte dei manifest occorre invece l'archivio privato delle sessioni concluse.
+La [tabella TSV della wiki](../../../../wiki/docs/testing/evidence/smb-cesa/r4/smb-h-r4.tsv) deriva dai lotti H, incluso il tentativo interrotto. Si rigenera dai manifest, dalle finestre e dai delta TCP anonimi inclusi in Git. Ogni riga conserva l'identificativo della sessione, del tentativo e il digest del relativo manifest. I campi vuoti indicano misure assenti o non applicabili. La colonna `unstarted_in_session` riguarda l'intero lotto. Le sonde interne sono spente e il provider effettivo per risposta rimane ignoto. I confronti temporali non includono i GET di attribuzione. Per ricostruire il materiale a monte dei manifest occorre invece l'archivio privato delle sessioni concluse.
 
 ```sh
 T=tools/smb-datapath/closure
-python3 -B "$T/native-abi/wiki_tsv.py" | cmp - wiki/docs/testing/smb-h-r4.tsv
-sha256sum wiki/docs/testing/smb-h-r4.tsv
+python3 -B "$T/native-abi/wiki_tsv.py" | cmp - wiki/docs/testing/evidence/smb-cesa/r4/smb-h-r4.tsv
+python3 -B "$T/native-abi/wiki_tsv.py" --manifest | cmp - wiki/docs/testing/evidence/smb-cesa/r4/manifest.json
+sha256sum wiki/docs/testing/evidence/smb-cesa/r4/*
 ```
 
-SHA-256 dell'estratto `00f56a25cddc2a5391ec02f4b2127701320b06229f99c083bba85e63e7ff88d4`. La prima sessione completa quattro finestre. Con O a 2,133 MiB/s in apertura e in chiusura, H32 migliora SMB di 2,933 MiB/s e H120 di 4,000. Il primo progresso e la riduzione della pausa massima descrivono aspetti distinti. H32 mostra il primo progresso a 3,00 s e la pausa massima di 4,60 s. Per H120 entrambi i valori sono 3,70 s. I controlli O registrano pause di 10,40 e 9,70 s. I p95 dashboard derivano da 20 campioni validi per finestra. Nel primo blocco di conferma si interrompe il login iniziale di O prima della fase dati. Nessuna osservazione H da questo tentativo.
+SHA-256 dell'estratto `508528d21389260547e0aa8676b76bf83fb92eb10de1d2f1d96420aebd5a1be5`. La prima sessione completa quattro finestre. Con O a 2,133 MiB/s in apertura e in chiusura, H32 migliora SMB di 2,933 MiB/s e H120 di 4,000. Il primo progresso e la riduzione della pausa massima descrivono aspetti distinti. H32 mostra il primo progresso a 3,00 s e la pausa massima di 4,60 s. Per H120 entrambi i valori sono 3,70 s. I controlli O registrano pause di 10,40 e 9,70 s. I p95 dashboard derivano da 20 campioni validi per finestra. Nel primo blocco di conferma si interrompe il login iniziale di O prima della fase dati. Nessuna osservazione H da questo tentativo.
+
+### Conferma dopo il ripristino del client
+
+Il [nuovo lotto](../sim06/closure-h-compare-retry/manifest.json) è subordinato alla conservazione dell'[interruzione stock](../sim06/closure-h-compare-reverse/manifest.json), al login di controllo riuscito e al confronto del binario client originale con quello dei pacchetti ripristinati. Il riduttore verifica hash dei sei pacchetti e della provenienza, 82 librerie dell'ambiente privato osservate sia al login sia nel GET e separazione dagli altri lotti. I controlli delle librerie sono specifici di questa conferma. La loro lettura sul PC può incidere sul tempo misurato e non è stata isolata con una coppia dedicata.
+
+La nuova serie O, H120, H32, O riproduce 128, 368, 304, 128 MiB SMB. I primi progressi arrivano a 11,00, 2,10, 3,10 e 5,60 s. Le pause massime sono 11,00, 3,40, 4,40 e 11,70 s. I p95 dashboard valgono 1,889, 1,886, 1,600 e 2,101 s su 20 osservazioni valide per finestra. Si contano 476 MiB NFS nella prima finestra e 477 nelle altre. CPU di sistema occupata 62,59, 61,22, 60,16 e 62,50 s sui rispettivi intervalli di contatori. Il lavoro SMB consegnato è diverso, perciò questi tempi non identificano il guadagno CPU a byte uguali.
+
+**H120 è il candidato tecnico per ulteriori verifiche sul carico provato.** In entrambi gli ordini supera H32 di 64 MiB su 60 s e accorcia la pausa massima da 4,60 a 3,70 s e da 4,40 a 3,40 s. Per la pausa, gli scarti fra i due H restano entro la risoluzione di 1 s. Rispetto ai riferimenti O, entrambi migliorano la banda SMB e le pause oltre i margini. H32 conserva il vantaggio di 88 KiB di spazio temporaneo in meno e registra più tempo inattivo in entrambi i confronti. Nessun giudizio per NFS libero, altri client o più worker. Il servizio distribuito conserva O.
+
+Il [manifesto offline](../../../../wiki/docs/testing/evidence/smb-cesa/r4/manifest.json) ha SHA-256 `e8d6523362f0c65e6e8b7c446b5e0460c4da7a5889fa2df90be151d728bc988b`. Il riferimento di confronto della wiki stabile è `8791b53a3867d55b9c648b61bcb85d4208e19049`. Alla futura integrazione spetta al responsabile del ramo conciliare le evidenze confermate e negative con la sezione su Samba in `wiki/docs/testing/performance.md` di main.
