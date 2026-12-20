@@ -1,0 +1,245 @@
+{
+  "batch": "cesa-matched-01",
+  "firmware": "r4 C2+C0",
+  "fit_allowed": false,
+  "kernel_notes_sha256": "7c25219c0186714a822db6d9b274cd7888ac63595f4d834e90472f2fcb5678e9",
+  "manifests_sha256": {
+    "cesa-matched-01": "2d9eba4920b22db696e36b37eb404f11b1bb108f027a828d677ddd6a318f337e",
+    "cesa-preflight-01": "b12f0e64297ad0def0bf03cfa447c0befedb18c556a42052c6a27d7e1aa57dcf"
+  },
+  "revision": "389ded37b221669903200be7f369efce8482325c",
+  "schema": "qk-ram-history-v1",
+  "scope": {
+    "ethernet": "Separate NAS uptime endpoints enclosing application. Interface totals include other traffic.",
+    "limit": "Distinct intervals. Coactivity only. No simultaneous DMA proof, bus rate, service cost or transfer to H3/r5.",
+    "provider": "Whole connection. CESA data messages 408 x 122960 B + 3 x 65616 B per hardware arm. Software by verified selector.",
+    "storage": "512 B sectors. MD and members describe the same reads. Physical ports unknown.",
+    "system": "NAS uptime endpoint midpoints. Global ticks include worker and softirq. IRQ 30 Ethernet, 35 PCIe 7042, 37 CESA.",
+    "worker": "Own ticks at 100 Hz including intervals between GETs."
+  },
+  "source_kind": "physical",
+  "windows": [
+    {
+      "ethernet": {
+        "polls": 48485,
+        "rx_bytes": 4659496,
+        "rx_processed": 41506,
+        "span_ns": 66460000000,
+        "tx_bytes": 558308635,
+        "tx_reclaimed": 854894
+      },
+      "nfs_B": 503316480,
+      "pair": 1,
+      "provider": "forced_software_verified",
+      "sequence": 1,
+      "system": {
+        "busy_ns": 54140000000,
+        "endpoint_widths_ns": [
+          80000000,
+          80000000
+        ],
+        "irq": {
+          "30": 40058,
+          "35": 3859,
+          "37": 0
+        },
+        "read_sectors": {
+          "md": 983296,
+          "member0": 983296,
+          "member1": 0
+        },
+        "softirq_ns": 3490000000,
+        "span_ns": 66110000000
+      },
+      "worker_cpu_ns": 7050000000,
+      "worker_minor_faults": 2223
+    },
+    {
+      "ethernet": {
+        "polls": 46791,
+        "rx_bytes": 4092017,
+        "rx_processed": 38896,
+        "span_ns": 67090000000,
+        "tx_bytes": 553002429,
+        "tx_reclaimed": 851100
+      },
+      "nfs_B": 498073600,
+      "pair": 1,
+      "provider": "confirmed_cesa_full_size",
+      "sequence": 2,
+      "system": {
+        "busy_ns": 50000000000,
+        "endpoint_widths_ns": [
+          30000000,
+          30000000
+        ],
+        "irq": {
+          "30": 39098,
+          "35": 3804,
+          "37": 1930
+        },
+        "read_sectors": {
+          "md": 973056,
+          "member0": 953728,
+          "member1": 19328
+        },
+        "softirq_ns": 2950000000,
+        "span_ns": 67080000000
+      },
+      "worker_cpu_ns": 3090000000,
+      "worker_minor_faults": 11917
+    },
+    {
+      "ethernet": {
+        "polls": 46511,
+        "rx_bytes": 4082810,
+        "rx_processed": 38906,
+        "span_ns": 65920000000,
+        "tx_bytes": 547368345,
+        "tx_reclaimed": 843360
+      },
+      "nfs_B": 491782144,
+      "pair": 2,
+      "provider": "confirmed_cesa_full_size",
+      "sequence": 3,
+      "system": {
+        "busy_ns": 48480000000,
+        "endpoint_widths_ns": [
+          40000000,
+          30000000
+        ],
+        "irq": {
+          "30": 39244,
+          "35": 3762,
+          "37": 1866
+        },
+        "read_sectors": {
+          "md": 960768,
+          "member0": 601088,
+          "member1": 359680
+        },
+        "softirq_ns": 3200000000,
+        "span_ns": 65595000000
+      },
+      "worker_cpu_ns": 3080000000,
+      "worker_minor_faults": 11938
+    },
+    {
+      "ethernet": {
+        "polls": 46797,
+        "rx_bytes": 4098267,
+        "rx_processed": 38983,
+        "span_ns": 67960000000,
+        "tx_bytes": 553228941,
+        "tx_reclaimed": 850457
+      },
+      "nfs_B": 498073600,
+      "pair": 2,
+      "provider": "forced_software_verified",
+      "sequence": 4,
+      "system": {
+        "busy_ns": 54940000000,
+        "endpoint_widths_ns": [
+          30000000,
+          30000000
+        ],
+        "irq": {
+          "30": 39226,
+          "35": 3813,
+          "37": 0
+        },
+        "read_sectors": {
+          "md": 973184,
+          "member0": 903296,
+          "member1": 69888
+        },
+        "softirq_ns": 2970000000,
+        "span_ns": 68020000000
+      },
+      "worker_cpu_ns": 7090000000,
+      "worker_minor_faults": 3461
+    },
+    {
+      "ethernet": {
+        "polls": 41169,
+        "rx_bytes": 3981531,
+        "rx_processed": 37493,
+        "span_ns": 66780000000,
+        "tx_bytes": 551459864,
+        "tx_reclaimed": 836580
+      },
+      "nfs_B": 498073600,
+      "pair": 3,
+      "provider": "forced_software_verified",
+      "sequence": 5,
+      "system": {
+        "busy_ns": 53260000000,
+        "endpoint_widths_ns": [
+          60000000,
+          70000000
+        ],
+        "irq": {
+          "30": 31747,
+          "35": 3832,
+          "37": 0
+        },
+        "read_sectors": {
+          "md": 974160,
+          "member0": 970368,
+          "member1": 3792
+        },
+        "softirq_ns": 3160000000,
+        "span_ns": 66915000000
+      },
+      "worker_cpu_ns": 7000000000,
+      "worker_minor_faults": 2927
+    },
+    {
+      "ethernet": {
+        "polls": 45957,
+        "rx_bytes": 4076895,
+        "rx_processed": 38594,
+        "span_ns": 67780000000,
+        "tx_bytes": 552427300,
+        "tx_reclaimed": 847829
+      },
+      "nfs_B": 497025024,
+      "pair": 3,
+      "provider": "confirmed_cesa_full_size",
+      "sequence": 6,
+      "system": {
+        "busy_ns": 50920000000,
+        "endpoint_widths_ns": [
+          200000000,
+          70000000
+        ],
+        "irq": {
+          "30": 38285,
+          "35": 3799,
+          "37": 1938
+        },
+        "read_sectors": {
+          "md": 971008,
+          "member0": 930176,
+          "member1": 40832
+        },
+        "softirq_ns": 2960000000,
+        "span_ns": 67995000000
+      },
+      "worker_cpu_ns": 3140000000,
+      "worker_minor_faults": 11956
+    }
+  ],
+  "workload": {
+    "application_ns": 60000000000,
+    "get_offsets_s": [
+      2,
+      22,
+      42
+    ],
+    "md": "RAID1 idle",
+    "nfs_offer_Bps": 8388608,
+    "read_B": 122880,
+    "smb_B": 50331648
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "attachments": {
+    "cache.json": "dfbf8acfaf3a346ddb50495b7caeb3efa85be363334534e5c7d2834cca365e76",
+    "history.json": "89ea6c593d4ba8d9d7c5cc6914525bbecfe968e76af6f5c9f12361788954c533",
+    "matrix.json": "42c95977fcfb6b906c994e704199fa02ad7a9f330af1b249bdc632162b22c606",
+    "pairs.json": "714a4b72d790a1ca55a15b4e4f4e67376d59344abbeb9fd5655245b2b0645388",
+    "ram.json": "6a1e7f20d10b4e73f88fb8885f5ebd21f8bc3d4470d9ec5e2de1589e241999d4",
+    "sensitivity.json": "df103e509761dca861fa1408ec99e51e368323b938f539fa5c169f2354a2d6bb",
+    "sustain.json": "c28d0881b4ebf4f4d1ad281718c4d0d6f2caf205653790ea795bb6bfed92e6c7"
+  },
+  "conditions": {
+    "cpu": "single core",
+    "kernel": "6.12.119",
+    "kernel_config_sha256": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+    "kernel_notes_sha256": "9ce679ae4df0c0a17b2d8946589cc843e12a625c8c52ed77a16dbae2bb9fd7b7",
+    "machine": "TS-419P+",
+    "memory_KiB": 514616,
+    "p1_installed_prefix": "52406872483181f1",
+    "profile": "H3 r5 S1",
+    "storage": "RAID1 7042, no check"
+  },
+  "fit_allowed": false,
+  "profile_update": false,
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01 with Python 3.11+ and D=../../../wiki/docs/testing/evidence/qk01/bus-v1",
+    "for lot in ram cache sustain; do python3 -B -m ram.evidence \"$D/$lot.json\"; done",
+    "python3 -B -m ram.coactivity \"$D/pairs.json\"",
+    "python3 -B -m ram.matrix \"$D/matrix.json\"",
+    "python3 -B ram/sensitivity.py \"$OUT/sensitivity.json\"",
+    "python3 -B ram/history.py \"$OUT/history.json\" (requires historical Git objects)",
+    "python3 -B -m unittest test_ram test_cache_report test_bus test_matrix",
+    "cd \"$D\" && sha256sum -c SHA256SUMS.txt"
+  ],
+  "scope": {
+    "cache": "Physical dependent access and alignment. Separate pilot. Clock is process CPU or elapsed time.",
+    "history": "Physical S12 r4, previous firmware, no pooling with BUS-01.",
+    "matrix": "24 trials, SSH 24 MiB offered at 2 MiB/s on tmpfs, direct reads offered at 8 MiB/s for 10 s. rx/tx relative to NAS. NIC time relative to outer uptime sample in 10 ms steps, other starts relative to first monotonic task within trial. IRQ, CPU ticks and sectors cover whole trial. MD and two members in sectors of 512 B, physical bay mapping unknown. One dedicated 768 MiB fixture removed after post-read digest verification.",
+    "pairs": "Physical trials. One relative monotonic origin per trial. Thread or process CPU. Global IRQ 25,26 XOR, 30 Ethernet, 35 SATA, 37 CESA include setup/verification and other activity. TX is an 8388688-byte standalone transform, not Ethernet. No estimate of DDR throughput or engine busy time.",
+    "policy": "Pilot records excluded. Original order and zero counts retained. Raw receipts, guard checks and device logs private.",
+    "ram": "Physical CPU workload, 32 MiB/operation, 3 rotations. Pilot excluded.",
+    "sensitivity": "Simulation only. Center, FIFO, CESA. Input trace held fixed. No feedback.",
+    "sustain": "Physical CPU workload, 512 MiB/operation, 8 MiB buffers. Same three copies reused as controls in pairs. Controls for copy-32 are the three 8192 KiB copies in grid-01."
+  },
+  "sources": {
+    "crypto_standalone": "138d4fc84636ec1a53ae347e3f36a475d4835ae0",
+    "direct_reader_sha256": "8a31fa8b38ea91a1205782abacdeb0d791f02825abe237ef368fd2b4572fd671",
+    "history": "389ded37b221669903200be7f369efce8482325c",
+    "matrix_postflight_sha256": "2f26b00b3f7143fbae609bbf9f4ef75c5396c0d196e9b855cb7ef8b9cfc3f48c",
+    "physical": {
+      "bus-matrix-disk-01": {
+        "archive_sha256": "052948c6bbe40bee427d97986045e2e00039d0c2323a99f824023240ee283f52",
+        "fixture_sha256": "d8492a624b5ded59e8a2185b0755f195a58642456e8387ba2817e46f1e05b358",
+        "n": 12,
+        "network_sha256": "95aeaae03b56c171cf88753c821630a3c24f1fcf406cec3e17d56781aa3f8369",
+        "records_sha256": "8f3a8ee1ea9d8ad1db10926d52b1a5ea7ec3539da60a15da5b7185f564bef825",
+        "report_sha256": "30229351bac96ef453a5dbd30b0518fab63bcc07a9a1f7f5b06d033999498050",
+        "runner_sha256": "fb9ced164e312feae50c9d12b826fd9637939bf9fd316681be49ff0b0a1a3949"
+      },
+      "bus-matrix-nic-01": {
+        "n": 0,
+        "report_sha256": "42bed87c898449f27dfc1f75c68a741d5854c750c26a1c734c987f2633b565d1",
+        "status": "SSH interrupted before first window, no remaining scratch confirmed separately"
+      },
+      "bus-matrix-nic-02": {
+        "archive_sha256": "72390767b64259733e9b4bbde94745ea14a03425be78bcceffd2121f6a800a46",
+        "fixture_sha256": null,
+        "n": 12,
+        "network_sha256": "95aeaae03b56c171cf88753c821630a3c24f1fcf406cec3e17d56781aa3f8369",
+        "records_sha256": "6756b9605dcc8d735436760997bca0bdef03e5e1c9ced720093071d009ecd68a",
+        "report_sha256": "30229351bac96ef453a5dbd30b0518fab63bcc07a9a1f7f5b06d033999498050",
+        "runner_sha256": "c8e9f53a75af4bad4d0b7e04b832a0c938871b85f52eff0e997bffb862280fb9"
+      },
+      "cache-grid": {
+        "n": 78,
+        "physical_sha256": "8d3b2af36707dacaf87ce7ba64290079767426e009d584bdf01571c9fe4217dc",
+        "plan_sha256": "ee44b387cd7f4fd057d04a4457329bb2cdf9e38cbc7ed5a85d5250f03e0f5120",
+        "probe_sha256": "c95abd21289738f8f70c35f93ded6807ffc566afb0fc92c0a5f33bfe07b8d096",
+        "records_sha256": "92873f4f64c8ce84958cc7e1a07392fc3b2b0ae8dbf831306dfe9d7ba1955d78",
+        "report_sha256": "7ad114e7b695189b7c72683ff29e9fdf967395a5e5bc565cba404fb82685e7f2",
+        "runner_sha256": "342e094aefcabb805c7734cf50b5511340541d2d14a89b72ac68e0675c524aa4"
+      },
+      "cache-pilot": {
+        "n": 2,
+        "records_sha256": "330d6084ff52607cfff041da5b1dffbae5b7a2ee5b00583da6eadf83f2afee60",
+        "report_sha256": "9a98a31591806413f374ea66d82cee5d6484a50c03eaac8a5cc9f3d55bc6aa73"
+      },
+      "cesa-copy-01": {
+        "n": 6,
+        "records_sha256": "788358a3ef767e75144cc187b5ca6660a108a53cc2da58ce277d766d9bfc0b23",
+        "report_sha256": "9f66c5d394d404cd7ae7a18756d641043a734cee7b6c32a8dd5f4944da576633"
+      },
+      "cesa-copy-short-01": {
+        "n": 6,
+        "records_sha256": "192abc92e1463d560d85ddf53305c6b04ecc860aceb354efda60dc21303a7ea2",
+        "report_sha256": "3c518ff6679b6044b9c95d04f87ece347a52716f16724a6d459d276537b7a6f2"
+      },
+      "cesa-isolated-01": {
+        "n": 6,
+        "probe_sha256": "a468865bae611936af866fb0f206cc5d8bcfe2103cb7a2b1e24e752ec62009eb",
+        "records_sha256": "8441b6f31ba5a834fc9d4ef93d9e6c9ba9dc91e75a36051a392d47c9ea9e9734",
+        "report_sha256": "ea492ac6946cec51c82d1e39074714ccd86a73e043ed831677944860bd655dfa"
+      },
+      "grid-01": {
+        "n": 36,
+        "physical_sha256": "8d3b2af36707dacaf87ce7ba64290079767426e009d584bdf01571c9fe4217dc",
+        "plan_sha256": "6be2af6a9494431de4edc337ff50e59c1cb7800055a4248856e9a7b3c5421b4c",
+        "probe_sha256": "15912d9475a6813e44da4e725a4043038cc27c9fbb98853731b53176ef4697a5",
+        "records_sha256": "77fbbb27c8613a6837fdb15d718fa8f29f068266b097b31fe496510c6ad434a9",
+        "report_sha256": "41f0dbb20b4bff44e02a0f36259e6e6ab0ae26cb30489bcdcfe3e66804bcb961",
+        "runner_sha256": "b5b4da964e17e149459d89d474acb05e6f4bbfc9e1ecb8ddbc89d5907ee4d863"
+      },
+      "pilot-01": {
+        "n": 3,
+        "records_sha256": "71315e39d6df22a04f56df10abeb4a3599b3662193cde7d450ceed26e4c68ff9",
+        "report_sha256": "a2dd91927ae4e37aa35e3f3bfadc39a51cb4e3113a52cea69e91525dc78deb6c"
+      },
+      "sustain-01": {
+        "n": 9,
+        "physical_sha256": "8d3b2af36707dacaf87ce7ba64290079767426e009d584bdf01571c9fe4217dc",
+        "plan_sha256": "3845c6f82b1f5793803de38c35bcd92d9c905c3b729f81f1dc31df4afca4f792",
+        "probe_sha256": "9560dbdca2a08fb87ef32217f978ec63830f95bd6f58a4c9aa03f94a66253f1f",
+        "records_sha256": "3302db2b76c23208d4bcd2b7c11aa36ef83b68e5ffe170735c83bb26fc9a19c0",
+        "report_sha256": "ef4dbc10c542e8b28ac8c4c29ab15ae964f732ae9fa9aa1eb4f2f10089526cfe",
+        "runner_sha256": "2aae608300145ad867a19e24116b719494a5775d10e516cbfc6aad9deabb59d3"
+      }
+    },
+    "preflight_sha256": "7c61a2393158a31d55a1156ac420e93da05b47903aa94ca285c23978fd365b1a",
+    "private_inventory_sha256": "785d0d44b9839e6e4849da57a1afc73a72c0f68601b632bea4b4310055f7745b",
+    "probe": "58728ccdba70d2a79c13132a2f4a62d0a8085f2a",
+    "reduction": "bb6088c1767674a8ab22eda10572b77e4914a6c2",
+    "simulator": "3aca4b108fcffc66b323575087a165fd15b4e61e"
+  },
+  "topic": "qk01",
+  "version": "bus-v1"
+}
