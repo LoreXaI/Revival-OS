@@ -14,6 +14,8 @@ Dopo S/O il banco esegue gli screening aggiuntivi isolato e a NFS libero. Per C/
 
 L'addendum B1 autorizza la prototipazione offline dell'adattatore aggregato in un worktree indipendente. La prova della callback Nettle e il riferimento CESA a 120 KiB restano documentati separatamente. La qualifica offline richiede equivalenza dei risultati con la libreria di riferimento, conteggi e limiti misurati, errori e ritiro dell'output, concorrenza, host e ARM926. Il provider simulato rappresenta solo il contratto verificato. L'attribuzione CESA e i costi sul Kirkwood richiedono un banco fisico successivo.
 
+La matrice del prototipo usa tetti interni di 32, 64, 96, 120 e, dove compatibile, 128 KiB per confrontare invii, chiamate di sistema, copie, scratch e concorrenza. I byte effettivi della richiesta al provider includono gli eventuali overhead. Il massimo READ resta 8 MiB e il profilo mantiene una singola operazione autenticata. Al massimo due taglie passano alla proposta di qualifica fisica, che richiede disponibilità, attribuzione del provider e budget misurati sul Kirkwood.
+
 ## Soglie e arresti
 
 Il margine deriva dai controlli O di entrambi gli estremi. I minimi della decisione sono 8 MiB di SMB verificato e 6 MiB di NFS per finestra da 60 s, 0,40 s per il p95 dashboard, 1,0 s per la pausa massima del file e 4 MiB per il massimo RSS osservato di un figlio. I margini sulla banda richiedono superamento stretto. Se la cadenza, i byte NFS o la residenza differiscono, si conserva la differenza e si limita l'attribuzione. Il campione delle pause usa esclusivamente finestre con copertura effettiva. PSS, quando disponibile, rappresenta la memoria del gruppo. RSS per figlio resta una misura distinta.
