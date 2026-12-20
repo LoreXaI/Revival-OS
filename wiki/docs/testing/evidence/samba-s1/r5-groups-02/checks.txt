@@ -1,0 +1,26 @@
+Host
+regular
+PASS native group limits, retirement, interrupted reservation and malformed records
+PASS Samba share policy validation, POSIX group grants and revocation
+PASS SFTP native GID range, grant count and duplicate rejection
+sanitized
+PASS native group limits, retirement, interrupted reservation and malformed records
+PASS Samba share policy validation, POSIX group grants and revocation
+PASS SFTP native GID range, grant count and duplicate rejection
+
+ARM926 account transitions
+PASS root partition SHA-256 unchanged
+PASS root partition SHA-256 unchanged
+PASS 2 live + 14 retired groups, GID 3116 publication, share policy and removal
+PASS root partition SHA-256 unchanged
+PASS original p1 still publishes the same users, groups and primary grant after retirement
+PASS root partition SHA-256 unchanged
+PASS restart preserves users, last administrator and policy, GID 3117 allocated without reuse
+
+ARM926 publication regressions
+PASS publication receipt, failed projection, drift, lock contention, bootstrap and revision revocation
+PASS restart restores effective native files; retired UID held and technical accounts retained
+
+ARM926 USB rescue
+PASS exact release images installed and rolled back by ARM926 rescue, with identical p2 and GPT
+PASS SWUpdate prepare and authenticated Samba format of both images with read-only incumbent root

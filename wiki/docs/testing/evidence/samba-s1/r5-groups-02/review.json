@@ -1,0 +1,34 @@
+{
+  "base": "6312a8a4bc722ce571069265bd9421e6bc6faec09405e3604b6743a8c306bcee",
+  "campaign": "r5-groups-02",
+  "delta_sha256": {
+    "usr/sbin/revival-access": "68d2bd5e43a5cebf200b088bafa48fbc830620344caaa59481c49ca7d75080dc",
+    "usr/sbin/revival-accounts": "9c12c96940aeae15299cc9b93a2b5038fcd1af8ad5ed978a079ad54cffba2891",
+    "usr/sbin/revival-sftp-data": "318db5620b350fbd61e13fd3e7aa33b8ccdd9779c707dbbc21c7a5c958ed3455"
+  },
+  "fit_allowed": false,
+  "host_tests": "9eb1708453c609da11bbf0b00c1e2a70d6296290",
+  "image": "d9cbf831f7330850b6461c6c48e55d671d37c88be49d27a20cdbda551451e258",
+  "kernel": "H3 unchanged",
+  "max_active": 16,
+  "max_gid": 3355,
+  "negative": "group_limit",
+  "performance_eligible": false,
+  "physical": false,
+  "plans": {
+    "forward": "999db707d308900557b80cf541c7f091e4241bfdae05730ea3cdc3a1a17daefa",
+    "reverse": "e22d51533d9d2f6b4b043e28ace483a91165a4e0e18ea2f3efa1d3a6cd8a4815"
+  },
+  "qemu_exact_boots": 4,
+  "qemu_regression_boots": 2,
+  "receipt_digests": {
+    "console.log": "c9643068483171307ac6bd8c3497f6ca22ce5787d859426865fa23e036498f02",
+    "negative.log": "dba30aa9bf1bc3a6563f6d3e391d2e30b7d905a8df8648110d8912c8d457a70b",
+    "positive-exact.log": "77ae96c05d742eacb644cd91776ce4ca300ec7adbbc07822e94234ae0b223f34",
+    "regression.log": "e69e217574a57802c7842be13040102d819e4a70157505afaf880af2b5bbfe3e",
+    "verdict.log": "8423a7aa1b61eb8dec122590e3bde87314c2322558fab7a8a4408a288f7e360d",
+    "verified.log": "930003901f53fd1aafe53e443b9c5fa726585fc601a6f5d671313eea29d3ac21"
+  },
+  "rollback_condition": "All GIDs >=3116 removed from active groups, SMB and SFTP grants. Preserve group-ids with p2.",
+  "source": "7dafbe461366b4425ba43e1fc1db572491391c8e"
+}

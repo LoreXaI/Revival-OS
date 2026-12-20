@@ -20,7 +20,8 @@ Se la prima apertura del canale di lavoro fallisce prima di qualsiasi invio, la 
 |---|---|---|
 | Candidata, host e ARM926 | 15 controlli del manifesto superati. I cinque file prodotti coincidono con la root r5, comprese proprietà e modalità. Le 13 ricevute coincidono con quelle indipendenti di B. | Equivalenza del pacchetto. Il collaudo completo riguarda la specifica immagine r5. |
 | TS-419P+ H3/r5 | Con sonde attive, 49 MiB integri per profilo, S0 Nettle e S1 Marvell. In isolamento superate disconnessione, riconnessione, percorso software e convivenza con NFS a RAID inattivo. | Il primo annullamento si è interrotto per timeout del censimento. La replica ha richiesto la correzione offline del calcolo sui dati originali. |
-| Servizio Samba ordinario | Sul NAS, S0 → S1 → S0 nello stesso avvio. In tutte e tre le fasi la porta 445 ha negoziato SMB 3.1.1 con firma obbligatoria e limite di lettura di 8 MiB. | L’attivazione del servizio e la lettura autenticata sono verifiche distinte. La manutenzione RAID1 concorrente resta da provare. |
+| Servizio Samba ordinario | Sul NAS, S0 → S1 → S0 nello stesso avvio. In tutte e tre le fasi la porta 445 ha negoziato SMB 3.1.1 con firma obbligatoria e limite di lettura di 8 MiB. | L’attivazione precede la prova autenticata sulla root corretta. La manutenzione RAID1 concorrente resta da provare. |
+| Servizio autenticato, H3 e p1 `d9cbf831` | Tre GET da 49 MiB con SHA-256 identico in S0 → S1 → S0. Rimossi tutti gli accessi temporanei. | RAID inattivo, provider non osservato, prestazioni escluse. |
 
 ### Attivazione sulla porta 445
 
@@ -36,7 +37,47 @@ Per i dati [fisici](evidence/rc-int-01/r5-h3-f3-01/results.json) consultare [pro
 
 Il [controllo preliminare](evidence/samba-s1/r5-access-01/report.json) si è fermato prima della creazione dell’account e dei file di prova. Il registro aveva raggiunto il limite di 16 gruppi, due attivi e 14 ritirati. La rimozione di un gruppo conserva il suo identificativo. Il numero di gruppi visibili da solo non indica la capienza disponibile.
 
-Il piano prevedeva una condivisione cifrata dedicata in sola lettura. Il gruppo già abilitato sulla condivisione principale avrebbe dato accesso in scrittura ai dati reali. Il banco ha lasciato invariati utenti e permessi. La lettura resta da eseguire con un’identità autorizzata e accesso adeguato alla prova. [Impronta del rapporto](evidence/samba-s1/r5-access-01/SHA256SUMS.txt)
+Il piano prevedeva una condivisione cifrata dedicata in sola lettura. Il gruppo già abilitato sulla condivisione principale avrebbe dato accesso in scrittura ai dati reali. Quel primo tentativo si è chiuso senza modificare utenti o permessi. [Impronta del rapporto](evidence/samba-s1/r5-access-01/SHA256SUMS.txt)
+
+**Prova fisica superata sulla root corretta.** Il TS-419P+ ha ricevuto la sola p1 `d9cbf831` mediante aggiornamento firmato. Dopo il riavvio sono stati verificati H3, GPT, modulo MD, RAID1 completo e inattivo, zero errori ext4, servizi e pubblicazione degli account. Il kernel in NOR è rimasto invariato.
+
+La sessione `rc191-r5-h3-f3-managed-auth-02` ha usato un nuovo utente nativo, un gruppo dedicato con GID 3116 e una condivisione temporanea cifrata di sola lettura. Il servizio ordinario sulla porta 445 ha consegnato il file sintetico in S0, S1 e ancora S0 sullo stesso avvio. In ciascuna fase sono stati verificati SMB 3.1.1, firma obbligatoria, AES-128-CCM, CMAC, identità del processo, limite READ di 8 MiB e discovery. Il modulo incrementale era caricato nella sola fase S1. Con le sonde disattivate il provider effettivo rimane ignoto. La prova riguarda la correttezza funzionale a RAID inattivo. Il confronto prestazionale e la prova sotto controllo RAID rimangono separati.
+
+Al termine sono stati rimossi file, condivisione, abilitazione Samba, utente e gruppo. Il servizio è tornato a S0. Il catalogo storico, i permessi della condivisione primaria, le altre identità e la configurazione SFTP sono rimasti invariati. Sono tornati visibili i due gruppi iniziali. L’UID e il GID del test restano riservati, senza accesso. Restano 10 posizioni utente e 239 GID estesi.
+
+[Esito autenticato e impronte delle quattro ricevute](evidence/samba-s1/r5-managed-auth-02/result.json) · [Verifica dell’estratto](evidence/samba-s1/r5-managed-auth-02/SHA256SUMS.txt)
+
+Per controllare l’estratto, confrontare ogni campo `sha256` dei trasferimenti con il digest dei 51.380.224 byte nulli del file di prova. Il laboratorio conserva le ricevute originali necessarie per riconciliare il riavvio, la configurazione, i processi e la rimozione delle identità. Per una ripetizione usare una sessione nuova con un’identità dedicata e verificare prima la capienza del registro.
+
+~~~bash
+head -c 51380224 /dev/zero | sha256sum
+(cd wiki/docs/testing/evidence/samba-s1/r5-managed-auth-02 && sha256sum -c SHA256SUMS.txt)
+~~~
+
+### Gruppi nativi nella r5 corretta
+
+La versione `7dafbe4` separa i 16 gruppi contemporanei, incluso `revival-admin`, dai GID assegnati nel tempo. I gruppi 3100–3115 conservano le righe storiche. Dopo il 3115 si possono assegnare altri 240 GID, fino al 3355 compreso. Samba e SFTP dati accettano lo stesso intervallo. Restano 16 concessioni per cartella e 32 posizioni per gli utenti. Con `group_limit` controllare sia i gruppi attivi sia lo spazio di identificativi restante. Ritirare un gruppo libera un posto attivo e conserva la riserva del nome e del GID.
+
+La prima assegnazione estesa crea su p2 il registro `group-ids`, accanto ad `accounts/`. Sotto lo stesso blocco di scrittura, il servizio rende persistente la prenotazione prima di pubblicare il gruppo. Un’interruzione intermedia può consumare un GID senza rendere visibile il gruppo. La prenotazione impedisce che una nuova identità erediti diritti associati a quell’ID. Il registro separato sopravvive anche alle transazioni della vecchia root, che sostituiscono l’intera directory degli account.
+
+**Ritorno alla r5 precedente.** Prima di creare il primo gruppo esteso attendere la conferma di installazione della nuova p1. Per un ritorno programmato verificare che nessun gruppo attivo o permesso SMB e SFTP faccia riferimento a GID superiori a 3115. In caso contrario sospendere il ritorno. Rimuovere con le funzioni del sistema soltanto le concessioni e le identità di cui è autorizzato il ritiro. Conservare e ripristinare insieme registro, account e autorizzazioni della stessa p2. Una copia parziale priva del registro, dopo il ritiro dell’ultimo gruppo esteso, sarebbe indistinguibile da uno stato storico. Il semplice cambio di p1 lascia p2 intatta.
+
+Le due compilazioni ARM hanno prodotto la stessa p1 `d9cbf831`, con variazioni limitate a `revival-accounts`, `revival-access` e `revival-sftp-data`. In QEMU ARM926 il controllo sulla vecchia p1 `6312a8a4` ha riprodotto il rifiuto. Con la stessa p2 sintetica, quattro avvii hanno verificato assegnazione e ritiro di 3116, modifica degli utenti con la vecchia root, rifiuto dei nomi riservati e successiva assegnazione di 3117. Altri due avvii hanno verificato la pubblicazione degli account. Il soccorso ARM926 ha provato separatamente installazione e ritorno delle due p1 con p2 e GPT invariate.
+
+[Esiti delle prove](evidence/samba-s1/r5-groups-02/checks.txt) · [Versioni e impronte delle fonti](evidence/samba-s1/r5-groups-02/review.json) · [Verifica degli allegati](evidence/samba-s1/r5-groups-02/SHA256SUMS.txt)
+
+Per ripetere i test host occorrono GCC, Jansson, OpenSSL, ASan e UBSan. Impostare `JANSSON_PREFIX` se si usa una build statica locale. Per il guest preparare un disco di prova ARM926 con p2 sintetica vuota e un overlay vuoto. Usare le immagini esatte del manifesto, senza sonde supplementari nella prova di passaggio fra versioni.
+
+~~~bash
+bash buildroot/full-system/access/test-group-ids.sh
+python3 -B buildroot/full-system/access/test-native-accounts-qemu.py \
+  --qemu "$QEMU_ARM" --kernel "$KERNEL" --dtb "$DTB" --dtc "$DTC" --cc "$CC" \
+  --disk "$TEST_DISK" --overlay "$EMPTY_DIR" --log "$LOG" \
+  --root "$NEW_P1" --saturated-groups --legacy-root "$OLD_P1"
+(cd wiki/docs/testing/evidence/samba-s1/r5-groups-02 && sha256sum -c SHA256SUMS.txt)
+~~~
+
+Il controllo negativo usa la stessa procedura con la vecchia p1 anche come `--root`. Verificare che l’errore sia `group_limit` alla creazione del diciassettesimo record. I test sul parser SFTP riguardano il formato delle concessioni. Per il risultato fisico consultare la [prova autenticata](#lettura-autenticata-sul-servizio-ordinario).
 
 ## Ripetere le verifiche offline
 
