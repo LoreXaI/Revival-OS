@@ -1,0 +1,33 @@
+{
+  "paths": {
+    "root": "r4-root-md/candidate.ext4",
+    "root_md": "r4-root-md/arm926.ext4",
+    "kernel": "r4-root-md/kernel/arch/arm/boot/zImage",
+    "kconfig": "r4-root-md/kernel/.config",
+    "dtc": "r4-root-md/kernel/scripts/dtc/dtc",
+    "dtb": "legacy-compat/out/phase5-services-qemu/versatile-pb.dtb",
+    "qemu": "legacy-compat/out/revival-smb-state-final.aoC5wNtE/qemu-system-arm",
+    "system_arm": "legacy-compat/out/full-system-test-tools/extract/usr/bin/qemu-system-arm",
+    "qemu_data": "legacy-compat/out/full-system-test-tools/extract/usr/share/qemu",
+    "smbclient": "smb-physical-size.DGoNy68D/client/usr/bin/smbclient"
+  },
+  "sha256": {
+    "root": "65c00ffdad2cb00efa58563571c1eae24d9935d3dbcceafa3640c78368f345fc",
+    "root_md": "070f73900b2213e2089fede1d93c9412143508b8aff484d9695adda7b140cc6e",
+    "kernel": "2c0e1ba396acbaff5b01d05bbde7bfcb185c194026034667d1f4860631116819",
+    "kconfig": "da0aea5b6e0b6d62968af93788c2bab469319255c1dbda427b79514bf7f0c019",
+    "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+    "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+    "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+    "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441",
+    "smbclient": "05b8a3f871e5748a2a3dcba73cc3ec1e33255a3187922058f15aa4d20737821c"
+  },
+  "runner_sha256": {
+    "buildroot/full-system/test-release-qemu.py": "47cbfdf1a3e382a22294da19d0af6b27f57834c55dad7dc920995b6ab9bcac21",
+    "buildroot/full-system/storage-layout/test-raid-personalities-qemu.py": "181ed177e00dc0a1e5303b08b5533db1d9edbadceff57ad275bd2c0ba4c51662",
+    "buildroot/full-system/test-raid-startup-qemu.py": "dfa01ceae7b6d029a4fcf40c203aa4a9cac9684d7658730c9fab2b138bc04a38",
+    "buildroot/full-system/storage-maintenance/test-md-load-qemu.py": "3b27b826c369c4f13a030b376644f3f9c495c59841e6cb1f89dbe5753584a26e",
+    "buildroot/full-system/test-data-write-services-qemu.py": "38148bf5ece296b606712a679d2981538d95e16b53b1c793abfedeadf4815d02",
+    "buildroot/phase5/test-services-qemu.py": "0da7b51315fa9146aebf4810d9c3da4bfe34672c1ed8e641711d6648dc2cbcf0"
+  }
+}

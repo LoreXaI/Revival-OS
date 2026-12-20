@@ -1,0 +1,28 @@
+{
+  "version": "qk-plan-v1",
+  "seed": 419,
+  "timeout_s": 90,
+  "initial": "fresh root/state snapshot, zero members, new ext4, cold clients, caches not forced",
+  "stop": ["timeout", "digest", "MD error", "loss", "base drift", "incomplete shutdown"],
+  "order": ["boot","provision","buffered","direct","before","check-start","after","check-end","done","release"],
+  "clients": {"smb": "host loopback restricted guest TCP/445", "nfs": "guest local TCP v3"},
+  "demand": "one ordered PUT and GET per active protocol per case, independent files, mixed concurrent launch",
+  "file": "zero prefix followed by 16 ASCII bytes QK01-<seed:010d> and newline",
+  "storage": {"member_mib":128, "member_mib_s":8, "direct_mib":1, "probe":true, "check":false},
+  "cases": {
+    "pre":   ["before",122880,"limited",1048592],
+    "post":  ["after",122880,"free",1048592],
+    "smb":   ["done",8388608,"off",8454160],
+    "nfs":   ["done",null,"free",1048592],
+    "limit": ["done",8388608,"limited",8454160],
+    "free":  ["done",122880,"free",1048592]
+  },
+  "profiles": {
+    "single":     [{"geometry":"single","member_mib_s":64},[]],
+    "single-off": [{"geometry":"single","member_mib_s":64,"probe":false},[]],
+    "raid1-fast": [{"geometry":"raid1","check":true},["pre","post"]],
+    "raid1-full": [{"geometry":"raid1","check":true},["pre","post","smb","nfs","limit","free"]],
+    "raid0":      [{"geometry":"raid0","member_mib_s":64},[]],
+    "raid5":      [{"geometry":"raid5","member_mib_s":64},[]]
+  }
+}

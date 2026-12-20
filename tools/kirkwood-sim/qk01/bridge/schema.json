@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Revival ARM926 to Kirkwood, QK v1",
+  "description": "JSON shape. bridge.validate additionally enforces identity, geometry, sequence, time domains, integrity, causality and balances.",
+  "type": "object",
+  "required": ["schema_version","schema_sha256","run","scenario","guest","clock","units","quality","digest"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const":"qk-v1"},
+    "schema_sha256": {"$ref":"#/$defs/hash"},
+    "digest": {"$ref":"#/$defs/hash"},
+    "run": {
+      "type":"object",
+      "required":["id","campaign","family","replica","source_kind","acquisition_sha","build_sha","dtb_sha","config_id","profile","machine","cpu","ram_MiB","reserve"],
+      "properties":{
+        "replica":{"type":"integer","minimum":1},
+        "source_kind":{"enum":["emulated","synthetic"]},
+        "acquisition_sha":{"type":"string","pattern":"^[a-f0-9]{40}$"},
+        "simulator_sha":{"type":"string","pattern":"^[a-f0-9]{40}$"},
+        "code_sha256":{"$ref":"#/$defs/hash"},
+        "scenario_sha256":{"$ref":"#/$defs/hash"},
+        "fit_allowed":{"const":false},
+        "build_sha":{"$ref":"#/$defs/hash"},
+        "dtb_sha":{"$ref":"#/$defs/hash"},
+        "machine":{"const":"versatilepb"},
+        "cpu":{"const":"arm926"},
+        "ram_MiB":{"const":256},
+        "reserve":{"const":"development"}
+      }
+    },
+    "scenario":{
+      "type":"object","required":["id","seed","timeout_s","storage","services"],
+      "properties":{
+        "storage":{"type":"object","required":["geometry","member_mib","member_mib_s","probe","direct_mib","check"]},
+        "services":{"type":"array","items":{"$ref":"#/$defs/job"}}
+      }
+    },
+    "guest":{
+      "type":"object","required":["guest","storage","events","services"],
+      "additionalProperties":false,
+      "properties":{
+        "guest":{"type":"object","required":["kernel_release","sha256","versions","cpu","cpus","ram_mib","machine","driver","tracefs","guest_memtotal_kib","host_resolution_ns","check_begin_cs","check_end_cs","inputs_unchanged","closed"]},
+        "storage":{"type":"object","required":["geometry","members","metadata","offset_sectors","stats","check","buffered_sha256","direct_sha256","counts","released","losses"]},
+        "events":{"type":"array","items":{"$ref":"#/$defs/member_io"}},
+        "services":{"type":"array","items":{"allOf":[{"$ref":"#/$defs/job"},{"required":["read_B","write_B","verified","observations"]}]}}
+      }
+    },
+    "clock":{"type":"object","required":["host","guest","virtual","nas"]},
+    "units":{"type":"object"},
+    "quality":{"type":"object","required":["storage_mode","cost_owner","fit_allowed","calibrated","losses","pending","status"]}
+  },
+  "if":{"properties":{"run":{"properties":{"source_kind":{"const":"emulated"}}}}},
+  "then":{
+    "properties":{
+      "run":{"required":["simulator_sha","code_sha256","scenario_sha256","fit_allowed"]},
+      "guest":{"properties":{
+        "guest":{"required":["phase_windows","seeded_dtb_sha256","mem_samples_kib"]},
+        "storage":{"required":["receipts"]}
+      }}
+    }
+  },
+  "$defs":{
+    "hash":{"type":"string","pattern":"^[a-f0-9]{64}$"},
+    "uint":{"type":"integer","minimum":0},
+    "job":{
+      "type":"object","required":["id","phase","smb_read_B","nfs","bytes","sha256"],
+      "properties":{
+        "phase":{"enum":["before","after","done"]},
+        "smb_read_B":{"enum":[null,122880,8388608]},
+        "nfs":{"enum":["off","limited","free"]},
+        "bytes":{"type":"integer","minimum":1},
+        "sha256":{"$ref":"#/$defs/hash"}
+      }
+    },
+    "member_io":{
+      "type":"object",
+      "description":"One serialized NBD request on one virtual member. Sequence in the ID starts at 1 per member. Previous completion on that member precedes submit. No parent MD or service inferred.",
+      "required":["id","member","op","sector","sectors","submit","complete","fua","clock","status"],
+      "additionalProperties":false,
+      "properties":{
+        "id":{"type":"string"},
+        "member":{"type":"string"},
+        "op":{"enum":["read","write","flush"]},
+        "sector":{"$ref":"#/$defs/uint"},
+        "sectors":{"$ref":"#/$defs/uint"},
+        "submit":{"$ref":"#/$defs/uint"},
+        "complete":{"$ref":"#/$defs/uint"},
+        "fua":{"type":"boolean"},
+        "clock":{"const":"host"},
+        "status":{"const":"ok"}
+      }
+    }
+  }
+}
