@@ -101,3 +101,75 @@ Ciascuna serie comprende i due controlli O e una sola coppia. Tutte le otto fine
 In isolamento il guadagno SMB di 16 MiB supera il margine di 8 MiB. L'aumento della pausa rimane entro la deriva dei controlli di 1,100112 s. Non è stato offerto traffico NFS. Il socket del mount è assente ai due estremi TCP nelle prime tre finestre e compare solo alla seconda osservazione in r4. Il campo `closure.nfs_tcp_status` conserva la distinzione tra `absent` e `missing_first`. Nessun delta TCP attribuito a NFS.
 
 A NFS libero S e O consegnano 64 MiB SMB ciascuno. L'aggregato passa da 23,500 a 24,467 MiB/s per la differenza NFS di 58 MiB. La quota SMB scende dal 4,54% al 4,36%. La deriva dei controlli O di 51 MiB NFS è vicina al guadagno. La pausa massima si riduce da 14,400 a 12,600 s, oltre il margine di 1 s. La variazione di carico NFS limita l'attribuzione.
+
+## Confronto fisico C/S nelle sei sessioni primarie
+
+C usa il percorso stock automatico a 120 KiB. S usa il cursore software a 8 MiB. Il segno è sempre **C meno S**, anche nelle prove SC in cui S parte prima. Sono cambiati sia il massimo negoziato sia il percorso interno. L'attribuzione del provider sui GET completi proviene dalla [diagnostica separata](../../../tools/smb-datapath/closure/sim06/closure-provider/manifest.json). Il provider effettivo per singola risposta resta ignoto nelle prove a tempo.
+
+Le finestre durano 60 s. La quota è la frazione di byte SMB sul totale SMB e NFS espressa in punti percentuali. La pausa è il massimo intervallo senza avanzamento contiguo del file. Il p95 si riferisce alla dashboard. Busy e idle vengono dai contatori di sistema ai due estremi, distanti da 61,31 a 63,33 s. Il lavoro consegnato e la durata dei contatori cambiano con il braccio. Le differenze di CPU non stimano un costo netto a byte uguali.
+
+| Carico, sessione e ordine | SMB MiB/s | NFS MiB/s | Totale MiB/s | Quota, pp | Pausa, s | p95, ms | Busy, s | Idle, s |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Isolato 1 · CS | +2,639 | 0 | +2,639 | 0 | −5,999 | −291,3 | −3,05 | +2,64 |
+| Isolato 1 · SC | +2,533 | 0 | +2,533 | 0 | −6,300 | +62,0 | −3,55 | +2,47 |
+| Isolato 2 · SC | +2,492 | 0 | +2,492 | 0 | −5,400 | −356,7 | −2,99 | +2,57 |
+| Isolato 2 · CS | +2,889 | 0 | +2,889 | 0 | −7,800 | +84,7 | −3,40 | +3,11 |
+| NFS 8 · 1 · SC | +2,455 | −0,050 | +2,405 | +15,55 | −7,100 | −61,9 | −1,95 | +1,67 |
+| NFS 8 · 1 · CS | +2,006 | +0,017 | +2,023 | +12,43 | −5,300 | +380,0 | −2,62 | +1,45 |
+| NFS 8 · 2 · CS | +2,664 | −0,017 | +2,647 | +16,52 | −8,300 | +359,4 | −1,44 | +2,30 |
+| NFS 8 · 2 · SC | +2,583 | −0,017 | +2,567 | +16,13 | −7,600 | +11,0 | −1,59 | +2,02 |
+| Libero 1 · CS | +1,229 | −0,033 | +1,196 | +4,47 | −12,300 | −44,6 | −0,34 | 0 |
+| Libero 1 · SC | +1,511 | +0,133 | +1,645 | +5,52 | −10,300 | −1,3 | −0,31 | +0,06 |
+| Libero 2 · SC | +1,266 | −0,650 | +0,616 | +4,73 | −10,800 | +21,3 | −0,97 | +0,03 |
+| Libero 2 · CS | +1,161 | −1,400 | −0,239 | +4,75 | −11,300 | +19,1 | −0,58 | +0,07 |
+
+### Mediane delle differenze appaiate
+
+Ogni ordine e ogni sessione riassumono due coppie, con estremi leggibili nella tabella precedente. La mediana per carico usa le quattro differenze originali. L'[unica conferma supplementare](smb-closure-plan.md#soglie-e-arresti) resta separata anche quando si esegue il programma su tutte le directory insieme.
+
+| Carico e gruppo | SMB MiB/s | NFS MiB/s | Totale MiB/s | Quota, pp | Pausa, s | p95, ms | Busy, s | Idle, s |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Isolato · CS | +2,764 | 0 | +2,764 | 0 | −6,900 | −103,3 | −3,23 | +2,88 |
+| Isolato · SC | +2,513 | 0 | +2,513 | 0 | −5,850 | −147,4 | −3,27 | +2,52 |
+| Isolato · sessione 1 | +2,586 | 0 | +2,586 | 0 | −6,150 | −114,7 | −3,30 | +2,56 |
+| Isolato · sessione 2 | +2,691 | 0 | +2,691 | 0 | −6,600 | −136,0 | −3,19 | +2,84 |
+| Isolato · insieme | +2,586 | 0 | +2,586 | 0 | −6,150 | −114,7 | −3,23 | +2,60 |
+| NFS 8 · CS | +2,335 | 0 | +2,335 | +14,48 | −6,800 | +369,7 | −2,03 | +1,88 |
+| NFS 8 · SC | +2,519 | −0,033 | +2,486 | +15,84 | −7,350 | −25,4 | −1,77 | +1,84 |
+| NFS 8 · sessione 1 | +2,230 | −0,017 | +2,214 | +13,99 | −6,200 | +159,1 | −2,29 | +1,56 |
+| NFS 8 · sessione 2 | +2,624 | −0,017 | +2,607 | +16,33 | −7,950 | +185,2 | −1,51 | +2,16 |
+| NFS 8 · insieme | +2,519 | −0,017 | +2,486 | +15,84 | −7,350 | +185,2 | −1,77 | +1,84 |
+| Libero · CS | +1,195 | −0,717 | +0,478 | +4,61 | −11,800 | −12,8 | −0,46 | +0,04 |
+| Libero · SC | +1,389 | −0,258 | +1,131 | +5,13 | −10,550 | +10,0 | −0,64 | +0,04 |
+| Libero · sessione 1 | +1,370 | +0,050 | +1,420 | +5,00 | −11,300 | −23,0 | −0,33 | +0,03 |
+| Libero · sessione 2 | +1,214 | −1,025 | +0,189 | +4,74 | −11,050 | +20,2 | −0,78 | +0,05 |
+| Libero · insieme | +1,248 | −0,342 | +0,906 | +4,74 | −11,050 | +8,9 | −0,46 | +0,04 |
+
+C supera S per banda SMB e riduce la pausa massima oltre il rispettivo margine in tutte le 12 coppie. La soglia SMB è di 16 MiB nelle sessioni isolate e di 8 MiB altrove. Le soglie per la pausa sono 1,100105 e 1 s in isolamento, 2,700101 e 1,899931 s a NFS 8, 1 s nelle due sessioni a NFS libero. A NFS 8 ogni scarto NFS rimane entro 6 MiB per finestra. Il p95 dashboard resta entro il margine di 400 ms in ogni coppia. A NFS 8 quando C è primo si osservano due aumenti vicini al limite, di 380,0 e 359,4 ms.
+
+Il primo progresso mediano del file con C e S è rispettivamente 0,850 e 4,600 s in isolamento, 0,950 e 5,650 s a NFS 8, 0,800 e 10,300 s a NFS libero. La granularità di campionamento del file è circa 100 ms. L'istante della prima risposta READ e il numero di richieste ancora in volo restano ignoti nelle finestre senza traccia.
+
+A NFS libero le mediane di incremento dell'aggregato per ordine sono +0,478 MiB/s in CS e +1,131 in SC. Il dettaglio delle sessioni modifica il giudizio.
+
+- Nella prima sessione la deriva NFS dei controlli O è di 1 MiB e il margine è di 6 MiB. Nelle coppie CS e SC NFS cambia di −2 e +8 MiB. L'aggregato cresce in entrambe.
+- Nella seconda sessione la deriva alza il margine a 34 MiB. In SC e CS le perdite NFS di 39 e 84 MiB superano entrambe il margine. In CS il guadagno SMB di 69,6484375 MiB lascia un saldo di −14,3515625 MiB. L'entità è inferiore alla deriva aggregata di 34 MiB fra i controlli O. Sui socket continui di quest'ultima coppia si osservano 395 e 2.451 ritrasmissioni SMB e NFS in C, 94 e 333 in S. La coppia rimane nel confronto. I contatori da soli non stabiliscono la causa.
+
+### Controlli di copertura
+
+Tutte le 36 finestre, inclusi i 12 controlli O, sono complete e integre. Il client è stato fermato alla scadenza programmata in tutti i casi. Zero timeout di protocollo o arresti del guardiano. I 15.392.768 B aggiuntivi alla verifica finale in 13 finestre sono esclusi dai confronti. Nessuna pagina inizialmente residente nelle fixture censite. In ogni finestra l'array è inattivo e i settori letti da MD coincidono con la somma dei membri. Si contano 720 osservazioni dashboard valide, 20 per finestra, senza errori.
+
+Sono continui i 36 socket SMB e i 24 socket NFS con domanda. Nelle 12 finestre isolate il mount NFS mostra sei connessioni continue, quattro assenti e due senza l'estremo finale. Non si attribuiscono loro byte di lavoro. Si registrano 349 scarti RX, senza overrun, errori, refill falliti o drop netdev.
+
+L'[audit](../../../tools/smb-datapath/closure/reconcile.py) ricostruisce le pause dai campioni di progresso e il p95 dal rango, verifica i tick e confronta differenze, mediane ed estremi nelle sessioni senza sovrapposizioni. La verifica sugli originali chiusi controlla anche i digest dei record, gli esiti di integrità, i byte NFS e i settori.
+
+```sh
+T=tools/smb-datapath/closure
+python3 -B "$T/reconcile.py" "$T"/sim06/closure-cs-*-[12]
+python3 -B "$T/pairs.py" "$T"/sim06/closure-cs-*-[12]
+```
+
+### Decisione sulla comparativa
+
+**Conservare O con READ massimo a 8 MiB.** La prova S/O conferma un risparmio di copie nel percorso ammesso. La replica a NFS 8 non dimostra un aumento di banda oltre soglia in ogni ordine e sessione. L'interposizione su ABI private resta sperimentale. La riduzione del temporaneo logico va distinta dal picco RSS del servizio.
+
+C è la scelta più veloce per SMB nei tre carichi provati e riduce le pause rispetto a S. Le perdite NFS a domanda libera impediscono di concludere che il servizio concorrente sia preservato. Rinviare il compromesso tra servizi a SCHED-01, senza avviarlo. La comparativa a 120 KiB termina con l'unico blocco supplementare. Restano fuori da questa serie le ulteriori prove osservate, i controlli di attribuzione, il confronto a byte uguali e P4. Le relative procedure documentano ciò che è predisposto, senza aggiungere evidenza fisica. Il riuso P1 e il percorso incrementale a 8 MiB richiedono giudizi separati.
