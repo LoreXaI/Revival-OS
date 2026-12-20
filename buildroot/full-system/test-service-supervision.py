@@ -69,6 +69,10 @@ with TemporaryDirectory(prefix="revival-service-supervision-") as temporary:
         (fixture / (name + ".code")).write_text("10\n")
     (fixture / "no-log").write_text("#!/bin/sh\nexit 0\n")
     (fixture / "no-log").chmod(0o700)
+    delayed = fixture / "storage-raid-boot"
+    delayed_calls = fixture / "delayed-calls"
+    delayed.write_text(f'#!/bin/sh\nprintf "%s\\n" "$*" >>"{delayed_calls}"\n')
+    delayed.chmod(0o700)
     for directory, mode in (("nfs", "read-only"), ("rtorrent", "managed"), ("observer", "managed")):
         (fixture / directory).mkdir(mode=0o700)
         (fixture / directory / "recovery-intent").write_text(mode + "\n")
@@ -78,6 +82,10 @@ with TemporaryDirectory(prefix="revival-service-supervision-") as temporary:
         (HERE / "revival-supervise").read_text(), script,
         {
             "/run/revival-supervision": runtime,
+            "/run/revival-boot-": str(fixture / "boot-"),
+            "/usr/libexec/revival/storage-raid-boot": delayed,
+            "/usr/lib/revival/storage-protection.sh": fixture / "no-guard",
+            "/usr/sbin/revival-discovery": fixture / "no-discovery",
             "/sys/class/block/md0/md": md,
             "/run/revival-smb/": str(service) + "/",
             "/run/revival-nfs-read-only/": str(fixture / "nfs") + "/",
@@ -96,15 +104,19 @@ with TemporaryDirectory(prefix="revival-service-supervision-") as temporary:
     assert execute(script, "status") == "mode=normal\nraid=degraded\nobserver=retry-started\n"
     assert call_log.read_text().splitlines() == ["observer-command"]
     call_log.unlink()
+    clients = fixture / "boot-primary.clients"
+    clients.mkdir()
+    (clients / "services").write_text("S54revival-media\n")
     execute(script, "maintenance")
     assert execute(script, "status") == "mode=maintenance\nraid=degraded\n"
     execute(command, "claim", "read-write", code=3)
-    assert not call_log.exists()
+    assert not call_log.exists() and not delayed_calls.exists()
     (md / "degraded").write_text("0\n")
     (md / "sync_action").write_text("check\n")
     (md / "mismatch_cnt").write_text("0\n")
     execute(script, "resume")
     assert execute(script, "status") == "mode=normal\nraid=checking\nobserver=retry-started\n"
+    assert delayed_calls.read_text().splitlines() == ["clients primary"]
     assert call_log.read_text().splitlines() == ["observer-command"]
     call_log.unlink()
     (md / "mismatch_cnt").write_text("8\n")
@@ -129,11 +141,12 @@ with TemporaryDirectory(prefix="revival-service-supervision-") as temporary:
         "smb-command-read-write", "nfs-command-read-only", "rtorrent-command", "observer-command"
     }
     call_log.unlink()
+    delayed_calls.unlink()
     execute(script, "quiesce")
     assert execute(script, "status") == "mode=shutdown\nraid=healthy\n"
     execute(command, "claim", "read-write", code=3)
     execute(script, "resume", code=1)
-    assert not call_log.exists()
+    assert not call_log.exists() and not delayed_calls.exists()
 
     init_stat = fixture / "init-stat"
     watchdog_policy = fixture / "watchdog-policy"
@@ -154,3 +167,4 @@ with TemporaryDirectory(prefix="revival-service-supervision-") as temporary:
 
 print("PASS restart budget, intentional stop, RAID check and recovery holds, maintenance, shutdown and outcomes")
 print("PASS watchdog policy distinguishes live init, unavailable init, maintenance and orderly shutdown")
+print("PASS delayed service queue waits through maintenance and shutdown and resumes on normal check")
