@@ -1,0 +1,17 @@
+{
+  "base_candidate": "412c13637d05761ef173fb3754a79254d33759b8",
+  "status": "blocked_no_native_group_slot",
+  "group_limit": 16,
+  "groups_used": 16,
+  "groups_active": 2,
+  "groups_retired": 14,
+  "fixture_created": false,
+  "native_writes_performed": false,
+  "campaign": "RC-INT-01 H3 S1 authenticated GET preflight",
+  "physical": true,
+  "fit_allowed": false,
+  "source_sha256": "80ceada3ff510ab4d3f071a97029ddf5a2bd1d5460f9e830ae7b348340d8f7b1",
+  "transformation": "Aggregate group capacity and outcome only. No account names or device identity.",
+  "limits": "Read-only preflight. No transfer or access test.",
+  "reproduce": "Compare the group count including retired records and the last assigned GID with MAX_GROUPS and FIRST_GID in buildroot/full-system/access/revival-accounts.c. The last slot is FIRST_GID + MAX_GROUPS - 1."
+}
