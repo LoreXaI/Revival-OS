@@ -1,0 +1,31 @@
+{
+  "topic": "qk01",
+  "version": "dma-v1",
+  "campaign": "QK-01",
+  "source_kind": "simulated",
+  "fit_allowed": false,
+  "sources": {
+    "code": "0bae77e3c7311c72d92b25f96e4d3d985ca12d6a",
+    "path": "tools/kirkwood-sim/qk01/audit/dma.py",
+    "sha256": "1a35fdbd35bbc995f1c8bd4eb485640237b10b59e0aa7fd7e584613ba0d271aa",
+    "input_commit": "50f42c590282ca199a771393372174e9542d180c",
+    "inputs": {
+      "core-v1/manifest.json": "0c7b42f6e7e045e9bc47136eda3545a5374afb1831ae673df7601f0dd09489be",
+      "core-v1/results.json": "a31d714fa8766d91102cfea37a93bbd4861de3286355458cb5de58037c38eca9",
+      "core-v1/members.json.gz": "3eda9786a4b5d54cb33987d22290ba2ceb6a5927e7793d938d3a5c94fabd684f",
+      "net-v1/geometry.json.gz": "1598fbd70f95950c765576254dedee77d0e19f19e7601a87023a6efc5c470f81"
+    }
+  },
+  "attachments": {
+    "results.json": "a00dc4ffefa62c63f476f9285a7f5c1f8635cb7079be5cd4dfddc5547138e075"
+  },
+  "conditions": "ARM926 r4 host NFS + SMB GET + rTorrent RAM recheck, RAID1. Three alignments, five finite-bus schedules each. All eight schedules per alignment reconciled with core-v1.",
+  "units": "ns, B, MiB/s, busy percent, full 1 ms bins, independent slots indexed by microseconds",
+  "method": "Integrate actual grants and queue membership at event boundaries. Compare disjoint GET windows and whole run through drain. Match all three original matrix hashes.",
+  "limits": [
+    "Synthetic 256 MiB/s model. Partial memory demand, no hardware bandwidth calibration.",
+    "Idle slots exclude scheduling costs and assume ready work without further memory traffic.",
+    "XOR absent from the model. Physical use unknown."
+  ],
+  "reproduce": "cd tools/kirkwood-sim/qk01 && python3 -B audit/dma.py ../../../wiki/docs/testing/evidence/qk01/core-v1 --check ../../../wiki/docs/testing/evidence/qk01/dma-v1/results.json"
+}

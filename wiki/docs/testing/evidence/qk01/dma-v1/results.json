@@ -1,0 +1,2378 @@
+{
+  "alignments": {
+    "center": {
+      "bus": {
+        "drained": {
+          "busy_by_user_ns": {
+            "ethernet": 33430586,
+            "sata": 1152688990
+          },
+          "busy_ns": 1186119576,
+          "busy_percent": 2.790871,
+          "bytes": 318394162,
+          "bytes_by_user": {
+            "ethernet": 8972082,
+            "sata": 309422080
+          },
+          "cesa_compute_ns": 0,
+          "cesa_queue_wait_ns": 0,
+          "contiguous_slots": {
+            "10": 114126,
+            "100": 9505,
+            "50": 20921
+          },
+          "cpu_and_bus_idle_ns": 41284174822,
+          "effective_MiB_s": 7.144575,
+          "full_ms": 42499,
+          "high_ms": 22,
+          "idle_cesa_by_source_ns": {},
+          "idle_dma_runs": 8209,
+          "idle_dma_total_ns": 1168725939,
+          "idle_during_dma_ns": {
+            "ethernet": 22657399,
+            "sata": 1146068540
+          },
+          "longest_ns": 976564,
+          "other_device_wait_ns": 13833026,
+          "other_user_wait_ns": 13833026,
+          "queued_wall_ns": 326332862,
+          "span_ns": 42499982911,
+          "wait_by_client_server_ns": {
+            "ethernet": {
+              "ethernet": 795632,
+              "sata": 13832079
+            },
+            "sata": {
+              "ethernet": 947,
+              "sata": 319419176
+            }
+          }
+        },
+        "get": {
+          "post": {
+            "busy_by_user_ns": {
+              "ethernet": 8481250,
+              "sata": 14648460
+            },
+            "busy_ns": 23129710,
+            "busy_percent": 9.892035,
+            "bytes": 6208288,
+            "bytes_by_user": {
+              "ethernet": 2276128,
+              "sata": 3932160
+            },
+            "cesa_compute_ns": 0,
+            "cesa_queue_wait_ns": 0,
+            "contiguous_slots": {
+              "10": 1441,
+              "100": 120,
+              "50": 268
+            },
+            "cpu_and_bus_idle_ns": 205787586,
+            "effective_MiB_s": 25.321383,
+            "full_ms": 233,
+            "high_ms": 1,
+            "idle_cesa_by_source_ns": {},
+            "idle_dma_runs": 2122,
+            "idle_dma_total_ns": 18002209,
+            "idle_during_dma_ns": {
+              "ethernet": 3470617,
+              "sata": 14531592
+            },
+            "longest_ns": 491282,
+            "other_device_wait_ns": 4769016,
+            "other_user_wait_ns": 4769016,
+            "queued_wall_ns": 7687190,
+            "span_ns": 233821545,
+            "wait_by_client_server_ns": {
+              "ethernet": {
+                "ethernet": 615570,
+                "sata": 4769016
+              },
+              "sata": {
+                "sata": 4922476
+              }
+            }
+          },
+          "pre": {
+            "busy_by_user_ns": {
+              "ethernet": 8480398
+            },
+            "busy_ns": 8480398,
+            "busy_percent": 3.86889,
+            "bytes": 2275900,
+            "bytes_by_user": {
+              "ethernet": 2275900
+            },
+            "cesa_compute_ns": 0,
+            "cesa_queue_wait_ns": 0,
+            "contiguous_slots": {
+              "10": 1,
+              "100": 0,
+              "50": 0
+            },
+            "cpu_and_bus_idle_ns": 205247959,
+            "effective_MiB_s": 9.902012,
+            "full_ms": 219,
+            "high_ms": 0,
+            "idle_cesa_by_source_ns": {},
+            "idle_dma_runs": 2183,
+            "idle_dma_total_ns": 3976738,
+            "idle_during_dma_ns": {
+              "ethernet": 3976738
+            },
+            "longest_ns": 11282,
+            "other_device_wait_ns": 0,
+            "other_user_wait_ns": 0,
+            "queued_wall_ns": 151379,
+            "span_ns": 219194587,
+            "wait_by_client_server_ns": {
+              "ethernet": {
+                "ethernet": 151379
+              }
+            }
+          }
+        }
+      },
+      "cesa": {
+        "drained": {
+          "busy_by_user_ns": {
+            "cesa": 203143560,
+            "ethernet": 33430586,
+            "sata": 1152688990
+          },
+          "busy_ns": 1389263136,
+          "busy_percent": 3.268856,
+          "bytes": 372925010,
+          "bytes_by_user": {
+            "cesa": 54530848,
+            "ethernet": 8972082,
+            "sata": 309422080
+          },
+          "cesa_compute_ns": 436246784,
+          "cesa_queue_wait_ns": 69806767,
+          "contiguous_slots": {
+            "10": 131581,
+            "100": 10918,
+            "50": 23832
+          },
+          "cpu_and_bus_idle_ns": 40890362963,
+          "effective_MiB_s": 8.368215,
+          "full_ms": 42499,
+          "high_ms": 25,
+          "idle_cesa_by_source_ns": {
+            "rtorrent": 178492949,
+            "smb": 6410175
+          },
+          "idle_dma_runs": 7145,
+          "idle_dma_total_ns": 1344732206,
+          "idle_during_dma_ns": {
+            "cesa": 184903124,
+            "ethernet": 21093294,
+            "sata": 1138735788
+          },
+          "longest_ns": 976564,
+          "other_device_wait_ns": 48370154,
+          "other_user_wait_ns": 48370154,
+          "queued_wall_ns": 351786805,
+          "span_ns": 42499982911,
+          "wait_by_client_server_ns": {
+            "cesa": {
+              "ethernet": 44678,
+              "sata": 9624674
+            },
+            "ethernet": {
+              "cesa": 23039293,
+              "ethernet": 5622561,
+              "sata": 13887245
+            },
+            "sata": {
+              "cesa": 1773317,
+              "ethernet": 947,
+              "sata": 319949071
+            }
+          }
+        },
+        "get": {
+          "post": {
+            "busy_by_user_ns": {
+              "cesa": 56160479,
+              "ethernet": 8481250,
+              "sata": 14648460
+            },
+            "busy_ns": 79290189,
+            "busy_percent": 33.910557,
+            "bytes": 21283728,
+            "bytes_by_user": {
+              "cesa": 15075440,
+              "ethernet": 2276128,
+              "sata": 3932160
+            },
+            "cesa_compute_ns": 120603520,
+            "cesa_queue_wait_ns": 34708661,
+            "contiguous_slots": {
+              "10": 5710,
+              "100": 457,
+              "50": 980
+            },
+            "cpu_and_bus_idle_ns": 103127424,
+            "effective_MiB_s": 86.808702,
+            "full_ms": 233,
+            "high_ms": 3,
+            "idle_cesa_by_source_ns": {
+              "rtorrent": 43973701,
+              "smb": 3307255
+            },
+            "idle_dma_runs": 1387,
+            "idle_dma_total_ns": 60818552,
+            "idle_during_dma_ns": {
+              "cesa": 47280956,
+              "ethernet": 2865278,
+              "sata": 10672318
+            },
+            "longest_ns": 735423,
+            "other_device_wait_ns": 22668624,
+            "other_user_wait_ns": 22668624,
+            "queued_wall_ns": 20221237,
+            "span_ns": 233821545,
+            "wait_by_client_server_ns": {
+              "cesa": {
+                "ethernet": 22436,
+                "sata": 7070915
+              },
+              "ethernet": {
+                "cesa": 10378251,
+                "ethernet": 3026817,
+                "sata": 4824182
+              },
+              "sata": {
+                "cesa": 372840,
+                "sata": 5090988
+              }
+            }
+          },
+          "pre": {
+            "busy_by_user_ns": {
+              "cesa": 54326632,
+              "ethernet": 8480398
+            },
+            "busy_ns": 62807030,
+            "busy_percent": 28.65355,
+            "bytes": 16859071,
+            "bytes_by_user": {
+              "cesa": 14583171,
+              "ethernet": 2275900
+            },
+            "cesa_compute_ns": 116409216,
+            "cesa_queue_wait_ns": 32145207,
+            "contiguous_slots": {
+              "10": 4429,
+              "100": 344,
+              "50": 743
+            },
+            "cpu_and_bus_idle_ns": 103197422,
+            "effective_MiB_s": 73.350639,
+            "full_ms": 219,
+            "high_ms": 0,
+            "idle_cesa_by_source_ns": {
+              "rtorrent": 41940865,
+              "smb": 3102920
+            },
+            "idle_dma_runs": 1480,
+            "idle_dma_total_ns": 48064173,
+            "idle_during_dma_ns": {
+              "cesa": 45043785,
+              "ethernet": 3020388
+            },
+            "longest_ns": 251782,
+            "other_device_wait_ns": 12136386,
+            "other_user_wait_ns": 12136386,
+            "queued_wall_ns": 9028841,
+            "span_ns": 219194587,
+            "wait_by_client_server_ns": {
+              "cesa": {
+                "ethernet": 22242
+              },
+              "ethernet": {
+                "cesa": 12114144,
+                "ethernet": 2567061
+              }
+            }
+          }
+        }
+      },
+      "cesa_rr": {
+        "drained": {
+          "busy_by_user_ns": {
+            "cesa": 203143560,
+            "ethernet": 33430586,
+            "sata": 1152688990
+          },
+          "busy_ns": 1389263136,
+          "busy_percent": 3.268856,
+          "bytes": 372925010,
+          "bytes_by_user": {
+            "cesa": 54530848,
+            "ethernet": 8972082,
+            "sata": 309422080
+          },
+          "cesa_compute_ns": 436246784,
+          "cesa_queue_wait_ns": 70845206,
+          "contiguous_slots": {
+            "10": 131463,
+            "100": 11286,
+            "50": 24469
+          },
+          "cpu_and_bus_idle_ns": 40889856991,
+          "effective_MiB_s": 8.368215,
+          "full_ms": 42499,
+          "high_ms": 19,
+          "idle_cesa_by_source_ns": {
+            "rtorrent": 177131727,
+            "smb": 6050685
+          },
+          "idle_dma_runs": 7220,
+          "idle_dma_total_ns": 1343951448,
+          "idle_during_dma_ns": {
+            "cesa": 183182412,
+            "ethernet": 21751689,
+            "sata": 1139017347
+          },
+          "longest_ns": 1208446,
+          "other_device_wait_ns": 39636165,
+          "other_user_wait_ns": 39636165,
+          "queued_wall_ns": 665737888,
+          "span_ns": 42499982911,
+          "wait_by_client_server_ns": {
+            "cesa": {
+              "ethernet": 2424449,
+              "sata": 9473559
+            },
+            "ethernet": {
+              "cesa": 12728162,
+              "ethernet": 4823225,
+              "sata": 4543913
+            },
+            "sata": {
+              "cesa": 9365795,
+              "ethernet": 1100287,
+              "sata": 643178591
+            }
+          }
+        },
+        "get": {
+          "post": {
+            "busy_by_user_ns": {
+              "cesa": 55916338,
+              "ethernet": 8481250,
+              "sata": 14648460
+            },
+            "busy_ns": 79046048,
+            "busy_percent": 33.806144,
+            "bytes": 21218192,
+            "bytes_by_user": {
+              "cesa": 15009904,
+              "ethernet": 2276128,
+              "sata": 3932160
+            },
+            "cesa_compute_ns": 120079232,
+            "cesa_queue_wait_ns": 34839023,
+            "contiguous_slots": {
+              "10": 5570,
+              "100": 427,
+              "50": 913
+            },
+            "cpu_and_bus_idle_ns": 103493619,
+            "effective_MiB_s": 86.541404,
+            "full_ms": 233,
+            "high_ms": 5,
+            "idle_cesa_by_source_ns": {
+              "rtorrent": 42892982,
+              "smb": 3134360
+            },
+            "idle_dma_runs": 1491,
+            "idle_dma_total_ns": 59859274,
+            "idle_during_dma_ns": {
+              "cesa": 46027342,
+              "ethernet": 3280260,
+              "sata": 10551672
+            },
+            "longest_ns": 1208446,
+            "other_device_wait_ns": 22758078,
+            "other_user_wait_ns": 22758078,
+            "queued_wall_ns": 21780095,
+            "span_ns": 233821545,
+            "wait_by_client_server_ns": {
+              "cesa": {
+                "ethernet": 1381007,
+                "sata": 5788028
+              },
+              "ethernet": {
+                "cesa": 7246010,
+                "ethernet": 2710642,
+                "sata": 2197007
+              },
+              "sata": {
+                "cesa": 5755276,
+                "ethernet": 390750,
+                "sata": 9943663
+              }
+            }
+          },
+          "pre": {
+            "busy_by_user_ns": {
+              "cesa": 53963210,
+              "ethernet": 8480398
+            },
+            "busy_ns": 62443608,
+            "busy_percent": 28.487751,
+            "bytes": 16761516,
+            "bytes_by_user": {
+              "cesa": 14485616,
+              "ethernet": 2275900
+            },
+            "cesa_compute_ns": 115630080,
+            "cesa_queue_wait_ns": 33447584,
+            "contiguous_slots": {
+              "10": 4323,
+              "100": 324,
+              "50": 684
+            },
+            "cpu_and_bus_idle_ns": 104013210,
+            "effective_MiB_s": 72.926196,
+            "full_ms": 219,
+            "high_ms": 0,
+            "idle_cesa_by_source_ns": {
+              "rtorrent": 41105899,
+              "smb": 2916325
+            },
+            "idle_dma_runs": 1421,
+            "idle_dma_total_ns": 47244483,
+            "idle_during_dma_ns": {
+              "cesa": 44022224,
+              "ethernet": 3222259
+            },
+            "longest_ns": 244972,
+            "other_device_wait_ns": 6472278,
+            "other_user_wait_ns": 6472278,
+            "queued_wall_ns": 5184751,
+            "span_ns": 219194587,
+            "wait_by_client_server_ns": {
+              "cesa": {
+                "ethernet": 1040280
+              },
+              "ethernet": {
+                "cesa": 5431998,
+                "ethernet": 2086946
+              }
+            }
+          }
+        }
+      },
+      "software": {
+        "drained": {
+          "busy_by_user_ns": {
+            "ethernet": 33430586,
+            "sata": 1152688990,
+            "software": 203143560
+          },
+          "busy_ns": 1389263136,
+          "busy_percent": 3.268856,
+          "bytes": 372925010,
+          "bytes_by_user": {
+            "ethernet": 8972082,
+            "sata": 309422080,
+            "software": 54530848
+          },
+          "cesa_compute_ns": 0,
+          "cesa_queue_wait_ns": 0,
+          "contiguous_slots": {
+            "10": 111929,
+            "100": 9320,
+            "50": 20510
+          },
+          "cpu_and_bus_idle_ns": 40397594601,
+          "effective_MiB_s": 8.368215,
+          "full_ms": 42499,
+          "high_ms": 29,
+          "idle_cesa_by_source_ns": {},
+          "idle_dma_runs": 3884,
+          "idle_dma_total_ns": 1139135906,
+          "idle_during_dma_ns": {
+            "ethernet": 15214524,
+            "sata": 1123921382
+          },
+          "longest_ns": 976564,
+          "other_device_wait_ns": 14202379,
+          "other_user_wait_ns": 44920406,
+          "queued_wall_ns": 357314017,
+          "span_ns": 42499982911,
+          "wait_by_client_server_ns": {
+            "ethernet": {
+              "ethernet": 4245298,
+              "sata": 14195567,
+              "software": 17340276
+            },
+            "sata": {
+              "ethernet": 6812,
+              "sata": 319887948,
+              "software": 3562610
+            },
+            "software": {
+              "ethernet": 48555,
+              "sata": 9766586,
+              "software": 10023782
+            }
+          }
+        },
+        "get": {
+          "post": {
+            "busy_by_user_ns": {
+              "ethernet": 8481250,
+              "sata": 14648460,
+              "software": 45312193
+            },
+            "busy_ns": 68441903,
+            "busy_percent": 29.270999,
+            "bytes": 18371667,
+            "bytes_by_user": {
+              "ethernet": 2276128,
+              "sata": 3932160,
+              "software": 12163379
+            },
+            "cesa_compute_ns": 0,
+            "cesa_queue_wait_ns": 0,
+            "contiguous_slots": {
+              "10": 355,
+              "100": 29,
+              "50": 66
+            },
+            "cpu_and_bus_idle_ns": 0,
+            "effective_MiB_s": 74.931448,
+            "full_ms": 233,
+            "high_ms": 8,
+            "idle_cesa_by_source_ns": {},
+            "idle_dma_runs": 15,
+            "idle_dma_total_ns": 3621956,
+            "idle_during_dma_ns": {
+              "ethernet": 9293,
+              "sata": 3612663
+            },
+            "longest_ns": 479042,
+            "other_device_wait_ns": 5138369,
+            "other_user_wait_ns": 21492250,
+            "queued_wall_ns": 22570693,
+            "span_ns": 233821545,
+            "wait_by_client_server_ns": {
+              "ethernet": {
+                "ethernet": 2637769,
+                "sata": 5132504,
+                "software": 8483732
+              },
+              "sata": {
+                "ethernet": 5865,
+                "sata": 4952846,
+                "software": 2423740
+              },
+              "software": {
+                "ethernet": 36754,
+                "sata": 5409655,
+                "software": 4906482
+              }
+            }
+          },
+          "pre": {
+            "busy_by_user_ns": {
+              "ethernet": 8480398,
+              "software": 42733321
+            },
+            "busy_ns": 51213719,
+            "busy_percent": 23.3645,
+            "bytes": 13747020,
+            "bytes_by_user": {
+              "ethernet": 2275900,
+              "software": 11471120
+            },
+            "cesa_compute_ns": 0,
+            "cesa_queue_wait_ns": 0,
+            "contiguous_slots": {
+              "10": 0,
+              "100": 0,
+              "50": 0
+            },
+            "cpu_and_bus_idle_ns": 0,
+            "effective_MiB_s": 59.810692,
+            "full_ms": 219,
+            "high_ms": 0,
+            "idle_cesa_by_source_ns": {},
+            "idle_dma_runs": 4,
+            "idle_dma_total_ns": 6555,
+            "idle_during_dma_ns": {
+              "ethernet": 6555
+            },
+            "longest_ns": 2495,
+            "other_device_wait_ns": 0,
+            "other_user_wait_ns": 8412045,
+            "queued_wall_ns": 10238708,
+            "span_ns": 219194587,
+            "wait_by_client_server_ns": {
+              "ethernet": {
+                "ethernet": 1578846,
+                "software": 8400244
+              },
+              "software": {
+                "ethernet": 11801,
+                "software": 4533176
+              }
+            }
+          }
+        }
+      },
+      "software_rr": {
+        "drained": {
+          "busy_by_user_ns": {
+            "ethernet": 33430586,
+            "sata": 1152688990,
+            "software": 203143560
+          },
+          "busy_ns": 1389263136,
+          "busy_percent": 3.268856,
+          "bytes": 372925010,
+          "bytes_by_user": {
+            "ethernet": 8972082,
+            "sata": 309422080,
+            "software": 54530848
+          },
+          "cesa_compute_ns": 0,
+          "cesa_queue_wait_ns": 0,
+          "contiguous_slots": {
+            "10": 111946,
+            "100": 9669,
+            "50": 21105
+          },
+          "cpu_and_bus_idle_ns": 40390395289,
+          "effective_MiB_s": 8.368215,
+          "full_ms": 42499,
+          "high_ms": 17,
+          "idle_cesa_by_source_ns": {},
+          "idle_dma_runs": 4598,
+          "idle_dma_total_ns": 1141657200,
+          "idle_during_dma_ns": {
+            "ethernet": 16837689,
+            "sata": 1124819511
+          },
+          "longest_ns": 976564,
+          "other_device_wait_ns": 6136820,
+          "other_user_wait_ns": 41856432,
+          "queued_wall_ns": 675239112,
+          "span_ns": 42499982911,
+          "wait_by_client_server_ns": {
+            "ethernet": {
+              "ethernet": 3776996,
+              "sata": 4946696,
+              "software": 11365452
+            },
+            "sata": {
+              "ethernet": 1190124,
+              "sata": 643116086,
+              "software": 11040289
+            },
+            "software": {
+              "ethernet": 2122327,
+              "sata": 11191544,
+              "software": 12831538
+            }
+          }
+        },
+        "get": {
+          "post": {
+            "busy_by_user_ns": {
+              "ethernet": 8481250,
+              "sata": 14648460,
+              "software": 44686867
+            },
+            "busy_ns": 67816577,
+            "busy_percent": 29.003562,
+            "bytes": 18203808,
+            "bytes_by_user": {
+              "ethernet": 2276128,
+              "sata": 3932160,
+              "software": 11995520
+            },
+            "cesa_compute_ns": 0,
+            "cesa_queue_wait_ns": 0,
+            "contiguous_slots": {
+              "10": 304,
+              "100": 0,
+              "50": 0
+            },
+            "cpu_and_bus_idle_ns": 0,
+            "effective_MiB_s": 74.246811,
+            "full_ms": 233,
+            "high_ms": 5,
+            "idle_cesa_by_source_ns": {},
+            "idle_dma_runs": 256,
+            "idle_dma_total_ns": 4049644,
+            "idle_during_dma_ns": {
+              "ethernet": 637681,
+              "sata": 3411963
+            },
+            "longest_ns": 36383,
+            "other_device_wait_ns": 3080377,
+            "other_user_wait_ns": 20405474,
+            "queued_wall_ns": 23636831,
+            "span_ns": 233821545,
+            "wait_by_client_server_ns": {
+              "ethernet": {
+                "ethernet": 1900797,
+                "sata": 2599790,
+                "software": 5336649
+              },
+              "sata": {
+                "ethernet": 480587,
+                "sata": 9798554,
+                "software": 5457273
+              },
+              "software": {
+                "ethernet": 1003111,
+                "sata": 5528064,
+                "software": 6409853
+              }
+            }
+          },
+          "pre": {
+            "busy_by_user_ns": {
+              "ethernet": 8480398,
+              "software": 42000898
+            },
+            "busy_ns": 50481296,
+            "busy_percent": 23.030357,
+            "bytes": 13550412,
+            "bytes_by_user": {
+              "ethernet": 2275900,
+              "software": 11274512
+            },
+            "cesa_compute_ns": 0,
+            "cesa_queue_wait_ns": 0,
+            "contiguous_slots": {
+              "10": 0,
+              "100": 0,
+              "50": 0
+            },
+            "cpu_and_bus_idle_ns": 0,
+            "effective_MiB_s": 58.955288,
+            "full_ms": 219,
+            "high_ms": 0,
+            "idle_cesa_by_source_ns": {},
+            "idle_dma_runs": 196,
+            "idle_dma_total_ns": 953644,
+            "idle_during_dma_ns": {
+              "ethernet": 953644
+            },
+            "longest_ns": 5865,
+            "other_device_wait_ns": 0,
+            "other_user_wait_ns": 7098939,
+            "queued_wall_ns": 11004791,
+            "span_ns": 219194587,
+            "wait_by_client_server_ns": {
+              "ethernet": {
+                "ethernet": 1850562,
+                "software": 5983831
+              },
+              "software": {
+                "ethernet": 1115108,
+                "software": 6411128
+              }
+            }
+          }
+        }
+      }
+    },
+    "early": {
+      "bus": {
+        "drained": {
+          "busy_by_user_ns": {
+            "ethernet": 33430586,
+            "sata": 1152688990
+          },
+          "busy_ns": 1186119576,
+          "busy_percent": 2.790871,
+          "bytes": 318394162,
+          "bytes_by_user": {
+            "ethernet": 8972082,
+            "sata": 309422080
+          },
+          "cesa_compute_ns": 0,
+          "cesa_queue_wait_ns": 0,
+          "contiguous_slots": {
+            "10": 114123,
+            "100": 9504,
+            "50": 20924
+          },
+          "cpu_and_bus_idle_ns": 41284204461,
+          "effective_MiB_s": 7.144575,
+          "full_ms": 42499,
+          "high_ms": 22,
+          "idle_cesa_by_source_ns": {},
+          "idle_dma_runs": 8212,
+          "idle_dma_total_ns": 1168702580,
+          "idle_during_dma_ns": {
+            "ethernet": 22745242,
+            "sata": 1145957338
+          },
+          "longest_ns": 976564,
+          "other_device_wait_ns": 10901654,
+          "other_user_wait_ns": 10901654,
+          "queued_wall_ns": 325788944,
+          "span_ns": 42499982911,
+          "wait_by_client_server_ns": {
+            "ethernet": {
+              "ethernet": 763538,
+              "sata": 10888656
+            },
+            "sata": {
+              "ethernet": 12998,
+              "sata": 319423788
+            }
+          }
+        },
+        "get": {
+          "post": {
+            "busy_by_user_ns": {
+              "ethernet": 8481925,
+              "sata": 14648460
+            },
+            "busy_ns": 23130385,
+            "busy_percent": 9.892324,
+            "bytes": 6208469,
+            "bytes_by_user": {
+              "ethernet": 2276309,
+              "sata": 3932160
+            },
+            "cesa_compute_ns": 0,
+            "cesa_queue_wait_ns": 0,
+            "contiguous_slots": {
+              "10": 1436,
+              "100": 119,
+              "50": 268
+            },
+            "cpu_and_bus_idle_ns": 205829919,
+            "effective_MiB_s": 25.322121,
+            "full_ms": 233,
+            "high_ms": 0,
+            "idle_cesa_by_source_ns": {},
+            "idle_dma_runs": 2113,
+            "idle_dma_total_ns": 17979446,
+            "idle_during_dma_ns": {
+              "ethernet": 3469106,
+              "sata": 14510340
+            },
+            "longest_ns": 491282,
+            "other_device_wait_ns": 5396840,
+            "other_user_wait_ns": 5396840,
+            "queued_wall_ns": 8072509,
+            "span_ns": 233821545,
+            "wait_by_client_server_ns": {
+              "ethernet": {
+                "ethernet": 593300,
+                "sata": 5388273
+              },
+              "sata": {
+                "ethernet": 8567,
+                "sata": 4922476
+              }
+            }
+          },
+          "pre": {
+            "busy_by_user_ns": {
+              "ethernet": 8482005
+            },
+            "busy_ns": 8482005,
+            "busy_percent": 3.869623,
+            "bytes": 2276331,
+            "bytes_by_user": {
+              "ethernet": 2276331
+            },
+            "cesa_compute_ns": 0,
+            "cesa_queue_wait_ns": 0,
+            "contiguous_slots": {
+              "10": 1,
+              "100": 0,
+              "50": 0
+            },
+            "cpu_and_bus_idle_ns": 205235532,
+            "effective_MiB_s": 9.903887,
+            "full_ms": 219,
+            "high_ms": 0,
+            "idle_cesa_by_source_ns": {},
+            "idle_dma_runs": 2185,
+            "idle_dma_total_ns": 3978345,
+            "idle_during_dma_ns": {
+              "ethernet": 3978345
+            },
+            "longest_ns": 11282,
+            "other_device_wait_ns": 0,
+            "other_user_wait_ns": 0,
+            "queued_wall_ns": 151379,
+            "span_ns": 219194587,
+            "wait_by_client_server_ns": {
+              "ethernet": {
+                "ethernet": 151379
+              }
+            }
+          }
+        }
+      },
+      "cesa": {
+        "drained": {
+          "busy_by_user_ns": {
+            "cesa": 203143560,
+            "ethernet": 33430586,
+            "sata": 1152688990
+          },
+          "busy_ns": 1389263136,
+          "busy_percent": 3.268856,
+          "bytes": 372925010,
+          "bytes_by_user": {
+            "cesa": 54530848,
+            "ethernet": 8972082,
+            "sata": 309422080
+          },
+          "cesa_compute_ns": 436246784,
+          "cesa_queue_wait_ns": 68024940,
+          "contiguous_slots": {
+            "10": 131645,
+            "100": 10928,
+            "50": 23847
+          },
+          "cpu_and_bus_idle_ns": 40889981285,
+          "effective_MiB_s": 8.368215,
+          "full_ms": 42499,
+          "high_ms": 25,
+          "idle_cesa_by_source_ns": {
+            "rtorrent": 178906333,
+            "smb": 6419186
+          },
+          "idle_dma_runs": 6936,
+          "idle_dma_total_ns": 1345002034,
+          "idle_during_dma_ns": {
+            "cesa": 185325519,
+            "ethernet": 20710086,
+            "sata": 1138966429
+          },
+          "longest_ns": 976564,
+          "other_device_wait_ns": 47156766,
+          "other_user_wait_ns": 47156766,
+          "queued_wall_ns": 351886601,
+          "span_ns": 42499982911,
+          "wait_by_client_server_ns": {
+            "cesa": {
+              "ethernet": 34367,
+              "sata": 9584016
+            },
+            "ethernet": {
+              "cesa": 24511016,
+              "ethernet": 5245451,
+              "sata": 11159549
+            },
+            "sata": {
+              "cesa": 1856620,
+              "ethernet": 11198,
+              "sata": 319860264
+            }
+          }
+        },
+        "get": {
+          "post": {
+            "busy_by_user_ns": {
+              "cesa": 56160479,
+              "ethernet": 8481925,
+              "sata": 14648460
+            },
+            "busy_ns": 79290864,
+            "busy_percent": 33.910846,
+            "bytes": 21283909,
+            "bytes_by_user": {
+              "cesa": 15075440,
+              "ethernet": 2276309,
+              "sata": 3932160
+            },
+            "cesa_compute_ns": 120603520,
+            "cesa_queue_wait_ns": 33036086,
+            "contiguous_slots": {
+              "10": 5755,
+              "100": 462,
+              "50": 989
+            },
+            "cpu_and_bus_idle_ns": 102856979,
+            "effective_MiB_s": 86.80944,
+            "full_ms": 233,
+            "high_ms": 3,
+            "idle_cesa_by_source_ns": {
+              "rtorrent": 44166527,
+              "smb": 3316266
+            },
+            "idle_dma_runs": 1299,
+            "idle_dma_total_ns": 61095760,
+            "idle_during_dma_ns": {
+              "cesa": 47482793,
+              "ethernet": 2620058,
+              "sata": 10992909
+            },
+            "longest_ns": 735423,
+            "other_device_wait_ns": 24364640,
+            "other_user_wait_ns": 24364640,
+            "queued_wall_ns": 21427739,
+            "span_ns": 233821545,
+            "wait_by_client_server_ns": {
+              "cesa": {
+                "ethernet": 17110,
+                "sata": 6982041
+              },
+              "ethernet": {
+                "cesa": 11146981,
+                "ethernet": 2964278,
+                "sata": 5659166
+              },
+              "sata": {
+                "cesa": 552575,
+                "ethernet": 6767,
+                "sata": 4997569
+              }
+            }
+          },
+          "pre": {
+            "busy_by_user_ns": {
+              "cesa": 54207351,
+              "ethernet": 8482005
+            },
+            "busy_ns": 62689356,
+            "busy_percent": 28.599865,
+            "bytes": 16827483,
+            "bytes_by_user": {
+              "cesa": 14551152,
+              "ethernet": 2276331
+            },
+            "cesa_compute_ns": 116230480,
+            "cesa_queue_wait_ns": 32506367,
+            "contiguous_slots": {
+              "10": 4436,
+              "100": 347,
+              "50": 745
+            },
+            "cpu_and_bus_idle_ns": 103433789,
+            "effective_MiB_s": 73.213206,
+            "full_ms": 219,
+            "high_ms": 0,
+            "idle_cesa_by_source_ns": {
+              "rtorrent": 42042142,
+              "smb": 3102920
+            },
+            "idle_dma_runs": 1343,
+            "idle_dma_total_ns": 47938750,
+            "idle_during_dma_ns": {
+              "cesa": 45145062,
+              "ethernet": 2793688
+            },
+            "longest_ns": 251782,
+            "other_device_wait_ns": 13234952,
+            "other_user_wait_ns": 13234952,
+            "queued_wall_ns": 9251930,
+            "span_ns": 219194587,
+            "wait_by_client_server_ns": {
+              "cesa": {
+                "ethernet": 17156
+              },
+              "ethernet": {
+                "cesa": 13217796,
+                "ethernet": 2262314
+              }
+            }
+          }
+        }
+      },
+      "cesa_rr": {
+        "drained": {
+          "busy_by_user_ns": {
+            "cesa": 203143560,
+            "ethernet": 33430586,
+            "sata": 1152688990
+          },
+          "busy_ns": 1389263136,
+          "busy_percent": 3.268856,
+          "bytes": 372925010,
+          "bytes_by_user": {
+            "cesa": 54530848,
+            "ethernet": 8972082,
+            "sata": 309422080
+          },
+          "cesa_compute_ns": 436246784,
+          "cesa_queue_wait_ns": 69435880,
+          "contiguous_slots": {
+            "10": 131464,
+            "100": 11284,
+            "50": 24470
+          },
+          "cpu_and_bus_idle_ns": 40889888785,
+          "effective_MiB_s": 8.368215,
+          "full_ms": 42499,
+          "high_ms": 19,
+          "idle_cesa_by_source_ns": {
+            "rtorrent": 177174424,
+            "smb": 5976476
+          },
+          "idle_dma_runs": 7237,
+          "idle_dma_total_ns": 1344273214,
+          "idle_during_dma_ns": {
+            "cesa": 183150900,
+            "ethernet": 22246858,
+            "sata": 1138875456
+          },
+          "longest_ns": 1154801,
+          "other_device_wait_ns": 37457894,
+          "other_user_wait_ns": 37457894,
+          "queued_wall_ns": 666169320,
+          "span_ns": 42499982911,
+          "wait_by_client_server_ns": {
+            "cesa": {
+              "ethernet": 2517628,
+              "sata": 8949810
+            },
+            "ethernet": {
+              "cesa": 13127094,
+              "ethernet": 5521321,
+              "sata": 3311572
+            },
+            "sata": {
+              "cesa": 8747053,
+              "ethernet": 804737,
+              "sata": 643054025
+            }
+          }
+        },
+        "get": {
+          "post": {
+            "busy_by_user_ns": {
+              "cesa": 56160479,
+              "ethernet": 8481925,
+              "sata": 14648460
+            },
+            "busy_ns": 79290864,
+            "busy_percent": 33.910846,
+            "bytes": 21283909,
+            "bytes_by_user": {
+              "cesa": 15075440,
+              "ethernet": 2276309,
+              "sata": 3932160
+            },
+            "cesa_compute_ns": 120603520,
+            "cesa_queue_wait_ns": 33566150,
+            "contiguous_slots": {
+              "10": 5577,
+              "100": 416,
+              "50": 906
+            },
+            "cpu_and_bus_idle_ns": 103094361,
+            "effective_MiB_s": 86.80944,
+            "full_ms": 233,
+            "high_ms": 4,
+            "idle_cesa_by_source_ns": {
+              "rtorrent": 43347189,
+              "smb": 2929891
+            },
+            "idle_dma_runs": 1479,
+            "idle_dma_total_ns": 60236282,
+            "idle_during_dma_ns": {
+              "cesa": 46277080,
+              "ethernet": 3537424,
+              "sata": 10421778
+            },
+            "longest_ns": 1154801,
+            "other_device_wait_ns": 21945033,
+            "other_user_wait_ns": 21945033,
+            "queued_wall_ns": 22848158,
+            "span_ns": 233821545,
+            "wait_by_client_server_ns": {
+              "cesa": {
+                "ethernet": 1534121,
+                "sata": 5254289
+              },
+              "ethernet": {
+                "cesa": 7939360,
+                "ethernet": 3368547,
+                "sata": 1744307
+              },
+              "sata": {
+                "cesa": 5145860,
+                "ethernet": 327096,
+                "sata": 9884150
+              }
+            }
+          },
+          "pre": {
+            "busy_by_user_ns": {
+              "cesa": 53963210,
+              "ethernet": 8482005
+            },
+            "busy_ns": 62445215,
+            "busy_percent": 28.488484,
+            "bytes": 16761947,
+            "bytes_by_user": {
+              "cesa": 14485616,
+              "ethernet": 2276331
+            },
+            "cesa_compute_ns": 115884928,
+            "cesa_queue_wait_ns": 32798190,
+            "contiguous_slots": {
+              "10": 4321,
+              "100": 326,
+              "50": 691
+            },
+            "cpu_and_bus_idle_ns": 103725025,
+            "effective_MiB_s": 72.928071,
+            "full_ms": 219,
+            "high_ms": 0,
+            "idle_cesa_by_source_ns": {
+              "rtorrent": 40917080,
+              "smb": 3046585
+            },
+            "idle_dma_runs": 1451,
+            "idle_dma_total_ns": 47384195,
+            "idle_during_dma_ns": {
+              "cesa": 43963665,
+              "ethernet": 3420530
+            },
+            "longest_ns": 249782,
+            "other_device_wait_ns": 6150347,
+            "other_user_wait_ns": 6150347,
+            "queued_wall_ns": 5106945,
+            "span_ns": 219194587,
+            "wait_by_client_server_ns": {
+              "cesa": {
+                "ethernet": 982619
+              },
+              "ethernet": {
+                "cesa": 5167728,
+                "ethernet": 2140908
+              }
+            }
+          }
+        }
+      },
+      "software": {
+        "drained": {
+          "busy_by_user_ns": {
+            "ethernet": 33430586,
+            "sata": 1152688990,
+            "software": 203143560
+          },
+          "busy_ns": 1389263136,
+          "busy_percent": 3.268856,
+          "bytes": 372925010,
+          "bytes_by_user": {
+            "ethernet": 8972082,
+            "sata": 309422080,
+            "software": 54530848
+          },
+          "cesa_compute_ns": 0,
+          "cesa_queue_wait_ns": 0,
+          "contiguous_slots": {
+            "10": 111886,
+            "100": 9315,
+            "50": 20504
+          },
+          "cpu_and_bus_idle_ns": 40398186467,
+          "effective_MiB_s": 8.368215,
+          "full_ms": 42499,
+          "high_ms": 28,
+          "idle_cesa_by_source_ns": {},
+          "idle_dma_runs": 3894,
+          "idle_dma_total_ns": 1138664739,
+          "idle_during_dma_ns": {
+            "ethernet": 15294669,
+            "sata": 1123370070
+          },
+          "longest_ns": 976564,
+          "other_device_wait_ns": 11328258,
+          "other_user_wait_ns": 42523430,
+          "queued_wall_ns": 356609082,
+          "span_ns": 42499982911,
+          "wait_by_client_server_ns": {
+            "ethernet": {
+              "ethernet": 3825474,
+              "sata": 11313458,
+              "software": 17878395
+            },
+            "sata": {
+              "ethernet": 14800,
+              "sata": 320155859,
+              "software": 4384989
+            },
+            "software": {
+              "ethernet": 29655,
+              "sata": 8902133,
+              "software": 9820062
+            }
+          }
+        },
+        "get": {
+          "post": {
+            "busy_by_user_ns": {
+              "ethernet": 8481925,
+              "sata": 14648460,
+              "software": 45643652
+            },
+            "busy_ns": 68774037,
+            "busy_percent": 29.413045,
+            "bytes": 18460824,
+            "bytes_by_user": {
+              "ethernet": 2276309,
+              "sata": 3932160,
+              "software": 12252355
+            },
+            "cesa_compute_ns": 0,
+            "cesa_queue_wait_ns": 0,
+            "contiguous_slots": {
+              "10": 253,
+              "100": 19,
+              "50": 46
+            },
+            "cpu_and_bus_idle_ns": 0,
+            "effective_MiB_s": 75.295088,
+            "full_ms": 233,
+            "high_ms": 6,
+            "idle_cesa_by_source_ns": {},
+            "idle_dma_runs": 12,
+            "idle_dma_total_ns": 2573989,
+            "idle_during_dma_ns": {
+              "ethernet": 3698,
+              "sata": 2570291
+            },
+            "longest_ns": 479042,
+            "other_device_wait_ns": 5823444,
+            "other_user_wait_ns": 22453167,
+            "queued_wall_ns": 22573575,
+            "span_ns": 233821545,
+            "wait_by_client_server_ns": {
+              "ethernet": {
+                "ethernet": 2091534,
+                "sata": 5813075,
+                "software": 8905005
+              },
+              "sata": {
+                "ethernet": 10369,
+                "sata": 5216145,
+                "software": 3246119
+              },
+              "software": {
+                "ethernet": 26125,
+                "sata": 4452474,
+                "software": 4836239
+              }
+            }
+          },
+          "pre": {
+            "busy_by_user_ns": {
+              "ethernet": 8482005,
+              "software": 42733321
+            },
+            "busy_ns": 51215326,
+            "busy_percent": 23.365233,
+            "bytes": 13747451,
+            "bytes_by_user": {
+              "ethernet": 2276331,
+              "software": 11471120
+            },
+            "cesa_compute_ns": 0,
+            "cesa_queue_wait_ns": 0,
+            "contiguous_slots": {
+              "10": 0,
+              "100": 0,
+              "50": 0
+            },
+            "cpu_and_bus_idle_ns": 0,
+            "effective_MiB_s": 59.812567,
+            "full_ms": 219,
+            "high_ms": 0,
+            "idle_cesa_by_source_ns": {},
+            "idle_dma_runs": 0,
+            "idle_dma_total_ns": 0,
+            "idle_during_dma_ns": {},
+            "longest_ns": 0,
+            "other_device_wait_ns": 0,
+            "other_user_wait_ns": 8539670,
+            "queued_wall_ns": 10473768,
+            "span_ns": 219194587,
+            "wait_by_client_server_ns": {
+              "ethernet": {
+                "ethernet": 1715081,
+                "software": 8536140
+              },
+              "software": {
+                "ethernet": 3530,
+                "software": 4487017
+              }
+            }
+          }
+        }
+      },
+      "software_rr": {
+        "drained": {
+          "busy_by_user_ns": {
+            "ethernet": 33430586,
+            "sata": 1152688990,
+            "software": 203143560
+          },
+          "busy_ns": 1389263136,
+          "busy_percent": 3.268856,
+          "bytes": 372925010,
+          "bytes_by_user": {
+            "ethernet": 8972082,
+            "sata": 309422080,
+            "software": 54530848
+          },
+          "cesa_compute_ns": 0,
+          "cesa_queue_wait_ns": 0,
+          "contiguous_slots": {
+            "10": 111930,
+            "100": 9674,
+            "50": 21110
+          },
+          "cpu_and_bus_idle_ns": 40390157856,
+          "effective_MiB_s": 8.368215,
+          "full_ms": 42499,
+          "high_ms": 19,
+          "idle_cesa_by_source_ns": {},
+          "idle_dma_runs": 4604,
+          "idle_dma_total_ns": 1141338159,
+          "idle_during_dma_ns": {
+            "ethernet": 16775128,
+            "sata": 1124563031
+          },
+          "longest_ns": 976564,
+          "other_device_wait_ns": 3781798,
+          "other_user_wait_ns": 39901873,
+          "queued_wall_ns": 677375583,
+          "span_ns": 42499982911,
+          "wait_by_client_server_ns": {
+            "ethernet": {
+              "ethernet": 4111404,
+              "sata": 3030070,
+              "software": 12581155
+            },
+            "sata": {
+              "ethernet": 751728,
+              "sata": 643198082,
+              "software": 10535407
+            },
+            "software": {
+              "ethernet": 2406043,
+              "sata": 10597470,
+              "software": 14066506
+            }
+          }
+        },
+        "get": {
+          "post": {
+            "busy_by_user_ns": {
+              "ethernet": 8481925,
+              "sata": 14648460,
+              "software": 44686449
+            },
+            "busy_ns": 67816834,
+            "busy_percent": 29.003672,
+            "bytes": 18203877,
+            "bytes_by_user": {
+              "ethernet": 2276309,
+              "sata": 3932160,
+              "software": 11995408
+            },
+            "cesa_compute_ns": 0,
+            "cesa_queue_wait_ns": 0,
+            "contiguous_slots": {
+              "10": 272,
+              "100": 0,
+              "50": 0
+            },
+            "cpu_and_bus_idle_ns": 0,
+            "effective_MiB_s": 74.247093,
+            "full_ms": 233,
+            "high_ms": 6,
+            "idle_cesa_by_source_ns": {},
+            "idle_dma_runs": 263,
+            "idle_dma_total_ns": 3735467,
+            "idle_during_dma_ns": {
+              "ethernet": 572027,
+              "sata": 3163440
+            },
+            "longest_ns": 30518,
+            "other_device_wait_ns": 1736892,
+            "other_user_wait_ns": 18170017,
+            "queued_wall_ns": 24878540,
+            "span_ns": 233821545,
+            "wait_by_client_server_ns": {
+              "ethernet": {
+                "ethernet": 1925349,
+                "sata": 1462805,
+                "software": 5479484
+              },
+              "sata": {
+                "ethernet": 274087,
+                "sata": 9951536,
+                "software": 4937132
+              },
+              "software": {
+                "ethernet": 1086559,
+                "sata": 4929950,
+                "software": 7015228
+              }
+            }
+          },
+          "pre": {
+            "busy_by_user_ns": {
+              "ethernet": 8482005,
+              "software": 42000898
+            },
+            "busy_ns": 50482903,
+            "busy_percent": 23.03109,
+            "bytes": 13550843,
+            "bytes_by_user": {
+              "ethernet": 2276331,
+              "software": 11274512
+            },
+            "cesa_compute_ns": 0,
+            "cesa_queue_wait_ns": 0,
+            "contiguous_slots": {
+              "10": 0,
+              "100": 0,
+              "50": 0
+            },
+            "cpu_and_bus_idle_ns": 0,
+            "effective_MiB_s": 58.957163,
+            "full_ms": 219,
+            "high_ms": 0,
+            "idle_cesa_by_source_ns": {},
+            "idle_dma_runs": 190,
+            "idle_dma_total_ns": 914629,
+            "idle_during_dma_ns": {
+              "ethernet": 914629
+            },
+            "longest_ns": 5865,
+            "other_device_wait_ns": 0,
+            "other_user_wait_ns": 8373005,
+            "queued_wall_ns": 12421085,
+            "span_ns": 219194587,
+            "wait_by_client_server_ns": {
+              "ethernet": {
+                "ethernet": 2174189,
+                "software": 7055939
+              },
+              "software": {
+                "ethernet": 1317066,
+                "software": 7030164
+              }
+            }
+          }
+        }
+      }
+    },
+    "late": {
+      "bus": {
+        "drained": {
+          "busy_by_user_ns": {
+            "ethernet": 33430586,
+            "sata": 1152688990
+          },
+          "busy_ns": 1186119576,
+          "busy_percent": 2.790871,
+          "bytes": 318394162,
+          "bytes_by_user": {
+            "ethernet": 8972082,
+            "sata": 309422080
+          },
+          "cesa_compute_ns": 0,
+          "cesa_queue_wait_ns": 0,
+          "contiguous_slots": {
+            "10": 114121,
+            "100": 9503,
+            "50": 20918
+          },
+          "cpu_and_bus_idle_ns": 41284296355,
+          "effective_MiB_s": 7.144575,
+          "full_ms": 42499,
+          "high_ms": 21,
+          "idle_cesa_by_source_ns": {},
+          "idle_dma_runs": 8159,
+          "idle_dma_total_ns": 1168660236,
+          "idle_during_dma_ns": {
+            "ethernet": 22660322,
+            "sata": 1145999914
+          },
+          "longest_ns": 976564,
+          "other_device_wait_ns": 17561344,
+          "other_user_wait_ns": 17561344,
+          "queued_wall_ns": 329990748,
+          "span_ns": 42499982911,
+          "wait_by_client_server_ns": {
+            "ethernet": {
+              "ethernet": 973481,
+              "sata": 17543051
+            },
+            "sata": {
+              "ethernet": 18293,
+              "sata": 319419421
+            }
+          }
+        },
+        "get": {
+          "post": {
+            "busy_by_user_ns": {
+              "ethernet": 8481250,
+              "sata": 14648460
+            },
+            "busy_ns": 23129710,
+            "busy_percent": 9.892035,
+            "bytes": 6208288,
+            "bytes_by_user": {
+              "ethernet": 2276128,
+              "sata": 3932160
+            },
+            "cesa_compute_ns": 0,
+            "cesa_queue_wait_ns": 0,
+            "contiguous_slots": {
+              "10": 1435,
+              "100": 120,
+              "50": 267
+            },
+            "cpu_and_bus_idle_ns": 205905276,
+            "effective_MiB_s": 25.321383,
+            "full_ms": 233,
+            "high_ms": 0,
+            "idle_cesa_by_source_ns": {},
+            "idle_dma_runs": 2077,
+            "idle_dma_total_ns": 17967889,
+            "idle_during_dma_ns": {
+              "ethernet": 3459875,
+              "sata": 14508014
+            },
+            "longest_ns": 491282,
+            "other_device_wait_ns": 6034832,
+            "other_user_wait_ns": 6034832,
+            "queued_wall_ns": 8116230,
+            "span_ns": 233821545,
+            "wait_by_client_server_ns": {
+              "ethernet": {
+                "ethernet": 785849,
+                "sata": 6022857
+              },
+              "sata": {
+                "ethernet": 11975,
+                "sata": 4922721
+              }
+            }
+          },
+          "pre": {
+            "busy_by_user_ns": {
+              "ethernet": 8473808
+            },
+            "busy_ns": 8473808,
+            "busy_percent": 3.865884,
+            "bytes": 2274131,
+            "bytes_by_user": {
+              "ethernet": 2274131
+            },
+            "cesa_compute_ns": 0,
+            "cesa_queue_wait_ns": 0,
+            "contiguous_slots": {
+              "10": 1,
+              "100": 0,
+              "50": 0
+            },
+            "cpu_and_bus_idle_ns": 205272059,
+            "effective_MiB_s": 9.894315,
+            "full_ms": 219,
+            "high_ms": 0,
+            "idle_cesa_by_source_ns": {},
+            "idle_dma_runs": 2181,
+            "idle_dma_total_ns": 3970148,
+            "idle_during_dma_ns": {
+              "ethernet": 3970148
+            },
+            "longest_ns": 11282,
+            "other_device_wait_ns": 0,
+            "other_user_wait_ns": 0,
+            "queued_wall_ns": 151379,
+            "span_ns": 219194587,
+            "wait_by_client_server_ns": {
+              "ethernet": {
+                "ethernet": 151379
+              }
+            }
+          }
+        }
+      },
+      "cesa": {
+        "drained": {
+          "busy_by_user_ns": {
+            "cesa": 203143560,
+            "ethernet": 33430586,
+            "sata": 1152688990
+          },
+          "busy_ns": 1389263136,
+          "busy_percent": 3.268856,
+          "bytes": 372925010,
+          "bytes_by_user": {
+            "cesa": 54530848,
+            "ethernet": 8972082,
+            "sata": 309422080
+          },
+          "cesa_compute_ns": 436246784,
+          "cesa_queue_wait_ns": 66587818,
+          "contiguous_slots": {
+            "10": 131679,
+            "100": 10927,
+            "50": 23846
+          },
+          "cpu_and_bus_idle_ns": 40889925995,
+          "effective_MiB_s": 8.368215,
+          "full_ms": 42499,
+          "high_ms": 26,
+          "idle_cesa_by_source_ns": {
+            "rtorrent": 178745668,
+            "smb": 6600433
+          },
+          "idle_dma_runs": 6762,
+          "idle_dma_total_ns": 1345233474,
+          "idle_during_dma_ns": {
+            "cesa": 185346101,
+            "ethernet": 20649171,
+            "sata": 1139238202
+          },
+          "longest_ns": 976564,
+          "other_device_wait_ns": 58842505,
+          "other_user_wait_ns": 58842505,
+          "queued_wall_ns": 358624035,
+          "span_ns": 42499982911,
+          "wait_by_client_server_ns": {
+            "cesa": {
+              "ethernet": 50319,
+              "sata": 8902098
+            },
+            "ethernet": {
+              "cesa": 28230876,
+              "ethernet": 5934278,
+              "sata": 18970301
+            },
+            "sata": {
+              "cesa": 2661646,
+              "ethernet": 27265,
+              "sata": 319801199
+            }
+          }
+        },
+        "get": {
+          "post": {
+            "busy_by_user_ns": {
+              "cesa": 56160479,
+              "ethernet": 8481250,
+              "sata": 14648460
+            },
+            "busy_ns": 79290189,
+            "busy_percent": 33.910557,
+            "bytes": 21283728,
+            "bytes_by_user": {
+              "cesa": 15075440,
+              "ethernet": 2276128,
+              "sata": 3932160
+            },
+            "cesa_compute_ns": 120603520,
+            "cesa_queue_wait_ns": 33578313,
+            "contiguous_slots": {
+              "10": 5775,
+              "100": 462,
+              "50": 991
+            },
+            "cpu_and_bus_idle_ns": 102354720,
+            "effective_MiB_s": 86.808702,
+            "full_ms": 233,
+            "high_ms": 4,
+            "idle_cesa_by_source_ns": {
+              "rtorrent": 43912320,
+              "smb": 3543681
+            },
+            "idle_dma_runs": 1262,
+            "idle_dma_total_ns": 61451009,
+            "idle_during_dma_ns": {
+              "cesa": 47456001,
+              "ethernet": 2775228,
+              "sata": 11219780
+            },
+            "longest_ns": 732423,
+            "other_device_wait_ns": 29330571,
+            "other_user_wait_ns": 29330571,
+            "queued_wall_ns": 23042895,
+            "span_ns": 233821545,
+            "wait_by_client_server_ns": {
+              "cesa": {
+                "ethernet": 36523,
+                "sata": 6168000
+              },
+              "ethernet": {
+                "cesa": 14042866,
+                "ethernet": 3166182,
+                "sata": 7447737
+              },
+              "sata": {
+                "cesa": 1614498,
+                "ethernet": 20947,
+                "sata": 4953121
+              }
+            }
+          },
+          "pre": {
+            "busy_by_user_ns": {
+              "cesa": 54207351,
+              "ethernet": 8473808
+            },
+            "busy_ns": 62681159,
+            "busy_percent": 28.596125,
+            "bytes": 16825283,
+            "bytes_by_user": {
+              "cesa": 14551152,
+              "ethernet": 2274131
+            },
+            "cesa_compute_ns": 116200829,
+            "cesa_queue_wait_ns": 30497367,
+            "contiguous_slots": {
+              "10": 4452,
+              "100": 350,
+              "50": 747
+            },
+            "cpu_and_bus_idle_ns": 103749227,
+            "effective_MiB_s": 73.203634,
+            "full_ms": 219,
+            "high_ms": 0,
+            "idle_cesa_by_source_ns": {
+              "rtorrent": 42147144,
+              "smb": 3056752
+            },
+            "idle_dma_runs": 1223,
+            "idle_dma_total_ns": 47850292,
+            "idle_during_dma_ns": {
+              "cesa": 45203896,
+              "ethernet": 2646396
+            },
+            "longest_ns": 251782,
+            "other_device_wait_ns": 13909278,
+            "other_user_wait_ns": 13909278,
+            "queued_wall_ns": 10270266,
+            "span_ns": 219194587,
+            "wait_by_client_server_ns": {
+              "cesa": {
+                "ethernet": 12468
+              },
+              "ethernet": {
+                "cesa": 13896810,
+                "ethernet": 2731843
+              }
+            }
+          }
+        }
+      },
+      "cesa_rr": {
+        "drained": {
+          "busy_by_user_ns": {
+            "cesa": 203143560,
+            "ethernet": 33430586,
+            "sata": 1152688990
+          },
+          "busy_ns": 1389263136,
+          "busy_percent": 3.268856,
+          "bytes": 372925010,
+          "bytes_by_user": {
+            "cesa": 54530848,
+            "ethernet": 8972082,
+            "sata": 309422080
+          },
+          "cesa_compute_ns": 436246784,
+          "cesa_queue_wait_ns": 69487069,
+          "contiguous_slots": {
+            "10": 131375,
+            "100": 11260,
+            "50": 24420
+          },
+          "cpu_and_bus_idle_ns": 40890630384,
+          "effective_MiB_s": 8.368215,
+          "full_ms": 42499,
+          "high_ms": 18,
+          "idle_cesa_by_source_ns": {
+            "rtorrent": 176811738,
+            "smb": 6168421
+          },
+          "idle_dma_runs": 7125,
+          "idle_dma_total_ns": 1343315235,
+          "idle_during_dma_ns": {
+            "cesa": 182980159,
+            "ethernet": 22025127,
+            "sata": 1138309949
+          },
+          "longest_ns": 1029773,
+          "other_device_wait_ns": 45374616,
+          "other_user_wait_ns": 45374616,
+          "queued_wall_ns": 668294434,
+          "span_ns": 42499982911,
+          "wait_by_client_server_ns": {
+            "cesa": {
+              "ethernet": 2830200,
+              "sata": 9267620
+            },
+            "ethernet": {
+              "cesa": 14814660,
+              "ethernet": 5785297,
+              "sata": 7636903
+            },
+            "sata": {
+              "cesa": 9140672,
+              "ethernet": 1684561,
+              "sata": 643652970
+            }
+          }
+        },
+        "get": {
+          "post": {
+            "busy_by_user_ns": {
+              "cesa": 55916338,
+              "ethernet": 8481250,
+              "sata": 14648460
+            },
+            "busy_ns": 79046048,
+            "busy_percent": 33.806144,
+            "bytes": 21218192,
+            "bytes_by_user": {
+              "cesa": 15009904,
+              "ethernet": 2276128,
+              "sata": 3932160
+            },
+            "cesa_compute_ns": 120079232,
+            "cesa_queue_wait_ns": 34734276,
+            "contiguous_slots": {
+              "10": 5491,
+              "100": 401,
+              "50": 863
+            },
+            "cpu_and_bus_idle_ns": 104172428,
+            "effective_MiB_s": 86.541404,
+            "full_ms": 233,
+            "high_ms": 3,
+            "idle_cesa_by_source_ns": {
+              "rtorrent": 42693191,
+              "smb": 3172218
+            },
+            "idle_dma_runs": 1404,
+            "idle_dma_total_ns": 59220596,
+            "idle_during_dma_ns": {
+              "cesa": 45865409,
+              "ethernet": 3411967,
+              "sata": 9943220
+            },
+            "longest_ns": 1029773,
+            "other_device_wait_ns": 28943558,
+            "other_user_wait_ns": 28943558,
+            "queued_wall_ns": 23022746,
+            "span_ns": 233821545,
+            "wait_by_client_server_ns": {
+              "cesa": {
+                "ethernet": 1849481,
+                "sata": 5613720
+              },
+              "ethernet": {
+                "cesa": 9752166,
+                "ethernet": 3407195,
+                "sata": 5187475
+              },
+              "sata": {
+                "cesa": 5568664,
+                "ethernet": 972052,
+                "sata": 9961907
+              }
+            }
+          },
+          "pre": {
+            "busy_by_user_ns": {
+              "cesa": 54097936,
+              "ethernet": 8473807
+            },
+            "busy_ns": 62571743,
+            "busy_percent": 28.546208,
+            "bytes": 16795912,
+            "bytes_by_user": {
+              "cesa": 14521781,
+              "ethernet": 2274131
+            },
+            "cesa_compute_ns": 115884928,
+            "cesa_queue_wait_ns": 31809579,
+            "contiguous_slots": {
+              "10": 4331,
+              "100": 325,
+              "50": 692
+            },
+            "cpu_and_bus_idle_ns": 103679637,
+            "effective_MiB_s": 73.075846,
+            "full_ms": 219,
+            "high_ms": 0,
+            "idle_cesa_by_source_ns": {
+              "rtorrent": 41114536,
+              "smb": 2996203
+            },
+            "idle_dma_runs": 1417,
+            "idle_dma_total_ns": 47481192,
+            "idle_during_dma_ns": {
+              "cesa": 44110739,
+              "ethernet": 3370453
+            },
+            "longest_ns": 244972,
+            "other_device_wait_ns": 6002152,
+            "other_user_wait_ns": 6002152,
+            "queued_wall_ns": 5274789,
+            "span_ns": 219194587,
+            "wait_by_client_server_ns": {
+              "cesa": {
+                "ethernet": 971803
+              },
+              "ethernet": {
+                "cesa": 5030349,
+                "ethernet": 2352689
+              }
+            }
+          }
+        }
+      },
+      "software": {
+        "drained": {
+          "busy_by_user_ns": {
+            "ethernet": 33430586,
+            "sata": 1152688990,
+            "software": 203143560
+          },
+          "busy_ns": 1389263136,
+          "busy_percent": 3.268856,
+          "bytes": 372925010,
+          "bytes_by_user": {
+            "ethernet": 8972082,
+            "sata": 309422080,
+            "software": 54530848
+          },
+          "cesa_compute_ns": 0,
+          "cesa_queue_wait_ns": 0,
+          "contiguous_slots": {
+            "10": 111889,
+            "100": 9314,
+            "50": 20499
+          },
+          "cpu_and_bus_idle_ns": 40398329262,
+          "effective_MiB_s": 8.368215,
+          "full_ms": 42499,
+          "high_ms": 26,
+          "idle_cesa_by_source_ns": {},
+          "idle_dma_runs": 3876,
+          "idle_dma_total_ns": 1138693516,
+          "idle_during_dma_ns": {
+            "ethernet": 15226258,
+            "sata": 1123467258
+          },
+          "longest_ns": 976564,
+          "other_device_wait_ns": 18375113,
+          "other_user_wait_ns": 54474237,
+          "queued_wall_ns": 363996823,
+          "span_ns": 42499982911,
+          "wait_by_client_server_ns": {
+            "ethernet": {
+              "ethernet": 4582505,
+              "sata": 18350955,
+              "software": 23784219
+            },
+            "sata": {
+              "ethernet": 24158,
+              "sata": 320031794,
+              "software": 3754907
+            },
+            "software": {
+              "ethernet": 34868,
+              "sata": 8525130,
+              "software": 10421303
+            }
+          }
+        },
+        "get": {
+          "post": {
+            "busy_by_user_ns": {
+              "ethernet": 8481250,
+              "sata": 14648460,
+              "software": 45550744
+            },
+            "busy_ns": 68680454,
+            "busy_percent": 29.373022,
+            "bytes": 18435703,
+            "bytes_by_user": {
+              "ethernet": 2276128,
+              "sata": 3932160,
+              "software": 12227415
+            },
+            "cesa_compute_ns": 0,
+            "cesa_queue_wait_ns": 0,
+            "contiguous_slots": {
+              "10": 268,
+              "100": 21,
+              "50": 48
+            },
+            "cpu_and_bus_idle_ns": 0,
+            "effective_MiB_s": 75.192628,
+            "full_ms": 233,
+            "high_ms": 6,
+            "idle_cesa_by_source_ns": {},
+            "idle_dma_runs": 11,
+            "idle_dma_total_ns": 2728199,
+            "idle_during_dma_ns": {
+              "ethernet": 6000,
+              "sata": 2722199
+            },
+            "longest_ns": 479042,
+            "other_device_wait_ns": 6848601,
+            "other_user_wait_ns": 26398297,
+            "queued_wall_ns": 24440971,
+            "span_ns": 233821545,
+            "wait_by_client_server_ns": {
+              "ethernet": {
+                "ethernet": 2563116,
+                "sata": 6830761,
+                "software": 12732529
+              },
+              "sata": {
+                "ethernet": 17840,
+                "sata": 5096692,
+                "software": 2616037
+              },
+              "software": {
+                "ethernet": 26037,
+                "sata": 4175093,
+                "software": 5069924
+              }
+            }
+          },
+          "pre": {
+            "busy_by_user_ns": {
+              "ethernet": 8473808,
+              "software": 42733321
+            },
+            "busy_ns": 51207129,
+            "busy_percent": 23.361493,
+            "bytes": 13745251,
+            "bytes_by_user": {
+              "ethernet": 2274131,
+              "software": 11471120
+            },
+            "cesa_compute_ns": 0,
+            "cesa_queue_wait_ns": 0,
+            "contiguous_slots": {
+              "10": 0,
+              "100": 0,
+              "50": 0
+            },
+            "cpu_and_bus_idle_ns": 0,
+            "effective_MiB_s": 59.802995,
+            "full_ms": 219,
+            "high_ms": 0,
+            "idle_cesa_by_source_ns": {},
+            "idle_dma_runs": 2,
+            "idle_dma_total_ns": 7253,
+            "idle_during_dma_ns": {
+              "ethernet": 7253
+            },
+            "longest_ns": 5023,
+            "other_device_wait_ns": 0,
+            "other_user_wait_ns": 10243064,
+            "queued_wall_ns": 11938362,
+            "span_ns": 219194587,
+            "wait_by_client_server_ns": {
+              "ethernet": {
+                "ethernet": 1983136,
+                "software": 10234897
+              },
+              "software": {
+                "ethernet": 8167,
+                "software": 4761665
+              }
+            }
+          }
+        }
+      },
+      "software_rr": {
+        "drained": {
+          "busy_by_user_ns": {
+            "ethernet": 33430586,
+            "sata": 1152688990,
+            "software": 203143560
+          },
+          "busy_ns": 1389263136,
+          "busy_percent": 3.268856,
+          "bytes": 372925010,
+          "bytes_by_user": {
+            "ethernet": 8972082,
+            "sata": 309422080,
+            "software": 54530848
+          },
+          "cesa_compute_ns": 0,
+          "cesa_queue_wait_ns": 0,
+          "contiguous_slots": {
+            "10": 111947,
+            "100": 9667,
+            "50": 21102
+          },
+          "cpu_and_bus_idle_ns": 40388995414,
+          "effective_MiB_s": 8.368215,
+          "full_ms": 42499,
+          "high_ms": 18,
+          "idle_cesa_by_source_ns": {},
+          "idle_dma_runs": 4531,
+          "idle_dma_total_ns": 1141236275,
+          "idle_during_dma_ns": {
+            "ethernet": 16252930,
+            "sata": 1124983345
+          },
+          "longest_ns": 981228,
+          "other_device_wait_ns": 9366618,
+          "other_user_wait_ns": 44277849,
+          "queued_wall_ns": 679731978,
+          "span_ns": 42499982911,
+          "wait_by_client_server_ns": {
+            "ethernet": {
+              "ethernet": 3806363,
+              "sata": 7661577,
+              "software": 9864652
+            },
+            "sata": {
+              "ethernet": 1705041,
+              "sata": 644157670,
+              "software": 11649213
+            },
+            "software": {
+              "ethernet": 1857968,
+              "sata": 11539398,
+              "software": 15530979
+            }
+          }
+        },
+        "get": {
+          "post": {
+            "busy_by_user_ns": {
+              "ethernet": 8481250,
+              "sata": 14648460,
+              "software": 44442308
+            },
+            "busy_ns": 67572018,
+            "busy_percent": 28.89897,
+            "bytes": 18138160,
+            "bytes_by_user": {
+              "ethernet": 2276128,
+              "sata": 3932160,
+              "software": 11929872
+            },
+            "cesa_compute_ns": 0,
+            "cesa_queue_wait_ns": 0,
+            "contiguous_slots": {
+              "10": 306,
+              "100": 0,
+              "50": 0
+            },
+            "cpu_and_bus_idle_ns": 0,
+            "effective_MiB_s": 73.979057,
+            "full_ms": 233,
+            "high_ms": 5,
+            "idle_cesa_by_source_ns": {},
+            "idle_dma_runs": 238,
+            "idle_dma_total_ns": 3929631,
+            "idle_during_dma_ns": {
+              "ethernet": 401525,
+              "sata": 3528106
+            },
+            "longest_ns": 30518,
+            "other_device_wait_ns": 6211955,
+            "other_user_wait_ns": 22219934,
+            "queued_wall_ns": 25108198,
+            "span_ns": 233821545,
+            "wait_by_client_server_ns": {
+              "ethernet": {
+                "ethernet": 1936001,
+                "sata": 5219423,
+                "software": 3738362
+              },
+              "sata": {
+                "ethernet": 992532,
+                "sata": 10409925,
+                "software": 5819448
+              },
+              "software": {
+                "ethernet": 709041,
+                "sata": 5741128,
+                "software": 7900345
+              }
+            }
+          },
+          "pre": {
+            "busy_by_user_ns": {
+              "ethernet": 8473807,
+              "software": 41829393
+            },
+            "busy_ns": 50303200,
+            "busy_percent": 22.949107,
+            "bytes": 13502604,
+            "bytes_by_user": {
+              "ethernet": 2274131,
+              "software": 11228473
+            },
+            "cesa_compute_ns": 0,
+            "cesa_queue_wait_ns": 0,
+            "contiguous_slots": {
+              "10": 0,
+              "100": 0,
+              "50": 0
+            },
+            "cpu_and_bus_idle_ns": 0,
+            "effective_MiB_s": 58.747284,
+            "full_ms": 219,
+            "high_ms": 0,
+            "idle_cesa_by_source_ns": {},
+            "idle_dma_runs": 138,
+            "idle_dma_total_ns": 614831,
+            "idle_during_dma_ns": {
+              "ethernet": 614831
+            },
+            "longest_ns": 5865,
+            "other_device_wait_ns": 0,
+            "other_user_wait_ns": 7194097,
+            "queued_wall_ns": 12243849,
+            "span_ns": 219194587,
+            "wait_by_client_server_ns": {
+              "ethernet": {
+                "ethernet": 1844949,
+                "software": 6054012
+              },
+              "software": {
+                "ethernet": 1140085,
+                "software": 7620077
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "bandwidth_MiB_s": 256,
+  "fit_allowed": false,
+  "schema": "qk-dma-v1",
+  "source_kind": "simulated",
+  "xor": {
+    "physical_busy_ns": null,
+    "submitted_in_model": 0
+  }
+}

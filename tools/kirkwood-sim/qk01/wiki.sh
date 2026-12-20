@@ -8,7 +8,7 @@ mkdir "$out"
 for config in mkdocs mkdocs-offline; do
     site="$out/$config"
     "${PYTHON:-python3}" -B -m mkdocs build --strict -f "$wiki/$config.yml" -d "$site"
-    for lot in v1 rc8 net-v1 core-v1; do
+    for lot in v1 rc8 net-v1 core-v1 dma-v1; do
         "${PYTHON:-python3}" -B "$wiki/verify-evidence.py" "$site" qk01 "$lot"
     done
 done
