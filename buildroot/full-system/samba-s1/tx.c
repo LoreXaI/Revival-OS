@@ -61,7 +61,7 @@ struct cipher_pair {
 #ifdef OFFLINE_CHECKS
 struct faults {
     bool no_memory;
-    size_t short_send, short_receive;    /* 1-based operation number */
+    size_t fail_accept, short_send, short_receive;    /* 1-based operation number */
     void (*after)(struct tx *, size_t);
     void (*before_tag)(struct tx *);
     void *arg;
@@ -170,6 +170,10 @@ static bool afalg(struct tx *t, int fd, uint8_t *blocks, size_t bytes,
         memcpy(CMSG_DATA(h) + sizeof(size), iv, BLOCK);
     }
     ++t->stats.accepts;
+#ifdef OFFLINE_CHECKS
+    if (t->test && t->test->fail_accept == t->stats.accepts)
+        fd = -1;
+#endif
     int sock = accept4(fd, NULL, NULL, SOCK_CLOEXEC);
     bool ok = false;
     if (sock >= 0) {
@@ -392,8 +396,14 @@ static enum outcome seal(struct tx *t, const uint8_t *key, const uint8_t *nonce,
     struct cipher_pair p = {.cbc = -1, .ecb = -1};
     enum outcome result = DECLINE;
     if (start(t, &p, key)) {
-        result = ccm_mac(t, &p, w, nonce, aad) && ccm_stream(t, &p, w, nonce)
-                 ? SEALED : DISCARD;
+        if (ccm_mac(t, &p, w, nonce, aad) && ccm_stream(t, &p, w, nonce))
+            result = SEALED;
+        /* A failed first accept only gathered plaintext into scratch.
+         * Every attempted sendmsg, even a short one, rules out fallback. */
+        else if (t->stats.accepts == 1 && t->stats.sends == 0)
+            result = DECLINE;
+        else
+            result = DISCARD;
     }
     if (!finish(t, &p))
         result = DISCARD;
