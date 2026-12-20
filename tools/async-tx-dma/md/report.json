@@ -1,0 +1,666 @@
+{
+  "calibration": false,
+  "geometry_control_sha256": "9a3b40677cd166cebbe5cb02f73b2019c1c55a445853e5d236ed569c3eb99e8e",
+  "hardware_observed": false,
+  "identities": {
+    "dtb_sha256": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+    "file_sha256": "b0396ffaa1b9159fbc4fc4397f3ac418b83b9b2cd49c7125575c1fc73296b39a",
+    "raw_full_sha256": "29abda2344eca46493841a5817a33f8e912f26d3a50207f6e3195ef85eea3930",
+    "raw_partial_sha256": "ef732334141c2f93a06cfc3fbc9978e7e4ed68b7df236f425eeb9b60fc4b2c49",
+    "root_sha256": "65c00ffdad2cb00efa58563571c1eae24d9935d3dbcceafa3640c78368f345fc"
+  },
+  "profiles": {
+    "OFF": {
+      "build": {
+        "async-imports.txt": "18e1de074e77901018ccd41d9008ed0f10cb22a076a09fa2625c648665bddb55",
+        "kernel/.config": "376d84ea5a2cf333cfe17c264302354c62fff304a39e86e283a4e4e0e3a1cdd1",
+        "kernel/Module.symvers": "ea06935b7612212c143405f84abda3e63938e4482c97d4ac6e397d6a4a557f55",
+        "kernel/arch/arm/boot/zImage": "76c3f33785e7b465b86664c25ef52f55e159fa6bf19a1391f3db192daa20f73a",
+        "kernel/include/config/auto.conf": "9cd2ae6c0dbdae984095ca47ad2dfa829a1ae493f88694d3bc0e3eb028357f64",
+        "kernel/include/generated/autoconf.h": "468378c777edf96d7b3663ba813cb6be21ca1c40161b3fe3409023d1fbdfcd74",
+        "modroot/lib/modules/modules.sha256": "d73ca72334d6a52f0f8726ea4cc87faa09699561a1b5536aa53d2143ea08cbc2",
+        "modules.ext4": "9e695cb9445b158214e2b590ade243136b61a2436b1a127c00b813775d45dea5"
+      },
+      "cases": [
+        {
+          "case": "single-ext4",
+          "checks": 0,
+          "console_sha256": "fda3e904e39394b852710f7c423828d90735269d717c88ff0d1c66d6692f45e0",
+          "direct_read_sectors": {
+            "sdb3": 8192
+          },
+          "e2fsck": true,
+          "members": 1,
+          "metadata": null,
+          "reassembled_ro": false,
+          "replacements": 0,
+          "sha_checks": 5
+        },
+        {
+          "case": "raid1-pair",
+          "check_read_sectors": {
+            "sdb3": 62336,
+            "sdc3": 62336
+          },
+          "checks": 1,
+          "console_sha256": "bfc7fc1534051c0f907b3e9ff732d564844259ef96982f35acff92f48d5fa14d",
+          "direct_read_sectors": {
+            "sdb3": 8192,
+            "sdc3": 0
+          },
+          "e2fsck": true,
+          "members": 2,
+          "metadata": "1.0",
+          "reassembled_ro": true,
+          "replacements": 0,
+          "sha_checks": 5
+        },
+        {
+          "case": "raid0-2",
+          "checks": 0,
+          "console_sha256": "7dd687cedb2200da0e4db8f14fcd4a47e2ec173fbdddf7563595c786a5edb021",
+          "direct_read_sectors": {
+            "sdb3": 4096,
+            "sdc3": 4096
+          },
+          "e2fsck": true,
+          "members": 2,
+          "metadata": "1.2",
+          "reassembled_ro": true,
+          "replacements": 0,
+          "sha_checks": 5
+        },
+        {
+          "case": "raid0-3",
+          "checks": 0,
+          "console_sha256": "454d8be1ffb2c5219422b534ea0993d55f9e7007e3074c7e4feedf80af47ef34",
+          "direct_read_sectors": {
+            "sdb3": 2688,
+            "sdc3": 2814,
+            "sdd3": 2690
+          },
+          "e2fsck": true,
+          "members": 3,
+          "metadata": "1.2",
+          "reassembled_ro": true,
+          "replacements": 0,
+          "sha_checks": 5
+        },
+        {
+          "case": "raid0-4",
+          "checks": 0,
+          "console_sha256": "631dc66fa3fa7c7c02e2f7c2dab6d06aadada7f3dddff131f9e57c3ac6736ae2",
+          "direct_read_sectors": {
+            "sdb3": 2048,
+            "sdc3": 2048,
+            "sdd3": 2048,
+            "sde3": 2048
+          },
+          "e2fsck": true,
+          "members": 4,
+          "metadata": "1.2",
+          "reassembled_ro": true,
+          "replacements": 0,
+          "sha_checks": 5
+        },
+        {
+          "case": "raid1-2",
+          "check_read_sectors": {
+            "sdb3": 60416,
+            "sdc3": 60416
+          },
+          "checks": 1,
+          "console_sha256": "7002d8745812ccd2d8668b953b60f723726e91291378f63aeb22421cdbed784d",
+          "direct_read_sectors": {
+            "sdb3": 8192,
+            "sdc3": 0
+          },
+          "e2fsck": true,
+          "members": 2,
+          "metadata": "1.2",
+          "reassembled_ro": true,
+          "replacements": 0,
+          "sha_checks": 5
+        },
+        {
+          "case": "raid1-3",
+          "check_read_sectors": {
+            "sdb3": 60416,
+            "sdc3": 60416,
+            "sdd3": 60416
+          },
+          "checks": 1,
+          "console_sha256": "ba4aebb7a7393123d3fe7acd55c6c0eb42fa0151ba9fee41b5c16825d69b18d3",
+          "direct_read_sectors": {
+            "sdb3": 8192,
+            "sdc3": 0,
+            "sdd3": 0
+          },
+          "e2fsck": true,
+          "members": 3,
+          "metadata": "1.2",
+          "reassembled_ro": true,
+          "replacements": 0,
+          "sha_checks": 5
+        },
+        {
+          "case": "raid1-4",
+          "check_read_sectors": {
+            "sdb3": 60416,
+            "sdc3": 60416,
+            "sdd3": 60416,
+            "sde3": 60416
+          },
+          "checks": 1,
+          "console_sha256": "ad1a5c33d0ed33e6e359dfab6d7d31e25ff19a90b21255b008eed73e45db9d5a",
+          "direct_read_sectors": {
+            "sdb3": 8192,
+            "sdc3": 0,
+            "sdd3": 0,
+            "sde3": 0
+          },
+          "e2fsck": true,
+          "members": 4,
+          "metadata": "1.2",
+          "reassembled_ro": true,
+          "replacements": 0,
+          "sha_checks": 5
+        },
+        {
+          "case": "raid10-4",
+          "check_read_sectors": {
+            "sdb3": 60416,
+            "sdc3": 60416,
+            "sdd3": 60416,
+            "sde3": 60416
+          },
+          "checks": 1,
+          "console_sha256": "b533617bc456dd8c9e2938e604acf68254159cd0ce109a1febf0c92039238a3f",
+          "direct_read_sectors": {
+            "sdb3": 4096,
+            "sdc3": 0,
+            "sdd3": 4096,
+            "sde3": 0
+          },
+          "e2fsck": true,
+          "members": 4,
+          "metadata": "1.2",
+          "reassembled_ro": true,
+          "replacements": 0,
+          "sha_checks": 5
+        },
+        {
+          "case": "raid5-3",
+          "check_read_sectors": {
+            "sdb3": 60416,
+            "sdc3": 60416,
+            "sde3": 60416
+          },
+          "checks": 2,
+          "console_sha256": "e51028a09a12d0363506ca87616ded250622331da0882df33f4ca352ba46815b",
+          "direct_read_sectors": {
+            "sdb3": 2688,
+            "sdc3": 2814,
+            "sdd3": 2690
+          },
+          "e2fsck": true,
+          "members": 3,
+          "metadata": "1.2",
+          "reassembled_ro": true,
+          "replacement_write_sectors": {
+            "sde3": 60436
+          },
+          "replacements": 1,
+          "sha_checks": 6
+        },
+        {
+          "case": "raid5-4",
+          "check_read_sectors": {
+            "sdb3": 60416,
+            "sdc3": 60416,
+            "sdd3": 60416,
+            "sdf3": 60416
+          },
+          "checks": 2,
+          "console_sha256": "9a4e0aa8a54be2f73ed99767de55afdc3607fe06daf9cdfda5655dd53eee4c3c",
+          "direct_read_sectors": {
+            "sdb3": 2056,
+            "sdc3": 2112,
+            "sdd3": 2112,
+            "sde3": 2056
+          },
+          "e2fsck": true,
+          "members": 4,
+          "metadata": "1.2",
+          "reassembled_ro": true,
+          "replacement_write_sectors": {
+            "sdf3": 60436
+          },
+          "replacements": 1,
+          "sha_checks": 6
+        },
+        {
+          "case": "raid6-4",
+          "check_read_sectors": {
+            "sdb3": 60416,
+            "sdc3": 60416,
+            "sdf3": 60416,
+            "sdg3": 60416
+          },
+          "checks": 2,
+          "console_sha256": "03798cd8de0b11e5e8072796d91d30566a1ae398ae6fe011cad34df867128041",
+          "direct_read_sectors": {
+            "sdb3": 2048,
+            "sdc3": 2048,
+            "sdd3": 2048,
+            "sde3": 2048
+          },
+          "e2fsck": true,
+          "members": 4,
+          "metadata": "1.2",
+          "reassembled_ro": true,
+          "replacement_write_sectors": {
+            "sdf3": 60437,
+            "sdg3": 60436
+          },
+          "replacements": 2,
+          "sha_checks": 6
+        }
+      ],
+      "channel_imports": [],
+      "config_changes_from_guest": [
+        " DMADEVICES n -> y",
+        "+ALTERA_MSGDMA n",
+        "+AMBA_PL08X n",
+        "+AMD_QDMA n",
+        "+ASYNC_TX_DMA n",
+        "+DMADEVICES_DEBUG n",
+        "+DMATEST n",
+        "+DMA_ENGINE y",
+        "+DMA_OF y",
+        "+DW_AXI_DMAC n",
+        "+DW_DMAC n",
+        "+DW_DMAC_PCI n",
+        "+FSL_EDMA n",
+        "+FSL_QDMA n",
+        "+INTEL_IDMA64 n",
+        "+KS8842 n",
+        "+NBPFAXI_DMA n",
+        "+PL330_DMA n",
+        "+PLX_DMA n",
+        "+QCOM_HIDMA n",
+        "+QCOM_HIDMA_MGMT n",
+        "+SERIAL_8250_DMA y",
+        "+SF_PDMA n",
+        "+XILINX_DMA n",
+        "+XILINX_XDMA n",
+        "+XILINX_ZYNQMP_DPDMA n"
+      ],
+      "modules": {
+        "6.12.119-arm926-xor-lab/kernel/crypto/async_tx/async_memcpy.ko": "31d43a1e6343a1224d3c75a09c405682327950052d67cec1ba315eb8667da85f",
+        "6.12.119-arm926-xor-lab/kernel/crypto/async_tx/async_pq.ko": "7806a2a3a30f50f1d4acc7858732f618727326fe3dd8cff0928830993df0df1c",
+        "6.12.119-arm926-xor-lab/kernel/crypto/async_tx/async_raid6_recov.ko": "a6d91a10130f00d79e88a51357d57ed548f9f57ad9b2fd32f8286db156c0a8b4",
+        "6.12.119-arm926-xor-lab/kernel/crypto/async_tx/async_tx.ko": "20a914b9e63f61130af40913d3cd1ac07940865c5491aadb78fc244a4fe8963a",
+        "6.12.119-arm926-xor-lab/kernel/crypto/async_tx/async_xor.ko": "b2f6b4dac7c8946e93aaef5807161722f637377403d959220d685a0fba355a03",
+        "6.12.119-arm926-xor-lab/kernel/crypto/xor.ko": "cffb559e52edf5af8a6074b46c29ba82913d6c79c7799c2c495dfbf890ea1a0f",
+        "6.12.119-arm926-xor-lab/kernel/drivers/md/raid0.ko": "3d5509b8e1dfcb7863aff798182642af259344f67ccbdf42df4a8425ef722ad2",
+        "6.12.119-arm926-xor-lab/kernel/drivers/md/raid10.ko": "048a4fc4e6ea784be55c6aad0b5fd91deef572043878eaec0deead047612de4c",
+        "6.12.119-arm926-xor-lab/kernel/drivers/md/raid456.ko": "a7a0125e804e285feb3f8a65f588c2f14d50f8708d68f80f9dcea1b1ff855f24",
+        "6.12.119-arm926-xor-lab/kernel/lib/libcrc32c.ko": "45bb9ac9dc2423afee2ea2e0404e61217de9bcb3f78ade6fdf13014c1326676a",
+        "6.12.119-arm926-xor-lab/kernel/lib/raid6/raid6_pq.ko": "bcc7aa08106d5bd2581eba7b1203731e40911334e9f54ae027a8f8684285b97c"
+      },
+      "sizes": {
+        "dmaengine_sha256": "afb4f3ba3949a7e3e47e0f489034116f4e4a02fc61c3027bf6c6fd6eb195587d",
+        "registration_symbol_span_B": 1076,
+        "zImage_B": 3853800
+      }
+    },
+    "ON": {
+      "build": {
+        "async-imports.txt": "51fab0d90b3f6a7b4afc259ad8519ae48e593f9169ac5733fb96690ad06d5271",
+        "kernel/.config": "df1440688fe888bf3869542a636016a0b8bcb82abe9e11b7a1d054467b5e6683",
+        "kernel/Module.symvers": "ea06935b7612212c143405f84abda3e63938e4482c97d4ac6e397d6a4a557f55",
+        "kernel/arch/arm/boot/zImage": "0da13124bd130562c124e61a0b17176dbb680a0fd649a506d96e6678cfcfc9b4",
+        "kernel/include/config/auto.conf": "642f56e923494aa14c8d27c3fdec345a67c8dcd95274469ba6672a70364e2347",
+        "kernel/include/generated/autoconf.h": "40968ecf7e9650c415e4f364ee1b3f0d88679edefc39c93218fa9c4299ce4441",
+        "modroot/lib/modules/modules.sha256": "e35f3552cc3b8cea6fb3216f143e56b33c2076b0bfb33a4c6b16073da1072d92",
+        "modules.ext4": "d8a057bf5d935b59d0c2e216992add06a5ac9c7ceb4311f44f6459bca4010e1f"
+      },
+      "cases": [
+        {
+          "case": "single-ext4",
+          "checks": 0,
+          "console_sha256": "7a7f2bdc775e74a9f086e7fe0d7efe8becdfe47fda81ec11b6a09c8557cd7475",
+          "direct_read_sectors": {
+            "sdb3": 8192
+          },
+          "e2fsck": true,
+          "members": 1,
+          "metadata": null,
+          "reassembled_ro": false,
+          "replacements": 0,
+          "sha_checks": 5
+        },
+        {
+          "case": "raid1-pair",
+          "check_read_sectors": {
+            "sdb3": 62336,
+            "sdc3": 62336
+          },
+          "checks": 1,
+          "console_sha256": "14653289a25b1667331a78cbadd27051cdc7b8645b14e01719340063a12e0185",
+          "direct_read_sectors": {
+            "sdb3": 8192,
+            "sdc3": 0
+          },
+          "e2fsck": true,
+          "members": 2,
+          "metadata": "1.0",
+          "reassembled_ro": true,
+          "replacements": 0,
+          "sha_checks": 5
+        },
+        {
+          "case": "raid0-2",
+          "checks": 0,
+          "console_sha256": "bf260deff5ffcc5efd4aa8e8d12cc3458c57507eb41e7b2dea78e797f29817b4",
+          "direct_read_sectors": {
+            "sdb3": 4096,
+            "sdc3": 4096
+          },
+          "e2fsck": true,
+          "members": 2,
+          "metadata": "1.2",
+          "reassembled_ro": true,
+          "replacements": 0,
+          "sha_checks": 5
+        },
+        {
+          "case": "raid0-3",
+          "checks": 0,
+          "console_sha256": "640954643f93f6bcc51a41ec4c067e08eb7c4e3504688c42827189c65a855f0f",
+          "direct_read_sectors": {
+            "sdb3": 2688,
+            "sdc3": 2814,
+            "sdd3": 2690
+          },
+          "e2fsck": true,
+          "members": 3,
+          "metadata": "1.2",
+          "reassembled_ro": true,
+          "replacements": 0,
+          "sha_checks": 5
+        },
+        {
+          "case": "raid0-4",
+          "checks": 0,
+          "console_sha256": "0f419ad0442ca34b980b7f6e1ef3ea2b5115f68799bb1021adabf5e77cf2aca0",
+          "direct_read_sectors": {
+            "sdb3": 2048,
+            "sdc3": 2048,
+            "sdd3": 2048,
+            "sde3": 2048
+          },
+          "e2fsck": true,
+          "members": 4,
+          "metadata": "1.2",
+          "reassembled_ro": true,
+          "replacements": 0,
+          "sha_checks": 5
+        },
+        {
+          "case": "raid1-2",
+          "check_read_sectors": {
+            "sdb3": 60416,
+            "sdc3": 60416
+          },
+          "checks": 1,
+          "console_sha256": "f7936a91f70dddf716229d4d92d9c9ed7ab4076c7b83555357e224c835ca3d6a",
+          "direct_read_sectors": {
+            "sdb3": 8192,
+            "sdc3": 0
+          },
+          "e2fsck": true,
+          "members": 2,
+          "metadata": "1.2",
+          "reassembled_ro": true,
+          "replacements": 0,
+          "sha_checks": 5
+        },
+        {
+          "case": "raid1-3",
+          "check_read_sectors": {
+            "sdb3": 60416,
+            "sdc3": 60416,
+            "sdd3": 60416
+          },
+          "checks": 1,
+          "console_sha256": "d3c15f9bdeaab9b8eac2b8e45d6810749256ba4ab020f90a427125d33e4f8068",
+          "direct_read_sectors": {
+            "sdb3": 8192,
+            "sdc3": 0,
+            "sdd3": 0
+          },
+          "e2fsck": true,
+          "members": 3,
+          "metadata": "1.2",
+          "reassembled_ro": true,
+          "replacements": 0,
+          "sha_checks": 5
+        },
+        {
+          "case": "raid1-4",
+          "check_read_sectors": {
+            "sdb3": 60416,
+            "sdc3": 60416,
+            "sdd3": 60416,
+            "sde3": 60416
+          },
+          "checks": 1,
+          "console_sha256": "e147f5bcf79c9d6401348d9499ecac87ba881f727ee797b5d15532b7a2f8586e",
+          "direct_read_sectors": {
+            "sdb3": 8192,
+            "sdc3": 0,
+            "sdd3": 0,
+            "sde3": 0
+          },
+          "e2fsck": true,
+          "members": 4,
+          "metadata": "1.2",
+          "reassembled_ro": true,
+          "replacements": 0,
+          "sha_checks": 5
+        },
+        {
+          "case": "raid10-4",
+          "check_read_sectors": {
+            "sdb3": 60416,
+            "sdc3": 60416,
+            "sdd3": 60416,
+            "sde3": 60416
+          },
+          "checks": 1,
+          "console_sha256": "58cbc5cca5651b2e0a01af21ae5a4864bbeabdb88fcb730e38f0f53791da2a45",
+          "direct_read_sectors": {
+            "sdb3": 4096,
+            "sdc3": 0,
+            "sdd3": 4096,
+            "sde3": 0
+          },
+          "e2fsck": true,
+          "members": 4,
+          "metadata": "1.2",
+          "reassembled_ro": true,
+          "replacements": 0,
+          "sha_checks": 5
+        },
+        {
+          "case": "raid5-3",
+          "check_read_sectors": {
+            "sdb3": 60416,
+            "sdc3": 60416,
+            "sde3": 60416
+          },
+          "checks": 2,
+          "console_sha256": "5c8641be69ea54119a73872981f157469bea59aa3903cf6c2ed7bf37749ee692",
+          "direct_read_sectors": {
+            "sdb3": 2744,
+            "sdc3": 2814,
+            "sdd3": 2698
+          },
+          "e2fsck": true,
+          "members": 3,
+          "metadata": "1.2",
+          "reassembled_ro": true,
+          "replacement_write_sectors": {
+            "sde3": 60436
+          },
+          "replacements": 1,
+          "sha_checks": 6
+        },
+        {
+          "case": "raid5-4",
+          "check_read_sectors": {
+            "sdb3": 60416,
+            "sdc3": 60416,
+            "sdd3": 60416,
+            "sdf3": 60416
+          },
+          "checks": 2,
+          "console_sha256": "75e1242e9523d7afb6f740123622064a5efab85c8cd053fe099bb308a00daa6b",
+          "direct_read_sectors": {
+            "sdb3": 2128,
+            "sdc3": 2240,
+            "sdd3": 2112,
+            "sde3": 2056
+          },
+          "e2fsck": true,
+          "members": 4,
+          "metadata": "1.2",
+          "reassembled_ro": true,
+          "replacement_write_sectors": {
+            "sdf3": 60436
+          },
+          "replacements": 1,
+          "sha_checks": 6
+        },
+        {
+          "case": "raid6-4",
+          "check_read_sectors": {
+            "sdb3": 60416,
+            "sdc3": 60416,
+            "sdf3": 60416,
+            "sdg3": 60416
+          },
+          "checks": 2,
+          "console_sha256": "bbe96540a26928d2bb76bb5836293aa8b2986069bf5e53aac66a80e42f0ad3a5",
+          "direct_read_sectors": {
+            "sdb3": 2048,
+            "sdc3": 2048,
+            "sdd3": 2048,
+            "sde3": 2048
+          },
+          "e2fsck": true,
+          "members": 4,
+          "metadata": "1.2",
+          "reassembled_ro": true,
+          "replacement_write_sectors": {
+            "sdf3": 60437,
+            "sdg3": 60436
+          },
+          "replacements": 2,
+          "sha_checks": 6
+        }
+      ],
+      "channel_imports": [
+        "dma_find_channel",
+        "dmaengine_get",
+        "dmaengine_put"
+      ],
+      "config_changes_from_guest": [
+        " DMADEVICES n -> y",
+        "+ALTERA_MSGDMA n",
+        "+AMBA_PL08X n",
+        "+AMD_QDMA n",
+        "+ASYNC_TX_DMA y",
+        "+DMADEVICES_DEBUG n",
+        "+DMATEST n",
+        "+DMA_ENGINE y",
+        "+DMA_OF y",
+        "+DW_AXI_DMAC n",
+        "+DW_DMAC n",
+        "+DW_DMAC_PCI n",
+        "+FSL_EDMA n",
+        "+FSL_QDMA n",
+        "+INTEL_IDMA64 n",
+        "+KS8842 n",
+        "+NBPFAXI_DMA n",
+        "+PL330_DMA n",
+        "+PLX_DMA n",
+        "+QCOM_HIDMA n",
+        "+QCOM_HIDMA_MGMT n",
+        "+SERIAL_8250_DMA y",
+        "+SF_PDMA n",
+        "+XILINX_DMA n",
+        "+XILINX_XDMA n",
+        "+XILINX_ZYNQMP_DPDMA n"
+      ],
+      "modules": {
+        "6.12.119-arm926-xor-lab/kernel/crypto/async_tx/async_memcpy.ko": "31d43a1e6343a1224d3c75a09c405682327950052d67cec1ba315eb8667da85f",
+        "6.12.119-arm926-xor-lab/kernel/crypto/async_tx/async_pq.ko": "7806a2a3a30f50f1d4acc7858732f618727326fe3dd8cff0928830993df0df1c",
+        "6.12.119-arm926-xor-lab/kernel/crypto/async_tx/async_raid6_recov.ko": "20817490fb4219e1dd324c7e08f3ba25857f4d2c3d4c90fcbd98711f472e23b6",
+        "6.12.119-arm926-xor-lab/kernel/crypto/async_tx/async_tx.ko": "384216c40b0a9dc7d36d093b0144eb03eb8027661a168ffa3cc4f6bb4b5da91a",
+        "6.12.119-arm926-xor-lab/kernel/crypto/async_tx/async_xor.ko": "b2f6b4dac7c8946e93aaef5807161722f637377403d959220d685a0fba355a03",
+        "6.12.119-arm926-xor-lab/kernel/crypto/xor.ko": "cffb559e52edf5af8a6074b46c29ba82913d6c79c7799c2c495dfbf890ea1a0f",
+        "6.12.119-arm926-xor-lab/kernel/drivers/md/raid0.ko": "3d5509b8e1dfcb7863aff798182642af259344f67ccbdf42df4a8425ef722ad2",
+        "6.12.119-arm926-xor-lab/kernel/drivers/md/raid10.ko": "048a4fc4e6ea784be55c6aad0b5fd91deef572043878eaec0deead047612de4c",
+        "6.12.119-arm926-xor-lab/kernel/drivers/md/raid456.ko": "a7a0125e804e285feb3f8a65f588c2f14d50f8708d68f80f9dcea1b1ff855f24",
+        "6.12.119-arm926-xor-lab/kernel/lib/libcrc32c.ko": "45bb9ac9dc2423afee2ea2e0404e61217de9bcb3f78ade6fdf13014c1326676a",
+        "6.12.119-arm926-xor-lab/kernel/lib/raid6/raid6_pq.ko": "bcc7aa08106d5bd2581eba7b1203731e40911334e9f54ae027a8f8684285b97c"
+      },
+      "sizes": {
+        "dmaengine_sha256": "003536c6a9b84efdacaeb0beb2a78cee9ea4f6f579e05122e93aa92e69fa5dfc",
+        "registration_symbol_span_B": 1088,
+        "zImage_B": 3853848
+      }
+    }
+  },
+  "rescue": {
+    "console.log": "ab49d1baaeb544f5457bd7685bcdc4c82e51e831cb91621ddb8cee60e88299f7",
+    "rescue-r4.patch": "db59ed217513b32356c3adfcfdfcd911000fce9e04658870bff26339b3d4fda7",
+    "rescue-r4.py": "48421c6dc45c928bdb32287a79b1c687d1e6f6ea5947a44caeb746ddfb510ef2",
+    "stock-verdict.log": "1c448ced52cfb0d0e17292eaa7eae64bd352e74a8d9baa319510c7e47fb22624",
+    "stock.log": "30dac18b0a6bec6d191071ddb468f5b4fc003497fa1592b42c7edacd82771201",
+    "test-usb-release-rescue-qemu.py": "3477c020b3a375076084041d998a6aa62b3d3459d37197938dbb914093a450ed",
+    "usb-release-rescue.arm": "ebf4db61980b68f8601762d7306e0ff69ef99c2ad8f1a40aa5f860037a06c758",
+    "verdict.log": "8423a7aa1b61eb8dec122590e3bde87314c2322558fab7a8a4408a288f7e360d",
+    "zImage": "4e87cb81859f48581c16f26da2f5654c82ee847c09e88e6bcf1d925ff9617f2d"
+  },
+  "schema": "xor-guest-v1",
+  "scope": "ARM926 VersatilePB software path, DMA class empty, 24 independent boots",
+  "scripts": {
+    "build.sh": "8820f6f41b522510ec83c901a89af2e0c0a85809cd02beb9c0f7d8b05a65f34b",
+    "excerpt.py": "ef966383c800651274f31e5b849ad09b029907bf9266ab54bdc63bea3f6bd351",
+    "matrix.py": "6641c3b079710cdd9fe0df0d31ed6e805acf37e2a7bf57211921f7df62373c44",
+    "rescue-r4.patch": "db59ed217513b32356c3adfcfdfcd911000fce9e04658870bff26339b3d4fda7",
+    "rescue.sh": "abbd8ccebe34ec4c6b80542f2cc887ee49395aa777b330707d7d36ce2fe5898b",
+    "summary.py": "eaf452853756df6889ef688843f6fa139ec7b2c79b38bc9471b0d825a7369db2"
+  },
+  "sources": {
+    "crypto/async_tx/async_memcpy.c": "da0cdd5f2dbe571e3d4b0966f58aa545cd6e91bdfdaabda78d9cee0bbd477cd8",
+    "crypto/async_tx/async_pq.c": "65e4dcd7707e55fb31b350328f2981825c7bc60079b53cb42be34b3974c07a76",
+    "crypto/async_tx/async_raid6_recov.c": "a02b7f259d33f953291e3b0fd9ad245853677345974ca53d00188a08eb511288",
+    "crypto/async_tx/async_tx.c": "c7183e3eb68cacb3dfdf820794385dcb2c5f23d49b17d92df04f4b7dcc1d033e",
+    "crypto/async_tx/async_xor.c": "76a65cdf45ff1f337d0dd88582f151b551aff275fc8d1ccbec7134409ec4ab0d",
+    "crypto/async_tx/raid6test.c": "4794f232c1af2035bf4d5ac90596084746f1e905f732903aab08f04040d0d950",
+    "drivers/dma/Kconfig": "54691218d4dcaf357f2daaa388035dd632d4ebf5d40410c650cc4fa29d3683d5",
+    "drivers/dma/dmaengine.c": "75c36220acddc2884ad1b19c01c7f3716004c3857a4a19cf03e817ccc3acd978",
+    "drivers/md/md.c": "a35c725362a78ab10d8df88ec8b8823107c49895931f9a8905f97bde1112ced1",
+    "drivers/md/raid5.c": "095aa34a89d5d408ba17aa8b86b627e3791b868ff331a43534955d2ad1353a5a",
+    "include/linux/dmaengine.h": "db97da63a81931e2d9f34adf9f7c01f1fd1f910e13be4e333b4d78f32dd494d3"
+  },
+  "tools": {
+    ".config": "da0aea5b6e0b6d62968af93788c2bab469319255c1dbda427b79514bf7f0c019",
+    "arm-linux-gcc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00"
+  }
+}
