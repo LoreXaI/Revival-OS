@@ -477,6 +477,9 @@ static bool identity_collisions(FILE *fp,enum file_kind kind,const struct accoun
             for (size_t i=0;i<db->groups;i++)
                 if (!strcasecmp(row->gr_name,db->group[i].name) || row->gr_gid==db->group[i].gid)
                     return false;
+            for (unsigned i=0;i<db->issued;i++)
+                if (!strcasecmp(row->gr_name,db->reserved[i]) || row->gr_gid==LAST_LEGACY_GID+1+i)
+                    return false;
         } else {
             struct spwd *row=fgetspent(fp);
             if (!row) break;

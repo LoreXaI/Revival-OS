@@ -183,11 +183,31 @@ static void test_limits(void)
     json_decref(value);
 }
 
+static void test_extended_ids(void)
+{
+    struct share_policy policy;
+    writers[0]="bob";
+    for (int id=3116; id<=3356; id++) {
+        char row[192];
+        snprintf(row, sizeof(row),
+            "[{\"name\":\"Test\",\"directory\":\"Test\",\"groups\":["
+            "{\"name\":\"editors\",\"gid\":%d,\"permission\":\"read\"}]}]", id);
+        json_auto_t *value=record(row);
+        assert(share_policy_parse(value, "data", &policy) == (id<=3355));
+        if (id>3355) continue;
+        writers_gid=id;
+        assert(share_policy_permission(&policy.shares[0], "bob")==SHARE_READ);
+        writers_gid=3102;
+        assert(share_policy_permission(&policy.shares[0], "bob")==SHARE_NONE);
+    }
+}
+
 int main(void)
 {
     test_grants();
     test_invalid_policy();
     test_limits();
+    test_extended_ids();
     puts("PASS Samba share policy validation, POSIX group grants and revocation");
     return 0;
 }

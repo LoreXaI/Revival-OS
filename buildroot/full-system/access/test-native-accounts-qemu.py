@@ -32,7 +32,7 @@ def stage(args, work):
         subprocess.run(["cp", "--reflink=auto", "--sparse=always", original, copy], check=True)
     files = [(item, "/" + item.relative_to(args.overlay).as_posix())
              for item in args.overlay.rglob("*") if item.is_file()]
-    if getattr(args, "cc", None):
+    if getattr(args, "cc", None) and not getattr(args, "saturated_groups", False):
         probe = work / "namespace-probe"
         source = """
 #define _GNU_SOURCE
@@ -112,6 +112,135 @@ def start_guest(args, disk, dtb, log):
     return guest
 
 
+def saturated_groups(args, disk, dtb, log):
+    """Reopen a legacy registry at its historical limit on a private state disk."""
+    access = "/usr/sbin/revival-access"
+    active = [{"name": "revival-admin", "gid": 3100, "members": ["admin"]},
+              {"name": "archive", "gid": 3101, "members": ["alice"]}]
+    rules = [{"name": "archive", "gid": 3101, "permission": "read"}]
+    new_root = disk.with_name("root.ext4")
+    release = runpy.run_path(str(HERE.parent / "test-release-qemu.py"))
+
+    def switch(root):
+        # Replace only p1 of the disposable test disk. Boot the other root
+        # against exactly the same state, without migrating the test data.
+        assert root.stat().st_size == 128 * 1024**2
+        subprocess.run(["dd", f"if={root}", f"of={disk}", "bs=1M", "seek=1",
+                        "conv=notrunc", "status=none"], check=True)
+        release["check_root"](root, disk)
+
+    def fingerprint(guest, relative):
+        text = shell(guest, f"sha256sum {STATE}/{relative}")
+        return next(line.split()[0] for line in text.splitlines() if line.endswith("/" + relative))
+
+    def shares(guest, update=None):
+        if update is None:
+            command = f"{access} shares-get"
+        else:
+            request = {"shares": [], "primary_groups": update, "revision": shares(guest)["revision"]}
+            command = f"printf '%s' {shlex.quote(json.dumps(request))} | {access} shares-set"
+        output = shell(guest, command)
+        return json.loads(next(line for line in output.splitlines() if line.startswith("{")))
+
+    def reboot(guest):
+        shell(guest, f"sync && umount {STATE}")
+        guest.sendline("reboot -f")
+        guest.expect(pexpect.EOF, timeout=15)
+
+    switch(args.legacy_root)
+    first = start_guest(args, disk, dtb, log)
+    try:
+        valid_boot(first)
+        shell(first, f"{ACCOUNTS} --initial-web-admin")
+        change(first, "account-create", name="alice")
+        change(first, "group-create", name="archive")
+        change(first, "group-members", name="archive", members=["alice"])
+        users = observed(first)["users"]
+        shell(first, f"umask 077; mkdir -p {STATE}/samba")
+        assert shares(first, rules)["primary_groups"] == rules
+        # Seed the old on-disk format before a cold boot. Only this fixture
+        # step writes the registry directly, never the post-upgrade changes.
+        shell(first, "i=3102 && while [ $i -le 3115 ]; do "
+              f"echo old$i:!:$i: >>{STATE}/accounts/group || break; i=$((i+1)); done; test $i = 3116")
+        baseline = fingerprint(first, "accounts/group")
+        reboot(first)
+    finally:
+        first.close(force=True)
+
+    switch(new_root)
+    second = start_guest(args, disk, dtb, log)
+    try:
+        valid_boot(second)
+        original = observed(second)
+        assert original["groups"] == active and original["users"] == users and original["published"]
+        assert shares(second)["primary_groups"] == rules
+        shell(second, f"test $(wc -l <{STATE}/accounts/group) = 16 && ! grep '^old' /etc/group")
+        change(second, "group-create", name="fresh")
+        change(second, "group-members", name="fresh", members=["alice"])
+        extra = {"name": "fresh", "gid": 3116}
+        assert observed(second)["groups"] == active + [{**extra, "members": ["alice"]}]
+        shell(second, "grep -qx 'fresh:x:3116:alice' /etc/group && id -Gn alice | grep -qw fresh")
+        extended = rules + [{**extra, "permission": "write"}]
+        assert shares(second, extended)["primary_groups"] == extended
+        assert shares(second, rules)["primary_groups"] == rules
+        change(second, "group-remove", name="fresh")
+        state = observed(second)
+        assert state["groups"] == active and state["users"] == users and state["published"]
+        assert fingerprint(second, "accounts/group") == baseline
+        shell(second, f"! grep '^fresh:' /etc/group && grep -qx '3116:fresh' {STATE}/group-ids")
+        reservations = fingerprint(second, "group-ids")
+        reboot(second)
+        print("PASS 2 live + 14 retired groups, GID 3116 publication, share policy and removal")
+    finally:
+        second.close(force=True)
+
+    switch(args.legacy_root)
+    legacy = start_guest(args, disk, dtb, log)
+    try:
+        valid_boot(legacy)
+        projection = observed(legacy)
+        assert projection["groups"] == active and projection["users"] == users and projection["published"]
+        assert fingerprint(legacy, "accounts/group") == baseline and shares(legacy)["primary_groups"] == rules
+        shell(legacy, f"{ACCOUNTS} --published-admin && "
+              "id -Gn admin | grep -qw revival-admin && id -Gn alice | grep -qw archive")
+        assert change(legacy, "group-create", name="testfull", expected=3)["error"] == "group_limit"
+        # A legacy account change replaces accounts/ as a unit.
+        change(legacy, "account-create", name="bob")
+        change(legacy, "account-remove", name="bob")
+        projected = observed(legacy)
+        assert projected["users"] == users and projected["groups"] == active
+        assert projected["revision"] != state["revision"] and projected["published"]
+        assert fingerprint(legacy, "accounts/group") == baseline
+        assert fingerprint(legacy, "group-ids") == reservations
+        reboot(legacy)
+        print("PASS original p1 still publishes the same users, groups and primary grant after retirement")
+    finally:
+        legacy.close(force=True)
+
+    switch(new_root)
+    third = start_guest(args, disk, dtb, log)
+    try:
+        valid_boot(third)
+        assert observed(third) == projected
+        for name in ("fresh", "old3115"):
+            assert change(third, "group-create", name=name, expected=3)["error"] == "identity_conflict"
+        assert change(third, "group-members", name="revival-admin", members=[], expected=3)["error"] == "last_admin"
+        assert published(third) == projected["revision"]
+        change(third, "group-create", name="another")
+        after = observed(third)
+        assert after["groups"] == active + [{"name": "another", "gid": 3117, "members": []}]
+        assert after["users"] == users and after["published"]
+        assert shares(third)["primary_groups"] == rules
+        shell(third, f"{ACCOUNTS} --published-admin && grep -qx '3116:fresh' {STATE}/group-ids && "
+              f"grep -qx '3117:another' {STATE}/group-ids && "
+              "grep -qx 'another:x:3117:' /etc/group && ! grep '^fresh:' /etc/group && "
+              "id -Gn admin | grep -qw revival-admin && id -Gn alice | grep -qw archive")
+        reboot(third)
+        print("PASS restart preserves users, last administrator and policy, GID 3117 allocated without reuse")
+    finally:
+        third.close(force=True)
+
+
 def test(args, work):
     base = digest(args.disk)
     disk = stage(args, work)
@@ -121,6 +250,10 @@ def test(args, work):
     tree = tree.replace("\tchosen {", f"\tchosen {{\n\t\trng-seed = [{os.urandom(64).hex(' ')}];")
     subprocess.run([args.dtc, "-q", "-I", "dts", "-O", "dtb", "-o", dtb, "-"], input=tree, text=True, check=True)
     with args.log.open("w") as log:
+        if args.saturated_groups:
+            saturated_groups(args, disk, dtb, log)
+            assert digest(args.disk) == base
+            return
         first = start_guest(args, disk, dtb, log)
         try:
             valid_boot(first)
@@ -235,5 +368,10 @@ if __name__ == "__main__":
     for option in ("qemu", "kernel", "dtb", "dtc", "root", "disk", "overlay", "log"):
         parser.add_argument(f"--{option}", required=True, type=lambda p: Path(p).absolute())
     parser.add_argument("--cc", type=lambda p: Path(p).absolute(), required=True)
+    parser.add_argument("--saturated-groups", action="store_true", help="exercise the legacy 16-row boundary")
+    parser.add_argument("--legacy-root", type=Path, help="128 MiB p1 for the group rollback test")
+    args = parser.parse_args()
+    if args.saturated_groups != bool(args.legacy_root):
+        parser.error("--saturated-groups and --legacy-root must be supplied together")
     with tempfile.TemporaryDirectory(prefix="revival-native-accounts-") as temporary:
-        test(parser.parse_args(), Path(temporary))
+        test(args, Path(temporary))
