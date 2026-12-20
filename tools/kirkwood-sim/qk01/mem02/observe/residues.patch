@@ -1,0 +1,32 @@
+--- a/tx.h
++++ b/tx.h
+@@ -19,2 +19,3 @@
+ struct counters {
++    size_t src64, dst64, full, varying;
+     size_t cbc, ecb, cbc_bytes, ecb_bytes, largest, gathered, xored;
+--- a/tx.c
++++ b/tx.c
+@@ -261,2 +261,12 @@
+         if (gather) {
++            if (k == BATCH) {
++                size_t src = (uintptr_t)data % 64;
++                size_t dst = (uintptr_t)b % 64;
++                struct counters *s = &t->stats;
++                if (s->full && (src != s->src64 || dst != s->dst64))
++                    s->varying = 1;
++                s->src64 = src;
++                s->dst64 = dst;
++                s->full++;
++            }
+             memcpy(b, data, k);
+--- a/bridge.c
++++ b/bridge.c
+@@ -125,5 +125,6 @@
+     int len = snprintf(line, sizeof(line),
+-                       "%s,%zu,%d,%zu,%zu,%zu,%zu,%zu,%zu,%zu,%zu\n",
++                       "%s,%zu,%d,%zu,%zu,%zu,%zu,%zu,%zu,%zu,%zu,%zu,%zu,%zu,%zu\n",
+                        route, n, rc, s->cbc, s->ecb, s->cbc_bytes, s->ecb_bytes,
+-                       s->largest, s->gathered, s->xored, s->wipe);
++                       s->largest, s->gathered, s->xored, s->wipe,
++                       s->src64, s->dst64, s->full, s->varying);
+     if (len <= 0 || (size_t)len >= sizeof(line) || fstat(fd, &st) ||

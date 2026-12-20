@@ -34,21 +34,21 @@ def check(valid, error):
         raise ValueError(error)
 
 
-def validate(step, row):
+def validate(step, row, *, offsets=OFFSETS, replicas=REPLICAS):
     """Check a single observation against the trusted argument vector."""
     check(type(row) is dict and row.keys() == FIELDS, "cache probe fields")
     check(row["schema"] == "qk-cache-v1" and row["verified"] is True, "cache probe failed")
     check(all(type(row[k]) is int and 0 <= row[k] < 2**64 for k in INTEGERS), "counter")
     size, replica, op = row["size_B"], row["replica"], row["operation"]
     src, dst = row["src_offset"], row["dst_offset"]
-    check(replica in REPLICAS and row["seed"] == replica, "replica")
+    check(replica in replicas and row["seed"] == replica, "replica")
     if op == "chase":
         check(size in {k * 1024 for k in CHASE_KIB} and src == dst == 0, "chain geometry")
         argv = [op, str(size // 1024), str(replica)]
         span, stride, count = size, 32, MIB
         useful = traffic = count * 4
     else:
-        check(op == "copy" and size in COPY_B and (src, dst) in OFFSETS, "copy geometry")
+        check(op == "copy" and size in COPY_B and (src, dst) in offsets, "copy geometry")
         argv = [op, str(size), str(src), str(dst), str(replica)]
         span, stride, count = 4 * MIB, (size + 63) // 64 * 64, (8 * MIB + size - 1) // size
         useful = count * size
