@@ -34,3 +34,7 @@ Per ogni famiglia 14 turni con jitter uniforme intero 0–39.999 ns e quota di p
 | ingress-wave | 1514 | 64 / 4 | 1250 | ingresso a onde con tetto ridotto di pagine |
 
 Il fondo TX costa 300 ns per descrittore più 1.400 ns di lavoro comune. Il disturbo SATA nei tre casi concorrenti vale 17,5 µs ogni tre turni. La latenza include una fase di attesa nominale 250–254 µs più serializzazione dei poll. Riarmo, IRQ e produttore sono condizioni imposte. Nessuna emulazione elettrica. Con 14 poll la scelta nearest rank fa coincidere p95, p99 e massimo. Le differenze di copertura vanno lette prima delle medie. Il bilancio di RAM è una stima per coda e non rappresenta la RAM totale del NAS.
+
+## Consegna finale SIM-06
+
+Tutti i 12 manifest dei [pacchetti di B](https://github.com/LoreXaI/Revival-OS/tree/f5d0fb125865539cc2de4867d8305f29dbcf39e2/tools/smb-datapath/qualification-8m/sim06) sono stati confrontati con la revisione finale, mantenendo i primi riferimenti per lotto. Sono 52 osservazioni, 51 successi e un'interruzione mantenuta con i valori mancanti. La chiave fisica include lotto, sessione, run e finestra. Un numero di finestra può essere ripetuto fra run. I valori nulli rimangono tali. Il [rapporto di B](https://github.com/LoreXaI/Revival-OS/blob/f5d0fb125865539cc2de4867d8305f29dbcf39e2/docs/evidence/v1.91-rc1/smb-8m-results.md) distingue prove a ritmo pareggiato e GET continui e identifica P2 come solo software. Nessun campione viene usato come durata di possesso RX o per scegliere i prezzi della simulazione.

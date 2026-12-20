@@ -4,6 +4,12 @@
 
 [Protocollo M1](PROTOCOL.md) · [Origine e schema](ORIGINS.md) · [R1 e costi](R1.md) · [Audit del driver](driver/README.md) · [Modello](model/README.md) · [Storage](storage/README.md) · [Estensione ibrida](HYBRID.md) · [Piano per B](LAB.md) · [Riproduzione](REPLAY.md)
 
+## Esito della matrice ibrida
+
+Su 71 tracce confrontabili, scegliendo col senno di poi a costi centrali, R1 vince in 40, R2 in 19, R4 in 10 e R3 con copia in due. R4 con copia non vince. Le due vittorie della copia riguardano ACK lenti o raggruppati con tagli di 64 e 96 B. Dopo il DMA decide la lunghezza reale. **Nessuna capacità globale consigliata.** Solo se le restituzioni fossero quasi tutte immediate, la prima controprova da valutare sarebbe R2/64 senza copia. Se il problema fosse la memoria dei ricevitori, la geometria a due metà meriterebbe una misura separata del costo della cache. [Matrice, casi contrari e denominatori](HYBRID.md).
+
+Il risultato tecnico più semplice da verificare prima del Page Pool è R1B. Sul ramo ordinario del refill il controllo di contesto è esterno al ciclo. Nel [conteggio ARM](R1.md) un turno da 16 attraversa 99 parole di istruzione in meno rispetto a R1, uno da 1 ne attraversa sei in più. Il cambio di segno richiede la distribuzione dei refill reali. Nessun vantaggio temporale è deducibile dalla sola lunghezza dei percorsi.
+
 ## Quanta parte del lavoro si elimina
 
 Nelle 345 sequenze M1 confrontabili su 360, R1 mantiene un map e un unmap per frame così come il frammento, la testa SKB e la pubblicazione. Evita la coppia esplicita di protezioni BH dell'allocatore dati in softirq e sostituisce la richiesta individuale della testa allo slab con la cache NAPI. Il risparmio fisico resta ignoto. Nelle quotazioni ipotetiche il delta favorevole è 5, 120 o 165 ns per frame. Il valore centrale implica il 5,49% medio a una traccia un voto e il 5,99% se si pesano i frame, da 2.004,07 a 1.884,07 ns per frame, circa 2,106 → 1,980 ms per MiB L2. A parità di prezzo il delta è zero. La famiglia meno favorevole nella scala centrale è DLNA con il 2,17% medio. Ingresso SMB e NFS danno rispettivamente il 7,96% e il 7,72% nelle 27 sequenze confrontabili ciascuno.
@@ -26,6 +32,8 @@ Valori estremi M1 per coda. La capacità indica gli elementi di ptr_ring. Pagine
 | R2 | 160 | 832 | 339 | 1.362,6 | 1.081,8 | 30 |
 | R2 | 256 | 832 | 435 | 1.746,6 | 1.465,8 | 30 |
 | R2 | 512 | 832 | 691 | 2.771,6 | 2.459,1 | 30 |
+
+In particolare R3/8 copre tutte le 30 tracce get-cesa nella scala centrale con +0,67% contro il +3,89% di R1. Il suo limite di capacità non si trasferisce ad altre famiglie. Per i casi completi prima delle guardie, [l'analisi di sensibilità](results/diagnosis.tsv) mostra R2/128 a −8,83% rispetto a R1, che diventa +3,23% azzerando artificialmente il prezzo variabile delle allocazioni in lotto. È una ragione concreta per misurare il prezzo del lotto. Restano 286 superamenti della soglia a riposo e 203 della durata massima fra 345 controlli ammissibili. Le cause si sovrappongono.
 
 Le tabelle [capacità e latenza](results/capacity.tsv), [frontiere](results/frontier.tsv) e [famiglie](results/families.tsv) riportano denominatori e composizione. La colonna globale di costo per ciascun braccio in capacity.tsv riguarda solo i suoi casi ammessi. Confrontare R2/32 e R2/128 direttamente su tali medie mescolerebbe insiemi diversi. Il picco assoluto più alto in M1 è 3.551.424 B in R2/512, il differenziale massimo appaiato 1.818.304 B. Nello stress prolungato o senza tetto di pagine questi estremi non sono garantiti. La memoria di ogni pool include il lotto in cache, le pagine nei descrittori e quelle trattenute dallo stack. Nessuna scelta di pool_size costituisce un limite alla RAM totale.
 
@@ -56,6 +64,8 @@ Il [blocco di sviluppo e validazione](results/gate.json) sceglie R1 per ciascuna
 | Alti | 5,328% | 8,072% | 2,901% |
 
 L'oracolo conosce l'intera traccia e non paga la transizione. In sviluppo e validazione con prezzi bassi il vantaggio aggiuntivo è solo 0,038% e 0,071%. Non supera il criterio preregistrato dell'1% su tutte le scale. Nessun addestramento e zero esecuzioni risparmiate dal ML. [Controllo di interpolazione](results/approximation.tsv) a cinque punti contro nove su griglie complete della riserva. Quattro punti su nove sarebbero stati omessi, ma tutti sono stati calcolati per misurare l'errore e il rischio di proporre un caso escluso. I risultati si riferiscono al costo prima dei filtri.
+
+Nella riserva l'interpolazione per R2 a costo centrale ha errore assoluto medio di 1,57 punti sulle taglie saltate. Sulle 26 griglie complete sceglie un minimo di costo con scarto medio zero, ma 23 scelte violano un vincolo. Usare sempre 64 slot costa 2,47 punti sul minimo grezzo. L'errore di una scelta va giudicato insieme all'ammissibilità.
 
 ## Contesa e misure
 
