@@ -4,10 +4,14 @@
 from pathlib import Path
 import argparse
 import json
+import sys
 
 import export_h as h
+
+sys.path.insert(0, str(h.HERE.parent))
 import pairs
 import reconcile
+sys.path.pop(0)
 
 
 def proof(row):
