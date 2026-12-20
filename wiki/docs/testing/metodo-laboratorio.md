@@ -27,6 +27,10 @@ La wiki di `main` raccoglie le decisioni consolidate. Il ramo sperimentale conse
 2. Deposita un [estratto leggibile](evidence/laboratorio/v1/campagne.json), un [manifesto](evidence/laboratorio/v1/manifest.json) e le [impronte SHA-256](evidence/laboratorio/v1/SHA256SUMS.txt). Indica nel manifesto campagna, commit, file di origine, condizioni, unità, esito, limiti e procedura per ricavare l’estratto. Lascia dati privati, immagini di dispositivo e log integrali nell’archivio di laboratorio.
 3. Collega i file dalla pagina tematica con percorsi relativi, per esempio `[Manifesto](evidence/laboratorio/v1/manifest.json)` da `testing/laboratorio.md`. Riusa lo stesso allegato per tutti i rimandi. Verifica link e impronte nelle due [edizioni della wiki](../generation/index.md), aprendo quella offline senza rete.
 
+## Verifica prima di pubblicare
+
+Dopo un riordino controllare gli elementi ignorati e quelli già tracciati. Applicare una regola di esclusione non ritira file già in Git. Esaminare la differenza pronta per il commit, i collegamenti, i metadati di immagini e PDF, gli archivi e le due edizioni generate. Rimuovere dagli estratti identificativi personali o di dispositivo, indirizzi di rete del banco, percorsi locali e dati di accesso. Usare nomi di prova neutri e conservare la corrispondenza solo nel deposito privato. Ripetere i controlli di integrità e di navigazione dopo la revisione.
+
 ## Quando aggiornare la wiki
 
 Al termine di un lotto verificato, collegare dal registro la revisione immutabile del dossier, riportare la decisione e spiegare quale nuova osservazione la potrebbe cambiare. Separare una correzione di integrità, un miglioramento prestazionale e la scelta di distribuire una modifica. Trasferire nella pagina tematica solo il comportamento confermato per la versione interessata.

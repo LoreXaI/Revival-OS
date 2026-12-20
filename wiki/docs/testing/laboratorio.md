@@ -50,6 +50,8 @@ Il confronto di velocità resta inconcludente. La verifica durante il check RAID
 
 ## Storage e DMA
 
+Per distinguere la verifica dei motori dal loro impiego in Linux MD consultare i [contatori fisici HW1 e i sommari ARM926](archivio-hw1.md#xor-e-raid).
+
 | Campagna e fonte | Stato e ambiente | Risultato e decisione | Condizione per proseguire |
 |---|---|---|---|
 | [XOR-DMA-01](https://github.com/LoreXaI/Revival-OS/blob/69f765eca8aa67ee07dc12d0590006484b780ba4/wiki/docs/testing/xor-dma-01.md) | Prova fisica pendente · Build e guest | X0 e X1 distinguono la configurazione MD dal selettore DMA. Il ripiego software con zero canali non attesta offload. I kernel di integrazione non hanno loop. | Preparare due profili col supporto loop, RAID5 su fixture e prova di completamento XOR. Separare da RAID1 e dalle misure Ethernet. |

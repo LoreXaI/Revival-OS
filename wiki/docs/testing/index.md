@@ -5,6 +5,7 @@
 | Stabile 1.90 | [Aggiornamento dalla RC25 sul TS-419P+ e prove in QEMU](v1.90.md) |
 | Candidata 1.91 r5 | [Componenti integrati, verifiche e limiti della r5](laboratorio.md#candidata-191-r5) |
 | Ricerca sperimentale | [Registro delle campagne](laboratorio.md), inclusi i risultati negativi e i criteri per riaprire una ricerca |
+| Prime qualifiche | [XOR/DMA, Linux MD, contesa CESA, cache e regressioni hardware](archivio-hw1.md) |
 | Archivio RC25 | [Qualifica e identità delle immagini storiche](rc25.md) |
 
 Per confrontare le [prestazioni misurate](performance.md) verifica versione, carico e banco di prova. Per documentare una campagna segui il [metodo di deposito degli allegati](metodo-laboratorio.md#dove-depositare-le-prove).

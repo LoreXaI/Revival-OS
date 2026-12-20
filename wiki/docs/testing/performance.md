@@ -16,6 +16,8 @@ Le misure sono riferite al TS-419P+ con Kirkwood a 1,6 GHz e 512 MiB di RAM. Ind
 
 Confronta direttamente soltanto le configurazioni dello stesso banco. Lettura da HDD e da RAM, file piccoli e grandi, firma e cifratura hanno costi diversi. Il dato Dropbear riguarda SFTP amministrativo. Per OpenSSH SFTP dati sono disponibili le [prove funzionali e di isolamento](index.md#fixture-automatizzate). [Evidenze CESA e applicazioni](https://github.com/LoreXaI/Revival-OS/blob/main/docs/evidence/v1.0-rc25/README.md#cesa-and-application-crypto)
 
+Le [finestre Media 1.0.1](archivio-hw1.md#effetto-della-cache-su-media-101) distinguono dischi e cache. Per carichi concorrenti consultare le [serie Samba e rTorrent sulla RC8](archivio-hw1.md#samba-e-rtorrent-sulla-rc8).
+
 ## Audit dell'efficienza dei protocolli
 
 L'audit ricostruisce i percorsi effettivi di Samba, OpenSSH SFTP dati e Lighttpd e verifica le implementazioni scalari presenti nella RC25. Il banco SMB senza firma e cifratura usa dati sintetici e una rete isolata in QEMU ARM926. Serve a confrontare il costo delle protezioni nel guest. Le velocità di quel banco dipendono dall'emulazione e dal PC. [Rapporto Samba](https://github.com/LoreXaI/Revival-OS/blob/main/docs/evidence/protocol-efficiency/samba.md)

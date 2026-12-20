@@ -1,0 +1,24 @@
+sommario	riga	esito
+raid10-summary.log	1	PASS RAID10 degraded read and rebuild (1 removed)
+raid10-summary.log	2	PASS RAID10 e2fsck and read-only reassembly
+raid1-to-raid5-summary.log	1	PASS RAID1 1.0 to RAID5 takeover and growth with unchanged mounted ext4 payload hash
+raid1-to-raid5-summary.log	2	PASS RAID5 parity check without mismatches
+raid1-to-raid5-summary.log	3	PASS RAID5 degraded read and rebuild (1 removed)
+raid1-to-raid5-summary.log	4	PASS RAID5 e2fsck and read-only reassembly
+raid-parity-summary.log	1	PASS RAID5 parity check without mismatches
+raid-parity-summary.log	2	PASS RAID5 degraded read and rebuild (1 removed)
+raid-parity-summary.log	3	PASS RAID5 e2fsck and read-only reassembly
+raid-parity-summary.log	4	PASS RAID6 parity check without mismatches
+raid-parity-summary.log	5	PASS RAID6 degraded read and rebuild (2 removed)
+raid-parity-summary.log	6	PASS RAID6 e2fsck and read-only reassembly
+raid-parity-summary.log	7	PASS RAID0 e2fsck and read-only reassembly
+raid1-growth-summary.log	1	PASS arm926 mdadm RAID1 growth to 3 active members, unchanged capacity and mounted ext4 payload hash
+raid1-growth-summary.log	2	PASS arm926 mdadm RAID1 growth to 4 active members, unchanged capacity and mounted ext4 payload hash
+raid1-growth-summary.log	3	PASS degraded read and rebuild match the ext4 payload hash
+raid1-growth-summary.log	4	PASS e2fsck and read-only reassembly of four members
+raid-parity-check-summary.log	1	PASS RAID5 parity check without mismatches
+raid-parity-check-summary.log	2	PASS RAID5 degraded read and rebuild (1 removed)
+raid-parity-check-summary.log	3	PASS RAID5 e2fsck and read-only reassembly
+raid-parity-check-summary.log	4	PASS RAID6 parity check without mismatches
+raid-parity-check-summary.log	5	PASS RAID6 degraded read and rebuild (2 removed)
+raid-parity-check-summary.log	6	PASS RAID6 e2fsck and read-only reassembly
