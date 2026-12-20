@@ -1,0 +1,36 @@
+--- a/test-usb-release-rescue-qemu.py
++++ b/test-usb-release-rescue-qemu.py
+@@ -144,4 +144,6 @@
+     if args.swupdate_runtime:
+         SWU["build"](bundle, work / "trust.pub", work / "rsa.key", system_update / "input.swu")
++        for name in ("rsa.pub", "untrusted-rsa.pub"):
++            shutil.copyfile(root / name, system_update / name)
+         (system_update / "prepare").mkdir(mode=0o700)
+     state.unlink()
+@@ -238,17 +240,19 @@
+                   '/bin/busybox mknod /tmp/$path b "$major" "$minor" || break; done && '
+                   '/bin/busybox mount -t ext4 -o ro,noload,nosuid,nodev /tmp/sda1 /newroot && '
+-                  '/bin/busybox mount -t ext4 -o rw,nosuid,nodev,noexec /tmp/sda2 /newroot/state')
++                  '/bin/busybox mount -t ext4 -o rw,nosuid,nodev,noexec /tmp/sda2 /newroot/var/lib/revival-state')
+             shell('for path in proc sys dev; do /bin/busybox mount --bind /$path /newroot/$path || break; done && '
+                   '/bin/busybox mount -t tmpfs -o mode=0755 tmpfs /newroot/tmp && '
+                   '/bin/busybox mount -t tmpfs -o mode=0755 tmpfs /newroot/run')
++            shell("/newroot/lib/ld-linux.so.3 --inhibit-cache --library-path /newroot/lib:/newroot/usr/lib /newroot/bin/busybox cp /newroot/var/lib/revival-state/system-update/rsa.pub /newroot/var/lib/revival-state/system-update/untrusted-rsa.pub /trust.pub /tmp/usb-release-rescue /newroot/tmp/")
++            shell("/newroot/lib/ld-linux.so.3 --inhibit-cache --library-path /newroot/lib:/newroot/usr/lib /newroot/bin/busybox rm -r /newroot/var/lib/revival-state/system-update/bundle")
+             change_root = "/newroot/lib/ld-linux.so.3 --inhibit-cache --library-path /newroot/lib:/newroot/usr/lib /newroot/bin/busybox chroot /newroot"
+-            staging = "/state/system-update/prepare"
+-            inputs = f"/usb-release-rescue prepare /state/system-update/input.swu {staging}"
+-            assert "RSA signature failed" in shell(f"! {change_root} {inputs} /untrusted-rsa.pub /trust.pub")
+-            for operation in (f"{inputs} /rsa.pub /trust.pub", f"/usb-release-rescue preflight {staging} /trust.pub"):
++            staging = "/var/lib/revival-state/system-update/prepare"
++            inputs = f"/tmp/usb-release-rescue prepare /var/lib/revival-state/system-update/input.swu {staging}"
++            assert "RSA signature failed" in shell(f"! {change_root} {inputs} /tmp/untrusted-rsa.pub /tmp/trust.pub")
++            for operation in (f"{inputs} /tmp/rsa.pub /tmp/trust.pub", f"/tmp/usb-release-rescue preflight {staging} /tmp/trust.pub"):
+                 result = shell(f"{change_root} {operation}")
+-                assert "signed system manifest" in result and "REVIVAL_SAMBA_FORMATS 2 1" in result, result
++                assert "signed system manifest" in result and "REVIVAL_SAMBA_FORMATS 2 2" in result, result
+                 assert args.receipt in result, result
+-            shell("/bin/busybox umount /newroot/state && /bin/busybox umount /newroot/run && "
++            shell("/bin/busybox umount /newroot/var/lib/revival-state && /bin/busybox umount /newroot/run && "
+                   "/bin/busybox umount /newroot/tmp && /bin/busybox umount /newroot/dev && "
+                   "/bin/busybox umount /newroot/sys && /bin/busybox umount /newroot/proc && /bin/busybox umount /newroot")
