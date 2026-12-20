@@ -105,6 +105,41 @@ def design(batch, index, p):
                 stage=p["stage"], nfs_offer_Bps={None:0, 0:None, 8:8*x.MIB}[p["offer"]])
 
 
+def sockets_for(case, ids, p):
+    # The existing NFS mount may leave a measured connection open during SMB-only work.
+    flows = x.flows(case, ids)
+    if p["offer"] is None:
+        for flow in flows:
+            if flow["protocol"] == "nfs":
+                flow["scope"] = "no_offered_workload"
+    return flows
+
+
+def partial(case, batch, i, p, count, absent):
+    identity = dict(design(batch, i, p), closure=dict(plan=p))
+    if (case/"attempt.json").exists() and read(case/"attempt.json")["status"] == "interrupted":
+        row = x.interrupted(case, identity, count)
+    else:
+        require(absent and (case/"case.json").is_file(), "missing case")
+        row = dict(identity, status="interrupted", stop_reason="telemetry_missing", planned_windows=count,
+                   smb_bytes=None, integrity=None, smb_verified_bytes=None)
+        row["missing_reason"] = {k:"telemetry_missing" for k,v in row.items() if v is None}
+    if absent:
+        row["closure"]["missing_files"] = absent
+    if (case/"phases.jsonl").is_file():
+        phase = read(case/"phases.jsonl")
+        smb = phase.get("smb",{})
+        if smb.get("status") in ("complete","bench_cutoff","protocol_timeout","timeout","client_error"):
+            row["smb_status"] = smb["status"]
+        if type(smb.get("digest_match")) is bool:
+            row["closure"]["partial_digest_match"] = smb["digest_match"]
+        if type(phase.get("schedule_met")) is bool:
+            row["closure"]["schedule_met"] = phase["schedule_met"]
+    if p["offer"] == 0:
+        row["missing_reason"]["nfs_offer_Bps"] = "uncapped"
+    return x.complete(row)
+
+
 def timed(case, batch, index, p):
     config = read(case/"case.json")
     keys = "read_max_bytes nfs_offer provider_arm sequence seconds kernel_notes_sha256 rx_usec tx_usec"
@@ -128,7 +163,7 @@ def timed(case, batch, index, p):
     if p["stage"] == "fixed":
         row["closure"] = dict(plan=p, storage=storage(phase))
         fixed.fixed(x, case, row, phase, p)
-        return x.complete(row), x.flows(case, ids)
+        return x.complete(row), sockets_for(case, ids, p)
     s = phase["smb"]
     require(s["delivered_bytes"] == row["smb_bytes"] <= s["local_bytes"], "SMB bytes")
     if p["offer"] is None:
@@ -160,7 +195,7 @@ def timed(case, batch, index, p):
     for k, v in row.items():
         if v is None:
             missing.setdefault(k, "no_samples")
-    return x.complete(row), x.flows(case, ids)
+    return x.complete(row), sockets_for(case, ids, p)
 
 
 def verify_row(row, batch, index, p):
@@ -205,18 +240,24 @@ def validate(batch, rows, tcp, sources):
         p = schedule[i-1]
         verify_row(row, batch, i, p)
         if row["status"] == "interrupted":
-            require(sources[f"r{i}-attempt.json"] == row["attempt_sha256"], "interruption digest")
+            if row["stop_reason"] == "telemetry_missing":
+                missing = row["closure"]["missing_files"]
+                require(missing and all(f"r{i}-{name}" not in sources for name in missing), "missing coverage")
+            else:
+                require(sources[f"r{i}-attempt.json"] == row["attempt_sha256"], "interruption digest")
             continue
         require(prior <= row["start_ns"], "overlap")
         prior = row["end_ns"]
         expected.add((row["run_id"], "smb"))
-        if p["offer"] is not None:
+        if p["offer"] is not None or any(s["run_id"] == row["run_id"] and s["protocol"] == "nfs" for s in tcp):
             expected.add((row["run_id"], "nfs"))
     for s in tcp:
         key = (s["run_id"], s["protocol"])
         require(s["session_id"] == batch and s["window_id"] == "w1" and key in expected
                 and s["first_ns"] < s["last_ns"], "TCP identity")
         expected.remove(key)
+        background = s["protocol"] == "nfs" and schedule[int(s["run_id"][1:])-1]["offer"] is None
+        require((s.get("scope") == "no_offered_workload") == background, "TCP scope")
         if s["continuous"]:
             delta = {k: s["after"][k]-s["before"][k] for k in x.TCP.split()}
             require(delta == s["delta"] and min(delta.values()) >= 0, "TCP delta")
@@ -270,10 +311,14 @@ def create(folder, batch, source):
     require(count <= len(schedule), "extra cases")
     for i, p in enumerate(schedule[:count], 1):
         case = source/f"case-{i:02d}"
-        if (case/"attempt.json").exists() and read(case/"attempt.json")["status"] == "interrupted":
-            row = x.interrupted(case, dict(design(batch, i, p), closure=dict(plan=p)), len(schedule))
-            if p["offer"] == 0:
-                row["missing_reason"]["nfs_offer_Bps"] = "uncapped"
+        files = list(BASIC)
+        if p["stage"]=="fixed":
+            files.extend(["attempt.json","schedule.jsonl"])
+        elif p["observed"]:
+            files.extend(EXTRA)
+        absent = [name for name in files if not (case/name).is_file()]
+        if absent or ((case/"attempt.json").exists() and read(case/"attempt.json")["status"] == "interrupted"):
+            row = partial(case, batch, i, p, len(schedule), absent)
         else:
             row, sockets = timed(case, batch, i, p)
             tcp.extend(sockets)

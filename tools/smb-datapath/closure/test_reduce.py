@@ -3,6 +3,7 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 import pairs
 import reduce as r
@@ -43,6 +44,22 @@ class TestClosure(unittest.TestCase):
         self.assertEqual(out["sessions"][0]["attempts"]["timeout"],1)
         with self.assertRaises(ValueError):
             pairs.report([self.rows,self.rows])
+
+    def test_missing_telemetry(self):
+        with TemporaryDirectory() as tmp:
+            case = Path(tmp)
+            (case/"case.json").write_bytes(r.encode({}))
+            (case/"phases.jsonl").write_bytes(r.encode(dict(smb=dict(status="protocol_timeout"))))
+            row = r.partial(case,BATCH,1,plan.plans()[BATCH][0],6,["tcp-1.json"])
+            self.assertEqual(row["smb_status"],"protocol_timeout")
+            self.assertEqual(row["stop_reason"],"telemetry_missing")
+            self.assertIsNone(row["integrity"])
+
+    def test_mount_is_not_offered_traffic(self):
+        with patch.object(r.x,"flows",return_value=[dict(protocol="smb"),dict(protocol="nfs")]):
+            smb,nfs = r.sockets_for(None,{},dict(offer=None))
+            self.assertNotIn("scope",smb)
+            self.assertEqual(nfs["scope"],"no_offered_workload")
 
     def test_interrupted_export(self):
         with TemporaryDirectory() as tmp:
