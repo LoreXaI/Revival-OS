@@ -53,3 +53,28 @@ bash verify.sh "$out/run" "$(git rev-parse --show-toplevel)"
 ```
 
 La verifica ricostruisce le prove precedenti e genera due repliche con semi hash 201 e 202. I dati non dipendono dal caso. La directory 201 contiene pressure.csv con tutte le prove primarie, extension.jsonl con i tentativi di falsificazione e i tre riassunti. Uno stato not_admissible indica rifiuto prima della prova, con metriche assenti. Il CSV originario deve mantenere il digest congelato prima di estendere il modello. Nessun accesso al banco.
+
+## Tentativo di falsificazione
+
+L'[estensione](extension.json) conserva il digest del CSV primario. Su 336 gruppi e 1.008 esecuzioni aggiunge una fase alternativa, inverte l'ordine del layout e varia durata dei riferimenti e costo del vincolo. Otto test superati e due repliche identiche. Il vantaggio del prestito selettivo è condizionato dal costo di presa dei riferimenti.
+
+| Costo per pagina | Dominanze su 112 | CPU minore | Ritardo GE0 maggiore | Ultimo confronto RAID più tardi |
+|---|---:|---:|---:|---:|
+| 0,5 µs | 112 | 112 | 0 | 0 |
+| 8 µs | 51 | 56 | 41 | 33 |
+| 16 µs | 12 | 22 | 86 | 79 |
+
+Su bus veloce senza attese, il pareggio per una tranche piena si ha a (5.000 + 8 × 1.152) / 4 = 3.554 ns per pagina. Sul bus lento diventa 10.466 ns. Il test copre anche 1 ns sopra e sotto ciascuna soglia. Con check concorrente, fase 40 µs, rilascio dopo 100 µs, 144 pagine disponibili e costo del vincolo di 8 µs sul profilo veloce, la CPU sale da 1.813.248 a 2.382.336 ns. Nello stesso profilo con vincolo da 0,5 µs il prestito integrale risparmia quattro pagine di picco al rilascio dopo 100 µs e ne vincola quattro in più al rilascio dopo 1 ms. I due campioni non stabiliscono una soglia monotona. Prima di considerare un prototipo servono i costi per segmento, i riferimenti effettivi e la distribuzione dei rilasci.
+
+## Margine per un check durante RX
+
+Il [controllo A2](margins.json) confronta la memoria logica a istanti uguali contro R0. Ring 128, mapping persistente, un lotto da 64 frame, ultimo rilascio dopo 5 ms, nessun clone. Ogni differenza è arrotondata per eccesso alla pagina successiva. Le colonne indicano le pagine **aggiuntive** incluse le stime dei metadati. I campioni a riposo includono le pagine riutilizzabili ancora residenti. Il massimo budget privato compatibile con una singola coppia da 128 KiB per membro è 80 meno il numero riportato, prima di altre prenotazioni. Un risultato negativo indica impossibilità entro questa ipotesi di memoria.
+
+| Capacità ptr_ring | Primo riempimento | R2 dopo il lotto | R2 a riposo | R3 su frame da 64 B dopo il lotto | R3 su frame da 64 B a riposo |
+|---|---:|---:|---:|---:|---:|
+| 8 | 59 | 91 | 59 | 43 | 51 |
+| 32 | 59 | 91 | 83 | 43 | 51 |
+| 128 | 59 | 91 | 115 | 43 | 51 |
+| 512 | 60 | 92 | 116 | 44 | 52 |
+
+Per frame da 1.500 B R3 coincide con R2. Una crescita del delta a riposo può derivare anche dal rilascio dei blocchi frammentati di R0. Il risultato non indica una crescita spontanea del pool. Nell'esempio con 32 pagine private aggiuntive, per lasciare spazio a una coppia grande il delta deve restare entro 48 pagine. R3 sui piccoli frame soddisfa questa condizione dopo il lotto ma non al primo riempimento né a riposo. Non dimensionare la coda da un solo istante. Nessuna conclusione sulla capienza reale del NAS.

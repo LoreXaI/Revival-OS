@@ -29,5 +29,5 @@ python3 -B assess.py "$out/run" dev
 cmp "$out/run/gate.json" results/gate.json
 python3 -B campaign.py test "$out/run" --jobs "${JOBS:-2}"
 python3 -B assess.py "$out/run" test
-for study in stress feedback panels; do python3 -B "$study.py" "$out/run"; done
+for study in stress feedback panels graphs; do python3 -B "$study.py" "$out/run"; done
 (cd "$out/run" && sha256sum -c "$OLDPWD/results/SHA256SUMS")

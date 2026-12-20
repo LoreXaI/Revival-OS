@@ -31,7 +31,7 @@ def extract():
         if len(rows)!=meta["records"]:
             raise ValueError("record count")
         for i,row in enumerate(rows,1):
-            identity=(row["session_id"],row["window_id"])
+            identity=(batch,row["run_id"],row["session_id"],row["window_id"])
             if identity in seen:
                 raise ValueError("duplicate")
             seen.add(identity)

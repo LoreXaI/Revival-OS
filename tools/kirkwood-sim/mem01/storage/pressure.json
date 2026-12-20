@@ -1,0 +1,70 @@
+{
+  "base": "610c292ea8ada622f184970c5bdf1729f4715460",
+  "history": "05f56e3977bfcce5495a355f822f29d1264bc410cd6c4a1cd128a92cbcbd5ce1",
+  "pins": {
+    "arbiter.py": "c00845706ef4bc57f787cf7e8c73cd5e9273851dedd33d7d4bd1737c754a990d",
+    "ml03/results.json": "b4127b6917f285dafecaf209c224af34c835558cb0864f5eb94ea0817faf2232",
+    "ml03/study.py": "805863497c23790be84256eb9155ecd02ad1c15f4b784a1def0682f7c5648aee"
+  },
+  "raw": "81b8e39ba6d39dae2ff0d0aaa275408efbcf2a4cb81335685bc8e3ed4e3f54d4",
+  "results": {
+    "0": {
+      "cache_pressure": 74,
+      "late": 0,
+      "refused": 0,
+      "rows": 192
+    },
+    "32": {
+      "cache_pressure": 98,
+      "late": 72,
+      "refused": 72,
+      "rows": 192
+    },
+    "8": {
+      "cache_pressure": 113,
+      "late": 122,
+      "refused": 0,
+      "rows": 192
+    },
+    "aligned": {
+      "cache_better": 17,
+      "cache_worse": 0,
+      "cpu_lower": 168,
+      "dominates": 168,
+      "excluded": 24,
+      "paired_ok": 168,
+      "pairs": 192,
+      "raid_later": 0,
+      "ram_higher": 0,
+      "tx_later": 0
+    },
+    "loan": {
+      "cache_better": 23,
+      "cache_worse": 26,
+      "cpu_lower": 168,
+      "dominates": 81,
+      "excluded": 24,
+      "paired_ok": 168,
+      "pairs": 192,
+      "raid_later": 31,
+      "ram_higher": 39,
+      "tx_later": 56
+    },
+    "smaller_chunks": {
+      "cache_better": 78,
+      "cache_worse": 0,
+      "cpu_lower": 52,
+      "dominates": 40,
+      "newly_admitted": 72,
+      "paired_ok": 120,
+      "pairs": 192,
+      "raid_later": 54,
+      "ram_higher": 0,
+      "tx_later": 0
+    }
+  },
+  "rows": 576,
+  "schema": "mem01-pressure-v1",
+  "script": "6f91d206daf1de0026da434f5424bf99d2eb008f88919980822adb534fb33df3",
+  "source_kind": "synthetic"
+}

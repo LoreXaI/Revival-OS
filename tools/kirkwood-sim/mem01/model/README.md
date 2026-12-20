@@ -54,3 +54,20 @@ Dopo il primo gruppo di 15, una coda da 31 elementi ha liberato tutti gli slot a
 Una condizione sufficiente per escludere questo particolare costo, con gruppi da 1 a 64, restituzione immediata integrale e nessun rifiuto di altro tipo, è una capacità di **79 elementi**. Prima di ogni gruppo ci sono al massimo 15 slot ritirati in attesa di invalidazione. Ne restano almeno 64 disponibili. Tutto il gruppo entra nel ptr_ring e il successivo refill della cache lo consuma integralmente, lasciando entrambe le code logicamente vuote. Per induzione il caso continua a rispettare tale limite. La coppia 15 e 64 a capacità 78 prova che togliere anche un solo elemento può già produrre un rifiuto. Il limite cambia quando più poll restituiscono insieme, il pool parte con pagine libere, la cache è alimentata dal copybreak, le pagine sono respinte per altri motivi oppure l'architettura cambia la dimensione del lotto. Non è una raccomandazione di dimensionamento universale.
 
 Per distinguere questa causa dalle pagine ancora trattenute dallo stack, contare quante pagine rientrano fra due richieste di refill della cache, quanto spesso la coda rifiuta il ritorno, la dimensione dei successivi lotti concessi e l'occupazione residua della cache al termine di un burst. La distanza in tempo fra i due gruppi, da sola, non libera uno slot ritirato. Occorre un avanzamento del consumatore o il passaggio per fine anello.
+
+## Oltre la durata media · dove si concentrano i riferimenti lenti?
+
+[Prova di raggruppamento](pinning.py) e [dati](pinning.json). Su 578 frame da 64 B, 34 gruppi di 17 ogni 500 µs, due sequenze trattengono ciascuna esattamente 34 frame per 50 ms. Nella prima sono i primi due gruppi interi. Nella seconda è il primo di ogni gruppo. Gli altri rilasci sono immediati. I numeri indicano pagine dati da 4 KiB ancora occupate a 17 ms, senza teste o metadati.
+
+| Configurazione | Nessuna attesa | Gruppi interi | Riferimenti dispersi |
+|---|---:|---:|---:|
+| R0 blocchi order 3 | 64 | 80 | 336 |
+| R0 fallback order 0 | 64 | 81 | 98 |
+| R2 capacità 128 | 128 | 192 | 192 |
+| R3 capacità 128 | 129 | 138 | 163 |
+
+La stessa distribuzione delle durate rovescia la graduatoria RAM fra R0 order 3 e R2 cambiando soltanto la collocazione dei riferimenti lenti. Un solo frammento impedisce il rilascio del blocco da 32 KiB. Il fallback order 0 evita buona parte del vincolo ma richiede 289 allocazioni contro 34 durante il traffico. L'esempio forza la risonanza con 17 frammenti per blocco, un solo consumatore e una coda. Sul ferro servirebbe la distribuzione congiunta di ordine dell'allocazione, identità locale del blocco e durata dell'ultimo riferimento. La sola vita media o la sola curva marginale possono nascondere questa inversione.
+
+## Verifiche
+
+Tredici test e [confronto C](check.json) su 78 sequenze per 6.474 snapshot complessivi, con 15 campi confrontati senza divergenze. La fixture usa transizioni C indipendenti, sanitizzatori e ingressi fissi. Copre allocazioni a lotti, esaurimento, rigetto e riciclo del pool order 0. Non esegue il codice del kernel. I casi differenziali e le due prove mirate da 90 e 12 esecuzioni sono rigenerati due volte con digest identici tramite `bash model/verify.sh "$out"`.

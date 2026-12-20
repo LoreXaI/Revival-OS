@@ -1,0 +1,68 @@
+{
+  "by_pin": {
+    "500": {
+      "cache_better": 11,
+      "cache_worse": 0,
+      "cpu_lower": 112,
+      "dominates": 112,
+      "paired_ok": 112,
+      "pairs": 112,
+      "raid_later": 0,
+      "ram_higher": 0,
+      "tx_later": 0
+    },
+    "8000": {
+      "cache_better": 11,
+      "cache_worse": 1,
+      "cpu_lower": 56,
+      "dominates": 51,
+      "paired_ok": 112,
+      "pairs": 112,
+      "raid_later": 33,
+      "ram_higher": 1,
+      "tx_later": 41
+    },
+    "16000": {
+      "cache_better": 10,
+      "cache_worse": 2,
+      "cpu_lower": 22,
+      "dominates": 12,
+      "paired_ok": 112,
+      "pairs": 112,
+      "raid_later": 79,
+      "ram_higher": 2,
+      "tx_later": 86
+    }
+  },
+  "first_cpu_regression": {
+    "aligned_ns": 2382336,
+    "budget": 144,
+    "copy_ns": 1813248,
+    "fragmented_first": false,
+    "hold_ns": 100000,
+    "phase_ns": 40000,
+    "pin_ns": 8000,
+    "profile": "low"
+  },
+  "first_peak_crossing": {
+    "budget": 144,
+    "fragmented_first": false,
+    "higher": [
+      1000000,
+      4
+    ],
+    "lower": [
+      100000,
+      -4
+    ],
+    "phase_ns": 40000,
+    "pin_ns": 500,
+    "profile": "low"
+  },
+  "generator": "60446a0920cff1dfc37bdba66572c4741529e21d3f71dd5837cf4e08d3a7417e",
+  "groups": 336,
+  "kind": "synthetic",
+  "primary": "81b8e39ba6d39dae2ff0d0aaa275408efbcf2a4cb81335685bc8e3ed4e3f54d4",
+  "runs": 1008,
+  "sha256": "0e7210247df5ba2e8d2d9bfabc8f6e18c10ca18d21da68fdd6fd20aa0a129faa"
+}

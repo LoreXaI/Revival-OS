@@ -1,0 +1,328 @@
+--- a/drivers/net/ethernet/marvell/mv643xx_eth.c
++++ b/drivers/net/ethernet/marvell/mv643xx_eth.c
+@@ -772,6 +772,190 @@
+ 	skb_mark_for_recycle(skb);
+ 	return skb;
+ }
++#define MT_POOL
++/* SPDX-License-Identifier: GPL-2.0-only */
++/* Single CPU LCD lab, one stable interface/queue. No pointers leave this module. */
++#ifdef CONFIG_MV643XX_ETH_MEM_T0
++#if defined(CONFIG_SMP) || defined(CONFIG_NETPOLL) || !defined(CONFIG_MV643XX_ETH_T0)
++#error MEM_T0 requires UP, T0 and no netpoll
++#endif
++#include <linux/kernel_stat.h>
++#include <linux/hash.h>
++struct mt_slot {
++	const struct page *key;
++	u64 id, delivered, returned, ready;
++	u32 status, generation;
++};
++static struct mt_slot mt_slots[256];
++static int mt_hash[512];
++static unsigned int mt_state, mt_epoch, mt_stride, mt_skip, mt_used;
++static unsigned int mt_offset;
++static int mt_ifindex, mt_target;
++static u64 mt_start, mt_stop, mt_seen, mt_lost, mt_puts, mt_ready;
++static int mt_left, mt_right;
++module_param_named(mt_ifindex, mt_ifindex, int, 0600);
++module_param_named(mt_offset, mt_offset, uint, 0600);
++
++static int mt_snapshot(struct mv643xx_eth_private *mp)
++{
++#ifdef MT_POOL
++	struct rx_queue *q = &mp->rxq[0];
++	struct page_pool *p = q->pool;
++	int count;
++
++	if (!p || mp->rxq_count != 1)
++		return -1;
++	count = p->ring.producer - p->ring.consumer_head;
++	if (count < 0 || (!count && !__ptr_ring_empty(&p->ring)))
++		count += p->ring.size;
++	return (int)(p->pages_state_hold_cnt -
++		(u32)atomic_read(&p->pages_state_release_cnt)) -
++		(int)p->alloc.count - count - q->rx_desc_count;
++#else
++	return -1;
++#endif
++}
++
++/* State changes at poll boundaries keep the snapshot out of incomplete batches. */
++static void mt_boundary(struct mv643xx_eth_private *mp)
++{
++	unsigned int state = READ_ONCE(mt_state);
++
++	if ((state != 1 && state != 3) || mp->dev->ifindex != mt_target)
++		return;
++	if (state == 1) {
++		mt_left = mt_snapshot(mp);
++		mt_start = ktime_get_ns();
++		WRITE_ONCE(mt_state, 2);
++	} else {
++		mt_stop = ktime_get_ns();
++		mt_right = mt_snapshot(mp);
++		WRITE_ONCE(mt_state, 0);
++	}
++}
++
++static void mt_deliver(struct mv643xx_eth_private *mp, const struct page *p)
++{
++	struct mt_slot *s;
++	unsigned int h;
++
++	if ((READ_ONCE(mt_state) != 2 && READ_ONCE(mt_state) != 3) ||
++	    mp->dev->ifindex != mt_target)
++		return;
++	mt_seen++;
++	if (mt_skip) {
++		mt_skip--;
++		return;
++	}
++	mt_skip = mt_stride - 1;
++	h = hash_ptr(p, 9);
++	if (mt_used >= ARRAY_SIZE(mt_slots) || (p && mt_hash[h])) {
++		mt_lost++;
++		return;
++	}
++	s = &mt_slots[mt_used++];
++	if (p)
++		mt_hash[h] = mt_used;
++	s->key = p;
++	s->id = mt_seen;
++	s->generation = mt_epoch;
++	s->status = p ? 0 : 5;
++	s->ready = s->returned = 0;
++	s->delivered = ktime_get_ns();
++}
++
++#ifdef MT_POOL
++void mv_mem01_return(const struct page_pool *, const struct page *, unsigned int);
++void mv_mem01_return(const struct page_pool *pool, const struct page *p, unsigned int phase)
++{
++	struct mt_slot *s;
++	unsigned int h, idx;
++	bool protect;
++	unsigned int state = READ_ONCE(mt_state);
++
++	if ((state != 2 && state != 3) || !p)
++		return;
++	protect = !irqs_disabled() && !in_softirq();
++	if (protect)
++		local_bh_disable();
++	h = hash_ptr(p, 9);
++	idx = mt_hash[h];
++	if (!idx || mt_slots[idx-1].key != p)
++		goto done;
++	s = &mt_slots[idx-1];
++	if (phase == 1) {
++		mt_puts++;
++		s->returned = ktime_get_ns();
++	} else {
++		if (phase == 2 || phase == 3) {
++			mt_ready++;
++			s->ready = ktime_get_ns();
++		}
++		s->key = NULL;
++		mt_hash[h] = 0;
++	}
++	s->status = phase;
++done:
++	if (protect)
++		local_bh_enable();
++}
++#endif
++
++static int mt_set(const char *val, const struct kernel_param *kp)
++{
++	int n, err = kstrtoint(val, 10, &n);
++
++	if (err)
++		return err;
++	if (n < -1 || (n > 0 && mt_ifindex <= 0))
++		return -EINVAL;
++	if (n > 0 && mt_state)
++		return -EBUSY;
++	if (n > 0) {
++		memset(mt_hash, 0, sizeof(mt_hash));
++		mt_target = mt_ifindex;
++		mt_stride = n;
++		mt_start = mt_stop = mt_seen = mt_lost = mt_puts = mt_ready = 0;
++		mt_left = mt_right = -1;
++		mt_skip = mt_offset = mt_used = 0;
++		mt_epoch++;
++		WRITE_ONCE(mt_state, 1);
++	} else if (n == 0 && mt_state == 2) {
++		WRITE_ONCE(mt_state, 3);
++	} else if (n == -1) {
++		WRITE_ONCE(mt_state, 0);
++		mt_stop = ktime_get_ns();
++		mt_right = -1;
++	} else {
++		return -EINVAL;
++	}
++	return 0;
++}
++
++static int mt_get(char *buf, const struct kernel_param *kp)
++{
++	unsigned int i;
++	int n;
++
++	if (mt_state || !mt_start)
++		return -EBUSY;
++	if (mt_offset >= ARRAY_SIZE(mt_slots))
++		return -ERANGE;
++	n = scnprintf(buf, PAGE_SIZE, "mem01 %u %u %u %llu %llu %llu %llu %llu %llu %d %d\n",
++		      mt_epoch, mt_stride, mt_used, mt_seen, mt_lost, mt_puts,
++		      mt_ready, mt_start, mt_stop, mt_left, mt_right);
++	for (i = mt_offset; i < mt_used && i < mt_offset + 16; i++) {
++		const struct mt_slot *s = &mt_slots[i];
++		n += scnprintf(buf+n, PAGE_SIZE-n, "%u %llu %llu %llu %llu %u\n",
++				s->generation, s->id, s->delivered,
++				s->returned, s->ready, s->status);
++	}
++	return n;
++}
++static const struct kernel_param_ops mt_ops = {.set = mt_set, .get = mt_get};
++module_param_cb(mt_capture, &mt_ops, NULL, 0600);
++#endif
++
+ static int rxq_process(struct rx_queue *rxq, int budget)
+ {
+ 	struct mv643xx_eth_private *mp = rxq_to_mp(rxq);
+@@ -857,6 +1041,9 @@
+ 			skb->ip_summed = CHECKSUM_UNNECESSARY;
+ 		skb->protocol = eth_type_trans(skb, mp->dev);
+ 
++#ifdef CONFIG_MV643XX_ETH_MEM_T0
++		mt_deliver(mp, rxq->pool && skb->pp_recycle ? buf : NULL);
++#endif
+ 		napi_gro_receive(&mp->napi, skb);
+ 
+ 		continue;
+@@ -2495,6 +2682,9 @@
+ 	u32 budget, tx, rx, refill, failed, links, accepted;
+ 	const char *reason;
+ 	struct t0_cause cause[2];
++#ifdef CONFIG_MV643XX_ETH_MEM_T0
++	u32 irq_delta;
++#endif
+ };
+ 
+ /* Both Kirkwood MACs have port_num 0. Latch one ifindex per capture.
+@@ -2535,6 +2725,9 @@
+ 
+ 	if (s) {
+ 		s->entry = ktime_get_ns();
++#ifdef CONFIG_MV643XX_ETH_MEM_T0
++	s->irq_delta = kstat_cpu_irqs_sum(0);
++#endif
+ 		s->reads = s->links = s->accepted = 0;
+ 		s->request = s->result = s->write = 0;
+ 		s->budget = budget;
+@@ -2547,6 +2740,9 @@
+ 	u64 first;
+ 
+ 	s->tail = ktime_get_ns();
++#ifdef CONFIG_MV643XX_ETH_MEM_T0
++	s->irq_delta = (u32)kstat_cpu_irqs_sum(0) - s->irq_delta;
++#endif
+ 	first = ktime_get_ns();
+ 	s->pair = ktime_get_ns() - first;
+ 	spin_lock_bh(&t0_lock);
+@@ -2629,6 +2825,28 @@
+ 	.get = t0_get,
+ };
+ module_param_cb(t0_capture, &t0_ops, NULL, 0600);
++#ifdef CONFIG_MV643XX_ETH_MEM_T0
++static int mt_irqs(char *buf, const struct kernel_param *kp)
++{
++	unsigned int i;
++	int n = 0;
++
++	spin_lock_bh(&t0_lock);
++	if (!t0_period || t0_stride || t0_pending) {
++		spin_unlock_bh(&t0_lock);
++		return -EBUSY;
++	}
++	spin_unlock_bh(&t0_lock);
++	if (t0_offset >= ARRAY_SIZE(t0_slots))
++		return -ERANGE;
++	for (i = t0_offset; i < t0_used && i < t0_offset + 4; i++)
++		n += scnprintf(buf+n, PAGE_SIZE-n, "%llu %u\n",
++				t0_slots[i].id, t0_slots[i].irq_delta);
++	return n;
++}
++static const struct kernel_param_ops mt_irq_ops = {.get = mt_irqs};
++module_param_cb(mt_irq, &mt_irq_ops, NULL, 0400);
++#endif
+ #endif
+ 
+ #ifdef CONFIG_MV643XX_ETH_T0
+@@ -2803,6 +3021,9 @@
+ 	if (unlikely(!budget && mp->oom))
+ 		return 0;
+ #ifdef CONFIG_MV643XX_ETH_T0
++#ifdef CONFIG_MV643XX_ETH_MEM_T0
++	mt_boundary(mp);
++#endif
+ 	s = t0_enter(mp, budget);
+ #endif
+ 
+--- a/net/core/page_pool.c
++++ b/net/core/page_pool.c
+@@ -378,6 +378,12 @@
+ EXPORT_SYMBOL(page_pool_create);
+ 
+ static void page_pool_return_page(struct page_pool *pool, netmem_ref netmem);
++#ifdef CONFIG_MV643XX_ETH_MEM_T0
++extern void mv_mem01_return(const struct page_pool *, const struct page *, unsigned int);
++#define MT_OBSERVE(p, m, n) do { if (!netmem_is_net_iov(m)) mv_mem01_return((p), netmem_to_page(m), (n)); } while (0)
++#else
++#define MT_OBSERVE(p, m, n) do { } while (0)
++#endif
+ 
+ static noinline netmem_ref page_pool_refill_alloc_cache(struct page_pool *pool)
+ {
+@@ -771,6 +777,7 @@
+ 	bool put;
+ 
+ 	put = true;
++	MT_OBSERVE(pool, netmem, 4);
+ 	if (static_branch_unlikely(&page_pool_mem_providers) && pool->mp_ops)
+ 		put = pool->mp_ops->release_netmem(pool, netmem);
+ 	else
+@@ -799,6 +806,8 @@
+ 	/* BH protection not needed if current is softirq */
+ 	in_softirq = page_pool_producer_lock(pool);
+ 	ret = !__ptr_ring_produce(&pool->ring, (__force void *)netmem);
++	if (ret)
++		MT_OBSERVE(pool, netmem, 3);
+ 	if (ret)
+ 		recycle_stat_inc(pool, ring);
+ 	page_pool_producer_unlock(pool, in_softirq);
+@@ -822,6 +831,7 @@
+ 	/* Caller MUST have verified/know (page_ref_count(page) == 1) */
+ 	pool->alloc.cache[pool->alloc.count++] = netmem;
+ 	recycle_stat_inc(pool, cached);
++	MT_OBSERVE(pool, netmem, 2);
+ 	return true;
+ }
+ 
+@@ -843,6 +853,7 @@
+ 		     unsigned int dma_sync_size, bool allow_direct)
+ {
+ 	lockdep_assert_no_hardirq();
++	MT_OBSERVE(pool, netmem, 1);
+ 
+ 	/* This allocator is optimized for the XDP mode that uses
+ 	 * one-frame-per-page, but have fallbacks that act like the
+@@ -983,6 +994,7 @@
+ 			recycle_stat_inc(pool, ring_full);
+ 			break;
+ 		}
++		MT_OBSERVE(pool, (__force netmem_ref)data[i], 3);
+ 	}
+ 	recycle_stat_add(pool, ring, i);
+ 	page_pool_producer_unlock(pool, in_softirq);

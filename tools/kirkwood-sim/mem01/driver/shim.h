@@ -182,7 +182,7 @@ struct page {
 static struct page_pool *page_pool_create(const struct page_pool_params *params)
 {
 	if (pool_fail) return NULL;
-	assert(!params->order && params->offset==32 && params->max_len==1536);
+	assert(!params->order && params->offset==32 && params->max_len==ALIGN(g->skb_size,32));
 	struct page_pool *pool=calloc(1,sizeof(*pool));
 	pool->p=*params;
 	pool->refs=1;
@@ -208,7 +208,7 @@ static void page_pool_destroy(struct page_pool *pool)
 		/* page_pool_scrub drops mappings even for outstanding SKBs. */
 		for (int i=0;i<256;i++)
 			if (records[i].pool == pool)
-				dma_unmap_page(NULL,(uintptr_t)records[i].base,1536,1);
+				dma_unmap_page(NULL,(uintptr_t)records[i].base,pool->p.max_len,1);
 		pool_put(pool);
 	}
 }
@@ -221,7 +221,7 @@ static struct page *page_pool_dev_alloc_pages(struct page_pool *pool)
 	page->pool=pool;
 	page->acquired=false;
 	if (pool->p.flags & PP_FLAG_DMA_MAP) {
-		if (!dma_map_page(NULL,page,32,1536,1)) { free(page);return NULL; }
+		if (!dma_map_page(NULL,page,32,pool->p.max_len,1)) { free(page);return NULL; }
 		for (int i=0;i<256;i++)
 			if (records[i].base == page->data+32) records[i].pool = pool;
 		dev_sync++;
@@ -235,7 +235,7 @@ static struct page *page_pool_dev_alloc_pages(struct page_pool *pool)
 
 static void page_pool_dma_sync_for_cpu(struct page_pool *pool,struct page *page,int off,int len)
 {
-	assert(pool==page->pool && off==0 && len==1536);
+	assert(pool==page->pool && off==0 && len==pool->p.max_len);
 	assert(!page->acquired && mapped(page->data+32));
 	page->acquired=true;
 	cpu_sync++;
@@ -248,7 +248,7 @@ static void page_pool_put_full_page(struct page_pool *pool,struct page *page,boo
 	if ((pool->p.flags & PP_FLAG_DMA_MAP) && !pool->retired) {
 		assert(page->acquired);
 		dev_sync++;
-		dma_unmap_page(NULL,(uintptr_t)page->data+32,1536,1);
+		dma_unmap_page(NULL,(uintptr_t)page->data+32,pool->p.max_len,1);
 	}
 	assert(!mapped(page->data+32));
 	free(page);
