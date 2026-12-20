@@ -43,7 +43,7 @@ Per 256 KiB meno 8 MiB, mediana e intervallo min–max. Con NFS a 8 MiB/s il pri
 
 ## Dimensioni attorno alla soglia del backend
 
-Tre GET sintetici completi da 16 MiB hanno usato un relay TCP temporaneo che inoltra invariati i frame SMB e riduce in memoria le lunghezze dei transform. Il relay è usato esclusivamente in una verifica separata dalle finestre di prestazione. Non sono pubblicati i frame o il contenuto. I tre digest e le lunghezze dei messaggi sono verificati sul TS-419P+.
+Tre GET sintetici completi da 16 MiB hanno usato un relay TCP temporaneo che inoltra invariati i frame SMB e riduce in memoria le lunghezze dei transform. Il relay è usato esclusivamente in una verifica separata dalle finestre di prestazione. Non sono pubblicati i frame o il contenuto. Il client ha verificato i tre digest sui file ricevuti dal TS-419P+. Il relay sul PC ha contato le lunghezze dei messaggi dal NAS al client.
 
 | READ | Messaggi pieni B × numero | Coda B | SMB isolato, MiB/s | SMB con NFS libero, MiB/s | NFS libero, MiB/s |
 |---|---:|---:|---:|---:|---:|
@@ -54,3 +54,14 @@ Tre GET sintetici completi da 16 MiB hanno usato un relay TCP temporaneo che ino
 Le colonne di throughput provengono da sei finestre distinte senza relay, una per taglia e offerta, con digest verificati. Il vettore CESA 37 ha totalizzato rispettivamente 6.694, 4.972 e 1.512 IRQ nelle finestre isolate. Nelle finestre miste ha totalizzato 6.994, 5.666 e 1.342 IRQ. Sono delta globali inclusivi delle altre operazioni della finestra. Per READ da 128 KiB il messaggio completo supera 131.072 B di 80 B. La lunghezza osservata e il contatore CESA non identificano il provider del singolo PDU. Il banco conserva perciò l'attribuzione come ignota. La replica bilanciata confronta successivamente 120 e 128 KiB a NFS libero.
 
 [Finestre soglie](smb-server-data/k5-physical/threshold.tsv) · [Framing verificato](smb-server-data/k5-physical/threshold-wire.json) · [Audit del provider C2](tools/smb-datapath/provider/c2.md)
+
+### Replica bilanciata a NFS libero
+
+Quattro finestre da 60 secondi, in due coppie, con ordine invertito. Le quattro copie SMB e le letture NFS sono integre. La velocità è misurata sui byte utili prima del termine.
+
+| Coppia | Ordine | SMB 128 → 120 KiB, MiB/s | NFS 128 → 120 KiB, MiB/s | Pausa file SMB 128 → 120 KiB, s | IRQ CESA 128 → 120 KiB |
+|---|---|---:|---:|---:|---:|
+| 1 | 120 poi 128 KiB | 1,160 → 2,500 | 23,183 → 22,383 | 4,800 → 2,100 | 1.496 → 5.870 |
+| 2 | 128 poi 120 KiB | 1,175 → 2,576 | 23,233 → 23,200 | 2,300 → 0,900 | 1.588 → 5.984 |
+
+Il divario di throughput si ripete in entrambe le direzioni di ordine. Gli IRQ CESA sono delta del vettore di sistema. La differenza fra taglie e IRQ resta un’associazione misurata, con attribuzione del provider al singolo messaggio ignota. Per separare granulometria e percorso del provider occorrono bracci alla stessa taglia con attribuzione verificata. Il massimo READ di produzione resta 8 MiB. [Dati per finestra e connessione](smb-server-data/k5-physical/threshold-replicate.tsv)
