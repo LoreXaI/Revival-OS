@@ -138,11 +138,12 @@ def counters(a,b,rx_bytes,tx_bytes):
         need(low-error<=left and right<=high+error,"counter host/uptime mismatch")
     busy = sum(t[i] for i in (0,1,2,5,6))*TICK
     e = delta(a["ethernet"],b["ethernet"],MIB_NAMES+ERRORS)
-    loss = [k for k in ERRORS+["rx_discard","rx_overrun"] if e[k]]
+    # Mixed MAC discard count. The guard covers errors, drops and overrun.
+    loss = [k for k in ERRORS+["rx_overrun"] if e[k]]
     rx = e["good_frames_received"]
     valid_cpu = busy<=end-start
     vectors = delta(a["irq"],b["irq"],a["irq"])
-    return optional(dict(irq=vectors, eth_delta=e, loss=loss,
+    return optional(dict(irq=vectors, eth_delta=e, rx_discard=e["rx_discard"], loss=loss,
                 irq_per_rx_mib={k:v*MIB/rx_bytes for k,v in vectors.items()} if rx_bytes else None,
                 irq_per_tx_mib={k:v*MIB/tx_bytes for k,v in vectors.items()} if tx_bytes else None,
                 eth_irq=b["eth_irq"]-a["eth_irq"], eth_span_ns=eth_ns,

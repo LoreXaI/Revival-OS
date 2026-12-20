@@ -17,7 +17,7 @@ EXTRA = ("status integrity md_state smb_bytes smb_verified_bytes smb_post_cutoff
          "nfs_verified_bytes read_max_bytes provider_requested provider_evidence fallback_data_bytes "
          "accelerated_bytes clients_detail rx_bytes tx_bytes before after worker_peak_rss_kib "
          "worker_peak_pss_kib minor_faults major_faults memavail_min_kib pressure cache_matched "
-         "counter_busy_ns eth_delta eth_irq eth_span_ns loss iowait_ns cpu_ns_per_rx_frame "
+         "counter_busy_ns eth_delta eth_irq eth_span_ns rx_discard loss iowait_ns cpu_ns_per_rx_frame "
          "cpu_ns_per_rx_mib cpu_ns_per_tx_mib tx_frames_per_s refill_success refill_failed rx_descriptors "
          "dashboard dashboard_p99_ns dashboard_max_ns stop_reason guard_causes "
          "digest_expected digest_observed source_row_sha256 storage irq_per_rx_mib irq_per_tx_mib phase_receipt_sha256").split()
@@ -157,6 +157,10 @@ def build(closed):
          and refs["plan"]==sha(encode(schedule(context))), "method drift")
     if kind=="physical":
         need({"joint_review","g2_manifest","stack","return","raw_manifest"}<=refs.keys(), "physical receipts")
+    need(closed.get("acquisition_id",batch)==batch,"acquisition namespace")
+    if not batch.endswith("-01"):
+        need("previous_manifest" in refs and refs["previous_manifest"]!=refs.get("raw_manifest"),
+             "retry provenance")
     attempts = closed["windows"]
     need(0<len(attempts)<=len(specs), "attempt count")
     rows = [record(s,i) for s,i in zip(specs,attempts)]
@@ -164,7 +168,10 @@ def build(closed):
          (len(rows)==len(specs) or rows[-1]["status"]!="success"), "silent omission or continuation")
     need(len({r["source_row_sha256"] for r in rows})==len(rows),"source alias")
     ids = {tuple(r[k] for k in IDS) for r in rows}
-    tcp = closed["tcp"]
+    for row in rows:
+        row["acquisition_id"] = batch
+    tcp = [dict(flow,acquisition_id=batch) for flow in closed["tcp"]]
+    need(all(flow.get("acquisition_id",batch)==batch for flow in closed["tcp"]), "mixed TCP acquisition")
     seen = set()
     for flow in tcp:
         key = tuple(flow[k] for k in IDS)
@@ -186,7 +193,7 @@ def build(closed):
                 expected.add("nfs1")
             need({a for k,a in seen if k==key}==expected,"socket coverage")
     files = {f"{name}.jsonl":b"".join(map(encode,items)) for name,items in (("windows",rows),("tcp",tcp))}
-    m = dict(schema_version="sim06-smb-v1",extension="rc-int-01-v2",campaign_id=C,batch_id=batch,
+    m = dict(schema_version="sim06-smb-v1",extension="rc-int-01-v2",campaign_id=C,batch_id=batch,acquisition_id=batch,
         source_kind=kind,source_base=P["source_base"],source_sha256=refs,build_sha=refs["build"],
         acquisition_sha=closed["acquisition_sha"],config=dict(P["stack"],config_id=specs[0]["image"]),
         clock=dict(app="client-monotonic",counter="nas-uptime",worker="nas-monotonic",tcp="nas-monotonic"),

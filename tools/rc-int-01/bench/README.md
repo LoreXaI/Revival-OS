@@ -91,3 +91,9 @@ Verifica isolata su host Linux, con compilatore C, tmpfs disponibile per 128 MiB
 python3 -B smoke_f1.py rx-tcp-small
 python3 -B smoke_f1.py rx-tcp-large
 ```
+
+### Scarti MAC e ripetizione dopo arresto
+
+Il delta misto `rx_discard` è un’osservazione separata in `eth_delta` e nel riepilogo. Da solo non identifica una perdita del flusso di prova. Il limite operativo `max_error_drop_overrun_delta` resta zero per `rx_errors`, `tx_errors`, `rx_dropped`, `tx_dropped` e `rx_overrun`. Un contatore assente o regressivo invalida la copertura. Restano invariati i controlli di integrità, domanda e prevalenza delle taglie. Un invio applicativo da 64 B può comparire nella classe 128–255 B sul filo. Se non prevalgono le due classi minori, il contrasto di taglia resta inconcludente.
+
+Conservare il primo tentativo interrotto e le posizioni non raggiunte. Una ripetizione esplicitamente autorizzata usa un nuovo `batch_id` e `acquisition_id` uguale al nuovo lotto, con `source_sha256.previous_manifest` riferito al lotto chiuso. L’ID di piano rimane invariato. Usare l’identità di acquisizione insieme a sessione, run e finestra nelle unioni, inclusi i socket. Ripartire dalla prima posizione dell’intero blocco. Mai accorpare le righe parziali con la ripetizione.

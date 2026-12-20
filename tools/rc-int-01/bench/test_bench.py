@@ -201,6 +201,15 @@ class Tests(unittest.TestCase):
                           r["cpu_ns_per_tx_mib"],r["tx_frames_per_s"],r["polls"]),
                          (500000000,2000000,250000000,None,80,None))
         self.assertEqual(r["irq"],{"30":50,"35":20,"37":1})
+        b["ethernet"]["rx_discard"] += 2
+        observed = o.counters(a,b,0,0)
+        self.assertEqual(observed["rx_discard"],2)
+        self.assertEqual(observed["eth_delta"]["rx_discard"],2)
+        self.assertEqual(observed["loss"],[])
+        for name in o.ERRORS:
+            item = deepcopy(b)
+            item["ethernet"][name] += 1
+            self.assertEqual(o.counters(a,item,0,0)["loss"],[name])
         b["ethernet"]["rx_overrun"] += 1
         self.assertEqual(o.counters(a,b,0,0)["loss"],["rx_overrun"])
         with self.assertRaises(ValueError):
@@ -240,6 +249,23 @@ class Tests(unittest.TestCase):
             if which=="kind": d["source_kind"]="physical"
             with self.assertRaises(ValueError,msg=which):
                 x.build(d)
+
+    def test_retry(self):
+        d = closed(self.path)
+        d["windows"][0]["after"]["ethernet"]["rx_discard"]=2
+        d["batch_id"]=d["session_id"]+"-02"
+        with self.assertRaises(ValueError):
+            x.build(d)
+        d["source_sha256"]["previous_manifest"]="f"*64
+        files,_ = x.build(d)
+        row = json.loads(files["windows.jsonl"].splitlines()[0])
+        self.assertEqual(row["rx_discard"],2)
+        self.assertEqual(row["loss"],[])
+        self.assertEqual(row["session_id"],d["session_id"])
+        self.assertEqual(row["acquisition_id"],d["batch_id"])
+        d["tcp"][0]["acquisition_id"]=d["session_id"]+"-01"
+        with self.assertRaises(ValueError):
+            x.build(d)
 
     def test_stop(self):
         d = closed(self.path)
