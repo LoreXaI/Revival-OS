@@ -186,23 +186,19 @@ if [[ -n $cesa_libtorrent ]]; then
     readelf -h "$cesa_libtorrent" | grep -Eq 'Machine:[[:space:]]+ARM'
     readelf -d "$cesa_libtorrent" | grep -Fq 'Library soname: [libtorrent.so.21]'
 fi
-# Only the integrated release template defaults to packaging S1.
-samba_s1=${REVIVAL_SAMBA_S1:-}
-if [[ -z $samba_s1 ]]; then
-    samba_s1=0
-    if [[ $release_template == 1 && -n $cesa_gnutls && -n $discovery_target ]]; then
-        samba_s1=1
-    fi
-fi
+samba_s1=${REVIVAL_SAMBA_S1:-auto}
 case "$samba_s1" in
     0) ;;
+    auto)
+        if [[ -z $cesa_gnutls || -z $discovery_target ]]; then samba_s1=0; fi
+        ;;
     1)
         [[ -n $cesa_gnutls && -n $discovery_target ]] || {
             printf '%s\n' 'S1 requires the verified private Samba and discovery packages.' >&2
             exit 2
         }
         ;;
-    *) printf '%s\n' 'REVIVAL_SAMBA_S1 must be 0 or 1.' >&2; exit 2 ;;
+    *) printf '%s\n' 'REVIVAL_SAMBA_S1 must be auto, 0 or 1.' >&2; exit 2 ;;
 esac
 if [[ -n $cesa_gnutls || -n $cesa_skcipher || -n $cesa_samba_manifest ]]; then
     [[ -n $cesa_gnutls && -n $cesa_skcipher && -n $build_host && -n $state_uuid && -n $modules ]] || {
@@ -476,9 +472,14 @@ if [[ $release_template == 1 ]]; then
     printf '1\n' >etc/revival/firmware-template
     chmod 0644 etc/revival/firmware-template
 fi
-if [[ $samba_s1 == 1 ]]; then
-    python3 -B "$here/samba-s1/install.py" "$scratch/root" "$build_host/bin/arm-linux-gcc" "$build_host/bin/patchelf"
-    sha256sum -c usr/share/revival/samba-s1/SHA256SUMS
+if [[ $samba_s1 != 0 ]]; then
+    s1_options=()
+    if [[ $release_template == 1 ]]; then s1_options+=(--template); fi
+    if [[ $samba_s1 == auto ]]; then s1_options+=(--auto); fi
+    python3 -B "$here/samba-s1/install.py" "$scratch/root" "$build_host/bin/arm-linux-gcc" "$build_host/bin/patchelf" "${s1_options[@]}"
+    if [[ $samba_s1 == 1 || -e usr/share/revival/samba-s1/SHA256SUMS ]]; then
+        sha256sum -c usr/share/revival/samba-s1/SHA256SUMS
+    fi
 fi
 # Check the actual merged root, including overlays installed after Buildroot.
 python3 "$here/workload/launch-audit.py" "$scratch/root" "${audit_options[@]}"

@@ -77,6 +77,11 @@ private_mapping_ready 1
     run("s1-enable", ok=False)
     run("status", stock)
     policy = marker(state / "cesa-enabled")
+    override = runtime / "s1-disabled"
+    run("status", s1, maps=gnutls + bridge)
+    run("s1-disable")
+    if override.stat().st_mode & 0o777 != 0o600 or override.read_bytes():
+        raise ValueError("S0 override must be empty and private")
     run("status", s0)
     with (runtime / "lock").open("rb") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
@@ -92,9 +97,15 @@ private_mapping_ready 1
     run("status", s1, ok=False)
     run("status", s1, ok=False, maps=gnutls + bridge + "/usr/lib/libgnutls.so.30\n")
     run("status", s1, ok=False, maps=bridge)
-    (runtime / "s1-enabled").chmod(0o644)
+    run("s1-disable")
+    override.chmod(0o644)
+    run("s1-disable", ok=False)
     run("status", s0)
-    (runtime / "s1-enabled").chmod(0o600)
+    override.unlink()
+    override.symlink_to(sandbox / "missing")
+    run("status", s0)
+    run("s1-disable", ok=False)
+    run("s1-enable")
     (sandbox / "crypto").write_text("driver : mv-ecb-aes\n")
     run("status", stock)
     (sandbox / "crypto").write_text("driver : mv-ecb-aes\ndriver : mv-cbc-aes\n")
@@ -103,6 +114,8 @@ private_mapping_ready 1
     policy.chmod(0o600)
     original = manifest.read_bytes()
     try:
+        manifest.unlink()
+        run("status", s0)
         manifest.write_bytes(b"invalid\n")
         run("status", s0)
         run("s1-enable", ok=False)
@@ -115,13 +128,64 @@ private_mapping_ready 1
     run("s1-disable")
     run("status", s0)
     run("status", s0, ok=False, maps=gnutls + bridge)
+    override.unlink()  # /run is recreated on reboot
+    run("status", s1, maps=gnutls + bridge)
+    # Keep the real startup and retry logic. Replace the external launcher
+    # and readiness probes so this fixture never touches a host service.
+    startup = sandbox / "startup"
+    events = sandbox / "events"
+    mock = preamble.replace("exec start-stop-daemon", "mock_launch")
+    if mock == preamble:
+        raise ValueError("unrecognized service launcher")
+    startup.write_text(mock + r"""
+address=192.0.2.1
+events=$runtime/../events
+prepare_runtime() { echo render >> "$events"; }
+sleep() { :; }
+mock_launch() {
+    echo "launch ${daemon##*/samba-}" >> "$events"
+    [ "$scenario" != exec_error ]
+}
+owned_pid() { echo 123; }
+listening() {
+    [ -s "$events" ] || return 1
+    [ "$(tail -1 "$events")" != stop ] || [ "$scenario" = port_busy ]
+}
+private_mapping_ready() {
+    [ "$scenario" != both_failed ] || return 1
+    [ "$daemon" != "$s1_daemon" ] || [ "$scenario" = normal ]
+}
+stop_owned() {
+    echo stop >> "$events"
+    [ "$scenario" != stop_failed ]
+}
+scenario=$SCENARIO
+select_state
+start_owned
+""")
+    def launch(scenario, expected, ok):
+        events.write_text("")
+        result = subprocess.run(["sh", startup, "start"], text=True, capture_output=True,
+                                env=dict(os.environ, SCENARIO=scenario), timeout=5)
+        actual = events.read_text().splitlines()
+        if (result.returncode == 0) != ok or actual != expected:
+            raise ValueError((scenario, expected, actual, result.returncode, result.stderr))
+
+    first = ["render", "launch s1/smbd"]
+    retry = first + ["stop", "launch cesa/smbd"]
+    launch("normal", first, True)
+    launch("s1_timeout", retry, True)
+    launch("both_failed", retry + ["stop"], False)
+    launch("port_busy", first + ["stop"], False)
+    launch("stop_failed", first + ["stop", "stop"], False)
+    launch("exec_error", first + ["stop"], False)
+    run("s1-disable")
+    launch("both_failed", ["render", "launch cesa/smbd", "stop"], False)
     run("s1-enable")
-    (runtime / "s1-enabled").unlink()  # empty /run after boot
-    run("status", s0)
     if list(state.iterdir()) != [policy] or policy.read_bytes():
         raise ValueError("unexpected state change")
     print("PASS host selector model with synthetic state, process markers and /proc inputs")
-    print("S0 -> S1 -> S0, lock, stopped-only, volatile marker, policy, manifest, mapping and driver guards")
+    print("S1 -> S0 -> S1, bounded startup retry, lock, stopped-only, volatile marker, policy, manifest, mapping and driver guards")
     print("No daemon, guest kernel, hardware or wire traffic in this test")
 
 

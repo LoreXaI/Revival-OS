@@ -9,6 +9,7 @@ import re
 import runpy
 import shutil
 import subprocess
+import sys
 import tempfile
 
 HERE = Path(__file__).resolve().parent
@@ -29,6 +30,9 @@ PINNED = {
     "usr/lib/samba/libsmbd-base-private-samba.so":
         "fd14504c3d48974f21ec6f07a1c6c0a121f76fed7fff70b58a15863112cee8e4",
 }
+# kit/clean-preview-link-metadata.py removes one unused .dynstr entry
+# from the reviewed private library before packaging the release template.
+TEMPLATE_GNUTLS = "98aad495e1b972ba04188d1fe8b0e1c596798f099c7e9a225f0a53accc47a328"
 SCRIPTS = {
     "usr/sbin/revival-smb-read-only": HERE.parent / "revival-smb-read-only",
     "usr/sbin/revival-discovery": HERE.parent / "discovery/revival-discovery",
@@ -46,8 +50,8 @@ def regular(root, name):
     return path
 
 
-def verify(root, overlay):
-    for name, expected in PINNED.items():
+def verify(root, overlay, pins=PINNED):
+    for name, expected in pins.items():
         if digest(regular(root, name)) != expected:
             raise ValueError(f"unreviewed S0 ABI: {name}")
     if str((root / "usr/lib/libnettle.so.8").readlink()) != Path(NETTLE).name:
@@ -58,7 +62,7 @@ def verify(root, overlay):
             raise ValueError(f"unexpected service script: {name}")
     manifest = regular(root, "usr/share/revival/samba-cesa/SHA256SUMS").read_text().splitlines()
     for name in (CESA["STOCK"], S0, GNUTLS):
-        if manifest.count(f"{PINNED[name]}  {name}") != 1:
+        if manifest.count(f"{pins[name]}  {name}") != 1:
             raise ValueError(f"incomplete CESA manifest: {name}")
 
 
@@ -101,12 +105,25 @@ def main():
     parser.add_argument("patchelf", help="Buildroot host patchelf")
     parser.add_argument("--headers", type=Path, help="target GnuTLS and Nettle includes outside CC sysroot")
     parser.add_argument("--overlay", type=Path, help="new five-file overlay for unmodified candidate S0")
+    parser.add_argument("--template", action="store_true", help="require the sanitized r5 library")
+    parser.add_argument("--auto", action="store_true", help="retain S0 for other verified CESA builds")
     args = parser.parse_args()
+    if args.overlay and (args.template or args.auto):
+        parser.error("an overlay requires the exact private S0 input")
     root = args.root.resolve(strict=True)
     if root == Path("/") or not root.is_dir():
         parser.error("choose an offline staging root")
     os.umask(0o022)
-    verify(root, args.overlay is not None)
+    pins = PINNED | {GNUTLS: TEMPLATE_GNUTLS} if args.template else PINNED
+    if args.auto and digest(regular(root, GNUTLS)) != pins[GNUTLS]:
+        # Only a clean S0 tree may skip the S1 install. Never leave a stale
+        # package selectable by the service on a different ABI.
+        for name in (S1, BRIDGE, MANIFEST):
+            if (root / name).exists() or (root / name).is_symlink():
+                raise ValueError(f"unexpected S1 payload: {name}")
+        print("Keeping S0: this CESA library is outside the r5 S1 profile", file=sys.stderr)
+        return
+    verify(root, args.overlay is not None, pins)
     destination = root
     with tempfile.TemporaryDirectory() as work:
         payload = build(root, Path(work), args.cc, args.patchelf, args.headers)
@@ -115,7 +132,7 @@ def main():
             destination = args.overlay.resolve(strict=True)
             payload.update(SCRIPTS)
         manifest = Path(work) / "SHA256SUMS"
-        checksums = PINNED | {name: digest(path) for name, path in payload.items() if name not in SCRIPTS}
+        checksums = pins | {name: digest(path) for name, path in payload.items() if name not in SCRIPTS}
         manifest.write_text("".join(f"{sha}  {name}\n" for name, sha in checksums.items()), encoding="ascii")
         payload[MANIFEST] = manifest
         for name in payload:

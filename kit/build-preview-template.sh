@@ -1,9 +1,9 @@
 #!/bin/bash
 # Assemble the LCD Net firmware template from the prepared TS-419P+ build inputs.
 set -euo pipefail
-samba_s1=1
+samba_s1=auto
 case ${1:-} in
-    --samba-s1) shift ;; # Retain the former explicit selection.
+    --samba-s1) samba_s1=1; shift ;; # Retain the former explicit selection.
     --samba-s0) samba_s1=0; shift ;;
     --*) printf 'Unknown option: %s\n' "$1" >&2; exit 2 ;;
 esac
