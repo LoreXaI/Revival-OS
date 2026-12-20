@@ -1,0 +1,74 @@
+# B1 · Memoria e copie nel GET SMB cifrato
+
+Base sperimentale `9131d2989d3b01e17fb86486ccf0ddc3f273c942`. I confronti a 120 KiB riguardano il solo listener privato. Il massimo ordinario resta 8 MiB. Le misure di CPU del worker comprendono tutti i suoi thread. Non vanno sommate ai tick del NAS o della singola chiamata.
+
+## Riferimento K5 ricalcolato
+
+[Sei finestre originali](smb-server-data/k5-cesa/matched-01.tsv), tre GET da 16 MiB sullo stesso worker per finestra e NFS offerto a 8 MiB/s. Cache SMB preparata con una lettura, residenza non misurata. [Verifica della selezione](smb-k5-cesa-provider.md) e [prestazioni](smb-k5-cesa-performance.md).
+
+| 48 MiB SMB | Fault minori | Per MiB | Per GET | Per 4.096 B utili | CPU worker mediana, ms/MiB |
+|---|---:|---:|---:|---:|---:|
+| Software | 2.223–3.461 | 46,31–72,10 | 741,00–1.153,67 | 0,181–0,282 | 146,88 |
+| AF_ALG | 11.917–11.956 | 248,27–249,08 | 3.972,33–3.985,33 | 0,970–0,973 | 64,38 |
+
+Zero fault maggiori in entrambe le serie. A parità di 48 MiB e tre GET si ottengono rapporti medi. Per separare il termine per GET da quello per MiB occorre variare i due fattori. Un contatore di fault può includere ritorni sulla stessa pagina, primo accesso, cambio di mapping o copy-on-write. Non identifica le pagine uniche, le copie o l'I/O fisico. Il denominatore storico di 12.288 unità da 4.096 B è aritmetico.
+
+Nel [GET diagnostico K5](smb-server-data/k5-cesa/aead-diag-01.tsv), per una risposta piena da 122.960 B la CPU mediana del thread dentro GnuTLS era 15,09–15,13 ms software e 4,85–4,87 ms AF_ALG. Per il file intero si osservavano 136 risposte piene e un residuo da 65.616 B. Queste prove senza NFS sono distinte dalle finestre sopra. L'osservatore del provider AF_ALG scrive anche la traccia.
+
+## Proprietà dal file alla rete
+
+La mappa segue il READ riuscito singolo cifrato, senza padding né compound. `D` indica i byte restituiti, `M = D + 80` il messaggio, `R` la lunghezza M arrotondata a 16 B. Le dimensioni allineate non implicano un indirizzo allineato alla pagina. La prova [Samba ARM in QEMU](tools/smb-datapath/tx-buffers/README.md) verifica il ramo vettoriale. Il [controllo B2](smb-8m-provider.md) identifica la sorgente r4. Il backend effettivo richiede verifica in ogni prova.
+
+| Sito e livello di evidenza | Proprietà e dimensioni | Primo uso, alias e fine vita |
+|---|---|---|
+| [AIO Samba 4.22.11](https://github.com/samba-team/samba/blob/samba-4.22.11/source3/smbd/smb2_aio.c#L351-L435) o [lettura sincrona](https://github.com/samba-team/samba/blob/samba-4.22.11/source3/smbd/smb2_read.c#L590-L691), sorgente | Cache file del kernel e buffer talloc privato della lettura, lungo quanto richiesto. Indirizzo dell'allocatore, nessun vincolo di pagina dimostrato | Il pread scrive nella memoria Samba. La risposta conserva D byte e ne trasferisce la proprietà con talloc_steal. Il percorso cifrato esclude sendfile. Ramo AIO effettivo e traffico di cache per richiesta ignoti |
+| [Risposta Samba](https://github.com/samba-team/samba/blob/samba-4.22.11/source3/smbd/smb2_server.c#L3660-L3905) e [firma](https://github.com/samba-team/samba/blob/samba-4.22.11/libcli/smb/smb2_signing.c#L656-L788), sorgente e replay ARM | Richiesta proprietaria di header SMB2 64 B, corpo 16 B, vettore dati D e transform 52 B. Descrittori puntano a buffer scrivibili separati. Tag locale 16 B sullo stack | Samba prepara intestazioni e crediti. I 32 B associati riferiscono il transform a offset 20, inclusi gli 11 B del nonce. Il tag torna nel transform solo al successo. L'handle GnuTLS appartiene alla chiave e sopravvive alla chiamata |
+| [GnuTLS 3.8.13](https://github.com/gnutls/gnutls/blob/3.8.13/lib/crypto-api.c#L1603-L1710), sorgente e contatori ARM a 8 MiB | Due temporanei privati ottenuti con gnutls_realloc. Prima 32 B di AAD e M B di messaggio, poi crescita di M a M + 16 B. Nessun requisito di pagina. Possibile spostamento | append_from_iov copia gli input. Il provider lavora in place nel temporaneo cresciuto. copy_to_iov ridistribuisce M byte, il tag va nello stack Samba. Su uscita anche per errore i due store sono liberati. Spostamenti interni ed eventuale riuso dell'allocatore ignoti |
+| [Backend r4](../../../cesa/smb-ccm-transform-lab/prepare.py) e [corpo incorporato](../../../cesa/src/ccm-batch-fixture.c), sorgente rigenerata | Array statici per processo sotto lock. mac_input 131.136 B a byte, stream_words 131.088 B a uint32_t, private_plain 131.072 B a byte. Totale 393.296 B di capacità virtuale per processo | In TX riuscito mac_input riceve prefisso e M byte, stream_words viene scritto a parole. Aree distinte dal temporaneo GnuTLS. Ogni ritorno operativo pulisce le zone usate e il tag locale. Il lock delimita il riuso. private_plain serve alla ricezione. La disponibilità degli array non implica residenza |
+| AF_ALG, sorgente e [test delle lunghezze](tools/smb-datapath/provider/README.md) | Coppia di socket legata al contesto. Un socket operativo per invio, chiuso dopo l'operazione. Iovec e controllo sullo stack. CBC R + 64 B, ECB R + 16 B | Su successo sendmsg poi recv sullo stesso buffer utente per ciascuna operazione. L'output è combinato nel temporaneo GnuTLS. Conservare separati byte API in entrambe le direzioni, scritture, XOR e pulizie. Byte delle copie interne, pin, DMA e riuso kernel ignoti |
+| [Coda TCP Samba](https://github.com/samba-team/samba/blob/samba-4.22.11/source3/smbd/smb2_server.c#L4790-L4950), sorgente | La richiesta trattiene i vettori fino all'avanzamento completo. La coda può avere più risposte vive sullo stesso worker | Dopo cifratura riuscita il percorso sendmsg avanza le iovec sulle scritture parziali. Il contesto è liberato allo svuotamento o trattenuto nella coda ACK quando richiesta. Il kernel gestisce il socket e il successivo invio. Nessuna deduzione di zero-copy |
+
+In RX il percorso di apertura usa memoria privata fino alla verifica, copia al successo e cancella il temporaneo. Con contesa il profilo guard-contention può usare un temporaneo dinamico RX. Questa attività riguarda anche i comandi in ingresso. Non si aggiunge al conteggio delle copie TX. Il sorgente generato è quello con `--hardware-only --guard-contention --optimized-ccm`, SHA-256 `94c712926e56fb6327ff4b25bae0eeb37a94cd67f7b8b8bdf0fcb15f0282252c`. L'API GnuTLS locale ispezionata ha SHA-256 `3e733b8bc5cc3609f945da05695e9ab53bab077de7a4d51412e5549756b78c2c`.
+
+## Bilancio strutturale
+
+[Calcolo ripetibile](../../../tools/smb-datapath/memory-8m/memory_model.py). Per singola risposta stock, la raccolta e ridistribuzione copiano 2M B in sei memcpy sui tre vettori. Si aggiungono 32 B associati e due trasferimenti del tag da 16 B ciascuno. Le tre richieste all'allocatore sommano 2M + 48 B con picco logico M + 48 B per chiamata. La crescita può riusare l'indirizzo o causare una copia interna aggiuntiva. Esclusi la risposta Samba, i metadati e i dettagli interni delle librerie.
+
+| Domanda SMB a 120 KiB | Chiamate dati | Coda per GET, B inclusi header | Raccolta + ridistribuzione, B | Copia dati in CBC se tutto CESA, B | Richieste realloc |
+|---|---:|---:|---:|---:|---:|
+| 1 × 48 MiB | 410 | 73.808 | 100.728.896 | 50.364.448 | 1.230 |
+| 3 × 16 MiB | 411 | 65.616 | 100.729.056 | 50.364.528 | 1.233 |
+| 12 × 4 MiB | 420 | 16.464 | 100.730.496 | 50.365.248 | 1.260 |
+
+I conteggi a 120 KiB derivano dalla geometria prevista e dai siti sorgente. Per tre GET da 16 MiB interamente CESA si aggiungono 50.364.528 B di XOR dati, 50.390.832 B CBC e 50.371.104 B ECB richiesti a **ciascuna** direzione API e 100.761.936 B di pulizia dei due array. Non includono scritture dei contatori, controllo e piccoli campi di servizio. Il picco logico GnuTLS per chiamata piena è 123.008 B. Con N processi e una chiamata piena contemporanea per processo, tali temporanei richiedono N × 123.008 B oltre a N × 393.296 B di capacità statica. I dati Samba ancora in coda dipendono dal numero di risposte vive. L'RSS del sistema non si ricava sommando questi valori.
+
+A 8 MiB un READ pieno stock supera la soglia hardware. [Contatori ARM](tools/smb-datapath/tx-buffers/summary.csv) e [coppie staged/direct](tools/smb-datapath/tx-pairs/README.md) confermano 16.777.376 B di copie esplicite evitabili per risposta. Il livello vettoriale stock passa da 8.388.736 B a 232 B nel cursore software, delta 8.388.504 B. Il diverso controllo staged include già i 232 B. Il [pilota storico con MAC originale](smb-copy-qualification.md) osservava una riduzione del picco RSS di 7,48–8,23 MiB per stream32 in tre coppie. Il passaggio cambia anche l'ingresso nel provider. Questi risultati non quantificano alcun risparmio per CESA a 120 KiB.
+
+## Protocollo B1 e attribuzione
+
+Il [runner](../../../tools/smb-datapath/memory-8m/fault_runner.py) è un adattatore del banco privato matched K5. L'avvio fisico resta al coordinatore. La pianificazione, il modello dei byte e i test sintetici usano solo la libreria standard.
+
+```sh
+cd tools/smb-datapath/memory-8m
+python3 -B fault_runner.py --plan pilot
+python3 -B fault_runner.py --plan shape
+python3 -B memory_model.py
+python3 -B -m unittest discover
+```
+
+- A 120 KiB si alternano software e AF_ALG. Il pilota prevede prima tre GET da 16 MiB a +2, +22 e +42 s e poi due sessioni inattive in ordine inverso. La durata è 60 s anche per il controllo senza GET, con NFS offerto a 8 MiB/s. La matrice shape alterna 1 × 48 MiB, 12 × 4 MiB a passo 5 s e 3 × 16 MiB. Fixed varia il totale su tre GET. Fresh ripete un GET da 16 MiB con nuovo worker per finestra. Nei piani ogni braccio riparte su un listener privato nuovo e usa un solo worker persistente fra i GET. Solo le prove completate e verificate entrano nei confronti.
+- La verifica del PID e dello starttime avviene a ogni lettura del worker isolato. Minflt, majflt, utime e stime provengono dal processo con tutti i thread. I campi dei figli restano separati. RSS e VmHWM sono in KiB. VmHWM è cumulativo dalla creazione del processo, incluso l'accesso iniziale. MemAvailable, swap, reclaim, refault e pressione appartengono al sistema. I dati opzionali mancanti sono nulli. Il confronto di oom_kill dove disponibile affianca il guardiano obbligatorio. La dimensione di pagina deriva dalla sonda di residenza eseguita sul NAS per la fixture NFS prima e dopo il blocco.
+- I segmenti vanno dalla lettura precedente al campione dopo il completamento del GET successivo. Comprendono attese deliberate, metadati e attività dello stesso worker. I tempi di risposta e progresso contiguo sono invece interni al GET. La lettura termina prima del controllo del digest locale. Dopo l'ultimo GET si osserva anche la coda della finestra. Il controllo finale dell'albero e quit hanno un intervallo client separato. Non è disponibile un ultimo delta del worker dopo la scomparsa dell'albero.
+- La [sonda di fault](../../../tools/smb-datapath/memory-8m/aead-faults.c) avvolge la chiamata TX vettoriale originale e la chiamata contigua al suo interno, senza modificare gli argomenti o l'esito. Il [riduttore](../../../tools/smb-datapath/memory-8m/fault_probe.py) rifiuta delta negativi, chiamate dati mancanti o sovrapposte, coda diversa e divergenze dai controlli del relay. Conserva separati gli eventi del thread durante le chiamate, quelli del processo durante gli intervalli esterni delle stesse chiamate e quelli fra chiamate. Il denominatore di processo parte appena prima della prima risposta dati e finisce subito dopo l'ultima. Esclude preparazione antecedente, login e chiusura. Non si può sottrarre questo conteggio dai GET con NFS e durata diversa.
+- Due letture getrusage sul thread racchiudono la misura con gli orologi monotono e CPU. Altre due letture dello stesso thread delimitano la chiamata contigua. Le letture di processo esterne includono i thread concorrenti. Il logging della sonda è successivo all'intervallo. Il log del provider, quando attivo, è interno. L'opzione paired abbina la sonda attiva a un controllo spento per provider in due ordini. Eventi di altre attività sullo stesso thread e costo degli orologi rimangono nel tratto osservato. Non si ricavano mmap, munmap, numero di pagine fisiche o costo DMA dai soli contatori.
+
+La chiamata GnuTLS contigua è interponibile nella libreria ARM r4 (`R_ARM_JUMP_SLOT` per `gnutls_aead_cipher_encrypt@@GNUTLS_3_4`). L'osservatore esige un solo passaggio interno con stessa lunghezza per ogni risposta dati. L'intervallo precedente comprende raccolta, allocazione e controlli. Il tratto centrale comprende il provider, l'adattatore GnuTLS e la sua eventuale traccia. Il tratto successivo comprende ridistribuzione e rilascio. Una misura a vuoto con orologi e contatore precede ogni chiamata. Si riporta separatamente. Non corregge i risultati per il costo del tracciatore, le prime risoluzioni dei simboli o l'effetto sullo stato dell'allocatore.
+
+[Controllo di riduzione](../../../tools/smb-datapath/memory-8m/reduce_b1.py) su lotti chiusi e con pulizia verificata. La proiezione elimina PID e istante d'avvio oltre a nomi e percorsi privati. Gli identificativi di campagna sono distinti dai blocchi K5. La riproduzione fisica richiede il banco privato qualificato e l'esclusiva del coordinatore. `matched.py` deve avere SHA-256 `44cbe4802c9ebb608999417b5ed33da7257fdc1faa08df00eb1fbddaa68d5758`. Per la sonda è necessario il launcher K5 `3508f5b28c9279402128d73642252325224bafe340a4830d549712615ae8946b`. Il percorso di prova locale ricostruisce solo la sonda, usando il toolchain ARM del banco e la directory già verificata di [tx-buffers](tools/smb-datapath/tx-buffers/README.md).
+
+```sh
+python3 -B fault_probe.py --provider-dir "$B1_PRIVATE_HARNESS" --probe b1-faults.arm.so --build
+O="$REPLAY" QEMU="$QEMU" bash smoke.sh
+```
+
+La build con `-O2 -Wall -Wextra -Werror -fPIC -shared` e `-ldl` ha prodotto un oggetto ARM EABI5 soft-float con SHA-256 `eed725a8698d57d84ba2faae24f550af19978247ac6daef2ab58488a7a107e96` dal [sorgente](../../../tools/smb-datapath/memory-8m/aead-faults.c) `109b4a9b201122444ccec44bb55cbab643c81f4b1bd4d535fcdc1bb6bf68485e`. Lo [smoke test](../../../tools/smb-datapath/memory-8m/smoke.sh) ha verificato sullo stub host propagazione degli errori ed errno con e senza log. Sotto QEMU ARM926 le cinque chiamate software su Samba r4 hanno conservato il risultato di riferimento, apertura e rifiuto delle alterazioni. La copertura della chiamata interna è risultata 5/5. Questi esiti qualificano il funzionamento dell'osservatore. I conteggi di QEMU non stimano i fault sul NAS.
