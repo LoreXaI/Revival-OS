@@ -2,6 +2,8 @@
 
 Base sperimentale `9131d2989d3b01e17fb86486ccf0ddc3f273c942`. I confronti a 120 KiB riguardano il solo listener privato. Il massimo ordinario resta 8 MiB. Le misure di CPU del worker comprendono tutti i suoi thread. Non vanno sommate ai tick del NAS o della singola chiamata.
 
+**Il sito con più fault minori è la copia dei dati nel temporaneo GnuTLS.** Con un GET continuo da 16 MiB si osservano 205 fault in software e 1.629 con AF_ALG in questa copia. Con 29 GET da una risposta a intervalli di 2 s se ne osservano 785 per braccio. La residenza del temporaneo cambia fra le richieste anche quando ricorre lo stesso indirizzo virtuale. Manca un riuso qualificato per questo buffer, quindi P1 resta differito.
+
 ## Riferimento K5 ricalcolato
 
 [Sei finestre originali](smb-server-data/k5-cesa/matched-01.tsv), tre GET da 16 MiB sullo stesso worker per finestra e NFS offerto a 8 MiB/s. Cache SMB preparata con una lettura, residenza non misurata. [Verifica della selezione](smb-k5-cesa-provider.md) e [prestazioni](smb-k5-cesa-performance.md).
@@ -56,6 +58,8 @@ python3 -B memory_model.py
 python3 -B contrast.py b1-pilot-01
 python3 -B contrast.py b1-probe-01
 python3 -B contrast.py b1-geometry-01
+python3 -B site_summary.py pace-2s-sites-1pair-01
+python3 -B site_summary.py b1-sites-02
 python3 -B -m unittest discover
 ```
 
@@ -180,6 +184,26 @@ Il contatore della copia e l'aumento della residenza coincidono numericamente in
 ### Confronto continuo con la sonda dei siti
 
 Nel [primo tentativo](../../../tools/smb-datapath/qualification-8m/sim06/b1-sites-01/windows.jsonl) il riduttore richiedeva erroneamente la coda da 65.616 B all'ultima posizione. La risposta di coda compare alla posizione 135 su 137. Le lunghezze sul relay e quelle osservate coincidevano, il digest era valido. Il tentativo interrotto rimane escluso. Il [controllo successivo](../../../tools/smb-datapath/memory-8m/sites_continuous.py) esige ancora esattamente 136 risposte da 122.960 B e una da 65.616 B, con la stessa distribuzione sul relay. Conserva l'ordine reale delle chiamate senza dedurne gli offset del file.
+
+I [due GET ripetuti](../../../tools/smb-datapath/qualification-8m/sim06/b1-sites-02/windows.jsonl) da 16 MiB senza NFS hanno superato la verifica del contenuto e delle dimensioni sul relay. La coda compare alla posizione 132 in software e 137 con AF_ALG. I registri originali e l'esportazione anonima coincidono per tutte le 274 chiamate sui campi condivisi. La sonda ha osservato 3.836 eventi sui 3.836 attesi.
+
+| Profilo | Minflt thread TX | Allocazione messaggio | Copia header da 64 B | Copia dati, incluse code | Chiamata contigua | CPU thread TX, ms |
+|---|---:|---:|---:|---:|---:|---:|
+| Software | 212 | 7 | 0 | 205 | 0 | 2.087,85 |
+| AF_ALG | 1.752 | 61 | 2 | 1.629 | 60 | 675,43 |
+
+I 60 fault interni AF_ALG riguardano il primo READ. Gli altri siti, inclusi crescita e rilasci, contano zero. Nessun fault maggiore sul thread, nessun fault minore fuori dai siti durante le chiamate o nelle letture a vuoto. Per GET si osservano 411 richieste di memoria per 33.582.928 B cumulativi, 274 rilasci e 33.576.352 B di copie esplicite del messaggio. Tutte le crescite avvengono sul posto.
+
+| Risposte piene per braccio | Temporaneo già tutto residente all’allocazione | Copie dati con 29 / 1 / 0 minflt | Aumento totale pagine residenti durante la copia | Minflt nella copia della coda |
+|---|---:|---:|---:|---:|
+| Software | 127/136 | 7 / 2 / 127 | 205 | 0 |
+| AF_ALG | 78/136 | 56 / 2 / 78 | 1.626 | 3 |
+
+Le sorgenti di tutte le risposte piene risultano interamente residenti al campionamento. Dopo la copia anche i 272 temporanei risultano interamente residenti. Il loro aumento di residenza fra la fine del corpo da 16 B e la fine della copia dati coincide con i fault del tratto in 272 casi su 272, inclusi 67 con aumento positivo. La stessa uguaglianza vale per entrambe le code. Non identifica la singola istruzione o pagina del fault.
+
+Su 136 transizioni per braccio la base del temporaneo iniziale coincide con quella finale precedente 118 volte in software e 72 con AF_ALG. La sorgente ripete la base solo due volte in ciascun braccio. Si contano rispettivamente 16 e 50 offset di pagina distinti del temporaneo iniziale, 111 e 65 della sorgente. Limitando il conteggio alle transizioni verso risposte piene con la stessa base del temporaneo si osservano zero fault nella copia in tutti i 117 e 72 casi. Nei GET cadenzati si osservano invece 27 fault in ciascuna delle 28 transizioni per braccio, pur con la stessa base.
+
+Questo confronto documenta la dipendenza dal carico. Cambiano insieme numero di comandi, cadenza, concorrenza dei READ, NFS e uso del relay. È disponibile un solo GET continuo per profilo con la sonda dei siti attiva, senza controllo spento nello stesso lotto. Non si può attribuire lo scarto a un singolo fattore né trasferire il conteggio del thread all'intero worker nelle finestre da 48 MiB.
 
 ### Riuso effettivamente disponibile per P1
 
