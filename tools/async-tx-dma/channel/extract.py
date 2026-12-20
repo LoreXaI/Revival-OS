@@ -56,7 +56,7 @@ def assemble(src, obj, work):
     part(at+"async_xor.c", "/* do_async_xor", "MODULE_AUTHOR")
     part(at+"async_pq.c", "static struct page *pq_scribble_page;", "static int __init async_pq_init")
     part(at+"async_raid6_recov.c", "struct dma_async_tx_descriptor *\nasync_raid6_2data_recov(",
-         "MODULE_DESCRIPTION")
+         "MODULE_AUTHOR")
     part("drivers/md/raid5.c", "static struct dma_async_tx_descriptor *\nasync_copy_data(",
          "static void ops_complete_biofill")
     fixture("stripe.h")
