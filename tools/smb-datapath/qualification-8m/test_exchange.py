@@ -126,6 +126,29 @@ class Evidence(unittest.TestCase):
             self.assertIsNone(row["worker_cpu_ns"])
             self.assertIsNone(row["smb_bytes"])
 
+    def test_pace(self):
+        import pace_reduce as p
+        for step in (2,4):
+            plan, _ = p.plan(f"pace-{step}s-basic-1pair-01")
+            def get(slot, second):
+                t = second*p.SEC
+                return dict(slot=slot,planned_ns=t,sent_ns=t+1,flushed_ns=t+2,lateness_ns=1,
+                            pull_begin_ns=t+3,first_submit_ns=t+4,first_submitted_ns=t+5,first_recv_ns=t+6,
+                            first_sink_ns=t+7,last_sink_ns=t+7,pull_end_ns=t+8,verified_ns=t+9,
+                            first_read_ns=5, submit_to_recv_ns=2,max_contiguous_gap_ns=6,local_bytes=p.CAP,
+                            digest_match=True,sha256=p.DIGEST,read_lengths={str(p.CAP):1})
+            gets = [get(i, t) for i,t in enumerate(plan["get_offsets_s"],1)]
+            sw = dict(pair_id="1",provider_requested="software",cadence=p.actions(plan,0,gets))
+            self.assertEqual(sw["cadence"]["max_interval_ns"],step*p.SEC)
+            gets[1].update(first_submit_ns=gets[1]["first_submit_ns"]+1,submit_to_recv_ns=1)
+            hw = dict(pair_id="1",provider_requested="afalg",cadence=p.actions(plan,0,gets))
+            self.assertEqual(p.differences(hw,sw)["interval_ns"][:2],[1,-1])
+            with self.assertRaises(ValueError):
+                p.actions(plan,0,gets[:-1])
+            gets[0]["read_lengths"] = {str(p.CAP//2):2}
+            with self.assertRaises(ValueError):
+                p.actions(plan,0,gets)
+
     def test_available_batches(self):
         for folder in (e.HERE/"sim06").glob("*"):
             if folder.is_dir():

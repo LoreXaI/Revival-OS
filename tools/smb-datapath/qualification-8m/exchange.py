@@ -256,15 +256,15 @@ def progress_stats(progress, duration):
 
 
 
-def interrupted(case, row, planned):
-    attempt = read(case/"attempt.json")
+def interrupted(case, row, planned, filename="attempt.json"):
+    attempt = read(case/filename)
     require(attempt["status"] == "interrupted", "missing interruption record")
     exc = attempt.get("exception")
     if exc not in ("ValueError", "OSError", "RuntimeError", "TimeoutError", "CalledProcessError",
                    "TimeoutExpired", "BrokenPipeError", "KeyboardInterrupt", "AssertionError"):
         exc = "other"
     row.update(status="interrupted", stop_reason="case_incomplete", exception_class=exc,
-               planned_windows=planned, attempt_sha256=sha((case/"attempt.json").read_bytes()),
+               planned_windows=planned, attempt_sha256=sha((case/filename).read_bytes()),
                smb_bytes=None, integrity=None, smb_verified_bytes=None)
     if (case/"phases.jsonl").exists():
         phase, = [decode(s) for s in (case/"phases.jsonl").read_bytes().splitlines()]
@@ -373,6 +373,10 @@ TIMED = ("p0-reference-01", "p2-copy-limit-01", "p2-copy-solo-01", "p2-copy-free
 
 
 B1 = tuple("b1-"+stage+"-01" for stage in ("pilot", "historical", "idle", "shape", "fixed", "fresh", "geometry"))
+
+
+PACE = tuple(f"pace-{step}s-{profile}-{pairs}pair-{n:02d}" for step in (2,4)
+             for profile in ("basic","sites") for pairs in (1,2,3) for n in (1,2))
 
 
 def audit_worker(row):
@@ -695,7 +699,7 @@ def validate(folder):
     if batch == DIAG:
         require((rows, sources, sockets) == diagnostic(), "diagnostic mismatch")
         return rows
-    require(batch in TIMED + B1 + PROBE + (COPY_DIAG, OBSERVED), "unknown batch")
+    require(batch in TIMED + B1 + PACE + PROBE + (COPY_DIAG, OBSERVED), "unknown batch")
     require(all(re.fullmatch(r"[a-f0-9]{64}", s) for s in sources.values()), "source hash")
     if batch in PROBE:
         require(not sockets, "unexpected TCP")
@@ -706,6 +710,9 @@ def validate(folder):
         require(not sockets, "unexpected TCP")
         verify_copy(rows)
         return rows
+    if batch in PACE:
+        import pace_reduce
+        pace_reduce.verify(rows, batch)
     if batch.startswith("p0"):
         sequence = [("opening", "afalg", "r4", 8*MIB, "opening")]
         for pair in (1, 2, 3):
@@ -717,7 +724,7 @@ def validate(folder):
                     for mode in (("stock", "stream32") if pair != 2 else ("stream32", "stock"))]
     if batch == OBSERVED:
         sequence = sequence[:2]
-    require(batch in B1 or len(rows) == len(sequence) or
+    require(batch in B1 + PACE or len(rows) == len(sequence) or
             (rows[-1]["status"] == "interrupted" and len(rows) < len(sequence)
              and rows[-1]["planned_windows"] == len(sequence)), "plan coverage")
     prior = last_counter = last_eth = 0
@@ -735,7 +742,7 @@ def validate(folder):
                 "overlapping NAS intervals")
         last_counter = row["after"]["uptime_end_ns"]
         last_eth = row["after"]["eth_uptime_ns"]
-        if batch in B1:
+        if batch in B1 + PACE:
             audit_worker(row)
             stats = counters(row["before"], row["after"]) | percentiles(row["dashboard"])
             require(all(row[k]==v for k,v in stats.items()), "B1 counters")
@@ -779,7 +786,7 @@ def publish(dest, batch, rows, sources, sockets):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--create", choices=[DIAG, COPY_DIAG, OBSERVED, *TIMED, *B1, *PROBE])
+    parser.add_argument("--create", choices=[DIAG, COPY_DIAG, OBSERVED, *TIMED, *B1, *PACE, *PROBE])
     parser.add_argument("--source", type=Path, help="closed private timed directory")
     args = parser.parse_args()
     if args.source and args.create == DIAG:
@@ -790,6 +797,9 @@ def main():
         convert = memory if args.create in B1 else timed
         if args.create == DIAG:
             data = diagnostic()
+        elif args.create in PACE:
+            import pace_reduce
+            data = pace_reduce.convert(args.source, args.create)
         elif args.create in PROBE:
             data = probe(args.source, args.create)
         elif args.create == COPY_DIAG:
