@@ -35,6 +35,8 @@ def case(folder, program):
                 max_read_gap_ns=1, max_contiguous_gap_ns=3, first_read_ns=4, first_contiguous_ns=5,
                 out_of_order_count=0, peak_outstanding_bytes=100, credit_blocked_checks=0, verified_ns=t+9,
                 local_bytes=16*b1.MIB, digest_match=True, sha256="a"*64, read_lengths={"122880":136, "65536":1}))
+    if not program.get("sample_after_get", True):
+        raw = [raw[0], raw[-1]]
     lines(folder / "schedule.jsonl", schedule)
     lines(folder / "worker-points.private.jsonl", raw)
     lines(folder / "segments.jsonl", [dict(b1.delta(x, y), through=y["label"]) for x, y in zip(raw, raw[1:])])
@@ -71,6 +73,18 @@ class TestProjection(unittest.TestCase):
             (root / "case-02/trace.txt").write_bytes(b"")
             with self.assertRaises(ValueError):
                 reduce_b1.read_batch(root)
+
+    def test_endpoints(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "case-03"
+            program = b1.plan("geometry")[2]
+            case(root, program)
+            result = reduce_b1.timed(root, 3, program)
+            self.assertFalse(result["sample_after_get"])
+            self.assertEqual(len(result["segments"]), 1)
+            self.assertEqual(len(result["gets"]), 3)
+            with self.assertRaises(ValueError):
+                reduce_b1.timed(root, 3, program | dict(sample_after_get=True))
 
     def test_geometry(self):
         stock = memory_model.ledger(8*b1.MIB, 8*b1.MIB, 1, False)

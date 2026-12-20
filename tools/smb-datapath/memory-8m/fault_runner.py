@@ -22,6 +22,7 @@ PLANS = {
     "shape": [(1, 48), (12, 4), (3, 16)],
     "fixed": [(3, 4), (3, 16)],
     "fresh": [(1, 16)] * 3,
+    "geometry": [(1, 48), (3, 16), (3, 4), (1, 16), (12, 4)],
 }
 MATCHED_SHA = "44cbe4802c9ebb608999417b5ed33da7257fdc1faa08df00eb1fbddaa68d5758"
 STATUS = ("VmRSS", "VmHWM", "RssAnon", "RssFile", "RssShmem", "VmSwap", "VmData")
@@ -44,6 +45,11 @@ def plan(name):
                                get_offsets_s=[2 + i * (60 // n) for i in range(n)],
                                get_bytes=mib * MIB, planned_bytes=n * mib * MIB,
                                max_dispatch_delay_ns=SEC // 4, load="scheduled-whole-get" if n else "idle-tree"))
+    if name == "geometry":
+        # The pilot post-GET SSH took up to 5.32 s. Keep only the two
+        # window endpoints in every arm of this 5-second-cadence contrast.
+        for row in result:
+            row["sample_after_get"] = False
     return result
 
 
@@ -138,6 +144,8 @@ def check_trace(events, arm, size, gets):
 def window(m, case, state, row, endpoint, proc, target):
     points = []
     idle = not row["get_offsets_s"]
+    per_get = row.get("sample_after_get", True)
+    check(type(per_get) is bool, "invalid worker sampling mode")
     original_get = m.validate_get
     original_result = m.worker_result
 
@@ -162,13 +170,15 @@ def window(m, case, state, row, endpoint, proc, target):
                        first_read_ns=recv[0] - sent, first_contiguous_ns=sinks[0] - sent,
                        max_contiguous_gap_ns=max(b - a for a, b in zip([sent] + sinks, sinks)))
         check(points[-1]["reply_ns"] <= sent, "sampling overlaps GET")
-        capture(part.stem, points[0]["clk_tck"])
+        if per_get:
+            capture(part.stem, points[0]["clk_tck"])
         return metrics, recv, sinks
 
     def no_get(folder, program, client, dest, start, deadline):
         for i, offset in enumerate((2, 22, 42), 1):
             m.wait_until(client, start + offset * SEC)
-            capture(f"idle-{i:02d}", points[0]["clk_tck"])
+            if per_get:
+                capture(f"idle-{i:02d}", points[0]["clk_tck"])
         m.wait_until(client, deadline)
         with (folder / "read-timeline.csv").open("rb") as stream:
             check(stream.readline().startswith(b"start_ns,end_ns,event,") and not stream.read()

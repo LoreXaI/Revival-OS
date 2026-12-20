@@ -70,7 +70,10 @@ def timed(folder, sequence, program):
     check(raw[0] == phase["worker_before"] and raw[-1] == phase["worker_after"], "endpoint mismatch")
     points = [public_point(p) for p in raw]
     n = len(program["get_offsets_s"])
-    labels = ["window_start"] + [("get-" if n else "idle-") + f"{i+1:02d}" for i in range(n or 3)] + ["window_end"]
+    per_get = program.get("sample_after_get", True)
+    check(type(per_get) is bool, "invalid sampling mode")
+    internal = (n or 3) if per_get else 0
+    labels = ["window_start"] + [("get-" if n else "idle-") + f"{i+1:02d}" for i in range(internal)] + ["window_end"]
     check([p["label"] for p in raw] == labels, "missing or reordered worker point")
     segments = [dict(b1.delta(a, b), through=b["label"]) for a, b in zip(raw, raw[1:])]
     check(segments == stream(folder / "segments.jsonl"), "segment mismatch")
@@ -84,7 +87,8 @@ def timed(folder, sequence, program):
     check(len(schedule) == n, "schedule mismatch")
     gets = [get_record(r, program, i+1) for i, r in enumerate(schedule)]
     for i, get in enumerate(gets):
-        check(raw[i]["reply_ns"] <= get["sent_ns"] <= get["pull_end_ns"] <= raw[i+1]["send_ns"],
+        segment = i if per_get else 0
+        check(raw[segment]["reply_ns"] <= get["sent_ns"] <= get["pull_end_ns"] <= raw[segment+1]["send_ns"],
               "GET outside worker segment")
     check(attempt["verified_bytes"] == phase["smb_bytes"] == sum(g["local_bytes"] for g in gets)
           and attempt["nfs_verified_bytes"] == phase["nfs_bytes"] == phase["nfs"]["delivered_bytes"],
@@ -107,7 +111,7 @@ def timed(folder, sequence, program):
     return dict(sequence=sequence, replica=program["replica"], arm=arm, status="observed",
                 provider=provider, **counts, worker_cpu_ns=cpu, minor=total["minflt"], major=total["majflt"],
                 first_read_ns=gets[0]["first_read_ns"] if gets else None, gets=gets,
-                points=points, segments=segments, close=close, worker_continuous=True)
+                points=points, segments=segments, close=close, worker_continuous=True, sample_after_get=per_get)
 
 
 def probe(folder, sequence, program):

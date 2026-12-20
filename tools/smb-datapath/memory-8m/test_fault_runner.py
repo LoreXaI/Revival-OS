@@ -23,6 +23,10 @@ class TestFaults(unittest.TestCase):
         self.assertEqual({x["planned_bytes"] for x in f.plan("shape")}, {48*f.MIB})
         self.assertTrue(all(x["get_offsets_s"] == [2, 22, 42] for x in f.plan("historical")))
 
+        self.assertTrue(all(not r["sample_after_get"] for r in f.plan("geometry")))
+        self.assertEqual([len(x["get_offsets_s"]) for x in f.plan("geometry")[::2]], [1, 3, 3, 1, 12])
+        self.assertNotIn("sample_after_get", f.plan("pilot")[0])
+
     def test_delta(self):
         a = f.parse_point(point(0), 22, 100, 1, 2)
         b = f.parse_point(point(1), 22, 100, 3, 4)
@@ -53,7 +57,7 @@ class TestFaults(unittest.TestCase):
     def test_private(self):
         m = f.harness(Path(os.environ["B1_PRIVATE_HARNESS"]))
         m.self_test()
-        for row in f.plan("pilot")[::2] + f.plan("shape")[::2]:
+        for row in f.plan("pilot")[::2] + f.plan("shape")[::2] + f.plan("geometry")[::2]:
             with tempfile.TemporaryDirectory() as tmp:
                 case = Path(tmp)
                 (case / "read-timeline.csv").write_bytes(b"start_ns,end_ns,event,\n")
@@ -87,7 +91,9 @@ class TestFaults(unittest.TestCase):
                      patch.object(m, "eligible", return_value=True), patch.object(m, "reduce_pair", return_value={}), \
                      patch.object(m.time, "monotonic_ns", return_value=10):
                     result = f.window(m, case, {}, row, endpoint, proc, case / "target")
-                self.assertEqual(result["worker"]["minor_faults"], (len(row["get_offsets_s"]) or 3)+1)
+                reads = (len(row["get_offsets_s"]) or 3) if row.get("sample_after_get", True) else 0
+                self.assertEqual(result["worker"]["minor_faults"], reads + 1)
+                self.assertEqual(len((case / "segments.jsonl").read_text().splitlines()), reads + 1)
 
 
 if __name__ == "__main__":
