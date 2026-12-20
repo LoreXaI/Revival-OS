@@ -1,8 +1,10 @@
 # QK-01 · Revival OS dal guest ARM926 al simulatore Kirkwood
 
-[Rapporto](RESULTS.md) · [Passaggio ad A e B](HANDOFF.md) · [Scenario](scenario.json) · [Manifest](inputs.json) · [Guest](guest/README.md) · [Contratto e modello](bridge/README.md) · [Verifica indipendente](audit/README.md) · [Calibrazione progressiva](calibration/README.md)
+[Rete, servizi e recheck](NETWORK.md) · [Rapporto iniziale](RESULTS.md) · [Passaggio ad A e B](HANDOFF.md) · [Scenario](scenario.json) · [Manifest](inputs.json) · [Guest](guest/README.md) · [Contratto e modello](bridge/README.md) · [Verifica indipendente](audit/README.md) · [Calibrazione progressiva](calibration/README.md)
 
 Solo TS-419P+. Questo ramo aggiunge adattatori al banco ufficiale ARM926 e al simulatore. Linux nel guest decide come distribuire gli I/O. Per ogni membro un backend locale registra le richieste effettivamente ricevute. Il simulatore può sostituire i costi successivi a quel confine. Nessun accesso al NAS, modifica a QEMU o componente diagnostico da installare nel firmware.
+
+La figura rappresenta il profilo originale. Il [percorso di rete](NETWORK.md) opzionale porta anche il client NFS sull'host, associa la geometria Ethernet alle fasi di I/O e riproduce le trame nel modello C2. Il client locale resta il controllo.
 
 ```text
                    scenario.json → piano risolto, seed e digest

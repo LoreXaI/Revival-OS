@@ -1,0 +1,1626 @@
+{
+  "host": {
+    "acquisition": "2265074bcab1c3e206f55b605d6cf970b3fe82f3",
+    "client_sha256": "1ae110f7a18aec68864e90c7605657fba839f3b5349abd6c6099251f1fb8fd64",
+    "code_sha256": "a88f8ff3aa8347e5daaef773ae688ce45b95766850c2140fb6a8b07438b1f04f",
+    "files": {
+      "capture.json": "881f53c1367035a3c29ae387d984f4738b0985fbafb5feb2d6b52aadfc683019",
+      "packet.json": "a496b10f32d70eed5589fd3a75f5a8e5ea54d591db549cbc0bcc0dee080ed631",
+      "prediction.json": "0e7448b1e33dba65e258ae1ea7af867336eca6ba98eb58d26a928bedcfb43dd7",
+      "resources.json": "45cf65581888422a96e9515c8ba0f941bf098e5a251955e17b5c8e5245f87f0b"
+    },
+    "fit_allowed": false,
+    "geometry_sha256": "5082340844c3802ed02c230762cb2f20b36b0c73237f1a1e29962259f5e2037f",
+    "md_check": {
+      "admission": "overdue",
+      "degraded": 0,
+      "end": "idle",
+      "last": "check",
+      "mismatch": 0,
+      "observer": "passed",
+      "position": 32768,
+      "requested": true,
+      "start": "check",
+      "total": 262016
+    },
+    "member_completions": 3770,
+    "member_requests": 3770,
+    "model": {
+      "captured": {
+        "cpu_irq_ns": 68379100,
+        "cpu_napi_ns": 118321450,
+        "drops": 0,
+        "holes": 0,
+        "irq_eth": 23579,
+        "irq_eth_handled": 23579,
+        "irq_off_ns": 68379100,
+        "last_offer_ns": 45846990000,
+        "max_poll_ns": 58590,
+        "polls": 23579,
+        "rearms": 23579,
+        "refill_attempts": 46074,
+        "refill_success": 46074,
+        "rx": {
+          "admitted": 46074,
+          "admitted_B": 35452533,
+          "completed": 46074,
+          "dropped": 0,
+          "dropped_B": 0,
+          "offered": 46074,
+          "offered_B": 35452533,
+          "p95_ns": 287030,
+          "pending": 0,
+          "timer_overflow": 0
+        },
+        "status": "success",
+        "tx": {
+          "admitted": 24237,
+          "admitted_B": 34152879,
+          "completed": 24237,
+          "dropped": 0,
+          "dropped_B": 0,
+          "offered": 24237,
+          "offered_B": 34152879,
+          "p95_ns": 8700,
+          "pending": 0,
+          "timer_overflow": 0
+        }
+      },
+      "feedback": false,
+      "fit_allowed": false,
+      "frames": 70311,
+      "input_sha256": "3f8bd26afb3b4923cba8f53f1334b5f92abe792d6b3e7eb8b67481546a334642",
+      "model": {
+        "coalesce_us": {
+          "rx": 250,
+          "tx": 0
+        },
+        "cost_origin": "synthetic_unfitted",
+        "costs": "mid",
+        "dma": "one_descriptor_per_record_no_bus_or_offload",
+        "link_mbps": 1000,
+        "refill_credit": 64,
+        "rx_budget": 64,
+        "rx_ring": 128,
+        "stage": "c2",
+        "tx_credit": 64,
+        "tx_ring": 512
+      },
+      "outside_mtu": false,
+      "oversize": 0,
+      "schema": "qk-net-replay-v1",
+      "short_unpadded": 967,
+      "source_kind": "simulated",
+      "span_us": 45846990,
+      "wire": {
+        "cpu_irq_ns": 74080500,
+        "cpu_napi_ns": 121607860,
+        "drops": 0,
+        "holes": 0,
+        "irq_eth": 25545,
+        "irq_eth_handled": 25545,
+        "irq_off_ns": 74080500,
+        "last_offer_ns": 45846990576,
+        "max_poll_ns": 47360,
+        "polls": 25545,
+        "rearms": 25545,
+        "refill_attempts": 46074,
+        "refill_success": 46074,
+        "rx": {
+          "admitted": 46074,
+          "admitted_B": 35452533,
+          "completed": 46074,
+          "dropped": 0,
+          "dropped_B": 0,
+          "offered": 46074,
+          "offered_B": 35452533,
+          "p95_ns": 275528,
+          "pending": 0,
+          "timer_overflow": 0
+        },
+        "status": "success",
+        "tx": {
+          "admitted": 24237,
+          "admitted_B": 34152879,
+          "completed": 24237,
+          "dropped": 0,
+          "dropped_B": 0,
+          "offered": 24237,
+          "offered_B": 34152879,
+          "p95_ns": 23816,
+          "pending": 0,
+          "timer_overflow": 0
+        }
+      }
+    },
+    "nfs_frames": 28047,
+    "probes": {
+      "coupled": false,
+      "jobs": {
+        "free": {
+          "by_service": {
+            "mount": {
+              "rx": 12,
+              "rx_B": 1032,
+              "tx": 8,
+              "tx_B": 580
+            },
+            "nfs": {
+              "rx": 1523,
+              "rx_B": 1144048,
+              "tx": 823,
+              "tx_B": 1103954
+            },
+            "smb": {
+              "rx": 1483,
+              "rx_B": 1138977,
+              "tx": 798,
+              "tx_B": 1096802
+            }
+          },
+          "counters": {
+            "cpu_idle": 195,
+            "cpu_iowait": 3,
+            "cpu_irq": 0,
+            "cpu_nice": 0,
+            "cpu_softirq": 5,
+            "cpu_system": 165,
+            "cpu_user": 125,
+            "eth0_rx": 3018,
+            "eth0_rx_B": 2241805,
+            "eth0_rx_drop": 0,
+            "eth0_rx_err": 0,
+            "eth0_tx": 267,
+            "eth0_tx_B": 2127788,
+            "eth0_tx_drop": 0,
+            "eth0_tx_err": 0,
+            "nr_dirtied": 514,
+            "nr_written": 257,
+            "pgfault": 19488,
+            "pgmajfault": 0
+          },
+          "frames": 4647,
+          "gauges": {
+            "Cached_KiB": [
+              47456,
+              33000
+            ],
+            "Dirty_KiB": [
+              8308,
+              1076
+            ],
+            "MemAvailable_KiB": [
+              232296,
+              232924
+            ],
+            "Shmem_KiB": [
+              4428,
+              4436
+            ],
+            "Writeback_KiB": [
+              0,
+              0
+            ]
+          },
+          "host_window_ns": 4852939814,
+          "members": {
+            "sdb": {
+              "completed_in_window": 28,
+              "flushes": 7,
+              "modeled_max_latency_ns": 9320600,
+              "modeled_retired": 28,
+              "read_sectors": 16,
+              "submitted": 28,
+              "write_sectors": 2091
+            },
+            "sdc": {
+              "completed_in_window": 26,
+              "flushes": 8,
+              "modeled_max_latency_ns": 5759901,
+              "modeled_retired": 27,
+              "read_sectors": 0,
+              "submitted": 27,
+              "write_sectors": 2091
+            }
+          },
+          "phase": "done",
+          "recheck": null
+        },
+        "limit": {
+          "by_service": {
+            "mount": {
+              "rx": 12,
+              "rx_B": 1032,
+              "tx": 8,
+              "tx_B": 580
+            },
+            "nfs": {
+              "rx": 12167,
+              "rx_B": 9207518,
+              "tx": 6483,
+              "tx_B": 8876634
+            },
+            "smb": {
+              "rx": 11645,
+              "rx_B": 9122842,
+              "tx": 6001,
+              "tx_B": 8782774
+            }
+          },
+          "counters": {
+            "cpu_idle": 34,
+            "cpu_iowait": 92,
+            "cpu_irq": 0,
+            "cpu_nice": 0,
+            "cpu_softirq": 23,
+            "cpu_system": 145,
+            "cpu_user": 175,
+            "eth0_rx": 23824,
+            "eth0_rx_B": 17997856,
+            "eth0_rx_drop": 0,
+            "eth0_rx_err": 0,
+            "eth0_tx": 1485,
+            "eth0_tx_B": 17065610,
+            "eth0_tx_drop": 0,
+            "eth0_tx_err": 0,
+            "nr_dirtied": 4142,
+            "nr_written": 2081,
+            "pgfault": 12767,
+            "pgmajfault": 0
+          },
+          "frames": 36316,
+          "gauges": {
+            "Cached_KiB": [
+              40224,
+              47456
+            ],
+            "Dirty_KiB": [
+              8324,
+              8308
+            ],
+            "MemAvailable_KiB": [
+              232740,
+              232296
+            ],
+            "Shmem_KiB": [
+              4428,
+              4428
+            ],
+            "Writeback_KiB": [
+              0,
+              0
+            ]
+          },
+          "host_window_ns": 4612722425,
+          "members": {
+            "sdb": {
+              "completed_in_window": 90,
+              "flushes": 7,
+              "modeled_max_latency_ns": 9718355,
+              "modeled_retired": 90,
+              "read_sectors": 0,
+              "submitted": 90,
+              "write_sectors": 16566
+            },
+            "sdc": {
+              "completed_in_window": 90,
+              "flushes": 7,
+              "modeled_max_latency_ns": 9653644,
+              "modeled_retired": 90,
+              "read_sectors": 0,
+              "submitted": 90,
+              "write_sectors": 16566
+            }
+          },
+          "phase": "done",
+          "recheck": null
+        },
+        "nfs": {
+          "by_service": {
+            "mount": {
+              "rx": 12,
+              "rx_B": 1032,
+              "tx": 8,
+              "tx_B": 580
+            },
+            "nfs": {
+              "rx": 1522,
+              "rx_B": 1143988,
+              "tx": 823,
+              "tx_B": 1103954
+            }
+          },
+          "counters": {
+            "cpu_idle": 8,
+            "cpu_iowait": 4,
+            "cpu_irq": 0,
+            "cpu_nice": 0,
+            "cpu_softirq": 4,
+            "cpu_system": 20,
+            "cpu_user": 3,
+            "eth0_rx": 1534,
+            "eth0_rx_B": 1123544,
+            "eth0_rx_drop": 0,
+            "eth0_rx_err": 0,
+            "eth0_tx": 161,
+            "eth0_tx_B": 1068354,
+            "eth0_tx_drop": 0,
+            "eth0_tx_err": 0,
+            "nr_dirtied": 257,
+            "nr_written": 257,
+            "pgfault": 1007,
+            "pgmajfault": 0
+          },
+          "frames": 2365,
+          "gauges": {
+            "Cached_KiB": [
+              40224,
+              40224
+            ],
+            "Dirty_KiB": [
+              8324,
+              8324
+            ],
+            "MemAvailable_KiB": [
+              232924,
+              232740
+            ],
+            "Shmem_KiB": [
+              4428,
+              4428
+            ],
+            "Writeback_KiB": [
+              0,
+              0
+            ]
+          },
+          "host_window_ns": 312056786,
+          "members": {
+            "sdb": {
+              "completed_in_window": 19,
+              "flushes": 4,
+              "modeled_max_latency_ns": 10351037,
+              "modeled_retired": 19,
+              "read_sectors": 0,
+              "submitted": 19,
+              "write_sectors": 2079
+            },
+            "sdc": {
+              "completed_in_window": 19,
+              "flushes": 4,
+              "modeled_max_latency_ns": 9211111,
+              "modeled_retired": 19,
+              "read_sectors": 0,
+              "submitted": 19,
+              "write_sectors": 2079
+            }
+          },
+          "phase": "done",
+          "recheck": null
+        },
+        "post": {
+          "by_service": {
+            "mount": {
+              "rx": 12,
+              "rx_B": 1032,
+              "tx": 8,
+              "tx_B": 580
+            },
+            "nfs": {
+              "rx": 1528,
+              "rx_B": 1144348,
+              "tx": 828,
+              "tx_B": 1104224
+            },
+            "smb": {
+              "rx": 1485,
+              "rx_B": 1139091,
+              "tx": 797,
+              "tx_B": 1096619
+            }
+          },
+          "counters": {
+            "cpu_idle": 56,
+            "cpu_iowait": 19,
+            "cpu_irq": 0,
+            "cpu_nice": 0,
+            "cpu_softirq": 2,
+            "cpu_system": 78,
+            "cpu_user": 43,
+            "eth0_rx": 3025,
+            "eth0_rx_B": 2242121,
+            "eth0_rx_drop": 0,
+            "eth0_rx_err": 0,
+            "eth0_tx": 271,
+            "eth0_tx_B": 2127875,
+            "eth0_tx_drop": 0,
+            "eth0_tx_err": 0,
+            "nr_dirtied": 514,
+            "nr_written": 257,
+            "pgfault": 5046,
+            "pgmajfault": 0
+          },
+          "frames": 4658,
+          "gauges": {
+            "Cached_KiB": [
+              32980,
+              32980
+            ],
+            "Dirty_KiB": [
+              1128,
+              1128
+            ],
+            "MemAvailable_KiB": [
+              215500,
+              216432
+            ],
+            "Shmem_KiB": [
+              4416,
+              4416
+            ],
+            "Writeback_KiB": [
+              0,
+              0
+            ]
+          },
+          "host_window_ns": 1897372656,
+          "members": {
+            "sdb": {
+              "completed_in_window": 146,
+              "flushes": 6,
+              "modeled_max_latency_ns": 3201531,
+              "modeled_retired": 146,
+              "read_sectors": 28800,
+              "submitted": 146,
+              "write_sectors": 2081
+            },
+            "sdc": {
+              "completed_in_window": 146,
+              "flushes": 6,
+              "modeled_max_latency_ns": 4854857,
+              "modeled_retired": 146,
+              "read_sectors": 28800,
+              "submitted": 146,
+              "write_sectors": 2081
+            }
+          },
+          "phase": "after",
+          "recheck": null
+        },
+        "pre": {
+          "by_service": {
+            "mount": {
+              "rx": 13,
+              "rx_B": 1092,
+              "tx": 9,
+              "tx_B": 634
+            },
+            "nfs": {
+              "rx": 1525,
+              "rx_B": 1144168,
+              "tx": 825,
+              "tx_B": 1104062
+            },
+            "other": {
+              "rx": 1,
+              "rx_B": 60,
+              "tx": 1,
+              "tx_B": 42
+            },
+            "smb": {
+              "rx": 1487,
+              "rx_B": 1139211,
+              "tx": 799,
+              "tx_B": 1096856
+            }
+          },
+          "counters": {
+            "cpu_idle": 83,
+            "cpu_iowait": 8,
+            "cpu_irq": 0,
+            "cpu_nice": 0,
+            "cpu_softirq": 5,
+            "cpu_system": 153,
+            "cpu_user": 114,
+            "eth0_rx": 3026,
+            "eth0_rx_B": 2242167,
+            "eth0_rx_drop": 0,
+            "eth0_rx_err": 0,
+            "eth0_tx": 272,
+            "eth0_tx_B": 2128046,
+            "eth0_tx_drop": 0,
+            "eth0_tx_err": 0,
+            "nr_dirtied": 539,
+            "nr_written": 278,
+            "pgfault": 15331,
+            "pgmajfault": 18
+          },
+          "frames": 4660,
+          "gauges": {
+            "Cached_KiB": [
+              27084,
+              32944
+            ],
+            "Dirty_KiB": [
+              84,
+              1128
+            ],
+            "MemAvailable_KiB": [
+              237064,
+              233080
+            ],
+            "Shmem_KiB": [
+              2480,
+              4404
+            ],
+            "Writeback_KiB": [
+              0,
+              0
+            ]
+          },
+          "host_window_ns": 3554781202,
+          "members": {
+            "sdb": {
+              "completed_in_window": 85,
+              "flushes": 7,
+              "modeled_max_latency_ns": 8195564,
+              "modeled_retired": 85,
+              "read_sectors": 2176,
+              "submitted": 85,
+              "write_sectors": 7215
+            },
+            "sdc": {
+              "completed_in_window": 54,
+              "flushes": 7,
+              "modeled_max_latency_ns": 8125664,
+              "modeled_retired": 54,
+              "read_sectors": 422,
+              "submitted": 54,
+              "write_sectors": 7215
+            }
+          },
+          "phase": "before",
+          "recheck": null
+        },
+        "smb": {
+          "by_service": {
+            "smb": {
+              "rx": 11645,
+              "rx_B": 9122842,
+              "tx": 6008,
+              "tx_B": 8783152
+            }
+          },
+          "counters": {
+            "cpu_idle": 94,
+            "cpu_iowait": 0,
+            "cpu_irq": 0,
+            "cpu_nice": 0,
+            "cpu_softirq": 8,
+            "cpu_system": 221,
+            "cpu_user": 209,
+            "eth0_rx": 11645,
+            "eth0_rx_B": 8959812,
+            "eth0_rx_drop": 0,
+            "eth0_rx_err": 0,
+            "eth0_tx": 417,
+            "eth0_tx_B": 8481238,
+            "eth0_tx_drop": 0,
+            "eth0_tx_err": 0,
+            "nr_dirtied": 2072,
+            "nr_written": 0,
+            "pgfault": 26368,
+            "pgmajfault": 0
+          },
+          "frames": 17653,
+          "gauges": {
+            "Cached_KiB": [
+              32984,
+              40224
+            ],
+            "Dirty_KiB": [
+              1064,
+              8324
+            ],
+            "MemAvailable_KiB": [
+              224124,
+              232924
+            ],
+            "Shmem_KiB": [
+              4420,
+              4428
+            ],
+            "Writeback_KiB": [
+              0,
+              0
+            ]
+          },
+          "host_window_ns": 5237370339,
+          "members": {
+            "sdb": {
+              "completed_in_window": 2,
+              "flushes": 0,
+              "modeled_max_latency_ns": 299240,
+              "modeled_retired": 2,
+              "read_sectors": 16,
+              "submitted": 2,
+              "write_sectors": 0
+            },
+            "sdc": {
+              "completed_in_window": 0,
+              "flushes": 0,
+              "modeled_max_latency_ns": null,
+              "modeled_retired": 0,
+              "read_sectors": 0,
+              "submitted": 0,
+              "write_sectors": 0
+            }
+          },
+          "phase": "done",
+          "recheck": null
+        }
+      },
+      "match": "job_boundaries_and_member_request_ids",
+      "per_packet_io": false,
+      "unassigned_frames": 12
+    },
+    "source_kind": "emulated"
+  },
+  "local": {
+    "acquisition": "2265074bcab1c3e206f55b605d6cf970b3fe82f3",
+    "client_sha256": null,
+    "code_sha256": "a88f8ff3aa8347e5daaef773ae688ce45b95766850c2140fb6a8b07438b1f04f",
+    "files": {
+      "capture.json": "50f28d72cccfdf00eb4ae1fb159f1d67787b6248a7123cd5a5b89d6703ee2e26",
+      "packet.json": "7804a6423a6006d356cf69ec0031392f9a31c847d76873885dd05661cf96c55d",
+      "prediction.json": "7dfe04df8745c75c5d1894c088bcad21a53b37155827d9db4612ac6b9d84be3e",
+      "resources.json": "4245207e6c2cc233395ae0546402a62b636f6a9e4a8bbdde8b24ac844ef97f29"
+    },
+    "fit_allowed": false,
+    "geometry_sha256": "265527b9a52f5624cefa752f3414f3ff1685271294b6a4cd4b722d954d28a836",
+    "md_check": {
+      "admission": "overdue",
+      "degraded": 0,
+      "end": "idle",
+      "last": "check",
+      "mismatch": 0,
+      "observer": "passed",
+      "position": 32768,
+      "requested": true,
+      "start": "check",
+      "total": 262016
+    },
+    "member_completions": 4162,
+    "member_requests": 4162,
+    "model": {
+      "captured": {
+        "cpu_irq_ns": 35382900,
+        "cpu_napi_ns": 67537540,
+        "drops": 0,
+        "holes": 0,
+        "irq_eth": 12201,
+        "irq_eth_handled": 12201,
+        "irq_off_ns": 35382900,
+        "last_offer_ns": 50134424000,
+        "max_poll_ns": 58590,
+        "polls": 12201,
+        "rearms": 12201,
+        "refill_attempts": 27736,
+        "refill_success": 27736,
+        "rx": {
+          "admitted": 27736,
+          "admitted_B": 21662511,
+          "completed": 27736,
+          "dropped": 0,
+          "dropped_B": 0,
+          "offered": 27736,
+          "offered_B": 21662511,
+          "p95_ns": 295230,
+          "pending": 0,
+          "timer_overflow": 0
+        },
+        "status": "success",
+        "tx": {
+          "admitted": 14398,
+          "admitted_B": 20856749,
+          "completed": 14398,
+          "dropped": 0,
+          "dropped_B": 0,
+          "offered": 14398,
+          "offered_B": 20856749,
+          "p95_ns": 28790,
+          "pending": 0,
+          "timer_overflow": 0
+        }
+      },
+      "feedback": false,
+      "fit_allowed": false,
+      "frames": 42134,
+      "input_sha256": "9b263d18380f32afab23cf86c50e120951acdb783d0d99cf3e91ee3a92488d18",
+      "model": {
+        "coalesce_us": {
+          "rx": 250,
+          "tx": 0
+        },
+        "cost_origin": "synthetic_unfitted",
+        "costs": "mid",
+        "dma": "one_descriptor_per_record_no_bus_or_offload",
+        "link_mbps": 1000,
+        "refill_credit": 64,
+        "rx_budget": 64,
+        "rx_ring": 128,
+        "stage": "c2",
+        "tx_credit": 64,
+        "tx_ring": 512
+      },
+      "outside_mtu": false,
+      "oversize": 0,
+      "schema": "qk-net-replay-v1",
+      "short_unpadded": 497,
+      "source_kind": "simulated",
+      "span_us": 50134424,
+      "wire": {
+        "cpu_irq_ns": 41936900,
+        "cpu_napi_ns": 71328710,
+        "drops": 0,
+        "holes": 0,
+        "irq_eth": 14461,
+        "irq_eth_handled": 14461,
+        "irq_off_ns": 41936900,
+        "last_offer_ns": 50134424576,
+        "max_poll_ns": 47360,
+        "polls": 14461,
+        "rearms": 14461,
+        "refill_attempts": 27736,
+        "refill_success": 27736,
+        "rx": {
+          "admitted": 27736,
+          "admitted_B": 21662511,
+          "completed": 27736,
+          "dropped": 0,
+          "dropped_B": 0,
+          "offered": 27736,
+          "offered_B": 21662511,
+          "p95_ns": 278210,
+          "pending": 0,
+          "timer_overflow": 0
+        },
+        "status": "success",
+        "tx": {
+          "admitted": 14398,
+          "admitted_B": 20856749,
+          "completed": 14398,
+          "dropped": 0,
+          "dropped_B": 0,
+          "offered": 14398,
+          "offered_B": 20856749,
+          "p95_ns": 27042,
+          "pending": 0,
+          "timer_overflow": 0
+        }
+      }
+    },
+    "nfs_frames": 0,
+    "probes": {
+      "coupled": false,
+      "jobs": {
+        "free": {
+          "by_service": {
+            "smb": {
+              "rx": 1486,
+              "rx_B": 1139151,
+              "tx": 799,
+              "tx_B": 1096985
+            }
+          },
+          "counters": {
+            "cpu_idle": 87,
+            "cpu_iowait": 3,
+            "cpu_irq": 0,
+            "cpu_nice": 0,
+            "cpu_softirq": 1,
+            "cpu_system": 200,
+            "cpu_user": 135,
+            "eth0_rx": 1486,
+            "eth0_rx_B": 1118347,
+            "eth0_rx_drop": 0,
+            "eth0_rx_err": 0,
+            "eth0_tx": 108,
+            "eth0_tx_B": 1059671,
+            "eth0_tx_drop": 0,
+            "eth0_tx_err": 0,
+            "nr_dirtied": 787,
+            "nr_written": 787,
+            "pgfault": 21382,
+            "pgmajfault": 0
+          },
+          "frames": 2285,
+          "gauges": {
+            "Cached_KiB": [
+              72412,
+              36260
+            ],
+            "Dirty_KiB": [
+              0,
+              0
+            ],
+            "MemAvailable_KiB": [
+              213652,
+              229524
+            ],
+            "Shmem_KiB": [
+              20980,
+              6524
+            ],
+            "Writeback_KiB": [
+              0,
+              0
+            ]
+          },
+          "host_window_ns": 4185913093,
+          "members": {
+            "sdb": {
+              "completed_in_window": 43,
+              "flushes": 6,
+              "modeled_max_latency_ns": 9528248,
+              "modeled_retired": 43,
+              "read_sectors": 16,
+              "submitted": 43,
+              "write_sectors": 4170
+            },
+            "sdc": {
+              "completed_in_window": 41,
+              "flushes": 6,
+              "modeled_max_latency_ns": 10341816,
+              "modeled_retired": 41,
+              "read_sectors": 0,
+              "submitted": 41,
+              "write_sectors": 4170
+            }
+          },
+          "phase": "done",
+          "recheck": null
+        },
+        "limit": {
+          "by_service": {
+            "smb": {
+              "rx": 11637,
+              "rx_B": 9122362,
+              "tx": 5995,
+              "tx_B": 8782450
+            }
+          },
+          "counters": {
+            "cpu_idle": 137,
+            "cpu_iowait": 105,
+            "cpu_irq": 0,
+            "cpu_nice": 0,
+            "cpu_softirq": 13,
+            "cpu_system": 228,
+            "cpu_user": 305,
+            "eth0_rx": 11637,
+            "eth0_rx_B": 8959444,
+            "eth0_rx_drop": 0,
+            "eth0_rx_err": 0,
+            "eth0_tx": 375,
+            "eth0_tx_B": 8478970,
+            "eth0_tx_drop": 0,
+            "eth0_tx_err": 0,
+            "nr_dirtied": 6211,
+            "nr_written": 6211,
+            "pgfault": 17933,
+            "pgmajfault": 0
+          },
+          "frames": 17632,
+          "gauges": {
+            "Cached_KiB": [
+              43484,
+              72412
+            ],
+            "Dirty_KiB": [
+              0,
+              0
+            ],
+            "MemAvailable_KiB": [
+              228664,
+              213652
+            ],
+            "Shmem_KiB": [
+              6516,
+              20980
+            ],
+            "Writeback_KiB": [
+              0,
+              0
+            ]
+          },
+          "host_window_ns": 7797832834,
+          "members": {
+            "sdb": {
+              "completed_in_window": 157,
+              "flushes": 7,
+              "modeled_max_latency_ns": 10338783,
+              "modeled_retired": 157,
+              "read_sectors": 0,
+              "submitted": 157,
+              "write_sectors": 33116
+            },
+            "sdc": {
+              "completed_in_window": 157,
+              "flushes": 7,
+              "modeled_max_latency_ns": 10328735,
+              "modeled_retired": 157,
+              "read_sectors": 0,
+              "submitted": 157,
+              "write_sectors": 33116
+            }
+          },
+          "phase": "done",
+          "recheck": null
+        },
+        "nfs": {
+          "by_service": {},
+          "counters": {
+            "cpu_idle": 6,
+            "cpu_iowait": 99,
+            "cpu_irq": 0,
+            "cpu_nice": 0,
+            "cpu_softirq": 0,
+            "cpu_system": 49,
+            "cpu_user": 26,
+            "eth0_rx": 0,
+            "eth0_rx_B": 0,
+            "eth0_rx_drop": 0,
+            "eth0_rx_err": 0,
+            "eth0_tx": 0,
+            "eth0_tx_B": 0,
+            "eth0_tx_drop": 0,
+            "eth0_tx_err": 0,
+            "nr_dirtied": 528,
+            "nr_written": 2594,
+            "pgfault": 2990,
+            "pgmajfault": 0
+          },
+          "frames": 0,
+          "gauges": {
+            "Cached_KiB": [
+              43484,
+              43484
+            ],
+            "Dirty_KiB": [
+              8264,
+              0
+            ],
+            "MemAvailable_KiB": [
+              230728,
+              228664
+            ],
+            "Shmem_KiB": [
+              6516,
+              6516
+            ],
+            "Writeback_KiB": [
+              0,
+              0
+            ]
+          },
+          "host_window_ns": 1718446262,
+          "members": {
+            "sdb": {
+              "completed_in_window": 94,
+              "flushes": 4,
+              "modeled_max_latency_ns": 9770927,
+              "modeled_retired": 94,
+              "read_sectors": 0,
+              "submitted": 94,
+              "write_sectors": 18637
+            },
+            "sdc": {
+              "completed_in_window": 94,
+              "flushes": 4,
+              "modeled_max_latency_ns": 8652852,
+              "modeled_retired": 94,
+              "read_sectors": 0,
+              "submitted": 94,
+              "write_sectors": 18637
+            }
+          },
+          "phase": "done",
+          "recheck": null
+        },
+        "post": {
+          "by_service": {
+            "smb": {
+              "rx": 1486,
+              "rx_B": 1139151,
+              "tx": 799,
+              "tx_B": 1096985
+            }
+          },
+          "counters": {
+            "cpu_idle": 26,
+            "cpu_iowait": 53,
+            "cpu_irq": 0,
+            "cpu_nice": 0,
+            "cpu_softirq": 1,
+            "cpu_system": 95,
+            "cpu_user": 73,
+            "eth0_rx": 1486,
+            "eth0_rx_B": 1118347,
+            "eth0_rx_drop": 0,
+            "eth0_rx_err": 0,
+            "eth0_tx": 107,
+            "eth0_tx_B": 1059617,
+            "eth0_tx_drop": 0,
+            "eth0_tx_err": 0,
+            "nr_dirtied": 786,
+            "nr_written": 786,
+            "pgfault": 7091,
+            "pgmajfault": 0
+          },
+          "frames": 2285,
+          "gauges": {
+            "Cached_KiB": [
+              36240,
+              36240
+            ],
+            "Dirty_KiB": [
+              0,
+              0
+            ],
+            "MemAvailable_KiB": [
+              211848,
+              212972
+            ],
+            "Shmem_KiB": [
+              6504,
+              6504
+            ],
+            "Writeback_KiB": [
+              0,
+              0
+            ]
+          },
+          "host_window_ns": 2394546484,
+          "members": {
+            "sdb": {
+              "completed_in_window": 189,
+              "flushes": 6,
+              "modeled_max_latency_ns": 4444078,
+              "modeled_retired": 189,
+              "read_sectors": 34816,
+              "submitted": 189,
+              "write_sectors": 4167
+            },
+            "sdc": {
+              "completed_in_window": 188,
+              "flushes": 6,
+              "modeled_max_latency_ns": 10323896,
+              "modeled_retired": 188,
+              "read_sectors": 34560,
+              "submitted": 188,
+              "write_sectors": 4167
+            }
+          },
+          "phase": "after",
+          "recheck": null
+        },
+        "pre": {
+          "by_service": {
+            "other": {
+              "rx": 1,
+              "rx_B": 60,
+              "tx": 1,
+              "tx_B": 42
+            },
+            "smb": {
+              "rx": 1490,
+              "rx_B": 1139385,
+              "tx": 801,
+              "tx_B": 1097093
+            }
+          },
+          "counters": {
+            "cpu_idle": 88,
+            "cpu_iowait": 5,
+            "cpu_irq": 0,
+            "cpu_nice": 0,
+            "cpu_softirq": 3,
+            "cpu_system": 179,
+            "cpu_user": 132,
+            "eth0_rx": 1491,
+            "eth0_rx_B": 1118571,
+            "eth0_rx_drop": 0,
+            "eth0_rx_err": 0,
+            "eth0_tx": 110,
+            "eth0_tx_B": 1059767,
+            "eth0_tx_drop": 0,
+            "eth0_tx_err": 0,
+            "nr_dirtied": 806,
+            "nr_written": 827,
+            "pgfault": 17506,
+            "pgmajfault": 18
+          },
+          "frames": 2293,
+          "gauges": {
+            "Cached_KiB": [
+              27224,
+              36204
+            ],
+            "Dirty_KiB": [
+              84,
+              0
+            ],
+            "MemAvailable_KiB": [
+              236920,
+              228980
+            ],
+            "Shmem_KiB": [
+              2476,
+              6492
+            ],
+            "Writeback_KiB": [
+              0,
+              0
+            ]
+          },
+          "host_window_ns": 3998988513,
+          "members": {
+            "sdb": {
+              "completed_in_window": 74,
+              "flushes": 8,
+              "modeled_max_latency_ns": 10121724,
+              "modeled_retired": 74,
+              "read_sectors": 8,
+              "submitted": 74,
+              "write_sectors": 10329
+            },
+            "sdc": {
+              "completed_in_window": 73,
+              "flushes": 8,
+              "modeled_max_latency_ns": 10197645,
+              "modeled_retired": 73,
+              "read_sectors": 0,
+              "submitted": 73,
+              "write_sectors": 10329
+            }
+          },
+          "phase": "before",
+          "recheck": null
+        },
+        "smb": {
+          "by_service": {
+            "smb": {
+              "rx": 11634,
+              "rx_B": 9122182,
+              "tx": 5993,
+              "tx_B": 8782342
+            }
+          },
+          "counters": {
+            "cpu_idle": 193,
+            "cpu_iowait": 0,
+            "cpu_irq": 0,
+            "cpu_nice": 0,
+            "cpu_softirq": 6,
+            "cpu_system": 234,
+            "cpu_user": 191,
+            "eth0_rx": 11634,
+            "eth0_rx_B": 8959306,
+            "eth0_rx_drop": 0,
+            "eth0_rx_err": 0,
+            "eth0_tx": 370,
+            "eth0_tx_B": 8478700,
+            "eth0_tx_drop": 0,
+            "eth0_tx_err": 0,
+            "nr_dirtied": 2071,
+            "nr_written": 6,
+            "pgfault": 26636,
+            "pgmajfault": 0
+          },
+          "frames": 17627,
+          "gauges": {
+            "Cached_KiB": [
+              36244,
+              43484
+            ],
+            "Dirty_KiB": [
+              4,
+              8264
+            ],
+            "MemAvailable_KiB": [
+              220656,
+              230728
+            ],
+            "Shmem_KiB": [
+              6508,
+              6516
+            ],
+            "Writeback_KiB": [
+              0,
+              0
+            ]
+          },
+          "host_window_ns": 6163577420,
+          "members": {
+            "sdb": {
+              "completed_in_window": 2,
+              "flushes": 0,
+              "modeled_max_latency_ns": 299240,
+              "modeled_retired": 2,
+              "read_sectors": 16,
+              "submitted": 2,
+              "write_sectors": 0
+            },
+            "sdc": {
+              "completed_in_window": 0,
+              "flushes": 0,
+              "modeled_max_latency_ns": null,
+              "modeled_retired": 0,
+              "read_sectors": 0,
+              "submitted": 0,
+              "write_sectors": 0
+            }
+          },
+          "phase": "done",
+          "recheck": null
+        }
+      },
+      "match": "job_boundaries_and_member_request_ids",
+      "per_packet_io": false,
+      "unassigned_frames": 12
+    },
+    "source_kind": "emulated"
+  },
+  "recheck": {
+    "acquisition": "2265074bcab1c3e206f55b605d6cf970b3fe82f3",
+    "client_sha256": "1ae110f7a18aec68864e90c7605657fba839f3b5349abd6c6099251f1fb8fd64",
+    "code_sha256": "a88f8ff3aa8347e5daaef773ae688ce45b95766850c2140fb6a8b07438b1f04f",
+    "files": {
+      "capture.json": "e2b47a47eea48cb9cce41394bec0fe898a6bc488c1c3d2b9cf96c0543dd8a4a0",
+      "packet.json": "226c2dc4de3e035fb9b47ec9bc3553f9686cabbc148b0be248998b07a0309ca6",
+      "prediction.json": "9c8bb4ac5fb69220e7e895c0cc17b7161263985080f2ff8505f302b00b95ea9b",
+      "resources.json": "99cc68199dece53177242972957ef0f5c98cca5b5fce9215b10bccf8c5adc0cb"
+    },
+    "fit_allowed": false,
+    "geometry_sha256": "dfa80ace3c8cd0174427962f49ba9af326f91234bb4b19161ed4edf8ea26b933",
+    "md_check": {
+      "admission": "overdue",
+      "degraded": 0,
+      "end": "idle",
+      "last": "check",
+      "mismatch": 0,
+      "observer": "passed",
+      "position": 81920,
+      "requested": true,
+      "start": "check",
+      "total": 262016
+    },
+    "member_completions": 3404,
+    "member_requests": 3404,
+    "model": {
+      "captured": {
+        "cpu_irq_ns": 10416800,
+        "cpu_napi_ns": 16478960,
+        "drops": 0,
+        "holes": 0,
+        "irq_eth": 3592,
+        "irq_eth_handled": 3592,
+        "irq_off_ns": 10416800,
+        "last_offer_ns": 22969370000,
+        "max_poll_ns": 58590,
+        "polls": 3592,
+        "rearms": 3592,
+        "refill_attempts": 6050,
+        "refill_success": 6050,
+        "rx": {
+          "admitted": 6050,
+          "admitted_B": 4569048,
+          "completed": 6050,
+          "dropped": 0,
+          "dropped_B": 0,
+          "offered": 6050,
+          "offered_B": 4569048,
+          "p95_ns": 283250,
+          "pending": 0,
+          "timer_overflow": 0
+        },
+        "status": "success",
+        "tx": {
+          "admitted": 3279,
+          "admitted_B": 4404106,
+          "completed": 3279,
+          "dropped": 0,
+          "dropped_B": 0,
+          "offered": 3279,
+          "offered_B": 4404106,
+          "p95_ns": 8400,
+          "pending": 0,
+          "timer_overflow": 0
+        }
+      },
+      "feedback": false,
+      "fit_allowed": false,
+      "frames": 9329,
+      "input_sha256": "251596142407f2cde25422663fd86e561d2801528bec2cf849375c25372b976a",
+      "model": {
+        "coalesce_us": {
+          "rx": 250,
+          "tx": 0
+        },
+        "cost_origin": "synthetic_unfitted",
+        "costs": "mid",
+        "dma": "one_descriptor_per_record_no_bus_or_offload",
+        "link_mbps": 1000,
+        "refill_credit": 64,
+        "rx_budget": 64,
+        "rx_ring": 128,
+        "stage": "c2",
+        "tx_credit": 64,
+        "tx_ring": 512
+      },
+      "outside_mtu": false,
+      "oversize": 0,
+      "schema": "qk-net-replay-v1",
+      "short_unpadded": 201,
+      "source_kind": "simulated",
+      "span_us": 22969370,
+      "wire": {
+        "cpu_irq_ns": 10445800,
+        "cpu_napi_ns": 16499480,
+        "drops": 0,
+        "holes": 0,
+        "irq_eth": 3602,
+        "irq_eth_handled": 3602,
+        "irq_off_ns": 10445800,
+        "last_offer_ns": 22969370576,
+        "max_poll_ns": 43240,
+        "polls": 3602,
+        "rearms": 3602,
+        "refill_attempts": 6050,
+        "refill_success": 6050,
+        "rx": {
+          "admitted": 6050,
+          "admitted_B": 4569048,
+          "completed": 6050,
+          "dropped": 0,
+          "dropped_B": 0,
+          "offered": 6050,
+          "offered_B": 4569048,
+          "p95_ns": 274528,
+          "pending": 0,
+          "timer_overflow": 0
+        },
+        "status": "success",
+        "tx": {
+          "admitted": 3279,
+          "admitted_B": 4404106,
+          "completed": 3279,
+          "dropped": 0,
+          "dropped_B": 0,
+          "offered": 3279,
+          "offered_B": 4404106,
+          "p95_ns": 23816,
+          "pending": 0,
+          "timer_overflow": 0
+        }
+      }
+    },
+    "nfs_frames": 4701,
+    "probes": {
+      "coupled": false,
+      "jobs": {
+        "post": {
+          "by_service": {
+            "mount": {
+              "rx": 12,
+              "rx_B": 1032,
+              "tx": 8,
+              "tx_B": 580
+            },
+            "nfs": {
+              "rx": 1525,
+              "rx_B": 1144168,
+              "tx": 827,
+              "tx_B": 1104170
+            },
+            "smb": {
+              "rx": 1487,
+              "rx_B": 1139211,
+              "tx": 800,
+              "tx_B": 1096910
+            }
+          },
+          "counters": {
+            "cpu_idle": 83,
+            "cpu_iowait": 18,
+            "cpu_irq": 0,
+            "cpu_nice": 0,
+            "cpu_softirq": 6,
+            "cpu_system": 182,
+            "cpu_user": 266,
+            "eth0_rx": 3024,
+            "eth0_rx_B": 2242075,
+            "eth0_rx_drop": 0,
+            "eth0_rx_err": 0,
+            "eth0_tx": 274,
+            "eth0_tx_B": 2128166,
+            "eth0_tx_drop": 0,
+            "eth0_tx_err": 0,
+            "nr_dirtied": 514,
+            "nr_written": 257,
+            "pgfault": 11837,
+            "pgmajfault": 0
+          },
+          "frames": 4659,
+          "gauges": {
+            "Cached_KiB": [
+              64048,
+              64064
+            ],
+            "Dirty_KiB": [
+              1128,
+              1128
+            ],
+            "MemAvailable_KiB": [
+              188016,
+              189772
+            ],
+            "Shmem_KiB": [
+              29344,
+              29360
+            ],
+            "Writeback_KiB": [
+              0,
+              0
+            ]
+          },
+          "host_window_ns": 5475976733,
+          "members": {
+            "sdb": {
+              "completed_in_window": 409,
+              "flushes": 13,
+              "modeled_max_latency_ns": 4181942,
+              "modeled_retired": 409,
+              "read_sectors": 87552,
+              "submitted": 409,
+              "write_sectors": 2095
+            },
+            "sdc": {
+              "completed_in_window": 410,
+              "flushes": 13,
+              "modeled_max_latency_ns": 4673447,
+              "modeled_retired": 410,
+              "read_sectors": 87808,
+              "submitted": 410,
+              "write_sectors": 2095
+            }
+          },
+          "phase": "after",
+          "recheck": {
+            "accepted_start": 124,
+            "accepted_stop": 363,
+            "accepted_total": 385,
+            "file_B": 25165840,
+            "hash_count": 385,
+            "piece_B": 65536,
+            "progress": 239,
+            "rtorrent_sha256": "63036e153ea6d27b23ee30facbdd0e8128353ea2cbbb5e8762c1a3eab0f0b998",
+            "sha256": "69563a27f17069d14097c560fb8a964a26003697440c625c018c79b109fc8088",
+            "torrent_sha256": "eae234f27e6a5a14e89f00cfb8f6a7ca0d84a1ff54e4dec7bb7e662393c5815f"
+          }
+        },
+        "pre": {
+          "by_service": {
+            "mount": {
+              "rx": 13,
+              "rx_B": 1092,
+              "tx": 9,
+              "tx_B": 634
+            },
+            "nfs": {
+              "rx": 1524,
+              "rx_B": 1144108,
+              "tx": 825,
+              "tx_B": 1104062
+            },
+            "other": {
+              "rx": 1,
+              "rx_B": 60,
+              "tx": 1,
+              "tx_B": 42
+            },
+            "smb": {
+              "rx": 1486,
+              "rx_B": 1139157,
+              "tx": 799,
+              "tx_B": 1096856
+            }
+          },
+          "counters": {
+            "cpu_idle": 178,
+            "cpu_iowait": 9,
+            "cpu_irq": 0,
+            "cpu_nice": 0,
+            "cpu_softirq": 4,
+            "cpu_system": 239,
+            "cpu_user": 328,
+            "eth0_rx": 3024,
+            "eth0_rx_B": 2242081,
+            "eth0_rx_drop": 0,
+            "eth0_rx_err": 0,
+            "eth0_tx": 272,
+            "eth0_tx_B": 2128046,
+            "eth0_tx_drop": 0,
+            "eth0_tx_err": 0,
+            "nr_dirtied": 537,
+            "nr_written": 278,
+            "pgfault": 22543,
+            "pgmajfault": 58
+          },
+          "frames": 4658,
+          "gauges": {
+            "Cached_KiB": [
+              53048,
+              64012
+            ],
+            "Dirty_KiB": [
+              92,
+              1128
+            ],
+            "MemAvailable_KiB": [
+              210756,
+              206100
+            ],
+            "Shmem_KiB": [
+              27072,
+              29332
+            ],
+            "Writeback_KiB": [
+              0,
+              0
+            ]
+          },
+          "host_window_ns": 7497202628,
+          "members": {
+            "sdb": {
+              "completed_in_window": 60,
+              "flushes": 5,
+              "modeled_max_latency_ns": 6637589,
+              "modeled_retired": 60,
+              "read_sectors": 2176,
+              "submitted": 60,
+              "write_sectors": 2076
+            },
+            "sdc": {
+              "completed_in_window": 29,
+              "flushes": 5,
+              "modeled_max_latency_ns": 4383838,
+              "modeled_retired": 29,
+              "read_sectors": 422,
+              "submitted": 29,
+              "write_sectors": 2076
+            }
+          },
+          "phase": "before",
+          "recheck": {
+            "accepted_start": 121,
+            "accepted_stop": 385,
+            "accepted_total": 385,
+            "file_B": 25165840,
+            "hash_count": 385,
+            "piece_B": 65536,
+            "progress": 264,
+            "rtorrent_sha256": "63036e153ea6d27b23ee30facbdd0e8128353ea2cbbb5e8762c1a3eab0f0b998",
+            "sha256": "69563a27f17069d14097c560fb8a964a26003697440c625c018c79b109fc8088",
+            "torrent_sha256": "eae234f27e6a5a14e89f00cfb8f6a7ca0d84a1ff54e4dec7bb7e662393c5815f"
+          }
+        }
+      },
+      "match": "job_boundaries_and_member_request_ids",
+      "per_packet_io": false,
+      "unassigned_frames": 12
+    },
+    "source_kind": "emulated"
+  }
+}

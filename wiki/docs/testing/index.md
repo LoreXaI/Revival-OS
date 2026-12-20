@@ -2,7 +2,7 @@
 
 Il [laboratorio Kirkwood](kirkwood-sim.md) riproduce offline la contesa fra Ethernet, SATA e lavoro applicativo sulla r4.
 
-Il [ponte QK-01](qk01.md) verifica quali richieste raggiungono ogni membro del RAID in QEMU e ne riproduce il lavoro sul controller simulato.
+Il [ponte QK-01](qk01.md) verifica quali richieste raggiungono ogni membro del RAID in QEMU e ne riproduce il lavoro sul controller simulato. Il [profilo di rete](qk01.md#come-cambia-la-prova-con-nfs-sullhost) confronta NFS locale e NFS via scheda virtuale, anche con SMB e recheck.
 
 Il [collaudo della 1.90](v1.90.md) documenta l’aggiornamento firmato RC25 → 1.90 sul TS-419P+ fisico e le prove sulle immagini esatte in emulazione.
 

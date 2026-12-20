@@ -1,0 +1,61 @@
+{
+  "topic": "qk01",
+  "version": "net-v1",
+  "campaign": "QK-01",
+  "fit_allowed": false,
+  "sources": {
+    "emulator": {
+      "commit": "2265074bcab1c3e206f55b605d6cf970b3fe82f3",
+      "code_sha256": "a88f8ff3aa8347e5daaef773ae688ce45b95766850c2140fb6a8b07438b1f04f",
+      "path": "tools/kirkwood-sim/qk01",
+      "inputs_sha256": "1b4f55409014adafe4b27f68c3a64da8ad846d8dbc8ce88cc1f73d9d5aa7e3e6",
+      "scenario_sha256": "3adec4a61331b9896397d87cf8593ad214e540a919efaf4f0ae9aa32511a4c1a",
+      "packets": {
+        "host": {
+          "capture.json": "881f53c1367035a3c29ae387d984f4738b0985fbafb5feb2d6b52aadfc683019",
+          "packet.json": "a496b10f32d70eed5589fd3a75f5a8e5ea54d591db549cbc0bcc0dee080ed631",
+          "prediction.json": "0e7448b1e33dba65e258ae1ea7af867336eca6ba98eb58d26a928bedcfb43dd7",
+          "resources.json": "45cf65581888422a96e9515c8ba0f941bf098e5a251955e17b5c8e5245f87f0b"
+        },
+        "local": {
+          "capture.json": "50f28d72cccfdf00eb4ae1fb159f1d67787b6248a7123cd5a5b89d6703ee2e26",
+          "packet.json": "7804a6423a6006d356cf69ec0031392f9a31c847d76873885dd05661cf96c55d",
+          "prediction.json": "7dfe04df8745c75c5d1894c088bcad21a53b37155827d9db4612ac6b9d84be3e",
+          "resources.json": "4245207e6c2cc233395ae0546402a62b636f6a9e4a8bbdde8b24ac844ef97f29"
+        },
+        "recheck": {
+          "capture.json": "e2b47a47eea48cb9cce41394bec0fe898a6bc488c1c3d2b9cf96c0543dd8a4a0",
+          "packet.json": "226c2dc4de3e035fb9b47ec9bc3553f9686cabbc148b0be248998b07a0309ca6",
+          "prediction.json": "9c8bb4ac5fb69220e7e895c0cc17b7161263985080f2ff8505f302b00b95ea9b",
+          "resources.json": "99cc68199dece53177242972957ef0f5c98cca5b5fce9215b10bccf8c5adc0cb"
+        }
+      }
+    },
+    "method": {
+      "path": "tools/kirkwood-sim/qk01/audit/network.py",
+      "sha256": "57cee5ec5a70934e88ac7646d670fbc9eeb23cbfae35d5f124d68eb4fbc30924"
+    },
+    "physical": [
+      {
+        "commit": "8caabe228351774008f58f93c66f67821f08e9f4",
+        "path": "wiki/docs/testing/evidence/samba-s1/r5-managed-auth-02/result.json",
+        "sha256": "b2d0348136965ed42dcce78cfcae8c61f128c5660f12f4cd2db8130cfde82c08"
+      },
+      {
+        "commit": "8caabe228351774008f58f93c66f67821f08e9f4",
+        "path": "wiki/docs/testing/evidence/samba-s1/r5-default-01/service.json",
+        "sha256": "a0d4aac40e66eba1fb26adb13349bd5863bc6f7f742d83be7d283bf44384521a"
+      }
+    ]
+  },
+  "attachments": {
+    "geometry.json.gz": "1598fbd70f95950c765576254dedee77d0e19f19e7601a87023a6efc5c470f81",
+    "results.json": "b4188bd49d5090670f90b6cd5db459df6df57d9dea33b41d8317f18a7bfebb23",
+    "physical.json": "19657bb849bf1cdb389d36e84aa3094b5e2e3621aa5c25bf2df3e11ecb9c131b"
+  },
+  "conditions": "ARM926 VersatilePB r4 6.12.119, 256 MiB, QEMU 10.2.1, 8139cp, usernet, RAID1. Un boot per local e host raid1-full e uno per host raid1-fast con recheck. Nessuna prova fisica nuova.",
+  "units": "Lunghezze Ethernet senza FCS in byte, tempi PCAP relativi in microsecondi, contatori CPU guest in tick, pagine VM, memoria in KiB, settori NBD da 512 B, latenze simulate in ns.",
+  "transform": "geometry.json.gz contiene solo [t_us, direzione, byte, servizio] nel loro ordine di cattura per recheck. Indice da zero implicito. results.json separa osservazioni per lavoro e previsioni MAC per intero boot. physical.json indicizza due ricevute H3.",
+  "reproduce": "Da tools/kirkwood-sim/qk01 eseguire python3 -B audit/network.py ../../../wiki/docs/testing/evidence/qk01/net-v1 per i due calendari del recheck. Con gli oggetti Git r5 aggiungere --compare-r5. Per nuovi avvii e riduzione dei dati privati seguire NETWORK.md.",
+  "limits": "Niente PCAP o identità dei client. Le altre due geometrie e i pacchetti QK completi richiedono l'archivio privato. Replay aperto, nessuna previsione prestazionale NAS. Una trama per descrittore è una convenzione. I tempi fra domini non sono sottraibili."
+}

@@ -1,5 +1,9 @@
 # A0 → B0 · percorso dopo QK-01
 
+## Consolidamento del ramo permanente
+
+Il [profilo di rete](NETWORK.md) aggiunge il client NFS host su usernet, due calendari C2 e un recheck senza peer. B ha riesaminato RC8 e le ricevute H3. Le prove r5 di integrità e avvio non hanno il dominio o le misure richieste per stimare il costo MAC. La validazione successiva richiede sessioni fisiche distinte con geometria delle trame, descrittori e cadenza dei poll osservati sullo stesso intervallo. La matrice sotto descrive il perimetro originario.
+
 ## Registro di scambio
 
 - Avvio richiesto e messaggio inviato sul canale della sessione «Aggiorna il NAS». B0 ha risposto indicando esclusiva e finestre CPU. Nessun test fisico richiesto per QK-01. L'avvio ARM è rimasto fermo durante le misure di B.
