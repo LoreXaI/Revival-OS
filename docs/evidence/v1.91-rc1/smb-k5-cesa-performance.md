@@ -66,3 +66,16 @@ Tre coppie alternano software e CESA, tutte a READ massimo di 120 KiB. Ogni fine
 Il tempo CPU del worker per MiB cala fra il 55,1% e il 56,6%. Il valore mediano passa da 146,9 a 64,4 ms/MiB. Il minor costo del worker è misurato sugli stessi 48 MiB. La CPU totale occupata scende di 4,75–7,37 punti percentuali con 1–6 MiB NFS effettivi in meno. Quest'ultimo confronto riguarda pari domanda offerta, con il lavoro totale verificato indicato per ciascun braccio.
 
 I fault minori del worker passano da 2.223–3.461 a 11.917–11.956. I fault maggiori sono zero. L'RSS osservato a fine misura scende da 16.816–23.020 a 12.876–13.268 KiB. Le letture RSS sono puntuali. Gli intervalli fra i GET includono le attese imposte dal banco. Il TSV conserva anche la pausa massima interna al singolo GET.
+
+## Costo dentro GnuTLS
+
+Otto GET completi da 16 MiB senza NFS, sempre a READ da 120 KiB. Per ogni provider e replica una prova usa la sonda AEAD e una ne è priva, con ordine invertito. Il relay verifica le lunghezze e il client verifica l'intero file. Il tempo CPU del thread racchiude la chiamata `gnutls_aead_cipher_encryptv2`. Include la preparazione eseguita dentro GnuTLS e, nel braccio AF_ALG, il logging del provider. Gli istogrammi associano 136 chiamate piene e un residuo ai dati di ciascun GET strumentato. I messaggi di controllo sono conteggiati a parte. [Dati della diagnostica](smb-server-data/k5-cesa/aead-diag-01.tsv)
+
+| Replica | CPU GnuTLS software → CESA, ms/MiB di file | Mediana CPU per risposta piena, ms |
+|---|---:|---:|
+| 1 | 129,49 → 41,88 | 15,13 → 4,87 |
+| 2 | 129,26 → 41,82 | 15,09 → 4,85 |
+
+La CPU per MiB nella chiamata si riduce di circa il 68% nelle due repliche. Il tempo di sistema nella finestra diagnostica include relay, controlli via SSH e guardie. L'effetto osservato della sola sonda AEAD, calcolato come CPU del banco con sonda attiva meno CPU senza sonda, varia da −310 a +1.050 ms sui quattro confronti. Questa dispersione non offre una correzione utilizzabile per il tempo all'interno di GnuTLS. Il tempo del thread resta distinto dalla CPU del worker nel confronto a pari byte.
+
+Il banco qualifica il vantaggio di CESA a 120 KiB su questo TS-419P+, a RAID inattivo. Il limite di produzione rimane 8 MiB. Le letture durante manutenzione RAID, gli upload e una distribuzione con dimensione diversa richiedono una qualifica distinta.
