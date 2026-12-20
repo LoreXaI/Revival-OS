@@ -1,6 +1,24 @@
 # Integrazione sperimentale 1.91
 
-**r5 sperimentale · TS-419P+ · 20 dicembre 2026.** A e B hanno verificato offline la nuova root e il ritorno alla rev2. S0 parte al boot. La qualifica fisica di H3 e la decisione su S1 restano aperte. Le misure sul NAS qui riportate appartengono alla rev2.
+**r5 sperimentale · TS-419P+ · 20 dicembre 2026.** Il NAS ha avviato H3 con la root r5 e Samba S0. S1 con CESA incrementale ha superato le tre prove funzionali su un servizio isolato. Restano aperti la verifica del servizio gestito e il carico durante il check RAID1. S0 rimane il profilo di avvio.
+
+## Prove fisiche r5
+
+Il banco ha verificato l'avvio, i servizi e la ricezione su H3. I trasferimenti da 64, 128 e 2 MiB sono integri. Il terzo ha prodotto solo il 47,307% dei frame nelle prime due classi MAC. Questa prova non dimostra il comportamento con una maggioranza di pacchetti piccoli.
+
+**Quale percorso usa Samba?** Con sonde attive, ciascun profilo ha trasferito 49 MiB integri in sei letture da 8 MiB e una da 1 MiB. Per i sette messaggi dati di ciascun profilo le sonde hanno identificato Nettle su S0 e Marvell su S1. Nelle finestre senza sonde il provider per operazione rimane sconosciuto.
+
+| Prova funzionale di S1 | Evidenza sul servizio isolato | Limite |
+|---|---|---|
+| Annullamento e riconnessione | Il client interrotto aveva ricevuto 16 MiB. L'altro ha completato 48 MiB, di cui 40 dopo l'uscita del primo. Una nuova connessione ha ricevuto 49 MiB integri. | La lettura pendente è osservata sul client. Nei tre campioni a riposo tornano 68 descrittori e 22.960 KiB di RSS complessivo, che include pagine condivise. |
+| Percorso software | Con il selettore software, il processo S1 ha restituito 49 MiB integri con firma e cifratura attive. | Nessun guasto CESA indotto sul NAS. I due errori di apertura sono prove host. |
+| Convivenza con NFS | A RAID1 inattivo, 304 MiB SMB e 472 MiB NFS integri. I registri mostrano avanzamento contemporaneo e 20 risposte della dashboard. | Offerta NFS di 8 MiB/s. La prova copre l'avanzamento dei due servizi, senza confronto di velocità. |
+
+**Tentativi conservati.** Nel primo annullamento il censimento remoto ha superato 10 s prima del segnale. La replica ha identificato i processi prima del trasferimento e verificato la continuità delle connessioni dal client. Due variabili mancanti nel calcolo dell'esito hanno richiesto una nuova lettura dei dati sigillati. Nessun ulteriore carico fisico per questa correzione.
+
+**Decisione.** Le 12 finestre di controllo S0 sono integre. In due coppie la differenza tra i minimi di memoria disponibile ai due estremi ha raggiunto 26.600 e 26.044 KiB, oltre il limite di 16.384 KiB. Il confronto prestazionale resta inconcludente. La verifica funzionale procede separatamente. Per chiudere il servizio gestito occorrono accesso SMB valido già su S0, lettura con S1 e ripristino verificato di S0. Il check RAID1 richiede un turno dedicato.
+
+Consultare [risultati e unità](evidence/rc-int-01/r5-h3-f3-01/results.json), [provenienza e limiti](evidence/rc-int-01/r5-h3-f3-01/manifest.json) e [impronte degli allegati](evidence/rc-int-01/r5-h3-f3-01/SHA256SUMS.txt). La ripetizione del calcolo richiede le ricevute private. Nessun dato di questa serie alimenta la taratura.
 
 ## Che cosa contiene la r5
 
@@ -22,9 +40,9 @@ La [ricetta di laboratorio](https://github.com/LoreXaI/Revival-OS/blob/experimen
 
 ## Esito fisico precedente e decisione G4
 
-I [dati del TS-419P+ sulla rev2](evidence/rc-int-01/r5-offline/rev2-physical.tsv) e il [dossier di B](https://github.com/LoreXaI/Revival-OS/blob/90b7e118f7d057eeb2844481364ae862befefc56/docs/evidence/v1.91-rc1/rc-int-01-f0.md) coprono R0 → ETH-H → R1 → ETH-H → R0. Integrità confermata in 15 prove funzionali RX e 15 download. La deriva dei controlli impedisce di scegliere ETH-H o R1 per prestazioni. H3 è il sottoinsieme funzionale da qualificare separatamente.
+I [dati del TS-419P+ sulla rev2](evidence/rc-int-01/r5-offline/rev2-physical.tsv) e il [dossier di B](https://github.com/LoreXaI/Revival-OS/blob/90b7e118f7d057eeb2844481364ae862befefc56/docs/evidence/v1.91-rc1/rc-int-01-f0.md) coprono R0 → ETH-H → R1 → ETH-H → R0. Integrità confermata in 15 prove funzionali RX e 15 download. La deriva dei controlli impedisce di scegliere ETH-H o R1 per prestazioni. La r5 verifica separatamente il sottoinsieme funzionale H3.
 
-Sul primo R0, S1 raggiungeva 6,40–7,20 MiB/s contro 2,40–2,67 con S0 in isolamento. La variazione della pausa massima del controllo era 2,50 s contro un margine ammesso di 2,00 s. Il risultato F2 resta inconcludente. Il provider delle finestre senza sonde rimane ignoto. Prima di scegliere S1 servono un controllo software ripetibile, coperture CPU comparabili, prove di convivenza e resilienza F3. I lotti interrotti o sospesi restano esclusi.
+Sul primo R0, S1 raggiungeva 6,40–7,20 MiB/s contro 2,40–2,67 con S0 in isolamento. La variazione della pausa massima del controllo era 2,50 s contro un margine ammesso di 2,00 s. Il risultato F2 resta inconcludente. Il provider delle finestre senza sonde rimane ignoto. Per confrontare i costi servono un controllo software ripetibile e intervalli CPU comparabili. I lotti interrotti o sospesi restano esclusi.
 
 ## Archivio G2 della rev2
 

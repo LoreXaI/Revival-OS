@@ -1,6 +1,6 @@
 # Collaudi
 
-[Integrazione sperimentale 1.91](rc-int-01.md) distingue la r5 offline con C2 e guardie H1–H3 dai confronti fisici Ethernet e Samba della rev2. Include ripristino, prove ARM926 e QK-01.
+[Integrazione sperimentale 1.91](rc-int-01.md) riporta le prove fisiche r5 di Ethernet H3 e Samba S1 in isolamento, con esiti e limiti distinti dalla rev2. Include ripristino, prove ARM926 e QK-01.
 
 Il [collaudo della 1.90](v1.90.md) documenta l’aggiornamento firmato RC25 → 1.90 sul TS-419P+ fisico e le prove sulle immagini esatte in emulazione.
 
