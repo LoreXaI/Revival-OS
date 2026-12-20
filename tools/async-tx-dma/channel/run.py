@@ -140,8 +140,8 @@ def arm(obj, side, output):
             selector = function(pp, "__async_tx_find_channel")
             init = function(pp, "async_tx_init")
             lines = [row for row in dis.splitlines() if "R_ARM_" in row and CALLS.search(row)]
-            need(("dma_find_channel(" in selector)==(side=="ON"), "lookup preprocess")
-            need(("dmaengine_get(" in init)==(side=="ON"), "get preprocess")
+            need(bool(re.search(r"\bdma_find_channel\s*\(",selector))==(side=="ON"), "lookup preprocess")
+            need(bool(re.search(r"\bdmaengine_get\s*\(",init))==(side=="ON"), "get preprocess")
             need(("dma_find_channel" in calls.get("__async_tx_find_channel", []))==(side=="ON"),
                  "lookup relocation")
             need(any("dmaengine_get" in names for names in calls.values())==(side=="ON"),

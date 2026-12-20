@@ -2,6 +2,15 @@
 
 ## Evidenza fisica storica HW1
 
+| Fonte recuperata | SHA-256 | Provenienza |
+|---|---|---|
+| `docs/evidence/storage-native/filesystem-md.md` | `9741b13a000f5b94354725370446deb0a6bcb31d9ffbc93bb928083a785706ef` | [33b2ee3a](https://github.com/LoreXaI/Revival-OS/commit/33b2ee3a573cdad21835f74157449f40dfc97d7b), 7 dicembre 2026 |
+| `buildroot/full-system/kernel/dma-cpu-bench.c` | `157c1007f240f22994b483702585ad3534a27b886ff2a7eac678d5744a962bc7` | 9679191, 7 dicembre 2026 |
+| `buildroot/full-system/kernel/xor-dma.config` | `a5f6bc7be3aeeda6cf1841d961105cdf164ce4702c5ae20019ffed1a814c3a89` | 9679191, 7 dicembre 2026 |
+| `md-personalities/hw1/.config` | `569a8eb61558d6d771372427a57c383dc06f8c8c508859292a1f532d41bde8b6` | Ricostruzione locale del 19 dicembre, esclusa come prova dell'esecuzione originaria |
+
+Il controllo ha coperto l'albero Git di partenza e la relativa cronologia, il registro di riordino, la copia locale dei moduli HW1 e i nomi dei file fino al quinto livello dell'archivio locale `out/` per tracce dmatest o log e tabelle XOR/DMA. Nella ricostruzione HW1 risulta MV_XOR=y, ASYNC_TX_DMA=n, DMATEST=n. Nessun modulo dmatest nella copia locale dei moduli HW1. Non è stato reperito un manifesto di esecuzione o log primario nel perimetro consultato. Queste assenze non escludono un precedente modulo di laboratorio separato.
+
 Per il lotto indicato come 1 dicembre 2026 la fonte locale è il [riepilogo storage-native](../../../docs/evidence/storage-native/filesystem-md.md#xordma-e-scelta-del-livello-raid). Documenta 32 copie e 32 XOR a tre sorgenti su 4 KiB, due thread per canale, 32 IRQ per banco, zero errori e canali liberi alla fine. Le latenze medie stimate per thread sono 2,81–3,46 ms per copia e circa 5,34 ms per XOR. Non sono percentili, tempo CPU cumulato o latenza del solo motore. I 64 casi rappresentano 256 KiB di risultati, 128 KiB per tipo. Nessuna deduzione di parallelismo dagli IRQ.
 
 Nel registro locale di riordino del 10 dicembre, `legacy-cleanup-current` documenta la rimozione dell'albero storico completo e rimanda a un archivio su NAS. Quell'archivio è fuori perimetro. Restano da riconciliare identificazione e data dell'esecuzione col manifesto originale, commit e configurazione del kernel attivo, hash del modulo di test, parametri completi, offset e allineamenti, iterazioni e assegnazione esatta dei thread, conteggi iniziali e finali per canale, riepiloghi grezzi, comportamento delle cache, carichi concorrenti e CPU. La prova non attesta le scelte di un array MD né di questa build ON.

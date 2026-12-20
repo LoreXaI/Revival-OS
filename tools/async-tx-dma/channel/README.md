@@ -1,6 +1,6 @@
 # XOR-DMA-01 · Selezione del canale su 6.12.119
 
-Esperimento host su estratti della coppia LCD OFF/ON. La scheda non viene contattata. La [build](../ARM.md) definisce l'identità delle immagini. Il [censimento delle copie](COPIES.md) separa il test storico del motore dalle chiamate dei consumatori.
+Esperimento host su estratti della coppia LCD OFF/ON. La scheda non viene contattata. La [build](../arm/README.md) definisce l'identità delle immagini. Il [censimento delle copie](COPIES.md) separa il test storico del motore dalle chiamate dei consumatori.
 
 ## Riproduzione
 
@@ -8,7 +8,10 @@ Dalla radice del checkout, dopo le due build, mantenere il medesimo `CROSS_COMPI
 
 ```sh
 python3 -B tools/async-tx-dma/channel/run.py "$work" "$out"
+python3 -B tools/async-tx-dma/channel/summary.py "$out" "$acquisition_sha" > "$out-summary.json"
 ```
+
+Il secondo comando prepara un estratto per la wiki. `acquisition_sha` è il commit completo della ricetta impiegata. [summary.py](summary.py) confronta i digest dei cinque file eseguibili con quel commit, verifica i digest TSV indicati nel rapporto e proietta 17 casi per profilo mantenendo entrambi i controlli negativi di avanzamento ed errore. I conteggi sono per singolo caso. `maps` conta le chiamate simulate di mapping, `submitted`, `done` e `failed` i descrittori e `CPU_*` le invocazioni delle rispettive primitive software sostitutive.
 
 [run.py](run.py) salva per profilo i risultati TSV e gli estratti ARM. Il JSON comprende SHA del codice della prova, sorgenti e intervalli estratti, macro selezionate, configurazioni, dispositivi DT, oggetti, riferimenti ARM e corrispondenze lessicali di `async_memcpy`. Le menzioni nel preprocessato possono includere semplici dichiarazioni. Il controllo esamina i corpi di inizializzazione e selezione e le rilocazioni delle chiamate per distinguere le due cose. Le funzioni incorporate dal compilatore possono apparire sotto il nome della chiamante. L'assemblato host temporaneo viene eliminato.
 
