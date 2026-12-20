@@ -45,6 +45,14 @@ Il profilo `scheduled_gets` documenta appuntamenti, decisione di invio, trasferi
 
 Il worker isolato è identificato per albero SMB e parentela prima e dopo i GET. Si esportano i tick propri, gli intervalli di lettura sui due clock e gli incrementi dei fault. L'RSS del worker è osservato ai due estremi in modo indipendente. Non si stima un picco dai due valori. Il primo riscontro termina prima del carico e il secondo parte dopo la scadenza. La differenza include l'attesa fra comandi ed esclude il login, la chiusura del client, il master e i figli terminati. Non si trasferisce questa attribuzione ai campioni periodici delle prove a tempo. La residenza del file SMB dopo la preparazione non è misurata.
 
+## Diagnostica AEAD
+
+[Il lotto s13](../../../k5-exchange/cesa-aead-diag-01/manifest.json) contiene otto GET verificati di 16 MiB con READ massimo a 120 KiB. Per ogni selettore e replica si alternano osservatore spento e acceso. La seconda replica inverte la sequenza. Il campo `pair_id` abbina le due condizioni dello stesso selettore. [Risultati Samba di s13](https://github.com/LoreXaI/Revival-OS/blob/fb1197c94050b6739ffb1c503ddd4f019558afc5/docs/evidence/v1.91-rc1/smb-k5-cesa-performance.md)
+
+Il framing diagnostico delimita il GET sul clock monotono del client. Comprende la preparazione e le verifiche di questa sonda. Il profilo ha `timing_eligible=false` e la durata diagnostica `client_wall_ns` non alimenta il confronto primario di throughput. I due estremi NAS in `cesa_trial.system` riportano otto contatori cumulativi di sistema e l'uptime in millisecondi. Il loro delta include SSH, guardiani e lavoro concorrente.
+
+Le quattro finestre con sonda attiva conservano in `cesa_trial.aead.records` il tempo monotono NAS e il tempo CPU del thread misurato attorno a ogni chiamata di cifratura GnuTLS. `full` riassume 136 messaggi dati interi di 122.960 B, `residue` un messaggio di 65.616 B, `combined` entrambe le classi. Sono quindi 548 chiamate dati complessive e 242 controlli esclusi dai totali. Il controllo verifica l'istogramma delle dimensioni contro il framing e distingue il costo del thread dal tempo trascorso. La traccia backend di AF_ALG rimane attiva anche quando la sonda temporale è spenta. I confronti acceso/spento includono la variabilità tra esecuzioni. Non si sottraggono ai tempi CPU misurati. Nessun allineamento temporale dei singoli messaggi fra i clock.
+
 ## Controlli pubblici
 
 Dalla radice del repository, con Python 3.10 o successivo, i comandi seguenti verificano file, popolazione, contatori, campi ammessi e coperture.
@@ -57,6 +65,7 @@ for batch in "$E"/k5-exchange/cesa-same-read-*; do
     python3 -B "$T/timed.py" "$batch"
 done
 python3 -B "$T/matched.py" "$E/k5-exchange/cesa-matched-01"
+python3 -B "$T/aead.py" "$E/k5-exchange/cesa-aead-diag-01"
 python3 -B -m unittest discover -s "$T"
 ```
 
