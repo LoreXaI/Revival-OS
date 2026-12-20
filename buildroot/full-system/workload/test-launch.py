@@ -226,6 +226,8 @@ def guest(tmp, images, cc, qemu):
     run("debugfs", "-R", f"rdump / {root}", images / "rootfs.ext4")
     run(AUDIT, root)
     run(cc, "-pthread", TREE, "-o", root / "bin/orchard")
+    # The guest launches this fixture as nobody, even under a private build umask.
+    (root / "bin/orchard").chmod(0o755)
     # Start before any networking. Run the new service as nobody, then
     # restart the same identity from the isolated sibling with a new class.
     init = root / "etc/init.d"
