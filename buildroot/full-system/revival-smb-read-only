@@ -12,6 +12,10 @@ cesa_daemon=/usr/libexec/revival/samba-cesa/smbd
 cesa_library=/usr/lib/revival/samba-cesa/libgnutls.so.30
 cesa_manifest=/usr/share/revival/samba-cesa/SHA256SUMS
 cesa_policy=cesa-enabled
+s1_daemon=/usr/libexec/revival/samba-s1/smbd
+s1_library=/usr/lib/revival/samba-s1/tx.so
+s1_manifest=/usr/share/revival/samba-s1/SHA256SUMS
+s1_policy=s1-enabled
 pidfile=$runtime/managed.pid
 operation=${1:-}
 select_mode() {
@@ -29,10 +33,10 @@ esac
 
 fail() { printf 'Revival Samba: %s\n' "$1" >&2; exit 1; }
 
-usage="usage: revival-smb-$access {enable|disable|provision|start|stop|restart|status|recover|cesa-enable|cesa-disable}"
+usage="usage: revival-smb-$access {enable|disable|provision|start|stop|restart|status|recover|cesa-enable|cesa-disable|s1-enable|s1-disable}"
 delegate=
 case "$operation:$#" in
-    enable:1|disable:1|provision:1|start:1|stop:1|restart:1|status:1|recover:1|cesa-enable:1|cesa-disable:1|config-active:1|config-stop:1) ;;
+    enable:1|disable:1|provision:1|start:1|stop:1|restart:1|status:1|recover:1|cesa-enable:1|cesa-disable:1|s1-enable:1|s1-disable:1|config-active:1|config-stop:1) ;;
     config-preflight:2|stop:2|start:2)
         delegate=$2
         case "$delegate" in ''|*[!0-9]*|0*) fail "$usage" ;; esac
@@ -105,7 +109,7 @@ owned_pid() {
     [ -s "$pidfile" ] && read -r pid < "$pidfile" || return 1
     case "$pid" in ''|*[!0-9]*) return 1 ;; esac
     case "$(readlink "/proc/$pid/exe" 2>/dev/null)" in
-        "$stock_daemon"|"$cesa_daemon") ;;
+        "$stock_daemon"|"$cesa_daemon"|"$s1_daemon") ;;
         *) return 1 ;;
     esac
     printf '%s\n' "$pid"
@@ -236,6 +240,11 @@ cesa_transport_packaged() {
     ' "$cesa_manifest"
 }
 
+s1_packaged() {
+    [ -x "$s1_daemon" ] && [ -f "$s1_manifest" ] &&
+        (cd / && sha256sum -c "$s1_manifest") >/dev/null 2>&1
+}
+
 select_backend() {
     daemon=$stock_daemon
     backend=software
@@ -260,6 +269,10 @@ select_backend() {
     else
         daemon=$cesa_daemon
         backend='isolated GnuTLS (CESA eligible)'
+        if (state=$runtime; policy_enabled "$s1_policy") && s1_packaged; then
+            daemon=$s1_daemon
+            backend='isolated GnuTLS (S1 TX eligible)'
+        fi
     fi
 }
 
@@ -270,10 +283,11 @@ load_cesa_module() {
 }
 
 private_mapping_ready() {
-    [ "$daemon" = "$cesa_daemon" ] || return 0
-    awk -v expected="$cesa_library" '
+    [ "$daemon" != "$stock_daemon" ] || return 0
+    awk -v expected="$cesa_library" -v s1="$s1_library" -v daemon="$daemon" -v native="$s1_daemon" '
         $NF ~ /\/libgnutls\.so\.[0-9.]+$/ { if ($NF == expected) matched=1; else conflict=1 }
-        END { exit !(matched && !conflict) }
+        $NF == s1 { bridge=1 }
+        END { exit !(matched && !conflict && (bridge+0 == (daemon == native))) }
     ' "/proc/$1/maps"
 }
 
@@ -287,8 +301,8 @@ start_owned() {
     trap 'stop_owned || printf "Revival Samba: startup cleanup incomplete\\n" >&2' EXIT
     trap 'exit 1' HUP INT TERM
     (
-        unset LD_LIBRARY_PATH LD_PRELOAD LD_AUDIT REVIVAL_CCM_LAB REVIVAL_CCM_TRACE
-        if [ "$daemon" = "$cesa_daemon" ]; then export REVIVAL_CCM_LAB=afalg; fi
+        unset LD_LIBRARY_PATH LD_PRELOAD LD_AUDIT REVIVAL_CCM_LAB REVIVAL_CCM_TRACE REVIVAL_SMB_S1_TRACE
+        if [ "$daemon" != "$stock_daemon" ]; then export REVIVAL_CCM_LAB=afalg; fi
         exec start-stop-daemon -S -b -m -p "$pidfile" -O "$runtime/start.log" -x "$daemon" -- \
             -F --no-process-group -l "$runtime/state" -s "$config" "--option=interfaces=$address"
     ) 9>&-
@@ -370,6 +384,26 @@ case "$operation" in
         else
             exit 3
         fi
+        ;;
+    s1-enable|s1-disable)
+        # One-boot opt-in. No write to the persistent Samba or CESA policy.
+        if [ -e "$pidfile" ] || [ -L "$pidfile" ] || pidof smbd >/dev/null; then
+            fail 'stop Samba before selecting S0 or S1'
+        fi
+        if [ "$operation" = s1-enable ]; then
+            select_state
+            [ "$state" != "$runtime" ] && policy_enabled "$cesa_policy" ||
+                fail 'the active persistent CESA policy is required'
+            s1_packaged || fail 'the S1 package is unavailable'
+            state=$runtime
+            if [ ! -e "$runtime/$s1_policy" ] && [ ! -L "$runtime/$s1_policy" ]; then
+                : > "$runtime/$s1_policy"
+            fi
+            policy_enabled "$s1_policy" || fail 'invalid S1 marker'
+        else
+            rm -f -- "$runtime/$s1_policy"
+        fi
+        printf '%s\n' 'Revival Samba: TX policy applies on the next start until reboot'
         ;;
     cesa-enable|cesa-disable)
         select_state

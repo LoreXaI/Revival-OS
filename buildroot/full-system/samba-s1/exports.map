@@ -1,0 +1,7 @@
+SAMBA_4.22.11_PRIVATE_SAMBA {
+    global: smb2_signing_encrypt_pdu;
+};
+GNUTLS_3_6_10 {
+    global: gnutls_aead_cipher_encryptv2;
+    local: *;
+};
