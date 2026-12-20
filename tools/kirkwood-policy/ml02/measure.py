@@ -82,7 +82,7 @@ def execute(case,credits=BASE,*,stage="c2",selector=None,prefix=False,mask=50):
         for p in (95,99):
             metrics[f"{k}_p{p}_ns"]=percentile(delays[k],p)
     if selector:
-        metrics["decisions"]={k:getattr(selector,k) for k in ("checks","changes","fallbacks")}
+        metrics["decisions"]={k:getattr(selector,k) for k in ("observed","checks","changes","fallbacks")}
     return metrics
 
 
