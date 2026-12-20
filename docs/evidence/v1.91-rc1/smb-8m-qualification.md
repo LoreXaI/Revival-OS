@@ -75,3 +75,9 @@ Per le prove a tempo il lettore richiede una cartella privata chiusa e una desti
 python3 -B "$T/exchange.py" "$out/reference" --create p0-reference-01 --source "$closed"
 python3 -B "$T/pairs.py" "$out/reference"
 ```
+
+### Revisione tecnica B3 di P0
+
+Il [lotto di riferimento](../../../tools/smb-datapath/qualification-8m/sim06/p0-reference-01/manifest.json) e la [tabella per finestra e coppia](../../../tools/smb-datapath/qualification-8m/p0-reference-01.tsv) si riproducono byte per byte da una seconda riduzione. Otto finestre da 60 s al taglio programmato con digest verificati, 16 confronti TCP con continuità confermata e 160 campioni dashboard. Sono esclusi 2.457.600 B SMB cresciuti dopo il taglio. In r1 e r2 erano residenti 109 e 249 pagine della fixture NFS su 196.608. Per SMB erano zero in tutte le finestre. Si contano 56 scarti RX, zero overrun e nessun nuovo errore o drop netdev. In r2 i tick occupati danno 62,010 s contro 62,000 s fra punti medi, con letture di ampiezza 80 e 40 ms. Il valore grezzo resta disponibile e `cpu_ns` è nullo. La percentuale in tabella usa la somma dei tick.
+
+A 120 KiB il guadagno SMB del selettore AF_ALG nelle tre coppie è +2,162, +2,488 e +2,229 MiB/s. La pausa massima del file scende rispettivamente di 5,600, 1,500 e 3,200 s. Il p95 dashboard varia da −0,273 a +0,320 s. Fra i due controlli automatici a 8 MiB si osservano 0 MiB/s di deriva SMB, −0,050 MiB/s NFS e +0,026 s per il p95. Rimangono quindi applicabili i margini di screening fissati per P2. La separazione fra attribuzione e prestazioni impedisce di ricavare il provider di ciascuna risposta dai soli dati temporizzati.
