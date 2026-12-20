@@ -47,3 +47,31 @@ export O="$out/qualification-8m"
 bash "$T/verify.sh"
 cmp "$T/results.json" "$O/host.json"
 ```
+
+## Scambio SIM-06
+
+Il [convertitore](../../../tools/smb-datapath/qualification-8m/exchange.py) usa lo schema indipendente `sim06-smb-v1`, campagna `smb-8m`. Ogni lotto dispone del proprio manifest con SHA-256 dei file, sorgenti e configurazione. Il campo `fit_allowed=false` esclude l'addestramento. Gli identificativi sintetici di sessione, esecuzione e finestra legano `windows.jsonl` e `tcp.jsonl`. Il campo `pair_id` abbina i bracci all'interno del lotto. Le sessioni K5 restano fuori da questi file.
+
+- Nel [lotto diagnostico P0](../../../tools/smb-datapath/qualification-8m/sim06/p0-diagnostic-01/manifest.json) ho verificato le cinque ricevute, gli istogrammi e l'intera traccia dei comandi contro la [riduzione pubblica](smb-server-data/k6-8m/p0-provider.json). Si contano 329, 274 e 22 eventi complessivi nei tre casi AF_ALG, inclusi controlli e direzione inversa. I soli eventi dati corrispondono rispettivamente a 137 successi CESA e 128 e 2 fallback. I due GET software hanno traccia vuota e selettore verificato. Il framing documenta le dimensioni delle risposte. Nessuna ricostruzione delle richieste o dei tempi di produzione dai soli conteggi. La verifica locale aggiuntiva della negoziazione conferma il massimo configurato in tutti i cinque GET.
+- Nelle prove temporizzate a sonde spente il provider in finestra, gli istogrammi e gli intervalli fra READ restano ignoti. `smb_progress` conserva istante relativo sul client in ns e numero di byte contigui osservati. La pausa massima comprende attesa iniziale, intervalli fra aumenti e coda fino al termine attivo del trasferimento. La risoluzione di campionamento del file è circa 100 ms. `smb_post_cutoff_bytes` esclude dal numeratore la crescita dopo il taglio. La dashboard considera i campioni avviati nella finestra semiaperta. Il p95 usa il rango superiore sui campioni validi.
+- La CPU NAS riguarda gli estremi in uptime, risoluzione 10 ms, con ampiezze di lettura conservate. L'intervallo Ethernet adiacente ha estremi e limiti di invio e ricezione propri. `irq.eth` segue gli estremi di CPU. `eth_delta.irq` e i poll seguono quelli Ethernet. I rapporti per MiB complessivo sono stime su intervalli adiacenti. TCP usa il monotono NAS. Con continuità verificata i delta per socket riguardano il solo tratto fra i due campioni TCP. Nessuna conversione dei tre clock mediante offset presunti.
+- L'[aggregazione per coppia](../../../tools/smb-datapath/qualification-8m/pairs.py) usa i byte utili SMB e NFS per finestra e calcola le differenze nella direzione del trattamento meno il riferimento, anche quando si inverte l'ordine di prova. Minimo, mediana e massimo descrivono le differenze appaiate. Alle finestre diagnostiche non sono applicati tassi prestazionali.
+
+I [test](../../../tools/smb-datapath/qualification-8m/test_exchange.py) si eseguono dalla radice. Riproduzione di P0 diagnostico dai soli dati pubblici e controllo degli hash di ogni lotto disponibile nel checkout.
+
+```sh
+set -eu
+T=tools/smb-datapath/qualification-8m
+python3 -B "$T/test_exchange.py"
+out=$(mktemp -d)
+python3 -B "$T/exchange.py" "$out/check" --create p0-diagnostic-01
+diff -r "$T/sim06/p0-diagnostic-01" "$out/check"
+for d in "$T"/sim06/*; do python3 -B "$T/exchange.py" "$d"; done
+```
+
+Per le prove a tempo il lettore richiede una cartella privata chiusa e una destinazione nuova. Esempio per il blocco di riferimento con otto finestre.
+
+```sh
+python3 -B "$T/exchange.py" "$out/reference" --create p0-reference-01 --source "$closed"
+python3 -B "$T/pairs.py" "$out/reference"
+```
