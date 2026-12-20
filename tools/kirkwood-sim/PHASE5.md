@@ -2,7 +2,7 @@
 
 **L'inversione fra C1 e C2 a 320 µs scompare quando il tempo avanza all'interno del poll.** Con gli stessi arrivi basta però spostare la fase TX a 402 µs per ottenere di nuovo un vantaggio CPU di C1. A 400 µs il segno cambia tra le repliche. Il risultato dipende dalla posizione dell'arrivo rispetto alla lettura delle cause. La scelta della build richiede una misura fisica.
 
-[Metodo e riproduzione](SIM05.md) · [Dati e cronologia del primo poll](examples/k5/findings.json) · [Matrice individuale](examples/k5/matrix.tsv) · [Confronti appaiati](examples/k5/contrast.tsv) · [Dataset di esempio](examples/k5/sample/manifest.json) · [Passaggio di consegne](HANDOFF.md)
+[Metodo e riproduzione](SIM05.md) · [Dati e cronologia del primo poll](examples/k5/findings.json) · [Matrice individuale](examples/k5/matrix.tsv) · [Confronti appaiati](examples/k5/contrast.tsv) · [Dataset di esempio](examples/k5/sample/manifest.json) · [Verifica delle misure fisiche](EXTERNAL.md) · [Passaggio di consegne](HANDOFF.md)
 
 ## Cosa sposta la graduatoria
 

@@ -34,6 +34,25 @@ def geometry(records):
                    provider_observed=None)
 
 
+def counters(w):
+    """Preserve comparable raw deltas. No normalisation across Ethernet, NAS and client bounds."""
+    record={k:w[k] for k in ("run_id","window_id","status","stop_reason")}
+    if w["status"]!="success":
+        return record
+    record.update(eth_ns=w["eth_last_uptime_ns"]-w["eth_first_uptime_ns"],
+                  eth_irq_30=w["irq"]["30"],nas_ns=w["counter_end_ns"]-w["counter_start_ns"],
+                  cesa_irq_37=w["irq"]["37"],pcie_7042_irq_35=w["irq"]["35"],
+                  read_max_bytes=w["read_max_bytes"],nfs_offer_Bps=w["nfs_offer_Bps"],
+                  initial_cold=w["initial"]["cold_start"],storage=[])
+    for before,after in zip(w["before"]["storage"],w["after"]["storage"],strict=True):
+        device={k:before[k] for k in ("controller_id","scope","port")}
+        for name in ("read_sectors","write_sectors"):
+            lo,hi=before[name],after[name]
+            device[name]=hi-lo if None not in (lo,hi) and hi>=lo else None
+        record["storage"].append(device)
+    return record
+
+
 def audit(packages,repo):
     raw=subprocess.check_output(["git","-C",repo,"show",WIRE+":"+PATH])
     report=dict(wire_git_sha=WIRE,wire_sha256=sha256(raw).hexdigest(),
@@ -59,9 +78,11 @@ def audit(packages,repo):
             source={k:m[k] for k in ("samba_sha","ethernet_sha","runner_sha256") if k in m},
             sessions=sorted({w["session_id"] for w in rows}),counts=summary["counts"],status=summary["status"],
             tcp_replaced_or_unknown=summary["tcp_unknown_or_replaced"],
+            records=[counters(w) for w in rows],
             checked_snapshots=sum(w["status"]=="success" for w in rows),
             missing_app_bounds=sum(None in (w["start_ns"],w["end_ns"]) for w in rows)))
-    report["distinct_windows"]=len(prior)
+    report["distinct_records"]=len(prior)
+    report["successful_windows"]=sum(w["status"]=="success" for w in prior)
     return report
 
 

@@ -1,0 +1,75 @@
+{
+  "batch_id": "validation-01",
+  "cold_start": [
+    "r3-1",
+    "r3-3",
+    "r3-4"
+  ],
+  "counts": {
+    "poll": 0,
+    "tcp": 8,
+    "windows": 4
+  },
+  "dashboard_samples": 80,
+  "domain_counts": {
+    "8": 2,
+    "free": 2
+  },
+  "git_sha": "a5e7acba405c4e00af4efe4fa7a882d64c572b1e",
+  "local_decisions": 0,
+  "manifest_sha256": "a422520109c33cabde8299c64b7a889a1433702be5c7b513223d4b2ce8bc6ddb",
+  "new_fit": false,
+  "no_joint_ethernet_cpu_bounds": 4,
+  "predictor": "K4 train MAC only",
+  "projected": [
+    {
+      "cpu_ms_MiB": null,
+      "ref": [
+        "s3",
+        "r3-1",
+        "w1"
+      ],
+      "run_id": "b88ba92dc230bde9a40ff26cd5277020a6cd69a6e9ed79fa6be6541e13532314"
+    },
+    {
+      "cpu_ms_MiB": null,
+      "ref": [
+        "s3",
+        "r3-2",
+        "w1"
+      ],
+      "run_id": "6dd1e0ad13184905f0642a4fb84b3e8e4e96dc3056f91ddac89a2f1b377524cd"
+    },
+    {
+      "cpu_ms_MiB": null,
+      "ref": [
+        "s3",
+        "r3-3",
+        "w1"
+      ],
+      "run_id": "c1a118058a21dd4eabea61a1e89a9bb5289f966ca43d5ad91fe2907a0c145c63"
+    },
+    {
+      "cpu_ms_MiB": null,
+      "ref": [
+        "s3",
+        "r3-4",
+        "w1"
+      ],
+      "run_id": "7e60b39fa308d0fb84e8d6ddf560be222b55971d9e8168e735463df2578ff444"
+    }
+  ],
+  "runner_sha256": "385e6992809360cf0baa6ccb1cc362e591700e56e594c24b975a8f876b5a8fc3",
+  "samba_sha": "c682a2ec9c0e429eb563d31c1bfe7e877f58e7a2",
+  "scores_sha256": "ffc3af9f0a9db5c86c205dd24a55193266d8a91b570d9cae7f405af7a336ac27",
+  "smb_post_cutoff_bytes": 262144,
+  "snapshots_checked": 4,
+  "source_kind": "physical",
+  "split": "external",
+  "status": {
+    "success": 4
+  },
+  "tcp_unknown_or_replaced": 0,
+  "usage": "prospective",
+  "warm_verified": []
+}

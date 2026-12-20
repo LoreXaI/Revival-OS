@@ -10,7 +10,7 @@
 | Risultati congelati | `c82a97f9a78e56ed4a2f725c6ff07a33591aa09f` | `tools/kirkwood-sim/examples/k5/` |
 | Protocollo prospettico | `1c57c802b7aef9337de46d08c19802807d19fdae` | [HOLDOUT.md](HOLDOUT.md) |
 | Studio SATA e scheda d'intervento | `c6033672f863268b6b09c48972534d5944078812` | `docs/evidence/v1.91-rc1/sata-mv/k5/` |
-| Controlli precedenti B | `5ae610359aea6580335a93343b0538ef2c437ac5` | [Importazione e de-duplicazione](adapters/k5_ethernet/README.md) |
+| Controlli precedenti B | `5ae610359aea6580335a93343b0538ef2c437ac5` | [Importazione e deduplicazione](adapters/k5_ethernet/README.md) |
 | Prima consegna Ethernet B | `6c405bb087850471627ec7fdb0860542c143d473` | `docs/evidence/v1.91-rc1/k5-exchange/` |
 | Risultati Samba B | `5d164ba993f3ce40127950156b5f9f7c9586ff15` | [Confronti fisici appaiati](https://github.com/LoreXaI/Revival-OS/blob/5d164ba993f3ce40127950156b5f9f7c9586ff15/docs/evidence/v1.91-rc1/smb-k5-physical.md) |
 
@@ -32,3 +32,11 @@ I controller in pause-01 corrispondono al 7042 su IRQ 35, NCQ 31, 0/0 e host SoC
 SIM-05 riproduce meccanismi di attesa sul core, arrivi che si accumulano a linea mascherata, preemption da storage e l'effetto sul numero di IRQ di una diversa lettura di MAIN. Non implementa la negoziazione READ, il percorso di un PDU completo, le finestre TCP o la retroazione del client. Con NFS libero B ha osservato la pausa massima mediana passare da 14,0 a 2,7 s riducendo READ da 8 MiB a 256 KiB. I 6,24 µs della prova SATA non spiegano questi secondi. Manca anche l'attribuzione del provider per PDU. Non ricavare una raccomandazione di default da questo confronto.
 
 La matrice di fase 5 conserva 99 finestre storiche. Le consegne di B restano lotti esterni verificati separatamente. Una nuova versione delle stesse acquisizioni sostituisce le precedenti a parità di intervalli. Nessuna nuova replica a partire da un aggregato, una coppia TCP o un pacchetto aggiornato.
+
+## Chiusura della riserva s3
+
+[Confronto, errori e istruzioni riproducibili](EXTERNAL.md) · [Registro dei cinque lotti](examples/k5/exchange/bench.json) · [Tabella della riserva](examples/k5/exchange/prospective/scores.tsv)
+
+Il commit Ethernet `a5e7acba405c4e00af4efe4fa7a882d64c572b1e` e il ramo Samba a `f7177db6f48d1347055eef99b9b8836a0f9e3d45` sono stati verificati sul remoto. La nuova esportazione pause-02 sostituisce pause-01 senza aggiungere repliche. Il controllo su 31 record comprende 30 snapshot completi e una precondizione SSH fallita. La riserva s3 contiene quattro finestre distinte. SHA-256 del TSV di valutazione `ffc3af9f0a9db5c86c205dd24a55193266d8a91b570d9cae7f405af7a336ac27`.
+
+Con READ da 256 KiB il riferimento K4 sovrastima la pausa massima di 6,80 s con NFS limitato e 12,80 s con NFS libero. Il throughput SMB si riduce nel primo caso e aumenta nel secondo. Una sola coppia per carico. Si mantiene l'astensione sulla scelta di un nuovo default e resta prioritaria la misura ETH-T0 proposta sopra. Nessun dato s3 ha modificato SIM-05 o la calibrazione K4.

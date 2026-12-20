@@ -100,3 +100,16 @@ class ExternalProtocol(unittest.TestCase):
         rows[-1]["message_bytes_histogram"]={"131152":127}
         with self.assertRaisesRegex(ValueError,"histogram"):
             list(geometry(rows))
+
+    def test_external_inventory(self):
+        from adapters.bench_audit import counters
+        failed=dict(run_id="r",window_id="w",status="precondition_failed",stop_reason="preflight")
+        self.assertEqual(counters(failed),failed)
+        member=dict(scope="member0",controller_id="pcie_7042",port=None,read_sectors=100,
+                    write_sectors=20)
+        result=counters({**self.w,**failed,"status":"success","stop_reason":None,
+                         "irq":{"30":12,"35":4,"37":3},"initial":{"cold_start":True},
+                         "before":{"storage":[member]},
+                         "after":{"storage":[dict(member,read_sectors=105,write_sectors=19)]}})
+        self.assertEqual(result["storage"][0],dict(member,read_sectors=5,write_sectors=None))
+        self.assertEqual((result["eth_ns"],result["nas_ns"]),(62_000_000_000,63_000_000_000))

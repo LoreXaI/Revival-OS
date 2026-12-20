@@ -1,0 +1,1282 @@
+{
+  "distinct_records": 31,
+  "geometry": [
+    {
+      "file_tail_bytes": 65536,
+      "full_messages": 170,
+      "message_bytes": 98384,
+      "modeled_stream96_full_chunks": null,
+      "modeled_stream96_tail_bytes": null,
+      "provider_observed": null,
+      "read_bytes": 98304,
+      "tail_message_bytes": 65616
+    },
+    {
+      "file_tail_bytes": 65536,
+      "full_messages": 136,
+      "message_bytes": 122960,
+      "modeled_stream96_full_chunks": null,
+      "modeled_stream96_tail_bytes": null,
+      "provider_observed": null,
+      "read_bytes": 122880,
+      "tail_message_bytes": 65616
+    },
+    {
+      "file_tail_bytes": 0,
+      "full_messages": 128,
+      "message_bytes": 131152,
+      "modeled_stream96_full_chunks": 1,
+      "modeled_stream96_tail_bytes": 32848,
+      "provider_observed": null,
+      "read_bytes": 131072,
+      "tail_message_bytes": null
+    }
+  ],
+  "sessions": [
+    {
+      "batch": "pause-02",
+      "checked_snapshots": 14,
+      "counts": {
+        "poll": 0,
+        "tcp": 24,
+        "windows": 14
+      },
+      "git_sha": "e93668261af071cc322365a92c9d3cbd47ee5a0e",
+      "manifest_sha256": "b56ee86f6a17621141e44811a8e297a0d76a2d898292e07bc90f3dd90bb8e9f9",
+      "missing_app_bounds": 0,
+      "records": [
+        {
+          "cesa_irq_37": 56,
+          "eth_irq_30": 3887,
+          "eth_ns": 26700000000,
+          "initial_cold": true,
+          "nas_ns": 26525000000,
+          "nfs_offer_Bps": 0,
+          "pcie_7042_irq_35": 99,
+          "read_max_bytes": 8388608,
+          "run_id": "r1-1",
+          "status": "success",
+          "stop_reason": null,
+          "storage": [
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 135640,
+              "scope": "md",
+              "write_sectors": 64
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 102872,
+              "scope": "member0",
+              "write_sectors": 68
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 32768,
+              "scope": "member1",
+              "write_sectors": 68
+            }
+          ],
+          "window_id": "w1"
+        },
+        {
+          "cesa_irq_37": 854,
+          "eth_irq_30": 5913,
+          "eth_ns": 27570000000,
+          "initial_cold": true,
+          "nas_ns": 26950000000,
+          "nfs_offer_Bps": 0,
+          "pcie_7042_irq_35": 275,
+          "read_max_bytes": 262144,
+          "run_id": "r1-2",
+          "status": "success",
+          "stop_reason": null,
+          "storage": [
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 153088,
+              "scope": "md",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 153088,
+              "scope": "member0",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 0,
+              "scope": "member1",
+              "write_sectors": 0
+            }
+          ],
+          "window_id": "w1"
+        },
+        {
+          "cesa_irq_37": 96,
+          "eth_irq_30": 36129,
+          "eth_ns": 62370000000,
+          "initial_cold": false,
+          "nas_ns": 62500000000,
+          "nfs_offer_Bps": 8388608,
+          "pcie_7042_irq_35": 3964,
+          "read_max_bytes": 8388608,
+          "run_id": "r1-3",
+          "status": "success",
+          "stop_reason": null,
+          "storage": [
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 1274280,
+              "scope": "md",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 1018280,
+              "scope": "member0",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 256000,
+              "scope": "member1",
+              "write_sectors": 0
+            }
+          ],
+          "window_id": "w1"
+        },
+        {
+          "cesa_irq_37": 1450,
+          "eth_irq_30": 44130,
+          "eth_ns": 62590000000,
+          "initial_cold": true,
+          "nas_ns": 62455000000,
+          "nfs_offer_Bps": 8388608,
+          "pcie_7042_irq_35": 4319,
+          "read_max_bytes": 262144,
+          "run_id": "r1-4",
+          "status": "success",
+          "stop_reason": null,
+          "storage": [
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 1239304,
+              "scope": "md",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 977160,
+              "scope": "member0",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 262144,
+              "scope": "member1",
+              "write_sectors": 0
+            }
+          ],
+          "window_id": "w1"
+        },
+        {
+          "cesa_irq_37": 1538,
+          "eth_irq_30": 46874,
+          "eth_ns": 62410000000,
+          "initial_cold": true,
+          "nas_ns": 62185000000,
+          "nfs_offer_Bps": 8388608,
+          "pcie_7042_irq_35": 4353,
+          "read_max_bytes": 262144,
+          "run_id": "r1-5",
+          "status": "success",
+          "stop_reason": null,
+          "storage": [
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 1258280,
+              "scope": "md",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 1040624,
+              "scope": "member0",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 217656,
+              "scope": "member1",
+              "write_sectors": 0
+            }
+          ],
+          "window_id": "w1"
+        },
+        {
+          "cesa_irq_37": 96,
+          "eth_irq_30": 44708,
+          "eth_ns": 62790000000,
+          "initial_cold": true,
+          "nas_ns": 62560000000,
+          "nfs_offer_Bps": 8388608,
+          "pcie_7042_irq_35": 4002,
+          "read_max_bytes": 8388608,
+          "run_id": "r1-6",
+          "status": "success",
+          "stop_reason": null,
+          "storage": [
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 1276240,
+              "scope": "md",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 899312,
+              "scope": "member0",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 376928,
+              "scope": "member1",
+              "write_sectors": 0
+            }
+          ],
+          "window_id": "w1"
+        },
+        {
+          "cesa_irq_37": 96,
+          "eth_irq_30": 33963,
+          "eth_ns": 62810000000,
+          "initial_cold": true,
+          "nas_ns": 62425000000,
+          "nfs_offer_Bps": 8388608,
+          "pcie_7042_irq_35": 3992,
+          "read_max_bytes": 8388608,
+          "run_id": "r1-7",
+          "status": "success",
+          "stop_reason": null,
+          "storage": [
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 1273608,
+              "scope": "md",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 806016,
+              "scope": "member0",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 467592,
+              "scope": "member1",
+              "write_sectors": 0
+            }
+          ],
+          "window_id": "w1"
+        },
+        {
+          "cesa_irq_37": 1534,
+          "eth_irq_30": 36311,
+          "eth_ns": 61820000000,
+          "initial_cold": true,
+          "nas_ns": 61655000000,
+          "nfs_offer_Bps": 8388608,
+          "pcie_7042_irq_35": 4334,
+          "read_max_bytes": 262144,
+          "run_id": "r1-8",
+          "status": "success",
+          "stop_reason": null,
+          "storage": [
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 1249536,
+              "scope": "md",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 861184,
+              "scope": "member0",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 388352,
+              "scope": "member1",
+              "write_sectors": 0
+            }
+          ],
+          "window_id": "w1"
+        },
+        {
+          "cesa_irq_37": 1040,
+          "eth_irq_30": 102920,
+          "eth_ns": 62090000000,
+          "initial_cold": true,
+          "nas_ns": 61905000000,
+          "nfs_offer_Bps": null,
+          "pcie_7042_irq_35": 11614,
+          "read_max_bytes": 262144,
+          "run_id": "r1-9",
+          "status": "success",
+          "stop_reason": null,
+          "storage": [
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 3053488,
+              "scope": "md",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 2345992,
+              "scope": "member0",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 707496,
+              "scope": "member1",
+              "write_sectors": 0
+            }
+          ],
+          "window_id": "w1"
+        },
+        {
+          "cesa_irq_37": 64,
+          "eth_irq_30": 82389,
+          "eth_ns": 63040000000,
+          "initial_cold": true,
+          "nas_ns": 63155000000,
+          "nfs_offer_Bps": null,
+          "pcie_7042_irq_35": 11429,
+          "read_max_bytes": 8388608,
+          "run_id": "r1-10",
+          "status": "success",
+          "stop_reason": null,
+          "storage": [
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 3045760,
+              "scope": "md",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 2809584,
+              "scope": "member0",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 236176,
+              "scope": "member1",
+              "write_sectors": 0
+            }
+          ],
+          "window_id": "w1"
+        },
+        {
+          "cesa_irq_37": 64,
+          "eth_irq_30": 100513,
+          "eth_ns": 63200000000,
+          "initial_cold": true,
+          "nas_ns": 62540000000,
+          "nfs_offer_Bps": null,
+          "pcie_7042_irq_35": 11550,
+          "read_max_bytes": 8388608,
+          "run_id": "r1-11",
+          "status": "success",
+          "stop_reason": null,
+          "storage": [
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 3076432,
+              "scope": "md",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 2916104,
+              "scope": "member0",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 160328,
+              "scope": "member1",
+              "write_sectors": 0
+            }
+          ],
+          "window_id": "w1"
+        },
+        {
+          "cesa_irq_37": 928,
+          "eth_irq_30": 98779,
+          "eth_ns": 62370000000,
+          "initial_cold": true,
+          "nas_ns": 62460000000,
+          "nfs_offer_Bps": null,
+          "pcie_7042_irq_35": 11162,
+          "read_max_bytes": 262144,
+          "run_id": "r1-12",
+          "status": "success",
+          "stop_reason": null,
+          "storage": [
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 2934688,
+              "scope": "md",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 2813912,
+              "scope": "member0",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 120776,
+              "scope": "member1",
+              "write_sectors": 0
+            }
+          ],
+          "window_id": "w1"
+        },
+        {
+          "cesa_irq_37": 980,
+          "eth_irq_30": 111243,
+          "eth_ns": 62780000000,
+          "initial_cold": true,
+          "nas_ns": 62185000000,
+          "nfs_offer_Bps": null,
+          "pcie_7042_irq_35": 11680,
+          "read_max_bytes": 262144,
+          "run_id": "r1-13",
+          "status": "success",
+          "stop_reason": null,
+          "storage": [
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 3065120,
+              "scope": "md",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 2491296,
+              "scope": "member0",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 573824,
+              "scope": "member1",
+              "write_sectors": 0
+            }
+          ],
+          "window_id": "w1"
+        },
+        {
+          "cesa_irq_37": 64,
+          "eth_irq_30": 99989,
+          "eth_ns": 62960000000,
+          "initial_cold": true,
+          "nas_ns": 62955000000,
+          "nfs_offer_Bps": null,
+          "pcie_7042_irq_35": 11474,
+          "read_max_bytes": 8388608,
+          "run_id": "r1-14",
+          "status": "success",
+          "stop_reason": null,
+          "storage": [
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 3079600,
+              "scope": "md",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 2333872,
+              "scope": "member0",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 745728,
+              "scope": "member1",
+              "write_sectors": 0
+            }
+          ],
+          "window_id": "w1"
+        }
+      ],
+      "sessions": [
+        "s1"
+      ],
+      "source": {
+        "runner_sha256": "58028b871fb2ea6e31b35e555a98cabd9bc53980195f5840c8f7d0acd1012199",
+        "samba_sha": "5d164ba993f3ce40127950156b5f9f7c9586ff15"
+      },
+      "status": {
+        "success": 14
+      },
+      "tcp_replaced_or_unknown": 0
+    },
+    {
+      "batch": "threshold-01",
+      "checked_snapshots": 6,
+      "counts": {
+        "poll": 0,
+        "tcp": 6,
+        "windows": 6
+      },
+      "git_sha": "ae3a9b3130222e4286f6b52367b559936666db6f",
+      "manifest_sha256": "25fa717a8b29aa4a65b77cd114717c2e315f1957106ffc7dfe3aabc2c31e7b02",
+      "missing_app_bounds": 0,
+      "records": [
+        {
+          "cesa_irq_37": 6694,
+          "eth_irq_30": 14407,
+          "eth_ns": 27290000000,
+          "initial_cold": true,
+          "nas_ns": 26870000000,
+          "nfs_offer_Bps": 0,
+          "pcie_7042_irq_35": 1176,
+          "read_max_bytes": 98304,
+          "run_id": "r2-1",
+          "status": "success",
+          "stop_reason": null,
+          "storage": [
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 296640,
+              "scope": "md",
+              "write_sectors": 64
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 261952,
+              "scope": "member0",
+              "write_sectors": 68
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 34688,
+              "scope": "member1",
+              "write_sectors": 68
+            }
+          ],
+          "window_id": "w1"
+        },
+        {
+          "cesa_irq_37": 4972,
+          "eth_irq_30": 10219,
+          "eth_ns": 26440000000,
+          "initial_cold": true,
+          "nas_ns": 26245000000,
+          "nfs_offer_Bps": 0,
+          "pcie_7042_irq_35": 1054,
+          "read_max_bytes": 122880,
+          "run_id": "r2-2",
+          "status": "success",
+          "stop_reason": null,
+          "storage": [
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 269296,
+              "scope": "md",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 210192,
+              "scope": "member0",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 59104,
+              "scope": "member1",
+              "write_sectors": 0
+            }
+          ],
+          "window_id": "w1"
+        },
+        {
+          "cesa_irq_37": 1512,
+          "eth_irq_30": 6255,
+          "eth_ns": 27110000000,
+          "initial_cold": true,
+          "nas_ns": 26940000000,
+          "nfs_offer_Bps": 0,
+          "pcie_7042_irq_35": 499,
+          "read_max_bytes": 131072,
+          "run_id": "r2-3",
+          "status": "success",
+          "stop_reason": null,
+          "storage": [
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 144896,
+              "scope": "md",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 144896,
+              "scope": "member0",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 0,
+              "scope": "member1",
+              "write_sectors": 0
+            }
+          ],
+          "window_id": "w1"
+        },
+        {
+          "cesa_irq_37": 1342,
+          "eth_irq_30": 95608,
+          "eth_ns": 62050000000,
+          "initial_cold": true,
+          "nas_ns": 61870000000,
+          "nfs_offer_Bps": null,
+          "pcie_7042_irq_35": 11759,
+          "read_max_bytes": 131072,
+          "run_id": "r2-4",
+          "status": "success",
+          "stop_reason": null,
+          "storage": [
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 3000024,
+              "scope": "md",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 1957328,
+              "scope": "member0",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 1042696,
+              "scope": "member1",
+              "write_sectors": 0
+            }
+          ],
+          "window_id": "w1"
+        },
+        {
+          "cesa_irq_37": 5666,
+          "eth_irq_30": 103830,
+          "eth_ns": 62290000000,
+          "initial_cold": true,
+          "nas_ns": 62190000000,
+          "nfs_offer_Bps": null,
+          "pcie_7042_irq_35": 11723,
+          "read_max_bytes": 122880,
+          "run_id": "r2-5",
+          "status": "success",
+          "stop_reason": null,
+          "storage": [
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 2988640,
+              "scope": "md",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 2089776,
+              "scope": "member0",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 898864,
+              "scope": "member1",
+              "write_sectors": 0
+            }
+          ],
+          "window_id": "w1"
+        },
+        {
+          "cesa_irq_37": 6994,
+          "eth_irq_30": 120250,
+          "eth_ns": 62960000000,
+          "initial_cold": true,
+          "nas_ns": 62480000000,
+          "nfs_offer_Bps": null,
+          "pcie_7042_irq_35": 12861,
+          "read_max_bytes": 98304,
+          "run_id": "r2-6",
+          "status": "success",
+          "stop_reason": null,
+          "storage": [
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 3271432,
+              "scope": "md",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 2505344,
+              "scope": "member0",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 766088,
+              "scope": "member1",
+              "write_sectors": 0
+            }
+          ],
+          "window_id": "w1"
+        }
+      ],
+      "sessions": [
+        "s2"
+      ],
+      "source": {
+        "runner_sha256": "ffe39ffb3e09e1a007ee050fa8a68769bd0f0859d3fbe8422c4ba456bdf12a4a",
+        "samba_sha": "ae2b47e6cb6abc49f2306351bc0dcc47e77dab10"
+      },
+      "status": {
+        "success": 6
+      },
+      "tcp_replaced_or_unknown": 0
+    },
+    {
+      "batch": "threshold-replicate-01",
+      "checked_snapshots": 4,
+      "counts": {
+        "poll": 0,
+        "tcp": 8,
+        "windows": 4
+      },
+      "git_sha": "d467aa54dcf4077787d79926fd455dedab116bfe",
+      "manifest_sha256": "b07e32e79eb6cac81a6f69d7849dc89dc7ce2a9b9006483d8739c3518220723b",
+      "missing_app_bounds": 0,
+      "records": [
+        {
+          "cesa_irq_37": 5870,
+          "eth_irq_30": 89200,
+          "eth_ns": 62290000000,
+          "initial_cold": true,
+          "nas_ns": 61705000000,
+          "nfs_offer_Bps": null,
+          "pcie_7042_irq_35": 12009,
+          "read_max_bytes": 122880,
+          "run_id": "r5-1",
+          "status": "success",
+          "stop_reason": null,
+          "storage": [
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 3058120,
+              "scope": "md",
+              "write_sectors": 40
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 2100904,
+              "scope": "member0",
+              "write_sectors": 44
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 957216,
+              "scope": "member1",
+              "write_sectors": 44
+            }
+          ],
+          "window_id": "w1"
+        },
+        {
+          "cesa_irq_37": 1496,
+          "eth_irq_30": 81952,
+          "eth_ns": 63190000000,
+          "initial_cold": true,
+          "nas_ns": 62555000000,
+          "nfs_offer_Bps": null,
+          "pcie_7042_irq_35": 11770,
+          "read_max_bytes": 131072,
+          "run_id": "r5-2",
+          "status": "success",
+          "stop_reason": null,
+          "storage": [
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 2987984,
+              "scope": "md",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 2373496,
+              "scope": "member0",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 614488,
+              "scope": "member1",
+              "write_sectors": 0
+            }
+          ],
+          "window_id": "w1"
+        },
+        {
+          "cesa_irq_37": 1588,
+          "eth_irq_30": 84751,
+          "eth_ns": 62070000000,
+          "initial_cold": true,
+          "nas_ns": 61900000000,
+          "nfs_offer_Bps": null,
+          "pcie_7042_irq_35": 11853,
+          "read_max_bytes": 131072,
+          "run_id": "r5-3",
+          "status": "success",
+          "stop_reason": null,
+          "storage": [
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 2990512,
+              "scope": "md",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 2799328,
+              "scope": "member0",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 191184,
+              "scope": "member1",
+              "write_sectors": 0
+            }
+          ],
+          "window_id": "w1"
+        },
+        {
+          "cesa_irq_37": 5984,
+          "eth_irq_30": 86752,
+          "eth_ns": 63710000000,
+          "initial_cold": true,
+          "nas_ns": 62870000000,
+          "nfs_offer_Bps": null,
+          "pcie_7042_irq_35": 12405,
+          "read_max_bytes": 122880,
+          "run_id": "r5-4",
+          "status": "success",
+          "stop_reason": null,
+          "storage": [
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 3171032,
+              "scope": "md",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 2856576,
+              "scope": "member0",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 314456,
+              "scope": "member1",
+              "write_sectors": 0
+            }
+          ],
+          "window_id": "w1"
+        }
+      ],
+      "sessions": [
+        "s5"
+      ],
+      "source": {
+        "runner_sha256": "385e6992809360cf0baa6ccb1cc362e591700e56e594c24b975a8f876b5a8fc3",
+        "samba_sha": "5fc315f0f9c0e619e512fcfbd22941d65b9c92d3"
+      },
+      "status": {
+        "success": 4
+      },
+      "tcp_replaced_or_unknown": 0
+    },
+    {
+      "batch": "rx-01",
+      "checked_snapshots": 2,
+      "counts": {
+        "poll": 0,
+        "tcp": 0,
+        "windows": 3
+      },
+      "git_sha": "d4848a20a13b3d57e48633e4811cefefef8dd5e4",
+      "manifest_sha256": "2265cd946dc37b31f13c6d8ddf6830c7413d2af6e9348ef4992d4131955f387f",
+      "missing_app_bounds": 1,
+      "records": [
+        {
+          "run_id": "r4-0",
+          "status": "precondition_failed",
+          "stop_reason": "endpoint_ssh_exit_255_before_transfer",
+          "window_id": "w1"
+        },
+        {
+          "cesa_irq_37": 0,
+          "eth_irq_30": 15859,
+          "eth_ns": 28500000000,
+          "initial_cold": null,
+          "nas_ns": 28110000000,
+          "nfs_offer_Bps": 0,
+          "pcie_7042_irq_35": 166,
+          "read_max_bytes": null,
+          "run_id": "r4-1",
+          "status": "success",
+          "stop_reason": null,
+          "storage": [
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 8,
+              "scope": "md",
+              "write_sectors": 74040
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 8,
+              "scope": "member0",
+              "write_sectors": 74064
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 0,
+              "scope": "member1",
+              "write_sectors": 74064
+            }
+          ],
+          "window_id": "w1"
+        },
+        {
+          "cesa_irq_37": 0,
+          "eth_irq_30": 24790,
+          "eth_ns": 37640000000,
+          "initial_cold": null,
+          "nas_ns": 37830000000,
+          "nfs_offer_Bps": 0,
+          "pcie_7042_irq_35": 177,
+          "read_max_bytes": null,
+          "run_id": "r4-2",
+          "status": "success",
+          "stop_reason": null,
+          "storage": [
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 0,
+              "scope": "md",
+              "write_sectors": 98528
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 0,
+              "scope": "member0",
+              "write_sectors": 98556
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 0,
+              "scope": "member1",
+              "write_sectors": 98556
+            }
+          ],
+          "window_id": "w1"
+        }
+      ],
+      "sessions": [
+        "s4"
+      ],
+      "source": {
+        "ethernet_sha": "4105cd7632e522b191b0a221b08f44cb7ad84cf6",
+        "runner_sha256": "ae141d51e4a75d760dfe551a02967e5e6ce646f3334e493a86ffdb205693c9ed"
+      },
+      "status": {
+        "precondition_failed": 1,
+        "success": 2
+      },
+      "tcp_replaced_or_unknown": 0
+    },
+    {
+      "batch": "validation-01",
+      "checked_snapshots": 4,
+      "counts": {
+        "poll": 0,
+        "tcp": 8,
+        "windows": 4
+      },
+      "git_sha": "a5e7acba405c4e00af4efe4fa7a882d64c572b1e",
+      "manifest_sha256": "a422520109c33cabde8299c64b7a889a1433702be5c7b513223d4b2ce8bc6ddb",
+      "missing_app_bounds": 0,
+      "records": [
+        {
+          "cesa_irq_37": 1270,
+          "eth_irq_30": 39610,
+          "eth_ns": 61880000000,
+          "initial_cold": true,
+          "nas_ns": 61675000000,
+          "nfs_offer_Bps": 8388608,
+          "pcie_7042_irq_35": 4347,
+          "read_max_bytes": 262144,
+          "run_id": "r3-1",
+          "status": "success",
+          "stop_reason": null,
+          "storage": [
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 1225560,
+              "scope": "md",
+              "write_sectors": 32
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 400536,
+              "scope": "member0",
+              "write_sectors": 36
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 825024,
+              "scope": "member1",
+              "write_sectors": 36
+            }
+          ],
+          "window_id": "w1"
+        },
+        {
+          "cesa_irq_37": 104,
+          "eth_irq_30": 37288,
+          "eth_ns": 64190000000,
+          "initial_cold": false,
+          "nas_ns": 63750000000,
+          "nfs_offer_Bps": 8388608,
+          "pcie_7042_irq_35": 3986,
+          "read_max_bytes": 8388608,
+          "run_id": "r3-2",
+          "status": "success",
+          "stop_reason": null,
+          "storage": [
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 1309072,
+              "scope": "md",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 955280,
+              "scope": "member0",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 353792,
+              "scope": "member1",
+              "write_sectors": 0
+            }
+          ],
+          "window_id": "w1"
+        },
+        {
+          "cesa_irq_37": 64,
+          "eth_irq_30": 89541,
+          "eth_ns": 63080000000,
+          "initial_cold": true,
+          "nas_ns": 63005000000,
+          "nfs_offer_Bps": null,
+          "pcie_7042_irq_35": 11669,
+          "read_max_bytes": 8388608,
+          "run_id": "r3-3",
+          "status": "success",
+          "stop_reason": null,
+          "storage": [
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 3130112,
+              "scope": "md",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 3036928,
+              "scope": "member0",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 93184,
+              "scope": "member1",
+              "write_sectors": 0
+            }
+          ],
+          "window_id": "w1"
+        },
+        {
+          "cesa_irq_37": 896,
+          "eth_irq_30": 83650,
+          "eth_ns": 62220000000,
+          "initial_cold": true,
+          "nas_ns": 62135000000,
+          "nfs_offer_Bps": null,
+          "pcie_7042_irq_35": 11482,
+          "read_max_bytes": 262144,
+          "run_id": "r3-4",
+          "status": "success",
+          "stop_reason": null,
+          "storage": [
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 2977408,
+              "scope": "md",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 2634640,
+              "scope": "member0",
+              "write_sectors": 0
+            },
+            {
+              "controller_id": "pcie_7042",
+              "port": null,
+              "read_sectors": 342768,
+              "scope": "member1",
+              "write_sectors": 0
+            }
+          ],
+          "window_id": "w1"
+        }
+      ],
+      "sessions": [
+        "s3"
+      ],
+      "source": {
+        "runner_sha256": "385e6992809360cf0baa6ccb1cc362e591700e56e594c24b975a8f876b5a8fc3",
+        "samba_sha": "c682a2ec9c0e429eb563d31c1bfe7e877f58e7a2"
+      },
+      "status": {
+        "success": 4
+      },
+      "tcp_replaced_or_unknown": 0
+    }
+  ],
+  "successful_windows": 30,
+  "wire_git_sha": "ae2b47e6cb6abc49f2306351bc0dcc47e77dab10",
+  "wire_sha256": "3984afb80a9e71a8721044f108551a5aca7e9619494e03e77ef42d9d98317ca5"
+}
