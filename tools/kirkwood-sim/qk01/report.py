@@ -42,7 +42,8 @@ def present(folder):
         r = o.get("get")
         ledger["client"].append(dict(id=job["id"], provider=o.get("provider"), nfs=job["nfs"],
             nfs_generator_ticks=o.get("nfs_generator_ticks"), loopback_B=o.get("loopback_delta_B"),
-            open_handle=o.get("nfs_started_with_open_smb"), negotiated_B=job["negotiated_B"],
+            open_handle=o.get("nfs_started_with_open_smb"), observed_overlap=o.get("overlap_observed"),
+            negotiated_B=job["negotiated_B"],
             max_request_B=max(r["requests_B"]) if r else None,
             full_reads=r["chunks_B"].count(r["limit_B"]) if r else None,
             short_response_B=r["short_response_B"] if r else None))

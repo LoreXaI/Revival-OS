@@ -168,6 +168,9 @@ def exercise(packet):
                 if "get" in obs:
                     for key in ("start_ns","end_ns"):
                         obs["get"][key] += shift
+                if "mixed_sample" in obs:
+                    for key in ("lo_ns","hi_ns"):
+                        obs["mixed_sample"][key] += shift
         for e in copy["guest"]["events"]:
             if name == "origin":
                 e["submit"] += shift

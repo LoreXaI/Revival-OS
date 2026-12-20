@@ -176,6 +176,7 @@ class Services:
             # Start both readers with an open, authenticated SMB handle.
             ready = ctx.work / "qk.open"
             ready.unlink(missing_ok=True)
+            (ctx.work/"qk.reading").unlink(missing_ok=True)
             with subprocess.Popen([sys.executable, "-B", __file__, str(ctx.port), str(cap)],
                                   cwd=ctx.work, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                   stderr=subprocess.PIPE) as get:
@@ -187,7 +188,20 @@ class Services:
                         time.sleep(.01)
                     if ready.exists() and nfs != "off":
                         launch_nfs()
-                    out, _ = get.communicate(input=b"G", timeout=self.plan["timeout_s"])
+                    if ready.exists():
+                        get.stdin.write(b"G")
+                        get.stdin.flush()
+                        if nfs != "off":
+                            # Bracket a guest observation. Never subtract clocks.
+                            while not (ctx.work/"qk.reading").exists() and get.poll() is None:
+                                if time.monotonic() > deadline:
+                                    raise TimeoutError("SMB reader release")
+                                time.sleep(.002)
+                            lo = time.monotonic_ns()
+                            now = sh("cat /proc/uptime")
+                            obs["mixed_sample"] = dict(lo_ns=lo, hi_ns=time.monotonic_ns(),
+                                at_guest_s=re.search(r"(?m)^(\d+\.\d+) ", now)[1])
+                    out, _ = get.communicate(timeout=self.plan["timeout_s"])
                     require(get.returncode == 0, "SMB GET failed")
                     obs["get"] = json.loads(out)
                 finally:
@@ -214,6 +228,10 @@ class Services:
             require(min(obs["loopback_delta_B"]) > 0, "loopback not observed")
             if cap:
                 obs["nfs_started_with_open_smb"] = True
+                p = obs["mixed_sample"]
+                obs["overlap_observed"] = (
+                    obs["get"]["start_ns"] <= p["lo_ns"] <= p["hi_ns"] <= obs["get"]["end_ns"]
+                    and float(m[3]) < float(p["at_guest_s"]) < float(m[4]))
         volume = len(data)*(int(bool(cap)) + int(nfs != "off"))
         return dict(job, read_B=volume, write_B=volume, negotiated_B=negotiated,
                     verified=True, observations=obs)
@@ -249,6 +267,7 @@ if __name__ == "__main__":
         Path("qk.open").touch(exist_ok=False)
         require(os.read(0, 1) == b"G", "missing reader release")
         begin = time.monotonic_ns()
+        Path("qk.reading").touch()
         with Path("qk.download").open("xb") as dst:
             while dst.tell() < total-16:
                 n = min(cap, total-16-dst.tell())
@@ -258,7 +277,8 @@ if __name__ == "__main__":
                 sizes.append(len(part))
                 dst.write(part)
             tail = src.fd.read(total-16, 4096)
+            end = time.monotonic_ns()
             require(len(tail) == 16, "short READ")
             dst.write(tail)
     print(json.dumps(dict(limit_B=cap, requests_B=requests, chunks_B=sizes, start_ns=begin,
-                          end_ns=time.monotonic_ns(), short_request_B=4096, short_response_B=len(tail))))
+                          end_ns=end, short_request_B=4096, short_response_B=len(tail))))

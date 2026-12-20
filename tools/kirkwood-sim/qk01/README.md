@@ -69,6 +69,8 @@ python3 -B -m calibration catalog "$K6" > "$OUT/catalog.json"
 
 Le ultime verifiche richiedono anche l'archivio privato K6 e gli oggetti Git elencati in [audit](audit/README.md). Per rigenerare K6 seguire il [protocollo K6](../k6/README.md) nel suo checkout fissato, con la versione Python di riferimento. Per la pagina wiki eseguire `PYTHON=/percorso/venv-mkdocs/bin/python bash wiki.sh "$OUT/doc"`. L'overlay viene applicato solo a una copia temporanea. Sono prodotti i siti online e offline in modalità rigorosa, senza pubblicare altri rami.
 
+Per ogni finestra mista il processo del GET registra l'inizio del lettore e la ricezione della risposta corta. L'orchestratore racchiude una lettura di uptime del guest tra due tick monotoni host. L'intero intervallo host deve cadere nel GET e il campione guest deve risultare strettamente interno all'esecuzione del generatore NFS. Una prova ambigua viene esclusa. Questo verifica la sovrapposizione delle attività dei client alla risoluzione disponibile, senza convertire fra clock o attribuire i pacchetti ai dischi.
+
 ## Fonti e sostituzioni
 
 | Artefatto | Fonte e verifica |

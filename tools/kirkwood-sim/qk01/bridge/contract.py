@@ -165,6 +165,11 @@ def jobs(scenario, observed, windows):
                 require(len(obs["loopback_delta_B"]) == 2 and
                         all(uint(b, 1) for b in obs["loopback_delta_B"]), "NFS loopback activity")
                 if cap:
+                    p = obs["mixed_sample"]
+                    simultaneous = (get["start_ns"] <= uint(p["lo_ns"]) <= uint(p["hi_ns"]) <= get["end_ns"]
+                                    and start < centiseconds(p["at_guest_s"]) < end)
+                    require(obs["overlap_observed"] is simultaneous and simultaneous,
+                            "no verified client overlap")
                     require(obs["nfs_started_with_open_smb"] is True and
                             obs["smb_submit_ns"] <= obs["nfs_submit_ns"] <= get["start_ns"] and
                             obs["smb_complete_ns"] <= obs["nfs_join_ns"], "mixed service clocks")
