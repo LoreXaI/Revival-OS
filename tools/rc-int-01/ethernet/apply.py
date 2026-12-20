@@ -12,7 +12,7 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 PIN = "d7710117c3fd619d6ca64cba504cdf5c7c5c10508ac1d046fc0a765d00ce9a79"
 ORDER = ("r4-firmware", "C1", "R0", "H1", "H2", "H3", "ETH-H", "R1")
-TARGETS = {"stock": ORDER[0], "R0":"R0", "ETH-H":"ETH-H", "R1":"R1"}
+TARGETS = {"stock": ORDER[0], "R0":"R0", "H3":"H3", "ETH-H":"ETH-H", "R1":"R1"}
 
 
 def need(condition, message):

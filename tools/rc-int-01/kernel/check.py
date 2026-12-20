@@ -9,7 +9,7 @@ import subprocess as sp
 import sys
 import tempfile
 
-from bundle import (KIT, NOR, OLD, ETH, SIDE, RELEASE, RESCUE,
+from bundle import (KIT, NOR, OLD, ethernet_pins, SIDE, RELEASE, RESCUE,
                     data, digest, need, sha, verify_pair, check_boot)
 
 
@@ -26,7 +26,7 @@ def inspect(kernel_base, roots, profile, label, expected):
     checksums = "".join(f"{sha(f)}  {f.relative_to(target)}\n" for f in files)
     need((target/"SHA256SUMS").read_text() == checksums, "bundle drift")
     ref = data(OLD/(SIDE.get(profile, "REF")+".json"))
-    eth = data(ETH)["lcd-"+(profile if profile not in SIDE else "R0")]["sha256"]
+    eth = ethernet_pins(profile)
     need(receipt["ethernet"] == eth["mv643xx_eth.c"] and
          sha(target/"mv643xx_eth.o") == eth["mv643xx_eth.o"], "driver")
     need(sha(target/".config") == ref["output"][".config"]["sha256"] and
@@ -73,7 +73,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("kernel_base",type=Path)
     parser.add_argument("roots",type=Path)
-    parser.add_argument("profile",choices=["R0","ETH-H","R1","X0","X1"])
+    parser.add_argument("profile",choices=["R0","H3","ETH-H","R1","X0","X1"])
     parser.add_argument("label",choices=["S0","S1","X0","X1"])
     parser.add_argument("expected")
     with redirect_stdout(sys.stderr):

@@ -6,7 +6,14 @@ here=$(cd "$(dirname "$0")" && pwd)
 repo=$(cd "$here/../../.." && pwd)
 work=$(realpath -e "$1")
 dest=$(realpath -e "$2")
-test -f "$work/rc-pair.complete"
+# For the r5-only build the kit reference is sufficient. No XOR pair is built.
+if [[ $# == 3 && $3 == H3 ]]; then
+    cmp "$work/historical/kernel/.config" "$XOR_REPO/tools/ethernet-consolidation/lcd.config"
+    python3 "$repo/buildroot/full-system/kernel/check-raid-modules.py" --lcd-r4 \
+        "$work/historical/kernel/modroot/lib/modules/${INCUMBENT##*/}" --image "$P1"
+else
+    test -f "$work/rc-pair.complete"
+fi
 source "$XOR_REPO/tools/ethernet-consolidation/env.sh"
 export PYTHONDONTWRITEBYTECODE=1 TMPDIR="$work"
 ref=$work/historical/kernel
@@ -18,7 +25,7 @@ cp "$ref/.config" "$obj/.config"
 make -s -C "$src" O="$obj" olddefconfig
 prior=stock
 for profile in "${@:3}"; do
-    case "$profile" in R0|ETH-H|R1) ;; *) exit 2 ;; esac
+    case "$profile" in R0|H3|ETH-H|R1) ;; *) exit 2 ;; esac
     target=$dest/$profile
     mkdir "$target"
     echo "Building $profile"

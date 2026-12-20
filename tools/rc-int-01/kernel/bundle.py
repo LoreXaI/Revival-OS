@@ -112,8 +112,21 @@ def check_boot(path, tree, p1):
                 raw_bytes=path.stat().st_size-len(stream.unused_data), expanded_bytes=len(unpacked))
 
 
+def ethernet_pins(profile):
+    expected = data(ETH)["lcd-"+(profile if profile not in SIDE else "R0")]["sha256"]
+    if profile == "H3":
+        # The consolidation archive pins the independent object, not this link.
+        need(expected["mv643xx_eth.c"] == "1898d6741ad3be5a6d1d08d7750cec2e9ea6f0c15a7a70fe94de29a90bcb86dd"
+             and expected["mv643xx_eth.o"] == "ec2da70490dd3e97508f5230b799f371b9983ebf0ff86177cd1e7cedab1edc49",
+             "r5 driver pins")
+        return dict(expected,
+                    zImage="2f75e1e13ab658aad9e11211d98b3ce45f85730a00e8546495d586c24a38e50f",
+                    notes="9ce679ae4df0c0a17b2d8946589cc843e12a625c8c52ed77a16dbae2bb9fd7b7")
+    return expected
+
+
 def package(profile, build, target):
-    need(profile in ("R0","ETH-H","R1","X0","X1"), profile)
+    need(profile in ("R0","H3","ETH-H","R1","X0","X1"), profile)
     c0 = Path(os.environ["C0_PAIR"])
     original = Path(os.environ["RETURN_PAIR"])
     dtb = verify_pair(original, BASE)
@@ -128,7 +141,7 @@ def package(profile, build, target):
     config = build/".config"
     need("# CONFIG_BLK_DEV_LOOP is not set" in config.read_text().splitlines() and
          not list(tree.rglob("loop.ko*")), "loop change")
-    expected = data(ETH)["lcd-"+(profile if profile not in SIDE else "R0")]["sha256"]
+    expected = ethernet_pins(profile)
     need(sha(build/DRIVER) == expected["mv643xx_eth.o"], "Ethernet object")
     for f in (".config","Module.symvers","include/config/auto.conf","include/generated/autoconf.h"):
         need(sha(build/f) == ref["output"][f]["sha256"], f)

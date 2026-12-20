@@ -77,12 +77,12 @@ def stages(work, manifest, profiles, tree):
                            b"#define DEFAULT_RX_QUEUE_SIZE\t128"):
                 need(marker in src, "control " + str(marker))
     start = "stock"
-    for end in ("R0", "ETH-H", "R1", "ETH-H", "R0", "stock"):
+    for end in ("R0", "H3", "ETH-H", "R1", "ETH-H", "H3", "R0", "stock"):
         install(shadow, end, start)
         need(alias.read_bytes() == stock, "hardlink changed")
         start = end
     for data, cause in ((stock, "mismatched starting profile"), (stock + b"\n", "unknown or intermediate driver"),
-                        ((profiles / "H3.c").read_bytes(), "unknown or intermediate driver")):
+                        ((profiles / "H2.c").read_bytes(), "unknown or intermediate driver")):
         path.write_bytes(data)
         try:
             install(shadow, "R1", "ETH-H")
@@ -107,7 +107,7 @@ def irq(tools, profiles, tree, work):
     c1["write_core"](tree, folder)
     (folder / "orion-shim.h").write_text(shim)
     report = {}
-    for name in ("R0", "ETH-H", "R1"):
+    for name in ("R0", "H3", "ETH-H", "R1"):
         driver = (profiles / (name + ".c")).read_text()
         trace = c1["run_orion"](driver, folder)
         parts = [text[text.index(start):].split("\n}", 1)[0] + "\n}\n" for text, start in
