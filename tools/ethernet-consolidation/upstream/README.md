@@ -27,3 +27,33 @@ H4 estrae l'helper, generalizza il tipo dello slot e anticipa la riserva dei due
 [Replay](replay.py) · [Risultati host](host.json) · [Protocollo delle fixture](../guards/README.md). Il comando di [verifica](../verify.sh) impone i due digest e confronta l'output con l'archivio. A parità di fixture estrae da entrambi i file il codice effettivo di ricezione, refill, allocazione ring, poll, timer, apertura e chiusura. Il codice di prova usa stub per il MAC, l'allocatore, il tempo, le primitive NAPI e il DMA. Le API più recenti di allocazione dell'array e dei timer hanno adattatori nella fixture. L'arresto intercetta i rilasci senza unmap e pulisce le sole risorse simulate. Il controllo delle lunghezze si arresta al confine dell'helper. Il poll originale addebita TX e refill al budget condiviso, quindi la proprietà di equità sotto TX continuo viene provata separatamente su C2.
 
 Prima di qualsiasi invio ricalcolare la base sul ramo destinatario, verificare eventuali interventi già presenti in net e net-next e seguire le [istruzioni netdev](https://docs.kernel.org/process/maintainer-netdev.html). Ripetere build nativa della destinazione, checkpatch, test di concorrenza e prove sul dispositivo. Preparare messaggi distinti con dati prima/dopo, attribuzioni controllate e firma del contributore effettivo. Questi sono diff tecnici locali. Nessun invio, attribuzione personale o backport automatico.
+
+## Controllo indipendente della destinazione
+
+Il 20 dicembre sono stati risolti anche i riferimenti main di [net a970e67](https://git.kernel.org/pub/scm/linux/kernel/git/netdev/net.git/tree/drivers/net/ethernet/marvell/mv643xx_eth.c?id=a970e67a3d506df5cde346100bfa6a81ff32ca72) e [net-next 37637ba](https://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next.git/tree/drivers/net/ethernet/marvell/mv643xx_eth.c?id=37637ba8d441e3a59e0c54f5b97b63507607ae18). I due file coincidono byte per byte con il file mainline sopra identificato. Questo confronto non comprende proposte ancora in lista o modifiche ad altri componenti del kernel. Ripetere sul ramo aggiornato prima di proporre le patch.
+
+| Fixture con estratti C | Originale 6.12.119 e mainline | Delta minimo verificato | Esito |
+|---|---:|---|---:|
+| Slot dopo retry senza altri eventi | 0 / 3 | U1 | 128 / 128 |
+| Timer di recupero conservato dopo poll a budget zero | 0 | U2 | 1 |
+| Timer pendente su apertura fallita | 1 | U3 | 0 |
+| Lavoro RX residuo alla riapertura | 1 | U4 | 0 |
+| Pubblicazioni dopo mapping rifiutato | 1 | U5 | 0 |
+| Mapping senza unmap nel teardown di un ring pieno | 128 anche con U5 | U5 + U6 | 0 |
+| Lunghezze respinte dalla sentinella dell'helper | 3 | U7 | 0 |
+
+Il replay esegue nove configurazioni per base, con ASan e UBSan. Ogni delta si applica direttamente al proprio originale. Le prove cumulative U5+U6 e U1–U7 verificano anche applicazione con Git, confronto col sorgente atteso e inversione. La [build ARM del driver originale 6.12.119](arm.json) include otto configurazioni per LCD e altrettante per NETPOLL. Le patch di scheda del laboratorio restano presenti nel resto del kernel. Il file mainline è verificato tramite estratti host e applicabilità dei diff. Manca una build completa nel kernel mainline.
+
+Per ripetere il confronto sui due rami scaricare le versioni fissate e confrontarle con la copia mainline verificata da replay.py. Dalla shell del [protocollo di build](../BUILD.md) eseguire il blocco seguente solo quando è disponibile l'accesso alle fonti.
+
+```bash
+path=drivers/net/ethernet/marvell/mv643xx_eth.c
+while read -r tree sha; do
+    curl -fsSL "https://kernel.googlesource.com/pub/scm/linux/kernel/git/netdev/$tree/+/$sha/$path?format=TEXT" |
+        base64 -d > "$work/$tree.c"
+    cmp "$work/mainline.c" "$work/$tree.c"
+done <<'REVISIONS'
+net a970e67a3d506df5cde346100bfa6a81ff32ca72
+net-next 37637ba8d441e3a59e0c54f5b97b63507607ae18
+REVISIONS
+```

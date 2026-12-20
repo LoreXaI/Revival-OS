@@ -55,3 +55,18 @@ Per inversione manuale lavorare su una copia con la sorgente esatta della riga s
 [build.py](build.py) genera zImage e oggetti LCD per i riferimenti e gli allocatori, oggetti per gli intermedi e le sonde aggiuntive, oggetti NETPOLL separati per la serie priva di sonde. NETPOLL è abilitato tramite NETCONSOLE e non è il profilo della candidata. Il confronto storico copre driver, oggetto, configurazione, zImage, .notes e vmlinux.symvers delle quattro immagini. La riproduzione di una zImage non dimostra l'identità di wrapper, root, DTB e moduli. Build W=1 non implica assenza di warning nel resto del kernel.
 
 [verify.sh](verify.sh) verifica l'inventario Git, il ricalcolo A3, i diff di laboratorio e gli estratti C con sanitizer, incluso il [replay C2](c2.txt). Il confronto Orion riproduce 1.750 righe uguali e il modello C2 copre 8.575 carichi e 65.318 callback a budget positivo. Contiene anche controlli negativi ereditati. Una prova superata conferma l'esito atteso della fixture, inclusi i limiti documentati. Ulteriori verifiche private sono descritte in [inventario](inventory/README.md) e [review](review/README.md).
+
+## Risultati del consolidamento
+
+Su Linux 6.12.119 sono stati generati 25 oggetti per la serie Revival e 16 per la valutazione delle correzioni sul driver originale. Nove profili hanno anche una zImage LCD. I quattro riferimenti r4 OFF, r4+C0, C1+C0 e C2+C0 coincidono con le impronte della campagna per tutti i campi confrontati. Le nuove immagini OFF hanno la medesima configurazione LCD e gli stessi 6.301 export. È stato usato il ripiego documentato per i sorgenti generati Kconfig e DTC. Il kernel completo ha emesso avvisi W=1, fra gli altri in bios32.c e in commenti kernel-doc. Nessun errore di compilazione. Il file [arm.json](arm.json) include i digest completi. Il confronto indipendente da checkout pulito usa un secondo albero Linux estratto dall'archivio.
+
+| Profilo LCD | zImage B | SHA-256 .notes, prefisso | text dell'oggetto B |
+|---|---:|---|---:|
+| r4-firmware | 1.653.264 | 04cb150c | 20.960 |
+| C1 | 1.652.840 | de84711a | 21.032 |
+| R0 / C2 | 1.653.272 | ffc080d0 | 21.268 |
+| ETH-H | 1.653.552 | 31ead436 | 21.432 |
+| R1 | 1.653.000 | 9b1c68bf | 21.536 |
+| R1B | 1.653.424 | 5d798e02 | 21.552 |
+
+La colonna text di GNU size include anche dati di sola lettura. Non è un conteggio di istruzioni eseguite. L'istogramma porta R1 a 22.560 B e R1B a 22.584 B, rispettivamente +1.024 e +1.032 B. Per entrambe le alternative la BSS passa da 16 a 2.328 B, i dati inizializzati restano a 270 B. Il costo in CPU del lock e dell'aggiornamento resta aperto. Il costo in zImage non si deduce dalla dimensione dell'oggetto.

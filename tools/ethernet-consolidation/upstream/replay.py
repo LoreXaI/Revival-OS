@@ -3,6 +3,7 @@
 import argparse
 import difflib
 import json
+import subprocess
 from pathlib import Path
 import sys
 import tempfile
@@ -92,6 +93,18 @@ def run(code, mem, dest, emit):
             s = code
         if "mem01_" in s:
             raise ValueError(name)
+        if len(units) > 1:
+            with tempfile.TemporaryDirectory() as tmp:
+                target = Path(tmp) / DRIVER
+                target.parent.mkdir(parents=True)
+                target.write_text(code)
+                patches = [(dest / (NAMES[i-1] + ".patch")).resolve() for i in units]
+                subprocess.run(["git", "apply", *patches], cwd=tmp, check=True)
+                if target.read_text() != s:
+                    raise ValueError("cumulative diff " + name)
+                subprocess.run(["git", "apply", "-R", *reversed(patches)], cwd=tmp, check=True)
+                if target.read_text() != code:
+                    raise ValueError("rollback " + name)
         (dest / (name + ".c")).write_text(s)
         with tempfile.TemporaryDirectory() as work:
             rows[name] = check(s, 0, Path(work), mem, stock_cases=cases(units))
