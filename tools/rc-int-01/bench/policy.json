@@ -1,0 +1,39 @@
+{
+  "status": "proposed_for_joint_review",
+  "campaign": "rc-int-01-v2",
+  "source_base": "71e19781e4201df817714b7ea17e2b5a3f271e82",
+  "original": {
+    "commit": "8862a08a48305f1b35a0b4e94f209da9ad6551fb",
+    "plan.py": "bbc5f679a5ba30adfb608dd02701199674474b18ac225842b9f94857ab17c599",
+    "decision.json": "01ff264ac67281dd3e1946a208aeaaccd44ab0641432f957f255aefb158155b0"
+  },
+  "stack": {"mtu": 1500, "rx_ring": 128, "rx_queues": 1, "rx_usec": 250, "tx_usec": 0,
+            "napi": [64,64,64], "read_cap_bytes": 8388608, "S1_internal_bytes": 122880,
+            "dialect": "3.1.1", "cipher": "AES-128-CCM", "signing_required": true},
+  "guard": {
+    "commit": "389ded37b221669903200be7f369efce8482325c",
+    "ethernet_guard.py": "9cc02c5bc0c6ea14bcc00c8c8e5138145b23cef09dea207d0185e67078460996",
+    "irq_per_s_max": 5500,
+    "period_silence_startup_s": {"irq": [1,3,8], "health": [4,9,10]},
+    "settle_s": 3, "supervisor_s": 120, "client_timeout": "unchanged",
+    "dashboard_interval_s": 3, "file_poll_ms": 100,
+    "max_error_drop_overrun_delta": 0, "max_dashboard_errors": 0
+  },
+  "conditions": {"cache": "matched", "max_cache_delta_pp": 5,
+                 "max_F1_mac_frames_delta_ppm": 50000, "max_F1_bin_delta_pp": 5,
+                 "F2_get_s": 60, "max_dual_launch_skew_ms": 100},
+  "aa_pairs": 6,
+  "aa_limits": {
+    "cpu_ns_per_rx_frame": {"floor": 1, "max_ppm": 100000},
+    "cpu_ns_per_rx_mib": {"floor": 1, "max_ppm": 100000},
+    "cpu_ns_per_tx_mib": {"floor": 1, "max_ppm": 100000},
+    "tx_frames_per_s": {"floor": 1, "max_ppm": 200000},
+    "elapsed_ns": {"floor": 10000000, "max_ppm": 150000},
+    "smb_bytes": {"floor": 8388608, "max": 16777216},
+    "nfs_bytes": {"floor": 6291456, "max": 12582912},
+    "smb_max_pause_ns": {"floor": 1000000000, "max": 3000000000},
+    "dashboard_p95_ns": {"floor": 400000000, "max": 1000000000},
+    "memavail_min_kib": {"floor": 4096, "max": 16384},
+    "worker_peak_rss_kib": {"floor": 4096, "max": 8192}
+  }
+}
