@@ -105,6 +105,18 @@ def design(batch, index, p):
                 stage=p["stage"], nfs_offer_Bps={None:0, 0:None, 8:8*x.MIB}[p["offer"]])
 
 
+def solo_status(case):
+    data = read(case/"tcp-1.json")
+    status = data["services"]["nfs"]["status"]
+    a,b = [bool(t["nfs"]["sockets"]) for t in data["points"]]
+    if not (a and b):
+        expected = "absent" if not (a or b) else ("missing_first" if b else "missing_last")
+        require(status == expected, "NFS absence")
+    else:
+        require(status in ("single_pair","multiple","counter_decrease","cookie_change"),"NFS presence")
+    return status
+
+
 def sockets_for(case, ids, p):
     # The existing NFS mount may leave a measured connection open during SMB-only work.
     flows = x.flows(case, ids)
@@ -179,6 +191,8 @@ def timed(case, batch, index, p):
                smb_post_cutoff_bytes=s["local_bytes"] - s["delivered_bytes"], negotiated_read_bytes=p["cap"],
                provider_evidence="separate_diagnostic", **x.progress_stats(progress, ns(s["duration_s"])))
     row["closure"] = dict(plan=p, storage=storage(phase), smb_return_ns=ns(s["returned_at"]))
+    if p["offer"] is None:
+        row["closure"]["nfs_tcp_status"] = solo_status(case)
     if p["observed"] and status == "success":
         row.update(reads(case, row))
         group, extra = sampler(case)
@@ -249,7 +263,7 @@ def validate(batch, rows, tcp, sources):
         require(prior <= row["start_ns"], "overlap")
         prior = row["end_ns"]
         expected.add((row["run_id"], "smb"))
-        if p["offer"] is not None or any(s["run_id"] == row["run_id"] and s["protocol"] == "nfs" for s in tcp):
+        if p["offer"] is not None or row["closure"]["nfs_tcp_status"] != "absent":
             expected.add((row["run_id"], "nfs"))
     for s in tcp:
         key = (s["run_id"], s["protocol"])
