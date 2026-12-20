@@ -95,3 +95,33 @@ Nell'intero sistema pgscan_direct e pgsteal_direct crescono di 2.997 pagine nel 
 Il primo READ del primo GET termina rispettivamente a 180,89 e 94,44 ms dall'invio del comando. Con il software 131 completamenti su 411 hanno offset inferiori ancora in sospeso, con AF_ALG zero. Il massimo intervallo fra completamenti nello stesso GET è 332,27 e 84,63 ms. La pausa massima del progresso contiguo, includendo il ritardo iniziale per GET, è 1.637,24 e 96,18 ms. Una sola coppia con sonde non determina il vantaggio prestazionale.
 
 Il campione SSH successivo a ogni GET dura 3,48–5,32 s sul client. Un periodo di 5 s fra comandi renderebbe l'osservatore incompatibile con la domanda. Il piano geometry mantiene per ciascun braccio solo i due estremi del worker, registra `sample_after_get=false` e conserva le verifiche di ogni READ. Il pilota mantiene i segmenti intermedi e resta un lotto a parte.
+
+## Dove si verificano i fault a 120 KiB
+
+[Otto GET completi da 16 MiB](../../../tools/smb-datapath/qualification-8m/sim06/b1-probe-01/windows.jsonl) sul NAS senza NFS. Due coppie ON/OFF per provider, invertendo l'ordine. In ciascun GET il relay e il client hanno confermato 136 risposte da 122.960 B e una coda da 65.616 B. Il braccio AF_ALG ha sempre usato CESA per i dati. Le quattro prove ON coprono 548 chiamate dati, con un singolo ingresso contiguo della stessa lunghezza per ciascuna. Le misure di fault si riferiscono a questi quattro GET.
+
+| Ordine e profilo ON | Processo, dal primo all'ultimo dato | Processo, dentro gli intervalli | Processo, fra gli intervalli | Thread prima della chiamata contigua | Thread nella chiamata contigua | Thread dopo |
+|---|---:|---:|---:|---:|---:|---:|
+| 2 software | 3.934 | 1.140 | 2.794 | 1.024 | 0 | 0 |
+| 3 AF_ALG | 3.798 | 2.358 | 1.440 | 1.629 | 60 | 0 |
+| 6 AF_ALG | 3.809 | 2.333 | 1.476 | 1.663 | 60 | 0 |
+| 7 software | 3.979 | 1.151 | 2.828 | 846 | 0 | 0 |
+
+**Il costo ripetuto osservato sul thread si concentra prima dell'ingresso contiguo.** In entrambe le prove AF_ALG il tratto interno conta 60 fault minori solo sul primo READ e zero sui restanti 136. Il dato è compatibile con il primo accesso alle aree statiche, ma nessun indirizzo di pagina è stato rilevato. Prima della chiamata, rispettivamente 54 e 55 risposte piene contano 30 o 31 fault minori. Il caso software presenta 34 e 28 risposte piene con 30 fault. Queste quantità sono compatibili con le pagine di un messaggio di 122.960 B. Non distinguono il primo accesso durante la raccolta dai movimenti di memoria interni alla crescita o dalle operazioni dell'allocatore.
+
+Le chiamate vettoriali spiegano temporalmente sul thread il 44,47% e 45,23% dei fault di processo nel tratto osservato AF_ALG, contro 26,03% e 21,26% in software. Il resto comprende eventi fra chiamate e altri eventi negli intervalli esterni di processo, inclusi possibili thread concorrenti. Nessuna attribuzione automatica alla lettura del file o al kernel. Tutti i fault maggiori e i conteggi della misura a vuoto sono zero. Il GET senza NFS non riproduce il divario dei tre GET persistenti a NFS 8 MiB/s. La diversa pressione e il diverso ciclo di vita del worker impediscono di trasferire quelle percentuali direttamente ai 48 MiB.
+
+| Profilo e replica | CPU mediana thread per chiamata piena, ms | CPU thread ms/MiB | ON meno OFF client, ms | ON meno OFF CPU NAS, ms | ON meno OFF durata campione NAS, ms |
+|---|---:|---:|---:|---:|---:|
+| Software 1 | 15,141 | 129,62 | +297 | +110 | +100 |
+| AF_ALG 1 | 4,862 | 41,99 | +1.700 | +1.510 | +1.410 |
+| AF_ALG 2 | 4,823 | 41,51 | −2.500 | −1.480 | −1.580 |
+| Software 2 | 15,142 | 129,74 | +300 | −180 | −110 |
+
+L'ordine cambia il segno del confronto AF_ALG. Il relay, il controllo del worker e le altre attività del sistema restano inclusi nelle misure esterne. La dispersione e le durate diverse non consentono di correggere la CPU del thread con queste differenze. L'assenza di fault nell'intervallo a vuoto non esclude altri effetti della sonda.
+
+### Decisione P1
+
+Rinviare il riuso aggiuntivo. Il backend riusa già i propri array e non presenta fault ricorrenti nel tratto interno del thread. Trattenere un ulteriore buffer nel worker impegnerebbe RAM per una causa non ancora isolata. Nessuna patch RAM è stata applicata a 120 KiB. I byte evitati da una tale modifica rimangono ignoti.
+
+La misura minima successiva è una build diagnostica isolata che conti i fault del thread prima e dopo ciascuna richiesta di memoria in append_from_iov e iov_store_grow, separando la raccolta dei vettori e indicando soltanto dimensioni, spostamento o riuso, picco e sito. Per la quota esterna serve un contatore separato attorno al pread nel thread che lo esegue. Ripetere sullo stesso schema persistente con e senza NFS e controlli della strumentazione spenti. Prima di scegliere la patch servono riallocazioni o primi accessi ripetibili nello stesso sito e misure dei costi di pulizia, dei picchi per worker e del reclaim.
