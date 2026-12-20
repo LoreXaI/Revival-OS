@@ -32,3 +32,16 @@ Le versioni senza suffisso non attivano il log. Le prestazioni a sonde spente ri
 Due build indipendenti in directory vuote producono gli stessi cinque [digest dei binari](listener.sha256). La DSO per il listener esporta solo `smb2_signing_encrypt_pdu` e `gnutls_aead_cipher_encryptv2`. Il compilatore ARM riporta 48 e 1.000 B rispettivamente nei due frame statici del ponte. Il dato esclude le chiamate interne. La DSO non esegue le quattro letture di budget `getsockopt` del collaudo autonomo, che si riferiscono ai socket di quest'ultimo.
 
 Ogni replay completa cinque serie di 14 confronti integrali con decifratura e tre errori di allocazione nel fallback. La prima serie usa la DSO del listener con selettore assente. Le altre quattro usano il ponte di prova su Nettle, su ciascuno dei tetti 32 e 120 KiB sia nel caso ordinario sia con allocazione negata prima dell'avvio. Per ciascun tetto una prova ulteriore interrompe la trasformazione dopo il primo lotto. Samba restituisce errore, i dati modificati sono ritirati e il tag rimane intatto. Il test di coerenza del log rifiuta lotti mancanti, eccessivi o con contatori alterati. Queste prove qualificano l'interfaccia con Samba senza misurare il comportamento di Marvell sul NAS.
+
+## Esportazione H
+
+Le [ricevute del collaudo autonomo](probe.sha256) identificano i sei casi r4 KAT, limite e messaggio pieno con i due tetti interni. Il riduttore richiede tutti gli hash del collaudo chiuso, il manifest dei cinque artefatti ammessi, le prove precedenti e la corrispondenza fra i log del worker e le lunghezze osservate sul filo. Nelle prove complete `cesa_ops` conta i messaggi dati interi. `native_messages` ne specifica i singoli lotti, i byte della raccolta, le chiamate, l'azzeramento e le durate del ponte. `explicit_copy_bytes` somma la raccolta esplicita per i dati. `scratch_peak_bytes` è lo spazio di lavoro privato aggiunto per un messaggio, esclusi stack, risposta e kernel.
+
+```sh
+T=tools/smb-datapath/closure
+python3 -B "$T/native-abi/test_evidence.py"
+python3 -B "$T/native-abi/export_h.py" "$dest/$batch" --create "$batch" --source "$closed"
+python3 -B "$T/native-abi/export_h.py" "$dest/$batch"
+```
+
+Per una ricostruzione integra usare directory sorelle, prima `closure-h-proof-32`, poi `closure-h-proof-120`. Il successivo `closure-h-compare` richiede entrambe le prove valide e le referenzia per digest. Ordine O, H32, H120, O con NFS offerto a 8 MiB/s. È uno screening senza coppie bilanciate, escluso dalle mediane C/S. Non sono ammesse tarature. In caso di interruzione rimane il record del tentativo con la sua copertura disponibile.

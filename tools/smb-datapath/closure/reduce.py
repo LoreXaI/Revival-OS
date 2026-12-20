@@ -241,7 +241,10 @@ def verify_row(row, batch, index, p):
 
 
 def validate(batch, rows, tcp, sources):
-    schedule = plans()[batch]
+    validate_plan(batch, rows, tcp, sources, plans()[batch])
+
+
+def validate_plan(batch, rows, tcp, sources, schedule):
     require(0 < len(rows) <= len(schedule), "case count")
     require(all(re.fullmatch(r"[a-f0-9]{64}", s) for s in sources.values()), "source digest")
     require([sources[f"proof-{i}"] for i in range(1,9)] == PROOFS
