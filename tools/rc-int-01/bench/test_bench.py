@@ -25,7 +25,8 @@ def points(start,seconds,tx=300):
         return dict(clk_tck=100,cpu_ticks=[sec*k for k in (40,0,0,40,10,5,5,0)],
                     uptime_ns=t,uptime_end_ns=t+10000000,mem_available_kib=10000,
                     irq={"30":50*sec,"35":20*sec,"37":sec},ethernet=mib,eth_uptime_ns=t,
-                    eth_irq=50*sec,eth_send_ns=t,eth_reply_ns=t+10000000)
+                    eth_irq=50*sec,eth_send_ns=t+20000000,eth_reply_ns=t+30000000,
+                    counter_send_ns=t,counter_reply_ns=t+10000000)
     return dict(before=make(0),after=make(1),memavail_min_kib=10000,
                 dashboard=[dict(start_ns=start+i*o.NS,latency_ns=10) for i in range(0,seconds,3)])
 
@@ -132,7 +133,7 @@ class Tests(unittest.TestCase):
         files,_=x.build(d)
         self.assertEqual(json.loads(files["manifest.json"])["plan_scope"],"common")
         self.assertEqual(json.loads(files["windows.jsonl"].splitlines()[0])["cpu_ns"],17*o.NS)
-        for which in ("plan","single","overrun","missing","cpu","irq"):
+        for which in ("plan","single","overrun","missing","cpu","irq","short_cpu","short_eth","ticks"):
             z=deepcopy(d)
             item=z["windows"][0]
             if which=="plan": z["source_sha256"]["plan"]=m.sha(m.encode(m.schedule("R1")))
@@ -141,6 +142,13 @@ class Tests(unittest.TestCase):
             if which=="missing": del item["before"]
             if which=="cpu": item["cpu_ns"]=1
             if which=="irq": item["irq"]={}
+            if which=="short_cpu":
+                for key in ("uptime_ns","uptime_end_ns"):
+                    item["after"][key]=item["before"][key]+3*o.NS
+                item["after"]["cpu_ticks"]=[n+3*k for n,k in
+                    zip(item["before"]["cpu_ticks"],(40,0,0,40,10,5,5,0))]
+            if which=="short_eth": item["after"]["eth_uptime_ns"]=item["before"]["eth_uptime_ns"]+1
+            if which=="ticks": item["after"]["cpu_ticks"][3]+=500
             with self.assertRaises(ValueError,msg=which):
                 x.build(z)
 

@@ -115,7 +115,12 @@ def record(spec,item):
             else:
                 received,sent = row["rx_bytes"],row["tx_bytes"]
             need(isinstance(row["before"],dict) and isinstance(row["after"],dict),"missing endpoints")
-            recomputed = counters(row["before"],row["after"],received,sent)
+            before,after = row["before"],row["after"]
+            need(all(uint(p.get(k)) for p in (before,after)
+                     for k in ("counter_send_ns","counter_reply_ns"))
+                 and before["counter_reply_ns"]<=a and after["counter_send_ns"]>=a+duration,
+                 "missing counter host coverage")
+            recomputed = counters(before,after,received,sent)
             recomputed.pop("missing_reason")
             need(not recomputed["loss"] and recomputed["cpu_ns"] is not None
                  and row["before"]["eth_reply_ns"]<=a and row["after"]["eth_send_ns"]>=a+duration

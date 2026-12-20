@@ -117,6 +117,25 @@ def counters(a,b,rx_bytes,tx_bytes):
     eth_ns = b["eth_uptime_ns"]-a["eth_uptime_ns"]
     need(min(t)>=0 and sum(t)>0 and start<end and eth_ns>0 and b["eth_irq"]>=a["eth_irq"]
          and a["eth_reply_ns"]<=b["eth_send_ns"], "endpoint regression")
+    # One timestamp is quantised to centiseconds. Include one tick and the
+    # allowed frequency discipline of the two independent monotonic clocks.
+    lo = b["eth_send_ns"]-a["eth_reply_ns"]
+    hi = b["eth_reply_ns"]-a["eth_send_ns"]
+    tol = TICK+(hi+999)//1000  # +/-500 ppm per clock
+    need(lo-tol<=eth_ns<=hi+tol, "Ethernet host/uptime span mismatch")
+    left = b["uptime_ns"]-a["uptime_end_ns"]
+    right = b["uptime_end_ns"]-a["uptime_ns"]
+    need(left>=0 and left-8*TICK<=sum(t)*TICK<=right+8*TICK,"CPU tick coverage")
+    for point in (a,b):
+        if "counter_send_ns" in point or "counter_reply_ns" in point:
+            need(uint(point["counter_send_ns"]) and uint(point["counter_reply_ns"])
+                 and point["counter_send_ns"]<=point["counter_reply_ns"]<=point["eth_send_ns"],
+                 "counter host bounds")
+    if "counter_send_ns" in a and "counter_send_ns" in b:
+        low = b["counter_send_ns"]-a["counter_reply_ns"]
+        high = b["counter_reply_ns"]-a["counter_send_ns"]
+        error = TICK+(high+999)//1000
+        need(low-error<=left and right<=high+error,"counter host/uptime mismatch")
     busy = sum(t[i] for i in (0,1,2,5,6))*TICK
     e = delta(a["ethernet"],b["ethernet"],MIB_NAMES+ERRORS)
     loss = [k for k in ERRORS+["rx_discard","rx_overrun"] if e[k]]
