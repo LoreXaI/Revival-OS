@@ -36,6 +36,22 @@ class TestSites(unittest.TestCase):
         with self.assertRaises(ValueError):
             sites_continuous.reduce_site(lambda *a: None, raw.replace(b"65616", b"122960"), {}, {}, "software")
 
+    def test_public_reduction(self):
+        import json
+        import site_summary
+        rows = parse_site(line()+line(2, {12:1,13:1,14:1,15:1,22:-1}), 2)
+        for row in rows:
+            del row["offsets"]
+        public = json.loads(json.dumps(dict(run_id="r1", status="success", provider_requested="software",
+                                            site_records=rows, site_summary=summarize(rows))))
+        out = site_summary.report([public])["cases"][0]["sites"]
+        self.assertEqual(out["full_page_stats"]["observed"], 1)
+        self.assertEqual(out["full_page_stats"]["positive_equal"], 1)
+        self.assertEqual(out["full_page_stats"]["missing"], 1)
+        public["site_summary"]["thread_minflt"] += 1
+        with self.assertRaises(ValueError):
+            site_summary.report([public])
+
     def test_partial(self):
         for key, value in ((3, 50), (5, -12), (6, 2), (7, 1), (8, 13), (9, 4096), (11, 0),
                            (12, 1), (14, 2), (18, 32), (23, -1), (24, 29), (30, -1)):

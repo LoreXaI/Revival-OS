@@ -123,11 +123,11 @@ Le chiamate vettoriali spiegano temporalmente sul thread il 44,47% e 45,23% dei 
 
 L'ordine cambia il segno del confronto AF_ALG. Il relay, il controllo del worker e le altre attività del sistema restano inclusi nelle misure esterne. La dispersione e le durate diverse non consentono di correggere la CPU del thread con queste differenze. L'assenza di fault nell'intervallo a vuoto non esclude altri effetti della sonda.
 
-### Decisione P1
+### Decisione P1 dopo il primo controllo interno
 
 Rinviare il riuso aggiuntivo. Il backend riusa già i propri array e non presenta fault ricorrenti nel tratto interno del thread. Trattenere un ulteriore buffer nel worker impegnerebbe RAM per una causa non ancora isolata. Nessuna patch RAM è stata applicata a 120 KiB. I byte evitati da una tale modifica rimangono ignoti.
 
-La misura minima successiva è una build diagnostica isolata che conti i fault del thread prima e dopo ciascuna richiesta di memoria in append_from_iov e iov_store_grow, separando la raccolta dei vettori e indicando soltanto dimensioni, spostamento o riuso, picco e sito. Per la quota esterna serve un contatore separato attorno al pread nel thread che lo esegue. Ripetere sullo stesso schema persistente con e senza NFS e controlli della strumentazione spenti. Prima di scegliere la patch servono riallocazioni o primi accessi ripetibili nello stesso sito e misure dei costi di pulizia, dei picchi per worker e del reclaim.
+Il controllo ha motivato una sonda diagnostica isolata che conti i fault del thread prima e dopo ciascuna richiesta di memoria in append_from_iov e iov_store_grow, separando la raccolta dei vettori e indicando soltanto dimensioni, spostamento o riuso, picco e sito. Per la quota esterna serve un contatore separato attorno al pread nel thread che lo esegue. Ripetere sullo stesso schema persistente con e senza NFS e controlli della strumentazione spenti. Prima di scegliere la patch servono riallocazioni o primi accessi ripetibili nello stesso sito e misure dei costi di pulizia, dei picchi per worker e del reclaim.
 
 ## Variazione della dimensione e del numero di GET
 
@@ -146,3 +146,9 @@ Zero fault maggiori del worker. Nei bracci AF_ALG tutti i 410, 411, 105, 137 e 4
 **A numero di GET fisso** l'incremento tra 16 e 48 MiB su un GET è di 26,84 fault/MiB in software e 247,22 con AF_ALG. Fra 12 e 48 MiB su tre GET è di 29,61 e 243,44. Le differenze di traffico NFS sono rispettivamente 0 e +3 MiB, +1 e −1 MiB. Nel profilo AF_ALG il costo cresce quasi come il numero di blocchi utili da 4 KiB.
 
 **A 48 MiB fissi** da uno a tre GET cambiano in media +615 e −59 fault per GET aggiunto. Da tre a dodici GET cambiano −56,67 e +10. Fra gli estremi uno e dodici si ottengono +65,45 e −2,55, con −7 e +2 MiB NFS. Le differenze cambiano segno. Non identificano un costo costante di apertura. Dimensioni del file, cadenza, code e stato dell'allocatore variano insieme. Si tratta di differenze finite tra singole osservazioni, senza repliche indipendenti per cella.
+
+## Osservazione diretta dei siti di allocazione e copia
+
+La [sonda dei singoli siti](../../../tools/smb-datapath/memory-8m/sites.md) distingue in ogni chiamata le due allocazioni iniziali, le copie dei vettori, la crescita, la funzione contigua, la ridistribuzione e i due rilasci. Il [controllo ARM926](../../../tools/smb-datapath/memory-8m/verify-sites.sh) ha verificato 42 eventi su 42 in due risposte piene e un residuo, usando la GnuTLS privata e la libreria Samba della r4. Il confronto con e senza sonda conserva il codice di ritorno e errno, la verifica contro il riferimento e i test di apertura e rifiuto. Sorgente `sites.c` SHA-256 `02ec1d7a5cd5e293811bb4d4ae1f93e2579faea7a698127ddae45dd27d628dd1`, DSO `b6b6cb3d5565cc6e0700c9d5080d9040c2a7ec8f15a4d68d5f5e27b8b94dab82`.
+
+I campioni mincore coprono il temporaneo iniziale di M byte dopo l'allocazione, poi dopo le prime scritture visibili a offset 0, 64 e 80 B. Per una risposta piena le tre lunghezze sono 64, 16 e 122.880 B. Dopo la crescita il temporaneo misura 122.976 B. I controlli registrano separatamente l'offset di pagina della sorgente, del temporaneo iniziale e di quello cresciuto. I riscontri di residenza si riferiscono a pagine intere, comprese quelle di bordo. Il primo store dell'allocatore o del kernel e l'esatta pagina del fault restano ignoti. Un indirizzo virtuale usato di nuovo non dimostra il riuso della stessa memoria fisica.

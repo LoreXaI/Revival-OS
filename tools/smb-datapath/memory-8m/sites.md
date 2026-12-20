@@ -25,3 +25,14 @@ Le misure sono sincrone su un solo thread. Si conservano in TLS soltanto l'ultim
 Le istantanee mincore interrogano fino a 32 pagine da 4 KiB, includendo eventuali pagine di bordo parziali. Il primo campione segue la richiesta di M byte e precede la prima copia visibile. I successivi seguono intestazione, corpo, dati e crescita. Un campione a parte precede la lettura del vettore sorgente. Viene esposto il numero di pagine residenti oppure un valore assente con motivo. Non si può distinguere la residenza della porzione considerata da quella del resto di una pagina condivisa con metadati o altre allocazioni. L'operazione non certifica scrivibilità, stabilità del mapping o copy-on-write. La ricorrenza della base indica la stessa posizione virtuale e non dimostra l'identità delle pagine fisiche.
 
 [sites.py](sites.py) separa il totale delle richieste di memoria dal picco logico M + 48 B. Un riallocatore che sposta l'oggetto può usare altra memoria e copiare byte al suo interno. L'osservatore misura i fault compresi fra ingresso e ritorno alle API, non le istruzioni che li causano. I fault nella misura a vuoto e il residuo non attribuito sono separati dai delta per sito. L'output distingue offset del vettore sorgente, del temporaneo iniziale e di quello dopo la crescita. La zona dati nel temporaneo inizia a offset relativo +80. Il primo store dell'allocatore e il primo store su una precisa pagina non si ricavano dai conteggi.
+
+## Verifiche locali
+
+Da questa directory impostare `O` sulla cartella del [replay ARM verificato](../../../docs/evidence/v1.91-rc1/tools/smb-datapath/tx-buffers/README.md), `HEADERS` sull'albero di include, `CC` su arm-linux-gcc e `QEMU` su qemu-arm. Il controllo si ferma se esiste già l'oggetto da produrre. La cartella esportata contiene solo testo e i test sintetici usano la libreria standard Python. I comandi non accedono alla rete.
+
+```sh
+python3 -B test_sites.py
+bash verify-sites.sh
+```
+
+Per ogni lotto SIM-06 concluso usare `python3 -B site_summary.py "$BATCH"`. Il riepilogo ricalcola la somma dei siti, il numero di pagine residenti e le differenze di copertura dal lotto pubblico, senza dipendere dagli offset puntuali. Una corrispondenza fra variazione delle pagine residenti e fault della copia indica soltanto l'uguaglianza numerica in quella chiamata.
