@@ -1,0 +1,63 @@
+{
+  "base": "71e19781e4201df817714b7ea17e2b5a3f271e82",
+  "board": "TS-419P+",
+  "campaign": "rc-int-01-v2",
+  "common_plan_sha256": "a5807b12de5fee69c4573245ae59079ffd87045c0c23854ebd541595a564894b",
+  "files": {
+    "plan.tsv": "1bc553b8c1597441ed9f180bb335bfbdd1c23aca16a8afae6f8806dd7debabb6"
+  },
+  "generator_sha256": "6e1ef68b5773c04b1832e144b2762e05420d839daf5bacf70644a45e9cd87c65",
+  "limits": "No physical data. Excludes undetermined durations, transitions and setup. Do not sum scenarios.",
+  "parts": {
+    "ETH-H": {
+      "fixed_and_settle_s": 2565,
+      "windows": 55
+    },
+    "R0": {
+      "fixed_and_settle_s": 15,
+      "windows": 5
+    },
+    "R1": {
+      "fixed_and_settle_s": 2565,
+      "windows": 55
+    },
+    "common": {
+      "fixed_and_settle_s": 12036,
+      "windows": 284
+    }
+  },
+  "plan_manifest_sha256": {
+    "ETH-H": "82a7f2cce3525d5d405cfbb3f68d76bd3e1c65a257e30a3a71a7536bcbe612c6",
+    "R0": "a544515d322003e654184cdcd538f6ad9af10780e2fc39d972a5c35f89b960ac",
+    "R1": "b48b46d4a2e44098eca6c18527de8897823128d987d90772447d5fabbde6cf67",
+    "common": "87f242e90798c643bd6be769d12507a8c78db5b7de58feec26743d2c8b3e6717"
+  },
+  "policy_sha256": "575e128685d7d62a96ca43a26a9b8f642291141fa2aa44ba442389c308a2b232",
+  "reproduce": "From tools/rc-int-01/bench run python3 -B wiki_plan.py",
+  "revision": 2,
+  "scenarios": {
+    "ETH-H": {
+      "fixed_and_settle_s": 14601,
+      "windows": 339
+    },
+    "R0": {
+      "fixed_and_settle_s": 12051,
+      "windows": 289
+    },
+    "R1": {
+      "fixed_and_settle_s": 14601,
+      "windows": 339
+    }
+  },
+  "scope": "Alternative scenarios. OFF. S0 and S1 at 8 MiB external READ. S1 internal 120 KiB.",
+  "source_commit": "3f5d262c0bcf3aada8ccdcdcba99e6444ebaa03a",
+  "source_kind": "offline_plan",
+  "source_path": "tools/rc-int-01/bench",
+  "status": "G1_proposed_not_authorized",
+  "supersedes": "80cb79f05915ec26db6740c4a1d1cc0ba378f02d",
+  "transform": "Separate common prefix and branch suffixes. Group by step, image, phase and load. Sum non-null durations and settle.",
+  "units": {
+    "time": "s",
+    "windows": "count"
+  }
+}

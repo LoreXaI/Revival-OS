@@ -99,7 +99,7 @@ In un pilota a RAID inattivo, SMB è passato da **2,56 MiB/s** da solo a **1,28 
 
 Il confronto Samba mantiene READ fino a 8 MiB. I 120 KiB di S1 riguardano il lavoro interno alla singola risposta. Quattro coppie per classe alternano S0 e S1 con prove dedicate a NFS e a due client. Per ciascun client si verifica il prefisso al taglio e si distingue la pausa del file dall’intervallo fra READ. Il controllo durante la manutenzione RAID1 richiede un turno sano autorizzato. Il metodo e il piano non attestano prestazioni fisiche né autorizzano un’installazione.
 
-I tre scenari sono alternativi. Le durate escludono avvii, preparazione e prove senza durata fissa. [Finestre e tempi previsti](evidence/rc-int-01/g1-v2/plan.tsv) · [Origine, digest e riproduzione](evidence/rc-int-01/g1-v2/manifest.json) · [Procedura e soglie](https://github.com/LoreXaI/Revival-OS/blob/8966e39bed146a1a3cd49373a27c161a7f783408/tools/rc-int-01/bench/README.md)
+La seconda revisione identifica le prime **284 finestre comuni** prima della scelta del driver. Nell’estratto somma la parte `common` a una sola diramazione. Le durate escludono avvii, preparazione e prove senza durata fissa. Le misure incomplete sospendono il confronto. Diagnostica e resilienza richiedono la verifica separata delle rispettive ricevute. [Finestre e tempi previsti](evidence/rc-int-01/g1-v2-r2/plan.tsv) · [Origine, digest e riproduzione](evidence/rc-int-01/g1-v2-r2/manifest.json) · [Procedura e soglie](https://github.com/LoreXaI/Revival-OS/blob/3f5d262c0bcf3aada8ccdcdcba99e6444ebaa03a/tools/rc-int-01/bench/README.md)
 
 ### Qualifica storage e livelli RAID
 
