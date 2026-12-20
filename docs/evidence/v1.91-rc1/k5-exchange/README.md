@@ -141,6 +141,10 @@ Il [lettore RX](../tools/ethernet/k5_rx.py) usa come riferimento `ethernet_sha` 
 
 La [proiezione v1 verificata](https://github.com/LoreXaI/Revival-OS/blob/2655d80febe4cf5ee96dab98f1dac6f8235f7ab0/tools/kirkwood-sim/adapters/import_k5.py) mantiene i contatori di base e la provenienza. Per tempi e byte SSH, cache, estremi cumulativi e cronologia si consulta direttamente `windows.jsonl`. Il controllo locale ricalcola i delta dagli estremi originali. La validazione lato simulatore verifica anche le chiavi e la proiezione delle finestre.
 
+## Controprova CESA a READ costante
+
+I lotti CESA appartengono a una campagna successiva. Le finestre della riserva prospettica rimangono fissate al protocollo precedente. I nuovi pacchetti distinguono la verifica del provider, le finestre temporizzate a domanda libera, le prove a pari byte SMB e la sonda delle chiamate GnuTLS. Anche le interruzioni e i timeout restano nello scambio. [Contratto, lotti e verifica CESA](../tools/ethernet/k5-cesa/README.md) · [Rapporto delle misure fisiche](https://github.com/LoreXaI/Revival-OS/blob/9131d2989d3b01e17fb86486ccf0ddc3f273c942/docs/evidence/v1.91-rc1/smb-k5-cesa-performance.md)
+
 ### Verifica incrociata di tutti i lotti
 
 Dalla radice del ramo Ethernet con la revisione dei lotti disponibile in Git e una directory temporanea nuova, il seguente controllo usa il [validatore indipendente](https://github.com/LoreXaI/Revival-OS/blob/5a8ebd66f9b23cf487c33c128cbf4c6cab9c24cd/tools/kirkwood-sim/adapters/bench_audit.py). Le 31 osservazioni comprendono 30 finestre riuscite e la precondizione RX fallita. La prima revisione delle pause e la fixture sintetica sono escluse.
