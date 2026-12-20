@@ -6,6 +6,7 @@ import re
 import sys
 
 import exchange as e
+import site_records
 from exchange import require, read, sha
 
 sys.path.insert(0, str(e.HERE.parent/"memory-8m"))
@@ -127,11 +128,8 @@ def verify(rows, batch):
             require(differences(rows[i-2],row) == row["pair_differences"], "paired cadence")
         require(("site_records" in row) == p["site_probe"], "site probe")
         if p["site_probe"]:
-            import sites
-            calls = row["site_records"]
-            require(len(calls)==n and all(c["message_bytes"] == CAP+80 for c in calls)
-                    and row["gnutls_thread_cpu_ns"] == sum(c["thread_cpu_ns"] for c in calls)
-                    and e.decode(e.encode(sites.summarize(calls))) == row["site_summary"], "site counts")
+            site_records.verify(row, [CAP+80]*n)
+
 
 
 def convert(folder, batch):
@@ -144,6 +142,7 @@ def convert(folder, batch):
     expected = plan(batch)
     if expected[0]["site_probe"]:
         hashes["site_probe"] = program["probe_sha256"]
+        require(hashes["site_probe"]==site_records.PROBE,"unknown site observer")
     require(read(folder/"run.json")["plan"] == program["plan"] and len(program["plan"]) == len(expected)
             and all(all(x[k] == v for k,v in p.items()) and x["get_bytes"]==x["cap"]==CAP and x["offer"]==8
                     and x["seconds"]==60 and x["sample_after_get"] is False
@@ -201,8 +200,7 @@ def convert(folder, batch):
             calls = sites.parse_site((case/"sites.csv").read_bytes(),n)
             require(calls == read(case/"sites.json"), "site receipt")
             hashes[f"r{i}-sites"] = sha((case/"sites.csv").read_bytes())
-            row.update(site_records=calls,site_summary=e.decode(e.encode(sites.summarize(calls))),
-                       gnutls_thread_cpu_ns=sum(x["thread_cpu_ns"] for x in calls))
+            row.update(site_records.reduced(calls))
         if i%2==0:
             row["pair_differences"] = differences(rows[-1],row)
             require(row["pair_differences"] == read(folder/f"pair-{i//2:02d}.json"), "pair receipt")

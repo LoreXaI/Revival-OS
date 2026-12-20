@@ -149,6 +149,34 @@ class Evidence(unittest.TestCase):
             with self.assertRaises(ValueError):
                 p.actions(plan,0,gets)
 
+    def test_anonymous_site_summary(self):
+        import site_records as site
+        from test_sites import line
+        data = site.reduced(site.sites.parse_site(line()+line(2),2))
+        site.verify(data,[122960,122960])
+        self.assertTrue(all("offsets" not in x for x in data["site_records"]))
+        data["site_records"][1]["thread_minflt"] += 1
+        with self.assertRaises(ValueError):
+            site.verify(data,[122960,122960])
+
+    def test_pace_trace(self):
+        import pace_reduce as p
+        get = dict(slot=1,planned_ns=1,sent_ns=2,flushed_ns=3,lateness_ns=1,
+                   pull_begin_ns=4,first_submit_ns=5,first_submitted_ns=6,first_recv_ns=7,
+                   first_sink_ns=8,last_sink_ns=8,pull_end_ns=9,verified_ns=10, decision="submit",
+                   max_read_gap_ns=None, first_read_ns=5,submit_to_recv_ns=2,max_contiguous_gap_ns=6,
+                   local_bytes=p.CAP,digest_match=True,sha256=p.DIGEST,read_lengths={str(p.CAP):1})
+        with tempfile.TemporaryDirectory() as tmp:
+            trace = Path(tmp)/"trace.csv"
+            trace.write_text("start_ns,end_ns,event,seq,offset,length,result,status,file_bytes,max_read,cipher_id\n"
+                          + "".join(f"{a},{b},{kind},1,0,122880,122880,0,122880,122880,1\n"
+                            for kind,a,b in [("begin",4,4),("submit",5,6),("recv",7,7),("sink",8,8),("end",9,9)]))
+            self.assertEqual(p.one_read(get,trace)["first_recv_ns"],7)
+            with self.assertRaises(ValueError):
+                p.one_read(dict(get,first_recv_ns=8), trace)
+            with self.assertRaises(ValueError):
+                p.one_read(dict(get,sha256="0"*64), trace)
+
     def test_available_batches(self):
         for folder in (e.HERE/"sim06").glob("*"):
             if folder.is_dir():

@@ -145,3 +145,9 @@ Il [lotto con due estremi del worker](../../../tools/smb-datapath/qualification-
 | 12 × 4 | 420 | 7.040 / 3.140 | 2.681 / 11.933 | 468 / 477 |
 
 A parità di 48 MiB, passando da uno a dodici GET i fault minori in AF_ALG rimangono fra 11.843 e 11.961. Il conteggio varia di 118 contro un divario minimo di 8.652 fra bracci nelle stesse coppie. La frammentazione in più GET lascia quindi aperta l'ipotesi di una causa legata alle singole risposte. Il confronto non localizza il sito e non pareggia la cadenza dei READ in volo.
+
+### Controllo dell'osservatore di memoria
+
+Il lettore dei [contatori per risposta](../../../tools/smb-datapath/qualification-8m/site_records.py) usa il [decodificatore della sonda](../../../tools/smb-datapath/memory-8m/sites.py). Richiede una sequenza completa di 14 siti per risposta. Per la prova continua senza NFS si cercano 136 risposte da 122.960 B e una da 65.616 B, per quella a cadenza imposta una risposta da 122.960 B per GET. Ogni finestra ammette un solo tipo di strumentazione. Le letture di residenza non disponibili sono assenti con motivo.
+
+L'export conserva i conteggi delle pagine e la ricorrenza osservata sul thread, escludendo gli offset entro la pagina. Ogni riepilogo è ricalcolabile dai record numerici. Il controllo di continuità ricostruisce anche i tick fra gli estremi NAS dei GET diagnostici. La somma dei fault locali ai singoli siti più il residuo deve uguagliare il totale del thread nell'intervallo osservato. Questi contatori si sovrappongono a quelli del processo. Il totale dei byte richiesti all'allocatore comprende le richieste di crescita. Il picco logico descrive gli oggetti richiesti dal chiamante ed esclude memoria interna e copie dell'allocatore.

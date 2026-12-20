@@ -573,7 +573,8 @@ def verify_copy(rows):
 
 
 
-PROBE = ("b1-probe-01", "b1-probe-02")
+SITE = ("b1-sites-01", "b1-sites-02", "b1-sites-03")
+PROBE = ("b1-probe-01", "b1-probe-02") + SITE
 
 
 def probe(folder, batch):
@@ -583,7 +584,13 @@ def probe(folder, batch):
     rows = []
     hashes = {"probe":run["probe_sha256"], "runner":run["hashes"]["fault_probe.py"],
               "plan":sha((folder/"run.json").read_bytes())}
-    for item in reduce_b1.read_batch(folder):
+    if batch in SITE:
+        import site_records
+        hashes.update({k:run["hashes"][k] for k in ("sites.py","sites.c","sites_continuous.py")})
+        items = site_records.continuous(folder,batch,run)
+    else:
+        items = reduce_b1.read_batch(folder)
+    for item in items:
         i = item["sequence"]
         case = folder/f"case-{i:02d}"
         hashes[f"reduction_{i}"] = sha(encode(item))
@@ -606,7 +613,12 @@ def probe(folder, batch):
                     and proof["provider_actual"] == row["provider"], "probe proof")
             row.update(cesa_ops=proof["cesa_ops"], fallback_ops=0,
                        negotiated_read_bytes=read(case/"negotiate.json")["negotiated_read_write_trans"][0])
-            if item["timing"]:
+            if batch in SITE:
+                row.update(nas_cpu=item["nas_cpu"])
+            if item["timing"] and batch in SITE:
+                row.update(item["sites"])
+                hashes[f"calls_{i}"] = sha((case/"aead.csv").read_bytes())
+            elif item["timing"]:
                 records = []
                 faults = {"minor": [0,0,0,0], "major": [0,0,0,0]}
                 for line in (case/"aead.csv").read_bytes().splitlines():
@@ -639,7 +651,12 @@ def verify_probe(row):
         return
     require(row["outer_start_ns"] < row["outer_end_ns"] and row["integrity"]
             and row["smb_bytes"] == row["smb_verified_bytes"] == 16*MIB, "probe bytes")
-    if row["instrumented"]:
+    if row["session_id"] in SITE:
+        import site_records
+        site_records.audit_cpu(row)
+    if row["instrumented"] and row["session_id"] in SITE:
+        site_records.verify(row, [122960]*136+[65616])
+    elif row["instrumented"]:
         calls = row["calls"]
         require([c["message_bytes"] for c in calls] == [122960]*136+[65616]
                 and all(a["nas_end_ns"] <= b["nas_start_ns"] for a,b in zip(calls,calls[1:]))
