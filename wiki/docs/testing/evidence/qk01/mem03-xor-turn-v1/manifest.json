@@ -1,24 +1,36 @@
 {
   "attachments": {
+    "check.json": "7cd75e761ea7bfc82a1f5eec6d7d54b38b260e703abe7b4ac1830f774c385207",
     "forecast.json": "885ffc678b779e20adabdfad849ad2f74fda051231c6845e3f17425c04d89a2c",
     "qd.json": "87422b801f7432a6f114c47c0eea5af48532a1cd2fcfe9252ccb64cb3db68b60"
   },
-  "conditions": "TS-419P+, Linux 6.12.119 in soccorso RAM, X0D dma0, otto slot per operando allineati e riutilizzati, un produttore, nessun servizio concorrente richiesto. Solo la matrice entra nel confronto.",
+  "conditions": "TS-419P+, Linux 6.12.119 in soccorso RAM, X0D dma0, otto slot per operando allineati e riutilizzati, un produttore, nessun servizio concorrente richiesto. Solo la matrice entra nel confronto. X1D Linux 6.12.119 in RAM, RAID5 su tre file da 4 MiB, chunk 64 KiB, ogni avvio comprende una fase con contatori spenti e una con contatori accesi.",
   "fit_allowed": false,
-  "limits": "Tempi ns e quantit\u00e0 B. Il clock CPU del chiamante con tick da 10 ms pu\u00f2 restituire zero. Tempi di callback sovrapponibili. Il numero di richieste con callback pendente non indica il numero di motori attivi. Nessuna inferenza su prestazioni dei servizi o versioni diverse del kernel.",
+  "limits": "Tempi ns e quantit\u00e0 B. Il clock CPU del chiamante con tick da 10 ms pu\u00f2 restituire zero. Tempi di callback sovrapponibili. Il numero di richieste con callback pendente non indica il numero di motori attivi. Nessuna inferenza su prestazioni dei servizi o versioni diverse del kernel. X1D ha un solo ordine di avvio OFF poi ON. Al primo tentativo ON il selettore \u00e8 rimasto spento e la prova si \u00e8 arrestata prima del RAID. Il tentativo ripetuto usa gli stessi moduli, un nuovo avvio e il caricatore qualificato. Il tempo fino alla rilevazione di idle comprende la frequenza dei controlli.",
   "reproduce": [
     "Dalla directory tools/kirkwood-sim/qk01 eseguire python3 -B -m mem03.probe.count.forecast ../../../wiki/docs/testing/evidence/qk01/xor-v1/physical.json",
     "python3 -B -m mem03.probe.count.contrast ../../../wiki/docs/testing/evidence/qk01/mem03-xor-turn-v1",
-    "python3 -B -m unittest mem03.probe.count.test_review mem03.probe.count.test_contrast"
+    "python3 -B -m unittest mem03.probe.count.test_review mem03.probe.count.test_contrast",
+    "python3 -B -m mem03.check_observed ../../../wiki/docs/testing/evidence/qk01/mem03-xor-turn-v1/check.json",
+    "python3 -B -m unittest mem03.test_check_observed"
   ],
   "sources": [
     "Sonda v3-count SHA256 922d8c1f17d1462c26b8414a75e85be2378b970e44f39adcf6d0636c16dfe331",
     "Piano ridotto 6ce2e42f393b28c0f7c3775779365dcc1956e98e0037509ffeb6772733e3821a",
     "Pronostico fb9cbd65350fdeacf1009d68ceb13886e88eff46 e controllo 33b7d53058695e8825e24e395127683f528c04c8",
     "Chiusura X0D ec5cffe5789fd2c46fd18b9af9bb5aecba7796d92f9cbefc1de24cbc9053b4e0",
-    "Inventario X0D a4abe92a3c8d4c29250b78ba795a611c8ea5b70190ca126b612ccc9f2da9e4e1"
+    "Inventario X0D a4abe92a3c8d4c29250b78ba795a611c8ea5b70190ca126b612ccc9f2da9e4e1",
+    "Riduzione 0011 10c323a66c8d1e249d2a17681cfbb11141200c98",
+    "0011 SHA256 4599968ee01cf2ef75372af8ceb986892de69982eb7a843f03f82a467475f1b4",
+    "Manifesto degli 11 moduli X1D 2160508e3d43e23aabd08d5af8effa275496adc0d11beb4f509f56defa2f2a6e",
+    "X1D OFF 0e50a5c3f49cea126d97fe675870de04bd4956997d3fa6f105f26156706d17b1",
+    "X1D ON interrotto d30bb8c87ebd3de1db631b324f1d38d8d15e4583e0f8713354dea6f54a1a892e",
+    "X1D ON ripetuto a7c701ca0e0ae9ea73c60bfb65f0cb56b70e122d0c9d0c6d6c98e37908760d21",
+    "Replica ARM926 con BusyBox originale e caricatore dedicato d98c79478029770fce1707c0e237303db6a94f5efbc2fd4c7509390f8ad9948e",
+    "Caricatore ARM ed3052e0530351aecd5352f83020da8071888995df11d42f0a0d3b22ebcc807e",
+    "Replica ARM926 con quattro negativi 7b8667e9194bc54d01197e8ef32f8750cabae54a, SHA256 manifesto 89fe981facdc3b155d82ba1b3ffb6eef0802464f4c8df8e748971d50222cbe6b"
   ],
   "topic": "qk01",
-  "transform": "qd.json contiene 12 piloti e 36 righe della matrice in ordine, da leggere con fields. Gli estremi del clock sono traslati allo stesso zero locale, primo inizio a 1 ns. Le ultime tre colonne sono differenze dei contatori esterni. Nessun identificativo di sessione.",
+  "transform": "qd.json contiene 12 piloti e 36 righe della matrice in ordine, da leggere con fields. Gli estremi del clock sono traslati allo stesso zero locale, primo inizio a 1 ns. Le ultime tre colonne sono differenze dei contatori esterni. Nessun identificativo di sessione. check.json contiene i contatori rilevati prima e dopo ciascuna delle tre fasi di scrittura intera, scrittura parziale e verifica. Le triple multi sono invii, completamenti e byte. Il valore null indica contatori disattivati. Tempi in ns, settori da 512 B, ticks nei primi otto campi di /proc/stat su intervallo esterno, IRQ25 e IRQ26 come differenze. Gli stati di pulizia, isolamento e integrit\u00e0 sono verificati nelle ricevute private.",
   "version": "mem03-xor-turn-v1"
 }

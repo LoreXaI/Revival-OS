@@ -1,6 +1,13 @@
 # MEM-03 · quanto lavoro rimane agli altri servizi?
 
-Proposte offline per la r5 a `8caabe228351774008f58f93c66f67821f08e9f4`. Il [piano](DESIGN.md) usa i [costi QD1](../mem02/dma/README.md) per generare controfattuali. Nessuna modifica alla candidata, nessun fit, nessun benchmark nuovo sul NAS.
+Studio iniziale e qualifiche separate per la r5 a `8caabe228351774008f58f93c66f67821f08e9f4`. Il [piano](DESIGN.md) usa i [costi QD1](../mem02/dma/README.md) per generare controfattuali. Nessuna modifica alla candidata o ai coefficienti. La [wiki QK-01](../../../../wiki/docs/testing/qk01.md) raccoglie le prove fisiche successive e le relative limitazioni.
+
+## Esito delle qualifiche per la r5
+
+* **S1**. Le quattro varianti sono funzionali nel GET diagnostico. Il confronto di prestazioni resta sospeso già al riferimento. Riaprire con copertura dei tempi CPU e causa delle ritrasmissioni verificata sul controllo iniziale. Misurare separatamente i due fattori e poi l'interazione.
+* **[X0D](probe/count/README.md)**. QD2 accorcia le ondate rispetto a QD1 in tutte le terne. La copia resta sulla CPU. L’esperimento successivo è quello già previsto con sentinella applicativa, 18 finestre a 16 e 256 KiB. Non si può attribuire ai servizi la riduzione del tempo di attesa osservata dalla sonda.
+* **[0011](check-cpu/README.md)**. Il controllo CPU nativo rimuove i soli invii del check previsto. Il tempo utile recuperato rimane indeterminato. Ripetere solo se si può distinguere il lavoro servito sulla CPU e il costo del polling a parità di avanzamento. Il [controllo del parametro nel guest](check-cpu/guest/README.md) riproduce il motivo dell'arresto iniziale.
+* **0010**. Resta esclusa per la lettura diretta. Serve evidenza di biofill eseguito per riaprirla.
 
 ## Come leggere la matrice
 
