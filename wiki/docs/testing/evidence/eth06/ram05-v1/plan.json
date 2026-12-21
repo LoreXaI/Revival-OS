@@ -1,0 +1,35 @@
+{
+  "aa_sha256": null,
+  "context": {
+    "dashboard": false,
+    "disk": "spinning",
+    "nfs": "solo",
+    "pressure": false
+  },
+  "fit_allowed": false,
+  "forecast_plan_sha256": "77635142fa6c7a4e97419eb41636a6db8957c23b812711946cfe67b50e6c613a",
+  "grid_sha256": "39d712cfc99538723b86bf980431ad3981df02cf584008e714aa998ab3d34c2d",
+  "mode": "get-off",
+  "origin": "new-physical",
+  "pairs": [],
+  "profile": "H3-S1-RAM-49-MiB-4s-1s",
+  "qualification_sha256": "740f4bfda24739fd66bb089e4db7eb7df6607cba3c44f41209bf50d904bfaf50",
+  "schema": "sys01-validation-v1",
+  "sequence": [
+    {
+      "arm": "0010",
+      "id": "sys01-e08-ram-05",
+      "pins": {
+        "boot": "403a4bb0488e54382c129532e98216c8662ec61543c493d09c47096405d1e3a5",
+        "client": "05b8a3f871e5748a2a3dcba73cc3ec1e33255a3187922058f15aa4d20737821c",
+        "guard": "8ade9cd8163350b10bc577b338681b779c7f3298818d59a8723680637fb41c9e",
+        "kernel": "9ce679ae4df0c0a17b2d8946589cc843e12a625c8c52ed77a16dbae2bb9fd7b7",
+        "root": "f84e7320300dc3f706383d9da3c0f14327514caa1ff747437447821bc6e63794",
+        "runner": "3192998b79e145d4750cda4cf4cfe66298fad0027d9a02258332b93716d1b5b6",
+        "services": "e621353c8b9f140e80d9835d4f96fbc045f3455b9a21a8ef5c89a1dbd9dcf8bd",
+        "smb": "9d021320e7a89860dded4e09bedfd49477c44c97a62933fe8f60a963c58f3c1e",
+        "workload": "aad1a238b705cba837f47119f42a40f58d4271ebc33fff0be04eed37bc908c62"
+      }
+    }
+  ]
+}

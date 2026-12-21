@@ -311,6 +311,30 @@ La [traccia storica RAM-01](evidence/eth06/instrument-v1/boundaries.json) colloc
 
 Le sei coppie A/A mantengono le richieste dashboard e le soglie originali. Una richiesta avviata nel GET va conservata anche se termina dopo. Il collettore adattato resta da qualificare. Ogni ulteriore ottimizzazione del banco resta nella TODO. Un difetto che invalida la misura richiede una nuova versione conservando le ricevute precedenti. Sono disponibili il [manifesto](evidence/eth06/instrument-v1/manifest.json) e le [impronte](evidence/eth06/instrument-v1/SHA256SUMS.txt).
 
+#### Parità fisica e GET S1 da 49 MiB
+
+**RAM-05 ha completato il GET a 10,36 MiB/s e ha chiuso il banco entro 25 s.** Un solo trasferimento cifrato in RAM, build H3 con la correzione funzionale storage, Samba S1 ordinario, dischi in rotazione e nessuna richiesta aggiuntiva alla dashboard. Il risultato è diagnostico. Le ritrasmissioni escludono il punteggio predittivo e la calibrazione. Rimangono da eseguire le sei coppie A/A nel profilo dedicato.
+
+La prima ammissione ha trovato entrambi i dischi in standby. Il [terzo esame autorizzato](evidence/eth06/ram05-v1/examine03.json) ha registrato 12 letture e 82 settori per membro. La partizione osserva le stesse letture. I contatori di md0 sono rimasti invariati. Il primo aggiornamento energetico parziale precede la pubblicazione completa. Le due temperature di 27 e 25 °C hanno lo stesso riferimento di ciclo, a 7.828 s dall'avvio. Il primo riscontro completo cade tra 20,00 e 20,10 s dopo il primo comando e tra 12,86 e 12,96 s dopo il secondo. Nessun campionamento forzato.
+
+La [parità sul listener e la chiusura del GET](evidence/eth06/ram05-v1/closure.json) sono due autorizzazioni distinte. I quattro censimenti senza client restituiscono le stesse identità, gli stessi socket e 66 descrittori. Le chiamate shell, C, C e shell durano 2,411, 1,423, 0,990 e 3,095 s sul PC. Sono tempi di risposta comprensivi del trasporto. Il confronto non attribuisce al NAS un risparmio di CPU di pari durata.
+
+Nel GET la negoziazione porta i conteggi da 28/19/19 a 29/19/20. Il primo controllo dopo la chiusura del client ritrova 29/19/20 con le stesse identità e gli stessi socket. Il controllo della libreria termina 1,173 s prima del trasferimento e il successivo censimento inizia 23,473 ms dopo il marcatore finale. Due campioni salute e cinque IRQ ricadono nel trasferimento. Sull'intera finestra sono sei e ventuno, incluse entrambe le letture finali. Dal primo canale trascorrono 19,577 s fino a fine lavoro e 20,102 s fino all'arresto degli invii. I canali si chiudono e la pulizia è verificata.
+
+Il [piano](evidence/eth06/ram05-v1/plan.json) e la [previsione per le otto fasi](evidence/eth06/ram05-v1/forecast.json) sono stati [associati alla sessione](evidence/eth06/ram05-v1/binding.json) prima della prova. Gli [scarti descrittivi](evidence/eth06/ram05-v1/ram05.json) usano il centro della griglia congelata e il tempo da begin alla settima consegna. Per il GET completo il marcatore finale arriva 14 µs dopo.
+
+| Grandezza | Modello P50 | Osservazione |
+|---|---:|---:|
+| Velocità (MiB/s) | 9,145 | 10,359 |
+| Prima consegna (s) | 0,880 | 1,275 |
+| Intervallo 4→5 (s) | 0,844 | 1,408 |
+| Intervallo massimo (s) | 0,910 | 1,623 |
+| MiB consegnati a 4 s | 32 | 32 |
+
+Il trasferimento finisce 621 ms prima della mediana prevista, ma l'intervallo più lungo, fra seconda e terza consegna, supera la previsione di 713 ms. Il NAS registra 272 ritrasmissioni per 393.856 byte, senza DSACK o RTO. Il PC conta 1.267 segmenti fuori ordine. Al bordo restano 180 byte in attesa di riscontro. La sola osservazione non individua la causa. I 199 tick del worker e i 386 tick occupati su 475 sono riferiti a intervalli più ampi del trasferimento.
+
+La nuova comparativa in standby conserverà le richieste dashboard, le soglie A/A e le stesse condizioni per stock, direct, socket e combinazione. Il profilo richiede una qualifica dedicata prima delle misure. Le precedenti serie in rotazione rimangono separate. [Manifesto del lotto](evidence/eth06/ram05-v1/manifest.json) e [impronte](evidence/eth06/ram05-v1/SHA256SUMS.txt) consentono il riscontro degli allegati.
+
 **Ordine delle modifiche SYS-01.** La [selezione su nove avvii di QK-01](evidence/eth06/resume-v2/selection.json) privilegia il web autonomo. A parità di cicli, la variante riduce da 36 a 30 le creazioni per controllo LAN/TLS. La stima su 300 s è di 648, 660 e 648 creazioni evitate nelle tre fasi. La [doppia composizione offline](evidence/eth06/resume-v2/web-image.json) conserva i nove file storage e cambia soltanto la libreria web. Il ritorno usa l'immagine originale verificata. La prova non misura risparmio CPU sul NAS. I sensori restano separati e subordinati a continuità del PIC, freschezza dei dati e ripiego sicuro.
 
 La [prova di recupero in QEMU ARM926](evidence/eth06/resume-v2/web-rescue.json) ha eseguito i due percorsi e08 → web → e08 e web → e08 → web su supporti virtuali distinti. Sei avvii di soccorso senza rete, quattro riletture di p1, contenuto di p2 e GPT invariati, digest integrale del disco ripristinato in entrambi i versi. Due chiavi errate e quattro tentativi con p2 montata sono stati respinti. SWUpdate prepara su una copia separata. Il soccorso riceve il pacchetto già predisposto sul disco di prova. Rimangono da verificare la continuità sullo stesso supporto e l'avvio dei servizi della variante.

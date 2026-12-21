@@ -1,0 +1,21 @@
+{
+  "attachments": {
+    "binding.json": "8fb3e455b6f765b53ea0c266713fbce7f10c75131823cd40a1d5fea5a1c5a70d",
+    "closure.json": "2c817c2f4cf1d7124af9367d0b7809538ce2a3ca51259ed42930f39bc94e4676",
+    "examine03.json": "b95d3fa67faedfe7e123e69846b7353e3bb2ed22c74242e1e5910600eef21f28",
+    "forecast.json": "4d4fd6ab52db161b653e8f89f4b8d025115fad642c6d722416dab0fd8972686e",
+    "plan.json": "4df524d0ebd298c2b2ea4318c2fd3240932d3ad754fe4110a74875d4708bec61",
+    "ram05.json": "22f6bc31d41639fb4ce9cca529f91e3edb1a5b24b61e1adc23019f84bb86532c"
+  },
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01 run python3 -B -m eth06.observer.census.ram05 ../../../wiki/docs/testing/evidence/eth06/ram05-v1"
+  ],
+  "scope": "Single successful diagnostic GET after no-client parity, running disks, benchmark dashboard disabled. Retransmissions exclude scoring. No fit.",
+  "sources": {
+    "instrument_commit": "05be910a176c0812a9e6d8090bcf8c8b76f82253",
+    "parity_fresh_sha256": "3f266395133c8f60c33e77cdb6d8a6215951868099933b71d047264ac466e0f7",
+    "standby_refusal_sha256": "e9ce669ebf5b2dcac986ae4b8e39f127493798d573c968d009d236010e9b26e7"
+  },
+  "topic": "eth06",
+  "version": "ram05-v1"
+}

@@ -1,0 +1,197 @@
+{
+  "preflight": {
+    "authorized_by": "649793412f3fd9c2fa1969d6113663926d1783b7d973ff7b0d8cb88e9a82a3ea",
+    "channel_close_ns": 9250958338,
+    "cleanup": "verified",
+    "control_ns": {
+      "end": 9255484696,
+      "halt": 12080831118,
+      "ready": 1059144220,
+      "start": 1092661417
+    },
+    "coverage": {
+      "health": {
+        "max_reply_gap_ns": 4058024686,
+        "outstanding_overlap_ns": 150354017,
+        "post_sample": true,
+        "samples": 4,
+        "silence_limit_ns": 9000000000,
+        "tail_ns": 0
+      },
+      "irq": {
+        "max_reply_gap_ns": 1002102524,
+        "outstanding_overlap_ns": 400848688,
+        "post_sample": true,
+        "samples": 13,
+        "silence_limit_ns": 3000000000,
+        "tail_ns": 0
+      }
+    },
+    "files": 25,
+    "fit_allowed": false,
+    "freeze": "c77e258d360da6d38e5e6b9127ef6dfc74002deba4d6b89ffffc0627f1c70cf6",
+    "instrument": "c7e19c5876bf20e79473a7b728847261b041c0ff3126ea80290aebec247f6185",
+    "limits_ns": {
+      "deadline": 25000000000
+    },
+    "manifest": "740f4bfda24739fd66bb089e4db7eb7df6607cba3c44f41209bf50d904bfaf50",
+    "origin": "first guard peer, PC monotonic",
+    "parity": {
+      "calls": [
+        "shell-1",
+        "helper-1",
+        "helper-2",
+        "shell-2"
+      ],
+      "durations_ns": [
+        2411246664,
+        1423178168,
+        990459861,
+        3094500921
+      ],
+      "fd_totals": [
+        66,
+        66,
+        66,
+        66
+      ],
+      "stock_admitted": false,
+      "verdict": "same_members_and_descriptors"
+    },
+    "postflight": "verified",
+    "rpc_ns": [
+      [
+        1327039206,
+        3737950866
+      ],
+      [
+        3738402591,
+        5161403897
+      ],
+      [
+        5161659560,
+        6151971679
+      ],
+      [
+        6152190761,
+        9246520661
+      ]
+    ],
+    "timing_eligible": false
+  },
+  "stock": {
+    "authorized_by": "9115bf4c0f79d363508ae131639fb098e9a590d380f9a646b1796a1cc6110ccc",
+    "budget": {
+      "assumed_post_reserve_ns": 7700000000,
+      "census_startup_from_parity_ns": 234220668,
+      "first_idle_review_ceiling_ns": 21000000000,
+      "hard_deadline_ns": 25000000000,
+      "helper_max_parity_rpc_ns": 1423178168,
+      "projected_end_ns": 20801232103,
+      "scope": "one-idle sensitivity, not physical runtime evidence",
+      "within_illustrative_budget": true,
+      "within_indicative_reserve": false
+    },
+    "channel_close_ns": 19573829661,
+    "cleanup": "verified",
+    "control_ns": {
+      "end": 19577006925,
+      "halt": 20102480295,
+      "ready": 1058855364,
+      "start": 1205818845
+    },
+    "coverage": {
+      "health": {
+        "max_reply_gap_ns": 4010076593,
+        "outstanding_overlap_ns": 250532830,
+        "post_sample": true,
+        "samples": 6,
+        "silence_limit_ns": 9000000000,
+        "tail_ns": 0
+      },
+      "irq": {
+        "max_reply_gap_ns": 1004984872,
+        "outstanding_overlap_ns": 902048367,
+        "post_sample": true,
+        "samples": 21,
+        "silence_limit_ns": 3000000000,
+        "tail_ns": 0
+      }
+    },
+    "fd": {
+      "attempts": 1,
+      "baseline": [
+        29,
+        19,
+        20
+      ],
+      "cold": [
+        28,
+        19,
+        19
+      ],
+      "fd_classes": null,
+      "fit_allowed": false,
+      "release": [
+        29,
+        19,
+        20
+      ],
+      "same_identities_and_sockets": true,
+      "timing_eligible": false
+    },
+    "files": 34,
+    "fit_allowed": false,
+    "freeze": "8c12fe52e8b8cfcf8864f01cb731bae780b9d75d2914f6d5bf084c3c8f01faae",
+    "get_ns": [
+      11744293398,
+      16474358538
+    ],
+    "inside": {
+      "health": 2,
+      "irq": 5
+    },
+    "instrument": "c7e19c5876bf20e79473a7b728847261b041c0ff3126ea80290aebec247f6185",
+    "limits_ns": {
+      "deadline": 25000000000
+    },
+    "manifest": "29e9ab858668dc8a1d4e9ace34069a9f761cca13e8723d685ba6ceee7a43e009",
+    "origin": "first guard peer, PC monotonic",
+    "postflight": "verified",
+    "rpc_ns": [
+      [
+        1453007550,
+        2674751935
+      ],
+      [
+        5738694142,
+        7589930511
+      ],
+      [
+        8641116444,
+        9780872008
+      ],
+      [
+        9781177911,
+        10571109220
+      ],
+      [
+        16497831147,
+        17734949994
+      ],
+      [
+        18297781691,
+        19543476079
+      ]
+    ],
+    "rpc_order": [
+      "cold",
+      "base",
+      "active",
+      "mapping",
+      "after",
+      "idle"
+    ],
+    "timing_eligible": false
+  }
+}
