@@ -2,7 +2,7 @@
 
 **Il confronto è aperto.** Il controllo Samba resta variabile anche senza ritrasmissioni. La configurazione di servizio rimane H3 con S1 sulla [candidata 1.91](https://github.com/LoreXaI/Revival-OS/commit/8caabe228351774008f58f93c66f67821f08e9f4). Per decidere su direct e socket serve un riferimento ripetibile. La sonda di laboratorio ETH-T0 resta separata.
 
-[Copertura F0–F6](eth06-coverage.md) · [Collaudi](index.md) · [Decisioni MEM-03](mem03-close.md) · [Simulazione QK-01](qk01.md) · [Sorgenti e test](https://github.com/LoreXaI/Revival-OS/tree/cb7e6f4eb6dbe230af7bce26651d4a4d72a6c8a2/tools/kirkwood-sim/qk01/eth06)
+[Copertura F0–F6](eth06-coverage.md) · [Collaudi](index.md) · [Decisioni MEM-03](mem03-close.md) · [Simulazione QK-01](qk01.md) · [Sorgenti e test](https://github.com/LoreXaI/Revival-OS/tree/147e2d75ebc2dff3790d688c4765e163421eeb6f/tools/kirkwood-sim/qk01/eth06)
 
 ## La dashboard spiega la pausa fra quarta e quinta consegna?
 
@@ -236,7 +236,7 @@ Prima della misura fisica occorrono compilazione ARM, regressioni, verifica del 
 
 Il [modello a due porte](evidence/eth06/v1/ports.json) esplora 78 scenari sintetici. Il [confronto di segmentazione](evidence/eth06/v1/segmentation.json) usa scritture da 64 KiB a 4 e 8 MiB/s. Simula gruppi fino a 8 o 32 segmenti e uno scenario lineare nello stack. Le scritture applicative non delimitano gli SKB reali. Con un MSS ipotetico di 1.448 byte, 64 KiB generano 46 segmenti. La sensibilità ai costi aggiuntivi è calcolata dopo il drenaggio, senza retroazione TCP.
 
-Le stime sintetiche non includono il prezzo reale di mapping, rilascio o segmentazione. Il modulo `txcost` conserva separatamente i costi incrementali e lascia ignoto il totale se manca un costo necessario. I [controlli storici](evidence/eth06/v1/archive.json) già aperti sono esclusi dalla riserva. Per la verifica prospettica si riserva una sessione indipendente prima di leggerla. Se manca GE1 la verifica riguarda solo GE0.
+Le stime sintetiche non includono il prezzo reale di mapping, rilascio o segmentazione. Il modulo `txcost` conserva separatamente i costi incrementali e lascia ignoto il totale se manca un costo necessario. I [controlli storici](evidence/eth06/v1/archive.json) già aperti sono esclusi dalla riserva. La [prima verifica prospettica](#verifica-della-previsione) riguarda solo GE0 e usa una sessione riservata sullo stesso avvio. Per GE1 occorrerà una nuova riserva.
 
 [Manifesto e riproduzione](evidence/eth06/v1/manifest.json) · [Impronte SHA-256](evidence/eth06/v1/SHA256SUMS.txt)
 

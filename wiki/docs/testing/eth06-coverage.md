@@ -18,6 +18,14 @@
 
 A ogni lotto chiuso si aggiorna la riga interessata con esito, fonte e prossimo passo. Un esito chiuso vale per il perimetro indicato. Un risultato negativo o inconclusivo conserva la misura e il criterio per riaprirlo. Alla chiusura ogni domanda deve avere un verdetto motivato, anche quando una misura è indisponibile. Il registro operativo separato conserva identità del banco, ID di sessione, digest e interruzioni.
 
+## Prossime decisioni
+
+La [fotografia della revisione 4](evidence/eth06/scope-v1/coverage.json) distingue 38 obiettivi. Tre sono coperti nel perimetro misurato (F1.1, F1.3, F3.1), uno ha un esito negativo documentato (F2.SEG), 19 sono in corso, 12 in attesa e tre bloccati (F3.6, F3.8b, F4.1). F3.1 riutilizza le prove F1. Questi conteggi riguardano obiettivi, non campioni indipendenti. [Provenienza](evidence/eth06/scope-v1/manifest.json) · [Impronte](evidence/eth06/scope-v1/SHA256SUMS.txt)
+
+1. **Samba e servizi.** Isolare il costo dei processi brevi e delle guardie in finestre di quiete e di trasferimento con ordine invertito. Avviare il confronto fra patch solo dopo sei coppie stock ripetibili. In parallelo preparare le letture NFS, HTTP e HTTPS su dati sintetici, distinguendo RAM, cache dei file e attività dei dischi.
+2. **Driver e simulatore.** Qualificare ETH-T0 offline prima di un turno fisico. Su GE0 confrontare uno e due flussi sia a parità di banda per socket sia a parità di banda totale. In QK-TCP variare solo la finestra annunciata e verificare se si sposta il taglio a 65.535 B. Riservare nuovi dati alla verifica dei costi CPU e IRQ.
+3. **GE1 e candidata.** Verificare prima l'isolamento e il ritorno alla configurazione iniziale. La seconda porta può restare scollegata durante le prove indipendenti. Ogni modifica candidata richiede un beneficio misurato e regressioni superate nel proprio dominio.
+
 ## F0 · Riferimento Samba
 
 | ID | Responsabili | Stato e prova | Prossimo riscontro |
@@ -41,7 +49,7 @@ L'estensione TX appartiene a F2. L'analisi di RX, NAPI e dei due percorsi simult
 | ID | Perimetro | Stato e prova | Prossimo riscontro |
 |---|---|---|---|
 | F2.SEG | A1, B | [Controprova TSO/GSO](eth06.md#controprova-fisica-su-ge0-verso-ryzen) chiusa. Deriva CPU 18,92% a domanda costante e arresto IRQ a domanda libera. Ripristino verificato. | Nessun nuovo tentativo a soglia modificata. Approfondire la distribuzione degli eventi in F2. |
-| F2.1 | Costo della sonda | Sonda v4 applicabile e reversibile su H3. Verifiche host di TX, reclaim e decodifica superate. | Clock, wrap, campioni persi, ARM, fixture C, Orion e NETPOLL. Confrontare H3, sonda spenta e sonda accesa. Se altera le graduatorie limitare l'interpretazione. |
+| F2.1 | Costo della sonda | Sonda v4 applicabile e reversibile su H3. Verifiche host di TX, reclaim e decodifica superate. | Verificare clock, wrap, campioni persi, ARM, NETPOLL e QEMU. Ripetere i controlli C e Orion sulla build finale. Confrontare H3, sonda spenta e sonda accesa. Se altera le graduatorie limitare l'interpretazione. |
 | F2.2 | Produzione TX | [Geometria osservata](eth06.md#perche-possono-aumentare-gli-interrupt) a livello di porta. | Contare ingresso SKB, ramo attraversato, segmenti TSO, descrittori e trame. Distinguere lavoro a monte e nel driver. |
 | F2.3 | Completamenti e IRQ | La richiesta a fine SKB interviene anche nel rilascio del buffer. Il replay host distingue le cause, incluse quelle simultanee. Sul silicio rimangono da attribuire. | Distinguere TX, TX_END, RX, link e combinazioni. Misurare recuperi per poll, riarmi, lock, occupazione, stop e ripresa delle code. |
 | F2.4 | DMA e memoria | [Costi unitari aperti](eth06.md#dalle-operazioni-ai-costi). | Separare map e unmap per tipo, lunghezza e allineamento, copie, linearizzazioni ed errori. Verificare la pulizia dopo errori solo offline. |
@@ -54,17 +62,17 @@ B1 e B2 qualificano i percorsi disponibili. B3 segue integrità, salute, manuten
 
 | ID | Percorso | Stato e prova | Prossimo riscontro |
 |---|---|---|---|
-| F3.1 | TCP sintetico | Riferimento a un flusso acquisito in F1. | Estendere a più flussi senza duplicare i dati di F1. |
-| F3.2a | HTTP | Aperto. | GET e PUT se disponibili, isolando solo dati sintetici. |
-| F3.2b | HTTPS | Aperto. | GET e PUT se disponibili. Registrare TLS e cifrario effettivi, incluso ChaCha20 dove supportato. |
-| F3.3 | NFS | Servizio in lettura e scrittura. Mount NFSv3 TCP sotto autofs identificato. Dati sintetici da predisporre. | Lettura e scrittura isolate, ritmo controllato e libero, poi concorrenza. |
+| F3.1 | TCP sintetico | Riferimenti a uno e due flussi acquisiti in F1. | Riutilizzare le stesse finestre per confrontare i protocolli a pari domanda. |
+| F3.2a | HTTP | Listener web rilevato, trasporto e metodi da attestare. | GET e PUT se disponibili, isolando solo dati sintetici. |
+| F3.2b | HTTPS | TLS e metodi da attestare. | GET e PUT se disponibili. Registrare TLS e cifrario effettivi, incluso ChaCha20 dove supportato. |
+| F3.3 | NFS | Servizio in lettura e scrittura. Mount NFSv3 TCP sotto autofs identificato. Piano sintetico pronto offline. | Lettura e scrittura isolate, ritmo controllato e libero, poi concorrenza. |
 | F3.4 | SMB cifrato | GET diagnostico disponibile. | GET e PUT, firma, provider e continuità del socket. Separare diagnosi e prestazione a sonde spente. |
 | F3.5 | SMB senza cifratura | Condizionato all'isolamento. | Solo dati sintetici e listener separato consentito. Conservare la protezione del servizio ordinario. |
-| F3.6 | SFTP | [Precedenti RC25](performance.md) su profili distinti. | Verificare disponibilità e cifrario, poi entrambi i versi. |
-| F3.7 | DLNA | Aperto. | Riproduzione, pause e interazione con copie verificate. |
+| F3.6 | SFTP | [Precedenti RC25](performance.md) su profili distinti. | Bloccato. Servizio dati assente nel profilo osservato. Verificare un ambiente isolato distinto dalla gestione SSH. |
+| F3.7 | DLNA | Demone atteso assente nel profilo osservato. | Riproduzione, pause e interazione con copie verificate. |
 | F3.8a | rTorrent | [Precedenti di recheck e hashing](performance.md). | Peer locali controllati, distinguere connessioni, trasferimenti, hash e recheck. |
-| F3.8b | aMule | Prova r5 aperta. | Peer locali controllati, misurare hashing, trasferimenti e impatto sugli altri servizi. |
-| F3.9 | Storage | Prime misure TCP e SMB in RAM. | Confrontare RAM e RAID1 inattivo con settori MD e membri, distinguendo accettazione, persistenza e drenaggio. |
+| F3.8b | aMule | Bloccato. Demone assente nel profilo osservato. | Peer locali controllati, misurare hashing, trasferimenti e impatto sugli altri servizi. |
+| F3.9 | Storage | Prime misure TCP e SMB in RAM. Due file sintetici da 96 MiB verificati offline. | Confrontare RAM e RAID1 inattivo con settori MD e membri, distinguendo accettazione, persistenza e drenaggio. |
 | F3.10 | Manutenzione | Aperto. | Ripetere solo i casi discriminanti durante un check sano programmato o concordato. Niente ricostruzioni forzate. |
 
 ### Decisioni separate per Samba
