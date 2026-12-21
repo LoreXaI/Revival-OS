@@ -1,12 +1,12 @@
 # SYS-01 · Consegna dei campioni e protezione storage
 
-**Aggiornamento del 21 dicembre 2026.** La [revisione operativa](#revisione-operativa-della-policy) supera il collaudo di laboratorio. La base è 1.91 r5 `cf20505`. La prima revisione [5585262](https://github.com/LoreXaI/Revival-OS/commit/55852628240498bb089bc457690c47de76a49423) rimane documentata per rendere verificabile la differenza. Sul NAS non è stata dimostrata una perdita delle protezioni. Servono ancora prove sul dispositivo coordinate da B.
+**Aggiornamento del 21 dicembre 2026.** La [revisione operativa](#revisione-operativa-della-policy) supera il collaudo di laboratorio e la [verifica sul NAS](#verifica-sul-nas). La base è 1.91 r5 `cf20505`. La prima revisione [5585262](https://github.com/LoreXaI/Revival-OS/commit/55852628240498bb089bc457690c47de76a49423) rimane documentata per rendere verificabile la differenza. Sul NAS non è stata dimostrata una perdita delle protezioni.
 
 Nella base, due chiamate con esito zero potevano indicare una valutazione eseguita oppure un lock indisponibile. La [ricerca sulla sincronizzazione](https://github.com/LoreXaI/Revival-OS/blob/004e57e/wiki/docs/testing/sys-01.md) resta separata. Il produttore unico e le ottimizzazioni dei servizi non fanno parte di questa correzione.
 
 ## Revisione operativa della policy
 
-**Proposta per la qualifica fisica separata.** La revisione [e08fad1](https://github.com/LoreXaI/Revival-OS/commit/e08fad155df79cfed2047ac12942c120c614b9e2) sostituisce la prima build funzionale per i prossimi test. Mantiene i servizi, Samba e i parametri termici della base. Include solo la correzione funzionale dello storage. L'immagine installata sul NAS resta il riferimento di ritorno.
+**Correzione funzionale verificata.** La revisione [e08fad1](https://github.com/LoreXaI/Revival-OS/commit/e08fad155df79cfed2047ac12942c120c614b9e2) è stata installata sul TS-419P+. Mantiene i servizi, Samba e i parametri termici della base. Include solo la correzione funzionale dello storage. La p1 precedente con SHA-256 iniziale `6a9f0aad` resta il riferimento di ritorno.
 
 ### Cosa succede se l'operatore disarma mentre si valuta un allarme?
 
@@ -65,7 +65,11 @@ Su host, 12 casi con ASan e UBSan includono arresto del proprietario, sostituzio
 
 Il giornale è volatile e limitato a 32 richieste. La garanzia riguarda le generazioni ammesse nello stesso avvio. Un campionamento impedito, un errore prima dell'ammissione, una coda piena o la perdita della RAM richiedono un riscontro distinto. I file sono sostituiti singolarmente. La ricevuta arriva dopo le pubblicazioni richieste. Una notifica esterna inviata dopo la ricevuta non dispone di conferma di consegna.
 
-Per la qualifica fisica restano da verificare le transizioni reali, la ripresa dopo contesa, le notifiche e il comportamento delle applicazioni. Il turno fisico richiede un piano coordinato con B. Nessun incentivo termico o spegnimento reale è previsto da queste fixture.
+## Verifica sul NAS
+
+B ha installato la sola correzione funzionale sulla base H3 con Samba S1. Dopo il riavvio ordinario ha verificato l’intera p1 `f84e7320`, i nove file modificati, l’identità del kernel e della GPT, l’avvio dei servizi e il RAID1 integro a riposo. Il montaggio automatico NFS sul client è tornato in attesa. La [lettura successiva all’avvio](evidence/sys-01-functional/h3-v1/postflight.json) riporta una generazione corrente, configurazione concorde, due dischi e nessuna richiesta pendente o eccedente la coda. La pubblicazione aveva 18 s, gli attributi SMART 51 s su entrambi i dischi in rotazione, il controllo termico 2 s e il PIC 3 s. [Manifesto del turno](evidence/sys-01-functional/h3-v1/manifest.json) e [impronte](evidence/sys-01-functional/h3-v1/SHA256SUMS.txt).
+
+La verifica fisica copre l’aggiornamento e lo stato ordinario in un istante. Le prove con contesa forzata, allarmi sintetici, autorizzazione finale e ripristino della p1 riguardano il laboratorio. Nessun guasto è stato indotto sul NAS. Per valutare il costo serviranno una baseline a riposo e una sotto carico a servizi invariati. La verifica di correttezza conserva valore indipendentemente da quel confronto.
 
 **Guardiano del banco nella prima revisione.** In parallelo B ha verificato 12 esiti locali di guasto e funzionamento e due serie da 9 casi sul trasporto simulato. Ogni serie ha ammesso due finestre e respinto le altre sette. L'equivalenza su SSH, la rimozione dei processi remoti e il profilo reale restano da qualificare. Le misure prestazionali ETH-06 restano sospese.
 

@@ -1,0 +1,51 @@
+{
+  "automation_restored": true,
+  "cache": {
+    "capacity_rc": 0,
+    "current": true,
+    "disks": 2,
+    "evaluation_age_s": 15,
+    "expired": false,
+    "gate_age_s": 15,
+    "mode": "normal",
+    "overflow": false,
+    "passive": true,
+    "pending": false,
+    "pic": {
+      "cached_pic_age_s": 3,
+      "cached_pic_read": "sampled",
+      "checkpoint_processes": 1,
+      "lcd_stage": "ready",
+      "pic_watch_processes_seen": 1,
+      "runtime_chassis_mode": "adaptive"
+    },
+    "policy_match": true,
+    "sampled_age_s": 17,
+    "storage": {
+      "power": "spinning",
+      "publication_age_s": 18,
+      "publication_fresh": true,
+      "smart_attribute_ages_s": [
+        51,
+        51
+      ],
+      "smart_attributes_fresh": true
+    },
+    "thermal_age_s": 2,
+    "thermal_sensor": "ok"
+  },
+  "candidate": "e08fad155df79cfed2047ac12942c120c614b9e2",
+  "capacity": {
+    "minimum_p2_kib": 163704,
+    "p2_free_kib": 176380
+  },
+  "fit_allowed": false,
+  "p1_sha256": "f84e7320300dc3f706383d9da3c0f14327514caa1ff747437447821bc6e63794",
+  "payload_files": 9,
+  "performance": false,
+  "physical_rollback_executed": false,
+  "raid": "[UU] idle",
+  "result": "pass",
+  "samba": "S1",
+  "scope": "ordinary update and one passive postflight on the same new boot"
+}

@@ -1,0 +1,17 @@
+{
+  "attachments": {
+    "postflight.json": "219927a14537de2091eeed6a54669244bc7ed9ac336ecc3b708ddd134e1a662a"
+  },
+  "reproduce": [
+    "sha256sum -c SHA256SUMS.txt"
+  ],
+  "scope": "Passive snapshot only. No fault injection, benchmark or rollback on physical hardware.",
+  "sources": {
+    "boot": "10f49e799516a4dacf8f42fc63be9bce8a12d95c52b3826da9c677b6f307d222",
+    "projection": "a274354ffef042222ddc05ec52da026f7c95c48ccd40c4ee6ad636e36ba05213",
+    "protection": "09df96ea9f1a4304470eca893887d6ff0dc701afc0be252c010703a52a1a58d2",
+    "terminal_manifest": "8d392b610a81b29b3000b343b296594787a97800cdfa71548905071cb77d5cc4"
+  },
+  "topic": "sys-01-functional",
+  "version": "h3-v1"
+}
