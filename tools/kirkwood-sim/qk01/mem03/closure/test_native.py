@@ -111,3 +111,40 @@ class Reader(unittest.TestCase):
         samples[0]["reader"]["kind"] = "selftest"
         with self.assertRaises(ValueError):
             reduce_series(samples, 5)
+
+
+class PhysicalReplay(unittest.TestCase):
+    def test_native_p_01(self):
+        import json
+        import gzip
+        from .native_reader import reduce_series
+
+        base = native.ROOT.parent / "mem03-close"
+        self.assertEqual(native_plan.plan(), json.loads((base / "v1/native-plan.json").read_bytes()))
+        data = base / "native-v1"
+        controls = json.loads((data / "controls.json").read_bytes())
+        self.assertEqual([x["id"] for x in controls],
+                         ["cpu-checkp", "cpu-badp", "dma0-checkp", "dma0-badp"])
+        for seq, row in enumerate(controls, 1):
+            x = row["xor"]
+            self.assertEqual(x["seq"], seq)
+            self.assertTrue(x["verified"] and not x["held"] and not x["error"])
+            self.assertEqual(x["mode"] + "-" + x["op"], row["id"])
+            self.assertEqual((x["checked"], x["scanned_B"]), (2048, 8388608))
+            bad = 768 if seq % 2 == 0 else 0
+            self.assertEqual((x["bad_reqs"], x["bad_bytes"]), (bad, bad))
+            self.assertEqual(x["callbacks"], 2048 if seq > 2 else 0)
+        series = json.loads(gzip.decompress((data / "reader.json.gz").read_bytes()))
+        self.assertEqual(series["first_seq"], 5)
+        report = reduce_series(**series)
+        # Match the canonical string keys of the signed-off report.
+        replay = json.loads(json.dumps(report, allow_nan=False))
+        self.assertEqual(replay, json.loads((data / "result.json").read_bytes()))
+        self.assertFalse(report["screen_passed"] or report["promotion"] or report["fit_allowed"])
+        self.assertEqual([p["issues"] for p in report["pairs"]], [["progress", "parity"]]*4)
+        self.assertAlmostEqual(report["median_pct"], -21.076631701631705)
+        for row in report["rows"]:
+            count = 2048 if row["arm"] == "dma0_qd1" else 0
+            self.assertEqual(row["irq25_26"], [count, 0])
+            self.assertEqual(row["pending"], count)
+            self.assertEqual(row["writer_voluntary"], count)

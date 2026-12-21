@@ -1,6 +1,6 @@
 # MEM-03 · Quali modifiche entrano nella 1.91?
 
-**Nessuna in questo turno.** La candidata resta a [8caabe2](https://github.com/LoreXaI/Revival-OS/commit/8caabe228351774008f58f93c66f67821f08e9f4). Sul TS-419P+ il controllo Samba è troppo variabile anche senza ritrasmissioni. La seconda richiesta DMA accelera la parità da 256 KiB ma il lavoro aggiuntivo del lettore resta sotto il 5% concordato. La verifica di parità 0011 non cambia il percorso effettivo della r5.
+**Nessuna in questo turno.** La candidata resta a [8caabe2](https://github.com/LoreXaI/Revival-OS/commit/8caabe228351774008f58f93c66f67821f08e9f4). Sul TS-419P+ il controllo Samba è troppo variabile anche senza ritrasmissioni. La seconda richiesta DMA accelera la parità da 256 KiB ma il lavoro aggiuntivo del lettore resta sotto il 5% concordato. Nel [confronto con XOR nativo](#esito-fisico-del-confronto-nativo-a-4-kib) a 4 KiB, DMA QD1 riduce del 21,08% il lavoro del lettore. La verifica di parità 0011 non cambia il percorso effettivo della r5.
 
 [Collaudi](index.md) · [QK-01 e turni precedenti](qk01.md#mem-03-quanto-lavoro-recuperano-i-servizi) · [Protocollo congelato](evidence/mem03-close/v1/protocol-v1.json) · [Base, impronte e patch](evidence/mem03-close/v1/base.json)
 
@@ -130,7 +130,7 @@ Il [pronostico](evidence/mem03-close/v1/prior.json) usa un quanto fisso di 500 �
 
 ## Decisione separata su Async TX DMA
 
-**La candidata conserva `CONFIG_ASYNC_TX_DMA=n` in attesa di un confronto nativo.** Su H3 il motore Marvell è disponibile. La build separata dei moduli RAID rende disponibile RAID456 anche quando la configurazione di base lo esclude. Nel modulo Async TX della root verificata la ricerca senza dipendenza restituisce un canale nullo. MD inizia il controllo P senza dipendenza. Il ripiego sincrono usa `xor_blocks()`. Il RAID1 presente sul banco non calcola la parità P.
+**La candidata conserva `CONFIG_ASYNC_TX_DMA=n` dopo il [confronto nativo](#esito-fisico-del-confronto-nativo-a-4-kib).** Su H3 il motore Marvell è disponibile. La build separata dei moduli RAID rende disponibile RAID456 anche quando la configurazione di base lo esclude. Nel modulo Async TX della root verificata la ricerca senza dipendenza restituisce un canale nullo. MD inizia il controllo P senza dipendenza. Il ripiego sincrono usa `xor_blocks()`. Il RAID1 presente sul banco non calcola la parità P.
 
 Il riferimento progettuale è Linux 6.12.119. In [raid5.c](https://github.com/gregkh/linux/blob/v6.12.119/drivers/md/raid5.c#L2241-L2250) MD chiede la verifica. [mv_xor.c](https://github.com/gregkh/linux/blob/v6.12.119/drivers/dma/mv_xor.c) offre XOR e copia, senza verifica XOR nativa. Con un canale ammesso, nel [ripiego della verifica P](https://github.com/gregkh/linux/blob/v6.12.119/crypto/async_tx/async_xor.c#L376-L381) l'operazione può quindi passare all'acceleratore, seguita da `async_tx_quiesce()` e scansione CPU del risultato. [dma_sync_wait()](https://github.com/gregkh/linux/blob/v6.12.119/drivers/dma/dmaengine.c#L526-L545) può consumare CPU durante l'attesa. Il tempo disponibile per un lettore dipende da quanto rimane da attendere e da come termina l'operazione. Le altre operazioni MD possono seguire percorsi diversi.
 
@@ -169,11 +169,42 @@ Esempio ipotetico con routine nativa 1,5 volte più veloce dello scalare, 10% de
 La sonda diretta può sospendere il chiamante. Nel check MD l'estremo di polling completo è pertinente per il lavoro ancora pendente all'ingresso in attesa. La frazione reale resta ignota. Nelle 1.296 combinazioni, 432 per quota, il guadagno mediano raggiunge il 5% in 106, 58 e 18 casi rispettivamente. La griglia esplora velocità native da 1× a 16×, quote CPU del 10 e 40%, pressione da 0 a 50%, scansioni da 0 a 10 µs e ripristini da 0 a 16 µs. Gli zeri sono controlli ideali. I conteggi dipendono dalla griglia e non sono probabilità di successo. Il risultato cambia segno anche mantenendo fissa la velocità nativa. Questo basta per richiedere la prova appaiata prima di intervenire sul firmware.
 
 
-### Matrice fisica ridotta per un turno futuro
+### Esito fisico del confronto nativo a 4 KiB
 
-Il [piano proposto](evidence/mem03-close/v1/native-plan.json) è privo di autorizzazione operativa. Nessuna transizione aggiuntiva è compresa nella chiusura di MEM-03.
+**Mantenere Async TX DMA disabilitato sulla r5.** Nello stesso avvio X0D il kernel ha selezionato `arm4regs`. Il lettore completa meno lavoro con DMA0 QD1 in tutte le coppie. La differenza mediana appaiata è **−21,08%** a fronte del +5% richiesto. Anche il tempo di parità supera il limite del +10% in ogni coppia. Il p95 rimane entro il margine. Questo confronto sostituisce il riferimento scalare per la decisione sul check P a 4 KiB. La generazione di parità in scrittura, la ricostruzione in modalità degradata e il calcolo P+Q richiedono evidenze proprie.
 
-La [sonda X0D e le prove riproducibili](https://github.com/LoreXaI/Revival-OS/tree/78c164543291c533e4d3a19eb9c4cd2d73cb9037/tools/kirkwood-sim/qk01/mem03/closure/native-probe) e il [lettore con riduttore](https://github.com/LoreXaI/Revival-OS/blob/78c164543291c533e4d3a19eb9c4cd2d73cb9037/tools/kirkwood-sim/qk01/mem03/closure/native_reader.py) sono pronti per la revisione del prossimo turno. Due build X0D identiche. Il guest ARM926 ha verificato il ramo CPU e rilevato tutte le 768 richieste alterate attese su 2.048 a 4 KiB. L'estratto ARM di arm4regs e la fixture host superano anche callback anticipata, nove guasti simulati e nove ingressi rifiutati. Il DMA fisico con questo lettore resta da misurare.
+Ognuna delle otto prove controlla 2.048 pagine, per 8 MiB di risultato. Le unità del lettore sono blocchi da 128 KiB verificati nei primi 500 ms dall'inizio della parità. I numeri nelle colonne sono sempre CPU → DMA, anche quando si è iniziato con il DMA.
+
+| Ordine | Unità del lettore | Δ lavoro | Durata parità (ms) | Δ p95 (ms) |
+|---|---:|---:|---:|---:|
+| 1 AB | 840 → 701 | −16,55% | 106,02 → 237,67 | −0,015 |
+| 2 BA | 858 → 665 | −22,49% | 121,77 → 237,56 | +0,061 |
+| 3 BA | 889 → 658 | −25,98% | 100,77 → 230,16 | +0,086 |
+| 4 AB | 880 → 707 | −19,66% | 100,70 → 234,33 | +0,009 |
+
+**Costo del percorso completo.** Mediane sui quattro casi per braccio. Ogni fase ha una propria mediana. Il tempo del produttore misura il task, mentre le altre durate includono anche la prelazione.
+
+| Voce | CPU nativa (ms) | DMA QD1 (ms) |
+|---|---:|---:|
+| Ripristino della pagina | 8,18 | 8,08 |
+| Scansione del risultato di tutte le pagine | 17,71 | 22,33 |
+| Corpo completo della parità | 103,39 | 235,94 |
+| Richiesta esterna con preparazione e verifica finale | 106,42 | 241,66 |
+| CPU del produttore | 50,01 | 104,59 |
+
+La chiamata XOR nativa occupa 24,45 ms di tempo trascorso cumulato. Sul ramo DMA si osservano 18,70 ms per il mapping e 5,71 ms per il rilascio, 8.192 associazioni e altrettanti rilasci per finestra. Ogni finestra DMA ha 2.048 callback successive al ritorno di submit, 2.048 IRQ sul primo motore, zero sul secondo e 2.048 cambi di contesto volontari del produttore. I 171,35 ms del drenaggio comprendono attesa, risveglio e interrogazione di stato. I 39,61 ms tra invio e callback si sovrappongono a queste fasi. La sottrazione non isola il costo dello scheduler.
+
+Le mediane del lettore passano da 43 a 40,5 unità nei primi 50 ms, da 869 a 683 a 500 ms e da 1.853 a 1.639,5 a 1 s. Il risultato a 500 ms è persino inferiore al minimo della griglia di sensibilità (−20,91%). La griglia era un limite ideale su una geometria precedente, senza previsione statistica. Conserviamo il dato per valutare i costi per richiesta e il lavoro realmente disponibile dopo il risveglio. Nessun aggiornamento dei coefficienti.
+
+I quattro controlli preliminari, esclusi dal confronto, rilevano zero errori con parità corretta e tutte le 768 richieste alterate previste per entrambi i percorsi. A e B concordano sui dati grezzi. Nessun ulteriore turno MD per questa ipotesi. La sonda usa attesa su completamento e destinazione DMA separata. Il check MD con polling rimane un percorso diverso. Il RAID1 in servizio non è stato usato nella prova.
+
+[Controlli](evidence/mem03-close/native-v1/controls.json) · [Intervalli e contatori anonimi](evidence/mem03-close/native-v1/reader.json.gz) · [Riduzione appaiata](evidence/mem03-close/native-v1/result.json) · [Manifesto](evidence/mem03-close/native-v1/manifest.json) · [SHA-256](evidence/mem03-close/native-v1/SHA256SUMS.txt)
+
+### Protocollo originale e criteri di prosecuzione
+
+Il [piano congelato](evidence/mem03-close/v1/native-plan.json) precede il turno fisico separato X0D. Il primo stadio è completato. Lo stadio di conferma MD resta fuori dal turno.
+
+La [sonda X0D e le prove riproducibili](https://github.com/LoreXaI/Revival-OS/tree/78c164543291c533e4d3a19eb9c4cd2d73cb9037/tools/kirkwood-sim/qk01/mem03/closure/native-probe) e il [lettore con riduttore](https://github.com/LoreXaI/Revival-OS/blob/78c164543291c533e4d3a19eb9c4cd2d73cb9037/tools/kirkwood-sim/qk01/mem03/closure/native_reader.py) sono quelli verificati prima del turno. Due build X0D identiche. Il guest ARM926 ha verificato il ramo CPU e rilevato tutte le 768 richieste alterate attese su 2.048 a 4 KiB. L'estratto ARM di arm4regs e la fixture host superano anche callback anticipata, nove guasti simulati e nove ingressi rifiutati. La prova fisica del lettore è riportata nella tabella precedente.
 
 1. **Confronto diretto.** Otto finestre su X0D in quattro coppie AB, BA, BA, AB. A usa `xor_blocks(2, 4096, P, [D0,D1])` in forma schematica. B calcola lo stesso residuo con DMA0 QD1 da P, D0 e D1 in uscita distinta. Otto slot allineati riusati e 2.048 operazioni da 4 KiB per finestra. Ripristinare gli stessi input prima del riuso. Includere il ripristino e la scansione integrale dei 4 KiB dopo ciascun completamento nella misura. Rendere esplicito il costo dell'uscita distinta. Verificare su entrambi un controllo positivo e un errore deliberato su dati sintetici prima delle finestre.
 2. **Tempi e progresso.** Conservare inizio, fine, mapping, invio, completamento, attesa effettiva del chiamante, rilascio, scansione, CPU del produttore e del sistema, IRQ e memoria. Evitare di sommare segmenti sovrapposti. Il lettore residente deve progredire sullo stesso core con identico carico, priorità e orizzonti. Latenza p95 degli intervalli tra completamenti con almeno 20 campioni nell'orizzonte principale, conteggio unità integre a 500 ms e completamento dell'intero lavoro di parità entro quel confine. Osservare anche i primi 50 ms, la coda e 1 s. Le durate senza separazione fra attesa attiva e sospensione restano tali.

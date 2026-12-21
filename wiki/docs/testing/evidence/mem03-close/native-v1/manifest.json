@@ -1,0 +1,26 @@
+{
+  "attachments": {
+    "controls.json": "c12d9158e1384abbcf0287bbd04cc8d131df989e49610ed40bea2e05c400e662",
+    "reader.json.gz": "dc6edb1a6b63ee10c5952f74b76930b5f19d57c4e7eb1e143ca6a38ee39a2b07",
+    "result.json": "d9a375280b33e1b10b2d3db08e42255f028007e2029bbe96d4e101e4bc071e45"
+  },
+  "clock_origin": "per-row reader start or diagnostic XOR start",
+  "diagnostics": 4,
+  "first_seq": 5,
+  "fit_allowed": false,
+  "physical_pairs": 4,
+  "profile": "X0D",
+  "promotion": false,
+  "reproduce": "gzip -dc reader.json.gz | python3 -B -m mem03.closure.native_reader (from qk01 with the relative attachment path)",
+  "source_kind": "physical",
+  "sources": {
+    "k5_sha256": "471e69f5f8931ed6e508b7ff2e220a9c9b2bce743d703f2909b633cde7dc821a",
+    "plan_sha256": "805314fdfe996d4a3acf56abad909034c04cba5fd9229a14f4ab8d22ac1f8b00",
+    "probe_sha256": "e025f090743207677bef43f0339d952536dbdf5d9feca491ae3018e731f16eb5",
+    "protocol_commit": "5737422904d643889a12f0084d5eabd8f27d5202",
+    "reader_source_sha256": "dfe9a57f7c41bae99d41eec78d85804b5d61c2a0fcdaf3ea0815933adf1f08f9"
+  },
+  "template": "arm4regs",
+  "topic": "mem03-close",
+  "version": "native-v1"
+}

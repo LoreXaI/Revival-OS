@@ -1,0 +1,706 @@
+{
+  "fit_allowed": false,
+  "median_pct": -21.076631701631705,
+  "pairs": [
+    {
+      "gain_pct": -16.547619047619047,
+      "issues": [
+        "progress",
+        "parity"
+      ],
+      "p95_delta_ns": -14510,
+      "pair": 1,
+      "parity_delta_ns": 131655100
+    },
+    {
+      "gain_pct": -22.494172494172496,
+      "issues": [
+        "progress",
+        "parity"
+      ],
+      "p95_delta_ns": 61315,
+      "pair": 2,
+      "parity_delta_ns": 115784225
+    },
+    {
+      "gain_pct": -25.984251968503937,
+      "issues": [
+        "progress",
+        "parity"
+      ],
+      "p95_delta_ns": 85905,
+      "pair": 3,
+      "parity_delta_ns": 129391550
+    },
+    {
+      "gain_pct": -19.65909090909091,
+      "issues": [
+        "progress",
+        "parity"
+      ],
+      "p95_delta_ns": 8535,
+      "pair": 4,
+      "parity_delta_ns": 133626910
+    }
+  ],
+  "promotion": false,
+  "rows": [
+    {
+      "arm": "xor_blocks",
+      "busy_ticks": 10,
+      "during": {
+        "B": 12189696,
+        "Bps": 114979478,
+        "inside": 92,
+        "n": 93,
+        "p95": 10529340,
+        "worst": 10711820
+      },
+      "external_ns": 108884715,
+      "id": "native-p-01-1",
+      "idle_ticks": 0,
+      "irq25_26": [
+        0,
+        0
+      ],
+      "pending": 0,
+      "phases_ns": {
+        "cpu_xor_ns": 25600635,
+        "drain_ns": 0,
+        "map_ns": 0,
+        "prep_ns": 0,
+        "restore_ns": 9586730,
+        "scan_ns": 17744210,
+        "stamp_ns": 1081045,
+        "submit_ns": 0,
+        "unmap_ns": 0
+      },
+      "reader_whole_cpu_ns": 2123485905,
+      "setup_ns": 1950770,
+      "spans": {
+        "1000": {
+          "B": 235405312,
+          "Bps": 235405312,
+          "inside": 1795,
+          "n": 1796,
+          "p95": 635290,
+          "worst": 10711820
+        },
+        "50": {
+          "B": 5505024,
+          "Bps": 110100480,
+          "inside": 41,
+          "n": 42,
+          "p95": 10529340,
+          "worst": 10711820
+        },
+        "500": {
+          "B": 110100480,
+          "Bps": 220200960,
+          "inside": 839,
+          "n": 840,
+          "p95": 636535,
+          "worst": 10711820
+        },
+        "post": {
+          "B": 36962304,
+          "Bps": 246415360,
+          "inside": 281,
+          "n": 282,
+          "p95": 636535,
+          "worst": 10563795
+        },
+        "pre": {
+          "B": 36831232,
+          "Bps": 245541546,
+          "inside": 280,
+          "n": 281,
+          "p95": 632825,
+          "worst": 2948575
+        }
+      },
+      "submit_to_cb_ns": 0,
+      "tail_ns": 873375,
+      "verify_ns": 834405,
+      "wall_ns": 106016275,
+      "writer_involuntary": 5,
+      "writer_ns": 49952880,
+      "writer_voluntary": 0
+    },
+    {
+      "arm": "dma0_qd1",
+      "busy_ticks": 24,
+      "during": {
+        "B": 25296896,
+        "Bps": 106436444,
+        "inside": 192,
+        "n": 193,
+        "p95": 8630770,
+        "worst": 24675790
+      },
+      "external_ns": 243448735,
+      "id": "native-p-01-2",
+      "idle_ticks": 0,
+      "irq25_26": [
+        2048,
+        0
+      ],
+      "pending": 2048,
+      "phases_ns": {
+        "cpu_xor_ns": 0,
+        "drain_ns": 172394805,
+        "map_ns": 18508495,
+        "prep_ns": 3245170,
+        "restore_ns": 9145015,
+        "scan_ns": 22337685,
+        "stamp_ns": 1498000,
+        "submit_ns": 1440545,
+        "unmap_ns": 5728475
+      },
+      "reader_whole_cpu_ns": 2077062275,
+      "setup_ns": 3755815,
+      "spans": {
+        "1000": {
+          "B": 222298112,
+          "Bps": 222298112,
+          "inside": 1695,
+          "n": 1696,
+          "p95": 613535,
+          "worst": 24675790
+        },
+        "50": {
+          "B": 5373952,
+          "Bps": 107479040,
+          "inside": 40,
+          "n": 41,
+          "p95": 10860300,
+          "worst": 13104000
+        },
+        "500": {
+          "B": 91881472,
+          "Bps": 183762944,
+          "inside": 700,
+          "n": 701,
+          "p95": 622025,
+          "worst": 24675790
+        },
+        "post": {
+          "B": 38666240,
+          "Bps": 257774933,
+          "inside": 294,
+          "n": 295,
+          "p95": 604040,
+          "worst": 6081530
+        },
+        "pre": {
+          "B": 38797312,
+          "Bps": 258648746,
+          "inside": 295,
+          "n": 296,
+          "p95": 609435,
+          "worst": 691885
+        }
+      },
+      "submit_to_cb_ns": 39591430,
+      "tail_ns": 1977045,
+      "verify_ns": 996970,
+      "wall_ns": 237671375,
+      "writer_involuntary": 0,
+      "writer_ns": 106000045,
+      "writer_voluntary": 2048
+    },
+    {
+      "arm": "dma0_qd1",
+      "busy_ticks": 24,
+      "during": {
+        "B": 24248320,
+        "Bps": 102073631,
+        "inside": 184,
+        "n": 185,
+        "p95": 8073800,
+        "worst": 13660585
+      },
+      "external_ns": 243270505,
+      "id": "native-p-02-1",
+      "idle_ticks": 0,
+      "irq25_26": [
+        2048,
+        0
+      ],
+      "pending": 2048,
+      "phases_ns": {
+        "cpu_xor_ns": 0,
+        "drain_ns": 173325300,
+        "map_ns": 18738535,
+        "prep_ns": 3197140,
+        "restore_ns": 7970915,
+        "scan_ns": 22314870,
+        "stamp_ns": 1563470,
+        "submit_ns": 1427390,
+        "unmap_ns": 5693410
+      },
+      "reader_whole_cpu_ns": 2075117535,
+      "setup_ns": 3724910,
+      "spans": {
+        "1000": {
+          "B": 207486976,
+          "Bps": 207486976,
+          "inside": 1582,
+          "n": 1583,
+          "p95": 668355,
+          "worst": 16031860
+        },
+        "50": {
+          "B": 5636096,
+          "Bps": 112721920,
+          "inside": 42,
+          "n": 43,
+          "p95": 5024230,
+          "worst": 8073800
+        },
+        "500": {
+          "B": 87162880,
+          "Bps": 174325760,
+          "inside": 664,
+          "n": 665,
+          "p95": 676110,
+          "worst": 16031860
+        },
+        "post": {
+          "B": 36306944,
+          "Bps": 242046293,
+          "inside": 276,
+          "n": 277,
+          "p95": 672320,
+          "worst": 16031860
+        },
+        "pre": {
+          "B": 36700160,
+          "Bps": 244667733,
+          "inside": 279,
+          "n": 280,
+          "p95": 655760,
+          "worst": 708795
+        }
+      },
+      "submit_to_cb_ns": 39705620,
+      "tail_ns": 1942960,
+      "verify_ns": 968310,
+      "wall_ns": 237557140,
+      "writer_involuntary": 0,
+      "writer_ns": 104423645,
+      "writer_voluntary": 2048
+    },
+    {
+      "arm": "xor_blocks",
+      "busy_ticks": 12,
+      "during": {
+        "B": 14548992,
+        "Bps": 119476420,
+        "inside": 110,
+        "n": 111,
+        "p95": 10548685,
+        "worst": 13963685
+      },
+      "external_ns": 124872855,
+      "id": "native-p-02-2",
+      "idle_ticks": 0,
+      "irq25_26": [
+        0,
+        0
+      ],
+      "pending": 0,
+      "phases_ns": {
+        "cpu_xor_ns": 29409905,
+        "drain_ns": 0,
+        "map_ns": 0,
+        "prep_ns": 0,
+        "restore_ns": 11304295,
+        "scan_ns": 17675630,
+        "stamp_ns": 1099940,
+        "submit_ns": 0,
+        "unmap_ns": 0
+      },
+      "reader_whole_cpu_ns": 2120305100,
+      "setup_ns": 2167655,
+      "spans": {
+        "1000": {
+          "B": 241434624,
+          "Bps": 241434624,
+          "inside": 1841,
+          "n": 1842,
+          "p95": 607655,
+          "worst": 13963685
+        },
+        "50": {
+          "B": 4980736,
+          "Bps": 99614720,
+          "inside": 37,
+          "n": 38,
+          "p95": 10548685,
+          "worst": 10585975
+        },
+        "500": {
+          "B": 112459776,
+          "Bps": 224919552,
+          "inside": 857,
+          "n": 858,
+          "p95": 614795,
+          "worst": 13963685
+        },
+        "post": {
+          "B": 39059456,
+          "Bps": 260396373,
+          "inside": 297,
+          "n": 298,
+          "p95": 609475,
+          "worst": 7514390
+        },
+        "pre": {
+          "B": 39190528,
+          "Bps": 261270186,
+          "inside": 298,
+          "n": 299,
+          "p95": 606880,
+          "worst": 678460
+        }
+      },
+      "submit_to_cb_ns": 0,
+      "tail_ns": 885965,
+      "verify_ns": 845400,
+      "wall_ns": 121772915,
+      "writer_involuntary": 6,
+      "writer_ns": 59672160,
+      "writer_voluntary": 0
+    },
+    {
+      "arm": "dma0_qd1",
+      "busy_ticks": 23,
+      "during": {
+        "B": 22151168,
+        "Bps": 96241724,
+        "inside": 168,
+        "n": 169,
+        "p95": 6650500,
+        "worst": 26613520
+      },
+      "external_ns": 235928140,
+      "id": "native-p-03-1",
+      "idle_ticks": 0,
+      "irq25_26": [
+        2048,
+        0
+      ],
+      "pending": 2048,
+      "phases_ns": {
+        "cpu_xor_ns": 0,
+        "drain_ns": 165731355,
+        "map_ns": 18679460,
+        "prep_ns": 3227515,
+        "restore_ns": 8193785,
+        "scan_ns": 22321575,
+        "stamp_ns": 1502460,
+        "submit_ns": 1444810,
+        "unmap_ns": 5727290
+      },
+      "reader_whole_cpu_ns": 2078884215,
+      "setup_ns": 3755700,
+      "spans": {
+        "1000": {
+          "B": 205520896,
+          "Bps": 205520896,
+          "inside": 1567,
+          "n": 1568,
+          "p95": 675315,
+          "worst": 26613520
+        },
+        "50": {
+          "B": 5111808,
+          "Bps": 102236160,
+          "inside": 38,
+          "n": 39,
+          "p95": 10852805,
+          "worst": 14143500
+        },
+        "500": {
+          "B": 86245376,
+          "Bps": 172490752,
+          "inside": 657,
+          "n": 658,
+          "p95": 677075,
+          "worst": 26613520
+        },
+        "post": {
+          "B": 35389440,
+          "Bps": 235929600,
+          "inside": 269,
+          "n": 270,
+          "p95": 661310,
+          "worst": 8717570
+        },
+        "pre": {
+          "B": 36569088,
+          "Bps": 243793920,
+          "inside": 278,
+          "n": 279,
+          "p95": 654770,
+          "worst": 692875
+        }
+      },
+      "submit_to_cb_ns": 39571020,
+      "tail_ns": 1967320,
+      "verify_ns": 992060,
+      "wall_ns": 230161795,
+      "writer_involuntary": 1,
+      "writer_ns": 104759295,
+      "writer_voluntary": 2048
+    },
+    {
+      "arm": "xor_blocks",
+      "busy_ticks": 10,
+      "during": {
+        "B": 13107200,
+        "Bps": 130070141,
+        "inside": 99,
+        "n": 100,
+        "p95": 609930,
+        "worst": 10675610
+      },
+      "external_ns": 103951285,
+      "id": "native-p-03-2",
+      "idle_ticks": 0,
+      "irq25_26": [
+        0,
+        0
+      ],
+      "pending": 0,
+      "phases_ns": {
+        "cpu_xor_ns": 23305550,
+        "drain_ns": 0,
+        "map_ns": 0,
+        "prep_ns": 0,
+        "restore_ns": 6763210,
+        "scan_ns": 17707695,
+        "stamp_ns": 1053160,
+        "submit_ns": 0,
+        "unmap_ns": 0
+      },
+      "reader_whole_cpu_ns": 2130917400,
+      "setup_ns": 2275215,
+      "spans": {
+        "1000": {
+          "B": 246153216,
+          "Bps": 246153216,
+          "inside": 1877,
+          "n": 1878,
+          "p95": 593925,
+          "worst": 10675610
+        },
+        "50": {
+          "B": 5898240,
+          "Bps": 117964800,
+          "inside": 44,
+          "n": 45,
+          "p95": 10502715,
+          "worst": 10675610
+        },
+        "500": {
+          "B": 116523008,
+          "Bps": 233046016,
+          "inside": 888,
+          "n": 889,
+          "p95": 591170,
+          "worst": 10675610
+        },
+        "post": {
+          "B": 38928384,
+          "Bps": 259522560,
+          "inside": 296,
+          "n": 297,
+          "p95": 584270,
+          "worst": 6622950
+        },
+        "pre": {
+          "B": 39452672,
+          "Bps": 263017813,
+          "inside": 300,
+          "n": 301,
+          "p95": 599540,
+          "worst": 630675
+        }
+      },
+      "submit_to_cb_ns": 0,
+      "tail_ns": 861055,
+      "verify_ns": 821890,
+      "wall_ns": 100770245,
+      "writer_involuntary": 5,
+      "writer_ns": 50011540,
+      "writer_voluntary": 0
+    },
+    {
+      "arm": "xor_blocks",
+      "busy_ticks": 10,
+      "during": {
+        "B": 12845056,
+        "Bps": 127552089,
+        "inside": 97,
+        "n": 98,
+        "p95": 10504380,
+        "worst": 10654405
+      },
+      "external_ns": 103891975,
+      "id": "native-p-04-1",
+      "idle_ticks": 0,
+      "irq25_26": [
+        0,
+        0
+      ],
+      "pending": 0,
+      "phases_ns": {
+        "cpu_xor_ns": 23248550,
+        "drain_ns": 0,
+        "map_ns": 0,
+        "prep_ns": 0,
+        "restore_ns": 6744645,
+        "scan_ns": 17708650,
+        "stamp_ns": 1050345,
+        "submit_ns": 0,
+        "unmap_ns": 0
+      },
+      "reader_whole_cpu_ns": 2127039520,
+      "setup_ns": 2278975,
+      "spans": {
+        "1000": {
+          "B": 244318208,
+          "Bps": 244318208,
+          "inside": 1863,
+          "n": 1864,
+          "p95": 593885,
+          "worst": 10654405
+        },
+        "50": {
+          "B": 5767168,
+          "Bps": 115343360,
+          "inside": 43,
+          "n": 44,
+          "p95": 10606870,
+          "worst": 10654405
+        },
+        "500": {
+          "B": 115343360,
+          "Bps": 230686720,
+          "inside": 879,
+          "n": 880,
+          "p95": 595540,
+          "worst": 10654405
+        },
+        "post": {
+          "B": 38273024,
+          "Bps": 255153493,
+          "inside": 291,
+          "n": 292,
+          "p95": 595640,
+          "worst": 6654970
+        },
+        "pre": {
+          "B": 38535168,
+          "Bps": 256901120,
+          "inside": 293,
+          "n": 294,
+          "p95": 598335,
+          "worst": 4329345
+        }
+      },
+      "submit_to_cb_ns": 0,
+      "tail_ns": 863715,
+      "verify_ns": 823740,
+      "wall_ns": 100704395,
+      "writer_involuntary": 5,
+      "writer_ns": 50015355,
+      "writer_voluntary": 0
+    },
+    {
+      "arm": "dma0_qd1",
+      "busy_ticks": 24,
+      "during": {
+        "B": 24379392,
+        "Bps": 104038135,
+        "inside": 185,
+        "n": 186,
+        "p95": 8390660,
+        "worst": 21303145
+      },
+      "external_ns": 240053025,
+      "id": "native-p-04-2",
+      "idle_ticks": 0,
+      "irq25_26": [
+        2048,
+        0
+      ],
+      "pending": 2048,
+      "phases_ns": {
+        "cpu_xor_ns": 0,
+        "drain_ns": 170307740,
+        "map_ns": 18719130,
+        "prep_ns": 3182270,
+        "restore_ns": 7799965,
+        "scan_ns": 22349950,
+        "stamp_ns": 1560540,
+        "submit_ns": 1431725,
+        "unmap_ns": 5693100
+      },
+      "reader_whole_cpu_ns": 2076767830,
+      "setup_ns": 3700915,
+      "spans": {
+        "1000": {
+          "B": 223084544,
+          "Bps": 223084544,
+          "inside": 1701,
+          "n": 1702,
+          "p95": 595035,
+          "worst": 21303145
+        },
+        "50": {
+          "B": 5242880,
+          "Bps": 104857600,
+          "inside": 39,
+          "n": 40,
+          "p95": 8390660,
+          "worst": 13616660
+        },
+        "500": {
+          "B": 92667904,
+          "Bps": 185335808,
+          "inside": 706,
+          "n": 707,
+          "p95": 604075,
+          "worst": 21303145
+        },
+        "post": {
+          "B": 38666240,
+          "Bps": 257774933,
+          "inside": 294,
+          "n": 295,
+          "p95": 590950,
+          "worst": 12743635
+        },
+        "pre": {
+          "B": 39059456,
+          "Bps": 260396373,
+          "inside": 297,
+          "n": 298,
+          "p95": 599250,
+          "worst": 677965
+        }
+      },
+      "submit_to_cb_ns": 39627365,
+      "tail_ns": 1974650,
+      "verify_ns": 964545,
+      "wall_ns": 234331305,
+      "writer_involuntary": 0,
+      "writer_ns": 104251320,
+      "writer_voluntary": 2048
+    }
+  ],
+  "screen_passed": false
+}

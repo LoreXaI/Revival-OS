@@ -35,7 +35,7 @@ La fixture usa il codice `do_3` di Linux con 8regs sull'host e arm4regs su ARM. 
 ### Esiti e riferimenti per la revisione
 
 - Il lettore adattato mantiene il codice del lettore originale, con tabella e nodo della nuova prova. Il p95 a 500 ms richiede almeno 20 completamenti. Confermare separatamente il template arm4regs e la sequenza iniziale dopo le prove di integrità. Le finestre usano sempre il canale DMA0 quando previsto, senza sostituzioni.
-- Due compilazioni X0D coincidono. Due compilazioni della variante di prova ARM926 coincidono e il guest ha selezionato 8regs e 32regs su due avvii. Entrambi hanno superato le geometrie da 4 e 16 KiB, pulite e con errori, e il sigillo. Lo stesso estratto arm4regs ha superato la prova in user mode ARM. La prova hardware QD1 con questa sonda rimane pendente.
+- Due compilazioni X0D coincidono. Due compilazioni della variante di prova ARM926 coincidono e il guest ha selezionato 8regs e 32regs su due avvii. Entrambi hanno superato le geometrie da 4 e 16 KiB, pulite e con errori, e il sigillo. Lo stesso estratto arm4regs ha superato la prova in user mode ARM. Il successivo [turno fisico X0D](../../../../../../wiki/docs/testing/mem03-close.md#esito-fisico-del-confronto-nativo-a-4-kib) è concluso. Il test PhysicalReplay ricalcola le otto finestre con il riduttore congelato e verifica i quattro controlli. La conferma MD non è stata avviata.
 
 | Elemento | SHA-256 |
 |---|---|
