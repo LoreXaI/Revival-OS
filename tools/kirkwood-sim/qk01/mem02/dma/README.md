@@ -1,6 +1,6 @@
 # MEM-02 · Contratto CPU e DMAengine
 
-**Interfaccia sperimentale offline.** Accoglie i successi della sonda `xor-lab-v1` per Linux 6.12.119 su TS-419P+, un profilo e un avvio per lotto. Costruisce il piano e convalida i record. Non contiene accessi al dispositivo, comandi di installazione, misure fisiche o coefficienti per il simulatore. Solo dati sintetici nei [test](test_contract.py).
+**Interfaccia sperimentale offline.** Accoglie i successi della sonda `xor-lab-v1` per Linux 6.12.119 su TS-419P+, un profilo e un avvio per lotto. Costruisce il piano e convalida i record. Non contiene accessi al dispositivo, comandi di installazione, misure fisiche o coefficienti per il simulatore. I [test del contratto](test_contract.py) usano dati sintetici. Il [replay](replay.py) usa due matrici fisiche congelate e mantiene i risultati separati da H3.
 
 ## Protocollo con il banco
 
@@ -53,3 +53,26 @@ Conservare il grezzo anche in caso di rifiuto. Un errore di esecuzione può sigi
 - `wall_ns` misura tramite `ktime_get_ns` la durata della serie, con controlli per iterazione e `cond_resched`. Acquisizione del canale, allocazione, riempimento, verifica completa e rilascio sono esterni. `dma_phases_ns` raccoglie tempi cumulati disgiunti da `transfer`. `submit_to_cb_ns` include invio, dispositivo e latenza di callback. Il residuo di parete comprende anche risveglio, verifiche e scheduling. Nessuna stima del solo tempo hardware o dei percentili individuali.
 - `writer_ns` è il delta di `task_cputime_adjusted` dell'autore della richiesta con estremi esterni alla finestra monotona. Entrambe le configurazioni usano `TICK_CPU_ACCOUNTING` a 100 Hz. Conservare zeri e valori superiori alla parete. Un periodo di 10 ms non definisce da solo un limite d'errore. CPU di sistema, errore temporale e tempo DMA autonomo restano `null`. Non sommare tempi CPU e intervalli DMA. Prima di stimare benefici, verificare separatamente la copertura degli eventuali contatori di sistema.
 - **V2 condizionale.** Una futura sonda con offset fonte/destinazione 00, 01, 10, 11 e modalità `reuse` o `stream` richiede un contratto distinto e nuovi piloti. Cambiano anche la dimensione delle mappature con guardie e la direzione della destinazione. Questo validatore rifiuta tali record e non estende le osservazioni a DMA disallineato.
+
+## Replay di MEM-02 e XOR-DMA-01
+
+Usare la directory QK-01 e Python 3.10+. Il [lotto XOR](../../../../../wiki/docs/testing/evidence/qk01/xor-v1/physical.json) contiene 324 righe di misura e una proiezione separata delle prove RAID e CESA. Il [lotto MEM-02](../../../../../wiki/docs/testing/evidence/qk01/mem-v1/manifest.json) conserva la geometria di libc H3 e i confronti del prototipo CESA. I due lotti sono distinti per kernel, contesto e copertura dei timer.
+
+```sh
+E=../../../wiki/docs/testing/evidence/qk01
+python3 -B -m unittest test_xor_replay mem02.dma.test_contract
+python3 -B -m mem02.dma.replay "$E"
+python3 -B -m mem02.dma.replay "$E" --profile X1D --workload mem02/dma/mix.json --route cpu dma0
+```
+
+Per ogni operazione e dimensione il rapporto confronta ciascun canale con la CPU nello stesso giro. Le mediane riguardano il tempo medio per richiesta delle tre serie. Si può consultare una singola geometria con `KernelTable(path, "X1D").cost("xor3", 16384, "dma0")`, dove `path` è il percorso dell'estratto in formato `pathlib.Path`. La tabella rifiuta taglie, profondità e allineamenti non coperti. Nessuna interpolazione a 8 KiB. Per la libc H3 usare invece `CopyTable` con il lotto, il modo, la dimensione e i due offset rilevati.
+
+**Scenario sintetico.** Ogni riga di [mix.json](mix.json) indica operazione, byte di uscita e numero di richieste. A parità di lavoro si sommano le durate medie per richiesta, separatamente per giro. L'ordine di `--route` è COPY, XOR3. Con 1.000 copie da 4 KiB e 1.000 XOR3 da 16 KiB, il percorso CPU e DMA0 richiede 91,24–92,07 ms nei tre giri X1D. La sola CPU richiede 143,58–144,94 ms. Sono somme ipotetiche in serie, senza transizioni fra canali, cambi di cache, code, interferenze o costo di selezione. Non usare per stimare il RAID5, il tempo CPU disponibile, la banda MBus o la durata di Samba. Senza richieste di scenario, il comando restituisce solo analisi descrittive. Il calendario condiviso e i profili calibrati restano invariati.
+
+### Come verificare la provenienza
+
+Con l'archivio privato originale indicato da `ARCHIVE`, usare `python3 -B -m mem02.dma.intake "$ARCHIVE" > "$OUT/physical.json"` in una cartella di lavoro nuova e confrontare con `cmp "$OUT/physical.json" "$E/xor-v1/physical.json"`. L'importatore verifica l'inventario dei dieci file, le 269 impronte delle sorgenti, la convalida dei lotti e gli identificativi delle finestre K5. L'ordine e le ripetizioni derivano dal piano effettivo, diverso dal piano predefinito. Il file pubblico esclude orologi assoluti, identificativi di boot e percorsi privati. Il replay richiede il digest esatto dell'estratto. Una nuova acquisizione richiede una versione propria.
+
+* **Prova diretta.** 54 casi pilota X0D esclusi. Le due matrici hanno nove taglie, COPY e XOR3, CPU e due canali, tre rotazioni. K5 indicizza anche 12 finestre di convivenza su X0D, 12 segmenti RAID e quattro precondizioni fallite. Le sue 406 finestre descrivono gli stessi eventi. I tentativi interrotti non hanno un costo nullo.
+* **RAID5 temporaneo.** Per profilo, due prove su tre loop in RAM con confronto dei digest per membro. Con diagnostica spenta il numero di richieste hardware è ignoto. Con diagnostica accesa il contatore precedente alla prima scrittura resta separato. I delta contano operazioni XOR multisorgente completate. Una richiesta da 4.096 B è un'unità del contatore, non una misura del traffico sul bus. Nessun trasferimento dei tempi del ciclo scalare XOR3 al percorso MD.
+* **Convivenza X0D.** La sonda XOR3 su DMA0 usa 2.808 richieste da 16 KiB. La copia CPU muove 512 MiB e il messaggio CESA misura 8 MiB + 80 B. Intervalli relativi all'inizio TX, estremi di fine esclusi. Intersecare tutte le finestre richieste, separando la verifica successiva. La compresenza di richieste non identifica l'attività autonoma dei motori. Le tre coppie CESA+XOR senza copia non hanno sovrapposizione TX. Non ricavarne un costo di contesa.
