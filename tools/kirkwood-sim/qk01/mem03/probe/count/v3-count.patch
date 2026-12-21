@@ -1,0 +1,89 @@
+--- a/xor_lab_v3.c
++++ b/xor_lab_v3_count.c
+@@ -47,8 +47,9 @@
+ 	struct xl_request req;
+ 	unsigned int seq, issued, completed, maps, unmaps, callbacks, checked;
+ 	unsigned int waves, peak_pending_at_return, early_waves;
++	unsigned int pending_at_last_return[MAX_DEPTH + 1];
+ 	u64 start, end, cpu, map_ns, prep_ns, submit_to_cb_ns, unmap_ns;
+-	u64 submit_ns, drain_ns;
++	u64 submit_ns, drain_ns, qd2_pending_ns;
+ 	unsigned long voluntary, involuntary;
+ 	int error;
+ 	bool matched, verified, held;
+@@ -439,7 +440,7 @@
+ static int drain(struct xl_result *r, unsigned int count)
+ {
+ 	unsigned long deadline = jiffies + msecs_to_jiffies(WAIT_MS);
+-	unsigned int i, j;
++	unsigned int i, j, pending = 0;
+ 	u64 start = ktime_get_ns();
+ 
+ 	dma_async_issue_pending(job.chan);
+@@ -460,12 +461,17 @@
+ 	r->held = false;
+ 	r->drain_ns += ktime_get_ns() - start;
+ 	for (i = 0; i < count; ++i) {
+-		unsigned int pending = 0;
+-
++		pending = 0;
+ 		for (j = 0; j <= i; ++j)
+ 			pending += job.wave[j].cb_ns > job.wave[i].returned;
+ 		r->peak_pending_at_return = max(r->peak_pending_at_return, pending);
+ 	}
++	++r->pending_at_last_return[pending];
++	if (count == 2 && pending == 2) {
++		u64 both_until = min(job.wave[0].cb_ns, job.wave[1].cb_ns);
++
++		r->qd2_pending_ns += both_until - job.wave[1].returned;
++	}
+ 	if (count > 1 && job.wave[0].cb_ns < job.wave[count - 1].submitted)
+ 		++r->early_waves;
+ 	return 0;
+@@ -670,13 +676,14 @@
+ 	const struct xl_result *r = &last;
+ 	const struct xl_request *q = &r->req;
+ 	const struct provider *p;
++	unsigned int i;
+ 
+ 	if (!allowed())
+ 		return -EPERM;
+ 	if (!mutex_trylock(&lock))
+ 		return -EBUSY;
+ 	p = &providers[q->mode];
+-	seq_printf(m, "{\"schema\":\"xor-lab-v3\",\"seq\":%u,\"sealed\":%s,"
++	seq_printf(m, "{\"schema\":\"xor-lab-v3-count\",\"seq\":%u,\"sealed\":%s,"
+ 		   "\"error\":%d,\"held\":%s,\"verified\":%s,"
+ 		   "\"mode\":\"%s\",\"channel\":\"%s\",\"owner\":\"%s\","
+ 		   "\"op\":\"%s\",\"size_B\":%u,\"reps\":%u,\"logical_B\":%u,"
+@@ -688,7 +695,8 @@
+ 		   "\"start_ns\":%llu,\"end_ns\":%llu,\"writer_ns\":%llu,"
+ 		   "\"nvcsw\":%lu,\"nivcsw\":%lu,\"map_ns\":%llu,"
+ 		   "\"prep_ns\":%llu,\"submit_to_cb_ns\":%llu,\"unmap_ns\":%llu,"
+-		   "\"submit_ns\":%llu,\"drain_ns\":%llu}\n",
++		   "\"submit_ns\":%llu,\"drain_ns\":%llu,\"qd2_pending_ns\":%llu,"
++		   "\"pending_at_last_return\":[",
+ 		   r->seq, sealed ? "true" : "false", r->error,
+ 		   r->held ? "true" : "false", r->verified ? "true" : "false",
+ 		   r->seq ? p->mode : "idle", r->matched ? p->channel : "none",
+@@ -702,7 +710,10 @@
+ 		   r->waves, r->peak_pending_at_return, r->early_waves,
+ 		   r->start, r->end, r->cpu, r->voluntary, r->involuntary,
+ 		   r->map_ns, r->prep_ns, r->submit_to_cb_ns, r->unmap_ns,
+-		   r->submit_ns, r->drain_ns);
++		   r->submit_ns, r->drain_ns, r->qd2_pending_ns);
++	for (i = 0; i <= MAX_DEPTH; ++i)
++		seq_printf(m, "%s%u", i ? "," : "", r->pending_at_last_return[i]);
++	seq_puts(m, "]}\n");
+ 	mutex_unlock(&lock);
+ 	return 0;
+ }
+@@ -737,7 +748,7 @@
+ 		return -EOPNOTSUPP;
+ 	for (i = 0; i < MAX_DEPTH; ++i)
+ 		init_completion(&job.wave[i].done);
+-	return proc_create("xor_lab_v3", 0600, NULL, &ops) ? 0 : -ENOMEM;
++	return proc_create("xor_lab_v3_count", 0600, NULL, &ops) ? 0 : -ENOMEM;
+ }
+ module_init(lab_init);
+ MODULE_LICENSE("GPL");

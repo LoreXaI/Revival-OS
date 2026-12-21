@@ -71,3 +71,7 @@ for f in waves.tsv fast.tsv depth.tsv check-p.tsv plan.json; do
     cmp "$D/$f" "$E/mem03-v1/$f" || exit 1
 done
 ```
+
+## Completamenti del check P
+
+**Nessuna aggregazione proposta per r5.** Vedi il [confronto e la riproduzione](RESULTS.md), il [protocollo](NOTIFY.md), le [fonti 6282 e 6281](kernel/HISTORY.md), il [percorso Linux X1D](kernel/COMPLETIONS.md), gli [ordini multi-stripe](LIFETIME.md) e la [sonda v3-count facoltativa](probe/count/README.md). Il confronto aggiunge una domanda distinta dalla profondità, ossia quanti risultati può verificare il worker prima di cedere il core. I dati precedenti e le ipotesi S1 direct restano separati.
