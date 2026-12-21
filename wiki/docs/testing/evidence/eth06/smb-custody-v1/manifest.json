@@ -1,0 +1,20 @@
+{
+  "attachments": {
+    "events.json": "db52ba8b1c39183286fec687e4405a7801491466a003ac477acc3ef9fccec2f5"
+  },
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01 run python3 -B -m eth06.observer.cumulative.check_events /path/to/events.json. Only the private CSV audit can verify the source observations."
+  ],
+  "scope": "ARM926 QEMU stock only. Five encrypted GETs and one deliberate control loss on a separate session. No hardware provider, timings for simulation, or performance scores.",
+  "sources": {
+    "RUNNER-v1.sha256": "35e0cf213893a6d0876db9a2543494a78405eab6d159fb20a02e06ea69e8bf7d",
+    "client_binding.py": "8844951135571a93d79ce5cabc539837b9887eb69fc84f19004c2daedbc6486b",
+    "custody.c": "a629057ea9b2d036e51853f32ae6a06213d08410167870216676cf5705c87142",
+    "owner.sh": "4425045208cca2fe653742bf81b8613e70fffe35e72d7908f96a9ca54950abf3",
+    "run.py": "27841a428bcf466b60d698d249b252e3a4b46c6375675abebfe0c93c0fd454cf",
+    "transport.py": "3e78b4b0b8cdf7251d4c94dc18105e42ebae90b39e7277dc9039b0db78aff1da",
+    "verify.py": "5d0ced1a481ec308816891d618abdfbe84d0be8246b743aa648ebc5a4971e257"
+  },
+  "topic": "eth06",
+  "version": "smb-custody-v1"
+}

@@ -563,6 +563,14 @@ Le verifiche di custodia e dei GET sono inizialmente separate. Per il confronto 
 
 [Manifesto e replay](evidence/eth06/smb-block-v1/manifest.json) · [Impronte](evidence/eth06/smb-block-v1/SHA256SUMS.txt)
 
+##### Progresso SMB e rinnovo della custodia
+
+Un nuovo guest ARM926 collega il client stock al custode su un canale TCP isolato. Con cinque GET cifrati da 49 MiB, ciascuna conferma richiede le sette consegne, la chiusura del file e la verifica del digest. Il custode riceve 46 messaggi, compresa la fine esplicita. Una seconda sessione interrompe il canale dopo gli 8 MiB iniziali del GET 2. Il custode riceve 11 messaggi, rileva EOF e conserva una sola conferma. Gli 8 MiB parziali restano esclusi.
+
+Su entrambe le sessioni la console indipendente conferma che il proprietario ha fermato Samba, chiuso le porte e rimosso processi, credenziali e file temporanei. Il custode sorveglia un gruppo sentinella distinto. La CPU del solo custode nel caso completo è 22,60 ms emulati su 34,467 s di attività. La perdita del canale TCP in questa prova è distinta dalla perdita SSH con eventi sintetici. Restano da verificare insieme trasporto SSH, campionatore, guardie e rientro indipendente prima di passare a H3.
+
+[Sequenze e rientro](evidence/eth06/smb-custody-v1/events.json) · [Manifesto e replay](evidence/eth06/smb-custody-v1/manifest.json) · [Impronte](evidence/eth06/smb-custody-v1/SHA256SUMS.txt)
+
 **Ordine delle modifiche SYS-01.** La [selezione su nove avvii di QK-01](evidence/eth06/resume-v2/selection.json) privilegia il web autonomo. A parità di cicli, la variante riduce da 36 a 30 le creazioni per controllo LAN/TLS. La stima su 300 s è di 648, 660 e 648 creazioni evitate nelle tre fasi. La [doppia composizione offline](evidence/eth06/resume-v2/web-image.json) conserva i nove file storage e cambia soltanto la libreria web. Il ritorno usa l'immagine originale verificata. La prova non misura risparmio CPU sul NAS. I sensori restano separati e subordinati a continuità del PIC, freschezza dei dati e ripiego sicuro.
 
 La [prova di recupero in QEMU ARM926](evidence/eth06/resume-v2/web-rescue.json) ha eseguito i due percorsi e08 → web → e08 e web → e08 → web su supporti virtuali distinti. Sei avvii di soccorso senza rete, quattro riletture di p1, contenuto di p2 e GPT invariati, digest integrale del disco ripristinato in entrambi i versi. Due chiavi errate e quattro tentativi con p2 montata sono stati respinti. SWUpdate prepara su una copia separata. Il soccorso riceve il pacchetto già predisposto sul disco di prova. Rimangono da verificare la continuità sullo stesso supporto e l'avvio dei servizi della variante.

@@ -30,7 +30,7 @@ A ogni lotto chiuso si aggiorna la riga interessata con esito, fonte e prossimo 
 
 **F0 resta prioritario.** La [quiete fisica](eth06.md#quiete-fisica-del-solo-fix-e-costo-delle-chiamate), la [negoziazione senza login](eth06.md#come-verificare-il-rilascio-delle-risorse-di-samba) e la [parità del censimento](eth06.md#parita-fisica-e-get-s1-da-49-mib) precedono la serie APP-v2. La deriva globale conserva il veto per il giudizio sistemico. I dodici GET restano utilizzabili per il disegno della verifica locale del worker.
 
-1. Collegare la [custodia rinnovabile](eth06.md#custodia-rinnovabile-nel-guest-arm926) ai GET verificati. Controllare perdita del collegamento, scadenze, chiusura indipendente, costo dell'osservatore e copertura.
+1. La [custodia rinnovabile collegata ai GET](eth06.md#progresso-smb-e-rinnovo-della-custodia) supera la prova di cinque trasferimenti e lo stop controllato in ARM926. Completare il collegamento con SSH, guardie e campionatore del worker.
 2. Confrontare stock e direct sul worker dopo conferma del provider. Separare significatività e utilità pratica. I 100 ms storici restano una tolleranza del vecchio protocollo. Verificare anche la CPU globale e le regressioni sul servizio.
 3. Ammettere il riuso socket e la combinazione solo per un effetto distinguibile con la sensibilità disponibile.
 4. Decidere le modifiche [SYS-01](https://github.com/LoreXaI/Revival-OS/blob/experimental/sys-01/wiki/docs/testing/sys-01.md) a parità di protezioni, verificando freschezza, continuità del PIC e ripiego sicuro. La [variante SATA-02](eth06.md#risveglio-attraverso-uno-stato-ata-incerto) rimane separata.
