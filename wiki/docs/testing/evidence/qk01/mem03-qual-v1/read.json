@@ -1,0 +1,213 @@
+{
+  "rows": [
+    {
+      "bytes": 65536,
+      "chunk_sectors": 128,
+      "conditions": {
+        "badblock": false,
+        "biofill_seen": null,
+        "healthy": true,
+        "in_chunk_boundary": true,
+        "member_usable": true,
+        "no_reshape": true,
+        "read_ok": true,
+        "stripe_cached": false
+      },
+      "fit_allowed": false,
+      "operation": "ops_run_biofill",
+      "previous_sectors": 128,
+      "reason": "direct_member_endio",
+      "request_id": "healthy-384k",
+      "rule": "md-raid5-read-6.12.119-v1",
+      "sector": 0,
+      "segment": 0,
+      "source_kind": "model",
+      "source_sha256": "095aa34a89d5d408ba17aa8b86b627e3791b868ff331a43534955d2ad1353a5a",
+      "status": "avoided"
+    },
+    {
+      "bytes": 65536,
+      "chunk_sectors": 128,
+      "conditions": {
+        "badblock": false,
+        "biofill_seen": null,
+        "healthy": true,
+        "in_chunk_boundary": true,
+        "member_usable": true,
+        "no_reshape": true,
+        "read_ok": true,
+        "stripe_cached": false
+      },
+      "fit_allowed": false,
+      "operation": "ops_run_biofill",
+      "previous_sectors": 128,
+      "reason": "direct_member_endio",
+      "request_id": "healthy-384k",
+      "rule": "md-raid5-read-6.12.119-v1",
+      "sector": 128,
+      "segment": 1,
+      "source_kind": "model",
+      "source_sha256": "095aa34a89d5d408ba17aa8b86b627e3791b868ff331a43534955d2ad1353a5a",
+      "status": "avoided"
+    },
+    {
+      "bytes": 65536,
+      "chunk_sectors": 128,
+      "conditions": {
+        "badblock": false,
+        "biofill_seen": null,
+        "healthy": true,
+        "in_chunk_boundary": true,
+        "member_usable": true,
+        "no_reshape": true,
+        "read_ok": true,
+        "stripe_cached": false
+      },
+      "fit_allowed": false,
+      "operation": "ops_run_biofill",
+      "previous_sectors": 128,
+      "reason": "direct_member_endio",
+      "request_id": "healthy-384k",
+      "rule": "md-raid5-read-6.12.119-v1",
+      "sector": 256,
+      "segment": 2,
+      "source_kind": "model",
+      "source_sha256": "095aa34a89d5d408ba17aa8b86b627e3791b868ff331a43534955d2ad1353a5a",
+      "status": "avoided"
+    },
+    {
+      "bytes": 65536,
+      "chunk_sectors": 128,
+      "conditions": {
+        "badblock": false,
+        "biofill_seen": null,
+        "healthy": true,
+        "in_chunk_boundary": true,
+        "member_usable": true,
+        "no_reshape": true,
+        "read_ok": true,
+        "stripe_cached": false
+      },
+      "fit_allowed": false,
+      "operation": "ops_run_biofill",
+      "previous_sectors": 128,
+      "reason": "direct_member_endio",
+      "request_id": "healthy-384k",
+      "rule": "md-raid5-read-6.12.119-v1",
+      "sector": 384,
+      "segment": 3,
+      "source_kind": "model",
+      "source_sha256": "095aa34a89d5d408ba17aa8b86b627e3791b868ff331a43534955d2ad1353a5a",
+      "status": "avoided"
+    },
+    {
+      "bytes": 65536,
+      "chunk_sectors": 128,
+      "conditions": {
+        "badblock": false,
+        "biofill_seen": null,
+        "healthy": true,
+        "in_chunk_boundary": true,
+        "member_usable": true,
+        "no_reshape": true,
+        "read_ok": true,
+        "stripe_cached": false
+      },
+      "fit_allowed": false,
+      "operation": "ops_run_biofill",
+      "previous_sectors": 128,
+      "reason": "direct_member_endio",
+      "request_id": "healthy-384k",
+      "rule": "md-raid5-read-6.12.119-v1",
+      "sector": 512,
+      "segment": 4,
+      "source_kind": "model",
+      "source_sha256": "095aa34a89d5d408ba17aa8b86b627e3791b868ff331a43534955d2ad1353a5a",
+      "status": "avoided"
+    },
+    {
+      "bytes": 65536,
+      "chunk_sectors": 128,
+      "conditions": {
+        "badblock": false,
+        "biofill_seen": null,
+        "healthy": true,
+        "in_chunk_boundary": true,
+        "member_usable": true,
+        "no_reshape": true,
+        "read_ok": true,
+        "stripe_cached": false
+      },
+      "fit_allowed": false,
+      "operation": "ops_run_biofill",
+      "previous_sectors": 128,
+      "reason": "direct_member_endio",
+      "request_id": "healthy-384k",
+      "rule": "md-raid5-read-6.12.119-v1",
+      "sector": 640,
+      "segment": 5,
+      "source_kind": "model",
+      "source_sha256": "095aa34a89d5d408ba17aa8b86b627e3791b868ff331a43534955d2ad1353a5a",
+      "status": "avoided"
+    },
+    {
+      "bytes": 4096,
+      "chunk_sectors": 128,
+      "conditions": {
+        "badblock": false,
+        "biofill_seen": null,
+        "healthy": true,
+        "in_chunk_boundary": true,
+        "member_usable": true,
+        "no_reshape": true,
+        "read_ok": false,
+        "stripe_cached": false
+      },
+      "fit_allowed": false,
+      "operation": "ops_run_biofill",
+      "previous_sectors": 128,
+      "reason": "failed:read_ok",
+      "request_id": "retry",
+      "rule": "md-raid5-read-6.12.119-v1",
+      "sector": 0,
+      "segment": 0,
+      "source_kind": "model",
+      "source_sha256": "095aa34a89d5d408ba17aa8b86b627e3791b868ff331a43534955d2ad1353a5a",
+      "status": "unknown"
+    },
+    {
+      "bytes": 4096,
+      "chunk_sectors": 128,
+      "conditions": {
+        "badblock": false,
+        "biofill_seen": true,
+        "healthy": true,
+        "in_chunk_boundary": true,
+        "member_usable": true,
+        "no_reshape": true,
+        "read_ok": null,
+        "stripe_cached": true
+      },
+      "fit_allowed": false,
+      "operation": "ops_run_biofill",
+      "previous_sectors": 128,
+      "reason": "failed:stripe_cached",
+      "request_id": "forced-copy",
+      "rule": "md-raid5-read-6.12.119-v1",
+      "sector": 0,
+      "segment": 0,
+      "source_kind": "model",
+      "source_sha256": "095aa34a89d5d408ba17aa8b86b627e3791b868ff331a43534955d2ad1353a5a",
+      "status": "executed"
+    }
+  ],
+  "summary": {
+    "fit_allowed": false,
+    "range_B": {
+      "avoided": 393216,
+      "executed": 4096,
+      "unknown": 4096
+    },
+    "total_B": 401408
+  }
+}

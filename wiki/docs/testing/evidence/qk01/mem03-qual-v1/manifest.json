@@ -1,0 +1,24 @@
+{
+  "attachments": {
+    "control.json": "118dcab2449d8e15795b14e982a81f784073333bba8d69ea0e7472e2c875b806",
+    "host.json": "77af0f15dcddee75f95171ca9c08c6a31dc0113c8b7862de73fadc0cd78dce2a",
+    "read.json": "249cfcd6c7f5eb4770004990cbc4aeda6d6080671333df39e9cf9fda65e82800",
+    "s1.json": "192d54425a214f75909a9be018d02df7f330811dc77348b6c52e2a0cc1ca2c96"
+  },
+  "fit_allowed": false,
+  "reproduce": [
+    "python3 -B -m mem03.avoidance mem03/read-example.json",
+    "bash mem03/socket/verify.sh \"$REPO\" \"$OUTPUT\"",
+    "s1.json: estratto dei soli conteggi aggregati dai 2 GET diagnostici. Originali privati.",
+    "control.json: delte su cookie invariato e limiti conservativi dei due estremi worker. Fonte privata."
+  ],
+  "sources": [
+    "6ee0259188255a3b396d80185de82f3282d11886",
+    "candidate/1.91 8caabe228351774008f58f93c66f67821f08e9f4",
+    "Linux 6.12.119",
+    "H3 r5 provider proof 43fb74de02ea0db9054f2b05f93bb9379072911ca156562dcf2287ebdf2f5ab9",
+    "H3 stock A/A ca0ae9dbc276eae1a154874a69ab355413cfc750ecedc1ea13272d3cddcdd7a0"
+  ],
+  "topic": "qk01",
+  "version": "mem03-qual-v1"
+}

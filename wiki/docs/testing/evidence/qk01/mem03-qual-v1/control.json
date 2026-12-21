@@ -1,0 +1,94 @@
+{
+  "cause": "worker_extra_span",
+  "cleanup_verified": true,
+  "coverage_limit_ns": 600000000,
+  "decision": "interrupted",
+  "fit_allowed": false,
+  "instrumentation": "server-off",
+  "not_started": 4,
+  "profile": "H3 r5 stock",
+  "samples": [
+    {
+      "bytes": 51380224,
+      "id": "solo-aa-01-1",
+      "provider": null,
+      "retrans": 155,
+      "retrans_B": 224440,
+      "status": "success",
+      "worker_post_upper_ns": 490141084,
+      "worker_pre_upper_ns": 274120660
+    },
+    {
+      "bytes": 51380224,
+      "id": "solo-aa-01-2",
+      "provider": null,
+      "retrans": 225,
+      "retrans_B": 325800,
+      "status": "success",
+      "worker_post_upper_ns": 430387388,
+      "worker_pre_upper_ns": 269194929
+    },
+    {
+      "bytes": 51380224,
+      "id": "solo-aa-02-1",
+      "provider": null,
+      "retrans": 141,
+      "retrans_B": 204168,
+      "status": "success",
+      "worker_post_upper_ns": 282434248,
+      "worker_pre_upper_ns": 349214535
+    },
+    {
+      "bytes": 51380224,
+      "id": "solo-aa-02-2",
+      "provider": null,
+      "retrans": 446,
+      "retrans_B": 645808,
+      "status": "success",
+      "worker_post_upper_ns": 277986363,
+      "worker_pre_upper_ns": 267283044
+    },
+    {
+      "bytes": 51380224,
+      "id": "solo-aa-03-1",
+      "provider": null,
+      "retrans": 261,
+      "retrans_B": 377928,
+      "status": "success",
+      "worker_post_upper_ns": 275208641,
+      "worker_pre_upper_ns": 350754810
+    },
+    {
+      "bytes": 51380224,
+      "id": "solo-aa-03-2",
+      "provider": null,
+      "retrans": 217,
+      "retrans_B": 314216,
+      "status": "success",
+      "worker_post_upper_ns": 390610747,
+      "worker_pre_upper_ns": 261470527
+    },
+    {
+      "bytes": 51380224,
+      "id": "solo-aa-04-1",
+      "provider": null,
+      "retrans": 243,
+      "retrans_B": 351864,
+      "status": "success",
+      "worker_post_upper_ns": 281066632,
+      "worker_pre_upper_ns": 347218047
+    },
+    {
+      "bytes": 51380224,
+      "id": "solo-aa-04-2",
+      "provider": null,
+      "retrans": 195,
+      "retrans_B": 282360,
+      "status": "interrupted",
+      "worker_post_upper_ns": 633256539,
+      "worker_pre_upper_ns": 614571200
+    }
+  ],
+  "schema": "mem03-control-1",
+  "source_kind": "physical"
+}
