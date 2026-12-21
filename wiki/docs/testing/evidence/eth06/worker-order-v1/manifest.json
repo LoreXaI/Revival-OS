@@ -1,0 +1,21 @@
+{
+  "attachments": {
+    "audit.json": "c0e9feecf34e51b759ce43143d2d3013d2327a674e5802c2df2577448791bffc",
+    "design.json": "49fcf162c4ee44590bae266a2dbc28eac4ae814a6b60a30898ddbbd3c13cb3e9"
+  },
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01 set DATA=../../../wiki/docs/testing/evidence/eth06",
+    "python3 -B -m unittest eth06.observer.test_worker_design",
+    "python3 -B -m eth06.observer.worker_design \"$DATA/worker-aa-v1/components.json\" | cmp - \"$DATA/worker-order-v1/design.json\"",
+    "python3 -B -m eth06.observer.worker_order_audit \"$DATA/worker-aa-v1\" | cmp - \"$DATA/worker-order-v1/audit.json\""
+  ],
+  "scope": "Stock-only design sensitivity. No direct observations, admission, fit or automatic promotion. APP-v2 suspension unchanged.",
+  "sources": {
+    "audit": "88f314cba9564931046ee415718608e17606631579601b86f8680cf778270292",
+    "inputs": "7989addc1e65055a51ee493511815d4dda4c5c9913c671d50237d3ac81ce05e9",
+    "simulation": "df16b5fc2e59b32943138aac5168e885e4ccf4c48c362253f3646022530dfbc4",
+    "test": "180ab8b2297e3fbc53c6f34077566b8b8e526259b6d3103669ab7b47518d9396"
+  },
+  "topic": "eth06",
+  "version": "worker-order-v1"
+}
