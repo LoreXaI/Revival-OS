@@ -2,7 +2,7 @@
 import json
 
 
-def exercise(guest, shell, put_text, smb, accounts, policy, file_request, lan, separate, record_mount):
+def exercise(guest, shell, put_text, smb, accounts, policy, file_request, lan, separate, record_mount, groups_only=False):
     data = "/srv/revival/data"
     private = "/srv/revival/private" if separate else data + "/.revival:private/areas"
     rw = f"umount {data} && mdadm --readwrite /dev/md0 && mount -t ext4 -o errors=remount-ro /dev/md0 {data}"
@@ -88,6 +88,9 @@ def exercise(guest, shell, put_text, smb, accounts, policy, file_request, lan, s
         print("PASS pending retry and corrupt catalog isolated from ordinary Samba")
     for login in ("revival", "writer", "gloria"):
         smb(login, "ls", succeeds=False, share=name)
+    if groups_only:
+        for actor in ("hugo", "gloria"):
+            smb(actor, "ls", succeeds=False)
     smb("hugo", "put /run/payload denied", succeeds=False, share=name)
     assert all(row["name"] != name for row in file_request("hugo", "list", {}))
     print("PASS private volume required, managed GID, revision, owner exclusion, RO and Files scope")
@@ -134,6 +137,9 @@ def exercise(guest, shell, put_text, smb, accounts, policy, file_request, lan, s
         record_mount()
         for actor, admin in (("admin", True), ("hugo", False)):
             available = file_request(actor, "list", {}, admin=admin)
+            if groups_only and not admin:
+                assert not available
+                continue
             assert any(r["name"] == "data" for r in available)
             assert all(r["name"] != name for r in available)
             parent = file_request(actor, "list", {"share": "data"}, admin=admin)
@@ -142,7 +148,7 @@ def exercise(guest, shell, put_text, smb, accounts, policy, file_request, lan, s
                          {"share": "data", "path": f".revival:private/areas/g{gid}"},
                          {"share": name}):
                 assert file_request(actor, "list", body, code=6, admin=admin)["error"] == "forbidden"
-        print("PASS Files administrator and linked member see ordinary data but cannot enter the private path")
+        print("PASS Files respects ordinary grants and excludes private paths for both actors")
     print("PASS encrypted native SMB writer UID, setgid inheritance, data integrity and remount")
     assert change("read")["private_areas"][0]["mode"] == "read"
     smb("hugo", "get private-file /run/checked", share=name)
@@ -179,6 +185,6 @@ def exercise(guest, shell, put_text, smb, accounts, policy, file_request, lan, s
     assert change("off")["private_areas"][0]["mode"] == "off"
     smb("revival", "ls")
     print("PASS private revocation with open session, membership replacement, off and alias rejection")
-    if not separate:
+    if not separate and not groups_only:
         assert change("read")["private_areas"][0]["members"] == ["gloria"]
     return name

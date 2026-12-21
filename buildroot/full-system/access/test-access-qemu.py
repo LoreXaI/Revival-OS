@@ -320,9 +320,12 @@ def test(args, work):
                 password = secrets.token_urlsafe(18)
                 accounts("account-create", name=name)
                 accounts("account-password", name=name, password=password)
-                change("create", name, state()["revision"], permission="read", password=password, identity="linux")
+                change("create", name, state()["revision"], permission="groups" if args.private_groups_only else "read",
+                       password=password, identity="linux")
                 authorization(name, password)
-            for name, members in (("readers", ["gloria"]), ("editors", ["hugo"])):
+            groups = [("editors", ["hugo"])] if args.private_groups_only else [
+                ("readers", ["gloria"]), ("editors", ["hugo"])]
+            for name, members in groups:
                 accounts("group-create", name=name)
                 accounts("group-members", name=name, members=members)
             def record_mount():
@@ -335,8 +338,17 @@ def test(args, work):
 
             if args.private_areas:
                 from private_guest import exercise
-                share = exercise(guest, shell, put_text, smb, accounts, policy, file_request, LAN, args.separate_test_volume, record_mount)
-                if persist:
+                share = exercise(guest, shell, put_text, smb, accounts, policy, file_request, LAN, args.separate_test_volume, record_mount, args.private_groups_only)
+                if args.private_groups_only:
+                    for user in ("hugo", "gloria"):
+                        smb(user, "ls", succeeds=False)
+                        change("revoke", user, state()["revision"])
+                        smb(user, "ls", succeeds=False, share=share)
+                    assert not policy()["private_areas"][0]["members"]
+                    print("PASS isolated lab identities, no ordinary share, revoke both SMB grants")
+                    power = f"{SMB} stop && umount {DATA} && mdadm --stop /dev/md0"
+                    shell(guest, power)
+                elif persist:
                     cold_check(share, policy, save)
                 assert digest(args.disk) == previous_digest
                 return
@@ -648,9 +660,13 @@ if __name__ == "__main__":
     parser.add_argument("--group-files", action="store_true")
     parser.add_argument("--private-areas", action="store_true",
                         help="use a disposable private area on the existing synthetic RAID1")
+    parser.add_argument("--private-groups-only", action="store_true",
+                        help="two disposable linked users and one test group without ordinary grants")
     parser.add_argument("--separate-test-volume", action="store_true",
                         help="control built with REVIVAL_SEPARATE_TEST_VOLUME and extra SCSI drive")
     args = parser.parse_args()
+    if args.private_groups_only and (not args.private_areas or args.separate_test_volume):
+        parser.error("--private-groups-only requires --private-areas on the existing RAID")
     if args.separate_test_volume and not args.private_areas:
         parser.error("--separate-test-volume requires --private-areas")
     if args.private_areas and not (args.group_samba and args.group_files):
