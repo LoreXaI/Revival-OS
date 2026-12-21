@@ -51,3 +51,46 @@ python3 -B "$fan/test-fan-sensors.py" --shell busybox sh
 ```
 
 Per BusyBox ARM della p1 usare il lanciatore ARM in modalità utente e la radice estratta con `test-fan-sensors.py --shell "$EMU" -cpu arm926 -L "$P" "$P/bin/busybox" sh`. La prova termica usa valori sysfs testuali a riga singola. Il formato anomalo viene respinto. Il validatore IPv4 generale conserva la tolleranza preesistente sui separatori. Il suo irrigidimento richiede un controllo distinto dei chiamanti.
+
+## SYS-01 · Sincronizzazione del campionatore
+
+La seconda serie usa solo copie QK-01 monouso. Le modifiche funzionali restano in questa directory. Non installare il coordinatore nella root del prodotto. I file in `buildroot` presenti su questo ramo restano le due ottimizzazioni v1.
+
+### Replay senza guest
+
+Dalla directory corrente con Python 3.11 o successivo, Git, BusyBox e asserzioni attive, con TMPDIR in una directory privata dal nome semplice, eseguire
+
+~~~sh
+set -eu
+V=../../wiki/docs/testing/evidence/sys-01/sync-v1
+(cd "$V" && sha256sum -c SHA256SUMS.txt)
+python3 -B sync_reduce.py "$V/observations.json" | cmp - "$V/results.json"
+python3 -B collision_report.py "$V/collisions.json" | cmp - "$V/faults.json"
+python3 -B freshness_test.py ../.. | cmp - "$V/host.json"
+python3 -B -m unittest test_sync test_report
+~~~
+
+La prova host estrae la preparazione della fixture storage di cf20505 dopo averne controllato l'impronta. I tempi sono imposti. Le colonne calls contano comandi di alimentazione, SMART esteso e timer. Il livello deriva dalla politica e dal dato consumato, senza simulare la risposta meccanica della ventola.
+
+### Ripetizione privata
+
+Usare lo stesso ambiente di ricostruzione di v1 con QK-01 af6f16a e directory WORK nuova, senza privilegi. Per il lettore C e le scadenze locali vedere [protocol](https://github.com/LoreXaI/Revival-OS/tree/d1d2f8902da54a6354093b112bf0821f8fe4f8d3/tools/kirkwood-sim/qk01/eth06/observer/protocol).
+
+~~~sh
+set -eu
+umask 077
+python3 -B sync_trial.py "$WORK"
+PYTHONPATH="$Q" python3 -B sync_reduce.py "$WORK" >"$WORK/observations.json"
+python3 -B sync_reduce.py "$WORK/observations.json" >"$WORK/results.json"
+python3 -B collision.py "$WORK" >"$WORK/diagnostic.log" 2>&1
+python3 -B -c 'from collision import *; print(json.dumps(collect(Path(sys.argv[1])),indent=2,sort_keys=True))' "$WORK" >"$WORK/collisions.json"
+python3 -B collision_report.py "$WORK/collisions.json" >"$WORK/faults.json"
+~~~
+
+Ogni avvio usa una rete virtuale chiusa e dischi sintetici. Il clock ARM926 è icount shift 3. Quattro profili software, ciascuno su tre fasi, con un avvio per cella. In standby il calendario guest inizia a 00:04:30, in near a 00:04:28 e in offset a 00:04:45. Solo le ultime due condizioni usano dischi attivi simulati e consentono il confronto della fase a parità di risposta. La data è fissata prima del preriscaldamento. Non interpretare i secondi impostati come offset dal marcatore di apertura.
+
+In tutte le celle una piccola sonda compilata con la toolchain esistente distingue EWOULDBLOCK da errore sui descrittori ereditati. I marcatori di richiesta e lettura usano primitive della shell. Il loro costo e le differenze di fase escludono un confronto prestazionale con v1. Le creazioni della traccia sono riconciliate con /proc/stat dal riduttore QK. Le righe QKS usano centesimi di uptime, QKF e QKR usano il secondo che la ventola passa al lettore. Il campo events conta i passaggi del servizio eventi arrivati alla presa del lock RAID. La sovrapposizione con la vita del processo termina alla sua uscita QK e non costituisce una lettura del proprietario del lock.
+
+Il conteggio per richiesta considera gli inizi interni ai 300 secondi. Le richieste ancora in corso al bordo sono cut e restano fuori dai comandi e dalle pubblicazioni complete. Un esito completo comprende due ruoli, le tre sostituzioni di file e il ritorno del valutatore. L'esecuzione interna di evaluate è distinta dal suo ritorno. Il massimo intervallo tra timestamp interni, l'età della pubblicazione al consumo e l'età SMART dei membri in rotazione sono grandezze separate. Con standby senza attributi il valore mancante resta nullo.
+
+Collision usa avvii separati senza il carico dei servizi, un lock RAID reale del guest e attese limitate dal lanciatore. Nella stessa sessione segue un controllo di stop, poi una contesa su evaluate.lock, il rilascio e un errore iniettato dopo il primo rename. Il file events di questi soli avvii contiene il protocollo di prova testuale. Nessuna delle serie modifica la calibrazione o abilita il banco. Conservare log e input, poi ritirare le copie disco e il materiale TLS provvisorio come per v1.
