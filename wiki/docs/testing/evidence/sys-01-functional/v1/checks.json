@@ -1,0 +1,105 @@
+{
+  "arm926_user_release": [
+    "supersede",
+    "episode",
+    "rearm",
+    "retry",
+    "expired",
+    "full",
+    "locks"
+  ],
+  "claims": [
+    {
+      "asserted_rc": [
+        75,
+        0,
+        1
+      ],
+      "attempt_present_after": [
+        false,
+        true,
+        true
+      ],
+      "physical_power_action": false,
+      "replica": 1,
+      "synthetic_episode": "29025049000"
+    },
+    {
+      "asserted_rc": [
+        75,
+        0,
+        1
+      ],
+      "attempt_present_after": [
+        false,
+        true,
+        true
+      ],
+      "physical_power_action": false,
+      "replica": 2,
+      "synthetic_episode": "29097903000"
+    }
+  ],
+  "fit": false,
+  "guardian": {
+    "accepted_per_repetition": 2,
+    "binding_cases_per_repetition": 9,
+    "binding_expected_per_repetition": 9,
+    "binding_repetitions": 2,
+    "expected": 12,
+    "fault_cases": 12,
+    "local_transport_only": true,
+    "rejected_per_repetition": 7,
+    "ssh_qualified": false
+  },
+  "host_asan_ubsan_with_barrier": [
+    "supersede",
+    "episode",
+    "rearm",
+    "retry",
+    "expired",
+    "full",
+    "locks",
+    "concurrent",
+    "killed",
+    "changed",
+    "manual",
+    "replaced"
+  ],
+  "host_release": [
+    "supersede",
+    "episode",
+    "rearm",
+    "retry",
+    "expired",
+    "full",
+    "locks"
+  ],
+  "host_release_sha256": "6828e16e7b8c9009f3437a86df29c0f1f49c616629afcb89b44d43c6ee5e20db",
+  "physical_test": false,
+  "related_regressions": [
+    "C, C++ and ash acquisition holds with no gate, pending and overflow",
+    "managed MD identity, four HDDs, guarded SMART and trends, cache, alerts, bounded standby, packaging",
+    "managed MD identity and PID, SMART dedup and trends, SCSI timeout/ext4/capacity events and bounded boot history",
+    "passive active alert validation, critical retention, conflict and bounded acknowledgement",
+    "history clear conflict, state unavailable, active diagnostics, restart and interrupted clear recovery",
+    "restart budget, intentional stop, RAID check and recovery holds, maintenance, shutdown and outcomes",
+    "watchdog policy distinguishes live init, unavailable init, maintenance and orderly shutdown",
+    "isolated pause/resume, holds, episode deduplication, expiry, republish, lock contention, pending queue, token and publication faults",
+    "MD redundancy, simultaneous SMART failures, capacity, readonly, fan fault, stale readings, replacement and confirmed shutdown gate",
+    "independent capacity episodes, hysteresis, stale samples, mount and device generations, and thermal priority",
+    "10 geometries, roles, duplicate IDs, 64-bit events, checksums, missing roles, offsets and state",
+    "degraded parity cannot enter native resync or replay",
+    "ext4 UUID, internal journal, error count, legacy upgrade, foreign and same-boot replay markers",
+    "active resync uses cached state, revoked write policy and holds request readonly",
+    "protected P2P waits without exhausting retries and resumes once",
+    "orderly shutdown, maintenance lock contention, external check refusal, service and volume gates, empty trays, reboot and guarded PIC request",
+    "PIC button ignores stale, duplicate and in-progress requests",
+    "Samba stop waits for workers after the managed parent exits and refuses persistent processes",
+    "host rcS, isolated background, inheritance, rollback and exec errors",
+    "bypasses and invalid hooks rejected with paths and reasons",
+    "required storage and optional Media cron actions checked",
+    "39 SMART rows equal, lock contention now returns 75"
+  ],
+  "release_arm_sha256": "efbf1e24605c12f083a61ad67c939da51123735fa24fab3ba94e7cd08e5e7a38"
+}

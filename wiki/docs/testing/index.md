@@ -1,5 +1,7 @@
 # Collaudi
 
+**SYS-01 · Protezione storage.** [Consegna dei campioni, contesa e ripresa](sys-01-functional.md) documenta la correzione integrata nella candidata 1.91, le prove di guasto in laboratorio e la verifica sul NAS. La politica termica resta invariata.
+
 Il collaudo della candidata [Concessioni Samba per account](accounts.md) verifica la coerenza tra regola della condivisione principale e riepilogo nella dashboard.
 
 [Aree private sul RAID esistente](private-areas.md) raccoglie la matrice SMB sul TS-419P+, i controlli in QEMU e le verifiche ancora necessarie prima della stabile.

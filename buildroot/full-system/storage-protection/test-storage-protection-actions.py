@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Exercise the actual service protection script with isolated service stubs."""
 
+import fcntl
 from pathlib import Path
 import subprocess
 import tempfile
@@ -25,6 +26,8 @@ def test(root):
     (root / "uptime").write_text("100.01 0.000\n")
     (root / "rtorrent-running").touch()
     script(root / "id", "echo 0\n")
+    script(root / "shared-lock", 'exec flock -s -n -E 75 "$2"\n')
+    script(root / "lock", 'exec flock -n -E 75 "$2"\n')
     for name in ("rtorrent", "amule"):
         mode = "managed" if name == "rtorrent" else "running"
         script(root / name, f"""
@@ -41,20 +44,32 @@ esac
 """)
     script(root / "power", f"""
 case "$1" in
-    can-poweroff) test -e '{root}/power-allowed' ;;
-    protective-poweroff) echo simulated-shutdown >>'{root}/log' ;;
+    can-poweroff)
+        echo check >>'{root}/checks'
+        test -e '{root}/power-allowed'
+        # Simulate the publisher changing state during the UART probe.
+        if test -x '{root}/change'; then
+            flock -xn '{runtime}/handoff.lock' '{root}/change' || exit 1
+        fi ;;
+    protective-poweroff)
+        test "$2" = "$(cat '{runtime}/power-reservation')" || exit 1
+        mv '{runtime}/power-reservation' '{runtime}/power-attempt' || exit 1
+        echo simulated-shutdown >>'{root}/log' ;;
 esac
 """)
     guard = (SOURCE / "storage-protection.sh").read_text().replace(
-        "/run/revival-storage-protection/gate", str(runtime / "gate")
+        "/run/revival-storage-protection", str(runtime)
     ).replace("/proc/uptime", str(root / "uptime"))
     (root / "guard.sh").write_text(guard)
     source = (SOURCE / "storage-protection-actions").read_text()
     for before, after in (
         ("PATH=/usr/sbin", f"PATH={root}:/usr/sbin"),
         ("/run/revival-storage-protection", runtime),
+        ("/proc/uptime", root / "uptime"),
         ("/run/revival-supervision", supervisor),
         ("/var/lib/revival-state", state),
+        ("/usr/libexec/revival/storage-protection try-read-lock", f"{root}/shared-lock try-read-lock"),
+        ("/usr/libexec/revival/storage-protection try-lock", f"{root}/lock try-lock"),
         ("/usr/lib/revival/storage-protection.sh", root / "guard.sh"),
         ("/etc/init.d/S53revival-rtorrent", root / "rtorrent"),
         ("/usr/sbin/revival-amule", root / "amule"),
@@ -65,9 +80,9 @@ esac
     action.write_text(source)
     action.chmod(0o755)
 
-    def evaluate(flags, stamp=100):
+    def evaluate(flags, stamp=100, rc=0):
         (runtime / "gate").write_text(f"v1 {stamp} {flags}\n")
-        subprocess.run([action], check=True)
+        assert subprocess.run([action], timeout=4).returncode == rc
 
     evaluate("1 1 1 0 0", stamp=101)
     assert not (root / "log").exists(), "Future gate ignored"
@@ -81,17 +96,105 @@ esac
     (state / "storage-layout-hold").unlink()
     evaluate("0 0 0 0 0")
     assert (root / "log").read_text().splitlines() == ["rtorrent-stop", "rtorrent-start"]
-    evaluate("1 1 1 0 1")
-    assert not (runtime / "power-attempt").exists()
+    trigger = "1 1 1 0 1"
+    episode, attempt = runtime / "shutdown-episode", runtime / "power-attempt"
+    handoff, pending = runtime / "handoff.lock", runtime / "pending"
+    checks, change = root / "checks", root / "change"
+    handoff.touch()
+
+    def count():
+        return (root / "log").read_text().count("simulated-shutdown")
+
+    def confirm(token, expected):
+        for _ in range(40):
+            if count() >= expected:
+                break
+            time.sleep(0.025)
+        assert count() == expected and attempt.read_bytes() == token
+
+    evaluate(trigger)
+    assert not checks.exists()
+    for data in (b"", b"0\n", b"-1\n", b"01\n", b"1", b"1\n2", b"1\n\n",
+                 b"1 \n", b"1\0\n", b"9223372036854775808\n", b"1"*20+b"\n"):
+        episode.write_bytes(data)
+        evaluate(trigger)
+        assert not checks.exists() and not attempt.exists()
+    episode.unlink()
+    episode.symlink_to(runtime / "gate")
+    evaluate(trigger)
+    episode.unlink()
+    assert not checks.exists()
+
+    episode.write_bytes(b"4\n")
+    evaluate(trigger)
+    assert checks.read_text() == "check\n" and not attempt.exists()
     (root / "power-allowed").touch()
-    evaluate("1 1 1 0 1")
-    for _ in range(20):
-        if "simulated-shutdown" in (root / "log").read_text():
-            break
-        time.sleep(0.05)
-    evaluate("1 1 1 0 1")
-    assert (root / "log").read_text().count("simulated-shutdown") == 1
-    print("PASS isolated service suspension/resume, administrative hold, supported shutdown and one-shot latch")
+    for lock in (runtime / "actions.lock", handoff):
+        with lock.open("a") as stream:
+            fcntl.flock(stream, fcntl.LOCK_EX)
+            evaluate(trigger, rc=75)
+    pending.touch()
+    evaluate(trigger, rc=75)
+    pending.unlink()
+    assert checks.read_text() == "check\n" and not attempt.exists()
+    evaluate(trigger, stamp=70)
+    confirm(b"4\n", 1)
+    for stamp in (69, 100):
+        evaluate(trigger, stamp)
+        confirm(b"4\n", 1)
+    (root / "uptime").write_text("450.00 0.000\n")
+    evaluate(trigger)
+    confirm(b"4\n", 1)
+    (root / "uptime").write_text("100.01 0.000\n")
+    evaluate(trigger)
+    assert checks.read_text() == "check\n"*2
+    confirm(b"4\n", 1)
+
+    episode.write_bytes(b"5\n")
+    attempt.write_bytes(b"broken\n")
+    evaluate(trigger)
+    assert checks.read_text() == "check\n"*2
+    assert attempt.read_bytes() == b"broken\n"
+    attempt.write_bytes(b"4\n")
+    for command, path in (
+        ("echo 6", episode),
+        ("echo broken", episode),
+        ("echo 'v1 100 1 1 1 0 0'", runtime / "gate"),
+        ("echo 'v1 69 1 1 1 0 1'", runtime / "gate"),
+        ("echo queued", pending),
+        ("echo hold", supervisor / "maintenance"),
+        ("echo shutdown", supervisor / "shutdown"),
+    ):
+        changed = root / "changed"
+        script(change, f"{command} >'{path}'\ntouch '{changed}'\n")
+        evaluate(trigger, rc=75 if path == pending else 0)
+        assert changed.exists() and path.exists()
+        changed.unlink()
+        confirm(b"4\n", 1)
+        path.unlink()
+        episode.write_bytes(b"5\n")
+    change.unlink()
+
+    script(root / "mv", "exit 1\n")
+    evaluate(trigger)
+    confirm(b"4\n", 1)
+    assert not list(runtime.glob(".attempt.*"))
+    (root / "mv").unlink()
+    episode.write_bytes(b"9223372036854775807\n")
+    evaluate(trigger)
+    confirm(b"9223372036854775807\n", 2)
+    evaluate(trigger)
+    evaluate("1 1 1 0 0")
+    episode.unlink()
+    evaluate("1 1 1 0 0", stamp=69)
+    pending.touch()
+    evaluate("1 1 1 0 0", rc=75)
+    pending.unlink()
+    confirm(b"9223372036854775807\n", 2)
+    evaluate("1 1 1 0 0")
+    assert not attempt.exists()
+    print("PASS isolated pause/resume, holds, episode deduplication, expiry, "
+          "republish, lock contention, pending queue, token and publication faults")
 
 
 if __name__ == "__main__":

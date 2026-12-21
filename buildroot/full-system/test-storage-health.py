@@ -109,12 +109,49 @@ if [ "$mode" = warning ]; then pending=3; fi
 printf '197 Current_Pending_Sector  0x0032   200   200   000    Old_age   Always   -       %s\n' "$pending"
 """, 0o700)
 
-    def sample(uptime, action="sample"):
+    evaluator = work / "bin/storage-protection"
+    submitted = work / "submitted"
+    run_directory = snapshot.parent
+    write(evaluator, """#!/bin/sh
+set -eu
+runtime=$W/run/revival-storage-health
+if [ "$#" = 2 ] && [ "$1" = try-lock ]; then
+    case "$2" in 8|9) ;; *) exit 2 ;; esac
+    [ ! -e "$W/fail-$2" ] || exit 1
+    flock -n -E 75 "$2"
+    if [ "$2" = 9 ] && [ -e "$W/stop-during" ]; then : > "$runtime/stopping"; fi
+    exit 0
+fi
+[ "$#" = 1 ] && [ "$1" = submit ] || exit 2
+[ ! -e /proc/$$/fd/9 ]
+[ /proc/$$/fd/8 -ef "$runtime/sample.lock" ]
+# Independent opens test lock ownership, even if a waiting parent kept a copy.
+exec 6>"$runtime/sample.lock" 7>"$W/run/revival-raid-startup.lock"
+flock -n 7
+rc=0
+flock -n -E 75 6 || rc=$?
+[ "$rc" = 75 ]
+cat > "$runtime/protection-input"
+cat "$runtime/protection-input" > "$W/submitted"
+exec 8>&-
+flock -n 6
+if [ -e "$W/submit-rc" ]; then read -r rc < "$W/submit-rc"; exit "$rc"; fi
+""", 0o700)
+
+    def sample(uptime, action="sample", expected=0, *, delivered=None):
+        if submitted.exists():
+            submitted.unlink()
         write(work / "proc/uptime", f"{uptime}.00 0.00\n")
         result = subprocess.run([busybox, "sh", script, action],
                                 env={"PATH": "/usr/bin:/bin", "W": str(work), "BUSYBOX": busybox},
                                 capture_output=True, text=True, timeout=6)
-        assert result.returncode == 0 and not result.stderr, result
+        assert result.returncode == expected and not result.stderr, result
+        if delivered is None:
+            delivered = expected == 0
+        if delivered:
+            assert submitted.read_bytes() == (run_directory / "protection-input").read_bytes()
+        else:
+            assert not submitted.exists()
         raw = snapshot.read_text()
         assert len(raw) <= 24576 and stat.S_IMODE(snapshot.stat().st_mode) == 0o644
         return json.loads(raw)
@@ -144,6 +181,23 @@ printf '197 Current_Pending_Sector  0x0032   200   200   000    Old_age   Always
 
     assert sample(1)["raid"]["state"] == "absent"
     assert command_log() == []
+    evaluator.rename(work / "disabled")
+    assert sample(2, expected=1)["uptime_seconds"] == 1
+    (work / "disabled").rename(evaluator)
+    for fd in (8, 9):
+        fail = work / f"fail-{fd}"
+        fail.touch()
+        assert sample(3, expected=1)["uptime_seconds"] == 1
+        fail.unlink()
+    for rc in (1, 75):
+        write(work / "submit-rc", f"{rc}\n")
+        assert sample(4, expected=rc, delivered=True)["uptime_seconds"] == 4
+    (work / "submit-rc").unlink()
+    (work / "stop-during").touch()
+    assert sample(5, expected=76)["uptime_seconds"] == 5
+    (work / "stop-during").unlink()
+    assert sample(6, "thermal", expected=76)["uptime_seconds"] == 5
+    sample(7, "start")
     write(array / "diskseq", "20\n")
     write(array / "dev", "9:7\n")
     block_ids = work / "sys/dev/block"
@@ -277,11 +331,11 @@ printf '197 Current_Pending_Sector  0x0032   200   200   000    Old_age   Always
 
     with (work / "run/revival-raid-startup.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        assert sample(4820)["uptime_seconds"] == 4520
+        assert sample(4820, expected=75)["uptime_seconds"] == 4520
     assert command_log() == before_replace
-    run_directory = work / "run/revival-storage-health"
     with (run_directory / "sample.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
+        assert sample(4821, "thermal", expected=75)["uptime_seconds"] == 4520
         with subprocess.Popen([busybox, "sh", script, "stop"]) as stopping:
             for _ in range(20):
                 if (run_directory / "stopping").exists():
@@ -290,7 +344,7 @@ printf '197 Current_Pending_Sector  0x0032   200   200   000    Old_age   Always
             assert (run_directory / "stopping").exists() and stopping.poll() is None
             fcntl.flock(lock, fcntl.LOCK_UN)
             assert stopping.wait(timeout=3) == 0
-    assert sample(5420)["uptime_seconds"] == 4520
+    assert sample(5420, expected=76)["uptime_seconds"] == 4520
     assert sample(5720, "start")["uptime_seconds"] == 5720
 
     write(members[1] / "queue/rotational", "1\n")
@@ -399,11 +453,6 @@ printf '197 Current_Pending_Sector  0x0032   200   200   000    Old_age   Always
     write(mountinfo, managed_mount + "48 2 8:1 / / ro - ext4 /dev/sda1 ro\n")
     write(work / "state/storage-events/fixture", "fixture\n")
     (work / "state/storage-events").chmod(0o700)
-    write(work / "bin/storage-protection", f"""#!/bin/sh
-[ "$1" = evaluate ] || exit 1
-flock -n '{run_directory}/sample.lock' \
-    flock -n '{work}/run/revival-raid-startup.lock' touch '{work}/protection-called'
-""", 0o700)
 
     def readings(now, epoch, reallocated=2, crc=7, status=0, failed=False, pending=0, uncorrectable=0,
                  outcome="Completed without error", history=""):
@@ -451,7 +500,6 @@ flock -n '{run_directory}/sample.lock' \
     assert next(item for item in diagnostics["attributes"] if item["id"] == 188)["raw"] == "65537 2 1"
     assert first["reallocated_sectors"] == 2
     assert next(item for item in diagnostics["trends"] if item["id"] == 5)["delta_7d"] == 1
-    assert (work / "protection-called").exists()
     assert f"23 sdd spinning 9000 48 passed attention - {identity}" in (run_directory / "protection-input").read_text()
 
     _, crc_changed = readings(9300, 1700000300, reallocated=3, crc=8, status=64)

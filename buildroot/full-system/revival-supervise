@@ -75,7 +75,12 @@ check() (
         if [ "$mode" = normal ]; then
             protect_p2p=0
             protection=/run/revival-storage-protection
-            if storage_guard && { [ "$protect_shutdown" = 1 ] || [ "$protect_p2p" = 1 ] ||
+            if [ -e "$protection/pending" ]; then
+                # Recover an interrupted handoff at the existing supervisor
+                # cadence. Never wait for the owner or start a recovery storm.
+                protect_p2p=1
+                /usr/libexec/revival/storage-protection drain 8>&- 9>&- </dev/null >/dev/null 2>&1 &
+            elif storage_guard && { [ "$protect_shutdown" = 1 ] || [ "$protect_p2p" = 1 ] ||
                 [ -e "$protection/resume-rtorrent" ] || [ -e "$protection/resume-amule" ] ||
                 [ -e "$protection/power-attempt" ]; }; then
                 /usr/libexec/revival/storage-protection-actions 8>&- 9>&- </dev/null >/dev/null 2>&1 &

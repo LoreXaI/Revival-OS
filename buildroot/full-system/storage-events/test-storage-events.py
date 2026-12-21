@@ -2,6 +2,7 @@
 """Run the event publisher and sampler against an isolated, standby-safe topology fixture."""
 
 import argparse
+import fcntl
 import json
 from pathlib import Path
 import shlex
@@ -30,7 +31,9 @@ def run_fixture(work, awk):
     dev = work / "dev"
     state.mkdir(mode=0o700)
     native = work / "mdadm"
+    evaluator = work / "storage-protection"
     helper_paths = {
+        "/usr/libexec/revival/storage-protection": evaluator,
         "/usr/lib/revival/storage-events-lib.sh": work / "common",
         "/usr/lib/revival/storage-topology.sh": work / "topology",
         "/usr/lib/revival/storage-settings.sh": work / "settings",
@@ -129,10 +132,40 @@ proc.mkdir()
     write(work / "df-value", "Filesystem 1024-blocks Used Available Capacity Mounted on\n/dev/md7 100 94 6 94% /srv/revival/data\n")
     cache = write(work / "run/revival-storage-health/drive-0", "77 1:1 99 warning 39 1 2 3\n")
 
-    def call(command, *args, expected=0, input_data=None):
-        outcome = subprocess.run([work / command, *args], input=input_data,
+    capacity = work / "capacity-called"
+    write(evaluator, f"""#!/bin/sh
+set -eu
+if [ "$#" = 2 ] && [ "$1" = try-lock ]; then
+    case "$2" in 8|9) ;; *) exit 2 ;; esac
+    [ ! -e "{work}/fail-$2" ] || exit 1
+    flock -n -E 75 "$2"
+    if [ "$2" = 9 ] && [ -e "{work}/stop-during" ]; then : > "{runtime}/stopping"; fi
+    exit 0
+fi
+[ "$#" = 3 ] && [ "$*" = "evaluate-capacity 5 90" ] || exit 2
+[ ! -e /proc/$$/fd/8 ]
+[ ! -e /proc/$$/fd/9 ]
+# A shell parent still holding a reference to either lock would fail here.
+exec 6>"{runtime}/sample.lock" 7>"{work}/run/revival-raid-startup.lock"
+flock -n 6
+flock -n 7
+: > "{capacity}"
+if [ -e "{work}/capacity-rc" ]; then read -r rc < "{work}/capacity-rc"; exit "$rc"; fi
+""", 0o700)
+
+    # Exercise the target shell when present, including its timeout watchdog.
+    busybox = shutil.which("busybox")
+
+    def call(command, *args, expected=0, input_data=None, evaluated=None):
+        if capacity.exists():
+            capacity.unlink()
+        shell = [busybox, "sh"] if command == "monitor" and busybox else []
+        outcome = subprocess.run([*shell, work / command, *args], input=input_data,
                                  capture_output=True, text=True, timeout=12)
         assert outcome.returncode == expected, (command, args, outcome)
+        if evaluated is None:
+            evaluated = command == "monitor" and args != ("stop",) and expected == 0
+        assert capacity.exists() == evaluated, (command, args, outcome)
 
     def event_status():
         return json.loads((runtime / "status.json").read_text())
@@ -146,6 +179,20 @@ proc.mkdir()
     def trend():
         return json.loads(trend_status.read_text())["disks"][0]
 
+    call("monitor", "stop")
+    call("monitor", "sample", expected=1)
+    evaluator.rename(work / "disabled")
+    call("monitor", "start", expected=1)
+    (work / "disabled").rename(evaluator)
+    for fd, path in ((8, runtime / "sample.lock"), (9, work / "run/revival-raid-startup.lock")):
+        with path.open("a") as held:
+            fcntl.flock(held, fcntl.LOCK_EX)
+            call("monitor", "sample", expected=75)
+        failure = work / f"fail-{fd}"
+        failure.touch()
+        call("monitor", "sample", expected=1)
+        failure.unlink()
+    assert not (runtime / "monitor-owner").exists()
     call("monitor", "start")
     assert [entry["code"] for entry in events()] == ["smart-warning", "ext4-errors", "space-low"], events()
     assert (runtime / "monitor-owner").read_text() == "900003 493 55 30\n"
@@ -162,6 +209,10 @@ proc.mkdir()
     assert "0123456789abcdef" not in trend_status.read_text()
     call("monitor", "sample")
     assert len(events()) == 3, events()
+    for rc in (75, 1):
+        write(work / "capacity-rc", f"{rc}\n")
+        call("monitor", "sample", expected=rc, evaluated=True)
+    (work / "capacity-rc").unlink()
     # New SMART result is seen even when the next extra kernel sample is 10 min away.
     write(proc / "uptime", "160.00 0.00\n")
     write(work / "epoch", "1770000060\n")
@@ -193,6 +244,7 @@ proc.mkdir()
     assert events()[-1]["code"] == "raid-recovered"
 
     call("monitor", "stop")
+    call("monitor", "sample", expected=76)
     assert not (proc / "900003").exists()
     call("md-event", "Fail", str(dev / "md7"))
     assert events()[-1]["code"] == "raid-recovered"
@@ -363,6 +415,16 @@ proc.mkdir()
         assert (runtime / "lcd-alert").read_bytes() == lcd
     write(active, f"v2 112860 warning space-low - {'b' * 32}\n")
     assert visible()["code"] == "space-low" and visible()["bay"] is None
+
+    # Unowned array takes the other terminal path. Shutdown may begin mid-sample.
+    (work / "run/revival-raid-startup.owner").unlink()
+    write(work / "capacity-rc", "75\n")
+    call("monitor", "sample", expected=75, evaluated=True)
+    assert not (runtime / "monitor-owner").exists()
+    (work / "capacity-rc").unlink()
+    (work / "stop-during").touch()
+    call("monitor", "sample", expected=76)
+    assert (runtime / "stopping").exists()
 
 
 if __name__ == "__main__":

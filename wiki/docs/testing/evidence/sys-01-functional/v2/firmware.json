@@ -1,0 +1,87 @@
+{
+  "base_p1_sha256": "6a9f0aadd4c1ed30c0a9de9a3bcce8a3084ac2e90ab296bca440abb377db8b1e",
+  "fit_allowed": false,
+  "forward": {
+    "console_sha256": "5bd542a42aa677f84187a5658599ee9dff41f74c406be26235ffab6bf85798c0",
+    "exact_p1_readbacks": 2,
+    "guest_manifest_sha256": "55f58b69e4a61ab81d063744649a23f57210a92423be6d095a677f7944747f3d",
+    "next_p1_sha256": "f84e7320300dc3f706383d9da3c0f14327514caa1ff747437447821bc6e63794",
+    "plan_sha256": "28070765beaaeca6093ba64fdcd2305ab195e92915aad9d5b6a85f21548d48da",
+    "preserve_p2_and_gpt": true,
+    "previous_p1_sha256": "6a9f0aadd4c1ed30c0a9de9a3bcce8a3084ac2e90ab296bca440abb377db8b1e",
+    "result": "pass",
+    "untrusted_rsa_rejected": true,
+    "verdict_sha256": "8423a7aa1b61eb8dec122590e3bde87314c2322558fab7a8a4408a288f7e360d",
+    "verified_staged_images": true
+  },
+  "guest": "ARM926 VersatilePB, no NIC, private raw disk, ephemeral trust",
+  "image_replicas": 2,
+  "normal_boot_proven_here": false,
+  "physical": false,
+  "production_signing": false,
+  "promotion": false,
+  "regular_and_links_verified": 1372,
+  "resident_changes": {
+    "usr/lib/revival/storage-protection.sh": {
+      "mode": "0644",
+      "previous": "bfaabcb60e95c4ea61991155e88d273bf75a08306506f2fa0cfeb6613d639150",
+      "sha256": "9360b1a65dfb81e885f0de1fa3e0f05323cd3fc30c5ed8377693b8cb21be9e7f"
+    },
+    "usr/libexec/revival/config/adapters/storage-protection": {
+      "mode": "0755",
+      "previous": "d03717e8819fabfc391b916dcc71813f732fd4030112881e476bd5f1bb6eb396",
+      "sha256": "49515b4b0879e355321af1e354e7f0f509954aeed0a13e89c81fb5a2cce40c07"
+    },
+    "usr/libexec/revival/storage-protection": {
+      "mode": "0755",
+      "previous": "39a940105c8db8aafb4337e63307587f78d598f053d9cda40fe7b7f839b41e62",
+      "sha256": "376b6dbf1a8ba46b817ad30000f367e89e655bf34fceda67cdfc3a998af4a39c"
+    },
+    "usr/libexec/revival/storage-protection-actions": {
+      "mode": "0755",
+      "previous": "df69c22337c2c31863ca8baaf75d3935e8f73b60b26064f37eb3669f4f5ab8cb",
+      "sha256": "0067ff15ff8b37b9867dce38f7447a791215a601ece18ef57f21483710f8d047"
+    },
+    "usr/libexec/revival/storage-raid-boot": {
+      "mode": "0755",
+      "previous": "b3799257eacb751d0947be37627ab86d15d0b8ca31ebfd18b4b1c57eba69d25c",
+      "sha256": "9fb3a757573bf02748f40582357d3ecb50e1a5f910d0f93838b903580e39ce3e"
+    },
+    "usr/sbin/revival-orderly-power": {
+      "mode": "0755",
+      "previous": "18753b1c5afacf9f4cfa84dcf00b77c107c044d762002b7d1cdaa609bb6e427d",
+      "sha256": "11cafa547a96eb6cee84c8d24be30c01ea0d09d33e5631c3bfe942a752d51425"
+    },
+    "usr/sbin/revival-storage-events": {
+      "mode": "0755",
+      "previous": "fe74831f2ccfb47e7d273a1cb74d11ac530846dcaacc6dab91dfe7479d48c65a",
+      "sha256": "881fbf0bce59e4a153d8f9262c21f2f22b04435da61eab9385f136f30adb0a10"
+    },
+    "usr/sbin/revival-storage-health": {
+      "mode": "0755",
+      "previous": "333a05ce860a708a4bd356a1cfa37603a4183e38e2b55f35f6883f5e344916b9",
+      "sha256": "1638217e4ecb956993d2009964c029b904260e2197e2ecee78f395a6fb92741d"
+    },
+    "usr/sbin/revival-supervise": {
+      "mode": "0755",
+      "previous": "a55f6a736e597e42ed517be0936648b641482f409659c24f61f6f234f29feb43",
+      "sha256": "ed83fb7a6919da8d3755edece80768fb2e0ae3f665200ddbd7523ae3483d1a7a"
+    }
+  },
+  "reverse": {
+    "console_sha256": "c5e378e31faca2d1b971db00e638852c07d45e6451e3f4e84d8fd24e54e8e49e",
+    "exact_p1_readbacks": 2,
+    "guest_manifest_sha256": "f2ff904a78381b6902ef9ddf5b45f7291caa70f65c6b727615630dd4142bd245",
+    "next_p1_sha256": "6a9f0aadd4c1ed30c0a9de9a3bcce8a3084ac2e90ab296bca440abb377db8b1e",
+    "plan_sha256": "afba49911390e15f4c42db694e88df854c55ac3174053cbd2fc3d2f71fcf5a33",
+    "preserve_p2_and_gpt": true,
+    "previous_p1_sha256": "f84e7320300dc3f706383d9da3c0f14327514caa1ff747437447821bc6e63794",
+    "result": "pass",
+    "untrusted_rsa_rejected": true,
+    "verdict_sha256": "8423a7aa1b61eb8dec122590e3bde87314c2322558fab7a8a4408a288f7e360d",
+    "verified_staged_images": true
+  },
+  "schema": "sys01-operational-arm926-rescue-v1",
+  "source": "e08fad155df79cfed2047ac12942c120c614b9e2",
+  "target_p1_sha256": "f84e7320300dc3f706383d9da3c0f14327514caa1ff747437447821bc6e63794"
+}

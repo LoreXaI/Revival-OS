@@ -18,7 +18,7 @@ notified=
 protective=0
 case "$#:${1:-}" in
     1:prepare|1:reboot|1:status|1:poweroff|1:can-poweroff) action=$1; mode=$action ;;
-    1:protective-poweroff) action=poweroff; mode=poweroff; protective=1 ;;
+    2:protective-poweroff) episode=$2; action=poweroff; mode=poweroff; protective=1 ;;
     *) printf 'Usage: %s {prepare|reboot|status|poweroff|can-poweroff}\n' "$0" >&2; exit 2 ;;
 esac
 [ "$(id -u)" = 0 ] || { printf '%s\n' 'Revival power requires root.' >&2; exit 1; }
@@ -173,6 +173,7 @@ if [ "$protective" -eq 1 ]; then
     step=storage-protection
     . /usr/lib/revival/storage-protection.sh
     storage_guard && [ "$protect_shutdown" = 1 ] &&
+        /usr/libexec/revival/storage-protection authorize "$episode" &&
         [ ! -e /run/revival-supervision/maintenance ] &&
         [ ! -e /run/revival-supervision/shutdown ] ||
         fail 'The confirmed storage protection request is no longer active.'

@@ -3,6 +3,7 @@
 
 from pathlib import Path
 import subprocess
+import time
 from tempfile import TemporaryDirectory
 
 
@@ -73,12 +74,22 @@ with TemporaryDirectory(prefix="revival-service-supervision-") as temporary:
         (fixture / directory).mkdir(mode=0o700)
         (fixture / directory / "recovery-intent").write_text(mode + "\n")
     execute(command, "arm")
+    protection = fixture / "protection"
+    protection.mkdir()
+    drain = fixture / "drain"
+    drain.write_text('#!/bin/sh\nset -eu\ntest "$*" = drain\n'
+                     'test ! -e /proc/$$/fd/8 && test ! -e /proc/$$/fd/9 || exit 1\n'
+                     f'touch "{protection}/drained"\n')
+    drain.chmod(0o700)
     script = fixture / "supervisor"
     fixture_script(
         (HERE / "revival-supervise").read_text(), script,
         {
             "/run/revival-supervision": runtime,
             "/sys/class/block/md0/md": md,
+            "/usr/libexec/revival/storage-protection": drain,
+            "/run/revival-storage-protection": protection,
+            "/usr/lib/revival/storage-protection.sh": fixture / "absent",
             "/run/revival-smb/": str(service) + "/",
             "/run/revival-nfs-read-only/": str(fixture / "nfs") + "/",
             "/run/revival-rtorrent/": str(fixture / "rtorrent") + "/",
@@ -96,6 +107,7 @@ with TemporaryDirectory(prefix="revival-service-supervision-") as temporary:
     assert execute(script, "status") == "mode=normal\nraid=degraded\nobserver=retry-started\n"
     assert call_log.read_text().splitlines() == ["observer-command"]
     call_log.unlink()
+    (protection / "pending").touch()
     execute(script, "maintenance")
     assert execute(script, "status") == "mode=maintenance\nraid=degraded\n"
     execute(command, "claim", "read-write", code=3)
@@ -103,7 +115,14 @@ with TemporaryDirectory(prefix="revival-service-supervision-") as temporary:
     (md / "degraded").write_text("0\n")
     (md / "sync_action").write_text("check\n")
     (md / "mismatch_cnt").write_text("0\n")
+    assert not (protection / "drained").exists()
     execute(script, "resume")
+    for _ in range(100):
+        if (protection / "drained").exists():
+            break
+        time.sleep(.01)
+    assert (protection / "drained").exists()
+    (protection / "pending").unlink()
     assert execute(script, "status") == "mode=normal\nraid=checking\nobserver=retry-started\n"
     assert call_log.read_text().splitlines() == ["observer-command"]
     call_log.unlink()

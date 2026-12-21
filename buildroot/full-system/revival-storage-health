@@ -38,15 +38,18 @@ if [ "$action" = stop ]; then
     done
     exit 0
 fi
-flock -n 8 || exit 0
+# Sampling is nonblocking. Propagate 75 on contention and 76 on shutdown.
+evaluator=/usr/libexec/revival/storage-protection
+[ -x "$evaluator" ] || exit 1
+REVIVAL_LOCK_ROLE=health-$action "$evaluator" try-lock 8
 if [ "$action" = start ]; then
     rm -f "$runtime/stopping"
 fi
-[ ! -e "$runtime/stopping" ] || exit 0
+[ ! -e "$runtime/stopping" ] || exit 76
 
 # The same lock serializes readonly and readwrite transitions. Never wait for it.
 exec 9>"$run/revival-raid-startup.lock"
-flock -n 9 || exit 0
+REVIVAL_LOCK_ROLE=health-$action "$evaluator" try-lock 9
 read -r uptime rest <"$proc/uptime"
 uptime=${uptime%%.*}
 case "$uptime" in ''|*[!0-9]*) exit 1 ;; esac
@@ -813,8 +816,11 @@ if [ -n "$system_device" ]; then system_device="\"$system_device\""; else system
 chmod 0644 "$staging"
 mv -f "$staging" "$runtime/status.json"
 mv -f "$thermal_staging" "$runtime/thermal"
-mv -f "$protection_staging" "$runtime/protection-input"
-exec 8>&- 9>&-
-if [ ! -e "$runtime/stopping" ] && [ -x /usr/libexec/revival/storage-protection ]; then
-    /usr/libexec/revival/storage-protection evaluate >/dev/null 2>&1 || :
-fi
+# Hand off a complete, unlinked snapshot. Only the evaluator can publish
+# protection-input, after admission into its recoverable RAM queue.
+exec <"$protection_staging"
+rm -f -- "$protection_staging"
+trap - EXIT
+exec 9>&-
+[ ! -e "$runtime/stopping" ] || exit 76
+exec "$evaluator" submit

@@ -1,0 +1,107 @@
+{
+  "events_sha256": "ff050ffec834714e9693f7035bf6252ae63d12b08c56435687cd595260ecc774",
+  "pending_ids": [
+    20024496000,
+    20997416000
+  ],
+  "committed": [
+    {
+      "id": 20024496000,
+      "input_uptime": 19,
+      "evaluated": 21,
+      "mode": "normal",
+      "reason": "-",
+      "current": false,
+      "expired": false,
+      "disks": 2,
+      "capacity_rc": 0,
+      "policy_match": true
+    },
+    {
+      "id": 20997416000,
+      "input_uptime": 20,
+      "evaluated": 21,
+      "mode": "normal",
+      "reason": "-",
+      "current": true,
+      "expired": false,
+      "disks": 2,
+      "capacity_rc": 0,
+      "policy_match": true
+    },
+    {
+      "id": 24199830000,
+      "input_uptime": 23,
+      "evaluated": 24,
+      "mode": "normal",
+      "reason": "-",
+      "current": true,
+      "expired": false,
+      "disks": 2,
+      "capacity_rc": 0,
+      "policy_match": true
+    },
+    {
+      "id": 28869800000,
+      "input_uptime": 23,
+      "evaluated": 28,
+      "mode": "normal",
+      "reason": "-",
+      "current": true,
+      "expired": false,
+      "disks": 2,
+      "capacity_rc": 0,
+      "policy_match": true
+    }
+  ],
+  "critical": [
+    {
+      "id": 28948891000,
+      "input_uptime": 100,
+      "evaluated": 161,
+      "mode": "paused",
+      "reason": "heat",
+      "current": false,
+      "expired": false,
+      "disks": 1,
+      "capacity_rc": 0,
+      "policy_match": true
+    },
+    {
+      "id": 28962318000,
+      "input_uptime": 160,
+      "evaluated": 161,
+      "mode": "shutdown",
+      "reason": "protective-shutdown",
+      "current": false,
+      "expired": false,
+      "disks": 1,
+      "capacity_rc": 0,
+      "policy_match": true
+    },
+    {
+      "id": 28976070000,
+      "input_uptime": 161,
+      "evaluated": 161,
+      "mode": "paused",
+      "reason": "-",
+      "current": true,
+      "expired": false,
+      "disks": 1,
+      "capacity_rc": 0,
+      "policy_match": true
+    }
+  ],
+  "last_confirmed": {
+    "id": 28962318000,
+    "input_uptime": 160,
+    "evaluated": 161,
+    "mode": "shutdown",
+    "reason": "protective-shutdown",
+    "current": false,
+    "expired": false,
+    "disks": 1,
+    "capacity_rc": 0,
+    "policy_match": true
+  }
+}

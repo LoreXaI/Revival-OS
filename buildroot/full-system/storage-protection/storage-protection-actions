@@ -8,7 +8,7 @@ runtime=/run/revival-storage-protection
 [ -d "$runtime" ] && [ ! -L "$runtime" ] || exit 0
 . /usr/lib/revival/storage-protection.sh
 exec 8>"$runtime/actions.lock"
-flock -n 8 || exit 0
+/usr/libexec/revival/storage-protection try-lock 8
 [ ! -e /run/revival-supervision/shutdown ] &&
     [ ! -e /run/revival-supervision/maintenance ] && storage_guard || exit 0
 
@@ -25,14 +25,67 @@ managed_client() {
     fi
 }
 
-if [ "$protect_shutdown" = 1 ]; then
-    if [ ! -e "$runtime/power-attempt" ] && /usr/sbin/revival-orderly-power can-poweroff 8>&-; then
-        : >"$runtime/power-attempt"
-        nohup /usr/sbin/revival-orderly-power protective-poweroff 8>&- </dev/null >"$runtime/power.log" 2>&1 &
-        exit 0
+# The token belongs to the confirmed episode, not to the expiry of a gate.
+# Read exactly one canonical positive signed 64-bit decimal plus a newline.
+read_token() {
+    local size
+    [ -f "$1" ] && [ ! -L "$1" ] || return 1
+    size=$(wc -c <"$1") && [ "$size" -ge 2 ] && [ "$size" -le 20 ] || return 1
+    IFS= read -r token <"$1" && [ "$size" -eq "$((${#token}+1))" ] || return 1
+    case "$token" in ''|0*|*[!0-9]*) return 1 ;; esac
+    [ "${#token}" -lt 19 ] || [ "$token" \< 9223372036854775808 ]
+}
+
+power_check() {
+    local token temporary version stamp p2p index maintenance capacity shutdown extra uptime
+    /usr/libexec/revival/storage-protection try-read-lock 7 || exit "$?"
+    [ ! -e "$runtime/overflow" ] && [ ! -e "$runtime/pending" ] && [ ! -L "$runtime/pending" ] || return 1
+    [ ! -e /run/revival-supervision/shutdown ] &&
+        [ ! -e /run/revival-supervision/maintenance ] && storage_guard || exit 0
+    if [ "$1" = retire ]; then
+        # storage_guard masks shutdown after 30 s, even while other bits are fresh.
+        [ ! -e "$episode" ] && [ ! -L "$episode" ] && [ "$protect_fresh" = 1 ] || return 1
+        IFS=' ' read -r version stamp p2p index maintenance capacity shutdown extra <"$runtime/gate" &&
+            [ "$shutdown" = 0 ] && IFS=' ' read -r uptime _ </proc/uptime &&
+            [ "$((${uptime%%.*}-stamp))" -le 30 ] || return 1
+        rm -f -- "$attempt" "$reservation"
+        return
     fi
-else
-    rm -f -- "$runtime/power-attempt"
+    [ "$protect_shutdown" = 1 ] && read_token "$episode" || return 1
+    if [ "$1" = check ]; then
+        requested=$token
+    else
+        [ "$requested" = "$token" ] || return 1
+    fi
+    if [ -e "$attempt" ] || [ -L "$attempt" ]; then
+        read_token "$attempt" && [ "$token" != "$requested" ] || return 1
+    fi
+    [ "$1" = reserve ] || return 0
+    temporary=$(mktemp "$runtime/.attempt.XXXXXX") || return 1
+    if printf '%s\n' "$requested" >"$temporary" && mv -f -- "$temporary" "$reservation"; then
+        return 0
+    fi
+    rm -f -- "$temporary"
+    return 1
+}
+
+episode=$runtime/shutdown-episode
+attempt=$runtime/power-attempt
+reservation=$runtime/power-reservation
+handoff=$runtime/handoff.lock
+if [ -f "$handoff" ] && [ ! -L "$handoff" ]; then
+    # Release the handoff lock for the UART check and before launching any service.
+    if [ "$protect_shutdown" = 1 ]; then
+        if power_check check 7<"$handoff" &&
+            /usr/sbin/revival-orderly-power can-poweroff 8>&- &&
+            power_check reserve 7<"$handoff"; then
+            nohup /usr/sbin/revival-orderly-power protective-poweroff "$requested" 8>&- </dev/null >"$runtime/power.log" 2>&1 &
+            exit 0
+        fi
+    elif [ -e "$attempt" ] || [ -e "$reservation" ]; then
+        power_check retire 7<"$handoff" || :
+    fi
 fi
+[ ! -e "$runtime/overflow" ] && [ ! -e "$runtime/pending" ] || exit 75
 managed_client rtorrent /etc/init.d/S53revival-rtorrent
 managed_client amule /usr/sbin/revival-amule
