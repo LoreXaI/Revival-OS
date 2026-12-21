@@ -8,6 +8,16 @@ La pubblicazione richiede un volume disponibile e una cartella con permessi coer
 | NFS | Volume e percorso esportato, client ammessi e modalità di accesso. |
 | SFTP dati | Account Linux abilitato, cartella concessa al gruppo, permessi effettivi e porta in ascolto. |
 
+## Verificare un account Samba
+
+Nel ramo sperimentale 1.91 la colonna **Concessione Samba** si riferisce solo alla condivisione principale.
+
+1. In **Utenti e gruppi** aggiorna lo stato e verifica il nome della condivisione accanto al permesso. Durante il salvataggio attendi il recupero automatico. Se resta «Permesso temporaneamente non disponibile» usa **Rileggi** appena la pubblicazione è terminata. Uno stato indisponibile non certifica una revoca.
+2. In **Utenti Samba** verifica se la principale usa regole individuali o di gruppo. In **Permessi per cartella** verifica le appartenenze e le altre condivisioni che raggiungono il percorso, comprese le cartelle superiori. Controlla separatamente gli export NFS per computer e le concessioni SFTP.
+3. Per stabilire se l'accesso è utilizzabile controlla il servizio, il volume e i permessi Linux della cartella. Per un collaudo di scrittura usa esclusivamente una directory di prova autorizzata. Un diniego su una condivisione non implica lo stesso esito attraverso un'altra.
+
+[Comportamento del riepilogo e criteri di ritorno](../testing/accounts.md)
+
 ## Concedere accesso via SFTP
 
 1. Verifica che il volume dati primario sia disponibile e individua il percorso relativo della cartella.

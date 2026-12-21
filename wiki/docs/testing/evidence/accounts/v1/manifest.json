@@ -1,0 +1,31 @@
+{
+  "attachments": {
+    "checks.json": "61dc21904238420ba7625dcf0da505a564dea4e97508a765ab08c159560fb514"
+  },
+  "fit_allowed": false,
+  "reproduce": [
+    "From the code revision, run bash buildroot/full-system/access/test-group-ids.sh using native Jansson.",
+    "Run python3 -B test-settings.py and python3 -B test-share-permissions.py from ui/phase4 in a disposable browser fixture.",
+    "Stage only revival-access over the indicated root and run test-access-qemu.py --native-samba --group-samba --group-files with matching --qemu --kernel --dtb --dtc --root --disk --overlay --log.",
+    "The separate primary list comparison, private raw logs and original binary inputs require the laboratory archive.",
+    "On a disposable copy test the exact image and its predecessor with the ARM926 recovery harness and guest trust anchors. Physical postflight is a separate observation."
+  ],
+  "sources": {
+    "candidate": "8caabe228351774008f58f93c66f67821f08e9f4",
+    "commit": "a3f7ae4f1ed6165e46b54e865ae641584a462ef4",
+    "sha256": {
+      "access_source": "6cb360f586ae77e1a5a05f1f8e8fff6b6d6f18b053f947269fab6b35e2abf7ca",
+      "compiler": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+      "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+      "dtc": "e25cdcb5b85080db915c3aa81d5e49b9f27edc30be91aa9aa8e2023b759610f5",
+      "harness": "64da65d932376389c8327d2da60609430b283c2ae1d6a7e2a047654fc5c3c11d",
+      "jansson": "0b8f8f9279c6207d845620862e356ca18f7fc7de298d3c96b8a7bc5de4f6919b",
+      "kernel": "2c0e1ba396acbaff5b01d05bbde7bfcb185c194026034667d1f4860631116819",
+      "p1": "52406872483181f1054ea7b4d05a53a5201ab9584983feaa0c200ad67665a7a4",
+      "policy_source": "0e3dcaae44d69cdbfa058c4c5016ba835c30fda06ba58298f80c1d77a6c67337",
+      "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49"
+    }
+  },
+  "topic": "accounts",
+  "version": "v1"
+}

@@ -1,0 +1,95 @@
+{
+  "candidate": "8caabe228351774008f58f93c66f67821f08e9f4",
+  "code": "a3f7ae4f1ed6165e46b54e865ae641584a462ef4",
+  "dashboard": {
+    "launcher": "Firefox",
+    "repeat_writes": false,
+    "retries_ms": [
+      400,
+      1200
+    ],
+    "synthetic_api": true,
+    "tested": [
+      "publication busy",
+      "fresh grant after retry",
+      "persistent unavailable",
+      "navigation",
+      "group update",
+      "revoke",
+      "volume read only",
+      "legacy API"
+    ],
+    "width_px": 500
+  },
+  "exact_p1": {
+    "firefox_extracted_assets": true,
+    "first_attempt": "stopped at smbstatus, original checks retained on replay",
+    "guest_access_blocks": 10,
+    "guest_rescue_gpt_p2_identical": true,
+    "guest_rescue_install_and_return": true,
+    "reproducible_builds": 2,
+    "review": "independent",
+    "sha256": "b6c1b18e53a5f25aaf7d9535aedb43d6805a7dbd1f321bef0099f770c64c772a"
+  },
+  "excluded": [
+    "intermediate build with changed source digest"
+  ],
+  "fit_allowed": false,
+  "guest": {
+    "baseline": {
+      "access_elf_sha256": "68d2bd5e43a5cebf200b088bafa48fbc830620344caaa59481c49ca7d75080dc",
+      "pass": 10,
+      "publication_lock_held_by_writer": false
+    },
+    "experimental02": {
+      "access_elf_sha256": "4105a3c921af4444c49ade9a02e60b3e59c7ee9fb4b3546c449e4b3f174d6258",
+      "pass": 10,
+      "publication_lock_held_by_writer": false
+    },
+    "final": {
+      "access_elf_sha256": "4105a3c921af4444c49ade9a02e60b3e59c7ee9fb4b3546c449e4b3f174d6258",
+      "pass": 10,
+      "publication_lock_held_by_writer": true,
+      "tests": [
+        "owner compatibility, account creation, stale revision, authentic read, and RAID read-only protection",
+        "native Samba read/write permissions on disposable writable fixture",
+        "native user selection, UID continuity, encrypted share access, guarded permissions and common rotation",
+        "write interrupted after passdb, grant suspended, old SMB users available, retry and independent revoke",
+        "required and optional SMB3 encryption on separate shares, signing, matching payloads and legacy state",
+        "authority of groups on data, per-account grants replaced, nested SMB and Files scope, symlink rejected",
+        "independent group access while data still publishes the entire volume",
+        "missing folder excludes only its share and prevents reboot into a legacy root",
+        "group folders, live revoke, separate removal of obsolete grants, read-only and legacy continuity",
+        "reconstructed identities, permission changes, password rotation, revocation and preserved owner"
+      ]
+    }
+  },
+  "host": {
+    "asan_ubsan": 4,
+    "lists_sha256": "f133e42aaa41c529a49175e4c32540a7a52b092352e2d2db2694e9e8b5331854",
+    "lists_size_bytes": 186600,
+    "primary_mock_nss_equal": 2304,
+    "regular": 4,
+    "response_example_bytes": 6986,
+    "response_limit_bytes": 8192
+  },
+  "integrated_image": true,
+  "physical": {
+    "automatic_confirmation_observed_directly": false,
+    "boot_changed": true,
+    "dashboard_summary": true,
+    "explicit_confirm_rc": 3,
+    "ext4_errors": 0,
+    "healthy": true,
+    "installed": true,
+    "kernel_and_gpt_unchanged": true,
+    "payload_files": 4,
+    "private_areas": false,
+    "proof_sha256": "ac1ac275b274ad1d7edc930449c6109e3dd4c6330aab5c733eef71db6614f222",
+    "raid": "[UU] idle",
+    "reverse_tested_on_device": false,
+    "stack": "S1",
+    "verified": true
+  },
+  "profile": "ARM926 / 8139cp / synthetic RAID1 / isolated user networking"
+}
