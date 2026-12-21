@@ -58,3 +58,70 @@ Il guardiano del banco segue un percorso separato. Due processi C sintetici hann
 B conserva l'esclusiva del banco. Prima di ogni eventuale misura occorrono un nuovo controllo di ammissione e un accordo sullo stop degli altri lavori. Per la quiete del prodotto si propone un ordine A–B–B–A con quattro finestre di 300 s e fase civile omologa. I cinque punti percentuali di CPU sono un obiettivo esplorativo. Per ritirare le proposte usare come riferimento la base `cf20505`, oppure annullare i due commit indipendenti su un ramo di prova. Nessun rollback richiesto sul banco.
 
 [Ricetta e test](https://github.com/LoreXaI/Revival-OS/tree/8cd0348355e796a1cb13f14641bf61dc48bdc351/tools/sys-01) · [Tracce aggregate](evidence/sys-01/v1/traces.json) · [Risultati](evidence/sys-01/v1/results.json) · [Controlli](evidence/sys-01/v1/checks.json) · [Manifesto](evidence/sys-01/v1/manifest.json) · [Impronte](evidence/sys-01/v1/SHA256SUMS.txt)
+
+## Un produttore per cron e termica
+
+**Il problema di sincronizzazione è riproducibile anche sul codice di riferimento strumentato.** Un campionatore può restituire successo senza aver aggiornato nulla. Lo stesso vale per il valutatore successivo. Nelle prove periodiche la riduzione del lavoro sovrapposto non ha giustificato una nuova politica di campionamento. Il prossimo intervento funzionale deve rendere visibili gli esiti e la generazione effettivamente valutata. Qualificare separatamente qualunque cambiamento di frequenza.
+
+### Quali scadenze conservare
+
+| Chiamante o consumatore | Contratto osservato nella base 1.91 r5 |
+|---|---|
+| Cron | Avvia sample ogni cinque minuti. L'intervallo SMART configurato di default è 30 minuti. Il servizio eventi ha un proprio lock di campionamento e condivide il lock RAID. |
+| Termica | Lancia thermal in background ogni 30 secondi e consulta la cache a intervalli di almeno 5 secondi. Il percorso SoC, PIC, ventola e pulsante continua indipendentemente da SATA. |
+| Dischi | Riutilizzo dello stato di alimentazione per meno di 15 s a identità stabile e senza nuovo I/O. La termica ha una soglia di rinnovo SMART di 210 s e può riprendere un'indicazione di I/O RAID per 75 s. Stato ATA, temperatura, errori, manutenzione e timer restano discriminanti. |
+| Ventola | Pubblicazione valida fino a 75 s. Per un disco in rotazione la temperatura è valida fino a 300 s, salvo finestra di quiete ATA verificata. Lo standby ammette l'ultimo valore o un valore prudenziale. |
+| Dashboard | Consulta lo stato pubblicato. La freschezza diagnostica dipende dall'intervallo configurato. Una diagnostica ancora valida può già essere inutilizzabile per la ventola. |
+| Protezione | Accetta una pubblicazione fino a 330 s. Una misura termica corrente richiede disco in rotazione, identità valida e al massimo 300 s dal campione. Una nuova pubblicazione non costituisce una seconda lettura SMART. |
+
+Le [39 osservazioni su BusyBox](evidence/sys-01/sync-v1/host.json) usano tempi sintetici e le funzioni della base. A parità di condizioni a 210 s cron conserva le due misure e thermal le rinnova. Con dati di un membro in rotazione e pubblicazione appena aggiornata, il livello richiesto passa a full a 301 s anche con diagnostica fresh. Nella prova di contesa la cache invariata provoca full a 76 s. Si tratta di richieste della politica, senza misura meccanica della ventola.
+
+### Dodici finestre ARM926
+
+Ogni cella è un avvio di 300 s, con servizi autonomi, PIC attivo e SoC sintetico a 36 °C. La sonda comune distingue il lock occupato da un errore di sistema e registra letture e pubblicazioni. Il riferimento usa il comportamento originale strumentato. Il profilo ottimizzato applica solo le due riduzioni di processi. Ripresa e coordinatore partono dai cicli originali. La ripresa rilascia entrambi i lock e riprova una sola volta dopo 5 s sul processo in background, solo in caso di occupazione confermata. Il coordinatore aggiunge richieste pendenti per chiamante e un marcatore di generazione pubblicato dopo le tre sostituzioni in RAM. Con entrambe le richieste pendenti sceglie thermal. È un'ipotesi da verificare in tutti i regimi, specialmente in manutenzione.
+
+| Profilo e fase iniziale | Richieste | Pubblicazioni complete | Saltate | Al bordo | Recuperate¹ | Stato ATA / SMART² | Età massima cache / SMART al consumo (s) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Standby 04:30 · riferimento | 10 | 10 | 0 | 0 | 0 | 18 / 0 | 33 / — |
+| Standby · ottimizzato | 11 | 9 | 2 | 0 | 0 | 18 / 0 | 65 / — |
+| Standby · ripresa | 10 | 10 | 0 | 0 | 0 | 18 / 0 | 33 / — |
+| Standby · coordinatore | 10 | 10 | 0 | 0 | 0 | 18 / 0 | 32 / — |
+| Attivi 04:28 · riferimento | 10 | 8 | 2 | 0 | 0 | 16 / 2 | 61 / 222 |
+| Attivi · ottimizzato | 11 | 8 | 2 | 1 | 0 | 16 / 2 | 63 / 218 |
+| Attivi · ripresa | 11 | 10 | 1 | 0 | 2 | 20 / 2 | 38 / 221 |
+| Attivi · coordinatore | 11 | 10 | 1 | 0 | 3 | 18 / 2 | 62 / 219 |
+| Attivi 04:45 · riferimento | 11 | 9 | 1 | 1 | 0 | 18 / 2 | 32 / 218 |
+| Attivi · ottimizzato | 11 | 10 | 0 | 1 | 0 | 20 / 2 | 34 / 219 |
+| Attivi · ripresa | 10 | 9 | 0 | 1 | 0 | 18 / 2 | 33 / 222 |
+| Attivi · coordinatore | 10 | 8 | 1 | 1 | 0 | 16 / 2 | 63 / 223 |
+
+¹ Già incluse nelle pubblicazioni. ² Comandi ai dispositivi simulati nelle richieste intere, esclusi preriscaldamento e tentativi incompleti. Il calendario è indicato in minuti e secondi prima del preriscaldamento. Solo le ultime due fasi hanno le stesse risposte disco. La sonda legge il tempo di acquisizione registrato dal prodotto, che usa l'uptime intero a inizio campionamento.
+
+Delle 126 richieste, 111 hanno pubblicato i tre file e ottenuto ritorno zero dal valutatore, 10 sono saltate e 5 restano troncate al bordo. In nessuna delle dodici finestre il coordinatore ha accorpato due richieste. Otto dei 222 passaggi per disco completi hanno evitato un comando di stato ATA. In ciascuna finestra con dischi attivi i comandi SMART estesi sono due. Lo standby registra zero richieste di attributi. La variazione dei comandi di alimentazione segue anche il numero di controlli completati.
+
+In 10 dei 12 rifiuti sul lock RAID la notifica cade tra la presa del lock da parte di storage-events e l'uscita del suo processo. L'intervallo è un indizio di sovrapposizione, senza prova del proprietario all'istante del rifiuto. Anche il servizio eventi registra 14 prese mancate su 60 passaggi. Il suo controllo originale non distingue ogni errore di flock dalla contesa. Serve includere eventi e manutenzione nella diagnosi prima di spostare cron.
+
+Il lettore termico ha accettato tutte le 669 coppie osservate. La massima età della pubblicazione al consumo è 65 s, quella dei campioni in rotazione 223 s. QK ha verificato 684 cicli PIC interi, con 53–57 letture cache per cella nei [risultati per finestra](evidence/sys-01/sync-v1/results.json). Questi conteggi riguardano il guest e non garantiscono le scadenze sul Kirkwood. Non è stato osservato un superamento di soglia in queste finestre. Un avvio per cella non consente una stima di ripetibilità.
+
+### Che cosa succede se due richieste coincidono
+
+Quattro avvii di guasto separati controllano la sequenza senza servizi concorrenti. Il primo tentativo, escluso, aspettava due rifiuti sul lock RAID. Il replay diagnostico ha visto un solo marcatore su quel lock. L'inizializzazione della fixture si è interrotta. Nella serie valida i chiamanti raggiungono il lock RAID in ordine controllato mentre il detentore lo conserva.
+
+| Politica | Pubblicazioni dopo il rilascio | Comandi di alimentazione / SMART |
+|---|---:|---:|
+| Riferimento | 0 | 0 / 0 |
+| Sole ottimizzazioni | 0 | 0 / 0 |
+| Ripresa individuale | 2 | 2 / 2 |
+| Coordinatore | 1 per entrambi i chiamanti | 2 / 2 |
+
+La ripresa individuale riusa le misure del primo giro. Il coordinatore evita la seconda elaborazione, con **zero comandi disco aggiuntivi risparmiati**. Se il lock rimane occupato o interviene lo stop, nessun accesso ai dischi. Con errore dopo il primo rename la nuova generazione non è attestata. Il marcatore da solo non rende atomica la vista dei tre file per i consumatori attuali. Restano da qualificare letture consistenti, riuso PID, offerte orfane, cancellazione e rientro dopo stop/start. Le richieste del prototipo sono locali al guest e non sono una coda durevole.
+
+**Secondo esito silenzioso riprodotto su tutte e quattro le configurazioni.** Con evaluate.lock trattenuto, il nuovo campione viene pubblicato, il valutatore restituisce zero e il suo status rimane identico. Rilasciato il lock, lo status cambia al controllo successivo. Bisogna distinguere la pubblicazione del campione dalla conferma della sua valutazione. Una perdita di protezione fisica non è dimostrata.
+
+### Decisione e prosecuzione
+
+Mantenere gli ingressi distinti e la cache per disco. Prima di introdurre un arbitro in produzione, provare ricevute separate per richiesta, pubblicazione ed effettiva valutazione della generazione, anche se il valore è invariato. Un recupero deve rifare l'ammissione completa, rispettare arresto e transizioni RAID e mantenere il ripiego su dati scaduti. La semplice ripresa può aumentare le interrogazioni. Il coordinatore per ora non è qualificato. Nessun nuovo demone, intervento sul NAS o aggiornamento dei coefficienti.
+
+Il [guardiano C](evidence/sys-01/sync-v1/deadline.json) ha raccolto 18 figli su nove coppie locali. Il [supervisore di B](evidence/sys-01/sync-v1/supervisor.json) ha completato due cicli nominali e interrotto dieci casi anomali. Il proprietario ha dovuto terminare e raccogliere un lettore sospeso. La chiusura SSH e il controllo dei residui remoti restano aperti. Prosegue la sospensione delle sole prestazioni ETH-06.
+
+[Codice e riproduzione](https://github.com/LoreXaI/Revival-OS/tree/0e7d5e70f9df8626b4ff6c81e92c5857e613d44d/tools/sys-01) · [Osservazioni](evidence/sys-01/sync-v1/observations.json) · [Contesa imposta](evidence/sys-01/sync-v1/collisions.json) · [Verifiche dei guasti](evidence/sys-01/sync-v1/faults.json) · [Manifesto](evidence/sys-01/sync-v1/manifest.json) · [Impronte](evidence/sys-01/sync-v1/SHA256SUMS.txt)

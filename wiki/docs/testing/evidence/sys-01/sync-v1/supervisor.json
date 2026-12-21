@@ -1,0 +1,274 @@
+{
+  "case_count": 12,
+  "cases": [
+    {
+      "admitted": true,
+      "deadline_stop_after_boundary_ns": null,
+      "failure": [],
+      "fixture_removed": true,
+      "fresh_post_replay_passed": true,
+      "owner_reaped_and_closed": true,
+      "samples": {
+        "health": 2,
+        "irq": 5
+      },
+      "scenario": "nominal-before",
+      "status": "transport-complete",
+      "supervisor_reaped": {
+        "health": true,
+        "irq": true
+      }
+    },
+    {
+      "admitted": false,
+      "deadline_stop_after_boundary_ns": 26851686,
+      "failure": [
+        [
+          "health",
+          "heartbeat-expired"
+        ]
+      ],
+      "fixture_removed": true,
+      "fresh_post_replay_passed": false,
+      "owner_reaped_and_closed": true,
+      "samples": {
+        "health": 0,
+        "irq": 9
+      },
+      "scenario": "startup-stall",
+      "status": "interrupted",
+      "supervisor_reaped": {
+        "health": true,
+        "irq": true
+      }
+    },
+    {
+      "admitted": false,
+      "deadline_stop_after_boundary_ns": null,
+      "failure": [
+        [
+          "health",
+          "early-eof"
+        ]
+      ],
+      "fixture_removed": true,
+      "fresh_post_replay_passed": false,
+      "owner_reaped_and_closed": true,
+      "samples": {
+        "health": 0,
+        "irq": 1
+      },
+      "scenario": "partial-before-eof",
+      "status": "interrupted",
+      "supervisor_reaped": {
+        "health": true,
+        "irq": true
+      }
+    },
+    {
+      "admitted": false,
+      "deadline_stop_after_boundary_ns": null,
+      "failure": [
+        [
+          "health",
+          "remote-storage"
+        ]
+      ],
+      "fixture_removed": true,
+      "fresh_post_replay_passed": false,
+      "owner_reaped_and_closed": true,
+      "samples": {
+        "health": 1,
+        "irq": 0
+      },
+      "scenario": "standby-cache",
+      "status": "interrupted",
+      "supervisor_reaped": {
+        "health": true,
+        "irq": true
+      }
+    },
+    {
+      "admitted": false,
+      "deadline_stop_after_boundary_ns": null,
+      "failure": [
+        [
+          "health",
+          "remote-storage"
+        ]
+      ],
+      "fixture_removed": true,
+      "fresh_post_replay_passed": false,
+      "owner_reaped_and_closed": true,
+      "samples": {
+        "health": 1,
+        "irq": 0
+      },
+      "scenario": "stale-publication",
+      "status": "interrupted",
+      "supervisor_reaped": {
+        "health": true,
+        "irq": true
+      }
+    },
+    {
+      "admitted": false,
+      "deadline_stop_after_boundary_ns": null,
+      "failure": [
+        [
+          "health",
+          "remote-listener"
+        ]
+      ],
+      "fixture_removed": true,
+      "fresh_post_replay_passed": false,
+      "owner_reaped_and_closed": true,
+      "samples": {
+        "health": 1,
+        "irq": 0
+      },
+      "scenario": "no-private-listener",
+      "status": "interrupted",
+      "supervisor_reaped": {
+        "health": true,
+        "irq": true
+      }
+    },
+    {
+      "admitted": true,
+      "deadline_stop_after_boundary_ns": 100395,
+      "failure": [
+        [
+          "irq",
+          "overall-timeout"
+        ]
+      ],
+      "fixture_removed": true,
+      "fresh_post_replay_passed": false,
+      "owner_reaped_and_closed": true,
+      "samples": {
+        "health": 1,
+        "irq": 6
+      },
+      "scenario": "post-stall",
+      "status": "interrupted",
+      "supervisor_reaped": {
+        "health": true,
+        "irq": true
+      }
+    },
+    {
+      "admitted": true,
+      "deadline_stop_after_boundary_ns": null,
+      "failure": [
+        [
+          "health",
+          "trailing-or-unsolicited"
+        ]
+      ],
+      "fixture_removed": true,
+      "fresh_post_replay_passed": false,
+      "owner_reaped_and_closed": true,
+      "samples": {
+        "health": 2,
+        "irq": 5
+      },
+      "scenario": "stdout-after-close",
+      "status": "interrupted",
+      "supervisor_reaped": {
+        "health": true,
+        "irq": true
+      }
+    },
+    {
+      "admitted": true,
+      "deadline_stop_after_boundary_ns": 6321012,
+      "failure": [
+        [
+          "health",
+          "close-timeout"
+        ]
+      ],
+      "fixture_removed": true,
+      "fresh_post_replay_passed": false,
+      "owner_reaped_and_closed": true,
+      "samples": {
+        "health": 2,
+        "irq": 5
+      },
+      "scenario": "close-stall",
+      "status": "interrupted",
+      "supervisor_reaped": {
+        "health": true,
+        "irq": true
+      }
+    },
+    {
+      "admitted": true,
+      "deadline_stop_after_boundary_ns": null,
+      "failure": [],
+      "fixture_removed": true,
+      "fresh_post_replay_passed": false,
+      "owner_reaped_and_closed": true,
+      "samples": {
+        "health": 1,
+        "irq": 4
+      },
+      "scenario": "cancel-pending",
+      "status": "interrupted",
+      "supervisor_reaped": {
+        "health": true,
+        "irq": true
+      }
+    },
+    {
+      "admitted": true,
+      "deadline_stop_after_boundary_ns": null,
+      "failure": [
+        [
+          "health",
+          "unreaped"
+        ]
+      ],
+      "fixture_removed": true,
+      "fresh_post_replay_passed": false,
+      "owner_reaped_and_closed": true,
+      "samples": {
+        "health": 1,
+        "irq": 2
+      },
+      "scenario": "owner-reap",
+      "status": "interrupted",
+      "supervisor_reaped": {
+        "health": false,
+        "irq": true
+      }
+    },
+    {
+      "admitted": true,
+      "deadline_stop_after_boundary_ns": null,
+      "failure": [],
+      "fixture_removed": true,
+      "fresh_post_replay_passed": true,
+      "owner_reaped_and_closed": true,
+      "samples": {
+        "health": 2,
+        "irq": 5
+      },
+      "scenario": "nominal-after",
+      "status": "transport-complete",
+      "supervisor_reaped": {
+        "health": true,
+        "irq": true
+      }
+    }
+  ],
+  "fit_allowed": false,
+  "manifests": {
+    "guardian-integration": "987c28e699b5ab3e2449dfcca1fea56d8eb2b8662acade7235d690d2499d60a5",
+    "guardian-replay": "0fb574cf324c9ca869e6a8f3f3be9bb791f97d8324e62eae369a0f0669b135d0",
+    "guardian-transport": "dc0fb98f42d27f2dd641c9c0ff193bbd80f67ab58ee1f8244b9642027384c3e3"
+  },
+  "physical": false,
+  "schema": "sys01-guardian-local-faults-v1"
+}

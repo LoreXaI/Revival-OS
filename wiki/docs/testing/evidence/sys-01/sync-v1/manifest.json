@@ -1,0 +1,76 @@
+{
+  "attachments": {
+    "collisions.json": "33e563ecc2ce566b36b6f30924cf272dbbb08800ab5232b3495562364a7c7df7",
+    "deadline.json": "e6a6ffb81160057a938f36b5280161ec059b0ee184c5d3c807e8e01a20da4aab",
+    "faults.json": "d13d94d96a4f1faa6c55d0db40b79fba5995a1785082137db78f68ca4e156171",
+    "host.json": "266faeff354086ec8f04d05566693245813f402b006f8dcd315a42684903394c",
+    "observations.json": "cd6555d4a739231235a46e1a7c6baf35664f114aaaa00c0b2f9baffbe22b9e00",
+    "results.json": "56225a349e547342399c8aaabf186e95018a75ed0976c9ca86a76930f817e6a1",
+    "supervisor.json": "7047a0df64a863b1e1493bfa6a18e19e23e93c69d1650ae69c0a0a64cd606b13"
+  },
+  "fit_allowed": false,
+  "promotion": false,
+  "reproduce": [
+    "From tools/sys-01 see README.md and keep assertions enabled.",
+    "V=../../wiki/docs/testing/evidence/sys-01/sync-v1",
+    "python3 -B sync_reduce.py \"$V/observations.json\" | cmp - \"$V/results.json\"",
+    "python3 -B collision_report.py \"$V/collisions.json\" | cmp - \"$V/faults.json\"",
+    "python3 -B freshness_test.py ../.. | cmp - \"$V/host.json\"",
+    "python3 -B -m unittest test_sync test_report",
+    "See QK-01 protocol for deadline_test.py. Exact supervisor and raw guest replays require private laboratory archives."
+  ],
+  "scope": "12 instrumented 300 s guest windows and 4 separate contention boots on QK-01 ARM926. Synthetic disks. 39 host observations and two local guardian fixtures. No physical service changes.",
+  "sources": {
+    "base": "cf205050549800bd6593fad9b82eab1fc34fc8c7",
+    "branch": "experimental/sys-01",
+    "code": "0e7d5e70f9df8626b4ff6c81e92c5857e613d44d",
+    "exclusions": {
+      "diagnostic_sha256": {
+        "failed-01/check/console": "601984e88118f42b434d7027a26994a315f60e076740e8adfa44b1345463939e",
+        "failed-01/fault-ref/console": "8871d4fae29ddb3ea8514b1feafb45cbf062a6422bef3b0a190e52ecd7a0ed59"
+      },
+      "pilot": "PID 1 exited before collection waiting for two busy RAID markers. Replayed in debug guest, only one marker. Harness now orders offers; no result admitted."
+    },
+    "fault_inputs": {
+      "fault-central/console": "c7af7af0b9d9aee658443a115b0dc61ee3a5d62c3c5f2eda415d3b96152f6b52",
+      "fault-central/events": "ad9deb76449c3835b14a537a0f8926ff212fedb8b69f85449eefe07ef6d6f802",
+      "fault-input-central/fault.json": "2f55babe8c8813a8b7c469f00097b5b9aa89e57b580b7b4f3e6c47aa7c945538",
+      "fault-input-opt/fault.json": "f973610ffba8c42e328a51f4f06bf89f4e0722fff3d17343f734e041dae2bb8c",
+      "fault-input-ref/fault.json": "f973610ffba8c42e328a51f4f06bf89f4e0722fff3d17343f734e041dae2bb8c",
+      "fault-input-retry/fault.json": "ef4dac0711f4d7c9415baca79b257e5576e0d865a97385e2c2077af8a1c4f20e",
+      "fault-opt/console": "2c359a9287509a53bdb68781733a74e90c7c39fd55e457b77201881e56272754",
+      "fault-opt/events": "f9db876c4da3a944f12bb7e523dfab6ab20356d3687cb084fb8c8b412289666f",
+      "fault-ref/console": "77055e7c33e6418546c0be05cbc0d11f5d4baffd1abf03f233c04c9051e3c912",
+      "fault-ref/events": "15234bc15460b10474a82003ad41a2b85699b73429cbfc27bd555c1243fc56fe",
+      "fault-retry/console": "689924cd7789f22d1e84260d517af98c4630876e8b7a0e6f01f5d7733352a7f3",
+      "fault-retry/events": "6061482c7bb7f9049a2e3f46080d03140458ff519a0d1189f33a45a2b0cc5478"
+    },
+    "guardian": "d1d2f8902da54a6354093b112bf0821f8fe4f8d3",
+    "local_seals": {
+      "guardian-faults-01": "3ce27c98bcfc65de7f3a3ed48cdb9838bfb3dc37c63fc3810f2661a186930948",
+      "sync-a1": "52844e26b3a762a67e1ec1f3673e3d37075676431ff2521b3ec66d793d7534f1",
+      "sync-a2": "293465b0df6eca03c438cfe3b4e9293a05be1d33df4ad3038351cfe1483af522",
+      "sync-a3": "9c19ad1b9bf5943a5d9fb0f5f48328d5336ec74bc8f5d31685d3ce3a9191f5df"
+    },
+    "qk": "af6f16ab7a9726b6d21cc5226b0b610657f8ec68",
+    "root_sha256": "6a9f0aadd4c1ed30c0a9de9a3bcce8a3084ac2e90ab296bca440abb377db8b1e",
+    "scripts": {
+      "analyze.py": "200b3b1722e5bac9d5bcf49642c3933114a268402fb9735b407a03fa81450158",
+      "collision.py": "c7902dcd12d9346231fb4f3f5f49ecaab5a747e2ffb81a1e5b6c228acf586dfb",
+      "collision.sh": "5c9d1b3a9a76f76578e29ee85f7ac1e446cc298e6712fb18c85dff3936d4662e",
+      "collision_report.py": "bfe6a1e14feb3c6502cd389bb9eea918558e18479d73264183aceffc9c23f790",
+      "dispatch.sh": "8e451c6326eede81840a13d6a8026c5c6f68c8199d5bda3dd5f2f5330acea5ed",
+      "freshness_test.py": "6030c1f02e51aee903e5caae1456e68d50f107485918d49ae5e6a4b83c7f7bca",
+      "lock-probe.c": "60f0e6c72ff290cbc4e001fa0198f55025c2a356d82798ca100c43f31b8eb33d",
+      "report.py": "c4ef7940b3441909a1bd0b2c525b23614349cf1492e62d73d4e6cf6022ea88e3",
+      "smart-fixture.sh": "2361a3a06cf22cd809746f27330028fe44afc56e92906c13994f4072959019fd",
+      "sync_reduce.py": "4aefef4796d704a00ded4a7b22af2d267850a5027856da735145ac7779a62c3d",
+      "sync_trial.py": "d702795b3da4b8693b87ad195218688c85d4313bf839fd57dfac6d2ea8498e14",
+      "test_report.py": "b2368f9a9e48cf11923884eb9062f04de3f5fbedeb304e0ee77a23358d943066",
+      "test_sync.py": "46bc85f76e94de139f0c80b6a7025dfe6e4ac51d359c2c3c69ba71ca93bf24fe",
+      "trial.py": "31ef83f2947dec1c5e68894120a903fcdc96353b5e9c1eba060768ba6788f3bd"
+    }
+  },
+  "topic": "sys-01",
+  "version": "sync-v1"
+}
