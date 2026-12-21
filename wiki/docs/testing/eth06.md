@@ -544,6 +544,25 @@ Il costo riportato riguarda il processo C nel tratto di sorveglianza. L'avvio è
 
 Una prova distinta ha interrotto OpenSSH mentre Dropbear era attivo nel guest isolato. Il custode ha rilevato EOF con due eventi e zero GET confermati. La console ha verificato la scomparsa dei processi e dei file temporanei prima di arrestare il server. La prova copre la chiusura del canale con EOF. La parità col banco richiede ancora l'integrazione con i controlli reali e la verifica di tutte le protezioni per l'intera durata. [Ricevuta SSH](evidence/eth06/custody-v1/ssh.json) · [Manifesto](evidence/eth06/custody-v1/manifest.json) · [Impronte](evidence/eth06/custody-v1/SHA256SUMS.txt).
 
+##### GET cumulativi SMB in ARM926
+
+**Stock e direct completano 1, 5, 10 e 20 GET consecutivi sulla stessa sessione.** Ogni braccio e dose ha un nuovo avvio ARM926 con p1 `f84e7320` in snapshot, server Samba 4.22.11 e libreria privata verificata. Il client raggiunge solo una porta loopback inoltrata al guest con rete ristretta. I due lati del proxy hanno identità TCP distinte. Si richiede la continuità del socket su ciascun lato, dello stesso worker con il suo istante di avvio e della sua mappatura. Il trasporto è SMB 3.1.1 cifrato AES-128-CCM, con limite di lettura 8 MiB. Le credenziali sono sintetiche e temporanee.
+
+| GET per sessione | MiB utili per braccio | READ per braccio | Campioni del worker | Stock e direct |
+|---:|---:|---:|---:|---|
+| 1 | 49 | 7 | 2 | Integri |
+| 5 | 245 | 35 | 6 | Integri |
+| 10 | 490 | 70 | 11 | Integri |
+| 20 | 980 | 140 | 21 | Integri |
+
+Le [otto sessioni](evidence/eth06/smb-block-v1/sessions.json) comprendono 72 file verificati individualmente per dimensione e SHA-256, 3.528 MiB e 504 READ. Ogni GET riparte da offset zero e le sequenze delle richieste proseguono sull'intera sessione. Il client attende sia la fine della traccia sia la chiusura del file prima della verifica. La destinazione precedente viene rimossa prima di riutilizzare il nome. Le risposte possono arrivare fuori ordine, le consegne al file restano contigue. La prima prova stock conserva la ricevuta e l'impronta della traccia, senza il CSV originale. Le altre sette hanno anche una seconda verifica sui CSV grezzi. Dal caso direct di cinque GET e per tutte le dosi maggiori si controllano anche le aperture della destinazione e la chiusura dopo il calcolo del digest.
+
+La [riduzione](evidence/eth06/smb-block-v1/result.json) conserva fra i due estremi il lavoro intercorso fra GET. Verifica sui tick interi che primo GET e regime sommino al totale. I controlli via console del guest sono invasivi. I tempi comprendono l'emulazione e, fra i GET, anche i controlli del banco. Non si trasferiscono al NAS. L'ambiente ARM926 privo del percorso hardware di H3 verifica il funzionamento del client e dei due binari. La presenza del DSO da sola non determina il provider. Il percorso Marvell richiede una prova funzionale distinta su H3.
+
+Le verifiche di custodia e dei GET sono inizialmente separate. Per il confronto locale sul NAS servono anche il collegamento fra progresso verificato e custode, l'arresto con perdita del controllo, l'ammissione termica e storage, il rilascio del listener e la copertura dei due estremi. Il giudizio su CPU globale e regressioni applicative resta separato. Il confronto statistico tratta come replica una coppia di blocchi interi. Su 3.600 casi sintetici la riduzione per scambi di ordine coincide con l'enumerazione delle assegnazioni, inclusi pari merito e limite inferiore. Nessuna promozione automatica.
+
+[Manifesto e replay](evidence/eth06/smb-block-v1/manifest.json) · [Impronte](evidence/eth06/smb-block-v1/SHA256SUMS.txt)
+
 **Ordine delle modifiche SYS-01.** La [selezione su nove avvii di QK-01](evidence/eth06/resume-v2/selection.json) privilegia il web autonomo. A parità di cicli, la variante riduce da 36 a 30 le creazioni per controllo LAN/TLS. La stima su 300 s è di 648, 660 e 648 creazioni evitate nelle tre fasi. La [doppia composizione offline](evidence/eth06/resume-v2/web-image.json) conserva i nove file storage e cambia soltanto la libreria web. Il ritorno usa l'immagine originale verificata. La prova non misura risparmio CPU sul NAS. I sensori restano separati e subordinati a continuità del PIC, freschezza dei dati e ripiego sicuro.
 
 La [prova di recupero in QEMU ARM926](evidence/eth06/resume-v2/web-rescue.json) ha eseguito i due percorsi e08 → web → e08 e web → e08 → web su supporti virtuali distinti. Sei avvii di soccorso senza rete, quattro riletture di p1, contenuto di p2 e GPT invariati, digest integrale del disco ripristinato in entrambi i versi. Due chiavi errate e quattro tentativi con p2 montata sono stati respinti. SWUpdate prepara su una copia separata. Il soccorso riceve il pacchetto già predisposto sul disco di prova. Rimangono da verificare la continuità sullo stesso supporto e l'avvio dei servizi della variante.

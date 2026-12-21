@@ -10,6 +10,8 @@ La [separazione fra prestazioni e convivenza](eth06.md#prestazioni-samba-e-convi
 
 Le [sei coppie APP-v2](eth06.md#sei-coppie-app-v2-e-risoluzione-della-cpu-del-worker) sono complete. F0.2 resta bloccato per deriva della CPU globale. Il segnale del worker va esaminato separatamente. Le tre varianti restano fuori dalla qualifica fisica.
 
+I [GET cumulativi in ARM926](eth06.md#get-cumulativi-smb-in-arm926) verificano la continuità del worker e del trasporto per stock e direct. Le otto sessioni e i 72 digest completano la prova funzionale in guest. F0.2 e il verdetto APP-v2 restano invariati.
+
 ## Domande da chiudere
 
 | Obiettivo originale | Verdetto attuale | Per decidere |

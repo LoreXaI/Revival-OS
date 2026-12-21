@@ -1,0 +1,28 @@
+{
+  "attachments": {
+    "result.json": "cd7b494cbefd611328b6ebea601603d03410e6d5ca076417945873d80986e21d",
+    "sessions.json": "cfd60f30e8423b0091432ec33f75d72d76b9e13dcc6ce4c18133341399f15147"
+  },
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01 set DATA=../../../wiki/docs/testing/evidence/eth06",
+    "python3 -B -m eth06.observer.cumulative.replay \"$DATA/smb-block-v1\"",
+    "python3 -B -m unittest eth06.observer.cumulative.test_decision eth06.observer.cumulative.test_session eth06.observer.cumulative.test_replay",
+    "python3 -B -m eth06.observer.cumulative.check_design"
+  ],
+  "scope": "QK-01 ARM926 SMB functional receipts on isolated virtual sessions. First stock GET summary only. One clock origin per session. Not a performance series or hardware provider proof. No training or admission.",
+  "sources": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "check_design.py": "16e6d383b23cdb1617955a91ca4cbaab8737eb687ef93a9dc51ca394df0f67f5",
+    "client_audit": "c7d7846d27157eee855583bb1be85ac09da351204072d98442a5043fee0daeed",
+    "decision.py": "87dcb1ac2a6f96a1f1f2c81410a5ab00da11dcf05057b296af86ed05dcfb8b9b",
+    "input_design": "df16b5fc2e59b32943138aac5168e885e4ccf4c48c362253f3646022530dfbc4",
+    "reference": "99b18e0cd4fd37cda0b9597252829b928fa9237a9a40c03fa878bd86ec8affea",
+    "replay.py": "14f82a7f7b8b8e87cefb235e1b3c8184a8a24c1d06004bae8dd23c912dc6aa2f",
+    "session.py": "b0caf80464ad9a0ddf27d7d4ac59c0800f21c6b8b0ef713fe9faa39af741f486",
+    "test_decision.py": "3b061515460aa167272861a51318d6d0e35e50bc10dd726a6ce35f008415bce9",
+    "test_replay.py": "37c84ce48437da0e57229b36e33138cccaf5f31a98830e9c0ec63c44e5378067",
+    "test_session.py": "54a7328bddc8db7238c8ed38d8664abaf54886715313e20ac1c8fbeb9aa44519"
+  },
+  "topic": "eth06",
+  "version": "smb-block-v1"
+}
