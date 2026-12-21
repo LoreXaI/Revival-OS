@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Deferred RAID5 check P on MEM-03's SIM-05 core. All times are integer ns."""
 from collections import Counter, deque
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from math import ceil
 
 from mem03.check_p import PERIOD
@@ -36,6 +36,7 @@ class Costs:
     cache: int = 0
     pressure: int = 0
     extra: int = 5000
+    omit_residual: bool = False
 
     @property
     def wake(self):
@@ -67,8 +68,13 @@ class Check:
         self.n = len(stream.stripes)
         self.paths = [split(dma, costs.share, costs.pressure if (not stream.ramp or
                             i >= self.n//2) else 0) for i in range(self.n)]
+        if costs.omit_residual:
+            # Optimistic sensitivity only. Retain all measured unmap time.
+            unmap = round(dma["phases_ns"]["unmap_ns"])
+            self.paths = [replace(p, reclaim=unmap) for p in self.paths]
         self.inbox, self.ready, self.pending = deque(), deque(), deque()
         self.held, self.credits, self.active = set(), set(), set()
+        self.tasklet = False
         self.working = self.irq_pending = False
         self.armed = None
         self.engine_end = 0
@@ -133,20 +139,35 @@ class Check:
     def interrupt(self):
         # Driver sensitivity: one pending cause, snapshot at dispatch, no EOC trick.
         self.irq_pending = False
-        batch = [self.pending.popleft() for _ in range(len(self.pending) if self.p.collect else 1)]
+        first = self.pending[0]
         self.m["irqs"] += 1
-        self.m["peak_cleanup"] = max(self.m["peak_cleanup"], len(batch))
-        irq = self.charge("irq", self.paths[batch[0]].callback//2)
+        irq = self.charge("irq", self.paths[first].callback//2)
 
         def schedule():
-            for i in batch:
-                path = self.paths[i]
-                callback = self.charge("callback", path.callback-path.callback//2)
-                release = self.charge("release", path.reclaim)
-                queue = self.charge("queue", self.k.queue)
-                self.c.submit("cleanup", "deferred", lambda i=i, d=callback+release+queue:
-                              Slice(d, 0, lambda: self.publish(i)))
+            if not self.p.collect:
+                self.cleanup([self.pending.popleft()])
+            elif not self.tasklet:
+                self.tasklet = True
+                def collect():
+                    self.tasklet = False
+                    batch = list(self.pending)
+                    self.pending.clear()
+                    self.cleanup(batch)
+                    return Slice(0, 0, lambda: None)
+                self.c.submit("snapshot", "deferred", collect)
         return Slice(irq, irq, schedule)
+
+    def cleanup(self, batch):
+        check(batch, "empty cleanup")
+        self.m["cleanups"] += 1
+        self.m["peak_cleanup"] = max(self.m["peak_cleanup"], len(batch))
+        for i in batch:
+            path = self.paths[i]
+            callback = self.charge("callback", path.callback-path.callback//2)
+            release = self.charge("release", path.reclaim)
+            queue = self.charge("queue", self.k.queue)
+            self.c.submit("cleanup", "deferred", lambda i=i, d=callback+release+queue:
+                          Slice(d, 0, lambda: self.publish(i)))
 
     def publish(self, i):
         # Performance path: submitter returned, descriptor release + visibility
@@ -192,15 +213,18 @@ class Check:
         # Snapshot ready results outside the lock. A continuation yields FIFO
         # without sleeping or incurring a second idle->runnable transition.
         each = self.k.scan+self.k.extra-self.k.wake+self.k.cache
-        limit = max(1, BUDGET//max(1, each))
+        wake = 0 if awake else self.k.wake
+        limit = max(1, (BUDGET-wake)//max(1, each))
         batch = [self.ready.popleft() for _ in range(min(limit, self.p.batch, len(self.ready)))]
         self.groups[len(batch)] += 1
         self.m["turns"] += 1
         self.m["peak_batch"] = max(self.m["peak_batch"], len(batch))
-        duration = self.charge("wake", 0 if awake else self.k.wake)
+        duration = self.charge("wake", wake)
         duration += self.charge("scan", self.k.scan*len(batch))
         duration += self.charge("private", (self.k.extra-self.k.wake)*len(batch))
         duration += self.charge("cache", self.k.cache*len(batch))
+        check(duration <= BUDGET, "turn budget")
+        self.m["peak_cpu"] = max(self.m["peak_cpu"], duration)
         for i in batch:
             self.event(i, "worker")
         return Slice(duration, 0, lambda: self.retire(batch))
@@ -244,7 +268,7 @@ class Check:
             check(not c.stopped, "event budget")
             c.run(c.events[0][0])
         check(not any((self.inbox, self.held, self.credits, self.ready, self.pending,
-                       self.active, self.working, self.armed, self.irq_pending, c.current,
+                       self.active, self.working, self.armed, self.irq_pending, self.tasklet, c.current,
                        c.ready, c.running_device, c.stopped)), "residue")
         check(len(self.finish) == self.n and len(self.s.arrivals) == len(self.responses)
               and len(self.background) == 2*len(self.s.cesa)
@@ -268,7 +292,7 @@ class Check:
                     pause=max(self.waits, default=0), missed=sum(r > PERIOD for r in self.responses),
                     payload_B=m["peak_held"]*3*4096, drained=0,
                     groups=",".join(f"{n}x{g}" for n, g in sorted(self.groups.items())))
-        for key in ("irqs callbacks wakes turns peak_q peak_ready peak_cleanup peak_batch "
+        for key in ("irqs cleanups callbacks wakes turns peak_cpu peak_q peak_ready peak_cleanup peak_batch "
                     "armed expired canceled channel_wait").split():
             data[key] = None if self.mode else m[key]
         for key in "control submit irq callback release queue arm timer wake scan private cache".split():

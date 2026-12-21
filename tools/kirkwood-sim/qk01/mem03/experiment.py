@@ -19,7 +19,8 @@ COSTS = dict(base=Costs(), free=Costs(share=0, scan=0, queue=0, timer=0),
              scan=Costs(scan=12000), irq=Costs(share=40),
              heavy=Costs(share=40, scan=12000, queue=1500, timer=2000,
                          pressure=25, cache=2500),
-             sync=Costs(share=100))
+             sync=Costs(share=100), floor=Costs(omit_residual=True),
+             mask=Costs(share=40))
 STREAMS = ("steady", "burst", "sparse", "ramp")
 REFS = ("busy", "scalar", "fast")
 
@@ -50,7 +51,7 @@ def stream(x):
     apps = tuple(i*PERIOD+phase+(rng.randrange(-1500,4500) if reserve else 0)
                  for i in range(n)) if x["load"] else ()
     # Exogenous burden, same releases across controls. No inference from IRQ37.
-    cesa = tuple((i*PERIOD+phase, 8000, 20000 if x["cost"] == "heavy" else 3500)
+    cesa = tuple((i*PERIOD+phase, 8000, {"heavy":20000, "mask":40000}.get(x["cost"],3500))
                  for i in range(0,n-1,4)) if x["cesa"] else ()
     return Stream(stripes, apps, x["load"]*PERIOD//100, cesa, x["flow"]=="ramp")
 
@@ -71,7 +72,8 @@ POLICIES = {name(p):p for p in policies()}
 
 
 def controls(p):
-    return name(replace(p, batch=1, wait=0)), name(replace(p, wait=0, collect=False))
+    return (name(replace(p, batch=1, wait=0)), name(replace(p, wait=0, collect=False)),
+            name(replace(p, collect=False)))
 
 
 def run(x, points, selected):
