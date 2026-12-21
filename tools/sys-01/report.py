@@ -76,6 +76,19 @@ def replay(data):
                 else:
                     raise ValueError("unknown protection path")
             out[name]=kinds
+        # The sampler ends by publishing status, thermal and protection-input,
+        # in that order. Use the second-to-last successful mv exit as a proxy.
+        stamps=[]
+        for r in c["subtrees"]:
+            if (r["group"] in ("storage","cron_health") and r["complete"]
+                    and r["protection"]==[0]):
+                need(len(r["moves"])>=3)
+                stamps.append(r["moves"][-2])
+        if stamps:
+            need(all(0<x<=c["marker_ns"][-1] for x in stamps))
+            need(all(x<y for x,y in zip(stamps,stamps[1:])))
+            out["thermal_publication_proxy_ns"]=stamps
+            out["max_internal_gap_ns"]=max((b-a for a,b in zip(stamps,stamps[1:])),default=None)
     return dict(schema="sys-01-results-v1",fit_allowed=False,physical=False,
                 promotion=False,windows=len(CASES)*5,results=results)
 

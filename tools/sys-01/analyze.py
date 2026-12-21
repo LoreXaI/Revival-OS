@@ -84,7 +84,7 @@ def subtrees(folder, c):
             g=None
         if g:
             families[p]=p
-            groups[p]=dict(group=g,start_ns=t-lo,created=0,locks=[],protection=[],readlink=0,
+            groups[p]=dict(group=g,start_ns=t-lo,created=0,locks=[],protection=[],moves=[],readlink=0,
                            complete=lo<t and p in end and end[p][0]<=hi)
         else:
             families[p]=families.get(prev)
@@ -92,6 +92,8 @@ def subtrees(folder, c):
             row=groups[families[p]]
             row["created"]+=1
             row["readlink"]+=names.count("readlink")
+            if "mv" in names and p in end and end[p][0]<=hi and end[p][1]==0:
+                row["moves"].append(end[p][0]-lo)
             for cmd,key in [("flock","locks"),("storage-protection","protection")]:
                 if cmd in names:
                     row[key].append(end[p][1] if p in end and end[p][0]<=hi else None)

@@ -17,6 +17,19 @@ class Report(unittest.TestCase):
         self.assertEqual(self.result["windows"],80)
         self.assertFalse(self.result["promotion"])
 
+    def test_storage_attribution(self):
+        for label in ("ref-a","both-a","both-b"):
+            case=self.result["results"][label]
+            stamps=case["thermal_publication_proxy_ns"]
+            self.assertEqual(len(stamps),case["storage"]["evaluated"]+case["cron_health"]["evaluated"])
+            self.assertEqual(max(y-x for x,y in zip(stamps,stamps[1:])),case["max_internal_gap_ns"])
+        data=deepcopy(self.traces)
+        row=next(r for r in data["cases"]["ref-a"]["subtrees"]
+                 if r["group"]=="storage" and r["complete"] and r["protection"]==[0])
+        row["moves"].clear()
+        with self.assertRaises(ValueError):
+            replay(data)
+
     def test_corruption(self):
         for alter in (lambda d:d.update(fit_allowed=True),lambda d:d.update(physical=True),
                       lambda d:d["cases"].pop("ref-a"),
