@@ -1,0 +1,336 @@
+{
+  "base_revision": 14,
+  "base_sha256": "78b11b0f23a3f1c1900153f5867d4aabb7d9d06fc54d4503502f6dd0bef40848",
+  "evidence": {
+    "dashboard_on_r2": "b83fa67d25861665bfa89ed4c820e0bcb47bfab9ec4ea73d4021a738f3fcc42e",
+    "standby_perf_off": "70485d8c42d4ac4a581b6c09c3800f6473fc61138e563152c4f5b60176400ca5"
+  },
+  "objectives": [
+    {
+      "id": "F0.1",
+      "phase": "F0",
+      "prior_status": "in_progress",
+      "status": "in_progress",
+      "updated_by_turn": true,
+      "verdict": "Parit\u00e0 shell/C in standby completata, 4x66 FD. Custodia e postflight ON/OFF chiusi. I processi CGI NAS per richiesta restano non osservati."
+    },
+    {
+      "id": "F0.2",
+      "phase": "F0",
+      "prior_status": "pending",
+      "status": "blocked",
+      "updated_by_turn": true,
+      "verdict": "Prime finestre A/A ON r2 e OFF perf chiuse, entrambe inammissibili per tcp_retrans, serie al primo caso. Nessun riferimento v1 ammesso."
+    },
+    {
+      "id": "F1.1",
+      "phase": "F1",
+      "prior_status": "covered",
+      "status": "covered",
+      "updated_by_turn": false,
+      "verdict": "24 valide, una osservazione per cella."
+    },
+    {
+      "id": "F1.2",
+      "phase": "F1",
+      "prior_status": "in_progress",
+      "status": "in_progress",
+      "updated_by_turn": false,
+      "verdict": "Serie GE0 a ritmo controllato 32/32, 40 flussi. TX 30 ritrasmissioni su 2/20 socket nello stesso blocco, mediana di entrambe le differenze primarie zero. RX 127 ritrasmissioni da 376 B con DSACK corrispondenti su 20/20 socket. Nessun RTO."
+    },
+    {
+      "id": "F1.3",
+      "phase": "F1",
+      "prior_status": "covered",
+      "status": "covered",
+      "updated_by_turn": false,
+      "verdict": "Serie bilanciata GE0\u2194Ryzen completa a 1\u00d72, 2\u00d72 e 1\u00d74 con quantit\u00e0 e durata esplicite; tre gruppi di screening precedenti preservati, incluso traffico bidirezionale."
+    },
+    {
+      "id": "F1.4",
+      "phase": "F1",
+      "prior_status": "in_progress",
+      "status": "in_progress",
+      "updated_by_turn": false,
+      "verdict": "Concorrenza storica, comparativa corrente aperta."
+    },
+    {
+      "id": "F2.SEG",
+      "phase": "F2",
+      "prior_status": "documented_negative",
+      "status": "documented_negative",
+      "updated_by_turn": false,
+      "verdict": "Deriva a 4 MiB/s 18,92%; libera ferma a 12.740 IRQ/s. Ripristino nativo verificato."
+    },
+    {
+      "id": "F2.1",
+      "phase": "F2",
+      "prior_status": "in_progress",
+      "status": "in_progress",
+      "updated_by_turn": false,
+      "verdict": "Nuova sonda in preparazione."
+    },
+    {
+      "id": "F2.2",
+      "phase": "F2",
+      "prior_status": "in_progress",
+      "status": "in_progress",
+      "updated_by_turn": false,
+      "verdict": "Contatori di porta disponibili, tempi interni aperti."
+    },
+    {
+      "id": "F2.3",
+      "phase": "F2",
+      "prior_status": "in_progress",
+      "status": "in_progress",
+      "updated_by_turn": false,
+      "verdict": "Vettore fisico aggregato, suddivisione aperta."
+    },
+    {
+      "id": "F2.4",
+      "phase": "F2",
+      "prior_status": "in_progress",
+      "status": "in_progress",
+      "updated_by_turn": false,
+      "verdict": "Costi interni non ancora osservati."
+    },
+    {
+      "id": "F2.5",
+      "phase": "F2",
+      "prior_status": "in_progress",
+      "status": "in_progress",
+      "updated_by_turn": false,
+      "verdict": "Raccolta aperta."
+    },
+    {
+      "id": "F2.6",
+      "phase": "F2",
+      "prior_status": "pending",
+      "status": "pending",
+      "updated_by_turn": false,
+      "verdict": "Riferimento GE0 singolo disponibile."
+    },
+    {
+      "id": "F3.1",
+      "phase": "F3",
+      "prior_status": "covered",
+      "status": "covered",
+      "updated_by_turn": false,
+      "verdict": "Singolo fisico in RAM disponibile."
+    },
+    {
+      "id": "F3.2a",
+      "phase": "F3",
+      "prior_status": "in_progress",
+      "status": "in_progress",
+      "updated_by_turn": false,
+      "verdict": "Entrambi i listener gestiti verificati richiedono TLS. Il censimento non ha attestato un servizio HTTP IPv4 gestito in chiaro."
+    },
+    {
+      "id": "F3.2b",
+      "phase": "F3",
+      "prior_status": "in_progress",
+      "status": "in_progress",
+      "updated_by_turn": false,
+      "verdict": "GET funzionale asset pubblico su USB p1, 200 e 98912 B integri, TLS 1.3 TLS_CHACHA20_POLY1305_SHA256 e identit\u00e0 server verificata. Guardie e postflight confermati, zero settori letti o scritti su MD e membri nell\u2019intervallo."
+    },
+    {
+      "id": "F3.3",
+      "phase": "F3",
+      "prior_status": "blocked",
+      "status": "blocked",
+      "updated_by_turn": false,
+      "verdict": "Mount NFS gestito su MD0, nessun accesso a tmpfs. Autorizzate solo due fixture da 96 MiB in condizioni attive e isolate; oggi nessuna creata. Il servizio Samba attivo espone la radice con force user revival, identit\u00e0 anonima anche dell\u2019export NFS. Il confronto offline del grant RW e della foglia fuori export sul medesimo filesystem conferma il blocco; la radice ext4 \u00e8 gi\u00e0 esportata e l\u2019identit\u00e0 effettiva non cambia con il login."
+    },
+    {
+      "id": "F3.4",
+      "phase": "F3",
+      "prior_status": "in_progress",
+      "status": "in_progress",
+      "updated_by_turn": true,
+      "verdict": "Tre GET S1 stock standby integri e isolati, discovery verificata nelle A/A. Comparativa e PUT restano aperti."
+    },
+    {
+      "id": "F3.5",
+      "phase": "F3",
+      "prior_status": "pending",
+      "status": "pending",
+      "updated_by_turn": false,
+      "verdict": "Cella non misurata."
+    },
+    {
+      "id": "F3.6",
+      "phase": "F3",
+      "prior_status": "blocked",
+      "status": "blocked",
+      "updated_by_turn": false,
+      "verdict": "OpenSSH dati assente dal runtime osservato, binario presente."
+    },
+    {
+      "id": "F3.7",
+      "phase": "F3",
+      "prior_status": "in_progress",
+      "status": "in_progress",
+      "updated_by_turn": false,
+      "verdict": "Copertura funzionale storica; daemon atteso assente."
+    },
+    {
+      "id": "F3.8a",
+      "phase": "F3",
+      "prior_status": "in_progress",
+      "status": "in_progress",
+      "updated_by_turn": false,
+      "verdict": "Daemon attivo; supporto di prova LAN dedicata da dimostrare."
+    },
+    {
+      "id": "F3.8b",
+      "phase": "F3",
+      "prior_status": "blocked",
+      "status": "blocked",
+      "updated_by_turn": false,
+      "verdict": "Binario presente, daemon assente."
+    },
+    {
+      "id": "F3.9",
+      "phase": "F3",
+      "prior_status": "blocked",
+      "status": "blocked",
+      "updated_by_turn": false,
+      "verdict": "Matrice RAM/MD e due file sintetici 96 MiB con impronte gi\u00e0 pronti. Lo stato attivo e l\u2019isolamento richiesti per usare il volume non sono attestati. Il servizio Samba attivo espone la radice con force user revival, identit\u00e0 anonima anche dell\u2019export NFS. Il confronto offline del grant RW e della foglia fuori export sul medesimo filesystem conferma il blocco; la radice ext4 \u00e8 gi\u00e0 esportata e l\u2019identit\u00e0 effettiva non cambia con il login."
+    },
+    {
+      "id": "F3.10",
+      "phase": "F3",
+      "prior_status": "pending",
+      "status": "pending",
+      "updated_by_turn": false,
+      "verdict": "Nessuna finestra con check qualificata qui."
+    },
+    {
+      "id": "F3.11",
+      "phase": "F3",
+      "prior_status": "pending",
+      "status": "in_progress",
+      "updated_by_turn": true,
+      "verdict": "S1 stock qualificato nella funzione GET di prova. Il riferimento A/A \u00e8 sospeso."
+    },
+    {
+      "id": "F3.12",
+      "phase": "F3",
+      "prior_status": "pending",
+      "status": "blocked",
+      "updated_by_turn": true,
+      "verdict": "Conservate prove funzionali direct. Serve riferimento A/A ammissibile prima della promozione."
+    },
+    {
+      "id": "F3.13",
+      "phase": "F3",
+      "prior_status": "pending",
+      "status": "blocked",
+      "updated_by_turn": true,
+      "verdict": "Conservate prove funzionali riuso socket. Serve riferimento A/A ammissibile prima della promozione."
+    },
+    {
+      "id": "F3.14",
+      "phase": "F3",
+      "prior_status": "pending",
+      "status": "blocked",
+      "updated_by_turn": true,
+      "verdict": "Conservate prove funzionali combinate. Serve riferimento A/A ammissibile prima della promozione."
+    },
+    {
+      "id": "F4.1",
+      "phase": "F4",
+      "prior_status": "blocked",
+      "status": "blocked",
+      "updated_by_turn": false,
+      "verdict": "Oltre allo smoke VETH, il guest ARM926 ha superato la perdita del coordinatore, la scadenza, la perdita del watchdog e la scomparsa VETH senza ultimo riferimento. Canale sintetico di gestione attivo."
+    },
+    {
+      "id": "F4.2",
+      "phase": "F4",
+      "prior_status": "pending",
+      "status": "pending",
+      "updated_by_turn": false,
+      "verdict": "Riferimento GE0 disponibile."
+    },
+    {
+      "id": "F4.3",
+      "phase": "F4",
+      "prior_status": "pending",
+      "status": "pending",
+      "updated_by_turn": false,
+      "verdict": "Comparativa applicativa simultanea aperta."
+    },
+    {
+      "id": "F5.1",
+      "phase": "F5",
+      "prior_status": "in_progress",
+      "status": "in_progress",
+      "updated_by_turn": false,
+      "verdict": "Riferimenti e replay condizionali disponibili."
+    },
+    {
+      "id": "F5.2",
+      "phase": "F5",
+      "prior_status": "in_progress",
+      "status": "in_progress",
+      "updated_by_turn": false,
+      "verdict": "Riserva GE0 consumata, 6 valide: geometria a scritture pi\u00f9 vicina a entrambi i ritmi. MAE 0,0521/3,375 vs 11,7917/8,4688 segmenti/MiB."
+    },
+    {
+      "id": "F5.3",
+      "phase": "F5",
+      "prior_status": "pending",
+      "status": "pending",
+      "updated_by_turn": false,
+      "verdict": "Nessuna graduatoria validata su nuova riserva."
+    },
+    {
+      "id": "F6.1",
+      "phase": "F6",
+      "prior_status": "in_progress",
+      "status": "in_progress",
+      "updated_by_turn": true,
+      "verdict": "Nessuna patch prestazionale candidata ammessa da queste A/A."
+    },
+    {
+      "id": "F6.2",
+      "phase": "F6",
+      "prior_status": "pending",
+      "status": "pending",
+      "updated_by_turn": false,
+      "verdict": "Nessuna nuova integrazione attivata da questo addendum."
+    },
+    {
+      "id": "F6.3",
+      "phase": "F6",
+      "prior_status": "in_progress",
+      "status": "in_progress",
+      "updated_by_turn": true,
+      "verdict": "Rientro dei due turni attestato, sigilli e regole di arresto preservati. Restano aperti i filoni non coperti."
+    }
+  ],
+  "schema": "eth06-coverage-checkpoint-v1",
+  "series": {
+    "dashboard_on_r2": {
+      "attempted": 1,
+      "planned": 12,
+      "reason": "tcp_retrans",
+      "status": "suspended"
+    },
+    "standby_perf_off": {
+      "attempted": 1,
+      "planned": 12,
+      "reason": "tcp_retrans",
+      "status": "suspended"
+    }
+  },
+  "status_counts": {
+    "blocked": 9,
+    "covered": 3,
+    "documented_negative": 1,
+    "in_progress": 18,
+    "pending": 7
+  }
+}

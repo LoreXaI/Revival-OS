@@ -1,0 +1,25 @@
+{
+  "attachments": {
+    "app-v2.json": "4d8e84aebf5de37a8e91d3d368b0c229545e246928840b6ccc76df72b2c48b36",
+    "audit.json": "6519e69c70e595c78453d3964d493e5cd4d35260ad5ee515fa7bb5cbaba400c2",
+    "collector.json": "8c32b8b4d5e545a0d04dddbc139a01e33767ce3e71c76fdbe2715e3fdf65b6b6",
+    "coverage.json": "bdcc6b4fe4a091b9cc1a8cc088a551ad0ad2e2868e9a2b96919ce81067b958da",
+    "perf-result.json": "854ffe0076c92920441a01f37750d1635645154a8f65570c5e3c804de6c85017"
+  },
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01 run python3 -B -m eth06.observer.app_archive ../../../wiki/docs/testing/evidence/eth06/app-standby-v2",
+    "python3 -B -m unittest eth06.observer.test_app_v2"
+  ],
+  "scope": "Original v1 closures and descriptive TCP counters. Separate APP-v2 design tested with synthetic data. No retrospective rescoring, model fitting or automatic promotion.",
+  "sources": {
+    "audit": "e00a6c8ce10b7b4ddbd92ca35ffcc00c95b74b0f47c6a5816d6c8a6a14ee275c",
+    "basis": "afb20b4355f501361c8eea65893b7396baac3b37",
+    "checkpoint": "6e22d6f9d2d34cd1d47f5f230068478de6523fd960d85c64dac11dcca54cde6c",
+    "counters": "c89d1ce8f2ad780cf1a1444f813e8ccdbd0fe9e1c651cf6b85e0a91641781269",
+    "curl": "d8d268cab6084f50b3202b92661d0efaaf1b3370774b6a267194e5518a66088b",
+    "design": "0b51f243c0ae6d91f43a7ff7110a333edceaac7800b695fd8af535236f8be934",
+    "renderer": "8ef7f7b973a89bdd717b51fc518c686300ae3b0c91d1ab51a01b369e18856c27"
+  },
+  "topic": "eth06",
+  "version": "app-standby-v2"
+}

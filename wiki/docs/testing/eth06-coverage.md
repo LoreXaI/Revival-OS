@@ -6,7 +6,7 @@
 
 La [verifica dei 38 identificativi](evidence/eth06/resume-v2/coverage.json) conserva i verdetti della revisione 14. Tre obiettivi coperti, un esito negativo documentato, 17 in corso, 12 da iniziare e 5 bloccati. Le prove aggiuntive sulla preparazione di Samba riguardano il banco e lasciano sospesi i confronti prestazionali.
 
-La [separazione fra prestazioni e convivenza](eth06.md#prestazioni-samba-e-convivenza-con-https) mantiene i 38 obiettivi. Il primo GET con dashboard del banco si è chiuso con ritrasmissioni. Rimangono sospese la convivenza e la promozione. Il nuovo riferimento senza richieste aggiuntive riparte da sei coppie indipendenti.
+La [separazione fra prestazioni e convivenza](eth06.md#prestazioni-samba-e-convivenza-con-https) mantiene i 38 obiettivi. Il primo GET con dashboard del banco si è chiuso con ritrasmissioni. Rimangono sospese la convivenza e la promozione. Anche il primo GET del riferimento OFF ha registrato ritrasmissioni. All’arresto v1 il [riepilogo successivo](evidence/eth06/app-standby-v2/coverage.json) conta 3 obiettivi coperti, 1 negativo documentato, 18 in corso, 7 in attesa e 9 bloccati. Il [piano APP-v2](eth06.md#ritrasmissioni-e-qualifica-applicativa-app-v2) separa l’ammissibilità applicativa dal vincolo predittivo.
 
 ## Domande da chiudere
 
