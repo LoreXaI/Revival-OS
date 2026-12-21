@@ -6,7 +6,7 @@ pending_at_last_return ha nove bucket, indicizzati da 0 a 8 descrittori la cui c
 
 La sonda continua a verificare la conclusione di ogni richiesta prima di riutilizzare i buffer. Le ondate che falliscono durante il drain non contribuiscono all'istogramma. Conservare il risultato terminale completo e chiudere il lotto su errore o stato held. Confrontare prima l'effetto osservatore fra v3 e questa variante nelle condizioni d'uso effettive.
 
-Per ripetere i test offline eseguire python3 -B test-drain.py. Il test estrae drain dal sorgente e riproduce sette timeline sintetiche con UBSan, inclusi callback durante submit, inversione, coincidenza del clock, timeout e stato errore. L'estratto prova l'aritmetica e la marcatura del drain. L'ARM Kbuild W=1 ha prodotto due moduli identici a partire dalle basi X0D e X1D. Nessun replay DMA fisico è stato eseguito per questa variante.
+Per ripetere i test offline eseguire python3 -B test-drain.py. Il test estrae drain dal sorgente e riproduce sette timeline sintetiche con UBSan, inclusi callback durante submit, inversione, coincidenza del clock, timeout e stato errore. L'estratto prova l'aritmetica e la marcatura del drain. L'ARM Kbuild W=1 ha prodotto due moduli identici a partire dalle basi X0D e X1D. La successiva matrice fisica X0D è riportata nella wiki QK-01.
 
 ## Riproduzione
 
@@ -31,3 +31,5 @@ python3 -B -m unittest mem03.probe.count.test_review
 ```
 
 Per ogni geometria si confronta la mediana dei tre rapporti appaiati di durata QD2/CPU e QD2/QD1. Il valore sotto uno indica che QD2 finisce prima. Il modello v1 copre tre rotazioni, quattro quote di lavoro sincrono e due ipotesi di pressione aggiuntiva a QD2. I 24 scenari sono una sensibilità a carico applicativo nullo. La geometria dei buffer e la strumentazione della sonda sono cambiate. Uno scarto fuori intervallo richiede diagnosi. Non autorizza a ritarare i coefficienti sulla stessa prova. La risoluzione di 10 ms dei tick del chiamante può lasciare valori nulli anche in presenza di lavoro CPU.
+
+Per confrontare i dati pubblicabili e il pronostico congelato prima delle prove usare `python3 -B -m mem03.probe.count.contrast ../../../wiki/docs/testing/evidence/qk01/mem03-xor-turn-v1` da QK-01. Il risultato include i conteggi esterni e il tempo di drain, dall'emissione di `issue_pending` all'ultima verifica del completamento. Le differenze di durata e di drain sono mediane separate delle tre differenze appaiate per richiesta. Il drain comprende anche controllo dei cookie e latenza di risveglio. Non rappresenta il tempo CPU recuperato.

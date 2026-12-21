@@ -1,0 +1,24 @@
+{
+  "attachments": {
+    "forecast.json": "885ffc678b779e20adabdfad849ad2f74fda051231c6845e3f17425c04d89a2c",
+    "qd.json": "87422b801f7432a6f114c47c0eea5af48532a1cd2fcfe9252ccb64cb3db68b60"
+  },
+  "conditions": "TS-419P+, Linux 6.12.119 in soccorso RAM, X0D dma0, otto slot per operando allineati e riutilizzati, un produttore, nessun servizio concorrente richiesto. Solo la matrice entra nel confronto.",
+  "fit_allowed": false,
+  "limits": "Tempi ns e quantit\u00e0 B. Il clock CPU del chiamante con tick da 10 ms pu\u00f2 restituire zero. Tempi di callback sovrapponibili. Il numero di richieste con callback pendente non indica il numero di motori attivi. Nessuna inferenza su prestazioni dei servizi o versioni diverse del kernel.",
+  "reproduce": [
+    "Dalla directory tools/kirkwood-sim/qk01 eseguire python3 -B -m mem03.probe.count.forecast ../../../wiki/docs/testing/evidence/qk01/xor-v1/physical.json",
+    "python3 -B -m mem03.probe.count.contrast ../../../wiki/docs/testing/evidence/qk01/mem03-xor-turn-v1",
+    "python3 -B -m unittest mem03.probe.count.test_review mem03.probe.count.test_contrast"
+  ],
+  "sources": [
+    "Sonda v3-count SHA256 922d8c1f17d1462c26b8414a75e85be2378b970e44f39adcf6d0636c16dfe331",
+    "Piano ridotto 6ce2e42f393b28c0f7c3775779365dcc1956e98e0037509ffeb6772733e3821a",
+    "Pronostico fb9cbd65350fdeacf1009d68ceb13886e88eff46 e controllo 33b7d53058695e8825e24e395127683f528c04c8",
+    "Chiusura X0D ec5cffe5789fd2c46fd18b9af9bb5aecba7796d92f9cbefc1de24cbc9053b4e0",
+    "Inventario X0D a4abe92a3c8d4c29250b78ba795a611c8ea5b70190ca126b612ccc9f2da9e4e1"
+  ],
+  "topic": "qk01",
+  "transform": "qd.json contiene 12 piloti e 36 righe della matrice in ordine, da leggere con fields. Gli estremi del clock sono traslati allo stesso zero locale, primo inizio a 1 ns. Le ultime tre colonne sono differenze dei contatori esterni. Nessun identificativo di sessione.",
+  "version": "mem03-xor-turn-v1"
+}

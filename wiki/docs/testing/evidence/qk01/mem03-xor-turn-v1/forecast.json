@@ -1,0 +1,99 @@
+{
+  "cells": [
+    {
+      "op": "copy",
+      "qd2_wall_ratio": {
+        "cpu": {
+          "high": 11.105333333333334,
+          "low": 8.897045855379188,
+          "median": 9.942243330401642,
+          "qd2_faster": 0
+        },
+        "qd1": {
+          "high": 1.0626676316573715,
+          "low": 0.8611881695190132,
+          "median": 0.9570559972787959,
+          "qd2_faster": 12
+        }
+      },
+      "scenarios": 24,
+      "size_B": 4096
+    },
+    {
+      "op": "xor3",
+      "qd2_wall_ratio": {
+        "cpu": {
+          "high": 1.1897916597661555,
+          "low": 0.8917105432130474,
+          "median": 1.05599075382047,
+          "qd2_faster": 9
+        },
+        "qd1": {
+          "high": 1.0721818181818181,
+          "low": 0.8450982778555346,
+          "median": 0.9802739440188393,
+          "qd2_faster": 12
+        }
+      },
+      "scenarios": 24,
+      "size_B": 4096
+    },
+    {
+      "op": "xor3",
+      "qd2_wall_ratio": {
+        "cpu": {
+          "high": 0.6763249690559244,
+          "low": 0.5084374086295477,
+          "median": 0.6058330771453255,
+          "qd2_faster": 24
+        },
+        "qd1": {
+          "high": 1.0809083338959782,
+          "low": 0.8206625706119326,
+          "median": 0.9732012243152612,
+          "qd2_faster": 12
+        }
+      },
+      "scenarios": 24,
+      "size_B": 16384
+    },
+    {
+      "op": "xor3",
+      "qd2_wall_ratio": {
+        "cpu": {
+          "high": 0.3170709164514262,
+          "low": 0.23295197283408672,
+          "median": 0.2820031398808359,
+          "qd2_faster": 24
+        },
+        "qd1": {
+          "high": 1.0857620741160476,
+          "low": 0.8047422473732652,
+          "median": 0.9697402550586524,
+          "qd2_faster": 12
+        }
+      },
+      "scenarios": 24,
+      "size_B": 262144
+    }
+  ],
+  "channel": "dma0",
+  "count": 32,
+  "fit_allowed": false,
+  "load": 0,
+  "policy": "wave",
+  "pressures": [
+    0,
+    25
+  ],
+  "profile": "X0D",
+  "schema": "mem03-v1-envelope",
+  "shares": [
+    0,
+    10,
+    40,
+    100
+  ],
+  "source_sha256": "01f999df26460dcba5bde1b2ea76a0ae3126931e62759f67fed386792841c22d",
+  "synthetic": true
+}
