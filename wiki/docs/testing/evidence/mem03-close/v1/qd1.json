@@ -1,0 +1,68 @@
+{
+  "control": "scalar-u32",
+  "test": "DMAengine QD1",
+  "decision_eligible": false,
+  "fit_allowed": false,
+  "groups": [
+    {
+      "size_B": 16384,
+      "pairs": [
+        {
+          "test": "mem03-ready-02",
+          "control": "mem03-ready-01",
+          "gain_B": 31588352,
+          "gain_pct": 46.08030592734226,
+          "p95_delta_ns": 1151880,
+          "parity_delta_ns": -266855570
+        },
+        {
+          "test": "mem03-ready-07",
+          "control": "mem03-ready-09",
+          "gain_B": 26869760,
+          "gain_pct": 37.753222836095766,
+          "p95_delta_ns": 1238045,
+          "parity_delta_ns": -277615645
+        },
+        {
+          "test": "mem03-ready-15",
+          "control": "mem03-ready-14",
+          "gain_B": 27394048,
+          "gain_pct": 36.860670194003525,
+          "p95_delta_ns": 1231170,
+          "parity_delta_ns": -262576735
+        }
+      ],
+      "median_pct": 37.753222836095766
+    },
+    {
+      "size_B": 262144,
+      "pairs": [
+        {
+          "test": "mem03-ready-05",
+          "control": "mem03-ready-04",
+          "gain_B": 23986176,
+          "gain_pct": 37.19512195121951,
+          "p95_delta_ns": 541210,
+          "parity_delta_ns": -290769300
+        },
+        {
+          "test": "mem03-ready-10",
+          "control": "mem03-ready-12",
+          "gain_B": 25690112,
+          "gain_pct": 41.97002141327623,
+          "p95_delta_ns": 504270,
+          "parity_delta_ns": -321411165
+        },
+        {
+          "test": "mem03-ready-18",
+          "control": "mem03-ready-17",
+          "gain_B": 29753344,
+          "gain_pct": 46.8041237113402,
+          "p95_delta_ns": 514885,
+          "parity_delta_ns": -311099020
+        }
+      ],
+      "median_pct": 41.97002141327623
+    }
+  ]
+}

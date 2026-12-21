@@ -1,0 +1,1164 @@
+{
+  "schema": "mem03-native-bound-v1",
+  "source_kind": "counterfactual",
+  "fit_allowed": false,
+  "promotion": false,
+  "page_B": 4096,
+  "operations": 2048,
+  "reader_quantum_ns": 500000,
+  "horizon_ns": 500000000,
+  "dimensions": {
+    "native_speed_pct": [
+      100,
+      125,
+      150,
+      200,
+      300,
+      400,
+      800,
+      1600
+    ],
+    "share_pct": [
+      10,
+      40
+    ],
+    "scan_ns": [
+      0,
+      4000,
+      10000
+    ],
+    "refill_ns": [
+      0,
+      8000,
+      16000
+    ],
+    "pressure_pct": [
+      0,
+      25,
+      50
+    ],
+    "spin_pct": [
+      0,
+      50,
+      100
+    ]
+  },
+  "inputs": [
+    {
+      "dma": {
+        "wall_ns": 36794.95361328125,
+        "phases_ns": {
+          "map_ns": 7888.10791015625,
+          "prep_ns": 1258.2861328125,
+          "submit_to_cb_ns": 16652.97119140625,
+          "unmap_ns": 2261.56982421875
+        }
+      },
+      "scalar_ns": 42624
+    },
+    {
+      "scalar_ns": 50088,
+      "dma": {
+        "wall_ns": 35459.70703125,
+        "phases_ns": {
+          "map_ns": 7854.40185546875,
+          "prep_ns": 1271.728515625,
+          "submit_to_cb_ns": 16636.533203125,
+          "unmap_ns": 2244.26025390625
+        }
+      }
+    },
+    {
+      "scalar_ns": 47409,
+      "dma": {
+        "wall_ns": 35358.90625,
+        "phases_ns": {
+          "map_ns": 7840.45166015625,
+          "prep_ns": 1266.53076171875,
+          "submit_to_cb_ns": 16577.06787109375,
+          "unmap_ns": 2291.54296875
+        }
+      }
+    }
+  ],
+  "sensitivity": [
+    {
+      "spin_pct": 0,
+      "scenarios": 432,
+      "below_zero": 252,
+      "at_least_5pct": 106,
+      "min_pct": -12.82633371169126,
+      "max_pct": 15.736766809728183
+    },
+    {
+      "spin_pct": 50,
+      "scenarios": 432,
+      "below_zero": 306,
+      "at_least_5pct": 58,
+      "min_pct": -16.25,
+      "max_pct": 11.444921316165951
+    },
+    {
+      "spin_pct": 100,
+      "scenarios": 432,
+      "below_zero": 369,
+      "at_least_5pct": 18,
+      "min_pct": -20.90909090909091,
+      "max_pct": 7.010014306151645
+    }
+  ],
+  "examples": [
+    {
+      "native_speed_pct": 100,
+      "spin_pct": 0,
+      "median_gain_pct": 14.682539682539682,
+      "rows": [
+        {
+          "native_ns": 54624,
+          "polling_ns": 0,
+          "dma_charged_ns": 33807,
+          "device_overlap_budget_ns": 14988,
+          "dma_serial_ns": 48795,
+          "native_units": 776,
+          "dma_units": 861,
+          "gain_pct": 10.95360824742268,
+          "equal_cost_speedup": 1.9546017333883616
+        },
+        {
+          "native_ns": 62088,
+          "polling_ns": 0,
+          "dma_charged_ns": 32487,
+          "device_overlap_budget_ns": 14973,
+          "dma_serial_ns": 47460,
+          "native_units": 745,
+          "dma_units": 866,
+          "gain_pct": 16.241610738255034,
+          "equal_cost_speedup": 2.444867476936594
+        },
+        {
+          "native_ns": 59409,
+          "polling_ns": 0,
+          "dma_charged_ns": 32440,
+          "device_overlap_budget_ns": 14919,
+          "dma_serial_ns": 47359,
+          "native_units": 756,
+          "dma_units": 867,
+          "gain_pct": 14.682539682539682,
+          "equal_cost_speedup": 2.319422700587084
+        }
+      ]
+    },
+    {
+      "native_speed_pct": 125,
+      "spin_pct": 0,
+      "median_gain_pct": 9.056603773584905,
+      "rows": [
+        {
+          "native_ns": 46099,
+          "polling_ns": 0,
+          "dma_charged_ns": 33807,
+          "device_overlap_budget_ns": 14988,
+          "dma_serial_ns": 48795,
+          "native_units": 811,
+          "dma_units": 861,
+          "gain_pct": 6.165228113440198,
+          "equal_cost_speedup": 1.9546017333883616
+        },
+        {
+          "native_ns": 52070,
+          "polling_ns": 0,
+          "dma_charged_ns": 32487,
+          "device_overlap_budget_ns": 14973,
+          "dma_serial_ns": 47460,
+          "native_units": 786,
+          "dma_units": 866,
+          "gain_pct": 10.178117048346056,
+          "equal_cost_speedup": 2.444867476936594
+        },
+        {
+          "native_ns": 49927,
+          "polling_ns": 0,
+          "dma_charged_ns": 32440,
+          "device_overlap_budget_ns": 14919,
+          "dma_serial_ns": 47359,
+          "native_units": 795,
+          "dma_units": 867,
+          "gain_pct": 9.056603773584905,
+          "equal_cost_speedup": 2.319422700587084
+        }
+      ]
+    },
+    {
+      "native_speed_pct": 150,
+      "spin_pct": 0,
+      "median_gain_pct": 5.602923264311815,
+      "rows": [
+        {
+          "native_ns": 40416,
+          "polling_ns": 0,
+          "dma_charged_ns": 33807,
+          "device_overlap_budget_ns": 14988,
+          "dma_serial_ns": 48795,
+          "native_units": 834,
+          "dma_units": 861,
+          "gain_pct": 3.237410071942446,
+          "equal_cost_speedup": 1.9546017333883616
+        },
+        {
+          "native_ns": 45392,
+          "polling_ns": 0,
+          "dma_charged_ns": 32487,
+          "device_overlap_budget_ns": 14973,
+          "dma_serial_ns": 47460,
+          "native_units": 814,
+          "dma_units": 866,
+          "gain_pct": 6.388206388206388,
+          "equal_cost_speedup": 2.444867476936594
+        },
+        {
+          "native_ns": 43606,
+          "polling_ns": 0,
+          "dma_charged_ns": 32440,
+          "device_overlap_budget_ns": 14919,
+          "dma_serial_ns": 47359,
+          "native_units": 821,
+          "dma_units": 867,
+          "gain_pct": 5.602923264311815,
+          "equal_cost_speedup": 2.319422700587084
+        }
+      ]
+    },
+    {
+      "native_speed_pct": 200,
+      "spin_pct": 0,
+      "median_gain_pct": 1.64126611957796,
+      "rows": [
+        {
+          "native_ns": 33312,
+          "polling_ns": 0,
+          "dma_charged_ns": 33807,
+          "device_overlap_budget_ns": 14988,
+          "dma_serial_ns": 48795,
+          "native_units": 863,
+          "dma_units": 861,
+          "gain_pct": -0.23174971031286212,
+          "equal_cost_speedup": 1.9546017333883616
+        },
+        {
+          "native_ns": 37044,
+          "polling_ns": 0,
+          "dma_charged_ns": 32487,
+          "device_overlap_budget_ns": 14973,
+          "dma_serial_ns": 47460,
+          "native_units": 848,
+          "dma_units": 866,
+          "gain_pct": 2.1226415094339623,
+          "equal_cost_speedup": 2.444867476936594
+        },
+        {
+          "native_ns": 35704,
+          "polling_ns": 0,
+          "dma_charged_ns": 32440,
+          "device_overlap_budget_ns": 14919,
+          "dma_serial_ns": 47359,
+          "native_units": 853,
+          "dma_units": 867,
+          "gain_pct": 1.64126611957796,
+          "equal_cost_speedup": 2.319422700587084
+        }
+      ]
+    },
+    {
+      "native_speed_pct": 300,
+      "spin_pct": 0,
+      "median_gain_pct": -2.144469525959368,
+      "rows": [
+        {
+          "native_ns": 26208,
+          "polling_ns": 0,
+          "dma_charged_ns": 33807,
+          "device_overlap_budget_ns": 14988,
+          "dma_serial_ns": 48795,
+          "native_units": 892,
+          "dma_units": 861,
+          "gain_pct": -3.475336322869955,
+          "equal_cost_speedup": 1.9546017333883616
+        },
+        {
+          "native_ns": 28696,
+          "polling_ns": 0,
+          "dma_charged_ns": 32487,
+          "device_overlap_budget_ns": 14973,
+          "dma_serial_ns": 47460,
+          "native_units": 882,
+          "dma_units": 866,
+          "gain_pct": -1.8140589569160999,
+          "equal_cost_speedup": 2.444867476936594
+        },
+        {
+          "native_ns": 27803,
+          "polling_ns": 0,
+          "dma_charged_ns": 32440,
+          "device_overlap_budget_ns": 14919,
+          "dma_serial_ns": 47359,
+          "native_units": 886,
+          "dma_units": 867,
+          "gain_pct": -2.144469525959368,
+          "equal_cost_speedup": 2.319422700587084
+        }
+      ]
+    },
+    {
+      "native_speed_pct": 400,
+      "spin_pct": 0,
+      "median_gain_pct": -3.8802660753880267,
+      "rows": [
+        {
+          "native_ns": 22656,
+          "polling_ns": 0,
+          "dma_charged_ns": 33807,
+          "device_overlap_budget_ns": 14988,
+          "dma_serial_ns": 48795,
+          "native_units": 907,
+          "dma_units": 861,
+          "gain_pct": -5.071664829106946,
+          "equal_cost_speedup": 1.9546017333883616
+        },
+        {
+          "native_ns": 24522,
+          "polling_ns": 0,
+          "dma_charged_ns": 32487,
+          "device_overlap_budget_ns": 14973,
+          "dma_serial_ns": 47460,
+          "native_units": 899,
+          "dma_units": 866,
+          "gain_pct": -3.670745272525028,
+          "equal_cost_speedup": 2.444867476936594
+        },
+        {
+          "native_ns": 23852,
+          "polling_ns": 0,
+          "dma_charged_ns": 32440,
+          "device_overlap_budget_ns": 14919,
+          "dma_serial_ns": 47359,
+          "native_units": 902,
+          "dma_units": 867,
+          "gain_pct": -3.8802660753880267,
+          "equal_cost_speedup": 2.319422700587084
+        }
+      ]
+    },
+    {
+      "native_speed_pct": 800,
+      "spin_pct": 0,
+      "median_gain_pct": -6.378378378378378,
+      "rows": [
+        {
+          "native_ns": 17328,
+          "polling_ns": 0,
+          "dma_charged_ns": 33807,
+          "device_overlap_budget_ns": 14988,
+          "dma_serial_ns": 48795,
+          "native_units": 929,
+          "dma_units": 861,
+          "gain_pct": -7.3196986006458555,
+          "equal_cost_speedup": 1.9546017333883616
+        },
+        {
+          "native_ns": 18261,
+          "polling_ns": 0,
+          "dma_charged_ns": 32487,
+          "device_overlap_budget_ns": 14973,
+          "dma_serial_ns": 47460,
+          "native_units": 925,
+          "dma_units": 866,
+          "gain_pct": -6.378378378378378,
+          "equal_cost_speedup": 2.444867476936594
+        },
+        {
+          "native_ns": 17926,
+          "polling_ns": 0,
+          "dma_charged_ns": 32440,
+          "device_overlap_budget_ns": 14919,
+          "dma_serial_ns": 47359,
+          "native_units": 926,
+          "dma_units": 867,
+          "gain_pct": -6.371490280777538,
+          "equal_cost_speedup": 2.319422700587084
+        }
+      ]
+    },
+    {
+      "native_speed_pct": 1600,
+      "spin_pct": 0,
+      "median_gain_pct": -7.67590618336887,
+      "rows": [
+        {
+          "native_ns": 14664,
+          "polling_ns": 0,
+          "dma_charged_ns": 33807,
+          "device_overlap_budget_ns": 14988,
+          "dma_serial_ns": 48795,
+          "native_units": 939,
+          "dma_units": 861,
+          "gain_pct": -8.30670926517572,
+          "equal_cost_speedup": 1.9546017333883616
+        },
+        {
+          "native_ns": 15130,
+          "polling_ns": 0,
+          "dma_charged_ns": 32487,
+          "device_overlap_budget_ns": 14973,
+          "dma_serial_ns": 47460,
+          "native_units": 938,
+          "dma_units": 866,
+          "gain_pct": -7.67590618336887,
+          "equal_cost_speedup": 2.444867476936594
+        },
+        {
+          "native_ns": 14963,
+          "polling_ns": 0,
+          "dma_charged_ns": 32440,
+          "device_overlap_budget_ns": 14919,
+          "dma_serial_ns": 47359,
+          "native_units": 938,
+          "dma_units": 867,
+          "gain_pct": -7.569296375266524,
+          "equal_cost_speedup": 2.319422700587084
+        }
+      ]
+    },
+    {
+      "native_speed_pct": 100,
+      "spin_pct": 50,
+      "median_gain_pct": 10.582010582010582,
+      "rows": [
+        {
+          "native_ns": 54624,
+          "polling_ns": 7494,
+          "dma_charged_ns": 41301,
+          "device_overlap_budget_ns": 7494,
+          "dma_serial_ns": 48795,
+          "native_units": 776,
+          "dma_units": 830,
+          "gain_pct": 6.958762886597938,
+          "equal_cost_speedup": 1.4546943790314324
+        },
+        {
+          "native_ns": 62088,
+          "polling_ns": 7486,
+          "dma_charged_ns": 39973,
+          "device_overlap_budget_ns": 7487,
+          "dma_serial_ns": 47460,
+          "native_units": 745,
+          "dma_units": 836,
+          "gain_pct": 12.21476510067114,
+          "equal_cost_speedup": 1.7905837772137418
+        },
+        {
+          "native_ns": 59409,
+          "polling_ns": 7460,
+          "dma_charged_ns": 39900,
+          "device_overlap_budget_ns": 7459,
+          "dma_serial_ns": 47359,
+          "native_units": 756,
+          "dma_units": 836,
+          "gain_pct": 10.582010582010582,
+          "equal_cost_speedup": 1.699247311827957
+        }
+      ]
+    },
+    {
+      "native_speed_pct": 125,
+      "spin_pct": 50,
+      "median_gain_pct": 5.1572327044025155,
+      "rows": [
+        {
+          "native_ns": 46099,
+          "polling_ns": 7494,
+          "dma_charged_ns": 41301,
+          "device_overlap_budget_ns": 7494,
+          "dma_serial_ns": 48795,
+          "native_units": 811,
+          "dma_units": 830,
+          "gain_pct": 2.342786683107275,
+          "equal_cost_speedup": 1.4546943790314324
+        },
+        {
+          "native_ns": 52070,
+          "polling_ns": 7486,
+          "dma_charged_ns": 39973,
+          "device_overlap_budget_ns": 7487,
+          "dma_serial_ns": 47460,
+          "native_units": 786,
+          "dma_units": 836,
+          "gain_pct": 6.361323155216285,
+          "equal_cost_speedup": 1.7905837772137418
+        },
+        {
+          "native_ns": 49927,
+          "polling_ns": 7460,
+          "dma_charged_ns": 39900,
+          "device_overlap_budget_ns": 7459,
+          "dma_serial_ns": 47359,
+          "native_units": 795,
+          "dma_units": 836,
+          "gain_pct": 5.1572327044025155,
+          "equal_cost_speedup": 1.699247311827957
+        }
+      ]
+    },
+    {
+      "native_speed_pct": 150,
+      "spin_pct": 50,
+      "median_gain_pct": 1.8270401948842874,
+      "rows": [
+        {
+          "native_ns": 40416,
+          "polling_ns": 7494,
+          "dma_charged_ns": 41301,
+          "device_overlap_budget_ns": 7494,
+          "dma_serial_ns": 48795,
+          "native_units": 834,
+          "dma_units": 830,
+          "gain_pct": -0.47961630695443647,
+          "equal_cost_speedup": 1.4546943790314324
+        },
+        {
+          "native_ns": 45392,
+          "polling_ns": 7486,
+          "dma_charged_ns": 39973,
+          "device_overlap_budget_ns": 7487,
+          "dma_serial_ns": 47460,
+          "native_units": 814,
+          "dma_units": 836,
+          "gain_pct": 2.7027027027027026,
+          "equal_cost_speedup": 1.7905837772137418
+        },
+        {
+          "native_ns": 43606,
+          "polling_ns": 7460,
+          "dma_charged_ns": 39900,
+          "device_overlap_budget_ns": 7459,
+          "dma_serial_ns": 47359,
+          "native_units": 821,
+          "dma_units": 836,
+          "gain_pct": 1.8270401948842874,
+          "equal_cost_speedup": 1.699247311827957
+        }
+      ]
+    },
+    {
+      "native_speed_pct": 200,
+      "spin_pct": 50,
+      "median_gain_pct": -1.9929660023446658,
+      "rows": [
+        {
+          "native_ns": 33312,
+          "polling_ns": 7494,
+          "dma_charged_ns": 41301,
+          "device_overlap_budget_ns": 7494,
+          "dma_serial_ns": 48795,
+          "native_units": 863,
+          "dma_units": 830,
+          "gain_pct": -3.8238702201622248,
+          "equal_cost_speedup": 1.4546943790314324
+        },
+        {
+          "native_ns": 37044,
+          "polling_ns": 7486,
+          "dma_charged_ns": 39973,
+          "device_overlap_budget_ns": 7487,
+          "dma_serial_ns": 47460,
+          "native_units": 848,
+          "dma_units": 836,
+          "gain_pct": -1.4150943396226414,
+          "equal_cost_speedup": 1.7905837772137418
+        },
+        {
+          "native_ns": 35704,
+          "polling_ns": 7460,
+          "dma_charged_ns": 39900,
+          "device_overlap_budget_ns": 7459,
+          "dma_serial_ns": 47359,
+          "native_units": 853,
+          "dma_units": 836,
+          "gain_pct": -1.9929660023446658,
+          "equal_cost_speedup": 1.699247311827957
+        }
+      ]
+    },
+    {
+      "native_speed_pct": 300,
+      "spin_pct": 50,
+      "median_gain_pct": -5.643340857787811,
+      "rows": [
+        {
+          "native_ns": 26208,
+          "polling_ns": 7494,
+          "dma_charged_ns": 41301,
+          "device_overlap_budget_ns": 7494,
+          "dma_serial_ns": 48795,
+          "native_units": 892,
+          "dma_units": 830,
+          "gain_pct": -6.95067264573991,
+          "equal_cost_speedup": 1.4546943790314324
+        },
+        {
+          "native_ns": 28696,
+          "polling_ns": 7486,
+          "dma_charged_ns": 39973,
+          "device_overlap_budget_ns": 7487,
+          "dma_serial_ns": 47460,
+          "native_units": 882,
+          "dma_units": 836,
+          "gain_pct": -5.215419501133787,
+          "equal_cost_speedup": 1.7905837772137418
+        },
+        {
+          "native_ns": 27803,
+          "polling_ns": 7460,
+          "dma_charged_ns": 39900,
+          "device_overlap_budget_ns": 7459,
+          "dma_serial_ns": 47359,
+          "native_units": 886,
+          "dma_units": 836,
+          "gain_pct": -5.643340857787811,
+          "equal_cost_speedup": 1.699247311827957
+        }
+      ]
+    },
+    {
+      "native_speed_pct": 400,
+      "spin_pct": 50,
+      "median_gain_pct": -7.317073170731708,
+      "rows": [
+        {
+          "native_ns": 22656,
+          "polling_ns": 7494,
+          "dma_charged_ns": 41301,
+          "device_overlap_budget_ns": 7494,
+          "dma_serial_ns": 48795,
+          "native_units": 907,
+          "dma_units": 830,
+          "gain_pct": -8.489525909592063,
+          "equal_cost_speedup": 1.4546943790314324
+        },
+        {
+          "native_ns": 24522,
+          "polling_ns": 7486,
+          "dma_charged_ns": 39973,
+          "device_overlap_budget_ns": 7487,
+          "dma_serial_ns": 47460,
+          "native_units": 899,
+          "dma_units": 836,
+          "gain_pct": -7.007786429365962,
+          "equal_cost_speedup": 1.7905837772137418
+        },
+        {
+          "native_ns": 23852,
+          "polling_ns": 7460,
+          "dma_charged_ns": 39900,
+          "device_overlap_budget_ns": 7459,
+          "dma_serial_ns": 47359,
+          "native_units": 902,
+          "dma_units": 836,
+          "gain_pct": -7.317073170731708,
+          "equal_cost_speedup": 1.699247311827957
+        }
+      ]
+    },
+    {
+      "native_speed_pct": 800,
+      "spin_pct": 50,
+      "median_gain_pct": -9.719222462203025,
+      "rows": [
+        {
+          "native_ns": 17328,
+          "polling_ns": 7494,
+          "dma_charged_ns": 41301,
+          "device_overlap_budget_ns": 7494,
+          "dma_serial_ns": 48795,
+          "native_units": 929,
+          "dma_units": 830,
+          "gain_pct": -10.656620021528525,
+          "equal_cost_speedup": 1.4546943790314324
+        },
+        {
+          "native_ns": 18261,
+          "polling_ns": 7486,
+          "dma_charged_ns": 39973,
+          "device_overlap_budget_ns": 7487,
+          "dma_serial_ns": 47460,
+          "native_units": 925,
+          "dma_units": 836,
+          "gain_pct": -9.621621621621621,
+          "equal_cost_speedup": 1.7905837772137418
+        },
+        {
+          "native_ns": 17926,
+          "polling_ns": 7460,
+          "dma_charged_ns": 39900,
+          "device_overlap_budget_ns": 7459,
+          "dma_serial_ns": 47359,
+          "native_units": 926,
+          "dma_units": 836,
+          "gain_pct": -9.719222462203025,
+          "equal_cost_speedup": 1.699247311827957
+        }
+      ]
+    },
+    {
+      "native_speed_pct": 1600,
+      "spin_pct": 50,
+      "median_gain_pct": -10.874200426439232,
+      "rows": [
+        {
+          "native_ns": 14664,
+          "polling_ns": 7494,
+          "dma_charged_ns": 41301,
+          "device_overlap_budget_ns": 7494,
+          "dma_serial_ns": 48795,
+          "native_units": 939,
+          "dma_units": 830,
+          "gain_pct": -11.608093716719916,
+          "equal_cost_speedup": 1.4546943790314324
+        },
+        {
+          "native_ns": 15130,
+          "polling_ns": 7486,
+          "dma_charged_ns": 39973,
+          "device_overlap_budget_ns": 7487,
+          "dma_serial_ns": 47460,
+          "native_units": 938,
+          "dma_units": 836,
+          "gain_pct": -10.874200426439232,
+          "equal_cost_speedup": 1.7905837772137418
+        },
+        {
+          "native_ns": 14963,
+          "polling_ns": 7460,
+          "dma_charged_ns": 39900,
+          "device_overlap_budget_ns": 7459,
+          "dma_serial_ns": 47359,
+          "native_units": 938,
+          "dma_units": 836,
+          "gain_pct": -10.874200426439232,
+          "equal_cost_speedup": 1.699247311827957
+        }
+      ]
+    },
+    {
+      "native_speed_pct": 100,
+      "spin_pct": 100,
+      "median_gain_pct": 6.613756613756614,
+      "rows": [
+        {
+          "native_ns": 54624,
+          "polling_ns": 14988,
+          "dma_charged_ns": 48795,
+          "device_overlap_budget_ns": 0,
+          "dma_serial_ns": 48795,
+          "native_units": 776,
+          "dma_units": 800,
+          "gain_pct": 3.0927835051546393,
+          "equal_cost_speedup": 1.1584182633509987
+        },
+        {
+          "native_ns": 62088,
+          "polling_ns": 14973,
+          "dma_charged_ns": 47460,
+          "device_overlap_budget_ns": 0,
+          "dma_serial_ns": 47460,
+          "native_units": 745,
+          "dma_units": 805,
+          "gain_pct": 8.053691275167786,
+          "equal_cost_speedup": 1.4125211505922166
+        },
+        {
+          "native_ns": 59409,
+          "polling_ns": 14919,
+          "dma_charged_ns": 47359,
+          "device_overlap_budget_ns": 0,
+          "dma_serial_ns": 47359,
+          "native_units": 756,
+          "dma_units": 806,
+          "gain_pct": 6.613756613756614,
+          "equal_cost_speedup": 1.3407901807177804
+        }
+      ]
+    },
+    {
+      "native_speed_pct": 125,
+      "spin_pct": 100,
+      "median_gain_pct": 1.3836477987421383,
+      "rows": [
+        {
+          "native_ns": 46099,
+          "polling_ns": 14988,
+          "dma_charged_ns": 48795,
+          "device_overlap_budget_ns": 0,
+          "dma_serial_ns": 48795,
+          "native_units": 811,
+          "dma_units": 800,
+          "gain_pct": -1.3563501849568433,
+          "equal_cost_speedup": 1.1584182633509987
+        },
+        {
+          "native_ns": 52070,
+          "polling_ns": 14973,
+          "dma_charged_ns": 47460,
+          "device_overlap_budget_ns": 0,
+          "dma_serial_ns": 47460,
+          "native_units": 786,
+          "dma_units": 805,
+          "gain_pct": 2.4173027989821882,
+          "equal_cost_speedup": 1.4125211505922166
+        },
+        {
+          "native_ns": 49927,
+          "polling_ns": 14919,
+          "dma_charged_ns": 47359,
+          "device_overlap_budget_ns": 0,
+          "dma_serial_ns": 47359,
+          "native_units": 795,
+          "dma_units": 806,
+          "gain_pct": 1.3836477987421383,
+          "equal_cost_speedup": 1.3407901807177804
+        }
+      ]
+    },
+    {
+      "native_speed_pct": 150,
+      "spin_pct": 100,
+      "median_gain_pct": -1.8270401948842874,
+      "rows": [
+        {
+          "native_ns": 40416,
+          "polling_ns": 14988,
+          "dma_charged_ns": 48795,
+          "device_overlap_budget_ns": 0,
+          "dma_serial_ns": 48795,
+          "native_units": 834,
+          "dma_units": 800,
+          "gain_pct": -4.07673860911271,
+          "equal_cost_speedup": 1.1584182633509987
+        },
+        {
+          "native_ns": 45392,
+          "polling_ns": 14973,
+          "dma_charged_ns": 47460,
+          "device_overlap_budget_ns": 0,
+          "dma_serial_ns": 47460,
+          "native_units": 814,
+          "dma_units": 805,
+          "gain_pct": -1.1056511056511056,
+          "equal_cost_speedup": 1.4125211505922166
+        },
+        {
+          "native_ns": 43606,
+          "polling_ns": 14919,
+          "dma_charged_ns": 47359,
+          "device_overlap_budget_ns": 0,
+          "dma_serial_ns": 47359,
+          "native_units": 821,
+          "dma_units": 806,
+          "gain_pct": -1.8270401948842874,
+          "equal_cost_speedup": 1.3407901807177804
+        }
+      ]
+    },
+    {
+      "native_speed_pct": 200,
+      "spin_pct": 100,
+      "median_gain_pct": -5.509964830011723,
+      "rows": [
+        {
+          "native_ns": 33312,
+          "polling_ns": 14988,
+          "dma_charged_ns": 48795,
+          "device_overlap_budget_ns": 0,
+          "dma_serial_ns": 48795,
+          "native_units": 863,
+          "dma_units": 800,
+          "gain_pct": -7.300115874855156,
+          "equal_cost_speedup": 1.1584182633509987
+        },
+        {
+          "native_ns": 37044,
+          "polling_ns": 14973,
+          "dma_charged_ns": 47460,
+          "device_overlap_budget_ns": 0,
+          "dma_serial_ns": 47460,
+          "native_units": 848,
+          "dma_units": 805,
+          "gain_pct": -5.070754716981132,
+          "equal_cost_speedup": 1.4125211505922166
+        },
+        {
+          "native_ns": 35704,
+          "polling_ns": 14919,
+          "dma_charged_ns": 47359,
+          "device_overlap_budget_ns": 0,
+          "dma_serial_ns": 47359,
+          "native_units": 853,
+          "dma_units": 806,
+          "gain_pct": -5.509964830011723,
+          "equal_cost_speedup": 1.3407901807177804
+        }
+      ]
+    },
+    {
+      "native_speed_pct": 300,
+      "spin_pct": 100,
+      "median_gain_pct": -9.029345372460497,
+      "rows": [
+        {
+          "native_ns": 26208,
+          "polling_ns": 14988,
+          "dma_charged_ns": 48795,
+          "device_overlap_budget_ns": 0,
+          "dma_serial_ns": 48795,
+          "native_units": 892,
+          "dma_units": 800,
+          "gain_pct": -10.31390134529148,
+          "equal_cost_speedup": 1.1584182633509987
+        },
+        {
+          "native_ns": 28696,
+          "polling_ns": 14973,
+          "dma_charged_ns": 47460,
+          "device_overlap_budget_ns": 0,
+          "dma_serial_ns": 47460,
+          "native_units": 882,
+          "dma_units": 805,
+          "gain_pct": -8.73015873015873,
+          "equal_cost_speedup": 1.4125211505922166
+        },
+        {
+          "native_ns": 27803,
+          "polling_ns": 14919,
+          "dma_charged_ns": 47359,
+          "device_overlap_budget_ns": 0,
+          "dma_serial_ns": 47359,
+          "native_units": 886,
+          "dma_units": 806,
+          "gain_pct": -9.029345372460497,
+          "equal_cost_speedup": 1.3407901807177804
+        }
+      ]
+    },
+    {
+      "native_speed_pct": 400,
+      "spin_pct": 100,
+      "median_gain_pct": -10.643015521064301,
+      "rows": [
+        {
+          "native_ns": 22656,
+          "polling_ns": 14988,
+          "dma_charged_ns": 48795,
+          "device_overlap_budget_ns": 0,
+          "dma_serial_ns": 48795,
+          "native_units": 907,
+          "dma_units": 800,
+          "gain_pct": -11.797133406835723,
+          "equal_cost_speedup": 1.1584182633509987
+        },
+        {
+          "native_ns": 24522,
+          "polling_ns": 14973,
+          "dma_charged_ns": 47460,
+          "device_overlap_budget_ns": 0,
+          "dma_serial_ns": 47460,
+          "native_units": 899,
+          "dma_units": 805,
+          "gain_pct": -10.456062291434927,
+          "equal_cost_speedup": 1.4125211505922166
+        },
+        {
+          "native_ns": 23852,
+          "polling_ns": 14919,
+          "dma_charged_ns": 47359,
+          "device_overlap_budget_ns": 0,
+          "dma_serial_ns": 47359,
+          "native_units": 902,
+          "dma_units": 806,
+          "gain_pct": -10.643015521064301,
+          "equal_cost_speedup": 1.3407901807177804
+        }
+      ]
+    },
+    {
+      "native_speed_pct": 800,
+      "spin_pct": 100,
+      "median_gain_pct": -12.972972972972974,
+      "rows": [
+        {
+          "native_ns": 17328,
+          "polling_ns": 14988,
+          "dma_charged_ns": 48795,
+          "device_overlap_budget_ns": 0,
+          "dma_serial_ns": 48795,
+          "native_units": 929,
+          "dma_units": 800,
+          "gain_pct": -13.885898815931109,
+          "equal_cost_speedup": 1.1584182633509987
+        },
+        {
+          "native_ns": 18261,
+          "polling_ns": 14973,
+          "dma_charged_ns": 47460,
+          "device_overlap_budget_ns": 0,
+          "dma_serial_ns": 47460,
+          "native_units": 925,
+          "dma_units": 805,
+          "gain_pct": -12.972972972972974,
+          "equal_cost_speedup": 1.4125211505922166
+        },
+        {
+          "native_ns": 17926,
+          "polling_ns": 14919,
+          "dma_charged_ns": 47359,
+          "device_overlap_budget_ns": 0,
+          "dma_serial_ns": 47359,
+          "native_units": 926,
+          "dma_units": 806,
+          "gain_pct": -12.958963282937365,
+          "equal_cost_speedup": 1.3407901807177804
+        }
+      ]
+    },
+    {
+      "native_speed_pct": 1600,
+      "spin_pct": 100,
+      "median_gain_pct": -14.17910447761194,
+      "rows": [
+        {
+          "native_ns": 14664,
+          "polling_ns": 14988,
+          "dma_charged_ns": 48795,
+          "device_overlap_budget_ns": 0,
+          "dma_serial_ns": 48795,
+          "native_units": 939,
+          "dma_units": 800,
+          "gain_pct": -14.802981895633653,
+          "equal_cost_speedup": 1.1584182633509987
+        },
+        {
+          "native_ns": 15130,
+          "polling_ns": 14973,
+          "dma_charged_ns": 47460,
+          "device_overlap_budget_ns": 0,
+          "dma_serial_ns": 47460,
+          "native_units": 938,
+          "dma_units": 805,
+          "gain_pct": -14.17910447761194,
+          "equal_cost_speedup": 1.4125211505922166
+        },
+        {
+          "native_ns": 14963,
+          "polling_ns": 14919,
+          "dma_charged_ns": 47359,
+          "device_overlap_budget_ns": 0,
+          "dma_serial_ns": 47359,
+          "native_units": 938,
+          "dma_units": 806,
+          "gain_pct": -14.072494669509595,
+          "equal_cost_speedup": 1.3407901807177804
+        }
+      ]
+    }
+  ],
+  "md_observed": [
+    {
+      "diagnostics": "N",
+      "check_ns": [
+        87757030,
+        88299240
+      ],
+      "delta_ns": 542210,
+      "busy_ticks": [
+        8,
+        8
+      ],
+      "submitted": [
+        null,
+        null
+      ]
+    },
+    {
+      "diagnostics": "Y",
+      "check_ns": [
+        88360730,
+        88743810
+      ],
+      "delta_ns": 383080,
+      "busy_ticks": [
+        8,
+        8
+      ],
+      "submitted": [
+        0,
+        1024
+      ]
+    }
+  ],
+  "check_0011": [
+    {
+      "cpu_selected": false,
+      "diagnostic": false,
+      "multi_delta": null,
+      "bypass": 0,
+      "check_ns": 87026930,
+      "busy_ticks": 8,
+      "irq25_26": [
+        0,
+        1024
+      ]
+    },
+    {
+      "cpu_selected": false,
+      "diagnostic": true,
+      "multi_delta": [
+        1024,
+        1024,
+        4194304
+      ],
+      "bypass": 0,
+      "check_ns": 86582755,
+      "busy_ticks": 8,
+      "irq25_26": [
+        0,
+        1024
+      ]
+    },
+    {
+      "cpu_selected": true,
+      "diagnostic": false,
+      "multi_delta": null,
+      "bypass": 1024,
+      "check_ns": 86517155,
+      "busy_ticks": 8,
+      "irq25_26": [
+        0,
+        0
+      ]
+    },
+    {
+      "cpu_selected": true,
+      "diagnostic": true,
+      "multi_delta": [
+        0,
+        0,
+        0
+      ],
+      "bypass": 1024,
+      "check_ns": 88028960,
+      "busy_ticks": 8,
+      "irq25_26": [
+        0,
+        0
+      ]
+    }
+  ]
+}

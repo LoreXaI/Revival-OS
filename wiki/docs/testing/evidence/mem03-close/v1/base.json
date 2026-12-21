@@ -1,0 +1,70 @@
+{
+  "candidate": "8caabe228351774008f58f93c66f67821f08e9f4",
+  "changes_since_installed": [
+    "buildroot/full-system/build-ext4-root.sh",
+    "buildroot/full-system/samba-s1/install.py",
+    "kit/build-preview-template.sh",
+    "tools/smb-s1/service.py"
+  ],
+  "fit_allowed": false,
+  "installed_sources": "6e86468bb23069bcac2708f7b1167269df08be53",
+  "main": "6fdc09c06b732a261fc7050324d702f64ff1c979",
+  "notes_sha256": "9ce679ae4df0c0a17b2d8946589cc843e12a625c8c52ed77a16dbae2bb9fd7b7",
+  "p1_sha256": "52406872483181f1054ea7b4d05a53a5201ab9584983feaa0c200ad67665a7a4",
+  "patches": {
+    "mem02/samba/direct/s1-direct.patch": {
+      "commit": "1bdc77509f3c4cb8251fe66f341d51efbf504a7b",
+      "sha256": "73dd5a9cf31c0d6c424c78b7290d97841a9c60fd37d0c0507e9eaadf042e0259"
+    },
+    "mem03/check-cpu/mem03-check-cpu.patch": {
+      "commit": "54ee4f0c3f0529f825fce8401ae6582c8b4dad4c",
+      "sha256": "4599968ee01cf2ef75372af8ceb986892de69982eb7a843f03f82a467475f1b4"
+    },
+    "mem03/probe/count/v3-count.patch": {
+      "commit": "e498a9ee9a51724658b3db92de7b7750319fa3be",
+      "sha256": "3cf91620ec9d2f98b36343cb556ffcbbba952e3ca8c251731ece688907171956"
+    },
+    "mem03/socket/both.patch": {
+      "commit": "6ee0259188255a3b396d80185de82f3282d11886",
+      "sha256": "ab0914b649bef2b82caff81ded4a15aa2b7351f320bb18d60ee4cfad66779553"
+    },
+    "mem03/socket/socket.patch": {
+      "commit": "6ee0259188255a3b396d80185de82f3282d11886",
+      "sha256": "84a0f94da5638421fe6310b156fe3fb28eb08ce83014579a657d92e2052173a8"
+    }
+  },
+  "preflight": "dc734e7e8b6f8d2bc70698daa9252f936df1d21e3f508f58a576306ac19e9de3",
+  "remote_at_entry": "8caabe228351774008f58f93c66f67821f08e9f4",
+  "schema": "mem03-closure-base-v1",
+  "sim": "c3812640cf93079dc8aeda8e22f5e2f77a595277",
+  "variants": {
+    "both": {
+      "usr/lib/revival/samba-s1/tx.so": "7e680214b3b5cce273c1314e0d0f0ef6524791a2b12a40b7f29d85b5be0244b3",
+      "usr/libexec/revival/samba-s1/smbd": "320d0384a177378d55b8ea92d7e2d2c347fcb43033153ddf467ae0119146c5c6",
+      "usr/sbin/revival-discovery": "d02431794fe95eea921cb266361c5c9c730a41c4c1418b513815737dbeb43afb",
+      "usr/sbin/revival-smb-read-only": "66efb61eb939da5b73931503bbf93e28d44e309ec0f43320d2ca6e0a7bc1b247",
+      "usr/share/revival/samba-s1/SHA256SUMS": "899142e993ac430325466a7cf5d2fca9ccd1ee2f289acf285c2b9a84cd9d1079"
+    },
+    "direct": {
+      "usr/lib/revival/samba-s1/tx.so": "44142614984a45ed7a0d1494a3f69b031efeda72183f46ed0890cde00bfda430",
+      "usr/libexec/revival/samba-s1/smbd": "320d0384a177378d55b8ea92d7e2d2c347fcb43033153ddf467ae0119146c5c6",
+      "usr/sbin/revival-discovery": "d02431794fe95eea921cb266361c5c9c730a41c4c1418b513815737dbeb43afb",
+      "usr/sbin/revival-smb-read-only": "66efb61eb939da5b73931503bbf93e28d44e309ec0f43320d2ca6e0a7bc1b247",
+      "usr/share/revival/samba-s1/SHA256SUMS": "f2d8ac88157fd80a7640e6ec2b4b167706e4a8b2acbb32f349ceca270d9f770f"
+    },
+    "socket": {
+      "usr/lib/revival/samba-s1/tx.so": "a1b043c5d94daed2e9353815b756aa4dd3d3a009078e34aa021c90f8d5ca5098",
+      "usr/libexec/revival/samba-s1/smbd": "320d0384a177378d55b8ea92d7e2d2c347fcb43033153ddf467ae0119146c5c6",
+      "usr/sbin/revival-discovery": "d02431794fe95eea921cb266361c5c9c730a41c4c1418b513815737dbeb43afb",
+      "usr/sbin/revival-smb-read-only": "66efb61eb939da5b73931503bbf93e28d44e309ec0f43320d2ca6e0a7bc1b247",
+      "usr/share/revival/samba-s1/SHA256SUMS": "05baa2dbdc19042aac0cc47c1b9eef6aeb174ae5e2a56d554d3b4db0e381b0db"
+    },
+    "stock": {
+      "usr/lib/revival/samba-s1/tx.so": "8e979efb867a6430eae6d8446d8d56a198b241b48f587e336779e18721b49bbb",
+      "usr/libexec/revival/samba-s1/smbd": "320d0384a177378d55b8ea92d7e2d2c347fcb43033153ddf467ae0119146c5c6",
+      "usr/sbin/revival-discovery": "d02431794fe95eea921cb266361c5c9c730a41c4c1418b513815737dbeb43afb",
+      "usr/sbin/revival-smb-read-only": "66efb61eb939da5b73931503bbf93e28d44e309ec0f43320d2ca6e0a7bc1b247",
+      "usr/share/revival/samba-s1/SHA256SUMS": "94cb509be1ea8e30dc8b52ee5c21111c9576bab3a97a775e19c9be21ce8d1221"
+    }
+  }
+}

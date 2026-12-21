@@ -1,0 +1,29 @@
+{
+  "profile": "X1D",
+  "kernel": "6.12.119",
+  "benchmark": "do_2",
+  "benchmark_size_B": 4096,
+  "check_raid5_three_members": "do_3",
+  "source_sha256": "bfb9a230d07f4e24abd990a3bb27cf08b3d0b7156b8c2386ee0484cfe98e87c1",
+  "records": [
+    {
+      "mode": "off-01",
+      "selected": "arm4regs",
+      "decimal_MB_s": {
+        "arm4regs": 1471,
+        "8regs": 877,
+        "32regs": 1248
+      }
+    },
+    {
+      "mode": "on-retry-02",
+      "selected": "arm4regs",
+      "decimal_MB_s": {
+        "arm4regs": 1469,
+        "8regs": 875,
+        "32regs": 1260
+      }
+    }
+  ],
+  "fit_allowed": false
+}

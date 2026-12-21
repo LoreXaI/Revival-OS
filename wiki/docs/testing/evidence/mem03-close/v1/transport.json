@@ -1,0 +1,1076 @@
+{
+  "clocks": "Independent relative clocks. NAS monotonic microseconds and client monotonic ns. CPU ticks 10 ms.",
+  "endpoint_gauges": {
+    "notsent_bytes": 0,
+    "samples": 16,
+    "wqueue_B": 0
+  },
+  "facts": "TCP retransmission attempts counted at sender. Root cause undetermined. No packet loss inference.",
+  "fit_allowed": false,
+  "historical": {
+    "H3": [
+      {
+        "acked_B": 150953378,
+        "eth_ns": 62840000000,
+        "id": "r1-1",
+        "mac": {
+          "rx_discard": 39,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_overrun": 0,
+          "tx_dropped": 0,
+          "tx_errors": 0
+        },
+        "retrans_B": 95568,
+        "segments": 66,
+        "softirq_ticks": 62,
+        "stack": "S0",
+        "tcp_ns": 49953206000
+      },
+      {
+        "acked_B": 150999714,
+        "eth_ns": 64610000000,
+        "id": "r1-2",
+        "mac": {
+          "rx_discard": 2,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_overrun": 0,
+          "tx_dropped": 0,
+          "tx_errors": 0
+        },
+        "retrans_B": 92672,
+        "segments": 64,
+        "softirq_ticks": 58,
+        "stack": "S0",
+        "tcp_ns": 49841148000
+      },
+      {
+        "acked_B": 134175632,
+        "eth_ns": 62990000000,
+        "id": "r2-1",
+        "mac": {
+          "rx_discard": 19,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_overrun": 0,
+          "tx_dropped": 0,
+          "tx_errors": 0
+        },
+        "retrans_B": 0,
+        "segments": 0,
+        "softirq_ticks": 66,
+        "stack": "S0",
+        "tcp_ns": 49953634000
+      },
+      {
+        "acked_B": 150953378,
+        "eth_ns": 63800000000,
+        "id": "r2-2",
+        "mac": {
+          "rx_discard": 9,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_overrun": 0,
+          "tx_dropped": 0,
+          "tx_errors": 0
+        },
+        "retrans_B": 0,
+        "segments": 0,
+        "softirq_ticks": 72,
+        "stack": "S0",
+        "tcp_ns": 49987962000
+      },
+      {
+        "acked_B": 144989905,
+        "eth_ns": 62800000000,
+        "id": "r3-1",
+        "mac": {
+          "rx_discard": 10,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_overrun": 0,
+          "tx_dropped": 0,
+          "tx_errors": 0
+        },
+        "retrans_B": 760200,
+        "segments": 525,
+        "softirq_ticks": 76,
+        "stack": "S0",
+        "tcp_ns": 49851950000
+      },
+      {
+        "acked_B": 134175632,
+        "eth_ns": 62760000000,
+        "id": "r3-2",
+        "mac": {
+          "rx_discard": 8,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_overrun": 0,
+          "tx_dropped": 0,
+          "tx_errors": 0
+        },
+        "retrans_B": 844184,
+        "segments": 583,
+        "softirq_ticks": 70,
+        "stack": "S0",
+        "tcp_ns": 49737693000
+      },
+      {
+        "acked_B": 142564505,
+        "eth_ns": 62390000000,
+        "id": "r4-1",
+        "mac": {
+          "rx_discard": 8,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_overrun": 0,
+          "tx_dropped": 0,
+          "tx_errors": 0
+        },
+        "retrans_B": 606712,
+        "segments": 419,
+        "softirq_ticks": 79,
+        "stack": "S0",
+        "tcp_ns": 50004894000
+      },
+      {
+        "acked_B": 150999714,
+        "eth_ns": 63130000000,
+        "id": "r4-2",
+        "mac": {
+          "rx_discard": 23,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_overrun": 0,
+          "tx_dropped": 0,
+          "tx_errors": 0
+        },
+        "retrans_B": 734136,
+        "segments": 507,
+        "softirq_ticks": 75,
+        "stack": "S0",
+        "tcp_ns": 50006954000
+      },
+      {
+        "acked_B": 136712528,
+        "eth_ns": 61840000000,
+        "id": "r5-1",
+        "mac": {
+          "rx_discard": 14,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_overrun": 0,
+          "tx_dropped": 0,
+          "tx_errors": 0
+        },
+        "retrans_B": 722552,
+        "segments": 499,
+        "softirq_ticks": 61,
+        "stack": "S0",
+        "tcp_ns": 49837936000
+      },
+      {
+        "acked_B": 136535872,
+        "eth_ns": 62480000000,
+        "id": "r5-2",
+        "mac": {
+          "rx_discard": 1,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_overrun": 0,
+          "tx_dropped": 0,
+          "tx_errors": 0
+        },
+        "retrans_B": 606712,
+        "segments": 419,
+        "softirq_ticks": 63,
+        "stack": "S0",
+        "tcp_ns": 50114349000
+      },
+      {
+        "acked_B": 150999714,
+        "eth_ns": 63390000000,
+        "id": "r6-1",
+        "mac": {
+          "rx_discard": 7,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_overrun": 0,
+          "tx_dropped": 0,
+          "tx_errors": 0
+        },
+        "retrans_B": 787712,
+        "segments": 544,
+        "softirq_ticks": 68,
+        "stack": "S0",
+        "tcp_ns": 49606163000
+      },
+      {
+        "acked_B": 150999714,
+        "eth_ns": 62310000000,
+        "id": "r6-2",
+        "mac": {
+          "rx_discard": 29,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_overrun": 0,
+          "tx_dropped": 0,
+          "tx_errors": 0
+        },
+        "retrans_B": 0,
+        "segments": 0,
+        "softirq_ticks": 64,
+        "stack": "S0",
+        "tcp_ns": 50087698000
+      }
+    ],
+    "R0": [
+      {
+        "acked_B": 150953378,
+        "eth_ns": 63020000000,
+        "id": "r1-1",
+        "mac": {
+          "rx_discard": 7,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_overrun": 0,
+          "tx_dropped": 0,
+          "tx_errors": 0
+        },
+        "retrans_B": 0,
+        "segments": 0,
+        "softirq_ticks": 74,
+        "stack": "S0",
+        "tcp_ns": 49809896000
+      },
+      {
+        "acked_B": 369110412,
+        "eth_ns": 63270000000,
+        "id": "r1-2",
+        "mac": {
+          "rx_discard": 51,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_overrun": 0,
+          "tx_dropped": 0,
+          "tx_errors": 0
+        },
+        "retrans_B": 69504,
+        "segments": 48,
+        "softirq_ticks": 158,
+        "stack": "S1",
+        "tcp_ns": 49826930000
+      },
+      {
+        "acked_B": 354953546,
+        "eth_ns": 62520000000,
+        "id": "r2-1",
+        "mac": {
+          "rx_discard": 16,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_overrun": 0,
+          "tx_dropped": 0,
+          "tx_errors": 0
+        },
+        "retrans_B": 0,
+        "segments": 0,
+        "softirq_ticks": 154,
+        "stack": "S1",
+        "tcp_ns": 50443684000
+      },
+      {
+        "acked_B": 150953378,
+        "eth_ns": 63590000000,
+        "id": "r2-2",
+        "mac": {
+          "rx_discard": 6,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_overrun": 0,
+          "tx_dropped": 0,
+          "tx_errors": 0
+        },
+        "retrans_B": 0,
+        "segments": 0,
+        "softirq_ticks": 87,
+        "stack": "S0",
+        "tcp_ns": 50055094000
+      },
+      {
+        "acked_B": 354888386,
+        "eth_ns": 62110000000,
+        "id": "r3-1",
+        "mac": {
+          "rx_discard": 18,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_overrun": 0,
+          "tx_dropped": 0,
+          "tx_errors": 0
+        },
+        "retrans_B": 0,
+        "segments": 0,
+        "softirq_ticks": 159,
+        "stack": "S1",
+        "tcp_ns": 50162766000
+      },
+      {
+        "acked_B": 136666192,
+        "eth_ns": 62520000000,
+        "id": "r3-2",
+        "mac": {
+          "rx_discard": 19,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_overrun": 0,
+          "tx_dropped": 0,
+          "tx_errors": 0
+        },
+        "retrans_B": 0,
+        "segments": 0,
+        "softirq_ticks": 80,
+        "stack": "S0",
+        "tcp_ns": 50307037000
+      },
+      {
+        "acked_B": 150953378,
+        "eth_ns": 63350000000,
+        "id": "r4-1",
+        "mac": {
+          "rx_discard": 5,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_overrun": 0,
+          "tx_dropped": 0,
+          "tx_errors": 0
+        },
+        "retrans_B": 0,
+        "segments": 0,
+        "softirq_ticks": 81,
+        "stack": "S0",
+        "tcp_ns": 50416663000
+      },
+      {
+        "acked_B": 385888158,
+        "eth_ns": 63190000000,
+        "id": "r4-2",
+        "mac": {
+          "rx_discard": 3,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_overrun": 0,
+          "tx_dropped": 0,
+          "tx_errors": 0
+        },
+        "retrans_B": 0,
+        "segments": 0,
+        "softirq_ticks": 182,
+        "stack": "S1",
+        "tcp_ns": 49978943000
+      }
+    ],
+    "scope": "Timed 60s, TCP interior only, MAC and CPU broader. No per-file or pooled comparison."
+  },
+  "intervals": "8 intact GET, interrupted on worker coverage at GET 8. Four not started.",
+  "orientation": "NAS TCP_INFO sender to client, port aliases per GET, no reverse TCP_INFO",
+  "reference": "H3 r5 S1 stock, single GET, SMB3.1.1 TCP, server tracing OFF",
+  "schema": "mem03-transport-reconstruction-v1",
+  "sources": {
+    "aa": "1b371a5589ae94a67f2a1658f33d3f3681cafd829b03fbae0c17d50bb821e3e5",
+    "h3": "76e30935797b86d6a06440160588f65b397a3e59b6d52a02ca3760910a78ee19",
+    "r0": "a9f4b9699732acc5140fde5bb2aa6eb273cf03426fe1656d52b7076bd10bb576",
+    "runner": "0dfbb77a5e33e4d0965b23ee0767a08fbf65798cbd5888e720d26b841b444582",
+    "tcp_diag_arm": "a3af10c6d73285c8c7f53fc44c9cc4855be569e03e0500e870f9b54c897c9475"
+  },
+  "timing_eligible": false,
+  "totals": {
+    "retrans_B_per_ack_B": 0.006633028,
+    "retrans_B_per_useful_MiB": 6955.571429,
+    "segment_per_useful_MiB": 4.803571,
+    "tcp": {
+      "bytes_acked": 411061720,
+      "bytes_received": 13472,
+      "bytes_retrans": 2726584,
+      "bytes_sent": 413788304,
+      "total_retrans": 1883
+    },
+    "useful_B": 411041792
+  },
+  "windows": [
+    {
+      "client_get_ns": [
+        258057516,
+        5538811063
+      ],
+      "first_sink_ns": 1504491334,
+      "flow": "NAS:1445→CLIENT:P1",
+      "get_ns": 5280753547,
+      "health_samples": 8,
+      "id": "solo-aa-01-1",
+      "irq_max_s": 1208.9108910891089,
+      "irq_rpc_inside": 5,
+      "irq_samples": 30,
+      "max_health_rpc_ms": 2318.869,
+      "max_irq_rpc_inside_ms": 74.451,
+      "max_read_ns": 1856680176,
+      "max_sink_gap_ns": 1757668810,
+      "nas_tcp_us": [
+        0,
+        5811022
+      ],
+      "recv_elapsed_ns": [
+        1502589414,
+        1604488571,
+        3361746376,
+        3450595430,
+        5080451280,
+        5266527133,
+        5280498175
+      ],
+      "recv_order": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "retrans_B_per_useful_MiB": 4580.408163,
+      "rpc_ns": [
+        0,
+        252889003,
+        5561076770,
+        6063143757
+      ],
+      "scope_stop": false,
+      "segment_per_useful_MiB": 3.163265,
+      "sink_elapsed_ns": [
+        1504491334,
+        1606166068,
+        3363834878,
+        3452903354,
+        5082130127,
+        5268235650,
+        5280740817
+      ],
+      "softirq_ticks": 18,
+      "submit_elapsed_ns": [
+        25640,
+        53630,
+        1505066200,
+        1606178448,
+        3363851518,
+        3452921324,
+        5082144437
+      ],
+      "system_busy_ticks": 525,
+      "tcp": {
+        "bytes_acked": 51382715,
+        "bytes_received": 1684,
+        "bytes_retrans": 224440,
+        "bytes_sent": 51607155,
+        "total_retrans": 155
+      },
+      "unhandled": 0,
+      "useful_B": 51380224,
+      "worker_excess_upper_ns": [
+        274120660,
+        490141084
+      ],
+      "worker_rpc_samples": 2,
+      "worker_ticks": 200
+    },
+    {
+      "client_get_ns": [
+        74157860115,
+        81200404709
+      ],
+      "first_sink_ns": 1372336901,
+      "flow": "NAS:1445→CLIENT:P2",
+      "get_ns": 7042544594,
+      "health_samples": 8,
+      "id": "solo-aa-01-2",
+      "irq_max_s": 1131.3725490196077,
+      "irq_rpc_inside": 7,
+      "irq_samples": 29,
+      "max_health_rpc_ms": 3492.455,
+      "max_irq_rpc_inside_ms": 94.434,
+      "max_read_ns": 3017289925,
+      "max_sink_gap_ns": 2862759293,
+      "nas_tcp_us": [
+        73903270,
+        81404316
+      ],
+      "recv_elapsed_ns": [
+        1370209819,
+        1527073055,
+        4389914958,
+        4546361320,
+        6703466894,
+        7021278257,
+        7042271761
+      ],
+      "recv_order": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "retrans_B_per_useful_MiB": 6648.979592,
+      "rpc_ns": [
+        73906430307,
+        74153026976,
+        81204305458,
+        81671550562
+      ],
+      "scope_stop": false,
+      "segment_per_useful_MiB": 4.591837,
+      "sink_elapsed_ns": [
+        1372336901,
+        1529058395,
+        4391817688,
+        4548270939,
+        6705563696,
+        7023217767,
+        7042532113
+      ],
+      "softirq_ticks": 14,
+      "submit_elapsed_ns": [
+        25540,
+        52000,
+        1373038628,
+        1529071395,
+        4391832378,
+        4548284509,
+        6705578136
+      ],
+      "system_busy_ticks": 707,
+      "tcp": {
+        "bytes_acked": 51382715,
+        "bytes_received": 1684,
+        "bytes_retrans": 325800,
+        "bytes_sent": 51708515,
+        "total_retrans": 225
+      },
+      "unhandled": 0,
+      "useful_B": 51380224,
+      "worker_excess_upper_ns": [
+        269194929,
+        430387388
+      ],
+      "worker_rpc_samples": 3,
+      "worker_ticks": 197
+    },
+    {
+      "client_get_ns": [
+        148157602384,
+        153756918319
+      ],
+      "first_sink_ns": 1702601581,
+      "flow": "NAS:1445→CLIENT:P3",
+      "get_ns": 5599315935,
+      "health_samples": 8,
+      "id": "solo-aa-02-1",
+      "irq_max_s": 1041.0,
+      "irq_rpc_inside": 5,
+      "irq_samples": 28,
+      "max_health_rpc_ms": 3120.916,
+      "max_irq_rpc_inside_ms": 53.489,
+      "max_read_ns": 1994346789,
+      "max_sink_gap_ns": 1849207993,
+      "nas_tcp_us": [
+        147880306,
+        153774940
+      ],
+      "recv_elapsed_ns": [
+        1700165647,
+        1790285564,
+        3463396025,
+        3591388257,
+        5440266887,
+        5587442344,
+        5599066842
+      ],
+      "recv_order": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "retrans_B_per_useful_MiB": 4166.693878,
+      "rpc_ns": [
+        147698627655,
+        148143257018,
+        153774712250,
+        154023028166
+      ],
+      "scope_stop": false,
+      "segment_per_useful_MiB": 2.877551,
+      "sink_elapsed_ns": [
+        1702601581,
+        1792408125,
+        3465420795,
+        3593082024,
+        5442290017,
+        5589314853,
+        5599304385
+      ],
+      "softirq_ticks": 23,
+      "submit_elapsed_ns": [
+        29230,
+        60910,
+        1703105327,
+        1792423445,
+        3465434856,
+        3593095555,
+        5442303577
+      ],
+      "system_busy_ticks": 568,
+      "tcp": {
+        "bytes_acked": 51382715,
+        "bytes_received": 1684,
+        "bytes_retrans": 204168,
+        "bytes_sent": 51586883,
+        "total_retrans": 141
+      },
+      "unhandled": 0,
+      "useful_B": 51380224,
+      "worker_excess_upper_ns": [
+        349214535,
+        282434248
+      ],
+      "worker_rpc_samples": 2,
+      "worker_ticks": 200
+    },
+    {
+      "client_get_ns": [
+        219818107601,
+        224810744666
+      ],
+      "first_sink_ns": 1364671374,
+      "flow": "NAS:1445→CLIENT:P4",
+      "get_ns": 4992637065,
+      "health_samples": 8,
+      "id": "solo-aa-02-2",
+      "irq_max_s": 1179.4117647058824,
+      "irq_rpc_inside": 5,
+      "irq_samples": 31,
+      "max_health_rpc_ms": 4701.071,
+      "max_irq_rpc_inside_ms": 38.475,
+      "max_read_ns": 2001545484,
+      "max_sink_gap_ns": 1894646416,
+      "nas_tcp_us": [
+        219563411,
+        224846197
+      ],
+      "recv_elapsed_ns": [
+        1362667544,
+        1472182068,
+        3366984156,
+        3471840073,
+        4827305313,
+        4980429221,
+        4992391813
+      ],
+      "recv_order": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "retrans_B_per_useful_MiB": 13179.755102,
+      "rpc_ns": [
+        219555412259,
+        219813183241,
+        224826372345,
+        225103199872
+      ],
+      "scope_stop": false,
+      "segment_per_useful_MiB": 9.102041,
+      "sink_elapsed_ns": [
+        1364671374,
+        1474315950,
+        3368962366,
+        3473653461,
+        4829017560,
+        4982072958,
+        4992626045
+      ],
+      "softirq_ticks": 13,
+      "submit_elapsed_ns": [
+        25920,
+        51571,
+        1365438672,
+        1474329410,
+        3368975726,
+        3473666331,
+        4829030731
+      ],
+      "system_busy_ticks": 448,
+      "tcp": {
+        "bytes_acked": 51382715,
+        "bytes_received": 1684,
+        "bytes_retrans": 645808,
+        "bytes_sent": 52028523,
+        "total_retrans": 446
+      },
+      "unhandled": 0,
+      "useful_B": 51380224,
+      "worker_excess_upper_ns": [
+        267283044,
+        277986363
+      ],
+      "worker_rpc_samples": 2,
+      "worker_ticks": 205
+    },
+    {
+      "client_get_ns": [
+        294073397579,
+        301246168998
+      ],
+      "first_sink_ns": 2406615806,
+      "flow": "NAS:1445→CLIENT:P5",
+      "get_ns": 7172771419,
+      "health_samples": 8,
+      "id": "solo-aa-03-1",
+      "irq_max_s": 1260.6060606060605,
+      "irq_rpc_inside": 7,
+      "irq_samples": 29,
+      "max_health_rpc_ms": 2689.884,
+      "max_irq_rpc_inside_ms": 61.107,
+      "max_read_ns": 2603108045,
+      "max_sink_gap_ns": 2423591499,
+      "nas_tcp_us": [
+        293815524,
+        301250929
+      ],
+      "recv_elapsed_ns": [
+        2404582525,
+        2599538699,
+        4391554432,
+        4557077806,
+        6980797226,
+        7164325473,
+        7172541977
+      ],
+      "recv_order": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "retrans_B_per_useful_MiB": 7712.816327,
+      "rpc_ns": [
+        293603845192,
+        294063483098,
+        301250542402,
+        301503478006
+      ],
+      "scope_stop": false,
+      "segment_per_useful_MiB": 5.326531,
+      "sink_elapsed_ns": [
+        2406615806,
+        2601538419,
+        4393633033,
+        4559113776,
+        6982705275,
+        7166255503,
+        7172761199
+      ],
+      "softirq_ticks": 15,
+      "submit_elapsed_ns": [
+        25750,
+        59941,
+        2407265523,
+        2602457679,
+        4393649563,
+        4561217428,
+        6982724025
+      ],
+      "system_busy_ticks": 725,
+      "tcp": {
+        "bytes_acked": 51382715,
+        "bytes_received": 1684,
+        "bytes_retrans": 377928,
+        "bytes_sent": 51760643,
+        "total_retrans": 261
+      },
+      "unhandled": 0,
+      "useful_B": 51380224,
+      "worker_excess_upper_ns": [
+        350754810,
+        275208641
+      ],
+      "worker_rpc_samples": 3,
+      "worker_ticks": 197
+    },
+    {
+      "client_get_ns": [
+        367748303490,
+        373058791293
+      ],
+      "first_sink_ns": 1884641766,
+      "flow": "NAS:1445→CLIENT:P6",
+      "get_ns": 5310487803,
+      "health_samples": 8,
+      "id": "solo-aa-03-2",
+      "irq_max_s": 1062.7450980392157,
+      "irq_rpc_inside": 6,
+      "irq_samples": 29,
+      "max_health_rpc_ms": 2460.073,
+      "max_irq_rpc_inside_ms": 66.228,
+      "max_read_ns": 1995972979,
+      "max_sink_gap_ns": 1884641766,
+      "nas_tcp_us": [
+        367491735,
+        373261903
+      ],
+      "recv_elapsed_ns": [
+        1882507954,
+        1796260347,
+        3299227559,
+        3190800546,
+        5108853222,
+        5300211949,
+        5310239981
+      ],
+      "recv_order": [
+        2,
+        1,
+        4,
+        3,
+        5,
+        6,
+        7
+      ],
+      "retrans_B_per_useful_MiB": 6412.571429,
+      "rpc_ns": [
+        367502866763,
+        367743368240,
+        373067802025,
+        373536666465
+      ],
+      "scope_stop": false,
+      "segment_per_useful_MiB": 4.428571,
+      "sink_elapsed_ns": [
+        1884641766,
+        1887698567,
+        3301305040,
+        3304188460,
+        5111009644,
+        5302092538,
+        5310477283
+      ],
+      "softirq_ticks": 17,
+      "submit_elapsed_ns": [
+        28701,
+        57501,
+        1888431535,
+        1888463765,
+        3304206100,
+        3304238970,
+        5111030254
+      ],
+      "system_busy_ticks": 517,
+      "tcp": {
+        "bytes_acked": 51382715,
+        "bytes_received": 1684,
+        "bytes_retrans": 314216,
+        "bytes_sent": 51696931,
+        "total_retrans": 217
+      },
+      "unhandled": 0,
+      "useful_B": 51380224,
+      "worker_excess_upper_ns": [
+        261470527,
+        390610747
+      ],
+      "worker_rpc_samples": 2,
+      "worker_ticks": 197
+    },
+    {
+      "client_get_ns": [
+        438537270691,
+        443728669354
+      ],
+      "first_sink_ns": 1517164237,
+      "flow": "NAS:1445→CLIENT:P7",
+      "get_ns": 5191398663,
+      "health_samples": 7,
+      "id": "solo-aa-04-1",
+      "irq_max_s": 962.0,
+      "irq_rpc_inside": 5,
+      "irq_samples": 27,
+      "max_health_rpc_ms": 2372.895,
+      "max_irq_rpc_inside_ms": 68.32,
+      "max_read_ns": 2037220939,
+      "max_sink_gap_ns": 1883097611,
+      "nas_tcp_us": [
+        438266745,
+        443736788
+      ],
+      "recv_elapsed_ns": [
+        1515087626,
+        1427650096,
+        3011870716,
+        3139391603,
+        5022586185,
+        5180352570,
+        5191120690
+      ],
+      "recv_order": [
+        2,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "retrans_B_per_useful_MiB": 7180.897959,
+      "rpc_ns": [
+        438103692369,
+        438523526291,
+        443735942798,
+        443993845832
+      ],
+      "scope_stop": false,
+      "segment_per_useful_MiB": 4.959184,
+      "sink_elapsed_ns": [
+        1517164237,
+        1519930135,
+        3014082909,
+        3141433944,
+        5024531555,
+        5182243649,
+        5191385483
+      ],
+      "softirq_ticks": 14,
+      "submit_elapsed_ns": [
+        28680,
+        58311,
+        1520457281,
+        1520489271,
+        3014103139,
+        3143131631,
+        5024546235
+      ],
+      "system_busy_ticks": 475,
+      "tcp": {
+        "bytes_acked": 51382715,
+        "bytes_received": 1684,
+        "bytes_retrans": 351864,
+        "bytes_sent": 51734579,
+        "total_retrans": 243
+      },
+      "unhandled": 0,
+      "useful_B": 51380224,
+      "worker_excess_upper_ns": [
+        347218047,
+        281066632
+      ],
+      "worker_rpc_samples": 2,
+      "worker_ticks": 201
+    },
+    {
+      "client_get_ns": [
+        512302894930,
+        518177501856
+      ],
+      "first_sink_ns": 1300552183,
+      "flow": "NAS:1445→CLIENT:P8",
+      "get_ns": 5874606926,
+      "health_samples": 8,
+      "id": "solo-aa-04-2",
+      "irq_max_s": 1845.0,
+      "irq_rpc_inside": 6,
+      "irq_samples": 28,
+      "max_health_rpc_ms": 3020.374,
+      "max_irq_rpc_inside_ms": 92.488,
+      "max_read_ns": 2394049970,
+      "max_sink_gap_ns": 2126138154,
+      "nas_tcp_us": [
+        512038771,
+        518561769
+      ],
+      "recv_elapsed_ns": [
+        1298469152,
+        1405151737,
+        3353398261,
+        3468167519,
+        5594284193,
+        5864051118,
+        5874344223
+      ],
+      "recv_order": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "retrans_B_per_useful_MiB": 5762.44898,
+      "rpc_ns": [
+        511658280160,
+        512293603035,
+        518205479090,
+        518813639698
+      ],
+      "scope_stop": true,
+      "segment_per_useful_MiB": 3.979592,
+      "sink_elapsed_ns": [
+        1300552183,
+        1407239639,
+        3355482763,
+        3469988778,
+        5596126932,
+        5865718305,
+        5874593765
+      ],
+      "softirq_ticks": 27,
+      "submit_elapsed_ns": [
+        29590,
+        58310,
+        1301138669,
+        1407253779,
+        3355496103,
+        3470001148,
+        5596141672
+      ],
+      "system_busy_ticks": 599,
+      "tcp": {
+        "bytes_acked": 51382715,
+        "bytes_received": 1684,
+        "bytes_retrans": 282360,
+        "bytes_sent": 51665075,
+        "total_retrans": 195
+      },
+      "unhandled": 0,
+      "useful_B": 51380224,
+      "worker_excess_upper_ns": [
+        614571200,
+        633256539
+      ],
+      "worker_rpc_samples": 2,
+      "worker_ticks": 198
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "base_plan_sha256": "6ce2e42f393b28c0f7c3775779365dcc1956e98e0037509ffeb6772733e3821a",
+  "channel": "dma0chan0",
+  "commands": [
+    {
+      "command": "cpu xor3 16384 1024 00 reuse8 1",
+      "id": "mem03-ready-01",
+      "origin": "mem03-x0d-short-20",
+      "phase": "matrix",
+      "replica": 1
+    },
+    {
+      "command": "dma0 xor3 16384 1024 00 reuse8 1",
+      "id": "mem03-ready-02",
+      "origin": "mem03-x0d-short-21",
+      "phase": "matrix",
+      "replica": 1
+    },
+    {
+      "command": "dma0 xor3 16384 1024 00 reuse8 2",
+      "id": "mem03-ready-03",
+      "origin": "mem03-x0d-short-19",
+      "phase": "matrix",
+      "replica": 1
+    },
+    {
+      "command": "cpu xor3 262144 64 00 reuse8 1",
+      "id": "mem03-ready-04",
+      "origin": "mem03-x0d-short-22",
+      "phase": "matrix",
+      "replica": 1
+    },
+    {
+      "command": "dma0 xor3 262144 64 00 reuse8 1",
+      "id": "mem03-ready-05",
+      "origin": "mem03-x0d-short-23",
+      "phase": "matrix",
+      "replica": 1
+    },
+    {
+      "command": "dma0 xor3 262144 64 00 reuse8 2",
+      "id": "mem03-ready-06",
+      "origin": "mem03-x0d-short-24",
+      "phase": "matrix",
+      "replica": 1
+    },
+    {
+      "command": "dma0 xor3 16384 1024 00 reuse8 1",
+      "id": "mem03-ready-07",
+      "origin": "mem03-x0d-short-29",
+      "phase": "matrix",
+      "replica": 2
+    },
+    {
+      "command": "dma0 xor3 16384 1024 00 reuse8 2",
+      "id": "mem03-ready-08",
+      "origin": "mem03-x0d-short-30",
+      "phase": "matrix",
+      "replica": 2
+    },
+    {
+      "command": "cpu xor3 16384 1024 00 reuse8 1",
+      "id": "mem03-ready-09",
+      "origin": "mem03-x0d-short-28",
+      "phase": "matrix",
+      "replica": 2
+    },
+    {
+      "command": "dma0 xor3 262144 64 00 reuse8 1",
+      "id": "mem03-ready-10",
+      "origin": "mem03-x0d-short-31",
+      "phase": "matrix",
+      "replica": 2
+    },
+    {
+      "command": "dma0 xor3 262144 64 00 reuse8 2",
+      "id": "mem03-ready-11",
+      "origin": "mem03-x0d-short-32",
+      "phase": "matrix",
+      "replica": 2
+    },
+    {
+      "command": "cpu xor3 262144 64 00 reuse8 1",
+      "id": "mem03-ready-12",
+      "origin": "mem03-x0d-short-33",
+      "phase": "matrix",
+      "replica": 2
+    },
+    {
+      "command": "dma0 xor3 16384 1024 00 reuse8 2",
+      "id": "mem03-ready-13",
+      "origin": "mem03-x0d-short-38",
+      "phase": "matrix",
+      "replica": 3
+    },
+    {
+      "command": "cpu xor3 16384 1024 00 reuse8 1",
+      "id": "mem03-ready-14",
+      "origin": "mem03-x0d-short-39",
+      "phase": "matrix",
+      "replica": 3
+    },
+    {
+      "command": "dma0 xor3 16384 1024 00 reuse8 1",
+      "id": "mem03-ready-15",
+      "origin": "mem03-x0d-short-37",
+      "phase": "matrix",
+      "replica": 3
+    },
+    {
+      "command": "dma0 xor3 262144 64 00 reuse8 2",
+      "id": "mem03-ready-16",
+      "origin": "mem03-x0d-short-40",
+      "phase": "matrix",
+      "replica": 3
+    },
+    {
+      "command": "cpu xor3 262144 64 00 reuse8 1",
+      "id": "mem03-ready-17",
+      "origin": "mem03-x0d-short-41",
+      "phase": "matrix",
+      "replica": 3
+    },
+    {
+      "command": "dma0 xor3 262144 64 00 reuse8 1",
+      "id": "mem03-ready-18",
+      "origin": "mem03-x0d-short-42",
+      "phase": "matrix",
+      "replica": 3
+    }
+  ],
+  "cpu": "scalar-u32",
+  "fit_allowed": false,
+  "profile": "X0D",
+  "reader": {
+    "clock": "CLOCK_MONOTONIC",
+    "common_ns": 50000000,
+    "horizon_ns": 500000000,
+    "minimum_samples_for_p95": 20,
+    "pre_post_ns": 150000000,
+    "read_B": 131072,
+    "ready": true,
+    "resident_B": 8388608,
+    "secondary_ns": 1000000000
+  },
+  "repeats_allowed": false,
+  "schema": "mem03-ready-v1"
+}

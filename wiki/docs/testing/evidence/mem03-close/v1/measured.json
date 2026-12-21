@@ -1,0 +1,1502 @@
+{
+  "rows": [
+    {
+      "id": "mem03-ready-01",
+      "arm": "cpu",
+      "replica": 1,
+      "size_B": 16384,
+      "spans": {
+        "pre": {
+          "n": 283,
+          "B": 37093376,
+          "Bps": 247289173,
+          "inside": 282,
+          "p95": 631340,
+          "worst": 724375
+        },
+        "post": {
+          "n": 283,
+          "B": 37093376,
+          "Bps": 247289173,
+          "inside": 282,
+          "p95": 651680,
+          "worst": 8300765
+        },
+        "during": {
+          "n": 406,
+          "B": 53215232,
+          "Bps": 123341460,
+          "inside": 405,
+          "p95": 10592280,
+          "worst": 10924755
+        },
+        "common": {
+          "n": 55,
+          "B": 7208960,
+          "Bps": 144179200,
+          "inside": 54,
+          "p95": 10646050,
+          "worst": 10896590
+        },
+        "horizon": {
+          "n": 523,
+          "B": 68550656,
+          "Bps": 137101312,
+          "inside": 522,
+          "p95": 703565,
+          "worst": 10924755
+        },
+        "second": {
+          "n": 1467,
+          "B": 192282624,
+          "Bps": 192282624,
+          "inside": 1466,
+          "p95": 661335,
+          "worst": 10924755
+        }
+      },
+      "reader_bytes_H": 68550656,
+      "p95_gap_H_ns": 703565,
+      "reader_B_common": 7208960,
+      "p95_gap_xor_ns": 10592280,
+      "completed_1s": 1467,
+      "waves_both": 0,
+      "both_pending_ns": 0,
+      "xor_wall_ns": 431446425,
+      "preamble_ns": 9064310,
+      "tail_ns": 5080915,
+      "outer_ns": 446189545,
+      "busy_ticks": 44,
+      "idle_ticks": 0,
+      "writer_ns": 218019180,
+      "irq": [
+        0,
+        0
+      ],
+      "majflt": 0
+    },
+    {
+      "id": "mem03-ready-02",
+      "arm": "qd1",
+      "replica": 1,
+      "size_B": 16384,
+      "spans": {
+        "pre": {
+          "n": 297,
+          "B": 38928384,
+          "Bps": 259522560,
+          "inside": 296,
+          "p95": 605845,
+          "worst": 692355
+        },
+        "post": {
+          "n": 292,
+          "B": 38273024,
+          "Bps": 255153493,
+          "inside": 291,
+          "p95": 607310,
+          "worst": 9693170
+        },
+        "during": {
+          "n": 128,
+          "B": 16777216,
+          "Bps": 101932856,
+          "inside": 127,
+          "p95": 1943030,
+          "worst": 4051745
+        },
+        "common": {
+          "n": 40,
+          "B": 5242880,
+          "Bps": 104857600,
+          "inside": 39,
+          "p95": 1931695,
+          "worst": 1975265
+        },
+        "horizon": {
+          "n": 764,
+          "B": 100139008,
+          "Bps": 200278016,
+          "inside": 763,
+          "p95": 1855445,
+          "worst": 9693170
+        },
+        "second": {
+          "n": 1751,
+          "B": 229507072,
+          "Bps": 229507072,
+          "inside": 1750,
+          "p95": 664255,
+          "worst": 9693170
+        }
+      },
+      "reader_bytes_H": 100139008,
+      "p95_gap_H_ns": 1855445,
+      "reader_B_common": 5242880,
+      "p95_gap_xor_ns": 1943030,
+      "completed_1s": 1751,
+      "waves_both": 0,
+      "both_pending_ns": 0,
+      "xor_wall_ns": 164590855,
+      "preamble_ns": 19643210,
+      "tail_ns": 6104105,
+      "outer_ns": 190951445,
+      "busy_ticks": 19,
+      "idle_ticks": 0,
+      "writer_ns": 56305145,
+      "irq": [
+        1024,
+        0
+      ],
+      "majflt": 0
+    },
+    {
+      "id": "mem03-ready-03",
+      "arm": "qd2",
+      "replica": 1,
+      "size_B": 16384,
+      "spans": {
+        "pre": {
+          "n": 279,
+          "B": 36569088,
+          "Bps": 243793920,
+          "inside": 278,
+          "p95": 648295,
+          "worst": 762295
+        },
+        "post": {
+          "n": 282,
+          "B": 36962304,
+          "Bps": 246415360,
+          "inside": 281,
+          "p95": 643185,
+          "worst": 10669680
+        },
+        "during": {
+          "n": 122,
+          "B": 15990784,
+          "Bps": 107396967,
+          "inside": 121,
+          "p95": 3120550,
+          "worst": 3195870
+        },
+        "common": {
+          "n": 39,
+          "B": 5111808,
+          "Bps": 102236160,
+          "inside": 38,
+          "p95": 3126965,
+          "worst": 3157375
+        },
+        "horizon": {
+          "n": 766,
+          "B": 100401152,
+          "Bps": 200802304,
+          "inside": 765,
+          "p95": 1407925,
+          "worst": 10669680
+        },
+        "second": {
+          "n": 1704,
+          "B": 223346688,
+          "Bps": 223346688,
+          "inside": 1703,
+          "p95": 659985,
+          "worst": 10669680
+        }
+      },
+      "reader_bytes_H": 100401152,
+      "p95_gap_H_ns": 1407925,
+      "reader_B_common": 5111808,
+      "p95_gap_xor_ns": 3120550,
+      "completed_1s": 1704,
+      "waves_both": 512,
+      "both_pending_ns": 18682330,
+      "xor_wall_ns": 148894185,
+      "preamble_ns": 19616525,
+      "tail_ns": 6105245,
+      "outer_ns": 175224685,
+      "busy_ticks": 17,
+      "idle_ticks": 0,
+      "writer_ns": 53796700,
+      "irq": [
+        1024,
+        0
+      ],
+      "majflt": 0
+    },
+    {
+      "id": "mem03-ready-04",
+      "arm": "cpu",
+      "replica": 1,
+      "size_B": 262144,
+      "spans": {
+        "pre": {
+          "n": 294,
+          "B": 38535168,
+          "Bps": 256901120,
+          "inside": 293,
+          "p95": 613270,
+          "worst": 700400
+        },
+        "post": {
+          "n": 295,
+          "B": 38666240,
+          "Bps": 257774933,
+          "inside": 294,
+          "p95": 609395,
+          "worst": 2857270
+        },
+        "during": {
+          "n": 402,
+          "B": 52690944,
+          "Bps": 127217011,
+          "inside": 401,
+          "p95": 688095,
+          "worst": 13835990
+        },
+        "common": {
+          "n": 40,
+          "B": 5242880,
+          "Bps": 104857600,
+          "inside": 39,
+          "p95": 623960,
+          "worst": 11021830
+        },
+        "horizon": {
+          "n": 492,
+          "B": 64487424,
+          "Bps": 128974848,
+          "inside": 491,
+          "p95": 688095,
+          "worst": 16346495
+        },
+        "second": {
+          "n": 1386,
+          "B": 181665792,
+          "Bps": 181665792,
+          "inside": 1385,
+          "p95": 623920,
+          "worst": 16346495
+        }
+      },
+      "reader_bytes_H": 64487424,
+      "p95_gap_H_ns": 688095,
+      "reader_B_common": 5242880,
+      "p95_gap_xor_ns": 688095,
+      "completed_1s": 1386,
+      "waves_both": 0,
+      "both_pending_ns": 0,
+      "xor_wall_ns": 414181590,
+      "preamble_ns": 289624385,
+      "tail_ns": 166442840,
+      "outer_ns": 870869050,
+      "busy_ticks": 87,
+      "idle_ticks": 0,
+      "writer_ns": 205610390,
+      "irq": [
+        0,
+        0
+      ],
+      "majflt": 0
+    },
+    {
+      "id": "mem03-ready-05",
+      "arm": "qd1",
+      "replica": 1,
+      "size_B": 262144,
+      "spans": {
+        "pre": {
+          "n": 274,
+          "B": 35913728,
+          "Bps": 239424853,
+          "inside": 273,
+          "p95": 673470,
+          "worst": 2869800
+        },
+        "post": {
+          "n": 276,
+          "B": 36175872,
+          "Bps": 241172480,
+          "inside": 275,
+          "p95": 658185,
+          "worst": 4056020
+        },
+        "during": {
+          "n": 130,
+          "B": 17039360,
+          "Bps": 138068582,
+          "inside": 129,
+          "p95": 1298950,
+          "worst": 7691040
+        },
+        "common": {
+          "n": 57,
+          "B": 7471104,
+          "Bps": 149422080,
+          "inside": 56,
+          "p95": 1296000,
+          "worst": 1372285
+        },
+        "horizon": {
+          "n": 675,
+          "B": 88473600,
+          "Bps": 176947200,
+          "inside": 674,
+          "p95": 1229305,
+          "worst": 10928115
+        },
+        "second": {
+          "n": 1603,
+          "B": 210108416,
+          "Bps": 210108416,
+          "inside": 1602,
+          "p95": 740485,
+          "worst": 10928115
+        }
+      },
+      "reader_bytes_H": 88473600,
+      "p95_gap_H_ns": 1229305,
+      "reader_B_common": 7471104,
+      "p95_gap_xor_ns": 1298950,
+      "completed_1s": 1603,
+      "waves_both": 0,
+      "both_pending_ns": 0,
+      "xor_wall_ns": 123412290,
+      "preamble_ns": 289612710,
+      "tail_ns": 168165565,
+      "outer_ns": 581812315,
+      "busy_ticks": 58,
+      "idle_ticks": 0,
+      "writer_ns": 29764540,
+      "irq": [
+        64,
+        0
+      ],
+      "majflt": 0
+    },
+    {
+      "id": "mem03-ready-06",
+      "arm": "qd2",
+      "replica": 1,
+      "size_B": 262144,
+      "spans": {
+        "pre": {
+          "n": 293,
+          "B": 38404096,
+          "Bps": 256027306,
+          "inside": 292,
+          "p95": 610470,
+          "worst": 711280
+        },
+        "post": {
+          "n": 287,
+          "B": 37617664,
+          "Bps": 250784426,
+          "inside": 286,
+          "p95": 615120,
+          "worst": 4277040
+        },
+        "during": {
+          "n": 120,
+          "B": 15728640,
+          "Bps": 143192968,
+          "inside": 119,
+          "p95": 1676185,
+          "worst": 5302290
+        },
+        "common": {
+          "n": 51,
+          "B": 6684672,
+          "Bps": 133693440,
+          "inside": 50,
+          "p95": 1666060,
+          "worst": 5302290
+        },
+        "horizon": {
+          "n": 715,
+          "B": 93716480,
+          "Bps": 187432960,
+          "inside": 714,
+          "p95": 1562155,
+          "worst": 10898425
+        },
+        "second": {
+          "n": 1694,
+          "B": 222035968,
+          "Bps": 222035968,
+          "inside": 1693,
+          "p95": 670655,
+          "worst": 10898425
+        }
+      },
+      "reader_bytes_H": 93716480,
+      "p95_gap_H_ns": 1562155,
+      "reader_B_common": 6684672,
+      "p95_gap_xor_ns": 1676185,
+      "completed_1s": 1694,
+      "waves_both": 32,
+      "both_pending_ns": 21175665,
+      "xor_wall_ns": 109842265,
+      "preamble_ns": 279828265,
+      "tail_ns": 161408305,
+      "outer_ns": 551703415,
+      "busy_ticks": 55,
+      "idle_ticks": 0,
+      "writer_ns": 29233645,
+      "irq": [
+        64,
+        0
+      ],
+      "majflt": 0
+    },
+    {
+      "id": "mem03-ready-07",
+      "arm": "qd1",
+      "replica": 2,
+      "size_B": 16384,
+      "spans": {
+        "pre": {
+          "n": 273,
+          "B": 35782656,
+          "Bps": 238551040,
+          "inside": 272,
+          "p95": 661575,
+          "worst": 4321830
+        },
+        "post": {
+          "n": 279,
+          "B": 36569088,
+          "Bps": 243793920,
+          "inside": 278,
+          "p95": 660715,
+          "worst": 9172235
+        },
+        "during": {
+          "n": 89,
+          "B": 11665408,
+          "Bps": 82340747,
+          "inside": 88,
+          "p95": 1946725,
+          "worst": 1983365
+        },
+        "common": {
+          "n": 27,
+          "B": 3538944,
+          "Bps": 70778880,
+          "inside": 26,
+          "p95": 1946725,
+          "worst": 1949195
+        },
+        "horizon": {
+          "n": 748,
+          "B": 98041856,
+          "Bps": 196083712,
+          "inside": 747,
+          "p95": 1873425,
+          "worst": 9172235
+        },
+        "second": {
+          "n": 1671,
+          "B": 219021312,
+          "Bps": 219021312,
+          "inside": 1670,
+          "p95": 709015,
+          "worst": 9172235
+        }
+      },
+      "reader_bytes_H": 98041856,
+      "p95_gap_H_ns": 1873425,
+      "reader_B_common": 3538944,
+      "p95_gap_xor_ns": 1946725,
+      "completed_1s": 1671,
+      "waves_both": 0,
+      "both_pending_ns": 0,
+      "xor_wall_ns": 141672360,
+      "preamble_ns": 19638545,
+      "tail_ns": 6011980,
+      "outer_ns": 167932705,
+      "busy_ticks": 16,
+      "idle_ticks": 0,
+      "writer_ns": 56130015,
+      "irq": [
+        1024,
+        0
+      ],
+      "majflt": 0
+    },
+    {
+      "id": "mem03-ready-08",
+      "arm": "qd2",
+      "replica": 2,
+      "size_B": 16384,
+      "spans": {
+        "pre": {
+          "n": 299,
+          "B": 39190528,
+          "Bps": 261270186,
+          "inside": 298,
+          "p95": 599975,
+          "worst": 652085
+        },
+        "post": {
+          "n": 287,
+          "B": 37617664,
+          "Bps": 250784426,
+          "inside": 286,
+          "p95": 599070,
+          "worst": 8360125
+        },
+        "during": {
+          "n": 131,
+          "B": 17170432,
+          "Bps": 113735987,
+          "inside": 130,
+          "p95": 3154785,
+          "worst": 3317870
+        },
+        "common": {
+          "n": 44,
+          "B": 5767168,
+          "Bps": 115343360,
+          "inside": 43,
+          "p95": 3172290,
+          "worst": 3212280
+        },
+        "horizon": {
+          "n": 798,
+          "B": 104595456,
+          "Bps": 209190912,
+          "inside": 797,
+          "p95": 1155745,
+          "worst": 8360125
+        },
+        "second": {
+          "n": 1783,
+          "B": 233701376,
+          "Bps": 233701376,
+          "inside": 1782,
+          "p95": 612655,
+          "worst": 8360125
+        }
+      },
+      "reader_bytes_H": 104595456,
+      "p95_gap_H_ns": 1155745,
+      "reader_B_common": 5767168,
+      "p95_gap_xor_ns": 3154785,
+      "completed_1s": 1783,
+      "waves_both": 512,
+      "both_pending_ns": 18415200,
+      "xor_wall_ns": 150967450,
+      "preamble_ns": 19588445,
+      "tail_ns": 6017900,
+      "outer_ns": 177189555,
+      "busy_ticks": 17,
+      "idle_ticks": 0,
+      "writer_ns": 54094240,
+      "irq": [
+        1024,
+        0
+      ],
+      "majflt": 0
+    },
+    {
+      "id": "mem03-ready-09",
+      "arm": "cpu",
+      "replica": 2,
+      "size_B": 16384,
+      "spans": {
+        "pre": {
+          "n": 297,
+          "B": 38928384,
+          "Bps": 259522560,
+          "inside": 296,
+          "p95": 599080,
+          "worst": 621570
+        },
+        "post": {
+          "n": 282,
+          "B": 36962304,
+          "Bps": 246415360,
+          "inside": 281,
+          "p95": 601340,
+          "worst": 6117165
+        },
+        "during": {
+          "n": 406,
+          "B": 53215232,
+          "Bps": 126918088,
+          "inside": 405,
+          "p95": 10477615,
+          "worst": 10839830
+        },
+        "common": {
+          "n": 59,
+          "B": 7733248,
+          "Bps": 154664960,
+          "inside": 58,
+          "p95": 10546995,
+          "worst": 10794795
+        },
+        "horizon": {
+          "n": 543,
+          "B": 71172096,
+          "Bps": 142344192,
+          "inside": 542,
+          "p95": 635380,
+          "worst": 10839830
+        },
+        "second": {
+          "n": 1526,
+          "B": 200015872,
+          "Bps": 200015872,
+          "inside": 1525,
+          "p95": 607505,
+          "worst": 10839830
+        }
+      },
+      "reader_bytes_H": 71172096,
+      "p95_gap_H_ns": 635380,
+      "reader_B_common": 7733248,
+      "p95_gap_xor_ns": 10477615,
+      "completed_1s": 1526,
+      "waves_both": 0,
+      "both_pending_ns": 0,
+      "xor_wall_ns": 419288005,
+      "preamble_ns": 9065795,
+      "tail_ns": 15070325,
+      "outer_ns": 444034400,
+      "busy_ticks": 44,
+      "idle_ticks": 0,
+      "writer_ns": 207675515,
+      "irq": [
+        0,
+        0
+      ],
+      "majflt": 0
+    },
+    {
+      "id": "mem03-ready-10",
+      "arm": "qd1",
+      "replica": 2,
+      "size_B": 262144,
+      "spans": {
+        "pre": {
+          "n": 281,
+          "B": 36831232,
+          "Bps": 245541546,
+          "inside": 280,
+          "p95": 663875,
+          "worst": 757710
+        },
+        "post": {
+          "n": 274,
+          "B": 35913728,
+          "Bps": 239424853,
+          "inside": 273,
+          "p95": 667580,
+          "worst": 4060555
+        },
+        "during": {
+          "n": 102,
+          "B": 13369344,
+          "Bps": 126837613,
+          "inside": 101,
+          "p95": 1317945,
+          "worst": 1401820
+        },
+        "common": {
+          "n": 48,
+          "B": 6291456,
+          "Bps": 125829120,
+          "inside": 47,
+          "p95": 1317360,
+          "worst": 1364960
+        },
+        "horizon": {
+          "n": 663,
+          "B": 86900736,
+          "Bps": 173801472,
+          "inside": 662,
+          "p95": 1257740,
+          "worst": 13142305
+        },
+        "second": {
+          "n": 1591,
+          "B": 208535552,
+          "Bps": 208535552,
+          "inside": 1590,
+          "p95": 760390,
+          "worst": 13142305
+        }
+      },
+      "reader_bytes_H": 86900736,
+      "p95_gap_H_ns": 1257740,
+      "reader_B_common": 6291456,
+      "p95_gap_xor_ns": 1317945,
+      "completed_1s": 1591,
+      "waves_both": 0,
+      "both_pending_ns": 0,
+      "xor_wall_ns": 105405200,
+      "preamble_ns": 289612845,
+      "tail_ns": 166242980,
+      "outer_ns": 561960715,
+      "busy_ticks": 56,
+      "idle_ticks": 0,
+      "writer_ns": 29933835,
+      "irq": [
+        64,
+        0
+      ],
+      "majflt": 0
+    },
+    {
+      "id": "mem03-ready-11",
+      "arm": "qd2",
+      "replica": 2,
+      "size_B": 262144,
+      "spans": {
+        "pre": {
+          "n": 281,
+          "B": 36831232,
+          "Bps": 245541546,
+          "inside": 280,
+          "p95": 659345,
+          "worst": 891050
+        },
+        "post": {
+          "n": 280,
+          "B": 36700160,
+          "Bps": 244667733,
+          "inside": 279,
+          "p95": 657545,
+          "worst": 3923545
+        },
+        "during": {
+          "n": 102,
+          "B": 13369344,
+          "Bps": 135816903,
+          "inside": 101,
+          "p95": 1697565,
+          "worst": 1784410
+        },
+        "common": {
+          "n": 50,
+          "B": 6553600,
+          "Bps": 131072000,
+          "inside": 49,
+          "p95": 1724515,
+          "worst": 1764420
+        },
+        "horizon": {
+          "n": 695,
+          "B": 91095040,
+          "Bps": 182190080,
+          "inside": 694,
+          "p95": 1548400,
+          "worst": 11000310
+        },
+        "second": {
+          "n": 1625,
+          "B": 212992000,
+          "Bps": 212992000,
+          "inside": 1624,
+          "p95": 696700,
+          "worst": 11000310
+        }
+      },
+      "reader_bytes_H": 91095040,
+      "p95_gap_H_ns": 1548400,
+      "reader_B_common": 6553600,
+      "p95_gap_xor_ns": 1697565,
+      "completed_1s": 1625,
+      "waves_both": 32,
+      "both_pending_ns": 20589005,
+      "xor_wall_ns": 98436525,
+      "preamble_ns": 299601190,
+      "tail_ns": 163126620,
+      "outer_ns": 561785700,
+      "busy_ticks": 56,
+      "idle_ticks": 0,
+      "writer_ns": 29216130,
+      "irq": [
+        64,
+        0
+      ],
+      "majflt": 0
+    },
+    {
+      "id": "mem03-ready-12",
+      "arm": "cpu",
+      "replica": 2,
+      "size_B": 262144,
+      "spans": {
+        "pre": {
+          "n": 289,
+          "B": 37879808,
+          "Bps": 252532053,
+          "inside": 288,
+          "p95": 643805,
+          "worst": 684935
+        },
+        "post": {
+          "n": 290,
+          "B": 38010880,
+          "Bps": 253405866,
+          "inside": 289,
+          "p95": 628020,
+          "worst": 2952500
+        },
+        "during": {
+          "n": 404,
+          "B": 52953088,
+          "Bps": 124065271,
+          "inside": 403,
+          "p95": 753470,
+          "worst": 15772000
+        },
+        "common": {
+          "n": 44,
+          "B": 5767168,
+          "Bps": 115343360,
+          "inside": 43,
+          "p95": 753470,
+          "worst": 13919200
+        },
+        "horizon": {
+          "n": 467,
+          "B": 61210624,
+          "Bps": 122421248,
+          "inside": 466,
+          "p95": 753470,
+          "worst": 17426445
+        },
+        "second": {
+          "n": 1351,
+          "B": 177078272,
+          "Bps": 177078272,
+          "inside": 1350,
+          "p95": 689625,
+          "worst": 17426445
+        }
+      },
+      "reader_bytes_H": 61210624,
+      "p95_gap_H_ns": 753470,
+      "reader_B_common": 5767168,
+      "p95_gap_xor_ns": 753470,
+      "completed_1s": 1351,
+      "waves_both": 0,
+      "both_pending_ns": 0,
+      "xor_wall_ns": 426816365,
+      "preamble_ns": 289592765,
+      "tail_ns": 163803295,
+      "outer_ns": 880811970,
+      "busy_ticks": 88,
+      "idle_ticks": 0,
+      "writer_ns": 201797455,
+      "irq": [
+        0,
+        0
+      ],
+      "majflt": 0
+    },
+    {
+      "id": "mem03-ready-13",
+      "arm": "qd2",
+      "replica": 3,
+      "size_B": 16384,
+      "spans": {
+        "pre": {
+          "n": 276,
+          "B": 36175872,
+          "Bps": 241172480,
+          "inside": 275,
+          "p95": 653150,
+          "worst": 751420
+        },
+        "post": {
+          "n": 273,
+          "B": 35782656,
+          "Bps": 238551040,
+          "inside": 272,
+          "p95": 665050,
+          "worst": 10120610
+        },
+        "during": {
+          "n": 128,
+          "B": 16777216,
+          "Bps": 109806338,
+          "inside": 127,
+          "p95": 3148590,
+          "worst": 3272350
+        },
+        "common": {
+          "n": 39,
+          "B": 5111808,
+          "Bps": 102236160,
+          "inside": 38,
+          "p95": 3118675,
+          "worst": 3123260
+        },
+        "horizon": {
+          "n": 761,
+          "B": 99745792,
+          "Bps": 199491584,
+          "inside": 760,
+          "p95": 1259540,
+          "worst": 10120610
+        },
+        "second": {
+          "n": 1693,
+          "B": 221904896,
+          "Bps": 221904896,
+          "inside": 1692,
+          "p95": 672490,
+          "worst": 10120610
+        }
+      },
+      "reader_bytes_H": 99745792,
+      "p95_gap_H_ns": 1259540,
+      "reader_B_common": 5111808,
+      "p95_gap_xor_ns": 3148590,
+      "completed_1s": 1693,
+      "waves_both": 512,
+      "both_pending_ns": 18203220,
+      "xor_wall_ns": 152789140,
+      "preamble_ns": 19611155,
+      "tail_ns": 6031270,
+      "outer_ns": 179053870,
+      "busy_ticks": 17,
+      "idle_ticks": 0,
+      "writer_ns": 54246820,
+      "irq": [
+        1024,
+        0
+      ],
+      "majflt": 0
+    },
+    {
+      "id": "mem03-ready-14",
+      "arm": "cpu",
+      "replica": 3,
+      "size_B": 16384,
+      "spans": {
+        "pre": {
+          "n": 292,
+          "B": 38273024,
+          "Bps": 255153493,
+          "inside": 291,
+          "p95": 595250,
+          "worst": 4355100
+        },
+        "post": {
+          "n": 296,
+          "B": 38797312,
+          "Bps": 258648746,
+          "inside": 295,
+          "p95": 590310,
+          "worst": 10562220
+        },
+        "during": {
+          "n": 412,
+          "B": 54001664,
+          "Bps": 130152864,
+          "inside": 411,
+          "p95": 10518785,
+          "worst": 10846890
+        },
+        "common": {
+          "n": 58,
+          "B": 7602176,
+          "Bps": 152043520,
+          "inside": 57,
+          "p95": 10674765,
+          "worst": 10846890
+        },
+        "horizon": {
+          "n": 567,
+          "B": 74317824,
+          "Bps": 148635648,
+          "inside": 566,
+          "p95": 625830,
+          "worst": 10846890
+        },
+        "second": {
+          "n": 1549,
+          "B": 203030528,
+          "Bps": 203030528,
+          "inside": 1548,
+          "p95": 597960,
+          "worst": 10846890
+        }
+      },
+      "reader_bytes_H": 74317824,
+      "p95_gap_H_ns": 625830,
+      "reader_B_common": 7602176,
+      "p95_gap_xor_ns": 10518785,
+      "completed_1s": 1549,
+      "waves_both": 0,
+      "both_pending_ns": 0,
+      "xor_wall_ns": 414909530,
+      "preamble_ns": 9064890,
+      "tail_ns": 5016925,
+      "outer_ns": 429597725,
+      "busy_ticks": 42,
+      "idle_ticks": 0,
+      "writer_ns": 210209865,
+      "irq": [
+        0,
+        0
+      ],
+      "majflt": 0
+    },
+    {
+      "id": "mem03-ready-15",
+      "arm": "qd1",
+      "replica": 3,
+      "size_B": 16384,
+      "spans": {
+        "pre": {
+          "n": 289,
+          "B": 37879808,
+          "Bps": 252532053,
+          "inside": 288,
+          "p95": 593300,
+          "worst": 3101785
+        },
+        "post": {
+          "n": 287,
+          "B": 37617664,
+          "Bps": 250784426,
+          "inside": 286,
+          "p95": 593560,
+          "worst": 8794225
+        },
+        "during": {
+          "n": 112,
+          "B": 14680064,
+          "Bps": 96368375,
+          "inside": 111,
+          "p95": 1972865,
+          "worst": 2026040
+        },
+        "common": {
+          "n": 29,
+          "B": 3801088,
+          "Bps": 76021760,
+          "inside": 28,
+          "p95": 1971070,
+          "worst": 1972865
+        },
+        "horizon": {
+          "n": 776,
+          "B": 101711872,
+          "Bps": 203423744,
+          "inside": 775,
+          "p95": 1857000,
+          "worst": 8794225
+        },
+        "second": {
+          "n": 1759,
+          "B": 230555648,
+          "Bps": 230555648,
+          "inside": 1758,
+          "p95": 638165,
+          "worst": 8794225
+        }
+      },
+      "reader_bytes_H": 101711872,
+      "p95_gap_H_ns": 1857000,
+      "reader_B_common": 3801088,
+      "p95_gap_xor_ns": 1972865,
+      "completed_1s": 1759,
+      "waves_both": 0,
+      "both_pending_ns": 0,
+      "xor_wall_ns": 152332795,
+      "preamble_ns": 19637185,
+      "tail_ns": 6034720,
+      "outer_ns": 178620285,
+      "busy_ticks": 17,
+      "idle_ticks": 0,
+      "writer_ns": 56577335,
+      "irq": [
+        1024,
+        0
+      ],
+      "majflt": 0
+    },
+    {
+      "id": "mem03-ready-16",
+      "arm": "qd2",
+      "replica": 3,
+      "size_B": 262144,
+      "spans": {
+        "pre": {
+          "n": 293,
+          "B": 38404096,
+          "Bps": 256027306,
+          "inside": 292,
+          "p95": 608585,
+          "worst": 721085
+        },
+        "post": {
+          "n": 292,
+          "B": 38273024,
+          "Bps": 255153493,
+          "inside": 291,
+          "p95": 600905,
+          "worst": 4049690
+        },
+        "during": {
+          "n": 113,
+          "B": 14811136,
+          "Bps": 141674872,
+          "inside": 112,
+          "p95": 1688370,
+          "worst": 1781040
+        },
+        "common": {
+          "n": 54,
+          "B": 7077888,
+          "Bps": 141557760,
+          "inside": 53,
+          "p95": 1688370,
+          "worst": 1729325
+        },
+        "horizon": {
+          "n": 717,
+          "B": 93978624,
+          "Bps": 187957248,
+          "inside": 716,
+          "p95": 1571195,
+          "worst": 14413665
+        },
+        "second": {
+          "n": 1692,
+          "B": 221773824,
+          "Bps": 221773824,
+          "inside": 1691,
+          "p95": 667640,
+          "worst": 14413665
+        }
+      },
+      "reader_bytes_H": 93978624,
+      "p95_gap_H_ns": 1571195,
+      "reader_B_common": 7077888,
+      "p95_gap_xor_ns": 1688370,
+      "completed_1s": 1692,
+      "waves_both": 32,
+      "both_pending_ns": 20678375,
+      "xor_wall_ns": 104543140,
+      "preamble_ns": 289616860,
+      "tail_ns": 167027275,
+      "outer_ns": 561803825,
+      "busy_ticks": 56,
+      "idle_ticks": 0,
+      "writer_ns": 29332990,
+      "irq": [
+        64,
+        0
+      ],
+      "majflt": 0
+    },
+    {
+      "id": "mem03-ready-17",
+      "arm": "cpu",
+      "replica": 3,
+      "size_B": 262144,
+      "spans": {
+        "pre": {
+          "n": 300,
+          "B": 39321600,
+          "Bps": 262144000,
+          "inside": 299,
+          "p95": 592260,
+          "worst": 649585
+        },
+        "post": {
+          "n": 299,
+          "B": 39190528,
+          "Bps": 261270186,
+          "inside": 298,
+          "p95": 589010,
+          "worst": 2936810
+        },
+        "during": {
+          "n": 414,
+          "B": 54263808,
+          "Bps": 128191266,
+          "inside": 413,
+          "p95": 677000,
+          "worst": 14514780
+        },
+        "common": {
+          "n": 54,
+          "B": 7077888,
+          "Bps": 141557760,
+          "inside": 53,
+          "p95": 603875,
+          "worst": 13718820
+        },
+        "horizon": {
+          "n": 485,
+          "B": 63569920,
+          "Bps": 127139840,
+          "inside": 484,
+          "p95": 681755,
+          "worst": 14514780
+        },
+        "second": {
+          "n": 1393,
+          "B": 182583296,
+          "Bps": 182583296,
+          "inside": 1392,
+          "p95": 611745,
+          "worst": 14514780
+        }
+      },
+      "reader_bytes_H": 63569920,
+      "p95_gap_H_ns": 681755,
+      "reader_B_common": 7077888,
+      "p95_gap_xor_ns": 677000,
+      "completed_1s": 1393,
+      "waves_both": 0,
+      "both_pending_ns": 0,
+      "xor_wall_ns": 423303470,
+      "preamble_ns": 289591700,
+      "tail_ns": 167319670,
+      "outer_ns": 880835775,
+      "busy_ticks": 88,
+      "idle_ticks": 0,
+      "writer_ns": 208282590,
+      "irq": [
+        0,
+        0
+      ],
+      "majflt": 0
+    },
+    {
+      "id": "mem03-ready-18",
+      "arm": "qd1",
+      "replica": 3,
+      "size_B": 262144,
+      "spans": {
+        "pre": {
+          "n": 293,
+          "B": 38404096,
+          "Bps": 256027306,
+          "inside": 292,
+          "p95": 615945,
+          "worst": 674975
+        },
+        "post": {
+          "n": 290,
+          "B": 38010880,
+          "Bps": 253405866,
+          "inside": 289,
+          "p95": 619085,
+          "worst": 4862835
+        },
+        "during": {
+          "n": 120,
+          "B": 15728640,
+          "Bps": 140178397,
+          "inside": 119,
+          "p95": 1270585,
+          "worst": 1339510
+        },
+        "common": {
+          "n": 58,
+          "B": 7602176,
+          "Bps": 152043520,
+          "inside": 57,
+          "p95": 1263880,
+          "worst": 1270585
+        },
+        "horizon": {
+          "n": 712,
+          "B": 93323264,
+          "Bps": 186646528,
+          "inside": 711,
+          "p95": 1196640,
+          "worst": 10947165
+        },
+        "second": {
+          "n": 1687,
+          "B": 221118464,
+          "Bps": 221118464,
+          "inside": 1686,
+          "p95": 738080,
+          "worst": 10947165
+        }
+      },
+      "reader_bytes_H": 93323264,
+      "p95_gap_H_ns": 1196640,
+      "reader_B_common": 7602176,
+      "p95_gap_xor_ns": 1270585,
+      "completed_1s": 1687,
+      "waves_both": 0,
+      "both_pending_ns": 0,
+      "xor_wall_ns": 112204450,
+      "preamble_ns": 279622705,
+      "tail_ns": 170075715,
+      "outer_ns": 562513040,
+      "busy_ticks": 56,
+      "idle_ticks": 0,
+      "writer_ns": 29871420,
+      "irq": [
+        64,
+        0
+      ],
+      "majflt": 0
+    }
+  ],
+  "groups": [
+    {
+      "size_B": 16384,
+      "reference": "cpu",
+      "pairs": [
+        {
+          "control": "mem03-ready-01",
+          "test": "mem03-ready-03",
+          "gain_B": 31850496,
+          "gain_pct": 46.46271510516252,
+          "p95_delta_ns": 704360,
+          "parity_delta_ns": -282552240,
+          "issues": []
+        },
+        {
+          "control": "mem03-ready-09",
+          "test": "mem03-ready-08",
+          "gain_B": 33423360,
+          "gain_pct": 46.96132596685083,
+          "p95_delta_ns": 520365,
+          "parity_delta_ns": -268320555,
+          "issues": []
+        },
+        {
+          "control": "mem03-ready-14",
+          "test": "mem03-ready-13",
+          "gain_B": 25427968,
+          "gain_pct": 34.21516754850088,
+          "p95_delta_ns": 633710,
+          "parity_delta_ns": -262120390,
+          "issues": []
+        }
+      ],
+      "median_pct": 46.46271510516252,
+      "passed": true
+    },
+    {
+      "size_B": 16384,
+      "reference": "qd1",
+      "pairs": [
+        {
+          "control": "mem03-ready-02",
+          "test": "mem03-ready-03",
+          "gain_B": 262144,
+          "gain_pct": 0.2617801047120419,
+          "p95_delta_ns": -447520,
+          "parity_delta_ns": -15696670,
+          "issues": []
+        },
+        {
+          "control": "mem03-ready-07",
+          "test": "mem03-ready-08",
+          "gain_B": 6553600,
+          "gain_pct": 6.684491978609626,
+          "p95_delta_ns": -717680,
+          "parity_delta_ns": 9295090,
+          "issues": []
+        },
+        {
+          "control": "mem03-ready-15",
+          "test": "mem03-ready-13",
+          "gain_B": -1966080,
+          "gain_pct": -1.9329896907216495,
+          "p95_delta_ns": -597460,
+          "parity_delta_ns": 456345,
+          "issues": [
+            "progress"
+          ]
+        }
+      ],
+      "median_pct": 0.2617801047120419,
+      "passed": false
+    },
+    {
+      "size_B": 262144,
+      "reference": "cpu",
+      "pairs": [
+        {
+          "control": "mem03-ready-04",
+          "test": "mem03-ready-06",
+          "gain_B": 29229056,
+          "gain_pct": 45.32520325203252,
+          "p95_delta_ns": 874060,
+          "parity_delta_ns": -304339325,
+          "issues": []
+        },
+        {
+          "control": "mem03-ready-12",
+          "test": "mem03-ready-11",
+          "gain_B": 29884416,
+          "gain_pct": 48.82226980728051,
+          "p95_delta_ns": 794930,
+          "parity_delta_ns": -328379840,
+          "issues": []
+        },
+        {
+          "control": "mem03-ready-17",
+          "test": "mem03-ready-16",
+          "gain_B": 30408704,
+          "gain_pct": 47.83505154639175,
+          "p95_delta_ns": 889440,
+          "parity_delta_ns": -318760330,
+          "issues": []
+        }
+      ],
+      "median_pct": 47.83505154639175,
+      "passed": true
+    },
+    {
+      "size_B": 262144,
+      "reference": "qd1",
+      "pairs": [
+        {
+          "control": "mem03-ready-05",
+          "test": "mem03-ready-06",
+          "gain_B": 5242880,
+          "gain_pct": 5.925925925925926,
+          "p95_delta_ns": 332850,
+          "parity_delta_ns": -13570025,
+          "issues": []
+        },
+        {
+          "control": "mem03-ready-10",
+          "test": "mem03-ready-11",
+          "gain_B": 4194304,
+          "gain_pct": 4.826546003016591,
+          "p95_delta_ns": 290660,
+          "parity_delta_ns": -6968675,
+          "issues": []
+        },
+        {
+          "control": "mem03-ready-18",
+          "test": "mem03-ready-16",
+          "gain_B": 655360,
+          "gain_pct": 0.702247191011236,
+          "p95_delta_ns": 374555,
+          "parity_delta_ns": -7661310,
+          "issues": []
+        }
+      ],
+      "median_pct": 4.826546003016591,
+      "passed": false
+    }
+  ],
+  "schema": "mem03-md-observed-v1",
+  "source_kind": "physical",
+  "profile": "X0D",
+  "fit_allowed": false
+}

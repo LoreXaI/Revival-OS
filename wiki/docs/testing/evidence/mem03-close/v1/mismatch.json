@@ -1,0 +1,110 @@
+{
+  "candidate": "8caabe228351774008f58f93c66f67821f08e9f4",
+  "cases": [
+    {
+      "bypasses": 1024,
+      "case": "clean",
+      "mismatch_sectors": 0,
+      "pages": 1024,
+      "ranges": []
+    },
+    {
+      "bypasses": 1024,
+      "case": "first-byte",
+      "mismatch_sectors": 8,
+      "pages": 1024,
+      "ranges": [
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    {
+      "bypasses": 1024,
+      "case": "three-pages",
+      "mismatch_sectors": 24,
+      "pages": 1024,
+      "ranges": [
+        [
+          0,
+          8
+        ],
+        [
+          4096,
+          4104
+        ],
+        [
+          8184,
+          8192
+        ]
+      ]
+    },
+    {
+      "bypasses": 1024,
+      "case": "same-page",
+      "mismatch_sectors": 8,
+      "pages": 1024,
+      "ranges": [
+        [
+          4096,
+          4104
+        ]
+      ]
+    },
+    {
+      "bypasses": 1024,
+      "case": "cancelled",
+      "mismatch_sectors": 0,
+      "pages": 1024,
+      "ranges": []
+    }
+  ],
+  "expected_sha256": "ad03f5da2f6e1c9e8f505e656f150a913b8f43ebb4d7b1b74476ec934afa2cdf",
+  "fit_allowed": false,
+  "h3_base": {
+    "ASYNC_TX_DMA": "n",
+    "BLK_DEV_LOOP": "n",
+    "MD_RAID1": "m",
+    "MD_RAID456": "n",
+    "MV_XOR": "y",
+    "eligible": false
+  },
+  "host_log": [
+    "verify.py 21aab36aa40ff2d3336cdab8cff6029c0d47a6cbcf34963a3d40f7c04aaae567",
+    "selector.c.in c4b8eb53735220c958672776e6768af644188b872e904355ef4dfdc377f674ec",
+    "mem03-check-cpu.patch 4599968ee01cf2ef75372af8ceb986892de69982eb7a843f03f82a467475f1b4",
+    "raid5.h 572cc1de9ccb45a3fbbef1eeeb3beeb625d539c3b2569c06e47d20f68acaf223",
+    "dmaengine.h db97da63a81931e2d9f34adf9f7c01f1fd1f910e13be4e333b4d78f32dd494d3",
+    "patching file buildroot/board/ts419/patches/linux/0011-mem03-raid5-check-cpu.patch",
+    "patching file include/linux/async_tx.h",
+    "patching file drivers/md/raid5.c",
+    "patching file crypto/async_tx/async_xor.c",
+    "Selector tests",
+    "No marker PASS",
+    "PAGE_SIZE=4096 bypasses=4 PASS",
+    "PAGE_SIZE=65536 bypasses=0 PASS",
+    "No marker PASS",
+    "MD check result tests",
+    "C harness 2b4ff7ca082c52f2e51c0b7e06af9852cda37b04ec590cad30d03f6e070ea2b4",
+    "clean pages=1024 bypasses=1024 mismatched_sectors=0 PASS",
+    "first-byte pages=1024 bypasses=1024 mismatched_sectors=8 [0,8) PASS",
+    "three-pages pages=1024 bypasses=1024 mismatched_sectors=24 [0,8) [4096,4104) [8184,8192) PASS",
+    "same-page pages=1024 bypasses=1024 mismatched_sectors=8 [4096,4104) PASS",
+    "cancelled pages=1024 bypasses=1024 mismatched_sectors=0 PASS",
+    "patching file include/linux/async_tx.h",
+    "patching file drivers/md/raid5.c",
+    "patching file crypto/async_tx/async_xor.c",
+    "patching file buildroot/board/ts419/patches/linux/0011-mem03-raid5-check-cpu.patch",
+    "r5 and Linux 6.12.119 apply/revert PASS"
+  ],
+  "linux": "6.12.119",
+  "members": 3,
+  "raid_level": 5,
+  "schema": "mem03-md-host-v1",
+  "sector_B": 512,
+  "selector_enabled": true,
+  "simulator": "c3812640cf93079dc8aeda8e22f5e2f77a595277",
+  "source_kind": "host_fixture",
+  "window_B": 4096
+}

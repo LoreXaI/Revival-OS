@@ -1,0 +1,87 @@
+{
+  "AA": {
+    "added": {
+      "dashboard_p95_ns": {
+        "cap": 500000000,
+        "floor": 400000000
+      },
+      "first_response_ns": {
+        "cap": 1000000000,
+        "floor": 100000000
+      },
+      "worker_busy_ns": {
+        "floor": 100000000,
+        "max_ppm": 100000
+      }
+    },
+    "inherited": {
+      "busy_ns": {
+        "floor": 100000000,
+        "max_ppm": 100000
+      },
+      "elapsed_ns": {
+        "floor": 10000000,
+        "max_ppm": 150000
+      },
+      "max_frame_ns": {
+        "cap": 1000000000,
+        "floor": 100000000
+      },
+      "max_pause_ns": {
+        "cap": 1000000000,
+        "floor": 100000000
+      },
+      "nfs_elapsed_ns": {
+        "floor": 100000000,
+        "max_ppm": 100000
+      },
+      "nfs_max_gap_ns": {
+        "cap": 1000000000,
+        "floor": 100000000
+      },
+      "peak_rss_kib": {
+        "cap": 8192,
+        "floor": 4096
+      },
+      "retained_kib": {
+        "cap": 8192,
+        "floor": 4096
+      }
+    },
+    "policy": "RC-INT-01 575e128685d7d62a96ca43a26a9b8f642291141fa2aa44ba442389c308a2b232 and MEM-03 v1. New worker cap mirrors CPU, first response mirrors maximum pause, dashboard reduced cap 500ms. No retrospective change. A/A margin max(floor, six absolute paired deltas), suspend above cap or first-last drift. Preserve coverage, retransmission, fault and identity gates. Abort on unsafe/invalid, retain partial attempts. Final AA and stock drift within frozen margins required.",
+    "source": "e9ca51e8f8d6d2fd24657835bf109ef235d780dfcc9b742a920f53ae5278d84e"
+  },
+  "S1": "Stock/direct/socket/both. Ordered per plan. Per profile, fixed bytes. Primary whole-system busy per MiB. Require all four savings positive and median strictly greater than margin in each ordering, no adverse excursion in worker CPU, dashboard, memory, latency or progress beyond margin. Compare D also against best single. Prefer direct when both singles pass and difference is within margin. No service promotion on invalid profiles or before robustness, recovery, independent A+B checks.",
+  "XOR": {
+    "check_P": "H3 already synchronous. No live 0011; close after mismatch fixture.",
+    "original": "c381264 mem03/README.md + probe/plan.py reduced",
+    "periods_ms": [
+      50,
+      500,
+      1000
+    ],
+    "primary_ms": 500,
+    "prior": "a37ac00c4b39201b05f8e69d4fff06b0d031f951915392144c549e0c01bde1a6",
+    "profiles_KiB": [
+      16,
+      256
+    ],
+    "reader_B": 131072,
+    "replicas": 3,
+    "resident_B": 8388608,
+    "rotation": [
+      "cpu",
+      "qd1",
+      "qd2"
+    ],
+    "rule": "All counts from internal start. Compare 3 paired increases in verified reader units vs QD1 and CPU, median gain at least 5%, p95 regression per pair <= max(10%,1ms), parity duration <=110% comparator and finished by horizon. Require integrity, real pending pair, no leakage or fallback. New operational limits, no fit. Separate issue to start and end to return overhead; measure includes edge checks. Passing only opens integration review.",
+    "slots": 8,
+    "xor_B": 16777216
+  },
+  "automatic_promotion": false,
+  "base": "574e3f8b254f5bd7579087febf29ac2d05edbe97c3794282cb3f533307d00bb7",
+  "fit_allowed": false,
+  "pilot_only": "No ranking. Only stock H3 49MiB GET in RAM, isolated. Diagnostic snapshots first/middle/last. Preserve any attempt, separate AA gate after review and teardown.",
+  "plan_sha256": "be4ec761394366311014b68982ee0ce64ec2770065fe143cff832cb9001f3949",
+  "schema": "mem03-close-protocol-v1"
+}

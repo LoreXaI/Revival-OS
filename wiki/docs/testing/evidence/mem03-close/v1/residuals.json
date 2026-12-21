@@ -1,0 +1,394 @@
+{
+  "schema": "mem03-md-residual-v1",
+  "fit_allowed": false,
+  "decision_eligible": false,
+  "sign": "physical minus simulated",
+  "groups": [
+    {
+      "size_B": 16384,
+      "arm": "cpu",
+      "n": 3,
+      "median_error": {
+        "xor_wall_ns": 21524969,
+        "reader_bytes_H": -7602176,
+        "p95_gap_H_ns": -4723020,
+        "reader_B_common": 1179648,
+        "p95_gap_xor_ns": 5119215,
+        "completed_1s": -75,
+        "waves_both": 0,
+        "both_pending_ns": 0
+      },
+      "mean_absolute_error": {
+        "xor_wall_ns": 19727117.333333332,
+        "reader_bytes_H": 6378837.333333333,
+        "p95_gap_H_ns": 4738505.666666667,
+        "reader_B_common": 1179648.0,
+        "p95_gap_xor_ns": 5136129.333333333,
+        "completed_1s": 79.0,
+        "waves_both": 0.0,
+        "both_pending_ns": 0.0
+      }
+    },
+    {
+      "size_B": 16384,
+      "arm": "qd1",
+      "n": 3,
+      "median_error": {
+        "xor_wall_ns": 58646011,
+        "reader_bytes_H": -19136512,
+        "p95_gap_H_ns": 922010,
+        "reader_B_common": -3014656,
+        "p95_gap_xor_ns": 968137,
+        "completed_1s": -159,
+        "waves_both": 0,
+        "both_pending_ns": 0
+      },
+      "mean_absolute_error": {
+        "xor_wall_ns": 59195278.0,
+        "reader_bytes_H": 19311274.666666668,
+        "p95_gap_H_ns": 926990.0,
+        "reader_B_common": 2621440.0,
+        "p95_gap_xor_ns": 975743.3333333334,
+        "completed_1s": 183.0,
+        "waves_both": 0.0,
+        "both_pending_ns": 0.0
+      }
+    },
+    {
+      "size_B": 16384,
+      "arm": "qd2",
+      "n": 3,
+      "median_error": {
+        "xor_wall_ns": 72931994,
+        "reader_bytes_H": -18874368,
+        "p95_gap_H_ns": 147888,
+        "reader_B_common": -393216,
+        "p95_gap_xor_ns": 1952606,
+        "completed_1s": -206,
+        "waves_both": 0,
+        "both_pending_ns": 6778464
+      },
+      "mean_absolute_error": {
+        "xor_wall_ns": 72880562.33333333,
+        "reader_bytes_H": 17694720.0,
+        "p95_gap_H_ns": 162784.66666666666,
+        "reader_B_common": 349525.3333333333,
+        "p95_gap_xor_ns": 1945361.6666666667,
+        "completed_1s": 183.33333333333334,
+        "waves_both": 0.0,
+        "both_pending_ns": 6806575.333333333
+      }
+    },
+    {
+      "size_B": 262144,
+      "arm": "cpu",
+      "n": 3,
+      "median_error": {
+        "xor_wall_ns": 12658495,
+        "reader_bytes_H": -13238272,
+        "p95_gap_H_ns": -3035057,
+        "reader_B_common": -524288,
+        "p95_gap_xor_ns": -3035057,
+        "completed_1s": -201,
+        "waves_both": 0,
+        "both_pending_ns": 0
+      },
+      "mean_absolute_error": {
+        "xor_wall_ns": 11608195.0,
+        "reader_bytes_H": 13806250.666666666,
+        "p95_gap_H_ns": 3019200.0,
+        "reader_B_common": 786432.0,
+        "p95_gap_xor_ns": 3020785.0,
+        "completed_1s": 210.0,
+        "waves_both": 0.0,
+        "both_pending_ns": 0.0
+      }
+    },
+    {
+      "size_B": 262144,
+      "arm": "qd1",
+      "n": 3,
+      "median_error": {
+        "xor_wall_ns": 34599778,
+        "reader_bytes_H": -33292288,
+        "p95_gap_H_ns": 191074,
+        "reader_B_common": 131072,
+        "p95_gap_xor_ns": 265019,
+        "completed_1s": -326,
+        "waves_both": 0,
+        "both_pending_ns": 0
+      },
+      "mean_absolute_error": {
+        "xor_wall_ns": 34956753.333333336,
+        "reader_bytes_H": 32724309.333333332,
+        "p95_gap_H_ns": 206986.66666666666,
+        "reader_B_common": 480597.3333333333,
+        "p95_gap_xor_ns": 274918.3333333333,
+        "completed_1s": 306.0,
+        "waves_both": 0.0,
+        "both_pending_ns": 0.0
+      }
+    },
+    {
+      "size_B": 262144,
+      "arm": "qd2",
+      "n": 3,
+      "median_error": {
+        "xor_wall_ns": 40617508,
+        "reader_bytes_H": -28573696,
+        "p95_gap_H_ns": 1022540,
+        "reader_B_common": 524288,
+        "p95_gap_xor_ns": 177238,
+        "completed_1s": -243,
+        "waves_both": 0,
+        "both_pending_ns": 9219399
+      },
+      "mean_absolute_error": {
+        "xor_wall_ns": 39251203.333333336,
+        "reader_bytes_H": 29360128.0,
+        "p95_gap_H_ns": 1021192.0,
+        "reader_B_common": 436906.6666666667,
+        "p95_gap_xor_ns": 158761.66666666666,
+        "completed_1s": 262.6666666666667,
+        "waves_both": 0.0,
+        "both_pending_ns": 9298209.666666666
+      }
+    }
+  ],
+  "rows": [
+    {
+      "id": "mem03-ready-01",
+      "error": {
+        "xor_wall_ns": 21524969,
+        "reader_bytes_H": -8257536,
+        "p95_gap_H_ns": -4638027,
+        "reader_B_common": 917504,
+        "p95_gap_xor_ns": 5250688,
+        "completed_1s": -119,
+        "waves_both": 0,
+        "both_pending_ns": 0
+      }
+    },
+    {
+      "id": "mem03-ready-02",
+      "error": {
+        "xor_wall_ns": 70974727,
+        "reader_bytes_H": -19136512,
+        "p95_gap_H_ns": 920615,
+        "reader_B_common": -1572864,
+        "p95_gap_xor_ns": 964717,
+        "completed_1s": -159,
+        "waves_both": 0,
+        "both_pending_ns": 0
+      }
+    },
+    {
+      "id": "mem03-ready-03",
+      "error": {
+        "xor_wall_ns": 70933993,
+        "reader_bytes_H": -18874368,
+        "p95_gap_H_ns": 296500,
+        "reader_B_common": -393216,
+        "p95_gap_xor_ns": 1924822,
+        "completed_1s": -206,
+        "waves_both": 0,
+        "both_pending_ns": 7066586
+      }
+    },
+    {
+      "id": "mem03-ready-04",
+      "error": {
+        "xor_wall_ns": 4841286,
+        "reader_bytes_H": -12451840,
+        "p95_gap_H_ns": -3035057,
+        "reader_B_common": -1048576,
+        "p95_gap_xor_ns": -3035057,
+        "completed_1s": -201,
+        "waves_both": 0,
+        "both_pending_ns": 0
+      }
+    },
+    {
+      "id": "mem03-ready-05",
+      "error": {
+        "xor_wall_ns": 42462466,
+        "reader_bytes_H": -33292288,
+        "p95_gap_H_ns": 177536,
+        "reader_B_common": 131072,
+        "p95_gap_xor_ns": 247181,
+        "completed_1s": -326,
+        "waves_both": 0,
+        "both_pending_ns": 0
+      }
+    },
+    {
+      "id": "mem03-ready-06",
+      "error": {
+        "xor_wall_ns": 42616857,
+        "reader_bytes_H": -28049408,
+        "p95_gap_H_ns": 1022540,
+        "reader_B_common": 524288,
+        "p95_gap_xor_ns": 112262,
+        "completed_1s": -235,
+        "waves_both": 0,
+        "both_pending_ns": 9546417
+      }
+    },
+    {
+      "id": "mem03-ready-07",
+      "error": {
+        "xor_wall_ns": 47965096,
+        "reader_bytes_H": -21233664,
+        "p95_gap_H_ns": 938345,
+        "reader_B_common": -3276800,
+        "p95_gap_xor_ns": 968137,
+        "completed_1s": -239,
+        "waves_both": 0,
+        "both_pending_ns": 0
+      }
+    },
+    {
+      "id": "mem03-ready-08",
+      "error": {
+        "xor_wall_ns": 72931994,
+        "reader_bytes_H": -14680064,
+        "p95_gap_H_ns": 43966,
+        "reader_B_common": 262144,
+        "p95_gap_xor_ns": 1958657,
+        "completed_1s": -127,
+        "waves_both": 0,
+        "both_pending_ns": 6778464
+      }
+    },
+    {
+      "id": "mem03-ready-09",
+      "error": {
+        "xor_wall_ns": 25951941,
+        "reader_bytes_H": -7602176,
+        "p95_gap_H_ns": -4723020,
+        "reader_B_common": 1441792,
+        "p95_gap_xor_ns": 5119215,
+        "completed_1s": -75,
+        "waves_both": 0,
+        "both_pending_ns": 0
+      }
+    },
+    {
+      "id": "mem03-ready-10",
+      "error": {
+        "xor_wall_ns": 27808016,
+        "reader_bytes_H": -35651584,
+        "p95_gap_H_ns": 252350,
+        "reader_B_common": -1179648,
+        "p95_gap_xor_ns": 312555,
+        "completed_1s": -344,
+        "waves_both": 0,
+        "both_pending_ns": 0
+      }
+    },
+    {
+      "id": "mem03-ready-11",
+      "error": {
+        "xor_wall_ns": 34519245,
+        "reader_bytes_H": -31457280,
+        "p95_gap_H_ns": 1009119,
+        "reader_B_common": 131072,
+        "p95_gap_xor_ns": 186785,
+        "completed_1s": -310,
+        "waves_both": 0,
+        "both_pending_ns": 9128813
+      }
+    },
+    {
+      "id": "mem03-ready-12",
+      "error": {
+        "xor_wall_ns": 17324804,
+        "reader_bytes_H": -15728640,
+        "p95_gap_H_ns": -2970873,
+        "reader_B_common": -524288,
+        "p95_gap_xor_ns": -2970873,
+        "completed_1s": -236,
+        "waves_both": 0,
+        "both_pending_ns": 0
+      }
+    },
+    {
+      "id": "mem03-ready-13",
+      "error": {
+        "xor_wall_ns": 74775700,
+        "reader_bytes_H": -19529728,
+        "p95_gap_H_ns": 147888,
+        "reader_B_common": -393216,
+        "p95_gap_xor_ns": 1952606,
+        "completed_1s": -217,
+        "waves_both": 0,
+        "both_pending_ns": 6574676
+      }
+    },
+    {
+      "id": "mem03-ready-14",
+      "error": {
+        "xor_wall_ns": 11704442,
+        "reader_bytes_H": -3276800,
+        "p95_gap_H_ns": -4854470,
+        "reader_B_common": 1179648,
+        "p95_gap_xor_ns": 5038485,
+        "completed_1s": -43,
+        "waves_both": 0,
+        "both_pending_ns": 0
+      }
+    },
+    {
+      "id": "mem03-ready-15",
+      "error": {
+        "xor_wall_ns": 58646011,
+        "reader_bytes_H": -17563648,
+        "p95_gap_H_ns": 922010,
+        "reader_B_common": -3014656,
+        "p95_gap_xor_ns": 994376,
+        "completed_1s": -151,
+        "waves_both": 0,
+        "both_pending_ns": 0
+      }
+    },
+    {
+      "id": "mem03-ready-16",
+      "error": {
+        "xor_wall_ns": 40617508,
+        "reader_bytes_H": -28573696,
+        "p95_gap_H_ns": 1031917,
+        "reader_B_common": 655360,
+        "p95_gap_xor_ns": 177238,
+        "completed_1s": -243,
+        "waves_both": 0,
+        "both_pending_ns": 9219399
+      }
+    },
+    {
+      "id": "mem03-ready-17",
+      "error": {
+        "xor_wall_ns": 12658495,
+        "reader_bytes_H": -13238272,
+        "p95_gap_H_ns": -3051670,
+        "reader_B_common": 786432,
+        "p95_gap_xor_ns": -3056425,
+        "completed_1s": -193,
+        "waves_both": 0,
+        "both_pending_ns": 0
+      }
+    },
+    {
+      "id": "mem03-ready-18",
+      "error": {
+        "xor_wall_ns": 34599778,
+        "reader_bytes_H": -29229056,
+        "p95_gap_H_ns": 191074,
+        "reader_B_common": 131072,
+        "p95_gap_xor_ns": 265019,
+        "completed_1s": -248,
+        "waves_both": 0,
+        "both_pending_ns": 0
+      }
+    }
+  ]
+}
