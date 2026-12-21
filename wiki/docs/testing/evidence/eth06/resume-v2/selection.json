@@ -1,0 +1,243 @@
+{
+  "archive_manifest_sha256": {
+    "decisions": "99a28cee91e115cb76585d3501f85b84ef51c47a01dcedcb9baf155eed670f5d",
+    "p1_web": "a6b88c30d91ef6f07ea5899fd54ff4a09158197ba332b0cbba49614b7cfae7de",
+    "selection": "a81e95be3b039faf5e9ba3b0c020712108e126fc5092c973e3cbd6463963e514"
+  },
+  "candidate": "e7fc907e0dbbcfcca27256e5a6f19b7016e2a3ad",
+  "decision": {
+    "criteria": [
+      "same_work_and_protections",
+      "two_orders_beyond_AA_noise",
+      "no_missing_coverage",
+      "verified_return"
+    ],
+    "proposal": "ABBA",
+    "sequence": [
+      "web",
+      "fan"
+    ],
+    "window_s": 300
+  },
+  "deployed": false,
+  "evidence_sha256": {
+    "operational-v1/integrated.json": "ccc40aa8a182cc2712708efd68a479333b178b5bfce26ffbc712348078cabf87",
+    "operational-v1/lifetimes-report.json": "9e876aec5003eb8f8a97004401a0596383dc8df0d39dd5d9c4b658496a5ff9bd",
+    "thermal-v1/thermal.json": "816e1a477964cee3a457c68668214aa57c82bb831551bcb3a98414e4f339e0a5"
+  },
+  "fit_allowed": false,
+  "p1_reference_sha256": "f84e7320300dc3f706383d9da3c0f14327514caa1ff747437447821bc6e63794",
+  "physical_cpu_delta": null,
+  "qk": [
+    {
+      "avoided_on_common_counts": {
+        "fan": 498,
+        "web": 648
+      },
+      "cases": {
+        "fan": {
+          "busy": 3,
+          "cache": 4,
+          "censored": 1,
+          "deliveries": 7,
+          "events_full_trace": 4,
+          "lookups": 57,
+          "max_frame_s": 64,
+          "max_pic_gap_ns": 5476803000,
+          "max_pic_process_ns": 4668669000,
+          "max_spin_s": 219,
+          "members": 56,
+          "web": 110
+        },
+        "ref": {
+          "busy": 2,
+          "cache": 1,
+          "censored": 0,
+          "deliveries": 8,
+          "events_full_trace": 4,
+          "lookups": 56,
+          "max_frame_s": 60,
+          "max_pic_gap_ns": 6254385000,
+          "max_pic_process_ns": 4649783000,
+          "max_spin_s": 222,
+          "members": 55,
+          "web": 108
+        },
+        "web": {
+          "busy": 1,
+          "cache": 1,
+          "censored": 0,
+          "deliveries": 9,
+          "events_full_trace": 4,
+          "lookups": 55,
+          "max_frame_s": 63,
+          "max_pic_gap_ns": 6280040000,
+          "max_pic_process_ns": 4617703000,
+          "max_spin_s": 229,
+          "members": 54,
+          "web": 109
+        }
+      },
+      "phase": "near"
+    },
+    {
+      "avoided_on_common_counts": {
+        "fan": 495,
+        "web": 660
+      },
+      "cases": {
+        "fan": {
+          "busy": 0,
+          "cache": 4,
+          "censored": 1,
+          "deliveries": 10,
+          "events_full_trace": 4,
+          "lookups": 56,
+          "max_frame_s": 34,
+          "max_pic_gap_ns": 5754208000,
+          "max_pic_process_ns": 4608112000,
+          "max_spin_s": 220,
+          "members": 55,
+          "web": 109
+        },
+        "ref": {
+          "busy": 0,
+          "cache": 0,
+          "censored": 1,
+          "deliveries": 9,
+          "events_full_trace": 3,
+          "lookups": 57,
+          "max_frame_s": 33,
+          "max_pic_gap_ns": 6225676000,
+          "max_pic_process_ns": 4597464000,
+          "max_spin_s": 222,
+          "members": 56,
+          "web": 110
+        },
+        "web": {
+          "busy": 1,
+          "cache": 0,
+          "censored": 1,
+          "deliveries": 8,
+          "events_full_trace": 3,
+          "lookups": 56,
+          "max_frame_s": 66,
+          "max_pic_gap_ns": 6085506000,
+          "max_pic_process_ns": 4613975000,
+          "max_spin_s": 225,
+          "members": 55,
+          "web": 110
+        }
+      },
+      "phase": "offset"
+    },
+    {
+      "avoided_on_common_counts": {
+        "fan": 492,
+        "web": 648
+      },
+      "cases": {
+        "fan": {
+          "busy": 3,
+          "cache": 4,
+          "censored": 0,
+          "deliveries": 8,
+          "events_full_trace": 4,
+          "lookups": 56,
+          "max_frame_s": 60,
+          "max_pic_gap_ns": 5948119000,
+          "max_pic_process_ns": 4627758000,
+          "max_spin_s": null,
+          "members": 55,
+          "web": 109
+        },
+        "ref": {
+          "busy": 0,
+          "cache": 2,
+          "censored": 0,
+          "deliveries": 10,
+          "events_full_trace": 4,
+          "lookups": 55,
+          "max_frame_s": 33,
+          "max_pic_gap_ns": 6738877000,
+          "max_pic_process_ns": 4608827000,
+          "max_spin_s": null,
+          "members": 54,
+          "web": 108
+        },
+        "web": {
+          "busy": 1,
+          "cache": 0,
+          "censored": 0,
+          "deliveries": 10,
+          "events_full_trace": 4,
+          "lookups": 58,
+          "max_frame_s": 61,
+          "max_pic_gap_ns": 6005264000,
+          "max_pic_process_ns": 4606611000,
+          "max_spin_s": null,
+          "members": 57,
+          "web": 113
+        }
+      },
+      "phase": "standby"
+    }
+  ],
+  "qk_window_s": 300,
+  "schema": "sys01-selection-v1",
+  "source": "b7313bedf8879629df1e0273cfdcae0760af609f",
+  "variants": {
+    "fan": {
+      "additional_full_on_invalid_terminator": 18,
+      "after_sha256": "207d210e38861faf69e24cfdee81b5180edba8486b14637a6bb00e07a4c89ebc",
+      "before_sha256": "2ea7ddaffb3e009c59841079dc0299ed10fdc46a39a0155f2aef849f6b5e0fde",
+      "conditional_on_pic": true,
+      "historical_common_checks": 101,
+      "mode": "0644",
+      "payload_copy_bytes": null,
+      "physical_qualified": false,
+      "prealloc_cat_retained": 3,
+      "rollback_sha256": "2ea7ddaffb3e009c59841079dc0299ed10fdc46a39a0155f2aef849f6b5e0fde",
+      "root_file": "usr/libexec/revival/thermal/fan-sensors.sh",
+      "source": "2e84a54a19c7f8151d5ceb4d1f4e59cdde273a80",
+      "source_patch_sha256": "78fd83b79bb924b657a17a75e74d2d8ce9dd0f751521edde2f4860850167c735",
+      "source_reverse_checked": true,
+      "task_creations_per_cycle": {
+        "cache": [
+          15,
+          12
+        ],
+        "members": [
+          31,
+          22
+        ]
+      }
+    },
+    "web": {
+      "after_sha256": "9534d974cbd26ee150e39cc3550df76e296779013f6fc106dedc36982edd745f",
+      "before_sha256": "1ecde8e9dfbdc6c0ce0f4e23953be857b441bcf644212c17fca77bc38b8c7d1c",
+      "busybox_fixture_checks_per_arm": 60,
+      "historical_common_checks": 68,
+      "mode": "0644",
+      "payload_copy_bytes": [
+        5488,
+        5842,
+        5488
+      ],
+      "payload_delta_sha256": "87b78599c0c8862471b4b735f98bc6f58af2789173fb321184d4f31b17c7a714",
+      "physical_qualified": false,
+      "qualify_first": true,
+      "rollback_sha256": "1ecde8e9dfbdc6c0ce0f4e23953be857b441bcf644212c17fca77bc38b8c7d1c",
+      "root_file": "usr/lib/revival/web-access-policy.sh",
+      "source": "1a70772b8034ef3527b9cd42ceed09d818c1f13e",
+      "source_patch_sha256": "f896107404b72d6cabe074af7bf3c00bd5cb011007038e97b37fb781a4facf3a",
+      "source_reverse_checked": true,
+      "task_creations_per_cycle": {
+        "lan_tls": [
+          36,
+          30
+        ]
+      }
+    }
+  }
+}

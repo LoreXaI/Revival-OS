@@ -1,0 +1,106 @@
+{
+  "boot_tested": false,
+  "bytes": 134217728,
+  "changes": {
+    "usr/lib/revival/web-access-policy.sh": {
+      "after_bytes": 5842,
+      "before_bytes": 5488,
+      "gid": 0,
+      "mode": "0644",
+      "previous": "1ecde8e9dfbdc6c0ce0f4e23953be857b441bcf644212c17fca77bc38b8c7d1c",
+      "sha256": "9534d974cbd26ee150e39cc3550df76e296779013f6fc106dedc36982edd745f",
+      "uid": 0
+    }
+  },
+  "clock": "1797724800",
+  "compared_regular_and_link_count": 1372,
+  "fsck_readonly": [
+    "reference",
+    "web-0",
+    "web-1",
+    "rollback"
+  ],
+  "images_sha256": [
+    "1b1053470dc0840a6e3404025bbb247bb4bdf6d9ff324f56372f4bdc36578728",
+    "1b1053470dc0840a6e3404025bbb247bb4bdf6d9ff324f56372f4bdc36578728"
+  ],
+  "input_sha256": {
+    "assemble": "1746ce378f2c1d0551335b1fa7d13f006eeade05a6d0baf07cb6d9f2ccbf934f",
+    "audit": "cabce35e9cba5ddf33a0f66db6c1bd14bb736cb77f14fde0a8564b15cf06b104",
+    "manifest": "e621353c8b9f140e80d9835d4f96fbc045f3455b9a21a8ef5c89a1dbd9dcf8bd",
+    "metadata": "36dbecda098336f55e20ce5db161cc34355e27de87c947fe2aa35d285434e812",
+    "p1": "f84e7320300dc3f706383d9da3c0f14327514caa1ff747437447821bc6e63794",
+    "patch": "87b78599c0c8862471b4b735f98bc6f58af2789173fb321184d4f31b17c7a714",
+    "s0": "d376c2e23e9039453a9c1e7a1fd207366db712e3e42733c3c9f521513fc057ba"
+  },
+  "installed": false,
+  "launch_audit_storage_media": [
+    "reference",
+    "web-0",
+    "web-1"
+  ],
+  "metadata_entries": 1619,
+  "preserved_storage": {
+    "usr/lib/revival/storage-protection.sh": {
+      "gid": 0,
+      "mode": "0644",
+      "sha256": "9360b1a65dfb81e885f0de1fa3e0f05323cd3fc30c5ed8377693b8cb21be9e7f",
+      "uid": 0
+    },
+    "usr/libexec/revival/config/adapters/storage-protection": {
+      "gid": 0,
+      "mode": "0755",
+      "sha256": "49515b4b0879e355321af1e354e7f0f509954aeed0a13e89c81fb5a2cce40c07",
+      "uid": 0
+    },
+    "usr/libexec/revival/storage-protection": {
+      "gid": 0,
+      "mode": "0755",
+      "sha256": "376b6dbf1a8ba46b817ad30000f367e89e655bf34fceda67cdfc3a998af4a39c",
+      "uid": 0
+    },
+    "usr/libexec/revival/storage-protection-actions": {
+      "gid": 0,
+      "mode": "0755",
+      "sha256": "0067ff15ff8b37b9867dce38f7447a791215a601ece18ef57f21483710f8d047",
+      "uid": 0
+    },
+    "usr/libexec/revival/storage-raid-boot": {
+      "gid": 0,
+      "mode": "0755",
+      "sha256": "9fb3a757573bf02748f40582357d3ecb50e1a5f910d0f93838b903580e39ce3e",
+      "uid": 0
+    },
+    "usr/sbin/revival-orderly-power": {
+      "gid": 0,
+      "mode": "0755",
+      "sha256": "11cafa547a96eb6cee84c8d24be30c01ea0d09d33e5631c3bfe942a752d51425",
+      "uid": 0
+    },
+    "usr/sbin/revival-storage-events": {
+      "gid": 0,
+      "mode": "0755",
+      "sha256": "881fbf0bce59e4a153d8f9262c21f2f22b04435da61eab9385f136f30adb0a10",
+      "uid": 0
+    },
+    "usr/sbin/revival-storage-health": {
+      "gid": 0,
+      "mode": "0755",
+      "sha256": "1638217e4ecb956993d2009964c029b904260e2197e2ecee78f395a6fb92741d",
+      "uid": 0
+    },
+    "usr/sbin/revival-supervise": {
+      "gid": 0,
+      "mode": "0755",
+      "sha256": "ed83fb7a6919da8d3755edece80768fb2e0ae3f665200ddbd7523ae3483d1a7a",
+      "uid": 0
+    }
+  },
+  "replicas_byte_identical": true,
+  "rollback_copy_byte_identical": true,
+  "rollback_sha256": "f84e7320300dc3f706383d9da3c0f14327514caa1ff747437447821bc6e63794",
+  "schema": "sys01-web-p1-v1",
+  "signed": false,
+  "source": "e08fad155df79cfed2047ac12942c120c614b9e2",
+  "storage_inode_stats_equal": true
+}

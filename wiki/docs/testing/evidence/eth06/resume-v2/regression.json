@@ -1,0 +1,108 @@
+{
+  "bounds": {
+    "comparisons": 10,
+    "controls": {
+      "2047_bytes_with_lf": {
+        "c": true,
+        "shell": true
+      },
+      "2048_bytes_with_lf": {
+        "c": false,
+        "shell": true
+      },
+      "4096_rows": {
+        "c": true,
+        "shell": true
+      },
+      "4097_rows": {
+        "c": false,
+        "shell": true
+      },
+      "missing_lf": {
+        "c": false,
+        "shell": true
+      }
+    },
+    "ports": 2
+  },
+  "compiled_device_sha256": "e378f38f07e4d844a3fac9205906b7d9003bfcb260f479a89430b47012124af7",
+  "device_executed": false,
+  "fit_allowed": false,
+  "listener": {
+    "cases_sha256": "58f228f8dbf6328f7bcb17f3388053ff6457adbfa8de2612d016c2edd8b2ebd3",
+    "invocations": 372,
+    "mismatches": [],
+    "per_port": {
+      "accept": 12,
+      "reject": 50
+    },
+    "per_role": 124,
+    "reference_sha256": "e8292b5ad806c5da074bb116ce894c359ba66c48436308b9b775c30ab5a3ca39",
+    "roles": [
+      "dash",
+      "ash",
+      "test"
+    ],
+    "schema": "sys01-static-listener-v1"
+  },
+  "transitions": {
+    "fds-added": 1,
+    "fds-image": 1,
+    "fds-inode": 1,
+    "fds-lost": 1,
+    "fds-ok": 0,
+    "fds-replaced": 1,
+    "fds-start": 1,
+    "listener-image": 1,
+    "listener-inode": 1,
+    "listener-lost": 1,
+    "listener-ok": 0,
+    "listener-replaced": 1,
+    "listener-start": 1
+  },
+  "worker_host": {
+    "passed": 40,
+    "tests": [
+      "lex",
+      "no-sockets",
+      "duplicate",
+      "sparse",
+      "maximum",
+      "excess",
+      "empty",
+      "nonlink",
+      "incomplete-stat",
+      "name-0",
+      "name-1",
+      "name-2",
+      "name-3",
+      "name-4",
+      "name-5",
+      "name-6",
+      "inode-0",
+      "inode-1",
+      "inode-2",
+      "inode-3",
+      "inode-4",
+      "inode-5",
+      "inode-6",
+      "inode-7",
+      "newline",
+      "deny-last",
+      "lost-confirm",
+      "changed",
+      "truncated",
+      "add",
+      "remove",
+      "renumber",
+      "start",
+      "pid",
+      "image",
+      "path",
+      "stdout",
+      "badlink",
+      "fds",
+      "exe"
+    ]
+  }
+}

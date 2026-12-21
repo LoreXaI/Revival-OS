@@ -1,0 +1,310 @@
+{
+  "authorization": false,
+  "base_revision": 14,
+  "base_sha256": "78b11b0f23a3f1c1900153f5867d4aabb7d9d06fc54d4503502f6dd0bef40848",
+  "counts": {
+    "blocked": 5,
+    "covered": 3,
+    "documented_negative": 1,
+    "in_progress": 17,
+    "pending": 12
+  },
+  "fit_allowed": false,
+  "objectives": [
+    {
+      "id": "F0.1",
+      "note": "Sul profilo e08 in rotazione, quiete ordinaria 231 tick attivi su 800 e 361 creazioni di task. Due censimenti su listener separati hanno isolato un aumento stabile di due FD di classe state dopo la negoziazione. Nessuna attribuzione della CPU fuori worker durante GET.",
+      "proposed_status": "in_progress",
+      "refs": [
+        "idle",
+        "fd-n",
+        "fd-c"
+      ],
+      "status": "in_progress"
+    },
+    {
+      "id": "F0.2",
+      "note": "Ingresso sospeso prima del GET stock con età SMART 302 e 269 s. Mancano ancora baseline stock e sei coppie A/A valide.",
+      "proposed_status": "pending",
+      "refs": [
+        "stock"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "F1.1",
+      "note": null,
+      "proposed_status": "covered",
+      "refs": [],
+      "status": "covered"
+    },
+    {
+      "id": "F1.2",
+      "note": null,
+      "proposed_status": "in_progress",
+      "refs": [],
+      "status": "in_progress"
+    },
+    {
+      "id": "F1.3",
+      "note": null,
+      "proposed_status": "covered",
+      "refs": [],
+      "status": "covered"
+    },
+    {
+      "id": "F1.4",
+      "note": null,
+      "proposed_status": "in_progress",
+      "refs": [],
+      "status": "in_progress"
+    },
+    {
+      "id": "F2.SEG",
+      "note": null,
+      "proposed_status": "documented_negative",
+      "refs": [],
+      "status": "documented_negative"
+    },
+    {
+      "id": "F2.1",
+      "note": null,
+      "proposed_status": "in_progress",
+      "refs": [],
+      "status": "in_progress"
+    },
+    {
+      "id": "F2.2",
+      "note": null,
+      "proposed_status": "in_progress",
+      "refs": [],
+      "status": "in_progress"
+    },
+    {
+      "id": "F2.3",
+      "note": null,
+      "proposed_status": "in_progress",
+      "refs": [],
+      "status": "in_progress"
+    },
+    {
+      "id": "F2.4",
+      "note": null,
+      "proposed_status": "in_progress",
+      "refs": [],
+      "status": "in_progress"
+    },
+    {
+      "id": "F2.5",
+      "note": null,
+      "proposed_status": "in_progress",
+      "refs": [],
+      "status": "in_progress"
+    },
+    {
+      "id": "F2.6",
+      "note": null,
+      "proposed_status": "pending",
+      "refs": [],
+      "status": "pending"
+    },
+    {
+      "id": "F3.1",
+      "note": null,
+      "proposed_status": "covered",
+      "refs": [],
+      "status": "covered"
+    },
+    {
+      "id": "F3.2a",
+      "note": null,
+      "proposed_status": "in_progress",
+      "refs": [],
+      "status": "in_progress"
+    },
+    {
+      "id": "F3.2b",
+      "note": null,
+      "proposed_status": "in_progress",
+      "refs": [],
+      "status": "in_progress"
+    },
+    {
+      "id": "F3.3",
+      "note": null,
+      "proposed_status": "blocked",
+      "refs": [],
+      "status": "blocked"
+    },
+    {
+      "id": "F3.4",
+      "note": "Una negoziazione senza login e un controllo temporale a durata corrispondente. Nessun byte letto via SMB, nessuna nuova prova di servizio dati o di provider.",
+      "proposed_status": "in_progress",
+      "refs": [
+        "fd-n",
+        "fd-c"
+      ],
+      "status": "in_progress"
+    },
+    {
+      "id": "F3.5",
+      "note": null,
+      "proposed_status": "pending",
+      "refs": [],
+      "status": "pending"
+    },
+    {
+      "id": "F3.6",
+      "note": null,
+      "proposed_status": "blocked",
+      "refs": [],
+      "status": "blocked"
+    },
+    {
+      "id": "F3.7",
+      "note": null,
+      "proposed_status": "in_progress",
+      "refs": [],
+      "status": "in_progress"
+    },
+    {
+      "id": "F3.8a",
+      "note": null,
+      "proposed_status": "in_progress",
+      "refs": [],
+      "status": "in_progress"
+    },
+    {
+      "id": "F3.8b",
+      "note": null,
+      "proposed_status": "blocked",
+      "refs": [],
+      "status": "blocked"
+    },
+    {
+      "id": "F3.9",
+      "note": null,
+      "proposed_status": "blocked",
+      "refs": [],
+      "status": "blocked"
+    },
+    {
+      "id": "F3.10",
+      "note": null,
+      "proposed_status": "pending",
+      "refs": [],
+      "status": "pending"
+    },
+    {
+      "id": "F3.11",
+      "note": "Il precheck stock non ha avviato alcun GET. Restano aperti isolato, NFS a domanda fissa e libera.",
+      "proposed_status": "pending",
+      "refs": [
+        "stock"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "F3.12",
+      "note": null,
+      "proposed_status": "pending",
+      "refs": [],
+      "status": "pending"
+    },
+    {
+      "id": "F3.13",
+      "note": null,
+      "proposed_status": "pending",
+      "refs": [],
+      "status": "pending"
+    },
+    {
+      "id": "F3.14",
+      "note": null,
+      "proposed_status": "pending",
+      "refs": [],
+      "status": "pending"
+    },
+    {
+      "id": "F4.1",
+      "note": null,
+      "proposed_status": "blocked",
+      "refs": [],
+      "status": "blocked"
+    },
+    {
+      "id": "F4.2",
+      "note": null,
+      "proposed_status": "pending",
+      "refs": [],
+      "status": "pending"
+    },
+    {
+      "id": "F4.3",
+      "note": null,
+      "proposed_status": "pending",
+      "refs": [],
+      "status": "pending"
+    },
+    {
+      "id": "F5.1",
+      "note": null,
+      "proposed_status": "in_progress",
+      "refs": [],
+      "status": "in_progress"
+    },
+    {
+      "id": "F5.2",
+      "note": null,
+      "proposed_status": "in_progress",
+      "refs": [],
+      "status": "in_progress"
+    },
+    {
+      "id": "F5.3",
+      "note": null,
+      "proposed_status": "pending",
+      "refs": [],
+      "status": "pending"
+    },
+    {
+      "id": "F6.1",
+      "note": null,
+      "proposed_status": "in_progress",
+      "refs": [],
+      "status": "in_progress"
+    },
+    {
+      "id": "F6.2",
+      "note": null,
+      "proposed_status": "pending",
+      "refs": [],
+      "status": "pending"
+    },
+    {
+      "id": "F6.3",
+      "note": "Conservati esame dei membri, quiete, controllo della preparazione e mancata ammissione stock. Nessuna occorrenza unknown nei dodici campioni del secondo esame. Il primo episodio rimane documentato.",
+      "proposed_status": "in_progress",
+      "refs": [
+        "examine",
+        "idle",
+        "fd-n",
+        "fd-c",
+        "stock"
+      ],
+      "status": "in_progress"
+    }
+  ],
+  "private_replay_sha256": "fefe8ed7497ffbc5a8051e7ab63e35f12e69c02b838b7dc60dd975f4086ff8e4",
+  "proposal_only": true,
+  "references_sha256": {
+    "examine": "f909a6653ef2826fa81a713104439a51847ff15fd4bf497129d9f42374198f7f",
+    "fd-c": "04293c91b01b1205592fd277d0c9fbef660b26a1cfb3dc31b1ac3828723b4235",
+    "fd-n": "031b07435ab8f359b6f45900192c281ba30468bf8845131be19e3de2555744ad",
+    "idle": "e1629a18a2f39baabec9076d21d7a50ae40c3101974a6ada8465d2f30487fe0c",
+    "stock": "ac170d264cb51b5e68255555cbd01cdb7706a54440893709ba80bb12ac7ba71a"
+  },
+  "schema": "eth06-status-proposal-v1",
+  "status_changes": 0,
+  "timing_eligible": false
+}

@@ -25,3 +25,18 @@ cmp replay.json regression.json
 Per una verifica con toolchain diversa conservare separatamente il risultato e confrontare anche l'impronta dell'eseguibile. Un cambio di binario richiede nuova qualifica. [verify.sh](verify.sh) compila il profilo device senza eseguirlo. I programmi di prova per host e ARM926 operano su file sintetici.
 
 Il [risultato](regression.json) comprende 124 casi statici per implementazione, 13 casi con e senza mutazioni per architettura e 40 casi worker su host. I limiti aggiuntivi della tabella TCP sono 4.096 righe e 2.047 byte per riga, LF finale incluso e obbligatorio. Superarli invalida la lettura anche se la shell continuerebbe. La modalità worker rifiuta pure inode non canonici, percorsi troncati e variazioni osservate durante il censimento. Nessun dato di throughput o qualifica sotto carico deriva da questa suite.
+
+## Controlli fisici senza GET
+
+Il [replay](replay.py) legge gli estratti pubblici del secondo esame, della quiete in rotazione e delle due finestre senza lettura Samba. Per queste ultime la sigla C indica il controllo temporale. Entrambe usavano il censimento shell e le guardie C. Nessuna delle due ha utilizzato il nuovo lettore compilato.
+
+Da qk01 eseguire
+
+```sh
+python3 -B -m eth06.observer.census.replay ../../../wiki/docs/testing/evidence/eth06
+python3 -B -m unittest eth06.observer.census.test_replay
+```
+
+Gli intervalli sono limiti di visibilità della cache rispetto alla fine del comando. Il replay ricostruisce le due quieti senza aggregare le calibrazioni, verifica gli intervalli comuni, riconta i descrittori e mantiene distinti i margini all'arresto e il tempo di chiusura. Una variazione di contatori o di stato va esaminata nel suo lotto. Nessun aggiornamento dei coefficienti.
+
+Nel controllo con negoziazione il GET successivo deve partire da un nuovo riferimento della stessa istanza. Confrontare con il nuovo riferimento anche gli inode dei socket e le identità dei processi. Un numero assoluto di descrittori ricavato da un altro avvio non sostituisce questo controllo.

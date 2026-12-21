@@ -1,0 +1,351 @@
+{
+  "C": {
+    "action_ns": 60735661,
+    "added_target_shared_and_absent_cold": null,
+    "census_closed_to_end_ns": 3145573,
+    "fds": [
+      66,
+      66,
+      66,
+      66
+    ],
+    "final_edge_to_census_closed_ns": 21705679,
+    "guard": {
+      "after_end_left_ns": 4771454443,
+      "after_halt_left_ns": 895876171,
+      "end_ns": 20228545557,
+      "halt_ns": 24104123829,
+      "roles": {
+        "health": {
+          "closing_budget_ns": 895870761,
+          "device_lease_left_ns": 6816324265,
+          "first_post_send_reply_after_end_ns": [
+            3825391802,
+            3875491731
+          ],
+          "host_eof_ns": null,
+          "max_gap_including_start_ns": 4057894661,
+          "n": 7,
+          "reader_cpu_us": 141956,
+          "silence_headroom_ns": 4942105339
+        },
+        "irq": {
+          "closing_budget_ns": 895861681,
+          "device_lease_left_ns": 6828484910,
+          "first_post_send_reply_after_end_ns": [
+            819081496,
+            869178244
+          ],
+          "host_eof_ns": null,
+          "max_gap_including_start_ns": 1008095008,
+          "n": 25,
+          "reader_cpu_us": 14273,
+          "silence_headroom_ns": 1991904992
+        }
+      },
+      "start_ns": 1106791899
+    },
+    "horizons_ns": [
+      [
+        81382898,
+        6955253807
+      ],
+      [
+        6756954927,
+        15115313518
+      ],
+      [
+        12417007621,
+        18850582909
+      ]
+    ],
+    "mem_available_kib": [
+      416032,
+      416048,
+      415324,
+      415324
+    ],
+    "open_ns": 246194815,
+    "read_B": 0,
+    "requested_login": false,
+    "roles": [
+      {
+        "added_state": 0,
+        "cold_classes": {
+          "anon": 2,
+          "device": 2,
+          "pipe": 2,
+          "private": 2,
+          "socket": 3,
+          "state": 17
+        },
+        "role": "master",
+        "rss_kib": [
+          13576,
+          13576,
+          13576,
+          13576
+        ]
+      },
+      {
+        "added_state": 0,
+        "cold_classes": {
+          "anon": 2,
+          "device": 2,
+          "pipe": 1,
+          "private": 1,
+          "socket": 1,
+          "state": 12
+        },
+        "role": "child_1",
+        "rss_kib": [
+          4796,
+          4796,
+          4796,
+          4796
+        ]
+      },
+      {
+        "added_state": 0,
+        "cold_classes": {
+          "anon": 2,
+          "device": 2,
+          "pipe": 1,
+          "private": 1,
+          "socket": 1,
+          "state": 12
+        },
+        "role": "child_2",
+        "rss_kib": [
+          4416,
+          4416,
+          4416,
+          4416
+        ]
+      }
+    ],
+    "rpc_ns": [
+      3198350849,
+      3675476879,
+      5159965042,
+      3235183509
+    ],
+    "rss_delta_kib": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sum_rpc_ns": 15268976279
+  },
+  "N": {
+    "action_ns": 60669900,
+    "added_target_shared_and_absent_cold": true,
+    "census_closed_to_end_ns": 3105373,
+    "fds": [
+      66,
+      68,
+      68,
+      68
+    ],
+    "final_edge_to_census_closed_ns": 22069152,
+    "guard": {
+      "after_end_left_ns": 5320073501,
+      "after_halt_left_ns": 4905072687,
+      "end_ns": 19679926499,
+      "halt_ns": 20094927313,
+      "roles": {
+        "health": {
+          "closing_budget_ns": 3000000000,
+          "device_lease_left_ns": 10571931500,
+          "first_post_send_reply_after_end_ns": [
+            364787595,
+            414884193
+          ],
+          "host_eof_ns": null,
+          "max_gap_including_start_ns": 4007772284,
+          "n": 6,
+          "reader_cpu_us": 123970,
+          "silence_headroom_ns": 4992227716
+        },
+        "irq": {
+          "closing_budget_ns": 3000000000,
+          "device_lease_left_ns": 10581765105,
+          "first_post_send_reply_after_end_ns": [
+            364796355,
+            414977724
+          ],
+          "host_eof_ns": null,
+          "max_gap_including_start_ns": 1002044561,
+          "n": 21,
+          "reader_cpu_us": 12672,
+          "silence_headroom_ns": 1997955439
+        }
+      },
+      "start_ns": 1086029336
+    },
+    "horizons_ns": [
+      [
+        81731582,
+        7237466692
+      ],
+      [
+        6552551365,
+        14303390339
+      ],
+      [
+        11118470501,
+        18342676025
+      ]
+    ],
+    "mem_available_kib": [
+      416032,
+      416332,
+      415448,
+      415232
+    ],
+    "open_ns": 225904721,
+    "read_B": 0,
+    "requested_login": false,
+    "roles": [
+      {
+        "added_state": 1,
+        "cold_classes": {
+          "anon": 2,
+          "device": 2,
+          "pipe": 2,
+          "private": 2,
+          "socket": 3,
+          "state": 17
+        },
+        "role": "master",
+        "rss_kib": [
+          13428,
+          13504,
+          13504,
+          13504
+        ]
+      },
+      {
+        "added_state": 0,
+        "cold_classes": {
+          "anon": 2,
+          "device": 2,
+          "pipe": 1,
+          "private": 1,
+          "socket": 1,
+          "state": 12
+        },
+        "role": "child_1",
+        "rss_kib": [
+          4660,
+          4660,
+          4660,
+          4660
+        ]
+      },
+      {
+        "added_state": 1,
+        "cold_classes": {
+          "anon": 2,
+          "device": 2,
+          "pipe": 1,
+          "private": 1,
+          "socket": 1,
+          "state": 12
+        },
+        "role": "child_2",
+        "rss_kib": [
+          4368,
+          4528,
+          4528,
+          4528
+        ]
+      }
+    ],
+    "rpc_ns": [
+      3684971259,
+      3470722501,
+      4065828265,
+      3539194504
+    ],
+    "rss_delta_kib": [
+      0,
+      236,
+      236,
+      236
+    ],
+    "sum_rpc_ns": 14760716529
+  },
+  "action_skew_ns": 65761,
+  "authorizes_get": false,
+  "fit_allowed": false,
+  "inputs": {
+    "C": "04293c91b01b1205592fd277d0c9fbef660b26a1cfb3dc31b1ac3828723b4235",
+    "N": "031b07435ab8f359b6f45900192c281ba30468bf8845131be19e3de2555744ad",
+    "historical": "5fb95ed942e82d9a015c9043ea01722d6d4bd7bbca63832b55c66e12e43ee277",
+    "sources": {
+      "census.sh": "eeafe343ff6c39c00f40ff87ed78c7bc7af73affc44f900fcc94686a21de42fa",
+      "fd.py": "82cf634da1856f187c5e3690e358af06f4f8f151bd22b5081f21fff9ff01e752"
+    }
+  },
+  "matched": true,
+  "ram_sensitivity": [
+    {
+      "ceiling_hard_ns": 14609135847,
+      "ceiling_reserved_ns": 6909135847,
+      "censuses": 4,
+      "fixed_ns": 10390864152,
+      "idle": 1,
+      "illustrative_end_at_min_rpc_ns": 23184267548
+    },
+    {
+      "ceiling_hard_ns": 14109135847,
+      "ceiling_reserved_ns": 6409135847,
+      "censuses": 5,
+      "fixed_ns": 10890864152,
+      "idle": 2,
+      "illustrative_end_at_min_rpc_ns": 26882618397
+    },
+    {
+      "ceiling_hard_ns": 13609135847,
+      "ceiling_reserved_ns": 5909135847,
+      "censuses": 6,
+      "fixed_ns": 11390864152,
+      "idle": 3,
+      "illustrative_end_at_min_rpc_ns": 30580969246
+    },
+    {
+      "ceiling_hard_ns": 13109135847,
+      "ceiling_reserved_ns": 5409135847,
+      "censuses": 7,
+      "fixed_ns": 11890864152,
+      "idle": 4,
+      "illustrative_end_at_min_rpc_ns": 34279320095
+    },
+    {
+      "ceiling_hard_ns": 12609135847,
+      "ceiling_reserved_ns": 4909135847,
+      "censuses": 8,
+      "fixed_ns": 12390864152,
+      "idle": 5,
+      "illustrative_end_at_min_rpc_ns": 37977670944
+    }
+  ],
+  "typed_sensitivity": {
+    "core_excluding_active_after_idle_ns": 21202333576,
+    "extra_ns": 10811469424,
+    "old_first_idle_rpc_end_ns": 22674437556,
+    "proxy_ns": 30098460573,
+    "residual_before_old_active_after_idle_ns": {
+      "conditional_reserve": -3902333577,
+      "hard": 3797666423,
+      "nominal_period": -202333577
+    },
+    "strict_min_saving_ns": {
+      "conditional_reserve": 12798460574,
+      "hard": 5098460574,
+      "nominal_period": 9098460574
+    }
+  }
+}

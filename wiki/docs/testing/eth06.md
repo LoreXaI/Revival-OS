@@ -208,6 +208,15 @@ La [controprova BusyBox e ARM926](evidence/eth06/fix-v1/metric.json) esegue il [
 
 [Nuova quiete H3](evidence/eth06/fix-v1/idle.json) con due dischi in standby naturale, nessun listener di laboratorio, nessun GET, calibrazioni ai due lati e quattro marcatori. Il [confronto descrittivo](evidence/eth06/fix-v1/idle-compare.json) mantiene distinti gli avvii. Negli 8 s centrali si passa da 125 a 175 tick occupati su 800 e da 222 a 310 task. Nei 3 s finali si passa da 77 a 29 tick su 300 e da 129 a 56 task. Considerando insieme gli 11 s si ottengono 202 e 204 tick su 1.100, 351 e 366 task. La fase dei servizi incide sull'interpretazione e gli aggregati fisici non identificano i processi. Il profilo sotto carico RAM nel guest resta distinto dal GET fisico.
 
+**Stesso avvio H3 con il solo fix storage.** B ha ripetuto i tre intervalli con [dischi in rotazione](evidence/eth06/resume-v2/idle-spinning.json). Nessun GET, nessun listener di laboratorio. Le [due finestre centrali](evidence/eth06/resume-v2/idle-review.json) durano circa 8 s ciascuna. La colonna da 11 s somma il centro e i 3 s finali. Esclude il primo secondo e le due calibrazioni.
+
+| Stato | CPU attiva su 800 tick | Task in 8 s | CPU attiva su 1.100 tick | Task in 11 s |
+| --- | ---: | ---: | ---: | ---: |
+| Standby | 175 (21,88%) | 310 | 204 (18,55%) | 366 |
+| Rotazione | 231 (28,88%) | 361 | 270 (24,55%) | 433 |
+
+Nei [due intervalli da 11 s](evidence/eth06/resume-v2/spans.json) lo scarto di 66 tick comprende 39 user, 23 system e 4 softirq. I settori di MD e dei membri restano invariati ai bordi di ciascuna prova. In rotazione la marca di avvio di storage-health passa da 5.814 a 5.847 s e ricade nel centro, con gli stessi timestamp SMART. In standby il cambio cade nel controllo successivo. La marca precede il campionamento e non data la pubblicazione. Le due osservazioni non sono appaiate per fase. Non si può attribuire lo scarto alla rotazione né al fix.
+
 Una [sonda separata](evidence/eth06/fix-v1/observations.json) delimita le 336 chiamate flock di eseguibili ARM di test. Le [somme per valutazione](evidence/eth06/fix-v1/flock.json) crescono di 4,826 µs mediani a storico vuoto e di 5,090 µs a storico pieno. L'ordine della chiamata incide sui costi di traduzione. Gli intervalli includono il codice della sonda e non misurano il tempo di possesso del lock. Non sottrarli dalla CPU dei lotti precedenti.
 
 [Procedura e verifiche](https://github.com/LoreXaI/Revival-OS/blob/experimental/kirkwood-sim/tools/kirkwood-sim/qk01/eth06/observer/idle/FIX.md) · [Manifesto del confronto](evidence/eth06/fix-v1/manifest.json) · [Impronte del confronto](evidence/eth06/fix-v1/SHA256SUMS.txt)
@@ -245,6 +254,17 @@ La [curva della ventola in BusyBox ARM](evidence/eth06/wake-v1/fan.json) richied
 
 [Riproduzione](https://github.com/LoreXaI/Revival-OS/blob/experimental/kirkwood-sim/tools/kirkwood-sim/qk01/eth06/observer/sata/WAKE.md) · [Manifesto](evidence/eth06/wake-v1/manifest.json) · [Impronte](evidence/eth06/wake-v1/SHA256SUMS.txt)
 
+#### Secondo esame dei membri
+
+B ha eseguito [una lettura dei metadati per membro](evidence/eth06/resume-v2/examine.json) con entrambi inizialmente in standby. Ogni comando corrisponde a 12 letture e 82 settori sul disco e sulla sua partizione. È la stessa attività vista a due livelli. Nessun incremento di letture o scritture su md0 ai dodici bordi, nessuna scrittura sui membri nei due intervalli. Nessuna richiesta aggiuntiva al campionatore.
+
+| Ruolo | Durata del comando | Primo riscontro spinning dopo la fine | Marca SMART in uptime | Temperatura |
+| --- | ---: | ---: | ---: | ---: |
+| 0 | 6,96 s | 8,17–8,26 s | 5.748 s | 26 °C |
+| 1 | 6,80 s | 29,55–29,64 s | 5.781 s | 23 °C |
+
+Fra l'ultimo riscontro standby e il primo spinning il cambiamento della cache si colloca entro 1,10–8,26 s e 25,29–29,64 s rispettivamente dalla fine del comando. L'istante fisico di risveglio resta ignoto. Per ciascun disco si osservano un tentativo, un'acquisizione e un incremento del contatore. Le generazioni aggiornate hanno ricevute coerenti. La differenza fra le marche SMART è di nuovo 33 s, stavolta senza un campione intermedio unknown osservato. Rimane aperta la causa del primo episodio.
+
 #### Guardiano C su H3 e finestra sotto carico
 
 La [prova senza GET](evidence/eth06/wake-v1/custody.json) ha raccolto 3 campioni di salute e 8 IRQ, inclusi i due finali. Intervalli massimi di 4,008 e 1,553 s entro i limiti di 9 e 3 s. Chiusura e pulizia verificate.
@@ -255,9 +275,26 @@ La [prova senza GET](evidence/eth06/wake-v1/custody.json) ha raccolto 3 campioni
 
 Il [confronto dei censimenti](evidence/eth06/resume-v1/fd.json) comprende 21 GET storici, inclusi otto di un lotto interrotto, e una quiete senza trasferimento. Le osservazioni precedenti partivano e terminavano con 68 descrittori. In RAM-01 i due descrittori aggiuntivi si distribuiscono tra il processo principale e uno dei figli. Le serie dei socket coincidono. La classe dei due descrittori resta ignota. Il valore 68 delle prove precedenti non autorizza a cambiare il limite della prova corrente.
 
-1. Confrontare a parità di configurazione l'attesa sola e una negoziazione senza login su istanze nuove, senza GET. Misurare i descrittori a freddo, dopo il trattamento e dopo tre secondi.
-2. Verificare su tracce locali se un canale persistente dedicato ai censimenti consenta di rispettare la scadenza complessiva di 25 s. I cinque scambi occupano 14,869 s sul PC, comprensivi del lavoro remoto. La seconda verifica di quiete termina 0,760 s oltre la scadenza. Occorre lasciare tempo anche per i due controlli successivi alla fine e la chiusura dei canali.
-3. Prima del GET verificare sul dispositivo la medesima preparazione senza trasferimento. Conservare limiti, frequenze, controllo dei processi e pulizia. Tenere il GET diagnostico senza interrogazioni della dashboard separato dalle [sei coppie A/A](#previsioni-ed-errori-da-conservare) con dashboard attiva.
+**La sola negoziazione riproduce i due descrittori in più.** B ha eseguito [due controlli senza GET](evidence/eth06/resume-v2/fd.json) su istanze RAM nuove. Nessun login. Dopo il primo censimento, N avvia una negoziazione SMB e C attende la durata misurata dell'azione N. Lo scarto è 0,066 ms. I tre intervalli temporali dei censimenti successivi si sovrappongono a coppie.
+
+| Controllo | Freddo | Dopo | Assestamento | Quiete | Salute / IRQ | Somma delle quattro chiamate |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| N, negoziazione | 66 | 68 | 68 | 68 | 6 / 21 | 14,761 s |
+| C, sola attesa | 66 | 66 | 66 | 66 | 7 / 25 | 15,269 s |
+
+In N compare un descrittore di classe `state` nel processo principale e uno in un figlio. I link aggiunti indicano lo stesso percorso. I socket rimangono invariati. La verifica non identifica l'oggetto aperto in RAM-01 e non dimostra una perdita di risorse. Il controllo C non replica il costo di avvio del client. Con una sola coppia non si stima un effetto medio.
+
+In entrambi i casi sono arrivati i due controlli successivi alla fine e la pulizia è confermata. In C rimanevano 896 ms sui 25 s all'ordine di arresto. L'istante esatto del successivo EOF sul PC non è registrato. Il tempo delle chiamate include lavoro remoto e trasporto. Le due finestre coprono il guardiano senza trasferimento. La [verifica preliminare per il GET](evidence/eth06/resume-v2/admission.json) si è fermata con attributi di 302 e 269 s, limite 300 s, pubblicazione di 5 s.
+
+Il [lettore temporaneo dei descrittori](https://github.com/LoreXaI/Revival-OS/tree/327d39de4922295206a91253669d6edfca42e29a/tools/kirkwood-sim/qk01/eth06/observer/census) evita i processi esterni per singolo link. Le [regressioni offline](evidence/eth06/resume-v2/regression.json) comprendono 124 casi statici per architettura e 13 casi con e senza mutazioni su host e ARM926, oltre a 40 prove del gruppo di lavoro su host. Il lettore C respinge anche tabelle TCP oltre 4.096 righe, righe oltre 2.047 byte e ultimo LF mancante.
+
+Prima di misurare il servizio occorre confrontare shell, C, C e shell sullo stesso gruppo senza trasferimento. Il GET diagnostico richiede un riferimento nuovo dopo la negoziazione e gli stessi processi e socket in chiusura, con numero finale di descrittori al più pari a quello iniziale misurato. Il conteggio di 68 è da verificare su quella stessa istanza. Restano distinti il GET senza richieste dashboard e le [sei coppie A/A](#previsioni-ed-errori-da-conservare) con dashboard attiva.
+
+**Ordine delle modifiche SYS-01.** La [selezione su nove avvii di QK-01](evidence/eth06/resume-v2/selection.json) privilegia il web autonomo. A parità di cicli, la variante riduce da 36 a 30 le creazioni per controllo LAN/TLS. La stima su 300 s è di 648, 660 e 648 creazioni evitate nelle tre fasi. La [doppia composizione offline](evidence/eth06/resume-v2/web-image.json) conserva i nove file storage e cambia soltanto la libreria web. Il ritorno usa l'immagine originale verificata. La prova non misura risparmio CPU sul NAS. I sensori restano separati e subordinati a continuità del PIC, freschezza dei dati e ripiego sicuro.
+
+La [prova di recupero in QEMU ARM926](evidence/eth06/resume-v2/web-rescue.json) ha eseguito i due percorsi e08 → web → e08 e web → e08 → web su supporti virtuali distinti. Sei avvii di soccorso senza rete, quattro riletture di p1, contenuto di p2 e GPT invariati, digest integrale del disco ripristinato in entrambi i versi. Due chiavi errate e quattro tentativi con p2 montata sono stati respinti. SWUpdate prepara su una copia separata. Il soccorso riceve il pacchetto già predisposto sul disco di prova. Rimangono da verificare la continuità sullo stesso supporto e l'avvio dei servizi della variante.
+
+[Stato dei 38 obiettivi](evidence/eth06/resume-v2/coverage.json) · [Manifesto dei controlli](evidence/eth06/resume-v2/manifest.json) · [Impronte](evidence/eth06/resume-v2/SHA256SUMS.txt)
 
 [Manifesto della ripresa](evidence/eth06/resume-v1/manifest.json) · [Impronte](evidence/eth06/resume-v1/SHA256SUMS.txt)
 
@@ -776,7 +813,7 @@ Il [collegamento isolato](https://github.com/LoreXaI/Revival-OS/tree/d157b8134fe
 
 ### Immagine ARM
 
-La [ricostruzione della zImage](https://github.com/LoreXaI/Revival-OS/tree/716ab2e57a203e03b53b970f2dc2c44bba920aa2/tools/kirkwood-sim/qk01/eth06/t0/arm/image) da 941 ingressi comuni riproduce H3 byte per byte. ETH-T0 v4 occupa 1.655.976 B compressi (+2.416 B) e 5.470.160 B residenti (+111.968 B). La proiezione lascia 167.276 B nel prefisso con il DTB di riferimento. Prima di un avvio occorre validare la confezione reale con DTB, indirizzi, decompressione, moduli e recupero. Restano aperti il confronto H3 contro ETH-T0 spenta e poi il costo incrementale della raccolta attiva.
+La [ricostruzione della zImage](https://github.com/LoreXaI/Revival-OS/tree/716ab2e57a203e03b53b970f2dc2c44bba920aa2/tools/kirkwood-sim/qk01/eth06/t0/arm/image) da 941 ingressi comuni riproduce H3 byte per byte. ETH-T0 v4 occupa 1.655.976 B compressi (+2.416 B) e 5.470.160 B residenti (+111.968 B). La [ricomposizione in memoria](https://github.com/LoreXaI/Revival-OS/tree/91c9b41f8620eade6b5d429bb529197ba832b435/tools/kirkwood-sim/qk01/eth06/t0/arm/image/wrapper) con DTB, intestazione e mappa di recupero conferma [167.276 B liberi nel prefisso](evidence/eth06/resume-v2/wrapper.json). I 6.301 nomi esportati coincidono e i 1.831 simboli esterni forti distinti dei 49 moduli sono risolvibili per nome. Servono ancora riserve di memoria reali, caricamento dei moduli, avvio e rientro fisico. Restano aperti il confronto H3 contro ETH-T0 spenta e poi il costo incrementale della raccolta attiva.
 
 ## Previsioni congelate
 

@@ -4,6 +4,8 @@
 
 [Collaudi](index.md) · [Dossier e prove ETH-06](eth06.md) · [Decisioni MEM-03](mem03-close.md) · [Riferimento ufficiale](https://github.com/LoreXaI/Revival-OS/blob/main/wiki/docs/testing/laboratorio.md)
 
+La [verifica dei 38 identificativi](evidence/eth06/resume-v2/coverage.json) conserva i verdetti della revisione 14. Tre obiettivi coperti, un esito negativo documentato, 17 in corso, 12 da iniziare e 5 bloccati. Le prove aggiuntive sulla preparazione di Samba riguardano il banco e lasciano sospesi i confronti prestazionali.
+
 ## Domande da chiudere
 
 | Obiettivo originale | Verdetto attuale | Per decidere |
@@ -20,7 +22,7 @@ A ogni lotto chiuso si aggiorna la riga interessata con esito, fonte e prossimo 
 
 ## Prossime decisioni
 
-**F0 ha la precedenza.** La [quiete H3](eth06.md#quiete-fisica-del-solo-fix-e-costo-delle-chiamate) è descrittiva. La [custodia senza GET](eth06.md#guardiano-c-su-h3-e-finestra-sotto-carico) è riuscita. La prima finestra RAM sotto carico è interrotta. Verificare [preparazione del listener e costo dei censimenti](eth06.md#come-verificare-il-rilascio-delle-risorse-di-samba) prima di una nuova misura. La [variante SATA-02](eth06.md#risveglio-attraverso-uno-stato-ata-incerto) resta separata dalla base fisica.
+**F0 ha la precedenza.** La [quiete H3](eth06.md#quiete-fisica-del-solo-fix-e-costo-delle-chiamate) è descrittiva. La [custodia senza GET](eth06.md#guardiano-c-su-h3-e-finestra-sotto-carico) è riuscita. La prima finestra RAM sotto carico è interrotta. La [negoziazione senza login](eth06.md#come-verificare-il-rilascio-delle-risorse-di-samba) riproduce i due descrittori aggiuntivi. Prima del GET restano da verificare la parità del censimento C con la shell e il margine per i campioni finali. La [variante SATA-02](eth06.md#risveglio-attraverso-uno-stato-ata-incerto) resta separata dalla base fisica.
 
 Durante [SYS-01](https://github.com/LoreXaI/Revival-OS/blob/experimental/sys-01/wiki/docs/testing/sys-01.md) restano attivi diagnosi F0, prove funzionali e di guasto, sviluppo di ETH-T0, isolamento di listener e verifica del rientro di GE1. Sono sospesi i verdetti di velocità, le prove di carico e la calibrazione Ethernet sul fondo corrente. Le previsioni, i controlli e le riserve precedenti conservano i vincoli originari.
 
@@ -55,7 +57,7 @@ Storico della revisione 4 · [Stati](evidence/eth06/scope-v1/coverage.json) · [
 
 | ID | Responsabili | Stato e prova | Prossimo riscontro |
 |---|---|---|---|
-| F0.1 | A3, B1 | Controllo dashboard concluso. [Otto GET da RAM](eth06.md#la-dashboard-spiega-la-pausa-fra-quarta-e-quinta-consegna), zero ritrasmissioni e segno misto sul tempo occupato. Conservare la coppia 05 e le derive inverse. La richiesta 5 era pendente alla quarta consegna, la 6 è stata inviata poco dopo. [CPU esterna e sorveglianza](eth06.md#dove-cercare-il-tempo-cpu-fuori-dal-worker) concordano sul GET completo, meno sui primi 4 s. | [Coppia con censimenti](eth06.md#quanto-resta-fuori-dal-worker) acquisita. [Quiete sorvegliata](eth06.md#quiete-con-le-guardie-attive) verificata. Una [conversione costante](eth06.md#le-attese-di-salute-spiegano-la-cpu-esterna) non spiega i GET. Copertura per ciclo incompleta. Controllare kernel, IRQ, softirq, reclaim, fault, writeback, CESA e cambi di contesto senza sommare di nuovo il worker. |
+| F0.1 | A3, B1 | [Quiete con dischi attivi e confronto di preparazione](eth06.md#come-verificare-il-rilascio-delle-risorse-di-samba) acquisiti. Controllo dashboard concluso. [Otto GET da RAM](eth06.md#la-dashboard-spiega-la-pausa-fra-quarta-e-quinta-consegna), zero ritrasmissioni e segno misto sul tempo occupato. Conservare la coppia 05 e le derive inverse. La richiesta 5 era pendente alla quarta consegna, la 6 è stata inviata poco dopo. [CPU esterna e sorveglianza](eth06.md#dove-cercare-il-tempo-cpu-fuori-dal-worker) concordano sul GET completo, meno sui primi 4 s. | [Coppia con censimenti](eth06.md#quanto-resta-fuori-dal-worker) acquisita. [Quiete sorvegliata](eth06.md#quiete-con-le-guardie-attive) verificata. Una [conversione costante](eth06.md#le-attese-di-salute-spiegano-la-cpu-esterna) non spiega i GET. Copertura per ciclo incompleta. Controllare kernel, IRQ, softirq, reclaim, fault, writeback, CESA e cambi di contesto senza sommare di nuovo il worker. |
 | F0.2 | A, B | Sospeso il confronto prestazionale. [Soglie MEM-03](evidence/mem03-close/v1/protocol-v1.json) invariate. | Correggere solo effetti dimostrati del banco. Sei coppie A/A valide prima del confronto fra patch. |
 
 ## F1 · LAN e TCP
@@ -74,7 +76,7 @@ L'estensione TX appartiene a F2. L'analisi di RX, NAPI e dei due percorsi simult
 | ID | Perimetro | Stato e prova | Prossimo riscontro |
 |---|---|---|---|
 | F2.SEG | A1, B | [Controprova TSO/GSO](eth06.md#controprova-fisica-su-ge0-verso-ryzen) chiusa. Deriva CPU 18,92% a domanda costante e arresto IRQ a domanda libera. Ripristino verificato. | Nessun nuovo tentativo a soglia modificata. Approfondire la distribuzione degli eventi in F2. |
-| F2.1 | Costo della sonda | Sonda v4 applicabile e reversibile su H3. Controlli host, compilazione oggetto ARM e rifiuto NETPOLL verificati. | [Clock sintetico e collegamento](eth06.md#clock-e-collegamento-della-sonda) verificati. [zImage riprodotta](eth06.md#immagine-arm). Verificare confezione e avvio. Ripetere i controlli C e Orion sulla build finale. Confrontare H3, sonda spenta e sonda accesa. Se altera le graduatorie limitare l'interpretazione. |
+| F2.1 | Costo della sonda | Sonda v4 applicabile e reversibile su H3. Controlli host, compilazione oggetto ARM e rifiuto NETPOLL verificati. | [Clock sintetico e collegamento](eth06.md#clock-e-collegamento-della-sonda) verificati. [zImage riprodotta](eth06.md#immagine-arm). [Contenitore e mappa RAM verificati offline](evidence/eth06/resume-v2/wrapper.json). Verificare avvio, moduli e rientro. Ripetere i controlli C e Orion sulla build finale. Confrontare H3, sonda spenta e sonda accesa. Se altera le graduatorie limitare l'interpretazione. |
 | F2.2 | Produzione TX | [Geometria osservata](eth06.md#perche-possono-aumentare-gli-interrupt) a livello di porta. | Contare ingresso SKB, ramo attraversato, segmenti TSO, descrittori e trame. Distinguere lavoro a monte e nel driver. |
 | F2.3 | Completamenti e IRQ | La richiesta a fine SKB interviene anche nel rilascio del buffer. Il replay host distingue le cause, incluse quelle simultanee. [54 confronti sintetici](eth06.md#quanto-cambia-se-il-lavoro-avviene-al-completamento) separano invio e recupero. Sul silicio le cause restano da attribuire. | Distinguere TX, TX_END, RX, link e combinazioni. Misurare recuperi per poll, riarmi, lock, occupazione, stop e ripresa delle code. |
 | F2.4 | DMA e memoria | [Costi unitari aperti](eth06.md#dalle-operazioni-ai-costi). | Separare map e unmap per tipo, lunghezza e allineamento, copie, linearizzazioni ed errori. Verificare la pulizia dopo errori solo offline. |

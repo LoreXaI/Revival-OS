@@ -1,0 +1,40 @@
+{
+  "attachments": {
+    "admission.json": "4e93fa01ee4ccb69ad136d03d41003318edf5e80d6bb2da9918e864455fb155c",
+    "coverage.json": "3bb54268f819d3a4b3a7cdd71ad02d9aa104ba5189ad897a6b544139dc13b422",
+    "examine.json": "3408be6a86e78241393dde0051871ceeb4bb4b306720249f1c6fbd90b468f36c",
+    "fd.json": "a9252f05eed80000c1bc0e729626c9ec816c8d4d220806672c1539955f960894",
+    "idle-review.json": "5124d1e3008f6d7a087f01ea777a6582eb8bc0de5aa8bb5872dd878dc2346b6d",
+    "idle-spinning.json": "c3d30739fde647cf40bab589f233fdfcf0bd196090d8933b68fa9534170e50ed",
+    "regression.json": "2bf45b3f5ab1fe0fbcd83fd8d0563081cf9eb448b03a166704b54c73a2cfb324",
+    "selection.json": "f439fc3992caa1bd3785d201ba282d41dd4f6f6bb8eda040a4b63be994588ddf",
+    "spans.json": "00d9428d9ca01ead468226166384141530e1914b86acbb34d48bdeac0897f28e",
+    "web-image.json": "98c6329a75b1ee8f11c046560df55e51ac91334cdd6b6248659795690863d779",
+    "web-rescue.json": "e044b29e1a11d9d0d4485ff94cd4690735fdf83681f2678113a82aa0b31b4502",
+    "wrapper.json": "f2faaca7f6903c554520b53e07e5b718e1642fa268cf7f1cea610429316a2245"
+  },
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01 run python3 -B -m eth06.observer.census.replay ../../../wiki/docs/testing/evidence/eth06.",
+    "Run observer/census/verify.sh per its README and compare regression.json. Repeat the wrapper test using the private H3 archive as described in eth06/t0/arm/image/wrapper.",
+    "Compare web-image.json with selection.json and the independent SYS-01 operational-v1 and thermal-v1 guest evidence. No physical deployment."
+  ],
+  "scope": "Single admission on H3 with functional storage fix, physical idle and two no-GET controls. Separate offline web, wrapper and census tests. No throughput decision or fit.",
+  "sources": {
+    "candidate": "e7fc907e0dbbcfcca27256e5a6f19b7016e2a3ad",
+    "cpu_tick_hz": 100,
+    "one_boot": true,
+    "parent": "38a592bcf9a2a603e1003da78fc4f098714ddd51",
+    "rehearsal": "327d39de4922295206a91253669d6edfca42e29a",
+    "review": {
+      "coverage-next": "08bd85a841e36d8fb869e215a8d42737a15d5cedb17e6027428fdfa968991b9d",
+      "finish-a1-fd": "c84de149461a21dc1b7377e9974397fb050208e71b57f3d8e837e73a39b07a02",
+      "finish-a2-image": "6001a8e55f350c0166d3d5d79f8d7233015f5e0895471287fa54ab3f4a697c2b",
+      "finish-a2-proposal": "fa983f7f5f7b8d293cb8cff56bfd3302fdd2f353ef56135d9574603307c7907c",
+      "finish-a3-idle": "6b18964b7a2d765761fb5e1533f726d59e8c83c7cab8f5f3b79d297b686e594d"
+    },
+    "storage": "e08fad155df79cfed2047ac12942c120c614b9e2",
+    "wrapper": "91c9b41f8620eade6b5d429bb529197ba832b435"
+  },
+  "topic": "eth06",
+  "version": "resume-v2"
+}

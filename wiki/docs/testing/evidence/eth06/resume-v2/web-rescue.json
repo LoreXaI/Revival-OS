@@ -1,0 +1,128 @@
+{
+  "cpu": "arm926",
+  "directions": {
+    "forward": {
+      "elapsed_s": 210.73,
+      "hashes": {
+        "SHA256SUMS": "a560ba9f1b92573809bf22754af013b995789b1eea205bdb733b75928aebdb13",
+        "console.log": "ea1cac406d2f04b70b2826570c1230c6d2ffb423de5b036fcba1f5c5e5f882a7",
+        "inputs.sha256": "908825704013d9771c3e72b292699001d99b3cf174a52c8f094a9e9cc1acfadc",
+        "verdict.log": "8423a7aa1b61eb8dec122590e3bde87314c2322558fab7a8a4408a288f7e360d"
+      },
+      "markers": {
+        "Linux version 6.12.119": 3,
+        "PASS p1 readback, p2 contents and both GPT windows": 2,
+        "PASS verified system image staged in RAM": 2,
+        "RESCUE_STATUS_0": 30,
+        "REVIVAL_IMAGES 6.12.119 1b1053470dc0840a6e3404025bbb247bb4bdf6d9ff324f56372f4bdc36578728 f84e7320300dc3f706383d9da3c0f14327514caa1ff747437447821bc6e63794": 4,
+        "REVIVAL_SAMBA_FORMATS 2 2": 2,
+        "RSA signature failed": 1,
+        "USB partition is in use": 2
+      },
+      "peak_sampled_kib": 1724528,
+      "source": "f84e7320300dc3f706383d9da3c0f14327514caa1ff747437447821bc6e63794",
+      "steps": {
+        "install": {
+          "foreign_rsa_denied": 0,
+          "image_pairs": 1,
+          "mounted_denied": 1,
+          "readbacks": 1,
+          "samba_formats": 0,
+          "shell_ok": 10
+        },
+        "prepare": {
+          "foreign_rsa_denied": 1,
+          "image_pairs": 2,
+          "mounted_denied": 0,
+          "readbacks": 0,
+          "samba_formats": 2,
+          "shell_ok": 11
+        },
+        "rollback": {
+          "foreign_rsa_denied": 0,
+          "image_pairs": 1,
+          "mounted_denied": 1,
+          "readbacks": 1,
+          "samba_formats": 0,
+          "shell_ok": 9
+        }
+      },
+      "target": "1b1053470dc0840a6e3404025bbb247bb4bdf6d9ff324f56372f4bdc36578728",
+      "verified_sha256": "58ff9c764096849039affc048faf280cd54a6af1a683ffae19c4eb3e43fc4dad"
+    },
+    "reverse": {
+      "elapsed_s": 209.35,
+      "hashes": {
+        "SHA256SUMS": "8bd8761d8fd127ef548ddd366ed207006302b3ef44676b05795ef4a3adb59899",
+        "console.log": "aa9a393eaab89d8ea564bba1f7ab140fe7a875ff630b497bdf5f505cd138409e",
+        "inputs.sha256": "880dc9f99e38b05723894c8ed3089dea4ccaa87aa9d01ae4697a1e96f1860e25",
+        "verdict.log": "8423a7aa1b61eb8dec122590e3bde87314c2322558fab7a8a4408a288f7e360d"
+      },
+      "markers": {
+        "Linux version 6.12.119": 3,
+        "PASS p1 readback, p2 contents and both GPT windows": 2,
+        "PASS verified system image staged in RAM": 2,
+        "RESCUE_STATUS_0": 30,
+        "REVIVAL_IMAGES 6.12.119 f84e7320300dc3f706383d9da3c0f14327514caa1ff747437447821bc6e63794 1b1053470dc0840a6e3404025bbb247bb4bdf6d9ff324f56372f4bdc36578728": 4,
+        "REVIVAL_SAMBA_FORMATS 2 2": 2,
+        "RSA signature failed": 1,
+        "USB partition is in use": 2
+      },
+      "peak_sampled_kib": 1724616,
+      "source": "1b1053470dc0840a6e3404025bbb247bb4bdf6d9ff324f56372f4bdc36578728",
+      "steps": {
+        "install": {
+          "foreign_rsa_denied": 0,
+          "image_pairs": 1,
+          "mounted_denied": 1,
+          "readbacks": 1,
+          "samba_formats": 0,
+          "shell_ok": 10
+        },
+        "prepare": {
+          "foreign_rsa_denied": 1,
+          "image_pairs": 2,
+          "mounted_denied": 0,
+          "readbacks": 0,
+          "samba_formats": 2,
+          "shell_ok": 11
+        },
+        "rollback": {
+          "foreign_rsa_denied": 0,
+          "image_pairs": 1,
+          "mounted_denied": 1,
+          "readbacks": 1,
+          "samba_formats": 0,
+          "shell_ok": 9
+        }
+      },
+      "target": "f84e7320300dc3f706383d9da3c0f14327514caa1ff747437447821bc6e63794",
+      "verified_sha256": "dbd92be1da84846de04d7eb976f58f17b28637603b2e342c4f946b05df9a3018"
+    }
+  },
+  "guest_only": true,
+  "inputs_sha256": {
+    "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+    "image_manifest": "98c6329a75b1ee8f11c046560df55e51ac91334cdd6b6248659795690863d779",
+    "qemu_system_arm": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+    "recipe_manifest": "10fe83c202c08e0422119c260e06c1d66c38c4a96742ef5fe0dd5fb807fe35bc",
+    "runner_forward": "1c802a766139d7f5696a97a062f10d60aaa42c8a93f60a80e16cd09d1611c4ca",
+    "runner_reverse": "246d0dbcd114d9e220a075196032b5b341ae97d1fa531611edf74b4e914c5036",
+    "source_wrapper": "a692ff05fdfa65681283458f251f75c65e776fbc9bc2352a28c827a5686c110f"
+  },
+  "kernel": "6.12.119",
+  "machine": "versatilepb",
+  "nic": "none",
+  "production_authorized": false,
+  "root_bytes": 134217728,
+  "schema": "sys01-web-rescue-v1",
+  "temporary_keys": true,
+  "tools_sha256": {
+    "rescue-r4.patch": "db59ed217513b32356c3adfcfdfcd911000fce9e04658870bff26339b3d4fda7",
+    "rescue-r4.py": "48421c6dc45c928bdb32287a79b1c687d1e6f6ea5947a44caeb746ddfb510ef2",
+    "test-usb-release-rescue-qemu.py": "3477c020b3a375076084041d998a6aa62b3d3459d37197938dbb914093a450ed",
+    "usb-release-rescue.arm": "ebf4db61980b68f8601762d7306e0ff69ef99c2ad8f1a40aa5f860037a06c758",
+    "verdict.log": "8423a7aa1b61eb8dec122590e3bde87314c2322558fab7a8a4408a288f7e360d",
+    "zImage": "4e87cb81859f48581c16f26da2f5654c82ee847c09e88e6bcf1d925ff9617f2d"
+  }
+}
