@@ -1,0 +1,27 @@
+{
+  "attachments": {
+    "accounts.txt": "68b114339707eec271ce34d8b655e9158164880ddcd8462ceaf4844a05c1f2a3",
+    "acl-pins.txt": "406d34501390d5d5dd7298e22b874836e5e274f012e83f2d3b07f1a08155f7b5",
+    "acl.txt": "cf0d825885ede039c1c02c6abf20ab0da6a5abd0b8aae174eacf2771163815ea",
+    "pins.txt": "507d1f695581959bf389665b6a36043c503a84e64878b9286433bd613d7f8be9",
+    "report.txt": "fadfb51d22078992660b882d2b1983145581d277f3221c5013fb92a0bf4e35ff",
+    "result.json": "8ee9980e61b01042181568b549002d8930b544b2cb5e9e7b3d74fd34652936cb"
+  },
+  "fit_allowed": false,
+  "promotion": false,
+  "reproduce": [
+    "tools/kirkwood-sim/qk01/identity/README.md",
+    "python3 -B identity/smb/check_overlap.py \"$D/result.json\" identity/smb/overlap2.py"
+  ],
+  "scope": "Synthetic ARM926 VFS, synthetic Samba r4. Account comparison with fixture groups at two revisions. No production data or live NFS.",
+  "sources": {
+    "candidate": "8caabe228351774008f58f93c66f67821f08e9f4",
+    "code": "e1991c2b755e23c20957db3d1ef7e5e7535a2a8f",
+    "excluded_dac_sha256": "808cead56b058ed6324315a6c0411be9c9dc6bfdfddeee8a01d56812831f8514",
+    "excluded_smb_log_sha256": "c5c9de7278a8e542c3b64264c49f0cf2ff7ea7bd0e5c8482f940091f0a632030",
+    "h3_config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+    "stable": "15850a19714bd41dd13674e608ebdb58d1ec97c7"
+  },
+  "topic": "identity",
+  "version": "v1"
+}

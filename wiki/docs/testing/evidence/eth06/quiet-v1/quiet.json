@@ -1,0 +1,84 @@
+{
+  "cleanup_verified": true,
+  "fit_allowed": false,
+  "guard_coverage": {
+    "health": {
+      "max_reply_gap_ns": 6139296376,
+      "outstanding_overlap_ns": 2458062633,
+      "post_sample": true,
+      "samples": 9,
+      "silence_limit_ns": 9000000000,
+      "tail_ns": 0
+    },
+    "irq": {
+      "max_reply_gap_ns": 1037888100,
+      "outstanding_overlap_ns": 219592967,
+      "post_sample": true,
+      "samples": 34,
+      "silence_limit_ns": 3000000000,
+      "tail_ns": 0
+    }
+  },
+  "passive_opens_delta": 0,
+  "postflight_verified": true,
+  "quiet": {
+    "interval_lower_ns": 7994005465,
+    "interval_upper_ns": 8000438575,
+    "observer_cpu_ns": 1964165,
+    "separate": {
+      "health": {
+        "fields": [
+          0,
+          0,
+          81,
+          75
+        ],
+        "own_ticks": 0,
+        "waited_ticks": 156
+      },
+      "irq": {
+        "fields": [
+          0,
+          1,
+          5,
+          3
+        ],
+        "own_ticks": 1,
+        "waited_ticks": 8
+      },
+      "observer": {
+        "fields": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "own_ticks": 0,
+        "waited_ticks": 0
+      }
+    },
+    "system_ticks": [
+      56,
+      0,
+      241,
+      500,
+      0,
+      0,
+      3,
+      0
+    ],
+    "task_creations": 528
+  },
+  "relative_sampling_s": [
+    0,
+    1,
+    9,
+    12
+  ],
+  "schema": "eth06-f0-quiet-v2",
+  "scope": "stock idle private listener, native guards, no GET and no dashboard",
+  "source_manifest_sha256": "052a7808916ca45231df30f011e7c44b221f1e5c886aa005fcdc0a181764a6f9",
+  "system_ticks_hz": 100,
+  "transport_eligible": false,
+  "verified_files": 22
+}

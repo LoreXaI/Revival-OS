@@ -1,0 +1,32 @@
+{
+  "guest_input_sha256": [
+    "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+    "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+    "a2a563edeb3c2a6356f078b2e11ff3ccf03872b21f7cae8e9a419b11f0ea1e71",
+    "6dcfb93226fb5b0632e35c5fed2ffeacf2bf4fad33f018e8ea16db2694fc8788",
+    "f38f2ec1c77a415f77b36144b0bc3e9dad5ecf5b95c9d6af3fc12cc84f0ef6ab",
+    "356c4c51619b7c0aa8acb26d9ac9b413fc95a3e44463148f2c61b34b367d36b3",
+    "7472f2df389a33c90fc3716564471d3a951689906d79363450735777431ac48c"
+  ],
+  "guest_log_sha256": "db51cb2e076271a7ba16e65c18d01226ed37b3a631125a96b83a7da1db7a46e7",
+  "launcher_sha256": "ed372a78487c43d44355f4b2cfa5df0b5034b5e4a5facbe726bb848a69fe69fa",
+  "management_same_tcp_exchanges": 15,
+  "manifest_sha256": "2e9d8ef724b741904dec3066465fe160da5bf0f4534a76292f29682aabbf8ed2",
+  "markers": [
+    "FAULT_COORDINATOR_LOST_LEASE_EXPIRED",
+    "FAULT_VERIFIED_DOWN_RETURN_OK",
+    "FAULT_WATCHDOG_LOST_REVERSE_DOWN",
+    "FAULT_VERIFIED_DOWN_RETURN_OK",
+    "FAULT_LAST_FD_VETH_PEER_GONE",
+    "FAULT_MANAGEMENT_CONTINUITY_OK",
+    "ETH06_GE1_FAULT_EXIT=0"
+  ],
+  "open": [
+    "physical Marvell return on namespace destruction",
+    "unexpected reboot with peer connected",
+    "management IP and multicast paths with production services"
+  ],
+  "schema": "eth06-f4-veth-fault-v1",
+  "scope": "ARM926 VersatilePB QEMU with no external NIC or disks",
+  "source_sha256": "7bbf3ec39c35de183c5374d85814113e95e71fb3cac94042766e73d14b38495c"
+}

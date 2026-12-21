@@ -1,0 +1,18 @@
+DAC shared_read common 1 0
+DAC shared_read common_plus_users 1 0
+DAC shared_read distinct_plus_users 0 0
+DAC shared_read common_uid_only 0 0
+DAC shared_owner common 1 1
+DAC shared_owner common_plus_users 1 1
+DAC shared_owner distinct_plus_users 0 0
+DAC shared_owner common_uid_only 1 1
+DAC users_rw common 0 0
+DAC users_rw common_plus_users 1 1
+DAC users_rw distinct_plus_users 1 1
+DAC users_rw common_uid_only 1 1
+DAC separate_read common 0 0
+DAC separate_read common_plus_users 0 0
+DAC separate_read distinct_plus_users 1 0
+DAC separate_read common_uid_only 0 0
+DAC_CLEAN
+DAC_EXIT=0

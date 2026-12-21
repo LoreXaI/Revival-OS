@@ -1,0 +1,123 @@
+{
+  "base_verified": true,
+  "client": "1.17.0",
+  "closed": true,
+  "driver": "8139cp",
+  "fit_allowed": false,
+  "id": "QK-SMB-overlap",
+  "images": {
+    "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+    "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+    "kernel": "2c0e1ba396acbaff5b01d05bbde7bfcb185c194026034667d1f4860631116819",
+    "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+    "root": "65c00ffdad2cb00efa58563571c1eae24d9935d3dbcceafa3640c78368f345fc"
+  },
+  "qk_inputs": "1b4f55409014adafe4b27f68c3a64da8ad846d8dbc8ce88cc1f73d9d5aa7e3e6",
+  "released": true,
+  "runner": "d70e13ae98d522dc1f40a0bca905e956c616d21163eb0085c00fb2e422d66d04",
+  "samba": "4.22.11",
+  "scenario": {
+    "network": "local",
+    "seed": 17,
+    "services": [],
+    "storage": {
+      "check": false,
+      "direct_mib": 1,
+      "geometry": "raid1",
+      "member_mib": 128,
+      "member_mib_s": 64,
+      "probe": false
+    }
+  },
+  "service": {
+    "authenticated_uid": 1000,
+    "cases": [
+      {
+        "contents_sha256": "1e615165a014e7e3af8182ae4a8e51e4c5ef33784b93b1e028a5ca331240ceae",
+        "operation": "create",
+        "share": "parentwrite",
+        "status": "verified"
+      },
+      {
+        "contents_sha256": "1e615165a014e7e3af8182ae4a8e51e4c5ef33784b93b1e028a5ca331240ceae",
+        "operation": "get",
+        "share": "childread",
+        "status": "verified"
+      },
+      {
+        "operation": "update",
+        "share": "childread",
+        "status": "STATUS_ACCESS_DENIED"
+      },
+      {
+        "contents_sha256": "9024f4e320573a9a03fe64913718539c712f1ab7ab3887620e8fbfd1fb04b195",
+        "operation": "update",
+        "share": "parentwrite",
+        "status": "verified"
+      },
+      {
+        "contents_sha256": "9024f4e320573a9a03fe64913718539c712f1ab7ab3887620e8fbfd1fb04b195",
+        "operation": "get",
+        "share": "childread",
+        "status": "verified"
+      },
+      {
+        "contents_sha256": "9024f4e320573a9a03fe64913718539c712f1ab7ab3887620e8fbfd1fb04b195",
+        "operation": "get",
+        "share": "parentread",
+        "status": "verified"
+      },
+      {
+        "operation": "update",
+        "share": "parentread",
+        "status": "STATUS_ACCESS_DENIED"
+      },
+      {
+        "contents_sha256": "30389a82df9b5d67bfd968d1eea29644073c26244c767e3cf96f6715ce97b3d0",
+        "operation": "update",
+        "share": "childwrite",
+        "status": "verified"
+      },
+      {
+        "contents_sha256": "30389a82df9b5d67bfd968d1eea29644073c26244c767e3cf96f6715ce97b3d0",
+        "operation": "get",
+        "share": "parentread",
+        "status": "verified"
+      },
+      {
+        "contents_sha256": "30389a82df9b5d67bfd968d1eea29644073c26244c767e3cf96f6715ce97b3d0",
+        "operation": "get",
+        "share": "parentwrite",
+        "status": "verified"
+      },
+      {
+        "operation": "get",
+        "share": "data",
+        "status": "STATUS_ACCESS_DENIED"
+      },
+      {
+        "contents_sha256": "30389a82df9b5d67bfd968d1eea29644073c26244c767e3cf96f6715ce97b3d0",
+        "operation": "get",
+        "share": "childwrite",
+        "status": "verified"
+      }
+    ],
+    "dialect": "SMB3.1.1",
+    "directory_mode": "0700",
+    "encrypted": true,
+    "file_gid": 37,
+    "file_mode": "0600",
+    "file_uid": 37,
+    "hashes": {
+      "effective_config": "f6b389bed3e01c4b82a104cf9b54ce02332e60556ce6d0b06b6b96e8d63425d8",
+      "gnutls": "83c6166584db7907eebea947e21a49133e4d258ab607a4634384212b653fb0b2",
+      "smbd": "ae67674c9ad714cfd8704a3001b0d34bca473640d8baebaee038d3edf570f37a"
+    },
+    "profile_sha256": "f741b1103ca3ccc0fe9854d51db32e4c147842c5a4b83df6069cc6c9fec8e7ad",
+    "restored": true,
+    "same_inode": true,
+    "signing_required": true,
+    "synthetic_template": true
+  },
+  "source_kind": "emulated"
+}

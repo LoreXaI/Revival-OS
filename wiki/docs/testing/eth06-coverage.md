@@ -20,21 +20,26 @@ A ogni lotto chiuso si aggiorna la riga interessata con esito, fonte e prossimo 
 
 ## Prossime decisioni
 
+La revisione 9 copre 38 obiettivi e 88 riferimenti verificati. Tre sono coperti, uno ha esito negativo documentato, 17 sono in corso, 12 in attesa e cinque bloccati. HTTPS passa da bloccato a in corso per il solo GET statico. La [verifica delle identità](identity.md) ha un percorso separato.
+
+[coverage.json](evidence/eth06/scope-v4/coverage.json) · [manifest.json](evidence/eth06/scope-v4/manifest.json) · [SHA256SUMS.txt](evidence/eth06/scope-v4/SHA256SUMS.txt)
+
 La [revisione 7](evidence/eth06/scope-v3/coverage.json) copre 38 obiettivi e 76 riferimenti verificati. Tre obiettivi sono coperti nel perimetro misurato (F1.1, F1.3, F3.1), uno ha un esito negativo documentato (F2.SEG), 16 sono in corso, 12 in attesa e sei bloccati (F3.2b, F3.3, F3.6, F3.8b, F3.9 e F4.1). F3.1 riutilizza le prove F1. Rispetto alla revisione 4 sono emersi tre impedimenti per il controllo HTTPS, l'isolamento delle letture NFS e lo stato dei dischi. [Provenienza](evidence/eth06/scope-v3/manifest.json) · [Impronte](evidence/eth06/scope-v3/SHA256SUMS.txt)
 
 La verifica passiva successiva alla [revisione 6](evidence/eth06/scope-v2/coverage.json) conferma che la condivisione SMB alla radice del volume forza la stessa identità usata da NFS. I soli permessi dei file non separano i lettori. Nessun accesso di prova al volume. [Provenienza della revisione 6](evidence/eth06/scope-v2/manifest.json) · [Impronte](evidence/eth06/scope-v2/SHA256SUMS.txt)
 
 Storico della revisione 4 · [Stati](evidence/eth06/scope-v1/coverage.json) · [Provenienza](evidence/eth06/scope-v1/manifest.json) · [Impronte](evidence/eth06/scope-v1/SHA256SUMS.txt)
 
-1. **Samba e servizi.** Isolare il costo dei processi brevi e delle guardie in finestre di quiete e di trasferimento con ordine invertito. Avviare il confronto fra patch solo dopo sei coppie stock ripetibili. In parallelo preparare le letture NFS, HTTP e HTTPS su dati sintetici, distinguendo RAM, cache dei file e attività dei dischi.
-2. **Driver e simulatore.** Qualificare ETH-T0 offline prima di un turno fisico. Su GE0 confrontare uno e due flussi sia a parità di banda per socket sia a parità di banda totale. In QK-TCP variare solo la finestra annunciata e verificare se si sposta il taglio a 65.535 B. Riservare nuovi dati alla verifica dei costi CPU e IRQ.
-3. **GE1 e candidata.** Verificare prima l'isolamento e il ritorno alla configurazione iniziale. La seconda porta può restare scollegata durante le prove indipendenti. Ogni modifica candidata richiede un beneficio misurato e regressioni superate nel proprio dominio.
+1. **Samba.** Ripetere quiete e trasferimento con ordine invertito. Allineare lo stato dei dischi e le richieste di salute ai bordi prima di confrontare le sei coppie stock. Mantenere sospesi direct e socket.
+2. **Protocolli e storage.** Separare le prove funzionali da p1 dal confronto a pari domanda in RAM. Riprendere NFS solo con radice di laboratorio isolata, senza modificare le condivisioni di servizio.
+3. **Driver e simulatore.** Confrontare il costo della sonda spenta e accesa su una build completa, cambiare fase di campionamento e conservare nuovi dati per la previsione CPU e IRQ. Verificare nel guest il momento in cui il mittente recepisce l'ACK.
+4. **GE1.** Prima del cavo qualificare il ritorno sicuro della porta reale e il riavvio inatteso. Ogni modifica candidata richiede beneficio e regressioni nel proprio dominio.
 
 ## F0 · Riferimento Samba
 
 | ID | Responsabili | Stato e prova | Prossimo riscontro |
 |---|---|---|---|
-| F0.1 | A3, B1 | Controllo dashboard concluso. [Otto GET da RAM](eth06.md#la-dashboard-spiega-la-pausa-fra-quarta-e-quinta-consegna), zero ritrasmissioni e segno misto sul tempo occupato. Conservare la coppia 05 e le derive inverse. La richiesta 5 era pendente alla quarta consegna, la 6 è stata inviata poco dopo. [CPU esterna e sorveglianza](eth06.md#dove-cercare-il-tempo-cpu-fuori-dal-worker) concordano sul GET completo, meno sui primi 4 s. | [Coppia con censimenti](eth06.md#quanto-resta-fuori-dal-worker) acquisita. Separare processi brevi e lavoro delle guardie. Controllare kernel, IRQ, softirq, reclaim, fault, writeback, CESA e cambi di contesto senza sommare di nuovo il worker. |
+| F0.1 | A3, B1 | Controllo dashboard concluso. [Otto GET da RAM](eth06.md#la-dashboard-spiega-la-pausa-fra-quarta-e-quinta-consegna), zero ritrasmissioni e segno misto sul tempo occupato. Conservare la coppia 05 e le derive inverse. La richiesta 5 era pendente alla quarta consegna, la 6 è stata inviata poco dopo. [CPU esterna e sorveglianza](eth06.md#dove-cercare-il-tempo-cpu-fuori-dal-worker) concordano sul GET completo, meno sui primi 4 s. | [Coppia con censimenti](eth06.md#quanto-resta-fuori-dal-worker) acquisita. [Quiete sorvegliata](eth06.md#quiete-con-le-guardie-attive) verificata, copertura per ciclo incompleta. Controllare kernel, IRQ, softirq, reclaim, fault, writeback, CESA e cambi di contesto senza sommare di nuovo il worker. |
 | F0.2 | A, B | Sospeso il confronto prestazionale. [Soglie MEM-03](evidence/mem03-close/v1/protocol-v1.json) invariate. | Correggere solo effetti dimostrati del banco. Sei coppie A/A valide prima del confronto fra patch. |
 
 ## F1 · LAN e TCP
@@ -53,7 +58,7 @@ L'estensione TX appartiene a F2. L'analisi di RX, NAPI e dei due percorsi simult
 | ID | Perimetro | Stato e prova | Prossimo riscontro |
 |---|---|---|---|
 | F2.SEG | A1, B | [Controprova TSO/GSO](eth06.md#controprova-fisica-su-ge0-verso-ryzen) chiusa. Deriva CPU 18,92% a domanda costante e arresto IRQ a domanda libera. Ripristino verificato. | Nessun nuovo tentativo a soglia modificata. Approfondire la distribuzione degli eventi in F2. |
-| F2.1 | Costo della sonda | Sonda v4 applicabile e reversibile su H3. Controlli host, compilazione oggetto ARM e rifiuto NETPOLL verificati. | Verificare clock, wrap, campioni persi, collegamento kernel e QEMU. Ripetere i controlli C e Orion sulla build finale. Confrontare H3, sonda spenta e sonda accesa. Se altera le graduatorie limitare l'interpretazione. |
+| F2.1 | Costo della sonda | Sonda v4 applicabile e reversibile su H3. Controlli host, compilazione oggetto ARM e rifiuto NETPOLL verificati. | [Clock sintetico e collegamento](eth06.md#clock-e-collegamento-della-sonda) verificati. Verificare immagine e avvio. Ripetere i controlli C e Orion sulla build finale. Confrontare H3, sonda spenta e sonda accesa. Se altera le graduatorie limitare l'interpretazione. |
 | F2.2 | Produzione TX | [Geometria osservata](eth06.md#perche-possono-aumentare-gli-interrupt) a livello di porta. | Contare ingresso SKB, ramo attraversato, segmenti TSO, descrittori e trame. Distinguere lavoro a monte e nel driver. |
 | F2.3 | Completamenti e IRQ | La richiesta a fine SKB interviene anche nel rilascio del buffer. Il replay host distingue le cause, incluse quelle simultanee. [54 confronti sintetici](eth06.md#quanto-cambia-se-il-lavoro-avviene-al-completamento) separano invio e recupero. Sul silicio le cause restano da attribuire. | Distinguere TX, TX_END, RX, link e combinazioni. Misurare recuperi per poll, riarmi, lock, occupazione, stop e ripresa delle code. |
 | F2.4 | DMA e memoria | [Costi unitari aperti](eth06.md#dalle-operazioni-ai-costi). | Separare map e unmap per tipo, lunghezza e allineamento, copie, linearizzazioni ed errori. Verificare la pulizia dopo errori solo offline. |
@@ -68,15 +73,15 @@ B1 e B2 qualificano i percorsi disponibili. B3 segue integrità, salute, manuten
 |---|---|---|---|
 | F3.1 | TCP sintetico | Riferimenti a uno e due flussi acquisiti in F1. | Riutilizzare le stesse finestre per confrontare i protocolli a pari domanda. |
 | F3.2a | HTTP | Nessun listener in chiaro attestato nel profilo osservato. | GET e PUT se disponibili, isolando solo dati sintetici. |
-| F3.2b | HTTPS | Configurazione TLS e mTLS rilevata. Il controllo delle prove RAM non copre il GET statico su p1. Nessuna negoziazione eseguita. | GET e PUT se disponibili. Registrare TLS e cifrario effettivi, incluso ChaCha20 dove supportato. |
-| F3.3 | NFS | Servizio in lettura e scrittura. Mount NFSv3 TCP sotto autofs identificato. Piano sintetico pronto offline. Prova sospesa per standby e isolamento incompleto fra servizi con identità condivisa. | Lettura e scrittura isolate, ritmo controllato e libero, poi concorrenza. |
+| F3.2b | HTTPS | [GET statico da p1](eth06.md#https-statico-da-usb) riuscito con TLS 1.3. Prestazioni e mTLS aperti. | GET e PUT se disponibili. Registrare TLS e cifrario effettivi, incluso ChaCha20 dove supportato. |
+| F3.3 | NFS | Servizio in lettura e scrittura. Mount NFSv3 TCP sotto autofs identificato. Piano sintetico pronto offline. Prova sospesa per isolamento incompleto della radice. | Lettura e scrittura isolate, ritmo controllato e libero, poi concorrenza. |
 | F3.4 | SMB cifrato | GET diagnostico disponibile. | GET e PUT, firma, provider e continuità del socket. Separare diagnosi e prestazione a sonde spente. |
 | F3.5 | SMB senza cifratura | Condizionato all'isolamento. | Solo dati sintetici e listener separato consentito. Conservare la protezione del servizio ordinario. |
 | F3.6 | SFTP | [Precedenti RC25](performance.md) su profili distinti. | Bloccato. Servizio dati assente nel profilo osservato. Verificare un ambiente isolato distinto dalla gestione SSH. |
 | F3.7 | DLNA | Demone atteso assente nel profilo osservato. | Riproduzione, pause e interazione con copie verificate. |
 | F3.8a | rTorrent | [Precedenti di recheck e hashing](performance.md). | Peer locali controllati, distinguere connessioni, trasferimenti, hash e recheck. |
 | F3.8b | aMule | Bloccato. Demone assente nel profilo osservato. | Peer locali controllati, misurare hashing, trasferimenti e impatto sugli altri servizi. |
-| F3.9 | Storage | Prime misure TCP e SMB in RAM. Due file sintetici da 96 MiB verificati offline. Dischi in standby e attributi SMART correnti assenti. Nessuna creazione su RAID1. | Confrontare RAM e RAID1 inattivo con settori MD e membri, distinguendo accettazione, persistenza e drenaggio. |
+| F3.9 | Storage | Prime misure TCP e SMB in RAM. Due file sintetici da 96 MiB verificati offline. Dischi tornati attivi spontaneamente. Resta il problema di isolamento. Nessuna creazione su RAID1. | Confrontare RAM e RAID1 inattivo con settori MD e membri, distinguendo accettazione, persistenza e drenaggio. |
 | F3.10 | Manutenzione | Aperto. | Ripetere solo i casi discriminanti durante un check sano programmato o concordato. Niente ricostruzioni forzate. |
 
 ### Decisioni separate per Samba
@@ -96,7 +101,7 @@ Per ciascuna variante controllare integrità, più client, fork, annullamento, r
 
 | ID | Responsabili | Stato e prova | Prossimo riscontro |
 |---|---|---|---|
-| F4.1 | B2, B3 | GE1 scollegata, i3 sulla LAN, gestione su GE0. Sette listener su indirizzo generico e isolamento insufficiente su H3. [Prova VETH nel secondo guest](eth06.md#seconda-porta-e-isolamento-dei-servizi) superata con NIC assente. Mancano ancora gestione, perdita del controllo e riavvio. | Verificare identità fisica, isolamento dei servizi, profilo locale temporaneo i3 e ritorno indipendente da SSH prima del cavo. A fine turno ripristinare LAN, profilo i3, GE1 e listener. |
+| F4.1 | B2, B3 | GE1 scollegata, i3 sulla LAN, gestione su GE0. Sette listener su indirizzo generico e isolamento insufficiente su H3. [Prova VETH nel secondo guest](eth06.md#seconda-porta-e-isolamento-dei-servizi) superata con NIC assente. Guasti del controllo verificati sul peer virtuale. Restano aperti gestione reale e riavvio. | Verificare identità fisica, isolamento dei servizi, profilo locale temporaneo i3 e ritorno indipendente da SSH prima del cavo. A fine turno ripristinare LAN, profilo i3, GE1 e listener. |
 | F4.2 | B, B2 | In attesa dell'isolamento e dell'operatore. | Quiete, entrambe le porte isolate, TX/TX, RX/RX, TX/RX, RX/TX e ordine di partenza invertito. |
 | F4.3 | A2, B1, B2 | Capacità e qualità del servizio aperte. | Offerta uguale per porta, stesso totale e domanda libera. Scambiare ruoli SMB o DLNA e NFS o HTTP, misurare sovrapposizione, starvation e recupero. |
 
@@ -104,7 +109,7 @@ Per ciascuna variante controllare integrità, più client, fork, annullamento, r
 
 | ID | Responsabili | Stato e prova | Prossimo riscontro |
 |---|---|---|---|
-| F5.1 | A1, A2 | [Due porte e geometrie](eth06.md#previsioni-congelate) simulate. QK-TCP separa i meccanismi dello stack. Simulati anche i costi per descrittore in NAPI. | Collegare produzione, ACK, code, memoria, TSO, DMA e NAPI dove le osservazioni sono identificabili. |
+| F5.1 | A1, A2 | [Due porte e geometrie](eth06.md#previsioni-congelate) simulate. [W04](eth06.md#quanto-credito-resta-dopo-due-gruppi-di-segmenti) prevede il primo taglio in quattro nuove connessioni guest. Simulati anche i costi per descrittore in NAPI. | Collegare produzione, ACK, code, memoria, TSO, DMA e NAPI dove le osservazioni sono identificabili. |
 | F5.2 | A2, A3, B | Calibrazione aperta. [Previsioni GE0](eth06.md#riserva-predittiva-ge0) fissate prima dei dati. [Riserva consumata](eth06.md#verifica-della-previsione), stesso avvio, nessuna taratura. | Una sola valutazione per sessione. Misurare dispersione, errore assoluto e relativo, copertura e ordine. Riserva separata ETH06-F4-R fra porte. Dichiarare la dipendenza se si condivide l'avvio. |
 | F5.3 | A, A2 | Nessun nuovo coefficiente adottato. | Confrontare errori e inversioni SIM-05. Portare a SIM-07 le ipotesi discriminanti con provenienza, controlli, vecchi profili e limiti. |
 

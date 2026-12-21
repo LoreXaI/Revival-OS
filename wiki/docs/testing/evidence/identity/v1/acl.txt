@@ -1,0 +1,48 @@
+ACL base common parent 0 0
+ACL base common child 0 0
+ACL base common_plus parent 0 0
+ACL base common_plus child 0 0
+ACL base lab parent 0 0
+ACL base lab child 0 0
+ACL service common parent 1 1
+ACL service common child 1 1
+ACL service common_plus parent 1 1
+ACL service common_plus child 1 1
+ACL service lab parent 0 0
+ACL service lab child 0 0
+ACL mask common parent 1 0
+ACL mask common child 1 0
+ACL mask common_plus parent 1 0
+ACL mask common_plus child 1 0
+ACL mask lab parent 0 0
+ACL mask lab child 0 0
+ACL distinct common parent 0 0
+ACL distinct common child 0 0
+ACL distinct common_plus parent 0 0
+ACL distinct common_plus child 0 0
+ACL distinct lab parent 1 0
+ACL distinct lab child 1 0
+ACL unchanged common parent 0 0
+ACL unchanged common child 0 0
+ACL unchanged common_plus parent 0 0
+ACL unchanged common_plus child 0 0
+ACL unchanged lab parent 1 0
+ACL unchanged lab child 1 0
+ACL inherited common parent 1 0
+ACL inherited common child 1 0
+ACL inherited common_plus parent 1 0
+ACL inherited common_plus child 1 0
+ACL inherited lab parent 0 0
+ACL inherited lab child 0 0
+ACL group common parent 1 1
+ACL group common child 1 1
+ACL group common_plus parent 1 1
+ACL group common_plus child 1 1
+ACL group lab parent 1 1
+ACL group lab child 1 1
+ACL_LOCK common_plus conflict
+ACL_LOCK lab conflict
+ACL_LOCK common_plus acquired
+ACL_LOCK lab acquired
+ACL_CLEAN
+ACL_EXIT=0

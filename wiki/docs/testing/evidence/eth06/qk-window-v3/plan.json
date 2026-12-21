@@ -1,0 +1,76 @@
+{
+  "base_runner_sha256": "c94e50012f69bb4fbb82b87b7bbb8dee5f0b6006175c03604e2487e21c34a0c2",
+  "cap_B": 8388608,
+  "criterion": "All four arms must have >=8 of 9 complete READs 2..10 with the predicted first interior short end and space after that frame; else mixed. Keep first full READ separate. Abort on validation failure. One attempt per arm. No fit or transfer to hardware.",
+  "exclusions": "Keep failures separate. No usable verdict for wrong SYN/ACK, timing assumptions violated by concurrency, missing integrity or discontinuities. No physical timing, fit or extrapolation.",
+  "expected_syn": {
+    "interpretation": "SYN always raw; no scaling on later ACKs unless negotiated on both SYNs. Expect fixed unscaled advertisement after filter. Verify every ACK, effective MSS using observed full segments.",
+    "peer_mss": 1460,
+    "scale": null,
+    "server_mss": 1448,
+    "timestamp": false
+  },
+  "fit_allowed": false,
+  "mtu": 1488,
+  "order": "13 below, 13 above, 15 above, 15 below. Offset is 128 bytes relative to odd multiples of the MSS.",
+  "parent_plan_sha256": "1cbd7a3c0c855c7dfbf3cabcbb17bc04c8bd3501fea167957f94e7d3bc0e6ec6",
+  "primary": "K=floor(W/(2*MSS)), R=W-2*K*MSS, MSS=1448. Model the initial credit remaining after two groups. If R<MSS, hypothesize cumulative ACK at 2*K*MSS before sending more data. Otherwise assume no advance yet and allow a short tail. Score both the end and residual space using last visible ACK, which need not have been processed. No cut is a miss. Alternative policies: always advance, never advance. No independence across reads.",
+  "receiver": "Slirp, restricted usernet loopback",
+  "requests_B": [
+    122880,
+    122944,
+    120032,
+    120048,
+    120064,
+    120064,
+    120048,
+    120032,
+    122944,
+    122880,
+    4096
+  ],
+  "runs": [
+    {
+      "advertised_B": 38968,
+      "expected_end_B": 76616,
+      "expected_space_B": 0,
+      "goal_segments": 13,
+      "id": "a",
+      "remaining_B": 1320,
+      "visible_ack_B": 37648
+    },
+    {
+      "advertised_B": 39224,
+      "expected_end_B": 39224,
+      "expected_space_B": 37648,
+      "goal_segments": 13,
+      "id": "b",
+      "remaining_B": 1576,
+      "visible_ack_B": 37648
+    },
+    {
+      "advertised_B": 45016,
+      "expected_end_B": 45016,
+      "expected_space_B": 43440,
+      "goal_segments": 15,
+      "id": "c",
+      "remaining_B": 1576,
+      "visible_ack_B": 43440
+    },
+    {
+      "advertised_B": 44760,
+      "expected_end_B": 88200,
+      "expected_space_B": 0,
+      "goal_segments": 15,
+      "id": "d",
+      "remaining_B": 1320,
+      "visible_ack_B": 43440
+    }
+  ],
+  "schedule": "identical unpaced sequential READs, one outstanding, 10 full-size comparisons and 16 byte terminal check",
+  "schema": "ETH06-QK-W04",
+  "sender": "guest Samba r4 ARM926 QEMU 8139cp",
+  "sim_commit": "a2ed82752ed22d5399cd1bf7d31bdcab117a1524",
+  "source_kind": "emulated",
+  "treatment": "one private Unix frame filter for every run. Only adjust advertised TCP window on synthetic client SYN and all ACKs toward the guest. Keep checksums consistent."
+}

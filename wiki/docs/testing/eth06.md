@@ -48,6 +48,22 @@ Il tempo di risposta della sorveglianza include attese. I tick dei figli compaio
 
 [Intervalli relativi](evidence/eth06/health-v1/health.json) · [Tick CPU](evidence/eth06/health-v1/ticks.json) · [Confronti](evidence/eth06/health-v1/contrast.json) · [manifesto](evidence/eth06/health-v1/manifest.json) · [impronte](evidence/eth06/health-v1/SHA256SUMS.txt)
 
+### Quiete con le guardie attive
+
+Senza GET e senza dashboard, il listener privato e le guardie attive lasciano visibile un carico di fondo consistente. Il primo tentativo si è interrotto per una collisione fra due moduli di analisi. I quattro campioni sopravvissuti non sostituiscono le verifiche di coda assenti. Il secondo, con caricamento dei moduli isolato, conserva lo stesso eseguibile ARM e gli stessi quattro punti a 0, 1, 9 e 12 s. Nessun incremento di PassiveOpens. Guardie complete anche dopo la coda, pulizia e verifica del rientro riuscite.
+
+Nel tratto centrale di 7,994–8,000 s il NAS ha registrato **300 tick occupati su 800** a 100 Hz e 528 creazioni di task. La sonda ha consumato 1,964 ms di CPU. I due sorveglianti hanno contabilizzato 156 e 8 tick dei figli raccolti. Il conteggio dei figli entra al momento della raccolta e può attraversare i confini. Sul clock del PC una sola richiesta di salute è interamente interna, due attraversano i bordi e otto richieste della guardia IRQ sono interne. Le attese di risposta del PC non misurano il tempo CPU del NAS.
+
+Questa singola finestra descrive la quiete sorvegliata con dischi attivi. Non consente di ripartire il costo per ciclo o di sottrarre 300 tick a un GET. Prossimo controllo con ordine invertito, stessi stati e stessa copertura, distinguendo gli accrediti ai confini.
+
+[bounds.json](evidence/eth06/quiet-v1/bounds.json) · [interrupted.json](evidence/eth06/quiet-v1/interrupted.json) · [quiet.json](evidence/eth06/quiet-v1/quiet.json) · [manifest.json](evidence/eth06/quiet-v1/manifest.json) · [SHA256SUMS.txt](evidence/eth06/quiet-v1/SHA256SUMS.txt)
+
+### HTTPS statico da USB
+
+Una sola lettura pubblica da p1 su GE0 ha restituito HTTP 200 e 98.912 B con digest esatto, TLS 1.3 e TLS_CHACHA20_POLY1305_SHA256. Identità del server verificata. Eseguibile, configurazione e file invariati. Zero incremento dei settori letti e scritti su MD e sui due membri fra gli estremi. La prova funzionale non misura il throughput né attesta tutta p1. Nessun login o caricamento. Le letture da RAM e RAID restano distinte.
+
+[static.json](evidence/eth06/static-v1/static.json) · [manifest.json](evidence/eth06/static-v1/manifest.json) · [SHA256SUMS.txt](evidence/eth06/static-v1/SHA256SUMS.txt)
+
 ## Riferimento TCP iniziale
 
 Con un flusso IPv4 in RAM, blocchi da 64 KiB e MTU 1500, i [due piloti fra PC](evidence/eth06/v1/pc.json) hanno trasferito 8 MiB per verso. Ryzen verso i3 ha raggiunto 4,0003 MiB/s al ricevitore, il verso opposto 3,9998 MiB/s, circa 33,55 Mbit/s. Zero ritrasmissioni nei due flussi. La serie completa comprende anche 8 MiB/s e domanda libera. Il client Intel usa TSO, GSO e GRO attivi. Sulla RTL8168h con Linux Ubuntu 6.8, SG e TSO sono spenti, GSO è richiesto ma inattivo e GRO è attivo. Le impostazioni rimangono quelle osservate.
@@ -259,6 +275,21 @@ Il criterio richiedeva almeno 8 corrispondenze su 9 in ogni braccio. A 31.728 B 
 
 [Protocollo e replica](https://github.com/LoreXaI/Revival-OS/blob/00f34f7e4be3bced9ba8f5d75415a0c34c306a22/tools/kirkwood-sim/qk01/eth06/qk_tcp/EDGE.md) · [Piano congelato](evidence/eth06/qk-window-v2/plan.json) · [Trame ridotte](evidence/eth06/qk-window-v2/window.json.gz) · [Primi tagli](evidence/eth06/qk-window-v2/summary.json) · [Manifesto](evidence/eth06/qk-window-v2/manifest.json) · [Impronte](evidence/eth06/qk-window-v2/SHA256SUMS.txt)
 
+### Quanto credito resta dopo due gruppi di segmenti?
+
+Su W02 e W03, 72 risposte successive alla prima suggeriscono una regola. Con finestra W fissa e MSS M di 1.448 B, ogni gruppo ipotizzato contiene K = floor(W / (2 M)) segmenti. Dopo il prefisso P = 2 K M, se W − P è minore di un MSS prevediamo che il mittente recepisca l'ACK fino a P prima del taglio, altrimenti che tagli subito a W. Le uguaglianze esatte a un MSS sono fuori campo. La previsione riguarda insieme posizione del taglio e spazio residuo visibile, in byte.
+
+| W | W − P | Primo taglio | Spazio visibile | Risposte conformi |
+| ---: | ---: | ---: | ---: | ---: |
+| 38.968 | 1.320 | 76.616 | 0 | 9/9 |
+| 39.224 | 1.576 | 39.224 | 37.648 | 9/9 |
+| 45.016 | 1.576 | 45.016 | 43.440 | 9/9 |
+| 44.760 | 1.320 | 88.200 | 0 | 9/9 |
+
+W04 supera la soglia prefissata di 8/9 in ciascun nuovo avvio. Le due alternative che assumono avanzamento sempre presente o sempre assente ottengono 18/36 ciascuna. Sono **quattro connessioni**, non 36 repliche indipendenti. La prima risposta rimane descrittiva. L'ACK sulla NIC virtuale non identifica l'istante di elaborazione nello stack. Per discriminare il meccanismo servono il bordo della finestra visto dal mittente alla decisione e il credito di congestione. I precedenti errori restano nel dossier. Nessuna calibrazione fisica.
+
+[Modello e replica](https://github.com/LoreXaI/Revival-OS/tree/d157b8134fe8b86a8018e6ee385fa19a6f40efc2/tools/kirkwood-sim/qk01/eth06/qk_tcp/CREDIT.md) · [history.json](evidence/eth06/qk-window-v3/history.json) · [plan.json](evidence/eth06/qk-window-v3/plan.json) · [summary.json](evidence/eth06/qk-window-v3/summary.json) · [window.json.gz](evidence/eth06/qk-window-v3/window.json.gz) · [manifest.json](evidence/eth06/qk-window-v3/manifest.json) · [SHA256SUMS.txt](evidence/eth06/qk-window-v3/SHA256SUMS.txt)
+
 ## Come distinguere i due percorsi software
 
 Il driver [implementa TSO in software](https://github.com/torvalds/linux/commit/3ae8f4e0b98). Quando il driver riceve uno SKB aggregato può costruire le testate con `txq_submit_tso()`. In alternativa lo stack può segmentare prima della consegna. [Linux 6.12.119](https://github.com/gregkh/linux/blob/v6.12.119/net/core/sock.c#L2553-L2585) può mantenere GSO sul socket TCP anche con GSO spento sulla porta.
@@ -305,7 +336,7 @@ Con ETH-T0 si potranno contare mapping, rilasci, copie di frammenti piccoli, lin
 
 Il [replay su H3](https://github.com/LoreXaI/Revival-OS/tree/c94c5ff8bda7609fe10971cb45e2cd882a1e94b8/tools/kirkwood-sim/qk01/eth06/t0) controlla la compatibilità della sonda sperimentale v4 con il driver di riferimento. Le due vie di applicazione della patch producono lo stesso sorgente e sono reversibili. Le prove host distinguono ingresso IRQ, cause simultanee, poll NAPI e recupero dei descrittori. Il decodificatore respinge 19 acquisizioni incoerenti. Il bit di richiesta IRQ sul descrittore finale interviene anche nel rilascio del buffer. Rimane invariato.
 
-Prima della misura fisica occorrono collegamento del kernel, regressioni, verifica del clock, costo della sonda e conteggio degli eventi persi. Il replay host lascia aperto il peso dei singoli eventi sul NAS.
+Prima della misura fisica occorrono regressioni della build completa e una verifica del clock, del costo della sonda e degli eventi persi sul dispositivo. Il replay host lascia aperto il peso dei singoli eventi sul NAS.
 
 ### Quanto cambia se il lavoro avviene al completamento
 
@@ -318,6 +349,12 @@ La sonda v4 compila come oggetto ARM sul profilo H3. Aggiunge 6.604 B di testo s
 [Oggetto ARM e dimensioni](https://github.com/LoreXaI/Revival-OS/tree/9b50c0a15ddc0e67a9d353ff522a156cbd3ea410/tools/kirkwood-sim/qk01/eth06/t0/arm) · [Lettore dei completamenti](https://github.com/LoreXaI/Revival-OS/tree/9b50c0a15ddc0e67a9d353ff522a156cbd3ea410/tools/kirkwood-sim/qk01/eth06/completion_probe.py)
 
 [Simulazioni](evidence/eth06/stage-v1/screen.json) · [Tre acquisizioni sintetiche](evidence/eth06/stage-v1/banks.json) · [manifesto](evidence/eth06/stage-v1/manifest.json) · [impronte](evidence/eth06/stage-v1/SHA256SUMS.txt)
+
+### Clock e collegamento della sonda
+
+Il [controllo sintetico](https://github.com/LoreXaI/Revival-OS/tree/d157b8134fe8b86a8018e6ee385fa19a6f40efc2/tools/kirkwood-sim/qk01/eth06/t0/clock) ha riprodotto 14 banche su host e ARM926, fino a cinque attraversamenti dello zero del contatore a 32 bit. Cinque alterazioni respinte. Con passo cinque allineato alla sequenza periodica tutti i 206 campioni selezionati erano nulli. Per il banco conviene sfalsare la fase e cambiare passo. Un delta nullo non dimostra costo nullo.
+
+Il [collegamento isolato](https://github.com/LoreXaI/Revival-OS/tree/d157b8134fe8b86a8018e6ee385fa19a6f40efc2/tools/kirkwood-sim/qk01/eth06/t0/clock/link) ha riprodotto vmlinux, System.map e note di H3 con gli ingressi originali. Cambiando il solo oggetto del driver, il kernel collegato cresce di 5.892 B di testo, 640 B di dati e 95.584 B di BSS. Il file ELF cresce di 9.160 B. Il confronto con l'oggetto isolato riguarda un perimetro diverso. Restano aperti la build completa, l'avvio e il costo sul dispositivo.
 
 ## Previsioni congelate
 
@@ -364,3 +401,7 @@ A 8 MiB/s si osservano ritrasmissioni anche su una sola connessione TX. I [contr
 La prova copre l'isolamento nel guest. H3 non offre lo stesso ambiente. Restano da verificare il traffico verso l'indirizzo di gestione, broadcast e multicast, la scadenza del controllo temporaneo, la perdita del coordinatore e il riavvio inatteso con il cavo inserito. Il risultato non autorizza il collegamento fisico.
 
 [Esito e limiti](evidence/eth06/veth-v1/guest.json) · [Manifesto](evidence/eth06/veth-v1/manifest.json) · [Impronte](evidence/eth06/veth-v1/SHA256SUMS.txt)
+
+Con una coppia VETH e nessuna NIC esterna, il guest ha gestito la scadenza senza coordinatore e la perdita del sorvegliante. La connessione di gestione ha completato 15 scambi. Alla perdita dell'ultimo riferimento il peer virtuale è scomparso. Una porta fisica può invece rientrare nello spazio di rete iniziale. Il riavvio con cavo e la raggiungibilità dei servizi ordinari restano da qualificare prima di GE1.
+
+[guest.json](evidence/eth06/veth-v2/guest.json) · [manifest.json](evidence/eth06/veth-v2/manifest.json) · [SHA256SUMS.txt](evidence/eth06/veth-v2/SHA256SUMS.txt)

@@ -1,0 +1,21 @@
+{
+  "attachments": {
+    "bounds.json": "e7f3e116b44c51896535faaf9a82b39e6687fb0dc1e4db350d79660d51f7181d",
+    "interrupted.json": "e70cb7cfc69c920838a84fe02c5992c14b737ddfb5ce328dd65386ec3aa7d6b4",
+    "quiet.json": "8b4e77d28056c9d0a1c06e527c947f673c2d3f1dc91253f2e180c0171cb2a456"
+  },
+  "fit_allowed": false,
+  "promotion": false,
+  "reproduce": [
+    "Sum non-idle and non-iowait ticks. Check each host RPC straddling a boundary before assigning complete periods. Private receipts excluded."
+  ],
+  "scope": "Guarded idle only, HZ 100. Host RPC durations and NAS intervals in ns on separate clocks. Interrupted case excluded.",
+  "sources": {
+    "interrupted": "55e2d56239f88ed612a15e73637dbf6d0b029c26c5710e618440b6bbd2d68011",
+    "plan": "00449db0503e70d70a4e9e2774f8fbacb6fe79706efba4e7cbdecfcc88a5b23b",
+    "raw": "052a7808916ca45231df30f011e7c44b221f1e5c886aa005fcdc0a181764a6f9",
+    "review": "e81580013e820ce327d61bda3428e9f3e509dc5508394ddefed87e6b23032d6f"
+  },
+  "topic": "eth06",
+  "version": "quiet-v1"
+}

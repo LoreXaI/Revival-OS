@@ -1,0 +1,223 @@
+{
+  "admitted": false,
+  "attempt_reusable": false,
+  "causal": false,
+  "cause": "ImportError",
+  "cleanup": true,
+  "fit_allowed": false,
+  "gate_sha256": "0882c5d5de50ef3a917bcbaa3c6a48e42197db7891f364ba3735294fc156dd04",
+  "groups": [
+    "quiet-before"
+  ],
+  "manifest_sha256": "55e2d56239f88ed612a15e73637dbf6d0b029c26c5710e618440b6bbd2d68011",
+  "missing": [
+    "quiet/accounting.json",
+    "quiet/coverage.json",
+    "quiet/spinning-after.json"
+  ],
+  "passive_delta": 0,
+  "post_sample": {
+    "health": false,
+    "irq": false
+  },
+  "postflight": true,
+  "primary": {
+    "busy_ticks": 316,
+    "exposure_ns": [
+      7999498605,
+      8000399305
+    ],
+    "host_exposure_ns": [
+      7997514566,
+      8002436186
+    ],
+    "host_rpc": {
+      "health": {
+        "complete": 2,
+        "not_fully_inside": 0,
+        "pending_ns": [
+          1904128153,
+          1904128153
+        ],
+        "post_last_reply_gap_ns": null
+      },
+      "irq": {
+        "complete": 8,
+        "not_fully_inside": 0,
+        "pending_ns": [
+          111934174,
+          111934174
+        ],
+        "post_last_reply_gap_ns": null
+      }
+    },
+    "observer_cpu_ns": 1885375,
+    "observer_inner_ns": 156585,
+    "observer_outer_ns": 3626680,
+    "roles_u_s_cu_cs": {
+      "health": [
+        0,
+        0,
+        83,
+        69
+      ],
+      "irq": [
+        0,
+        0,
+        5,
+        2
+      ],
+      "observer": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "task_creations": 549,
+    "ticks": [
+      62,
+      0,
+      253,
+      484,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  "sealed": 19,
+  "session": "eth06-solo-quiet-01",
+  "status": "interrupted",
+  "tail": {
+    "busy_ticks": 237,
+    "exposure_ns": [
+      3004555110,
+      3005462115
+    ],
+    "host_exposure_ns": [
+      2997556459,
+      3007717844
+    ],
+    "host_rpc": {
+      "health": {
+        "complete": 1,
+        "not_fully_inside": 0,
+        "pending_ns": [
+          1645558642,
+          1645558642
+        ],
+        "post_last_reply_gap_ns": 472228103
+      },
+      "irq": {
+        "complete": 3,
+        "not_fully_inside": 0,
+        "pending_ns": [
+          53207403,
+          53207403
+        ],
+        "post_last_reply_gap_ns": 900684721
+      }
+    },
+    "observer_cpu_ns": 1948170,
+    "observer_inner_ns": 164690,
+    "observer_outer_ns": 3684155,
+    "roles_u_s_cu_cs": {
+      "health": [
+        0,
+        0,
+        46,
+        32
+      ],
+      "irq": [
+        0,
+        0,
+        3,
+        0
+      ],
+      "observer": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "task_creations": 380,
+    "ticks": [
+      73,
+      0,
+      164,
+      64,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "timing_eligible": false,
+  "warm": {
+    "busy_ticks": 41,
+    "exposure_ns": [
+      999500400,
+      1000394960
+    ],
+    "host_exposure_ns": [
+      997480160,
+      1002557292
+    ],
+    "host_rpc": {
+      "health": {
+        "complete": 0,
+        "not_fully_inside": 0,
+        "pending_ns": [
+          0,
+          0
+        ],
+        "post_last_reply_gap_ns": null
+      },
+      "irq": {
+        "complete": 1,
+        "not_fully_inside": 0,
+        "pending_ns": [
+          10582840,
+          10582840
+        ],
+        "post_last_reply_gap_ns": null
+      }
+    },
+    "observer_cpu_ns": 1891770,
+    "observer_inner_ns": 154365,
+    "observer_outer_ns": 3660775,
+    "roles_u_s_cu_cs": {
+      "health": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "irq": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "observer": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "task_creations": 72,
+    "ticks": [
+      4,
+      0,
+      36,
+      59,
+      0,
+      0,
+      1,
+      0
+    ]
+  }
+}
