@@ -1,5 +1,7 @@
 # ETH-06 F0 · Verificare se la sorveglianza altera la misura
 
+[Quiete dei servizi r5 in QEMU e riproduzione dei conteggi](idle/README.md)
+
 La fase di un controllo può spostare la pausa nel guest. La sola fase, negli scenari considerati alla cadenza storica, non riproduce congiuntamente le due letture della coppia 05. Il verdetto sulle patch resta sospeso. I bracci C locale e C con decisione esterna hanno superato controlli su dati sintetici. Nessuno dei due è qualificato per sostituire i controlli fisici.
 
 ## Provenienza e rischio per il verdetto
