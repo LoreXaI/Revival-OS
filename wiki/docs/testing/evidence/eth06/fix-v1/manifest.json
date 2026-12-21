@@ -1,0 +1,36 @@
+{
+  "attachments": {
+    "event-check.json": "d6f6e0e2cbe88a5c101e5f067e8ed5064f4ff1abd2be7220030291694c3d9b88",
+    "event-trees.json": "5af14a0104be03811c707a5649035919db2bb8ca145fdf027332e950ee026afc",
+    "flock.json": "fa105df31e19f02de90f5f599f490ea9e4eaf92eb011b836934de839210fb28a",
+    "idle-compare.json": "17b7ab917cf7a3b50bd1a82eec890bbb519814ac5faa71f70b9cfa3afe08d050",
+    "idle.json": "3511e697c52d790a5746d660e9d4b05807bfae9cadec1a71b10a108a642898f7",
+    "metric.json": "4cbf2a04752ef9a83533254a37ad6f85415cc403a0349483f2f3ab10cb647709",
+    "observations.json": "03550c662db30c539004675d0bdc7ed761a0187ee93ce0364cfe5652c39bf9e0",
+    "report.tsv": "fd098987c55baf41918cf1d70766bb2d2b9a1f11b8d2d00ad6317a926f321aec"
+  },
+  "reproduce": [
+    "tools/kirkwood-sim/qk01/eth06/observer/idle/FIX.md"
+  ],
+  "scope": "One H3 passive idle block, unpaired. Event paths in QK-01 only. Separate lock timings in ARM user mode. No fit.",
+  "sources": {
+    "candidate": "e7fc907e0dbbcfcca27256e5a6f19b7016e2a3ad",
+    "fix": "e08fad155df79cfed2047ac12942c120c614b9e2",
+    "prices": "9e139fb4674917e683c08063dcd76867929229f86eff3faf9035d97bb07d874c",
+    "raw_idle": "45674877769b66ccd9494eb58c801d4e73113758527511c6907816fea4dc945b",
+    "sources": {
+      "event_cost.py": "ef74163576619751ca51672c0fcfc5553592840464b14df9c4ed7188461ca703",
+      "flock/flock_price.py": "d60250472e0aacad344f44c34aa3739c683df34ce09d479d27bb37b2563520dd",
+      "flock/mock.c": "e7800718984eacbc2657ddd0f6ae235854dc787a9adb7c6ba68bacda3d650029",
+      "flock/report.py": "ae1058e8abde15cf24badaff046138f16fc2c413853dc983f49b695bd84cd86f",
+      "flock/test_report.py": "9ca5713f38c7c25dd3748d5dff60a4edb507212dc53e482f55586946c079ee40",
+      "flock/watch.c": "94185dec23e917291f3b756d72da31f635a74478ba483619a77fdfd24449f072",
+      "idle_e08.py": "ea1509e7405e2744b9a7ebd025e37741fa3dfd96d23ebb97c42431269e7f335c",
+      "metric/metric.py": "30dd5462952205f3e7e1906046bf9b487c3e224bcf645305471c1c4437341d1c",
+      "reuse/mock.py": "c2ea5ba2a6093c181d0a1ef1c49503196f43ab3ea9026dd1a328e9b85c0603c8"
+    },
+    "stock": "cf205050549800bd6593fad9b82eab1fc34fc8c7"
+  },
+  "topic": "eth06",
+  "version": "fix-v1"
+}

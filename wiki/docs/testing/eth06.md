@@ -187,6 +187,31 @@ QEMU ARM926 in modalità utente misura CPU dell'host per lancio, inclusa la trad
 
 Le [coppie con stato clonato e contesa imposta](evidence/eth06/sata-v1/extra.json) e la [riduzione](evidence/eth06/sata-v1/result.json) conservano i due orologi. Non sommare questi millisecondi ai tempi ospite. Il confronto non assegna al NAS una frequenza di contesa.
 
+#### Verifica dei 58 task e delle scadenze
+
+**24 delle 58 creazioni in meno sono riconducibili al cambio di percorso. Le altre 34 corrispondono a un controllo kernel in meno nei 300 secondi.** La [riduzione dei quattro avvii](evidence/eth06/fix-v1/event-check.json) torna esattamente con i totali per famiglia. Nei dieci campionamenti storage-health si evitano dieci processi figli del valutatore tramite exec e dieci processi mv perché la pubblicazione passa al valutatore. Sono 2 task di cron_health e 18 di storage. In events le quattro invocazioni ammesse risparmiano un figlio ciascuna tramite exec. Due try-lock sostituiscono due flock senza cambiare il numero di task. Supervise è invariato.
+
+| Avvio QK-01 | Task events per attivazione 1–5 | Uptime ricostruito 2–5, s | Età kernel-check 3–5, s |
+| --- | --- | --- | --- |
+| Quiete base | 32, 148, 144, 144, 144 | 108, 168, 228, 288 | 60, 60, 60 |
+| Quiete fix | 32, 147, **109**, 143, 143 | 108, 167, 227, 288 | **59**, 119, 61 |
+| RAM base | 32, 148, **110**, 144, 144 | 109, 168, 228, 288 | **59**, 119, 60 |
+| RAM fix | 32, 147, **109**, 143, **109** | 109, 168, 229, 288 | **59**, 120, **59** |
+
+Gli [alberi delle 20 attivazioni](evidence/eth06/fix-v1/event-trees.json) mostrano il secondo lock occupato al primo giro in tutti gli avvii. Il fix espone 75 invece di uscire con successo. Al secondo giro vengono inizializzati i riferimenti e viene eseguito df. Il controllo capacità ha una scadenza distinta di cinque minuti. Per le invocazioni successive la [condizione metric_due](https://github.com/LoreXaI/Revival-OS/blob/e7fc907e0dbbcfcca27256e5a6f19b7016e2a3ad/buildroot/full-system/storage-events/revival-storage-events#L145-L153) confronta secondi interi con l'ultima esecuzione del ramo. A 59 s la verifica non è ancora dovuta e il riferimento resta quello precedente. Al giro seguente l'età può quindi arrivare a 119 o 120 s. L'ultima visita breve sotto carico cade prima della chiusura del campione. Manca l'osservazione successiva.
+
+La [controprova BusyBox e ARM926](evidence/eth06/fix-v1/metric.json) esegue il [ramo originale](https://github.com/LoreXaI/Revival-OS/blob/e7fc907e0dbbcfcca27256e5a6f19b7016e2a3ad/buildroot/full-system/storage-events/revival-storage-events#L280-L297) su entrambe le versioni. Il controllo del file di scadenza crea 2 processi. A 60 e 61 s se ne contano 36. La differenza comprende 2 sostituzioni di comando per ext4, 15 task per ciascun membro e 2 per aggiornare kernel-check. Nella traccia QK i 34 task comprendono 18 senza exec, 4 readlink, 2 grep, 2 ls, 2 awk, 3 mktemp e 3 mv. Il contatore ext4 manca nella fixture. I contatori SCSI e i rispettivi registri sono presenti. Il conteggio dipende da queste condizioni. A 59 s si rinvia la verifica dei contatori, mentre la valutazione della protezione viene comunque eseguita.
+
+**Conservare la seconda risoluzione dei membri.** I lock coordinano i programmi che li rispettano. Non impediscono la variazione autonoma di stato, collegamento di ruolo o diskseq. Nelle [12 prove sintetiche](evidence/eth06/fix-v1/report.tsv) il riuso diretto coincide sul caso stabile e diverge nelle 11 variazioni imposte. Una sostituzione sullo stesso percorso abbina il nuovo valore 19 alla vecchia sequenza 77 anziché a 150. Una riassegnazione può lasciare il vecchio disco presente con diskseq immutato. Serve ricontrollare anche il ruolo. La seconda risoluzione riduce la finestra di gara senza rendere atomica la lettura. Una variante locale conserva la risoluzione e sostituisce la pipeline di verifica del nome con case. Coincide nei dodici casi. Nessun cambiamento è incluso nella candidata.
+
+#### Quiete fisica del solo fix e costo delle chiamate
+
+[Nuova quiete H3](evidence/eth06/fix-v1/idle.json) con due dischi in standby naturale, nessun listener di laboratorio, nessun GET, calibrazioni ai due lati e quattro marcatori. Il [confronto descrittivo](evidence/eth06/fix-v1/idle-compare.json) mantiene distinti gli avvii. Negli 8 s centrali si passa da 125 a 175 tick occupati su 800 e da 222 a 310 task. Nei 3 s finali si passa da 77 a 29 tick su 300 e da 129 a 56 task. Considerando insieme gli 11 s si ottengono 202 e 204 tick su 1.100, 351 e 366 task. La fase dei servizi incide sull'interpretazione e gli aggregati fisici non identificano i processi. Il profilo sotto carico RAM nel guest resta distinto dal GET fisico.
+
+Una [sonda separata](evidence/eth06/fix-v1/observations.json) delimita le 336 chiamate flock di eseguibili ARM di test. Le [somme per valutazione](evidence/eth06/fix-v1/flock.json) crescono di 4,826 µs mediani a storico vuoto e di 5,090 µs a storico pieno. L'ordine della chiamata incide sui costi di traduzione. Gli intervalli includono il codice della sonda e non misurano il tempo di possesso del lock. Non sottrarli dalla CPU dei lotti precedenti.
+
+[Procedura e verifiche](https://github.com/LoreXaI/Revival-OS/blob/experimental/kirkwood-sim/tools/kirkwood-sim/qk01/eth06/observer/idle/FIX.md) · [Manifesto del confronto](evidence/eth06/fix-v1/manifest.json) · [Impronte del confronto](evidence/eth06/fix-v1/SHA256SUMS.txt)
+
 ### SATA-02 · prima richiesta e conferma della rotazione
 
 **Su H3 resta praticabile la lettura leggera dei contatori.** La [verifica della build ARM 6.12.119](evidence/eth06/sata-v1/h3.json) trova FTRACE attivo, ma nessuna voce attiva per TRACEPOINTS, TRACING o EVENT_TRACING e BLK_DEV_IO_TRACE disabilitato. Mancano i tre eventi e le interfacce di registrazione necessarie al modulo. Il driver Marvell resta invariato. Gli eventi di array possono invalidare la cache. Lo storage-events attuale non osserva il primo I/O né il cambio di alimentazione. Le decisioni rimangono in storage-health, con controllo di identità e attività, conferma ATA periodica, ritorno al percorso completo per manutenzione, variazioni o incertezza. Il controllo PIC resta indipendente.

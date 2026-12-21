@@ -1,0 +1,879 @@
+{
+  "busy_A": {
+    "elapsed_ns": {
+      "maximum": 58251,
+      "median": 37701.0,
+      "minimum": 37030,
+      "n": 12,
+      "positive": 12
+    },
+    "slots": [
+      {
+        "after_ns": {
+          "maximum": 19280,
+          "median": 10965.0,
+          "minimum": 10820,
+          "n": 12,
+          "positive": 12
+        },
+        "before_ns": {
+          "maximum": 42391,
+          "median": 34340.5,
+          "minimum": 33910,
+          "n": 12,
+          "positive": 12
+        },
+        "elapsed_ns": {
+          "maximum": 58251,
+          "median": 37701.0,
+          "minimum": 37030,
+          "n": 12,
+          "positive": 12
+        },
+        "error": 11,
+        "mode": 6,
+        "rc": -1
+      }
+    ]
+  },
+  "busy_C": {
+    "elapsed_ns": {
+      "maximum": 47831,
+      "median": 41245.0,
+      "minimum": 40390,
+      "n": 12,
+      "positive": 12
+    },
+    "slots": [
+      {
+        "after_ns": {
+          "maximum": 15180,
+          "median": 10810.0,
+          "minimum": 10660,
+          "n": 12,
+          "positive": 12
+        },
+        "before_ns": {
+          "maximum": 37951,
+          "median": 34275.5,
+          "minimum": 33761,
+          "n": 12,
+          "positive": 12
+        },
+        "elapsed_ns": {
+          "maximum": 32901,
+          "median": 26220.0,
+          "minimum": 25690,
+          "n": 12,
+          "positive": 12
+        },
+        "error": 0,
+        "mode": 6,
+        "rc": 0
+      },
+      {
+        "after_ns": {
+          "maximum": 320,
+          "median": 210.0,
+          "minimum": 190,
+          "n": 12,
+          "positive": 12
+        },
+        "before_ns": {
+          "maximum": 620,
+          "median": 400.0,
+          "minimum": 380,
+          "n": 12,
+          "positive": 12
+        },
+        "elapsed_ns": {
+          "maximum": 2130,
+          "median": 1715.0,
+          "minimum": 1670,
+          "n": 12,
+          "positive": 12
+        },
+        "error": 0,
+        "mode": 2,
+        "rc": 0
+      },
+      {
+        "after_ns": {
+          "maximum": 220,
+          "median": 210.0,
+          "minimum": 200,
+          "n": 12,
+          "positive": 12
+        },
+        "before_ns": {
+          "maximum": 430,
+          "median": 380.0,
+          "minimum": 360,
+          "n": 12,
+          "positive": 12
+        },
+        "elapsed_ns": {
+          "maximum": 13430,
+          "median": 13200.0,
+          "minimum": 12960,
+          "n": 12,
+          "positive": 12
+        },
+        "error": 11,
+        "mode": 6,
+        "rc": -1
+      }
+    ]
+  },
+  "clock": "CLOCK_MONOTONIC, ARM926 qemu-user",
+  "counts": {
+    "blocked_nb": 24,
+    "calls": 336,
+    "successful": 312
+  },
+  "drain": {
+    "elapsed_ns": {
+      "maximum": 38390,
+      "median": 31475.5,
+      "minimum": 30930,
+      "n": 12,
+      "positive": 12
+    },
+    "slots": [
+      {
+        "after_ns": {
+          "maximum": 16501,
+          "median": 10785.5,
+          "minimum": 10680,
+          "n": 12,
+          "positive": 12
+        },
+        "before_ns": {
+          "maximum": 35721,
+          "median": 34435.0,
+          "minimum": 33940,
+          "n": 12,
+          "positive": 12
+        },
+        "elapsed_ns": {
+          "maximum": 26481,
+          "median": 26185.0,
+          "minimum": 25990,
+          "n": 12,
+          "positive": 12
+        },
+        "error": 0,
+        "mode": 6,
+        "rc": 0
+      },
+      {
+        "after_ns": {
+          "maximum": 220,
+          "median": 210.0,
+          "minimum": 200,
+          "n": 12,
+          "positive": 12
+        },
+        "before_ns": {
+          "maximum": 510,
+          "median": 475.0,
+          "minimum": 450,
+          "n": 12,
+          "positive": 12
+        },
+        "elapsed_ns": {
+          "maximum": 9060,
+          "median": 1855.0,
+          "minimum": 1770,
+          "n": 12,
+          "positive": 12
+        },
+        "error": 0,
+        "mode": 6,
+        "rc": 0
+      },
+      {
+        "after_ns": {
+          "maximum": 200,
+          "median": 190.0,
+          "minimum": 180,
+          "n": 12,
+          "positive": 12
+        },
+        "before_ns": {
+          "maximum": 450,
+          "median": 310.0,
+          "minimum": 270,
+          "n": 12,
+          "positive": 12
+        },
+        "elapsed_ns": {
+          "maximum": 1720,
+          "median": 1450.0,
+          "minimum": 1380,
+          "n": 12,
+          "positive": 12
+        },
+        "error": 0,
+        "mode": 8,
+        "rc": 0
+      },
+      {
+        "after_ns": {
+          "maximum": 300,
+          "median": 220.0,
+          "minimum": 200,
+          "n": 12,
+          "positive": 12
+        },
+        "before_ns": {
+          "maximum": 770,
+          "median": 520.0,
+          "minimum": 470,
+          "n": 12,
+          "positive": 12
+        },
+        "elapsed_ns": {
+          "maximum": 2510,
+          "median": 1730.0,
+          "minimum": 1710,
+          "n": 12,
+          "positive": 12
+        },
+        "error": 0,
+        "mode": 2,
+        "rc": 0
+      }
+    ]
+  },
+  "emptyA": {
+    "elapsed_ns": {
+      "maximum": 32360,
+      "median": 26850.0,
+      "minimum": 26400,
+      "n": 12,
+      "positive": 12
+    },
+    "slots": [
+      {
+        "after_ns": {
+          "maximum": 12650,
+          "median": 10925.5,
+          "minimum": 10700,
+          "n": 12,
+          "positive": 12
+        },
+        "before_ns": {
+          "maximum": 35501,
+          "median": 34825.0,
+          "minimum": 34661,
+          "n": 12,
+          "positive": 12
+        },
+        "elapsed_ns": {
+          "maximum": 32360,
+          "median": 26850.0,
+          "minimum": 26400,
+          "n": 12,
+          "positive": 12
+        },
+        "error": 0,
+        "mode": 6,
+        "rc": 0
+      }
+    ]
+  },
+  "emptyB": {
+    "elapsed_ns": {
+      "maximum": 33330,
+      "median": 31620.5,
+      "minimum": 31011,
+      "n": 12,
+      "positive": 12
+    },
+    "slots": [
+      {
+        "after_ns": {
+          "maximum": 11510,
+          "median": 10800.0,
+          "minimum": 10630,
+          "n": 12,
+          "positive": 12
+        },
+        "before_ns": {
+          "maximum": 35390,
+          "median": 35080.5,
+          "minimum": 34540,
+          "n": 12,
+          "positive": 12
+        },
+        "elapsed_ns": {
+          "maximum": 27061,
+          "median": 26715.5,
+          "minimum": 26171,
+          "n": 12,
+          "positive": 12
+        },
+        "error": 0,
+        "mode": 2,
+        "rc": 0
+      },
+      {
+        "after_ns": {
+          "maximum": 290,
+          "median": 215.0,
+          "minimum": 200,
+          "n": 12,
+          "positive": 12
+        },
+        "before_ns": {
+          "maximum": 690,
+          "median": 415.0,
+          "minimum": 340,
+          "n": 12,
+          "positive": 12
+        },
+        "elapsed_ns": {
+          "maximum": 2640,
+          "median": 1825.0,
+          "minimum": 1760,
+          "n": 12,
+          "positive": 12
+        },
+        "error": 0,
+        "mode": 6,
+        "rc": 0
+      },
+      {
+        "after_ns": {
+          "maximum": 300,
+          "median": 200.0,
+          "minimum": 180,
+          "n": 12,
+          "positive": 12
+        },
+        "before_ns": {
+          "maximum": 530,
+          "median": 260.0,
+          "minimum": 220,
+          "n": 12,
+          "positive": 12
+        },
+        "elapsed_ns": {
+          "maximum": 1920,
+          "median": 1365.0,
+          "minimum": 1250,
+          "n": 12,
+          "positive": 12
+        },
+        "error": 0,
+        "mode": 8,
+        "rc": 0
+      },
+      {
+        "after_ns": {
+          "maximum": 230,
+          "median": 220.0,
+          "minimum": 210,
+          "n": 12,
+          "positive": 12
+        },
+        "before_ns": {
+          "maximum": 550,
+          "median": 490.0,
+          "minimum": 450,
+          "n": 12,
+          "positive": 12
+        },
+        "elapsed_ns": {
+          "maximum": 1900,
+          "median": 1750.0,
+          "minimum": 1700,
+          "n": 12,
+          "positive": 12
+        },
+        "error": 0,
+        "mode": 2,
+        "rc": 0
+      }
+    ]
+  },
+  "emptyB-A": {
+    "maximum": 6430,
+    "median": 4825.5,
+    "minimum": -1349,
+    "n": 12,
+    "positive": 11
+  },
+  "emptyC": {
+    "elapsed_ns": {
+      "maximum": 42271,
+      "median": 33910.0,
+      "minimum": 32491,
+      "n": 12,
+      "positive": 12
+    },
+    "slots": [
+      {
+        "after_ns": {
+          "maximum": 21340,
+          "median": 10890.5,
+          "minimum": 10580,
+          "n": 12,
+          "positive": 12
+        },
+        "before_ns": {
+          "maximum": 42051,
+          "median": 34725.0,
+          "minimum": 33850,
+          "n": 12,
+          "positive": 12
+        },
+        "elapsed_ns": {
+          "maximum": 35641,
+          "median": 26110.5,
+          "minimum": 25801,
+          "n": 12,
+          "positive": 12
+        },
+        "error": 0,
+        "mode": 6,
+        "rc": 0
+      },
+      {
+        "after_ns": {
+          "maximum": 290,
+          "median": 210.0,
+          "minimum": 190,
+          "n": 12,
+          "positive": 12
+        },
+        "before_ns": {
+          "maximum": 720,
+          "median": 455.0,
+          "minimum": 390,
+          "n": 12,
+          "positive": 12
+        },
+        "elapsed_ns": {
+          "maximum": 2470,
+          "median": 1835.0,
+          "minimum": 1740,
+          "n": 12,
+          "positive": 12
+        },
+        "error": 0,
+        "mode": 2,
+        "rc": 0
+      },
+      {
+        "after_ns": {
+          "maximum": 320,
+          "median": 210.0,
+          "minimum": 200,
+          "n": 12,
+          "positive": 12
+        },
+        "before_ns": {
+          "maximum": 600,
+          "median": 400.0,
+          "minimum": 330,
+          "n": 12,
+          "positive": 12
+        },
+        "elapsed_ns": {
+          "maximum": 2480,
+          "median": 1780.0,
+          "minimum": 1650,
+          "n": 12,
+          "positive": 12
+        },
+        "error": 0,
+        "mode": 6,
+        "rc": 0
+      },
+      {
+        "after_ns": {
+          "maximum": 300,
+          "median": 190.0,
+          "minimum": 160,
+          "n": 12,
+          "positive": 12
+        },
+        "before_ns": {
+          "maximum": 570,
+          "median": 240.0,
+          "minimum": 180,
+          "n": 12,
+          "positive": 12
+        },
+        "elapsed_ns": {
+          "maximum": 2350,
+          "median": 1320.0,
+          "minimum": 1210,
+          "n": 12,
+          "positive": 12
+        },
+        "error": 0,
+        "mode": 8,
+        "rc": 0
+      },
+      {
+        "after_ns": {
+          "maximum": 290,
+          "median": 210.0,
+          "minimum": 210,
+          "n": 12,
+          "positive": 12
+        },
+        "before_ns": {
+          "maximum": 780,
+          "median": 505.0,
+          "minimum": 470,
+          "n": 12,
+          "positive": 12
+        },
+        "elapsed_ns": {
+          "maximum": 2270,
+          "median": 1780.0,
+          "minimum": 1700,
+          "n": 12,
+          "positive": 12
+        },
+        "error": 0,
+        "mode": 2,
+        "rc": 0
+      }
+    ]
+  },
+  "emptyC-A": {
+    "maximum": 15621,
+    "median": 6715.5,
+    "minimum": 2030,
+    "n": 12,
+    "positive": 12
+  },
+  "emptyC-B": {
+    "maximum": 10890,
+    "median": 1849.5,
+    "minimum": 891,
+    "n": 12,
+    "positive": 12
+  },
+  "fit_allowed": false,
+  "rollingA": {
+    "elapsed_ns": {
+      "maximum": 26550,
+      "median": 26235.5,
+      "minimum": 25800,
+      "n": 12,
+      "positive": 12
+    },
+    "slots": [
+      {
+        "after_ns": {
+          "maximum": 11030,
+          "median": 10855.0,
+          "minimum": 10660,
+          "n": 12,
+          "positive": 12
+        },
+        "before_ns": {
+          "maximum": 41821,
+          "median": 36550.0,
+          "minimum": 36221,
+          "n": 12,
+          "positive": 12
+        },
+        "elapsed_ns": {
+          "maximum": 26550,
+          "median": 26235.5,
+          "minimum": 25800,
+          "n": 12,
+          "positive": 12
+        },
+        "error": 0,
+        "mode": 6,
+        "rc": 0
+      }
+    ]
+  },
+  "rollingB": {
+    "elapsed_ns": {
+      "maximum": 38540,
+      "median": 31330.0,
+      "minimum": 31070,
+      "n": 12,
+      "positive": 12
+    },
+    "slots": [
+      {
+        "after_ns": {
+          "maximum": 18360,
+          "median": 10860.0,
+          "minimum": 10690,
+          "n": 12,
+          "positive": 12
+        },
+        "before_ns": {
+          "maximum": 35231,
+          "median": 34430.5,
+          "minimum": 33800,
+          "n": 12,
+          "positive": 12
+        },
+        "elapsed_ns": {
+          "maximum": 33120,
+          "median": 26200.0,
+          "minimum": 25900,
+          "n": 12,
+          "positive": 12
+        },
+        "error": 0,
+        "mode": 2,
+        "rc": 0
+      },
+      {
+        "after_ns": {
+          "maximum": 220,
+          "median": 215.0,
+          "minimum": 210,
+          "n": 12,
+          "positive": 12
+        },
+        "before_ns": {
+          "maximum": 440,
+          "median": 420.0,
+          "minimum": 370,
+          "n": 12,
+          "positive": 12
+        },
+        "elapsed_ns": {
+          "maximum": 1900,
+          "median": 1820.0,
+          "minimum": 1730,
+          "n": 12,
+          "positive": 12
+        },
+        "error": 0,
+        "mode": 6,
+        "rc": 0
+      },
+      {
+        "after_ns": {
+          "maximum": 220,
+          "median": 200.0,
+          "minimum": 190,
+          "n": 12,
+          "positive": 12
+        },
+        "before_ns": {
+          "maximum": 540,
+          "median": 450.0,
+          "minimum": 420,
+          "n": 12,
+          "positive": 12
+        },
+        "elapsed_ns": {
+          "maximum": 1730,
+          "median": 1595.0,
+          "minimum": 1500,
+          "n": 12,
+          "positive": 12
+        },
+        "error": 0,
+        "mode": 8,
+        "rc": 0
+      },
+      {
+        "after_ns": {
+          "maximum": 230,
+          "median": 210.0,
+          "minimum": 200,
+          "n": 12,
+          "positive": 12
+        },
+        "before_ns": {
+          "maximum": 530,
+          "median": 480.0,
+          "minimum": 440,
+          "n": 12,
+          "positive": 12
+        },
+        "elapsed_ns": {
+          "maximum": 1930,
+          "median": 1810.0,
+          "minimum": 1740,
+          "n": 12,
+          "positive": 12
+        },
+        "error": 0,
+        "mode": 2,
+        "rc": 0
+      }
+    ]
+  },
+  "rollingB-A": {
+    "maximum": 12540,
+    "median": 5089.5,
+    "minimum": 4900,
+    "n": 12,
+    "positive": 12
+  },
+  "rollingC": {
+    "elapsed_ns": {
+      "maximum": 47561,
+      "median": 32706.5,
+      "minimum": 32521,
+      "n": 12,
+      "positive": 12
+    },
+    "slots": [
+      {
+        "after_ns": {
+          "maximum": 17940,
+          "median": 10850.5,
+          "minimum": 10630,
+          "n": 12,
+          "positive": 12
+        },
+        "before_ns": {
+          "maximum": 52610,
+          "median": 34050.5,
+          "minimum": 33790,
+          "n": 12,
+          "positive": 12
+        },
+        "elapsed_ns": {
+          "maximum": 39881,
+          "median": 25995.5,
+          "minimum": 25760,
+          "n": 12,
+          "positive": 12
+        },
+        "error": 0,
+        "mode": 6,
+        "rc": 0
+      },
+      {
+        "after_ns": {
+          "maximum": 230,
+          "median": 210.0,
+          "minimum": 200,
+          "n": 12,
+          "positive": 12
+        },
+        "before_ns": {
+          "maximum": 450,
+          "median": 415.0,
+          "minimum": 390,
+          "n": 12,
+          "positive": 12
+        },
+        "elapsed_ns": {
+          "maximum": 1670,
+          "median": 1595.0,
+          "minimum": 1510,
+          "n": 12,
+          "positive": 12
+        },
+        "error": 0,
+        "mode": 2,
+        "rc": 0
+      },
+      {
+        "after_ns": {
+          "maximum": 220,
+          "median": 210.0,
+          "minimum": 210,
+          "n": 12,
+          "positive": 12
+        },
+        "before_ns": {
+          "maximum": 440,
+          "median": 420.0,
+          "minimum": 360,
+          "n": 12,
+          "positive": 12
+        },
+        "elapsed_ns": {
+          "maximum": 1880,
+          "median": 1780.0,
+          "minimum": 1710,
+          "n": 12,
+          "positive": 12
+        },
+        "error": 0,
+        "mode": 6,
+        "rc": 0
+      },
+      {
+        "after_ns": {
+          "maximum": 320,
+          "median": 210.0,
+          "minimum": 190,
+          "n": 12,
+          "positive": 12
+        },
+        "before_ns": {
+          "maximum": 760,
+          "median": 485.0,
+          "minimum": 450,
+          "n": 12,
+          "positive": 12
+        },
+        "elapsed_ns": {
+          "maximum": 2340,
+          "median": 1615.0,
+          "minimum": 1490,
+          "n": 12,
+          "positive": 12
+        },
+        "error": 0,
+        "mode": 8,
+        "rc": 0
+      },
+      {
+        "after_ns": {
+          "maximum": 230,
+          "median": 220.0,
+          "minimum": 210,
+          "n": 12,
+          "positive": 12
+        },
+        "before_ns": {
+          "maximum": 530,
+          "median": 480.0,
+          "minimum": 430,
+          "n": 12,
+          "positive": 12
+        },
+        "elapsed_ns": {
+          "maximum": 1960,
+          "median": 1755.0,
+          "minimum": 1690,
+          "n": 12,
+          "positive": 12
+        },
+        "error": 0,
+        "mode": 2,
+        "rc": 0
+      }
+    ]
+  },
+  "rollingC-A": {
+    "maximum": 21561,
+    "median": 6536.5,
+    "minimum": 6041,
+    "n": 12,
+    "positive": 12
+  },
+  "rollingC-B": {
+    "maximum": 9021,
+    "median": 1335.5,
+    "minimum": 560,
+    "n": 12,
+    "positive": 12
+  },
+  "unit": "ns"
+}

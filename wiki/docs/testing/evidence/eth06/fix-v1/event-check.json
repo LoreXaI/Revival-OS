@@ -1,0 +1,375 @@
+{
+  "block": {
+    "-": 18,
+    "awk": 2,
+    "grep": 2,
+    "ls": 2,
+    "mktemp": 3,
+    "mv": 3,
+    "readlink": 4
+  },
+  "cases": {
+    "reference": [
+      {
+        "evaluator_child": 0,
+        "index": 1,
+        "replaced": false,
+        "root_rc": 75,
+        "task_cpu_ns": 571799999,
+        "tasks": 32
+      },
+      {
+        "age_s": null,
+        "capacity_df": true,
+        "evaluator_child": 0,
+        "index": 2,
+        "kernel_branch": true,
+        "kernel_child_cpu_ns": 300604791,
+        "kernel_tasks": 30,
+        "replaced": true,
+        "root_rc": 0,
+        "stamp_bracket_ns": [
+          108790090000,
+          108805892000
+        ],
+        "stamp_s": 108,
+        "task_cpu_ns": 1978145400,
+        "tasks": 147
+      },
+      {
+        "age_s": 59,
+        "capacity_df": false,
+        "evaluator_child": 0,
+        "index": 3,
+        "kernel_branch": false,
+        "kernel_child_cpu_ns": 0,
+        "kernel_tasks": 0,
+        "replaced": true,
+        "root_rc": 0,
+        "stamp_bracket_ns": [
+          167618371000,
+          167624201000
+        ],
+        "stamp_s": 167,
+        "task_cpu_ns": 1574794696,
+        "tasks": 109
+      },
+      {
+        "age_s": 119,
+        "capacity_df": false,
+        "evaluator_child": 0,
+        "index": 4,
+        "kernel_branch": true,
+        "kernel_child_cpu_ns": 360328292,
+        "kernel_tasks": 34,
+        "replaced": true,
+        "root_rc": 0,
+        "stamp_bracket_ns": [
+          227632558000,
+          227638324000
+        ],
+        "stamp_s": 227,
+        "task_cpu_ns": 1912728336,
+        "tasks": 143
+      },
+      {
+        "age_s": 61,
+        "capacity_df": false,
+        "evaluator_child": 0,
+        "index": 5,
+        "kernel_branch": true,
+        "kernel_child_cpu_ns": 374713290,
+        "kernel_tasks": 34,
+        "replaced": true,
+        "root_rc": 0,
+        "stamp_bracket_ns": [
+          288650169000,
+          288664239000
+        ],
+        "stamp_s": 288,
+        "task_cpu_ns": 1990559371,
+        "tasks": 143
+      }
+    ],
+    "stock": [
+      {
+        "evaluator_child": 0,
+        "index": 1,
+        "replaced": false,
+        "root_rc": 0,
+        "task_cpu_ns": 566761161,
+        "tasks": 32
+      },
+      {
+        "age_s": null,
+        "capacity_df": true,
+        "evaluator_child": 1,
+        "index": 2,
+        "kernel_branch": true,
+        "kernel_child_cpu_ns": 299952914,
+        "kernel_tasks": 30,
+        "replaced": false,
+        "root_rc": 0,
+        "stamp_bracket_ns": [
+          108250209000,
+          108264939000
+        ],
+        "stamp_s": 108,
+        "task_cpu_ns": 1947370036,
+        "tasks": 148
+      },
+      {
+        "age_s": 60,
+        "capacity_df": false,
+        "evaluator_child": 1,
+        "index": 3,
+        "kernel_branch": true,
+        "kernel_child_cpu_ns": 368418125,
+        "kernel_tasks": 34,
+        "replaced": false,
+        "root_rc": 0,
+        "stamp_bracket_ns": [
+          168226372000,
+          168232606000
+        ],
+        "stamp_s": 168,
+        "task_cpu_ns": 1961606867,
+        "tasks": 144
+      },
+      {
+        "age_s": 60,
+        "capacity_df": false,
+        "evaluator_child": 1,
+        "index": 4,
+        "kernel_branch": true,
+        "kernel_child_cpu_ns": 361870037,
+        "kernel_tasks": 34,
+        "replaced": false,
+        "root_rc": 0,
+        "stamp_bracket_ns": [
+          228158811000,
+          228169247000
+        ],
+        "stamp_s": 228,
+        "task_cpu_ns": 1913307736,
+        "tasks": 144
+      },
+      {
+        "age_s": 60,
+        "capacity_df": false,
+        "evaluator_child": 1,
+        "index": 5,
+        "kernel_branch": true,
+        "kernel_child_cpu_ns": 376259253,
+        "kernel_tasks": 34,
+        "replaced": false,
+        "root_rc": 0,
+        "stamp_bracket_ns": [
+          288163112000,
+          288169122000
+        ],
+        "stamp_s": 288,
+        "task_cpu_ns": 1938154942,
+        "tasks": 144
+      }
+    ],
+    "work-ref": [
+      {
+        "evaluator_child": 0,
+        "index": 1,
+        "replaced": false,
+        "root_rc": 75,
+        "task_cpu_ns": 567475706,
+        "tasks": 32
+      },
+      {
+        "age_s": null,
+        "capacity_df": true,
+        "evaluator_child": 0,
+        "index": 2,
+        "kernel_branch": true,
+        "kernel_child_cpu_ns": 296347124,
+        "kernel_tasks": 30,
+        "replaced": true,
+        "root_rc": 0,
+        "stamp_bracket_ns": [
+          109055482000,
+          109069262000
+        ],
+        "stamp_s": 109,
+        "task_cpu_ns": 1962932904,
+        "tasks": 147
+      },
+      {
+        "age_s": 59,
+        "capacity_df": false,
+        "evaluator_child": 0,
+        "index": 3,
+        "kernel_branch": false,
+        "kernel_child_cpu_ns": 0,
+        "kernel_tasks": 0,
+        "replaced": true,
+        "root_rc": 0,
+        "stamp_bracket_ns": [
+          168838907000,
+          168865990000
+        ],
+        "stamp_s": 168,
+        "task_cpu_ns": 1578815622,
+        "tasks": 109
+      },
+      {
+        "age_s": 120,
+        "capacity_df": false,
+        "evaluator_child": 0,
+        "index": 4,
+        "kernel_branch": true,
+        "kernel_child_cpu_ns": 376683501,
+        "kernel_tasks": 34,
+        "replaced": true,
+        "root_rc": 0,
+        "stamp_bracket_ns": [
+          229265506000,
+          229271775000
+        ],
+        "stamp_s": 229,
+        "task_cpu_ns": 1965535209,
+        "tasks": 143
+      },
+      {
+        "age_s": 59,
+        "capacity_df": false,
+        "evaluator_child": 0,
+        "index": 5,
+        "kernel_branch": false,
+        "kernel_child_cpu_ns": 0,
+        "kernel_tasks": 0,
+        "replaced": true,
+        "root_rc": 0,
+        "stamp_bracket_ns": [
+          288489293000,
+          288495662000
+        ],
+        "stamp_s": 288,
+        "task_cpu_ns": 1571884742,
+        "tasks": 109
+      }
+    ],
+    "work-stock": [
+      {
+        "evaluator_child": 0,
+        "index": 1,
+        "replaced": false,
+        "root_rc": 0,
+        "task_cpu_ns": 572828531,
+        "tasks": 32
+      },
+      {
+        "age_s": null,
+        "capacity_df": true,
+        "evaluator_child": 1,
+        "index": 2,
+        "kernel_branch": true,
+        "kernel_child_cpu_ns": 297438123,
+        "kernel_tasks": 30,
+        "replaced": false,
+        "root_rc": 0,
+        "stamp_bracket_ns": [
+          109618443000,
+          109659499000
+        ],
+        "stamp_s": 109,
+        "task_cpu_ns": 1980514982,
+        "tasks": 148
+      },
+      {
+        "age_s": 59,
+        "capacity_df": false,
+        "evaluator_child": 1,
+        "index": 3,
+        "kernel_branch": false,
+        "kernel_child_cpu_ns": 0,
+        "kernel_tasks": 0,
+        "replaced": false,
+        "root_rc": 0,
+        "stamp_bracket_ns": [
+          168180817000,
+          168186914000
+        ],
+        "stamp_s": 168,
+        "task_cpu_ns": 1574686504,
+        "tasks": 110
+      },
+      {
+        "age_s": 119,
+        "capacity_df": false,
+        "evaluator_child": 1,
+        "index": 4,
+        "kernel_branch": true,
+        "kernel_child_cpu_ns": 372814535,
+        "kernel_tasks": 34,
+        "replaced": false,
+        "root_rc": 0,
+        "stamp_bracket_ns": [
+          228411854000,
+          228418029000
+        ],
+        "stamp_s": 228,
+        "task_cpu_ns": 1938868157,
+        "tasks": 144
+      },
+      {
+        "age_s": 60,
+        "capacity_df": false,
+        "evaluator_child": 1,
+        "index": 5,
+        "kernel_branch": true,
+        "kernel_child_cpu_ns": 376583123,
+        "kernel_tasks": 34,
+        "replaced": false,
+        "root_rc": 0,
+        "stamp_bracket_ns": [
+          288955222000,
+          288967004000
+        ],
+        "stamp_s": 288,
+        "task_cpu_ns": 1969804742,
+        "tasks": 144
+      }
+    ]
+  },
+  "contrasts": {
+    "idle": {
+      "events_coverage_delta": -34,
+      "events_exec_delta": -4,
+      "health": {
+        "external_mv": -10,
+        "submit_replacement": -10
+      },
+      "remaining_delta": -24,
+      "task_delta": {
+        "cron_health": -2,
+        "events": -38,
+        "storage": -18,
+        "supervise": 0
+      }
+    },
+    "ram": {
+      "events_coverage_delta": -34,
+      "events_exec_delta": -4,
+      "health": {
+        "external_mv": -10,
+        "submit_replacement": -10
+      },
+      "remaining_delta": -24,
+      "task_delta": {
+        "cron_health": -2,
+        "events": -38,
+        "storage": -18,
+        "supervise": 0
+      }
+    }
+  },
+  "fit_allowed": false,
+  "physical": false
+}

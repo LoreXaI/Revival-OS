@@ -1,0 +1,147 @@
+{
+  "arm": {
+    "59": {
+      "exec_after_launch": {
+        "awk": 1,
+        "ls": 1
+      },
+      "tasks": 2,
+      "updated": []
+    },
+    "60": {
+      "exec_after_launch": {
+        "awk": 3,
+        "grep": 2,
+        "ls": 3,
+        "mktemp": 3,
+        "mv": 3,
+        "readlink": 4
+      },
+      "tasks": 36,
+      "updated": [
+        "kernel-check",
+        "scsi-timeouts-sdx",
+        "scsi-timeouts-sdy"
+      ]
+    },
+    "61": {
+      "exec_after_launch": {
+        "awk": 3,
+        "grep": 2,
+        "ls": 3,
+        "mktemp": 3,
+        "mv": 3,
+        "readlink": 4
+      },
+      "tasks": 36,
+      "updated": [
+        "kernel-check",
+        "scsi-timeouts-sdx",
+        "scsi-timeouts-sdy"
+      ]
+    }
+  },
+  "fit_allowed": false,
+  "fragment_sha256": [
+    "31c8ee5fa1a538ec676e9b462e9a6ba7330d035ec9c580ffd6c15215b107c1f8",
+    "757979ebd8c6250bbc1541ea6920a0dcaab096d8ae3aec3d9a90f9efca096b07",
+    "f099c5205b60f13c6fb17df853d0ee6a7dc5b0ee3e65f51802dca53c210a420c",
+    "2f9db4412af10efaaab0169f131407e4ea826c953522ee4b67283c8922900c23"
+  ],
+  "host": {
+    "59": {
+      "exec_after_launch": {},
+      "tasks": 2,
+      "updated": []
+    },
+    "60": {
+      "exec_after_launch": {
+        "grep": 2
+      },
+      "tasks": 36,
+      "updated": [
+        "kernel-check",
+        "scsi-timeouts-sdx",
+        "scsi-timeouts-sdy"
+      ]
+    },
+    "61": {
+      "exec_after_launch": {
+        "grep": 2
+      },
+      "tasks": 36,
+      "updated": [
+        "kernel-check",
+        "scsi-timeouts-sdx",
+        "scsi-timeouts-sdy"
+      ]
+    }
+  },
+  "inputs": {
+    "cf205050549800bd6593fad9b82eab1fc34fc8c7": {
+      "storage-events/revival-storage-events": "fe74831f2ccfb47e7d273a1cb74d11ac530846dcaacc6dab91dfe7479d48c65a",
+      "storage-events/storage-events-lib.sh": "2db6d8cd48858f9c49624aec4abacee96620ea54c66344317cec90e782f26807",
+      "storage-policy/defaults.tsv": "40eec1bcc983f9b73ccb93867456a15773c87bdc0fbd763190872af83e3f72a4",
+      "storage-policy/storage-settings.sh": "81d2448492383ea03b14347b3a2db9e93502655331a26664b2b7b65669ae6e47",
+      "storage-policy/storage-topology.sh": "70437b8831879d7c023b4252a6779f4a5fffd4db6a31c77c5784cbe220eb5cea"
+    },
+    "e08fad155df79cfed2047ac12942c120c614b9e2": {
+      "storage-events/revival-storage-events": "881fbf0bce59e4a153d8f9262c21f2f22b04435da61eab9385f136f30adb0a10",
+      "storage-events/storage-events-lib.sh": "2db6d8cd48858f9c49624aec4abacee96620ea54c66344317cec90e782f26807",
+      "storage-policy/defaults.tsv": "40eec1bcc983f9b73ccb93867456a15773c87bdc0fbd763190872af83e3f72a4",
+      "storage-policy/storage-settings.sh": "81d2448492383ea03b14347b3a2db9e93502655331a26664b2b7b65669ae6e47",
+      "storage-policy/storage-topology.sh": "70437b8831879d7c023b4252a6779f4a5fffd4db6a31c77c5784cbe220eb5cea"
+    }
+  },
+  "matrix": [
+    "policy 1 5",
+    "1 59 0",
+    "1 60 1",
+    "1 61 1",
+    "1 119 1",
+    "1 120 1",
+    "1 121 1",
+    "1 299 1",
+    "1 300 1",
+    "1 301 1",
+    "2 59 0",
+    "2 60 0",
+    "2 61 0",
+    "2 119 0",
+    "2 120 1",
+    "2 121 1",
+    "2 299 1",
+    "2 300 1",
+    "2 301 1",
+    "5 59 0",
+    "5 60 0",
+    "5 61 0",
+    "5 119 0",
+    "5 120 0",
+    "5 121 0",
+    "5 299 0",
+    "5 300 1",
+    "5 301 1",
+    "different due",
+    "reversed due",
+    "malformed due",
+    "extra due",
+    "short due",
+    "empty due",
+    "absent due",
+    "step 159 0 0",
+    "step 160 1 0",
+    "step 219 0 0",
+    "step 220 1 0",
+    "step 279 0 0",
+    "step 339 1 0",
+    "step 399 1 0",
+    "step 400 0 1"
+  ],
+  "p1_files_match": true,
+  "runtime_sha256": {
+    "arm_busybox": "2140553f24b1b34d1e29cba688e003dab85dca619bee1d67102a1e748979a897",
+    "host_busybox": "df12634c17fcdca839ae5dc47d7627b7558511f7645de7c99ccf097a0f28ed5b",
+    "qemu_arm": "fb33bdb2d95dcbe87c958c98edba56ff3370fac56b9d9555d1c7c09ca60e130c"
+  }
+}

@@ -1,0 +1,346 @@
+{
+  "descriptive_difference": {
+    "quiet": {
+      "busy_ticks": 50,
+      "task_creations": 88
+    },
+    "tail": {
+      "busy_ticks": -48,
+      "task_creations": -73
+    },
+    "warm": {
+      "busy_ticks": 1,
+      "task_creations": 0
+    }
+  },
+  "fit_allowed": false,
+  "paired": false,
+  "profile": "standby",
+  "spans": {
+    "cal-1": {
+      "short_1": {
+        "busy_ticks": 0,
+        "hi_ns": 10000000,
+        "lo_ns": 0,
+        "shell_ticks": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "system_ticks": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "task_creations": 0
+      },
+      "short_2": {
+        "busy_ticks": 0,
+        "hi_ns": 20000000,
+        "lo_ns": 0,
+        "shell_ticks": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "system_ticks": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "task_creations": 0
+      },
+      "short_3": {
+        "busy_ticks": 1,
+        "hi_ns": 20000000,
+        "lo_ns": 0,
+        "shell_ticks": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "system_ticks": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "task_creations": 0
+      }
+    },
+    "cal-2": {
+      "short_1": {
+        "busy_ticks": 1,
+        "hi_ns": 20000000,
+        "lo_ns": 0,
+        "shell_ticks": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "system_ticks": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "task_creations": 0
+      },
+      "short_2": {
+        "busy_ticks": 0,
+        "hi_ns": 30000000,
+        "lo_ns": 0,
+        "shell_ticks": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "system_ticks": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "task_creations": 1
+      },
+      "short_3": {
+        "busy_ticks": 1,
+        "hi_ns": 30000000,
+        "lo_ns": 0,
+        "shell_ticks": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "system_ticks": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "task_creations": 0
+      }
+    },
+    "ord-1": {
+      "quiet": {
+        "busy_ticks": 175,
+        "hi_ns": 8020000000,
+        "lo_ns": 7980000000,
+        "shell_ticks": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "system_ticks": [
+          42,
+          0,
+          133,
+          625,
+          0,
+          0,
+          0,
+          0
+        ],
+        "task_creations": 310
+      },
+      "tail": {
+        "busy_ticks": 29,
+        "hi_ns": 3020000000,
+        "lo_ns": 2980000000,
+        "shell_ticks": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "system_ticks": [
+          6,
+          0,
+          23,
+          271,
+          0,
+          0,
+          0,
+          0
+        ],
+        "task_creations": 56
+      },
+      "warm": {
+        "busy_ticks": 1,
+        "hi_ns": 1020000000,
+        "lo_ns": 980000000,
+        "shell_ticks": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "system_ticks": [
+          1,
+          0,
+          0,
+          99,
+          0,
+          0,
+          0,
+          0
+        ],
+        "task_creations": 1
+      }
+    }
+  },
+  "standby_guest_phases": {
+    "reference": {
+      "exact": 0,
+      "initial": [
+        209,
+        68
+      ],
+      "jointly_at_least": 35,
+      "n": 290,
+      "ranges": [
+        [
+          136,
+          236.0,
+          436
+        ],
+        [
+          36,
+          69.5,
+          205
+        ]
+      ],
+      "target": [
+        310,
+        56
+      ]
+    },
+    "stock": {
+      "exact": 0,
+      "initial": [
+        209,
+        68
+      ],
+      "jointly_at_least": 33,
+      "n": 290,
+      "ranges": [
+        [
+          140,
+          234.0,
+          437
+        ],
+        [
+          36,
+          74.5,
+          203
+        ]
+      ],
+      "target": [
+        222,
+        129
+      ]
+    }
+  },
+  "stock": {
+    "quiet": {
+      "busy_ticks": 125,
+      "hi_ns": 8010000000,
+      "lo_ns": 7990000000,
+      "shell_ticks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "system_ticks": [
+        29,
+        0,
+        95,
+        675,
+        0,
+        0,
+        1,
+        0
+      ],
+      "task_creations": 222
+    },
+    "tail": {
+      "busy_ticks": 77,
+      "hi_ns": 3010000000,
+      "lo_ns": 2990000000,
+      "shell_ticks": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "system_ticks": [
+        19,
+        0,
+        56,
+        223,
+        0,
+        0,
+        2,
+        0
+      ],
+      "task_creations": 129
+    },
+    "warm": {
+      "busy_ticks": 0,
+      "hi_ns": 1010000000,
+      "lo_ns": 990000000,
+      "shell_ticks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "system_ticks": [
+        0,
+        0,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0
+      ],
+      "task_creations": 1
+    }
+  },
+  "timing_eligible": false
+}
