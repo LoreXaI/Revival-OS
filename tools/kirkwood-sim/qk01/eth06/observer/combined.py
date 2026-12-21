@@ -72,7 +72,27 @@ def plan(base):
                     limits="No SMART validity or safety claim. Physical use requires guard SHA and separate qualification."))
 
 
-def trial(base, context, profile, phase, arm):
+def trial(base, context, profile, phase, arm, *, reduce=None, trace=None, overlap=None):
+    """Optional one-at-a-time reductions act before queueing and rounding.
+
+    The default path must reproduce combined-v1 byte for byte. The link
+    remains fixed. Trace separates CPU dispatch and SMB wait behind NFS.
+    """
+    def cost(name, ns):
+        if reduce and name == reduce[0]:
+            return ns - ns * reduce[1] // 100
+        return ns
+
+    if reduce is not None and (reduce[0] not in (
+            "tx_cpu", "worker_extra", "stack_base", "pressure_cpu", "tx_residual",
+            "pressure_wait", "health", "irq-watch", "web", "thermal", "supervisor",
+            "storage", "dashboard", "nfs") or reduce[1] not in (5,10,20) or overlap):
+        raise ValueError("outside sensitivity design")
+    if overlap not in (None, "queue", "stack", "both"):
+        raise ValueError("unknown overlap")
+    if trace is not None:
+        trace["link_wait_ns"] = 0
+        trace["absorbed_ns"] = 0
     nfs, dash, disk, pressure = context
     if (arm not in ARMS or phase not in PHASES or
             any(x not in allowed for x, allowed in zip(context, CONTEXT.values(), strict=True))):
@@ -84,10 +104,12 @@ def trial(base, context, profile, phase, arm):
     link = 0
 
     def cpu(owner, ns, after):
-        clock.submit(owner, "task", lambda: Slice(ns, 0, after))
+        clock.submit(owner, "task", lambda: Slice(cost(owner, ns), 0, after))
 
-    def transmit(size, callback):
+    def transmit(size, callback, *, smb=False):
         nonlocal link
+        if trace is not None and smb:
+            trace["link_wait_ns"] += max(0, link-clock.now)
         link = max(link, clock.now)+size*MIB*8
         clock.at(link, "TX", callback)
 
@@ -151,10 +173,14 @@ def trial(base, context, profile, phase, arm):
         size = SIZES[index]
         tx, wall = base[f"tx{size}"]
         gain = int(median(base["direct_pairs_ns"][str(size)]))
-        worker = tx+80*MS*size//8-direct*gain*p["direct_pct"]//100
+        worker = tx-direct*gain*p["direct_pct"]//100
         worker -= reuse*AVOIDED[size]*p["reuse_us"]*1000
-        stack = (p["stack_ms"]+pressure*p["pressure_ms"])*MS*size//8
-        delay = wall-tx+pressure*p["stall_ms"]*MS*size//8
+        worker = cost("tx_cpu", worker) + cost("worker_extra", 80*MS*size//8)
+        stack = cost("stack_base", p["stack_ms"]*MS*size//8)
+        stack += cost("pressure_cpu", pressure*p["pressure_ms"]*MS*size//8)
+        tx_delay = cost("tx_residual", wall-tx)
+        delay = tx_delay
+        delay += cost("pressure_wait", pressure*p["stall_ms"]*MS*size//8)
         if min(worker,stack,delay)<0:
             raise ValueError("negative service")
         def done():
@@ -164,21 +190,37 @@ def trial(base, context, profile, phase, arm):
             else:
                 read(index+1)
         def piece(j):
+            ready = clock.now
             def quarter(x):
                 return x*(j+1)//4-x*j//4
             def after():
                 def resume():
                     if j == 3:
-                        transmit(size, done)
+                        transmit(size, done, smb=True)
                     else:
                         piece(j+1)
-                clock.at(clock.now+quarter(delay), "resume", resume)
+                # Alternative sensitivity only. Count overlapping time once,
+                # capped by this chunk's TX residual. Preserve service and
+                # pressure wait. The original model keeps both serial.
+                absorbed = 0
+                if overlap:
+                    queued = clock.now-ready-quarter(worker)-quarter(stack)
+                    if queued < 0:
+                        raise ValueError("overlap requires unscaled CPU owners")
+                    if overlap in ("queue", "both"):
+                        absorbed += queued
+                    if overlap in ("stack", "both"):
+                        absorbed += quarter(stack)
+                    absorbed = min(absorbed, quarter(tx_delay))
+                    if trace is not None:
+                        trace["absorbed_ns"] += absorbed
+                clock.at(clock.now+quarter(delay)-absorbed, "resume", resume)
             cpu("worker", quarter(worker), lambda: cpu("stack", quarter(stack), after))
         piece(0)
 
     clock.at(START, "first-SMB", lambda:read(0))
     clock.run(sweep.HORIZON)
-    if clock.stopped!="delivered" or len(delivered)!=7 or delivered[-1]<COMMON:
+    if clock.stopped!="delivered" or len(delivered)!=7 or (not overlap and delivered[-1]<COMMON):
         raise RuntimeError("uncovered horizon")
     # Task FIFO only, each service interval contiguous. Clip carry-in and
     # unfinished jobs; queue wait, TX and engine delay are NOT CPU service.
@@ -188,6 +230,22 @@ def trial(base, context, profile, phase, arm):
             used[name] += min(ns,end-START)
     if clock.current:
         used[clock.current.name] += min(clock.current.used, clock.now-START)
+    if trace is not None:
+        # All jobs have the same priority, no preemption. At most one
+        # SMB stage can be ready at a time. Partition its waits by owner.
+        waiting = Counter()
+        previous = []
+        for owner, ready, end, ns in clock.jobs:
+            if owner in ("worker", "stack"):
+                start = end-ns
+                for other, left, right in reversed(previous):
+                    if right <= ready:
+                        break
+                    waiting[other] += min(start, right) - max(left, ready)
+                previous.clear()
+            else:
+                previous.append((owner, end-ns, end))
+        trace["queue_by_owner"] = dict(waiting)
     elapsed = delivered[-1]
     busy = sum(used.values())
     if not 0 <= busy <= elapsed:
@@ -201,8 +259,8 @@ def trial(base, context, profile, phase, arm):
                 busy_ns_per_MiB=round(busy/49), worker_ns_per_MiB=round(used["worker"]/49),
                 rate_MiB_s=round(49*SEC/elapsed,8), slack10_ns=49*SEC//10-elapsed,
                 nfs_MiB=len(nfs_done), nfs_MiB_s=round(len(nfs_done)*SEC/elapsed,8),
-                nfs_4s_MiB=sum(t<=COMMON for t in nfs_done),
-                smb_4s_MiB=sum(s for t,s in zip(delivered,SIZES) if t<=COMMON))
+                nfs_4s_MiB=sum(t<=COMMON for t in nfs_done) if elapsed>=COMMON else None,
+                smb_4s_MiB=sum(s for t,s in zip(delivered,SIZES) if t<=COMMON) if elapsed>=COMMON else None)
 
 
 def summarize(rows):
