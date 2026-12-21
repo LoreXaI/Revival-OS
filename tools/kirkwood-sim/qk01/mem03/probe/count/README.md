@@ -19,3 +19,15 @@ cp Kbuild test-drain.py "$WORK/"
 ```
 
 Per ripristinare il modulo di riferimento usare [il sorgente invariato](../xor_lab_v3.c) con il suo Kbuild. Nessuna autorizzazione al caricamento.
+
+## Confronto indipendente della matrice ridotta
+
+Da `tools/kirkwood-sim/qk01` si possono ripetere il pronostico basato su v1 e la riduzione dei campioni v3-count. Il secondo comando usa una lista JSON privata delle righe terminali del modulo nell’ordine del piano, senza la riga di sigillo. Il primo blocco di 12 da solo verifica il pilota. Il secondo richiede gli stessi 12 seguiti dalle 36 osservazioni. La verifica di avvio, integrità della sessione, sigillo e rimozione dello staging resta esterna.
+
+```sh
+python3 -B -m mem03.probe.count.forecast ../../../wiki/docs/testing/evidence/qk01/xor-v1/physical.json
+python3 -B -m mem03.probe.count.review "$ROWS"
+python3 -B -m unittest mem03.probe.count.test_review
+```
+
+Per ogni geometria si confronta la mediana dei tre rapporti appaiati di durata QD2/CPU e QD2/QD1. Il valore sotto uno indica che QD2 finisce prima. Il modello v1 copre tre rotazioni, quattro quote di lavoro sincrono e due ipotesi di pressione aggiuntiva a QD2. I 24 scenari sono una sensibilità a carico applicativo nullo. La geometria dei buffer e la strumentazione della sonda sono cambiate. Uno scarto fuori intervallo richiede diagnosi. Non autorizza a ritarare i coefficienti sulla stessa prova. La risoluzione di 10 ms dei tick del chiamante può lasciare valori nulli anche in presenza di lavoro CPU.
