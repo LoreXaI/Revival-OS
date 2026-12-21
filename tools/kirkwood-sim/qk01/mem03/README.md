@@ -4,9 +4,9 @@ Studio iniziale e qualifiche separate per la r5 a `8caabe228351774008f58f93c66f6
 
 ## Esito delle qualifiche per la r5
 
-* **S1**. Le quattro varianti sono funzionali nel GET diagnostico. Il confronto di prestazioni resta sospeso già al riferimento. Riaprire con copertura dei tempi CPU e causa delle ritrasmissioni verificata sul controllo iniziale. Misurare separatamente i due fattori e poi l'interazione.
-* **[X0D](probe/count/README.md)**. QD2 accorcia le ondate rispetto a QD1 in tutte le terne. La copia resta sulla CPU. L’esperimento successivo è quello già previsto con sentinella applicativa, 18 finestre a 16 e 256 KiB. Non si può attribuire ai servizi la riduzione del tempo di attesa osservata dalla sonda.
-* **[0011](check-cpu/README.md)**. Il controllo CPU nativo rimuove i soli invii del check previsto. Il tempo utile recuperato rimane indeterminato. Ripetere solo se si può distinguere il lavoro servito sulla CPU e il costo del polling a parità di avanzamento. Il [controllo del parametro nel guest](check-cpu/guest/README.md) riproduce il motivo dell'arresto iniziale.
+* **S1**. Le quattro varianti sono funzionali nel GET diagnostico. Il confronto di prestazioni resta sospeso già al riferimento. Ripartire da un controllo ripetibile e misurare le regressioni TCP per patch. La diagnosi del trasporto prosegue su GE0/GE1. Misurare separatamente i due fattori e poi l'interazione.
+* **[X0D](probe/count/README.md)**. QD2 accorcia le ondate rispetto a QD1 in tutte le terne. La copia resta sulla CPU. Nelle [18 finestre con lettore](closure/README.md) il progresso aggiuntivo rispetto a QD1 è +0,26% e +4,83% a 16 e 256 KiB. La profondità due resta sperimentale. Il [confronto nativo](closure/native_plan.py) separa il controllo kernel dalla CPU scalare.
+* **[0011](check-cpu/README.md)**. Il controllo CPU nativo rimuove i soli invii del check previsto. Il tempo utile recuperato rimane indeterminato. Archiviata su H3. La decisione sull'opzione Async TX è separata. Il [controllo del parametro nel guest](check-cpu/guest/README.md) riproduce il motivo dell'arresto iniziale.
 * **0010**. Resta esclusa per la lettura diretta. Serve evidenza di biofill eseguito per riaprirla.
 
 ## Come leggere la matrice
@@ -54,7 +54,7 @@ La [proposta di verifica differita](kernel/CHECK.md) descrive perché il control
 
 Il costo ammesso dipende dal controllo. Per scegliere misurare prima polling, costo CPU nativo e riconsegna. Una callback che riaccoda un lavoro può perdere il margine. Senza lavoro applicativo pronto non si recupera servizio per semplice delega.
 
-## Prove ridotte e decisioni
+## Piano iniziale delle prove ridotte
 
 1. **H3 r5, [S1 direct](../mem02/samba/direct/README.md)**. Prima scelta. Due librerie costruite dalla stessa base, un solo listener privato in RAM, nessun cambio al servizio ordinario. Verificare separatamente il provider e i casi di annullamento. Quattro coppie S1 originale/diretto in ordine AB, BA, BA, AB per GET sintetico da 49 MiB con READ da 8 MiB. Ripetere le quattro coppie con offerta NFS di 8 MiB/s solo se il primo confronto è valido. Fissare prima margini da controllo S1 ripetuto e copertura CPU a pari byte. Registrare SHA, ritardi per READ e pause, memoria di picco e trattenuta, CPU sistema e worker, progressione NFS effettiva, fault, discovery e pulizia. Tenere separati i dati con sonde. Richiedere risparmio CPU ripetuto nei due ordini senza regressioni oltre i margini. Con deriva o copertura insufficiente sospendere il giudizio.
 2. **X0D in RAM, [sonda v3](probe/README.md)**. 12 piloti e 36 finestre, stesso insieme di otto slot. Misurare se almeno due richieste sono realmente pendenti. Solo se la profondità cambia e il costo lo giustifica, ripetere le tre rotazioni XOR3 a 16 e 256 KiB con sentinella CPU identica (18 finestre). Separare l'eventuale prova CESA. Tenere QD1 se il vantaggio di QD2 scompare col p95 o col progresso applicativo. Nessuna estensione automatica a QD4/8.

@@ -3,7 +3,7 @@ import gzip
 import json
 from pathlib import Path
 from hashlib import sha256
-from . import parity, score, stock, accounting
+from . import parity, score, stock, accounting, native, native_plan
 
 DATA = Path(__file__).resolve().parents[5] / "wiki/docs/testing/evidence/mem03-close/v1"
 
@@ -25,7 +25,8 @@ def check(directory=DATA):
     results = parity.report(samples)
     errors = score.score(results, prior)
     for name, value in (("stock", control), ("accounts", accounts), ("measured", results), ("residuals", errors),
-                        ("qd1", parity.first_depth(results))):
+                        ("qd1", parity.first_depth(results)), ("native", native.evaluate()),
+                        ("native-plan", native_plan.plan())):
         if value != read(name + ".json"):
             raise ValueError(f"{name} mismatch")
     return control, results, errors
