@@ -12,6 +12,9 @@ def check(ok, label):
 def verify(folder, runner):
     r=json.loads((folder/"result.json").read_bytes())
     frames=json.loads((folder/"geometry.json").read_bytes())
+    return verify_data(r, frames, runner)
+
+def verify_data(r, frames, runner, window=65535):
     # The published source names the guest-only fixture variable explicitly.
     source = runner.read_bytes()
     archived = source.replace(b"fixture_auth", b"token")
@@ -58,7 +61,7 @@ def verify(folder, runner):
                 inner.append((s["end_B"],s["size_B"],s["space_after_B"]))
     shape=r["shape"]
     check(shape["all_contiguous"] and not any(shape["sequence_audit"].values()),"sequence summary")
-    check(shape["client_windows_B"]=={"65535":shape["client_acks"]},"advertised window summary")
+    check(shape["client_windows_B"]=={str(window):shape["client_acks"]},"advertised window summary")
     print("PASS",mtu,len(plan),"READs",len(frames),"frames","internal short segments",dict(Counter(inner)))
 
 if __name__=="__main__":
