@@ -1,0 +1,85 @@
+{
+  "changed_properties": 8,
+  "fit_allowed": false,
+  "h3_files": 76,
+  "ordinary": {
+    "live_verified": false,
+    "sha256": "f84e7320300dc3f706383d9da3c0f14327514caa1ff747437447821bc6e63794",
+    "sysfs_fstab": "defaults"
+  },
+  "physical": false,
+  "profiles": [
+    {
+      "dtb_B": 11692,
+      "dtb_sha256": "d0f1a865bbe99b5a4d41a97827a1626229eb04851b00c481af2d8aea114488bb",
+      "notes_sha256": "9ce679ae4df0c0a17b2d8946589cc843e12a625c8c52ed77a16dbae2bb9fd7b7",
+      "prefix_margin_B": 169692,
+      "profile": "H3",
+      "status": "archive_verified",
+      "wrapper_B": 1665316,
+      "wrapper_sha256": "180279fab746aa9adb491fd4dc784abf2aa5590e24dbe06dda0d8d420d2a2b6c",
+      "zImage_sha256": "2f75e1e13ab658aad9e11211d98b3ce45f85730a00e8546495d586c24a38e50f"
+    },
+    {
+      "dtb_B": 11828,
+      "dtb_sha256": "5864b79f62f17c212a2459d99eed70e85aee853463e56a6f064c7c7d67e96c9a",
+      "notes_sha256": "9ce679ae4df0c0a17b2d8946589cc843e12a625c8c52ed77a16dbae2bb9fd7b7",
+      "prefix_margin_B": 169556,
+      "profile": "H3+01B",
+      "status": "archive_verified",
+      "wrapper_B": 1665452,
+      "wrapper_sha256": "8728256d6be099dfb7d426b9b83e2c2a01aec9d163bee9f616a8615df11caaa2",
+      "zImage_sha256": "2f75e1e13ab658aad9e11211d98b3ce45f85730a00e8546495d586c24a38e50f"
+    },
+    {
+      "dtb_B": 11692,
+      "dtb_sha256": "d0f1a865bbe99b5a4d41a97827a1626229eb04851b00c481af2d8aea114488bb",
+      "notes_sha256": "7cb74764fc063fa5b805c236f7d16f0a90f9cff753dfd02eb9afa6aa01dc5ecb",
+      "prefix_margin_B": 167276,
+      "profile": "T0",
+      "status": "prior_in_memory_only",
+      "wrapper_B": 1667732,
+      "wrapper_sha256": "c83476a15b9183d5e18b30fc305914be3facc78c10a3a862f5727d7506a96896",
+      "zImage_sha256": "00dc9d1fee60ec71b8b5d58ff69f4fd2010ee6d9a00eac44a8bdfb0e6fcfad6b"
+    },
+    {
+      "dtb_B": 11828,
+      "dtb_sha256": "5864b79f62f17c212a2459d99eed70e85aee853463e56a6f064c7c7d67e96c9a",
+      "notes_sha256": "7cb74764fc063fa5b805c236f7d16f0a90f9cff753dfd02eb9afa6aa01dc5ecb",
+      "prefix_margin_B": 167140,
+      "profile": "T0+01B",
+      "status": "size_only",
+      "wrapper_B": 1667868,
+      "wrapper_sha256": null,
+      "zImage_sha256": "00dc9d1fee60ec71b8b5d58ff69f4fd2010ee6d9a00eac44a8bdfb0e6fcfad6b"
+    }
+  ],
+  "receipts_only_t0": {
+    "banks_B": 95536,
+    "driver_bss_delta_B": 95584,
+    "driver_sha256": "bb64d0aabb9dc147519f5272438950c386a6c66f6dc1f1441e392a1209e89399",
+    "elf_sha256": "131b71f262a5e9022203cacd040e685d5e1ae88b5acfa59247c4fe5439dd8230",
+    "resident_delta_B": 111968
+  },
+  "rescue": {
+    "all_modules": 25,
+    "auto_requests": 1,
+    "differences": [
+      "marvell-cesa",
+      "md-mod"
+    ],
+    "expanded_B": 16185344,
+    "matching_modules": 23,
+    "matching_storage_modules": [
+      "scsi_common",
+      "scsi_mod",
+      "bsg",
+      "libata",
+      "sd_mod",
+      "pci-mvebu",
+      "sata_mv"
+    ],
+    "sysfs_init": "ro"
+  },
+  "rootfs1_sha256": "8c0fe2a5822c8911756de5d0f048e3ca6d54ffce3737d01d7be2ed55da460f9a"
+}

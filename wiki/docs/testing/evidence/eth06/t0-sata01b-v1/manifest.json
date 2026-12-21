@@ -1,0 +1,21 @@
+{
+  "attachments": {
+    "combined.json": "4e644f7f259d3a060fd505f225b878dfbc67f0265ee302b1a9e6a89f54486eb3",
+    "inputs.json": "5577ca98219a41cd6fec1291cd555873450361b2101583481caba00e60d9c0e9",
+    "toggle.json": "d689e12350c2f011b4198eb52946118101634456fb8586fc0339a2a658bec448"
+  },
+  "reproduce": [
+    "Prepare the historical inputs as documented under tools/kirkwood-sim/qk01/eth06/turn. Run python3 -B check_toggle.py there.",
+    "Private archive required for audit.py and combo/combo.py. Compare their stdout with inputs.json and combined.json respectively."
+  ],
+  "scope": "Offline layout and sequential replay. No flashable images retained or target measurements. The combined replay supersedes the size-only estimate in inputs.json.",
+  "sources": {
+    "../t0/SHA256SUMS": "d19d2a0c55562998196c35818fc13a834b636ee3b3cd182c75a4fbfd2279c362",
+    "audit.py": "e69e1b0ba601c341312ffd5a49e794983996bcd0f54ff30bc8c4b6038ca3b06e",
+    "check_toggle.py": "5f44550f313d00c2d6ae8836f3cad992f68c4fbb4992d88e0702db424100e10d",
+    "combo/SHA256SUMS": "57bd4c98e282435a0fbb93777a50121dfe6ed77d62084b553bef6da7e9685d6b",
+    "combo/combo.py": "1408e3d4c11aa8145f87181096f864ad7ef5376d321796814fa35e7edad4f00d"
+  },
+  "topic": "eth06",
+  "version": "t0-sata01b-v1"
+}

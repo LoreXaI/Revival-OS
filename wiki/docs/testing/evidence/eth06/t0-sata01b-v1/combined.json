@@ -1,0 +1,81 @@
+{
+  "booted": false,
+  "checked_modules": 49,
+  "driver_runtime_checked": false,
+  "dtb_B": 11828,
+  "dtb_sha256": "5864b79f62f17c212a2459d99eed70e85aee853463e56a6f064c7c7d67e96c9a",
+  "exports": 6301,
+  "fit_allowed": false,
+  "images_saved": false,
+  "input_members": 941,
+  "live_reservations_checked": false,
+  "modules_loaded": false,
+  "physical": false,
+  "prior_wrapper_reproduced": true,
+  "rootfs1_sha256": "8c0fe2a5822c8911756de5d0f048e3ca6d54ffce3737d01d7be2ed55da460f9a",
+  "schema": "eth-t0-v4-sata-01b-offline-1",
+  "shared_inputs_sha256": "44d5ca1071e695f7cb92e292ad2720224a0817c8c41bbd1bd10702db29ab0c90",
+  "stock_pair_reverified": true,
+  "strong_imports": 1831,
+  "variants": {
+    "H3+01B": {
+      "bad_inputs_rejected": [
+        "altered_kernel",
+        "extra",
+        "header_crc",
+        "kernel_crc",
+        "truncated",
+        "wrong_dtb",
+        "wrong_label",
+        "wrong_load"
+      ],
+      "driver_sha256": "ec2da70490dd3e97508f5230b799f371b9983ebf0ff86177cd1e7cedab1edc49",
+      "elf_sha256": "ec2f5d6983d8de5e98781f36a6aaf41779b12edddd6b4fb4e45cbab861d3e8f4",
+      "label": "Revival Kirkwood direct",
+      "notes_sha256": "9ce679ae4df0c0a17b2d8946589cc843e12a625c8c52ed77a16dbae2bb9fd7b7",
+      "parameters_0600": [],
+      "prefix_free_B": 169556,
+      "resident_B": 5358192,
+      "slot_free_B": 431700,
+      "stage_gap_B": 2997648,
+      "workspace": "Decompressor workspace bound: 103,448 B within 4,194,304 B reserved",
+      "wrapper_B": 1665452,
+      "wrapper_sha256": "8728256d6be099dfb7d426b9b83e2c2a01aec9d163bee9f616a8615df11caaa2",
+      "zImage_B": 1653560,
+      "zImage_sha256": "2f75e1e13ab658aad9e11211d98b3ce45f85730a00e8546495d586c24a38e50f"
+    },
+    "T0+01B": {
+      "bad_inputs_rejected": [
+        "altered_kernel",
+        "extra",
+        "header_crc",
+        "kernel_crc",
+        "truncated",
+        "wrong_dtb",
+        "wrong_label",
+        "wrong_load"
+      ],
+      "driver_sha256": "bb64d0aabb9dc147519f5272438950c386a6c66f6dc1f1441e392a1209e89399",
+      "elf_sha256": "131b71f262a5e9022203cacd040e685d5e1ae88b5acfa59247c4fe5439dd8230",
+      "label": "ETH-T0 v4 + 01B",
+      "notes_sha256": "7cb74764fc063fa5b805c236f7d16f0a90f9cff753dfd02eb9afa6aa01dc5ecb",
+      "parameters_0600": [
+        "t0_ifindex",
+        "t0_peer",
+        "t0_port",
+        "t0_offset",
+        "t0_capture"
+      ],
+      "prefix_free_B": 167140,
+      "resident_B": 5470160,
+      "slot_free_B": 429284,
+      "stage_gap_B": 2885680,
+      "workspace": "Decompressor workspace bound: 103,448 B within 4,194,304 B reserved",
+      "wrapper_B": 1667868,
+      "wrapper_sha256": "85a9566f3bf97e6fc700bd4ac6b89758e23e6030f07d9b7598630d59eaa3ef1e",
+      "zImage_B": 1655976,
+      "zImage_sha256": "00dc9d1fee60ec71b8b5d58ff69f4fd2010ee6d9a00eac44a8bdfb0e6fcfad6b"
+    }
+  },
+  "wrapper_fixture_sha256": "7fda2dbc46780ecf924c5340fc424c49d1887d67308cd463c2ff69a34729e3c0"
+}

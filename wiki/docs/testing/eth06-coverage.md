@@ -28,11 +28,17 @@ A ogni lotto chiuso si aggiorna la riga interessata con esito, fonte e prossimo 
 
 ## Prossime decisioni
 
-**F0 ha la precedenza.** La [quiete H3](eth06.md#quiete-fisica-del-solo-fix-e-costo-delle-chiamate) è descrittiva. La [custodia senza GET](eth06.md#guardiano-c-su-h3-e-finestra-sotto-carico) è riuscita. La prima finestra RAM sotto carico è interrotta. La [negoziazione senza login](eth06.md#come-verificare-il-rilascio-delle-risorse-di-samba) riproduce i due descrittori aggiuntivi. Prima del GET restano da verificare la parità del censimento C con la shell e il margine per i campioni finali. La [variante SATA-02](eth06.md#risveglio-attraverso-uno-stato-ata-incerto) resta separata dalla base fisica.
+**F0 resta prioritario.** La [quiete fisica](eth06.md#quiete-fisica-del-solo-fix-e-costo-delle-chiamate), la [negoziazione senza login](eth06.md#come-verificare-il-rilascio-delle-risorse-di-samba) e la [parità del censimento](eth06.md#parita-fisica-e-get-s1-da-49-mib) precedono la serie APP-v2. La deriva globale conserva il veto per il giudizio sistemico. I dodici GET restano utilizzabili per il disegno della verifica locale del worker.
 
-Durante [SYS-01](https://github.com/LoreXaI/Revival-OS/blob/experimental/sys-01/wiki/docs/testing/sys-01.md) restano attivi diagnosi F0, prove funzionali e di guasto, sviluppo di ETH-T0, isolamento di listener e verifica del rientro di GE1. Sono sospesi i verdetti di velocità, le prove di carico e la calibrazione Ethernet sul fondo corrente. Le previsioni, i controlli e le riserve precedenti conservano i vincoli originari.
+1. Collegare la [custodia rinnovabile](eth06.md#custodia-rinnovabile-nel-guest-arm926) ai GET verificati. Controllare perdita del collegamento, scadenze, chiusura indipendente, costo dell'osservatore e copertura.
+2. Confrontare stock e direct sul worker dopo conferma del provider. Separare significatività e utilità pratica. I 100 ms storici restano una tolleranza del vecchio protocollo. Verificare anche la CPU globale e le regressioni sul servizio.
+3. Ammettere il riuso socket e la combinazione solo per un effetto distinguibile con la sensibilità disponibile.
+4. Decidere le modifiche [SYS-01](https://github.com/LoreXaI/Revival-OS/blob/experimental/sys-01/wiki/docs/testing/sys-01.md) a parità di protezioni, verificando freschezza, continuità del PIC e ripiego sicuro. La [variante SATA-02](eth06.md#risveglio-attraverso-uno-stato-ata-incerto) rimane separata.
+5. Concludere la convivenza Samba e dashboard in F3, includendo il CGI C. Mantenere separati OFF, browser e stress.
+6. Integrare nella candidata soltanto le modifiche qualificate e reversibili, con revisione incrociata.
+7. Aggiornare dataset e simulatore conservando errori precedenti alla calibrazione, riserve e condizioni originali di ciascun lotto.
 
-Prima di riprendere occorrono un profilo dei servizi verificato, una misura ripetibile del fondo, guardie equivalenti con copertura e chiusura confermate e un nuovo confronto stock appaiato. La soglia di cinque punti CPU è un obiettivo esplorativo, senza credito per controlli saltati. Conservare il verdetto di ogni obiettivo F0–F6 separatamente.
+La ripresa completa prosegue con TCP e ACK in F1, driver in F2, protocolli in F3 e doppia Ethernet in F4. F2 e F4 condividono il [turno con SATA-01B](#turno-congiunto-eth-t0-e-sata-01b). F5 distingue calibrazione e validazione, F6 decide le integrazioni Ethernet. Restano successive le attività SATA dedicate, SIM-07, SCHED-01 e librerie di sistema. BAY-01 è indipendente.
 
 La [quiete r5 in QEMU](eth06.md#quiete-dei-servizi-r5-in-qemu) identifica due percorsi del controllo termico e due profili web con conteggi diversi. Prima di ciascun confronto riconfermare il ciclo autonomo e la modalità adattiva osservati sul dispositivo. Il replay di 40 avvii non cambia i verdetti fisici o le previsioni.
 
@@ -64,7 +70,7 @@ Storico della revisione 4 · [Stati](evidence/eth06/scope-v1/coverage.json) · [
 | ID | Responsabili | Stato e prova | Prossimo riscontro |
 |---|---|---|---|
 | F0.1 | A3, B1 | [Quiete con dischi attivi e confronto di preparazione](eth06.md#come-verificare-il-rilascio-delle-risorse-di-samba) acquisiti. Controllo dashboard concluso. [Otto GET da RAM](eth06.md#la-dashboard-spiega-la-pausa-fra-quarta-e-quinta-consegna), zero ritrasmissioni e segno misto sul tempo occupato. Conservare la coppia 05 e le derive inverse. La richiesta 5 era pendente alla quarta consegna, la 6 è stata inviata poco dopo. [CPU esterna e sorveglianza](eth06.md#dove-cercare-il-tempo-cpu-fuori-dal-worker) concordano sul GET completo, meno sui primi 4 s. | [Coppia con censimenti](eth06.md#quanto-resta-fuori-dal-worker) acquisita. [Quiete sorvegliata](eth06.md#quiete-con-le-guardie-attive) verificata. Una [conversione costante](eth06.md#le-attese-di-salute-spiegano-la-cpu-esterna) non spiega i GET. Copertura per ciclo incompleta. Controllare kernel, IRQ, softirq, reclaim, fault, writeback, CESA e cambi di contesto senza sommare di nuovo il worker. |
-| F0.2 | A, B | Sospeso il confronto prestazionale. [Soglie MEM-03](evidence/mem03-close/v1/protocol-v1.json) invariate. | Correggere solo effetti dimostrati del banco. Sei coppie A/A valide prima del confronto fra patch. |
+| F0.2 | A, B | Sospeso il confronto prestazionale. [Soglie MEM-03](evidence/mem03-close/v1/protocol-v1.json) invariate. | Sei coppie APP-v2 completate. Deriva globale oltre il limite. Nessuna nuova A/A prevista. La qualifica locale del worker ha un protocollo separato. |
 
 ## F1 · LAN e TCP
 
@@ -82,14 +88,45 @@ L'estensione TX appartiene a F2. L'analisi di RX, NAPI e dei due percorsi simult
 | ID | Perimetro | Stato e prova | Prossimo riscontro |
 |---|---|---|---|
 | F2.SEG | A1, B | [Controprova TSO/GSO](eth06.md#controprova-fisica-su-ge0-verso-ryzen) chiusa. Deriva CPU 18,92% a domanda costante e arresto IRQ a domanda libera. Ripristino verificato. | Nessun nuovo tentativo a soglia modificata. Approfondire la distribuzione degli eventi in F2. |
-| F2.1 | Costo della sonda | Sonda v4 applicabile e reversibile su H3. Controlli host, compilazione oggetto ARM e rifiuto NETPOLL verificati. | [Clock sintetico e collegamento](eth06.md#clock-e-collegamento-della-sonda) verificati. [zImage riprodotta](eth06.md#immagine-arm). [Contenitore e mappa RAM verificati offline](evidence/eth06/resume-v2/wrapper.json). Verificare avvio, moduli e rientro. Ripetere i controlli C e Orion sulla build finale. Confrontare H3, sonda spenta e sonda accesa. Se altera le graduatorie limitare l'interpretazione. |
+| F2.1 | Costo della sonda | Sonda v4 applicabile e reversibile su H3. Controlli host, compilazione oggetto ARM e rifiuto NETPOLL verificati. | [Clock sintetico e collegamento](eth06.md#clock-e-collegamento-della-sonda) verificati. [zImage riprodotta](eth06.md#immagine-arm). [Contenitore e mappa RAM verificati offline](evidence/eth06/resume-v2/wrapper.json). Verificare avvio, moduli e rientro. Ripetere i controlli C e Orion sulla build finale. Confrontare H3 esterno e sequenza OFF → ON → OFF sul profilo combinato. Se altera le graduatorie limitare l'interpretazione. |
 | F2.2 | Produzione TX | [Geometria osservata](eth06.md#perche-possono-aumentare-gli-interrupt) a livello di porta. | Contare ingresso SKB, ramo attraversato, segmenti TSO, descrittori e trame. Distinguere lavoro a monte e nel driver. |
 | F2.3 | Completamenti e IRQ | La richiesta a fine SKB interviene anche nel rilascio del buffer. Il replay host distingue le cause, incluse quelle simultanee. [54 confronti sintetici](eth06.md#quanto-cambia-se-il-lavoro-avviene-al-completamento) separano invio e recupero. Sul silicio le cause restano da attribuire. | Distinguere TX, TX_END, RX, link e combinazioni. Misurare recuperi per poll, riarmi, lock, occupazione, stop e ripresa delle code. |
 | F2.4 | DMA e memoria | [Costi unitari aperti](eth06.md#dalle-operazioni-ai-costi). | Separare map e unmap per tipo, lunghezza e allineamento, copie, linearizzazioni ed errori. Verificare la pulizia dopo errori solo offline. |
 | F2.5 | RX e NAPI | Ritrasmissioni con DSACK lato mittente nelle prove verso GE0. Causa aperta. | Correlare coalescenza, ingresso, ultima lettura MAIN, budget zero, refill, completamento negato, repoll, riarmo, uscita e ACK. |
 | F2.6 | Concorrenza | Prova GE0 nei due versi acquisita. Interferenza fra porte da misurare. | Controllo GE0, poi F4. Separare attesa, tempo CPU e attività autonoma DMA sul core condiviso. |
 
+### Turno congiunto ETH-T0 e SATA-01B
+
+**Piano per F2 e F4 dopo Samba e SYS-01.** H3 originale resta il riferimento esterno. Si prevede una sola configurazione sperimentale, con ETH-T0 v4 e DTB SATA-01B sullo stesso avvio ordinario per OFF → ON → OFF. Il soccorso e il ritorno a H3 sono passaggi distinti. Il numero di RESET dipenderà dalla procedura di recupero. Nessun dispositivo è stato programmato.
+
+La [verifica degli ingressi](evidence/eth06/t0-sata01b-v1/inputs.json) distingue i contenitori conservati dalle stime iniziali. La [ricostruzione combinata](evidence/eth06/t0-sata01b-v1/combined.json) sostituisce la stima per T0 + 01B. Due ricostruzioni e un controllo separato dal codice destinato alla pubblicazione coincidono. Su 941 membri di archivio si riproducono i controlli H3 e T0, il DTB 01B conserva le identità Ethernet e usa MPP15 e MPP16 per SATA. Il controllo H3 + 01B coincide byte per byte con l'archivio. Per entrambi i kernel sono verificati CRC, indirizzi, decompressione e ingombri previsti. Otto alterazioni per versione sono respinte. Le immagini sperimentali T0 sono state scartate dopo il confronto.
+
+| Contenitore con DTB 01B | H3 | ETH-T0 v4 |
+|---|---:|---:|
+| uImage in byte | 1.665.452 | 1.667.868 |
+| Margine nel prefisso di sette blocchi | 169.556 | 167.140 |
+| Kernel residente in byte | 5.358.192 | 5.470.160 |
+
+**Costo residuo.** OFF conserva 111.968 byte residenti aggiuntivi, inclusi 95.536 per le due banche, e 2.416 byte compressi aggiuntivi. Restano il controllo dello stato, la separazione del corpo del poll e una diversa disposizione del codice. Il [replay sequenziale su host](evidence/eth06/t0-sata01b-v1/toggle.json) riproduce le stesse uscite di H3 per 1.750 righe IRQ e 2.688 righe del ciclo degli anelli. Dopo lo stop, IRQ e poll su entrambe le interfacce lasciano invariati orologio sintetico, banche e pagine controllate. Lettura e riarmo sono respinti con una callback pendente simulata. Un nuovo avvio della raccolta azzera i conteggi logici e acquisisce su entrambe le porte. Il test esclude stime di cicli CPU e concorrenza reale.
+
+| Fase | Verifica prevista |
+|---|---|
+| H3 originale | Congelare immagini, servizi, carico, protezioni, impostazioni delle porte, clock e stato del RAID. Misurare i percorsi comuni. L'i3 resta sulla LAN finché B richiede il collegamento a GE1. |
+| Soccorso RAM, OFF | Prima del turno confermare la coppia di ritorno, le riserve reali e la procedura presidiata. Verificare avvio, link, integrità su GE0 nei due versi, pinctrl, moduli e binding dei controller. Il soccorso monta sysfs in sola lettura. Lasciare la cattura spenta. |
+| Avvio ordinario, OFF iniziale | Verificare accesso ai parametri, identità e ruoli dei dischi, RAID completo e inattivo, termica, servizi e isolamento delle due porte. Confermare quattro porte del PCIe 7042 e due PHY del SoC anche in assenza di periferiche esterne. |
+| Stesso avvio, ON e poi OFF finale | Ripetere nelle tre condizioni GE0 sola, GE1 sola e traffico simultaneo nei due versi della matrice F4.2 a pari domanda. Richiedere sovrapposizione misurata, digest, separazione delle rotte e permanenza di entrambi i controller senza nuovi errori. Conservare errori, interrupt e contatori per porta. |
+| Rientro H3 originale | Controllare le riletture della coppia originale e le regioni protette. Verificare soccorso, avvio ordinario, servizi, dischi e ripetere il riferimento esterno. |
+
+L'ELF espone cinque parametri con permessi 0600. Verificare quelli effettivi prima della prova. Un solo controllore assegna due ifindex distinti a `t0_ifindex` e `t0_peer`. Un passo positivo in `t0_capture` avvia la raccolta, 1 acquisisce ogni poll fino a 256 campioni per porta. Zero congela. Attendere la chiusura delle callback entro il limite della prova. Una lettura occupata non attesta OFF. Salvare entrambe le banche con `t0_port` 0 e 1, `t0_offset` da zero a passi di due, pagina zero anche se vuota. Conservare i campioni persi e verificare il clock prima di un riarmo che cancella i conteggi. Letture e drenaggio restano fuori dai tempi utili.
+
+Confrontare ON con ciascun OFF e misurare la deriva fra OFF sulle metriche esterne comuni. Il confronto con H3 comprende anche DTB, codice residente e differenze fra avvii. Solo un'anomalia che impedisce di decidere giustifica un avvio intermedio H3 + 01B per separare i contributi e, se serve, T0 con DTB originale. La risoluzione dei simboli dei moduli non garantisce il caricamento. La coesistenza con controller enumerati non dimostra I/O simultaneo sui due controller. La qualifica completa eSATA attende periferiche dedicate.
+
+[Procedure e codice](https://github.com/LoreXaI/Revival-OS/tree/experimental/kirkwood-sim/tools/kirkwood-sim/qk01/eth06/turn) · [Manifesto](evidence/eth06/t0-sata01b-v1/manifest.json) · [Impronte](evidence/eth06/t0-sata01b-v1/SHA256SUMS.txt)
+
 ## F3 · Protocolli, storage e servizio
+
+La [telemetria autenticata](https://github.com/LoreXaI/Revival-OS/blob/f4f1d65c42e7f3d81e6fda787e8acd41bd773411/wiki/docs/testing/sys-01.md#f3-telemetria-autenticata-e-ripristino) supera 52 richieste HTTPS in ARM926, inclusi guasti e ritorno alla coppia originale. In F3 confrontare CGI originale e C sullo stesso Samba e con HTTPS invariato. Misurare CPU globale e del worker, task NAS, memoria, latenza ed errori dashboard, throughput, pause SMB e ritrasmissioni. Distinguere il browser con periodo nominale di 15 s dallo stress a 1 Hz con connessioni fredde. La promozione richiede la prova di convivenza sul dispositivo.
+
 
 B1 e B2 qualificano i percorsi disponibili. B3 segue integrità, salute, manutenzione, risposta della dashboard e pulizia. Gli [esperimenti precedenti](performance.md) orientano le prove. Il confronto r5 richiede build, cifrari, carichi, intervalli e backend documentati.
 
@@ -99,7 +136,7 @@ B1 e B2 qualificano i percorsi disponibili. B3 segue integrità, salute, manuten
 | F3.2a | HTTP | [GET ARM926 da 32 MiB](eth06.md#protocolli-e-strumentazione) riuscito. Nessun listener in chiaro attestato su H3. | GET e PUT se disponibili, isolando solo dati sintetici. |
 | F3.2b | HTTPS | [GET statico da p1](eth06.md#https-statico-da-usb) riuscito con TLS 1.3. [GET ARM926 da 32 MiB](eth06.md#protocolli-e-strumentazione) riuscito. Prestazioni e mTLS aperti. | GET e PUT se disponibili. Registrare TLS e cifrario effettivi, incluso ChaCha20 dove supportato. |
 | F3.3 | NFS | Servizio in lettura e scrittura. Mount NFSv3 TCP sotto autofs identificato. Piano sintetico pronto offline. Prova sospesa per isolamento incompleto della radice. | Lettura e scrittura isolate, ritmo controllato e libero, poi concorrenza. |
-| F3.4 | SMB cifrato | [GET RAM-01 escluso](eth06.md#guardiano-c-su-h3-e-finestra-sotto-carico). | GET e PUT, firma, provider e continuità del socket. Separare diagnosi e prestazione a sonde spente. |
+| F3.4 | SMB cifrato | [GET RAM-01 escluso](eth06.md#guardiano-c-su-h3-e-finestra-sotto-carico). RAM-05 e 12 GET stock APP-v2 integri. Giudizio prestazionale sospeso. | GET e PUT, firma, provider e continuità del socket. Separare diagnosi e prestazione a sonde spente. |
 | F3.5 | SMB senza cifratura | Condizionato all'isolamento. | Solo dati sintetici e listener separato consentito. Conservare la protezione del servizio ordinario. |
 | F3.6 | SFTP | [Sessione isolata da 64 KiB in ARM926](eth06.md#protocolli-e-strumentazione) riuscita. [Precedenti RC25](performance.md) su profili distinti. | Servizio dati assente nel profilo fisico osservato. Qualificare separatamente il percorso LAN. |
 | F3.7 | DLNA | Demone atteso assente nel profilo osservato. | Riproduzione, pause e interazione con copie verificate. |
@@ -110,12 +147,12 @@ B1 e B2 qualificano i percorsi disponibili. B3 segue integrità, salute, manuten
 
 ### Decisioni separate per Samba
 
-Il [bilancio funzionale MEM-03](mem03-close.md) attesta il lavoro evitato. Il confronto richiede F0 ripetibile, senza dipendenze da ETH-T0 o GE1. A3 verifica gli esiti di B1 su SMB isolato, NFS a 8 MiB/s e NFS libero, con sei READ da 8 MiB e un residuo da 1 MiB per GET da 49 MiB.
+Il [bilancio funzionale MEM-03](mem03-close.md) attesta il lavoro evitato. La decisione sistemica richiede F0 ripetibile. La qualifica locale non dipende da ETH-T0 o GE1. A3 verifica gli esiti di B1 su SMB isolato, NFS a 8 MiB/s e NFS libero, con sei READ da 8 MiB e un residuo da 1 MiB per GET da 49 MiB.
 
 | ID | Intervento | Verdetto attuale | Per ammetterlo |
 |---|---|---|---|
 | F3.11 | S1 stock | Controllo conservato. | Ripetere all'inizio e alla fine dei blocchi bilanciati. |
-| F3.12 | Direct | Sospeso. Copia evitata dimostrata. | Verificare guadagno netto, memoria trattenuta e tempi per richiesta. |
+| F3.12 | Direct | Copia evitata dimostrata. Sessioni cumulative in guest verificate. Giudizio fisico sospeso. | Verificare guadagno netto, memoria trattenuta e tempi per richiesta. |
 | F3.13 | Riuso socket | Sospeso. Meno aperture AF_ALG nel replay host. | Separare il costo di accept4 del backend dalla connessione TCP e misurare sul NAS. |
 | F3.14 | Combinazione | Sospesa. Applicare la variante combinata sopra direct. | Confermare beneficio incrementale rispetto alla migliore modifica singola. |
 
