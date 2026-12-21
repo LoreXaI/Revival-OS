@@ -4,6 +4,15 @@
 
 Nella base, due chiamate con esito zero potevano indicare una valutazione eseguita oppure un lock indisponibile. La [ricerca sulla sincronizzazione](https://github.com/LoreXaI/Revival-OS/blob/004e57e/wiki/docs/testing/sys-01.md) resta separata. Il produttore unico e le ottimizzazioni dei servizi non fanno parte di questa correzione.
 
+## Perimetro della candidata
+
+| Componente | Riferimento | Decisione |
+|---|---|---|
+| Sincronizzazione e protezione storage | [Integrazione e7fc907](https://github.com/LoreXaI/Revival-OS/blob/e7fc907e0dbbcfcca27256e5a6f19b7016e2a3ad/wiki/docs/testing/sys-01-functional.md) · [riscontro H3](#verifica-sul-nas) | Inclusa. Il controllo dei lock e le ricevute riguardano il percorso funzionale. |
+| Supervisione web, termica e discovery | [Ricerca SYS-01](https://github.com/LoreXaI/Revival-OS/blob/ef69a40bd5581dc613bf7f0fd07369c63477fcc5/wiki/docs/testing/sys-01.md) | Sperimentale. La politica termica della candidata resta invariata. |
+| Risveglio attraverso una risposta incerta | [Dossier SATA-02](https://github.com/LoreXaI/Revival-OS/blob/38a592bcf9a2a603e1003da78fc4f098714ddd51/wiki/docs/testing/eth06.md#risveglio-attraverso-uno-stato-ata-incerto) | Variante archiviata separatamente. La causa della risposta ATA rimane ignota. |
+| Guardiano C e ripetibilità di Samba | [Registro ETH-06](https://github.com/LoreXaI/Revival-OS/blob/38a592bcf9a2a603e1003da78fc4f098714ddd51/wiki/docs/testing/eth06-coverage.md#prossime-decisioni) | Strumenti di laboratorio. Nessuna scelta di ottimizzazione basata sul GET interrotto. |
+
 ## Revisione operativa della policy
 
 **Correzione funzionale verificata.** La revisione [e08fad1](https://github.com/LoreXaI/Revival-OS/commit/e08fad155df79cfed2047ac12942c120c614b9e2) è stata installata sul TS-419P+. Mantiene i servizi, Samba e i parametri termici della base. Include solo la correzione funzionale dello storage. La p1 precedente con SHA-256 iniziale `6a9f0aad` resta il riferimento di ritorno.
@@ -69,9 +78,9 @@ Il giornale è volatile e limitato a 32 richieste. La garanzia riguarda le gener
 
 B ha installato la sola correzione funzionale sulla base H3 con Samba S1. Dopo il riavvio ordinario ha verificato l’intera p1 `f84e7320`, i nove file modificati, l’identità del kernel e della GPT, l’avvio dei servizi e il RAID1 integro a riposo. Il montaggio automatico NFS sul client è tornato in attesa. La [lettura successiva all’avvio](evidence/sys-01-functional/h3-v1/postflight.json) riporta una generazione corrente, configurazione concorde, due dischi e nessuna richiesta pendente o eccedente la coda. La pubblicazione aveva 18 s, gli attributi SMART 51 s su entrambi i dischi in rotazione, il controllo termico 2 s e il PIC 3 s. [Manifesto del turno](evidence/sys-01-functional/h3-v1/manifest.json) e [impronte](evidence/sys-01-functional/h3-v1/SHA256SUMS.txt).
 
-La verifica fisica copre l’aggiornamento e lo stato ordinario in un istante. Le prove con contesa forzata, allarmi sintetici, autorizzazione finale e ripristino della p1 riguardano il laboratorio. Nessun guasto è stato indotto sul NAS. Per valutare il costo serviranno una baseline a riposo e una sotto carico a servizi invariati. La verifica di correttezza conserva valore indipendentemente da quel confronto.
+La verifica fisica copre l’aggiornamento e lo stato ordinario in un istante. Le prove con contesa forzata, allarmi sintetici, autorizzazione finale e ripristino della p1 riguardano il laboratorio. Nessun guasto è stato indotto sul NAS. La [quiete con il solo fix](https://github.com/LoreXaI/Revival-OS/blob/38a592bcf9a2a603e1003da78fc4f098714ddd51/wiki/docs/testing/eth06.md#quiete-fisica-del-solo-fix-e-costo-delle-chiamate) è stata rilevata su un avvio diverso da quello storico. La prima misura sotto carico è esclusa. Resta aperto il confronto dei costi a parità di controlli.
 
-**Guardiano del banco nella prima revisione.** In parallelo B ha verificato 12 esiti locali di guasto e funzionamento e due serie da 9 casi sul trasporto simulato. Ogni serie ha ammesso due finestre e respinto le altre sette. L'equivalenza su SSH, la rimozione dei processi remoti e il profilo reale restano da qualificare. Le misure prestazionali ETH-06 restano sospese.
+**Guardiano del banco nella prima revisione.** In parallelo B ha verificato 12 esiti locali di guasto e funzionamento e due serie da 9 casi sul trasporto simulato. Ogni serie ha ammesso due finestre e respinto le altre sette. La successiva [prova su H3](https://github.com/LoreXaI/Revival-OS/blob/38a592bcf9a2a603e1003da78fc4f098714ddd51/wiki/docs/testing/eth06.md#guardiano-c-su-h3-e-finestra-sotto-carico) ha verificato il ciclo SSH e la pulizia senza GET. Nel GET sono mancati i campioni finali. Le [decisioni prestazionali ETH-06](https://github.com/LoreXaI/Revival-OS/blob/38a592bcf9a2a603e1003da78fc4f098714ddd51/wiki/docs/testing/eth06-coverage.md#prossime-decisioni) restano sospese.
 
 ## Riproduzione
 
