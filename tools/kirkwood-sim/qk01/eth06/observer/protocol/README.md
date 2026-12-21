@@ -41,3 +41,14 @@ Proposta offline. Il confronto shell cat → read resta autonomo e invariato. Us
 3. Riferimento storico guard-next 6d144e32c738c862f86d9abc48ec6de4751cbf382c95da833961a659eb6863f1. Otto secondi centrali, 300 tick busy con una salute completa e due a cavallo. Dodici secondi di sensibilità nella stessa serie, 3/12 richieste complete e 234/13 tick figli accreditati. Nessuna prova del momento del wait. Sui 13 tick IRQ il margine di 100 ms supera il risparmio residuo anche azzerando i 130 ms e applicando lo stress di 80 ms. Prevedere prima dei dati una durata di quiete maggiore per IRQ, ad esempio 48 s e fasi identiche ai bordi, senza estrapolare un costo. Conservare separatamente 8 e 12 s come diagnostica.
 4. Solo dopo quiete valida ripetere durante GET stock 49 MiB, sei READ da 8 MiB e una da 1 MiB, digest, stesso client e servizio, dischi, dashboard OFF, listener privato, estremi TCP e worker. Iniziare l'offerta allo stesso offset programmato dalle richieste iniziali, registrare invio e completamento per canale e intersezioni esatte o censurate. Evitare allineamenti a posteriori. Sui quattro GET storici busy varia di 273 tick, worker di 8, il solo 10% storico di 548,5 ms non basta.
 5. Per fase e confronto congelare sei coppie SS/SS disgiunte, poi quattro coppie AB BA BA AB soltanto con riferimento stabile secondo i veti preesistenti. Per ciascuna metrica richiedere riduzione 4/4 e mediana di ogni ordine oltre il massimo fra 100 ms, 10% della mediana SS e massimo scarto assoluto A/A. Ripetere con stress di quantizzazione ed estremi, per busy 10 tick più bordi. Se cambia il verdetto resta inconclusivo. Decisioni distinte per costo diretto a lavoro fisso e beneficio busy per GET. Nessuna correzione dei lotti storici, nessuna inferenza di beneficio applicativo dalla sola quiete.
+
+## SYS-01 · Chiusura del canale lato lettore
+
+Il test locale `close_test.py` riusa gli alberi di dual_test. Verifica EOF senza lavoro, una e due risposte, una richiesta divisa fra scritture e 11 suffissi anomali per ruolo. Ogni richiesta completa precedente all'errore conserva la sua risposta. La parte incompleta deve fallire e stdout deve terminare esattamente dopo l'ultima risposta valida. Il confronto è identico su host e ABI ARM926.
+
+~~~sh
+python3 -B close_test.py "$T/fixture"
+python3 -B close_test.py "$QEMU" -cpu arm926 -L "$P" "$T/fixture.arm"
+~~~
+
+Serve ancora il controllo sul lato PC. Dopo aver chiuso stdin attendere entrambi gli EOF, verificare codice di uscita, assenza di byte residui e richieste pendenti. Un annullamento deve fermare entrambi i canali, anche durante l'avvio. Verificare anche la cadenza e una risposta a un nuovo invio dopo la fine del lavoro per ogni ruolo. Il successo delle pipe sintetiche lascia aperte la qualificazione del trasporto sul banco e l'equivalenza con il profilo dei dischi.

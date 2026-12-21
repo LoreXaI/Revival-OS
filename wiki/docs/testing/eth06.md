@@ -162,6 +162,10 @@ Il canale IRQ riproduce 34 campioni storici. Un ritardo di 2,4 s della salute ha
 
 [ordinary-spans.json](evidence/eth06/observer-v2/ordinary-spans.json) · [ordinary.json](evidence/eth06/observer-v2/ordinary.json) · [qualification.json](evidence/eth06/observer-v2/qualification.json)
 
+### Passaggio a SYS-01
+
+La [sospensione delle qualifiche prestazionali](eth06-coverage.md#prossime-decisioni) lascia aperte le attività funzionali. Una ricognizione successiva sullo stesso avvio ha confermato il percorso autonomo web e la termica adattiva al momento della lettura. Non identifica gli antenati dei task nella finestra precedente. Nel guest la verifica del doppio listener è ora esplicita. Per il [lettore C](https://github.com/LoreXaI/Revival-OS/tree/experimental/kirkwood-sim/tools/kirkwood-sim/qk01/eth06/observer/protocol), 4 sequenze valide e 11 anomale per ruolo concordano su host e ARM in modalità utente, compresi EOF e richiesta spezzata. Rimangono da qualificare supervisore e trasporto insieme. Nessuna riconvalida retroattiva del banco.
+
 ### Quiete dei servizi r5 in QEMU
 
 **Il controllo termico crea processi anche a ventola stabile.** A parità di comando PIC abbiamo osservato sia 15 sia 31 creazioni per ciclo. La differenza segue il riesame della cache dischi. La maggiore differenza fra gli scenari completi riguarda invece il ciclo di controllo dei due server della dashboard. Sul NAS conosciamo gli estremi della quiete, ma mancano il genitore di ciascun task e la modalità del lanciatore web.

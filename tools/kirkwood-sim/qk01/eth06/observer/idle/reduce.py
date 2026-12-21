@@ -26,7 +26,9 @@ def require(ok,desc):
 def digest(blob):
     return hashlib.sha256(blob).hexdigest()
 
-def analyze(folder,mask,detailed=False):
+def analyze(folder,mask,detailed=False,*,fan_reads=False):
+    """Default contract is the original ETH-06 archive. SYS-01 opts in explicitly."""
+    require(type(fan_reads) is bool,"fan profile")
     console=(folder/"console").read_bytes()
     text=console.decode(errors="replace").replace("\r","")
     raw=(folder/"events").read_bytes()
@@ -146,6 +148,9 @@ def analyze(folder,mask,detailed=False):
             if c["readlink"]:
                 counts.update(cat=14,readlink=4)
                 counts["-"]=9
+            if fan_reads:
+                # Keep sync_action and the two rdN/state reads as single cat calls.
+                counts["cat"] -= 9 if c["readlink"] else 3
             require(c==counts,f"thermal cycle {c}")
             pic,=[p for p in block if cmd(p)=="qcontrol-chassis"]
             require(images[pic]==["timeout","qcontrol-chassis"] and exits[pic][1]==0,"PIC path")

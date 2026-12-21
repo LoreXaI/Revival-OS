@@ -51,3 +51,9 @@ Ogni condizione parte da una copia nuova con due membri RAID virtuali e un terzo
 - `birth_bins` raggruppa le creazioni per secondo nominale a partire dal primo marcatore. Lo scarto terminale resta nell'ultima classe. Per i risultati delle finestre fanno fede i marcatori effettivi. Lo scorrimento su 290 posizioni è descrittivo e include finestre sovrapposte. Il filtro supplementare esclude le posizioni con creazioni nelle famiglie storage e cron_health. Non osserva direttamente il rinnovo della cache.
 
 Il [dossier](../../../../../../wiki/docs/testing/eth06.md#quiete-dei-servizi-r5-in-qemu) documenta configurazioni, limiti e priorità. Nessuna serie allena il modello.
+
+## Uso in SYS-01
+
+Le 24 console di idle-v1 con il gruppo web mostrano entrambi i server al controllo finale. In una nuova serie SYS-01 il lancio simultaneo dei due server di prova ha prodotto un falso duplicato. Il lanciatore guest usa ora due file PID distinti e chiude il descrittore 7 nei figli. In produzione il listener nativo usa già un file PID dedicato. Nessun lotto originario viene sostituito.
+
+La chiamata `analyze(..., fan_reads=True)` è riservata alla variante sperimentale di fan-sensors. Verifica 3 cat per il percorso breve e 5 per il percorso lungo, a parità di letture readlink, pubblicazioni e comando PIC. Il contratto storico rimane quello predefinito. Il modulo replay di idle-v1 rifiuta i nuovi cicli. Il confronto specifico risiede nel [ramo SYS-01](https://github.com/LoreXaI/Revival-OS/tree/experimental/sys-01/tools/sys-01).

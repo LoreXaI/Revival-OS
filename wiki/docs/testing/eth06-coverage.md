@@ -1,6 +1,6 @@
 # ETH-06 · Registro di copertura
 
-**Campagna aperta.** Ripresa sulla [candidata 1.91](https://github.com/LoreXaI/Revival-OS/commit/cf205050549800bd6593fad9b82eab1fc34fc8c7) dopo la qualifica Account, con H3, S1 incrementale e TSO/GSO nativi. Le prove precedenti mantengono il proprio riferimento. Nessuna ottimizzazione di rete promossa.
+**Campagna aperta, qualifiche prestazionali sospese durante SYS-01.** Ripresa sulla [candidata 1.91](https://github.com/LoreXaI/Revival-OS/commit/cf205050549800bd6593fad9b82eab1fc34fc8c7) dopo la qualifica Account, con H3, S1 incrementale e TSO/GSO nativi. Le prove precedenti mantengono il proprio riferimento. Nessuna ottimizzazione di rete promossa.
 
 [Collaudi](index.md) · [Dossier e prove ETH-06](eth06.md) · [Decisioni MEM-03](mem03-close.md) · [Riferimento ufficiale](https://github.com/LoreXaI/Revival-OS/blob/main/wiki/docs/testing/laboratorio.md)
 
@@ -19,6 +19,10 @@
 A ogni lotto chiuso si aggiorna la riga interessata con esito, fonte e prossimo passo. Un esito chiuso vale per il perimetro indicato. Un risultato negativo o inconclusivo conserva la misura e il criterio per riaprirlo. Alla chiusura ogni domanda deve avere un verdetto motivato, anche quando una misura è indisponibile. Il registro operativo separato conserva identità del banco, ID di sessione, digest e interruzioni.
 
 ## Prossime decisioni
+
+Durante [SYS-01](https://github.com/LoreXaI/Revival-OS/blob/experimental/sys-01/wiki/docs/testing/sys-01.md) restano attivi diagnosi F0, prove funzionali e di guasto, sviluppo di ETH-T0, isolamento di listener e verifica del rientro di GE1. Sono sospesi i verdetti di velocità, le prove di carico e la calibrazione Ethernet sul fondo corrente. Le previsioni, i controlli e le riserve precedenti conservano i vincoli originari.
+
+Prima di riprendere occorrono un profilo dei servizi verificato, una misura ripetibile del fondo, guardie equivalenti con copertura e chiusura confermate e un nuovo confronto stock appaiato. La soglia di cinque punti CPU è un obiettivo esplorativo, senza credito per controlli saltati. Conservare il verdetto di ogni obiettivo F0–F6 separatamente.
 
 La [quiete r5 in QEMU](eth06.md#quiete-dei-servizi-r5-in-qemu) identifica due percorsi del controllo termico e due profili web con conteggi diversi. Prima del confronto tra osservatori verificare quale ciclo web e quale modalità termica siano attivi. Il replay di 40 avvii non cambia i verdetti fisici o le previsioni.
 
