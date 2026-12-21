@@ -1,0 +1,55 @@
+{
+  "F25": {
+    "System.map": "e0688703148b39211e7e0e621d217554f6db211098ad196f68649397e7e6a578",
+    "arch/arm/boot/Image": "7e273f62fcc2f96ba2b0007b2af3b723b09f4110edcc9bb344e11b32a31ba11c",
+    "arch/arm/boot/zImage": "cade95f28445105dd4f16b1fb4579dbacd5b2df3cbc9341432b8e9b83ef1595c",
+    "bss_span_B": 337076,
+    "vmlinux": "c02a441aee741c49f584d5e072e5730ba0f8ee008c49fcc22c8346e868585089",
+    "zImage_B": 4160152
+  },
+  "booted": false,
+  "common_inputs_sha256": "c778f6d36e28271f12ea95cc1864e76529b06d355dfacfcbcc5dcdb01db194b5",
+  "fit_allowed": false,
+  "guest_driver_extra_object": true,
+  "members": 1268,
+  "objects": {
+    "booted": false,
+    "driver_selected_in_guest_config": false,
+    "f25": true,
+    "fit_allowed": false,
+    "guest_config_sha256": "c82dcd8fd52d650f8eb76ac4983be655223807f7e7714dc85fb6577b3c46953d",
+    "guest_kernel_sha256": "68ced50c95a184598bbe124e9ef0cdfcdda31dc7dae602b1876f62340a2eeabb",
+    "guest_relinked": false,
+    "imports": 197,
+    "missing": [],
+    "objects": {
+      "mv643xx_eth.c": {
+        "object_B": 58068,
+        "object_sha256": "72b55a93fa2c28935cd54cb7794a5ee0a57f74fec0c51e48fa71aa8349f48a2c",
+        "source_sha256": "a3cc390035a0a9bab7494d6bc1f7166b26e10101140122b81359f405fa54e484"
+      },
+      "tcp_output.c": {
+        "object_B": 40376,
+        "object_sha256": "671e07010e00d1229fcc7cb6cd729877cb9e5ee68e432c008efb3b03f895004c",
+        "source_sha256": "cad293f6745f0f2f560690b1d4248df8962abe067917ee75411fd02c88f25989"
+      }
+    },
+    "physical": false,
+    "schema": "guest-f25-objects-v1",
+    "stock_tcp": {
+      "object_B": 40208,
+      "object_sha256": "27000aa6f68f550cdf01a38426a593d3f95b807ebb66e28299416eef3c6c9854",
+      "source_sha256": "56ad53cbb1b75e39cf6ea350a907277ccb66a12ac2a96a96753a61a403e69ed1"
+    }
+  },
+  "physical": false,
+  "schema": "guest-f25-link-v1",
+  "stock": {
+    "System.map": "12cb39abfb2e5da24a095efb87bf3235cc5d27dc5111af6d1d7d56f2fe5f74bf",
+    "arch/arm/boot/Image": "36168035e0407497842d21bb95bcf5cbffb564055f79d92ede58fa718ea3d777",
+    "arch/arm/boot/zImage": "77512f50d41f5c2ed13b36bc920b88236918ffd269014ce128de21e23c676b1f",
+    "bss_span_B": 241592,
+    "vmlinux": "68ced50c95a184598bbe124e9ef0cdfcdda31dc7dae602b1876f62340a2eeabb",
+    "zImage_B": 4138768
+  }
+}

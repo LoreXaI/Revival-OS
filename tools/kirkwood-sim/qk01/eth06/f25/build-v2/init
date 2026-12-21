@@ -1,0 +1,14 @@
+#!/bin/busybox sh
+set -eu
+cleanup() {
+  result=$?
+  trap - EXIT
+  /bin/busybox cat <<LINE
+F25_EXIT $result
+LINE
+  /guest-exit
+}
+trap cleanup EXIT
+/bin/busybox mount -t proc proc /proc
+/bin/busybox mount -t sysfs sysfs /sys
+/check

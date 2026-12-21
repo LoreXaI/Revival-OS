@@ -1,0 +1,29 @@
+--- instrument.inc
++++ instrument.v1.inc
+@@ -26 +26 @@
+-static bool f25_auto, f25_wrap, f25_trigger, f25_prepared, f25_done;
++static bool f25_wrap, f25_trigger, f25_prepared, f25_done;
+@@ -62 +62 @@
+-	} else if (f25_auto && kind == 7) {
++	} else if (kind == 7) {
+@@ -210 +210 @@
+-		f25_auto = f25_prepared = f25_done = f25_trigger = f25_wrap = false;
++		f25_prepared = f25_done = f25_trigger = f25_wrap = false;
+@@ -221,2 +221 @@
+-		if (!f25_capacity(v[i]) && !(i >= 2 && (v[i] == 131072 ||
+-				v[i] == 262144 || v[i] == 524288)))
++		if (!f25_capacity(v[i]))
+@@ -224,2 +222,0 @@
+-	if (v[2] + v[3] > 524288)
+-		goto out;
+@@ -273 +270 @@
+-	if ((n != 6 && n != 11) || (v[0] != 1 && v[0] != 2))
++	if ((n != 6 && n != 11) || v[0] != 1)
+@@ -302 +298,0 @@
+-	f25_auto = v[0] == 1;
+@@ -326 +322 @@
+-				"f25-v2 %d %u %u %u %u %u %u %u %u %u %u\n",
++				"f25-v1 %d %u %u %u %u %u %u %u %u %u\n",
+@@ -328 +324 @@
+-				b->unanchored, b->errors, f25_wrap, f25_trigger, f25_tail, f25_auto);
++				b->unanchored, b->errors, f25_wrap, f25_trigger, f25_tail);

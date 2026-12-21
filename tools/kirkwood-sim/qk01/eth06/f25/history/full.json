@@ -1,0 +1,6451 @@
+{
+  "authorizes_load": false,
+  "fit_allowed": false,
+  "inputs": [
+    "ac1928f2752040fa336237caffe82f464e8d3fce67fd66f59e3be47a91311776",
+    "854ffe0076c92920441a01f37750d1635645154a8f65570c5e3c804de6c85017",
+    "c95fc1aaa3260f2afdede456de894add9471e85719f97bb38f4b4334e2f165ca",
+    "a8693d21d7f11cd389b5ad05e808d77944b5201031e623a2d46a2257c3cbc1e3"
+  ],
+  "memory_B": {
+    "dual": {
+      "32768": 14155776,
+      "65536": 16252928,
+      "131072": 20447232,
+      "262144": 28835840
+    },
+    "single": {
+      "32768": 7077888,
+      "65536": 8126464,
+      "131072": 10223616,
+      "262144": 14417920,
+      "524288": 22806528
+    }
+  },
+  "models": {
+    "dense": [
+      1,
+      4,
+      2,
+      1
+    ],
+    "gso16": [
+      16,
+      1,
+      1,
+      1
+    ],
+    "gso4": [
+      4,
+      2,
+      1,
+      1
+    ],
+    "plain": [
+      1,
+      2,
+      1,
+      1
+    ],
+    "poll_overflow": [
+      1,
+      6,
+      2,
+      2
+    ],
+    "stress": [
+      1,
+      4,
+      2,
+      2
+    ],
+    "whole_guard": [
+      1,
+      2,
+      1,
+      1
+    ]
+  },
+  "per_id": {
+    "eth06-solo-accounting-01-1": {
+      "irq": {
+        "inner": 1609,
+        "observed_interval_peak_per_s": 716.505,
+        "outer": 2365
+      },
+      "modes": {
+        "dense": {
+          "events": 61406,
+          "hooks": 0,
+          "irq": 2365,
+          "polls": 9460,
+          "reserve_events": 76758,
+          "reserve_polls": 11825,
+          "rx": 4622,
+          "tx": 35499,
+          "written_B": 3705632
+        },
+        "gso16": {
+          "events": 11626,
+          "hooks": 0,
+          "irq": 2365,
+          "polls": 2365,
+          "reserve_events": 14533,
+          "reserve_polls": 2957,
+          "rx": 2311,
+          "tx": 2220,
+          "written_B": 807192
+        },
+        "gso4": {
+          "events": 23012,
+          "hooks": 0,
+          "irq": 2365,
+          "polls": 4730,
+          "reserve_events": 28765,
+          "reserve_polls": 5913,
+          "rx": 2311,
+          "tx": 8876,
+          "written_B": 1606704
+        },
+        "plain": {
+          "events": 49635,
+          "hooks": 0,
+          "irq": 2365,
+          "polls": 4730,
+          "reserve_events": 62044,
+          "reserve_polls": 5913,
+          "rx": 2311,
+          "tx": 35499,
+          "written_B": 2458640
+        },
+        "poll_overflow": {
+          "events": 101611,
+          "hooks": 0,
+          "irq": 4730,
+          "polls": 28380,
+          "reserve_events": 127014,
+          "reserve_polls": 35475,
+          "rx": 4622,
+          "tx": 35499,
+          "written_B": 8473472
+        },
+        "stress": {
+          "events": 82691,
+          "hooks": 0,
+          "irq": 4730,
+          "polls": 18920,
+          "reserve_events": 103364,
+          "reserve_polls": 23650,
+          "rx": 4622,
+          "tx": 35499,
+          "written_B": 6127392
+        },
+        "whole_guard": {
+          "events": 55110,
+          "hooks": 0,
+          "irq": 3460,
+          "polls": 6920,
+          "reserve_events": 68888,
+          "reserve_polls": 8650,
+          "rx": 2311,
+          "tx": 35499,
+          "written_B": 3036800
+        }
+      },
+      "placement": {
+        "plain": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 4768009756,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                6173,
+                12346,
+                6173
+              ],
+              "60": [
+                6173,
+                12346,
+                12346
+              ],
+              "200": [
+                12346,
+                24692,
+                24692
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 3128240804,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                12346,
+                24692,
+                12346
+              ],
+              "60": [
+                12346,
+                24692,
+                24692
+              ],
+              "200": [
+                12346,
+                24692,
+                24692
+              ]
+            }
+          }
+        },
+        "stress": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 3125777709,
+              "65536": 5291387169,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                13284,
+                26568,
+                13284
+              ],
+              "60": [
+                13284,
+                26568,
+                26568
+              ],
+              "200": [
+                19834,
+                39668,
+                39668
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 1787029441,
+              "65536": 3748031538,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                13284,
+                26568,
+                13284
+              ],
+              "60": [
+                13284,
+                26568,
+                26568
+              ],
+              "200": [
+                19834,
+                39668,
+                39668
+              ]
+            }
+          }
+        }
+      }
+    },
+    "eth06-solo-accounting-01-2": {
+      "irq": {
+        "inner": 1763,
+        "observed_interval_peak_per_s": 782.0,
+        "outer": 2553
+      },
+      "modes": {
+        "dense": {
+          "events": 62993,
+          "hooks": 0,
+          "irq": 2553,
+          "polls": 10212,
+          "reserve_events": 78742,
+          "reserve_polls": 12765,
+          "rx": 4516,
+          "tx": 35500,
+          "written_B": 3894784
+        },
+        "gso16": {
+          "events": 12138,
+          "hooks": 0,
+          "irq": 2553,
+          "polls": 2553,
+          "reserve_events": 15173,
+          "reserve_polls": 3192,
+          "rx": 2258,
+          "tx": 2221,
+          "written_B": 858168
+        },
+        "gso4": {
+          "events": 23900,
+          "hooks": 0,
+          "irq": 2553,
+          "polls": 5106,
+          "reserve_events": 29875,
+          "reserve_polls": 6383,
+          "rx": 2258,
+          "tx": 8877,
+          "written_B": 1704304
+        },
+        "plain": {
+          "events": 50523,
+          "hooks": 0,
+          "irq": 2553,
+          "polls": 5106,
+          "reserve_events": 63154,
+          "reserve_polls": 6383,
+          "rx": 2258,
+          "tx": 35500,
+          "written_B": 2556240
+        },
+        "poll_overflow": {
+          "events": 106394,
+          "hooks": 0,
+          "irq": 5106,
+          "polls": 30636,
+          "reserve_events": 132993,
+          "reserve_polls": 38295,
+          "rx": 4516,
+          "tx": 35500,
+          "written_B": 9041632
+        },
+        "stress": {
+          "events": 85970,
+          "hooks": 0,
+          "irq": 5106,
+          "polls": 20424,
+          "reserve_events": 107463,
+          "reserve_polls": 25530,
+          "rx": 4516,
+          "tx": 35500,
+          "written_B": 6509056
+        },
+        "whole_guard": {
+          "events": 54888,
+          "hooks": 0,
+          "irq": 3426,
+          "polls": 6852,
+          "reserve_events": 68610,
+          "reserve_polls": 8565,
+          "rx": 2258,
+          "tx": 35500,
+          "written_B": 3017184
+        }
+      },
+      "placement": {
+        "plain": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 5277017212,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                9365,
+                18730,
+                9365
+              ],
+              "60": [
+                9365,
+                18730,
+                18730
+              ],
+              "200": [
+                15529,
+                31058,
+                31058
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 4231478010,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                12329,
+                24658,
+                12329
+              ],
+              "60": [
+                12329,
+                24658,
+                24658
+              ],
+              "200": [
+                16239,
+                32478,
+                32478
+              ]
+            }
+          }
+        },
+        "stress": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 4229478210,
+              "65536": 6717924647,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                18053,
+                36106,
+                18053
+              ],
+              "60": [
+                18053,
+                36106,
+                36106
+              ],
+              "200": [
+                24586,
+                49172,
+                49172
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 2275639925,
+              "65536": 4368953502,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                14076,
+                28152,
+                14076
+              ],
+              "60": [
+                18053,
+                36106,
+                29573
+              ],
+              "200": [
+                27142,
+                54284,
+                54284
+              ]
+            }
+          }
+        }
+      }
+    },
+    "eth06-solo-diag-01-01-1": {
+      "irq": {
+        "inner": 2190,
+        "observed_interval_peak_per_s": 805.0,
+        "outer": 2373
+      },
+      "modes": {
+        "dense": {
+          "events": 61333,
+          "hooks": 0,
+          "irq": 2373,
+          "polls": 9492,
+          "reserve_events": 76667,
+          "reserve_polls": 11865,
+          "rx": 4478,
+          "tx": 35498,
+          "written_B": 3709184
+        },
+        "gso16": {
+          "events": 11578,
+          "hooks": 0,
+          "irq": 2373,
+          "polls": 2373,
+          "reserve_events": 14473,
+          "reserve_polls": 2967,
+          "rx": 2239,
+          "tx": 2220,
+          "written_B": 807128
+        },
+        "gso4": {
+          "events": 22980,
+          "hooks": 0,
+          "irq": 2373,
+          "polls": 4746,
+          "reserve_events": 28725,
+          "reserve_polls": 5933,
+          "rx": 2239,
+          "tx": 8876,
+          "written_B": 1608624
+        },
+        "plain": {
+          "events": 49602,
+          "hooks": 0,
+          "irq": 2373,
+          "polls": 4746,
+          "reserve_events": 62003,
+          "reserve_polls": 5933,
+          "rx": 2239,
+          "tx": 35498,
+          "written_B": 2460528
+        },
+        "poll_overflow": {
+          "events": 101674,
+          "hooks": 0,
+          "irq": 4746,
+          "polls": 28476,
+          "reserve_events": 127093,
+          "reserve_polls": 35595,
+          "rx": 4478,
+          "tx": 35498,
+          "written_B": 8493152
+        },
+        "stress": {
+          "events": 82690,
+          "hooks": 0,
+          "irq": 4746,
+          "polls": 18984,
+          "reserve_events": 103363,
+          "reserve_polls": 23730,
+          "rx": 4478,
+          "tx": 35498,
+          "written_B": 6139136
+        },
+        "whole_guard": {
+          "events": 53047,
+          "hooks": 0,
+          "irq": 3062,
+          "polls": 6124,
+          "reserve_events": 66309,
+          "reserve_polls": 7655,
+          "rx": 2239,
+          "tx": 35498,
+          "written_B": 2824320
+        }
+      },
+      "placement": {
+        "plain": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 5192434944,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                6932,
+                13864,
+                6932
+              ],
+              "60": [
+                6932,
+                13864,
+                13864
+              ],
+              "200": [
+                12322,
+                24644,
+                24644
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 3438605050,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                12322,
+                24644,
+                12322
+              ],
+              "60": [
+                12322,
+                24644,
+                24644
+              ],
+              "200": [
+                12322,
+                24644,
+                24644
+              ]
+            }
+          }
+        },
+        "stress": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 3436586609,
+              "65536": 5303453134,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                14490,
+                28980,
+                14490
+              ],
+              "60": [
+                14490,
+                28980,
+                28980
+              ],
+              "200": [
+                18935,
+                37870,
+                37870
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 2268303955,
+              "65536": 4277196360,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                14490,
+                28980,
+                14490
+              ],
+              "60": [
+                14490,
+                28980,
+                28980
+              ],
+              "200": [
+                14490,
+                28980,
+                28980
+              ]
+            }
+          }
+        }
+      }
+    },
+    "eth06-solo-diag-01-01-2": {
+      "irq": {
+        "inner": 1814,
+        "observed_interval_peak_per_s": 782.0,
+        "outer": 2562
+      },
+      "modes": {
+        "dense": {
+          "events": 63062,
+          "hooks": 0,
+          "irq": 2562,
+          "polls": 10248,
+          "reserve_events": 78828,
+          "reserve_polls": 12810,
+          "rx": 4506,
+          "tx": 35498,
+          "written_B": 3903616
+        },
+        "gso16": {
+          "events": 12159,
+          "hooks": 0,
+          "irq": 2562,
+          "polls": 2562,
+          "reserve_events": 15199,
+          "reserve_polls": 3203,
+          "rx": 2253,
+          "tx": 2220,
+          "written_B": 860496
+        },
+        "gso4": {
+          "events": 23939,
+          "hooks": 0,
+          "irq": 2562,
+          "polls": 5124,
+          "reserve_events": 29924,
+          "reserve_polls": 6405,
+          "rx": 2253,
+          "tx": 8876,
+          "written_B": 1708864
+        },
+        "plain": {
+          "events": 50561,
+          "hooks": 0,
+          "irq": 2562,
+          "polls": 5124,
+          "reserve_events": 63202,
+          "reserve_polls": 6405,
+          "rx": 2253,
+          "tx": 35498,
+          "written_B": 2560768
+        },
+        "poll_overflow": {
+          "events": 106616,
+          "hooks": 0,
+          "irq": 5124,
+          "polls": 30744,
+          "reserve_events": 133270,
+          "reserve_polls": 38430,
+          "rx": 4506,
+          "tx": 35498,
+          "written_B": 9068608
+        },
+        "stress": {
+          "events": 86120,
+          "hooks": 0,
+          "irq": 5124,
+          "polls": 20496,
+          "reserve_events": 107650,
+          "reserve_polls": 25620,
+          "rx": 4506,
+          "tx": 35498,
+          "written_B": 6527104
+        },
+        "whole_guard": {
+          "events": 53876,
+          "hooks": 0,
+          "irq": 3225,
+          "polls": 6450,
+          "reserve_events": 67345,
+          "reserve_polls": 8063,
+          "rx": 2253,
+          "tx": 35498,
+          "written_B": 2910832
+        }
+      },
+      "placement": {
+        "plain": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 5886107833,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                6934,
+                13868,
+                6934
+              ],
+              "60": [
+                6934,
+                13868,
+                13868
+              ],
+              "200": [
+                13098,
+                26196,
+                26196
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 5207593130,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                12326,
+                24652,
+                12326
+              ],
+              "60": [
+                12326,
+                24652,
+                24652
+              ],
+              "200": [
+                12327,
+                24654,
+                24654
+              ]
+            }
+          }
+        },
+        "stress": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 5205463038,
+              "65536": 8347607686,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                14076,
+                28152,
+                14076
+              ],
+              "60": [
+                14076,
+                28152,
+                28152
+              ],
+              "200": [
+                14076,
+                28152,
+                28152
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 2890147158,
+              "65536": 5886107833,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                14076,
+                28152,
+                14076
+              ],
+              "60": [
+                14076,
+                28152,
+                28152
+              ],
+              "200": [
+                14076,
+                28152,
+                28152
+              ]
+            }
+          }
+        }
+      }
+    },
+    "eth06-solo-diag-01-02-1": {
+      "irq": {
+        "inner": 2087,
+        "observed_interval_peak_per_s": 707.767,
+        "outer": 2478
+      },
+      "modes": {
+        "dense": {
+          "events": 62310,
+          "hooks": 0,
+          "irq": 2478,
+          "polls": 9912,
+          "reserve_events": 77888,
+          "reserve_polls": 12390,
+          "rx": 4508,
+          "tx": 35500,
+          "written_B": 3817728
+        },
+        "gso16": {
+          "events": 11909,
+          "hooks": 0,
+          "irq": 2478,
+          "polls": 2478,
+          "reserve_events": 14887,
+          "reserve_polls": 3098,
+          "rx": 2254,
+          "tx": 2221,
+          "written_B": 837040
+        },
+        "gso4": {
+          "events": 23521,
+          "hooks": 0,
+          "irq": 2478,
+          "polls": 4956,
+          "reserve_events": 29402,
+          "reserve_polls": 6195,
+          "rx": 2254,
+          "tx": 8877,
+          "written_B": 1664576
+        },
+        "plain": {
+          "events": 50144,
+          "hooks": 0,
+          "irq": 2478,
+          "polls": 4956,
+          "reserve_events": 62680,
+          "reserve_polls": 6195,
+          "rx": 2254,
+          "tx": 35500,
+          "written_B": 2516512
+        },
+        "poll_overflow": {
+          "events": 104436,
+          "hooks": 0,
+          "irq": 4956,
+          "polls": 29736,
+          "reserve_events": 130545,
+          "reserve_polls": 37170,
+          "rx": 4508,
+          "tx": 35500,
+          "written_B": 8813376
+        },
+        "stress": {
+          "events": 84612,
+          "hooks": 0,
+          "irq": 4956,
+          "polls": 19824,
+          "reserve_events": 105765,
+          "reserve_polls": 24780,
+          "rx": 4508,
+          "tx": 35500,
+          "written_B": 6355200
+        },
+        "whole_guard": {
+          "events": 53954,
+          "hooks": 0,
+          "irq": 3240,
+          "polls": 6480,
+          "reserve_events": 67443,
+          "reserve_polls": 8100,
+          "rx": 2254,
+          "tx": 35500,
+          "written_B": 2918848
+        }
+      },
+      "placement": {
+        "plain": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 4924541990,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                8284,
+                16568,
+                8284
+              ],
+              "60": [
+                8859,
+                17718,
+                16568
+              ],
+              "200": [
+                15794,
+                31588,
+                31588
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 3929700326,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                12328,
+                24656,
+                12328
+              ],
+              "60": [
+                12328,
+                24656,
+                24656
+              ],
+              "200": [
+                14448,
+                28896,
+                28896
+              ]
+            }
+          }
+        },
+        "stress": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 3927655635,
+              "65536": 5918024940,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                14164,
+                28328,
+                14164
+              ],
+              "60": [
+                16234,
+                32468,
+                28328
+              ],
+              "200": [
+                23583,
+                47166,
+                47166
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 1930996962,
+              "65536": 4924541990,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                14164,
+                28328,
+                14164
+              ],
+              "60": [
+                14164,
+                28328,
+                28328
+              ],
+              "200": [
+                20696,
+                41392,
+                41392
+              ]
+            }
+          }
+        }
+      }
+    },
+    "eth06-solo-diag-01-02-2": {
+      "irq": {
+        "inner": 1813,
+        "observed_interval_peak_per_s": 807.843,
+        "outer": 2536
+      },
+      "modes": {
+        "dense": {
+          "events": 62976,
+          "hooks": 0,
+          "irq": 2536,
+          "polls": 10144,
+          "reserve_events": 78720,
+          "reserve_polls": 12680,
+          "rx": 4654,
+          "tx": 35498,
+          "written_B": 3881728
+        },
+        "gso16": {
+          "events": 12155,
+          "hooks": 0,
+          "irq": 2536,
+          "polls": 2536,
+          "reserve_events": 15194,
+          "reserve_polls": 3170,
+          "rx": 2327,
+          "tx": 2220,
+          "written_B": 855584
+        },
+        "gso4": {
+          "events": 23883,
+          "hooks": 0,
+          "irq": 2536,
+          "polls": 5072,
+          "reserve_events": 29854,
+          "reserve_polls": 6340,
+          "rx": 2327,
+          "tx": 8876,
+          "written_B": 1697504
+        },
+        "plain": {
+          "events": 50505,
+          "hooks": 0,
+          "irq": 2536,
+          "polls": 5072,
+          "reserve_events": 63132,
+          "reserve_polls": 6340,
+          "rx": 2327,
+          "tx": 35498,
+          "written_B": 2549408
+        },
+        "poll_overflow": {
+          "events": 106088,
+          "hooks": 0,
+          "irq": 5072,
+          "polls": 30432,
+          "reserve_events": 132610,
+          "reserve_polls": 38040,
+          "rx": 4654,
+          "tx": 35498,
+          "written_B": 8994304
+        },
+        "stress": {
+          "events": 85800,
+          "hooks": 0,
+          "irq": 5072,
+          "polls": 20288,
+          "reserve_events": 107250,
+          "reserve_polls": 25360,
+          "rx": 4654,
+          "tx": 35498,
+          "written_B": 6478592
+        },
+        "whole_guard": {
+          "events": 53605,
+          "hooks": 0,
+          "irq": 3156,
+          "polls": 6312,
+          "reserve_events": 67007,
+          "reserve_polls": 7890,
+          "rx": 2327,
+          "tx": 35498,
+          "written_B": 2876768
+        }
+      },
+      "placement": {
+        "plain": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 6195176369,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                6176,
+                12352,
+                6176
+              ],
+              "60": [
+                6176,
+                12352,
+                12352
+              ],
+              "200": [
+                13123,
+                26246,
+                25474
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 5829564874,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                12351,
+                24702,
+                12351
+              ],
+              "60": [
+                12351,
+                24702,
+                24702
+              ],
+              "200": [
+                12351,
+                24702,
+                24702
+              ]
+            }
+          }
+        },
+        "stress": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 5827458022,
+              "65536": 7333790095,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                14832,
+                29664,
+                14832
+              ],
+              "60": [
+                14832,
+                29664,
+                29664
+              ],
+              "200": [
+                21387,
+                42774,
+                36219
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 3279127196,
+              "65536": 6195176369,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                14832,
+                29664,
+                14832
+              ],
+              "60": [
+                14832,
+                29664,
+                29664
+              ],
+              "200": [
+                21387,
+                42774,
+                36219
+              ]
+            }
+          }
+        }
+      }
+    },
+    "eth06-solo-diag-01-03-1": {
+      "irq": {
+        "inner": 2267,
+        "observed_interval_peak_per_s": 637.255,
+        "outer": 2506
+      },
+      "modes": {
+        "dense": {
+          "events": 62550,
+          "hooks": 0,
+          "irq": 2506,
+          "polls": 10024,
+          "reserve_events": 78188,
+          "reserve_polls": 12530,
+          "rx": 4496,
+          "tx": 35500,
+          "written_B": 3846016
+        },
+        "gso16": {
+          "events": 11986,
+          "hooks": 0,
+          "irq": 2506,
+          "polls": 2506,
+          "reserve_events": 14983,
+          "reserve_polls": 3133,
+          "rx": 2248,
+          "tx": 2220,
+          "written_B": 844656
+        },
+        "gso4": {
+          "events": 23654,
+          "hooks": 0,
+          "irq": 2506,
+          "polls": 5012,
+          "reserve_events": 29568,
+          "reserve_polls": 6265,
+          "rx": 2248,
+          "tx": 8876,
+          "written_B": 1679136
+        },
+        "plain": {
+          "events": 50278,
+          "hooks": 0,
+          "irq": 2506,
+          "polls": 5012,
+          "reserve_events": 62848,
+          "reserve_polls": 6265,
+          "rx": 2248,
+          "tx": 35500,
+          "written_B": 2531104
+        },
+        "poll_overflow": {
+          "events": 105152,
+          "hooks": 0,
+          "irq": 5012,
+          "polls": 30072,
+          "reserve_events": 131440,
+          "reserve_polls": 37590,
+          "rx": 4496,
+          "tx": 35500,
+          "written_B": 8898112
+        },
+        "stress": {
+          "events": 85104,
+          "hooks": 0,
+          "irq": 5012,
+          "polls": 20048,
+          "reserve_events": 106380,
+          "reserve_polls": 25060,
+          "rx": 4496,
+          "tx": 35500,
+          "written_B": 6412160
+        },
+        "whole_guard": {
+          "events": 53828,
+          "hooks": 0,
+          "irq": 3216,
+          "polls": 6432,
+          "reserve_events": 67285,
+          "reserve_polls": 8040,
+          "rx": 2248,
+          "tx": 35500,
+          "written_B": 2905984
+        }
+      },
+      "placement": {
+        "plain": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 5091491102,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                8477,
+                16954,
+                8477
+              ],
+              "60": [
+                8477,
+                16954,
+                16954
+              ],
+              "200": [
+                15576,
+                31152,
+                29280
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 3939946728,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                12325,
+                24650,
+                12325
+              ],
+              "60": [
+                12325,
+                24650,
+                24650
+              ],
+              "200": [
+                15521,
+                31042,
+                29282
+              ]
+            }
+          }
+        },
+        "stress": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 3938135809,
+              "65536": 6100126786,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                14863,
+                29726,
+                14863
+              ],
+              "60": [
+                14863,
+                29726,
+                29726
+              ],
+              "200": [
+                24760,
+                49520,
+                43807
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 2169257376,
+              "65536": 4117242078,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                14864,
+                29728,
+                14864
+              ],
+              "60": [
+                14864,
+                29728,
+                29728
+              ],
+              "200": [
+                24562,
+                49124,
+                42788
+              ]
+            }
+          }
+        }
+      }
+    },
+    "eth06-solo-diag-01-03-2": {
+      "irq": {
+        "inner": 1615,
+        "observed_interval_peak_per_s": 734.653,
+        "outer": 2349
+      },
+      "modes": {
+        "dense": {
+          "events": 61204,
+          "hooks": 0,
+          "irq": 2349,
+          "polls": 9396,
+          "reserve_events": 76505,
+          "reserve_polls": 11745,
+          "rx": 4566,
+          "tx": 35497,
+          "written_B": 3687392
+        },
+        "gso16": {
+          "events": 11550,
+          "hooks": 0,
+          "irq": 2349,
+          "polls": 2349,
+          "reserve_events": 14438,
+          "reserve_polls": 2937,
+          "rx": 2283,
+          "tx": 2220,
+          "written_B": 801816
+        },
+        "gso4": {
+          "events": 22903,
+          "hooks": 0,
+          "irq": 2349,
+          "polls": 4698,
+          "reserve_events": 28629,
+          "reserve_polls": 5873,
+          "rx": 2283,
+          "tx": 8875,
+          "written_B": 1597328
+        },
+        "plain": {
+          "events": 49525,
+          "hooks": 0,
+          "irq": 2349,
+          "polls": 4698,
+          "reserve_events": 61907,
+          "reserve_polls": 5873,
+          "rx": 2283,
+          "tx": 35497,
+          "written_B": 2449232
+        },
+        "poll_overflow": {
+          "events": 101137,
+          "hooks": 0,
+          "irq": 4698,
+          "polls": 28188,
+          "reserve_events": 126422,
+          "reserve_polls": 35235,
+          "rx": 4566,
+          "tx": 35497,
+          "written_B": 8422976
+        },
+        "stress": {
+          "events": 82345,
+          "hooks": 0,
+          "irq": 4698,
+          "polls": 18792,
+          "reserve_events": 102932,
+          "reserve_polls": 23490,
+          "rx": 4566,
+          "tx": 35497,
+          "written_B": 6092768
+        },
+        "whole_guard": {
+          "events": 53040,
+          "hooks": 0,
+          "irq": 3052,
+          "polls": 6104,
+          "reserve_events": 66300,
+          "reserve_polls": 7630,
+          "rx": 2283,
+          "tx": 35497,
+          "written_B": 2820416
+        }
+      },
+      "placement": {
+        "plain": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 4915979231,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                6168,
+                12336,
+                6168
+              ],
+              "60": [
+                6168,
+                12336,
+                12336
+              ],
+              "200": [
+                13108,
+                26216,
+                25444
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 3326356295,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                12336,
+                24672,
+                12336
+              ],
+              "60": [
+                12336,
+                24672,
+                24672
+              ],
+              "200": [
+                12336,
+                24672,
+                24672
+              ]
+            }
+          }
+        },
+        "stress": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 3324252943,
+              "65536": 5095637393,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                13356,
+                26712,
+                13356
+              ],
+              "60": [
+                13356,
+                26712,
+                26712
+              ],
+              "200": [
+                15350,
+                30700,
+                28432
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 1917659393,
+              "65536": 3925889893,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                13356,
+                26712,
+                13356
+              ],
+              "60": [
+                13356,
+                26712,
+                26712
+              ],
+              "200": [
+                13356,
+                26712,
+                26712
+              ]
+            }
+          }
+        }
+      }
+    },
+    "eth06-solo-diag-01-04-1": {
+      "irq": {
+        "inner": 1739,
+        "observed_interval_peak_per_s": 784.0,
+        "outer": 2423
+      },
+      "modes": {
+        "dense": {
+          "events": 61936,
+          "hooks": 0,
+          "irq": 2423,
+          "polls": 9692,
+          "reserve_events": 77420,
+          "reserve_polls": 12115,
+          "rx": 4632,
+          "tx": 35497,
+          "written_B": 3765280
+        },
+        "gso16": {
+          "events": 11805,
+          "hooks": 0,
+          "irq": 2423,
+          "polls": 2423,
+          "reserve_events": 14757,
+          "reserve_polls": 3029,
+          "rx": 2316,
+          "tx": 2220,
+          "written_B": 823592
+        },
+        "gso4": {
+          "events": 23306,
+          "hooks": 0,
+          "irq": 2423,
+          "polls": 4846,
+          "reserve_events": 29133,
+          "reserve_polls": 6058,
+          "rx": 2316,
+          "tx": 8875,
+          "written_B": 1637456
+        },
+        "plain": {
+          "events": 49928,
+          "hooks": 0,
+          "irq": 2423,
+          "polls": 4846,
+          "reserve_events": 62410,
+          "reserve_polls": 6058,
+          "rx": 2316,
+          "tx": 35497,
+          "written_B": 2489360
+        },
+        "poll_overflow": {
+          "events": 103127,
+          "hooks": 0,
+          "irq": 4846,
+          "polls": 29076,
+          "reserve_events": 128909,
+          "reserve_polls": 36345,
+          "rx": 4632,
+          "tx": 35497,
+          "written_B": 8650048
+        },
+        "stress": {
+          "events": 83743,
+          "hooks": 0,
+          "irq": 4846,
+          "polls": 19384,
+          "reserve_events": 104679,
+          "reserve_polls": 24230,
+          "rx": 4632,
+          "tx": 35497,
+          "written_B": 6246432
+        },
+        "whole_guard": {
+          "events": 53773,
+          "hooks": 0,
+          "irq": 3192,
+          "polls": 6384,
+          "reserve_events": 67217,
+          "reserve_polls": 7980,
+          "rx": 2316,
+          "tx": 35497,
+          "written_B": 2895392
+        }
+      },
+      "placement": {
+        "plain": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 5627398595,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                6174,
+                12348,
+                6174
+              ],
+              "60": [
+                9364,
+                18728,
+                15538
+              ],
+              "200": [
+                15537,
+                31074,
+                31074
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 4576453660,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                12347,
+                24694,
+                12347
+              ],
+              "60": [
+                12347,
+                24694,
+                24694
+              ],
+              "200": [
+                15537,
+                31074,
+                31074
+              ]
+            }
+          }
+        },
+        "stress": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 4574548840,
+              "65536": 6195567474,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                14112,
+                28224,
+                14112
+              ],
+              "60": [
+                18035,
+                36070,
+                29519
+              ],
+              "200": [
+                24587,
+                49174,
+                49174
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 2646496266,
+              "65536": 4665569312,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                14112,
+                28224,
+                14112
+              ],
+              "60": [
+                18036,
+                36072,
+                29520
+              ],
+              "200": [
+                24588,
+                49176,
+                49176
+              ]
+            }
+          }
+        }
+      }
+    },
+    "eth06-solo-diag-01-04-2": {
+      "irq": {
+        "inner": 1823,
+        "observed_interval_peak_per_s": 735.0,
+        "outer": 2588
+      },
+      "modes": {
+        "dense": {
+          "events": 63559,
+          "hooks": 0,
+          "irq": 2588,
+          "polls": 10352,
+          "reserve_events": 79449,
+          "reserve_polls": 12940,
+          "rx": 4766,
+          "tx": 35501,
+          "written_B": 3938656
+        },
+        "gso16": {
+          "events": 12367,
+          "hooks": 0,
+          "irq": 2588,
+          "polls": 2588,
+          "reserve_events": 15459,
+          "reserve_polls": 3235,
+          "rx": 2383,
+          "tx": 2220,
+          "written_B": 871936
+        },
+        "gso4": {
+          "events": 24199,
+          "hooks": 0,
+          "irq": 2588,
+          "polls": 5176,
+          "reserve_events": 30249,
+          "reserve_polls": 6470,
+          "rx": 2383,
+          "tx": 8876,
+          "written_B": 1726752
+        },
+        "plain": {
+          "events": 50824,
+          "hooks": 0,
+          "irq": 2588,
+          "polls": 5176,
+          "reserve_events": 63530,
+          "reserve_polls": 6470,
+          "rx": 2383,
+          "tx": 35501,
+          "written_B": 2578752
+        },
+        "poll_overflow": {
+          "events": 107555,
+          "hooks": 0,
+          "irq": 5176,
+          "polls": 31056,
+          "reserve_events": 134444,
+          "reserve_polls": 38820,
+          "rx": 4766,
+          "tx": 35501,
+          "written_B": 9156064
+        },
+        "stress": {
+          "events": 86851,
+          "hooks": 0,
+          "irq": 5176,
+          "polls": 20704,
+          "reserve_events": 108564,
+          "reserve_polls": 25880,
+          "rx": 4766,
+          "tx": 35501,
+          "written_B": 6588768
+        },
+        "whole_guard": {
+          "events": 54474,
+          "hooks": 0,
+          "irq": 3318,
+          "polls": 6636,
+          "reserve_events": 68093,
+          "reserve_polls": 8295,
+          "rx": 2383,
+          "tx": 35501,
+          "written_B": 2964192
+        }
+      },
+      "placement": {
+        "plain": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 6072103323,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                6185,
+                12370,
+                8810
+              ],
+              "60": [
+                8810,
+                17620,
+                14995
+              ],
+              "200": [
+                14995,
+                29990,
+                29990
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 5001292528,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                12370,
+                24740,
+                12370
+              ],
+              "60": [
+                12520,
+                25040,
+                24890
+              ],
+              "200": [
+                14995,
+                29990,
+                29990
+              ]
+            }
+          }
+        },
+        "stress": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 4999146175,
+              "65536": 8123357589,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                13230,
+                26460,
+                16024
+              ],
+              "60": [
+                16024,
+                32048,
+                26460
+              ],
+              "200": [
+                22598,
+                45196,
+                45196
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 3048063953,
+              "65536": 5118758024,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                13230,
+                26460,
+                16025
+              ],
+              "60": [
+                16025,
+                32050,
+                26836
+              ],
+              "200": [
+                22599,
+                45198,
+                45198
+              ]
+            }
+          }
+        }
+      }
+    },
+    "m03c-solo-aa-01-1": {
+      "irq": {
+        "inner": 1899,
+        "observed_interval_peak_per_s": 739.604,
+        "outer": 2674
+      },
+      "modes": {
+        "dense": {
+          "events": 64244,
+          "hooks": 62,
+          "irq": 2674,
+          "polls": 10696,
+          "reserve_events": 80305,
+          "reserve_polls": 13370,
+          "rx": 4586,
+          "tx": 35530,
+          "written_B": 4023872
+        },
+        "gso16": {
+          "events": 12599,
+          "hooks": 62,
+          "irq": 2674,
+          "polls": 2674,
+          "reserve_events": 15749,
+          "reserve_polls": 3343,
+          "rx": 2293,
+          "tx": 2222,
+          "written_B": 895184
+        },
+        "gso4": {
+          "events": 24609,
+          "hooks": 62,
+          "irq": 2674,
+          "polls": 5348,
+          "reserve_events": 30762,
+          "reserve_polls": 6685,
+          "rx": 2293,
+          "tx": 8884,
+          "written_B": 1771520
+        },
+        "plain": {
+          "events": 51255,
+          "hooks": 62,
+          "irq": 2674,
+          "polls": 5348,
+          "reserve_events": 64069,
+          "reserve_polls": 6685,
+          "rx": 2293,
+          "tx": 35530,
+          "written_B": 2624192
+        },
+        "poll_overflow": {
+          "events": 109702,
+          "hooks": 62,
+          "irq": 5348,
+          "polls": 32088,
+          "reserve_events": 137128,
+          "reserve_polls": 40110,
+          "rx": 4586,
+          "tx": 35530,
+          "written_B": 9414656
+        },
+        "stress": {
+          "events": 88310,
+          "hooks": 62,
+          "irq": 5348,
+          "polls": 21392,
+          "reserve_events": 110388,
+          "reserve_polls": 26740,
+          "rx": 4586,
+          "tx": 35530,
+          "written_B": 6762048
+        },
+        "whole_guard": {
+          "events": 54650,
+          "hooks": 62,
+          "irq": 3353,
+          "polls": 6706,
+          "reserve_events": 68313,
+          "reserve_polls": 8383,
+          "rx": 2293,
+          "tx": 35530,
+          "written_B": 2982704
+        }
+      },
+      "placement": {
+        "plain": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 7412425650,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                6959,
+                13918,
+                9920
+              ],
+              "60": [
+                9920,
+                19840,
+                16105
+              ],
+              "200": [
+                16105,
+                32210,
+                28475
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 6912656603,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                12370,
+                24740,
+                12370
+              ],
+              "60": [
+                12370,
+                24740,
+                24740
+              ],
+              "200": [
+                16106,
+                32212,
+                28477
+              ]
+            }
+          }
+        },
+        "stress": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 6908015493,
+              "65536": 9479701537,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                13446,
+                26892,
+                20006
+              ],
+              "60": [
+                20006,
+                40012,
+                33452
+              ],
+              "200": [
+                26565,
+                53130,
+                46571
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 3414407424,
+              "65536": 7412425650,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                13446,
+                26892,
+                20005
+              ],
+              "60": [
+                20005,
+                40010,
+                33451
+              ],
+              "200": [
+                26565,
+                53130,
+                46570
+              ]
+            }
+          }
+        }
+      }
+    },
+    "m03c-solo-aa-01-2": {
+      "irq": {
+        "inner": 2176,
+        "observed_interval_peak_per_s": 730.097,
+        "outer": 2551
+      },
+      "modes": {
+        "dense": {
+          "events": 63224,
+          "hooks": 62,
+          "irq": 2551,
+          "polls": 10204,
+          "reserve_events": 79030,
+          "reserve_polls": 12755,
+          "rx": 4674,
+          "tx": 35529,
+          "written_B": 3900704
+        },
+        "gso16": {
+          "events": 12274,
+          "hooks": 62,
+          "irq": 2551,
+          "polls": 2551,
+          "reserve_events": 15343,
+          "reserve_polls": 3189,
+          "rx": 2337,
+          "tx": 2222,
+          "written_B": 862152
+        },
+        "gso4": {
+          "events": 24037,
+          "hooks": 62,
+          "irq": 2551,
+          "polls": 5102,
+          "reserve_events": 30047,
+          "reserve_polls": 6378,
+          "rx": 2337,
+          "tx": 8883,
+          "written_B": 1707952
+        },
+        "plain": {
+          "events": 50683,
+          "hooks": 62,
+          "irq": 2551,
+          "polls": 5102,
+          "reserve_events": 63354,
+          "reserve_polls": 6378,
+          "rx": 2337,
+          "tx": 35529,
+          "written_B": 2560624
+        },
+        "poll_overflow": {
+          "events": 106591,
+          "hooks": 62,
+          "irq": 5102,
+          "polls": 30612,
+          "reserve_events": 133239,
+          "reserve_polls": 38265,
+          "rx": 4674,
+          "tx": 35529,
+          "written_B": 9043520
+        },
+        "stress": {
+          "events": 86183,
+          "hooks": 62,
+          "irq": 5102,
+          "polls": 20408,
+          "reserve_events": 107729,
+          "reserve_polls": 25510,
+          "rx": 4674,
+          "tx": 35529,
+          "written_B": 6512928
+        },
+        "whole_guard": {
+          "events": 54658,
+          "hooks": 62,
+          "irq": 3346,
+          "polls": 6692,
+          "reserve_events": 68323,
+          "reserve_polls": 8365,
+          "rx": 2337,
+          "tx": 35529,
+          "written_B": 2980384
+        }
+      },
+      "placement": {
+        "plain": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 4840909895,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                9818,
+                19636,
+                9818
+              ],
+              "60": [
+                9818,
+                19636,
+                19636
+              ],
+              "200": [
+                16289,
+                32578,
+                32020
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 3745948877,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                12384,
+                24768,
+                12384
+              ],
+              "60": [
+                12384,
+                24768,
+                24768
+              ],
+              "200": [
+                16009,
+                32018,
+                32018
+              ]
+            }
+          }
+        },
+        "stress": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 3743539251,
+              "65536": 5867231508,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                19624,
+                39248,
+                19624
+              ],
+              "60": [
+                19624,
+                39248,
+                39248
+              ],
+              "200": [
+                26198,
+                52396,
+                52396
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 1858305852,
+              "65536": 3840393537,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                19624,
+                39248,
+                19624
+              ],
+              "60": [
+                19624,
+                39248,
+                39248
+              ],
+              "200": [
+                26198,
+                52396,
+                52396
+              ]
+            }
+          }
+        }
+      }
+    },
+    "m03c-solo-aa-02-1": {
+      "irq": {
+        "inner": 2071,
+        "observed_interval_peak_per_s": 980.808,
+        "outer": 3006
+      },
+      "modes": {
+        "dense": {
+          "events": 67389,
+          "hooks": 28,
+          "irq": 3006,
+          "polls": 12024,
+          "reserve_events": 84237,
+          "reserve_polls": 15030,
+          "rx": 4794,
+          "tx": 35513,
+          "written_B": 4368864
+        },
+        "gso16": {
+          "events": 13664,
+          "hooks": 28,
+          "irq": 3006,
+          "polls": 3006,
+          "reserve_events": 17080,
+          "reserve_polls": 3758,
+          "rx": 2397,
+          "tx": 2221,
+          "written_B": 990352
+        },
+        "gso4": {
+          "events": 26334,
+          "hooks": 28,
+          "irq": 3006,
+          "polls": 6012,
+          "reserve_events": 32918,
+          "reserve_polls": 7515,
+          "rx": 2397,
+          "tx": 8879,
+          "written_B": 1948896
+        },
+        "plain": {
+          "events": 52968,
+          "hooks": 28,
+          "irq": 3006,
+          "polls": 6012,
+          "reserve_events": 66210,
+          "reserve_polls": 7515,
+          "rx": 2397,
+          "tx": 35513,
+          "written_B": 2801184
+        },
+        "poll_overflow": {
+          "events": 118491,
+          "hooks": 28,
+          "irq": 6012,
+          "polls": 36072,
+          "reserve_events": 148114,
+          "reserve_polls": 45090,
+          "rx": 4794,
+          "tx": 35513,
+          "written_B": 10428960
+        },
+        "stress": {
+          "events": 94443,
+          "hooks": 28,
+          "irq": 6012,
+          "polls": 24048,
+          "reserve_events": 118054,
+          "reserve_polls": 30060,
+          "rx": 4794,
+          "tx": 35513,
+          "written_B": 7447008
+        },
+        "whole_guard": {
+          "events": 57298,
+          "hooks": 28,
+          "irq": 3872,
+          "polls": 7744,
+          "reserve_events": 71623,
+          "reserve_polls": 9680,
+          "rx": 2397,
+          "tx": 35513,
+          "written_B": 3258432
+        }
+      },
+      "placement": {
+        "plain": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 5320540590,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                6969,
+                13938,
+                7839
+              ],
+              "60": [
+                7839,
+                15678,
+                14033
+              ],
+              "200": [
+                14033,
+                28066,
+                26421
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 4359172551,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                12387,
+                24774,
+                12387
+              ],
+              "60": [
+                12387,
+                24774,
+                24774
+              ],
+              "200": [
+                14033,
+                28066,
+                26421
+              ]
+            }
+          }
+        },
+        "stress": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 3263705440,
+              "65536": 6986500337,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                17478,
+                34956,
+                17478
+              ],
+              "60": [
+                17478,
+                34956,
+                34956
+              ],
+              "200": [
+                23447,
+                46894,
+                46894
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 3263705440,
+              "65536": 5320540590,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                17478,
+                34956,
+                17478
+              ],
+              "60": [
+                17478,
+                34956,
+                34956
+              ],
+              "200": [
+                19092,
+                38184,
+                34956
+              ]
+            }
+          }
+        }
+      }
+    },
+    "m03c-solo-aa-02-2": {
+      "irq": {
+        "inner": 1795,
+        "observed_interval_peak_per_s": 801.98,
+        "outer": 2567
+      },
+      "modes": {
+        "dense": {
+          "events": 63231,
+          "hooks": 26,
+          "irq": 2567,
+          "polls": 10268,
+          "reserve_events": 79039,
+          "reserve_polls": 12835,
+          "rx": 4590,
+          "tx": 35512,
+          "written_B": 3912704
+        },
+        "gso16": {
+          "events": 12243,
+          "hooks": 26,
+          "irq": 2567,
+          "polls": 2567,
+          "reserve_events": 15304,
+          "reserve_polls": 3209,
+          "rx": 2295,
+          "tx": 2221,
+          "written_B": 864104
+        },
+        "gso4": {
+          "events": 24035,
+          "hooks": 26,
+          "irq": 2567,
+          "polls": 5134,
+          "reserve_events": 30044,
+          "reserve_polls": 6418,
+          "rx": 2295,
+          "tx": 8879,
+          "written_B": 1713776
+        },
+        "plain": {
+          "events": 50668,
+          "hooks": 26,
+          "irq": 2567,
+          "polls": 5134,
+          "reserve_events": 63335,
+          "reserve_polls": 6418,
+          "rx": 2295,
+          "tx": 35512,
+          "written_B": 2566032
+        },
+        "poll_overflow": {
+          "events": 106870,
+          "hooks": 26,
+          "irq": 5134,
+          "polls": 30804,
+          "reserve_events": 133588,
+          "reserve_polls": 38505,
+          "rx": 4590,
+          "tx": 35512,
+          "written_B": 9087776
+        },
+        "stress": {
+          "events": 86334,
+          "hooks": 26,
+          "irq": 5134,
+          "polls": 20536,
+          "reserve_events": 107918,
+          "reserve_polls": 25670,
+          "rx": 4590,
+          "tx": 35512,
+          "written_B": 6541312
+        },
+        "whole_guard": {
+          "events": 55398,
+          "hooks": 26,
+          "irq": 3513,
+          "polls": 7026,
+          "reserve_events": 69248,
+          "reserve_polls": 8783,
+          "rx": 2295,
+          "tx": 35512,
+          "written_B": 3065520
+        }
+      },
+      "placement": {
+        "plain": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 5445648952,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                6949,
+                13898,
+                6949
+              ],
+              "60": [
+                6949,
+                13898,
+                13898
+              ],
+              "200": [
+                13126,
+                26252,
+                24708
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 4608461494,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                12353,
+                24706,
+                12353
+              ],
+              "60": [
+                12353,
+                24706,
+                24706
+              ],
+              "200": [
+                12354,
+                24708,
+                24708
+              ]
+            }
+          }
+        },
+        "stress": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 4606403982,
+              "65536": 7068637780,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                14580,
+                29160,
+                14580
+              ],
+              "60": [
+                14580,
+                29160,
+                29160
+              ],
+              "200": [
+                14580,
+                29160,
+                29160
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 2426890134,
+              "65536": 5445648952,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                14580,
+                29160,
+                14580
+              ],
+              "60": [
+                14580,
+                29160,
+                29160
+              ],
+              "200": [
+                14580,
+                29160,
+                29160
+              ]
+            }
+          }
+        }
+      }
+    },
+    "m03c-solo-aa-03-1": {
+      "irq": {
+        "inner": 2622,
+        "observed_interval_peak_per_s": 812.0,
+        "outer": 2790
+      },
+      "modes": {
+        "dense": {
+          "events": 65401,
+          "hooks": 60,
+          "irq": 2790,
+          "polls": 11160,
+          "reserve_events": 81752,
+          "reserve_polls": 13950,
+          "rx": 4702,
+          "tx": 35529,
+          "written_B": 4146272
+        },
+        "gso16": {
+          "events": 13003,
+          "hooks": 60,
+          "irq": 2790,
+          "polls": 2790,
+          "reserve_events": 16254,
+          "reserve_polls": 3488,
+          "rx": 2351,
+          "tx": 2222,
+          "written_B": 929456
+        },
+        "gso4": {
+          "events": 25244,
+          "hooks": 60,
+          "irq": 2790,
+          "polls": 5580,
+          "reserve_events": 31555,
+          "reserve_polls": 6975,
+          "rx": 2351,
+          "tx": 8883,
+          "written_B": 1834528
+        },
+        "plain": {
+          "events": 51890,
+          "hooks": 60,
+          "irq": 2790,
+          "polls": 5580,
+          "reserve_events": 64863,
+          "reserve_polls": 6975,
+          "rx": 2351,
+          "tx": 35529,
+          "written_B": 2687200
+        },
+        "poll_overflow": {
+          "events": 112831,
+          "hooks": 60,
+          "irq": 5580,
+          "polls": 33480,
+          "reserve_events": 141039,
+          "reserve_polls": 41850,
+          "rx": 4702,
+          "tx": 35529,
+          "written_B": 9770912
+        },
+        "stress": {
+          "events": 90511,
+          "hooks": 60,
+          "irq": 5580,
+          "polls": 22320,
+          "reserve_events": 113139,
+          "reserve_polls": 27900,
+          "rx": 4702,
+          "tx": 35529,
+          "written_B": 7003232
+        },
+        "whole_guard": {
+          "events": 55745,
+          "hooks": 60,
+          "irq": 3561,
+          "polls": 7122,
+          "reserve_events": 69682,
+          "reserve_polls": 8903,
+          "rx": 2351,
+          "tx": 35529,
+          "written_B": 3094288
+        }
+      },
+      "placement": {
+        "plain": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 5459299547,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                6195,
+                12390,
+                6195
+              ],
+              "60": [
+                6969,
+                13938,
+                13163
+              ],
+              "200": [
+                12579,
+                25158,
+                24968
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 4574289554,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                12388,
+                24776,
+                12388
+              ],
+              "60": [
+                12388,
+                24776,
+                24776
+              ],
+              "200": [
+                12578,
+                25156,
+                24966
+              ]
+            }
+          }
+        },
+        "stress": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 4484231206,
+              "65536": 6357765983,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                14724,
+                29448,
+                14724
+              ],
+              "60": [
+                14724,
+                29448,
+                29448
+              ],
+              "200": [
+                22125,
+                44250,
+                44250
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 2458365249,
+              "65536": 5459299547,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                14724,
+                29448,
+                14724
+              ],
+              "60": [
+                14724,
+                29448,
+                29448
+              ],
+              "200": [
+                15547,
+                31094,
+                31094
+              ]
+            }
+          }
+        }
+      }
+    },
+    "m03c-solo-aa-03-2": {
+      "irq": {
+        "inner": 1774,
+        "observed_interval_peak_per_s": 784.0,
+        "outer": 2607
+      },
+      "modes": {
+        "dense": {
+          "events": 63590,
+          "hooks": 28,
+          "irq": 2607,
+          "polls": 10428,
+          "reserve_events": 79488,
+          "reserve_polls": 13035,
+          "rx": 4586,
+          "tx": 35513,
+          "written_B": 3953632
+        },
+        "gso16": {
+          "events": 12363,
+          "hooks": 28,
+          "irq": 2607,
+          "polls": 2607,
+          "reserve_events": 15454,
+          "reserve_polls": 3259,
+          "rx": 2293,
+          "tx": 2221,
+          "written_B": 875304
+        },
+        "gso4": {
+          "events": 24235,
+          "hooks": 28,
+          "irq": 2607,
+          "polls": 5214,
+          "reserve_events": 30294,
+          "reserve_polls": 6518,
+          "rx": 2293,
+          "tx": 8879,
+          "written_B": 1734896
+        },
+        "plain": {
+          "events": 50869,
+          "hooks": 28,
+          "irq": 2607,
+          "polls": 5214,
+          "reserve_events": 63587,
+          "reserve_polls": 6518,
+          "rx": 2293,
+          "tx": 35513,
+          "written_B": 2587184
+        },
+        "poll_overflow": {
+          "events": 107909,
+          "hooks": 28,
+          "irq": 5214,
+          "polls": 31284,
+          "reserve_events": 134887,
+          "reserve_polls": 39105,
+          "rx": 4586,
+          "tx": 35513,
+          "written_B": 9209344
+        },
+        "stress": {
+          "events": 87053,
+          "hooks": 28,
+          "irq": 5214,
+          "polls": 20856,
+          "reserve_events": 108817,
+          "reserve_polls": 26070,
+          "rx": 4586,
+          "tx": 35513,
+          "written_B": 6623200
+        },
+        "whole_guard": {
+          "events": 54764,
+          "hooks": 28,
+          "irq": 3386,
+          "polls": 6772,
+          "reserve_events": 68455,
+          "reserve_polls": 8465,
+          "rx": 2293,
+          "tx": 35513,
+          "written_B": 2998496
+        }
+      },
+      "placement": {
+        "plain": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 5526802747,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                6177,
+                12354,
+                6950
+              ],
+              "60": [
+                7951,
+                15902,
+                14127
+              ],
+              "200": [
+                14128,
+                28256,
+                28256
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 4623426302,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                12353,
+                24706,
+                12353
+              ],
+              "60": [
+                12353,
+                24706,
+                24706
+              ],
+              "200": [
+                14129,
+                28258,
+                28258
+              ]
+            }
+          }
+        },
+        "stress": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 4621337860,
+              "65536": 6945526777,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                14112,
+                28224,
+                14112
+              ],
+              "60": [
+                14112,
+                28224,
+                28224
+              ],
+              "200": [
+                19492,
+                38984,
+                38984
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 2694634494,
+              "65536": 5526802747,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                14112,
+                28224,
+                14112
+              ],
+              "60": [
+                14112,
+                28224,
+                28224
+              ],
+              "200": [
+                19493,
+                38986,
+                38986
+              ]
+            }
+          }
+        }
+      }
+    },
+    "m03c-solo-aa-04-1": {
+      "irq": {
+        "inner": 1901,
+        "observed_interval_peak_per_s": 860.606,
+        "outer": 2806
+      },
+      "modes": {
+        "dense": {
+          "events": 65548,
+          "hooks": 72,
+          "irq": 2806,
+          "polls": 11224,
+          "reserve_events": 81935,
+          "reserve_polls": 14030,
+          "rx": 4686,
+          "tx": 35536,
+          "written_B": 4162752
+        },
+        "gso16": {
+          "events": 13055,
+          "hooks": 72,
+          "irq": 2806,
+          "polls": 2806,
+          "reserve_events": 16319,
+          "reserve_polls": 3508,
+          "rx": 2343,
+          "tx": 2222,
+          "written_B": 934064
+        },
+        "gso4": {
+          "events": 25330,
+          "hooks": 72,
+          "irq": 2806,
+          "polls": 5612,
+          "reserve_events": 31663,
+          "reserve_polls": 7015,
+          "rx": 2343,
+          "tx": 8885,
+          "written_B": 1843168
+        },
+        "plain": {
+          "events": 51981,
+          "hooks": 72,
+          "irq": 2806,
+          "polls": 5612,
+          "reserve_events": 64977,
+          "reserve_polls": 7015,
+          "rx": 2343,
+          "tx": 35536,
+          "written_B": 2696000
+        },
+        "poll_overflow": {
+          "events": 113250,
+          "hooks": 72,
+          "irq": 5612,
+          "polls": 33672,
+          "reserve_events": 141563,
+          "reserve_polls": 42090,
+          "rx": 4686,
+          "tx": 35536,
+          "written_B": 9819648
+        },
+        "stress": {
+          "events": 90802,
+          "hooks": 72,
+          "irq": 5612,
+          "polls": 22448,
+          "reserve_events": 113503,
+          "reserve_polls": 28060,
+          "rx": 4686,
+          "tx": 35536,
+          "written_B": 7036096
+        },
+        "whole_guard": {
+          "events": 56056,
+          "hooks": 72,
+          "irq": 3621,
+          "polls": 7242,
+          "reserve_events": 70070,
+          "reserve_polls": 9053,
+          "rx": 2343,
+          "tx": 35536,
+          "written_B": 3126320
+        }
+      },
+      "placement": {
+        "plain": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 5219674943,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                6196,
+                12392,
+                6196
+              ],
+              "60": [
+                6196,
+                12392,
+                12392
+              ],
+              "200": [
+                12392,
+                24784,
+                24784
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 4523320465,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                12392,
+                24784,
+                12392
+              ],
+              "60": [
+                12392,
+                24784,
+                24784
+              ],
+              "200": [
+                12392,
+                24784,
+                24784
+              ]
+            }
+          }
+        },
+        "stress": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 4521303024,
+              "65536": 6612722214,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                15336,
+                30672,
+                15336
+              ],
+              "60": [
+                15336,
+                30672,
+                30672
+              ],
+              "200": [
+                15336,
+                30672,
+                30672
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 2267712412,
+              "65536": 5219674943,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                15336,
+                30672,
+                15336
+              ],
+              "60": [
+                15336,
+                30672,
+                30672
+              ],
+              "200": [
+                15336,
+                30672,
+                30672
+              ]
+            }
+          }
+        }
+      }
+    },
+    "m03c-solo-aa-04-2": {
+      "irq": {
+        "inner": 1727,
+        "observed_interval_peak_per_s": 804.082,
+        "outer": 2434
+      },
+      "modes": {
+        "dense": {
+          "events": 61982,
+          "hooks": 0,
+          "irq": 2434,
+          "polls": 9736,
+          "reserve_events": 77478,
+          "reserve_polls": 12170,
+          "rx": 4578,
+          "tx": 35498,
+          "written_B": 3774848
+        },
+        "gso16": {
+          "events": 11811,
+          "hooks": 0,
+          "irq": 2434,
+          "polls": 2434,
+          "reserve_events": 14764,
+          "reserve_polls": 3043,
+          "rx": 2289,
+          "tx": 2220,
+          "written_B": 825808
+        },
+        "gso4": {
+          "events": 23335,
+          "hooks": 0,
+          "irq": 2434,
+          "polls": 4868,
+          "reserve_events": 29169,
+          "reserve_polls": 6085,
+          "rx": 2289,
+          "tx": 8876,
+          "written_B": 1642432
+        },
+        "plain": {
+          "events": 49957,
+          "hooks": 0,
+          "irq": 2434,
+          "polls": 4868,
+          "reserve_events": 62447,
+          "reserve_polls": 6085,
+          "rx": 2289,
+          "tx": 35498,
+          "written_B": 2494336
+        },
+        "poll_overflow": {
+          "events": 103360,
+          "hooks": 0,
+          "irq": 4868,
+          "polls": 29208,
+          "reserve_events": 129200,
+          "reserve_polls": 36510,
+          "rx": 4578,
+          "tx": 35498,
+          "written_B": 8681792
+        },
+        "stress": {
+          "events": 83888,
+          "hooks": 0,
+          "irq": 4868,
+          "polls": 19472,
+          "reserve_events": 104860,
+          "reserve_polls": 24340,
+          "rx": 4578,
+          "tx": 35498,
+          "written_B": 6267264
+        },
+        "whole_guard": {
+          "events": 53932,
+          "hooks": 0,
+          "irq": 3229,
+          "polls": 6458,
+          "reserve_events": 67415,
+          "reserve_polls": 8073,
+          "rx": 2289,
+          "tx": 35498,
+          "written_B": 2914096
+        }
+      },
+      "placement": {
+        "plain": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 3936976582,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                6170,
+                12340,
+                6170
+              ],
+              "60": [
+                9950,
+                19900,
+                16120
+              ],
+              "200": [
+                16119,
+                32238,
+                32238
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 3843994987,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                12338,
+                24676,
+                12338
+              ],
+              "60": [
+                12338,
+                24676,
+                24676
+              ],
+              "200": [
+                16118,
+                32236,
+                32236
+              ]
+            }
+          }
+        },
+        "stress": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 3841982855,
+              "65536": 6201939820,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                14184,
+                28368,
+                14184
+              ],
+              "60": [
+                20151,
+                40302,
+                33759
+              ],
+              "200": [
+                26694,
+                53388,
+                53388
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 2908628662,
+              "65536": 3936976582,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                14184,
+                28368,
+                14184
+              ],
+              "60": [
+                20151,
+                40302,
+                33759
+              ],
+              "200": [
+                26694,
+                53388,
+                53388
+              ]
+            }
+          }
+        }
+      }
+    },
+    "m03c-solo-aa-05-1": {
+      "irq": {
+        "inner": 2284,
+        "observed_interval_peak_per_s": 732.673,
+        "outer": 2469
+      },
+      "modes": {
+        "dense": {
+          "events": 62314,
+          "hooks": 0,
+          "irq": 2469,
+          "polls": 9876,
+          "reserve_events": 77893,
+          "reserve_polls": 12345,
+          "rx": 4594,
+          "tx": 35499,
+          "written_B": 3811232
+        },
+        "gso16": {
+          "events": 11924,
+          "hooks": 0,
+          "irq": 2469,
+          "polls": 2469,
+          "reserve_events": 14905,
+          "reserve_polls": 3087,
+          "rx": 2297,
+          "tx": 2220,
+          "written_B": 835864
+        },
+        "gso4": {
+          "events": 23518,
+          "hooks": 0,
+          "irq": 2469,
+          "polls": 4938,
+          "reserve_events": 29398,
+          "reserve_polls": 6173,
+          "rx": 2297,
+          "tx": 8876,
+          "written_B": 1661168
+        },
+        "plain": {
+          "events": 50141,
+          "hooks": 0,
+          "irq": 2469,
+          "polls": 4938,
+          "reserve_events": 62677,
+          "reserve_polls": 6173,
+          "rx": 2297,
+          "tx": 35499,
+          "written_B": 2513104
+        },
+        "poll_overflow": {
+          "events": 104287,
+          "hooks": 0,
+          "irq": 4938,
+          "polls": 29628,
+          "reserve_events": 130359,
+          "reserve_polls": 37035,
+          "rx": 4594,
+          "tx": 35499,
+          "written_B": 8788736
+        },
+        "stress": {
+          "events": 84535,
+          "hooks": 0,
+          "irq": 4938,
+          "polls": 19752,
+          "reserve_events": 105669,
+          "reserve_polls": 24690,
+          "rx": 4594,
+          "tx": 35499,
+          "written_B": 6339488
+        },
+        "whole_guard": {
+          "events": 54146,
+          "hooks": 0,
+          "irq": 3270,
+          "polls": 6540,
+          "reserve_events": 67683,
+          "reserve_polls": 8175,
+          "rx": 2297,
+          "tx": 35499,
+          "written_B": 2936032
+        }
+      },
+      "placement": {
+        "plain": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 5006549197,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                9186,
+                18372,
+                9186
+              ],
+              "60": [
+                9186,
+                18372,
+                18372
+              ],
+              "200": [
+                16128,
+                32256,
+                31484
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 3810519799,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                12341,
+                24682,
+                12341
+              ],
+              "60": [
+                12341,
+                24682,
+                24682
+              ],
+              "200": [
+                16041,
+                32082,
+                32082
+              ]
+            }
+          }
+        },
+        "stress": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 3796520031,
+              "65536": 5997365551,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                17400,
+                34800,
+                17400
+              ],
+              "60": [
+                17400,
+                34800,
+                34800
+              ],
+              "200": [
+                26412,
+                52824,
+                48709
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 2075414462,
+              "65536": 3956470135,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                13320,
+                26640,
+                16824
+              ],
+              "60": [
+                16824,
+                33648,
+                27102
+              ],
+              "200": [
+                26411,
+                52822,
+                52822
+              ]
+            }
+          }
+        }
+      }
+    },
+    "m03c-solo-aa-05-2": {
+      "irq": {
+        "inner": 2179,
+        "observed_interval_peak_per_s": 762.136,
+        "outer": 2554
+      },
+      "modes": {
+        "dense": {
+          "events": 63063,
+          "hooks": 0,
+          "irq": 2554,
+          "polls": 10216,
+          "reserve_events": 78829,
+          "reserve_polls": 12770,
+          "rx": 4578,
+          "tx": 35499,
+          "written_B": 3897760
+        },
+        "gso16": {
+          "events": 12171,
+          "hooks": 0,
+          "irq": 2554,
+          "polls": 2554,
+          "reserve_events": 15214,
+          "reserve_polls": 3193,
+          "rx": 2289,
+          "tx": 2220,
+          "written_B": 859408
+        },
+        "gso4": {
+          "events": 23935,
+          "hooks": 0,
+          "irq": 2554,
+          "polls": 5108,
+          "reserve_events": 29919,
+          "reserve_polls": 6385,
+          "rx": 2289,
+          "tx": 8876,
+          "written_B": 1705792
+        },
+        "plain": {
+          "events": 50558,
+          "hooks": 0,
+          "irq": 2554,
+          "polls": 5108,
+          "reserve_events": 63198,
+          "reserve_polls": 6385,
+          "rx": 2289,
+          "tx": 35499,
+          "written_B": 2557728
+        },
+        "poll_overflow": {
+          "events": 106481,
+          "hooks": 0,
+          "irq": 5108,
+          "polls": 30648,
+          "reserve_events": 133102,
+          "reserve_polls": 38310,
+          "rx": 4578,
+          "tx": 35499,
+          "written_B": 9046624
+        },
+        "stress": {
+          "events": 86049,
+          "hooks": 0,
+          "irq": 5108,
+          "polls": 20432,
+          "reserve_events": 107562,
+          "reserve_polls": 25540,
+          "rx": 4578,
+          "tx": 35499,
+          "written_B": 6513056
+        },
+        "whole_guard": {
+          "events": 54623,
+          "hooks": 0,
+          "irq": 3367,
+          "polls": 6734,
+          "reserve_events": 68279,
+          "reserve_polls": 8418,
+          "rx": 2289,
+          "tx": 35499,
+          "written_B": 2986992
+        }
+      },
+      "placement": {
+        "plain": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 4410295098,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                6170,
+                12340,
+                8050
+              ],
+              "60": [
+                8050,
+                16100,
+                16099
+              ],
+              "200": [
+                16263,
+                32526,
+                29210
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 4054007518,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                12338,
+                24676,
+                12338
+              ],
+              "60": [
+                12338,
+                24676,
+                24676
+              ],
+              "200": [
+                16264,
+                32528,
+                28603
+              ]
+            }
+          }
+        },
+        "stress": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 4052253509,
+              "65536": 7335792301,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                14130,
+                28260,
+                14130
+              ],
+              "60": [
+                14130,
+                28260,
+                28260
+              ],
+              "200": [
+                27216,
+                54432,
+                47889
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 2366179354,
+              "65536": 4410295098,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                14130,
+                28260,
+                14130
+              ],
+              "60": [
+                14130,
+                28260,
+                28260
+              ],
+              "200": [
+                27216,
+                54432,
+                47889
+              ]
+            }
+          }
+        }
+      }
+    },
+    "m03c-solo-aa-06-1": {
+      "irq": {
+        "inner": 1764,
+        "observed_interval_peak_per_s": 784.0,
+        "outer": 2523
+      },
+      "modes": {
+        "dense": {
+          "events": 62808,
+          "hooks": 18,
+          "irq": 2523,
+          "polls": 10092,
+          "reserve_events": 78510,
+          "reserve_polls": 12615,
+          "rx": 4572,
+          "tx": 35511,
+          "written_B": 3866784
+        },
+        "gso16": {
+          "events": 12096,
+          "hooks": 18,
+          "irq": 2523,
+          "polls": 2523,
+          "reserve_events": 15120,
+          "reserve_polls": 3154,
+          "rx": 2286,
+          "tx": 2223,
+          "written_B": 851304
+        },
+        "gso4": {
+          "events": 23799,
+          "hooks": 18,
+          "irq": 2523,
+          "polls": 5046,
+          "reserve_events": 29749,
+          "reserve_polls": 6308,
+          "rx": 2286,
+          "tx": 8880,
+          "written_B": 1690032
+        },
+        "plain": {
+          "events": 50430,
+          "hooks": 18,
+          "irq": 2523,
+          "polls": 5046,
+          "reserve_events": 63038,
+          "reserve_polls": 6308,
+          "rx": 2286,
+          "tx": 35511,
+          "written_B": 2542224
+        },
+        "poll_overflow": {
+          "events": 105699,
+          "hooks": 18,
+          "irq": 5046,
+          "polls": 30276,
+          "reserve_events": 132124,
+          "reserve_polls": 37845,
+          "rx": 4572,
+          "tx": 35511,
+          "written_B": 8953152
+        },
+        "stress": {
+          "events": 85515,
+          "hooks": 18,
+          "irq": 5046,
+          "polls": 20184,
+          "reserve_events": 106894,
+          "reserve_polls": 25230,
+          "rx": 4572,
+          "tx": 35511,
+          "written_B": 6450336
+        },
+        "whole_guard": {
+          "events": 54260,
+          "hooks": 18,
+          "irq": 3289,
+          "polls": 6578,
+          "reserve_events": 67825,
+          "reserve_polls": 8223,
+          "rx": 2286,
+          "tx": 35511,
+          "written_B": 2946672
+        }
+      },
+      "placement": {
+        "plain": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 4378998169,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                6174,
+                12348,
+                6174
+              ],
+              "60": [
+                6174,
+                12348,
+                12348
+              ],
+              "200": [
+                15668,
+                31336,
+                28016
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 4273474473,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                12348,
+                24696,
+                12348
+              ],
+              "60": [
+                12348,
+                24696,
+                24696
+              ],
+              "200": [
+                15668,
+                31336,
+                31336
+              ]
+            }
+          }
+        },
+        "stress": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 4183549862,
+              "65536": 5760411381,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                14112,
+                28224,
+                14112
+              ],
+              "60": [
+                14112,
+                28224,
+                28224
+              ],
+              "200": [
+                25046,
+                50092,
+                43545
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 2363080966,
+              "65536": 4378998169,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                14112,
+                28224,
+                14112
+              ],
+              "60": [
+                14112,
+                28224,
+                28224
+              ],
+              "200": [
+                25046,
+                50092,
+                50092
+              ]
+            }
+          }
+        }
+      }
+    },
+    "m03c-solo-aa-06-2": {
+      "irq": {
+        "inner": 1815,
+        "observed_interval_peak_per_s": 708.247,
+        "outer": 2541
+      },
+      "modes": {
+        "dense": {
+          "events": 62958,
+          "hooks": 0,
+          "irq": 2541,
+          "polls": 10164,
+          "reserve_events": 78698,
+          "reserve_polls": 12705,
+          "rx": 4590,
+          "tx": 35499,
+          "written_B": 3884832
+        },
+        "gso16": {
+          "events": 12138,
+          "hooks": 0,
+          "irq": 2541,
+          "polls": 2541,
+          "reserve_events": 15173,
+          "reserve_polls": 3177,
+          "rx": 2295,
+          "tx": 2220,
+          "written_B": 855960
+        },
+        "gso4": {
+          "events": 23876,
+          "hooks": 0,
+          "irq": 2541,
+          "polls": 5082,
+          "reserve_events": 29845,
+          "reserve_polls": 6353,
+          "rx": 2295,
+          "tx": 8876,
+          "written_B": 1699120
+        },
+        "plain": {
+          "events": 50499,
+          "hooks": 0,
+          "irq": 2541,
+          "polls": 5082,
+          "reserve_events": 63124,
+          "reserve_polls": 6353,
+          "rx": 2295,
+          "tx": 35499,
+          "written_B": 2551056
+        },
+        "poll_overflow": {
+          "events": 106155,
+          "hooks": 0,
+          "irq": 5082,
+          "polls": 30492,
+          "reserve_events": 132694,
+          "reserve_polls": 38115,
+          "rx": 4590,
+          "tx": 35499,
+          "written_B": 9007488
+        },
+        "stress": {
+          "events": 85827,
+          "hooks": 0,
+          "irq": 5082,
+          "polls": 20328,
+          "reserve_events": 107284,
+          "reserve_polls": 25410,
+          "rx": 4590,
+          "tx": 35499,
+          "written_B": 6486816
+        },
+        "whole_guard": {
+          "events": 54854,
+          "hooks": 0,
+          "irq": 3412,
+          "polls": 6824,
+          "reserve_events": 68568,
+          "reserve_polls": 8530,
+          "rx": 2295,
+          "tx": 35499,
+          "written_B": 3010944
+        }
+      },
+      "placement": {
+        "plain": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 5434760256,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                8345,
+                16690,
+                8345
+              ],
+              "60": [
+                8345,
+                16690,
+                16690
+              ],
+              "200": [
+                12341,
+                24682,
+                24682
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 5145920262,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                12340,
+                24680,
+                12340
+              ],
+              "60": [
+                12340,
+                24680,
+                24680
+              ],
+              "200": [
+                12341,
+                24682,
+                24682
+              ]
+            }
+          }
+        },
+        "stress": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 5143755930,
+              "65536": 8035786383,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                14375,
+                28750,
+                14375
+              ],
+              "60": [
+                14375,
+                28750,
+                28750
+              ],
+              "200": [
+                19730,
+                39460,
+                39460
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 2711778859,
+              "65536": 5434760256,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                14375,
+                28750,
+                14375
+              ],
+              "60": [
+                14375,
+                28750,
+                28750
+              ],
+              "200": [
+                18623,
+                37246,
+                30701
+              ]
+            }
+          }
+        }
+      }
+    },
+    "m03c-solo-pilot-01": {
+      "irq": {
+        "inner": 1611,
+        "observed_interval_peak_per_s": 743.564,
+        "outer": 2330
+      },
+      "modes": {
+        "dense": {
+          "events": 60976,
+          "hooks": 0,
+          "irq": 2330,
+          "polls": 9320,
+          "reserve_events": 76220,
+          "reserve_polls": 11650,
+          "rx": 4508,
+          "tx": 35498,
+          "written_B": 3666112
+        },
+        "gso16": {
+          "events": 11464,
+          "hooks": 0,
+          "irq": 2330,
+          "polls": 2330,
+          "reserve_events": 14330,
+          "reserve_polls": 2913,
+          "rx": 2254,
+          "tx": 2220,
+          "written_B": 795568
+        },
+        "gso4": {
+          "events": 22780,
+          "hooks": 0,
+          "irq": 2330,
+          "polls": 4660,
+          "reserve_events": 28475,
+          "reserve_polls": 5825,
+          "rx": 2254,
+          "tx": 8876,
+          "written_B": 1586400
+        },
+        "plain": {
+          "events": 49402,
+          "hooks": 0,
+          "irq": 2330,
+          "polls": 4660,
+          "reserve_events": 61753,
+          "reserve_polls": 5825,
+          "rx": 2254,
+          "tx": 35498,
+          "written_B": 2438304
+        },
+        "poll_overflow": {
+          "events": 100586,
+          "hooks": 0,
+          "irq": 4660,
+          "polls": 27960,
+          "reserve_events": 125733,
+          "reserve_polls": 34950,
+          "rx": 4508,
+          "tx": 35498,
+          "written_B": 8363392
+        },
+        "stress": {
+          "events": 81946,
+          "hooks": 0,
+          "irq": 4660,
+          "polls": 18640,
+          "reserve_events": 102433,
+          "reserve_polls": 23300,
+          "rx": 4508,
+          "tx": 35498,
+          "written_B": 6052032
+        },
+        "whole_guard": {
+          "events": 53232,
+          "hooks": 0,
+          "irq": 3096,
+          "polls": 6192,
+          "reserve_events": 66540,
+          "reserve_polls": 7740,
+          "rx": 2254,
+          "tx": 35498,
+          "written_B": 2842752
+        }
+      },
+      "placement": {
+        "plain": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 3928339201,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                6935,
+                13870,
+                6935
+              ],
+              "60": [
+                7063,
+                14126,
+                13870
+              ],
+              "200": [
+                13227,
+                26454,
+                25554
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 3009694520,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                12327,
+                24654,
+                12327
+              ],
+              "60": [
+                12327,
+                24654,
+                24654
+              ],
+              "200": [
+                13227,
+                26454,
+                25554
+              ]
+            }
+          }
+        },
+        "stress": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 3007561326,
+              "65536": 4694020014,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                13518,
+                27036,
+                13518
+              ],
+              "60": [
+                13518,
+                27036,
+                27036
+              ],
+              "200": [
+                16303,
+                32606,
+                29366
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 1940616749,
+              "65536": 3928339201,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                13518,
+                27036,
+                13518
+              ],
+              "60": [
+                13518,
+                27036,
+                27036
+              ],
+              "200": [
+                16303,
+                32606,
+                29366
+              ]
+            }
+          }
+        }
+      }
+    },
+    "sys01-e08-standby-perf-aa-01-1": {
+      "irq": {
+        "inner": 1824,
+        "observed_interval_peak_per_s": 982.0,
+        "outer": 2845
+      },
+      "modes": {
+        "dense": {
+          "events": 66655,
+          "hooks": 516,
+          "irq": 2845,
+          "polls": 11380,
+          "reserve_events": 83319,
+          "reserve_polls": 14225,
+          "rx": 4778,
+          "tx": 35756,
+          "written_B": 4226880
+        },
+        "gso16": {
+          "events": 13677,
+          "hooks": 516,
+          "irq": 2845,
+          "polls": 2845,
+          "reserve_events": 17097,
+          "reserve_polls": 3557,
+          "rx": 2389,
+          "tx": 2237,
+          "written_B": 961144
+        },
+        "gso4": {
+          "events": 26071,
+          "hooks": 516,
+          "irq": 2845,
+          "polls": 5690,
+          "reserve_events": 32589,
+          "reserve_polls": 7113,
+          "rx": 2389,
+          "tx": 8941,
+          "written_B": 1881232
+        },
+        "plain": {
+          "events": 52886,
+          "hooks": 516,
+          "irq": 2845,
+          "polls": 5690,
+          "reserve_events": 66108,
+          "reserve_polls": 7113,
+          "rx": 2389,
+          "tx": 35756,
+          "written_B": 2739312
+        },
+        "poll_overflow": {
+          "events": 115020,
+          "hooks": 516,
+          "irq": 5690,
+          "polls": 34140,
+          "reserve_events": 143775,
+          "reserve_polls": 42675,
+          "rx": 4778,
+          "tx": 35756,
+          "written_B": 9962400
+        },
+        "stress": {
+          "events": 92260,
+          "hooks": 516,
+          "irq": 5690,
+          "polls": 22760,
+          "reserve_events": 115325,
+          "reserve_polls": 28450,
+          "rx": 4778,
+          "tx": 35756,
+          "written_B": 7140160
+        },
+        "whole_guard": {
+          "events": 56836,
+          "hooks": 516,
+          "irq": 3635,
+          "polls": 7270,
+          "reserve_events": 71045,
+          "reserve_polls": 9088,
+          "rx": 2389,
+          "tx": 35756,
+          "written_B": 3156432
+        }
+      },
+      "placement": {
+        "plain": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 3412131120,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                6312,
+                12624,
+                6312
+              ],
+              "60": [
+                7101,
+                14202,
+                13413
+              ],
+              "200": [
+                13413,
+                26826,
+                25248
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 2648478286,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                12624,
+                25248,
+                12624
+              ],
+              "60": [
+                12624,
+                25248,
+                25248
+              ],
+              "200": [
+                16809,
+                33618,
+                33618
+              ]
+            }
+          }
+        },
+        "stress": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 2646423754,
+              "65536": 4112969154,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                17676,
+                35352,
+                17676
+              ],
+              "60": [
+                17676,
+                35352,
+                35352
+              ],
+              "200": [
+                25216,
+                50432,
+                50432
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 1408005224,
+              "65536": 3412131120,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                17676,
+                35352,
+                17676
+              ],
+              "60": [
+                17676,
+                35352,
+                35352
+              ],
+              "200": [
+                28470,
+                56940,
+                56940
+              ]
+            }
+          }
+        }
+      }
+    },
+    "sys01-e08-standby-r2-aa-01-1": {
+      "irq": {
+        "inner": 2253,
+        "observed_interval_peak_per_s": 1134.653,
+        "outer": 3277
+      },
+      "modes": {
+        "dense": {
+          "events": 71114,
+          "hooks": 742,
+          "irq": 3277,
+          "polls": 13108,
+          "reserve_events": 88893,
+          "reserve_polls": 16385,
+          "rx": 5010,
+          "tx": 35869,
+          "written_B": 4687520
+        },
+        "gso16": {
+          "events": 15321,
+          "hooks": 742,
+          "irq": 3277,
+          "polls": 3277,
+          "reserve_events": 19152,
+          "reserve_polls": 4097,
+          "rx": 2505,
+          "tx": 2243,
+          "written_B": 1093240
+        },
+        "gso4": {
+          "events": 28600,
+          "hooks": 742,
+          "irq": 3277,
+          "polls": 6554,
+          "reserve_events": 35750,
+          "reserve_polls": 8193,
+          "rx": 2505,
+          "tx": 8968,
+          "written_B": 2121136
+        },
+        "plain": {
+          "events": 55501,
+          "hooks": 742,
+          "irq": 3277,
+          "polls": 6554,
+          "reserve_events": 69377,
+          "reserve_polls": 8193,
+          "rx": 2505,
+          "tx": 35869,
+          "written_B": 2981968
+        },
+        "poll_overflow": {
+          "events": 126823,
+          "hooks": 742,
+          "irq": 6554,
+          "polls": 39324,
+          "reserve_events": 158529,
+          "reserve_polls": 49155,
+          "rx": 5010,
+          "tx": 35869,
+          "written_B": 11293952
+        },
+        "stress": {
+          "events": 100607,
+          "hooks": 742,
+          "irq": 6554,
+          "polls": 26216,
+          "reserve_events": 125759,
+          "reserve_polls": 32770,
+          "rx": 5010,
+          "tx": 35869,
+          "written_B": 8043168
+        },
+        "whole_guard": {
+          "events": 58661,
+          "hooks": 742,
+          "irq": 3909,
+          "polls": 7818,
+          "reserve_events": 73327,
+          "reserve_polls": 9773,
+          "rx": 2505,
+          "tx": 35869,
+          "written_B": 3315664
+        }
+      },
+      "placement": {
+        "plain": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 3860845884,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                6387,
+                12774,
+                10806
+              ],
+              "60": [
+                10806,
+                21612,
+                17192
+              ],
+              "200": [
+                17192,
+                34384,
+                29964
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 3544938272,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                12772,
+                25544,
+                12772
+              ],
+              "60": [
+                12772,
+                25544,
+                25544
+              ],
+              "200": [
+                17193,
+                34386,
+                29966
+              ]
+            }
+          }
+        },
+        "stress": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 3542974352,
+              "65536": 3860845884,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                20628,
+                41256,
+                22707
+              ],
+              "60": [
+                22707,
+                45414,
+                41256
+              ],
+              "200": [
+                29502,
+                59004,
+                52209
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 1856938769,
+              "65536": 3860845884,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                20628,
+                41256,
+                22708
+              ],
+              "60": [
+                22708,
+                45416,
+                41256
+              ],
+              "200": [
+                29503,
+                59006,
+                52211
+              ]
+            }
+          }
+        }
+      }
+    },
+    "sys01-e08-standby-stock-01": {
+      "irq": {
+        "inner": 1818,
+        "observed_interval_peak_per_s": 952.0,
+        "outer": 2817
+      },
+      "modes": {
+        "dense": {
+          "events": 65868,
+          "hooks": 228,
+          "irq": 2817,
+          "polls": 11268,
+          "reserve_events": 82335,
+          "reserve_polls": 14085,
+          "rx": 4676,
+          "tx": 35611,
+          "written_B": 4181088
+        },
+        "gso16": {
+          "events": 13244,
+          "hooks": 228,
+          "irq": 2817,
+          "polls": 2817,
+          "reserve_events": 16555,
+          "reserve_polls": 3522,
+          "rx": 2338,
+          "tx": 2227,
+          "written_B": 942136
+        },
+        "gso4": {
+          "events": 25555,
+          "hooks": 228,
+          "irq": 2817,
+          "polls": 5634,
+          "reserve_events": 31944,
+          "reserve_polls": 7043,
+          "rx": 2338,
+          "tx": 8904,
+          "written_B": 1854416
+        },
+        "plain": {
+          "events": 52262,
+          "hooks": 228,
+          "irq": 2817,
+          "polls": 5634,
+          "reserve_events": 65328,
+          "reserve_polls": 7043,
+          "rx": 2338,
+          "tx": 35611,
+          "written_B": 2709040
+        },
+        "poll_overflow": {
+          "events": 113757,
+          "hooks": 228,
+          "irq": 5634,
+          "polls": 33804,
+          "reserve_events": 142197,
+          "reserve_polls": 42255,
+          "rx": 4676,
+          "tx": 35611,
+          "written_B": 9860160
+        },
+        "stress": {
+          "events": 91221,
+          "hooks": 228,
+          "irq": 5634,
+          "polls": 22536,
+          "reserve_events": 114027,
+          "reserve_polls": 28170,
+          "rx": 4676,
+          "tx": 35611,
+          "written_B": 7065696
+        },
+        "whole_guard": {
+          "events": 54812,
+          "hooks": 228,
+          "irq": 3327,
+          "polls": 6654,
+          "reserve_events": 68515,
+          "reserve_polls": 8318,
+          "rx": 2338,
+          "tx": 35611,
+          "written_B": 2978320
+        }
+      },
+      "placement": {
+        "plain": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 3570005769,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                7303,
+                14606,
+                7303
+              ],
+              "60": [
+                7303,
+                14606,
+                14606
+              ],
+              "200": [
+                13536,
+                27072,
+                27072
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 2591244111,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                12465,
+                24930,
+                12465
+              ],
+              "60": [
+                12465,
+                24930,
+                24930
+              ],
+              "200": [
+                13536,
+                27072,
+                27072
+              ]
+            }
+          }
+        },
+        "stress": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 2577169842,
+              "65536": 3864634756,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                17136,
+                34272,
+                17136
+              ],
+              "60": [
+                17136,
+                34272,
+                34272
+              ],
+              "200": [
+                17136,
+                34272,
+                34272
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 1566147513,
+              "65536": 3570005769,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                17136,
+                34272,
+                17136
+              ],
+              "60": [
+                17136,
+                34272,
+                34272
+              ],
+              "200": [
+                17136,
+                34272,
+                34272
+              ]
+            }
+          }
+        }
+      }
+    },
+    "sys01-ram01": {
+      "irq": {
+        "inner": 1997,
+        "observed_interval_peak_per_s": 925.0,
+        "outer": 2896
+      },
+      "modes": {
+        "dense": {
+          "events": 66886,
+          "hooks": 360,
+          "irq": 2896,
+          "polls": 11584,
+          "reserve_events": 83608,
+          "reserve_polls": 14480,
+          "rx": 4782,
+          "tx": 35680,
+          "written_B": 4271808
+        },
+        "gso16": {
+          "events": 13671,
+          "hooks": 360,
+          "irq": 2896,
+          "polls": 2896,
+          "reserve_events": 17089,
+          "reserve_polls": 3620,
+          "rx": 2391,
+          "tx": 2232,
+          "written_B": 970336
+        },
+        "gso4": {
+          "events": 26153,
+          "hooks": 360,
+          "irq": 2896,
+          "polls": 5792,
+          "reserve_events": 32692,
+          "reserve_polls": 7240,
+          "rx": 2391,
+          "tx": 8922,
+          "written_B": 1902624
+        },
+        "plain": {
+          "events": 52911,
+          "hooks": 360,
+          "irq": 2896,
+          "polls": 5792,
+          "reserve_events": 66139,
+          "reserve_polls": 7240,
+          "rx": 2391,
+          "tx": 35680,
+          "written_B": 2758880
+        },
+        "poll_overflow": {
+          "events": 116118,
+          "hooks": 360,
+          "irq": 5792,
+          "polls": 34752,
+          "reserve_events": 145148,
+          "reserve_polls": 43440,
+          "rx": 4782,
+          "tx": 35680,
+          "written_B": 10110144
+        },
+        "stress": {
+          "events": 92950,
+          "hooks": 360,
+          "irq": 5792,
+          "polls": 23168,
+          "reserve_events": 116188,
+          "reserve_polls": 28960,
+          "rx": 4782,
+          "tx": 35680,
+          "written_B": 7237312
+        },
+        "whole_guard": {
+          "events": 56851,
+          "hooks": 360,
+          "irq": 3684,
+          "polls": 7368,
+          "reserve_events": 71064,
+          "reserve_polls": 9210,
+          "rx": 2391,
+          "tx": 35680,
+          "written_B": 3174944
+        }
+      },
+      "placement": {
+        "plain": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 2783208522,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                10334,
+                20668,
+                10334
+              ],
+              "60": [
+                10334,
+                20668,
+                20668
+              ],
+              "200": [
+                16609,
+                33218,
+                33218
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 2677966872,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                12549,
+                25098,
+                12549
+              ],
+              "60": [
+                12549,
+                25098,
+                25098
+              ],
+              "200": [
+                16609,
+                33218,
+                33218
+              ]
+            }
+          }
+        },
+        "stress": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 2675875080,
+              "65536": 3964214382,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                21281,
+                42562,
+                21281
+              ],
+              "60": [
+                21281,
+                42562,
+                42562
+              ],
+              "200": [
+                27946,
+                55892,
+                55892
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 1781272789,
+              "65536": 2783208522,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                21280,
+                42560,
+                21280
+              ],
+              "60": [
+                21280,
+                42560,
+                42560
+              ],
+              "200": [
+                27945,
+                55890,
+                55890
+              ]
+            }
+          }
+        }
+      }
+    },
+    "sys01-ram05": {
+      "irq": {
+        "inner": 2078,
+        "observed_interval_peak_per_s": 1062.0,
+        "outer": 3170
+      },
+      "modes": {
+        "dense": {
+          "events": 69710,
+          "hooks": 544,
+          "irq": 3170,
+          "polls": 12680,
+          "reserve_events": 87138,
+          "reserve_polls": 15850,
+          "rx": 4864,
+          "tx": 35772,
+          "written_B": 4563840
+        },
+        "gso16": {
+          "events": 14723,
+          "hooks": 544,
+          "irq": 3170,
+          "polls": 3170,
+          "reserve_events": 18404,
+          "reserve_polls": 3963,
+          "rx": 2432,
+          "tx": 2237,
+          "written_B": 1054416
+        },
+        "gso4": {
+          "events": 27770,
+          "hooks": 544,
+          "irq": 3170,
+          "polls": 6340,
+          "reserve_events": 34713,
+          "reserve_polls": 7925,
+          "rx": 2432,
+          "tx": 8944,
+          "written_B": 2055200
+        },
+        "plain": {
+          "events": 54598,
+          "hooks": 544,
+          "irq": 3170,
+          "polls": 6340,
+          "reserve_events": 68248,
+          "reserve_polls": 7925,
+          "rx": 2432,
+          "tx": 35772,
+          "written_B": 2913696
+        },
+        "poll_overflow": {
+          "events": 123600,
+          "hooks": 544,
+          "irq": 6340,
+          "polls": 38040,
+          "reserve_events": 154500,
+          "reserve_polls": 47550,
+          "rx": 4864,
+          "tx": 35772,
+          "written_B": 10954560
+        },
+        "stress": {
+          "events": 98240,
+          "hooks": 544,
+          "irq": 6340,
+          "polls": 25360,
+          "reserve_events": 122800,
+          "reserve_polls": 31700,
+          "rx": 4864,
+          "tx": 35772,
+          "written_B": 7809920
+        },
+        "whole_guard": {
+          "events": 57153,
+          "hooks": 544,
+          "irq": 3681,
+          "polls": 7362,
+          "reserve_events": 71442,
+          "reserve_polls": 9203,
+          "rx": 2432,
+          "tx": 35772,
+          "written_B": 3183504
+        }
+      },
+      "placement": {
+        "plain": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 3345959171,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                7117,
+                14234,
+                7117
+              ],
+              "60": [
+                9341,
+                18682,
+                15667
+              ],
+              "200": [
+                15667,
+                31334,
+                31334
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 3001925528,
+              "65536": null,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                12652,
+                25304,
+                12652
+              ],
+              "60": [
+                12652,
+                25304,
+                25304
+              ],
+              "200": [
+                15667,
+                31334,
+                31334
+              ]
+            }
+          }
+        },
+        "stress": {
+          "recv": {
+            "first_excess_ns": {
+              "32768": 2343829090,
+              "65536": 4534209880,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                19116,
+                38232,
+                19116
+              ],
+              "60": [
+                19116,
+                38232,
+                38232
+              ],
+              "200": [
+                24300,
+                48600,
+                48600
+              ]
+            }
+          },
+          "submit": {
+            "first_excess_ns": {
+              "32768": 1378620980,
+              "65536": 3345959171,
+              "131072": null,
+              "262144": null,
+              "524288": null
+            },
+            "peak_events_ms": {
+              "10": [
+                19116,
+                38232,
+                19116
+              ],
+              "60": [
+                19116,
+                38232,
+                38232
+              ],
+              "200": [
+                24301,
+                48602,
+                48602
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "schema": "eth06-f25-full-v1",
+  "summary": {
+    "dense": {
+      "by_bank": {
+        "asymmetric": [
+          21,
+          0
+        ],
+        "equal": {
+          "32768": [
+            21,
+            0
+          ],
+          "65536": [
+            28,
+            28
+          ],
+          "131072": [
+            28,
+            28
+          ],
+          "262144": [
+            28,
+            28
+          ]
+        },
+        "mirror": {
+          "32768": [
+            0,
+            0
+          ],
+          "65536": [
+            21,
+            0
+          ],
+          "131072": [
+            28,
+            28
+          ],
+          "262144": [
+            28,
+            28
+          ]
+        },
+        "one": {
+          "32768": [
+            0,
+            0
+          ],
+          "65536": [
+            21,
+            0
+          ],
+          "131072": [
+            28,
+            28
+          ],
+          "262144": [
+            28,
+            28
+          ],
+          "524288": [
+            28,
+            28
+          ]
+        },
+        "skew": {
+          "32768": [
+            0,
+            0
+          ],
+          "65536": [
+            28,
+            27
+          ],
+          "131072": [
+            28,
+            28
+          ],
+          "262144": [
+            28,
+            28
+          ]
+        }
+      },
+      "maximum": {
+        "events": 71114,
+        "hooks": 742,
+        "irq": 3277,
+        "polls": 13108,
+        "reserve_events": 88893,
+        "reserve_polls": 16385,
+        "rx": 5010,
+        "tx": 35869,
+        "written_B": 4687520
+      },
+      "maximum_by_port": {
+        "32768": {
+          "circular_B": 4687520,
+          "events_lost": 38346,
+          "linear_B": 3460448,
+          "polls_lost": 0
+        },
+        "65536": {
+          "circular_B": 4687520,
+          "events_lost": 5578,
+          "linear_B": 4509024,
+          "polls_lost": 0
+        },
+        "131072": {
+          "circular_B": 4687520,
+          "events_lost": 0,
+          "linear_B": 4687520,
+          "polls_lost": 0
+        },
+        "262144": {
+          "circular_B": 4687520,
+          "events_lost": 0,
+          "linear_B": 4687520,
+          "polls_lost": 0
+        },
+        "524288": {
+          "circular_B": 4687520,
+          "events_lost": 0,
+          "linear_B": 4687520,
+          "polls_lost": 0
+        }
+      }
+    },
+    "gso16": {
+      "by_bank": {
+        "asymmetric": [
+          28,
+          28
+        ],
+        "equal": {
+          "32768": [
+            28,
+            28
+          ],
+          "65536": [
+            28,
+            28
+          ],
+          "131072": [
+            28,
+            28
+          ],
+          "262144": [
+            28,
+            28
+          ]
+        },
+        "mirror": {
+          "32768": [
+            28,
+            28
+          ],
+          "65536": [
+            28,
+            28
+          ],
+          "131072": [
+            28,
+            28
+          ],
+          "262144": [
+            28,
+            28
+          ]
+        },
+        "one": {
+          "32768": [
+            28,
+            28
+          ],
+          "65536": [
+            28,
+            28
+          ],
+          "131072": [
+            28,
+            28
+          ],
+          "262144": [
+            28,
+            28
+          ],
+          "524288": [
+            28,
+            28
+          ]
+        },
+        "skew": {
+          "32768": [
+            28,
+            28
+          ],
+          "65536": [
+            28,
+            28
+          ],
+          "131072": [
+            28,
+            28
+          ],
+          "262144": [
+            28,
+            28
+          ]
+        }
+      },
+      "maximum": {
+        "events": 15321,
+        "hooks": 742,
+        "irq": 3277,
+        "polls": 3277,
+        "reserve_events": 19152,
+        "reserve_polls": 4097,
+        "rx": 2505,
+        "tx": 2243,
+        "written_B": 1093240
+      },
+      "maximum_by_port": {
+        "32768": {
+          "circular_B": 1093240,
+          "events_lost": 0,
+          "linear_B": 1093240,
+          "polls_lost": 0
+        },
+        "65536": {
+          "circular_B": 1093240,
+          "events_lost": 0,
+          "linear_B": 1093240,
+          "polls_lost": 0
+        },
+        "131072": {
+          "circular_B": 1093240,
+          "events_lost": 0,
+          "linear_B": 1093240,
+          "polls_lost": 0
+        },
+        "262144": {
+          "circular_B": 1093240,
+          "events_lost": 0,
+          "linear_B": 1093240,
+          "polls_lost": 0
+        },
+        "524288": {
+          "circular_B": 1093240,
+          "events_lost": 0,
+          "linear_B": 1093240,
+          "polls_lost": 0
+        }
+      }
+    },
+    "gso4": {
+      "by_bank": {
+        "asymmetric": [
+          28,
+          28
+        ],
+        "equal": {
+          "32768": [
+            28,
+            28
+          ],
+          "65536": [
+            28,
+            28
+          ],
+          "131072": [
+            28,
+            28
+          ],
+          "262144": [
+            28,
+            28
+          ]
+        },
+        "mirror": {
+          "32768": [
+            28,
+            25
+          ],
+          "65536": [
+            28,
+            28
+          ],
+          "131072": [
+            28,
+            28
+          ],
+          "262144": [
+            28,
+            28
+          ]
+        },
+        "one": {
+          "32768": [
+            28,
+            25
+          ],
+          "65536": [
+            28,
+            28
+          ],
+          "131072": [
+            28,
+            28
+          ],
+          "262144": [
+            28,
+            28
+          ],
+          "524288": [
+            28,
+            28
+          ]
+        },
+        "skew": {
+          "32768": [
+            28,
+            28
+          ],
+          "65536": [
+            28,
+            28
+          ],
+          "131072": [
+            28,
+            28
+          ],
+          "262144": [
+            28,
+            28
+          ]
+        }
+      },
+      "maximum": {
+        "events": 28600,
+        "hooks": 742,
+        "irq": 3277,
+        "polls": 6554,
+        "reserve_events": 35750,
+        "reserve_polls": 8193,
+        "rx": 2505,
+        "tx": 8968,
+        "written_B": 2121136
+      },
+      "maximum_by_port": {
+        "32768": {
+          "circular_B": 2121136,
+          "events_lost": 0,
+          "linear_B": 2121136,
+          "polls_lost": 0
+        },
+        "65536": {
+          "circular_B": 2121136,
+          "events_lost": 0,
+          "linear_B": 2121136,
+          "polls_lost": 0
+        },
+        "131072": {
+          "circular_B": 2121136,
+          "events_lost": 0,
+          "linear_B": 2121136,
+          "polls_lost": 0
+        },
+        "262144": {
+          "circular_B": 2121136,
+          "events_lost": 0,
+          "linear_B": 2121136,
+          "polls_lost": 0
+        },
+        "524288": {
+          "circular_B": 2121136,
+          "events_lost": 0,
+          "linear_B": 2121136,
+          "polls_lost": 0
+        }
+      }
+    },
+    "plain": {
+      "by_bank": {
+        "asymmetric": [
+          28,
+          23
+        ],
+        "equal": {
+          "32768": [
+            28,
+            23
+          ],
+          "65536": [
+            28,
+            28
+          ],
+          "131072": [
+            28,
+            28
+          ],
+          "262144": [
+            28,
+            28
+          ]
+        },
+        "mirror": {
+          "32768": [
+            0,
+            0
+          ],
+          "65536": [
+            28,
+            23
+          ],
+          "131072": [
+            28,
+            28
+          ],
+          "262144": [
+            28,
+            28
+          ]
+        },
+        "one": {
+          "32768": [
+            0,
+            0
+          ],
+          "65536": [
+            28,
+            23
+          ],
+          "131072": [
+            28,
+            28
+          ],
+          "262144": [
+            28,
+            28
+          ],
+          "524288": [
+            28,
+            28
+          ]
+        },
+        "skew": {
+          "32768": [
+            0,
+            0
+          ],
+          "65536": [
+            28,
+            28
+          ],
+          "131072": [
+            28,
+            28
+          ],
+          "262144": [
+            28,
+            28
+          ]
+        }
+      },
+      "maximum": {
+        "events": 55501,
+        "hooks": 742,
+        "irq": 3277,
+        "polls": 6554,
+        "reserve_events": 69377,
+        "reserve_polls": 8193,
+        "rx": 2505,
+        "tx": 35869,
+        "written_B": 2981968
+      },
+      "maximum_by_port": {
+        "32768": {
+          "circular_B": 2981968,
+          "events_lost": 22733,
+          "linear_B": 2254512,
+          "polls_lost": 0
+        },
+        "65536": {
+          "circular_B": 2981968,
+          "events_lost": 0,
+          "linear_B": 2981968,
+          "polls_lost": 0
+        },
+        "131072": {
+          "circular_B": 2981968,
+          "events_lost": 0,
+          "linear_B": 2981968,
+          "polls_lost": 0
+        },
+        "262144": {
+          "circular_B": 2981968,
+          "events_lost": 0,
+          "linear_B": 2981968,
+          "polls_lost": 0
+        },
+        "524288": {
+          "circular_B": 2981968,
+          "events_lost": 0,
+          "linear_B": 2981968,
+          "polls_lost": 0
+        }
+      }
+    },
+    "poll_overflow": {
+      "by_bank": {
+        "asymmetric": [
+          0,
+          0
+        ],
+        "equal": {
+          "32768": [
+            0,
+            0
+          ],
+          "65536": [
+            28,
+            8
+          ],
+          "131072": [
+            28,
+            28
+          ],
+          "262144": [
+            28,
+            28
+          ]
+        },
+        "mirror": {
+          "32768": [
+            0,
+            0
+          ],
+          "65536": [
+            0,
+            0
+          ],
+          "131072": [
+            20,
+            0
+          ],
+          "262144": [
+            20,
+            0
+          ]
+        },
+        "one": {
+          "32768": [
+            0,
+            0
+          ],
+          "65536": [
+            0,
+            0
+          ],
+          "131072": [
+            20,
+            0
+          ],
+          "262144": [
+            20,
+            0
+          ],
+          "524288": [
+            20,
+            0
+          ]
+        },
+        "skew": {
+          "32768": [
+            0,
+            0
+          ],
+          "65536": [
+            0,
+            0
+          ],
+          "131072": [
+            28,
+            25
+          ],
+          "262144": [
+            28,
+            25
+          ]
+        }
+      },
+      "maximum": {
+        "events": 126823,
+        "hooks": 742,
+        "irq": 6554,
+        "polls": 39324,
+        "reserve_events": 158529,
+        "reserve_polls": 49155,
+        "rx": 5010,
+        "tx": 35869,
+        "written_B": 11293952
+      },
+      "maximum_by_port": {
+        "32768": {
+          "circular_B": 11293952,
+          "events_lost": 94055,
+          "linear_B": 7077888,
+          "polls_lost": 6556
+        },
+        "65536": {
+          "circular_B": 11293952,
+          "events_lost": 61287,
+          "linear_B": 8126464,
+          "polls_lost": 6556
+        },
+        "131072": {
+          "circular_B": 11293952,
+          "events_lost": 0,
+          "linear_B": 10087648,
+          "polls_lost": 6556
+        },
+        "262144": {
+          "circular_B": 11293952,
+          "events_lost": 0,
+          "linear_B": 10087648,
+          "polls_lost": 6556
+        },
+        "524288": {
+          "circular_B": 11293952,
+          "events_lost": 0,
+          "linear_B": 10087648,
+          "polls_lost": 6556
+        }
+      }
+    },
+    "stress": {
+      "by_bank": {
+        "asymmetric": [
+          0,
+          0
+        ],
+        "equal": {
+          "32768": [
+            0,
+            0
+          ],
+          "65536": [
+            28,
+            28
+          ],
+          "131072": [
+            28,
+            28
+          ],
+          "262144": [
+            28,
+            28
+          ]
+        },
+        "mirror": {
+          "32768": [
+            0,
+            0
+          ],
+          "65536": [
+            0,
+            0
+          ],
+          "131072": [
+            28,
+            27
+          ],
+          "262144": [
+            28,
+            27
+          ]
+        },
+        "one": {
+          "32768": [
+            0,
+            0
+          ],
+          "65536": [
+            0,
+            0
+          ],
+          "131072": [
+            28,
+            27
+          ],
+          "262144": [
+            28,
+            27
+          ],
+          "524288": [
+            28,
+            27
+          ]
+        },
+        "skew": {
+          "32768": [
+            0,
+            0
+          ],
+          "65536": [
+            19,
+            0
+          ],
+          "131072": [
+            28,
+            28
+          ],
+          "262144": [
+            28,
+            28
+          ]
+        }
+      },
+      "maximum": {
+        "events": 100607,
+        "hooks": 742,
+        "irq": 6554,
+        "polls": 26216,
+        "reserve_events": 125759,
+        "reserve_polls": 32770,
+        "rx": 5010,
+        "tx": 35869,
+        "written_B": 8043168
+      },
+      "maximum_by_port": {
+        "32768": {
+          "circular_B": 8043168,
+          "events_lost": 67839,
+          "linear_B": 5872320,
+          "polls_lost": 0
+        },
+        "65536": {
+          "circular_B": 8043168,
+          "events_lost": 35071,
+          "linear_B": 6920896,
+          "polls_lost": 0
+        },
+        "131072": {
+          "circular_B": 8043168,
+          "events_lost": 0,
+          "linear_B": 8043168,
+          "polls_lost": 0
+        },
+        "262144": {
+          "circular_B": 8043168,
+          "events_lost": 0,
+          "linear_B": 8043168,
+          "polls_lost": 0
+        },
+        "524288": {
+          "circular_B": 8043168,
+          "events_lost": 0,
+          "linear_B": 8043168,
+          "polls_lost": 0
+        }
+      }
+    },
+    "whole_guard": {
+      "by_bank": {
+        "asymmetric": [
+          28,
+          0
+        ],
+        "equal": {
+          "32768": [
+            28,
+            0
+          ],
+          "65536": [
+            28,
+            28
+          ],
+          "131072": [
+            28,
+            28
+          ],
+          "262144": [
+            28,
+            28
+          ]
+        },
+        "mirror": {
+          "32768": [
+            0,
+            0
+          ],
+          "65536": [
+            28,
+            0
+          ],
+          "131072": [
+            28,
+            28
+          ],
+          "262144": [
+            28,
+            28
+          ]
+        },
+        "one": {
+          "32768": [
+            0,
+            0
+          ],
+          "65536": [
+            28,
+            0
+          ],
+          "131072": [
+            28,
+            28
+          ],
+          "262144": [
+            28,
+            28
+          ],
+          "524288": [
+            28,
+            28
+          ]
+        },
+        "skew": {
+          "32768": [
+            0,
+            0
+          ],
+          "65536": [
+            28,
+            28
+          ],
+          "131072": [
+            28,
+            28
+          ],
+          "262144": [
+            28,
+            28
+          ]
+        }
+      },
+      "maximum": {
+        "events": 58661,
+        "hooks": 742,
+        "irq": 3909,
+        "polls": 7818,
+        "reserve_events": 73327,
+        "reserve_polls": 9773,
+        "rx": 2505,
+        "tx": 35869,
+        "written_B": 3315664
+      },
+      "maximum_by_port": {
+        "32768": {
+          "circular_B": 3315664,
+          "events_lost": 25893,
+          "linear_B": 2487088,
+          "polls_lost": 0
+        },
+        "65536": {
+          "circular_B": 3315664,
+          "events_lost": 0,
+          "linear_B": 3315664,
+          "polls_lost": 0
+        },
+        "131072": {
+          "circular_B": 3315664,
+          "events_lost": 0,
+          "linear_B": 3315664,
+          "polls_lost": 0
+        },
+        "262144": {
+          "circular_B": 3315664,
+          "events_lost": 0,
+          "linear_B": 3315664,
+          "polls_lost": 0
+        },
+        "524288": {
+          "circular_B": 3315664,
+          "events_lost": 0,
+          "linear_B": 3315664,
+          "polls_lost": 0
+        }
+      }
+    }
+  }
+}

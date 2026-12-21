@@ -1,0 +1,244 @@
+{
+  "additional_link": {
+    "allocated_B": {
+      "f25_b": 112,
+      "mv_f25_active": 1,
+      "t0_banks": 95552
+    },
+    "common_inputs_sha256": "551e0e74477d749c659f374520e6f320dc57dc753742a0fe22e1e17d6fa1c2f6",
+    "control_objects": {
+      "mv643xx_eth.c": {
+        "bss_B": 95600,
+        "data_B": 270,
+        "frames_B": {
+          "mv643xx_eth_poll": 56,
+          "mv643xx_eth_xmit": 152,
+          "t0_bin": 16,
+          "t0_get": 168,
+          "t0_match": 16,
+          "t0_poll_body": 112,
+          "t0_set": 56,
+          "t0_work": 28
+        },
+        "max_frame_B": 168,
+        "object_B": 43664,
+        "object_sha256": "bb64d0aabb9dc147519f5272438950c386a6c66f6dc1f1441e392a1209e89399",
+        "source_sha256": "a894b9a0af02c577bdecca4cf29d3d36c6cd40d5f2bb5ce04a9945c308014d6a",
+        "text_B": 28040
+      },
+      "tcp_output.c": {
+        "bss_B": 0,
+        "data_B": 126,
+        "frames_B": {
+          "__tcp_retransmit_skb": 72
+        },
+        "max_frame_B": 144,
+        "object_B": 36140,
+        "object_sha256": "dac09b28027706436ed2cbf34d66d4ecdd3e8dcd686920e538da50c21b914153",
+        "source_sha256": "56ad53cbb1b75e39cf6ea350a907277ccb66a12ac2a96a96753a61a403e69ed1",
+        "text_B": 24659
+      }
+    },
+    "delta_B": {
+      "H3": {
+        "Image_B": 16416,
+        "bss_B": 95680,
+        "data_B": 1120,
+        "resident_B": 112096,
+        "text_B": 11180,
+        "zImage_B": 4632
+      },
+      "T0": {
+        "Image_B": 32,
+        "bss_B": 96,
+        "data_B": 480,
+        "resident_B": 128,
+        "text_B": 5288,
+        "zImage_B": 2216
+      }
+    },
+    "enabled_in_build": true,
+    "exports": 6301,
+    "exports_sha256": "e25466bd587a18814e6bb13aaf9a7c6748e3f00711bf0f2e3ea6830279d1023a",
+    "image": {
+      "Image": "d5cc45b0e0d9dd1526cf8e24a75ef7067512ba9fefedaeb8ae75697ceddd367c",
+      "Image_B": 5152180,
+      "System.map": "cd424471d2d8b5313b821281871b4b25d1af3885e3ede473341f47e5185a5d6f",
+      "bss_B": 318096,
+      "bss_span_B": 318108,
+      "data_B": 1323632,
+      "decompressor": "a6d4a86874f457b37f97a0e781239b02afe2271d1057d4b5befe45c830398e32",
+      "driver": "8670c371a44207b0de749b672e479e83f33a82c3c327aa6be5eba3eecc69af98",
+      "file_B": 7404716,
+      "notes": "e9d5384914f90e6e54c5225b41eee32c80399450048d6d557ca99d18c2fd3e25",
+      "rejected_mutations": 4,
+      "resident_B": 5470288,
+      "text_B": 3815258,
+      "vmlinux": "7786f2b7197c2623ae09eedf27328ce88afc61d6b5f10de30733385681d010c9",
+      "xz_B": 1631788,
+      "zImage": "45cc9c456bcb24fa7309b1a7ec957989bafbc853bc95dd5b72c8a227123c62df",
+      "zImage_B": 1658192
+    },
+    "observer_objects": {
+      "mv643xx_eth.c": {
+        "bss_B": 95744,
+        "data_B": 287,
+        "frames_B": {
+          "f25_args": 200,
+          "f25_get": 80,
+          "f25_init": 40,
+          "f25_match": 16,
+          "f25_open": 32,
+          "f25_packet": 104,
+          "f25_put": 56,
+          "f25_read": 96,
+          "f25_release": 24,
+          "f25_set": 80,
+          "f25_sizes_get": 32,
+          "f25_sizes_set": 72,
+          "mv643xx_eth_poll": 64,
+          "mv643xx_eth_xmit": 152,
+          "mv_f25_retransmit": 64,
+          "t0_at": 16,
+          "t0_bin": 16,
+          "t0_get": 168,
+          "t0_match": 16,
+          "t0_poll_body": 112,
+          "t0_set": 64,
+          "t0_work": 28
+        },
+        "max_frame_B": 200,
+        "object_B": 52268,
+        "object_sha256": "8670c371a44207b0de749b672e479e83f33a82c3c327aa6be5eba3eecc69af98",
+        "source_sha256": "65ccd2cbd5bde7b9ae17bfcb160a3482a218e1ab2769b0f8648091bee2a9726b",
+        "text_B": 33530
+      },
+      "tcp_output.c": {
+        "bss_B": 0,
+        "data_B": 126,
+        "frames_B": {
+          "__tcp_retransmit_skb": 72
+        },
+        "max_frame_B": 144,
+        "object_B": 36320,
+        "object_sha256": "a76e166e530df84a4a47b8668ca58478a33bfeeda8820175048175f835948c81",
+        "source_sha256": "cad293f6745f0f2f560690b1d4248df8962abe067917ee75411fd02c88f25989",
+        "text_B": 24751
+      }
+    },
+    "unchanged_members": 939
+  },
+  "booted": false,
+  "checked_modules": 49,
+  "driver_runtime_checked": false,
+  "dtb_B": 11828,
+  "dtb_sha256": "5864b79f62f17c212a2459d99eed70e85aee853463e56a6f064c7c7d67e96c9a",
+  "exports": 6301,
+  "fit_allowed": false,
+  "images_saved": false,
+  "input_members": 941,
+  "live_reservations_checked": false,
+  "modules_loaded": false,
+  "physical": false,
+  "prior_wrapper_reproduced": true,
+  "rootfs1_sha256": "8c0fe2a5822c8911756de5d0f048e3ca6d54ffce3737d01d7be2ed55da460f9a",
+  "schema": "eth-f25-sata-01b-v2",
+  "shared_inputs_sha256": "44d5ca1071e695f7cb92e292ad2720224a0817c8c41bbd1bd10702db29ab0c90",
+  "stock_pair_reverified": true,
+  "strong_imports": 1831,
+  "variants": {
+    "F25+01B": {
+      "bad_inputs_rejected": [
+        "altered_kernel",
+        "extra",
+        "header_crc",
+        "kernel_crc",
+        "truncated",
+        "wrong_dtb",
+        "wrong_label",
+        "wrong_load"
+      ],
+      "driver_sha256": "8670c371a44207b0de749b672e479e83f33a82c3c327aa6be5eba3eecc69af98",
+      "elf_sha256": "7786f2b7197c2623ae09eedf27328ce88afc61d6b5f10de30733385681d010c9",
+      "label": "ETH-F2.5 v2 + 01B",
+      "notes_sha256": "e9d5384914f90e6e54c5225b41eee32c80399450048d6d557ca99d18c2fd3e25",
+      "parameters_0600": [
+        "t0_ifindex",
+        "t0_peer",
+        "t0_port",
+        "t0_offset",
+        "t0_capture",
+        "f25_sizes",
+        "f25_capture"
+      ],
+      "prefix_free_B": 164924,
+      "resident_B": 5470288,
+      "slot_free_B": 427068,
+      "stage_gap_B": 2885552,
+      "workspace": "Decompressor workspace bound: 103,448 B within 4,194,304 B reserved",
+      "wrapper_B": 1670084,
+      "wrapper_sha256": "b09d179856270e6fe3f5a0f0f5a61a65ff49dc204ccf81ea6b94381294f7f59e",
+      "zImage_B": 1658192,
+      "zImage_sha256": "45cc9c456bcb24fa7309b1a7ec957989bafbc853bc95dd5b72c8a227123c62df"
+    },
+    "H3+01B": {
+      "bad_inputs_rejected": [
+        "altered_kernel",
+        "extra",
+        "header_crc",
+        "kernel_crc",
+        "truncated",
+        "wrong_dtb",
+        "wrong_label",
+        "wrong_load"
+      ],
+      "driver_sha256": "ec2da70490dd3e97508f5230b799f371b9983ebf0ff86177cd1e7cedab1edc49",
+      "elf_sha256": "ec2f5d6983d8de5e98781f36a6aaf41779b12edddd6b4fb4e45cbab861d3e8f4",
+      "label": "Revival Kirkwood direct",
+      "notes_sha256": "9ce679ae4df0c0a17b2d8946589cc843e12a625c8c52ed77a16dbae2bb9fd7b7",
+      "parameters_0600": [],
+      "prefix_free_B": 169556,
+      "resident_B": 5358192,
+      "slot_free_B": 431700,
+      "stage_gap_B": 2997648,
+      "workspace": "Decompressor workspace bound: 103,448 B within 4,194,304 B reserved",
+      "wrapper_B": 1665452,
+      "wrapper_sha256": "8728256d6be099dfb7d426b9b83e2c2a01aec9d163bee9f616a8615df11caaa2",
+      "zImage_B": 1653560,
+      "zImage_sha256": "2f75e1e13ab658aad9e11211d98b3ce45f85730a00e8546495d586c24a38e50f"
+    },
+    "T0+01B": {
+      "bad_inputs_rejected": [
+        "altered_kernel",
+        "extra",
+        "header_crc",
+        "kernel_crc",
+        "truncated",
+        "wrong_dtb",
+        "wrong_label",
+        "wrong_load"
+      ],
+      "driver_sha256": "bb64d0aabb9dc147519f5272438950c386a6c66f6dc1f1441e392a1209e89399",
+      "elf_sha256": "131b71f262a5e9022203cacd040e685d5e1ae88b5acfa59247c4fe5439dd8230",
+      "label": "ETH-T0 v4 + 01B",
+      "notes_sha256": "7cb74764fc063fa5b805c236f7d16f0a90f9cff753dfd02eb9afa6aa01dc5ecb",
+      "parameters_0600": [
+        "t0_ifindex",
+        "t0_peer",
+        "t0_port",
+        "t0_offset",
+        "t0_capture"
+      ],
+      "prefix_free_B": 167140,
+      "resident_B": 5470160,
+      "slot_free_B": 429284,
+      "stage_gap_B": 2885680,
+      "workspace": "Decompressor workspace bound: 103,448 B within 4,194,304 B reserved",
+      "wrapper_B": 1667868,
+      "wrapper_sha256": "85a9566f3bf97e6fc700bd4ac6b89758e23e6030f07d9b7598630d59eaa3ef1e",
+      "zImage_B": 1655976,
+      "zImage_sha256": "00dc9d1fee60ec71b8b5d58ff69f4fd2010ee6d9a00eac44a8bdfb0e6fcfad6b"
+    }
+  },
+  "wrapper_fixture_sha256": "7fda2dbc46780ecf924c5340fc424c49d1887d67308cd463c2ff69a34729e3c0"
+}

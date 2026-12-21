@@ -1,0 +1,79 @@
+{
+  "archive_sha256": {
+    ".config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+    "Module.symvers": "daf240c89b4283916ac8cb6ac37858da63297f35cbfb91575d5b1247d50cf9fb",
+    "System.map": "9d247ebcce43ba848fceca1590e342a5c7457aa019a757ee4c2d3601bb223136"
+  },
+  "config": {
+    "BPF": "y",
+    "BPF_JIT": "n",
+    "BPF_SYSCALL": "n",
+    "DEBUG_FS": "n",
+    "EVENT_TRACING": "n",
+    "FTRACE": "y",
+    "FUNCTION_TRACER": "n",
+    "HIGH_RES_TIMERS": "n",
+    "HZ": "100",
+    "INET_DIAG": "y",
+    "INET_TCP_DIAG": "y",
+    "KPROBES": "n",
+    "MODULES": "y",
+    "MODVERSIONS": "n",
+    "NETFILTER": "n",
+    "PERF_EVENTS": "n",
+    "PREEMPT_NONE": "y",
+    "PRINTK": "y",
+    "PROC_FS": "y",
+    "SMP": "n",
+    "SYSFS": "y",
+    "TRACEPOINTS": "n",
+    "TRACING": "n"
+  },
+  "schema": "h3-f25-capabilities-v1",
+  "source_sha256": {
+    "include/linux/skbuff.h": "8ce1a1b8f8261ab4859b01ea2a103c2bf68712f549c818ac4b71d81f86514ddb",
+    "include/net/tcp.h": "8354360d829cfc7fc876c5d49124735d5e2dc300eadea1fe0a272dec1b216fff",
+    "include/uapi/linux/tcp.h": "e7adf6455839df8cac2b79c4647b816ba6efd8cf6c47fd1a356e286b094479d9",
+    "net/core/sock.c": "60b4d3c365c4e9e10597061b2b66e5b14ec667bcd20f8069c1719caef7c24300",
+    "net/ipv4/tcp.c": "c6b7a289575b036e85bee9649eace02f2018f155e543de15df89f88dac47e5dd",
+    "net/ipv4/tcp_output.c": "56ad53cbb1b75e39cf6ea350a907277ccb66a12ac2a96a96753a61a403e69ed1"
+  },
+  "symbols": {
+    "__skb_tstamp_tx": {
+      "export": "EXPORT_SYMBOL_GPL",
+      "present": true
+    },
+    "__tcp_retransmit_skb": {
+      "export": null,
+      "present": true
+    },
+    "__tracepoint_tcp_retransmit_skb": {
+      "export": null,
+      "present": false
+    },
+    "_printk": {
+      "export": "EXPORT_SYMBOL",
+      "present": true
+    },
+    "ethtool_op_get_ts_info": {
+      "export": "EXPORT_SYMBOL",
+      "present": true
+    },
+    "ktime_get": {
+      "export": "EXPORT_SYMBOL_GPL",
+      "present": true
+    },
+    "net_enable_timestamp": {
+      "export": "EXPORT_SYMBOL",
+      "present": true
+    },
+    "tcp_get_info": {
+      "export": "EXPORT_SYMBOL_GPL",
+      "present": true
+    },
+    "tcp_retransmit_skb": {
+      "export": null,
+      "present": true
+    }
+  }
+}

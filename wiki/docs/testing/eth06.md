@@ -1102,6 +1102,43 @@ Il [turno ETH-T0 con SATA-01B](eth06-coverage.md#turno-congiunto-eth-t0-e-sata-0
 
 [Manifesto e replay](evidence/eth06/t0-sata01b-v1/manifest.json) · [Impronte](evidence/eth06/t0-sata01b-v1/SHA256SUMS.txt)
 
+## F2.5 · Dimensionamento TCP, IRQ e NAPI
+
+**Decisione per il turno con SATA-01B.** Conservare T0 leggero e predisporre per un GET su entrambe le Ethernet **32.768 poll e 262.144 eventi per porta**. I 27,5 MiB di dati temporanei equivalgono al 5,9% di 466 MiB in quiete. Il profilo ridotto a 19,5 MiB copre il modello ordinario con margine. Prima di armare verificare sempre la disponibilità sotto carico e i tassi per singola banca. La raccolta rimane spenta all'avvio. Nessuna modifica alla candidata, ai criteri APP-v2 o alle previsioni congelate.
+
+### Copertura sui dati fisici
+
+I [28 GET storici da 49 MiB](evidence/eth06/f25-v2/history.json) riportano fra 35.496 e 35.868 segmenti dati TX. Il caso standby OFF da 4,308 s ha 35.756 TX totali, 35.754 dati, 2.389 RX e 258 ritrasmissioni già comprese in TX. Tra i campioni IRQ interni al GET si contano 1.824 incrementi. Fra i due campioni esterni più vicini se ne contano 2.845, includendo altro traffico. Con due poll per IRQ esterna, un SKB per segmento e una richiesta per ritrasmissione la stima è 2.845 IRQ + 11.380 bordi NAPI + 35.756 TX + 2.389 RX + 516 marcature TCP = **52.886 eventi**. La stima sale a 66.108 col margine progettuale del 25%.
+
+La sonda osserva TX prima di TSO e RX prima di GRO. Il raggruppamento effettivo è ignoto. La simulazione varia aggregazione, poll per IRQ, coincidenza delle porte e concentrazione delle raffiche ai tempi di invio o risposta di ogni READ. In RAM-05 la stima ordinaria è 54.598 eventi per porta. Con 32.768 posizioni, la prima eccedenza cade a 3,002 oppure 3,346 s sui 4,730 s secondo la collocazione ipotizzata. I contatori fisici alle estremità non datano la saturazione.
+
+| TCP e IRQ totali | Record per porta | RAM dinamica con NAPI | GET coperti nel modello ordinario, con margine | Eventi persi per porta nel test da 143.051 | CPU circolare, ms |
+|---:|---:|---:|---:|---:|---:|
+| 2 MiB | 32.768 | 13,5 MiB | 0/28 | 110.283 | 192,09 |
+| 4 MiB | 65.536 | 15,5 MiB | 23/28 | 77.515 | 189,61 |
+| 8 MiB | 131.072 | 19,5 MiB | 28/28 | 11.979 | 189,24 |
+| 16 MiB | 262.144 | 27,5 MiB | 28/28 | 0 | 188,72 |
+
+Le prime tre colonne descrivono due porte simmetriche. La quarta replica su ogni porta lo stesso GET e impone il margine a entrambe le banche. Senza margine, 4 MiB bastano nel modello ordinario. Estendendo l'intervallo IRQ all'intera guardia, 4 MiB con margine coprono 0/28. Le ultime due colonne provengono da una [prova ARM distinta a volume fisso](evidence/eth06/f25-v2/volume.json) con due porte sintetiche, 28.382 poll e 143.051 eventi ciascuna. I conteggi derivano da un'ipotesi di stress indipendente dai delta IRQ storici. Al massimo si conservano anche tutte le 272 coppie richiesta/esito per porta. La modalità circolare sovrascrive i record più vecchi e quella lineare scarta i più recenti. Entrambe invalidano un GET intero se perdono dati.
+
+**Limite indipendente dei poll.** A IRQ doppie e quattro poll per IRQ, il caso peggiore richiede 125.759 eventi e 32.770 poll con margine. Mancano due posti nella banca NAPI per un GET su 28. Con sei poll per IRQ il massimo grezzo è 39.324 poll. Se la prefinestra stima oltre 26.214 poll con il passo 1, prevedere 65.536 sulla porta interessata. Con entrambe a 65.536 e 16 MiB di eventi servono 39 MiB. Le quattro prove della tabella mantengono NAPI invariata.
+
+### Costo e reversibilità
+
+Le mediane CPU della tabella misurano il processo QEMU user su sei repliche per cella, a numero di scritture costante in circolare. In lineare si passa da 151,88 a 189,16 ms anche perché i record persi evitano letture del clock e scritture. Il [controllo sintetico per modalità](evidence/eth06/f25-v2/micro.json) a 32.768 posizioni misura 1,48 ms OFF, 67,02 ms con entrambe le sonde e 1,45 ms di nuovo OFF per 16.384 iterazioni. Il costo della raccolta attiva merita una verifica fisica. L'emulazione non stima la penalità sul Kirkwood.
+
+Nel [modello di sensibilità](evidence/eth06/f25-v2/budget.json) il caso denso su due porte scrive 9.155.264 byte di eventi e 10.444.576 byte di poll. Aumentare la riserva a scritture costanti può cambiare la località e la pressione sulla memoria. I due scenari ipotetici non nulli assegnano agli eventi soli circa 1,12 e 5,07 punti di CPU, più 1,69 e 7,83 ai poll a passo 1 se tutti i costi sono seriali. Non sommare contributi che includono già il costo cache.
+
+Nel [guest kernel ARM926 senza NIC o dischi](evidence/eth06/f25-v2/sizes.json), 1.744 controlli su nove configurazioni comprendono 262 rifiuti previsti. In ogni rilascio VmallocUsed torna ai 20 KiB iniziali. Con la taglia da 27,5 MiB cresce di 28.192 KiB. A fine sequenza resta un saldo globale di 120 KiB dopo aver considerato le pagine libere locali alla CPU. Il [replay binario](evidence/eth06/f25-v2/matrix.json) verifica entrambe le modalità da 4.096 a 65.536 record, i rifiuti e la restituzione delle allocazioni simulate.
+
+### Dal driver alla correlazione TCP
+
+H3 ha FTRACE, ma mancano TRACEPOINTS, TRACING ed EVENT_TRACING. INET_DIAG e TCP_INFO restano controlli aggregati. La [ricostruzione H3 con F2.5 v2 e DTB 01B](evidence/eth06/f25-v2/build.json) modifica due oggetti su 941. Il contenitore da 1.670.084 byte lascia 164.924 byte sui sette blocchi. Rispetto a T0 v4 con lo stesso DTB aggiunge 2.216 byte al contenitore e 128 byte residenti. Il collegamento è verificato offline. Il kernel guest che esercita l'API è separato.
+
+Il [raccordo sperimentale](https://github.com/LoreXaI/Revival-OS/tree/experimental/kirkwood-sim/tools/kirkwood-sim/qk01/eth06/f25) abbina ingresso IRQ, bordi NAPI, RX, TX compresi gli ACK e coppie locali di richiesta/esito di ritrasmissione. Si conservano solo metadati con sequenze relative. L'ordine software non basta a identificare la causa di una ritrasmissione. Per il simulatore e QK-TCP servono estremi comuni, geometria GSO verificata, margini di sincronizzazione dei due clock e contatori delle perdite. I collegamenti ambigui restano senza attribuzione. Il [piano fisico](eth06-coverage.md#turno-congiunto-eth-t0-e-sata-01b) mantiene OFF → ON → OFF e aggiunge il confronto a T0 invariato.
+
+[Manifesto e procedura](evidence/eth06/f25-v2/manifest.json) · [Impronte](evidence/eth06/f25-v2/SHA256SUMS.txt)
+
 ## Previsioni congelate
 
 Il [modello a due porte](evidence/eth06/v1/ports.json) esplora 78 scenari sintetici. Il [confronto di segmentazione](evidence/eth06/v1/segmentation.json) usa scritture da 64 KiB a 4 e 8 MiB/s. Simula gruppi fino a 8 o 32 segmenti e uno scenario lineare nello stack. Le scritture applicative non delimitano gli SKB reali. Con un MSS ipotetico di 1.448 byte, 64 KiB generano 46 segmenti. La sensibilità ai costi aggiuntivi è calcolata dopo il drenaggio, senza retroazione TCP.
