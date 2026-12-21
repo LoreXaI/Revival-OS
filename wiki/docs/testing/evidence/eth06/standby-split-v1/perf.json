@@ -1,0 +1,460 @@
+{
+  "authenticated_session": false,
+  "authorizes_load": false,
+  "baseline_plan": "4b6928b87749c45e50f314cc96556fe48c4a45ed5913239c837d6dc84ebaaa62",
+  "builds": {
+    "A": "9d021320e7a89860dded4e09bedfd49477c44c97a62933fe8f60a963c58f3c1e",
+    "B": "6606ecf61ce54b8b0c3f5b6a21521421e07b8216d770fe899c1a74bd7dcf8327",
+    "C": "ffa16481eb35e6c1974d0a5fbcaa86d441e9bd0d9ad1c88ef79def8bcfc485e4",
+    "D": "1a9a4dcee3c79644c1ce8676482a11849913f1dd3f434aac61b4f32ff5cb6300"
+  },
+  "calibration": false,
+  "coexistence": {
+    "completed_cases": 1,
+    "completed_pairs": 0,
+    "dashboard_required": true,
+    "limits": {
+      "busy_ns": {
+        "floor": 100000000,
+        "max_ppm": 100000
+      },
+      "dashboard_p95_ns": {
+        "cap": 500000000,
+        "floor": 400000000
+      },
+      "elapsed_ns": {
+        "floor": 10000000,
+        "max_ppm": 150000
+      },
+      "first_response_ns": {
+        "cap": 1000000000,
+        "floor": 100000000
+      },
+      "max_frame_ns": {
+        "cap": 1000000000,
+        "floor": 100000000
+      },
+      "max_pause_ns": {
+        "cap": 1000000000,
+        "floor": 100000000
+      },
+      "peak_rss_kib": {
+        "cap": 8192,
+        "floor": 4096
+      },
+      "retained_kib": {
+        "cap": 8192,
+        "floor": 4096
+      },
+      "worker_busy_ns": {
+        "floor": 100000000,
+        "max_ppm": 100000
+      }
+    },
+    "outcome": "suspended",
+    "plan": "46db524a4ac0b90825d0544f103a74ce725a4115fd9176e2bf5b6e2b7e5dff32",
+    "required_for_promotion": true
+  },
+  "conditions": {
+    "boot": "403a4bb0488e54382c129532e98216c8662ec61543c493d09c47096405d1e3a5",
+    "discovery": "typed PTR and SRV outside window",
+    "fixture": "aad1a238b705cba837f47119f42a40f58d4271ebc33fff0be04eed37bc908c62",
+    "guard": "30202a3a34dc063cd01a1859307825bd333f627c3e3db604e721fc8f7c1bc589",
+    "lease_ms": 30000,
+    "p1": "f84e7320300dc3f706383d9da3c0f14327514caa1ff747437447821bc6e63794",
+    "post_samples": [
+      "health",
+      "irq"
+    ],
+    "prior_design": "397e8fe0806b97cc27831ea0c021c8597f90473da3052ee4b5e365bcfc197f31",
+    "profile": "e08-standby",
+    "pump_s": 25,
+    "reads_MiB": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      1
+    ],
+    "storage": {
+      "attributes": null,
+      "disks": 2,
+      "idle": true,
+      "past_diagnostic": "both passed, good and complete; preserve cache age",
+      "persistent_identity": true,
+      "reject_on": [
+        "wake",
+        "I/O delta",
+        "inflight at either edge",
+        "member or diagnostic change",
+        "unknown",
+        "power change",
+        "unsafe protection",
+        "missing post",
+        "incomplete cleanup",
+        "unverified generation"
+      ],
+      "standby": true,
+      "unobserved_transition_without_io_excluded": false
+    }
+  },
+  "dashboard_requests": false,
+  "dashboard_service": "autonomous running",
+  "fit_allowed": false,
+  "limits": {
+    "busy_ns": {
+      "floor": 100000000,
+      "max_ppm": 100000
+    },
+    "elapsed_ns": {
+      "floor": 10000000,
+      "max_ppm": 150000
+    },
+    "first_response_ns": {
+      "cap": 1000000000,
+      "floor": 100000000
+    },
+    "max_frame_ns": {
+      "cap": 1000000000,
+      "floor": 100000000
+    },
+    "max_pause_ns": {
+      "cap": 1000000000,
+      "floor": 100000000
+    },
+    "peak_rss_kib": {
+      "cap": 8192,
+      "floor": 4096
+    },
+    "retained_kib": {
+      "cap": 8192,
+      "floor": 4096
+    },
+    "worker_busy_ns": {
+      "floor": 100000000,
+      "max_ppm": 100000
+    }
+  },
+  "pilots": {
+    "guard": "fa9aca517b092ad212915023a898724db4b945c346824bcc5c1bcbf4989df03d",
+    "stock": "e5514f25e5acd4d2a84c83b1f0e66d557da308473f62e348d9a93f7baa3b0ac0"
+  },
+  "promotion": false,
+  "protocol": "850d4e5a7acb6280ba36b54f58e9aa7f6cf4446086853ac3ce282afbdb805c97",
+  "reference": {
+    "early_stop_after_closed_case": [
+      "tcp_retrans",
+      "major_fault"
+    ],
+    "early_stop_using_partial_medians": false,
+    "original_quality_and_safety_rules": true,
+    "partial_margins": false,
+    "replacement": false,
+    "required": 12
+  },
+  "schedule": [
+    {
+      "arm": "A",
+      "id": "sys01-e08-standby-perf-aa-01-1",
+      "logical_id": "m03c-solo-aa-01-1",
+      "order": "AA",
+      "pair": 1,
+      "phase": "aa",
+      "position": 1,
+      "profile": "solo"
+    },
+    {
+      "arm": "A",
+      "id": "sys01-e08-standby-perf-aa-01-2",
+      "logical_id": "m03c-solo-aa-01-2",
+      "order": "AA",
+      "pair": 1,
+      "phase": "aa",
+      "position": 2,
+      "profile": "solo"
+    },
+    {
+      "arm": "A",
+      "id": "sys01-e08-standby-perf-aa-02-1",
+      "logical_id": "m03c-solo-aa-02-1",
+      "order": "AA",
+      "pair": 2,
+      "phase": "aa",
+      "position": 1,
+      "profile": "solo"
+    },
+    {
+      "arm": "A",
+      "id": "sys01-e08-standby-perf-aa-02-2",
+      "logical_id": "m03c-solo-aa-02-2",
+      "order": "AA",
+      "pair": 2,
+      "phase": "aa",
+      "position": 2,
+      "profile": "solo"
+    },
+    {
+      "arm": "A",
+      "id": "sys01-e08-standby-perf-aa-03-1",
+      "logical_id": "m03c-solo-aa-03-1",
+      "order": "AA",
+      "pair": 3,
+      "phase": "aa",
+      "position": 1,
+      "profile": "solo"
+    },
+    {
+      "arm": "A",
+      "id": "sys01-e08-standby-perf-aa-03-2",
+      "logical_id": "m03c-solo-aa-03-2",
+      "order": "AA",
+      "pair": 3,
+      "phase": "aa",
+      "position": 2,
+      "profile": "solo"
+    },
+    {
+      "arm": "A",
+      "id": "sys01-e08-standby-perf-aa-04-1",
+      "logical_id": "m03c-solo-aa-04-1",
+      "order": "AA",
+      "pair": 4,
+      "phase": "aa",
+      "position": 1,
+      "profile": "solo"
+    },
+    {
+      "arm": "A",
+      "id": "sys01-e08-standby-perf-aa-04-2",
+      "logical_id": "m03c-solo-aa-04-2",
+      "order": "AA",
+      "pair": 4,
+      "phase": "aa",
+      "position": 2,
+      "profile": "solo"
+    },
+    {
+      "arm": "A",
+      "id": "sys01-e08-standby-perf-aa-05-1",
+      "logical_id": "m03c-solo-aa-05-1",
+      "order": "AA",
+      "pair": 5,
+      "phase": "aa",
+      "position": 1,
+      "profile": "solo"
+    },
+    {
+      "arm": "A",
+      "id": "sys01-e08-standby-perf-aa-05-2",
+      "logical_id": "m03c-solo-aa-05-2",
+      "order": "AA",
+      "pair": 5,
+      "phase": "aa",
+      "position": 2,
+      "profile": "solo"
+    },
+    {
+      "arm": "A",
+      "id": "sys01-e08-standby-perf-aa-06-1",
+      "logical_id": "m03c-solo-aa-06-1",
+      "order": "AA",
+      "pair": 6,
+      "phase": "aa",
+      "position": 1,
+      "profile": "solo"
+    },
+    {
+      "arm": "A",
+      "id": "sys01-e08-standby-perf-aa-06-2",
+      "logical_id": "m03c-solo-aa-06-2",
+      "order": "AA",
+      "pair": 6,
+      "phase": "aa",
+      "position": 2,
+      "profile": "solo"
+    },
+    {
+      "arm": "A",
+      "id": "sys01-e08-standby-perf-abcd-01-1",
+      "logical_id": "m03c-solo-ab-01-1",
+      "order": "ABDC",
+      "pair": 1,
+      "phase": "ab",
+      "position": 1,
+      "profile": "solo"
+    },
+    {
+      "arm": "B",
+      "id": "sys01-e08-standby-perf-abcd-01-2",
+      "logical_id": "m03c-solo-ab-01-2",
+      "order": "ABDC",
+      "pair": 1,
+      "phase": "ab",
+      "position": 2,
+      "profile": "solo"
+    },
+    {
+      "arm": "D",
+      "id": "sys01-e08-standby-perf-abcd-01-3",
+      "logical_id": "m03c-solo-ab-01-3",
+      "order": "ABDC",
+      "pair": 1,
+      "phase": "ab",
+      "position": 3,
+      "profile": "solo"
+    },
+    {
+      "arm": "C",
+      "id": "sys01-e08-standby-perf-abcd-01-4",
+      "logical_id": "m03c-solo-ab-01-4",
+      "order": "ABDC",
+      "pair": 1,
+      "phase": "ab",
+      "position": 4,
+      "profile": "solo"
+    },
+    {
+      "arm": "B",
+      "id": "sys01-e08-standby-perf-abcd-02-1",
+      "logical_id": "m03c-solo-ab-02-1",
+      "order": "BCAD",
+      "pair": 2,
+      "phase": "ab",
+      "position": 1,
+      "profile": "solo"
+    },
+    {
+      "arm": "C",
+      "id": "sys01-e08-standby-perf-abcd-02-2",
+      "logical_id": "m03c-solo-ab-02-2",
+      "order": "BCAD",
+      "pair": 2,
+      "phase": "ab",
+      "position": 2,
+      "profile": "solo"
+    },
+    {
+      "arm": "A",
+      "id": "sys01-e08-standby-perf-abcd-02-3",
+      "logical_id": "m03c-solo-ab-02-3",
+      "order": "BCAD",
+      "pair": 2,
+      "phase": "ab",
+      "position": 3,
+      "profile": "solo"
+    },
+    {
+      "arm": "D",
+      "id": "sys01-e08-standby-perf-abcd-02-4",
+      "logical_id": "m03c-solo-ab-02-4",
+      "order": "BCAD",
+      "pair": 2,
+      "phase": "ab",
+      "position": 4,
+      "profile": "solo"
+    },
+    {
+      "arm": "C",
+      "id": "sys01-e08-standby-perf-abcd-03-1",
+      "logical_id": "m03c-solo-ab-03-1",
+      "order": "CDBA",
+      "pair": 3,
+      "phase": "ab",
+      "position": 1,
+      "profile": "solo"
+    },
+    {
+      "arm": "D",
+      "id": "sys01-e08-standby-perf-abcd-03-2",
+      "logical_id": "m03c-solo-ab-03-2",
+      "order": "CDBA",
+      "pair": 3,
+      "phase": "ab",
+      "position": 2,
+      "profile": "solo"
+    },
+    {
+      "arm": "B",
+      "id": "sys01-e08-standby-perf-abcd-03-3",
+      "logical_id": "m03c-solo-ab-03-3",
+      "order": "CDBA",
+      "pair": 3,
+      "phase": "ab",
+      "position": 3,
+      "profile": "solo"
+    },
+    {
+      "arm": "A",
+      "id": "sys01-e08-standby-perf-abcd-03-4",
+      "logical_id": "m03c-solo-ab-03-4",
+      "order": "CDBA",
+      "pair": 3,
+      "phase": "ab",
+      "position": 4,
+      "profile": "solo"
+    },
+    {
+      "arm": "D",
+      "id": "sys01-e08-standby-perf-abcd-04-1",
+      "logical_id": "m03c-solo-ab-04-1",
+      "order": "DACB",
+      "pair": 4,
+      "phase": "ab",
+      "position": 1,
+      "profile": "solo"
+    },
+    {
+      "arm": "A",
+      "id": "sys01-e08-standby-perf-abcd-04-2",
+      "logical_id": "m03c-solo-ab-04-2",
+      "order": "DACB",
+      "pair": 4,
+      "phase": "ab",
+      "position": 2,
+      "profile": "solo"
+    },
+    {
+      "arm": "C",
+      "id": "sys01-e08-standby-perf-abcd-04-3",
+      "logical_id": "m03c-solo-ab-04-3",
+      "order": "DACB",
+      "pair": 4,
+      "phase": "ab",
+      "position": 3,
+      "profile": "solo"
+    },
+    {
+      "arm": "B",
+      "id": "sys01-e08-standby-perf-abcd-04-4",
+      "logical_id": "m03c-solo-ab-04-4",
+      "order": "DACB",
+      "pair": 4,
+      "phase": "ab",
+      "position": 4,
+      "profile": "solo"
+    },
+    {
+      "arm": "A",
+      "id": "sys01-e08-standby-perf-aa-end-01-1",
+      "logical_id": "m03c-solo-end-01-1",
+      "order": "AA",
+      "pair": 1,
+      "phase": "end",
+      "position": 1,
+      "profile": "solo"
+    },
+    {
+      "arm": "A",
+      "id": "sys01-e08-standby-perf-aa-end-01-2",
+      "logical_id": "m03c-solo-end-01-2",
+      "order": "AA",
+      "pair": 1,
+      "phase": "end",
+      "position": 2,
+      "profile": "solo"
+    }
+  ],
+  "schema": "standby-perf-freeze-1"
+}

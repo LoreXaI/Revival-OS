@@ -1,0 +1,628 @@
+{
+  "completed_pairs": 0,
+  "cpu_order": "user nice system idle iowait irq softirq steal, ticks of 10 ms",
+  "eligibility": "stopped after first ON window",
+  "fit_allowed": false,
+  "intervals": "PC ns since GET begin. Intersections with curl lifetimes, not CPU attribution.",
+  "issues": [
+    "tcp_retrans"
+  ],
+  "off": {
+    "busy_ticks": 283,
+    "client_recv_end_ns": [
+      1214993878,
+      1304135101,
+      2577169842,
+      2676990429,
+      3864634756,
+      4075359796,
+      4086683856
+    ],
+    "client_sink_end_ns": [
+      1217014429,
+      1306090262,
+      2579098773,
+      2678990360,
+      3866612857,
+      4077317347,
+      4086943939
+    ],
+    "coverage": {
+      "health": {
+        "max_reply_gap_ns": 4058177143,
+        "outstanding_overlap_ns": 300590301,
+        "post_sample": true,
+        "samples": 6,
+        "silence_limit_ns": 9000000000,
+        "tail_ns": 0
+      },
+      "irq": {
+        "max_reply_gap_ns": 1452868374,
+        "outstanding_overlap_ns": 851690185,
+        "post_sample": true,
+        "samples": 20,
+        "silence_limit_ns": 3000000000,
+        "tail_ns": 0
+      }
+    },
+    "cpu_brackets_ns": [
+      [
+        -6299096,
+        -4551428
+      ],
+      [
+        4096371959,
+        4107209963
+      ]
+    ],
+    "cpu_ticks": [
+      73,
+      0,
+      193,
+      129,
+      0,
+      0,
+      17,
+      0
+    ],
+    "dashboard_ns": [],
+    "dashboard_p95_ns": null,
+    "dashboard_processes_pc": 0,
+    "edges": {
+      "admitted": true,
+      "authorizes_work": false,
+      "block_delta": {
+        "md": {
+          "discard_sectors": 0,
+          "discards": 0,
+          "flushes": 0,
+          "merged_discards": 0,
+          "merged_reads": 0,
+          "merged_writes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "write_sectors": 0,
+          "writes": 0
+        },
+        "part0": {
+          "discard_sectors": 0,
+          "discards": 0,
+          "flushes": 0,
+          "merged_discards": 0,
+          "merged_reads": 0,
+          "merged_writes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "write_sectors": 0,
+          "writes": 0
+        },
+        "part1": {
+          "discard_sectors": 0,
+          "discards": 0,
+          "flushes": 0,
+          "merged_discards": 0,
+          "merged_reads": 0,
+          "merged_writes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "write_sectors": 0,
+          "writes": 0
+        },
+        "whole0": {
+          "discard_sectors": 0,
+          "discards": 0,
+          "flushes": 0,
+          "merged_discards": 0,
+          "merged_reads": 0,
+          "merged_writes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "write_sectors": 0,
+          "writes": 0
+        },
+        "whole1": {
+          "discard_sectors": 0,
+          "discards": 0,
+          "flushes": 0,
+          "merged_discards": 0,
+          "merged_reads": 0,
+          "merged_writes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "write_sectors": 0,
+          "writes": 0
+        }
+      },
+      "failures": [],
+      "member_delta": [
+        {
+          "acquisitions": 0,
+          "attempts": 0,
+          "power_probes": 1,
+          "wakes": 0
+        },
+        {
+          "acquisitions": 0,
+          "attempts": 0,
+          "power_probes": 1,
+          "wakes": 0
+        }
+      ],
+      "standby_samples": 6,
+      "transition_without_io_between_samples_excluded": false
+    },
+    "get_ns": 4086955359,
+    "intervals_ns": [
+      1217014429,
+      89075833,
+      1273008511,
+      99891587,
+      1187622497,
+      210704490,
+      9626592
+    ],
+    "manifest": "e5514f25e5acd4d2a84c83b1f0e66d557da308473f62e348d9a93f7baa3b0ac0",
+    "non_worker_estimate_ticks": 86,
+    "overlap_get_ns": 0,
+    "overlap_ns": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "overlap_to_sink7_ns": 0,
+    "processes_nas": null,
+    "ssh_started_between_edges_pc": 27,
+    "two_handles_ns": 4051170420,
+    "tx": {
+      "nas": {
+        "delta": {
+          "busy_time": 680000,
+          "bytes_acked": 51382535,
+          "bytes_received": 1684,
+          "bytes_retrans": 165072,
+          "bytes_sent": 51547787,
+          "data_segs_in": 10,
+          "data_segs_out": 35610,
+          "dsack_dups": 0,
+          "rcv_ooopack": 0,
+          "reord_seen": 0,
+          "rwnd_limited": 0,
+          "segs_in": 2338,
+          "segs_out": 35611,
+          "sndbuf_limited": 0,
+          "total_retrans": 114,
+          "total_rto": 0,
+          "total_rto_recoveries": 0,
+          "total_rto_time": 0
+        },
+        "edges": {
+          "notsent_bytes": [
+            0,
+            0
+          ],
+          "rto": [
+            210000,
+            210000
+          ],
+          "snd_cwnd": [
+            10,
+            159
+          ],
+          "snd_mss": [
+            1448,
+            1448
+          ],
+          "unacked": [
+            0,
+            1
+          ],
+          "wqueue": [
+            0,
+            180
+          ]
+        }
+      },
+      "pc": {
+        "delta": {
+          "busy_time": 62000,
+          "bytes_acked": 1540,
+          "bytes_received": 51382535,
+          "bytes_retrans": 0,
+          "bytes_sent": 1684,
+          "data_segs_in": 35495,
+          "data_segs_out": 10,
+          "dsack_dups": 0,
+          "rcv_ooopack": 981,
+          "reord_seen": 0,
+          "rwnd_limited": 0,
+          "segs_in": 35496,
+          "segs_out": 2338,
+          "sndbuf_limited": 0,
+          "total_retrans": 0,
+          "total_rto": 0,
+          "total_rto_recoveries": 0,
+          "total_rto_time": 0
+        },
+        "edges": {
+          "notsent_bytes": [
+            0,
+            0
+          ],
+          "rto": [
+            204000,
+            207000
+          ],
+          "snd_cwnd": [
+            10,
+            10
+          ],
+          "snd_mss": [
+            1448,
+            1448
+          ],
+          "unacked": [
+            0,
+            1
+          ],
+          "wqueue": [
+            0,
+            144
+          ]
+        }
+      }
+    },
+    "worker_majflt": 0,
+    "worker_span_ns": 4111711120,
+    "worker_split_ticks": {
+      "system": 141,
+      "user": 56
+    },
+    "worker_ticks": 197
+  },
+  "on": {
+    "busy_ticks": 524,
+    "client_recv_end_ns": [
+      1682563626,
+      1799336897,
+      3542974352,
+      3675608938,
+      5192779217,
+      5678950348,
+      5692825713
+    ],
+    "client_sink_end_ns": [
+      1684530467,
+      1801316857,
+      3544905762,
+      3677728620,
+      5194807928,
+      5680957579,
+      5693091156
+    ],
+    "coverage": {
+      "health": {
+        "max_reply_gap_ns": 4057915961,
+        "outstanding_overlap_ns": 350631833,
+        "post_sample": true,
+        "samples": 7,
+        "silence_limit_ns": 9000000000,
+        "tail_ns": 0
+      },
+      "irq": {
+        "max_reply_gap_ns": 1753429842,
+        "outstanding_overlap_ns": 964995904,
+        "post_sample": true,
+        "samples": 24,
+        "silence_limit_ns": 3000000000,
+        "tail_ns": 0
+      }
+    },
+    "cpu_brackets_ns": [
+      [
+        -6607429,
+        -4831710
+      ],
+      [
+        5715029795,
+        5723306352
+      ]
+    ],
+    "cpu_ticks": [
+      178,
+      0,
+      323,
+      49,
+      0,
+      0,
+      23,
+      0
+    ],
+    "dashboard_ns": [
+      [
+        150686155,
+        739696401
+      ],
+      [
+        1151944840,
+        1979197227
+      ],
+      [
+        2154597560,
+        2971304716
+      ],
+      [
+        3146831701,
+        4232297947
+      ],
+      [
+        5150649456,
+        6177449449
+      ]
+    ],
+    "dashboard_p95_ns": 1085466246,
+    "dashboard_processes_pc": 5,
+    "edges": {
+      "admitted": true,
+      "authorizes_work": false,
+      "block_delta": {
+        "md": {
+          "discard_sectors": 0,
+          "discards": 0,
+          "flushes": 0,
+          "merged_discards": 0,
+          "merged_reads": 0,
+          "merged_writes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "write_sectors": 0,
+          "writes": 0
+        },
+        "part0": {
+          "discard_sectors": 0,
+          "discards": 0,
+          "flushes": 0,
+          "merged_discards": 0,
+          "merged_reads": 0,
+          "merged_writes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "write_sectors": 0,
+          "writes": 0
+        },
+        "part1": {
+          "discard_sectors": 0,
+          "discards": 0,
+          "flushes": 0,
+          "merged_discards": 0,
+          "merged_reads": 0,
+          "merged_writes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "write_sectors": 0,
+          "writes": 0
+        },
+        "whole0": {
+          "discard_sectors": 0,
+          "discards": 0,
+          "flushes": 0,
+          "merged_discards": 0,
+          "merged_reads": 0,
+          "merged_writes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "write_sectors": 0,
+          "writes": 0
+        },
+        "whole1": {
+          "discard_sectors": 0,
+          "discards": 0,
+          "flushes": 0,
+          "merged_discards": 0,
+          "merged_reads": 0,
+          "merged_writes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "write_sectors": 0,
+          "writes": 0
+        }
+      },
+      "failures": [],
+      "member_delta": [
+        {
+          "acquisitions": 0,
+          "attempts": 0,
+          "power_probes": 1,
+          "wakes": 0
+        },
+        {
+          "acquisitions": 0,
+          "attempts": 0,
+          "power_probes": 1,
+          "wakes": 0
+        }
+      ],
+      "standby_samples": 7,
+      "transition_without_io_between_samples_excluded": false
+    },
+    "get_ns": 5693103816,
+    "intervals_ns": [
+      1684530467,
+      116786390,
+      1743588905,
+      132822858,
+      1517079308,
+      486149651,
+      12133577
+    ],
+    "manifest": "b83fa67d25861665bfa89ed4c820e0bcb47bfab9ec4ea73d4021a738f3fcc42e",
+    "non_worker_estimate_ticks": 327,
+    "overlap_get_ns": 3860890395,
+    "overlap_ns": [
+      [
+        589010246,
+        532585627,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        116786390,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        177880370,
+        816707156,
+        398074061,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        132822858,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        554569327,
+        44158472
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        486149651
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        12133577
+      ]
+    ],
+    "overlap_to_sink7_ns": 3860877735,
+    "processes_nas": null,
+    "ssh_started_between_edges_pc": 27,
+    "two_handles_ns": 5666941443,
+    "tx": {
+      "nas": {
+        "delta": {
+          "busy_time": 860000,
+          "bytes_acked": 51382535,
+          "bytes_received": 1684,
+          "bytes_retrans": 537208,
+          "bytes_sent": 51919923,
+          "data_segs_in": 10,
+          "data_segs_out": 35868,
+          "dsack_dups": 0,
+          "rcv_ooopack": 0,
+          "reord_seen": 0,
+          "rwnd_limited": 0,
+          "segs_in": 2505,
+          "segs_out": 35869,
+          "sndbuf_limited": 0,
+          "total_retrans": 371,
+          "total_rto": 1,
+          "total_rto_recoveries": 1,
+          "total_rto_time": 3
+        },
+        "edges": {
+          "notsent_bytes": [
+            0,
+            0
+          ],
+          "rto": [
+            210000,
+            210000
+          ],
+          "snd_cwnd": [
+            10,
+            76
+          ],
+          "snd_mss": [
+            1448,
+            1448
+          ],
+          "unacked": [
+            0,
+            1
+          ],
+          "wqueue": [
+            0,
+            180
+          ]
+        }
+      },
+      "pc": {
+        "delta": {
+          "busy_time": 18000,
+          "bytes_acked": 1684,
+          "bytes_received": 51382715,
+          "bytes_retrans": 0,
+          "bytes_sent": 1684,
+          "data_segs_in": 35497,
+          "data_segs_out": 10,
+          "dsack_dups": 0,
+          "rcv_ooopack": 1195,
+          "reord_seen": 0,
+          "rwnd_limited": 0,
+          "segs_in": 35498,
+          "segs_out": 2505,
+          "sndbuf_limited": 0,
+          "total_retrans": 0,
+          "total_rto": 0,
+          "total_rto_recoveries": 0,
+          "total_rto_time": 0
+        },
+        "edges": {
+          "notsent_bytes": [
+            0,
+            0
+          ],
+          "rto": [
+            203000,
+            203000
+          ],
+          "snd_cwnd": [
+            10,
+            10
+          ],
+          "snd_mss": [
+            1448,
+            1448
+          ],
+          "unacked": [
+            0,
+            0
+          ],
+          "wqueue": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "worker_majflt": 0,
+    "worker_span_ns": 5721578295,
+    "worker_split_ticks": {
+      "system": 119,
+      "user": 78
+    },
+    "worker_ticks": 197
+  },
+  "profile": "e08-standby",
+  "remaining_aa": 11,
+  "schema": "standby-coexistence-1"
+}

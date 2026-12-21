@@ -390,6 +390,42 @@ Gli intervalli di consegna del pilota sono 1.217, 89, 1.273, 100, 1.188, 211 e 1
 
 Prima di iniziare le sei coppie con dashboard, il piano prevede di interrompere la serie se un caso già chiuso ha una ritrasmissione sul socket mittente del NAS o un major fault del worker. La procedura storica poteva proseguire per raccogliere dati descrittivi. Rimane il requisito di dodici finestre valide, senza sostituzioni né decisioni su mediane parziali. [Manifesto dei piloti](evidence/eth06/standby-pilots-v1/manifest.json) e [impronte dei file](evidence/eth06/standby-pilots-v1/SHA256SUMS.txt).
 
+#### Prestazioni Samba e convivenza con HTTPS
+
+**I due protocolli hanno decisioni indipendenti.** OFF e ON indicano l’assenza o la presenza delle richieste aggiuntive del banco. In entrambi i casi la dashboard autonoma funziona normalmente. Le prove usano la stessa build H3 con il solo fix storage, la stessa S1 ordinaria, il guardiano C, GE0 e 49 MiB in RAM. Nessun risveglio o incremento dei contatori I/O è stato rilevato.
+
+| Misura descrittiva | Pilota OFF | Primo caso ON |
+|---|---:|---:|
+| Durata del GET | 4,087 s | 5,693 s |
+| Velocità | 11,989 MiB/s | 8,607 MiB/s |
+| CPU attiva su intervallo campionato | 2,83 su 4,12 s | 5,24 su 5,73 s |
+| CPU user / system / softirq | 0,73 / 1,93 / 0,17 s | 1,78 / 3,23 / 0,23 s |
+| CPU worker Samba user + system | 0,56 + 1,41 s | 0,78 + 1,19 s |
+| CPU attiva meno worker, stima | 0,86 s | 3,27 s |
+| Ritrasmissioni NAS / per MiB applicativo | 114 / 2,33 | 371 / 7,57 |
+| Fuori ordine sul PC | 981 | 1.195 |
+| Timeout TCP / DSACK del NAS | 0 / 0 | 1 / 0 |
+
+La differenza descrittiva di velocità è −28,2%. Le due finestre provengono da turni distinti. Il worker impiega 1,97 s in entrambe, distribuiti su un tempo più lungo in ON. Gli altri 2,41 s di CPU attiva in più comprendono tutto il lavoro concorrente e l’effetto della diversa durata. Gli estremi del campionamento CPU racchiudono il GET con un piccolo scarto. Non c’è un campionamento CPU interno per singola READ. Mancano contatori di creazione dei task sul NAS e dati di attesa dello scheduler. Le cinque esecuzioni di curl sul PC e le 27 sessioni SSH avviate fra i bordi in ciascun turno non contano i processi figli del NAS.
+
+**Cronologia sul PC.** Rispetto all’inizio del GET, le cinque richieste HTTPS occupano gli intervalli 151–740, 1.152–1.979, 2.155–2.971, 3.147–4.232 e 5.151–6.177 ms. Tutte sono riuscite. L’ultima termina 484 ms dopo il GET e rientra nel p95 di 1.085,466 ms perché conta l’inizio della richiesta. I tempi comprendono anche l’attesa del client. L’intersezione con il GET è di 3,861 s (67,8%).
+
+| Intervallo (ms) | OFF | ON | Di cui con HTTPS in corso in ON |
+|---|---:|---:|---:|
+| Avvio → 1 | 1.217 | 1.685 | 1.122 |
+| 1 → 2 | 89 | 117 | 117 |
+| 2 → 3 | 1.273 | 1.744 | 1.393 |
+| 3 → 4 | 100 | 133 | 133 |
+| 4 → 5 | 1.188 | 1.517 | 599 |
+| 5 → 6 | 211 | 486 | 486 |
+| 6 → 7 | 10 | 12 | 12 |
+
+Il più lungo e diversi intervalli brevi si sovrappongono a HTTPS. Fra quinta e sesta consegna i 486 ms superano il massimo di 318 ms sui sei blocchi interi per gli intervalli pari dei 33 GET storici. Restano alternati gli intervalli lunghi e brevi. Il tempo di recupero TCP cumulativo aumenta di 3 ms dopo l’ingresso in timeout. Il timer vale 210 ms ai due estremi. Questi dati non collocano il timeout in una READ né misurano il tempo totale perso. Entrambi i GET hanno digest corretto e 180 byte TCP ancora da confermare al bordo finale. La sottrazione di CPU e gli eventuali ritardi di elaborazione TCP restano indistinguibili.
+
+**Convivenza ON sospesa.** Il primo tentativo si è fermato prima dei trasferimenti. La risposta di servizio conteneva sia il record SRV atteso sulla porta 445 sia l’indirizzo A coerente. Il formato breve li confondeva. Il controllo per tipo e intestatario ha permesso l’avvio con nuovi identificativi e identiche soglie. Il [primo GET ON](evidence/eth06/standby-split-v1/coexist.json) ha completato entrambe le guardie e la pulizia. Le ritrasmissioni hanno fermato la serie dopo una finestra, con zero coppie complete. Nessuna sostituzione o stima del margine. Le nove metriche originali restano obbligatorie per la convivenza prima della promozione.
+
+**Prestazioni OFF.** Il [piano congelato](evidence/eth06/standby-split-v1/perf.json) esclude il traffico aggiuntivo della dashboard. Il suo p95 non si applica. Restano identici i limiti di CPU sistema e worker, durata, prima risposta, massima durata di una risposta, pausa massima, picco e memoria trattenuta. Restano anche i controlli di servizio ai bordi, le scadenze dei custodi e lo stop per ritrasmissioni o major fault a finestra chiusa. Si riparte da sei coppie nuove, senza usare i due piloti o il caso ON. Soltanto un riferimento valido abilita i quattro quartetti e il controllo finale. Il [manifesto](evidence/eth06/standby-split-v1/manifest.json) include il comando di verifica delle intersezioni e le [impronte](evidence/eth06/standby-split-v1/SHA256SUMS.txt) precedono la nuova serie.
+
 **Ordine delle modifiche SYS-01.** La [selezione su nove avvii di QK-01](evidence/eth06/resume-v2/selection.json) privilegia il web autonomo. A parità di cicli, la variante riduce da 36 a 30 le creazioni per controllo LAN/TLS. La stima su 300 s è di 648, 660 e 648 creazioni evitate nelle tre fasi. La [doppia composizione offline](evidence/eth06/resume-v2/web-image.json) conserva i nove file storage e cambia soltanto la libreria web. Il ritorno usa l'immagine originale verificata. La prova non misura risparmio CPU sul NAS. I sensori restano separati e subordinati a continuità del PIC, freschezza dei dati e ripiego sicuro.
 
 La [prova di recupero in QEMU ARM926](evidence/eth06/resume-v2/web-rescue.json) ha eseguito i due percorsi e08 → web → e08 e web → e08 → web su supporti virtuali distinti. Sei avvii di soccorso senza rete, quattro riletture di p1, contenuto di p2 e GPT invariati, digest integrale del disco ripristinato in entrambi i versi. Due chiavi errate e quattro tentativi con p2 montata sono stati respinti. SWUpdate prepara su una copia separata. Il soccorso riceve il pacchetto già predisposto sul disco di prova. Rimangono da verificare la continuità sullo stesso supporto e l'avvio dei servizi della variante.

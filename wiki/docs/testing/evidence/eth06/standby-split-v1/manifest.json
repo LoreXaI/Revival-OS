@@ -1,0 +1,20 @@
+{
+  "attachments": {
+    "coexist.json": "a8693d21d7f11cd389b5ad05e808d77944b5201031e623a2d46a2257c3cbc1e3",
+    "perf.json": "b76137f299238d0e24450af910e606cec9eb841f57ab92b923ea577ec25649be"
+  },
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01 run python3 -B -m eth06.observer.standby_compare ../../../wiki/docs/testing/evidence/eth06/standby-split-v1"
+  ],
+  "scope": "One OFF pilot and one ineligible ON transfer. Client wall intervals only. Neither enters the separate OFF reference. No refit or automatic promotion.",
+  "sources": {
+    "basis": "f31138a20254fda0ae6ce8d82d27f8f50e80f7a4",
+    "coexistence_seal": "9b7ac4b27e0deab6cd8bf9d55af944b43d685b59e7c0794f300fcb750957610c",
+    "overlay": "58eb95fe7edf5db2789c130b63210bf2f0126fa8d1bb0a3f832ea10fb0ca55fc",
+    "reducer": "fdb70c4cdab057f1c5d5dd05b3b4a68b01a1ae5103fb01fc576523836b653480",
+    "replay": "3d074a433cf818888a515c4b7e2a3bb89d22dfc52427ac06b47deec77f57e285",
+    "unstarted_manifest": "79ccd7d032db1d0a49a9981c02fbb2a509955f7016e7c1fd45d07d7b13a3b001"
+  },
+  "topic": "eth06",
+  "version": "standby-split-v1"
+}
