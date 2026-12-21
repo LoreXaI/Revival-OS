@@ -42,7 +42,7 @@ Nelle due prove in uscita le trame MAC superano gli SKB accettati di 5.631 in en
 
 ## Le ritrasmissioni seguono la fine della scrittura?
 
-**La lunghezza da sola non distingue una perdita da un ACK tardivo.** Nella [serie TCP nativa](evidence/eth06/retrospective-v1/native.json) ci sono 24 finestre valide, compresi i piloti. Il tentativo interrotto rimane separato. Nei due versi fra PC e in uscita da GE0 le ritrasmissioni sono zero. A 4 e 8 MiB/s, piloti compresi, le sei finestre verso GE0 totalizzano 61 segmenti e 22.936 byte ritrasmessi. In ciascuna la media è 376 byte. I duplicati DSACK per socket e le loss probe globali del mittente coincidono numericamente con i conteggi.
+**La lunghezza da sola non distingue una perdita da un ACK tardivo.** Nella [serie TCP nativa](evidence/eth06/retrospective-v1/native.json) ci sono 24 finestre valide, compresi i piloti. Il tentativo interrotto rimane separato. In queste 24 finestre le ritrasmissioni sono zero fra PC e in uscita da GE0. Le [nuove prove a flusso singolo](#verifica-della-previsione) mostrano che il risultato TX può cambiare anche sullo stesso avvio. A 4 e 8 MiB/s, piloti compresi, le sei finestre verso GE0 totalizzano 61 segmenti e 22.936 byte ritrasmessi. In ciascuna la media è 376 byte. I duplicati DSACK per socket e le loss probe globali del mittente coincidono numericamente con i conteggi.
 
 A domanda libera il NAS invia a 897,93 e 923,64 Mbit/s verso Ryzen e i3. In ingresso riceve a 276,84 e 424,78 Mbit/s. I mittenti ritrasmettono rispettivamente 123 segmenti per 100.224 byte e 54 per 63.392 byte. Nessuna combinazione intera delle sole taglie 376 e 1.448 spiega i totali. DSACK 123 e 54, probe globali 124 e 59. Il confronto è esplorativo, una finestra per cella.
 
@@ -222,3 +222,18 @@ Si confronta il delta di `data_segs_out` del mittente, incluse le ritrasmissioni
 L'ordine dei segmenti/s riflette il ritmo imposto. Restano da validare la capacità libera, i costi per evento e la concorrenza fra porte, con una riserva distinta per GE1. I lotti già esaminati restano dati di sviluppo. Nessuna taratura usa la riserva.
 
 [Protocollo](evidence/eth06/f5-v1/protocol.json) · [Previsioni](evidence/eth06/f5-v1/forecast.json) · [Provenienza](evidence/eth06/f5-v1/manifest.json) · [Impronte](evidence/eth06/f5-v1/SHA256SUMS.txt)
+
+## Verifica della previsione
+
+**Il modello per raffiche è più vicino in tutti e sei i trasferimenti.** Due riduzioni indipendenti restituiscono la stessa proiezione e lo stesso risultato byte per byte. L'errore medio assoluto è espresso in segmenti per MiB. I conteggi seguono l'ordine di acquisizione a ciascun ritmo.
+
+| MiB/s | Segmenti inviati in 32 MiB | Ritrasmissioni | Errore per raffiche | Errore continuo |
+|---:|---|---|---:|---:|
+| 4 | 23.552, 23.547, 23.552 | 0, 0, 0 | 0,0521 | 11,7917 |
+| 8 | 23.445, 23.449, 23.438 | 13, 13, 0 | 3,3750 | 8,4688 |
+
+Il modello per raffiche centra due conteggi a 4 MiB/s e sovrastima gli altri quattro. A 8 MiB/s lo scarto va da 103 a 114 segmenti per trasferimento. Tutti i risultati cadono fra le due ipotesi. La graduatoria in segmenti/s segue l'offerta imposta, mentre i due ritmi erano a pari merito nella previsione per MiB. La prova non attesta un confine TCP per ogni scrittura.
+
+A 8 MiB/s si osservano ritrasmissioni anche su una sola connessione TX. Per isolare l'effetto della concorrenza occorrono controlli per ritmo e per socket. La riserva è consumata, con un solo avvio condiviso con lo sviluppo. Restano aperti la calibrazione del costo CPU e la previsione su GE1.
+
+[Osservazioni](evidence/eth06/f5-score-v1/observations.json) · [Esito completo](evidence/eth06/f5-score-v1/result.json) · [Riproduzione](evidence/eth06/f5-score-v1/manifest.json) · [Impronte](evidence/eth06/f5-score-v1/SHA256SUMS.txt)

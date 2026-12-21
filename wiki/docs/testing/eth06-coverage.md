@@ -9,11 +9,11 @@
 | Obiettivo originale | Verdetto attuale | Per decidere |
 |---|---|---|
 | Variabilità di Samba | Inconclusivo. La pausa cresce anche senza ritrasmissioni. La dashboard da sola non spiega il segno della CPU. | Localizzare il lavoro fuori dal worker e misurare la ripetibilità a profilo identico. |
-| Trasporto e costo sul servizio | Parziale. Il TCP a flusso singolo evidenzia ritrasmissioni in ricezione GE0. Con due flussi compaiono anche in TX. Le ritrasmissioni storiche SMB e NFS riguardano anche la trasmissione. | Incrociare protocollo, direzione, numero di flussi e impatto sulle pause a pari offerta. |
+| Trasporto e costo sul servizio | Parziale. Ritrasmissioni osservate in entrambe le direzioni di GE0, anche a flusso singolo. Le ritrasmissioni storiche SMB e NFS riguardano anche la trasmissione. | Incrociare protocollo, direzione, numero di flussi e impatto sulle pause a pari offerta. |
 | Direct, socket e combinazione | Sospesi separatamente. La riduzione delle operazioni è verificata nel rispettivo dominio. | Beneficio netto sul NAS e assenza di regressioni sotto carico concorrente. |
 | Protocollo per impiego e protezione | Aperto. TCP fornisce un riferimento di trasporto. | Confrontare lettura, scrittura e concorrenza per classi di protezione e backend equivalenti. |
 | Capacità aggiunta da GE1 | Aperto. Manca la prova simultanea. | Confrontare una e due porte a carico totale uguale e misurare l'effetto sul servizio GE0. |
-| Previsione fuori campione | Aperto. Il modello distingue geometrie e meccanismi. | Misurare errori e graduatorie su sessioni mai usate nella stima dei parametri. |
+| Previsione fuori campione | Parziale. In una sessione GE0 la previsione per raffiche ha errore inferiore in sei casi su sei. | Misurare errori e graduatorie su sessioni mai usate nella stima dei parametri. |
 | Integrazione e consegna | Mantenere H3 nativa. Strumenti, diagnosi e risultati negativi sono riutilizzabili. | Scheda per intervento, regressioni, decisione congiunta e inventario dei limiti per SIM-07. |
 
 A ogni lotto chiuso si aggiorna la riga interessata con esito, fonte e prossimo passo. Un esito chiuso vale per il perimetro indicato. Un risultato negativo o inconclusivo conserva la misura e il criterio per riaprirlo. Alla chiusura ogni domanda deve avere un verdetto motivato, anche quando una misura è indisponibile. Il registro operativo separato conserva identità del banco, ID di sessione, digest e interruzioni.
@@ -57,7 +57,7 @@ B1 e B2 qualificano i percorsi disponibili. B3 segue integrità, salute, manuten
 | F3.1 | TCP sintetico | Riferimento a un flusso acquisito in F1. | Estendere a più flussi senza duplicare i dati di F1. |
 | F3.2a | HTTP | Aperto. | GET e PUT se disponibili, isolando solo dati sintetici. |
 | F3.2b | HTTPS | Aperto. | GET e PUT se disponibili. Registrare TLS e cifrario effettivi, incluso ChaCha20 dove supportato. |
-| F3.3 | NFS | Servizio in lettura e scrittura. Mount client da convalidare, dati sintetici da predisporre. | Lettura e scrittura isolate, ritmo controllato e libero, poi concorrenza. |
+| F3.3 | NFS | Servizio in lettura e scrittura. Mount NFSv3 TCP sotto autofs identificato. Dati sintetici da predisporre. | Lettura e scrittura isolate, ritmo controllato e libero, poi concorrenza. |
 | F3.4 | SMB cifrato | GET diagnostico disponibile. | GET e PUT, firma, provider e continuità del socket. Separare diagnosi e prestazione a sonde spente. |
 | F3.5 | SMB senza cifratura | Condizionato all'isolamento. | Solo dati sintetici e listener separato consentito. Conservare la protezione del servizio ordinario. |
 | F3.6 | SFTP | [Precedenti RC25](performance.md) su profili distinti. | Verificare disponibilità e cifrario, poi entrambi i versi. |
@@ -93,7 +93,7 @@ Per ciascuna variante controllare integrità, più client, fork, annullamento, r
 | ID | Responsabili | Stato e prova | Prossimo riscontro |
 |---|---|---|---|
 | F5.1 | A1, A2 | [Due porte e geometrie](eth06.md#previsioni-congelate) simulate. QK-TCP separa i meccanismi dello stack. | Collegare produzione, ACK, code, memoria, TSO, DMA e NAPI dove le osservazioni sono identificabili. |
-| F5.2 | A2, A3, B | Calibrazione aperta. [Previsioni GE0](eth06.md#riserva-predittiva-ge0) fissate prima dei dati. | Una sola valutazione per sessione. Misurare dispersione, errore assoluto e relativo, copertura e ordine. Riserva separata ETH06-F4-R fra porte. Dichiarare la dipendenza se si condivide l'avvio. |
+| F5.2 | A2, A3, B | Calibrazione aperta. [Previsioni GE0](eth06.md#riserva-predittiva-ge0) fissate prima dei dati. [Riserva consumata](eth06.md#verifica-della-previsione), stesso avvio, nessuna taratura. | Una sola valutazione per sessione. Misurare dispersione, errore assoluto e relativo, copertura e ordine. Riserva separata ETH06-F4-R fra porte. Dichiarare la dipendenza se si condivide l'avvio. |
 | F5.3 | A, A2 | Nessun nuovo coefficiente adottato. | Confrontare errori e inversioni SIM-05. Portare a SIM-07 le ipotesi discriminanti con provenienza, controlli, vecchi profili e limiti. |
 
 ## F6 · Decisioni e consegna

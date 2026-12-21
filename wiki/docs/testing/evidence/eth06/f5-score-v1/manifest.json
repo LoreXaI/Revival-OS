@@ -1,0 +1,21 @@
+{
+  "attachments": {
+    "observations.json": "5457472be4e0d3cd2eb78e0363f9f6df6fc529f76f733cf11c48f7d633bbf940",
+    "result.json": "a5678d1d37fbc7472625d21b5f3edb3e761bca957d185affb30ade52c5f55db6"
+  },
+  "fit_allowed": false,
+  "promotion": false,
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01",
+    "d=../../../wiki/docs/testing/evidence/eth06",
+    "python3 -B -m eth06.f5 \"$d/f5-v1/protocol.json\" --review \"$d/f5-score-v1/observations.json\" --sha256 5457472be4e0d3cd2eb78e0363f9f6df6fc529f76f733cf11c48f7d633bbf940 | cmp - \"$d/f5-score-v1/result.json\""
+  ],
+  "sources": {
+    "code": "c94c5ff8bda7609fe10971cb45e2cd882a1e94b8",
+    "forecast_sha256": "a954cd184e59d7f407d3e77a8237f4f51e1723ab7aa6d5ebb1b0e71cb4837415",
+    "freeze": "97c27dbb9f3fa2df0cd83a00f2d97407b17e623c",
+    "scope": "One GE0 TX session, same H3 boot as development. Measured projection from 236 sealed private artifacts, verified independently twice."
+  },
+  "topic": "eth06",
+  "version": "f5-score-v1"
+}
