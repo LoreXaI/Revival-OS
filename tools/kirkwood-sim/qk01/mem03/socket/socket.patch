@@ -1,0 +1,225 @@
+--- a/buildroot/full-system/samba-s1/tx.c
++++ b/buildroot/full-system/samba-s1/tx.c
+@@ -53,6 +53,7 @@
+ 
+ struct cipher_pair {
+     int cbc, ecb;
++    int cbc_op, ecb_op;
+ #ifdef OFFLINE_CHECKS
+     struct aes128_ctx fixture;
+ #endif
+@@ -100,6 +101,7 @@
+ 
+ static bool start(struct tx *t, struct cipher_pair *p, const uint8_t *key)
+ {
++    p->cbc_op = p->ecb_op = -1;
+ #ifdef OFFLINE_CHECKS
+     if (t->provider == NETTLE_FIXTURE) {
+         aes128_set_encrypt_key(&p->fixture, key);
+@@ -119,9 +121,21 @@
+     return p->cbc >= 0;
+ }
+ 
++/* Close once, including on failure. Never retry a possibly reused FD. */
++static bool end_phase(struct tx *t, int *slot)
++{
++    int fd = *slot;
++    if (fd < 0)
++        return true;
++    *slot = -1;
++    ++t->stats.closes;
++    return close(fd) == 0;
++}
++
+ static bool finish(struct tx *t, struct cipher_pair *p)
+ {
+-    int err = 0;
++    int err = !end_phase(t, &p->cbc_op);
++    err |= !end_phase(t, &p->ecb_op);
+     if (p->ecb >= 0) {
+         ++t->stats.closes;
+         err |= close(p->ecb);
+@@ -134,10 +148,10 @@
+     return !err;
+ }
+ 
+-/* As in the r4 helper, one fresh operation socket and exact returns only.
++/* One child per pass, only within the current synchronous message.
+  * Supply the CBC IV explicitly on every lot, including the initial zero IV.
+  * No MSG_MORE, output published by the transport only into private scratch. */
+-static bool afalg(struct tx *t, int fd, uint8_t *blocks, size_t bytes,
++static bool afalg(struct tx *t, struct cipher_pair *p, uint8_t *blocks, size_t bytes,
+                   const uint8_t *iv, size_t tx_size, size_t rx_size)
+ {
+     enum { IV_DATA = sizeof(struct af_alg_iv) + BLOCK };
+@@ -169,12 +183,17 @@
+         memcpy(CMSG_DATA(h), &size, sizeof(size));
+         memcpy(CMSG_DATA(h) + sizeof(size), iv, BLOCK);
+     }
+-    ++t->stats.accepts;
+-#ifdef OFFLINE_CHECKS
+-    if (t->test && t->test->fail_accept == t->stats.accepts)
+-        fd = -1;
+-#endif
+-    int sock = accept4(fd, NULL, NULL, SOCK_CLOEXEC);
++    int *slot = iv ? &p->cbc_op : &p->ecb_op;
++    if (*slot < 0) {
++        int fd = iv ? p->cbc : p->ecb;
++        ++t->stats.accepts;
++#ifdef OFFLINE_CHECKS
++        if (t->test && t->test->fail_accept == t->stats.accepts)
++            fd = -1;
++#endif
++        *slot = accept4(fd, NULL, NULL, SOCK_CLOEXEC);
++    }
++    int sock = *slot;
+     bool ok = false;
+     if (sock >= 0) {
+         ++t->stats.sends;
+@@ -182,15 +201,12 @@
+             ++t->stats.receives;
+             ok = recv(sock, blocks, rx_size, MSG_WAITALL) == (ssize_t)bytes;
+         }
+-        ++t->stats.closes;
+-        if (close(sock))
+-            ok = false;
+     }
+     explicit_bzero(&control, sizeof(control));
+     return ok;
+ }
+ 
+-static bool encrypt_blocks(struct tx *t, const struct cipher_pair *p,
++static bool encrypt_blocks(struct tx *t, struct cipher_pair *p,
+                            struct workspace *w, size_t n, bool cbc)
+ {
+     if (!n || n % BLOCK || n > t->batch || atomic_load(&t->gate) != PENDING)
+@@ -220,7 +236,7 @@
+             return false;
+     } else
+ #endif
+-    if (!afalg(t, cbc ? p->cbc : p->ecb, w->blocks, n, cbc ? w->chain : NULL,
++    if (!afalg(t, p, w->blocks, n, cbc ? w->chain : NULL,
+                       tx_size, rx_size))
+         return false;
+     if (cbc) {
+@@ -275,7 +291,7 @@
+     }
+ }
+ 
+-static bool ccm_mac(struct tx *t, const struct cipher_pair *p, struct workspace *w,
++static bool ccm_mac(struct tx *t, struct cipher_pair *p, struct workspace *w,
+                     const uint8_t *nonce, const uint8_t *aad)
+ {
+     struct cursor c = {0};
+@@ -292,10 +308,11 @@
+         used = 0;
+         left -= n;
+     } while (left);
+-    return true;
+-}
+-
+-static bool ccm_stream(struct tx *t, const struct cipher_pair *p, struct workspace *w,
++    /* A failed close aborts before any in-place work. */
++    return end_phase(t, &p->cbc_op);
++}
++
++static bool ccm_stream(struct tx *t, struct cipher_pair *p, struct workspace *w,
+                        const uint8_t *nonce)
+ {
+     struct cursor c = {0};
+--- a/tools/smb-s1/test.c
++++ b/tools/smb-s1/test.c
+@@ -170,8 +170,8 @@
+     CHECK(s->cbc == (padded + 64 + batch - 1) / batch);
+     CHECK(s->ecb == (padded + 16 + batch - 1) / batch);
+     size_t ops = mode == NETTLE_FIXTURE ? 0 : s->cbc + s->ecb;
+-    CHECK(s->accepts == ops && s->sends == ops && s->receives == ops);
+-    CHECK(s->closes == (ops ? ops + 2 : 0) && s->setup == (ops ? 6 : 0));
++    CHECK(s->accepts == (ops ? 2 : 0) && s->sends == ops && s->receives == ops);
++    CHECK(s->closes == (ops ? 4 : 0) && s->setup == (ops ? 6 : 0));
+     CHECK(s->largest <= batch);
+     CHECK((s->cbc - 1) * batch + s->last_cbc == s->cbc_bytes);
+     CHECK((s->ecb - 1) * batch + s->last_ecb == s->ecb_bytes);
+@@ -232,7 +232,8 @@
+             CHECK(!p[j]);
+     }
+     if (t->provider != NETTLE_FIXTURE)
+-        CHECK(t->stats.sends + 2 == t->stats.closes);
++        CHECK(t->stats.accepts + 2 - (t->test && t->test->fail_accept != 0)
++              == t->stats.closes);
+ }
+ 
+ static void accept_errors(void)
+@@ -250,9 +251,10 @@
+         enum outcome answer = tx_read(t, f.key);
+         const struct counters *s = &t->stats;
+         CHECK(atomic_load(&t->gate) == DECIDED);
+-        CHECK(s->accepts == op && s->sends == op - 1 && s->receives == op - 1);
++        size_t done = op == 1 ? 0 : (LIMIT + PREFIX + BATCH - 1) / BATCH;
++        CHECK(s->accepts == op && s->sends == done && s->receives == done);
+         CHECK(s->closes == op + 1 && s->wipe == workspace_bytes(t));
+-        CHECK(s->cbc == op - 1 && !s->ecb && !s->xored);
++        CHECK(s->cbc == done && !s->ecb && !s->xored);
+         for (size_t i = 0; i < sizeof(tag); ++i)
+             CHECK(tag[i] == 0x7d);
+         if (op == 1) {
+--- a/tools/smb-s1/check.py
++++ b/tools/smb-s1/check.py
+@@ -11,7 +11,7 @@
+         raise ValueError(f"mismatch: {label}")
+ 
+ 
+-def check(root):
++def check(root, direct=False, socket=False):
+     # RC-INT-01 receipts predate the two AF_ALG accept failure cases.
+     errors = root / "accept-errors.csv"
+     manifest = root / "results.sha256"
+@@ -19,7 +19,7 @@
+         require(errors.read_text().splitlines() == [
+             "accept,send,recv,close,cbc,ecb,workspace_wipe_B,result",
+             "1,0,0,2,0,0,122912,decline",
+-            "2,1,1,3,1,0,122912,discard",
++            "2,69,69,3,69,0,122912,discard" if socket else "2,1,1,3,1,0,122912,discard",
+         ], "first and second AF_ALG accept failures")
+     bindings = (root / "bindings.txt").read_text().splitlines()
+     s1 = "/usr/lib/revival/samba-s1/tx.so"
+@@ -40,7 +40,7 @@
+                                          ["arm926", "nettle"]], "provider order")
+     for row in checks:
+         require(list(map(int, row[2:])) == [122880, 2, 30, 19, 6, 122864, 8388687,
+-                                             8388688, 122912, 184], row[:2])
++                                             8388688, 122912, 192 if socket else 184], row[:2])
+     batch = 122880
+     sizes = [81, 95, 96, 97, 122815, 122816, 122817, 122863, 122864, 122865,
+              122879, 122880, 122881, 122960, 131071, 131072, 131073, 131152,
+@@ -58,7 +58,8 @@
+             a, b = (cbc + batch - 1) // batch, (ecb + batch - 1) // batch
+             expected = [a, b, cbc, ecb, min(batch, cbc), n, n, 122912, min(batch, cbc),
+                         min(batch, ecb), cbc - batch*(a-1), ecb - batch*(b-1)]
+-            expected.extend([6, a+b, a+b, a+b, a+b+2] if path == "host-afalg.csv" else [0]*5)
++            counts = [6, 2, a+b, a+b, 4] if socket else [6, a+b, a+b, a+b, a+b+2]
++            expected.extend(counts if path == "host-afalg.csv" else [0]*5)
+             require(list(map(int, row[3:])) == expected, (path, n, "batch accounting"))
+     for mode in ("regular", "fixture", "nomem", "abort"):
+         with (root / f"{mode}.csv").open() as stream:
+@@ -90,4 +91,9 @@
+ 
+ 
+ if __name__ == "__main__":
+-    check(Path(sys.argv[1]))
++    from argparse import ArgumentParser
++    parser = ArgumentParser()
++    parser.add_argument("directory", type=Path)
++    parser.add_argument("--socket", action="store_true")
++    args = parser.parse_args()
++    check(args.directory, socket=args.socket)
+--- a/tools/smb-s1/replay.sh
++++ b/tools/smb-s1/replay.sh
+@@ -115,6 +115,6 @@
+     test ! -s "$trace"
+ done
+ sed -E 's#^.*/(bridge|tx)\.c:#\1.c:#' bridge.su tx.su >stack.tsv
+-python3 -B "$tests/check.py" "$PWD"
++python3 -B "$tests/check.py" "$PWD" --socket
+ sha256sum bindings.txt overlay.sha256 checks.csv host.csv host-afalg.csv arm.csv regular.csv fixture.csv \
+     nomem.csv abort.csv accept-errors.csv service.txt stack.tsv >results.sha256
