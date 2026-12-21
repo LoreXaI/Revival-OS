@@ -1,0 +1,78 @@
+/* Host-only MD result consumer attached to the extracted 0011 validator.
+ * No disk, network or device IO. Trip immediately if check requests repair. */
+enum { STRIPE_INSYNC = 15 };
+#define set_bit(i, ptr) (*(ptr) |= BIT(i))
+#define atomic64_add(value, ptr) (*(ptr) += (value))
+#define pr_warn_ratelimited(fmt, id, first, last) capture_range((first), (last))
+/* DEFS */
+static unsigned long long starts[1024], ends[1024];
+static unsigned int warnings;
+static void capture_range(unsigned long long first, unsigned long long last)
+{
+    assert(warnings < 1024);
+    starts[warnings] = first;
+    ends[warnings++] = last;
+}
+static void consume(struct stripe_head *sh)
+{
+    struct r5conf *conf=sh->raid_conf;
+    assert(RAID5_STRIPE_SECTORS(conf)==8);
+    assert(test_bit(MD_RECOVERY_CHECK, &conf->mddev->recovery));
+/* MD */
+            } else {
+                assert(!"unexpected repair path");
+            }
+        }
+}
+
+int main(void)
+{
+    struct mddev md={5,3,0,1,check_mode,MaxSector,0};
+    struct r5conf conf={&md,5,4096};
+    struct stripe_head sh={.raid_conf=&conf,.disks=3};
+    struct page p[3]={0}, fixture[3]={0};
+    struct page *src[]={p,p+1,p+2};
+    unsigned int off[3]={0};
+    void *tmp[3];
+    mem03_cpu_check_p=true;
+    const unsigned int counts[]={0,1,3,1,0};
+    const char *label[]={"clean","first-byte","three-pages","same-page","cancelled"};
+    for (unsigned int t=0;t<5;t++) {
+        const unsigned int before=mem03_bypasses;
+        md.resync_mismatches=warnings=0;
+        for (unsigned int n=0;n<1024;n++) {
+            for (unsigned int i=0;i<4096;i++) {
+                fixture[1].data[i]=n + i*19;
+                fixture[2].data[i]=(n*23) ^ (i+91);
+                fixture[0].data[i]=fixture[1].data[i]^fixture[2].data[i];
+            }
+            if ((t==1 || t==2) && n==0) fixture[0].data[0]^=1;
+            if ((t==2 || t==3 || t==4) && n==512) fixture[0].data[2048]^=1;
+            if (t==2 && n==1023) fixture[0].data[4095]^=1;
+            if (t==3 && n==512) fixture[0].data[4095]^=1;
+            if (t==4 && n==512) fixture[1].data[2048]^=1;
+            sh.sector=n*8;
+            sh.state=BIT(STRIPE_SYNCING);
+            unsigned int expect=0;
+            for (unsigned int i=0;i<4096;i++)
+                expect |= (fixture[0].data[i] ^ fixture[1].data[i] ^ fixture[2].data[i])!=0;
+            memcpy(p,fixture,sizeof(p));
+            struct async_submit_ctl s={.flags=tag(&sh), .scribble=tmp};
+            sh.ops.zero_sum_result=99;
+            validate(p,0,src,off,3,4096,&sh.ops.zero_sum_result,&s);
+            assert(sh.ops.zero_sum_result==expect);
+            assert(memcmp(p+1,fixture+1,sizeof(struct page)*2)==0);
+            unsigned int prev=warnings;
+            consume(&sh);
+            assert(sh.state==(BIT(STRIPE_SYNCING)|BIT(STRIPE_INSYNC)));
+            assert(warnings==prev+expect);
+            if (expect) assert(starts[prev]==8*n && ends[prev]==8*(n+1));
+        }
+        assert(warnings==counts[t]);
+        assert(md.resync_mismatches==counts[t]*8);
+        assert(mem03_bypasses-before==1024);
+        printf("%s pages=1024 bypasses=1024 mismatched_sectors=%llu",label[t],md.resync_mismatches);
+        for (unsigned int i=0;i<warnings;i++) printf(" [%llu,%llu)",starts[i],ends[i]);
+        puts(" PASS");
+    }
+}
