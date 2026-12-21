@@ -1,0 +1,198 @@
+{
+  "attachments": {
+    "check-p.tsv": "6a51096583bc715ae5ad6315e9725d4ea1d2620d58ccf9b3c4d15d5df8085ad3",
+    "checks.json": "5eef3e49164557c701c74fe3333de80392f18b7da7a073aa647748d78bf4411e",
+    "depth.tsv": "fcf1d745ea7336020063fc25bb1986dc217ba9bd4728d0c3f188d27df9002478",
+    "fast.tsv": "efca65c5b9d0d0399040704d9f93f252a445ae4d00a537be201f59aac4a6842f",
+    "plan.json": "6ce2e42f393b28c0f7c3775779365dcc1956e98e0037509ffeb6772733e3821a",
+    "waves.tsv": "e6a34a213e7cbbb05ae690e0aa291dc434e080b9e5b5402e00a8e8f4e39aa198"
+  },
+  "campaign": "MEM-03",
+  "code": "54ee4f0c3f0529f825fce8401ae6582c8b4dad4c",
+  "design": {
+    "check_p_comparators": 3,
+    "check_p_variants": 2880,
+    "cpu": 648,
+    "dma": 67392,
+    "inflight_limit_B": 2097152,
+    "qd": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "wave_rows": 68040
+  },
+  "fit_allowed": false,
+  "limits": "Costo autonomo, quota host, pressione, controllo accelerato e ritardo di riconsegna ipotetici. Nessuna osservazione fisica QD>1. Piani e prove offline distinti dai dati del NAS.",
+  "physical_execution": false,
+  "profile_update": false,
+  "raw_wave_csv_sha256": "a44765c0ba3340d3eea626ba8265efb047ca9279771ea1a1e69f45ef300512b2",
+  "reproduce": "Da tools/kirkwood-sim/qk01 eseguire il blocco Riproduzione di mem03/README.md nel commit code. Non servono gli archivi privati per ripetere le simulazioni.",
+  "source_kind": "synthetic",
+  "sources": [
+    {
+      "commit": "f96bd13ea80c11a253cb3330262ae4e6f0895b56",
+      "path": "wiki/docs/testing/evidence/qk01/xor-v1/physical.json",
+      "sha256": "01f999df26460dcba5bde1b2ea76a0ae3126931e62759f67fed386792841c22d"
+    },
+    {
+      "commit": "54ee4f0c3f0529f825fce8401ae6582c8b4dad4c",
+      "path": "tools/kirkwood-sim/qk01/test_mem03.py",
+      "sha256": "dd430247bfbd5ac5572d165526febcefd888d34e531856b65e24411bbe7f2b09"
+    },
+    {
+      "commit": "54ee4f0c3f0529f825fce8401ae6582c8b4dad4c",
+      "path": "tools/kirkwood-sim/core/clock.py",
+      "sha256": "de1c6f4d50b6c38198ce1e29e79317b140812c96585ede9dc92a09f60c2f2a60"
+    },
+    {
+      "commit": "54ee4f0c3f0529f825fce8401ae6582c8b4dad4c",
+      "path": "tools/kirkwood-sim/qk01/mem02/dma/replay.py",
+      "sha256": "6e1bf6fd631ec3652fb2248966002066a751b7aa83795c66baeb88504b95be81"
+    },
+    {
+      "commit": "54ee4f0c3f0529f825fce8401ae6582c8b4dad4c",
+      "path": "tools/kirkwood-sim/qk01/mem02/dma/contract.py",
+      "sha256": "abb2835cf83a3e07f4d73de02a68d21c39592e79b780e381ecce98244d069943"
+    },
+    {
+      "commit": "54ee4f0c3f0529f825fce8401ae6582c8b4dad4c",
+      "path": "tools/kirkwood-sim/qk01/ram/study.py",
+      "sha256": "a48eca6af64bdd2e02699f90614b25fc51694947c744132b3ab20d42eff538da"
+    },
+    {
+      "commit": "54ee4f0c3f0529f825fce8401ae6582c8b4dad4c",
+      "path": "tools/kirkwood-sim/qk01/mem03/DESIGN.md",
+      "sha256": "a8930d9122d9e119c5975f36d5715102404db0b7896047d0565438b15818a86b"
+    },
+    {
+      "commit": "54ee4f0c3f0529f825fce8401ae6582c8b4dad4c",
+      "path": "tools/kirkwood-sim/qk01/mem03/README.md",
+      "sha256": "95dd21b4ffd7b9d8e2d9d953e7f50d2ffddc716c660bd5614cfc13c2f96c5ae8"
+    },
+    {
+      "commit": "54ee4f0c3f0529f825fce8401ae6582c8b4dad4c",
+      "path": "tools/kirkwood-sim/qk01/mem03/check-cpu/README.md",
+      "sha256": "c675c615c06fe1860d2b41acb511139d3998afb4dc150fe2fb844540c5ad6df7"
+    },
+    {
+      "commit": "54ee4f0c3f0529f825fce8401ae6582c8b4dad4c",
+      "path": "tools/kirkwood-sim/qk01/mem03/check-cpu/mem03-check-cpu.patch",
+      "sha256": "4599968ee01cf2ef75372af8ceb986892de69982eb7a843f03f82a467475f1b4"
+    },
+    {
+      "commit": "54ee4f0c3f0529f825fce8401ae6582c8b4dad4c",
+      "path": "tools/kirkwood-sim/qk01/mem03/check-cpu/selector.c.in",
+      "sha256": "c4b8eb53735220c958672776e6768af644188b872e904355ef4dfdc377f674ec"
+    },
+    {
+      "commit": "54ee4f0c3f0529f825fce8401ae6582c8b4dad4c",
+      "path": "tools/kirkwood-sim/qk01/mem03/check-cpu/verify.py",
+      "sha256": "21aab36aa40ff2d3336cdab8cff6029c0d47a6cbcf34963a3d40f7c04aaae567"
+    },
+    {
+      "commit": "54ee4f0c3f0529f825fce8401ae6582c8b4dad4c",
+      "path": "tools/kirkwood-sim/qk01/mem03/check_p.py",
+      "sha256": "3627081ae2177be37669d8f7cd7ef485c52e0f3cefdd7f413421cc2f227088ba"
+    },
+    {
+      "commit": "54ee4f0c3f0529f825fce8401ae6582c8b4dad4c",
+      "path": "tools/kirkwood-sim/qk01/mem03/depth.py",
+      "sha256": "66193bfef05989a718a1d8d2d546e1cf4b8b84101f1037d72db64b753abfc725"
+    },
+    {
+      "commit": "54ee4f0c3f0529f825fce8401ae6582c8b4dad4c",
+      "path": "tools/kirkwood-sim/qk01/mem03/kernel/CHECK.md",
+      "sha256": "95fb1e57099443efba43d83659159c2b85132f0e78dcb9d528781959ffb78541"
+    },
+    {
+      "commit": "54ee4f0c3f0529f825fce8401ae6582c8b4dad4c",
+      "path": "tools/kirkwood-sim/qk01/mem03/kernel/README.md",
+      "sha256": "3cde4c69d62c4cb2613cb83891a2122d1113ad97c8c7a51b66ad688c67b0f758"
+    },
+    {
+      "commit": "54ee4f0c3f0529f825fce8401ae6582c8b4dad4c",
+      "path": "tools/kirkwood-sim/qk01/mem03/kernel/mem03-biofill.patch",
+      "sha256": "33ef2f56a425df4e6da04e912e78a7b0524e656592d5c9218b7713afaf1cd71f"
+    },
+    {
+      "commit": "54ee4f0c3f0529f825fce8401ae6582c8b4dad4c",
+      "path": "tools/kirkwood-sim/qk01/mem03/kernel/selector.c.in",
+      "sha256": "c6aa1ebad379d9cf3e87a67f5927ba5d4b06fc5abfe67c718d2f97306be97c0d"
+    },
+    {
+      "commit": "54ee4f0c3f0529f825fce8401ae6582c8b4dad4c",
+      "path": "tools/kirkwood-sim/qk01/mem03/kernel/verify.py",
+      "sha256": "b4cb6e969729a2017d01df6c220521c5b13905acec03b965f000dd6d44599c9a"
+    },
+    {
+      "commit": "54ee4f0c3f0529f825fce8401ae6582c8b4dad4c",
+      "path": "tools/kirkwood-sim/qk01/mem03/lifetime.py",
+      "sha256": "11ec9e99fe7e697ea55881de54be10887684429383b3c8e988d12764de647306"
+    },
+    {
+      "commit": "54ee4f0c3f0529f825fce8401ae6582c8b4dad4c",
+      "path": "tools/kirkwood-sim/qk01/mem03/model.py",
+      "sha256": "4838277f546622ec71e734793cb3dfbd920bf5ee8578381c56d39600114bd6e3"
+    },
+    {
+      "commit": "54ee4f0c3f0529f825fce8401ae6582c8b4dad4c",
+      "path": "tools/kirkwood-sim/qk01/mem03/probe/Kbuild",
+      "sha256": "d8e449cc1c4a65861be5f15278db36c94a678fd748b477a4a76e5fe65b2cd800"
+    },
+    {
+      "commit": "54ee4f0c3f0529f825fce8401ae6582c8b4dad4c",
+      "path": "tools/kirkwood-sim/qk01/mem03/probe/README.md",
+      "sha256": "7b0f66efecf2fcdc34d4270d5935748b8670a4edbb17ce92380d2403959f574a"
+    },
+    {
+      "commit": "54ee4f0c3f0529f825fce8401ae6582c8b4dad4c",
+      "path": "tools/kirkwood-sim/qk01/mem03/probe/plan.py",
+      "sha256": "849edf275ee5efe05fbd69365e5a9f818ae7b0a6ea3b2e765ad529ea33bd229f"
+    },
+    {
+      "commit": "54ee4f0c3f0529f825fce8401ae6582c8b4dad4c",
+      "path": "tools/kirkwood-sim/qk01/mem03/probe/xor_lab_v3.c",
+      "sha256": "23d411f56bccc40ba9b0bad8c40d0ee4fe06b737365a6dd28cd1994044bf764a"
+    },
+    {
+      "commit": "54ee4f0c3f0529f825fce8401ae6582c8b4dad4c",
+      "path": "tools/kirkwood-sim/qk01/mem03/reduce.py",
+      "sha256": "982916d9997804deb74938f77029a78dea5b426f2429dc4fa092a3661d1704b1"
+    },
+    {
+      "commit": "54ee4f0c3f0529f825fce8401ae6582c8b4dad4c",
+      "path": "tools/kirkwood-sim/qk01/mem03/sweep.py",
+      "sha256": "5c93352d2190fefd2749f4a5357d2108ecd49527b620712c02ab41c2117ad190"
+    },
+    {
+      "commit": "54ee4f0c3f0529f825fce8401ae6582c8b4dad4c",
+      "path": "tools/kirkwood-sim/qk01/mem02/samba/direct/README.md",
+      "sha256": "fcb9e87e11d4d4417b60a5a96d7818761e9c06978a575466de122133b191f31d"
+    },
+    {
+      "commit": "54ee4f0c3f0529f825fce8401ae6582c8b4dad4c",
+      "path": "tools/kirkwood-sim/qk01/mem02/samba/direct/compare.py",
+      "sha256": "d6f25b8c55c29272c7935610c147485a56c9bb897c5d7e48bf36d6860ecd9720"
+    },
+    {
+      "commit": "54ee4f0c3f0529f825fce8401ae6582c8b4dad4c",
+      "path": "tools/kirkwood-sim/qk01/mem02/samba/direct/probe.c",
+      "sha256": "b9ab1dfd833e06de92220f70748268ff97fcaf434afd94e541dfdcea812fc608"
+    },
+    {
+      "commit": "54ee4f0c3f0529f825fce8401ae6582c8b4dad4c",
+      "path": "tools/kirkwood-sim/qk01/mem02/samba/direct/run.sh",
+      "sha256": "3a88966031ad2ace140a3ca88112926f58701c4d9b21d8f39a6a885b34c61998"
+    },
+    {
+      "commit": "54ee4f0c3f0529f825fce8401ae6582c8b4dad4c",
+      "path": "tools/kirkwood-sim/qk01/mem02/samba/direct/s1-direct.patch",
+      "sha256": "73dd5a9cf31c0d6c424c78b7290d97841a9c60fd37d0c0507e9eaadf042e0259"
+    }
+  ],
+  "topic": "qk01",
+  "units": "Tempi in ns salvo p95 in µs. Rapporti in percentuale, servizio normalizzato sulla finestra, memoria in KiB. I conteggi per sottogruppi si sovrappongono alle righe aggregate.",
+  "version": "mem03-v1"
+}

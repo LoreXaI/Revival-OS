@@ -1,0 +1,297 @@
+{
+  "schema": "mem03-xor-plan-v1",
+  "source_kind": "planned",
+  "profile": "X0D",
+  "fit_allowed": false,
+  "cpu_shared_between_depths": true,
+  "cases": [
+    {
+      "id": "mem03-x0d-short-01",
+      "phase": "pilot",
+      "replica": 0,
+      "command": "cpu copy 4096 8 00 reuse8 1"
+    },
+    {
+      "id": "mem03-x0d-short-02",
+      "phase": "pilot",
+      "replica": 0,
+      "command": "dma0 copy 4096 8 00 reuse8 1"
+    },
+    {
+      "id": "mem03-x0d-short-03",
+      "phase": "pilot",
+      "replica": 0,
+      "command": "dma0 copy 4096 8 00 reuse8 2"
+    },
+    {
+      "id": "mem03-x0d-short-04",
+      "phase": "pilot",
+      "replica": 0,
+      "command": "dma0 xor3 4096 8 00 reuse8 1"
+    },
+    {
+      "id": "mem03-x0d-short-05",
+      "phase": "pilot",
+      "replica": 0,
+      "command": "dma0 xor3 4096 8 00 reuse8 2"
+    },
+    {
+      "id": "mem03-x0d-short-06",
+      "phase": "pilot",
+      "replica": 0,
+      "command": "cpu xor3 4096 8 00 reuse8 1"
+    },
+    {
+      "id": "mem03-x0d-short-07",
+      "phase": "pilot",
+      "replica": 0,
+      "command": "dma0 xor3 16384 8 00 reuse8 2"
+    },
+    {
+      "id": "mem03-x0d-short-08",
+      "phase": "pilot",
+      "replica": 0,
+      "command": "cpu xor3 16384 8 00 reuse8 1"
+    },
+    {
+      "id": "mem03-x0d-short-09",
+      "phase": "pilot",
+      "replica": 0,
+      "command": "dma0 xor3 16384 8 00 reuse8 1"
+    },
+    {
+      "id": "mem03-x0d-short-10",
+      "phase": "pilot",
+      "replica": 0,
+      "command": "cpu xor3 262144 8 00 reuse8 1"
+    },
+    {
+      "id": "mem03-x0d-short-11",
+      "phase": "pilot",
+      "replica": 0,
+      "command": "dma0 xor3 262144 8 00 reuse8 1"
+    },
+    {
+      "id": "mem03-x0d-short-12",
+      "phase": "pilot",
+      "replica": 0,
+      "command": "dma0 xor3 262144 8 00 reuse8 2"
+    },
+    {
+      "id": "mem03-x0d-short-13",
+      "phase": "matrix",
+      "replica": 1,
+      "command": "cpu copy 4096 2048 00 reuse8 1"
+    },
+    {
+      "id": "mem03-x0d-short-14",
+      "phase": "matrix",
+      "replica": 1,
+      "command": "dma0 copy 4096 2048 00 reuse8 1"
+    },
+    {
+      "id": "mem03-x0d-short-15",
+      "phase": "matrix",
+      "replica": 1,
+      "command": "dma0 copy 4096 2048 00 reuse8 2"
+    },
+    {
+      "id": "mem03-x0d-short-16",
+      "phase": "matrix",
+      "replica": 1,
+      "command": "dma0 xor3 4096 2048 00 reuse8 1"
+    },
+    {
+      "id": "mem03-x0d-short-17",
+      "phase": "matrix",
+      "replica": 1,
+      "command": "dma0 xor3 4096 2048 00 reuse8 2"
+    },
+    {
+      "id": "mem03-x0d-short-18",
+      "phase": "matrix",
+      "replica": 1,
+      "command": "cpu xor3 4096 2048 00 reuse8 1"
+    },
+    {
+      "id": "mem03-x0d-short-19",
+      "phase": "matrix",
+      "replica": 1,
+      "command": "dma0 xor3 16384 1024 00 reuse8 2"
+    },
+    {
+      "id": "mem03-x0d-short-20",
+      "phase": "matrix",
+      "replica": 1,
+      "command": "cpu xor3 16384 1024 00 reuse8 1"
+    },
+    {
+      "id": "mem03-x0d-short-21",
+      "phase": "matrix",
+      "replica": 1,
+      "command": "dma0 xor3 16384 1024 00 reuse8 1"
+    },
+    {
+      "id": "mem03-x0d-short-22",
+      "phase": "matrix",
+      "replica": 1,
+      "command": "cpu xor3 262144 64 00 reuse8 1"
+    },
+    {
+      "id": "mem03-x0d-short-23",
+      "phase": "matrix",
+      "replica": 1,
+      "command": "dma0 xor3 262144 64 00 reuse8 1"
+    },
+    {
+      "id": "mem03-x0d-short-24",
+      "phase": "matrix",
+      "replica": 1,
+      "command": "dma0 xor3 262144 64 00 reuse8 2"
+    },
+    {
+      "id": "mem03-x0d-short-25",
+      "phase": "matrix",
+      "replica": 2,
+      "command": "dma0 xor3 4096 2048 00 reuse8 2"
+    },
+    {
+      "id": "mem03-x0d-short-26",
+      "phase": "matrix",
+      "replica": 2,
+      "command": "cpu xor3 4096 2048 00 reuse8 1"
+    },
+    {
+      "id": "mem03-x0d-short-27",
+      "phase": "matrix",
+      "replica": 2,
+      "command": "dma0 xor3 4096 2048 00 reuse8 1"
+    },
+    {
+      "id": "mem03-x0d-short-28",
+      "phase": "matrix",
+      "replica": 2,
+      "command": "cpu xor3 16384 1024 00 reuse8 1"
+    },
+    {
+      "id": "mem03-x0d-short-29",
+      "phase": "matrix",
+      "replica": 2,
+      "command": "dma0 xor3 16384 1024 00 reuse8 1"
+    },
+    {
+      "id": "mem03-x0d-short-30",
+      "phase": "matrix",
+      "replica": 2,
+      "command": "dma0 xor3 16384 1024 00 reuse8 2"
+    },
+    {
+      "id": "mem03-x0d-short-31",
+      "phase": "matrix",
+      "replica": 2,
+      "command": "dma0 xor3 262144 64 00 reuse8 1"
+    },
+    {
+      "id": "mem03-x0d-short-32",
+      "phase": "matrix",
+      "replica": 2,
+      "command": "dma0 xor3 262144 64 00 reuse8 2"
+    },
+    {
+      "id": "mem03-x0d-short-33",
+      "phase": "matrix",
+      "replica": 2,
+      "command": "cpu xor3 262144 64 00 reuse8 1"
+    },
+    {
+      "id": "mem03-x0d-short-34",
+      "phase": "matrix",
+      "replica": 2,
+      "command": "dma0 copy 4096 2048 00 reuse8 1"
+    },
+    {
+      "id": "mem03-x0d-short-35",
+      "phase": "matrix",
+      "replica": 2,
+      "command": "dma0 copy 4096 2048 00 reuse8 2"
+    },
+    {
+      "id": "mem03-x0d-short-36",
+      "phase": "matrix",
+      "replica": 2,
+      "command": "cpu copy 4096 2048 00 reuse8 1"
+    },
+    {
+      "id": "mem03-x0d-short-37",
+      "phase": "matrix",
+      "replica": 3,
+      "command": "dma0 xor3 16384 1024 00 reuse8 1"
+    },
+    {
+      "id": "mem03-x0d-short-38",
+      "phase": "matrix",
+      "replica": 3,
+      "command": "dma0 xor3 16384 1024 00 reuse8 2"
+    },
+    {
+      "id": "mem03-x0d-short-39",
+      "phase": "matrix",
+      "replica": 3,
+      "command": "cpu xor3 16384 1024 00 reuse8 1"
+    },
+    {
+      "id": "mem03-x0d-short-40",
+      "phase": "matrix",
+      "replica": 3,
+      "command": "dma0 xor3 262144 64 00 reuse8 2"
+    },
+    {
+      "id": "mem03-x0d-short-41",
+      "phase": "matrix",
+      "replica": 3,
+      "command": "cpu xor3 262144 64 00 reuse8 1"
+    },
+    {
+      "id": "mem03-x0d-short-42",
+      "phase": "matrix",
+      "replica": 3,
+      "command": "dma0 xor3 262144 64 00 reuse8 1"
+    },
+    {
+      "id": "mem03-x0d-short-43",
+      "phase": "matrix",
+      "replica": 3,
+      "command": "dma0 copy 4096 2048 00 reuse8 2"
+    },
+    {
+      "id": "mem03-x0d-short-44",
+      "phase": "matrix",
+      "replica": 3,
+      "command": "cpu copy 4096 2048 00 reuse8 1"
+    },
+    {
+      "id": "mem03-x0d-short-45",
+      "phase": "matrix",
+      "replica": 3,
+      "command": "dma0 copy 4096 2048 00 reuse8 1"
+    },
+    {
+      "id": "mem03-x0d-short-46",
+      "phase": "matrix",
+      "replica": 3,
+      "command": "cpu xor3 4096 2048 00 reuse8 1"
+    },
+    {
+      "id": "mem03-x0d-short-47",
+      "phase": "matrix",
+      "replica": 3,
+      "command": "dma0 xor3 4096 2048 00 reuse8 1"
+    },
+    {
+      "id": "mem03-x0d-short-48",
+      "phase": "matrix",
+      "replica": 3,
+      "command": "dma0 xor3 4096 2048 00 reuse8 2"
+    }
+  ]
+}
