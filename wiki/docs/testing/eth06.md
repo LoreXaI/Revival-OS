@@ -529,6 +529,21 @@ Il 100% a 105 ms con rumore nominale segue dal limite di 90 ms imposto dal campi
 
 La configurazione da verificare prima nel guest è sei coppie con dieci GET per braccio, a riuso socket disattivato. La fattibilità dipende dalla copertura dell'intero blocco, dall'integrità dei singoli file, dal costo di osservazione e dalla chiusura anche in caso di guasto. [Manifesto e replay](evidence/eth06/worker-order-v1/manifest.json) · [Impronte](evidence/eth06/worker-order-v1/SHA256SUMS.txt).
 
+##### Custodia rinnovabile nel guest ARM926
+
+La custodia ha superato 14 casi sintetici in QEMU con dispositivi di rete assenti. Ogni sessione applica una scadenza per inattività, una per il GET in corso e un limite assoluto. Solo la prima si rinnova con il progresso. Le sessioni da 5, 10 e 20 GET hanno oltrepassato la scadenza iniziale grazie a progressi validi. Un blocco al secondo GET ha esaurito il tempo di inattività. Il progresso intermittente ha esaurito il tempo del GET. Altri casi hanno verificato il limite assoluto, la conferma mancante, l'EOF prematuro e la pulizia del gruppo di processi. [Matrice](evidence/eth06/custody-v1/matrix.json) · [Esiti attesi](evidence/eth06/custody-v1/scenarios.tsv) · [Prototipo](evidence/eth06/custody-v1/watchdog.c).
+
+| GET sintetici | Eventi di controllo | CPU del custode nel guest | CPU per GET |
+|---:|---:|---:|---:|
+| 1 | 10 | 6,26 ms | 6,26 ms |
+| 5 | 46 | 16,48 ms | 3,30 ms |
+| 10 | 91 | 32,11 ms | 3,21 ms |
+| 20 | 181 | 66,09 ms | 3,30 ms |
+
+Il costo riportato riguarda il processo C nel tratto di sorveglianza. L'avvio è fuori dal tratto misurato. La pulizia è cronometrata a parte. Il guest usa eventi sintetici: il dato non comprende Samba, le protezioni complete, la verifica dei digest o il trasporto SSH del banco. Le [previsioni congelate](evidence/eth06/custody-v1/predictions.json) separano sensibilità al risparmio, margini operativi e durata attesa per ciascuna dose.
+
+Una prova distinta ha interrotto OpenSSH mentre Dropbear era attivo nel guest isolato. Il custode ha rilevato EOF con due eventi e zero GET confermati. La console ha verificato la scomparsa dei processi e dei file temporanei prima di arrestare il server. La prova copre la chiusura del canale con EOF. La parità col banco richiede ancora l'integrazione con i controlli reali e la verifica di tutte le protezioni per l'intera durata. [Ricevuta SSH](evidence/eth06/custody-v1/ssh.json) · [Manifesto](evidence/eth06/custody-v1/manifest.json) · [Impronte](evidence/eth06/custody-v1/SHA256SUMS.txt).
+
 **Ordine delle modifiche SYS-01.** La [selezione su nove avvii di QK-01](evidence/eth06/resume-v2/selection.json) privilegia il web autonomo. A parità di cicli, la variante riduce da 36 a 30 le creazioni per controllo LAN/TLS. La stima su 300 s è di 648, 660 e 648 creazioni evitate nelle tre fasi. La [doppia composizione offline](evidence/eth06/resume-v2/web-image.json) conserva i nove file storage e cambia soltanto la libreria web. Il ritorno usa l'immagine originale verificata. La prova non misura risparmio CPU sul NAS. I sensori restano separati e subordinati a continuità del PIC, freschezza dei dati e ripiego sicuro.
 
 La [prova di recupero in QEMU ARM926](evidence/eth06/resume-v2/web-rescue.json) ha eseguito i due percorsi e08 → web → e08 e web → e08 → web su supporti virtuali distinti. Sei avvii di soccorso senza rete, quattro riletture di p1, contenuto di p2 e GPT invariati, digest integrale del disco ripristinato in entrambi i versi. Due chiavi errate e quattro tentativi con p2 montata sono stati respinti. SWUpdate prepara su una copia separata. Il soccorso riceve il pacchetto già predisposto sul disco di prova. Rimangono da verificare la continuità sullo stesso supporto e l'avvio dei servizi della variante.

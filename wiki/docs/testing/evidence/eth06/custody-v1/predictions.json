@@ -1,0 +1,245 @@
+{
+  "alpha_one_sided": 0.05,
+  "app_v2_decision": "aa_unstable_or_incomparable",
+  "direct_effect_hypothesis_ns_per_get": 105065447,
+  "frozen_utc": "2026-12-21T23:14:45+00:00",
+  "historical_local_median_ms": 1970,
+  "historical_local_pair_deltas_ms": [
+    -40,
+    20,
+    10,
+    -10,
+    90,
+    -30
+  ],
+  "inputs_sha256": {
+    "a_code": "df16b5fc2e59b32943138aac5168e885e4ccf4c48c362253f3646022530dfbc4",
+    "a_design": "49fcf162c4ee44590bae266a2dbc28eac4ae814a6b60a30898ddbbd3c13cb3e9",
+    "b_cumulative": "5ac2709a5c8cecc43b4f9bdfefee049fbd8fec8cbcf7c658ea8b4677072c2119",
+    "b_independent": "1affbae3d7f695bdc3bd7760061d4b9dc1baf3710b3ec56cf1fc6cf7a8c79d72"
+  },
+  "operational_margin_selected": null,
+  "operational_scenarios_ms_per_get": [
+    19.7,
+    39.4,
+    59.1,
+    98.5
+  ],
+  "physical_authorized": false,
+  "projected_custody": [
+    {
+      "N": 1,
+      "data_MiB": 49,
+      "max_ns": 24108788821,
+      "median_ns": 20103209823.0,
+      "min_ns": 20096408684,
+      "n_above_old_25s": 0,
+      "n_above_old_30s": 0,
+      "scope": "historical linear projection per arm only"
+    },
+    {
+      "N": 5,
+      "data_MiB": 245,
+      "max_ns": 43572902138,
+      "median_ns": 38322333306.0,
+      "min_ns": 37168091876,
+      "n_above_old_25s": 12,
+      "n_above_old_30s": 12,
+      "scope": "historical linear projection per arm only"
+    },
+    {
+      "N": 10,
+      "data_MiB": 490,
+      "max_ns": 67903195048,
+      "median_ns": 61099049793.5,
+      "min_ns": 58503169996,
+      "n_above_old_25s": 12,
+      "n_above_old_30s": 12,
+      "scope": "historical linear projection per arm only"
+    },
+    {
+      "N": 20,
+      "data_MiB": 980,
+      "max_ns": 116563780868,
+      "median_ns": 106652482768.5,
+      "min_ns": 101173326236,
+      "n_above_old_25s": 12,
+      "n_above_old_30s": 12,
+      "scope": "historical linear projection per arm only"
+    }
+  ],
+  "proposed_gets_per_arm": 10,
+  "proposed_pairs": 6,
+  "quantum_ns": 10000000,
+  "schema": "sys01-worker-predictions-v1",
+  "scope": "Synthetic sensitivity estimates conditioned on six historical A/A pairs. No fit and no predictions of physical inter-GET correlation, service costs, or abstention under a disconnected guard.",
+  "sim_trials_per_point": 4096,
+  "simulated_rejections_by_effect_ms_per_get": {
+    "6x1/run1": {
+      "0": 150,
+      "10": 455,
+      "100": 4096,
+      "20": 1076,
+      "40": 2410,
+      "60": 3245,
+      "80": 3892
+    },
+    "6x10/run1": {
+      "0": 198,
+      "10": 732,
+      "100": 4096,
+      "20": 1745,
+      "40": 3560,
+      "60": 4065,
+      "80": 4094
+    },
+    "6x10/run10": {
+      "0": 150,
+      "10": 318,
+      "100": 2719,
+      "20": 455,
+      "40": 1076,
+      "60": 1829,
+      "80": 2410
+    },
+    "6x10/run5": {
+      "0": 153,
+      "10": 326,
+      "100": 3748,
+      "20": 635,
+      "40": 1468,
+      "60": 2454,
+      "80": 3256
+    },
+    "6x20/run1": {
+      "0": 200,
+      "10": 2688,
+      "100": 4096,
+      "20": 4021,
+      "40": 4096,
+      "60": 4096,
+      "80": 4096
+    },
+    "6x20/run20": {
+      "0": 150,
+      "10": 455,
+      "100": 4096,
+      "20": 1076,
+      "40": 2410,
+      "60": 3245,
+      "80": 3892
+    },
+    "6x20/run5": {
+      "0": 169,
+      "10": 905,
+      "100": 4096,
+      "20": 2265,
+      "40": 3937,
+      "60": 4095,
+      "80": 4096
+    },
+    "6x5/run1": {
+      "0": 175,
+      "10": 1023,
+      "100": 4096,
+      "20": 2582,
+      "40": 4027,
+      "60": 4096,
+      "80": 4096
+    },
+    "6x5/run5": {
+      "0": 150,
+      "10": 455,
+      "100": 4096,
+      "20": 1076,
+      "40": 2410,
+      "60": 3245,
+      "80": 3892
+    },
+    "8x1/run1": {
+      "0": 114,
+      "10": 475,
+      "100": 4096,
+      "20": 1198,
+      "40": 2629,
+      "60": 3848,
+      "80": 4085
+    },
+    "8x10/run1": {
+      "0": 174,
+      "10": 852,
+      "100": 4096,
+      "20": 2148,
+      "40": 3922,
+      "60": 4096,
+      "80": 4096
+    },
+    "8x10/run10": {
+      "0": 114,
+      "10": 279,
+      "100": 3258,
+      "20": 475,
+      "40": 1198,
+      "60": 1952,
+      "80": 2629
+    },
+    "8x10/run5": {
+      "0": 156,
+      "10": 348,
+      "100": 4029,
+      "20": 661,
+      "40": 1772,
+      "60": 2950,
+      "80": 3737
+    },
+    "8x20/run1": {
+      "0": 170,
+      "10": 3204,
+      "100": 4096,
+      "20": 4093,
+      "40": 4096,
+      "60": 4096,
+      "80": 4096
+    },
+    "8x20/run20": {
+      "0": 114,
+      "10": 475,
+      "100": 4096,
+      "20": 1198,
+      "40": 2629,
+      "60": 3848,
+      "80": 4085
+    },
+    "8x20/run5": {
+      "0": 154,
+      "10": 1106,
+      "100": 4096,
+      "20": 2817,
+      "40": 4075,
+      "60": 4096,
+      "80": 4096
+    },
+    "8x5/run1": {
+      "0": 166,
+      "10": 1335,
+      "100": 4096,
+      "20": 3145,
+      "40": 4092,
+      "60": 4096,
+      "80": 4096
+    },
+    "8x5/run5": {
+      "0": 114,
+      "10": 475,
+      "100": 4096,
+      "20": 1198,
+      "40": 2629,
+      "60": 3848,
+      "80": 4085
+    }
+  },
+  "treatment_order": [
+    "stock/direct",
+    "socket conditional on sensitivity and functional proof"
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "profile": "synthetic-control",
+  "results": {
+    "absolute": {
+      "active_ns": 383002000,
+      "cleanup_ns": 2018000,
+      "confirmed": 1,
+      "frames": 12,
+      "observer_cpu_ns": 4850459,
+      "result": "session_timeout"
+    },
+    "disconnect": {
+      "active_ns": 65571000,
+      "cleanup_ns": 1318000,
+      "confirmed": 1,
+      "frames": 11,
+      "observer_cpu_ns": 4341124,
+      "result": "channel_eof"
+    },
+    "duplicate": {
+      "active_ns": 418000,
+      "cleanup_ns": 3071000,
+      "confirmed": 0,
+      "frames": 2,
+      "observer_cpu_ns": 411584,
+      "result": "protocol_error"
+    },
+    "early_confirm": {
+      "active_ns": 288000,
+      "cleanup_ns": 3286000,
+      "confirmed": 0,
+      "frames": 1,
+      "observer_cpu_ns": 286375,
+      "result": "protocol_error"
+    },
+    "intermittent": {
+      "active_ns": 573243000,
+      "cleanup_ns": 10382000,
+      "confirmed": 1,
+      "frames": 13,
+      "observer_cpu_ns": 5613751,
+      "result": "get_timeout"
+    },
+    "late_frame": {
+      "active_ns": 65545000,
+      "cleanup_ns": 1348000,
+      "confirmed": 1,
+      "frames": 10,
+      "observer_cpu_ns": 3356291,
+      "result": "protocol_error"
+    },
+    "no_finish": {
+      "active_ns": 66407000,
+      "cleanup_ns": 10419000,
+      "confirmed": 1,
+      "frames": 9,
+      "observer_cpu_ns": 3605874,
+      "result": "channel_eof"
+    },
+    "partial": {
+      "active_ns": 342000,
+      "cleanup_ns": 5289000,
+      "confirmed": 0,
+      "frames": 1,
+      "observer_cpu_ns": 340625,
+      "result": "partial_frame"
+    },
+    "pass1": {
+      "active_ns": 136685000,
+      "cleanup_ns": 4738000,
+      "confirmed": 1,
+      "frames": 10,
+      "observer_cpu_ns": 6256249,
+      "result": "complete"
+    },
+    "pass10": {
+      "active_ns": 1392437000,
+      "cleanup_ns": 1482000,
+      "confirmed": 10,
+      "frames": 91,
+      "observer_cpu_ns": 32106374,
+      "result": "complete"
+    },
+    "pass20": {
+      "active_ns": 2794112000,
+      "cleanup_ns": 1367000,
+      "confirmed": 20,
+      "frames": 181,
+      "observer_cpu_ns": 66088172,
+      "result": "complete"
+    },
+    "pass5": {
+      "active_ns": 699038000,
+      "cleanup_ns": 1710000,
+      "confirmed": 5,
+      "frames": 46,
+      "observer_cpu_ns": 16484208,
+      "result": "complete"
+    },
+    "stall": {
+      "active_ns": 422936000,
+      "cleanup_ns": 1494000,
+      "confirmed": 1,
+      "frames": 11,
+      "observer_cpu_ns": 3581540,
+      "result": "idle_timeout"
+    },
+    "unconfirmed": {
+      "active_ns": 494030000,
+      "cleanup_ns": 10363000,
+      "confirmed": 1,
+      "frames": 17,
+      "observer_cpu_ns": 6579583,
+      "result": "confirmation_missing"
+    }
+  }
+}
