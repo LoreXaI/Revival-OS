@@ -20,7 +20,9 @@ A ogni lotto chiuso si aggiorna la riga interessata con esito, fonte e prossimo 
 
 ## Prossime decisioni
 
-La [fotografia della revisione 4](evidence/eth06/scope-v1/coverage.json) distingue 38 obiettivi. Tre sono coperti nel perimetro misurato (F1.1, F1.3, F3.1), uno ha un esito negativo documentato (F2.SEG), 19 sono in corso, 12 in attesa e tre bloccati (F3.6, F3.8b, F4.1). F3.1 riutilizza le prove F1. Questi conteggi riguardano obiettivi, non campioni indipendenti. [Provenienza](evidence/eth06/scope-v1/manifest.json) · [Impronte](evidence/eth06/scope-v1/SHA256SUMS.txt)
+La [revisione 6](evidence/eth06/scope-v2/coverage.json) copre 38 obiettivi e 74 riferimenti verificati. Tre obiettivi sono coperti nel perimetro misurato (F1.1, F1.3, F3.1), uno ha un esito negativo documentato (F2.SEG), 16 sono in corso, 12 in attesa e sei bloccati (F3.2b, F3.3, F3.6, F3.8b, F3.9 e F4.1). F3.1 riutilizza le prove F1. Rispetto alla revisione 4 sono emersi tre impedimenti per il controllo HTTPS, l'isolamento delle letture NFS e lo stato dei dischi. [Provenienza](evidence/eth06/scope-v2/manifest.json) · [Impronte](evidence/eth06/scope-v2/SHA256SUMS.txt)
+
+Storico della revisione 4 · [Stati](evidence/eth06/scope-v1/coverage.json) · [Provenienza](evidence/eth06/scope-v1/manifest.json) · [Impronte](evidence/eth06/scope-v1/SHA256SUMS.txt)
 
 1. **Samba e servizi.** Isolare il costo dei processi brevi e delle guardie in finestre di quiete e di trasferimento con ordine invertito. Avviare il confronto fra patch solo dopo sei coppie stock ripetibili. In parallelo preparare le letture NFS, HTTP e HTTPS su dati sintetici, distinguendo RAM, cache dei file e attività dei dischi.
 2. **Driver e simulatore.** Qualificare ETH-T0 offline prima di un turno fisico. Su GE0 confrontare uno e due flussi sia a parità di banda per socket sia a parità di banda totale. In QK-TCP variare solo la finestra annunciata e verificare se si sposta il taglio a 65.535 B. Riservare nuovi dati alla verifica dei costi CPU e IRQ.
@@ -63,8 +65,8 @@ B1 e B2 qualificano i percorsi disponibili. B3 segue integrità, salute, manuten
 | ID | Percorso | Stato e prova | Prossimo riscontro |
 |---|---|---|---|
 | F3.1 | TCP sintetico | Riferimenti a uno e due flussi acquisiti in F1. | Riutilizzare le stesse finestre per confrontare i protocolli a pari domanda. |
-| F3.2a | HTTP | Listener web rilevato, trasporto e metodi da attestare. | GET e PUT se disponibili, isolando solo dati sintetici. |
-| F3.2b | HTTPS | TLS e metodi da attestare. | GET e PUT se disponibili. Registrare TLS e cifrario effettivi, incluso ChaCha20 dove supportato. |
+| F3.2a | HTTP | Nessun listener in chiaro attestato nel profilo osservato. | GET e PUT se disponibili, isolando solo dati sintetici. |
+| F3.2b | HTTPS | Configurazione TLS e mTLS rilevata. Il controllo delle prove RAM non copre il GET statico su p1. Nessuna negoziazione eseguita. | GET e PUT se disponibili. Registrare TLS e cifrario effettivi, incluso ChaCha20 dove supportato. |
 | F3.3 | NFS | Servizio in lettura e scrittura. Mount NFSv3 TCP sotto autofs identificato. Piano sintetico pronto offline. Prova sospesa per standby e isolamento incompleto fra servizi con identità condivisa. | Lettura e scrittura isolate, ritmo controllato e libero, poi concorrenza. |
 | F3.4 | SMB cifrato | GET diagnostico disponibile. | GET e PUT, firma, provider e continuità del socket. Separare diagnosi e prestazione a sonde spente. |
 | F3.5 | SMB senza cifratura | Condizionato all'isolamento. | Solo dati sintetici e listener separato consentito. Conservare la protezione del servizio ordinario. |
@@ -72,7 +74,7 @@ B1 e B2 qualificano i percorsi disponibili. B3 segue integrità, salute, manuten
 | F3.7 | DLNA | Demone atteso assente nel profilo osservato. | Riproduzione, pause e interazione con copie verificate. |
 | F3.8a | rTorrent | [Precedenti di recheck e hashing](performance.md). | Peer locali controllati, distinguere connessioni, trasferimenti, hash e recheck. |
 | F3.8b | aMule | Bloccato. Demone assente nel profilo osservato. | Peer locali controllati, misurare hashing, trasferimenti e impatto sugli altri servizi. |
-| F3.9 | Storage | Prime misure TCP e SMB in RAM. Due file sintetici da 96 MiB verificati offline. | Confrontare RAM e RAID1 inattivo con settori MD e membri, distinguendo accettazione, persistenza e drenaggio. |
+| F3.9 | Storage | Prime misure TCP e SMB in RAM. Due file sintetici da 96 MiB verificati offline. Dischi in standby e attributi SMART correnti assenti. Nessuna creazione su RAID1. | Confrontare RAM e RAID1 inattivo con settori MD e membri, distinguendo accettazione, persistenza e drenaggio. |
 | F3.10 | Manutenzione | Aperto. | Ripetere solo i casi discriminanti durante un check sano programmato o concordato. Niente ricostruzioni forzate. |
 
 ### Decisioni separate per Samba
