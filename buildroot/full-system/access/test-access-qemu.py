@@ -123,7 +123,14 @@ def test(args, work):
             change("create", "alice", state()["revision"], permission="read", password=keys["original"], identity="linux")
             row = next(user for user in state()["users"] if user["name"] == "alice")
             assert row == {"name": "alice", "uid": 3001, "gid": 65534, "linked": True,
-                           "syncing": False, "permission": "read"}, row
+                           "syncing": False, "permission": "read", "primary_permission": "read"}, row
+            # A concurrent publication writer must not make a linked grant appear current.
+            locked = shell(guest, "(exec 7</run/revival-accounts/publish.lock; flock -x -n 7 && "
+                           "/usr/sbin/revival-access get)")
+            snapshot = json.loads(next(line for line in locked.splitlines() if line.startswith("{")))
+            pending = next(user for user in snapshot["users"] if user["name"] == "alice")
+            assert pending == {**row, "primary_permission": "unavailable"}, pending
+            assert next(user for user in state()["users"] if user["name"] == "alice") == row
             shell(guest, "test \"$(grep -c '^alice:' /etc/passwd)\" = 1 && id -u alice | grep -qx 3001")
             authorization("alice", keys["original"])
             smb("alice", "get probe /run/linked-proof")
@@ -163,7 +170,7 @@ def test(args, work):
             assert accounts("account-password", name="alice", password=keys["interrupted"], code=4)["error"] == "linked_password_unconfirmed"
             shell(guest, "test -f /run/native-commit-refused")
             row = next(user for user in state()["users"] if user["name"] == "alice")
-            assert row["permission"] == "write" and row["syncing"]
+            assert row["permission"] == "write" and row["syncing"] and row["primary_permission"] == "unavailable"
             linux_auth("alice", keys["rotated"])
             smb("alice", "ls", succeeds=False)
             authorization("alice", keys["interrupted"])
@@ -290,7 +297,14 @@ def test(args, work):
             assert save(shared, primary_encryption="required")["legacy"]["encryption"] == "required"
             print("PASS required and optional SMB3 encryption on separate shares, signing, matching payloads and legacy state")
             change("permission", "gloria", state()["revision"], permission="groups")
-            assert any(row["name"] == "gloria" and row["permission"] == "groups" for row in state()["users"])
+            def check_primary(gloria, hugo):
+                current = state()
+                rows = {row["name"]: row for row in current["users"]}
+                for name, saved, mode in (("gloria", "groups", gloria), ("hugo", "read", hugo)):
+                    expected = "read" if mode == "write" and not current["writable"] else mode
+                    assert rows[name]["permission"] == saved and rows[name]["primary_permission"] == expected, rows[name]
+
+            check_primary("none", "read")
             smb("gloria", "ls", succeeds=False)
             smb("gloria", "get secret /run/group-only", share="Work")
             smb("hugo", "get Team/secret /run/full-access")
@@ -303,8 +317,10 @@ def test(args, work):
             nested = {"name": "Album", "directory": f"Team/{album}", "groups": [rules[1]]}
             assert policy()["primary_groups"] is None
             assert save(shared, primary_groups=[])["primary_groups"] == []
+            check_primary("none", "none")
             smb("hugo", "ls", succeeds=False)
             assert save([*shared, nested], primary_groups=primary_rules)["primary_groups"] == primary_rules
+            check_primary("write", "none")
             assert format_required() == 2
             shell(guest, "mkdir -p -m 0700 /var/lib/revival-state/system-update && "
                   "touch /var/lib/revival-state/system-update/request")
@@ -321,6 +337,7 @@ def test(args, work):
                 assert [row["name"] for row in page["entries"]] == ["photo"], page
             assert save([*shared, {**nested, "directory": f"FakeTeam/{album}"}], code=3)["error"] == "samba_share_directories_unavailable"
             assert save(shared, primary_groups=None)["primary_groups"] is None
+            check_primary("none", "read")
             assert format_required() == 1
             print("PASS authority of groups on data, per-account grants replaced, nested SMB and Files scope, symlink rejected")
             change("permission", "gloria", state()["revision"], permission="read")

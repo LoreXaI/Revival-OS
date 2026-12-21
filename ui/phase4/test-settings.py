@@ -99,6 +99,8 @@ class Fixture(BaseHTTPRequestHandler):
     calls = []
     access = {"revision": "a" * 64, "share": "dati", "writable": True, "users": []}
     access_restart_failure = False
+    access_replies = []
+    account_writes = 0
     accounts = {"schema": 1, "revision": "0" * 64, "initialized": True, "published": True,
                 "users": [{"name": "admin", "uid": 3000, "gid": 65534, "password_configured": True}],
                 "groups": [{"name": "revival-admin", "gid": 3100, "members": ["admin"]}]}
@@ -211,6 +213,8 @@ class Fixture(BaseHTTPRequestHandler):
         elif request.path == "/api/accounts":
             self.write(200 if self.accounts_authorized else 401, self.accounts if self.accounts_authorized else {})
         elif request.path == "/api/access":
+            if self.access_replies:
+                return self.write(*self.access_replies.pop(0))
             self.write(200, self.access)
         elif request.path == "/api/files":
             self.write(200, [])
@@ -487,6 +491,7 @@ class Fixture(BaseHTTPRequestHandler):
                 account["enabled"] = account["uid"] in body["accounts"]
             return self.write(200, state)
         if request.path == "/api/accounts":
+            Fixture.account_writes += 1
             return self.change_accounts(action, body)
         if request.path == "/api/access":
             return self.change_access(action, body)
@@ -993,6 +998,80 @@ def eventually(check, timeout=7):
             return
         time.sleep(0.05)
     raise AssertionError("browser control timed out")
+
+
+def exercise_primary_permission(run):
+    """Linux users report the primary Samba grant, separately from saved rules and service state."""
+    original = Fixture.access
+    alice = Fixture.accounts["users"][-1]
+    assert alice["name"] == "alice"
+    assert run("""
+        const panel = document.querySelector('#accounts');
+        return panel.querySelector('a[href="#services"]') &&
+          panel.querySelector('a[href="#share-permissions"]').getClientRects().length > 0 &&
+          panel.textContent.includes('solo la condivisione principale');
+    """)
+
+    def check(expected, *, groups=True, writable=True, **updates):
+        row = dict(original["users"][0], syncing=False, **updates)
+        Fixture.access = dict(original, primary_by_group=groups, writable=writable, users=[row])
+        run("document.querySelector('#accounts-reload').click()")
+        eventually(lambda: run("return !document.querySelector('#accounts-reload').disabled"))
+        actual = run("""
+            const cell = document.querySelector('#accounts-user-alice').closest('tr')
+              .querySelector('[data-label="Concessione Samba"]');
+            return [cell.querySelector('a[href="#access"]').textContent, cell.querySelector('small').textContent,
+              document.querySelector('#accounts-volume').hidden];
+        """)
+        assert actual == [expected, original["share"], writable], actual
+
+    try:
+        # Identical local memberships. Only the server knows the group's grant on this share.
+        check("Lettura e scrittura", primary_permission="write")
+        check("Sola lettura", primary_permission="read", permission="write")
+        check("Nessun permesso", primary_permission="none", permission="read")
+        check("Sola lettura", primary_permission="read", writable=False)
+        temporary = "Permesso temporaneamente non disponibile"
+        reads = Fixture.calls.count("/api/access")
+        check(temporary, groups=False, primary_permission="unavailable", permission="write")
+        assert Fixture.calls.count("/api/access") - reads == 3
+        assert run("return document.querySelector('#accounts-users').textContent.includes("
+                   "'Regola individuale salvata · Lettura e scrittura')")
+        check("Permesso non disponibile", primary_permission="unexpected", permission="read")
+        check("Non collegato", linked=False, primary_permission="write")
+        check("Permesso non disponibile", uid=3002, primary_permission="write")
+        alice["password_configured"] = False
+        check("Password bloccata", primary_permission="unavailable")
+        alice["password_configured"] = True
+        # Legacy replies omit primary_permission.
+        check("Ereditato dai gruppi", permission="write")
+        check("Nessun permesso", groups=False, permission="groups")
+        check("Lettura e scrittura", groups=False, permission="write")
+        check("Sola lettura", groups=False, permission="write", writable=False)
+        unavailable = Fixture.access
+        unavailable["users"][0]["primary_permission"] = "unavailable"
+        granted = dict(unavailable["users"][0], primary_permission="write")
+        Fixture.access = dict(unavailable, writable=True, users=[granted])
+        writes = Fixture.account_writes
+        cell = "document.querySelector('#accounts-user-alice').closest('tr').cells[3]"
+        Fixture.access_replies = [(503, {}), (200, unavailable)]
+        run("document.querySelector('#accounts-reload').click()")
+        assert run(f"return {cell}.textContent") == temporary
+        eventually(lambda: run(f"return {cell}.querySelector('a')?.textContent") == temporary)
+        eventually(lambda: run(f"return {cell}.querySelector('a')?.textContent") == "Lettura e scrittura")
+        assert Fixture.account_writes == writes
+        Fixture.access_replies = [(200, unavailable)]
+        run("document.querySelector('#accounts-reload').click()")
+        eventually(lambda: run(f"return {cell}.querySelector('a')?.textContent") == temporary)
+        reads = Fixture.calls.count("/api/access")
+        run("location.hash = 'services'")
+        eventually(lambda: run("return document.querySelector('#accounts').hidden"))
+        time.sleep(0.6)
+        assert Fixture.calls.count("/api/access") == reads
+        assert not run("return document.querySelector('#accounts-users').textContent")
+    finally:
+        alice["password_configured"] = True
+        Fixture.access = original
 
 
 def exercise_apps(run, screenshot, screenshots):
@@ -2415,7 +2494,13 @@ def exercise(driver, browser_url, screenshots=None):
         account_submit()
         account_button("Modifica membri · media")
         run("document.querySelector('#accounts-member-list input[value=alice]').click()")
-        account_submit()
+        writes = Fixture.account_writes
+        Fixture.access_replies = [(503, {})]
+        assert run("document.querySelector('#accounts-editor').requestSubmit(); "
+                   "return document.querySelector('#accounts-user-alice').closest('tr').cells[3].textContent") == (
+            "Permesso temporaneamente non disponibile")
+        account_saved()
+        assert Fixture.account_writes == writes + 1
         assert Fixture.accounts["groups"][1]["members"] == ["alice"]
         account_button("Modifica membri · revival-admin")
         assert run("return document.querySelector('#accounts-member-list input[value=admin]').disabled")
@@ -2543,6 +2628,7 @@ def exercise(driver, browser_url, screenshots=None):
         eventually(lambda: run("return [...document.querySelectorAll('#accounts-users tr')].some(row => "
                                "row.textContent.includes('alice') && row.textContent.includes('Sospeso') && "
                                "row.textContent.includes('media-privata'))"))
+        exercise_primary_permission(run)
         Fixture.accounts["users"].pop()
         run("location.hash = 'network-view/address'")
         eventually(lambda: run("return document.querySelector('#network-form')?.hidden === false"))

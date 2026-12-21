@@ -993,7 +993,11 @@
             <div class="view-toolbar">
               <div>
                 <h2 id="accounts-users-heading">Utenti Linux</h2>
-                <p class="field-hint">Ruoli, password e accesso alla condivisione Samba.</p>
+                <p class="field-hint">Le concessioni Samba riguardano solo la condivisione principale.
+                  <span id="accounts-volume" hidden>Scrittura sul volume non disponibile.</span>
+                  Verifica lo <a href="#services">stato dei servizi</a><span id="accounts-publications" hidden>
+                  e le altre pubblicazioni in <a href="#share-permissions">Permessi per cartella</a></span>.
+                </p>
               </div>
               <button id="accounts-new-user" type="button" class="button primary" disabled><span class="identity-add-icon" aria-hidden="true"></span>Aggiungi utente</button>
             </div>
@@ -1013,9 +1017,13 @@
             <summary><h2>Accessi ai servizi e permessi Linux</h2></summary>
             <dl>
               <div><dt>Pannello web</dt><dd>Il gruppo <code>revival-admin</code> assegna il ruolo amministratore. Il login con password richiede una credenziale attiva e il relativo profilo web abilitato.</dd></div>
-              <div><dt>Samba</dt><dd>Collega un’identità e assegna il permesso da <a href="#access">Utenti Samba</a>. La configurazione della cartella è in <a href="#settings/samba">Impostazioni Samba</a>.</dd></div>
+              <div><dt>Samba</dt><dd>Collega l’utente in <a href="#access">Utenti Samba</a>.
+                Ogni condivisione ha i propri permessi. La stessa cartella può essere raggiungibile anche da un’altra condivisione con permessi diversi.
+                Nelle condivisioni gestite Samba accede ai file come <code>revival</code>.
+                Per la cartella principale consulta <a href="#settings/samba">Impostazioni Samba</a>.</dd></div>
               <div><dt>Accesso remoto</dt><dd>Consulta <a href="#services/remote">SSH e accesso remoto</a> per i criteri di accesso del servizio.</dd></div>
-              <div><dt>NFS</dt><dd>Gli <a href="#settings/nfs">export NFS</a> autorizzano i client. Il filesystem verifica UID e GID numerici.</dd></div>
+              <div><dt>NFS</dt><dd>L’<a href="#settings/nfs">export NFS</a> autorizza il computer in base al suo indirizzo IPv4.
+                NFS accede ai file come <code>revival</code>, indipendentemente dai permessi Samba dell’utente.</dd></div>
               <div><dt>Filesystem</dt><dd>Valgono proprietario, gruppo e modalità POSIX. La disponibilità delle ACL estese dipende dal filesystem e dal profilo kernel.</dd></div>
             </dl>
           </details>
@@ -1083,7 +1091,7 @@
             <div class="view-toolbar">
               <div>
                 <h2 id="access-list-heading">Accessi alla condivisione</h2>
-                <p id="access-primary-individual" class="field-hint">Qui imposti l’accesso alla condivisione principale. Con Solo condivisioni di gruppo, l’utente accede alle cartelle assegnate ai suoi gruppi.</p>
+                <p id="access-primary-individual" class="field-hint">Qui modifichi la regola individuale. Solo condivisioni di gruppo esclude l’accesso individuale alla principale. Per la concessione degli utenti collegati consulta <a href="#accounts">Utenti Linux</a>.</p>
                 <p id="access-primary-groups" class="field-hint" hidden>Gli utenti accedono con le proprie credenziali. Le autorizzazioni si assegnano ai gruppi in <a href="#share-permissions">Permessi per cartella</a>.</p>
               </div>
             </div>

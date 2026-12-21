@@ -13,6 +13,8 @@
   const reload = panel.querySelector("#accounts-reload");
   const message = panel.querySelector("#accounts-message");
   const status = panel.querySelector("#accounts-status");
+  const volume = panel.querySelector("#accounts-volume");
+  panel.querySelector("#accounts-publications").hidden = document.body.dataset.dashboardListener !== "lan";
   const login = panel.querySelector("#accounts-login");
   const users = panel.querySelector("#accounts-users");
   const groups = panel.querySelector("#accounts-groups");
@@ -23,6 +25,8 @@
   const adminGroup = "revival-admin";
   let state = null;
   let samba = null;
+  const temporary = "Permesso temporaneamente non disponibile";
+  let generation = 0;
   let busy = false;
   let operation = null;
   let opener;
@@ -126,7 +130,28 @@
     return doc;
   }
 
+  function primaryLabel(user, grant) {
+    if (!grant) return "Non collegato";
+    if (grant.syncing) return "Sospeso";
+    if (!user.password_configured) return "Password bloccata";
+    const unknown = "Permesso non disponibile";
+    if (!state.published || (grant.uid !== undefined && grant.uid !== user.uid)) return unknown;
+
+    let permission = grant.primary_permission;
+    if (permission === "unavailable") return temporary;
+    if (permission === undefined) {
+      // Older reports include the saved rule only. Group membership alone says nothing about a grant.
+      if (samba.primary_by_group) return "Ereditato dai gruppi";
+      permission = grant.permission === "groups" ? "none" : grant.permission;
+    }
+    if (permission === "none") return "Nessun permesso";
+    if (permission === "write" && samba.writable) return "Lettura e scrittura";
+    if (permission === "read" || permission === "write") return "Sola lettura";
+    return unknown;
+  }
+
   function render() {
+    volume.hidden = !state || !samba || samba.writable;
     if (!state) {
       status.textContent = "";
       users.replaceChildren();
@@ -159,15 +184,20 @@
         const groupList = state.groups.filter(group => group.members.includes(user.name)).map(group => group.name);
         const memberships = node("td", groupList.length ? groupList.join(", ") : "Nessun gruppo gestito");
         const smb = node("td");
+        smb.dataset.sambaGrant = "";
         if (samba) {
           const grant = samba.users.find(row => row?.linked === true && row.name === user.name);
-          const policy = !grant ? "Nessun accesso" : grant.syncing ? "Sospeso" :
-            grant.permission === "write" && samba.writable ? "Lettura e scrittura" : "Sola lettura";
-          const link = node("a", policy);
+          const link = node("a", primaryLabel(user, grant));
           link.href = "#access";
           smb.append(link, node("small", samba.share, "field-hint"));
+          if (grant && (grant.uid === undefined || grant.uid === user.uid) &&
+              (grant.permission === "write" || grant.permission === "read")) {
+            const saved = grant.permission === "write" ? "Lettura e scrittura" : "Sola lettura";
+            const inactive = samba.primary_by_group ? " (inattiva)" : "";
+            smb.append(node("small", `Regola individuale salvata${inactive} · ${saved}`, "field-hint"));
+          }
         } else {
-          smb.textContent = "Stato Samba non disponibile";
+          smb.textContent = temporary;
         }
         const controls = node("td");
         const remove = action("Rimuovi utente", user.name, button => openEditor(button, "account-remove", user.name), lastAdmin(user));
@@ -183,7 +213,7 @@
         return row;
       });
       users.replaceChildren(userRows.length
-        ? table(["Utente", "Password", "Gruppi", "Samba", "Azioni"], userRows, "accounts-users-heading")
+        ? table(["Utente", "Password", "Gruppi", "Concessione Samba", "Azioni"], userRows, "accounts-users-heading")
         : node("p", "Aggiungi un utente per assegnare una password o un gruppo.", "identity-empty"));
       const groupRows = state.groups.map(group => {
         const row = node("tr");
@@ -267,30 +297,82 @@
   }
 
   async function request(kind, body, returnTo) {
-    if (busy) return;
+    if (busy || panel.hidden || !window.revivalDashboard.canRead()) return;
+    const current = ++generation;
     busy = true;
+    samba = null;
+    volume.hidden = true;
+    for (const cell of users.querySelectorAll("[data-samba-grant]")) cell.textContent = temporary;
     updateControls();
     login.hidden = true;
     message.textContent = kind ? "Salvataggio in corso…" : "Lettura in corso…";
     try {
-      const result = await window.revivalDashboard.request("/api/accounts" + (kind ? "?action=" + kind : ""), body);
-      state = validate(result);
-      const shares = panel.hidden || !window.revivalDashboard.canRead() ? null
-        : await window.revivalDashboard.request("/api/access").catch(() => null);
-      samba = typeof shares?.share === "string" && typeof shares.writable === "boolean" && Array.isArray(shares.users)
-        ? shares : null;
+      // Only GETs are retried. Re-read both snapshots after concurrent publication.
+      if (kind) {
+        const updated = await window.revivalDashboard.request("/api/accounts?action=" + kind, body);
+        if (current !== generation) return;
+        state = validate(updated);
+      }
+      const delays = [0, 400, 1200];
+      for (const delay of delays) {
+        if (delay) await new Promise(resolve => setTimeout(resolve, delay));
+        if (current !== generation) return;
+        if (!window.revivalDashboard.canRead()) {
+          state = samba = null;
+          return;
+        }
+        if (!kind || delay) {
+          let result;
+          try {
+            result = await window.revivalDashboard.request("/api/accounts");
+          } catch (error) {
+            if (current !== generation) return;
+            if (error.status !== 503) throw error;
+            if (delay === delays.at(-1)) throw new Error(temporary);
+            samba = null;
+            render();
+            message.textContent = temporary;
+            continue;
+          }
+          if (current !== generation) return;
+          state = validate(result);
+          samba = null;
+          render();
+        }
+        let shares;
+        try {
+          shares = await window.revivalDashboard.request("/api/access");
+        } catch (error) {
+          if (error.status === 401 || error.status === 403) throw error;
+          if (error.status !== 503) break;
+        }
+        if (current !== generation) return;
+        if (typeof shares?.share === "string" && typeof shares.writable === "boolean" && Array.isArray(shares.users)) {
+          samba = shares;
+          const unsettled = state.users.some(user => {
+            const grant = samba.users.find(row => row?.linked === true && row.name === user.name);
+            return primaryLabel(user, grant) === temporary;
+          });
+          if (!unsettled) break;
+          render();
+        }
+        message.textContent = temporary;
+      }
+      if (current !== generation) return;
       message.textContent = kind ? "Aggiornamento salvato. L'accesso con password può richiedere un nuovo login." : "";
     } catch (error) {
-      state = null;
+      if (current !== generation) return;
+      state = samba = null;
       login.hidden = error.status !== 401;
       message.textContent = error.status === 401
         ? "La sessione è terminata. Accedi di nuovo e rileggi le identità."
         : errors[error.message] ?? (kind ? `${error.message} Rileggi prima di riprovare.` : error.message);
     } finally {
+      if (current !== generation) return;
       const focus = document.activeElement;
       busy = false;
       render();
-      if (returnTo && !panel.hidden && (focus === document.body || focus.id === returnTo)) {
+      if (returnTo && !panel.hidden && (focus === document.body || dialog.contains(focus) || focus.id === returnTo)) {
         const fallback = kind.startsWith("group") ? newGroup : newUser;
         const target = document.getElementById(returnTo) ?? fallback;
         (target.disabled ? reload : target).focus();
@@ -334,8 +416,21 @@
   });
   name.addEventListener("input", () => name.setCustomValidity(""));
   password.addEventListener("input", () => password.setCustomValidity(""));
+  document.addEventListener("revival-session-ready", () => {
+    if (!panel.hidden && !busy && !state && login.hidden) request();
+  });
   document.addEventListener("revival-view", ({detail}) => {
     if (detail.view === "accounts" && detail.administrator) request();
-    else if (dialog.open) dialog.close();
+    else {
+      ++generation;
+      busy = false;
+      state = samba = operation = opener = null;
+      if (dialog.open) dialog.close();
+      editor.reset();
+      members.replaceChildren();
+      title.textContent = description.textContent = message.textContent = "";
+      login.hidden = true;
+      render();
+    }
   });
 })();

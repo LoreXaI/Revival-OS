@@ -555,13 +555,19 @@ static json_t *read_shares(const struct state *state)
     return record;
 }
 
-static int verified_publication(void)
+static int shared_publication_lock(void)
 {
     int directory = publication_dir(false);
     if (directory < 0)
         return -1;
     int lock = publication_lock(directory, false);
     close(directory);
+    return lock;
+}
+
+static int verified_publication(void)
+{
+    int lock = shared_publication_lock();
     char *const args[] = {ACCOUNTS, "--published", NULL};
     if (lock >= 0 && command(args, -1, -1) != 0) {
         close(lock);
@@ -690,6 +696,18 @@ static bool policy_directories_exist(const struct state *state, const struct sha
     return valid;
 }
 
+/* The caller checks identity and, for group rules, the publication
+ * and native credentials. A NULL share selects the individual policy. */
+static enum share_permission smb_permission(json_t *user, const struct share_entry *share)
+{
+    if (share)
+        return share_policy_permission(share, field(user, "name"));
+    const char *mode = field(user, "permission");
+    if (!access_mode(mode))
+        return SHARE_NONE;
+    return !strcmp(mode, "write") ? SHARE_WRITE : SHARE_READ;
+}
+
 static void emit_group_users(FILE *fp, const json_t *users, const struct share_entry *share, bool writable)
 {
     fprintf(fp, "\n    valid users = revival");
@@ -701,7 +719,7 @@ static void emit_group_users(FILE *fp, const json_t *users, const struct share_e
         const char *name = field(user, "name");
         if (!granted(user, true) || !native_unlocked(name))
             continue;
-        enum share_permission permission = share_policy_permission(share, name);
+        enum share_permission permission = smb_permission(user, share);
         if (permission == SHARE_NONE)
             continue;
         fprintf(fp, ", %s", name);
@@ -778,7 +796,7 @@ static bool write_config(struct state *state, const char *config, bool writable,
         size_t index;
         json_t *user;
         json_array_foreach(groups[group], index, user) {
-            if (access_mode(field(user, "permission")) && granted(user, group != 0)) {
+            if (smb_permission(user, NULL) != SHARE_NONE && granted(user, group != 0)) {
                 fprintf(fp, ", %s", field(user, "name"));
                 has_user = true;
             }
@@ -791,7 +809,7 @@ static bool write_config(struct state *state, const char *config, bool writable,
             size_t index;
             json_t *user;
             json_array_foreach(groups[group], index, user) {
-                if (granted(user, group != 0) && !strcmp(field(user, "permission"), "read")) {
+                if (granted(user, group != 0) && smb_permission(user, NULL) == SHARE_READ) {
                     fprintf(fp, "%s%s", first ? " " : ", ", field(user, "name"));
                     first = false;
                 }
@@ -1147,8 +1165,9 @@ static bool identity_json(json_t *item, const char *name, uid_t expected, bool i
     return true;
 }
 
-static json_t *linux_candidates(struct state *state)
+static json_t *linux_candidates(struct state *state, bool *published)
 {
+    *published = false;
     json_t *list = json_array();
     if (!list)
         return NULL;
@@ -1159,7 +1178,8 @@ static json_t *linux_candidates(struct state *state)
     json_auto_t *native = output >= 0 && command(args, -1, output) == 0 && lseek(output, 0, SEEK_SET) == 0 ?
         json_loadfd(output, JSON_REJECT_DUPLICATES, NULL) : NULL;
     if (output >= 0) close(output);
-    if (json_is_true(json_object_get(native, "published"))) {
+    *published = json_is_true(json_object_get(native, "published"));
+    if (*published) {
         size_t index;
         json_t *user;
         json_array_foreach(json_object_get(native, "users"), index, user) {
@@ -1580,13 +1600,28 @@ static int file_roots(struct state *state, const char *actor, const char *uid, c
         OK : UNAVAILABLE;
 }
 
-static int view(struct state *state)
+/* Report the primary policy only. The availability check for native
+ * credentials also applies in individual mode, without changing its ACL.
+ * Neither service readiness nor filesystem access is implied. */
+static const char *primary_permission(json_t *user, bool native, const struct share_policy *policy,
+                                      bool available, bool writable)
 {
-    json_auto_t *visible = json_array(), *candidates = linux_candidates(state);
-    json_auto_t *shares = read_shares(state);
-    if (!visible || !candidates || !shares)
-        return UNAVAILABLE;
-    bool primary_by_group = json_is_array(json_object_get(shares, "primary_groups"));
+    if (native && (!available || !native_unlocked(field(user, "name"))))
+        return "unavailable";
+    if (!native && policy->primary_by_group)
+        return "none";
+    enum share_permission permission = smb_permission(user, policy->primary_by_group ? &policy->primary : NULL);
+    if (permission == SHARE_NONE)
+        return "none";
+    return writable && permission == SHARE_WRITE ? "write" : "read";
+}
+
+static json_t *access_report(struct state *state, const struct share_policy *policy,
+                             json_t *candidates, bool published, bool writable)
+{
+    json_auto_t *visible = json_array();
+    if (!visible)
+        return NULL;
     json_t *lists[] = {json_object_get(state->record, "users"), json_object_get(state->record, "native")};
     bool shared = false;
     for (size_t list = 0; list < 2; list++) {
@@ -1597,26 +1632,46 @@ static int view(struct state *state)
                 continue;
             const char *name = field(user, "name");
             bool effective = granted(user, list != 0);
-            json_auto_t *item = json_pack("{s:s,s:s}", "name", name, "permission", field(user, "permission"));
+            const char *primary = primary_permission(user, list != 0, policy, published && effective, writable);
+            json_auto_t *item = json_pack("{s:s,s:s,s:s}", "name", name, "permission", field(user, "permission"),
+                                          "primary_permission", primary);
             if (!item || !identity_json(item, name, (uid_t)json_integer_value(json_object_get(user, "uid")), list == 0))
-                return UNAVAILABLE;
+                return NULL;
             if (list != 0 && (json_object_set_new(item, "linked", json_true()) != 0 ||
                 json_object_set_new(item, "syncing", json_boolean(!effective)) != 0))
-                return UNAVAILABLE;
+                return NULL;
             if (json_array_append(visible, item) != 0)
-                return UNAVAILABLE;
+                return NULL;
             shared |= effective && access_mode(field(user, "permission"));
         }
     }
-    bool writable = passwd_mounts(DATA) == 1 && data_write_allowed();
-    json_auto_t *output = json_pack("{s:s,s:s,s:O,s:O,s:b}", "revision", state->revision,
-        "share", state->share, "users", visible, "linux_candidates", candidates, "writable", writable);
-    if (output) {
-        json_object_set_new(output, "primary_by_group", json_boolean(primary_by_group));
-        shared = shared || primary_by_group;
-        json_object_set_new(output, "file_identity", json_string(shared ? "shared" : "native"));
-        if (shared) json_object_set_new(output, "filesystem_user", json_string("revival"));
+    shared |= policy->primary_by_group;
+    json_t *output = json_pack("{s:s,s:s,s:O,s:O,s:b,s:b,s:s}", "revision", state->revision,
+        "share", state->share, "users", visible, "linux_candidates", candidates, "writable", writable,
+        "primary_by_group", policy->primary_by_group, "file_identity", shared ? "shared" : "native");
+    if (output && shared && json_object_set_new(output, "filesystem_user", json_string("revival")) != 0) {
+        json_decref(output);
+        return NULL;
     }
+    return output;
+}
+
+static int view(struct state *state)
+{
+    json_auto_t *shares = read_shares(state);
+    struct share_policy policy;
+    if (!shares || !share_policy_parse(shares, state->share, &policy))
+        return UNAVAILABLE;
+    bool writable = passwd_mounts(DATA) == 1 && data_write_allowed();
+    /* Keep the publication verified by accounts get stable through the NSS
+     * lookups. Its own shared lock expires when the child returns. */
+    int lock = json_array_size(json_object_get(state->record, "native")) ? shared_publication_lock() : -1;
+    bool published;
+    json_auto_t *candidates = linux_candidates(state, &published);
+    json_auto_t *output = candidates ?
+        access_report(state, &policy, candidates, lock >= 0 && published, writable) : NULL;
+    if (lock >= 0)
+        close(lock);
     if (!output || json_dumpf(output, stdout, JSON_COMPACT) != 0 || fputc('\n', stdout) == EOF)
         return UNAVAILABLE;
     return OK;
