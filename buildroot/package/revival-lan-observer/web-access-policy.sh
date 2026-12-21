@@ -1,21 +1,45 @@
 # Shared launcher/provisioning parser. Inputs are canonical and safe in Lighttpd's config.
-valid_web_network() {
-    printf '%s\n' "$1" | awk -F '[./]' '
-        NR!=1 || NF!=5 {exit 1}
-        {
+# With a prefix, validate the address as a /32, derive its LAN and apply
+# the same policy to that LAN. Keep both checks in a single awk process.
+web_check_network() {
+    awk -v prefix="$2" '
+        function valid(value, part, i, address, width) {
+            if (split(value,part,"[./]")!=5) return 0
             for(i=1;i<=5;i++)
-                if($i!~/^(0|[1-9][0-9]?[0-9]?)$/ || $i>255) exit 1
-            if($5>32) exit 1
-            if(!($1==10 && $5>=8 || $1==172 && $2>=16 && $2<=31 && $5>=12 ||
-                 $1==192 && $2==168 && $5>=16)) exit 1
-            address=(($1*256+$2)*256+$3)*256+$4
+                if(part[i]!~/^(0|[1-9][0-9]?[0-9]?)$/ || part[i]>255) return 0
+            if(part[5]>32) return 0
+            if(!(part[1]==10 && part[5]>=8 ||
+                 part[1]==172 && part[2]>=16 && part[2]<=31 && part[5]>=12 ||
+                 part[1]==192 && part[2]==168 && part[5]>=16)) return 0
+            address=((part[1]*256+part[2])*256+part[3])*256+part[4]
             width=1
-            for(i=$5;i<32;i++) width*=2
-            if(address%width) exit 1
-            valid=1
+            for(i=part[5];i<32;i++) width*=2
+            return address%width==0
         }
-        END {if(!valid) exit 1}
-    '
+        NR!=1 {exit 1}
+        prefix=="" {if (!valid($0)) exit 1; next}
+        {
+            if (!valid($0 "/32")) exit 1
+            split($0,octet,"[.]")
+            netmask=prefix
+            for(i=1;i<=4;i++) {
+                width=1
+                for(bit=netmask;bit<8;bit++) width*=2
+                octet[i]-=octet[i]%width
+                netmask=netmask>8 ? netmask-8 : 0
+            }
+            network=sprintf("%d.%d.%d.%d/%d",octet[1],octet[2],octet[3],octet[4],prefix)
+            if (!valid(network)) exit 1
+            print network
+        }
+        END {if(!NR) exit 1}
+    ' <<EOF
+$1
+EOF
+}
+
+valid_web_network() {
+    web_check_network "$1" ""
 }
 valid_web_port() {
     case "$1" in ''|0*|*[!0-9]*) return 1 ;; esac
@@ -57,20 +81,7 @@ web_current_lan() {
             network=169.254.0.0/16
             ;;
         dhcp|static)
-            valid_web_network "$address/32" || return 1
-            network=$(printf '%s\n' "$address" | awk -F. -v prefix="$prefix" '
-                {
-                    netmask=prefix
-                    for (i=1;i<=4;i++) {
-                        width=1
-                        for (bit=netmask;bit<8;bit++) width*=2
-                        octet[i]=$i-$i%width
-                        netmask=netmask>8 ? netmask-8 : 0
-                    }
-                    printf "%d.%d.%d.%d/%d\n",octet[1],octet[2],octet[3],octet[4],prefix
-                }
-            ') || return 1
-            valid_web_network "$network" || return 1
+            network=$(web_check_network "$address" "$prefix") || return 1
             ;;
         *) return 1 ;;
     esac
