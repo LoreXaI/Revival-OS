@@ -2,6 +2,8 @@
 
 Il [laboratorio Kirkwood](kirkwood-sim.md) riproduce offline la contesa fra Ethernet, SATA e lavoro applicativo sulla r4.
 
+Il [dossier ETH-06](eth06.md) distingue la variabilità di Samba, il riferimento TCP fra PC e il costo della segmentazione nella Gigabit del NAS.
+
 Il [dossier MEM-03](mem03-close.md) confronta il lavoro del lettore durante la parità e riporta il controllo Samba, la decisione per la 1.91 e il confronto fra XOR nativo e DMA QD1.
 
 Il [ponte QK-01](qk01.md) verifica quali richieste raggiungono ogni membro del RAID in QEMU e ne riproduce il lavoro sul controller simulato. Il [profilo di rete](qk01.md#come-cambia-la-prova-con-nfs-sullhost) confronta NFS locale e NFS via scheda virtuale, anche con SMB e recheck.

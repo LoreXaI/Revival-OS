@@ -1,0 +1,1350 @@
+{
+  "causal": false,
+  "fit_allowed": false,
+  "mem03": {
+    "pairs": [
+      {
+        "elapsed_ns": -3738544183,
+        "gap45_fraction": 0.13279060743950555,
+        "ids": [
+          "m03c-solo-aa-01-1",
+          "m03c-solo-aa-01-2"
+        ],
+        "sink_gaps_ns": [
+          -1732119820,
+          -30627870,
+          -1403969547,
+          -7828825,
+          -496443553,
+          -149925089,
+          82368701,
+          1820
+        ],
+        "ticks": {
+          "busy": -411,
+          "idle": 35,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "other_busy_est": -414,
+          "other_system_est": -287,
+          "softirq": -6,
+          "steal": 0,
+          "system": -292,
+          "user": -113,
+          "worker": 3,
+          "worker_system": -5,
+          "worker_user": 8
+        }
+      },
+      {
+        "elapsed_ns": 81344572,
+        "gap45_fraction": -1.6174834382311336,
+        "ids": [
+          "m03c-solo-aa-02-1",
+          "m03c-solo-aa-02-2"
+        ],
+        "sink_gaps_ns": [
+          -650845735,
+          -103087462,
+          1003225590,
+          -35370199,
+          -131573498,
+          1937557,
+          -1255383,
+          -1686298
+        ],
+        "ticks": {
+          "busy": 45,
+          "idle": -35,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "other_busy_est": 50,
+          "other_system_est": 32,
+          "softirq": 7,
+          "steal": 0,
+          "system": 19,
+          "user": 19,
+          "worker": -5,
+          "worker_system": -13,
+          "worker_user": 8
+        }
+      },
+      {
+        "elapsed_ns": 466427902,
+        "gap45_fraction": 1.163728498386445,
+        "ids": [
+          "m03c-solo-aa-03-1",
+          "m03c-solo-aa-03-2"
+        ],
+        "sink_gaps_ns": [
+          462546814,
+          27793023,
+          -441213420,
+          -4341777,
+          542795442,
+          -167298350,
+          46143379,
+          2791
+        ],
+        "ticks": {
+          "busy": 55,
+          "idle": -9,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "other_busy_est": 59,
+          "other_system_est": 44,
+          "softirq": -3,
+          "steal": 0,
+          "system": 46,
+          "user": 12,
+          "worker": -4,
+          "worker_system": 2,
+          "worker_user": -6
+        }
+      },
+      {
+        "elapsed_ns": -443070829,
+        "gap45_fraction": -0.41548007214891597,
+        "ids": [
+          "m03c-solo-aa-04-1",
+          "m03c-solo-aa-04-2"
+        ],
+        "sink_gaps_ns": [
+          596464656,
+          6958542,
+          -1282748897,
+          -12523363,
+          184087100,
+          -4066474,
+          68755947,
+          1660
+        ],
+        "ticks": {
+          "busy": -27,
+          "idle": -18,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "other_busy_est": -25,
+          "other_system_est": -27,
+          "softirq": 1,
+          "steal": 0,
+          "system": -28,
+          "user": 0,
+          "worker": -2,
+          "worker_system": -1,
+          "worker_user": -1
+        }
+      },
+      {
+        "elapsed_ns": 1411976957,
+        "gap45_fraction": 0.8284632119531112,
+        "ids": [
+          "m03c-solo-aa-05-1",
+          "m03c-solo-aa-05-2"
+        ],
+        "sink_gaps_ns": [
+          260502013,
+          -57288738,
+          52223170,
+          -9429270,
+          1169770965,
+          174970,
+          -3975562,
+          -591
+        ],
+        "ticks": {
+          "busy": 155,
+          "idle": -9,
+          "iowait": -1,
+          "irq": 0,
+          "nice": 0,
+          "other_busy_est": 152,
+          "other_system_est": 134,
+          "softirq": -1,
+          "steal": 0,
+          "system": 155,
+          "user": 1,
+          "worker": 3,
+          "worker_system": 21,
+          "worker_user": -18
+        }
+      },
+      {
+        "elapsed_ns": 2444629121,
+        "gap45_fraction": 0.5784281831763387,
+        "ids": [
+          "m03c-solo-aa-06-1",
+          "m03c-solo-aa-06-2"
+        ],
+        "sink_gaps_ns": [
+          585476649,
+          220229948,
+          70042457,
+          98212968,
+          1414042381,
+          174914159,
+          -118289421,
+          -20
+        ],
+        "ticks": {
+          "busy": 292,
+          "idle": -46,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "other_busy_est": 289,
+          "other_system_est": 234,
+          "softirq": -7,
+          "steal": 0,
+          "system": 229,
+          "user": 70,
+          "worker": 3,
+          "worker_system": -5,
+          "worker_user": 8
+        }
+      }
+    ],
+    "sender": {
+      "observed": {
+        "bytes_acked": 12,
+        "bytes_retrans": 12,
+        "bytes_sent": 12,
+        "data_segs_out": 12,
+        "total_retrans": 12
+      },
+      "ratios": {
+        "retrans_B_per_sent_B": 0.00041783897612487247,
+        "retrans_per_acked_MiB": 0.30270759980111395,
+        "retrans_per_data_seg_out": 0.00041768937989553073
+      },
+      "totals": {
+        "bytes_acked": 616590162,
+        "bytes_retrans": 257744,
+        "bytes_sent": 616850066,
+        "data_segs_out": 426154,
+        "total_retrans": 178
+      },
+      "windows": [
+        {
+          "delta": {
+            "bytes_acked": 51382535,
+            "bytes_retrans": 44888,
+            "bytes_sent": 51427603,
+            "data_segs_out": 35529,
+            "total_retrans": 31
+          },
+          "id": "m03c-solo-aa-01-1",
+          "ratios": {
+            "retrans_B_per_sent_B": 0.0008728386582590676,
+            "retrans_per_acked_MiB": 0.6326246067851654,
+            "retrans_per_data_seg_out": 0.000872526668355428
+          }
+        },
+        {
+          "delta": {
+            "bytes_acked": 51382535,
+            "bytes_retrans": 44888,
+            "bytes_sent": 51427603,
+            "data_segs_out": 35528,
+            "total_retrans": 31
+          },
+          "id": "m03c-solo-aa-01-2",
+          "ratios": {
+            "retrans_B_per_sent_B": 0.0008728386582590676,
+            "retrans_per_acked_MiB": 0.6326246067851654,
+            "retrans_per_data_seg_out": 0.0008725512272010808
+          }
+        },
+        {
+          "delta": {
+            "bytes_acked": 51382406,
+            "bytes_retrans": 20272,
+            "bytes_sent": 51402858,
+            "data_segs_out": 35512,
+            "total_retrans": 14
+          },
+          "id": "m03c-solo-aa-02-1",
+          "ratios": {
+            "retrans_B_per_sent_B": 0.0003943749586842039,
+            "retrans_per_acked_MiB": 0.2857021526006392,
+            "retrans_per_data_seg_out": 0.0003942329353457986
+          }
+        },
+        {
+          "delta": {
+            "bytes_acked": 51382535,
+            "bytes_retrans": 18824,
+            "bytes_sent": 51401539,
+            "data_segs_out": 35511,
+            "total_retrans": 13
+          },
+          "id": "m03c-solo-aa-02-2",
+          "ratios": {
+            "retrans_B_per_sent_B": 0.0003662147158667759,
+            "retrans_per_acked_MiB": 0.26529418994216614,
+            "retrans_per_data_seg_out": 0.0003660837486975867
+          }
+        },
+        {
+          "delta": {
+            "bytes_acked": 51382535,
+            "bytes_retrans": 43440,
+            "bytes_sent": 51426155,
+            "data_segs_out": 35528,
+            "total_retrans": 30
+          },
+          "id": "m03c-solo-aa-03-1",
+          "ratios": {
+            "retrans_B_per_sent_B": 0.0008447063561333722,
+            "retrans_per_acked_MiB": 0.6122173614049988,
+            "retrans_per_data_seg_out": 0.0008444044134204008
+          }
+        },
+        {
+          "delta": {
+            "bytes_acked": 51382535,
+            "bytes_retrans": 20272,
+            "bytes_sent": 51402987,
+            "data_segs_out": 35512,
+            "total_retrans": 14
+          },
+          "id": "m03c-solo-aa-03-2",
+          "ratios": {
+            "retrans_B_per_sent_B": 0.00039437396896799015,
+            "retrans_per_acked_MiB": 0.2857014353223328,
+            "retrans_per_data_seg_out": 0.0003942329353457986
+          }
+        },
+        {
+          "delta": {
+            "bytes_acked": 51382535,
+            "bytes_retrans": 52128,
+            "bytes_sent": 51434843,
+            "data_segs_out": 35535,
+            "total_retrans": 36
+          },
+          "id": "m03c-solo-aa-04-1",
+          "ratios": {
+            "retrans_B_per_sent_B": 0.0010134764093670898,
+            "retrans_per_acked_MiB": 0.7346608336859985,
+            "retrans_per_data_seg_out": 0.0010130856901646263
+          }
+        },
+        {
+          "delta": {
+            "bytes_acked": 51382535,
+            "bytes_retrans": 0,
+            "bytes_sent": 51382715,
+            "data_segs_out": 35497,
+            "total_retrans": 0
+          },
+          "id": "m03c-solo-aa-04-2",
+          "ratios": {
+            "retrans_B_per_sent_B": 0.0,
+            "retrans_per_acked_MiB": 0.0,
+            "retrans_per_data_seg_out": 0.0
+          }
+        },
+        {
+          "delta": {
+            "bytes_acked": 51382535,
+            "bytes_retrans": 0,
+            "bytes_sent": 51382715,
+            "data_segs_out": 35498,
+            "total_retrans": 0
+          },
+          "id": "m03c-solo-aa-05-1",
+          "ratios": {
+            "retrans_B_per_sent_B": 0.0,
+            "retrans_per_acked_MiB": 0.0,
+            "retrans_per_data_seg_out": 0.0
+          }
+        },
+        {
+          "delta": {
+            "bytes_acked": 51382535,
+            "bytes_retrans": 0,
+            "bytes_sent": 51382715,
+            "data_segs_out": 35498,
+            "total_retrans": 0
+          },
+          "id": "m03c-solo-aa-05-2",
+          "ratios": {
+            "retrans_B_per_sent_B": 0.0,
+            "retrans_per_acked_MiB": 0.0,
+            "retrans_per_data_seg_out": 0.0
+          }
+        },
+        {
+          "delta": {
+            "bytes_acked": 51382535,
+            "bytes_retrans": 13032,
+            "bytes_sent": 51395747,
+            "data_segs_out": 35508,
+            "total_retrans": 9
+          },
+          "id": "m03c-solo-aa-06-1",
+          "ratios": {
+            "retrans_B_per_sent_B": 0.00025356183654651426,
+            "retrans_per_acked_MiB": 0.18366520842149964,
+            "retrans_per_data_seg_out": 0.00025346400811084827
+          }
+        },
+        {
+          "delta": {
+            "bytes_acked": 51382406,
+            "bytes_retrans": 0,
+            "bytes_sent": 51382586,
+            "data_segs_out": 35498,
+            "total_retrans": 0
+          },
+          "id": "m03c-solo-aa-06-2",
+          "ratios": {
+            "retrans_B_per_sent_B": 0.0,
+            "retrans_per_acked_MiB": 0.0,
+            "retrans_per_data_seg_out": 0.0
+          }
+        }
+      ]
+    },
+    "sign": "second minus first",
+    "simultaneous_host_global": null,
+    "slots": "start to sink1, adjacent sinks, sink7 to end",
+    "sources": {
+      "aa.json": "169ad361a3b6ef87d7b3bf4cd0c277e89bc53684018ba4319c89894ba6fd1681",
+      "exposure.json": "ad6d37f9913c88ae86e5c147b1ae4f357ed7bf2a9b66382d5637f2d573e17d2f"
+    },
+    "ticks_per_second": 100,
+    "windows": [
+      {
+        "client_ooo": 562,
+        "coverage_ppm": 1000000,
+        "dashboard_max_ns": 2236060002,
+        "dashboard_ns": [
+          2236060002,
+          1677573103,
+          1564748393,
+          1472983378,
+          995674871
+        ],
+        "elapsed_ns": 9745278503,
+        "id": "m03c-solo-aa-01-1",
+        "nas_tcp_busy_us": 720000,
+        "pending_at_sink4": [
+          5
+        ],
+        "sink_gaps_ns": [
+          3239020494,
+          131189696,
+          3542410553,
+          95493683,
+          2483344247,
+          246810775,
+          6997965,
+          11090
+        ],
+        "submit_minus_sink4_ns": {
+          "5": -95477933,
+          "6": 1502336
+        },
+        "ticks": {
+          "busy": 979,
+          "idle": 0,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "other_busy_est": 783,
+          "other_system_est": 562,
+          "softirq": 21,
+          "steal": 0,
+          "system": 698,
+          "user": 260,
+          "worker": 196,
+          "worker_system": 136,
+          "worker_user": 60
+        },
+        "worker_ends_shift_ns": [
+          8633200,
+          2914820
+        ],
+        "worker_span_ns": 9794281620
+      },
+      {
+        "client_ooo": 561,
+        "coverage_ppm": 997078,
+        "dashboard_max_ns": 1083704308,
+        "dashboard_ns": [
+          568828293,
+          1083704308,
+          944335908,
+          1027450876
+        ],
+        "elapsed_ns": 6006734320,
+        "id": "m03c-solo-aa-01-2",
+        "nas_tcp_busy_us": 660000,
+        "pending_at_sink4": [
+          5
+        ],
+        "sink_gaps_ns": [
+          1506900674,
+          100561826,
+          2138441006,
+          87664858,
+          1986900694,
+          96885686,
+          89366666,
+          12910
+        ],
+        "submit_minus_sink4_ns": {
+          "5": -87643157,
+          "6": 1580907
+        },
+        "ticks": {
+          "busy": 568,
+          "idle": 35,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "other_busy_est": 369,
+          "other_system_est": 275,
+          "softirq": 15,
+          "steal": 0,
+          "system": 406,
+          "user": 147,
+          "worker": 199,
+          "worker_system": 131,
+          "worker_user": 68
+        },
+        "worker_ends_shift_ns": [
+          6257660,
+          8820130
+        ],
+        "worker_span_ns": 6022562470
+      },
+      {
+        "client_ooo": 252,
+        "coverage_ppm": 998724,
+        "dashboard_max_ns": 1485983667,
+        "dashboard_ns": [
+          976078807,
+          991930986,
+          1162025221,
+          1485983667,
+          842501880,
+          372420014
+        ],
+        "elapsed_ns": 7145677625,
+        "id": "m03c-solo-aa-02-1",
+        "nas_tcp_busy_us": 560000,
+        "pending_at_sink4": [
+          5
+        ],
+        "sink_gaps_ns": [
+          2712778131,
+          193145331,
+          1453215978,
+          139314787,
+          2489868519,
+          148588996,
+          7068645,
+          1697238
+        ],
+        "submit_minus_sink4_ns": {
+          "5": -139300187,
+          "6": 1708978
+        },
+        "ticks": {
+          "busy": 677,
+          "idle": 39,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "other_busy_est": 473,
+          "other_system_est": 364,
+          "softirq": 13,
+          "steal": 0,
+          "system": 506,
+          "user": 158,
+          "worker": 204,
+          "worker_system": 142,
+          "worker_user": 62
+        },
+        "worker_ends_shift_ns": [
+          8995195,
+          6104260
+        ],
+        "worker_span_ns": 7167109065
+      },
+      {
+        "client_ooo": 236,
+        "coverage_ppm": 997814,
+        "dashboard_max_ns": 1420397631,
+        "dashboard_ns": [
+          1084669265,
+          827829559,
+          1420397631,
+          1272681107,
+          577867256
+        ],
+        "elapsed_ns": 7227022197,
+        "id": "m03c-solo-aa-02-2",
+        "nas_tcp_busy_us": 620000,
+        "pending_at_sink4": [
+          5
+        ],
+        "sink_gaps_ns": [
+          2061932396,
+          90057869,
+          2456441568,
+          103944588,
+          2358295021,
+          150526553,
+          5813262,
+          10940
+        ],
+        "submit_minus_sink4_ns": {
+          "5": -103931157,
+          "6": 1308044
+        },
+        "ticks": {
+          "busy": 722,
+          "idle": 4,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "other_busy_est": 523,
+          "other_system_est": 396,
+          "softirq": 20,
+          "steal": 0,
+          "system": 525,
+          "user": 177,
+          "worker": 199,
+          "worker_system": 129,
+          "worker_user": 70
+        },
+        "worker_ends_shift_ns": [
+          3214935,
+          9628920
+        ],
+        "worker_span_ns": 7256413985
+      },
+      {
+        "client_ooo": 660,
+        "coverage_ppm": 997960,
+        "dashboard_max_ns": 1046034326,
+        "dashboard_ns": [
+          872731133,
+          873521632,
+          985998497,
+          1046034326,
+          820149702,
+          978329555
+        ],
+        "elapsed_ns": 6626342089,
+        "id": "m03c-solo-aa-03-1",
+        "nas_tcp_busy_us": 620000,
+        "pending_at_sink4": [
+          5
+        ],
+        "sink_gaps_ns": [
+          2124282585,
+          79983471,
+          2369991368,
+          104450251,
+          1681032679,
+          255986682,
+          10604233,
+          10820
+        ],
+        "submit_minus_sink4_ns": {
+          "5": -104437131,
+          "6": 1053201
+        },
+        "ticks": {
+          "busy": 641,
+          "idle": 26,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "other_busy_est": 441,
+          "other_system_est": 305,
+          "softirq": 20,
+          "steal": 0,
+          "system": 434,
+          "user": 187,
+          "worker": 200,
+          "worker_system": 129,
+          "worker_user": 71
+        },
+        "worker_ends_shift_ns": [
+          8522745,
+          8963880
+        ],
+        "worker_span_ns": 6660441135
+      },
+      {
+        "client_ooo": 422,
+        "coverage_ppm": 999431,
+        "dashboard_max_ns": 1448051092,
+        "dashboard_ns": [
+          1448051092,
+          1272464826,
+          887675239,
+          1024418261
+        ],
+        "elapsed_ns": 7092769991,
+        "id": "m03c-solo-aa-03-2",
+        "nas_tcp_busy_us": 580000,
+        "pending_at_sink4": [
+          5
+        ],
+        "sink_gaps_ns": [
+          2586829399,
+          107776494,
+          1928777948,
+          100108474,
+          2223828121,
+          88688332,
+          56747612,
+          13611
+        ],
+        "submit_minus_sink4_ns": {
+          "5": -100093583,
+          "6": 1474285
+        },
+        "ticks": {
+          "busy": 696,
+          "idle": 17,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "other_busy_est": 500,
+          "other_system_est": 349,
+          "softirq": 17,
+          "steal": 0,
+          "system": 480,
+          "user": 199,
+          "worker": 196,
+          "worker_system": 131,
+          "worker_user": 65
+        },
+        "worker_ends_shift_ns": [
+          9814610,
+          5651300
+        ],
+        "worker_span_ns": 7135836690
+      },
+      {
+        "client_ooo": 517,
+        "coverage_ppm": 998907,
+        "dashboard_max_ns": 1258300111,
+        "dashboard_ns": [
+          575570508,
+          1061910448,
+          1258300111,
+          767868137,
+          947114328
+        ],
+        "elapsed_ns": 6851683509,
+        "id": "m03c-solo-aa-04-1",
+        "nas_tcp_busy_us": 640000,
+        "pending_at_sink4": [
+          5
+        ],
+        "sink_gaps_ns": [
+          1540293574,
+          102773241,
+          2880221190,
+          90981625,
+          2000463305,
+          101060092,
+          135878692,
+          11790
+        ],
+        "submit_minus_sink4_ns": {
+          "5": -90967005,
+          "6": 1280074
+        },
+        "ticks": {
+          "busy": 657,
+          "idle": 33,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "other_busy_est": 458,
+          "other_system_est": 350,
+          "softirq": 11,
+          "steal": 0,
+          "system": 478,
+          "user": 168,
+          "worker": 199,
+          "worker_system": 128,
+          "worker_user": 71
+        },
+        "worker_ends_shift_ns": [
+          3208775,
+          5274765
+        ],
+        "worker_span_ns": 6902065990
+      },
+      {
+        "client_ooo": 0,
+        "coverage_ppm": 997439,
+        "dashboard_max_ns": 1383338103,
+        "dashboard_ns": [
+          551730998,
+          1357323448,
+          583071560,
+          1175825733,
+          1383338103
+        ],
+        "elapsed_ns": 6408612680,
+        "id": "m03c-solo-aa-04-2",
+        "nas_tcp_busy_us": 660000,
+        "pending_at_sink4": [
+          5
+        ],
+        "sink_gaps_ns": [
+          2136758230,
+          109731783,
+          1597472293,
+          78458262,
+          2184550405,
+          96993618,
+          204634639,
+          13450
+        ],
+        "submit_minus_sink4_ns": {
+          "5": -78443152,
+          "6": 1409455
+        },
+        "ticks": {
+          "busy": 630,
+          "idle": 15,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "other_busy_est": 433,
+          "other_system_est": 323,
+          "softirq": 12,
+          "steal": 0,
+          "system": 450,
+          "user": 168,
+          "worker": 197,
+          "worker_system": 127,
+          "worker_user": 70
+        },
+        "worker_ends_shift_ns": [
+          6148615,
+          1886595
+        ],
+        "worker_span_ns": 6445737980
+      },
+      {
+        "client_ooo": 0,
+        "coverage_ppm": 997753,
+        "dashboard_max_ns": 1355515367,
+        "dashboard_ns": [
+          586487672,
+          1355515367,
+          596732290,
+          1109481111
+        ],
+        "elapsed_ns": 6097455961,
+        "id": "m03c-solo-aa-05-1",
+        "nas_tcp_busy_us": 670000,
+        "pending_at_sink4": [
+          5
+        ],
+        "sink_gaps_ns": [
+          1916699211,
+          158682751,
+          1723157540,
+          86673408,
+          2036697691,
+          84714968,
+          90816811,
+          13581
+        ],
+        "submit_minus_sink4_ns": {
+          "5": -74715611,
+          "6": 1396625
+        },
+        "ticks": {
+          "busy": 588,
+          "idle": 22,
+          "iowait": 1,
+          "irq": 0,
+          "nice": 0,
+          "other_busy_est": 393,
+          "other_system_est": 275,
+          "softirq": 15,
+          "steal": 0,
+          "system": 402,
+          "user": 171,
+          "worker": 195,
+          "worker_system": 127,
+          "worker_user": 68
+        },
+        "worker_ends_shift_ns": [
+          3249245,
+          6162165
+        ],
+        "worker_span_ns": 6112912920
+      },
+      {
+        "client_ooo": 0,
+        "coverage_ppm": 1000000,
+        "dashboard_max_ns": 1540334323,
+        "dashboard_ns": [
+          1149071421,
+          988299980,
+          602343645,
+          1540334323,
+          1167607598
+        ],
+        "elapsed_ns": 7509432918,
+        "id": "m03c-solo-aa-05-2",
+        "nas_tcp_busy_us": 610000,
+        "pending_at_sink4": [
+          5
+        ],
+        "sink_gaps_ns": [
+          2177201224,
+          101394013,
+          1775380710,
+          77244138,
+          3206468656,
+          84889938,
+          86841249,
+          12990
+        ],
+        "submit_minus_sink4_ns": {
+          "5": -77229558,
+          "6": 1286193
+        },
+        "ticks": {
+          "busy": 743,
+          "idle": 13,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "other_busy_est": 545,
+          "other_system_est": 409,
+          "softirq": 14,
+          "steal": 0,
+          "system": 557,
+          "user": 172,
+          "worker": 198,
+          "worker_system": 148,
+          "worker_user": 50
+        },
+        "worker_ends_shift_ns": [
+          7293585,
+          4320345
+        ],
+        "worker_span_ns": 7557026760
+      },
+      {
+        "client_ooo": 191,
+        "coverage_ppm": 997820,
+        "dashboard_max_ns": 1133512340,
+        "dashboard_ns": [
+          581847725,
+          1117803563,
+          1133512340,
+          899504614
+        ],
+        "elapsed_ns": 5905838569,
+        "id": "m03c-solo-aa-06-1",
+        "nas_tcp_busy_us": 570000,
+        "pending_at_sink4": [],
+        "sink_gaps_ns": [
+          1891223625,
+          2903351,
+          2376001662,
+          3297045,
+          1376359848,
+          112815983,
+          143225735,
+          11320
+        ],
+        "submit_minus_sink4_ns": {
+          "5": 20460,
+          "6": 58930
+        },
+        "ticks": {
+          "busy": 540,
+          "idle": 53,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "other_busy_est": 348,
+          "other_system_est": 241,
+          "softirq": 21,
+          "steal": 0,
+          "system": 371,
+          "user": 148,
+          "worker": 192,
+          "worker_system": 130,
+          "worker_user": 62
+        },
+        "worker_ends_shift_ns": [
+          1588005,
+          5240755
+        ],
+        "worker_span_ns": 5933652750
+      },
+      {
+        "client_ooo": 0,
+        "coverage_ppm": 997593,
+        "dashboard_max_ns": 1753496678,
+        "dashboard_ns": [
+          705880463,
+          1753496678,
+          1400522136,
+          1378469203,
+          1372250187
+        ],
+        "elapsed_ns": 8350467690,
+        "id": "m03c-solo-aa-06-2",
+        "nas_tcp_busy_us": 570000,
+        "pending_at_sink4": [
+          5
+        ],
+        "sink_gaps_ns": [
+          2476700274,
+          223133299,
+          2446044119,
+          101510013,
+          2790402229,
+          287730142,
+          24936314,
+          11300
+        ],
+        "submit_minus_sink4_ns": {
+          "5": -101493563,
+          "6": 1449235
+        },
+        "ticks": {
+          "busy": 832,
+          "idle": 7,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "other_busy_est": 637,
+          "other_system_est": 475,
+          "softirq": 14,
+          "steal": 0,
+          "system": 600,
+          "user": 218,
+          "worker": 195,
+          "worker_system": 125,
+          "worker_user": 70
+        },
+        "worker_ends_shift_ns": [
+          6365555,
+          7648100
+        ],
+        "worker_span_ns": 8391282545
+      }
+    ]
+  },
+  "p0": {
+    "concurrent": {
+      "nfs": {
+        "observed": {
+          "bytes_acked": 8,
+          "bytes_retrans": 8,
+          "bytes_sent": 8,
+          "data_segs_out": 0,
+          "total_retrans": 8
+        },
+        "ratios": {
+          "retrans_B_per_sent_B": 0.0033911896801731736,
+          "retrans_per_acked_MiB": 2.5102169887774224,
+          "retrans_per_data_seg_out": null
+        },
+        "totals": {
+          "bytes_acked": 3375203864,
+          "bytes_retrans": 11484904,
+          "bytes_sent": 3386688768,
+          "data_segs_out": null,
+          "total_retrans": 8080
+        },
+        "windows": [
+          {
+            "delta": {
+              "bytes_acked": 422376576,
+              "bytes_retrans": 240692,
+              "bytes_sent": 422617268,
+              "data_segs_out": null,
+              "total_retrans": 168
+            },
+            "id": "r1",
+            "ratios": {
+              "retrans_B_per_sent_B": 0.0005695271306330057,
+              "retrans_per_acked_MiB": 0.4170704011767925,
+              "retrans_per_data_seg_out": null
+            }
+          },
+          {
+            "delta": {
+              "bytes_acked": 421391556,
+              "bytes_retrans": 2379968,
+              "bytes_sent": 423771524,
+              "data_segs_out": null,
+              "total_retrans": 1674
+            },
+            "id": "r2",
+            "ratios": {
+              "retrans_B_per_sent_B": 0.00561615839010457,
+              "retrans_per_acked_MiB": 4.165523012995543,
+              "retrans_per_data_seg_out": null
+            }
+          },
+          {
+            "delta": {
+              "bytes_acked": 425528640,
+              "bytes_retrans": 1291360,
+              "bytes_sent": 426820000,
+              "data_segs_out": null,
+              "total_retrans": 910
+            },
+            "id": "r3",
+            "ratios": {
+              "retrans_B_per_sent_B": 0.0030255376973900004,
+              "retrans_per_acked_MiB": 2.2423970334875696,
+              "retrans_per_data_seg_out": null
+            }
+          },
+          {
+            "delta": {
+              "bytes_acked": 419224512,
+              "bytes_retrans": 1542600,
+              "bytes_sent": 420767112,
+              "data_segs_out": null,
+              "total_retrans": 1090
+            },
+            "id": "r4",
+            "ratios": {
+              "retrans_B_per_sent_B": 0.003666161056808071,
+              "retrans_per_acked_MiB": 2.726338291974683,
+              "retrans_per_data_seg_out": null
+            }
+          },
+          {
+            "delta": {
+              "bytes_acked": 421325888,
+              "bytes_retrans": 1273832,
+              "bytes_sent": 422599720,
+              "data_segs_out": null,
+              "total_retrans": 894
+            },
+            "id": "r5",
+            "ratios": {
+              "retrans_B_per_sent_B": 0.003014275541876838,
+              "retrans_per_acked_MiB": 2.2249450382692837,
+              "retrans_per_data_seg_out": null
+            }
+          },
+          {
+            "delta": {
+              "bytes_acked": 420603540,
+              "bytes_retrans": 2242968,
+              "bytes_sent": 422846508,
+              "data_segs_out": null,
+              "total_retrans": 1578
+            },
+            "id": "r6",
+            "ratios": {
+              "retrans_B_per_sent_B": 0.005304449623124238,
+              "retrans_per_acked_MiB": 3.933996675348952,
+              "retrans_per_data_seg_out": null
+            }
+          },
+          {
+            "delta": {
+              "bytes_acked": 419224512,
+              "bytes_retrans": 1930836,
+              "bytes_sent": 421155348,
+              "data_segs_out": null,
+              "total_retrans": 1356
+            },
+            "id": "r7",
+            "ratios": {
+              "retrans_B_per_sent_B": 0.004584617075787436,
+              "retrans_per_acked_MiB": 3.391664884328138,
+              "retrans_per_data_seg_out": null
+            }
+          },
+          {
+            "delta": {
+              "bytes_acked": 425528640,
+              "bytes_retrans": 582648,
+              "bytes_sent": 426111288,
+              "data_segs_out": null,
+              "total_retrans": 410
+            },
+            "id": "r8",
+            "ratios": {
+              "retrans_B_per_sent_B": 0.0013673611012154177,
+              "retrans_per_acked_MiB": 1.0103107513515424,
+              "retrans_per_data_seg_out": null
+            }
+          }
+        ]
+      },
+      "smb": {
+        "observed": {
+          "bytes_acked": 8,
+          "bytes_retrans": 8,
+          "bytes_sent": 8,
+          "data_segs_out": 0,
+          "total_retrans": 8
+        },
+        "ratios": {
+          "retrans_B_per_sent_B": 0.00397311057714368,
+          "retrans_per_acked_MiB": 2.8902131764645813,
+          "retrans_per_data_seg_out": null
+        },
+        "totals": {
+          "bytes_acked": 1335838084,
+          "bytes_retrans": 5328592,
+          "bytes_sent": 1341163780,
+          "data_segs_out": null,
+          "total_retrans": 3682
+        },
+        "windows": [
+          {
+            "delta": {
+              "bytes_acked": 117444222,
+              "bytes_retrans": 205616,
+              "bytes_sent": 117649838,
+              "data_segs_out": null,
+              "total_retrans": 142
+            },
+            "id": "r1",
+            "ratios": {
+              "retrans_B_per_sent_B": 0.0017476947142077662,
+              "retrans_per_acked_MiB": 1.2678170919298184,
+              "retrans_per_data_seg_out": null
+            }
+          },
+          {
+            "delta": {
+              "bytes_acked": 126069262,
+              "bytes_retrans": 552560,
+              "bytes_sent": 126621822,
+              "data_segs_out": null,
+              "total_retrans": 382
+            },
+            "id": "r2",
+            "ratios": {
+              "retrans_B_per_sent_B": 0.004363860756955463,
+              "retrans_per_acked_MiB": 3.1772695869354735,
+              "retrans_per_data_seg_out": null
+            }
+          },
+          {
+            "delta": {
+              "bytes_acked": 242761265,
+              "bytes_retrans": 1044752,
+              "bytes_sent": 243806017,
+              "data_segs_out": null,
+              "total_retrans": 722
+            },
+            "id": "r3",
+            "ratios": {
+              "retrans_B_per_sent_B": 0.004285177260411912,
+              "retrans_per_acked_MiB": 3.118585957277822,
+              "retrans_per_data_seg_out": null
+            }
+          },
+          {
+            "delta": {
+              "bytes_acked": 254205881,
+              "bytes_retrans": 834856,
+              "bytes_sent": 255040737,
+              "data_segs_out": null,
+              "total_retrans": 577
+            },
+            "id": "r4",
+            "ratios": {
+              "retrans_B_per_sent_B": 0.003273422159221568,
+              "retrans_per_acked_MiB": 2.3800722061186304,
+              "retrans_per_data_seg_out": null
+            }
+          },
+          {
+            "delta": {
+              "bytes_acked": 106373028,
+              "bytes_retrans": 412360,
+              "bytes_sent": 106785388,
+              "data_segs_out": null,
+              "total_retrans": 285
+            },
+            "id": "r5",
+            "ratios": {
+              "retrans_B_per_sent_B": 0.003861577016510911,
+              "retrans_per_acked_MiB": 2.8093978860881914,
+              "retrans_per_data_seg_out": null
+            }
+          },
+          {
+            "delta": {
+              "bytes_acked": 122620557,
+              "bytes_retrans": 519640,
+              "bytes_sent": 123140197,
+              "data_segs_out": null,
+              "total_retrans": 359
+            },
+            "id": "r6",
+            "ratios": {
+              "retrans_B_per_sent_B": 0.004219905543922428,
+              "retrans_per_acked_MiB": 3.069948410036989,
+              "retrans_per_data_seg_out": null
+            }
+          },
+          {
+            "delta": {
+              "bytes_acked": 234888757,
+              "bytes_retrans": 1446040,
+              "bytes_sent": 236334797,
+              "data_segs_out": null,
+              "total_retrans": 999
+            },
+            "id": "r7",
+            "ratios": {
+              "retrans_B_per_sent_B": 0.006118608086307324,
+              "retrans_per_acked_MiB": 4.459674602475759,
+              "retrans_per_data_seg_out": null
+            }
+          },
+          {
+            "delta": {
+              "bytes_acked": 131475112,
+              "bytes_retrans": 312768,
+              "bytes_sent": 131784984,
+              "data_segs_out": null,
+              "total_retrans": 216
+            },
+            "id": "r8",
+            "ratios": {
+              "retrans_B_per_sent_B": 0.0023733204687417194,
+              "retrans_per_acked_MiB": 1.722701829681651,
+              "retrans_per_data_seg_out": null
+            }
+          }
+        ]
+      }
+    },
+    "sha256": "5f2d590d4e79ed14330ddfa99e9af9523496238d4ab99940c3a000f2a0ffcda7",
+    "source": "138d4fc84636ec1a53ae347e3f36a475d4835ae0:tools/smb-datapath/qualification-8m/sim06/p0-reference-01/tcp.jsonl"
+  },
+  "schema": "eth06-analysis-v1"
+}

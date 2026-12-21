@@ -1,0 +1,36 @@
+{
+  "attachments": {
+    "archive.json": "dd592bd86907c4b48d74ec5a9ac5753e94440ff33b9b1fe74e5f21223e819d8f",
+    "history.json": "725bed8a58746ff7738b5365126bf5370a095225921a98ba87dd184b08338075",
+    "interrupted.json": "d87bd35bc0483e2d600131448e313c9ee9b7ab9cfa0a417d0674e45316e8ae43",
+    "observer.json": "fcbd85eeaaa3ca6a133d91a2037d04f8cf6fcf7ec3465f8bd9ffc92645c51283",
+    "pc.json": "5c75cbbfeaaa7395091c99701a399e63afb7070cdd4813297daafb1b5653216c",
+    "ports.json": "d6a55ad627629e16bbb2df76fd901f062d44f5e423d2a6bd6f34c3fc95f9ead2",
+    "segmentation.json": "137fbdca1705ea9991f67b50dc5abed68b7887c1422d8ce8096a3f57d5b41076"
+  },
+  "fit_allowed": false,
+  "promotion": false,
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01",
+    "python3 -B -m unittest discover -p \"test_eth06*.py\"",
+    "python3 -B -m eth06.ports --config",
+    "python3 -B -m eth06.ports | sha256sum",
+    "python3 -B -m eth06.segmentation",
+    "python3 -B -m eth06.history",
+    "python3 -B -m eth06.analysis --p0 FILE (export P0 blob with git show)",
+    "For observer.json verify eth06.f0.screen(rows) equals effect. For interrupted.json use eth06.txcost.frame_balance(mac).",
+    "Inspect pc.json per flow. Rates exclude first 64 KiB. Global CPU includes the endpoint. Raw socket identities withheld."
+  ],
+  "sources": {
+    "P0": "138d4fc84636ec1a53ae347e3f36a475d4835ae0:tools/smb-datapath/qualification-8m/sim06/p0-reference-01/tcp.jsonl",
+    "P0_sha256": "5f2d590d4e79ed14330ddfa99e9af9523496238d4ab99940c3a000f2a0ffcda7",
+    "forecast_sha256": "749ee8e9aa857aa9b6e4b499911cf6b01d1f43753e32ad4b8481be9ab9d93468",
+    "frozen_before_F0": "0306a573fe7fe0b0646c067d022e7dad6b16a8799bb0571b57d587379e7d567d",
+    "physical": "anonymous projections of separate B manifests, originals private",
+    "reference": "8caabe228351774008f58f93c66f67821f08e9f4",
+    "segmentation_input_sha256": "51faee3bdc47d9563a98995444f64b991823f3f7cd15ee5022403aa079e8c139",
+    "simulator": "6e8952303b6986f10dc998e1d11f7d24f3fe410c"
+  },
+  "topic": "eth06",
+  "version": "v1"
+}

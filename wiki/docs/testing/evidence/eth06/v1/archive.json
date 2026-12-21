@@ -1,0 +1,237 @@
+{
+  "conditional_mac_controls": [
+    {
+      "inversions": 1,
+      "load": "SMB-encrypted+NFS-8",
+      "mae": 104.53521381930348,
+      "mape_pct": 14.121113348100758,
+      "metric": "irq_eth_per_s",
+      "pairs": 3,
+      "series": 5
+    },
+    {
+      "inversions": 1,
+      "load": "SMB-encrypted+NFS-8",
+      "mae": 100.98871941157142,
+      "mape_pct": 11.474295393962356,
+      "metric": "poll_per_s",
+      "pairs": 3,
+      "series": 5
+    },
+    {
+      "inversions": 0,
+      "load": "SMB-encrypted+NFS-8",
+      "mae": 110.54362444760329,
+      "mape_pct": 21.14813085492284,
+      "metric": "irq_eth_per_s",
+      "pairs": 2,
+      "series": 6
+    },
+    {
+      "inversions": 0,
+      "load": "SMB-encrypted+NFS-8",
+      "mae": 118.20166940523922,
+      "mape_pct": 17.966279359812418,
+      "metric": "poll_per_s",
+      "pairs": 2,
+      "series": 6
+    },
+    {
+      "inversions": 2,
+      "load": "SMB-encrypted+NFS-8",
+      "mae": 57.46513940060163,
+      "mape_pct": 7.891763740139694,
+      "metric": "irq_eth_per_s",
+      "pairs": 3,
+      "series": 7
+    },
+    {
+      "inversions": 2,
+      "load": "SMB-encrypted+NFS-8",
+      "mae": 49.60253596981655,
+      "mape_pct": 5.763181283744739,
+      "metric": "poll_per_s",
+      "pairs": 3,
+      "series": 7
+    },
+    {
+      "inversions": 1,
+      "load": "SMB-encrypted+NFS-free",
+      "mae": 539.3621624978263,
+      "mape_pct": 30.18095758937827,
+      "metric": "irq_eth_per_s",
+      "pairs": 3,
+      "series": 5
+    },
+    {
+      "inversions": 1,
+      "load": "SMB-encrypted+NFS-free",
+      "mae": 449.7790057316833,
+      "mape_pct": 21.07366302270012,
+      "metric": "poll_per_s",
+      "pairs": 3,
+      "series": 5
+    },
+    {
+      "inversions": 2,
+      "load": "SMB-encrypted+NFS-free",
+      "mae": 18.099111493789906,
+      "mape_pct": 1.4778729124925352,
+      "metric": "irq_eth_per_s",
+      "pairs": 3,
+      "series": 6
+    },
+    {
+      "inversions": 1,
+      "load": "SMB-encrypted+NFS-free",
+      "mae": 91.16457363062143,
+      "mape_pct": 5.85937152206645,
+      "metric": "poll_per_s",
+      "pairs": 3,
+      "series": 6
+    },
+    {
+      "inversions": 2,
+      "load": "SMB-encrypted+NFS-free",
+      "mae": 366.3494779915211,
+      "mape_pct": 22.6096442319887,
+      "metric": "irq_eth_per_s",
+      "pairs": 3,
+      "series": 7
+    },
+    {
+      "inversions": 2,
+      "load": "SMB-encrypted+NFS-free",
+      "mae": 265.40398738198746,
+      "mape_pct": 13.525798933696342,
+      "metric": "poll_per_s",
+      "pairs": 3,
+      "series": 7
+    }
+  ],
+  "exchange": {
+    "batches": {
+      "pause-02": 14,
+      "rx-01": 3,
+      "threshold-01": 6,
+      "threshold-replicate-01": 4,
+      "validation-01": 4
+    },
+    "previously_opened_session": "s3",
+    "projected_already_included": 18,
+    "records": 31,
+    "successful": 30,
+    "superseded": "pause-01"
+  },
+  "fit_allowed": false,
+  "new_holdout_windows": 0,
+  "physical": {
+    "added": 23,
+    "c2_aborted_windows": 7,
+    "distinct": 99,
+    "joins": {
+      "coalescence": 42,
+      "duplicate_windows": 42,
+      "native": 18,
+      "new_complete": 18,
+      "tcp": 84
+    },
+    "raw_status": {
+      "guard_stop": 4,
+      "success": 95
+    },
+    "retained": 76,
+    "sessions": {
+      "c1-c0-base-215002": {
+        "split": "train",
+        "windows": 6
+      },
+      "c2-c0-base-223425": {
+        "split": "train",
+        "windows": 6
+      },
+      "c2-c0-base-224259": {
+        "split": "validation",
+        "windows": 6
+      },
+      "c2-c0-base-225118": {
+        "split": "validation",
+        "windows": 6
+      },
+      "c2-c0-base-230300": {
+        "split": "validation",
+        "windows": 6
+      },
+      "c2-c0-base-231138": {
+        "split": "validation",
+        "windows": 2
+      },
+      "c2-c0-base-231441": {
+        "split": "validation",
+        "windows": 6
+      },
+      "c2-c0-base-232304": {
+        "split": "validation",
+        "windows": 6
+      },
+      "c2-c0-base-233136": {
+        "split": "validation",
+        "windows": 6
+      },
+      "c2-c0-base-234003": {
+        "split": "validation",
+        "windows": 3
+      },
+      "c2-c0-base-234421": {
+        "split": "validation",
+        "windows": 2
+      },
+      "c2-c0-base-234729": {
+        "split": "validation",
+        "windows": 6
+      },
+      "duration": {
+        "split": "test",
+        "windows": 1
+      },
+      "gnutls-mixed": {
+        "split": "train",
+        "windows": 1
+      },
+      "gnutls-solo": {
+        "split": "train",
+        "windows": 1
+      },
+      "md-A": {
+        "split": "test",
+        "windows": 5
+      },
+      "md-B": {
+        "split": "test",
+        "windows": 5
+      },
+      "md-D": {
+        "split": "test",
+        "windows": 5
+      },
+      "r4-c0-base-204308": {
+        "split": "train",
+        "windows": 2
+      },
+      "r4-c0-base-204617": {
+        "split": "train",
+        "windows": 6
+      },
+      "r4-c0-base-212357": {
+        "split": "train",
+        "windows": 6
+      },
+      "r4-off-201950": {
+        "split": "train",
+        "windows": 6
+      }
+    },
+    "successful_in_aborted_sessions": 5
+  },
+  "schema": "eth06-history-v1"
+}
