@@ -1,0 +1,16 @@
+{
+  "attachments": {
+    "guest.json": "902ce82b363c6735af5de8db66a5e242bbaa2b3d3062bc2adfc4bfc6b3fcfec7"
+  },
+  "fit_allowed": false,
+  "promotion": false,
+  "reproduce": [
+    "Estratto di verifica offline. Per replicare servono gli artefatti ARM926 privati identificati dalle impronte. QEMU avviato senza NIC, initramfs in RAM, due namespace e una coppia VETH.",
+    "Confrontare in sequenza i marcatori di spostamento, isolamento del listener, eco TCP, pulizia e uscita con il log del guest. Nessuna prova del riavvio o di Ethernet fisica."
+  ],
+  "sources": {
+    "input_manifest_sha256": "14e41cff2359476353e330bd72d6058b28adcc653f00cd1ff758589c0711dac6"
+  },
+  "topic": "eth06",
+  "version": "veth-v1"
+}

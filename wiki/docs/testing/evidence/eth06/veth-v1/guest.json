@@ -1,0 +1,38 @@
+{
+  "artifacts": {
+    "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+    "helper": "4e83ed5775775de81772445d232fcbb1a62bd31e2737b7e9a171971606f04c8d",
+    "initramfs": "b8c52e84ead493deaedbec576f5ac320cadd6491daafce476d30d2929d8c6884",
+    "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+    "zimage": "a2a563edeb3c2a6356f078b2e11ff3ccf03872b21f7cae8e9a419b11f0ea1e71"
+  },
+  "config_delta": {
+    "PAGE_POOL": true,
+    "PAGE_POOL_STATS": false,
+    "VETH": true
+  },
+  "cover": [
+    "move VETH peers",
+    "wildcard separation on peer test IPv4",
+    "4096-byte TCP echo",
+    "explicit link teardown and management socket continuity"
+  ],
+  "guest_log_sha256": "3154fb535111332949682ef5a0d38081542feaf44c9b0b6d87a7ce342886c4fe",
+  "markers": [
+    "NS_MOVE_OK",
+    "NS_WILDCARD_SEPARATE_OK",
+    "NS_TCP_4096_OK",
+    "NS_CLEAN_OK",
+    "ETH06_GE1_EXIT=0"
+  ],
+  "open": [
+    "physical Marvell and GE0 impact",
+    "traffic to management address",
+    "broadcast and multicast",
+    "lease expiry and coordinator loss",
+    "unexpected reboot with peer connected"
+  ],
+  "schema": "eth06-f4-veth-smoke-v1",
+  "scope": "RAM-only initramfs, QEMU NIC disabled",
+  "target": "ARM926 VersatilePB emulated"
+}

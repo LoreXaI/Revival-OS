@@ -115,9 +115,42 @@ Entrambe le firme compaiono anche senza un secondo flusso. I due trasferimenti s
 | TX | 6 / 11.782 | 7.616 | 0 | 25 | 0 |
 | RX | 7 / 11.783 | 2.632 | 7 | 0 | 0 |
 
-Il totale TX è compatibile con cinque segmenti da 1.448 B e uno da 376 B. In RX la media è 376 B. I contatori aggregati non identificano la sequenza dei segmenti. Per misurare quanto la concorrenza cambi la frequenza occorrono repliche appaiate, distinguendo ritmo per socket e domanda totale.
+Il totale TX è compatibile con cinque segmenti da 1.448 B e uno da 376 B. In RX la media è 376 B. I contatori aggregati non identificano la sequenza dei segmenti. Le repliche successive distinguono ritmo per socket e domanda totale.
 
 [Due controlli](evidence/eth06/single2-v1/observations.json) · [Metodo](evidence/eth06/single2-v1/manifest.json) · [Impronte](evidence/eth06/single2-v1/SHA256SUMS.txt)
+
+### Quattro blocchi a uno e due flussi
+
+La replica separa **cadenza per connessione e domanda totale**. Le 32 finestre su GE0 nativa hanno superato i controlli in quattro blocchi da otto, con 40 socket e scritture da 64 KiB. Ogni blocco alterna il verso iniziale rispetto al precedente. In TX le sequenze sono ABDC, BCAD, CDBA e DACB. RX segue ciascuna sequenza in ordine inverso. Il riferimento iniziale rimane esterno alla serie.
+
+* A trasferisce 16 MiB a 2 MiB/s.
+* B usa due flussi da 16 MiB ciascuno, entrambi a 2 MiB/s. La tabella distingue i due socket.
+* C trasferisce 32 MiB a 4 MiB/s. Ha la stessa durata nominale e lo stesso volume totale di B.
+* D trasferisce 16 MiB a 4 MiB/s. Mantiene il volume per flusso di B e dimezza la durata nominale.
+
+Segmenti ritrasmessi al mittente. TX indica il NAS che invia e RX il NAS che riceve.
+
+| Verso | Blocco | A | B | C | D |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| TX | 1 | 0 | 7+0 | 23 | 0 |
+| TX | 2 | 0 | 0+0 | 0 | 0 |
+| TX | 3 | 0 | 0+0 | 0 | 0 |
+| TX | 4 | 0 | 0+0 | 0 | 0 |
+| RX | 1 | 5 | 6+8 | 6 | 8 |
+| RX | 2 | 8 | 6+4 | 9 | 2 |
+| RX | 3 | 7 | 3+6 | 9 | 4 |
+| RX | 4 | 4 | 6+4 | 19 | 3 |
+
+**Nessun aumento ripetibile associato ai due flussi.** Nei quattro blocchi TX, B meno A vale +0,21875, 0, 0 e 0 ritrasmissioni per MiB confermato. B meno C vale −0,5, 0, 0 e 0. Le due mediane sono zero. In RX le mediane sono rispettivamente −0,046875 e +0,015625, con cambi di segno. I carichi coprono 384 MiB confermati per verso. Il confronto B con C conserva il volume e la domanda totale, ma cambia anche la cadenza per connessione. Non dimostra equivalenza.
+
+* **NAS trasmittente.** Due socket su venti concentrano 30 ritrasmissioni, 43.440 B in totale, senza DSACK. Solo in quei due socket il ricevitore riporta arrivi fuori ordine (23 e 5). Il conteggio non localizza la perdita né dimostra che i singoli eventi coincidano.
+* **NAS ricevente.** Tutti i venti socket hanno ritrasmissioni. Su ciascuno, i byte ritrasmessi sono esattamente 376 volte il numero delle ritrasmissioni e il numero di DSACK coincide con quest'ultimo. Nel complesso sono 127 eventi e 47.752 B. Questa coincidenza fra contatori non associa i singoli pacchetti. Nessun RTO in entrambi i versi.
+
+**Verifica geometrica successiva a F5.** Su tutti i 40 socket il numero di segmenti dati inviati è più vicino alla previsione per scrittura che a quella continua. Il primo modello prevede 282.624 segmenti per verso. I totali osservati, incluse le ritrasmissioni, sono 282.642 TX e 282.751 RX. Come controllo aritmetico, sottraendo le ritrasmissioni il residuo si annulla in 14 socket TX e 20 RX. Nei sei TX rimanenti mancano complessivamente 12 segmenti rispetto al modello, tutti nei bracci a 4 MiB/s per connessione. Questo calcolo non ricostruisce i confini delle scritture sul filo. La riserva F5 rimane separata e il modello non è stato ricalibrato.
+
+Il [riduttore](https://github.com/LoreXaI/Revival-OS/blob/23f2d83965c7d06a9ae13a03a8266ac42247aeab/tools/kirkwood-sim/qk01/eth06/repeats.py) somma i contatori TCP prima di normalizzare per MiB confermato e per 10.000 segmenti dati inviati. I contrasti sono appaiati per blocco e verso. I contatori generali di CPU e IRQ del NAS coprono una finestra esterna unica anche per B. Comprendono il controllo e il lavoro di fondo. Quattro blocchi sulla stessa configurazione non autorizzano un coefficiente predittivo di perdita o una modifica al driver.
+
+[Estremi ridotti](evidence/eth06/repeats-v1/blocks.json) · [Contrasti per blocco](evidence/eth06/repeats-v1/review.json) · [Manifesto](evidence/eth06/repeats-v1/manifest.json) · [Impronte](evidence/eth06/repeats-v1/SHA256SUMS.txt)
 
 ## Che cosa spiegano i 64 byte di scarto nello storico?
 
@@ -305,6 +338,14 @@ L'ordine dei segmenti/s riflette il ritmo imposto. Restano da validare la capaci
 
 Il modello per raffiche centra due conteggi a 4 MiB/s e sovrastima gli altri quattro. A 8 MiB/s lo scarto va da 103 a 114 segmenti per trasferimento. Tutti i risultati cadono fra le due ipotesi. La graduatoria in segmenti/s segue l'offerta imposta, mentre i due ritmi erano a pari merito nella previsione per MiB. La prova non attesta un confine TCP per ogni scrittura.
 
-A 8 MiB/s si osservano ritrasmissioni anche su una sola connessione TX. Per isolare l'effetto della concorrenza occorrono controlli per ritmo e per socket. La riserva è consumata, con un solo avvio condiviso con lo sviluppo. Restano aperti la calibrazione del costo CPU e la previsione su GE1.
+A 8 MiB/s si osservano ritrasmissioni anche su una sola connessione TX. I [controlli appaiati](#quattro-blocchi-a-uno-e-due-flussi) riguardano ritmi inferiori. La riserva è consumata, con un solo avvio condiviso con lo sviluppo. Restano aperti la calibrazione del costo CPU e la previsione su GE1.
 
 [Osservazioni](evidence/eth06/f5-score-v1/observations.json) · [Esito completo](evidence/eth06/f5-score-v1/result.json) · [Riproduzione](evidence/eth06/f5-score-v1/manifest.json) · [Impronte](evidence/eth06/f5-score-v1/SHA256SUMS.txt)
+
+## Seconda porta e isolamento dei servizi
+
+**GE1 resta scollegata.** La prima configurazione guest non aveva le dipendenze per VETH. Una seconda build ARM926 abilita VETH e Page Pool, con statistiche Page Pool disabilitate. QEMU è avviato senza schede di rete e usa soltanto memoria locale. Lo spostamento delle due estremità virtuali in spazi di rete distinti riesce. Il listener in ascolto su tutti gli indirizzi dello spazio iniziale non risponde sull'indirizzo IPv4 di prova del peer. L'eco TCP trasferisce 4.096 B integri. Dopo la rimozione dei collegamenti la connessione locale di controllo è ancora disponibile.
+
+La prova copre l'isolamento nel guest. H3 non offre lo stesso ambiente. Restano da verificare il traffico verso l'indirizzo di gestione, broadcast e multicast, la scadenza del controllo temporaneo, la perdita del coordinatore e il riavvio inatteso con il cavo inserito. Il risultato non autorizza il collegamento fisico.
+
+[Esito e limiti](evidence/eth06/veth-v1/guest.json) · [Manifesto](evidence/eth06/veth-v1/manifest.json) · [Impronte](evidence/eth06/veth-v1/SHA256SUMS.txt)

@@ -39,7 +39,7 @@ La [fotografia della revisione 4](evidence/eth06/scope-v1/coverage.json) disting
 |---|---|---|---|
 | F1.1 | A3, B2 | [24 finestre native](eth06.md#le-ritrasmissioni-seguono-la-fine-della-scrittura) valide e un tentativo escluso. Tre coppie di host nei due versi, 4 e 8 MiB/s e domanda libera. | Preservare i profili dei client, gli scarti e le differenze di topologia. |
 | F1.2 | A2, A3, B2 | [Cadenza e taglia delle scritture](eth06.md#controprova-a-domanda-costante) verificate. [QK-TCP](eth06.md#qk-tcp-serve-il-marvell-per-produrre-la-stessa-firma) riproduce firme analoghe con cause diverse. [QK-W02](eth06.md#finestra-tcp-e-taglio-interno-alla-risposta) respinge la regola del taglio sempre uguale alla finestra. | Restano aperti tempi di ACK fisici, rapporti per socket e finestre TCP del mittente. |
-| F1.3 | A3, B2 | [Tre gruppi con due flussi](eth06.md#due-flussi-su-ge0) su RAM, con domanda totale di 4 MiB/s. | [Controlli singoli a 2 MiB/s](eth06.md#un-flusso-a-2-mibs) chiusi nei due versi. Repliche appaiate per stimare l’effetto della concorrenza. |
+| F1.3 | A3, B2 | [Tre gruppi con due flussi](eth06.md#due-flussi-su-ge0) su RAM, con domanda totale di 4 MiB/s. | [Controlli singoli a 2 MiB/s](eth06.md#un-flusso-a-2-mibs) chiusi nei due versi. [32 repliche appaiate](eth06.md#quattro-blocchi-a-uno-e-due-flussi) senza aumento ripetibile con due flussi. Verificare su servizi reali. |
 | F1.4 | A3, B1, B2 | Parziale. [Dati storici](eth06.md#che-cosa-spiegano-i-64-byte-di-scarto-nello-storico) disponibili. | Misurare NFS e SMB isolati e concorrenti a pari domanda. Separare costi per MiB, tempi di servizio e ritrasmissioni per segmento e per byte. |
 
 ## F2 · Driver e sonda ETH-T0
@@ -65,7 +65,7 @@ B1 e B2 qualificano i percorsi disponibili. B3 segue integrità, salute, manuten
 | F3.1 | TCP sintetico | Riferimenti a uno e due flussi acquisiti in F1. | Riutilizzare le stesse finestre per confrontare i protocolli a pari domanda. |
 | F3.2a | HTTP | Listener web rilevato, trasporto e metodi da attestare. | GET e PUT se disponibili, isolando solo dati sintetici. |
 | F3.2b | HTTPS | TLS e metodi da attestare. | GET e PUT se disponibili. Registrare TLS e cifrario effettivi, incluso ChaCha20 dove supportato. |
-| F3.3 | NFS | Servizio in lettura e scrittura. Mount NFSv3 TCP sotto autofs identificato. Piano sintetico pronto offline. | Lettura e scrittura isolate, ritmo controllato e libero, poi concorrenza. |
+| F3.3 | NFS | Servizio in lettura e scrittura. Mount NFSv3 TCP sotto autofs identificato. Piano sintetico pronto offline. Prova sospesa per standby e isolamento incompleto fra servizi con identità condivisa. | Lettura e scrittura isolate, ritmo controllato e libero, poi concorrenza. |
 | F3.4 | SMB cifrato | GET diagnostico disponibile. | GET e PUT, firma, provider e continuità del socket. Separare diagnosi e prestazione a sonde spente. |
 | F3.5 | SMB senza cifratura | Condizionato all'isolamento. | Solo dati sintetici e listener separato consentito. Conservare la protezione del servizio ordinario. |
 | F3.6 | SFTP | [Precedenti RC25](performance.md) su profili distinti. | Bloccato. Servizio dati assente nel profilo osservato. Verificare un ambiente isolato distinto dalla gestione SSH. |
@@ -92,7 +92,7 @@ Per ciascuna variante controllare integrità, più client, fork, annullamento, r
 
 | ID | Responsabili | Stato e prova | Prossimo riscontro |
 |---|---|---|---|
-| F4.1 | B2, B3 | GE1 scollegata, i3 sulla LAN, gestione su GE0. Sette listener su indirizzo generico e isolamento insufficiente su H3. Anche al primo guest di prova mancano le dipendenze VETH e Page Pool. | Verificare identità fisica, isolamento dei servizi, profilo locale temporaneo i3 e ritorno indipendente da SSH prima del cavo. A fine turno ripristinare LAN, profilo i3, GE1 e listener. |
+| F4.1 | B2, B3 | GE1 scollegata, i3 sulla LAN, gestione su GE0. Sette listener su indirizzo generico e isolamento insufficiente su H3. [Prova VETH nel secondo guest](eth06.md#seconda-porta-e-isolamento-dei-servizi) superata con NIC assente. Mancano ancora gestione, perdita del controllo e riavvio. | Verificare identità fisica, isolamento dei servizi, profilo locale temporaneo i3 e ritorno indipendente da SSH prima del cavo. A fine turno ripristinare LAN, profilo i3, GE1 e listener. |
 | F4.2 | B, B2 | In attesa dell'isolamento e dell'operatore. | Quiete, entrambe le porte isolate, TX/TX, RX/RX, TX/RX, RX/TX e ordine di partenza invertito. |
 | F4.3 | A2, B1, B2 | Capacità e qualità del servizio aperte. | Offerta uguale per porta, stesso totale e domanda libera. Scambiare ruoli SMB o DLNA e NFS o HTTP, misurare sovrapposizione, starvation e recupero. |
 

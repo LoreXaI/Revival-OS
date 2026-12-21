@@ -1,0 +1,26 @@
+{
+  "attachments": {
+    "blocks.json": "cfdde01607542340cacc4f2cb79e497035afc1b083230436b8dd4cf158400cac",
+    "review.json": "500142a30e5378ab2558c904cf9a34cd71c1057ebf98120c5083295bee130d1a"
+  },
+  "fit_allowed": false,
+  "promotion": false,
+  "reproduce": [
+    "Da qk01 con D impostata alla cartella repeats-v1.",
+    "python3 -B -m eth06.repeats \"$D/blocks.json\" | cmp - \"$D/review.json\"",
+    "python3 -B -m unittest test_eth06_repeats",
+    "Per ricreare blocks.json occorrono i quattro inventari privati. Per ogni socket sottrarre gli estremi TCP del mittente e rcv_ooopack del ricevitore. Confermare i byte consegnati, i cookie ai due estremi, la geometria, il completamento e la pulizia. Per finestra usare un solo intervallo esterno GE0 a 100 Hz, sommare i delta user, nice, system, irq e softirq per busy. Per all_ticks contare i primi otto campi, incluso steal una sola volta. IRQ di porta misurati separatamente."
+  ],
+  "sources": {
+    "code": "23f2d83965c7d06a9ae13a03a8266ac42247aeab",
+    "manifests": [
+      "00a9df31d53f8d7e171b4bc764d82bc0f75ba3bb78341abe2ab3eceb0d050b00",
+      "ad48b5c074b2c6ae695bf0d17726660794057b2387af95b5a770144ff110eec5",
+      "280808532271e9b9fbef37b274b59557273adb70de196c24bbf8a988b1c62ca0",
+      "19051bd47ae8f3991077984283142bd5fe6d321571672152a2534676b70d7273"
+    ],
+    "path": "tools/kirkwood-sim/qk01/eth06/repeats.py"
+  },
+  "topic": "eth06",
+  "version": "repeats-v1"
+}
