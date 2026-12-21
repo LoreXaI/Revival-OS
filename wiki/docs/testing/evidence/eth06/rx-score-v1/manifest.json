@@ -1,0 +1,23 @@
+{
+  "attachments": {
+    "projection.json": "5ca33096392ec6540d1cd887cc06ea1a1a327c51f0b97c3f6cf8bbc843af2f80",
+    "score.json": "98a9f3754006b2425e1e010915ee3d953e0824431d68410cf3de699413f90b3b",
+    "stop.json": "e7f586a874aa31922a9ee9d6299a81b7a11001d05f035ae07446404e04e78abd"
+  },
+  "fit_allowed": false,
+  "promotion": false,
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01",
+    "E=../../../wiki/docs/testing/evidence/eth06",
+    "python3 -B -m eth06.rx_score \"$E/rx-score-v1/projection.json\" 5ca33096392ec6540d1cd887cc06ea1a1a327c51f0b97c3f6cf8bbc843af2f80 | cmp - \"$E/rx-score-v1/score.json\"",
+    "Use the sealed acquisition to check interrupted guard, custody and cleanup. No payload metrics."
+  ],
+  "sources": {
+    "branch": "experimental/kirkwood-sim",
+    "code": "716ab2e57a203e03b53b970f2dc2c44bba920aa2",
+    "freeze": "1777361bbba785dc50438ffb6e8dd3174960f31aed9426d22b4ba9f1ce4d85c4",
+    "source_manifest_sha256": "30abc2994a9b146a31746f9209a16ef22d1617bdc9290d9cef8ed7e44733b8d9"
+  },
+  "topic": "eth06",
+  "version": "rx-score-v1"
+}

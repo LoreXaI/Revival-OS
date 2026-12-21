@@ -140,6 +140,14 @@ Il [criterio congelato](https://github.com/LoreXaI/Revival-OS/tree/716ab2e57a203
 
 [SHA256SUMS.txt](evidence/eth06/rx-v1/SHA256SUMS.txt) · [baseline.json](evidence/eth06/rx-v1/baseline.json) · [forecast.json](evidence/eth06/rx-v1/forecast.json) · [manifest.json](evidence/eth06/rx-v1/manifest.json) · [rx-r2-freeze.json](evidence/eth06/rx-v1/rx-r2-freeze.json) · [s1.json](evidence/eth06/rx-v1/s1.json)
 
+### Arresto prima del primo trasferimento RX R2
+
+La prima risposta della guardia ha segnalato un errore nella verifica dello storage prima del traffico TCP. La variante usata richiedeva due dischi in standby. L'ultimo riferimento li riportava attivi. Il controllo preliminare verificava il RAID inattivo ma non la corrispondenza del profilo energetico. Questa discrepanza è compatibile con lo stop. Il messaggio non identifica la singola condizione fallita.
+
+Una finestra interrotta, cinque mai avviate, pulizia e verifica finale confermate. La riserva è consumata e nessuna previsione ha ricevuto un punteggio. Il prossimo piano dovrà verificare il profilo esplicito di entrambi i dischi prima di aprire la sessione e per tutta la sua durata, senza adattare le regole in corsa.
+
+[SHA256SUMS.txt](evidence/eth06/rx-score-v1/SHA256SUMS.txt) · [manifest.json](evidence/eth06/rx-score-v1/manifest.json) · [projection.json](evidence/eth06/rx-score-v1/projection.json) · [score.json](evidence/eth06/rx-score-v1/score.json) · [stop.json](evidence/eth06/rx-score-v1/stop.json)
+
 ## Due flussi su GE0
 
 Il controllo a flusso singolo non basta per descrivere la trasmissione. Con due connessioni contemporanee su GE0 compaiono ritrasmissioni anche dal NAS verso Ryzen. Ciascun flusso trasferisce 16 MiB da RAM a 2 MiB/s con blocchi da 64 KiB. I sei trasferimenti sono integri. Per ogni gruppo, almeno il 99,87% di ciascun intervallo di trasferimento si sovrappone all'altro, calcolando gli intervalli sui rispettivi clock locali.
@@ -452,3 +460,4 @@ Il [registro F0–F6](eth06-coverage.md) distingue i controlli funzionali dalle 
 * Revisione 6 · [Stati](evidence/eth06/scope-v2/coverage.json) · [Manifesto](evidence/eth06/scope-v2/manifest.json) · [Impronte](evidence/eth06/scope-v2/SHA256SUMS.txt)
 * Revisione 7 · [Stati](evidence/eth06/scope-v3/coverage.json) · [Manifesto](evidence/eth06/scope-v3/manifest.json) · [Impronte](evidence/eth06/scope-v3/SHA256SUMS.txt)
 * Revisione 9 · [Stati](evidence/eth06/scope-v4/coverage.json) · [Manifesto](evidence/eth06/scope-v4/manifest.json) · [Impronte](evidence/eth06/scope-v4/SHA256SUMS.txt)
+* Revisione 10 · [SHA256SUMS.txt](evidence/eth06/scope-v5/SHA256SUMS.txt) · [coverage.json](evidence/eth06/scope-v5/coverage.json) · [manifest.json](evidence/eth06/scope-v5/manifest.json)

@@ -1,0 +1,21 @@
+{
+  "attachments": {
+    "coverage.json": "217ac5e667774c152d55fd21ae241c81ebbe34195503fbb07144eee7cc690577"
+  },
+  "fit_allowed": false,
+  "promotion": false,
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01",
+    "E=../../../wiki/docs/testing/evidence/eth06",
+    "python3 -B -m unittest test_eth06_coverage",
+    "Verify references in the sealed ledger, count each objective once and keep new preflight artifacts separate."
+  ],
+  "sources": {
+    "branch": "experimental/kirkwood-sim",
+    "code": "716ab2e57a203e03b53b970f2dc2c44bba920aa2",
+    "coverage": "10284f8899bfca88f28b15dfd188f1c0fc87e17c6cc22de02ab98a27669b7808",
+    "scope": "before R2, candidate update"
+  },
+  "topic": "eth06",
+  "version": "scope-v5"
+}

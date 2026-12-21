@@ -1,0 +1,50 @@
+{
+  "endpoint_started": false,
+  "exact_failed_condition": null,
+  "files_checked": 28,
+  "fit_allowed": false,
+  "gate_sha256": "4f7015f4fde224e55043846073acaf3696fbf08acf197f1ca23d13820aa278fc",
+  "guard_profile": "standby only",
+  "guardian": {
+    "causes": [
+      {
+        "error": "RuntimeError",
+        "reason": "RuntimeError",
+        "stage": "startup"
+      },
+      {
+        "reason": "remote-storage",
+        "stage": "health"
+      }
+    ],
+    "cleanup_verified": true,
+    "fit_allowed": false,
+    "guard_verified": false,
+    "id": "eth06-f5-rx-r2-01",
+    "integrity": false,
+    "postflight_verified": true,
+    "schema": "eth06-f1-guardian-standby-v2",
+    "smart_minutes": 30,
+    "status": "interrupted",
+    "work_attempted": false
+  },
+  "health_samples": 1,
+  "last_baseline_profile": "spinning",
+  "power_at_failure": null,
+  "scored": false,
+  "session": {
+    "attempted": 1,
+    "eligible": 0,
+    "fit_allowed": false,
+    "split": "reserve",
+    "status": "interrupted",
+    "unstarted": [
+      "eth06-f5-rx-r2-02",
+      "eth06-f5-rx-r2-03",
+      "eth06-f5-rx-r2-04",
+      "eth06-f5-rx-r2-05",
+      "eth06-f5-rx-r2-06"
+    ]
+  },
+  "source_manifest_sha256": "30abc2994a9b146a31746f9209a16ef22d1617bdc9290d9cef8ed7e44733b8d9"
+}

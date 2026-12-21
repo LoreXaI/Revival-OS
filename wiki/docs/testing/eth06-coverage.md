@@ -20,7 +20,11 @@ A ogni lotto chiuso si aggiorna la riga interessata con esito, fonte e prossimo 
 
 ## Prossime decisioni
 
-La revisione 9 copre 38 obiettivi e 88 riferimenti verificati. Tre sono coperti, uno ha esito negativo documentato, 17 sono in corso, 12 in attesa e cinque bloccati. HTTPS passa da bloccato a in corso per il solo GET statico. La [verifica delle identità](identity.md) ha un percorso separato.
+La revisione 10 riparte dai 38 obiettivi e 88 riferimenti precedenti, con 12 documenti di ripresa distinti. La verifica passiva si riferisce allo stesso avvio della qualifica Account. I dati precedenti conservano la versione e le condizioni originali.
+
+[SHA256SUMS.txt](evidence/eth06/scope-v5/SHA256SUMS.txt) · [coverage.json](evidence/eth06/scope-v5/coverage.json) · [manifest.json](evidence/eth06/scope-v5/manifest.json)
+
+La revisione 9 copriva 38 obiettivi e 88 riferimenti verificati. Tre sono coperti, uno ha esito negativo documentato, 17 sono in corso, 12 in attesa e cinque bloccati. HTTPS passa da bloccato a in corso per il solo GET statico. La [verifica delle identità](identity.md) ha un percorso separato.
 
 [coverage.json](evidence/eth06/scope-v4/coverage.json) · [manifest.json](evidence/eth06/scope-v4/manifest.json) · [SHA256SUMS.txt](evidence/eth06/scope-v4/SHA256SUMS.txt)
 
@@ -30,16 +34,16 @@ La verifica passiva successiva alla [revisione 6](evidence/eth06/scope-v2/covera
 
 Storico della revisione 4 · [Stati](evidence/eth06/scope-v1/coverage.json) · [Provenienza](evidence/eth06/scope-v1/manifest.json) · [Impronte](evidence/eth06/scope-v1/SHA256SUMS.txt)
 
-1. **Samba.** Ripetere quiete e trasferimento con ordine invertito. Allineare lo stato dei dischi e le richieste di salute ai bordi prima di confrontare le sei coppie stock. Mantenere sospesi direct e socket.
+1. **Samba.** Qualificare il costo della sorveglianza. Confrontare prima letture esterne e primitive della shell. Per il prototipo C verificare iniezioni di guasto, copertura, costi e arresti equivalenti in quiete e sotto carico. Allineare lo stato dei dischi e le richieste di salute ai bordi prima di confrontare le sei coppie stock. Mantenere sospesi direct e socket.
 2. **Protocolli e storage.** Usare [contenuto identico su oggetti distinti](eth06.md#confronto-tra-protocolli) e attestare cache e ritiro. Riprendere NFS solo con radice di laboratorio isolata, senza modificare le condivisioni di servizio.
-3. **Driver e simulatore.** Confrontare il costo della sonda spenta e accesa su una build completa, cambiare fase di campionamento e conservare nuovi dati per la previsione CPU e IRQ. Valutare la riserva RX R2 prima di adattare il modello. Verificare nel guest il momento in cui il mittente recepisce l'ACK.
+3. **Driver e simulatore.** Confrontare il costo della sonda spenta e accesa su una build completa, cambiare fase di campionamento e conservare nuovi dati per la previsione CPU e IRQ. [RX R2 interrotta](eth06.md#arresto-prima-del-primo-trasferimento-rx-r2), nessun dato TCP. Verificare nel guest il momento in cui il mittente recepisce l'ACK.
 4. **GE1.** Prima del cavo qualificare il ritorno sicuro della porta reale e il riavvio inatteso. Ogni modifica candidata richiede beneficio e regressioni nel proprio dominio.
 
 ## F0 · Riferimento Samba
 
 | ID | Responsabili | Stato e prova | Prossimo riscontro |
 |---|---|---|---|
-| F0.1 | A3, B1 | Controllo dashboard concluso. [Otto GET da RAM](eth06.md#la-dashboard-spiega-la-pausa-fra-quarta-e-quinta-consegna), zero ritrasmissioni e segno misto sul tempo occupato. Conservare la coppia 05 e le derive inverse. La richiesta 5 era pendente alla quarta consegna, la 6 è stata inviata poco dopo. [CPU esterna e sorveglianza](eth06.md#dove-cercare-il-tempo-cpu-fuori-dal-worker) concordano sul GET completo, meno sui primi 4 s. | [Coppia con censimenti](eth06.md#quanto-resta-fuori-dal-worker) acquisita. [Quiete sorvegliata](eth06.md#quiete-con-le-guardie-attive) verificata, copertura per ciclo incompleta. Controllare kernel, IRQ, softirq, reclaim, fault, writeback, CESA e cambi di contesto senza sommare di nuovo il worker. |
+| F0.1 | A3, B1 | Controllo dashboard concluso. [Otto GET da RAM](eth06.md#la-dashboard-spiega-la-pausa-fra-quarta-e-quinta-consegna), zero ritrasmissioni e segno misto sul tempo occupato. Conservare la coppia 05 e le derive inverse. La richiesta 5 era pendente alla quarta consegna, la 6 è stata inviata poco dopo. [CPU esterna e sorveglianza](eth06.md#dove-cercare-il-tempo-cpu-fuori-dal-worker) concordano sul GET completo, meno sui primi 4 s. | [Coppia con censimenti](eth06.md#quanto-resta-fuori-dal-worker) acquisita. [Quiete sorvegliata](eth06.md#quiete-con-le-guardie-attive) verificata. Una [conversione costante](eth06.md#le-attese-di-salute-spiegano-la-cpu-esterna) non spiega i GET. Copertura per ciclo incompleta. Controllare kernel, IRQ, softirq, reclaim, fault, writeback, CESA e cambi di contesto senza sommare di nuovo il worker. |
 | F0.2 | A, B | Sospeso il confronto prestazionale. [Soglie MEM-03](evidence/mem03-close/v1/protocol-v1.json) invariate. | Correggere solo effetti dimostrati del banco. Sei coppie A/A valide prima del confronto fra patch. |
 
 ## F1 · LAN e TCP
