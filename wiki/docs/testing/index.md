@@ -1,6 +1,6 @@
 # Collaudi
 
-**SYS-01 · Protezione storage.** [Consegna dei campioni, contesa e ripresa](sys-01-functional.md) documenta la correzione integrata nella candidata 1.91, le prove di guasto in laboratorio e la verifica sul NAS. La politica termica resta invariata.
+**SATA-02 · Prototipo archiviato.** [Recupero di un risveglio attraverso uno stato incerto](sys-01-functional.md#sata-02-risveglio-dopo-risposta-ata-incerta) in `experimental/sys-01-wake`. Verificato in laboratorio, escluso dalla [candidata 1.91](https://github.com/LoreXaI/Revival-OS/blob/e7fc907e0dbbcfcca27256e5a6f19b7016e2a3ad/wiki/docs/testing/sys-01-functional.md). Il collaudo H3 riguarda la [sincronizzazione storage della base](sys-01-functional.md#verifica-sul-nas).
 
 Il collaudo della candidata [Concessioni Samba per account](accounts.md) verifica la coerenza tra regola della condivisione principale e riepilogo nella dashboard.
 
