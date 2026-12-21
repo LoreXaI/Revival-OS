@@ -1,0 +1,81 @@
+/* Host-only test. No DMA or memory copy is executed. */
+#include <assert.h>
+#include <stdbool.h>
+#include <stdio.h>
+#define BIT(i) (1U << (i))
+#define MaxSector (~0ULL)
+#define unlikely(x) (x)
+#define atomic_inc(x) (++*(x))
+/* FLAGS */
+struct control {
+	enum async_tx_flags flags;
+	void *depend_tx, *cb_fn, *cb_param, *scribble;
+};
+
+static enum async_tx_flags marker(int level, bool frombio, bool tx,
+				  unsigned long long reshape)
+{
+	struct md { unsigned long long reshape_position; } md = {reshape};
+	struct raid { int level; struct md *mddev; } array = {level, &md}, *conf = &array;
+	enum async_tx_flags flags = 0;
+	(void)conf;
+	(void)tx;
+/* SETUP */
+	return flags;
+}
+
+#ifdef CONFIG_ASYNC_TX_DMA
+static unsigned int mem03_bypasses;
+static bool selected(bool mem03_cpu_biofill, bool has_device, struct control *submit,
+		     size_t len, unsigned int src_offset, unsigned int dest_offset, bool alias)
+{
+	int a, b;
+	void *device = has_device ? &a : NULL;
+	void *src = &a, *dest = alias ? &a : &b;
+	unsigned long before = mem03_bypasses;
+/* SELECT */
+	assert(mem03_bypasses == before + (has_device && !device));
+	return mem03_bypasses != before;
+}
+
+int main(void)
+{
+	struct control ok = {.flags = marker(5, false, false, MaxSector)};
+	assert(ok.flags == ASYNC_TX_MEM03_BIOFILL);
+	assert(!marker(4, false, false, MaxSector));
+	assert(!marker(6, false, false, MaxSector));
+	assert(!marker(5, false, false, 1));
+	assert(!marker(5, false, true, MaxSector));
+	assert(marker(5, true, false, MaxSector) == ASYNC_TX_FENCE);
+	assert(!selected(false, true, &ok, 4096, 0, 0, false));
+	assert(!selected(true, false, &ok, 4096, 0, 0, false));
+	assert(!selected(true, true, &ok, 4096, 1, 0, false));
+	assert(!selected(true, true, &ok, 4096, 0, 1, false));
+	assert(!selected(true, true, &ok, 4096, 0, 0, true));
+	assert(!selected(true, true, &ok, 4095, 0, 0, false));
+	assert(!selected(true, true, &ok, 4097, 0, 0, false));
+	for (unsigned int i = 0; i < 128; i++) {
+		struct control s = {.flags=i};
+		assert(selected(true, true, &s, 4096, 0, 0, false) ==
+		       (PAGE_SIZE == 4096 && i == ASYNC_TX_MEM03_BIOFILL));
+	}
+#define EXCLUDE(field) do { struct control s = ok; s.field = &s; \
+	assert(!selected(true, true, &s, 4096, 0, 0, false)); } while (0)
+	EXCLUDE(depend_tx);
+	EXCLUDE(cb_fn);
+	EXCLUDE(cb_param);
+	EXCLUDE(scribble);
+	assert(mem03_bypasses == (PAGE_SIZE == 4096));
+	printf("PAGE_SIZE=%u bypasses=%u PASS\n", PAGE_SIZE, mem03_bypasses);
+}
+#else
+int main(void)
+{
+#ifdef ASYNC_TX_MEM03_BIOFILL
+#error Hint present with ASYNC_TX_DMA off
+#endif
+	assert(!marker(5, false, false, MaxSector));
+	assert(marker(5, true, false, MaxSector) == ASYNC_TX_FENCE);
+	puts("CONFIG_ASYNC_TX_DMA disabled PASS");
+}
+#endif

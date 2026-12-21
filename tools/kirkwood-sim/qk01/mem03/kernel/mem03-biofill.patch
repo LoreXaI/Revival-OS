@@ -1,0 +1,79 @@
+diff --git a/buildroot/board/ts419/patches/linux/0010-mem03-raid5-biofill.patch b/buildroot/board/ts419/patches/linux/0010-mem03-raid5-biofill.patch
+new file mode 100644
+--- /dev/null
++++ b/buildroot/board/ts419/patches/linux/0010-mem03-raid5-biofill.patch
+@@ -0,0 +1,74 @@
++--- a/include/linux/async_tx.h
+++++ b/include/linux/async_tx.h
++@@ -58,6 +58,11 @@
++ 	ASYNC_TX_PQ_XOR_DST	 = (1 << 4),
++ };
++ 
+++#ifdef CONFIG_ASYNC_TX_DMA
+++/* Private RAID5 read hint, unused by async_tx_submit() in Linux 6.12.119. */
+++#define ASYNC_TX_MEM03_BIOFILL ((enum async_tx_flags)BIT(5))
+++#endif
+++
++ /**
++  * struct async_submit_ctl - async_tx submission/completion modifiers
++  * @flags: submission modifiers
++--- a/drivers/md/raid5.c
+++++ b/drivers/md/raid5.c
++@@ -1386,6 +1386,10 @@
++ 
++ 	if (frombio)
++ 		flags |= ASYNC_TX_FENCE;
+++#ifdef CONFIG_ASYNC_TX_DMA
+++	else if (!tx && conf->level == 5 && conf->mddev->reshape_position == MaxSector)
+++		flags = ASYNC_TX_MEM03_BIOFILL;
+++#endif
++ 	init_async_submit(&submit, flags, tx, NULL, NULL, NULL);
++ 
++ 	bio_for_each_segment(bvl, bio, iter) {
++--- a/crypto/async_tx/async_memcpy.c
+++++ b/crypto/async_tx/async_memcpy.c
++@@ -16,6 +16,27 @@
++ #include <linux/mm.h>
++ #include <linux/dma-mapping.h>
++ #include <linux/async_tx.h>
+++
+++#ifdef CONFIG_ASYNC_TX_DMA
+++static bool mem03_cpu_biofill;
+++module_param(mem03_cpu_biofill, bool, 0444);
+++MODULE_PARM_DESC(mem03_cpu_biofill,
+++		 "Use CPU for independent 4 KiB RAID5 biofill copies (default off)");
+++
+++static atomic_t mem03_bypasses = ATOMIC_INIT(0);
+++
+++static int mem03_read_bypasses(char *buf, const struct kernel_param *kp)
+++{
+++	return sysfs_emit(buf, "%u\n", (unsigned int)atomic_read(&mem03_bypasses));
+++}
+++
+++static const struct kernel_param_ops mem03_ops = {
+++	.get = mem03_read_bypasses,
+++};
+++module_param_cb(mem03_biofill_bypasses, &mem03_ops, NULL, 0444);
+++MODULE_PARM_DESC(mem03_biofill_bypasses,
+++		 "DMA channel found but bypassed by MEM-03, modulo 2^32");
+++#endif
++ 
++ /**
++  * async_memcpy - attempt to copy memory with a dma engine.
++@@ -39,6 +60,16 @@
++ 	struct dma_async_tx_descriptor *tx = NULL;
++ 	struct dmaengine_unmap_data *unmap = NULL;
++ 
+++#ifdef CONFIG_ASYNC_TX_DMA
+++	/* A preceding segment may have installed a dependency since init. */
+++	if (unlikely(mem03_cpu_biofill) && device && PAGE_SIZE == 4096 &&
+++	    submit->flags == ASYNC_TX_MEM03_BIOFILL && !submit->depend_tx &&
+++	    !submit->cb_fn && !submit->cb_param && !submit->scribble &&
+++	    len == PAGE_SIZE && !src_offset && !dest_offset && src != dest) {
+++		atomic_inc(&mem03_bypasses);
+++		device = NULL;
+++	}
+++#endif
++ 	if (device)
++ 		unmap = dmaengine_get_unmap_data(device->dev, 2, GFP_NOWAIT);
++ 

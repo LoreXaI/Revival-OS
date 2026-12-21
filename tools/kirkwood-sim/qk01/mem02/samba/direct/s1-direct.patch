@@ -1,0 +1,176 @@
+diff --git a/buildroot/full-system/samba-s1/tx.c b/buildroot/full-system/samba-s1/tx.c
+index c5d9b87..045a5f3 100644
+--- a/buildroot/full-system/samba-s1/tx.c
++++ b/buildroot/full-system/samba-s1/tx.c
+@@ -137,7 +137,7 @@ static bool finish(struct tx *t, struct cipher_pair *p)
+ /* As in the r4 helper, one fresh operation socket and exact returns only.
+  * Supply the CBC IV explicitly on every lot, including the initial zero IV.
+  * No MSG_MORE, output published by the transport only into private scratch. */
+-static bool afalg(struct tx *t, int fd, uint8_t *blocks, size_t bytes,
++static bool afalg(struct tx *t, int fd, const uint8_t *input, uint8_t *blocks, size_t bytes,
+                   const uint8_t *iv, size_t tx_size, size_t rx_size)
+ {
+     enum { IV_DATA = sizeof(struct af_alg_iv) + BLOCK };
+@@ -145,7 +145,7 @@ static bool afalg(struct tx *t, int fd, uint8_t *blocks, size_t bytes,
+         struct cmsghdr align;
+         uint8_t bytes[CMSG_SPACE(sizeof(uint32_t)) + CMSG_SPACE(IV_DATA)];
+     } control = {0};
+-    struct iovec data = {blocks, tx_size};
++    struct iovec data = {(void *)input, tx_size}; /* sendmsg only, never recv */
+     struct msghdr request = {
+         .msg_iov = &data, .msg_iovlen = 1, .msg_control = control.bytes,
+         .msg_controllen = CMSG_SPACE(sizeof(uint32_t)) + (iv ? CMSG_SPACE(IV_DATA) : 0),
+@@ -191,7 +191,7 @@ static bool afalg(struct tx *t, int fd, uint8_t *blocks, size_t bytes,
+ }
+
+ static bool encrypt_blocks(struct tx *t, const struct cipher_pair *p,
+-                           struct workspace *w, size_t n, bool cbc)
++                           struct workspace *w, const uint8_t *input, size_t n, bool cbc)
+ {
+     if (!n || n % BLOCK || n > t->batch || atomic_load(&t->gate) != PENDING)
+         return false;
+@@ -211,7 +211,7 @@ static bool encrypt_blocks(struct tx *t, const struct cipher_pair *p,
+         if (cbc) {
+             uint8_t iv[BLOCK];
+             memcpy(iv, w->chain, BLOCK);
+-            cbc_aes128_encrypt(&p->fixture, iv, rx_size, w->blocks, w->blocks);
++            cbc_aes128_encrypt(&p->fixture, iv, rx_size, w->blocks, input);
+             explicit_bzero(iv, sizeof(iv));
+         } else {
+             aes128_encrypt(&p->fixture, rx_size, w->blocks, w->blocks);
+@@ -220,7 +220,7 @@ static bool encrypt_blocks(struct tx *t, const struct cipher_pair *p,
+             return false;
+     } else
+ #endif
+-    if (!afalg(t, cbc ? p->cbc : p->ecb, w->blocks, n, cbc ? w->chain : NULL,
++    if (!afalg(t, cbc ? p->cbc : p->ecb, input, w->blocks, n, cbc ? w->chain : NULL,
+                       tx_size, rx_size))
+         return false;
+     if (cbc) {
+@@ -283,11 +283,25 @@ static bool ccm_mac(struct tx *t, const struct cipher_pair *p, struct workspace
+     size_t used = PREFIX, left = t->length;
+     do {
+         size_t n = left < t->batch - used ? left : t->batch - used;
+-        visit(t, &c, w->blocks + used, n, true);
++        /* Disjoint vectors, held exclusively by the caller until return.
++         * Borrow only a whole payload span through the synchronous send.
++         * Keep prefix, padding and all output private. */
++        const uint8_t *input = w->blocks;
++        if (!used && n % BLOCK == 0 && t->length > 131072 && t->count == 3 &&
++            c.i == 2 && c.offset < t->v[2].iov_len && n <= t->v[2].iov_len - c.offset) {
++            input = (const uint8_t *)t->v[2].iov_base + c.offset;
++            c.offset += n;
++            if (c.offset == t->v[2].iov_len) {
++                ++c.i;
++                c.offset = 0;
++            }
++        } else {
++            visit(t, &c, w->blocks + used, n, true);
++        }
+         used += n;
+         /* The prefix and every non-final lot are whole blocks. */
+         memset(w->blocks + used, 0, block_round(used) - used);
+-        if (!encrypt_blocks(t, p, w, block_round(used), true))
++        if (!encrypt_blocks(t, p, w, input, block_round(used), true))
+             return false;
+         used = 0;
+         left -= n;
+@@ -304,7 +318,7 @@ static bool ccm_stream(struct tx *t, const struct cipher_pair *p, struct workspa
+         size_t n = left < t->batch - used ? left : t->batch - used;
+         size_t bytes = used + block_round(n);
+         counters(w->blocks, nonce, first, bytes);
+-        if (!encrypt_blocks(t, p, w, bytes, false))
++        if (!encrypt_blocks(t, p, w, w->blocks, bytes, false))
+             return false;
+         if (!first)
+             memxor3(w->tag, w->chain, w->blocks, BLOCK);
+diff --git a/tools/smb-s1/check.py b/tools/smb-s1/check.py
+index 2b91c4c..463d661 100644
+--- a/tools/smb-s1/check.py
++++ b/tools/smb-s1/check.py
+@@ -11,7 +11,12 @@ def require(condition, label):
+         raise ValueError(f"mismatch: {label}")
+
+
+-def check(root):
++def check(root, direct=False):
++    def gathered(n):
++        if not direct or n <= 131072:
++            return n
++        return 122816 + ((n - 122816) % 122880 if n % 16 else 0)
++
+     # RC-INT-01 receipts predate the two AF_ALG accept failure cases.
+     errors = root / "accept-errors.csv"
+     manifest = root / "results.sha256"
+@@ -56,7 +61,7 @@ def check(root):
+             padded = (n + 15) // 16 * 16
+             cbc, ecb = padded + 64, padded + 16
+             a, b = (cbc + batch - 1) // batch, (ecb + batch - 1) // batch
+-            expected = [a, b, cbc, ecb, min(batch, cbc), n, n, 122912, min(batch, cbc),
++            expected = [a, b, cbc, ecb, min(batch, cbc), gathered(n), n, 122912, min(batch, cbc),
+                         min(batch, ecb), cbc - batch*(a-1), ecb - batch*(b-1)]
+             expected.extend([6, a+b, a+b, a+b, a+b+2] if path == "host-afalg.csv" else [0]*5)
+             require(list(map(int, row[3:])) == expected, (path, n, "batch accounting"))
+@@ -64,7 +69,7 @@ def check(root):
+         with (root / f"{mode}.csv").open() as stream:
+             records = list(csv.reader(stream))
+         if mode == "abort":
+-            require(records == ["discard,1048656,-40,9,2,1048720,245760,122880,1048656,122864,122912".split(",")],
++            require(records == [f"discard,1048656,-40,9,2,1048720,245760,122880,{gathered(1048656)},122864,122912".split(",")],
+                     "withdraw after partial TX")
+             continue
+         data = "fixture" if mode == "fixture" else "decline"
+@@ -82,7 +87,7 @@ def check(root):
+                 padded = (n + 15) // 16 * 16
+                 cbc, ecb = padded + 64, padded + 16
+                 stats = [(cbc+122879)//122880, (ecb+122879)//122880, cbc, ecb,
+-                         122880, n, n, 122912]
++                         122880, gathered(n), n, 122912]
+             if route == "decline" and mode == "regular":
+                 stats[-1] = 122912
+             require(list(map(int, row[2:])) == [rc, *stats], (mode, i, "result"))
+@@ -90,4 +95,6 @@ def check(root):
+
+
+ if __name__ == "__main__":
+-    check(Path(sys.argv[1]))
++    if len(sys.argv) not in (2, 3) or sys.argv[2:] not in ([], ["--direct"]):
++        raise SystemExit("usage: check.py DIR [--direct]")
++    check(Path(sys.argv[1]), direct=len(sys.argv) == 3)
+diff --git a/tools/smb-s1/replay.sh b/tools/smb-s1/replay.sh
+index f7f6354..3f89576 100755
+--- a/tools/smb-s1/replay.sh
++++ b/tools/smb-s1/replay.sh
+@@ -115,6 +115,6 @@ for name in shapes shapes-s1; do
+     test ! -s "$trace"
+ done
+ sed -E 's#^.*/(bridge|tx)\.c:#\1.c:#' bridge.su tx.su >stack.tsv
+-python3 -B "$tests/check.py" "$PWD"
++python3 -B "$tests/check.py" "$PWD" --direct
+ sha256sum bindings.txt overlay.sha256 checks.csv host.csv host-afalg.csv arm.csv regular.csv fixture.csv \
+     nomem.csv abort.csv accept-errors.csv service.txt stack.tsv >results.sha256
+diff --git a/tools/smb-s1/test.c b/tools/smb-s1/test.c
+index 64c13d9..1d79cf3 100644
+--- a/tools/smb-s1/test.c
++++ b/tools/smb-s1/test.c
+@@ -39,7 +39,7 @@ static void known_answers(enum provider mode)
+         w->chain[i] = i;
+     for (size_t i = 0; i < 2; ++i) {
+         memcpy(w->blocks, p + i * BLOCK, BLOCK);
+-        CHECK(encrypt_blocks(&c, &pair, w, BLOCK, true));
++        CHECK(encrypt_blocks(&c, &pair, w, w->blocks, BLOCK, true));
+         CHECK(!memcmp(w->blocks, expected + i * BLOCK, BLOCK));
+     }
+     CHECK(finish(&c, &pair));
+@@ -165,7 +165,10 @@ static void test_length(enum provider mode, size_t n)
+     oracle(&f, n == 131073);
+     const struct counters *s = &t->stats;
+     size_t padded = (n + 15) / 16 * 16;
+-    CHECK(s->gathered == n && s->xored == n && s->wipe == (batch + 2 * BLOCK));
++    size_t gathered = n <= 131072 ? n : batch - PREFIX;
++    if (n > 131072 && n % BLOCK)
++        gathered += (n + PREFIX) % batch;
++    CHECK(s->gathered == gathered && s->xored == n && s->wipe == (batch + 2 * BLOCK));
+     CHECK(s->cbc_bytes == padded + 64 && s->ecb_bytes == padded + 16);
+     CHECK(s->cbc == (padded + 64 + batch - 1) / batch);
+     CHECK(s->ecb == (padded + 16 + batch - 1) / batch);
