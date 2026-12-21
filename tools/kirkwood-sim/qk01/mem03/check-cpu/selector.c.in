@@ -1,0 +1,198 @@
+/* Host-only test of extracted logic with single-threaded stubs. */
+#include <assert.h>
+#include <stdbool.h>
+#include <stdio.h>
+#include <string.h>
+#define BIT(i) (1UL << (i))
+#define MaxSector (~0ULL)
+#define unlikely(x) (x)
+#define READ_ONCE(x) (x)
+#define atomic_inc(x) (++*(x))
+#define test_bit(i, addr) (*(addr) & BIT(i))
+#define mddev_is_dm(md) (!(md)->gendisk)
+#define RAID5_STRIPE_SIZE(c) ((c)->size)
+#define check_mode (BIT(MD_RECOVERY_RUNNING) | BIT(MD_RECOVERY_SYNC) | \
+                    BIT(MD_RECOVERY_REQUESTED) | BIT(MD_RECOVERY_CHECK))
+/* MARKER */
+/* FLAGS */
+enum { MD_RECOVERY_RUNNING, MD_RECOVERY_SYNC, MD_RECOVERY_REQUESTED,
+       MD_RECOVERY_CHECK, STRIPE_SYNCING, STRIPE_EXPANDING, STRIPE_EXPAND_SOURCE,
+       R5_NeedReplace, R5_WantReplace };
+struct mddev {
+	int level, raid_disks, degraded, gendisk;
+	unsigned long recovery;
+	unsigned long long reshape_position;
+};
+struct r5conf {
+	struct mddev *mddev;
+	int level, size;
+};
+struct stripe_head {
+	struct r5conf *raid_conf;
+	int disks;
+	unsigned long state;
+	struct { unsigned long flags; } dev[3];
+};
+struct async_submit_ctl {
+	enum async_tx_flags flags;
+	void *depend_tx, *cb_fn, *cb_param, *scribble;
+};
+/* ELIGIBLE */
+static enum async_tx_flags tag(struct stripe_head *sh)
+{
+	struct async_submit_ctl submit = {0};
+	(void)sh;
+/* TAG */
+	return submit.flags;
+}
+
+#if defined(CONFIG_ASYNC_TX_DMA) && !defined(CONFIG_SMP)
+static bool mem03_cpu_check_p;
+static unsigned int mem03_bypasses;
+struct page { bool high; unsigned char data[4096]; };
+#define PageHighMem(p) ((p)->high)
+#define page_address(p) ((void *)(p)->data)
+#define async_tx_quiesce(ptr) assert(!*(ptr))
+#define async_tx_sync_epilog(s) assert(!(s)->cb_fn)
+#define SUM_CHECK_P 0
+#define MAX_XOR_BLOCKS 4
+#define min(a,b) ((a) < (b) ? (a) : (b))
+static void *memchr_inv(void *data, int val, size_t len)
+{
+	unsigned char *p = data;
+	for (size_t i = 0; i < len; ++i)
+		if (p[i] != val)
+			return p + i;
+	return NULL;
+}
+static void xor_blocks(int cnt, size_t len, unsigned char *dest, void **src)
+{
+	assert(cnt == 2 && len == 4096);
+	for (size_t i = 0; i < len; i++)
+		for (int j = 0; j < cnt; j++)
+			dest[i] ^= ((unsigned char *)src[j])[i];
+}
+/* GUARD */
+/* SYNC */
+/* ZERO */
+static bool have_channel = true;
+static void *async_xor_offs(struct page *dest, unsigned int offset, struct page **src_list,
+			    unsigned int *src_offs, int src_cnt, size_t len,
+			    struct async_submit_ctl *submit)
+{
+	void *chan = have_channel ? submit : NULL, *device = chan;
+	unsigned int before = mem03_bypasses;
+/* BYPASS */
+	assert(device == chan);
+	assert(mem03_bypasses == before + (have_channel && !device));
+	if (device || !have_channel)
+		return submit; /* Only exercise the forced synchronous branch. */
+	{
+/* DROP */
+	}
+	return NULL;
+}
+
+static void validate(struct page *dest, unsigned int offset, struct page **src_list,
+		     unsigned int *src_offs, int src_cnt, size_t len,
+		     unsigned int *result, struct async_submit_ctl *submit)
+{
+	void *tx;
+	enum async_tx_flags flags_orig = submit->flags;
+/* VAL */
+}
+
+int main(void)
+{
+	struct mddev md = {5, 3, 0, 1, check_mode, MaxSector};
+	struct r5conf conf = {&md, 5, 4096};
+	struct stripe_head sh = {&conf, 3, BIT(STRIPE_SYNCING), {{0}}};
+	struct page p[3] = {0};
+	struct page *src[] = {p, p + 1, p + 2};
+	unsigned int off[] = {0, 0, 0};
+	void *tmp[3];
+	struct async_submit_ctl s = {.flags = tag(&sh), .scribble = tmp};
+	const unsigned int normal = ASYNC_TX_MEM03_CHECK_P | ASYNC_TX_XOR_DROP_DST;
+	assert(s.flags == (PAGE_SIZE == 4096 ? ASYNC_TX_MEM03_CHECK_P : 0));
+	for (unsigned long flags = 0; flags < 16384; flags++) {
+		md.recovery = flags;
+		assert(tag(&sh) == (flags == check_mode ? s.flags : 0));
+	}
+	md.recovery = check_mode;
+#define REJECT(field, bad) do { __auto_type saved = (field); (field) = (bad); \
+	assert(!tag(&sh)); (field) = saved; } while (0)
+	REJECT(md.level, 4);
+	REJECT(conf.level, 6);
+	REJECT(md.raid_disks, 4);
+	REJECT(md.gendisk, 0);
+	REJECT(md.degraded, 1);
+	REJECT(md.reshape_position, 0);
+	REJECT(conf.size, 512);
+	REJECT(sh.state, 0);
+	REJECT(sh.state, sh.state | BIT(STRIPE_EXPANDING));
+	REJECT(sh.state, sh.state | BIT(STRIPE_EXPAND_SOURCE));
+	REJECT(sh.disks, 4);
+	REJECT(sh.dev[1].flags, BIT(R5_NeedReplace));
+	REJECT(sh.dev[2].flags, BIT(R5_WantReplace));
+	s.flags = normal;
+#define MISS(dst, pos, pages, offsets, n, size) \
+	assert(async_xor_offs(dst, pos, pages, offsets, n, size, &s) == &s)
+#define UNSELECTED() MISS(p, 0, src, off, 3, 4096)
+	UNSELECTED();
+	mem03_cpu_check_p = true;
+	have_channel = false;
+	UNSELECTED();
+	have_channel = true;
+	MISS(p + 1, 0, src, off, 3, 4096);
+	MISS(p, 1, src, off, 3, 4096);
+	MISS(p, 0, NULL, off, 3, 4096);
+	MISS(p, 0, src, NULL, 3, 4096);
+	MISS(p, 0, src, off, 4, 4096);
+	MISS(p, 0, src, off, 3, 4095);
+	MISS(p, 0, src, off, 3, 4097);
+#define EXCLUDE(field, bad) do { __auto_type saved = (field); (field) = (bad); \
+	UNSELECTED(); (field) = saved; } while (0)
+	EXCLUDE(s.scribble, NULL);
+	EXCLUDE(s.depend_tx, &s);
+	EXCLUDE(s.cb_fn, &s);
+	EXCLUDE(s.cb_param, &s);
+	for (int i = 0; i < 3; i++) {
+		EXCLUDE(src[i], NULL);
+		EXCLUDE(off[i], 1);
+		EXCLUDE(p[i].high, true);
+	}
+	EXCLUDE(src[1], p);
+	EXCLUDE(src[2], p + 1);
+	for (unsigned int i = 0; i < 128; i++)
+		if (i != normal || PAGE_SIZE != 4096)
+			EXCLUDE(s.flags, i);
+	assert(!mem03_bypasses);
+	if (PAGE_SIZE == 4096) {
+		const int mismatch[] = {-1, 0, 2048, 4095};
+		s.flags = tag(&sh);
+		for (int t = 0; t < 4; t++) {
+			unsigned int result = 99;
+			for (int i = 0; i < 4096; i++) {
+				p[1].data[i] = i * 19;
+				p[2].data[i] = 91 + i;
+				p[0].data[i] = p[1].data[i] ^ p[2].data[i] ^ (i == mismatch[t]);
+			}
+			struct page originals[] = {p[1], p[2]};
+			validate(p, 0, src, off, 3, 4096, &result, &s);
+			assert(s.flags == tag(&sh) && result == (unsigned int)(t != 0));
+			assert(!memcmp(originals, &p[1], sizeof(originals)));
+			assert(mem03_bypasses == (unsigned int)t + 1);
+		}
+	}
+	printf("PAGE_SIZE=%u bypasses=%u PASS\n", PAGE_SIZE, mem03_bypasses);
+}
+#else
+#ifdef ASYNC_TX_MEM03_CHECK_P
+#error Unexpected marker
+#endif
+int main(void)
+{
+	assert(!tag(NULL));
+	puts("No marker PASS");
+}
+#endif

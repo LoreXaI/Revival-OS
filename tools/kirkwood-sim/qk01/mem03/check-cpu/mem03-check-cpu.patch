@@ -1,0 +1,135 @@
+diff --git a/buildroot/board/ts419/patches/linux/0011-mem03-raid5-check-cpu.patch b/buildroot/board/ts419/patches/linux/0011-mem03-raid5-check-cpu.patch
+new file mode 100644
+--- /dev/null
++++ b/buildroot/board/ts419/patches/linux/0011-mem03-raid5-check-cpu.patch
+@@ -0,0 +1,130 @@
++--- a/include/linux/async_tx.h
+++++ b/include/linux/async_tx.h
++@@ -32,6 +32,12 @@
++ 	struct rcu_head rcu;
++ 	atomic_t count;
++ };
+++
+++#if defined(CONFIG_ARM) && defined(CONFIG_MV_XOR) && \
+++	defined(CONFIG_ASYNC_TX_DMA) && !defined(CONFIG_SMP)
+++/* Private hint for the RAID5 P validation fallback only (Linux 6.12.119). */
+++#define ASYNC_TX_MEM03_CHECK_P ((enum async_tx_flags)BIT(6))
+++#endif
++ 
++ /**
++  * async_tx_flags - modifiers for the async_* calls
++--- a/drivers/md/raid5.c
+++++ b/drivers/md/raid5.c
++@@ -2208,6 +2208,34 @@
++ 	raid5_release_stripe(sh);
++ }
++ 
+++#ifdef ASYNC_TX_MEM03_CHECK_P
+++static bool mem03_check_p_eligible(struct stripe_head *sh)
+++{
+++	struct r5conf *conf = sh->raid_conf;
+++	struct mddev *mddev = conf->mddev;
+++	const unsigned long check = BIT(MD_RECOVERY_RUNNING) |
+++		BIT(MD_RECOVERY_SYNC) | BIT(MD_RECOVERY_REQUESTED) |
+++		BIT(MD_RECOVERY_CHECK);
+++	int i;
+++
+++	/* Advisory snapshot only. MD retains all sync and repair decisions. */
+++	if (PAGE_SIZE != 4096 || RAID5_STRIPE_SIZE(conf) != PAGE_SIZE ||
+++	    conf->level != 5 || sh->disks != 3 || mddev_is_dm(mddev) ||
+++	    READ_ONCE(mddev->level) != 5 || READ_ONCE(mddev->raid_disks) != 3 ||
+++	    READ_ONCE(mddev->recovery) != check || READ_ONCE(mddev->degraded) ||
+++	    READ_ONCE(mddev->reshape_position) != MaxSector ||
+++	    !test_bit(STRIPE_SYNCING, &sh->state) ||
+++	    test_bit(STRIPE_EXPANDING, &sh->state) ||
+++	    test_bit(STRIPE_EXPAND_SOURCE, &sh->state))
+++		return false;
+++	for (i = 0; i < sh->disks; i++)
+++		if (test_bit(R5_NeedReplace, &sh->dev[i].flags) ||
+++		    test_bit(R5_WantReplace, &sh->dev[i].flags))
+++			return false;
+++	return true;
+++}
+++#endif
+++
++ static void ops_run_check_p(struct stripe_head *sh, struct raid5_percpu *percpu)
++ {
++ 	int disks = sh->disks;
++@@ -2240,6 +2268,10 @@
++ 
++ 	init_async_submit(&submit, 0, NULL, NULL, NULL,
++ 			  to_addr_conv(sh, percpu, 0));
+++#ifdef ASYNC_TX_MEM03_CHECK_P
+++	if (mem03_check_p_eligible(sh))
+++		submit.flags = ASYNC_TX_MEM03_CHECK_P;
+++#endif
++ 	tx = async_xor_val_offs(xor_dest, off_dest, xor_srcs, off_srcs, count,
++ 			   RAID5_STRIPE_SIZE(sh->raid_conf),
++ 			   &sh->ops.zero_sum_result, &submit);
++--- a/crypto/async_tx/async_xor.c
+++++ b/crypto/async_tx/async_xor.c
++@@ -17,6 +17,48 @@
++ #include <linux/dma-mapping.h>
++ #include <linux/raid/xor.h>
++ #include <linux/async_tx.h>
+++
+++#ifdef ASYNC_TX_MEM03_CHECK_P
+++static bool mem03_cpu_check_p;
+++module_param(mem03_cpu_check_p, bool, 0444);
+++MODULE_PARM_DESC(mem03_cpu_check_p,
+++		 "Use CPU for 3-disk RAID5 4 KiB P check fallback (default off)");
+++
+++static atomic_t mem03_bypasses = ATOMIC_INIT(0);
+++
+++static int mem03_read_bypasses(char *buf, const struct kernel_param *kp)
+++{
+++	return sysfs_emit(buf, "%u\n", (unsigned int)atomic_read(&mem03_bypasses));
+++}
+++
+++static const struct kernel_param_ops mem03_ops = {
+++	.get = mem03_read_bypasses,
+++};
+++module_param_cb(mem03_check_p_bypasses, &mem03_ops, NULL, 0444);
+++MODULE_PARM_DESC(mem03_check_p_bypasses,
+++		 "DMA XOR channel found but bypassed by MEM-03, modulo 2^32");
+++
+++static bool mem03_cpu_p(struct page *dest, unsigned int offset,
+++			struct page **src_list, unsigned int *src_offs,
+++			int src_cnt, size_t len, struct async_submit_ctl *submit)
+++{
+++	int i, j;
+++
+++	if (submit->flags != (ASYNC_TX_MEM03_CHECK_P | ASYNC_TX_XOR_DROP_DST) ||
+++	    submit->depend_tx || submit->cb_fn || submit->cb_param ||
+++	    !submit->scribble || PAGE_SIZE != 4096 || len != PAGE_SIZE ||
+++	    offset || src_cnt != 3 || !src_list || !src_offs || src_list[0] != dest)
+++		return false;
+++	for (i = 0; i < src_cnt; i++) {
+++		if (!src_list[i] || PageHighMem(src_list[i]) || src_offs[i])
+++			return false;
+++		for (j = 0; j < i; j++)
+++			if (src_list[i] == src_list[j])
+++				return false;
+++	}
+++	return true;
+++}
+++#endif
++ 
++ /* do_async_xor - dma map the pages and perform the xor with an engine */
++ static __async_inline struct dma_async_tx_descriptor *
++@@ -191,6 +233,15 @@
++ 
++ 	BUG_ON(src_cnt <= 1);
++ 
+++#ifdef ASYNC_TX_MEM03_CHECK_P
+++	if (unlikely(mem03_cpu_check_p) && device &&
+++	    mem03_cpu_p(dest, offset, src_list, src_offs, src_cnt, len, submit)) {
+++		/* Reuse the normal synchronous path before any mapping. */
+++		atomic_inc(&mem03_bypasses);
+++		chan = NULL;
+++		device = NULL;
+++	}
+++#endif
++ 	if (device)
++ 		unmap = dmaengine_get_unmap_data(device->dev, src_cnt+1, GFP_NOWAIT);
++ 
