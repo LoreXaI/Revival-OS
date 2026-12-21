@@ -1,0 +1,54 @@
+{
+  "gate": "held fd and final device/inode check",
+  "generated_reader_sha256": "00295c6e47e356537d026383132afd4177b35d2682f852bbad336c299476c871",
+  "pending_or_overflow": "reject at either edge",
+  "physical": false,
+  "profile": "5585262 only",
+  "storage_script_sha256": "9360b1a65dfb81e885f0de1fa3e0f05323cd3fc30c5ed8377693b8cb21be9e7f",
+  "systems": {
+    "arm": {
+      "device_compiled_only_sha256": "3df685d11f0ecb438cfc8ade24f19aad804cd8b38e6743d1b73da9873c9d632b",
+      "dual": {
+        "executable_sha256": "cbd3535861347d799e697fcf2013f9471975945ea466a5f6c3c3cfc5ecbd267f",
+        "fit_allowed": false,
+        "fixed_work": {
+          "health": 12,
+          "irq": 48
+        },
+        "outcomes": {
+          "health": "remote-carrier",
+          "identity": "identity-mismatch",
+          "irq": "remote-interrupts",
+          "none": "both-post"
+        },
+        "physical": false,
+        "schema": "eth06-two-processes-v1",
+        "traced_no_fork": false
+      },
+      "health_cases_passed": 74,
+      "transition_unit_checks_passed": 10
+    },
+    "host": {
+      "device_compiled_only_sha256": "d4be00fa4c94734aa49541c131363855fc8e718b8bc61bcfe75eb10697c5e910",
+      "dual": {
+        "executable_sha256": "441c628582b2bad2a4fac255fce0c70de72e71aa0e4d8ecaf32510531c15285f",
+        "fit_allowed": false,
+        "fixed_work": {
+          "health": 12,
+          "irq": 48
+        },
+        "outcomes": {
+          "health": "remote-carrier",
+          "identity": "identity-mismatch",
+          "irq": "remote-interrupts",
+          "none": "both-post"
+        },
+        "physical": false,
+        "schema": "eth06-two-processes-v1",
+        "traced_no_fork": true
+      },
+      "health_cases_passed": 74,
+      "transition_unit_checks_passed": 10
+    }
+  }
+}
