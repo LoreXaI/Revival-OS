@@ -405,3 +405,12 @@ La prova copre l'isolamento nel guest. H3 non offre lo stesso ambiente. Restano 
 Con una coppia VETH e nessuna NIC esterna, il guest ha gestito la scadenza senza coordinatore e la perdita del sorvegliante. La connessione di gestione ha completato 15 scambi. Alla perdita dell'ultimo riferimento il peer virtuale è scomparso. Una porta fisica può invece rientrare nello spazio di rete iniziale. Il riavvio con cavo e la raggiungibilità dei servizi ordinari restano da qualificare prima di GE1.
 
 [guest.json](evidence/eth06/veth-v2/guest.json) · [manifest.json](evidence/eth06/veth-v2/manifest.json) · [SHA256SUMS.txt](evidence/eth06/veth-v2/SHA256SUMS.txt)
+
+## Ricevute del registro di copertura
+
+Il [registro F0–F6](eth06-coverage.md) distingue i controlli funzionali dalle qualifiche prestazionali.
+
+* Revisione 4 · [Stati](evidence/eth06/scope-v1/coverage.json) · [Manifesto](evidence/eth06/scope-v1/manifest.json) · [Impronte](evidence/eth06/scope-v1/SHA256SUMS.txt)
+* Revisione 6 · [Stati](evidence/eth06/scope-v2/coverage.json) · [Manifesto](evidence/eth06/scope-v2/manifest.json) · [Impronte](evidence/eth06/scope-v2/SHA256SUMS.txt)
+* Revisione 7 · [Stati](evidence/eth06/scope-v3/coverage.json) · [Manifesto](evidence/eth06/scope-v3/manifest.json) · [Impronte](evidence/eth06/scope-v3/SHA256SUMS.txt)
+* Revisione 9 · [Stati](evidence/eth06/scope-v4/coverage.json) · [Manifesto](evidence/eth06/scope-v4/manifest.json) · [Impronte](evidence/eth06/scope-v4/SHA256SUMS.txt)
