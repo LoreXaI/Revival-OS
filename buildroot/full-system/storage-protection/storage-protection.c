@@ -1078,10 +1078,12 @@ static bool evaluate(int handoff, json_t *previous, json_t *request, bool latest
 #endif
     /* Revalidate at commit, including the time spent waiting for admission.
      * A stale calculation is retryable, never an authorization. */
+    if (flock(handoff,LOCK_EX)<0)
+        return false;
     struct settings live=read_policy();
     char live_key[384];
     policy_key(&live,live_key);
-    if (flock(handoff,LOCK_EX)<0 || !same(key,live_key))
+    if (!same(key,live_key))
         return false;
     json_auto_t *rows=queue_read();
     if (request_id(json_array_get(rows,0))!=id)

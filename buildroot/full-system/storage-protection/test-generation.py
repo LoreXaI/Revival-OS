@@ -125,6 +125,33 @@ def changed(f):
     assert not f.complete([100, 160])[-1]["policy_match"] and not f.shutdown()
 
 
+def changed_waiting(f):
+    # The wall-clock wait here only orders the two processes. Reproduce
+    # commit_policy's rename *after* the evaluator is waiting for handoff.
+    f.send(100)
+    with f.pause(160) as p:
+        with (f.r / "handoff.lock").open("a") as admission:
+            fcntl.flock(admission, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            p.send_signal(signal.SIGCONT)
+            until = time.monotonic() + 3
+            while time.monotonic() < until:
+                if "lock" in Path(f"/proc/{p.pid}/wchan").read_text():
+                    break
+                time.sleep(.005)
+            else:
+                raise TimeoutError("cannot observe evaluator waiting at handoff")
+            policy = f.path / "var/lib/revival-state/storage-protection"
+            new = policy.with_suffix(".new")
+            new.write_text("v1 false 55 - - - -\n")
+            new.chmod(0o600)
+            new.replace(policy)
+        assert p.wait(timeout=5) == 1
+    assert len(f.read("pending")) == 1 and not f.shutdown()
+    assert not (f.r / "shutdown-episode").exists()
+    f.call("drain")
+    assert not f.complete([100, 160])[-1]["policy_match"] and not f.shutdown()
+
+
 def manual(f):
     f.send(100)
     with f.pause(160) as p:
@@ -316,7 +343,7 @@ if __name__ == "__main__":
     assert args.command
     cases = [supersede, episode, rearm, retry, expired, full, locks]
     if args.barrier:
-        cases += [concurrent, killed, changed, manual, replaced]
+        cases += [concurrent, killed, changed, changed_waiting, manual, replaced]
     for case in cases:
         with tempfile.TemporaryDirectory() as root:
             case(Lab(root, args.command))

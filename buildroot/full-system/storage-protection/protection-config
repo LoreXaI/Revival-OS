@@ -43,7 +43,27 @@ case "$#:${1:-}" in
         candidate
         stage_policy
         printf '%s\n' "$record" >"$staging"
-        commit_policy "$policy" || config_fail 'Salvataggio protezione non riuscito.'
+        # Serialize just the atomic rename with admission, publication and
+        # final power authorization. Close fd 8 before evaluate reopens it.
+        runtime=/run/revival-storage-protection
+        lock=$runtime/handoff.lock
+        if [ ! -d "$runtime" ]; then
+            mkdir -m 0755 "$runtime" 2>/dev/null || [ -d "$runtime" ] ||
+                config_fail 'Stato protezione non disponibile.'
+        fi
+        [ ! -L "$runtime" ] && [ ! -L "$lock" ] &&
+            { [ ! -e "$lock" ] || [ -f "$lock" ]; } ||
+            config_fail 'Lock protezione non valido.'
+        {
+            rc=0
+            "$tool" try-lock 8 || rc=$?
+            case "$rc" in
+                0) ;;
+                75) printf '%s\n' 'Protezione occupata. Riprovare.' >&2; exit 75 ;;
+                *) config_fail 'Errore lock protezione.' ;;
+            esac
+            commit_policy "$policy" || config_fail 'Salvataggio protezione non riuscito.'
+        } 8>>"$lock"
         # The configuration transaction is committed. A pending generation
         # is not an applied protection decision, nor a failed policy write.
         rc=0
