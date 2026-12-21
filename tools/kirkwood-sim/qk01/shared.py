@@ -98,7 +98,20 @@ def paired(a, b):
     return stats([b[k] - a[k] for k in a])
 
 
-def simulate(source, mode="none", bandwidth=None, quantum=None, period=1_000_000, *, observe=None):
+class _Media:
+    """Timeline view only. Port queues and EDMA request IDs stay controller-local."""
+    def __init__(self, units):
+        self.units = units
+        self.queues = [q for u in units for q in u.queues]
+
+    @property
+    def media_active(self):
+        return sum(u.media_active for u in self.units)
+
+
+def simulate(source, mode="none", bandwidth=None, quantum=None, period=1_000_000, *,
+             observe=None, soc_members=None):
+    """An explicit subset of source.members selects the direct SoC ports, in list order."""
     frames, events, jobs = source["frames"], source["events"], source["jobs"]
     require(type(period) is int and period > 0, "probe interval")
     m = Shared(bandwidth, quantum)
@@ -106,11 +119,27 @@ def simulate(source, mode="none", bandwidth=None, quantum=None, period=1_000_000
     clock.observe = observe
     members = source["members"]
     retired = {}
-    storage = clock.storage = bridge.Storage(members, bridge.parameters(), retired, machine=m,
-                                             transfer=clock.memory.transfer)
+    units, ports = [], {}
+    require(soc_members is None or isinstance(soc_members, (list, tuple)), "ordered SoC ports")
+    soc = () if soc_members is None else tuple(soc_members)
+    require(len(set(members)) == len(members) and set(soc) <= set(members), "unknown or duplicate member")
+    for kind, names in (("pcie", [n for n in members if n not in soc]), ("soc", soc)):
+        if kind == "soc" and not names:
+            continue
+        u = bridge.Storage(names, bridge.parameters(), retired, machine=m,
+                           transfer=clock.memory.transfer, kind=kind)
+        units.append(u)
+        ports.update({name: (u, p) for p, name in enumerate(names)})
+    clock.storage = _Media(units) if soc else units[0]
     for row in events:
-        p = members.index(row["member"])
-        clock.at(row["submit"], "nbd.offer", lambda p=p, r=row: storage.offer(p, r))
+        require(row["member"] in ports, "unmapped member")
+        if soc_members is not None:
+            require(row["op"] in ("read", "write", "flush") and type(row["fua"]) is bool
+                    and (not row["fua"] or row["op"] == "write") and type(row["sectors"]) is int
+                    and row["sectors"] >= 0 and (row["op"] == "flush") == (row["sectors"] == 0),
+                    "invalid SATA request")
+        u, p = ports[row["member"]]
+        clock.at(row["submit"], "nbd.offer", lambda u=u, p=p, r=row: u.offer(p, r))
     clock.load = core_load.install(clock, jobs, mode, clock.memory.transfer)
     probes = _samples(clock, jobs, period)
     mac = [(row["t_ns"], row["direction"], row["length"]) for row in frames]
@@ -120,9 +149,13 @@ def simulate(source, mode="none", bandwidth=None, quantum=None, period=1_000_000
     m.run(mac, horizon)
     require(m.status in ("success", "error") and not any(m.dma.values()), "incomplete replay")
     require(retired.keys() == {r["id"] for r in events}, "storage IDs")
-    sata = storage.summary(events)
-    sata.pop("cpu_ns")
-    sata.pop("irq_off_ns")
+    storage = {}
+    for unit in units:
+        rows = [e for e in events if e["member"] in unit.names] if soc else events
+        ledger = unit.summary(rows)
+        ledger.pop("cpu_ns")
+        ledger.pop("irq_off_ns")
+        storage["storage" if unit.bit == 9 else "storage_soc"] = ledger
     counts, sizes = Counter(), Counter()
     for _, key, size in mac:
         counts[key] += 1
@@ -140,10 +173,26 @@ def simulate(source, mode="none", bandwidth=None, quantum=None, period=1_000_000
     bus = clock.memory.summary()
     wall = clock.snapshot_times()
     require(app["complete"] and app["engine_ns"] == wall["engine_ns"] and
-            wall["media_port_sum_ns"] == sum(x["hdd_ns"] for x in storage.members) and
+            wall["media_port_sum_ns"] == sum(x["hdd_ns"] for u in units for x in u.members) and
             wall["dma_ns"] + wall["software_memory_ns"] == bus["busy_ns"] and
-            bus["bytes"] == sum(sizes.values()) + sata["bytes"] + app["memory_B"],
+            bus["bytes"] == sum(sizes.values()) + sum(s["bytes"] for s in storage.values()) + app["memory_B"],
             "resource conservation")
+    if soc_members is not None:
+        # A single bank snapshot can deliver multiple callbacks. Verify each
+        # device's bytes and the sum of all hard-IRQ charges on the one CPU.
+        irq = {"11": nic["irq_eth"]}
+        service = {"11": irq["11"] * m.cost["mac_irq"]}
+        for u in units:
+            irq[str(u.bit)], service[str(u.bit)] = u.hc.callbacks, u.irq_ns
+            dma = bus["by_owner"].get(u.owner, {})
+            require(sum(u.hc.batch) == u.hc.issued == dma.get("completed", 0)
+                    and sum(x["bytes"] for x in u.members) == dma.get("transferred_B", 0),
+                    "controller retirement or DMA imbalance")
+        entries = m.stats["irq_entries"]
+        require(not m.orion.busy and not m.stats["empty_bridge"] and
+                entries * m.cost["irq_entry"] + sum(service.values()) + app["irq_ns"]
+                == clock.totals["irq"], "Orion service imbalance")
+        storage["orion"] = dict(entries=entries, callbacks=irq, handler_ns=service)
     require(all(v is not None for v in probes.values()), "probe drain")
     require(clock.cpu_wait_integral == clock.waits["first_dispatch_ns"] +
             clock.waits["preempted_ns"] + sum(probes.values()), "CPU queue integral")
@@ -153,7 +202,7 @@ def simulate(source, mode="none", bandwidth=None, quantum=None, period=1_000_000
                 drain_ns=clock.now-horizon, total=wall, cpu_queue=dict(clock.waits),
                 probes=stats(probes.values()), get_probes=stats(selected.values()),
                 probe_sha256=digest(canonical(sorted(probes.items()))),
-                producers=app, memory=bus, storage=sata, nic=nic), probes, selected
+                producers=app, memory=bus, **storage, nic=nic), probes, selected
 
 
 def matrix(projection, *, observers=None):

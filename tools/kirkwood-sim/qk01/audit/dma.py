@@ -17,7 +17,7 @@ FINITE = ("bus", "software", "cesa", "software_rr", "cesa_rr")
 def resource(owner, mode):
     if owner in ("rx", "tx"):
         return "ethernet"
-    if owner == "sata":
+    if owner in ("sata", "sata_soc"):
         return owner
     require(owner in ("smb", "rtorrent") and mode in ("cesa", "software"), "unknown bus user")
     return mode

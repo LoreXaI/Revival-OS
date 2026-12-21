@@ -2,13 +2,16 @@
 from devices.irq import INTA, intx_snapshot, orion_snapshot
 from core.clock import Slice
 
+JOBS = {9: "sata.irq", 11: "mac.irq", 21: "sata_soc.irq"}
+MASK = sum(1 << bit for bit in JOBS)
+
 
 class Orion:
     def __init__(self, clock, counters, cost, handlers):
         self.clock, self.counters = clock, counters
         self.cost, self.handlers = cost, handlers
         self.visible = self.raw = 0
-        self.versions = {9: 0, 11: 0}
+        self.versions = dict.fromkeys(JOBS, 0)
         self.busy = False
 
     def drive(self, bit, asserted):
@@ -37,7 +40,7 @@ class Orion:
             self.clock.submit("orion", "irq", self.enter)
 
     def enter(self):
-        bits = orion_snapshot(self.visible, (1 << 11) | (1 << 9))
+        bits = orion_snapshot(self.visible, MASK)
         self.counters["irq_entries"] += 1
         self.clock.detail["snapshot"] = bits
         # The entire bank is drained before returning to softirq/task execution.
@@ -66,7 +69,7 @@ class Orion:
                 else:
                     self._return()
             return Slice(ns, ns, done)
-        self.clock.submit("mac.irq" if bit == 11 else "sata.irq", "irq", handler)
+        self.clock.submit(JOBS[bit], "irq", handler)
 
     def _return(self):
         self.busy = False

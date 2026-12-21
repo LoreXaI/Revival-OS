@@ -1,4 +1,4 @@
-"""QK-01A: one input NBD request = one modeled operation on one H0 port."""
+"""One request on one port. QK-01A retains its original PCIe-only mapping."""
 from collections import Counter, deque
 from hashlib import sha256
 
@@ -25,20 +25,25 @@ def parameters(override=None):
 
 class Storage:
     """Open arrivals at relative backend acceptance ticks. No guest completion is scheduled."""
-    def __init__(self, names, prices, retired=None, *, machine=None, transfer=None):
+    def __init__(self, names, prices, retired=None, *, machine=None, transfer=None, kind="pcie"):
         self.retired = retired
         self.prices = prices
         self.transfer = transfer
-        self.media_active = 0
+        self.media_active = self.irq_ns = 0
+        self.hc = machine.sata if machine is not None and kind == "pcie" else Controller(kind, 0, 0)
+        self.bit = self.hc.route.hwirq
+        self.owner = "sata" if kind == "pcie" else "sata_soc"
+        self.label = "H0" if kind == "pcie" else "SoC"
+        require(len(names) <= len(self.hc.ports) and len(set(names)) == len(names), "port map")
         if machine is None:
             self.clock = Clock()
             self.counters = Counter()
-            self.orion = Orion(self.clock, self.counters, prices, {9: self.irq})
-            self.hc = Controller("pcie", 0, 0)
+            self.orion = Orion(self.clock, self.counters, prices, {self.bit: self.irq})
         else:
             self.clock, self.counters = machine.clock, machine.stats
-            self.orion, self.hc = machine.orion, machine.sata
-            self.orion.handlers[9] = self.irq
+            self.orion = machine.orion
+            require(self.bit == 9 or self.bit not in self.orion.handlers, "duplicate SoC")
+            self.orion.handlers[self.bit] = self.irq
         self.names = names
         self.queues = [deque() for _ in names]
         self.members = [dict(requests=0, bytes=0, flushes=0, fua=0, queue_peak=0,
@@ -76,16 +81,16 @@ class Storage:
             def post():
                 self.hc.now = self.clock.now // 1000
                 self.hc.post(port, 0, ident=ident)
-                self.orion.drive(9, bool(self.hc.main & self.hc.hw_mask))
+                self.orion.drive(self.bit, bool(self.hc.main & self.hc.hw_mask))
         self.members[port]["hdd_ns"] += ns
         # Only the data phase occupies the bus. A write fetches before
         # media service, a read delivers after it. No DMA for a flush.
         if self.transfer is None or row["op"] == "flush":
-            self.media(ns, "H0.post", post)
+            self.media(ns, self.label+".post", post)
         elif row["op"] == "write":
-            self.transfer("sata", row["sectors"] * 512, lambda: self.media(ns, "H0.post", post))
+            self.transfer(self.owner, row["sectors"] * 512, lambda: self.media(ns, self.label+".post", post))
         else:
-            self.media(ns, "H0.post", lambda: self.transfer("sata", row["sectors"] * 512, post))
+            self.media(ns, self.label+".post", lambda: self.transfer(self.owner, row["sectors"] * 512, post))
 
     def media(self, ns, name, done):
         self.media_active += 1
@@ -99,12 +104,13 @@ class Storage:
         hc, cost = self.hc, self.prices
         hc.now = self.clock.now // 1000
         r, w = hc.reads, hc.writes
-        require(hc.irq(), "empty H0 IRQ")
-        self.orion.drive(9, bool(hc.main & hc.hw_mask))
+        require(hc.irq(), "empty SATA IRQ")
+        self.orion.drive(self.bit, bool(hc.main & hc.hw_mask))
         batch = [self.pending.pop(i) for i in tuple(self.pending) if i in hc.retired]
         require(batch, "empty retirement")
         duration = (cost["sata_isr"] + (hc.reads-r)*cost["read_mmio"] +
                     (hc.writes-w)*cost["write_mmio"] + len(batch)*cost["retire"])
+        self.irq_ns += duration
 
         def finish():
             def notify():
@@ -128,7 +134,7 @@ class Storage:
             self.hc.now = self.clock.now // 1000
             self.hc.finish_admin(port)
             self.done(port)
-        self.media(ns, "H0.fua", finish)
+        self.media(ns, self.label+".fua", finish)
 
     def done(self, port):
         q = self.queues[port]
@@ -163,6 +169,8 @@ class Storage:
         require(not self.pending and not any(self.queues) and self.hc.quiet(), "pending storage")
         fua = sum(m["fua"] for m in self.members)
         require(len(self.latencies) == self.hc.issued + self.hc.flushes - fua == n, "retirement")
+        require(self.hc.persisted + sum(len(p.dirty) for p in self.hc.ports)
+                == sum(e["op"] == "write" for e in events), "write/flush balance")
         require(sum(m["bytes"] for m in self.members) == sum(r["sectors"]*512 for r in events),
                 "member replay byte balance")
         return dict(clock="virtual", offered=n, completed=len(self.latencies), dropped=0,
