@@ -1,0 +1,41 @@
+{
+  "attachments": {
+    "fd.json": "50a5f80fc6b41558d7784de7572789643654c6a89e4a0b855c33071b983610e7",
+    "sftp.json": "64313332180ec452505df56f2dc11434f2ff2b8d7c8e02c6b64bc3aaf69d53b5"
+  },
+  "reproduce": [
+    "Compare fd_totals with sums of fds per edge in each lot, preserving original lot_status.",
+    "Sum the five host RPC end minus begin times (ns) and compare with rpc_sum_ns. Cross-check wake-v1/ram-stop.json.",
+    "Check SFTP guest markers, subsystem byte count and status, guest and SSH exit and cleanup. Full reproduction requires private guest inputs."
+  ],
+  "scope": "Retrospective structural observations, no load verdict. ARM926 SSH over a local relay with synthetic SFTP inputs. No physical SFTP qualification.",
+  "sources": {
+    "candidate": "e7fc907e0dbbcfcca27256e5a6f19b7016e2a3ad",
+    "firmware": "e08fad155df79cfed2047ac12942c120c614b9e2",
+    "previous": "05d71c57899982b14cec6bbe208e63b2f213935f",
+    "private_archive": [
+      {
+        "path": "resume-01/SHA256SUMS",
+        "sha256": "117b971657e4c35072968a81f41cef044fb439f5391c1acedf2d2aa205c21cce"
+      },
+      {
+        "path": "resume-01/b1/review.json",
+        "sha256": "4b427f75d73ca91ad0c943d9a4fe94afec4f4e66ad7bb63ae35e9ae433b4abb7"
+      },
+      {
+        "path": "resume-01/b3/replay.json",
+        "sha256": "5fb95ed942e82d9a015c9043ea01722d6d4bd7bbca63832b55c66e12e43ee277"
+      },
+      {
+        "path": "b2/sftp-guest-02/SHA256SUMS",
+        "sha256": "e06a3a1a4a720d272d8032e9becdebcc1cf12631d1dbfcf5187e99fbf36685c4"
+      },
+      {
+        "path": "b2/sftp-guest-02/guest-02.json",
+        "sha256": "f1465e25e9737717349a7fc2e10db291e95ea66846904264c6175da15c05bafb"
+      }
+    ]
+  },
+  "topic": "eth06",
+  "version": "resume-v1"
+}

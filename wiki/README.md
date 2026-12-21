@@ -1,5 +1,7 @@
 # Wiki di Revival OS
 
+Ramo `experimental/kirkwood-sim`. Per le prove correnti partire dal [registro ETH-06](docs/testing/eth06-coverage.md). [SYS-01 e SATA-02](docs/testing/eth06.md#passaggio-a-sys-01) separano le misure fisiche dai replay QK-01 e dai modelli. La [wiki ufficiale](https://github.com/LoreXaI/Revival-OS/blob/main/wiki/docs/index.md) raccoglie i risultati consolidati.
+
 La [wiki di progetto](docs/index.md) documenta Revival OS 1.90, il Manager e le evidenze storiche RC25 per il QNAP TS-419P+. Le pagine si leggono anche come Markdown su GitHub. Il menu MkDocs è definito in [mkdocs.yml](mkdocs.yml).
 
 La [mappa dei riferimenti](docs/reference/index.md) collega schede tecniche ed evidenze mantenute nelle sottocartelle del repository. I [collaudi della RC25](docs/testing/rc25.md) distinguono i risultati sul NAS dalle prove in emulazione.

@@ -1,5 +1,7 @@
 # Collaudi
 
+**Riferimento H3 con S1 ordinario.** [Stato e ordine delle verifiche](eth06-coverage.md#prossime-decisioni) · [SATA-02 e riscontro SMART](eth06.md#risveglio-attraverso-uno-stato-ata-incerto) · [Guardiano e censimenti di Samba](eth06.md#guardiano-c-su-h3-e-finestra-sotto-carico).
+
 Il [laboratorio Kirkwood](kirkwood-sim.md) riproduce offline la contesa fra Ethernet, SATA e lavoro applicativo sulla r4.
 
 Le [prove isolate sulle identità](identity.md) distinguono i permessi della singola condivisione dall'identità usata sui file.

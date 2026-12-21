@@ -1,6 +1,6 @@
 # ETH-06 · Registro di copertura
 
-**Campagna aperta, qualifiche prestazionali sospese durante SYS-01.** Ripresa sulla [candidata 1.91](https://github.com/LoreXaI/Revival-OS/commit/cf205050549800bd6593fad9b82eab1fc34fc8c7) dopo la qualifica Account, con H3, S1 incrementale e TSO/GSO nativi. Le prove precedenti mantengono il proprio riferimento. Nessuna ottimizzazione di rete promossa.
+**38 obiettivi conservati.** La [candidata 1.91 r5](https://github.com/LoreXaI/Revival-OS/commit/e7fc907e0dbbcfcca27256e5a6f19b7016e2a3ad) include la correzione funzionale storage. H3 mantiene S1 incrementale e TSO/GSO nativi. La [serie Account](eth06.md#ripresa-dopo-la-qualifica-account) su `cf20505` e la [revisione 14](evidence/eth06/operational-v1/objectives.tsv) conservano i propri riferimenti. Restano sospese le decisioni prestazionali.
 
 [Collaudi](index.md) · [Dossier e prove ETH-06](eth06.md) · [Decisioni MEM-03](mem03-close.md) · [Riferimento ufficiale](https://github.com/LoreXaI/Revival-OS/blob/main/wiki/docs/testing/laboratorio.md)
 
@@ -20,11 +20,13 @@ A ogni lotto chiuso si aggiorna la riga interessata con esito, fonte e prossimo 
 
 ## Prossime decisioni
 
+**F0 ha la precedenza.** La [quiete H3](eth06.md#quiete-fisica-del-solo-fix-e-costo-delle-chiamate) è descrittiva. La [custodia senza GET](eth06.md#guardiano-c-su-h3-e-finestra-sotto-carico) è riuscita. La prima finestra RAM sotto carico è interrotta. Verificare [preparazione del listener e costo dei censimenti](eth06.md#come-verificare-il-rilascio-delle-risorse-di-samba) prima di una nuova misura. La [variante SATA-02](eth06.md#risveglio-attraverso-uno-stato-ata-incerto) resta separata dalla base fisica.
+
 Durante [SYS-01](https://github.com/LoreXaI/Revival-OS/blob/experimental/sys-01/wiki/docs/testing/sys-01.md) restano attivi diagnosi F0, prove funzionali e di guasto, sviluppo di ETH-T0, isolamento di listener e verifica del rientro di GE1. Sono sospesi i verdetti di velocità, le prove di carico e la calibrazione Ethernet sul fondo corrente. Le previsioni, i controlli e le riserve precedenti conservano i vincoli originari.
 
 Prima di riprendere occorrono un profilo dei servizi verificato, una misura ripetibile del fondo, guardie equivalenti con copertura e chiusura confermate e un nuovo confronto stock appaiato. La soglia di cinque punti CPU è un obiettivo esplorativo, senza credito per controlli saltati. Conservare il verdetto di ogni obiettivo F0–F6 separatamente.
 
-La [quiete r5 in QEMU](eth06.md#quiete-dei-servizi-r5-in-qemu) identifica due percorsi del controllo termico e due profili web con conteggi diversi. Prima del confronto tra osservatori verificare quale ciclo web e quale modalità termica siano attivi. Il replay di 40 avvii non cambia i verdetti fisici o le previsioni.
+La [quiete r5 in QEMU](eth06.md#quiete-dei-servizi-r5-in-qemu) identifica due percorsi del controllo termico e due profili web con conteggi diversi. Prima di ciascun confronto riconfermare il ciclo autonomo e la modalità adattiva osservati sul dispositivo. Il replay di 40 avvii non cambia i verdetti fisici o le previsioni.
 
 La [revisione 14](evidence/eth06/observer-v2/coverage.json) conserva i 38 verdetti e gli 88 riferimenti originari. La [quiete ordinaria](eth06.md#quiete-ordinaria-con-dischi-in-standby) è descrittiva. I [due canali persistenti](eth06.md#due-guardiani-persistenti-in-laboratorio) hanno superato la verifica su dati sintetici. Restano aperti il confronto appaiato e l'attribuzione delle creazioni di task.
 
@@ -86,12 +88,12 @@ B1 e B2 qualificano i percorsi disponibili. B3 segue integrità, salute, manuten
 | ID | Percorso | Stato e prova | Prossimo riscontro |
 |---|---|---|---|
 | F3.1 | TCP sintetico | Riferimenti a uno e due flussi acquisiti in F1. | Riutilizzare le stesse finestre per confrontare i protocolli a pari domanda. |
-| F3.2a | HTTP | Nessun listener in chiaro attestato nel profilo osservato. | GET e PUT se disponibili, isolando solo dati sintetici. |
-| F3.2b | HTTPS | [GET statico da p1](eth06.md#https-statico-da-usb) riuscito con TLS 1.3. Prestazioni e mTLS aperti. | GET e PUT se disponibili. Registrare TLS e cifrario effettivi, incluso ChaCha20 dove supportato. |
+| F3.2a | HTTP | [GET ARM926 da 32 MiB](eth06.md#protocolli-e-strumentazione) riuscito. Nessun listener in chiaro attestato su H3. | GET e PUT se disponibili, isolando solo dati sintetici. |
+| F3.2b | HTTPS | [GET statico da p1](eth06.md#https-statico-da-usb) riuscito con TLS 1.3. [GET ARM926 da 32 MiB](eth06.md#protocolli-e-strumentazione) riuscito. Prestazioni e mTLS aperti. | GET e PUT se disponibili. Registrare TLS e cifrario effettivi, incluso ChaCha20 dove supportato. |
 | F3.3 | NFS | Servizio in lettura e scrittura. Mount NFSv3 TCP sotto autofs identificato. Piano sintetico pronto offline. Prova sospesa per isolamento incompleto della radice. | Lettura e scrittura isolate, ritmo controllato e libero, poi concorrenza. |
-| F3.4 | SMB cifrato | GET diagnostico disponibile. | GET e PUT, firma, provider e continuità del socket. Separare diagnosi e prestazione a sonde spente. |
+| F3.4 | SMB cifrato | [GET RAM-01 escluso](eth06.md#guardiano-c-su-h3-e-finestra-sotto-carico). | GET e PUT, firma, provider e continuità del socket. Separare diagnosi e prestazione a sonde spente. |
 | F3.5 | SMB senza cifratura | Condizionato all'isolamento. | Solo dati sintetici e listener separato consentito. Conservare la protezione del servizio ordinario. |
-| F3.6 | SFTP | [Precedenti RC25](performance.md) su profili distinti. | Bloccato. Servizio dati assente nel profilo osservato. Verificare un ambiente isolato distinto dalla gestione SSH. |
+| F3.6 | SFTP | [Sessione isolata da 64 KiB in ARM926](eth06.md#protocolli-e-strumentazione) riuscita. [Precedenti RC25](performance.md) su profili distinti. | Servizio dati assente nel profilo fisico osservato. Qualificare separatamente il percorso LAN. |
 | F3.7 | DLNA | Demone atteso assente nel profilo osservato. | Riproduzione, pause e interazione con copie verificate. |
 | F3.8a | rTorrent | [Precedenti di recheck e hashing](performance.md). | Peer locali controllati, distinguere connessioni, trasferimenti, hash e recheck. |
 | F3.8b | aMule | Bloccato. Demone assente nel profilo osservato. | Peer locali controllati, misurare hashing, trasferimenti e impatto sugli altri servizi. |

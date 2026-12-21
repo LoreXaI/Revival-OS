@@ -1,0 +1,291 @@
+{
+  "acquisition": {
+    "active_worker_stable": true,
+    "fds": [
+      66,
+      null,
+      null,
+      68,
+      68
+    ],
+    "get_trace_ns": [
+      11301192179,
+      15517053614
+    ],
+    "idle_fd_delta_by_baseline_member": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "late_idle_group_ns": 760128492,
+    "late_idle_rpc_ns": 759995140,
+    "minimum_fd_link_reads": 54,
+    "observed_fd_socket_links": 27,
+    "rpc_stage_begin_end_duration_ns": [
+      [
+        "baseline",
+        1087055378,
+        4474501785,
+        3387446407
+      ],
+      [
+        "active",
+        5522804095,
+        7857751149,
+        2334947054
+      ],
+      [
+        "after-get",
+        15551297326,
+        18778897024,
+        3227599698
+      ],
+      [
+        "idle",
+        19340443854,
+        22674437556,
+        3333993702
+      ],
+      [
+        "idle",
+        23174717661,
+        25759995140,
+        2585277479
+      ]
+    ],
+    "rpc_sum_ns": 14869264340,
+    "same_socket_sets_per_idle_member": true,
+    "sink_bytes": 51380224
+  },
+  "fit_allowed": false,
+  "limits": [
+    "Archive case counts include interrupted lots. No A/A admission inferred.",
+    "No FD type attribution or proof that negotiation causes the difference.",
+    "RPC time on host includes remote processing. It is not NAS CPU."
+  ],
+  "lots": [
+    {
+      "cases": 8,
+      "edges_master_then_children": [
+        [
+          {
+            "fds": 29,
+            "sockets": 3
+          },
+          {
+            "fds": 19,
+            "sockets": 1
+          },
+          {
+            "fds": 20,
+            "sockets": 1
+          }
+        ],
+        [
+          {
+            "fds": 29,
+            "sockets": 3
+          },
+          {
+            "fds": 19,
+            "sockets": 1
+          },
+          {
+            "fds": 20,
+            "sockets": 1
+          }
+        ]
+      ],
+      "fd_totals": [
+        68,
+        68
+      ],
+      "id": "mem03-s1-solo-aa-01",
+      "lot_status": "interrupted",
+      "manifest_sha256": "1b371a5589ae94a67f2a1658f33d3f3681cafd829b03fbae0c17d50bb821e3e5"
+    },
+    {
+      "cases": 1,
+      "edges_master_then_children": [
+        [
+          {
+            "fds": 29,
+            "sockets": 3
+          },
+          {
+            "fds": 19,
+            "sockets": 1
+          },
+          {
+            "fds": 20,
+            "sockets": 1
+          }
+        ],
+        [
+          {
+            "fds": 29,
+            "sockets": 3
+          },
+          {
+            "fds": 19,
+            "sockets": 1
+          },
+          {
+            "fds": 20,
+            "sockets": 1
+          }
+        ]
+      ],
+      "fd_totals": [
+        68,
+        68
+      ],
+      "id": "m03c-solo-pilot-01",
+      "lot_status": "success",
+      "manifest_sha256": "30b204e0eeb14ecf18b108fbde933835f2ffa7a6de890c7caa4a6f35a9f58d94"
+    },
+    {
+      "cases": 12,
+      "edges_master_then_children": [
+        [
+          {
+            "fds": 29,
+            "sockets": 3
+          },
+          {
+            "fds": 19,
+            "sockets": 1
+          },
+          {
+            "fds": 20,
+            "sockets": 1
+          }
+        ],
+        [
+          {
+            "fds": 29,
+            "sockets": 3
+          },
+          {
+            "fds": 19,
+            "sockets": 1
+          },
+          {
+            "fds": 20,
+            "sockets": 1
+          }
+        ]
+      ],
+      "fd_totals": [
+        68,
+        68
+      ],
+      "id": "m03c-solo-aa-01",
+      "lot_status": "success",
+      "manifest_sha256": "38be6af16c7125ad35b5dd48400c662eedf03fb521da02111a3941d95b054cf1"
+    },
+    {
+      "cases": 1,
+      "edges_master_then_children": [
+        [
+          {
+            "fds": 29,
+            "sockets": 3
+          },
+          {
+            "fds": 19,
+            "sockets": 1
+          },
+          {
+            "fds": 20,
+            "sockets": 1
+          }
+        ],
+        [
+          {
+            "fds": 29,
+            "sockets": 3
+          },
+          {
+            "fds": 19,
+            "sockets": 1
+          },
+          {
+            "fds": 20,
+            "sockets": 1
+          }
+        ]
+      ],
+      "fd_totals": [
+        68,
+        68
+      ],
+      "id": "eth06-solo-quiet-02",
+      "lot_status": "success",
+      "manifest_sha256": "052a7808916ca45231df30f011e7c44b221f1e5c886aa005fcdc0a181764a6f9"
+    },
+    {
+      "cases": 1,
+      "edges_master_then_children": [
+        [
+          {
+            "fds": 28,
+            "sockets": 3
+          },
+          {
+            "fds": 19,
+            "sockets": 1
+          },
+          {
+            "fds": 19,
+            "sockets": 1
+          }
+        ],
+        [
+          {
+            "fds": 29,
+            "sockets": 3
+          },
+          {
+            "fds": 19,
+            "sockets": 1
+          },
+          {
+            "fds": 20,
+            "sockets": 1
+          }
+        ],
+        [
+          {
+            "fds": 29,
+            "sockets": 3
+          },
+          {
+            "fds": 19,
+            "sockets": 1
+          },
+          {
+            "fds": 20,
+            "sockets": 1
+          }
+        ]
+      ],
+      "fd_totals": [
+        66,
+        68,
+        68
+      ],
+      "id": "sys01-e08-ram-01",
+      "lot_status": "interrupted",
+      "manifest_sha256": "0c0d03375db0a8d98d6ad9eda4d5e9adc1fb94030fc5789485c888a40746b981"
+    }
+  ],
+  "timing_eligible": false
+}

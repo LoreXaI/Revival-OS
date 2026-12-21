@@ -1,14 +1,14 @@
 # ETH-06 · Quanto costa trasmettere sulla Gigabit?
 
-**Il confronto è aperto.** Il controllo Samba resta variabile anche senza ritrasmissioni. La configurazione di servizio rimane H3 con S1 sulla [candidata 1.91](https://github.com/LoreXaI/Revival-OS/commit/cf205050549800bd6593fad9b82eab1fc34fc8c7). Per decidere su direct e socket serve un riferimento ripetibile. La sonda di laboratorio ETH-T0 resta separata.
+**Prestazioni sospese, qualifiche funzionali aperte.** La [candidata 1.91 r5](https://github.com/LoreXaI/Revival-OS/commit/e7fc907e0dbbcfcca27256e5a6f19b7016e2a3ad) integra la sincronizzazione storage. Su H3 con S1 ordinario abbiamo un [riferimento in quiete](#quiete-fisica-del-solo-fix-e-costo-delle-chiamate). Il [GET sotto carico](#guardiano-c-su-h3-e-finestra-sotto-carico) è escluso. Prima di decidere su direct e socket serve un riferimento ripetibile. ETH-T0 resta una sonda di laboratorio.
 
 [Copertura F0–F6](eth06-coverage.md) · [Collaudi](index.md) · [Decisioni MEM-03](mem03-close.md) · [Simulazione QK-01](qk01.md) · [Sorgenti e test](https://github.com/LoreXaI/Revival-OS/tree/9b50c0a15ddc0e67a9d353ff522a156cbd3ea410/tools/kirkwood-sim/qk01/eth06)
 
 ## Ripresa dopo la qualifica Account
 
-Il riferimento della ripresa è la candidata `cf20505`. L'immagine installata proviene da `dc10323`. La verifica passiva ha ritrovato l'avvio già attestato nella qualifica, H3, Samba S1 e GE0 a 1 Gbit/s con MTU 1500 e coalescenza RX/TX 250/0 µs. GE1 era scollegata. È cambiato il selettore SMB. Il binario smbd è invariato. Le serie precedenti conservano la propria identità di origine.
+Il riferimento della ripresa è la candidata `cf20505`. Per quella serie l'immagine proveniva da `dc10323`. La successiva [correzione storage](#passaggio-a-sys-01) ha cambiato l'immagine di riferimento. La verifica passiva ha ritrovato l'avvio già attestato nella qualifica, H3, Samba S1 e GE0 a 1 Gbit/s con MTU 1500 e coalescenza RX/TX 250/0 µs. GE1 era scollegata. È cambiato il selettore SMB. Il binario smbd è invariato. Le serie precedenti conservano la propria identità di origine.
 
-Sulla nuova base si applicano e si rimuovono direct, socket e la combinazione nell'ordine previsto. Il confronto riguarda i sorgenti. Per scegliere una variante occorrono sei coppie stock ripetibili, controllo della deriva, misure appaiate delle varianti singole e poi della combinazione.
+Su quella base si applicano e si rimuovono direct, socket e la combinazione nell'ordine previsto. Il confronto riguarda i sorgenti. Per scegliere una variante occorrono sei coppie stock ripetibili, controllo della deriva, misure appaiate delle varianti singole e poi della combinazione.
 
 ### Confronto tra protocolli
 
@@ -251,6 +251,16 @@ La [prova senza GET](evidence/eth06/wake-v1/custody.json) ha raccolto 3 campioni
 
 **Il [GET S1 da 49 MiB in RAM](evidence/eth06/wake-v1/ram-stop.json) resta escluso.** Il client è entrato nel controllo finale dopo la verifica di dimensione e digest. Il payload temporaneo non è disponibile per un secondo calcolo. Con gli stessi tre processi e nessuna connessione dati residua, i due censimenti riportano entrambi 68 descrittori a fronte dei 66 iniziali. La scadenza complessiva di 25 s è intervenuta durante la verifica di rilascio, senza copertura finale. Il nome del canale IRQ sul quale è emerso l'arresto non dimostra un superamento di soglia IRQ. Ripristino riuscito. Nessun punteggio, calibrazione o ripetizione.
 
+#### Come verificare il rilascio delle risorse di Samba
+
+Il [confronto dei censimenti](evidence/eth06/resume-v1/fd.json) comprende 21 GET storici, inclusi otto di un lotto interrotto, e una quiete senza trasferimento. Le osservazioni precedenti partivano e terminavano con 68 descrittori. In RAM-01 i due descrittori aggiuntivi si distribuiscono tra il processo principale e uno dei figli. Le serie dei socket coincidono. La classe dei due descrittori resta ignota. Il valore 68 delle prove precedenti non autorizza a cambiare il limite della prova corrente.
+
+1. Confrontare a parità di configurazione l'attesa sola e una negoziazione senza login su istanze nuove, senza GET. Misurare i descrittori a freddo, dopo il trattamento e dopo tre secondi.
+2. Verificare su tracce locali se un canale persistente dedicato ai censimenti consenta di rispettare la scadenza complessiva di 25 s. I cinque scambi occupano 14,869 s sul PC, comprensivi del lavoro remoto. La seconda verifica di quiete termina 0,760 s oltre la scadenza. Occorre lasciare tempo anche per i due controlli successivi alla fine e la chiusura dei canali.
+3. Prima del GET verificare sul dispositivo la medesima preparazione senza trasferimento. Conservare limiti, frequenze, controllo dei processi e pulizia. Tenere il GET diagnostico senza interrogazioni della dashboard separato dalle [sei coppie A/A](#previsioni-ed-errori-da-conservare) con dashboard attiva.
+
+[Manifesto della ripresa](evidence/eth06/resume-v1/manifest.json) · [Impronte](evidence/eth06/resume-v1/SHA256SUMS.txt)
+
 ### Previsioni combinate SYS-01 ed ETH-06
 
 **Il guardiano del banco è la prima variabile da qualificare.** Cambiare solo il guardiano dà il maggiore incremento previsto fra le quattro opzioni. Dopo la sua sostituzione, il confronto applicativo più utile è S1 stock contro direct. Occorre prima un riferimento abbastanza stabile da distinguere guadagni dell'ordine dell'1–2%. L'ipotesi sui costi del guardiano C deve ancora superare il confronto fisico.
@@ -359,11 +369,13 @@ Il [bilancio per MiB](evidence/eth06/residual-v1/costs.csv) ripartisce anche la 
 
 ### Ingresso operativo dopo SYS-01
 
-**La riapertura prestazionale richiede ancora una A/A fisica valida.** Il [registro operativo](evidence/eth06/operational-v1/objectives.tsv) preserva i 38 obiettivi e gli 88 riferimenti della revisione 14. La fotografia riporta 3 obiettivi coperti, 1 verdetto negativo documentato, 17 in corso, 5 bloccati e 12 in attesa. Le prove funzionali successive riguardano requisiti specifici. Restano separati la [correzione delle protezioni](https://github.com/LoreXaI/Revival-OS/blob/907ded8e293361b432e8e4749ccc7024f9422d8b/wiki/docs/testing/sys-01-functional.md) e il [confronto della supervisione](https://github.com/LoreXaI/Revival-OS/blob/1c690bea4be36db195e08d64cdb566eeff08ae41/wiki/docs/testing/sys-01.md).
+**La riapertura prestazionale richiede ancora una A/A fisica valida.** Il [registro operativo](evidence/eth06/operational-v1/objectives.tsv) preserva i 38 obiettivi e gli 88 riferimenti della revisione 14. La fotografia riporta 3 obiettivi coperti, 1 verdetto negativo documentato, 17 in corso, 5 bloccati e 12 in attesa. Le prove funzionali successive riguardano requisiti specifici. Restano separati la [correzione delle protezioni](https://github.com/LoreXaI/Revival-OS/blob/e7fc907e0dbbcfcca27256e5a6f19b7016e2a3ad/wiki/docs/testing/sys-01-functional.md) e il [confronto della supervisione](https://github.com/LoreXaI/Revival-OS/blob/ef69a40bd5581dc613bf7f0fd07369c63477fcc5/wiki/docs/testing/sys-01.md).
 
 #### Protocolli e strumentazione
 
 Il [GET HTTP 04](evidence/eth06/operational-v1/http.json) e il [GET HTTPS 02](evidence/eth06/operational-v1/https.json) hanno restituito 32 MiB verificati byte per byte sul loopback ARM926. Ciascun caso ha respinto cinque richieste per client, metodo, percorso, radice e query. HTTP 04 ha eliminato l'avviso di configurazione ignorata. HTTPS 01 resta sospeso per raggiungimento del limite delle connessioni. Con lo stesso limite di due, HTTPS 02 ha atteso anche il rilascio lato server. Su sette controlli di chiusura, dopo le richieste 2 e 4 il primo campione era ancora occupato. Le sei connessioni hanno negoziato TLS 1.3, con CA e SAN verificati. Restano distinti mTLS, LAN, isolamento sul prodotto, scritture e prestazioni.
+
+In ARM926 la [sessione SSH con internal-sftp](evidence/eth06/resume-v1/sftp.json) ha verificato il confinamento nella radice di prova, rifiutato l'apertura in scrittura, letto 65.536 byte integri e chiuso sessione e server. Il primo tentativo si era interrotto per la preparazione della radice del guest. La seconda prova usa un trasporto locale su porta seriale emulata e una chiave di laboratorio. Restano aperte la qualifica del servizio dati ordinario su LAN e la prestazione.
 
 Il [confronto locale dei guardiani](evidence/eth06/operational-v1/guard.json) verifica 28 casi per ciascun abbinamento di host o ARM e profilo originale o funzionale. I 112 confronti coincidono. Ulteriori 22 controlli verificano i bordi. Il caricatore trasferisce i corpi della shell prima della prima richiesta, ne controlla lunghezza e impronta e ritarda il primo identificativo fino alla ricezione di una sequenza valida. Una pausa di 200 ms per canale sul trasporto locale ha confermato il comportamento. I due profili sono legati a immagini e versioni della protezione diverse. Il controllo ai bordi non vede necessariamente una transizione intermedia. SSH, scadenze, raccolta dei discendenti della shell dopo caduta e ripristino sul dispositivo richiedono prove distinte.
 
@@ -427,7 +439,7 @@ Nei 59 cicli, 3 hanno generato 15 task e 56 ne hanno generati 31. Il percorso br
 
 #### Quali interventi conviene verificare?
 
-1. **Identificare il lanciatore web effettivo** dai metadati disponibili al prossimo turno autorizzato. A parità di due listener, il controllo semplice isolato ha generato 294 task contro 4.382 con il [ciclo autonomo](https://github.com/LoreXaI/Revival-OS/blob/cf205050549800bd6593fad9b82eab1fc34fc8c7/buildroot/package/revival-lan-observer/revival-observer-auto#L129-L163). Con gli altri servizi attivi il gruppo web passa da 293 a 3.985, di cui 2.099 nel ramo TLS. Prima di proporre modifiche confrontare lettura unica dello stato di rete e parsing corrente con cambio di indirizzo, certificato, revoca e rinnovo. Conservare rivalidazione, cadenza e chiusura in caso di errore.
+1. **Tenere fisso il lanciatore web autonomo** individuato nella [ricognizione del profilo](#passaggio-a-sys-01). A parità di due listener, il controllo semplice isolato ha generato 294 task contro 4.382 con il [ciclo autonomo](https://github.com/LoreXaI/Revival-OS/blob/cf205050549800bd6593fad9b82eab1fc34fc8c7/buildroot/package/revival-lan-observer/revival-observer-auto#L129-L163). Con gli altri servizi attivi il gruppo web passa da 293 a 3.985, di cui 2.099 nel ramo TLS. Prima di proporre modifiche confrontare lettura unica dello stato di rete e parsing corrente con cambio di indirizzo, certificato, revoca e rinnovo. Conservare rivalidazione, cadenza e chiusura in caso di errore.
 2. **Provare letture interne alla shell su copie della termica.** Iniziare dai quattro cat del RAID sano. Confrontare valori, codici e protezione con attributi mancanti, parziali, riordinati e dischi sostituiti. Mantenere controlli di identità, pulsante, timeout, isteresi e campionamento separato da SMART. Non ridurre la frequenza.
 3. **Isolare discovery e calendario.** Nel primo avvio 19 invocazioni di discovery includono 399 readlink. Verificare un percorso con meno processi conservando controllo di proprietario, eseguibile, socket e identità prima e dopo. Tenere separati i lavori cron e i due motivi di lettura della salute. Il costo di un demone residente richiede ancora una prova.
 4. **Tornare al confronto fra guardiani** solo con protezioni equivalenti, stesso profilo di servizi e dischi, fase registrata e ordine invertito. Separare quiete e GET S1. Restano aperte la causalità per la coppia 05, la dispersione delle repliche e la decisione su direct e socket. Previsioni congelate e lotti originari restano intatti.
