@@ -38,11 +38,20 @@ I numeri ATA non identificano la posizione fisica dei vassoi. Il cablaggio delle
 
 ## SATA-01 · recuperare le eSATA preservando le due LAN
 
-**La patch è compilata e verificata offline.** Sul solo Device Tree TS419 con 6282, il controller SATA smette di richiedere i gruppi di pin ausiliari in conflitto con GE1. La rete conserva MPP20–23. Anche i due ponti PCIe e le protezioni della flash restano invariati. Debian ha risolto un conflitto analogo sul P II assegnando i segnali di attività a MPP15–16. Per questa prima prova sul P+ lasciamo invariata la configurazione di quei due pin.
+**Per il primo banco dedicato sulla r5 H3 è candidata SATA-01B.** La tabella 6282 del bootloader originale e quella del kernel QTS indicano entrambe MPP15 e MPP16 per l’attività SATA. Il controllo passivo di QTS non ha restituito una lettura dei registri. Entrambe le varianti preservano GE1, i due ponti PCIe e le protezioni NOR nel confronto offline.
 
-Il confronto con una copia storica del kernel del NAS ha confermato il Device Tree di partenza dopo la sostituzione dei due MAC con indirizzi sintetici. Il DTB LCD sperimentale misura 11.620 byte, 72 in meno del riferimento. La revisione indipendente e il test di inversione confermano che la differenza riguarda la selezione dei pin SATA.
+| Variante | Richiesta del SATA integrato | DTB LCD sintetico | Esito sui pin |
+|---|---|---:|---|
+| Riferimento | 4, 5 e 20–23 | 11.692 B | Conflitto GE1 in entrambi gli ordini |
+| Debian #855017 | 15 e 16, TS419 comune | 11.668 B | Compatibile, modifica anche il 6281 |
+| 01A | Nessuna, solo 6282 | 11.620 B | Mantiene il mux ereditato |
+| 01B | 15 e 16 dedicati, solo 6282 | 11.828 B | Ripristina la selezione 4/4 e riserva le linee |
 
-Per dichiarare recuperate le eSATA occorre verificare fisicamente ogni presa con un disco dedicato, seguire il percorso fino al controller e trasferire dati verificati. La qualifica comprende entrambe le LAN, insieme e separatamente, le quattro baie, i LED e il ritorno alla r4. I dischi di produzione restano scollegati. Il firmware di recupero non protegge i dati dei dischi.
+Se il firmware consegna già 4/4, il valore finale dei due pin coincide. La prenotazione esplicita distingue B. Conservare A come controllo su necessità. Il replay con entrambe le unità SATA e un MAC completa 324 operazioni e 720 trame con costi sintetici.
+
+[Studio r5 e piano di banco](https://github.com/LoreXaI/Revival-OS/blob/d38bb3cc33f460a4aa14847a9a45b74a37ba4098/docs/evidence/v1.91-rc1/sata-mv/ts419-r5.md) · [Confronto DTB](evidence/sata-mv/debian-v1/compare.tsv) · [Profilo ricostruito](evidence/sata-mv/debian-v1/profile.json) · [Replay sei porte](evidence/sata-mv/debian-v1/six-ports.json) · [Manifesto](evidence/sata-mv/debian-v1/manifest.json) · [SHA-256](evidence/sata-mv/debian-v1/SHA256SUMS.txt)
+
+Per dichiarare recuperate le eSATA occorre verificare fisicamente ogni presa con un disco dedicato, seguire il percorso fino al controller e trasferire dati verificati. La qualifica comprende entrambe le LAN, insieme e separatamente, le quattro baie, i LED e il ritorno al riferimento H3. I dischi di produzione restano scollegati. Il firmware di recupero non protegge i dati dei dischi.
 
 [Studio della scheda e precedenti Debian](https://github.com/LoreXaI/Revival-OS/blob/56bb486a7326969ef323299769ba5337a6293c44/docs/evidence/v1.91-rc1/sata-mv/board-research.md) · [Patch e controllo del DTB](https://github.com/LoreXaI/Revival-OS/blob/56bb486a7326969ef323299769ba5337a6293c44/kernel/experiments/sata-mv/README.md) · [Piano di banco e controlli di ritorno](https://github.com/LoreXaI/Revival-OS/blob/56bb486a7326969ef323299769ba5337a6293c44/docs/evidence/v1.91-rc1/sata-mv/phase2.md)
 
