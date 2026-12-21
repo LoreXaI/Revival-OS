@@ -1,0 +1,47 @@
+{
+  "attachments": {
+    "checks.json": "485e91ded2665b16f9abbf94c6ddf4652e360084eec3b1fbab10f7d9d620073c",
+    "cost.tsv": "fea26e5f28fbd7fd958a7c002f24e8b35e358517f4846de2083389b4e1a5eeca"
+  },
+  "fit_allowed": false,
+  "reproduce": [
+    "From buildroot/full-system/access run bash test-private-md.sh, bash test-private-volume.sh, bash test-private-shares.sh, bash test-group-ids.sh using native Jansson. For CPU fragments append --cost only to test-private-shares.sh.",
+    "Start with a disposable copy of the dashboard system image and synthetic data and state disks. Run install-access.sh with the ARM toolchain and a staging root containing the original etc/group and etc/passwd. The overlay contains etc/group, usr/sbin/revival-access, revival-accounts, revival-raid-read-write, revival-smb-read-only and test-private-identity built from the apps test C file.",
+    "Run test-access-qemu.py --private-areas --group-samba --group-files with matching --qemu --kernel --dtb --dtc --root --disk --overlay --log. For the restricted cohort use the later harness with --private-groups-only. Run ordinary regressions separately with --native-samba --group-samba --group-files.",
+    "Run ui/phase4/test-share-permissions.py in Firefox with the synthetic backend. The SFTP test uses test-sftp-data-qemu.py --private-md. The standalone NFS fixture and exact image inputs require the private lab archive."
+  ],
+  "sources": {
+    "candidate": "cf2e711acb3e76896023e05744ceb3b094f9f47f",
+    "commit": "dc10323db91f74748edb7784e5eeec8dced5c940",
+    "groups_only_harness": "04611b0eeffe3be64f75a6ad3e22057a823f78b8",
+    "sha256": {
+      "H3_config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+      "S1.ext4": "b6c1b18e53a5f25aaf7d9535aedb43d6805a7dbd1f321bef0099f770c64c772a",
+      "access_elf": "474353375aba8b973f78606ca84d0596bd86e19c5223d3521fc6702f1f1fa795",
+      "app-identity.h": "b56efc9ed660230ca7b0e54b52305fc25e6acfa6ac66ff6d040e95822380a6f6",
+      "arm-linux-gcc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+      "dtc": "e25cdcb5b85080db915c3aa81d5e49b9f27edc30be91aa9aa8e2023b759610f5",
+      "libjansson.a": "0b8f8f9279c6207d845620862e356ca18f7fc7de298d3c96b8a7bc5de4f6919b",
+      "private-md.h": "38bfa4147c86846769ee7b3dbe1fde5aa52a4be187a6e532ca2bcbee212d7b66",
+      "private-publication.h": "dac589610c78bc08f418b6ac27f8e1c4f847863c92817e1ab9b5d754ccbc2ff1",
+      "private-shares.h": "db2df9e560f541a1760f8b251ee94cb4da5ce655d14bbd2d8288ac5793ae0d86",
+      "private-volume.h": "8b32ee176b59ebf2ecd3c26b39decf699b4b77b76a8fc38038ce3bea1074e128",
+      "private_guest.py": "af89d3a2ccd542629eec076474310a7e5867f411be51ab5e997abd3dc8426133",
+      "private_p1": "6a9f0aadd4c1ed30c0a9de9a3bcce8a3084ac2e90ab296bca440abb377db8b1e",
+      "qemu-system-arm": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+      "revival-access.c": "55cd6212ce78c834a8346766dc4a443b7757eb281694ee61059297313d7432d3",
+      "revival-accounts.c": "90af8c2e6b7b1cc592c8a35f59487be5f1cfd0ef59cbd6a3cb05d910a4521ac1",
+      "revival-raid-read-write": "09dae46812ea6f25d0f29dd8506108e27ed34a9812bfb6d8f35f33371598f24c",
+      "revival-smb-read-only": "27249e8c9369644cd7856a28e7f7fffe66b6e0da601c5662e8549a307f4676dd",
+      "share-policy.c": "0e3dcaae44d69cdbfa058c4c5016ba835c30fda06ba58298f80c1d77a6c67337",
+      "share-policy.h": "953b5e0c2f1b234509bd62362b27ad548785d8cc0b095daf8cb2e9c66d75afdd",
+      "test-access-qemu.py": "8c1dc169d81911fe25cea75a339b535e7507353e0b7c78c2326b3e0bff0fc55b",
+      "test-native-accounts-qemu.py": "0022220e9e473886ed8cbebe0a62c40e2db3b2bb7ccacad0df096ac05415f1a7",
+      "test-private-identity.c": "9009e81a82c1522ad76d54a5c091af9dd4499201a9233539f42d6c4afd86f675",
+      "versatile-pb.dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+      "zImage": "2c0e1ba396acbaff5b01d05bbde7bfcb185c194026034667d1f4860631116819"
+    }
+  },
+  "topic": "private-areas",
+  "version": "v1"
+}

@@ -1,5 +1,7 @@
 # Collaudi
 
+[Aree private sul RAID esistente](private-areas.md) documenta il lavoro sperimentale successivo alla correzione della dashboard.
+
 La prova sperimentale [Concessioni Samba per account](accounts.md) verifica la coerenza tra regola della condivisione principale e riepilogo nella dashboard.
 
 [Samba S1 nella candidata 1.91](samba-s1.md) documenta la [scelta all’avvio e il ritorno a S0](samba-s1.md#costruzione-e-selezione), [la prova di avvio su H3](samba-s1.md#avvio-automatico-verificato-su-h3), le prove fisiche isolate e le [letture autenticate sul servizio ordinario](samba-s1.md#lettura-autenticata-sul-servizio-ordinario). La sezione [Gruppi nativi](samba-s1.md#gruppi-nativi-nella-r5-corretta) documenta anche il passaggio fra le due root r5 e la conservazione dei permessi.

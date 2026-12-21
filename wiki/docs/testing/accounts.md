@@ -50,6 +50,8 @@ Il TS-419P+ ha ricevuto la sola correzione della dashboard tramite aggiornamento
 
 ## TODO architetturale distinta
 
+La [correzione della dashboard](https://github.com/LoreXaI/Revival-OS/commit/cf2e711acb3e76896023e05744ceb3b094f9f47f) è nella candidata. La prova delle [aree private sul RAID](private-areas.md) è distinta e comprende un export NFSv3 sintetico.
+
 Il controllo del riepilogo non trasforma gli utenti Samba in proprietari Linux individuali. Il [laboratorio sulle identità](https://github.com/LoreXaI/Revival-OS/tree/a5c5803c73671ca4637f67810c4b4ed59ac74cbb/tools/kirkwood-sim/qk01/identity) copre modalità POSIX, ACL in tmpfs, lock locali e pubblicazioni SMB sovrapposte. La verifica del percorso NFS resta di sorgente. Nessuna conclusione prestazionale sul trasporto.
 
 | Obiettivo | Procedura per la revisione strutturale |

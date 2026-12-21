@@ -1,5 +1,7 @@
 # Revival OS
 
+**Aree private in laboratorio.** Il ramo sperimentale verifica la separazione fra gruppi sul RAID1 esistente. [Modello, risultati e limiti](testing/private-areas.md).
+
 **Esperimento 1.91 · Concessioni Samba per account.** Questo ramo verifica il riepilogo della condivisione principale nella pagina Utenti e gruppi. [Risultati, procedura e limiti](testing/accounts.md).
 
 **Base candidata 1.91 r5.** Per il profilo di avvio, il ritorno a S0 e la qualifica sul TS-419P+ consulta [Samba S1](testing/samba-s1.md). Per la documentazione consolidata consulta la [wiki ufficiale su main](https://github.com/LoreXaI/Revival-OS/blob/main/wiki/docs/index.md).
