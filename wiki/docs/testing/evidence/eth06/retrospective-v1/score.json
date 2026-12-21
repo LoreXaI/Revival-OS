@@ -1,0 +1,1959 @@
+{
+  "alternative_constant_tails_B": [
+    1384,
+    1416,
+    1432,
+    1440,
+    1444,
+    1446
+  ],
+  "causal": false,
+  "controls": {
+    "b1-geometry-01": {
+      "byte_coverage": 7,
+      "dsack_count_match": 0,
+      "dsack_coverage": 0,
+      "full_match": 4,
+      "missing_count": 0,
+      "no_event": 3,
+      "nonzero_deficits": [
+        64,
+        64,
+        64
+      ],
+      "positive": 7,
+      "repeated_B": 600728,
+      "retrans_with_bytes": 415,
+      "tail_coverage": 0,
+      "tail_match": 0,
+      "windows": 10
+    },
+    "p2-copy-limit-01": {
+      "byte_coverage": 5,
+      "dsack_count_match": 0,
+      "dsack_coverage": 0,
+      "full_match": 5,
+      "missing_count": 0,
+      "no_event": 1,
+      "nonzero_deficits": [],
+      "positive": 5,
+      "repeated_B": 896312,
+      "retrans_with_bytes": 619,
+      "tail_coverage": 0,
+      "tail_match": 0,
+      "windows": 6
+    },
+    "p2-copy-observed-01": {
+      "byte_coverage": 2,
+      "dsack_count_match": 0,
+      "dsack_coverage": 0,
+      "full_match": 2,
+      "missing_count": 0,
+      "no_event": 0,
+      "nonzero_deficits": [],
+      "positive": 2,
+      "repeated_B": 40544,
+      "retrans_with_bytes": 28,
+      "tail_coverage": 0,
+      "tail_match": 0,
+      "windows": 2
+    }
+  },
+  "f1": {
+    "cases": {
+      "eth06-f1-free-01": {
+        "flow": {
+          "assumed_tail_B": 376,
+          "average_B": null,
+          "bytes": 0,
+          "dsack_dups": 0,
+          "equal_dsack_count": null,
+          "full_mss_residual_B": null,
+          "n": 0,
+          "ratios": {
+            "retrans_B_per_sent_B": null,
+            "retrans_per_acked_MiB": 0.0,
+            "retrans_per_data_seg_out": 0.0
+          },
+          "tail_residual_B": null
+        },
+        "full_or_tail": null,
+        "global_probes": 0,
+        "group": "pc_free",
+        "original_segment_residual": -1516
+      },
+      "eth06-f1-free-02": {
+        "flow": {
+          "assumed_tail_B": 376,
+          "average_B": null,
+          "bytes": 0,
+          "dsack_dups": 0,
+          "equal_dsack_count": null,
+          "full_mss_residual_B": null,
+          "n": 0,
+          "ratios": {
+            "retrans_B_per_sent_B": null,
+            "retrans_per_acked_MiB": 0.0,
+            "retrans_per_data_seg_out": 0.0
+          },
+          "tail_residual_B": null
+        },
+        "full_or_tail": null,
+        "global_probes": 0,
+        "group": "pc_free",
+        "original_segment_residual": -1515
+      },
+      "eth06-f1-free-03": {
+        "flow": {
+          "assumed_tail_B": 376,
+          "average_B": null,
+          "bytes": 0,
+          "dsack_dups": 0,
+          "equal_dsack_count": null,
+          "full_mss_residual_B": null,
+          "n": 0,
+          "ratios": {
+            "retrans_B_per_sent_B": null,
+            "retrans_per_acked_MiB": 0.0,
+            "retrans_per_data_seg_out": 0.0
+          },
+          "tail_residual_B": null
+        },
+        "full_or_tail": null,
+        "global_probes": 0,
+        "group": "tx_free",
+        "original_segment_residual": -1495
+      },
+      "eth06-f1-free-04": {
+        "flow": {
+          "assumed_tail_B": 376,
+          "average_B": 814.829268292683,
+          "bytes": 100224,
+          "dsack_dups": 123,
+          "equal_dsack_count": true,
+          "full_mss_residual_B": -77880,
+          "n": 123,
+          "ratios": {
+            "retrans_B_per_sent_B": null,
+            "retrans_per_acked_MiB": 0.9609375,
+            "retrans_per_data_seg_out": 0.0013174242748811105
+          },
+          "tail_residual_B": 53976
+        },
+        "full_or_tail": {
+          "compatible": false,
+          "short_count": null
+        },
+        "global_probes": 124,
+        "group": "rx_free",
+        "original_segment_residual": -967
+      },
+      "eth06-f1-free-05": {
+        "flow": {
+          "assumed_tail_B": 376,
+          "average_B": null,
+          "bytes": 0,
+          "dsack_dups": 0,
+          "equal_dsack_count": null,
+          "full_mss_residual_B": null,
+          "n": 0,
+          "ratios": {
+            "retrans_B_per_sent_B": null,
+            "retrans_per_acked_MiB": 0.0,
+            "retrans_per_data_seg_out": 0.0
+          },
+          "tail_residual_B": null
+        },
+        "full_or_tail": null,
+        "global_probes": 0,
+        "group": "tx_free",
+        "original_segment_residual": -1504
+      },
+      "eth06-f1-free-06": {
+        "flow": {
+          "assumed_tail_B": 376,
+          "average_B": 1173.9259259259259,
+          "bytes": 63392,
+          "dsack_dups": 54,
+          "equal_dsack_count": true,
+          "full_mss_residual_B": -14800,
+          "n": 54,
+          "ratios": {
+            "retrans_B_per_sent_B": null,
+            "retrans_per_acked_MiB": 0.421875,
+            "retrans_per_data_seg_out": 0.0005789518826657518
+          },
+          "tail_residual_B": 43088
+        },
+        "full_or_tail": {
+          "compatible": false,
+          "short_count": null
+        },
+        "global_probes": 59,
+        "group": "rx_free",
+        "original_segment_residual": -990
+      },
+      "eth06-f1-ge0-standby-pilot-01": {
+        "flow": {
+          "assumed_tail_B": 376,
+          "average_B": null,
+          "bytes": 0,
+          "dsack_dups": 0,
+          "equal_dsack_count": null,
+          "full_mss_residual_B": null,
+          "n": 0,
+          "ratios": {
+            "retrans_B_per_sent_B": null,
+            "retrans_per_acked_MiB": 0.0,
+            "retrans_per_data_seg_out": 0.0
+          },
+          "tail_residual_B": null
+        },
+        "full_or_tail": null,
+        "global_probes": 0,
+        "group": "tx_paced",
+        "original_segment_residual": 0
+      },
+      "eth06-f1-ge0-standby-pilot-02": {
+        "flow": {
+          "assumed_tail_B": 376,
+          "average_B": 376.0,
+          "bytes": 3384,
+          "dsack_dups": 9,
+          "equal_dsack_count": true,
+          "full_mss_residual_B": -9648,
+          "n": 9,
+          "ratios": {
+            "retrans_B_per_sent_B": null,
+            "retrans_per_acked_MiB": 1.125,
+            "retrans_per_data_seg_out": 0.001526199762591148
+          },
+          "tail_residual_B": 0
+        },
+        "full_or_tail": {
+          "compatible": true,
+          "short_count": 9
+        },
+        "global_probes": 9,
+        "group": "rx_paced",
+        "original_segment_residual": 0
+      },
+      "eth06-f1-ge0-standby-pilot-03": {
+        "flow": {
+          "assumed_tail_B": 376,
+          "average_B": null,
+          "bytes": 0,
+          "dsack_dups": 0,
+          "equal_dsack_count": null,
+          "full_mss_residual_B": null,
+          "n": 0,
+          "ratios": {
+            "retrans_B_per_sent_B": null,
+            "retrans_per_acked_MiB": 0.0,
+            "retrans_per_data_seg_out": 0.0
+          },
+          "tail_residual_B": null
+        },
+        "full_or_tail": null,
+        "global_probes": 0,
+        "group": "tx_paced",
+        "original_segment_residual": 0
+      },
+      "eth06-f1-ge0-standby-pilot-04": {
+        "flow": {
+          "assumed_tail_B": 376,
+          "average_B": 376.0,
+          "bytes": 376,
+          "dsack_dups": 1,
+          "equal_dsack_count": true,
+          "full_mss_residual_B": -1072,
+          "n": 1,
+          "ratios": {
+            "retrans_B_per_sent_B": null,
+            "retrans_per_acked_MiB": 0.125,
+            "retrans_per_data_seg_out": 0.00016980811682798438
+          },
+          "tail_residual_B": 0
+        },
+        "full_or_tail": {
+          "compatible": true,
+          "short_count": 1
+        },
+        "global_probes": 1,
+        "group": "rx_paced",
+        "original_segment_residual": 0
+      },
+      "eth06-f1-matched4-01": {
+        "flow": {
+          "assumed_tail_B": 376,
+          "average_B": null,
+          "bytes": 0,
+          "dsack_dups": 0,
+          "equal_dsack_count": null,
+          "full_mss_residual_B": null,
+          "n": 0,
+          "ratios": {
+            "retrans_B_per_sent_B": null,
+            "retrans_per_acked_MiB": 0.0,
+            "retrans_per_data_seg_out": 0.0
+          },
+          "tail_residual_B": null
+        },
+        "full_or_tail": null,
+        "global_probes": 0,
+        "group": "pc_paced",
+        "original_segment_residual": 0
+      },
+      "eth06-f1-matched4-02": {
+        "flow": {
+          "assumed_tail_B": 376,
+          "average_B": null,
+          "bytes": 0,
+          "dsack_dups": 0,
+          "equal_dsack_count": null,
+          "full_mss_residual_B": null,
+          "n": 0,
+          "ratios": {
+            "retrans_B_per_sent_B": null,
+            "retrans_per_acked_MiB": 0.0,
+            "retrans_per_data_seg_out": 0.0
+          },
+          "tail_residual_B": null
+        },
+        "full_or_tail": null,
+        "global_probes": 0,
+        "group": "pc_paced",
+        "original_segment_residual": 0
+      },
+      "eth06-f1-matched4-03": {
+        "flow": {
+          "assumed_tail_B": 376,
+          "average_B": null,
+          "bytes": 0,
+          "dsack_dups": 0,
+          "equal_dsack_count": null,
+          "full_mss_residual_B": null,
+          "n": 0,
+          "ratios": {
+            "retrans_B_per_sent_B": null,
+            "retrans_per_acked_MiB": 0.0,
+            "retrans_per_data_seg_out": 0.0
+          },
+          "tail_residual_B": null
+        },
+        "full_or_tail": null,
+        "global_probes": 0,
+        "group": "tx_paced",
+        "original_segment_residual": -1
+      },
+      "eth06-f1-matched4-04": {
+        "flow": {
+          "assumed_tail_B": 376,
+          "average_B": 376.0,
+          "bytes": 6392,
+          "dsack_dups": 17,
+          "equal_dsack_count": true,
+          "full_mss_residual_B": -18224,
+          "n": 17,
+          "ratios": {
+            "retrans_B_per_sent_B": null,
+            "retrans_per_acked_MiB": 0.53125,
+            "retrans_per_data_seg_out": 0.0007212864355721499
+          },
+          "tail_residual_B": 0
+        },
+        "full_or_tail": {
+          "compatible": true,
+          "short_count": 17
+        },
+        "global_probes": 17,
+        "group": "rx_paced",
+        "original_segment_residual": 0
+      },
+      "eth06-f1-matched4-05": {
+        "flow": {
+          "assumed_tail_B": 376,
+          "average_B": null,
+          "bytes": 0,
+          "dsack_dups": 0,
+          "equal_dsack_count": null,
+          "full_mss_residual_B": null,
+          "n": 0,
+          "ratios": {
+            "retrans_B_per_sent_B": null,
+            "retrans_per_acked_MiB": 0.0,
+            "retrans_per_data_seg_out": 0.0
+          },
+          "tail_residual_B": null
+        },
+        "full_or_tail": null,
+        "global_probes": 0,
+        "group": "tx_paced",
+        "original_segment_residual": -1
+      },
+      "eth06-f1-matched4-06": {
+        "flow": {
+          "assumed_tail_B": 376,
+          "average_B": 376.0,
+          "bytes": 3008,
+          "dsack_dups": 8,
+          "equal_dsack_count": true,
+          "full_mss_residual_B": -8576,
+          "n": 8,
+          "ratios": {
+            "retrans_B_per_sent_B": null,
+            "retrans_per_acked_MiB": 0.25,
+            "retrans_per_data_seg_out": 0.00033955857385398983
+          },
+          "tail_residual_B": 0
+        },
+        "full_or_tail": {
+          "compatible": true,
+          "short_count": 8
+        },
+        "global_probes": 8,
+        "group": "rx_paced",
+        "original_segment_residual": 0
+      },
+      "eth06-f1-matched8-01": {
+        "flow": {
+          "assumed_tail_B": 376,
+          "average_B": null,
+          "bytes": 0,
+          "dsack_dups": 0,
+          "equal_dsack_count": null,
+          "full_mss_residual_B": null,
+          "n": 0,
+          "ratios": {
+            "retrans_B_per_sent_B": null,
+            "retrans_per_acked_MiB": 0.0,
+            "retrans_per_data_seg_out": 0.0
+          },
+          "tail_residual_B": null
+        },
+        "full_or_tail": null,
+        "global_probes": 0,
+        "group": "pc_paced",
+        "original_segment_residual": 0
+      },
+      "eth06-f1-matched8-02": {
+        "flow": {
+          "assumed_tail_B": 376,
+          "average_B": null,
+          "bytes": 0,
+          "dsack_dups": 0,
+          "equal_dsack_count": null,
+          "full_mss_residual_B": null,
+          "n": 0,
+          "ratios": {
+            "retrans_B_per_sent_B": null,
+            "retrans_per_acked_MiB": 0.0,
+            "retrans_per_data_seg_out": 0.0
+          },
+          "tail_residual_B": null
+        },
+        "full_or_tail": null,
+        "global_probes": 0,
+        "group": "pc_paced",
+        "original_segment_residual": 0
+      },
+      "eth06-f1-matched8-03": {
+        "flow": {
+          "assumed_tail_B": 376,
+          "average_B": null,
+          "bytes": 0,
+          "dsack_dups": 0,
+          "equal_dsack_count": null,
+          "full_mss_residual_B": null,
+          "n": 0,
+          "ratios": {
+            "retrans_B_per_sent_B": null,
+            "retrans_per_acked_MiB": 0.0,
+            "retrans_per_data_seg_out": 0.0
+          },
+          "tail_residual_B": null
+        },
+        "full_or_tail": null,
+        "global_probes": 0,
+        "group": "tx_paced",
+        "original_segment_residual": -236
+      },
+      "eth06-f1-matched8-04": {
+        "flow": {
+          "assumed_tail_B": 376,
+          "average_B": 376.0,
+          "bytes": 6016,
+          "dsack_dups": 16,
+          "equal_dsack_count": true,
+          "full_mss_residual_B": -17152,
+          "n": 16,
+          "ratios": {
+            "retrans_B_per_sent_B": null,
+            "retrans_per_acked_MiB": 0.25,
+            "retrans_per_data_seg_out": 0.00033955857385398983
+          },
+          "tail_residual_B": 0
+        },
+        "full_or_tail": {
+          "compatible": true,
+          "short_count": 16
+        },
+        "global_probes": 16,
+        "group": "rx_paced",
+        "original_segment_residual": 0
+      },
+      "eth06-f1-matched8-05": {
+        "flow": {
+          "assumed_tail_B": 376,
+          "average_B": null,
+          "bytes": 0,
+          "dsack_dups": 0,
+          "equal_dsack_count": null,
+          "full_mss_residual_B": null,
+          "n": 0,
+          "ratios": {
+            "retrans_B_per_sent_B": null,
+            "retrans_per_acked_MiB": 0.0,
+            "retrans_per_data_seg_out": 0.0
+          },
+          "tail_residual_B": null
+        },
+        "full_or_tail": null,
+        "global_probes": 0,
+        "group": "tx_paced",
+        "original_segment_residual": -242
+      },
+      "eth06-f1-matched8-06": {
+        "flow": {
+          "assumed_tail_B": 376,
+          "average_B": 376.0,
+          "bytes": 3760,
+          "dsack_dups": 10,
+          "equal_dsack_count": true,
+          "full_mss_residual_B": -10720,
+          "n": 10,
+          "ratios": {
+            "retrans_B_per_sent_B": null,
+            "retrans_per_acked_MiB": 0.15625,
+            "retrans_per_data_seg_out": 0.00021225113554357517
+          },
+          "tail_residual_B": 0
+        },
+        "full_or_tail": {
+          "compatible": true,
+          "short_count": 10
+        },
+        "global_probes": 10,
+        "group": "rx_paced",
+        "original_segment_residual": 0
+      },
+      "eth06-f1-pilot-01": {
+        "flow": {
+          "assumed_tail_B": 376,
+          "average_B": null,
+          "bytes": 0,
+          "dsack_dups": 0,
+          "equal_dsack_count": null,
+          "full_mss_residual_B": null,
+          "n": 0,
+          "ratios": {
+            "retrans_B_per_sent_B": null,
+            "retrans_per_acked_MiB": 0.0,
+            "retrans_per_data_seg_out": 0.0
+          },
+          "tail_residual_B": null
+        },
+        "full_or_tail": null,
+        "global_probes": 0,
+        "group": "pc_paced",
+        "original_segment_residual": 0
+      },
+      "eth06-f1-pilot-02": {
+        "flow": {
+          "assumed_tail_B": 376,
+          "average_B": null,
+          "bytes": 0,
+          "dsack_dups": 0,
+          "equal_dsack_count": null,
+          "full_mss_residual_B": null,
+          "n": 0,
+          "ratios": {
+            "retrans_B_per_sent_B": null,
+            "retrans_per_acked_MiB": 0.0,
+            "retrans_per_data_seg_out": 0.0
+          },
+          "tail_residual_B": null
+        },
+        "full_or_tail": null,
+        "global_probes": 0,
+        "group": "pc_paced",
+        "original_segment_residual": 0
+      }
+    },
+    "groups": {
+      "pc_free": {
+        "byte_coverage": 0,
+        "dsack_count_match": 0,
+        "dsack_coverage": 0,
+        "full_match": 0,
+        "missing_count": 0,
+        "no_event": 2,
+        "positive": 0,
+        "repeated_B": 0,
+        "retrans_with_bytes": 0,
+        "tail_coverage": 0,
+        "tail_match": 0,
+        "windows": 2
+      },
+      "pc_paced": {
+        "byte_coverage": 0,
+        "dsack_count_match": 0,
+        "dsack_coverage": 0,
+        "full_match": 0,
+        "missing_count": 0,
+        "no_event": 6,
+        "positive": 0,
+        "repeated_B": 0,
+        "retrans_with_bytes": 0,
+        "tail_coverage": 0,
+        "tail_match": 0,
+        "windows": 6
+      },
+      "rx_free": {
+        "byte_coverage": 2,
+        "dsack_count_match": 2,
+        "dsack_coverage": 2,
+        "full_match": 0,
+        "missing_count": 0,
+        "no_event": 0,
+        "positive": 2,
+        "repeated_B": 163616,
+        "retrans_with_bytes": 177,
+        "tail_coverage": 2,
+        "tail_match": 0,
+        "windows": 2
+      },
+      "rx_paced": {
+        "byte_coverage": 6,
+        "dsack_count_match": 6,
+        "dsack_coverage": 6,
+        "full_match": 0,
+        "missing_count": 0,
+        "no_event": 0,
+        "positive": 6,
+        "repeated_B": 22936,
+        "retrans_with_bytes": 61,
+        "tail_coverage": 6,
+        "tail_match": 6,
+        "windows": 6
+      },
+      "tx_free": {
+        "byte_coverage": 0,
+        "dsack_count_match": 0,
+        "dsack_coverage": 0,
+        "full_match": 0,
+        "missing_count": 0,
+        "no_event": 2,
+        "positive": 0,
+        "repeated_B": 0,
+        "retrans_with_bytes": 0,
+        "tail_coverage": 0,
+        "tail_match": 0,
+        "windows": 2
+      },
+      "tx_paced": {
+        "byte_coverage": 0,
+        "dsack_count_match": 0,
+        "dsack_coverage": 0,
+        "full_match": 0,
+        "missing_count": 0,
+        "no_event": 6,
+        "positive": 0,
+        "repeated_B": 0,
+        "retrans_with_bytes": 0,
+        "tail_coverage": 0,
+        "tail_match": 0,
+        "windows": 6
+      }
+    }
+  },
+  "fit_allowed": false,
+  "geometry": {
+    "128": {
+      "dsack_dups": 7,
+      "fit_allowed": false,
+      "host_probes": 7,
+      "per_release": {
+        "expected_original_segments": 23296,
+        "original_segment_residual": 0,
+        "tail_byte_residual": 0
+      },
+      "per_write": {
+        "expected_original_segments": 23296,
+        "original_segment_residual": 0,
+        "tail_byte_residual": 0
+      },
+      "retrans": 7,
+      "retrans_B": 5264,
+      "total_rto": 0
+    },
+    "32": {
+      "dsack_dups": 16,
+      "fit_allowed": false,
+      "host_probes": 16,
+      "per_release": {
+        "expected_original_segments": 23552,
+        "original_segment_residual": 0,
+        "tail_byte_residual": 0
+      },
+      "per_write": {
+        "expected_original_segments": 23552,
+        "original_segment_residual": 0,
+        "tail_byte_residual": 0
+      },
+      "retrans": 16,
+      "retrans_B": 14592,
+      "total_rto": 0
+    },
+    "64": {
+      "dsack_dups": 12,
+      "fit_allowed": false,
+      "host_probes": 12,
+      "per_release": {
+        "expected_original_segments": 23552,
+        "original_segment_residual": 0,
+        "tail_byte_residual": 0
+      },
+      "per_write": {
+        "expected_original_segments": 23552,
+        "original_segment_residual": 0,
+        "tail_byte_residual": 0
+      },
+      "retrans": 12,
+      "retrans_B": 4512,
+      "total_rto": 0
+    },
+    "pair32": {
+      "dsack_dups": 1,
+      "fit_allowed": false,
+      "host_probes": 14,
+      "per_release": {
+        "expected_original_segments": 23552,
+        "original_segment_residual": 0,
+        "tail_byte_residual": 536
+      },
+      "per_write": {
+        "expected_original_segments": 23552,
+        "original_segment_residual": 0,
+        "tail_byte_residual": 0
+      },
+      "retrans": 1,
+      "retrans_B": 912,
+      "total_rto": 0
+    }
+  },
+  "mem03": {
+    "m03c-solo-aa-01": {
+      "0": {
+        "counts": {
+          "byte_coverage": 0,
+          "dsack_count_match": 0,
+          "dsack_coverage": 0,
+          "full_match": 0,
+          "missing_count": 0,
+          "no_event": 4,
+          "positive": 0,
+          "repeated_B": 0,
+          "retrans_with_bytes": 0,
+          "tail_coverage": 0,
+          "tail_match": 0,
+          "windows": 4
+        },
+        "intermediate_sampling": 0,
+        "max_gap_index": {
+          "4": 4
+        },
+        "receiver_ooo_known": 4,
+        "receiver_ooo_positive": 0,
+        "worker_interrupted": 0
+      },
+      "1": {
+        "counts": {
+          "byte_coverage": 8,
+          "dsack_count_match": 0,
+          "dsack_coverage": 8,
+          "full_match": 8,
+          "missing_count": 0,
+          "no_event": 0,
+          "positive": 8,
+          "repeated_B": 257744,
+          "retrans_with_bytes": 178,
+          "tail_coverage": 0,
+          "tail_match": 0,
+          "windows": 8
+        },
+        "intermediate_sampling": 0,
+        "max_gap_index": {
+          "0": 2,
+          "2": 6
+        },
+        "receiver_ooo_known": 8,
+        "receiver_ooo_positive": 8,
+        "worker_interrupted": 0
+      }
+    },
+    "m03c-solo-pilot-01": {
+      "0": {
+        "counts": {
+          "byte_coverage": 0,
+          "dsack_count_match": 0,
+          "dsack_coverage": 0,
+          "full_match": 0,
+          "missing_count": 0,
+          "no_event": 1,
+          "positive": 0,
+          "repeated_B": 0,
+          "retrans_with_bytes": 0,
+          "tail_coverage": 0,
+          "tail_match": 0,
+          "windows": 1
+        },
+        "intermediate_sampling": 1,
+        "max_gap_index": {
+          "2": 1
+        },
+        "receiver_ooo_known": 1,
+        "receiver_ooo_positive": 0,
+        "worker_interrupted": 0
+      }
+    },
+    "mem03-s1-solo-aa-01": {
+      "1": {
+        "counts": {
+          "byte_coverage": 8,
+          "dsack_count_match": 0,
+          "dsack_coverage": 0,
+          "full_match": 8,
+          "missing_count": 0,
+          "no_event": 0,
+          "positive": 8,
+          "repeated_B": 2726584,
+          "retrans_with_bytes": 1883,
+          "tail_coverage": 0,
+          "tail_match": 0,
+          "windows": 8
+        },
+        "intermediate_sampling": 0,
+        "max_gap_index": {
+          "0": 1,
+          "2": 3,
+          "4": 4
+        },
+        "receiver_ooo_known": 0,
+        "receiver_ooo_positive": 0,
+        "worker_interrupted": 1
+      }
+    }
+  },
+  "mss_reference_B": 1448,
+  "p0": {
+    "r1": {
+      "ack_remainder_B": 1806,
+      "ack_with_extra_remainder_B": 0,
+      "alternatives": {
+        "0": {
+          "compatible": true,
+          "full": 5793,
+          "last_B": 344,
+          "partial": true,
+          "segments": 5794,
+          "short_count": 0
+        },
+        "132": {
+          "compatible": true,
+          "full": 5793,
+          "last_B": 476,
+          "partial": true,
+          "segments": 5794,
+          "short_count": 0
+        },
+        "136": {
+          "compatible": true,
+          "full": 5793,
+          "last_B": 480,
+          "partial": true,
+          "segments": 5794,
+          "short_count": 0
+        },
+        "265": {
+          "compatible": true,
+          "full": 5793,
+          "last_B": 609,
+          "partial": true,
+          "segments": 5794,
+          "short_count": 0
+        },
+        "80": {
+          "compatible": true,
+          "full": 5793,
+          "last_B": 424,
+          "partial": true,
+          "segments": 5794,
+          "short_count": 0
+        }
+      },
+      "bracket": {
+        "ack_remainder_B": 0,
+        "controls": 14,
+        "request_remainder_B": 0,
+        "request_units": 14,
+        "units": 14
+      },
+      "delivered_remainder_B": 0,
+      "edges": [
+        {
+          "ack_remainder_B": 0,
+          "controls": 2,
+          "request_remainder_B": 0,
+          "request_units": 2,
+          "units": 2
+        },
+        {
+          "ack_remainder_B": 0,
+          "controls": 16,
+          "request_remainder_B": 0,
+          "request_units": 16,
+          "units": 16
+        }
+      ],
+      "negotiated_B": 8388608,
+      "nfs": {
+        "assumed_tail_B": null,
+        "average_B": 1432.6904761904761,
+        "bytes": 240692,
+        "dsack_dups": null,
+        "equal_dsack_count": null,
+        "full_mss_residual_B": -2572,
+        "n": 168,
+        "ratios": {
+          "retrans_B_per_sent_B": 0.0005695271306330057,
+          "retrans_per_acked_MiB": 0.4170704011767925,
+          "retrans_per_data_seg_out": null
+        },
+        "tail_residual_B": null
+      },
+      "request_remainder_B": 0,
+      "smb": {
+        "assumed_tail_B": null,
+        "average_B": 1448.0,
+        "bytes": 205616,
+        "dsack_dups": null,
+        "equal_dsack_count": null,
+        "full_mss_residual_B": 0,
+        "n": 142,
+        "ratios": {
+          "retrans_B_per_sent_B": 0.0017476947142077662,
+          "retrans_per_acked_MiB": 1.2678170919298184,
+          "retrans_per_data_seg_out": null
+        },
+        "tail_residual_B": null
+      }
+    },
+    "r2": {
+      "ack_remainder_B": 100878,
+      "ack_with_extra_remainder_B": 91927,
+      "alternatives": {
+        "0": {
+          "compatible": false,
+          "full": 84,
+          "last_B": 1248,
+          "partial": true,
+          "segments": 85,
+          "short_count": null
+        },
+        "132": {
+          "compatible": false,
+          "full": 84,
+          "last_B": 1380,
+          "partial": true,
+          "segments": 85,
+          "short_count": null
+        },
+        "136": {
+          "compatible": true,
+          "full": 84,
+          "last_B": 1384,
+          "partial": true,
+          "segments": 85,
+          "short_count": 9
+        },
+        "265": {
+          "compatible": false,
+          "full": 85,
+          "last_B": 65,
+          "partial": true,
+          "segments": 86,
+          "short_count": null
+        },
+        "80": {
+          "compatible": false,
+          "full": 84,
+          "last_B": 1328,
+          "partial": true,
+          "segments": 85,
+          "short_count": null
+        }
+      },
+      "bracket": {
+        "ack_remainder_B": 0,
+        "controls": 782,
+        "request_remainder_B": 0,
+        "request_units": 1088,
+        "units": 1024
+      },
+      "delivered_remainder_B": 0,
+      "edges": [
+        {
+          "ack_remainder_B": 0,
+          "controls": 135,
+          "request_remainder_B": 0,
+          "request_units": 141,
+          "units": 70
+        },
+        {
+          "ack_remainder_B": 0,
+          "controls": 917,
+          "request_remainder_B": 0,
+          "request_units": 1229,
+          "units": 1094
+        }
+      ],
+      "negotiated_B": 122880,
+      "nfs": {
+        "assumed_tail_B": null,
+        "average_B": 1421.7252090800478,
+        "bytes": 2379968,
+        "dsack_dups": null,
+        "equal_dsack_count": null,
+        "full_mss_residual_B": -43984,
+        "n": 1674,
+        "ratios": {
+          "retrans_B_per_sent_B": 0.00561615839010457,
+          "retrans_per_acked_MiB": 4.165523012995543,
+          "retrans_per_data_seg_out": null
+        },
+        "tail_residual_B": null
+      },
+      "request_remainder_B": 0,
+      "smb": {
+        "assumed_tail_B": null,
+        "average_B": 1446.4921465968587,
+        "bytes": 552560,
+        "dsack_dups": null,
+        "equal_dsack_count": null,
+        "full_mss_residual_B": -576,
+        "n": 382,
+        "ratios": {
+          "retrans_B_per_sent_B": 0.004363860756955463,
+          "retrans_per_acked_MiB": 3.1772695869354735,
+          "retrans_per_data_seg_out": null
+        },
+        "tail_residual_B": null
+      }
+    },
+    "r3": {
+      "ack_remainder_B": 50697,
+      "ack_with_extra_remainder_B": 42470,
+      "alternatives": {
+        "0": {
+          "compatible": false,
+          "full": 84,
+          "last_B": 1248,
+          "partial": true,
+          "segments": 85,
+          "short_count": null
+        },
+        "132": {
+          "compatible": false,
+          "full": 84,
+          "last_B": 1380,
+          "partial": true,
+          "segments": 85,
+          "short_count": null
+        },
+        "136": {
+          "compatible": true,
+          "full": 84,
+          "last_B": 1384,
+          "partial": true,
+          "segments": 85,
+          "short_count": 11
+        },
+        "265": {
+          "compatible": false,
+          "full": 85,
+          "last_B": 65,
+          "partial": true,
+          "segments": 86,
+          "short_count": null
+        },
+        "80": {
+          "compatible": false,
+          "full": 84,
+          "last_B": 1328,
+          "partial": true,
+          "segments": 85,
+          "short_count": null
+        }
+      },
+      "bracket": {
+        "ack_remainder_B": 0,
+        "controls": 393,
+        "request_remainder_B": 0,
+        "request_units": 1973,
+        "units": 1973
+      },
+      "delivered_remainder_B": 0,
+      "edges": [
+        {
+          "ack_remainder_B": 0,
+          "controls": 77,
+          "request_remainder_B": 0,
+          "request_units": 350,
+          "units": 215
+        },
+        {
+          "ack_remainder_B": 0,
+          "controls": 470,
+          "request_remainder_B": 0,
+          "request_units": 2323,
+          "units": 2188
+        }
+      ],
+      "negotiated_B": 122880,
+      "nfs": {
+        "assumed_tail_B": null,
+        "average_B": 1419.076923076923,
+        "bytes": 1291360,
+        "dsack_dups": null,
+        "equal_dsack_count": null,
+        "full_mss_residual_B": -26320,
+        "n": 910,
+        "ratios": {
+          "retrans_B_per_sent_B": 0.0030255376973900004,
+          "retrans_per_acked_MiB": 2.2423970334875696,
+          "retrans_per_data_seg_out": null
+        },
+        "tail_residual_B": null
+      },
+      "request_remainder_B": 0,
+      "smb": {
+        "assumed_tail_B": null,
+        "average_B": 1447.0249307479223,
+        "bytes": 1044752,
+        "dsack_dups": null,
+        "equal_dsack_count": null,
+        "full_mss_residual_B": -704,
+        "n": 722,
+        "ratios": {
+          "retrans_B_per_sent_B": 0.004285177260411912,
+          "retrans_per_acked_MiB": 3.118585957277822,
+          "retrans_per_data_seg_out": null
+        },
+        "tail_residual_B": null
+      }
+    },
+    "r4": {
+      "ack_remainder_B": 54825,
+      "ack_with_extra_remainder_B": 34601,
+      "alternatives": {
+        "0": {
+          "compatible": false,
+          "full": 84,
+          "last_B": 1248,
+          "partial": true,
+          "segments": 85,
+          "short_count": null
+        },
+        "132": {
+          "compatible": false,
+          "full": 84,
+          "last_B": 1380,
+          "partial": true,
+          "segments": 85,
+          "short_count": null
+        },
+        "136": {
+          "compatible": true,
+          "full": 84,
+          "last_B": 1384,
+          "partial": true,
+          "segments": 85,
+          "short_count": 10
+        },
+        "265": {
+          "compatible": false,
+          "full": 85,
+          "last_B": 65,
+          "partial": true,
+          "segments": 86,
+          "short_count": null
+        },
+        "80": {
+          "compatible": false,
+          "full": 84,
+          "last_B": 1328,
+          "partial": true,
+          "segments": 85,
+          "short_count": null
+        }
+      },
+      "bracket": {
+        "ack_remainder_B": 0,
+        "controls": 425,
+        "request_remainder_B": 0,
+        "request_units": 2066,
+        "units": 2066
+      },
+      "delivered_remainder_B": 0,
+      "edges": [
+        {
+          "ack_remainder_B": 0,
+          "controls": 52,
+          "request_remainder_B": 0,
+          "request_units": 279,
+          "units": 144
+        },
+        {
+          "ack_remainder_B": 0,
+          "controls": 477,
+          "request_remainder_B": 0,
+          "request_units": 2345,
+          "units": 2210
+        }
+      ],
+      "negotiated_B": 122880,
+      "nfs": {
+        "assumed_tail_B": null,
+        "average_B": 1415.2293577981652,
+        "bytes": 1542600,
+        "dsack_dups": null,
+        "equal_dsack_count": null,
+        "full_mss_residual_B": -35720,
+        "n": 1090,
+        "ratios": {
+          "retrans_B_per_sent_B": 0.003666161056808071,
+          "retrans_per_acked_MiB": 2.726338291974683,
+          "retrans_per_data_seg_out": null
+        },
+        "tail_residual_B": null
+      },
+      "request_remainder_B": 0,
+      "smb": {
+        "assumed_tail_B": null,
+        "average_B": 1446.890814558059,
+        "bytes": 834856,
+        "dsack_dups": null,
+        "equal_dsack_count": null,
+        "full_mss_residual_B": -640,
+        "n": 577,
+        "ratios": {
+          "retrans_B_per_sent_B": 0.003273422159221568,
+          "retrans_per_acked_MiB": 2.3800722061186304,
+          "retrans_per_data_seg_out": null
+        },
+        "tail_residual_B": null
+      }
+    },
+    "r5": {
+      "ack_remainder_B": 87204,
+      "ack_with_extra_remainder_B": 98893,
+      "alternatives": {
+        "0": {
+          "compatible": false,
+          "full": 84,
+          "last_B": 1248,
+          "partial": true,
+          "segments": 85,
+          "short_count": null
+        },
+        "132": {
+          "compatible": false,
+          "full": 84,
+          "last_B": 1380,
+          "partial": true,
+          "segments": 85,
+          "short_count": null
+        },
+        "136": {
+          "compatible": true,
+          "full": 84,
+          "last_B": 1384,
+          "partial": true,
+          "segments": 85,
+          "short_count": 5
+        },
+        "265": {
+          "compatible": false,
+          "full": 85,
+          "last_B": 65,
+          "partial": true,
+          "segments": 86,
+          "short_count": null
+        },
+        "80": {
+          "compatible": false,
+          "full": 84,
+          "last_B": 1328,
+          "partial": true,
+          "segments": 85,
+          "short_count": null
+        }
+      },
+      "bracket": {
+        "ack_remainder_B": 0,
+        "controls": 676,
+        "request_remainder_B": 0,
+        "request_units": 856,
+        "units": 864
+      },
+      "delivered_remainder_B": 0,
+      "edges": [
+        {
+          "ack_remainder_B": 0,
+          "controls": 69,
+          "request_remainder_B": 0,
+          "request_units": 261,
+          "units": 131
+        },
+        {
+          "ack_remainder_B": 0,
+          "controls": 745,
+          "request_remainder_B": 0,
+          "request_units": 1117,
+          "units": 995
+        }
+      ],
+      "negotiated_B": 122880,
+      "nfs": {
+        "assumed_tail_B": null,
+        "average_B": 1424.8680089485458,
+        "bytes": 1273832,
+        "dsack_dups": null,
+        "equal_dsack_count": null,
+        "full_mss_residual_B": -20680,
+        "n": 894,
+        "ratios": {
+          "retrans_B_per_sent_B": 0.003014275541876838,
+          "retrans_per_acked_MiB": 2.2249450382692837,
+          "retrans_per_data_seg_out": null
+        },
+        "tail_residual_B": null
+      },
+      "request_remainder_B": 0,
+      "smb": {
+        "assumed_tail_B": null,
+        "average_B": 1446.877192982456,
+        "bytes": 412360,
+        "dsack_dups": null,
+        "equal_dsack_count": null,
+        "full_mss_residual_B": -320,
+        "n": 285,
+        "ratios": {
+          "retrans_B_per_sent_B": 0.003861577016510911,
+          "retrans_per_acked_MiB": 2.8093978860881914,
+          "retrans_per_data_seg_out": null
+        },
+        "tail_residual_B": null
+      }
+    },
+    "r6": {
+      "ack_remainder_B": 96621,
+      "ack_with_extra_remainder_B": 91282,
+      "alternatives": {
+        "0": {
+          "compatible": false,
+          "full": 84,
+          "last_B": 1248,
+          "partial": true,
+          "segments": 85,
+          "short_count": null
+        },
+        "132": {
+          "compatible": false,
+          "full": 84,
+          "last_B": 1380,
+          "partial": true,
+          "segments": 85,
+          "short_count": null
+        },
+        "136": {
+          "compatible": true,
+          "full": 84,
+          "last_B": 1384,
+          "partial": true,
+          "segments": 85,
+          "short_count": 3
+        },
+        "265": {
+          "compatible": false,
+          "full": 85,
+          "last_B": 65,
+          "partial": true,
+          "segments": 86,
+          "short_count": null
+        },
+        "80": {
+          "compatible": false,
+          "full": 84,
+          "last_B": 1328,
+          "partial": true,
+          "segments": 85,
+          "short_count": null
+        }
+      },
+      "bracket": {
+        "ack_remainder_B": 0,
+        "controls": 749,
+        "request_remainder_B": 0,
+        "request_units": 1097,
+        "units": 996
+      },
+      "delivered_remainder_B": 0,
+      "edges": [
+        {
+          "ack_remainder_B": 0,
+          "controls": 135,
+          "request_remainder_B": 0,
+          "request_units": 138,
+          "units": 106
+        },
+        {
+          "ack_remainder_B": 0,
+          "controls": 884,
+          "request_remainder_B": 0,
+          "request_units": 1235,
+          "units": 1102
+        }
+      ],
+      "negotiated_B": 122880,
+      "nfs": {
+        "assumed_tail_B": null,
+        "average_B": 1421.3992395437263,
+        "bytes": 2242968,
+        "dsack_dups": null,
+        "equal_dsack_count": null,
+        "full_mss_residual_B": -41976,
+        "n": 1578,
+        "ratios": {
+          "retrans_B_per_sent_B": 0.005304449623124238,
+          "retrans_per_acked_MiB": 3.933996675348952,
+          "retrans_per_data_seg_out": null
+        },
+        "tail_residual_B": null
+      },
+      "request_remainder_B": 0,
+      "smb": {
+        "assumed_tail_B": null,
+        "average_B": 1447.4651810584958,
+        "bytes": 519640,
+        "dsack_dups": null,
+        "equal_dsack_count": null,
+        "full_mss_residual_B": -192,
+        "n": 359,
+        "ratios": {
+          "retrans_B_per_sent_B": 0.004219905543922428,
+          "retrans_per_acked_MiB": 3.069948410036989,
+          "retrans_per_data_seg_out": null
+        },
+        "tail_residual_B": null
+      }
+    },
+    "r7": {
+      "ack_remainder_B": 51213,
+      "ack_with_extra_remainder_B": 51242,
+      "alternatives": {
+        "0": {
+          "compatible": false,
+          "full": 84,
+          "last_B": 1248,
+          "partial": true,
+          "segments": 85,
+          "short_count": null
+        },
+        "132": {
+          "compatible": false,
+          "full": 84,
+          "last_B": 1380,
+          "partial": true,
+          "segments": 85,
+          "short_count": null
+        },
+        "136": {
+          "compatible": true,
+          "full": 84,
+          "last_B": 1384,
+          "partial": true,
+          "segments": 85,
+          "short_count": 8
+        },
+        "265": {
+          "compatible": false,
+          "full": 85,
+          "last_B": 65,
+          "partial": true,
+          "segments": 86,
+          "short_count": null
+        },
+        "80": {
+          "compatible": false,
+          "full": 84,
+          "last_B": 1328,
+          "partial": true,
+          "segments": 85,
+          "short_count": null
+        }
+      },
+      "bracket": {
+        "ack_remainder_B": 0,
+        "controls": 397,
+        "request_remainder_B": 0,
+        "request_units": 1909,
+        "units": 1909
+      },
+      "delivered_remainder_B": 0,
+      "edges": [
+        {
+          "ack_remainder_B": 0,
+          "controls": 110,
+          "request_remainder_B": 0,
+          "request_units": 348,
+          "units": 213
+        },
+        {
+          "ack_remainder_B": 0,
+          "controls": 507,
+          "request_remainder_B": 0,
+          "request_units": 2257,
+          "units": 2122
+        }
+      ],
+      "negotiated_B": 122880,
+      "nfs": {
+        "assumed_tail_B": null,
+        "average_B": 1423.9203539823009,
+        "bytes": 1930836,
+        "dsack_dups": null,
+        "equal_dsack_count": null,
+        "full_mss_residual_B": -32652,
+        "n": 1356,
+        "ratios": {
+          "retrans_B_per_sent_B": 0.004584617075787436,
+          "retrans_per_acked_MiB": 3.391664884328138,
+          "retrans_per_data_seg_out": null
+        },
+        "tail_residual_B": null
+      },
+      "request_remainder_B": 0,
+      "smb": {
+        "assumed_tail_B": null,
+        "average_B": 1447.4874874874874,
+        "bytes": 1446040,
+        "dsack_dups": null,
+        "equal_dsack_count": null,
+        "full_mss_residual_B": -512,
+        "n": 999,
+        "ratios": {
+          "retrans_B_per_sent_B": 0.006118608086307324,
+          "retrans_per_acked_MiB": 4.459674602475759,
+          "retrans_per_data_seg_out": null
+        },
+        "tail_residual_B": null
+      }
+    },
+    "r8": {
+      "ack_remainder_B": 5643952,
+      "ack_with_extra_remainder_B": 5642017,
+      "alternatives": {
+        "0": {
+          "compatible": true,
+          "full": 5793,
+          "last_B": 344,
+          "partial": true,
+          "segments": 5794,
+          "short_count": 0
+        },
+        "132": {
+          "compatible": true,
+          "full": 5793,
+          "last_B": 476,
+          "partial": true,
+          "segments": 5794,
+          "short_count": 0
+        },
+        "136": {
+          "compatible": true,
+          "full": 5793,
+          "last_B": 480,
+          "partial": true,
+          "segments": 5794,
+          "short_count": 0
+        },
+        "265": {
+          "compatible": true,
+          "full": 5793,
+          "last_B": 609,
+          "partial": true,
+          "segments": 5794,
+          "short_count": 0
+        },
+        "80": {
+          "compatible": true,
+          "full": 5793,
+          "last_B": 424,
+          "partial": true,
+          "segments": 5794,
+          "short_count": 0
+        }
+      },
+      "bracket": {
+        "ack_remainder_B": 73,
+        "controls": 43751,
+        "request_remainder_B": 0,
+        "request_units": 16,
+        "units": 15
+      },
+      "delivered_remainder_B": 0,
+      "edges": [
+        {
+          "ack_remainder_B": 59,
+          "controls": 21293,
+          "request_remainder_B": 0,
+          "request_units": 0,
+          "units": 0
+        },
+        {
+          "ack_remainder_B": 0,
+          "controls": 16,
+          "request_remainder_B": 0,
+          "request_units": 16,
+          "units": 16
+        }
+      ],
+      "negotiated_B": 8388608,
+      "nfs": {
+        "assumed_tail_B": null,
+        "average_B": 1421.0926829268292,
+        "bytes": 582648,
+        "dsack_dups": null,
+        "equal_dsack_count": null,
+        "full_mss_residual_B": -11032,
+        "n": 410,
+        "ratios": {
+          "retrans_B_per_sent_B": 0.0013673611012154177,
+          "retrans_per_acked_MiB": 1.0103107513515424,
+          "retrans_per_data_seg_out": null
+        },
+        "tail_residual_B": null
+      },
+      "request_remainder_B": 0,
+      "smb": {
+        "assumed_tail_B": null,
+        "average_B": 1448.0,
+        "bytes": 312768,
+        "dsack_dups": null,
+        "equal_dsack_count": null,
+        "full_mss_residual_B": 0,
+        "n": 216,
+        "ratios": {
+          "retrans_B_per_sent_B": 0.0023733204687417194,
+          "retrans_per_acked_MiB": 1.722701829681651,
+          "retrans_per_data_seg_out": null
+        },
+        "tail_residual_B": null
+      }
+    }
+  },
+  "population": {
+    "nfs-122880": {
+      "excluded": 1,
+      "full": 3,
+      "other": 38,
+      "positive": 43,
+      "short_64": 2,
+      "windows": 46
+    },
+    "nfs-8388608": {
+      "excluded": 2,
+      "full": 2,
+      "other": 47,
+      "positive": 52,
+      "short_64": 3,
+      "windows": 58
+    },
+    "smb-122880": {
+      "full": 13,
+      "other": 0,
+      "positive": 31,
+      "short_64": 18,
+      "windows": 48
+    },
+    "smb-8388608": {
+      "full": 56,
+      "other": 1,
+      "positive": 57,
+      "short_64": 0,
+      "windows": 66
+    }
+  },
+  "prospective": {
+    "120032": {
+      "full": 82,
+      "last_B": 1432,
+      "partial": true,
+      "segments": 83
+    },
+    "120048": {
+      "full": 83,
+      "last_B": 1448,
+      "partial": false,
+      "segments": 83
+    },
+    "120064": {
+      "full": 83,
+      "last_B": 16,
+      "partial": true,
+      "segments": 84
+    },
+    "122864": {
+      "full": 84,
+      "last_B": 1368,
+      "partial": true,
+      "segments": 85
+    },
+    "122880": {
+      "full": 84,
+      "last_B": 1384,
+      "partial": true,
+      "segments": 85
+    },
+    "122944": {
+      "full": 85,
+      "last_B": 1448,
+      "partial": false,
+      "segments": 85
+    }
+  },
+  "r4": {
+    "D": {
+      "matching_intervals": 9,
+      "positive_intervals": 9,
+      "tcp": {
+        "assumed_tail_B": null,
+        "average_B": 1448.0,
+        "bytes": 372136,
+        "dsack_dups": null,
+        "equal_dsack_count": null,
+        "full_mss_residual_B": 0,
+        "n": 257,
+        "ratios": {
+          "retrans_B_per_sent_B": null,
+          "retrans_per_acked_MiB": 3.9419283130952447,
+          "retrans_per_data_seg_out": null
+        },
+        "tail_residual_B": null
+      }
+    },
+    "S": {
+      "matching_intervals": 18,
+      "positive_intervals": 18,
+      "tcp": {
+        "assumed_tail_B": null,
+        "average_B": 1448.0,
+        "bytes": 941200,
+        "dsack_dups": null,
+        "equal_dsack_count": null,
+        "full_mss_residual_B": 0,
+        "n": 650,
+        "ratios": {
+          "retrans_B_per_sent_B": null,
+          "retrans_per_acked_MiB": 3.6617497913836328,
+          "retrans_per_data_seg_out": null
+        },
+        "tail_residual_B": null
+      }
+    },
+    "c2": {
+      "nfs": {
+        "full_match": 2,
+        "positive": 41
+      },
+      "smb": {
+        "full_match": 35,
+        "one_short_8MiB": 2,
+        "positive": 37
+      }
+    }
+  },
+  "r5": {
+    "excluded_receiver_only": 6,
+    "groups": {
+      "rc-int-01-v2-b1-r0-aa-smb+nfs-free-01/nfs/S0": {
+        "byte_coverage": 1,
+        "dsack_count_match": 0,
+        "dsack_coverage": 0,
+        "full_match": 0,
+        "missing_count": 0,
+        "no_event": 2,
+        "positive": 1,
+        "repeated_B": 2648,
+        "retrans_with_bytes": 2,
+        "tail_coverage": 0,
+        "tail_match": 0,
+        "windows": 3
+      },
+      "rc-int-01-v2-b1-r0-aa-smb+nfs-free-01/smb/S0": {
+        "byte_coverage": 0,
+        "dsack_count_match": 0,
+        "dsack_coverage": 0,
+        "full_match": 0,
+        "missing_count": 0,
+        "no_event": 3,
+        "positive": 0,
+        "repeated_B": 0,
+        "retrans_with_bytes": 0,
+        "tail_coverage": 0,
+        "tail_match": 0,
+        "windows": 3
+      },
+      "rc-int-01-v2-b1-r0-aa-smb+nfs8-01/nfs/S0": {
+        "byte_coverage": 1,
+        "dsack_count_match": 0,
+        "dsack_coverage": 0,
+        "full_match": 0,
+        "missing_count": 0,
+        "no_event": 11,
+        "positive": 1,
+        "repeated_B": 1200,
+        "retrans_with_bytes": 1,
+        "tail_coverage": 0,
+        "tail_match": 0,
+        "windows": 12
+      },
+      "rc-int-01-v2-b1-r0-aa-smb+nfs8-01/smb/S0": {
+        "byte_coverage": 0,
+        "dsack_count_match": 0,
+        "dsack_coverage": 0,
+        "full_match": 0,
+        "missing_count": 0,
+        "no_event": 12,
+        "positive": 0,
+        "repeated_B": 0,
+        "retrans_with_bytes": 0,
+        "tail_coverage": 0,
+        "tail_match": 0,
+        "windows": 12
+      },
+      "rc-int-01-v2-b1-r0-aa-smb+two-clients-01/smb/S0": {
+        "byte_coverage": 0,
+        "dsack_count_match": 0,
+        "dsack_coverage": 0,
+        "full_match": 0,
+        "missing_count": 0,
+        "no_event": 2,
+        "positive": 0,
+        "repeated_B": 0,
+        "retrans_with_bytes": 0,
+        "tail_coverage": 0,
+        "tail_match": 0,
+        "windows": 2
+      },
+      "rc-int-01-v2-b1-r0-aa-smb-01/smb/S0": {
+        "byte_coverage": 0,
+        "dsack_count_match": 0,
+        "dsack_coverage": 0,
+        "full_match": 0,
+        "missing_count": 0,
+        "no_event": 12,
+        "positive": 0,
+        "repeated_B": 0,
+        "retrans_with_bytes": 0,
+        "tail_coverage": 0,
+        "tail_match": 0,
+        "windows": 12
+      },
+      "rc-int-01-v2-b1-r0-f2-smb-01/smb/S0": {
+        "byte_coverage": 0,
+        "dsack_count_match": 0,
+        "dsack_coverage": 0,
+        "full_match": 0,
+        "missing_count": 0,
+        "no_event": 4,
+        "positive": 0,
+        "repeated_B": 0,
+        "retrans_with_bytes": 0,
+        "tail_coverage": 0,
+        "tail_match": 0,
+        "windows": 4
+      },
+      "rc-int-01-v2-b1-r0-f2-smb-01/smb/S1": {
+        "byte_coverage": 1,
+        "dsack_count_match": 0,
+        "dsack_coverage": 0,
+        "full_match": 1,
+        "missing_count": 0,
+        "no_event": 3,
+        "positive": 1,
+        "repeated_B": 69504,
+        "retrans_with_bytes": 48,
+        "tail_coverage": 0,
+        "tail_match": 0,
+        "windows": 4
+      },
+      "rc191-r5-smb-h3-aa-smb-01/smb/S0": {
+        "byte_coverage": 9,
+        "dsack_count_match": 0,
+        "dsack_coverage": 0,
+        "full_match": 9,
+        "missing_count": 0,
+        "no_event": 3,
+        "positive": 9,
+        "repeated_B": 5250448,
+        "retrans_with_bytes": 3626,
+        "tail_coverage": 0,
+        "tail_match": 0,
+        "windows": 12
+      },
+      "rc191-r5-smb-h3-f3-coexist-idle-01/nfs/S1": {
+        "byte_coverage": 0,
+        "dsack_count_match": 0,
+        "dsack_coverage": 0,
+        "full_match": 0,
+        "missing_count": 0,
+        "no_event": 1,
+        "positive": 0,
+        "repeated_B": 0,
+        "retrans_with_bytes": 0,
+        "tail_coverage": 0,
+        "tail_match": 0,
+        "windows": 1
+      },
+      "rc191-r5-smb-h3-f3-coexist-idle-01/smb/S1": {
+        "byte_coverage": 0,
+        "dsack_count_match": 0,
+        "dsack_coverage": 0,
+        "full_match": 0,
+        "missing_count": 0,
+        "no_event": 1,
+        "positive": 0,
+        "repeated_B": 0,
+        "retrans_with_bytes": 0,
+        "tail_coverage": 0,
+        "tail_match": 0,
+        "windows": 1
+      }
+    },
+    "h3_max_pause_vs_rate_pearson": 0.002531
+  },
+  "schema": "eth06-tail-v1"
+}

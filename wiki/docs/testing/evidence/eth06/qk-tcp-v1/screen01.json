@@ -1,0 +1,4448 @@
+{
+  "cases": [
+    {
+      "count": 16,
+      "rate": 4,
+      "size": 65536,
+      "source": 0,
+      "writes": 1
+    },
+    {
+      "count": 16,
+      "rate": 8,
+      "size": 65536,
+      "source": 0,
+      "writes": 1
+    },
+    {
+      "count": 16,
+      "rate": 0,
+      "size": 65536,
+      "source": 0,
+      "writes": 1
+    },
+    {
+      "count": 16,
+      "rate": 4,
+      "size": 65536,
+      "source": 1,
+      "writes": 1
+    },
+    {
+      "count": 16,
+      "rate": 8,
+      "size": 65536,
+      "source": 1,
+      "writes": 1
+    },
+    {
+      "count": 16,
+      "rate": 0,
+      "size": 65536,
+      "source": 1,
+      "writes": 1
+    },
+    {
+      "count": 32,
+      "rate": 4,
+      "size": 32768,
+      "source": 0,
+      "writes": 1
+    },
+    {
+      "count": 8,
+      "rate": 4,
+      "size": 131072,
+      "source": 0,
+      "writes": 1
+    },
+    {
+      "count": 16,
+      "rate": 4,
+      "size": 32768,
+      "source": 0,
+      "writes": 2
+    },
+    {
+      "count": 9,
+      "rate": 4,
+      "size": 123016,
+      "source": 0,
+      "writes": 1
+    },
+    {
+      "count": 9,
+      "rate": 4,
+      "size": 123080,
+      "source": 0,
+      "writes": 1
+    },
+    {
+      "count": 9,
+      "rate": 4,
+      "size": 120168,
+      "source": 0,
+      "writes": 1
+    },
+    {
+      "count": 9,
+      "rate": 4,
+      "size": 120184,
+      "source": 0,
+      "writes": 1
+    },
+    {
+      "count": 9,
+      "rate": 4,
+      "size": 120200,
+      "source": 0,
+      "writes": 1
+    },
+    {
+      "count": 16,
+      "mode": "delay",
+      "rate": 4,
+      "size": 65536,
+      "source": 0,
+      "writes": 1
+    },
+    {
+      "count": 16,
+      "mode": "group",
+      "rate": 4,
+      "size": 65536,
+      "source": 0,
+      "writes": 1
+    },
+    {
+      "count": 16,
+      "mode": "hold",
+      "rate": 4,
+      "size": 65536,
+      "source": 0,
+      "writes": 1
+    },
+    {
+      "count": 16,
+      "mode": "loss",
+      "rate": 4,
+      "size": 65536,
+      "source": 0,
+      "writes": 1
+    },
+    {
+      "count": 16,
+      "mode": "c2",
+      "rate": 4,
+      "size": 65536,
+      "source": 0,
+      "writes": 1
+    },
+    {
+      "count": 16,
+      "load_side": 1,
+      "mode": "native",
+      "rate": 4,
+      "size": 65536,
+      "source": 0,
+      "writes": 1
+    },
+    {
+      "count": 16,
+      "mode": "native",
+      "pause_ms": 100,
+      "rate": 4,
+      "size": 65536,
+      "source": 0,
+      "writes": 1
+    },
+    {
+      "count": 16,
+      "mode": "hold",
+      "pause_ms": 100,
+      "rate": 4,
+      "size": 65536,
+      "source": 0,
+      "writes": 1
+    },
+    {
+      "count": 16,
+      "mode": "loss",
+      "pause_ms": 100,
+      "rate": 4,
+      "size": 65536,
+      "source": 0,
+      "writes": 1
+    },
+    {
+      "count": 9,
+      "mode": "native",
+      "pause_ms": 100,
+      "rate": 4,
+      "size": 123016,
+      "source": 0,
+      "writes": 1
+    },
+    {
+      "count": 9,
+      "mode": "hold",
+      "pause_ms": 100,
+      "rate": 4,
+      "size": 123016,
+      "source": 0,
+      "writes": 1
+    },
+    {
+      "count": 9,
+      "mode": "loss",
+      "pause_ms": 100,
+      "rate": 4,
+      "size": 123016,
+      "source": 0,
+      "writes": 1
+    },
+    {
+      "count": 9,
+      "mode": "native",
+      "pause_ms": 100,
+      "rate": 4,
+      "size": 123080,
+      "source": 0,
+      "writes": 1
+    },
+    {
+      "count": 9,
+      "mode": "hold",
+      "pause_ms": 100,
+      "rate": 4,
+      "size": 123080,
+      "source": 0,
+      "writes": 1
+    },
+    {
+      "count": 9,
+      "mode": "loss",
+      "pause_ms": 100,
+      "rate": 4,
+      "size": 123080,
+      "source": 0,
+      "writes": 1
+    },
+    {
+      "count": 9,
+      "mode": "native",
+      "pause_ms": 100,
+      "rate": 4,
+      "size": 120168,
+      "source": 0,
+      "writes": 1
+    },
+    {
+      "count": 9,
+      "mode": "hold",
+      "pause_ms": 100,
+      "rate": 4,
+      "size": 120168,
+      "source": 0,
+      "writes": 1
+    },
+    {
+      "count": 9,
+      "mode": "loss",
+      "pause_ms": 100,
+      "rate": 4,
+      "size": 120168,
+      "source": 0,
+      "writes": 1
+    },
+    {
+      "count": 9,
+      "mode": "native",
+      "pause_ms": 100,
+      "rate": 4,
+      "size": 120184,
+      "source": 0,
+      "writes": 1
+    },
+    {
+      "count": 9,
+      "mode": "hold",
+      "pause_ms": 100,
+      "rate": 4,
+      "size": 120184,
+      "source": 0,
+      "writes": 1
+    },
+    {
+      "count": 9,
+      "mode": "loss",
+      "pause_ms": 100,
+      "rate": 4,
+      "size": 120184,
+      "source": 0,
+      "writes": 1
+    },
+    {
+      "count": 9,
+      "mode": "native",
+      "pause_ms": 100,
+      "rate": 4,
+      "size": 120200,
+      "source": 0,
+      "writes": 1
+    },
+    {
+      "count": 9,
+      "mode": "hold",
+      "pause_ms": 100,
+      "rate": 4,
+      "size": 120200,
+      "source": 0,
+      "writes": 1
+    },
+    {
+      "count": 9,
+      "mode": "loss",
+      "pause_ms": 100,
+      "rate": 4,
+      "size": 120200,
+      "source": 0,
+      "writes": 1
+    }
+  ],
+  "clock": "guest-local monotonic per endpoint; host monotonic for link",
+  "fit_allowed": false,
+  "raw_sha256": "a181c20f29765ed43591a299c245cc6d0ea2f875f307f466ea777520cfe53288",
+  "rows": [
+    {
+      "case": {
+        "count": 16,
+        "rate": 4,
+        "size": 65536,
+        "source": 0,
+        "writes": 1
+      },
+      "frames": 792,
+      "link": {
+        "dropped_frames": 0,
+        "held_from_B": null,
+        "max_release_late_ns": 370283,
+        "peak_requested_ns": 0,
+        "pure_acks": 46,
+        "simulated_samples": 0
+      },
+      "results": [
+        {
+          "body_ns": 234211000,
+          "data_segs_out": 736,
+          "dsack_dups": 0,
+          "elapsed_ns": 242591000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 9633000,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 210000,
+          "rtt_us": 1710,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 46,
+          "syscalls": 16
+        },
+        {
+          "body_ns": 232564000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 236702000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 210000,
+          "rtt_us": 7952,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 718,
+          "syscalls": 17
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 19706625,
+          "n": 47,
+          "p50": 900639,
+          "p95": 19397281
+        },
+        "advertised_mss": 1460,
+        "data_frames": 736,
+        "dsack_packets": 0,
+        "ends_on_write": 0,
+        "observation_to_ack_ns": {
+          "maximum": 4026280,
+          "n": 736,
+          "p50": 1206982,
+          "p95": 3056290
+        },
+        "overlap_sample": [],
+        "payload_hist": {
+          "1448": 720,
+          "376": 16
+        },
+        "repeated_hist": {},
+        "unique_B": 1048576
+      }
+    },
+    {
+      "case": {
+        "count": 16,
+        "rate": 8,
+        "size": 65536,
+        "source": 0,
+        "writes": 1
+      },
+      "frames": 825,
+      "link": {
+        "dropped_frames": 0,
+        "held_from_B": null,
+        "max_release_late_ns": 406584,
+        "peak_requested_ns": 0,
+        "pure_acks": 55,
+        "simulated_samples": 0
+      },
+      "results": [
+        {
+          "body_ns": 124676000,
+          "data_segs_out": 761,
+          "dsack_dups": 0,
+          "elapsed_ns": 126912000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 9266000,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 25,
+          "retrans_B": 36200,
+          "rto_us": 210000,
+          "rtt_us": 1450,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 55,
+          "syscalls": 16
+        },
+        {
+          "body_ns": 125436000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 127211000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 3,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 200000,
+          "rtt_us": 671,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 25,
+          "rx_packets": 736,
+          "syscalls": 22
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 14750515,
+          "n": 56,
+          "p50": 473595,
+          "p95": 9705176
+        },
+        "advertised_mss": 1460,
+        "data_frames": 761,
+        "dsack_packets": 0,
+        "ends_on_write": 0,
+        "observation_to_ack_ns": {
+          "maximum": 7295292,
+          "n": 761,
+          "p50": 1085910,
+          "p95": 2147652
+        },
+        "overlap_sample": [
+          {
+            "already_acked": false,
+            "end": 486264,
+            "repeated_B": 1448,
+            "seq": 484816
+          },
+          {
+            "already_acked": false,
+            "end": 487712,
+            "repeated_B": 1448,
+            "seq": 486264
+          },
+          {
+            "already_acked": false,
+            "end": 489160,
+            "repeated_B": 1448,
+            "seq": 487712
+          },
+          {
+            "already_acked": false,
+            "end": 490608,
+            "repeated_B": 1448,
+            "seq": 489160
+          },
+          {
+            "already_acked": false,
+            "end": 492056,
+            "repeated_B": 1448,
+            "seq": 490608
+          }
+        ],
+        "payload_hist": {
+          "1160": 1,
+          "1336": 1,
+          "1448": 743,
+          "376": 15,
+          "776": 1
+        },
+        "repeated_hist": {
+          "1448": 25
+        },
+        "unique_B": 1048576
+      }
+    },
+    {
+      "case": {
+        "count": 16,
+        "rate": 0,
+        "size": 65536,
+        "source": 0,
+        "writes": 1
+      },
+      "frames": 763,
+      "link": {
+        "dropped_frames": 0,
+        "held_from_B": null,
+        "max_release_late_ns": 256363,
+        "peak_requested_ns": 0,
+        "pure_acks": 23,
+        "simulated_samples": 0
+      },
+      "results": [
+        {
+          "body_ns": 13655000,
+          "data_segs_out": 734,
+          "dsack_dups": 0,
+          "elapsed_ns": 15162000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 210000,
+          "rtt_us": 1565,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 23,
+          "syscalls": 16
+        },
+        {
+          "body_ns": 26950000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 28910000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 200000,
+          "rtt_us": 460,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 734,
+          "syscalls": 17
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 7034580,
+          "n": 24,
+          "p50": 1739137,
+          "p95": 3173121
+        },
+        "advertised_mss": 1460,
+        "data_frames": 734,
+        "dsack_packets": 0,
+        "ends_on_write": 0,
+        "observation_to_ack_ns": {
+          "maximum": 2482084,
+          "n": 734,
+          "p50": 1433444,
+          "p95": 1684567
+        },
+        "overlap_sample": [],
+        "payload_hist": {
+          "1216": 1,
+          "136": 1,
+          "1448": 718,
+          "240": 1,
+          "312": 1,
+          "376": 1,
+          "512": 4,
+          "608": 5,
+          "648": 1,
+          "896": 1
+        },
+        "repeated_hist": {},
+        "unique_B": 1048576
+      }
+    },
+    {
+      "case": {
+        "count": 16,
+        "rate": 4,
+        "size": 65536,
+        "source": 1,
+        "writes": 1
+      },
+      "frames": 782,
+      "link": {
+        "dropped_frames": 0,
+        "held_from_B": null,
+        "max_release_late_ns": 271292,
+        "peak_requested_ns": 0,
+        "pure_acks": 39,
+        "simulated_samples": 0
+      },
+      "results": [
+        {
+          "body_ns": 232425000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 235679000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 210000,
+          "rtt_us": 2465,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 736,
+          "syscalls": 17
+        },
+        {
+          "body_ns": 233261000,
+          "data_segs_out": 736,
+          "dsack_dups": 0,
+          "elapsed_ns": 238683000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 9488000,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 210000,
+          "rtt_us": 1592,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 39,
+          "syscalls": 16
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 19205800,
+          "n": 40,
+          "p50": 1031971,
+          "p95": 19110998
+        },
+        "advertised_mss": 1460,
+        "data_frames": 736,
+        "dsack_packets": 0,
+        "ends_on_write": 0,
+        "observation_to_ack_ns": {
+          "maximum": 2510035,
+          "n": 736,
+          "p50": 1508705,
+          "p95": 2372773
+        },
+        "overlap_sample": [],
+        "payload_hist": {
+          "1448": 720,
+          "376": 16
+        },
+        "repeated_hist": {},
+        "unique_B": 1048576
+      }
+    },
+    {
+      "case": {
+        "count": 16,
+        "rate": 8,
+        "size": 65536,
+        "source": 1,
+        "writes": 1
+      },
+      "frames": 809,
+      "link": {
+        "dropped_frames": 0,
+        "held_from_B": null,
+        "max_release_late_ns": 227263,
+        "peak_requested_ns": 0,
+        "pure_acks": 45,
+        "simulated_samples": 0
+      },
+      "results": [
+        {
+          "body_ns": 118626000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 120146000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 2,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 200000,
+          "rtt_us": 574,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 22,
+          "rx_packets": 736,
+          "syscalls": 23
+        },
+        {
+          "body_ns": 116254000,
+          "data_segs_out": 758,
+          "dsack_dups": 0,
+          "elapsed_ns": 117837000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 9191500,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 22,
+          "retrans_B": 31856,
+          "rto_us": 210000,
+          "rtt_us": 1485,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 45,
+          "syscalls": 16
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 16623804,
+          "n": 46,
+          "p50": 515815,
+          "p95": 9984469
+        },
+        "advertised_mss": 1460,
+        "data_frames": 758,
+        "dsack_packets": 0,
+        "ends_on_write": 0,
+        "observation_to_ack_ns": {
+          "maximum": 6570875,
+          "n": 758,
+          "p50": 1488475,
+          "p95": 2352493
+        },
+        "overlap_sample": [
+          {
+            "already_acked": false,
+            "end": 443896,
+            "repeated_B": 1448,
+            "seq": 442448
+          },
+          {
+            "already_acked": false,
+            "end": 445344,
+            "repeated_B": 1448,
+            "seq": 443896
+          },
+          {
+            "already_acked": false,
+            "end": 446792,
+            "repeated_B": 1448,
+            "seq": 445344
+          },
+          {
+            "already_acked": false,
+            "end": 448240,
+            "repeated_B": 1448,
+            "seq": 446792
+          },
+          {
+            "already_acked": false,
+            "end": 449688,
+            "repeated_B": 1448,
+            "seq": 448240
+          }
+        ],
+        "payload_hist": {
+          "1448": 742,
+          "376": 16
+        },
+        "repeated_hist": {
+          "1448": 22
+        },
+        "unique_B": 1048576
+      }
+    },
+    {
+      "case": {
+        "count": 16,
+        "rate": 0,
+        "size": 65536,
+        "source": 1,
+        "writes": 1
+      },
+      "frames": 763,
+      "link": {
+        "dropped_frames": 0,
+        "held_from_B": null,
+        "max_release_late_ns": 277143,
+        "peak_requested_ns": 0,
+        "pure_acks": 22,
+        "simulated_samples": 0
+      },
+      "results": [
+        {
+          "body_ns": 26952000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 29186000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 200000,
+          "rtt_us": 533,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 733,
+          "syscalls": 16
+        },
+        {
+          "body_ns": 12242000,
+          "data_segs_out": 733,
+          "dsack_dups": 0,
+          "elapsed_ns": 14115000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 210000,
+          "rtt_us": 1621,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 22,
+          "syscalls": 16
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 6868288,
+          "n": 23,
+          "p50": 1769548,
+          "p95": 4049320
+        },
+        "advertised_mss": 1460,
+        "data_frames": 733,
+        "dsack_packets": 0,
+        "ends_on_write": 0,
+        "observation_to_ack_ns": {
+          "maximum": 2260202,
+          "n": 733,
+          "p50": 1460524,
+          "p95": 1807268
+        },
+        "overlap_sample": [],
+        "payload_hist": {
+          "1232": 1,
+          "1448": 718,
+          "176": 1,
+          "256": 1,
+          "376": 1,
+          "384": 1,
+          "512": 2,
+          "560": 1,
+          "600": 1,
+          "640": 2,
+          "656": 1,
+          "712": 1,
+          "808": 1,
+          "848": 1
+        },
+        "repeated_hist": {},
+        "unique_B": 1048576
+      }
+    },
+    {
+      "case": {
+        "count": 32,
+        "rate": 4,
+        "size": 32768,
+        "source": 0,
+        "writes": 1
+      },
+      "frames": 794,
+      "link": {
+        "dropped_frames": 0,
+        "held_from_B": null,
+        "max_release_late_ns": 194392,
+        "peak_requested_ns": 0,
+        "pure_acks": 52,
+        "simulated_samples": 0
+      },
+      "results": [
+        {
+          "body_ns": 247044000,
+          "data_segs_out": 736,
+          "dsack_dups": 0,
+          "elapsed_ns": 247549000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 9480500,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 210000,
+          "rtt_us": 1158,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 52,
+          "syscalls": 32
+        },
+        {
+          "body_ns": 246916000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 248726000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 200000,
+          "rtt_us": 530,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 736,
+          "syscalls": 33
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 16694575,
+          "n": 53,
+          "p50": 3420604,
+          "p95": 10216991
+        },
+        "advertised_mss": 1460,
+        "data_frames": 736,
+        "dsack_packets": 0,
+        "ends_on_write": 0,
+        "observation_to_ack_ns": {
+          "maximum": 1338873,
+          "n": 736,
+          "p50": 851179,
+          "p95": 1226102
+        },
+        "overlap_sample": [],
+        "payload_hist": {
+          "1448": 704,
+          "912": 32
+        },
+        "repeated_hist": {},
+        "unique_B": 1048576
+      }
+    },
+    {
+      "case": {
+        "count": 8,
+        "rate": 4,
+        "size": 131072,
+        "source": 0,
+        "writes": 1
+      },
+      "frames": 868,
+      "link": {
+        "dropped_frames": 0,
+        "held_from_B": null,
+        "max_release_late_ns": 246253,
+        "peak_requested_ns": 0,
+        "pure_acks": 48,
+        "simulated_samples": 0
+      },
+      "results": [
+        {
+          "body_ns": 226711000,
+          "data_segs_out": 810,
+          "dsack_dups": 0,
+          "elapsed_ns": 228893000,
+          "global_loss_probes": 2,
+          "max_lag_ns": 9443000,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 81,
+          "retrans_B": 115896,
+          "rto_us": 210000,
+          "rtt_us": 1306,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 48,
+          "syscalls": 8
+        },
+        {
+          "body_ns": 226953000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 232027000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 92,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 200000,
+          "rtt_us": 521,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 81,
+          "rx_packets": 729,
+          "syscalls": 19
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 37583642,
+          "n": 49,
+          "p50": 524595,
+          "p95": 28929026
+        },
+        "advertised_mss": 1460,
+        "data_frames": 810,
+        "dsack_packets": 0,
+        "ends_on_write": 2,
+        "observation_to_ack_ns": {
+          "maximum": 31789024,
+          "n": 810,
+          "p50": 1210392,
+          "p95": 22139168
+        },
+        "overlap_sample": [
+          {
+            "already_acked": false,
+            "end": 393216,
+            "repeated_B": 752,
+            "seq": 392464
+          },
+          {
+            "already_acked": false,
+            "end": 356264,
+            "repeated_B": 1448,
+            "seq": 354816
+          },
+          {
+            "already_acked": false,
+            "end": 357712,
+            "repeated_B": 1448,
+            "seq": 356264
+          },
+          {
+            "already_acked": false,
+            "end": 359160,
+            "repeated_B": 1448,
+            "seq": 357712
+          },
+          {
+            "already_acked": false,
+            "end": 360608,
+            "repeated_B": 1448,
+            "seq": 359160
+          }
+        ],
+        "payload_hist": {
+          "136": 1,
+          "1448": 799,
+          "616": 1,
+          "752": 9
+        },
+        "repeated_hist": {
+          "1448": 79,
+          "752": 2
+        },
+        "unique_B": 1048576
+      }
+    },
+    {
+      "case": {
+        "count": 16,
+        "rate": 4,
+        "size": 32768,
+        "source": 0,
+        "writes": 2
+      },
+      "frames": 789,
+      "link": {
+        "dropped_frames": 0,
+        "held_from_B": null,
+        "max_release_late_ns": 210392,
+        "peak_requested_ns": 0,
+        "pure_acks": 47,
+        "simulated_samples": 0
+      },
+      "results": [
+        {
+          "body_ns": 236531000,
+          "data_segs_out": 736,
+          "dsack_dups": 0,
+          "elapsed_ns": 237995000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 9925000,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 210000,
+          "rtt_us": 1038,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 47,
+          "syscalls": 32
+        },
+        {
+          "body_ns": 236961000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 238094000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 200000,
+          "rtt_us": 524,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 736,
+          "syscalls": 42
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 19792455,
+          "n": 48,
+          "p50": 542456,
+          "p95": 19632874
+        },
+        "advertised_mss": 1460,
+        "data_frames": 736,
+        "dsack_packets": 0,
+        "ends_on_write": 0,
+        "observation_to_ack_ns": {
+          "maximum": 1601876,
+          "n": 736,
+          "p50": 1078761,
+          "p95": 1367343
+        },
+        "overlap_sample": [],
+        "payload_hist": {
+          "1448": 705,
+          "376": 1,
+          "912": 30
+        },
+        "repeated_hist": {},
+        "unique_B": 1048576
+      }
+    },
+    {
+      "case": {
+        "count": 9,
+        "rate": 4,
+        "size": 123016,
+        "source": 0,
+        "writes": 1
+      },
+      "frames": 861,
+      "link": {
+        "dropped_frames": 0,
+        "held_from_B": null,
+        "max_release_late_ns": 210142,
+        "peak_requested_ns": 0,
+        "pure_acks": 53,
+        "simulated_samples": 0
+      },
+      "results": [
+        {
+          "body_ns": 237750000,
+          "data_segs_out": 802,
+          "dsack_dups": 0,
+          "elapsed_ns": 238877000,
+          "global_loss_probes": 1,
+          "max_lag_ns": 9509401,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 37,
+          "retrans_B": 53512,
+          "rto_us": 210000,
+          "rtt_us": 1250,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 53,
+          "syscalls": 9
+        },
+        {
+          "body_ns": 238189000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 241800000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 50,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 200000,
+          "rtt_us": 438,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 37,
+          "rx_packets": 765,
+          "syscalls": 17
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 36415829,
+          "n": 54,
+          "p50": 461955,
+          "p95": 27903825
+        },
+        "advertised_mss": 1460,
+        "data_frames": 802,
+        "dsack_packets": 0,
+        "ends_on_write": 1,
+        "observation_to_ack_ns": {
+          "maximum": 21742955,
+          "n": 802,
+          "p50": 1154111,
+          "p95": 2306983
+        },
+        "overlap_sample": [
+          {
+            "already_acked": false,
+            "end": 217136,
+            "repeated_B": 1448,
+            "seq": 215688
+          },
+          {
+            "already_acked": false,
+            "end": 218584,
+            "repeated_B": 1448,
+            "seq": 217136
+          },
+          {
+            "already_acked": false,
+            "end": 220032,
+            "repeated_B": 1448,
+            "seq": 218584
+          },
+          {
+            "already_acked": false,
+            "end": 221480,
+            "repeated_B": 1448,
+            "seq": 220032
+          },
+          {
+            "already_acked": false,
+            "end": 222928,
+            "repeated_B": 1448,
+            "seq": 221480
+          }
+        ],
+        "payload_hist": {
+          "1384": 10,
+          "1448": 792
+        },
+        "repeated_hist": {
+          "1384": 1,
+          "1448": 36
+        },
+        "unique_B": 1107144
+      }
+    },
+    {
+      "case": {
+        "count": 9,
+        "rate": 4,
+        "size": 123080,
+        "source": 0,
+        "writes": 1
+      },
+      "frames": 861,
+      "link": {
+        "dropped_frames": 0,
+        "held_from_B": null,
+        "max_release_late_ns": 459004,
+        "peak_requested_ns": 0,
+        "pure_acks": 42,
+        "simulated_samples": 0
+      },
+      "results": [
+        {
+          "body_ns": 236209000,
+          "data_segs_out": 813,
+          "dsack_dups": 0,
+          "elapsed_ns": 238134000,
+          "global_loss_probes": 2,
+          "max_lag_ns": 9472324,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 48,
+          "retrans_B": 69504,
+          "rto_us": 210000,
+          "rtt_us": 1508,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 42,
+          "syscalls": 9
+        },
+        {
+          "body_ns": 237726000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 240516000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 17,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 200000,
+          "rtt_us": 510,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 48,
+          "rx_packets": 765,
+          "syscalls": 28
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 36162787,
+          "n": 43,
+          "p50": 829429,
+          "p95": 28647243
+        },
+        "advertised_mss": 1460,
+        "data_frames": 813,
+        "dsack_packets": 0,
+        "ends_on_write": 2,
+        "observation_to_ack_ns": {
+          "maximum": 22831486,
+          "n": 813,
+          "p50": 1297583,
+          "p95": 20240529
+        },
+        "overlap_sample": [
+          {
+            "already_acked": false,
+            "end": 246160,
+            "repeated_B": 1448,
+            "seq": 244712
+          },
+          {
+            "already_acked": false,
+            "end": 217200,
+            "repeated_B": 1448,
+            "seq": 215752
+          },
+          {
+            "already_acked": false,
+            "end": 218648,
+            "repeated_B": 1448,
+            "seq": 217200
+          },
+          {
+            "already_acked": false,
+            "end": 220096,
+            "repeated_B": 1448,
+            "seq": 218648
+          },
+          {
+            "already_acked": false,
+            "end": 221544,
+            "repeated_B": 1448,
+            "seq": 220096
+          }
+        ],
+        "payload_hist": {
+          "1448": 813
+        },
+        "repeated_hist": {
+          "1448": 48
+        },
+        "unique_B": 1107720
+      }
+    },
+    {
+      "case": {
+        "count": 9,
+        "rate": 4,
+        "size": 120168,
+        "source": 0,
+        "writes": 1
+      },
+      "frames": 869,
+      "link": {
+        "dropped_frames": 0,
+        "held_from_B": null,
+        "max_release_late_ns": 228433,
+        "peak_requested_ns": 0,
+        "pure_acks": 47,
+        "simulated_samples": 0
+      },
+      "results": [
+        {
+          "body_ns": 235856000,
+          "data_segs_out": 816,
+          "dsack_dups": 0,
+          "elapsed_ns": 238128000,
+          "global_loss_probes": 2,
+          "max_lag_ns": 8863717,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 69,
+          "retrans_B": 99880,
+          "rto_us": 210000,
+          "rtt_us": 1402,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 47,
+          "syscalls": 9
+        },
+        {
+          "body_ns": 237326000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 240862000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 90,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 200000,
+          "rtt_us": 566,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 69,
+          "rx_packets": 747,
+          "syscalls": 21
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 35810423,
+          "n": 48,
+          "p50": 454204,
+          "p95": 28780094
+        },
+        "advertised_mss": 1460,
+        "data_frames": 816,
+        "dsack_packets": 0,
+        "ends_on_write": 2,
+        "observation_to_ack_ns": {
+          "maximum": 22765644,
+          "n": 816,
+          "p50": 1272533,
+          "p95": 2903818
+        },
+        "overlap_sample": [
+          {
+            "already_acked": false,
+            "end": 240336,
+            "repeated_B": 1432,
+            "seq": 238904
+          },
+          {
+            "already_acked": false,
+            "end": 214288,
+            "repeated_B": 1448,
+            "seq": 212840
+          },
+          {
+            "already_acked": false,
+            "end": 215736,
+            "repeated_B": 1448,
+            "seq": 214288
+          },
+          {
+            "already_acked": false,
+            "end": 217184,
+            "repeated_B": 1448,
+            "seq": 215736
+          },
+          {
+            "already_acked": false,
+            "end": 218632,
+            "repeated_B": 1448,
+            "seq": 217184
+          }
+        ],
+        "payload_hist": {
+          "1432": 11,
+          "1448": 805
+        },
+        "repeated_hist": {
+          "1432": 2,
+          "1448": 67
+        },
+        "unique_B": 1081512
+      }
+    },
+    {
+      "case": {
+        "count": 9,
+        "rate": 4,
+        "size": 120184,
+        "source": 0,
+        "writes": 1
+      },
+      "frames": 785,
+      "link": {
+        "dropped_frames": 0,
+        "held_from_B": null,
+        "max_release_late_ns": 223692,
+        "peak_requested_ns": 0,
+        "pure_acks": 31,
+        "simulated_samples": 0
+      },
+      "results": [
+        {
+          "body_ns": 236654000,
+          "data_segs_out": 748,
+          "dsack_dups": 0,
+          "elapsed_ns": 238515000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 9116902,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 1,
+          "retrans_B": 1448,
+          "rto_us": 210000,
+          "rtt_us": 1524,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 31,
+          "syscalls": 9
+        },
+        {
+          "body_ns": 238356000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 241710000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 18,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 200000,
+          "rtt_us": 477,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 1,
+          "rx_packets": 747,
+          "syscalls": 18
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 35880524,
+          "n": 32,
+          "p50": 1257502,
+          "p95": 28831234
+        },
+        "advertised_mss": 1460,
+        "data_frames": 748,
+        "dsack_packets": 0,
+        "ends_on_write": 0,
+        "observation_to_ack_ns": {
+          "maximum": 2640066,
+          "n": 748,
+          "p50": 1208362,
+          "p95": 1774208
+        },
+        "overlap_sample": [
+          {
+            "already_acked": false,
+            "end": 454672,
+            "repeated_B": 1448,
+            "seq": 453224
+          }
+        ],
+        "payload_hist": {
+          "1448": 748
+        },
+        "repeated_hist": {
+          "1448": 1
+        },
+        "unique_B": 1081656
+      }
+    },
+    {
+      "case": {
+        "count": 9,
+        "rate": 4,
+        "size": 120200,
+        "source": 0,
+        "writes": 1
+      },
+      "frames": 861,
+      "link": {
+        "dropped_frames": 0,
+        "held_from_B": null,
+        "max_release_late_ns": 211082,
+        "peak_requested_ns": 0,
+        "pure_acks": 58,
+        "simulated_samples": 0
+      },
+      "results": [
+        {
+          "body_ns": 237863000,
+          "data_segs_out": 797,
+          "dsack_dups": 0,
+          "elapsed_ns": 239041000,
+          "global_loss_probes": 2,
+          "max_lag_ns": 9640087,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 41,
+          "retrans_B": 56504,
+          "rto_us": 210000,
+          "rtt_us": 1347,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 58,
+          "syscalls": 9
+        },
+        {
+          "body_ns": 238533000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 241045000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 21,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 200000,
+          "rtt_us": 610,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 41,
+          "rx_packets": 756,
+          "syscalls": 23
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 35721333,
+          "n": 59,
+          "p50": 425525,
+          "p95": 28543312
+        },
+        "advertised_mss": 1460,
+        "data_frames": 797,
+        "dsack_packets": 0,
+        "ends_on_write": 2,
+        "observation_to_ack_ns": {
+          "maximum": 22091188,
+          "n": 797,
+          "p50": 1143161,
+          "p95": 19956087
+        },
+        "overlap_sample": [
+          {
+            "already_acked": false,
+            "end": 360600,
+            "repeated_B": 16,
+            "seq": 360584
+          },
+          {
+            "already_acked": false,
+            "end": 334520,
+            "repeated_B": 1448,
+            "seq": 333072
+          },
+          {
+            "already_acked": false,
+            "end": 335968,
+            "repeated_B": 1448,
+            "seq": 334520
+          },
+          {
+            "already_acked": false,
+            "end": 337416,
+            "repeated_B": 1448,
+            "seq": 335968
+          },
+          {
+            "already_acked": false,
+            "end": 338864,
+            "repeated_B": 1448,
+            "seq": 337416
+          }
+        ],
+        "payload_hist": {
+          "1192": 1,
+          "1448": 785,
+          "16": 10,
+          "272": 1
+        },
+        "repeated_hist": {
+          "1448": 39,
+          "16": 2
+        },
+        "unique_B": 1081800
+      }
+    },
+    {
+      "case": {
+        "count": 16,
+        "mode": "delay",
+        "rate": 4,
+        "size": 65536,
+        "source": 0,
+        "writes": 1
+      },
+      "frames": 784,
+      "link": {
+        "dropped_frames": 0,
+        "held_from_B": null,
+        "max_release_late_ns": 1051030,
+        "peak_requested_ns": 2000000,
+        "pure_acks": 42,
+        "simulated_samples": 0
+      },
+      "results": [
+        {
+          "body_ns": 234569000,
+          "data_segs_out": 736,
+          "dsack_dups": 0,
+          "elapsed_ns": 238051000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 9503000,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 210000,
+          "rtt_us": 3923,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 42,
+          "syscalls": 16
+        },
+        {
+          "body_ns": 232674000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 239491000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 200000,
+          "rtt_us": 560,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 736,
+          "syscalls": 18
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 19681275,
+          "n": 43,
+          "p50": 864228,
+          "p95": 19576843
+        },
+        "advertised_mss": 1460,
+        "data_frames": 736,
+        "dsack_packets": 0,
+        "ends_on_write": 0,
+        "observation_to_ack_ns": {
+          "maximum": 1625486,
+          "n": 736,
+          "p50": 947649,
+          "p95": 1581846
+        },
+        "overlap_sample": [],
+        "payload_hist": {
+          "1448": 720,
+          "376": 16
+        },
+        "repeated_hist": {},
+        "unique_B": 1048576
+      }
+    },
+    {
+      "case": {
+        "count": 16,
+        "mode": "group",
+        "rate": 4,
+        "size": 65536,
+        "source": 0,
+        "writes": 1
+      },
+      "frames": 785,
+      "link": {
+        "dropped_frames": 0,
+        "held_from_B": null,
+        "max_release_late_ns": 1039584,
+        "peak_requested_ns": 1988690,
+        "pure_acks": 43,
+        "simulated_samples": 0
+      },
+      "results": [
+        {
+          "body_ns": 239820000,
+          "data_segs_out": 736,
+          "dsack_dups": 0,
+          "elapsed_ns": 243389000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 9879000,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 210000,
+          "rtt_us": 3308,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 43,
+          "syscalls": 16
+        },
+        {
+          "body_ns": 239089000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 244290000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 200000,
+          "rtt_us": 601,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 736,
+          "syscalls": 19
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 19955797,
+          "n": 44,
+          "p50": 839398,
+          "p95": 19290671
+        },
+        "advertised_mss": 1460,
+        "data_frames": 736,
+        "dsack_packets": 0,
+        "ends_on_write": 0,
+        "observation_to_ack_ns": {
+          "maximum": 1664427,
+          "n": 736,
+          "p50": 1065581,
+          "p95": 1627507
+        },
+        "overlap_sample": [],
+        "payload_hist": {
+          "1448": 720,
+          "376": 16
+        },
+        "repeated_hist": {},
+        "unique_B": 1048576
+      }
+    },
+    {
+      "case": {
+        "count": 16,
+        "mode": "hold",
+        "rate": 4,
+        "size": 65536,
+        "source": 0,
+        "writes": 1
+      },
+      "frames": 808,
+      "link": {
+        "dropped_frames": 0,
+        "held_from_B": 262144,
+        "max_release_late_ns": 787961,
+        "peak_requested_ns": 60000000,
+        "pure_acks": 52,
+        "simulated_samples": 0
+      },
+      "results": [
+        {
+          "body_ns": 235478000,
+          "data_segs_out": 749,
+          "dsack_dups": 1,
+          "elapsed_ns": 237586000,
+          "global_loss_probes": 1,
+          "max_lag_ns": 32873000,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 12,
+          "retrans_B": 16304,
+          "rto_us": 210000,
+          "rtt_us": 1652,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 52,
+          "syscalls": 16
+        },
+        {
+          "body_ns": 236690000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 239761000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 22,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 200000,
+          "rtt_us": 523,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 11,
+          "rx_packets": 738,
+          "syscalls": 18
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 42703942,
+          "n": 53,
+          "p50": 530005,
+          "p95": 19534052
+        },
+        "advertised_mss": 1460,
+        "data_frames": 749,
+        "dsack_packets": 1,
+        "ends_on_write": 1,
+        "observation_to_ack_ns": {
+          "maximum": 2287683,
+          "n": 748,
+          "p50": 1054061,
+          "p95": 1883879
+        },
+        "overlap_sample": [
+          {
+            "already_acked": true,
+            "end": 262144,
+            "repeated_B": 376,
+            "seq": 261768
+          },
+          {
+            "already_acked": false,
+            "end": 443896,
+            "repeated_B": 1448,
+            "seq": 442448
+          },
+          {
+            "already_acked": false,
+            "end": 445344,
+            "repeated_B": 1448,
+            "seq": 443896
+          },
+          {
+            "already_acked": false,
+            "end": 446792,
+            "repeated_B": 1448,
+            "seq": 445344
+          },
+          {
+            "already_acked": false,
+            "end": 448240,
+            "repeated_B": 1448,
+            "seq": 446792
+          }
+        ],
+        "payload_hist": {
+          "1448": 731,
+          "160": 1,
+          "376": 15,
+          "528": 1,
+          "64": 1
+        },
+        "repeated_hist": {
+          "1448": 11,
+          "376": 1
+        },
+        "unique_B": 1048576
+      }
+    },
+    {
+      "case": {
+        "count": 16,
+        "mode": "loss",
+        "rate": 4,
+        "size": 65536,
+        "source": 0,
+        "writes": 1
+      },
+      "frames": 786,
+      "link": {
+        "dropped_frames": 1,
+        "held_from_B": null,
+        "max_release_late_ns": 318513,
+        "peak_requested_ns": 0,
+        "pure_acks": 43,
+        "simulated_samples": 0
+      },
+      "results": [
+        {
+          "body_ns": 236035000,
+          "data_segs_out": 737,
+          "dsack_dups": 0,
+          "elapsed_ns": 237244000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 9906000,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 1,
+          "retrans_B": 376,
+          "rto_us": 210000,
+          "rtt_us": 1651,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 43,
+          "syscalls": 16
+        },
+        {
+          "body_ns": 236684000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 238471000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 45,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 200000,
+          "rtt_us": 465,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 736,
+          "syscalls": 18
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 19492953,
+          "n": 44,
+          "p50": 847879,
+          "p95": 19294110
+        },
+        "advertised_mss": 1460,
+        "data_frames": 737,
+        "dsack_packets": 0,
+        "ends_on_write": 1,
+        "observation_to_ack_ns": {
+          "maximum": 11259062,
+          "n": 737,
+          "p50": 1117171,
+          "p95": 1747917
+        },
+        "overlap_sample": [
+          {
+            "already_acked": false,
+            "end": 262144,
+            "repeated_B": 376,
+            "seq": 261768
+          }
+        ],
+        "payload_hist": {
+          "1448": 720,
+          "376": 17
+        },
+        "repeated_hist": {
+          "376": 1
+        },
+        "unique_B": 1048576
+      }
+    },
+    {
+      "case": {
+        "count": 16,
+        "mode": "c2",
+        "rate": 4,
+        "size": 65536,
+        "source": 0,
+        "writes": 1
+      },
+      "frames": 786,
+      "link": {
+        "dropped_frames": 0,
+        "held_from_B": null,
+        "max_release_late_ns": 1067877,
+        "peak_requested_ns": 283250,
+        "pure_acks": 44,
+        "simulated_samples": 184
+      },
+      "results": [
+        {
+          "body_ns": 238655000,
+          "data_segs_out": 736,
+          "dsack_dups": 0,
+          "elapsed_ns": 241097000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 9930000,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 210000,
+          "rtt_us": 2368,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 44,
+          "syscalls": 16
+        },
+        {
+          "body_ns": 237994000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 241571000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 200000,
+          "rtt_us": 678,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 736,
+          "syscalls": 18
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 19700135,
+          "n": 45,
+          "p50": 858169,
+          "p95": 19558403
+        },
+        "advertised_mss": 1460,
+        "data_frames": 736,
+        "dsack_packets": 0,
+        "ends_on_write": 0,
+        "observation_to_ack_ns": {
+          "maximum": 1780768,
+          "n": 736,
+          "p50": 986139,
+          "p95": 1663036
+        },
+        "overlap_sample": [],
+        "payload_hist": {
+          "1448": 720,
+          "376": 16
+        },
+        "repeated_hist": {},
+        "unique_B": 1048576
+      }
+    },
+    {
+      "case": {
+        "count": 16,
+        "load_side": 1,
+        "mode": "native",
+        "rate": 4,
+        "size": 65536,
+        "source": 0,
+        "writes": 1
+      },
+      "frames": 786,
+      "link": {
+        "dropped_frames": 0,
+        "held_from_B": null,
+        "max_release_late_ns": 265102,
+        "peak_requested_ns": 0,
+        "pure_acks": 44,
+        "simulated_samples": 0
+      },
+      "results": [
+        {
+          "body_ns": 236714000,
+          "data_segs_out": 736,
+          "dsack_dups": 0,
+          "elapsed_ns": 238101000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 9492000,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 210000,
+          "rtt_us": 1383,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 44,
+          "syscalls": 16
+        },
+        {
+          "body_ns": 232058000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 233289000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 200000,
+          "rtt_us": 552,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 736,
+          "syscalls": 16
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 19736635,
+          "n": 45,
+          "p50": 711697,
+          "p95": 19625034
+        },
+        "advertised_mss": 1460,
+        "data_frames": 736,
+        "dsack_packets": 0,
+        "ends_on_write": 0,
+        "observation_to_ack_ns": {
+          "maximum": 6064890,
+          "n": 736,
+          "p50": 928269,
+          "p95": 1417214
+        },
+        "overlap_sample": [],
+        "payload_hist": {
+          "1448": 720,
+          "376": 16
+        },
+        "repeated_hist": {},
+        "unique_B": 1048576
+      }
+    },
+    {
+      "case": {
+        "count": 16,
+        "mode": "native",
+        "pause_ms": 100,
+        "rate": 4,
+        "size": 65536,
+        "source": 0,
+        "writes": 1
+      },
+      "frames": 788,
+      "link": {
+        "dropped_frames": 0,
+        "held_from_B": null,
+        "max_release_late_ns": 368324,
+        "peak_requested_ns": 0,
+        "pure_acks": 46,
+        "simulated_samples": 0
+      },
+      "results": [
+        {
+          "body_ns": 335462000,
+          "data_segs_out": 736,
+          "dsack_dups": 0,
+          "elapsed_ns": 337270000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 9921000,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 210000,
+          "rtt_us": 1534,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 46,
+          "syscalls": 16
+        },
+        {
+          "body_ns": 336581000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 337430000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 200000,
+          "rtt_us": 627,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 736,
+          "syscalls": 17
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 109684533,
+          "n": 47,
+          "p50": 707817,
+          "p95": 19507532
+        },
+        "advertised_mss": 1460,
+        "data_frames": 736,
+        "dsack_packets": 0,
+        "ends_on_write": 0,
+        "observation_to_ack_ns": {
+          "maximum": 1741037,
+          "n": 736,
+          "p50": 1055281,
+          "p95": 1643386
+        },
+        "overlap_sample": [],
+        "payload_hist": {
+          "1448": 720,
+          "376": 16
+        },
+        "repeated_hist": {},
+        "unique_B": 1048576
+      }
+    },
+    {
+      "case": {
+        "count": 16,
+        "mode": "hold",
+        "pause_ms": 100,
+        "rate": 4,
+        "size": 65536,
+        "source": 0,
+        "writes": 1
+      },
+      "frames": 787,
+      "link": {
+        "dropped_frames": 0,
+        "held_from_B": 262144,
+        "max_release_late_ns": 758270,
+        "peak_requested_ns": 60000000,
+        "pure_acks": 44,
+        "simulated_samples": 0
+      },
+      "results": [
+        {
+          "body_ns": 336921000,
+          "data_segs_out": 737,
+          "dsack_dups": 1,
+          "elapsed_ns": 338405000,
+          "global_loss_probes": 1,
+          "max_lag_ns": 9814000,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 1,
+          "retrans_B": 376,
+          "rto_us": 210000,
+          "rtt_us": 1640,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 44,
+          "syscalls": 16
+        },
+        {
+          "body_ns": 337494000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 340001000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 200000,
+          "rtt_us": 521,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 737,
+          "syscalls": 16
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 100852736,
+          "n": 45,
+          "p50": 832938,
+          "p95": 19504373
+        },
+        "advertised_mss": 1460,
+        "data_frames": 737,
+        "dsack_packets": 1,
+        "ends_on_write": 1,
+        "observation_to_ack_ns": {
+          "maximum": 1710927,
+          "n": 736,
+          "p50": 990520,
+          "p95": 1640726
+        },
+        "overlap_sample": [
+          {
+            "already_acked": true,
+            "end": 262144,
+            "repeated_B": 376,
+            "seq": 261768
+          }
+        ],
+        "payload_hist": {
+          "1448": 720,
+          "376": 17
+        },
+        "repeated_hist": {
+          "376": 1
+        },
+        "unique_B": 1048576
+      }
+    },
+    {
+      "case": {
+        "count": 16,
+        "mode": "loss",
+        "pause_ms": 100,
+        "rate": 4,
+        "size": 65536,
+        "source": 0,
+        "writes": 1
+      },
+      "frames": 788,
+      "link": {
+        "dropped_frames": 1,
+        "held_from_B": null,
+        "max_release_late_ns": 262043,
+        "peak_requested_ns": 0,
+        "pure_acks": 45,
+        "simulated_samples": 0
+      },
+      "results": [
+        {
+          "body_ns": 336547000,
+          "data_segs_out": 737,
+          "dsack_dups": 0,
+          "elapsed_ns": 337666000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 9869000,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 1,
+          "retrans_B": 376,
+          "rto_us": 210000,
+          "rtt_us": 1536,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 45,
+          "syscalls": 16
+        },
+        {
+          "body_ns": 336838000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 338601000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 45,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 200000,
+          "rtt_us": 535,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 736,
+          "syscalls": 18
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 119552471,
+          "n": 46,
+          "p50": 802788,
+          "p95": 19522243
+        },
+        "advertised_mss": 1460,
+        "data_frames": 737,
+        "dsack_packets": 0,
+        "ends_on_write": 1,
+        "observation_to_ack_ns": {
+          "maximum": 121226437,
+          "n": 737,
+          "p50": 1048560,
+          "p95": 1673197
+        },
+        "overlap_sample": [
+          {
+            "already_acked": false,
+            "end": 262144,
+            "repeated_B": 376,
+            "seq": 261768
+          }
+        ],
+        "payload_hist": {
+          "1448": 720,
+          "376": 17
+        },
+        "repeated_hist": {
+          "376": 1
+        },
+        "unique_B": 1048576
+      }
+    },
+    {
+      "case": {
+        "count": 9,
+        "mode": "native",
+        "pause_ms": 100,
+        "rate": 4,
+        "size": 123016,
+        "source": 0,
+        "writes": 1
+      },
+      "frames": 806,
+      "link": {
+        "dropped_frames": 0,
+        "held_from_B": null,
+        "max_release_late_ns": 273112,
+        "peak_requested_ns": 0,
+        "pure_acks": 30,
+        "simulated_samples": 0
+      },
+      "results": [
+        {
+          "body_ns": 336649000,
+          "data_segs_out": 770,
+          "dsack_dups": 0,
+          "elapsed_ns": 338551000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 9810101,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 5,
+          "retrans_B": 7240,
+          "rto_us": 210000,
+          "rtt_us": 1650,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 30,
+          "syscalls": 9
+        },
+        {
+          "body_ns": 337506000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 341560000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 16,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 200000,
+          "rtt_us": 487,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 5,
+          "rx_packets": 765,
+          "syscalls": 17
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 117569521,
+          "n": 31,
+          "p50": 1278082,
+          "p95": 35902514
+        },
+        "advertised_mss": 1460,
+        "data_frames": 770,
+        "dsack_packets": 0,
+        "ends_on_write": 0,
+        "observation_to_ack_ns": {
+          "maximum": 2716547,
+          "n": 770,
+          "p50": 1674357,
+          "p95": 2578696
+        },
+        "overlap_sample": [
+          {
+            "already_acked": false,
+            "end": 217136,
+            "repeated_B": 1448,
+            "seq": 215688
+          },
+          {
+            "already_acked": false,
+            "end": 218584,
+            "repeated_B": 1448,
+            "seq": 217136
+          },
+          {
+            "already_acked": false,
+            "end": 220032,
+            "repeated_B": 1448,
+            "seq": 218584
+          },
+          {
+            "already_acked": false,
+            "end": 221480,
+            "repeated_B": 1448,
+            "seq": 220032
+          },
+          {
+            "already_acked": false,
+            "end": 222928,
+            "repeated_B": 1448,
+            "seq": 221480
+          }
+        ],
+        "payload_hist": {
+          "1384": 9,
+          "1448": 761
+        },
+        "repeated_hist": {
+          "1448": 5
+        },
+        "unique_B": 1107144
+      }
+    },
+    {
+      "case": {
+        "count": 9,
+        "mode": "hold",
+        "pause_ms": 100,
+        "rate": 4,
+        "size": 123016,
+        "source": 0,
+        "writes": 1
+      },
+      "frames": 892,
+      "link": {
+        "dropped_frames": 0,
+        "held_from_B": 492064,
+        "max_release_late_ns": 315123,
+        "peak_requested_ns": 60000000,
+        "pure_acks": 57,
+        "simulated_samples": 0
+      },
+      "results": [
+        {
+          "body_ns": 335221000,
+          "data_segs_out": 829,
+          "dsack_dups": 0,
+          "elapsed_ns": 337402000,
+          "global_loss_probes": 2,
+          "max_lag_ns": 9510801,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 63,
+          "retrans_B": 91032,
+          "rto_us": 210000,
+          "rtt_us": 1763,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 57,
+          "syscalls": 9
+        },
+        {
+          "body_ns": 336512000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 340920000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 42,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 200000,
+          "rtt_us": 598,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 63,
+          "rx_packets": 766,
+          "syscalls": 25
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 108791655,
+          "n": 58,
+          "p50": 453564,
+          "p95": 28946366
+        },
+        "advertised_mss": 1460,
+        "data_frames": 829,
+        "dsack_packets": 0,
+        "ends_on_write": 3,
+        "observation_to_ack_ns": {
+          "maximum": 22287820,
+          "n": 829,
+          "p50": 1355574,
+          "p95": 21245380
+        },
+        "overlap_sample": [
+          {
+            "already_acked": false,
+            "end": 369048,
+            "repeated_B": 1384,
+            "seq": 367664
+          },
+          {
+            "already_acked": false,
+            "end": 340152,
+            "repeated_B": 1448,
+            "seq": 338704
+          },
+          {
+            "already_acked": false,
+            "end": 341600,
+            "repeated_B": 1448,
+            "seq": 340152
+          },
+          {
+            "already_acked": false,
+            "end": 343048,
+            "repeated_B": 1448,
+            "seq": 341600
+          },
+          {
+            "already_acked": false,
+            "end": 344496,
+            "repeated_B": 1448,
+            "seq": 343048
+          }
+        ],
+        "payload_hist": {
+          "1080": 1,
+          "1384": 11,
+          "1448": 816,
+          "304": 1
+        },
+        "repeated_hist": {
+          "1384": 3,
+          "1448": 60
+        },
+        "unique_B": 1107144
+      }
+    },
+    {
+      "case": {
+        "count": 9,
+        "mode": "loss",
+        "pause_ms": 100,
+        "rate": 4,
+        "size": 123016,
+        "source": 0,
+        "writes": 1
+      },
+      "frames": 816,
+      "link": {
+        "dropped_frames": 1,
+        "held_from_B": null,
+        "max_release_late_ns": 306393,
+        "peak_requested_ns": 0,
+        "pure_acks": 37,
+        "simulated_samples": 0
+      },
+      "results": [
+        {
+          "body_ns": 335125000,
+          "data_segs_out": 774,
+          "dsack_dups": 0,
+          "elapsed_ns": 337099000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 9863501,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 9,
+          "retrans_B": 12968,
+          "rto_us": 210000,
+          "rtt_us": 1791,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 37,
+          "syscalls": 9
+        },
+        {
+          "body_ns": 338026000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 341314000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 74,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 200000,
+          "rtt_us": 493,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 8,
+          "rx_packets": 765,
+          "syscalls": 16
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 128849502,
+          "n": 38,
+          "p50": 694727,
+          "p95": 35064466
+        },
+        "advertised_mss": 1460,
+        "data_frames": 774,
+        "dsack_packets": 0,
+        "ends_on_write": 1,
+        "observation_to_ack_ns": {
+          "maximum": 130113594,
+          "n": 774,
+          "p50": 1313893,
+          "p95": 1991400
+        },
+        "overlap_sample": [
+          {
+            "already_acked": false,
+            "end": 217136,
+            "repeated_B": 1448,
+            "seq": 215688
+          },
+          {
+            "already_acked": false,
+            "end": 218584,
+            "repeated_B": 1448,
+            "seq": 217136
+          },
+          {
+            "already_acked": false,
+            "end": 220032,
+            "repeated_B": 1448,
+            "seq": 218584
+          },
+          {
+            "already_acked": false,
+            "end": 221480,
+            "repeated_B": 1448,
+            "seq": 220032
+          },
+          {
+            "already_acked": false,
+            "end": 222928,
+            "repeated_B": 1448,
+            "seq": 221480
+          }
+        ],
+        "payload_hist": {
+          "1384": 10,
+          "1448": 764
+        },
+        "repeated_hist": {
+          "1384": 1,
+          "1448": 8
+        },
+        "unique_B": 1107144
+      }
+    },
+    {
+      "case": {
+        "count": 9,
+        "mode": "native",
+        "pause_ms": 100,
+        "rate": 4,
+        "size": 123080,
+        "source": 0,
+        "writes": 1
+      },
+      "frames": 861,
+      "link": {
+        "dropped_frames": 0,
+        "held_from_B": null,
+        "max_release_late_ns": 211062,
+        "peak_requested_ns": 0,
+        "pure_acks": 42,
+        "simulated_samples": 0
+      },
+      "results": [
+        {
+          "body_ns": 335694000,
+          "data_segs_out": 813,
+          "dsack_dups": 0,
+          "elapsed_ns": 337602000,
+          "global_loss_probes": 2,
+          "max_lag_ns": 9637766,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 48,
+          "retrans_B": 69504,
+          "rto_us": 210000,
+          "rtt_us": 1508,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 42,
+          "syscalls": 9
+        },
+        {
+          "body_ns": 336581000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 340505000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 17,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 200000,
+          "rtt_us": 492,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 48,
+          "rx_packets": 765,
+          "syscalls": 28
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 127854723,
+          "n": 43,
+          "p50": 831449,
+          "p95": 28820855
+        },
+        "advertised_mss": 1460,
+        "data_frames": 813,
+        "dsack_packets": 0,
+        "ends_on_write": 2,
+        "observation_to_ack_ns": {
+          "maximum": 22249410,
+          "n": 813,
+          "p50": 1256023,
+          "p95": 20071339
+        },
+        "overlap_sample": [
+          {
+            "already_acked": false,
+            "end": 246160,
+            "repeated_B": 1448,
+            "seq": 244712
+          },
+          {
+            "already_acked": false,
+            "end": 217200,
+            "repeated_B": 1448,
+            "seq": 215752
+          },
+          {
+            "already_acked": false,
+            "end": 218648,
+            "repeated_B": 1448,
+            "seq": 217200
+          },
+          {
+            "already_acked": false,
+            "end": 220096,
+            "repeated_B": 1448,
+            "seq": 218648
+          },
+          {
+            "already_acked": false,
+            "end": 221544,
+            "repeated_B": 1448,
+            "seq": 220096
+          }
+        ],
+        "payload_hist": {
+          "1448": 813
+        },
+        "repeated_hist": {
+          "1448": 48
+        },
+        "unique_B": 1107720
+      }
+    },
+    {
+      "case": {
+        "count": 9,
+        "mode": "hold",
+        "pause_ms": 100,
+        "rate": 4,
+        "size": 123080,
+        "source": 0,
+        "writes": 1
+      },
+      "frames": 862,
+      "link": {
+        "dropped_frames": 0,
+        "held_from_B": 492320,
+        "max_release_late_ns": 214343,
+        "peak_requested_ns": 60000000,
+        "pure_acks": 48,
+        "simulated_samples": 0
+      },
+      "results": [
+        {
+          "body_ns": 336350000,
+          "data_segs_out": 808,
+          "dsack_dups": 0,
+          "elapsed_ns": 337502000,
+          "global_loss_probes": 2,
+          "max_lag_ns": 10071207,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 43,
+          "retrans_B": 62264,
+          "rto_us": 210000,
+          "rtt_us": 2160,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 48,
+          "syscalls": 9
+        },
+        {
+          "body_ns": 336402000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 339926000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 22,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 200000,
+          "rtt_us": 557,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 43,
+          "rx_packets": 765,
+          "syscalls": 27
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 107939806,
+          "n": 49,
+          "p50": 525495,
+          "p95": 29022286
+        },
+        "advertised_mss": 1460,
+        "data_frames": 808,
+        "dsack_packets": 0,
+        "ends_on_write": 2,
+        "observation_to_ack_ns": {
+          "maximum": 22529432,
+          "n": 808,
+          "p50": 1275443,
+          "p95": 20067868
+        },
+        "overlap_sample": [
+          {
+            "already_acked": false,
+            "end": 369240,
+            "repeated_B": 1448,
+            "seq": 367792
+          },
+          {
+            "already_acked": false,
+            "end": 340280,
+            "repeated_B": 1448,
+            "seq": 338832
+          },
+          {
+            "already_acked": false,
+            "end": 341728,
+            "repeated_B": 1448,
+            "seq": 340280
+          },
+          {
+            "already_acked": false,
+            "end": 343176,
+            "repeated_B": 1448,
+            "seq": 341728
+          },
+          {
+            "already_acked": false,
+            "end": 344624,
+            "repeated_B": 1448,
+            "seq": 343176
+          }
+        ],
+        "payload_hist": {
+          "1448": 808
+        },
+        "repeated_hist": {
+          "1448": 43
+        },
+        "unique_B": 1107720
+      }
+    },
+    {
+      "case": {
+        "count": 9,
+        "mode": "loss",
+        "pause_ms": 100,
+        "rate": 4,
+        "size": 123080,
+        "source": 0,
+        "writes": 1
+      },
+      "frames": 848,
+      "link": {
+        "dropped_frames": 1,
+        "held_from_B": null,
+        "max_release_late_ns": 277443,
+        "peak_requested_ns": 0,
+        "pure_acks": 46,
+        "simulated_samples": 0
+      },
+      "results": [
+        {
+          "body_ns": 335191000,
+          "data_segs_out": 796,
+          "dsack_dups": 0,
+          "elapsed_ns": 336989000,
+          "global_loss_probes": 2,
+          "max_lag_ns": 9741207,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 31,
+          "retrans_B": 44888,
+          "rto_us": 210000,
+          "rtt_us": 1284,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 46,
+          "syscalls": 9
+        },
+        {
+          "body_ns": 337197000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 340594000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 64,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 200000,
+          "rtt_us": 521,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 30,
+          "rx_packets": 765,
+          "syscalls": 28
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 127661361,
+          "n": 47,
+          "p50": 986870,
+          "p95": 27895095
+        },
+        "advertised_mss": 1460,
+        "data_frames": 796,
+        "dsack_packets": 0,
+        "ends_on_write": 3,
+        "observation_to_ack_ns": {
+          "maximum": 129444118,
+          "n": 796,
+          "p50": 1106751,
+          "p95": 2173592
+        },
+        "overlap_sample": [
+          {
+            "already_acked": false,
+            "end": 246160,
+            "repeated_B": 1448,
+            "seq": 244712
+          },
+          {
+            "already_acked": false,
+            "end": 217200,
+            "repeated_B": 1448,
+            "seq": 215752
+          },
+          {
+            "already_acked": false,
+            "end": 218648,
+            "repeated_B": 1448,
+            "seq": 217200
+          },
+          {
+            "already_acked": false,
+            "end": 220096,
+            "repeated_B": 1448,
+            "seq": 218648
+          },
+          {
+            "already_acked": false,
+            "end": 221544,
+            "repeated_B": 1448,
+            "seq": 220096
+          }
+        ],
+        "payload_hist": {
+          "1448": 796
+        },
+        "repeated_hist": {
+          "1448": 31
+        },
+        "unique_B": 1107720
+      }
+    },
+    {
+      "case": {
+        "count": 9,
+        "mode": "native",
+        "pause_ms": 100,
+        "rate": 4,
+        "size": 120168,
+        "source": 0,
+        "writes": 1
+      },
+      "frames": 854,
+      "link": {
+        "dropped_frames": 0,
+        "held_from_B": null,
+        "max_release_late_ns": 251403,
+        "peak_requested_ns": 0,
+        "pure_acks": 42,
+        "simulated_samples": 0
+      },
+      "results": [
+        {
+          "body_ns": 335303000,
+          "data_segs_out": 806,
+          "dsack_dups": 0,
+          "elapsed_ns": 337158000,
+          "global_loss_probes": 2,
+          "max_lag_ns": 9177433,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 59,
+          "retrans_B": 85400,
+          "rto_us": 210000,
+          "rtt_us": 1581,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 42,
+          "syscalls": 9
+        },
+        {
+          "body_ns": 336681000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 340016000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 100,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 200000,
+          "rtt_us": 633,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 59,
+          "rx_packets": 747,
+          "syscalls": 21
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 119944024,
+          "n": 43,
+          "p50": 937440,
+          "p95": 29148308
+        },
+        "advertised_mss": 1460,
+        "data_frames": 806,
+        "dsack_packets": 0,
+        "ends_on_write": 2,
+        "observation_to_ack_ns": {
+          "maximum": 28805284,
+          "n": 806,
+          "p50": 1452925,
+          "p95": 8986689
+        },
+        "overlap_sample": [
+          {
+            "already_acked": false,
+            "end": 240336,
+            "repeated_B": 1432,
+            "seq": 238904
+          },
+          {
+            "already_acked": false,
+            "end": 214288,
+            "repeated_B": 1448,
+            "seq": 212840
+          },
+          {
+            "already_acked": false,
+            "end": 215736,
+            "repeated_B": 1448,
+            "seq": 214288
+          },
+          {
+            "already_acked": false,
+            "end": 217184,
+            "repeated_B": 1448,
+            "seq": 215736
+          },
+          {
+            "already_acked": false,
+            "end": 218632,
+            "repeated_B": 1448,
+            "seq": 217184
+          }
+        ],
+        "payload_hist": {
+          "1432": 11,
+          "1448": 795
+        },
+        "repeated_hist": {
+          "1432": 2,
+          "1448": 57
+        },
+        "unique_B": 1081512
+      }
+    },
+    {
+      "case": {
+        "count": 9,
+        "mode": "hold",
+        "pause_ms": 100,
+        "rate": 4,
+        "size": 120168,
+        "source": 0,
+        "writes": 1
+      },
+      "frames": 821,
+      "link": {
+        "dropped_frames": 0,
+        "held_from_B": 480672,
+        "max_release_late_ns": 292713,
+        "peak_requested_ns": 60000000,
+        "pure_acks": 45,
+        "simulated_samples": 0
+      },
+      "results": [
+        {
+          "body_ns": 334723000,
+          "data_segs_out": 770,
+          "dsack_dups": 0,
+          "elapsed_ns": 336813000,
+          "global_loss_probes": 2,
+          "max_lag_ns": 8821433,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 22,
+          "retrans_B": 31824,
+          "rto_us": 210000,
+          "rtt_us": 2510,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 45,
+          "syscalls": 9
+        },
+        {
+          "body_ns": 336060000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 338362000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 129,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 200000,
+          "rtt_us": 656,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 22,
+          "rx_packets": 748,
+          "syscalls": 14
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 127609391,
+          "n": 46,
+          "p50": 458845,
+          "p95": 29143428
+        },
+        "advertised_mss": 1460,
+        "data_frames": 770,
+        "dsack_packets": 0,
+        "ends_on_write": 2,
+        "observation_to_ack_ns": {
+          "maximum": 31586462,
+          "n": 770,
+          "p50": 1630246,
+          "p95": 2886638
+        },
+        "overlap_sample": [
+          {
+            "already_acked": false,
+            "end": 360504,
+            "repeated_B": 1432,
+            "seq": 359072
+          },
+          {
+            "already_acked": false,
+            "end": 357624,
+            "repeated_B": 1448,
+            "seq": 356176
+          },
+          {
+            "already_acked": false,
+            "end": 359072,
+            "repeated_B": 1448,
+            "seq": 357624
+          },
+          {
+            "already_acked": false,
+            "end": 600840,
+            "repeated_B": 1432,
+            "seq": 599408
+          },
+          {
+            "already_acked": false,
+            "end": 574792,
+            "repeated_B": 1448,
+            "seq": 573344
+          }
+        ],
+        "payload_hist": {
+          "1192": 1,
+          "1432": 10,
+          "1448": 758,
+          "240": 1
+        },
+        "repeated_hist": {
+          "1432": 2,
+          "1448": 20
+        },
+        "unique_B": 1081512
+      }
+    },
+    {
+      "case": {
+        "count": 9,
+        "mode": "loss",
+        "pause_ms": 100,
+        "rate": 4,
+        "size": 120168,
+        "source": 0,
+        "writes": 1
+      },
+      "frames": 859,
+      "link": {
+        "dropped_frames": 1,
+        "held_from_B": null,
+        "max_release_late_ns": 217632,
+        "peak_requested_ns": 0,
+        "pure_acks": 48,
+        "simulated_samples": 0
+      },
+      "results": [
+        {
+          "body_ns": 335471000,
+          "data_segs_out": 805,
+          "dsack_dups": 0,
+          "elapsed_ns": 337289000,
+          "global_loss_probes": 2,
+          "max_lag_ns": 9407433,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 58,
+          "retrans_B": 83936,
+          "rto_us": 210000,
+          "rtt_us": 1608,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 48,
+          "syscalls": 9
+        },
+        {
+          "body_ns": 337256000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 340067000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 165,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 200000,
+          "rtt_us": 538,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 57,
+          "rx_packets": 747,
+          "syscalls": 22
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 127799112,
+          "n": 49,
+          "p50": 479625,
+          "p95": 28763105
+        },
+        "advertised_mss": 1460,
+        "data_frames": 805,
+        "dsack_packets": 0,
+        "ends_on_write": 3,
+        "observation_to_ack_ns": {
+          "maximum": 128655921,
+          "n": 805,
+          "p50": 1350773,
+          "p95": 3095900
+        },
+        "overlap_sample": [
+          {
+            "already_acked": false,
+            "end": 240336,
+            "repeated_B": 1432,
+            "seq": 238904
+          },
+          {
+            "already_acked": false,
+            "end": 214288,
+            "repeated_B": 1448,
+            "seq": 212840
+          },
+          {
+            "already_acked": false,
+            "end": 215736,
+            "repeated_B": 1448,
+            "seq": 214288
+          },
+          {
+            "already_acked": false,
+            "end": 217184,
+            "repeated_B": 1448,
+            "seq": 215736
+          },
+          {
+            "already_acked": false,
+            "end": 218632,
+            "repeated_B": 1448,
+            "seq": 217184
+          }
+        ],
+        "payload_hist": {
+          "1432": 12,
+          "1448": 793
+        },
+        "repeated_hist": {
+          "1432": 3,
+          "1448": 55
+        },
+        "unique_B": 1081512
+      }
+    },
+    {
+      "case": {
+        "count": 9,
+        "mode": "native",
+        "pause_ms": 100,
+        "rate": 4,
+        "size": 120184,
+        "source": 0,
+        "writes": 1
+      },
+      "frames": 854,
+      "link": {
+        "dropped_frames": 0,
+        "held_from_B": null,
+        "max_release_late_ns": 206122,
+        "peak_requested_ns": 0,
+        "pure_acks": 51,
+        "simulated_samples": 0
+      },
+      "results": [
+        {
+          "body_ns": 333373000,
+          "data_segs_out": 797,
+          "dsack_dups": 0,
+          "elapsed_ns": 335603000,
+          "global_loss_probes": 2,
+          "max_lag_ns": 8945705,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 50,
+          "retrans_B": 72400,
+          "rto_us": 210000,
+          "rtt_us": 1293,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 51,
+          "syscalls": 9
+        },
+        {
+          "body_ns": 334708000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 338802000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 9,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 200000,
+          "rtt_us": 587,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 50,
+          "rx_packets": 747,
+          "syscalls": 23
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 98216290,
+          "n": 52,
+          "p50": 534146,
+          "p95": 28791355
+        },
+        "advertised_mss": 1460,
+        "data_frames": 797,
+        "dsack_packets": 0,
+        "ends_on_write": 2,
+        "observation_to_ack_ns": {
+          "maximum": 22613193,
+          "n": 797,
+          "p50": 1165202,
+          "p95": 3204361
+        },
+        "overlap_sample": [
+          {
+            "already_acked": false,
+            "end": 334488,
+            "repeated_B": 1448,
+            "seq": 333040
+          },
+          {
+            "already_acked": false,
+            "end": 335936,
+            "repeated_B": 1448,
+            "seq": 334488
+          },
+          {
+            "already_acked": false,
+            "end": 337384,
+            "repeated_B": 1448,
+            "seq": 335936
+          },
+          {
+            "already_acked": false,
+            "end": 338832,
+            "repeated_B": 1448,
+            "seq": 337384
+          },
+          {
+            "already_acked": false,
+            "end": 340280,
+            "repeated_B": 1448,
+            "seq": 338832
+          }
+        ],
+        "payload_hist": {
+          "1448": 797
+        },
+        "repeated_hist": {
+          "1448": 50
+        },
+        "unique_B": 1081656
+      }
+    },
+    {
+      "case": {
+        "count": 9,
+        "mode": "hold",
+        "pause_ms": 100,
+        "rate": 4,
+        "size": 120184,
+        "source": 0,
+        "writes": 1
+      },
+      "frames": 846,
+      "link": {
+        "dropped_frames": 0,
+        "held_from_B": 480736,
+        "max_release_late_ns": 549475,
+        "peak_requested_ns": 60000000,
+        "pure_acks": 46,
+        "simulated_samples": 0
+      },
+      "results": [
+        {
+          "body_ns": 335649000,
+          "data_segs_out": 793,
+          "dsack_dups": 0,
+          "elapsed_ns": 337625000,
+          "global_loss_probes": 2,
+          "max_lag_ns": 9691803,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 46,
+          "retrans_B": 66608,
+          "rto_us": 210000,
+          "rtt_us": 2659,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 46,
+          "syscalls": 9
+        },
+        {
+          "body_ns": 337911000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 341198000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 82,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 200000,
+          "rtt_us": 487,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 46,
+          "rx_packets": 747,
+          "syscalls": 21
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 120321189,
+          "n": 47,
+          "p50": 885969,
+          "p95": 28389870
+        },
+        "advertised_mss": 1460,
+        "data_frames": 793,
+        "dsack_packets": 0,
+        "ends_on_write": 3,
+        "observation_to_ack_ns": {
+          "maximum": 28383320,
+          "n": 793,
+          "p50": 1474654,
+          "p95": 8666635
+        },
+        "overlap_sample": [
+          {
+            "already_acked": false,
+            "end": 240368,
+            "repeated_B": 1448,
+            "seq": 238920
+          },
+          {
+            "already_acked": false,
+            "end": 214304,
+            "repeated_B": 1448,
+            "seq": 212856
+          },
+          {
+            "already_acked": false,
+            "end": 215752,
+            "repeated_B": 1448,
+            "seq": 214304
+          },
+          {
+            "already_acked": false,
+            "end": 217200,
+            "repeated_B": 1448,
+            "seq": 215752
+          },
+          {
+            "already_acked": false,
+            "end": 218648,
+            "repeated_B": 1448,
+            "seq": 217200
+          }
+        ],
+        "payload_hist": {
+          "1448": 793
+        },
+        "repeated_hist": {
+          "1448": 46
+        },
+        "unique_B": 1081656
+      }
+    },
+    {
+      "case": {
+        "count": 9,
+        "mode": "loss",
+        "pause_ms": 100,
+        "rate": 4,
+        "size": 120184,
+        "source": 0,
+        "writes": 1
+      },
+      "frames": 841,
+      "link": {
+        "dropped_frames": 1,
+        "held_from_B": null,
+        "max_release_late_ns": 281213,
+        "peak_requested_ns": 0,
+        "pure_acks": 49,
+        "simulated_samples": 0
+      },
+      "results": [
+        {
+          "body_ns": 335264000,
+          "data_segs_out": 786,
+          "dsack_dups": 0,
+          "elapsed_ns": 337257000,
+          "global_loss_probes": 2,
+          "max_lag_ns": 9342803,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 39,
+          "retrans_B": 56472,
+          "rto_us": 210000,
+          "rtt_us": 1346,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 49,
+          "syscalls": 9
+        },
+        {
+          "body_ns": 337031000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 339848000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 86,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 200000,
+          "rtt_us": 571,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 38,
+          "rx_packets": 747,
+          "syscalls": 18
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 125787613,
+          "n": 50,
+          "p50": 687287,
+          "p95": 27517802
+        },
+        "advertised_mss": 1460,
+        "data_frames": 786,
+        "dsack_packets": 0,
+        "ends_on_write": 3,
+        "observation_to_ack_ns": {
+          "maximum": 22720524,
+          "n": 786,
+          "p50": 1208492,
+          "p95": 2787277
+        },
+        "overlap_sample": [
+          {
+            "already_acked": false,
+            "end": 240368,
+            "repeated_B": 1448,
+            "seq": 238920
+          },
+          {
+            "already_acked": false,
+            "end": 237472,
+            "repeated_B": 1448,
+            "seq": 236024
+          },
+          {
+            "already_acked": false,
+            "end": 238920,
+            "repeated_B": 1448,
+            "seq": 237472
+          },
+          {
+            "already_acked": false,
+            "end": 360552,
+            "repeated_B": 1448,
+            "seq": 359104
+          },
+          {
+            "already_acked": false,
+            "end": 334488,
+            "repeated_B": 1448,
+            "seq": 333040
+          }
+        ],
+        "payload_hist": {
+          "1448": 786
+        },
+        "repeated_hist": {
+          "1448": 39
+        },
+        "unique_B": 1081656
+      }
+    },
+    {
+      "case": {
+        "count": 9,
+        "mode": "native",
+        "pause_ms": 100,
+        "rate": 4,
+        "size": 120200,
+        "source": 0,
+        "writes": 1
+      },
+      "frames": 809,
+      "link": {
+        "dropped_frames": 0,
+        "held_from_B": null,
+        "max_release_late_ns": 299293,
+        "peak_requested_ns": 0,
+        "pure_acks": 47,
+        "simulated_samples": 0
+      },
+      "results": [
+        {
+          "body_ns": 335181000,
+          "data_segs_out": 756,
+          "dsack_dups": 0,
+          "elapsed_ns": 337729000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 9747174,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 210000,
+          "rtt_us": 1404,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 47,
+          "syscalls": 9
+        },
+        {
+          "body_ns": 335947000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 338804000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 200000,
+          "rtt_us": 505,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 756,
+          "syscalls": 12
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 128550170,
+          "n": 48,
+          "p50": 523555,
+          "p95": 28053337
+        },
+        "advertised_mss": 1460,
+        "data_frames": 756,
+        "dsack_packets": 0,
+        "ends_on_write": 0,
+        "observation_to_ack_ns": {
+          "maximum": 2186402,
+          "n": 756,
+          "p50": 984490,
+          "p95": 1913419
+        },
+        "overlap_sample": [],
+        "payload_hist": {
+          "1448": 746,
+          "16": 8,
+          "680": 1,
+          "784": 1
+        },
+        "repeated_hist": {},
+        "unique_B": 1081800
+      }
+    },
+    {
+      "case": {
+        "count": 9,
+        "mode": "hold",
+        "pause_ms": 100,
+        "rate": 4,
+        "size": 120200,
+        "source": 0,
+        "writes": 1
+      },
+      "frames": 858,
+      "link": {
+        "dropped_frames": 0,
+        "held_from_B": 480800,
+        "max_release_late_ns": 274963,
+        "peak_requested_ns": 60000000,
+        "pure_acks": 51,
+        "simulated_samples": 0
+      },
+      "results": [
+        {
+          "body_ns": 335198000,
+          "data_segs_out": 801,
+          "dsack_dups": 0,
+          "elapsed_ns": 337182000,
+          "global_loss_probes": 2,
+          "max_lag_ns": 9267174,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 45,
+          "retrans_B": 62296,
+          "rto_us": 210000,
+          "rtt_us": 2057,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 51,
+          "syscalls": 9
+        },
+        {
+          "body_ns": 337049000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 340085000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 15,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 200000,
+          "rtt_us": 544,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 45,
+          "rx_packets": 756,
+          "syscalls": 28
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 124442099,
+          "n": 52,
+          "p50": 713887,
+          "p95": 27490102
+        },
+        "advertised_mss": 1460,
+        "data_frames": 801,
+        "dsack_packets": 0,
+        "ends_on_write": 2,
+        "observation_to_ack_ns": {
+          "maximum": 22539263,
+          "n": 801,
+          "p50": 1206332,
+          "p95": 3405794
+        },
+        "overlap_sample": [
+          {
+            "already_acked": false,
+            "end": 240400,
+            "repeated_B": 16,
+            "seq": 240384
+          },
+          {
+            "already_acked": false,
+            "end": 214320,
+            "repeated_B": 1448,
+            "seq": 212872
+          },
+          {
+            "already_acked": false,
+            "end": 215768,
+            "repeated_B": 1448,
+            "seq": 214320
+          },
+          {
+            "already_acked": false,
+            "end": 217216,
+            "repeated_B": 1448,
+            "seq": 215768
+          },
+          {
+            "already_acked": false,
+            "end": 218664,
+            "repeated_B": 1448,
+            "seq": 217216
+          }
+        ],
+        "payload_hist": {
+          "1448": 790,
+          "16": 11
+        },
+        "repeated_hist": {
+          "1448": 43,
+          "16": 2
+        },
+        "unique_B": 1081800
+      }
+    },
+    {
+      "case": {
+        "count": 9,
+        "mode": "loss",
+        "pause_ms": 100,
+        "rate": 4,
+        "size": 120200,
+        "source": 0,
+        "writes": 1
+      },
+      "frames": 804,
+      "link": {
+        "dropped_frames": 1,
+        "held_from_B": null,
+        "max_release_late_ns": 250272,
+        "peak_requested_ns": 0,
+        "pure_acks": 41,
+        "simulated_samples": 0
+      },
+      "results": [
+        {
+          "body_ns": 332150000,
+          "data_segs_out": 757,
+          "dsack_dups": 0,
+          "elapsed_ns": 335047000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 9843348,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 0,
+          "retrans": 1,
+          "retrans_B": 16,
+          "rto_us": 210000,
+          "rtt_us": 1368,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 41,
+          "syscalls": 9
+        },
+        {
+          "body_ns": 333144000,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "elapsed_ns": 335991000,
+          "global_loss_probes": 0,
+          "max_lag_ns": 0,
+          "mss_end": 1448,
+          "mss_start": 1448,
+          "ooo": 54,
+          "retrans": 0,
+          "retrans_B": 0,
+          "rto_us": 200000,
+          "rtt_us": 724,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo": 0,
+          "rx_missed": 0,
+          "rx_packets": 756,
+          "syscalls": 18
+        }
+      ],
+      "trace": {
+        "ack_gap_ns": {
+          "maximum": 128142696,
+          "n": 42,
+          "p50": 627086,
+          "p95": 28487022
+        },
+        "advertised_mss": 1460,
+        "data_frames": 757,
+        "dsack_packets": 0,
+        "ends_on_write": 1,
+        "observation_to_ack_ns": {
+          "maximum": 130302457,
+          "n": 757,
+          "p50": 1167381,
+          "p95": 1609726
+        },
+        "overlap_sample": [
+          {
+            "already_acked": false,
+            "end": 480800,
+            "repeated_B": 16,
+            "seq": 480784
+          }
+        ],
+        "payload_hist": {
+          "1448": 746,
+          "16": 9,
+          "680": 1,
+          "784": 1
+        },
+        "repeated_hist": {
+          "16": 1
+        },
+        "unique_B": 1081800
+      }
+    }
+  ],
+  "source_kind": "emulated"
+}

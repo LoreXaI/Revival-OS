@@ -1,0 +1,36 @@
+{
+  "attachments": {
+    "c2.json": "fa27c44e898c9a065b6793fd69c548db40eebc355ce9380d5cd99a17b59d3e5b",
+    "condition01.json": "0123f683ced5d9dd3d1e948f17aec80d7171b73e2634e2da0ea847059f5324fe",
+    "frames1488.json.gz": "a66f11732c80605e8fc5f0a4f39f59a08f3a8140dfc079aa786b35512bf5743a",
+    "frames1500.json.gz": "bb4660f4c438325a873db8fffac7bac462055c494a6b230152eb09e610f66550",
+    "full01.json": "3f24a5bf01c0084991636de5495e36780c2dbab97c6898da23a98462ce90ce8e",
+    "screen01.json": "1f823b1e34670668cc9bb5c7d91e65944a32c5fbdf9672e8951f62c64d5b0a0b",
+    "smb1488.json": "69de1b82384f2d9fc12ab01e613913dc56597b82421e8c3acf4195fd0126b29d",
+    "smb1500.json": "6f3c9ca8414814ee4b7360c5c7c9b1b4135f04bd12189b46e044636f85abf681"
+  },
+  "fit_allowed": false,
+  "promotion": false,
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01",
+    "python3 -B -m unittest discover -p \"test_eth06*.py\"",
+    "See eth06/qk_tcp/README.md. Use cases in each JSON to replay. Timings and losses can vary. TCP histograms are captured before link interventions. Sysfs RX intervals can miss the first frames. Counts are not additive across clocks.",
+    "SMB frames are gzipped anonymous QK-01 lists. Tests check hashes, sizes and geometry. Reacquire to independently decode headers and ACKs."
+  ],
+  "sources": {
+    "capture": "Independent emulated guests. No MAC, addresses, payloads, absolute times or TCP identities in observations. No fit or physical throughput inference.",
+    "code": "acd188b0e4cc3148203aa137a1e23e13ead69347",
+    "endpoint_arm": "aa85aa1a4a3c905da052a0f537e21fd903d1e6f9e6197cbe41002eeef0483cda",
+    "excluded": [
+      "stream back end quit in preliminary smoke, replaced by datagrams",
+      "short development trials without missed RX counters",
+      "single disk service refusal and partial reductions before two complete RAID1 runs"
+    ],
+    "qk_inputs": "1b4f55409014adafe4b27f68c3a64da8ad846d8dbc8ce88cc1f73d9d5aa7e3e6",
+    "raw": "Private endpoint inventories and physical identities excluded",
+    "root": "tools/kirkwood-sim/qk01",
+    "runner": "probe_window.py variable token renamed fixture_auth in public source. verify_window.py checks the original digest by reversing this spelling. TCP run.py unused import removed. Optional wire pacing added after screen01/full01, disabled by default."
+  },
+  "topic": "eth06",
+  "version": "qk-tcp-v1"
+}

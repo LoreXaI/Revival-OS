@@ -1,0 +1,249 @@
+{
+  "D": {
+    "nas": {
+      "ack_B": 68363504,
+      "max_gap_us": 446009,
+      "n": 145,
+      "positive_intervals": 9,
+      "recv_B": 1352,
+      "residual_B_hist": {
+        "0": 9
+      },
+      "retx_B": 372136,
+      "segments": 257,
+      "sent_B": 68735640,
+      "span_us": 59473654
+    },
+    "nfs_B": 1595932672,
+    "peer": {
+      "ack_B": 1352,
+      "max_gap_us": 410169,
+      "n": 148,
+      "positive_intervals": 1,
+      "recv_B": 68363504,
+      "residual_B_hist": {
+        "-1279": 1
+      },
+      "retx_B": 169,
+      "segments": 1,
+      "sent_B": 1521,
+      "span_us": 59577261
+    },
+    "peer_covered_recv": 8,
+    "recv_8MiB": 8,
+    "sent_extra_B": 1254640,
+    "smb_B": 67108864,
+    "status": "bench_cutoff",
+    "submit_8MiB": 10
+  },
+  "S": {
+    "nas": {
+      "ack_B": 186133526,
+      "max_gap_us": 427233,
+      "n": 145,
+      "positive_intervals": 18,
+      "recv_B": 3718,
+      "residual_B_hist": {
+        "0": 18
+      },
+      "retx_B": 941200,
+      "segments": 650,
+      "sent_B": 187074726,
+      "span_us": 59345553
+    },
+    "nfs_B": 0,
+    "peer": {
+      "ack_B": 3718,
+      "max_gap_us": 406640,
+      "n": 148,
+      "positive_intervals": 0,
+      "recv_B": 186133526,
+      "residual_B_hist": {},
+      "retx_B": 0,
+      "segments": 0,
+      "sent_B": 3718,
+      "span_us": 59543214
+    },
+    "peer_covered_recv": 22,
+    "recv_8MiB": 22,
+    "sent_extra_B": 1584150,
+    "smb_B": 184549376,
+    "status": "bench_cutoff",
+    "submit_8MiB": 24
+  },
+  "c2": {
+    "nfs": {
+      "bytes": 70788916,
+      "n": 42,
+      "positive": 41,
+      "residual_B_hist": {
+        "-95568": 1,
+        "-78624": 1,
+        "-75448": 1,
+        "-75436": 1,
+        "-75188": 1,
+        "-63716": 1,
+        "-61092": 1,
+        "-59144": 1,
+        "-56400": 1,
+        "-56152": 1,
+        "-50252": 1,
+        "-40368": 1,
+        "-39156": 1,
+        "-37848": 1,
+        "-35708": 1,
+        "-32652": 1,
+        "-31960": 1,
+        "-29388": 1,
+        "-27788": 1,
+        "-26452": 1,
+        "-26320": 1,
+        "-23252": 1,
+        "-23228": 1,
+        "-21988": 1,
+        "-21804": 1,
+        "-19988": 2,
+        "-16920": 1,
+        "-15040": 1,
+        "-14100": 1,
+        "-8460": 1,
+        "-6580": 1,
+        "-5392": 2,
+        "-4948": 1,
+        "-4700": 1,
+        "-2572": 1,
+        "-1880": 1,
+        "-1632": 1,
+        "0": 2
+      },
+      "segments": 49780
+    },
+    "smb": {
+      "bytes": 12540640,
+      "n": 42,
+      "positive": 37,
+      "residual_B_hist": {
+        "-968": 2,
+        "0": 35
+      },
+      "segments": 8662
+    }
+  },
+  "fit_allowed": false,
+  "global_tcp": {
+    "c1-c0-base": [
+      [
+        8,
+        2582,
+        0
+      ],
+      [
+        0,
+        5416,
+        0
+      ],
+      [
+        0,
+        5760,
+        0
+      ],
+      [
+        8,
+        3412,
+        0
+      ],
+      [
+        8,
+        2676,
+        0
+      ],
+      [
+        0,
+        6865,
+        0
+      ]
+    ],
+    "c2-c0-base": [
+      [
+        8,
+        1410,
+        0
+      ],
+      [
+        0,
+        422,
+        0
+      ],
+      [
+        0,
+        170,
+        0
+      ],
+      [
+        8,
+        1382,
+        0
+      ],
+      [
+        8,
+        1208,
+        0
+      ],
+      [
+        0,
+        72,
+        0
+      ]
+    ],
+    "r4-c0-base": [
+      [
+        8,
+        785,
+        -8388608
+      ],
+      [
+        0,
+        451,
+        0
+      ],
+      [
+        0,
+        1418,
+        0
+      ],
+      [
+        8,
+        2693,
+        0
+      ],
+      [
+        8,
+        60,
+        0
+      ],
+      [
+        0,
+        874,
+        0
+      ]
+    ]
+  },
+  "inputs": {
+    "c1-c0-base": "03acc2879c9eeb3c61059e1110880a1cc55285a79ad40a6578c1b49de10e6430",
+    "c2-c0-base": "8c0f44f8704ecc65591fcfb8b4c09b7a7b27a5a258c4b80a6848476ba7dddfa1",
+    "inventory.txt": "987537800adff11beae5674029e67d15ee25c82e1403df8df527e4e2fbb1bd4c",
+    "phases.jsonl": "9e7efc9e4ea8105ade1bfaca8ea53065499c1faef08445759267f04a37ee1cd1",
+    "r4-c0-base": "7143c56fa0f5bdbedf2bde64962326604dce578625e033aa0a47463c1b0b690a",
+    "read-1.csv": "5e761fb6d4c153da62ac89254a210fa27491f0fd10deef10a63156c0aa45b046",
+    "read-2.csv": "a7eac8335605ccee04d473ea016b1d1757db843dc45ff1ebbaf95465b9af43b0",
+    "run.json": "7cf51b5950e3aac5a41eba1dfb26e62f35c5d40a5a10ed351f46bd166ccfd609",
+    "smb-server-data/ethernet-c-series/native-windows.tsv": "af6361ec16d7c50b23bce2197425f80053e1a5ef876bd5126b6e35aab7fd3067",
+    "smb-server-data/ethernet-c-series/tcp-windows.tsv": "d316f03f0304db9b60670d6dc236310cbd68a717e2da9813e49b15225b75b1c4",
+    "tcp-client-1.csv": "1897f1176c1b77eae24b6a1485a0d460ac1ae5c46427f8fadd63950ac0e85225",
+    "tcp-client-2.csv": "fcb1c386a77733b8436703856b9f0e0fba7a1f7e24406c8518fbcd9aeb1fc53f",
+    "tcp-nas-1.csv": "dca1a44e17884c8b60b646079a5a9418ef185163ca12e1d17e82a8d88df274fe",
+    "tcp-nas-2.csv": "cf688d628d6630aafd5775961c7ea269c4b3887155bd8dcd0c4c5d111fbdb3ce",
+    "tools/ethernet/tcp-diag.c": "fedfc4b9871d2d560e029aecef1ca15bbed2c885535e40a863e5ca806b6441ef"
+  },
+  "ref": "389ded37b221669903200be7f369efce8482325c"
+}

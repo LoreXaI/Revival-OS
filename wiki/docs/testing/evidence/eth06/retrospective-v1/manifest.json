@@ -1,0 +1,48 @@
+{
+  "attachments": {
+    "burst.json": "424a15db175e5d5b53a36b6fcba36c620d26cce5e0759a7ee027579ad075f7b3",
+    "controls.json": "b5a9bd5509e5d555846672fefcf7614c9cab5b39e57c7c2d36fed907a71a44ea",
+    "geometry.json": "84e9a60c0a83aa26213c871f72e9b298263c1812185d38b40f60255e4dfc7ed5",
+    "mem03.json": "ebc6a8bda705cba9f8fe1c1bace7ac4c44f800163e41cfd6463420855befe7e4",
+    "native.json": "d73338f45fde517b999ca9bab499095aff492a62afe8da66aab6049329911c1e",
+    "p0.json": "8eef9f910aeab087e6a3984ced8de74a28cb4a4b6796ae65b4e03f93c714fea3",
+    "population.json": "5a19818ee778450070a5a4d571720611d22d329c0b5eb95a9d4df3bd859e6838",
+    "r4.json": "825037f210bae7e022c883d9d3eba492ddeae93120aea4985e57b638ab2f851f",
+    "r5.json": "f2e81e6aedfa318035e255bd0fcfdd05a8629f3e04ca29578ffc44d175944a2a",
+    "score.json": "4aa04da04ab6a4a9d4032bde123a3777a7963b756fb047c2c1226d2df3a246c0"
+  },
+  "fit_allowed": false,
+  "promotion": false,
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01",
+    "python3 -B -m unittest discover -p \"test_eth06*.py\"",
+    "python3 -B -m eth06.retrospective > score.json",
+    "python3 -B -m eth06.geometry > burst.json",
+    "Export historical tree at history SHA into ARCH. Set P0=$ARCH/tools/smb-datapath/qualification-8m/sim06/p0-reference-01",
+    "python3 -B -m eth06.retrospective \"$P0/windows.jsonl\" \"$P0/tcp.jsonl\" > p0.json",
+    "python3 -B -m eth06.retrospective \"$ARCH\" > controls.json",
+    "python3 -B -c 'from eth06.retrospective import *;import sys;print(json.dumps(population(sys.argv[1]),sort_keys=True,indent=2))' \"$ARCH\" > population.json"
+  ],
+  "sources": {
+    "code": "acd188b0e4cc3148203aa137a1e23e13ead69347",
+    "extraction": {
+      "geometry_extract.py": "77f7b6d39595d04d440cb3558cfa43b16ee40e4aadf327117c3aaaff1ce20c40",
+      "mem03.py": "014c7870899b3edab207e37133132fdc3cf4507757b6f367286ec11fe478247a",
+      "r4.py": "f2c25b7e5fbdf799604279cd02db43b29c43ece5adbde7a22dfaf1d01b3b693b",
+      "r5.py": "8acf0884b9c5927469621a28dd8c6f170e8ad8eeeaa2c9d16bcfa061d02dd8c6"
+    },
+    "forecast": "971ca6a2c388db5df7de21cd395a599c208129b4",
+    "geometry_plan": "d23ce71907a42ac6f7ffea56eed9f1dcabd93259138060ab72ec211e462a6e5f",
+    "history": "138d4fc84636ec1a53ae347e3f36a475d4835ae0",
+    "p0": "66432ecd8a75d8c1d24b9c1165bd35dfc3994fd06a4f793c431b16023c719b1e",
+    "p0_tcp": "5f2d590d4e79ed14330ddfa99e9af9523496238d4ab99940c3a000f2a0ffcda7",
+    "physical": "Stock GE0 and PC roles, single screen per cell. Original private logs required to regenerate endpoint and guard projections. Use nested manifest hashes per batch.",
+    "r4": "389ded37b221669903200be7f369efce8482325c",
+    "r4_edge_offsets": "First NAS SMB sample in r4 S, ack 1911 received 2425. Sensitivity only.",
+    "raw": "Private endpoint inventories and physical identities excluded",
+    "root": "tools/kirkwood-sim/qk01",
+    "sim06": "tools/smb-datapath/qualification-8m/sim06/p0-reference-01"
+  },
+  "topic": "eth06",
+  "version": "retrospective-v1"
+}

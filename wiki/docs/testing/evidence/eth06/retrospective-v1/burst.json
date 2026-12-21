@@ -1,0 +1,200 @@
+{
+  "cases": [
+    {
+      "mss_B": 1448,
+      "payload_MiB": 32,
+      "per_release": {
+        "full": 22,
+        "last_B": 912,
+        "partial": true,
+        "segments": 23
+      },
+      "per_write": {
+        "full": 22,
+        "last_B": 912,
+        "partial": true,
+        "segments": 23
+      },
+      "period_ns": 7812500,
+      "rate_MiB_s": 4,
+      "release_B": 32768,
+      "releases": 1024,
+      "shape": "32",
+      "write_B": 32768,
+      "writes_per_release": 1
+    },
+    {
+      "mss_B": 1448,
+      "payload_MiB": 32,
+      "per_release": {
+        "full": 45,
+        "last_B": 376,
+        "partial": true,
+        "segments": 46
+      },
+      "per_write": {
+        "full": 45,
+        "last_B": 376,
+        "partial": true,
+        "segments": 46
+      },
+      "period_ns": 15625000,
+      "rate_MiB_s": 4,
+      "release_B": 65536,
+      "releases": 512,
+      "shape": "64",
+      "write_B": 65536,
+      "writes_per_release": 1
+    },
+    {
+      "mss_B": 1448,
+      "payload_MiB": 32,
+      "per_release": {
+        "full": 90,
+        "last_B": 752,
+        "partial": true,
+        "segments": 91
+      },
+      "per_write": {
+        "full": 90,
+        "last_B": 752,
+        "partial": true,
+        "segments": 91
+      },
+      "period_ns": 31250000,
+      "rate_MiB_s": 4,
+      "release_B": 131072,
+      "releases": 256,
+      "shape": "128",
+      "write_B": 131072,
+      "writes_per_release": 1
+    },
+    {
+      "mss_B": 1448,
+      "payload_MiB": 32,
+      "per_release": {
+        "full": 45,
+        "last_B": 376,
+        "partial": true,
+        "segments": 46
+      },
+      "per_write": {
+        "full": 22,
+        "last_B": 912,
+        "partial": true,
+        "segments": 23
+      },
+      "period_ns": 15625000,
+      "rate_MiB_s": 4,
+      "release_B": 65536,
+      "releases": 512,
+      "shape": "pair32",
+      "write_B": 32768,
+      "writes_per_release": 2
+    },
+    {
+      "mss_B": 1448,
+      "payload_MiB": 64,
+      "per_release": {
+        "full": 22,
+        "last_B": 912,
+        "partial": true,
+        "segments": 23
+      },
+      "per_write": {
+        "full": 22,
+        "last_B": 912,
+        "partial": true,
+        "segments": 23
+      },
+      "period_ns": 3906250,
+      "rate_MiB_s": 8,
+      "release_B": 32768,
+      "releases": 2048,
+      "shape": "32",
+      "write_B": 32768,
+      "writes_per_release": 1
+    },
+    {
+      "mss_B": 1448,
+      "payload_MiB": 64,
+      "per_release": {
+        "full": 45,
+        "last_B": 376,
+        "partial": true,
+        "segments": 46
+      },
+      "per_write": {
+        "full": 45,
+        "last_B": 376,
+        "partial": true,
+        "segments": 46
+      },
+      "period_ns": 7812500,
+      "rate_MiB_s": 8,
+      "release_B": 65536,
+      "releases": 1024,
+      "shape": "64",
+      "write_B": 65536,
+      "writes_per_release": 1
+    },
+    {
+      "mss_B": 1448,
+      "payload_MiB": 64,
+      "per_release": {
+        "full": 90,
+        "last_B": 752,
+        "partial": true,
+        "segments": 91
+      },
+      "per_write": {
+        "full": 90,
+        "last_B": 752,
+        "partial": true,
+        "segments": 91
+      },
+      "period_ns": 15625000,
+      "rate_MiB_s": 8,
+      "release_B": 131072,
+      "releases": 512,
+      "shape": "128",
+      "write_B": 131072,
+      "writes_per_release": 1
+    },
+    {
+      "mss_B": 1448,
+      "payload_MiB": 64,
+      "per_release": {
+        "full": 45,
+        "last_B": 376,
+        "partial": true,
+        "segments": 46
+      },
+      "per_write": {
+        "full": 22,
+        "last_B": 912,
+        "partial": true,
+        "segments": 23
+      },
+      "period_ns": 7812500,
+      "rate_MiB_s": 8,
+      "release_B": 65536,
+      "releases": 1024,
+      "shape": "pair32",
+      "write_B": 32768,
+      "writes_per_release": 2
+    }
+  ],
+  "design": "conditional on native paced screen",
+  "direction": "PC to GE0",
+  "fit_allowed": false,
+  "limitations": [
+    "same MSS at endpoints does not establish MSS within a window",
+    "same byte mean can result from different packet sizes",
+    "host-wide probes are not per-socket evidence",
+    "a single application write may need multiple system calls",
+    "data_segs_out minus retrans is an accounting check"
+  ],
+  "protocol": "TCP IPv4",
+  "schema": "eth06-burst-v1"
+}

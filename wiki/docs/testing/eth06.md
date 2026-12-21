@@ -21,7 +21,7 @@ Nella coppia 05 di MEM-03 la richiesta 5 era già pendente alla quarta consegna.
 
 ## Riferimento TCP iniziale
 
-Con un flusso IPv4 in RAM, blocchi da 64 KiB e MTU 1500, i [due piloti fra PC](evidence/eth06/v1/pc.json) hanno trasferito 8 MiB per verso. Ryzen verso i3 ha raggiunto 4,0003 MiB/s al ricevitore, il verso opposto 3,9998 MiB/s, circa 33,55 Mbit/s. Zero ritrasmissioni nei due flussi. Serve ancora il confronto a domanda maggiore e libera. Il client Intel usa TSO, GSO e GRO attivi. Sulla RTL8168h con Linux Ubuntu 6.8, SG e TSO sono spenti, GSO è richiesto ma inattivo e GRO è attivo. Le impostazioni rimangono quelle osservate.
+Con un flusso IPv4 in RAM, blocchi da 64 KiB e MTU 1500, i [due piloti fra PC](evidence/eth06/v1/pc.json) hanno trasferito 8 MiB per verso. Ryzen verso i3 ha raggiunto 4,0003 MiB/s al ricevitore, il verso opposto 3,9998 MiB/s, circa 33,55 Mbit/s. Zero ritrasmissioni nei due flussi. La serie completa comprende anche 8 MiB/s e domanda libera. Il client Intel usa TSO, GSO e GRO attivi. Sulla RTL8168h con Linux Ubuntu 6.8, SG e TSO sono spenti, GSO è richiesto ma inattivo e GRO è attivo. Le impostazioni rimangono quelle osservate.
 
 Il [primo pilota GE0 interrotto](evidence/eth06/v1/interrupted.json) ha concluso il trasferimento e la pulizia. Manca l'età SMART richiesta dalla guardia. Tre finestre successive non sono partite. Il record resta escluso dalla qualifica e dalla calibrazione. La protezione r5 può omettere il campione corrente con dischi in standby. Il tempo di pubblicazione dello stato e l'età della lettura diagnostica sono grandezze diverse.
 
@@ -36,9 +36,105 @@ La [nuova serie in RAM](evidence/eth06/v1/ge0.json) distingue la diagnosi in mem
 | GE0 → i3 | 3,982 | 81,25 | 0 | 0 | 0 |
 | i3 → GE0 | 4,001 | 92,50 | 1 | 376 | 1 |
 
-Il mittente mostra MSS 1.448 byte agli estremi. La media di 376 byte ritrasmessi coincide con il resto di un blocco da 65.536 byte dopo 45 segmenti pieni. I contatori globali delle sonde TCP di recupero aumentano di 9 e 1 sui rispettivi mittenti, senza timeout sul socket. È compatibile con ritrasmissioni di fine raffica. I totali non identificano i segmenti individuali. Va verificata la ripetibilità a pari ritmo e a domanda libera. Nella prova da Ryzen il NAS ha zero tick idle e il processo ricevente consuma 12,77 ms/MiB. Il residuo rimane da attribuire.
+Il mittente mostra MSS 1.448 byte agli estremi. La media di 376 byte ritrasmessi coincide con il resto di un blocco da 65.536 byte dopo 45 segmenti pieni. I contatori globali delle sonde TCP di recupero aumentano di 9 e 1 sui rispettivi mittenti, senza timeout sul socket. È compatibile con ritrasmissioni di fine raffica. I totali non identificano i segmenti individuali. La controprova seguente varia la taglia delle scritture. Nella prova da Ryzen il NAS ha zero tick idle e il processo ricevente consuma 12,77 ms/MiB. Il residuo rimane da attribuire.
 
 Nelle due prove in uscita le trame MAC superano gli SKB accettati di 5.631 in entrambi i casi. Con le ipotesi sotto riportate il residuo in byte è 0 verso Ryzen e 18 verso i3. Il calcolo usa lo stesso intervallo del dispositivo per tutte e quattro le grandezze.
+
+## Le ritrasmissioni seguono la fine della scrittura?
+
+**La lunghezza da sola non distingue una perdita da un ACK tardivo.** Nella [serie TCP nativa](evidence/eth06/retrospective-v1/native.json) ci sono 24 finestre valide, compresi i piloti. Il tentativo interrotto rimane separato. Nei due versi fra PC e in uscita da GE0 le ritrasmissioni sono zero. A 4 e 8 MiB/s, piloti compresi, le sei finestre verso GE0 totalizzano 61 segmenti e 22.936 byte ritrasmessi. In ciascuna la media è 376 byte. I duplicati DSACK per socket e le loss probe globali del mittente coincidono numericamente con i conteggi.
+
+A domanda libera il NAS invia a 897,93 e 923,64 Mbit/s verso Ryzen e i3. In ingresso riceve a 276,84 e 424,78 Mbit/s. I mittenti ritrasmettono rispettivamente 123 segmenti per 100.224 byte e 54 per 63.392 byte. Nessuna combinazione intera delle sole taglie 376 e 1.448 spiega i totali. DSACK 123 e 54, probe globali 124 e 59. Il confronto è esplorativo, una finestra per cella.
+
+### Controprova a domanda costante
+
+[Previsioni prima del carico](evidence/eth06/retrospective-v1/burst.json) · [Misure dei quattro flussi](evidence/eth06/retrospective-v1/geometry.json)
+
+Ryzen verso GE0, 32 MiB a 4 MiB/s. MSS 1.448 agli estremi. Tutte le chiamate previste hanno completato la scrittura. Il numero di segmenti dati meno le ritrasmissioni coincide con quello ipotizzato.
+
+| Scritture per rilascio | Segmenti originali stimati | Coda prevista per scrittura | Ritrasmissioni | Media B | DSACK socket | Probe host |
+|---|---:|---:|---:|---:|---:|---:|
+| 32 KiB | 23.552 | 912 | 16 | 912 | 16 | 16 |
+| 64 KiB | 23.552 | 376 | 12 | 376 | 12 | 12 |
+| 128 KiB | 23.296 | 752 | 7 | 752 | 7 | 7 |
+| 2 × 32 KiB | 23.552 | 912 | 1 | 912 | 1 | 14 |
+
+L'ultimo caso mantiene il periodo di 15,625 ms del secondo e lo stesso numero atteso di segmenti. La seconda scrittura parte entro 37,6 µs dalla prima. L'unico evento favorisce la previsione per scrittura rispetto a quella per rilascio, con uno scarto di 536 byte rispetto alla seconda. Servono repliche per confrontare le frequenze.
+
+## Che cosa spiegano i 64 byte di scarto nello storico?
+
+[Contatori P0](evidence/eth06/retrospective-v1/p0.json) · [Diagnostica separata e controlli](evidence/eth06/retrospective-v1/controls.json) · [Censimento SIM06](evidence/eth06/retrospective-v1/population.json) · [Riduzione](evidence/eth06/retrospective-v1/score.json)
+
+Per una risposta READ cifrata singola senza padding, Samba 4.22.11 prepara 64 byte di testata SMB2, 16 di corpo, dati, 52 di Transform Header e 4 di Direct TCP. Il valore StructureSize 17 comprende l'inizio dell'area dinamica. In `source3/smbd/smb2_server.c` il server passa vettori a `sendmsg` e avanza di quanto accettato con `iov_advance`. Una risposta può richiedere più invii. La [diagnostica P0 separata](https://github.com/LoreXaI/Revival-OS/blob/138d4fc84636ec1a53ae347e3f36a475d4835ae0/docs/evidence/v1.91-rc1/smb-server-data/k6-8m/p0-provider.json) riporta 136 messaggi da 122.960 byte più un ultimo da 65.616 per ciascuna delle due prove a 120 KiB. Nel riferimento P0 manca la dimensione effettiva di ogni READ. Il limite negoziato è noto.
+
+Assumendo segmenti pieni da 1.448 B, una scrittura da 122.880 + 136 B produce 84 pieni e 1.384 B finali. Calcoliamo il deficit come 1.448 × conteggio meno byte ritrasmessi. Da r2 a r7 i deficit sono 576, 704, 640, 320, 192 e 512 B. Se ci fossero solo pieni e code da 1.384, le code sarebbero 9, 11, 10, 5, 3 e 8. Fra i prefissi ipotizzati di 0, 80, 132, 136 e 265 B solo 136 spiega tutte e sei le finestre con questo modello. Lasciando libera la taglia corta, anche 1.416, 1.432, 1.440, 1.444 e 1.446 funzionano. L'ipotesi nasce dopo aver osservato i dati.
+
+Un controllo aggiuntivo sui delta ACK delle stesse sei finestre trova una scomposizione esatta in risposte da 123.016 B e controlli da 129 B, compatibili anche con messaggi intermedi PENDING. Tutti gli otto delta ricevuti dal NAS sono multipli di 169 B. Queste identità aritmetiche non decodificano le richieste. A 8 MiB, r1 e r8 hanno deficit zero, senza firma della coda da 480 B. Il limite di 8 MiB coincide anche con apertura e chiusura del lotto. Le letture TCP interne coprono circa 50 dei 60 secondi client. Mancano sequenze, MSS misurato e clock allineati.
+
+Nel censimento dei 38 pacchetti SIM06, ogni flusso compare una volta. P0 e controlli sono sottoinsiemi. Tre righe NFS discontinue restano escluse. La taglia nella tabella è sempre il limite SMB, anche nella colonna NFS.
+
+| Limite SMB | SMB con eventi / continui | Deficit SMB zero | Deficit SMB positivi multipli di 64 | NFS con eventi / continui | Deficit NFS positivi multipli di 64 |
+|---|---:|---:|---:|---:|---:|
+| 120 KiB | 31/48 | 13 | 18 | 43/46 | 2 |
+| 8 MiB | 57/66 | 56 | 0 | 52/58 | 3 |
+
+L'unica altra finestra SMB a 8 MiB nel censimento ha deficit 488 B. In un diverso archivio [r4 e serie Ethernet](evidence/eth06/retrospective-v1/r4.json), i 27 intervalli positivi originali SMB hanno tutti deficit zero. In C2, due dei 37 casi positivi SMB hanno deficit 968 B, compatibile con una coda da 480 B. Le 257 ritrasmissioni r4 con NFS concorrente sono del socket SMB. C1 dispone qui di soli aggregati globali.
+
+### Pause e ordine di consegna
+
+Nella [serie H3 r5 in software](evidence/eth06/retrospective-v1/r5.json) 9 finestre su 12 hanno eventi, tutti i deficit sono zero. La correlazione lineare fra ritrasmissioni per MiB confermato e pausa massima è 0,0025. Due campioni TCP interni per finestra non localizzano gli eventi. Le sei finestre PUT con soli dati del ricevitore sono escluse dal confronto TX.
+
+Nei [due controlli MEM-03 e nel pilota](evidence/eth06/retrospective-v1/mem03.json) tutti i 16 GET con eventi hanno deficit zero, incluso il GET interrotto per copertura del worker. Nei 12 GET del secondo controllo, gli otto con ritrasmissioni presentano anche fuori ordine al ricevitore, zero DSACK e zero RTO. La pausa massima cade all'avvio o fra le consegne 2 e 3. Nei quattro senza ritrasmissioni cade fra 4 e 5. Nel primo controllo anche quattro GET con eventi avevano pausa massima 4→5. Solo il pilota senza eventi ha campioni TCP intermedi. Non possiamo collocare le ritrasmissioni dentro una pausa né ricostruire le probe mancanti.
+
+[Manifesto retrospettivo](evidence/eth06/retrospective-v1/manifest.json) · [Impronte](evidence/eth06/retrospective-v1/SHA256SUMS.txt)
+
+## QK-TCP · Serve il Marvell per produrre la stessa firma?
+
+**No.** Il laboratorio ha riprodotto sia il segmento ritrasmesso da 376 byte con DSACK, sia la stessa lunghezza senza DSACK. Questo dimostra che esistono altri meccanismi sufficienti. Rimangono aperti il contributo di GE0 e la causa fisica degli ACK tardivi, se confermati.
+
+### Due stack TCP reali senza proxy
+
+[Codice e riproduzione](https://github.com/LoreXaI/Revival-OS/tree/acd188b0e4cc3148203aa137a1e23e13ead69347/tools/kirkwood-sim/qk01/eth06/qk_tcp) · [38 casi esplorativi](evidence/eth06/qk-tcp-v1/screen01.json) · [9 confronti lunghi](evidence/eth06/qk-tcp-v1/full01.json) · [27 controlli](evidence/eth06/qk-tcp-v1/condition01.json)
+
+Due VM ARM926 eseguono il kernel Revival 6.12.119 del laboratorio QK-01 con 8139cp e radici temporanee. Il sistema ha rifiutato il namespace per TAP. Una coppia di collegamenti Unix a datagrammi trasporta le trame senza esporre interfacce fisiche. Il ponte osserva intervalli di sequenza e ACK prima di ogni intervento. I guest misurano il proprio tempo monotono, il ponte quello host. I due versi rappresentano due stack identici. Le prestazioni in emulazione non stimano quelle di Ryzen o del NAS.
+
+In entrambe le direzioni, MTU 1500 e MSS effettivo 1.448 byte. Con blocchi da 64 KiB, a 4 MiB/s nessuna ritrasmissione su 32 MiB per verso. A 8 MiB/s, 41 e 29 ritrasmissioni su 64 MiB coincidono con gli incrementi di `rx_missed_errors` nella VM ricevente. A ritmo libero su 128 MiB, 70 e 74. Anche questi ultimi conteggi coincidono con gli scarti della scheda virtuale. Nessuna di queste quattro prove registra DSACK. Si escludono dai costi Kirkwood. Le prove lunghe non riproducono spontaneamente la firma osservata su GE0.
+
+Per distinguere le cause abbiamo limitato la consegna virtuale a 100 Mbit/s e inserito in ogni braccio una pausa di 100 ms dopo il quarto rilascio. Il ritmo nominale fuori pausa è 4 MiB/s. Nessuno scarto della 8139cp nelle 27 finestre. Ogni gruppo include scritture TCP da 64 KiB e taglie che riproducono la lunghezza di risposte Samba. Si verifica il contenuto al ricevitore.
+
+| Intervento sul collegamento virtuale | Flussi con ritrasmissioni | Con DSACK | Con incremento di TCPLossProbes |
+|---|---:|---:|---:|
+| Nessuno | 0/9 | 0 | 0 |
+| ACK cumulativo trattenuto per 60 ms | 7/9 | 7 | 7 |
+| Scarto di una trama dati | 9/9 | 0 | 1 |
+
+In tutti i sette casi positivi con ACK trattenuto, il ponte aveva già visto l'ACK coprire i byte ritrasmessi. La sequenza ripetuta termina sul quarto confine. A 64 KiB, nei due versi, si ripetono gli ultimi 376 byte sia con il ritardo sia con lo scarto. Le probe da sole non distinguono le cause. Un'assenza di DSACK sul banco non dimostra una perdita.
+
+### Quanto si trasferisce a Samba?
+
+[SMB con MTU guest 1500](evidence/eth06/qk-tcp-v1/smb1500.json) · [Trame 1500](evidence/eth06/qk-tcp-v1/frames1500.json.gz) · [SMB con MTU guest 1488](evidence/eth06/qk-tcp-v1/smb1488.json) · [Trame 1488](evidence/eth06/qk-tcp-v1/frames1488.json.gz)
+
+Samba Revival r4 4.22.11, SMB 3.1.1 cifrato, RAID1 sintetico. Il client ha negoziato 8 MiB e richiesto le cinque lunghezze in entrambi gli ordini. I dati restituiti e il contenuto sono esatti, inclusa una READ finale corta di 16 B su 4.096 richiesti. Sono 11 READ per avvio. Il proxy usernet della prova Samba termina TCP, senza timestamp, SACK o window scaling negoziati. Sul guest con MTU 1500 i segmenti pieni sono da 1.460 byte. Portare la sola VM a 1488 permette di esaminare segmenti da 1.448 byte con testate diverse dal banco fisico.
+
+| Payload READ B | Totale Direct TCP B | Ultimo segmento teorico a 1.448 | Segmenti corti osservati nella VM a 1488 |
+|---:|---:|---:|---|
+| 122.880 | 123.016 | 1.384 | 1.384 alla prima READ, poi 375 e 1.009 |
+| 122.944 | 123.080 | 1.448 pieno | 375 e 1.073 in entrambe le READ |
+| 120.032 | 120.168 | 1.432 | 375 e 1.057 |
+| 120.048 | 120.184 | 1.448 pieno | 375 e 1.073 |
+| 120.064 | 120.200 | 16 | 375 e 1.089 |
+
+Nove risposte su dieci mostrano un segmento corto interno a 45 × 1.448 + 375 = 65.535 byte. Tutti gli ACK client annunciano una finestra di 65.535 byte. Prima dei 375 byte l'ultimo ACK visibile lasciava ancora 65.535 byte disponibili, dopo ne restavano 65.160. La coincidenza non dimostra che la finestra fosse esaurita nello stack del mittente. A MTU 1500 non si osserva il taglio interno. Le sequenze sono contigue nei due avvii. Nessuna ritrasmissione Samba permette di verificare uno spostamento della sua firma.
+
+Nel confronto TCP sintetico separato, quando il ritardo dell'ACK provoca una seconda emissione, 123.016 B danno 1.384 B ritrasmessi e 123.080 B danno 1.448 B. Con perdita deliberata queste stesse lunghezze si ripetono in entrambi i versi. Non è giustificato modificare il limite READ della candidata.
+
+### Come restringere la causa
+
+Il [profilo temporale C2](evidence/eth06/qk-tcp-v1/c2.json) deriva dal replay di quattro raffiche nel simulatore esistente. I 184 ritardi sintetici vanno da 37,17 a 283,25 µs. Il ponte li applica ciclicamente agli ACK per una sensibilità separata. Il massimo ritardo aggiuntivo di consegna host supera 1 ms in quella finestra. Non è disponibile la precisione necessaria per attribuire effetti alla coalescenza da 250 µs. Gli altri controlli esplorano ritardo fisso, raggruppamento a 2 ms e contesa CPU. Nessun aggiornamento dei coefficienti fisici.
+
+Il prossimo confronto utile mantiene fissi MSS, ritmo e ordine delle READ e varia la finestra annunciata dal peer isolato. Confrontare al momento della decisione di invio lo spazio disponibile, la finestra di congestione, i byte in volo e accodati, i ritorni parziali di sendmsg e l'avanzamento degli ACK. Per B, in una futura finestra dedicata, confrontare intervalli relativi di sequenza, ACK e DSACK ai due capi con i confini osservati delle scritture e gli scarti di porta. Separare le sonde globali dalle decisioni del singolo socket. Nessuna modifica al driver o alle impostazioni ordinarie.
+
+[Manifesto QK-TCP](evidence/eth06/qk-tcp-v1/manifest.json) · [Impronte QK-TCP](evidence/eth06/qk-tcp-v1/SHA256SUMS.txt)
 
 ## Come distinguere i due percorsi software
 
