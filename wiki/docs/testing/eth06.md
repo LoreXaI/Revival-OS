@@ -162,6 +162,71 @@ Il canale IRQ riproduce 34 campioni storici. Un ritardo di 2,4 s della salute ha
 
 [ordinary-spans.json](evidence/eth06/observer-v2/ordinary-spans.json) · [ordinary.json](evidence/eth06/observer-v2/ordinary.json) · [qualification.json](evidence/eth06/observer-v2/qualification.json)
 
+### Quiete dei servizi r5 in QEMU
+
+**Il controllo termico crea processi anche a ventola stabile.** A parità di comando PIC abbiamo osservato sia 15 sia 31 creazioni per ciclo. La differenza segue il riesame della cache dischi. La maggiore differenza fra gli scenari completi riguarda invece il ciclo di controllo dei due server della dashboard. Sul NAS conosciamo gli estremi della quiete, ma mancano il genitore di ciascun task e la modalità del lanciatore web.
+
+#### Quanto lavoro si concentra in pochi secondi?
+
+Il [guest ARM926](https://github.com/LoreXaI/Revival-OS/tree/bfca6ea22cd88b29d05df2ba9a4dad87eb5c5cfd/tools/kirkwood-sim/qk01/eth06/observer/idle) esegue le copie dei servizi della p1 `6a9f0aad`, costruita da `dc10323`. Nel passaggio alla candidata `cf20505` le sole differenze in Buildroot riguardano due prove. Abbiamo confrontato 19 script archiviati con i sorgenti della candidata. Il calendario di SIM-05 riproduce i conteggi per famiglia e secondo. Nessun costo guest entra nei coefficienti fisici.
+
+| Profilo con tutti i gruppi | 8 s | 3 s successive | 30 s | 60 s | 300 s |
+|---|---:|---:|---:|---:|---:|
+| Controllo web semplice, 36 °C | 140 | 4 | 530 | 986 | 4.853 |
+| Secondo avvio semplice, 36 °C | 140 | 4 | 530 | 986 | 4.855 |
+| Semplice, 31 °C | 140 | 4 | 530 | 1.002 | 5.010 |
+| Semplice, 52 °C | 124 | 4 | 514 | 986 | 4.871 |
+| Autonomo, 36 °C | 209 | 68 | 991 | 1.819 | 8.858 |
+| Semplice, icount shift 2 | 109 | 35 | 608 | 1.049 | 5.223 |
+| Autonomo, icount shift 2 | 245 | 68 | 969 | 1.848 | 9.546 |
+| [NAS in standby](#quiete-ordinaria-con-dischi-in-standby), osservazione separata | 222 | 129 | — | — | — |
+
+Gli intervalli da 8, 30, 60 e 300 secondi partono dallo stesso marcatore dopo 16 secondi di avvio. Le due letture brevi sono adiacenti. La configurazione principale usa icount shift 3. Lo shift 2 cambia il rapporto fra istruzioni e orologio virtuale. I due valori sono ipotesi di scenario. In 40 avvii di 300 secondi i cinque conteggi di ciascuna traccia coincidono con le differenze del campo `processes` di /proc/stat, **200 confronti su 200**. La matrice comprende 11 famiglie da sole e per esclusione, i lavori cron separati, il controllo vuoto e le varianti di temperatura, orologio e dashboard. Il secondo profilo web riguarda tre prove.
+
+Spostando l'inizio di un secondo alla volta lungo i 300 secondi, il profilo semplice a 36 °C raggiunge separatamente fino a 293 e 199 creazioni. In nessuna delle 290 posizioni raggiunge entrambe le soglie fisiche insieme. Con il profilo autonomo succede in 30 posizioni su 290. Con shift 2 si passa rispettivamente a 4 e 43 posizioni. Nessuna sequenza dettagliata riproduce esattamente 222 e 129. Queste finestre si sovrappongono e le frazioni descrivono soltanto le fasi esplorate.
+
+La pubblicazione dello stato storage del NAS resta a 6.477 s di uptime ai sei estremi archiviati, con centro a 6.493,44–6.501,44 s. Escludendo dal guest gli intervalli di 11 s con nuovi task dei due campionatori di salute restano 0 casi sopra entrambe le soglie su 164 per il profilo semplice e 6 su 167 per l'autonomo. Il filtro misura creazioni, mentre una pubblicazione può provenire da un processo già attivo. Restano ignote la fase di cron, la temperatura e la modalità S55 sul ferro. Le 528 creazioni con le guardie appartengono a un altro avvio con listener e dischi in rotazione. Sottrarre 222 da 528 non stima il costo delle guardie.
+
+#### Chi crea i processi nel guest?
+
+Questa è la prima serie semplice a 36 °C, nei 300 secondi. Una creazione può precedere più exec. I risvegli sono eventi `sched_wakeup` e comprendono anche attese che terminano per I/O. Il tempo è l'incremento di `sum_exec_runtime` registrato ai cambi di contesto del **solo guest**. Può includere lavoro iniziato prima del bordo e omettere il tratto ancora in corso alla fine.
+
+| Famiglia e discendenti | Creazioni | Exec riusciti | Risvegli | CPU guest (s) |
+|---|---:|---:|---:|---:|
+| Termica e PIC | 1.812 | 1.344 | 4.745 | 24,491 |
+| Salute avviata dalla termica | 594 | 249 | 1.023 | 7,464 |
+| Supervisore e discovery | 1.311 | 1.083 | 2.549 | 20,536 |
+| Cron, salute, eventi, manutenzione e media | 787 | 463 | 1.487 | 10,893 |
+| LCD | 56 | 112 | 1.181 | 4,479 |
+| Controllo web e server | 293 | 293 | 1.180 | 4,133 |
+| Samba, NFS, rTorrent, log e SSH | 0 | 0 | 403 | 0,046 |
+| Pilotaggio guest e resto senza radice attribuita | 0 | 0 | 14.165 | 0,676 |
+
+I due thread secondari di rTorrent erano già presenti all'apertura. In questa finestra tutte le nuove creazioni appartengono a processi. Per ogni prova l'allegato conserva processi e thread distinti, exec, risvegli, uscite dalla CPU e tempo cumulato per albero. Le tracce dettagliate aggiungono distanze fra risvegli sullo stesso thread e conteggi per eseguibile. Un servizio senza nuovi figli può modificare il lavoro di altri. Per esempio, togliendo Samba il totale scende a 4.321. Cambiano anche le verifiche di discovery e la fase delle altre attività. Attribuire 532 creazioni a smbd sarebbe scorretto.
+
+#### Che cosa cambia nel ciclo della ventola?
+
+Nel [checkpoint](https://github.com/LoreXaI/Revival-OS/blob/cf205050549800bd6593fad9b82eab1fc34fc8c7/buildroot/thermal-autonomy/stable/thermal-checkpoint.sh#L278-L329) il ramo adattivo con pannello pronto abilita il controllo del pulsante. Dopo un campione riuscito la pausa diventa zero. Resta la [scadenza di 4.500 ms nel PIC](https://github.com/LoreXaI/Revival-OS/blob/cf205050549800bd6593fad9b82eab1fc34fc8c7/buildroot/thermal-autonomy/qcontrol-ts41x-power-button.patch#L69-L96). Il guest ha registrato 60 uscite valide di qcontrol-chassis, 59 cicli completi fra due punti equivalenti, periodo mediano 4,940 s e intervallo mediano del processo timeout fino all'uscita di qcontrol 4,530 s. Il percorso autonomo web porta il periodo a 5,204 s. La verifica della cache è dovuta dopo 5 s su uptime intero e il lancio asincrono di salute dopo 30 s, alla prima iterazione idonea.
+
+Nei 59 cicli, 3 hanno generato 15 task e 56 ne hanno generati 31. Il percorso breve comprende 6 cat, 2 mv, awk, il processo timeout che diventa qcontrol e 5 figli senza exec. Il [controllo dei due percorsi disco](https://github.com/LoreXaI/Revival-OS/blob/cf205050549800bd6593fad9b82eab1fc34fc8c7/buildroot/thermal-autonomy/stable/fan-sensors.sh#L1-L56) aggiunge 8 cat, 4 readlink e 4 figli senza exec. Il comando esadecimale 35 compare in entrambi i percorsi, una volta in quello breve e otto in quello lungo. A 52 °C il comando resta 35 per tutti i cicli, con 4 brevi e 55 lunghi. Non dedurre giri o consumi elettrici della ventola dal comando.
+
+#### Quali interventi conviene verificare?
+
+1. **Identificare il lanciatore web effettivo** dai metadati disponibili al prossimo turno autorizzato. A parità di due listener, il controllo semplice isolato ha generato 294 task contro 4.382 con il [ciclo autonomo](https://github.com/LoreXaI/Revival-OS/blob/cf205050549800bd6593fad9b82eab1fc34fc8c7/buildroot/package/revival-lan-observer/revival-observer-auto#L129-L163). Con gli altri servizi attivi il gruppo web passa da 293 a 3.985, di cui 2.099 nel ramo TLS. Prima di proporre modifiche confrontare lettura unica dello stato di rete e parsing corrente con cambio di indirizzo, certificato, revoca e rinnovo. Conservare rivalidazione, cadenza e chiusura in caso di errore.
+2. **Provare letture interne alla shell su copie della termica.** Iniziare dai quattro cat del RAID sano. Confrontare valori, codici e protezione con attributi mancanti, parziali, riordinati e dischi sostituiti. Mantenere controlli di identità, pulsante, timeout, isteresi e campionamento separato da SMART. Non ridurre la frequenza.
+3. **Isolare discovery e calendario.** Nel primo avvio 19 invocazioni di discovery includono 399 readlink. Verificare un percorso con meno processi conservando controllo di proprietario, eseguibile, socket e identità prima e dopo. Tenere separati i lavori cron e i due motivi di lettura della salute. Il costo di un demone residente richiede ancora una prova.
+4. **Tornare al confronto fra guardiani** solo con protezioni equivalenti, stesso profilo di servizi e dischi, fase registrata e ordine invertito. Separare quiete e GET S1. Restano aperte la causalità per la coppia 05, la dispersione delle repliche e la decisione su direct e socket. Previsioni congelate e lotti originari restano intatti.
+
+#### Fedeltà e riproduzione
+
+Il kernel ARM926 6.12.119 a un core aggiunge i tracepoint al guest QK. Il modulo tiene gli eventi in RAM e rifiuta una traccia satura. La rete è un segmento virtuale chiuso a una sola scheda. RAID1 e stato usano dischi vuoti virtuali. Topologia, sensori e risposte standby sono sintetici. Le due seriali rispondono con un evento PIC normale senza pressione del pulsante e stato LCD neutro. Le cadenze del codice sono reali, i tempi di risposta delle periferiche sono ipotizzati. Non abbiamo una distribuzione fisica dei tempi PIC. Le prove precedenti senza la stessa rete e lo stesso RAID e i tentativi diagnostici incompleti restano fuori dalla matrice.
+
+Abbiamo verificato la continuità dell'avvio della p1 con gli archivi fisici. Le ricevute confermano S1, NFS con due thread ai bordi, rTorrent, Dropbear, cron e lighttpd. Il guest usa l'eseguibile S1 senza client, NFSv3 senza export, rTorrent senza download, due server con certificato effimero e cron a fase fissata. Il controllo semplice approssima la vigilanza del processo. La variante autonoma estrae il ciclo di produzione e usa stato e rete sintetici. La termica usa adattamenti per seriale e identificazione della macchina. Il test esclude il costo reale di SATA, MAC, rete esterna e carico degli utenti. Nessun accesso al NAS per questa analisi.
+
+[Metodo, matrice e riproduzione](https://github.com/LoreXaI/Revival-OS/tree/bfca6ea22cd88b29d05df2ba9a4dad87eb5c5cfd/tools/kirkwood-sim/qk01/eth06/observer/idle) · [QK-01](qk01.md) · [Registro](eth06-coverage.md)
+
+[SHA256SUMS.txt](evidence/eth06/idle-v1/SHA256SUMS.txt) · [inputs.json](evidence/eth06/idle-v1/inputs.json) · [manifest.json](evidence/eth06/idle-v1/manifest.json) · [replay.json](evidence/eth06/idle-v1/replay.json) · [traces.json](evidence/eth06/idle-v1/traces.json)
+
 ### HTTPS statico da USB
 
 Una sola lettura pubblica da p1 su GE0 ha restituito HTTP 200 e 98.912 B con digest esatto, TLS 1.3 e TLS_CHACHA20_POLY1305_SHA256. Identità del server verificata. Eseguibile, configurazione e file invariati. Zero incremento dei settori letti e scritti su MD e sui due membri fra gli estremi. La prova funzionale non misura il throughput né attesta tutta p1. Nessun login o caricamento. Le letture da RAM e RAID restano distinte.

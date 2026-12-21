@@ -1,0 +1,25 @@
+{
+  "attachments": {
+    "inputs.json": "d12942a184c92ce7616251f932cd2020cc10e6f09e7f8c4984f39e2292f8775c",
+    "replay.json": "bc2ce4bbea0826dea92fcbfad485c7676f49a2b4b2da901d6f47514b4276956d",
+    "traces.json": "0107c78e7c81b3332f01645cc9582be7e6f02e0dd59751e2ecf1b5e47caf6c01"
+  },
+  "fit_allowed": false,
+  "promotion": false,
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01",
+    "E=../../../wiki/docs/testing/evidence/eth06",
+    "V=\"$E/idle-v1\"",
+    "python3 -B -m eth06.observer.idle.replay \"$V/traces.json\" \"$E/observer-v2/ordinary.json\" | cmp - \"$V/replay.json\"",
+    "python3 -B -m unittest test_eth06_idle"
+  ],
+  "sources": {
+    "baseline": "89ed63bff9dd7d2259b22e0f2d28e299d64fd6b99361cf0fbf56700f04735dcb",
+    "branch": "experimental/kirkwood-sim",
+    "code": "bfca6ea22cd88b29d05df2ba9a4dad87eb5c5cfd",
+    "physical_control": "observer-v2/ordinary.json",
+    "scope": "Guest only. Raw reconstruction requires preserved consoles and UP tracepoint records. No physical CPU coefficient or change to the forecast."
+  },
+  "topic": "eth06",
+  "version": "idle-v1"
+}

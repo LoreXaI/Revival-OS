@@ -20,6 +20,8 @@ A ogni lotto chiuso si aggiorna la riga interessata con esito, fonte e prossimo 
 
 ## Prossime decisioni
 
+La [quiete r5 in QEMU](eth06.md#quiete-dei-servizi-r5-in-qemu) identifica due percorsi del controllo termico e due profili web con conteggi diversi. Prima del confronto tra osservatori verificare quale ciclo web e quale modalità termica siano attivi. Il replay di 40 avvii non cambia i verdetti fisici o le previsioni.
+
 La [revisione 14](evidence/eth06/observer-v2/coverage.json) conserva i 38 verdetti e gli 88 riferimenti originari. La [quiete ordinaria](eth06.md#quiete-ordinaria-con-dischi-in-standby) è descrittiva. I [due canali persistenti](eth06.md#due-guardiani-persistenti-in-laboratorio) hanno superato la verifica su dati sintetici. Restano aperti il confronto appaiato e l'attribuzione delle creazioni di task.
 
 La [revisione 12](evidence/eth06/observer-v1/coverage.json) conserva i 38 verdetti della ripresa. La riserva RX R2 si è consumata prima del traffico. La serie ABBA di quiete con dischi in rotazione si è fermata prima della prima finestra senza consumare il confronto. Le [previsioni sugli osservatori](eth06.md#quanto-pesa-la-fase-della-sorveglianza) sono congelate. Resta sospeso il confronto fisico.

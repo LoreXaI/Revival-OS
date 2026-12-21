@@ -4,7 +4,7 @@ Il [laboratorio Kirkwood](kirkwood-sim.md) riproduce offline la contesa fra Ethe
 
 Le [prove isolate sulle identità](identity.md) distinguono i permessi della singola condivisione dall'identità usata sui file.
 
-Il [registro di copertura ETH-06](eth06-coverage.md) raccoglie i verdetti per obiettivo e le prove mancanti. Il [dossier ETH-06](eth06.md) distingue la variabilità di Samba, il riferimento TCP fra PC e il costo della segmentazione nella Gigabit del NAS.
+La [quiete r5 in QEMU](eth06.md#quiete-dei-servizi-r5-in-qemu) separa il lavoro periodico dei servizi da quello degli strumenti del banco. Il [registro di copertura ETH-06](eth06-coverage.md) raccoglie i verdetti per obiettivo e le prove mancanti. Il [dossier ETH-06](eth06.md) distingue la variabilità di Samba, il riferimento TCP fra PC e il costo della segmentazione nella Gigabit del NAS.
 
 Il [dossier MEM-03](mem03-close.md) confronta il lavoro del lettore durante la parità e riporta il controllo Samba, la decisione per la 1.91 e il confronto fra XOR nativo e DMA QD1.
 

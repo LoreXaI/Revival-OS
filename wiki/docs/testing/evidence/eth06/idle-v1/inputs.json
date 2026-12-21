@@ -1,0 +1,87 @@
+{
+  "archived_root_receipt": "6a9f0aadd4c1ed30c0a9de9a3bcce8a3084ac2e90ab296bca440abb377db8b1e",
+  "boot_proof": "88bbe3dbf10ec7a057eeb9dfcd11253e4e9b1b7dfea8c57c5b5f23c05dc68cb9",
+  "buildroot_diff": [
+    "buildroot/full-system/access/private_guest.py",
+    "buildroot/full-system/access/test-access-qemu.py"
+  ],
+  "candidate": "cf205050549800bd6593fad9b82eab1fc34fc8c7",
+  "fit_allowed": false,
+  "inputs": {
+    "after": "4605322c86e5214ee6a4d0684e373630c528dbd02aa2ec4159f766c83f315cad",
+    "baseline": "3a3b92b44e9253fb5ad5dc1de5839d7f73bb7c8d7666f35e13331a16b8c0e522",
+    "baseline_program": "e2c962d8137b2f696a742b394dd835efcf45a0293ba13a4c276143824f237222",
+    "before": "fdd43022339a64876ca89dbddc914b767ccfc346587d8c7d3157f90c85a5c2ca",
+    "final": "ede6151a4b296161b500453f3502629d003abc00cef3c338c895d3a0f18abd25",
+    "historical_discovery": "2dc46cd47a791c10e4f0af4bee248adc1d0e9a672f45bc6cb48118cb7057d9c1",
+    "historical_services": "d05fe916b68c3db11356f9fb648413be7d86ebb8e1b53009421a08c4d7565585",
+    "qualification": "deb822f6a884883f0c504a4bbb08977f59e23bd71e3e5d4619b8b27de1a63ecd"
+  },
+  "installed_from": "dc10323db91f74748edb7784e5eeec8dced5c940",
+  "kernel_notes_sha256": "9ce679ae4df0c0a17b2d8946589cc843e12a625c8c52ed77a16dbae2bb9fd7b7",
+  "lab_sha256": {
+    "B_review": "593def931a7a2f13a3fe16f74fbaf0ac8d489d53fa3c181bd026873b2e777989",
+    "driver": "d087b04e1697af6312bf042ea8a649bacbec7cb1267754179d4f3b105deeeda4",
+    "guest_base_config": "c82dcd8fd52d650f8eb76ac4983be655223807f7e7714dc85fb6577b3c46953d",
+    "guest_config": "ac28783dce0029e92164caad5cb2644b1d90919df38e6192b2f0fd10eb86e9c4",
+    "guest_dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+    "guest_kernel": "a376e976e5a22c92af75e771a0782f94bc1ccc4082e62efafc3adb7caefead4d",
+    "guest_meter": "1c348e3608de5587fd59eeeafff3544420400e0d51eeeee99ddd06f05126a784",
+    "guest_qemu": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441",
+    "ordinary": "89ed63bff9dd7d2259b22e0f2d28e299d64fd6b99361cf0fbf56700f04735dcb"
+  },
+  "nfs_threads_at_edges": 2,
+  "same_boot_confirmed": true,
+  "schema": "eth06-idle-inputs-v1",
+  "scope": "Synthetic isolated ARM926 guest. Published launcher adds guest-only shell checks and a configurable synthetic IPv4 subnet. No physical service cost or production default inferred.",
+  "scripts": {
+    "buildroot/full-system/S58revival-supervise": "290187591f594c5e717211ca069ef89bf4bf7d22ac4ccbe0b3ee503aa25c508a",
+    "buildroot/full-system/discovery/S57revival-discovery": "70b9a9328ff82ded9aa7a68762db54fb0d35306d444474188a72351c9bd803bc",
+    "buildroot/full-system/discovery/revival-discovery": "d02431794fe95eea921cb266361c5c9c730a41c4c1418b513815737dbeb43afb",
+    "buildroot/full-system/revival-storage-health": "333a05ce860a708a4bd356a1cfa37603a4183e38e2b55f35f6883f5e344916b9",
+    "buildroot/full-system/revival-supervise": "a55f6a736e597e42ed517be0936648b641482f409659c24f61f6f234f29feb43",
+    "buildroot/full-system/storage-events/revival-storage-events": "fe74831f2ccfb47e7d273a1cb74d11ac530846dcaacc6dab91dfe7479d48c65a",
+    "buildroot/full-system/storage-maintenance/revival-storage-maintenance": "dd62e213987dd553962f0a960a4ce038bd981a16a1165fe36b57cf5d7a189614",
+    "buildroot/full-system/storage-policy/storage-settings.sh": "81d2448492383ea03b14347b3a2db9e93502655331a26664b2b7b65669ae6e47",
+    "buildroot/full-system/storage-policy/storage-topology.sh": "70437b8831879d7c023b4252a6779f4a5fffd4db6a31c77c5784cbe220eb5cea",
+    "buildroot/package/revival-lan-observer/S55revival-observer": "da75f71518f0c398ad467bf6ec573492090137cc804bd7fd1f92058d9d532ef7",
+    "buildroot/package/revival-lan-observer/revival-observer": "aba26eab234f86c1d0e646541894a72c8b36a2d587eefe51fa5b4e57eca3901f",
+    "buildroot/package/revival-lan-observer/revival-observer-auto": "66e86d6eeb3a2b51e29802ddfa97280e7bcfc0d4e66eaeaa3e2ee10d6f7f2ec3",
+    "buildroot/thermal-autonomy/lcd/S29revival-lcd": "f089a2bf9aaf2c02356abbb6e87010c2babc7deb5e3d6093edd2ff6e9bf3f113",
+    "buildroot/thermal-autonomy/lcd/S99revival-lcd-ready": "c5838e508645eebec3b910705c9a590e3d87249419342ffefb256d60655dd465",
+    "buildroot/thermal-autonomy/lcd/a125-monitor.lua": "de38edb6a1718c9a76ba8f8621e29fe2e28cabeb198bc5e9d9f832c583aa4ef0",
+    "buildroot/thermal-autonomy/stable/S36revival-thermal": "d09be4c520c2f6dc0cc170e766d763fbc74b67d5f3e72fe96ce2da893f0413df",
+    "buildroot/thermal-autonomy/stable/fan-guardian.sh": "d69a71735078746448b4a80f9aa2ae8bc967d3d332c15ee7fba8b6a985ddbd94",
+    "buildroot/thermal-autonomy/stable/fan-sensors.sh": "2ea7ddaffb3e009c59841079dc0299ed10fdc46a39a0155f2aef849f6b5e0fde",
+    "buildroot/thermal-autonomy/stable/thermal-checkpoint.sh": "78eb993906ffda00d16e8fc0815aa4932074301a8786993c9b5bc39ceece3ed6"
+  },
+  "suite_sources": {
+    "auto": {
+      "Kbuild": "2335e7a098742c393997facb290e2dcfa715509d29163b524cc7c4fd6669d2fe",
+      "auto.sh": "0339747eccc404fc0b6d71f930dd661bcbccc6f3fe07a5b43475d62b75dc8e1c",
+      "compose.py": "3c88fe34d6b7cff9f244f8b2696abf9545fcfea8219234251c371087bee8b2e3",
+      "drive.c": "70c97f0060b0d1e27012289d72c7a565f9a89de94c277d86202771e7fbd02fc0",
+      "end.sh": "4122d06e06ea0623f4cb6080e6428d506548a6779a87c2d2299a28ec885091bb",
+      "extras.sh": "4939c0e31ccbd030d73bba4b3f3add9e66844b89c7acea05d5cc8826f6c5c8e2",
+      "init.sh": "5718f6bd46b57e02754256654e011ec3de1a02547ee27376c9eb05fbb4479d56",
+      "launch.sh": "7b90f660be74a8006f52181369e544e74c32d0139dc209b591da4e7b72b33fbc",
+      "matrix.py": "edd8404ad413a56837b69a83ceeaa09db9ac47eea39e3ec96306ce786b79f158",
+      "meter.c": "5c869dd64e93729759bb59126e551f86bc283af50094a0af8fbd29318cdcc889",
+      "nfs.sh": "48285e558c923c91470915720781f058315d510bef1adc9ab70569b2380be735",
+      "web.sh": "58f6e863ac16add59699ba518a0e4207ffa43d21cc01a6138bcf5d4c4dc32d6c"
+    },
+    "simple": {
+      "Kbuild": "2335e7a098742c393997facb290e2dcfa715509d29163b524cc7c4fd6669d2fe",
+      "compose.py": "370e0dba6c02d710eb0117bd93b72731e85a3d6cc6458c82fc0c364a6e22a708",
+      "drive.c": "70c97f0060b0d1e27012289d72c7a565f9a89de94c277d86202771e7fbd02fc0",
+      "end.sh": "4122d06e06ea0623f4cb6080e6428d506548a6779a87c2d2299a28ec885091bb",
+      "extras.sh": "4939c0e31ccbd030d73bba4b3f3add9e66844b89c7acea05d5cc8826f6c5c8e2",
+      "init.sh": "5718f6bd46b57e02754256654e011ec3de1a02547ee27376c9eb05fbb4479d56",
+      "launch.sh": "7b90f660be74a8006f52181369e544e74c32d0139dc209b591da4e7b72b33fbc",
+      "matrix.py": "edd8404ad413a56837b69a83ceeaa09db9ac47eea39e3ec96306ce786b79f158",
+      "meter.c": "5c869dd64e93729759bb59126e551f86bc283af50094a0af8fbd29318cdcc889",
+      "nfs.sh": "48285e558c923c91470915720781f058315d510bef1adc9ab70569b2380be735",
+      "web.sh": "58f6e863ac16add59699ba518a0e4207ffa43d21cc01a6138bcf5d4c4dc32d6c"
+    }
+  }
+}
