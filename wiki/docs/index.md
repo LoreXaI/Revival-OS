@@ -1,5 +1,7 @@
 # Revival OS
 
+**Ricerca SYS-01** · [Efficienza dei servizi r5](testing/sys-01.md) su base candidata 1.91. Le modifiche di questo ramo sono esperimenti separati. La [wiki ufficiale](https://github.com/LoreXaI/Revival-OS/blob/main/wiki/docs/index.md) raccoglie i risultati consolidati.
+
 **Candidata 1.91 · Concessioni Samba per account.** La pagina Utenti e gruppi distingue la concessione della condivisione principale dalla regola individuale salvata. La correzione è stata verificata sul TS-419P+. [Risultati, procedura e limiti](testing/accounts.md).
 
 **Aree private SMB sul RAID1 esistente.** La candidata include la gestione per gruppi Linux, da attivare esplicitamente. Sul TS-419P+ sono state verificate scrittura cifrata, sola lettura e revoca a sessione aperta. [Prove, limiti e ritorno](testing/private-areas.md).

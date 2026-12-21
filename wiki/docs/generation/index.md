@@ -2,7 +2,7 @@
 
 ## Aggiornare la guida di questo ramo
 
-La [wiki ufficiale su main](https://github.com/LoreXaI/Revival-OS/blob/main/wiki/docs/index.md) raccoglie le decisioni consolidate. Qui documenta il contesto di `candidate/1.91` con versione, limiti e collegamenti dalle sezioni interessate. Distingui sempre prove fisiche, emulazione e simulazione.
+La [wiki ufficiale su main](https://github.com/LoreXaI/Revival-OS/blob/main/wiki/docs/index.md) raccoglie le decisioni consolidate. Qui documenta il contesto di `experimental/sys-01` su base `candidate/1.91` con versione, limiti e collegamenti dalle sezioni interessate. Distingui sempre prove fisiche, emulazione e simulazione.
 
 Per nuove qualifiche collega dall’[indice](../testing/index.md) la pagina tematica. Da quella pagina collega con percorsi relativi il minimo necessario in `wiki/docs/testing/evidence/<tema>/<versione>/` (estratto, `manifest.json`, `SHA256SUMS.txt`). Preserva le serie precedenti. Segui il [metodo ufficiale](https://github.com/LoreXaI/Revival-OS/blob/main/wiki/docs/testing/metodo-laboratorio.md#dove-depositare-le-prove) per fonti e verifica. Compila in modalità rigorosa anche con `-f wiki/mkdocs-offline.yml` e controlla i collegamenti senza rete.
 

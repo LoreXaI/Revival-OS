@@ -1,0 +1,167 @@
+{
+  "fit_allowed": false,
+  "guardian": {
+    "local_pipes": {
+      "fit_allowed": false,
+      "fixture_sha256": "c5d790a6f1acd007b7ce0f0279d815749aef200c3d76db05f17f5b1918617d9d",
+      "input_manifests": {
+        "guardian-replay": "0fb574cf324c9ca869e6a8f3f3be9bb791f97d8324e62eae369a0f0669b135d0",
+        "guardian-transport": "dc0fb98f42d27f2dd641c9c0ff193bbd80f67ab58ee1f8244b9642027384c3e3"
+      },
+      "physical": false,
+      "results": [
+        {
+          "both_reaped": true,
+          "fresh_post_replay_passed": true,
+          "samples": {
+            "health": 2,
+            "irq": 5
+          },
+          "scenario": "normal",
+          "status": "transport-complete"
+        },
+        {
+          "both_reaped": true,
+          "fresh_post_replay_passed": false,
+          "samples": {
+            "health": 2,
+            "irq": 4
+          },
+          "scenario": "health_fault",
+          "status": "interrupted"
+        },
+        {
+          "both_reaped": true,
+          "fresh_post_replay_passed": false,
+          "samples": {
+            "health": 1,
+            "irq": 2
+          },
+          "scenario": "cancel",
+          "status": "interrupted"
+        }
+      ],
+      "schema": "sys01-dual-host-fixture-v1"
+    },
+    "physical_qualified": false,
+    "reader_arm": {
+      "health": {
+        "invalid": 11,
+        "residual_bytes": 0,
+        "valid": 4
+      },
+      "irq": {
+        "invalid": 11,
+        "residual_bytes": 0,
+        "valid": 4
+      }
+    },
+    "reader_host": {
+      "health": {
+        "invalid": 11,
+        "residual_bytes": 0,
+        "valid": 4
+      },
+      "irq": {
+        "invalid": 11,
+        "residual_bytes": 0,
+        "valid": 4
+      }
+    }
+  },
+  "independent_host_checks": {
+    "thermal": 42,
+    "web": 56
+  },
+  "passive_profile": {
+    "crond_present": true,
+    "h3_same_boot": true,
+    "network": {
+      "ge0": "gigabit",
+      "ge1": "down"
+    },
+    "samba": "s1",
+    "storage_cache": {
+      "attributes_present": 0,
+      "cached_good": 2,
+      "other": 0,
+      "publication_age_s": 20,
+      "spinning": 0,
+      "standby": 2
+    },
+    "supervision": {
+      "avahi": true,
+      "cached_mode": "normal",
+      "workers": 1,
+      "wsdd2": true
+    },
+    "thermal": {
+      "cached_pic_age_s": 1,
+      "cached_pic_read": "sampled",
+      "checkpoint_processes": 1,
+      "lcd_stage": "ready",
+      "pic_watch_processes_seen": 1,
+      "runtime_chassis_mode": "adaptive"
+    },
+    "web": {
+      "auto_children": 1,
+      "auto_supervisors": 1,
+      "launcher": "autonomous",
+      "lighttpd": 2,
+      "managed_wrappers": 0,
+      "state": "running",
+      "tls_active_marker": "present"
+    }
+  },
+  "profile_scope": "Single later read of runtime metadata from the same boot. No timing attribution.",
+  "schema": "sys-01-checks-v1",
+  "thermal": {
+    "additional_format_checks": 18,
+    "fallback_cases": [
+      "deadline",
+      "soc",
+      "standby",
+      "pic"
+    ],
+    "fault_cases_each": 7,
+    "fault_inputs": 12,
+    "isolated_busybox_tasks": {
+      "raid": [
+        4,
+        1
+      ],
+      "raid_and_cached_member_pair": [
+        20,
+        11
+      ]
+    }
+  },
+  "web": {
+    "busybox": {
+      "current": {
+        "checks": 60,
+        "creations": 24,
+        "sha256": "9534d974cbd26ee150e39cc3550df76e296779013f6fc106dedc36982edd745f"
+      },
+      "reference": {
+        "checks": 60,
+        "creations": 30,
+        "sha256": "1ecde8e9dfbdc6c0ce0f4e23953be857b441bcf644212c17fca77bc38b8c7d1c"
+      },
+      "saved": 6
+    },
+    "dash": {
+      "current": {
+        "checks": 60,
+        "creations": 24,
+        "sha256": "9534d974cbd26ee150e39cc3550df76e296779013f6fc106dedc36982edd745f"
+      },
+      "reference": {
+        "checks": 60,
+        "creations": 30,
+        "sha256": "1ecde8e9dfbdc6c0ce0f4e23953be857b441bcf644212c17fca77bc38b8c7d1c"
+      },
+      "saved": 6
+    }
+  }
+}

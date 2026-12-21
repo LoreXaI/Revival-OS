@@ -1,5 +1,7 @@
 # Dashboard e CLI
 
+Il [confronto SYS-01](../testing/sys-01.md) riguarda il costo dei controlli periodici del lanciatore autonomo. La procedura di utilizzo resta invariata.
+
 ![Panoramica di Revival OS 1.90 con volume, RAID, risorse e rete](../images/dashboard-1.90.png)
 
 Schermata Firefox degli asset della candidata 1.90 con telemetria di esempio. [Collaudo del NAS fisico](../testing/v1.90.md) · [Programma desktop](../flows/manager.md)

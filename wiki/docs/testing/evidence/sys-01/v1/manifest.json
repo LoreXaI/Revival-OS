@@ -1,0 +1,48 @@
+{
+  "attachments": {
+    "checks.json": "5a438ccbeaea8b6c25a709e4f49340e3e0eaef91269f28e0dede9c160e63e81d",
+    "results.json": "ecb414ae7c8457b424f8a30a2a981532d38d034efe9103e08f34d9a309513667",
+    "traces.json": "b6e60de090c7315e02005afcbc54c96a9833bcedf473de80cc082744b4ff3f9b"
+  },
+  "fit_allowed": false,
+  "promotion": false,
+  "reproduce": [
+    "From tools/sys-01 at the specified revision",
+    "V=../../wiki/docs/testing/evidence/sys-01/v1",
+    "python3 -B report.py \"$V/traces.json\" | cmp - \"$V/results.json\"",
+    "python3 -B -m unittest test_report",
+    "See README.md for fault tests and reconstruction. Raw console and trace reduction require private QK work files. Guard supervision, physical receipt and independent reviews require the sealed B and A archives."
+  ],
+  "scope": "16 isolated ARM926 guests. One separate later H3 inventory. No NAS performance sample.",
+  "sources": {
+    "base": "cf205050549800bd6593fad9b82eab1fc34fc8c7",
+    "branch": "experimental/sys-01",
+    "code": "8cd0348355e796a1cb13f14641bf61dc48bdc351",
+    "code_sha256": {
+      "tools/sys-01/analyze.py": "200b3b1722e5bac9d5bcf49642c3933114a268402fb9735b407a03fa81450158",
+      "tools/sys-01/report.py": "c4ef7940b3441909a1bd0b2c525b23614349cf1492e62d73d4e6cf6022ea88e3",
+      "tools/sys-01/test_report.py": "b2368f9a9e48cf11923884eb9062f04de3f5fbedeb304e0ee77a23358d943066",
+      "tools/sys-01/trial.py": "31ef83f2947dec1c5e68894120a903fcdc96353b5e9c1eba060768ba6788f3bd"
+    },
+    "private_sha256": {
+      "a/a1/r2/SHA256SUMS": "498053f9c283cd85a172e28ec0d129e1e3802f1070f067741678ae4a1b68d702",
+      "a/a2/SHA256SUMS": "d144c8d45bf92c2efdfe6822d452e5d87d4ea8daed08203e907dac61a0c526e7",
+      "a/a3/SHA256SUMS": "5e7a03d3cffe409629d7310ee9485c9f32bedce827012dabf7b7d3ab91dbdf19",
+      "a/freeze2.sha256": "e4a19205d5dcc8fbcf6729b608ee6d003f39df3a539ab2e3e8b2acaa18534716",
+      "b/SHA256SUMS": "745ea1decd5d0b85ceb21f0860dd7eef2d67b9cfbd8b42628e775804c0e35f59",
+      "b/guardian-integration/SHA256SUMS": "987c28e699b5ab3e2449dfcca1fea56d8eb2b8662acade7235d690d2499d60a5",
+      "b/profile-01.json": "26990d222693147d5ab1fa5547bdd79e02a903fb7776c103442ff84c3ec64249"
+    },
+    "qk01": "tools/kirkwood-sim/qk01/eth06/observer/idle",
+    "root_sha256": "6a9f0aadd4c1ed30c0a9de9a3bcce8a3084ac2e90ab296bca440abb377db8b1e",
+    "sim": "af6f16ab7a9726b6d21cc5226b0b610657f8ec68",
+    "stopped_first_series": {
+      "admitted": false,
+      "console_sha256": "dbcc2b20eac0bcffd13b9302ea76b021ae74bdf024acaf21129b43ba84d20ca7",
+      "reason": "guest duplicate daemon at startup"
+    },
+    "trigger": "tools/sys-01/trial.py"
+  },
+  "topic": "sys-01",
+  "version": "v1"
+}

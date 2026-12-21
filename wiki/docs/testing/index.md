@@ -1,5 +1,7 @@
 # Collaudi
 
+[SYS-01](sys-01.md) misura i processi creati per controllo e gli effetti sul calendario dei servizi in QEMU. Le prove prestazionali di ETH-06 restano sospese.
+
 Il collaudo della candidata [Concessioni Samba per account](accounts.md) verifica la coerenza tra regola della condivisione principale e riepilogo nella dashboard.
 
 [Aree private sul RAID esistente](private-areas.md) raccoglie la matrice SMB sul TS-419P+, i controlli in QEMU e le verifiche ancora necessarie prima della stabile.

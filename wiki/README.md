@@ -1,5 +1,7 @@
 # Wiki di Revival OS
 
+Ramo `experimental/sys-01` · [Efficienza dei servizi r5](docs/testing/sys-01.md). Base candidata 1.91. Le guide ereditate restano riferite alla loro versione.
+
 La candidata 1.91 include il [riepilogo delle concessioni Samba per account](docs/testing/accounts.md) e le [aree private opzionali sul RAID](docs/testing/private-areas.md). La [wiki ufficiale](https://github.com/LoreXaI/Revival-OS/blob/main/wiki/docs/index.md) raccoglie la documentazione consolidata.
 
 La [wiki di progetto](docs/index.md) documenta Revival OS 1.90, il Manager e le evidenze storiche RC25 per il QNAP TS-419P+. Le pagine si leggono anche come Markdown su GitHub. Il menu MkDocs è definito in [mkdocs.yml](mkdocs.yml).
