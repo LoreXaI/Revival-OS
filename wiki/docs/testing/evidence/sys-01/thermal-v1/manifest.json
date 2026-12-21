@@ -1,0 +1,20 @@
+{
+  "attachments": {
+    "thermal.json": "816e1a477964cee3a457c68668214aa57c82bb831551bcb3a98414e4f339e0a5"
+  },
+  "reproduce": [
+    "cd tools/sys-01",
+    "python3 -B -m unittest test_thermal_equivalence",
+    "python3 -B thermal_equivalence.py",
+    "With the private QK inputs set PYTHONPATH to qk01 and run python3 -B thermal_equivalence.py \"$WORK\""
+  ],
+  "scope": "Synthetic actuator and freshness checks only. PIC action time denotes guest UART fixture activity. No physical timing or fitted coefficient.",
+  "sources": {
+    "checked": "1c690bea4be36db195e08d64cdb566eeff08ae41",
+    "reference": "cf205050549800bd6593fad9b82eab1fc34fc8c7",
+    "script": "235b355aa75c44728dd008222e3d5884357fb683617fbddf23ea49218787d5a1",
+    "windows": "ccc40aa8a182cc2712708efd68a479333b178b5bfce26ffbc712348078cabf87"
+  },
+  "topic": "sys-01",
+  "version": "thermal-v1"
+}

@@ -53,6 +53,27 @@ Tutte le 42 rivalutazioni degli eventi usano il timestamp di un ingresso già di
 
 [Strumenti e riproduzione](https://github.com/LoreXaI/Revival-OS/tree/f1faa030e17de4427b1a0e886e54bce32e1108ee/tools/sys-01) · [Manifesto](evidence/sys-01/operational-v1/manifest.json) · [Impronte](evidence/sys-01/operational-v1/SHA256SUMS.txt)
 
+### Equivalenza termica alla lettura e continuità del PIC
+
+**La variante termica resta qualificabile come modifica locale.** Il criterio è che il controllore mantenga dati utilizzabili oppure passi a un livello prudente. Saltare una richiesta ridondante durante la validità del dato non costituisce di per sé un difetto. La contesa resta visibile e va valutata separatamente per gli altri consumatori. Il numero di task sul calendario completo non quantifica il risparmio di CPU a protezioni equivalenti.
+
+Le [osservazioni di freschezza](evidence/sys-01/thermal-v1/thermal.json) provengono dagli stessi dodici avvii. Raggruppano il sensore originale con e senza modifica web e il sensore ottimizzato con e senza modifica web. I valori sono massimi osservati su sei avvii per gruppo. I conteggi descrivono l'esposizione.
+
+| Sensori | Letture valide | Età pubblicazione | Età dato attivo | Giri PIC completi | Intervallo massimo fra azioni, bordi inclusi | Durata massima processo PIC completo |
+|---|---:|---:|---:|---:|---:|---:|
+| Originali | 337 | 66 s | 229 s | 335 | 6,739 s | 4,650 s |
+| Ottimizzati | 336 | 65 s | 220 s | 358 | 6,008 s | 4,672 s |
+
+Le 673 letture rispettano il limite di 75 s della pubblicazione. In rotazione entrambi i campioni rispettano i 300 s del percorso ordinario. La soglia di rinnovo termico a 210 s lascia margine al campionamento successivo. In standby entrambe le unità hanno stato esplicito e timestamp SMART assente. Non si assegna età zero. La verifica riguarda l'istante di consultazione, senza interpolare la validità fra due letture della cache.
+
+L'intervallo comprende anche lavoro esterno alla transazione. Il timeout di 6 s in modalità watch riguarda il comando PIC. Ciascun giro completo ha un processo terminato con successo e una risposta simulata. I marcatori di attività della seriale virtuale non certificano la latenza del pulsante, l'età di ogni pubblicazione chassis o la velocità della ventola fisica.
+
+Il replay su BusyBox usa il vero controllo adattivo con orologio, sensori e comando di uscita sintetici. Le venti decisioni e le due scadenze di ogni caso coincidono. A 75 e 300 s il dato ordinario è ancora ammesso. Oltre la soglia si passa a piena velocità, salvo il periodo di quiete esplicitamente attestato per il disco attivo. Alla scadenza della quiete o in assenza di conferma PIC durante tale eccezione si richiede piena velocità. In standby senza temperatura il profilo di prova richiede velocità media. Con temperatura critica conservata, guasto della ventola o perdita del sensore SoC richiede piena velocità.
+
+**Decisione.** Tenere separata la libreria di lettura. Nessuna revisione dello scheduler, della curva o della politica termica in questa campagna. Se la verifica sul dispositivo richiedesse una riprogettazione, archiviare la variante e proseguire con gli altri componenti. Restano da verificare sul prodotto i tempi reali, il comportamento con I/O e la continuità delle altre protezioni.
+
+[Manifesto e replay](evidence/sys-01/thermal-v1/manifest.json) · [Impronte](evidence/sys-01/thermal-v1/SHA256SUMS.txt)
+
 ## Prima serie sulla base originale
 
 ### Quanto si risparmia a parità di controllo?
