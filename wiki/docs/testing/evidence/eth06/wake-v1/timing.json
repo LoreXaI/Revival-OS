@@ -1,0 +1,102 @@
+{
+  "direct_thermal_trace": false,
+  "physical_spin_time": null,
+  "roles": {
+    "0": {
+      "disk_reads": 12,
+      "disk_sectors": 82,
+      "examine_cs": [
+        336180,
+        336872
+      ],
+      "first_new_temperature": {
+        "evaluated_uptime_s": 3376,
+        "observed_cs": [
+          337687,
+          337701
+        ],
+        "sample_uptime_s": 3368,
+        "snapshot": "post1",
+        "temperature_C": 25
+      },
+      "full_smart_attempts_edges": [
+        1,
+        1
+      ],
+      "md_reads": 0,
+      "md_writes": 0,
+      "partition_reads": 12,
+      "partition_sectors": 82,
+      "power_after_examine": "standby",
+      "power_probe_count_edges": [
+        100,
+        100
+      ],
+      "successful_smart_edges": [
+        1,
+        1
+      ]
+    },
+    "1": {
+      "disk_reads": 12,
+      "disk_sectors": 82,
+      "examine_cs": [
+        337008,
+        337686
+      ],
+      "first_new_temperature": {
+        "evaluated_uptime_s": 3404,
+        "observed_cs": [
+          340667,
+          340677
+        ],
+        "sample_uptime_s": 3401,
+        "snapshot": "wait7",
+        "temperature_C": 23
+      },
+      "full_smart_attempts_edges": [
+        1,
+        1
+      ],
+      "md_reads": 0,
+      "md_writes": 0,
+      "partition_reads": 12,
+      "partition_sectors": 82,
+      "power_after_examine": "unknown",
+      "power_probe_count_edges": [
+        100,
+        101
+      ],
+      "successful_smart_edges": [
+        1,
+        1
+      ]
+    }
+  },
+  "scope": "sealed offline SATA-02 traces",
+  "temperature_first_sighting_gap_cs": [
+    2965,
+    2991
+  ],
+  "temperature_frame_difference_s": 33,
+  "unknown_role1": {
+    "evaluated_at_s": 3376,
+    "first_unknown_window_cs": [
+      337687,
+      337701
+    ],
+    "generation_id": 3376941724100,
+    "previous_window_cs": [
+      336983,
+      337005
+    ],
+    "sampler_reads_before_probe": 1153,
+    "smartctl_duration": null,
+    "smartctl_exit": null,
+    "smartctl_response": null,
+    "smartctl_spawn": null,
+    "source_cycle_s": 3368,
+    "whole_reads_post": 1165,
+    "whole_reads_pre": 1153
+  }
+}

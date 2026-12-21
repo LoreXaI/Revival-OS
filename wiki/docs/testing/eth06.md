@@ -226,6 +226,31 @@ La [sensibilità alla latenza di consegna](evidence/eth06/sata-v1/latency.csv) e
 
 [Riproduzione](https://github.com/LoreXaI/Revival-OS/tree/experimental/kirkwood-sim/tools/kirkwood-sim/qk01/eth06/observer/sata) · [Manifesto](evidence/eth06/sata-v1/manifest.json) · [Impronte](evidence/eth06/sata-v1/SHA256SUMS.txt)
 
+#### Risveglio attraverso uno stato ATA incerto
+
+**Il secondo disco ha aggiornato SMART senza incrementare il contatore dei risvegli.** Durante l'ammissione del banco H3 con il solo fix di sincronizzazione si è letto una volta il superblocco di ciascun membro. Per disco sono comparse 12 letture e 82 settori, visibili anche sulla relativa partizione. I contatori di md0 sono rimasti fermi. Nei [12 campioni](evidence/eth06/wake-v1/snapshots.json) non è servito forzare alcuna verifica SMART.
+
+| Ruolo | Sequenza osservata | Primo riscontro positivo dopo il termine del proprio comando | Temperatura e uptime del campione | Valutazione | Incremento risvegli |
+|---|---|---:|---|---:|---:|
+| 0 | standby → spinning | 8,14–8,30 s | 25 °C a 3368 s | 3376 s | 1 |
+| 1 | standby → unknown → spinning | 29,80–29,92 s | 23 °C a 3401 s | 3404 s | 0 |
+
+La [cronologia dei due dischi](evidence/eth06/wake-v1/chronology.tsv) e la [riduzione indipendente](evidence/eth06/wake-v1/wake-result.json) delimitano la disponibilità degli stati positivi dopo il termine dei comandi a 1,10–8,30 e 25,55–29,92 s. La rotazione fisica non è cronometrata. A 3398 s una nuova valutazione considerava ancora l'ingresso delle 3368 s. La data della decisione non misura la freschezza SMART. Il campionatore data l'intero ciclo prima di consultare i membri. Mancano [uscita, risposta e durata di smartctl](evidence/eth06/wake-v1/timing.json) per spiegare la lettura incerta. Raccoglierle solo se ricapita in un turno già autorizzato.
+
+**Variante archiviata separatamente.** Il [prototipo](https://github.com/LoreXaI/Revival-OS/commit/ad9b35ca15aa83a06bddc760051f25710c950b8d) conserva in RAM un riferimento alla precedente conferma. Recupera un risveglio solo con nuova risposta positiva, record coerenti, stessa identità e generazione del disco, entro 75 s inclusi dallo standby. Il limite è sperimentale e deriva dalla finestra di attività RAID. La cache non prolunga il termine. Le protezioni ricevono ancora lo stato incerto senza temperatura corrente. La candidata e il NAS restano alla versione precedente della gestione energetica.
+
+In QK-01 il [confronto dei campi osservati](evidence/eth06/wake-v1/link.json) riproduce le due sequenze. Sul secondo disco l'incremento appare nel campionatore al passo positivo, da 1153 a 1165 letture. Entrambe le versioni rinnovano SMART a 3401 s. Il ramo che ha motivato la lettura fisica rimane indeterminato. Nei [dieci scenari ARM926](evidence/eth06/wake-v1/comparison.json) la differenza funzionale emerge se l'incremento è già stato visto durante lo stato incerto. A 3401 s la base conserva il campione delle 130 s, la variante ne acquisisce uno nuovo. I dischi tornano in standby a 3434 s senza nuove letture SMART né ulteriori incrementi dei risvegli. Le ricevute sono correnti dopo le chiamate. Una replica finale è stata ripetuta per un errore di pulizia del lanciatore sul PC dopo l'export.
+
+La [curva della ventola in BusyBox ARM](evidence/eth06/wake-v1/fan.json) richiede subito full se legge la coppia termica indisponibile. Il ritorno a dati validi rispetta i 60 s di isteresi. SoC, PIC e temperature sono simulati. Mancano misure di comando o regime sul NAS. Nel [modello di sensibilità](evidence/eth06/wake-v1/output.json) le 12 coppie dirette coincidono. Delle 18 con stato incerto, 8 richiedevano già SMART e 10 lo anticipano. Questa distribuzione deriva dalle ipotesi della griglia.
+
+[Riproduzione](https://github.com/LoreXaI/Revival-OS/blob/experimental/kirkwood-sim/tools/kirkwood-sim/qk01/eth06/observer/sata/WAKE.md) · [Manifesto](evidence/eth06/wake-v1/manifest.json) · [Impronte](evidence/eth06/wake-v1/SHA256SUMS.txt)
+
+#### Guardiano C su H3 e finestra sotto carico
+
+La [prova senza GET](evidence/eth06/wake-v1/custody.json) ha raccolto 3 campioni di salute e 8 IRQ, inclusi i due finali. Intervalli massimi di 4,008 e 1,553 s entro i limiti di 9 e 3 s. Chiusura e pulizia verificate.
+
+**Il [GET S1 da 49 MiB in RAM](evidence/eth06/wake-v1/ram-stop.json) resta escluso.** Il client è entrato nel controllo finale dopo la verifica di dimensione e digest. Il payload temporaneo non è disponibile per un secondo calcolo. Con gli stessi tre processi e nessuna connessione dati residua, i due censimenti riportano entrambi 68 descrittori a fronte dei 66 iniziali. La scadenza complessiva di 25 s è intervenuta durante la verifica di rilascio, senza copertura finale. Il nome del canale IRQ sul quale è emerso l'arresto non dimostra un superamento di soglia IRQ. Ripristino riuscito. Nessun punteggio, calibrazione o ripetizione.
+
 ### Previsioni combinate SYS-01 ed ETH-06
 
 **Il guardiano del banco è la prima variabile da qualificare.** Cambiare solo il guardiano dà il maggiore incremento previsto fra le quattro opzioni. Dopo la sua sostituzione, il confronto applicativo più utile è S1 stock contro direct. Occorre prima un riferimento abbastanza stabile da distinguere guadagni dell'ordine dell'1–2%. L'ipotesi sui costi del guardiano C deve ancora superare il confronto fisico.

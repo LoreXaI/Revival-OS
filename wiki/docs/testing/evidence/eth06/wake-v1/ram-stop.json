@@ -1,0 +1,79 @@
+{
+  "baseline_fd_count": 66,
+  "custody_start_rel_ns": 1086929887,
+  "final_remote_samples": false,
+  "fit_allowed": false,
+  "idle_fd_counts": [
+    68,
+    68
+  ],
+  "manifest_counts": {
+    "no_get": 23,
+    "ram": 29,
+    "ram_guard": 26
+  },
+  "overall_deadline_rel_ns": 25000000000,
+  "postflight_and_cleanup": true,
+  "read_sizes_B": [
+    8388608,
+    8388608,
+    8388608,
+    8388608,
+    8388608,
+    8388608,
+    1048576
+  ],
+  "recv_order": [
+    2,
+    1,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "rpc_rel_ns": [
+    {
+      "begin_ns": 1087055378,
+      "end_ns": 4474501785,
+      "stage": "baseline"
+    },
+    {
+      "begin_ns": 5522804095,
+      "end_ns": 7857751149,
+      "stage": "active"
+    },
+    {
+      "begin_ns": 15551297326,
+      "end_ns": 18778897024,
+      "stage": "after-get"
+    },
+    {
+      "begin_ns": 19340443854,
+      "end_ns": 22674437556,
+      "stage": "idle"
+    },
+    {
+      "begin_ns": 23174717661,
+      "end_ns": 25759995140,
+      "stage": "idle"
+    }
+  ],
+  "scope": "interrupted diagnostic, no score or fit",
+  "sink_bytes": 51380224,
+  "tcp_bracket_deltas": {
+    "nas": {
+      "bytes_acked": 51382535,
+      "bytes_retrans": 260640,
+      "dsack_dups": 0,
+      "total_retrans": 180,
+      "total_rto": 0
+    },
+    "pc": {
+      "bytes_received": 51382715,
+      "rcv_ooopack": 1070
+    }
+  },
+  "wire_begin_rel_ns": 11301192179,
+  "wire_end_rel_ns": 15517053614
+}

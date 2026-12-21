@@ -1,0 +1,38 @@
+{
+  "attachments": {
+    "chronology.tsv": "5fd904c1bcc60ba5a148105fe8dc9d2573bd25d880165917a01a9e683e7cb543",
+    "comparison.json": "e5ca03549220413044d5c4231ec6974820ed1f46bc83538caa32560ba8417202",
+    "custody.json": "14fa1cf42f0d8e9d9ca5391704ca40fdb9512f414d48eb055e943a9f129b5291",
+    "fan.json": "1642f049ebc225b4b556af6d2aaa585c139be01926efdd63f39a2fc07703583f",
+    "link.json": "3905ae51d4815b6f0ef6bf087e0c10adbaa84cc3061db6096b8cd332cf2b1a3b",
+    "output.json": "26dc51d78fb53448366444f32f6a78165ad333e4b3ec5d1c9ded251b792e0324",
+    "ram-stop.json": "404c026291bbb23d673ed133fdf633b778b918ad7623321d190ffbe49be446b2",
+    "snapshots.json": "088f4c6ff2ba68e17a1ff1bc87db866c53afc26f973c0c581323394466c41639",
+    "timing.json": "11cbc5d159e39454da2dc4a1f60ea6afde5f7835689f435f017e8457ce2a408d",
+    "wake-result.json": "d69a235f4c3c3f08eda9bb1382d6ace6083923514560e6f768da6d44dd6c44d5"
+  },
+  "reproduce": [
+    "tools/kirkwood-sim/qk01/eth06/observer/sata/WAKE.md"
+  ],
+  "scope": "Single passive observation during the two authorized metadata reads. Guest and scenario replay only for the change. Load aborted, no score or fit.",
+  "sources": {
+    "base": "e7fc907e0dbbcfcca27256e5a6f19b7016e2a3ad",
+    "custody": "23a497e8802118c35d65d61c6fdd5e66609f4fffbb49fdf88d49157802508855",
+    "guest_sha256sums": "41aa34d62bacba8161fd0b1055274feb036bb45d28340b9e27913ed2adfcc673",
+    "observer": "45f4a41d0b67616ef62829283821d8e38cc8967cb747fde25bf4d51ebd1bbe91",
+    "protocol": "eb627657af3b2c471ef84e02d67e2d96fb720afa7503923937657a906114ae65",
+    "ram": "0c0d03375db0a8d98d6ad9eda4d5e9adc1fb94030fc5789485c888a40746b981",
+    "ram_guard": "6590f1f6c88131734b5c3bd24118feafa2fbd040d830ad403b94e0a5bc9ab36a",
+    "replay": {
+      "test_unknown.py": "7e9f238cccb05af5ea30ea09b885fa2d4d80971df7d40fe3c1e3e7741770d29f",
+      "test_wake.py": "4184d0cfad2f209df437638ec37639a75b99143f47f70021728f0c1ce4dbd0e4",
+      "unknown.py": "f0b84d8581b62b7d8187a2c25a47d837aba6f4f568427cdb78a8f1f2086266fd",
+      "wake-qk/fan.py": "bf02c2d6fcc8b5ca99a41ec9137fcd5ff510c9b7be5f0b8d18c52374f9c263ea",
+      "wake.py": "a920fe2c0e5410d55ef64f25ee476107dcb3125c54a7a780fb004048c1f306b0"
+    },
+    "test": "ad9b35ca15aa83a06bddc760051f25710c950b8d",
+    "timing_review": "c396fc2f75b2a914b264b8704f070d5d941a61b333976ff47d7d2b27d7f8989e"
+  },
+  "topic": "eth06",
+  "version": "wake-v1"
+}
