@@ -1,0 +1,31 @@
+{
+  "adapter_probe_rc": [
+    0,
+    75,
+    0,
+    1
+  ],
+  "after": {
+    "episode": false,
+    "pending": true,
+    "published_shutdown": false,
+    "rc": 1,
+    "recovery": "drain-rejected-policy"
+  },
+  "before": {
+    "episode": true,
+    "pending": false,
+    "published_shutdown": true,
+    "rc": 0,
+    "recovery": "authorize-refused"
+  },
+  "competing_lock": [
+    "before 75",
+    "after 75",
+    "released 0",
+    "before 75",
+    "after 75",
+    "released 0"
+  ],
+  "validation": "BusyBox ARM926 user, host kernel, evaluator apply replaced"
+}

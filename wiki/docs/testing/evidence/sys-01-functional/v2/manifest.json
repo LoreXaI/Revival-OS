@@ -1,0 +1,24 @@
+{
+  "attachments": {
+    "firmware.json": "ca0450c3db700fa10c1a6a503d785e74a82d44b489b92b984b385225eec4b325",
+    "guest-1.json": "5d11d66b5b5bbc8b20b1c138550d3a0c38df46e51e3a4557c1de3d9818a461ca",
+    "guest-2.json": "11122643393ff48b793f272e0c3e471f759ff61443ef8e5f745a86036a7856c4",
+    "handoff.json": "e77175ba22d6438c87c2f7e687ddbba88d21be48ff048946fe12c95ae9c9eeb2",
+    "sampler.json": "1f358d613249dfd0c29d820b620713bc105f6970efe2d142d8f01a5ac4a7e694"
+  },
+  "reproduce": [
+    "From buildroot/full-system/storage-protection follow QUALIFICATION.md with the dynamic production evaluator for QK.",
+    "python3 -B test-generation-qk.py ../../../wiki/docs/testing/evidence/sys-01-functional/v2/guest-*.json",
+    "Use the synthetic sampler test and compare decoded JSON with sampler.json. Full guest and update replay require the archived images."
+  ],
+  "scope": "Offline ARM926 and host. No physical deployment. The guest temperature sequence is synthetic. The sampler uses a separate synthetic timeline.",
+  "sources": {
+    "A1": "164f49f7b8c6339df8ff851b24affff33f2edbb1058f53f27eaae3877c7f028e",
+    "before": "55852628240498bb089bc457690c47de76a49423",
+    "build": "e08fad155df79cfed2047ac12942c120c614b9e2",
+    "policy_probe": "72b67ce106e1de78a04eb161a196a2d2280b2a7d8057b086461ba25353cb7fc8",
+    "sampler_test": "2f0aab1994e03d22147c7a5a628946445fedac3e5490330d1d8645f39eb82fbb"
+  },
+  "topic": "sys-01-functional",
+  "version": "v2"
+}
