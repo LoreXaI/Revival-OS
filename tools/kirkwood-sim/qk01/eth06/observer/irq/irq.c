@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 /* ETH-06 IRQ sampler for the single-CPU eth0 profile.
  * The unchanged host monitor owns pacing, baselines, limits and cancellation.
  * Link with -DIRQ_EMBED to call guard_irq(argc-1, argv+1) from a dispatcher. */
@@ -12,7 +13,10 @@
 
 #ifdef IRQ_FIXTURE
 #define PROC "proc"
-#define SELF 407L
+#ifndef IRQ_FIXTURE_PID
+#define IRQ_FIXTURE_PID 407L
+#endif
+#define SELF ((long)IRQ_FIXTURE_PID)
 #else
 #define PROC "/proc"
 #define SELF ((long)getpid())
@@ -50,13 +54,19 @@ static char *word(char **text)
     return *token ? token : NULL;
 }
 
+static bool single(FILE *f, char *buf, int size)
+{
+    char tail[2];
+    bool ok = line(f, buf, size) == 1 && line(f, tail, sizeof(tail)) == 0;
+    return !fclose(f) && ok;
+}
+
 static bool anchor(uint64_t *start)
 {
     FILE *f = fopen(PROC "/self/stat", "r");
     if (!f) return false;
     char buf[2048], *p = buf;
-    bool ok = line(f, buf, sizeof(buf)) == 1;
-    if (fclose(f) || !ok) return false;
+    if (!single(f, buf, sizeof(buf))) return false;
     uint64_t pid;
     if (!decimal(word(&p), &pid) || pid <= 1 || pid > 999999999 || pid != (uint64_t)SELF)
         return false;
@@ -68,16 +78,20 @@ static bool anchor(uint64_t *start)
     return decimal(word(&p), start) && *start && *start < UINT64_C(10000000000000000000);
 }
 
+static bool centiseconds(const char *s)
+{
+    if (!s) return false;
+    size_t i = strspn(s, "0123456789");
+    return i && i <= 18 && s[i] == '.' && strspn(s+i+1, "0123456789") == 2 && !s[i+3];
+}
+
 static bool uptime(char buf[128])
 {
     FILE *f = fopen(PROC "/uptime", "r");
-    if (!f) return false;
-    bool ok = line(f, buf, 128) == 1;
-    if (fclose(f) || !ok) return false;
+    if (!f || !single(f, buf, 128)) return false;
     char *p = buf;
-    if (word(&p) != buf) return false;
-    size_t i = strspn(buf, "0123456789");
-    return i && i <= 18 && buf[i] == '.' && strspn(buf+i+1, "0123456789") == 2 && !buf[i+3];
+    return word(&p) == buf && centiseconds(buf) &&
+        centiseconds(word(&p)) && !word(&p);
 }
 
 static bool interrupts(const char *vector, uint64_t *count)
@@ -95,8 +109,7 @@ static bool interrupts(const char *vector, uint64_t *count)
         if (!id || strcmp(id, vector)) continue;
         char *number = word(&p), *last = NULL, *field;
         while ((field = word(&p))) last = field;
-        if (!last || strcmp(last, "eth0")) continue;
-        if (found || !decimal(number, count)) goto fail;
+        if (found || !last || strcmp(last, "eth0") || !decimal(number, count)) goto fail;
         found = true;
     }
     return !fclose(f) && rc == 0 && found;
@@ -139,20 +152,21 @@ int guard_irq(int argc, char **argv)
     char seq[32], id[12], path[80];
     snprintf(id, sizeof(id), "%s:", argv[1]);
     snprintf(path, sizeof(path), PROC "/irq/%s/spurious", argv[1]);
-    bool first = true;
+    uint64_t previous = 0;
     int rc;
     while ((rc = line(stdin, seq, sizeof(seq))) == 1) {
         uint64_t n, irq = 0, v[3];
         char up[128];
-        if (!decimal(seq, &n) || strlen(seq) > 20) return 2;
+        if (seq[0] == '0' || strlen(seq) > 20 || !decimal(seq, &n) ||
+            previous == UINT64_MAX || n != previous + 1) return 2;
+        previous = n;
         const char *failed = !uptime(up) ? "uptime" :
             !interrupts(id, &irq) ? "interrupts" : !spurious(path, v) ? "spurious" : NULL;
-        if (first && printf("a=%ld,%" PRIu64 " ", SELF, start) < 0) return 1;
-        first = false;
+        if (n == 1 && printf("a=%ld,%" PRIu64 " ", SELF, start) < 0) return 1;
         int written = failed ? printf("%s fail=%s,1\n", seq, failed) :
             printf("%s %s obs=%s,%" PRIu64 ",%" PRIu64 ",%" PRIu64 ",%" PRIu64 "\n",
                    seq, argv[2], up, irq, v[0], v[1], v[2]);
-        if (written < 0 || fflush(stdout) || failed) return 1;
+        if (written < 0 || fflush(stdout) || ferror(stdout) || failed) return 1;
     }
     return rc == 0 ? 0 : 2;
 }

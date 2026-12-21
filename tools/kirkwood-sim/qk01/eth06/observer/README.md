@@ -39,7 +39,7 @@ Fonti e script in [storia Ethernet](history/README.md), [RC-INT e XOR](history/x
 
 `guest_probe.py` usa il guest QK-01 ARM926 con rete utente ristretta a loopback, root verificata e scritture transitorie. Una piccola immagine aggiuntiva porta smbd S1, tx.so e gli eseguibili delle prove. I digest S1 e GnuTLS sono controllati. Il kernel virtuale ha 8139cp e manca il provider AES Marvell. La cifratura SMB 3.1.1 avviene nel percorso software. Non si trasferiscono al Kirkwood tempi, coefficienti o rapporti QEMU.
 
-Nel guest si confrontano tre **frammenti** sullo stesso input statico. La shell esegue undici letture, una ricerca di socket su 16 link e un controllo con awk. Un processo C persistente legge gli stessi dati e decide in locale. Il terzo trasmette i campi al PC, che li confronta. Tutti e tre rifiutano una discordanza prima del GET. La seriale è unica. Mancano le due sessioni SSH, l'intera identità dei servizi e il controllo dinamico di dischi e sensori. Per la guardia completa servono anche le verifiche di [salute](health/README.md), [descrittori](fd/README.md), IRQ, [tempi di attesa](account/README.md) e [indipendenza dei due canali](protocol/README.md).
+Nella prima prova in guest si confrontano tre **frammenti** sullo stesso input statico. La shell esegue undici letture, una ricerca di socket su 16 link e un controllo con awk. Un processo C persistente legge gli stessi dati e decide in locale. Il terzo trasmette i campi al PC, che li confronta. Tutti e tre rifiutano una discordanza prima del GET. La seriale è unica. Mancano le due sessioni SSH, l'intera identità dei servizi e il controllo dinamico di dischi e sensori. Per la guardia completa servono anche le verifiche di [salute](health/README.md), [descrittori](fd/README.md), IRQ, [tempi di attesa](account/README.md) e [indipendenza dei due canali](protocol/README.md).
 
 I tempi delle READ sono monotoni sul PC dall'invio al thread client fino al ritorno di ciascuna lettura verificata dal protocollo. Le richieste del guest sono seriali. Non equiparare le consegne alla pipeline di MEM-03. Un filtro separato controlla il contenuto e la protezione di ogni risposta. Le prove dalla 05 alla 08 ammettono solo una risposta dati cifrata di lunghezza attesa, preceduta al massimo da un messaggio cifrato di 125 B. La sola lunghezza non ne identifica lo stato. I tentativi non vengono aggregati fra loro.
 
@@ -85,6 +85,10 @@ Per una nuova replica guest con le variabili LAB, P1 e CC del laboratorio, usare
 "$PY" -B eth06/observer/guest_probe.py "$T/guard" 8388608
 "$PY" -B eth06/observer/phase_guest.py "$T/phase"
 ```
+
+## Lettori persistenti e confronto con la shell rivista
+
+La [qualifica offline](protocol/README.md) aggiunge un lettore salute con verifica dei due listener, il canale IRQ e test con il supervisore originale. Le nuove regole di arresto sono separate dal modello e dai replay precedenti. Il riferimento aggiornato richiede una nuova stima prima di inferenze quantitative sul confronto fisico.
 
 ## Decisione sul banco
 

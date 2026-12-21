@@ -1,4 +1,38 @@
-# F0 · confronto proposto per i due controlli persistenti
+# Due processi persistenti per F0
+
+Un eseguibile seleziona un solo ruolo all'avvio. Il processo [salute](../health/README.md) verifica il profilo attivo H3/S1, comprese le [firme dei listener](../listener/README.md) e i [descrittori](../fd/README.md). Il processo [IRQ](../irq/README.md) risponde a richieste indipendenti. Il PC conserva il controllo di sequenza, identità, disponibilità e arresto con il decoder storico. Nessun servizio residente nel firmware. Soltanto la versione compilata per dati sintetici è stata eseguita.
+
+## Cosa passa in laboratorio
+
+* La shell v3 e il lettore C verificano la lista canonica dei descrittori prima di leggere i link. L'ordine di visita è lessicografico. Entrambi si fermano se un link visitato è illeggibile e confermano due volte il positivo. Il riferimento storico resta identificato dal proprio commit.
+* Una prova con pubblicazione vecchia di 331 s e attributi validi ha distinto la sola verifica dell'età degli attributi dalla verifica completa. Il riferimento attivo di questa prova controlla anche la pubblicazione, come all'ammissione. Si accettano 330 s inclusi e attributi fino a 1799 s, mai successivi alla pubblicazione. Il file active.awk opera soltanto sull'albero sintetico.
+* In common.py la shell usa il corpo storico di prova con il listener v3 e il filtro attivo. I percorsi di dati sono locali. I due FD usati per mantenere l'identità di directory sono esposti tramite procfs. La funzione termica e l'elenco dei processi della shell sono simulati. I 28 casi comuni su host e ARM926 concordano come decisioni e byte emessi. Le prove specifiche per stadio esercitano ulteriori errori, inclusi quelli di input che il C tratta più severamente.
+* channels.py esercita il supervisore e il decoder originali su due pipe. Il ritardo salute di 2,4 s ammette almeno due risposte IRQ nel frattempo. Su entrambi i canali uscita anticipata, errore di sequenza o silenzio interrompono il controllo. Richieste ogni 4/1 s, silenzio massimo 9/3 s, avvio 10/8 s per salute/IRQ. Il limite di 5.500 IRQ/s è invariato.
+* dual_test.py collega i due lettori reali su input sintetici con clock del PC. Misura il comportamento dei canali in parallelo e l'arresto alla scomparsa di carrier, tabella IRQ o concordanza di identità. Il lavoro fisso separato usa 12 richieste salute e 48 IRQ senza attese artificiali. Solo sul processo host la traccia esclude fork, vfork, clone e clone3. I numeri di richieste non sono una durata misurata.
+* Restano da qualificare la forma dei dati H3 sotto carico, eventuali arresti conservativi, la chiusura del trasporto, il costo di avvio, il carico per campione e la copertura di coda. QEMU user usa ABI e librerie ARM con kernel host. Non trasferire al NAS tempi o consumi. Nessun confronto fisico fra osservatori è autorizzato dai risultati locali.
+
+## Riproduzione
+
+Linux, Python con asserzioni attive, compilatore C11, header Nettle e libreria corrispondente, BusyBox e strace. Dalla cartella protocol, scegliere una directory temporanea vuota T con percorso assoluto. GUARD e QUIET sono le copie dei due sorgenti storici del laboratorio con impronte fissate in channels.py. Per la sola verifica dei singoli stadi consultare le rispettive cartelle.
+
+~~~sh
+set -eu
+sh build.sh fixture "$T/fixture"
+python3 -B channels.py "$GUARD" "$QUIET" | cmp - channels.json
+python3 -B dual_test.py "$GUARD" "$QUIET" --trace "$T/fixture"
+python3 -B common.py "$GUARD" "$QUIET" busybox ash -- "$T/fixture" | cmp - common.json
+~~~
+
+Per ARM impostare CC, CPPFLAGS, LDFLAGS e NETTLE_LIB per la toolchain e la p1. Il runtime estratto deve contenere il loader, libc, Nettle, BusyBox e le dipendenze della p1 verificata. Usare QEMU user con CPU arm926 e radice P. Le applet supplementari invocate dalla shell vengono eseguite con la stessa BusyBox ARM.
+
+~~~sh
+set -eu
+sh build.sh fixture "$T/fixture.arm"
+python3 -B dual_test.py "$GUARD" "$QUIET" "$QEMU" -cpu arm926 -L "$P" "$T/fixture.arm"
+python3 -B common.py "$GUARD" "$QUIET" "$QEMU" -cpu arm926 -L "$P" "$P/bin/busybox" ash -- "$QEMU" -cpu arm926 -L "$P" "$T/fixture.arm" | cmp - common.json
+~~~
+
+## F0 · confronto proposto per i due controlli persistenti
 
 Proposta offline. Il confronto shell cat → read resta autonomo e invariato. Usare sessioni nuove. Distinguere il costo diretto del controllo dalla CPU globale risparmiata per GET.
 

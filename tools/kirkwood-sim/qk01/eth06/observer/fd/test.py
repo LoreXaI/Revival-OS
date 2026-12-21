@@ -1,5 +1,6 @@
 """One host compiler, generated fixture only. No service, procfs or network."""
 import os
+import sys
 from pathlib import Path
 import subprocess as sp
 from tempfile import TemporaryDirectory
@@ -36,6 +37,7 @@ def case(label, accepted, links=('socket:[90]',), *, fault='none', limit=64,
                 p.touch()
             else:
                 p.symlink_to(link)
+        if mode=='overflow': (fd/'1').rename(fd/'2147483648')
         if mode=='badname': (fd/'0').rename(fd/'000')
         if mode=='missing': fd.rename(pid/'away')
         if mode=='symlink':
@@ -47,21 +49,16 @@ def case(label, accepted, links=('socket:[90]',), *, fault='none', limit=64,
             (root/'newpid').mkdir()
             (root/'newpid/stat').write_bytes(stat())
         s=list(map(int,sp.check_output(['sh','-c',SHELL],cwd=path).split()))
-        c=list(map(int,sp.check_output([exe,fault,str(limit)],cwd=path).split()))
+        c=list(map(int,sp.check_output([*sys.argv[1:],exe,fault,str(limit)],cwd=path).split()))
         assert s[0]==shell and c[0]==accepted,(label,s,c)
         if expect is not None: assert c[1:]==expect,(label,c)
         if accepted: assert c[1]==2 and c[4]==1 and c[3]==c[2]+1
         total+=1
-        if label == 'mixed':
-            # readdir and shell glob may legitimately differ in order.
-            assert s[1] == 4 and 1 <= c[2] <= 4
-            print(label,*s,c[0],c[1],'1..4','2..5',c[4])
-        else:
-            print(label,*s,*c)
+        print(label,*s,*c)
 
 with TemporaryDirectory(dir=HERE) as tmp:
     exe=Path(tmp)/'fixture-test'
-    sp.run(['cc','-std=c11','-O1','-Wall','-Wextra','-Werror','-pedantic',
+    sp.run([os.environ.get('CC','cc'),*(['-static'] if sys.argv[1:] else []),'-std=c11','-O1','-Wall','-Wextra','-Werror','-pedantic',
             'listener_fd.c','fixture.c','-Wl,--wrap=readlinkat','-o',exe],
            cwd=HERE,env={**os.environ,'TMPDIR':tmp},check=True)
     total=0
@@ -89,7 +86,15 @@ with TemporaryDirectory(dir=HERE) as tmp:
     case('blocked-then-present',0,['socket:[90]']*2,fault='first',expect=[1,1,1,0])
     case('budget-zero',0,limit=0,expect=[0,0,0,0])
     case('budget-oversize',0,limit=1025,expect=[0,0,0,0])
-    case('budget-hit',0,['pipe:[45]']*12,limit=5,shell=0,expect=[1,5,5,0])
+    case('budget-hit',0,['pipe:[45]']*12,limit=5,shell=0,expect=[1,0,0,0])
     case('full-scan',0,['pipe:[45]']*32,shell=0,expect=[1,32,32,0])
-    case('early-stop',1,['socket:[90]']*12,limit=1,expect=[2,1,2,1])
+    case('early-but-over-limit',0,['socket:[90]']*12,limit=1,expect=[1,0,0,0])
+    case('overflow-after-match',0,['socket:[90]']*2,mode='overflow',expect=[1,0,0,0])
+    case('full-budget',1,['socket:[90]']*1024,limit=1024,expect=[2,1,2,1])
+    case('over-hard-limit',0,['socket:[90]']*1025,limit=1024,expect=[1,0,0,0])
+    for good,bad,rc in [(2,10,0),(10,2,1)]:
+        links=['pipe:[1]']*11
+        links[good]='socket:[90]'
+        links[bad]=None
+        case('lexical-'+str(good),rc,links,expect=[1+rc,3,3+rc,rc])
     print('passed',total)

@@ -43,6 +43,16 @@ int main(void)
         {B("in_sync\n"),B("in_sync\n")},ABSENT,ABSENT,ABSENT,ABSENT};
     unsigned a[2];
     TEST(health_member_check(&h,a)==REQUIRE_IDENTITY && a[0]==1799 && a[1]==0);
+    /* Bound the publication itself as well as each attribute. */
+    struct health_members edge=h;
+    edge.publication=B("1670\n32 sdb spinning 1670 40 passed good - -\n" GOOD);
+    TEST(health_member_check(&edge,a)==REQUIRE_IDENTITY);
+    BAD(publication,B("1669\n32 sdb spinning 1669 40 passed good - -\n" GOOD));
+    BAD(publication,B("2001\n" OTHER GOOD));
+    BAD(publication,B("1999\n" OTHER GOOD));
+    edge.diskseq[0]=B("0\n");
+    edge.publication=PUB("0 sda spinning 201 37 passed good - -\n");
+    TEST(health_member_check(&edge,a)==HALT);
     BAD(diskseq[1],B("21\n")); BAD(diskseq[0],B("23\n")); BAD(publication,PUB(GOOD GOOD));
     BAD(publication,PUB("21 sda spinning 200 37 passed good - -\n"));
     BAD(publication,PUB("21 sda spinning 2001 37 passed good - -\n"));

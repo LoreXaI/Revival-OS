@@ -80,6 +80,58 @@ static int match(int dir, const char *entry, const char *target,
     return (size_t)n == strlen(target) && !memcmp(buf, target, (size_t)n);
 }
 
+/* Collect the complete glob before reading any link.  A different readdir
+ * order must not hide a failure visited by the reference LC_ALL=C shell.
+ * Fixed storage, bounded insertion sort, no allocations per entry. */
+static int inspect(DIR *stream, const char *target, unsigned limit,
+                   struct listener_fd_counts *count)
+{
+    char names[LISTENER_FD_LIMIT][11];
+    unsigned used = 0, dots = 0;
+    for (;;) {
+        errno = 0;
+        const struct dirent *entry = readdir(stream);
+        if (!entry) {
+            if (errno)
+                return -1;
+            break;
+        }
+        const char *name = entry->d_name;
+        if (!strcmp(name, ".") || !strcmp(name, "..")) {
+            if (++dots > 2)
+                return -1;
+            continue;
+        }
+        uint64_t fd;
+        size_t n = strlen(name);
+        if (used == limit || n >= sizeof(names[0]) ||
+            decimal(name, n, &fd) || fd > INT32_MAX)
+            return -1;
+        unsigned at = used;
+        while (at && strcmp(name, names[at-1]) < 0)
+            --at;
+        if (at && !strcmp(name, names[at-1]))
+            return -1;
+        if (at != used)
+            memmove(names[at+1], names[at], (used-at) * sizeof(names[0]));
+        memcpy(names[at], name, n + 1);
+        ++used;
+    }
+    for (unsigned i = 0; i < used; ++i) {
+        ++count->examined;
+        int found = match(dirfd(stream), names[i], target, count);
+        if (found < 0)
+            return -1;
+        if (!found)
+            continue;
+        if (match(dirfd(stream), names[i], target, count) != 1)
+            return -1;
+        count->confirmed = 1;
+        return 0;
+    }
+    return -1;
+}
+
 static int scan(int dir, const char *target, unsigned limit,
                 struct listener_fd_counts *count)
 {
@@ -91,31 +143,7 @@ static int scan(int dir, const char *target, unsigned limit,
         close(links);
         return -1;
     }
-    int rc = -1;
-    for (unsigned i = 0; i < limit + 2; ++i) {
-        /* EOF, error or budget exhausted all mean no proof. */
-        const struct dirent *entry = readdir(stream);
-        if (!entry)
-            break;
-        const char *name = entry->d_name;
-        if (!strcmp(name, ".") || !strcmp(name, ".."))
-            continue;
-        uint64_t fd;
-        if (count->examined == limit || decimal(name, strlen(name), &fd) ||
-            fd > INT32_MAX)
-            break;
-        ++count->examined;
-        int found = match(dirfd(stream), name, target, count);
-        if (found < 0)
-            break;
-        if (!found)
-            continue;
-        if (match(dirfd(stream), name, target, count) == 1) {
-            count->confirmed = 1;
-            rc = 0;
-        }
-        break;
-    }
+    int rc = inspect(stream, target, limit, count);
     return closedir(stream) ? -1 : rc;
 }
 

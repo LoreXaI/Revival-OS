@@ -1,7 +1,7 @@
 case shell shell_calls C stat_reads examined link_reads confirmed
 match 1 1 1 2 1 2 1
 long-comm 1 1 1 2 1 2 1
-mixed 1 4 1 2 1..4 2..5 1
+mixed 1 4 1 2 4 5 1
 empty 0 1 0 1 0 0 0
 other-inode 0 1 0 1 1 1 0
 garbage-tail 0 1 0 1 1 1 0
@@ -29,7 +29,12 @@ start 1 1 0 2 1 2 1
 blocked-then-present 1 1 0 1 1 1 0
 budget-zero 1 1 0 0 0 0 0
 budget-oversize 1 1 0 0 0 0 0
-budget-hit 0 12 0 1 5 5 0
+budget-hit 0 12 0 1 0 0 0
 full-scan 0 32 0 1 32 32 0
-early-stop 1 1 1 2 1 2 1
-passed 33
+early-but-over-limit 1 1 0 1 0 0 0
+overflow-after-match 1 1 0 1 0 0 0
+full-budget 1 1 1 2 1 2 1
+over-hard-limit 1 1 0 1 0 0 0
+lexical-2 1 4 0 1 3 3 0
+lexical-10 1 3 1 2 3 4 1
+passed 38

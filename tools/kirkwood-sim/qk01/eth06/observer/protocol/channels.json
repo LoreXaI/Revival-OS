@@ -1,0 +1,30 @@
+{
+  "fit_allowed": false,
+  "outcomes": {
+    "health_eof": "ssh-eof",
+    "health_lag": "irq_continued",
+    "health_sequence": "malformed-heartbeat",
+    "health_silent": "heartbeat-expired",
+    "irq_eof": "ssh-eof",
+    "irq_sequence": "malformed-heartbeat",
+    "irq_silent": "heartbeat-expired"
+  },
+  "physical": false,
+  "schema": "eth06-two-pipes-v1",
+  "sources": [
+    "9cc02c5bc0c6ea14bcc00c8c8e5138145b23cef09dea207d0185e67078460996",
+    "8d8d622eb4817c6225cfb1554335d76804c3d0a7d3f78743ae3e9b45262309ed"
+  ],
+  "timing_s": {
+    "health": [
+      4,
+      9,
+      10
+    ],
+    "irq": [
+      1,
+      3,
+      8
+    ]
+  }
+}

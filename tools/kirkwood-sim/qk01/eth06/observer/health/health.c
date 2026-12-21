@@ -110,7 +110,7 @@ enum partial health_md_check(const struct health_md *m)
 
 enum partial health_member_check(const struct health_members *m,unsigned ages[2])
 {
-    uint64_t now,id[2],stamp;
+    uint64_t now,id[2],stamp,published;
     unsigned seen=0,a[2]={0};
     if(!ages || !m || !uptime(m->uptime,&now) || !complete(m->publication)) return HALT;
     for(int i=0;i<2;++i){
@@ -119,9 +119,10 @@ enum partial health_member_check(const struct health_members *m,unsigned ages[2]
         --seq.n;
         if(!decimal(seq,&id[i]) || !id[i]) return HALT;
     }
-    if(id[0]==id[1]) return HALT;
+    if(!id[0] || !id[1] || id[0]==id[1]) return HALT;
     struct bytes pub=m->publication;
-    if(!decimal(take(&pub,'\n'),&stamp)) return HALT;
+    if(!decimal(take(&pub,'\n'),&published) ||
+       published>now || now-published>330) return HALT;
     while(pub.n){
         struct bytes v[9];
         uint64_t key;
@@ -129,7 +130,7 @@ enum partial health_member_check(const struct health_members *m,unsigned ages[2]
         if(key!=id[0] && key!=id[1]) continue;
         int i=key==id[1];
         if((seen & (1u<<i)) || !eq(v[2],"spinning") || !eq(v[5],"passed") || !eq(v[6],"good") ||
-            !decimal(v[3],&stamp) || stamp>now || now-stamp>=1800) return HALT;
+            !decimal(v[3],&stamp) || stamp>published || now-stamp>=1800) return HALT;
         a[i]=(unsigned)(now-stamp);
         seen|=1u<<i;
     }
