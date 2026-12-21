@@ -1,0 +1,16 @@
+{
+  "authorization": false,
+  "baseline_sha256": "16f8a0d1b834a9580fea739967f733e7b1b321cde80cc6513ceabe2cc8a110d4",
+  "decision": "Require six valid geometry exposures. At least two of the three adjacent pairs must have positive count in both arms. Every positive row, even unpaired, must match the same model exactly. Require exact B minus A in all informative pairs. Else mixed or insufficient. No replacement.",
+  "fit_allowed": false,
+  "forecast_sha256": "f6d975c59234139b891c7306e9da40a3b8c56057839c97a38426ea98a404ba00",
+  "predictor_sha256": "45ac597c3c844966811a5208753e0bd032a33ffc396da32776e3b90901e887dd",
+  "primary": "TCP_INFO bytes_retrans / total_retrans per socket conditional on positive total_retrans. Exact integer cross-products, no rounding.",
+  "protocol": "RX split, one attempt per ID, F1 native fixed cadence and limits. Consume on start including aborted session. No retry. No fit.",
+  "reserved": true,
+  "secondary": [
+    "DSACK equality per socket, distinct from host-wide probes and total_rto",
+    "expected data_segs_out minus retrans 23552 reported separately"
+  ],
+  "session_id": "eth06-f5-rx-r2"
+}

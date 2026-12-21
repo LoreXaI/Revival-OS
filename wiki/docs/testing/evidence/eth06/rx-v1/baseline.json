@@ -1,0 +1,46 @@
+{
+  "attestation": "88bbe3dbf10ec7a057eeb9dfcd11253e4e9b1b7dfea8c57c5b5f23c05dc68cb9",
+  "fit_allowed": false,
+  "history_coverage_v9": "af70c4d6909bb08bddda6b4d751885f54e59619856a1d909f816e7fd4e132fc2",
+  "mandate_sha256": "27c301d20d3ae40682afefe712558cc827cced6fbf6da7aabd88398307fa4e94",
+  "passive": "3a3b92b44e9253fb5ad5dc1de5839d7f73bb7c8d7666f35e13331a16b8c0e522",
+  "physical_source": "dc10323db91f74748edb7784e5eeec8dced5c940",
+  "profile": {
+    "ge0": {
+      "coalesce_us": [
+        250,
+        0
+      ],
+      "duplex": "full",
+      "features": {
+        "generic-receive-offload": "on",
+        "generic-segmentation-offload": "on",
+        "rx-checksumming": "on",
+        "scatter-gather": "on",
+        "tx-checksum-ipv4": "on",
+        "tx-tcp-mangleid-segmentation": "off",
+        "tx-tcp-segmentation": "on"
+      },
+      "mtu": 1500,
+      "speed_mbit": 1000
+    },
+    "ge1": {
+      "carrier": "0",
+      "operstate": "down"
+    },
+    "kernel_notes_sha256": "9ce679ae4df0c0a17b2d8946589cc843e12a625c8c52ed77a16dbae2bb9fd7b7",
+    "p1_sha256": "6a9f0aadd4c1ed30c0a9de9a3bcce8a3084ac2e90ab296bca440abb377db8b1e",
+    "raid": "[UU] idle",
+    "selector_sha256": "27249e8c9369644cd7856a28e7f7fffe66b6e0da601c5662e8549a307f4676dd",
+    "smb_backend": "isolated GnuTLS (S1 TX eligible)",
+    "smb_mode": "read-write",
+    "smbd_sha256": "320d0384a177378d55b8ea92d7e2d2c347fcb43033153ddf467ae0119146c5c6"
+  },
+  "s1_check": "d0328db9da705779f1d33a1c5e84a2926a3628653be2bc768d653469e608f25a",
+  "source_refs": {
+    "candidate/1.91": "cf205050549800bd6593fad9b82eab1fc34fc8c7",
+    "experimental/kirkwood-sim": "a5c5803c73671ca4637f67810c4b4ed59ac74cbb",
+    "experimental/mv643xx-eth": "389ded37b221669903200be7f369efce8482325c",
+    "main": "6fdc09c06b732a261fc7050324d702f64ff1c979"
+  }
+}

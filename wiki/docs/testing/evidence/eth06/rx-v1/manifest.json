@@ -1,0 +1,25 @@
+{
+  "attachments": {
+    "baseline.json": "16f8a0d1b834a9580fea739967f733e7b1b321cde80cc6513ceabe2cc8a110d4",
+    "forecast.json": "f6d975c59234139b891c7306e9da40a3b8c56057839c97a38426ea98a404ba00",
+    "rx-r2-freeze.json": "1777361bbba785dc50438ffb6e8dd3174960f31aed9426d22b4ba9f1ce4d85c4",
+    "s1.json": "d0328db9da705779f1d33a1c5e84a2926a3628653be2bc768d653469e608f25a"
+  },
+  "fit_allowed": false,
+  "promotion": false,
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01",
+    "E=../../../wiki/docs/testing/evidence/eth06",
+    "python3 -B -m eth06.rx_plan | cmp - \"$E/rx-v1/forecast.json\"",
+    "python3 -B -m unittest test_eth06_rx",
+    "Compare S1 with git apply --no-index and reverse in a temporary directory, using the base blobs and patch order in s1.json. Physical identity requires the preserved boot proof and the same boot passive receipt."
+  ],
+  "sources": {
+    "branch": "experimental/kirkwood-sim",
+    "code": "716ab2e57a203e03b53b970f2dc2c44bba920aa2",
+    "freeze": "1777361bbba785dc50438ffb6e8dd3174960f31aed9426d22b4ba9f1ce4d85c4",
+    "split": "New reserve after account integration. Freeze digest recorded before acquisition. No authorization."
+  },
+  "topic": "eth06",
+  "version": "rx-v1"
+}

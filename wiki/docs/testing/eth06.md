@@ -1,8 +1,20 @@
 # ETH-06 · Quanto costa trasmettere sulla Gigabit?
 
-**Il confronto è aperto.** Il controllo Samba resta variabile anche senza ritrasmissioni. La configurazione di servizio rimane H3 con S1 sulla [candidata 1.91](https://github.com/LoreXaI/Revival-OS/commit/8caabe228351774008f58f93c66f67821f08e9f4). Per decidere su direct e socket serve un riferimento ripetibile. La sonda di laboratorio ETH-T0 resta separata.
+**Il confronto è aperto.** Il controllo Samba resta variabile anche senza ritrasmissioni. La configurazione di servizio rimane H3 con S1 sulla [candidata 1.91](https://github.com/LoreXaI/Revival-OS/commit/cf205050549800bd6593fad9b82eab1fc34fc8c7). Per decidere su direct e socket serve un riferimento ripetibile. La sonda di laboratorio ETH-T0 resta separata.
 
 [Copertura F0–F6](eth06-coverage.md) · [Collaudi](index.md) · [Decisioni MEM-03](mem03-close.md) · [Simulazione QK-01](qk01.md) · [Sorgenti e test](https://github.com/LoreXaI/Revival-OS/tree/9b50c0a15ddc0e67a9d353ff522a156cbd3ea410/tools/kirkwood-sim/qk01/eth06)
+
+## Ripresa dopo la qualifica Account
+
+Il riferimento della ripresa è la candidata `cf20505`. L'immagine installata proviene da `dc10323`. La verifica passiva ha ritrovato l'avvio già attestato nella qualifica, H3, Samba S1 e GE0 a 1 Gbit/s con MTU 1500 e coalescenza RX/TX 250/0 µs. GE1 era scollegata. È cambiato il selettore SMB. Il binario smbd è invariato. Le serie precedenti conservano la propria identità di origine.
+
+Sulla nuova base si applicano e si rimuovono direct, socket e la combinazione nell'ordine previsto. Il confronto riguarda i sorgenti. Per scegliere una variante occorrono sei coppie stock ripetibili, controllo della deriva, misure appaiate delle varianti singole e poi della combinazione.
+
+### Confronto tra protocolli
+
+Il [controllo offline F3](https://github.com/LoreXaI/Revival-OS/blob/cac3bb6fe04a0a9483a83418d11b72ea9cffe447/tools/kirkwood-sim/qk01/eth06/f3.py) riproduce il digest F1 e segnala le condizioni mancanti in una coppia di letture. Per ogni protocollo generare un oggetto distinto con i 512 blocchi da 64 KiB della prova TCP a 4 MiB/s. Verificare lunghezza e digest dei 32 MiB a entrambi gli estremi. Tenere fissi direzione, client, domanda e stato di residenza delle pagine. Escludere risposte dalla cache del client e compressione, verificare gli estremi dei contatori RAID e il ritiro di file e listener. Separare RAM, disco e profili di protezione. Il GET statico da USB rimane una prova funzionale.
+
+Per SMB usare un'area dedicata quando serve. Per HTTP, HTTPS e SFTP verificare prima la disponibilità di listener temporanei e percorsi separati. Su H3 il [gestore NFS](https://github.com/LoreXaI/Revival-OS/blob/cf205050549800bd6593fad9b82eab1fc34fc8c7/buildroot/full-system/revival-nfs-read-only#L139-L175) richiede un solo export del volume dati. Un secondo export anche in sola lettura e ristretto al client renderebbe incoerente lo stato del servizio. Verificare in guest il percorso NFS separato. Escludere i tempi del guest dal confronto fisico e lasciare intatti gli export ordinari.
 
 ## La dashboard spiega la pausa fra quarta e quinta consegna?
 
@@ -58,6 +70,14 @@ Questa singola finestra descrive la quiete sorvegliata con dischi attivi. Non co
 
 [bounds.json](evidence/eth06/quiet-v1/bounds.json) · [interrupted.json](evidence/eth06/quiet-v1/interrupted.json) · [quiet.json](evidence/eth06/quiet-v1/quiet.json) · [manifest.json](evidence/eth06/quiet-v1/manifest.json) · [SHA256SUMS.txt](evidence/eth06/quiet-v1/SHA256SUMS.txt)
 
+### Le attese di salute spiegano la CPU esterna?
+
+Nella coda di tre secondi della quiete 02 il processo di salute riceve 78 tick di figli raccolti. Nessuna sua richiesta è interamente interna e una attraversa l'apertura. La quota degli accrediti sul tempo NAS è 25,33–26,67%, la quota delle richieste pendenti sul tempo PC è 13,61–13,73%. I due clock restano separati. Il momento in cui il genitore raccoglie i figli può spostare l'accredito oltre un confine.
+
+Sulle quattro coppie di GET abbiamo provato un modello semplice. A parità di fondo nella coppia, la variazione della quota CPU fuori dal worker sarebbe proporzionale alla variazione della quota di tempo con richieste di salute pendenti. Anche raddoppiando il margine di troncatura dei tick, la prima coppia richiede un coefficiente almeno pari a 0,470 e la seconda al massimo 0,367. Il modello non spiega la serie. Rimangono da distinguere il costo dei processi brevi, gli effetti indiretti e la fase del campionamento. Non sottrarre la quiete ai GET.
+
+[SHA256SUMS.txt](evidence/eth06/guard-v1/SHA256SUMS.txt) · [audit.json](evidence/eth06/guard-v1/audit.json) · [manifest.json](evidence/eth06/guard-v1/manifest.json) · [quiet-tail.json](evidence/eth06/guard-v1/quiet-tail.json)
+
 ### HTTPS statico da USB
 
 Una sola lettura pubblica da p1 su GE0 ha restituito HTTP 200 e 98.912 B con digest esatto, TLS 1.3 e TLS_CHACHA20_POLY1305_SHA256. Identità del server verificata. Eseguibile, configurazione e file invariati. Zero incremento dei settori letti e scritti su MD e sui due membri fra gli estremi. La prova funzionale non misura il throughput né attesta tutta p1. Nessun login o caricamento. Le letture da RAM e RAID restano distinte.
@@ -105,6 +125,20 @@ Ryzen verso GE0, 32 MiB a 4 MiB/s. MSS 1.448 agli estremi. Tutte le chiamate pre
 | 2 × 32 KiB | 23.552 | 912 | 1 | 912 | 1 | 14 |
 
 L'ultimo caso mantiene il periodo di 15,625 ms del secondo e lo stesso numero atteso di segmenti. La seconda scrittura parte entro 37,6 µs dalla prima. L'unico evento favorisce la previsione per scrittura rispetto a quella per rilascio, con uno scarto di 536 byte rispetto alla seconda. Servono repliche per confrontare le frequenze.
+
+### RX R2 · Invertire le due scritture
+
+La [previsione](https://github.com/LoreXaI/Revival-OS/tree/716ab2e57a203e03b53b970f2dc2c44bba920aa2/tools/kirkwood-sim/qk01/eth06/rx_plan.py) riguarda la media dei byte ritrasmessi per evento su ciascun socket con almeno un evento. Il mittente offre 32 MiB a 4 MiB/s in 512 raffiche, una ogni 15,625 ms. A invia 48 e poi 16 KiB, B inverte l'ordine. Con MSS di 1.448 B entrambe le configurazioni prevedono 23.552 segmenti prima delle ritrasmissioni.
+
+| Ipotesi | A in byte | B in byte | B meno A |
+|---|---:|---:|---:|
+| Coda della seconda scrittura | 456 | 1.368 | +912 |
+| Coda della prima scrittura | 1.368 | 456 | −912 |
+| Coda dell'intera raffica | 376 | 376 | 0 |
+
+Il [criterio congelato](https://github.com/LoreXaI/Revival-OS/tree/716ab2e57a203e03b53b970f2dc2c44bba920aa2/tools/kirkwood-sim/qk01/eth06/rx_score.py) richiede sei finestre valide in ordine AB, BA, AB e almeno due coppie con eventi in entrambe le finestre. Tutte le medie informative, anche isolate, e tutte le differenze osservabili devono coincidere esattamente con una sola ipotesi. La media non identifica i singoli pacchetti. Due eventi da 456 e 1.368 B danno lo stesso totale di 376 e 1.448 B. Frequenza e causa restano fuori previsione.
+
+[SHA256SUMS.txt](evidence/eth06/rx-v1/SHA256SUMS.txt) · [baseline.json](evidence/eth06/rx-v1/baseline.json) · [forecast.json](evidence/eth06/rx-v1/forecast.json) · [manifest.json](evidence/eth06/rx-v1/manifest.json) · [rx-r2-freeze.json](evidence/eth06/rx-v1/rx-r2-freeze.json) · [s1.json](evidence/eth06/rx-v1/s1.json)
 
 ## Due flussi su GE0
 
@@ -355,6 +389,10 @@ La sonda v4 compila come oggetto ARM sul profilo H3. Aggiunge 6.604 B di testo s
 Il [controllo sintetico](https://github.com/LoreXaI/Revival-OS/tree/d157b8134fe8b86a8018e6ee385fa19a6f40efc2/tools/kirkwood-sim/qk01/eth06/t0/clock) ha riprodotto 14 banche su host e ARM926, fino a cinque attraversamenti dello zero del contatore a 32 bit. Cinque alterazioni respinte. Con passo cinque allineato alla sequenza periodica tutti i 206 campioni selezionati erano nulli. Per il banco conviene sfalsare la fase e cambiare passo. Un delta nullo non dimostra costo nullo.
 
 Il [collegamento isolato](https://github.com/LoreXaI/Revival-OS/tree/d157b8134fe8b86a8018e6ee385fa19a6f40efc2/tools/kirkwood-sim/qk01/eth06/t0/clock/link) ha riprodotto vmlinux, System.map e note di H3 con gli ingressi originali. Cambiando il solo oggetto del driver, il kernel collegato cresce di 5.892 B di testo, 640 B di dati e 95.584 B di BSS. Il file ELF cresce di 9.160 B. Il confronto con l'oggetto isolato riguarda un perimetro diverso. Restano aperti la build completa, l'avvio e il costo sul dispositivo.
+
+### Immagine ARM
+
+La [ricostruzione della zImage](https://github.com/LoreXaI/Revival-OS/tree/716ab2e57a203e03b53b970f2dc2c44bba920aa2/tools/kirkwood-sim/qk01/eth06/t0/arm/image) da 941 ingressi comuni riproduce H3 byte per byte. ETH-T0 v4 occupa 1.655.976 B compressi (+2.416 B) e 5.470.160 B residenti (+111.968 B). La proiezione lascia 167.276 B nel prefisso con il DTB di riferimento. Prima di un avvio occorre validare la confezione reale con DTB, indirizzi, decompressione, moduli e recupero. Restano aperti il confronto H3 contro ETH-T0 spenta e poi il costo incrementale della raccolta attiva.
 
 ## Previsioni congelate
 

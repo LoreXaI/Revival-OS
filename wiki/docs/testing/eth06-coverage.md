@@ -1,6 +1,6 @@
 # ETH-06 · Registro di copertura
 
-**Campagna aperta.** Il TS-419P+ resta sul profilo H3 della 1.91 r5 con S1 incrementale e TSO/GSO nativi. La [candidata di riferimento](https://github.com/LoreXaI/Revival-OS/commit/8caabe228351774008f58f93c66f67821f08e9f4) è distinta dall'immagine di servizio derivata da `6e86468`. Nessuna ottimizzazione è entrata nella candidata in questa campagna.
+**Campagna aperta.** Ripresa sulla [candidata 1.91](https://github.com/LoreXaI/Revival-OS/commit/cf205050549800bd6593fad9b82eab1fc34fc8c7) dopo la qualifica Account, con H3, S1 incrementale e TSO/GSO nativi. Le prove precedenti mantengono il proprio riferimento. Nessuna ottimizzazione di rete promossa.
 
 [Collaudi](index.md) · [Dossier e prove ETH-06](eth06.md) · [Decisioni MEM-03](mem03-close.md) · [Riferimento ufficiale](https://github.com/LoreXaI/Revival-OS/blob/main/wiki/docs/testing/laboratorio.md)
 
@@ -31,8 +31,8 @@ La verifica passiva successiva alla [revisione 6](evidence/eth06/scope-v2/covera
 Storico della revisione 4 · [Stati](evidence/eth06/scope-v1/coverage.json) · [Provenienza](evidence/eth06/scope-v1/manifest.json) · [Impronte](evidence/eth06/scope-v1/SHA256SUMS.txt)
 
 1. **Samba.** Ripetere quiete e trasferimento con ordine invertito. Allineare lo stato dei dischi e le richieste di salute ai bordi prima di confrontare le sei coppie stock. Mantenere sospesi direct e socket.
-2. **Protocolli e storage.** Separare le prove funzionali da p1 dal confronto a pari domanda in RAM. Riprendere NFS solo con radice di laboratorio isolata, senza modificare le condivisioni di servizio.
-3. **Driver e simulatore.** Confrontare il costo della sonda spenta e accesa su una build completa, cambiare fase di campionamento e conservare nuovi dati per la previsione CPU e IRQ. Verificare nel guest il momento in cui il mittente recepisce l'ACK.
+2. **Protocolli e storage.** Usare [contenuto identico su oggetti distinti](eth06.md#confronto-tra-protocolli) e attestare cache e ritiro. Riprendere NFS solo con radice di laboratorio isolata, senza modificare le condivisioni di servizio.
+3. **Driver e simulatore.** Confrontare il costo della sonda spenta e accesa su una build completa, cambiare fase di campionamento e conservare nuovi dati per la previsione CPU e IRQ. Valutare la riserva RX R2 prima di adattare il modello. Verificare nel guest il momento in cui il mittente recepisce l'ACK.
 4. **GE1.** Prima del cavo qualificare il ritorno sicuro della porta reale e il riavvio inatteso. Ogni modifica candidata richiede beneficio e regressioni nel proprio dominio.
 
 ## F0 · Riferimento Samba
@@ -58,7 +58,7 @@ L'estensione TX appartiene a F2. L'analisi di RX, NAPI e dei due percorsi simult
 | ID | Perimetro | Stato e prova | Prossimo riscontro |
 |---|---|---|---|
 | F2.SEG | A1, B | [Controprova TSO/GSO](eth06.md#controprova-fisica-su-ge0-verso-ryzen) chiusa. Deriva CPU 18,92% a domanda costante e arresto IRQ a domanda libera. Ripristino verificato. | Nessun nuovo tentativo a soglia modificata. Approfondire la distribuzione degli eventi in F2. |
-| F2.1 | Costo della sonda | Sonda v4 applicabile e reversibile su H3. Controlli host, compilazione oggetto ARM e rifiuto NETPOLL verificati. | [Clock sintetico e collegamento](eth06.md#clock-e-collegamento-della-sonda) verificati. Verificare immagine e avvio. Ripetere i controlli C e Orion sulla build finale. Confrontare H3, sonda spenta e sonda accesa. Se altera le graduatorie limitare l'interpretazione. |
+| F2.1 | Costo della sonda | Sonda v4 applicabile e reversibile su H3. Controlli host, compilazione oggetto ARM e rifiuto NETPOLL verificati. | [Clock sintetico e collegamento](eth06.md#clock-e-collegamento-della-sonda) verificati. [zImage riprodotta](eth06.md#immagine-arm). Verificare confezione e avvio. Ripetere i controlli C e Orion sulla build finale. Confrontare H3, sonda spenta e sonda accesa. Se altera le graduatorie limitare l'interpretazione. |
 | F2.2 | Produzione TX | [Geometria osservata](eth06.md#perche-possono-aumentare-gli-interrupt) a livello di porta. | Contare ingresso SKB, ramo attraversato, segmenti TSO, descrittori e trame. Distinguere lavoro a monte e nel driver. |
 | F2.3 | Completamenti e IRQ | La richiesta a fine SKB interviene anche nel rilascio del buffer. Il replay host distingue le cause, incluse quelle simultanee. [54 confronti sintetici](eth06.md#quanto-cambia-se-il-lavoro-avviene-al-completamento) separano invio e recupero. Sul silicio le cause restano da attribuire. | Distinguere TX, TX_END, RX, link e combinazioni. Misurare recuperi per poll, riarmi, lock, occupazione, stop e ripresa delle code. |
 | F2.4 | DMA e memoria | [Costi unitari aperti](eth06.md#dalle-operazioni-ai-costi). | Separare map e unmap per tipo, lunghezza e allineamento, copie, linearizzazioni ed errori. Verificare la pulizia dopo errori solo offline. |

@@ -1,0 +1,96 @@
+{
+  "ambiguity": "Report integral mixtures over 376/456/1368/1448 B, never unique without restricting the alphabet. No event-level reconstruction.",
+  "arms": {
+    "A": {
+      "predicted_mean_B": {
+        "first": 1368,
+        "last": 456,
+        "release": 376
+      },
+      "segments": [
+        34,
+        12
+      ],
+      "writes_B": [
+        49152,
+        16384
+      ]
+    },
+    "B": {
+      "predicted_mean_B": {
+        "first": 456,
+        "last": 1368,
+        "release": 376
+      },
+      "segments": [
+        12,
+        34
+      ],
+      "writes_B": [
+        16384,
+        49152
+      ]
+    }
+  },
+  "decision": "Require six valid geometry exposures. At least two of the three adjacent pairs must have positive count in both arms. Every positive row, even unpaired, must match the same model exactly. Require exact B minus A in all informative pairs. Else mixed or insufficient. No replacement.",
+  "diagnostics": "Separate exact predictions: dsack_dups = total_retrans per sender socket, host_loss_probes = total_retrans sender-wide, total_rto = 0. No causal inference or primary filtering.",
+  "expected_data_segs_out_minus_total_retrans": 23552,
+  "exposure": "F1 digest, guards, cleanup, verified TCP direction and socket continuity, full byte counters, endpoint MSS, 512 releases, 1024 send calls, matching write order, both rates within 5%, sender lag <=100 ms, endpoint process fractions <85%. Missing primary masks session. Segment-count residual is a separate prediction, never an exclusion.",
+  "fit_allowed": false,
+  "geometry_sha256": "d3427fa9bba217c711280f900ae254b88cb36d65a36c9785ec048dcac47531b6",
+  "live_allowed": false,
+  "mean_B_delta_B_minus_A": {
+    "first": -912,
+    "last": 912,
+    "release": 0
+  },
+  "mss_B": 1448,
+  "payload_B": 33554432,
+  "period_ns": 15625000,
+  "primary": "TCP_INFO bytes_retrans / total_retrans per socket conditional on positive total_retrans. Exact integer cross-products, no rounding.",
+  "profile": "H3 r5 native RAM IPv4 Ryzen to GE0, one fresh socket per row, unchanged guards, MTU 1500",
+  "promotion": false,
+  "rate_Bps": 4194304,
+  "releases": 512,
+  "reserve": "Retire the whole session at first opening, including stops and zeros. Same boot as development limits independence. Never reuse R1, ETH06-F4-R, K5/K6.",
+  "rows": [
+    {
+      "arm": "A",
+      "id": "eth06-f5-rx-r2-01"
+    },
+    {
+      "arm": "B",
+      "id": "eth06-f5-rx-r2-02"
+    },
+    {
+      "arm": "B",
+      "id": "eth06-f5-rx-r2-03"
+    },
+    {
+      "arm": "A",
+      "id": "eth06-f5-rx-r2-04"
+    },
+    {
+      "arm": "A",
+      "id": "eth06-f5-rx-r2-05"
+    },
+    {
+      "arm": "B",
+      "id": "eth06-f5-rx-r2-06"
+    }
+  ],
+  "schema": "eth06-rx-forecast-v1",
+  "seed": null,
+  "send_calls": 1024,
+  "session_id": "eth06-f5-rx-r2",
+  "timing": "pair_gap_max_ns = max(second[i] - began[i]) on sender monotonic clock. Includes the first send. Descriptive only.",
+  "unknown": [
+    "retrans_frequency",
+    "cause",
+    "irq",
+    "cpu_cost",
+    "capacity",
+    "GE1",
+    "p95"
+  ]
+}

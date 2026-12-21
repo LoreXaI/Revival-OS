@@ -1,6 +1,12 @@
 # Identità e permessi · TODO architetturale
 
-**Prima della stabile 1.91 correggere il riepilogo Samba nella pagina Account.** Su [1.90](https://github.com/LoreXaI/Revival-OS/blob/15850a19714bd41dd13674e608ebdb58d1ec97c7/ui/phase4/accounts.js#L162-L167) e [candidata 1.91](https://github.com/LoreXaI/Revival-OS/blob/8caabe228351774008f58f93c66f67821f08e9f4/ui/phase4/accounts.js#L163-L168), il riepilogo può indicare «Sola lettura» anche quando i gruppi concedono la scrittura o nessun accesso. È una discrepanza dell'interfaccia riprodotta con dati sintetici. Le prove non dimostrano che Samba violi una regola configurata. Questa verifica è separata dalla campagna di trasporto.
+**Riepilogo corretto nella [candidata 1.91](https://github.com/LoreXaI/Revival-OS/commit/cf205050549800bd6593fad9b82eab1fc34fc8c7).** La qualifica Account e le aree private SMB hanno un percorso distinto. L’export NFS ordinario conserva la propria identità effettiva. ETH-06 prosegue senza modifiche alla gestione degli utenti.
+
+Vedi le qualifiche della candidata per [Account](https://github.com/LoreXaI/Revival-OS/blob/cf205050549800bd6593fad9b82eab1fc34fc8c7/wiki/docs/testing/accounts.md) e [aree private](https://github.com/LoreXaI/Revival-OS/blob/cf205050549800bd6593fad9b82eab1fc34fc8c7/wiki/docs/testing/private-areas.md).
+
+## Riscontro storico
+
+Su [1.90](https://github.com/LoreXaI/Revival-OS/blob/15850a19714bd41dd13674e608ebdb58d1ec97c7/ui/phase4/accounts.js#L162-L167) e sulla [precedente candidata 1.91](https://github.com/LoreXaI/Revival-OS/blob/8caabe228351774008f58f93c66f67821f08e9f4/ui/phase4/accounts.js#L163-L168), il riepilogo può indicare «Sola lettura» anche quando i gruppi concedono la scrittura o nessun accesso. È una discrepanza dell'interfaccia riprodotta con dati sintetici. Le prove non dimostrano che Samba violi una regola configurata. Questa verifica è separata dalla campagna di trasporto.
 
 ## Che cosa vede l'amministratore
 
@@ -15,7 +21,7 @@ Per ciascuna revisione abbiamo eseguito la funzione C di selezione dei permessi 
 | Entrambi | Scrittura | Sola lettura |
 | Nessuno dei due | Nessuna | Sola lettura |
 
-**Azione 1.91** · Mostrare «Ereditato dai gruppi» con rinvio alla vista delle pubblicazioni quando manca una decisione effettiva. Distinguere sospensione, nessun accesso diretto, permesso configurato e stato corrente del servizio. Per indicare un diritto effettivo usare lo stesso valutatore del backend. Provare cambio modalità, revoca, gruppo assente, account bloccato, volume in sola lettura e più percorsi verso la stessa foglia. Se un'operazione contraddice la regola del percorso usato o il contratto di isolamento dichiarato, sospendere la promozione fino alla correzione e ripetere l'intera matrice.
+**Indicazione originaria per la 1.91** · Mostrare «Ereditato dai gruppi» con rinvio alla vista delle pubblicazioni quando manca una decisione effettiva. Distinguere sospensione, nessun accesso diretto, permesso configurato e stato corrente del servizio. Per indicare un diritto effettivo usare lo stesso valutatore del backend. Provare cambio modalità, revoca, gruppo assente, account bloccato, volume in sola lettura e più percorsi verso la stessa foglia. Se un'operazione contraddice la regola del percorso usato o il contratto di isolamento dichiarato, sospendere la promozione fino alla correzione e ripetere l'intera matrice.
 
 ## Cosa succede sullo stesso file
 

@@ -1,0 +1,22 @@
+{
+  "attachments": {
+    "audit.json": "27b084eb8350ddbff4a298b08ca1b315a3da976efa829481ddbde64e3f447353",
+    "quiet-tail.json": "aafcf9880b48a569d0c8a1d1c182377bbc30dac8b67f11f091a0429368b66f87"
+  },
+  "fit_allowed": false,
+  "promotion": false,
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01",
+    "E=../../../wiki/docs/testing/evidence/eth06",
+    "python3 -B -m eth06.guard_audit \"$E\" \"$E/guard-v1/quiet-tail.json\" | cmp - \"$E/guard-v1/audit.json\"",
+    "python3 -B -m unittest test_eth06_guards"
+  ],
+  "sources": {
+    "analysis": "Same four dashboard pairs as health-v1. Separate accounting pair. No physical replications.",
+    "branch": "experimental/kirkwood-sim",
+    "code": "716ab2e57a203e03b53b970f2dc2c44bba920aa2",
+    "tail": "Anonymous 9\u201312 s excerpt of the same quiet session 02. Re-extraction needs its sealed local replay. The 8 s main interval is in quiet-v1."
+  },
+  "topic": "eth06",
+  "version": "guard-v1"
+}

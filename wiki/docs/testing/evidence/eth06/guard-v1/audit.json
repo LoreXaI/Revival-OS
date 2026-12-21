@@ -1,0 +1,373 @@
+{
+  "causal": false,
+  "fit_allowed": false,
+  "interaction_estimate": null,
+  "quiet": {
+    "main": {
+      "busy_ticks": 300,
+      "guards": {
+        "health": {
+          "child_credit_fraction": [
+            0.1924894473675776,
+            0.19764810105743405
+          ],
+          "child_credit_ticks": 156,
+          "complete": 1,
+          "cost_per_call": null,
+          "credit_above_pending": false,
+          "crossings": [
+            1,
+            1
+          ],
+          "host_pending_fraction": [
+            0.20298097456801012,
+            0.204605428938017
+          ],
+          "leader_ticks": 0
+        },
+        "irq": {
+          "child_credit_fraction": [
+            0.00749958885847705,
+            0.012509373484647724
+          ],
+          "child_credit_ticks": 8,
+          "complete": 8,
+          "cost_per_call": null,
+          "credit_above_pending": false,
+          "crossings": [
+            0,
+            0
+          ],
+          "host_pending_fraction": [
+            0.017481497417985457,
+            0.017505103688970007
+          ],
+          "leader_ticks": 1
+        }
+      },
+      "snapshot_process_ns": 1964165,
+      "total_ticks": 800
+    },
+    "tail": {
+      "busy_ticks": 125,
+      "guards": {
+        "health": {
+          "child_credit_fraction": [
+            0.2532947307942024,
+            0.26671698371470104
+          ],
+          "child_credit_ticks": 78,
+          "complete": 0,
+          "cost_per_call": null,
+          "credit_above_pending": true,
+          "crossings": [
+            1,
+            0
+          ],
+          "host_pending_fraction": [
+            0.1360815643850168,
+            0.137280009185657
+          ],
+          "leader_ticks": 0
+        },
+        "irq": {
+          "child_credit_fraction": [
+            0.003332825405186874,
+            0.016669811482168815
+          ],
+          "child_credit_ticks": 3,
+          "complete": 3,
+          "cost_per_call": null,
+          "credit_above_pending": false,
+          "crossings": [
+            0,
+            0
+          ],
+          "host_pending_fraction": [
+            0.01626297308531296,
+            0.016301413765220197
+          ],
+          "leader_ticks": 0
+        }
+      },
+      "snapshot_process_ns": 1919680,
+      "total_ticks": 300
+    }
+  },
+  "schema": "eth06-guard-audit-v1",
+  "sessions": {
+    "eth06-solo-accounting-01": {
+      "tick_x1": {
+        "pairs": [
+          {
+            "delta_outside": [
+              0.14815187751392012,
+              0.22597275369535447
+            ],
+            "delta_pending": 0.20178080552805555,
+            "feasible_gain": [
+              0.7342218558708307,
+              1
+            ],
+            "ids": [
+              "eth06-solo-accounting-01-1",
+              "eth06-solo-accounting-01-2"
+            ],
+            "minimum_other_change": 0,
+            "on_first": false,
+            "pc_pending_off_on": [
+              0.4940517969336339,
+              0.6958326024616894
+            ],
+            "unit_residual": [
+              -0.053628928014135435,
+              0.024191948167298916
+            ]
+          }
+        ],
+        "shared_gain_possible": true
+      },
+      "tick_x2": {
+        "pairs": [
+          {
+            "delta_outside": [
+              0.10896977309341127,
+              0.2646952408210434
+            ],
+            "delta_pending": 0.20178080552805555,
+            "feasible_gain": [
+              0.5400403314291464,
+              1
+            ],
+            "ids": [
+              "eth06-solo-accounting-01-1",
+              "eth06-solo-accounting-01-2"
+            ],
+            "minimum_other_change": 0,
+            "on_first": false,
+            "pc_pending_off_on": [
+              0.4940517969336339,
+              0.6958326024616894
+            ],
+            "unit_residual": [
+              -0.09281103243464428,
+              0.06291443529298785
+            ]
+          }
+        ],
+        "shared_gain_possible": true
+      }
+    },
+    "eth06-solo-diag-01": {
+      "tick_x1": {
+        "pairs": [
+          {
+            "delta_outside": [
+              0.14259971271041383,
+              0.2157901906197056
+            ],
+            "delta_pending": 0.22460999995031283,
+            "feasible_gain": [
+              0.6348769544631097,
+              0.9607327842368626
+            ],
+            "ids": [
+              "eth06-solo-diag-01-01-1",
+              "eth06-solo-diag-01-01-2"
+            ],
+            "minimum_other_change": 0,
+            "on_first": false,
+            "pc_pending_off_on": [
+              0.5895739965137224,
+              0.8141839964640353
+            ],
+            "unit_residual": [
+              -0.082010287239899,
+              -0.00881980933060722
+            ]
+          },
+          {
+            "delta_outside": [
+              -0.10248562621603297,
+              -0.02910709812383805
+            ],
+            "delta_pending": -0.3787772316981484,
+            "feasible_gain": [
+              0.07684489902770555,
+              0.27056965846802755
+            ],
+            "ids": [
+              "eth06-solo-diag-01-02-1",
+              "eth06-solo-diag-01-02-2"
+            ],
+            "minimum_other_change": 0,
+            "on_first": true,
+            "pc_pending_off_on": [
+              0.8036462645622505,
+              0.4248690328641021
+            ],
+            "unit_residual": [
+              0.27629160548211545,
+              0.34967013357431037
+            ]
+          },
+          {
+            "delta_outside": [
+              0.10520302609232668,
+              0.1865022082716512
+            ],
+            "delta_pending": 0.21060681666920744,
+            "feasible_gain": [
+              0.49952336660387064,
+              0.8855468746037006
+            ],
+            "ids": [
+              "eth06-solo-diag-01-03-1",
+              "eth06-solo-diag-01-03-2"
+            ],
+            "minimum_other_change": 0,
+            "on_first": true,
+            "pc_pending_off_on": [
+              0.40658537806905404,
+              0.6171921947382615
+            ],
+            "unit_residual": [
+              -0.10540379057688076,
+              -0.024104608397556238
+            ]
+          },
+          {
+            "delta_outside": [
+              0.12152247949922945,
+              0.1900257514624638
+            ],
+            "delta_pending": 0.10631846836521042,
+            "feasible_gain": null,
+            "ids": [
+              "eth06-solo-diag-01-04-1",
+              "eth06-solo-diag-01-04-2"
+            ],
+            "minimum_other_change": 0.015204011134019035,
+            "on_first": false,
+            "pc_pending_off_on": [
+              0.5826617111461688,
+              0.6889801795113792
+            ],
+            "unit_residual": [
+              0.015204011134019035,
+              0.0837072830972534
+            ]
+          }
+        ],
+        "shared_gain_possible": false
+      },
+      "tick_x2": {
+        "pairs": [
+          {
+            "delta_outside": [
+              0.10547871742308257,
+              0.2519299048393794
+            ],
+            "delta_pending": 0.22460999995031283,
+            "feasible_gain": [
+              0.4696082874601134,
+              1
+            ],
+            "ids": [
+              "eth06-solo-diag-01-01-1",
+              "eth06-solo-diag-01-01-2"
+            ],
+            "minimum_other_change": 0,
+            "on_first": false,
+            "pc_pending_off_on": [
+              0.5895739965137224,
+              0.8141839964640353
+            ],
+            "unit_residual": [
+              -0.11913128252723026,
+              0.02731990488906655
+            ]
+          },
+          {
+            "delta_outside": [
+              -0.1389508173834132,
+              0.007870666284631178
+            ],
+            "delta_pending": -0.3787772316981484,
+            "feasible_gain": [
+              0,
+              0.3668404691603654
+            ],
+            "ids": [
+              "eth06-solo-diag-01-02-1",
+              "eth06-solo-diag-01-02-2"
+            ],
+            "minimum_other_change": 0,
+            "on_first": true,
+            "pc_pending_off_on": [
+              0.8036462645622505,
+              0.4248690328641021
+            ],
+            "unit_residual": [
+              0.23982641431473523,
+              0.3866478979827796
+            ]
+          },
+          {
+            "delta_outside": [
+              0.0642623905621682,
+              0.2269595493358343
+            ],
+            "delta_pending": 0.21060681666920744,
+            "feasible_gain": [
+              0.3051296799338781,
+              1
+            ],
+            "ids": [
+              "eth06-solo-diag-01-03-1",
+              "eth06-solo-diag-01-03-2"
+            ],
+            "minimum_other_change": 0,
+            "on_first": true,
+            "pc_pending_off_on": [
+              0.40658537806905404,
+              0.6171921947382615
+            ],
+            "unit_residual": [
+              -0.14634442610703924,
+              0.016352732666626846
+            ]
+          },
+          {
+            "delta_outside": [
+              0.08697793951984001,
+              0.22403773997579024
+            ],
+            "delta_pending": 0.10631846836521042,
+            "feasible_gain": [
+              0.8180887183312826,
+              1
+            ],
+            "ids": [
+              "eth06-solo-diag-01-04-1",
+              "eth06-solo-diag-01-04-2"
+            ],
+            "minimum_other_change": 0,
+            "on_first": false,
+            "pc_pending_off_on": [
+              0.5826617111461688,
+              0.6889801795113792
+            ],
+            "unit_residual": [
+              -0.01934052884537041,
+              0.11771927161057982
+            ]
+          }
+        ],
+        "shared_gain_possible": false
+      }
+    }
+  },
+  "timing_eligible": false,
+  "transfer_cost": null
+}
