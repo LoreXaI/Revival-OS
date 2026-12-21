@@ -71,3 +71,21 @@ class TxCost(unittest.TestCase):
                     dict(fresh_peak=False), dict(linear_ok=0)):
             with self.assertRaises(ValueError):
                 c.t0_window(bank | bad)
+
+    def test_decoded_v3(self):
+        bank = dict(xmit=2, busy=0, drop=0, linear=0, tso=1, segments=2,
+                    descriptors=6, small=0, map_head_fail=0, map_frag_fail=0,
+                    map_tso_fail=0, map_tso_ok=2, map_head_ok=1, map_frag_ok=1,
+                    unmap_single=3, unmap_page=1, coherent_reclaim=2, linear_ok=0,
+                    peak=6, stops=0, wakes=0, reclaim_locks=1, forced=0, tx_desc=6)
+        o = dict(edges=[0,1,16,64,148,256,295,384], post_submit=[0,2]+[0]*6,
+                 post_reclaim=[1]+[0]*7)
+        capture = dict(schema='t0-h3-v3', totals=bank, occupancy=o, lost=2, bank=0,
+                       source='ring_source', fit_allowed=False)
+        row = c.decoded_window(capture, continuous=True, fresh_peak=True)
+        self.assertEqual(row['tx']['map_ok'], 4)
+        self.assertEqual(row['lost_polls'], 2)
+        self.assertEqual(row['tx']['descriptors'], 6)
+        bank['unmap_page'] = 0
+        with self.assertRaises(ValueError):
+            c.decoded_window(capture, continuous=True, fresh_peak=True)

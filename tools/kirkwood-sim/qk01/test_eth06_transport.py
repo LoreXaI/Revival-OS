@@ -49,3 +49,21 @@ class Endpoint(unittest.TestCase):
             case['details']['rx'][key] = value
             with self.assertRaises(ValueError):
                 self.reduce(case)
+
+    def test_tail_is_conditional(self):
+        from eth06.transport import burst_tail
+        data = self.reduce(trial())
+        sender = data['transport']['sender']
+        for end in sender['ends']:
+            end['snd_mss'] = 1448
+        delta = sender['delta']
+        delta.update(total_retrans=9, bytes_retrans=3384, dsack_dups=9)
+        self.assertEqual(burst_tail(data)['tail_residual_B'], 0)
+        self.assertIsNone(burst_tail(data)['host_loss_probes'])
+        delta['bytes_retrans'] = 9*1448
+        self.assertEqual(burst_tail(data)['tail_residual_B'], 9*(1448-376))
+        sender['ends'][1]['snd_mss'] = 1460
+        self.assertIsNone(burst_tail(data)['tail_residual_B'])
+        sender['ends'][1]['snd_mss'] = 1448
+        delta.update(total_retrans=0, bytes_retrans=0)
+        self.assertIsNone(burst_tail(data)['tail_residual_B'])

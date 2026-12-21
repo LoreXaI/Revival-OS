@@ -97,3 +97,26 @@ def reduce_pair(receipt, boots):
     return dict(id=spec['id'],source=spec['source'],target=spec['target'],MiB=spec['MiB'],
                 rate_MiB_s=target,rate_match=matched, tx=t, rx=r, transport=obs,
                 headroom=all(m['process_cpu_fraction']<.85 for m in (t,r)), fit_allowed=False)
+
+
+def burst_tail(row, block_B=BLOCK):
+    """Evaluate the last-segment hypothesis without matching individual packets.
+
+    A loss probe count is host-wide. Only DSACK duplicates reported through
+    TCP_INFO have connection scope. Keep zero-count cases uninformative.
+    """
+    s = row['transport']['sender']
+    d = s['delta']
+    count, repeated = d['total_retrans'], d['bytes_retrans']
+    a, b = [v['snd_mss'] for v in s['ends']]
+    require(checked(block_B) and row['MiB'] * MIB % block_B == 0, 'write geometry')
+    remainder = block_B % a if checked(a) and a == b else None
+    predicted = count * remainder if count and remainder else None
+    return dict(block_B=block_B, stable_endpoint_mss=a if a and a == b else None,
+                remainder_B=remainder, retrans=count, retrans_B=repeated,
+                mean_retrans_B=repeated/count if count and repeated is not None else None,
+                tail_residual_B=(repeated-predicted
+                                 if predicted is not None and repeated is not None else None),
+                dsack_dups=d['dsack_dups'], rto_count=d['total_rto'],
+                host_loss_probes=s['host_global']['TCPLossProbes'],
+                fit_allowed=False)

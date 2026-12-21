@@ -144,3 +144,23 @@ def t0_window(bank):
                 ring_peak=bank['peak'], stops=bank['stops'], wakes=bank['wakes'],
                 ring=dict(lower_edges=edges, fill=bank['fill'], drain=bank['drain'],
                           weighting='events', time_weighted=None))
+
+
+def decoded_window(capture, *, continuous, fresh_peak):
+    """Import an already verified H3 v3 bank. Require explicit edge evidence.
+
+    A sample overflow loses poll timing coverage. Totals can still be
+    cross-checked. A cumulative peak cannot be differenced between snapshots.
+    """
+    require(capture['schema'] == 't0-h3-v3' and capture['fit_allowed'] is False
+            and capture['source'] in ('physical', 'ring_source'), 'unexpected bank')
+    o = capture['occupancy']
+    require(tuple(o['edges']) == (0, 1, 16, 64, 148, 256, 295, 384), 'ring bins')
+    bank = dict(capture['totals'], fill=o['post_submit'], drain=o['post_reclaim'],
+                continuous=continuous, fresh_peak=fresh_peak)
+    for name in ('map_tso', 'map_head', 'map_frag'):
+        bank[name] = bank[name+'_fail']
+    tx = t0_window(bank)
+    require(tx['reclaimed'] == bank['tx_desc'] + bank['forced'], 'release')
+    return dict(tx=tx, source=capture['source'], lost_polls=checked(capture['lost']),
+                fit_allowed=False, port=capture['bank'])
