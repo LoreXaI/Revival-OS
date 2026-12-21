@@ -1,0 +1,29 @@
+{
+  "attachments": {
+    "arm-dual.json": "a3c17d2b6c42ab98424b78af30422e927b03a64d8fe7fba9673263dcb43f080c",
+    "channels.json": "08713f66103d7063d175fb60501bdbc0a4a859c4088975fff40d89cfa89f8062",
+    "common.json": "5c23df25d81271a4b5875f6378f43ea08d314918e87663e61baf10d994f8dd2c",
+    "coverage.json": "626565b9d381e807e99e9bf2c69d3b92a46c61452954638d925f8edb75577ef9",
+    "host-dual.json": "ddbf043503863a9f6e9d52a7bc91ab40f9fe4e81feb88e14857fe06dec937d2e",
+    "ordinary-plan-02.json": "9797abbdc9cf66089bec7bdac84ba473f09c2ab160d041a73580e1a49051ae41",
+    "ordinary-spans.json": "89d1ffd67c5cdac640fe71b8949b84b520c17d5a074df065a2e5ca10935cba77",
+    "ordinary.json": "89ed63bff9dd7d2259b22e0f2d28e299d64fd6b99361cf0fbf56700f04735dcb",
+    "qualification.json": "4da901d55b59001c79bcbd2a649fc10ee83ba5930197429938d7cc5520d743d4"
+  },
+  "fit_allowed": false,
+  "promotion": false,
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01",
+    "E=../../../wiki/docs/testing/evidence/eth06",
+    "V=\"$E/observer-v2\"",
+    "python3 -B -m eth06.observer.protocol.ordinary \"$V/ordinary.json\" | cmp - \"$V/ordinary-spans.json\"",
+    "python3 -B -m unittest test_eth06_observer"
+  ],
+  "sources": {
+    "branch": "experimental/kirkwood-sim",
+    "code": "e7003183c1476ee455ed20ba6f468b57385c217e",
+    "scope": "unpaired standby and synthetic dual channels"
+  },
+  "topic": "eth06",
+  "version": "observer-v2"
+}

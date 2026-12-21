@@ -20,7 +20,9 @@ A ogni lotto chiuso si aggiorna la riga interessata con esito, fonte e prossimo 
 
 ## Prossime decisioni
 
-La [revisione 12](evidence/eth06/observer-v1/coverage.json) conserva i 38 verdetti della ripresa. La riserva RX R2 si è consumata prima del traffico. La nuova serie di quiete si è fermata prima della prima finestra senza consumare il confronto. Le [previsioni sugli osservatori](eth06.md#quanto-pesa-la-fase-della-sorveglianza) sono congelate. Resta sospeso il confronto fisico.
+La [revisione 14](evidence/eth06/observer-v2/coverage.json) conserva i 38 verdetti e gli 88 riferimenti originari. La [quiete ordinaria](eth06.md#quiete-ordinaria-con-dischi-in-standby) è descrittiva. I [due canali persistenti](eth06.md#due-guardiani-persistenti-in-laboratorio) hanno superato la verifica su dati sintetici. Restano aperti il confronto appaiato e l'attribuzione delle creazioni di task.
+
+La [revisione 12](evidence/eth06/observer-v1/coverage.json) conserva i 38 verdetti della ripresa. La riserva RX R2 si è consumata prima del traffico. La serie ABBA di quiete con dischi in rotazione si è fermata prima della prima finestra senza consumare il confronto. Le [previsioni sugli osservatori](eth06.md#quanto-pesa-la-fase-della-sorveglianza) sono congelate. Resta sospeso il confronto fisico.
 
 La revisione 10 riparte dai 38 obiettivi e 88 riferimenti precedenti, con 12 documenti di ripresa distinti. La verifica passiva si riferisce allo stesso avvio della qualifica Account. I dati precedenti conservano la versione e le condizioni originali.
 
@@ -36,7 +38,7 @@ La verifica passiva successiva alla [revisione 6](evidence/eth06/scope-v2/covera
 
 Storico della revisione 4 · [Stati](evidence/eth06/scope-v1/coverage.json) · [Provenienza](evidence/eth06/scope-v1/manifest.json) · [Impronte](evidence/eth06/scope-v1/SHA256SUMS.txt)
 
-1. **Samba.** Qualificare il costo della sorveglianza. Prima uniformare gli errori sui descrittori del listener e verificare la propagazione degli arresti con BusyBox ARM. Confrontare letture esterne e primitive della shell. Per il prototipo C verificare iniezioni di guasto, copertura, costi e arresti equivalenti in quiete e sotto carico. Allineare lo stato dei dischi e le richieste di salute ai bordi prima di confrontare le sei coppie stock. Mantenere sospesi direct e socket.
+1. **Samba.** Qualificare il costo della sorveglianza. Verificare il trasporto SSH e la propagazione degli arresti con il riferimento shell v3 e il lettore C. Confrontare letture esterne e primitive della shell. Per il prototipo C verificare iniezioni di guasto, copertura, costi e arresti equivalenti in quiete e sotto carico. Allineare lo stato dei dischi e le richieste di salute ai bordi prima di confrontare le sei coppie stock. Mantenere sospesi direct e socket.
 2. **Protocolli e storage.** Usare [contenuto identico su oggetti distinti](eth06.md#confronto-tra-protocolli) e attestare cache e ritiro. Riprendere NFS solo con radice di laboratorio isolata, senza modificare le condivisioni di servizio.
 3. **Driver e simulatore.** Confrontare il costo della sonda spenta e accesa su una build completa, cambiare fase di campionamento e conservare nuovi dati per la previsione CPU e IRQ. [RX R2 interrotta](eth06.md#arresto-prima-del-primo-trasferimento-rx-r2), nessun dato TCP. Verificare nel guest il momento in cui il mittente recepisce l'ACK.
 4. **GE1.** Prima del cavo qualificare il ritorno sicuro della porta reale e il riavvio inatteso. Ogni modifica candidata richiede beneficio e regressioni nel proprio dominio.

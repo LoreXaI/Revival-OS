@@ -120,7 +120,7 @@ Con BusyBox ARM della candidata la verifica storica del listener dentro una sost
 
 L'[audit delle campagne](https://github.com/LoreXaI/Revival-OS/tree/95349914ff8366906798b98faa4dd38e09838d50/tools/kirkwood-sim/qk01/eth06/observer/README.md) distingue i 54 riferimenti MAC da 17 finestre fisiche, la CPU GnuTLS, le tabelle locali di scenario e le riserve di validazione. Fra C1 e C2 con NFS limitato, variazioni opposte dello 0,162% delle mediane basterebbero a pareggiare il throughput. Per IRQ per trama servirebbe il 6,271%. Sono soglie di sensibilità. Non applichiamo una sottrazione uniforme ai dati precedenti.
 
-**Banco sospeso.** Prima vanno verificati la stessa decisione sui guasti, l'indipendenza dei canali, la cadenza e la copertura fino all'ultimo campione. Il profilo minimo conserva le sentinelle interne. Poi confrontare quiete ordinaria e protetta. Se il riferimento cambia materialmente serve una nuova previsione distinta. Il piano di 24 GET in otto triplette misura velocità e dispersione separatamente. Le sei coppie stock restano un requisito per direct e socket.
+**Stato al congelamento della previsione.** Prima vanno verificati la stessa decisione sui guasti, l'indipendenza dei canali, la cadenza e la copertura fino all'ultimo campione. Il profilo minimo conserva le sentinelle interne. Poi confrontare quiete ordinaria e protetta. Se il riferimento cambia materialmente serve una nuova previsione distinta. Il piano di 24 GET in otto triplette misura velocità e dispersione separatamente. Le sei coppie stock restano un requisito per direct e socket.
 
 [SHA256SUMS.txt](evidence/eth06/observer-v1/SHA256SUMS.txt) · [check05.json](evidence/eth06/observer-v1/check05.json) · [coverage.json](evidence/eth06/observer-v1/coverage.json) · [fd-equivalence.json](evidence/eth06/observer-v1/fd-equivalence.json)
 
@@ -133,6 +133,34 @@ L'[audit delle campagne](https://github.com/LoreXaI/Revival-OS/tree/95349914ff83
 [health-forks.json](evidence/eth06/observer-v1/health-forks.json) · [listener-review.json](evidence/eth06/observer-v1/listener-review.json) · [manifest.json](evidence/eth06/observer-v1/manifest.json) · [order.json](evidence/eth06/observer-v1/order.json)
 
 [prediction.json](evidence/eth06/observer-v1/prediction.json) · [sensitivity.json](evidence/eth06/observer-v1/sensitivity.json) · [sweep-plan.json](evidence/eth06/observer-v1/sweep-plan.json)
+
+### Quiete ordinaria con dischi in standby
+
+**Anche senza i due guardiani del banco, il NAS ha creato 222 task in otto secondi.** È una sola osservazione su H3/S1 dopo l'aggiornamento Account. Per ciascuna delle tre finestre il PC ha tenuto una sessione SSH per raccogliere quattro marcatori. Le verifiche ai bordi hanno confermato lo standby e contatori di I/O invariati. Nessun GET, dashboard o listener aggiuntivo. Controlli di salute e IRQ periodici assenti.
+
+| Tratto della finestra ordinaria | Tick attivi su totali | CPU attiva | Task creati |
+|---|---:|---:|---:|
+| Primo secondo | 0/100 | 0% | 1 |
+| Centro, 7,99–8,01 s | 125/800 | 15,63% | 222 |
+| Coda, 2,99–3,01 s | 77/300 | 25,67% | 129 |
+
+Al centro risultano 29 tick utente, 95 di sistema e uno di softirq. La shell dei marcatori e i figli raccolti hanno accumulato zero tick interi a 100 Hz. SSH rimane nel totale di sistema. Le due calibrazioni con marcatori consecutivi, prima e dopo, hanno registrato rispettivamente 4 e 1 tick attivi e 4 e 0 creazioni. Non si sottraggono ai conteggi.
+
+Il ritmo passa da 27,75 a 43 creazioni al secondo fra centro e coda. Il contatore globale include i thread e non identifica il processo che li ha creati. La quiete storica da 528 creazioni risale a un avvio e a una versione precedenti, con dischi in rotazione, listener isolato e guardiani attivi. La differenza fra i totali non misura il costo dei guardiani. Le due riduzioni indipendenti concordano sui nove intervalli e sui 22 file verificati.
+
+### Due guardiani persistenti in laboratorio
+
+Lo [stesso eseguibile C](https://github.com/LoreXaI/Revival-OS/tree/e7003183c1476ee455ed20ba6f468b57385c217e/tools/kirkwood-sim/qk01/eth06/observer/protocol) serve due canali indipendenti. Il PC interroga la salute ogni 4 s e gli IRQ ogni secondo. Il riferimento shell v3 e il lettore C concordano su decisioni e byte emessi in 28 casi sintetici comuni, su host e con QEMU ARM926 in modalità utente. La verifica dei descrittori ordina fino a 1.024 voci e richiede due letture concordi del primo riscontro positivo. Un errore su un descrittore visitato interrompe il controllo. Una pubblicazione vecchia di 331 s è respinta anche se gli attributi SMART sono ancora validi.
+
+Il canale IRQ riproduce 34 campioni storici. Un ritardo di 2,4 s della salute ha lasciato passare almeno due risposte IRQ. Il supervisore ha fermato la prova per silenzio, uscita anticipata o sequenza errata su ciascun canale. Sul PC il controllo di 12 richieste salute e 48 IRQ non ha rilevato creazione di processi figli. La traccia non stima la CPU del Kirkwood.
+
+**Prossimo confronto.** Verificare su SSH l'avvio, gli arresti e la copertura fino al campione finale. Il profilo attivo richiede entrambi i dischi già in rotazione, salute aggiornata e due listener. Congelare una previsione distinta per il riferimento aggiornato prima della misura comparativa. A parità di stato e protezioni alternare i bracci e misurare separatamente CPU, dispersione, pause e throughput. Restano esclusi dal fit sia la quiete ordinaria sia il collaudo sintetico. Nessuna esecuzione del nuovo guardiano sul NAS.
+
+[SHA256SUMS.txt](evidence/eth06/observer-v2/SHA256SUMS.txt) · [arm-dual.json](evidence/eth06/observer-v2/arm-dual.json) · [channels.json](evidence/eth06/observer-v2/channels.json) · [common.json](evidence/eth06/observer-v2/common.json)
+
+[coverage.json](evidence/eth06/observer-v2/coverage.json) · [host-dual.json](evidence/eth06/observer-v2/host-dual.json) · [manifest.json](evidence/eth06/observer-v2/manifest.json) · [ordinary-plan-02.json](evidence/eth06/observer-v2/ordinary-plan-02.json)
+
+[ordinary-spans.json](evidence/eth06/observer-v2/ordinary-spans.json) · [ordinary.json](evidence/eth06/observer-v2/ordinary.json) · [qualification.json](evidence/eth06/observer-v2/qualification.json)
 
 ### HTTPS statico da USB
 

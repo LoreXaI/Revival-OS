@@ -1,0 +1,11 @@
+{
+  "schema": "eth06-f0-ordinary-review-1",
+  "question": "How many tasks and global busy ticks occur in one ordinary central 8 s standby window?",
+  "controls": ["back-to-back calibration before", "back-to-back calibration after"],
+  "requirements": ["same H3 and standby only", "no traffic generator, application listener, disk wake or policy change", "one SSH and shell per case, two edges, no I/O delta", "censor on any failing case"],
+  "outcomes": ["global busy ticks at 100 Hz excluding iowait and steal", "global task creations", "shell and waited children ticks", "NAS width and PC round trip"],
+  "interpretation": "Descriptive. The 8 s spinning window with listener and two guards is not a matched baseline. No historical subtraction or tuning.",
+  "repeat": false,
+  "fit_allowed": false,
+  "authorization": false
+}
