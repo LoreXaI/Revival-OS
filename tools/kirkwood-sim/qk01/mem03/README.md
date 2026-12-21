@@ -1,5 +1,7 @@
 # MEM-03 · quanto lavoro rimane agli altri servizi?
 
+[Replay consolidato del servizio](closure/README.md#consolidamento-dei-modelli-di-servizio) · Selezione del percorso CPU, attese DMA, avanzamento applicativo e costi delle sonde.
+
 Studio iniziale e qualifiche separate per la r5 a `8caabe228351774008f58f93c66f67821f08e9f4`. Il [piano](DESIGN.md) usa i [costi QD1](../mem02/dma/README.md) per generare controfattuali. Nessuna modifica alla candidata o ai coefficienti. La [wiki QK-01](../../../../wiki/docs/testing/qk01.md) raccoglie le prove fisiche successive e le relative limitazioni.
 
 ## Esito delle qualifiche per la r5

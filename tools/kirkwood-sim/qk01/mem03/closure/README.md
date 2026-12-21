@@ -47,3 +47,36 @@ Per ciascuna rotazione da 2.048 operazioni a 4 KiB, `split` separa il tempo host
 Il controllo MD in `check_0011` usa le differenze degli ultimi due campioni di ciascun lotto. Le sonde assenti sono nulle. Il confronto CPU/DMA diretto rimane distinto dai quattro check su X1D e dalle due coppie X0D/X1D storiche. Il piano descrive una prova futura senza autorizzare il banco.
 
 La [sonda nativa e il lettore](native-probe/README.md) hanno un protocollo separato a 4 KiB. I dati della sonda scalare non possono essere passati come risultati di quella nativa.
+
+## Consolidamento dei modelli di servizio
+
+Dalla directory `tools/kirkwood-sim/qk01`, con Python 3.11 o successivo, senza accesso al banco.
+
+~~~sh
+python3 -B -m mem03.closure.consolidate
+python3 -B -m unittest test_mem03_service
+python3 -B -m mem03.closure.consolidate --verify
+~~~
+
+Il primo comando esegue il replay e stampa la sintesi. Il terzo richiede gli allegati `sim-v1` della wiki e confronta tutti e quattro i JSON byte per byte. Per rigenerarli da un checkout pulito usare `--out "$WORK/sim-v1" --revision "$(git rev-parse HEAD)"` al posto di `--verify`, con una destinazione nuova. I manifesti di `v1` e `native-v1`, i pronostici, i registri degli errori e le misure pubblicate restano immutati. Tutti i risultati sono esclusi da taratura e promozione.
+
+### Selezione del riferimento
+
+~~~python
+from mem03.closure.transfer import query, probe, md
+
+control = query(**probe("X0D", "xor_blocks", 4096, family="checkp", reader=True))
+dma = query(**probe("X0D", "dma0", 4096, family="checkp", reader=True))
+bypass = query(**md("X1D", "check_p_dma", selector="0011-on", diagnostic=True))
+~~~
+
+`supported` consente di consultare esclusivamente le metriche esposte in `observation`. Il controllo nativo impiega `arm4regs/do_3`. La scelta al boot con `do_2` ha due buffer. Le serie scalari, i canali e la sonda con parità P ripristinata e verificata hanno chiavi diverse. `avoided` riguarda il singolo lavoro escluso, ad esempio si può evitare il DMA ed eseguire comunque la verifica P. `unmeasured` segnala una lacuna esplicita, `out_of_domain` indica una combinazione non coperta. Il riuso degli otto slot lascia ignota la residenza in cache. Il costo trasferibile rimane nullo in tutti i casi.
+
+### Dati e ipotesi
+
+* `service.py` riapplica i riduttori alle 18 prove con controllo scalare e alle otto con controllo nativo. Quattro controlli di integrità restano separati. Per ogni coppia gli estremi sono relativi all'avvio interno del calcolo. I tagli comuni sono prima fine del corpo, ultimo ritorno dalla chiamata, 500 e 1.000 ms. I primi due si fermano al massimo a 500 ms. Si conta la consegna in (inizio, fine], anche a cavallo di un taglio. La fase intermedia comprende le verifiche esterne, la coda e il lavoro di parità ancora da terminare. Il bilancio delle fasi trascorse lascia esplicito il residuo. Se a,b delimitano submit, c,e il drenaggio e d è il timestamp della callback, (b−a)+(e−c)−(d−a) = (e−d)−(c−b). Poiché c ≥ b, la somma limita inferiormente il tratto dalla callback alla fine del drenaggio. Isolare lo scheduler richiederebbe ulteriori eventi.
+* `handoff.py` usa il calendario SIM-05 e legge solo tre repliche precedenti isolate da 4 KiB con otto slot. Ogni scenario elabora 2.048 richieste, con dati allineati e QD1. Il lettore ripete unità da 128 KiB a 500 µs di servizio, senza lavoro già iniziato al tempo zero. La priorità del produttore consente il rientro immediato. Dopo almeno 5 ms di CPU continua il produttore cede un turno di uguale durata al confine di pagina. Il tempo autonomo procede sullo stesso orologio. I completamenti successivi all'orizzonte di 1 s si drenano separatamente.
+* In questa analisi il tempo scalare isolato è un costo CPU ipotetico e la velocità di `do_3` è un parametro. Lo scenario di base divide il costo per quattro, ripristina in 8 µs e scansiona in 4 µs. Per il DMA `model.split` attribuisce il 10% del tratto invio–callback a invio e IRQ, il resto al motore. Assume CPU per le mappature, preparazione, rilascio e residuo non classificato. La pressione aumenta separatamente i costi di mapping, rilascio e motore. `poll` occupa l'intero core fino all'IRQ simulato. `sleep` offre lo stesso intervallo al lettore, salvo un prefisso di stallo configurabile. Un IRQ e una callback per pagina e un risveglio per sospensione sono ipotesi. La ripresa può costare servizio CPU o soltanto ritardare il produttore. `break_even_xor_ns` indica il costo CPU per chiamata XOR che pareggerebbe la domanda di core del DMA inclusi gli stalli, tolti i costi comuni, a parità di lavoro finito. Ignora arrotondamento delle unità e vincoli di latenza.
+* `observer.py` riproduce le intersezioni delle richieste dashboard e salute sui 12 GET stock. Tiene separati i tick fisici e gli scenari di domanda CPU ipotetica sulle stesse durate. I campioni misurano intervalli delle sonde, senza identificare il lavoro di un processo o il costo di un interrupt.
+
+Il modello di servizio non simula la politica dello scheduler Linux, la coerenza delle cache o le attese del RAID reale. Le otto finestre native restano una verifica retrospettiva. Per valutare una futura previsione occorre congelarla prima di una nuova serie indipendente.
