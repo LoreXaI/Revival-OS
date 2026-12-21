@@ -1,0 +1,144 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Extracted branches only. No kernel module, physical DMA or I/O. */
+#include <assert.h>
+#include <stdbool.h>
+#include <stdint.h>
+#include <stdio.h>
+#define CONFIG_ASYNC_TX_DMA 1
+#define BIT(i) (1U << (i))
+#define MaxSector UINT64_MAX
+#define PAGE_SIZE 4096
+#define READ 0
+#define min(a,b) ((a)<(b)?(a):(b))
+#define READ_ONCE(v) (v)
+#define unlikely(x) (x)
+#define pr_debug(...)
+#define atomic_inc(a) ++*(a)
+#define test_bit(bit,p) (*(p)&BIT(bit))
+#define Faulty 0
+#define In_sync 1
+#define GFP_NOIO 0
+typedef uint64_t sector_t;
+struct page { int dummy; };
+struct bio_vec { struct page *bv_page; int bv_len, bv_offset; };
+struct bvec_iter { sector_t bi_sector; };
+struct bio { struct bvec_iter bi_iter; unsigned int sectors; struct bio_vec item; };
+struct md_rdev { unsigned long flags; sector_t recovery_offset; int nr_pending; };
+struct mddev { struct r5conf *private; unsigned chunk_sectors; int degraded; sector_t reshape_position; };
+struct r5l_log { bool big_stripe_tree; };
+struct r5conf {
+    struct r5l_log *log;
+    int level, skip_copy, bio_split;
+    struct mddev *mddev;
+    unsigned chunk_sectors, prev_chunk_sectors;
+    struct { struct md_rdev *replacement,*rdev; } disks[3];
+};
+struct stripe_head { struct r5conf *raid_conf; };
+static struct md_rdev member={.flags=BIT(In_sync)};
+static struct mddev md={.chunk_sectors=128,.reshape_position=MaxSector};
+static struct r5conf conf={.level=5,.mddev=&md,.chunk_sectors=128,.prev_chunk_sectors=128};
+static struct r5l_log journal;
+static unsigned direct, diverted, nsplit;
+#define bio_sectors(b) ((b)->sectors)
+#define raid5_compute_sector(c,s,p,i,x) (*(i)=0,(s))
+#define r5c_tree_index(c,s) (s)
+#define rcu_read_lock() ((void)0)
+#define rcu_read_unlock() ((void)0)
+static void *radix_tree_lookup(bool *hit,sector_t index){
+    (void)index;
+    return *hit ? hit : NULL;
+}
+/* CACHE */
+#define rdev_has_badblock(r,s,n) false
+#define rdev_dec_pending(r,m) (--(r)->nr_pending)
+#define bio_chain(s,b) ((void)0)
+#define trace_block_split(b,s) ((void)0)
+#define submit_bio_noacct(b) (++nsplit)
+static struct bio first;
+static struct bio *bio_split(struct bio *b,unsigned n,int g,int *p){
+    first=*b;
+    first.sectors=n;
+    b->bi_iter.bi_sector+=n;
+    b->sectors-=n;
+    return &first;
+}
+/* IN_CHUNK */
+/* DIRECT_BRANCH */
+    /* all members healthy, no error, model successful clone issue */
+    rdev->nr_pending--;
+    direct++;
+    return 1;
+}
+/* CHUNK */
+static bool route(struct mddev *mddev, struct bio *bi, int rw) {
+/* DISPATCH */
+    diverted++;
+    return false;
+}
+/* FLAGS */
+struct dma_async_tx_descriptor { int dummy; };
+struct async_submit_ctl {
+    enum async_tx_flags flags;
+    struct dma_async_tx_descriptor *depend_tx;
+    void *cb_fn,*cb_param,*scribble;
+};
+#define init_async_submit(s,fl,t,f,p,w) (*(s)=(struct async_submit_ctl){fl,t,f,p,w})
+#define bio_for_each_segment(v,b,i) for ((v)=(b)->item; (v).bv_len>0; (v).bv_len=0)
+#define RAID5_STRIPE_SIZE(c) 4096
+static unsigned mem03_bypasses;
+static bool mem03_cpu_biofill=true;
+static struct dma_async_tx_descriptor dummy;
+static struct dma_async_tx_descriptor *async_memcpy(struct page *dest, struct page *src,
+        unsigned dest_offset,unsigned src_offset,size_t len,struct async_submit_ctl *submit) {
+    void *device=&dummy;
+/* SELECT */
+    return device ? &dummy : NULL;
+}
+/* COPY */
+static void vector(int write,int src_offset,int dest_offset,int bytes, int sector,
+                   bool dependency,bool expected){
+    struct page page={0}, payload={0}, *stripe=&page;
+    struct stripe_head sh={&conf};
+    struct bio b={.bi_iter.bi_sector=sector,.sectors=bytes/512,.item={&payload,bytes,dest_offset}};
+    unsigned before=mem03_bypasses;
+    async_copy_data(write,&b,&stripe,src_offset,0,dependency?&dummy:NULL,&sh,0);
+    assert(mem03_bypasses-before==expected);
+}
+static unsigned read_request(unsigned start,unsigned sectors){
+    struct bio r={.bi_iter.bi_sector=start,.sectors=sectors};
+    unsigned chunks=0;
+    for(;;){
+        unsigned n=nsplit;
+        assert(route(&md,&r,READ));
+        chunks++;
+        assert(chunks <= 7);
+        if(n==nsplit) return chunks;
+    }
+}
+int main(void){
+    md.private=&conf;
+    conf.disks[0].rdev=&member; /* representative of 3 healthy identical members */
+    for(int i=0;i<3;i++) assert(read_request(0,768)==6);
+    assert(direct==18 && !diverted && !mem03_bypasses);
+    for(unsigned s=0;s<128;s++)
+        for(unsigned n=1;n<=768;n++)
+            assert(read_request(s,n)==(s+n+127)/128);
+    assert(direct==18+128*768+768*767/2 && diverted==0 && !mem03_bypasses);
+    printf("healthy 3 x 384KiB + 98304 requests => direct chunks %u diverted %u\n",direct,diverted);
+    struct bio r={.sectors=8};
+    conf.log=&journal;
+    assert(route(&md,&r,READ)); /* journal alone, cache miss */
+    journal.big_stripe_tree=true; /* positive control: synthetic cache hit */
+    assert(!route(&md,&r,READ));
+    /* Conditional on reaching R5_Wantfill. Stripe scheduling is not executed. */
+    vector(0,0,0,4096,0,false,true);
+    vector(0,0,0,3584,0,false,false);
+    vector(0,0,512,3584,0,false,false);
+    vector(0,512,0,3584,0,false,false);
+    vector(0,0,0,4096,1,false,false);
+    vector(0,0,0,4096,0,true,false);
+    vector(1,0,0,4096,0,false,false);
+    conf.skip_copy=1;
+    vector(1,0,0,4096,0,false,false);
+    printf("conditional cached 4KiB and exclusions PASS bypasses=%u\n",mem03_bypasses);
+}

@@ -75,3 +75,24 @@ done
 ## Completamenti del check P
 
 **Nessuna aggregazione proposta per r5.** Vedi il [confronto e la riproduzione](RESULTS.md), il [protocollo](NOTIFY.md), le [fonti 6282 e 6281](kernel/HISTORY.md), il [percorso Linux X1D](kernel/COMPLETIONS.md), gli [ordini multi-stripe](LIFETIME.md) e la [sonda v3-count facoltativa](probe/count/README.md). Il confronto aggiunge una domanda distinta dalla profondità, ossia quanti risultati può verificare il worker prima di cedere il core. I dati precedenti e le ipotesi S1 direct restano separati.
+
+## Quali operazioni evita già Linux?
+
+[Registro delle decisioni MD](avoidance.py) e [verifica su estratti del kernel](kernel/route/README.md). Prima di assegnare un costo alla copia, conservare ID, settore, lunghezza, geometria attuale e precedente, condizioni per intervallo, operazione, motivo e digest del sorgente. Il primo caso coperto è un READ ordinario RAID5 già arrivato a MD, su Linux 6.12.119. La segmentazione segue il chunk corrente. Quando il percorso diretto è escluso, i segmenti servono solo per la contabilità.
+
+| Stato della singola operazione | Evidenza necessaria | Costo nel modello |
+|---|---|---|
+| `avoided` | Array sano, nessun reshape, confini compatibili, assenza di stripe in cache writeback, membro utilizzabile, nessun bad block e completamento diretto riuscito | Zero per biofill. Rimangono il trasferimento dal membro e la gestione del bio |
+| `executed` | Testimone positivo di biofill nel segmento, per esempio in una fixture esplicita | `copy_cost` usa il modello MEM-03 solo per una singola copia eleggibile di 4 KiB |
+| `unknown` | Decisione non ricostruibile, errore con possibile retry o assenza di testimonianza sul percorso indiretto | Costo nullo in JSON (`null`), escluso dalle stime |
+
+`member_usable` incorpora la scelta del sostituto o membro, il suo stato e l'offset di recupero. `stripe_cached` riguarda la cache del journal RAID5. `read_ok` è il completamento sul membro. Un GET integro, un contatore di deviazioni fermo a zero o l'assenza di eventi NBD da soli non autorizzano a dedurre il percorso. La regola deriva da `raid5_make_request`, `chunk_aligned_read`, `raid5_read_one_chunk` e `raid5_align_endio`. Gli intervalli in byte descrivono la domanda logica. I risparmi fisici e il tempo dell'intera lettura restano da misurare.
+
+Dalla directory qk01, [ingresso sintetico](read-example.json) e regressioni
+
+```bash
+python3 -B -m mem03.avoidance mem03/read-example.json
+python3 -B -m unittest mem03.test_avoidance
+```
+
+[Varianti S1 a due fattori](socket/README.md) per qualificare indipendentemente la riduzione delle copie e il riuso dei socket per singola risposta. Nessuna modifica alle riserve, ai costi storici o alla politica di manutenzione.

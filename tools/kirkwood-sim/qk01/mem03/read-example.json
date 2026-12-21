@@ -1,0 +1,94 @@
+[
+  {
+    "request_id": "healthy-384k",
+    "sector": 0,
+    "sectors": 768,
+    "chunk": 128,
+    "previous": 128,
+    "conditions": [
+      {
+        "healthy": true,
+        "no_reshape": true,
+        "stripe_cached": false,
+        "member_usable": true,
+        "badblock": false,
+        "read_ok": true
+      },
+      {
+        "healthy": true,
+        "no_reshape": true,
+        "stripe_cached": false,
+        "member_usable": true,
+        "badblock": false,
+        "read_ok": true
+      },
+      {
+        "healthy": true,
+        "no_reshape": true,
+        "stripe_cached": false,
+        "member_usable": true,
+        "badblock": false,
+        "read_ok": true
+      },
+      {
+        "healthy": true,
+        "no_reshape": true,
+        "stripe_cached": false,
+        "member_usable": true,
+        "badblock": false,
+        "read_ok": true
+      },
+      {
+        "healthy": true,
+        "no_reshape": true,
+        "stripe_cached": false,
+        "member_usable": true,
+        "badblock": false,
+        "read_ok": true
+      },
+      {
+        "healthy": true,
+        "no_reshape": true,
+        "stripe_cached": false,
+        "member_usable": true,
+        "badblock": false,
+        "read_ok": true
+      }
+    ]
+  },
+  {
+    "request_id": "retry",
+    "sector": 0,
+    "sectors": 8,
+    "chunk": 128,
+    "previous": 128,
+    "conditions": [
+      {
+        "healthy": true,
+        "no_reshape": true,
+        "stripe_cached": false,
+        "member_usable": true,
+        "badblock": false,
+        "read_ok": false
+      }
+    ]
+  },
+  {
+    "request_id": "forced-copy",
+    "sector": 0,
+    "sectors": 8,
+    "chunk": 128,
+    "previous": 128,
+    "conditions": [
+      {
+        "healthy": true,
+        "no_reshape": true,
+        "stripe_cached": true,
+        "member_usable": true,
+        "badblock": false,
+        "read_ok": null,
+        "biofill_seen": true
+      }
+    ]
+  }
+]
