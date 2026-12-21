@@ -335,6 +335,25 @@ Il trasferimento finisce 621 ms prima della mediana prevista, ma l'intervallo pi
 
 La nuova comparativa in standby conserverà le richieste dashboard, le soglie A/A e le stesse condizioni per stock, direct, socket e combinazione. Il profilo richiede una qualifica dedicata prima delle misure. Le precedenti serie in rotazione rimangono separate. [Manifesto del lotto](evidence/eth06/ram05-v1/manifest.json) e [impronte](evidence/eth06/ram05-v1/SHA256SUMS.txt) consentono il riscontro degli allegati.
 
+#### Le consegne a coppie compaiono anche senza ritrasmissioni?
+
+Sì. Sui 33 GET da 49 MiB con una traccia client completa, **15 hanno delta TCP nulli in segmenti e byte ritrasmessi su entrambi gli estremi**. Tutti e 15 mostrano l’alternanza già al ritorno delle chiamate di ricezione del client. Lo stesso vale per i 18 GET con ritrasmissioni in uscita dal NAS. Nei primi otto di questi manca il contatore del PC. RAM-01 ha una traccia client completa e resta escluso dalla qualifica per l’interruzione successiva. Le coorti differiscono per condizioni di prova, dashboard e sorveglianza.
+
+| Intervalli fra consegne in ordine di file (ms) | Inizio→1 | 1→2 | 2→3 | 3→4 | 4→5 | 5→6 | 6→7 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Mediana dei 15 con entrambi i delta a zero | 2.080 | 110 | 1.907 | 94 | 2.004 | 97 | 77 |
+| MEM-03 coppia 05, prima finestra | 1.917 | 159 | 1.723 | 87 | 2.037 | 85 | 91 |
+| MEM-03 coppia 05, seconda finestra | 2.177 | 101 | 1.775 | 77 | 3.206 | 85 | 87 |
+| RAM-05, 272 ritrasmissioni NAS | 1.275 | 103 | 1.623 | 126 | 1.408 | 187 | 7 |
+
+Il criterio descrittivo richiede che il più breve degli intervalli 1, 3 e 5 superi il più lungo degli intervalli 2, 4 e 6 entro ogni GET. Il risultato resta identico togliendo l’attesa iniziale. I sei blocchi interi sono da 8 MiB. L’ultimo da 1 MiB resta a parte. Nei 15 GET senza ritrasmissioni gli estremi sulle consegne sono 1.186 e 298 ms. In 7 casi su 15 il massimo cade tra quarta e quinta consegna, in 9 se si esclude l’attesa iniziale. Nella coppia 05 questo intervallo cresce di 1.170 ms a contatori invariati. Le ritrasmissioni possono amplificare le pause, ma il fenomeno si presenta anche in loro assenza.
+
+**Dove si osserva la coppia.** Il client di RAM-05 mantiene due richieste asincrone aperte per 4,709 s su 4,730 s (99,56%). La finestra predefinita da 16 MiB scorre. Il client ha già chiesto il terzo blocco a 1.275,946 ms, prima del completamento del secondo a 1.376,796 ms. Succede anche per 5 prima di 4 e 7 prima di 6. Tutti e sette i controlli dei crediti consentono l’invio. Le scritture locali durano complessivamente 11,812 ms. In sei GET su 33, due dei quali senza ritrasmissioni, il secondo completamento precede il primo e il client consegna comunque gli offset in ordine.
+
+I tempi di ricezione sono quelli dei callback sul PC. Mancano i tempi sul filo e quelli di preparazione sul NAS per singola risposta. Il numero di richieste aperte sul client lascia indeterminato il parallelismo effettivo sul server e su CESA. I due campioni TCP di RAM-05 danno 393.856 byte ritrasmessi, in media 1.448 byte per segmento. Non consentono di collocare le 272 ritrasmissioni nella pausa 2→3 o nelle altre. Il modello combinato avvia la READ successiva dopo ogni consegna. Per la prossima validazione resta da distinguere la finestra del client dal servizio sul NAS. Previsioni congelate e criteri A/A restano invariati.
+
+Il [dataset di tempi relativi](evidence/eth06/read-pairs-v1/input.json) conserva i ritorni API in ordine di file. Il [riepilogo e dettaglio per GET](evidence/eth06/read-pairs-v1/result.json) ricostruisce anche l’ordine temporale dei callback e la durata con zero, una e due richieste pendenti. Il [manifesto](evidence/eth06/read-pairs-v1/manifest.json) riporta il comando di verifica e le [impronte](evidence/eth06/read-pairs-v1/SHA256SUMS.txt) coprono l’estratto. Analisi retrospettiva dei soli archivi, senza nuovi trasferimenti o ricalibrazione.
+
 #### Comparativa Samba in standby
 
 Il [profilo separato e08-standby](evidence/eth06/standby-v1/design.json) conserva i limiti di MEM-03 per Samba isolato, i quattro programmi S1 e il contenuto da 49 MiB in RAM. La qualifica del canale senza client e il GET diagnostico senza interrogazioni dashboard sono preliminari. Il [calendario congelato](evidence/eth06/standby-v1/schedule.json) esclude entrambi dal calcolo dei margini.

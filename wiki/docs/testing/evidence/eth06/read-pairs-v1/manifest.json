@@ -1,0 +1,17 @@
+{
+  "attachments": {
+    "input.json": "c95fc1aaa3260f2afdede456de894add9471e85719f97bb38f4b4334e2f165ca",
+    "result.json": "e36d23d87bb8b997438010dce2f90201b6800c8ad8aa348045c9e58b61bbd458"
+  },
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01 run python3 -B -m eth06.observer.read_pairs ../../../wiki/docs/testing/evidence/eth06/read-pairs-v1"
+  ],
+  "scope": "Client API return times from 33 archived 49 MiB GET traces. No new traffic, scoring or model fitting. RAM01 was interrupted after delivery. Missing PC counters remain null.",
+  "sources": {
+    "pairs-a1_sha256": "5b187ef8bc4dcfa4f71413c09ca1e406120ac54c788ad57f0f88038d9677ce0b",
+    "pairs-a2_sha256": "c5eef37a3a8793b6596b6f38d994c9381d69837c51df938875fc26d810416610",
+    "reducer_sha256": "acdb3cad878a8e51fade54f35c9d797a21beb053a077edcf7c30e26f709392ab"
+  },
+  "topic": "eth06",
+  "version": "read-pairs-v1"
+}
