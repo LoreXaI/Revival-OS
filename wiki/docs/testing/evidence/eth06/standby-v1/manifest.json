@@ -1,0 +1,20 @@
+{
+  "attachments": {
+    "controls.json": "15be24de618edde6e1c7ba042ba0950137a3c9be1c6cf256e35aae019f9e4672",
+    "design.json": "397e8fe0806b97cc27831ea0c021c8597f90473da3052ee4b5e365bcfc197f31",
+    "forecasts.json": "8b6f974c5129a9505e348973483245219d04a6c25cbd26b22e80177cf64d66b2",
+    "guard.json": "30202a3a34dc063cd01a1859307825bd333f627c3e3db604e721fc8f7c1bc589",
+    "schedule.json": "1b19052c16e72947a9e1230b3590f0504fef48430d3234eb9a84279eb38aa322"
+  },
+  "reproduce": [
+    "Verify the hashes of schedule, conditions and guard against design.json. Rebuild the fixture with the recipe in tools/kirkwood-sim/qk01/eth06/observer/standby. Check the two architectures separately.",
+    "Count 12 AA slots before the four quartets followed by the closing pair. Exclude both pilots. Compare the nine limits against the solo subset of the MEM-03 protocol and preserve all previous cohorts."
+  ],
+  "scope": "Separate standby profile fixed before any new measurements. Prior sensitivity grid is immutable. No physical verdict in this plan.",
+  "sources": {
+    "parent": "13317a53afb89a4cb8bdbb1f6e54e99cacba9d10",
+    "retained_instrument": "c7e19c5876bf20e79473a7b728847261b041c0ff3126ea80290aebec247f6185"
+  },
+  "topic": "eth06",
+  "version": "standby-v1"
+}

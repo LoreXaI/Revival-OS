@@ -1,0 +1,333 @@
+{
+  "boot_sha256": "403a4bb0488e54382c129532e98216c8662ec61543c493d09c47096405d1e3a5",
+  "bundles": {
+    "health": "7f3209ed75f2628439f8b02f9a7964c96202d4499c2dc40f29d01bd6eb133868",
+    "irq": "8ade9cd8163350b10bc577b338681b779c7f3298818d59a8723680637fb41c9e"
+  },
+  "client_sha256": "05b8a3f871e5748a2a3dcba73cc3ec1e33255a3187922058f15aa4d20737821c",
+  "dashboard": true,
+  "fit_allowed": false,
+  "guard_sha256": "30202a3a34dc063cd01a1859307825bd333f627c3e3db604e721fc8f7c1bc589",
+  "kit_sha256": {
+    "A": "9d021320e7a89860dded4e09bedfd49477c44c97a62933fe8f60a963c58f3c1e",
+    "B": "6606ecf61ce54b8b0c3f5b6a21521421e07b8216d770fe899c1a74bd7dcf8327",
+    "C": "ffa16481eb35e6c1974d0a5fbcaa86d441e9bd0d9ad1c88ef79def8bcfc485e4",
+    "D": "1a9a4dcee3c79644c1ce8676482a11849913f1dd3f434aac61b4f32ff5cb6300"
+  },
+  "load": "solo",
+  "p1_sha256": "f84e7320300dc3f706383d9da3c0f14327514caa1ff747437447821bc6e63794",
+  "path_sha256": "eedd0d63e3203aa03a47fff5054161b55a5a80c1a515fbc13618837cad6934e1",
+  "pilot_ids": [
+    "sys01-e08-standby-guard-01",
+    "sys01-e08-standby-stock-01"
+  ],
+  "plan_sha256": "be4ec761394366311014b68982ee0ce64ec2770065fe143cff832cb9001f3949",
+  "probe": "off",
+  "profile": "e08-standby",
+  "protocol_sha256": "850d4e5a7acb6280ba36b54f58e9aa7f6cf4446086853ac3ce282afbdb805c97",
+  "provider_actual": null,
+  "schedule": [
+    {
+      "arm": "A",
+      "id": "sys01-e08-standby-aa-01-1",
+      "logical_id": "m03c-solo-aa-01-1",
+      "order": "AA",
+      "pair": 1,
+      "phase": "aa",
+      "position": 1,
+      "profile": "solo"
+    },
+    {
+      "arm": "A",
+      "id": "sys01-e08-standby-aa-01-2",
+      "logical_id": "m03c-solo-aa-01-2",
+      "order": "AA",
+      "pair": 1,
+      "phase": "aa",
+      "position": 2,
+      "profile": "solo"
+    },
+    {
+      "arm": "A",
+      "id": "sys01-e08-standby-aa-02-1",
+      "logical_id": "m03c-solo-aa-02-1",
+      "order": "AA",
+      "pair": 2,
+      "phase": "aa",
+      "position": 1,
+      "profile": "solo"
+    },
+    {
+      "arm": "A",
+      "id": "sys01-e08-standby-aa-02-2",
+      "logical_id": "m03c-solo-aa-02-2",
+      "order": "AA",
+      "pair": 2,
+      "phase": "aa",
+      "position": 2,
+      "profile": "solo"
+    },
+    {
+      "arm": "A",
+      "id": "sys01-e08-standby-aa-03-1",
+      "logical_id": "m03c-solo-aa-03-1",
+      "order": "AA",
+      "pair": 3,
+      "phase": "aa",
+      "position": 1,
+      "profile": "solo"
+    },
+    {
+      "arm": "A",
+      "id": "sys01-e08-standby-aa-03-2",
+      "logical_id": "m03c-solo-aa-03-2",
+      "order": "AA",
+      "pair": 3,
+      "phase": "aa",
+      "position": 2,
+      "profile": "solo"
+    },
+    {
+      "arm": "A",
+      "id": "sys01-e08-standby-aa-04-1",
+      "logical_id": "m03c-solo-aa-04-1",
+      "order": "AA",
+      "pair": 4,
+      "phase": "aa",
+      "position": 1,
+      "profile": "solo"
+    },
+    {
+      "arm": "A",
+      "id": "sys01-e08-standby-aa-04-2",
+      "logical_id": "m03c-solo-aa-04-2",
+      "order": "AA",
+      "pair": 4,
+      "phase": "aa",
+      "position": 2,
+      "profile": "solo"
+    },
+    {
+      "arm": "A",
+      "id": "sys01-e08-standby-aa-05-1",
+      "logical_id": "m03c-solo-aa-05-1",
+      "order": "AA",
+      "pair": 5,
+      "phase": "aa",
+      "position": 1,
+      "profile": "solo"
+    },
+    {
+      "arm": "A",
+      "id": "sys01-e08-standby-aa-05-2",
+      "logical_id": "m03c-solo-aa-05-2",
+      "order": "AA",
+      "pair": 5,
+      "phase": "aa",
+      "position": 2,
+      "profile": "solo"
+    },
+    {
+      "arm": "A",
+      "id": "sys01-e08-standby-aa-06-1",
+      "logical_id": "m03c-solo-aa-06-1",
+      "order": "AA",
+      "pair": 6,
+      "phase": "aa",
+      "position": 1,
+      "profile": "solo"
+    },
+    {
+      "arm": "A",
+      "id": "sys01-e08-standby-aa-06-2",
+      "logical_id": "m03c-solo-aa-06-2",
+      "order": "AA",
+      "pair": 6,
+      "phase": "aa",
+      "position": 2,
+      "profile": "solo"
+    },
+    {
+      "arm": "A",
+      "id": "sys01-e08-standby-abcd-01-1",
+      "logical_id": "m03c-solo-ab-01-1",
+      "order": "ABDC",
+      "pair": 1,
+      "phase": "ab",
+      "position": 1,
+      "profile": "solo"
+    },
+    {
+      "arm": "B",
+      "id": "sys01-e08-standby-abcd-01-2",
+      "logical_id": "m03c-solo-ab-01-2",
+      "order": "ABDC",
+      "pair": 1,
+      "phase": "ab",
+      "position": 2,
+      "profile": "solo"
+    },
+    {
+      "arm": "D",
+      "id": "sys01-e08-standby-abcd-01-3",
+      "logical_id": "m03c-solo-ab-01-3",
+      "order": "ABDC",
+      "pair": 1,
+      "phase": "ab",
+      "position": 3,
+      "profile": "solo"
+    },
+    {
+      "arm": "C",
+      "id": "sys01-e08-standby-abcd-01-4",
+      "logical_id": "m03c-solo-ab-01-4",
+      "order": "ABDC",
+      "pair": 1,
+      "phase": "ab",
+      "position": 4,
+      "profile": "solo"
+    },
+    {
+      "arm": "B",
+      "id": "sys01-e08-standby-abcd-02-1",
+      "logical_id": "m03c-solo-ab-02-1",
+      "order": "BCAD",
+      "pair": 2,
+      "phase": "ab",
+      "position": 1,
+      "profile": "solo"
+    },
+    {
+      "arm": "C",
+      "id": "sys01-e08-standby-abcd-02-2",
+      "logical_id": "m03c-solo-ab-02-2",
+      "order": "BCAD",
+      "pair": 2,
+      "phase": "ab",
+      "position": 2,
+      "profile": "solo"
+    },
+    {
+      "arm": "A",
+      "id": "sys01-e08-standby-abcd-02-3",
+      "logical_id": "m03c-solo-ab-02-3",
+      "order": "BCAD",
+      "pair": 2,
+      "phase": "ab",
+      "position": 3,
+      "profile": "solo"
+    },
+    {
+      "arm": "D",
+      "id": "sys01-e08-standby-abcd-02-4",
+      "logical_id": "m03c-solo-ab-02-4",
+      "order": "BCAD",
+      "pair": 2,
+      "phase": "ab",
+      "position": 4,
+      "profile": "solo"
+    },
+    {
+      "arm": "C",
+      "id": "sys01-e08-standby-abcd-03-1",
+      "logical_id": "m03c-solo-ab-03-1",
+      "order": "CDBA",
+      "pair": 3,
+      "phase": "ab",
+      "position": 1,
+      "profile": "solo"
+    },
+    {
+      "arm": "D",
+      "id": "sys01-e08-standby-abcd-03-2",
+      "logical_id": "m03c-solo-ab-03-2",
+      "order": "CDBA",
+      "pair": 3,
+      "phase": "ab",
+      "position": 2,
+      "profile": "solo"
+    },
+    {
+      "arm": "B",
+      "id": "sys01-e08-standby-abcd-03-3",
+      "logical_id": "m03c-solo-ab-03-3",
+      "order": "CDBA",
+      "pair": 3,
+      "phase": "ab",
+      "position": 3,
+      "profile": "solo"
+    },
+    {
+      "arm": "A",
+      "id": "sys01-e08-standby-abcd-03-4",
+      "logical_id": "m03c-solo-ab-03-4",
+      "order": "CDBA",
+      "pair": 3,
+      "phase": "ab",
+      "position": 4,
+      "profile": "solo"
+    },
+    {
+      "arm": "D",
+      "id": "sys01-e08-standby-abcd-04-1",
+      "logical_id": "m03c-solo-ab-04-1",
+      "order": "DACB",
+      "pair": 4,
+      "phase": "ab",
+      "position": 1,
+      "profile": "solo"
+    },
+    {
+      "arm": "A",
+      "id": "sys01-e08-standby-abcd-04-2",
+      "logical_id": "m03c-solo-ab-04-2",
+      "order": "DACB",
+      "pair": 4,
+      "phase": "ab",
+      "position": 2,
+      "profile": "solo"
+    },
+    {
+      "arm": "C",
+      "id": "sys01-e08-standby-abcd-04-3",
+      "logical_id": "m03c-solo-ab-04-3",
+      "order": "DACB",
+      "pair": 4,
+      "phase": "ab",
+      "position": 3,
+      "profile": "solo"
+    },
+    {
+      "arm": "B",
+      "id": "sys01-e08-standby-abcd-04-4",
+      "logical_id": "m03c-solo-ab-04-4",
+      "order": "DACB",
+      "pair": 4,
+      "phase": "ab",
+      "position": 4,
+      "profile": "solo"
+    },
+    {
+      "arm": "A",
+      "id": "sys01-e08-standby-aa-end-01-1",
+      "logical_id": "m03c-solo-end-01-1",
+      "order": "AA",
+      "pair": 1,
+      "phase": "end",
+      "position": 1,
+      "profile": "solo"
+    },
+    {
+      "arm": "A",
+      "id": "sys01-e08-standby-aa-end-01-2",
+      "logical_id": "m03c-solo-end-01-2",
+      "order": "AA",
+      "pair": 1,
+      "phase": "end",
+      "position": 2,
+      "profile": "solo"
+    }
+  ],
+  "schema": "sys01-standby-aa-v1",
+  "smbd_sha256": "3f59253ddf403bc37a519322bcd51d3de6faccf709a4aa6a7860977f332db48f"
+}

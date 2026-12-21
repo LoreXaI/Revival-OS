@@ -1,0 +1,115 @@
+--- a/health/health.c
++++ b/health/health.c
+@@ -111 +111 @@
+-enum partial health_member_check(const struct health_members *m,unsigned ages[2])
++enum partial health_member_check(const struct health_members *m,struct standby_status *out)
+@@ -114,2 +114,2 @@
+-    unsigned seen=0,a[2]={0};
+-    if(!ages || !m || !uptime(m->uptime,&now) || !complete(m->publication)) return HALT;
++    unsigned seen=0;
++    if(!out || !m || !uptime(m->uptime,&now) || !complete(m->publication)) return HALT;
+@@ -132,3 +132,11 @@
+-        if((seen & (1u<<i)) || !eq(v[2],"spinning") || !eq(v[5],"passed") || !eq(v[6],"good") ||
+-            !decimal(v[3],&stamp) || stamp>published || now-stamp>=1800) return HALT;
+-        a[i]=(unsigned)(now-stamp);
++        if((seen & (1u<<i)) || !eq(v[2],"standby") || !eq(v[3],"-") || !eq(v[4],"-") ||
++           !eq(v[5],"passed") || !eq(v[6],"good")) return HALT;
++        struct bytes h=m->diagnostic[i],a[5];
++        uint64_t seq;
++        if(!complete(h) || !fields(take(&h,'\n'),a,5) || h.n ||
++           !decimal(a[0],&seq) || seq!=key || !eq(a[1],"passed") ||
++           !eq(a[2],"good") || !decimal(a[3],&stamp) || stamp>published ||
++           !eq(a[4],"yes")) return HALT;
++        /* This stamp identifies a diagnostic cache, never a current attribute. */
++        out->id[i]=key;
++        out->stamp[i]=stamp;
+@@ -140 +148,2 @@
+-    memcpy(ages,a,sizeof(a));
++    out->observed=now;
++    out->published=published;
+--- a/health/health.h
++++ b/health/health.h
+@@ -11,0 +12 @@
++struct standby_status { uint64_t observed,published,id[2],stamp[2]; };
+@@ -13 +14 @@
+-    struct bytes uptime, diskseq[2], publication, state[2];
++    struct bytes uptime, diskseq[2], publication, state[2], diagnostic[2];
+@@ -18 +19 @@
+-enum partial health_member_check(const struct health_members *members, unsigned ages[2]);
++enum partial health_member_check(const struct health_members *members, struct standby_status *out);
+--- a/health/health_reader.c
++++ b/health/health_reader.c
+@@ -195 +195,20 @@
+-static bool members(int fd,unsigned ages[2],uint64_t ids[2])
++/* Diagnostic completeness is the final "yes" in the header, as in
++ * standby_health. The JSON body is not consumed or exported. */
++static struct bytes header(int root,const char *path,char buf[128])
++{
++    int fd=regular(root,path,O_NOFOLLOW);
++    if(fd<0) return (struct bytes){0};
++    size_t n=0;
++    char *end=NULL;
++    while(n<128 && !end){
++        ssize_t got=read(fd,buf+n,128-n);
++        if(got<0 && errno==EINTR) continue;
++        if(got<=0) break;
++        end=memchr(buf+n,'\n',(size_t)got);
++        n+=(size_t)got;
++    }
++    if(close(fd) || !end) return (struct bytes){0};
++    return (struct bytes){buf,(size_t)(end-buf)+1};
++}
++
++static bool members(int fd,struct standby_status *out)
+@@ -202 +221,14 @@
+-    m.publication=get(fd,"run/revival-storage-health/protection-input",65536);
++    char buf[2][128];
++    int dir=openat(fd,"run/revival-storage-health",READER|O_NOFOLLOW|O_DIRECTORY);
++    if(dir<0) return false;
++    int pub=regular(dir,"protection-input",O_NOFOLLOW);
++    if(pub<0){ close(dir); return false; }
++    m.publication=get(dir,"protection-input",65536);
++    m.diagnostic[0]=header(dir,"diagnostic-0",buf[0]);
++    m.diagnostic[1]=header(dir,"diagnostic-1",buf[1]);
++    struct stat held,live;
++    bool same=!fstat(pub,&held) &&
++        !fstatat(dir,"protection-input",&live,AT_SYMLINK_NOFOLLOW) &&
++        held.st_dev==live.st_dev && held.st_ino==live.st_ino;
++    if(close(pub)) same=false;
++    if(close(dir) || !same) return false;
+@@ -209,7 +241 @@
+-    if(health_member_check(&m,ages)!=REQUIRE_IDENTITY) return false;
+-    for(int i=0;i<2;++i){
+-        char *s=(char *)m.diskseq[i].p;
+-        s[m.diskseq[i].n-1]=0;
+-        if(!number(s,&ids[i])) return false;
+-    }
+-    return true;
++    return health_member_check(&m,out)==REQUIRE_IDENTITY;
+@@ -388 +414 @@
+-    unsigned age[2];
++    struct standby_status standby;
+@@ -394 +419,0 @@
+-    uint64_t ids[2];
+@@ -406,2 +431,2 @@
+-    if(!members(g->fd,r->age,ids)) return "storage";
+-    if(!identity(g,ids,r->digest)) return "identity";
++    if(!members(g->fd,&r->standby)) return "storage";
++    if(!identity(g,r->standby.id,r->digest)) return "identity";
+@@ -444,0 +470 @@
++    struct standby_status prev={0};
+@@ -460,0 +487,6 @@
++        const struct standby_status *s=&r.standby;
++        if(!why && expected>1 && (s->observed<prev.observed || s->published<prev.published ||
++           memcmp(s->id,prev.id,sizeof(prev.id)) || memcmp(s->stamp,prev.stamp,sizeof(prev.stamp))))
++            why="storage";
++        prev=*s;
++        /* Fixed 30-minute policy, verified independently at both edges. */
+@@ -462,2 +494,5 @@
+-            : snprintf(out,sizeof(out),"%s%u %s passed,good,%u passed,good,%u obs=%s,-,%" PRIu64
+-                ",%" PRIu64 ",%" PRIu64 "\n",prefix,expected,r.digest,r.age[0],r.age[1],
++            : snprintf(out,sizeof(out),"%s%u %s standby=%" PRIu64 ",%" PRIu64 ",30"
++                " %" PRIu64 ",%" PRIu64 " %" PRIu64 ",%" PRIu64
++                " obs=%s,-,%" PRIu64 ",%" PRIu64 ",%" PRIu64 "\n",
++                prefix,expected,r.digest,s->observed,s->published,
++                s->id[0],s->stamp[0],s->id[1],s->stamp[1],

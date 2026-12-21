@@ -1,0 +1,64 @@
+{
+  "authorization": false,
+  "clock": "host monotonic",
+  "conditions": "8b6f974c5129a9505e348973483245219d04a6c25cbd26b22e80177cf64d66b2",
+  "dashboard": {
+    "comparison": true,
+    "errors": 0,
+    "min_success": 3,
+    "offset_ms": 150,
+    "period_ms": 1000,
+    "pilots": false,
+    "selector": "requests started within [begin,end), including replies after end"
+  },
+  "earlier_instrument": "c7e19c5876bf20e79473a7b728847261b041c0ff3126ea80290aebec247f6185",
+  "eligibility": "One block at a time after the preceding control closed. Stop on invalidity, preserve all observations. No selective retries.",
+  "fit_allowed": false,
+  "gates": [
+    "no GET",
+    "single stock RAM OFF",
+    "six AA pairs ON",
+    "four quartets ON",
+    "closing pair ON"
+  ],
+  "guard": "30202a3a34dc063cd01a1859307825bd333f627c3e3db604e721fc8f7c1bc589",
+  "kit": {
+    "b1": "9e5d8a722b8462cbb78eec84c56500c33b8c8c3b400de79d7ab23f18bd2c6934",
+    "b2": "8e771c100b1fee2b88dced56182dc72f9c4003d43d95c45fb34063f2d976500e",
+    "b3": "4b9f85d9a67b01b797466f440b6838cb9da2aba7519a9edea4adcd46450ce077",
+    "standby-a1": "a6e3098896b3a6eb8ce0599b0d9edf537edddc1503f65d9d9c8f00d1bbca62d9",
+    "standby-a2": "8b03d6810c74435ed29a82eec95b53e9459a8ddc5765b17de1bec7a39aa1e0d0",
+    "standby-a3": "2b2d28d435882b127c94a0e31b56235949cb30f1fb1e26147f78c8afd7061969"
+  },
+  "mapping": {
+    "A": "0010",
+    "B": "1010",
+    "C": "0110",
+    "D": "1110"
+  },
+  "plan": "1b19052c16e72947a9e1230b3590f0504fef48430d3234eb9a84279eb38aa322",
+  "promotion": false,
+  "protocol": "850d4e5a7acb6280ba36b54f58e9aa7f6cf4446086853ac3ce282afbdb805c97",
+  "schema": "sys01-samba-standby-freeze-v1",
+  "storage": {
+    "attributes": null,
+    "disks": 2,
+    "idle": true,
+    "past_diagnostic": "both passed, good and complete; preserve cache age",
+    "persistent_identity": true,
+    "reject_on": [
+      "wake",
+      "I/O delta",
+      "inflight at either edge",
+      "member or diagnostic change",
+      "unknown",
+      "power change",
+      "unsafe protection",
+      "missing post",
+      "incomplete cleanup",
+      "unverified generation"
+    ],
+    "standby": true,
+    "unobserved_transition_without_io_excluded": false
+  }
+}

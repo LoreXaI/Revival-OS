@@ -335,6 +335,24 @@ Il trasferimento finisce 621 ms prima della mediana prevista, ma l'intervallo pi
 
 La nuova comparativa in standby conserverà le richieste dashboard, le soglie A/A e le stesse condizioni per stock, direct, socket e combinazione. Il profilo richiede una qualifica dedicata prima delle misure. Le precedenti serie in rotazione rimangono separate. [Manifesto del lotto](evidence/eth06/ram05-v1/manifest.json) e [impronte](evidence/eth06/ram05-v1/SHA256SUMS.txt) consentono il riscontro degli allegati.
 
+#### Comparativa Samba in standby
+
+Il [profilo separato e08-standby](evidence/eth06/standby-v1/design.json) conserva i limiti di MEM-03 per Samba isolato, i quattro programmi S1 e il contenuto da 49 MiB in RAM. La qualifica del canale senza client e il GET diagnostico senza interrogazioni dashboard sono preliminari. Il [calendario congelato](evidence/eth06/standby-v1/schedule.json) esclude entrambi dal calcolo dei margini.
+
+| Fase | Ordine | Criterio di passaggio |
+|---|---|---|
+| Riferimento | Sei coppie AA | Dodici finestre valide, stabilità e margini entro le nove soglie |
+| Confronto | ABDC · BCAD · CDBA · DACB | Risparmio ripetibile oltre il margine, nessuna regressione oltre soglia |
+| Controllo conclusivo | AA | Rientro e deriva entro i margini congelati |
+
+A è il percorso ordinario, B direct, C riuso socket e D la combinazione. Per tutte le finestre comparative le richieste dashboard cominciano a 150 ms dalla richiesta del GET e proseguono a 1 Hz. Contano quelle avviate da begin incluso a end escluso, anche quando la risposta termina dopo end. Occorrono almeno tre successi e nessun errore. Restano separati i risultati in rotazione e le serie precedenti.
+
+Il [lettore dedicato](evidence/eth06/standby-v1/guard.json) controlla i due stati standby pubblicati, le identità dei dischi e le intestazioni diagnostiche. Una diagnosi conservata con esito buono mantiene la propria età. Temperatura attuale ed età degli attributi correnti restano assenti. La pubblicazione deve avere al massimo 330 s. Cadenze e soglie di salute e IRQ rimangono invariate. Il banco non invia comandi ATA. I [controlli su host e ARM926](evidence/eth06/standby-v1/controls.json) includono casi in cui il lettore da solo non rileva attività ai bordi.
+
+Su ogni finestra il supervisore deve verificare identità, profilo, generazioni, esito di protezione, assenza di richieste in corso ai bordi e assenza di variazioni dei contatori I/O su md0, dischi e partizioni. Un cambio di stato rilevato, un risveglio registrato o un'attività storage invalidano la finestra. Rimane possibile un transitorio senza I/O fra osservazioni. Nessun recupero selettivo dei casi non riusciti.
+
+Le [previsioni per fase](evidence/eth06/standby-v1/forecasts.json) sono tratte dalla griglia precedente. Nel caso centrale, a parità di fase, il quarto risparmio ordinato su otto è 105,1 ms per direct e 16,6 ms per socket rispetto ad A. Il pavimento di risoluzione della CPU complessiva è 100 ms. La distinzione sperimentale di direct dipende quindi dai nuovi margini. Il profilo resta escluso dal punteggio predittivo e dalla taratura. [Manifesto del piano](evidence/eth06/standby-v1/manifest.json) e [impronte](evidence/eth06/standby-v1/SHA256SUMS.txt) precedono la qualifica fisica.
+
 **Ordine delle modifiche SYS-01.** La [selezione su nove avvii di QK-01](evidence/eth06/resume-v2/selection.json) privilegia il web autonomo. A parità di cicli, la variante riduce da 36 a 30 le creazioni per controllo LAN/TLS. La stima su 300 s è di 648, 660 e 648 creazioni evitate nelle tre fasi. La [doppia composizione offline](evidence/eth06/resume-v2/web-image.json) conserva i nove file storage e cambia soltanto la libreria web. Il ritorno usa l'immagine originale verificata. La prova non misura risparmio CPU sul NAS. I sensori restano separati e subordinati a continuità del PIC, freschezza dei dati e ripiego sicuro.
 
 La [prova di recupero in QEMU ARM926](evidence/eth06/resume-v2/web-rescue.json) ha eseguito i due percorsi e08 → web → e08 e web → e08 → web su supporti virtuali distinti. Sei avvii di soccorso senza rete, quattro riletture di p1, contenuto di p2 e GPT invariati, digest integrale del disco ripristinato in entrambi i versi. Due chiavi errate e quattro tentativi con p2 montata sono stati respinti. SWUpdate prepara su una copia separata. Il soccorso riceve il pacchetto già predisposto sul disco di prova. Rimangono da verificare la continuità sullo stesso supporto e l'avvio dei servizi della variante.
