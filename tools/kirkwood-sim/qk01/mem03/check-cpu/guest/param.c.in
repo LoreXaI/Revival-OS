@@ -1,0 +1,7 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/* ARM926 in-memory guest fixture. No hardware or I/O. */
+#include <linux/module.h>
+static bool mem03_cpu_check_p;
+module_param(mem03_cpu_check_p, bool, 0444);
+MODULE_LICENSE("GPL");
+MODULE_DESCRIPTION("MEM-03 ARM926 inert parameter fixture");

@@ -1,0 +1,51 @@
+#!/bin/busybox sh
+# Guest init only. Exit before any mounts when run as an ordinary process.
+[ "$$" = 1 ] || exit 2
+set -eu
+b=/bin/busybox
+lib=/usr/lib/revival/usb-update
+finish() {
+ rc=$?
+ trap - EXIT
+ "$b" cat <<LINE
+GUEST_PARAM_EXIT=$rc
+LINE
+ /guest-exit
+}
+trap finish EXIT
+"$b" mount -t proc proc /proc
+"$b" mount -t sysfs -o ro sysfs /sys
+readp() {
+ p=/sys/module/$1/parameters/mem03_cpu_check_p
+ test "$("$b" stat -c '%u:%g:%a' "$p")" = 0:0:444
+ val=$("$b" cat "$p")
+ "$b" cat <<LINE
+PARAM $1 requested=1 readback=$val
+LINE
+ test "$val" = "$2"
+}
+test ! -e /sys/module/mem03_old
+test ! -e /sys/module/mem03_new
+"$b" insmod /run/mem03_old.ko mem03_cpu_check_p=1
+readp mem03_old N
+reject() {
+ expected=$1
+ shift
+ rc=0
+ "$lib/ld-linux.so.3" --library-path "$lib" /run/load-param "$@" || rc=$?
+ test "$rc" = "$expected"
+ test ! -e /sys/module/mem03_new
+}
+reject 2 /run/mem03_old.ko
+reject 2 /run/revival-xor-0123abcd/async_xor.ko mem03_cpu_check_p=0
+reject 3 /run/revival-xor-0123abcf/async_xor.ko
+reject 4 /run/revival-xor-0123abce/async_xor.ko
+"$b" cat <<LINE
+GUEST_PARAM_NEGATIVE=4
+LINE
+"$lib/ld-linux.so.3" --library-path "$lib" /run/load-param /run/revival-xor-0123abcd/async_xor.ko
+readp mem03_new Y
+readp mem03_old N
+"$b" cat <<LINE
+PASS_PARAM_GUEST
+LINE

@@ -1,0 +1,21 @@
+dir /dev 0755 0 0
+nod /dev/console 0600 0 0 c 5 1
+dir /proc 0755 0 0
+dir /sys 0755 0 0
+dir /run 0755 0 0
+dir /run/revival-xor-0123abcd 0700 0 0
+dir /bin 0755 0 0
+file /init init 0755 0 0
+file /bin/busybox busybox 0755 0 0
+file /guest-exit guest-exit 0755 0 0
+dir /usr 0755 0 0
+dir /usr/lib 0755 0 0
+dir /usr/lib/revival 0755 0 0
+dir /usr/lib/revival/usb-update 0755 0 0
+file /usr/lib/revival/usb-update/ld-linux.so.3 runtime-loader 0755 0 0
+file /usr/lib/revival/usb-update/libc.so.6 runtime-libc 0644 0 0
+file /run/mem03_old.ko m/mem03_old.ko 0600 0 0
+file /run/revival-xor-0123abcd/async_xor.ko m/mem03_new.ko 0600 0 0
+file /run/load-param load-param 0600 0 0
+dir /run/revival-xor-0123abce 0700 0 0
+file /run/revival-xor-0123abce/async_xor.ko m/mem03_new.ko 0644 0 0
