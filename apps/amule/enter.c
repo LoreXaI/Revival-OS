@@ -10,6 +10,7 @@
 #include <unistd.h>
 
 #include "../../buildroot/full-system/apps/app-work.h"
+#include "../../buildroot/full-system/apps/app-identity.h"
 
 #define AMULE_UID 454
 #define AMULE_GID 454
@@ -33,11 +34,8 @@ int main(int argc, char **argv)
     struct rlimit files = {1024, 1024};
     pid_t parent = getppid();
     if (parent <= 1 || setrlimit(RLIMIT_CORE, &cores) ||
-        setrlimit(RLIMIT_NOFILE, &files) || chroot(JAIL) || chdir("/") ||
-        setgroups(0, NULL) || setresgid(AMULE_GID, AMULE_GID, AMULE_GID) ||
-        setresuid(AMULE_UID, AMULE_UID, AMULE_UID) ||
-        prctl(PR_SET_PDEATHSIG, SIGTERM, 0, 0, 0) || getppid() != parent ||
-        prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0)) {
+        setrlimit(RLIMIT_NOFILE, &files) || app_enter_service(JAIL, AMULE_UID, AMULE_GID, NULL) ||
+        prctl(PR_SET_PDEATHSIG, SIGTERM, 0, 0, 0) || getppid() != parent) {
         perror("aMule isolation");
         return EXIT_FAILURE;
     }

@@ -31,7 +31,22 @@
     ["write", "Lettura e scrittura"],
   ]);
   const encryptionLabels = new Map([["required", "Obbligatoria"], ["if_required", "Su richiesta"]]);
+  const privateLimit = 6;
+  const privateGroup = find("private-group");
+  const privateMode = find("private-mode");
+  const privateSave = find("private-save");
+  const privateStatus = find("private-status");
+  const privateVolumes = new Map([["ready", "Disponibile"], ["read-only", "Sola lettura"],
+    ["unavailable", "Non disponibile"]]);
+  const privateModes = new Map([["read", "Sola lettura"], ["write", "Lettura e scrittura"], ["off", "Revocato"]]);
+  const pendingArea = "Creazione interrotta. Area non pubblicata.";
+  const cancelCreation = "Annulla creazione";
   const errors = {
+    private_area_pending: pendingArea,
+    private_area_invalid: "Verifica il gruppo e la modalità di accesso.",
+    private_area_unavailable: "Area privata non disponibile. Verifica il volume e il gruppo.",
+    private_area_conflict: "Il nome SMB o il gruppo è già in uso.",
+    private_area_limit: `Sono già presenti ${privateLimit} aree private.`,
     invalid_share_policy: "Verifica il nome, la cartella, i permessi e la modalità di cifratura.",
     native_publication_unavailable: "Le identità Linux non sono disponibili.",
     samba_shares_revision_conflict: "La configurazione Samba è cambiata.",
@@ -89,11 +104,32 @@
       part !== "." && part !== "..");
   }
 
+  function privateGroupAllowed(name, gid) {
+    return typeof name === "string" && /^[a-z][a-z0-9_-]{0,23}$/.test(name) && name !== "revival-admin" &&
+      Number.isInteger(gid) && gid > 3100 && gid <= 3355;
+  }
+
+  function validPrivate(data) {
+    if (!("private_volume" in data || "private_areas" in data || "private_catalog_error" in data)) return true;
+    const areas = data.private_areas;
+    const unique = (rows, key) => new Set(rows.map(row => row?.[key])).size === rows.length;
+    return privateVolumes.has(data.private_volume) && Array.isArray(areas) && areas.length <= privateLimit &&
+      (data.private_catalog_error === undefined || data.private_catalog_error === false ||
+        (data.private_catalog_error === true && data.private_volume === "unavailable" && !areas.length)) &&
+      unique(data.groups, "gid") && unique(data.groups, "name") && unique(areas, "gid") &&
+      areas.every(area => area && privateGroupAllowed(area.group, area.gid) &&
+        area.name === `Privato-${area.gid}` && privateModes.has(area.mode) && typeof area.available === "boolean" &&
+        Array.isArray(area.members) && area.members.every(name => typeof name === "string" && name) &&
+        (area.conflict === undefined || area.conflict === false || (area.conflict === true && !area.available)) &&
+        (area.pending === undefined || area.pending === false ||
+          (area.pending === true && area.mode === "off" && !area.available && !area.members.length)));
+  }
+
   function snapshot(data) {
     if (!/^[a-f0-9]{64}$/.test(data?.revision) || typeof data.legacy?.name !== "string" ||
         typeof data.legacy?.directory !== "string" || typeof data.writable !== "boolean" ||
         !encryptionLabels.has(data.legacy.encryption ?? "required") ||
-        !Array.isArray(data.groups) || !data.groups.every(validGroup) ||
+        !Array.isArray(data.groups) || !data.groups.every(validGroup) || !validPrivate(data) ||
         (data.primary_groups !== null && !validRules(data.primary_groups)) ||
         !Array.isArray(data.shares) || !data.shares.every(share =>
           typeof share?.name === "string" && typeof share.directory === "string" && validRules(share.groups) &&
@@ -133,6 +169,7 @@
         find("paths").append(option(share.directory, share.name));
     }
     renderPublications();
+    renderPrivate();
     find("empty").hidden = !present || hasShares;
     find("table").hidden = !hasShares;
     rows.replaceChildren();
@@ -164,6 +201,7 @@
 
   function updateControls() {
     const unavailable = !state || Boolean(loading) || saving || needsReload;
+    updatePrivateControls(unavailable || editor.open || !active);
     add.disabled = unavailable;
     primary.disabled = unavailable;
     find("group-fields").disabled = Boolean(operation?.remove || (operation?.primary && !groupPrimary.checked));
@@ -182,6 +220,142 @@
       !operation?.remove && !form.checkValidity());
     form.setAttribute("aria-busy", String(saving));
   }
+
+  function privateChoice() {
+    const gid = Number(privateGroup.value);
+    const area = state?.private_areas?.find(item => item.gid === gid);
+    const group = state?.groups.find(item => item.gid === gid);
+    const allowed = [];
+    if (group && state.private_areas && privateGroupAllowed(group.name, gid) &&
+        (!area || (area.group === group.name && !area.conflict))) {
+      if (!area || area.pending) {
+        if (state.private_volume === "ready" && (area || state.private_areas.length < privateLimit))
+          allowed.push("read", "write");
+      } else if (area.available && state.private_volume !== "unavailable") {
+        allowed.push("read");
+        if (state.private_volume === "ready") allowed.push("write");
+      }
+    }
+    // Both actions use the saved group identity, even after it has been retired.
+    if (area) allowed.push(area.pending ? "cancel" : "off");
+    return {area, gid, group: area?.group ?? group?.name, allowed};
+  }
+
+  function updatePrivateControls(disabled) {
+    const {area, allowed} = privateChoice();
+    privateGroup.disabled = disabled || privateGroup.options.length < 2;
+    privateMode.disabled = privateGroup.disabled || !allowed.some(mode => mode !== area?.mode);
+    privateSave.disabled = privateMode.disabled || !allowed.includes(privateMode.value) || privateMode.value === area?.mode;
+    if (area?.pending) {
+      privateSave.textContent = privateMode.value === "cancel" ? cancelCreation :
+        privateMode.value ? "Riprova creazione" : "Scegli un’azione";
+    } else {
+      privateSave.textContent = !privateGroup.value ? "Salva area" : !area ? "Crea area" :
+        privateMode.value === "off" ? "Revoca accesso" : "Salva accesso";
+    }
+  }
+
+  function renderPrivate() {
+    const list = find("private-list");
+    const info = find("private-state");
+    find("private").hidden = !active || !state?.private_areas;
+    list.replaceChildren();
+    info.textContent = "";
+    privateGroup.replaceChildren();
+    privateMode.replaceChildren();
+    notice(privateStatus, "");
+    if (find("private").hidden) return;
+    if (state.private_catalog_error) {
+      info.textContent = "Catalogo privato non disponibile. Le condivisioni ordinarie restano attive secondo la loro configurazione.";
+      return;
+    }
+    const areas = state.private_areas;
+    const volume = privateVolumes.get(state.private_volume);
+    const service = state.samba === "stopped" ? "Fermo" : modes.get(state.samba) ?? "Stato sconosciuto";
+    info.textContent = `Aree assegnate · ${areas.length}/${privateLimit} · Aree sul volume dati · ${volume} · Servizio SMB · ${service}.`;
+    if (state.private_volume === "read-only" || state.samba === "read-only" || state.mount === "read-only")
+      info.textContent += " La sola lettura limita anche le aree configurate in scrittura.";
+    if (areas.some(area => area.pending))
+      info.textContent += " Puoi annullare una creazione interrotta solo se il NAS verifica che il percorso non esiste sul volume.";
+    privateGroup.append(option("", "Scegli un gruppo"));
+    for (const area of areas) {
+      const current = state.groups.some(group => group.gid === area.gid && group.name === area.group);
+      const item = node("li");
+      item.append(node("strong", area.name), ` · ${area.group} · `,
+        area.pending ? pendingArea : `Accesso configurato · ${privateModes.get(area.mode)}`);
+      if (area.conflict)
+        item.append(node("small", "Nome SMB già in uso. Area non pubblicata.", "field-hint"));
+      else if (area.pending && current)
+        item.append(node("small", state.private_volume === "ready" ? "Scegli di nuovo l’accesso per riprovare." :
+          "Per riprovare serve il volume dati in lettura e scrittura.", "field-hint"));
+      else if (!current || !area.available || state.private_volume === "unavailable")
+        item.append(node("small", current ? "Area non disponibile" : "Gruppo non disponibile", "field-hint"));
+      else if (area.mode !== "off")
+        item.append(node("small", area.members.length ? "Membri autorizzati · " + area.members.join(", ") :
+          "Nessun membro abilitato su Samba. Area non pubblicata.", "field-hint"));
+      list.append(item);
+      privateGroup.append(option(area.gid, `${area.group} · ${area.name}`));
+    }
+    if (areas.length < privateLimit && state.private_volume === "ready") {
+      for (const group of state.groups) {
+        if (privateGroupAllowed(group.name, group.gid) &&
+            !areas.some(area => area.gid === group.gid))
+          privateGroup.append(option(group.gid, `${group.name} · Nuova area`));
+      }
+    }
+    if (privateGroup.options.length === 1 && state.private_volume === "ready")
+      notice(privateStatus, "Nessun gruppo idoneo disponibile. Verifica Utenti e gruppi, poi ricarica.");
+  }
+
+  privateGroup.addEventListener("change", () => {
+    const {area, allowed} = privateChoice();
+    privateMode.replaceChildren(option("", area?.pending ? "Scegli un’azione" : "Scegli l’accesso"));
+    for (const mode of allowed) privateMode.append(option(mode, mode === "cancel" ? cancelCreation : privateModes.get(mode)));
+    privateMode.value = allowed.includes(area?.mode) ? area.mode : "";
+    updateControls();
+  });
+  privateMode.addEventListener("change", updateControls);
+  find("private-form").addEventListener("submit", async event => {
+    event.preventDefault();
+    updateControls();
+    if (privateSave.disabled) return;
+    const {group, gid} = privateChoice();
+    const mode = privateMode.value;
+    const previous = state;
+    saving = true;
+    updateControls();
+    notice(privateStatus, "Applicazione della configurazione Samba…");
+    try {
+      const data = await window.revivalDashboard.request(endpoint + "?action=save", {
+        revision: state.revision, private_area: {group, gid, mode},
+      });
+      if (!active || previous !== state || loading) return;
+      const updated = snapshot(data);
+      const saved = updated.private_areas?.find(area => area.gid === gid);
+      const confirmed = mode === "cancel" ? updated.private_areas && !updated.private_catalog_error && !saved :
+        saved && !saved.pending && saved.group === group && saved.mode === mode;
+      if (!confirmed)
+        throw new Error("Modifica dell’area privata non confermata.");
+      state = updated;
+      render();
+      notice(privateStatus, mode === "cancel" ? "Creazione annullata." :
+        mode === "off" ? "Accesso revocato. Dati conservati." : "Configurazione dell’area salvata.");
+    } catch (error) {
+      if (!active || previous !== state || loading) return;
+      needsReload = true;
+      const code = error.code ?? error.message;
+      const label = mode === "cancel" && code === "private_area_pending" ?
+        "Annullamento non consentito. Il percorso esiste già o il NAS non può verificarne l’assenza." :
+        errors[code] ?? errors[error.message] ?? error.message;
+      // Even a failed creation can reserve a GID and change the revision. Never repeat the POST.
+      const refreshed = await load();
+      if (active && refreshed === true) notice(state.private_areas ? privateStatus : status, label, true);
+      if (active && refreshed === false) notice(status, label + " Ricarica prima di riprovare.", true);
+    } finally {
+      saving = false;
+      updateControls();
+    }
+  });
 
   function primaryModified() {
     if (encryption.value !== (state.legacy.encryption ?? "required")) return true;
@@ -330,12 +504,14 @@
       individual = access;
       needsReload = false;
       notice(status, "");
+      return true;
     } catch (error) {
       if (loading !== request) return;
       state = undefined;
       memberRights = undefined;
       individual = undefined;
       notice(status, errors[error.message] ?? error.message, true);
+      return false;
     } finally {
       if (loading === request) {
         loading = undefined;
@@ -613,6 +789,7 @@
     } else {
       loading?.abort();
       loading = undefined;
+      renderPrivate();
       individual = undefined;
       pathInput.value = "";
       find("publications").replaceChildren();

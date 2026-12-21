@@ -44,7 +44,16 @@ def test(args, work):
            "-dtb", str(dtb), "-drive", f"file={disk},if=scsi,format=raw",
            "-append", "console=ttyAMA0,115200 root=/dev/sda1 rootwait ro rootflags=noload init=/bin/sh panic=-1",
            "-netdev", "user,id=lab,restrict=on", "-device", "rtl8139,netdev=lab,romfile="]
-    for name in ("member-a", "member-b"):
+    drives = ["member-a", "member-b"]
+    if args.separate_test_volume:
+        drives.append("private")
+    persist = args.private_areas and not args.separate_test_volume
+    if persist:
+        if (not args.overlay or disk != work / "disk.raw" or disk.is_symlink() or
+                disk.samefile(args.disk) or disk.stat().st_nlink != 1):
+            raise ValueError("private cold boots need a disposable staged copy")
+        cli.remove("-snapshot")
+    for name in drives:
         member = work / name
         with member.open("xb") as stream:
             stream.truncate(32 * 1024**2)
@@ -87,7 +96,75 @@ def test(args, work):
             shell(guest, f"{condition}smbclient //{LAN}/{share} -A /run/{name}.auth -m SMB3 "
                   f"--client-protection={protection}{no_encryption} -c {shlex.quote(instruction)}")
 
+        def cold_check(share, policy, save):
+            nonlocal guest
+
+            def poweroff():
+                shell(guest, f"{SMB} stop && umount {DATA} && mdadm --stop /dev/md0 && "
+                      "sync && umount /var/lib/revival-state")
+                guest.sendline("reboot -f")
+                guest.expect(pexpect.EOF, timeout=20)
+                guest.close()
+                assert guest.exitstatus == 0
+
+            poweroff()
+            for title, image, published in (
+                ("restart", work / "root.ext4", True),
+                ("legacy", args.root, False),
+                ("restore", work / "root.ext4", True),
+            ):
+                # Exchange only p1 on the disposable disk with QEMU stopped.
+                if title != "restart":
+                    assert image.stat().st_size == args.root.stat().st_size
+                    subprocess.run(["dd", f"if={image}", f"of={disk}", "bs=1M", "seek=1",
+                                    "conv=notrunc", "status=none"], check=True)
+                guest = pexpect.spawn(str(args.qemu), cli, timeout=45, encoding="utf-8", codec_errors="replace")
+                guest.logfile_read = log
+                guest.expect(r"# $")
+                shell(guest, "mount -t proc proc /proc && mount -t sysfs sysfs /sys && mount -t tmpfs tmpfs /run && "
+                      "ip link set lo up && ip link set eth0 up && "
+                      f"ip addr add {LAN}/24 dev eth0 && printf 'eth0 {LAN} static\\n' >/run/interface && "
+                      "/usr/sbin/revival-state start && /etc/init.d/S36revival-accounts start && "
+                      "mdadm --assemble --readonly --run /dev/md0 /dev/sdb /dev/sdc && "
+                      f"mount -t ext4 -o ro,noload /dev/md0 {DATA} && {SMB} start")
+                for user in ("revival", "hugo", "gloria"):
+                    authorization(user, saved[user])
+                smb("revival", "get probe /run/control")
+                shell(guest, f"cmp {DATA}/probe /run/control")
+                if title == "legacy":
+                    assert "private_areas" not in policy()
+                    smb("gloria", "ls", succeeds=False, share=share)
+                    assert save([], primary_encryption="if_required")["legacy"]["encryption"] == "if_required"
+                    assert save([], primary_encryption="required")["legacy"]["encryption"] == "required"
+                    shell(guest, f"test ! -e {PASSDB}/shares.json")
+                    editors = next(g for g in policy()["groups"] if g["name"] == "editors")
+                    ordinary = [{"name": share, "directory": "Legacy",
+                                 "groups": [{**editors, "permission": "read"}]}]
+                    assert save(ordinary)["shares"] == ordinary
+                    smb("gloria", "ls", share=share)
+                if title == "restore":
+                    area = policy()["private_areas"][0]
+                    assert area["conflict"] and not area["available"] and not area["members"]
+                    smb("gloria", "ls", share=share)
+                    smb("gloria", "get private-file /run/collision", succeeds=False, share=share)
+                    shell(guest, "test ! -e /run/collision")
+                    assert not save([])["shares"]
+                    assert policy()["private_areas"][0]["available"]
+                    print("PASS legacy shares rewritten, removed and recreated with collision; ordinary service preserved")
+                smb("hugo", "ls", succeeds=False, share=share)
+                smb("gloria", "get private-file /run/private", succeeds=published, share=share)
+                if published:
+                    shell(guest, "cmp /run/control /run/private")
+                else:
+                    shell(guest, "test ! -e /run/private")
+                poweroff()
+                print(f"PASS cold {title}, legacy share, private availability {published}, revoked user excluded")
+
+        saved = {}
+
         def authorization(name, password):
+            if persist and name in ("gloria", "hugo", "revival"):
+                saved[name] = password
             secret_file(f"/run/{name}.auth", f"username = {name}\npassword = {password}\n")
 
         def accounts(action="get", *, name=None, password=None, members=None, code=0):
@@ -194,10 +271,10 @@ def test(args, work):
             album = "Album Città"
             album_dir = shlex.quote(f"{DATA}/Team/{album}")
 
-            def file_request(actor, action, body, *, code=1):
+            def file_request(actor, action, body, *, code=1, admin=False):
                 request = shlex.quote(json.dumps(body))
                 reply = shell(guest, f"printf '%s' {request} | /usr/libexec/revival/revival-files {action} "
-                              f"{actor} $(id -u {actor}) 0 >/run/files-reply; "
+                              f"{actor} $(id -u {actor}) {int(admin)} >/run/files-reply; "
                               f'result=$?; cat /run/files-reply; test "$result" = {code}')
                 return json.loads(next(line for line in reply.splitlines() if line.startswith(("{", "["))))
 
@@ -248,6 +325,21 @@ def test(args, work):
             for name, members in (("readers", ["gloria"]), ("editors", ["hugo"])):
                 accounts("group-create", name=name)
                 accounts("group-members", name=name, members=members)
+            def record_mount():
+                shell(guest, "umask 077; : >/run/revival-raid-startup.lock; "
+                      "sequence=$(cat /sys/class/block/md0/diskseq) && device=$(cat /sys/class/block/md0/dev) && "
+                      "uuid=$(mdadm --detail --export /dev/md0 | sed -n 's/^MD_UUID=//p') && "
+                      f'mount_id=$(awk \'$5=="{DATA}" {{print $1}}\' /proc/self/mountinfo) && '
+                      "printf '%s %s %s %s\\n' \"$sequence\" \"$device\" \"$uuid\" \"$mount_id\" "
+                      ">/run/revival-raid-startup.owner")
+
+            if args.private_areas:
+                from private_guest import exercise
+                share = exercise(guest, shell, put_text, smb, accounts, policy, file_request, LAN, args.separate_test_volume, record_mount)
+                if persist:
+                    cold_check(share, policy, save)
+                assert digest(args.disk) == previous_digest
+                return
             # Prepare the isolated test directories before returning to read-only mode.
             shell(guest, f"{SMB} stop && umount {DATA} && mdadm --readwrite /dev/md0 && "
                   f"mount -t ext4 /dev/md0 {DATA} && mkdir -p {DATA}/Legacy {album_dir} && "
@@ -262,12 +354,7 @@ def test(args, work):
             assert before["shares"] == [] and {"Legacy", "Team"} <= set(before["directories"])
             assert "FakeTeam" not in before["directories"]
             if args.group_files:
-                shell(guest, "umask 077; : >/run/revival-raid-startup.lock; "
-                      "sequence=$(cat /sys/class/block/md0/diskseq) && device=$(cat /sys/class/block/md0/dev) && "
-                      "uuid=$(mdadm --detail --export /dev/md0 | sed -n 's/^MD_UUID=//p') && "
-                      f'mount_id=$(awk \'$5=="{DATA}" {{print $1}}\' /proc/self/mountinfo) && '
-                      "printf '%s %s %s %s\\n' \"$sequence\" \"$device\" \"$uuid\" \"$mount_id\" "
-                      ">/run/revival-raid-startup.owner")
+                record_mount()
                 assert file_request("gloria", "list", {}) == [{"name": "data", "permission": "read"}]
                 volume = file_request("gloria", "list", {"share": "data", "path": "Team"})
                 assert not volume["writable"] and {row["name"] for row in volume["entries"]} == {"secret", album}, volume
@@ -539,6 +626,8 @@ def test(args, work):
                 linked_test(pw)
             if args.group_samba:
                 group_share_test()
+                if persist:
+                    return
             shell(guest, "! grep -q '^reader:' /etc/passwd && "
                   f"{SMB} stop && umount {DATA} && mdadm --stop /dev/md0")
             print("PASS reconstructed identities, permission changes, password rotation, revocation and preserved owner")
@@ -557,7 +646,15 @@ if __name__ == "__main__":
     parser.add_argument("--native-samba", action="store_true")
     parser.add_argument("--group-samba", action="store_true")
     parser.add_argument("--group-files", action="store_true")
+    parser.add_argument("--private-areas", action="store_true",
+                        help="use a disposable private area on the existing synthetic RAID1")
+    parser.add_argument("--separate-test-volume", action="store_true",
+                        help="control built with REVIVAL_SEPARATE_TEST_VOLUME and extra SCSI drive")
     args = parser.parse_args()
+    if args.separate_test_volume and not args.private_areas:
+        parser.error("--separate-test-volume requires --private-areas")
+    if args.private_areas and not (args.group_samba and args.group_files):
+        parser.error("--private-areas requires --group-samba --group-files")
     if (args.native_samba or args.group_samba) and not args.overlay:
         parser.error("--native-samba and --group-samba require the updated overlay")
     if args.group_files and not args.group_samba:

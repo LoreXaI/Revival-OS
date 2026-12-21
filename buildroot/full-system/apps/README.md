@@ -1,5 +1,7 @@
 # Pacchetti applicativi opzionali Revival
 
+Per la protezione dei dati e il collaudo di ogni profilo si applica il [contratto delle aree private](PRIVATE-AREAS.md).
+
 L'immagine di sistema installa `revival-apps`, il verificatore SWUpdate separato e, quando fornita al build, la chiave pubblica RSA del firmatario. La configurazione e la chiave fidata risiedono nella root immutabile. La chiave privata resta sul PC del firmatario. L'assenza del verificatore o della chiave rende indisponibile l'installazione e lascia accessibile il resto della distribuzione.
 
 Il primo profilo supportato è `offline-fixture-v1`. Il manifest identifica nome, ID, release numerica a tre componenti, ABI e dipendenza `revival-app-api-v1`. Il payload è un singolo eseguibile ARM EABI5 soft-float statico, fino a 16 MiB. Il builder e il manager richiedono la dichiarazione v5TE o v5TEJ in `.ARM.attributes`. La verifica ELF del manager controlla anche header, flag, segmenti, entry point e assenza di interprete o dipendenze dinamiche. Il collaudo ARM926 esercita le istruzioni della fixture compilata.

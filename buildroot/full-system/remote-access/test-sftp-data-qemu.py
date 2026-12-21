@@ -29,7 +29,7 @@ FILESYSTEM_UUID = "bc345678-1234-1234-1234-123456789012"
 PASSWORD = "Revival-Fixture-Only-2491"
 
 
-def check(guest, work, port, alternate, https_port):
+def check(guest, work, port, alternate, https_port, private_md=False):
     def config(command, value=None, expected=0):
         payload = ""
         if value is not None:
@@ -128,6 +128,22 @@ def check(guest, work, port, alternate, https_port):
           'printf "%s %s %s %s %s\\n" "$(cat /sys/class/block/md0/diskseq)" "$(cat /sys/class/block/md0/dev)" '
           f'"$(mdadm --detail --export /dev/md0 | sed -n s/^MD_UUID=//p)" {FILESYSTEM_UUID} '
           '"$(awk \'$5=="/srv/revival/data" {print $1}\' /proc/self/mountinfo)" >/run/revival-raid-write.owner)')
+    if private_md:
+        # Simulate the POSIX layout only. No private backend, seal or
+        # immutable flag is needed to exercise SFTP on the same filesystem.
+        assert users["fixture"] == 3001 and gids["writers"] == 3102, (users, gids)
+        anchor = ".revival:private"
+        area = anchor + "/areas/g3102"
+        shell(guest, f"cd /srv/revival/data && mkdir -p {area} && "
+              f"chown 0:457 {anchor} && chmod 0710 {anchor} && "
+              f"chown 0:0 {anchor}/areas && chmod 0711 {anchor}/areas && "
+              f"chown 0:3102 {area} && chmod 2770 {area} && "
+              f"printf private-fixture >{area}/marker && chown 3001:3102 {area}/marker && "
+              f"chmod 0660 {area}/marker && "
+              f"test \"$(stat -c '%u:%g:%a' {anchor})\" = 0:457:710 && "
+              f"test \"$(stat -c '%u:%g:%a' {area})\" = 0:3102:2770 && "
+              f"test \"$(stat -c '%u:%g:%a' {area}/marker)\" = 3001:3102:660 && "
+              "id -G fixture | grep -qw 3102 && ! id -G fixture | grep -qw 457")
     shell(guest, "/usr/libexec/revival/sftp-volume && cd /")
     shell(guest, f"/usr/libexec/revival/remote-access supervise {LAN} >/run/remote.log 2>&1 & "
           'test "$!" -gt 1')
@@ -169,6 +185,43 @@ def check(guest, work, port, alternate, https_port):
     assert api(save, {**desired, "port": 8443}, admin) == (409, {"error": "sftp_port_in_use"})
     assert api(path, cookie=admin) == (200, active)
     assert "Public" in transfer("fixture", "ls -1 /")
+
+    if private_md:
+        listing = transfer("fixture", "ls -1a /")
+        assert "Write" in listing and anchor not in listing and "Privato-3102" not in listing, listing
+        grant = desired["shares"][1]["groups"]
+        for directory in (anchor, area):
+            direct = {"name": "Direct", "directory": directory, "groups": grant}
+            assert api(save, {**desired, "shares": [direct]}, admin) == (
+                400, {"error": "invalid_sftp_policy"})
+            assert api(path, cookie=admin) == (200, active)
+        # Even with an explicit RW grant on the entire volume, this file's
+        # owner is not a member of the private SMB traversal group.
+        whole = {"name": "Whole", "directory": "", "groups": grant}
+        status, expanded = api(save, {**desired, "shares": [whole]}, admin)
+        assert status == 200 and expanded["active_port"] == 2223, (status, expanded)
+        sample = work / "ordinary"
+        sample.write_bytes(b"ordinary")
+        transfer("fixture", f"put {sample} /Whole/Upload/control")
+        shell(guest, "test $(cat /srv/revival/data/Upload/control) = ordinary")
+        entry = transfer("fixture", "ls -1a /Whole")
+        assert "Published" in entry and anchor in entry, entry
+        transfer("fixture", f"get /Whole/Upload/control {work / 'control'}")
+        assert (work / "control").read_bytes() == sample.read_bytes()
+        for action in (f"get /Whole/{area}/marker {work / 'private-copy'}",
+                       f"put {sample} /Whole/{area}/denied"):
+            denied = transfer("fixture", action)
+            # OpenSSH may report an inaccessible path as missing during
+            # remote glob expansion. Check the actual read/write effects too.
+            assert any(msg in denied.lower() for msg in
+                       ("permission denied", "not found", "no such file")), denied
+        assert not (work / "private-copy").exists()
+        shell(guest, f"cd /srv/revival/data && test $(cat {area}/marker) = private-fixture && "
+              f"test ! -e {area}/denied && cd /")
+        status, reverted = api(save, {**desired, "revision": expanded["revision"]}, admin)
+        assert status == 200 and reverted == active, (status, reverted)
+        print("PASS SFTP private MD, direct policy rejected, whole-volume grant exposes anchor name only, "
+              "member and file owner denied read/write")
 
     ssh = config("revivalctl remote status")
     preview = config("revivalctl remote trial", {"enabled": True, "port": 2244, "revision": ssh["revision"]})
@@ -334,7 +387,7 @@ def run(args, work, log):
         guest.logfile_read = log
         guest.expect(r"# $")
         try:
-            check(guest, work, port, alternate, https_port)
+            check(guest, work, port, alternate, https_port, args.private_md)
         except Exception:
             shell(guest, "cat /run/messages /run/observer.log 2>/dev/null; ps; cat /proc/net/tcp")
             raise
@@ -344,6 +397,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("qemu", "root", "disk", "images", "dtc", "console"):
         parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--private-md", action="store_true", help="Exercise private SMB directory modes on MD")
     args = parser.parse_args()
     with TemporaryDirectory(prefix="revival-sftp-qemu-") as directory, args.console.open("w") as log:
         run(args, Path(directory), log)
