@@ -38,7 +38,7 @@ Base con 10% del tratto invio→callback assegnato alla CPU, scansione 4 µs, co
 
 ## Come riprodurre
 
-Da tools/kirkwood-sim/qk01 con Python 3.12, OUT nuova cartella privata vuota. Eseguire ogni comando una sola volta nella destinazione. Il file di riserva deve usare il freeze pubblicato.
+Da tools/kirkwood-sim/qk01 con Python 3.14.4, OUT nuova cartella privata vuota. Eseguire ogni comando una sola volta nella destinazione. Il file di riserva deve usare il freeze pubblicato.
 
 ```sh
 E=../../../wiki/docs/testing/evidence/qk01
@@ -61,3 +61,5 @@ Single indica B1 immediato con Q, restituzione e politica IRQ corrispondenti. Be
 1. Conservare il [lotto X0D 12+36](probe/README.md). La [sonda v3-count](probe/count/README.md) distingue quanti descrittori non hanno ancora notificato al ritorno dell'ultimo invio. Anche due pendenti non dimostrano esecuzione simultanea. Controllare prima l'effetto della strumentazione.
 2. Quando autorizzato, confrontare separatamente X1D originale e 0011 OFF/ON a pari lavoro, 0010 invariata, mismatch noto e contatore dei bypass. Delimitare polling, costo CPU, IRQ, softirq, tempo del worker, stato di sonno, risvegli veri e scansione. Acquisire separatamente la ripetibilità a sonde spente e verificare incertezze prima di decidere. Il tick da 10 ms da solo non discrimina le singole fasi.
 3. Riaprire soltanto se il polling osservato lascia margine rispetto al controllo nativo e se l'ammissione, il rilascio DMA e la gestione degli errori descritti in [CHECK](kernel/CHECK.md) sono risolti. La scelta minima da discriminare è B1 seguito da B2 immediato, solo check P esplicito, spento per impostazione iniziale. Nessuna patch di batching da integrare ora.
+
+Gli allegati della wiki riportano le tabelle calcolate, rinominate con il prefisso development o reserve per distinguere i due insiemi. Il manifesto include l'impronta del contenuto decompresso, così si può verificare un risultato anche cambiando versione di gzip. Per la parte fisica, cost-raid.tsv richiede le ricevute private della sessione XOR fisica 01. Nessuna deduzione di CPU o risvegli a partire dai soli IRQ.
