@@ -1,0 +1,54 @@
+{
+  "cesa_direct_host": {
+    "avoided_bytes": 50521072,
+    "cbc": 423,
+    "ecb": 423,
+    "gather_bytes": 859712,
+    "reverse_patch": true
+  },
+  "firmware_changed": false,
+  "fit_allowed": false,
+  "historical": {
+    "faster": 180,
+    "less_service_among_faster": 117,
+    "paired": 240,
+    "worse_p95_among_faster": 144
+  },
+  "kernel": {
+    "changed": [
+      "md.c",
+      "md.h",
+      "mv_xor.c"
+    ],
+    "compared": 19,
+    "identical": 16
+  },
+  "lifetime": {
+    "drains": 1788,
+    "held_sum": 12578,
+    "orders": 447,
+    "stops": 7546
+  },
+  "new_physical_runs": 0,
+  "probe": {
+    "alternate_source": "922d8c1f17d1462c26b8414a75e85be2378b970e44f39adcf6d0636c16dfe331",
+    "modules_arm_identical": "5ec5689823fa53c36572d734c3b1cd2fb2a6aecd9052f04a1a6eea0972d4109d",
+    "physical": false,
+    "planned_pilots": 12,
+    "planned_windows": 36
+  },
+  "review_B": {
+    "development": "91bb90406d9ef6e4dfdab79ec9af73b75e3a0247e59159081c07830053616330",
+    "inventory": "619c2252849fab0146e7e1c5f7ee519713700ccec284407d7ae7822bf56f310f",
+    "manifest": "d19dc18fa3d3999db2b2cfd621635d0630186de21fe2ef2e978275fffa1013a4",
+    "reserve": "12e459188215756777f48a1b919bc57a3273bffb7be8cf053c26a3988e55e20d"
+  },
+  "tests": {
+    "dma": 8,
+    "multi_lifetime": 13,
+    "notify": 8,
+    "probe_timelines": 7,
+    "qk01": 114,
+    "sim": 97
+  }
+}
