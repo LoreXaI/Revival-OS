@@ -55,3 +55,59 @@ class NativeTest(unittest.TestCase):
             self.assertEqual({r["arm"] for r in pair}, {"xor_blocks", "dma0_qd1"})
         self.assertEqual(sum(r["position"] for r in rows if r["arm"] == "xor_blocks"), 6)
         self.assertTrue(doc["md_confirmation"]["required"])
+
+
+class Reader(unittest.TestCase):
+    @staticmethod
+    def cases():
+        from .native_reader import command
+        out = []
+        for i, t in enumerate(native_plan.plan()["primary"]["trials"]):
+            d = t["arm"] == "dma0_qd1"
+            n = 2048 if d else 0
+            x = dict(schema="xor-p-native-v1", seq=i+5, nvcsw=0, nivcsw=1, op="checkp", mode="dma0" if d else "cpu",
+                     channel="dma0chan0" if d else "none", owner="f1060800.xor" if d else "none",
+                     size_B=4096, slots=8, depth=1, stride_B=4288, pattern="reuse8",
+                     src_offset=0, dst_offset=0, mapped_B=n*4*4288, held=False, sealed=False,
+                     verified=True, error=0, bad_reqs=0, bad_bytes=0, first_req=0, first_byte=-1, completed=2048, reps=2048,
+                     checked=2048, scanned_B=8388608, restored_B=8388608, logical_B=8388608,
+                     issued=n, callbacks=n, maps=n*4, unmaps=n*4, cb_after_return=n,
+                     start_ns=250000000, end_ns=350000000, stamp_ns=1, cpu_xor_ns=int(not d),
+                     restore_ns=1, scan_ns=1, map_ns=n, prep_ns=n, submit_ns=n, unmap_ns=n,
+                     drain_ns=n, submit_to_cb_ns=n, writer_ns=1000000, setup_ns=1, verify_ns=1)
+            step = 900000 if d else 1000000
+            times = list(range(step, 2210000000, step))
+            r = dict(event="mem03-reader-v1", kind="physical", verified=True, code=0, reader_cpu_ns=2000000000,
+                     status=0, write_errno=0, write_rc=len(command(t)), majflt=0, request_B=131072,
+                     resident_B=8388608, begin_ns=0, end_ns=times[-1], units=len(times),
+                     completed_ns=times, sample_start_ns=210000000, issue_ns=220000000,
+                     stopped_ns=360000000, sample_end_ns=370000000)
+            out.append(dict(id=t["id"], xor=x, reader=r, ticks=[0]*8, irq=[0, 0]))
+        return out
+
+    def test_paired(self):
+        from .native_reader import reduce_series, source
+        self.assertEqual(source().count(" checkp 4096 2048 00 reuse8 1"), 8)
+        out = self.cases()
+        result = reduce_series(out, 5)
+        self.assertTrue(result["screen_passed"])
+        self.assertFalse(result["promotion"])
+        out[1]["xor"]["end_ns"] = 365000000
+        out[1]["reader"]["stopped_ns"] = 368000000
+        self.assertFalse(reduce_series(out, 5)["screen_passed"])
+
+    def test_reject(self):
+        from .native_reader import reduce_series
+        for key, value in (("bad_reqs", 1), ("scanned_B", 4096), ("depth", 2),
+                           ("callbacks", 2047), ("unmaps", 0), ("held", True),
+                           ("owner", "none"), ("scan_ns", 0), ("cb_after_return", 2049)):
+            records = self.cases()
+            records[1]["xor"][key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                reduce_series(records, 5)
+        samples = self.cases()
+        with self.assertRaises(ValueError):
+            reduce_series(samples[:-1], 5)
+        samples[0]["reader"]["kind"] = "selftest"
+        with self.assertRaises(ValueError):
+            reduce_series(samples, 5)
