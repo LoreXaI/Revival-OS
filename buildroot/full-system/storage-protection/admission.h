@@ -10,6 +10,10 @@
 /* Used by the two authenticated acquisition entry points. */
 static inline int revival_acquisition_blocked(void)
 {
+    /* Match storage_guard while the previous gate is not authoritative. */
+    if (access("/run/revival-storage-protection/pending", F_OK)==0 ||
+        access("/run/revival-storage-protection/overflow", F_OK)==0)
+        return 1;
     char line[96], extra;
     struct stat status;
     const int fd=open("/run/revival-storage-protection/gate",O_RDONLY|O_CLOEXEC|O_NOFOLLOW|O_NONBLOCK);

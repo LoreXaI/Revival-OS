@@ -44,6 +44,9 @@ with TemporaryDirectory(prefix="revival-orderly-power-") as directory:
     (root / "block").mkdir()
     assets = {
         "/run/revival-orderly-power": runtime,
+        "/run/revival-supervision": root / "supervision",
+        "/usr/lib/revival/storage-protection.sh": root / "protection.sh",
+        "/usr/libexec/revival/storage-protection": root / "authorize",
         "/proc/self/mountinfo": mountinfo,
         "/proc/self/ns/mnt": root / "ns",
         "/proc/1/ns/mnt": root / "ns",
@@ -132,8 +135,8 @@ with TemporaryDirectory(prefix="revival-orderly-power-") as directory:
         for path in root.glob("fail-*"):
             path.unlink()
 
-    def run(action, code=0, error=None, timeout=8):
-        result = subprocess.run(["busybox", "sh", script, action], capture_output=True,
+    def run(action, code=0, error=None, timeout=8, extra=()):
+        result = subprocess.run(["busybox", "sh", script, action, *extra], capture_output=True,
                                 text=True, timeout=timeout)
         assert result.returncode == code, result
         if error is not None:
@@ -247,6 +250,18 @@ with TemporaryDirectory(prefix="revival-orderly-power-") as directory:
     assert "qcontrol-chassis" not in log.read_text()
     (root / "preview-lock").rmdir()
 
+    reset()
+    (root / "protection.sh").write_text("storage_guard() { protect_shutdown=1; }\n")
+    install(root / "authorize", 'test "$*" = "authorize 415"\n')
+    run("protective-poweroff", code=2)
+    assert "step=storage-protection" in run("protective-poweroff", code=1, extra=("414",))
+    assert "S46" not in log.read_text()
+    reset()
+    assert "phase=safe-poweroff" in run("protective-poweroff", code=1, extra=("415",))
+    assert log.read_text().splitlines()[-1] == "qcontrol-chassis --direct"
+    # The fixture suppresses the final 5s delay. Wait for the BusyBox
+    # timeout watchdog to release its inherited PIC descriptor.
+    subprocess.run(["flock", "-w", "4", root / "pic-lock", "true"], check=True, timeout=5)
     reset()
     output = run("poweroff", code=1)
     assert "phase=safe-poweroff" in output, output

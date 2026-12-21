@@ -1,4 +1,7 @@
 #define _GNU_SOURCE
+#ifndef _FILE_OFFSET_BITS
+#define _FILE_OFFSET_BITS 64
+#endif
 #include <ctype.h>
 #include <dirent.h>
 #include <errno.h>
@@ -15,6 +18,10 @@
 #include <sys/statvfs.h>
 #include <sys/sysmacros.h>
 #include <unistd.h>
+#include <time.h>
+#ifdef SYS01_TEST
+#include <signal.h>
+#endif
 
 #define MAX_DISKS 4
 #define MAX_ARRAYS 8
@@ -50,7 +57,7 @@ struct volume {
     unsigned mount_id;
     long long sequence;
     int use;
-    enum space_level space;
+    enum space_level space, previous_space;
 };
 
 struct override {
@@ -72,6 +79,9 @@ struct alert {
 
 static const char *fixture="";
 static long long now;
+static const char *input_frame;
+static long long input_stamp;
+static bool input_expired;
 static long long capacity_interval;
 static int capacity_warning;
 static struct disk disks[MAX_DISKS];
@@ -239,7 +249,9 @@ static const char *severity(int priority)
 
 static void disk_observations(const struct settings *settings)
 {
-    FILE *file=open_input(CACHE);
+    if (!*input_frame)
+        return;
+    FILE *file=fmemopen((void *)input_frame,strlen(input_frame),"r");
     if (!file)
         return;
     char line[256];
@@ -248,8 +260,9 @@ static void disk_observations(const struct settings *settings)
         return;
     }
     line[strcspn(line,"\n")]='\0';
-    long long published=numeric(line);
+    long long published=input_stamp=numeric(line);
     if (published<0 || published>now || now-published>330) {
+        input_expired=true;
         fclose(file);
         return;
     }
@@ -494,11 +507,10 @@ static bool publish(const char *relative,const char *buffer,mode_t mode)
     return false;
 }
 
-static void remove_runtime(const char *relative)
+static bool remove_runtime(const char *relative)
 {
     char path[PATH_MAX];
-    if (located(path,sizeof(path),relative))
-        unlink(path);
+    return located(path,sizeof(path),relative) && (unlink(path)==0 || errno==ENOENT);
 }
 
 static bool directory_ready(const char *relative)
@@ -514,18 +526,6 @@ static bool directory_ready(const char *relative)
         return false;
     }
     return lstat(path,&st)==0 && S_ISDIR(st.st_mode) && st.st_uid==geteuid() && (st.st_mode&07777)==0755;
-}
-
-static json_t *history_read(void)
-{
-    FILE *file=open_input(RUN "/history");
-    if (!file)
-        return NULL;
-    char line[4096];
-    json_t *history=fgets(line,sizeof(line),file) && fgetc(file)==EOF ?
-        json_loads(line,JSON_REJECT_DUPLICATES,NULL) : NULL;
-    fclose(file);
-    return history;
 }
 
 static void disk_history(struct disk *disk,json_t *previous)
@@ -546,6 +546,8 @@ static void disk_history(struct disk *disk,json_t *previous)
 static bool observe_heat(struct disk *disk)
 {
     if (!disk->fresh || disk->temp<0)
+        return false;
+    if (disk->previous_at>disk->at)
         return false;
     if (disk->temp>=disk->threshold-5)
         disk->hot=true;
@@ -622,6 +624,8 @@ static bool json_publish(const char *path,json_t *object,mode_t mode)
     return okay;
 }
 
+#include "generation.h"
+
 static void notify(const char *level,const char *code,const char *message)
 {
     if (*fixture)
@@ -634,11 +638,10 @@ static void notify(const char *level,const char *code,const char *message)
     }
 }
 
-static void publish_alert(const struct alert *alert,json_t *history,json_t *previous)
+static bool publish_alert(const struct alert *alert,json_t *history,json_t *previous)
 {
     if (!alert->code) {
-        remove_runtime(ALERT);
-        return;
+        return remove_runtime(ALERT);
     }
     char key[192];
     if (alert->volume)
@@ -655,7 +658,7 @@ static void publish_alert(const struct alert *alert,json_t *history,json_t *prev
     } else {
         unsigned char bytes[16];
         if (getrandom(bytes,sizeof(bytes),GRND_NONBLOCK)!=(ssize_t)sizeof(bytes))
-            return;
+            return false;
         for (size_t i=0;i<sizeof(bytes);i++)
             snprintf(id+i*2,3,"%02x",(unsigned)bytes[i]);
     }
@@ -665,8 +668,7 @@ static void publish_alert(const struct alert *alert,json_t *history,json_t *prev
     if (alert->bay)
         snprintf(location,sizeof(location),"%d",alert->bay);
     snprintf(line,sizeof(line),"v2 %lld %s %s %s %s\n",now,severity(alert->priority),alert->code,location,id);
-    if (publish(ALERT,line,0644) && !reuse && !alert->volume)
-        notify(severity(alert->priority),alert->code,"Condizione rilevata dalla protezione storage");
+    return publish(ALERT,line,0644);
 }
 
 static int capacity(struct volume *volume)
@@ -775,7 +777,7 @@ static int additional_capacity(struct volume *v,json_t *previous,json_t *history
     bool fresh=now-sampled<=3600;
     if (fresh) {
         v->space=additional_level(used,prior);
-        capacity_transition(v,prior,used);
+        v->previous_space=prior;
     }
     json_object_set_new(history,v->mount,json_pack("{s:I,s:I,s:I,s:i,s:i}",
         "sequence",(json_int_t)v->sequence,"mount_id",(json_int_t)v->mount_id,
@@ -808,16 +810,98 @@ static bool partition_of(const char *device,const char *disk)
          strspn(device+length,"0123456789")==strlen(device+length)));
 }
 
-static void evaluate(void)
+static long long uptime_seconds(void)
 {
-    json_auto_t *previous=history_read(), *history=json_object();
+    char uptime[64];
+    if (!value("/proc/uptime",uptime,sizeof(uptime)))
+        return -1;
+    uptime[strcspn(uptime,".")]='\0';
+    return numeric(uptime);
+}
+
+static bool power_allowed(void)
+{
+    return !exists(STATE "/storage-layout-hold") &&
+        !exists(STATE "/storage-layout-integrity-pending") &&
+        !exists("/run/revival-supervision/maintenance") &&
+        !exists("/run/revival-supervision/shutdown");
+}
+
+/* Check the exact reservation again at the boundary of orderly shutdown.
+ * The caller still checks its normal gate, ownership and transition locks. */
+static int authorize(const char *token)
+{
+    char marker[32], key[384];
+    int fd=open_lock(RUN "/handoff.lock");
+    if (fd<0)
+        return 1;
+    int rc=try_lock(fd);
+    if (rc)
+        return rc;
+    if (numeric(token)<=0 || exists(PENDING) || exists(OVERFLOW) || !power_allowed() ||
+        !value(RUN "/shutdown-episode",marker,sizeof(marker)) || !same(marker,token) ||
+        !value(RUN "/power-reservation",marker,sizeof(marker)) || !same(marker,token))
+        return 1;
+    if (exists(RUN "/power-attempt") &&
+        (!value(RUN "/power-attempt",marker,sizeof(marker)) || numeric(marker)<=0 ||
+         numeric(marker)==numeric(token)))
+        return 1;
+    int raid=open_lock("/run/revival-raid-startup.lock");
+    if (raid<0)
+        return 1;
+    if (flock(raid,LOCK_SH|LOCK_NB))
+        return errno==EWOULDBLOCK ? BUSY : 1;
+    json_auto_t *history=record_read(RUN "/history",32768,false);
+    const char *policy=json_string_value(json_object_get(history,"confirmed_policy"));
+    const char *device=json_string_value(json_object_get(history,"confirmed_device"));
+    long long seq=json_integer_value(json_object_get(history,"confirmed_sequence"));
+    long long at=json_integer_value(json_object_get(history,"confirmed_at"));
+    long long since=json_integer_value(json_object_get(history,"confirmed_since"));
+    long long clock=uptime_seconds();
+    struct settings live=read_policy();
+    policy_key(&live,key);
+    bool valid=live.shutdown && policy && same(policy,key) && device && disk_name(device) &&
+        seq>0 && disk_identity(device,seq) &&
+        json_integer_value(json_object_get(history,"shutdown_episode"))==numeric(token) &&
+        clock>=since && clock-since<=30 && clock>=at && clock-at<=90;
+    /* No destructive step has begun. Refusal leaves the reservation
+     * retryable. Once claimed, never dispatch this episode a second time. */
+    char from[PATH_MAX], to[PATH_MAX];
+    if (!valid || !located(from,sizeof(from),RUN "/power-reservation") ||
+        !located(to,sizeof(to),RUN "/power-attempt"))
+        return 1;
+    return rename(from,to)==0 ? 0 : 1;
+}
+
+/* Called with evaluate.lock held, without any sampler or handoff lock. */
+static bool evaluate(int handoff, json_t *previous, json_t *request, bool latest, int *result)
+{
+    const long long id=request_id(request);
+    json_auto_t *history=json_object();
+    if (!history)
+        return false;
+    disks_count=arrays_count=volumes_count=0;
+    memset(disks,0,sizeof(disks));
+    memset(arrays,0,sizeof(arrays));
+    memset(volumes,0,sizeof(volumes));
+    input_stamp=-1;
+    input_expired=false;
     long long previous_warning=json_integer_value(json_object_get(previous,"capacity_warning"));
     if (!capacity_warning && previous_warning>=50 && previous_warning<=CAPACITY_CRITICAL)
         capacity_warning=(int)previous_warning;
     if (capacity_warning)
         json_object_set_new(history,"capacity_warning",json_integer(capacity_warning));
-    json_t *array_info=json_array(),*volume_info=json_array();
+    json_auto_t *array_info=json_array(),*volume_info=json_array();
     const struct settings settings=read_policy();
+    char key[384];
+    policy_key(&settings,key);
+    bool policy_match=same(key,json_string_value(json_object_get(request,"policy")));
+    const char *old_policy=json_string_value(json_object_get(previous,"policy"));
+    bool changed=old_policy && !same(old_policy,key);
+    if (json_object_set_new(history,"policy",json_string(key)))
+        return false;
+    long long confirmed_at=-1;
+    const struct disk *confirmed=NULL;
     struct alert alert={0};
     bool cooling=false, thermal_pause=false, hottest_confirmed=false;
     bool primary_stop=false, full=false, indexing_hold=false;
@@ -825,6 +909,25 @@ static void evaluate(void)
         exists(STATE "/storage-layout-integrity-pending");
     disk_observations(&settings);
     retain_disk_warnings(previous);
+    /* Only the optional live filesystem measurement needs the RAID
+     * transition lock. Never block a transition or repeat a historical probe. */
+    int raid=-1, capacity_rc=0;
+    if (capacity_interval) {
+        if (!latest || input_expired)
+            capacity_rc=76;
+        else {
+            raid=open_lock("/run/revival-raid-startup.lock");
+            if (raid<0)
+                capacity_rc=1;
+            else if (flock(raid,LOCK_SH|LOCK_NB))
+                capacity_rc=errno==EWOULDBLOCK ? BUSY : 1;
+        }
+        if (capacity_rc) {
+            capacity_interval=0;
+            if (capacity_rc==1 || !*result)
+                *result=capacity_rc;
+        }
+    }
     array_observations();
     volume_observations();
     char media_root[80]="";
@@ -877,12 +980,24 @@ static void evaluate(void)
         json_array_append_new(volume_info,volume_status(v,media_root));
     }
 
+    if (raid>=0)
+        close(raid);
     for (size_t i=0;i<disks_count;i++) {
         struct disk *disk=&disks[i];
         char key[24];
         snprintf(key,sizeof(key),"%llu",disk->seq);
         disk_history(disk,json_object_get(previous,key));
-        if (observe_heat(disk)) hottest_confirmed=true;
+        if (!policy_match || changed)
+            disk->hits=0;
+        if (observe_heat(disk) && policy_match) {
+            hottest_confirmed=true;
+            if (disk->at>confirmed_at) {
+                confirmed_at=disk->at;
+                confirmed=disk;
+            }
+        }
+        if (!policy_match)
+            disk->hits=0;
         if (disk->hot) {
             cooling=true;
             thermal_pause=true;
@@ -955,17 +1070,100 @@ static void evaluate(void)
     json_object_set_new(history,"p2p_paused",json_boolean(pause));
     json_object_set_new(history,"p2p_clear_since",json_integer(clear_since));
 
-    bool shutdown=settings.shutdown && hottest_confirmed && !manual_hold &&
-        !exists("/run/revival-supervision/shutdown");
+#ifdef SYS01_TEST
+    if (*fixture && getenv("SYS01_PAUSE")) {
+        unsetenv("SYS01_PAUSE");
+        raise(SIGSTOP);
+    }
+#endif
+    /* Revalidate at commit, including the time spent waiting for admission.
+     * A stale calculation is retryable, never an authorization. */
+    struct settings live=read_policy();
+    char live_key[384];
+    policy_key(&live,live_key);
+    if (flock(handoff,LOCK_EX)<0 || !same(key,live_key))
+        return false;
+    json_auto_t *rows=queue_read();
+    if (request_id(json_array_get(rows,0))!=id)
+        return false;
+    bool current=json_array_size(rows)==1 && !exists(OVERFLOW);
+    long long clock=uptime_seconds();
+    if (clock<now)
+        return false;
+    if (current) {
+        if (input_stamp>=0 && !input_expired && clock-input_stamp>330)
+            return false;
+        for (size_t i=0;i<disks_count;i++)
+            if (!disk_identity(disks[i].name,disks[i].seq) ||
+                (disks[i].fresh && clock-disks[i].at>300))
+                return false;
+    }
+    long long episode=json_integer_value(json_object_get(previous,"shutdown_episode"));
+    long long since=now;
+    bool shutdown=settings.shutdown && hottest_confirmed && !manual_hold && power_allowed() &&
+        clock-confirmed_at<=90;
+    if (shutdown && !episode)
+        episode=id;
+    if (episode && thermal_pause) {
+        /* Holds, policy changes and transient loss of eligibility must
+         * not create a second attempt for a still-hot episode. */
+        long long old_at=json_integer_value(json_object_get(previous,"confirmed_at"));
+        if (confirmed_at<=old_at) {
+            since=json_integer_value(json_object_get(previous,"confirmed_since"));
+            shutdown=shutdown && confirmed_at==old_at;
+            confirmed_at=old_at;
+        }
+        if (json_object_set_new(history,"shutdown_episode",json_integer(episode)) ||
+            json_object_set_new(history,"confirmed_at",json_integer(confirmed_at)) ||
+            json_object_set_new(history,"confirmed_since",json_integer(since)))
+            return false;
+        shutdown=shutdown && since<=clock && clock-since<=30;
+    }
+    if (shutdown && (json_object_set_new(history,"confirmed_policy",json_string(key)) ||
+                     json_object_set_new(history,"confirmed_device",json_string(confirmed->name)) ||
+                     json_object_set_new(history,"confirmed_sequence",json_integer(confirmed->seq))))
+        return false;
     if (shutdown)
         selected_alert(&alert,100,"protective-shutdown",0,"thermal");
     const char *mode=shutdown ? "shutdown" : pause ? "paused" :
         full ? "limited" : alert.priority>=25 ? "warning" : "normal";
+    /* No sleeping SATA path or volume scan under the handoff lock. A new
+     * request before this point makes this result historical only. */
+    json_auto_t *status=json_pack("{s:i,s:I,s:s,s:o,s:o,s:b,s:O,s:O,s:I}",
+        "schema",1,"sample_uptime",(json_int_t)now,"mode",mode,
+        "reason",alert.code ? json_string(alert.code) : json_null(),
+        "reason_volume",alert.volume ? json_string(alert.volume->mount) : json_null(),
+        "shutdown_armed",settings.shutdown,"arrays",array_info,"volumes",volume_info,
+        "evaluated_generation",(json_int_t)id);
+    if (!status)
+        return false;
+    if (!receipt(history,previous,id,input_stamp,mode,&alert,current,capacity_rc,policy_match))
+        return false;
+    if (!current) {
+        /* Do not clear the visible alert, renotify it, or rearm a past
+         * shutdown. Carry forward only the last externally published ID. */
+        const char *keys[]={"alert","alert_id"};
+        for (size_t i=0;i<2;i++) {
+            json_t *val=json_object_get(previous,keys[i]);
+            if (val && json_object_set(history,keys[i],val))
+                return false;
+        }
+        /* A superseded measurement may refresh used/sampled, but cannot
+         * consume the notification transition belonging to the next tail. */
+        for (size_t i=0;i<volumes_count;i++) {
+            struct volume *v=&volumes[i];
+            json_t *saved=json_object_get(history,v->mount);
+            if (saved && v->space!=SPACE_UNKNOWN &&
+                json_object_set_new(saved,"space",json_integer(v->previous_space)))
+                return false;
+        }
+        return json_publish(RUN "/history",history,0600);
+    }
     char gate[160];
-    snprintf(gate,sizeof(gate),"v1 %lld %d %d %d %d %d\n",now,
+    snprintf(gate,sizeof(gate),"v1 %lld %d %d %d %d %d\n",shutdown ? since : now,
         pause,thermal_pause || primary_stop || indexing_hold,
         thermal_pause || primary_stop,full,shutdown);
-    publish(RUN "/gate",gate,0644);
+
 
     /* Recovery expects an unmounted filesystem. Keep the preventive
      * maintenance gate intact and admit only observed disk generations
@@ -978,22 +1176,153 @@ static void evaluate(void)
             used+=(size_t)snprintf(recovery+used,sizeof(recovery)-used," %llu",disk->seq);
     }
     snprintf(recovery+used,sizeof(recovery)-used,"\n");
-    publish(RUN "/recovery-gate",recovery,0644);
-    if (cooling)
-        publish(RUN "/cooling","full\n",0644);
-    else
-        remove_runtime(RUN "/cooling");
-    publish_alert(&alert,history,previous);
-    json_publish(RUN "/history",history,0600);
-    json_auto_t *status=json_pack("{s:i,s:I,s:s,s:o,s:o,s:b,s:o,s:o}","schema",1,"sample_uptime",(json_int_t)now,
-        "mode",mode,"reason",alert.code ? json_string(alert.code) : json_null(),
-        "reason_volume",alert.volume ? json_string(alert.volume->mount) : json_null(),
-        "shutdown_armed",settings.shutdown,"arrays",array_info,"volumes",volume_info);
-    json_publish(RUN "/status.json",status,0644);
+    char token[32];
+    snprintf(token,sizeof(token),"%lld\n",episode);
+    if (!publish(RUN "/recovery-gate",recovery,0644) ||
+        !(cooling ? publish(RUN "/cooling","full\n",0644) : remove_runtime(RUN "/cooling")) ||
+        !publish_alert(&alert,history,previous) ||
+        !json_publish(RUN "/status.json",status,0644) ||
+        !(episode && thermal_pause ? publish(RUN "/shutdown-episode",token,0600) :
+                     remove_runtime(RUN "/shutdown-episode")) ||
+        !publish(RUN "/gate",gate,0644) ||
+        !json_publish(RUN "/history",history,0600))
+        return false;
+    /* Side effects are dispatched only after the history watermark, hence
+     * never repeated on a stale queue tail. Delivery is not acknowledged. */
+    const char *old=json_string_value(json_object_get(previous,"alert_id"));
+    const char *fresh=json_string_value(json_object_get(history,"alert_id"));
+    if (fresh && !alert.volume && (!old || !same(old,fresh)))
+        notify(severity(alert.priority),alert.code,"Condizione rilevata dalla protezione storage");
+    for (size_t i=0;i<volumes_count;i++) {
+        struct volume *v=&volumes[i];
+        if (!same(v->mount,PRIMARY) && v->space!=SPACE_UNKNOWN)
+            capacity_transition(v,v->previous_space,v->use);
+    }
+    return true;
+}
+
+/* The submitter of a new snapshot either owns the drain or leaves an
+ * immutable request for its owner. On an error the next call resumes at
+ * the first generation not committed in history. */
+static int process_requests(bool submit, bool drain)
+{
+    struct settings settings=read_policy();
+    char key[384];
+    policy_key(&settings,key);
+    int handoff=open_lock(RUN "/handoff.lock");
+    int owner=open_lock(RUN "/evaluate.lock");
+    if (handoff<0 || owner<0)
+        return 1;
+    if (drain) {
+        int admission=try_lock(handoff);
+        if (admission)
+            return admission;
+        if (exists("/run/revival-supervision/shutdown") ||
+            exists("/run/revival-supervision/maintenance"))
+            return 76;
+    } else if (flock(handoff,LOCK_EX)<0)
+        return 1;
+    json_auto_t *rows=queue_read();
+    if (!rows)
+        return 1;
+    bool full=json_array_size(rows)==LIMIT;
+    if (submit && full) {
+        /* Preserve the admitted FIFO. No old tail may authorize a power
+         * transition after an admission failure. A new sample must resync. */
+        return publish(OVERFLOW,"sample-required\n",0600) ? 77 : 1;
+    }
+    if (!sync_input(rows))
+        return 1;
+    if (!drain && !full) {
+        if (!enqueue(rows,submit,key))
+            return 1;
+        if (submit && (!sync_input(rows) || !remove_runtime(OVERFLOW)))
+            return 1;
+    }
+    if (submit && close(8)<0)
+        return 1;
+    int rc=try_lock(owner);
+    if (rc)
+        return full && !drain ? 1 : rc;
+    int result=full && !drain ? 1 : 0;
+    for (;;) {
+        if (!json_array_size(rows)) {
+            if (!remove_runtime(PENDING))
+                return 1;
+            /* No lost wakeup: unlock owner before opening admission again. */
+            close(owner);
+            close(handoff);
+            return result;
+        }
+        json_t *row=json_array_get(rows,0);
+        long long id=request_id(row);
+        json_auto_t *previous=record_read(RUN "/history",32768,false);
+        if (!previous)
+            return 1;
+        long long ack=json_integer_value(json_object_get(previous,"evaluated_id"));
+        /* Only the committed head can survive a crash before dequeue. */
+        json_t *receipts=json_object_get(previous,"receipts");
+        if (ack<0 || ack>id || (ack && (!json_array_size(receipts) ||
+            request_id(json_array_get(receipts,json_array_size(receipts)-1))!=ack)))
+            return 1;
+        if (id>ack) {
+            if (flock(handoff,LOCK_UN)<0)
+                return 1;
+            now=uptime_seconds();
+            capacity_interval=json_integer_value(json_object_get(row,"interval"));
+            capacity_warning=(int)json_integer_value(json_object_get(row,"warning"));
+            input_frame=json_string_value(json_object_get(row,"input"));
+            if (now<0 || !evaluate(handoff,previous,row,json_array_size(rows)==1,&result))
+                return 1;
+        }
+        json_decref(rows);
+        rows=queue_read();
+        if (!rows || request_id(json_array_get(rows,0))!=id ||
+            json_array_remove(rows,0) || (json_array_size(rows) && !json_publish(PENDING,rows,0600)))
+            return 1;
+    }
+}
+
+/* Cron and the thermal caller discard stderr. Keep the last failed
+ * attempt per source in /run, distinct from an admitted generation. */
+static int sampler_lock(int fd)
+{
+    int rc=try_lock(fd);
+    if (!rc)
+        return 0;
+    const char *role=getenv("REVIVAL_LOCK_ROLE");
+    if (geteuid()!=0 || !role)
+        return rc;
+    const char *roles[]={"health-sample","health-start","health-thermal","events-start","events-sample"};
+    for (size_t i=0;i<sizeof(roles)/sizeof(*roles);i++) {
+        if (!same(role,roles[i]))
+            continue;
+        char path[128], record[100];
+        snprintf(path,sizeof(path),RUN "/last-skip-%s",role);
+        snprintf(record,sizeof(record),"v1 %lld %s %d\n",uptime_seconds(),fd==8 ? "sample" : "raid",rc);
+        if (!directory_ready(RUN) || !publish(path,record,0600))
+            return 1;
+    }
+    return rc;
 }
 
 int main(int argc,char **argv)
 {
+    if ((argc==3 || (argc==5 && same(argv[3],"--fixture") && argv[4][0]=='/')) &&
+        same(argv[1],"authorize")) {
+        if (argc==5)
+            fixture=argv[4];
+        else if (geteuid()!=0)
+            return 2;
+        return authorize(argv[2]);
+    }
+    if (argc==3 && same(argv[1],"try-read-lock") && same(argv[2],"7")) {
+        if (!flock(7,LOCK_SH|LOCK_NB))
+            return 0;
+        return errno==EWOULDBLOCK ? BUSY : 1;
+    }
+    if (argc==3 && same(argv[1],"try-lock") && (same(argv[2],"8") || same(argv[2],"9")))
+        return sampler_lock(argv[2][0]-'0');
     if (argc==2 && same(argv[1],"validate")) {
         struct settings settings;
         return parse_policy(stdin,&settings) ? 0 : 2;
@@ -1014,21 +1343,21 @@ int main(int argc,char **argv)
     }
     else if (argc!=2 || geteuid()!=0)
         return 2;
-    if (!(same(argv[1],"evaluate") || capacity_interval) || !directory_ready(RUN) ||
-        !directory_ready("/run/revival-storage-events"))
+    bool submit=same(argv[1],"submit"), drain=same(argv[1],"drain");
+    if (!(same(argv[1],"evaluate") || capacity_interval || submit || drain))
         return 2;
-    char uptime[64], lock[PATH_MAX];
-    if (!value("/proc/uptime",uptime,sizeof(uptime)) || !located(lock,sizeof(lock),RUN "/evaluate.lock"))
+    if (!directory_ready(RUN) || !directory_ready("/run/revival-storage-events"))
         return 1;
-    uptime[strcspn(uptime,". ")]='\0';
-    now=numeric(uptime);
-    if (now<0)
-        return 1;
-    int fd=open(lock,O_WRONLY|O_CREAT|O_CLOEXEC|O_NOFOLLOW,0600);
-    if (fd<0)
-        return 1;
-    if (flock(fd,LOCK_EX|LOCK_NB)==0)
-        evaluate();
-    close(fd);
-    return 0;
+    if (submit) {
+        struct stat fd,path;
+        char sample[PATH_MAX];
+        if (!located(sample,sizeof(sample),"/run/revival-storage-health/sample.lock") ||
+            fstat(8,&fd) || lstat(sample,&path) || !S_ISREG(fd.st_mode) ||
+            fd.st_dev!=path.st_dev || fd.st_ino!=path.st_ino)
+            return 1;
+        int rc=try_lock(8);
+        if (rc)
+            return rc;
+    }
+    return process_requests(submit,drain);
 }

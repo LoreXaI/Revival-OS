@@ -44,7 +44,13 @@ case "$#:${1:-}" in
         stage_policy
         printf '%s\n' "$record" >"$staging"
         commit_policy "$policy" || config_fail 'Salvataggio protezione non riuscito.'
-        "$tool" evaluate || :
+        # The configuration transaction is committed. A pending generation
+        # is not an applied protection decision, nor a failed policy write.
+        rc=0
+        "$tool" evaluate || rc=$?
+        if [ "$rc" != 0 ]; then
+            logger -t revival-storage-protection "policy saved, evaluation rc=$rc" || :
+        fi
         ;;
     *) config_invalid 'Operazione non valida.' ;;
 esac

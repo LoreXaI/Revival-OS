@@ -9,10 +9,10 @@ umask 077
 . /usr/lib/revival/storage-smart-trends.sh
 
 evaluate_protection() {
-    local evaluator=/usr/libexec/revival/storage-protection
-    if [ -x "$evaluator" ]; then
-        "$evaluator" evaluate-capacity "${capacity_check_minutes:-5}" "${capacity_warn_percent:-90}" 8>&- 9>&- || :
-    fi
+    # Keep neither sampler nor RAID locks during protection actions.
+    [ ! -e "$runtime/stopping" ] || exit 76
+    exec 8>&- 9>&-
+    exec "$evaluator" evaluate-capacity "${capacity_check_minutes:-5}" "${capacity_warn_percent:-90}"
 }
 
 case "$#:${1:-}" in
@@ -23,7 +23,10 @@ if [ "$action" = start ] && [ ! -e "$runtime" ] && [ ! -L "$runtime" ]; then
     [ "$(id -u)" = 0 ] || exit 1
     mkdir -m 0755 "$runtime"
 fi
-if [ ! -e "$runtime" ] && [ ! -L "$runtime" ] && [ "$action" != start ]; then exit 0; fi
+if [ ! -e "$runtime" ] && [ ! -L "$runtime" ]; then
+    [ "$action" = stop ] || exit 1
+    exit 0
+fi
 guard_runtime || exit 1
 exec 8>"$runtime/sample.lock"
 records=$runtime/monitor-owner
@@ -73,12 +76,15 @@ if [ "$action" = stop ]; then
     take_lock 7 5 || exit 1
     exit
 fi
-flock -n 8 || exit 0
+# Sampling is nonblocking. Propagate 75 on contention and 76 on shutdown.
+evaluator=/usr/libexec/revival/storage-protection
+[ -x "$evaluator" ] || exit 1
+REVIVAL_LOCK_ROLE=events-$action "$evaluator" try-lock 8
 if [ "$action" = start ]; then
     rm -f -- "$runtime/stopping"
     "$notify" init || exit 1
 fi
-[ ! -e "$runtime/stopping" ] || exit 0
+[ ! -e "$runtime/stopping" ] || exit 76
 trend_ready=false
 if trend_open; then trend_ready=true; fi
 if ! load_storage_settings; then
@@ -89,13 +95,12 @@ fi
 
 # The same lock as the array manager protects the mount identity during metrics.
 exec 9>"$run/revival-raid-startup.lock"
-flock -n 9 || exit 0
+REVIVAL_LOCK_ROLE=events-$action "$evaluator" try-lock 9
 if ! raid_identity || [ ! -b "$dev/$array_name" ] || [ -L "$dev/$array_name" ] ||
     [ "$(read_attribute "$array/md/level")" != raid1 ]; then
     stop_monitor
     if [ "$trend_ready" = true ]; then trend_publish '' '' '' ''; fi
     evaluate_protection
-    exit
 fi
 generation=$(read_attribute "$array/diskseq")
 case "$generation" in ''|*[!0-9]*) exit 1 ;; esac
@@ -292,7 +297,8 @@ if metric_due kernel-check "$kernel_check_minutes"; then
 fi
 
 if metric_due capacity-check "$capacity_check_minutes"; then
-    use=$(timeout -k 1 5 df -P "$array_mountpoint" | awk '
+    # BusyBox timeout may leave a watchdog running after df exits.
+    use=$(timeout -k 1 5 df -P "$array_mountpoint" 8>&- 9>&- | awk '
         NR==2 && $5~/^[0-9]+%$/ {sub(/%/,"",$5); value=$5}
         END {if(NR!=2 || value=="") exit 1; print value}') || use=
     if [ -n "$use" ] && [ "${#use}" -le 3 ]; then

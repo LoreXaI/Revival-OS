@@ -3,6 +3,10 @@
 storage_guard() {
     local version stamp extra uptime p2p index maintenance capacity shutdown
     protect_p2p=0 protect_index=0 protect_maintenance=0 protect_capacity=0 protect_shutdown=0 protect_fresh=0
+    if [ -e /run/revival-storage-protection/pending ] || [ -e /run/revival-storage-protection/overflow ]; then
+        protect_p2p=1 protect_index=1 protect_maintenance=1
+        return 0
+    fi
     [ -r /run/revival-storage-protection/gate ] || return 1
     IFS=' ' read -r version stamp p2p index maintenance capacity shutdown extra \
         </run/revival-storage-protection/gate || return 1

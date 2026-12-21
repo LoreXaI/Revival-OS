@@ -144,6 +144,8 @@ ready() {
     ! exists /run/revival-supervision/maintenance && ! exists /run/revival-supervision/shutdown &&
         ! exists "/run/revival-storage-maintenance/$volume/active" &&
         /usr/sbin/revival-thermal ready || return 1
+    ! exists /run/revival-storage-protection/overflow &&
+        ! exists /run/revival-storage-protection/pending || return 1
     read -r version stamp unsafe allowed </run/revival-storage-protection/recovery-gate &&
         [ "$version:$unsafe" = v1:0 ] && decimal "$stamp" && read -r uptime rest </proc/uptime &&
         [ "${uptime%%.*}" -ge "$stamp" ] && [ "$((${uptime%%.*} - stamp))" -le 330 ] || return 1
