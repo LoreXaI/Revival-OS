@@ -22,3 +22,23 @@ python3 -B health/test_reader.py "$PWD/reader"
 Per l'eseguibile ARM usare la toolchain H3 con CC, CPPFLAGS, LDFLAGS e NETTLE_LIB del sysroot, poi anteporre `qemu-arm -cpu arm926 -L "$P1"` al percorso del lettore passato al test. Il [protocollo a due canali](../protocol/README.md) richiede anche gli ingressi di replay originali per il controllo congiunto. Le prove non installano componenti sulla macchina di destinazione.
 
 Restano da verificare la parità del controllo shell sulla stessa base, il trasporto effettivo, le scadenze e la raccolta dei processi remoti. Lo stato energetico ammesso per il GET richiede entrambi i dischi in rotazione e dati recenti. Le simulazioni in standby non cambiano queste condizioni.
+
+## Shell comparison on the functional image
+
+Run `python3 -B test_adapter.py -v` here on Linux. For each of the two channels
+use `body = adapter.adapt(legacy, channel, profile)` on the previously verified
+loop and `command, payload = adapter.bootstrap(adapter.HEADER, body)`.
+The names are health and irq. Select stock or functional only after independent
+verification of the running image and protection script. Never fall back to
+stock on a mismatch. The functional script digest starts with 9360b1a6.
+The guarded read holds the gate descriptor and checks identity and absence
+of pending work at the edges. This assumes trusted runtime directories and
+atomic replacement. A transition entirely between observations is invisible.
+
+Send exact payload bytes with bounded nonblocking writes, under the original
+startup deadline. A single write can be short. Do not append another newline.
+The shell checks size and digest before exec. The first valid numbered request
+unlocks the single anchor. These tests cover local pipes, including a deliberate
+pause after exec. The module provides no transport, authorization or process
+cleanup on a remote system. The shell still requires separate ownership and
+reaping of children on timeout.
