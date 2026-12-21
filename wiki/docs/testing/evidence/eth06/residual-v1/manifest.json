@@ -1,0 +1,46 @@
+{
+  "archive_only": "python3 -B -m eth06.observer.mem02_brackets \"$MEM02_ARCHIVE\" > \"$work/brackets.json\"",
+  "attachments": {
+    "brackets.json": "a2e5947ae18eec739e428426b9871789d64fc80394810336cb22e567d3f9c727",
+    "costs.csv": "1a80b985ea979d1a475dc63d9ae761cc84ae751643bb63169699ed82f90a1b35",
+    "independent.json": "170650da3038cdf358b0196f70af51ad5ea91c7c76f8040778920993080c4f50",
+    "reconcile.json": "d260f834a8b062ddfa8254d09489a07a247ef18d90a153e8d3d206a5de249bfd",
+    "sensitivity.csv": "8deb940865cef41e6de561994aef4c35b3687141ab140f5e2ae1a3db6ab84ad2"
+  },
+  "fit_allowed": false,
+  "notes": [
+    "9216 existing points. Each row of costs.csv is a mean over eight matched phases, ms per MiB of SMB payload.",
+    "CPU = tx_cpu + worker_extra + stack_base + pressure_cpu + health + irq-watch + web + thermal + supervisor + storage + dashboard + nfs.",
+    "Elapsed = tx_cpu + worker_extra + stack_base + pressure_cpu + tx_residual + pressure_wait + wire + queue_cpu + queue_link.",
+    "queue_<actor> partitions queue_cpu by running owner. Other CPU may overlap serial TX delay or wire.",
+    "sensitivity.csv contains 16184 groups of eight phases. Reduction of one input at fixed workload. Rates are paired percent changes. Time deltas are after minus before, ordinary median.",
+    "reconcile.json uses nanoseconds unless specified, savings before minus after. Switch counts are voluntary then involuntary. Ranks 1/4/8 of eight values. No fitting."
+  ],
+  "physical_campaign": false,
+  "reproduce": [
+    "cd tools/kirkwood-sim/qk01",
+    "work=$(mktemp -d)",
+    "python3 -B -m unittest eth06.observer.test_combined",
+    "python3 -B -m eth06.observer.combined --plan > \"$work/plan.json\"",
+    "python3 -B -m eth06.observer.combined --raw \"$work/grid.jsonl\" > \"$work/summary.json\"",
+    "python3 -B -m eth06.observer.verify_combined \"$work\" \"$work\"",
+    "for file in plan.json predictions.csv contrasts.json; do cmp \"$work/$file\" \"../../../wiki/docs/testing/evidence/eth06/combined-v1/$file\" || exit 1; done",
+    "python3 -B -m unittest eth06.observer.test_residual",
+    "python3 -B -m eth06.observer.audit_combined \"$work\" > \"$work/independent.json\"",
+    "python3 -B -m eth06.observer.reconcile > \"$work/reconcile.json\"",
+    "python3 -B -m eth06.observer.residual \"$work/grid.jsonl\" \"$work\" --jobs 2",
+    "for file in costs.csv sensitivity.csv independent.json reconcile.json; do cmp \"$work/$file\" \"../../../wiki/docs/testing/evidence/eth06/residual-v1/$file\" || exit 1; done"
+  ],
+  "sources": {
+    "code": "948c8b9b3db04822b54b39c2fd93f6b2828ac37e",
+    "combined_sha256": "a5ed9e9c6f18ca02a0396a08ec8672cefb4a0e47925bce8994e61e998b14f942",
+    "grid_sha256": "39d712cfc99538723b86bf980431ad3981df02cf584008e714aa998ab3d34c2d",
+    "historical": {
+      "net-01": "96088e9755c60b7f1f736eb8b84dc4549d4a8f8bd311346492375cd68da7b2a9",
+      "net24-01": "48cb1be2f588793fe88c791082c5017a88a443c0c8d3b87d1b2f15668adbf3b9"
+    },
+    "reviewer_sha256": "9809e69658c329d01fdda23854aae5ab45237e26fa8d3b909dd59e44545cef02"
+  },
+  "topic": "eth06",
+  "version": "residual-v1"
+}

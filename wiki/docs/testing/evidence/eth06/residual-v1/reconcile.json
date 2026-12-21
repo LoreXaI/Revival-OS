@@ -1,0 +1,6885 @@
+{
+  "across_contexts": {
+    "cpu_only_dst24": {
+      "faster": 186,
+      "n": 192,
+      "p50_pct": 2.1034585586638066
+    },
+    "fixed_tx_wall": {
+      "faster": 127,
+      "n": 192,
+      "p50_pct": 0.11941396588985853
+    },
+    "frozen": {
+      "faster": 188,
+      "n": 192,
+      "p50_pct": 1.4419224961480515
+    },
+    "overlap_both": {
+      "faster": 192,
+      "n": 192,
+      "p50_pct": 2.7705832088317006
+    },
+    "overlap_queue": {
+      "faster": 192,
+      "n": 192,
+      "p50_pct": 2.0741573123010726
+    },
+    "overlap_stack": {
+      "faster": 191,
+      "n": 192,
+      "p50_pct": 2.5137523340708734
+    },
+    "transfer_50": {
+      "faster": 192,
+      "n": 192,
+      "p50_pct": 2.2101572665830904
+    },
+    "transfer_75": {
+      "faster": 192,
+      "n": 192,
+      "p50_pct": 2.1528272812424865
+    }
+  },
+  "contrast": "0011 -> 1011",
+  "fit_allowed": false,
+  "input_pairs": {
+    "1MiB_dst48": [
+      {
+        "cpu_saved_ns": 1976375,
+        "cpu_saved_pct": 6.872578884043759,
+        "direct_cpu_ns": 26781025,
+        "direct_switches": [
+          18,
+          1
+        ],
+        "direct_wall_ns": 60450360,
+        "residual_saved_ns": 1165920,
+        "stock_cpu_ns": 28757400,
+        "stock_switches": [
+          18,
+          5
+        ],
+        "stock_wall_ns": 63592655,
+        "wall_saved_ns": 3142295
+      }
+    ],
+    "8MiB_dst24": [
+      {
+        "cpu_saved_ns": 22032800,
+        "cpu_saved_pct": 9.436565982209258,
+        "direct_cpu_ns": 211450440,
+        "direct_switches": [
+          138,
+          10
+        ],
+        "direct_wall_ns": 511334320,
+        "residual_saved_ns": 263864795,
+        "stock_cpu_ns": 233483240,
+        "stock_switches": [
+          138,
+          12
+        ],
+        "stock_wall_ns": 797231915,
+        "wall_saved_ns": 285897595
+      },
+      {
+        "cpu_saved_ns": 23417450,
+        "cpu_saved_pct": 10.184591687789746,
+        "direct_cpu_ns": 206512730,
+        "direct_switches": [
+          138,
+          10
+        ],
+        "direct_wall_ns": 474263945,
+        "residual_saved_ns": 34165665,
+        "stock_cpu_ns": 229930180,
+        "stock_switches": [
+          138,
+          7
+        ],
+        "stock_wall_ns": 531847060,
+        "wall_saved_ns": 57583115
+      },
+      {
+        "cpu_saved_ns": 21239980,
+        "cpu_saved_pct": 9.29473200656452,
+        "direct_cpu_ns": 207276345,
+        "direct_switches": [
+          138,
+          14
+        ],
+        "direct_wall_ns": 482850030,
+        "residual_saved_ns": 57432605,
+        "stock_cpu_ns": 228516325,
+        "stock_switches": [
+          138,
+          10
+        ],
+        "stock_wall_ns": 561522615,
+        "wall_saved_ns": 78672585
+      },
+      {
+        "cpu_saved_ns": 20467840,
+        "cpu_saved_pct": 9.030604582260239,
+        "direct_cpu_ns": 206181880,
+        "direct_switches": [
+          138,
+          11
+        ],
+        "direct_wall_ns": 474187355,
+        "residual_saved_ns": -1786480,
+        "stock_cpu_ns": 226649720,
+        "stock_switches": [
+          138,
+          8
+        ],
+        "stock_wall_ns": 492868715,
+        "wall_saved_ns": 18681360
+      }
+    ],
+    "8MiB_dst48": [
+      {
+        "cpu_saved_ns": 16115680,
+        "cpu_saved_pct": 7.248947524444937,
+        "direct_cpu_ns": 206201835,
+        "direct_switches": [
+          138,
+          9
+        ],
+        "direct_wall_ns": 480491535,
+        "residual_saved_ns": -2324870,
+        "stock_cpu_ns": 222317515,
+        "stock_switches": [
+          138,
+          9
+        ],
+        "stock_wall_ns": 494282345,
+        "wall_saved_ns": 13790810
+      },
+      {
+        "cpu_saved_ns": 15759000,
+        "cpu_saved_pct": 7.0648753620418,
+        "direct_cpu_ns": 207302260,
+        "direct_switches": [
+          138,
+          9
+        ],
+        "direct_wall_ns": 476409045,
+        "residual_saved_ns": 2946610,
+        "stock_cpu_ns": 223061260,
+        "stock_switches": [
+          138,
+          17
+        ],
+        "stock_wall_ns": 495114655,
+        "wall_saved_ns": 18705610
+      },
+      {
+        "cpu_saved_ns": 17749060,
+        "cpu_saved_pct": 7.753511423667705,
+        "direct_cpu_ns": 211167350,
+        "direct_switches": [
+          138,
+          16
+        ],
+        "direct_wall_ns": 671950010,
+        "residual_saved_ns": 108034725,
+        "stock_cpu_ns": 228916410,
+        "stock_switches": [
+          138,
+          11
+        ],
+        "stock_wall_ns": 797733795,
+        "wall_saved_ns": 125783785
+      },
+      {
+        "cpu_saved_ns": 16815530,
+        "cpu_saved_pct": 7.531509966630393,
+        "direct_cpu_ns": 206453510,
+        "direct_switches": [
+          138,
+          9
+        ],
+        "direct_wall_ns": 473719435,
+        "residual_saved_ns": 51731555,
+        "stock_cpu_ns": 223269040,
+        "stock_switches": [
+          138,
+          14
+        ],
+        "stock_wall_ns": 542266520,
+        "wall_saved_ns": 68547085
+      },
+      {
+        "cpu_saved_ns": 17897900,
+        "cpu_saved_pct": 7.879693689614763,
+        "direct_cpu_ns": 209241640,
+        "direct_switches": [
+          138,
+          8
+        ],
+        "direct_wall_ns": 481721725,
+        "residual_saved_ns": -1106550,
+        "stock_cpu_ns": 227139540,
+        "stock_switches": [
+          138,
+          8
+        ],
+        "stock_wall_ns": 498513075,
+        "wall_saved_ns": 16791350
+      },
+      {
+        "cpu_saved_ns": 17547495,
+        "cpu_saved_pct": 7.768450739829209,
+        "direct_cpu_ns": 208334030,
+        "direct_switches": [
+          138,
+          12
+        ],
+        "direct_wall_ns": 481270420,
+        "residual_saved_ns": -6229495,
+        "stock_cpu_ns": 225881525,
+        "stock_switches": [
+          138,
+          10
+        ],
+        "stock_wall_ns": 492588420,
+        "wall_saved_ns": 11318000
+      }
+    ]
+  },
+  "net24_sha256": "5a2b51b17c97126fca61d94b45668dd029b1f62994b984c64523bef6ff756607",
+  "net_sha256": "7b38a4075ac4eaf1a316caa93b98c8cc82c70de5b75bb325c9034d38c5ae491f",
+  "primary": {
+    "cpu_only_dst24": {
+      "faster": 8,
+      "mean_saved_ms_per_MiB": {
+        "absorbed": 0.0,
+        "delay": 0.0,
+        "elapsed": 3.938867551020408,
+        "link_wait": 0.0,
+        "queue": 1.2491794897959183,
+        "worker": 2.68968806122449
+      },
+      "phases": [
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 78000000,
+              "irq-watch": 2500000,
+              "supervisor": 940354,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5162163276,
+            "link_wait": 0,
+            "queue": 123440354,
+            "rate": 9.49214455,
+            "worker": 1734414377
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 63932890,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "web": 60000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5365950527,
+            "link_wait": 0,
+            "queue": 195432890,
+            "rate": 9.13165333,
+            "worker": 1866209092
+          },
+          "pct": 3.9477102932301777,
+          "phase": 1,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 203787251,
+            "link_wait": 0,
+            "queue": 71992536,
+            "worker": 131794715
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 37754847,
+              "irq-watch": 2500000,
+              "supervisor": 940354,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5121918123,
+            "link_wait": 0,
+            "queue": 83195201,
+            "rate": 9.56672848,
+            "worker": 1734414377
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 55792315,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 6404542,
+              "web": 33579100
+            },
+            "delay": 1668266753,
+            "elapsed": 5337793594,
+            "link_wait": 0,
+            "queue": 167275957,
+            "rate": 9.17982292,
+            "worker": 1866209092
+          },
+          "pct": 4.214738811044438,
+          "phase": 3,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 215875471,
+            "link_wait": 0,
+            "queue": 84080756,
+            "worker": 131794715
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "supervisor": 940354,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5120663276,
+            "link_wait": 0,
+            "queue": 81940354,
+            "rate": 9.56907286,
+            "worker": 1734414377
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 28900530,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 34516769
+            },
+            "delay": 1668266753,
+            "elapsed": 5317434936,
+            "link_wait": 0,
+            "queue": 146917299,
+            "rate": 9.21496936,
+            "worker": 1866209092
+          },
+          "pct": 3.8426986777718275,
+          "phase": 5,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 196771660,
+            "link_wait": 0,
+            "queue": 64976945,
+            "worker": 131794715
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 6794216,
+              "irq-watch": 2500000,
+              "storage": 12670227,
+              "supervisor": 940354,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5103627719,
+            "link_wait": 0,
+            "queue": 64904797,
+            "rate": 9.60101377,
+            "worker": 1734414377
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 2500000,
+              "supervisor": 65324881,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5319342518,
+            "link_wait": 0,
+            "queue": 148824881,
+            "rate": 9.21166476,
+            "worker": 1866209092
+          },
+          "pct": 4.2266954189649875,
+          "phase": 7,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 215714799,
+            "link_wait": 0,
+            "queue": 83920084,
+            "worker": 131794715
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 36044216,
+              "irq-watch": 2500000,
+              "storage": 12670227,
+              "supervisor": 940354,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5132877719,
+            "link_wait": 0,
+            "queue": 94154797,
+            "rate": 9.54630184,
+            "worker": 1734414377
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 29250000,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5313267637,
+            "link_wait": 0,
+            "queue": 142750000,
+            "rate": 9.22219684,
+            "worker": 1866209092
+          },
+          "pct": 3.514401236021336,
+          "phase": 9,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 180389918,
+            "link_wait": 0,
+            "queue": 48595203,
+            "worker": 131794715
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 48750000,
+              "irq-watch": 2500000,
+              "storage": 19464443,
+              "supervisor": 940354,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5152377719,
+            "link_wait": 0,
+            "queue": 113654797,
+            "rate": 9.51017233,
+            "worker": 1734414377
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 9750000,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 44983642
+            },
+            "delay": 1668266753,
+            "elapsed": 5311251279,
+            "link_wait": 0,
+            "queue": 140733642,
+            "rate": 9.22569794,
+            "worker": 1866209092
+          },
+          "pct": 3.0834998648126,
+          "phase": 11,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 158873560,
+            "link_wait": 0,
+            "queue": 27078845,
+            "worker": 131794715
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 34949847,
+              "irq-watch": 2500000,
+              "storage": 19464443,
+              "supervisor": 940354,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5138577566,
+            "link_wait": 0,
+            "queue": 99854644,
+            "rate": 9.53571283,
+            "worker": 1734414377
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5325517637,
+            "link_wait": 0,
+            "queue": 155000000,
+            "rate": 9.20098352,
+            "worker": 1866209092
+          },
+          "pct": 3.637973127756422,
+          "phase": 13,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 186940071,
+            "link_wait": 0,
+            "queue": 55145356,
+            "worker": 131794715
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 67111110,
+              "irq-watch": 5000000,
+              "storage": 7214443,
+              "supervisor": 940354,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5160988829,
+            "link_wait": 0,
+            "queue": 122265907,
+            "rate": 9.4943046,
+            "worker": 1734414377
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 68250000,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 6404542,
+              "web": 30000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5346672179,
+            "link_wait": 0,
+            "queue": 176154542,
+            "rate": 9.16457908,
+            "worker": 1866209092
+          },
+          "pct": 3.597825070975369,
+          "phase": 15,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 185683350,
+            "link_wait": 0,
+            "queue": 53888635,
+            "worker": 131794715
+          }
+        }
+      ],
+      "speed_pct": [
+        3.0834998648126,
+        3.637973127756422,
+        4.2266954189649875
+      ]
+    },
+    "fixed_tx_wall": {
+      "faster": 3,
+      "mean_saved_ms_per_MiB": {
+        "absorbed": 0.0,
+        "delay": -2.1441927959183675,
+        "elapsed": 0.016867617346938774,
+        "link_wait": 0.0,
+        "queue": 0.016867617346938774,
+        "worker": 2.1441927959183675
+      },
+      "phases": [
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 63932890,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "web": 60000000
+            },
+            "delay": 1773332200,
+            "elapsed": 5365950527,
+            "link_wait": 0,
+            "queue": 195432890,
+            "rate": 9.13165333,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 63932890,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "web": 60000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5365950527,
+            "link_wait": 0,
+            "queue": 195432890,
+            "rate": 9.13165333,
+            "worker": 1866209092
+          },
+          "pct": 0.0,
+          "phase": 1,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -105065447,
+            "elapsed": 0,
+            "link_wait": 0,
+            "queue": 0,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 32466873,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 47221391
+            },
+            "delay": 1773332200,
+            "elapsed": 5336205901,
+            "link_wait": 0,
+            "queue": 165688264,
+            "rate": 9.18255422,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 55792315,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 6404542,
+              "web": 33579100
+            },
+            "delay": 1668266753,
+            "elapsed": 5337793594,
+            "link_wait": 0,
+            "queue": 167275957,
+            "rate": 9.17982292,
+            "worker": 1866209092
+          },
+          "pct": 0.029753218475003784,
+          "phase": 3,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -105065447,
+            "elapsed": 1587693,
+            "link_wait": 0,
+            "queue": 1587693,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 32466873,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 30221391
+            },
+            "delay": 1773332200,
+            "elapsed": 5316705901,
+            "link_wait": 0,
+            "queue": 146188264,
+            "rate": 9.21623293,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 28900530,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 34516769
+            },
+            "delay": 1668266753,
+            "elapsed": 5317434936,
+            "link_wait": 0,
+            "queue": 146917299,
+            "rate": 9.21496936,
+            "worker": 1866209092
+          },
+          "pct": 0.013712155864453734,
+          "phase": 5,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -105065447,
+            "elapsed": 729035,
+            "link_wait": 0,
+            "queue": 729035,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 2500000,
+              "supervisor": 65324881,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1773332200,
+            "elapsed": 5319342518,
+            "link_wait": 0,
+            "queue": 148824881,
+            "rate": 9.21166476,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 2500000,
+              "supervisor": 65324881,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5319342518,
+            "link_wait": 0,
+            "queue": 148824881,
+            "rate": 9.21166476,
+            "worker": 1866209092
+          },
+          "pct": 0.0,
+          "phase": 7,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -105065447,
+            "elapsed": 0,
+            "link_wait": 0,
+            "queue": 0,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 29250000,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1773332200,
+            "elapsed": 5313267637,
+            "link_wait": 0,
+            "queue": 142750000,
+            "rate": 9.22219684,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 29250000,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5313267637,
+            "link_wait": 0,
+            "queue": 142750000,
+            "rate": 9.22219684,
+            "worker": 1866209092
+          },
+          "pct": 0.0,
+          "phase": 9,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -105065447,
+            "elapsed": 0,
+            "link_wait": 0,
+            "queue": 0,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 9750000,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 40688264
+            },
+            "delay": 1773332200,
+            "elapsed": 5306955901,
+            "link_wait": 0,
+            "queue": 136438264,
+            "rate": 9.2331651,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 9750000,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 44983642
+            },
+            "delay": 1668266753,
+            "elapsed": 5311251279,
+            "link_wait": 0,
+            "queue": 140733642,
+            "rate": 9.22569794,
+            "worker": 1866209092
+          },
+          "pct": 0.08093864128757566,
+          "phase": 11,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -105065447,
+            "elapsed": 4295378,
+            "link_wait": 0,
+            "queue": 4295378,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1773332200,
+            "elapsed": 5325517637,
+            "link_wait": 0,
+            "queue": 155000000,
+            "rate": 9.20098352,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5325517637,
+            "link_wait": 0,
+            "queue": 155000000,
+            "rate": 9.20098352,
+            "worker": 1866209092
+          },
+          "pct": 0.0,
+          "phase": 13,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -105065447,
+            "elapsed": 0,
+            "link_wait": 0,
+            "queue": 0,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 68250000,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 6404542,
+              "web": 30000000
+            },
+            "delay": 1773332200,
+            "elapsed": 5346672179,
+            "link_wait": 0,
+            "queue": 176154542,
+            "rate": 9.16457908,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 68250000,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 6404542,
+              "web": 30000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5346672179,
+            "link_wait": 0,
+            "queue": 176154542,
+            "rate": 9.16457908,
+            "worker": 1866209092
+          },
+          "pct": 0.0,
+          "phase": 15,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -105065447,
+            "elapsed": 0,
+            "link_wait": 0,
+            "queue": 0,
+            "worker": 105065447
+          }
+        }
+      ],
+      "speed_pct": [
+        0.0,
+        0.0,
+        0.08093864128757566
+      ]
+    },
+    "frozen": {
+      "faster": 8,
+      "mean_saved_ms_per_MiB": {
+        "absorbed": 0.0,
+        "delay": 0.0,
+        "elapsed": 1.8728435484693877,
+        "link_wait": 0.0,
+        "queue": -0.2713492474489796,
+        "worker": 2.1441927959183675
+      },
+      "phases": [
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 78000000,
+              "irq-watch": 7500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5291952190,
+            "link_wait": 0,
+            "queue": 226500000,
+            "rate": 9.25934291,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 63932890,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "web": 60000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5365950527,
+            "link_wait": 0,
+            "queue": 195432890,
+            "rate": 9.13165333,
+            "worker": 1866209092
+          },
+          "pct": 1.3983183207858962,
+          "phase": 1,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 73998337,
+            "link_wait": 0,
+            "queue": -31067110,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 51758783,
+              "irq-watch": 7500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5265710973,
+            "link_wait": 0,
+            "queue": 200258783,
+            "rate": 9.30548605,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 55792315,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 6404542,
+              "web": 33579100
+            },
+            "delay": 1668266753,
+            "elapsed": 5337793594,
+            "link_wait": 0,
+            "queue": 167275957,
+            "rate": 9.17982292,
+            "worker": 1866209092
+          },
+          "pct": 1.368905763525663,
+          "phase": 3,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 72082621,
+            "link_wait": 0,
+            "queue": -32982826,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 7500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5252952190,
+            "link_wait": 0,
+            "queue": 187500000,
+            "rate": 9.32808795,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 28900530,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 34516769
+            },
+            "delay": 1668266753,
+            "elapsed": 5317434936,
+            "link_wait": 0,
+            "queue": 146917299,
+            "rate": 9.21496936,
+            "worker": 1866209092
+          },
+          "pct": 1.227552501291651,
+          "phase": 5,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 64482746,
+            "link_wait": 0,
+            "queue": -40582701,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5250452190,
+            "link_wait": 0,
+            "queue": 185000000,
+            "rate": 9.33252951,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 2500000,
+              "supervisor": 65324881,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5319342518,
+            "link_wait": 0,
+            "queue": 148824881,
+            "rate": 9.21166476,
+            "worker": 1866209092
+          },
+          "pct": 1.3120837121649798,
+          "phase": 7,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 68890328,
+            "link_wait": 0,
+            "queue": -36175119,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 29250000,
+              "irq-watch": 7500000,
+              "storage": 9440967,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5252643157,
+            "link_wait": 0,
+            "queue": 187190967,
+            "rate": 9.32863675,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 29250000,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5313267637,
+            "link_wait": 0,
+            "queue": 142750000,
+            "rate": 9.22219684,
+            "worker": 1866209092
+          },
+          "pct": 1.1541709228659158,
+          "phase": 9,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 60624480,
+            "link_wait": 0,
+            "queue": -44440967,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 48750000,
+              "irq-watch": 2500000,
+              "storage": 9440967,
+              "supervisor": 940354,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5169083511,
+            "link_wait": 0,
+            "queue": 103631321,
+            "rate": 9.47943671,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 9750000,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 44983642
+            },
+            "delay": 1668266753,
+            "elapsed": 5311251279,
+            "link_wait": 0,
+            "queue": 140733642,
+            "rate": 9.22569794,
+            "worker": 1866209092
+          },
+          "pct": 2.750347671835085,
+          "phase": 11,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 142167768,
+            "link_wait": 0,
+            "queue": 37102321,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 27495724,
+              "irq-watch": 2500000,
+              "storage": 9440967,
+              "supervisor": 940354,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5147829235,
+            "link_wait": 0,
+            "queue": 82377045,
+            "rate": 9.51857526,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5325517637,
+            "link_wait": 0,
+            "queue": 155000000,
+            "rate": 9.20098352,
+            "worker": 1866209092
+          },
+          "pct": 3.4517151577581506,
+          "phase": 13,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 177688402,
+            "link_wait": 0,
+            "queue": 72622955,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 58500000,
+              "irq-watch": 7500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5272452190,
+            "link_wait": 0,
+            "queue": 207000000,
+            "rate": 9.2935883,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 68250000,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 6404542,
+              "web": 30000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5346672179,
+            "link_wait": 0,
+            "queue": 176154542,
+            "rate": 9.16457908,
+            "worker": 1866209092
+          },
+          "pct": 1.4076939216399076,
+          "phase": 15,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 74219989,
+            "link_wait": 0,
+            "queue": -30845458,
+            "worker": 105065447
+          }
+        }
+      ],
+      "speed_pct": [
+        1.1541709228659158,
+        1.368905763525663,
+        3.4517151577581506
+      ]
+    },
+    "overlap_both": {
+      "faster": 8,
+      "mean_saved_ms_per_MiB": {
+        "absorbed": -0.1827540076530612,
+        "delay": 0.0,
+        "elapsed": 1.5174757015306122,
+        "link_wait": 0.0,
+        "queue": -0.8094711020408163,
+        "worker": 2.1441927959183675
+      },
+      "phases": [
+        {
+          "after": {
+            "absorbed": 1334119292,
+            "by_owner": {
+              "health": 50190355,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 53844778
+            },
+            "delay": 1668266753,
+            "elapsed": 3918868031,
+            "link_wait": 0,
+            "queue": 187535133,
+            "rate": 12.50361064,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 1325428938,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 7500000,
+              "supervisor": 50940354,
+              "thermal": 12000000,
+              "web": 51690354
+            },
+            "delay": 1668266753,
+            "elapsed": 4006219407,
+            "link_wait": 0,
+            "queue": 161130708,
+            "rate": 12.23098264,
+            "worker": 1866209092
+          },
+          "pct": 2.2289950901385636,
+          "phase": 1,
+          "saved_ns": {
+            "absorbed": -8690354,
+            "delay": 0,
+            "elapsed": 87351376,
+            "link_wait": 0,
+            "queue": -26404425,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 1324369291,
+            "by_owner": {
+              "health": 30690354,
+              "irq-watch": 5000000,
+              "storage": 1094778,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1668266753,
+            "elapsed": 3918868031,
+            "link_wait": 0,
+            "queue": 177785132,
+            "rate": 12.50361064,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 1325809646,
+            "by_owner": {
+              "health": 50190354,
+              "irq-watch": 5000000,
+              "supervisor": 58868730,
+              "thermal": 12000000,
+              "web": 17389602
+            },
+            "delay": 1668266753,
+            "elapsed": 3988156677,
+            "link_wait": 0,
+            "queue": 143448686,
+            "rate": 12.28637789,
+            "worker": 1866209092
+          },
+          "pct": 1.7680780636626592,
+          "phase": 3,
+          "saved_ns": {
+            "absorbed": 1440355,
+            "delay": 0,
+            "elapsed": 69288646,
+            "link_wait": 0,
+            "queue": -34336446,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 1328988583,
+            "by_owner": {
+              "health": 40440354,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 58464070
+            },
+            "delay": 1668266753,
+            "elapsed": 3918868031,
+            "link_wait": 0,
+            "queue": 182404424,
+            "rate": 12.50361064,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 1324619292,
+            "by_owner": {
+              "health": 52690354,
+              "irq-watch": 5000000,
+              "supervisor": 55178376,
+              "thermal": 12000000,
+              "web": 17389602
+            },
+            "delay": 1668266753,
+            "elapsed": 3988156677,
+            "link_wait": 0,
+            "queue": 142258332,
+            "rate": 12.28637789,
+            "worker": 1866209092
+          },
+          "pct": 1.7680780636626592,
+          "phase": 5,
+          "saved_ns": {
+            "absorbed": -4369291,
+            "delay": 0,
+            "elapsed": 69288646,
+            "link_wait": 0,
+            "queue": -40146092,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 1330428937,
+            "by_owner": {
+              "health": 40440354,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 59904424
+            },
+            "delay": 1668266753,
+            "elapsed": 3918868031,
+            "link_wait": 0,
+            "queue": 183844778,
+            "rate": 12.50361064,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 1313809647,
+            "by_owner": {
+              "health": 41880709,
+              "irq-watch": 5000000,
+              "supervisor": 55178376,
+              "thermal": 12000000,
+              "web": 17389602
+            },
+            "delay": 1668266753,
+            "elapsed": 3988156677,
+            "link_wait": 0,
+            "queue": 131448687,
+            "rate": 12.28637789,
+            "worker": 1866209092
+          },
+          "pct": 1.7680780636626592,
+          "phase": 7,
+          "saved_ns": {
+            "absorbed": -16619290,
+            "delay": 0,
+            "elapsed": 69288646,
+            "link_wait": 0,
+            "queue": -52396091,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 1328738583,
+            "by_owner": {
+              "health": 50190354,
+              "irq-watch": 2500000,
+              "storage": 1094778,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1668266753,
+            "elapsed": 3931498739,
+            "link_wait": 0,
+            "queue": 194785132,
+            "rate": 12.46344035,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 1307750000,
+            "by_owner": {
+              "health": 32130708,
+              "irq-watch": 5000000,
+              "supervisor": 62130708,
+              "thermal": 12000000,
+              "web": 17389602
+            },
+            "delay": 1668266753,
+            "elapsed": 3991418655,
+            "link_wait": 0,
+            "queue": 128651018,
+            "rate": 12.27633687,
+            "worker": 1866209092
+          },
+          "pct": 1.5240985684568997,
+          "phase": 9,
+          "saved_ns": {
+            "absorbed": -20988583,
+            "delay": 0,
+            "elapsed": 59919916,
+            "link_wait": 0,
+            "queue": -66134114,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 1315313543,
+            "by_owner": {
+              "health": 27219987,
+              "irq-watch": 5000000,
+              "storage": 1094778,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1668266753,
+            "elapsed": 3924453412,
+            "link_wait": 0,
+            "queue": 174314765,
+            "rate": 12.48581518,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 1306309646,
+            "by_owner": {
+              "health": 40440354,
+              "irq-watch": 5000000,
+              "supervisor": 62130708,
+              "thermal": 12000000,
+              "web": 17389602
+            },
+            "delay": 1668266753,
+            "elapsed": 4001168655,
+            "link_wait": 0,
+            "queue": 136960664,
+            "rate": 12.24642204,
+            "worker": 1866209092
+          },
+          "pct": 1.9548007058874495,
+          "phase": 11,
+          "saved_ns": {
+            "absorbed": -9003897,
+            "delay": 0,
+            "elapsed": 76715243,
+            "link_wait": 0,
+            "queue": -37354101,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 1333107738,
+            "by_owner": {
+              "health": 44261174,
+              "irq-watch": 5000000,
+              "storage": 1094778,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1668266753,
+            "elapsed": 3923700404,
+            "link_wait": 0,
+            "queue": 191355952,
+            "rate": 12.48821137,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 1307449226,
+            "by_owner": {
+              "health": 39121120,
+              "irq-watch": 5000000,
+              "supervisor": 58868730,
+              "thermal": 12000000,
+              "web": 17389602
+            },
+            "delay": 1668266753,
+            "elapsed": 3995447863,
+            "link_wait": 0,
+            "queue": 132379452,
+            "rate": 12.2639568,
+            "worker": 1866209092
+          },
+          "pct": 1.828566190396641,
+          "phase": 13,
+          "saved_ns": {
+            "absorbed": -25658512,
+            "delay": 0,
+            "elapsed": 71747459,
+            "link_wait": 0,
+            "queue": -58976500,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 1326828105,
+            "by_owner": {
+              "health": 47731541,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 53844778
+            },
+            "delay": 1668266753,
+            "elapsed": 3923700404,
+            "link_wait": 0,
+            "queue": 185076319,
+            "rate": 12.48821137,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 1339078106,
+            "by_owner": {
+              "health": 59940354,
+              "irq-watch": 7500000,
+              "supervisor": 50940354,
+              "thermal": 12000000,
+              "web": 53130708
+            },
+            "delay": 1668266753,
+            "elapsed": 4014950947,
+            "link_wait": 0,
+            "queue": 183511416,
+            "rate": 12.20438323,
+            "worker": 1866209092
+          },
+          "pct": 2.3256246299277805,
+          "phase": 15,
+          "saved_ns": {
+            "absorbed": 12250001,
+            "delay": 0,
+            "elapsed": 91250543,
+            "link_wait": 0,
+            "queue": -1564903,
+            "worker": 105065447
+          }
+        }
+      ],
+      "speed_pct": [
+        1.5240985684568997,
+        1.7680780636626592,
+        2.3256246299277805
+      ]
+    },
+    "overlap_queue": {
+      "faster": 8,
+      "mean_saved_ms_per_MiB": {
+        "absorbed": -1.3659282576530611,
+        "delay": 0.0,
+        "elapsed": 2.1441927959183675,
+        "link_wait": 0.0,
+        "queue": -1.3659282576530611,
+        "worker": 2.1441927959183675
+      },
+      "phases": [
+        {
+          "after": {
+            "absorbed": 192552085,
+            "by_owner": {
+              "health": 58500000,
+              "irq-watch": 5000000,
+              "storage": 20000000,
+              "supervisor": 19052085,
+              "web": 90000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5065452190,
+            "link_wait": 0,
+            "queue": 192552085,
+            "rate": 9.67337133,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 138722919,
+            "by_owner": {
+              "health": 78000000,
+              "irq-watch": 5000000,
+              "storage": 12782565,
+              "supervisor": 940354,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5170517637,
+            "link_wait": 0,
+            "queue": 138722919,
+            "rate": 9.47680744,
+            "worker": 1866209092
+          },
+          "pct": 2.0741573123010726,
+          "phase": 1,
+          "saved_ns": {
+            "absorbed": -53829166,
+            "delay": 0,
+            "elapsed": 105065447,
+            "link_wait": 0,
+            "queue": -53829166,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 182802085,
+            "by_owner": {
+              "health": 48750000,
+              "irq-watch": 5000000,
+              "storage": 20000000,
+              "supervisor": 19052085,
+              "web": 90000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5065452190,
+            "link_wait": 0,
+            "queue": 182802085,
+            "rate": 9.67337133,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 109472919,
+            "by_owner": {
+              "health": 48750000,
+              "irq-watch": 5000000,
+              "storage": 12782565,
+              "supervisor": 940354,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5170517637,
+            "link_wait": 0,
+            "queue": 109472919,
+            "rate": 9.47680744,
+            "worker": 1866209092
+          },
+          "pct": 2.0741573123010726,
+          "phase": 3,
+          "saved_ns": {
+            "absorbed": -73329166,
+            "delay": 0,
+            "elapsed": 105065447,
+            "link_wait": 0,
+            "queue": -73329166,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 169569651,
+            "by_owner": {
+              "health": 35517566,
+              "irq-watch": 5000000,
+              "storage": 20000000,
+              "supervisor": 19052085,
+              "web": 90000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5065452190,
+            "link_wait": 0,
+            "queue": 169569651,
+            "rate": 9.67337133,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 99722919,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 5000000,
+              "storage": 12782565,
+              "supervisor": 940354,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5170517637,
+            "link_wait": 0,
+            "queue": 99722919,
+            "rate": 9.47680744,
+            "worker": 1866209092
+          },
+          "pct": 2.0741573123010726,
+          "phase": 5,
+          "saved_ns": {
+            "absorbed": -69846732,
+            "delay": 0,
+            "elapsed": 105065447,
+            "link_wait": 0,
+            "queue": -69846732,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 163302085,
+            "by_owner": {
+              "health": 29250000,
+              "irq-watch": 5000000,
+              "storage": 20000000,
+              "supervisor": 19052085,
+              "web": 90000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5065452190,
+            "link_wait": 0,
+            "queue": 163302085,
+            "rate": 9.67337133,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 89972919,
+            "by_owner": {
+              "health": 29250000,
+              "irq-watch": 5000000,
+              "storage": 12782565,
+              "supervisor": 940354,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5170517637,
+            "link_wait": 0,
+            "queue": 89972919,
+            "rate": 9.47680744,
+            "worker": 1866209092
+          },
+          "pct": 2.0741573123010726,
+          "phase": 7,
+          "saved_ns": {
+            "absorbed": -73329166,
+            "delay": 0,
+            "elapsed": 105065447,
+            "link_wait": 0,
+            "queue": -73329166,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 157492440,
+            "by_owner": {
+              "health": 23440355,
+              "irq-watch": 5000000,
+              "storage": 20000000,
+              "supervisor": 19052085,
+              "web": 90000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5065452190,
+            "link_wait": 0,
+            "queue": 157492440,
+            "rate": 9.67337133,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 99722919,
+            "by_owner": {
+              "health": 29250000,
+              "irq-watch": 5000000,
+              "storage": 12782565,
+              "supervisor": 10690354,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5170517637,
+            "link_wait": 0,
+            "queue": 99722919,
+            "rate": 9.47680744,
+            "worker": 1866209092
+          },
+          "pct": 2.0741573123010726,
+          "phase": 9,
+          "saved_ns": {
+            "absorbed": -57769521,
+            "delay": 0,
+            "elapsed": 105065447,
+            "link_wait": 0,
+            "queue": -57769521,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 153552085,
+            "by_owner": {
+              "health": 19500000,
+              "irq-watch": 5000000,
+              "storage": 20000000,
+              "supervisor": 19052085,
+              "web": 90000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5065452190,
+            "link_wait": 0,
+            "queue": 153552085,
+            "rate": 9.67337133,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 119222919,
+            "by_owner": {
+              "health": 48750000,
+              "irq-watch": 5000000,
+              "storage": 12782565,
+              "supervisor": 10690354,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5170517637,
+            "link_wait": 0,
+            "queue": 119222919,
+            "rate": 9.47680744,
+            "worker": 1866209092
+          },
+          "pct": 2.0741573123010726,
+          "phase": 11,
+          "saved_ns": {
+            "absorbed": -34329166,
+            "delay": 0,
+            "elapsed": 105065447,
+            "link_wait": 0,
+            "queue": -34329166,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 163302085,
+            "by_owner": {
+              "health": 29250000,
+              "irq-watch": 5000000,
+              "storage": 20000000,
+              "supervisor": 19052085,
+              "web": 90000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5065452190,
+            "link_wait": 0,
+            "queue": 163302085,
+            "rate": 9.67337133,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 71921605,
+            "by_owner": {
+              "health": 11198686,
+              "irq-watch": 5000000,
+              "storage": 12782565,
+              "supervisor": 940354,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5170517637,
+            "link_wait": 0,
+            "queue": 71921605,
+            "rate": 9.47680744,
+            "worker": 1866209092
+          },
+          "pct": 2.0741573123010726,
+          "phase": 13,
+          "saved_ns": {
+            "absorbed": -91380480,
+            "delay": 0,
+            "elapsed": 105065447,
+            "link_wait": 0,
+            "queue": -91380480,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 192552085,
+            "by_owner": {
+              "health": 58500000,
+              "irq-watch": 5000000,
+              "storage": 20000000,
+              "supervisor": 19052085,
+              "web": 90000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5065452190,
+            "link_wait": 0,
+            "queue": 192552085,
+            "rate": 9.67337133,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 110921605,
+            "by_owner": {
+              "health": 50198686,
+              "irq-watch": 5000000,
+              "storage": 12782565,
+              "supervisor": 940354,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1668266753,
+            "elapsed": 5170517637,
+            "link_wait": 0,
+            "queue": 110921605,
+            "rate": 9.47680744,
+            "worker": 1866209092
+          },
+          "pct": 2.0741573123010726,
+          "phase": 15,
+          "saved_ns": {
+            "absorbed": -81630480,
+            "delay": 0,
+            "elapsed": 105065447,
+            "link_wait": 0,
+            "queue": -81630480,
+            "worker": 105065447
+          }
+        }
+      ],
+      "speed_pct": [
+        2.0741573123010726,
+        2.0741573123010726,
+        2.0741573123010726
+      ]
+    },
+    "overlap_stack": {
+      "faster": 8,
+      "mean_saved_ms_per_MiB": {
+        "absorbed": 0.0,
+        "delay": 0.0,
+        "elapsed": 2.4991498086734696,
+        "link_wait": 0.0,
+        "queue": 0.35495701275510205,
+        "worker": 2.1441927959183675
+      },
+      "phases": [
+        {
+          "after": {
+            "absorbed": 1225000000,
+            "by_owner": {
+              "health": 30166871,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 20525736
+            },
+            "delay": 1668266753,
+            "elapsed": 3977144797,
+            "link_wait": 0,
+            "queue": 136692607,
+            "rate": 12.32039629,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 1225000000,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "web": 41940354
+            },
+            "delay": 1668266753,
+            "elapsed": 4100457991,
+            "link_wait": 0,
+            "queue": 154940354,
+            "rate": 11.94988465,
+            "worker": 1866209092
+          },
+          "pct": 3.100545750635386,
+          "phase": 1,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 123313194,
+            "link_wait": 0,
+            "queue": 18247747,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 1225000000,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 2500000,
+              "supervisor": 59517566,
+              "thermal": 11293302,
+              "web": 30000000
+            },
+            "delay": 1668266753,
+            "elapsed": 3982763058,
+            "link_wait": 0,
+            "queue": 142310868,
+            "rate": 12.3030166,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 1225000000,
+            "by_owner": {
+              "health": 29250000,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "web": 47389602
+            },
+            "delay": 1668266753,
+            "elapsed": 4096157239,
+            "link_wait": 0,
+            "queue": 150639602,
+            "rate": 11.96243141,
+            "worker": 1866209092
+          },
+          "pct": 2.8471234504455323,
+          "phase": 3,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 113394181,
+            "link_wait": 0,
+            "queue": 8328734,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 1225000000,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 2500000,
+              "supervisor": 58810868,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1668266753,
+            "elapsed": 3982763058,
+            "link_wait": 0,
+            "queue": 142310868,
+            "rate": 12.3030166,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 1225000000,
+            "by_owner": {
+              "health": 23190354,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "web": 47389602
+            },
+            "delay": 1668266753,
+            "elapsed": 4090097593,
+            "link_wait": 0,
+            "queue": 144579956,
+            "rate": 11.98015423,
+            "worker": 1866209092
+          },
+          "pct": 2.6949766641126693,
+          "phase": 5,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 107334535,
+            "link_wait": 0,
+            "queue": 2269088,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 1225000000,
+            "by_owner": {
+              "health": 48750000,
+              "supervisor": 51560868,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1668266753,
+            "elapsed": 3982763058,
+            "link_wait": 0,
+            "queue": 142310868,
+            "rate": 12.3030166,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 1225000000,
+            "by_owner": {
+              "health": 48750000,
+              "irq-watch": 10000000,
+              "storage": 20000000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 47389602
+            },
+            "delay": 1668266753,
+            "elapsed": 4152657239,
+            "link_wait": 0,
+            "queue": 207139602,
+            "rate": 11.7996736,
+            "worker": 1866209092
+          },
+          "pct": 4.2657365885409915,
+          "phase": 7,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 169894181,
+            "link_wait": 0,
+            "queue": 64828734,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 1225000000,
+            "by_owner": {
+              "health": 30968956,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1668266753,
+            "elapsed": 3982421146,
+            "link_wait": 0,
+            "queue": 141968956,
+            "rate": 12.30407288,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 1225000000,
+            "by_owner": {
+              "health": 31262550,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 47389602
+            },
+            "delay": 1668266753,
+            "elapsed": 4110169789,
+            "link_wait": 0,
+            "queue": 164652152,
+            "rate": 11.92164862,
+            "worker": 1866209092
+          },
+          "pct": 3.2078134962775673,
+          "phase": 9,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 127748643,
+            "link_wait": 0,
+            "queue": 22683196,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 1225000000,
+            "by_owner": {
+              "health": 39000000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 33535132
+            },
+            "delay": 1668266753,
+            "elapsed": 3993987322,
+            "link_wait": 0,
+            "queue": 153535132,
+            "rate": 12.26844155,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 1225000000,
+            "by_owner": {
+              "health": 30690354,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 47389602
+            },
+            "delay": 1668266753,
+            "elapsed": 4109597593,
+            "link_wait": 0,
+            "queue": 164079956,
+            "rate": 11.92330852,
+            "worker": 1866209092
+          },
+          "pct": 2.894607861251486,
+          "phase": 11,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 115610271,
+            "link_wait": 0,
+            "queue": 10544824,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 1225000000,
+            "by_owner": {
+              "health": 48750000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 33535132
+            },
+            "delay": 1668266753,
+            "elapsed": 4003737322,
+            "link_wait": 0,
+            "queue": 163285132,
+            "rate": 12.23856514,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 1225000000,
+            "by_owner": {
+              "health": 28089821,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 47389602
+            },
+            "delay": 1668266753,
+            "elapsed": 4106997060,
+            "link_wait": 0,
+            "queue": 161479423,
+            "rate": 11.93085831,
+            "worker": 1866209092
+          },
+          "pct": 2.579083733405829,
+          "phase": 13,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 103259738,
+            "link_wait": 0,
+            "queue": -1805709,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 1225000000,
+            "by_owner": {
+              "health": 58500000,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 11940354
+            },
+            "delay": 1668266753,
+            "elapsed": 3996892544,
+            "link_wait": 0,
+            "queue": 156440354,
+            "rate": 12.25952398,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 1225000000,
+            "by_owner": {
+              "health": 54546535,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "web": 41940354
+            },
+            "delay": 1668266753,
+            "elapsed": 4116004526,
+            "link_wait": 0,
+            "queue": 170486889,
+            "rate": 11.90474881,
+            "worker": 1866209092
+          },
+          "pct": 2.9801146938215117,
+          "phase": 15,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 119111982,
+            "link_wait": 0,
+            "queue": 14046535,
+            "worker": 105065447
+          }
+        }
+      ],
+      "speed_pct": [
+        2.579083733405829,
+        2.894607861251486,
+        4.2657365885409915
+      ]
+    },
+    "pair_dst24_1": {
+      "faster": 8,
+      "mean_saved_ms_per_MiB": {
+        "absorbed": 0.0,
+        "delay": 32.33376918367347,
+        "elapsed": 33.88402530102041,
+        "link_wait": 0.0,
+        "queue": -1.1879719438775511,
+        "worker": 2.73822806122449
+      },
+      "phases": [
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 68250000,
+              "supervisor": 29003288,
+              "web": 30000000
+            },
+            "delay": 1832972615,
+            "elapsed": 5381751360,
+            "link_wait": 0,
+            "queue": 127253288,
+            "rate": 9.10484278,
+            "worker": 1785483665
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 48750000,
+              "irq-watch": 7500000,
+              "thermal": 12000000
+            },
+            "delay": 3417327305,
+            "elapsed": 7041275937,
+            "link_wait": 0,
+            "queue": 68250000,
+            "rate": 6.95896602,
+            "worker": 1919656840
+          },
+          "pct": 30.836143589509856,
+          "phase": 1,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 1584354690,
+            "elapsed": 1659524577,
+            "link_wait": 0,
+            "queue": -59003288,
+            "worker": 134173175
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 48750000,
+              "supervisor": 38753288,
+              "web": 30000000
+            },
+            "delay": 1832972615,
+            "elapsed": 5372001360,
+            "link_wait": 0,
+            "queue": 117503288,
+            "rate": 9.12136776,
+            "worker": 1785483665
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 44659221,
+              "irq-watch": 7500000,
+              "thermal": 12000000
+            },
+            "delay": 3417327305,
+            "elapsed": 7037185158,
+            "link_wait": 0,
+            "queue": 64159221,
+            "rate": 6.96301133,
+            "worker": 1919656840
+          },
+          "pct": 30.99745674673471,
+          "phase": 3,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 1584354690,
+            "elapsed": 1665183798,
+            "link_wait": 0,
+            "queue": -53344067,
+            "worker": 134173175
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 29250000,
+              "irq-watch": 2500000,
+              "supervisor": 46003288,
+              "web": 30000000
+            },
+            "delay": 1832972615,
+            "elapsed": 5362251360,
+            "link_wait": 0,
+            "queue": 107753288,
+            "rate": 9.13795283,
+            "worker": 1785483665
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 29250000,
+              "irq-watch": 2500000,
+              "thermal": 13007694
+            },
+            "delay": 3417327305,
+            "elapsed": 7017783631,
+            "link_wait": 0,
+            "queue": 44757694,
+            "rate": 6.98226143,
+            "worker": 1919656840
+          },
+          "pct": 30.873828171307505,
+          "phase": 5,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 1584354690,
+            "elapsed": 1655532271,
+            "link_wait": 0,
+            "queue": -62995594,
+            "worker": 134173175
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 10249260,
+              "irq-watch": 2500000,
+              "supervisor": 48640396,
+              "thermal": 6613632,
+              "web": 30000000
+            },
+            "delay": 1832972615,
+            "elapsed": 5352501360,
+            "link_wait": 0,
+            "queue": 98003288,
+            "rate": 9.15459833,
+            "worker": 1785483665
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 48750000,
+              "irq-watch": 5000000,
+              "thermal": 12000000
+            },
+            "delay": 3417327305,
+            "elapsed": 7038775937,
+            "link_wait": 0,
+            "queue": 65750000,
+            "rate": 6.96143768,
+            "worker": 1919656840
+          },
+          "pct": 31.50442127117927,
+          "phase": 7,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 1584354690,
+            "elapsed": 1686274577,
+            "link_wait": 0,
+            "queue": -32253288,
+            "worker": 134173175
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 29250000,
+              "irq-watch": 2500000,
+              "supervisor": 29639656,
+              "thermal": 6613632,
+              "web": 30000000
+            },
+            "delay": 1832972615,
+            "elapsed": 5352501360,
+            "link_wait": 0,
+            "queue": 98003288,
+            "rate": 9.15459833,
+            "worker": 1785483665
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 49702485,
+              "irq-watch": 2500000,
+              "thermal": 12055209
+            },
+            "delay": 3417327305,
+            "elapsed": 7037283631,
+            "link_wait": 0,
+            "queue": 64257694,
+            "rate": 6.9629139,
+            "worker": 1919656840
+          },
+          "pct": 31.476540736460468,
+          "phase": 9,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 1584354690,
+            "elapsed": 1684782271,
+            "link_wait": 0,
+            "queue": -33745594,
+            "worker": 134173175
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 19500000,
+              "irq-watch": 2500000,
+              "supervisor": 49139656,
+              "thermal": 6613632,
+              "web": 30000000
+            },
+            "delay": 1832972615,
+            "elapsed": 5362251360,
+            "link_wait": 0,
+            "queue": 107753288,
+            "rate": 9.13795283,
+            "worker": 1785483665
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 28901305,
+              "irq-watch": 2500000,
+              "thermal": 13007694
+            },
+            "delay": 3417327305,
+            "elapsed": 7017434936,
+            "link_wait": 0,
+            "queue": 44408999,
+            "rate": 6.98260838,
+            "worker": 1919656840
+          },
+          "pct": 30.867325398934664,
+          "phase": 11,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 1584354690,
+            "elapsed": 1655183576,
+            "link_wait": 0,
+            "queue": -63344289,
+            "worker": 134173175
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 29250000,
+              "irq-watch": 2500000,
+              "supervisor": 58889656,
+              "thermal": 6613632,
+              "web": 30000000
+            },
+            "delay": 1832972615,
+            "elapsed": 5381751360,
+            "link_wait": 0,
+            "queue": 127253288,
+            "rate": 9.10484278,
+            "worker": 1785483665
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 19500000,
+              "irq-watch": 2500000,
+              "thermal": 13007694
+            },
+            "delay": 3417327305,
+            "elapsed": 7008033631,
+            "link_wait": 0,
+            "queue": 35007694,
+            "rate": 6.99197558,
+            "worker": 1919656840
+          },
+          "pct": 30.218457937083155,
+          "phase": 13,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 1584354690,
+            "elapsed": 1626282271,
+            "link_wait": 0,
+            "queue": -92245594,
+            "worker": 134173175
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 68250000,
+              "supervisor": 38753288,
+              "web": 30000000
+            },
+            "delay": 1832972615,
+            "elapsed": 5391501360,
+            "link_wait": 0,
+            "queue": 137003288,
+            "rate": 9.08837756,
+            "worker": 1785483665
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 48750000,
+              "irq-watch": 7500000,
+              "thermal": 12000000
+            },
+            "delay": 3417327305,
+            "elapsed": 7041275937,
+            "link_wait": 0,
+            "queue": 68250000,
+            "rate": 6.95896602,
+            "worker": 1919656840
+          },
+          "pct": 30.59953929048067,
+          "phase": 15,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 1584354690,
+            "elapsed": 1649774577,
+            "link_wait": 0,
+            "queue": -68753288,
+            "worker": 134173175
+          }
+        }
+      ],
+      "speed_pct": [
+        30.218457937083155,
+        30.867325398934664,
+        31.50442127117927
+      ]
+    },
+    "pair_dst24_2": {
+      "faster": 8,
+      "mean_saved_ms_per_MiB": {
+        "absorbed": 0.0,
+        "delay": 4.207345102040816,
+        "elapsed": 7.597028255102041,
+        "link_wait": 0.0,
+        "queue": 0.48190611224489793,
+        "worker": 2.9077770408163266
+      },
+      "phases": [
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 78000000,
+              "irq-watch": 2500000,
+              "supervisor": 2062196,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1640176625,
+            "elapsed": 5156638018,
+            "link_wait": 0,
+            "queue": 124562196,
+            "rate": 9.50231524,
+            "worker": 1755857405
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 53220380,
+              "irq-watch": 2500000,
+              "storage": 20000000,
+              "supervisor": 69000000,
+              "web": 60000000
+            },
+            "delay": 1846336535,
+            "elapsed": 5585437187,
+            "link_wait": 0,
+            "queue": 204720380,
+            "rate": 8.77281372,
+            "worker": 1898338480
+          },
+          "pct": 8.315479339507913,
+          "phase": 1,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 206159910,
+            "elapsed": 428799169,
+            "link_wait": 0,
+            "queue": 80158184,
+            "worker": 142481075
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 41958467,
+              "irq-watch": 2500000,
+              "supervisor": 2062196,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1640176625,
+            "elapsed": 5120596485,
+            "link_wait": 0,
+            "queue": 88520663,
+            "rate": 9.56919768,
+            "worker": 1755857405
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 59541186,
+              "irq-watch": 5000000,
+              "storage": 20000000,
+              "web": 30000000
+            },
+            "delay": 1846336535,
+            "elapsed": 5495257993,
+            "link_wait": 0,
+            "queue": 114541186,
+            "rate": 8.91677881,
+            "worker": 1898338480
+          },
+          "pct": 7.316755169002542,
+          "phase": 3,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 206159910,
+            "elapsed": 374661508,
+            "link_wait": 0,
+            "queue": 26020523,
+            "worker": 142481075
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "supervisor": 2062196,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1640176625,
+            "elapsed": 5115138018,
+            "link_wait": 0,
+            "queue": 83062196,
+            "rate": 9.57940916,
+            "worker": 1755857405
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 31014456,
+              "irq-watch": 5000000,
+              "storage": 20000000,
+              "web": 30000000
+            },
+            "delay": 1846336535,
+            "elapsed": 5466731263,
+            "link_wait": 0,
+            "queue": 86014456,
+            "rate": 8.96330872,
+            "worker": 1898338480
+          },
+          "pct": 6.873582760870867,
+          "phase": 5,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 206159910,
+            "elapsed": 351593245,
+            "link_wait": 0,
+            "queue": 2952260,
+            "worker": 142481075
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 9306424,
+              "irq-watch": 2500000,
+              "storage": 13335303,
+              "supervisor": 2062196,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1640176625,
+            "elapsed": 5101279745,
+            "link_wait": 0,
+            "queue": 69203923,
+            "rate": 9.60543284,
+            "worker": 1755857405
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 2500000,
+              "storage": 20000000,
+              "supervisor": 69000000,
+              "web": 60000000
+            },
+            "delay": 1846336535,
+            "elapsed": 5571216807,
+            "link_wait": 0,
+            "queue": 190500000,
+            "rate": 8.79520609,
+            "worker": 1898338480
+          },
+          "pct": 9.212140590027573,
+          "phase": 7,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 206159910,
+            "elapsed": 469937062,
+            "link_wait": 0,
+            "queue": 121296077,
+            "worker": 142481075
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 38556424,
+              "irq-watch": 2500000,
+              "storage": 13335303,
+              "supervisor": 2062196,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1640176625,
+            "elapsed": 5130529745,
+            "link_wait": 0,
+            "queue": 98453923,
+            "rate": 9.55067068,
+            "worker": 1755857405
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 2500000,
+              "web": 30000000
+            },
+            "delay": 1846336535,
+            "elapsed": 5452216807,
+            "link_wait": 0,
+            "queue": 71500000,
+            "rate": 8.98717012,
+            "worker": 1898338480
+          },
+          "pct": 6.270055491121607,
+          "phase": 9,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 206159910,
+            "elapsed": 321687062,
+            "link_wait": 0,
+            "queue": -26953923,
+            "worker": 142481075
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 48750000,
+              "irq-watch": 2500000,
+              "storage": 20000000,
+              "supervisor": 2062196,
+              "thermal": 12000000,
+              "web": 32641727
+            },
+            "delay": 1640176625,
+            "elapsed": 5150029745,
+            "link_wait": 0,
+            "queue": 117953923,
+            "rate": 9.51450815,
+            "worker": 1755857405
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 29250000,
+              "irq-watch": 2500000,
+              "supervisor": 3270780,
+              "web": 30000000
+            },
+            "delay": 1846336535,
+            "elapsed": 5445737587,
+            "link_wait": 0,
+            "queue": 65020780,
+            "rate": 8.99786286,
+            "worker": 1898338480
+          },
+          "pct": 5.741866681199137,
+          "phase": 11,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 206159910,
+            "elapsed": 295707842,
+            "link_wait": 0,
+            "queue": -52933143,
+            "worker": 142481075
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 34304841,
+              "irq-watch": 2500000,
+              "storage": 20000000,
+              "supervisor": 2062196,
+              "thermal": 12000000,
+              "web": 32641727
+            },
+            "delay": 1640176625,
+            "elapsed": 5135584586,
+            "link_wait": 0,
+            "queue": 103508764,
+            "rate": 9.54127017,
+            "worker": 1755857405
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 13926304,
+              "irq-watch": 2500000,
+              "web": 30000000
+            },
+            "delay": 1846336535,
+            "elapsed": 5427143111,
+            "link_wait": 0,
+            "queue": 46426304,
+            "rate": 9.02869134,
+            "worker": 1898338480
+          },
+          "pct": 5.677221747935213,
+          "phase": 13,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 206159910,
+            "elapsed": 291558525,
+            "link_wait": 0,
+            "queue": -57082460,
+            "worker": 142481075
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 66922869,
+              "irq-watch": 5000000,
+              "storage": 10391727,
+              "supervisor": 2062196,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1640176625,
+            "elapsed": 5158452614,
+            "link_wait": 0,
+            "queue": 126376792,
+            "rate": 9.49897259,
+            "worker": 1755857405
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 68250000,
+              "irq-watch": 10000000,
+              "storage": 20000000,
+              "supervisor": 69000000,
+              "web": 54576470
+            },
+            "delay": 1846336535,
+            "elapsed": 5602543277,
+            "link_wait": 0,
+            "queue": 221826470,
+            "rate": 8.74602793,
+            "worker": 1898338480
+          },
+          "pct": 8.60898987023242,
+          "phase": 15,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 206159910,
+            "elapsed": 444090663,
+            "link_wait": 0,
+            "queue": 95449678,
+            "worker": 142481075
+          }
+        }
+      ],
+      "speed_pct": [
+        5.677221747935213,
+        6.873582760870867,
+        9.212140590027573
+      ]
+    },
+    "pair_dst24_3": {
+      "faster": 8,
+      "mean_saved_ms_per_MiB": {
+        "absorbed": 0.0,
+        "delay": 7.0563581632653065,
+        "elapsed": 9.602585714285715,
+        "link_wait": 0.0,
+        "queue": -0.09492051020408163,
+        "worker": 2.6411480612244898
+      },
+      "phases": [
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 78000000,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1687111445,
+            "elapsed": 5307592332,
+            "link_wait": 0,
+            "queue": 224000000,
+            "rate": 9.23205795,
+            "worker": 1760439095
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 68129828,
+              "irq-watch": 7500000,
+              "storage": 20000000,
+              "supervisor": 59106389,
+              "web": 49488693
+            },
+            "delay": 2032872995,
+            "elapsed": 5762995047,
+            "link_wait": 0,
+            "queue": 204224910,
+            "rate": 8.50252336,
+            "worker": 1889855350
+          },
+          "pct": 8.580212769061625,
+          "phase": 1,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 345761550,
+            "elapsed": 455402715,
+            "link_wait": 0,
+            "queue": -19775090,
+            "worker": 129416255
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 56903585,
+              "irq-watch": 7500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1687111445,
+            "elapsed": 5288995917,
+            "link_wait": 0,
+            "queue": 205403585,
+            "rate": 9.2645184,
+            "worker": 1760439095
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 48750000,
+              "irq-watch": 7500000,
+              "storage": 20000000,
+              "supervisor": 68736217,
+              "web": 29238693
+            },
+            "delay": 2032872995,
+            "elapsed": 5732995047,
+            "link_wait": 0,
+            "queue": 174224910,
+            "rate": 8.54701593,
+            "worker": 1889855350
+          },
+          "pct": 8.394771653592858,
+          "phase": 3,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 345761550,
+            "elapsed": 443999130,
+            "link_wait": 0,
+            "queue": -31178675,
+            "worker": 129416255
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 7500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1687111445,
+            "elapsed": 5271092332,
+            "link_wait": 0,
+            "queue": 187500000,
+            "rate": 9.2959859,
+            "worker": 1760439095
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 29250000,
+              "irq-watch": 7500000,
+              "storage": 20000000,
+              "supervisor": 68736217,
+              "web": 29238693
+            },
+            "delay": 2032872995,
+            "elapsed": 5713495047,
+            "link_wait": 0,
+            "queue": 154724910,
+            "rate": 8.57618666,
+            "worker": 1889855350
+          },
+          "pct": 8.392998777772132,
+          "phase": 5,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 345761550,
+            "elapsed": 442402715,
+            "link_wait": 0,
+            "queue": -32775090,
+            "worker": 129416255
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 7500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1687111445,
+            "elapsed": 5271092332,
+            "link_wait": 0,
+            "queue": 187500000,
+            "rate": 9.2959859,
+            "worker": 1760439095
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 19500000,
+              "irq-watch": 7500000,
+              "storage": 20000000,
+              "supervisor": 58986217,
+              "web": 29238693
+            },
+            "delay": 2032872995,
+            "elapsed": 5693995047,
+            "link_wait": 0,
+            "queue": 135224910,
+            "rate": 8.60555719,
+            "worker": 1889855350
+          },
+          "pct": 8.023056481720525,
+          "phase": 7,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 345761550,
+            "elapsed": 422902715,
+            "link_wait": 0,
+            "queue": -52275090,
+            "worker": 129416255
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 29250000,
+              "irq-watch": 8867418,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1687111445,
+            "elapsed": 5262709750,
+            "link_wait": 0,
+            "queue": 179117418,
+            "rate": 9.31079279,
+            "worker": 1760439095
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 29106389,
+              "irq-watch": 7500000,
+              "storage": 20000000,
+              "supervisor": 49379828,
+              "web": 29238693
+            },
+            "delay": 2032872995,
+            "elapsed": 5693995047,
+            "link_wait": 0,
+            "queue": 135224910,
+            "rate": 8.60555719,
+            "worker": 1889855350
+          },
+          "pct": 8.195118436847103,
+          "phase": 9,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 345761550,
+            "elapsed": 431285297,
+            "link_wait": 0,
+            "queue": -43892508,
+            "worker": 129416255
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 48750000,
+              "irq-watch": 6367418,
+              "supervisor": 106579,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1687111445,
+            "elapsed": 5180816329,
+            "link_wait": 0,
+            "queue": 97223997,
+            "rate": 9.45796895,
+            "worker": 1760439095
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 29250000,
+              "irq-watch": 5000000,
+              "storage": 20000000,
+              "supervisor": 68736217,
+              "web": 59238693
+            },
+            "delay": 2032872995,
+            "elapsed": 5740995047,
+            "link_wait": 0,
+            "queue": 182224910,
+            "rate": 8.53510578,
+            "worker": 1889855350
+          },
+          "pct": 10.812556987676981,
+          "phase": 11,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 345761550,
+            "elapsed": 560178718,
+            "link_wait": 0,
+            "queue": 85000913,
+            "worker": 129416255
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 21802906,
+              "irq-watch": 3867418,
+              "supervisor": 106579,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1687111445,
+            "elapsed": 5151369235,
+            "link_wait": 0,
+            "queue": 67776903,
+            "rate": 9.51203413,
+            "worker": 1760439095
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 9750000,
+              "irq-watch": 7500000,
+              "storage": 20000000,
+              "supervisor": 69000000,
+              "web": 29238693
+            },
+            "delay": 2032872995,
+            "elapsed": 5694258830,
+            "link_wait": 0,
+            "queue": 135488693,
+            "rate": 8.60515854,
+            "worker": 1889855350
+          },
+          "pct": 10.538743589013965,
+          "phase": 13,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 345761550,
+            "elapsed": 542889595,
+            "link_wait": 0,
+            "queue": 67711790,
+            "worker": 129416255
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 58500000,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1687111445,
+            "elapsed": 5288092332,
+            "link_wait": 0,
+            "queue": 204500000,
+            "rate": 9.26610145,
+            "worker": 1760439095
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 58500000,
+              "irq-watch": 7500000,
+              "storage": 20000000,
+              "supervisor": 68736217,
+              "web": 39738693
+            },
+            "delay": 2032872995,
+            "elapsed": 5753245047,
+            "link_wait": 0,
+            "queue": 194474910,
+            "rate": 8.51693255,
+            "worker": 1889855350
+          },
+          "pct": 8.79622907083537,
+          "phase": 15,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 345761550,
+            "elapsed": 465152715,
+            "link_wait": 0,
+            "queue": -10025090,
+            "worker": 129416255
+          }
+        }
+      ],
+      "speed_pct": [
+        8.023056481720525,
+        8.394771653592858,
+        10.812556987676981
+      ]
+    },
+    "pair_dst24_4": {
+      "faster": 8,
+      "mean_saved_ms_per_MiB": {
+        "absorbed": 0.0,
+        "delay": -0.19495836734693878,
+        "elapsed": 3.7988821403061226,
+        "link_wait": 0.0,
+        "queue": 1.4472402015306123,
+        "worker": 2.546600306122449
+      },
+      "phases": [
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 78000000,
+              "irq-watch": 2500000,
+              "supervisor": 1998631,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1641702185,
+            "elapsed": 5156114913,
+            "link_wait": 0,
+            "queue": 124498631,
+            "rate": 9.50327928,
+            "worker": 1753872305
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 68250000,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 4544842,
+              "web": 60000000
+            },
+            "delay": 1632149225,
+            "elapsed": 5351141579,
+            "link_wait": 0,
+            "queue": 204294842,
+            "rate": 9.15692461,
+            "worker": 1878655720
+          },
+          "pct": 3.78243443543671,
+          "phase": 1,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -9552960,
+            "elapsed": 195026666,
+            "link_wait": 0,
+            "queue": 79796211,
+            "worker": 124783415
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 42462424,
+              "irq-watch": 2500000,
+              "supervisor": 1998631,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1641702185,
+            "elapsed": 5120577337,
+            "link_wait": 0,
+            "queue": 88961055,
+            "rate": 9.56923346,
+            "worker": 1753872305
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 30662071,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1632149225,
+            "elapsed": 5323508808,
+            "link_wait": 0,
+            "queue": 176662071,
+            "rate": 9.20445551,
+            "worker": 1878655720
+          },
+          "pct": 3.963058414012588,
+          "phase": 3,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -9552960,
+            "elapsed": 202931471,
+            "link_wait": 0,
+            "queue": 87701016,
+            "worker": 124783415
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "supervisor": 1998631,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1641702185,
+            "elapsed": 5114614913,
+            "link_wait": 0,
+            "queue": 82998631,
+            "rate": 9.58038891,
+            "worker": 1753872305
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39370885,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 46870829
+            },
+            "delay": 1632149225,
+            "elapsed": 5316588451,
+            "link_wait": 0,
+            "queue": 169741714,
+            "rate": 9.21643653,
+            "worker": 1878655720
+          },
+          "pct": 3.9489490691984708,
+          "phase": 5,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -9552960,
+            "elapsed": 201973538,
+            "link_wait": 0,
+            "queue": 86743083,
+            "worker": 124783415
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 9517046,
+              "irq-watch": 2500000,
+              "storage": 13233444,
+              "supervisor": 1998631,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1641702185,
+            "elapsed": 5100865403,
+            "link_wait": 0,
+            "queue": 69249121,
+            "rate": 9.60621309,
+            "worker": 1753872305
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 37491714
+            },
+            "delay": 1632149225,
+            "elapsed": 5306838451,
+            "link_wait": 0,
+            "queue": 159991714,
+            "rate": 9.23336944,
+            "worker": 1878655720
+          },
+          "pct": 4.0380020197917865,
+          "phase": 7,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -9552960,
+            "elapsed": 205973048,
+            "link_wait": 0,
+            "queue": 90742593,
+            "worker": 124783415
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 38767046,
+              "irq-watch": 2500000,
+              "storage": 13233444,
+              "supervisor": 1998631,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1641702185,
+            "elapsed": 5130115403,
+            "link_wait": 0,
+            "queue": 98499121,
+            "rate": 9.55144205,
+            "worker": 1753872305
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 29250000,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 47241714
+            },
+            "delay": 1632149225,
+            "elapsed": 5306838451,
+            "link_wait": 0,
+            "queue": 159991714,
+            "rate": 9.23336944,
+            "worker": 1878655720
+          },
+          "pct": 3.444816229604797,
+          "phase": 9,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -9552960,
+            "elapsed": 176723048,
+            "link_wait": 0,
+            "queue": 61492593,
+            "worker": 124783415
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 48750000,
+              "irq-watch": 2500000,
+              "storage": 20000000,
+              "supervisor": 1998631,
+              "thermal": 12000000,
+              "web": 32750490
+            },
+            "delay": 1641702185,
+            "elapsed": 5149615403,
+            "link_wait": 0,
+            "queue": 117999121,
+            "rate": 9.5152737,
+            "worker": 1753872305
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 18632906,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 55358808
+            },
+            "delay": 1632149225,
+            "elapsed": 5306838451,
+            "link_wait": 0,
+            "queue": 159991714,
+            "rate": 9.23336944,
+            "worker": 1878655720
+          },
+          "pct": 3.0531027211936346,
+          "phase": 11,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -9552960,
+            "elapsed": 157223048,
+            "link_wait": 0,
+            "queue": 41992593,
+            "worker": 124783415
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 34566003,
+              "irq-watch": 2500000,
+              "storage": 20000000,
+              "supervisor": 1998631,
+              "thermal": 12000000,
+              "web": 32750490
+            },
+            "delay": 1641702185,
+            "elapsed": 5135431406,
+            "link_wait": 0,
+            "queue": 103815124,
+            "rate": 9.54155476,
+            "worker": 1753872305
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 34991714
+            },
+            "delay": 1632149225,
+            "elapsed": 5306838451,
+            "link_wait": 0,
+            "queue": 159991714,
+            "rate": 9.23336944,
+            "worker": 1878655720
+          },
+          "pct": 3.3377340957126966,
+          "phase": 13,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -9552960,
+            "elapsed": 171407045,
+            "link_wait": 0,
+            "queue": 56176590,
+            "worker": 124783415
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 67222326,
+              "irq-watch": 5000000,
+              "storage": 10500490,
+              "supervisor": 1998631,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1641702185,
+            "elapsed": 5158337729,
+            "link_wait": 0,
+            "queue": 126721447,
+            "rate": 9.49918415,
+            "worker": 1753872305
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 58500000,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 47394927
+            },
+            "delay": 1632149225,
+            "elapsed": 5336241664,
+            "link_wait": 0,
+            "queue": 189394927,
+            "rate": 9.18249268,
+            "worker": 1878655720
+          },
+          "pct": 3.448861713722806,
+          "phase": 15,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -9552960,
+            "elapsed": 177903935,
+            "link_wait": 0,
+            "queue": 62673480,
+            "worker": 124783415
+          }
+        }
+      ],
+      "speed_pct": [
+        3.0531027211936346,
+        3.448861713722806,
+        4.0380020197917865
+      ]
+    },
+    "pair_dst48_1": {
+      "faster": 8,
+      "mean_saved_ms_per_MiB": {
+        "absorbed": 0.0,
+        "delay": -0.26088367346938773,
+        "elapsed": 1.667798237244898,
+        "link_wait": 0.0,
+        "queue": -0.0850008443877551,
+        "worker": 2.0136827551020406
+      },
+      "phases": [
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 78000000,
+              "irq-watch": 7500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1679407535,
+            "elapsed": 5295941362,
+            "link_wait": 0,
+            "queue": 226500000,
+            "rate": 9.2523683,
+            "worker": 1753992035
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 65755788,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 1717582,
+              "web": 60000000
+            },
+            "delay": 1666624235,
+            "elapsed": 5354301887,
+            "link_wait": 0,
+            "queue": 198973370,
+            "rate": 9.15151985,
+            "worker": 1852662490
+          },
+          "pct": 1.101985860696164,
+          "phase": 1,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -12783300,
+            "elapsed": 58360525,
+            "link_wait": 0,
+            "queue": -27526630,
+            "worker": 98670455
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 50899601,
+              "irq-watch": 7500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1679407535,
+            "elapsed": 5268840963,
+            "link_wait": 0,
+            "queue": 199399601,
+            "rate": 9.29995806,
+            "worker": 1753992035
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 36897033,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 58546888
+            },
+            "delay": 1666624235,
+            "elapsed": 5336772438,
+            "link_wait": 0,
+            "queue": 181443921,
+            "rate": 9.18157942,
+            "worker": 1852662490
+          },
+          "pct": 1.289305854495204,
+          "phase": 3,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -12783300,
+            "elapsed": 67931475,
+            "link_wait": 0,
+            "queue": -17955680,
+            "worker": 98670455
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 7500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1679407535,
+            "elapsed": 5256941362,
+            "link_wait": 0,
+            "queue": 187500000,
+            "rate": 9.32100943,
+            "worker": 1753992035
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 36897033,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 41546888
+            },
+            "delay": 1666624235,
+            "elapsed": 5317272438,
+            "link_wait": 0,
+            "queue": 161943921,
+            "rate": 9.21525097,
+            "worker": 1852662490
+          },
+          "pct": 1.1476459759681923,
+          "phase": 5,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -12783300,
+            "elapsed": 60331076,
+            "link_wait": 0,
+            "queue": -25556079,
+            "worker": 98670455
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1679407535,
+            "elapsed": 5254441362,
+            "link_wait": 0,
+            "queue": 185000000,
+            "rate": 9.32544425,
+            "worker": 1753992035
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1666624235,
+            "elapsed": 5307828517,
+            "link_wait": 0,
+            "queue": 152500000,
+            "rate": 9.23164715,
+            "worker": 1852662490
+          },
+          "pct": 1.0160386484868722,
+          "phase": 7,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -12783300,
+            "elapsed": 53387155,
+            "link_wait": 0,
+            "queue": -32500000,
+            "worker": 98670455
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 29250000,
+              "irq-watch": 7500000,
+              "storage": 6995029,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1679407535,
+            "elapsed": 5254186391,
+            "link_wait": 0,
+            "queue": 184745029,
+            "rate": 9.32589679,
+            "worker": 1753992035
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 29250000,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 39443921
+            },
+            "delay": 1666624235,
+            "elapsed": 5307522438,
+            "link_wait": 0,
+            "queue": 152193921,
+            "rate": 9.23217953,
+            "worker": 1852662490
+          },
+          "pct": 1.0151152439388245,
+          "phase": 9,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -12783300,
+            "elapsed": 53336047,
+            "link_wait": 0,
+            "queue": -32551108,
+            "worker": 98670455
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 48750000,
+              "irq-watch": 5000000,
+              "storage": 6995029,
+              "supervisor": 427575,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1679407535,
+            "elapsed": 5172613966,
+            "link_wait": 0,
+            "queue": 103172604,
+            "rate": 9.47296673,
+            "worker": 1753992035
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 13685201,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 52508720
+            },
+            "delay": 1666624235,
+            "elapsed": 5307522438,
+            "link_wait": 0,
+            "queue": 152193921,
+            "rate": 9.23217953,
+            "worker": 1852662490
+          },
+          "pct": 2.608129523810665,
+          "phase": 11,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -12783300,
+            "elapsed": 134908472,
+            "link_wait": 0,
+            "queue": 49021317,
+            "worker": 98670455
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 26802917,
+              "irq-watch": 2500000,
+              "storage": 6995029,
+              "supervisor": 427575,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1679407535,
+            "elapsed": 5148166883,
+            "link_wait": 0,
+            "queue": 78725521,
+            "rate": 9.51795097,
+            "worker": 1753992035
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1666624235,
+            "elapsed": 5310328517,
+            "link_wait": 0,
+            "queue": 155000000,
+            "rate": 9.22730107,
+            "worker": 1852662490
+          },
+          "pct": 3.14989078025969,
+          "phase": 13,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -12783300,
+            "elapsed": 162161634,
+            "link_wait": 0,
+            "queue": 76274479,
+            "worker": 98670455
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 58500000,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1679407535,
+            "elapsed": 5273941362,
+            "link_wait": 0,
+            "queue": 204500000,
+            "rate": 9.29096413,
+            "worker": 1753992035
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 68250000,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 11467582,
+              "web": 30755788
+            },
+            "delay": 1666624235,
+            "elapsed": 5337301887,
+            "link_wait": 0,
+            "queue": 181973370,
+            "rate": 9.18066863,
+            "worker": 1852662490
+          },
+          "pct": 1.2013884996243451,
+          "phase": 15,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -12783300,
+            "elapsed": 63360525,
+            "link_wait": 0,
+            "queue": -22526630,
+            "worker": 98670455
+          }
+        }
+      ],
+      "speed_pct": [
+        1.0151152439388245,
+        1.1476459759681923,
+        3.14989078025969
+      ]
+    },
+    "pair_dst48_2": {
+      "faster": 8,
+      "mean_saved_ms_per_MiB": {
+        "absorbed": 0.0,
+        "delay": 0.38460367346938773,
+        "elapsed": 2.4404683214285714,
+        "link_wait": 0.0,
+        "queue": 0.08585699489795919,
+        "worker": 1.9700076530612245
+      },
+      "phases": [
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 58500000,
+              "irq-watch": 7500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1648310045,
+            "elapsed": 5251946422,
+            "link_wait": 0,
+            "queue": 207000000,
+            "rate": 9.32987431,
+            "worker": 1760594585
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 72800780,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 52962,
+              "web": 60000000
+            },
+            "delay": 1667155625,
+            "elapsed": 5364676119,
+            "link_wait": 0,
+            "queue": 204353742,
+            "rate": 9.1338226,
+            "worker": 1857124960
+          },
+          "pct": 2.1464365387998674,
+          "phase": 1,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 18845580,
+            "elapsed": 112729697,
+            "link_wait": 0,
+            "queue": -2646258,
+            "worker": 96530375
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 64732091,
+              "irq-watch": 7500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1648310045,
+            "elapsed": 5258178513,
+            "link_wait": 0,
+            "queue": 213232091,
+            "rate": 9.31881637,
+            "worker": 1760594585
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 34810520,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 56235894
+            },
+            "delay": 1667155625,
+            "elapsed": 5337368791,
+            "link_wait": 0,
+            "queue": 177046414,
+            "rate": 9.18055355,
+            "worker": 1857124960
+          },
+          "pct": 1.5060401202472429,
+          "phase": 3,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 18845580,
+            "elapsed": 79190278,
+            "link_wait": 0,
+            "queue": -36185677,
+            "worker": 96530375
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 7500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1648310045,
+            "elapsed": 5232446422,
+            "link_wait": 0,
+            "queue": 187500000,
+            "rate": 9.36464438,
+            "worker": 1760594585
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 34376665,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 39235894
+            },
+            "delay": 1667155625,
+            "elapsed": 5317434936,
+            "link_wait": 0,
+            "queue": 157112559,
+            "rate": 9.21496936,
+            "worker": 1857124960
+          },
+          "pct": 1.6242596129157238,
+          "phase": 5,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 18845580,
+            "elapsed": 84988514,
+            "link_wait": 0,
+            "queue": -30387441,
+            "worker": 96530375
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 3407399,
+              "irq-watch": 2500000,
+              "storage": 14068961,
+              "supervisor": 1723304,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1648310045,
+            "elapsed": 5108646086,
+            "link_wait": 0,
+            "queue": 63699664,
+            "rate": 9.59158242,
+            "worker": 1760594585
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1667155625,
+            "elapsed": 5312822377,
+            "link_wait": 0,
+            "queue": 152500000,
+            "rate": 9.22296974,
+            "worker": 1857124960
+          },
+          "pct": 3.9966810689731513,
+          "phase": 7,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 18845580,
+            "elapsed": 204176291,
+            "link_wait": 0,
+            "queue": 88800336,
+            "worker": 96530375
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 32657399,
+              "irq-watch": 7500000,
+              "storage": 14068961,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1648310045,
+            "elapsed": 5240172782,
+            "link_wait": 0,
+            "queue": 195226360,
+            "rate": 9.35083671,
+            "worker": 1760594585
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 29250000,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 35676384
+            },
+            "delay": 1667155625,
+            "elapsed": 5308748761,
+            "link_wait": 0,
+            "queue": 148426384,
+            "rate": 9.23004689,
+            "worker": 1857124960
+          },
+          "pct": 1.3086587380392922,
+          "phase": 9,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 18845580,
+            "elapsed": 68575979,
+            "link_wait": 0,
+            "queue": -46799976,
+            "worker": 96530375
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 48750000,
+              "irq-watch": 2500000,
+              "storage": 17476360,
+              "supervisor": 1723304,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1648310045,
+            "elapsed": 5157396086,
+            "link_wait": 0,
+            "queue": 112449664,
+            "rate": 9.50091852,
+            "worker": 1760594585
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 10772116,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 51654268
+            },
+            "delay": 1667155625,
+            "elapsed": 5308748761,
+            "link_wait": 0,
+            "queue": 148426384,
+            "rate": 9.23004689,
+            "worker": 1857124960
+          },
+          "pct": 2.9346723128528707,
+          "phase": 11,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 18845580,
+            "elapsed": 151352675,
+            "link_wait": 0,
+            "queue": 35976720,
+            "worker": 96530375
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 31228700,
+              "irq-watch": 2500000,
+              "storage": 17476360,
+              "supervisor": 1723304,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1648310045,
+            "elapsed": 5139874786,
+            "link_wait": 0,
+            "queue": 94928364,
+            "rate": 9.53330617,
+            "worker": 1760594585
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1667155625,
+            "elapsed": 5315322377,
+            "link_wait": 0,
+            "queue": 155000000,
+            "rate": 9.21863182,
+            "worker": 1857124960
+          },
+          "pct": 3.4134604110956923,
+          "phase": 13,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 18845580,
+            "elapsed": 175447591,
+            "link_wait": 0,
+            "queue": 60071636,
+            "worker": 96530375
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 58500000,
+              "irq-watch": 10000000,
+              "storage": 5226360,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1648310045,
+            "elapsed": 5259672782,
+            "link_wait": 0,
+            "queue": 214726360,
+            "rate": 9.3161689,
+            "worker": 1760594585
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 68250000,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 9802962,
+              "web": 30000000
+            },
+            "delay": 1667155625,
+            "elapsed": 5339875339,
+            "link_wait": 0,
+            "queue": 179552962,
+            "rate": 9.17624418,
+            "worker": 1857124960
+          },
+          "pct": 1.524858300586196,
+          "phase": 15,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 18845580,
+            "elapsed": 80202557,
+            "link_wait": 0,
+            "queue": -35173398,
+            "worker": 96530375
+          }
+        }
+      ],
+      "speed_pct": [
+        1.3086587380392922,
+        1.6242596129157238,
+        3.9966810689731513
+      ]
+    },
+    "pair_dst48_3": {
+      "faster": 8,
+      "mean_saved_ms_per_MiB": {
+        "absorbed": 0.0,
+        "delay": 13.25253612244898,
+        "elapsed": 15.507580604591837,
+        "link_wait": 0.0,
+        "queue": 0.04135601275510204,
+        "worker": 2.213688469387755
+      },
+      "phases": [
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 58500000,
+              "irq-watch": 2500000,
+              "thermal": 22000000
+            },
+            "delay": 2798365295,
+            "elapsed": 6301192212,
+            "link_wait": 0,
+            "queue": 83000000,
+            "rate": 7.77630619,
+            "worker": 1783785125
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 48750000,
+              "irq-watch": 7500000,
+              "thermal": 12000000
+            },
+            "delay": 3447739565,
+            "elapsed": 7044287217,
+            "link_wait": 0,
+            "queue": 68250000,
+            "rate": 6.95599122,
+            "worker": 1892255860
+          },
+          "pct": 11.792927115996378,
+          "phase": 1,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 649374270,
+            "elapsed": 743095005,
+            "link_wait": 0,
+            "queue": -14750000,
+            "worker": 108470735
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 58500000,
+              "irq-watch": 2500000,
+              "thermal": 22000000
+            },
+            "delay": 2798365295,
+            "elapsed": 6301192212,
+            "link_wait": 0,
+            "queue": 83000000,
+            "rate": 7.77630619,
+            "worker": 1783785125
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 44157341,
+              "irq-watch": 7500000,
+              "thermal": 12000000
+            },
+            "delay": 3447739565,
+            "elapsed": 7039694558,
+            "link_wait": 0,
+            "queue": 63657341,
+            "rate": 6.96052927,
+            "worker": 1892255860
+          },
+          "pct": 11.720041559652717,
+          "phase": 3,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 649374270,
+            "elapsed": 738502346,
+            "link_wait": 0,
+            "queue": -19342659,
+            "worker": 108470735
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 37468128,
+              "irq-watch": 5000000,
+              "thermal": 8024995
+            },
+            "delay": 2798365295,
+            "elapsed": 6268685335,
+            "link_wait": 0,
+            "queue": 50493123,
+            "rate": 7.81663098,
+            "worker": 1783785125
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 29250000,
+              "irq-watch": 2500000,
+              "thermal": 12000000
+            },
+            "delay": 3447739565,
+            "elapsed": 7019787217,
+            "link_wait": 0,
+            "queue": 43750000,
+            "rate": 6.98026856,
+            "worker": 1892255860
+          },
+          "pct": 11.981808654621195,
+          "phase": 5,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 649374270,
+            "elapsed": 751101882,
+            "link_wait": 0,
+            "queue": -6743123,
+            "worker": 108470735
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 29250000,
+              "irq-watch": 5000000,
+              "thermal": 12000000
+            },
+            "delay": 2798365295,
+            "elapsed": 6264442212,
+            "link_wait": 0,
+            "queue": 46250000,
+            "rate": 7.82192546,
+            "worker": 1783785125
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 48750000,
+              "irq-watch": 5000000,
+              "thermal": 12000000
+            },
+            "delay": 3447739565,
+            "elapsed": 7041787217,
+            "link_wait": 0,
+            "queue": 65750000,
+            "rate": 6.95846076,
+            "worker": 1892255860
+          },
+          "pct": 12.408846289793175,
+          "phase": 7,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 649374270,
+            "elapsed": 777345005,
+            "link_wait": 0,
+            "queue": 19500000,
+            "worker": 108470735
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 29250000,
+              "irq-watch": 5000000,
+              "thermal": 12000000
+            },
+            "delay": 2798365295,
+            "elapsed": 6264442212,
+            "link_wait": 0,
+            "queue": 46250000,
+            "rate": 7.82192546,
+            "worker": 1783785125
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 48750000,
+              "irq-watch": 2500000,
+              "thermal": 12000000
+            },
+            "delay": 3447739565,
+            "elapsed": 7039287217,
+            "link_wait": 0,
+            "queue": 63250000,
+            "rate": 6.96093205,
+            "worker": 1892255860
+          },
+          "pct": 12.368938506859028,
+          "phase": 9,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 649374270,
+            "elapsed": 774845005,
+            "link_wait": 0,
+            "queue": 17000000,
+            "worker": 108470735
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 24073378,
+              "irq-watch": 5000000,
+              "thermal": 12000000
+            },
+            "delay": 2798365295,
+            "elapsed": 6259265590,
+            "link_wait": 0,
+            "queue": 41073378,
+            "rate": 7.82839445,
+            "worker": 1783785125
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 26897719,
+              "irq-watch": 2500000,
+              "thermal": 12000000
+            },
+            "delay": 3447739565,
+            "elapsed": 7017434936,
+            "link_wait": 0,
+            "queue": 41397719,
+            "rate": 6.98260838,
+            "worker": 1892255860
+          },
+          "pct": 12.11275244832677,
+          "phase": 11,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 649374270,
+            "elapsed": 758169346,
+            "link_wait": 0,
+            "queue": 324341,
+            "worker": 108470735
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 19500000,
+              "irq-watch": 5000000,
+              "thermal": 12000000
+            },
+            "delay": 2798365295,
+            "elapsed": 6254692212,
+            "link_wait": 0,
+            "queue": 36500000,
+            "rate": 7.8341185,
+            "worker": 1783785125
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 19500000,
+              "irq-watch": 2500000,
+              "thermal": 12000000
+            },
+            "delay": 3447739565,
+            "elapsed": 7010037217,
+            "link_wait": 0,
+            "queue": 34000000,
+            "rate": 6.98997715,
+            "worker": 1892255860
+          },
+          "pct": 12.076453635093753,
+          "phase": 13,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 649374270,
+            "elapsed": 755345005,
+            "link_wait": 0,
+            "queue": -2500000,
+            "worker": 108470735
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 42048383,
+              "irq-watch": 2500000,
+              "thermal": 978619
+            },
+            "delay": 2798365295,
+            "elapsed": 6263719214,
+            "link_wait": 0,
+            "queue": 45527002,
+            "rate": 7.82282831,
+            "worker": 1783785125
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 48750000,
+              "irq-watch": 7500000,
+              "thermal": 12000000
+            },
+            "delay": 3447739565,
+            "elapsed": 7044287217,
+            "link_wait": 0,
+            "queue": 68250000,
+            "rate": 6.95599122,
+            "worker": 1892255860
+          },
+          "pct": 12.461733617550363,
+          "phase": 15,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 649374270,
+            "elapsed": 780568003,
+            "link_wait": 0,
+            "queue": 22722998,
+            "worker": 108470735
+          }
+        }
+      ],
+      "speed_pct": [
+        11.720041559652717,
+        12.076453635093753,
+        12.461733617550363
+      ]
+    },
+    "pair_dst48_4": {
+      "faster": 8,
+      "mean_saved_ms_per_MiB": {
+        "absorbed": 0.0,
+        "delay": 6.358270408163265,
+        "elapsed": 10.309295892857143,
+        "link_wait": 0.0,
+        "queue": 1.8516468112244897,
+        "worker": 2.0993786734693876
+      },
+      "phases": [
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 78000000,
+              "irq-watch": 2500000,
+              "supervisor": 2183519,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1637264885,
+            "elapsed": 5153492281,
+            "link_wait": 0,
+            "queue": 124683519,
+            "rate": 9.50811553,
+            "worker": 1755502085
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 55749232,
+              "irq-watch": 7500000,
+              "storage": 20000000,
+              "supervisor": 69000000,
+              "web": 52799342
+            },
+            "delay": 1948820135,
+            "elapsed": 5648282141,
+            "link_wait": 0,
+            "queue": 205048574,
+            "rate": 8.67520403,
+            "worker": 1858371640
+          },
+          "pct": 9.601059495600705,
+          "phase": 1,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 311555250,
+            "elapsed": 494789860,
+            "link_wait": 0,
+            "queue": 80365055,
+            "worker": 102869555
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 44968077,
+              "irq-watch": 2500000,
+              "supervisor": 2183519,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1637264885,
+            "elapsed": 5120460358,
+            "link_wait": 0,
+            "queue": 91651596,
+            "rate": 9.56945208,
+            "worker": 1755502085
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 47739820,
+              "irq-watch": 5000000,
+              "storage": 20000000,
+              "supervisor": 69000000,
+              "web": 60000000
+            },
+            "delay": 1948820135,
+            "elapsed": 5644973387,
+            "link_wait": 0,
+            "queue": 201739820,
+            "rate": 8.68028893,
+            "worker": 1858371640
+          },
+          "pct": 10.243474069289915,
+          "phase": 3,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 311555250,
+            "elapsed": 524513029,
+            "link_wait": 0,
+            "queue": 110088224,
+            "worker": 102869555
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "supervisor": 2183519,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1637264885,
+            "elapsed": 5111992281,
+            "link_wait": 0,
+            "queue": 83183519,
+            "rate": 9.58530399,
+            "worker": 1755502085
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 44849533,
+              "irq-watch": 5000000,
+              "storage": 20000000,
+              "supervisor": 69000000,
+              "web": 60000000
+            },
+            "delay": 1948820135,
+            "elapsed": 5642083100,
+            "link_wait": 0,
+            "queue": 198849533,
+            "rate": 8.68473561,
+            "worker": 1858371640
+          },
+          "pct": 10.36955437061624,
+          "phase": 5,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 311555250,
+            "elapsed": 530090819,
+            "link_wait": 0,
+            "queue": 115666014,
+            "worker": 102869555
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 19500000,
+              "irq-watch": 2500000,
+              "storage": 16488197,
+              "supervisor": 2183519,
+              "web": 30000000
+            },
+            "delay": 1637264885,
+            "elapsed": 5099480478,
+            "link_wait": 0,
+            "queue": 70671716,
+            "rate": 9.60882196,
+            "worker": 1755502085
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 34299342,
+              "irq-watch": 5000000,
+              "storage": 20000000,
+              "supervisor": 69000000,
+              "web": 60000000
+            },
+            "delay": 1948820135,
+            "elapsed": 5631532909,
+            "link_wait": 0,
+            "queue": 188299342,
+            "rate": 8.70100571,
+            "worker": 1858371640
+          },
+          "pct": 10.433463434076518,
+          "phase": 7,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 311555250,
+            "elapsed": 532052431,
+            "link_wait": 0,
+            "queue": 117627626,
+            "worker": 102869555
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 2500000,
+              "storage": 20000000,
+              "supervisor": 2183519,
+              "web": 36238197
+            },
+            "delay": 1637264885,
+            "elapsed": 5128730478,
+            "link_wait": 0,
+            "queue": 99921716,
+            "rate": 9.55402126,
+            "worker": 1755502085
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 33557218,
+              "irq-watch": 5000000,
+              "storage": 20000000,
+              "supervisor": 69000000,
+              "web": 60000000
+            },
+            "delay": 1948820135,
+            "elapsed": 5630790785,
+            "link_wait": 0,
+            "queue": 187557218,
+            "rate": 8.70215248,
+            "worker": 1858371640
+          },
+          "pct": 9.789173152179043,
+          "phase": 9,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 311555250,
+            "elapsed": 502060307,
+            "link_wait": 0,
+            "queue": 87635502,
+            "worker": 102869555
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 48750000,
+              "irq-watch": 2500000,
+              "storage": 20000000,
+              "supervisor": 2183519,
+              "web": 45988197
+            },
+            "delay": 1637264885,
+            "elapsed": 5148230478,
+            "link_wait": 0,
+            "queue": 119421716,
+            "rate": 9.5178334,
+            "worker": 1755502085
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 5000000,
+              "storage": 20000000,
+              "supervisor": 69000000,
+              "web": 53890998
+            },
+            "delay": 1948820135,
+            "elapsed": 5630124565,
+            "link_wait": 0,
+            "queue": 186890998,
+            "rate": 8.70318222,
+            "worker": 1858371640
+          },
+          "pct": 9.360382932723855,
+          "phase": 11,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 311555250,
+            "elapsed": 481894087,
+            "link_wait": 0,
+            "queue": 67469282,
+            "worker": 102869555
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 35015088,
+              "irq-watch": 2500000,
+              "storage": 20000000,
+              "supervisor": 2183519,
+              "web": 45988197
+            },
+            "delay": 1637264885,
+            "elapsed": 5134495566,
+            "link_wait": 0,
+            "queue": 105686804,
+            "rate": 9.54329386,
+            "worker": 1755502085
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 2500000,
+              "storage": 20000000,
+              "supervisor": 69000000,
+              "web": 56390998
+            },
+            "delay": 1948820135,
+            "elapsed": 5630124565,
+            "link_wait": 0,
+            "queue": 186890998,
+            "rate": 8.70318222,
+            "worker": 1858371640
+          },
+          "pct": 9.652924861441004,
+          "phase": 13,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 311555250,
+            "elapsed": 495628999,
+            "link_wait": 0,
+            "queue": 81204194,
+            "worker": 102869555
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 67905371,
+              "irq-watch": 5000000,
+              "storage": 11738197,
+              "supervisor": 2183519,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1637264885,
+            "elapsed": 5157635849,
+            "link_wait": 0,
+            "queue": 128827087,
+            "rate": 9.50047685,
+            "worker": 1755502085
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 48750000,
+              "irq-watch": 7500000,
+              "storage": 20000000,
+              "supervisor": 69000000,
+              "web": 49366740
+            },
+            "delay": 1948820135,
+            "elapsed": 5637850307,
+            "link_wait": 0,
+            "queue": 194616740,
+            "rate": 8.69125595,
+            "worker": 1858371640
+          },
+          "pct": 9.310747638244132,
+          "phase": 15,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 311555250,
+            "elapsed": 480214458,
+            "link_wait": 0,
+            "queue": 65789653,
+            "worker": 102869555
+          }
+        }
+      ],
+      "speed_pct": [
+        9.310747638244132,
+        9.652924861441004,
+        10.433463434076518
+      ]
+    },
+    "pair_dst48_5": {
+      "faster": 8,
+      "mean_saved_ms_per_MiB": {
+        "absorbed": 0.0,
+        "delay": -0.11170163265306123,
+        "elapsed": 1.764011280612245,
+        "link_wait": 0.0,
+        "queue": -0.35620086224489794,
+        "worker": 2.231913775510204
+      },
+      "phases": [
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 78000000,
+              "irq-watch": 7500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1668549845,
+            "elapsed": 5303322502,
+            "link_wait": 0,
+            "queue": 226500000,
+            "rate": 9.2394909,
+            "worker": 1772230865
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 58500000,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "web": 56512037
+            },
+            "delay": 1663076465,
+            "elapsed": 5367224934,
+            "link_wait": 0,
+            "queue": 186512037,
+            "rate": 9.12948509,
+            "worker": 1881594640
+          },
+          "pct": 1.2049508958940525,
+          "phase": 1,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -5473380,
+            "elapsed": 63902432,
+            "link_wait": 0,
+            "queue": -39987963,
+            "worker": 109363775
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 58878118,
+              "irq-watch": 7500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1668549845,
+            "elapsed": 5284200620,
+            "link_wait": 0,
+            "queue": 207378118,
+            "rate": 9.27292575,
+            "worker": 1772230865
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 52999377,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 3006122,
+              "web": 30000000
+            },
+            "delay": 1663076465,
+            "elapsed": 5338218396,
+            "link_wait": 0,
+            "queue": 157505499,
+            "rate": 9.17909242,
+            "worker": 1881594640
+          },
+          "pct": 1.0222506654185226,
+          "phase": 3,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -5473380,
+            "elapsed": 54017776,
+            "link_wait": 0,
+            "queue": -49872619,
+            "worker": 109363775
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 7500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1668549845,
+            "elapsed": 5264322502,
+            "link_wait": 0,
+            "queue": 187500000,
+            "rate": 9.30794038,
+            "worker": 1772230865
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 23161835,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 30060204
+            },
+            "delay": 1663076465,
+            "elapsed": 5317434936,
+            "link_wait": 0,
+            "queue": 136722039,
+            "rate": 9.21496936,
+            "worker": 1881594640
+          },
+          "pct": 1.0089129983928968,
+          "phase": 5,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -5473380,
+            "elapsed": 53112434,
+            "link_wait": 0,
+            "queue": -50777961,
+            "worker": 109363775
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 7500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1668549845,
+            "elapsed": 5264322502,
+            "link_wait": 0,
+            "queue": 187500000,
+            "rate": 9.30794038,
+            "worker": 1772230865
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 2500000,
+              "supervisor": 59377646,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1663076465,
+            "elapsed": 5323590543,
+            "link_wait": 0,
+            "queue": 142877646,
+            "rate": 9.20431419,
+            "worker": 1881594640
+          },
+          "pct": 1.1258436575168673,
+          "phase": 7,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -5473380,
+            "elapsed": 59268041,
+            "link_wait": 0,
+            "queue": -44622354,
+            "worker": 109363775
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 29250000,
+              "irq-watch": 10000000,
+              "storage": 2179505,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1668549845,
+            "elapsed": 5259252007,
+            "link_wait": 0,
+            "queue": 182429505,
+            "rate": 9.31691426,
+            "worker": 1772230865
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 29250000,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1663076465,
+            "elapsed": 5323462897,
+            "link_wait": 0,
+            "queue": 142750000,
+            "rate": 9.2045349,
+            "worker": 1881594640
+          },
+          "pct": 1.2209129723111944,
+          "phase": 9,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -5473380,
+            "elapsed": 64210890,
+            "link_wait": 0,
+            "queue": -39679505,
+            "worker": 109363775
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 48750000,
+              "irq-watch": 7500000,
+              "storage": 2179505,
+              "supervisor": 879979,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1668549845,
+            "elapsed": 5178131986,
+            "link_wait": 0,
+            "queue": 101309484,
+            "rate": 9.46287196,
+            "worker": 1772230865
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 25499377,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1663076465,
+            "elapsed": 5319712274,
+            "link_wait": 0,
+            "queue": 138999377,
+            "rate": 9.21102448,
+            "worker": 1881594640
+          },
+          "pct": 2.734196200150696,
+          "phase": 11,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -5473380,
+            "elapsed": 141580288,
+            "link_wait": 0,
+            "queue": 37689893,
+            "worker": 109363775
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 23076867,
+              "irq-watch": 5000000,
+              "storage": 2179505,
+              "supervisor": 879979,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1668549845,
+            "elapsed": 5149958853,
+            "link_wait": 0,
+            "queue": 73136351,
+            "rate": 9.51463913,
+            "worker": 1772230865
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1663076465,
+            "elapsed": 5333212897,
+            "link_wait": 0,
+            "queue": 152500000,
+            "rate": 9.18770748,
+            "worker": 1881594640
+          },
+          "pct": 3.5583593817113623,
+          "phase": 13,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -5473380,
+            "elapsed": 183254044,
+            "link_wait": 0,
+            "queue": 79363649,
+            "worker": 109363775
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 58500000,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1668549845,
+            "elapsed": 5281322502,
+            "link_wait": 0,
+            "queue": 204500000,
+            "rate": 9.27797914,
+            "worker": 1772230865
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 68250000,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 3006122,
+              "web": 30000000
+            },
+            "delay": 1663076465,
+            "elapsed": 5353469019,
+            "link_wait": 0,
+            "queue": 172756122,
+            "rate": 9.1529436,
+            "worker": 1881594640
+          },
+          "pct": 1.366069142202142,
+          "phase": 15,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -5473380,
+            "elapsed": 72146517,
+            "link_wait": 0,
+            "queue": -31743878,
+            "worker": 109363775
+          }
+        }
+      ],
+      "speed_pct": [
+        1.0089129983928968,
+        1.2049508958940525,
+        3.5583593817113623
+      ]
+    },
+    "pair_dst48_6": {
+      "faster": 8,
+      "mean_saved_ms_per_MiB": {
+        "absorbed": 0.0,
+        "delay": -0.7390010204081633,
+        "elapsed": 1.4956364132653062,
+        "link_wait": 0.0,
+        "queue": 0.045630392857142855,
+        "worker": 2.1890070408163265
+      },
+      "phases": [
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 78000000,
+              "irq-watch": 7500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1671287675,
+            "elapsed": 5300614672,
+            "link_wait": 0,
+            "queue": 226500000,
+            "rate": 9.24421091,
+            "worker": 1766785205
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 68250000,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 5105432,
+              "web": 60000000
+            },
+            "delay": 1635076625,
+            "elapsed": 5350020399,
+            "link_wait": 0,
+            "queue": 204855432,
+            "rate": 9.15884358,
+            "worker": 1874046550
+          },
+          "pct": 0.9320754300625067,
+          "phase": 1,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -36211050,
+            "elapsed": 49405727,
+            "link_wait": 0,
+            "queue": -21644568,
+            "worker": 107261345
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 49917902,
+              "irq-watch": 7500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1671287675,
+            "elapsed": 5272532574,
+            "link_wait": 0,
+            "queue": 198417902,
+            "rate": 9.29344661,
+            "worker": 1766785205
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 31152588,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1635076625,
+            "elapsed": 5322317555,
+            "link_wait": 0,
+            "queue": 177152588,
+            "rate": 9.20651568,
+            "worker": 1874046550
+          },
+          "pct": 0.9442327818987906,
+          "phase": 3,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -36211050,
+            "elapsed": 49784981,
+            "link_wait": 0,
+            "queue": -21265314,
+            "worker": 107261345
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 7500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1671287675,
+            "elapsed": 5261614672,
+            "link_wait": 0,
+            "queue": 187500000,
+            "rate": 9.31273061,
+            "worker": 1766785205
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39861402,
+              "irq-watch": 2599462,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 47420202
+            },
+            "delay": 1635076625,
+            "elapsed": 5316046033,
+            "link_wait": 0,
+            "queue": 170881066,
+            "rate": 9.21737692,
+            "worker": 1874046550
+          },
+          "pct": 1.0344991869066344,
+          "phase": 5,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -36211050,
+            "elapsed": 54431361,
+            "link_wait": 0,
+            "queue": -16618934,
+            "worker": 107261345
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 7500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1671287675,
+            "elapsed": 5261614672,
+            "link_wait": 0,
+            "queue": 187500000,
+            "rate": 9.31273061,
+            "worker": 1766785205
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 38631066
+            },
+            "delay": 1635076625,
+            "elapsed": 5306296033,
+            "link_wait": 0,
+            "queue": 161131066,
+            "rate": 9.23431329,
+            "worker": 1874046550
+          },
+          "pct": 0.8491948533930982,
+          "phase": 7,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -36211050,
+            "elapsed": 44681361,
+            "link_wait": 0,
+            "queue": -26368934,
+            "worker": 107261345
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 29250000,
+              "irq-watch": 10000000,
+              "storage": 3080865,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1671287675,
+            "elapsed": 5257445537,
+            "link_wait": 0,
+            "queue": 183330865,
+            "rate": 9.32011557,
+            "worker": 1766785205
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 9863939,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1635076625,
+            "elapsed": 5301028906,
+            "link_wait": 0,
+            "queue": 155863939,
+            "rate": 9.24348855,
+            "worker": 1874046550
+          },
+          "pct": 0.8289837468267836,
+          "phase": 9,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -36211050,
+            "elapsed": 43583369,
+            "link_wait": 0,
+            "queue": -27466926,
+            "worker": 107261345
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 48750000,
+              "irq-watch": 7500000,
+              "storage": 3080865,
+              "supervisor": 765903,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1671287675,
+            "elapsed": 5176211440,
+            "link_wait": 0,
+            "queue": 102096768,
+            "rate": 9.466383,
+            "worker": 1766785205
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 19613939,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 55517127
+            },
+            "delay": 1635076625,
+            "elapsed": 5306296033,
+            "link_wait": 0,
+            "queue": 161131066,
+            "rate": 9.23431329,
+            "worker": 1874046550
+          },
+          "pct": 2.5131236331412232,
+          "phase": 11,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -36211050,
+            "elapsed": 130084593,
+            "link_wait": 0,
+            "queue": 59034298,
+            "worker": 107261345
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 24433282,
+              "irq-watch": 5000000,
+              "storage": 3080865,
+              "supervisor": 765903,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1671287675,
+            "elapsed": 5149394722,
+            "link_wait": 0,
+            "queue": 75280050,
+            "rate": 9.51568148,
+            "worker": 1766785205
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 36131066
+            },
+            "delay": 1635076625,
+            "elapsed": 5306296033,
+            "link_wait": 0,
+            "queue": 161131066,
+            "rate": 9.23431329,
+            "worker": 1874046550
+          },
+          "pct": 3.0469855093776976,
+          "phase": 13,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -36211050,
+            "elapsed": 156901311,
+            "link_wait": 0,
+            "queue": 85851016,
+            "worker": 107261345
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 58500000,
+              "irq-watch": 5000000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 60000000
+            },
+            "delay": 1671287675,
+            "elapsed": 5278614672,
+            "link_wait": 0,
+            "queue": 204500000,
+            "rate": 9.28273857,
+            "worker": 1766785205
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 58500000,
+              "irq-watch": 3460864,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 47905612
+            },
+            "delay": 1635076625,
+            "elapsed": 5336031443,
+            "link_wait": 0,
+            "queue": 190866476,
+            "rate": 9.18285443,
+            "worker": 1874046550
+          },
+          "pct": 1.087724233870735,
+          "phase": 15,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": -36211050,
+            "elapsed": 57416771,
+            "link_wait": 0,
+            "queue": -13633524,
+            "worker": 107261345
+          }
+        }
+      ],
+      "speed_pct": [
+        0.8289837468267836,
+        0.9442327818987906,
+        3.0469855093776976
+      ]
+    },
+    "transfer_50": {
+      "faster": 8,
+      "mean_saved_ms_per_MiB": {
+        "absorbed": 0.0,
+        "delay": 0.0,
+        "elapsed": 1.8934442551020407,
+        "link_wait": 0.0,
+        "queue": -0.2507485408163265,
+        "worker": 2.1441927959183675
+      },
+      "phases": [
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 50705603,
+              "irq-watch": 7500000,
+              "storage": 20000000,
+              "supervisor": 36413859,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 834133373,
+            "elapsed": 4387938272,
+            "link_wait": 0,
+            "queue": 156619462,
+            "rate": 11.16697569,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 64220177,
+              "irq-watch": 12500000,
+              "storage": 20000000,
+              "supervisor": 69000000,
+              "web": 22763332
+            },
+            "delay": 834133373,
+            "elapsed": 4524867766,
+            "link_wait": 0,
+            "queue": 188483509,
+            "rate": 10.82904574,
+            "worker": 1866209092
+          },
+          "pct": 3.1205884292804464,
+          "phase": 1,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 136929494,
+            "link_wait": 0,
+            "queue": 31864047,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39999811,
+              "irq-watch": 5000000,
+              "storage": 20000000,
+              "supervisor": 43634225,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 834133373,
+            "elapsed": 4381952846,
+            "link_wait": 0,
+            "queue": 150634036,
+            "rate": 11.18222896,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 41643126,
+              "irq-watch": 10000000,
+              "storage": 20000000,
+              "supervisor": 34970178,
+              "web": 16090383
+            },
+            "delay": 834133373,
+            "elapsed": 4459087944,
+            "link_wait": 0,
+            "queue": 122703687,
+            "rate": 10.98879426,
+            "worker": 1866209092
+          },
+          "pct": 1.760290462057612,
+          "phase": 3,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 77135098,
+            "link_wait": 0,
+            "queue": -27930349,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 5000000,
+              "storage": 20000000,
+              "supervisor": 44634036,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 834133373,
+            "elapsed": 4381952846,
+            "link_wait": 0,
+            "queue": 150634036,
+            "rate": 11.18222896,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 10000000,
+              "storage": 20000000,
+              "supervisor": 34970178,
+              "web": 18733509
+            },
+            "delay": 834133373,
+            "elapsed": 4459087944,
+            "link_wait": 0,
+            "queue": 122703687,
+            "rate": 10.98879426,
+            "worker": 1866209092
+          },
+          "pct": 1.760290462057612,
+          "phase": 5,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 77135098,
+            "link_wait": 0,
+            "queue": -27930349,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 29250000,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 834133373,
+            "elapsed": 4374068810,
+            "link_wait": 0,
+            "queue": 142750000,
+            "rate": 11.20238435,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 31589689,
+              "irq-watch": 7500000,
+              "storage": 20000000,
+              "supervisor": 34970178,
+              "thermal": 12000000,
+              "web": 16643820
+            },
+            "delay": 834133373,
+            "elapsed": 4459087944,
+            "link_wait": 0,
+            "queue": 122703687,
+            "rate": 10.98879426,
+            "worker": 1866209092
+          },
+          "pct": 1.9437081969453596,
+          "phase": 7,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 85019134,
+            "link_wait": 0,
+            "queue": -20046313,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 2500000,
+              "supervisor": 67134036,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 834133373,
+            "elapsed": 4381952846,
+            "link_wait": 0,
+            "queue": 150634036,
+            "rate": 11.18222896,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 29250000,
+              "irq-watch": 7500000,
+              "storage": 20000000,
+              "supervisor": 34970178,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 834133373,
+            "elapsed": 4470104435,
+            "link_wait": 0,
+            "queue": 133720178,
+            "rate": 10.96171258,
+            "worker": 1866209092
+          },
+          "pct": 2.011696430747034,
+          "phase": 9,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 88151589,
+            "link_wait": 0,
+            "queue": -16913858,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 19500000,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 834133373,
+            "elapsed": 4364318810,
+            "link_wait": 0,
+            "queue": 133000000,
+            "rate": 11.22741077,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 46045145,
+              "irq-watch": 7500000,
+              "storage": 20000000,
+              "supervisor": 34970178,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 834133373,
+            "elapsed": 4486899580,
+            "link_wait": 0,
+            "queue": 150515323,
+            "rate": 10.92068122,
+            "worker": 1866209092
+          },
+          "pct": 2.8087033815936913,
+          "phase": 11,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 122580770,
+            "link_wait": 0,
+            "queue": 17515323,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 45377505,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 834133373,
+            "elapsed": 4390196315,
+            "link_wait": 0,
+            "queue": 158877505,
+            "rate": 11.16123209,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 28512637,
+              "irq-watch": 5000000,
+              "storage": 20000000,
+              "supervisor": 34970178,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 834133373,
+            "elapsed": 4466867072,
+            "link_wait": 0,
+            "queue": 130482815,
+            "rate": 10.96965708,
+            "worker": 1866209092
+          },
+          "pct": 1.7464083949512377,
+          "phase": 13,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 76670757,
+            "link_wait": 0,
+            "queue": -28394690,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 62919125,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 834133373,
+            "elapsed": 4407737935,
+            "link_wait": 0,
+            "queue": 176419125,
+            "rate": 11.11681337,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 54991708,
+              "irq-watch": 10000000,
+              "storage": 20000000,
+              "supervisor": 34970178,
+              "web": 30000000
+            },
+            "delay": 834133373,
+            "elapsed": 4486346143,
+            "link_wait": 0,
+            "queue": 149961886,
+            "rate": 10.9220284,
+            "worker": 1866209092
+          },
+          "pct": 1.7834138317481374,
+          "phase": 15,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 78608208,
+            "link_wait": 0,
+            "queue": -26457239,
+            "worker": 105065447
+          }
+        }
+      ],
+      "speed_pct": [
+        1.7464083949512377,
+        1.7834138317481374,
+        3.1205884292804464
+      ]
+    },
+    "transfer_75": {
+      "faster": 8,
+      "mean_saved_ms_per_MiB": {
+        "absorbed": 0.0,
+        "delay": 0.0,
+        "elapsed": 2.7396210586734693,
+        "link_wait": 0.0,
+        "queue": 0.5954282627551021,
+        "worker": 2.1441927959183675
+      },
+      "phases": [
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 48750000,
+              "irq-watch": 5000000,
+              "storage": 20000000,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1251200063,
+            "elapsed": 4764135500,
+            "link_wait": 0,
+            "queue": 115750000,
+            "rate": 10.28518186,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 3955266,
+              "web": 60000000
+            },
+            "delay": 1251200063,
+            "elapsed": 4856406213,
+            "link_wait": 0,
+            "queue": 102955266,
+            "rate": 10.08976553,
+            "worker": 1866209092
+          },
+          "pct": 1.9367776798119962,
+          "phase": 1,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 92270713,
+            "link_wait": 0,
+            "queue": -12794734,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 30318429,
+              "irq-watch": 5000000,
+              "storage": 20000000,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1251200063,
+            "elapsed": 4745703929,
+            "link_wait": 0,
+            "queue": 97318429,
+            "rate": 10.32512789,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 32468390,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "web": 60000000
+            },
+            "delay": 1251200063,
+            "elapsed": 4917419337,
+            "link_wait": 0,
+            "queue": 163968390,
+            "rate": 9.96457626,
+            "worker": 1866209092
+          },
+          "pct": 3.618333772376392,
+          "phase": 3,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 171715408,
+            "link_wait": 0,
+            "queue": 66649961,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 29250000,
+              "irq-watch": 5000000,
+              "storage": 20000000,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1251200063,
+            "elapsed": 4744635500,
+            "link_wait": 0,
+            "queue": 96250000,
+            "rate": 10.32745297,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 29250000,
+              "irq-watch": 2500000,
+              "supervisor": 69000000,
+              "web": 60000000
+            },
+            "delay": 1251200063,
+            "elapsed": 4914200947,
+            "link_wait": 0,
+            "queue": 160750000,
+            "rate": 9.97110223,
+            "worker": 1866209092
+          },
+          "pct": 3.5738350606701053,
+          "phase": 5,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 169565447,
+            "link_wait": 0,
+            "queue": 64500000,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 29250000,
+              "irq-watch": 5000000,
+              "storage": 20000000,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1251200063,
+            "elapsed": 4744635500,
+            "link_wait": 0,
+            "queue": 96250000,
+            "rate": 10.32745297,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 36085280,
+              "irq-watch": 1455266,
+              "supervisor": 69000000,
+              "web": 60000000
+            },
+            "delay": 1251200063,
+            "elapsed": 4919991493,
+            "link_wait": 0,
+            "queue": 166540546,
+            "rate": 9.95936681,
+            "worker": 1866209092
+          },
+          "pct": 3.695879124961232,
+          "phase": 7,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 175355993,
+            "link_wait": 0,
+            "queue": 70290546,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 29250000,
+              "irq-watch": 5000000,
+              "storage": 20000000,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1251200063,
+            "elapsed": 4744635500,
+            "link_wait": 0,
+            "queue": 96250000,
+            "rate": 10.32745297,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 31410751,
+              "irq-watch": 5000000,
+              "storage": 8705266,
+              "web": 60000000
+            },
+            "delay": 1251200063,
+            "elapsed": 4858566964,
+            "link_wait": 0,
+            "queue": 105116017,
+            "rate": 10.08527831,
+            "worker": 1866209092
+          },
+          "pct": 2.401269054282462,
+          "phase": 9,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 113931464,
+            "link_wait": 0,
+            "queue": 8866017,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 29250000,
+              "irq-watch": 5000000,
+              "storage": 20000000,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1251200063,
+            "elapsed": 4744635500,
+            "link_wait": 0,
+            "queue": 96250000,
+            "rate": 10.32745297,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 34592402,
+              "irq-watch": 3955266,
+              "web": 60000000
+            },
+            "delay": 1251200063,
+            "elapsed": 4851998615,
+            "link_wait": 0,
+            "queue": 98547668,
+            "rate": 10.09893116,
+            "worker": 1866209092
+          },
+          "pct": 2.2628316759000677,
+          "phase": 11,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 107363115,
+            "link_wait": 0,
+            "queue": 2297668,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 29250000,
+              "irq-watch": 5000000,
+              "storage": 20000000,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1251200063,
+            "elapsed": 4744635500,
+            "link_wait": 0,
+            "queue": 96250000,
+            "rate": 10.32745297,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 39000000,
+              "irq-watch": 6455266,
+              "web": 60000000
+            },
+            "delay": 1251200063,
+            "elapsed": 4858906213,
+            "link_wait": 0,
+            "queue": 105455266,
+            "rate": 10.08457415,
+            "worker": 1866209092
+          },
+          "pct": 2.408419213657198,
+          "phase": 13,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 114270713,
+            "link_wait": 0,
+            "queue": 9205266,
+            "worker": 105065447
+          }
+        },
+        {
+          "after": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 48750000,
+              "irq-watch": 5000000,
+              "storage": 9562111,
+              "thermal": 12000000,
+              "web": 30000000
+            },
+            "delay": 1251200063,
+            "elapsed": 4753697611,
+            "link_wait": 0,
+            "queue": 105312111,
+            "rate": 10.30776545,
+            "worker": 1761143645
+          },
+          "before": {
+            "absorbed": 0,
+            "by_owner": {
+              "health": 68250000,
+              "irq-watch": 1455266,
+              "web": 60000000
+            },
+            "delay": 1251200063,
+            "elapsed": 4883156213,
+            "link_wait": 0,
+            "queue": 129705266,
+            "rate": 10.03449365,
+            "worker": 1866209092
+          },
+          "pct": 2.723324296026619,
+          "phase": 15,
+          "saved_ns": {
+            "absorbed": 0,
+            "delay": 0,
+            "elapsed": 129458602,
+            "link_wait": 0,
+            "queue": 24393155,
+            "worker": 105065447
+          }
+        }
+      ],
+      "speed_pct": [
+        1.9367776798119962,
+        2.408419213657198,
+        3.695879124961232
+      ]
+    }
+  },
+  "primary_context": [
+    "solo",
+    false,
+    "spinning",
+    false
+  ],
+  "profile": "central"
+}

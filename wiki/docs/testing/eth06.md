@@ -166,6 +166,112 @@ Il canale IRQ riproduce 34 campioni storici. Un ritardo di 2,4 s della salute ha
 
 La [sospensione delle qualifiche prestazionali](eth06-coverage.md#prossime-decisioni) lascia aperte le attività funzionali. Una ricognizione successiva sullo stesso avvio ha confermato il percorso autonomo web e la termica adattiva al momento della lettura. Non identifica gli antenati dei task nella finestra precedente. Nel guest la verifica del doppio listener è ora esplicita. Per il [lettore C](https://github.com/LoreXaI/Revival-OS/tree/experimental/kirkwood-sim/tools/kirkwood-sim/qk01/eth06/observer/protocol), 4 sequenze valide e 11 anomale per ruolo concordano su host e ARM in modalità utente, compresi EOF e richiesta spezzata. Rimangono da qualificare supervisore e trasporto insieme. Nessuna riconvalida retroattiva del banco.
 
+### Previsioni combinate SYS-01 ed ETH-06
+
+**Il guardiano del banco è la prima variabile da qualificare.** Cambiare solo il guardiano dà il maggiore incremento previsto fra le quattro opzioni. Dopo la sua sostituzione, il confronto applicativo più utile è S1 stock contro direct. Occorre prima un riferimento abbastanza stabile da distinguere guadagni dell'ordine dell'1–2%. L'ipotesi sui costi del guardiano C deve ancora superare il confronto fisico.
+
+Sul [simulatore congelato](https://github.com/LoreXaI/Revival-OS/tree/313be54e5c21ff93eb910eff7a1d8b0eda7ba573/tools/kirkwood-sim/qk01/eth06/observer) i quattro bit indicano nell'ordine direct, riuso socket AF_ALG nel messaggio, guardiano C e supervisione ottimizzata. Ogni configurazione ha 24 contesti, tre profili di costo e otto fasi del solo controllo salute. In totale 9.216 casi. La fase varia a passi di mezzo secondo su un periodo di 4 s. IRQ ogni secondo. Il calendario FIFO simula una CPU e un collegamento condiviso. Ogni READ procede in quattro parti, con 8 s di preriscaldamento prima del GET.
+
+#### SMB cifrato in RAM, 49 MiB
+
+Profilo centrale, dischi attivi, dashboard autonoma senza richieste aggiuntive, pressione memoria ordinaria, SMB isolato. Si riportano i p50 per rango, quarto valore crescente su otto, calcolati separatamente per grandezza. La MAD è lo scarto assoluto mediano intorno alla mediana ordinaria. La dispersione descrive le fasi sintetiche. Non stima la ripetibilità del banco.
+
+| Configurazione | MiB/s | MAD MiB/s | CPU globale ms/MiB | Intervallo 4→5 ms |
+|---|---:|---:|---:|---:|
+| 0000 · riferimento | 7,885 | 0,317 | 85,52 | 884,39 |
+| 1000 · direct | 7,990 | 0,336 | 83,38 | 872,74 |
+| 1100 · direct e riuso | 7,997 | 0,343 | 83,04 | 870,02 |
+| 0010 · guardiano C | 9,145 | 0,006 | 69,26 | 843,92 |
+| 0011 · C e supervisione | 9,201 | 0,018 | 68,83 | 843,92 |
+| 1011 · aggiunta di direct | 9,328 | 0,029 | 66,69 | 829,24 |
+| 1111 · tutte le opzioni | 9,347 | 0,040 | 66,35 | 826,52 |
+
+Da 0000 a 1111 il p50 dei guadagni **appaiati per fase** è +13,62%. Dividere i due p50 della tabella accoppia fasi diverse. A guardiano C e supervisione invariati, direct e riuso insieme danno +1,62%. Il solo riuso dopo direct dà +0,20% e allunga la pausa massima in quattro fasi. Il completamento del settimo payload chiude l'orizzonte. L'assenza di ritardi registrati non certifica la copertura dei controlli ancora in corso.
+
+Con NFS limitato a 8 MiB/s il p50 SMB passa da 6,899 a 8,914 MiB/s, con NFS libero da 6,722 a 8,180. Nei primi quattro secondi comuni NFS consegna rispettivamente 31→32 e 49→64 MiB, SMB 24→32 in entrambi i confronti. NFS procede per MiB e condivide la serializzazione nominale a 1 Gbit/s. Sono scenari RAM. Il secondo export sul NAS e i GET sorvegliati in standby restano esclusi. La CPU globale per MiB SMB include il lavoro concorrente.
+
+Il profilo centrale e quello oneroso non raggiungono 10 MiB/s in nessuno dei rispettivi 3.072 casi. Nel profilo leggero 416 casi superano o raggiungono la soglia, comprese le configurazioni di riferimento. Qui i risparmi trasferiti sono nulli. I profili muovono più costi insieme e non hanno pesi probabilistici.
+
+#### Ingressi e limiti di trasferimento
+
+- Il [conteggio S1](evidence/eth06/combined-v1/geometry.csv) e le sette READ da 8, 8, 8, 8, 8, 8 e 1 MiB, più 80 B interni ciascuna, danno 51.380.784→859.712 B raccolti. Il riuso elimina 832 coppie accept/close nel replay host. Il costo assunto per coppia è 0/20/80 µs. L'interazione diretta tra i due risparmi di CPU rimane ignota.
+- I [conteggi del guest](evidence/eth06/combined-v1/guest.tsv) distinguono task, exec e tempo emulato. Delle 1.320,5 creazioni medie in meno in 300 s, 289 riguardano lo storage con meno valutazioni completate. Il modello usa esclusivamente conteggi per giro web con TLS 36→30, termica con PIC 31→22 o 15→12 e supervisione con discovery 69→69. Assume 0/1/3 ms per creazione. Nessuna conversione dei tempi guest in tempi Kirkwood.
+- Le due quieti, 222 e 528 task, appartengono ad avvii e profili distinti. I 156 e 8 tick accreditati ai figli nel secondo caso suggeriscono 780 e 10 ms ripartiti su due periodi salute e otto IRQ. Il modello varia il carico fra 50%, 100% e 150%. Nei profili con risparmio assegna al lettore C il 10% e il 25% dei rispettivi costi. Mancano ancora misure appaiate.
+- La [provenienza di 159 voci](evidence/eth06/combined-v1/provenance.tsv) conserva profilo, osservatore, ambito, uso consentito e digest. L'audit copre 47 fonti. Le riserve consumate restano chiuse. L'interruzione RX R2 prima del traffico non fornisce un esito TCP. Nessun aggiornamento dei coefficienti fisici.
+
+Il [piano](evidence/eth06/combined-v1/plan.json), le [1.152 sintesi per configurazione e contesto](evidence/eth06/combined-v1/predictions.csv), i [contrasti](evidence/eth06/combined-v1/contrasts.json), il [manifesto riproducibile](evidence/eth06/combined-v1/manifest.json) e le [impronte](evidence/eth06/combined-v1/SHA256SUMS.txt) fissano la previsione prima del banco. I codici delle configurazioni vanno letti come stringhe di quattro cifre.
+
+### Riconciliazione fra MEM-02 e il GET Samba
+
+**Il modello trasferisce il 100% dello scarto CPU selezionato.** La riduzione percentuale della CPU del thread TX riguarda solo una parte del tempo necessario a completare il GET. Il confronto direct è 0011→1011, con riuso disattivato. Tutte le differenze di questo paragrafo sono espresse come stock meno direct.
+
+La [sonda MEM-02](qk01.md) misura un TX completo in un processo autonomo con AF_ALG e verifica il risultato fuori dall'intervallo. Non esegue un GET Samba. Il payload è a fase 56 modulo 64. La destinazione assume due fasi distinte. Per ciascuna coppia la riduzione è valutata rispetto al proprio stock.
+
+| Destinazione | Coppie da 8 MiB | Mediana riduzione CPU | Mediana risparmio ms/8 MiB | ms/MiB | Mediana scarto del residuo ms/8 MiB |
+|---|---:|---:|---:|---:|---:|
+| [48](evidence/qk01/mem-v1/net.json) | 6 | 7,6425% | 17,181513 | 2,147689 | +0,920 |
+| [24](evidence/qk01/mem-v1/net24.json) | 4 | 9,3656% | 21,636390 | 2,704549 | +45,799 |
+
+Il riferimento congelato usa esclusivamente la prima geometria e una coppia da 1 MiB con risparmio di 1,976375 ms. Si tronca la mediana al ns intero. Il denominatore è il payload utile. La geometria del futuro processo Samba resta da attestare.
+
+1. Per 49 MiB, sei volte 17.181.512 ns più 1.976.375 ns danno **105,065447 ms**, pari a **2,144193 ms/MiB**. La CPU TX di riferimento è 28,085900 ms/MiB. Il risparmio è il 7,6344% di questa quota. Nella variante di sensibilità con il solo scarto CPU a fase 24 si ottengono 131,794715 ms, pari a 2,689688 ms/MiB, conservando il medesimo ultimo MiB.
+2. Il modello aggiunge 10 ms/MiB di worker e 25 ms/MiB di stack ipotizzati. Mantiene costanti il residuo TX di 34,046260 ms/MiB e la serializzazione del payload di 8,388608 ms/MiB. Senza code la catena passa da 105,521 a 103,377 ms/MiB, ossia **+2,074%** di throughput.
+3. Il quarto guadagno crescente fra le otto fasi è quello a 3/16 del periodo. Il tempo FIFO sale da 167,275957 a 200,258783 ms. Dei 105,065447 ms risparmiati ne rimangono **72,082621**. Il GET passa da 5.337,793594 a 5.265,710973 ms. Il rapporto fra la durata iniziale e quella finale, meno uno, dà **+1,368906%**. I guadagni appaiati spaziano da +1,154 a +3,452%. La coda aumenta in sei fasi e diminuisce nelle altre due.
+
+#### Il residuo TX è indipendente?
+
+**L'indipendenza fisica non è dimostrata.** Il modello originale impone un residuo costante. Su 8 MiB sottrae due mediane stock calcolate separatamente, 496,813865 meno 224,575282 ms. Sull'ultimo MiB usa 63,592655 meno 28,757400 ms. Questa differenza fra tempo monotono e CPU del thread può includere attesa sincrona AF_ALG, sospensione e ritardi di esecuzione. Non misura direttamente il motore CESA.
+
+- Il residuo stock meno direct cambia segno, sei coppie positive e quattro negative. Le dieci riduzioni CPU sono invece positive. Il numero di cambi volontari è 138 in ciascun TX da 8 MiB di entrambe le varianti. La durata di quei cambi non è disponibile.
+- Le [26 finestre esterne](evidence/eth06/residual-v1/brackets.json), incluse sei prove di solo allineamento, contano ciascuna 138 interrupt crypto e zero SATA. Nell'intervallo stock con circa 569 ms di residuo TX anche la verifica successiva accumula circa 2.145 ms fuori CPU. I contatori comprendono preparazione e verifica. Le guardie storiche del lanciatore sono ai bordi. Mancano la sequenza interna dei completamenti e gli intervalli di esecuzione dei supervisori.
+- Lo stack SMB/TCP applicativo è assente nella sonda. Il costo dello stack nel GET e la coda FIFO sono aggiunte sintetiche. Parte dell'interferenza del sistema può essere già compresa nel residuo. Sommare un'altra volta la stessa attesa sovrastimerebbe il costo. La coincidenza di conteggi non stabilisce indipendenza da attività di fondo o dal percorso direct.
+
+#### Sensibilità alternativa senza ritaratura
+
+Ogni riga mantiene le otto fasi appaiate. La seconda colonna considera SMB isolato. La terza estende il medesimo confronto ai 24 contesti centrali, 192 coppie. I p50 delle due colonne sono calcolati separatamente.
+
+| Assunzione | Guadagno direct primario | Guadagno su 192 coppie |
+|---|---:|---:|
+| Congelata, residuo stock seriale | +1,369% | +1,442% |
+| Il risparmio CPU diventa interamente attesa, stessa durata TX | 0,000% | +0,119% |
+| Residuo comune trasferito al 75% | +2,408% | +2,153% |
+| Residuo comune trasferito al 50% | +1,783% | +2,210% |
+| Sovrapposizione con la coda di esecuzione | +2,074% | +2,074% |
+| Sovrapposizione con la CPU dello stack | +2,895% | +2,514% |
+| Sovrapposizione con entrambe | +1,768% | +2,771% |
+| Solo coefficiente CPU direct a fase 24 | +3,638% | +2,103% |
+
+L'eventuale sovrapposizione è limitata al residuo di ogni quarto di READ. Restano invariati lavoro CPU, pressione memoria, calendario e link. Cambiando la durata si spostano le coincidenze con i servizi periodici. L'effetto può quindi essere non monotono. La prova a durata TX costante conserva un vantaggio CPU anche quando il throughput rimane invariato.
+
+Il [replay alternativo](evidence/eth06/residual-v1/reconcile.json) trasferisce anche ciascuna coppia fisica per intero, sei volte, più la coppia da 1 MiB. I p50 di questi scenari estremi variano da +0,94 a +12,08% a fase 48 e da +3,45 a +30,87% a fase 24. Ripetere sei volte uno stesso episodio lungo amplifica qualunque interferenza inclusa. Questi estremi servono a verificare la dipendenza dalle ipotesi e non hanno peso predittivo assegnato.
+
+### Dove resta il costo per MiB
+
+Con tutte le opzioni attive nel primario, la media sulle otto fasi è **106,295 ms/MiB**. Le medie permettono la somma dei termini sullo stesso insieme di fasi. Le due letture della tabella descrivono lo stesso intervallo.
+
+| Bilancio CPU | ms/MiB | Percorso temporale SMB | ms/MiB |
+|---|---:|---|---:|
+| CPU TX stimata dopo direct e riuso | 25,602 | CPU worker totale | 35,602 |
+| Resto worker ipotizzato | 10,000 | CPU stack | 25,000 |
+| Stack ipotizzato | 25,000 | Residuo TX stock | 34,046 |
+| Guardie | 2,320 | Serializzazione | 8,389 |
+| Servizi autonomi | 3,898 | Attesa del core | 3,258 |
+| CPU inattiva | 39,475 | Coda sul collegamento | 0,000 |
+
+Dei 6,217 ms/MiB concorrenti solo 3,258 ritardano direttamente la catena nel calendario simulato. Il resto si sovrappone alle attese. Senza coda rimarrebbero 103,037 ms/MiB, equivalenti a 9,705 MiB/s. Per arrivare a 10 occorrerebbe recuperare almeno altri 3,037 ms/MiB lungo questa catena. È un limite condizionato al modello seriale.
+
+**Quale intervento provare prima?** Sui 1.536 confronti appaiati per fattore del profilo centrale, il p50 del guardiano C è +17,55%, direct +1,45%, supervisione +0,14% e riuso +0,14%. Questi risultati dipendono soprattutto dalla tariffa ipotizzata delle guardie. Una volta applicate tutte le opzioni, ridurre separatamente del 10% ciascuna voce nel primario produce +3,53% per il residuo TX, +3,07% per la CPU TX e +3,05% per lo stack. Il residuo è il primo oggetto da misurare. La differenza fra le due leve CPU è troppo piccola per sceglierne una sulla sola simulazione.
+
+Il [bilancio per MiB](evidence/eth06/residual-v1/costs.csv) ripartisce anche la coda CPU per proprietario. La [sensibilità](evidence/eth06/residual-v1/sensitivity.csv) comprende 14 riduzioni singole del 10% per ogni punto e due riduzioni aggiuntive, 5% e 20%, per 0000 e 1111 nel primario. In totale 129.472 variazioni. Il [controllo indipendente](evidence/eth06/residual-v1/independent.json) ricalcola effetti marginali e bilanci direttamente dalla griglia. [Codice](https://github.com/LoreXaI/Revival-OS/tree/948c8b9b3db04822b54b39c2fd93f6b2828ac37e/tools/kirkwood-sim/qk01/eth06/observer) · [Manifesto e riproduzione](evidence/eth06/residual-v1/manifest.json) · [Impronte](evidence/eth06/residual-v1/SHA256SUMS.txt).
+
+### Una sola sequenza di qualifica
+
+1. B conserva l'esclusiva del banco. Verificare immagine, profilo, servizi e recupero. Le [scadenze della correzione funzionale](evidence/eth06/combined-v1/expiry.json) sono verificate separatamente su host e ARM. La [correzione storage](https://github.com/LoreXaI/Revival-OS/blob/9658633c2826fe3e663b49ef09921034538e33bb/wiki/docs/testing/sys-01-functional.md) deve restare costante fra i bracci prestazionali dopo la sua qualifica.
+2. Verificare il [guardiano dedicato](evidence/eth06/combined-v1/guardian.json) su ogni immagine. Sulla base funzionale rifiuta pending e overflow ai bordi e la sostituzione della decisione durante il campione. Restano possibili transizioni intermedie invisibili ai bordi. Il comando shell completo supera il tetto storico. Serve un avvio verificato per lunghezza e impronta prima dei marker. Verificare parità delle protezioni, SSH, interruzione, chiusura e pulizia indipendente.
+3. Misurare quiete ordinaria e guardata, poi r5, correzione funzionale e supervisione separatamente. Verificare le generazioni valutate, le età dei dati e la continuità dei controlli. Riqualificare il riferimento A/A sullo stesso avvio prima dei GET appaiati.
+4. Primo confronto proposto stock/direct se risolvibile. Registrare per READ fase sorgente e destinazione, CPU thread e tempo monotono sugli stessi estremi TX, blocchi AF_ALG e tempi di attesa, tempi di esecuzione dei servizi, coda pronta, consegna TCP e intervalli fra risposte. Stimare il costo della strumentazione separatamente. Provare riuso e combinazione solo dove il risultato può cambiare la decisione.
+5. Confrontare con entrambe le previsioni conservando la distinzione fra previsione primaria e analisi di sensibilità. A e B verificano i risultati separatamente. Nessuna riapertura delle riserve precedenti. Prestazioni e calibrazione Ethernet restano sospese. Le altre attività ETH-06 restano aperte.
+
 ### Quiete dei servizi r5 in QEMU
 
 **Il controllo termico crea processi anche a ventola stabile.** A parità di comando PIC abbiamo osservato sia 15 sia 31 creazioni per ciclo. La differenza segue il riesame della cache dischi. La maggiore differenza fra gli scenari completi riguarda invece il ciclo di controllo dei due server della dashboard. Sul NAS conosciamo gli estremi della quiete, ma mancano il genitore di ciascun task e la modalità del lanciatore web.
