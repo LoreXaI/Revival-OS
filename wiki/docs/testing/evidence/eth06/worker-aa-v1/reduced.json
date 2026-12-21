@@ -1,0 +1,2315 @@
+{
+  "aa": {
+    "drift": {
+      "delta": {
+        "busy_ns": -690000000,
+        "elapsed_ns": -240705497,
+        "first_response_ns": -126703264,
+        "max_frame_ns": -90074390,
+        "max_pause_ns": -126532342,
+        "peak_rss_kib": 308,
+        "retained_kib": 0,
+        "worker_busy_ns": 20000000
+      },
+      "from_id": "sys01-e08-standby-app-v2-off-aa-01-1",
+      "issues": [],
+      "network_delta": {
+        "nas": {
+          "retrans_B_per_MiB": 1802.6122448979595,
+          "retrans_segments_per_MiB": 1.2448979591836733,
+          "total_rto": 0,
+          "total_rto_recoveries": 0,
+          "total_rto_time_ms": 0
+        },
+        "pc": {
+          "retrans_B_per_MiB": 0.0,
+          "retrans_segments_per_MiB": 0.0,
+          "total_rto": 0,
+          "total_rto_recoveries": 0,
+          "total_rto_time_ms": 0
+        }
+      },
+      "observed_busy_saving_ns": 690000000,
+      "rto_exposed": {
+        "nas": [
+          false,
+          false
+        ],
+        "pc": [
+          false,
+          false
+        ]
+      },
+      "skew_ns": {
+        "post": 22015578,
+        "pre": 16734932
+      },
+      "to_id": "sys01-e08-standby-app-v2-off-aa-06-2",
+      "work_busy_saving_lower_ns": 578561599,
+      "worker_delta_sampled_ns": 20000000
+    },
+    "drift_exceeded": [
+      "busy_ns"
+    ],
+    "first_half": {
+      "n": 6,
+      "network": {
+        "nas": {
+          "gets_with_retrans": 6,
+          "gets_with_rto": 0,
+          "n": 6,
+          "rto_observed_gets": 6,
+          "spread": {
+            "retrans_B_per_MiB": {
+              "hi": 8540.244897959185,
+              "lo": 2570.938775510204,
+              "mad": 502.3673469387754,
+              "median": 3442.6938775510203,
+              "missing": 0,
+              "n": 6
+            },
+            "retrans_segments_per_MiB": {
+              "hi": 5.8979591836734695,
+              "lo": 1.7755102040816326,
+              "mad": 0.346938775510204,
+              "median": 2.377551020408163,
+              "missing": 0,
+              "n": 6
+            },
+            "total_rto": {
+              "hi": 0,
+              "lo": 0,
+              "mad": 0.0,
+              "median": 0.0,
+              "missing": 0,
+              "n": 6
+            },
+            "total_rto_recoveries": {
+              "hi": 0,
+              "lo": 0,
+              "mad": 0.0,
+              "median": 0.0,
+              "missing": 0,
+              "n": 6
+            },
+            "total_rto_time_ms": {
+              "hi": 0,
+              "lo": 0,
+              "mad": 0.0,
+              "median": 0.0,
+              "missing": 0,
+              "n": 6
+            }
+          },
+          "total_rto": 0
+        },
+        "pc": {
+          "gets_with_retrans": 1,
+          "gets_with_rto": 0,
+          "n": 6,
+          "rto_observed_gets": 6,
+          "spread": {
+            "retrans_B_per_MiB": {
+              "hi": 3.4489795918367347,
+              "lo": 0.0,
+              "mad": 0.0,
+              "median": 0.0,
+              "missing": 0,
+              "n": 6
+            },
+            "retrans_segments_per_MiB": {
+              "hi": 0.02040816326530612,
+              "lo": 0.0,
+              "mad": 0.0,
+              "median": 0.0,
+              "missing": 0,
+              "n": 6
+            },
+            "total_rto": {
+              "hi": 0,
+              "lo": 0,
+              "mad": 0.0,
+              "median": 0.0,
+              "missing": 0,
+              "n": 6
+            },
+            "total_rto_recoveries": {
+              "hi": 0,
+              "lo": 0,
+              "mad": 0.0,
+              "median": 0.0,
+              "missing": 0,
+              "n": 6
+            },
+            "total_rto_time_ms": {
+              "hi": 0,
+              "lo": 0,
+              "mad": 0.0,
+              "median": 0.0,
+              "missing": 0,
+              "n": 6
+            }
+          },
+          "total_rto": 0
+        }
+      },
+      "spread": {
+        "busy_ns": {
+          "hi": 3810000000,
+          "lo": 3200000000,
+          "mad": 210000000.0,
+          "median": 3575000000.0,
+          "missing": 0,
+          "n": 6
+        },
+        "elapsed_ns": {
+          "hi": 4866058582,
+          "lo": 4330050744,
+          "mad": 53953116.0,
+          "median": 4555343297.5,
+          "missing": 0,
+          "n": 6
+        },
+        "first_response_ns": {
+          "hi": 1595109795,
+          "lo": 1230843006,
+          "mad": 125952003.5,
+          "median": 1414145651.5,
+          "missing": 0,
+          "n": 6
+        },
+        "max_frame_ns": {
+          "hi": 2099181616,
+          "lo": 1552610082,
+          "mad": 34151179.5,
+          "median": 1612189313.0,
+          "missing": 0,
+          "n": 6
+        },
+        "max_pause_ns": {
+          "hi": 1769946240,
+          "lo": 1426821187,
+          "mad": 55414431.0,
+          "median": 1527757755.0,
+          "missing": 0,
+          "n": 6
+        },
+        "peak_rss_kib": {
+          "hi": 29768,
+          "lo": 29236,
+          "mad": 28.0,
+          "median": 29276.0,
+          "missing": 0,
+          "n": 6
+        },
+        "retained_kib": {
+          "hi": 0,
+          "lo": 0,
+          "mad": 0.0,
+          "median": 0.0,
+          "missing": 0,
+          "n": 6
+        },
+        "smb_Bps": {
+          "hi": 11865963,
+          "lo": 10558899,
+          "mad": 133237.0,
+          "median": 11279796.0,
+          "missing": 0,
+          "n": 6
+        },
+        "system_ns_per_smb_mib": {
+          "hi": 77755102,
+          "lo": 65306122,
+          "mad": 4285714.0,
+          "median": 72959183.5,
+          "missing": 0,
+          "n": 6
+        },
+        "worker_busy_ns": {
+          "hi": 1980000000,
+          "lo": 1930000000,
+          "mad": 10000000.0,
+          "median": 1965000000.0,
+          "missing": 0,
+          "n": 6
+        }
+      }
+    },
+    "issues": [],
+    "limits": {
+      "busy_ns": {
+        "cap": 346500000,
+        "margin": 300000000,
+        "observed": 300000000,
+        "second_largest": 240000000
+      },
+      "elapsed_ns": {
+        "cap": 677067031,
+        "margin": 275211288,
+        "observed": 275211288,
+        "second_largest": 217055464
+      },
+      "first_response_ns": {
+        "cap": 1000000000,
+        "margin": 474082940,
+        "observed": 474082940,
+        "second_largest": 418201620
+      },
+      "max_frame_ns": {
+        "cap": 1000000000,
+        "margin": 433739751,
+        "observed": 433739751,
+        "second_largest": 178045294
+      },
+      "max_pause_ns": {
+        "cap": 1000000000,
+        "margin": 283529435,
+        "observed": 283529435,
+        "second_largest": 222080500
+      },
+      "peak_rss_kib": {
+        "cap": 8192,
+        "margin": 4096,
+        "observed": 496,
+        "second_largest": 464
+      },
+      "retained_kib": {
+        "cap": 8192,
+        "margin": 4096,
+        "observed": 0,
+        "second_largest": 0
+      },
+      "worker_busy_ns": {
+        "cap": 197000000,
+        "margin": 100000000,
+        "observed": 90000000,
+        "second_largest": 40000000
+      }
+    },
+    "paired_spread": {
+      "application": {
+        "busy_ns": {
+          "hi": 300000000,
+          "lo": -240000000,
+          "mad": 165000000.0,
+          "median": -65000000.0,
+          "missing": 0,
+          "n": 6
+        },
+        "elapsed_ns": {
+          "hi": 275211288,
+          "lo": -217055464,
+          "mad": 185441315.0,
+          "median": -22590614.0,
+          "missing": 0,
+          "n": 6
+        },
+        "first_response_ns": {
+          "hi": 418201620,
+          "lo": -474082940,
+          "mad": 196274596.0,
+          "median": -141922327.5,
+          "missing": 0,
+          "n": 6
+        },
+        "max_frame_ns": {
+          "hi": 433739751,
+          "lo": -178045294,
+          "mad": 103364109.0,
+          "median": 10848011.0,
+          "missing": 0,
+          "n": 6
+        },
+        "max_pause_ns": {
+          "hi": 283529435,
+          "lo": -222080500,
+          "mad": 130119191.0,
+          "median": -44026185.0,
+          "missing": 0,
+          "n": 6
+        },
+        "peak_rss_kib": {
+          "hi": 292,
+          "lo": -496,
+          "mad": 222.0,
+          "median": 52.0,
+          "missing": 0,
+          "n": 6
+        },
+        "retained_kib": {
+          "hi": 0,
+          "lo": 0,
+          "mad": 0.0,
+          "median": 0.0,
+          "missing": 0,
+          "n": 6
+        },
+        "worker_busy_ns": {
+          "hi": 90000000,
+          "lo": -40000000,
+          "mad": 25000000.0,
+          "median": 0.0,
+          "missing": 0,
+          "n": 6
+        }
+      },
+      "network": {
+        "nas": {
+          "retrans_B_per_MiB": {
+            "hi": 1654.8571428571427,
+            "lo": -5289.632653061226,
+            "mad": 1108.1632653061226,
+            "median": -280.7346938775511,
+            "missing": 0,
+            "n": 6
+          },
+          "retrans_segments_per_MiB": {
+            "hi": 1.1428571428571428,
+            "lo": -3.653061224489796,
+            "mad": 0.7653061224489797,
+            "median": -0.1938775510204085,
+            "missing": 0,
+            "n": 6
+          },
+          "total_rto": {
+            "hi": 0,
+            "lo": -1,
+            "mad": 0.0,
+            "median": 0.0,
+            "missing": 0,
+            "n": 6
+          },
+          "total_rto_recoveries": {
+            "hi": 0,
+            "lo": -1,
+            "mad": 0.0,
+            "median": 0.0,
+            "missing": 0,
+            "n": 6
+          },
+          "total_rto_time_ms": {
+            "hi": 0,
+            "lo": -4,
+            "mad": 0.0,
+            "median": 0.0,
+            "missing": 0,
+            "n": 6
+          }
+        },
+        "pc": {
+          "retrans_B_per_MiB": {
+            "hi": 3.4489795918367347,
+            "lo": 0.0,
+            "mad": 0.0,
+            "median": 0.0,
+            "missing": 0,
+            "n": 6
+          },
+          "retrans_segments_per_MiB": {
+            "hi": 0.02040816326530612,
+            "lo": 0.0,
+            "mad": 0.0,
+            "median": 0.0,
+            "missing": 0,
+            "n": 6
+          },
+          "total_rto": {
+            "hi": 0,
+            "lo": 0,
+            "mad": 0.0,
+            "median": 0.0,
+            "missing": 0,
+            "n": 6
+          },
+          "total_rto_recoveries": {
+            "hi": 0,
+            "lo": 0,
+            "mad": 0.0,
+            "median": 0.0,
+            "missing": 0,
+            "n": 6
+          },
+          "total_rto_time_ms": {
+            "hi": 0,
+            "lo": 0,
+            "mad": 0.0,
+            "median": 0.0,
+            "missing": 0,
+            "n": 6
+          }
+        }
+      }
+    },
+    "pairs": [
+      {
+        "delta": {
+          "busy_ns": 120000000,
+          "elapsed_ns": 107906232,
+          "first_response_ns": -157498462,
+          "max_frame_ns": 48162530,
+          "max_pause_ns": -53682196,
+          "peak_rss_kib": 256,
+          "retained_kib": 0,
+          "worker_busy_ns": -40000000
+        },
+        "from_id": "sys01-e08-standby-app-v2-off-aa-01-1",
+        "issues": [],
+        "network_delta": {
+          "nas": {
+            "retrans_B_per_MiB": -502.3673469387754,
+            "retrans_segments_per_MiB": -0.34693877551020424,
+            "total_rto": 0,
+            "total_rto_recoveries": 0,
+            "total_rto_time_ms": 0
+          },
+          "pc": {
+            "retrans_B_per_MiB": 0.0,
+            "retrans_segments_per_MiB": 0.0,
+            "total_rto": 0,
+            "total_rto_recoveries": 0,
+            "total_rto_time_ms": 0
+          }
+        },
+        "observed_busy_saving_ns": -120000000,
+        "rto_exposed": {
+          "nas": [
+            false,
+            false
+          ],
+          "pc": [
+            false,
+            false
+          ]
+        },
+        "skew_ns": {
+          "post": 16313362,
+          "pre": 1797949
+        },
+        "to_id": "sys01-e08-standby-app-v2-off-aa-01-2",
+        "work_busy_saving_lower_ns": -231438401,
+        "worker_delta_sampled_ns": -40000000
+      },
+      {
+        "delta": {
+          "busy_ns": 300000000,
+          "elapsed_ns": 275211288,
+          "first_response_ns": -202310907,
+          "max_frame_ns": 433739751,
+          "max_pause_ns": 283529435,
+          "peak_rss_kib": 20,
+          "retained_kib": 0,
+          "worker_busy_ns": 20000000
+        },
+        "from_id": "sys01-e08-standby-app-v2-off-aa-02-1",
+        "issues": [],
+        "network_delta": {
+          "nas": {
+            "retrans_B_per_MiB": 561.4693877551022,
+            "retrans_segments_per_MiB": 0.38775510204081653,
+            "total_rto": 0,
+            "total_rto_recoveries": 0,
+            "total_rto_time_ms": 0
+          },
+          "pc": {
+            "retrans_B_per_MiB": 0.0,
+            "retrans_segments_per_MiB": 0.0,
+            "total_rto": 0,
+            "total_rto_recoveries": 0,
+            "total_rto_time_ms": 0
+          }
+        },
+        "observed_busy_saving_ns": -300000000,
+        "rto_exposed": {
+          "nas": [
+            false,
+            false
+          ],
+          "pc": [
+            false,
+            false
+          ]
+        },
+        "skew_ns": {
+          "post": 11719593,
+          "pre": 9589260
+        },
+        "to_id": "sys01-e08-standby-app-v2-off-aa-02-2",
+        "work_busy_saving_lower_ns": -427210727,
+        "worker_delta_sampled_ns": 20000000
+      },
+      {
+        "delta": {
+          "busy_ns": 40000000,
+          "elapsed_ns": 189788557,
+          "first_response_ns": 294377950,
+          "max_frame_ns": -26466508,
+          "max_pause_ns": 170424480,
+          "peak_rss_kib": -496,
+          "retained_kib": 0,
+          "worker_busy_ns": 10000000
+        },
+        "from_id": "sys01-e08-standby-app-v2-off-aa-03-1",
+        "issues": [],
+        "network_delta": {
+          "nas": {
+            "retrans_B_per_MiB": -5289.632653061226,
+            "retrans_segments_per_MiB": -3.653061224489796,
+            "total_rto": 0,
+            "total_rto_recoveries": 0,
+            "total_rto_time_ms": 0
+          },
+          "pc": {
+            "retrans_B_per_MiB": 3.4489795918367347,
+            "retrans_segments_per_MiB": 0.02040816326530612,
+            "total_rto": 0,
+            "total_rto_recoveries": 0,
+            "total_rto_time_ms": 0
+          }
+        },
+        "observed_busy_saving_ns": -40000000,
+        "rto_exposed": {
+          "nas": [
+            false,
+            false
+          ],
+          "pc": [
+            false,
+            false
+          ]
+        },
+        "skew_ns": {
+          "post": 15020767,
+          "pre": 9294018
+        },
+        "to_id": "sys01-e08-standby-app-v2-off-aa-03-2",
+        "work_busy_saving_lower_ns": -153713035,
+        "worker_delta_sampled_ns": 10000000
+      },
+      {
+        "delta": {
+          "busy_ns": -220000000,
+          "elapsed_ns": -153087460,
+          "first_response_ns": -474082940,
+          "max_frame_ns": 88343430,
+          "max_pause_ns": -34370174,
+          "peak_rss_kib": -464,
+          "retained_kib": 0,
+          "worker_busy_ns": -10000000
+        },
+        "from_id": "sys01-e08-standby-app-v2-off-aa-04-1",
+        "issues": [],
+        "network_delta": {
+          "nas": {
+            "retrans_B_per_MiB": -1654.8571428571431,
+            "retrans_segments_per_MiB": -1.1428571428571428,
+            "total_rto": 0,
+            "total_rto_recoveries": 0,
+            "total_rto_time_ms": 0
+          },
+          "pc": {
+            "retrans_B_per_MiB": 0.0,
+            "retrans_segments_per_MiB": 0.0,
+            "total_rto": 0,
+            "total_rto_recoveries": 0,
+            "total_rto_time_ms": 0
+          }
+        },
+        "observed_busy_saving_ns": 220000000,
+        "rto_exposed": {
+          "nas": [
+            false,
+            false
+          ],
+          "pc": [
+            false,
+            false
+          ]
+        },
+        "skew_ns": {
+          "post": 12202986,
+          "pre": 9633340
+        },
+        "to_id": "sys01-e08-standby-app-v2-off-aa-04-2",
+        "work_busy_saving_lower_ns": 93011935,
+        "worker_delta_sampled_ns": -10000000
+      },
+      {
+        "delta": {
+          "busy_ns": -240000000,
+          "elapsed_ns": -217055464,
+          "first_response_ns": 418201620,
+          "max_frame_ns": -118384788,
+          "max_pause_ns": -222080500,
+          "peak_rss_kib": 84,
+          "retained_kib": 0,
+          "worker_busy_ns": 90000000
+        },
+        "from_id": "sys01-e08-standby-app-v2-off-aa-05-1",
+        "issues": [],
+        "network_delta": {
+          "nas": {
+            "retrans_B_per_MiB": 1654.8571428571427,
+            "retrans_segments_per_MiB": 1.1428571428571428,
+            "total_rto": 0,
+            "total_rto_recoveries": 0,
+            "total_rto_time_ms": 0
+          },
+          "pc": {
+            "retrans_B_per_MiB": 3.4489795918367347,
+            "retrans_segments_per_MiB": 0.02040816326530612,
+            "total_rto": 0,
+            "total_rto_recoveries": 0,
+            "total_rto_time_ms": 0
+          }
+        },
+        "observed_busy_saving_ns": 240000000,
+        "rto_exposed": {
+          "nas": [
+            false,
+            false
+          ],
+          "pc": [
+            false,
+            false
+          ]
+        },
+        "skew_ns": {
+          "post": 5905934,
+          "pre": 12332544
+        },
+        "to_id": "sys01-e08-standby-app-v2-off-aa-05-2",
+        "work_busy_saving_lower_ns": 127730098,
+        "worker_delta_sampled_ns": 90000000
+      },
+      {
+        "delta": {
+          "busy_ns": -170000000,
+          "elapsed_ns": -199008394,
+          "first_response_ns": -126346193,
+          "max_frame_ns": -178045294,
+          "max_pause_ns": -126210252,
+          "peak_rss_kib": 292,
+          "retained_kib": 0,
+          "worker_busy_ns": -30000000
+        },
+        "from_id": "sys01-e08-standby-app-v2-off-aa-06-1",
+        "issues": [],
+        "network_delta": {
+          "nas": {
+            "retrans_B_per_MiB": -59.102040816326735,
+            "retrans_segments_per_MiB": -0.040816326530612734,
+            "total_rto": -1,
+            "total_rto_recoveries": -1,
+            "total_rto_time_ms": -4
+          },
+          "pc": {
+            "retrans_B_per_MiB": 0.0,
+            "retrans_segments_per_MiB": 0.0,
+            "total_rto": 0,
+            "total_rto_recoveries": 0,
+            "total_rto_time_ms": 0
+          }
+        },
+        "observed_busy_saving_ns": 170000000,
+        "rto_exposed": {
+          "nas": [
+            true,
+            false
+          ],
+          "pc": [
+            false,
+            false
+          ]
+        },
+        "skew_ns": {
+          "post": 10186570,
+          "pre": 16760321
+        },
+        "to_id": "sys01-e08-standby-app-v2-off-aa-06-2",
+        "work_busy_saving_lower_ns": 46760059,
+        "worker_delta_sampled_ns": -30000000
+      }
+    ],
+    "second_half": {
+      "n": 6,
+      "network": {
+        "nas": {
+          "gets_with_retrans": 6,
+          "gets_with_rto": 1,
+          "n": 6,
+          "rto_observed_gets": 6,
+          "spread": {
+            "retrans_B_per_MiB": {
+              "hi": 5998.857142857143,
+              "lo": 3073.3061224489797,
+              "mad": 871.7551020408159,
+              "median": 5097.551020408164,
+              "missing": 0,
+              "n": 6
+            },
+            "retrans_segments_per_MiB": {
+              "hi": 4.142857142857143,
+              "lo": 2.122448979591837,
+              "mad": 0.602040816326531,
+              "median": 3.520408163265306,
+              "missing": 0,
+              "n": 6
+            },
+            "total_rto": {
+              "hi": 1,
+              "lo": 0,
+              "mad": 0.0,
+              "median": 0.0,
+              "missing": 0,
+              "n": 6
+            },
+            "total_rto_recoveries": {
+              "hi": 1,
+              "lo": 0,
+              "mad": 0.0,
+              "median": 0.0,
+              "missing": 0,
+              "n": 6
+            },
+            "total_rto_time_ms": {
+              "hi": 4,
+              "lo": 0,
+              "mad": 0.0,
+              "median": 0.0,
+              "missing": 0,
+              "n": 6
+            }
+          },
+          "total_rto": 1
+        },
+        "pc": {
+          "gets_with_retrans": 1,
+          "gets_with_rto": 0,
+          "n": 6,
+          "rto_observed_gets": 6,
+          "spread": {
+            "retrans_B_per_MiB": {
+              "hi": 3.4489795918367347,
+              "lo": 0.0,
+              "mad": 0.0,
+              "median": 0.0,
+              "missing": 0,
+              "n": 6
+            },
+            "retrans_segments_per_MiB": {
+              "hi": 0.02040816326530612,
+              "lo": 0.0,
+              "mad": 0.0,
+              "median": 0.0,
+              "missing": 0,
+              "n": 6
+            },
+            "total_rto": {
+              "hi": 0,
+              "lo": 0,
+              "mad": 0.0,
+              "median": 0.0,
+              "missing": 0,
+              "n": 6
+            },
+            "total_rto_recoveries": {
+              "hi": 0,
+              "lo": 0,
+              "mad": 0.0,
+              "median": 0.0,
+              "missing": 0,
+              "n": 6
+            },
+            "total_rto_time_ms": {
+              "hi": 0,
+              "lo": 0,
+              "mad": 0.0,
+              "median": 0.0,
+              "missing": 0,
+              "n": 6
+            }
+          },
+          "total_rto": 0
+        }
+      },
+      "spread": {
+        "busy_ns": {
+          "hi": 3660000000,
+          "lo": 2950000000,
+          "mad": 230000000.0,
+          "median": 3410000000.0,
+          "missing": 0,
+          "n": 6
+        },
+        "elapsed_ns": {
+          "hi": 4688824636,
+          "lo": 4267015624,
+          "mad": 76543730.0,
+          "median": 4468896595.0,
+          "missing": 0,
+          "n": 6
+        },
+        "first_response_ns": {
+          "hi": 1681893701,
+          "lo": 1197125969,
+          "mad": 187445620.5,
+          "median": 1489105684.5,
+          "missing": 0,
+          "n": 6
+        },
+        "max_frame_ns": {
+          "hi": 1903372465,
+          "lo": 1462535692,
+          "mad": 72203345.5,
+          "median": 1715355164.0,
+          "missing": 0,
+          "n": 6
+        },
+        "max_pause_ns": {
+          "hi": 1906007163,
+          "lo": 1428066511,
+          "mad": 64824950.0,
+          "median": 1655979552.0,
+          "missing": 0,
+          "n": 6
+        },
+        "peak_rss_kib": {
+          "hi": 29692,
+          "lo": 29228,
+          "mad": 146.0,
+          "median": 29414.0,
+          "missing": 0,
+          "n": 6
+        },
+        "retained_kib": {
+          "hi": 0,
+          "lo": 0,
+          "mad": 0.0,
+          "median": 0.0,
+          "missing": 0,
+          "n": 6
+        },
+        "smb_Bps": {
+          "hi": 12041255,
+          "lo": 10958017,
+          "mad": 191130.0,
+          "median": 11497299.5,
+          "missing": 0,
+          "n": 6
+        },
+        "system_ns_per_smb_mib": {
+          "hi": 74693877,
+          "lo": 60204081,
+          "mad": 4693877.5,
+          "median": 69591836.5,
+          "missing": 0,
+          "n": 6
+        },
+        "worker_busy_ns": {
+          "hi": 2020000000,
+          "lo": 1930000000,
+          "mad": 25000000.0,
+          "median": 1985000000.0,
+          "missing": 0,
+          "n": 6
+        }
+      }
+    },
+    "unstable": [],
+    "within_historical_margins": false
+  },
+  "attempted": 12,
+  "authorizes_load": false,
+  "automatic_promotion": false,
+  "benchmark_dashboard": false,
+  "by_phase_arm": {
+    "aa-A": {
+      "n": 12,
+      "network": {
+        "nas": {
+          "gets_with_retrans": 12,
+          "gets_with_rto": 1,
+          "n": 12,
+          "rto_observed_gets": 12,
+          "spread": {
+            "retrans_B_per_MiB": {
+              "hi": 8540.244897959185,
+              "lo": 2570.938775510204,
+              "mad": 871.7551020408162,
+              "median": 3974.612244897959,
+              "missing": 0,
+              "n": 12
+            },
+            "retrans_segments_per_MiB": {
+              "hi": 5.8979591836734695,
+              "lo": 1.7755102040816326,
+              "mad": 0.6020408163265307,
+              "median": 2.7448979591836737,
+              "missing": 0,
+              "n": 12
+            },
+            "total_rto": {
+              "hi": 1,
+              "lo": 0,
+              "mad": 0.0,
+              "median": 0.0,
+              "missing": 0,
+              "n": 12
+            },
+            "total_rto_recoveries": {
+              "hi": 1,
+              "lo": 0,
+              "mad": 0.0,
+              "median": 0.0,
+              "missing": 0,
+              "n": 12
+            },
+            "total_rto_time_ms": {
+              "hi": 4,
+              "lo": 0,
+              "mad": 0.0,
+              "median": 0.0,
+              "missing": 0,
+              "n": 12
+            }
+          },
+          "total_rto": 1
+        },
+        "pc": {
+          "gets_with_retrans": 2,
+          "gets_with_rto": 0,
+          "n": 12,
+          "rto_observed_gets": 12,
+          "spread": {
+            "retrans_B_per_MiB": {
+              "hi": 3.4489795918367347,
+              "lo": 0.0,
+              "mad": 0.0,
+              "median": 0.0,
+              "missing": 0,
+              "n": 12
+            },
+            "retrans_segments_per_MiB": {
+              "hi": 0.02040816326530612,
+              "lo": 0.0,
+              "mad": 0.0,
+              "median": 0.0,
+              "missing": 0,
+              "n": 12
+            },
+            "total_rto": {
+              "hi": 0,
+              "lo": 0,
+              "mad": 0.0,
+              "median": 0.0,
+              "missing": 0,
+              "n": 12
+            },
+            "total_rto_recoveries": {
+              "hi": 0,
+              "lo": 0,
+              "mad": 0.0,
+              "median": 0.0,
+              "missing": 0,
+              "n": 12
+            },
+            "total_rto_time_ms": {
+              "hi": 0,
+              "lo": 0,
+              "mad": 0.0,
+              "median": 0.0,
+              "missing": 0,
+              "n": 12
+            }
+          },
+          "total_rto": 0
+        }
+      },
+      "spread": {
+        "busy_ns": {
+          "hi": 3810000000,
+          "lo": 2950000000,
+          "mad": 210000000.0,
+          "median": 3465000000.0,
+          "missing": 0,
+          "n": 12
+        },
+        "elapsed_ns": {
+          "hi": 4866058582,
+          "lo": 4267015624,
+          "mad": 88317910.5,
+          "median": 4513780211.0,
+          "missing": 0,
+          "n": 12
+        },
+        "first_response_ns": {
+          "hi": 1681893701,
+          "lo": 1197125969,
+          "mad": 147188975.0,
+          "median": 1429543250.5,
+          "missing": 0,
+          "n": 12
+        },
+        "max_frame_ns": {
+          "hi": 2099181616,
+          "lo": 1462535692,
+          "mad": 78136631.5,
+          "median": 1653011425.5,
+          "missing": 0,
+          "n": 12
+        },
+        "max_pause_ns": {
+          "hi": 1906007163,
+          "lo": 1426821187,
+          "mad": 93373917.0,
+          "median": 1575922260.0,
+          "missing": 0,
+          "n": 12
+        },
+        "peak_rss_kib": {
+          "hi": 29768,
+          "lo": 29228,
+          "mad": 94.0,
+          "median": 29326.0,
+          "missing": 0,
+          "n": 12
+        },
+        "retained_kib": {
+          "hi": 0,
+          "lo": 0,
+          "mad": 0.0,
+          "median": 0.0,
+          "missing": 0,
+          "n": 12
+        },
+        "smb_Bps": {
+          "hi": 12041255,
+          "lo": 10558899,
+          "mad": 218402.0,
+          "median": 11382990.0,
+          "missing": 0,
+          "n": 12
+        },
+        "system_ns_per_smb_mib": {
+          "hi": 77755102,
+          "lo": 60204081,
+          "mad": 4285714.5,
+          "median": 70714285.5,
+          "missing": 0,
+          "n": 12
+        },
+        "worker_busy_ns": {
+          "hi": 2020000000,
+          "lo": 1930000000,
+          "mad": 15000000.0,
+          "median": 1970000000.0,
+          "missing": 0,
+          "n": 12
+        }
+      }
+    }
+  },
+  "completed": 12,
+  "decision": "suspended",
+  "design_sha256": "4d8e84aebf5de37a8e91d3d368b0c229545e246928840b6ccc76df72b2c48b36",
+  "fit_allowed": false,
+  "gate_sha256": "136cda4708e2058f56151b0167b44a7e55ea740e3c54e1f7f72ce2ed66462f47",
+  "independent_on_required": true,
+  "issues": [
+    "aa_unstable_or_incomparable"
+  ],
+  "kit_sha256": "98a2b5b50bab9d8c408dc504281e40dd4c9bc9effb83b7ce579abb3fc49e731c",
+  "legacy_retrans_veto_ids": [
+    "sys01-e08-standby-app-v2-off-aa-01-1",
+    "sys01-e08-standby-app-v2-off-aa-01-2",
+    "sys01-e08-standby-app-v2-off-aa-02-1",
+    "sys01-e08-standby-app-v2-off-aa-02-2",
+    "sys01-e08-standby-app-v2-off-aa-03-1",
+    "sys01-e08-standby-app-v2-off-aa-03-2",
+    "sys01-e08-standby-app-v2-off-aa-04-1",
+    "sys01-e08-standby-app-v2-off-aa-04-2",
+    "sys01-e08-standby-app-v2-off-aa-05-1",
+    "sys01-e08-standby-app-v2-off-aa-05-2",
+    "sys01-e08-standby-app-v2-off-aa-06-1",
+    "sys01-e08-standby-app-v2-off-aa-06-2"
+  ],
+  "manifest_sha256": {
+    "sys01-e08-standby-app-v2-off-aa-01-1": "5ce4b6bef477594c680331bf1569e1a92accd859a43273de91aaeca5340c582d",
+    "sys01-e08-standby-app-v2-off-aa-01-2": "451fd7c79b9d38508f2aa1801c05220f08546088b0c98ff5bc24f5f48f3a0588",
+    "sys01-e08-standby-app-v2-off-aa-02-1": "29da2c053195218dc96d1bdf6b4bfacac72a66f9acf1a5e38d1f85cdc1f9c473",
+    "sys01-e08-standby-app-v2-off-aa-02-2": "4e6ce7c9d0cd25246db9fc6533ae8e0c1728faaf1f537de0db998778c63783f7",
+    "sys01-e08-standby-app-v2-off-aa-03-1": "995a5715b379f10d0bdf86fb317f1c22f3ae2eca6716943262023bd90fb66965",
+    "sys01-e08-standby-app-v2-off-aa-03-2": "ebd02058ecd20883f91317967b78ea06cf3653669b83e229b230f6fa154efaa4",
+    "sys01-e08-standby-app-v2-off-aa-04-1": "88ff5fac64c9fd383635c0f9b30a3ba315f0b38d2c281e6a72cd1532fb0aad6c",
+    "sys01-e08-standby-app-v2-off-aa-04-2": "97b44002710b25eaf5431c99766b6d6caebde57527d30f0bb2a9e776517b925f",
+    "sys01-e08-standby-app-v2-off-aa-05-1": "f7f8556c54df0399e18f17b2d9b9f2931b6f00db39016d518913a52a693ddf4d",
+    "sys01-e08-standby-app-v2-off-aa-05-2": "626f89b7ee7b58bdf7e745a3a514b461d3426762a762d0d5ff422dcf326d1d95",
+    "sys01-e08-standby-app-v2-off-aa-06-1": "08da3a0b1ae66ce93ff63a9b8e818942fc685abc61b99b6e6750fedcf1a1b20b",
+    "sys01-e08-standby-app-v2-off-aa-06-2": "87d15a43418acc66c7998a449b836fbf1bdfe52423ffefc8a31bae89ced3e0cd"
+  },
+  "predictive_score": null,
+  "reducer_sha256": "99b18e0cd4fd37cda0b9597252829b928fa9237a9a40c03fa878bd86ec8affea",
+  "required": 12,
+  "runner_sha256": "571081a132a394aea2e85bccef5db9a3bc1cbbdd4cc2d10e3acdd02f3146c81c",
+  "samples": [
+    {
+      "arm": "A",
+      "busy_ns": 3640000000,
+      "busy_ppm": 805309,
+      "cpu_delta": [
+        111,
+        0,
+        232,
+        88,
+        0,
+        0,
+        21,
+        0
+      ],
+      "cpu_total_ns": 4520000000,
+      "elapsed_ns": 4507721121,
+      "first_response_ns": 1552635852,
+      "frame_payload_B": [
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        1048576
+      ],
+      "frame_spans_ns": [
+        1552610082,
+        1461257828,
+        1439740491,
+        1540479965,
+        1352081025,
+        1396868578,
+        153804483
+      ],
+      "id": "sys01-e08-standby-app-v2-off-aa-01-1",
+      "issues": [],
+      "legacy_retrans_veto": true,
+      "majflt": 0,
+      "max_frame_ns": 1552610082,
+      "max_pause_ns": 1554598853,
+      "minflt": 12577,
+      "network": {
+        "nas": {
+          "missing": [],
+          "retrans_B": 202720,
+          "retrans_B_per_MiB": 4137.142857142857,
+          "retrans_B_per_payload_B": 0.003945486886160714,
+          "retrans_segments": 140,
+          "retrans_segments_per_MiB": 2.857142857142857,
+          "total_rto": 0,
+          "total_rto_recoveries": 0,
+          "total_rto_time_ms": 0
+        },
+        "pc": {
+          "missing": [],
+          "retrans_B": 0,
+          "retrans_B_per_MiB": 0.0,
+          "retrans_B_per_payload_B": 0.0,
+          "retrans_segments": 0,
+          "retrans_segments_per_MiB": 0.0,
+          "total_rto": 0,
+          "total_rto_recoveries": 0,
+          "total_rto_time_ms": 0
+        }
+      },
+      "pauses_ns": [
+        1554598853,
+        2692358,
+        1442309618,
+        100876675,
+        1253151470,
+        147190285,
+        6889862,
+        12000
+      ],
+      "peak_rss_kib": 29236,
+      "phase": "aa",
+      "post": [
+        3560618,
+        5219515
+      ],
+      "pre": [
+        4469817,
+        6218886
+      ],
+      "retained_kib": 0,
+      "scope": "stat",
+      "smb_Bps": 11398270,
+      "system_ns_per_smb_mib": 74285714,
+      "work_ns": 4507721121,
+      "worker_busy_ns": 1970000000,
+      "worker_coverage_min_ppm": 997395,
+      "worker_ns_per_smb_mib": 40204081,
+      "worker_span_ns": 4517390225
+    },
+    {
+      "arm": "A",
+      "busy_ns": 3760000000,
+      "busy_ppm": 810344,
+      "cpu_delta": [
+        112,
+        0,
+        240,
+        88,
+        0,
+        0,
+        24,
+        0
+      ],
+      "cpu_total_ns": 4640000000,
+      "elapsed_ns": 4615627353,
+      "first_response_ns": 1395137390,
+      "frame_payload_B": [
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        1048576
+      ],
+      "frame_spans_ns": [
+        1395108030,
+        1308651867,
+        1375028858,
+        1466615255,
+        1589880127,
+        1600772612,
+        245084398
+      ],
+      "id": "sys01-e08-standby-app-v2-off-aa-01-2",
+      "issues": [],
+      "legacy_retrans_veto": true,
+      "majflt": 0,
+      "max_frame_ns": 1600772612,
+      "max_pause_ns": 1500916657,
+      "minflt": 12578,
+      "network": {
+        "nas": {
+          "missing": [],
+          "retrans_B": 178104,
+          "retrans_B_per_MiB": 3634.7755102040815,
+          "retrans_B_per_payload_B": 0.003466392049984056,
+          "retrans_segments": 123,
+          "retrans_segments_per_MiB": 2.510204081632653,
+          "total_rto": 0,
+          "total_rto_recoveries": 0,
+          "total_rto_time_ms": 0
+        },
+        "pc": {
+          "missing": [],
+          "retrans_B": 0,
+          "retrans_B_per_MiB": 0.0,
+          "retrans_B_per_payload_B": 0.0,
+          "retrans_segments": 0,
+          "retrans_segments_per_MiB": 0.0,
+          "total_rto": 0,
+          "total_rto_recoveries": 0,
+          "total_rto_time_ms": 0
+        }
+      },
+      "pauses_ns": [
+        1397210812,
+        2827540,
+        1377815137,
+        91461636,
+        1500916657,
+        103232890,
+        142149891,
+        12790
+      ],
+      "peak_rss_kib": 29492,
+      "phase": "aa",
+      "post": [
+        16085860,
+        19873980
+      ],
+      "pre": [
+        4420937,
+        6154755
+      ],
+      "retained_kib": 0,
+      "scope": "stat",
+      "smb_Bps": 11131796,
+      "system_ns_per_smb_mib": 76734693,
+      "work_ns": 4615627353,
+      "worker_busy_ns": 1930000000,
+      "worker_coverage_min_ppm": 997601,
+      "worker_ns_per_smb_mib": 39387755,
+      "worker_span_ns": 4639875805
+    },
+    {
+      "arm": "A",
+      "busy_ns": 3510000000,
+      "busy_ppm": 761388,
+      "cpu_delta": [
+        99,
+        0,
+        236,
+        110,
+        0,
+        0,
+        16,
+        0
+      ],
+      "cpu_total_ns": 4610000000,
+      "elapsed_ns": 4590847294,
+      "first_response_ns": 1433153913,
+      "frame_payload_B": [
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        1048576
+      ],
+      "frame_spans_ns": [
+        1433126033,
+        1341204201,
+        1355243840,
+        1471405267,
+        1600237997,
+        1665441865,
+        192511202
+      ],
+      "id": "sys01-e08-standby-app-v2-off-aa-02-1",
+      "issues": [],
+      "legacy_retrans_veto": true,
+      "majflt": 0,
+      "max_frame_ns": 1665441865,
+      "max_pause_ns": 1486416805,
+      "minflt": 12579,
+      "network": {
+        "nas": {
+          "missing": [],
+          "retrans_B": 125976,
+          "retrans_B_per_MiB": 2570.938775510204,
+          "retrans_B_per_payload_B": 0.002451838279257015,
+          "retrans_segments": 87,
+          "retrans_segments_per_MiB": 1.7755102040816326,
+          "total_rto": 0,
+          "total_rto_recoveries": 0,
+          "total_rto_time_ms": 0
+        },
+        "pc": {
+          "missing": [],
+          "retrans_B": 0,
+          "retrans_B_per_MiB": 0.0,
+          "retrans_B_per_payload_B": 0.0,
+          "retrans_segments": 0,
+          "retrans_segments_per_MiB": 0.0,
+          "total_rto": 0,
+          "total_rto_recoveries": 0,
+          "total_rto_time_ms": 0
+        }
+      },
+      "pauses_ns": [
+        1435101043,
+        2654868,
+        1357876758,
+        115986314,
+        1486416805,
+        182497317,
+        10300809,
+        13380
+      ],
+      "peak_rss_kib": 29260,
+      "phase": "aa",
+      "post": [
+        11489952,
+        13141669
+      ],
+      "pre": [
+        4583778,
+        14069058
+      ],
+      "retained_kib": 0,
+      "scope": "stat",
+      "smb_Bps": 11191882,
+      "system_ns_per_smb_mib": 71632653,
+      "work_ns": 4590847294,
+      "worker_busy_ns": 1940000000,
+      "worker_coverage_min_ppm": 996632,
+      "worker_ns_per_smb_mib": 39591836,
+      "worker_span_ns": 4608620020
+    },
+    {
+      "arm": "A",
+      "busy_ns": 3810000000,
+      "busy_ppm": 779141,
+      "cpu_delta": [
+        109,
+        0,
+        250,
+        108,
+        0,
+        0,
+        22,
+        0
+      ],
+      "cpu_total_ns": 4890000000,
+      "elapsed_ns": 4866058582,
+      "first_response_ns": 1230843006,
+      "frame_payload_B": [
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        1048576
+      ],
+      "frame_spans_ns": [
+        1230813016,
+        1326587758,
+        1428978469,
+        1421763623,
+        1855785035,
+        2099181616,
+        343513217
+      ],
+      "id": "sys01-e08-standby-app-v2-off-aa-02-2",
+      "issues": [],
+      "legacy_retrans_veto": true,
+      "majflt": 0,
+      "max_frame_ns": 2099181616,
+      "max_pause_ns": 1769946240,
+      "minflt": 12577,
+      "network": {
+        "nas": {
+          "missing": [],
+          "retrans_B": 153488,
+          "retrans_B_per_MiB": 3132.408163265306,
+          "retrans_B_per_payload_B": 0.002987297213807398,
+          "retrans_segments": 106,
+          "retrans_segments_per_MiB": 2.163265306122449,
+          "total_rto": 0,
+          "total_rto_recoveries": 0,
+          "total_rto_time_ms": 0
+        },
+        "pc": {
+          "missing": [],
+          "retrans_B": 0,
+          "retrans_B_per_MiB": 0.0,
+          "retrans_B_per_payload_B": 0.0,
+          "retrans_segments": 0,
+          "retrans_segments_per_MiB": 0.0,
+          "total_rto": 0,
+          "total_rto_recoveries": 0,
+          "total_rto_time_ms": 0
+        }
+      },
+      "pauses_ns": [
+        1232668046,
+        95878642,
+        1335917887,
+        87845707,
+        1769946240,
+        332674402,
+        11116248,
+        11410
+      ],
+      "peak_rss_kib": 29280,
+      "phase": "aa",
+      "post": [
+        6967683,
+        23209545
+      ],
+      "pre": [
+        4479798,
+        6239416
+      ],
+      "retained_kib": 0,
+      "scope": "stat",
+      "smb_Bps": 10558899,
+      "system_ns_per_smb_mib": 77755102,
+      "work_ns": 4866058582,
+      "worker_busy_ns": 1960000000,
+      "worker_coverage_min_ppm": 997650,
+      "worker_ns_per_smb_mib": 40000000,
+      "worker_span_ns": 4893721305
+    },
+    {
+      "arm": "A",
+      "busy_ns": 3200000000,
+      "busy_ppm": 735632,
+      "cpu_delta": [
+        86,
+        0,
+        215,
+        115,
+        0,
+        0,
+        19,
+        0
+      ],
+      "cpu_total_ns": 4350000000,
+      "elapsed_ns": 4330050744,
+      "first_response_ns": 1300731845,
+      "frame_payload_B": [
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        1048576
+      ],
+      "frame_spans_ns": [
+        1300702325,
+        1207989086,
+        1297123317,
+        1385952566,
+        1514025208,
+        1623606014,
+        209134278
+      ],
+      "id": "sys01-e08-standby-app-v2-off-aa-03-1",
+      "issues": [],
+      "legacy_retrans_veto": true,
+      "majflt": 0,
+      "max_frame_ns": 1623606014,
+      "max_pause_ns": 1426821187,
+      "minflt": 12579,
+      "network": {
+        "nas": {
+          "missing": [],
+          "retrans_B": 418472,
+          "retrans_B_per_MiB": 8540.244897959185,
+          "retrans_B_per_payload_B": 0.00814461221500319,
+          "retrans_segments": 289,
+          "retrans_segments_per_MiB": 5.8979591836734695,
+          "total_rto": 0,
+          "total_rto_recoveries": 0,
+          "total_rto_time_ms": 0
+        },
+        "pc": {
+          "missing": [],
+          "retrans_B": 0,
+          "retrans_B_per_MiB": 0.0,
+          "retrans_B_per_payload_B": 0.0,
+          "retrans_segments": 0,
+          "retrans_segments_per_MiB": 0.0,
+          "total_rto": 0,
+          "total_rto_recoveries": 0,
+          "total_rto_time_ms": 0
+        }
+      },
+      "pauses_ns": [
+        1302719646,
+        2607608,
+        1299532883,
+        88921759,
+        1426821187,
+        200043092,
+        9392149,
+        12420
+      ],
+      "peak_rss_kib": 29768,
+      "phase": "aa",
+      "post": [
+        892640,
+        7441469
+      ],
+      "pre": [
+        4520758,
+        6271566
+      ],
+      "retained_kib": 0,
+      "scope": "stat",
+      "smb_Bps": 11865963,
+      "system_ns_per_smb_mib": 65306122,
+      "work_ns": 4330050744,
+      "worker_busy_ns": 1970000000,
+      "worker_coverage_min_ppm": 996159,
+      "worker_ns_per_smb_mib": 40204081,
+      "worker_span_ns": 4341976180
+    },
+    {
+      "arm": "A",
+      "busy_ns": 3240000000,
+      "busy_ppm": 713656,
+      "cpu_delta": [
+        95,
+        0,
+        220,
+        130,
+        0,
+        0,
+        9,
+        0
+      ],
+      "cpu_total_ns": 4540000000,
+      "elapsed_ns": 4519839301,
+      "first_response_ns": 1595109795,
+      "frame_payload_B": [
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        1048576
+      ],
+      "frame_spans_ns": [
+        1595076444,
+        1509890895,
+        1306352345,
+        1197865150,
+        1454631691,
+        1597139506,
+        151029435
+      ],
+      "id": "sys01-e08-standby-app-v2-off-aa-03-2",
+      "issues": [],
+      "legacy_retrans_veto": true,
+      "majflt": 0,
+      "max_frame_ns": 1597139506,
+      "max_pause_ns": 1597245667,
+      "minflt": 12580,
+      "network": {
+        "nas": {
+          "missing": [],
+          "retrans_B": 159280,
+          "retrans_B_per_MiB": 3250.612244897959,
+          "retrans_B_per_payload_B": 0.003100025410554847,
+          "retrans_segments": 110,
+          "retrans_segments_per_MiB": 2.2448979591836733,
+          "total_rto": 0,
+          "total_rto_recoveries": 0,
+          "total_rto_time_ms": 0
+        },
+        "pc": {
+          "missing": [],
+          "retrans_B": 169,
+          "retrans_B_per_MiB": 3.4489795918367347,
+          "retrans_B_per_payload_B": 3.289203254544005e-06,
+          "retrans_segments": 1,
+          "retrans_segments_per_MiB": 0.02040816326530612,
+          "total_rto": 0,
+          "total_rto_recoveries": 0,
+          "total_rto_time_ms": 0
+        }
+      },
+      "pauses_ns": [
+        1597245667,
+        2974332,
+        1308957303,
+        2840409,
+        1456503132,
+        142964049,
+        8341968,
+        12441
+      ],
+      "peak_rss_kib": 29272,
+      "phase": "aa",
+      "post": [
+        14167559,
+        15913407
+      ],
+      "pre": [
+        12039187,
+        13814776
+      ],
+      "retained_kib": 0,
+      "scope": "stat",
+      "smb_Bps": 11367710,
+      "system_ns_per_smb_mib": 66122448,
+      "work_ns": 4519839301,
+      "worker_busy_ns": 1980000000,
+      "worker_coverage_min_ppm": 997688,
+      "worker_ns_per_smb_mib": 40408163,
+      "worker_span_ns": 4547674025
+    },
+    {
+      "arm": "A",
+      "busy_ns": 3620000000,
+      "busy_ppm": 780172,
+      "cpu_delta": [
+        105,
+        0,
+        237,
+        102,
+        0,
+        0,
+        20,
+        0
+      ],
+      "cpu_total_ns": 4640000000,
+      "elapsed_ns": 4613348949,
+      "first_response_ns": 1671208909,
+      "frame_payload_B": [
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        1048576
+      ],
+      "frame_spans_ns": [
+        1671183449,
+        1557739620,
+        1382817634,
+        1476076688,
+        1386858396,
+        1445026240,
+        162468716
+      ],
+      "id": "sys01-e08-standby-app-v2-off-aa-04-1",
+      "issues": [],
+      "legacy_retrans_veto": true,
+      "majflt": 0,
+      "max_frame_ns": 1671183449,
+      "max_pause_ns": 1673164639,
+      "minflt": 12577,
+      "network": {
+        "nas": {
+          "missing": [],
+          "retrans_B": 267880,
+          "retrans_B_per_MiB": 5466.938775510204,
+          "retrans_B_per_payload_B": 0.0052136790995695155,
+          "retrans_segments": 185,
+          "retrans_segments_per_MiB": 3.7755102040816326,
+          "total_rto": 0,
+          "total_rto_recoveries": 0,
+          "total_rto_time_ms": 0
+        },
+        "pc": {
+          "missing": [],
+          "retrans_B": 0,
+          "retrans_B_per_MiB": 0.0,
+          "retrans_B_per_payload_B": 0.0,
+          "retrans_segments": 0,
+          "retrans_segments_per_MiB": 0.0,
+          "total_rto": 0,
+          "total_rto_recoveries": 0,
+          "total_rto_time_ms": 0
+        }
+      },
+      "pauses_ns": [
+        1673164639,
+        2806370,
+        1385555422,
+        93207265,
+        1295858145,
+        152344608,
+        10399970,
+        12530
+      ],
+      "peak_rss_kib": 29692,
+      "phase": "aa",
+      "post": [
+        11126538,
+        12775705
+      ],
+      "pre": [
+        12371821,
+        14212360
+      ],
+      "retained_kib": 0,
+      "scope": "stat",
+      "smb_Bps": 11137294,
+      "system_ns_per_smb_mib": 73877551,
+      "work_ns": 4613348949,
+      "worker_busy_ns": 1980000000,
+      "worker_coverage_min_ppm": 998087,
+      "worker_ns_per_smb_mib": 40408163,
+      "worker_span_ns": 4638526815
+    },
+    {
+      "arm": "A",
+      "busy_ns": 3400000000,
+      "busy_ppm": 757238,
+      "cpu_delta": [
+        88,
+        0,
+        234,
+        109,
+        0,
+        0,
+        18,
+        0
+      ],
+      "cpu_total_ns": 4490000000,
+      "elapsed_ns": 4460261489,
+      "first_response_ns": 1197125969,
+      "frame_payload_B": [
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        1048576
+      ],
+      "frame_spans_ns": [
+        1197097639,
+        1320320139,
+        1759526879,
+        1741244009,
+        1327156552,
+        1380804206,
+        169591875
+      ],
+      "id": "sys01-e08-standby-app-v2-off-aa-04-2",
+      "issues": [],
+      "legacy_retrans_veto": true,
+      "majflt": 0,
+      "max_frame_ns": 1759526879,
+      "max_pause_ns": 1638794465,
+      "minflt": 12580,
+      "network": {
+        "nas": {
+          "missing": [],
+          "retrans_B": 186792,
+          "retrans_B_per_MiB": 3812.081632653061,
+          "retrans_B_per_payload_B": 0.0036354843451052296,
+          "retrans_segments": 129,
+          "retrans_segments_per_MiB": 2.63265306122449,
+          "total_rto": 0,
+          "total_rto_recoveries": 0,
+          "total_rto_time_ms": 0
+        },
+        "pc": {
+          "missing": [],
+          "retrans_B": 0,
+          "retrans_B_per_MiB": 0.0,
+          "retrans_B_per_payload_B": 0.0,
+          "retrans_segments": 0,
+          "retrans_segments_per_MiB": 0.0,
+          "total_rto": 0,
+          "total_rto_recoveries": 0,
+          "total_rto_time_ms": 0
+        }
+      },
+      "pauses_ns": [
+        1199066950,
+        123358922,
+        1638794465,
+        104464947,
+        1224711067,
+        159087151,
+        10766667,
+        11320
+      ],
+      "peak_rss_kib": 29228,
+      "phase": "aa",
+      "post": [
+        21667526,
+        23329524
+      ],
+      "pre": [
+        4579020,
+        6300549
+      ],
+      "retained_kib": 0,
+      "scope": "stat",
+      "smb_Bps": 11519554,
+      "system_ns_per_smb_mib": 69387755,
+      "work_ns": 4460261489,
+      "worker_busy_ns": 1970000000,
+      "worker_coverage_min_ppm": 996724,
+      "worker_ns_per_smb_mib": 40204081,
+      "worker_span_ns": 4488144015
+    },
+    {
+      "arm": "A",
+      "busy_ns": 3660000000,
+      "busy_ppm": 778723,
+      "cpu_delta": [
+        98,
+        0,
+        246,
+        104,
+        0,
+        0,
+        22,
+        0
+      ],
+      "cpu_total_ns": 4700000000,
+      "elapsed_ns": 4688824636,
+      "first_response_ns": 1263692081,
+      "frame_payload_B": [
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        1048576
+      ],
+      "frame_spans_ns": [
+        1263665411,
+        1178238712,
+        1903372465,
+        1814845904,
+        1355091121,
+        1498752040,
+        153705449
+      ],
+      "id": "sys01-e08-standby-app-v2-off-aa-05-1",
+      "issues": [],
+      "legacy_retrans_veto": true,
+      "majflt": 0,
+      "max_frame_ns": 1903372465,
+      "max_pause_ns": 1906007163,
+      "minflt": 12579,
+      "network": {
+        "nas": {
+          "missing": [],
+          "retrans_B": 150592,
+          "retrans_B_per_MiB": 3073.3061224489797,
+          "retrans_B_per_payload_B": 0.0029309331154336736,
+          "retrans_segments": 104,
+          "retrans_segments_per_MiB": 2.122448979591837,
+          "total_rto": 0,
+          "total_rto_recoveries": 0,
+          "total_rto_time_ms": 0
+        },
+        "pc": {
+          "missing": [],
+          "retrans_B": 0,
+          "retrans_B_per_MiB": 0.0,
+          "retrans_B_per_payload_B": 0.0,
+          "retrans_segments": 0,
+          "retrans_segments_per_MiB": 0.0,
+          "total_rto": 0,
+          "total_rto_recoveries": 0,
+          "total_rto_time_ms": 0
+        }
+      },
+      "pauses_ns": [
+        1265627072,
+        3035263,
+        1906007163,
+        3127794,
+        1357034152,
+        143743060,
+        10239021,
+        11111
+      ],
+      "peak_rss_kib": 29372,
+      "phase": "aa",
+      "post": [
+        4282136,
+        5955974
+      ],
+      "pre": [
+        4527869,
+        6313928
+      ],
+      "retained_kib": 0,
+      "scope": "stat",
+      "smb_Bps": 10958017,
+      "system_ns_per_smb_mib": 74693877,
+      "work_ns": 4688824636,
+      "worker_busy_ns": 1930000000,
+      "worker_coverage_min_ppm": 996379,
+      "worker_ns_per_smb_mib": 39387755,
+      "worker_span_ns": 4699318525
+    },
+    {
+      "arm": "A",
+      "busy_ns": 3420000000,
+      "busy_ppm": 761692,
+      "cpu_delta": [
+        95,
+        0,
+        224,
+        107,
+        0,
+        0,
+        23,
+        0
+      ],
+      "cpu_total_ns": 4490000000,
+      "elapsed_ns": 4471769172,
+      "first_response_ns": 1681893701,
+      "frame_payload_B": [
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        1048576
+      ],
+      "frame_spans_ns": [
+        1681865541,
+        1784987677,
+        1231557901,
+        1219686282,
+        1402160898,
+        1455036301,
+        149340818
+      ],
+      "id": "sys01-e08-standby-app-v2-off-aa-05-2",
+      "issues": [],
+      "legacy_retrans_veto": true,
+      "majflt": 0,
+      "max_frame_ns": 1784987677,
+      "max_pause_ns": 1683926663,
+      "minflt": 12577,
+      "network": {
+        "nas": {
+          "missing": [],
+          "retrans_B": 231680,
+          "retrans_B_per_MiB": 4728.163265306122,
+          "retrans_B_per_payload_B": 0.004509127869897959,
+          "retrans_segments": 160,
+          "retrans_segments_per_MiB": 3.2653061224489797,
+          "total_rto": 0,
+          "total_rto_recoveries": 0,
+          "total_rto_time_ms": 0
+        },
+        "pc": {
+          "missing": [],
+          "retrans_B": 169,
+          "retrans_B_per_MiB": 3.4489795918367347,
+          "retrans_B_per_payload_B": 3.289203254544005e-06,
+          "retrans_segments": 1,
+          "retrans_segments_per_MiB": 0.02040816326530612,
+          "total_rto": 0,
+          "total_rto_recoveries": 0,
+          "total_rto_time_ms": 0
+        }
+      },
+      "pauses_ns": [
+        1683926663,
+        102861694,
+        1131284435,
+        90389849,
+        1313715900,
+        144573046,
+        5007884,
+        9701
+      ],
+      "peak_rss_kib": 29456,
+      "phase": "aa",
+      "post": [
+        50040,
+        2092782
+      ],
+      "pre": [
+        13824180,
+        16860413
+      ],
+      "retained_kib": 0,
+      "scope": "stat",
+      "smb_Bps": 11489909,
+      "system_ns_per_smb_mib": 69795918,
+      "work_ns": 4471769172,
+      "worker_busy_ns": 2020000000,
+      "worker_coverage_min_ppm": 997402,
+      "worker_ns_per_smb_mib": 41224489,
+      "worker_span_ns": 4487453705
+    },
+    {
+      "arm": "A",
+      "busy_ns": 3120000000,
+      "busy_ppm": 694877,
+      "cpu_delta": [
+        72,
+        0,
+        220,
+        137,
+        0,
+        0,
+        20,
+        0
+      ],
+      "cpu_total_ns": 4490000000,
+      "elapsed_ns": 4466024018,
+      "first_response_ns": 1552278781,
+      "frame_payload_B": [
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        1048576
+      ],
+      "frame_spans_ns": [
+        1552251521,
+        1640580986,
+        1234406004,
+        1230928216,
+        1518102940,
+        1577351180,
+        154024105
+      ],
+      "id": "sys01-e08-standby-app-v2-off-aa-06-1",
+      "issues": [],
+      "legacy_retrans_veto": true,
+      "majflt": 0,
+      "max_frame_ns": 1640580986,
+      "max_pause_ns": 1554276763,
+      "minflt": 12578,
+      "network": {
+        "nas": {
+          "missing": [],
+          "retrans_B": 293944,
+          "retrans_B_per_MiB": 5998.857142857143,
+          "retrans_B_per_payload_B": 0.005720955984933036,
+          "retrans_segments": 203,
+          "retrans_segments_per_MiB": 4.142857142857143,
+          "total_rto": 1,
+          "total_rto_recoveries": 1,
+          "total_rto_time_ms": 4
+        },
+        "pc": {
+          "missing": [],
+          "retrans_B": 0,
+          "retrans_B_per_MiB": 0.0,
+          "retrans_B_per_payload_B": 0.0,
+          "retrans_segments": 0,
+          "retrans_segments_per_MiB": 0.0,
+          "total_rto": 0,
+          "total_rto_recoveries": 0,
+          "total_rto_time_ms": 0
+        }
+      },
+      "pauses_ns": [
+        1554276763,
+        88409285,
+        1148851180,
+        83838686,
+        1436339126,
+        144091818,
+        10203940,
+        13220
+      ],
+      "peak_rss_kib": 29252,
+      "phase": "aa",
+      "post": [
+        15389626,
+        17048764
+      ],
+      "pre": [
+        4444428,
+        6191177
+      ],
+      "retained_kib": 0,
+      "scope": "stat",
+      "smb_Bps": 11504690,
+      "system_ns_per_smb_mib": 63673469,
+      "work_ns": 4466024018,
+      "worker_busy_ns": 2020000000,
+      "worker_coverage_min_ppm": 997315,
+      "worker_ns_per_smb_mib": 41224489,
+      "worker_span_ns": 4487491180
+    },
+    {
+      "arm": "A",
+      "busy_ns": 2950000000,
+      "busy_ppm": 684454,
+      "cpu_delta": [
+        92,
+        0,
+        188,
+        136,
+        0,
+        0,
+        15,
+        0
+      ],
+      "cpu_total_ns": 4310000000,
+      "elapsed_ns": 4267015624,
+      "first_response_ns": 1425932588,
+      "frame_payload_B": [
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        8388608,
+        1048576
+      ],
+      "frame_spans_ns": [
+        1425901987,
+        1329757770,
+        1361591802,
+        1462535692,
+        1308963224,
+        1358036813,
+        160411941
+      ],
+      "id": "sys01-e08-standby-app-v2-off-aa-06-2",
+      "issues": [],
+      "legacy_retrans_veto": true,
+      "majflt": 0,
+      "max_frame_ns": 1462535692,
+      "max_pause_ns": 1428066511,
+      "minflt": 12579,
+      "network": {
+        "nas": {
+          "missing": [],
+          "retrans_B": 291048,
+          "retrans_B_per_MiB": 5939.755102040816,
+          "retrans_B_per_payload_B": 0.005664591886559311,
+          "retrans_segments": 201,
+          "retrans_segments_per_MiB": 4.1020408163265305,
+          "total_rto": 0,
+          "total_rto_recoveries": 0,
+          "total_rto_time_ms": 0
+        },
+        "pc": {
+          "missing": [],
+          "retrans_B": 0,
+          "retrans_B_per_MiB": 0.0,
+          "retrans_B_per_payload_B": 0.0,
+          "retrans_segments": 0,
+          "retrans_segments_per_MiB": 0.0,
+          "total_rto": 0,
+          "total_rto_recoveries": 0,
+          "total_rto_time_ms": 0
+        }
+      },
+      "pauses_ns": [
+        1428066511,
+        2871801,
+        1364439723,
+        100592126,
+        1210328939,
+        150790557,
+        9912667,
+        13300
+      ],
+      "peak_rss_kib": 29544,
+      "phase": "aa",
+      "post": [
+        23854028,
+        25576196
+      ],
+      "pre": [
+        15258394,
+        21204749
+      ],
+      "retained_kib": 0,
+      "scope": "stat",
+      "smb_Bps": 12041255,
+      "system_ns_per_smb_mib": 60204081,
+      "work_ns": 4267015624,
+      "worker_busy_ns": 1990000000,
+      "worker_coverage_min_ppm": 999950,
+      "worker_ns_per_smb_mib": 40612244,
+      "worker_span_ns": 4307854045
+    }
+  ],
+  "schema": "sys01-app-v2",
+  "source_kind": "physical",
+  "stage_manifest_sha256": "6464f3bedf51a5dac104ac93ec69ab6ceb14baa0396daaa25b2b7ecb01a856b0",
+  "through": "aa",
+  "unstarted": [],
+  "verified_prefix_only": false
+}

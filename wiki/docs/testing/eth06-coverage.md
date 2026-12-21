@@ -8,6 +8,8 @@ La [verifica dei 38 identificativi](evidence/eth06/resume-v2/coverage.json) cons
 
 La [separazione fra prestazioni e convivenza](eth06.md#prestazioni-samba-e-convivenza-con-https) mantiene i 38 obiettivi. Il primo GET con dashboard del banco si è chiuso con ritrasmissioni. Rimangono sospese la convivenza e la promozione. Anche il primo GET del riferimento OFF ha registrato ritrasmissioni. All’arresto v1 il [riepilogo successivo](evidence/eth06/app-standby-v2/coverage.json) conta 3 obiettivi coperti, 1 negativo documentato, 18 in corso, 7 in attesa e 9 bloccati. Il [piano APP-v2](eth06.md#ritrasmissioni-e-qualifica-applicativa-app-v2) separa l’ammissibilità applicativa dal vincolo predittivo.
 
+Le [sei coppie APP-v2](eth06.md#sei-coppie-app-v2-e-risoluzione-della-cpu-del-worker) sono complete. F0.2 resta bloccato per deriva della CPU globale. Il segnale del worker va esaminato separatamente. Le tre varianti restano fuori dalla qualifica fisica.
+
 ## Domande da chiudere
 
 | Obiettivo originale | Verdetto attuale | Per decidere |

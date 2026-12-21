@@ -1,0 +1,557 @@
+{
+  "authorizes_load": false,
+  "costs": {
+    "busy": {
+      "absolute_ms": {
+        "hi": 300,
+        "lo": 40,
+        "mad": 60.0,
+        "median": 195.0,
+        "missing": 0,
+        "n": 6
+      },
+      "delta_ms": [
+        120,
+        300,
+        40,
+        -220,
+        -240,
+        -170
+      ],
+      "delta_ms_per_MiB": [
+        2.4489795918367347,
+        6.122448979591836,
+        0.8163265306122449,
+        -4.489795918367347,
+        -4.8979591836734695,
+        -3.4693877551020407
+      ],
+      "drift_ms": -690,
+      "observed_ms": {
+        "hi": 3810,
+        "lo": 2950,
+        "mad": 210.0,
+        "median": 3465.0,
+        "missing": 0,
+        "n": 12
+      },
+      "observed_ms_per_MiB": {
+        "hi": 77.75510204081633,
+        "lo": 60.204081632653065,
+        "mad": 4.285714285714285,
+        "median": 70.71428571428572,
+        "missing": 0,
+        "n": 12
+      },
+      "paired_ms": {
+        "hi": 300,
+        "lo": -240,
+        "mad": 165.0,
+        "median": -65.0,
+        "missing": 0,
+        "n": 6
+      },
+      "second_half_minus_first_ms": -165.0
+    },
+    "busy_less_worker": {
+      "absolute_ms": {
+        "hi": 330,
+        "lo": 30,
+        "mad": 70.0,
+        "median": 185.0,
+        "missing": 0,
+        "n": 6
+      },
+      "delta_ms": [
+        160,
+        280,
+        30,
+        -210,
+        -330,
+        -140
+      ],
+      "delta_ms_per_MiB": [
+        3.2653061224489797,
+        5.714285714285714,
+        0.6122448979591837,
+        -4.285714285714286,
+        -6.73469387755102,
+        -2.857142857142857
+      ],
+      "drift_ms": -710,
+      "observed_ms": {
+        "hi": 1850,
+        "lo": 960,
+        "mad": 235.0,
+        "median": 1500.0,
+        "missing": 0,
+        "n": 12
+      },
+      "observed_ms_per_MiB": {
+        "hi": 37.755102040816325,
+        "lo": 19.591836734693878,
+        "mad": 4.795918367346939,
+        "median": 30.612244897959183,
+        "missing": 0,
+        "n": 12
+      },
+      "paired_ms": {
+        "hi": 280,
+        "lo": -330,
+        "mad": 185.0,
+        "median": -55.0,
+        "missing": 0,
+        "n": 6
+      },
+      "second_half_minus_first_ms": -205.0
+    },
+    "softirq": {
+      "absolute_ms": {
+        "hi": 100,
+        "lo": 10,
+        "mad": 20.0,
+        "median": 40.0,
+        "missing": 0,
+        "n": 6
+      },
+      "delta_ms": [
+        30,
+        60,
+        -100,
+        -20,
+        10,
+        -50
+      ],
+      "delta_ms_per_MiB": [
+        0.6122448979591837,
+        1.2244897959183674,
+        -2.0408163265306123,
+        -0.40816326530612246,
+        0.20408163265306123,
+        -1.0204081632653061
+      ],
+      "drift_ms": -60,
+      "observed_ms": {
+        "hi": 240,
+        "lo": 90,
+        "mad": 20.0,
+        "median": 200.0,
+        "missing": 0,
+        "n": 12
+      },
+      "observed_ms_per_MiB": {
+        "hi": 4.8979591836734695,
+        "lo": 1.836734693877551,
+        "mad": 0.40816326530612224,
+        "median": 4.081632653061225,
+        "missing": 0,
+        "n": 12
+      },
+      "paired_ms": {
+        "hi": 60,
+        "lo": -100,
+        "mad": 40.0,
+        "median": -5.0,
+        "missing": 0,
+        "n": 6
+      },
+      "second_half_minus_first_ms": 0.0
+    },
+    "system": {
+      "absolute_ms": {
+        "hi": 320,
+        "lo": 30,
+        "mad": 70.0,
+        "median": 110.0,
+        "missing": 0,
+        "n": 6
+      },
+      "delta_ms": [
+        80,
+        140,
+        50,
+        -30,
+        -220,
+        -320
+      ],
+      "delta_ms_per_MiB": [
+        1.6326530612244898,
+        2.857142857142857,
+        1.0204081632653061,
+        -0.6122448979591837,
+        -4.489795918367347,
+        -6.530612244897959
+      ],
+      "drift_ms": -440,
+      "observed_ms": {
+        "hi": 2500,
+        "lo": 1880,
+        "mad": 110.0,
+        "median": 2330.0,
+        "missing": 0,
+        "n": 12
+      },
+      "observed_ms_per_MiB": {
+        "hi": 51.02040816326531,
+        "lo": 38.36734693877551,
+        "mad": 2.2448979591836746,
+        "median": 47.55102040816327,
+        "missing": 0,
+        "n": 12
+      },
+      "paired_ms": {
+        "hi": 140,
+        "lo": -320,
+        "mad": 100.0,
+        "median": 10.0,
+        "missing": 0,
+        "n": 6
+      },
+      "second_half_minus_first_ms": -50.0
+    },
+    "user": {
+      "absolute_ms": {
+        "hi": 200,
+        "lo": 10,
+        "mad": 70.0,
+        "median": 95.0,
+        "missing": 0,
+        "n": 6
+      },
+      "delta_ms": [
+        10,
+        100,
+        90,
+        -170,
+        -30,
+        200
+      ],
+      "delta_ms_per_MiB": [
+        0.20408163265306123,
+        2.0408163265306123,
+        1.836734693877551,
+        -3.4693877551020407,
+        -0.6122448979591837,
+        4.081632653061225
+      ],
+      "drift_ms": -190,
+      "observed_ms": {
+        "hi": 1120,
+        "lo": 720,
+        "mad": 85.0,
+        "median": 965.0,
+        "missing": 0,
+        "n": 12
+      },
+      "observed_ms_per_MiB": {
+        "hi": 22.857142857142858,
+        "lo": 14.693877551020408,
+        "mad": 1.7346938775510203,
+        "median": 19.693877551020407,
+        "missing": 0,
+        "n": 12
+      },
+      "paired_ms": {
+        "hi": 200,
+        "lo": -170,
+        "mad": 65.0,
+        "median": 50.0,
+        "missing": 0,
+        "n": 6
+      },
+      "second_half_minus_first_ms": -105.0
+    },
+    "worker": {
+      "absolute_ms": {
+        "hi": 90,
+        "lo": 10,
+        "mad": 15.0,
+        "median": 25.0,
+        "missing": 0,
+        "n": 6
+      },
+      "delta_ms": [
+        -40,
+        20,
+        10,
+        -10,
+        90,
+        -30
+      ],
+      "delta_ms_per_MiB": [
+        -0.8163265306122449,
+        0.40816326530612246,
+        0.20408163265306123,
+        -0.20408163265306123,
+        1.836734693877551,
+        -0.6122448979591837
+      ],
+      "drift_ms": 20,
+      "observed_ms": {
+        "hi": 2020,
+        "lo": 1930,
+        "mad": 15.0,
+        "median": 1970.0,
+        "missing": 0,
+        "n": 12
+      },
+      "observed_ms_per_MiB": {
+        "hi": 41.224489795918366,
+        "lo": 39.38775510204081,
+        "mad": 0.3061224489795933,
+        "median": 40.204081632653065,
+        "missing": 0,
+        "n": 12
+      },
+      "paired_ms": {
+        "hi": 90,
+        "lo": -40,
+        "mad": 25.0,
+        "median": 0.0,
+        "missing": 0,
+        "n": 6
+      },
+      "second_half_minus_first_ms": 20.0
+    },
+    "worker_system": {
+      "absolute_ms": {
+        "hi": 210,
+        "lo": 0,
+        "mad": 30.0,
+        "median": 75.0,
+        "missing": 0,
+        "n": 6
+      },
+      "delta_ms": [
+        0,
+        -30,
+        -70,
+        90,
+        80,
+        -210
+      ],
+      "delta_ms_per_MiB": [
+        0.0,
+        -0.6122448979591837,
+        -1.4285714285714286,
+        1.836734693877551,
+        1.6326530612244898,
+        -4.285714285714286
+      ],
+      "drift_ms": 80,
+      "observed_ms": {
+        "hi": 1480,
+        "lo": 1190,
+        "mad": 45.0,
+        "median": 1270.0,
+        "missing": 0,
+        "n": 12
+      },
+      "observed_ms_per_MiB": {
+        "hi": 30.20408163265306,
+        "lo": 24.285714285714285,
+        "mad": 0.9183673469387745,
+        "median": 25.918367346938776,
+        "missing": 0,
+        "n": 12
+      },
+      "paired_ms": {
+        "hi": 90,
+        "lo": -210,
+        "mad": 75.0,
+        "median": -15.0,
+        "missing": 0,
+        "n": 6
+      },
+      "second_half_minus_first_ms": 45.0
+    },
+    "worker_user": {
+      "absolute_ms": {
+        "hi": 180,
+        "lo": 10,
+        "mad": 30.0,
+        "median": 65.0,
+        "missing": 0,
+        "n": 6
+      },
+      "delta_ms": [
+        -40,
+        50,
+        80,
+        -100,
+        10,
+        180
+      ],
+      "delta_ms_per_MiB": [
+        -0.8163265306122449,
+        1.0204081632653061,
+        1.6326530612244898,
+        -2.0408163265306123,
+        0.20408163265306123,
+        3.673469387755102
+      ],
+      "drift_ms": -60,
+      "observed_ms": {
+        "hi": 780,
+        "lo": 540,
+        "mad": 40.0,
+        "median": 680.0,
+        "missing": 0,
+        "n": 12
+      },
+      "observed_ms_per_MiB": {
+        "hi": 15.918367346938776,
+        "lo": 11.020408163265307,
+        "mad": 0.8163265306122458,
+        "median": 13.877551020408163,
+        "missing": 0,
+        "n": 12
+      },
+      "paired_ms": {
+        "hi": 180,
+        "lo": -100,
+        "mad": 60.0,
+        "median": 30.0,
+        "missing": 0,
+        "n": 6
+      },
+      "second_half_minus_first_ms": -40.0
+    }
+  },
+  "coverage_ppm": {
+    "hi": 999950,
+    "lo": 996159,
+    "mad": 482.0,
+    "median": 997398.5,
+    "missing": 0,
+    "n": 12
+  },
+  "fit_allowed": false,
+  "ordered_placements": {
+    "busy": [
+      {
+        "all_positive": 36,
+        "both_orders_and_positive": 0,
+        "effect_ns": 0,
+        "placements": 360,
+        "weakest_order_median_ns": {
+          "hi": 210000000.0,
+          "lo": -230000000.0,
+          "mad": 102500000.0,
+          "median": -62500000.0,
+          "missing": 0,
+          "n": 360
+        }
+      },
+      {
+        "all_positive": 48,
+        "both_orders_and_positive": 8,
+        "effect_ns": 100000000,
+        "placements": 360,
+        "weakest_order_median_ns": {
+          "hi": 310000000.0,
+          "lo": -130000000.0,
+          "mad": 102500000.0,
+          "median": 37500000.0,
+          "missing": 0,
+          "n": 360
+        }
+      },
+      {
+        "all_positive": 48,
+        "both_orders_and_positive": 12,
+        "effect_ns": 105065447,
+        "placements": 360,
+        "weakest_order_median_ns": {
+          "hi": 315065447.0,
+          "lo": -124934553.0,
+          "mad": 102500000.0,
+          "median": 42565447.0,
+          "missing": 0,
+          "n": 360
+        }
+      },
+      {
+        "all_positive": 48,
+        "both_orders_and_positive": 12,
+        "effect_ns": 110000000,
+        "placements": 360,
+        "weakest_order_median_ns": {
+          "hi": 320000000.0,
+          "lo": -120000000.0,
+          "mad": 102500000.0,
+          "median": 47500000.0,
+          "missing": 0,
+          "n": 360
+        }
+      }
+    ],
+    "worker": [
+      {
+        "all_positive": 36,
+        "both_orders_and_positive": 0,
+        "effect_ns": 0,
+        "placements": 360,
+        "weakest_order_median_ns": {
+          "hi": 35000000.0,
+          "lo": -55000000.0,
+          "mad": 17500000.0,
+          "median": -12500000.0,
+          "missing": 0,
+          "n": 360
+        }
+      },
+      {
+        "all_positive": 360,
+        "both_orders_and_positive": 108,
+        "effect_ns": 100000000,
+        "placements": 360,
+        "weakest_order_median_ns": {
+          "hi": 135000000.0,
+          "lo": 45000000.0,
+          "mad": 17500000.0,
+          "median": 87500000.0,
+          "missing": 0,
+          "n": 360
+        }
+      },
+      {
+        "all_positive": 360,
+        "both_orders_and_positive": 156,
+        "effect_ns": 105065447,
+        "placements": 360,
+        "weakest_order_median_ns": {
+          "hi": 140065447.0,
+          "lo": 50065447.0,
+          "mad": 17500000.0,
+          "median": 92565447.0,
+          "missing": 0,
+          "n": 360
+        }
+      },
+      {
+        "all_positive": 360,
+        "both_orders_and_positive": 156,
+        "effect_ns": 110000000,
+        "placements": 360,
+        "weakest_order_median_ns": {
+          "hi": 145000000.0,
+          "lo": 55000000.0,
+          "mad": 17500000.0,
+          "median": 97500000.0,
+          "missing": 0,
+          "n": 360
+        }
+      }
+    ]
+  },
+  "original_decision": "suspended",
+  "throughput_MiB_s": {
+    "hi": 11.48343580567119,
+    "lo": 10.069751355081404,
+    "mad": 0.20828437575192194,
+    "median": 10.855665540497238,
+    "missing": 0,
+    "n": 12
+  }
+}

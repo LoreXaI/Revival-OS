@@ -453,6 +453,43 @@ In ciascuno dei 28 flussi il totale in byte ritrasmessi coincide con 1.448 volte
 
 Il [registro delle 38 voci](evidence/eth06/app-standby-v2/coverage.json) conserva lo stato all'arresto v1. [Manifesto e riproduzione](evidence/eth06/app-standby-v2/manifest.json) · [Impronte](evidence/eth06/app-standby-v2/SHA256SUMS.txt).
 
+#### Sei coppie APP-v2 e risoluzione della CPU del worker
+
+**Dodici GET validi, riferimento sistemico sospeso.** S1 ordinaria su H3 con i dischi in standby, nessuna richiesta aggiuntiva alla dashboard. I dodici GET da 49 MiB sono integri. Sono stati verificati i 492 file dei dodici inventari e la catena delle ammissioni. La [riduzione APP-v2](evidence/eth06/worker-aa-v1/reduced.json) conserva tutti i casi. Le otto metriche appaiate restano entro i rispettivi tetti. Solo la deriva della CPU globale fra primo e ultimo GET supera il margine. Nessuna prova fisica di direct, socket o combinazione.
+
+| Coppia | Worker 1 / 2 (ms) | Δ utente (ms) | Δ sistema (ms) | Δ worker (ms) | Δ worker (ms/MiB) | Δ CPU globale (ms) |
+|---|---:|---:|---:|---:|---:|---:|
+| 01 | 1970 / 1930 | −40 | 0 | −40 | −0,816 | +120 |
+| 02 | 1940 / 1960 | +50 | −30 | +20 | +0,408 | +300 |
+| 03 | 1970 / 1980 | +80 | −70 | +10 | +0,204 | +40 |
+| 04 | 1980 / 1970 | −100 | +90 | −10 | −0,204 | −220 |
+| 05 | 1930 / 2020 | +10 | +80 | +90 | +1,837 | −240 |
+| 06 | 2020 / 1990 | +180 | −210 | −30 | −0,612 | −170 |
+
+Ogni scarto è la seconda osservazione meno la prima. I [contatori per trasferimento](evidence/eth06/worker-aa-v1/components.json) mostrano anche compensazioni fra tempo utente e sistema. La MAD è la mediana delle distanze assolute dalla mediana, senza fattori di scala.
+
+| Misura worker | Mediana | MAD | Estremi | Ultimo meno primo |
+|---|---:|---:|---:|---:|
+| GET (ms) | 1970 | 15 | 1930…2020 | +20 |
+| GET (ms/MiB) | 40,204 | 0,306 | 39,388…41,224 | +0,408 |
+| Scarti appaiati (ms) | 0 | 25 | −40…+90 | — |
+| Scarti appaiati (ms/MiB) | 0 | 0,510 | −0,816…+1,837 | — |
+
+La mediana della seconda metà cresce di 20 ms per il worker e cala di 165 ms per la CPU globale. La copertura conservativa minima del worker è 99,6159%. I tempi CPU sono campionati a 10 ms. La durata del GET e gli intervalli dei contatori hanno estremi distinti. Nel totale i sei scarti CPU hanno mediana −65 ms e MAD 165 ms. Il massimo modulo di 300 ms resta sotto il tetto di 346,5 ms. Fra primo e ultimo GET il totale passa da 3640 a 2950 ms, con −190 ms in utente, −440 ms in sistema e −60 ms in softirq. Il totale meno il worker passa da 1670 a 960 ms. Questa differenza non identifica un processo responsabile.
+
+La mediana di throughput è **10,856 MiB/s**, MAD 0,208 e intervallo 10,070…11,483. Sono presenti 1837 segmenti ritrasmessi dal NAS, 2.659.976 byte, con mediana di 2,745 segmenti/MiB. Un solo GET, 06-1, ha un RTO NAS e 4 ms di recupero contabilizzato. L'ultimo GET, che determina la deriva, è 06-2. Nel verso opposto compaiono due ritrasmissioni da 169 byte, in 03-2 e 05-2. Il PC conta 11.438 arrivi fuori ordine. Nessun recupero viene sottratto dai tempi.
+
+**Quanto segnale rimane per direct?** L'ipotesi trasferita da MEM-02 vale 105,065447 ms per 49 MiB, cioè 2,144 ms/MiB. Equivale a 4,20 MAD degli scarti del worker, 15,065 ms oltre il massimo osservato, ma soltanto 5,065 ms oltre il pavimento di 100 ms. La soglia corrisponde a 2,041 ms/MiB. Il primo scarto individuale rappresentabile strettamente superiore è 110 ms. Il beneficio ipotizzato riguarda la CPU TX. Attribuirlo per intero al worker è un'ipotesi di sensibilità.
+
+Nella [verifica di sensibilità](evidence/eth06/worker-aa-v1/worker.json) si assegnano quattro dei sei scarti distinti, senza rimpiazzo, alle quattro posizioni del confronto stock/direct. A un risparmio ipotetico costante si sottrae lo scarto se stock precede direct, lo si aggiunge a ordine inverso. Si richiedono quattro segni positivi ed entrambe le mediane per ordine strettamente sopra il rispettivo margine. Su 360 disposizioni, a 105,065447 ms si ottengono 156 superamenti per il worker e 12 per la CPU globale. Per il worker si passa da 108 a 100 ms a 156 a 110 ms. I riordini condividono dati e ignorano la distanza temporale fra i bracci. Non sono probabilità di successo, intervalli di confidenza o misure delle patch.
+
+**Proposta prospettica a due livelli.** Il verdetto APP-v2 rimane sospeso. Nessuna estensione retroattiva e nessuna nuova A/A in questo passaggio.
+
+1. Per l'efficienza locale proporre CPU totale del worker per MiB utile nel confronto appaiato. Mantenere 100 ms per GET, copertura e controllo degli estremi. Verificare percorso effettivamente esercitato, copie, chiamate AF_ALG, fallback, digest e memoria. Usare le due direzioni d'ordine e controlli stock contemporanei, inclusa la coppia finale. Un vantaggio dipendente da una sola posizione o entro la risoluzione rimane inconclusivo. Un conteggio di copie eliminate può essere confermato anche senza un guadagno CPU risolvibile.
+2. Per il beneficio sistemico mantenere CPU globale, throughput, prima risposta, pause, stabilità TCP, consumo di memoria e convivenza. Una regressione blocca la promozione. Una deriva eccessiva rende il giudizio sistemico inconclusivo anche se l'efficienza locale è documentata. I risultati locali non sostituiscono la qualifica ON.
+
+[Manifesto e verifica riproducibile](evidence/eth06/worker-aa-v1/manifest.json) · [Impronte](evidence/eth06/worker-aa-v1/SHA256SUMS.txt).
+
 **Ordine delle modifiche SYS-01.** La [selezione su nove avvii di QK-01](evidence/eth06/resume-v2/selection.json) privilegia il web autonomo. A parità di cicli, la variante riduce da 36 a 30 le creazioni per controllo LAN/TLS. La stima su 300 s è di 648, 660 e 648 creazioni evitate nelle tre fasi. La [doppia composizione offline](evidence/eth06/resume-v2/web-image.json) conserva i nove file storage e cambia soltanto la libreria web. Il ritorno usa l'immagine originale verificata. La prova non misura risparmio CPU sul NAS. I sensori restano separati e subordinati a continuità del PIC, freschezza dei dati e ripiego sicuro.
 
 La [prova di recupero in QEMU ARM926](evidence/eth06/resume-v2/web-rescue.json) ha eseguito i due percorsi e08 → web → e08 e web → e08 → web su supporti virtuali distinti. Sei avvii di soccorso senza rete, quattro riletture di p1, contenuto di p2 e GPT invariati, digest integrale del disco ripristinato in entrambi i versi. Due chiavi errate e quattro tentativi con p2 montata sono stati respinti. SWUpdate prepara su una copia separata. Il soccorso riceve il pacchetto già predisposto sul disco di prova. Rimangono da verificare la continuità sullo stesso supporto e l'avvio dei servizi della variante.
