@@ -1,0 +1,39 @@
+{
+  "attachments": {
+    "limits.json": "e8da201fb8df6cac76d348ec2c0bc7b77edb7a92c50a904a52b768793f7fa69a",
+    "sessions.json": "6171ae74167607ad81f04b4fa69d8297b7bf6d078b9e60ae5d1647af1f77d2b5"
+  },
+  "base_commit": "27e7f6b46967ccb90b4f5b670342d85543157104",
+  "reproduce": [
+    "Check the attached SHA256SUMS.txt in the evidence directory.",
+    "For the private raw archive only, run the sealed verifier from each qualification lot. The independent reductions are combined here without guest/SSH identities, absolute clock origins, keys, or network endpoints.",
+    "Compare historical observed ten-GET active time in limits.json to the unmodified PC deadlines. No ten-GET run was started in this series."
+  ],
+  "scope": "Stock Samba on isolated QEMU ARM926. Real SSH, loopback forwards, two C guards operating on synthetic health/IRQ inputs, independently verified cleanup. No NAS, hardware provider evidence, calibration, or promotion.",
+  "sources": {
+    "five_seal": "f1d98e46775f385075ffd77542869cb4027febe1880969c68272ca5001e9223c",
+    "reduced": {
+      "five": {
+        "raw_manifest_sha256": "67288fb499fbdc2be5aa989898236f4a09e5a8e46b5fb059ecb43b0f8786573e",
+        "sha256": "d846172ef657635af04596ba9f4217e7c0e6c95073377ddb85290cd84862e105"
+      },
+      "loss": {
+        "raw_manifest_sha256": "e498a518a9d62376bceed86cf046bcb2f175b3e6f3c8c4086ecb8ec3258b2791",
+        "sha256": "212ac2eefe6a6c8d5747afc341b5efe366ac3a043757c96744aeaa6b491a86ad"
+      },
+      "one": {
+        "raw_manifest_sha256": "20f837938824a931e72f597ba121358bb6205bd7cd8cf2e53628b4594b6a6531",
+        "sha256": "84d40fc4338e406ec1d0043de205d21cdef896f3ec015631c8a11aa0f323a69b"
+      }
+    },
+    "single_and_loss_seal": "853fb8616311eb6f9ed1c33bf3331c75f0ca985fe657336e08eba2f7d654fbff",
+    "sources_five": "b1a6ab4e0c57f716de2cc5d77da3cf9abadf8b5aee0e126e043dbba1c18349b0",
+    "sources_single": "87678cd502f67df00010da2d67798edd46c6ff34a74767e05d0248327631402a",
+    "worker_sensitivity": {
+      "path": "wiki/docs/testing/evidence/eth06/worker-order-v1/design.json",
+      "sha256": "49fcf162c4ee44590bae266a2dbc28eac4ae814a6b60a30898ddbbd3c13cb3e9"
+    }
+  },
+  "topic": "eth06",
+  "version": "smb-owned-ssh-v1"
+}

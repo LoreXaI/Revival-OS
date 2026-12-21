@@ -1,0 +1,37 @@
+{
+  "app_absolute_s": 65,
+  "app_idle_s": 8,
+  "app_single_get_s": 15,
+  "control_host_s": 35,
+  "evidence_10_gets": "Observed active time already exceeded all three PC bounds. Neither observed gaps nor hardware transfer are treated as immutable.",
+  "fit_allowed": false,
+  "guard_from_origin_s": 45,
+  "listener_s": 172,
+  "physical_authorized": false,
+  "reader_s": 120,
+  "reference_receipts": {
+    "run-a-05": {
+      "active_ns": 24078022608,
+      "count": 5,
+      "elapsed_ns": 32622674500,
+      "gap_ns": 8544651892,
+      "source_sha256": "7cd99976c0ef9719b44229b2d031d6bd03f8c92fef21a18341b3d8d46267e707"
+    },
+    "run-a-10": {
+      "active_ns": 48061161643,
+      "count": 10,
+      "elapsed_ns": 67570835261,
+      "gap_ns": 19509673618,
+      "source_sha256": "f8b567e0cde33dbfd04a72bd8be084c076f4908b3391ec4909ca73b2e4cb33ba"
+    },
+    "run-b-10": {
+      "active_ns": 78861642202,
+      "count": 10,
+      "elapsed_ns": 97968124370,
+      "gap_ns": 19106482168,
+      "source_sha256": "665c6557505b941c1781fabf35113694a9a47f9cfdc4b420fcc4bf9d11aca999"
+    }
+  },
+  "scope": "guest-only, no H3 calibration",
+  "worker_from_guard_origin_s": 40
+}

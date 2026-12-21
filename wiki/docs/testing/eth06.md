@@ -567,9 +567,24 @@ Le verifiche di custodia e dei GET sono inizialmente separate. Per il confronto 
 
 Un nuovo guest ARM926 collega il client stock al custode su un canale TCP isolato. Con cinque GET cifrati da 49 MiB, ciascuna conferma richiede le sette consegne, la chiusura del file e la verifica del digest. Il custode riceve 46 messaggi, compresa la fine esplicita. Una seconda sessione interrompe il canale dopo gli 8 MiB iniziali del GET 2. Il custode riceve 11 messaggi, rileva EOF e conserva una sola conferma. Gli 8 MiB parziali restano esclusi.
 
-Su entrambe le sessioni la console indipendente conferma che il proprietario ha fermato Samba, chiuso le porte e rimosso processi, credenziali e file temporanei. Il custode sorveglia un gruppo sentinella distinto. La CPU del solo custode nel caso completo è 22,60 ms emulati su 34,467 s di attività. La perdita del canale TCP in questa prova è distinta dalla perdita SSH con eventi sintetici. Restano da verificare insieme trasporto SSH, campionatore, guardie e rientro indipendente prima di passare a H3.
+Su entrambe le sessioni la console indipendente conferma che il proprietario ha fermato Samba, chiuso le porte e rimosso processi, credenziali e file temporanei. Il custode sorveglia un gruppo sentinella distinto. La CPU del solo custode nel caso completo è 22,60 ms emulati su 34,467 s di attività. La perdita del canale TCP in questa prova è distinta dalla perdita SSH con eventi sintetici e dalla prova SSH integrata descritta di seguito.
 
 [Sequenze e rientro](evidence/eth06/smb-custody-v1/events.json) · [Manifesto e replay](evidence/eth06/smb-custody-v1/manifest.json) · [Impronte](evidence/eth06/smb-custody-v1/SHA256SUMS.txt)
+
+##### Custodia SSH e campionamento persistente con Samba
+
+Tre prove ARM926 hanno collegato Samba stock, un proprietario autonomo del listener, un campionatore persistente del worker e le due guardie C su health e IRQ. SSH e SMB restano nel guest isolato con inoltri locali. Le guardie leggono una fixture sintetica. La console indipendente verifica il rilascio del listener, dei processi e dei file temporanei.
+
+| Prova | GET confermati | Eventi di controllo | Campioni health / IRQ | Chiusura |
+|---|---:|---:|---:|---|
+| Un GET | 1 | 10 | 5 / 17 | Post per ruolo e rientro |
+| Perdita SSH durante il primo GET | 0 | 2 | 3 / 9 | Guardie interrotte e rientro |
+| Cinque GET | 5 | 46 | 10 / 37 | Post per ruolo e rientro |
+
+Nel caso interrotto, il custode aveva ricevuto un progresso da 8 MiB e il client aveva osservato 16 MiB. Il file è rimasto privo di conferma finale. Il listener rileva EOF e rientra entro la propria lease assoluta. La prova da cinque GET ha verificato 245 MiB e 35 READ sullo stesso worker e socket. I sei campioni del worker sono stati raccolti con lo stesso processo osservatore. Il controllo si è chiuso con **2,631 s di margine** sul limite di 35 s. I timer sono rimasti invariati. [Esiti verificati](evidence/eth06/smb-owned-ssh-v1/sessions.json).
+
+La serie si ferma a cinque GET. In QEMU il riferimento stock da dieci richiedeva 48,061 s di soli GET attivi, oltre le scadenze di 35/40/45 s del raccordo. Cinque GET sono la prima dose candidata per una qualifica separata di H3. Anche quella dose supera i limiti storici di 25/30 s. Restano la prova del profilo standby effettivo, della strumentazione e del provider hardware su stock e direct. L’esito APP-v2 rimane sospeso. [Limiti e fonti](evidence/eth06/smb-owned-ssh-v1/limits.json) · [Manifesto](evidence/eth06/smb-owned-ssh-v1/manifest.json) · [Impronte](evidence/eth06/smb-owned-ssh-v1/SHA256SUMS.txt).
+
 
 **Ordine delle modifiche SYS-01.** La [selezione su nove avvii di QK-01](evidence/eth06/resume-v2/selection.json) privilegia il web autonomo. A parità di cicli, la variante riduce da 36 a 30 le creazioni per controllo LAN/TLS. La stima su 300 s è di 648, 660 e 648 creazioni evitate nelle tre fasi. La [doppia composizione offline](evidence/eth06/resume-v2/web-image.json) conserva i nove file storage e cambia soltanto la libreria web. Il ritorno usa l'immagine originale verificata. La prova non misura risparmio CPU sul NAS. I sensori restano separati e subordinati a continuità del PIC, freschezza dei dati e ripiego sicuro.
 

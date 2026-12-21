@@ -1,0 +1,304 @@
+{
+  "schema": "eth06-smb-owned-ssh-v1",
+  "sessions": {
+    "five": {
+      "application": {
+        "active_ns": [
+          4292873994,
+          4277466116,
+          4319559799,
+          4353572935,
+          4292634177
+        ],
+        "confirmed_B": 256901120,
+        "confirmed_gets": 5,
+        "digest_verified": true,
+        "elapsed_ns": 21840291399,
+        "frames": 46,
+        "gap_ns": [
+          77209452,
+          76399104,
+          76002548,
+          74573274
+        ],
+        "pre_first_ns": 6710175445,
+        "proof_duration_ns": [
+          4860138945,
+          4781812925
+        ],
+        "sum_active_ns": 21536107021,
+        "sum_gap_ns": 304184378,
+        "tail_to_eof_ns": 4895155617,
+        "trace_sha256": "e399459853071557d367c599c8899646419634c69fb6fde8b51220e1c5851b14",
+        "worker_points": 6,
+        "worker_ticks": {
+          "first": [
+            252,
+            158
+          ],
+          "order": [
+            "user",
+            "system"
+          ],
+          "scope": "brackets_including_gaps",
+          "sections": [
+            [
+              252,
+              158
+            ],
+            [
+              249,
+              158
+            ],
+            [
+              258,
+              153
+            ],
+            [
+              257,
+              153
+            ],
+            [
+              256,
+              152
+            ]
+          ],
+          "steady": [
+            1020,
+            616
+          ],
+          "total": [
+            1272,
+            774
+          ],
+          "unit": "ticks"
+        }
+      },
+      "authorizes_load": false,
+      "fit_allowed": false,
+      "guards": {
+        "health": {
+          "post_observed": true,
+          "reply_after_ns": 2717049415,
+          "samples": 10,
+          "send_after_ns": 2666951015
+        },
+        "irq": {
+          "post_observed": true,
+          "reply_after_ns": 712942869,
+          "samples": 37,
+          "send_after_ns": 662848009
+        }
+      },
+      "manifest_sha256": "67288fb499fbdc2be5aa989898236f4a09e5a8e46b5fb059ecb43b0f8786573e",
+      "margins": {
+        "client_ns": 6585748737,
+        "control_eof_ns": 2630817615,
+        "supervisor_ns": 8787085843
+      },
+      "owner": {
+        "control": "complete",
+        "guard_results": {
+          "health": {
+            "escalation": 0,
+            "rc": 0,
+            "reason": 0
+          },
+          "irq": {
+            "escalation": 0,
+            "rc": 0,
+            "reason": 0
+          }
+        },
+        "listener": "complete"
+      },
+      "physical": false,
+      "provider": null,
+      "receipt_sha256": "8bf35f7071ae0cd93322c900a243203f3f8603a81b1da1014da1f9bd87c9b619",
+      "schema": "sys01-cumulative-review-v1",
+      "scope": "guest-only",
+      "source_count": 12,
+      "tcp_info": null,
+      "timing_eligible": false,
+      "verified": true
+    },
+    "loss": {
+      "application": {
+        "confirmed_B": 0,
+        "confirmed_gets": 0,
+        "delivered_seen_B": 16777216,
+        "digest_verified": false,
+        "frame_sha256": "53821fc6f9b06c65f1d9433e3db75cc99c3bbcf3b654384551fa73da31c03434",
+        "frames": 2,
+        "progress_sent_B": 8388608,
+        "torn_bytes": 0,
+        "trace_end_seen": false,
+        "trace_sha256": "305b5485121a9b643c67c21d45f547a4207e069144c2d6602e164bb02c7ccb6a",
+        "worker_points": 1,
+        "worker_ticks": null
+      },
+      "application_complete": false,
+      "authorizes_load": false,
+      "case": "loss",
+      "custody": {
+        "control_rc": -9,
+        "host_guard_span_ns": 8494955040,
+        "listener_active_ns": 10784008000,
+        "listener_lease_ns": 172000000000,
+        "listener_rc": 1,
+        "listener_reap_ns": 479326000,
+        "role_start_offsets_ns": {
+          "health": 0,
+          "irq": 380214
+        },
+        "ssh_reader_rc": {
+          "health": 255,
+          "irq": 255
+        }
+      },
+      "fit_allowed": false,
+      "guards": {
+        "health": {
+          "post_observed": null,
+          "samples": 3
+        },
+        "irq": {
+          "post_observed": null,
+          "samples": 9
+        }
+      },
+      "guest_recovery_verified": true,
+      "manifest_sha256": "e498a518a9d62376bceed86cf046bcb2f175b3e6f3c8c4086ecb8ec3258b2791",
+      "missing_reason": {
+        "provider": "no hardware evidence in guest",
+        "tcp_info": "no mirrored socket counters across forwarding"
+      },
+      "owner": {
+        "control": "channel_eof",
+        "guard_results": {
+          "health": {
+            "escalation": 0,
+            "rc": 0,
+            "reason": 0
+          },
+          "irq": {
+            "escalation": 0,
+            "rc": 0,
+            "reason": 0
+          }
+        },
+        "listener": "channel_eof"
+      },
+      "physical": false,
+      "provider": null,
+      "receipt_sha256": "778cafddf3be7070f14548ebbd528fc0730c62d4d0221575b00bc6c0ed878271",
+      "schema": "sys01-owned-review-v1",
+      "scope": "guest-only",
+      "source_count": 7,
+      "source_sha256": "87678cd502f67df00010da2d67798edd46c6ff34a74767e05d0248327631402a",
+      "tcp_info": null,
+      "timing_eligible": false,
+      "verified": true
+    },
+    "one": {
+      "application": {
+        "confirmed_B": 51380224,
+        "confirmed_gets": 1,
+        "delivered_seen_B": 51380224,
+        "digest_verified": true,
+        "frame_sha256": "c39b210a3f7d4abe1d8ad68a76c1420252f59219bc0cf5682b22c81be8a88cc6",
+        "frames": 10,
+        "progress_sent_B": 51380224,
+        "torn_bytes": 0,
+        "trace_end_seen": true,
+        "trace_sha256": "8e2497e78d9fd86b10e3396b9f4ab8a437b6d1f539dfc353ddda2571d5edcc37",
+        "worker_points": 2,
+        "worker_ticks": {
+          "first": [
+            254,
+            157
+          ],
+          "order": [
+            "user",
+            "system"
+          ],
+          "scope": "brackets_including_gaps",
+          "sections": [
+            [
+              254,
+              157
+            ]
+          ],
+          "steady": null,
+          "total": [
+            254,
+            157
+          ],
+          "unit": "ticks"
+        }
+      },
+      "application_complete": true,
+      "authorizes_load": false,
+      "case": "positive",
+      "custody": {
+        "control_rc": 0,
+        "host_guard_span_ns": 16175082107,
+        "listener_active_ns": 18448916000,
+        "listener_lease_ns": 172000000000,
+        "listener_rc": 0,
+        "listener_reap_ns": 154322000,
+        "role_start_offsets_ns": {
+          "health": 0,
+          "irq": 370364
+        },
+        "ssh_reader_rc": {
+          "health": 0,
+          "irq": 0
+        }
+      },
+      "fit_allowed": false,
+      "guards": {
+        "health": {
+          "post_observed": true,
+          "samples": 5
+        },
+        "irq": {
+          "post_observed": true,
+          "samples": 17
+        }
+      },
+      "guest_recovery_verified": true,
+      "manifest_sha256": "20f837938824a931e72f597ba121358bb6205bd7cd8cf2e53628b4594b6a6531",
+      "missing_reason": {
+        "provider": "no hardware evidence in guest",
+        "tcp_info": "no mirrored socket counters across forwarding"
+      },
+      "owner": {
+        "control": "complete",
+        "guard_results": {
+          "health": {
+            "escalation": 0,
+            "rc": 0,
+            "reason": 0
+          },
+          "irq": {
+            "escalation": 0,
+            "rc": 0,
+            "reason": 0
+          }
+        },
+        "listener": "complete"
+      },
+      "physical": false,
+      "provider": null,
+      "receipt_sha256": "571218446a0bec08e7fb7c2863dc1433643555d617a0a93e76b5346b03841210",
+      "schema": "sys01-owned-review-v1",
+      "scope": "guest-only",
+      "source_count": 8,
+      "source_sha256": "87678cd502f67df00010da2d67798edd46c6ff34a74767e05d0248327631402a",
+      "tcp_info": null,
+      "timing_eligible": false,
+      "verified": true
+    }
+  }
+}
