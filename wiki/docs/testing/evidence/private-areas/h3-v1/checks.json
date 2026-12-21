@@ -1,0 +1,89 @@
+{
+  "anchor_immutable": true,
+  "final": {
+    "area_off": true,
+    "fixture_persisted": true,
+    "group_empty": true,
+    "linux_users_locked": 2,
+    "nfs": "read-write",
+    "raid": "healthy idle",
+    "samba": "read-write S1",
+    "smb_logins_revoked": 2,
+    "torrent": "managed running"
+  },
+  "fit_allowed": false,
+  "installation": {
+    "etc_group_projected_read_only": true,
+    "ext4_errors": 0,
+    "healthy": true,
+    "installed": true,
+    "live_unprojected_payload_files": 10,
+    "minimum_p2_kib": 163663,
+    "nss_base_and_managed_suffix_exact": true,
+    "p2_free_kib": 176384,
+    "payload_files": 11,
+    "physical_rollback_executed": false,
+    "primary_gid_457_unused": true,
+    "private_catalog_absent": true,
+    "raid": "[UU] idle",
+    "reserved_group_empty": true,
+    "stack": "S1",
+    "system_partition_exact": true,
+    "verified": true
+  },
+  "interruptions": [
+    "Installation 01 dry only, 02 stopped before staging in standby, 03 installed. Initial raw-to-live file check halted on projected group. Read-only recovery verified both parts of the projection.",
+    "Functional 01 dry only. Functional 02 stopped during service pause with rc 25. Service modes restored. No new objects."
+  ],
+  "limits": "NFS and rTorrent restoration observed; file authorization exercised via SMB.",
+  "matrix": {
+    "checks": [
+      "no primary grant for either identity",
+      "initial nonmember denied",
+      "authorized read and write integrity",
+      "read-only write denied",
+      "old tree revoked",
+      "fresh A tree denied",
+      "B reads matching bytes",
+      "B write denied",
+      "final digest equal"
+    ],
+    "protection": "SMB3 session encryption required"
+  },
+  "sample": {
+    "bytes": 65536,
+    "group_inheritance": true,
+    "mode": "0660",
+    "owner_native": true,
+    "sha256": "dd6767fb134855f66ce19c7cce68efed29bf9c0e67879699bf0028a00ba381ca"
+  },
+  "scope": "TS-419P+ H3 S1, existing RAID1 ext4, functional only",
+  "service_modes_restored": true,
+  "status": "functional_pass",
+  "teardown": [
+    [
+      "off",
+      true
+    ],
+    [
+      "revoke-0",
+      true
+    ],
+    [
+      "revoke-1",
+      true
+    ],
+    [
+      "lock-0",
+      true
+    ],
+    [
+      "lock-1",
+      true
+    ],
+    [
+      "empty-group",
+      true
+    ]
+  ]
+}

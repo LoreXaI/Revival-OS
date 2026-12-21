@@ -19,6 +19,7 @@
 
 #include "mountinfo.h"
 #include "../../buildroot/full-system/apps/app-work.h"
+#include "../../buildroot/full-system/apps/app-identity.h"
 
 #if __has_include(<linux/openat2.h>)
 #include <linux/openat2.h>
@@ -297,11 +298,7 @@ int main(int argc, char **argv)
     }
 
     /* FD 8 holds the lifecycle lock until the last engine child exits. */
-    if (syscall(SYS_close_range, 3U, 7U, 0U) || syscall(SYS_close_range, 9U, ~0U, 0U) ||
-        chroot(JAIL) || chdir("/") || setgroups(0, NULL) ||
-        setresgid(SERVICE_ID, SERVICE_ID, SERVICE_ID) ||
-        setresuid(SERVICE_ID, SERVICE_ID, SERVICE_ID) ||
-        prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0))
+    if (app_enter_service(JAIL, SERVICE_ID, SERVICE_ID, "/run/revival-media.service.lock"))
         fail("media service user");
     for (int i = 0; i < argc - 2; ++i)
         if (access(locations[i] + sizeof(JAIL) - 1, R_OK | X_OK))

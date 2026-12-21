@@ -2,6 +2,8 @@
 
 **Candidata 1.91 · Concessioni Samba per account.** La pagina Utenti e gruppi distingue la concessione della condivisione principale dalla regola individuale salvata. La correzione è stata verificata sul TS-419P+. [Risultati, procedura e limiti](testing/accounts.md).
 
+**Aree private SMB sul RAID1 esistente.** La candidata include la gestione per gruppi Linux, da attivare esplicitamente. Sul TS-419P+ sono state verificate scrittura cifrata, sola lettura e revoca a sessione aperta. [Prove, limiti e ritorno](testing/private-areas.md).
+
 **Base candidata 1.91 r5.** Per il profilo di avvio, il ritorno a S0 e la qualifica sul TS-419P+ consulta [Samba S1](testing/samba-s1.md). Per la documentazione consolidata consulta la [wiki ufficiale su main](https://github.com/LoreXaI/Revival-OS/blob/main/wiki/docs/index.md).
 
 Revival OS è un sistema operativo Linux per riportare in servizio il NAS QNAP TS-419P+. Il rilascio sorgente **1.90** usa il profilo TS-419P+ basato su Linux 6.12.119 e Buildroot 2025.02.20 per Kirkwood ARMv5. [Note del rilascio 1.90](https://github.com/LoreXaI/Revival-OS/blob/main/docs/releases/v1.90.md)

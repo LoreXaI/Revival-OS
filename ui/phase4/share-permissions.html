@@ -35,6 +35,30 @@
         <tbody id="share-permissions-shares" role="rowgroup"></tbody>
       </table>
     </div>
+    <section id="share-permissions-private" aria-labelledby="share-permissions-private-heading" hidden>
+      <div class="share-permissions-section-heading">
+        <h2 id="share-permissions-private-heading">Aree private SMB</h2>
+      </div>
+      <p>Puoi assegnare fino a sei aree, una per gruppo Linux. Per accedere al contenuto servono
+        l’appartenenza al gruppo e un account Linux collegato a Samba. Il proprietario non ha accesso automatico.
+        Usa direttamente il nome SMB indicato, con cifratura SMB3 obbligatoria.</p>
+      <p>Le aree usano lo stesso volume dati (md0). NFS mantiene la propria configurazione.
+        Il nome della cartella radice può essere visibile anche via NFS. Resta riservato il contenuto.</p>
+      <p id="share-permissions-private-state"></p>
+      <ul id="share-permissions-private-list"></ul>
+      <form id="share-permissions-private-form">
+        <div class="share-permissions-pair">
+          <label for="share-permissions-private-group">Gruppo</label>
+          <select id="share-permissions-private-group" required disabled></select>
+          <label for="share-permissions-private-mode">Accesso</label>
+          <select id="share-permissions-private-mode" required disabled></select>
+        </div>
+        <p id="share-permissions-private-help" class="field-hint">La modifica può riavviare Samba.
+          La revoca conserva i dati e l’area resta assegnata al gruppo.</p>
+        <button id="share-permissions-private-save" type="submit" class="button" aria-describedby="share-permissions-private-help" disabled>Salva area</button>
+      </form>
+      <p id="share-permissions-private-status" class="action-message" role="status"></p>
+    </section>
     <div class="share-permissions-section-heading">
       <h2>Pubblicazioni SMB e NFS</h2>
     </div>

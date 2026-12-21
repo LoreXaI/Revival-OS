@@ -46,12 +46,25 @@ int main(int argc, char **argv) {
 """
         subprocess.run([args.cc, "-x", "c", "-", "-o", probe], input=source, text=True, check=True)
         files.append((probe, "/usr/sbin/revival-test-mount-namespace"))
+    if getattr(args, "private_areas", False) and not args.separate_test_volume:
+        # Only thermal readiness is synthetic. Preserve the real storage
+        # coordinator, member count, mount, mode, owner and service locks.
+        thermal = work / "fixture-thermal"
+        thermal.write_text('#!/bin/sh\n[ "$1" = ready ]\n')
+        files.append((thermal, "/usr/sbin/revival-thermal"))
+        assert (args.overlay / "usr/sbin/test-private-identity").is_file()
+        assert (args.overlay / "usr/sbin/revival-raid-read-write").is_file()
+        assert "_rvprivate:x:457:" in (args.overlay / "etc/group").read_text().splitlines()
+    if getattr(args, "separate_test_volume", False):
+        for op in ("mkdir /srv/revival/private", "sif /srv/revival/private mode 040700"):
+            subprocess.run(["debugfs", "-w", "-R", op, root], check=True, capture_output=True)
     for item, target in files:
+        mode = "0644" if target == "/etc/group" else "0755"
         for op in (f"rm {target}", f"write {item} {target}", f"sif {target} uid 0",
-                   f"sif {target} gid 0", f"sif {target} mode 0100755"):
+                   f"sif {target} gid 0", f"sif {target} mode 010{mode}"):
             subprocess.run(["debugfs", "-w", "-R", op, root], check=True, capture_output=True)
         value = subprocess.check_output(["debugfs", "-R", f"stat {target}", root], stderr=subprocess.DEVNULL)
-        assert b"Type: regular" in value and b"Mode:  0755" in value, target
+        assert b"Type: regular" in value and f"Mode:  {mode}".encode() in value, target
     subprocess.run(["dd", f"if={root}", f"of={disk}", "bs=1M", "seek=1", "conv=notrunc", "status=none"],
                    check=True)
     return disk

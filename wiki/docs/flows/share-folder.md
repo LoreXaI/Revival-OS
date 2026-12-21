@@ -18,6 +18,14 @@ Nella candidata 1.91 la colonna **Concessione Samba** si riferisce solo alla con
 
 [Comportamento del riepilogo e criteri di ritorno](../testing/accounts.md)
 
+## Usare un’area privata nella candidata 1.91
+
+1. Prima di pubblicare la prima area fai verificare i [prerequisiti del volume e la procedura di predisposizione](../testing/private-areas.md). L’operazione richiede una breve pausa dei servizi dati. Non convertire una cartella esistente.
+2. In **Utenti e gruppi** verifica i membri del gruppo scelto. Per uso personale mantieni un solo membro. Chi entra nel gruppo può leggere anche i file creati prima del suo ingresso.
+3. In **Utenti Samba** collega l’account Linux. Se l’utente deve accedere soltanto tramite gruppi, evita di concedere la principale e verifica tutte le sue appartenenze.
+4. In **Permessi per cartella → Aree private SMB** scegli gruppo e accesso. Verifica la condivisione indicata con un client SMB3 cifrato. Il cambio di concessione può riavviare Samba.
+5. Per revocare l’accesso verifica la sessione già aperta e una nuova connessione. Disattivare la pubblicazione conserva i dati e occupa ancora uno dei sei posti disponibili.
+
 ## Concedere accesso via SFTP
 
 1. Verifica che il volume dati primario sia disponibile e individua il percorso relativo della cartella.

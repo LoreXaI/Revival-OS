@@ -39,7 +39,7 @@ Il guest ARM926 ha completato dieci gruppi di verifiche sulla base e dieci sulla
 
 La revisione indipendente ha riprodotto due volte la stessa immagine di sistema. Cambiano quattro file della r5, il programma di gestione, lo script della pagina e due frammenti HTML. Firefox ha verificato gli asset estratti dall'immagine con risposte simulate. La prima esecuzione ARM926 si è fermata sulla lettura dello stato di cifratura della condivisione principale. La ripetizione ha aggiunto diagnostica in caso di errore, mantenendo le stesse condizioni di riuscita. Ha superato tutti e dieci i blocchi, incluse quattro osservazioni di firma e cifratura. La causa del primo arresto resta indeterminata. Installazione e ritorno sul disco virtuale hanno conservato p2 e GPT.
 
-Il TS-419P+ ha ricevuto la sola correzione della dashboard tramite aggiornamento firmato ordinario. La verifica del nuovo avvio ha confermato immagine, GPT, H3, quattro file, servizi, lettura del riepilogo, S1 attiva e RAID1 sincronizzato senza errori ext4. La conferma esplicita ha restituito codice 3 dopo la lettura dello stato di prova. Il controllo successivo ha trovato il sistema già installato e senza impedimenti. Il servizio di avvio tenta periodicamente la conferma automatica. Il momento esatto della transizione non è documentato. Non è stato ripetuto il comando. Il ritorno è stato provato sul guest. Le combinazioni di account restano casi sintetici, senza modifiche agli utenti del NAS.
+Nel primo turno il TS-419P+ ha ricevuto la sola correzione della dashboard tramite aggiornamento firmato ordinario. La verifica del nuovo avvio ha confermato immagine, GPT, H3, quattro file, servizi, lettura del riepilogo, S1 attiva e RAID1 sincronizzato senza errori ext4. La conferma esplicita ha restituito codice 3 dopo la lettura dello stato di prova. Il controllo successivo ha trovato il sistema già installato e senza impedimenti. Il servizio di avvio tenta periodicamente la conferma automatica. Il momento esatto della transizione non è documentato. Non è stato ripetuto il comando. Il ritorno è stato provato sul guest. Le combinazioni di account restano casi sintetici, senza modifiche agli utenti del NAS.
 
 ## Criteri di integrazione e ritorno
 
@@ -50,15 +50,11 @@ Il TS-419P+ ha ricevuto la sola correzione della dashboard tramite aggiornamento
 
 ## Perimetro dell'integrazione
 
-La candidata integra il riepilogo e i controlli sulla pubblicazione concorrente degli account. Non cambia l'identità di servizio delle condivisioni ordinarie. L'immagine qualificata contiene soltanto i quattro file indicati sopra. La versione stabile e gli aggiornamenti pubblici rimangono invariati.
+La [correzione della dashboard](https://github.com/LoreXaI/Revival-OS/commit/a3f7ae4f1ed6165e46b54e865ae641584a462ef4) e i suoi quattro file sono stati qualificati prima della modifica strutturale. Il [secondo intervento](https://github.com/LoreXaI/Revival-OS/commit/dc10323db91f74748edb7784e5eeec8dced5c940) aggiunge le [aree private sul RAID](private-areas.md), con undici file modificati rispetto alla prima immagine. Le due serie di prove rimangono distinte. L’installazione della candidata su un volume ordinario lascia la creazione delle aree a una decisione esplicita.
 
-Il ramo [experimental/accounts-1.91](https://github.com/LoreXaI/Revival-OS/tree/experimental/accounts-1.91) resta aperto per le aree private sul medesimo RAID. La configurazione H3 non abilita ACL POSIX ext4 né dispositivi loop. Le verifiche su RAID sintetico usano UID e gruppi Linux, setgid e metadati ext4. L'export NFS dell'intero volume può mostrare il nome della directory protetta. La prova in guest ha confermato il rifiuto dell'elenco interno e della lettura del file, insieme alla lettura riuscita di un file di controllo ordinario.
+## TODO architetturale per le condivisioni ordinarie
 
-Prima di integrare le aree private occorre verificare la revoca sulle sessioni, il comportamento attraverso le altre pubblicazioni e i servizi, le modifiche della policy ordinaria dopo un ritorno alla versione precedente e il recupero da una creazione interrotta. Il ramo potrà essere rimosso quando tutte le modifiche utili saranno confluite nella candidata o archiviate con un esito documentato.
-
-## TODO architetturale distinta
-
-Il controllo del riepilogo non trasforma gli utenti Samba in proprietari Linux individuali. Il [laboratorio sulle identità](https://github.com/LoreXaI/Revival-OS/tree/a5c5803c73671ca4637f67810c4b4ed59ac74cbb/tools/kirkwood-sim/qk01/identity) copre modalità POSIX, ACL in tmpfs, lock locali e pubblicazioni SMB sovrapposte. La verifica del percorso NFS resta di sorgente. Nessuna conclusione prestazionale sul trasporto.
+Le condivisioni ordinarie continuano a usare l’identità di servizio dove prevista. L’UID dell’autore viene conservato nelle nuove aree private. Il [laboratorio sulle identità](https://github.com/LoreXaI/Revival-OS/tree/a5c5803c73671ca4637f67810c4b4ed59ac74cbb/tools/kirkwood-sim/qk01/identity) copre modalità POSIX, ACL in tmpfs, lock locali e pubblicazioni SMB sovrapposte. La verifica del percorso NFS resta di sorgente. Nessuna conclusione prestazionale sul trasporto.
 
 | Obiettivo | Procedura per la revisione strutturale |
 | --- | --- |
@@ -69,4 +65,4 @@ Il controllo del riepilogo non trasforma gli utenti Samba in proprietari Linux i
 | Concorrenza | Provare sullo stesso file sintetico accessi simultanei da SMB e NFS, lock su intervalli, cache, revoca, rinomina e scritture differite. Il conflitto POSIX locale osservato fra due processi non dimostra l'interoperabilità fra i protocolli. |
 | Migrazione | Progettare prima il controllo in sola lettura delle differenze, poi una copia di prova con verifica di integrità, account tecnici e ritorno completo. Nessuna trasformazione automatica dei file esistenti. |
 
-Un eventuale requisito di compartimentazione per tutto il sottoalbero richiede la verifica di tutte le pubblicazioni prima di assegnare nuovi permessi. Per il banco temporaneo usare un'area sintetica privata separata dalle radici ordinarie. Le prove sulla rete proseguono indipendentemente da questa revisione.
+Per dati esistenti verificare tutti i percorsi prima di modificare i permessi. L’area privata del collaudo SMB è disattivata e non costituisce un nuovo export NFS per le prove di trasporto.

@@ -1,0 +1,63 @@
+{
+  "api_max_fixture": {
+    "body_bytes": 24085,
+    "body_limit": 24576,
+    "reply_bytes": 31020,
+    "reply_limit": 32768
+  },
+  "candidate_base": "cf2e711acb3e76896023e05744ceb3b094f9f47f",
+  "firefox_synthetic": "pass",
+  "groups_only": {
+    "passed": 10,
+    "status_sha256": "b3442b4365d118ae4b6833e82d5ea75b2524bce92d254a503892a1e8441f72da"
+  },
+  "hardware_private_acceptance": false,
+  "host": [
+    "share catalog",
+    "volume",
+    "MD",
+    "group policy",
+    "ReadyMedia log retention",
+    "ReadyMedia storage"
+  ],
+  "kind": "offline, synthetic objects only",
+  "limitations": [
+    "Thermal readiness is simulated.",
+    "Writable Samba fixture isolated from board activation.",
+    "Distinct NFS and SFTP tests.",
+    "CPU fragments exclude NSS, disk, IPC and actual service throughput."
+  ],
+  "nfs3_independent_fixture": {
+    "content_read": false,
+    "manifest_sha256": "ed42f431ef86309559fa9e094d2359ae7061d59b145663d05216985a99529c02",
+    "name_visible": true,
+    "ordinary_read": true
+  },
+  "ordinary_prior_to_empty_samba_directory_fix": {
+    "passed": 10,
+    "status_sha256": "e8b21c7d4a152124cb0401dcea4f2f283a0d0955c2c63936203b6808ed46c700"
+  },
+  "p1_changes_checked": 11,
+  "p1_replicas": 2,
+  "primary_collision_and_crash_injection_only": {
+    "firmware": false,
+    "run": {
+      "passed": 14,
+      "status_sha256": "df0d0807edd66e207b53c0753495734cade13d1e79b34dfc3c85d2015fe827d5"
+    },
+    "test_patch_sha256": "3bc43b32f3ce648a52470b3656042d29a02cbb48d240c9c94ba3ff397a8ea80c"
+  },
+  "prior_attempts": [
+    "Writable parent control required a writable test share.",
+    "Files required the guest mount ownership record.",
+    "Legacy control needed explicit traversal and read bits on a new synthetic directory."
+  ],
+  "private_md": {
+    "passed": 13,
+    "status_sha256": "b00302b8ecf11dc7fe7d6dd6046474a9a35a912c2a6ce029a912950a7ad207aa"
+  },
+  "sftp_independent_fixture": {
+    "passed": 6,
+    "status_sha256": "03a088716ebc30f48e83a97dd9e06db0764ab3e73342f8eadfca72c8dd58db94"
+  }
+}

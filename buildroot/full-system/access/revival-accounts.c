@@ -762,6 +762,8 @@ static bool group_samba_lock(int state, int *lifecycle)
         return errno == ENOENT;
     struct stat policy;
     bool present = fstatat(directory, "shares.json", &policy, AT_SYMLINK_NOFOLLOW) == 0;
+    if (!present && errno == ENOENT)
+        present = fstatat(directory, PRIVATE_SHARES_FILE, &policy, AT_SYMLINK_NOFOLLOW) == 0;
     int error = errno;
     close(directory);
     if (!present)

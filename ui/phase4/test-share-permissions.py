@@ -26,7 +26,7 @@ window.revivalDashboard = {request: async (path, body, signal) => {
   const response = await fetch(path, options);
   const data = await response.json();
   if (response.ok) return data;
-  throw Object.assign(new Error(data.message), {status: response.status});
+  throw Object.assign(new Error(data.message), {status: response.status, code: data.error});
 }};
 window.addEventListener("load", () => {
   document.querySelector("#share-permissions").hidden = false;
@@ -40,6 +40,9 @@ class Fixture(BaseHTTPRequestHandler):
               "shares": [], "primary_groups": None,
               "groups": [{"name": "casa", "gid": 3101}, {"name": "ospiti", "gid": 3102}], "writable": True}
     calls = []
+    private_error = None
+    reads = []
+    read_failed = False
     folder_reads = []
     folder_errors = {"Casa": ["storage_busy"], "Casa/Archivio": ["volume_unavailable"] * 3}
 
@@ -67,6 +70,9 @@ class Fixture(BaseHTTPRequestHandler):
             mime = "text/javascript" if self.path.endswith(".js") else "text/css"
             return self.reply((HERE / self.path[1:]).read_text(), mime=mime)
         if self.path == "/api/share-permissions":
+            self.reads.append(self.config["revision"])
+            if self.read_failed:
+                return self.reply({"message": "samba_shares_unavailable"}, 503)
             return self.reply(self.config)
         if self.path == "/api/accounts":
             return self.reply({
@@ -102,6 +108,39 @@ class Fixture(BaseHTTPRequestHandler):
         if body["revision"] != self.config["revision"]:
             return self.reply({"message": "Revisione obsoleta."}, 409)
         assert self.config["legacy"]["directory"] == "."
+        if "private_area" in body:
+            change = body["private_area"]
+            assert set(body) == {"revision", "private_area"} and set(change) == {"group", "gid", "mode"}
+            areas = self.config["private_areas"]
+            area = next((entry for entry in areas if entry["gid"] == change["gid"]), None)
+            if change["mode"] == "cancel":
+                assert area and area.get("pending") and area["group"] == change["group"]
+                if self.private_error == "cancel_unconfirmed":
+                    return self.reply(dict(self.config, private_catalog_error=True, private_volume="unavailable",
+                                           private_areas=[]))
+                if self.private_error:
+                    return self.reply({"error": self.private_error, "message": "Cannot cancel"}, 409)
+                areas.remove(area)
+                self.config["revision"] = "f" * 64
+                return self.reply(self.config)
+            if self.private_error == "private_area_pending":
+                assert area is None and change["mode"] != "off"
+                areas.append(dict(change, name=f"Privato-{change['gid']}", mode="off",
+                                  pending=True, available=False, members=[]))
+                self.config["revision"] = "c" * 64
+                return self.reply({"error": self.private_error, "message": "Interrupted"}, 503)
+            if self.private_error:
+                return self.reply({"message": self.private_error}, 409)
+            if not area:
+                area = dict(change, name=f"Privato-{change['gid']}", available=True)
+                areas.append(area)
+            assert area["group"] == change["group"]
+            if area.get("pending"):
+                assert change["mode"] in ("read", "write") and self.config["private_volume"] == "ready"
+                area.update(pending=False, available=True)
+            area.update(mode=change["mode"], members=[] if change["mode"] == "off" else ["hugo"])
+            self.config["revision"] = "d" * 64 if body["revision"] != "d" * 64 else "e" * 64
+            return self.reply(self.config)
         self.config["shares"] = body["shares"]
         if "primary_groups" in body:
             self.config["primary_groups"] = body["primary_groups"]
@@ -109,6 +148,195 @@ class Fixture(BaseHTTPRequestHandler):
             self.config["legacy"]["encryption"] = body["primary_encryption"]
         self.config["revision"] = "b" * 64
         self.reply(self.config)
+
+
+def exercise_private(run, click):
+    prefix = "#share-permissions-private"
+    config = Fixture.config
+    ordinary = json.dumps([config[key] for key in ("legacy", "primary_groups", "shares")])
+
+    def reload():
+        click("#share-permissions-reload")
+        eventually(lambda: run("return !document.querySelector('#share-permissions-reload').disabled"))
+
+    def field(name, attribute):
+        return run(f"return document.querySelector('{prefix}-{name}').{attribute}")
+
+    def choose(name, value):
+        run(f"const input = document.querySelector('{prefix}-{name}'); input.value = '{value}'; "
+            "input.dispatchEvent(new Event('change', {bubbles:true}))")
+        assert field(name, "value") == value
+
+    def save(mode):
+        before = config["revision"]
+        calls, reads = len(Fixture.calls), len(Fixture.reads)
+        choose("mode", mode)
+        assert not field("save", "disabled")
+        click(prefix + "-save")
+        eventually(lambda: run("return !document.querySelector('#share-permissions-reload').disabled"))
+        assert len(Fixture.calls) == calls + 1
+        assert len(Fixture.reads) == reads + int(Fixture.private_error is not None)
+        assert Fixture.calls[-1] == {"revision": before, "private_area": {"group": "nuovo", "gid": 3101, "mode": mode}}
+
+    assert run(f"return document.querySelector('{prefix}').hidden")
+    config["groups"].append({"name": "revival-admin", "gid": 3100})
+    config.update(private_volume="ready", private_areas=[], writable=True, mount="read-write", samba="read-write")
+    reload()
+    assert "revival-admin" not in field("group", "textContent")
+    summary = run(f"return document.querySelector('{prefix}').textContent")
+    assert all(text in summary for text in ("cifratura SMB3 obbligatoria", "account Linux collegato a Samba",
+                                            "stesso volume dati (md0)", "NFS mantiene", "visibile anche via NFS",
+                                            "Resta riservato il contenuto", "sei aree"))
+    assert "Volume privato" not in summary
+    click("#share-permissions-primary")
+    assert field("group", "disabled") and field("save", "disabled")
+    click("#share-permissions-cancel")
+    eventually(lambda: not field("group", "disabled"))
+    assert field("save", "disabled") and not field("list", "textContent")
+    choose("group", "3101")
+    assert "Revocato" not in field("mode", "textContent") and "Annulla creazione" not in field("mode", "textContent")
+    Fixture.private_error = "private_area_pending"
+    save("write")
+    Fixture.private_error = None
+    message = "Creazione interrotta. Area non pubblicata."
+    assert message in field("list", "textContent") and message == field("status", "textContent")
+    assert "Revocato" not in field("list", "textContent")
+    assert Fixture.reads[-1] == "c" * 64 and Fixture.calls[-1]["revision"] != Fixture.reads[-1]
+    pending = config["private_areas"][0].copy()
+    choose("group", "3101")
+    assert field("save", "disabled") and not field("mode", "value")
+    assert field("mode", "options.length") == 4 and "Revocato" not in field("mode", "textContent")
+    assert "Annulla creazione" in field("mode", "textContent")
+    choose("mode", "cancel")
+    assert field("save", "textContent") == "Annulla creazione"
+    choose("mode", "write")
+    assert not field("save", "disabled") and field("save", "textContent") == "Riprova creazione"
+    save("read")
+    assert Fixture.calls[-1]["revision"] == "c" * 64 and message not in field("list", "textContent")
+    assert "Privato-3101" in field("list", "textContent") and "hugo" in field("list", "textContent")
+    assert field("group", "textContent").count("nuovo") == 1
+    active = config["private_areas"][0]
+    config["private_areas"][0] = pending
+    for volume, name in (("read-only", "nuovo"), ("unavailable", "nuovo"), ("ready", "sostituto")):
+        config["private_volume"] = volume
+        config["groups"][0]["name"] = name
+        reload()
+        choose("group", "3101")
+        assert not field("mode", "disabled") and field("save", "disabled")
+        assert field("mode", "options.length") == 2 and "Annulla creazione" in field("mode", "textContent")
+        if volume == "unavailable" or name == "sostituto":
+            Fixture.private_error = "private_area_pending"
+            save("cancel")
+            assert "Annullamento non consentito" in field("status", "textContent")
+            assert message in field("list", "textContent")
+    retired = config["groups"].pop(0)
+    reload()
+    choose("group", "3101")
+    Fixture.private_error = "cancel_unconfirmed"
+    save("cancel")
+    assert "non confermata" in field("status", "textContent") and message in field("list", "textContent")
+    Fixture.private_error = None
+    choose("group", "3101")
+    save("cancel")
+    assert "Creazione annullata." in field("status", "textContent") and not field("list", "textContent")
+    assert "0/6" in field("state", "textContent") and "Privato-3101" not in field("group", "textContent")
+    config["groups"].insert(0, retired)
+    config["groups"][0]["name"] = "nuovo"
+    config["private_areas"].append(pending)
+    for invalid in ({"mode": "read"}, {"mode": "cancel"}, {"members": ["hugo"]}, {"available": True}, {"pending": "true"}):
+        config["private_areas"][0] = dict(pending, **invalid)
+        reload()
+        assert field("save", "disabled") and not field("list", "textContent")
+    config["private_areas"][0] = active
+    active["members"] = []
+    reload()
+    assert "Area non pubblicata" in field("list", "textContent")
+    choose("group", "3101")
+    assert field("save", "disabled") and "Annulla creazione" not in field("mode", "textContent")
+    save("write")
+    assert "Lettura e scrittura" in field("list", "textContent")
+    config["samba"] = "read-only"
+    reload()
+    assert "sola lettura limita" in field("state", "textContent")
+    config.update(private_volume="read-only", samba="read-write")
+    reload()
+    choose("group", "3101")
+    assert "Nuova area" not in field("group", "textContent")
+    assert "Lettura e scrittura" not in field("mode", "textContent")
+    save("read")
+    config.update(private_volume="unavailable")
+    config["private_areas"][0].update(available=False, members=[])
+    config["groups"][0]["name"] = "sostituto"
+    reload()
+    choose("group", "3101")
+    assert "Gruppo non disponibile" in field("list", "textContent")
+    assert "Sola lettura" not in field("mode", "textContent")
+    save("off")
+    assert "Dati conservati" in field("status", "textContent")
+    assert "hugo" not in field("list", "textContent")
+    config["groups"][0]["name"] = "nuovo"
+    config["private_areas"][0]["available"] = True
+    config["private_volume"] = "ready"
+    reload()
+    for code, text in [("invalid", "Verifica il gruppo"), ("unavailable", "non disponibile"),
+                       ("conflict", "già in uso"), ("limit", "6 aree")]:
+        Fixture.private_error = "private_area_" + code
+        choose("group", "3101")
+        save("read")
+        assert text in field("status", "textContent") and not field("group", "disabled")
+        assert not field("group", "value") and field("save", "disabled")
+    Fixture.read_failed = True
+    choose("group", "3101")
+    save("read")
+    assert run("return document.querySelector('#share-permissions-add').disabled")
+    assert run("return document.querySelector('#share-permissions-status').textContent.includes('Ricarica')")
+    assert field("save", "disabled") and not field("list", "textContent")
+    Fixture.read_failed = False
+    Fixture.private_error = None
+    reload()
+    choose("group", "3101")
+    save("write")
+    assert "hugo" in field("list", "textContent")
+    assert json.dumps([config[key] for key in ("legacy", "primary_groups", "shares")]) == ordinary
+    areas = config["private_areas"]
+    areas.extend(dict(group=f"group{i}", gid=i, name=f"Privato-{i}", mode="off", available=False, members=[])
+                 for i in range(3103, 3108))
+    reload()
+    assert "6/6" in field("state", "textContent") and "Nuova area" not in field("group", "textContent")
+    areas.append(dict(group="extra", gid=3108, name="Privato-3108", mode="off", available=False, members=[]))
+    reload()
+    assert field("save", "disabled") and not field("list", "textContent")
+    areas.pop()
+    previous = areas.pop()
+    areas.append(areas[0])
+    reload()
+    assert run("return document.querySelector('#share-permissions-workspace').hidden")
+    assert field("save", "disabled") and not field("list", "textContent")
+    areas[-1] = previous
+    reload()
+    assert "hugo" in field("list", "textContent")
+    areas[0].update(available=False, conflict=True, members=[])
+    reload()
+    choose("group", "3101")
+    assert "Nome SMB già in uso" in field("list", "textContent") and "hugo" not in field("list", "textContent")
+    assert field("mode", "options.length") == 2
+    save("off")
+    assert "Dati conservati" in field("status", "textContent")
+    config.update(private_catalog_error=True, private_volume="unavailable", private_areas=[])
+    reload()
+    assert field("state", "textContent") == ("Catalogo privato non disponibile. "
+                                             "Le condivisioni ordinarie restano attive secondo la loro configurazione.")
+    assert not field("list", "textContent") and field("group", "disabled") and field("mode", "disabled")
+    assert field("save", "disabled") and run("return !document.querySelector('#share-permissions-add').disabled")
+    click("#share-permissions-primary")
+    assert run("return document.querySelector('#share-permissions-editor').open")
+    click("#share-permissions-cancel")
+    eventually(lambda: run("return !document.querySelector('#share-permissions-reload').disabled"))
+    areas[0].update(available=True, conflict=False)
+    config.update(private_catalog_error=False, private_volume="ready", private_areas=areas)
+    reload()
+    assert not field("group", "disabled") and "Privato-3101" in field("list", "textContent")
+    assert "Catalogo privato" not in field("state", "textContent")
 
 
 def exercise(driver, url):
@@ -292,8 +520,13 @@ def exercise(driver, url):
         assert "Volume dati · Stato sconosciuto" in publications() and "individuali sconosciuti" in publications()
         assert "Sola lettura · Sconosciuto" in publications() and "NFS fermo" not in publications()
         assert len(Fixture.calls) == calls and Fixture.folder_reads == reads
+        browser_request(driver, path + "/window/rect", {"width": 500, "height": 790})
+        exercise_private(run, click)
+        assert run("const area = document.querySelector('#share-permissions-private'); "
+                   "return area.scrollWidth <= area.clientWidth")
         run("document.dispatchEvent(new CustomEvent('revival-view', {detail: {view:'share-permissions', administrator:false}}))")
         assert publications() == ""
+        assert not run("return document.querySelector('#share-permissions-private-list').textContent")
     finally:
         browser_request(driver, path, method="DELETE")
 
@@ -319,4 +552,5 @@ if __name__ == "__main__":
                 process.terminate()
                 server.shutdown()
     print("PASS Firefox folder permissions, SMB inheritance and revocation, NFS configured/active/unknown, "
-          "nested directory retry, stale groups, and revision conflict")
+          "nested directory retry, stale groups, revision conflict, private area lifecycle, interrupted creation, "
+          "explicit cancellation, name conflict and unavailable private catalog")

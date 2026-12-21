@@ -5,6 +5,7 @@
 #include <stdbool.h>
 #include <sys/types.h>
 
+#define PRIVATE_SHARES_FILE "private-areas-v1.json"
 #define SHARE_POLICY_MAX_SHARES 16
 /* Grants per share and concurrent native groups stay bounded independently
  * of the lifetime allocation range. */

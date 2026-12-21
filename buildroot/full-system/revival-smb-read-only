@@ -183,6 +183,7 @@ prepare_runtime() {
             grep -Fxq "    read only = $share_read_only" "$temporary"
         fi
         if [ -e "$state/access-users.json" ] || [ -L "$state/access-users.json" ] ||
+           [ -e "$state/private-areas-v1.json" ] || [ -L "$state/private-areas-v1.json" ] ||
            [ -e "$state/shares.json" ] || [ -L "$state/shares.json" ]; then
             /usr/sbin/revival-access --render "$temporary" "$share_read_only" ||
                 fail 'could not restore managed Samba accounts'

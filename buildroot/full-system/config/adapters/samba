@@ -43,7 +43,7 @@ cfg_input "$fields"
 } < "$cfg_work/values"
 policy_samba_values && policy_bool "$cesa" ||
     policy_invalid 'Invalid share name, directory, cipher preference or CESA selection.'
-if policy_exists "$cfg_state/samba/shares.json"; then
+if policy_exists "$cfg_state/samba/shares.json" || policy_exists "$cfg_state/samba/private-areas-v1.json"; then
     /usr/sbin/revival-access --shares-validate "$smb_share" "$smb_directory" ||
         policy_invalid 'The primary Samba settings and the saved group shares are incompatible.'
 fi

@@ -1,0 +1,31 @@
+{
+  "attachments": {
+    "checks.json": "3f3ee86168029c3f149ab9d234944c4e0d400f10b12f804008f10b8c6298fbec",
+    "turn.json": "454b45fe259b2dcd722c02647c1cdaeecc297130cf62696f756e1436a3af7661"
+  },
+  "fit_allowed": false,
+  "reproduce": [
+    "Verify SHA256SUMS.txt and the checks against the separate offline v1 results. Physical receipts are retained privately.",
+    "Use a disposable H3-equivalent system and the ARM926 recovery suite first. Select an otherwise unmodified RAID1 with an empty private catalog, two active healthy members, and no open clients. Do not run these tests against user data.",
+    "Check boot, group projection and original services. Use only two dedicated linked Linux accounts without ordinary share grants. Verify service restoration and the final identity and publication states. Collect separate matched workloads before drawing performance conclusions."
+  ],
+  "sources": {
+    "candidate": "cf2e711acb3e76896023e05744ceb3b094f9f47f",
+    "commit": "dc10323db91f74748edb7784e5eeec8dced5c940",
+    "sha256": {
+      "arm926_access": "c30c0ef51dd79c965ebceae27d5413f5709cf82c82029523643c0eb1e61f9d63",
+      "arm926_recovery": "8423a7aa1b61eb8dec122590e3bde87314c2322558fab7a8a4408a288f7e360d",
+      "boot_attestation": "88bbe3dbf10ec7a057eeb9dfcd11253e4e9b1b7dfea8c57c5b5f23c05dc68cb9",
+      "final_state": "ede6151a4b296161b500453f3502629d003abc00cef3c338c895d3a0f18abd25",
+      "interrupted_02_closure": "1ab9b5d0f7aa182a198e98b2e3658dfb171a82ae99e4b8fd38a490b582e2d661",
+      "nss_attestation": "146288ba5afd41c72ba794d2bf14d1cc8dd1d7a7bef9176c23414c9af722cfbe",
+      "ordinary_bundle_verification": "1a5e066d1594b21e082bdc10089a42a56bd178cd952a2d524a2fd6f7d80960ff",
+      "qualification_manifest": "63ece961c46a533aaf400f955926aa09776d8d14c93ad56b255087888ffb5b05",
+      "source.ext4": "b6c1b18e53a5f25aaf7d9535aedb43d6805a7dbd1f321bef0099f770c64c772a",
+      "summary": "deb822f6a884883f0c504a4bbb08977f59e23bd71e3e5d4619b8b27de1a63ecd",
+      "target.ext4": "6a9f0aadd4c1ed30c0a9de9a3bcce8a3084ac2e90ab296bca440abb377db8b1e"
+    }
+  },
+  "topic": "private-areas",
+  "version": "h3-v1"
+}

@@ -77,7 +77,19 @@
 
 enum result { OK = 0, INVALID = 2, CONFLICT, UNAVAILABLE };
 
+static const char *field(const json_t *object, const char *name);
+static bool account_name(const char *name);
+#ifndef REVIVAL_SEPARATE_TEST_VOLUME
+#define PRIVATE_RAID
+#endif
+#include "private-shares.h"
+#ifdef PRIVATE_RAID
+#include "private-md.h"
+#endif
+
 struct state {
+    struct private_catalog private;
+    bool private_invalid;
     int directory;
     int samba;
     json_t *record;
@@ -538,8 +550,41 @@ static bool read_share_encryption(int fd, json_t *record)
     return true;
 }
 
-static json_t *read_shares(const struct state *state)
+/* Older releases may replace or unlink shares.json. Keep the two policies
+ * independent, under the same state and service locks. Never overwrite an
+ * unreadable catalog or block ordinary service due to its contents. */
+static bool load_private(struct state *state)
 {
+    state->private = (struct private_catalog){0};
+    if (state->samba < 0) return true;
+    int fd = openat(state->samba, PRIVATE_SHARES_FILE,
+        O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC);
+    if (fd < 0) return errno == ENOENT;
+    struct private_catalog catalog = {0};
+    bool valid = file_is(fd, S_IFREG, 0600, PRIVATE_BYTES) && private_load(fd, &catalog);
+    close(fd);
+    if (valid) state->private = catalog;
+    return valid;
+}
+
+static bool store_private(const struct state *state)
+{
+    if (state->samba < 0 || state->private_invalid) return false;
+    if (!state->private.count)
+        return !unlinkat(state->samba, PRIVATE_SHARES_FILE, 0) && !fsync(state->samba);
+    char tmp[] = STATE "/samba/.private-areas.XXXXXX";
+    int fd = mkostemp(tmp, O_CLOEXEC);
+    if (fd < 0) return false;
+    bool valid = private_store(fd, &state->private) && fsync(fd) == 0;
+    if (close(fd)) valid = false;
+    if (valid) valid = !renameat(AT_FDCWD, tmp, state->samba, PRIVATE_SHARES_FILE);
+    if (!valid) unlink(tmp);
+    return valid && !fsync(state->samba);
+}
+
+static json_t *read_shares(struct state *state)
+{
+    state->private_invalid = !load_private(state);
     int fd = state->samba < 0 ? -1 : openat(state->samba, SHARES_FILE,
         O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC);
     if (fd < 0)
@@ -635,6 +680,41 @@ static int data_directory(void)
 }
 
 /* Mountinfo escapes spaces in mountpoints. Policy names disallow backslashes. */
+#ifdef PRIVATE_RAID
+/* Only smbd sets this group, and only on an admitted private tree.
+ * No normal login, package or NFS identity should ever be a member. */
+static bool private_traversal_identity(void)
+{
+    struct group *group = getgrgid(PRIVATE_MD_GID);
+    if (!group || strcmp(group->gr_name, "_rvprivate") || !group->gr_mem || group->gr_mem[0])
+        return false;
+    group = getgrnam("_rvprivate");
+    if (!group || group->gr_gid != PRIVATE_MD_GID || !group->gr_mem || group->gr_mem[0])
+        return false;
+    FILE *stream = fopen(PASSWD, "re");
+    if (!stream) return false;
+    struct passwd *entry;
+    while ((entry = fgetpwent(stream)) && entry->pw_gid != PRIVATE_MD_GID) {}
+    bool clean = !entry && feof(stream) && !ferror(stream);
+    fclose(stream);
+    return clean;
+}
+
+static int private_volume_open(bool write)
+{
+    if (!initial_mount_namespace()) return -1;
+    int data = data_directory();
+    if (data < 0) return -1;
+    int fd = private_md_checked(data, false, write);
+    close(data);
+    if (fd >= 0 && !private_traversal_identity()) {
+        close(fd);
+        return -1;
+    }
+    return fd;
+}
+#endif
+
 static bool mount_subtree_clear(const char *directory)
 {
     char prefix[sizeof(DATA) + 4 * SHARE_POLICY_MAX_PATH];
@@ -708,6 +788,8 @@ static enum share_permission smb_permission(json_t *user, const struct share_ent
     return !strcmp(mode, "write") ? SHARE_WRITE : SHARE_READ;
 }
 
+#include "private-publication.h"
+
 static void emit_group_users(FILE *fp, const json_t *users, const struct share_entry *share, bool writable)
 {
     fprintf(fp, "\n    valid users = revival");
@@ -737,7 +819,7 @@ static void emit_group_users(FILE *fp, const json_t *users, const struct share_e
 static bool emit_groups(FILE *fp, const struct state *state, const struct share_policy *policy,
                         bool writable, bool report_missing)
 {
-    if (!policy->primary_by_group && !policy->count)
+    if (!policy->primary_by_group && !policy->count && !state->private.count)
         return true;
     int data = policy->count ? data_directory() : -1;
     if (policy->count && data < 0)
@@ -761,11 +843,12 @@ static bool emit_groups(FILE *fp, const struct state *state, const struct share_
                 writable ? "no" : "yes");
         emit_group_users(fp, users, share, writable);
     }
+    bool valid = lock < 0 || emit_private(fp, state, writable);
     if (lock >= 0)
         close(lock);
     if (data >= 0)
         close(data);
-    return !ferror(fp);
+    return valid && !ferror(fp);
 }
 
 static bool write_config(struct state *state, const char *config, bool writable,
@@ -1193,11 +1276,47 @@ static json_t *linux_candidates(struct state *state, bool *published)
     return list;
 }
 
+static int active_samba_mode(char mode[12], char *descriptor);
+
 static bool data_write_allowed(void)
 {
     char *const mount_status[] = {"/usr/sbin/revival-raid-read-write", "cached-status", NULL};
     return command(mount_status, -1, -1) == 0;
 }
+
+#ifdef PRIVATE_RAID
+/* Initial provisioning is an explicit offline operation, never a GET side
+ * effect. This command is not exposed through the management broker. */
+static int prepare_private(const struct state *state, bool reconcile)
+{
+    struct stat status;
+    /* The storage coordinator holds the service locks across exec. */
+    struct stat expected, delegated;
+    if (lstat(RUNTIME "/lock", &expected) || fstat(6, &delegated) ||
+        !S_ISREG(expected.st_mode) || expected.st_uid || expected.st_nlink != 1 ||
+        expected.st_dev != delegated.st_dev || expected.st_ino != delegated.st_ino ||
+        flock(6, LOCK_EX | LOCK_NB))
+        return fail(UNAVAILABLE, "private_area_unavailable");
+    int lifecycle = fcntl(6, F_DUPFD, 20);
+    int data = data_directory();
+    bool okay = lifecycle >= 0 && data >= 0 && private_traversal_identity() &&
+        fstatat(state->directory, "system-update/request", &status, AT_SYMLINK_NOFOLLOW) < 0 && errno == ENOENT &&
+        fstatat(state->directory, "system-update/held", &status, AT_SYMLINK_NOFOLLOW) < 0 && errno == ENOENT &&
+        /* load() accepted a missing samba directory only on ENOENT. */
+        (state->samba < 0 || (fstatat(state->samba, PRIVATE_SHARES_FILE, &status,
+         AT_SYMLINK_NOFOLLOW) < 0 && errno == ENOENT)) &&
+        (reconcile || private_md_missing(data)) && data_write_allowed();
+    char fd[16], mode[12];
+    snprintf(fd, sizeof(fd), "%d", lifecycle);
+    int areas = okay && active_samba_mode(mode, fd) == 0 &&
+        (!reconcile || private_md_reconcile(data)) ? private_md_open(data, !reconcile) : -1;
+    bool valid = areas >= 0 && private_md_view_ok(data, areas, true);
+    if (areas >= 0) close(areas);
+    if (data >= 0) close(data);
+    if (lifecycle >= 0) close(lifecycle);
+    return valid ? OK : fail(UNAVAILABLE, "private_area_unavailable");
+}
+#endif
 
 static json_t *group_candidates(void)
 {
@@ -1259,6 +1378,8 @@ static json_t *directory_candidates(void)
 static bool shares_revision(const struct state *state, const json_t *record, char revision[65])
 {
     json_auto_t *combined = json_pack("[s,s,O]", state->share, state->legacy_directory, record);
+    if (!combined || (state->private.count &&
+        json_array_append_new(combined, private_record(&state->private)))) return false;
     char *text = json_dumps(combined, JSON_SORT_KEYS | JSON_COMPACT | JSON_ENSURE_ASCII);
     if (!text)
         return false;
@@ -1272,7 +1393,7 @@ static bool shares_revision(const struct state *state, const json_t *record, cha
     return true;
 }
 
-static int active_samba_mode(char mode[12], char *descriptor);
+
 
 /* A failed write-policy check alone cannot distinguish a read-only mount
  * from an unavailable or unverified one. Inspect the managed mount itself. */
@@ -1322,6 +1443,8 @@ static int shares_view(const struct state *state, const json_t *record, bool inc
         "shares", json_object_get(record, "shares"), "groups", groups,
         "primary_groups", primary ? primary : json_null(),
         "writable", check_write && data_write_allowed());
+    if (!result || !private_report(result, state))
+        return fail(UNAVAILABLE, "samba_shares_unavailable");
     if (include_directories) {
         json_auto_t *directories = directory_candidates();
         if (!directories || json_object_set(result, "directories", directories))
@@ -1455,26 +1578,63 @@ static int shares_set(struct state *state, const json_t *before, const struct sh
     size_t size = fread(input, 1, sizeof(input), stdin);
     json_auto_t *request = size <= SHARES_LIMIT && !ferror(stdin) ?
         json_loadb(input, size, JSON_REJECT_DUPLICATES, NULL) : NULL;
+    json_t *area = json_object_get(request, "private_area");
     const char *revision = field(request, "revision");
     json_t *primary = json_object_get(request, "primary_groups");
     json_t *primary_encryption = json_object_get(request, "primary_encryption");
     char expected[65];
-    if (!json_is_object(request) || json_object_size(request) != 2u + !!primary + !!primary_encryption || !revision ||
+    if (!json_is_object(request) || (area ? json_object_size(request) != 2 :
+        json_object_size(request) != 2u + !!primary + !!primary_encryption) || !revision ||
         strlen(revision) != 64 || strspn(revision, "0123456789abcdef") != 64 ||
-        !json_is_array(json_object_get(request, "shares")) ||
+        (!area && !json_is_array(json_object_get(request, "shares"))) ||
         (primary && !json_is_null(primary) && !json_is_array(primary)))
         return fail(INVALID, "invalid_shares_request");
     if (!shares_revision(state, before, expected))
         return fail(UNAVAILABLE, "samba_shares_unavailable");
     if (strcmp(revision, expected))
         return fail(CONFLICT, "samba_shares_revision_conflict");
+    /* Cancellation only forgets an unpublished intent. Never remove an
+     * inode, infer absence on an offline disk, or require the group to still
+     * exist. No reload is needed as pending entries never enter smb.conf. */
+    const char *operation = field(area, "mode");
+    if (operation && !strcmp(operation, "cancel")) {
+        const char *group = field(area, "group");
+        json_int_t gid = json_integer_value(json_object_get(area, "gid"));
+        if (!group || json_object_size(area) != 3 || !account_name(group) ||
+            gid <= MANAGED_FIRST_GID || gid > MANAGED_LAST_GID)
+            return fail(INVALID, "private_area_invalid");
+        if (state->private_invalid) return fail(UNAVAILABLE, "private_area_unavailable");
+        struct private_catalog *catalog = &state->private;
+        size_t i = 0;
+        while (i < catalog->count && catalog->areas[i].entry.groups[0].gid != gid) ++i;
+        if (i == catalog->count || !catalog->areas[i].pending ||
+            strcmp(catalog->areas[i].entry.groups[0].name, group))
+            return fail(CONFLICT, "private_area_conflict");
+        int lifecycle = samba_lifecycle_lock(RUNTIME);
+        if (lifecycle < 0) return fail(UNAVAILABLE, "samba_lifecycle_busy");
+        bool absent = private_area_absent((gid_t)gid, catalog->areas[i].token);
+#ifdef PRIVATE_RAID
+        absent = absent && data_write_allowed();
+#endif
+        if (!absent) {
+            close(lifecycle);
+            return fail(CONFLICT, "private_area_pending");
+        }
+        --catalog->count;
+        if (i < catalog->count)
+            memmove(&catalog->areas[i], &catalog->areas[i+1], (catalog->count-i)*sizeof(catalog->areas[0]));
+        bool stored = store_private(state);
+        close(lifecycle);
+        if (!stored) return fail(UNAVAILABLE, "private_area_unavailable");
+        return shares_view(state, before, include_directories);
+    }
     if (!primary)
         primary = json_object_get(before, "primary_groups");
     if (!primary_encryption)
         primary_encryption = json_object_get(before, "primary_encryption");
     bool group_primary = json_is_array(primary);
     json_auto_t *after = json_pack("{s:i,s:O}", "version", group_primary ? 2 : 1,
-                                  "shares", json_object_get(request, "shares"));
+                                  "shares", json_object_get(area ? before : request, "shares"));
     struct share_policy policy;
     if (!after || (group_primary && json_object_set(after, "primary_groups", primary)) ||
         (primary_encryption && json_object_set(after, "primary_encryption", primary_encryption)))
@@ -1496,7 +1656,16 @@ static int shares_set(struct state *state, const json_t *before, const struct sh
         if (!share->encryption_optional)
             json_object_del(row, "encryption");
     }
-    if (policy.count || policy.primary_by_group) {
+    struct state next = *state;
+    struct private_area *create = NULL;
+    if (area) {
+        if (state->private_invalid) return fail(UNAVAILABLE, "private_area_unavailable");
+        int result = private_plan(&next, area, &policy, &create);
+        if (result != OK) return result;
+    }
+    if (private_conflicts(&next.private, &policy, state->share))
+        return fail(CONFLICT, "private_area_conflict");
+    if (!area && (policy.count || policy.primary_by_group)) {
         int lock = verified_publication();
         if (lock < 0)
             return fail(UNAVAILABLE, "native_publication_unavailable");
@@ -1507,9 +1676,9 @@ static int shares_set(struct state *state, const json_t *before, const struct sh
         if (!policy_directories_exist(state, &policy, previous, false))
             return fail(CONFLICT, "samba_share_directories_unavailable");
     }
-    if (json_equal(before, after))
+    if (!area && json_equal(before, after))
         return shares_view(state, before, include_directories);
-    if (!validate_share_config(state, &policy))
+    if (!create && !validate_share_config(&next, &policy))
         return fail(UNAVAILABLE, "samba_share_config_invalid");
     if (state->samba < 0)
         return fail(UNAVAILABLE, "samba_state_required");
@@ -1524,16 +1693,48 @@ static int shares_set(struct state *state, const json_t *before, const struct sh
         close(lifecycle);
         return fail(UNAVAILABLE, "samba_restart_unavailable");
     }
+#ifdef PRIVATE_RAID
+    if (create && !data_write_allowed()) {
+        close(lifecycle);
+        return fail(UNAVAILABLE, "private_area_unavailable");
+    }
+#endif
+    /* Persist an unpublished intent before touching MD. A failed operation
+     * can resume only for this exact group, GID and seal. Rollback restores
+     * the intent, never a grant or an untracked accessible directory. */
+    if (create && !create->token[0]) {
+        unsigned char nonce[16];
+        if (getrandom(nonce, sizeof(nonce), GRND_NONBLOCK) != (ssize_t)sizeof(nonce)) {
+            close(lifecycle);
+            return fail(UNAVAILABLE, "private_area_unavailable");
+        }
+        for (size_t i = 0; i < sizeof(nonce); ++i)
+            snprintf(create->token + 2*i, 3, "%02x", (unsigned)nonce[i]);
+        struct private_area *pending = &state->private.areas[state->private.count++];
+        *pending = *create;
+        pending->entry.groups[0].permission = SHARE_NONE;
+        pending->pending = true;
+        if (!store_private(state)) {
+            close(lifecycle);
+            return fail(UNAVAILABLE, "private_area_unavailable");
+        }
+    }
+    if (create && (!private_area_create(create->entry.groups[0].gid, create->token) ||
+                   !private_area_valid(create->entry.groups[0].gid, create->token) ||
+                   !validate_share_config(&next, &policy))) {
+        close(lifecycle);
+        return fail(UNAVAILABLE, "private_area_pending");
+    }
     if (active && command(stop, -1, -1) != 0) {
         close(lifecycle);
         return fail(UNAVAILABLE, "samba_stop_unconfirmed");
     }
-    if (store_shares(state, after) && (!active || start_samba_mode(mode, descriptor))) {
+    if ((area ? store_private(&next) : store_shares(&next, after)) && (!active || start_samba_mode(mode, descriptor))) {
         close(lifecycle);
-        return shares_view(state, after, include_directories);
+        return shares_view(&next, after, include_directories);
     }
     bool stopped = !active || command(stop, -1, -1) == 0;
-    bool restored = store_shares(state, before) && stopped && (!active || start_samba_mode(mode, descriptor));
+    bool restored = (area ? store_private(state) : store_shares(state, before)) && stopped && (!active || start_samba_mode(mode, descriptor));
     close(lifecycle);
     if (!restored)
         return fail(UNAVAILABLE, "samba_share_rollback_unconfirmed");
@@ -1719,6 +1920,10 @@ int main(int argc, char **argv)
     if (setrlimit(RLIMIT_CORE, &no_core) != 0)
         return fail(UNAVAILABLE, "core_limit");
     umask(077);
+    bool prepare = false;
+#ifdef PRIVATE_RAID
+    prepare = argc == 3 && (!strcmp(argv[1], "--prepare-private") || !strcmp(argv[1], "--reconcile-private")) && !strcmp(argv[2], "6");
+#endif
     bool render = (argc == 3 || argc == 4) && !strcmp(argv[1], "--render") &&
         (argc == 3 || !strcmp(argv[3], "yes") || !strcmp(argv[3], "no"));
     bool shares_get = argc == 2 && (!strcmp(argv[1], "shares-get") || !strcmp(argv[1], "shares-view"));
@@ -1737,12 +1942,12 @@ int main(int argc, char **argv)
         (argc == 3 && !strcmp(argv[1], "--legacy-reserved") && account_name(argv[2]));
     bool internal = argc == 4 && !strcmp(argv[1], "--apply") && known_action(argv[2]);
     const char *action = internal ? argv[2] : argc == 2 ? argv[1] : "";
-    if (!project && !reserved && !render && !internal && !linked_lookup && !sync && !shares_get && !state_format &&
+    if (!prepare && !project && !reserved && !render && !internal && !linked_lookup && !sync && !shares_get && !state_format &&
         !shares_change && !shares_validate && !roots && !roots_locked &&
         strcmp(action, "get") && !known_action(action))
         return fail(INVALID, "invalid_action");
 
-    if ((project || render || internal || sync || shares_get || shares_change || shares_validate || state_format ||
+    if ((prepare || project || render || internal || sync || shares_get || shares_change || shares_validate || state_format ||
          roots || roots_locked || known_action(action)) && !initial_mount_namespace())
         return fail(UNAVAILABLE, "initial_mount_namespace_required");
     struct state state = {0};
@@ -1751,6 +1956,9 @@ int main(int argc, char **argv)
         !shares_validate && !roots_locked && !state_format ? LOCK_EX : 0;
     if (!load(&state, lock))
         return fail(UNAVAILABLE, "verified_state_required");
+#ifdef PRIVATE_RAID
+    if (prepare) return prepare_private(&state, !strcmp(argv[1], "--reconcile-private"));
+#endif
     if (roots)
         return file_roots(&state, argv[2], argv[3], argv[4]);
     if (roots_locked)
@@ -1760,11 +1968,14 @@ int main(int argc, char **argv)
         json_auto_t *record = read_shares(&state);
         struct share_policy policy;
         if (shares_validate)
-            return share_policy_parse(record, argv[2], &policy) &&
+            return share_policy_parse(record, argv[2], &policy) && private_names_ok(&state.private, &policy, argv[2]) &&
                 (!strcmp(argv[3], ".") || share_policy_directory_name(argv[3])) ?
                 OK : fail(CONFLICT, "samba_share_policy_invalid");
         if (!share_policy_parse(record, state.share, &policy))
             return fail(UNAVAILABLE, "samba_share_policy_unavailable");
+        /* A rollback may have introduced a legacy name. Leave ordinary
+         * shares accessible and suppress only the conflicting private one. */
+        private_conflicts(&state.private, &policy, state.share);
         if (state_format) {
             if (!shared_state_descriptor(&state, argv[2]))
                 return fail(UNAVAILABLE, "verified_state_lock_required");
@@ -1777,7 +1988,7 @@ int main(int argc, char **argv)
             return shares_view(&state, record, !strcmp(argv[1], "shares-get"));
         if (shares_change)
             return shares_set(&state, record, &policy, !strcmp(argv[1], "shares-set"));
-        if (!policy.count && !policy.primary_by_group && !policy.primary.encryption_optional &&
+        if (!state.private.count && !policy.count && !policy.primary_by_group && !policy.primary.encryption_optional &&
             json_array_size(json_object_get(state.record, "users")) == 0 &&
             json_array_size(json_object_get(state.record, "native")) == 0)
             return OK;
