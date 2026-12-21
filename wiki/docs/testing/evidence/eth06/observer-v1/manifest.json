@@ -1,0 +1,48 @@
+{
+  "attachments": {
+    "check05.json": "26a73eeed07d254ddd3ec2d36f5f265c72d5df0121bcfcfc9a3ed5a3921f32a8",
+    "coverage.json": "11c90ee84c11f3058398f46a8244f43d87bca60e80ebb7679d40efe93994f02a",
+    "fd-equivalence.json": "278964d1efd8d3c380bdc3871d028091013bf110d79207e5fd81f86f73c4e8f5",
+    "fork.json": "8a6cc7d94dbc30d72896fdb7a8e247ed15c63772fdb40afca534ede5969274e9",
+    "fragment-check.json": "ea42a346ffbb88cd3dfd417e555c550475717aef1302a1f39ad80caca4d87d06",
+    "freeze.json": "8ea95e853f47e271920b9cf6760ac04599ebfca2807412e3358e950a7b5df1b2",
+    "guest-02.json": "627293367948bf57f0002448d6077c590e9f0ed6835d937400d72cabac30b1a7",
+    "guest-04.json": "feab5dfec6b60b01a69d4855836693438bf0cde812cc7ef3c4ef81855695303c",
+    "guest-05.json": "42bdeb45a93143a3e81825ff03112fa8a5da6249306b7a4d6e73f38d9e5ce801",
+    "guest-06.json": "833af6f39a0f9d90c7aa2f2348ad1967e9d37c87ac11462c3f8e473027ab9a31",
+    "guest-07.json": "22c0197a8972eb2d8e9072f24cb0269b4a3fdb837bf200e6ae508f42ac4e8371",
+    "guest-08.json": "0fd334c73f28f43143640faee421bb7279122e16a0f2620c7a554bd037e55776",
+    "guest-check.json": "5daf72df7fabf459d00301fe8b380c78e6215283d176de6b9e57a17d27cdd45c",
+    "guest-explicit.json": "a5afb1e8ae986eb24a7f73b5c72d73821f07fc0c8415f76ce2077d3ac38ebe93",
+    "health-check.json": "1d1c70abb01aadd00d09f46ff500f8b3e77b80cbfa8aaf490ee7e39cedff5190",
+    "health-forks.json": "04975b84dd5925b4bd2b945da77b6ee62fc3d96b86ee891202118426f9bceedd",
+    "listener-review.json": "35208c401f2389e17c28009913dcbc0553053662fe487bd699c2c9295a95538f",
+    "order.json": "95efe102f6dbe701d89e33f6a882685c53deba2ff53132ba5cf5f7848b9d1daa",
+    "prediction.json": "4144f0701ff7430a1180d54d4432ccf33b8d5d5ac3884130452007fd2178a2c6",
+    "sensitivity.json": "c22d86f23e6eb122452a58605b10c50a5ae0f38b4372c014b12525eaed081004",
+    "sweep-plan.json": "e23039a3c0655d6b93c5384c5f3e8d28cdaa016c7e2f613b09e75d72342d2715"
+  },
+  "fit_allowed": false,
+  "promotion": false,
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01",
+    "E=../../../wiki/docs/testing/evidence/eth06",
+    "V=\"$E/observer-v1\"",
+    "python3 -B -m eth06.observer.sweep --plan | cmp - \"$V/sweep-plan.json\"",
+    "p=$(mktemp)",
+    "python3 -B -m eth06.observer.sweep >\"$p\"",
+    "python3 -B -m eth06.observer.forecast <\"$p\" | cmp - \"$V/prediction.json\"",
+    "python3 -B -m eth06.observer.check05 \"$V/prediction.json\" <\"$p\" | cmp - \"$V/check05.json\"",
+    "python3 -B -m eth06.observer.guest_check \"$V\" --explicit | cmp - \"$V/guest-explicit.json\"",
+    "python3 -B -m eth06.observer_sensitivity | cmp - \"$V/sensitivity.json\"",
+    "python3 -B -m eth06.observer.compare | cmp - \"$V/order.json\"",
+    "rm -f \"$p\""
+  ],
+  "sources": {
+    "branch": "experimental/kirkwood-sim",
+    "code": "95349914ff8366906798b98faa4dd38e09838d50",
+    "design": "Retrospective checks. Only the future physical comparison is prospective. Private guest inputs and exact ARM environment required for recapture. No physical authorization."
+  },
+  "topic": "eth06",
+  "version": "observer-v1"
+}

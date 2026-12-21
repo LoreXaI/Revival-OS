@@ -1,0 +1,382 @@
+{
+  "input_sha256": "b0a1e75af6cae0d6ff71a3772ab6d56d2f60ca2367a69340e545f88d3ed5436c",
+  "scope": "local synthetic inputs only",
+  "tests": {
+    "busybox_host": {
+      "bare": {
+        "duplicate_socket": {
+          "historical": {
+            "emitted_signature": false,
+            "rc": 1
+          },
+          "prospective": {
+            "emitted_signature": false,
+            "rc": 1
+          }
+        },
+        "matching": {
+          "historical": {
+            "emitted_signature": true,
+            "rc": 0
+          },
+          "prospective": {
+            "emitted_signature": true,
+            "rc": 0
+          }
+        },
+        "missing_matching_fd": {
+          "historical": {
+            "emitted_signature": false,
+            "rc": 1
+          },
+          "prospective": {
+            "emitted_signature": false,
+            "rc": 1
+          }
+        },
+        "missing_socket": {
+          "historical": {
+            "emitted_signature": false,
+            "rc": 1
+          },
+          "prospective": {
+            "emitted_signature": false,
+            "rc": 1
+          }
+        },
+        "missing_stat": {
+          "historical": {
+            "emitted_signature": false,
+            "rc": 1
+          },
+          "prospective": {
+            "emitted_signature": false,
+            "rc": 1
+          }
+        },
+        "wrong_executable": {
+          "historical": {
+            "emitted_signature": false,
+            "rc": 1
+          },
+          "prospective": {
+            "emitted_signature": false,
+            "rc": 1
+          }
+        }
+      },
+      "captured": {
+        "duplicate_socket": {
+          "historical": {
+            "emitted_signature": false,
+            "rc": 1
+          },
+          "prospective": {
+            "emitted_signature": false,
+            "rc": 1
+          }
+        },
+        "matching": {
+          "historical": {
+            "emitted_signature": true,
+            "rc": 0
+          },
+          "prospective": {
+            "emitted_signature": true,
+            "rc": 0
+          }
+        },
+        "missing_matching_fd": {
+          "historical": {
+            "emitted_signature": true,
+            "rc": 0
+          },
+          "prospective": {
+            "emitted_signature": false,
+            "rc": 1
+          }
+        },
+        "missing_socket": {
+          "historical": {
+            "emitted_signature": false,
+            "rc": 1
+          },
+          "prospective": {
+            "emitted_signature": false,
+            "rc": 1
+          }
+        },
+        "missing_stat": {
+          "historical": {
+            "emitted_signature": false,
+            "rc": 1
+          },
+          "prospective": {
+            "emitted_signature": false,
+            "rc": 1
+          }
+        },
+        "wrong_executable": {
+          "historical": {
+            "emitted_signature": true,
+            "rc": 0
+          },
+          "prospective": {
+            "emitted_signature": false,
+            "rc": 1
+          }
+        }
+      },
+      "explicit_caller_check": {
+        "duplicate_socket": {
+          "historical": {
+            "emitted_signature": false,
+            "rc": 1
+          },
+          "prospective": {
+            "emitted_signature": false,
+            "rc": 1
+          }
+        },
+        "matching": {
+          "historical": {
+            "emitted_signature": true,
+            "rc": 0
+          },
+          "prospective": {
+            "emitted_signature": true,
+            "rc": 0
+          }
+        },
+        "missing_matching_fd": {
+          "historical": {
+            "emitted_signature": true,
+            "rc": 0
+          },
+          "prospective": {
+            "emitted_signature": false,
+            "rc": 1
+          }
+        },
+        "missing_socket": {
+          "historical": {
+            "emitted_signature": false,
+            "rc": 1
+          },
+          "prospective": {
+            "emitted_signature": false,
+            "rc": 1
+          }
+        },
+        "missing_stat": {
+          "historical": {
+            "emitted_signature": false,
+            "rc": 1
+          },
+          "prospective": {
+            "emitted_signature": false,
+            "rc": 1
+          }
+        },
+        "wrong_executable": {
+          "historical": {
+            "emitted_signature": true,
+            "rc": 0
+          },
+          "prospective": {
+            "emitted_signature": false,
+            "rc": 1
+          }
+        }
+      }
+    },
+    "dash": {
+      "bare": {
+        "duplicate_socket": {
+          "historical": {
+            "emitted_signature": false,
+            "rc": 1
+          },
+          "prospective": {
+            "emitted_signature": false,
+            "rc": 1
+          }
+        },
+        "matching": {
+          "historical": {
+            "emitted_signature": true,
+            "rc": 0
+          },
+          "prospective": {
+            "emitted_signature": true,
+            "rc": 0
+          }
+        },
+        "missing_matching_fd": {
+          "historical": {
+            "emitted_signature": false,
+            "rc": 1
+          },
+          "prospective": {
+            "emitted_signature": false,
+            "rc": 1
+          }
+        },
+        "missing_socket": {
+          "historical": {
+            "emitted_signature": false,
+            "rc": 1
+          },
+          "prospective": {
+            "emitted_signature": false,
+            "rc": 1
+          }
+        },
+        "missing_stat": {
+          "historical": {
+            "emitted_signature": false,
+            "rc": 2
+          },
+          "prospective": {
+            "emitted_signature": false,
+            "rc": 1
+          }
+        },
+        "wrong_executable": {
+          "historical": {
+            "emitted_signature": false,
+            "rc": 1
+          },
+          "prospective": {
+            "emitted_signature": false,
+            "rc": 1
+          }
+        }
+      },
+      "captured": {
+        "duplicate_socket": {
+          "historical": {
+            "emitted_signature": false,
+            "rc": 1
+          },
+          "prospective": {
+            "emitted_signature": false,
+            "rc": 1
+          }
+        },
+        "matching": {
+          "historical": {
+            "emitted_signature": true,
+            "rc": 0
+          },
+          "prospective": {
+            "emitted_signature": true,
+            "rc": 0
+          }
+        },
+        "missing_matching_fd": {
+          "historical": {
+            "emitted_signature": false,
+            "rc": 1
+          },
+          "prospective": {
+            "emitted_signature": false,
+            "rc": 1
+          }
+        },
+        "missing_socket": {
+          "historical": {
+            "emitted_signature": false,
+            "rc": 1
+          },
+          "prospective": {
+            "emitted_signature": false,
+            "rc": 1
+          }
+        },
+        "missing_stat": {
+          "historical": {
+            "emitted_signature": false,
+            "rc": 2
+          },
+          "prospective": {
+            "emitted_signature": false,
+            "rc": 1
+          }
+        },
+        "wrong_executable": {
+          "historical": {
+            "emitted_signature": false,
+            "rc": 1
+          },
+          "prospective": {
+            "emitted_signature": false,
+            "rc": 1
+          }
+        }
+      },
+      "explicit_caller_check": {
+        "duplicate_socket": {
+          "historical": {
+            "emitted_signature": false,
+            "rc": 1
+          },
+          "prospective": {
+            "emitted_signature": false,
+            "rc": 1
+          }
+        },
+        "matching": {
+          "historical": {
+            "emitted_signature": true,
+            "rc": 0
+          },
+          "prospective": {
+            "emitted_signature": true,
+            "rc": 0
+          }
+        },
+        "missing_matching_fd": {
+          "historical": {
+            "emitted_signature": false,
+            "rc": 1
+          },
+          "prospective": {
+            "emitted_signature": false,
+            "rc": 1
+          }
+        },
+        "missing_socket": {
+          "historical": {
+            "emitted_signature": false,
+            "rc": 1
+          },
+          "prospective": {
+            "emitted_signature": false,
+            "rc": 1
+          }
+        },
+        "missing_stat": {
+          "historical": {
+            "emitted_signature": false,
+            "rc": 1
+          },
+          "prospective": {
+            "emitted_signature": false,
+            "rc": 1
+          }
+        },
+        "wrong_executable": {
+          "historical": {
+            "emitted_signature": false,
+            "rc": 1
+          },
+          "prospective": {
+            "emitted_signature": false,
+            "rc": 1
+          }
+        }
+      }
+    }
+  }
+}

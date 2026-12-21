@@ -1,0 +1,98 @@
+{
+  "anchors": {
+    "assumed_health_ns": 780000000,
+    "assumed_irq_ns": 10000000,
+    "tx1": [
+      28757400,
+      63592655
+    ],
+    "tx8": [
+      224575282,
+      496813865
+    ]
+  },
+  "assumed_pct_of_shell_health_irq": {
+    "local": [
+      10,
+      25
+    ],
+    "relay": [
+      5,
+      25
+    ],
+    "shell": [
+      100,
+      100
+    ]
+  },
+  "axes": {
+    "arm": [
+      "shell",
+      "local",
+      "relay"
+    ],
+    "background_ms_per_8MiB": [
+      100,
+      200,
+      300
+    ],
+    "dashboard_ms_per_s": [
+      0,
+      50,
+      100
+    ],
+    "delivery_batch": [
+      1,
+      2
+    ],
+    "health_period_s": [
+      2,
+      4,
+      8
+    ],
+    "health_phase_16ths": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15
+    ],
+    "observer_scale_pct": [
+      50,
+      100,
+      150
+    ],
+    "pulse_parts": [
+      1,
+      8
+    ]
+  },
+  "dashboard_phase_ms": 150,
+  "fit_allowed": false,
+  "historical_check": "all four endpoints on BOTH arms within 10 percent, absolute deltas within 20 percent or 100 ms, whichever larger",
+  "inputs": {
+    "net": "7b38a4075ac4eaf1a316caa93b98c8cc82c70de5b75bb325c9034d38c5ae491f",
+    "quiet": "8b4e77d28056c9d0a1c06e527c947f673c2d3f1dc91253f2e180c0171cb2a456"
+  },
+  "irq_phase_ms": 500,
+  "operational_qualification": false,
+  "physical_profile": {
+    "dashboard_ms_per_s": 0,
+    "health_period_s": 4
+  },
+  "projection": "equal grid weights, p10/p50/p90 nearest rank; phase MAD within cell",
+  "pulse_spacing_ms": 100,
+  "retrospective_pair": "same inputs except phase, all ordered distinct phases",
+  "schema": "eth06-observer-s1-study-v1",
+  "targets": [
+    "elapsed_ns",
+    "gap45_ns",
+    "busy_ns",
+    "worker_ns"
+  ],
+  "tolerances_are_diagnostic_only": true,
+  "worker_extra_ms_per_8MiB": 80
+}

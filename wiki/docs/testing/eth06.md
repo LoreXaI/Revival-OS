@@ -78,6 +78,62 @@ Sulle quattro coppie di GET abbiamo provato un modello semplice. A parità di fo
 
 [SHA256SUMS.txt](evidence/eth06/guard-v1/SHA256SUMS.txt) · [audit.json](evidence/eth06/guard-v1/audit.json) · [manifest.json](evidence/eth06/guard-v1/manifest.json) · [quiet-tail.json](evidence/eth06/guard-v1/quiet-tail.json)
 
+### Quanto pesa la fase della sorveglianza?
+
+**La fase può spostare la pausa. Da sola non spiega la coppia 05 nel modello provato.** Abbiamo congelato le previsioni prima del confronto fisico. I tempi storici della coppia erano già noti. Solo la verifica retrospettiva li legge. Nessun aggiornamento dei coefficienti per avvicinarsi alla coppia.
+
+Il [simulatore Kirkwood](https://github.com/LoreXaI/Revival-OS/tree/95349914ff8366906798b98faa4dd38e09838d50/tools/kirkwood-sim/qk01/eth06/observer) usa il core singolo di SIM-05. Nelle 7.776 combinazioni variano costo CPU, controllo salute ogni 2, 4 o 8 s, otto fasi, distribuzione del lavoro nel tempo, carico concorrente, dashboard e cadenza delle consegne. Il profilo primario ha salute ogni 4 s e IRQ ogni secondo, GET Samba H3/S1 cifrato da 49 MiB in RAM, sei READ da 8 MiB e una da 1 MiB, senza NFS e dashboard. I [6,13 MiB/s con NFS limitato](https://github.com/LoreXaI/Revival-OS/blob/138d4fc84636ec1a53ae347e3f36a475d4835ae0/wiki/docs/testing/evidence/smb-cesa/r4/smb-h-r4.tsv) appartengono a r4 H120, fuori da questo profilo.
+
+**Osservazioni indipendenti.** MEM-02 fornisce per 8 MiB TX stock 224,575 ms di CPU del thread e 496,814 ms trascorsi, mediane di sei repliche. In quiete i due alberi hanno ricevuto 156 e 8 tick dai figli in otto secondi. Il 20,5% è un accredito in quella finestra. Mancano ancora il costo marginale e la sua distribuzione.
+
+**Ipotesi di costo.** Ripartire i tick su due periodi di salute e otto IRQ dà 780 e 10 ms a periodo. La griglia usa dal 50% al 150% di questa base. Per il C ipotizza rispettivamente il 10% e il 25% del costo shell, per la decisione sul PC con lettore interno il 5% e il 25%. Il worker ha costo fisso. Il modello non riproduce le retroazioni di TCP, memoria e priorità dello scheduler.
+
+| Osservatore | MiB/s mediani | p10–p90 | Incremento appaiato mediano | MAD della durata fra fasi |
+|---|---:|---:|---:|---:|
+| Shell | 7,981 | 6,526–9,738 | riferimento | 101,8 ms |
+| C persistente | 9,397 | 8,364–10,676 | +16,38% | 11,5 ms |
+| Lettore C con decisione sul PC | 9,438 | 8,420–10,724 | +16,56% | 3,75 ms |
+
+Sono 288 scenari per braccio con pesi uniformi. I percentili descrivono la griglia. La MAD è la mediana degli scarti assoluti dalla mediana nelle otto fasi, poi riassunta sui 36 gruppi. In tutti i gruppi la dispersione simulata scende per entrambi i prototipi. La piccola differenza fra i due dipende dai risparmi ipotizzati. B ha verificato separatamente griglia e contrasti.
+
+**Coppia 05 con dashboard attiva.** La durata passa da 6,097 a 7,509 s e la pausa fra quarta e quinta risposta da 2,037 a 3,206 s. La CPU attiva aumenta di 1,550 s e il worker di 0,030 s. A parità di ogni altro parametro, con salute ogni 4 s, 25 dei 4.032 confronti ordinati fra fasi riproducono entrambi gli scarti temporali, 15 anche gli scarti CPU. Nessuno riproduce insieme scarti e livelli assoluti. Tolleranze del piano pari al 10% sui livelli e al maggiore fra 100 ms e il 20% dello scarto storico sulle differenze. I confronti condividono finestre e non sono repliche indipendenti.
+
+### Esperimento ARM926 con Samba cifrato
+
+Nel guest QK-01 abbiamo usato smbd S1, tx.so e SMB 3.1.1 con cifratura software. Il guest usa 8139cp e una seriale per i controlli. Le READ sono seriali. Per ogni osservatore abbiamo eseguito lo stesso sottoinsieme dei controlli su valori sintetici, con undici letture, ricerca fra sedici descrittori e confronto locale o sul PC. Mancano le due sessioni SSH indipendenti e la verifica dinamica completa di salute e servizi. I tempi del guest restano separati dal tempo simulato e dal NAS.
+
+Nella prima versione ridotta una selezione per nome poteva saltare un campo mancante. Dopo l'enumerazione esplicita, i tre lettori concordano su 28 casi ciascuno. I tentativi precedenti restano separati. La serie 07 comprende sei GET in ordine speculare. La 08 ne comprende dodici e sposta il controllo da dopo la prima READ a dopo la quarta.
+
+| Frammento | Serie 07, MiB/s mediani | Serie 08, variazione pausa 4–5 | Serie 08, variazione durata GET |
+|---|---:|---:|---:|
+| Shell | 10,409 | +261,21 ms | −37,84 ms |
+| C locale | 11,881 | +4,20 ms | +11,44 ms |
+| C con decisione esterna | 11,872 | +9,94 ms | +9,14 ms |
+
+Nel caso shell una pausa locale maggiore coesiste con un GET leggermente più breve. Il numero di osservazioni è piccolo. Il confronto non misura il risparmio di CPU su H3.
+
+### Controlli prima del banco
+
+Con due processi di riferimento e 1, 4, 8 o 16 descrittori visitati per processo, la riproduzione sintetica della shell di salute registra 58, 70, 86 o 118 creazioni per campione. Sostituire undici letture esterne con primitive della shell ne elimina undici. Le 528 creazioni storiche sono globali e includono thread. Manca l'attribuzione per albero in quella finestra.
+
+Con BusyBox ARM della candidata la verifica storica del listener dentro una sostituzione di comando può emettere la firma anche se eseguibile o socket discordano nei dati sintetici. Nessuna discordanza osservata sul NAS. La correzione con uscite esplicite richiede ancora di uniformare il trattamento di un descrittore illeggibile incontrato prima della corrispondenza. Il riferimento B v2 lo tollera, la variante stretta e il C si fermano. Conserviamo le prove storiche con questo limite di copertura.
+
+L'[audit delle campagne](https://github.com/LoreXaI/Revival-OS/tree/95349914ff8366906798b98faa4dd38e09838d50/tools/kirkwood-sim/qk01/eth06/observer/README.md) distingue i 54 riferimenti MAC da 17 finestre fisiche, la CPU GnuTLS, le tabelle locali di scenario e le riserve di validazione. Fra C1 e C2 con NFS limitato, variazioni opposte dello 0,162% delle mediane basterebbero a pareggiare il throughput. Per IRQ per trama servirebbe il 6,271%. Sono soglie di sensibilità. Non applichiamo una sottrazione uniforme ai dati precedenti.
+
+**Banco sospeso.** Prima vanno verificati la stessa decisione sui guasti, l'indipendenza dei canali, la cadenza e la copertura fino all'ultimo campione. Il profilo minimo conserva le sentinelle interne. Poi confrontare quiete ordinaria e protetta. Se il riferimento cambia materialmente serve una nuova previsione distinta. Il piano di 24 GET in otto triplette misura velocità e dispersione separatamente. Le sei coppie stock restano un requisito per direct e socket.
+
+[SHA256SUMS.txt](evidence/eth06/observer-v1/SHA256SUMS.txt) · [check05.json](evidence/eth06/observer-v1/check05.json) · [coverage.json](evidence/eth06/observer-v1/coverage.json) · [fd-equivalence.json](evidence/eth06/observer-v1/fd-equivalence.json)
+
+[fork.json](evidence/eth06/observer-v1/fork.json) · [fragment-check.json](evidence/eth06/observer-v1/fragment-check.json) · [freeze.json](evidence/eth06/observer-v1/freeze.json) · [guest-02.json](evidence/eth06/observer-v1/guest-02.json)
+
+[guest-04.json](evidence/eth06/observer-v1/guest-04.json) · [guest-05.json](evidence/eth06/observer-v1/guest-05.json) · [guest-06.json](evidence/eth06/observer-v1/guest-06.json) · [guest-07.json](evidence/eth06/observer-v1/guest-07.json)
+
+[guest-08.json](evidence/eth06/observer-v1/guest-08.json) · [guest-check.json](evidence/eth06/observer-v1/guest-check.json) · [guest-explicit.json](evidence/eth06/observer-v1/guest-explicit.json) · [health-check.json](evidence/eth06/observer-v1/health-check.json)
+
+[health-forks.json](evidence/eth06/observer-v1/health-forks.json) · [listener-review.json](evidence/eth06/observer-v1/listener-review.json) · [manifest.json](evidence/eth06/observer-v1/manifest.json) · [order.json](evidence/eth06/observer-v1/order.json)
+
+[prediction.json](evidence/eth06/observer-v1/prediction.json) · [sensitivity.json](evidence/eth06/observer-v1/sensitivity.json) · [sweep-plan.json](evidence/eth06/observer-v1/sweep-plan.json)
+
 ### HTTPS statico da USB
 
 Una sola lettura pubblica da p1 su GE0 ha restituito HTTP 200 e 98.912 B con digest esatto, TLS 1.3 e TLS_CHACHA20_POLY1305_SHA256. Identità del server verificata. Eseguibile, configurazione e file invariati. Zero incremento dei settori letti e scritti su MD e sui due membri fra gli estremi. La prova funzionale non misura il throughput né attesta tutta p1. Nessun login o caricamento. Le letture da RAM e RAID restano distinte.

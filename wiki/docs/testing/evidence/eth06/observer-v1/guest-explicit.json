@@ -1,0 +1,91 @@
+{
+  "admission": false,
+  "fit_allowed": false,
+  "phase": {
+    "interim_count_per_read": {
+      "0": 11,
+      "1": 73
+    },
+    "medians": {
+      "ash-1": {
+        "elapsed_ns": 4423394973.5,
+        "gap45_ns": 683519602.5,
+        "health_overlap45_ns": 0.0,
+        "rate_MiB_s": 11.078097
+      },
+      "ash-4": {
+        "elapsed_ns": 4385558062.0,
+        "gap45_ns": 944727231.5,
+        "health_overlap45_ns": 573898763.0,
+        "rate_MiB_s": 11.173103000000001
+      },
+      "local-1": {
+        "elapsed_ns": 4083333050.0,
+        "gap45_ns": 663336912.5,
+        "health_overlap45_ns": 0.0,
+        "rate_MiB_s": 12.000392999999999
+      },
+      "local-4": {
+        "elapsed_ns": 4094770431.5,
+        "gap45_ns": 667532317.0,
+        "health_overlap45_ns": 13482403.0,
+        "rate_MiB_s": 11.966484999999999
+      },
+      "relay-1": {
+        "elapsed_ns": 4085468089.5,
+        "gap45_ns": 660941294.5,
+        "health_overlap45_ns": 0.0,
+        "rate_MiB_s": 11.9940385
+      },
+      "relay-4": {
+        "elapsed_ns": 4094610537.0,
+        "gap45_ns": 670876983.5,
+        "health_overlap45_ns": 13431397.0,
+        "rate_MiB_s": 11.9669505
+      }
+    }
+  },
+  "phase_delta_ns": {
+    "ash": {
+      "elapsed_ns": -37836911.5,
+      "gap45_ns": 261207629.0
+    },
+    "local": {
+      "elapsed_ns": 11437381.5,
+      "gap45_ns": 4195404.5
+    },
+    "relay": {
+      "elapsed_ns": 9142447.5,
+      "gap45_ns": 9935689.0
+    }
+  },
+  "physical": false,
+  "schema": "eth06-observer-guest-check-v1",
+  "strict": {
+    "interim_count_per_read": {
+      "0": 5,
+      "1": 37
+    },
+    "medians": {
+      "ash": {
+        "elapsed_ns": 4707648671.5,
+        "gap45_ns": 682166551.5,
+        "health_overlap45_ns": 0.0,
+        "rate_MiB_s": 10.4086865
+      },
+      "local": {
+        "elapsed_ns": 4124264945.5,
+        "gap45_ns": 671697393.0,
+        "health_overlap45_ns": 0.0,
+        "rate_MiB_s": 11.8809465
+      },
+      "relay": {
+        "elapsed_ns": 4127321833.0,
+        "gap45_ns": 673488352.0,
+        "health_overlap45_ns": 0.0,
+        "rate_MiB_s": 11.872134500000001
+      }
+    }
+  },
+  "transfer_to_hardware": false
+}

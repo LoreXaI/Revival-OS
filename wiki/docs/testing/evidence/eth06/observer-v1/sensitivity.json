@@ -1,0 +1,425 @@
+{
+  "causal": false,
+  "fit_allowed": false,
+  "frozen_aggregate": {
+    "SMB-encrypted+NFS-8": {
+      "c1_c2": {
+        "dashboard_p95_ns": {
+          "observed_ranges_overlap": true,
+          "per_frame": false,
+          "tie_radius_pct": 2.861194207272475
+        },
+        "dashboard_p99_ns": {
+          "observed_ranges_overlap": true,
+          "per_frame": false,
+          "tie_radius_pct": 0.2682203464150731
+        },
+        "irq_eth_per_s": {
+          "observed_ranges_overlap": false,
+          "per_frame": true,
+          "tie_radius_pct": 6.270989045850841
+        },
+        "nfs_Bps": {
+          "observed_ranges_overlap": true,
+          "per_frame": false,
+          "tie_radius_pct": 0.31546291152038947
+        },
+        "poll_per_s": {
+          "observed_ranges_overlap": false,
+          "per_frame": true,
+          "tie_radius_pct": 3.6093239132935793
+        },
+        "smb_Bps": {
+          "observed_ranges_overlap": true,
+          "per_frame": false,
+          "tie_radius_pct": 8.179988521642046e-06
+        },
+        "smb_pause_ns": {
+          "observed_ranges_overlap": true,
+          "per_frame": false,
+          "tie_radius_pct": 0.0004823505577972439
+        },
+        "softirq_fraction": {
+          "observed_ranges_overlap": true,
+          "per_frame": true,
+          "tie_radius_pct": 4.548971673534948
+        },
+        "throughput_Bps": {
+          "observed_ranges_overlap": true,
+          "per_frame": false,
+          "tie_radius_pct": 0.16207025597880034
+        }
+      },
+      "r4_c1": {
+        "dashboard_p95_ns": {
+          "observed_ranges_overlap": true,
+          "per_frame": false,
+          "tie_radius_pct": 0.9462844702061496
+        },
+        "dashboard_p99_ns": {
+          "observed_ranges_overlap": true,
+          "per_frame": false,
+          "tie_radius_pct": 1.0426340772821043
+        },
+        "irq_eth_per_s": {
+          "observed_ranges_overlap": false,
+          "per_frame": true,
+          "tie_radius_pct": 7.5759408311311764
+        },
+        "nfs_Bps": {
+          "observed_ranges_overlap": true,
+          "per_frame": false,
+          "tie_radius_pct": 0.3154569899206904
+        },
+        "poll_per_s": {
+          "observed_ranges_overlap": false,
+          "per_frame": true,
+          "tie_radius_pct": 4.619913983651699
+        },
+        "smb_Bps": {
+          "observed_ranges_overlap": true,
+          "per_frame": false,
+          "tie_radius_pct": 2.857141191839175
+        },
+        "smb_pause_ns": {
+          "observed_ranges_overlap": true,
+          "per_frame": false,
+          "tie_radius_pct": 2.2982727595244317
+        },
+        "softirq_fraction": {
+          "observed_ranges_overlap": true,
+          "per_frame": true,
+          "tie_radius_pct": 3.263435665605885
+        },
+        "throughput_Bps": {
+          "observed_ranges_overlap": true,
+          "per_frame": false,
+          "tie_radius_pct": 0.48780709299290825
+        }
+      },
+      "r4_c2": {
+        "dashboard_p95_ns": {
+          "observed_ranges_overlap": true,
+          "per_frame": false,
+          "tie_radius_pct": 3.806448080273598
+        },
+        "dashboard_p99_ns": {
+          "observed_ranges_overlap": true,
+          "per_frame": false,
+          "tie_radius_pct": 1.3108177659346747
+        },
+        "irq_eth_per_s": {
+          "observed_ranges_overlap": true,
+          "per_frame": true,
+          "tie_radius_pct": 1.3111810282826089
+        },
+        "nfs_Bps": {
+          "observed_ranges_overlap": true,
+          "per_frame": false,
+          "tie_radius_pct": 5.921658628422376e-06
+        },
+        "poll_per_s": {
+          "observed_ranges_overlap": true,
+          "per_frame": true,
+          "tie_radius_pct": 1.0122780202714934
+        },
+        "smb_Bps": {
+          "observed_ranges_overlap": true,
+          "per_frame": false,
+          "tie_radius_pct": 2.857149365150144
+        },
+        "smb_pause_ns": {
+          "observed_ranges_overlap": true,
+          "per_frame": false,
+          "tie_radius_pct": 2.2987548552484385
+        },
+        "softirq_fraction": {
+          "observed_ranges_overlap": true,
+          "per_frame": true,
+          "tie_radius_pct": 1.2874472589702062
+        },
+        "throughput_Bps": {
+          "observed_ranges_overlap": true,
+          "per_frame": false,
+          "tie_radius_pct": 0.32573941227799286
+        }
+      }
+    },
+    "SMB-encrypted+NFS-free": {
+      "c1_c2": {
+        "dashboard_p95_ns": {
+          "observed_ranges_overlap": true,
+          "per_frame": false,
+          "tie_radius_pct": 4.144215396553104
+        },
+        "dashboard_p99_ns": {
+          "observed_ranges_overlap": true,
+          "per_frame": false,
+          "tie_radius_pct": 0.9911404893067651
+        },
+        "irq_eth_per_s": {
+          "observed_ranges_overlap": false,
+          "per_frame": true,
+          "tie_radius_pct": 16.029011917227145
+        },
+        "nfs_Bps": {
+          "observed_ranges_overlap": false,
+          "per_frame": false,
+          "tie_radius_pct": 1.529703762473559
+        },
+        "poll_per_s": {
+          "observed_ranges_overlap": false,
+          "per_frame": true,
+          "tie_radius_pct": 8.929481173792498
+        },
+        "smb_Bps": {
+          "observed_ranges_overlap": true,
+          "per_frame": false,
+          "tie_radius_pct": 3.3441626846484514e-06
+        },
+        "smb_pause_ns": {
+          "observed_ranges_overlap": true,
+          "per_frame": false,
+          "tie_radius_pct": 0.7352868728363048
+        },
+        "softirq_fraction": {
+          "observed_ranges_overlap": true,
+          "per_frame": true,
+          "tie_radius_pct": 1.462796682220538
+        },
+        "throughput_Bps": {
+          "observed_ranges_overlap": false,
+          "per_frame": false,
+          "tie_radius_pct": 1.4630817122260025
+        }
+      },
+      "r4_c1": {
+        "dashboard_p95_ns": {
+          "observed_ranges_overlap": true,
+          "per_frame": false,
+          "tie_radius_pct": 5.024488931087234
+        },
+        "dashboard_p99_ns": {
+          "observed_ranges_overlap": false,
+          "per_frame": false,
+          "tie_radius_pct": 3.6469853903841933
+        },
+        "irq_eth_per_s": {
+          "observed_ranges_overlap": false,
+          "per_frame": true,
+          "tie_radius_pct": 9.991455069305964
+        },
+        "nfs_Bps": {
+          "observed_ranges_overlap": false,
+          "per_frame": false,
+          "tie_radius_pct": 1.4595794711758738
+        },
+        "poll_per_s": {
+          "observed_ranges_overlap": false,
+          "per_frame": true,
+          "tie_radius_pct": 6.507122899982042
+        },
+        "smb_Bps": {
+          "observed_ranges_overlap": true,
+          "per_frame": false,
+          "tie_radius_pct": 1.4691647384737468e-05
+        },
+        "smb_pause_ns": {
+          "observed_ranges_overlap": true,
+          "per_frame": false,
+          "tie_radius_pct": 0.0001405107822408605
+        },
+        "softirq_fraction": {
+          "observed_ranges_overlap": true,
+          "per_frame": true,
+          "tie_radius_pct": 0.23075374202642962
+        },
+        "throughput_Bps": {
+          "observed_ranges_overlap": false,
+          "per_frame": false,
+          "tie_radius_pct": 1.395967604227271
+        }
+      },
+      "r4_c2": {
+        "dashboard_p95_ns": {
+          "observed_ranges_overlap": true,
+          "per_frame": false,
+          "tie_radius_pct": 0.8821103144160567
+        },
+        "dashboard_p99_ns": {
+          "observed_ranges_overlap": true,
+          "per_frame": false,
+          "tie_radius_pct": 2.656805249798326
+        },
+        "irq_eth_per_s": {
+          "observed_ranges_overlap": false,
+          "per_frame": true,
+          "tie_radius_pct": 6.135824003581177
+        },
+        "nfs_Bps": {
+          "observed_ranges_overlap": true,
+          "per_frame": false,
+          "tie_radius_pct": 0.07013995161448204
+        },
+        "poll_per_s": {
+          "observed_ranges_overlap": false,
+          "per_frame": true,
+          "tie_radius_pct": 2.4365157047011348
+        },
+        "smb_Bps": {
+          "observed_ranges_overlap": false,
+          "per_frame": false,
+          "tie_radius_pct": 1.1347484700089072e-05
+        },
+        "smb_pause_ns": {
+          "observed_ranges_overlap": true,
+          "per_frame": false,
+          "tie_radius_pct": 0.7354273760204237
+        },
+        "softirq_fraction": {
+          "observed_ranges_overlap": true,
+          "per_frame": true,
+          "tie_radius_pct": 1.232084528690915
+        },
+        "throughput_Bps": {
+          "observed_ranges_overlap": true,
+          "per_frame": false,
+          "tie_radius_pct": 0.06712781828283156
+        }
+      }
+    }
+  },
+  "inferred_guard_cost": null,
+  "mem03_samba": {
+    "all_busy_pairs_within_cap": [],
+    "cap_ns": 667000000,
+    "contrasts": [
+      {
+        "hypothetical_deltas_ns": {
+          "dashboard_only": -394051633,
+          "fixed": -93939484,
+          "health_only": -643055113,
+          "joint": -1037106745,
+          "stress": -2592766864,
+          "zero": 0
+        },
+        "ids": [
+          "m03c-solo-aa-01-1",
+          "m03c-solo-aa-01-2"
+        ],
+        "min_abs_differential_to_cap_ns": 3443000000,
+        "observed_busy_delta_ns": -4110000000,
+        "within_fixed_cap_if_only_additive": []
+      },
+      {
+        "hypothetical_deltas_ns": {
+          "dashboard_only": -78106735,
+          "fixed": -44244038,
+          "health_only": -101729822,
+          "joint": -179836558,
+          "stress": -449591393,
+          "zero": 0
+        },
+        "ids": [
+          "m03c-solo-aa-02-1",
+          "m03c-solo-aa-02-2"
+        ],
+        "min_abs_differential_to_cap_ns": 0,
+        "observed_busy_delta_ns": 450000000,
+        "within_fixed_cap_if_only_additive": [
+          "zero",
+          "dashboard_only",
+          "health_only",
+          "joint",
+          "fixed"
+        ]
+      },
+      {
+        "hypothetical_deltas_ns": {
+          "dashboard_only": -45371711,
+          "fixed": -42615280,
+          "health_only": 203178866,
+          "joint": 157807155,
+          "stress": 394517888,
+          "zero": 0
+        },
+        "ids": [
+          "m03c-solo-aa-03-1",
+          "m03c-solo-aa-03-2"
+        ],
+        "min_abs_differential_to_cap_ns": 0,
+        "observed_busy_delta_ns": 550000000,
+        "within_fixed_cap_if_only_additive": [
+          "zero",
+          "dashboard_only",
+          "health_only",
+          "joint",
+          "stress",
+          "fixed"
+        ]
+      },
+      {
+        "hypothetical_deltas_ns": {
+          "dashboard_only": -44520025,
+          "fixed": -17403251,
+          "health_only": -28617575,
+          "joint": -73137600,
+          "stress": -182843999,
+          "zero": 0
+        },
+        "ids": [
+          "m03c-solo-aa-04-1",
+          "m03c-solo-aa-04-2"
+        ],
+        "min_abs_differential_to_cap_ns": 0,
+        "observed_busy_delta_ns": -270000000,
+        "within_fixed_cap_if_only_additive": [
+          "zero",
+          "dashboard_only",
+          "health_only",
+          "joint",
+          "stress",
+          "fixed"
+        ]
+      },
+      {
+        "hypothetical_deltas_ns": {
+          "dashboard_only": 179944053,
+          "fixed": 61829953,
+          "health_only": 192386210,
+          "joint": 372330263,
+          "stress": 930825658,
+          "zero": 0
+        },
+        "ids": [
+          "m03c-solo-aa-05-1",
+          "m03c-solo-aa-05-2"
+        ],
+        "min_abs_differential_to_cap_ns": 883000000,
+        "observed_busy_delta_ns": 1550000000,
+        "within_fixed_cap_if_only_additive": [
+          "stress"
+        ]
+      },
+      {
+        "hypothetical_deltas_ns": {
+          "dashboard_only": 284983574,
+          "fixed": 81185628,
+          "health_only": 341553264,
+          "joint": 626536838,
+          "stress": 1566342095,
+          "zero": 0
+        },
+        "ids": [
+          "m03c-solo-aa-06-1",
+          "m03c-solo-aa-06-2"
+        ],
+        "min_abs_differential_to_cap_ns": 2253000000,
+        "observed_busy_delta_ns": 2920000000,
+        "within_fixed_cap_if_only_additive": []
+      }
+    ]
+  },
+  "promotion": false,
+  "schema": "eth06-observer-sensitivity-v1"
+}

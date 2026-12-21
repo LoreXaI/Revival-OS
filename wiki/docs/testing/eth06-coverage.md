@@ -20,6 +20,8 @@ A ogni lotto chiuso si aggiorna la riga interessata con esito, fonte e prossimo 
 
 ## Prossime decisioni
 
+La [revisione 12](evidence/eth06/observer-v1/coverage.json) conserva i 38 verdetti della ripresa. La riserva RX R2 si è consumata prima del traffico. La nuova serie di quiete si è fermata prima della prima finestra senza consumare il confronto. Le [previsioni sugli osservatori](eth06.md#quanto-pesa-la-fase-della-sorveglianza) sono congelate. Resta sospeso il confronto fisico.
+
 La revisione 10 riparte dai 38 obiettivi e 88 riferimenti precedenti, con 12 documenti di ripresa distinti. La verifica passiva si riferisce allo stesso avvio della qualifica Account. I dati precedenti conservano la versione e le condizioni originali.
 
 [SHA256SUMS.txt](evidence/eth06/scope-v5/SHA256SUMS.txt) · [coverage.json](evidence/eth06/scope-v5/coverage.json) · [manifest.json](evidence/eth06/scope-v5/manifest.json)
@@ -34,7 +36,7 @@ La verifica passiva successiva alla [revisione 6](evidence/eth06/scope-v2/covera
 
 Storico della revisione 4 · [Stati](evidence/eth06/scope-v1/coverage.json) · [Provenienza](evidence/eth06/scope-v1/manifest.json) · [Impronte](evidence/eth06/scope-v1/SHA256SUMS.txt)
 
-1. **Samba.** Qualificare il costo della sorveglianza. Confrontare prima letture esterne e primitive della shell. Per il prototipo C verificare iniezioni di guasto, copertura, costi e arresti equivalenti in quiete e sotto carico. Allineare lo stato dei dischi e le richieste di salute ai bordi prima di confrontare le sei coppie stock. Mantenere sospesi direct e socket.
+1. **Samba.** Qualificare il costo della sorveglianza. Prima uniformare gli errori sui descrittori del listener e verificare la propagazione degli arresti con BusyBox ARM. Confrontare letture esterne e primitive della shell. Per il prototipo C verificare iniezioni di guasto, copertura, costi e arresti equivalenti in quiete e sotto carico. Allineare lo stato dei dischi e le richieste di salute ai bordi prima di confrontare le sei coppie stock. Mantenere sospesi direct e socket.
 2. **Protocolli e storage.** Usare [contenuto identico su oggetti distinti](eth06.md#confronto-tra-protocolli) e attestare cache e ritiro. Riprendere NFS solo con radice di laboratorio isolata, senza modificare le condivisioni di servizio.
 3. **Driver e simulatore.** Confrontare il costo della sonda spenta e accesa su una build completa, cambiare fase di campionamento e conservare nuovi dati per la previsione CPU e IRQ. [RX R2 interrotta](eth06.md#arresto-prima-del-primo-trasferimento-rx-r2), nessun dato TCP. Verificare nel guest il momento in cui il mittente recepisce l'ACK.
 4. **GE1.** Prima del cavo qualificare il ritorno sicuro della porta reale e il riavvio inatteso. Ogni modifica candidata richiede beneficio e regressioni nel proprio dominio.

@@ -1,0 +1,156 @@
+{
+  "added_files": {
+    "sample": "3a78d932163e9a7a6f5e34f074a5940ff9f4285eafefa6e2abe8a648718ce2be",
+    "sample.sh": "bb00966865879f3a353ff464d491e60ea5511b262971dacdaf1ee0c2763719bb",
+    "smbd": "320d0384a177378d55b8ea92d7e2d2c347fcb43033153ddf467ae0119146c5c6",
+    "tx.so": "8e979efb867a6430eae6d8446d8d56a198b241b48f587e336779e18721b49bbb"
+  },
+  "cases": [
+    {
+      "arm": "ash",
+      "host_completion_ns": [
+        16148537,
+        34628957,
+        53820735,
+        71582488,
+        86418361,
+        106052113,
+        117588072
+      ],
+      "samples": [
+        [
+          "H",
+          358894,
+          338955884
+        ]
+      ]
+    },
+    {
+      "arm": "local",
+      "host_completion_ns": [
+        11046524,
+        24304341,
+        34513456,
+        44898933,
+        55096398,
+        65299983,
+        67861420
+      ],
+      "samples": [
+        [
+          "H",
+          16971,
+          14846793
+        ]
+      ]
+    },
+    {
+      "arm": "relay",
+      "host_completion_ns": [
+        10663230,
+        23384882,
+        33444415,
+        43462819,
+        53525222,
+        63637246,
+        66027621
+      ],
+      "samples": [
+        [
+          "H",
+          13061,
+          13917024
+        ]
+      ]
+    },
+    {
+      "arm": "relay",
+      "host_completion_ns": [
+        10573199,
+        25553183,
+        35763958,
+        45780402,
+        55836885,
+        66027890,
+        68532646
+      ],
+      "samples": [
+        [
+          "H",
+          12970,
+          13788292
+        ]
+      ]
+    },
+    {
+      "arm": "local",
+      "host_completion_ns": [
+        12144295,
+        25824466,
+        35955391,
+        45876433,
+        55960487,
+        66340244,
+        69612787
+      ],
+      "samples": [
+        [
+          "H",
+          16990,
+          16482340
+        ]
+      ]
+    },
+    {
+      "arm": "ash",
+      "host_completion_ns": [
+        10760241,
+        28336302,
+        47163897,
+        72606559,
+        88743805,
+        110056515,
+        122537333
+      ],
+      "samples": [
+        [
+          "H",
+          25511,
+          331168654
+        ]
+      ]
+    }
+  ],
+  "closed": true,
+  "cpu": "arm926",
+  "equivalent_to_live": false,
+  "fit_allowed": false,
+  "images": {
+    "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+    "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+    "kernel": "2c0e1ba396acbaff5b01d05bbde7bfcb185c194026034667d1f4860631116819",
+    "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+    "root": "65c00ffdad2cb00efa58563571c1eae24d9935d3dbcceafa3640c78368f345fc"
+  },
+  "physical": false,
+  "schema": "eth06-observer-guest-v1",
+  "service": {
+    "aes_marvell": false,
+    "encrypted": true,
+    "guest_userspace": {
+      "effective_config": "f529fae3e6d1d40190f7c9f04ac79ecd16e5e640a52a6ecf15b8095f09d25e22",
+      "gnutls": "6da01d2a6bac1c2646c1d00fa6007a8ea883f51b7c3cd4ddab22b42ce6b449e4",
+      "smbd": "320d0384a177378d55b8ea92d7e2d2c347fcb43033153ddf467ae0119146c5c6"
+    },
+    "payload_sha256": "10b61f4064738fe49cf5ff323dc5dea2e4332fb1e4fecd2ecd72efce50a739ed",
+    "reads": [
+      131072,
+      131072,
+      131072,
+      131072,
+      131072,
+      131072,
+      16384
+    ]
+  }
+}

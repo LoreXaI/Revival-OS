@@ -1,0 +1,41 @@
+{
+  "children_each": 1,
+  "cpu_ns": null,
+  "fd_visited_per_master": {
+    "1": {
+      "cat1": 58,
+      "cat2": 116,
+      "read1": 47,
+      "read2": 94
+    },
+    "16": {
+      "cat1": 118,
+      "cat2": 236,
+      "read1": 107,
+      "read2": 214
+    },
+    "4": {
+      "cat1": 70,
+      "cat2": 140,
+      "read1": 59,
+      "read2": 118
+    },
+    "8": {
+      "cat1": 86,
+      "cat2": 172,
+      "read1": 75,
+      "read2": 150
+    }
+  },
+  "fit_allowed": false,
+  "historical_tasks": null,
+  "physical": false,
+  "schema": "eth06-health-task-fixture-v1",
+  "scripts": {
+    "gate.sh": "785817a6b4f4922e617c0b70e1362336ae850b6ea3fc756f1737ad8cac967128",
+    "health-cat.sh": "448976f796ae1754d96cffbb376374c403b5acd7bc30d69d65fe9f59734b32c3",
+    "health-read.sh": "42b9f5bb2e958d00f44102e732f427a3baccbe962226c87775ae6eea7ef8cadc",
+    "setup.sh": "5830729cc22fd02a08d4168e9a5388baba85e772a487ec65467f1899b205856d"
+  },
+  "synthetic_masters": 2
+}

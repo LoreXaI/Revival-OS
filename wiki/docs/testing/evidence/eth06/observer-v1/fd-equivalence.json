@@ -1,0 +1,42 @@
+{
+  "b_manifest_sha256": "c084b6cfaea1cba5205b1018eb29724e93784657cd5d2c63169e3144597fbc7a",
+  "outcomes": {
+    "busybox-host": {
+      "matching_link_unreadable": {
+        "strict_shell": false,
+        "v2": false
+      },
+      "no_fault": {
+        "strict_shell": true,
+        "v2": true
+      },
+      "unreadable_after_matching_link": {
+        "strict_shell": true,
+        "v2": true
+      },
+      "unreadable_before_matching_link": {
+        "strict_shell": false,
+        "v2": true
+      }
+    },
+    "dash": {
+      "matching_link_unreadable": {
+        "strict_shell": false,
+        "v2": false
+      },
+      "no_fault": {
+        "strict_shell": true,
+        "v2": true
+      },
+      "unreadable_after_matching_link": {
+        "strict_shell": true,
+        "v2": true
+      },
+      "unreadable_before_matching_link": {
+        "strict_shell": false,
+        "v2": true
+      }
+    }
+  },
+  "scope": "synthetic FD fixture; no ARM or physical observations"
+}

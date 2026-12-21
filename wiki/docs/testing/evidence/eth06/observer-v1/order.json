@@ -1,0 +1,73 @@
+{
+  "authorized": false,
+  "fit_allowed": false,
+  "order": [
+    [
+      1,
+      [
+        "shell",
+        "local",
+        "relay"
+      ]
+    ],
+    [
+      3,
+      [
+        "local",
+        "relay",
+        "shell"
+      ]
+    ],
+    [
+      5,
+      [
+        "relay",
+        "shell",
+        "local"
+      ]
+    ],
+    [
+      7,
+      [
+        "shell",
+        "local",
+        "relay"
+      ]
+    ],
+    [
+      9,
+      [
+        "relay",
+        "local",
+        "shell"
+      ]
+    ],
+    [
+      11,
+      [
+        "local",
+        "shell",
+        "relay"
+      ]
+    ],
+    [
+      13,
+      [
+        "shell",
+        "relay",
+        "local"
+      ]
+    ],
+    [
+      15,
+      [
+        "relay",
+        "local",
+        "shell"
+      ]
+    ]
+  ],
+  "phase_unit": "1/16 of health interval until next target",
+  "profile": "4s health, 1s IRQ, isolated 49 MiB stock, no dashboard or NFS",
+  "schema": "eth06-observer-order-v1"
+}
