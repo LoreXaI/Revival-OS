@@ -21,7 +21,129 @@ def write(path, contents, mode=0o600):
     path.chmod(mode)
 
 
-def exercise(work, busybox):
+def wake_sequences(work, members, sample, commands):
+    """Use the deployed state machine, including the thermal and protection handoff."""
+    root = work / "run/revival-storage-health"
+    marker = work / "run/revival-storage-maintenance/active"
+    memory = root / "confirmed-1"
+    write(work / "interval", "30\n")
+
+    def step(t, mode, action="thermal", reads=None):
+        if reads is None:
+            reads = int((members[1] / "stat").read_text().split()[0])
+        write(work / "sdc-mode", mode + "\n")
+        write(members[1] / "stat", f"{reads} 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0\n")
+        value = sample(t, action)["disks"][1]
+        if value["power_state"] == "unknown":
+            assert (root / "thermal").read_text().splitlines()[2].split()[3] == "unknown"
+            assert (root / "protection-input").read_text().splitlines()[2].split()[2:5] == [
+                "unknown", "-", "-"]
+        assert len((root / "power-1").read_text().split()) == 15
+        return value
+
+    def begin(t, *, reads=None):
+        assert step(t, "standby")["power_state"] == "standby"
+        before = len(commands())
+        value = step(t + 33, "unsupported", reads=reads)
+        assert value["power_state"] == "unknown" and len(commands()) == before
+        return value["energy"]["observed_wakes"]
+
+    # H3 sampler stamps with an additional cache hit and a cron handoff.
+    write(work / "sdb-mode", "standby\n")
+    step(3270, "healthy")
+    count = begin(3335)
+    assert step(3370, "healthy", "sample")["power_state"] == "unknown"
+    first = step(3401, "healthy", "sample", 13)
+    assert first["energy"]["observed_wakes"] == count + 1
+    assert first["energy"]["last_wake_cause"] == "block-io"
+    assert first["sampled_uptime_seconds"] == 3401
+    assert step(3402, "healthy", reads=13)["energy"]["observed_wakes"] == count + 1
+    assert step(3434, "standby", reads=13)["power_state"] == "standby"
+
+    # No new I/O at the positive probe. An I/O observed at the uncertain
+    # step alone must not be reported as a known cause at the next step.
+    count = begin(3500, reads=14)
+    n = len(commands())
+    again = step(3575, "healthy", reads=14)
+    assert again["energy"]["observed_wakes"] == count + 1
+    assert again["energy"]["last_wake_cause"] == "unknown"
+    assert again["sampled_uptime_seconds"] == 3575 and len(commands()) == n + 1
+    count = begin(3600)
+    assert step(3660, "error")["power_state"] == "unknown"
+    assert step(3676, "healthy")["energy"]["observed_wakes"] == count
+    count = begin(3700)
+    assert step(3766, "standby")["energy"]["observed_wakes"] == count
+    assert step(3799, "healthy")["energy"]["observed_wakes"] == count + 1
+
+    # Lost, torn, malformed, obsolete or temporally impossible confirmation.
+    for i, fault in enumerate(("missing", "incomplete", "future", "extra", "wrong", "suspended")):
+        t = 3850 + 90*i
+        count = begin(t)
+        key, state, stamp = memory.read_text().split()
+        if fault == "missing":
+            memory.unlink()
+        elif fault == "incomplete":
+            write(memory, f"{key} standby {stamp}")
+        elif fault == "future":
+            write(memory, f"{key} standby {t+34}\n")
+        elif fault == "extra":
+            write(memory, f"{key} standby {stamp} more\n")
+        elif fault == "wrong":
+            write(memory, f"invalid standby {stamp}\n")
+        else:
+            pm = members[1] / "device/power/runtime_status"
+            write(pm, "suspended\n")
+            assert step(t+40, "healthy")["power_state"] == "host-suspended"
+            write(pm, "active\n")
+        assert step(t+66, "healthy")["energy"]["observed_wakes"] == count
+
+    # Missing optional memory must leave the protective publication intact.
+    memory.unlink()
+    memory.mkdir()
+    count = begin(4410)
+    assert step(4476, "healthy")["energy"]["observed_wakes"] == count
+    memory.rmdir()
+    sentinel = work / "untouched"
+    write(sentinel, "intact\n")
+    memory.symlink_to(sentinel)
+    count = begin(4500)
+    assert step(4566, "healthy")["energy"]["observed_wakes"] == count
+    assert sentinel.read_text() == "intact\n"
+    memory.unlink()
+
+    count = begin(4600)
+    write(marker, "active\n")
+    n = len(commands())
+    reserved = step(4666, "healthy", "sample")
+    assert reserved["energy"]["observed_wakes"] == count + 1
+    assert reserved["energy"]["smart_refresh"] == "maintenance" and len(commands()) == n
+    marker.unlink()
+
+    # Different physical generations with the same name must start clean.
+    wwid = members[1] / "device/wwid"
+    write(wwid, "naa.50014ee201230001\n")
+    begin(4700)
+    write(members[1] / "diskseq", "41\n")
+    assert step(4766, "healthy")["energy"]["observed_wakes"] == 0
+    begin(4800)
+    write(wwid, "naa.50014ee201230002\n")
+    assert step(4866, "healthy")["energy"]["observed_wakes"] == 0
+    begin(4900)
+    wwid.unlink()
+    assert step(4966, "healthy")["energy"]["observed_wakes"] == 0
+
+    # A full query losing CHECK POWER MODE after a positive probe cannot
+    # resurrect the prior standby at the next successful power observation.
+    count = begin(5000)
+    write(work / "sdc-exit", "91\n")
+    write(work / "sdc-output", "CHECK POWER MODE not implemented, exit(91)\n")
+    failed = step(5066, "healthy")
+    assert failed["power_state"] == "unknown" and failed["energy"]["observed_wakes"] == count + 1
+    (work / "sdc-output").unlink()
+    assert step(5099, "healthy")["energy"]["observed_wakes"] == count + 1
+
+
+def exercise(work, busybox, *, wakes=False):
     snapshot = work / "run/revival-storage-health/status.json"
     calls = work / "calls"
     mountinfo = work / "proc/self/mountinfo"
@@ -222,6 +344,9 @@ if [ -e "$W/submit-rc" ]; then read -r rc < "$W/submit-rc"; exit "$rc"; fi
     write(array / "md/uuid", "87654321-89ab-cdef-0123-456789abcdef\n")
     assert sample(14)["raid"]["state"] == "unmanaged" and command_log() == []
     write(array / "md/uuid", "01234567-89ab-cdef-0123-456789abcdef\n")
+    if wakes:
+        wake_sequences(work, members, sample, command_log)
+        return
     write(work / "sdc-mode", "warning\n")
     healthy = sample(20)
     assert healthy["raid"] == {"state": "healthy", "degraded": 0, "sync_action": "idle"}, healthy
@@ -856,6 +981,7 @@ if __name__ == "__main__":
         raise SystemExit("BusyBox is required.")
     with tempfile.TemporaryDirectory(prefix="revival-storage-health-") as directory:
         exercise(Path(directory), busybox)
+        exercise(Path(directory) / "wakes", busybox, wakes=True)
         readwrite_polling(Path(directory) / "readwrite", busybox)
     trend_windows(busybox)
     print("PASS managed MD identity, four HDDs, guarded SMART and trends, cache, alerts, bounded standby, packaging")
