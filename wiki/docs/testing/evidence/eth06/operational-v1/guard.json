@@ -1,0 +1,76 @@
+{
+  "adapter_suite": "87fec717fda271600f246d3ac44b57233b3b42b7617bbc1059f10eceecb84932",
+  "c_suite": "14cac08e3fe5bef910d8aefd15a16839adf4acedfc4024afe2479ba2ce473740",
+  "edge_tests": [
+    "host ok PASS",
+    "host pending PASS",
+    "host overflow PASS",
+    "host changed PASS",
+    "host prev PASS",
+    "host symlink PASS",
+    "host combo PASS",
+    "host error PASS",
+    "host corrupt PASS",
+    "host partial PASS",
+    "host badseq PASS",
+    "arm ok PASS",
+    "arm pending PASS",
+    "arm overflow PASS",
+    "arm changed PASS",
+    "arm prev PASS",
+    "arm symlink PASS",
+    "arm combo PASS",
+    "arm error PASS",
+    "arm corrupt PASS",
+    "arm partial PASS",
+    "arm badseq PASS"
+  ],
+  "fit": false,
+  "frames": [
+    "health stock 423 8273 1b79bfe0709df819f7bca58a27c8cd870eccb8e55d6c51132fb1e45b4e21b1fd",
+    "irq stock 422 1003 7516a6b230c7bb48c274d85eeed2b24ffb5d1e9408ede00f0b3063cc377664ea",
+    "health functional 423 8996 8e68bc553eaaea224344cd60546cc6fddc5ef158dfa0d319e046ee762b44950d",
+    "irq functional 422 1003 7516a6b230c7bb48c274d85eeed2b24ffb5d1e9408ede00f0b3063cc377664ea",
+    "host False shared-v3 28 same_frame 28",
+    "host True shared-v3 28 same_frame 28",
+    "arm False shared-v3 28 same_frame 28",
+    "arm True shared-v3 28 same_frame 28"
+  ],
+  "instrument": "shell v3 comparator and C fixtures",
+  "local_c": {
+    "fit_allowed": false,
+    "guest": false,
+    "local": true,
+    "negative_checks": 17,
+    "network": false,
+    "paired_samples": {
+      "5585262": {
+        "health": 2,
+        "irq": 5
+      },
+      "stock": {
+        "health": 2,
+        "irq": 5
+      }
+    },
+    "physical": false,
+    "rendered_device_only": 4
+  },
+  "physical": false,
+  "preloading": "7243f868136b2d86123998a19578a2bcd588160f3d84a55973b7f30e7018d614",
+  "shell_binding": {
+    "frames": [
+      "health stock 423 8273 1b79bfe0709df819f7bca58a27c8cd870eccb8e55d6c51132fb1e45b4e21b1fd",
+      "irq stock 422 1003 7516a6b230c7bb48c274d85eeed2b24ffb5d1e9408ede00f0b3063cc377664ea",
+      "health functional 423 8996 8e68bc553eaaea224344cd60546cc6fddc5ef158dfa0d319e046ee762b44950d",
+      "irq functional 422 1003 7516a6b230c7bb48c274d85eeed2b24ffb5d1e9408ede00f0b3063cc377664ea"
+    ],
+    "launch": false,
+    "local": true,
+    "rejections": 16
+  },
+  "supervised": [
+    "health samples 2 pause_before_dispatch_ms>=200 valid_pid post_sample PASS",
+    "irq samples 5 pause_before_dispatch_ms>=200 valid_pid post_sample PASS"
+  ]
+}

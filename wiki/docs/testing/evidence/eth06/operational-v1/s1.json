@@ -1,0 +1,45 @@
+{
+  "arm_smoke": false,
+  "arms": {
+    "both": {
+      "order": [
+        "s1-direct.patch",
+        "both.patch"
+      ],
+      "source_dso_sha256": "7e680214b3b5cce273c1314e0d0f0ef6524791a2b12a40b7f29d85b5be0244b3",
+      "staged_daemon_sha256": "3f59253ddf403bc37a519322bcd51d3de6faccf709a4aa6a7860977f332db48f",
+      "staged_dso_sha256": "1a9a4dcee3c79644c1ce8676482a11849913f1dd3f434aac61b4f32ff5cb6300",
+      "tx_c_sha256": "e86e49428ae46003c5054bfeca146993f108cfdcf442985b7149d443cacc924f"
+    },
+    "direct": {
+      "order": [
+        "s1-direct.patch"
+      ],
+      "source_dso_sha256": "44142614984a45ed7a0d1494a3f69b031efeda72183f46ed0890cde00bfda430",
+      "staged_daemon_sha256": "3f59253ddf403bc37a519322bcd51d3de6faccf709a4aa6a7860977f332db48f",
+      "staged_dso_sha256": "6606ecf61ce54b8b0c3f5b6a21521421e07b8216d770fe899c1a74bd7dcf8327",
+      "tx_c_sha256": "b74c004a15a9be7499111f4196c9f59d7e13ccbdc59f408cf90de775604e0026"
+    },
+    "socket": {
+      "order": [
+        "socket.patch"
+      ],
+      "source_dso_sha256": "a1b043c5d94daed2e9353815b756aa4dd3d3a009078e34aa021c90f8d5ca5098",
+      "staged_daemon_sha256": "3f59253ddf403bc37a519322bcd51d3de6faccf709a4aa6a7860977f332db48f",
+      "staged_dso_sha256": "ffa16481eb35e6c1974d0a5fbcaa86d441e9bd0d9ad1c88ef79def8bcfc485e4",
+      "tx_c_sha256": "f22f4286b39f9a08f6714700a0691759846562f2f1f6e8fbd17fe2a67f3aa569"
+    },
+    "stock": {
+      "order": [],
+      "source_dso_sha256": "8e979efb867a6430eae6d8446d8d56a198b241b48f587e336779e18721b49bbb",
+      "staged_daemon_sha256": "3f59253ddf403bc37a519322bcd51d3de6faccf709a4aa6a7860977f332db48f",
+      "staged_dso_sha256": "9d021320e7a89860dded4e09bedfd49477c44c97a62933fe8f60a963c58f3c1e",
+      "tx_c_sha256": "8f3240bfb5c9b13c9d1b3a9596d053b2db6eb5293b36bb80f040bea9d4bc3d78"
+    }
+  },
+  "fit_allowed": false,
+  "inventory": "17cd7188addbb32963a5bf5e8bf873eb7b59f0821824b88ec96b87ce233a5422",
+  "physical": false,
+  "storage": "e08fad155df79cfed2047ac12942c120c614b9e2",
+  "target": "f84e7320300dc3f706383d9da3c0f14327514caa1ff747437447821bc6e63794"
+}

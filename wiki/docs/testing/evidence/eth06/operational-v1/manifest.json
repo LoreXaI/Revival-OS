@@ -1,0 +1,35 @@
+{
+  "attachments": {
+    "aa-plan.json": "a6b2401313584f6d840d192db700dce892a4d52e4c7926f3fe5f037f9a5cd0b4",
+    "aa-result.json": "ef525d70f546aca18ba57d7cdccc80e32243bc92324d0aa6d93ee49e80a8bcdc",
+    "aa-rows.json": "ca60c3c30c6e6f156684b454734a2c5f9d218829356215af410eca5e020b04d3",
+    "guard.json": "e68850ecfaa93011dcd607ce0a2a10e683e3be6c848bded34a32a0aaaf3fa52a",
+    "http.json": "e82c14e54c15c0eab671e5a56f5703948fe94aa6ee61a05105cc5b6a2e2b7508",
+    "https.json": "9cd383b17baecd699e445031166bb0dc742f8a35ec3713bc89be96493f27aa38",
+    "objectives.tsv": "5695297991a54b942f95dd2ed92fd95373e4dfd0997fda5cf631da3e4ff6cdba",
+    "s1.json": "c4db421cd175d6e9bbd3c851d166639cc5869376f02eb6e157c28310c7259c78"
+  },
+  "reproduce": [
+    "cd tools/kirkwood-sim/qk01",
+    "python3 -B -m unittest eth06.observer.test_validation",
+    "python3 -B eth06/observer/functional/test_adapter.py",
+    "work=$(mktemp -d)",
+    "d=../../../wiki/docs/testing/evidence/eth06/operational-v1",
+    "python3 -B -m eth06.observer.combined --raw \"$work/grid.jsonl\" > \"$work/summary.json\"",
+    "python3 -B -m eth06.observer.validation \"$work/grid.jsonl\" \"$d/aa-plan.json\" \"$d/aa-rows.json\" --plan-sha256 a6b2401313584f6d840d192db700dce892a4d52e4c7926f3fe5f037f9a5cd0b4 --export-sha256 ca60c3c30c6e6f156684b454734a2c5f9d218829356215af410eca5e020b04d3 > \"$work/result.json\"",
+    "(cat \"$d/aa-result.json\"; echo) | cmp - \"$work/result.json\""
+  ],
+  "scope": "All AA records are synthetic. No measured throughput, fit or authorization. Guest protocol smoke, ARM inventory and local instruments only.",
+  "sources": {
+    "AA_v1": "850d4e5a7acb6280ba36b54f58e9aa7f6cf4446086853ac3ce282afbdb805c97",
+    "B1": "b1b68add8701fff9e6d073f42c8e1f4a560efe8281f4fcd3cff39d8429fc1e05",
+    "B2": "b53ff10b9c8362fd439f9a36164f77fbc4675200365e154cdc08ecb705a31e58",
+    "B2_https": "e155fbfcd5ad665acf68fa0905199291b523e88538646b70f54bad8a1adc81d5",
+    "forecast": "3a179e423dfddf57c8049ea5749686b81e17cbe3",
+    "grid": "39d712cfc99538723b86bf980431ad3981df02cf584008e714aa998ab3d34c2d",
+    "implementation": "922131a952934d6ad23ffcab8ac5759b3aaa8c48",
+    "review": "e57860cd4e99ff055bd2a91bcc55eeaaf624f3d47621897aeb49ef991da6d79e"
+  },
+  "topic": "eth06",
+  "version": "operational-v1"
+}

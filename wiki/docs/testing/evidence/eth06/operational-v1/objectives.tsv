@@ -1,0 +1,39 @@
+id	rev14_status	refs	objective	action	limit_or_prerequisite
+F0.1	in_progress	12	Samba stock e CPU fuori worker	prerequisite	Separare tempo del prodotto, guardiani e lavoro utile. Prima trasporto remoto con esito dei due proprietari e copertura dei bordi.
+F0.2	pending	2	Riferimento A/A a sei coppie	prerequisite	Dopo comparabilità F0.1 e nuovo ingresso. Sei coppie A/A valide. Nessuna finestra in questa fase.
+F1.1	covered	1	TCP PC–PC e GE0–PC, TX/RX, pari domanda e libera	preserve	Conservare TCP nativo e multistream nei versi coperti.
+F1.2	in_progress	9	Ritrasmissioni e servizio, host, direzione, protocollo e intensità	prerequisite	Distinguere finestra del mittente, ACK elaborati, DSACK e direzione. Servono endpoint correlabili per flusso.
+F1.3	covered	4	Multistream TX, RX e bidirezionale	preserve	Conservare TCP nativo e multistream nei versi coperti.
+F1.4	in_progress	1	NFS e SMB isolati e concorrenti a pari domanda e libera	prerequisite	Percorsi F3.3/4 isolati e qualificati, pari lavoro utile e domanda libera separata. Provare progresso sovrapposto.
+F2.SEG	documented_negative	1	Controllo fisico TSO/GSO reversibile	preserve	Preservare esito e stop storico TSO/GSO.
+F2.1	in_progress	0	ETH-T0 su H3, clock, wrap, costo e perdita, sonda OFF/ON	prerequisite	T0 v4 artefatti offline concordi. Mancano confezione, rientro, boot, clock e costo H3/OFF/ON. Vedi README.
+F2.2	in_progress	0	Produzione TX, scritture, socket, SKB, TSO, frammenti, descrittori e trama	prerequisite	Stessa unità di lavoro ai due capi. Distinguere scritture, socket, SKB, TSO, descrittori e trame buone.
+F2.3	in_progress	0	Completamenti TX, cause IRQ, NAPI, reclaim, lock, occupazione, stop/wake	prerequisite	Separare IE, IRQ, MAIN/EXT, NAPI e reclaim. Ai bordi conservare descrittori pendenti ed eventi misti.
+F2.4	in_progress	0	DMA e memoria, map/unmap, dimensioni, allineamenti, copie e pulizia	prerequisite	V4 conta map e unmap. Mancano tempi per taglia e allineamento. Solo offline per fault e prova di cleanup.
+F2.5	in_progress	0	RX, coalescenza, causa, mascheramento, budget, refill, completamento, riarmo e ACK	prerequisite	Ultimo MAIN, esito di completamento, riarmo, uscita e ACK correlati. Misurare risoluzione e segnalare letture omesse.
+F2.6	pending	0	Concorrenza, GE0 TX/RX e GE1, code, starvation e recupero	prerequisite	GE0 solo dopo F2.1. GE1 anche dopo F4.1 e compatibilità di namespace. Separare domanda totale e per porta.
+F3.1	covered	1	TCP sintetico TX/RX come riferimento di costo	preserve	Conservare TCP nativo e multistream nei versi coperti.
+F3.2a	in_progress	4	HTTP GET e PUT se supportate	prerequisite	Guest HTTP 04 valido solo GET su loopback. Per la LAN occorrono ruolo, isolamento e ritorno. PUT escluso.
+F3.2b	in_progress	9	HTTPS GET e PUT se supportate, TLS negoziato	prerequisite	Asset storico HTTPS separato. Per fixture RAM occorrono certificato di laboratorio, SAN, CA, TLS, peer e binario verificati.
+F3.3	blocked	10	NFS lettura e scrittura isolate, domanda pari e libera	prerequisite	NFSv3 RAM solo con export separato isolato. H3 ordinario richiede un solo export MD. Nessuna seconda tabella fisica.
+F3.4	in_progress	2	SMB cifrato S1 GET e PUT, CPU, pause e provider	prerequisite	Separare verifica funzionale del provider e percorso cifrato. Per PUT distinguere accettazione, persistenza e drenaggio.
+F3.5	pending	0	SMB non cifrato su percorso isolato e fixture sintetica	prerequisite	Solo percorso isolato dedicato. Nessuna modifica della cifratura ordinaria. Stessi contenuti, oggetti distinti, cache comparabile.
+F3.6	blocked	2	SFTP nei due versi e algoritmo negoziato	prerequisite	Identità autorizzata, jail dedicata, chiavi client e host verificate, algoritmo e ruoli nei due versi. SSH di gestione esclusa.
+F3.7	in_progress	1	DLNA, continuità e concorrenza copie	prerequisite	Richiede servizio e sorgente verificati, riproduzione continua separata dalla scansione. Nessuna scansione forzata.
+F3.8a	in_progress	1	rTorrent con peer LAN controllati	prerequisite	Peer LAN segregato, oggetto di prova, separare trasferimento, hash e recheck. Processo visibile insufficiente.
+F3.8b	blocked	1	aMule con peer LAN controllati	prerequisite	Prima attestare profilo isolabile, peer esclusivo e assenza di accessi esterni.
+F3.9	blocked	6	RAM residente, I/O RAID1 inattivo e concorrenza storage	prerequisite	NFS/SMB separati, esclusione delle identità ordinarie. Dischi già attivi con SMART corrente. Distinguere cache, settori MD e membri.
+F3.10	pending	0	Concorrenza durante check RAID1 sano e servizio utenti	prerequisite	F3.9 e check sano programmato o concordato. Conservare andamento e sovrapposizione. Nessun avvio forzato.
+F3.11	pending	0	S1 stock: isolato, NFS a 8 MiB/s e libero	prerequisite	Stock dopo F0.2. NFS assente, 8 MiB/s e libero distinti. Richiesto F3.3 per i due casi NFS.
+F3.12	pending	0	S1 direct: isolato, NFS a 8 MiB/s e libero	prerequisite	Confronto direct dopo F3.11. Verifica CESA, layout, integrità, errori e ripiego prima dell’invio.
+F3.13	pending	0	S1 socket: isolato, NFS a 8 MiB/s e libero	prerequisite	Socket dopo F3.11. Distinguere accept AF_ALG da connessioni SMB. Verificare chiusure, risorse e teardown.
+F3.14	pending	0	S1 combinato: isolato, NFS a 8 MiB/s e libero	prerequisite	Dopo singoli qualificati. Confrontare con migliore singolo e stock, misurare interazione senza sommare risparmi.
+F4.1	blocked	9	Isolamento GE1, gestione GE0 e ritorno locale i3	prerequisite	GE1 senza cavo. Servono segregazione al boot e su caduta del custode, accesso GE0, recupero i3 locale.
+F4.2	pending	1	GE0 e GE1 isolate, TX/RX e capacità simultanea	prerequisite	Dopo F4.1 e riferimenti omologhi GE0. Confronti per porta, per direzione e a domanda aggregata.
+F4.3	pending	0	Servizi sulle due porte e trasferibilità	prerequisite	F4.1/2 e percorsi F3 qualificati. Nessun trasferimento automatico da GE0.
+F5.1	in_progress	2	Modello Kirkwood/QK-01 TX/RX, code, DMA, due porte, risorse condivise	prerequisite	Separare simulazione condizionale e previsione autonoma. Modello precedente e sensibilità conservati.
+F5.2	in_progress	6	Calibrazione e validazione predittiva con riserva indipendente, controllo SIM-05	prerequisite	R1 e RX R2 consumate. Non riaprire. Ogni futura riserva richiede identificativi e previsioni distinti congelati a priori.
+F5.3	pending	0	Selezione ipotesi e consegna SIM-07	prerequisite	Senza validazione indipendente, nessuna graduatoria SIM-07. Segnalare ambiti privi di previsione.
+F6.1	in_progress	1	Valutazione separata delle patch Samba e driver	prerequisite	Valutare singolarmente beneficio, rischio e regressioni nel dominio ammesso.
+F6.2	pending	0	Integrazione nella candidata, build, boot, servizi e rollback	prerequisite	Solo dopo decisione condivisa, build pulita, servizi e ritorno verificati. Nessuna integrazione in questo lotto.
+F6.3	in_progress	2	Dossier, wiki, pubblicazione pertinente, rientro e verdetto per ogni obiettivo	prerequisite	Indicizzare fonti, stato e limiti. Solo B0 può confermare rientro e stato live nel proprio turno.

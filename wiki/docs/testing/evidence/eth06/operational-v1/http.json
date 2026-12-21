@@ -1,0 +1,36 @@
+{
+  "SHA256SUMS.http_sha256": "5a2995c574fc8cec4f70634296f5752d478f94342e0c778de5b3e1b0cba7d75e",
+  "authorization": false,
+  "checks_403": [
+    "peer",
+    "method",
+    "path",
+    "root",
+    "query"
+  ],
+  "fit_allowed": false,
+  "guest_log_sha256": "6cd835dc8da854a2d0afa1108d6006176ed92ef2a26719650c920118349ca509",
+  "guest_loopback_only": true,
+  "http-guest.arm_sha256": "b30bc28452ce5512f165823af51c35bf8259e6d6194fab4f3e9d65d1a6f14494",
+  "http.conf_sha256": "de1e18ebe8bc0bcc772ad1557014b7864ad7361c4e8a653877c2285358bd4340",
+  "http_functional": "pass",
+  "id": "eth-http-smoke-04",
+  "initrd.gz_sha256": "b9fc3f07d7024082447a6d171dffbb0f8f1128d1d8e92847cbbf060d0da1dd11",
+  "inputs.json_sha256": "c782e043b90f8ce2c42967a84f03da3664d899dc1a668c87a11fdfeb6722aedd",
+  "integrity": "bytewise compared with C generator",
+  "markers": [
+    "HTTP_CONFIG_OK",
+    "HTTP_DENY_PEER",
+    "HTTP_DENY_METHOD",
+    "HTTP_DENY_PATH",
+    "HTTP_DENY_ROOT",
+    "HTTP_DENY_QUERY",
+    "HTTP_GET_33554432_MATCH",
+    "HTTP_POSTFLIGHT_OK",
+    "ETH06_HTTP_EXIT=0"
+  ],
+  "payload_B": 33554432,
+  "performance": false,
+  "physical": false,
+  "schema": "sys01-eth06-http-guest-v2"
+}

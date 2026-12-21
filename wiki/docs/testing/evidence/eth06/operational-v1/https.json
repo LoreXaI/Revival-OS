@@ -1,0 +1,93 @@
+{
+  "authorization": false,
+  "barriers": [
+    {
+      "after_connections": 0,
+      "final_timewait": 0,
+      "process_not_clear": 0,
+      "samples": 2,
+      "tcp_not_clear": 0
+    },
+    {
+      "after_connections": 1,
+      "final_timewait": 1,
+      "process_not_clear": 0,
+      "samples": 2,
+      "tcp_not_clear": 0
+    },
+    {
+      "after_connections": 2,
+      "final_timewait": 2,
+      "process_not_clear": 1,
+      "samples": 3,
+      "tcp_not_clear": 1
+    },
+    {
+      "after_connections": 3,
+      "final_timewait": 3,
+      "process_not_clear": 0,
+      "samples": 2,
+      "tcp_not_clear": 0
+    },
+    {
+      "after_connections": 4,
+      "final_timewait": 4,
+      "process_not_clear": 1,
+      "samples": 3,
+      "tcp_not_clear": 1
+    },
+    {
+      "after_connections": 5,
+      "final_timewait": 5,
+      "process_not_clear": 0,
+      "samples": 2,
+      "tcp_not_clear": 0
+    },
+    {
+      "after_connections": 6,
+      "final_timewait": 6,
+      "process_not_clear": 0,
+      "samples": 2,
+      "tcp_not_clear": 0
+    }
+  ],
+  "fit_allowed": false,
+  "functional": "pass",
+  "guest_log_sha256": "8f13165f16e4a5b46817c49a8a28b89019faae38a9f9498b7ad46ac6aa333340",
+  "id": "eth-https-smoke-02",
+  "integrity": "C generator bytewise",
+  "mutual_tls": false,
+  "negative_cert_checks": "X509_STORE_CTX, prior to connections",
+  "payload_B": 33554432,
+  "peer_credential": "ephemeral",
+  "physical": false,
+  "protocol": "https",
+  "responses": [
+    {
+      "negotiated": "TLSv1.3 TLS_AES_256_GCM_SHA384 http/1.1",
+      "outcome": "HTTPS_DENY_PEER"
+    },
+    {
+      "negotiated": "TLSv1.3 TLS_AES_256_GCM_SHA384 http/1.1",
+      "outcome": "HTTPS_DENY_METHOD"
+    },
+    {
+      "negotiated": "TLSv1.3 TLS_AES_256_GCM_SHA384 http/1.1",
+      "outcome": "HTTPS_DENY_PATH"
+    },
+    {
+      "negotiated": "TLSv1.3 TLS_AES_256_GCM_SHA384 http/1.1",
+      "outcome": "HTTPS_DENY_ROOT"
+    },
+    {
+      "negotiated": "TLSv1.3 TLS_AES_256_GCM_SHA384 http/1.1",
+      "outcome": "HTTPS_DENY_QUERY"
+    },
+    {
+      "negotiated": "TLSv1.3 TLS_AES_256_GCM_SHA384 http/1.1",
+      "outcome": "HTTPS_GET_33554432_MATCH"
+    }
+  ],
+  "schema": "eth06-sys01-https-v1",
+  "verification": "CA+DNS SAN"
+}
