@@ -1,0 +1,59 @@
+{
+  "attachments": {
+    "checks.json": "a8a8b2067ee165ba23dc02576bd58ec65f0ce67975e8a9a2ee6b785d5f8064cb",
+    "guest-1.json": "5597460d58f3cf7dd12594190116df55c92247baae1d783cac84fba64e511088",
+    "guest-2.json": "a854330c8fc85e51250290ce06044262340c74b1622545eca052f892a37f9ac7"
+  },
+  "branch": "experimental/sys-01-functional",
+  "fit_allowed": false,
+  "promotion": false,
+  "reproduce": [
+    "See buildroot/full-system/storage-protection/QUALIFICATION.md at the code revision.",
+    "From that directory: python3 -B test-generation-qk.py ../../../wiki/docs/testing/evidence/sys-01-functional/v1/guest-*.json",
+    "Raw console, events, full guest construction and guardian replay require private inputs."
+  ],
+  "scope": "Offline functional checks only. Two isolated ARM926 guests. Synthetic hot fixture. No physical power action.",
+  "sources": {
+    "base": "cf205050549800bd6593fad9b82eab1fc34fc8c7",
+    "code": "55852628240498bb089bc457690c47de76a49423",
+    "code_sha256": {
+      "buildroot/full-system/revival-orderly-power": "11cafa547a96eb6cee84c8d24be30c01ea0d09d33e5631c3bfe942a752d51425",
+      "buildroot/full-system/revival-storage-health": "1638217e4ecb956993d2009964c029b904260e2197e2ecee78f395a6fb92741d",
+      "buildroot/full-system/revival-supervise": "ed83fb7a6919da8d3755edece80768fb2e0ae3f665200ddbd7523ae3483d1a7a",
+      "buildroot/full-system/storage-events/revival-storage-events": "881fbf0bce59e4a153d8f9262c21f2f22b04435da61eab9385f136f30adb0a10",
+      "buildroot/full-system/storage-events/test-storage-events.py": "9ddddcddd353a6d3a717cc3068abd1588588863800058e28a9f3226ef6e04054",
+      "buildroot/full-system/storage-layout/storage-raid-boot": "9fb3a757573bf02748f40582357d3ecb50e1a5f910d0f93838b903580e39ce3e",
+      "buildroot/full-system/storage-protection/QUALIFICATION.md": "e6eb2aa6b859b7f366ef6d166c1bd973d628c23ae99ab511b592026cef1cfd9a",
+      "buildroot/full-system/storage-protection/admission.h": "a1c58193c8e179ad22a61afbc9cb8ba8f40610470500ba2aecdbf50e3d323a55",
+      "buildroot/full-system/storage-protection/generation.h": "bf9f7729ab5c133e33e1c43655e228b68c5a7ce0f6aad1a8f57c91b7a4892d63",
+      "buildroot/full-system/storage-protection/protection-config": "f445da0f88ff12685ae2c3818bd2e31ea9df4107acd2e426d723b67abca529f2",
+      "buildroot/full-system/storage-protection/storage-protection-actions": "0067ff15ff8b37b9867dce38f7447a791215a601ece18ef57f21483710f8d047",
+      "buildroot/full-system/storage-protection/storage-protection.c": "0ccbf3653bb72f9b7c248c08f4f07235adc9e56d4c1c00ee60f6905a775e4990",
+      "buildroot/full-system/storage-protection/storage-protection.sh": "9360b1a65dfb81e885f0de1fa3e0f05323cd3fc30c5ed8377693b8cb21be9e7f",
+      "buildroot/full-system/storage-protection/test-admission.py": "d17981dc5c0b19c75cd5abf4ce670dde9409ba8d0ba5388fdd7cea37f4fe450d",
+      "buildroot/full-system/storage-protection/test-generation-guest.sh": "81e38ae2bacc9741411a45916e2a0f2478c5c94e0af0d7a8cab99f61034e0e04",
+      "buildroot/full-system/storage-protection/test-generation-qk.py": "28dbec0ac60bd4eacfb1ea7d4b0b8e44bde3ef7d58e8fd69c9b509a842100cea",
+      "buildroot/full-system/storage-protection/test-generation.py": "4e127b88348178cb76aaaab13b78634b72f42be8161fd3ba071cba3edd043ecd",
+      "buildroot/full-system/storage-protection/test-storage-protection-actions.py": "1c61786c04c2faa3c4dec48df68acfe3d52d717572b155d5de3757733a4699f7",
+      "buildroot/full-system/test-orderly-power.py": "b2a64da10e5185ef84755ae534c244fd6db0a1db4783e6d70f1f5c5cdf38c7ea",
+      "buildroot/full-system/test-service-supervision.py": "be52bfab7b1cf934936bb4f4b74722b0c62879f2f327409e5c08c6ec775da894",
+      "buildroot/full-system/test-storage-health.py": "39e4a6fbc37017264708eaf03ed565a7ff6d476f0fd1d208c0401e78f5d8e086",
+      "buildroot/full-system/workload/launch-audit.py": "cabce35e9cba5ddf33a0f66db6c1bd14bb736cb77f14fde0a8564b15cf06b104"
+    },
+    "private_sha256": {
+      "a/sync-a2/result.json": "266faeff354086ec8f04d05566693245813f402b006f8dcd315a42684903394c",
+      "b/guardian-binding-01/SHA256SUMS": "0588d53b9e4b9fa2f33de6b8e78402e3f4d58af8e70f6ac4dd92d454e326b369",
+      "b/guardian-faults-01/SHA256SUMS": "3ce27c98bcfc65de7f3a3ed48cdb9838bfb3dc37c63fc3810f2661a186930948",
+      "functional/a3/README.md": "3d894080b63016ac04c89074836009cbb445b05833b51ce7a103a5a692b30e74",
+      "functional/final.log": "fb30998735ab9fb300f48c2465dcf6321903f5cb924e9f0dfabbd00ec035cbd1",
+      "functional/qk/qual1/console": "07c259f8ffd238992943ed5918e30d8f703c03e25f178f84db2c3242d3aebad6",
+      "functional/qk/qual1/events": "53666980d5ddcd31d80233946e2e0083ca815077bc3b265e165c2b68857aa93c",
+      "functional/qk/qual2/console": "e8e2c81531acef5c124627ef0b6c6bcc291e9080ad6c9edaee2bcca6677e404f",
+      "functional/qk/qual2/events": "a9055f75cf175e38c4420ef5e7b55243c96330734f8f924b930948d50360c746"
+    },
+    "root_sha256": "6a9f0aadd4c1ed30c0a9de9a3bcce8a3084ac2e90ab296bca440abb377db8b1e",
+    "sim": "d1d2f8902da54a6354093b112bf0821f8fe4f8d3"
+  },
+  "topic": "sys-01-functional",
+  "version": "v1"
+}
