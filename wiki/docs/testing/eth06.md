@@ -19,6 +19,25 @@ Ogni differenza è ON meno OFF. La CPU occupata, metrica primaria, cambia segno 
 
 Nella coppia 05 di MEM-03 la richiesta 5 era già pendente alla quarta consegna. La richiesta 6 è stata inviata poco dopo. La [ricostruzione delle sei coppie e dello storico P0](evidence/eth06/v1/history.json) distingue anche le direzioni di deriva opposte. P0 registra 2,89 ritrasmissioni per MiB TCP confermato su SMB e 2,51 su NFS in concorrenza. La perdita effettiva sul filo rimane ignota.
 
+### Quanto resta fuori dal worker
+
+Due nuovi GET privati da RAM, 49 MiB ciascuno, hanno superato le verifiche di integrità e pulizia senza ritrasmissioni. Stesso osservatore in entrambe le finestre, prima dashboard senza campionamento e poi cinque risposte su cinque. Il confronto è diagnostico, con ordine fisso.
+
+| Tempo in secondi | OFF | ON | ON meno OFF |
+|---|---:|---:|---:|
+| CPU occupata sul NAS | 4,77 | 6,65 | +1,88 |
+| Di cui campo system | 3,25 | 4,89 | +1,64 |
+| Worker Samba, incluso nel totale | 1,99 | 1,95 | −0,04 |
+| Stima fuori dal worker | 2,78 | 4,70 | +1,92 |
+| Altri processi abbinabili ai due censimenti | 0,25 | 0,39 | +0,14 |
+| Residuo indicativo | 2,53 | 4,31 | +1,78 |
+
+Gli altri processi comprendono l'osservatore, che consuma circa 16 ms di CPU sull'intervallo esterno in entrambi i casi. I censimenti superano gli estremi del confronto di circa 8 ms all'inizio e di 31–38 ms alla fine. I campi CPU hanno granularità di 10 ms. Processi nati e terminati fra le letture possono sfuggire. Il tempo dei figli raccolti da un genitore può comprendere lavoro precedente e resta fuori dalle somme.
+
+Il campo system spiega gran parte della variazione contabile. Restano da identificare il lavoro di breve durata, il contributo delle guardie e gli eventuali effetti indiretti del campionamento. Il residuo non localizza il lavoro fra due READ e la coppia non dimostra causalità. Il confronto prestazionale Samba rimane sospeso.
+
+[Censimenti aggregati](evidence/eth06/accounting-v1/census.json) · [Metodo](evidence/eth06/accounting-v1/manifest.json) · [Impronte](evidence/eth06/accounting-v1/SHA256SUMS.txt)
+
 ## Riferimento TCP iniziale
 
 Con un flusso IPv4 in RAM, blocchi da 64 KiB e MTU 1500, i [due piloti fra PC](evidence/eth06/v1/pc.json) hanno trasferito 8 MiB per verso. Ryzen verso i3 ha raggiunto 4,0003 MiB/s al ricevitore, il verso opposto 3,9998 MiB/s, circa 33,55 Mbit/s. Zero ritrasmissioni nei due flussi. La serie completa comprende anche 8 MiB/s e domanda libera. Il client Intel usa TSO, GSO e GRO attivi. Sulla RTL8168h con Linux Ubuntu 6.8, SG e TSO sono spenti, GSO è richiesto ma inattivo e GRO è attivo. Le impostazioni rimangono quelle osservate.

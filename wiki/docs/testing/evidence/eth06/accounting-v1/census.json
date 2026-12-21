@@ -1,0 +1,344 @@
+{
+  "exact_attribution": false,
+  "fit_allowed": false,
+  "hz": 100,
+  "rows": [
+    {
+      "GET_ns": 5425643533,
+      "busy_ticks": 477,
+      "cpu_ticks": [
+        134,
+        0,
+        325,
+        69,
+        0,
+        0,
+        18,
+        0
+      ],
+      "dashboard": false,
+      "dashboard_errors": 0,
+      "dashboard_samples": 0,
+      "dump_rpc_ns": 4585687,
+      "end_slack_ns": 38475865,
+      "exact_attribution": false,
+      "external_estimate_ticks": 278,
+      "fit_allowed": false,
+      "id": "eth06-solo-accounting-01-1",
+      "incomplete": {
+        "ambiguous": 9,
+        "between_scans": "unobservable",
+        "exited": 4,
+        "new": 9,
+        "reused": 0,
+        "vanished": 2
+      },
+      "nonworker_includes_observer": true,
+      "observer_cpu_inner_ns": 2370490,
+      "observer_cpu_outer_ns": 15608315,
+      "retrans": 0,
+      "scans": [
+        {
+          "cpu_ns": 6340645,
+          "gone": 1,
+          "leaders": 91,
+          "marker": "quiet",
+          "rpc_ns": 14719942,
+          "wall_ns": 14110220
+        },
+        {
+          "cpu_ns": 6240910,
+          "gone": 0,
+          "leaders": 92,
+          "marker": "open",
+          "rpc_ns": 6735570,
+          "wall_ns": 6323680
+        },
+        {
+          "cpu_ns": 6996915,
+          "gone": 2,
+          "leaders": 97,
+          "marker": "close",
+          "rpc_ns": 37379888,
+          "wall_ns": 33305045
+        }
+      ],
+      "schema": "eth06-census-review-v1",
+      "start_slack_ns": 7766190,
+      "survivors": {
+        "http_hint": {
+          "cstime": 0,
+          "cutime": 0,
+          "major": 0,
+          "minor": 0,
+          "system": 0,
+          "tgids": 2,
+          "user": 0
+        },
+        "kernel": {
+          "cstime": 0,
+          "cutime": 0,
+          "major": 0,
+          "minor": 0,
+          "system": 17,
+          "tgids": 15,
+          "user": 0
+        },
+        "kswapd": {
+          "cstime": 0,
+          "cutime": 0,
+          "major": 0,
+          "minor": 0,
+          "system": 0,
+          "tgids": 1,
+          "user": 0
+        },
+        "kworker": {
+          "cstime": 0,
+          "cutime": 0,
+          "major": 0,
+          "minor": 0,
+          "system": 0,
+          "tgids": 23,
+          "user": 0
+        },
+        "observer": {
+          "cstime": 0,
+          "cutime": 0,
+          "major": 0,
+          "minor": 5,
+          "system": 1,
+          "tgids": 1,
+          "user": 0
+        },
+        "other": {
+          "cstime": 59,
+          "cutime": 96,
+          "major": 0,
+          "minor": 451,
+          "system": 4,
+          "tgids": 25,
+          "user": 3
+        },
+        "production": {
+          "cstime": 0,
+          "cutime": 0,
+          "major": 0,
+          "minor": 0,
+          "system": 0,
+          "tgids": 1,
+          "user": 0
+        },
+        "samba_hint": {
+          "cstime": 0,
+          "cutime": 0,
+          "major": 0,
+          "minor": 0,
+          "system": 0,
+          "tgids": 4,
+          "user": 0
+        },
+        "ssh_hint": {
+          "cstime": 0,
+          "cutime": 0,
+          "major": 0,
+          "minor": 1,
+          "system": 0,
+          "tgids": 5,
+          "user": 0
+        },
+        "test_master": {
+          "cstime": 0,
+          "cutime": 0,
+          "major": 0,
+          "minor": 0,
+          "system": 0,
+          "tgids": 1,
+          "user": 0
+        },
+        "worker": {
+          "cstime": 0,
+          "cutime": 0,
+          "major": 0,
+          "minor": 12580,
+          "system": 129,
+          "tgids": 1,
+          "user": 70
+        }
+      },
+      "timing_eligible": false,
+      "tracked_nonworker_ticks": 25,
+      "unexplained_estimate_ticks": 253,
+      "worker_ticks": 199
+    },
+    {
+      "GET_ns": 6723912068,
+      "busy_ticks": 665,
+      "cpu_ticks": [
+        156,
+        0,
+        489,
+        10,
+        0,
+        0,
+        20,
+        0
+      ],
+      "dashboard": true,
+      "dashboard_errors": 0,
+      "dashboard_samples": 5,
+      "dump_rpc_ns": 2845759,
+      "end_slack_ns": 30812180,
+      "exact_attribution": false,
+      "external_estimate_ticks": 470,
+      "fit_allowed": false,
+      "id": "eth06-solo-accounting-01-2",
+      "incomplete": {
+        "ambiguous": 9,
+        "between_scans": "unobservable",
+        "exited": 8,
+        "new": 6,
+        "reused": 0,
+        "vanished": 2
+      },
+      "nonworker_includes_observer": true,
+      "observer_cpu_inner_ns": 2331305,
+      "observer_cpu_outer_ns": 15503740,
+      "retrans": 0,
+      "scans": [
+        {
+          "cpu_ns": 6527070,
+          "gone": 0,
+          "leaders": 96,
+          "marker": "quiet",
+          "rpc_ns": 7145483,
+          "wall_ns": 6534930
+        },
+        {
+          "cpu_ns": 6505300,
+          "gone": 0,
+          "leaders": 96,
+          "marker": "open",
+          "rpc_ns": 6980711,
+          "wall_ns": 6530865
+        },
+        {
+          "cpu_ns": 6667135,
+          "gone": 2,
+          "leaders": 94,
+          "marker": "close",
+          "rpc_ns": 29603122,
+          "wall_ns": 20784500
+        }
+      ],
+      "schema": "eth06-census-review-v1",
+      "start_slack_ns": 7974000,
+      "survivors": {
+        "http_hint": {
+          "cstime": 39,
+          "cutime": 44,
+          "major": 0,
+          "minor": 7,
+          "system": 2,
+          "tgids": 2,
+          "user": 3
+        },
+        "kernel": {
+          "cstime": 0,
+          "cutime": 0,
+          "major": 0,
+          "minor": 0,
+          "system": 17,
+          "tgids": 15,
+          "user": 0
+        },
+        "kswapd": {
+          "cstime": 0,
+          "cutime": 0,
+          "major": 0,
+          "minor": 0,
+          "system": 0,
+          "tgids": 1,
+          "user": 0
+        },
+        "kworker": {
+          "cstime": 0,
+          "cutime": 0,
+          "major": 0,
+          "minor": 0,
+          "system": 1,
+          "tgids": 23,
+          "user": 0
+        },
+        "observer": {
+          "cstime": 0,
+          "cutime": 0,
+          "major": 0,
+          "minor": 5,
+          "system": 0,
+          "tgids": 1,
+          "user": 0
+        },
+        "other": {
+          "cstime": 213,
+          "cutime": 297,
+          "major": 0,
+          "minor": 605,
+          "system": 6,
+          "tgids": 25,
+          "user": 10
+        },
+        "production": {
+          "cstime": 0,
+          "cutime": 0,
+          "major": 0,
+          "minor": 0,
+          "system": 0,
+          "tgids": 1,
+          "user": 0
+        },
+        "samba_hint": {
+          "cstime": 0,
+          "cutime": 0,
+          "major": 0,
+          "minor": 0,
+          "system": 0,
+          "tgids": 4,
+          "user": 0
+        },
+        "ssh_hint": {
+          "cstime": 0,
+          "cutime": 0,
+          "major": 0,
+          "minor": 1,
+          "system": 0,
+          "tgids": 5,
+          "user": 0
+        },
+        "test_master": {
+          "cstime": 0,
+          "cutime": 0,
+          "major": 0,
+          "minor": 0,
+          "system": 0,
+          "tgids": 1,
+          "user": 0
+        },
+        "worker": {
+          "cstime": 0,
+          "cutime": 0,
+          "major": 0,
+          "minor": 12579,
+          "system": 132,
+          "tgids": 1,
+          "user": 63
+        }
+      },
+      "timing_eligible": false,
+      "tracked_nonworker_ticks": 39,
+      "unexplained_estimate_ticks": 431,
+      "worker_ticks": 195
+    }
+  ],
+  "source_manifest_sha256": "7e77fadb113e3f3f329c911e7241d82b56805005fb8f86411048a3aae574a84f"
+}

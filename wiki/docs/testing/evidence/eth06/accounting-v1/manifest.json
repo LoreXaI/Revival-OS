@@ -1,0 +1,19 @@
+{
+  "attachments": {
+    "census.json": "a3dfb7a09d40fed41a626351256e9e2db3ac71d8d86256907c8872a0fe58fe0a"
+  },
+  "fit_allowed": false,
+  "reproduce": [
+    "Per row, ticks at 100 Hz. Sum cpu_ticks indices 0,1,2,5,6. Subtract worker_ticks for the outer estimate.",
+    "Sum user and system across survivors excluding worker, including observer. Subtract this wider interval estimate to obtain the signed residual. Never add child times.",
+    "Process-level replay requires the private paired endpoint snapshots and census."
+  ],
+  "sources": {
+    "base": "c8909ecf4b488cd0b8feb03c712057045ca4ec31",
+    "reducer_sha256": "1a136ea8201d7f3ad18a4a9ce544046ff001bb788ce425128b5a449a696b883d",
+    "scope": "One stock S1 OFF then ON diagnostic pair. Standby, private RAM, fixed guardian, 49 MiB each, 59 sealed artifacts. No process identities in extract."
+  },
+  "timing_eligible": false,
+  "topic": "eth06",
+  "version": "accounting-v1"
+}
