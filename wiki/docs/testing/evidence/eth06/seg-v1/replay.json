@@ -1,0 +1,199 @@
+{
+  "decisional": false,
+  "fit_allowed": false,
+  "free": {
+    "comparable": false,
+    "contrast": null,
+    "reference": {
+      "balance": {
+        "assumed_fcs_B": 4,
+        "assumed_header_B": 66,
+        "excess_excluding_fcs_B": 5974998,
+        "extra_frames": 90530,
+        "fit_allowed": false,
+        "residual_B": 18,
+        "scope": "port"
+      },
+      "frames_per_tx_packet": 39.23057432432432,
+      "guard_peak_irq_s": 3201.0,
+      "id": "eth06-ge0-seg-free-01",
+      "irq_per_MiB": 47.5859375,
+      "nas_busy_ms_MiB": 12.734375,
+      "process_ms_MiB": 2.6342299609375,
+      "profile": "native",
+      "receiver_Mbit_s": 670.6035747896509,
+      "retrans_B_per_sent_B": 0.0,
+      "retrans_per_MiB": 0.0,
+      "retrans_per_data_segment": 0.0
+    },
+    "stop_irq_s": 12740.0,
+    "unstarted": [
+      "eth06-ge0-seg-free-03",
+      "eth06-ge0-seg-free-04",
+      "eth06-ge0-seg-free-05"
+    ]
+  },
+  "geometry": {
+    "calibration_allowed": false,
+    "model_frames_per_skb": {
+      "driver32": 23.0,
+      "driver8": 7.666666666666667,
+      "stack": 1.0
+    },
+    "port_frames_per_tx_packet_range": {
+      "both-off": [
+        1.0,
+        1.0
+      ],
+      "native": [
+        19.631100082712987,
+        19.913518052057096
+      ],
+      "tso-off": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "matched4": {
+    "comparable": false,
+    "contrasts": [
+      {
+        "case": "eth06-ge0-seg-matched4-02",
+        "controls": [
+          "eth06-ge0-seg-matched4-01",
+          "eth06-ge0-seg-matched4-03"
+        ],
+        "delta": null
+      },
+      {
+        "case": "eth06-ge0-seg-matched4-04",
+        "controls": [
+          "eth06-ge0-seg-matched4-03",
+          "eth06-ge0-seg-matched4-05"
+        ],
+        "delta": null
+      }
+    ],
+    "decisional": false,
+    "fit_allowed": false,
+    "limit": 0.1,
+    "native_spread": {
+      "nas_busy_ms_MiB": 0.1891891891891892
+    },
+    "phase": "matched4",
+    "rows": [
+      {
+        "balance": {
+          "assumed_fcs_B": 4,
+          "assumed_header_B": 66,
+          "excess_excluding_fcs_B": 1486866,
+          "extra_frames": 22528,
+          "fit_allowed": false,
+          "residual_B": 18,
+          "scope": "port"
+        },
+        "frames_per_tx_packet": 19.804674457429048,
+        "guard_peak_irq_s": 397.029702970297,
+        "id": "eth06-ge0-seg-matched4-01",
+        "irq_per_MiB": 99.125,
+        "nas_busy_ms_MiB": 115.625,
+        "process_ms_MiB": 4.18643625,
+        "profile": "native",
+        "receiver_Mbit_s": 33.53176631713027,
+        "retrans_B_per_sent_B": 0.0,
+        "retrans_per_MiB": 0.0,
+        "retrans_per_data_segment": 0.0
+      },
+      {
+        "balance": {
+          "assumed_fcs_B": 4,
+          "assumed_header_B": 66,
+          "excess_excluding_fcs_B": 18,
+          "extra_frames": 0,
+          "fit_allowed": false,
+          "residual_B": 18,
+          "scope": "port"
+        },
+        "frames_per_tx_packet": 1.0,
+        "guard_peak_irq_s": 1837.0,
+        "id": "eth06-ge0-seg-matched4-02",
+        "irq_per_MiB": 445.5625,
+        "nas_busy_ms_MiB": 125.625,
+        "process_ms_MiB": 8.91698984375,
+        "profile": "tso-off",
+        "receiver_Mbit_s": 33.5445132726292,
+        "retrans_B_per_sent_B": 0.0,
+        "retrans_per_MiB": 0.0,
+        "retrans_per_data_segment": 0.0
+      },
+      {
+        "balance": {
+          "assumed_fcs_B": 4,
+          "assumed_header_B": 66,
+          "excess_excluding_fcs_B": 1486668,
+          "extra_frames": 22525,
+          "fit_allowed": false,
+          "residual_B": 18,
+          "scope": "port"
+        },
+        "frames_per_tx_packet": 19.631100082712987,
+        "guard_peak_irq_s": 459.4059405940594,
+        "id": "eth06-ge0-seg-matched4-03",
+        "irq_per_MiB": 110.5,
+        "nas_busy_ms_MiB": 124.375,
+        "process_ms_MiB": 4.148291875,
+        "profile": "native",
+        "receiver_Mbit_s": 33.51609652858483,
+        "retrans_B_per_sent_B": 0.0,
+        "retrans_per_MiB": 0.0,
+        "retrans_per_data_segment": 0.0
+      },
+      {
+        "balance": {
+          "assumed_fcs_B": 4,
+          "assumed_header_B": 66,
+          "excess_excluding_fcs_B": 18,
+          "extra_frames": 0,
+          "fit_allowed": false,
+          "residual_B": 18,
+          "scope": "port"
+        },
+        "frames_per_tx_packet": 1.0,
+        "guard_peak_irq_s": 1895.0,
+        "id": "eth06-ge0-seg-matched4-04",
+        "irq_per_MiB": 446.65625,
+        "nas_busy_ms_MiB": 109.6875,
+        "process_ms_MiB": 8.8904753125,
+        "profile": "both-off",
+        "receiver_Mbit_s": 33.529592899633855,
+        "retrans_B_per_sent_B": 0.0,
+        "retrans_per_MiB": 0.0,
+        "retrans_per_data_segment": 0.0
+      },
+      {
+        "balance": {
+          "assumed_fcs_B": 4,
+          "assumed_header_B": 66,
+          "excess_excluding_fcs_B": 1486716,
+          "extra_frames": 22526,
+          "fit_allowed": false,
+          "residual_B": 0,
+          "scope": "port"
+        },
+        "frames_per_tx_packet": 19.913518052057096,
+        "guard_peak_irq_s": 461.0,
+        "id": "eth06-ge0-seg-matched4-05",
+        "irq_per_MiB": 112.96875,
+        "nas_busy_ms_MiB": 102.5,
+        "process_ms_MiB": 3.96940515625,
+        "profile": "native",
+        "receiver_Mbit_s": 33.5387915805798,
+        "retrans_B_per_sent_B": 0.0,
+        "retrans_per_MiB": 0.0,
+        "retrans_per_data_segment": 0.0
+      }
+    ]
+  },
+  "source": "physical"
+}

@@ -1,0 +1,654 @@
+{
+  "free": {
+    "gate_sha256": "aab8e1487880f5f95bfbdc1d4dd36684668a4e9cc0e76df728bd8a8e62e0fa54",
+    "manifest_sha256": "db114fa5e6c72c9fa1863cc2686206ef25dac9d6e2e7288b6b8c2242ccb87724",
+    "rows": [
+      {
+        "MiB": 128,
+        "acked_B": 134217728,
+        "cleanup_verified": true,
+        "data_segments": 92765,
+        "drain_ns": 17469920,
+        "dsack": 0,
+        "eligible": true,
+        "guard_verified": true,
+        "id": "eth06-ge0-seg-free-01",
+        "integrity": true,
+        "irq": 6091,
+        "irq_intervals_cs_count": [
+          [
+            83,
+            14
+          ],
+          [
+            100,
+            88
+          ],
+          [
+            100,
+            34
+          ],
+          [
+            100,
+            3201
+          ],
+          [
+            99,
+            2717
+          ],
+          [
+            99,
+            124
+          ],
+          [
+            102,
+            12
+          ],
+          [
+            100,
+            8
+          ],
+          [
+            98,
+            20
+          ]
+        ],
+        "mac": {
+          "good_frames_received": 6943,
+          "good_frames_sent": 92898,
+          "good_octets_sent": 140740565,
+          "rx_discard": 0,
+          "rx_overrun": 0,
+          "tx_bytes": 134393975,
+          "tx_packets": 2368
+        },
+        "max_rx_gap_ns": 24310760,
+        "postflight_verified": true,
+        "profile": "native",
+        "profile_verified": true,
+        "rate_MiB_s": 0,
+        "received_B": 134217728,
+        "receiver_body_ns": 1600375507,
+        "restore_verified": true,
+        "retrans": 0,
+        "retrans_B": 0,
+        "sender_body_ns": 1589678490,
+        "sent_B": 134217728,
+        "status": "complete",
+        "tx_cpu_ns": 337181435,
+        "tx_hz": 100,
+        "tx_ticks": [
+          28,
+          0,
+          86,
+          0,
+          0,
+          0,
+          49,
+          0
+        ]
+      },
+      {
+        "cleanup_verified": true,
+        "eligible": false,
+        "guard_verified": false,
+        "id": "eth06-ge0-seg-free-02",
+        "irq_intervals_cs_count": [
+          [
+            82,
+            9
+          ],
+          [
+            100,
+            12740
+          ]
+        ],
+        "limit_per_s": 5500,
+        "postflight_verified": true,
+        "profile": "tso-off",
+        "profile_verified": true,
+        "restore_verified": true,
+        "sample": 3,
+        "status": "interrupted",
+        "trigger": "irq-rate-limit"
+      }
+    ],
+    "unstarted": [
+      "eth06-ge0-seg-free-03",
+      "eth06-ge0-seg-free-04",
+      "eth06-ge0-seg-free-05"
+    ]
+  },
+  "matched4": {
+    "gate_sha256": "a7e5ad904004042e83708444ec6bb76c6c7c3ce4936dadff05e0d5494cfade9a",
+    "manifest_sha256": "4d4ccab171c8f96d0a0d9e98ac721d688b2fbbf13cf69f3ad4a91232d21577fb",
+    "rows": [
+      {
+        "MiB": 32,
+        "acked_B": 33554432,
+        "cleanup_verified": true,
+        "data_segments": 23550,
+        "drain_ns": 9758210,
+        "dsack": 0,
+        "eligible": true,
+        "guard_verified": true,
+        "id": "eth06-ge0-seg-matched4-01",
+        "integrity": true,
+        "irq": 3172,
+        "irq_intervals_cs_count": [
+          [
+            81,
+            7
+          ],
+          [
+            100,
+            233
+          ],
+          [
+            100,
+            382
+          ],
+          [
+            101,
+            368
+          ],
+          [
+            99,
+            369
+          ],
+          [
+            101,
+            401
+          ],
+          [
+            99,
+            335
+          ],
+          [
+            100,
+            345
+          ],
+          [
+            100,
+            371
+          ],
+          [
+            100,
+            336
+          ],
+          [
+            101,
+            121
+          ],
+          [
+            99,
+            23
+          ],
+          [
+            100,
+            8
+          ],
+          [
+            100,
+            13
+          ]
+        ],
+        "mac": {
+          "good_frames_received": 1845,
+          "good_frames_sent": 23726,
+          "good_octets_sent": 35241302,
+          "rx_discard": 0,
+          "rx_overrun": 0,
+          "tx_bytes": 33659532,
+          "tx_packets": 1198
+        },
+        "max_rx_gap_ns": 30058320,
+        "postflight_verified": true,
+        "profile": "native",
+        "profile_verified": true,
+        "rate_MiB_s": 4,
+        "received_B": 33554432,
+        "receiver_body_ns": 7989772011,
+        "restore_verified": true,
+        "retrans": 0,
+        "retrans_B": 0,
+        "sender_body_ns": 7989821220,
+        "sent_B": 33554432,
+        "status": "complete",
+        "tx_cpu_ns": 133965960,
+        "tx_hz": 100,
+        "tx_ticks": [
+          108,
+          0,
+          261,
+          431,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "MiB": 32,
+        "acked_B": 33554432,
+        "cleanup_verified": true,
+        "data_segments": 23552,
+        "drain_ns": 9603625,
+        "dsack": 0,
+        "eligible": true,
+        "guard_verified": true,
+        "id": "eth06-ge0-seg-matched4-02",
+        "integrity": true,
+        "irq": 14258,
+        "irq_intervals_cs_count": [
+          [
+            81,
+            6
+          ],
+          [
+            100,
+            986
+          ],
+          [
+            100,
+            1672
+          ],
+          [
+            100,
+            1554
+          ],
+          [
+            100,
+            1661
+          ],
+          [
+            100,
+            1825
+          ],
+          [
+            100,
+            1837
+          ],
+          [
+            100,
+            1794
+          ],
+          [
+            100,
+            1795
+          ],
+          [
+            100,
+            1144
+          ],
+          [
+            100,
+            70
+          ],
+          [
+            100,
+            11
+          ],
+          [
+            100,
+            15
+          ],
+          [
+            100,
+            11
+          ]
+        ],
+        "mac": {
+          "good_frames_received": 1857,
+          "good_frames_sent": 23806,
+          "good_octets_sent": 35267652,
+          "rx_discard": 2,
+          "rx_overrun": 0,
+          "tx_bytes": 35172410,
+          "tx_packets": 23806
+        },
+        "max_rx_gap_ns": 30040350,
+        "postflight_verified": true,
+        "profile": "tso-off",
+        "profile_verified": true,
+        "rate_MiB_s": 4,
+        "received_B": 33554432,
+        "receiver_body_ns": 7986735888,
+        "restore_verified": true,
+        "retrans": 0,
+        "retrans_B": 0,
+        "sender_body_ns": 7986770620,
+        "sent_B": 33554432,
+        "status": "complete",
+        "tx_cpu_ns": 285343675,
+        "tx_hz": 100,
+        "tx_ticks": [
+          128,
+          0,
+          267,
+          398,
+          0,
+          0,
+          7,
+          0
+        ]
+      },
+      {
+        "MiB": 32,
+        "acked_B": 33554432,
+        "cleanup_verified": true,
+        "data_segments": 23549,
+        "drain_ns": 9138480,
+        "dsack": 0,
+        "eligible": true,
+        "guard_verified": true,
+        "id": "eth06-ge0-seg-matched4-03",
+        "integrity": true,
+        "irq": 3536,
+        "irq_intervals_cs_count": [
+          [
+            82,
+            13
+          ],
+          [
+            100,
+            182
+          ],
+          [
+            100,
+            442
+          ],
+          [
+            101,
+            464
+          ],
+          [
+            99,
+            415
+          ],
+          [
+            100,
+            423
+          ],
+          [
+            100,
+            452
+          ],
+          [
+            100,
+            360
+          ],
+          [
+            100,
+            357
+          ],
+          [
+            100,
+            382
+          ],
+          [
+            100,
+            142
+          ],
+          [
+            100,
+            15
+          ],
+          [
+            100,
+            8
+          ],
+          [
+            100,
+            7
+          ]
+        ],
+        "mac": {
+          "good_frames_received": 2177,
+          "good_frames_sent": 23734,
+          "good_octets_sent": 35243798,
+          "rx_discard": 4,
+          "rx_overrun": 0,
+          "tx_bytes": 33662194,
+          "tx_packets": 1209
+        },
+        "max_rx_gap_ns": 35883069,
+        "postflight_verified": true,
+        "profile": "native",
+        "profile_verified": true,
+        "rate_MiB_s": 4,
+        "received_B": 33554432,
+        "receiver_body_ns": 7993507471,
+        "restore_verified": true,
+        "retrans": 0,
+        "retrans_B": 0,
+        "sender_body_ns": 7993648415,
+        "sent_B": 33554432,
+        "status": "complete",
+        "tx_cpu_ns": 132745340,
+        "tx_hz": 100,
+        "tx_ticks": [
+          120,
+          0,
+          275,
+          403,
+          0,
+          0,
+          3,
+          0
+        ]
+      },
+      {
+        "MiB": 32,
+        "acked_B": 33554432,
+        "cleanup_verified": true,
+        "data_segments": 23552,
+        "drain_ns": 3555235,
+        "dsack": 0,
+        "eligible": true,
+        "guard_verified": true,
+        "id": "eth06-ge0-seg-matched4-04",
+        "integrity": true,
+        "irq": 14293,
+        "irq_intervals_cs_count": [
+          [
+            82,
+            29
+          ],
+          [
+            100,
+            896
+          ],
+          [
+            100,
+            1705
+          ],
+          [
+            102,
+            1649
+          ],
+          [
+            99,
+            1630
+          ],
+          [
+            99,
+            1767
+          ],
+          [
+            100,
+            1895
+          ],
+          [
+            100,
+            1774
+          ],
+          [
+            100,
+            1855
+          ],
+          [
+            101,
+            1134
+          ],
+          [
+            99,
+            77
+          ],
+          [
+            101,
+            17
+          ],
+          [
+            99,
+            24
+          ],
+          [
+            100,
+            17
+          ]
+        ],
+        "mac": {
+          "good_frames_received": 1872,
+          "good_frames_sent": 23724,
+          "good_octets_sent": 35240950,
+          "rx_discard": 1,
+          "rx_overrun": 0,
+          "tx_bytes": 35146036,
+          "tx_packets": 23724
+        },
+        "max_rx_gap_ns": 29984289,
+        "postflight_verified": true,
+        "profile": "both-off",
+        "profile_verified": true,
+        "rate_MiB_s": 4,
+        "received_B": 33554432,
+        "receiver_body_ns": 7990289915,
+        "restore_verified": true,
+        "retrans": 0,
+        "retrans_B": 0,
+        "sender_body_ns": 7990081905,
+        "sent_B": 33554432,
+        "status": "complete",
+        "tx_cpu_ns": 284495210,
+        "tx_hz": 100,
+        "tx_ticks": [
+          106,
+          0,
+          241,
+          449,
+          0,
+          0,
+          4,
+          0
+        ]
+      },
+      {
+        "MiB": 32,
+        "acked_B": 33554432,
+        "cleanup_verified": true,
+        "data_segments": 23550,
+        "drain_ns": 9825960,
+        "dsack": 0,
+        "eligible": true,
+        "guard_verified": true,
+        "id": "eth06-ge0-seg-matched4-05",
+        "integrity": true,
+        "irq": 3615,
+        "irq_intervals_cs_count": [
+          [
+            80,
+            17
+          ],
+          [
+            101,
+            318
+          ],
+          [
+            100,
+            461
+          ],
+          [
+            99,
+            455
+          ],
+          [
+            100,
+            442
+          ],
+          [
+            101,
+            442
+          ],
+          [
+            100,
+            415
+          ],
+          [
+            100,
+            418
+          ],
+          [
+            100,
+            358
+          ],
+          [
+            100,
+            307
+          ],
+          [
+            100,
+            82
+          ],
+          [
+            100,
+            9
+          ],
+          [
+            100,
+            11
+          ],
+          [
+            100,
+            22
+          ]
+        ],
+        "mac": {
+          "good_frames_received": 2203,
+          "good_frames_sent": 23717,
+          "good_octets_sent": 35239084,
+          "rx_discard": 2,
+          "rx_overrun": 0,
+          "tx_bytes": 33657500,
+          "tx_packets": 1191
+        },
+        "max_rx_gap_ns": 31818427,
+        "postflight_verified": true,
+        "profile": "native",
+        "profile_verified": true,
+        "rate_MiB_s": 4,
+        "received_B": 33554432,
+        "receiver_body_ns": 7988098419,
+        "restore_verified": true,
+        "retrans": 0,
+        "retrans_B": 0,
+        "sender_body_ns": 7988250685,
+        "sent_B": 33554432,
+        "status": "complete",
+        "tx_cpu_ns": 127020965,
+        "tx_hz": 100,
+        "tx_ticks": [
+          88,
+          0,
+          236,
+          472,
+          0,
+          0,
+          4,
+          0
+        ]
+      }
+    ],
+    "unstarted": []
+  }
+}
