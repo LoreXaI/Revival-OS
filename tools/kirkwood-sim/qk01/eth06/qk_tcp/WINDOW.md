@@ -28,7 +28,7 @@ La cattura non indica quando lo stack ha elaborato l'ultimo ACK visibile, deciso
 
 ## Ipotesi discriminante successiva
 
-In C, per nove risposte, 64.624 = 32.768 + 22 × 1.448. Qui 22 è anche la parte intera di W/MSS. Nella prima risposta l'ACK relativo vale 54 MSS. L'ipotesi riguarda le nove successive e nasce dopo i dati. Per separare una quantità intera dipendente da W da un gruppo costante di 22 segmenti, si potrebbero confrontare 31.728 e 31.984 B, a ±128 B da 22 MSS, conservando la stessa sequenza. Con ACK relativo pari a floor(W/MSS) × MSS il taglio previsto è 62.136 e 63.840 B. Con 22 MSS fissi sarebbe 63.584 e 63.840 B. Confrontare prima l'ACK effettivamente visibile e il bordo, mantenendo separata la prima READ. La prova non è stata eseguita.
+In C, per nove risposte, 64.624 = 32.768 + 22 × 1.448. Qui 22 è anche la parte intera di W/MSS. Nella prima risposta l'ACK relativo vale 54 MSS. L'ipotesi riguarda le nove successive e nasce dopo i dati. Per separare una quantità intera dipendente da W da un gruppo costante di 22 segmenti, si potrebbero confrontare 31.728 e 31.984 B, a ±128 B da 22 MSS, conservando la stessa sequenza. Con ACK relativo pari a floor(W/MSS) × MSS il taglio previsto è 62.136 e 63.840 B. Con 22 MSS fissi sarebbe 63.584 e 63.840 B. Confrontare prima l'ACK effettivamente visibile e il bordo, mantenendo separata la prima READ. La prova successiva QK-W03 è documentata in EDGE.md.
 
 ## Riproduzione
 

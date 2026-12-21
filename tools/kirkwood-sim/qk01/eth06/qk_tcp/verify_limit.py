@@ -21,12 +21,12 @@ def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
-def check_arm(case, sample):
+def check_arm(case, sample, *, plan_digest=PLAN, runner_digest=None):
     link, data = sample['link'], sample['result']
     w = case['advertised_B']
     check(link['id']==case['id'] and link['advertised_B']==w and
           link['source_kind']=='emulated' and not link['fit_allowed'], 'arm')
-    check(link['plan_sha256']==PLAN and link['runner_sha256']==digest(LIMIT), 'pins')
+    check(link['plan_sha256']==plan_digest and link['runner_sha256']==(runner_digest or digest(LIMIT)), 'pins')
     verify_data(data, sample['geometry'], BASE, window=w)
     shape=data['shape']
     peer,server=shape['syn']
