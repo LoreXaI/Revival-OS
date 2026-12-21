@@ -1,0 +1,59 @@
+{
+  "attachments": {
+    "physical.json": "01f999df26460dcba5bde1b2ea76a0ae3126931e62759f67fed386792841c22d"
+  },
+  "campaign": "MEM-02 + XOR-DMA-01",
+  "code": "99af5bf0a06b9f914f41e0adf88a38a74796fc53",
+  "conditions": "TS-419P+, Linux 6.12.119 X0D/X1D in RAM, ASYNC_TX_DMA off/on, QD1, tre giri, buffer riusati a fase virtuale 64 modulo 128. RAID5 su tre loop in RAM.",
+  "excluded": "54 pilot, 12 segmenti RAID, 12 prove di convivenza e quattro interruzioni esclusi dalle tabelle. K5 è una seconda vista degli stessi dati.",
+  "fit_allowed": false,
+  "limits": "Nessun costo misurato su H3 dedotto da X0D/X1D. Nessun tempo autonomo DMA, banda DDR, previsione RAID o ottimizzazione automatica.",
+  "private_inventory": {
+    "comparison_sha256": "8b9960cd60f484f11d54ef5d94795aae4268586cb0e27f7363ebbf5d81dcbaed",
+    "exchange_final_sha256sums": "7faddb35efb0c50807b04a22201de976c77f867108dbc11c883100a984b1c7b5",
+    "k5_manifest_sha256": {
+      "X0D": "58fec203bbb1ec095db772128180639228e24bb9aaf21b2bf587fe1eef514728",
+      "X1D": "81dd80fa35c1e00ea43671a65d4cb2d3f663c018572b198abf589a9acaf4c1f6"
+    }
+  },
+  "profile_update": false,
+  "reproduce": "Da tools/kirkwood-sim/qk01 eseguire python3 -B -m mem02.dma.replay ../../../wiki/docs/testing/evidence/qk01 e python3 -B -m unittest test_xor_replay mem02.dma.test_contract",
+  "result": "324 misure, CPU più rapida in COPY. XOR3 più rapido in DMA da 16 KiB fra le taglie osservate. RAID5 con diagnostica attiva, X0D 0 e X1D 2097 completamenti multisorgente. Quattro check integri.",
+  "source_kind": "physical",
+  "sources": [
+    {
+      "commit": "99af5bf0a06b9f914f41e0adf88a38a74796fc53",
+      "path": "tools/kirkwood-sim/qk01/mem02/dma/contract.py",
+      "sha256": "abb2835cf83a3e07f4d73de02a68d21c39592e79b780e381ecce98244d069943"
+    },
+    {
+      "commit": "99af5bf0a06b9f914f41e0adf88a38a74796fc53",
+      "path": "tools/kirkwood-sim/qk01/mem02/dma/intake.py",
+      "sha256": "8d3f9cb0fdfae7789fb5e5d3ca6c3138c84469d1dce20ec78bdf35e7e977e85d"
+    },
+    {
+      "commit": "99af5bf0a06b9f914f41e0adf88a38a74796fc53",
+      "path": "tools/kirkwood-sim/qk01/mem02/dma/replay.py",
+      "sha256": "6e1bf6fd631ec3652fb2248966002066a751b7aa83795c66baeb88504b95be81"
+    },
+    {
+      "commit": "99af5bf0a06b9f914f41e0adf88a38a74796fc53",
+      "path": "tools/kirkwood-sim/qk01/mem02/dma/mix.json",
+      "sha256": "e3d203f8612ac9c7aae453232c723d375b37fb92a766e18a63c9b764d435586d"
+    },
+    {
+      "commit": "99af5bf0a06b9f914f41e0adf88a38a74796fc53",
+      "path": "tools/kirkwood-sim/qk01/mem02/review.py",
+      "sha256": "7c6c18871469afe5d3b915e5edb703c8fa45a72d889cad173a22b9540257030e"
+    },
+    {
+      "commit": "8a944cb231377a775d4cb49b206fdb6a5848a421",
+      "path": "wiki/docs/testing/evidence/qk01/mem-v1/manifest.json",
+      "sha256": "3bc8ada958ca68b8e4560ef910f7d5fef465f6ca075ec7a547c37eade8df2910"
+    }
+  ],
+  "topic": "qk01",
+  "transformation": "mem02.dma.intake verifica impronte SHA-256 e righe, estrae solo i campi della matrice, i delta RAID e gli intervalli relativi X0D. Rigenerazione integrale con archivio privato e istruzioni in mem02/dma/README.md.",
+  "units": "B logici, ns cumulati per serie, writer_ns a 100 Hz, intervalli di convivenza relativi all'inizio TX. Le medie per richiesta dividono per reps.",
+  "version": "xor-v1"
+}
