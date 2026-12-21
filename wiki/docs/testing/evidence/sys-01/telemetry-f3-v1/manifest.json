@@ -1,0 +1,17 @@
+{
+  "attachments": {
+    "public.json": "ccc9fa13a7f10fc2e02d6f47058a9d0f2c7b1aa17bbdd6ba0c5f4cf2dc1087d5"
+  },
+  "reproduce": [
+    "From the repository root run python3 -B tools/sys-01/telemetry-cgi/verify-auth.py wiki/docs/testing/evidence/sys-01/telemetry-f3-v1/public.json"
+  ],
+  "scope": "ARM926 guest only. Five authenticated HTTPS phases, including faults and rollback. No physical or concurrent SMB score.",
+  "sources": {
+    "replay.sh": "d113f9ccdb80199926b4b6019d20f27b7871b15c9612cb97a2e3cafabc2811c2",
+    "telemetry.patch": "1fffabfcb4c40dc60a9037fd84b7830d328a3ddf3a2a3520e4a9d67e0cd43cef",
+    "test-telemetry.py": "fb103d52542ce3d67e488edd6c15577092ed5e0c092281e552b9f45281a81be2",
+    "verify-auth.py": "3b7872bff1e64f25c0958c9712a3791758fd7e32008f998fdea4706599c479d4"
+  },
+  "topic": "sys-01",
+  "version": "telemetry-f3-v1"
+}

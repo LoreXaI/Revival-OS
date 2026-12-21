@@ -1,0 +1,176 @@
+{
+  "cases": {
+    "byte_comparisons": 53,
+    "guest_https": 52,
+    "host_cgi": 62,
+    "validated_bodies": 12,
+    "wrapper": 6
+  },
+  "caveats": [
+    "single boot with service restarts",
+    "two client requests released together, no CGI overlap inference",
+    "warning dir-listing.activate ignored on all starts",
+    "no autonomous network, no concurrent SMB, no physical result"
+  ],
+  "code_hashes": {
+    "cache.sh": "374d9abe12cb97e3e9d1b587cca49cdc0eefe85a0a0ca8ba25a99118fdb4826e",
+    "client.arm": "b634001f2e77014d00af87cbed891818bbc8908ea921c3e62f03bf62c8414641",
+    "client.c": "396c3b37e169fd63ddc4385ce8ae0426d927d1071c8f46fec4b708d9b9459324",
+    "launch.sh": "a2ef79ccc101c438384d6cb9ebffcde1fa0bbb11bb5dd79a8b93f7486b5a67ed",
+    "qk-init": "66cf22bf3e4b23f6d8c9e64afe3a1fbee8d90641518fc325120073fa2d1d9803",
+    "reduce.py": "d1c933e4c911ae7de07715633666bd4de8a98b8c29ad86636a695648d234ba8b",
+    "replay.sh": "d113f9ccdb80199926b4b6019d20f27b7871b15c9612cb97a2e3cafabc2811c2",
+    "telemetry.patch": "1fffabfcb4c40dc60a9037fd84b7830d328a3ddf3a2a3520e4a9d67e0cd43cef",
+    "test-telemetry.py": "fb103d52542ce3d67e488edd6c15577092ed5e0c092281e552b9f45281a81be2"
+  },
+  "experiment": "171f97232423b5dfc83d28c00a8e80c9476bcd3b",
+  "fit_allowed": false,
+  "hashes": {
+    "guest_raw": "28c2d388322fa098f329af5b29a811f35322a2f57d8146af68b3f9e943d23152",
+    "replay_log": "f90e7a5e8d3eec1d41e822c39d637bd59c6ea4a4a6857a67935865121d3eb468"
+  },
+  "match_across_stock_variant_restored": [
+    "runtime",
+    "release",
+    "storage_health",
+    "storage_maintenance",
+    "storage_workload",
+    "storage_events",
+    "smart_trends",
+    "storage_protection",
+    "storage_alert",
+    "schema",
+    "mode",
+    "kernel",
+    "machine"
+  ],
+  "origin": "QK ARM926 6.12.119, one emulated core, no NIC, local loopback TLS, synthetic state",
+  "p1_source_sha256": "f84e7320300dc3f706383d9da3c0f14327514caa1ff747437447821bc6e63794",
+  "schema": "sys01-telemetry-auth-v1",
+  "stages": [
+    {
+      "manifest_sha256": "ed6e4d1a916eea63ab5657297b385442814a87fe09a6255bec9416ea8cdcec09",
+      "responses": {
+        "anonymous": 401,
+        "anonymous-end": 401,
+        "base": 200,
+        "denied-user": 401,
+        "invalid": 400,
+        "login": 200,
+        "login-user": 200,
+        "logout": 200,
+        "logout-user": 200,
+        "parallel": 200,
+        "parallel-w": 200,
+        "workload": 200
+      },
+      "stage": "stock",
+      "verified_body_sha256": {
+        "base": "b7e7c37da9420e79aaa647fffab2b1ad7a6bcc52adb015a0e4941f2db040ddfa",
+        "parallel": "028051c1e744bc26df15efc5995481afec8875c52c272d9b06a1104cf2f448d2",
+        "parallel-w": "08cfc4f8db4b570299576d89835bc2fc3fb3d63056c4a2e2967e5d1f65a40399",
+        "workload": "e22571dd91be91228d9fdbb68b78e56fdbb6a0fbcfbd3e1de3219d3585d8dfae"
+      }
+    },
+    {
+      "manifest_sha256": "ccc4a136f023c7d9535fd4222828fa5e0de8450f0e17b85c76abe0a4b00c4dea",
+      "responses": {
+        "anonymous": 401,
+        "anonymous-end": 401,
+        "base": 200,
+        "denied-user": 401,
+        "invalid": 400,
+        "login": 200,
+        "login-user": 200,
+        "logout": 200,
+        "logout-user": 200,
+        "parallel": 200,
+        "parallel-w": 200,
+        "workload": 200
+      },
+      "stage": "candidate",
+      "verified_body_sha256": {
+        "base": "9c939eed9ff20c8f535df89b76c542f8e1367bedf48c41705c975e42a0b3c8c4",
+        "parallel": "4d54cdd4fcf84e8fbbf39d889708d190840a4e7cc5bf0c574c4401debe3bd0b7",
+        "parallel-w": "f49a0979938d0d9cb684cc79d307041a09b33013de74948965e2c9c858dce621",
+        "workload": "4250d0ffd8072e90c3048706f4be111e6163fdc7c73622f1f387643010cb7bf4"
+      }
+    },
+    {
+      "manifest_sha256": "e2dbe3fdc1d5a7252a6654ec56ab2db4b7edfb3038ff033abef3b4356f24dea8",
+      "responses": {
+        "anonymous": 401,
+        "anonymous-end": 401,
+        "denied-user": 401,
+        "login": 200,
+        "login-user": 200,
+        "logout": 200,
+        "logout-user": 200,
+        "unavailable": 503
+      },
+      "stage": "error",
+      "verified_body_sha256": {}
+    },
+    {
+      "manifest_sha256": "a15b578a2d41e806197e1acc1926941062e292c4fb96e0ddd48ca3495726455a",
+      "responses": {
+        "anonymous": 401,
+        "anonymous-end": 401,
+        "denied-user": 401,
+        "login": 200,
+        "login-user": 200,
+        "logout": 200,
+        "logout-user": 200,
+        "unavailable": 503
+      },
+      "stage": "mismatch",
+      "verified_body_sha256": {}
+    },
+    {
+      "manifest_sha256": "ed6e4d1a916eea63ab5657297b385442814a87fe09a6255bec9416ea8cdcec09",
+      "responses": {
+        "anonymous": 401,
+        "anonymous-end": 401,
+        "base": 200,
+        "denied-user": 401,
+        "invalid": 400,
+        "login": 200,
+        "login-user": 200,
+        "logout": 200,
+        "logout-user": 200,
+        "parallel": 200,
+        "parallel-w": 200,
+        "workload": 200
+      },
+      "stage": "restored",
+      "verified_body_sha256": {
+        "base": "2d0fc4e5d7e8a2004f71f97b829e738bdcf223e6e99386570a04f135fde64895",
+        "parallel": "f233dbc5bee4206dd1f0e63d01a0cd2107cafe61fe4e047e64fa07774d35126f",
+        "parallel-w": "7d08d9bf7e8ddf32096370c454afaaf5d329806b2233ad8643315c9d92b9266f",
+        "workload": "eb4b02034f4a532c3661094a7d37ef030da8e646c46eb601ca3b833ec37fce0b"
+      }
+    }
+  ],
+  "telemetry_sha256": {
+    "prototype": "41b67691966f88ba1a7654ac59e1a838ec13aa6359ad61e4498fccd7da572a30",
+    "stock": "fdac8310f6bd383b3143e1f12a8835dd85a7384e11811b095349f1a18fb4257e"
+  },
+  "timing_eligible": false,
+  "unchanged_sha256": {
+    "admin-broker": "f4b0d0c842afa259d564fa7ec532319381537026e64a3263cad8d9027afcc215",
+    "lighttpd": "4cfff76c5b639a36b73c002f2215ddd9ec814dfecb983293c7bfb8b8bd75cbf3",
+    "lighttpd-web.conf": "34cc4ebe0e05fb33fcb273d86af0c93eccac03d6eb74be5d3e81e60f1ae0a0ad",
+    "lighttpd.conf": "cb42adf218c146995f03e665f330a62c3d59f14f822f051091e4c1ad2b4edc83",
+    "revival-accounts": "5273350f40525626b256af974256f6a1293cd4638086c94f0edeb071aa357eb6",
+    "revival-observer": "aba26eab234f86c1d0e646541894a72c8b36a2d587eefe51fa5b4e57eca3901f",
+    "revival-state": "32f9f7ab30cd39b1dc9253fd9b2ae63245346fc066a6342466877d679927c57c",
+    "revival-web-provision": "a04a5d7566504825daa451be73c5b61ca0a67027668b486f04ee5fcb9af00ef2",
+    "storage-alert-cache.sh": "222e3d45c699b29430c56d3b525e0ae035dee57abdc26adcaa434fab0efe6222",
+    "web-access-policy.sh": "1ecde8e9dfbdc6c0ce0f4e23953be857b441bcf644212c17fca77bc38b8c7d1c",
+    "web-session.cgi": "6549400b38cd53735b1f2cf092d9b8dd1ddaaef2196489d84ddb678c95088758"
+  },
+  "wrapper_sha256": {
+    "prototype": "0599d8e7b77a8e26dffc5618395c550faff607f8b1501dd70ca0e489625d561b",
+    "stock": "bd75c497624ef914e6086221b4c9ac6bb6b43c7f38d9b2bb5bfe96630ada55d3"
+  }
+}

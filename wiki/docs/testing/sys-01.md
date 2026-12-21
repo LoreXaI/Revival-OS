@@ -154,7 +154,27 @@ python3 -B tools/sys-01/telemetry-cgi/verify.py
 
 Impostare `TMPDIR` prima del replay. Il primo comando applica la patch a una copia temporanea dei sorgenti identificati. Sono passati 62 casi CGI, di cui 53 con confronto byte per byte, e sei prove dell'avviatore. Il secondo verifica i riepiloghi e i legami fra gli ELF e gli script delle due prove. Per rigenerare i dati dei guest servono le immagini e le tracce private. [Manifesto](evidence/sys-01/telemetry-v1/manifest.json) e [impronte](evidence/sys-01/telemetry-v1/SHA256SUMS.txt) identificano l'estratto pubblico.
 
-Per ora conviene conservare il prototipo separato. I controlli delle cache usano descrittori, identità, proprietà, permessi, tipo, collegamenti e limiti di dimensione. Una cache indisponibile o non ammessa produce `null`. Si verifica l'involucro JSON dei produttori fidati, senza validare l'intera struttura interna. I test CGI diretti come 1002:1001 escludono `web-session.cgi` e il broker. Prima di proporre l'integrazione occorrono il percorso autenticato completo, accessi concorrenti, memoria e risposta agli errori sul dispositivo. Distribuire e ripristinare insieme avviatore ed ELF, perché la versione precedente rifiuta la nuova modalità. Campionamento rapido e grafici restano nella lista dei lavori futuri.
+Per ora conviene conservare il prototipo separato. I controlli delle cache usano descrittori, identità, proprietà, permessi, tipo, collegamenti e limiti di dimensione. Una cache indisponibile o non ammessa produce `null`. Si verifica l'involucro JSON dei produttori fidati, senza validare l'intera struttura interna. I test CGI diretti come 1002:1001 escludono `web-session.cgi` e il broker. La verifica autenticata di F3 completa queste prove nel guest. La convivenza con Samba resta da misurare sul dispositivo. Distribuire e ripristinare insieme avviatore ed ELF, perché la versione precedente rifiuta la nuova modalità. Campionamento rapido e grafici restano nella lista dei lavori futuri.
+
+### F3 · Telemetria autenticata e ripristino
+
+**Nel guest ARM926 le 52 richieste HTTPS hanno restituito gli esiti attesi.** Con la stessa p1 in snapshot, il servizio viene arrestato fra le fasi. I file sperimentali sono montati temporaneamente. Ogni avvio usa il percorso nativo di sessione, il broker, TLS verificato e account sintetici con ruoli distinti. La prova iniziale da 32 richieste è esclusa dal conteggio.
+
+| Fase | Risultato per l’amministratore |
+|---|---|
+| CGI originale | Risposte ordinarie e con `workload=1` valide |
+| Avviatore e binario C | Stessa struttura e stessi 13 campi stabili |
+| Binario non eseguibile | HTTP 503 |
+| Nuovo avviatore e vecchio binario | HTTP 503 |
+| Ripristino della coppia originale | Ripetute con successo le verifiche iniziali |
+
+Fra i 32 successi figurano 20 operazioni di sessione e 12 risposte di telemetria, inclusi allarmi e cache sintetiche. Tre query errate ricevono 400. I 15 rifiuti 401 coprono accesso anonimo, uscita dalla sessione e utente autenticato senza ruolo amministrativo. Nelle tre fasi sane due client partono insieme. Il test non misura la sovrapposizione interna dei CGI. Tutti gli avvii riportano lo stesso avviso di lighttpd sulla direttiva ignorata `dir-listing.activate`. Il ripristino riguarda i due file nel guest, senza aggiornamento dell’immagine di produzione.
+
+Il [verificatore](https://github.com/LoreXaI/Revival-OS/blob/experimental/sys-01/tools/sys-01/telemetry-cgi/verify-auth.py) ricostruisce i manifesti delle cinque fasi e controlla la sequenza degli esiti. La verifica integrale dei corpi resta nei verbali privati. [Estratto](evidence/sys-01/telemetry-f3-v1/public.json) · [Manifesto e comando](evidence/sys-01/telemetry-f3-v1/manifest.json) · [Impronte](evidence/sys-01/telemetry-f3-v1/SHA256SUMS.txt)
+
+**Decisione per ETH-06 F3.** Dopo il confronto direct e la decisione sul riuso socket, alternare originale e C sul NAS a ordine invertito. Tenere fissi Samba, guardiano, cifratura, file RAM, stato dei dischi, configurazione HTTPS e richiesta della stessa vista. Conservare separatamente il browser a 15 secondi e il carico storico di una nuova connessione al secondo. Registrare anche il numero di richieste effettivamente sovrapposte ai GET e il riuso delle connessioni. Un GET senza aggiornamento non stima il costo del CGI.
+
+Per ciascuna condizione conservare CPU globale e del worker, task creati sul NAS, memoria disponibile e dei processi osservabili, esiti e latenze della dashboard, throughput, pause fra le consegne SMB e ritrasmissioni. Distinguere i contatori globali dal lavoro attribuibile ai processi. Verificare anche sul dispositivo rifiuti, protezioni e ritorno alla coppia originale. Proporre la promozione soltanto dopo un beneficio ripetibile senza regressioni di servizio. Il risparmio di task nel guest da solo non decide.
 
 ## Quale configurazione è in uso?
 
