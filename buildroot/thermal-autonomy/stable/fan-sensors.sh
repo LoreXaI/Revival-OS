@@ -1,4 +1,16 @@
 # The caller supplies sys, dev and md.
+# Only for ordinary text attributes with one nonempty, LF-terminated value.
+# Keep cat for rdN/state and sync_action: SYSFS_PREALLOC runs show() on
+# every read, and a shell may read individual bytes from different states.
+# Keep whitespace and reject a second line, including an unterminated tail.
+fan_attribute_is() {
+    local value tail=
+    {
+        IFS= read -r value && [ -n "$value" ] && [ "$value" = "$2" ] &&
+            ! IFS= read -r tail && [ -z "$tail" ]
+    } 2>/dev/null <"$1"
+}
+
 fan_disk_path() {
     local role=$1 part disk
     [ "$(cat "$md/rd$role/state")" = in_sync ] || return 1
@@ -9,8 +21,8 @@ fan_disk_path() {
         *) return 1 ;;
     esac
     disk=${part%/*}
-    [ "${part##*/}" = "${disk##*/}3" ] && [ "$(cat "$part/partition")" = 3 ] &&
-        [ "$(cat "$disk/queue/rotational")" = 1 ] && [ "$(readlink -f "$sys/block/${disk##*/}")" = "$disk" ] || return 1
+    [ "${part##*/}" = "${disk##*/}3" ] && fan_attribute_is "$part/partition" 3 &&
+        fan_attribute_is "$disk/queue/rotational" 1 && [ "$(readlink -f "$sys/block/${disk##*/}")" = "$disk" ] || return 1
     if [ "$production" -eq 1 ]; then
         [ -b "$dev/${disk##*/}" ] && [ ! -L "$dev/${disk##*/}" ] || return 1
     fi
@@ -38,8 +50,8 @@ fan_disk_temp() {
 }
 
 fan_raid_healthy() {
-    [ "$(cat "$md/level")" = raid1 ] && [ "$(cat "$md/raid_disks")" = 2 ] &&
-        [ "$(cat "$md/degraded")" = 0 ] && [ "$(cat "$md/sync_action")" = idle ]
+    fan_attribute_is "$md/level" raid1 && fan_attribute_is "$md/raid_disks" 2 &&
+        fan_attribute_is "$md/degraded" 0 && [ "$(cat "$md/sync_action")" = idle ]
 }
 
 fan_disk_pair() {
@@ -50,7 +62,7 @@ fan_disk_pair() {
 fan_cached_temp() {
     local role=$1 name=$2 sequence=$3 power=$4 temperature=$5 sampled=$6 now=$7 quiet_until=$8 disk
     disk=$(fan_disk_path "$role") || return 1
-    [ "$name" = "${disk##*/}" ] && [ "$sequence" = "$(cat "$disk/diskseq")" ] || return 1
+    [ "$name" = "${disk##*/}" ] && fan_attribute_is "$disk/diskseq" "$sequence" || return 1
     case "$temperature" in ''|*[!0-9]*|????*) temperature= ;; esac
     if [ -n "$temperature" ] && { [ "$temperature" -lt 1 ] || [ "$temperature" -gt 100 ]; }; then
         temperature=
