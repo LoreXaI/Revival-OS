@@ -140,11 +140,33 @@ Il prossimo confronto utile mantiene fissi MSS, ritmo e ordine delle READ e vari
 
 Il driver [implementa TSO in software](https://github.com/torvalds/linux/commit/3ae8f4e0b98). Quando il driver riceve uno SKB aggregato può costruire le testate con `txq_submit_tso()`. In alternativa lo stack può segmentare prima della consegna. [Linux 6.12.119](https://github.com/gregkh/linux/blob/v6.12.119/net/core/sock.c#L2553-L2585) può mantenere GSO sul socket TCP anche con GSO spento sulla porta.
 
-Dopo il riferimento nativo, il piano confronta A (TSO e GSO attivi), B (solo TSO disattivato) e C (entrambi disattivati). Nuove connessioni, domanda pareggiata e libera separate, ritorno ad A verificato fra trattamenti. B e C possono coincidere. Si verifica lo stato effettivo delle funzionalità, mantenendo identici client, SG, GRO, checksum e coalescenza. Qualunque deriva o mancato ripristino sospende il confronto.
+### Controprova fisica su GE0 verso Ryzen
 
-H3 conta uno SKB accettato in `tx_packets`. Il MAC conta trame in `good_frames_sent`. Un controllo indipendente confronta i byte aggiuntivi con le testate ripetute e la sequenza finale di controllo della trama (FCS). Nel tentativo escluso si osservano 5.995 trame e 364 SKB sulla porta. Sottraendo 4 byte per trama e 66 per ciascuna delle 5.631 trame aggiuntive, la differenza fra byte MAC e byte del driver lascia 18 byte. È un controllo esplorativo. Letture non atomiche, gestione, traffico estraneo e padding limitano l'attribuzione al singolo socket.
+**Manteniamo TSO e GSO attivi su H3.** Alla domanda di 4 MiB/s nessuna delle cinque finestre ha registrato ritrasmissioni. La prova libera con TSO spento ha superato la soglia di protezione degli interrupt. Nessun vantaggio applicativo giustifica il cambio di configurazione. Il confronto riguarda la trasmissione dal NAS. La firma da 376 byte era emersa nel verso opposto.
 
-Misuriamo separatamente CPU occupata per MiB utile, avanzamento al ricevitore, ritrasmissioni per MiB confermato, per segmento dati e byte ritrasmessi su inviati. Conserviamo intervalli monotoni locali e drenaggio. I contatori TCP globali includono altri flussi.
+Un flusso TCP IPv4 in RAM, scritture da 64 KiB, MTU 1500 e una nuova connessione per finestra. A è il profilo nativo, B disattiva solo TSO IPv4 e C disattiva anche GSO. Il controllo automatico locale resta attivo in tutti i profili. Le maschere richieste e attive confermano le sole variazioni previste. SG, GRO, checksum, coalescenza e client restano invariati. Dischi in standby con diagnosi SMART precedente alla finestra, distinta dalla lettura corrente.
+
+| Ordine, 32 MiB ciascuno | CPU processo TX ms/MiB | CPU totale NAS ms/MiB | SKB accettati | Trame MAC TX | IRQ GE0 | Picco IRQ/s |
+|---|---:|---:|---:|---:|---:|---:|
+| A | 4,19 | 115,63 | 1.198 | 23.726 | 3.172 | 397 |
+| B | 8,92 | 125,63 | 23.806 | 23.806 | 14.258 | 1.837 |
+| A | 4,15 | 124,38 | 1.209 | 23.734 | 3.536 | 459 |
+| C | 8,89 | 109,69 | 23.724 | 23.724 | 14.293 | 1.895 |
+| A | 3,97 | 102,50 | 1.191 | 23.717 | 3.615 | 461 |
+
+Il ricevitore ha confermato 3,995–3,999 MiB/s. La CPU totale include il processo TX e il drenaggio. La dispersione dei tre riferimenti A, calcolata come intervallo diviso per la mediana, raggiunge il 18,92% contro il limite del 10%. Il [replay](evidence/eth06/seg-v1/replay.json) sospende entrambi i confronti. Ogni variante ha una sola osservazione. L'aumento della CPU del processo e degli IRQ resta descrittivo.
+
+**Domanda libera, 128 MiB previsti per finestra.** A ha completato a 670,60 Mbit/s senza ritrasmissioni, con picco di 3.201 IRQ/s. In B il terzo campione del guardiano ha rilevato 12.740 IRQ in 100 centesimi di secondo contro il limite di 5.500/s. La finestra include tempo esterno al trasferimento. La guardia ha interrotto B prima della conferma finale. Mancano velocità, integrità e contatori TCP conclusivi di B. Le tre finestre A/C/A successive non sono partite. Ripristino automatico e verifica da nuova sessione riusciti in tutti e sette i tentativi. Servizi, RAID e impostazioni native confermati al rientro.
+
+### Perché possono aumentare gli interrupt
+
+Il sorgente H3 imposta `TX_ENABLE_INTERRUPT` sull'ultimo descrittore dell'intero SKB in `txq_put_data_tso()`. Nel percorso ordinario ogni SKB ha il proprio descrittore finale con richiesta di interruzione. La funzione di recupero usa lo stesso bit per rilasciare lo SKB. Cambiare quel bit isolatamente altererebbe anche la gestione dei buffer. Il vettore 30 comprende TX, RX e altri eventi della porta. Più richieste possono confluire in uno stesso interrupt. Servono contatori per causa per misurare il contributo TX.
+
+Il rapporto fra `good_frames_sent` del MAC e `tx_packets` del driver a 4 MiB/s è 19,63–19,91 in A e 1 in B e C. I due scenari simulati con gruppi fino a 8 e 32 segmenti prevedevano 7,67 e 23 trame per SKB. Lo scenario con segmentazione a monte prevedeva 1. La coincidenza tra B e C lascia aperta la geometria interna allo stack. Nessun aggiornamento dei coefficienti.
+
+Le [osservazioni](evidence/eth06/seg-v1/observations.json) distinguono i contatori del socket dai totali di porta. Questi ultimi comprendono anche il traffico di gestione su un intervallo più ampio. Nei sei trasferimenti completi, sottraendo 4 byte FCS per trama e 66 byte per trama aggiuntiva rispetto agli SKB, il bilancio fra byte MAC e driver lascia 0 o 18 byte. A 4 MiB/s il contatore di porta `rx_discard` aumenta di 0, 2, 4, 1 e 2 nelle cinque finestre, con zero overrun. L'attribuzione al flusso dati rimane ignota.
+
+[Manifesto della controprova](evidence/eth06/seg-v1/manifest.json) · [Impronte SHA-256](evidence/eth06/seg-v1/SHA256SUMS.txt)
 
 ### Dalle operazioni ai costi
 

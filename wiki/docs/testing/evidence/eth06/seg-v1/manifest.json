@@ -1,0 +1,58 @@
+{
+  "attachments": {
+    "observations.json": "7cf8023f2323c389804cc6af8b7ef570244099950fc6859112ea3b3b2e532cd5",
+    "replay.json": "a018460318f1eb8a491b8dd3221f287df7c708271f71e65962d6c14933f0f17e"
+  },
+  "fit_allowed": false,
+  "promotion": false,
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01 with this evidence and eth06/v1/segmentation.json",
+    "python3 -B -m eth06.offload | cmp - ../../../wiki/docs/testing/evidence/eth06/seg-v1/replay.json",
+    "python3 -B -m unittest test_eth06_offload",
+    "Raw audit requires private signed-off inventories. Check every digest and feature transition, then reduce_pair per completed endpoint pair, subtract port snapshots, preserve consecutive IRQ deltas and never impute the interrupted pair."
+  ],
+  "sources": {
+    "branch": "experimental/kirkwood-sim",
+    "code": "e785adcd44cd210be2b90162788a7854ddbe0718",
+    "direction": "GE0 TX to Ryzen, IPv4 TCP in RAM, one stream, 65536 B writes, MTU 1500",
+    "driver": "1898d6741ad3be5a6d1d08d7750cec2e9ea6f0c15a7a70fe94de29a90bcb86dd",
+    "extractor": "4f110f01d114a681fc0f769bc06281287150280e48a5459f8bc4789ac5e726cd",
+    "final_status": {
+      "boot_matches": true,
+      "config_matches": true,
+      "features_match_preflight": true,
+      "profile": "native",
+      "raid_idle": true,
+      "ryzen_route_verified": true,
+      "stages_absent": true
+    },
+    "firmware": "1.91 r5 H3",
+    "helper": "94954a0d843f60306a1da3a7dfc196dd7b006bd0ae9ab01877af2a05f549db8b",
+    "inventories": {
+      "f0-free-01": "db668af9d06404f5056c1e2ed59700550eb1f87844dee1e6c1261f27008f0ca8",
+      "f0-matched4-01": "eea57c63e35ea813b6099a0aef55700cafc389ea95dd03068b2e0784ecedb33f",
+      "final-passive-01": "5e2694258ca457a68e48881abc90a0e8336838dad070a2cc0a005a7ac6376e5c"
+    },
+    "irq_replay": "12e3dbbc21c950cb26ac0837f532ace0c718cc7332edef9938344774c1f120dc",
+    "kernel": "6.12.119",
+    "profiles": "native TSO/GSO on, tso-off TCPv4 TSO off with GSO on, both-off both off. Full requested and active vectors checked before and after each completed window. Restore checked from a new session.",
+    "review": "6d26178564e8f038b0dab76ba1c76d5bb9331bacdc6565fbe69e55d8574fef3a",
+    "setup": "Same boot. Disks in standby, cached SMART distinctly marked stale. No T0. Native controls use the same watchdog.",
+    "tools": {
+      "lease": "ed5db6ef3c21984b10e44f652b83dbf7ad60c04b639a790bfba4bbd5fa1c585f",
+      "plan-draft.json": "014466820795373d39d3f7ac731ca2c98dedfad8ca05e94de80a86ae536d2c98",
+      "reduce_screen.py": "092c760d6553661a74f28207149cd033c1d8fed3044b19bfcdeb5e8b930373ae",
+      "seg_campaign.py": "686cebb737606bf8de32361a63ec1bcad4197e6e9075d3543a58a7dcaf2202ff"
+    },
+    "traces": "Private. Per-batch manifest and gate digests are in observations.json. Includes one interrupted attempt and three unstarted cases."
+  },
+  "topic": "eth06",
+  "units": {
+    "irq": "Guardian bracket (wider than the body), same scope as port MAC counters, includes other traffic.",
+    "irq_intervals_cs_count": "Successive pairs of NAS elapsed centiseconds and IRQ 30 delta. Includes monitoring outside the transfer.",
+    "rate_MiB_s": "0 means unpaced. Counts and bytes are deltas. Retransmissions and DSACK use sender TCP_INFO.",
+    "receiver_body_ns": "Receiver after the first 65536 B through final payload. Sender and receiver clocks independent.",
+    "tx_ticks": "User, nice, system, idle, iowait, IRQ, softirq, steal. NAS endpoint including drain. Process CPU overlaps."
+  },
+  "version": "seg-v1"
+}
