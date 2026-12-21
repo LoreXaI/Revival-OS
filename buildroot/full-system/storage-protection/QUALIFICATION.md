@@ -19,6 +19,9 @@ cc -O1 -g -Wall -Wextra -Werror -std=c11 -DSYS01_TEST -fsanitize=address,undefin
 python3 -B test-generation.py --barrier "$d/paused"
 python3 -B test-generation.py "$d/host"
 python3 -B test-generation.py "$QEMU_ARM" -cpu arm926 "$d/arm"
+python3 -B test-policy-handoff.py "$d/host"
+python3 -B test-policy-handoff.py "$QEMU_ARM" -cpu arm926 "$d/arm"
+python3 -B test-generation-sampler.py "$d/host" "$QEMU_ARM" "$d/arm"
 python3 -B test-storage-protection.py "$QEMU_ARM" -cpu arm926 "$d/arm"
 python3 -B test-storage-protection-actions.py
 python3 -B test-admission.py
