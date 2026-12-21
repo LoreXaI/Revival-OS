@@ -490,6 +490,21 @@ Nella [verifica di sensibilità](evidence/eth06/worker-aa-v1/worker.json) si ass
 
 [Manifesto e verifica riproducibile](evidence/eth06/worker-aa-v1/manifest.json) · [Impronte](evidence/eth06/worker-aa-v1/SHA256SUMS.txt).
 
+##### Una sequenza sulla stessa sessione riduce l’incertezza del worker?
+
+La [simulazione cumulativa](evidence/eth06/cumulative-v1/result.json) riusa i sei scarti appaiati stock per valutare sequenze da 1, 5, 10 e 20 GET da 49 MiB. Le dodici finestre fisiche usavano sessioni nuove. La simulazione confronta tre ipotesi distinte per gli errori successivi: indipendenza, errore comune ogni cinque GET ed errore comune all’intera sessione. [Intervalli osservati](evidence/eth06/cumulative-v1/input.json).
+
+| GET per sessione | MiB utili | P90 errore medio indipendente / blocchi da 5 / comune (ms per GET) | Custodia centrale stimata |
+|---:|---:|---:|---:|
+| 1 | 49 | 90 / 90 / 90 | 20,10 s |
+| 5 | 245 | 32 / 90 / 90 | 38,32 s |
+| 10 | 490 | 22 / 50 / 90 | 61,10 s |
+| 20 | 980 | 16 / 35 / 90 | 106,65 s |
+
+Con dieci GET, anche nello scenario indipendente, soltanto il 25,95% delle combinazioni simulate ha errore medio assoluto inferiore a 5 ms. Con errore condiviso a gruppi di cinque la quota è 11,11%. I risultati dipendono dalle ipotesi e non stimano la potenza di un futuro confronto. I 5 ms illustrano la distanza fra l’ipotesi modellata di circa 105 ms e il minimo storico di 100 ms. RC-INT-01 usava limiti CPU normalizzati. MEM-03 introdusse 100 ms per la CPU globale e il consolidamento estese la regola al worker. Quel valore rimane nel verdetto APP-v2 e non definisce il beneficio operativo minimo di un protocollo locale separato.
+
+Dieci GET offrirebbero un primo trasferimento e nove osservazioni a regime sulla stessa sessione e sullo stesso worker. I due estremi cumulativi ridurrebbero il contributo medio del solo troncamento dei contatori a meno di 4 ms per GET, senza ridurre l’errore condiviso. La durata di custodia è una proiezione ottenuta aggiungendo ripetizioni del tempo GET osservato alla finestra del primo lettore fino alla chiusura. Già cinque GET superano i 25 s di custodia e la lease di 30 s. Un confronto futuro richiede continuità SMB dimostrata, misure per singolo GET e una qualifica separata dei tempi. Il verdetto APP-v2 resta sospeso. [Manifesto e replay](evidence/eth06/cumulative-v1/manifest.json) · [Impronte](evidence/eth06/cumulative-v1/SHA256SUMS.txt).
+
 **Ordine delle modifiche SYS-01.** La [selezione su nove avvii di QK-01](evidence/eth06/resume-v2/selection.json) privilegia il web autonomo. A parità di cicli, la variante riduce da 36 a 30 le creazioni per controllo LAN/TLS. La stima su 300 s è di 648, 660 e 648 creazioni evitate nelle tre fasi. La [doppia composizione offline](evidence/eth06/resume-v2/web-image.json) conserva i nove file storage e cambia soltanto la libreria web. Il ritorno usa l'immagine originale verificata. La prova non misura risparmio CPU sul NAS. I sensori restano separati e subordinati a continuità del PIC, freschezza dei dati e ripiego sicuro.
 
 La [prova di recupero in QEMU ARM926](evidence/eth06/resume-v2/web-rescue.json) ha eseguito i due percorsi e08 → web → e08 e web → e08 → web su supporti virtuali distinti. Sei avvii di soccorso senza rete, quattro riletture di p1, contenuto di p2 e GPT invariati, digest integrale del disco ripristinato in entrambi i versi. Due chiavi errate e quattro tentativi con p2 montata sono stati respinti. SWUpdate prepara su una copia separata. Il soccorso riceve il pacchetto già predisposto sul disco di prova. Rimangono da verificare la continuità sullo stesso supporto e l'avvio dei servizi della variante.

@@ -1,0 +1,44 @@
+{
+  "attachments": {
+    "input.json": "ebe93a7374b64142ab2cfb808437a441f064bc58c813c17974e0b15c63be23f4",
+    "result.json": "5ac2709a5c8cecc43b4f9bdfefee049fbd8fec8cbcf7c658ea8b4677072c2119"
+  },
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01: python3 -B -m eth06.observer.worker_cumulative ../../../wiki/docs/testing/evidence/eth06/cumulative-v1"
+  ],
+  "scope": "Offline sensitivity on archived fresh-session contrasts. Hypothetical worker effect, no persistent-session measurement, calibration, admission or change to APP-v2.",
+  "sources": {
+    "batch_manifest": {
+      "scope": "twelve stock OFF windows, full archives kept privately",
+      "sha256": "6464f3bedf51a5dac104ac93ec69ab6ceb14baa0396daaa25b2b7ecb01a856b0"
+    },
+    "mem03_close_protocol": {
+      "scope": "extends the CPU rule to worker_busy_ns",
+      "sha256": "850d4e5a7acb6280ba36b54f58e9aa7f6cf4446086853ac3ce282afbdb805c97"
+    },
+    "mem03_qualification_plan": {
+      "scope": "absolute 100 ms minimum for whole-system CPU",
+      "sha256": "e9ca51e8f8d6d2fd24657835bf109ef235d780dfcc9b742a920f53ae5278d84e"
+    },
+    "private_replay": {
+      "scope": "closure inventory including worker and cumulative sensitivity",
+      "sha256": "4c7946522948e2729aa256d38e76b276fbbd7fd92cd0d39b1dcf9ed70b1140df"
+    },
+    "rc_int_01_policy": {
+      "scope": "paired rule and normalized CPU minima",
+      "sha256": "575e128685d7d62a96ca43a26a9b8f642291141fa2aa44ba442389c308a2b232"
+    },
+    "replay": {
+      "path": "tools/kirkwood-sim/qk01/eth06/observer/worker_cumulative.py",
+      "sha256": "41b3bf94dbba982c0aa0f257e592c7b52c979021d367ed2b6b8dd0b4292cbcc3"
+    },
+    "worker": {
+      "commit": "82254ddddc63d1c072273e7159c75324014a2cd2",
+      "path": "worker-aa-v1/worker.json",
+      "sha256": "47f3ba384067b4c747306db7a48b9fd4d1f247376975341e375e5bc1702b45c7"
+    }
+  },
+  "topic": "eth06",
+  "transformation": "Identity-free per-window elapsed GET and custody durations. Exact signed resampling of the published six worker contrasts under three dependency assumptions.",
+  "version": "cumulative-v1"
+}

@@ -1,0 +1,185 @@
+{
+  "authorizes_load": false,
+  "first_last_worker_drift_ms": 20,
+  "modeling": {
+    "comparison_reference_floor_ms": 100,
+    "hypothetical_signal_ms": 105,
+    "origin": "fresh-session AA contrasts only",
+    "same_session_data": false,
+    "simulation": "exact discrete resampling; balanced random sign per independent block",
+    "tick_note": "counter quantization already present in noise; not added again"
+  },
+  "no_fit": true,
+  "original_decision": "suspended",
+  "results": [
+    {
+      "custody_seconds_linear_sensitivity": {
+        "max": 24.108788821,
+        "median": 20.103209823,
+        "min": 20.096408684
+      },
+      "get_seconds_linear_sensitivity": {
+        "max": 4.866058582,
+        "median": 4.513780211,
+        "min": 4.267015624
+      },
+      "gets": 1,
+      "modeled_local_cpu_signal_ms_per_get": {
+        "each": 105,
+        "first_only": 105.0,
+        "regime_only": 0.0
+      },
+      "only_boundary_counter_quantization_contrast_bound_ms_per_get": 40.0,
+      "scenarios": {
+        "blocks_of_five": {
+          "fraction_abs_error_under_5ms": 0.0,
+          "fraction_apparent_saving_over_100ms_if_true_105ms": 0.5,
+          "fraction_apparent_saving_over_100ms_if_true_105ms_and_bias_minus_20ms": 0.3333333333333333,
+          "p90_absolute_error_ms_per_get": 90.0
+        },
+        "independent": {
+          "fraction_abs_error_under_5ms": 0.0,
+          "fraction_apparent_saving_over_100ms_if_true_105ms": 0.5,
+          "fraction_apparent_saving_over_100ms_if_true_105ms_and_bias_minus_20ms": 0.3333333333333333,
+          "p90_absolute_error_ms_per_get": 90.0
+        },
+        "shared_by_entire_sequence": {
+          "fraction_abs_error_under_5ms": 0.0,
+          "fraction_apparent_saving_over_100ms_if_true_105ms": 0.5,
+          "fraction_apparent_saving_over_100ms_if_true_105ms_and_bias_minus_20ms": 0.3333333333333333,
+          "p90_absolute_error_ms_per_get": 90.0
+        }
+      },
+      "useful_MiB": 49
+    },
+    {
+      "custody_seconds_linear_sensitivity": {
+        "max": 43.572902138,
+        "median": 38.322333306000004,
+        "min": 37.168091876
+      },
+      "get_seconds_linear_sensitivity": {
+        "max": 24.33029291,
+        "median": 22.568901054999998,
+        "min": 21.33507812
+      },
+      "gets": 5,
+      "modeled_local_cpu_signal_ms_per_get": {
+        "each": 105,
+        "first_only": 21.0,
+        "regime_only": 84.0
+      },
+      "only_boundary_counter_quantization_contrast_bound_ms_per_get": 8.0,
+      "scenarios": {
+        "blocks_of_five": {
+          "fraction_abs_error_under_5ms": 0.0,
+          "fraction_apparent_saving_over_100ms_if_true_105ms": 0.5,
+          "fraction_apparent_saving_over_100ms_if_true_105ms_and_bias_minus_20ms": 0.3333333333333333,
+          "p90_absolute_error_ms_per_get": 90.0
+        },
+        "independent": {
+          "fraction_abs_error_under_5ms": 0.20781089248971193,
+          "fraction_apparent_saving_over_100ms_if_true_105ms": 0.603905446244856,
+          "fraction_apparent_saving_over_100ms_if_true_105ms_and_bias_minus_20ms": 0.21630658436213993,
+          "p90_absolute_error_ms_per_get": 32.0
+        },
+        "shared_by_entire_sequence": {
+          "fraction_abs_error_under_5ms": 0.0,
+          "fraction_apparent_saving_over_100ms_if_true_105ms": 0.5,
+          "fraction_apparent_saving_over_100ms_if_true_105ms_and_bias_minus_20ms": 0.3333333333333333,
+          "p90_absolute_error_ms_per_get": 90.0
+        }
+      },
+      "useful_MiB": 245
+    },
+    {
+      "custody_seconds_linear_sensitivity": {
+        "max": 67.903195048,
+        "median": 61.0990497935,
+        "min": 58.503169996
+      },
+      "get_seconds_linear_sensitivity": {
+        "max": 48.66058582,
+        "median": 45.137802109999996,
+        "min": 42.67015624
+      },
+      "gets": 10,
+      "modeled_local_cpu_signal_ms_per_get": {
+        "each": 105,
+        "first_only": 10.5,
+        "regime_only": 94.5
+      },
+      "only_boundary_counter_quantization_contrast_bound_ms_per_get": 4.0,
+      "scenarios": {
+        "blocks_of_five": {
+          "fraction_abs_error_under_5ms": 0.1111111111111111,
+          "fraction_apparent_saving_over_100ms_if_true_105ms": 0.5555555555555556,
+          "fraction_apparent_saving_over_100ms_if_true_105ms_and_bias_minus_20ms": 0.2638888888888889,
+          "p90_absolute_error_ms_per_get": 50.0
+        },
+        "independent": {
+          "fraction_abs_error_under_5ms": 0.2594531128276472,
+          "fraction_apparent_saving_over_100ms_if_true_105ms": 0.6297265564138236,
+          "fraction_apparent_saving_over_100ms_if_true_105ms_and_bias_minus_20ms": 0.1276521122476391,
+          "p90_absolute_error_ms_per_get": 22.0
+        },
+        "shared_by_entire_sequence": {
+          "fraction_abs_error_under_5ms": 0.0,
+          "fraction_apparent_saving_over_100ms_if_true_105ms": 0.5,
+          "fraction_apparent_saving_over_100ms_if_true_105ms_and_bias_minus_20ms": 0.3333333333333333,
+          "p90_absolute_error_ms_per_get": 90.0
+        }
+      },
+      "useful_MiB": 490
+    },
+    {
+      "custody_seconds_linear_sensitivity": {
+        "max": 116.563780868,
+        "median": 106.6524827685,
+        "min": 101.173326236
+      },
+      "get_seconds_linear_sensitivity": {
+        "max": 97.32117164,
+        "median": 90.27560421999999,
+        "min": 85.34031248
+      },
+      "gets": 20,
+      "modeled_local_cpu_signal_ms_per_get": {
+        "each": 105,
+        "first_only": 5.25,
+        "regime_only": 99.75
+      },
+      "only_boundary_counter_quantization_contrast_bound_ms_per_get": 2.0,
+      "scenarios": {
+        "blocks_of_five": {
+          "fraction_abs_error_under_5ms": 0.1415895061728395,
+          "fraction_apparent_saving_over_100ms_if_true_105ms": 0.5707947530864198,
+          "fraction_apparent_saving_over_100ms_if_true_105ms_and_bias_minus_20ms": 0.22251157407407407,
+          "p90_absolute_error_ms_per_get": 35.0
+        },
+        "independent": {
+          "fraction_abs_error_under_5ms": 0.3778070720493703,
+          "fraction_apparent_saving_over_100ms_if_true_105ms": 0.6889035360246851,
+          "fraction_apparent_saving_over_100ms_if_true_105ms_and_bias_minus_20ms": 0.057160825219421396,
+          "p90_absolute_error_ms_per_get": 16.0
+        },
+        "shared_by_entire_sequence": {
+          "fraction_abs_error_under_5ms": 0.0,
+          "fraction_apparent_saving_over_100ms_if_true_105ms": 0.5,
+          "fraction_apparent_saving_over_100ms_if_true_105ms_and_bias_minus_20ms": 0.3333333333333333,
+          "p90_absolute_error_ms_per_get": 90.0
+        }
+      },
+      "useful_MiB": 980
+    }
+  ],
+  "schema": "sys01-cumulative-worker-sensitivity-v1",
+  "signed_pair_deltas_ms": [
+    -40,
+    20,
+    10,
+    -10,
+    90,
+    -30
+  ]
+}
