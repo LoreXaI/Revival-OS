@@ -31,7 +31,7 @@ A ogni lotto chiuso si aggiorna la riga interessata con esito, fonte e prossimo 
 |---|---|---|---|
 | F1.1 | A3, B2 | [24 finestre native](eth06.md#le-ritrasmissioni-seguono-la-fine-della-scrittura) valide e un tentativo escluso. Tre coppie di host nei due versi, 4 e 8 MiB/s e domanda libera. | Preservare i profili dei client, gli scarti e le differenze di topologia. |
 | F1.2 | A2, A3, B2 | [Cadenza e taglia delle scritture](eth06.md#controprova-a-domanda-costante) verificate. [QK-TCP](eth06.md#qk-tcp-serve-il-marvell-per-produrre-la-stessa-firma) riproduce firme analoghe con cause diverse. | Restano aperti tempi di ACK fisici, rapporti per socket e finestre TCP del mittente. |
-| F1.3 | A3, B2 | [Tre gruppi con due flussi](eth06.md#due-flussi-su-ge0) su RAM, con domanda totale di 4 MiB/s. | Ripetere e controllare il ritmo di 2 MiB/s per socket con un solo flusso. |
+| F1.3 | A3, B2 | [Tre gruppi con due flussi](eth06.md#due-flussi-su-ge0) su RAM, con domanda totale di 4 MiB/s. | [Controlli singoli a 2 MiB/s](eth06.md#un-flusso-a-2-mibs) chiusi nei due versi. Repliche appaiate per stimare l’effetto della concorrenza. |
 | F1.4 | A3, B1, B2 | Parziale. [Dati storici](eth06.md#che-cosa-spiegano-i-64-byte-di-scarto-nello-storico) disponibili. | Misurare NFS e SMB isolati e concorrenti a pari domanda. Separare costi per MiB, tempi di servizio e ritrasmissioni per segmento e per byte. |
 
 ## F2 · Driver e sonda ETH-T0

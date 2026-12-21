@@ -1,0 +1,16 @@
+{
+  "attachments": {
+    "observations.json": "a1753716a3ca98250af11c93e2087978a7dae477c84a8f3a06018b039d34d1b5"
+  },
+  "fit_allowed": false,
+  "reproduce": [
+    "Run eth06.transport.reduce_pair on the two private complete pairs. Verify geometry, payload, rate, headroom, guards and cleanup.",
+    "Read the sender TCP deltas and peer rcv_ooopack per socket. Do not mix host clocks or global counters."
+  ],
+  "sources": {
+    "base": "1f7b319f5a48945c9924c4b2b9ae9b08f5b7e10b",
+    "scope": "GE0 and Ryzen, one RAM session per direction, 16 MiB paced at 2 MiB/s, 65536 B writes. Reviewed after multi-v1, 80 sealed files."
+  },
+  "topic": "eth06",
+  "version": "single2-v1"
+}

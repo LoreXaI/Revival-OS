@@ -92,9 +92,22 @@ Il controllo a flusso singolo non basta per descrivere la trasmissione. Con due 
 
 In TX sono 139 ritrasmissioni su 35.467 segmenti dati inviati. I 198.056 byte ritrasmesse sono compatibili con 136 segmenti da 1.448 B e tre da 376 B se si ipotizzano solo queste due taglie. In RX sono 23 su 35.351 con 8.648 B complessivi, media 376 B. I delta RTO sono nulli. L'assenza di DSACK nel periodo osservato lascia aperta la distinzione fra perdita, conferma tardiva e altri meccanismi di recupero.
 
-Il tempo CPU occupato copre una sola finestra esterna del NAS per gruppo, comprende la sorveglianza e si divide per 32 MiB. Una sola osservazione per gruppo e un ritmo per socket diverso dal riferimento limitano l'attribuzione. Il prossimo controllo utile è un solo flusso a 2 MiB/s in ogni verso, a parità di quantità e geometria, seguito da ripetizioni appaiate.
+Il tempo CPU occupato copre una sola finestra esterna del NAS per gruppo, comprende la sorveglianza e si divide per 32 MiB. Una sola osservazione per gruppo e un ritmo per socket diverso dal riferimento limitano l'attribuzione. Il controllo successivo mantiene il ritmo di ogni singola connessione.
 
 [Sei socket](evidence/eth06/multi-v1/observations.json) · [Provenienza](evidence/eth06/multi-v1/manifest.json) · [Impronte](evidence/eth06/multi-v1/SHA256SUMS.txt)
+
+### Un flusso a 2 MiB/s
+
+Entrambe le firme compaiono anche senza un secondo flusso. I due trasferimenti separati, 16 MiB ciascuno, usano gli stessi host, verso e blocchi del controllo a due connessioni. Il ritmo ricevuto è 1,9997 MiB/s in TX e 1,9998 MiB/s in RX.
+
+| Verso dal NAS | Ritrasmissioni / segmenti dati | Byte ritrasmessi | DSACK mittente | Fuori ordine al ricevitore | RTO |
+|---|---:|---:|---:|---:|---:|
+| TX | 6 / 11.782 | 7.616 | 0 | 25 | 0 |
+| RX | 7 / 11.783 | 2.632 | 7 | 0 | 0 |
+
+Il totale TX è compatibile con cinque segmenti da 1.448 B e uno da 376 B. In RX la media è 376 B. I contatori aggregati non identificano la sequenza dei segmenti. Per misurare quanto la concorrenza cambi la frequenza occorrono repliche appaiate, distinguendo ritmo per socket e domanda totale.
+
+[Due controlli](evidence/eth06/single2-v1/observations.json) · [Metodo](evidence/eth06/single2-v1/manifest.json) · [Impronte](evidence/eth06/single2-v1/SHA256SUMS.txt)
 
 ## Che cosa spiegano i 64 byte di scarto nello storico?
 
