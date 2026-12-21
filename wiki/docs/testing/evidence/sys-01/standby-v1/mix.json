@@ -1,0 +1,1516 @@
+{
+  "b0": {
+    "attempts": 10,
+    "console_trace_sha256": [
+      "555b5ab04416f67b88a5dc901ec2b9b7b8409565b91fd176e5fd9bacaa7e5ee7",
+      "4e16e492fbeb08fbd1b769ca090960af4b146a4265f706914e114b4e2443bc27"
+    ],
+    "counts": {
+      "attempt_sample": 1,
+      "attempt_thermal": 9,
+      "fan_ok": 57,
+      "matching_input_stamp": 10,
+      "no_spinning_stamp": 114,
+      "power_rc_90": 18,
+      "refresh_standby": 20,
+      "submitted_sample": 1,
+      "submitted_thermal": 9
+    },
+    "guest_switch_accounted_ns": 133275862146,
+    "guest_switch_by_service": {
+      "cron": [
+        0,
+        0,
+        0,
+        18,
+        22,
+        4765376
+      ],
+      "cron_health": [
+        111,
+        0,
+        44,
+        215,
+        641,
+        1382232614
+      ],
+      "discovery": [
+        864,
+        0,
+        720,
+        1844,
+        5121,
+        13365836400
+      ],
+      "events": [
+        574,
+        0,
+        369,
+        996,
+        3093,
+        8059031260
+      ],
+      "lcd": [
+        56,
+        0,
+        112,
+        1172,
+        1505,
+        4480168134
+      ],
+      "log": [
+        0,
+        0,
+        0,
+        12,
+        12,
+        1365958
+      ],
+      "maintenance": [
+        75,
+        0,
+        29,
+        142,
+        432,
+        1073584540
+      ],
+      "media": [
+        21,
+        0,
+        20,
+        38,
+        134,
+        436797624
+      ],
+      "nfs": [
+        0,
+        0,
+        0,
+        10,
+        10,
+        448374
+      ],
+      "other": [
+        0,
+        0,
+        0,
+        22656,
+        22681,
+        1037338579
+      ],
+      "pic": [
+        171,
+        0,
+        114,
+        416,
+        863,
+        1440151615
+      ],
+      "samba": [
+        0,
+        0,
+        0,
+        20,
+        20,
+        844833
+      ],
+      "storage": [
+        985,
+        0,
+        381,
+        1744,
+        5278,
+        12212036844
+      ],
+      "supervise": [
+        378,
+        0,
+        306,
+        561,
+        1834,
+        6084011051
+      ],
+      "thermal": [
+        1596,
+        0,
+        1197,
+        4105,
+        11052,
+        22544973223
+      ],
+      "tls": [
+        2109,
+        0,
+        1332,
+        3094,
+        10481,
+        31933057292
+      ],
+      "torrent": [
+        0,
+        0,
+        0,
+        361,
+        361,
+        44839198
+      ],
+      "web": [
+        1887,
+        0,
+        1221,
+        3987,
+        10480,
+        29174379231
+      ]
+    },
+    "health_task_trees": {
+      "submit": [
+        97,
+        111,
+        111,
+        111,
+        111,
+        111,
+        111,
+        111,
+        111,
+        111
+      ]
+    },
+    "health_tasks": 1096,
+    "input_sha256": {
+      "/qk-end": "4e376fa25f67e261e907de2bfa65e76fde387415f26c8938223edcb96f8eb920",
+      "/qk-init": "61251ee3bb32a1566291af3797df56b157251d84a480089caa725a00e5f356f1",
+      "/usr/lib/revival/storage-protection.sh": "9360b1a65dfb81e885f0de1fa3e0f05323cd3fc30c5ed8377693b8cb21be9e7f",
+      "/usr/libexec/revival/config/adapters/storage-protection": "49515b4b0879e355321af1e354e7f0f509954aeed0a13e89c81fb5a2cce40c07",
+      "/usr/libexec/revival/storage-protection": "376b6dbf1a8ba46b817ad30000f367e89e655bf34fceda67cdfc3a998af4a39c",
+      "/usr/libexec/revival/storage-protection-actions": "0067ff15ff8b37b9867dce38f7447a791215a601ece18ef57f21483710f8d047",
+      "/usr/libexec/revival/storage-raid-boot": "9fb3a757573bf02748f40582357d3ecb50e1a5f910d0f93838b903580e39ce3e",
+      "/usr/libexec/revival/thermal/fan-sensors.sh": "9643eaf8192e77fbf83ad41ec0acdd6719bf13fb62ca5942b3844bc351c41ece",
+      "/usr/libexec/revival/thermal/thermal-checkpoint.sh": "826f88bed07c1b10c3bc53af8b4193a05673da82c80492620b884f6df8c6f358",
+      "/usr/sbin/revival-orderly-power": "11cafa547a96eb6cee84c8d24be30c01ea0d09d33e5631c3bfe942a752d51425",
+      "/usr/sbin/revival-storage-events": "881fbf0bce59e4a153d8f9262c21f2f22b04435da61eab9385f136f30adb0a10",
+      "/usr/sbin/revival-storage-health": "e806b7c667dd36d859b06d5f101270a20b7e6136305d0e0c6edaeaa6f4abfa00",
+      "/usr/sbin/revival-supervise": "ed83fb7a6919da8d3755edece80768fb2e0ae3f665200ddbd7523ae3483d1a7a"
+    },
+    "markers": [],
+    "max_pic_gap_including_edges_ns": 6080297000,
+    "max_probe_interval_ns": 34330000000,
+    "max_publication_age_s": 32,
+    "max_sample_age_spinning_s": null,
+    "pic_actions": 57,
+    "pic_cycles": 56,
+    "probe_return_ns": [
+      [
+        21270000000,
+        49010000000,
+        83330000000,
+        116270000000,
+        147060000000,
+        178460000000,
+        210020000000,
+        240470000000,
+        271790000000,
+        304150000000
+      ],
+      [
+        22300000000,
+        49290000000,
+        83620000000,
+        116560000000,
+        147380000000,
+        178750000000,
+        210320000000,
+        240830000000,
+        272110000000,
+        304490000000
+      ]
+    ],
+    "receipt_expired_at_snapshot": 0,
+    "receipt_modes_at_snapshot": {
+      "normal": 15
+    },
+    "receipts_including_outside_window": 15,
+    "reuse_age_s": [],
+    "submitted_s": [
+      47,
+      51,
+      82,
+      114,
+      145,
+      177,
+      208,
+      239,
+      270,
+      302
+    ],
+    "total_tasks": 8827,
+    "window_ns": [
+      32708828000,
+      332708672000
+    ]
+  },
+  "b15": {
+    "attempts": 11,
+    "console_trace_sha256": [
+      "b1b34895887997e7d962cbfae764a97c79a91a458abf8fe78ab6ff64577e806c",
+      "c36d404a9884a7e5a62d35d529a35bd3b5aad2c9929d83bb3169e2a935d0d6b8"
+    ],
+    "counts": {
+      "attempt_sample": 1,
+      "attempt_thermal": 9,
+      "fan_ok": 58,
+      "incomplete_thermal": 1,
+      "lock9_busy_thermal": 1,
+      "matching_input_stamp": 8,
+      "no_spinning_stamp": 116,
+      "power_rc_90": 16,
+      "refresh_standby": 16,
+      "submitted_sample": 1,
+      "submitted_thermal": 7
+    },
+    "guest_switch_accounted_ns": 133417930547,
+    "guest_switch_by_service": {
+      "cron": [
+        0,
+        0,
+        0,
+        18,
+        24,
+        4734002
+      ],
+      "cron_health": [
+        111,
+        0,
+        44,
+        202,
+        612,
+        1397484492
+      ],
+      "discovery": [
+        864,
+        0,
+        720,
+        1839,
+        5161,
+        13353991790
+      ],
+      "events": [
+        574,
+        0,
+        369,
+        1000,
+        3065,
+        8064052150
+      ],
+      "lcd": [
+        56,
+        0,
+        112,
+        1172,
+        1502,
+        4481318204
+      ],
+      "log": [
+        0,
+        0,
+        0,
+        12,
+        12,
+        1334209
+      ],
+      "maintenance": [
+        75,
+        0,
+        29,
+        150,
+        460,
+        1084924322
+      ],
+      "media": [
+        21,
+        0,
+        20,
+        35,
+        133,
+        433363037
+      ],
+      "nfs": [
+        0,
+        0,
+        0,
+        10,
+        10,
+        439043
+      ],
+      "other": [
+        0,
+        0,
+        0,
+        22534,
+        22571,
+        1052018454
+      ],
+      "pic": [
+        174,
+        0,
+        116,
+        423,
+        884,
+        1468312696
+      ],
+      "samba": [
+        0,
+        0,
+        0,
+        20,
+        20,
+        748664
+      ],
+      "storage": [
+        835,
+        0,
+        334,
+        1470,
+        4542,
+        11260273751
+      ],
+      "supervise": [
+        378,
+        0,
+        306,
+        572,
+        1880,
+        6145469519
+      ],
+      "thermal": [
+        1624,
+        0,
+        1218,
+        4203,
+        11268,
+        22830593616
+      ],
+      "tls": [
+        2109,
+        0,
+        1332,
+        3110,
+        10462,
+        32006492977
+      ],
+      "torrent": [
+        0,
+        0,
+        0,
+        361,
+        361,
+        44902639
+      ],
+      "web": [
+        1887,
+        0,
+        1221,
+        3960,
+        10373,
+        29787476982
+      ]
+    },
+    "health_task_trees": {
+      "censored": [
+        46
+      ],
+      "lock9": [
+        6
+      ],
+      "reuse": [
+        6
+      ],
+      "submit": [
+        111,
+        111,
+        111,
+        111,
+        111,
+        111,
+        111,
+        111
+      ]
+    },
+    "health_tasks": 946,
+    "input_sha256": {
+      "/qk-end": "4e376fa25f67e261e907de2bfa65e76fde387415f26c8938223edcb96f8eb920",
+      "/qk-init": "61251ee3bb32a1566291af3797df56b157251d84a480089caa725a00e5f356f1",
+      "/usr/lib/revival/storage-protection.sh": "9360b1a65dfb81e885f0de1fa3e0f05323cd3fc30c5ed8377693b8cb21be9e7f",
+      "/usr/libexec/revival/config/adapters/storage-protection": "49515b4b0879e355321af1e354e7f0f509954aeed0a13e89c81fb5a2cce40c07",
+      "/usr/libexec/revival/storage-protection": "376b6dbf1a8ba46b817ad30000f367e89e655bf34fceda67cdfc3a998af4a39c",
+      "/usr/libexec/revival/storage-protection-actions": "0067ff15ff8b37b9867dce38f7447a791215a601ece18ef57f21483710f8d047",
+      "/usr/libexec/revival/storage-raid-boot": "9fb3a757573bf02748f40582357d3ecb50e1a5f910d0f93838b903580e39ce3e",
+      "/usr/libexec/revival/thermal/fan-sensors.sh": "9643eaf8192e77fbf83ad41ec0acdd6719bf13fb62ca5942b3844bc351c41ece",
+      "/usr/libexec/revival/thermal/thermal-checkpoint.sh": "826f88bed07c1b10c3bc53af8b4193a05673da82c80492620b884f6df8c6f358",
+      "/usr/sbin/revival-orderly-power": "11cafa547a96eb6cee84c8d24be30c01ea0d09d33e5631c3bfe942a752d51425",
+      "/usr/sbin/revival-storage-events": "881fbf0bce59e4a153d8f9262c21f2f22b04435da61eab9385f136f30adb0a10",
+      "/usr/sbin/revival-storage-health": "82c8c7ec7192c54c9c9ae23338855bf45780e4d2cf62654db02cedc7cd30d8a5",
+      "/usr/sbin/revival-supervise": "ed83fb7a6919da8d3755edece80768fb2e0ae3f665200ddbd7523ae3483d1a7a"
+    },
+    "markers": [],
+    "max_pic_gap_including_edges_ns": 6309656000,
+    "max_probe_interval_ns": 62740000000,
+    "max_publication_age_s": 62,
+    "max_sample_age_spinning_s": null,
+    "pic_actions": 58,
+    "pic_cycles": 57,
+    "probe_return_ns": [
+      [
+        22330000000,
+        49780000000,
+        83460000000,
+        146200000000,
+        177730000000,
+        208520000000,
+        241170000000,
+        272040000000,
+        302400000000
+      ],
+      [
+        23360000000,
+        50310000000,
+        83750000000,
+        146480000000,
+        178010000000,
+        208820000000,
+        241850000000,
+        272360000000,
+        302680000000
+      ]
+    ],
+    "receipt_expired_at_snapshot": 0,
+    "receipt_modes_at_snapshot": {
+      "normal": 13
+    },
+    "receipts_including_outside_window": 13,
+    "reuse_age_s": [
+      4
+    ],
+    "submitted_s": [
+      48,
+      82,
+      145,
+      176,
+      206,
+      239,
+      270,
+      301
+    ],
+    "total_tasks": 8708,
+    "window_ns": [
+      33658828000,
+      333658834000
+    ]
+  },
+  "b35": {
+    "attempts": 11,
+    "console_trace_sha256": [
+      "5524f578a52d81ab0ec0b8c433787e55c381f51a7c4ed301b897945b14286639",
+      "82168259c02c77913f0e95251901966fc733bfac1526fb38f609ae36bea8902d"
+    ],
+    "counts": {
+      "attempt_sample": 1,
+      "attempt_thermal": 5,
+      "fan_ok": 57,
+      "matching_input_stamp": 6,
+      "no_spinning_stamp": 114,
+      "power_rc_90": 12,
+      "refresh_standby": 12,
+      "submitted_sample": 1,
+      "submitted_thermal": 5
+    },
+    "guest_switch_accounted_ns": 130498522241,
+    "guest_switch_by_service": {
+      "cron": [
+        0,
+        0,
+        0,
+        18,
+        22,
+        4750791
+      ],
+      "cron_health": [
+        111,
+        0,
+        44,
+        199,
+        608,
+        1431245994
+      ],
+      "discovery": [
+        864,
+        0,
+        720,
+        1859,
+        5128,
+        13340024755
+      ],
+      "events": [
+        574,
+        0,
+        369,
+        1046,
+        3176,
+        8037736129
+      ],
+      "lcd": [
+        56,
+        0,
+        112,
+        1172,
+        1532,
+        4469680478
+      ],
+      "log": [
+        0,
+        0,
+        0,
+        12,
+        12,
+        1335791
+      ],
+      "maintenance": [
+        75,
+        0,
+        29,
+        143,
+        453,
+        1095822330
+      ],
+      "media": [
+        21,
+        0,
+        20,
+        37,
+        129,
+        439253866
+      ],
+      "nfs": [
+        0,
+        0,
+        0,
+        10,
+        10,
+        504458
+      ],
+      "other": [
+        0,
+        0,
+        0,
+        21899,
+        21933,
+        1007162635
+      ],
+      "pic": [
+        174,
+        0,
+        116,
+        430,
+        897,
+        1465414039
+      ],
+      "samba": [
+        0,
+        0,
+        0,
+        20,
+        20,
+        736124
+      ],
+      "storage": [
+        585,
+        0,
+        245,
+        1036,
+        3277,
+        8433319536
+      ],
+      "supervise": [
+        378,
+        0,
+        306,
+        568,
+        1820,
+        6113672217
+      ],
+      "thermal": [
+        1608,
+        0,
+        1206,
+        4177,
+        11109,
+        22687824133
+      ],
+      "tls": [
+        2128,
+        0,
+        1344,
+        3207,
+        10655,
+        32267857299
+      ],
+      "torrent": [
+        0,
+        0,
+        0,
+        361,
+        361,
+        44303581
+      ],
+      "web": [
+        1904,
+        0,
+        1232,
+        4048,
+        10568,
+        29657878085
+      ]
+    },
+    "health_task_trees": {
+      "reuse": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "submit": [
+        111,
+        111,
+        111,
+        111,
+        111,
+        111
+      ]
+    },
+    "health_tasks": 696,
+    "input_sha256": {
+      "/qk-end": "4e376fa25f67e261e907de2bfa65e76fde387415f26c8938223edcb96f8eb920",
+      "/qk-init": "61251ee3bb32a1566291af3797df56b157251d84a480089caa725a00e5f356f1",
+      "/usr/lib/revival/storage-protection.sh": "9360b1a65dfb81e885f0de1fa3e0f05323cd3fc30c5ed8377693b8cb21be9e7f",
+      "/usr/libexec/revival/config/adapters/storage-protection": "49515b4b0879e355321af1e354e7f0f509954aeed0a13e89c81fb5a2cce40c07",
+      "/usr/libexec/revival/storage-protection": "376b6dbf1a8ba46b817ad30000f367e89e655bf34fceda67cdfc3a998af4a39c",
+      "/usr/libexec/revival/storage-protection-actions": "0067ff15ff8b37b9867dce38f7447a791215a601ece18ef57f21483710f8d047",
+      "/usr/libexec/revival/storage-raid-boot": "9fb3a757573bf02748f40582357d3ecb50e1a5f910d0f93838b903580e39ce3e",
+      "/usr/libexec/revival/thermal/fan-sensors.sh": "9643eaf8192e77fbf83ad41ec0acdd6719bf13fb62ca5942b3844bc351c41ece",
+      "/usr/libexec/revival/thermal/thermal-checkpoint.sh": "826f88bed07c1b10c3bc53af8b4193a05673da82c80492620b884f6df8c6f358",
+      "/usr/sbin/revival-orderly-power": "11cafa547a96eb6cee84c8d24be30c01ea0d09d33e5631c3bfe942a752d51425",
+      "/usr/sbin/revival-storage-events": "881fbf0bce59e4a153d8f9262c21f2f22b04435da61eab9385f136f30adb0a10",
+      "/usr/sbin/revival-storage-health": "f09a67a1f0949d34c19ed9a4505db0cfd4886563bb67f61521d3681efdae66e9",
+      "/usr/sbin/revival-supervise": "ed83fb7a6919da8d3755edece80768fb2e0ae3f665200ddbd7523ae3483d1a7a"
+    },
+    "markers": [],
+    "max_pic_gap_including_edges_ns": 6206320000,
+    "max_probe_interval_ns": 63730000000,
+    "max_publication_age_s": 63,
+    "max_sample_age_spinning_s": null,
+    "pic_actions": 58,
+    "pic_cycles": 57,
+    "probe_return_ns": [
+      [
+        22440000000,
+        49990000000,
+        83840000000,
+        146720000000,
+        210200000000,
+        271020000000,
+        331700000000
+      ],
+      [
+        23410000000,
+        50290000000,
+        84130000000,
+        147010000000,
+        210740000000,
+        271310000000,
+        331980000000
+      ]
+    ],
+    "receipt_expired_at_snapshot": 0,
+    "receipt_modes_at_snapshot": {
+      "normal": 11
+    },
+    "receipts_including_outside_window": 11,
+    "reuse_age_s": [
+      4,
+      33,
+      33,
+      30,
+      32
+    ],
+    "submitted_s": [
+      48,
+      82,
+      145,
+      209,
+      269,
+      330
+    ],
+    "total_tasks": 8478,
+    "window_ns": [
+      33578828000,
+      333578672000
+    ]
+  },
+  "reference": {
+    "attempts": 10,
+    "console_trace_sha256": [
+      "de858eedc9a17cf5d8485ac4e36b06a7f0437d63ed17fb5ffa1813113daf31cf",
+      "49122927f1f92591f352fb7d21d9a0a6dea3873818ec8fb96d12689da0e2951d"
+    ],
+    "counts": {
+      "attempt_sample": 1,
+      "attempt_thermal": 9,
+      "fan_ok": 57,
+      "matching_input_stamp": 10,
+      "no_spinning_stamp": 114,
+      "power_rc_90": 18,
+      "refresh_standby": 20,
+      "submitted_sample": 1,
+      "submitted_thermal": 9
+    },
+    "guest_switch_accounted_ns": 132994182027,
+    "guest_switch_by_service": {
+      "cron": [
+        0,
+        0,
+        0,
+        18,
+        19,
+        4829165
+      ],
+      "cron_health": [
+        111,
+        0,
+        44,
+        212,
+        623,
+        1405509073
+      ],
+      "discovery": [
+        864,
+        0,
+        720,
+        1860,
+        5160,
+        13337132965
+      ],
+      "events": [
+        574,
+        0,
+        369,
+        1040,
+        3179,
+        8028027802
+      ],
+      "lcd": [
+        56,
+        0,
+        112,
+        1164,
+        1494,
+        4474511557
+      ],
+      "log": [
+        0,
+        0,
+        0,
+        12,
+        12,
+        1305292
+      ],
+      "maintenance": [
+        75,
+        0,
+        29,
+        134,
+        426,
+        1067331213
+      ],
+      "media": [
+        21,
+        0,
+        20,
+        40,
+        137,
+        442672507
+      ],
+      "nfs": [
+        0,
+        0,
+        0,
+        10,
+        10,
+        574625
+      ],
+      "other": [
+        0,
+        0,
+        0,
+        22550,
+        22582,
+        1029176291
+      ],
+      "pic": [
+        171,
+        0,
+        114,
+        420,
+        857,
+        1448925853
+      ],
+      "samba": [
+        0,
+        0,
+        0,
+        20,
+        20,
+        626917
+      ],
+      "storage": [
+        985,
+        0,
+        381,
+        1758,
+        5276,
+        12248988568
+      ],
+      "supervise": [
+        378,
+        0,
+        306,
+        578,
+        1856,
+        6107532479
+      ],
+      "thermal": [
+        1596,
+        0,
+        1197,
+        4104,
+        11021,
+        22688046771
+      ],
+      "tls": [
+        2090,
+        0,
+        1320,
+        3145,
+        10542,
+        31688798423
+      ],
+      "torrent": [
+        0,
+        0,
+        0,
+        361,
+        361,
+        43882711
+      ],
+      "web": [
+        1870,
+        0,
+        1210,
+        3917,
+        10329,
+        28976309815
+      ]
+    },
+    "health_task_trees": {
+      "submit": [
+        97,
+        111,
+        111,
+        111,
+        111,
+        111,
+        111,
+        111,
+        111,
+        111
+      ]
+    },
+    "health_tasks": 1096,
+    "input_sha256": {
+      "/qk-end": "4e376fa25f67e261e907de2bfa65e76fde387415f26c8938223edcb96f8eb920",
+      "/qk-init": "5718f6bd46b57e02754256654e011ec3de1a02547ee27376c9eb05fbb4479d56",
+      "/usr/lib/revival/storage-protection.sh": "9360b1a65dfb81e885f0de1fa3e0f05323cd3fc30c5ed8377693b8cb21be9e7f",
+      "/usr/libexec/revival/config/adapters/storage-protection": "49515b4b0879e355321af1e354e7f0f509954aeed0a13e89c81fb5a2cce40c07",
+      "/usr/libexec/revival/storage-protection": "376b6dbf1a8ba46b817ad30000f367e89e655bf34fceda67cdfc3a998af4a39c",
+      "/usr/libexec/revival/storage-protection-actions": "0067ff15ff8b37b9867dce38f7447a791215a601ece18ef57f21483710f8d047",
+      "/usr/libexec/revival/storage-raid-boot": "9fb3a757573bf02748f40582357d3ecb50e1a5f910d0f93838b903580e39ce3e",
+      "/usr/libexec/revival/thermal/fan-sensors.sh": "9643eaf8192e77fbf83ad41ec0acdd6719bf13fb62ca5942b3844bc351c41ece",
+      "/usr/libexec/revival/thermal/thermal-checkpoint.sh": "826f88bed07c1b10c3bc53af8b4193a05673da82c80492620b884f6df8c6f358",
+      "/usr/sbin/revival-orderly-power": "11cafa547a96eb6cee84c8d24be30c01ea0d09d33e5631c3bfe942a752d51425",
+      "/usr/sbin/revival-storage-events": "881fbf0bce59e4a153d8f9262c21f2f22b04435da61eab9385f136f30adb0a10",
+      "/usr/sbin/revival-storage-health": "e806b7c667dd36d859b06d5f101270a20b7e6136305d0e0c6edaeaa6f4abfa00",
+      "/usr/sbin/revival-supervise": "ed83fb7a6919da8d3755edece80768fb2e0ae3f665200ddbd7523ae3483d1a7a"
+    },
+    "markers": [],
+    "max_pic_gap_including_edges_ns": 6460932000,
+    "max_probe_interval_ns": 35010000000,
+    "max_publication_age_s": 32,
+    "max_sample_age_spinning_s": null,
+    "pic_actions": 57,
+    "pic_cycles": 56,
+    "probe_return_ns": [
+      [
+        21330000000,
+        49140000000,
+        84150000000,
+        115650000000,
+        147670000000,
+        178720000000,
+        210300000000,
+        240840000000,
+        272560000000,
+        305250000000
+      ],
+      [
+        22440000000,
+        49430000000,
+        84440000000,
+        115970000000,
+        147950000000,
+        179010000000,
+        210590000000,
+        241450000000,
+        272850000000,
+        305550000000
+      ]
+    ],
+    "receipt_expired_at_snapshot": 0,
+    "receipt_modes_at_snapshot": {
+      "normal": 15
+    },
+    "receipts_including_outside_window": 15,
+    "reuse_age_s": [],
+    "submitted_s": [
+      47,
+      51,
+      83,
+      114,
+      146,
+      177,
+      209,
+      239,
+      271,
+      303
+    ],
+    "total_tasks": 8791,
+    "window_ns": [
+      32718860000,
+      332718672000
+    ]
+  },
+  "v2-15": {
+    "attempts": 11,
+    "console_trace_sha256": [
+      "cb131747c5cdbf013b71d2cae0a1904787230e0b4ca1910d6e11118f9b67d71c",
+      "76d39a735012e57b0c9c8f49b7dfedb58665a4722ba21ef3b9ea8de814cfbe07"
+    ],
+    "counts": {
+      "attempt_sample": 1,
+      "attempt_thermal": 9,
+      "fan_ok": 57,
+      "incomplete_thermal": 1,
+      "lock9_busy_thermal": 1,
+      "matching_input_stamp": 8,
+      "no_spinning_stamp": 114,
+      "power_rc_90": 16,
+      "refresh_standby": 16,
+      "submitted_sample": 1,
+      "submitted_thermal": 7
+    },
+    "guest_switch_accounted_ns": 132621341165,
+    "guest_switch_by_service": {
+      "cron": [
+        0,
+        0,
+        0,
+        18,
+        23,
+        4690583
+      ],
+      "cron_health": [
+        111,
+        0,
+        44,
+        200,
+        599,
+        1427763754
+      ],
+      "discovery": [
+        864,
+        0,
+        720,
+        1863,
+        5208,
+        13377263354
+      ],
+      "events": [
+        574,
+        0,
+        369,
+        1020,
+        3137,
+        8144765175
+      ],
+      "lcd": [
+        56,
+        0,
+        112,
+        1178,
+        1483,
+        4491026836
+      ],
+      "log": [
+        0,
+        0,
+        0,
+        12,
+        12,
+        1404665
+      ],
+      "maintenance": [
+        75,
+        0,
+        29,
+        152,
+        456,
+        1083956578
+      ],
+      "media": [
+        21,
+        0,
+        20,
+        38,
+        136,
+        433147119
+      ],
+      "nfs": [
+        0,
+        0,
+        0,
+        10,
+        10,
+        809124
+      ],
+      "other": [
+        0,
+        0,
+        0,
+        22155,
+        22197,
+        1027117214
+      ],
+      "pic": [
+        171,
+        0,
+        114,
+        423,
+        869,
+        1455526888
+      ],
+      "samba": [
+        0,
+        0,
+        0,
+        20,
+        20,
+        727748
+      ],
+      "storage": [
+        795,
+        0,
+        319,
+        1433,
+        4388,
+        10718638480
+      ],
+      "supervise": [
+        378,
+        0,
+        306,
+        568,
+        1861,
+        6159533355
+      ],
+      "thermal": [
+        1598,
+        0,
+        1199,
+        4106,
+        11043,
+        22623228833
+      ],
+      "tls": [
+        2101,
+        0,
+        1328,
+        3120,
+        10470,
+        31920799850
+      ],
+      "torrent": [
+        0,
+        0,
+        0,
+        361,
+        361,
+        44061002
+      ],
+      "web": [
+        1886,
+        0,
+        1220,
+        4010,
+        10465,
+        29706880607
+      ]
+    },
+    "health_task_trees": {
+      "censored": [
+        6
+      ],
+      "lock9": [
+        6
+      ],
+      "reuse": [
+        6
+      ],
+      "submit": [
+        111,
+        111,
+        111,
+        111,
+        111,
+        111,
+        111,
+        111
+      ]
+    },
+    "health_tasks": 906,
+    "input_sha256": {
+      "/qk-end": "4e376fa25f67e261e907de2bfa65e76fde387415f26c8938223edcb96f8eb920",
+      "/qk-init": "61251ee3bb32a1566291af3797df56b157251d84a480089caa725a00e5f356f1",
+      "/usr/lib/revival/storage-protection.sh": "9360b1a65dfb81e885f0de1fa3e0f05323cd3fc30c5ed8377693b8cb21be9e7f",
+      "/usr/libexec/revival/config/adapters/storage-protection": "49515b4b0879e355321af1e354e7f0f509954aeed0a13e89c81fb5a2cce40c07",
+      "/usr/libexec/revival/storage-protection": "376b6dbf1a8ba46b817ad30000f367e89e655bf34fceda67cdfc3a998af4a39c",
+      "/usr/libexec/revival/storage-protection-actions": "0067ff15ff8b37b9867dce38f7447a791215a601ece18ef57f21483710f8d047",
+      "/usr/libexec/revival/storage-raid-boot": "9fb3a757573bf02748f40582357d3ecb50e1a5f910d0f93838b903580e39ce3e",
+      "/usr/libexec/revival/thermal/fan-sensors.sh": "9643eaf8192e77fbf83ad41ec0acdd6719bf13fb62ca5942b3844bc351c41ece",
+      "/usr/libexec/revival/thermal/thermal-checkpoint.sh": "826f88bed07c1b10c3bc53af8b4193a05673da82c80492620b884f6df8c6f358",
+      "/usr/sbin/revival-orderly-power": "11cafa547a96eb6cee84c8d24be30c01ea0d09d33e5631c3bfe942a752d51425",
+      "/usr/sbin/revival-storage-events": "881fbf0bce59e4a153d8f9262c21f2f22b04435da61eab9385f136f30adb0a10",
+      "/usr/sbin/revival-storage-health": "82c8c7ec7192c54c9c9ae23338855bf45780e4d2cf62654db02cedc7cd30d8a5",
+      "/usr/sbin/revival-supervise": "ed83fb7a6919da8d3755edece80768fb2e0ae3f665200ddbd7523ae3483d1a7a"
+    },
+    "markers": [],
+    "max_pic_gap_including_edges_ns": 6131889000,
+    "max_probe_interval_ns": 62780000000,
+    "max_publication_age_s": 62,
+    "max_sample_age_spinning_s": null,
+    "pic_actions": 57,
+    "pic_cycles": 57,
+    "probe_return_ns": [
+      [
+        21600000000,
+        48760000000,
+        82400000000,
+        145180000000,
+        176080000000,
+        207930000000,
+        240200000000,
+        269990000000,
+        301440000000
+      ],
+      [
+        22490000000,
+        49320000000,
+        82690000000,
+        145460000000,
+        176720000000,
+        208230000000,
+        240490000000,
+        270280000000,
+        301730000000
+      ]
+    ],
+    "receipt_expired_at_snapshot": 0,
+    "receipt_modes_at_snapshot": {
+      "normal": 13
+    },
+    "receipts_including_outside_window": 13,
+    "reuse_age_s": [
+      4
+    ],
+    "submitted_s": [
+      47,
+      81,
+      144,
+      175,
+      206,
+      238,
+      268,
+      300
+    ],
+    "total_tasks": 8630,
+    "window_ns": [
+      32648828000,
+      332648715000
+    ]
+  },
+  "v2-35": {
+    "attempts": 10,
+    "console_trace_sha256": [
+      "7f87a268451417d0d1b05063e1e889f0757fada4be0773df152cb9514c45256c",
+      "3d423c4292436918fef2b449185e9849170c6173bda0d3c14bd68761068b09cb"
+    ],
+    "counts": {
+      "attempt_sample": 1,
+      "attempt_thermal": 4,
+      "fan_ok": 56,
+      "matching_input_stamp": 5,
+      "no_spinning_stamp": 112,
+      "power_rc_90": 10,
+      "refresh_standby": 10,
+      "submitted_sample": 1,
+      "submitted_thermal": 4
+    },
+    "guest_switch_accounted_ns": 128160696259,
+    "guest_switch_by_service": {
+      "cron": [
+        0,
+        0,
+        0,
+        18,
+        23,
+        4823666
+      ],
+      "cron_health": [
+        111,
+        0,
+        44,
+        199,
+        592,
+        1394238083
+      ],
+      "discovery": [
+        864,
+        0,
+        720,
+        1839,
+        5146,
+        13278522990
+      ],
+      "events": [
+        592,
+        0,
+        379,
+        1028,
+        3184,
+        8232021072
+      ],
+      "lcd": [
+        56,
+        0,
+        112,
+        1177,
+        1483,
+        4465636652
+      ],
+      "log": [
+        0,
+        0,
+        0,
+        12,
+        12,
+        1340958
+      ],
+      "maintenance": [
+        75,
+        0,
+        29,
+        149,
+        453,
+        1073712119
+      ],
+      "media": [
+        21,
+        0,
+        20,
+        38,
+        136,
+        445148925
+      ],
+      "nfs": [
+        0,
+        0,
+        0,
+        10,
+        10,
+        469458
+      ],
+      "other": [
+        0,
+        0,
+        0,
+        21573,
+        21602,
+        998550819
+      ],
+      "pic": [
+        171,
+        0,
+        114,
+        421,
+        873,
+        1464466858
+      ],
+      "samba": [
+        0,
+        0,
+        0,
+        20,
+        20,
+        696627
+      ],
+      "storage": [
+        474,
+        0,
+        202,
+        790,
+        2576,
+        7022948045
+      ],
+      "supervise": [
+        378,
+        0,
+        306,
+        565,
+        1853,
+        6158241982
+      ],
+      "thermal": [
+        1580,
+        0,
+        1185,
+        4081,
+        10960,
+        22714353645
+      ],
+      "tls": [
+        2109,
+        0,
+        1332,
+        3104,
+        10396,
+        31817168390
+      ],
+      "torrent": [
+        0,
+        0,
+        0,
+        361,
+        361,
+        44504210
+      ],
+      "web": [
+        1887,
+        0,
+        1221,
+        3986,
+        10455,
+        29043851760
+      ]
+    },
+    "health_task_trees": {
+      "reuse": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "submit": [
+        111,
+        111,
+        111,
+        111,
+        111
+      ]
+    },
+    "health_tasks": 585,
+    "input_sha256": {
+      "/qk-end": "4e376fa25f67e261e907de2bfa65e76fde387415f26c8938223edcb96f8eb920",
+      "/qk-init": "61251ee3bb32a1566291af3797df56b157251d84a480089caa725a00e5f356f1",
+      "/usr/lib/revival/storage-protection.sh": "9360b1a65dfb81e885f0de1fa3e0f05323cd3fc30c5ed8377693b8cb21be9e7f",
+      "/usr/libexec/revival/config/adapters/storage-protection": "49515b4b0879e355321af1e354e7f0f509954aeed0a13e89c81fb5a2cce40c07",
+      "/usr/libexec/revival/storage-protection": "376b6dbf1a8ba46b817ad30000f367e89e655bf34fceda67cdfc3a998af4a39c",
+      "/usr/libexec/revival/storage-protection-actions": "0067ff15ff8b37b9867dce38f7447a791215a601ece18ef57f21483710f8d047",
+      "/usr/libexec/revival/storage-raid-boot": "9fb3a757573bf02748f40582357d3ecb50e1a5f910d0f93838b903580e39ce3e",
+      "/usr/libexec/revival/thermal/fan-sensors.sh": "9643eaf8192e77fbf83ad41ec0acdd6719bf13fb62ca5942b3844bc351c41ece",
+      "/usr/libexec/revival/thermal/thermal-checkpoint.sh": "826f88bed07c1b10c3bc53af8b4193a05673da82c80492620b884f6df8c6f358",
+      "/usr/sbin/revival-orderly-power": "11cafa547a96eb6cee84c8d24be30c01ea0d09d33e5631c3bfe942a752d51425",
+      "/usr/sbin/revival-storage-events": "881fbf0bce59e4a153d8f9262c21f2f22b04435da61eab9385f136f30adb0a10",
+      "/usr/sbin/revival-storage-health": "f09a67a1f0949d34c19ed9a4505db0cfd4886563bb67f61521d3681efdae66e9",
+      "/usr/sbin/revival-supervise": "ed83fb7a6919da8d3755edece80768fb2e0ae3f665200ddbd7523ae3483d1a7a"
+    },
+    "markers": [],
+    "max_pic_gap_including_edges_ns": 6183239000,
+    "max_probe_interval_ns": 62700000000,
+    "max_publication_age_s": 63,
+    "max_sample_age_spinning_s": null,
+    "pic_actions": 57,
+    "pic_cycles": 56,
+    "probe_return_ns": [
+      [
+        21710000000,
+        49470000000,
+        84270000000,
+        145750000000,
+        208030000000,
+        270280000000
+      ],
+      [
+        22650000000,
+        49750000000,
+        84550000000,
+        146030000000,
+        208730000000,
+        270820000000
+      ]
+    ],
+    "receipt_expired_at_snapshot": 0,
+    "receipt_modes_at_snapshot": {
+      "normal": 10
+    },
+    "receipts_including_outside_window": 10,
+    "reuse_age_s": [
+      6,
+      31,
+      31,
+      33,
+      32
+    ],
+    "submitted_s": [
+      47,
+      83,
+      144,
+      206,
+      269
+    ],
+    "total_tasks": 8318,
+    "window_ns": [
+      32738826000,
+      332738679000
+    ]
+  }
+}

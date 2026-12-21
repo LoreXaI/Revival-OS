@@ -1,0 +1,356 @@
+{
+  "clock": "guest /proc/uptime 10ms",
+  "fit_allowed": false,
+  "physical": false,
+  "probes": {
+    "probe5": {
+      "calls": 2,
+      "cases": [
+        {
+          "case": "fresh",
+          "disks": [
+            "0 standby null standby",
+            "1 standby null standby"
+          ],
+          "input_s": 32,
+          "power": [
+            "0:90",
+            "1:90"
+          ],
+          "smart": [],
+          "terminal": "submit",
+          "thermal_span_cs": null
+        },
+        {
+          "case": "both_active",
+          "disks": [
+            "0 spinning 34 acquired",
+            "1 spinning 34 acquired"
+          ],
+          "input_s": 34,
+          "power": [
+            "0:0",
+            "1:0"
+          ],
+          "smart": [
+            0,
+            1
+          ],
+          "terminal": "submit",
+          "thermal_span_cs": 182
+        }
+      ],
+      "counts": {
+        "power": 4,
+        "reuse": 0,
+        "smart": 2,
+        "submit": 2
+      },
+      "delays": {
+        "both_io_to_power_bounds_cs": [
+          [
+            64,
+            80
+          ],
+          [
+            124,
+            140
+          ]
+        ]
+      },
+      "events_sha256": "da171149c90127409f8fc51abe9fd842b4cec12254974bdbeedb67f7a68c914b"
+    },
+    "probe6": {
+      "calls": 19,
+      "cases": [
+        {
+          "case": "fresh",
+          "disks": [
+            "0 standby null standby",
+            "1 standby null standby"
+          ],
+          "input_s": 33,
+          "power": [
+            "0:90",
+            "1:90"
+          ],
+          "smart": [],
+          "terminal": "submit",
+          "thermal_span_cs": null
+        },
+        {
+          "case": "first",
+          "disks": [],
+          "input_s": 33,
+          "power": [],
+          "smart": [],
+          "terminal": "reuse",
+          "thermal_span_cs": 12
+        },
+        {
+          "case": "single_use",
+          "disks": [
+            "0 standby null standby",
+            "1 standby null standby"
+          ],
+          "input_s": 34,
+          "power": [],
+          "smart": [],
+          "terminal": "submit",
+          "thermal_span_cs": 97
+        },
+        {
+          "case": "fresh",
+          "disks": [
+            "0 standby null standby",
+            "1 standby null standby"
+          ],
+          "input_s": 51,
+          "power": [
+            "0:90",
+            "1:90"
+          ],
+          "smart": [],
+          "terminal": "submit",
+          "thermal_span_cs": null
+        },
+        {
+          "case": "maintenance",
+          "disks": [
+            "0 standby null standby",
+            "1 standby null standby"
+          ],
+          "input_s": 53,
+          "power": [],
+          "smart": [],
+          "terminal": "submit",
+          "thermal_span_cs": 90
+        },
+        {
+          "case": "fresh",
+          "disks": [
+            "0 standby null standby",
+            "1 standby null standby"
+          ],
+          "input_s": 70,
+          "power": [
+            "0:90",
+            "1:90"
+          ],
+          "smart": [],
+          "terminal": "submit",
+          "thermal_span_cs": null
+        },
+        {
+          "case": "raid_check",
+          "disks": [
+            "0 standby null standby",
+            "1 standby null standby"
+          ],
+          "input_s": 71,
+          "power": [],
+          "smart": [],
+          "terminal": "submit",
+          "thermal_span_cs": 93
+        },
+        {
+          "case": "fresh",
+          "disks": [
+            "0 standby null standby",
+            "1 standby null standby"
+          ],
+          "input_s": 88,
+          "power": [
+            "0:90",
+            "1:90"
+          ],
+          "smart": [],
+          "terminal": "submit",
+          "thermal_span_cs": null
+        },
+        {
+          "case": "raid_activity",
+          "disks": [
+            "0 standby null standby",
+            "1 standby null standby"
+          ],
+          "input_s": 89,
+          "power": [],
+          "smart": [],
+          "terminal": "submit",
+          "thermal_span_cs": 91
+        },
+        {
+          "case": "fresh",
+          "disks": [
+            "0 standby null standby",
+            "1 standby null standby"
+          ],
+          "input_s": 106,
+          "power": [
+            "0:90",
+            "1:90"
+          ],
+          "smart": [],
+          "terminal": "submit",
+          "thermal_span_cs": null
+        },
+        {
+          "case": "replacement",
+          "disks": [
+            "0 standby null standby",
+            "1 standby null standby"
+          ],
+          "input_s": 107,
+          "power": [
+            "0:90"
+          ],
+          "smart": [],
+          "terminal": "submit",
+          "thermal_span_cs": 99
+        },
+        {
+          "case": "fresh",
+          "disks": [
+            "0 standby null standby",
+            "1 standby null standby"
+          ],
+          "input_s": 125,
+          "power": [
+            "0:90",
+            "1:90"
+          ],
+          "smart": [],
+          "terminal": "submit",
+          "thermal_span_cs": null
+        },
+        {
+          "case": "uncertain",
+          "disks": [
+            "0 host-suspended null power-unknown",
+            "1 standby null standby"
+          ],
+          "input_s": 126,
+          "power": [],
+          "smart": [],
+          "terminal": "submit",
+          "thermal_span_cs": 93
+        },
+        {
+          "case": "fresh",
+          "disks": [
+            "0 standby null standby",
+            "1 standby null standby"
+          ],
+          "input_s": 143,
+          "power": [
+            "0:90",
+            "1:90"
+          ],
+          "smart": [],
+          "terminal": "submit",
+          "thermal_span_cs": null
+        },
+        {
+          "case": "deadline",
+          "disks": [
+            "0 standby null standby",
+            "1 standby null standby"
+          ],
+          "input_s": 179,
+          "power": [
+            "0:90",
+            "1:90"
+          ],
+          "smart": [],
+          "terminal": "submit",
+          "thermal_span_cs": 108
+        },
+        {
+          "case": "fresh",
+          "disks": [
+            "0 standby null standby",
+            "1 standby null standby"
+          ],
+          "input_s": 196,
+          "power": [
+            "0:90",
+            "1:90"
+          ],
+          "smart": [],
+          "terminal": "submit",
+          "thermal_span_cs": null
+        },
+        {
+          "case": "silent_change",
+          "disks": [],
+          "input_s": 196,
+          "power": [],
+          "smart": [],
+          "terminal": "reuse",
+          "thermal_span_cs": 16
+        },
+        {
+          "case": "rediscovered",
+          "disks": [
+            "0 spinning 256 acquired",
+            "1 standby null standby"
+          ],
+          "input_s": 256,
+          "power": [
+            "0:0",
+            "1:90"
+          ],
+          "smart": [
+            0
+          ],
+          "terminal": "submit",
+          "thermal_span_cs": 147
+        },
+        {
+          "case": "natural_io",
+          "disks": [
+            "0 spinning 256 not-due",
+            "1 spinning 257 acquired"
+          ],
+          "input_s": 257,
+          "power": [
+            "1:0"
+          ],
+          "smart": [
+            1
+          ],
+          "terminal": "submit",
+          "thermal_span_cs": 137
+        }
+      ],
+      "counts": {
+        "power": 22,
+        "reuse": 2,
+        "smart": 2,
+        "submit": 17
+      },
+      "delays": {
+        "deadline_delta_stamp_s": 36,
+        "next_member_io_to_power_bounds_cs": [
+          81,
+          100
+        ],
+        "silent_power_return_gap_cs": 5963,
+        "silent_reuse_to_power_return_cs": 3084,
+        "silent_reuse_to_smart_return_cs": 3092,
+        "silent_wake_to_power_bounds_cs": [
+          3099,
+          5922
+        ],
+        "silent_wake_to_power_if_sleep28_complete_cs": [
+          5899,
+          5922
+        ]
+      },
+      "events_sha256": "acc53e2733f6d882ae8b8ea3ebd7f3964705f613e9b263b9af6ec099b529b146"
+    }
+  },
+  "schema": "sys01-qk-sata-transition-audit-v1",
+  "ttl_at_reuse_s": 35
+}

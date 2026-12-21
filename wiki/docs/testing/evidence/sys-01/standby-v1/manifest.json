@@ -1,0 +1,44 @@
+{
+  "attachments": {
+    "baseline.json": "23a13e0740cedd4f9c6089cd6fa16a092cbe8f9e861f92602c6ea8fa4f6afff9",
+    "mix.json": "f12bab1b29270880af583bd87ac92b201f9a3ef5040ca852e76e860673b756ac",
+    "probe5.txt": "da171149c90127409f8fc51abe9fd842b4cec12254974bdbeedb67f7a68c914b",
+    "probe6.txt": "acc53e2733f6d882ae8b8ea3ebd7f3964705f613e9b263b9af6ec099b529b146",
+    "probe7.txt": "d3915f3f306d040bbc94bc1b027d9e910d3608cf00c81050da3d31770678bd86",
+    "stages.json": "c2f65239eaa0ca2cb39485d5d368fb9c74f99aec57c32e1b7c99c570afe8431f",
+    "transition.json": "55ca084f7ff208df497fe9d0235e27f3ecc95a4ac8a83a0f5e0aa3576c63742c"
+  },
+  "reproduce": [
+    "python3 -B standby_tests.py",
+    "python3 -B standby_verify.py --public \"$D\" | cmp - \"$D/transition.json\"",
+    "sha256sum -c SHA256SUMS.txt"
+  ],
+  "scope": "ARM926 diagnostic guest, synthetic SATA. Only the reference row crosses comparisons. No hardware rates or calibration.",
+  "sources": {
+    "baseline_load.c": "2873ff8e9e6fdda6aee89022480a184e32ad2a3beb976f82f5389c05d29c728b",
+    "baseline_load.py": "b97b3d5b0ed1c5c65a55a02972f25d36449cc6bddd6cf21b54f0c6f88ca88008",
+    "baseline_trace.py": "e40b2ca0c7a82d231010b5f5f262bcd0659237c061b21cd5749fe1588b8bea82",
+    "excluded": {
+      "15": "40a6f09a414a9d74d0f4a7e2ab40bf37d8ab779aa901683982464ba5f91e0aec",
+      "35": "3b24cd737f1ab255478db15ac2f2a3aa9d25473ba334d1197ef796d2eaaf307f",
+      "load-ref": "a94ed8c0e1c6fc21876282c63cd880aa6ece237436e624af23081a8fed45c56f",
+      "load-stock": "239cf49f041741254a0914ccd456a1844af09ba1edb5609fb1caddec1e15259c",
+      "probe1": "412059f8a96270971b46c43b4f4a615753d1cb183bdbb9766ac5e6c1423e69df",
+      "probe2": "6a54bf216a35c6b82692dfd19b2a9d0fd341fb933b9a7485636be1282b6b3c5f",
+      "probe3": "7712feb279a91fcce85c12f58edaacf34c1d8e3eda45b6b3b14eea47a57fffe5"
+    },
+    "functional": "e08fad155df79cfed2047ac12942c120c614b9e2",
+    "integration": "e7fc907e0dbbcfcca27256e5a6f19b7016e2a3ad",
+    "older": "cf205050549800bd6593fad9b82eab1fc34fc8c7",
+    "standby-check.sh": "25698258b54c33fc52162b4739fefa4d52cccaae8ea67864f7bb01c9c1f1d8dd",
+    "standby-reuse.sh": "78812a5f33b1c4933ad5a16db7e0d4de3e283ded3d169c08c9ee8ce6b644ba0d",
+    "standby-timeout.sh": "53f59b5fe83be5f16aa196b7c30889cba30313cd7268bdd436e6a561e838eae4",
+    "standby_guest.py": "8a4f6ef836f02d9b76d7f1bc18278e758c2dddb9e14eaf5f0610edc7b107a6f4",
+    "standby_report.py": "6b98f161566794b8373fd90339dba555898476b129fc52be3389a5a5e8fb199e",
+    "standby_tests.py": "b06883e03eca235fa6982981e1b63bd3806d48d19b11553745f11ac114c9178f",
+    "standby_verify.py": "eec54034fed547708134d752e8550d0cf4014b82d29c86b68049dc20bf0ec8d2",
+    "stock_sample.py": "fc90e4cc579dde09acef835be39b57e1bcf0e57f661e7365c5a674b136ce42a8"
+  },
+  "topic": "sys-01",
+  "version": "standby-v1"
+}

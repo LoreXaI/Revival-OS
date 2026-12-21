@@ -4,6 +4,39 @@
 
 [Collaudi](index.md) · [Termica](../domains/thermal.md) · [Dashboard](../domains/dashboard.md) · [Copertura ETH-06](https://github.com/LoreXaI/Revival-OS/blob/experimental/kirkwood-sim/wiki/docs/testing/eth06-coverage.md)
 
+## Riferimento con il solo fix storage
+
+Il ramo [candidate/1.91](https://github.com/LoreXaI/Revival-OS/commit/e7fc907e0dbbcfcca27256e5a6f19b7016e2a3ad) integra la correzione funzionale verificata sul NAS. Le varianti di costo dei servizi e il riuso dello standby restano esperimenti. Il confronto seguente precede ogni loro applicazione alla candidata.
+
+Quattro avvii di 300 s in QK-01 usano la stessa configurazione dei servizi autonomi con due risposte ATA sintetiche di standby. Il carico concorrente lavora in RAM su 128 KiB per 2.900 cicli, uno ogni 100 ms dal quinto secondo. La finestra comprende il riscaldamento del processo concorrente. Il ritorno e il conteggio dei cicli attestano il lavoro, la somma periodica non è una prova di integrità. [Confronto nel simulatore](evidence/sys-01/standby-v1/baseline.json) e [classificazione degli avvii](evidence/sys-01/standby-v1/stages.json).
+
+| Stato del guest | Task complessivi | Task salute, eventi e supervisione | Tempo CPU guest degli stessi alberi |
+|---|---:|---:|---:|
+| Base a riposo | 8.885 | 2.106 | 28,100 s |
+| Solo fix a riposo | 8.791 | 2.048 | 27,790 s |
+| Base sotto carico | 8.641 | 2.072 | 27,975 s |
+| Solo fix sotto carico | 8.650 | 2.014 | 27,438 s |
+
+L’unità è l’albero di servizio osservato dallo scheduler. I tempi comprendono gli intervalli contabilizzati ai cambi di contesto nel guest. Le coppie hanno la stessa domanda nominale. In entrambe il fix riduce di 20 le creazioni attribuite a storage-health e di 58 quelle del gruppo complessivo. Sotto carico un ciclo su 2.900 supera 100 ms con il fix (100,299 ms), nessuno nella base. Una replica per cella lascia aperta la variabilità. Questi numeri non misurano il risparmio CPU sul Kirkwood.
+
+Ogni finestra contiene nove pubblicazioni termiche e una cron. Altre quattro chiamate provengono da storage-events. In ciascun avvio storico una quinta chiamata events incontra il secondo flock fallito e il padre restituisce zero. L’errore interno non si ricava da quel codice. Con il fix si leggono 14 ricevute e una contesa esplicita sul lock RAID prima dell’ammissione. Il campione impedito non è recuperabile. Nel riferimento storico il ritorno zero del valutatore non attesta l’elaborazione. Queste coppie non isolano il prezzo marginale delle ricevute e non dimostrano un recupero da coda sotto carico.
+
+## Standby confermato nel guest
+
+Il [confronto di sei avvii](evidence/sys-01/standby-v1/mix.json) lascia cron completo e controlla la richiesta termica dopo i due lock. Solo nel guest si ammette una singola riutilizzazione della stessa coppia di conferme. Il percorso rapido controlla identità, contatori, RAID, manutenzione, ricevuta corrente e stato delle protezioni. Non scrive una nuova generazione e non ringiovanisce dati. La regola riconosce esclusivamente la topologia sintetica nota, con contatori iniziali nulli e policy disarmata. Un dato sconosciuto sulla potenza impone il percorso intero.
+
+| Finestra di riuso | Task in 300 s, A / B | Riusi A / B | Risposte energetiche nella finestra | Età massima della pubblicazione vista dal controllo termico |
+|---|---:|---:|---:|---:|
+| Nessuna scorciatoia | 8.791 / 8.827 | 0 / 0 | 18 / 18 | 32 s |
+| Inferiore a 15 s | 8.630 / 8.708 | 1 / 1 | 16 / 16 | 62 s |
+| Inferiore a 35 s | 8.318 / 8.478 | 5 / 5 | 10 / 12 | 63 s |
+
+La finestra da 15 s conserva il limite originario per il riuso energetico. Una contesa RAID e un avvio troncato per replica impediscono di attribuirle l’intera differenza. A 35 s il risparmio osservato è di 473 e 349 creazioni. Un riuso richiede sei task nell’albero della chiamata contro 97 per una pubblicazione che riusa già la lettura energetica o 111 con i due controlli. Nei sei casi non compaiono scadenze delle ricevute o fallback termici. Il massimo intervallo fra azioni PIC, inclusi i bordi, è 6,461 s. Le due repliche a 35 s arrivano a intervalli di 62,70 e 63,73 s fra risposte energetiche. Il limite di 35 s riguarda l’età al riuso e non fissa una scadenza indipendente.
+
+Nelle [transizioni verificate](evidence/sys-01/standby-v1/transition.json) compaiono [due risvegli concorrenti](evidence/sys-01/standby-v1/probe5.txt), [manutenzione, sostituzione, attività MD, stato incerto e variazione silente](evidence/sys-01/standby-v1/probe6.txt). Quando cambia solo la risposta ATA, l’intervallo osservato fra due risposte è 59,63 s. Il primo controllo leggero non vede il cambiamento. Il percorso completo conserva a sua volta la deduplicazione energetica sotto 15 s. La [prova di contesa](evidence/sys-01/standby-v1/probe7.txt) restituisce 75 sul lock, conserva il vecchio timestamp, accetta l’età sintetica di 75 s, rifiuta 76 s e richiede ventilazione massima. Dopo il rilascio riprende il campionamento. Le soglie sono ingressi della funzione di decisione, senza attuazione fisica.
+
+**Decisione.** Non promuovere il riuso diradato. Serve una scadenza di riconferma indipendente anche nelle contese. Il confronto non modifica curva, driver, servizi residenti o configurazione H3. Il modello delle notifiche del block layer resta separato. Per la riproduzione consultare il [manifesto](evidence/sys-01/standby-v1/manifest.json) e le [impronte](evidence/sys-01/standby-v1/SHA256SUMS.txt). Restano esclusi la prima coppia con indirizzo del guest non sostituito e servizio SSH terminato, tre diagnosi con risposta ATA simulata incompleta e la prima variante di parsing che non riconosceva il prefisso di capacità. Il confronto finale usa solo avvii completi.
+
 ## Quale configurazione è in uso?
 
 B ha verificato una volta i metadati in RAM, sullo stesso avvio H3/S1 della quiete ordinaria. Il lanciatore web autonomo controllava due server lighttpd, con stato operativo e marcatore TLS presente. Il controllo termico era adattivo, con pannello pronto, PIC campionato e controllo del pulsante attivo. Erano presenti il supervisore, Avahi, wsdd2 e crond. Entrambi i dischi erano in standby. Nessuna lettura dei dati, nessun risveglio richiesto.

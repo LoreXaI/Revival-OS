@@ -1,0 +1,3112 @@
+{
+  "reference": {
+    "all_exec": {
+      "events.busy_lock9": 1,
+      "events.submit_receipt_rc0": 4,
+      "sample.submit_receipt_rc0": 1,
+      "thermal.submit_receipt_rc0": 10
+    },
+    "cut_at_close": 0,
+    "duration_ns": 299999812000,
+    "in_window": {
+      "events.busy_lock9": 1,
+      "events.submit_receipt_rc0": 4,
+      "sample.submit_receipt_rc0": 1,
+      "thermal.submit_receipt_rc0": 9
+    },
+    "inputs": {
+      "/qk-end": "4e376fa25f67e261e907de2bfa65e76fde387415f26c8938223edcb96f8eb920",
+      "/qk-init": "5718f6bd46b57e02754256654e011ec3de1a02547ee27376c9eb05fbb4479d56",
+      "/usr/lib/revival/storage-protection.sh": "9360b1a65dfb81e885f0de1fa3e0f05323cd3fc30c5ed8377693b8cb21be9e7f",
+      "/usr/libexec/revival/config/adapters/storage-protection": "49515b4b0879e355321af1e354e7f0f509954aeed0a13e89c81fb5a2cce40c07",
+      "/usr/libexec/revival/storage-protection": "376b6dbf1a8ba46b817ad30000f367e89e655bf34fceda67cdfc3a998af4a39c",
+      "/usr/libexec/revival/storage-protection-actions": "0067ff15ff8b37b9867dce38f7447a791215a601ece18ef57f21483710f8d047",
+      "/usr/libexec/revival/storage-raid-boot": "9fb3a757573bf02748f40582357d3ecb50e1a5f910d0f93838b903580e39ce3e",
+      "/usr/libexec/revival/thermal/fan-sensors.sh": "9643eaf8192e77fbf83ad41ec0acdd6719bf13fb62ca5942b3844bc351c41ece",
+      "/usr/libexec/revival/thermal/thermal-checkpoint.sh": "826f88bed07c1b10c3bc53af8b4193a05673da82c80492620b884f6df8c6f358",
+      "/usr/sbin/revival-orderly-power": "11cafa547a96eb6cee84c8d24be30c01ea0d09d33e5631c3bfe942a752d51425",
+      "/usr/sbin/revival-storage-events": "881fbf0bce59e4a153d8f9262c21f2f22b04435da61eab9385f136f30adb0a10",
+      "/usr/sbin/revival-storage-health": "e806b7c667dd36d859b06d5f101270a20b7e6136305d0e0c6edaeaa6f4abfa00",
+      "/usr/sbin/revival-supervise": "ed83fb7a6919da8d3755edece80768fb2e0ae3f665200ddbd7523ae3483d1a7a"
+    },
+    "load": null,
+    "pins": [
+      "de858eedc9a17cf5d8485ac4e36b06a7f0437d63ed17fb5ffa1813113daf31cf",
+      "49122927f1f92591f352fb7d21d9a0a6dea3873818ec8fb96d12689da0e2951d"
+    ],
+    "receipt_snapshot": {
+      "count": 15,
+      "expired": 0,
+      "markers": [],
+      "policy_mismatch": 0,
+      "stale": 0
+    },
+    "tasks": [
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0,
+          0
+        ],
+        "exec_ns": -14934616000,
+        "exit_ns": -9734476000,
+        "flock_rc": [],
+        "markers": [
+          [
+            -14328860000,
+            "begin"
+          ],
+          [
+            -14248860000,
+            "admitted"
+          ],
+          [
+            -11388860000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            -11128860000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            -10278860000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            -10118860000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            -9778860000,
+            "submit",
+            "18"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": -9756243000,
+        "role": "thermal",
+        "status": "submit_receipt_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0,
+          0
+        ],
+        "exec_ns": 14260928000,
+        "exit_ns": 16976745000,
+        "flock_rc": [],
+        "markers": [
+          [
+            14701140000,
+            "begin"
+          ],
+          [
+            14831140000,
+            "admitted"
+          ],
+          [
+            16421140000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            16481140000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            16711140000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            16781140000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            16941140000,
+            "submit",
+            "47"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": 16960108000,
+        "role": "sample",
+        "status": "submit_receipt_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0,
+          75
+        ],
+        "exec_ns": 14274798000,
+        "exit_ns": 16058077000,
+        "flock_rc": [],
+        "markers": [],
+        "rc": 75,
+        "receipt_ns": null,
+        "role": "events",
+        "status": "busy_lock9"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0,
+          0
+        ],
+        "exec_ns": 18711788000,
+        "exit_ns": 20869822000,
+        "flock_rc": [],
+        "markers": [
+          [
+            18891140000,
+            "begin"
+          ],
+          [
+            18931140000,
+            "admitted"
+          ],
+          [
+            20001140000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            20451140000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            20811140000,
+            "submit",
+            "51"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": 20833453000,
+        "role": "thermal",
+        "status": "submit_receipt_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0,
+          0
+        ],
+        "exec_ns": 50141734000,
+        "exit_ns": 51980216000,
+        "flock_rc": [],
+        "markers": [
+          [
+            50431140000,
+            "begin"
+          ],
+          [
+            50471140000,
+            "admitted"
+          ],
+          [
+            51431140000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            51501140000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            51721140000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            51781140000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            51941140000,
+            "submit",
+            "83"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": 51960670000,
+        "role": "thermal",
+        "status": "submit_receipt_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0,
+          0
+        ],
+        "exec_ns": 74301209000,
+        "exit_ns": 80913883000,
+        "flock_rc": [],
+        "markers": [],
+        "rc": 0,
+        "receipt_ns": 80870126000,
+        "role": "events",
+        "status": "submit_receipt_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0,
+          0
+        ],
+        "exec_ns": 81775641000,
+        "exit_ns": 83818934000,
+        "flock_rc": [],
+        "markers": [
+          [
+            81951140000,
+            "begin"
+          ],
+          [
+            81991140000,
+            "admitted"
+          ],
+          [
+            82931140000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            82991140000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            83251140000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            83391140000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            83741140000,
+            "submit",
+            "114"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": 83758014000,
+        "role": "thermal",
+        "status": "submit_receipt_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0,
+          0
+        ],
+        "exec_ns": 113204109000,
+        "exit_ns": 115487752000,
+        "flock_rc": [],
+        "markers": [
+          [
+            113371140000,
+            "begin"
+          ],
+          [
+            113411140000,
+            "admitted"
+          ],
+          [
+            114951140000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            115011140000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            115231140000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            115291140000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            115451140000,
+            "submit",
+            "146"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": 115464034000,
+        "role": "thermal",
+        "status": "submit_receipt_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0,
+          0
+        ],
+        "exec_ns": 134292434000,
+        "exit_ns": 140396032000,
+        "flock_rc": [],
+        "markers": [],
+        "rc": 0,
+        "receipt_ns": 140350721000,
+        "role": "events",
+        "status": "submit_receipt_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0,
+          0
+        ],
+        "exec_ns": 144839042000,
+        "exit_ns": 146740950000,
+        "flock_rc": [],
+        "markers": [
+          [
+            145011140000,
+            "begin"
+          ],
+          [
+            145061140000,
+            "admitted"
+          ],
+          [
+            146001140000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            146071140000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            146291140000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            146361140000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            146651140000,
+            "submit",
+            "177"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": 146687759000,
+        "role": "thermal",
+        "status": "submit_receipt_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0,
+          0
+        ],
+        "exec_ns": 175948094000,
+        "exit_ns": 178143286000,
+        "flock_rc": [],
+        "markers": [
+          [
+            176251140000,
+            "begin"
+          ],
+          [
+            176311140000,
+            "admitted"
+          ],
+          [
+            177581140000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            177651140000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            177871140000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            177941140000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            178101140000,
+            "submit",
+            "209"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": 178115458000,
+        "role": "thermal",
+        "status": "submit_receipt_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0,
+          0
+        ],
+        "exec_ns": 194329224000,
+        "exit_ns": 199446547000,
+        "flock_rc": [],
+        "markers": [],
+        "rc": 0,
+        "receipt_ns": 199417852000,
+        "role": "events",
+        "status": "submit_receipt_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0,
+          0
+        ],
+        "exec_ns": 206876107000,
+        "exit_ns": 209185521000,
+        "flock_rc": [],
+        "markers": [
+          [
+            207051140000,
+            "begin"
+          ],
+          [
+            207091140000,
+            "admitted"
+          ],
+          [
+            208121140000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            208261140000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            208731140000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            208871140000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            209141140000,
+            "submit",
+            "239"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": 209155347000,
+        "role": "thermal",
+        "status": "submit_receipt_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0,
+          0
+        ],
+        "exec_ns": 238201047000,
+        "exit_ns": 240406299000,
+        "flock_rc": [],
+        "markers": [
+          [
+            238481140000,
+            "begin"
+          ],
+          [
+            238531140000,
+            "admitted"
+          ],
+          [
+            239841140000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            239911140000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            240131140000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            240201140000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            240361140000,
+            "submit",
+            "271"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": 240374912000,
+        "role": "thermal",
+        "status": "submit_receipt_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0,
+          0
+        ],
+        "exec_ns": 254357059000,
+        "exit_ns": 260755426000,
+        "flock_rc": [],
+        "markers": [],
+        "rc": 0,
+        "receipt_ns": 260651804000,
+        "role": "events",
+        "status": "submit_receipt_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0,
+          0
+        ],
+        "exec_ns": 270785182000,
+        "exit_ns": 273113951000,
+        "flock_rc": [],
+        "markers": [
+          [
+            270961140000,
+            "begin"
+          ],
+          [
+            271021140000,
+            "admitted"
+          ],
+          [
+            272531140000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            272601140000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            272831140000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            272901140000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            273061140000,
+            "submit",
+            "303"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": 273079984000,
+        "role": "thermal",
+        "status": "submit_receipt_rc0"
+      }
+    ]
+  },
+  "stock": {
+    "all_exec": {
+      "events.call_rc0": 4,
+      "events.silent_lock9_rc1": 1,
+      "sample.published_call_rc0": 1,
+      "thermal.published_call_rc0": 10
+    },
+    "cut_at_close": 0,
+    "duration_ns": 299999813000,
+    "in_window": {
+      "events.call_rc0": 4,
+      "events.silent_lock9_rc1": 1,
+      "sample.published_call_rc0": 1,
+      "thermal.published_call_rc0": 9
+    },
+    "inputs": {
+      "/qk-end": "4e376fa25f67e261e907de2bfa65e76fde387415f26c8938223edcb96f8eb920",
+      "/qk-init": "5718f6bd46b57e02754256654e011ec3de1a02547ee27376c9eb05fbb4479d56",
+      "/usr/lib/revival/storage-protection.sh": "bfaabcb60e95c4ea61991155e88d273bf75a08306506f2fa0cfeb6613d639150",
+      "/usr/libexec/revival/config/adapters/storage-protection": "d03717e8819fabfc391b916dcc71813f732fd4030112881e476bd5f1bb6eb396",
+      "/usr/libexec/revival/storage-protection": "39a940105c8db8aafb4337e63307587f78d598f053d9cda40fe7b7f839b41e62",
+      "/usr/libexec/revival/storage-protection-actions": "df69c22337c2c31863ca8baaf75d3935e8f73b60b26064f37eb3669f4f5ab8cb",
+      "/usr/libexec/revival/storage-raid-boot": "b3799257eacb751d0947be37627ab86d15d0b8ca31ebfd18b4b1c57eba69d25c",
+      "/usr/libexec/revival/thermal/fan-sensors.sh": "9643eaf8192e77fbf83ad41ec0acdd6719bf13fb62ca5942b3844bc351c41ece",
+      "/usr/libexec/revival/thermal/thermal-checkpoint.sh": "826f88bed07c1b10c3bc53af8b4193a05673da82c80492620b884f6df8c6f358",
+      "/usr/sbin/revival-orderly-power": "18753b1c5afacf9f4cfa84dcf00b77c107c044d762002b7d1cdaa609bb6e427d",
+      "/usr/sbin/revival-storage-events": "fe74831f2ccfb47e7d273a1cb74d11ac530846dcaacc6dab91dfe7479d48c65a",
+      "/usr/sbin/revival-storage-health": "fea89de99b67e201a3ec79146d5a393b663603460e8cef27f14069829b0b2277",
+      "/usr/sbin/revival-supervise": "a55f6a736e597e42ed517be0936648b641482f409659c24f61f6f234f29feb43"
+    },
+    "load": null,
+    "pins": [
+      "f2fda5e320283af95d115507f472fc18e543b842789f104fb8b5bb6a4e5b4b3a",
+      "4ac40d9035e38c26234f6b946bb3176b9589bf3569de7b0b351867ee2c8563ba"
+    ],
+    "receipt_snapshot": null,
+    "tasks": [
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0
+        ],
+        "exec_ns": -14975923000,
+        "exit_ns": -9789304000,
+        "flock_rc": [
+          0,
+          0
+        ],
+        "markers": [
+          [
+            -14438859000,
+            "begin"
+          ],
+          [
+            -14278859000,
+            "admitted"
+          ],
+          [
+            -11428859000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            -11168859000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            -10398859000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            -10228859000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            -9868859000,
+            "published",
+            "18"
+          ],
+          [
+            -9818859000,
+            "eval_return",
+            "0"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": null,
+        "role": "thermal",
+        "status": "published_call_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0
+        ],
+        "exec_ns": 14310434000,
+        "exit_ns": 16909751000,
+        "flock_rc": [
+          0,
+          0
+        ],
+        "markers": [
+          [
+            14721141000,
+            "begin"
+          ],
+          [
+            14801141000,
+            "admitted"
+          ],
+          [
+            16271141000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            16341141000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            16561141000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            16631141000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            16841141000,
+            "published",
+            "47"
+          ],
+          [
+            16871141000,
+            "eval_return",
+            "0"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": null,
+        "role": "sample",
+        "status": "published_call_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [],
+        "exec_ns": 14292951000,
+        "exit_ns": 15955510000,
+        "flock_rc": [
+          0,
+          1
+        ],
+        "markers": [],
+        "rc": 0,
+        "receipt_ns": null,
+        "role": "events",
+        "status": "silent_lock9_rc1"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0
+        ],
+        "exec_ns": 18584765000,
+        "exit_ns": 20743295000,
+        "flock_rc": [
+          0,
+          0
+        ],
+        "markers": [
+          [
+            18751141000,
+            "begin"
+          ],
+          [
+            18811141000,
+            "admitted"
+          ],
+          [
+            20131141000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            20551141000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            20701141000,
+            "published",
+            "51"
+          ],
+          [
+            20721141000,
+            "eval_return",
+            "0"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": null,
+        "role": "thermal",
+        "status": "published_call_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0
+        ],
+        "exec_ns": 49277702000,
+        "exit_ns": 51106868000,
+        "flock_rc": [
+          0,
+          0
+        ],
+        "markers": [
+          [
+            49581141000,
+            "begin"
+          ],
+          [
+            49631141000,
+            "admitted"
+          ],
+          [
+            50561141000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            50621141000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            50841141000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            50901141000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            51061141000,
+            "published",
+            "82"
+          ],
+          [
+            51081141000,
+            "eval_return",
+            "0"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": null,
+        "role": "thermal",
+        "status": "published_call_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0
+        ],
+        "exec_ns": 74306816000,
+        "exit_ns": 80776532000,
+        "flock_rc": [
+          0,
+          0
+        ],
+        "markers": [],
+        "rc": 0,
+        "receipt_ns": null,
+        "role": "events",
+        "status": "call_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0
+        ],
+        "exec_ns": 81855585000,
+        "exit_ns": 84160547000,
+        "flock_rc": [
+          0,
+          0
+        ],
+        "markers": [
+          [
+            82041141000,
+            "begin"
+          ],
+          [
+            82091141000,
+            "admitted"
+          ],
+          [
+            83601141000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            83661141000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            83891141000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            83951141000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            84121141000,
+            "published",
+            "114"
+          ],
+          [
+            84141141000,
+            "eval_return",
+            "0"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": null,
+        "role": "thermal",
+        "status": "published_call_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0
+        ],
+        "exec_ns": 112469075000,
+        "exit_ns": 114580269000,
+        "flock_rc": [
+          0,
+          0
+        ],
+        "markers": [
+          [
+            112741141000,
+            "begin"
+          ],
+          [
+            112841141000,
+            "admitted"
+          ],
+          [
+            114011141000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            114081141000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            114301141000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            114361141000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            114521141000,
+            "published",
+            "145"
+          ],
+          [
+            114541141000,
+            "eval_return",
+            "0"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": null,
+        "role": "thermal",
+        "status": "published_call_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0
+        ],
+        "exec_ns": 134312542000,
+        "exit_ns": 140938776000,
+        "flock_rc": [
+          0,
+          0
+        ],
+        "markers": [],
+        "rc": 0,
+        "receipt_ns": null,
+        "role": "events",
+        "status": "call_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0
+        ],
+        "exec_ns": 144404170000,
+        "exit_ns": 146328296000,
+        "flock_rc": [
+          0,
+          0
+        ],
+        "markers": [
+          [
+            144571141000,
+            "begin"
+          ],
+          [
+            144631141000,
+            "admitted"
+          ],
+          [
+            145561141000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            145631141000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            145861141000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            145921141000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            146241141000,
+            "published",
+            "177"
+          ],
+          [
+            146281141000,
+            "eval_return",
+            "0"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": null,
+        "role": "thermal",
+        "status": "published_call_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0
+        ],
+        "exec_ns": 175541273000,
+        "exit_ns": 177712712000,
+        "flock_rc": [
+          0,
+          0
+        ],
+        "markers": [
+          [
+            175801141000,
+            "begin"
+          ],
+          [
+            175901141000,
+            "admitted"
+          ],
+          [
+            177151141000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            177221141000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            177441141000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            177511141000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            177671141000,
+            "published",
+            "208"
+          ],
+          [
+            177691141000,
+            "eval_return",
+            "0"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": null,
+        "role": "thermal",
+        "status": "published_call_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0
+        ],
+        "exec_ns": 194332194000,
+        "exit_ns": 199959804000,
+        "flock_rc": [
+          0,
+          0
+        ],
+        "markers": [],
+        "rc": 0,
+        "receipt_ns": null,
+        "role": "events",
+        "status": "call_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0
+        ],
+        "exec_ns": 206364702000,
+        "exit_ns": 208343938000,
+        "flock_rc": [
+          0,
+          0
+        ],
+        "markers": [
+          [
+            206531141000,
+            "begin"
+          ],
+          [
+            206591141000,
+            "admitted"
+          ],
+          [
+            207521141000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            207591141000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            207821141000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            207901141000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            208251141000,
+            "published",
+            "239"
+          ],
+          [
+            208291141000,
+            "eval_return",
+            "0"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": null,
+        "role": "thermal",
+        "status": "published_call_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0
+        ],
+        "exec_ns": 237371791000,
+        "exit_ns": 239524688000,
+        "flock_rc": [
+          0,
+          0
+        ],
+        "markers": [
+          [
+            237641141000,
+            "begin"
+          ],
+          [
+            237731141000,
+            "admitted"
+          ],
+          [
+            238961141000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            239021141000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            239251141000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            239321141000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            239481141000,
+            "published",
+            "270"
+          ],
+          [
+            239501141000,
+            "eval_return",
+            "0"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": null,
+        "role": "thermal",
+        "status": "published_call_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0
+        ],
+        "exec_ns": 254386557000,
+        "exit_ns": 260608790000,
+        "flock_rc": [
+          0,
+          0
+        ],
+        "markers": [],
+        "rc": 0,
+        "receipt_ns": null,
+        "role": "events",
+        "status": "call_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0
+        ],
+        "exec_ns": 270107729000,
+        "exit_ns": 272393141000,
+        "flock_rc": [
+          0,
+          0
+        ],
+        "markers": [
+          [
+            270271141000,
+            "begin"
+          ],
+          [
+            270341141000,
+            "admitted"
+          ],
+          [
+            271841141000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            271901141000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            272121141000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            272191141000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            272351141000,
+            "published",
+            "303"
+          ],
+          [
+            272371141000,
+            "eval_return",
+            "0"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": null,
+        "role": "thermal",
+        "status": "published_call_rc0"
+      }
+    ]
+  },
+  "work-ref": {
+    "all_exec": {
+      "events.busy_lock9": 1,
+      "events.submit_receipt_rc0": 4,
+      "sample.submit_receipt_rc0": 1,
+      "thermal.submit_receipt_rc0": 10
+    },
+    "cut_at_close": 0,
+    "duration_ns": 299999917000,
+    "in_window": {
+      "events.busy_lock9": 1,
+      "events.submit_receipt_rc0": 4,
+      "sample.submit_receipt_rc0": 1,
+      "thermal.submit_receipt_rc0": 9
+    },
+    "inputs": {
+      "/qk-end": "4e376fa25f67e261e907de2bfa65e76fde387415f26c8938223edcb96f8eb920",
+      "/qk-init": "5718f6bd46b57e02754256654e011ec3de1a02547ee27376c9eb05fbb4479d56",
+      "/qk-run": "5b7d540f1150d188c8350bf3bf3cd95da9e37b44ccfb0aebb7fba25280f41cb5",
+      "/usr/lib/revival/storage-protection.sh": "9360b1a65dfb81e885f0de1fa3e0f05323cd3fc30c5ed8377693b8cb21be9e7f",
+      "/usr/libexec/revival/config/adapters/storage-protection": "49515b4b0879e355321af1e354e7f0f509954aeed0a13e89c81fb5a2cce40c07",
+      "/usr/libexec/revival/storage-protection": "376b6dbf1a8ba46b817ad30000f367e89e655bf34fceda67cdfc3a998af4a39c",
+      "/usr/libexec/revival/storage-protection-actions": "0067ff15ff8b37b9867dce38f7447a791215a601ece18ef57f21483710f8d047",
+      "/usr/libexec/revival/storage-raid-boot": "9fb3a757573bf02748f40582357d3ecb50e1a5f910d0f93838b903580e39ce3e",
+      "/usr/libexec/revival/thermal/fan-sensors.sh": "9643eaf8192e77fbf83ad41ec0acdd6719bf13fb62ca5942b3844bc351c41ece",
+      "/usr/libexec/revival/thermal/thermal-checkpoint.sh": "826f88bed07c1b10c3bc53af8b4193a05673da82c80492620b884f6df8c6f358",
+      "/usr/sbin/revival-orderly-power": "11cafa547a96eb6cee84c8d24be30c01ea0d09d33e5631c3bfe942a752d51425",
+      "/usr/sbin/revival-storage-events": "881fbf0bce59e4a153d8f9262c21f2f22b04435da61eab9385f136f30adb0a10",
+      "/usr/sbin/revival-storage-health": "e806b7c667dd36d859b06d5f101270a20b7e6136305d0e0c6edaeaa6f4abfa00",
+      "/usr/sbin/revival-supervise": "ed83fb7a6919da8d3755edece80768fb2e0ae3f665200ddbd7523ae3483d1a7a"
+    },
+    "load": {
+      "closed_ns": 294918799000,
+      "late": 1,
+      "peak_ns": 100299000,
+      "sum": 0
+    },
+    "pins": [
+      "4fea802e1f234e19e347d1b185d696f60d4cc456c4b053a64634326e9cacafef",
+      "240f2451718a0b4ef7b45118467b21a0b11ab693345e4a26718446c92168ca7b"
+    ],
+    "receipt_snapshot": {
+      "count": 15,
+      "expired": 0,
+      "markers": [],
+      "policy_mismatch": 0,
+      "stale": 0
+    },
+    "tasks": [
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0,
+          0
+        ],
+        "exec_ns": -15012762000,
+        "exit_ns": -9904744000,
+        "flock_rc": [],
+        "markers": [
+          [
+            -14388755000,
+            "begin"
+          ],
+          [
+            -14308755000,
+            "admitted"
+          ],
+          [
+            -11528755000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            -11238755000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            -10488755000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            -10298755000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            -9958755000,
+            "submit",
+            "19"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": -9935881000,
+        "role": "thermal",
+        "status": "submit_receipt_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0,
+          75
+        ],
+        "exec_ns": 14290986000,
+        "exit_ns": 16544278000,
+        "flock_rc": [],
+        "markers": [],
+        "rc": 75,
+        "receipt_ns": null,
+        "role": "events",
+        "status": "busy_lock9"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0,
+          0
+        ],
+        "exec_ns": 14282361000,
+        "exit_ns": 17525854000,
+        "flock_rc": [],
+        "markers": [
+          [
+            14781245000,
+            "begin"
+          ],
+          [
+            14921245000,
+            "admitted"
+          ],
+          [
+            16931245000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            16991245000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            17241245000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            17311245000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            17481245000,
+            "submit",
+            "48"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": 17496501000,
+        "role": "sample",
+        "status": "submit_receipt_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0,
+          0
+        ],
+        "exec_ns": 19536427000,
+        "exit_ns": 21687670000,
+        "flock_rc": [],
+        "markers": [
+          [
+            19721245000,
+            "begin"
+          ],
+          [
+            19761245000,
+            "admitted"
+          ],
+          [
+            20791245000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            21241245000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            21621245000,
+            "submit",
+            "53"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": 21653314000,
+        "role": "thermal",
+        "status": "submit_receipt_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0,
+          0
+        ],
+        "exec_ns": 51204073000,
+        "exit_ns": 53763792000,
+        "flock_rc": [],
+        "markers": [
+          [
+            51471245000,
+            "begin"
+          ],
+          [
+            51521245000,
+            "admitted"
+          ],
+          [
+            53131245000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            53191245000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            53451245000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            53521245000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            53721245000,
+            "submit",
+            "85"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": 53739209000,
+        "role": "thermal",
+        "status": "submit_receipt_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0,
+          0
+        ],
+        "exec_ns": 74254123000,
+        "exit_ns": 80884705000,
+        "flock_rc": [],
+        "markers": [],
+        "rc": 0,
+        "receipt_ns": 80863664000,
+        "role": "events",
+        "status": "submit_receipt_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0,
+          0
+        ],
+        "exec_ns": 82555234000,
+        "exit_ns": 84976813000,
+        "flock_rc": [],
+        "markers": [
+          [
+            82871245000,
+            "begin"
+          ],
+          [
+            82971245000,
+            "admitted"
+          ],
+          [
+            84361245000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            84431245000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            84681245000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            84751245000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            84941245000,
+            "submit",
+            "116"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": 84954385000,
+        "role": "thermal",
+        "status": "submit_receipt_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0,
+          0
+        ],
+        "exec_ns": 113984503000,
+        "exit_ns": 116178020000,
+        "flock_rc": [],
+        "markers": [
+          [
+            114181245000,
+            "begin"
+          ],
+          [
+            114231245000,
+            "admitted"
+          ],
+          [
+            115251245000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            115331245000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            115571245000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            115691245000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            116101245000,
+            "submit",
+            "147"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": 116134427000,
+        "role": "thermal",
+        "status": "submit_receipt_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0,
+          0
+        ],
+        "exec_ns": 134267254000,
+        "exit_ns": 140765861000,
+        "flock_rc": [],
+        "markers": [],
+        "rc": 0,
+        "receipt_ns": 140712983000,
+        "role": "events",
+        "status": "submit_receipt_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0,
+          0
+        ],
+        "exec_ns": 146064150000,
+        "exit_ns": 148584995000,
+        "flock_rc": [],
+        "markers": [
+          [
+            146261245000,
+            "begin"
+          ],
+          [
+            146301245000,
+            "admitted"
+          ],
+          [
+            147671245000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            147801245000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            148291245000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            148361245000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            148541245000,
+            "submit",
+            "179"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": 148558913000,
+        "role": "thermal",
+        "status": "submit_receipt_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0,
+          0
+        ],
+        "exec_ns": 177106376000,
+        "exit_ns": 179423155000,
+        "flock_rc": [],
+        "markers": [
+          [
+            177401245000,
+            "begin"
+          ],
+          [
+            177481245000,
+            "admitted"
+          ],
+          [
+            178801245000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            178881245000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            179131245000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            179191245000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            179371245000,
+            "submit",
+            "211"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": 179386050000,
+        "role": "thermal",
+        "status": "submit_receipt_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0,
+          0
+        ],
+        "exec_ns": 194311718000,
+        "exit_ns": 201156015000,
+        "flock_rc": [],
+        "markers": [],
+        "rc": 0,
+        "receipt_ns": 201087307000,
+        "role": "events",
+        "status": "submit_receipt_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0,
+          0
+        ],
+        "exec_ns": 210327794000,
+        "exit_ns": 212642360000,
+        "flock_rc": [],
+        "markers": [
+          [
+            210501245000,
+            "begin"
+          ],
+          [
+            210561245000,
+            "admitted"
+          ],
+          [
+            211591245000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            211661245000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            212031245000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            212171245000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            212531245000,
+            "submit",
+            "244"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": 212551616000,
+        "role": "thermal",
+        "status": "submit_receipt_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0,
+          0
+        ],
+        "exec_ns": 240908057000,
+        "exit_ns": 243844919000,
+        "flock_rc": [],
+        "markers": [
+          [
+            241221245000,
+            "begin"
+          ],
+          [
+            241301245000,
+            "admitted"
+          ],
+          [
+            242881245000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            243041245000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            243501245000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            243571245000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            243791245000,
+            "submit",
+            "274"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": 243803999000,
+        "role": "thermal",
+        "status": "submit_receipt_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0,
+          0
+        ],
+        "exec_ns": 254322088000,
+        "exit_ns": 259586975000,
+        "flock_rc": [],
+        "markers": [],
+        "rc": 0,
+        "receipt_ns": 259509098000,
+        "role": "events",
+        "status": "submit_receipt_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0,
+          0
+        ],
+        "exec_ns": 273062503000,
+        "exit_ns": 277001143000,
+        "flock_rc": [],
+        "markers": [
+          [
+            273251245000,
+            "begin"
+          ],
+          [
+            273361245000,
+            "admitted"
+          ],
+          [
+            275941245000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            276071245000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            276571245000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            276701245000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            276951245000,
+            "submit",
+            "306"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": 276964282000,
+        "role": "thermal",
+        "status": "submit_receipt_rc0"
+      }
+    ]
+  },
+  "work-stock": {
+    "all_exec": {
+      "events.call_rc0": 4,
+      "events.silent_lock9_rc1": 1,
+      "sample.published_call_rc0": 1,
+      "thermal.published_call_rc0": 10
+    },
+    "cut_at_close": 0,
+    "duration_ns": 299999845000,
+    "in_window": {
+      "events.call_rc0": 4,
+      "events.silent_lock9_rc1": 1,
+      "sample.published_call_rc0": 1,
+      "thermal.published_call_rc0": 9
+    },
+    "inputs": {
+      "/qk-end": "4e376fa25f67e261e907de2bfa65e76fde387415f26c8938223edcb96f8eb920",
+      "/qk-init": "5718f6bd46b57e02754256654e011ec3de1a02547ee27376c9eb05fbb4479d56",
+      "/qk-run": "5b7d540f1150d188c8350bf3bf3cd95da9e37b44ccfb0aebb7fba25280f41cb5",
+      "/usr/lib/revival/storage-protection.sh": "bfaabcb60e95c4ea61991155e88d273bf75a08306506f2fa0cfeb6613d639150",
+      "/usr/libexec/revival/config/adapters/storage-protection": "d03717e8819fabfc391b916dcc71813f732fd4030112881e476bd5f1bb6eb396",
+      "/usr/libexec/revival/storage-protection": "39a940105c8db8aafb4337e63307587f78d598f053d9cda40fe7b7f839b41e62",
+      "/usr/libexec/revival/storage-protection-actions": "df69c22337c2c31863ca8baaf75d3935e8f73b60b26064f37eb3669f4f5ab8cb",
+      "/usr/libexec/revival/storage-raid-boot": "b3799257eacb751d0947be37627ab86d15d0b8ca31ebfd18b4b1c57eba69d25c",
+      "/usr/libexec/revival/thermal/fan-sensors.sh": "9643eaf8192e77fbf83ad41ec0acdd6719bf13fb62ca5942b3844bc351c41ece",
+      "/usr/libexec/revival/thermal/thermal-checkpoint.sh": "826f88bed07c1b10c3bc53af8b4193a05673da82c80492620b884f6df8c6f358",
+      "/usr/sbin/revival-orderly-power": "18753b1c5afacf9f4cfa84dcf00b77c107c044d762002b7d1cdaa609bb6e427d",
+      "/usr/sbin/revival-storage-events": "fe74831f2ccfb47e7d273a1cb74d11ac530846dcaacc6dab91dfe7479d48c65a",
+      "/usr/sbin/revival-storage-health": "fea89de99b67e201a3ec79146d5a393b663603460e8cef27f14069829b0b2277",
+      "/usr/sbin/revival-supervise": "a55f6a736e597e42ed517be0936648b641482f409659c24f61f6f234f29feb43"
+    },
+    "load": {
+      "closed_ns": 294918727000,
+      "late": 0,
+      "peak_ns": 95620000,
+      "sum": 0
+    },
+    "pins": [
+      "ce0545b23751daba8264937c2f2db2b51b697ce23d53d20fc35613e79a8252db",
+      "85b10996ea5ba280691d4380cac38111c75810c1a76cca5c3718e9b06c66f37f"
+    ],
+    "receipt_snapshot": null,
+    "tasks": [
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0
+        ],
+        "exec_ns": -15005983000,
+        "exit_ns": -9803649000,
+        "flock_rc": [
+          0,
+          0
+        ],
+        "markers": [
+          [
+            -14438827000,
+            "begin"
+          ],
+          [
+            -14268827000,
+            "admitted"
+          ],
+          [
+            -11428827000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            -11168827000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            -10378827000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            -10208827000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            -9868827000,
+            "published",
+            "19"
+          ],
+          [
+            -9838827000,
+            "eval_return",
+            "0"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": null,
+        "role": "thermal",
+        "status": "published_call_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0
+        ],
+        "exec_ns": 14185241000,
+        "exit_ns": 17590925000,
+        "flock_rc": [
+          0,
+          0
+        ],
+        "markers": [
+          [
+            14551173000,
+            "begin"
+          ],
+          [
+            14641173000,
+            "admitted"
+          ],
+          [
+            16321173000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            16431173000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            16941173000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            17091173000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            17511173000,
+            "published",
+            "47"
+          ],
+          [
+            17551173000,
+            "eval_return",
+            "0"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": null,
+        "role": "sample",
+        "status": "published_call_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [],
+        "exec_ns": 14211804000,
+        "exit_ns": 15920726000,
+        "flock_rc": [
+          0,
+          1
+        ],
+        "markers": [],
+        "rc": 0,
+        "receipt_ns": null,
+        "role": "events",
+        "status": "silent_lock9_rc1"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0
+        ],
+        "exec_ns": 17937399000,
+        "exit_ns": 19790921000,
+        "flock_rc": [
+          0,
+          0
+        ],
+        "markers": [
+          [
+            18131173000,
+            "begin"
+          ],
+          [
+            18181173000,
+            "admitted"
+          ],
+          [
+            19241173000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            19471173000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            19701173000,
+            "published",
+            "51"
+          ],
+          [
+            19751173000,
+            "eval_return",
+            "0"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": null,
+        "role": "thermal",
+        "status": "published_call_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0
+        ],
+        "exec_ns": 50208246000,
+        "exit_ns": 52591264000,
+        "flock_rc": [
+          0,
+          0
+        ],
+        "markers": [
+          [
+            50511173000,
+            "begin"
+          ],
+          [
+            50621173000,
+            "admitted"
+          ],
+          [
+            51961173000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            52041173000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            52281173000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            52361173000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            52551173000,
+            "published",
+            "83"
+          ],
+          [
+            52571173000,
+            "eval_return",
+            "0"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": null,
+        "role": "thermal",
+        "status": "published_call_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0
+        ],
+        "exec_ns": 74233469000,
+        "exit_ns": 81652811000,
+        "flock_rc": [
+          0,
+          0
+        ],
+        "markers": [],
+        "rc": 0,
+        "receipt_ns": null,
+        "role": "events",
+        "status": "call_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0
+        ],
+        "exec_ns": 82976861000,
+        "exit_ns": 85365873000,
+        "flock_rc": [
+          0,
+          0
+        ],
+        "markers": [
+          [
+            83271173000,
+            "begin"
+          ],
+          [
+            83381173000,
+            "admitted"
+          ],
+          [
+            84741173000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            84821173000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            85061173000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            85141173000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            85321173000,
+            "published",
+            "116"
+          ],
+          [
+            85341173000,
+            "eval_return",
+            "0"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": null,
+        "role": "thermal",
+        "status": "published_call_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0
+        ],
+        "exec_ns": 114859499000,
+        "exit_ns": 117318789000,
+        "flock_rc": [
+          0,
+          0
+        ],
+        "markers": [
+          [
+            115041173000,
+            "begin"
+          ],
+          [
+            115111173000,
+            "admitted"
+          ],
+          [
+            116151173000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            116221173000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            116671173000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            116821173000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            117211173000,
+            "published",
+            "148"
+          ],
+          [
+            117271173000,
+            "eval_return",
+            "0"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": null,
+        "role": "thermal",
+        "status": "published_call_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0
+        ],
+        "exec_ns": 134231974000,
+        "exit_ns": 139588458000,
+        "flock_rc": [
+          0,
+          0
+        ],
+        "markers": [],
+        "rc": 0,
+        "receipt_ns": null,
+        "role": "events",
+        "status": "call_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0
+        ],
+        "exec_ns": 146176742000,
+        "exit_ns": 148735522000,
+        "flock_rc": [
+          0,
+          0
+        ],
+        "markers": [
+          [
+            146371173000,
+            "begin"
+          ],
+          [
+            146441173000,
+            "admitted"
+          ],
+          [
+            147771173000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            147901173000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            148431173000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            148501173000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            148681173000,
+            "published",
+            "179"
+          ],
+          [
+            148701173000,
+            "eval_return",
+            "0"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": null,
+        "role": "thermal",
+        "status": "published_call_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0
+        ],
+        "exec_ns": 178062876000,
+        "exit_ns": 180629913000,
+        "flock_rc": [
+          0,
+          0
+        ],
+        "markers": [
+          [
+            178261173000,
+            "begin"
+          ],
+          [
+            178331173000,
+            "admitted"
+          ],
+          [
+            180011173000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            180081173000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            180331173000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            180401173000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            180581173000,
+            "published",
+            "211"
+          ],
+          [
+            180601173000,
+            "eval_return",
+            "0"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": null,
+        "role": "thermal",
+        "status": "published_call_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0
+        ],
+        "exec_ns": 194268120000,
+        "exit_ns": 200835559000,
+        "flock_rc": [
+          0,
+          0
+        ],
+        "markers": [],
+        "rc": 0,
+        "receipt_ns": null,
+        "role": "events",
+        "status": "call_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0
+        ],
+        "exec_ns": 210695865000,
+        "exit_ns": 213387539000,
+        "flock_rc": [
+          0,
+          0
+        ],
+        "markers": [
+          [
+            211101173000,
+            "begin"
+          ],
+          [
+            211231173000,
+            "admitted"
+          ],
+          [
+            212771173000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            212841173000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            213091173000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            213161173000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            213341173000,
+            "published",
+            "244"
+          ],
+          [
+            213361173000,
+            "eval_return",
+            "0"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": null,
+        "role": "thermal",
+        "status": "published_call_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0
+        ],
+        "exec_ns": 244495342000,
+        "exit_ns": 248380516000,
+        "flock_rc": [
+          0,
+          0
+        ],
+        "markers": [
+          [
+            244781173000,
+            "begin"
+          ],
+          [
+            244891173000,
+            "admitted"
+          ],
+          [
+            247421173000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            247551173000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            248061173000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            248151173000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            248331173000,
+            "published",
+            "278"
+          ],
+          [
+            248361173000,
+            "eval_return",
+            "0"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": null,
+        "role": "thermal",
+        "status": "published_call_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0
+        ],
+        "exec_ns": 254272281000,
+        "exit_ns": 260675013000,
+        "flock_rc": [
+          0,
+          0
+        ],
+        "markers": [],
+        "rc": 0,
+        "receipt_ns": null,
+        "role": "events",
+        "status": "call_rc0"
+      },
+      {
+        "censored_at_close": false,
+        "child_rc": [
+          0
+        ],
+        "exec_ns": 276197002000,
+        "exit_ns": 278732790000,
+        "flock_rc": [
+          0,
+          0
+        ],
+        "markers": [
+          [
+            276381173000,
+            "begin"
+          ],
+          [
+            276441173000,
+            "admitted"
+          ],
+          [
+            278101173000,
+            "power",
+            "0",
+            "90"
+          ],
+          [
+            278191173000,
+            "disk",
+            "0",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            278441173000,
+            "power",
+            "1",
+            "90"
+          ],
+          [
+            278501173000,
+            "disk",
+            "1",
+            "standby",
+            "null",
+            "standby"
+          ],
+          [
+            278681173000,
+            "published",
+            "309"
+          ],
+          [
+            278701173000,
+            "eval_return",
+            "0"
+          ]
+        ],
+        "rc": 0,
+        "receipt_ns": null,
+        "role": "thermal",
+        "status": "published_call_rc0"
+      }
+    ]
+  }
+}

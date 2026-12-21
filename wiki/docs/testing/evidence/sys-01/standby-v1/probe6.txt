@@ -1,0 +1,135 @@
+fresh
+QKS 33.44 107 sample begin
+QKS 33.46 107 sample admitted
+QKS 34.07 107 sample power 0 90
+QKS 34.12 107 sample disk 0 standby null standby
+QKS 34.30 107 sample power 1 90
+QKS 34.35 107 sample disk 1 standby null standby
+QKS 34.48 107 sample submit 33
+first
+QKS 34.63 222 thermal begin
+QKS 34.65 222 thermal admitted
+QKS 34.75 222 thermal reuse 33
+single_use
+QKS 34.87 230 thermal begin
+QKS 34.88 230 thermal admitted
+QKS 35.55 230 thermal disk 0 standby null standby
+QKS 35.71 230 thermal disk 1 standby null standby
+QKS 35.84 230 thermal submit 34
+fresh
+QKS 51.97 330 sample begin
+QKS 51.99 330 sample admitted
+QKS 52.58 330 sample power 0 90
+QKS 52.63 330 sample disk 0 standby null standby
+QKS 52.82 330 sample power 1 90
+QKS 52.87 330 sample disk 1 standby null standby
+QKS 53.00 330 sample submit 51
+maintenance
+QKS 53.15 445 thermal begin
+QKS 53.17 445 thermal admitted
+QKS 53.76 445 thermal disk 0 standby null standby
+QKS 53.92 445 thermal disk 1 standby null standby
+QKS 54.05 445 thermal submit 53
+fresh
+QKS 70.20 546 sample begin
+QKS 70.22 546 sample admitted
+QKS 70.81 546 sample power 0 90
+QKS 70.86 546 sample disk 0 standby null standby
+QKS 71.04 546 sample power 1 90
+QKS 71.09 546 sample disk 1 standby null standby
+QKS 71.22 546 sample submit 70
+raid_check
+QKS 71.36 660 thermal begin
+QKS 71.38 660 thermal admitted
+QKS 72.00 660 thermal disk 0 standby null standby
+QKS 72.16 660 thermal disk 1 standby null standby
+QKS 72.29 660 thermal submit 71
+fresh
+QKS 88.43 761 sample begin
+QKS 88.45 761 sample admitted
+QKS 89.05 761 sample power 0 90
+QKS 89.10 761 sample disk 0 standby null standby
+QKS 89.29 761 sample power 1 90
+QKS 89.34 761 sample disk 1 standby null standby
+QKS 89.47 761 sample submit 88
+raid_activity
+QKS 89.61 876 thermal begin
+QKS 89.63 876 thermal admitted
+QKS 90.23 876 thermal disk 0 standby null standby
+QKS 90.40 876 thermal disk 1 standby null standby
+QKS 90.52 876 thermal submit 89
+fresh
+QKS 106.67 976 sample begin
+QKS 106.69 976 sample admitted
+QKS 107.28 976 sample power 0 90
+QKS 107.33 976 sample disk 0 standby null standby
+QKS 107.51 976 sample power 1 90
+QKS 107.56 976 sample disk 1 standby null standby
+QKS 107.69 976 sample submit 106
+replacement
+QKS 107.84 1090 thermal begin
+QKS 107.85 1090 thermal admitted
+QKS 108.49 1090 thermal power 0 90
+QKS 108.54 1090 thermal disk 0 standby null standby
+QKS 108.70 1090 thermal disk 1 standby null standby
+QKS 108.83 1090 thermal submit 107
+fresh
+QKS 124.99 1198 sample begin
+QKS 125.01 1198 sample admitted
+QKS 125.60 1198 sample power 0 90
+QKS 125.65 1198 sample disk 0 standby null standby
+QKS 125.84 1198 sample power 1 90
+QKS 125.89 1198 sample disk 1 standby null standby
+QKS 126.02 1198 sample submit 125
+uncertain
+QKS 126.17 1312 thermal begin
+QKS 126.19 1312 thermal admitted
+QKS 126.80 1312 thermal disk 0 host-suspended null power-unknown
+QKS 126.97 1312 thermal disk 1 standby null standby
+QKS 127.10 1312 thermal submit 126
+fresh
+QKS 143.26 1411 sample begin
+QKS 143.28 1411 sample admitted
+QKS 143.87 1411 sample power 0 90
+QKS 143.92 1411 sample disk 0 standby null standby
+QKS 144.11 1411 sample power 1 90
+QKS 144.16 1411 sample disk 1 standby null standby
+QKS 144.29 1411 sample submit 143
+deadline
+QKS 179.46 1526 thermal begin
+QKS 179.48 1526 thermal admitted
+QKS 180.13 1526 thermal power 0 90
+QKS 180.18 1526 thermal disk 0 standby null standby
+QKS 180.36 1526 thermal power 1 90
+QKS 180.41 1526 thermal disk 1 standby null standby
+QKS 180.54 1526 thermal submit 179
+fresh
+QKS 196.71 1641 sample begin
+QKS 196.73 1641 sample admitted
+QKS 197.32 1641 sample power 0 90
+QKS 197.37 1641 sample disk 0 standby null standby
+QKS 197.56 1641 sample power 1 90
+QKS 197.61 1641 sample disk 1 standby null standby
+QKS 197.74 1641 sample submit 196
+silent_change
+QKS 225.95 1756 thermal begin
+QKS 225.97 1756 thermal admitted
+QKS 226.11 1756 thermal reuse 196
+rediscovered
+QKS 256.28 1765 thermal begin
+QKS 256.30 1765 thermal admitted
+QKS 256.95 1765 thermal power 0 0
+QKS 257.03 1765 thermal smart 0 0
+QKS 257.35 1765 thermal disk 0 spinning 256 acquired
+QKS 257.56 1765 thermal power 1 90
+QKS 257.62 1765 thermal disk 1 standby null standby
+QKS 257.75 1765 thermal submit 256
+natural_io
+QKS 257.92 1908 thermal begin
+QKS 257.94 1908 thermal admitted
+QKS 258.53 1908 thermal disk 0 spinning 256 not-due
+QKS 258.74 1908 thermal power 1 0
+QKS 258.82 1908 thermal smart 1 0
+QKS 259.14 1908 thermal disk 1 spinning 257 acquired
+QKS 259.29 1908 thermal submit 257
+TRANSITIONS_VERIFIED
