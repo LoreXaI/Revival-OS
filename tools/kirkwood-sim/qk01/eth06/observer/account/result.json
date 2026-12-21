@@ -1,0 +1,93 @@
+{
+  "clk_tck": 100,
+  "host_arch": "x86_64",
+  "plain": {
+    "base": {
+      "accepted_tree_us": 4167,
+      "case": "base",
+      "channel_self_us": 4107,
+      "covered": true,
+      "direct_spawn": 0,
+      "direct_wait": 0,
+      "early_credit": 0,
+      "pending": [
+        0,
+        0,
+        0
+      ],
+      "reaped_children_us": 0,
+      "receipts": 0,
+      "status": 0,
+      "sum_direct_wait_us": 0,
+      "system_us": 3334,
+      "user_us": 833
+    },
+    "child-error": {
+      "accepted_tree_us": null,
+      "case": "child-error",
+      "channel_self_us": 4306,
+      "covered": true,
+      "direct_spawn": 2,
+      "direct_wait": 2,
+      "early_credit": 0,
+      "pending": [
+        0,
+        2,
+        0
+      ],
+      "reaped_children_us": 8582,
+      "receipts": 2,
+      "status": 17,
+      "sum_direct_wait_us": 8581,
+      "system_us": 10131,
+      "user_us": 2829
+    },
+    "gap": {
+      "accepted_tree_us": null,
+      "case": "gap",
+      "channel_self_us": 4309,
+      "covered": false,
+      "direct_spawn": 2,
+      "direct_wait": 2,
+      "early_credit": 0,
+      "pending": [
+        0,
+        2,
+        0
+      ],
+      "reaped_children_us": 8515,
+      "receipts": 1,
+      "status": 0,
+      "sum_direct_wait_us": 8514,
+      "system_us": 9994,
+      "user_us": 2906
+    },
+    "nested": {
+      "accepted_tree_us": 13036,
+      "case": "nested",
+      "channel_self_us": 4375,
+      "covered": true,
+      "direct_spawn": 2,
+      "direct_wait": 2,
+      "early_credit": 0,
+      "pending": [
+        0,
+        2,
+        0
+      ],
+      "reaped_children_us": 8583,
+      "receipts": 2,
+      "status": 0,
+      "sum_direct_wait_us": 8582,
+      "system_us": 9067,
+      "user_us": 3969
+    }
+  },
+  "source_sha256": "6a026c783f6c4ef671798d8d8b5de37802811cc09acae39ac1c08e6575265e88",
+  "traced_creations": {
+    "base": 1,
+    "child-error": 5,
+    "gap": 5,
+    "nested": 5
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "commands": {
+    "cat": {
+      "awk": 11,
+      "cat": 19,
+      "cut": 1,
+      "grep": 5,
+      "readlink": 36,
+      "sha256sum": 2,
+      "tr": 1
+    },
+    "read": {
+      "awk": 11,
+      "cat": 8,
+      "cut": 1,
+      "grep": 5,
+      "readlink": 36,
+      "sha256sum": 2,
+      "tr": 1
+    }
+  },
+  "deferred_to_host_per_variant": 2,
+  "fd_observation": {
+    "cat": [
+      {
+        "explicit_return": "listener-stop",
+        "master": "production",
+        "original": "ordinary-reply"
+      },
+      {
+        "explicit_return": "listener-stop",
+        "master": "private",
+        "original": "ordinary-reply"
+      }
+    ],
+    "read": [
+      {
+        "explicit_return": "listener-stop",
+        "master": "production",
+        "original": "ordinary-reply"
+      },
+      {
+        "explicit_return": "listener-stop",
+        "master": "private",
+        "original": "ordinary-reply"
+      }
+    ]
+  },
+  "negative_cases_per_variant": 8,
+  "process_creations": null,
+  "verified_variants": 2
+}

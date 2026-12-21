@@ -1,0 +1,396 @@
+{
+  "download_ack": {
+    "manifests": [
+      "3809007b2d287fc6c1867ca17b83a6d65f9e41cde99037c0ae28a7574ad3886c",
+      "752de39f6809d401fb2fa951656986d7c24776f862dca1c853b82c9f3b471f58",
+      "961b6145fa929911790359484219205ce06f4b6153b4ccbc869695bf0d970bca",
+      "e7ca62481d3a451078b85f9b0bec3d39d1a7400be1c5e0eef9d9867575c2ff9d",
+      "ffabfb21623cbc1941ce21a9512bbeb22f432404b8ca3abe61a5d5e5444cf181"
+    ],
+    "n": 15,
+    "statistics": {
+      "after_counter_rtt_ms": [
+        637.199641,
+        1150.063595,
+        1687.719657
+      ],
+      "app_ms": [
+        32000.063789,
+        32538.032059,
+        34184.334838
+      ],
+      "before_counter_rtt_ms": [
+        641.520842,
+        661.75397,
+        1424.503522
+      ],
+      "counter_uptime_ms": [
+        32920.0,
+        33850.0,
+        36060.0
+      ],
+      "dashboard_starts_32s": [
+        11,
+        11,
+        11
+      ],
+      "health_overlap_ms": [
+        7856.049769,
+        8900.518893,
+        9766.179478
+      ],
+      "health_overlaps": [
+        8,
+        8,
+        9
+      ],
+      "irq_overlap_ms": [
+        1086.147608,
+        1295.193856,
+        1416.871007
+      ],
+      "irq_overlaps": [
+        32,
+        33,
+        35
+      ],
+      "one_or_both_inflight_ms": [
+        8559.459999,
+        9580.300815,
+        10433.668629
+      ]
+    }
+  },
+  "fit_allowed": false,
+  "native": {
+    "inventory": "e0252ceded8b1167a15bc3cbec09b361f7dbdb24c567ba6bac94c34c14c4bd0b",
+    "n": 8,
+    "statistics": {
+      "measure_ms": [
+        100.704395,
+        175.967355,
+        237.671375
+      ],
+      "post_ms": [
+        0.29912,
+        0.304613,
+        0.313965
+      ],
+      "pre_ms": [
+        0.305475,
+        0.313207,
+        0.32359
+      ],
+      "pre_plus_post_ms": [
+        0.60892,
+        0.617365,
+        0.632125
+      ],
+      "reader_cpu_ms": [
+        2075.117535,
+        2099.594657,
+        2130.9174
+      ],
+      "reader_total_ms": [
+        2200.1095,
+        2200.238613,
+        2200.5392
+      ],
+      "remaining_write_ms": [
+        0.083265,
+        0.552735,
+        1.05626
+      ],
+      "setup_ms": [
+        1.95077,
+        2.989945,
+        3.755815
+      ],
+      "verify_ms": [
+        0.82189,
+        0.904972,
+        0.99697
+      ],
+      "write_outside_measure_ms": [
+        2.86844,
+        4.450473,
+        5.77736
+      ],
+      "writer_ms": [
+        49.95288,
+        81.96174,
+        106.000045
+      ]
+    }
+  },
+  "raid_check": {
+    "off-01": {
+      "source": "240b880c99bab663c450eb10c78a5f018237ceedf1d782ec16a4d70762bfc850",
+      "stages": [
+        {
+          "bypass_delta": 0,
+          "cpu_ticks": [
+            0,
+            0,
+            6,
+            1,
+            0,
+            0,
+            2,
+            0
+          ],
+          "diagnostic": false,
+          "dma_delta": null,
+          "irq_delta": [
+            0,
+            1024
+          ],
+          "loop_sectors": [
+            7808,
+            7808,
+            7808
+          ],
+          "observed_idle_ns": 87026930,
+          "outer_ns": 90230025
+        },
+        {
+          "bypass_delta": 0,
+          "cpu_ticks": [
+            0,
+            0,
+            6,
+            1,
+            0,
+            0,
+            2,
+            0
+          ],
+          "diagnostic": true,
+          "dma_delta": 1024,
+          "irq_delta": [
+            0,
+            1024
+          ],
+          "loop_sectors": [
+            7808,
+            7808,
+            7808
+          ],
+          "observed_idle_ns": 86582755,
+          "outer_ns": 89584325
+        }
+      ]
+    },
+    "on-retry-02": {
+      "source": "1e64df394075df1ea36c27d4272b1b5b9033b5be9063e401e7c20552451f2e06",
+      "stages": [
+        {
+          "bypass_delta": 1024,
+          "cpu_ticks": [
+            0,
+            0,
+            8,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "diagnostic": false,
+          "dma_delta": null,
+          "irq_delta": [
+            0,
+            0
+          ],
+          "loop_sectors": [
+            7808,
+            7808,
+            7808
+          ],
+          "observed_idle_ns": 86517155,
+          "outer_ns": 89743470
+        },
+        {
+          "bypass_delta": 1024,
+          "cpu_ticks": [
+            0,
+            0,
+            8,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "diagnostic": true,
+          "dma_delta": 0,
+          "irq_delta": [
+            0,
+            0
+          ],
+          "loop_sectors": [
+            7808,
+            7808,
+            7808
+          ],
+          "observed_idle_ns": 88028960,
+          "outer_ns": 91279840
+        }
+      ]
+    }
+  },
+  "ready": {
+    "inventory": "3cb29fa11004b79780d68a9afec8f51a459780483636ee2af8e01f708278079b",
+    "n": 18,
+    "statistics": {
+      "measure_ms": [
+        98.436525,
+        151.650123,
+        431.446425
+      ],
+      "post_ms": [
+        0.286615,
+        0.303687,
+        0.389525
+      ],
+      "pre_ms": [
+        0.30171,
+        0.31101,
+        0.319365
+      ],
+      "pre_plus_post_ms": [
+        0.597895,
+        0.615673,
+        0.69969
+      ],
+      "reader_cpu_ms": [
+        1743.842885,
+        1946.551303,
+        2114.437485
+      ],
+      "reader_total_ms": [
+        2200.00191,
+        2200.226462,
+        2200.563725
+      ],
+      "write_outside_measure_ms": [
+        14.081815,
+        233.491942,
+        462.72781
+      ],
+      "writer_ms": [
+        29.21613,
+        55.188417,
+        218.01918
+      ]
+    }
+  },
+  "rxfunc": {
+    "manifests": [
+      "2e05b9eda1534dd995fc169f56d60188c9669aac6b86714ead6ff3d5a6f4639a",
+      "3e054c4ba019fccceb845d02a57f113ac15dde2c066d9cdbd4654a9eacaa625e",
+      "599225a3048391e3ccb73a717ba7328a25a23e926d9f57e7a3ea5be1a50dabc2",
+      "5b85d3db998e4e51d117ce6aeddfcb182eccf526ffdd8057e471c4dc88d81f18",
+      "5d19f7a2051ec4e7f6bb41e6038f60868108474ac63f3b10b8264042d2100716",
+      "6295e6bb2686593d343047348176be164df8f7b12dac9d7df07c06b217a7a09b",
+      "63540aabe0c0276959117327d7b555c9578777d7af92a13321bb257ebaf496e3",
+      "7929cdaaed7f899c65240b40fb19a4f1cfe19122a254777f81894c605628d450",
+      "89272aaf483ff928a138b41050516b09d1f86b6afbf110fc3540d5af7a95de15",
+      "ae6ba72f94efe8ebbec5edc851270ac218e261d25e856eb7c2552ff13cdfa2e3",
+      "b1e019bafeb89f260b7e5002fac2ce859c21b1ffc2be9248bbefc136a191d820",
+      "c8ac8fe502b5f601ac5d400279be288e3397dc7ec86efb91692dab35899b6f10",
+      "cb8a8e08b2491529e50b7d5915a4e4ed30a055630468e70b2f96d98686daf314",
+      "e6c26b0d5e44339af3dd430e69e1c2a771de4acc259f3afb33ec7ba49eb087ea",
+      "f70fc45f87988c68e984518a94e326e077bd6ee191578536bcf8679d10571a89"
+    ],
+    "n": 15,
+    "statistics": {
+      "after_counter_rtt_ms": [
+        637.39294,
+        654.362257,
+        1104.776973
+      ],
+      "app_ms": [
+        32003.4779,
+        32024.607858,
+        37326.420796
+      ],
+      "before_counter_rtt_ms": [
+        641.3451,
+        945.836323,
+        1847.13124
+      ],
+      "counter_uptime_ms": [
+        32920.0,
+        33120.0,
+        38680.0
+      ],
+      "dashboard_starts_32s": [
+        11,
+        11,
+        11
+      ],
+      "health_overlap_ms": [
+        3674.712625,
+        5425.249228,
+        11324.690059
+      ],
+      "health_overlaps": [
+        8,
+        8,
+        9
+      ],
+      "irq_overlap_ms": [
+        507.093403,
+        810.778821,
+        1865.965254
+      ],
+      "irq_overlaps": [
+        32,
+        32,
+        37
+      ],
+      "one_or_both_inflight_ms": [
+        4241.584885,
+        5963.857263,
+        12149.406332
+      ]
+    }
+  },
+  "short": {
+    "inventory": "a4abe92a3c8d4c29250b78ba795a611c8ea5b70190ca126b612ccc9f2da9e4e1",
+    "n": 36,
+    "statistics": {
+      "measure_ms": [
+        6.2804,
+        76.47664,
+        206.939185
+      ],
+      "writer_ms": [
+        0.0,
+        41.525785,
+        209.178655
+      ]
+    }
+  },
+  "sources": [
+    "0f5fab82c4502ac2529e743dc2b18430786abb387536f25176262c7afb7b74b2",
+    "4aadd34928b0ee1d7f6d8dbf410e8a4de4c6655f7e08cf2964040f69e743f805",
+    "62f021c7a2b8d36aa2c6e932f596ebc1937ca3afa1bd4209a97558089ba3315e",
+    "68b14b0c88b0d11591f5a2fa80c29bd01ae26dc36c7186854934d722cfa7c894",
+    "88d3cff886ca049d6ec1f130ccb40322c8ab58eecd2c13db87534ddf7d8c710f",
+    "922d8c1f17d1462c26b8414a75e85be2378b970e44f39adcf6d0636c16dfe331",
+    "95f649e79475b18dbcc14f30abaedbb1384c1afb4843efddf4fafe472090bc1c",
+    "96ffa7fafe7ec6e9cc6017c440f0a8766818e92308ffbab70e83b7edf8b20a54",
+    "971bb94d2d8b577cd67d16a646252ce52abe50e4247dc490bb283b299087bc15",
+    "9854d73e1fdc7c861c0e06cf13965ca0c728b5abb65c224449c4129b3e427bf5",
+    "9cc02c5bc0c6ea14bcc00c8c8e5138145b23cef09dea207d0185e67078460996",
+    "ab9a7d881b772e03a57c8c37ecb14e7fdacafefd2cc2100d603e340f58f7db33",
+    "cd1ca4ce5081f04a42d7e972a768917f395fc4642ba79296f6db68f6bea315f3",
+    "d30bb8c87ebd3de1db631b324f1d38d8d15e4583e0f8713354dea6f54a1a892e",
+    "dfe9a57f7c41bae99d41eec78d85804b5d61c2a0fcdaf3ea0815933adf1f08f9",
+    "e025f090743207677bef43f0339d952536dbdf5d9feca491ae3018e731f16eb5",
+    "fe594ccc46879209b06fd6f11fd0f3a85cef76074290def7df837444d3b22a71",
+    "feda817f4abbb2ed487090f09c3af9a523b8adb6337f7316979cf423c68eb4b5"
+  ]
+}

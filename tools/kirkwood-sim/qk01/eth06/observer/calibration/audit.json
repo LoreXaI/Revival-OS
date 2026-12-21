@@ -1,0 +1,550 @@
+{
+  "bus_physical": {
+    "cpu": "single core",
+    "kernel": "6.12.119",
+    "kernel_config_sha256": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+    "kernel_notes_sha256": "9ce679ae4df0c0a17b2d8946589cc843e12a625c8c52ed77a16dbae2bb9fd7b7",
+    "machine": "TS-419P+",
+    "memory_KiB": 514616,
+    "p1_installed_prefix": "52406872483181f1",
+    "profile": "H3 r5 S1",
+    "storage": "RAID1 7042, no check"
+  },
+  "bus_synthetic": {
+    "128": {
+      "busy_pct": 52.491952096752264,
+      "bytes_get": 31915842,
+      "wait_delta": {
+        "max_ns": 628299,
+        "min_ns": -883611,
+        "n": 453,
+        "negative": 127,
+        "p95_ns": 198307,
+        "p99_ns": 450200,
+        "positive": 93,
+        "sum_ns": -6943513
+      }
+    },
+    "256": {
+      "busy_pct": 31.36692249184627,
+      "bytes_get": 38142799,
+      "wait_delta": {
+        "max_ns": 0,
+        "min_ns": 0,
+        "n": 453,
+        "negative": 0,
+        "p95_ns": 0,
+        "p99_ns": 0,
+        "positive": 0,
+        "sum_ns": 0
+      }
+    },
+    "512": {
+      "busy_pct": 17.44911967064343,
+      "bytes_get": 42436156,
+      "wait_delta": {
+        "max_ns": 746596,
+        "min_ns": -899715,
+        "n": 453,
+        "negative": 116,
+        "p95_ns": 206795,
+        "p99_ns": 397731,
+        "positive": 107,
+        "sum_ns": -3677445
+      }
+    }
+  },
+  "completed_sessions": {
+    "mac": [
+      {
+        "dashboard_per_window": [
+          20,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "irq_samples": 441
+      },
+      {
+        "dashboard_per_window": [
+          20,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "irq_samples": 437
+      },
+      {
+        "dashboard_per_window": [
+          20,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "irq_samples": 443
+      }
+    ],
+    "observer": [
+      {
+        "dashboard_per_window": [
+          20,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "irq_samples": 434
+      },
+      {
+        "dashboard_per_window": [
+          20,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "irq_samples": 436
+      }
+    ],
+    "tcp": [
+      {
+        "dashboard_per_window": [
+          20,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "irq_samples": 444
+      },
+      {
+        "dashboard_per_window": [
+          20,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "irq_samples": 441
+      },
+      {
+        "dashboard_per_window": [
+          20,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "irq_samples": 445
+      },
+      {
+        "dashboard_per_window": [
+          20,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "irq_samples": 444
+      },
+      {
+        "dashboard_per_window": [
+          20,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "irq_samples": 442
+      },
+      {
+        "dashboard_per_window": [
+          20,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "irq_samples": 441
+      },
+      {
+        "dashboard_per_window": [
+          20,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "irq_samples": 443
+      }
+    ]
+  },
+  "conditional_on_frame_rate": [
+    "irq_eth_per_s",
+    "poll_per_s",
+    "softirq_fraction"
+  ],
+  "measured_cpu_ns_per_8MiB": {
+    "gnutls-mixed": 1144782020,
+    "gnutls-solo": 1064351600
+  },
+  "mixed_minus_solo_pct": 7.556752862493932,
+  "opposite_irq": 8,
+  "outcomes": {
+    "guard_stop": 4,
+    "success": 95
+  },
+  "profiles": {
+    "high": {
+      "bridge": 1000,
+      "collect": 950,
+      "deferred": 5000,
+      "irq_entry": 3600,
+      "mac_irq": 4000,
+      "orion": 2000,
+      "poll_base": 6900,
+      "read_mmio": 900,
+      "rearm": 780,
+      "refill_attempt": 900,
+      "refill_publish": 680,
+      "retire": 1600,
+      "rx_frame": 1800,
+      "sata_isr": 4100,
+      "software": 1064351600,
+      "tx_desc": 700,
+      "tx_lock": 1100,
+      "write_mmio": 450
+    },
+    "low": {
+      "bridge": 1000,
+      "collect": 100,
+      "deferred": 470,
+      "irq_entry": 450,
+      "mac_irq": 550,
+      "orion": 2000,
+      "poll_base": 350,
+      "read_mmio": 120,
+      "rearm": 75,
+      "refill_attempt": 110,
+      "refill_publish": 60,
+      "retire": 200,
+      "rx_frame": 320,
+      "sata_isr": 390,
+      "software": 1064351600,
+      "tx_desc": 110,
+      "tx_lock": 90,
+      "write_mmio": 80
+    },
+    "mid": {
+      "bridge": 1000,
+      "collect": 370,
+      "deferred": 1600,
+      "irq_entry": 1200,
+      "mac_irq": 1700,
+      "orion": 2000,
+      "poll_base": 1300,
+      "read_mmio": 310,
+      "rearm": 220,
+      "refill_attempt": 210,
+      "refill_publish": 180,
+      "retire": 600,
+      "rx_frame": 870,
+      "sata_isr": 1250,
+      "software": 1064351600,
+      "tx_desc": 340,
+      "tx_lock": 280,
+      "write_mmio": 175
+    },
+    "zero": {
+      "bridge": 0,
+      "collect": 0,
+      "deferred": 0,
+      "irq_entry": 0,
+      "mac_irq": 0,
+      "orion": 0,
+      "poll_base": 0,
+      "read_mmio": 0,
+      "rearm": 0,
+      "refill_attempt": 0,
+      "refill_publish": 0,
+      "retire": 0,
+      "rx_frame": 0,
+      "sata_isr": 0,
+      "software": 0,
+      "tx_desc": 0,
+      "tx_lock": 0,
+      "write_mmio": 0
+    }
+  },
+  "sha256": {
+    "adapters/k5_ethernet/additions.jsonl": "0e6169712df2e8c0004db0755127706e83f4f55e9bf4b7eab34955def9969aad",
+    "adapters/k5_ethernet/plan.json": "a45501de60c3ff24bf79e73db932f48f780aa51980fef82a72a0f4727b70f84e",
+    "adapters/k5_ethernet/sources.json": "558be0e749ead33ab4a7b2cd693c878677f4e9b0bfb758319cd365cf8a54f820",
+    "adapters/k5_ethernet/validate.py": "9e93f822ac68ac41071239455577bae756c9114711d78643aee7dd81a1a5e409",
+    "adapters/k5_ethernet/validation.tsv": "cd1ab0e3c4839e30400e9fc6104d5418d74de7ff613b99a64d1c4322c1bfbac6",
+    "adapters/physical/calibrate.py": "45242947bd7d989424ba9fd3d4fd6f9d30f3fb6b933e0b2b80b92b593d37f82b",
+    "adapters/physical/observations.jsonl": "d3bf674da297861461ea4191ebe6207380a4e788d20697fc4a94ce5e4069cf48",
+    "adapters/physical/sources.json": "4321a10213ba85226b470da988faa0845543ecb5f84c541b4205e00405a7b382",
+    "adapters/physical/split.json": "5ba80c29ac5eeb7e3deada4e7ea7a082525ed077b76f2778f4812932e79d12c0",
+    "adapters/sim05.py": "5d021c29a1e6a0cc2690a65f206512ade6d7289d1163c1a197332fef0849e8a7",
+    "bus-v1/manifest.json": "4604916fd194578959791f62d1b37eb6eb32f2c835446680284e4b6c8f6a34fc",
+    "core/lab.py": "d06cad41bf6934e6cec64ee1cd0c52b79d6070876357816c7616429f40a62bc8",
+    "devices/services.py": "5448913535c22812639831b4ead507b70bcb1e44d9ad1c1e4eeff1ba9b611fb3",
+    "k6/sim06/application.py": "81983b94f10352da80077621048c291ba6c569ff6d90df7af6f5251ec8f3b278",
+    "profiles/costs.json": "1dd4a77a0fe3a12afa0e263f1f1e03d9096efed6abbe622da8593e8d64e9215c",
+    "profiles/sim05.py": "c7be0f2317078fed39bd91549c84be18ae32a070667a65e1c2890e2956758ca3",
+    "qk01/ram/sensitivity.py": "35905a6e31042228d8b954589b4b439e243d07d3e94db6240a13cf9c48d516e8",
+    "qk01/ram/study.py": "a48eca6af64bdd2e02699f90614b25fc51694947c744132b3ab20d42eff538da",
+    "qk01/ram/sustain.py": "1f03d714d69c2bc12cb97a235f51562fd0f327801b55c1b18beeeb5beabf7c0a",
+    "qk01/shared.py": "a2083796a30f50590270b108577bc57355ac80cfbaeb566b343af0e47bb26a9f"
+  },
+  "split_phase4": {
+    "test/daily": 1,
+    "test/md": 15,
+    "train/mac": 18,
+    "train/observer": 14,
+    "train/samba": 2,
+    "validation/tcp": 26
+  },
+  "sustained_logical_MiB_s": {
+    "copy": 466.11272840747006,
+    "read": 561.8198715074062,
+    "write": 529.2516700280609
+  },
+  "synthetic_NFS_ns_per_byte": 6,
+  "train_mac": [
+    {
+      "coefficients": {
+        "dashboard_p95_ns": 1792542981.0,
+        "dashboard_p99_ns": 1988863488.0,
+        "irq_eth_per_s": 0.10120087645050602,
+        "nfs_Bps": 8283738.736495859,
+        "poll_per_s": 0.1175912893673081,
+        "smb_Bps": 2516578.6612868547,
+        "smb_pause_ns": 8500083000.0,
+        "softirq_fraction": 7.499071061017217e-06,
+        "throughput_Bps": 10800317.593152829
+      },
+      "cold": 3,
+      "kernel": "828761e3bd77124ebf2bea3955eaf5d7d05024d633827500fb05ab7b602c5a72",
+      "load": "SMB-encrypted+NFS-8",
+      "series": "c1"
+    },
+    {
+      "coefficients": {
+        "dashboard_p95_ns": 1898140606.0,
+        "dashboard_p99_ns": 1978222955.0,
+        "irq_eth_per_s": 0.08925726712966277,
+        "nfs_Bps": 8336168.379375571,
+        "poll_per_s": 0.10939849287606501,
+        "smb_Bps": 2516579.0729985796,
+        "smb_pause_ns": 8500001000.0,
+        "softirq_fraction": 6.846495310374454e-06,
+        "throughput_Bps": 10765366.034493923
+      },
+      "cold": 3,
+      "kernel": "2df1393de4a8df2577603eecf9d02db97e45f8dbcae77aec8c599623cce6ed9b",
+      "load": "SMB-encrypted+NFS-8",
+      "series": "c2"
+    },
+    {
+      "coefficients": {
+        "dashboard_p95_ns": 1758935888.0,
+        "dashboard_p99_ns": 2030773594.0,
+        "irq_eth_per_s": 0.08694691137013223,
+        "nfs_Bps": 8336167.392096762,
+        "poll_per_s": 0.10720585467485458,
+        "smb_Bps": 2376768.814885317,
+        "smb_pause_ns": 8899984000.0,
+        "softirq_fraction": 7.02508458552001e-06,
+        "throughput_Bps": 10695459.666983925
+      },
+      "cold": 3,
+      "kernel": "895de219240efd194aef1c1b337c2683ca135e7475121a0d4496639b694ff464",
+      "load": "SMB-encrypted+NFS-8",
+      "series": "r4"
+    },
+    {
+      "coefficients": {
+        "dashboard_p95_ns": 2515278079.0,
+        "dashboard_p99_ns": 2599559317.0,
+        "irq_eth_per_s": 0.09972294527051936,
+        "nfs_Bps": 24187125.13094026,
+        "poll_per_s": 0.11694524603680247,
+        "smb_Bps": 1118479.774841168,
+        "smb_pause_ns": 13699997000.0,
+        "softirq_fraction": 7.44448980186905e-06,
+        "throughput_Bps": 25305604.905781426
+      },
+      "cold": 3,
+      "kernel": "828761e3bd77124ebf2bea3955eaf5d7d05024d633827500fb05ab7b602c5a72",
+      "load": "SMB-encrypted+NFS-free",
+      "series": "c1"
+    },
+    {
+      "coefficients": {
+        "dashboard_p95_ns": 2315096934.0,
+        "dashboard_p99_ns": 2548534475.0,
+        "irq_eth_per_s": 0.0721701763250688,
+        "nfs_Bps": 24938603.24626897,
+        "poll_per_s": 0.09777210095986806,
+        "smb_Bps": 1118479.700033604,
+        "smb_pause_ns": 13499999000.0,
+        "softirq_fraction": 7.66551850202161e-06,
+        "throughput_Bps": 26057082.999430295
+      },
+      "cold": 3,
+      "kernel": "2df1393de4a8df2577603eecf9d02db97e45f8dbcae77aec8c599623cce6ed9b",
+      "load": "SMB-encrypted+NFS-free",
+      "series": "c2"
+    },
+    {
+      "coefficients": {
+        "dashboard_p95_ns": 2274610650.0,
+        "dashboard_p99_ns": 2416619990.5,
+        "irq_eth_per_s": 0.0816055864916682,
+        "nfs_Bps": 24903643.918224223,
+        "poll_per_s": 0.10265555220581382,
+        "smb_Bps": 1118479.446195007,
+        "smb_pause_ns": 13700035500.0,
+        "softirq_fraction": 7.478926142599079e-06,
+        "throughput_Bps": 26022123.36441923
+      },
+      "cold": 2,
+      "kernel": "895de219240efd194aef1c1b337c2683ca135e7475121a0d4496639b694ff464",
+      "load": "SMB-encrypted+NFS-free",
+      "series": "r4"
+    }
+  ],
+  "validation_irq": [
+    {
+      "load": "SMB-encrypted+NFS-8",
+      "mae": 104.53521381930348,
+      "mape_pct": 14.121113348100758,
+      "measured_max": 747.3291531073895,
+      "measured_median": 737.5399361022364,
+      "measured_min": 735.15625,
+      "metric": "irq_eth_per_s",
+      "n": 3,
+      "n_relative": 3,
+      "observed_ties": 0,
+      "opposite": 1,
+      "pairs_vs_first": 3,
+      "predicted_median": 635.156819092948,
+      "predicted_ties": 0,
+      "rx_usec": 125,
+      "series": "5",
+      "tx_usec": 0
+    },
+    {
+      "load": "SMB-encrypted+NFS-8",
+      "mae": 110.54362444760329,
+      "mape_pct": 21.14813085492284,
+      "measured_max": 525.1615992338999,
+      "measured_median": 522.726646161021,
+      "measured_min": 520.2916930881421,
+      "metric": "irq_eth_per_s",
+      "n": 2,
+      "n_relative": 2,
+      "observed_ties": 0,
+      "opposite": 0,
+      "pairs_vs_first": 2,
+      "predicted_median": 633.2702706086243,
+      "predicted_ties": 0,
+      "rx_usec": 500,
+      "series": "6",
+      "tx_usec": 0
+    },
+    {
+      "load": "SMB-encrypted+NFS-8",
+      "mae": 57.46513940060163,
+      "mape_pct": 7.891763740139694,
+      "measured_max": 756.757621829239,
+      "measured_median": 674.981987030662,
+      "measured_min": 643.7661828167909,
+      "metric": "irq_eth_per_s",
+      "n": 3,
+      "n_relative": 3,
+      "observed_ties": 0,
+      "opposite": 2,
+      "pairs_vs_first": 3,
+      "predicted_median": 639.4425757263006,
+      "predicted_ties": 0,
+      "rx_usec": 250,
+      "series": "7",
+      "tx_usec": 0
+    },
+    {
+      "load": "SMB-encrypted+NFS-free",
+      "mae": 539.3621624978263,
+      "mape_pct": 30.18095758937827,
+      "measured_max": 1922.5110970196577,
+      "measured_median": 1708.6717191862783,
+      "measured_min": 1707.1779432736491,
+      "metric": "irq_eth_per_s",
+      "n": 3,
+      "n_relative": 3,
+      "observed_ties": 0,
+      "opposite": 1,
+      "pairs_vs_first": 3,
+      "predicted_median": 1253.344072442215,
+      "predicted_ties": 0,
+      "rx_usec": 125,
+      "series": "5",
+      "tx_usec": 0
+    },
+    {
+      "load": "SMB-encrypted+NFS-free",
+      "mae": 18.099111493789906,
+      "mape_pct": 1.4778729124925352,
+      "measured_max": 1260.249132765689,
+      "measured_median": 1228.0735411670664,
+      "measured_min": 1192.7223505056136,
+      "metric": "irq_eth_per_s",
+      "n": 3,
+      "n_relative": 3,
+      "observed_ties": 0,
+      "opposite": 2,
+      "pairs_vs_first": 3,
+      "predicted_median": 1237.8748638453064,
+      "predicted_ties": 0,
+      "rx_usec": 500,
+      "series": "6",
+      "tx_usec": 0
+    },
+    {
+      "load": "SMB-encrypted+NFS-free",
+      "mae": 366.3494779915211,
+      "mape_pct": 22.6096442319887,
+      "measured_max": 1717.9024662782344,
+      "measured_median": 1587.8323353293413,
+      "measured_min": 1532.2357432593653,
+      "metric": "irq_eth_per_s",
+      "n": 3,
+      "n_relative": 3,
+      "observed_ties": 0,
+      "opposite": 2,
+      "pairs_vs_first": 3,
+      "predicted_median": 1247.2642902510916,
+      "predicted_ties": 0,
+      "rx_usec": 250,
+      "series": "7",
+      "tx_usec": 0
+    }
+  ]
+}
