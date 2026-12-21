@@ -1,6 +1,6 @@
 # Concessioni Samba nella pagina Utenti e gruppi
 
-**Ramo sperimentale `experimental/accounts-1.91`**, basato su [1.91 r5](https://github.com/LoreXaI/Revival-OS/commit/8caabe228351774008f58f93c66f67821f08e9f4). La colonna **Concessione Samba** indica il diritto calcolato sulla condivisione principale, tenendo conto della scrivibilità del volume. La regola individuale salvata resta disponibile per l'editor. Il pannello non concede nuovi diritti. La modifica non è distribuita con la stabile.
+**Integrato in `candidate/1.91`**, a partire da [1.91 r5](https://github.com/LoreXaI/Revival-OS/commit/8caabe228351774008f58f93c66f67821f08e9f4). La colonna **Concessione Samba** indica il diritto calcolato sulla condivisione principale, tenendo conto della scrivibilità del volume. La regola individuale salvata resta disponibile per l'editor. Il pannello non concede nuovi diritti. La modifica non è distribuita con la stabile.
 
 [Procedura di controllo](../flows/share-folder.md) · [Servizi e identità](../domains/services.md) · [Indice dei collaudi](index.md)
 
@@ -47,6 +47,14 @@ Il TS-419P+ ha ricevuto la sola correzione della dashboard tramite aggiornamento
 2. Nel guest usare account e dati esclusivamente sintetici. Confrontare la risposta con le regole generate, il contenuto visto dal client SMB e le radici disponibili in Esplora file. In Firefox verificare il riepilogo, gli stati ignoti e il rinvio alle altre pubblicazioni. Verificare anche la combinazione con la vecchia API durante un aggiornamento. Conservare separatamente il risultato delle prove sul codice e quello sull'immagine destinata alla distribuzione.
 3. Prima della promozione ripetere sull'immagine completa la pubblicazione degli account, il riavvio, la disattivazione e riattivazione del servizio, il passaggio fra volume scrivibile e in sola lettura, la gestione delle sessioni e il ritorno alla versione precedente. Un'operazione contraria alle regole del percorso usato, un dato inattendibile presentato come diritto certo o una divergenza non spiegata delle liste bloccano la promozione.
 4. Per il ritorno rimuovere insieme la modifica al gestore e quella agli asset, ricostruire la revisione precedente e usare il percorso di aggiornamento già qualificato. Verificare di nuovo le liste, lo stato degli account e le aperture attese. La modifica non richiede una migrazione degli archivi, delle proprietà dei dati o degli export. La versione precedente conserva il limite del vecchio riepilogo.
+
+## Perimetro dell'integrazione
+
+La candidata integra il riepilogo e i controlli sulla pubblicazione concorrente degli account. Non cambia l'identità di servizio delle condivisioni ordinarie. L'immagine qualificata contiene soltanto i quattro file indicati sopra. La versione stabile e gli aggiornamenti pubblici rimangono invariati.
+
+Il ramo [experimental/accounts-1.91](https://github.com/LoreXaI/Revival-OS/tree/experimental/accounts-1.91) resta aperto per le aree private sul medesimo RAID. La configurazione H3 non abilita ACL POSIX ext4 né dispositivi loop. Le verifiche su RAID sintetico usano UID e gruppi Linux, setgid e metadati ext4. L'export NFS dell'intero volume può mostrare il nome della directory protetta. La prova in guest ha confermato il rifiuto dell'elenco interno e della lettura del file, insieme alla lettura riuscita di un file di controllo ordinario.
+
+Prima di integrare le aree private occorre verificare la revoca sulle sessioni, il comportamento attraverso le altre pubblicazioni e i servizi, le modifiche della policy ordinaria dopo un ritorno alla versione precedente e il recupero da una creazione interrotta. Il ramo potrà essere rimosso quando tutte le modifiche utili saranno confluite nella candidata o archiviate con un esito documentato.
 
 ## TODO architetturale distinta
 

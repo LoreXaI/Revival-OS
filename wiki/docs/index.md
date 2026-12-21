@@ -1,6 +1,6 @@
 # Revival OS
 
-**Esperimento 1.91 · Concessioni Samba per account.** Questo ramo verifica il riepilogo della condivisione principale nella pagina Utenti e gruppi. [Risultati, procedura e limiti](testing/accounts.md).
+**Candidata 1.91 · Concessioni Samba per account.** La pagina Utenti e gruppi distingue la concessione della condivisione principale dalla regola individuale salvata. La correzione è stata verificata sul TS-419P+. [Risultati, procedura e limiti](testing/accounts.md).
 
 **Base candidata 1.91 r5.** Per il profilo di avvio, il ritorno a S0 e la qualifica sul TS-419P+ consulta [Samba S1](testing/samba-s1.md). Per la documentazione consolidata consulta la [wiki ufficiale su main](https://github.com/LoreXaI/Revival-OS/blob/main/wiki/docs/index.md).
 

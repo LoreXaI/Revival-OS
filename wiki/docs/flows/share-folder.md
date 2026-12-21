@@ -10,7 +10,7 @@ La pubblicazione richiede un volume disponibile e una cartella con permessi coer
 
 ## Verificare un account Samba
 
-Nel ramo sperimentale 1.91 la colonna **Concessione Samba** si riferisce solo alla condivisione principale.
+Nella candidata 1.91 la colonna **Concessione Samba** si riferisce solo alla condivisione principale.
 
 1. In **Utenti e gruppi** aggiorna lo stato e verifica il nome della condivisione accanto al permesso. Durante il salvataggio attendi il recupero automatico. Se resta «Permesso temporaneamente non disponibile» usa **Rileggi** appena la pubblicazione è terminata. Uno stato indisponibile non certifica una revoca.
 2. In **Utenti Samba** verifica se la principale usa regole individuali o di gruppo. In **Permessi per cartella** verifica le appartenenze e le altre condivisioni che raggiungono il percorso, comprese le cartelle superiori. Controlla separatamente gli export NFS per computer e le concessioni SFTP.
