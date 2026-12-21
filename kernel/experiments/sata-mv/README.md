@@ -1,6 +1,6 @@
 # SATA Marvell · laboratorio TS-419P+ r4 LCD Lab
 
-Due patch **indipendenti**, ciascuna rispetto a Linux 6.12.119 con la [serie r4](../../patches/6.12/series) applicata. Nessun inserimento automatico nella build. Il primo confronto fisico proposto è **solo SATA-01** rispetto alla r4 originale. [Piano e criteri di adozione](../../../docs/evidence/v1.91-rc1/sata-mv/phase2.md)
+Patch **indipendenti**, ciascuna rispetto a Linux 6.12.119 con la [serie r4](../../patches/6.12/series) applicata. Nessun inserimento automatico nella build. Il piano r4 originale usa SATA-01 (ora 01A). Per la r5 H3 seguire il confronto seguente. [Piano e criteri di adozione](../../../docs/evidence/v1.91-rc1/sata-mv/phase2.md)
 
 ## SATA-01 · isolare il conflitto con GE1
 
@@ -41,3 +41,16 @@ make -C "$SRC" O="$KOBJ" ARCH=arm CROSS_COMPILE="$CROSS_COMPILE" marvell/kirkwoo
 [Patch](SATA-00-diagnostics.patch) · [Compilazione Kbuild separata, interfaccia sysfs e ritorno](../../../docs/evidence/v1.91-rc1/sata-mv/driver-review.md) · [Modello, parser e campagne](../../../docs/evidence/v1.91-rc1/sata-mv/performance/README.md)
 
 La sonda riguarda il modulo. Il DTB resta quello della r4. Nessuna regolazione delle soglie a caldo. L’opzione `diag` parte spenta. Per togliere la sonda dal banco tornare alla root con il modulo originale. Il profilo con tracciamento globale degli IRQ è una terza compilazione isolata.
+
+## 01A e 01B sulla r5 H3
+
+[Scelta e piano di verifica](../../../docs/evidence/v1.91-rc1/sata-mv/ts419-r5.md). Applicare al massimo una fra [01A](SATA-01-ts419-6282.patch) e [01B](SATA-01B-ts419-6282.patch), entrambe alternative al DTS stock. La patch Debian serve solo come controllo. Il confronto richiede gli stessi strumenti elencati sopra, H3 originale e il file Debian [4.19.20-1](https://sources.debian.org/data/main/l/linux/4.19.20-1/debian/patches/bugfix/arm/arm-dts-kirkwood-fix-sata-pinmux-ing-for-ts419.patch). Il test ne verifica l’impronta e tiene conto dello spostamento dei DTS sotto marvell. Non scrive immagini avviabili.
+
+```sh
+lab=kernel/experiments/sata-mv
+python3 -B "$lab/check_dt.py" "$SRC" "$H3/.config" --zimage "$H3/zImage" --reference "$H3/pair/revival-direct.uImage"
+python3 -B "$lab/compare_855017.py" "$SRC" "$H3/.config" "$DEBIAN_PATCH" "$H3/zImage"
+python3 -B "$lab/profile_6282.py"
+```
+
+La tabella riporta i dispositivi che ottengono i pin in ciascun ordine. Una cella SATA vuota corrisponde a nessuna richiesta ausiliaria. Il confronto normalizza i MAC. La prova privata aggiuntiva verifica l’intero modello NOR senza produrre un kit per il banco.

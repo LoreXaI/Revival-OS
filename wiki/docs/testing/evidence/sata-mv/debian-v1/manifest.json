@@ -1,0 +1,27 @@
+{
+  "topic": "sata-mv",
+  "version": "debian-v1",
+  "attachments": {
+    "compare.tsv": "505d7ecb1d138b59f5b5965bc1ca737338d71a23f21ad54270a34933840b8a65",
+    "profile.json": "d5f3a645fc02fa624d96271486daed5fe1dc5ba0267b6157c4e3171b44ca12e6",
+    "six-ports.json": "87673a2f4e0b6b5eeea2754457cef1c1d24120245fbff6b7060b4faadfed6173"
+  },
+  "fit_allowed": false,
+  "scope": "TS419-6282. LCD sinteticamente personalizzato, ordine di acquisizione GE1/SATA, profilo statico e contesa simulata.",
+  "limits": "Nessuna telemetria MMIO o misura fisica di cablaggio, prestazioni o LED.",
+  "sources": [
+    {
+      "commit": "65f708d92c94a71e848145004f821b0a3882c0e0",
+      "path": "kernel/experiments/sata-mv/compare_855017.py"
+    },
+    {
+      "commit": "b1fb19ca49f9b534196fe9856d0a5f32760ea96a",
+      "path": "tools/kirkwood-sim/qk01/six_ports.py"
+    },
+    {
+      "debian": "linux 4.19.20-1 #855017",
+      "sha256": "07e72f1e7747ee2275c618063377df2f20f9afa00c9ff859bead98254ff1b7fb"
+    }
+  ],
+  "reproduce": "Dalla guida SATA-01 eseguire compare_855017.py e profile_6282.py, poi six_ports.py nel ramo del simulatore. Materiale originale della macchina in archivio privato."
+}
