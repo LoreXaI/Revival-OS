@@ -1,0 +1,49 @@
+drivers/net/ethernet/marvell/mv643xx_eth.c: OK
+drivers/clocksource/timer-orion.c: OK
+drivers/irqchip/irq-orion.c: OK
+include/linux/netdevice.h: OK
+include/net/tso.h: OK
+kernel/irq/chip.c: OK
+kernel/irq/generic-chip.c: OK
+kernel/irq/handle.c: OK
+net/core/dev.c: OK
+net/core/tso.c: OK
+net/core/sock.c: OK
+net/core/rtnetlink.c: OK
+net/ethtool/ioctl.c: OK
+net/ethtool/common.c: OK
+include/linux/netdev_features.h: OK
+include/linux/dma-mapping.h: OK
+patching file v3.c (read from H3.c)
+patching file H3.c.plus (read from H3.c)
+patching file H3.c.restored (read from H3.c.plus)
+patching file v3.c.plus (read from v3.c)
+patching file v3.c.restored (read from v3.c.plus)
+1898d6741ad3be5a6d1d08d7750cec2e9ea6f0c15a7a70fe94de29a90bcb86dd  H3.c
+335af34b66cb6d292f717a2ed433354f9f4606fdb3e757fb95df3ae73cedbbfe  v3.c
+a894b9a0af02c577bdecca4cf29d3d36c6cd40d5f2bb5ce04a9945c308014d6a  T0.c
+napi_complete_done: 9675675c2f1eab23b2f144551196693c0c49834a30c4610fccc30f10dff953a4
+T0 compiled False [(1750, '8297f2c899398137a8818b2e2635455509b9ff708f96e8604d5d391e8e581950'), (2688, 'c4fbb1885d06e96b897b46695e152a1c906b0df2e96ca615fcd7b04d02e5c351')]
+T0 compiled runtime-off [(1750, '8297f2c899398137a8818b2e2635455509b9ff708f96e8604d5d391e8e581950'), (2688, 'c4fbb1885d06e96b897b46695e152a1c906b0df2e96ca615fcd7b04d02e5c351')]
+2688 trials, 30762 callbacks
+T0 compiled True [(1750, '8297f2c899398137a8818b2e2635455509b9ff708f96e8604d5d391e8e581950'), (2688, 'c4fbb1885d06e96b897b46695e152a1c906b0df2e96ca615fcd7b04d02e5c351')]
+0 0 1 0 0 1 0 0 1 0 1 2163736576 511 0
+reclaim 1 0 1
+1 0 2 0 0 1 0 0 6 5 1 2153775104 511 0
+reclaim 6 0 2
+2 0 1 1 1 0 0 0 0 1 0 0 511 1
+3 0 2 1 1 0 0 0 0 3 0 0 511 1
+4 0 1 0 0 1 1 0 1 0 1 2163736576 511 0
+reclaim 1 0 1
+5 1 0 0 0 0 1 0 0 511 0 0 511 0
+6 0 2 0 0 1 0 0 2 1 1 2153775104 511 0
+reclaim 2 1 1
+7 0 2 0 0 1 0 0 2 1 1 2153775104 511 0
+8 0 2 0 0 1 0 0 2 1 1 2153775104 511 0
+9 0 1 0 0 1 0 1 295 0 1 2163736576 511 0
+10 0 0 0 1 0 0 0 511 511 0 0 511 1
+11 0 3 0 0 1 0 0 7 6 1 2153775104 511 0
+reclaim 7 0 3
+TX 17 bf16b8b7139a671e40e626e1abe969eafb40ad02cb26eb7ec99f7e2ca47f12d2
+decoder PASS 3 banks, 17 cause indices, 19 malformed or inconsistent captures rejected
+472b026c972f40a73f685e9c1347a7530b7163e703cca9be13367b3c8cc3fda6  mock.txt

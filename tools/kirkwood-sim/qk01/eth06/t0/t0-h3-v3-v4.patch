@@ -1,0 +1,202 @@
+--- a/drivers/net/ethernet/marvell/mv643xx_eth.c
++++ b/drivers/net/ethernet/marvell/mv643xx_eth.c
+@@ -521,6 +521,10 @@
+ 	u64 unmap_single, unmap_page, unmap_rx, coherent_reclaim;
+ 	u64 linear_ok, wake_locks, reclaim_locks, forced;
+ 	u64 fill[8], drain[8];
++	u64 ie_head, ie_frag, ie_tso;
++	u64 ie_normal, ie_forced, ie_missing_skb;
++	u64 reclaim_owned, reclaim_empty;
++	u32 irq_cause[17], poll_cause[17];
+ };
+ 
+ struct t0_bank {
+@@ -533,7 +537,7 @@
+ 
+ /* Both Kirkwood ports have local port_num=0. One collector and namespace.
+  * UP PREEMPT_NONE, softirq NAPI, fixed links, no threaded NAPI or netpoll.
+- * No 64-bit counters from hard IRQ. Its sole writer increments t0_irqs.
++ * No 64-bit counters from hard IRQ. Hard IRQ writes only t0_irqs and irq_cause.
+  * Control masks BH while changing the filter. Readers export only frozen
+  * banks after the last callback. No lock or allocation in the packet path.
+  */
+@@ -593,6 +597,23 @@
+ 	}
+ }
+ 
++/* Each collection counts once. MAIN and EXT are read in sequence,
++ * not atomically. Bits: TX_END=1, TX=2, RX=4, LINK/PHY=8.
++ * Index 0: empty masked MAIN. Index 16: EXT summary alone,
++ * without any enabled detail. The source is not inferred from sampling.
++ */
++static inline void t0_count_cause(struct net_device *dev, bool from_irq,
++				  unsigned int index)
++{
++	struct t0_bank *b = t0_match(dev);
++	u32 *bin;
++
++	if (!b)
++		return;
++	bin = from_irq ? b->total.irq_cause : b->total.poll_cause;
++	WRITE_ONCE(bin[index], READ_ONCE(bin[index]) + 1);
++}
++
+ static struct t0_sample *t0_begin(struct t0_bank *b, int budget)
+ {
+ 	struct t0_sample *s;
+@@ -695,7 +716,7 @@
+ 		return -ENODEV;
+ 	t = &b->total;
+ 	n = scnprintf(buf, PAGE_SIZE,
+-		"t0-h3-v3 %u %d %u %llu %u %llu %u %u %u\n",
++		"t0-h3-v4 %u %d %u %llu %u %llu %u %u %u\n",
+ 		t0_port, b->target, t0_period, b->seen, b->used, b->lost,
+ 		t0_pending, t0_offset, READ_ONCE(t0_irqs[t0_port]) - t0_start[t0_port]);
+ 	n += scnprintf(buf + n, PAGE_SIZE - n,
+@@ -719,8 +740,19 @@
+ 	for (j = 0; j < ARRAY_SIZE(t->drain); j++)
+ 		n += scnprintf(buf + n, PAGE_SIZE - n, " %llu", t->drain[j]);
+ 	n += scnprintf(buf + n, PAGE_SIZE - n, "\n");
+-	/* Four rows at most, each under 600 bytes on a 4 KiB page. */
+-	for (i = t0_offset; i < b->used && i < t0_offset + 4; i++) {
++	n += scnprintf(buf + n, PAGE_SIZE - n,
++		"ie %llu %llu %llu %llu %llu %llu %llu %llu\n",
++		t->ie_head, t->ie_frag, t->ie_tso, t->ie_normal, t->ie_forced,
++		t->ie_missing_skb, t->reclaim_owned, t->reclaim_empty);
++	n += scnprintf(buf + n, PAGE_SIZE - n, "irq");
++	for (j = 0; j < ARRAY_SIZE(t->irq_cause); j++)
++		n += scnprintf(buf + n, PAGE_SIZE - n, " %u", t->irq_cause[j]);
++	n += scnprintf(buf + n, PAGE_SIZE - n, "\nnapi");
++	for (j = 0; j < ARRAY_SIZE(t->poll_cause); j++)
++		n += scnprintf(buf + n, PAGE_SIZE - n, " %u", t->poll_cause[j]);
++	n += scnprintf(buf + n, PAGE_SIZE - n, "\n");
++	/* At most two samples, leaving ample room on a 4 KiB page. */
++	for (i = t0_offset; i < b->used && i < t0_offset + 2; i++) {
+ 		const struct t0_sample *s = &b->slots[i];
+ 
+ 		n += scnprintf(buf + n, PAGE_SIZE - n,
+@@ -1047,8 +1079,10 @@
+ 		/* last descriptor in the TCP packet */
+ 		cmd_sts |= ZERO_PADDING | TX_LAST_DESC;
+ 		/* last descriptor in SKB */
+-		if (is_last)
++		if (is_last) {
+ 			cmd_sts |= TX_ENABLE_INTERRUPT;
++			T0_ADD(dev, ie_tso, 1);
++		}
+ 	}
+ 	desc->cmd_sts = cmd_sts;
+ 	return 0;
+@@ -1206,6 +1240,7 @@
+ 			desc->cmd_sts = BUFFER_OWNED_BY_DMA |
+ 					ZERO_PADDING | TX_LAST_DESC |
+ 					TX_ENABLE_INTERRUPT;
++			T0_ADD(mp->dev, ie_frag, 1);
+ 		} else {
+ 			desc->cmd_sts = BUFFER_OWNED_BY_DMA;
+ 		}
+@@ -1266,6 +1301,7 @@
+ 		length = skb_headlen(skb);
+ 	} else {
+ 		cmd_sts |= ZERO_PADDING | TX_LAST_DESC | TX_ENABLE_INTERRUPT;
++		T0_ADD(dev, ie_head, 1);
+ 		length = skb->len;
+ 	}
+ 
+@@ -1413,8 +1449,10 @@
+ 		cmd_sts = desc->cmd_sts;
+ 
+ 		if (cmd_sts & BUFFER_OWNED_BY_DMA) {
+-			if (!force)
++			if (!force) {
++				T0_ADD(mp->dev, reclaim_owned, 1);
+ 				break;
++			}
+ 			desc->cmd_sts = cmd_sts & ~BUFFER_OWNED_BY_DMA;
+ 		}
+ 
+@@ -1447,6 +1485,19 @@
+ 		if (cmd_sts & TX_ENABLE_INTERRUPT) {
+ 			struct sk_buff *skb = __skb_dequeue(&txq->tx_skb);
+ 
++#ifdef CONFIG_MV643XX_ETH_T0
++			{
++				struct t0_bank *b = t0_match(mp->dev);
++
++				if (b) {
++					if (force)
++						b->total.ie_forced++;
++					else
++						b->total.ie_normal++;
++					b->total.ie_missing_skb += !skb;
++				}
++			}
++#endif
+ 			if (!WARN_ON(!skb))
+ 				dev_consume_skb_any(skb);
+ 		}
+@@ -1464,6 +1515,7 @@
+ 
+ 		if (b) {
+ 			b->total.reclaim_locks++;
++			b->total.reclaim_empty += !reclaimed;
+ 			b->total.forced += force ? reclaimed : 0;
+ 			b->total.drain[t0_bin(txq->tx_desc_count)]++;
+ 		}
+@@ -2517,6 +2569,7 @@
+ 
+ #ifdef CONFIG_MV643XX_ETH_T0
+ static int mv643xx_eth_collect_events(struct mv643xx_eth_private *mp,
++				      bool from_irq,
+ 				      struct t0_sample *s)
+ #else
+ static int mv643xx_eth_collect_events(struct mv643xx_eth_private *mp)
+@@ -2541,8 +2594,12 @@
+ #else
+ 	int_cause = rdlp(mp, INT_CAUSE) & mp->int_mask;
+ #endif
+-	if (int_cause == 0)
++	if (int_cause == 0) {
++#ifdef CONFIG_MV643XX_ETH_T0
++		t0_count_cause(mp->dev, from_irq, 0);
++#endif
+ 		return 0;
++	}
+ 
+ 	int_cause_ext = 0;
+ 	if (int_cause & INT_EXT) {
+@@ -2570,6 +2627,16 @@
+ 			mp->work_link = 1;
+ 		mp->work_tx |= int_cause_ext & INT_EXT_TX;
+ 	}
++#ifdef CONFIG_MV643XX_ETH_T0
++	{
++		unsigned int bits = ((int_cause & INT_TX_END) ? 1U : 0U) |
++			((int_cause_ext & INT_EXT_TX) ? 2U : 0U) |
++			((int_cause & INT_RX) ? 4U : 0U) |
++			((int_cause_ext & INT_EXT_LINK_PHY) ? 8U : 0U);
++
++		t0_count_cause(mp->dev, from_irq, bits ? bits : 16U);
++	}
++#endif
+ 
+ 	return 1;
+ }
+@@ -2581,7 +2648,7 @@
+ 
+ #ifdef CONFIG_MV643XX_ETH_T0
+ 	t0_irq(dev);
+-	if (unlikely(!mv643xx_eth_collect_events(mp, NULL)))
++	if (unlikely(!mv643xx_eth_collect_events(mp, true, NULL)))
+ #else
+ 	if (unlikely(!mv643xx_eth_collect_events(mp)))
+ #endif
+@@ -2720,7 +2787,7 @@
+ 				return budget;
+ 			}
+ #ifdef CONFIG_MV643XX_ETH_T0
+-			if (mv643xx_eth_collect_events(mp, s))
++			if (mv643xx_eth_collect_events(mp, false, s))
+ #else
+ 			if (mv643xx_eth_collect_events(mp))
+ #endif

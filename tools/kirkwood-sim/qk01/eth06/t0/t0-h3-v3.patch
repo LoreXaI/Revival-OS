@@ -1,0 +1,738 @@
+--- a/drivers/net/ethernet/marvell/mv643xx_eth.c
++++ b/drivers/net/ethernet/marvell/mv643xx_eth.c
+@@ -52,6 +52,9 @@
+ #include <linux/of_irq.h>
+ #include <linux/of_net.h>
+ #include <linux/of_mdio.h>
++#ifdef CONFIG_MV643XX_ETH_T0
++#include <linux/timekeeping.h>
++#endif
+ 
+ static char mv643xx_eth_driver_name[] = "mv643xx_eth";
+ static char mv643xx_eth_driver_version[] = "1.4";
+@@ -490,15 +493,275 @@
+ 		udelay(10);
+ }
+ 
++#ifdef CONFIG_MV643XX_ETH_T0
++#if defined(CONFIG_SMP) || defined(CONFIG_NETPOLL) || defined(CONFIG_NET_POLL_CONTROLLER) || defined(CONFIG_MV643XX_ETH_IRQ_DIAG)
++#error "H3 lab only, UP, no netpoll, no separate C0"
++#endif
++
++struct t0_cause {
++	u64 main_ns, ext_ns;
++	u32 raw, masked, ext;
++};
++
++struct t0_sample {
++	u64 id, entry, request, result, write, tail, pair, reads;
++	u32 budget, tx, rx, refill, failed, links, accepted;
++	const char *reason;
++	struct t0_cause cause[2];
++	u32 irq0, irq1, locks, residual;
++	u64 returned;
++};
++
++struct t0_totals {
++	u64 xmit, busy, drop, linear, tso, segments, small, descriptors;
++	u64 map_tso, map_head, map_frag, stops, wakes, peak;
++	u64 polls, zero, repoll, complete, denied, tx, rx, refill, failed;
++	u64 rx_alloc_fail, rx_map_fail, kicked;
++	u64 map_tso_ok, map_head_ok, map_frag_ok, rx_map_ok;
++	u64 unmap_single, unmap_page, unmap_rx, coherent_reclaim;
++	u64 linear_ok, wake_locks, reclaim_locks, forced;
++	u64 fill[8], drain[8];
++};
++
++struct t0_bank {
++	int target;
++	unsigned int skip, used;
++	u64 seen, lost;
++	struct t0_totals total;
++	struct t0_sample slots[256];
++};
++
++/* Both Kirkwood ports have local port_num=0. One collector and namespace.
++ * UP PREEMPT_NONE, softirq NAPI, fixed links, no threaded NAPI or netpoll.
++ * No 64-bit counters from hard IRQ. Its sole writer increments t0_irqs.
++ * Control masks BH while changing the filter. Readers export only frozen
++ * banks after the last callback. No lock or allocation in the packet path.
++ */
++static struct t0_bank t0_banks[2];
++static unsigned int t0_irqs[2], t0_start[2], t0_stride, t0_period;
++static unsigned int t0_offset, t0_port, t0_pending;
++static int t0_ifindex, t0_peer;
++module_param_named(t0_ifindex, t0_ifindex, int, 0600);
++module_param_named(t0_peer, t0_peer, int, 0600);
++module_param_named(t0_port, t0_port, uint, 0600);
++module_param_named(t0_offset, t0_offset, uint, 0600);
++
++static inline struct t0_bank *t0_match(struct net_device *dev)
++{
++	if (likely(!READ_ONCE(t0_stride)))
++		return NULL;
++	if (dev->ifindex == t0_banks[0].target)
++		return &t0_banks[0];
++	if (dev->ifindex == t0_banks[1].target)
++		return &t0_banks[1];
++	return NULL;
++}
++
++#define T0_ADD(dev, name, value) do { \
++	struct t0_bank *__b = t0_match(dev); \
++	if (__b) __b->total.name += (value); \
++} while (0)
++
++/* Event-weighted occupancy. The two thresholds belong to H3 512/17.
++ * Lower edges: 0,1,16,64,148,256,295,384. No time-based sampling.
++ */
++static unsigned int t0_bin(unsigned int n)
++{
++	if (!n)
++		return 0;
++	if (n < 16)
++		return 1;
++	if (n < 64)
++		return 2;
++	if (n < 148)
++		return 3;
++	if (n < 256)
++		return 4;
++	if (n < 295)
++		return 5;
++	return n < 384 ? 6 : 7;
++}
++
++static inline void t0_irq(struct net_device *dev)
++{
++	struct t0_bank *b = t0_match(dev);
++
++	if (b) {
++		unsigned int i = b - t0_banks;
++
++		WRITE_ONCE(t0_irqs[i], READ_ONCE(t0_irqs[i]) + 1);
++	}
++}
++
++static struct t0_sample *t0_begin(struct t0_bank *b, int budget)
++{
++	struct t0_sample *s;
++
++	b->seen++;
++	if (b->skip) {
++		b->skip--;
++		return NULL;
++	}
++	b->skip = t0_stride - 1;
++	if (b->used >= ARRAY_SIZE(b->slots)) {
++		b->lost++;
++		return NULL;
++	}
++	s = &b->slots[b->used++];
++	*s = (struct t0_sample){ .id = b->seen, .budget = budget };
++	s->entry = ktime_get_ns();
++	s->irq0 = READ_ONCE(t0_irqs[0]);
++	s->irq1 = READ_ONCE(t0_irqs[1]);
++	return s;
++}
++
++static void t0_work(struct t0_bank *b, struct t0_sample *s,
++		    struct mv643xx_eth_private *mp, int rx, int tx,
++		    int attempts, bool failed, const char *why)
++{
++	struct t0_totals *t = &b->total;
++
++	t->tx += tx;
++	t->rx += rx;
++	t->failed += failed;
++	t->refill += attempts - failed;
++	if (s) {
++		s->reason = why;
++		s->rx = rx;
++		s->tx = tx;
++		s->failed = failed;
++		s->refill = attempts - failed;
++		s->residual = mp->work_rx | ((u32)mp->work_tx << 8) |
++			((u32)mp->work_rx_refill << 16) | ((u32)mp->work_tx_end << 24);
++	}
++}
++
++static void t0_finish(struct t0_sample *s)
++{
++	u64 first;
++
++	s->returned = ktime_get_ns();
++	s->irq0 = READ_ONCE(t0_irqs[0]) - s->irq0;
++	s->irq1 = READ_ONCE(t0_irqs[1]) - s->irq1;
++	first = ktime_get_ns();
++	s->pair = ktime_get_ns() - first;
++}
++
++static int t0_set(const char *val, const struct kernel_param *kp)
++{
++	unsigned int i, stride;
++	int err = kstrtouint(val, 10, &stride);
++
++	if (err)
++		return err;
++	local_bh_disable();
++	if (stride && (t0_ifindex <= 0 || t0_peer < 0 || t0_peer == t0_ifindex)) {
++		err = -EINVAL;
++	} else if (stride && (t0_stride || t0_pending)) {
++		err = -EBUSY;
++	} else if (!stride) {
++		WRITE_ONCE(t0_stride, 0);
++	} else {
++		for (i = 0; i < ARRAY_SIZE(t0_banks); ++i) {
++			struct t0_bank *b = &t0_banks[i];
++
++			b->target = i ? t0_peer : t0_ifindex;
++			b->skip = b->used = 0;
++			b->seen = b->lost = 0;
++			memset(&b->total, 0, sizeof(b->total));
++			t0_start[i] = READ_ONCE(t0_irqs[i]);
++		}
++		t0_port = t0_offset = 0;
++		t0_period = stride;
++		WRITE_ONCE(t0_stride, stride);
++	}
++	local_bh_enable();
++	return err;
++}
++
++static int t0_get(char *buf, const struct kernel_param *kp)
++{
++	const struct t0_bank *b;
++	const struct t0_totals *t;
++	unsigned int i, j;
++	int n;
++
++	if (!t0_period || t0_stride || t0_pending)
++		return -EBUSY;
++	if (t0_port >= ARRAY_SIZE(t0_banks) || t0_offset >= 256)
++		return -ERANGE;
++	b = &t0_banks[t0_port];
++	if (!b->target)
++		return -ENODEV;
++	t = &b->total;
++	n = scnprintf(buf, PAGE_SIZE,
++		"t0-h3-v3 %u %d %u %llu %u %llu %u %u %u\n",
++		t0_port, b->target, t0_period, b->seen, b->used, b->lost,
++		t0_pending, t0_offset, READ_ONCE(t0_irqs[t0_port]) - t0_start[t0_port]);
++	n += scnprintf(buf + n, PAGE_SIZE - n,
++		"tx %llu %llu %llu %llu %llu %llu %llu %llu %llu %llu %llu %llu %llu %llu\n",
++		t->xmit, t->busy, t->drop, t->linear, t->tso, t->segments,
++		t->small, t->descriptors, t->map_tso, t->map_head, t->map_frag,
++		t->stops, t->wakes, t->peak);
++	n += scnprintf(buf + n, PAGE_SIZE - n,
++		"poll %llu %llu %llu %llu %llu %llu %llu %llu %llu %llu %llu %llu\n",
++		t->polls, t->zero, t->repoll, t->complete, t->denied, t->tx,
++		t->rx, t->refill, t->failed, t->rx_alloc_fail, t->rx_map_fail, t->kicked);
++	n += scnprintf(buf + n, PAGE_SIZE - n,
++		"dma %llu %llu %llu %llu %llu %llu %llu %llu %llu %llu %llu %llu\n",
++		t->map_tso_ok, t->map_head_ok, t->map_frag_ok, t->rx_map_ok,
++		t->unmap_single, t->unmap_page, t->unmap_rx, t->coherent_reclaim,
++		t->linear_ok, t->wake_locks, t->reclaim_locks, t->forced);
++	n += scnprintf(buf + n, PAGE_SIZE - n, "fill");
++	for (j = 0; j < ARRAY_SIZE(t->fill); j++)
++		n += scnprintf(buf + n, PAGE_SIZE - n, " %llu", t->fill[j]);
++	n += scnprintf(buf + n, PAGE_SIZE - n, "\ndrain");
++	for (j = 0; j < ARRAY_SIZE(t->drain); j++)
++		n += scnprintf(buf + n, PAGE_SIZE - n, " %llu", t->drain[j]);
++	n += scnprintf(buf + n, PAGE_SIZE - n, "\n");
++	/* Four rows at most, each under 600 bytes on a 4 KiB page. */
++	for (i = t0_offset; i < b->used && i < t0_offset + 4; i++) {
++		const struct t0_sample *s = &b->slots[i];
++
++		n += scnprintf(buf + n, PAGE_SIZE - n,
++			       "%llu %u %u %u %u %u %u %s %u %llu %llu %llu %llu %llu %llu %llu",
++			       s->id, s->budget, s->tx, s->rx, s->refill, s->failed,
++			       s->links, s->reason, s->accepted, s->entry, s->request,
++			       s->result, s->write, s->tail, s->pair, s->reads);
++		for (j = 0; j < 2 && j < s->reads; j++) {
++			const struct t0_cause *c =
++				&s->cause[((s->reads > 1 ? s->reads : 0) + j) & 1];
++
++			n += scnprintf(buf + n, PAGE_SIZE - n, " %llu %u %u %llu %u",
++				       c->main_ns, c->raw, c->masked, c->ext_ns, c->ext);
++		}
++		n += scnprintf(buf + n, PAGE_SIZE - n, " %u %u %u %u %llu\n",
++			s->irq0, s->irq1, s->locks, s->residual, s->returned);
++	}
++	return n;
++}
++
++static const struct kernel_param_ops t0_ops = {
++	.set = t0_set,
++	.get = t0_get,
++};
++module_param_cb(t0_capture, &t0_ops, NULL, 0600);
++#else
++#define T0_ADD(dev, name, value) do { } while (0)
++#endif
++
+ static void txq_maybe_wake(struct tx_queue *txq)
+ {
+ 	struct mv643xx_eth_private *mp = txq_to_mp(txq);
+ 	struct netdev_queue *nq = netdev_get_tx_queue(mp->dev, txq->index);
+ 
+ 	if (netif_tx_queue_stopped(nq)) {
++		T0_ADD(mp->dev, wake_locks, 1);
+ 		__netif_tx_lock(nq, smp_processor_id());
+-		if (txq->tx_desc_count <= txq->tx_wake_threshold)
++		if (txq->tx_desc_count <= txq->tx_wake_threshold) {
++			T0_ADD(mp->dev, wakes, 1);
+ 			netif_tx_wake_queue(nq);
++		}
+ 		__netif_tx_unlock(nq);
+ 	}
+ }
+@@ -532,6 +795,7 @@
+ 
+ 		dma_unmap_single(mp->dev->dev.parent, rx_desc->buf_ptr,
+ 				 rx_desc->buf_size, DMA_FROM_DEVICE);
++		T0_ADD(mp->dev, unmap_rx, 1);
+ 		rxq->rx_desc_count--;
+ 		rx++;
+ 
+@@ -615,6 +879,7 @@
+ 		skb = netdev_alloc_skb(mp->dev, mp->skb_size);
+ 
+ 		if (skb == NULL) {
++			T0_ADD(mp->dev, rx_alloc_fail, 1);
+ 			mp->work_rx_refill |= 1 << rxq->index;
+ 			mp->oom = 1;
+ 			goto oom;
+@@ -627,12 +892,14 @@
+ 		dma = dma_map_single(mp->dev->dev.parent, skb->data, size,
+ 				     DMA_FROM_DEVICE);
+ 		if (dma_mapping_error(mp->dev->dev.parent, dma)) {
++			T0_ADD(mp->dev, rx_map_fail, 1);
+ 			dev_kfree_skb_any(skb);
+ 			mp->work_rx_refill |= 1 << rxq->index;
+ 			mp->oom = 1;
+ 			goto oom;
+ 		}
+ 
++		T0_ADD(mp->dev, rx_map_ok, 1);
+ 		refilled++;
+ 		rxq->rx_desc_count++;
+ 
+@@ -755,6 +1022,7 @@
+ 	desc->byte_cnt = length;
+ 
+ 	if (length <= 8 && (uintptr_t)data & 0x7) {
++		T0_ADD(dev, small, 1);
+ 		/* Copy unaligned small data fragment to TSO header data area */
+ 		memcpy(txq->tso_hdrs + tx_index * TSO_HEADER_SIZE,
+ 		       data, length);
+@@ -767,9 +1035,11 @@
+ 			length, DMA_TO_DEVICE);
+ 		if (unlikely(dma_mapping_error(dev->dev.parent,
+ 					       desc->buf_ptr))) {
++			T0_ADD(dev, map_tso, 1);
+ 			WARN(1, "dma_map_single failed!\n");
+ 			return -ENOMEM;
+ 		}
++		T0_ADD(dev, map_tso_ok, 1);
+ 	}
+ 
+ 	cmd_sts = BUFFER_OWNED_BY_DMA;
+@@ -834,6 +1104,9 @@
+ 	struct mv643xx_eth_private *mp = txq_to_mp(txq);
+ 	int hdr_len, total_len, data_left, ret;
+ 	int desc_count = 0;
++#ifdef CONFIG_MV643XX_ETH_T0
++	int segments = 0;
++#endif
+ 	struct tso_t tso;
+ 	struct tx_desc *first_tx_desc;
+ 	u32 first_cmd_sts = 0;
+@@ -856,6 +1129,9 @@
+ 
+ 		data_left = min_t(int, skb_shinfo(skb)->gso_size, total_len);
+ 		total_len -= data_left;
++#ifdef CONFIG_MV643XX_ETH_T0
++		segments++;
++#endif
+ 		desc_count++;
+ 
+ 		/* prepare packet headers: MAC + IP + TCP */
+@@ -893,6 +1169,9 @@
+ 	wmb();
+ 	txq_enable(txq);
+ 	txq->tx_desc_count += desc_count;
++	T0_ADD(dev, tso, 1);
++	T0_ADD(dev, segments, segments);
++	T0_ADD(dev, descriptors, desc_count);
+ 	return 0;
+ err_release:
+ 	/* TODO: Release all used data descriptors; header descriptors must not
+@@ -936,6 +1215,18 @@
+ 		desc->buf_ptr = skb_frag_dma_map(mp->dev->dev.parent,
+ 						 this_frag, 0, desc->byte_cnt,
+ 						 DMA_TO_DEVICE);
++#ifdef CONFIG_MV643XX_ETH_T0
++		{
++			struct t0_bank *b = t0_match(mp->dev);
++
++			if (b) {
++				if (desc->buf_ptr == DMA_MAPPING_ERROR)
++					b->total.map_frag++;
++				else
++					b->total.map_frag_ok++;
++			}
++		}
++#endif
+ 	}
+ }
+ 
+@@ -982,6 +1273,18 @@
+ 	desc->byte_cnt = length;
+ 	desc->buf_ptr = dma_map_single(mp->dev->dev.parent, skb->data,
+ 				       length, DMA_TO_DEVICE);
++#ifdef CONFIG_MV643XX_ETH_T0
++	{
++		struct t0_bank *b = t0_match(dev);
++
++		if (b) {
++			if (desc->buf_ptr == DMA_MAPPING_ERROR)
++				b->total.map_head++;
++			else
++				b->total.map_head_ok++;
++		}
++	}
++#endif
+ 
+ 	__skb_queue_tail(&txq->tx_skb, skb);
+ 
+@@ -999,6 +1302,7 @@
+ 	txq_enable(txq);
+ 
+ 	txq->tx_desc_count += nr_frags + 1;
++	T0_ADD(dev, descriptors, nr_frags + 1);
+ 
+ 	return 0;
+ }
+@@ -1014,10 +1318,16 @@
+ 	txq = mp->txq + queue;
+ 	nq = netdev_get_tx_queue(dev, queue);
+ 
+-	if (has_tiny_unaligned_frags(skb) && __skb_linearize(skb)) {
+-		netdev_printk(KERN_DEBUG, dev,
+-			      "failed to linearize skb with tiny unaligned fragment\n");
+-		return NETDEV_TX_BUSY;
++	T0_ADD(dev, xmit, 1);
++	if (has_tiny_unaligned_frags(skb)) {
++		T0_ADD(dev, linear, 1);
++		if (__skb_linearize(skb)) {
++			T0_ADD(dev, busy, 1);
++			netdev_printk(KERN_DEBUG, dev,
++				      "failed to linearize skb with tiny unaligned fragment\n");
++			return NETDEV_TX_BUSY;
++		}
++		T0_ADD(dev, linear_ok, 1);
+ 	}
+ 
+ 	length = skb->len;
+@@ -1030,9 +1340,23 @@
+ 		txq->tx_bytes += length;
+ 		txq->tx_packets++;
+ 
+-		if (txq->tx_desc_count >= txq->tx_stop_threshold)
++#ifdef CONFIG_MV643XX_ETH_T0
++		{
++			struct t0_bank *b = t0_match(dev);
++
++			if (b) {
++				b->total.fill[t0_bin(txq->tx_desc_count)]++;
++				if ((unsigned int)txq->tx_desc_count > b->total.peak)
++					b->total.peak = txq->tx_desc_count;
++			}
++		}
++#endif
++		if (txq->tx_desc_count >= txq->tx_stop_threshold) {
++			T0_ADD(dev, stops, 1);
+ 			netif_tx_stop_queue(nq);
++		}
+ 	} else {
++		T0_ADD(dev, drop, 1);
+ 		txq->tx_dropped++;
+ 		dev_kfree_skb_any(skb);
+ 	}
+@@ -1103,16 +1427,21 @@
+ 
+ 		if (!IS_TSO_HEADER(txq, desc->buf_ptr)) {
+ 
+-			if (desc_dma_map == DESC_DMA_MAP_PAGE)
++			if (desc_dma_map == DESC_DMA_MAP_PAGE) {
++				T0_ADD(mp->dev, unmap_page, 1);
+ 				dma_unmap_page(mp->dev->dev.parent,
+ 					       desc->buf_ptr,
+ 					       desc->byte_cnt,
+ 					       DMA_TO_DEVICE);
+-			else
++			} else {
++				T0_ADD(mp->dev, unmap_single, 1);
+ 				dma_unmap_single(mp->dev->dev.parent,
+ 						 desc->buf_ptr,
+ 						 desc->byte_cnt,
+ 						 DMA_TO_DEVICE);
++			}
++		} else {
++			T0_ADD(mp->dev, coherent_reclaim, 1);
+ 		}
+ 
+ 		if (cmd_sts & TX_ENABLE_INTERRUPT) {
+@@ -1129,6 +1458,17 @@
+ 
+ 	}
+ 
++#ifdef CONFIG_MV643XX_ETH_T0
++	{
++		struct t0_bank *b = t0_match(mp->dev);
++
++		if (b) {
++			b->total.reclaim_locks++;
++			b->total.forced += force ? reclaimed : 0;
++			b->total.drain[t0_bin(txq->tx_desc_count)]++;
++		}
++	}
++#endif
+ 	__netif_tx_unlock_bh(nq);
+ 
+ 	if (reclaimed < budget)
+@@ -2175,12 +2515,32 @@
+ 	return done + !!mp->oom;
+ }
+ 
++#ifdef CONFIG_MV643XX_ETH_T0
++static int mv643xx_eth_collect_events(struct mv643xx_eth_private *mp,
++				      struct t0_sample *s)
++#else
+ static int mv643xx_eth_collect_events(struct mv643xx_eth_private *mp)
++#endif
+ {
+ 	u32 int_cause;
+ 	u32 int_cause_ext;
+ 
++#ifdef CONFIG_MV643XX_ETH_T0
++	struct t0_cause *c = NULL;
++
++	int_cause = rdlp(mp, INT_CAUSE);
++	if (s) {
++		c = &s->cause[s->reads++ & 1];
++		c->main_ns = ktime_get_ns();
++		c->raw = int_cause;
++		c->ext_ns = c->ext = 0;
++	}
++	int_cause &= mp->int_mask;
++	if (c)
++		c->masked = int_cause;
++#else
+ 	int_cause = rdlp(mp, INT_CAUSE) & mp->int_mask;
++#endif
+ 	if (int_cause == 0)
+ 		return 0;
+ 
+@@ -2188,6 +2548,12 @@
+ 	if (int_cause & INT_EXT) {
+ 		int_cause &= ~INT_EXT;
+ 		int_cause_ext = rdlp(mp, INT_CAUSE_EXT);
++#ifdef CONFIG_MV643XX_ETH_T0
++		if (c) {
++			c->ext_ns = ktime_get_ns();
++			c->ext = int_cause_ext;
++		}
++#endif
+ 	}
+ 
+ 	if (int_cause) {
+@@ -2213,7 +2579,12 @@
+ 	struct net_device *dev = (struct net_device *)dev_id;
+ 	struct mv643xx_eth_private *mp = netdev_priv(dev);
+ 
++#ifdef CONFIG_MV643XX_ETH_T0
++	t0_irq(dev);
++	if (unlikely(!mv643xx_eth_collect_events(mp, NULL)))
++#else
+ 	if (unlikely(!mv643xx_eth_collect_events(mp)))
++#endif
+ 		return IRQ_NONE;
+ 
+ 	wrlp(mp, INT_MASK, 0);
+@@ -2273,18 +2644,33 @@
+ 		netif_carrier_on(dev);
+ }
+ 
++#ifdef CONFIG_MV643XX_ETH_T0
++static noinline int t0_poll_body(struct napi_struct *napi, int budget,
++				struct t0_bank *b, struct t0_sample *s)
++#else
+ static int mv643xx_eth_poll(struct napi_struct *napi, int budget)
++#endif
+ {
+ 	enum { TX_CREDIT = 64, TX_QUANTUM = 16, REFILL_CREDIT = 64 };
+ 	struct mv643xx_eth_private *mp;
+ 	int refill_left = REFILL_CREDIT;
+ 	int tx_left = TX_CREDIT;
+ 	int work_done;
++#ifdef CONFIG_MV643XX_ETH_T0
++	unsigned int links = 0;
++#endif
+ 
+ 	mp = container_of(napi, struct mv643xx_eth_private, napi);
+ 	/* NETPOLL must not cancel the sole outstanding RX allocation retry. */
+-	if (unlikely(!budget && mp->oom))
++	if (unlikely(!budget && mp->oom)) {
++#ifdef CONFIG_MV643XX_ETH_T0
++		if (b)
++			t0_work(b, s, mp, 0, 0, 0, false, "zero");
++		if (s)
++			s->tail = ktime_get_ns();
++#endif
+ 		return 0;
++	}
+ 
+ 	if (unlikely(mp->oom)) {
+ 		mp->oom = 0;
+@@ -2300,6 +2686,9 @@
+ 		if (mp->work_link) {
+ 			mp->work_link = 0;
+ 			handle_link_event(mp);
++#ifdef CONFIG_MV643XX_ETH_T0
++			links++;
++#endif
+ 			work_done++;
+ 			continue;
+ 		}
+@@ -2313,9 +2702,28 @@
+ 		if (!queue_mask) {
+ 			/* Leave credit-blocked work for the next poll. */
+ 			if ((!tx_left && mp->work_tx) ||
+-			    (!refill_left && !mp->oom && mp->work_rx_refill))
++			    (!refill_left && !mp->oom && mp->work_rx_refill)) {
++#ifdef CONFIG_MV643XX_ETH_T0
++				if (b) {
++					bool tx = !tx_left && mp->work_tx;
++					bool ref = !refill_left && !mp->oom && mp->work_rx_refill;
++
++					t0_work(b, s, mp, work_done - links,
++						TX_CREDIT - tx_left, REFILL_CREDIT - refill_left,
++						!!mp->oom, tx ? (ref ? "both" : "tx") : "refill");
++				}
++				if (s) {
++					s->links = links;
++					s->tail = ktime_get_ns();
++				}
++#endif
+ 				return budget;
++			}
++#ifdef CONFIG_MV643XX_ETH_T0
++			if (mv643xx_eth_collect_events(mp, s))
++#else
+ 			if (mv643xx_eth_collect_events(mp))
++#endif
+ 				continue;
+ 			break;
+ 		}
+@@ -2329,10 +2737,20 @@
+ 
+ 		if (mp->work_tx_end & queue_mask) {
+ 			txq_kick(mp->txq + queue);
++#ifdef CONFIG_MV643XX_ETH_T0
++			if (b)
++				b->total.kicked++;
++			if (s)
++				s->locks++;
++#endif
+ 		} else if (tx_left && (mp->work_tx & queue_mask)) {
+ 			tx_left -= txq_reclaim(mp->txq + queue,
+ 					       min(tx_left, TX_QUANTUM), 0);
+ 			txq_maybe_wake(mp->txq + queue);
++#ifdef CONFIG_MV643XX_ETH_T0
++			if (s)
++				s->locks++;
++#endif
+ 		} else if (mp->work_rx & queue_mask) {
+ 			work_done += rxq_process(mp->rxq + queue, work_tbd);
+ 		} else if (refill_left && !mp->oom &&
+@@ -2352,15 +2770,77 @@
+ 		refill_left -= mv643xx_eth_refill_turn(mp, queue, refill_left);
+ 	}
+ 
++#ifdef CONFIG_MV643XX_ETH_T0
++	if (b)
++		t0_work(b, s, mp, work_done - links, TX_CREDIT - tx_left,
++			REFILL_CREDIT - refill_left, !!mp->oom,
++			!budget ? "zero" : work_done == budget ? "budget" : "write");
++	if (s)
++		s->links = links;
++#endif
+ 	if (work_done < budget) {
++#ifdef CONFIG_MV643XX_ETH_T0
++		void __iomem *base = mp->base;
++		u32 mask = mp->int_mask;
++		bool accepted;
++
++#endif
+ 		if (mp->oom)
+ 			mod_timer(&mp->rx_oom, jiffies + (HZ / 10));
++#ifdef CONFIG_MV643XX_ETH_T0
++		if (s)
++			s->request = ktime_get_ns();
++		accepted = napi_complete_done(napi, work_done);
++		/* No access to napi, mp or the rings beyond this point. */
++		if (s) {
++			s->result = ktime_get_ns();
++			s->accepted = accepted;
++		}
++		writel(mask, base + INT_MASK);
++		if (s)
++			s->write = ktime_get_ns();
++		if (b)
++			b->total.denied += !accepted;
++#else
+ 		napi_complete_done(napi, work_done);
+ 		wrlp(mp, INT_MASK, mp->int_mask);
+-	}
++#endif
++	}
++#ifdef CONFIG_MV643XX_ETH_T0
++	if (s)
++		s->tail = ktime_get_ns();
++#endif
+ 
+ 	return work_done;
+ }
++
++#ifdef CONFIG_MV643XX_ETH_T0
++static int mv643xx_eth_poll(struct napi_struct *napi, int budget)
++{
++	struct mv643xx_eth_private *mp = container_of(napi, struct mv643xx_eth_private, napi);
++	struct t0_bank *b = t0_match(mp->dev);
++	struct t0_sample *s;
++	u64 extra_locks;
++	int ret;
++
++	if (!b)
++		return t0_poll_body(napi, budget, NULL, NULL);
++	t0_pending++;
++	extra_locks = b->total.wake_locks;
++	s = t0_begin(b, budget);
++	ret = t0_poll_body(napi, budget, b, s);
++	if (s) {
++		s->locks += b->total.wake_locks - extra_locks;
++		t0_finish(s);
++	}
++	b->total.polls++;
++	b->total.zero += !budget;
++	b->total.repoll += budget && ret == budget;
++	b->total.complete += ret < budget;
++	t0_pending--;
++	return ret;
++}
++#endif
+ 
+ static inline void oom_timer_wrapper(struct timer_list *t)
+ {
