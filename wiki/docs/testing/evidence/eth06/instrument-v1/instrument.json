@@ -1,0 +1,74 @@
+{
+  "aa_protocol": {
+    "collector": "mock only",
+    "dashboard": true,
+    "eligible": false,
+    "pairs": 6
+  },
+  "authorization": false,
+  "build": "f84e7320300dc3f706383d9da3c0f14327514caa1ff747437447821bc6e63794",
+  "cadence_s": {
+    "health": 4,
+    "irq": 1
+  },
+  "change_policy": "Only measurement validity blockers may reopen this kit. Retain the original evidence and issue a new version.",
+  "components": {
+    "aa_v1": "850d4e5a7acb6280ba36b54f58e9aa7f6cf4446086853ac3ce282afbdb805c97",
+    "accelerate.py": "68caf7c2719f866438f2b1d9303080bb045714cca4e92b659e8e7dc455e3f657",
+    "b1": "3f8a3d95d7496d6a73ac994efce86e83c49d5ec16c092698645ff0ee602617a2",
+    "b1.py": "8c77df51a1e7b9ac247deb4f7bb5f198c812f0e909858ff2aa98a7ae54ad0385",
+    "b3": "445472d5f8a858ce90d352dc96cc814e82609fbc2dc95c5e55ea99a6986232d9",
+    "b3.py": "8b425b054ac193a432951252738d9d1eff050b325fbc797c30f4fa5edefaa194",
+    "budget.json": "a707e46c4957397f5c81ce72f3a9cc38bc63d0268a6f69f6ea74d28e0ed29156",
+    "census.py": "75b1567ee8332d0347313e04a845c22f504061018bdcc824f2799c6a03fb836b",
+    "fd.py": "82cf634da1856f187c5e3690e358af06f4f8f151bd22b5081f21fff9ff01e752",
+    "guard-admission": "45f4a41d0b67616ef62829283821d8e38cc8967cb747fde25bf4d51ebd1bbe91",
+    "guard-turn": "76b0214dcd9642c48a26c65e6e5a81e40c614bb529118520a59bae865bced82d",
+    "parity.py": "7d56ef4d8a4c7e677c52551c4475be4c2132002595da4053863664c365f0c1e4",
+    "ram-turn": "5402344999a4c039cbee80b751d84375a843bd3b054491e5c938ad40218fe57c",
+    "stock05.py": "3192998b79e145d4750cda4cf4cfe66298fad0027d9a02258332b93716d1b5b6",
+    "structural-02": "b4f30f1ddb01580dc9a112a0ff68d5b566129cb0f3222d5f6947545db084f28a",
+    "turn.py": "f869a6b615538c9b5762c4fe164cb2aa62f4ab3d356732958316daadf81fcfae"
+  },
+  "dashboard_requests": 0,
+  "fit_allowed": false,
+  "historical_inputs_verified": 29,
+  "lease_s": 30,
+  "listener_s": 90,
+  "max_gap_s": {
+    "health": 9,
+    "irq": 3
+  },
+  "post_sample_required": [
+    "health",
+    "irq"
+  ],
+  "pump_s": 25,
+  "schema": "sys01-instrument-v1",
+  "scope": [
+    "sys01-e08-guard-h3-04",
+    "sys01-e08-ram-05"
+  ],
+  "sha256": {
+    "collector_mock_only": "f45c0a3c1c1d26e7e0c17ef9f3324c073d358b7d2b16cd0373c7c03633dcdd7e",
+    "custodian": "38bb8555817eb270b649443031dc3e4fbda82d7598be8d028121fe099017c58c",
+    "guard": "3df685d11f0ecb438cfc8ade24f19aad804cd8b38e6743d1b73da9873c9d632b",
+    "helper": "e378f38f07e4d844a3fac9205906b7d9003bfcb260f479a89430b47012124af7",
+    "historical_inputs": "4b13408a720ecc86002029dbe376b438f9ec4c786e42bfff9c041c4a9c6c3383",
+    "kit": "3703a1e114c06c3db17c82b10855318a3126b9744492492eed47324253ddef62",
+    "parity_dry": "400bacf1112bd88a90d6640d9b46f14bab39fd3e3d6728bc21a6440aa106b368",
+    "stock_dry": "e3c8acbca03f6926ce2b105ffec8facb03531a51063ae2593f20c640252a825c"
+  },
+  "smart_max_s": 300,
+  "stock_attempts": 1,
+  "stock_projection_strictly_below_s": 21,
+  "stock_reads_mib": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    1
+  ]
+}

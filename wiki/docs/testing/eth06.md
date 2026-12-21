@@ -290,6 +290,27 @@ Il [lettore temporaneo dei descrittori](https://github.com/LoreXaI/Revival-OS/tr
 
 Prima di misurare il servizio occorre confrontare shell, C, C e shell sullo stesso gruppo senza trasferimento. Il GET diagnostico richiede un riferimento nuovo dopo la negoziazione e gli stessi processi e socket in chiusura, con numero finale di descrittori al più pari a quello iniziale misurato. Il conteggio di 68 è da verificare su quella stessa istanza. Restano distinti il GET senza richieste dashboard e le [sei coppie A/A](#previsioni-ed-errori-da-conservare) con dashboard attiva.
 
+#### Strumentazione congelata per il GET in RAM
+
+Il [profilo di misura](evidence/eth06/instrument-v1/instrument.json) fissa i programmi, le soglie e il contenuto del GET. La parità sullo stesso listener confronta shell, C, C e shell senza client. Il GET da 49 MiB richiede una nuova ammissione e il confronto con un riferimento acquisito **dopo** la negoziazione sulla stessa istanza. Restano 25 s complessivi, custodi con scadenza a 30 s, due campioni successivi al lavoro e chiusura completa. Per avviare il GET la stima di fine lavoro deve restare sotto 21 s. La verifica di parità e il GET diagnostico non autorizzano la calibrazione.
+
+**Durante il trasferimento senza richieste dashboard** il codice del banco non prevede nuovi comandi esterni su NAS o PC. I due custodi hanno già avviato i [lettori salute e IRQ](evidence/eth06/instrument-v1/guards.json), che continuano a campionare in C ogni 4 e 1 s. La shell persistente del censimento attende il comando successivo. Le due sonde TCP sono già in esecuzione e aspettano il marcatore finale. Sul PC sono previsti cinque client SSH persistenti per listener, salute, IRQ, censimento e sonda TCP remota. Il client SMB e la sonda locale sono già avviati. Python controlla la traccia e lo stato del client. Restano attivi il trasporto SSH e i servizi del sistema. Questa ricostruzione delle chiamate esplicite lascia indeterminati i processi eventualmente generati dai servizi e il costo CPU complessivo.
+
+**Prima e dopo il trasferimento** il lettore C verifica i due listener e scorre i descrittori dei membri selezionati. Restano comandi shell per impronte, identità, memoria, mappe, canali e stato Samba. La verifica separata della libreria caricata e l'avvio della sonda TCP usano ancora la scansione shell dei listener. Entrambe precedono il primo campione TCP.
+
+| Blocco sul NAS | Invocazioni nominali nel corpo del comando |
+|---|---:|
+| A freddo, riferimento o singola verifica di rilascio | 20 + G + 6M + F |
+| Connessione attiva prima o dopo il GET | 18 + G + 5W |
+| Verifica della libreria | 31 + G + L |
+| Avvio della sonda TCP | 25 + G + L |
+
+L'[inventario per eseguibile](evidence/eth06/instrument-v1/commands.json) conta le invocazioni a utility o programmi su un percorso riuscito. G conta le letture con awk sui PID rilevati nelle due scansioni, M i membri, W i worker selezionati e F l'eventuale ripiego su pidof, pari a zero o uno. L somma le posizioni dei due socket nella scansione ordinata, a partire da uno, separatamente per ciascun comando. Con tre membri, G pari a sei e nessun ripiego risultano 44 invocazioni per il riferimento. Con un worker e G pari a sette ne risultano 30 per il controllo della connessione. I valori escludono l'involucro timeout e shell. BusyBox, le pipeline e le sostituzioni di comando impediscono di tradurli direttamente in fork o task.
+
+La [traccia storica RAM-01](evidence/eth06/instrument-v1/boundaries.json) colloca la fine del controllo della connessione 3,443 s prima di begin e l'inizio del successivo 34,255 ms dopo il settimo sink. Tra begin e quel sink rientrano una risposta salute e quattro IRQ. Il secondo controllo di rilascio supera di 760 ms la scadenza globale. Il lotto resta interrotto e non misura la nuova strumentazione.
+
+Le sei coppie A/A mantengono le richieste dashboard e le soglie originali. Una richiesta avviata nel GET va conservata anche se termina dopo. Il collettore adattato resta da qualificare. Ogni ulteriore ottimizzazione del banco resta nella TODO. Un difetto che invalida la misura richiede una nuova versione conservando le ricevute precedenti. Sono disponibili il [manifesto](evidence/eth06/instrument-v1/manifest.json) e le [impronte](evidence/eth06/instrument-v1/SHA256SUMS.txt).
+
 **Ordine delle modifiche SYS-01.** La [selezione su nove avvii di QK-01](evidence/eth06/resume-v2/selection.json) privilegia il web autonomo. A parità di cicli, la variante riduce da 36 a 30 le creazioni per controllo LAN/TLS. La stima su 300 s è di 648, 660 e 648 creazioni evitate nelle tre fasi. La [doppia composizione offline](evidence/eth06/resume-v2/web-image.json) conserva i nove file storage e cambia soltanto la libreria web. Il ritorno usa l'immagine originale verificata. La prova non misura risparmio CPU sul NAS. I sensori restano separati e subordinati a continuità del PIC, freschezza dei dati e ripiego sicuro.
 
 La [prova di recupero in QEMU ARM926](evidence/eth06/resume-v2/web-rescue.json) ha eseguito i due percorsi e08 → web → e08 e web → e08 → web su supporti virtuali distinti. Sei avvii di soccorso senza rete, quattro riletture di p1, contenuto di p2 e GPT invariati, digest integrale del disco ripristinato in entrambi i versi. Due chiavi errate e quattro tentativi con p2 montata sono stati respinti. SWUpdate prepara su una copia separata. Il soccorso riceve il pacchetto già predisposto sul disco di prova. Rimangono da verificare la continuità sullo stesso supporto e l'avvio dei servizi della variante.

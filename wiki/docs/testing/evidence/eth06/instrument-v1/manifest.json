@@ -1,0 +1,25 @@
+{
+  "attachments": {
+    "boundaries.json": "65c3dfae2c19bf43d50fa7c2bbba76c9b5ce3d582ddaad572c8db7d1f2cb571d",
+    "commands.json": "b0bbb830a1d2744b3aeaa1181e94b597bb9eba1e35a66a98a87ceebedb026817",
+    "guards.json": "45372f28bdf2d59e4e4bcda1720553b303eaba0cab6dd9f5412ac523c39b7dbe",
+    "instrument.json": "c7e19c5876bf20e79473a7b728847261b041c0ff3126ea80290aebec247f6185"
+  },
+  "reproduce": [
+    "Check fork/exec and blocking reads in the pinned programs. Count only reachable utilities, separating shell functions and conditional branches.",
+    "For every command body sum the fixed terms and multiply each variable by the sum of its coefficients. Check the one-idle example with G=6/7, M=3, F=0 and W=1. The two socket lookup lengths are unknown.",
+    "Use the historical host clock to compare the active end and after-get start against begin and sink7, including only guard exchanges wholly within that interval."
+  ],
+  "scope": "Frozen diagnostic instrumentation. Historical RAM-01 is interrupted. Command invocations are not observed task counts or CPU time. No performance qualification.",
+  "sources": {
+    "audit": {
+      "finish-a1-procs": "25da19f08c78e66b3e26ad028ef1dcd85371b54782ef3078ea2208f85b1e9bb9",
+      "finish-a2-procs": "db4af9d0b2560148422e434b8b0d741d22436cf77dc545ffb9f30ae598ae42c4",
+      "finish-a3-procs": "c17b3317d02342ca7be99f35e36fffe6e14c8b5ee293a17a3b70a2ef2bde569d",
+      "process-audit": "b2e3a4b907eb111eab39acd31281cce1f8d18499fa3c2824dd51e420408865ff"
+    },
+    "parent": "9be268cd98f3174b64cbe4382ab1f65922b2f037"
+  },
+  "topic": "eth06",
+  "version": "instrument-v1"
+}

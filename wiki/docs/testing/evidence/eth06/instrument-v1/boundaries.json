@@ -1,0 +1,173 @@
+{
+  "duration_ns": {
+    "idle1_to_hard": 2325430242,
+    "idle2_beyond_hard": 760128492,
+    "prior_gap": 3443301919,
+    "sink7_to_after": 34255392
+  },
+  "failures": [
+    [
+      "irq",
+      "overall-timeout"
+    ]
+  ],
+  "fit_allowed": false,
+  "host_monotonic_ns_relative_to_begin": {
+    "begin": 0,
+    "end": 4215861435,
+    "endpoints_first_last": {
+      "nas": [
+        [
+          -6181225,
+          -4466467
+        ],
+        [
+          4240151121,
+          4241974251
+        ]
+      ],
+      "pc": [
+        [
+          -6175725,
+          -5839671
+        ],
+        [
+          4240155731,
+          4240443125
+        ]
+      ]
+    },
+    "first_peer": -11301192179,
+    "groups": [
+      {
+        "end": -6826511622,
+        "fds": 66,
+        "marker": "baseline",
+        "rpc_end": -6826690394,
+        "start": -10214136801
+      },
+      {
+        "end": -3443301919,
+        "fds": null,
+        "marker": "active",
+        "rpc_end": -3443441030,
+        "start": -5778388084
+      },
+      {
+        "end": 7477842886,
+        "fds": null,
+        "marker": "after-get",
+        "rpc_end": 7477704845,
+        "start": 4250105147
+      },
+      {
+        "end": 11373377579,
+        "fds": 68,
+        "marker": "idle",
+        "rpc_end": 11373245377,
+        "start": 8039251675
+      },
+      {
+        "end": 14458936313,
+        "fds": 68,
+        "marker": "idle",
+        "rpc_end": 14458802961,
+        "start": 11873525482
+      }
+    ],
+    "guard_end": null,
+    "guard_halt": null,
+    "guard_start": -10214262292,
+    "hard": 13698807821,
+    "recv7": 4215572252,
+    "samples_index_send_reply": {
+      "health": {
+        "first_after": [
+          5,
+          4737244732,
+          4837488509
+        ],
+        "inside": [
+          [
+            4,
+            729269358,
+            779363476
+          ]
+        ],
+        "last": [
+          7,
+          12753200667,
+          12803297306
+        ]
+      },
+      "irq": {
+        "first_after": [
+          17,
+          4737252972,
+          4787352101
+        ],
+        "inside": [
+          [
+            13,
+            729277458,
+            779443967
+          ],
+          [
+            14,
+            1731214661,
+            1781272789
+          ],
+          [
+            15,
+            2733108473,
+            2783208522
+          ],
+          [
+            16,
+            3735103967,
+            3785209325
+          ]
+        ],
+        "last": [
+          25,
+          12753209038,
+          12803364446
+        ]
+      }
+    },
+    "sink7": 4215849755
+  },
+  "last_health_reply_to_hard_ns": 895510515,
+  "manifest_sha256": "0c0d03375db0a8d98d6ad9eda4d5e9adc1fb94030fc5789485c888a40746b981",
+  "schema": "a3-bounds-v1",
+  "source_sha256": {
+    "accelerate.py": "68caf7c2719f866438f2b1d9303080bb045714cca4e92b659e8e7dc455e3f657",
+    "b1.py": "8c77df51a1e7b9ac247deb4f7bb5f198c812f0e909858ff2aa98a7ae54ad0385",
+    "b3.py": "8b425b054ac193a432951252738d9d1eff050b325fbc797c30f4fa5edefaa194",
+    "bench.py": "0dfbb77a5e33e4d0965b23ee0767a08fbf65798cbd5888e720d26b841b444582",
+    "campaign.py": "b3ccc381dd6ce23c2cc9f58ac00ac31f02f5fc1e6a236dd56ac81ac2971d04bd",
+    "census.py": "75b1567ee8332d0347313e04a845c22f504061018bdcc824f2799c6a03fb836b",
+    "endpoints.py": "2eebefe8f467fcb1415358e0f969c29f4bb8369e4fc313b2a381420ad115c188",
+    "fd.py": "82cf634da1856f187c5e3690e358af06f4f8f151bd22b5081f21fff9ff01e752",
+    "fresh_health.py": "91e6a9b4d1e113044c942f9e55ffc6222d88d5bd69fd6e678fa43a04dc795d9f",
+    "get-off.py": "64e579d6865609efe16912f60a5fe25b11e4456eb3230d56bc06a8a1e7b3ca26",
+    "h3-guard-runner.py": "94a3400cf743f7152b6d23a4ede15db5e484826055421bf1566266d755fe74f5",
+    "ram.py": "a0e0f812222426c1ea6c5ab29ab6efca8184090b885d563aaa5df4603467e943",
+    "reduce_fixed.py": "7525edd94f43be96330327de5ead7f735cc64ca0d8b375401485d4c2e214b65a",
+    "stock05.py": "3192998b79e145d4750cda4cf4cfe66298fad0027d9a02258332b93716d1b5b6",
+    "strict.py": "bbfded8e926b2162099c850129bc72cb2063c489cf5ef9fc23228971d4d88c7a",
+    "supervisor.py": "0800455d01a228cc2acc4b249c4e8aae217f156554ee90ef0c7e824a1000dcab"
+  },
+  "status": "interrupted",
+  "timing_eligible": false,
+  "worker_local_clocks": {
+    "nas": {
+      "cpu_ticks": 195,
+      "span_ns": 4246374905
+    },
+    "pc": {
+      "cpu_ticks": 14,
+      "span_ns": 4246295746
+    }
+  }
+}

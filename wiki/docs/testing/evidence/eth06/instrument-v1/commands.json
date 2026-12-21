@@ -1,0 +1,194 @@
+{
+  "cases": [
+    {
+      "census_dispatcher_excluding_L": 247,
+      "dispatcher": 17,
+      "helper_fds": 11,
+      "helper_listener": 10,
+      "idle": 1,
+      "rpc": 6,
+      "utilities_excluding_L": 230,
+      "with_endpoint_excluding_L": 279
+    },
+    {
+      "census_dispatcher_excluding_L": 293,
+      "dispatcher": 19,
+      "helper_fds": 14,
+      "helper_listener": 12,
+      "idle": 2,
+      "rpc": 7,
+      "utilities_excluding_L": 274,
+      "with_endpoint_excluding_L": 325
+    },
+    {
+      "census_dispatcher_excluding_L": 339,
+      "dispatcher": 21,
+      "helper_fds": 17,
+      "helper_listener": 14,
+      "idle": 3,
+      "rpc": 8,
+      "utilities_excluding_L": 318,
+      "with_endpoint_excluding_L": 371
+    },
+    {
+      "census_dispatcher_excluding_L": 385,
+      "dispatcher": 23,
+      "helper_fds": 20,
+      "helper_listener": 16,
+      "idle": 4,
+      "rpc": 9,
+      "utilities_excluding_L": 362,
+      "with_endpoint_excluding_L": 417
+    },
+    {
+      "census_dispatcher_excluding_L": 431,
+      "dispatcher": 25,
+      "helper_fds": 23,
+      "helper_listener": 18,
+      "idle": 5,
+      "rpc": 10,
+      "utilities_excluding_L": 406,
+      "with_endpoint_excluding_L": 463
+    }
+  ],
+  "fit_allowed": false,
+  "illustration": {
+    "active": 30,
+    "edge": 44,
+    "endpoint_without_L": 32,
+    "mapping_without_L": 38
+  },
+  "inputs": {
+    "accelerate.py": "68caf7c2719f866438f2b1d9303080bb045714cca4e92b659e8e7dc455e3f657",
+    "b1.py": "8c77df51a1e7b9ac247deb4f7bb5f198c812f0e909858ff2aa98a7ae54ad0385",
+    "b3.py": "8b425b054ac193a432951252738d9d1eff050b325fbc797c30f4fa5edefaa194",
+    "bench.py": "0dfbb77a5e33e4d0965b23ee0767a08fbf65798cbd5888e720d26b841b444582",
+    "census.py": "75b1567ee8332d0347313e04a845c22f504061018bdcc824f2799c6a03fb836b",
+    "device-arm": "e378f38f07e4d844a3fac9205906b7d9003bfcb260f479a89430b47012124af7",
+    "endpoints.py": "2eebefe8f467fcb1415358e0f969c29f4bb8369e4fc313b2a381420ad115c188",
+    "listener.py": "5dc76c831b424592699cf3671c98132faf1834faf55f9979bea0db8dce4d06c6",
+    "listener.sh": "e8292b5ad806c5da074bb116ce894c359ba66c48436308b9b775c30ab5a3ca39",
+    "parity.py": "7d56ef4d8a4c7e677c52551c4475be4c2132002595da4053863664c365f0c1e4",
+    "pin.py": "46211e3fd6c0ad9ebbd42fd691ad33e56d35d87349cf89d85f75188191851a1b",
+    "ram.py": "a0e0f812222426c1ea6c5ab29ab6efca8184090b885d563aaa5df4603467e943",
+    "reduce_fixed.py": "7525edd94f43be96330327de5ead7f735cc64ca0d8b375401485d4c2e214b65a",
+    "stock05.py": "3192998b79e145d4750cda4cf4cfe66298fad0027d9a02258332b93716d1b5b6",
+    "strict.py": "bbfded8e926b2162099c850129bc72cb2063c489cf5ef9fc23228971d4d88c7a"
+  },
+  "per_body": {
+    "active": {
+      "coefficients": {
+        "G": {
+          "awk": 1
+        },
+        "W": {
+          "awk": 2,
+          "grep": 1,
+          "readlink": 1,
+          "sys01-fd fds": 1
+        }
+      },
+      "constant": 18,
+      "fixed": {
+        "awk": 6,
+        "cat": 3,
+        "cut": 1,
+        "grep": 1,
+        "pidof": 2,
+        "sha256sum": 2,
+        "smbstatus": 1,
+        "sys01-fd listener": 2
+      },
+      "slopes": {
+        "G": 1,
+        "W": 5
+      }
+    },
+    "edge": {
+      "coefficients": {
+        "F": {
+          "pidof": 1
+        },
+        "G": {
+          "awk": 1
+        },
+        "M": {
+          "awk": 3,
+          "grep": 1,
+          "readlink": 1,
+          "sys01-fd fds": 1
+        }
+      },
+      "constant": 20,
+      "fixed": {
+        "awk": 6,
+        "cat": 4,
+        "cut": 1,
+        "grep": 1,
+        "pidof": 2,
+        "sha256sum": 2,
+        "smbstatus": 1,
+        "sort": 1,
+        "sys01-fd listener": 2
+      },
+      "slopes": {
+        "F": 1,
+        "G": 1,
+        "M": 6
+      }
+    },
+    "endpoint": {
+      "coefficients": {
+        "G": {
+          "awk": 1
+        },
+        "L": {
+          "readlink": 1
+        }
+      },
+      "constant": 25,
+      "fixed": {
+        "awk": 6,
+        "cat": 3,
+        "cut": 2,
+        "grep": 1,
+        "pidof": 2,
+        "readlink": 4,
+        "sha256sum": 2,
+        "stat": 4,
+        "tcp-pair": 1
+      },
+      "slopes": {
+        "G": 1,
+        "L": 1
+      }
+    },
+    "map": {
+      "coefficients": {
+        "G": {
+          "awk": 1
+        },
+        "L": {
+          "readlink": 1
+        }
+      },
+      "constant": 31,
+      "fixed": {
+        "awk": 8,
+        "cat": 3,
+        "cut": 2,
+        "grep": 3,
+        "pidof": 2,
+        "readlink": 5,
+        "sha256sum": 2,
+        "stat": 5,
+        "tr": 1
+      },
+      "slopes": {
+        "G": 1,
+        "L": 1
+      }
+    }
+  },
+  "physical_counts": false
+}
