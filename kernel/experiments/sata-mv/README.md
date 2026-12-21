@@ -54,3 +54,17 @@ python3 -B "$lab/profile_6282.py"
 ```
 
 La tabella riporta i dispositivi che ottengono i pin in ciascun ordine. Una cella SATA vuota corrisponde a nessuna richiesta ausiliaria. Il confronto normalizza i MAC. La prova privata aggiuntiva verifica l’intero modello NOR senza produrre un kit per il banco.
+
+## Profilo sperimentale selezionato H3-01B
+
+Il profilo usa SATA-01B sul TS-419P+ 6282. SATA-01A rimane disponibile per il confronto storico. Il [piano di qualifica](../../../docs/evidence/v1.91-rc1/sata-mv/ts419-r5.md) distingue l'enumerazione a porte vuote dalle prove con dispositivi esterni.
+
+Dalla radice del ramo sperimentale, con sorgenti Linux 6.12.119, distinta H3 qualificata e checkout r5 di riferimento, usare una directory privata nuova per ogni build.
+
+```sh
+lab=kernel/experiments/sata-mv
+python3 -B "$lab/build_h3_01b.py" "$SRC" "$H3" "$NEW_PRIVATE_DIR"
+python3 -B "$lab/test_disk_identity.py" "$R5"
+```
+
+La build incrementale ricompila il Device Tree, riusa kernel, moduli e RootFS1 di H3 e produce la coppia sperimentale. Conservare il DTB di controllo estratto e la coppia H3 originale completa per il rollback. Tenere fuori da Git immagini, DTB personalizzati e ricevute locali. Nessuna modifica alla build ordinaria r5.
