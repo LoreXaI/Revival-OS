@@ -1,0 +1,21 @@
+{
+  "attachments": {
+    "plan.json": "cb0d8be0e7c3db6e8f68d8eafd80a68a9b656b63362620d16dc33955d4912de8",
+    "summary.json": "214d0282f8fb042f61c6b7d83111655e90586ee0ba7863aa9122b5564fe88c6b",
+    "window.json.gz": "407d53b5a3e56464bae563b871a3f2b9909f34de11d32305a75ab4cfb78a60cd"
+  },
+  "fit_allowed": false,
+  "promotion": false,
+  "reproduce": [
+    "Da qk01 con D impostata alla directory qk-window-v2.",
+    "python3 -B -m eth06.qk_tcp.verify_edge \"$D/plan.json\" \"$D/window.json.gz\" | tail -1 | cmp - \"$D/summary.json\"",
+    "python3 -B -m unittest test_eth06_edge test_eth06_limit"
+  ],
+  "sources": {
+    "code": "00f34f7e4be3bced9ba8f5d75415a0c34c306a22",
+    "path": "tools/kirkwood-sim/qk01/eth06/qk_tcp/EDGE.md",
+    "trial_script_sha256": "3a853705e0d54dc9c7cec5bdc474cf87ac7215560c255bd5cde57e521c529406"
+  },
+  "topic": "eth06",
+  "version": "qk-window-v2"
+}

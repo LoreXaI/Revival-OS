@@ -238,11 +238,26 @@ QK-W02 ripete in quattro avvii ARM926 isolati lo stesso carico di Samba r4 con d
 | 32.768 | 64.624 | 9/10 |
 | 65.535 al ritorno | 65.535 | 9/10 |
 
-L'esito della previsione è misto. A 32.768 B, 64.624 corrisponde a 22 MSS più la finestra. Il taglio coincide con il bordo calcolato dall'ultimo ACK visibile nella traccia del collegamento fra proxy usernet e guest. Il proxy termina TCP e la finestra vale solo su questa tratta. La cattura non dice quando lo stack ha elaborato l'ACK. Più avanti sette risposte mostrano anche un segmento di 376 B. Quella lunghezza da sola non identifica una scrittura da 64 KiB. La prossima discriminante è far variare il bordo attorno a 22 MSS, conservando identici carico e ritorno al controllo.
+L'esito della previsione è misto. A 32.768 B, 64.624 corrisponde a 22 MSS più la finestra. Il taglio coincide con il bordo calcolato dall'ultimo ACK visibile nella traccia del collegamento fra proxy usernet e guest. Il proxy termina TCP e la finestra vale solo su questa tratta. La cattura non dice quando lo stack ha elaborato l'ACK. Più avanti sette risposte mostrano anche un segmento di 376 B. Quella lunghezza da sola non identifica una scrittura da 64 KiB. QK-W03 verifica la transizione attorno a 22 MSS.
 
 [Metodo QK-W02 e limiti](https://github.com/LoreXaI/Revival-OS/tree/9b50c0a15ddc0e67a9d353ff522a156cbd3ea410/tools/kirkwood-sim/qk01/eth06/qk_tcp/WINDOW.md)
 
 [Previsione](evidence/eth06/qk-window-v1/plan.json) · [Trame ridotte](evidence/eth06/qk-window-v1/window.json.gz) · [Risultati](evidence/eth06/qk-window-v1/summary.json) · [manifesto](evidence/eth06/qk-window-v1/manifest.json) · [impronte](evidence/eth06/qk-window-v1/SHA256SUMS.txt)
+
+### Che cosa succede appena sotto e sopra 22 MSS?
+
+**Nessuna delle due regole spiega il primo taglio in tutti i casi.** QK-W03 riutilizza il carico di QK-W02 su quattro avvii nuovi. Con MSS di 1.448 B, la soglia di 22 segmenti cade a 31.856 B. Si confrontano la previsione basata sui segmenti interi contenuti nella finestra W e quella basata su 22 segmenti fissi. Entrambe richiedono un taglio sul bordo ACK + W visibile nella traccia. La prima READ è separata per piano. La tabella riporta il primo taglio osservato in ciascuna delle nove risposte successive.
+
+| W (B) | Previsione con MSS interi (B) | Previsione con 22 MSS (B) | Osservato (B) | ACK relativo (B) | Spazio residuo visibile (B) |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 32.768 | 64.624 | 64.624 | 64.624 | 31.856 | 0 |
+| 31.728 | 62.136 | 63.584 | 31.728 | 28.960 | 28.960 |
+| 31.984 | 63.840 | 63.840 | 63.840 | 31.856 | 0 |
+| 32.768 al ritorno | 64.624 | 64.624 | 64.624 | 31.856 | 0 |
+
+Il criterio richiedeva almeno 8 corrispondenze su 9 in ogni braccio. A 31.728 B entrambe le ipotesi ottengono 0/9. In quel braccio il **secondo** taglio cade a 63.456 B, esattamente due finestre, 9/9 volte. È un indizio successivo alla prova. Restano da osservare l'ACK elaborato dal mittente e il momento della decisione di invio. I quattro avvii condividono un proxy, ciascuna serie di READ condivide una connessione. Non si trasferiscono al Marvell soglie né tempi.
+
+[Protocollo e replica](https://github.com/LoreXaI/Revival-OS/blob/00f34f7e4be3bced9ba8f5d75415a0c34c306a22/tools/kirkwood-sim/qk01/eth06/qk_tcp/EDGE.md) · [Piano congelato](evidence/eth06/qk-window-v2/plan.json) · [Trame ridotte](evidence/eth06/qk-window-v2/window.json.gz) · [Primi tagli](evidence/eth06/qk-window-v2/summary.json) · [Manifesto](evidence/eth06/qk-window-v2/manifest.json) · [Impronte](evidence/eth06/qk-window-v2/SHA256SUMS.txt)
 
 ## Come distinguere i due percorsi software
 

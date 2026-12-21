@@ -1,0 +1,71 @@
+{
+  "base_runner_sha256": "c94e50012f69bb4fbb82b87b7bbb8dee5f0b6006175c03604e2487e21c34a0c2",
+  "cap_B": 8388608,
+  "criterion": "A and D each need >=8/9 hits for common ACK=22*MSS. C needs >=8/9 same. If all three pass, B >=8/9 ACK=21*MSS supports floor(W/MSS), >=8/9 ACK=22*MSS supports fixed 22. Otherwise mixed. No post hoc exclusions or additional cases.",
+  "exclusions": "Keep failures separate. No usable verdict for wrong SYN/ACK, timing assumptions violated by concurrency, missing integrity or discontinuities. No physical timing, fit or extrapolation.",
+  "expected_syn": {
+    "interpretation": "SYN always raw; no scaling on later ACKs unless negotiated on both SYNs. Expect fixed unscaled advertisement after filter. Verify every ACK, effective MSS using observed full segments.",
+    "peer_mss": 1460,
+    "scale": null,
+    "server_mss": 1448,
+    "timestamp": false
+  },
+  "fit_allowed": false,
+  "mtu": 1488,
+  "parent_plan_sha256": "1cbd7a3c0c855c7dfbf3cabcbb17bc04c8bd3501fea167957f94e7d3bc0e6ec6",
+  "primary": "First interior short per READ. Report READ 1 separately; score READs 2..10 only. Last visible ACK relative to response start is end_B + space_after_B - W. Require end_B == W + last ACK and space_after_B=0 and matching ACK prediction. No cut counts as no match.",
+  "receiver": "Slirp, restricted usernet loopback",
+  "requests_B": [
+    122880,
+    122944,
+    120032,
+    120048,
+    120064,
+    120064,
+    120048,
+    120032,
+    122944,
+    122880,
+    4096
+  ],
+  "runs": [
+    {
+      "ack_fixed_B": 31856,
+      "ack_floor_B": 31856,
+      "advertised_B": 32768,
+      "end_fixed_B": 64624,
+      "end_floor_B": 64624,
+      "id": "a"
+    },
+    {
+      "ack_fixed_B": 31856,
+      "ack_floor_B": 30408,
+      "advertised_B": 31728,
+      "end_fixed_B": 63584,
+      "end_floor_B": 62136,
+      "id": "b"
+    },
+    {
+      "ack_fixed_B": 31856,
+      "ack_floor_B": 31856,
+      "advertised_B": 31984,
+      "end_fixed_B": 63840,
+      "end_floor_B": 63840,
+      "id": "c"
+    },
+    {
+      "ack_fixed_B": 31856,
+      "ack_floor_B": 31856,
+      "advertised_B": 32768,
+      "end_fixed_B": 64624,
+      "end_floor_B": 64624,
+      "id": "d"
+    }
+  ],
+  "schedule": "identical unpaced sequential READs, one outstanding, 10 full-size comparisons and 16 byte terminal check",
+  "schema": "ETH06-QK-W03",
+  "sender": "guest Samba r4 ARM926 QEMU 8139cp",
+  "sim_commit": "6b5be1b6acb7eec778c7ff2e45bebe49f5f591de",
+  "source_kind": "emulated",
+  "treatment": "one private Unix frame filter for every run. Only adjust advertised TCP window on synthetic client SYN and all ACKs toward the guest. Keep checksums consistent."
+}

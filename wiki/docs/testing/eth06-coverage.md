@@ -20,7 +20,9 @@ A ogni lotto chiuso si aggiorna la riga interessata con esito, fonte e prossimo 
 
 ## Prossime decisioni
 
-La [revisione 6](evidence/eth06/scope-v2/coverage.json) copre 38 obiettivi e 74 riferimenti verificati. Tre obiettivi sono coperti nel perimetro misurato (F1.1, F1.3, F3.1), uno ha un esito negativo documentato (F2.SEG), 16 sono in corso, 12 in attesa e sei bloccati (F3.2b, F3.3, F3.6, F3.8b, F3.9 e F4.1). F3.1 riutilizza le prove F1. Rispetto alla revisione 4 sono emersi tre impedimenti per il controllo HTTPS, l'isolamento delle letture NFS e lo stato dei dischi. [Provenienza](evidence/eth06/scope-v2/manifest.json) · [Impronte](evidence/eth06/scope-v2/SHA256SUMS.txt)
+La [revisione 7](evidence/eth06/scope-v3/coverage.json) copre 38 obiettivi e 76 riferimenti verificati. Tre obiettivi sono coperti nel perimetro misurato (F1.1, F1.3, F3.1), uno ha un esito negativo documentato (F2.SEG), 16 sono in corso, 12 in attesa e sei bloccati (F3.2b, F3.3, F3.6, F3.8b, F3.9 e F4.1). F3.1 riutilizza le prove F1. Rispetto alla revisione 4 sono emersi tre impedimenti per il controllo HTTPS, l'isolamento delle letture NFS e lo stato dei dischi. [Provenienza](evidence/eth06/scope-v3/manifest.json) · [Impronte](evidence/eth06/scope-v3/SHA256SUMS.txt)
+
+La verifica passiva successiva alla [revisione 6](evidence/eth06/scope-v2/coverage.json) conferma che la condivisione SMB alla radice del volume forza la stessa identità usata da NFS. I soli permessi dei file non separano i lettori. Nessun accesso di prova al volume. [Provenienza della revisione 6](evidence/eth06/scope-v2/manifest.json) · [Impronte](evidence/eth06/scope-v2/SHA256SUMS.txt)
 
 Storico della revisione 4 · [Stati](evidence/eth06/scope-v1/coverage.json) · [Provenienza](evidence/eth06/scope-v1/manifest.json) · [Impronte](evidence/eth06/scope-v1/SHA256SUMS.txt)
 
@@ -40,7 +42,7 @@ Storico della revisione 4 · [Stati](evidence/eth06/scope-v1/coverage.json) · [
 | ID | Responsabili | Stato e prova | Prossimo riscontro |
 |---|---|---|---|
 | F1.1 | A3, B2 | [24 finestre native](eth06.md#le-ritrasmissioni-seguono-la-fine-della-scrittura) valide e un tentativo escluso. Tre coppie di host nei due versi, 4 e 8 MiB/s e domanda libera. | Preservare i profili dei client, gli scarti e le differenze di topologia. |
-| F1.2 | A2, A3, B2 | [Cadenza e taglia delle scritture](eth06.md#controprova-a-domanda-costante) verificate. [QK-TCP](eth06.md#qk-tcp-serve-il-marvell-per-produrre-la-stessa-firma) riproduce firme analoghe con cause diverse. [QK-W02](eth06.md#finestra-tcp-e-taglio-interno-alla-risposta) respinge la regola del taglio sempre uguale alla finestra. | Restano aperti tempi di ACK fisici, rapporti per socket e finestre TCP del mittente. |
+| F1.2 | A2, A3, B2 | [Cadenza e taglia delle scritture](eth06.md#controprova-a-domanda-costante) verificate. [QK-TCP](eth06.md#qk-tcp-serve-il-marvell-per-produrre-la-stessa-firma) riproduce firme analoghe con cause diverse. [QK-W02](eth06.md#finestra-tcp-e-taglio-interno-alla-risposta) respinge la regola del taglio sempre uguale alla finestra. | [QK-W03](eth06.md#che-cosa-succede-appena-sotto-e-sopra-22-mss) lascia aperti lo stato della finestra al mittente e i tempi di elaborazione degli ACK. |
 | F1.3 | A3, B2 | [Tre gruppi con due flussi](eth06.md#due-flussi-su-ge0) su RAM, con domanda totale di 4 MiB/s. | [Controlli singoli a 2 MiB/s](eth06.md#un-flusso-a-2-mibs) chiusi nei due versi. [32 repliche appaiate](eth06.md#quattro-blocchi-a-uno-e-due-flussi) senza aumento ripetibile con due flussi. Verificare su servizi reali. |
 | F1.4 | A3, B1, B2 | Parziale. [Dati storici](eth06.md#che-cosa-spiegano-i-64-byte-di-scarto-nello-storico) disponibili. | Misurare NFS e SMB isolati e concorrenti a pari domanda. Separare costi per MiB, tempi di servizio e ritrasmissioni per segmento e per byte. |
 
