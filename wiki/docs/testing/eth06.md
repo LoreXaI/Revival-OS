@@ -1088,6 +1088,12 @@ Il [collegamento isolato](https://github.com/LoreXaI/Revival-OS/tree/d157b8134fe
 
 La [ricostruzione della zImage](https://github.com/LoreXaI/Revival-OS/tree/716ab2e57a203e03b53b970f2dc2c44bba920aa2/tools/kirkwood-sim/qk01/eth06/t0/arm/image) da 941 ingressi comuni riproduce H3 byte per byte. ETH-T0 v4 occupa 1.655.976 B compressi (+2.416 B) e 5.470.160 B residenti (+111.968 B). La [ricomposizione in memoria](https://github.com/LoreXaI/Revival-OS/tree/91c9b41f8620eade6b5d429bb529197ba832b435/tools/kirkwood-sim/qk01/eth06/t0/arm/image/wrapper) con DTB, intestazione e mappa di recupero conferma [167.276 B liberi nel prefisso](evidence/eth06/resume-v2/wrapper.json). I 6.301 nomi esportati coincidono e i 1.831 simboli esterni forti distinti dei 49 moduli sono risolvibili per nome. Servono ancora riserve di memoria reali, caricamento dei moduli, avvio e rientro fisico. Restano aperti il confronto H3 contro ETH-T0 spenta e poi il costo incrementale della raccolta attiva.
 
+### Un solo profilo sperimentale per F2 e F4
+
+Il [turno ETH-T0 con SATA-01B](eth06-coverage.md#turno-congiunto-eth-t0-e-sata-01b) mantiene H3 come riferimento esterno. Dalla [distinta iniziale](evidence/eth06/t0-sata01b-v1/inputs.json) si passa alla [ricostruzione verificata in memoria](evidence/eth06/t0-sata01b-v1/combined.json) con due DTB distinti fra riferimento e profilo sperimentale. Il contenitore T0 + 01B occupa 1.667.868 byte. Le due banche restano allocate a raccolta spenta. Il [controllo del congelamento e del riarmo](evidence/eth06/t0-sata01b-v1/toggle.json) verifica le transizioni su host. Il costo dinamico si misurerà confrontando OFF → ON → OFF sullo stesso avvio ordinario. La validazione fisica della coppia e il rientro restano aperti.
+
+[Manifesto e replay](evidence/eth06/t0-sata01b-v1/manifest.json) · [Impronte](evidence/eth06/t0-sata01b-v1/SHA256SUMS.txt)
+
 ## Previsioni congelate
 
 Il [modello a due porte](evidence/eth06/v1/ports.json) esplora 78 scenari sintetici. Il [confronto di segmentazione](evidence/eth06/v1/segmentation.json) usa scritture da 64 KiB a 4 e 8 MiB/s. Simula gruppi fino a 8 o 32 segmenti e uno scenario lineare nello stack. Le scritture applicative non delimitano gli SKB reali. Con un MSS ipotetico di 1.448 byte, 64 KiB generano 46 segmenti. La sensibilità ai costi aggiuntivi è calcolata dopo il drenaggio, senza retroazione TCP.

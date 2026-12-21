@@ -125,7 +125,7 @@ Confrontare ON con ciascun OFF e misurare la deriva fra OFF sulle metriche ester
 
 ## F3 · Protocolli, storage e servizio
 
-La [telemetria autenticata](https://github.com/LoreXaI/Revival-OS/blob/f4f1d65c42e7f3d81e6fda787e8acd41bd773411/wiki/docs/testing/sys-01.md#f3-telemetria-autenticata-e-ripristino) supera 52 richieste HTTPS in ARM926, inclusi guasti e ritorno alla coppia originale. In F3 confrontare CGI originale e C sullo stesso Samba e con HTTPS invariato. Misurare CPU globale e del worker, task NAS, memoria, latenza ed errori dashboard, throughput, pause SMB e ritrasmissioni. Distinguere il browser con periodo nominale di 15 s dallo stress a 1 Hz con connessioni fredde. La promozione richiede la prova di convivenza sul dispositivo.
+La [telemetria autenticata](https://github.com/LoreXaI/Revival-OS/blob/f4f1d65c42e7f3d81e6fda787e8acd41bd773411/wiki/docs/testing/sys-01.md#telemetria-cgi-in-arm926) supera 52 richieste HTTPS in ARM926, inclusi guasti e ritorno alla coppia originale. In F3 confrontare CGI originale e C sullo stesso Samba e con HTTPS invariato. Misurare CPU globale e del worker, task NAS, memoria, latenza ed errori dashboard, throughput, pause SMB e ritrasmissioni. Distinguere il browser con periodo nominale di 15 s dallo stress a 1 Hz con connessioni fredde. La promozione richiede la prova di convivenza sul dispositivo.
 
 
 B1 e B2 qualificano i percorsi disponibili. B3 segue integrità, salute, manutenzione, risposta della dashboard e pulizia. Gli [esperimenti precedenti](performance.md) orientano le prove. Il confronto r5 richiede build, cifrari, carichi, intervalli e backend documentati.
