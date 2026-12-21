@@ -10,7 +10,52 @@ B ha verificato una volta i metadati in RAM, sullo stesso avvio H3/S1 della quie
 
 La configurazione osservata dà priorità allo scenario autonomo della [prima serie QK-01](https://github.com/LoreXaI/Revival-OS/blob/0c2a6be14bf2f991424fbe4a4b9aa10aad275def/wiki/docs/testing/eth06.md#quiete-dei-servizi-r5-in-qemu). In quel guest abbiamo contato 8.858 creazioni in 300 s, circa 29,53/s. Il NAS aveva registrato 222 creazioni in 8 s, circa 27,75/s, poi 129 in 3 s. Una lettura successiva e due frequenze vicine non ricostruiscono la genealogia dei processi nella finestra fisica.
 
-## Quanto si risparmia a parità di controllo?
+## Qualifica delle due modifiche sulla base funzionale
+
+**Esito operativo.** Il costo in creazioni per ciclo completo si riduce anche dopo la [correzione delle protezioni](https://github.com/LoreXaI/Revival-OS/blob/907ded8e293361b432e8e4749ccc7024f9422d8b/wiki/docs/testing/sys-01-functional.md). Il numero di controlli eseguiti cambia con il calendario. Teniamo separati i due interventi e sospendiamo la promozione prestazionale. La prima verifica da fare sul prodotto è il solo intervento web a parità di percorsi esercitati. Il numero di task non dà la CPU liberata.
+
+### Dodici avvii di 300 secondi
+
+Ogni cella rappresenta un avvio ARM926 con servizi autonomi, PIC simulato e SoC a 36 °C. Gli orologi iniziali del guest hanno secondi 28, 45 e 30 rispettivamente per near, offset e standby. I primi due profili simulano dischi attivi. Cambiano anche le fasi relative dei servizi. Il confronto con standby non isola l'effetto della rotazione. La [distinta degli ingressi](evidence/sys-01/operational-v1/parity.json) confronta i nove file della nuova p1 con le copie di prova. Il campionatore contiene marcatori aggiuntivi. I due profili ottimizzati modificano anche le rispettive librerie web e termiche.
+
+I [risultati per finestra](evidence/sys-01/operational-v1/integrated.json) usano i marcatori di apertura e chiusura del guest. I giri web e PIC sono interi. Le tre colonne successive riguardano il solo campionatore chiamato da cron e termica. Le consegne sono pubblicazioni con riscontro dello stesso istante di ingresso. Le contese precedono il campionamento. I troncamenti al bordo restano esclusi dai completamenti. Le ultime due colonne riportano le età massime in secondi lette dal controllo ventola, rispettivamente della pubblicazione e del campione dei dischi attivi.
+
+| Profilo | Task | Δ dal riferimento | Web | PIC | Consegne | Contese | Troncamenti | Pubbl. | SMART |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| near-ref | 8670 | +0,00% | 108 | 56 | 8 | 2 | 0 | 60 | 222 |
+| near-web | 8118 | -6,37% | 109 | 55 | 9 | 1 | 0 | 63 | 229 |
+| near-fan | 8333 | -3,89% | 110 | 60 | 7 | 3 | 1 | 64 | 219 |
+| near-both | 7467 | -13,88% | 111 | 60 | 9 | 2 | 0 | 65 | 210 |
+| offset-ref | 8813 | +0,00% | 110 | 56 | 9 | 0 | 1 | 33 | 222 |
+| offset-web | 8071 | -8,42% | 110 | 55 | 8 | 1 | 1 | 66 | 225 |
+| offset-fan | 8610 | -2,30% | 109 | 59 | 10 | 0 | 1 | 34 | 220 |
+| offset-both | 7772 | -11,81% | 112 | 60 | 9 | 1 | 1 | 34 | 219 |
+| standby-ref | 8723 | +0,00% | 108 | 56 | 10 | 0 | 0 | 33 | — |
+| standby-web | 8304 | -4,80% | 113 | 57 | 10 | 1 | 0 | 61 | — |
+| standby-fan | 8144 | -6,64% | 109 | 59 | 8 | 3 | 0 | 60 | — |
+| standby-both | 7351 | -15,73% | 112 | 60 | 6 | 5 | 0 | 64 | — |
+
+Il ciclo web passa da 36 a 30 creazioni, mantenendo una verifica di rete e un controllo TLS conclusi con successo per ciclo. La verifica termica passa da 15 a 12 con cache e da 31 a 22 col riesame dei membri. I test su ingressi controllati hanno confrontato 68 decisioni web e 101 decisioni termiche comuni. Diciotto anomalie di terminazione delle righe sysfs ora impongono la velocità massima. Per gli attributi PREALLOC resta la lettura esterna.
+
+Nel combinato in standby la riduzione del 15,73% coincide con cinque richiami termici in contesa su undici. Nella serie near la valutazione della capacità avviata dal servizio eventi ha ottenuto una ricevuta su cinque nel combinato e quattro su cinque nel riferimento. La contesa interessa anche il riferimento. Le sole differenze di calendario non identificano quale operazione tenesse occupato il lock.
+
+### Perché 161 ricevute non equivalgono a 161 letture dei dischi
+
+Dall'avvio fino al termine della traccia, inclusi i bordi esterni ai 300 secondi, l'[estratto dei processi](evidence/sys-01/operational-v1/lifetimes.json) consente di ricostruire [tutti i 207 avvii](evidence/sys-01/operational-v1/lifetimes-report.json). Il controllo assegna ogni generazione a un unico intervallo fra exec e uscita, verificando i figli che prendono i lock. Non deduce l'identità di chi pubblica la decisione dalla sola identità di chi la richiede.
+
+| Chiamante | Ricevute | Lock campione occupato | Lock RAID occupato | Troncate |
+|---|---:|---:|---:|---:|
+| Termica | 109 | 3 | 13 | 2 |
+| Cron salute | 10 | 3 | 0 | 3 |
+| Eventi e capacità | 42 | 0 | 18 | 4 |
+
+Tutte le 42 rivalutazioni degli eventi usano il timestamp di un ingresso già disponibile. L'età massima dell'ingresso alla valutazione è 37 s. Le 161 ricevute indicano stato normale, policy coerente e nessuna scadenza. Nessun ripiego termico osservato. Le fixture sane con spegnimento disarmato non esercitano una crisi termica. Rimangono valide le prove distinte di contesa e allarme. La coda recupera generazioni ammesse e non può ricreare campioni mai acquisiti.
+
+[Strumenti e riproduzione](https://github.com/LoreXaI/Revival-OS/tree/f1faa030e17de4427b1a0e886e54bce32e1108ee/tools/sys-01) · [Manifesto](evidence/sys-01/operational-v1/manifest.json) · [Impronte](evidence/sys-01/operational-v1/SHA256SUMS.txt)
+
+## Prima serie sulla base originale
+
+### Quanto si risparmia a parità di controllo?
 
 | Percorso completo nel guest | Prima | Dopo | Verifiche conservate |
 |---|---:|---:|---|
@@ -22,7 +67,7 @@ L'unità è una creazione di task, inclusi i figli senza exec. In ogni giro web 
 
 Il [secondo intervento](https://github.com/LoreXaI/Revival-OS/commit/2e84a54a19c7f8151d5ceb4d1f4e59cdde273a80) verifica nove valori sysfs con la primitiva read della shell. Esige una sola riga testuale completa. Un valore troncato o una riga aggiuntiva provoca il ripiego prudenziale. Il controllo conserva cat su sync_action e sullo stato di ciascun membro. In Linux 6.12.119 questi attributi usano `__ATTR_PREALLOC` e la funzione show può essere richiamata a ogni lettura parziale. Una shell che legge un byte alla volta rischia di combinare stati diversi. Riferimenti nel kernel della prova in `drivers/md/md.c` alle righe 3139 e 5176 e in `fs/sysfs/file.c` alle righe 100–129. Scartata la prima proposta che sostituiva anche queste letture. Nessun processo residente aggiunto.
 
-## Che cosa cambia su cinque minuti?
+### Che cosa cambia su cinque minuti?
 
 Due avvii distinti per configurazione, temperatura sintetica 36 °C, controllo PIC attivo, orologio virtuale icount shift 3. Ogni cella riporta i due avvii nello stesso ordine.
 
