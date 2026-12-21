@@ -1,5 +1,7 @@
 # Wiki di Revival OS
 
+Archivio di qualifica `experimental/sys-01-functional`. [Prove sulla sincronizzazione](docs/testing/sys-01-functional.md) e [integrazione nella candidata](https://github.com/LoreXaI/Revival-OS/blob/e7fc907e0dbbcfcca27256e5a6f19b7016e2a3ad/wiki/docs/testing/sys-01-functional.md).
+
 La candidata 1.91 include il [riepilogo delle concessioni Samba per account](docs/testing/accounts.md) e le [aree private opzionali sul RAID](docs/testing/private-areas.md). La [wiki ufficiale](https://github.com/LoreXaI/Revival-OS/blob/main/wiki/docs/index.md) raccoglie la documentazione consolidata.
 
 La [wiki di progetto](docs/index.md) documenta Revival OS 1.90, il Manager e le evidenze storiche RC25 per il QNAP TS-419P+. Le pagine si leggono anche come Markdown su GitHub. Il menu MkDocs è definito in [mkdocs.yml](mkdocs.yml).

@@ -1,6 +1,6 @@
 # Revival OS
 
-**SYS-01 · Ricerca funzionale** — [Consegna dei campioni e protezione storage](testing/sys-01-functional.md). Il ramo deriva dalla candidata 1.91 r5. La correzione è in qualifica.
+**SYS-01 · Correzione funzionale integrata.** Questo ramo conserva le [prove di consegna dei campioni e recupero](testing/sys-01-functional.md). La [candidata 1.91 r5](https://github.com/LoreXaI/Revival-OS/blob/e7fc907e0dbbcfcca27256e5a6f19b7016e2a3ad/wiki/docs/testing/sys-01-functional.md) include la correzione in `e7fc907`. La verifica su H3 riguarda la sincronizzazione storage.
 
 **Candidata 1.91 · Concessioni Samba per account.** La pagina Utenti e gruppi distingue la concessione della condivisione principale dalla regola individuale salvata. La correzione è stata verificata sul TS-419P+. [Risultati, procedura e limiti](testing/accounts.md).
 
