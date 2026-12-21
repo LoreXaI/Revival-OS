@@ -1,0 +1,23 @@
+{
+  "attachments": {
+    "banks.json": "f625d0532d18babb0318d95a349b47381262afcc81161229531307ee563e22ae",
+    "screen.json": "69521d1c7f3f68cb23d18179357e68815da7d2f97dff03a9b90e3e0f78bdc486"
+  },
+  "fit_allowed": false,
+  "promotion": false,
+  "reproduce": [
+    "Da qk01 con D impostata alla cartella stage-v1.",
+    "python3 -B -m eth06.completion | cmp - \"$D/screen.json\"",
+    "python3 -B -m unittest test_eth06_completion",
+    "Per le tre banche sintetiche occorrono gli stessi ingressi TREE, HISTORIC e H3 della prova host ETH-T0.",
+    "sh eth06/replay_completion.sh | cmp - \"$D/banks.json\""
+  ],
+  "sources": {
+    "arm_sha256": "60cfed1de580fb681549cf070f1e5fe305751382b8ff864455e84d64fd8c6b31",
+    "code": "9b50c0a15ddc0e67a9d353ff522a156cbd3ea410",
+    "mock_sha256": "472b026c972f40a73f685e9c1347a7530b7163e703cca9be13367b3c8cc3fda6",
+    "path": "tools/kirkwood-sim/qk01/eth06/completion.py"
+  },
+  "topic": "eth06",
+  "version": "stage-v1"
+}

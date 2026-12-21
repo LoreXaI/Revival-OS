@@ -1,0 +1,307 @@
+{
+  "causal": false,
+  "fit_allowed": false,
+  "hz": 100,
+  "inputs": {
+    "accounting-v1/census.json": "a3dfb7a09d40fed41a626351256e9e2db3ac71d8d86256907c8872a0fe58fe0a",
+    "v1/observer.json": "fcbd85eeaaa3ca6a133d91a2037d04f8cf6fcf7ec3465f8bd9ffc92645c51283"
+  },
+  "schema": "eth06-f0-ticks-v1",
+  "sessions": {
+    "accounting-v1/census.json": [
+      {
+        "ids": [
+          "eth06-solo-accounting-01-1",
+          "eth06-solo-accounting-01-2"
+        ],
+        "off": {
+          "busy": 477,
+          "idle": 69,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "other_system": 22,
+          "other_user": 3,
+          "outside": 278,
+          "outside_system": 196,
+          "outside_user_nice": 64,
+          "residual": 253,
+          "residual_system": 174,
+          "residual_user_nice": 61,
+          "softirq": 18,
+          "steal": 0,
+          "system": 325,
+          "user": 134,
+          "worker_system": 129,
+          "worker_user": 70
+        },
+        "on": {
+          "busy": 665,
+          "idle": 10,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "other_system": 26,
+          "other_user": 13,
+          "outside": 470,
+          "outside_system": 357,
+          "outside_user_nice": 93,
+          "residual": 431,
+          "residual_system": 331,
+          "residual_user_nice": 80,
+          "softirq": 20,
+          "steal": 0,
+          "system": 489,
+          "user": 156,
+          "worker_system": 132,
+          "worker_user": 63
+        },
+        "on_first": false,
+        "on_minus_off": {
+          "busy": 188,
+          "idle": -59,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "other_system": 4,
+          "other_user": 10,
+          "outside": 192,
+          "outside_system": 161,
+          "outside_user_nice": 29,
+          "residual": 178,
+          "residual_system": 157,
+          "residual_user_nice": 19,
+          "softirq": 2,
+          "steal": 0,
+          "system": 164,
+          "user": 22,
+          "worker_system": 3,
+          "worker_user": -7
+        }
+      }
+    ],
+    "v1/observer.json": [
+      {
+        "ids": [
+          "eth06-solo-diag-01-01-1",
+          "eth06-solo-diag-01-01-2"
+        ],
+        "off": {
+          "busy": 517,
+          "idle": 33,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "outside": 320,
+          "outside_system": 236,
+          "outside_user_nice": 62,
+          "softirq": 22,
+          "steal": 0,
+          "system": 368,
+          "user": 127,
+          "worker_system": 132,
+          "worker_user": 65
+        },
+        "on": {
+          "busy": 846,
+          "idle": 4,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "outside": 647,
+          "outside_system": 438,
+          "outside_user_nice": 191,
+          "softirq": 18,
+          "steal": 0,
+          "system": 575,
+          "user": 253,
+          "worker_system": 137,
+          "worker_user": 62
+        },
+        "on_first": false,
+        "on_minus_off": {
+          "busy": 329,
+          "idle": -29,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "outside": 327,
+          "outside_system": 202,
+          "outside_user_nice": 129,
+          "softirq": -4,
+          "steal": 0,
+          "system": 207,
+          "user": 126,
+          "worker_system": 5,
+          "worker_user": -3
+        }
+      },
+      {
+        "ids": [
+          "eth06-solo-diag-01-02-1",
+          "eth06-solo-diag-01-02-2"
+        ],
+        "off": {
+          "busy": 728,
+          "idle": 25,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "outside": 528,
+          "outside_system": 374,
+          "outside_user_nice": 139,
+          "softirq": 15,
+          "steal": 0,
+          "system": 510,
+          "user": 203,
+          "worker_system": 136,
+          "worker_user": 64
+        },
+        "on": {
+          "busy": 580,
+          "idle": 26,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "outside": 385,
+          "outside_system": 276,
+          "outside_user_nice": 88,
+          "softirq": 21,
+          "steal": 0,
+          "system": 405,
+          "user": 154,
+          "worker_system": 129,
+          "worker_user": 66
+        },
+        "on_first": true,
+        "on_minus_off": {
+          "busy": -148,
+          "idle": 1,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "outside": -143,
+          "outside_system": -98,
+          "outside_user_nice": -51,
+          "softirq": 6,
+          "steal": 0,
+          "system": -105,
+          "user": -49,
+          "worker_system": -7,
+          "worker_user": 2
+        }
+      },
+      {
+        "ids": [
+          "eth06-solo-diag-01-03-1",
+          "eth06-solo-diag-01-03-2"
+        ],
+        "off": {
+          "busy": 455,
+          "idle": 63,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "outside": 259,
+          "outside_system": 208,
+          "outside_user_nice": 37,
+          "softirq": 14,
+          "steal": 0,
+          "system": 333,
+          "user": 108,
+          "worker_system": 125,
+          "worker_user": 71
+        },
+        "on": {
+          "busy": 604,
+          "idle": 23,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "outside": 405,
+          "outside_system": 301,
+          "outside_user_nice": 84,
+          "softirq": 20,
+          "steal": 0,
+          "system": 426,
+          "user": 158,
+          "worker_system": 125,
+          "worker_user": 74
+        },
+        "on_first": true,
+        "on_minus_off": {
+          "busy": 149,
+          "idle": -40,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "outside": 146,
+          "outside_system": 93,
+          "outside_user_nice": 47,
+          "softirq": 6,
+          "steal": 0,
+          "system": 93,
+          "user": 50,
+          "worker_system": 0,
+          "worker_user": 3
+        }
+      },
+      {
+        "ids": [
+          "eth06-solo-diag-01-04-1",
+          "eth06-solo-diag-01-04-2"
+        ],
+        "off": {
+          "busy": 580,
+          "idle": 50,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "outside": 376,
+          "outside_system": 243,
+          "outside_user_nice": 119,
+          "softirq": 14,
+          "steal": 0,
+          "system": 385,
+          "user": 181,
+          "worker_system": 142,
+          "worker_user": 62
+        },
+        "on": {
+          "busy": 830,
+          "idle": 7,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "outside": 630,
+          "outside_system": 474,
+          "outside_user_nice": 139,
+          "softirq": 17,
+          "steal": 0,
+          "system": 612,
+          "user": 201,
+          "worker_system": 138,
+          "worker_user": 62
+        },
+        "on_first": false,
+        "on_minus_off": {
+          "busy": 250,
+          "idle": -43,
+          "iowait": 0,
+          "irq": 0,
+          "nice": 0,
+          "outside": 254,
+          "outside_system": 231,
+          "outside_user_nice": 20,
+          "softirq": 3,
+          "steal": 0,
+          "system": 227,
+          "user": 20,
+          "worker_system": -4,
+          "worker_user": 0
+        }
+      }
+    ]
+  },
+  "timing_eligible": false
+}

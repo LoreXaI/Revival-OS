@@ -30,7 +30,7 @@ La [fotografia della revisione 4](evidence/eth06/scope-v1/coverage.json) disting
 
 | ID | Responsabili | Stato e prova | Prossimo riscontro |
 |---|---|---|---|
-| F0.1 | A3, B1 | Controllo dashboard concluso. [Otto GET da RAM](eth06.md#la-dashboard-spiega-la-pausa-fra-quarta-e-quinta-consegna), zero ritrasmissioni e segno misto sul tempo occupato. Conservare la coppia 05 e le derive inverse. La richiesta 5 era pendente alla quarta consegna, la 6 è stata inviata poco dopo. CPU di sistema, osservatore e altri processi da separare. | [Coppia con censimenti](eth06.md#quanto-resta-fuori-dal-worker) acquisita. Separare processi brevi e lavoro delle guardie. Controllare kernel, IRQ, softirq, reclaim, fault, writeback, CESA e cambi di contesto senza sommare di nuovo il worker. |
+| F0.1 | A3, B1 | Controllo dashboard concluso. [Otto GET da RAM](eth06.md#la-dashboard-spiega-la-pausa-fra-quarta-e-quinta-consegna), zero ritrasmissioni e segno misto sul tempo occupato. Conservare la coppia 05 e le derive inverse. La richiesta 5 era pendente alla quarta consegna, la 6 è stata inviata poco dopo. [CPU esterna e sorveglianza](eth06.md#dove-cercare-il-tempo-cpu-fuori-dal-worker) concordano sul GET completo, meno sui primi 4 s. | [Coppia con censimenti](eth06.md#quanto-resta-fuori-dal-worker) acquisita. Separare processi brevi e lavoro delle guardie. Controllare kernel, IRQ, softirq, reclaim, fault, writeback, CESA e cambi di contesto senza sommare di nuovo il worker. |
 | F0.2 | A, B | Sospeso il confronto prestazionale. [Soglie MEM-03](evidence/mem03-close/v1/protocol-v1.json) invariate. | Correggere solo effetti dimostrati del banco. Sei coppie A/A valide prima del confronto fra patch. |
 
 ## F1 · LAN e TCP
@@ -38,7 +38,7 @@ La [fotografia della revisione 4](evidence/eth06/scope-v1/coverage.json) disting
 | ID | Responsabili | Stato e prova | Prossimo riscontro |
 |---|---|---|---|
 | F1.1 | A3, B2 | [24 finestre native](eth06.md#le-ritrasmissioni-seguono-la-fine-della-scrittura) valide e un tentativo escluso. Tre coppie di host nei due versi, 4 e 8 MiB/s e domanda libera. | Preservare i profili dei client, gli scarti e le differenze di topologia. |
-| F1.2 | A2, A3, B2 | [Cadenza e taglia delle scritture](eth06.md#controprova-a-domanda-costante) verificate. [QK-TCP](eth06.md#qk-tcp-serve-il-marvell-per-produrre-la-stessa-firma) riproduce firme analoghe con cause diverse. | Restano aperti tempi di ACK fisici, rapporti per socket e finestre TCP del mittente. |
+| F1.2 | A2, A3, B2 | [Cadenza e taglia delle scritture](eth06.md#controprova-a-domanda-costante) verificate. [QK-TCP](eth06.md#qk-tcp-serve-il-marvell-per-produrre-la-stessa-firma) riproduce firme analoghe con cause diverse. [QK-W02](eth06.md#finestra-tcp-e-taglio-interno-alla-risposta) respinge la regola del taglio sempre uguale alla finestra. | Restano aperti tempi di ACK fisici, rapporti per socket e finestre TCP del mittente. |
 | F1.3 | A3, B2 | [Tre gruppi con due flussi](eth06.md#due-flussi-su-ge0) su RAM, con domanda totale di 4 MiB/s. | [Controlli singoli a 2 MiB/s](eth06.md#un-flusso-a-2-mibs) chiusi nei due versi. Repliche appaiate per stimare l’effetto della concorrenza. |
 | F1.4 | A3, B1, B2 | Parziale. [Dati storici](eth06.md#che-cosa-spiegano-i-64-byte-di-scarto-nello-storico) disponibili. | Misurare NFS e SMB isolati e concorrenti a pari domanda. Separare costi per MiB, tempi di servizio e ritrasmissioni per segmento e per byte. |
 
@@ -49,9 +49,9 @@ L'estensione TX appartiene a F2. L'analisi di RX, NAPI e dei due percorsi simult
 | ID | Perimetro | Stato e prova | Prossimo riscontro |
 |---|---|---|---|
 | F2.SEG | A1, B | [Controprova TSO/GSO](eth06.md#controprova-fisica-su-ge0-verso-ryzen) chiusa. Deriva CPU 18,92% a domanda costante e arresto IRQ a domanda libera. Ripristino verificato. | Nessun nuovo tentativo a soglia modificata. Approfondire la distribuzione degli eventi in F2. |
-| F2.1 | Costo della sonda | Sonda v4 applicabile e reversibile su H3. Verifiche host di TX, reclaim e decodifica superate. | Verificare clock, wrap, campioni persi, ARM, NETPOLL e QEMU. Ripetere i controlli C e Orion sulla build finale. Confrontare H3, sonda spenta e sonda accesa. Se altera le graduatorie limitare l'interpretazione. |
+| F2.1 | Costo della sonda | Sonda v4 applicabile e reversibile su H3. Controlli host, compilazione oggetto ARM e rifiuto NETPOLL verificati. | Verificare clock, wrap, campioni persi, collegamento kernel e QEMU. Ripetere i controlli C e Orion sulla build finale. Confrontare H3, sonda spenta e sonda accesa. Se altera le graduatorie limitare l'interpretazione. |
 | F2.2 | Produzione TX | [Geometria osservata](eth06.md#perche-possono-aumentare-gli-interrupt) a livello di porta. | Contare ingresso SKB, ramo attraversato, segmenti TSO, descrittori e trame. Distinguere lavoro a monte e nel driver. |
-| F2.3 | Completamenti e IRQ | La richiesta a fine SKB interviene anche nel rilascio del buffer. Il replay host distingue le cause, incluse quelle simultanee. Sul silicio rimangono da attribuire. | Distinguere TX, TX_END, RX, link e combinazioni. Misurare recuperi per poll, riarmi, lock, occupazione, stop e ripresa delle code. |
+| F2.3 | Completamenti e IRQ | La richiesta a fine SKB interviene anche nel rilascio del buffer. Il replay host distingue le cause, incluse quelle simultanee. [54 confronti sintetici](eth06.md#quanto-cambia-se-il-lavoro-avviene-al-completamento) separano invio e recupero. Sul silicio le cause restano da attribuire. | Distinguere TX, TX_END, RX, link e combinazioni. Misurare recuperi per poll, riarmi, lock, occupazione, stop e ripresa delle code. |
 | F2.4 | DMA e memoria | [Costi unitari aperti](eth06.md#dalle-operazioni-ai-costi). | Separare map e unmap per tipo, lunghezza e allineamento, copie, linearizzazioni ed errori. Verificare la pulizia dopo errori solo offline. |
 | F2.5 | RX e NAPI | Ritrasmissioni con DSACK lato mittente nelle prove verso GE0. Causa aperta. | Correlare coalescenza, ingresso, ultima lettura MAIN, budget zero, refill, completamento negato, repoll, riarmo, uscita e ACK. |
 | F2.6 | Concorrenza | Prova GE0 nei due versi acquisita. Interferenza fra porte da misurare. | Controllo GE0, poi F4. Separare attesa, tempo CPU e attività autonoma DMA sul core condiviso. |
@@ -92,7 +92,7 @@ Per ciascuna variante controllare integrità, più client, fork, annullamento, r
 
 | ID | Responsabili | Stato e prova | Prossimo riscontro |
 |---|---|---|---|
-| F4.1 | B2, B3 | GE1 scollegata, i3 sulla LAN, gestione su GE0. Sette listener su indirizzo generico e isolamento insufficiente su H3. | Verificare identità fisica, isolamento dei servizi, profilo locale temporaneo i3 e ritorno indipendente da SSH prima del cavo. A fine turno ripristinare LAN, profilo i3, GE1 e listener. |
+| F4.1 | B2, B3 | GE1 scollegata, i3 sulla LAN, gestione su GE0. Sette listener su indirizzo generico e isolamento insufficiente su H3. Anche al primo guest di prova mancano le dipendenze VETH e Page Pool. | Verificare identità fisica, isolamento dei servizi, profilo locale temporaneo i3 e ritorno indipendente da SSH prima del cavo. A fine turno ripristinare LAN, profilo i3, GE1 e listener. |
 | F4.2 | B, B2 | In attesa dell'isolamento e dell'operatore. | Quiete, entrambe le porte isolate, TX/TX, RX/RX, TX/RX, RX/TX e ordine di partenza invertito. |
 | F4.3 | A2, B1, B2 | Capacità e qualità del servizio aperte. | Offerta uguale per porta, stesso totale e domanda libera. Scambiare ruoli SMB o DLNA e NFS o HTTP, misurare sovrapposizione, starvation e recupero. |
 
@@ -100,7 +100,7 @@ Per ciascuna variante controllare integrità, più client, fork, annullamento, r
 
 | ID | Responsabili | Stato e prova | Prossimo riscontro |
 |---|---|---|---|
-| F5.1 | A1, A2 | [Due porte e geometrie](eth06.md#previsioni-congelate) simulate. QK-TCP separa i meccanismi dello stack. | Collegare produzione, ACK, code, memoria, TSO, DMA e NAPI dove le osservazioni sono identificabili. |
+| F5.1 | A1, A2 | [Due porte e geometrie](eth06.md#previsioni-congelate) simulate. QK-TCP separa i meccanismi dello stack. Simulati anche i costi per descrittore in NAPI. | Collegare produzione, ACK, code, memoria, TSO, DMA e NAPI dove le osservazioni sono identificabili. |
 | F5.2 | A2, A3, B | Calibrazione aperta. [Previsioni GE0](eth06.md#riserva-predittiva-ge0) fissate prima dei dati. [Riserva consumata](eth06.md#verifica-della-previsione), stesso avvio, nessuna taratura. | Una sola valutazione per sessione. Misurare dispersione, errore assoluto e relativo, copertura e ordine. Riserva separata ETH06-F4-R fra porte. Dichiarare la dipendenza se si condivide l'avvio. |
 | F5.3 | A, A2 | Nessun nuovo coefficiente adottato. | Confrontare errori e inversioni SIM-05. Portare a SIM-07 le ipotesi discriminanti con provenienza, controlli, vecchi profili e limiti. |
 

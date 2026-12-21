@@ -2,7 +2,7 @@
 
 **Il confronto è aperto.** Il controllo Samba resta variabile anche senza ritrasmissioni. La configurazione di servizio rimane H3 con S1 sulla [candidata 1.91](https://github.com/LoreXaI/Revival-OS/commit/8caabe228351774008f58f93c66f67821f08e9f4). Per decidere su direct e socket serve un riferimento ripetibile. La sonda di laboratorio ETH-T0 resta separata.
 
-[Copertura F0–F6](eth06-coverage.md) · [Collaudi](index.md) · [Decisioni MEM-03](mem03-close.md) · [Simulazione QK-01](qk01.md) · [Sorgenti e test](https://github.com/LoreXaI/Revival-OS/tree/147e2d75ebc2dff3790d688c4765e163421eeb6f/tools/kirkwood-sim/qk01/eth06)
+[Copertura F0–F6](eth06-coverage.md) · [Collaudi](index.md) · [Decisioni MEM-03](mem03-close.md) · [Simulazione QK-01](qk01.md) · [Sorgenti e test](https://github.com/LoreXaI/Revival-OS/tree/9b50c0a15ddc0e67a9d353ff522a156cbd3ea410/tools/kirkwood-sim/qk01/eth06)
 
 ## La dashboard spiega la pausa fra quarta e quinta consegna?
 
@@ -37,6 +37,16 @@ Gli altri processi comprendono l'osservatore, che consuma circa 16 ms di CPU sul
 Il campo system spiega gran parte della variazione contabile. Restano da identificare il lavoro di breve durata, il contributo delle guardie e gli eventuali effetti indiretti del campionamento. Il residuo non localizza il lavoro fra due READ e la coppia non dimostra causalità. Il confronto prestazionale Samba rimane sospeso.
 
 [Censimenti aggregati](evidence/eth06/accounting-v1/census.json) · [Metodo](evidence/eth06/accounting-v1/manifest.json) · [Impronte](evidence/eth06/accounting-v1/SHA256SUMS.txt)
+
+### Dove cercare il tempo CPU fuori dal worker
+
+Nelle quattro coppie diagnostiche, la differenza ON meno OFF della CPU esterna al worker ha lo stesso segno della variazione del tempo trascorso nelle richieste di sorveglianza in 4 coppie su 4. La coppia contabile separata è concorde. Limitando l'osservazione ai primi 5 secondi del GET la concordanza rimane 4/4, scende a 3/4 nei primi 4 secondi e a 2/4 nei 4 secondi precedenti il GET. La fine del GET dipende dal carico. Una richiesta più lunga può essere sia causa sia conseguenza della contesa.
+
+Il tempo di risposta della sorveglianza include attese. I tick dei figli compaiono nel padre quando li raccoglie e possono comprendere lavoro precedente alla finestra. Per isolare il costo della misura serve seguire interi cicli a riposo e sotto carico con la stessa sorveglianza, identificando i figli già presenti e quelli che terminano dopo il confine. Restano sospesi il confronto prestazionale Samba e ogni attribuzione al solo guardiano.
+
+[Contabilità e metodo](https://github.com/LoreXaI/Revival-OS/tree/9b50c0a15ddc0e67a9d353ff522a156cbd3ea410/tools/kirkwood-sim/qk01/eth06/F0.md)
+
+[Intervalli relativi](evidence/eth06/health-v1/health.json) · [Tick CPU](evidence/eth06/health-v1/ticks.json) · [Confronti](evidence/eth06/health-v1/contrast.json) · [manifesto](evidence/eth06/health-v1/manifest.json) · [impronte](evidence/eth06/health-v1/SHA256SUMS.txt)
 
 ## Riferimento TCP iniziale
 
@@ -184,6 +194,23 @@ Il prossimo confronto utile mantiene fissi MSS, ritmo e ordine delle READ e vari
 
 [Manifesto QK-TCP](evidence/eth06/qk-tcp-v1/manifest.json) · [Impronte QK-TCP](evidence/eth06/qk-tcp-v1/SHA256SUMS.txt)
 
+### Finestra TCP e taglio interno alla risposta
+
+QK-W02 ripete in quattro avvii ARM926 isolati lo stesso carico di Samba r4 con dieci READ complete da 122.880 o 122.944 B e varia la finestra TCP annunciata. Con MSS di 1.448 byte, senza timestamp né scala della finestra, il primo taglio interno più frequente cambia così.
+
+| Finestra annunciata (B) | Primo taglio (B) | Risposte con questo taglio |
+| ---: | ---: | ---: |
+| 65.535 | 65.535 | 9/10 |
+| 49.152 | 49.152 | 9/10 |
+| 32.768 | 64.624 | 9/10 |
+| 65.535 al ritorno | 65.535 | 9/10 |
+
+L'esito della previsione è misto. A 32.768 B, 64.624 corrisponde a 22 MSS più la finestra. Il taglio coincide con il bordo calcolato dall'ultimo ACK visibile nella traccia del collegamento fra proxy usernet e guest. Il proxy termina TCP e la finestra vale solo su questa tratta. La cattura non dice quando lo stack ha elaborato l'ACK. Più avanti sette risposte mostrano anche un segmento di 376 B. Quella lunghezza da sola non identifica una scrittura da 64 KiB. La prossima discriminante è far variare il bordo attorno a 22 MSS, conservando identici carico e ritorno al controllo.
+
+[Metodo QK-W02 e limiti](https://github.com/LoreXaI/Revival-OS/tree/9b50c0a15ddc0e67a9d353ff522a156cbd3ea410/tools/kirkwood-sim/qk01/eth06/qk_tcp/WINDOW.md)
+
+[Previsione](evidence/eth06/qk-window-v1/plan.json) · [Trame ridotte](evidence/eth06/qk-window-v1/window.json.gz) · [Risultati](evidence/eth06/qk-window-v1/summary.json) · [manifesto](evidence/eth06/qk-window-v1/manifest.json) · [impronte](evidence/eth06/qk-window-v1/SHA256SUMS.txt)
+
 ## Come distinguere i due percorsi software
 
 Il driver [implementa TSO in software](https://github.com/torvalds/linux/commit/3ae8f4e0b98). Quando il driver riceve uno SKB aggregato può costruire le testate con `txq_submit_tso()`. In alternativa lo stack può segmentare prima della consegna. [Linux 6.12.119](https://github.com/gregkh/linux/blob/v6.12.119/net/core/sock.c#L2553-L2585) può mantenere GSO sul socket TCP anche con GSO spento sulla porta.
@@ -230,7 +257,19 @@ Con ETH-T0 si potranno contare mapping, rilasci, copie di frammenti piccoli, lin
 
 Il [replay su H3](https://github.com/LoreXaI/Revival-OS/tree/c94c5ff8bda7609fe10971cb45e2cd882a1e94b8/tools/kirkwood-sim/qk01/eth06/t0) controlla la compatibilità della sonda sperimentale v4 con il driver di riferimento. Le due vie di applicazione della patch producono lo stesso sorgente e sono reversibili. Le prove host distinguono ingresso IRQ, cause simultanee, poll NAPI e recupero dei descrittori. Il decodificatore respinge 19 acquisizioni incoerenti. Il bit di richiesta IRQ sul descrittore finale interviene anche nel rilascio del buffer. Rimane invariato.
 
-Prima della misura fisica occorrono compilazione ARM, regressioni, verifica del clock, costo della sonda e conteggio degli eventi persi. Il replay host lascia aperto il peso dei singoli eventi sul NAS.
+Prima della misura fisica occorrono collegamento del kernel, regressioni, verifica del clock, costo della sonda e conteggio degli eventi persi. Il replay host lascia aperto il peso dei singoli eventi sul NAS.
+
+### Quanto cambia se il lavoro avviene al completamento
+
+Il simulatore mantiene fisso il lavoro aggiunto per descrittore e lo addebita, a turno, all'invio o al recupero in NAPI. I 54 confronti coprono sei calendari di offerta, tre limiti di aggregazione (1, 8, 32 segmenti per SKB) e tre costi ipotetici (250, 1.000, 4.000 ns). Negli scenari concorrenti i due produttori usano la stessa coda. La simulazione non riproduce due connessioni TCP indipendenti. Le durate fino al completamento MAC escludono la consegna al client e l'ACK.
+
+Spostando il lavoro sul recupero, gli interrupt diminuiscono in 17 casi e restano uguali negli altri 37. Il p95 del tempo fino al MAC diminuisce in 53 casi, mentre il p95 della durata del poll cresce in 52. Il caso più istruttivo è quello con due produttori a 2 MiB/s sfasati di 250 µs, limite 8 e 4 µs ipotetici per descrittore. A parità di 736 descrittori e 2,944 ms aggiunti per braccio si risparmiano 16 interrupt e 70,72 µs di CPU occupata. Crescono però il p95 fino al MAC di 17,877 µs, il p95 del poll di 116,730 µs e il picco di occupazione dell'anello di 44 descrittori. Questi risultati orientano le misure di ETH-T0. Nessun coefficiente è ricavato dal banco.
+
+La sonda v4 compila come oggetto ARM sul profilo H3. Aggiunge 6.604 B di testo secondo GNU size e 95.584 B di BSS. Il controllo con NETPOLL respinge la combinazione non supportata. Restano da verificare l'immagine completa, il consumo effettivo di memoria e l'effetto della raccolta sul banco. Il lettore distingue i poll esclusi dal campionamento dai record persi e conserva separati TX, TX_END e i recuperi forzati.
+
+[Oggetto ARM e dimensioni](https://github.com/LoreXaI/Revival-OS/tree/9b50c0a15ddc0e67a9d353ff522a156cbd3ea410/tools/kirkwood-sim/qk01/eth06/t0/arm) · [Lettore dei completamenti](https://github.com/LoreXaI/Revival-OS/tree/9b50c0a15ddc0e67a9d353ff522a156cbd3ea410/tools/kirkwood-sim/qk01/eth06/completion_probe.py)
+
+[Simulazioni](evidence/eth06/stage-v1/screen.json) · [Tre acquisizioni sintetiche](evidence/eth06/stage-v1/banks.json) · [manifesto](evidence/eth06/stage-v1/manifest.json) · [impronte](evidence/eth06/stage-v1/SHA256SUMS.txt)
 
 ## Previsioni congelate
 

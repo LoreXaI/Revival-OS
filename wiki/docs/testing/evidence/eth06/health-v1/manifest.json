@@ -1,0 +1,22 @@
+{
+  "attachments": {
+    "contrast.json": "421455d1420379008dde9c4ba20456b4adc0e1554fb73fa8086b46261092644d",
+    "health.json": "a7a65ce2a9d6a11b6e351499cae79152ee63ae1b3a57613969cee9475a8fdd2f",
+    "ticks.json": "397c5dce3c06230287e3411d3dff1aa0b1c3701cc7889c1ad37370bf9ac8229d"
+  },
+  "fit_allowed": false,
+  "promotion": false,
+  "reproduce": [
+    "Da qk01 con E impostata alla radice degli allegati eth06. I grezzi privati servono solo per ricreare health.json.",
+    "python3 -B -m eth06.f0_health \"$E\" | cmp - \"$E/health-v1/contrast.json\"",
+    "python3 -B -m eth06.f0_ticks \"$E\" | cmp - \"$E/health-v1/ticks.json\""
+  ],
+  "sources": {
+    "accounting_sha256": "a3dfb7a09d40fed41a626351256e9e2db3ac71d8d86256907c8872a0fe58fe0a",
+    "code": "9b50c0a15ddc0e67a9d353ff522a156cbd3ea410",
+    "diagnostic_sha256": "fcbd85eeaaa3ca6a133d91a2037d04f8cf6fcf7ec3465f8bd9ffc92645c51283",
+    "path": "tools/kirkwood-sim/qk01/eth06/F0.md"
+  },
+  "topic": "eth06",
+  "version": "health-v1"
+}

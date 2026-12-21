@@ -1,0 +1,21 @@
+{
+  "attachments": {
+    "plan.json": "1cbd7a3c0c855c7dfbf3cabcbb17bc04c8bd3501fea167957f94e7d3bc0e6ec6",
+    "summary.json": "8fb1a4c4e6c86510c6521eadc783de4dd783bb8c466ec42f3b95f929a64c2a09",
+    "window.json.gz": "5b21bcc3fadd900137b0288b4203af5d3a96091595151794c01666e01d57010a"
+  },
+  "fit_allowed": false,
+  "promotion": false,
+  "reproduce": [
+    "Da qk01 con D impostata alla cartella qk-window-v1.",
+    "python3 -B -m eth06.qk_tcp.verify_limit \"$D/plan.json\" \"$D/window.json.gz\" | tail -1 | cmp - \"$D/summary.json\"",
+    "python3 -B -m unittest test_eth06_limit"
+  ],
+  "sources": {
+    "code": "9b50c0a15ddc0e67a9d353ff522a156cbd3ea410",
+    "path": "tools/kirkwood-sim/qk01/eth06/qk_tcp/WINDOW.md",
+    "reference": "7f4d88a002b721b95aec9897e8a9fe3c31ffff5f"
+  },
+  "topic": "eth06",
+  "version": "qk-window-v1"
+}

@@ -1,0 +1,337 @@
+[
+  {
+    "bank": 0,
+    "denominator_ratios": {
+      "ie_normal_per_irq": 0.0,
+      "ie_normal_per_irq_with_tx": null,
+      "tx_desc_per_poll": 0.0
+    },
+    "dma_elapsed_ns": null,
+    "fit_allowed": false,
+    "irq": {
+      "ext_summary_only": 0,
+      "link_only": 0,
+      "mixed": 0,
+      "none": 1,
+      "observations": 1,
+      "rx_only": 0,
+      "tx_end_only": 0,
+      "tx_including_mixed": 0,
+      "tx_only": 0
+    },
+    "irq_overlap_ns": null,
+    "map_cpu_ns": null,
+    "napi_reads": {
+      "ext_summary_only": 0,
+      "link_only": 0,
+      "mixed": 0,
+      "none": 0,
+      "observations": 0,
+      "rx_only": 0,
+      "tx_end_only": 0,
+      "tx_including_mixed": 0,
+      "tx_only": 0
+    },
+    "normal_reclaimed_ie": 0,
+    "polls": 769,
+    "request_balance": 0,
+    "requests": 0,
+    "sample": {
+      "body_elapsed_p95_ns": null,
+      "complete": false,
+      "lost": 1,
+      "outcomes": {
+        "zero": 256
+      },
+      "saved": 256,
+      "stride": 3,
+      "unsampled": 512,
+      "work": {
+        "empty": 256
+      }
+    },
+    "schema": "eth06-v4-review-v1",
+    "source": "ring_source",
+    "stop_flags": {},
+    "tx": {
+      "descriptors": 0,
+      "inferred_maps": 0,
+      "linear_attempt": 0,
+      "linear_ok": 0,
+      "map_fail": 0,
+      "map_minus_unmap": 0,
+      "map_ok": 0,
+      "map_page": 0,
+      "map_single": 0,
+      "reclaimed": 0,
+      "ring": {
+        "drain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fill": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lower_edges": [
+          0,
+          1,
+          16,
+          64,
+          148,
+          256,
+          295,
+          384
+        ],
+        "time_weighted": null,
+        "weighting": "events"
+      },
+      "ring_peak": 0,
+      "stops": 0,
+      "submitted_frames": 0,
+      "tso_segments": 0,
+      "tso_skb": 0,
+      "tx_skb": 0,
+      "unmap": 0,
+      "unmap_page": 0,
+      "unmap_single": 0,
+      "wakes": 0
+    }
+  },
+  {
+    "bank": 1,
+    "denominator_ratios": {
+      "ie_normal_per_irq": 0.0,
+      "ie_normal_per_irq_with_tx": null,
+      "tx_desc_per_poll": 0.0
+    },
+    "dma_elapsed_ns": null,
+    "fit_allowed": false,
+    "irq": {
+      "ext_summary_only": 0,
+      "link_only": 0,
+      "mixed": 0,
+      "none": 1,
+      "observations": 1,
+      "rx_only": 0,
+      "tx_end_only": 0,
+      "tx_including_mixed": 0,
+      "tx_only": 0
+    },
+    "irq_overlap_ns": null,
+    "map_cpu_ns": null,
+    "napi_reads": {
+      "ext_summary_only": 0,
+      "link_only": 0,
+      "mixed": 0,
+      "none": 0,
+      "observations": 0,
+      "rx_only": 0,
+      "tx_end_only": 0,
+      "tx_including_mixed": 0,
+      "tx_only": 0
+    },
+    "normal_reclaimed_ie": 0,
+    "polls": 30,
+    "request_balance": 0,
+    "requests": 0,
+    "sample": {
+      "body_elapsed_p95_ns": null,
+      "complete": false,
+      "lost": 0,
+      "outcomes": {
+        "zero": 10
+      },
+      "saved": 10,
+      "stride": 3,
+      "unsampled": 20,
+      "work": {
+        "empty": 10
+      }
+    },
+    "schema": "eth06-v4-review-v1",
+    "source": "ring_source",
+    "stop_flags": {},
+    "tx": {
+      "descriptors": 0,
+      "inferred_maps": 0,
+      "linear_attempt": 0,
+      "linear_ok": 0,
+      "map_fail": 0,
+      "map_minus_unmap": 0,
+      "map_ok": 0,
+      "map_page": 0,
+      "map_single": 0,
+      "reclaimed": 0,
+      "ring": {
+        "drain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fill": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lower_edges": [
+          0,
+          1,
+          16,
+          64,
+          148,
+          256,
+          295,
+          384
+        ],
+        "time_weighted": null,
+        "weighting": "events"
+      },
+      "ring_peak": 0,
+      "stops": 0,
+      "submitted_frames": 0,
+      "tso_segments": 0,
+      "tso_skb": 0,
+      "tx_skb": 0,
+      "unmap": 0,
+      "unmap_page": 0,
+      "unmap_single": 0,
+      "wakes": 0
+    }
+  },
+  {
+    "bank": 0,
+    "denominator_ratios": {
+      "ie_normal_per_irq": 1.0,
+      "ie_normal_per_irq_with_tx": 1.0,
+      "tx_desc_per_poll": 0.5
+    },
+    "dma_elapsed_ns": null,
+    "fit_allowed": false,
+    "irq": {
+      "ext_summary_only": 0,
+      "link_only": 0,
+      "mixed": 0,
+      "none": 0,
+      "observations": 1,
+      "rx_only": 0,
+      "tx_end_only": 0,
+      "tx_including_mixed": 1,
+      "tx_only": 1
+    },
+    "irq_overlap_ns": null,
+    "map_cpu_ns": null,
+    "napi_reads": {
+      "ext_summary_only": 0,
+      "link_only": 0,
+      "mixed": 0,
+      "none": 1,
+      "observations": 2,
+      "rx_only": 0,
+      "tx_end_only": 0,
+      "tx_including_mixed": 1,
+      "tx_only": 1
+    },
+    "normal_reclaimed_ie": 1,
+    "polls": 2,
+    "request_balance": -1,
+    "requests": 0,
+    "sample": {
+      "body_elapsed_p95_ns": null,
+      "complete": true,
+      "lost": 0,
+      "outcomes": {
+        "denied": 1,
+        "zero": 1
+      },
+      "saved": 2,
+      "stride": 1,
+      "unsampled": 0,
+      "work": {
+        "empty": 1,
+        "tx": 1
+      }
+    },
+    "schema": "eth06-v4-review-v1",
+    "source": "ring_source",
+    "stop_flags": {},
+    "tx": {
+      "descriptors": 0,
+      "inferred_maps": 0,
+      "linear_attempt": 0,
+      "linear_ok": 0,
+      "map_fail": 0,
+      "map_minus_unmap": -1,
+      "map_ok": 0,
+      "map_page": 0,
+      "map_single": 0,
+      "reclaimed": 1,
+      "ring": {
+        "drain": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fill": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lower_edges": [
+          0,
+          1,
+          16,
+          64,
+          148,
+          256,
+          295,
+          384
+        ],
+        "time_weighted": null,
+        "weighting": "events"
+      },
+      "ring_peak": 0,
+      "stops": 0,
+      "submitted_frames": 0,
+      "tso_segments": 0,
+      "tso_skb": 0,
+      "tx_skb": 0,
+      "unmap": 1,
+      "unmap_page": 0,
+      "unmap_single": 1,
+      "wakes": 1
+    }
+  }
+]

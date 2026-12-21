@@ -1,0 +1,62 @@
+{
+  "base_runner_sha256": "c94e50012f69bb4fbb82b87b7bbb8dee5f0b6006175c03604e2487e21c34a0c2",
+  "cap_B": 8388608,
+  "criterion": "A,D controls each need at least 8 of 10 first interior cuts at 65535. B,C each at least 8 of 10 at own W supports tracking. Both at least 8 at 65535 support unchanged. Otherwise mixed or controls unstable. No causal inference outside this proxy.",
+  "exclusions": "Keep failures separate. No usable verdict for wrong SYN/ACK, timing assumptions violated by concurrency, missing integrity or discontinuities. No physical timing, fit or extrapolation.",
+  "expected_syn": {
+    "interpretation": "SYN always raw; no scaling on later ACKs unless negotiated on both SYNs. Expect fixed unscaled advertisement after filter. Verify every ACK, effective MSS using observed full segments.",
+    "peer_mss": 1460,
+    "scale": null,
+    "server_mss": 1448,
+    "timestamp": false
+  },
+  "fit_allowed": false,
+  "mtu": 1488,
+  "primary": "per READ first interior short-segment end relative to response start and length; count exact matches at W and at 65535 per ten. Report no internal cut, other offsets and all multiples.",
+  "receiver": "Slirp, restricted usernet loopback",
+  "requests_B": [
+    122880,
+    122944,
+    120032,
+    120048,
+    120064,
+    120064,
+    120048,
+    120032,
+    122944,
+    122880,
+    4096
+  ],
+  "runs": [
+    {
+      "advertised_B": 65535,
+      "expected_short_B": 375,
+      "full_count": 45,
+      "id": "a"
+    },
+    {
+      "advertised_B": 49152,
+      "expected_short_B": 1368,
+      "full_count": 33,
+      "id": "b"
+    },
+    {
+      "advertised_B": 32768,
+      "expected_short_B": 912,
+      "full_count": 22,
+      "id": "c"
+    },
+    {
+      "advertised_B": 65535,
+      "expected_short_B": 375,
+      "full_count": 45,
+      "id": "d"
+    }
+  ],
+  "schedule": "identical unpaced sequential READs, one outstanding, 10 full-size comparisons and 16 byte terminal check",
+  "schema": "ETH06-QK-W02",
+  "sender": "guest Samba r4 ARM926 QEMU 8139cp",
+  "sim_commit": "7f4d88a002b721b95aec9897e8a9fe3c31ffff5f",
+  "source_kind": "emulated",
+  "treatment": "one private Unix frame filter for every run. Only adjust advertised TCP window on synthetic client SYN and all ACKs toward the guest. Keep checksums consistent."
+}
