@@ -1,0 +1,200 @@
+{
+  "schema": "lighttpd-arm-mem-v1",
+  "fit_allowed": false,
+  "scope": "One ARM926 guest, separate server PIDs in 5/32/128 order. Static 3-byte payload. Client shares libraries. No device.",
+  "units": "KiB except cap, opens, ok, established (est), file descriptors (fd). Lower-case rss, pss, private from smaps, summed in KiB per mapping.",
+  "inputs": {
+    "guest.log": "229f4d2f8ce4c9ec58e570773a3f895f7aad9db2d495a87aa51a947fa7e0591a",
+    "https-guest.arm": "f50c508fc7a3df8dea8c9baeda84dfb3d7f708488e5b476cc34b8c5dc0b7317e",
+    "PLAN.sha256": "f579302012dfd73c160daf90ed0e010f414abe7f475a6a2eecd392948a45a86f",
+    "extract.py": "047961cdde92fdf274732461fb97f2516916cf56db78c9d0713b50630c7634aa"
+  },
+  "tls": "52 verified TLSv1.3 TLS_CHACHA20_POLY1305_SHA256 HTTP/1.1",
+  "series": [
+    {
+      "cap": 5,
+      "ok": 132,
+      "opens": 22
+    },
+    {
+      "cap": 32,
+      "ok": 132,
+      "opens": 4
+    },
+    {
+      "cap": 128,
+      "ok": 132,
+      "opens": 2
+    }
+  ],
+  "samples": [
+    {
+      "cap": 5,
+      "stage": "start",
+      "est": 0,
+      "fd": 7,
+      "VmSize": 7256,
+      "VmHWM": 6416,
+      "VmRSS": 6416,
+      "RssAnon": 864,
+      "RssFile": 0,
+      "rss": 6416,
+      "pss": 4096,
+      "private": 1776
+    },
+    {
+      "cap": 5,
+      "stage": "after_132",
+      "est": 0,
+      "fd": 8,
+      "VmSize": 7392,
+      "VmHWM": 6924,
+      "VmRSS": 6924,
+      "RssAnon": 988,
+      "RssFile": 0,
+      "rss": 6924,
+      "pss": 4152,
+      "private": 1380
+    },
+    {
+      "cap": 5,
+      "stage": "eight",
+      "est": 8,
+      "fd": 16,
+      "VmSize": 7508,
+      "VmHWM": 7024,
+      "VmRSS": 7024,
+      "RssAnon": 1088,
+      "RssFile": 0,
+      "rss": 7024,
+      "pss": 4252,
+      "private": 1480
+    },
+    {
+      "cap": 5,
+      "stage": "closed",
+      "est": 0,
+      "fd": 8,
+      "VmSize": 7508,
+      "VmHWM": 7024,
+      "VmRSS": 7024,
+      "RssAnon": 1088,
+      "RssFile": 0,
+      "rss": 7024,
+      "pss": 4252,
+      "private": 1480
+    },
+    {
+      "cap": 32,
+      "stage": "start",
+      "est": 0,
+      "fd": 7,
+      "VmSize": 7256,
+      "VmHWM": 6476,
+      "VmRSS": 6476,
+      "RssAnon": 864,
+      "RssFile": 0,
+      "rss": 6476,
+      "pss": 3850,
+      "private": 1224
+    },
+    {
+      "cap": 32,
+      "stage": "after_132",
+      "est": 0,
+      "fd": 8,
+      "VmSize": 7392,
+      "VmHWM": 6904,
+      "VmRSS": 6904,
+      "RssAnon": 972,
+      "RssFile": 0,
+      "rss": 6904,
+      "pss": 4118,
+      "private": 1332
+    },
+    {
+      "cap": 32,
+      "stage": "eight",
+      "est": 8,
+      "fd": 16,
+      "VmSize": 7508,
+      "VmHWM": 7016,
+      "VmRSS": 7016,
+      "RssAnon": 1084,
+      "RssFile": 0,
+      "rss": 7016,
+      "pss": 4230,
+      "private": 1444
+    },
+    {
+      "cap": 32,
+      "stage": "closed",
+      "est": 0,
+      "fd": 8,
+      "VmSize": 7508,
+      "VmHWM": 7016,
+      "VmRSS": 7016,
+      "RssAnon": 1084,
+      "RssFile": 0,
+      "rss": 7016,
+      "pss": 4230,
+      "private": 1444
+    },
+    {
+      "cap": 128,
+      "stage": "start",
+      "est": 0,
+      "fd": 7,
+      "VmSize": 7256,
+      "VmHWM": 6468,
+      "VmRSS": 6468,
+      "RssAnon": 864,
+      "RssFile": 0,
+      "rss": 6468,
+      "pss": 3842,
+      "private": 1216
+    },
+    {
+      "cap": 128,
+      "stage": "after_132",
+      "est": 0,
+      "fd": 8,
+      "VmSize": 7392,
+      "VmHWM": 6892,
+      "VmRSS": 6892,
+      "RssAnon": 968,
+      "RssFile": 0,
+      "rss": 6892,
+      "pss": 4106,
+      "private": 1320
+    },
+    {
+      "cap": 128,
+      "stage": "eight",
+      "est": 8,
+      "fd": 16,
+      "VmSize": 7508,
+      "VmHWM": 7008,
+      "VmRSS": 7008,
+      "RssAnon": 1084,
+      "RssFile": 0,
+      "rss": 7008,
+      "pss": 4222,
+      "private": 1436
+    },
+    {
+      "cap": 128,
+      "stage": "closed",
+      "est": 0,
+      "fd": 8,
+      "VmSize": 7508,
+      "VmHWM": 7008,
+      "VmRSS": 7008,
+      "RssAnon": 1084,
+      "RssFile": 0,
+      "rss": 7008,
+      "pss": 4222,
+      "private": 1436
+    }
+  ]
+}

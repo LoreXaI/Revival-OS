@@ -1,0 +1,906 @@
+{
+  "profiles": {
+    "general-128": {
+      "mixed": {
+        "open_from_first_eight": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "2": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "10": [],
+          "15": []
+        },
+        "clients": [
+          [
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 39,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/status.txt",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 4,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 3,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/status.txt",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 3,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 3,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/status.txt",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 3,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 3,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/status.txt",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 3,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/status.txt",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 10006,
+              "close": false
+            }
+          ]
+        ]
+      },
+      "all_telemetry": {
+        "open_from_first_eight": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "2": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "10": [],
+          "15": []
+        },
+        "clients": [
+          [
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 41,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 4,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 3,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 3,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 3,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 3,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 3,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 3,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/status.txt",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 10006,
+              "close": false
+            }
+          ]
+        ]
+      }
+    },
+    "telemetry20-128": {
+      "mixed": {
+        "open_from_first_eight": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "2": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "10": [
+            0,
+            2,
+            4,
+            6
+          ],
+          "15": [
+            0,
+            2,
+            4,
+            6
+          ]
+        },
+        "clients": [
+          [
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 43,
+              "close": false
+            },
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": false,
+              "tls": "TLSv1.3",
+              "resumed": null,
+              "connect_tls_ms": 0,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/status.txt",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 3,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 4,
+              "close": false
+            },
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": false,
+              "tls": "TLSv1.3",
+              "resumed": null,
+              "connect_tls_ms": 0,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/status.txt",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 3,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 3,
+              "close": false
+            },
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": false,
+              "tls": "TLSv1.3",
+              "resumed": null,
+              "connect_tls_ms": 0,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/status.txt",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 3,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 3,
+              "close": false
+            },
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": false,
+              "tls": "TLSv1.3",
+              "resumed": null,
+              "connect_tls_ms": 0,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/status.txt",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 3,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/status.txt",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 10006,
+              "close": false
+            }
+          ]
+        ]
+      },
+      "all_telemetry": {
+        "open_from_first_eight": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "2": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "10": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "15": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "clients": [
+          [
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 40,
+              "close": false
+            },
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": false,
+              "tls": "TLSv1.3",
+              "resumed": null,
+              "connect_tls_ms": 0,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 3,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 3,
+              "close": false
+            },
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": false,
+              "tls": "TLSv1.3",
+              "resumed": null,
+              "connect_tls_ms": 0,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 4,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 4,
+              "close": false
+            },
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": false,
+              "tls": "TLSv1.3",
+              "resumed": null,
+              "connect_tls_ms": 0,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 3,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 3,
+              "close": false
+            },
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": false,
+              "tls": "TLSv1.3",
+              "resumed": null,
+              "connect_tls_ms": 0,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 3,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/status.txt",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 27020,
+              "close": false
+            }
+          ]
+        ]
+      }
+    },
+    "telemetry17-128": {
+      "mixed": {
+        "open_from_first_eight": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "2": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "10": [
+            0,
+            2,
+            4,
+            6
+          ],
+          "15": [
+            0,
+            2,
+            4,
+            6
+          ]
+        },
+        "clients": [
+          [
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 41,
+              "close": false
+            },
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": false,
+              "tls": "TLSv1.3",
+              "resumed": null,
+              "connect_tls_ms": 0,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/status.txt",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 4,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 3,
+              "close": false
+            },
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": false,
+              "tls": "TLSv1.3",
+              "resumed": null,
+              "connect_tls_ms": 0,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/status.txt",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 3,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 3,
+              "close": false
+            },
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": false,
+              "tls": "TLSv1.3",
+              "resumed": null,
+              "connect_tls_ms": 0,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/status.txt",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 3,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 3,
+              "close": false
+            },
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": false,
+              "tls": "TLSv1.3",
+              "resumed": null,
+              "connect_tls_ms": 0,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/status.txt",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 3,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/status.txt",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 10006,
+              "close": false
+            }
+          ]
+        ]
+      },
+      "all_telemetry": {
+        "open_from_first_eight": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "2": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "10": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "15": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "clients": [
+          [
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 40,
+              "close": false
+            },
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": false,
+              "tls": "TLSv1.3",
+              "resumed": null,
+              "connect_tls_ms": 0,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 4,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 3,
+              "close": false
+            },
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": false,
+              "tls": "TLSv1.3",
+              "resumed": null,
+              "connect_tls_ms": 0,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 3,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 4,
+              "close": false
+            },
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": false,
+              "tls": "TLSv1.3",
+              "resumed": null,
+              "connect_tls_ms": 0,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 3,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 3,
+              "close": false
+            },
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": false,
+              "tls": "TLSv1.3",
+              "resumed": null,
+              "connect_tls_ms": 0,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/api/telemetry?workload=1",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 3,
+              "close": false
+            }
+          ],
+          [
+            {
+              "route": "/status.txt",
+              "new_tcp": true,
+              "tls": "TLSv1.3",
+              "resumed": false,
+              "connect_tls_ms": 24016,
+              "close": false
+            }
+          ]
+        ]
+      }
+    }
+  },
+  "script": "83a1f3c8f18a039341aba993e3cae90c4dc66ef71e3a99f7031da579920ce2f9",
+  "client": "dffed6f71d4bd2227cddfad7703f810eefe4b292ac772aadbae657b8c5d18cfe",
+  "variant": "c81bc579b468fad4be040e40cf2dfa49af7f70b794b028d49cfa8b98780aedfd",
+  "server": "4cfff76c5b639a36b73c002f2215ddd9ec814dfecb983293c7bfb8b8bd75cbf3"
+}

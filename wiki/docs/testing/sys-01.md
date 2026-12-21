@@ -43,6 +43,72 @@ Nelle [transizioni verificate](evidence/sys-01/standby-v1/transition.json) compa
 
 **Decisione.** Non promuovere il riuso diradato. Serve una scadenza di riconferma indipendente anche nelle contese. Il confronto non modifica curva, driver, servizi residenti o configurazione H3. Il modello delle notifiche del block layer resta separato. Per la riproduzione consultare il [manifesto](evidence/sys-01/standby-v1/manifest.json) e le [impronte](evidence/sys-01/standby-v1/SHA256SUMS.txt). Restano esclusi la prima coppia con indirizzo del guest non sostituito e servizio SSH terminato, tre diagnosi con risposta ATA simulata incompleta e la prima variante di parsing che non riconosceva il prefisso di capacità. Il confronto finale usa solo avvii completi.
 
+## Connessioni HTTPS della dashboard
+
+**Variante autonoma di laboratorio.** Il limite rimane di otto connessioni per processo lighttpd. Non coincide con il numero di persone connesse. Un solo Firefox ha usato fino a sei connessioni per la pagina e le API. Le prove in questa sezione usano server e modulo TLS ARM della p1 `f84e7320` in isolamento, certificati effimeri, contenuti statici e una sessione applicativa simulata. I risultati riguardano il riuso e la disponibilità degli slot. Il costo dei CGI e il risparmio di CPU sul Kirkwood restano da misurare. La configurazione della candidata è invariata.
+
+### Perché cinque richieste possono avere costi diversi
+
+- Il [collector di convivenza](https://github.com/LoreXaI/Revival-OS/blob/4d574f176dce5f70105aba4532b3e508d327da7f/wiki/docs/testing/evidence/eth06/app-standby-v2/collector.json) usa cinque processi curl distinti. Interroga sempre `/api/telemetry?workload=1`, a partire da circa 150 ms, a 1 Hz senza sovrapposizioni. La quarta risposta supera il secondo e il collector salta una scadenza. La sessione applicativa resta la stessa. [curl non conserva il pool tra processi separati](https://curl.se/docs/manpage.html). Sul NAS sono dedotte cinque nuove connessioni e negoziazioni. I log storici non permettono di contarne direttamente i messaggi TLS o distinguere la ripresa.
+- Nella [controprova ARM](evidence/sys-01/web-keepalive-v1/collector-arm.json) cinque invocazioni hanno prodotto cinque connessioni, cinque ClientHello, cinque ServerHello e cinque messaggi Certificate. Con lo stesso URL in un'unica invocazione a 1 Hz, le prime cinque richieste usano un solo socket. La settima apre il secondo. Il campo `reported_resume` conta i messaggi client di tentato riuso di una sessione. Non dimostra l'accettazione del server. Il client isolato che ha offerto h2 e HTTP/1.1 ha negoziato HTTP/1.1.
+- Nel [frontend r5](https://github.com/LoreXaI/Revival-OS/blob/e7fc907/ui/phase4/observer.js#L1774-L1815) la telemetria segue la vista, senza sovrapposizioni. Il periodo nominale è di 15 s dall'avvio della richiesta. La vista manutenzione chiede il dettaglio workload quando disponibile. La scheda nascosta sospende il ciclo. Navigazione, altri servizi e azioni dell'utente possono generare ulteriori richieste. Una finestra breve a pagina stabile può contenere zero o un aggiornamento automatico. Il rapporto 15 a 1 fra le frequenze nominali non stima il lavoro totale.
+- Nel [template r5](https://github.com/LoreXaI/Revival-OS/blob/e7fc907/buildroot/package/revival-lan-observer/lighttpd.conf#L5-L10), `max-read-idle` e `max-write-idle` valgono 10 s. Il tempo di attesa fra richieste è un parametro separato, [5 s per impostazione predefinita](https://github.com/lighttpd/lighttpd1.4/blob/lighttpd-1.4.81/src/configfile.c). Nell'isolamento ARM si osserva EOF dopo circa 6 s. Il limite configurato di 5 richieste consente la prima più cinque riusi, coerentemente con il [confronto stretto nel percorso HTTP/1.1](https://github.com/lighttpd/lighttpd1.4/blob/lighttpd-1.4.81/src/h1.c). Il server decide se conservare la connessione in base alla richiesta appena servita.
+
+### Telemetria a 15 secondi e connessioni del browser
+
+Firefox 162.0 ha eseguito gli asset della p1. Il [controllo sintetico](evidence/sys-01/web-keepalive-v1/browser-control.json) usa un server Python con limite di cinque richieste totali, differente dal conteggio HTTP/1.1 di lighttpd. L'intervallo di 15 s ha richiesto una riapertura con inattività massima di 5 s e consentito il riuso a 25 s. I clic ravvicinati mostrano che `cache: "no-store"` lascia possibile il riuso.
+
+Nel [confronto con lighttpd ARM](evidence/sys-01/web-keepalive-v1/browser-arm.json) le tre osservazioni contano i socket stabiliti del listener a circa 1, 10 e 16 s. Un secondo listener con lo stesso profilo ha ricevuto due richieste di controllo distanziate di 15 s. I tempi di connessione di Resource Timing riguardano la seconda richiesta. Il numero di connessioni all'apertura varia anche per il caricamento di asset in parallelo.
+
+| Profilo con limite 5 | Socket dashboard | Socket controllo | Connessione telemetria / controllo |
+|---|---|---|---|
+| Predefinito | 6 / 0 / 1 | 1 / 0 / 1 | 5 / 4 ms |
+| Globale 20 s | 6 / 6 / 6 | 1 / 1 / 1 | 0 / 0 ms |
+| Solo telemetria 20 s | 5 / 1 / 1 | 1 / 0 / 1 | 0 / 5 ms |
+
+Il socket superstite del terzo profilo mantiene la stessa identità. Il controllo riapre la connessione. Un socket preservato dopo la telemetria può essere riutilizzato per un altro URL dello stesso servizio. La condizione sull'URL non riserva uno slot.
+
+### Limite delle richieste e memoria
+
+In [QEMU ARM926 di sistema](evidence/sys-01/web-keepalive-v1/memory.json) ogni variante usa un nuovo processo con otto slot, inattività globale di 20 s, 132 GET sequenziali su payload statico di tre byte, poi otto collegamenti TLS simultanei. Memoria rilevata sul PID ARM del server. I processi condividono librerie con il client nel guest. Le 52 aperture TLS 1.3 comprendono le 24 dei gruppi simultanei.
+
+| Limite configurato | Aperture per 132 GET | RSS dopo i GET | RSS con 8 collegamenti | Incremento PSS |
+|---|---:|---:|---:|---:|
+| 5 | 22 | 6.924 KiB | 7.024 KiB | 100 KiB |
+| 32 | 4 | 6.904 KiB | 7.016 KiB | 112 KiB |
+| 128 | 2 | 6.892 KiB | 7.008 KiB | 116 KiB |
+
+Le connessioni stabilite scendono da otto a zero e i descrittori da 16 a 8. A 300 ms dal rilascio RSS e PSS sono ancora al picco. Un solo passaggio in ordine fisso non dimostra perdite di memoria o differenze stabili fra limiti. I 132 GET ravvicinati isolano il contatore di richieste. Non rappresentano 132 periodi di telemetria. Il [controllo in QEMU user](evidence/sys-01/web-keepalive-v1/limits.json) riproduce 22, 4 e 2 aperture. I suoi valori di memoria riguardano il processo emulatore sull'host.
+
+### Concorrenza e disponibilità del servizio
+
+Nella [prova di saturazione](evidence/sys-01/web-keepalive-v1/slots.json) ogni processo ha servito otto richieste su connessioni distinte. Il nono client ha poi iniziato una connessione fino al termine della negoziazione TLS. Nei casi con otto socket ancora aperti il primo è stato riusato a 15 s. Le misure includono la sospensione dell'accettazione di nuove connessioni da parte del server, il rilascio degli slot e la stretta di mano. Non sono letture dirette della direttiva di timeout.
+
+| Inattività, limite 5 | 4 telemetria + 4 altri URL | 8 telemetrie |
+|---|---:|---:|
+| Predefinita | 8,01 s | 8,01 s |
+| 20 s globali | 27,02 s | 27,02 s |
+| 20 s solo telemetria | 8,01 s | 27,02 s |
+
+La condizione sull'URL lascia scadere gli altri quattro collegamenti nel caso misto. Se tutte le connessioni servono la telemetria, anche la variante circoscritta può far attendere il nono client. A 20 s globali l'attesa resta circa 27 s per tutti e tre i limiti con quattro aggiornamenti al quindicesimo secondo. Le aperture evitate non garantiscono disponibilità ai nuovi utenti.
+
+
+### Quale variante conservare?
+
+Con limite 128, il [browser reale sul server emulato](evidence/sys-01/web-keepalive-v1/browser128.json) ha aggiornato la vista dopo circa 15 s. Le due varianti selettive hanno lasciato un solo socket aperto fra gli aggiornamenti. Il controllo su un altro listener con identica politica ha riaperto la connessione. Nella [prova concorrente separata](evidence/sys-01/web-keepalive-v1/profiles128.json) quattro dei primi otto client hanno riutilizzato a 15 s le connessioni ancora aperte. Le ultime due colonne indicano il tempo per connettere il nono client, TLS compreso.
+
+| Inattività generale / telemetria | Socket della pagina a 1 / 10 / 16 s | Nuova connessione al secondo aggiornamento | Misto | Tutti telemetria |
+|---|---|---|---:|---:|
+| 5 / 5 s | 6 / 0 / 1 | Sì | 10,006 s | 10,006 s |
+| 5 / 20 s | 6 / 1 / 1 | No | 10,006 s | 27,020 s |
+| 5 / 17 s | 6 / 1 / 1 | No | 10,006 s | 24,016 s |
+
+Conservare **128 e 17 s solo dopo telemetria** come variante sperimentale. Offre 2 s nominali oltre il periodo di aggiornamento e in questa prova riduce l'attesa peggiore di circa 3 s rispetto a 20 s. Rimane il rischio di indisponibilità per un nuovo utente quando tutti gli slot sono occupati da telemetria. Il tempo del nono client supera anche la scadenza ordinaria della fetch di telemetria. Il limite di 128 è stato provato su richieste consecutive e su due aggiornamenti reali del browser. Non si presume che un browser mantenga un socket per 129 aggiornamenti a distanza di 15 s.
+
+I due esperimenti di saturazione sono distinti. I tempi fra serie con metodologia e fase diverse non isolano l'effetto del limite di richieste. Ogni esecuzione è preliminare. Nessuna promozione del timeout globale. Lo stress storico con processi curl distinti continuerebbe a pagare l'apertura a ogni chiamata anche con la variante.
+
+Il [generatore sperimentale](https://github.com/LoreXaI/Revival-OS/blob/experimental/sys-01/tools/sys-01/web-keepalive/variant.py) scrive il template su stdout senza aggiornare l'immagine o avviare servizi. [Impronte dei template](evidence/sys-01/web-keepalive-v1/templates.json) · [Manifesto e verifica](evidence/sys-01/web-keepalive-v1/manifest.json) · [Impronte degli allegati](evidence/sys-01/web-keepalive-v1/SHA256SUMS.txt).
+
 ## Quale configurazione è in uso?
 
 B ha verificato una volta i metadati in RAM, sullo stesso avvio H3/S1 della quiete ordinaria. Il lanciatore web autonomo controllava due server lighttpd, con stato operativo e marcatore TLS presente. Il controllo termico era adattivo, con pannello pronto, PIC campionato e controllo del pulsante attivo. Erano presenti il supervisore, Avahi, wsdd2 e crond. Entrambi i dischi erano in standby. Nessuna lettura dei dati, nessun risveglio richiesto.

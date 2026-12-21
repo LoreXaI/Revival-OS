@@ -1,0 +1,160 @@
+{
+  "schema": "browser-tls-1",
+  "fit_allowed": false,
+  "provenance": {
+    "firmware_source": "e08fad155df79cfed2047ac12942c120c614b9e2",
+    "p1_sha256": "f84e7320300dc3f706383d9da3c0f14327514caa1ff747437447821bc6e63794",
+    "composition_sha256": "e621353c8b9f140e80d9835d4f96fbc045f3455b9a21a8ef5c89a1dbd9dcf8bd",
+    "assets_sha256": {
+      "index.html": "37f8039664a7158434ac4364989cbb88afb2e2ce4adad734c735c40a45e86762",
+      "dashboard-assets.js": "584e5f0cdbe4892ced954c6913874066d6c1ab7e50d52b298c8c4d79bf0b5bf5",
+      "observer.js": "0030ab77dd3dd76fb240b6d889ffb6913ab703f7822be9708509828b1f30ba60",
+      "login.js": "a244fb82c7261ee89950aa21c5ef74500b2e73fbc9b92a7345ee08bbfdc88f1b",
+      "style.css": "76dda326efcd2bf7f2257b830b2ea13140685ff6eaac0216b59d9cb9338388b6",
+      "login.css": "fd341591e4d8b070f9e24bab279facd2256a9dff66c4c81721f18be31b167391",
+      "settings.css": "8eedf9d19afc24008735b745682d932c58e3a691230134e63cc9b8e728ffb007"
+    },
+    "scripts_sha256": {
+      "audit.py": "b74038f348486dc971eb7075b1fc67d1702d6d12cc723a672f84ff48e8806403",
+      "control.py": "d34571f6398c11d0f842a8dd8276e4ab847a69451c13fc76e35714356febd2d2",
+      "ui/phase4/test-settings.py": "47e2fc1dec5ebd4e45c072282e2218e65c4df287a1470323a0e3a287a70e7ad8",
+      "dashboard_assets.py": "212f78fb6b54c34ba4c1bfc5dc06e895f23ff3f838a47c8461b2f2a4a031e3c7"
+    }
+  },
+  "fixture": {
+    "client": "Firefox 162.0 headless",
+    "driver": "geckodriver 0.37.1",
+    "network": "loopback isolato",
+    "view": "overview",
+    "role": "amministratore sintetico",
+    "clock": "time.monotonic Python, arrotondato al ms prima degli header della risposta",
+    "server": "Python ThreadingHTTPServer TLS, certificato effimero",
+    "alpn_offered": [
+      "http/1.1"
+    ],
+    "tls13_tickets": 0,
+    "max_requests_per_connection": 5,
+    "request": "GET /api/telemetry"
+  },
+  "runs": [
+    {
+      "input_sha256": "9b713055e775d72fa4ecd4ffc95ee8047ea604b55da14082910de4b35518ed79",
+      "socket_timeout_s": 5,
+      "script": "audit.py",
+      "telemetry": [
+        {
+          "ms": 1998,
+          "trigger": "automatic",
+          "connection": 4,
+          "ordinal": 4,
+          "http": "HTTP/1.1",
+          "tls": "TLSv1.3",
+          "tls_resumed": false
+        },
+        {
+          "ms": 17001,
+          "trigger": "automatic",
+          "connection": 6,
+          "ordinal": 1,
+          "http": "HTTP/1.1",
+          "tls": "TLSv1.3",
+          "tls_resumed": false
+        },
+        {
+          "ms": 32002,
+          "trigger": "automatic",
+          "connection": 7,
+          "ordinal": 1,
+          "http": "HTTP/1.1",
+          "tls": "TLSv1.3",
+          "tls_resumed": false
+        },
+        {
+          "ms": 32918,
+          "trigger": "manual",
+          "connection": 7,
+          "ordinal": 2,
+          "http": "HTTP/1.1",
+          "tls": "TLSv1.3",
+          "tls_resumed": false
+        },
+        {
+          "ms": 33921,
+          "trigger": "manual",
+          "connection": 7,
+          "ordinal": 3,
+          "http": "HTTP/1.1",
+          "tls": "TLSv1.3",
+          "tls_resumed": false
+        },
+        {
+          "ms": 34924,
+          "trigger": "manual",
+          "connection": 7,
+          "ordinal": 4,
+          "http": "HTTP/1.1",
+          "tls": "TLSv1.3",
+          "tls_resumed": false
+        }
+      ]
+    },
+    {
+      "input_sha256": "833d90010e3219567a7b2e8603bea3215e1076d0b29b5bb20af1fdc9df038243",
+      "socket_timeout_s": 25,
+      "script": "control.py",
+      "telemetry": [
+        {
+          "ms": 1875,
+          "trigger": "automatic",
+          "connection": 4,
+          "ordinal": 4,
+          "http": "HTTP/1.1",
+          "tls": "TLSv1.3",
+          "tls_resumed": false
+        },
+        {
+          "ms": 16875,
+          "trigger": "automatic",
+          "connection": 4,
+          "ordinal": 5,
+          "http": "HTTP/1.1",
+          "tls": "TLSv1.3",
+          "tls_resumed": false
+        },
+        {
+          "ms": 17831,
+          "trigger": "manual",
+          "connection": 1,
+          "ordinal": 2,
+          "http": "HTTP/1.1",
+          "tls": "TLSv1.3",
+          "tls_resumed": false
+        },
+        {
+          "ms": 18834,
+          "trigger": "manual",
+          "connection": 1,
+          "ordinal": 3,
+          "http": "HTTP/1.1",
+          "tls": "TLSv1.3",
+          "tls_resumed": false
+        },
+        {
+          "ms": 19836,
+          "trigger": "manual",
+          "connection": 1,
+          "ordinal": 4,
+          "http": "HTTP/1.1",
+          "tls": "TLSv1.3",
+          "tls_resumed": false
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Tempi dal via della fixture, inclusa la partenza del browser. automatic include il primo aggiornamento. manual indica un clic pilotato sul pulsante.",
+    "connection identifica un socket nella singola esecuzione. ordinal conta tutte le richieste su quel socket, inclusi asset e altre API. tls_resumed riguarda soltanto la ripresa della sessione TLS.",
+    "I timeout di inattività sono ipotesi del server sintetico. La prova non misura lighttpd, HTTP/2, CGI, carico o latenza sul NAS.",
+    "Esclusa la prova preliminare con due fogli di stile mancanti."
+  ]
+}

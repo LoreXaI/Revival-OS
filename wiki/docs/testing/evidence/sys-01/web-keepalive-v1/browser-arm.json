@@ -1,0 +1,282 @@
+{
+  "schema": "arm-firefox-tls-v1",
+  "fit_allowed": false,
+  "p1_sha256": "f84e7320300dc3f706383d9da3c0f14327514caa1ff747437447821bc6e63794",
+  "inputs": {
+    "usr/sbin/lighttpd": "4cfff76c5b639a36b73c002f2215ddd9ec814dfecb983293c7bfb8b8bd75cbf3",
+    "usr/lib/lighttpd/mod_openssl.so": "019b122816ea0099b17c995ac750e79931dd216efa5d4ee7a98597616b65dcaf",
+    "usr/lib/libssl.so.3": "827aca9f3a0d860be2366c4548c5d622f4349142621e6c081af34f14d6697d91",
+    "usr/lib/libcrypto.so.3": "8e2f9112134c98bcca5d78d51e522307f4848178f5248dc6d4cc0c94f4241446",
+    "isolated": "63b28fc2ec5b38cdb320f8dd576d0bad22a214f35006e8f87769a018d1cf769a",
+    "local.conf": "789f022866feef7238042714a30d2bfc5d3937a2ee85addbfbb63bb52023abd3"
+  },
+  "source_sha256": {
+    "results.jsonl": "26dc43d9ba8e0e5603c32b6dfaa3147a36afe0335b89e2e38a6af7a8417c07e8",
+    "run.py": "abcaf4606c49fb33cf1019fa81adcb6876d112e250fbd477eeefa05400e26b60",
+    "extract.py": "56bf5fd9b3ac3dc65e6828f2b751824f9eb38148bf373728cbefa1bffd9d71ea"
+  },
+  "assets_sha256": {
+    "dashboard-assets.js": "584e5f0cdbe4892ced954c6913874066d6c1ab7e50d52b298c8c4d79bf0b5bf5",
+    "index.html": "37f8039664a7158434ac4364989cbb88afb2e2ce4adad734c735c40a45e86762",
+    "login.css": "fd341591e4d8b070f9e24bab279facd2256a9dff66c4c81721f18be31b167391",
+    "login.js": "a244fb82c7261ee89950aa21c5ef74500b2e73fbc9b92a7345ee08bbfdc88f1b",
+    "observer.js": "0030ab77dd3dd76fb240b6d889ffb6913ab703f7822be9708509828b1f30ba60",
+    "settings.css": "8eedf9d19afc24008735b745682d932c58e3a691230134e63cc9b8e728ffb007",
+    "style.css": "76dda326efcd2bf7f2257b830b2ea13140685ff6eaac0216b59d9cb9338388b6"
+  },
+  "client": "Firefox 162.0 geckodriver 0.37.1",
+  "server": "lighttpd 1.4.81 ARM926 qemu-user, synthetic static responses",
+  "timing": [
+    "resource",
+    "start_ms",
+    "connectStart_ms",
+    "secureConnectionStart_ms",
+    "connectEnd_ms",
+    "responseEnd_ms",
+    "protocol"
+  ],
+  "clock": "Firefox Resource Timing. Each document has its own origin. Connection samples approximately 1, 10 and 16 s after iframe insertion.",
+  "limits": "Browser events and established TCP snapshots only. No handshake bytes, exact idle time, per-request socket mapping or TLS resumption classification. Each profile is one observation. No CGI or device.",
+  "cases": [
+    {
+      "profile": "default",
+      "origin": "dashboard",
+      "get": [
+        [
+          "telemetry",
+          60,
+          60,
+          60,
+          60,
+          61,
+          "http/1.1"
+        ],
+        [
+          "telemetry",
+          15060,
+          15061,
+          15061,
+          15066,
+          15066,
+          "http/1.1"
+        ]
+      ],
+      "interval_ms": 15000,
+      "second_connect_ms": 5,
+      "established_local_ids": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [],
+        [
+          7
+        ]
+      ]
+    },
+    {
+      "profile": "default",
+      "origin": "control",
+      "get": [
+        [
+          "admin",
+          53,
+          53,
+          53,
+          53,
+          54,
+          "http/1.1"
+        ],
+        [
+          "admin",
+          15054,
+          15054,
+          15054,
+          15058,
+          15059,
+          "http/1.1"
+        ]
+      ],
+      "interval_ms": 15001,
+      "second_connect_ms": 4,
+      "established_local_ids": [
+        [
+          6
+        ],
+        [],
+        [
+          8
+        ]
+      ]
+    },
+    {
+      "profile": "global-20s",
+      "origin": "dashboard",
+      "get": [
+        [
+          "telemetry",
+          44,
+          44,
+          44,
+          44,
+          46,
+          "http/1.1"
+        ],
+        [
+          "telemetry",
+          15045,
+          15045,
+          15045,
+          15045,
+          15046,
+          "http/1.1"
+        ]
+      ],
+      "interval_ms": 15001,
+      "second_connect_ms": 0,
+      "established_local_ids": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "profile": "global-20s",
+      "origin": "control",
+      "get": [
+        [
+          "admin",
+          50,
+          50,
+          50,
+          50,
+          51,
+          "http/1.1"
+        ],
+        [
+          "admin",
+          15050,
+          15050,
+          15050,
+          15050,
+          15051,
+          "http/1.1"
+        ]
+      ],
+      "interval_ms": 15000,
+      "second_connect_ms": 0,
+      "established_local_ids": [
+        [
+          6
+        ],
+        [
+          6
+        ],
+        [
+          6
+        ]
+      ]
+    },
+    {
+      "profile": "telemetry-20s",
+      "origin": "dashboard",
+      "get": [
+        [
+          "telemetry",
+          46,
+          46,
+          46,
+          46,
+          48,
+          "http/1.1"
+        ],
+        [
+          "telemetry",
+          15046,
+          15046,
+          15046,
+          15046,
+          15048,
+          "http/1.1"
+        ]
+      ],
+      "interval_ms": 15000,
+      "second_connect_ms": 0,
+      "established_local_ids": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "profile": "telemetry-20s",
+      "origin": "control",
+      "get": [
+        [
+          "admin",
+          54,
+          54,
+          54,
+          54,
+          55,
+          "http/1.1"
+        ],
+        [
+          "admin",
+          15055,
+          15055,
+          15055,
+          15060,
+          15060,
+          "http/1.1"
+        ]
+      ],
+      "interval_ms": 15001,
+      "second_connect_ms": 5,
+      "established_local_ids": [
+        [
+          5
+        ],
+        [],
+        [
+          6
+        ]
+      ]
+    }
+  ]
+}

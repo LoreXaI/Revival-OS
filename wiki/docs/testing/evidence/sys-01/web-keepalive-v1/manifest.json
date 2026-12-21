@@ -1,0 +1,28 @@
+{
+  "attachments": {
+    "browser-arm.json": "4aec0e3738451ceb964dc91a511736fa757e76591004be65fbe6fea73f7e3f70",
+    "browser-control.json": "df5736e59a51be39d2a41c782897df692987e61c2c0335fad9544fa87dcfa43b",
+    "browser128.json": "7a1987f20b81152ae22ff32ee11e739f9df8d3450a7211726aca239d30505fa7",
+    "collector-arm.json": "bc74744466a95f94c36c0078aff38cb613dd1a0ddc3cc601788db35b363acf9c",
+    "limits.json": "def62e6a0f98f50119a685bfa521572ee97f6f8eeeb639de4799c44ca1e8b495",
+    "memory.json": "460606dd90156509150219137d4aba8fd3f1273b9b8690fc07a1380ceefc4cdb",
+    "profiles128.json": "504e36ec78ec6bec6a1114e987d7c010d360139253ecf6f1337c4867c3bdd652",
+    "slots.json": "4aa2e142a7e572abbe51a308286bef099ebb9d65d12b1ea4353ed138ccae833a",
+    "templates.json": "586b4e92745c83e2c73dcba3514bbca5715e0cd961a0faa751392dac2da936d4"
+  },
+  "reproduce": [
+    "From repository root run python3 -B tools/sys-01/web-keepalive/check.py wiki/docs/testing/evidence/sys-01/web-keepalive-v1"
+  ],
+  "scope": "ARM emulation and synthetic TLS loopback only. No NAS, authenticated traffic, physical cost, integration or performance admission.",
+  "sources": {
+    "basis": "b7313bedf8879629df1e0273cfdcae0760af609f",
+    "collector": "d8d268cab6084f50b3202b92661d0efaaf1b3370774b6a267194e5518a66088b",
+    "firefox": "851dd4a44283a55d0624a3b9b3d4694e954b8154051b01a25bf326f934be2903",
+    "memory": "96530e66b8f942dc88c09a05090adb53a15aa8b34daa65b6a0556fd17c7b11b8",
+    "p1": "f84e7320300dc3f706383d9da3c0f14327514caa1ff747437447821bc6e63794",
+    "replay": "d6a78f47caf1b7122db9444e0a60096b0ea994fbc961ab9d6d60bbab7b472e23",
+    "template": "cb42adf218c146995f03e665f330a62c3d59f14f822f051091e4c1ad2b4edc83"
+  },
+  "topic": "sys-01",
+  "version": "web-keepalive-v1"
+}
