@@ -2,7 +2,7 @@
 
 **Nessuna in questo turno.** La candidata resta a [8caabe2](https://github.com/LoreXaI/Revival-OS/commit/8caabe228351774008f58f93c66f67821f08e9f4). Sul TS-419P+ il controllo Samba è troppo variabile anche senza ritrasmissioni. La seconda richiesta DMA accelera la parità da 256 KiB ma il lavoro aggiuntivo del lettore resta sotto il 5% concordato. Nel [confronto con XOR nativo](#esito-fisico-del-confronto-nativo-a-4-kib) a 4 KiB, DMA QD1 riduce del 21,08% il lavoro del lettore. La verifica di parità 0011 non cambia il percorso effettivo della r5.
 
-[Collaudi](index.md) · [QK-01 e turni precedenti](qk01.md#mem-03-quanto-lavoro-recuperano-i-servizi) · [Protocollo congelato](evidence/mem03-close/v1/protocol-v1.json) · [Base, impronte e patch](evidence/mem03-close/v1/base.json)
+[Collaudi](index.md) · [Replay del simulatore](#quanto-lavoro-rimane-al-lettore) · [QK-01 e turni precedenti](qk01.md#mem-03-quanto-lavoro-recuperano-i-servizi) · [Protocollo congelato](evidence/mem03-close/v1/protocol-v1.json) · [Base, impronte e patch](evidence/mem03-close/v1/base.json)
 
 | Intervento e sorgente | Cosa raggiunge | Beneficio e decisione | Rientro |
 |---|---|---|---|
@@ -44,7 +44,7 @@ Occupato da user, nice, system, IRQ e softirq di Linux. Differenze secondo GET m
 | 05 | 0 / 0 | +1,55 | +0,03 | +1,52 | +1,55 | +0,21 |
 | 06 | 9 / 0 | +2,92 | +0,03 | +2,89 | +2,29 | −0,05 |
 
-**Coppia 05.** La pausa tra il quarto e il quinto blocco consegnato passa da 2,037 a 3,206 s. Vale l’83% dei 1,412 s aggiuntivi. Le READ 5 e 6 erano già richieste. Stessi 35.498 segmenti dati, 14 tick sul client, zero DSACK e timeout osservati. Il tempo busy TCP sul NAS scende da 670 a 610 ms. Nel worker i +210 ms system si accompagnano a −180 ms user. Restano circa 1,34 s system esterni. Sull’intero NAS user sale di un tick e softirq scende di uno. A 100 Hz senza contabilità IRQ dedicata i tick hardirq nulli non garantiscono costo nullo. Mancano campioni interni per localizzare il lavoro kernel nella pausa.
+**Coppia 05.** La pausa tra il quarto e il quinto blocco consegnato passa da 2,037 a 3,206 s. Vale l’83% dei 1,412 s aggiuntivi. La READ 5 era già pendente. Il client richiede la 6 entro 1,4 ms dalla quarta consegna in entrambi i GET. Stessi 35.498 segmenti dati, 14 tick sul client, zero DSACK e timeout osservati. Il tempo busy TCP sul NAS scende da 670 a 610 ms. Nel worker i +210 ms system si accompagnano a −180 ms user. Restano circa 1,34 s system esterni. Sull’intero NAS user sale di un tick e softirq scende di uno. A 100 Hz senza contabilità IRQ dedicata i tick hardirq nulli non garantiscono costo nullo. Mancano campioni interni per localizzare il lavoro kernel nella pausa.
 
 Nelle 12 prove il worker usa 1,92–2,04 s, con 12.577–12.580 fault minori, zero maggiori e RSS di picco 29.212–29.728 KiB. MemAvailable ai controlli esterni è almeno 416.424 KiB. Restano ignoti i minimi durante il GET, reclaim e writeback. Nella 05 le stime del numero di interrupt Ethernet si sovrappongono, 2.284–2.469 e 2.179–2.554. Il monitor non misura il tempo IRQ.
 
@@ -210,6 +210,41 @@ La [sonda X0D e le prove riproducibili](https://github.com/LoreXaI/Revival-OS/tr
 2. **Tempi e progresso.** Conservare inizio, fine, mapping, invio, completamento, attesa effettiva del chiamante, rilascio, scansione, CPU del produttore e del sistema, IRQ e memoria. Evitare di sommare segmenti sovrapposti. Il lettore residente deve progredire sullo stesso core con identico carico, priorità e orizzonti. Latenza p95 degli intervalli tra completamenti con almeno 20 campioni nell'orizzonte principale, conteggio unità integre a 500 ms e completamento dell'intero lavoro di parità entro quel confine. Osservare anche i primi 50 ms, la coda e 1 s. Le durate senza separazione fra attesa attiva e sospensione restano tali.
 3. **Conferma MD obbligatoria per l'abilitazione.** Se la sonda giustifica il seguito, confrontare X0D e X1D con la sola opzione Async TX differente, 0011 disattivata, RAID5 su tre loop temporanei in RAM. Ripristinare gli stessi dati, attendere il termine del resync, separare scritture complete e parziali dal controllo P. Quattro blocchi corrispondenti per profilo con lettore. Annotare l'ordine degli avvii. Una sola permanenza per profilo confonde effetto del kernel ed effetto del boot. Prima di decidere, ottenere il controllo in ordine inverso in un turno compatibile. Usare estremi di check verificabili nel kernel o dimostrare la risoluzione necessaria. Verificare 1.024 controlli logici di pagina. I 7.808 settori per membro sono una misura storica del traffico, distinta dagli 8.192 settori logici coperti dal check per membro. Registrare per fase avanzamento, mismatch, submit e completamenti, CPU e intervalli realmente sovrapposti.
 4. **Criterio proposto prima delle prove.** Richiedere direzione positiva in ogni coppia e guadagno mediano di almeno il 5% sul lettore. In ogni coppia, durata della parità entro +10% e p95 entro il maggiore fra +1 ms e +10%. Integrità, guardie, ritorno a riposo e pulizia obbligatori. Dati incompleti o risoluzione insufficiente sospendono il giudizio. Il superamento della sonda consente solo la conferma MD. L'opzione coinvolge anche altre operazioni Async TX. Prima di abilitarla servono controlli RAID1, RAID5, RAID6, percorsi copia, avvio e recupero sul profilo candidato. Il motore non offre P+Q nativo e il vantaggio su P non si trasferisce automaticamente a RAID6.
+
+## Quanto lavoro rimane al lettore?
+
+**QK-01, simulazione sperimentale sim-v1.** A 4 KiB il confronto dipende dalla routine CPU scelta. La sonda nativa usa `arm4regs/do_3`. In ciascuna delle quattro finestre DMA abbiamo sommato mapping e rilascio, poi calcolato la mediana. Il risultato è **24,409 ms**, vicinissimo ai **24,453 ms** delle chiamate XOR native nelle finestre di controllo. Sono tempi trascorsi. Il controllo scalare da 16 e 256 KiB usa un'altra routine, altre dimensioni e un altro carico.
+
+### In quale intervallo si accumula il divario?
+
+Ogni coppia ha gli stessi tagli temporali nei due bracci, a partire dall'inizio della parità. La tabella riporta le unità da 128 KiB completate in più o in meno con DMA QD1 rispetto all'XOR nativo. Il completamento conta una sola volta, anche quando il lavoro inizia nell'intervallo precedente.
+
+| Coppia | Fino alla prima fine del calcolo | Da lì fino all'ultimo ritorno dalla chiamata | Dopo entrambi i ritorni fino a 500 ms | Totale a 500 ms | Solo fra 500 e 1.000 ms |
+|---|---:|---:|---:|---:|---:|
+| 1 AB | −9 | −143 | +13 | −139 | +39 |
+| 2 BA | −11 | −147 | −35 | −193 | −66 |
+| 3 BA | −17 | −170 | −44 | −231 | −79 |
+| 4 AB | −13 | −160 | 0 | −173 | +11 |
+
+Il divario maggiore si apre quando il calcolo CPU è già finito e la prova DMA è ancora in corso. L'intervallo include anche le verifiche di fine richiesta. Il segno variabile nella seconda metà del secondo sconsiglia di attribuirla a un effetto residuo del motore. Per finestra DMA la somma di submit e drenaggio, meno il tempo fra submit e callback, dà un limite inferiore cumulato di 127,61–135,05 ms fra timestamp della callback e fine drenaggio. Comprende anche codice della callback e controllo dello stato. Il costo dei soli risvegli rimane ignoto.
+
+### Quali ipotesi cambiano il risultato?
+
+Il modello a eventi conserva un solo core e un solo motore. Usa tre prove isolate da 4 KiB antecedenti alla controprova, un lettore sempre pronto e la stessa domanda di parità. La base assegna alla routine nativa una velocità ipotetica quadrupla rispetto al ciclo scalare. Le righe modificano una condizione alla volta, poi le combinano con pressione aggiuntiva su mapping, motore e rilascio. Mediane simulate a 500 ms con sospensione del produttore.
+
+| Ipotesi | Parità DMA (ms) | Unità lette | Δ rispetto al ciclo scalare | Δ rispetto a do_3 ipotetico |
+|---|---:|---:|---:|---:|
+| Sovrapposizione completa | 97,20 | 866 | +14,68% | −3,88% |
+| Ripresa ritardata di 50 µs per pagina, core disponibile | 199,60 | 866 | +14,68% | −3,88% |
+| 10 µs di CPU in più per sospensione e ripresa | 117,68 | 825 | +9,26% | −8,43% |
+| Lettore in stallo per metà del tempo del motore | 97,20 | 836 | +10,58% | −7,32% |
+| Effetti combinati con pressione aggiuntiva del 50% | 245,75 | 759 | +0,40% | −15,85% |
+
+**Un ritardo che lascia il core disponibile può allungare la parità senza ridurre il lavoro a 500 ms.** La simulazione distingue questo caso dal servizio CPU aggiuntivo, dall'attesa attiva e dagli stalli del lettore. Anche lo scenario combinato rimane più ottimista del −21,08% fisico. La vicinanza di una singola durata non identifica i coefficienti. Le previsioni originali restano congelate e consultabili con i loro [errori](evidence/mem03-close/v1/residuals.json). Per valutare una nuova previsione servirà una serie indipendente.
+
+Il catalogo separa 86 casi con osservazioni, 18 senza misura e 4 con lavoro specifico evitato. Una geometria diversa, compresa la cache dichiarata calda, richiede evidenze proprie. Anche il replay dei 12 GET H3 mantiene distinto il tempo delle sonde dalla CPU. Nella coppia 05, attribuire ipoteticamente 50 ms a ogni richiesta completa di dashboard o salute produce un incremento di 61,83 ms fra i GET. Attribuire il 10% di un core a ciascuna sonda durante la richiesta produce invece 372,33 ms. Nessuna delle due ipotesi misura il costo effettivo. Il confronto direct e socket resta sospeso in attesa di ETH-06 su GE0/GE1 e di un riferimento ripetibile.
+
+Da `tools/kirkwood-sim/qk01` eseguire `python3 -B -m mem03.closure.consolidate --verify`. [Metodo e codice](https://github.com/LoreXaI/Revival-OS/tree/6f45b468837eb78a5cef64f3903234e3387b088e/tools/kirkwood-sim/qk01/mem03/closure) · [Intervalli appaiati](evidence/mem03-close/sim-v1/service.json) · [Scenari CPU e DMA](evidence/mem03-close/sim-v1/handoff.json) · [Percorsi coperti](evidence/mem03-close/sim-v1/transfer.json) · [Controllo Samba](evidence/mem03-close/sim-v1/observer.json) · [Manifesto](evidence/mem03-close/sim-v1/manifest.json) · [SHA-256](evidence/mem03-close/sim-v1/SHA256SUMS.txt)
 
 ## Chiusura del banco
 

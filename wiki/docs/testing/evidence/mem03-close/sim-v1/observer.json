@@ -1,0 +1,845 @@
+{
+  "assumptions": [
+    "Fixed client timeline, no feedback, no clock subtraction across hosts.",
+    "Uniform one-core service within each in-flight RPC, including clipped requests.",
+    "IRQ watcher excluded from this sensitivity. Its latency is not IRQ time.",
+    "Observed residuals include endpoint skew. Never add simulated cost to them."
+  ],
+  "cases": {
+    "dashboard_only": {
+      "dashboard_pct": 10
+    },
+    "fixed": {
+      "ns_per_request": 50000000
+    },
+    "health_only": {
+      "health_pct": 10
+    },
+    "joint": {
+      "dashboard_pct": 10,
+      "health_pct": 10
+    },
+    "stress": {
+      "dashboard_pct": 25,
+      "health_pct": 25
+    },
+    "zero": {}
+  },
+  "causal": false,
+  "decision_eligible": false,
+  "fit_allowed": false,
+  "noisy": [
+    "elapsed_ns",
+    "max_pause_ns",
+    "max_frame_ns",
+    "first_response_ns",
+    "dashboard_p95_ns",
+    "busy_ns"
+  ],
+  "observed_cpu_ns": {
+    "dashboard": null,
+    "health": null,
+    "irq_watcher": null
+  },
+  "observed_gap_cpu_ns": null,
+  "profile": "H3/r5 S1 stock, 49 MiB GET, isolated, probes off",
+  "provider": null,
+  "schema": "mem03-observer-v1",
+  "second_minus_first": [
+    {
+      "gap_4_5_ns": -496443553,
+      "gap_fraction_of_get_delta": 0.13279060743950555,
+      "get_ns": -3738544183,
+      "hypothetical_cpu_ns": {
+        "gap_4_5": {
+          "dashboard_only": -54900952,
+          "fixed": -37389568,
+          "health_only": -204953812,
+          "joint": -259854764,
+          "stress": -649636909,
+          "zero": 0
+        },
+        "get": {
+          "dashboard_only": -394051633,
+          "fixed": -93939484,
+          "health_only": -643055113,
+          "joint": -1037106745,
+          "stress": -2592766864,
+          "zero": 0
+        }
+      },
+      "ids": [
+        "m03c-solo-aa-01-1",
+        "m03c-solo-aa-01-2"
+      ],
+      "observed_ticks": {
+        "busy": -411,
+        "other_busy_est": -414,
+        "other_system_est": -287,
+        "system": -292,
+        "worker": 3,
+        "worker_system": -5
+      },
+      "retrans": [
+        31,
+        31
+      ]
+    },
+    {
+      "gap_4_5_ns": -131573498,
+      "gap_fraction_of_get_delta": -1.6174834382311336,
+      "get_ns": 81344572,
+      "hypothetical_cpu_ns": {
+        "gap_4_5": {
+          "dashboard_only": -69332251,
+          "fixed": -34587048,
+          "health_only": 8271744,
+          "joint": -61060507,
+          "stress": -152651268,
+          "zero": 0
+        },
+        "get": {
+          "dashboard_only": -78106735,
+          "fixed": -44244038,
+          "health_only": -101729822,
+          "joint": -179836558,
+          "stress": -449591393,
+          "zero": 0
+        }
+      },
+      "ids": [
+        "m03c-solo-aa-02-1",
+        "m03c-solo-aa-02-2"
+      ],
+      "observed_ticks": {
+        "busy": 45,
+        "other_busy_est": 50,
+        "other_system_est": 32,
+        "system": 19,
+        "worker": -5,
+        "worker_system": -13
+      },
+      "retrans": [
+        14,
+        13
+      ]
+    },
+    {
+      "gap_4_5_ns": 542795442,
+      "gap_fraction_of_get_delta": 1.163728498386445,
+      "get_ns": 466427902,
+      "hypothetical_cpu_ns": {
+        "gap_4_5": {
+          "dashboard_only": 27853541,
+          "fixed": 44376473,
+          "health_only": 193374086,
+          "joint": 221227628,
+          "stress": 553069070,
+          "zero": 0
+        },
+        "get": {
+          "dashboard_only": -45371711,
+          "fixed": -42615280,
+          "health_only": 203178866,
+          "joint": 157807155,
+          "stress": 394517888,
+          "zero": 0
+        }
+      },
+      "ids": [
+        "m03c-solo-aa-03-1",
+        "m03c-solo-aa-03-2"
+      ],
+      "observed_ticks": {
+        "busy": 55,
+        "other_busy_est": 59,
+        "other_system_est": 44,
+        "system": 46,
+        "worker": -4,
+        "worker_system": 2
+      },
+      "retrans": [
+        30,
+        14
+      ]
+    },
+    {
+      "gap_4_5_ns": 184087100,
+      "gap_fraction_of_get_delta": -0.41548007214891597,
+      "get_ns": -443070829,
+      "hypothetical_cpu_ns": {
+        "gap_4_5": {
+          "dashboard_only": -6927695,
+          "fixed": -23536360,
+          "health_only": 4670954,
+          "joint": -2256741,
+          "stress": -5641851,
+          "zero": 0
+        },
+        "get": {
+          "dashboard_only": -44520025,
+          "fixed": -17403251,
+          "health_only": -28617575,
+          "joint": -73137600,
+          "stress": -182843999,
+          "zero": 0
+        }
+      },
+      "ids": [
+        "m03c-solo-aa-04-1",
+        "m03c-solo-aa-04-2"
+      ],
+      "observed_ticks": {
+        "busy": -27,
+        "other_busy_est": -25,
+        "other_system_est": -27,
+        "system": -28,
+        "worker": -2,
+        "worker_system": -1
+      },
+      "retrans": [
+        36,
+        0
+      ]
+    },
+    {
+      "gap_4_5_ns": 1169770965,
+      "gap_fraction_of_get_delta": 0.8284632119531112,
+      "get_ns": 1411976957,
+      "hypothetical_cpu_ns": {
+        "gap_4_5": {
+          "dashboard_only": 159037105,
+          "fixed": 63254955,
+          "health_only": 201744051,
+          "joint": 360781155,
+          "stress": 901952887,
+          "zero": 0
+        },
+        "get": {
+          "dashboard_only": 179944053,
+          "fixed": 61829953,
+          "health_only": 192386210,
+          "joint": 372330263,
+          "stress": 930825658,
+          "zero": 0
+        }
+      },
+      "ids": [
+        "m03c-solo-aa-05-1",
+        "m03c-solo-aa-05-2"
+      ],
+      "observed_ticks": {
+        "busy": 155,
+        "other_busy_est": 152,
+        "other_system_est": 134,
+        "system": 155,
+        "worker": 3,
+        "worker_system": 21
+      },
+      "retrans": [
+        0,
+        0
+      ]
+    },
+    {
+      "gap_4_5_ns": 1414042381,
+      "gap_fraction_of_get_delta": 0.5784281831763387,
+      "get_ns": 2444629121,
+      "hypothetical_cpu_ns": {
+        "gap_4_5": {
+          "dashboard_only": 165899928,
+          "fixed": 81400285,
+          "health_only": 234271709,
+          "joint": 400171637,
+          "stress": 1000429093,
+          "zero": 0
+        },
+        "get": {
+          "dashboard_only": 284983574,
+          "fixed": 81185628,
+          "health_only": 341553264,
+          "joint": 626536838,
+          "stress": 1566342095,
+          "zero": 0
+        }
+      },
+      "ids": [
+        "m03c-solo-aa-06-1",
+        "m03c-solo-aa-06-2"
+      ],
+      "observed_ticks": {
+        "busy": 292,
+        "other_busy_est": 289,
+        "other_system_est": 234,
+        "system": 229,
+        "worker": 3,
+        "worker_system": -5
+      },
+      "retrans": [
+        9,
+        0
+      ]
+    }
+  ],
+  "source_kind": "physical intervals, simulated demand",
+  "source_sha256": {
+    "aa.json": "169ad361a3b6ef87d7b3bf4cd0c277e89bc53684018ba4319c89894ba6fd1681",
+    "exposure.json": "ad6d37f9913c88ae86e5c147b1ae4f357ed7bf2a9b66382d5637f2d573e17d2f",
+    "protocol-v1.json": "850d4e5a7acb6280ba36b54f58e9aa7f6cf4446086853ac3ce282afbdb805c97"
+  },
+  "ticks_per_second": 100,
+  "windows": [
+    {
+      "gap_4_5": {
+        "both_ns": 1832593282,
+        "dashboard_only_ns": 41100,
+        "duration_ns": 2483344247,
+        "health_only_ns": 650709865,
+        "hypothetical_cpu_ns": {
+          "dashboard_only": 183263438,
+          "fixed": 113769052,
+          "health_only": 248330315,
+          "joint": 431593753,
+          "stress": 1078984382,
+          "zero": 0
+        },
+        "neither_ns": 0
+      },
+      "get": {
+        "both_ns": 7547094391,
+        "dashboard_only_ns": 17741319,
+        "duration_ns": 9745278503,
+        "health_only_ns": 1731697682,
+        "hypothetical_cpu_ns": {
+          "dashboard_only": 756483571,
+          "fixed": 362258543,
+          "health_only": 927879207,
+          "joint": 1684362778,
+          "stress": 4210906946,
+          "zero": 0
+        },
+        "neither_ns": 448745111
+      },
+      "id": "m03c-solo-aa-01-1",
+      "observed_ticks": {
+        "busy": 979,
+        "other_busy_est": 783,
+        "other_system_est": 562,
+        "system": 698,
+        "worker": 196,
+        "worker_system": 136
+      },
+      "read_5_6_start_from_sink_4_ns": [
+        -95477933,
+        1502336
+      ],
+      "retrans": 31
+    },
+    {
+      "gap_4_5": {
+        "both_ns": 0,
+        "dashboard_only_ns": 1283624865,
+        "duration_ns": 1986900694,
+        "health_only_ns": 433765027,
+        "hypothetical_cpu_ns": {
+          "dashboard_only": 128362486,
+          "fixed": 76379484,
+          "health_only": 43376503,
+          "joint": 171738989,
+          "stress": 429347473,
+          "zero": 0
+        },
+        "neither_ns": 269510802
+      },
+      "get": {
+        "both_ns": 1311910028,
+        "dashboard_only_ns": 2312409357,
+        "duration_ns": 6006734320,
+        "health_only_ns": 1536330917,
+        "hypothetical_cpu_ns": {
+          "dashboard_only": 362431938,
+          "fixed": 268319059,
+          "health_only": 284824094,
+          "joint": 647256033,
+          "stress": 1618140082,
+          "zero": 0
+        },
+        "neither_ns": 846084018
+      },
+      "id": "m03c-solo-aa-01-2",
+      "observed_ticks": {
+        "busy": 568,
+        "other_busy_est": 369,
+        "other_system_est": 275,
+        "system": 406,
+        "worker": 199,
+        "worker_system": 131
+      },
+      "read_5_6_start_from_sink_4_ns": [
+        -87643157,
+        1580907
+      ],
+      "retrans": 31
+    },
+    {
+      "gap_4_5": {
+        "both_ns": 1736956985,
+        "dashboard_only_ns": 229046634,
+        "duration_ns": 2489868519,
+        "health_only_ns": 514016365,
+        "hypothetical_cpu_ns": {
+          "dashboard_only": 196600362,
+          "fixed": 128764612,
+          "health_only": 225097335,
+          "joint": 421697697,
+          "stress": 1054244242,
+          "zero": 0
+        },
+        "neither_ns": 9848535
+      },
+      "get": {
+        "both_ns": 5045040739,
+        "dashboard_only_ns": 423181555,
+        "duration_ns": 7145677625,
+        "health_only_ns": 814563982,
+        "hypothetical_cpu_ns": {
+          "dashboard_only": 546822229,
+          "fixed": 351302526,
+          "health_only": 585960472,
+          "joint": 1132782702,
+          "stress": 2831956754,
+          "zero": 0
+        },
+        "neither_ns": 862891349
+      },
+      "id": "m03c-solo-aa-02-1",
+      "observed_ticks": {
+        "busy": 677,
+        "other_busy_est": 473,
+        "other_system_est": 364,
+        "system": 506,
+        "worker": 204,
+        "worker_system": 142
+      },
+      "read_5_6_start_from_sink_4_ns": [
+        -139300187,
+        1708978
+      ],
+      "retrans": 14
+    },
+    {
+      "gap_4_5": {
+        "both_ns": 1272681107,
+        "dashboard_only_ns": 0,
+        "duration_ns": 2358295021,
+        "health_only_ns": 1061009682,
+        "hypothetical_cpu_ns": {
+          "dashboard_only": 127268111,
+          "fixed": 94177564,
+          "health_only": 233369079,
+          "joint": 360637190,
+          "stress": 901592974,
+          "zero": 0
+        },
+        "neither_ns": 24604232
+      },
+      "get": {
+        "both_ns": 2719427339,
+        "dashboard_only_ns": 1967727602,
+        "duration_ns": 7227022197,
+        "health_only_ns": 2122879165,
+        "hypothetical_cpu_ns": {
+          "dashboard_only": 468715494,
+          "fixed": 307058488,
+          "health_only": 484230650,
+          "joint": 952946144,
+          "stress": 2382365361,
+          "zero": 0
+        },
+        "neither_ns": 416988091
+      },
+      "id": "m03c-solo-aa-02-2",
+      "observed_ticks": {
+        "busy": 722,
+        "other_busy_est": 523,
+        "other_system_est": 396,
+        "system": 525,
+        "worker": 199,
+        "worker_system": 129
+      },
+      "read_5_6_start_from_sink_4_ns": [
+        -103931157,
+        1308044
+      ],
+      "retrans": 13
+    },
+    {
+      "gap_4_5": {
+        "both_ns": 18149133,
+        "dashboard_only_ns": 1023290073,
+        "duration_ns": 1681032679,
+        "health_only_ns": 271938122,
+        "hypothetical_cpu_ns": {
+          "dashboard_only": 104143921,
+          "fixed": 66914467,
+          "health_only": 29008726,
+          "joint": 133152646,
+          "stress": 332881615,
+          "zero": 0
+        },
+        "neither_ns": 367655351
+      },
+      "get": {
+        "both_ns": 2470872920,
+        "dashboard_only_ns": 2615453609,
+        "duration_ns": 6626342089,
+        "health_only_ns": 918611941,
+        "hypothetical_cpu_ns": {
+          "dashboard_only": 508632653,
+          "fixed": 342615280,
+          "health_only": 338948486,
+          "joint": 847581139,
+          "stress": 2118952848,
+          "zero": 0
+        },
+        "neither_ns": 621403619
+      },
+      "id": "m03c-solo-aa-03-1",
+      "observed_ticks": {
+        "busy": 641,
+        "other_busy_est": 441,
+        "other_system_est": 305,
+        "system": 434,
+        "worker": 200,
+        "worker_system": 129
+      },
+      "read_5_6_start_from_sink_4_ns": [
+        -104437131,
+        1053201
+      ],
+      "retrans": 30
+    },
+    {
+      "gap_4_5": {
+        "both_ns": 1319974620,
+        "dashboard_only_ns": 0,
+        "duration_ns": 2223828121,
+        "health_only_ns": 903853501,
+        "hypothetical_cpu_ns": {
+          "dashboard_only": 131997462,
+          "fixed": 111290940,
+          "health_only": 222382812,
+          "joint": 354380274,
+          "stress": 885950685,
+          "zero": 0
+        },
+        "neither_ns": 0
+      },
+      "get": {
+        "both_ns": 3875995471,
+        "dashboard_only_ns": 756613947,
+        "duration_ns": 7092769991,
+        "health_only_ns": 1545278054,
+        "hypothetical_cpu_ns": {
+          "dashboard_only": 463260942,
+          "fixed": 300000000,
+          "health_only": 542127352,
+          "joint": 1005388294,
+          "stress": 2513470736,
+          "zero": 0
+        },
+        "neither_ns": 914882519
+      },
+      "id": "m03c-solo-aa-03-2",
+      "observed_ticks": {
+        "busy": 696,
+        "other_busy_est": 500,
+        "other_system_est": 349,
+        "system": 480,
+        "worker": 196,
+        "worker_system": 131
+      },
+      "read_5_6_start_from_sink_4_ns": [
+        -100093583,
+        1474285
+      ],
+      "retrans": 14
+    },
+    {
+      "gap_4_5": {
+        "both_ns": 853075610,
+        "dashboard_only_ns": 392027070,
+        "duration_ns": 2000463305,
+        "health_only_ns": 543470967,
+        "hypothetical_cpu_ns": {
+          "dashboard_only": 124510268,
+          "fixed": 98480283,
+          "health_only": 139654658,
+          "joint": 264164926,
+          "stress": 660412314,
+          "zero": 0
+        },
+        "neither_ns": 211889658
+      },
+      "get": {
+        "both_ns": 2483273908,
+        "dashboard_only_ns": 1894560413,
+        "duration_ns": 6851683509,
+        "health_only_ns": 1837527467,
+        "hypothetical_cpu_ns": {
+          "dashboard_only": 437783432,
+          "fixed": 307127273,
+          "health_only": 432080138,
+          "joint": 869863570,
+          "stress": 2174658924,
+          "zero": 0
+        },
+        "neither_ns": 636321721
+      },
+      "id": "m03c-solo-aa-04-1",
+      "observed_ticks": {
+        "busy": 657,
+        "other_busy_est": 458,
+        "other_system_est": 350,
+        "system": 478,
+        "worker": 199,
+        "worker_system": 128
+      },
+      "read_5_6_start_from_sink_4_ns": [
+        -90967005,
+        1280074
+      ],
+      "retrans": 36
+    },
+    {
+      "gap_4_5": {
+        "both_ns": 656044954,
+        "dashboard_only_ns": 519780779,
+        "duration_ns": 2184550405,
+        "health_only_ns": 787211164,
+        "hypothetical_cpu_ns": {
+          "dashboard_only": 117582573,
+          "fixed": 74943923,
+          "health_only": 144325612,
+          "joint": 261908185,
+          "stress": 654770463,
+          "zero": 0
+        },
+        "neither_ns": 221513508
+      },
+      "get": {
+        "both_ns": 2310121457,
+        "dashboard_only_ns": 1622512617,
+        "duration_ns": 6408612680,
+        "health_only_ns": 1724504170,
+        "hypothetical_cpu_ns": {
+          "dashboard_only": 393263407,
+          "fixed": 289724022,
+          "health_only": 403462563,
+          "joint": 796725970,
+          "stress": 1991814925,
+          "zero": 0
+        },
+        "neither_ns": 751474436
+      },
+      "id": "m03c-solo-aa-04-2",
+      "observed_ticks": {
+        "busy": 630,
+        "other_busy_est": 433,
+        "other_system_est": 323,
+        "system": 450,
+        "worker": 197,
+        "worker_system": 127
+      },
+      "read_5_6_start_from_sink_4_ns": [
+        -78443152,
+        1409455
+      ],
+      "retrans": 0
+    },
+    {
+      "gap_4_5": {
+        "both_ns": 521057319,
+        "dashboard_only_ns": 588423792,
+        "duration_ns": 2036697691,
+        "health_only_ns": 667970834,
+        "hypothetical_cpu_ns": {
+          "dashboard_only": 110948111,
+          "fixed": 80541317,
+          "health_only": 118902815,
+          "joint": 229850926,
+          "stress": 574627316,
+          "zero": 0
+        },
+        "neither_ns": 259245746
+      },
+      "get": {
+        "both_ns": 1876572686,
+        "dashboard_only_ns": 1771643754,
+        "duration_ns": 6097455961,
+        "health_only_ns": 1698768672,
+        "hypothetical_cpu_ns": {
+          "dashboard_only": 364821644,
+          "fixed": 285050366,
+          "health_only": 357534136,
+          "joint": 722355780,
+          "stress": 1805889450,
+          "zero": 0
+        },
+        "neither_ns": 750470849
+      },
+      "id": "m03c-solo-aa-05-1",
+      "observed_ticks": {
+        "busy": 588,
+        "other_busy_est": 393,
+        "other_system_est": 275,
+        "system": 402,
+        "worker": 195,
+        "worker_system": 127
+      },
+      "read_5_6_start_from_sink_4_ns": [
+        -74715611,
+        1396625
+      ],
+      "retrans": 0
+    },
+    {
+      "gap_4_5": {
+        "both_ns": 2699852155,
+        "dashboard_only_ns": 0,
+        "duration_ns": 3206468656,
+        "health_only_ns": 506616501,
+        "hypothetical_cpu_ns": {
+          "dashboard_only": 269985216,
+          "fixed": 143796272,
+          "health_only": 320646866,
+          "joint": 590632081,
+          "stress": 1476580203,
+          "zero": 0
+        },
+        "neither_ns": 0
+      },
+      "get": {
+        "both_ns": 3918779026,
+        "dashboard_only_ns": 1528877941,
+        "duration_ns": 7509432918,
+        "health_only_ns": 1580424437,
+        "hypothetical_cpu_ns": {
+          "dashboard_only": 544765697,
+          "fixed": 346880319,
+          "health_only": 549920346,
+          "joint": 1094686043,
+          "stress": 2736715108,
+          "zero": 0
+        },
+        "neither_ns": 481351514
+      },
+      "id": "m03c-solo-aa-05-2",
+      "observed_ticks": {
+        "busy": 743,
+        "other_busy_est": 545,
+        "other_system_est": 409,
+        "system": 557,
+        "worker": 198,
+        "worker_system": 148
+      },
+      "read_5_6_start_from_sink_4_ns": [
+        -77229558,
+        1286193
+      ],
+      "retrans": 0
+    },
+    {
+      "gap_4_5": {
+        "both_ns": 275755747,
+        "dashboard_only_ns": 234117366,
+        "duration_ns": 1376359848,
+        "health_only_ns": 0,
+        "hypothetical_cpu_ns": {
+          "dashboard_only": 50987311,
+          "fixed": 34459741,
+          "health_only": 27575575,
+          "joint": 78562886,
+          "stress": 196407215,
+          "zero": 0
+        },
+        "neither_ns": 866486735
+      },
+      "get": {
+        "both_ns": 2120468729,
+        "dashboard_only_ns": 1473060341,
+        "duration_ns": 5905838569,
+        "health_only_ns": 882199502,
+        "hypothetical_cpu_ns": {
+          "dashboard_only": 359352907,
+          "fixed": 254187447,
+          "health_only": 300266823,
+          "joint": 659619730,
+          "stress": 1649049325,
+          "zero": 0
+        },
+        "neither_ns": 1430109997
+      },
+      "id": "m03c-solo-aa-06-1",
+      "observed_ticks": {
+        "busy": 540,
+        "other_busy_est": 348,
+        "other_system_est": 241,
+        "system": 371,
+        "worker": 192,
+        "worker_system": 130
+      },
+      "read_5_6_start_from_sink_4_ns": [
+        20460,
+        58930
+      ],
+      "retrans": 9
+    },
+    {
+      "gap_4_5": {
+        "both_ns": 1996943001,
+        "dashboard_only_ns": 171929388,
+        "duration_ns": 2790402229,
+        "health_only_ns": 621529840,
+        "hypothetical_cpu_ns": {
+          "dashboard_only": 216887239,
+          "fixed": 115860026,
+          "health_only": 261847284,
+          "joint": 478734523,
+          "stress": 1196836308,
+          "zero": 0
+        },
+        "neither_ns": 0
+      },
+      "get": {
+        "both_ns": 5189920118,
+        "dashboard_only_ns": 1253444691,
+        "duration_ns": 8350467690,
+        "health_only_ns": 1228280755,
+        "hypothetical_cpu_ns": {
+          "dashboard_only": 644336481,
+          "fixed": 335373075,
+          "health_only": 641820087,
+          "joint": 1286156568,
+          "stress": 3215391420,
+          "zero": 0
+        },
+        "neither_ns": 678822126
+      },
+      "id": "m03c-solo-aa-06-2",
+      "observed_ticks": {
+        "busy": 832,
+        "other_busy_est": 637,
+        "other_system_est": 475,
+        "system": 600,
+        "worker": 195,
+        "worker_system": 125
+      },
+      "read_5_6_start_from_sink_4_ns": [
+        -101493563,
+        1449235
+      ],
+      "retrans": 0
+    }
+  ]
+}

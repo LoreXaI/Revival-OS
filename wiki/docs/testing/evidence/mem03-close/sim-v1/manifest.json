@@ -1,0 +1,26 @@
+{
+  "attachments": {
+    "handoff.json": "336415136e27b31461278ee485ad6dffd6a1768dbf68b8a3aa97b38922f9943a",
+    "observer.json": "e45ccbefa72b639d0113f17997f8d544b23087c29bfbb776edc796092e282c3b",
+    "service.json": "82cb25f124ac01190e3788c0ff2d5c5ccbd1afb1a7b379224cf9c50750cb59d9",
+    "transfer.json": "a717b181ab621ab3f3f51f570e743fc5638614f3ae4cc5cb06baf4ad129a49d4"
+  },
+  "campaign": "MEM-03",
+  "conditions": "TS-419P+, X0D parity, H3 stock A/A. One simulated core, no feedback.",
+  "fit_allowed": false,
+  "limits": "Matched physical intervals, conditional scenarios and domain lookup. No MD cost transfer.",
+  "promotion": false,
+  "reproduce": "cd tools/kirkwood-sim/qk01 && python3 -B -m mem03.closure.consolidate --verify",
+  "sources": {
+    "code": "6f45b468837eb78a5cef64f3903234e3387b088e",
+    "evidence": "a4e629076f54fcee2c11e66e1ac44fb0e83cfa2a",
+    "inventories": {
+      "native-v1": "baf62cb0dd6bc0c51c2fb1bf3a997ced8aa1d3b81c3d4c137527fa3b9dc55496",
+      "v1": "8d17b9461ad48dcee0dfb4db00e32e421b8acb2d6c4e2fab63fafe953099a924"
+    },
+    "path": "tools/kirkwood-sim/qk01/mem03/closure"
+  },
+  "topic": "mem03-close",
+  "units": "ns, bytes, 128 KiB reader units, ticks at 100 Hz, percentages",
+  "version": "sim-v1"
+}
