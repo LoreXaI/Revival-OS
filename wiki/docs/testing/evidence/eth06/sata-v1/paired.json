@@ -1,0 +1,79 @@
+{
+  "fit_allowed": false,
+  "fix_minus_stock": {
+    "idle": {
+      "all_guest_ns": -359188594,
+      "health_tasks": -20,
+      "pic_cycles": 0,
+      "total_tasks": -94,
+      "tracked_guest_ns": -310355888,
+      "tracked_tasks": -58
+    },
+    "load": {
+      "all_guest_ns": -715665979,
+      "health_tasks": -20,
+      "pic_cycles": 1,
+      "total_tasks": 9,
+      "tracked_guest_ns": -537049883,
+      "tracked_tasks": -58
+    }
+  },
+  "measured_groups": [
+    "cron_health",
+    "storage",
+    "events",
+    "supervise"
+  ],
+  "physical": false,
+  "rows": {
+    "reference": {
+      "all_guest_ns": 132994182027,
+      "health_tasks": 1096,
+      "pic_cycles": 56,
+      "total_tasks": 8791,
+      "tracked_guest_ns": 27790057922,
+      "tracked_tasks": 2048,
+      "worker": null
+    },
+    "stock": {
+      "all_guest_ns": 133353370621,
+      "health_tasks": 1116,
+      "pic_cycles": 56,
+      "total_tasks": 8885,
+      "tracked_guest_ns": 28100413810,
+      "tracked_tasks": 2106,
+      "worker": null
+    },
+    "work-ref": {
+      "all_guest_ns": 158223028272,
+      "health_tasks": 1096,
+      "pic_cycles": 56,
+      "total_tasks": 8650,
+      "tracked_guest_ns": 27437849998,
+      "tracked_tasks": 2014,
+      "worker": {
+        "bytes_per_chunk": 131072,
+        "chunks": 2900,
+        "guest_ns": 27464453139,
+        "late": 1,
+        "peak_ns": 100299000
+      }
+    },
+    "work-stock": {
+      "all_guest_ns": 158938694251,
+      "health_tasks": 1116,
+      "pic_cycles": 55,
+      "total_tasks": 8641,
+      "tracked_guest_ns": 27974899881,
+      "tracked_tasks": 2072,
+      "worker": {
+        "bytes_per_chunk": 131072,
+        "chunks": 2900,
+        "guest_ns": 27463920741,
+        "late": 0,
+        "peak_ns": 95620000
+      }
+    }
+  },
+  "schema": "sys01-qk-fix-v1"
+}

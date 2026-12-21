@@ -1,0 +1,46 @@
+{
+  "attachments": {
+    "conservative.csv": "d0fbfac2ff88fae16ca216dd2c820c1ce1d1aaba561f1d95d6a9442f7593e615",
+    "controls.csv": "4268d4b65d38ad593a672316fcf8e38ed2f42817eddca8abcbe86a1b2a273c0c",
+    "extra.json": "35a4d71fffbfd162c1a7abd14118b0b251223eeffba40cfec1277181517af851",
+    "h3.json": "db11f2749033689a87704bd9c6f3ffb0805908146c224cc666a6046caba7edc6",
+    "latency.csv": "ca35c28be81ee28d74c11fadf98721be0ae1da0d86964b4c6eefcf0aefbd2614",
+    "model.json": "1bda8d14ce996e785916c49b6176e898f4daad25204be32f3ff426a074bc9778",
+    "paired.json": "23a13e0740cedd4f9c6089cd6fa16a092cbe8f9e861f92602c6ea8fa4f6afff9",
+    "prices.json": "9e139fb4674917e683c08063dcd76867929229f86eff3faf9035d97bb07d874c",
+    "qk-inputs.json": "e23ffdaaedd05618d51f6f9abe971abb2919a24e19d2f57fd144851dc29f6107",
+    "qk-results.json": "4c3cb119cbee0873622a60b4cfbf49592399a5a4b7aab376e339961f71900081",
+    "result.json": "f5d30a18072768daef90698ae9af8c58a5d9d3d7a00b7f922aa79d0dde9931e8",
+    "static.json": "0fae6df65f46038c2c03ef6413caf28c4beacf8bd2cdf0397cb84c9d40b10023",
+    "witnesses.json": "964508238e3cec5f5a2990b672cc6ed246a6c7b8d9c560e928a9df1d6dce881c"
+  },
+  "reproduce": [
+    "tools/kirkwood-sim/qk01/eth06/observer/sata/README.md"
+  ],
+  "scope": "H3 static, QK-01 ARM926 guest, separate qemu-arm host and hypothetical SATA-02 clocks. No physical fit.",
+  "sources": {
+    "candidate": "e7fc907e0dbbcfcca27256e5a6f19b7016e2a3ad",
+    "fix": "e08fad155df79cfed2047ac12942c120c614b9e2",
+    "fixture": "ef69a40bd5581dc613bf7f0fd07369c63477fcc5",
+    "sources": {
+      "idle/receipts/price.py": "260d1c95f8f6138ef4e5a02d2b45735aa5806ed299cd7c935c946f643d72e083",
+      "idle/receipts/price_report.py": "05184566d43fb977b4a61eb1c312fce0b480658b64a3d4740295edb6d7c7d888",
+      "idle/storage_cost.py": "05f45c87cac889c3ee281342542f6a8f23ec9a28758a88a366c0e646c23ef3e3",
+      "sata/conservative.py": "15106e91f8616eac8b99295ca7508095126b33875bd29120f963492e59f40592",
+      "sata/latency.py": "28b32220c11e575f913f1093414e2677d219370dc7dfc9cd4ee6b7110c3c0bef",
+      "sata/qk_block.py": "e79581ab598bdbf2f01a7abf62a245b175e1bd406ffb98531b7d1614bf1a37dd",
+      "sata/qk_first.c": "9bc5f9f25ecd122788f8833e6f6fc76ed67c719490df92b0d13468bc530b4141",
+      "sata/qk_io.c": "f399d25e58cb39ea1243ba44078251f1b6eeeb9f2f0f9fb2e6ae232db4ed419d",
+      "sata/qk_results.py": "0f6b80bac7eb50baeec0b4582ad46e46f566ecf149c6ff674ffca995701aad08",
+      "sata/sata.py": "d7e00cb8d305a813b935da4fe88f0606fba6649d7d28c4faff905b29575c14a4",
+      "sata/test_conservative.py": "9da0ff3eaf36d2fdf5c66842902fd210813300db501c2f07a726e111948fb523",
+      "sata/test_latency.py": "e3413ba9d3658c60b1d4c68349283ca5e2567daf81eccf496a0ae25e25e4168c",
+      "sata/test_qk_results.py": "61dc7f35ad5f4cd61d133fdf2e9ef27c26d172da8c992099d7f28a3224e1bdd6",
+      "sata/test_sata.py": "65a005c9af6a1b8f8b027d09960de3d3a8cc77cbd0040a84d33fa93f80632220",
+      "sata/verify_h3.py": "7a1df42572e6211086f4d64d43691b0e187e51c2b022f27ec45c8f57ec71da37"
+    },
+    "stock": "cf205050549800bd6593fad9b82eab1fc34fc8c7"
+  },
+  "topic": "eth06",
+  "version": "sata-v1"
+}

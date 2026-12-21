@@ -1,0 +1,1063 @@
+{
+  "contention": {
+    "busy_A": {
+      "counts": {
+        "close": 2,
+        "flock": 1,
+        "flock_failed": 1,
+        "flock_mode_2": 0,
+        "flock_mode_6": 1,
+        "flock_mode_8": 0,
+        "getdents64": 0,
+        "openat": 2,
+        "read": 1,
+        "rename": 0,
+        "unlink": 0,
+        "write": 0
+      },
+      "files": {},
+      "rc": 0
+    },
+    "busy_C": {
+      "counts": {
+        "close": 6,
+        "flock": 3,
+        "flock_failed": 1,
+        "flock_mode_2": 1,
+        "flock_mode_6": 2,
+        "flock_mode_8": 0,
+        "getdents64": 0,
+        "openat": 8,
+        "read": 5,
+        "rename": 2,
+        "unlink": 1,
+        "write": 2
+      },
+      "files": {
+        "pending": {
+          "write_B": 313,
+          "write_calls": 1
+        },
+        "protection-input": {
+          "write_B": 208,
+          "write_calls": 1
+        },
+        "stdin": {
+          "read_B": 208,
+          "read_calls": 1
+        },
+        "storage-protection": {
+          "read_B": 20,
+          "read_calls": 1
+        }
+      },
+      "rc": 75
+    },
+    "drain": {
+      "counts": {
+        "close": 40,
+        "flock": 4,
+        "flock_failed": 0,
+        "flock_mode_2": 1,
+        "flock_mode_6": 2,
+        "flock_mode_8": 1,
+        "getdents64": 8,
+        "openat": 50,
+        "read": 35,
+        "rename": 5,
+        "unlink": 4,
+        "write": 5
+      },
+      "files": {
+        "gate": {
+          "write_B": 17,
+          "write_calls": 1
+        },
+        "history": {
+          "write_B": 727,
+          "write_calls": 1
+        },
+        "pending": {
+          "read_B": 939,
+          "read_calls": 3
+        },
+        "protection-input": {
+          "write_B": 208,
+          "write_calls": 1
+        },
+        "recovery-gate": {
+          "write_B": 15,
+          "write_calls": 1
+        },
+        "status.json": {
+          "write_B": 813,
+          "write_calls": 1
+        },
+        "storage-protection": {
+          "read_B": 60,
+          "read_calls": 3
+        }
+      },
+      "history_B": 727,
+      "rc": 0,
+      "receipts": 1
+    }
+  },
+  "empty": [
+    [
+      {
+        "arm": "A",
+        "child_cpu_us": 19830,
+        "history_B": 491,
+        "rc": 0,
+        "receipts": 0,
+        "wall_ns": 21049696
+      },
+      {
+        "arm": "B",
+        "child_cpu_us": 23574,
+        "history_B": 727,
+        "rc": 0,
+        "receipts": 1,
+        "wall_ns": 24779376
+      },
+      {
+        "arm": "C",
+        "child_cpu_us": 24140,
+        "history_B": 727,
+        "rc": 0,
+        "receipts": 1,
+        "wall_ns": 25356232
+      }
+    ],
+    [
+      {
+        "arm": "B",
+        "child_cpu_us": 23449,
+        "history_B": 727,
+        "rc": 0,
+        "receipts": 1,
+        "wall_ns": 24654064
+      },
+      {
+        "arm": "C",
+        "child_cpu_us": 24141,
+        "history_B": 727,
+        "rc": 0,
+        "receipts": 1,
+        "wall_ns": 25368112
+      },
+      {
+        "arm": "A",
+        "child_cpu_us": 19492,
+        "history_B": 491,
+        "rc": 0,
+        "receipts": 0,
+        "wall_ns": 20696362
+      }
+    ],
+    [
+      {
+        "arm": "C",
+        "child_cpu_us": 23995,
+        "history_B": 727,
+        "rc": 0,
+        "receipts": 1,
+        "wall_ns": 25205470
+      },
+      {
+        "arm": "A",
+        "child_cpu_us": 19521,
+        "history_B": 491,
+        "rc": 0,
+        "receipts": 0,
+        "wall_ns": 20731253
+      },
+      {
+        "arm": "B",
+        "child_cpu_us": 23871,
+        "history_B": 727,
+        "rc": 0,
+        "receipts": 1,
+        "wall_ns": 25081339
+      }
+    ],
+    [
+      {
+        "arm": "C",
+        "child_cpu_us": 23930,
+        "history_B": 727,
+        "rc": 0,
+        "receipts": 1,
+        "wall_ns": 25155070
+      },
+      {
+        "arm": "B",
+        "child_cpu_us": 24439,
+        "history_B": 727,
+        "rc": 0,
+        "receipts": 1,
+        "wall_ns": 25646295
+      },
+      {
+        "arm": "A",
+        "child_cpu_us": 19761,
+        "history_B": 491,
+        "rc": 0,
+        "receipts": 0,
+        "wall_ns": 20968325
+      }
+    ],
+    [
+      {
+        "arm": "A",
+        "child_cpu_us": 19954,
+        "history_B": 491,
+        "rc": 0,
+        "receipts": 0,
+        "wall_ns": 21164248
+      },
+      {
+        "arm": "C",
+        "child_cpu_us": 24164,
+        "history_B": 727,
+        "rc": 0,
+        "receipts": 1,
+        "wall_ns": 25380732
+      },
+      {
+        "arm": "B",
+        "child_cpu_us": 23639,
+        "history_B": 727,
+        "rc": 0,
+        "receipts": 1,
+        "wall_ns": 24857057
+      }
+    ],
+    [
+      {
+        "arm": "B",
+        "child_cpu_us": 24104,
+        "history_B": 727,
+        "rc": 0,
+        "receipts": 1,
+        "wall_ns": 26963569
+      },
+      {
+        "arm": "A",
+        "child_cpu_us": 20061,
+        "history_B": 491,
+        "rc": 0,
+        "receipts": 0,
+        "wall_ns": 21299088
+      },
+      {
+        "arm": "C",
+        "child_cpu_us": 24956,
+        "history_B": 727,
+        "rc": 0,
+        "receipts": 1,
+        "wall_ns": 26207251
+      }
+    ],
+    [
+      {
+        "arm": "A",
+        "child_cpu_us": 19855,
+        "history_B": 491,
+        "rc": 0,
+        "receipts": 0,
+        "wall_ns": 21084036
+      },
+      {
+        "arm": "B",
+        "child_cpu_us": 24108,
+        "history_B": 727,
+        "rc": 0,
+        "receipts": 1,
+        "wall_ns": 25336302
+      },
+      {
+        "arm": "C",
+        "child_cpu_us": 23956,
+        "history_B": 727,
+        "rc": 0,
+        "receipts": 1,
+        "wall_ns": 25192231
+      }
+    ],
+    [
+      {
+        "arm": "B",
+        "child_cpu_us": 24169,
+        "history_B": 727,
+        "rc": 0,
+        "receipts": 1,
+        "wall_ns": 25390102
+      },
+      {
+        "arm": "C",
+        "child_cpu_us": 24102,
+        "history_B": 727,
+        "rc": 0,
+        "receipts": 1,
+        "wall_ns": 25401452
+      },
+      {
+        "arm": "A",
+        "child_cpu_us": 19766,
+        "history_B": 491,
+        "rc": 0,
+        "receipts": 0,
+        "wall_ns": 20979725
+      }
+    ],
+    [
+      {
+        "arm": "C",
+        "child_cpu_us": 23888,
+        "history_B": 727,
+        "rc": 0,
+        "receipts": 1,
+        "wall_ns": 25111640
+      },
+      {
+        "arm": "A",
+        "child_cpu_us": 19743,
+        "history_B": 491,
+        "rc": 0,
+        "receipts": 0,
+        "wall_ns": 20926825
+      },
+      {
+        "arm": "B",
+        "child_cpu_us": 23807,
+        "history_B": 727,
+        "rc": 0,
+        "receipts": 1,
+        "wall_ns": 25012209
+      }
+    ],
+    [
+      {
+        "arm": "C",
+        "child_cpu_us": 23981,
+        "history_B": 727,
+        "rc": 0,
+        "receipts": 1,
+        "wall_ns": 25195330
+      },
+      {
+        "arm": "B",
+        "child_cpu_us": 24058,
+        "history_B": 727,
+        "rc": 0,
+        "receipts": 1,
+        "wall_ns": 25262761
+      },
+      {
+        "arm": "A",
+        "child_cpu_us": 19471,
+        "history_B": 491,
+        "rc": 0,
+        "receipts": 0,
+        "wall_ns": 20671672
+      }
+    ],
+    [
+      {
+        "arm": "A",
+        "child_cpu_us": 20104,
+        "history_B": 491,
+        "rc": 0,
+        "receipts": 0,
+        "wall_ns": 21304038
+      },
+      {
+        "arm": "C",
+        "child_cpu_us": 25551,
+        "history_B": 727,
+        "rc": 0,
+        "receipts": 1,
+        "wall_ns": 26770398
+      },
+      {
+        "arm": "B",
+        "child_cpu_us": 23632,
+        "history_B": 727,
+        "rc": 0,
+        "receipts": 1,
+        "wall_ns": 24837756
+      }
+    ],
+    [
+      {
+        "arm": "B",
+        "child_cpu_us": 25325,
+        "history_B": 727,
+        "rc": 0,
+        "receipts": 1,
+        "wall_ns": 26532005
+      },
+      {
+        "arm": "A",
+        "child_cpu_us": 19482,
+        "history_B": 491,
+        "rc": 0,
+        "receipts": 0,
+        "wall_ns": 20684092
+      },
+      {
+        "arm": "C",
+        "child_cpu_us": 23692,
+        "history_B": 727,
+        "rc": 0,
+        "receipts": 1,
+        "wall_ns": 24916998
+      }
+    ]
+  ],
+  "empty_trace": [
+    {
+      "arm": "A",
+      "counts": {
+        "close": 31,
+        "flock": 1,
+        "flock_failed": 0,
+        "flock_mode_2": 0,
+        "flock_mode_6": 1,
+        "flock_mode_8": 0,
+        "getdents64": 8,
+        "openat": 41,
+        "read": 24,
+        "rename": 4,
+        "unlink": 2,
+        "write": 4
+      },
+      "files": {
+        "gate": {
+          "write_B": 17,
+          "write_calls": 1
+        },
+        "history": {
+          "write_B": 491,
+          "write_calls": 1
+        },
+        "protection-input": {
+          "read_B": 208,
+          "read_calls": 1
+        },
+        "recovery-gate": {
+          "write_B": 15,
+          "write_calls": 1
+        },
+        "status.json": {
+          "write_B": 774,
+          "write_calls": 1
+        },
+        "storage-protection": {
+          "read_B": 20,
+          "read_calls": 1
+        }
+      },
+      "history_B": 491,
+      "rc": 0,
+      "receipts": 0
+    },
+    {
+      "arm": "B",
+      "counts": {
+        "close": 40,
+        "flock": 4,
+        "flock_failed": 0,
+        "flock_mode_2": 2,
+        "flock_mode_6": 1,
+        "flock_mode_8": 1,
+        "getdents64": 8,
+        "openat": 52,
+        "read": 35,
+        "rename": 5,
+        "unlink": 4,
+        "write": 5
+      },
+      "files": {
+        "gate": {
+          "write_B": 17,
+          "write_calls": 1
+        },
+        "history": {
+          "write_B": 727,
+          "write_calls": 1
+        },
+        "pending": {
+          "read_B": 628,
+          "read_calls": 2,
+          "write_B": 314,
+          "write_calls": 1
+        },
+        "protection-input": {
+          "read_B": 208,
+          "read_calls": 1
+        },
+        "recovery-gate": {
+          "write_B": 15,
+          "write_calls": 1
+        },
+        "status.json": {
+          "write_B": 813,
+          "write_calls": 1
+        },
+        "storage-protection": {
+          "read_B": 60,
+          "read_calls": 3
+        }
+      },
+      "history_B": 727,
+      "rc": 0,
+      "receipts": 1
+    },
+    {
+      "arm": "C",
+      "counts": {
+        "close": 42,
+        "flock": 5,
+        "flock_failed": 0,
+        "flock_mode_2": 2,
+        "flock_mode_6": 2,
+        "flock_mode_8": 1,
+        "getdents64": 8,
+        "openat": 52,
+        "read": 35,
+        "rename": 6,
+        "unlink": 5,
+        "write": 6
+      },
+      "files": {
+        "gate": {
+          "write_B": 17,
+          "write_calls": 1
+        },
+        "history": {
+          "write_B": 727,
+          "write_calls": 1
+        },
+        "pending": {
+          "read_B": 626,
+          "read_calls": 2,
+          "write_B": 313,
+          "write_calls": 1
+        },
+        "protection-input": {
+          "write_B": 208,
+          "write_calls": 1
+        },
+        "recovery-gate": {
+          "write_B": 15,
+          "write_calls": 1
+        },
+        "status.json": {
+          "write_B": 813,
+          "write_calls": 1
+        },
+        "stdin": {
+          "read_B": 208,
+          "read_calls": 1
+        },
+        "storage-protection": {
+          "read_B": 60,
+          "read_calls": 3
+        }
+      },
+      "history_B": 727,
+      "rc": 0,
+      "receipts": 1
+    }
+  ],
+  "fit_allowed": false,
+  "inputs": {
+    "A": "d7e477ad4297bd9ac3181a8893986cf8cb14b157ed4b5145d56dc6745d819cda",
+    "BC": "f79960aa2f792096daca6f667cfd52d061d97deadc8936233fc28b3e54de689a",
+    "fixture": "76e4c497ac4d6330268e2420500b163d341a84f7915abf08d9c59e40a33cf19c",
+    "lab": "4b2724eafc38c9572843cbd24b188e9f4b43d2a74becf4c069a60809b40c4ec7",
+    "libc": "e30f3a0e7476f722a283f638ecdbf8d40d1e822db6651d0bc8e1e10f30522a25",
+    "loader": "daaa066fce352eaee6434b2407a34c09c9dca7f5568fa939f8714a8803c23950",
+    "qemu": "fb33bdb2d95dcbe87c958c98edba56ff3370fac56b9d9555d1c7c09ca60e130c"
+  },
+  "profile": "ARM926 user-mode, two disks, healthy",
+  "rolling": [
+    [
+      {
+        "arm": "A",
+        "child_cpu_us": 20828,
+        "history_B": 491,
+        "rc": 0,
+        "receipts": 0,
+        "wall_ns": 22024167
+      },
+      {
+        "arm": "B",
+        "child_cpu_us": 30199,
+        "history_B": 5811,
+        "rc": 0,
+        "receipts": 32,
+        "wall_ns": 31411458
+      },
+      {
+        "arm": "C",
+        "child_cpu_us": 29679,
+        "history_B": 5811,
+        "rc": 0,
+        "receipts": 32,
+        "wall_ns": 30899932
+      }
+    ],
+    [
+      {
+        "arm": "B",
+        "child_cpu_us": 29641,
+        "history_B": 5811,
+        "rc": 0,
+        "receipts": 32,
+        "wall_ns": 30846731
+      },
+      {
+        "arm": "C",
+        "child_cpu_us": 29836,
+        "history_B": 5811,
+        "rc": 0,
+        "receipts": 32,
+        "wall_ns": 31044423
+      },
+      {
+        "arm": "A",
+        "child_cpu_us": 21053,
+        "history_B": 491,
+        "rc": 0,
+        "receipts": 0,
+        "wall_ns": 22251809
+      }
+    ],
+    [
+      {
+        "arm": "C",
+        "child_cpu_us": 29472,
+        "history_B": 5811,
+        "rc": 0,
+        "receipts": 32,
+        "wall_ns": 30688739
+      },
+      {
+        "arm": "A",
+        "child_cpu_us": 20890,
+        "history_B": 491,
+        "rc": 0,
+        "receipts": 0,
+        "wall_ns": 22088557
+      },
+      {
+        "arm": "B",
+        "child_cpu_us": 29464,
+        "history_B": 5811,
+        "rc": 0,
+        "receipts": 32,
+        "wall_ns": 30668269
+      }
+    ],
+    [
+      {
+        "arm": "C",
+        "child_cpu_us": 29728,
+        "history_B": 5811,
+        "rc": 0,
+        "receipts": 32,
+        "wall_ns": 30942453
+      },
+      {
+        "arm": "B",
+        "child_cpu_us": 29501,
+        "history_B": 5811,
+        "rc": 0,
+        "receipts": 32,
+        "wall_ns": 30736319
+      },
+      {
+        "arm": "A",
+        "child_cpu_us": 20949,
+        "history_B": 491,
+        "rc": 0,
+        "receipts": 0,
+        "wall_ns": 22146147
+      }
+    ],
+    [
+      {
+        "arm": "A",
+        "child_cpu_us": 20983,
+        "history_B": 491,
+        "rc": 0,
+        "receipts": 0,
+        "wall_ns": 22142448
+      },
+      {
+        "arm": "C",
+        "child_cpu_us": 29700,
+        "history_B": 5811,
+        "rc": 0,
+        "receipts": 32,
+        "wall_ns": 30907862
+      },
+      {
+        "arm": "B",
+        "child_cpu_us": 29420,
+        "history_B": 5811,
+        "rc": 0,
+        "receipts": 32,
+        "wall_ns": 30625548
+      }
+    ],
+    [
+      {
+        "arm": "B",
+        "child_cpu_us": 29344,
+        "history_B": 5811,
+        "rc": 0,
+        "receipts": 32,
+        "wall_ns": 30547358
+      },
+      {
+        "arm": "A",
+        "child_cpu_us": 20975,
+        "history_B": 491,
+        "rc": 0,
+        "receipts": 0,
+        "wall_ns": 22206589
+      },
+      {
+        "arm": "C",
+        "child_cpu_us": 29497,
+        "history_B": 5811,
+        "rc": 0,
+        "receipts": 32,
+        "wall_ns": 30714309
+      }
+    ],
+    [
+      {
+        "arm": "A",
+        "child_cpu_us": 20716,
+        "history_B": 491,
+        "rc": 0,
+        "receipts": 0,
+        "wall_ns": 21923455
+      },
+      {
+        "arm": "B",
+        "child_cpu_us": 29621,
+        "history_B": 5811,
+        "rc": 0,
+        "receipts": 32,
+        "wall_ns": 30849542
+      },
+      {
+        "arm": "C",
+        "child_cpu_us": 31403,
+        "history_B": 5811,
+        "rc": 0,
+        "receipts": 32,
+        "wall_ns": 32632280
+      }
+    ],
+    [
+      {
+        "arm": "B",
+        "child_cpu_us": 30034,
+        "history_B": 5811,
+        "rc": 0,
+        "receipts": 32,
+        "wall_ns": 31244346
+      },
+      {
+        "arm": "C",
+        "child_cpu_us": 30275,
+        "history_B": 5811,
+        "rc": 0,
+        "receipts": 32,
+        "wall_ns": 31528188
+      },
+      {
+        "arm": "A",
+        "child_cpu_us": 21048,
+        "history_B": 491,
+        "rc": 0,
+        "receipts": 0,
+        "wall_ns": 22247019
+      }
+    ],
+    [
+      {
+        "arm": "C",
+        "child_cpu_us": 29620,
+        "history_B": 5811,
+        "rc": 0,
+        "receipts": 32,
+        "wall_ns": 30831641
+      },
+      {
+        "arm": "A",
+        "child_cpu_us": 20976,
+        "history_B": 491,
+        "rc": 0,
+        "receipts": 0,
+        "wall_ns": 22182358
+      },
+      {
+        "arm": "B",
+        "child_cpu_us": 30346,
+        "history_B": 5811,
+        "rc": 0,
+        "receipts": 32,
+        "wall_ns": 31557099
+      }
+    ],
+    [
+      {
+        "arm": "C",
+        "child_cpu_us": 30434,
+        "history_B": 5811,
+        "rc": 0,
+        "receipts": 32,
+        "wall_ns": 31660080
+      },
+      {
+        "arm": "B",
+        "child_cpu_us": 29987,
+        "history_B": 5811,
+        "rc": 0,
+        "receipts": 32,
+        "wall_ns": 31193875
+      },
+      {
+        "arm": "A",
+        "child_cpu_us": 21461,
+        "history_B": 491,
+        "rc": 0,
+        "receipts": 0,
+        "wall_ns": 22667153
+      }
+    ],
+    [
+      {
+        "arm": "A",
+        "child_cpu_us": 21271,
+        "history_B": 491,
+        "rc": 0,
+        "receipts": 0,
+        "wall_ns": 22484641
+      },
+      {
+        "arm": "C",
+        "child_cpu_us": 30350,
+        "history_B": 5811,
+        "rc": 0,
+        "receipts": 32,
+        "wall_ns": 31580409
+      },
+      {
+        "arm": "B",
+        "child_cpu_us": 29860,
+        "history_B": 5811,
+        "rc": 0,
+        "receipts": 32,
+        "wall_ns": 31069623
+      }
+    ],
+    [
+      {
+        "arm": "B",
+        "child_cpu_us": 29706,
+        "history_B": 5811,
+        "rc": 0,
+        "receipts": 32,
+        "wall_ns": 30930142
+      },
+      {
+        "arm": "A",
+        "child_cpu_us": 21157,
+        "history_B": 491,
+        "rc": 0,
+        "receipts": 0,
+        "wall_ns": 22357710
+      },
+      {
+        "arm": "C",
+        "child_cpu_us": 29751,
+        "history_B": 5811,
+        "rc": 0,
+        "receipts": 32,
+        "wall_ns": 30977473
+      }
+    ]
+  ],
+  "rolling_trace": [
+    {
+      "arm": "A",
+      "counts": {
+        "close": 32,
+        "flock": 1,
+        "flock_failed": 0,
+        "flock_mode_2": 0,
+        "flock_mode_6": 1,
+        "flock_mode_8": 0,
+        "getdents64": 8,
+        "openat": 41,
+        "read": 26,
+        "rename": 4,
+        "unlink": 2,
+        "write": 4
+      },
+      "files": {
+        "gate": {
+          "write_B": 17,
+          "write_calls": 1
+        },
+        "history": {
+          "read_B": 491,
+          "read_calls": 1,
+          "write_B": 491,
+          "write_calls": 1
+        },
+        "protection-input": {
+          "read_B": 208,
+          "read_calls": 1
+        },
+        "recovery-gate": {
+          "write_B": 15,
+          "write_calls": 1
+        },
+        "status.json": {
+          "write_B": 774,
+          "write_calls": 1
+        },
+        "storage-protection": {
+          "read_B": 20,
+          "read_calls": 1
+        }
+      },
+      "history_B": 491,
+      "rc": 0,
+      "receipts": 0
+    },
+    {
+      "arm": "B",
+      "counts": {
+        "close": 42,
+        "flock": 4,
+        "flock_failed": 0,
+        "flock_mode_2": 2,
+        "flock_mode_6": 1,
+        "flock_mode_8": 1,
+        "getdents64": 8,
+        "openat": 52,
+        "read": 41,
+        "rename": 5,
+        "unlink": 4,
+        "write": 5
+      },
+      "files": {
+        "gate": {
+          "write_B": 17,
+          "write_calls": 1
+        },
+        "history": {
+          "read_B": 11622,
+          "read_calls": 4,
+          "write_B": 5811,
+          "write_calls": 1
+        },
+        "pending": {
+          "read_B": 628,
+          "read_calls": 2,
+          "write_B": 314,
+          "write_calls": 1
+        },
+        "protection-input": {
+          "read_B": 208,
+          "read_calls": 1
+        },
+        "recovery-gate": {
+          "write_B": 15,
+          "write_calls": 1
+        },
+        "status.json": {
+          "write_B": 813,
+          "write_calls": 1
+        },
+        "storage-protection": {
+          "read_B": 60,
+          "read_calls": 3
+        }
+      },
+      "history_B": 5811,
+      "rc": 0,
+      "receipts": 32
+    },
+    {
+      "arm": "C",
+      "counts": {
+        "close": 44,
+        "flock": 5,
+        "flock_failed": 0,
+        "flock_mode_2": 2,
+        "flock_mode_6": 2,
+        "flock_mode_8": 1,
+        "getdents64": 8,
+        "openat": 52,
+        "read": 41,
+        "rename": 6,
+        "unlink": 5,
+        "write": 6
+      },
+      "files": {
+        "gate": {
+          "write_B": 17,
+          "write_calls": 1
+        },
+        "history": {
+          "read_B": 11622,
+          "read_calls": 4,
+          "write_B": 5811,
+          "write_calls": 1
+        },
+        "pending": {
+          "read_B": 626,
+          "read_calls": 2,
+          "write_B": 313,
+          "write_calls": 1
+        },
+        "protection-input": {
+          "write_B": 208,
+          "write_calls": 1
+        },
+        "recovery-gate": {
+          "write_B": 15,
+          "write_calls": 1
+        },
+        "status.json": {
+          "write_B": 813,
+          "write_calls": 1
+        },
+        "stdin": {
+          "read_B": 208,
+          "read_calls": 1
+        },
+        "storage-protection": {
+          "read_B": 60,
+          "read_calls": 3
+        }
+      },
+      "history_B": 5811,
+      "rc": 0,
+      "receipts": 32
+    }
+  ]
+}

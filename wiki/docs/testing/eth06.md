@@ -166,6 +166,41 @@ Il canale IRQ riproduce 34 campioni storici. Un ritardo di 2,4 s della salute ha
 
 La [sospensione delle qualifiche prestazionali](eth06-coverage.md#prossime-decisioni) lascia aperte le attività funzionali. Una ricognizione successiva sullo stesso avvio ha confermato il percorso autonomo web e la termica adattiva al momento della lettura. Non identifica gli antenati dei task nella finestra precedente. Nel guest la verifica del doppio listener è ora esplicita. Per il [lettore C](https://github.com/LoreXaI/Revival-OS/tree/experimental/kirkwood-sim/tools/kirkwood-sim/qk01/eth06/observer/protocol), 4 sequenze valide e 11 anomale per ruolo concordano su host e ARM in modalità utente, compresi EOF e richiesta spezzata. Rimangono da qualificare supervisore e trasporto insieme. Nessuna riconvalida retroattiva del banco.
 
+### Prima delle ottimizzazioni · solo sincronizzazione storage
+
+La [correzione funzionale della 1.91](https://github.com/LoreXaI/Revival-OS/blob/e7fc907e0dbbcfcca27256e5a6f19b7016e2a3ad/wiki/docs/testing/sys-01-functional.md) è un commit autonomo. La prova fisica ha verificato l'installazione e un riscontro corrente della protezione. Le misure di costo qui sotto provengono da emulazioni separate. La baseline mantiene disattivati gli interventi sperimentali sulla supervisione.
+
+| Profilo QK-01 in 300 s | Task totali prima → dopo | Task delle quattro famiglie | CPU ospite delle quattro famiglie |
+| --- | ---: | ---: | ---: |
+| Quiete | 8.885 → 8.791 | 2.106 → 2.048 | 28,100 → 27,790 s |
+| Lavoro periodico in RAM | 8.641 → 8.650 | 2.072 → 2.014 | 27,975 → 27,438 s |
+
+Le famiglie sono campionamento da cron, storage, eventi e supervisione. Un avvio per cella, con 2.900 operazioni in RAM da 128 KiB nelle due celle sotto carico. Il massimo del lavoro periodico passa da 95,620 a 100,299 ms e supera una volta i 100 ms dopo la correzione. La variazione complessiva non permette di stimare il costo del singolo lock o il throughput SMB. Le [tracce per secondo](evidence/eth06/sata-v1/prices.json) alimentano il [confronto del simulatore](evidence/eth06/sata-v1/paired.json). Il [riscontro funzionale separato](https://github.com/LoreXaI/Revival-OS/blob/ef69a40bd5581dc613bf7f0fd07369c63477fcc5/wiki/docs/testing/sys-01.md) distingue la mancata ammissione al campionamento dalla coda delle valutazioni. Nei quattro avvii non si è osservato recupero in finestra.
+
+#### Quanto costa registrare, sincronizzare e recuperare
+
+QEMU ARM926 in modalità utente misura CPU dell'host per lancio, inclusa la traduzione. Gli eseguibili statici hanno le stesse opzioni per gli offset a 64 bit. Il pilota dinamico è escluso perché la base vedeva zero array e il fix due. Le durate seguenti sono mediane, con 12 confronti appaiati per condizione.
+
+- A input già pubblicato, il valutatore nuovo aggiunge 4,159 ms a storico vuoto e 8,581 ms dopo 32 ingressi. I [conteggi di sistema separati dai tempi](evidence/eth06/sata-v1/static.json) passano da 1 a 4 chiamate flock e da 4 a 5 rename. Il percorso submit comprende anche la pubblicazione prima affidata alla shell e arriva a 5 e 6. Il tempo del solo lock rimane indeterminato.
+- A valutatore identico, conservare 32 ricevute anziché una aggiunge 4,773 ms, con estremi 3,895 e 6,178 ms. Restano 4 flock e 5 rename. Le letture dello storico passano da 1.454 a 11.622 B, le scritture da 891 a 5.811 B. La rilettura dello storico all'ammissione e alla valutazione è una fonte di lavoro verificabile.
+- Con lock occupato la base spende 8,925 ms ed esce con zero senza valutare. Il fix accoda in 14,722 ms con esito 75. Il recupero dopo il rilascio richiede 23,196 ms e produce una ricevuta. La mediana delle somme appaiate è 37,954 ms per due lanci, attesa esclusa. Il lavoro prima saltato va conteggiato separatamente dal costo ordinario delle ricevute.
+
+Le [coppie con stato clonato e contesa imposta](evidence/eth06/sata-v1/extra.json) e la [riduzione](evidence/eth06/sata-v1/result.json) conservano i due orologi. Non sommare questi millisecondi ai tempi ospite. Il confronto non assegna al NAS una frequenza di contesa.
+
+### SATA-02 · prima richiesta e conferma della rotazione
+
+**Su H3 resta praticabile la lettura leggera dei contatori.** La [verifica della build ARM 6.12.119](evidence/eth06/sata-v1/h3.json) trova FTRACE attivo, ma nessuna voce attiva per TRACEPOINTS, TRACING o EVENT_TRACING e BLK_DEV_IO_TRACE disabilitato. Mancano i tre eventi e le interfacce di registrazione necessarie al modulo. Il driver Marvell resta invariato. Gli eventi di array possono invalidare la cache. Lo storage-events attuale non osserva il primo I/O né il cambio di alimentazione. Le decisioni rimangono in storage-health, con controllo di identità e attività, conferma ATA periodica, ritorno al percorso completo per manutenzione, variazioni o incertezza. Il controllo PIC resta indipendente.
+
+Sul solo kernel diagnostico QK-01 il modulo GPL trova gli eventi per nome e registra le sonde con le API native. Il bio può essere suddiviso o replicato. L'emissione della richiesta al driver suggerisce un accesso. Il completamento può essere parziale. Nessuno dei tre conferma la rotazione. In [sette avvii ARM926](evidence/eth06/sata-v1/qk-inputs.json) con due membri SCSI sintetici, ogni armamento valido ha consegnato un avviso per membro. L'identità obsoleta ha escluso il primo membro. Una INQUIRY non ha consumato l'avviso. Il distacco avviene dopo il secondo membro valido. Finché resta un disco armato, anche le 256 letture estranee attraversano il callback.
+
+La [somma dei tempi di 304 letture dirette da 4 KiB](evidence/eth06/sata-v1/qk-results.json) passa da 27,144–27,277 ms senza sonde a 27,355–27,634 ms con la sola emissione e 27,622–27,673 ms con i tre eventi. Sono tempi ospite con due repliche per modalità, esclusa la chiusura differita. Nessuna inferenza sui costi di NCQ o del controller reale.
+
+Il [modello a 7.140 casi](evidence/eth06/sata-v1/model.json) usa due etichette, 7042 e SoC, con la stessa dinamica ipotizzata. Include manutenzione, NCQ, I/O diretto, RAID, sostituzione, attività simultanea, comandi diagnostici, USB estraneo e notifiche perse. Il ritardo massimo osservato per un cambio persistente è 43,999 s nel riferimento e 59,999 s sia con contatori leggeri sia con avviso singolo. Con controlli mancati, gli intervalli fra conferme arrivano a 74 e 90 s. Sono massimi di griglia. Un impulso breve può sfuggire interamente.
+
+La [sensibilità alla latenza di consegna](evidence/eth06/sata-v1/latency.csv) e i [controesempi](evidence/eth06/sata-v1/witnesses.json) mostrano il rischio di riusare una conferma di standby arrivata troppo presto. Il riscontro successivo può tardare 45 s. [Mantenendo le scadenze originarie](evidence/eth06/sata-v1/conservative.csv) il ritardo aggiunto sparisce nei quattro casi, al prezzo di 548–692 interrogazioni ATA aggiuntive ogni 11.966 nella griglia. Il [controllo con contesa](evidence/eth06/sata-v1/controls.csv) conserva un ritardo di 30 s quando il lock impedisce la visita. La variante resta sperimentale. Non si presume che un controllo extra sia gratuito o che basti a sostituire le scadenze.
+
+[Riproduzione](https://github.com/LoreXaI/Revival-OS/tree/experimental/kirkwood-sim/tools/kirkwood-sim/qk01/eth06/observer/sata) · [Manifesto](evidence/eth06/sata-v1/manifest.json) · [Impronte](evidence/eth06/sata-v1/SHA256SUMS.txt)
+
 ### Previsioni combinate SYS-01 ed ETH-06
 
 **Il guardiano del banco è la prima variabile da qualificare.** Cambiare solo il guardiano dà il maggiore incremento previsto fra le quattro opzioni. Dopo la sua sostituzione, il confronto applicativo più utile è S1 stock contro direct. Occorre prima un riferimento abbastanza stabile da distinguere guadagni dell'ordine dell'1–2%. L'ipotesi sui costi del guardiano C deve ancora superare il confronto fisico.

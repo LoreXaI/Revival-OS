@@ -1,0 +1,328 @@
+{
+  "fit_allowed": false,
+  "missing": {
+    "full30/silent-pulse": 86,
+    "full30/unconfirmed_issue": 140,
+    "light30/silent-pulse": 98,
+    "light30/unconfirmed_issue": 140,
+    "oneshot/silent-pulse": 98,
+    "oneshot/unconfirmed_issue": 140
+  },
+  "observed_max_ms": {
+    "full30": {
+      "ata_gap": 74000,
+      "persistent": 43999,
+      "post_completion": 29991,
+      "post_issue": 43999
+    },
+    "light30": {
+      "ata_gap": 90000,
+      "persistent": 59999,
+      "post_completion": 29991,
+      "post_issue": 59999
+    },
+    "oneshot": {
+      "ata_gap": 90000,
+      "persistent": 59999,
+      "post_completion": 29991,
+      "post_issue": 59999
+    }
+  },
+  "quiet_180s": {
+    "0": {
+      "counts": [
+        {
+          "ata": 6,
+          "callback": 0,
+          "dispatch": 0,
+          "full": 7,
+          "guard": 7,
+          "invalidate": 0,
+          "light": 0,
+          "lost": 0
+        },
+        {
+          "ata": 4,
+          "callback": 0,
+          "dispatch": 0,
+          "full": 4,
+          "guard": 7,
+          "invalidate": 0,
+          "light": 3,
+          "lost": 0
+        },
+        {
+          "ata": 4,
+          "callback": 0,
+          "dispatch": 0,
+          "full": 4,
+          "guard": 7,
+          "invalidate": 0,
+          "light": 3,
+          "lost": 0
+        }
+      ],
+      "versus_full": {
+        "credit_units": {
+          "ata": 2,
+          "dispatch": 0,
+          "full": 3,
+          "guard": 0,
+          "invalidate": 0,
+          "light": -3,
+          "lost": 0
+        },
+        "divisor": null
+      },
+      "versus_light": {
+        "credit_units": {
+          "ata": 0,
+          "dispatch": 0,
+          "full": 0,
+          "guard": 0,
+          "invalidate": 0,
+          "light": 0,
+          "lost": 0
+        },
+        "divisor": null
+      }
+    },
+    "10": {
+      "counts": [
+        {
+          "ata": 6,
+          "callback": 0,
+          "dispatch": 0,
+          "full": 7,
+          "guard": 7,
+          "invalidate": 0,
+          "light": 0,
+          "lost": 0
+        },
+        {
+          "ata": 4,
+          "callback": 0,
+          "dispatch": 0,
+          "full": 4,
+          "guard": 7,
+          "invalidate": 0,
+          "light": 3,
+          "lost": 0
+        },
+        {
+          "ata": 4,
+          "callback": 1800,
+          "dispatch": 0,
+          "full": 4,
+          "guard": 7,
+          "invalidate": 0,
+          "light": 3,
+          "lost": 0
+        }
+      ],
+      "versus_full": {
+        "credit_units": {
+          "ata": 2,
+          "dispatch": 0,
+          "full": 3,
+          "guard": 0,
+          "invalidate": 0,
+          "light": -3,
+          "lost": 0
+        },
+        "divisor": 1800
+      },
+      "versus_light": {
+        "credit_units": {
+          "ata": 0,
+          "dispatch": 0,
+          "full": 0,
+          "guard": 0,
+          "invalidate": 0,
+          "light": 0,
+          "lost": 0
+        },
+        "divisor": 1800
+      }
+    },
+    "100": {
+      "counts": [
+        {
+          "ata": 6,
+          "callback": 0,
+          "dispatch": 0,
+          "full": 7,
+          "guard": 7,
+          "invalidate": 0,
+          "light": 0,
+          "lost": 0
+        },
+        {
+          "ata": 4,
+          "callback": 0,
+          "dispatch": 0,
+          "full": 4,
+          "guard": 7,
+          "invalidate": 0,
+          "light": 3,
+          "lost": 0
+        },
+        {
+          "ata": 4,
+          "callback": 18000,
+          "dispatch": 0,
+          "full": 4,
+          "guard": 7,
+          "invalidate": 0,
+          "light": 3,
+          "lost": 0
+        }
+      ],
+      "versus_full": {
+        "credit_units": {
+          "ata": 2,
+          "dispatch": 0,
+          "full": 3,
+          "guard": 0,
+          "invalidate": 0,
+          "light": -3,
+          "lost": 0
+        },
+        "divisor": 18000
+      },
+      "versus_light": {
+        "credit_units": {
+          "ata": 0,
+          "dispatch": 0,
+          "full": 0,
+          "guard": 0,
+          "invalidate": 0,
+          "light": 0,
+          "lost": 0
+        },
+        "divisor": 18000
+      }
+    },
+    "1000": {
+      "counts": [
+        {
+          "ata": 6,
+          "callback": 0,
+          "dispatch": 0,
+          "full": 7,
+          "guard": 7,
+          "invalidate": 0,
+          "light": 0,
+          "lost": 0
+        },
+        {
+          "ata": 4,
+          "callback": 0,
+          "dispatch": 0,
+          "full": 4,
+          "guard": 7,
+          "invalidate": 0,
+          "light": 3,
+          "lost": 0
+        },
+        {
+          "ata": 4,
+          "callback": 180000,
+          "dispatch": 0,
+          "full": 4,
+          "guard": 7,
+          "invalidate": 0,
+          "light": 3,
+          "lost": 0
+        }
+      ],
+      "versus_full": {
+        "credit_units": {
+          "ata": 2,
+          "dispatch": 0,
+          "full": 3,
+          "guard": 0,
+          "invalidate": 0,
+          "light": -3,
+          "lost": 0
+        },
+        "divisor": 180000
+      },
+      "versus_light": {
+        "credit_units": {
+          "ata": 0,
+          "dispatch": 0,
+          "full": 0,
+          "guard": 0,
+          "invalidate": 0,
+          "light": 0,
+          "lost": 0
+        },
+        "divisor": 180000
+      }
+    },
+    "10000": {
+      "counts": [
+        {
+          "ata": 6,
+          "callback": 0,
+          "dispatch": 0,
+          "full": 7,
+          "guard": 7,
+          "invalidate": 0,
+          "light": 0,
+          "lost": 0
+        },
+        {
+          "ata": 4,
+          "callback": 0,
+          "dispatch": 0,
+          "full": 4,
+          "guard": 7,
+          "invalidate": 0,
+          "light": 3,
+          "lost": 0
+        },
+        {
+          "ata": 4,
+          "callback": 1800000,
+          "dispatch": 0,
+          "full": 4,
+          "guard": 7,
+          "invalidate": 0,
+          "light": 3,
+          "lost": 0
+        }
+      ],
+      "versus_full": {
+        "credit_units": {
+          "ata": 2,
+          "dispatch": 0,
+          "full": 3,
+          "guard": 0,
+          "invalidate": 0,
+          "light": -3,
+          "lost": 0
+        },
+        "divisor": 1800000
+      },
+      "versus_light": {
+        "credit_units": {
+          "ata": 0,
+          "dispatch": 0,
+          "full": 0,
+          "guard": 0,
+          "invalidate": 0,
+          "light": 0,
+          "lost": 0
+        },
+        "divisor": 1800000
+      }
+    }
+  },
+  "rows": {
+    "full30": 2380,
+    "light30": 2380,
+    "oneshot": 2380
+  }
+}

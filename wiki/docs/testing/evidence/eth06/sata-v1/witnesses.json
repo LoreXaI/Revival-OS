@@ -1,0 +1,2782 @@
+[
+  {
+    "case": "early",
+    "cron_ms": 30000,
+    "dispatch_ms": 0,
+    "events": [
+      [
+        29999,
+        "issue:a"
+      ],
+      [
+        30000,
+        "up"
+      ],
+      [
+        30500,
+        "done:a"
+      ]
+    ],
+    "pair": [
+      {
+        "log": [
+          {
+            "ata": true,
+            "changed": false,
+            "cron": true,
+            "event": false,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 30000,
+            "thermal": true
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": true,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 60000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            0
+          ],
+          "done": [
+            501
+          ],
+          "first": [
+            30001
+          ],
+          "hint": [
+            30001
+          ],
+          "notice": [
+            null
+          ],
+          "probe": [
+            1
+          ],
+          "seen": [
+            29500
+          ],
+          "vs_light": []
+        },
+        "policy": "light30"
+      },
+      {
+        "log": [
+          {
+            "ata": true,
+            "changed": false,
+            "cron": false,
+            "event": true,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "standby",
+            "t": 29999,
+            "thermal": false
+          },
+          {
+            "ata": false,
+            "changed": false,
+            "cron": true,
+            "event": false,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "standby",
+            "t": 30000,
+            "thermal": true
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": true,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 60000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            30000
+          ],
+          "done": [
+            501
+          ],
+          "first": [
+            0
+          ],
+          "hint": [
+            0
+          ],
+          "notice": [
+            0
+          ],
+          "probe": [
+            0
+          ],
+          "seen": [
+            29500
+          ],
+          "vs_light": []
+        },
+        "policy": "oneshot"
+      }
+    ]
+  },
+  {
+    "case": "common_skip",
+    "cron_ms": 30000,
+    "dispatch_ms": 0,
+    "events": [
+      [
+        29999,
+        "issue:a"
+      ],
+      [
+        30000,
+        "up"
+      ],
+      [
+        30500,
+        "done:a"
+      ]
+    ],
+    "pair": [
+      {
+        "log": [
+          {
+            "skip": true,
+            "t": 30000
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": true,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 60000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            30000
+          ],
+          "done": [
+            501
+          ],
+          "first": [
+            30001
+          ],
+          "hint": [
+            30001
+          ],
+          "notice": [
+            null
+          ],
+          "probe": [
+            30001
+          ],
+          "seen": [
+            29500
+          ],
+          "vs_light": []
+        },
+        "policy": "light30"
+      },
+      {
+        "log": [
+          {
+            "ata": true,
+            "changed": false,
+            "cron": false,
+            "event": true,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "standby",
+            "t": 29999,
+            "thermal": false
+          },
+          {
+            "skip": true,
+            "t": 30000
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": true,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 60000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            30000
+          ],
+          "done": [
+            501
+          ],
+          "first": [
+            0
+          ],
+          "hint": [
+            0
+          ],
+          "notice": [
+            0
+          ],
+          "probe": [
+            0
+          ],
+          "seen": [
+            29500
+          ],
+          "vs_light": []
+        },
+        "policy": "oneshot"
+      }
+    ]
+  },
+  {
+    "case": "long_inflight",
+    "cron_ms": 15000,
+    "dispatch_ms": 0,
+    "events": [
+      [
+        14999,
+        "issue:a"
+      ],
+      [
+        15000,
+        "up"
+      ],
+      [
+        45000,
+        "done:a"
+      ]
+    ],
+    "pair": [
+      {
+        "log": [
+          {
+            "ata": true,
+            "changed": false,
+            "cron": true,
+            "event": false,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 15000,
+            "thermal": false
+          },
+          {
+            "ata": true,
+            "changed": false,
+            "cron": false,
+            "event": false,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 30000,
+            "thermal": true
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": true,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 60000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            0
+          ],
+          "done": [
+            30001
+          ],
+          "first": [
+            45001
+          ],
+          "hint": [
+            45001
+          ],
+          "notice": [
+            null
+          ],
+          "probe": [
+            1
+          ],
+          "seen": [
+            15000
+          ],
+          "vs_light": []
+        },
+        "policy": "light30"
+      },
+      {
+        "log": [
+          {
+            "ata": true,
+            "changed": false,
+            "cron": false,
+            "event": true,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "standby",
+            "t": 14999,
+            "thermal": false
+          },
+          {
+            "ata": false,
+            "changed": false,
+            "cron": true,
+            "event": false,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "standby",
+            "t": 15000,
+            "thermal": false
+          },
+          {
+            "ata": false,
+            "changed": false,
+            "cron": false,
+            "event": false,
+            "fixed": false,
+            "full": false,
+            "generation": 1,
+            "known": "standby",
+            "t": 30000,
+            "thermal": true
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": true,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 60000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            45000
+          ],
+          "done": [
+            30001
+          ],
+          "first": [
+            0
+          ],
+          "hint": [
+            0
+          ],
+          "notice": [
+            0
+          ],
+          "probe": [
+            0
+          ],
+          "seen": [
+            15000
+          ],
+          "vs_light": []
+        },
+        "policy": "oneshot"
+      }
+    ]
+  },
+  {
+    "case": "deadline",
+    "cron_ms": 0,
+    "dispatch_ms": 0,
+    "events": [
+      [
+        59999,
+        "issue:a"
+      ],
+      [
+        60000,
+        "up"
+      ],
+      [
+        60500,
+        "done:a"
+      ]
+    ],
+    "pair": [
+      {
+        "log": [
+          {
+            "ata": true,
+            "changed": false,
+            "cron": false,
+            "event": false,
+            "fixed": true,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 60000,
+            "thermal": true
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 90000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            0
+          ],
+          "done": [
+            501
+          ],
+          "first": [
+            30001
+          ],
+          "hint": [
+            30001
+          ],
+          "notice": [
+            null
+          ],
+          "probe": [
+            1
+          ],
+          "seen": [
+            29500
+          ],
+          "vs_light": []
+        },
+        "policy": "light30"
+      },
+      {
+        "log": [
+          {
+            "ata": true,
+            "changed": false,
+            "cron": false,
+            "event": true,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "standby",
+            "t": 59999,
+            "thermal": false
+          },
+          {
+            "ata": true,
+            "changed": false,
+            "cron": false,
+            "event": false,
+            "fixed": true,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 60000,
+            "thermal": true
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 90000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            0
+          ],
+          "done": [
+            501
+          ],
+          "first": [
+            0
+          ],
+          "hint": [
+            0
+          ],
+          "notice": [
+            0
+          ],
+          "probe": [
+            0
+          ],
+          "seen": [
+            29500
+          ],
+          "vs_light": []
+        },
+        "policy": "oneshot"
+      }
+    ]
+  },
+  {
+    "case": "blocked_deadline",
+    "cron_ms": 0,
+    "dispatch_ms": 0,
+    "events": [
+      [
+        59999,
+        "issue:a"
+      ],
+      [
+        60000,
+        "up"
+      ],
+      [
+        60500,
+        "done:a"
+      ]
+    ],
+    "pair": [
+      {
+        "log": [
+          {
+            "ata": true,
+            "changed": false,
+            "cron": false,
+            "event": false,
+            "fixed": true,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 60000,
+            "thermal": true
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 90000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            0
+          ],
+          "done": [
+            501
+          ],
+          "first": [
+            30001
+          ],
+          "hint": [
+            30001
+          ],
+          "notice": [
+            null
+          ],
+          "probe": [
+            1
+          ],
+          "seen": [
+            29500
+          ],
+          "vs_light": []
+        },
+        "policy": "light30"
+      },
+      {
+        "log": [
+          {
+            "ata": true,
+            "changed": false,
+            "cron": false,
+            "event": true,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "standby",
+            "t": 59999,
+            "thermal": false
+          },
+          {
+            "skip": true,
+            "t": 60000
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 90000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            30000
+          ],
+          "done": [
+            501
+          ],
+          "first": [
+            0
+          ],
+          "hint": [
+            0
+          ],
+          "notice": [
+            0
+          ],
+          "probe": [
+            0
+          ],
+          "seen": [
+            29500
+          ],
+          "vs_light": []
+        },
+        "policy": "oneshot"
+      }
+    ]
+  },
+  {
+    "case": "early",
+    "cron_ms": 30000,
+    "dispatch_ms": 1,
+    "events": [
+      [
+        29998,
+        "issue:a"
+      ],
+      [
+        30000,
+        "up"
+      ],
+      [
+        30500,
+        "done:a"
+      ]
+    ],
+    "pair": [
+      {
+        "log": [
+          {
+            "ata": true,
+            "changed": false,
+            "cron": true,
+            "event": false,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 30000,
+            "thermal": true
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": true,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 60000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            0
+          ],
+          "done": [
+            502
+          ],
+          "first": [
+            30002
+          ],
+          "hint": [
+            30002
+          ],
+          "notice": [
+            null
+          ],
+          "probe": [
+            2
+          ],
+          "seen": [
+            29500
+          ],
+          "vs_light": []
+        },
+        "policy": "light30"
+      },
+      {
+        "log": [
+          {
+            "ata": true,
+            "changed": false,
+            "cron": false,
+            "event": true,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "standby",
+            "t": 29999,
+            "thermal": false
+          },
+          {
+            "ata": false,
+            "changed": false,
+            "cron": true,
+            "event": false,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "standby",
+            "t": 30000,
+            "thermal": true
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": true,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 60000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            30000
+          ],
+          "done": [
+            502
+          ],
+          "first": [
+            1
+          ],
+          "hint": [
+            1
+          ],
+          "notice": [
+            1
+          ],
+          "probe": [
+            1
+          ],
+          "seen": [
+            29500
+          ],
+          "vs_light": []
+        },
+        "policy": "oneshot"
+      }
+    ]
+  },
+  {
+    "case": "common_skip",
+    "cron_ms": 30000,
+    "dispatch_ms": 1,
+    "events": [
+      [
+        29998,
+        "issue:a"
+      ],
+      [
+        30000,
+        "up"
+      ],
+      [
+        30500,
+        "done:a"
+      ]
+    ],
+    "pair": [
+      {
+        "log": [
+          {
+            "skip": true,
+            "t": 30000
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": true,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 60000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            30000
+          ],
+          "done": [
+            502
+          ],
+          "first": [
+            30002
+          ],
+          "hint": [
+            30002
+          ],
+          "notice": [
+            null
+          ],
+          "probe": [
+            30002
+          ],
+          "seen": [
+            29500
+          ],
+          "vs_light": []
+        },
+        "policy": "light30"
+      },
+      {
+        "log": [
+          {
+            "ata": true,
+            "changed": false,
+            "cron": false,
+            "event": true,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "standby",
+            "t": 29999,
+            "thermal": false
+          },
+          {
+            "skip": true,
+            "t": 30000
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": true,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 60000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            30000
+          ],
+          "done": [
+            502
+          ],
+          "first": [
+            1
+          ],
+          "hint": [
+            1
+          ],
+          "notice": [
+            1
+          ],
+          "probe": [
+            1
+          ],
+          "seen": [
+            29500
+          ],
+          "vs_light": []
+        },
+        "policy": "oneshot"
+      }
+    ]
+  },
+  {
+    "case": "long_inflight",
+    "cron_ms": 15000,
+    "dispatch_ms": 1,
+    "events": [
+      [
+        14998,
+        "issue:a"
+      ],
+      [
+        15000,
+        "up"
+      ],
+      [
+        45000,
+        "done:a"
+      ]
+    ],
+    "pair": [
+      {
+        "log": [
+          {
+            "ata": true,
+            "changed": false,
+            "cron": true,
+            "event": false,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 15000,
+            "thermal": false
+          },
+          {
+            "ata": true,
+            "changed": false,
+            "cron": false,
+            "event": false,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 30000,
+            "thermal": true
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": true,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 60000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            0
+          ],
+          "done": [
+            30002
+          ],
+          "first": [
+            45002
+          ],
+          "hint": [
+            45002
+          ],
+          "notice": [
+            null
+          ],
+          "probe": [
+            2
+          ],
+          "seen": [
+            15000
+          ],
+          "vs_light": []
+        },
+        "policy": "light30"
+      },
+      {
+        "log": [
+          {
+            "ata": true,
+            "changed": false,
+            "cron": false,
+            "event": true,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "standby",
+            "t": 14999,
+            "thermal": false
+          },
+          {
+            "ata": false,
+            "changed": false,
+            "cron": true,
+            "event": false,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "standby",
+            "t": 15000,
+            "thermal": false
+          },
+          {
+            "ata": false,
+            "changed": false,
+            "cron": false,
+            "event": false,
+            "fixed": false,
+            "full": false,
+            "generation": 1,
+            "known": "standby",
+            "t": 30000,
+            "thermal": true
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": true,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 60000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            45000
+          ],
+          "done": [
+            30002
+          ],
+          "first": [
+            1
+          ],
+          "hint": [
+            1
+          ],
+          "notice": [
+            1
+          ],
+          "probe": [
+            1
+          ],
+          "seen": [
+            15000
+          ],
+          "vs_light": []
+        },
+        "policy": "oneshot"
+      }
+    ]
+  },
+  {
+    "case": "deadline",
+    "cron_ms": 0,
+    "dispatch_ms": 1,
+    "events": [
+      [
+        59998,
+        "issue:a"
+      ],
+      [
+        60000,
+        "up"
+      ],
+      [
+        60500,
+        "done:a"
+      ]
+    ],
+    "pair": [
+      {
+        "log": [
+          {
+            "ata": true,
+            "changed": false,
+            "cron": false,
+            "event": false,
+            "fixed": true,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 60000,
+            "thermal": true
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 90000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            0
+          ],
+          "done": [
+            502
+          ],
+          "first": [
+            30002
+          ],
+          "hint": [
+            30002
+          ],
+          "notice": [
+            null
+          ],
+          "probe": [
+            2
+          ],
+          "seen": [
+            29500
+          ],
+          "vs_light": []
+        },
+        "policy": "light30"
+      },
+      {
+        "log": [
+          {
+            "ata": true,
+            "changed": false,
+            "cron": false,
+            "event": true,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "standby",
+            "t": 59999,
+            "thermal": false
+          },
+          {
+            "ata": true,
+            "changed": false,
+            "cron": false,
+            "event": false,
+            "fixed": true,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 60000,
+            "thermal": true
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 90000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            0
+          ],
+          "done": [
+            502
+          ],
+          "first": [
+            1
+          ],
+          "hint": [
+            1
+          ],
+          "notice": [
+            1
+          ],
+          "probe": [
+            1
+          ],
+          "seen": [
+            29500
+          ],
+          "vs_light": []
+        },
+        "policy": "oneshot"
+      }
+    ]
+  },
+  {
+    "case": "blocked_deadline",
+    "cron_ms": 0,
+    "dispatch_ms": 1,
+    "events": [
+      [
+        59998,
+        "issue:a"
+      ],
+      [
+        60000,
+        "up"
+      ],
+      [
+        60500,
+        "done:a"
+      ]
+    ],
+    "pair": [
+      {
+        "log": [
+          {
+            "ata": true,
+            "changed": false,
+            "cron": false,
+            "event": false,
+            "fixed": true,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 60000,
+            "thermal": true
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 90000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            0
+          ],
+          "done": [
+            502
+          ],
+          "first": [
+            30002
+          ],
+          "hint": [
+            30002
+          ],
+          "notice": [
+            null
+          ],
+          "probe": [
+            2
+          ],
+          "seen": [
+            29500
+          ],
+          "vs_light": []
+        },
+        "policy": "light30"
+      },
+      {
+        "log": [
+          {
+            "ata": true,
+            "changed": false,
+            "cron": false,
+            "event": true,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "standby",
+            "t": 59999,
+            "thermal": false
+          },
+          {
+            "skip": true,
+            "t": 60000
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 90000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            30000
+          ],
+          "done": [
+            502
+          ],
+          "first": [
+            1
+          ],
+          "hint": [
+            1
+          ],
+          "notice": [
+            1
+          ],
+          "probe": [
+            1
+          ],
+          "seen": [
+            29500
+          ],
+          "vs_light": []
+        },
+        "policy": "oneshot"
+      }
+    ]
+  },
+  {
+    "case": "early",
+    "cron_ms": 30000,
+    "dispatch_ms": 20,
+    "events": [
+      [
+        29979,
+        "issue:a"
+      ],
+      [
+        30000,
+        "up"
+      ],
+      [
+        30500,
+        "done:a"
+      ]
+    ],
+    "pair": [
+      {
+        "log": [
+          {
+            "ata": true,
+            "changed": false,
+            "cron": true,
+            "event": false,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 30000,
+            "thermal": true
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": true,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 60000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            0
+          ],
+          "done": [
+            521
+          ],
+          "first": [
+            30021
+          ],
+          "hint": [
+            30021
+          ],
+          "notice": [
+            null
+          ],
+          "probe": [
+            21
+          ],
+          "seen": [
+            29500
+          ],
+          "vs_light": []
+        },
+        "policy": "light30"
+      },
+      {
+        "log": [
+          {
+            "ata": true,
+            "changed": false,
+            "cron": false,
+            "event": true,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "standby",
+            "t": 29999,
+            "thermal": false
+          },
+          {
+            "ata": false,
+            "changed": false,
+            "cron": true,
+            "event": false,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "standby",
+            "t": 30000,
+            "thermal": true
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": true,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 60000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            30000
+          ],
+          "done": [
+            521
+          ],
+          "first": [
+            20
+          ],
+          "hint": [
+            20
+          ],
+          "notice": [
+            20
+          ],
+          "probe": [
+            20
+          ],
+          "seen": [
+            29500
+          ],
+          "vs_light": []
+        },
+        "policy": "oneshot"
+      }
+    ]
+  },
+  {
+    "case": "common_skip",
+    "cron_ms": 30000,
+    "dispatch_ms": 20,
+    "events": [
+      [
+        29979,
+        "issue:a"
+      ],
+      [
+        30000,
+        "up"
+      ],
+      [
+        30500,
+        "done:a"
+      ]
+    ],
+    "pair": [
+      {
+        "log": [
+          {
+            "skip": true,
+            "t": 30000
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": true,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 60000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            30000
+          ],
+          "done": [
+            521
+          ],
+          "first": [
+            30021
+          ],
+          "hint": [
+            30021
+          ],
+          "notice": [
+            null
+          ],
+          "probe": [
+            30021
+          ],
+          "seen": [
+            29500
+          ],
+          "vs_light": []
+        },
+        "policy": "light30"
+      },
+      {
+        "log": [
+          {
+            "ata": true,
+            "changed": false,
+            "cron": false,
+            "event": true,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "standby",
+            "t": 29999,
+            "thermal": false
+          },
+          {
+            "skip": true,
+            "t": 30000
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": true,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 60000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            30000
+          ],
+          "done": [
+            521
+          ],
+          "first": [
+            20
+          ],
+          "hint": [
+            20
+          ],
+          "notice": [
+            20
+          ],
+          "probe": [
+            20
+          ],
+          "seen": [
+            29500
+          ],
+          "vs_light": []
+        },
+        "policy": "oneshot"
+      }
+    ]
+  },
+  {
+    "case": "long_inflight",
+    "cron_ms": 15000,
+    "dispatch_ms": 20,
+    "events": [
+      [
+        14979,
+        "issue:a"
+      ],
+      [
+        15000,
+        "up"
+      ],
+      [
+        45000,
+        "done:a"
+      ]
+    ],
+    "pair": [
+      {
+        "log": [
+          {
+            "ata": true,
+            "changed": false,
+            "cron": true,
+            "event": false,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 15000,
+            "thermal": false
+          },
+          {
+            "ata": true,
+            "changed": false,
+            "cron": false,
+            "event": false,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 30000,
+            "thermal": true
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": true,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 60000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            0
+          ],
+          "done": [
+            30021
+          ],
+          "first": [
+            45021
+          ],
+          "hint": [
+            45021
+          ],
+          "notice": [
+            null
+          ],
+          "probe": [
+            21
+          ],
+          "seen": [
+            15000
+          ],
+          "vs_light": []
+        },
+        "policy": "light30"
+      },
+      {
+        "log": [
+          {
+            "ata": true,
+            "changed": false,
+            "cron": false,
+            "event": true,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "standby",
+            "t": 14999,
+            "thermal": false
+          },
+          {
+            "ata": false,
+            "changed": false,
+            "cron": true,
+            "event": false,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "standby",
+            "t": 15000,
+            "thermal": false
+          },
+          {
+            "ata": false,
+            "changed": false,
+            "cron": false,
+            "event": false,
+            "fixed": false,
+            "full": false,
+            "generation": 1,
+            "known": "standby",
+            "t": 30000,
+            "thermal": true
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": true,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 60000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            45000
+          ],
+          "done": [
+            30021
+          ],
+          "first": [
+            20
+          ],
+          "hint": [
+            20
+          ],
+          "notice": [
+            20
+          ],
+          "probe": [
+            20
+          ],
+          "seen": [
+            15000
+          ],
+          "vs_light": []
+        },
+        "policy": "oneshot"
+      }
+    ]
+  },
+  {
+    "case": "deadline",
+    "cron_ms": 0,
+    "dispatch_ms": 20,
+    "events": [
+      [
+        59979,
+        "issue:a"
+      ],
+      [
+        60000,
+        "up"
+      ],
+      [
+        60500,
+        "done:a"
+      ]
+    ],
+    "pair": [
+      {
+        "log": [
+          {
+            "ata": true,
+            "changed": false,
+            "cron": false,
+            "event": false,
+            "fixed": true,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 60000,
+            "thermal": true
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 90000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            0
+          ],
+          "done": [
+            521
+          ],
+          "first": [
+            30021
+          ],
+          "hint": [
+            30021
+          ],
+          "notice": [
+            null
+          ],
+          "probe": [
+            21
+          ],
+          "seen": [
+            29500
+          ],
+          "vs_light": []
+        },
+        "policy": "light30"
+      },
+      {
+        "log": [
+          {
+            "ata": true,
+            "changed": false,
+            "cron": false,
+            "event": true,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "standby",
+            "t": 59999,
+            "thermal": false
+          },
+          {
+            "ata": true,
+            "changed": false,
+            "cron": false,
+            "event": false,
+            "fixed": true,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 60000,
+            "thermal": true
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 90000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            0
+          ],
+          "done": [
+            521
+          ],
+          "first": [
+            20
+          ],
+          "hint": [
+            20
+          ],
+          "notice": [
+            20
+          ],
+          "probe": [
+            20
+          ],
+          "seen": [
+            29500
+          ],
+          "vs_light": []
+        },
+        "policy": "oneshot"
+      }
+    ]
+  },
+  {
+    "case": "blocked_deadline",
+    "cron_ms": 0,
+    "dispatch_ms": 20,
+    "events": [
+      [
+        59979,
+        "issue:a"
+      ],
+      [
+        60000,
+        "up"
+      ],
+      [
+        60500,
+        "done:a"
+      ]
+    ],
+    "pair": [
+      {
+        "log": [
+          {
+            "ata": true,
+            "changed": false,
+            "cron": false,
+            "event": false,
+            "fixed": true,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 60000,
+            "thermal": true
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 90000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            0
+          ],
+          "done": [
+            521
+          ],
+          "first": [
+            30021
+          ],
+          "hint": [
+            30021
+          ],
+          "notice": [
+            null
+          ],
+          "probe": [
+            21
+          ],
+          "seen": [
+            29500
+          ],
+          "vs_light": []
+        },
+        "policy": "light30"
+      },
+      {
+        "log": [
+          {
+            "ata": true,
+            "changed": false,
+            "cron": false,
+            "event": true,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "standby",
+            "t": 59999,
+            "thermal": false
+          },
+          {
+            "skip": true,
+            "t": 60000
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 90000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            30000
+          ],
+          "done": [
+            521
+          ],
+          "first": [
+            20
+          ],
+          "hint": [
+            20
+          ],
+          "notice": [
+            20
+          ],
+          "probe": [
+            20
+          ],
+          "seen": [
+            29500
+          ],
+          "vs_light": []
+        },
+        "policy": "oneshot"
+      }
+    ]
+  },
+  {
+    "case": "early",
+    "cron_ms": 30000,
+    "dispatch_ms": 250,
+    "events": [
+      [
+        29749,
+        "issue:a"
+      ],
+      [
+        30000,
+        "up"
+      ],
+      [
+        30500,
+        "done:a"
+      ]
+    ],
+    "pair": [
+      {
+        "log": [
+          {
+            "ata": true,
+            "changed": false,
+            "cron": true,
+            "event": false,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 30000,
+            "thermal": true
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": true,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 60000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            0
+          ],
+          "done": [
+            751
+          ],
+          "first": [
+            30251
+          ],
+          "hint": [
+            30251
+          ],
+          "notice": [
+            null
+          ],
+          "probe": [
+            251
+          ],
+          "seen": [
+            29500
+          ],
+          "vs_light": []
+        },
+        "policy": "light30"
+      },
+      {
+        "log": [
+          {
+            "ata": true,
+            "changed": false,
+            "cron": false,
+            "event": true,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "standby",
+            "t": 29999,
+            "thermal": false
+          },
+          {
+            "ata": false,
+            "changed": false,
+            "cron": true,
+            "event": false,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "standby",
+            "t": 30000,
+            "thermal": true
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": true,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 60000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            30000
+          ],
+          "done": [
+            751
+          ],
+          "first": [
+            250
+          ],
+          "hint": [
+            250
+          ],
+          "notice": [
+            250
+          ],
+          "probe": [
+            250
+          ],
+          "seen": [
+            29500
+          ],
+          "vs_light": []
+        },
+        "policy": "oneshot"
+      }
+    ]
+  },
+  {
+    "case": "common_skip",
+    "cron_ms": 30000,
+    "dispatch_ms": 250,
+    "events": [
+      [
+        29749,
+        "issue:a"
+      ],
+      [
+        30000,
+        "up"
+      ],
+      [
+        30500,
+        "done:a"
+      ]
+    ],
+    "pair": [
+      {
+        "log": [
+          {
+            "skip": true,
+            "t": 30000
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": true,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 60000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            30000
+          ],
+          "done": [
+            751
+          ],
+          "first": [
+            30251
+          ],
+          "hint": [
+            30251
+          ],
+          "notice": [
+            null
+          ],
+          "probe": [
+            30251
+          ],
+          "seen": [
+            29500
+          ],
+          "vs_light": []
+        },
+        "policy": "light30"
+      },
+      {
+        "log": [
+          {
+            "ata": true,
+            "changed": false,
+            "cron": false,
+            "event": true,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "standby",
+            "t": 29999,
+            "thermal": false
+          },
+          {
+            "skip": true,
+            "t": 30000
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": true,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 60000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            30000
+          ],
+          "done": [
+            751
+          ],
+          "first": [
+            250
+          ],
+          "hint": [
+            250
+          ],
+          "notice": [
+            250
+          ],
+          "probe": [
+            250
+          ],
+          "seen": [
+            29500
+          ],
+          "vs_light": []
+        },
+        "policy": "oneshot"
+      }
+    ]
+  },
+  {
+    "case": "long_inflight",
+    "cron_ms": 15000,
+    "dispatch_ms": 250,
+    "events": [
+      [
+        14749,
+        "issue:a"
+      ],
+      [
+        15000,
+        "up"
+      ],
+      [
+        45000,
+        "done:a"
+      ]
+    ],
+    "pair": [
+      {
+        "log": [
+          {
+            "ata": true,
+            "changed": false,
+            "cron": true,
+            "event": false,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 15000,
+            "thermal": false
+          },
+          {
+            "ata": true,
+            "changed": false,
+            "cron": false,
+            "event": false,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 30000,
+            "thermal": true
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": true,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 60000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            0
+          ],
+          "done": [
+            30251
+          ],
+          "first": [
+            45251
+          ],
+          "hint": [
+            45251
+          ],
+          "notice": [
+            null
+          ],
+          "probe": [
+            251
+          ],
+          "seen": [
+            15000
+          ],
+          "vs_light": []
+        },
+        "policy": "light30"
+      },
+      {
+        "log": [
+          {
+            "ata": true,
+            "changed": false,
+            "cron": false,
+            "event": true,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "standby",
+            "t": 14999,
+            "thermal": false
+          },
+          {
+            "ata": false,
+            "changed": false,
+            "cron": true,
+            "event": false,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "standby",
+            "t": 15000,
+            "thermal": false
+          },
+          {
+            "ata": false,
+            "changed": false,
+            "cron": false,
+            "event": false,
+            "fixed": false,
+            "full": false,
+            "generation": 1,
+            "known": "standby",
+            "t": 30000,
+            "thermal": true
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": true,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 60000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            45000
+          ],
+          "done": [
+            30251
+          ],
+          "first": [
+            250
+          ],
+          "hint": [
+            250
+          ],
+          "notice": [
+            250
+          ],
+          "probe": [
+            250
+          ],
+          "seen": [
+            15000
+          ],
+          "vs_light": []
+        },
+        "policy": "oneshot"
+      }
+    ]
+  },
+  {
+    "case": "deadline",
+    "cron_ms": 0,
+    "dispatch_ms": 250,
+    "events": [
+      [
+        59749,
+        "issue:a"
+      ],
+      [
+        60000,
+        "up"
+      ],
+      [
+        60500,
+        "done:a"
+      ]
+    ],
+    "pair": [
+      {
+        "log": [
+          {
+            "ata": true,
+            "changed": false,
+            "cron": false,
+            "event": false,
+            "fixed": true,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 60000,
+            "thermal": true
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 90000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            0
+          ],
+          "done": [
+            751
+          ],
+          "first": [
+            30251
+          ],
+          "hint": [
+            30251
+          ],
+          "notice": [
+            null
+          ],
+          "probe": [
+            251
+          ],
+          "seen": [
+            29500
+          ],
+          "vs_light": []
+        },
+        "policy": "light30"
+      },
+      {
+        "log": [
+          {
+            "ata": true,
+            "changed": false,
+            "cron": false,
+            "event": true,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "standby",
+            "t": 59999,
+            "thermal": false
+          },
+          {
+            "ata": true,
+            "changed": false,
+            "cron": false,
+            "event": false,
+            "fixed": true,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 60000,
+            "thermal": true
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 90000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            0
+          ],
+          "done": [
+            751
+          ],
+          "first": [
+            250
+          ],
+          "hint": [
+            250
+          ],
+          "notice": [
+            250
+          ],
+          "probe": [
+            250
+          ],
+          "seen": [
+            29500
+          ],
+          "vs_light": []
+        },
+        "policy": "oneshot"
+      }
+    ]
+  },
+  {
+    "case": "blocked_deadline",
+    "cron_ms": 0,
+    "dispatch_ms": 250,
+    "events": [
+      [
+        59749,
+        "issue:a"
+      ],
+      [
+        60000,
+        "up"
+      ],
+      [
+        60500,
+        "done:a"
+      ]
+    ],
+    "pair": [
+      {
+        "log": [
+          {
+            "ata": true,
+            "changed": false,
+            "cron": false,
+            "event": false,
+            "fixed": true,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 60000,
+            "thermal": true
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 90000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            0
+          ],
+          "done": [
+            751
+          ],
+          "first": [
+            30251
+          ],
+          "hint": [
+            30251
+          ],
+          "notice": [
+            null
+          ],
+          "probe": [
+            251
+          ],
+          "seen": [
+            29500
+          ],
+          "vs_light": []
+        },
+        "policy": "light30"
+      },
+      {
+        "log": [
+          {
+            "ata": true,
+            "changed": false,
+            "cron": false,
+            "event": true,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "standby",
+            "t": 59999,
+            "thermal": false
+          },
+          {
+            "skip": true,
+            "t": 60000
+          },
+          {
+            "ata": true,
+            "changed": true,
+            "cron": false,
+            "event": false,
+            "fixed": false,
+            "full": true,
+            "generation": 1,
+            "known": "spinning",
+            "t": 90000,
+            "thermal": true
+          }
+        ],
+        "observations": {
+          "confirmed": [
+            30000
+          ],
+          "done": [
+            751
+          ],
+          "first": [
+            250
+          ],
+          "hint": [
+            250
+          ],
+          "notice": [
+            250
+          ],
+          "probe": [
+            250
+          ],
+          "seen": [
+            29500
+          ],
+          "vs_light": []
+        },
+        "policy": "oneshot"
+      }
+    ]
+  }
+]

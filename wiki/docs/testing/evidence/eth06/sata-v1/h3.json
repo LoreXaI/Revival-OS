@@ -1,0 +1,449 @@
+{
+  "archive_sha256": "25c6c51f764bbdff462937d08a42f11d090138c166557117980a39ad8a4dc340",
+  "config": {
+    "ARM": "y",
+    "ATA": "m",
+    "BLK_DEV_IO_TRACE": "n",
+    "BLK_DEV_MD": "m",
+    "BLK_DEV_SD": "m",
+    "BLOCK": "y",
+    "BPF_SYSCALL": "n",
+    "CPU_FEROCEON": "y",
+    "DEBUG_FS": "n",
+    "EVENT_TRACING": "absent",
+    "FTRACE": "y",
+    "FUNCTION_TRACER": "n",
+    "KALLSYMS": "y",
+    "KALLSYMS_ALL": "n",
+    "KPROBES": "n",
+    "MD": "y",
+    "MD_RAID1": "m",
+    "MODULES": "y",
+    "MODULE_FORCE_LOAD": "n",
+    "MODULE_SIG": "n",
+    "MODULE_UNLOAD": "n",
+    "MODVERSIONS": "n",
+    "PERF_EVENTS": "n",
+    "SATA_MV": "m",
+    "SCSI": "m",
+    "TRACEPOINTS": "absent",
+    "TRACING": "absent",
+    "TRACING_SUPPORT": "y",
+    "TRIM_UNUSED_KSYMS": "n",
+    "USB": "m",
+    "USB_EHCI_HCD": "m",
+    "USB_EHCI_HCD_ORION": "m",
+    "USB_MON": "n",
+    "USB_STORAGE": "m"
+  },
+  "fit_allowed": false,
+  "inputs": {
+    ".config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+    "Module.symvers": "daf240c89b4283916ac8cb6ac37858da63297f35cbfb91575d5b1247d50cf9fb",
+    "System.map": "9d247ebcce43ba848fceca1590e342a5c7457aa019a757ee4c2d3601bb223136",
+    "notes": "9ce679ae4df0c0a17b2d8946589cc843e12a625c8c52ed77a16dbae2bb9fd7b7",
+    "receipt.json": "d19096461b3e37d7509eaa037e416b0797cc1f1315d47efd10e2188d09a61acc",
+    "vmlinux": "ec2f5d6983d8de5e98781f36a6aaf41779b12edddd6b4fb4e45cbab861d3e8f4",
+    "zImage": "2f75e1e13ab658aad9e11211d98b3ce45f85730a00e8546495d586c24a38e50f"
+  },
+  "inventory_sha256": "737b213f11f275224111591807ffe6491ca4476ccbb8133153bc2b3d99749656",
+  "lookup": {
+    "for_each_kernel_tracepoint": {
+      "export": null,
+      "present": false
+    },
+    "for_each_module_tracepoint": {
+      "export": null,
+      "present": false
+    },
+    "kallsyms_lookup_name": {
+      "export": null,
+      "present": true
+    },
+    "kallsyms_on_each_symbol": {
+      "export": null,
+      "present": true
+    },
+    "register_kprobe": {
+      "export": null,
+      "present": false
+    },
+    "register_tracepoint_module_notifier": {
+      "export": null,
+      "present": false
+    },
+    "tracepoint_probe_register": {
+      "export": null,
+      "present": false
+    },
+    "tracepoint_probe_register_prio": {
+      "export": null,
+      "present": false
+    },
+    "tracepoint_probe_unregister": {
+      "export": null,
+      "present": false
+    },
+    "usb_mon_register": {
+      "export": null,
+      "present": false
+    }
+  },
+  "modules_compared_p1": {
+    "ehci-hcd": "afdaac1063266e30df2cf86104aa51062919af5bb8f96ce9437abec360e1eaab",
+    "ehci-orion": "98a639730449f21669bfd1ac0106068513f9991b446743a027d1be5f84700afd",
+    "ehci-pci": "fa0b65ba75f67aac1e9f3e7b1868b4b7286f57a3484f062071b51cb70d609fc8",
+    "libata": "905d7ec3383b9e5f345859e5a6716017c88b526356b6e0b594472563357496f0",
+    "md-mod": "49d31b9489efe34fa69d70c2446d51f668d745d18bfd0eda290f3286a409247f",
+    "raid0": "5a376d863faef500e13bc71fbfe2ee0aa144f6d016f631abdbe236d9117dbb88",
+    "raid1": "017fd7f2f4536cc85999a25dcfb543bb4effbc64737bba65c945603f5e0de073",
+    "raid10": "34a5bc5a0ada879d97d7b67bfa8d5faf75233a458bc64353ae166b46113cd8cd",
+    "raid456": "f9ff8a54debdb04ea7c0cde1d18734afaa7a50da8d2435fb27699c0959dc02ae",
+    "sata_mv": "5602fdb349bd6f4842f71c6f33419deddd190b955d671a4ceda3ed81e7c73b68",
+    "scsi_common": "095d997edcd2103e1aa836521828057a298dd55564a89a8fe362832e88e22b36",
+    "scsi_mod": "734548f646a0fbb16085519393b25e0010c95ba59e95fdb94301ef38ed3852b4",
+    "sd_mod": "e2fd502867257ad045e6577909a24f84ee2bde26f3138a693bad79ed3c93769b",
+    "usb-common": "ed16c84aa369cebccf3685554e15ef2b6bfe42b14f896e860dad6acaee783307",
+    "usb-storage": "57f0232a1188c6186b4ea16cf734ba99ca0a8343456031225b413d8582f2bbe8",
+    "usbcore": "db6175ff6b18b762f7efea1f254ba148814881ef9a0777e0ab2dc51abc539c4e"
+  },
+  "modules_examined": 49,
+  "native": {
+    "__symbol_get": {
+      "binding": "global",
+      "export": "EXPORT_SYMBOL_GPL",
+      "namespace": null,
+      "unit": "vmlinux"
+    },
+    "ata_qc_complete": {
+      "binding": "global",
+      "export": "EXPORT_SYMBOL_GPL",
+      "namespace": null,
+      "unit": "libata"
+    },
+    "ata_qc_complete_multiple": {
+      "binding": "global",
+      "export": "EXPORT_SYMBOL_GPL",
+      "namespace": null,
+      "unit": "libata"
+    },
+    "ata_qc_issue": {
+      "binding": "global",
+      "export": null,
+      "namespace": null,
+      "unit": "libata"
+    },
+    "ata_scsi_queuecmd": {
+      "binding": "global",
+      "export": "EXPORT_SYMBOL_GPL",
+      "namespace": null,
+      "unit": "libata"
+    },
+    "bio_endio": {
+      "binding": "global",
+      "export": "EXPORT_SYMBOL",
+      "namespace": null,
+      "unit": "vmlinux"
+    },
+    "blk_mq_complete_request": {
+      "binding": "global",
+      "export": "EXPORT_SYMBOL",
+      "namespace": null,
+      "unit": "vmlinux"
+    },
+    "blk_mq_end_request": {
+      "binding": "global",
+      "export": "EXPORT_SYMBOL",
+      "namespace": null,
+      "unit": "vmlinux"
+    },
+    "blk_mq_start_request": {
+      "binding": "global",
+      "export": "EXPORT_SYMBOL",
+      "namespace": null,
+      "unit": "vmlinux"
+    },
+    "blk_mq_submit_bio": {
+      "binding": "global",
+      "export": null,
+      "namespace": null,
+      "unit": "vmlinux"
+    },
+    "ehci_irq": {
+      "binding": "local",
+      "export": null,
+      "namespace": null,
+      "unit": "ehci-hcd"
+    },
+    "ehci_urb_done": {
+      "binding": "local",
+      "export": null,
+      "namespace": null,
+      "unit": "ehci-hcd"
+    },
+    "ehci_urb_enqueue": {
+      "binding": "local",
+      "export": null,
+      "namespace": null,
+      "unit": "ehci-hcd"
+    },
+    "md_submit_bio": {
+      "binding": "local",
+      "export": null,
+      "namespace": null,
+      "unit": "md-mod"
+    },
+    "mv_interrupt": {
+      "binding": "local",
+      "export": null,
+      "namespace": null,
+      "unit": "sata_mv"
+    },
+    "mv_process_crpb_entries": {
+      "binding": "local",
+      "export": null,
+      "namespace": null,
+      "unit": "sata_mv"
+    },
+    "mv_qc_issue": {
+      "binding": "local",
+      "export": null,
+      "namespace": null,
+      "unit": "sata_mv"
+    },
+    "mv_qc_prep": {
+      "binding": "local",
+      "export": null,
+      "namespace": null,
+      "unit": "sata_mv"
+    },
+    "queuecommand": {
+      "binding": "local",
+      "export": null,
+      "namespace": null,
+      "unit": "usb-storage"
+    },
+    "raid1_end_read_request": {
+      "binding": "local",
+      "export": null,
+      "namespace": null,
+      "unit": "raid1"
+    },
+    "raid1_end_write_request": {
+      "binding": "local",
+      "export": null,
+      "namespace": null,
+      "unit": "raid1"
+    },
+    "raid1_make_request": {
+      "binding": "local",
+      "export": null,
+      "namespace": null,
+      "unit": "raid1"
+    },
+    "register_module_notifier": {
+      "binding": "global",
+      "export": "EXPORT_SYMBOL",
+      "namespace": null,
+      "unit": "vmlinux"
+    },
+    "scsi_done": {
+      "binding": "global",
+      "export": "EXPORT_SYMBOL",
+      "namespace": null,
+      "unit": "scsi_mod"
+    },
+    "scsi_queue_rq": {
+      "binding": "local",
+      "export": null,
+      "namespace": null,
+      "unit": "scsi_mod"
+    },
+    "submit_bio": {
+      "binding": "global",
+      "export": "EXPORT_SYMBOL",
+      "namespace": null,
+      "unit": "vmlinux"
+    },
+    "submit_bio_noacct": {
+      "binding": "global",
+      "export": "EXPORT_SYMBOL",
+      "namespace": null,
+      "unit": "vmlinux"
+    },
+    "usb_hcd_giveback_urb": {
+      "binding": "global",
+      "export": "EXPORT_SYMBOL_GPL",
+      "namespace": null,
+      "unit": "usbcore"
+    },
+    "usb_hcd_submit_urb": {
+      "binding": "global",
+      "export": null,
+      "namespace": null,
+      "unit": "usbcore"
+    },
+    "usb_stor_Bulk_transport": {
+      "binding": "global",
+      "export": "EXPORT_SYMBOL_GPL",
+      "namespace": "USB_STORAGE",
+      "unit": "usb-storage"
+    },
+    "usb_stor_control_thread": {
+      "binding": "local",
+      "export": null,
+      "namespace": null,
+      "unit": "usb-storage"
+    },
+    "usb_submit_urb": {
+      "binding": "global",
+      "export": "EXPORT_SYMBOL_GPL",
+      "namespace": null,
+      "unit": "usbcore"
+    }
+  },
+  "p1_sha256": "6a9f0aadd4c1ed30c0a9de9a3bcce8a3084ac2e90ab296bca440abb377db8b1e",
+  "profile": "H3",
+  "release": "6.12.119-lcd-lab-revival-direct-services",
+  "relink_sha256": "6a318cfa14265388d185ee0776454e7c0229891c2f0a5d0d7e81512a27271702",
+  "schema": "sata02-h3-static-v1",
+  "scope": "archived H3 only",
+  "sources": {
+    "block/blk-core.c": {
+      "lines": {
+        "trace_block_bio_queue(": [
+          728
+        ]
+      },
+      "sha256": "4d648edbb0913f9812855b91e22da4618373a35ab93ab875dcdb600de94ca831"
+    },
+    "block/blk-mq.c": {
+      "lines": {
+        "trace_block_rq_complete(": [
+          894,
+          963
+        ],
+        "trace_block_rq_issue(": [
+          1339
+        ]
+      },
+      "sha256": "a2c2b71074149ba58d06ef3cca974350b2270b426ecc847885ee2bc4cbce6b0e"
+    },
+    "drivers/ata/libata-core.c": {
+      "lines": {
+        "trace_ata_qc_complete_done(": [
+          4984
+        ],
+        "trace_ata_qc_issue(": [
+          5133
+        ]
+      },
+      "sha256": "b6e4274855d9d435e3d67d27e3fb0822b80a824032b688ae34900afc0948d3f5"
+    },
+    "drivers/ata/sata_mv.c": {
+      "lines": {
+        "mv_interrupt(": [
+          2968
+        ],
+        "mv_process_crpb_entries(": [
+          646,
+          2503,
+          2765,
+          2823
+        ],
+        "mv_qc_issue(": [
+          597,
+          2298
+        ]
+      },
+      "sha256": "a66456a982c5907c7fb01edac26da8555cdc0bf0c3777ccac7eb7183540f8577"
+    },
+    "drivers/scsi/scsi_lib.c": {
+      "lines": {
+        "trace_scsi_dispatch_cmd_done(": [
+          1749
+        ],
+        "trace_scsi_dispatch_cmd_start(": [
+          1646
+        ]
+      },
+      "sha256": "da8e764a75f171157fd503d2662b90a32e6a736f2eb743456faf4732265becdf"
+    },
+    "drivers/usb/core/hcd.c": {
+      "lines": {
+        "#if IS_ENABLED(CONFIG_USB_MON)": [
+          3151
+        ],
+        "usbmon_urb_complete(": [
+          1634
+        ],
+        "usbmon_urb_submit(": [
+          1518
+        ]
+      },
+      "sha256": "161e894c8007d1ae5c323eeb5ee6873ba6cb6a28e5ec5c5f38a1df3214049230"
+    },
+    "include/linux/tracepoint.h": {
+      "lines": {
+        "#else /* !TRACEPOINTS_ENABLED */": [
+          374
+        ],
+        "return -ENOSYS;": [
+          384,
+          390
+        ]
+      },
+      "sha256": "3fd991d4107e3cc5d1d78c63572ba82b44fb553790cb6fa7540068693093a515"
+    },
+    "include/trace/events/block.h": {
+      "lines": {
+        ", block_bio_queue,": [
+          406
+        ],
+        ", block_rq_complete,": [
+          167
+        ],
+        ", block_rq_issue,": [
+          252
+        ]
+      },
+      "sha256": "12095326e496f4063c82ff062ec1a20b5783208f9bdabf2de99c8acb517c5dcf"
+    },
+    "kernel/Makefile": {
+      "lines": {
+        "obj-$(CONFIG_TRACEPOINTS) += tracepoint.o": [
+          103
+        ]
+      },
+      "sha256": "2f28cecb8e4a9beb589aebf9069f36c9968914819db42befbdbdeddd466b289d"
+    },
+    "kernel/module/main.c": {
+      "lines": {
+        "if (fsa.license != GPL_ONLY)": [
+          1359
+        ]
+      },
+      "sha256": "b2ebf73817ad5d323f8dda277948e466ccdb4f23aa1a9207d72026f5bb4acced"
+    },
+    "kernel/tracepoint.c": {
+      "lines": {
+        "EXPORT_SYMBOL_GPL(for_each_kernel_tracepoint);": [
+          795
+        ],
+        "EXPORT_SYMBOL_GPL(tracepoint_probe_register);": [
+          535
+        ],
+        "EXPORT_SYMBOL_GPL(tracepoint_probe_unregister);": [
+          557
+        ]
+      },
+      "sha256": "9bae80e0eb52fb7b342220b7d8ebe78b5b094823cb2f23bc9d84e93ec270a25e"
+    }
+  },
+  "tracepoint_pointer_table_empty": true,
+  "tracepoints": {
+    "block_bio_queue": false,
+    "block_rq_complete": false,
+    "block_rq_issue": false
+  }
+}
