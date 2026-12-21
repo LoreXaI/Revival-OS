@@ -1,0 +1,442 @@
+{
+  "comparison": {
+    "final": {
+      "arms": {
+        "T2": {
+          "arm": "static",
+          "burst": {
+            "cs": 0,
+            "cu": 0,
+            "opens": 1,
+            "resumed": 0,
+            "s": 1,
+            "tasks": 0,
+            "ticks_hz": 100,
+            "ticks_sum": 5,
+            "tls13": 1,
+            "u": 4,
+            "wall_ns": 222360000
+          },
+          "get_200": 5,
+          "json_bytes_excluding_line_endings": [
+            1129,
+            1129,
+            1129,
+            1129,
+            1129
+          ],
+          "server_kib": {
+            "closed": {
+              "VmHWM": 6920,
+              "VmRSS": 6920,
+              "private": 1420,
+              "pss": 3964,
+              "rss": 6920
+            },
+            "start": {
+              "VmHWM": 6380,
+              "VmRSS": 6380,
+              "private": 1688,
+              "pss": 3828,
+              "rss": 6380
+            }
+          },
+          "server_wait4": {
+            "peak_kib": 6920,
+            "sys_us": 20068,
+            "user_us": 210720
+          },
+          "subreaper": {
+            "orphan": 0,
+            "os_us": 0,
+            "ou_us": 0
+          },
+          "tcp_reuses": 4
+        },
+        "T3": {
+          "arm": "static",
+          "burst": {
+            "cs": 0,
+            "cu": 0,
+            "opens": 5,
+            "resumed": 0,
+            "s": 0,
+            "tasks": 0,
+            "ticks_hz": 100,
+            "ticks_sum": 17,
+            "tls13": 5,
+            "u": 17,
+            "wall_ns": 631265000
+          },
+          "get_200": 5,
+          "json_bytes_excluding_line_endings": [
+            1129,
+            1129,
+            1129,
+            1129,
+            1129
+          ],
+          "server_kib": {
+            "closed": {
+              "VmHWM": 6940,
+              "VmRSS": 6940,
+              "private": 1444,
+              "pss": 3986,
+              "rss": 6940
+            },
+            "start": {
+              "VmHWM": 6504,
+              "VmRSS": 6504,
+              "private": 1328,
+              "pss": 3721,
+              "rss": 6504
+            }
+          },
+          "server_wait4": {
+            "peak_kib": 6940,
+            "sys_us": 19641,
+            "user_us": 343732
+          },
+          "subreaper": {
+            "orphan": 0,
+            "os_us": 0,
+            "ou_us": 0
+          },
+          "tcp_reuses": 0
+        },
+        "T4": {
+          "arm": "cgi",
+          "burst": {
+            "cs": 9,
+            "cu": 3,
+            "opens": 1,
+            "resumed": 0,
+            "s": 0,
+            "tasks": 15,
+            "ticks_hz": 100,
+            "ticks_sum": 16,
+            "tls13": 1,
+            "u": 4,
+            "wall_ns": 273286000
+          },
+          "get_200": 5,
+          "json_bytes_excluding_line_endings": [
+            1137,
+            1137,
+            1137,
+            1137,
+            1137
+          ],
+          "server_kib": {
+            "closed": {
+              "VmHWM": 6920,
+              "VmRSS": 6920,
+              "private": 1420,
+              "pss": 3964,
+              "rss": 6920
+            },
+            "start": {
+              "VmHWM": 6376,
+              "VmRSS": 6376,
+              "private": 1324,
+              "pss": 3644,
+              "rss": 6376
+            }
+          },
+          "server_wait4": {
+            "peak_kib": 6920,
+            "sys_us": 107676,
+            "user_us": 257172
+          },
+          "subreaper": {
+            "orphan": 0,
+            "os_us": 0,
+            "ou_us": 0
+          },
+          "tcp_reuses": 4
+        },
+        "T5": {
+          "arm": "cgi",
+          "burst": {
+            "cs": 11,
+            "cu": 1,
+            "opens": 5,
+            "resumed": 0,
+            "s": 3,
+            "tasks": 15,
+            "ticks_hz": 100,
+            "ticks_sum": 31,
+            "tls13": 5,
+            "u": 16,
+            "wall_ns": 766896000
+          },
+          "get_200": 5,
+          "json_bytes_excluding_line_endings": [
+            1137,
+            1139,
+            1139,
+            1139,
+            1139
+          ],
+          "server_kib": {
+            "closed": {
+              "VmHWM": 6904,
+              "VmRSS": 6900,
+              "private": 1464,
+              "pss": 3976,
+              "rss": 6900
+            },
+            "start": {
+              "VmHWM": 6376,
+              "VmRSS": 6376,
+              "private": 1324,
+              "pss": 3655,
+              "rss": 6376
+            }
+          },
+          "server_wait4": {
+            "peak_kib": 6964,
+            "sys_us": 176618,
+            "user_us": 322639
+          },
+          "subreaper": {
+            "orphan": 0,
+            "os_us": 0,
+            "ou_us": 0
+          },
+          "tcp_reuses": 0
+        }
+      },
+      "cgi_sha256": "0599d8e7b77a8e26dffc5618395c550faff607f8b1501dd70ca0e489625d561b",
+      "collector_sha256": "41b67691966f88ba1a7654ac59e1a838ec13aa6359ad61e4498fccd7da572a30",
+      "log_sha256": "31273cdebdee91d7ec2a7bac3347d04b959328bd86e8e651cbb5a2b3c31aaaf3",
+      "manifest_sha256": "ae6ee5fb98e4121a222337483d2016c723bd5cf321eaacad3c4d6c8e70a3406c"
+    },
+    "stock": {
+      "arms": {
+        "T2": {
+          "arm": "static",
+          "burst": {
+            "cs": 0,
+            "cu": 0,
+            "opens": 1,
+            "resumed": 0,
+            "s": 1,
+            "tasks": 0,
+            "ticks_hz": 100,
+            "ticks_sum": 5,
+            "tls13": 1,
+            "u": 4,
+            "wall_ns": 222335000
+          },
+          "get_200": 5,
+          "json_bytes_excluding_line_endings": [
+            1129,
+            1129,
+            1129,
+            1129,
+            1129
+          ],
+          "server_kib": {
+            "closed": {
+              "VmHWM": 6924,
+              "VmRSS": 6924,
+              "private": 1420,
+              "pss": 3960,
+              "rss": 6924
+            },
+            "start": {
+              "VmHWM": 6448,
+              "VmRSS": 6448,
+              "private": 1708,
+              "pss": 3866,
+              "rss": 6448
+            }
+          },
+          "server_wait4": {
+            "peak_kib": 6924,
+            "sys_us": 20043,
+            "user_us": 210453
+          },
+          "subreaper": {
+            "orphan": 0,
+            "os_us": 0,
+            "ou_us": 0
+          },
+          "tcp_reuses": 4
+        },
+        "T3": {
+          "arm": "static",
+          "burst": {
+            "cs": 0,
+            "cu": 0,
+            "opens": 5,
+            "resumed": 0,
+            "s": 0,
+            "tasks": 0,
+            "ticks_hz": 100,
+            "ticks_sum": 17,
+            "tls13": 5,
+            "u": 17,
+            "wall_ns": 631262000
+          },
+          "get_200": 5,
+          "json_bytes_excluding_line_endings": [
+            1129,
+            1129,
+            1129,
+            1129,
+            1129
+          ],
+          "server_kib": {
+            "closed": {
+              "VmHWM": 6940,
+              "VmRSS": 6940,
+              "private": 1376,
+              "pss": 3946,
+              "rss": 6940
+            },
+            "start": {
+              "VmHWM": 6440,
+              "VmRSS": 6440,
+              "private": 1260,
+              "pss": 3649,
+              "rss": 6440
+            }
+          },
+          "server_wait4": {
+            "peak_kib": 6940,
+            "sys_us": 29444,
+            "user_us": 333704
+          },
+          "subreaper": {
+            "orphan": 0,
+            "os_us": 0,
+            "ou_us": 0
+          },
+          "tcp_reuses": 0
+        },
+        "T4": {
+          "arm": "cgi",
+          "burst": {
+            "cs": 133,
+            "cu": 46,
+            "opens": 1,
+            "resumed": 0,
+            "s": 1,
+            "tasks": 150,
+            "ticks_hz": 100,
+            "ticks_sum": 184,
+            "tls13": 1,
+            "u": 4,
+            "wall_ns": 1964795000
+          },
+          "get_200": 5,
+          "json_bytes_excluding_line_endings": [
+            1137,
+            1137,
+            1139,
+            1139,
+            1139
+          ],
+          "server_kib": {
+            "closed": {
+              "VmHWM": 6924,
+              "VmRSS": 6924,
+              "private": 1428,
+              "pss": 3945,
+              "rss": 6924
+            },
+            "start": {
+              "VmHWM": 6380,
+              "VmRSS": 6380,
+              "private": 1332,
+              "pss": 3646,
+              "rss": 6380
+            }
+          },
+          "server_wait4": {
+            "peak_kib": 6924,
+            "sys_us": 1374581,
+            "user_us": 661284
+          },
+          "subreaper": {
+            "orphan": 5,
+            "os_us": 0,
+            "ou_us": 14108
+          },
+          "tcp_reuses": 4
+        },
+        "T5": {
+          "arm": "cgi",
+          "burst": {
+            "cs": 100,
+            "cu": 78,
+            "opens": 5,
+            "resumed": 0,
+            "s": 2,
+            "tasks": 150,
+            "ticks_hz": 100,
+            "ticks_sum": 196,
+            "tls13": 5,
+            "u": 16,
+            "wall_ns": 2442671000
+          },
+          "get_200": 5,
+          "json_bytes_excluding_line_endings": [
+            1139,
+            1139,
+            1139,
+            1139,
+            1139
+          ],
+          "server_kib": {
+            "closed": {
+              "VmHWM": 6884,
+              "VmRSS": 6880,
+              "private": 1396,
+              "pss": 3922,
+              "rss": 6880
+            },
+            "start": {
+              "VmHWM": 6432,
+              "VmRSS": 6432,
+              "private": 1272,
+              "pss": 3652,
+              "rss": 6432
+            }
+          },
+          "server_wait4": {
+            "peak_kib": 6884,
+            "sys_us": 1037473,
+            "user_us": 1116443
+          },
+          "subreaper": {
+            "orphan": 5,
+            "os_us": 0,
+            "ou_us": 14124
+          },
+          "tcp_reuses": 0
+        }
+      },
+      "cgi_sha256": "bd75c497624ef914e6086221b4c9ac6bb6b43c7f38d9b2bb5bfe96630ada55d3",
+      "collector_sha256": "fdac8310f6bd383b3143e1f12a8835dd85a7384e11811b095349f1a18fb4257e",
+      "log_sha256": "02bdfdc7e12e2e8f17ec853f9feaf8ec58b571da7e84c1bf071fb4a65d0e0eb7",
+      "manifest_sha256": "f26fe91a59a77635673996388b0002f87cb0292b4105ecc9b456fd6e0b3b4d85"
+    }
+  },
+  "design": "One boot per variant, one server per group, five serial GETs. Static JSON saved before all groups. No think time. final uses stock compiler flags and wrapper handling 503.",
+  "fit_allowed": false,
+  "limits": "wall_ns guest monotonic includes client, handshakes and close. u/s/cu/cs are lighttpd and reaped child ticks bracketing the burst plus 300ms and final memory snapshot. tasks counts global process creations. wait4 includes server setup and teardown. Subreaper times separate. Snapshots exclude live CGI children. No physical CPU estimate.",
+  "p1_sha256": "f84e7320300dc3f706383d9da3c0f14327514caa1ff747437447821bc6e63794",
+  "profile": "SYS-01-telemetry-guest-v1",
+  "scope": "ARM926 VersatilePB Linux 6.12.119 TCG icount shift=3 256 MiB loopback HTTP/1.1 TLS 1.3. Direct telemetry.cgi?workload=1 as 1002:1001. Synthetic caches and alert. No web-session, broker, disk or NAS.",
+  "shared_sha256": {
+    "cache": "374d9abe12cb97e3e9d1b587cca49cdc0eefe85a0a0ca8ba25a99118fdb4826e",
+    "client": "5cfdce13b42bc3813f0567f087d98db8faa0d567c6698f77cdb13916aed5df0c",
+    "kernel": "a2a563edeb3c2a6356f078b2e11ff3ccf03872b21f7cae8e9a419b11f0ea1e71",
+    "lighttpd": "4cfff76c5b639a36b73c002f2215ddd9ec814dfecb983293c7bfb8b8bd75cbf3",
+    "mod_cgi": "783303beb6964cfc2497c17d7dd2b4a03752e9028d2ed0529efbd562acaefaaa",
+    "mod_openssl": "019b122816ea0099b17c995ac750e79931dd216efa5d4ee7a98597616b65dcaf"
+  }
+}

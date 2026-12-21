@@ -1,0 +1,18 @@
+{
+  "attachments": {
+    "direct.json": "c3fda093aaf1ce240bc1e05f971b0abdabbfbe521f512866ed73e52c0c013aea",
+    "https.json": "035a3a1c3f29c84a5fa7dbf63b638a39fc34568acb9b4c0042d6b052361c1b56"
+  },
+  "reproduce": [
+    "sh tools/sys-01/telemetry-cgi/replay.sh .",
+    "python3 -B tools/sys-01/telemetry-cgi/verify.py"
+  ],
+  "scope": "QK-01 ARM926 T0–T5. Offline controls only. Host replay and guest summaries. No physical timing, live authentication, deployment or fit.",
+  "sources": {
+    "replay.sh": "d113f9ccdb80199926b4b6019d20f27b7871b15c9612cb97a2e3cafabc2811c2",
+    "telemetry.patch": "1fffabfcb4c40dc60a9037fd84b7830d328a3ddf3a2a3520e4a9d67e0cd43cef",
+    "test-telemetry.py": "fb103d52542ce3d67e488edd6c15577092ed5e0c092281e552b9f45281a81be2"
+  },
+  "topic": "sys-01",
+  "version": "telemetry-v1"
+}

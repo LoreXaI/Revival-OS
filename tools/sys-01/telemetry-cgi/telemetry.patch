@@ -1,0 +1,370 @@
+--- a/ui/phase4/telemetry.c
++++ b/ui/phase4/telemetry.c
+@@ -378,8 +378,290 @@
+     putchar(']');
+ }
+ 
++/* Local CGI adapter. The caller still performs authorization and routing.
++ * Never consult the environment for filesystem paths or command arguments. */
++#include <errno.h>
++#include <fcntl.h>
++#include <signal.h>
++#include <sys/mman.h>
++#include <sys/prctl.h>
++#include <sys/stat.h>
++#include <sys/wait.h>
++#include <time.h>
++
++enum { BODY_CAP = 1024 * 1024, CACHE_CAP = 24576 };
++
++static int cache_dir(const char *path)
++{
++    int fd = open(path, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
++    struct stat s;
++    if (fd >= 0 && (fstat(fd, &s) || s.st_uid || (s.st_mode & 07777) != 0755)) {
++        close(fd);
++        return -1;
++    }
++    return fd;
++}
++
++static bool public_cache(const struct stat *s, size_t limit)
++{
++    return S_ISREG(s->st_mode) && !s->st_uid && s->st_nlink == 1 &&
++           (s->st_mode & 07777) == 0644 && s->st_size >= 0 &&
++           (uintmax_t)s->st_size <= limit;
++}
++
++/* Producers publish by rename. Bind the read and metadata to one inode.
++ * A disappearance or publication race makes only this field unavailable. */
++static bool cache_read(int dir, const char *name, char *out, size_t limit)
++{
++    struct stat first, opened, last;
++    if (dir < 0 || fstatat(dir, name, &first, AT_SYMLINK_NOFOLLOW) ||
++        !public_cache(&first, limit))
++        return false;
++    int fd = openat(dir, name, O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC);
++    if (fd < 0)
++        return false;
++    bool ok = false;
++    size_t n = 0;
++    if (fstat(fd, &opened) || !public_cache(&opened, limit) ||
++        first.st_dev != opened.st_dev || first.st_ino != opened.st_ino)
++        goto done;
++    while (n <= limit) {
++        ssize_t got = read(fd, out + n, limit + 1 - n);
++        if (!got)
++            break;
++        if (got < 0) {
++            if (errno == EINTR)
++                continue;
++            goto done;
++        }
++        n += (size_t)got;
++    }
++    if (n > limit || memchr(out, '\0', n) || fstat(fd, &last) ||
++        !public_cache(&last, limit) || (size_t)last.st_size != n ||
++        opened.st_size != last.st_size)
++        goto done;
++    out[n] = '\0';
++    ok = true;
++done:
++    close(fd);
++    return ok;
++}
++
++static void snapshot(const char *field, const char *path, const char *file, size_t limit)
++{
++    char data[CACHE_CAP + 1];
++    const char *value = "null";
++    if (path && limit <= CACHE_CAP) {
++        int dir = cache_dir(path);
++        if (cache_read(dir, file, data, limit)) {
++            size_t n = strlen(data);
++            while (n && data[n - 1] == '\n')
++                data[--n] = '\0';
++            if (!strncmp(data, "{\"schema\":1,", 12) && data[n - 1] == '}')
++                value = data;
++        }
++        if (dir >= 0)
++            close(dir);
++    }
++    printf(",\"%s\":%s", field, value);
++}
++
++static bool allowed(const char *word, const char *const *list)
++{
++    for (; *list; ++list)
++        if (!strcmp(word, *list))
++            return true;
++    return false;
++}
++
++/* Mirror storage-alert-cache.sh v2. The producer emits a single record.
++ * The acknowledgment file holds the last 32 newline-terminated IDs. */
++static bool alert_json(int dir)
++{
++    static const char *const severities[] = {"info", "warning", "error", NULL};
++    static const char *const codes[] = {
++        "smart-warning", "smart-failure", "disk-degrading", "raid-degraded",
++        "raid-rebuild", "space-low", "volume-full", "filesystem-unavailable",
++        "heat", "fan-fault", "protective-shutdown", "sata-errors",
++        "scsi-timeouts", "ext4-errors", NULL
++    };
++    char record[257], seen[32 * 33 + 1], line[VALUE_SIZE];
++    if (!cache_read(dir, "active-alert", record, sizeof(record) - 1))
++        return false;
++    char *end = strchr(record, '\n');
++    if (!end || end[1])
++        return false;
++    *end = '\0';
++    char *save = NULL, *word[6];
++    for (size_t i = 0; i < 6; ++i) {
++        word[i] = strtok_r(i ? NULL : record, " ", &save);
++        if (!word[i])
++            return false;
++    }
++    const char *stamp = word[1], *severity = word[2], *code = word[3];
++    const char *bay = word[4], *id = word[5];
++    if (strtok_r(NULL, " ", &save) || strcmp(word[0], "v2") ||
++        strlen(stamp) > 12 || stamp[strspn(stamp, "0123456789")] ||
++        (stamp[0] == '0' && stamp[1]) || !allowed(severity, severities) ||
++        !allowed(code, codes) || bay[1] || !strchr("1234-", *bay) ||
++        strlen(id) != 32 || strspn(id, "0123456789abcdef") != 32 ||
++        !read_line("/proc/uptime", line, sizeof(line)))
++        return false;
++    size_t len = strspn(line, "0123456789");
++    if (!len || len > 19 || line[len] != '.')
++        return false;
++    line[len] = '\0';
++    u64 now = strtoull(line, NULL, 10), then = strtoull(stamp, NULL, 10);
++    if (then > now || (strcmp(severity, "error") && now - then > 330))
++        return false;
++    bool ack = false;
++    if (cache_read(dir, "alert-acknowledged", seen, sizeof(seen) - 1)) {
++        for (char *p = seen; (end = strchr(p, '\n')); p = end + 1) {
++            if (end - p == 32 && !memcmp(p, id, 32)) {
++                ack = true;
++                break;
++            }
++        }
++    }
++    printf("{\"id\":\"%s\",\"severity\":\"%s\",\"code\":\"%s\",\"bay\":%s,\"acknowledged\":%s}",
++           id, severity, code, *bay == '-' ? "null" : bay, ack ? "true" : "false");
++    return true;
++}
++
++static void release_label(void)
++{
++    const char *path = "/etc/revival/release";
++    struct stat s;
++    char buf[49];
++    int fd = open(path, O_RDONLY | O_NONBLOCK | O_NOFOLLOW | O_CLOEXEC);
++    ssize_t n = -1;
++    if (fd >= 0) {
++        if (!fstat(fd, &s) && S_ISREG(s.st_mode))
++            n = read(fd, buf, sizeof(buf));
++        close(fd);
++    }
++    char *end = n > 0 ? memchr(buf, '\n', (size_t)n) : NULL;
++    if (end && end != buf && !memchr(buf, 0, (size_t)(end - buf))) {
++        *end = '\0';
++        if (!buf[strspn(buf, "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-")]) {
++            json_string(buf);
++            return;
++        }
++    }
++    fputs("null", stdout);
++}
++
++static int sample(void);
++
++/* The original CGI used timeout -s TERM -k 1 3. Keep the sampler isolated.
++ * Await this child only, with an absolute deadline immune to interruptions. */
++static bool wait_for(pid_t child, const sigset_t *set, int seconds, int *status)
++{
++    struct timespec deadline, now;
++    if (clock_gettime(CLOCK_MONOTONIC, &deadline))
++        return false;
++    deadline.tv_sec += seconds;
++    for (;;) {
++        pid_t rc = waitpid(child, status, WNOHANG);
++        if (rc == child)
++            return true;
++        if ((rc < 0 && errno != EINTR) || clock_gettime(CLOCK_MONOTONIC, &now))
++            return false;
++        struct timespec left = { deadline.tv_sec - now.tv_sec, deadline.tv_nsec - now.tv_nsec };
++        if (left.tv_nsec < 0) {
++            left.tv_nsec += 1000000000;
++            --left.tv_sec;
++        }
++        if (left.tv_sec < 0)
++            return false;
++        if (sigtimedwait(set, NULL, &left) < 0 && errno != EINTR)
++            return false;
++    }
++}
++
++static bool collect(char *body)
++{
++    sigset_t set;
++    sigemptyset(&set);
++    sigaddset(&set, SIGCHLD);
++    if (signal(SIGCHLD, SIG_DFL) == SIG_ERR || sigprocmask(SIG_BLOCK, &set, NULL))
++        return false;
++    pid_t parent = getpid(), child = fork();
++    if (child < 0)
++        return false;
++    if (!child) {
++        close(STDOUT_FILENO);
++        sigemptyset(&set);
++        if (prctl(PR_SET_PDEATHSIG, SIGKILL) || getppid() != parent ||
++            signal(SIGTERM, SIG_DFL) == SIG_ERR || sigprocmask(SIG_SETMASK, &set, NULL))
++            _exit(1);
++        stdout = fmemopen(body, BODY_CAP, "w");
++        if (!stdout || sample() || fclose(stdout))
++            _exit(1);
++        _exit(0);
++    }
++    int status;
++    if (!wait_for(child, &set, 3, &status)) {
++        kill(child, SIGTERM);
++        if (!wait_for(child, &set, 1, &status)) {
++            kill(child, SIGKILL);
++            while (waitpid(child, NULL, 0) < 0 && errno == EINTR) {}
++        }
++        return false;
++    }
++    if (!WIFEXITED(status) || WEXITSTATUS(status))
++        return false;
++    size_t n = strnlen(body, BODY_CAP);
++    return n >= 3 && n < BODY_CAP && body[0] == '{' && body[n - 2] == '}' &&
++           body[n - 1] == '\n';
++}
++
++static int cgi(void)
++{
++    const char *method = getenv("REQUEST_METHOD"), *query = getenv("QUERY_STRING");
++    const char *status = "503 Service Unavailable";
++    if (!method || strcmp(method, "GET")) {
++        status = "405 Method Not Allowed";
++    } else if (getuid() != 0 && geteuid() != 0) {
++        char *body = mmap(NULL, BODY_CAP, PROT_READ | PROT_WRITE,
++                          MAP_SHARED | MAP_ANONYMOUS, -1, 0);
++        if (body != MAP_FAILED) {
++            if (collect(body)) {
++                const char *maintenance = "/run/revival-storage-maintenance";
++                const char *events = "/run/revival-storage-events";
++                fputs("Content-Type: application/json; charset=utf-8\r\n\r\n"
++                      "{\"runtime\":\"native\",\"release\":", stdout);
++                release_label();
++                snapshot("storage_health", "/run/revival-storage-health", "status.json", 24576);
++                snapshot("storage_maintenance", maintenance, "status.json", 16384);
++                snapshot("storage_workload", query && !strcmp(query, "workload=1") ?
++                         maintenance : NULL, "workload.json", 2048);
++                snapshot("storage_events", events, "status.json", 8192);
++                snapshot("smart_trends", "/run/revival-smart-trends", "status.json", 8192);
++                snapshot("storage_protection", "/run/revival-storage-protection", "status.json", 4096);
++                fputs(",\"storage_alert\":", stdout);
++                int dir = access("/usr/lib/revival/storage-alert-cache.sh", R_OK) == 0 ?
++                          cache_dir(events) : -1;
++                if (dir < 0 || !alert_json(dir))
++                    fputs("null", stdout);
++                if (dir >= 0)
++                    close(dir);
++                printf(",%s", body + 1);
++                munmap(body, BODY_CAP);
++                return fflush(stdout) == 0 && !ferror(stdout) ? EXIT_SUCCESS : EXIT_FAILURE;
++            }
++            munmap(body, BODY_CAP);
++        }
++    }
++    printf("Status: %s\r\nContent-Type: application/json\r\n\r\n"
++           "{\"error\":\"Telemetry unavailable\"}\n", status);
++    return fflush(stdout) == 0 && !ferror(stdout) ? EXIT_SUCCESS : EXIT_FAILURE;
++}
++
+ int main(int argc, char **argv)
+ {
++    if (argc == 2 && !strcmp(argv[1], "--cgi"))
++        return cgi();
+     if (argc == 2 && !strcmp(argv[1], "--unprivileged")) {
+         if (geteuid() == 0 &&
+             (setgroups(0, NULL) || setresgid(65534, 65534, 65534) ||
+@@ -395,6 +677,11 @@
+         fputs("Run without root privileges.\n", stderr);
+         return EXIT_FAILURE;
+     }
++    return sample();
++}
++
++static int sample(void)
++{
+     struct utsname kernel;
+     bool known = uname(&kernel) == 0;
+     fputs("{\"schema\":1,\"mode\":\"read-only\",\"kernel\":", stdout);
+--- a/buildroot/package/revival-lan-observer/telemetry-cgi
++++ b/buildroot/package/revival-lan-observer/telemetry-cgi
+@@ -1,61 +1,8 @@
+ #!/bin/sh
+-set -eu
+-PATH=/usr/bin:/bin
+-export PATH
+-
+ error() {
+     printf 'Status: %s\r\nContent-Type: application/json\r\n\r\n{"error":"Telemetry unavailable"}\n' "$1"
+     exit 0
+ }
+ 
+ [ "${REQUEST_METHOD:-}" = GET ] || error '405 Method Not Allowed'
+-[ "$(id -u)" != 0 ] || error '503 Service Unavailable'
+-if ! body=$(/bin/busybox timeout -s TERM -k 1 3 /usr/libexec/revival-telemetry); then
+-    error '503 Service Unavailable'
+-fi
+-case "$body" in
+-    '{'*'}') ;;
+-    *) error '503 Service Unavailable' ;;
+-esac
+-snapshot() {
+-    local directory=/run/$1 file data
+-    file=$directory/${3:-status.json}
+-    if [ ! -L "$directory" ] && [ ! -L "$file" ] && [ -f "$file" ] &&
+-        LC_ALL=C ls -ldn -- "$directory" "$file" | awk -v limit="$2" '
+-            NR==1 && $1=="drwxr-xr-x" && $3==0 {valid++}
+-            NR==2 && $1=="-rw-r--r--" && $2==1 && $3==0 && $5<=limit {valid++}
+-            END {exit !(valid==2 && NR==2)}
+-        '; then
+-        data=$(head -c "$(($2 + 1))" "$file") || data=
+-        case "$data" in
+-            '{"schema":1,'*'}')
+-                if [ "${#data}" -le "$2" ]; then printf '%s' "$data"; return; fi ;;
+-        esac
+-    fi
+-    printf null
+-}
+-health=$(snapshot revival-storage-health 24576)
+-maintenance=$(snapshot revival-storage-maintenance 16384)
+-workload=null
+-if [ "${QUERY_STRING:-}" = workload=1 ]; then
+-    workload=$(snapshot revival-storage-maintenance 2048 workload.json)
+-fi
+-events=$(snapshot revival-storage-events 8192)
+-trends=$(snapshot revival-smart-trends 8192)
+-protection=$(snapshot revival-storage-protection 4096)
+-alert=null
+-if [ -r /usr/lib/revival/storage-alert-cache.sh ]; then
+-    run=/run
+-    . /usr/lib/revival/storage-alert-cache.sh
+-    alert=$(storage_alert_json)
+-fi
+-release=null
+-if [ -r /etc/revival/release ]; then
+-    IFS= read -r label < /etc/revival/release || label=
+-    case "$label" in
+-        ''|*[!a-zA-Z0-9.-]*) ;;
+-        *) [ "${#label}" -gt 48 ] || release="\"$label\"" ;;
+-    esac
+-fi
+-printf 'Content-Type: application/json; charset=utf-8\r\n\r\n{"runtime":"native","release":%s,"storage_health":%s,"storage_maintenance":%s,"storage_workload":%s,"storage_events":%s,"smart_trends":%s,"storage_protection":%s,"storage_alert":%s,%s\n' \
+-    "$release" "$health" "$maintenance" "$workload" "$events" "$trends" "$protection" "$alert" "${body#?}"
++/usr/libexec/revival-telemetry --cgi || error '503 Service Unavailable'

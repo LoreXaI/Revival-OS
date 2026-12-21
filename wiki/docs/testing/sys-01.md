@@ -109,6 +109,53 @@ I due esperimenti di saturazione sono distinti. I tempi fra serie con metodologi
 
 Il [generatore sperimentale](https://github.com/LoreXaI/Revival-OS/blob/experimental/sys-01/tools/sys-01/web-keepalive/variant.py) scrive il template su stdout senza aggiornare l'immagine o avviare servizi. [Impronte dei template](evidence/sys-01/web-keepalive-v1/templates.json) · [Manifesto e verifica](evidence/sys-01/web-keepalive-v1/manifest.json) · [Impronte degli allegati](evidence/sys-01/web-keepalive-v1/SHA256SUMS.txt).
 
+## Telemetria CGI in ARM926
+
+**Con le cache e `workload=1`, il percorso attuale crea 30 task per richiesta. Il prototipo ne crea 3.** Il numero di connessioni HTTPS è una variabile indipendente. In entrambi i casi cinque richieste sulla stessa connessione hanno richiesto un handshake, cinque aperture separate ne hanno richiesti cinque.
+
+La [patch sperimentale](https://github.com/LoreXaI/Revival-OS/blob/experimental/sys-01/tools/sys-01/telemetry-cgi/telemetry.patch) aggiunge `--cgi` a `revival-telemetry`. La build ordinaria resta invariata. Un piccolo avviatore restituisce 405 per il metodo errato e 503 se manca l'eseguibile. Il processo C gestisce le cache e compone la risposta. Un figlio campiona con le scadenze precedenti, TERM a 3 s e KILL dopo 1 s di grazia. Il genitore lo raccoglie prima della pubblicazione. Queste scadenze riguardano il campionatore, la durata HTTP comprende anche avvio e invio.
+
+### Quanto lavoro comportano le cache?
+
+QK-01 ha usato un core ARM926, 256 MiB e Linux 6.12.119 con TCG e `icount shift=3`. La base è la p1 `f84e7320` con BusyBox e avvio strumentato. I [144 campioni T0 e T1 riassunti per percorso](evidence/sys-01/telemetry-v1/direct.json) coprono due versioni e sei casi in ordine fisso, con dodici ripetizioni per caso. Tutte le risposte hanno superato i controlli JSON. I task includono il processo iniziale. Le due colonne temporali riportano mediane in millisecondi del guest, nell'ordine originale → prototipo.
+
+| Caso | Task | Exec riusciti | CPU totale | Durata |
+|---|---:|---:|---:|---:|
+| T0, comando diretto | 1 → 1 | 1 → 1 | 10,592 → 10,877 | 11,199 → 11,547 |
+| T1, cache assenti | 11 → 3 | 4 → 2 | 92,096 → 28,117 | 91,818 → 28,809 |
+| T1, assenti e workload | 12 → 3 | 4 → 2 | 96,493 → 27,669 | 96,182 → 28,348 |
+| T1, cinque cache | 26 → 3 | 19 → 2 | 302,893 → 28,010 | 303,882 → 28,717 |
+| T1, cache e workload | 30 → 3 | 22 → 2 | 343,932 → 28,253 | 345,603 → 28,904 |
+| T1, anche allarme visibile | 30 → 3 | 22 → 2 | 350,275 → 28,399 | 351,227 → 29,056 |
+
+La durata termina alla raccolta del processo principale. La CPU da `wait4` comprende anche i figli e l'eventuale orfano del timeout, uno per CGI originale e zero nella variante. Per cache e workload le mediane utente e sistema passano rispettivamente da 122,974 e 217,765 ms a 9,684 e 18,617 ms. La mediana del totale è calcolata sui totali delle singole richieste. Il massimo RSS per processo, in mediana, passa da 1.926 a 1.660 KiB. Resta da misurare il picco aggregato con richieste concorrenti e un'area condivisa anonima di 1 MiB virtuale per richiesta.
+
+### Quanto lavoro comportano le connessioni?
+
+Il [confronto T2–T5](evidence/sys-01/telemetry-v1/https.json) usa due avvii indipendenti in RAM, uno per versione, su loopback senza interfacce fisiche. Ogni gruppo riparte con un server lighttpd e cinque GET consecutivi. Sono 40 risposte HTTP 200. Client e server condividono il core. HTTP/1.1 e TLS 1.3 sono verificati, con zero riprese TLS. Il CGI con `workload=1` usa sei cache e l'allarme sintetici. Il riferimento statico è di dimensione simile. La sequenza senza pause misura le aperture, senza riprodurre la cadenza del browser.
+
+| Cinque GET | Handshake | Task globali | Tick server e figli | Durata guest in ms |
+|---|---:|---:|---:|---:|
+| T2, statico persistente | 1 | 0 → 0 | 5 → 5 | 222,335 → 222,360 |
+| T3, statico con nuove connessioni | 5 | 0 → 0 | 17 → 17 | 631,262 → 631,265 |
+| T4, CGI persistente | 1 | 150 → 15 | 184 → 16 | 1.964,795 → 273,286 |
+| T5, CGI con nuove connessioni | 5 | 150 → 15 | 196 → 31 | 2.442,671 → 766,896 |
+
+T3 rispetto a T2 aggiunge 12 tick per il percorso completo delle quattro connessioni aggiuntive, inclusa la gestione TCP. Il confronto CGI a trasporto invariato mostra una riduzione anche con un solo handshake. I task T2–T5 derivano dal contatore globale del guest. I tick a 100 Hz includono server e figli raccolti, con 300 ms di assestamento al bordo finale. I cinque orfani in T4 e i cinque in T5 della versione originale sono contabilizzati separatamente. La memoria a connessioni chiuse riguarda solo il server. Una sola serie per versione non misura la dispersione. Nessuna conversione dei tempi in CPU fisica o beneficio Samba.
+
+### Come ripetere le verifiche?
+
+Dalla radice del ramo sperimentale usare una directory temporanea privata e scrivibile. Servono un compilatore C con glibc e GNU ld, BusyBox ash, GNU coreutils, patch e Python 3.
+
+```sh
+sh tools/sys-01/telemetry-cgi/replay.sh .
+python3 -B tools/sys-01/telemetry-cgi/verify.py
+```
+
+Impostare `TMPDIR` prima del replay. Il primo comando applica la patch a una copia temporanea dei sorgenti identificati. Sono passati 62 casi CGI, di cui 53 con confronto byte per byte, e sei prove dell'avviatore. Il secondo verifica i riepiloghi e i legami fra gli ELF e gli script delle due prove. Per rigenerare i dati dei guest servono le immagini e le tracce private. [Manifesto](evidence/sys-01/telemetry-v1/manifest.json) e [impronte](evidence/sys-01/telemetry-v1/SHA256SUMS.txt) identificano l'estratto pubblico.
+
+Per ora conviene conservare il prototipo separato. I controlli delle cache usano descrittori, identità, proprietà, permessi, tipo, collegamenti e limiti di dimensione. Una cache indisponibile o non ammessa produce `null`. Si verifica l'involucro JSON dei produttori fidati, senza validare l'intera struttura interna. I test CGI diretti come 1002:1001 escludono `web-session.cgi` e il broker. Prima di proporre l'integrazione occorrono il percorso autenticato completo, accessi concorrenti, memoria e risposta agli errori sul dispositivo. Distribuire e ripristinare insieme avviatore ed ELF, perché la versione precedente rifiuta la nuova modalità. Campionamento rapido e grafici restano nella lista dei lavori futuri.
+
 ## Quale configurazione è in uso?
 
 B ha verificato una volta i metadati in RAM, sullo stesso avvio H3/S1 della quiete ordinaria. Il lanciatore web autonomo controllava due server lighttpd, con stato operativo e marcatore TLS presente. Il controllo termico era adattivo, con pannello pronto, PIC campionato e controllo del pulsante attivo. Erano presenti il supervisore, Avahi, wsdd2 e crond. Entrambi i dischi erano in standby. Nessuna lettura dei dati, nessun risveglio richiesto.
