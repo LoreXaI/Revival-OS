@@ -1,0 +1,8389 @@
+{
+  "near-both": {
+    "bounds": [
+      32819031000,
+      332818672000
+    ],
+    "pins": [
+      "e63ba43e4eb06d666f1ce739cb14ac762ce76b69f5bf95fd2ec621f43498216f",
+      "09507133edf078a136e51e95a00f51973735c244e6073942c77b9f39495c0469"
+    ],
+    "receipts": [
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 25,
+        "expired": false,
+        "id": 25368960000,
+        "input_uptime": 18,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 52,
+        "expired": false,
+        "id": 52228894000,
+        "input_uptime": 49,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 80,
+        "expired": false,
+        "id": 80858203000,
+        "input_uptime": 78,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 112,
+        "expired": false,
+        "id": 112552988000,
+        "input_uptime": 108,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 142,
+        "expired": false,
+        "id": 142002752000,
+        "input_uptime": 138,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 171,
+        "expired": false,
+        "id": 171377199000,
+        "input_uptime": 168,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 200,
+        "expired": false,
+        "id": 200042044000,
+        "input_uptime": 198,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 232,
+        "expired": false,
+        "id": 232144562000,
+        "input_uptime": 228,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 264,
+        "expired": false,
+        "id": 264852130000,
+        "input_uptime": 262,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 296,
+        "expired": false,
+        "id": 296169162000,
+        "input_uptime": 262,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 329,
+        "expired": false,
+        "id": 329366095000,
+        "input_uptime": 327,
+        "mode": "normal",
+        "policy_match": true
+      }
+    ],
+    "tail": 329366095000,
+    "tasks": [
+      {
+        "end": [
+          25405092000,
+          0
+        ],
+        "enqueue": 25342063000,
+        "locks": [
+          [
+            18462624000,
+            18538667000,
+            0
+          ],
+          [
+            18589442000,
+            18595242000,
+            0
+          ]
+        ],
+        "pid": 147,
+        "source": "health",
+        "start": 17843199000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            18
+          ]
+        ]
+      },
+      {
+        "end": [
+          52245752000,
+          0
+        ],
+        "enqueue": 52222312000,
+        "locks": [
+          [
+            49332311000,
+            49368646000,
+            0
+          ],
+          [
+            49382193000,
+            49428853000,
+            0
+          ]
+        ],
+        "pid": 994,
+        "source": "health",
+        "start": 48985734000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            49
+          ]
+        ]
+      },
+      {
+        "end": [
+          49571804000,
+          19200
+        ],
+        "enqueue": null,
+        "locks": [
+          [
+            49531769000,
+            49569469000,
+            19200
+          ]
+        ],
+        "pid": 997,
+        "source": "health",
+        "start": 49099882000,
+        "trace": [
+          [
+            "sample",
+            "begin"
+          ],
+          [
+            "sample",
+            "lock8",
+            75
+          ]
+        ]
+      },
+      {
+        "end": [
+          50947560000,
+          19200
+        ],
+        "enqueue": null,
+        "locks": [
+          [
+            49492249000,
+            49558226000,
+            0
+          ],
+          [
+            50922161000,
+            50945940000,
+            19200
+          ]
+        ],
+        "pid": 998,
+        "source": "events",
+        "start": 49123057000,
+        "trace": []
+      },
+      {
+        "end": [
+          80876355000,
+          0
+        ],
+        "enqueue": 80851611000,
+        "locks": [
+          [
+            78905548000,
+            78914921000,
+            0
+          ],
+          [
+            78926160000,
+            78942550000,
+            0
+          ]
+        ],
+        "pid": 1751,
+        "source": "health",
+        "start": 78709472000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            78
+          ]
+        ]
+      },
+      {
+        "end": [
+          112572165000,
+          0
+        ],
+        "enqueue": 112546388000,
+        "locks": [
+          [
+            108819259000,
+            108825025000,
+            0
+          ],
+          [
+            108838688000,
+            108844709000,
+            0
+          ]
+        ],
+        "pid": 2470,
+        "source": "health",
+        "start": 108615824000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            108
+          ]
+        ]
+      },
+      {
+        "end": [
+          111154675000,
+          19200
+        ],
+        "enqueue": null,
+        "locks": [
+          [
+            109422179000,
+            109479082000,
+            0
+          ],
+          [
+            111093555000,
+            111153064000,
+            19200
+          ]
+        ],
+        "pid": 2502,
+        "source": "events",
+        "start": 109113537000,
+        "trace": []
+      },
+      {
+        "end": [
+          142023205000,
+          0
+        ],
+        "enqueue": 141996187000,
+        "locks": [
+          [
+            138841591000,
+            138847491000,
+            0
+          ],
+          [
+            138861592000,
+            138867684000,
+            0
+          ]
+        ],
+        "pid": 3216,
+        "source": "health",
+        "start": 138655225000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            138
+          ]
+        ]
+      },
+      {
+        "end": [
+          171399226000,
+          0
+        ],
+        "enqueue": 171370934000,
+        "locks": [
+          [
+            168906107000,
+            168922108000,
+            0
+          ],
+          [
+            168935970000,
+            168962565000,
+            0
+          ]
+        ],
+        "pid": 3935,
+        "source": "health",
+        "start": 168670363000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            168
+          ]
+        ]
+      },
+      {
+        "end": [
+          170574361000,
+          19200
+        ],
+        "enqueue": null,
+        "locks": [
+          [
+            169495170000,
+            169525422000,
+            0
+          ],
+          [
+            170560459000,
+            170568057000,
+            19200
+          ]
+        ],
+        "pid": 3963,
+        "source": "events",
+        "start": 169172140000,
+        "trace": []
+      },
+      {
+        "end": [
+          200065302000,
+          0
+        ],
+        "enqueue": 200035267000,
+        "locks": [
+          [
+            198603814000,
+            198620271000,
+            0
+          ],
+          [
+            198626025000,
+            198641933000,
+            0
+          ]
+        ],
+        "pid": 4714,
+        "source": "health",
+        "start": 198356923000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            198
+          ]
+        ]
+      },
+      {
+        "end": [
+          232200333000,
+          0
+        ],
+        "enqueue": 232122167000,
+        "locks": [
+          [
+            228508025000,
+            228523982000,
+            0
+          ],
+          [
+            228529630000,
+            228535498000,
+            0
+          ]
+        ],
+        "pid": 5434,
+        "source": "health",
+        "start": 228314878000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            228
+          ]
+        ]
+      },
+      {
+        "end": [
+          230520125000,
+          19200
+        ],
+        "enqueue": null,
+        "locks": [
+          [
+            229484424000,
+            229514272000,
+            0
+          ],
+          [
+            230487011000,
+            230518568000,
+            19200
+          ]
+        ],
+        "pid": 5485,
+        "source": "events",
+        "start": 229164763000,
+        "trace": []
+      },
+      {
+        "end": [
+          264877972000,
+          0
+        ],
+        "enqueue": 264845355000,
+        "locks": [
+          [
+            262909453000,
+            262915289000,
+            0
+          ],
+          [
+            262920689000,
+            262926673000,
+            0
+          ]
+        ],
+        "pid": 6315,
+        "source": "health",
+        "start": 262696515000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            262
+          ]
+        ]
+      },
+      {
+        "end": [
+          296210316000,
+          0
+        ],
+        "enqueue": 296152621000,
+        "locks": [
+          [
+            289371953000,
+            289388224000,
+            0
+          ],
+          [
+            290413641000,
+            290444828000,
+            0
+          ]
+        ],
+        "pid": 6976,
+        "source": "events",
+        "start": 289181704000,
+        "trace": []
+      },
+      {
+        "end": [
+          292523768000,
+          19200
+        ],
+        "enqueue": null,
+        "locks": [
+          [
+            292477164000,
+            292497851000,
+            0
+          ],
+          [
+            292503713000,
+            292521418000,
+            19200
+          ]
+        ],
+        "pid": 7085,
+        "source": "health",
+        "start": 292299433000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "lock9",
+            75
+          ]
+        ]
+      },
+      {
+        "end": [
+          329399498000,
+          0
+        ],
+        "enqueue": 329359574000,
+        "locks": [
+          [
+            327392855000,
+            327418991000,
+            0
+          ],
+          [
+            327424245000,
+            327434872000,
+            0
+          ]
+        ],
+        "pid": 7901,
+        "source": "health",
+        "start": 327206718000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            327
+          ]
+        ]
+      }
+    ],
+    "trace_end": 332838192000
+  },
+  "near-fan": {
+    "bounds": [
+      43078829000,
+      343078865000
+    ],
+    "pins": [
+      "34261975ec3b74b0f59c509f487deccf1410856fbde2ee5b1b234553a79e0248",
+      "7e4ad932115f65de8fd009400f0a37ec8bb2db40cd97beca7c00b4e26a59e285"
+    ],
+    "receipts": [
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 35,
+        "expired": false,
+        "id": 35535096000,
+        "input_uptime": 28,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 62,
+        "expired": false,
+        "id": 62590849000,
+        "input_uptime": 59,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 91,
+        "expired": false,
+        "id": 91780673000,
+        "input_uptime": 89,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 126,
+        "expired": false,
+        "id": 126253643000,
+        "input_uptime": 89,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 155,
+        "expired": false,
+        "id": 155112496000,
+        "input_uptime": 153,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 186,
+        "expired": false,
+        "id": 186665677000,
+        "input_uptime": 153,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 221,
+        "expired": false,
+        "id": 221064581000,
+        "input_uptime": 218,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 245,
+        "expired": false,
+        "id": 245013798000,
+        "input_uptime": 218,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 250,
+        "expired": false,
+        "id": 250516177000,
+        "input_uptime": 247,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 283,
+        "expired": false,
+        "id": 283649562000,
+        "input_uptime": 281,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 305,
+        "expired": false,
+        "id": 305629493000,
+        "input_uptime": 281,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 313,
+        "expired": false,
+        "id": 313469106000,
+        "input_uptime": 311,
+        "mode": "normal",
+        "policy_match": true
+      }
+    ],
+    "tail": 313469106000,
+    "tasks": [
+      {
+        "end": [
+          35587013000,
+          0
+        ],
+        "enqueue": 35507850000,
+        "locks": [
+          [
+            28682227000,
+            28742717000,
+            0
+          ],
+          [
+            28752852000,
+            28819343000,
+            0
+          ]
+        ],
+        "pid": 146,
+        "source": "health",
+        "start": 28049493000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            28
+          ]
+        ]
+      },
+      {
+        "end": [
+          62607495000,
+          0
+        ],
+        "enqueue": 62584137000,
+        "locks": [
+          [
+            59371806000,
+            59377629000,
+            0
+          ],
+          [
+            59416767000,
+            59443014000,
+            0
+          ]
+        ],
+        "pid": 1030,
+        "source": "health",
+        "start": 59113464000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            59
+          ]
+        ]
+      },
+      {
+        "end": [
+          59896791000,
+          19200
+        ],
+        "enqueue": null,
+        "locks": [
+          [
+            59825379000,
+            59892507000,
+            19200
+          ]
+        ],
+        "pid": 1039,
+        "source": "health",
+        "start": 59328402000,
+        "trace": [
+          [
+            "sample",
+            "begin"
+          ],
+          [
+            "sample",
+            "lock8",
+            75
+          ]
+        ]
+      },
+      {
+        "end": [
+          61592322000,
+          19200
+        ],
+        "enqueue": null,
+        "locks": [
+          [
+            59813381000,
+            59879799000,
+            0
+          ],
+          [
+            61571717000,
+            61589793000,
+            19200
+          ]
+        ],
+        "pid": 1040,
+        "source": "events",
+        "start": 59321411000,
+        "trace": []
+      },
+      {
+        "end": [
+          91798984000,
+          0
+        ],
+        "enqueue": 91771729000,
+        "locks": [
+          [
+            89765522000,
+            89781437000,
+            0
+          ],
+          [
+            89786729000,
+            89800956000,
+            0
+          ]
+        ],
+        "pid": 1873,
+        "source": "health",
+        "start": 89573368000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            89
+          ]
+        ]
+      },
+      {
+        "end": [
+          126273442000,
+          0
+        ],
+        "enqueue": 126243028000,
+        "locks": [
+          [
+            119551638000,
+            119557901000,
+            0
+          ],
+          [
+            120671752000,
+            120708143000,
+            0
+          ]
+        ],
+        "pid": 2663,
+        "source": "events",
+        "start": 119342736000,
+        "trace": []
+      },
+      {
+        "end": [
+          124137608000,
+          19200
+        ],
+        "enqueue": null,
+        "locks": [
+          [
+            124072322000,
+            124108917000,
+            0
+          ],
+          [
+            124117304000,
+            124135137000,
+            19200
+          ]
+        ],
+        "pid": 2850,
+        "source": "health",
+        "start": 123780292000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "lock9",
+            75
+          ]
+        ]
+      },
+      {
+        "end": [
+          155133383000,
+          0
+        ],
+        "enqueue": 155101836000,
+        "locks": [
+          [
+            153671751000,
+            153677359000,
+            0
+          ],
+          [
+            153708374000,
+            153714246000,
+            0
+          ]
+        ],
+        "pid": 3673,
+        "source": "health",
+        "start": 153381172000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            153
+          ]
+        ]
+      },
+      {
+        "end": [
+          186687730000,
+          0
+        ],
+        "enqueue": 186659193000,
+        "locks": [
+          [
+            179563279000,
+            179589353000,
+            0
+          ],
+          [
+            180426367000,
+            180441979000,
+            0
+          ]
+        ],
+        "pid": 4317,
+        "source": "events",
+        "start": 179357945000,
+        "trace": []
+      },
+      {
+        "end": [
+          183594637000,
+          19200
+        ],
+        "enqueue": null,
+        "locks": [
+          [
+            183541860000,
+            183559141000,
+            0
+          ],
+          [
+            183564502000,
+            183592316000,
+            19200
+          ]
+        ],
+        "pid": 4452,
+        "source": "health",
+        "start": 183207637000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "lock9",
+            75
+          ]
+        ]
+      },
+      {
+        "end": [
+          221088085000,
+          0
+        ],
+        "enqueue": 221057952000,
+        "locks": [
+          [
+            218076404000,
+            218104441000,
+            0
+          ],
+          [
+            218113414000,
+            218149416000,
+            0
+          ]
+        ],
+        "pid": 5285,
+        "source": "health",
+        "start": 217757513000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            218
+          ]
+        ]
+      },
+      {
+        "end": [
+          245042855000,
+          0
+        ],
+        "enqueue": 245007486000,
+        "locks": [
+          [
+            239476850000,
+            239482556000,
+            0
+          ],
+          [
+            240031978000,
+            240037897000,
+            0
+          ]
+        ],
+        "pid": 5917,
+        "source": "events",
+        "start": 239375506000,
+        "trace": []
+      },
+      {
+        "end": [
+          250542262000,
+          0
+        ],
+        "enqueue": 250509743000,
+        "locks": [
+          [
+            247501753000,
+            247507889000,
+            0
+          ],
+          [
+            247522120000,
+            247538319000,
+            0
+          ]
+        ],
+        "pid": 6213,
+        "source": "health",
+        "start": 247320395000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            247
+          ]
+        ]
+      },
+      {
+        "end": [
+          283676900000,
+          0
+        ],
+        "enqueue": 283643201000,
+        "locks": [
+          [
+            281593016000,
+            281608812000,
+            0
+          ],
+          [
+            281613908000,
+            281630142000,
+            0
+          ]
+        ],
+        "pid": 7140,
+        "source": "health",
+        "start": 281403606000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            281
+          ]
+        ]
+      },
+      {
+        "end": [
+          305658185000,
+          0
+        ],
+        "enqueue": 305623201000,
+        "locks": [
+          [
+            299627635000,
+            299633744000,
+            0
+          ],
+          [
+            300031997000,
+            300037711000,
+            0
+          ]
+        ],
+        "pid": 7650,
+        "source": "events",
+        "start": 299411133000,
+        "trace": []
+      },
+      {
+        "end": [
+          313539412000,
+          0
+        ],
+        "enqueue": 313443236000,
+        "locks": [
+          [
+            311577667000,
+            311593381000,
+            0
+          ],
+          [
+            311601675000,
+            311607720000,
+            0
+          ]
+        ],
+        "pid": 8090,
+        "source": "health",
+        "start": 311384889000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            311
+          ]
+        ]
+      },
+      {
+        "end": null,
+        "enqueue": null,
+        "locks": [
+          [
+            341468509000,
+            341474338000,
+            0
+          ],
+          [
+            341491574000,
+            341497707000,
+            0
+          ]
+        ],
+        "pid": 8872,
+        "source": "health",
+        "start": 341254219000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ]
+        ]
+      }
+    ],
+    "trace_end": 343152384000
+  },
+  "near-ref": {
+    "bounds": [
+      32718837000,
+      332718671000
+    ],
+    "pins": [
+      "0ba4cf8e87a941abcfe1b3e3374485f9e2e2ec17ff0e22a07cc93182c96dc4ba",
+      "614a20c75db3b8690c72e5467f16bf1a5bfe77a35acee7b6fefa6438f6429c7c"
+    ],
+    "receipts": [
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 25,
+        "expired": false,
+        "id": 25644423000,
+        "input_uptime": 18,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 52,
+        "expired": false,
+        "id": 52499221000,
+        "input_uptime": 49,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 84,
+        "expired": false,
+        "id": 84945766000,
+        "input_uptime": 82,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 116,
+        "expired": false,
+        "id": 116597753000,
+        "input_uptime": 82,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 145,
+        "expired": false,
+        "id": 145442158000,
+        "input_uptime": 143,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 173,
+        "expired": false,
+        "id": 173956119000,
+        "input_uptime": 143,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 179,
+        "expired": false,
+        "id": 179703142000,
+        "input_uptime": 176,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 208,
+        "expired": false,
+        "id": 208438390000,
+        "input_uptime": 206,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 236,
+        "expired": false,
+        "id": 236066642000,
+        "input_uptime": 206,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 243,
+        "expired": false,
+        "id": 243862729000,
+        "input_uptime": 240,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 273,
+        "expired": false,
+        "id": 273877815000,
+        "input_uptime": 271,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 294,
+        "expired": false,
+        "id": 294816803000,
+        "input_uptime": 271,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 305,
+        "expired": false,
+        "id": 305569171000,
+        "input_uptime": 303,
+        "mode": "normal",
+        "policy_match": true
+      }
+    ],
+    "tail": 305569171000,
+    "tasks": [
+      {
+        "end": [
+          25716137000,
+          0
+        ],
+        "enqueue": 25627337000,
+        "locks": [
+          [
+            18402359000,
+            18459851000,
+            0
+          ],
+          [
+            18477671000,
+            18493294000,
+            0
+          ]
+        ],
+        "pid": 146,
+        "source": "health",
+        "start": 17776000000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            18
+          ]
+        ]
+      },
+      {
+        "end": [
+          52533486000,
+          0
+        ],
+        "enqueue": 52482468000,
+        "locks": [
+          [
+            49270451000,
+            49276613000,
+            0
+          ],
+          [
+            49291581000,
+            49297851000,
+            0
+          ]
+        ],
+        "pid": 1077,
+        "source": "health",
+        "start": 48966304000,
+        "trace": [
+          [
+            "sample",
+            "begin"
+          ],
+          [
+            "sample",
+            "admitted"
+          ],
+          [
+            "sample",
+            "submit",
+            49
+          ]
+        ]
+      },
+      {
+        "end": [
+          50691067000,
+          19200
+        ],
+        "enqueue": null,
+        "locks": [
+          [
+            49262176000,
+            49301086000,
+            0
+          ],
+          [
+            50662207000,
+            50689640000,
+            19200
+          ]
+        ],
+        "pid": 1078,
+        "source": "events",
+        "start": 48990508000,
+        "trace": []
+      },
+      {
+        "end": [
+          52293610000,
+          19200
+        ],
+        "enqueue": null,
+        "locks": [
+          [
+            52271742000,
+            52291202000,
+            19200
+          ]
+        ],
+        "pid": 1272,
+        "source": "health",
+        "start": 51965305000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "lock8",
+            75
+          ]
+        ]
+      },
+      {
+        "end": [
+          84963743000,
+          0
+        ],
+        "enqueue": 84939263000,
+        "locks": [
+          [
+            82796400000,
+            82812444000,
+            0
+          ],
+          [
+            82817623000,
+            82831920000,
+            0
+          ]
+        ],
+        "pid": 2018,
+        "source": "health",
+        "start": 82613239000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            82
+          ]
+        ]
+      },
+      {
+        "end": [
+          116647370000,
+          0
+        ],
+        "enqueue": 116591038000,
+        "locks": [
+          [
+            109291844000,
+            109325909000,
+            0
+          ],
+          [
+            110744814000,
+            110771026000,
+            0
+          ]
+        ],
+        "pid": 2772,
+        "source": "events",
+        "start": 109010755000,
+        "trace": []
+      },
+      {
+        "end": [
+          112938715000,
+          19200
+        ],
+        "enqueue": null,
+        "locks": [
+          [
+            112887756000,
+            112904033000,
+            0
+          ],
+          [
+            112917868000,
+            112926353000,
+            19200
+          ]
+        ],
+        "pid": 2967,
+        "source": "health",
+        "start": 112708520000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "lock9",
+            75
+          ]
+        ]
+      },
+      {
+        "end": [
+          145463082000,
+          0
+        ],
+        "enqueue": 145435431000,
+        "locks": [
+          [
+            143291957000,
+            143348327000,
+            0
+          ],
+          [
+            143355948000,
+            143399219000,
+            0
+          ]
+        ],
+        "pid": 3827,
+        "source": "health",
+        "start": 142917534000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            143
+          ]
+        ]
+      },
+      {
+        "end": [
+          174018404000,
+          0
+        ],
+        "enqueue": 173949822000,
+        "locks": [
+          [
+            169266272000,
+            169276988000,
+            0
+          ],
+          [
+            169675089000,
+            169681343000,
+            0
+          ]
+        ],
+        "pid": 4517,
+        "source": "events",
+        "start": 169017991000,
+        "trace": []
+      },
+      {
+        "end": [
+          179729435000,
+          0
+        ],
+        "enqueue": 179696327000,
+        "locks": [
+          [
+            176303854000,
+            176319871000,
+            0
+          ],
+          [
+            176325137000,
+            176340043000,
+            0
+          ]
+        ],
+        "pid": 4762,
+        "source": "health",
+        "start": 176123580000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            176
+          ]
+        ]
+      },
+      {
+        "end": [
+          208463404000,
+          0
+        ],
+        "enqueue": 208431593000,
+        "locks": [
+          [
+            206825507000,
+            206841526000,
+            0
+          ],
+          [
+            206847006000,
+            206860696000,
+            0
+          ]
+        ],
+        "pid": 5637,
+        "source": "health",
+        "start": 206635153000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            206
+          ]
+        ]
+      },
+      {
+        "end": [
+          236092736000,
+          0
+        ],
+        "enqueue": 236060349000,
+        "locks": [
+          [
+            229502278000,
+            229539793000,
+            0
+          ],
+          [
+            230337029000,
+            230342995000,
+            0
+          ]
+        ],
+        "pid": 6281,
+        "source": "events",
+        "start": 229080525000,
+        "trace": []
+      },
+      {
+        "end": [
+          243890343000,
+          0
+        ],
+        "enqueue": 243856100000,
+        "locks": [
+          [
+            240801645000,
+            240807648000,
+            0
+          ],
+          [
+            240831663000,
+            240837565000,
+            0
+          ]
+        ],
+        "pid": 6634,
+        "source": "health",
+        "start": 240538507000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            240
+          ]
+        ]
+      },
+      {
+        "end": [
+          273947469000,
+          0
+        ],
+        "enqueue": 273871328000,
+        "locks": [
+          [
+            271812164000,
+            271825363000,
+            0
+          ],
+          [
+            271830809000,
+            271836890000,
+            0
+          ]
+        ],
+        "pid": 7567,
+        "source": "health",
+        "start": 271614555000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            271
+          ]
+        ]
+      },
+      {
+        "end": [
+          294846515000,
+          0
+        ],
+        "enqueue": 294810500000,
+        "locks": [
+          [
+            289162376000,
+            289168292000,
+            0
+          ],
+          [
+            289571936000,
+            289578214000,
+            0
+          ]
+        ],
+        "pid": 8086,
+        "source": "events",
+        "start": 289061101000,
+        "trace": []
+      },
+      {
+        "end": [
+          305600357000,
+          0
+        ],
+        "enqueue": 305562442000,
+        "locks": [
+          [
+            303421775000,
+            303427944000,
+            0
+          ],
+          [
+            303434916000,
+            303450941000,
+            0
+          ]
+        ],
+        "pid": 8538,
+        "source": "health",
+        "start": 303240284000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            303
+          ]
+        ]
+      }
+    ],
+    "trace_end": 332738195000
+  },
+  "near-web": {
+    "bounds": [
+      33268833000,
+      333268693000
+    ],
+    "pins": [
+      "1dbc6237a859591a5dba31b50d3c94d23cadcb355eca793e97d628ade7f13df6",
+      "e3e105a298b2d4504afe7ef9ac5405ae31d1565a149d1fee6a2fb42b6e5c6f7c"
+    ],
+    "receipts": [
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 26,
+        "expired": false,
+        "id": 26233410000,
+        "input_uptime": 19,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 52,
+        "expired": false,
+        "id": 52567225000,
+        "input_uptime": 49,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 54,
+        "expired": false,
+        "id": 54953240000,
+        "input_uptime": 53,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 85,
+        "expired": false,
+        "id": 85299569000,
+        "input_uptime": 83,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 117,
+        "expired": false,
+        "id": 117064172000,
+        "input_uptime": 83,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 148,
+        "expired": false,
+        "id": 148348507000,
+        "input_uptime": 146,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 174,
+        "expired": false,
+        "id": 174857070000,
+        "input_uptime": 146,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 182,
+        "expired": false,
+        "id": 182745150000,
+        "input_uptime": 180,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 216,
+        "expired": false,
+        "id": 216825571000,
+        "input_uptime": 214,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 235,
+        "expired": false,
+        "id": 234961920000,
+        "input_uptime": 214,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 251,
+        "expired": false,
+        "id": 251457531000,
+        "input_uptime": 248,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 280,
+        "expired": false,
+        "id": 280686368000,
+        "input_uptime": 278,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 295,
+        "expired": false,
+        "id": 295641480000,
+        "input_uptime": 278,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 311,
+        "expired": false,
+        "id": 311930371000,
+        "input_uptime": 309,
+        "mode": "normal",
+        "policy_match": true
+      }
+    ],
+    "tail": 311930371000,
+    "tasks": [
+      {
+        "end": [
+          26287514000,
+          0
+        ],
+        "enqueue": 26206224000,
+        "locks": [
+          [
+            18902667000,
+            18978894000,
+            0
+          ],
+          [
+            19011978000,
+            19052681000,
+            0
+          ]
+        ],
+        "pid": 146,
+        "source": "health",
+        "start": 18322185000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            19
+          ]
+        ]
+      },
+      {
+        "end": [
+          52583892000,
+          0
+        ],
+        "enqueue": 52556442000,
+        "locks": [
+          [
+            49830933000,
+            49837253000,
+            0
+          ],
+          [
+            49853376000,
+            49889719000,
+            0
+          ]
+        ],
+        "pid": 1011,
+        "source": "health",
+        "start": 49522232000,
+        "trace": [
+          [
+            "sample",
+            "begin"
+          ],
+          [
+            "sample",
+            "admitted"
+          ],
+          [
+            "sample",
+            "submit",
+            49
+          ]
+        ]
+      },
+      {
+        "end": [
+          51269513000,
+          19200
+        ],
+        "enqueue": null,
+        "locks": [
+          [
+            49801338000,
+            49807272000,
+            0
+          ],
+          [
+            51235997000,
+            51263793000,
+            19200
+          ]
+        ],
+        "pid": 1012,
+        "source": "events",
+        "start": 49540097000,
+        "trace": []
+      },
+      {
+        "end": [
+          54971405000,
+          0
+        ],
+        "enqueue": 54946864000,
+        "locks": [
+          [
+            53004529000,
+            53021052000,
+            0
+          ],
+          [
+            53026701000,
+            53041407000,
+            0
+          ]
+        ],
+        "pid": 1215,
+        "source": "health",
+        "start": 52814538000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            53
+          ]
+        ]
+      },
+      {
+        "end": [
+          85319022000,
+          0
+        ],
+        "enqueue": 85293171000,
+        "locks": [
+          [
+            83162896000,
+            83181295000,
+            0
+          ],
+          [
+            83192132000,
+            83221347000,
+            0
+          ]
+        ],
+        "pid": 1958,
+        "source": "health",
+        "start": 82976201000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            83
+          ]
+        ]
+      },
+      {
+        "end": [
+          117084803000,
+          0
+        ],
+        "enqueue": 117057622000,
+        "locks": [
+          [
+            110015196000,
+            110043279000,
+            0
+          ],
+          [
+            111213985000,
+            111227160000,
+            0
+          ]
+        ],
+        "pid": 2689,
+        "source": "events",
+        "start": 109575997000,
+        "trace": []
+      },
+      {
+        "end": [
+          113961566000,
+          19200
+        ],
+        "enqueue": null,
+        "locks": [
+          [
+            113912240000,
+            113928714000,
+            0
+          ],
+          [
+            113934606000,
+            113959207000,
+            19200
+          ]
+        ],
+        "pid": 2887,
+        "source": "health",
+        "start": 113719038000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "lock9",
+            75
+          ]
+        ]
+      },
+      {
+        "end": [
+          148370695000,
+          0
+        ],
+        "enqueue": 148341906000,
+        "locks": [
+          [
+            146422794000,
+            146450762000,
+            0
+          ],
+          [
+            146457968000,
+            146473867000,
+            0
+          ]
+        ],
+        "pid": 3692,
+        "source": "health",
+        "start": 146148664000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            146
+          ]
+        ]
+      },
+      {
+        "end": [
+          174968169000,
+          0
+        ],
+        "enqueue": 174813326000,
+        "locks": [
+          [
+            169661310000,
+            169667240000,
+            0
+          ],
+          [
+            170063384000,
+            170069221000,
+            0
+          ]
+        ],
+        "pid": 4292,
+        "source": "events",
+        "start": 169561073000,
+        "trace": []
+      },
+      {
+        "end": [
+          182774388000,
+          0
+        ],
+        "enqueue": 182738405000,
+        "locks": [
+          [
+            180820621000,
+            180826594000,
+            0
+          ],
+          [
+            180842245000,
+            180878594000,
+            0
+          ]
+        ],
+        "pid": 4619,
+        "source": "health",
+        "start": 180506454000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            180
+          ]
+        ]
+      },
+      {
+        "end": [
+          216851885000,
+          0
+        ],
+        "enqueue": 216819252000,
+        "locks": [
+          [
+            214928638000,
+            214934568000,
+            0
+          ],
+          [
+            214951986000,
+            214978183000,
+            0
+          ]
+        ],
+        "pid": 5423,
+        "source": "health",
+        "start": 214604890000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            214
+          ]
+        ]
+      },
+      {
+        "end": [
+          235024768000,
+          0
+        ],
+        "enqueue": 234945179000,
+        "locks": [
+          [
+            229754978000,
+            229761131000,
+            0
+          ],
+          [
+            230159837000,
+            230165463000,
+            0
+          ]
+        ],
+        "pid": 5866,
+        "source": "events",
+        "start": 229609412000,
+        "trace": []
+      },
+      {
+        "end": [
+          251486181000,
+          0
+        ],
+        "enqueue": 251451014000,
+        "locks": [
+          [
+            248395563000,
+            248409444000,
+            0
+          ],
+          [
+            248414704000,
+            248430787000,
+            0
+          ]
+        ],
+        "pid": 6379,
+        "source": "health",
+        "start": 248201943000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            248
+          ]
+        ]
+      },
+      {
+        "end": [
+          280720528000,
+          0
+        ],
+        "enqueue": 280679974000,
+        "locks": [
+          [
+            278556007000,
+            278562197000,
+            0
+          ],
+          [
+            278579481000,
+            278585454000,
+            0
+          ]
+        ],
+        "pid": 7240,
+        "source": "health",
+        "start": 278352731000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            278
+          ]
+        ]
+      },
+      {
+        "end": [
+          295672792000,
+          0
+        ],
+        "enqueue": 295635124000,
+        "locks": [
+          [
+            289713090000,
+            289719143000,
+            0
+          ],
+          [
+            290125246000,
+            290130995000,
+            0
+          ]
+        ],
+        "pid": 7561,
+        "source": "events",
+        "start": 289611288000,
+        "trace": []
+      },
+      {
+        "end": [
+          311963004000,
+          0
+        ],
+        "enqueue": 311923994000,
+        "locks": [
+          [
+            309753504000,
+            309796886000,
+            0
+          ],
+          [
+            309811829000,
+            309848348000,
+            0
+          ]
+        ],
+        "pid": 8161,
+        "source": "health",
+        "start": 309342535000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            309
+          ]
+        ]
+      }
+    ],
+    "trace_end": 333328857000
+  },
+  "offset-both": {
+    "bounds": [
+      33227135000,
+      333230118000
+    ],
+    "pins": [
+      "ecc186c013328dd18b01a9b13663c499369146247617eb733351d18a3a81c764",
+      "83502c837eff2427a0fe833c36cd43038bc2dd5e9352f1375befebaebc70c098"
+    ],
+    "receipts": [
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 25,
+        "expired": false,
+        "id": 25919460000,
+        "input_uptime": 19,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 35,
+        "expired": false,
+        "id": 35457290000,
+        "input_uptime": 32,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 51,
+        "expired": false,
+        "id": 51931069000,
+        "input_uptime": 49,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 80,
+        "expired": false,
+        "id": 80855074000,
+        "input_uptime": 79,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 99,
+        "expired": false,
+        "id": 99349428000,
+        "input_uptime": 79,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 111,
+        "expired": false,
+        "id": 111028450000,
+        "input_uptime": 109,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 145,
+        "expired": false,
+        "id": 145805897000,
+        "input_uptime": 143,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 159,
+        "expired": false,
+        "id": 159564245000,
+        "input_uptime": 143,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 176,
+        "expired": false,
+        "id": 176475762000,
+        "input_uptime": 174,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 210,
+        "expired": false,
+        "id": 210531355000,
+        "input_uptime": 208,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 218,
+        "expired": false,
+        "id": 218277925000,
+        "input_uptime": 208,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 242,
+        "expired": false,
+        "id": 242805777000,
+        "input_uptime": 238,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 276,
+        "expired": false,
+        "id": 276625147000,
+        "input_uptime": 273,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 304,
+        "expired": false,
+        "id": 304745715000,
+        "input_uptime": 303,
+        "mode": "normal",
+        "policy_match": true
+      }
+    ],
+    "tail": 304745715000,
+    "tasks": [
+      {
+        "end": [
+          25961421000,
+          0
+        ],
+        "enqueue": 25881542000,
+        "locks": [
+          [
+            18970021000,
+            18976081000,
+            0
+          ],
+          [
+            19027854000,
+            19043586000,
+            0
+          ]
+        ],
+        "pid": 146,
+        "source": "health",
+        "start": 18289974000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            19
+          ]
+        ]
+      },
+      {
+        "end": [
+          35474198000,
+          0
+        ],
+        "enqueue": 35450942000,
+        "locks": [
+          [
+            32795761000,
+            32832001000,
+            0
+          ],
+          [
+            32849399000,
+            32855780000,
+            0
+          ]
+        ],
+        "pid": 639,
+        "source": "health",
+        "start": 32472462000,
+        "trace": [
+          [
+            "sample",
+            "begin"
+          ],
+          [
+            "sample",
+            "admitted"
+          ],
+          [
+            "sample",
+            "submit",
+            32
+          ]
+        ]
+      },
+      {
+        "end": [
+          34189576000,
+          19200
+        ],
+        "enqueue": null,
+        "locks": [
+          [
+            32761670000,
+            32767694000,
+            0
+          ],
+          [
+            34141765000,
+            34179554000,
+            19200
+          ]
+        ],
+        "pid": 640,
+        "source": "events",
+        "start": 32489916000,
+        "trace": []
+      },
+      {
+        "end": [
+          51949196000,
+          0
+        ],
+        "enqueue": 51924701000,
+        "locks": [
+          [
+            49961543000,
+            49967354000,
+            0
+          ],
+          [
+            49981563000,
+            49987358000,
+            0
+          ]
+        ],
+        "pid": 1106,
+        "source": "health",
+        "start": 49778952000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            49
+          ]
+        ]
+      },
+      {
+        "end": [
+          80874284000,
+          0
+        ],
+        "enqueue": 80848392000,
+        "locks": [
+          [
+            79441550000,
+            79447520000,
+            0
+          ],
+          [
+            79452859000,
+            79469163000,
+            0
+          ]
+        ],
+        "pid": 1855,
+        "source": "health",
+        "start": 79248416000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            79
+          ]
+        ]
+      },
+      {
+        "end": [
+          99370033000,
+          0
+        ],
+        "enqueue": 99342984000,
+        "locks": [
+          [
+            92702201000,
+            92719681000,
+            0
+          ],
+          [
+            93456845000,
+            93473028000,
+            0
+          ]
+        ],
+        "pid": 2249,
+        "source": "events",
+        "start": 92492162000,
+        "trace": []
+      },
+      {
+        "end": [
+          111057740000,
+          0
+        ],
+        "enqueue": 111011875000,
+        "locks": [
+          [
+            109306062000,
+            109322268000,
+            0
+          ],
+          [
+            109327349000,
+            109341706000,
+            0
+          ]
+        ],
+        "pid": 2834,
+        "source": "health",
+        "start": 109129280000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            109
+          ]
+        ]
+      },
+      {
+        "end": [
+          145829457000,
+          0
+        ],
+        "enqueue": 145799243000,
+        "locks": [
+          [
+            143817405000,
+            143840515000,
+            0
+          ],
+          [
+            143846339000,
+            143855810000,
+            0
+          ]
+        ],
+        "pid": 3616,
+        "source": "health",
+        "start": 143624802000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            143
+          ]
+        ]
+      },
+      {
+        "end": [
+          159601017000,
+          0
+        ],
+        "enqueue": 159546599000,
+        "locks": [
+          [
+            152642968000,
+            152658934000,
+            0
+          ],
+          [
+            153601531000,
+            153607360000,
+            0
+          ]
+        ],
+        "pid": 3858,
+        "source": "events",
+        "start": 152501292000,
+        "trace": []
+      },
+      {
+        "end": [
+          176501815000,
+          0
+        ],
+        "enqueue": 176469246000,
+        "locks": [
+          [
+            174505942000,
+            174522102000,
+            0
+          ],
+          [
+            174527266000,
+            174542729000,
+            0
+          ]
+        ],
+        "pid": 4492,
+        "source": "health",
+        "start": 174314704000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            174
+          ]
+        ]
+      },
+      {
+        "end": [
+          210559023000,
+          0
+        ],
+        "enqueue": 210524574000,
+        "locks": [
+          [
+            208802492000,
+            208824198000,
+            0
+          ],
+          [
+            208841598000,
+            208847525000,
+            0
+          ]
+        ],
+        "pid": 5293,
+        "source": "health",
+        "start": 208501755000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            208
+          ]
+        ]
+      },
+      {
+        "end": [
+          218306812000,
+          0
+        ],
+        "enqueue": 218271631000,
+        "locks": [
+          [
+            212620924000,
+            212626853000,
+            0
+          ],
+          [
+            213024592000,
+            213030555000,
+            0
+          ]
+        ],
+        "pid": 5473,
+        "source": "events",
+        "start": 212521382000,
+        "trace": []
+      },
+      {
+        "end": [
+          242835914000,
+          0
+        ],
+        "enqueue": 242799249000,
+        "locks": [
+          [
+            238503161000,
+            238559683000,
+            0
+          ],
+          [
+            238576364000,
+            238616485000,
+            0
+          ]
+        ],
+        "pid": 6103,
+        "source": "health",
+        "start": 238189046000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            238
+          ]
+        ]
+      },
+      {
+        "end": [
+          274620163000,
+          19200
+        ],
+        "enqueue": null,
+        "locks": [
+          [
+            272701830000,
+            272707835000,
+            0
+          ],
+          [
+            274571599000,
+            274609699000,
+            19200
+          ]
+        ],
+        "pid": 6934,
+        "source": "events",
+        "start": 272551347000,
+        "trace": []
+      },
+      {
+        "end": [
+          276656267000,
+          0
+        ],
+        "enqueue": 276618622000,
+        "locks": [
+          [
+            273580881000,
+            273587312000,
+            0
+          ],
+          [
+            273632499000,
+            273668915000,
+            0
+          ]
+        ],
+        "pid": 6963,
+        "source": "health",
+        "start": 273078403000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            273
+          ]
+        ]
+      },
+      {
+        "end": [
+          304778260000,
+          0
+        ],
+        "enqueue": 304739216000,
+        "locks": [
+          [
+            303122202000,
+            303168858000,
+            0
+          ],
+          [
+            303181525000,
+            303187797000,
+            0
+          ]
+        ],
+        "pid": 7693,
+        "source": "health",
+        "start": 302792286000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            303
+          ]
+        ]
+      },
+      {
+        "end": null,
+        "enqueue": null,
+        "locks": [
+          [
+            332952360000,
+            333028816000,
+            0
+          ],
+          [
+            333042350000,
+            333108903000,
+            0
+          ]
+        ],
+        "pid": 8416,
+        "source": "health",
+        "start": 332539203000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ]
+        ]
+      },
+      {
+        "end": [
+          333177813000,
+          19200
+        ],
+        "enqueue": null,
+        "locks": [
+          [
+            333146743000,
+            333175452000,
+            19200
+          ]
+        ],
+        "pid": 8418,
+        "source": "health",
+        "start": 332640118000,
+        "trace": [
+          [
+            "sample",
+            "begin"
+          ],
+          [
+            "sample",
+            "lock8",
+            75
+          ]
+        ]
+      },
+      {
+        "end": null,
+        "enqueue": null,
+        "locks": [
+          [
+            333124741000,
+            333165319000,
+            0
+          ]
+        ],
+        "pid": 8420,
+        "source": "events",
+        "start": 332637183000,
+        "trace": []
+      }
+    ],
+    "trace_end": 333348206000
+  },
+  "offset-fan": {
+    "bounds": [
+      34238071000,
+      334239005000
+    ],
+    "pins": [
+      "8c08345f814b985cca72c64556b552813aeacdf08180e9fda525c42b2ec2cb38",
+      "8545634ec4adb0b25a33bf0ab05d81abdca14dcd68fa741cb76a127cd752a5de"
+    ],
+    "receipts": [
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 26,
+        "expired": false,
+        "id": 26937268000,
+        "input_uptime": 19,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 36,
+        "expired": false,
+        "id": 36647683000,
+        "input_uptime": 33,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 53,
+        "expired": false,
+        "id": 53330334000,
+        "input_uptime": 51,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 87,
+        "expired": false,
+        "id": 87898467000,
+        "input_uptime": 85,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 100,
+        "expired": false,
+        "id": 100443716000,
+        "input_uptime": 85,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 116,
+        "expired": false,
+        "id": 116884254000,
+        "input_uptime": 115,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 147,
+        "expired": false,
+        "id": 147379310000,
+        "input_uptime": 145,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 160,
+        "expired": false,
+        "id": 160483387000,
+        "input_uptime": 145,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 178,
+        "expired": false,
+        "id": 178110988000,
+        "input_uptime": 175,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 212,
+        "expired": false,
+        "id": 212465534000,
+        "input_uptime": 209,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 219,
+        "expired": false,
+        "id": 219365142000,
+        "input_uptime": 209,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 242,
+        "expired": false,
+        "id": 242426914000,
+        "input_uptime": 239,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 270,
+        "expired": false,
+        "id": 270931100000,
+        "input_uptime": 269,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 281,
+        "expired": false,
+        "id": 281327586000,
+        "input_uptime": 269,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 301,
+        "expired": false,
+        "id": 301686329000,
+        "input_uptime": 300,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 332,
+        "expired": false,
+        "id": 332647590000,
+        "input_uptime": 329,
+        "mode": "normal",
+        "policy_match": true
+      }
+    ],
+    "tail": 332647590000,
+    "tasks": [
+      {
+        "end": [
+          27026423000,
+          0
+        ],
+        "enqueue": 26930381000,
+        "locks": [
+          [
+            19761668000,
+            19767426000,
+            0
+          ],
+          [
+            19800372000,
+            19805808000,
+            0
+          ]
+        ],
+        "pid": 146,
+        "source": "health",
+        "start": 19227541000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            19
+          ]
+        ]
+      },
+      {
+        "end": [
+          36664534000,
+          0
+        ],
+        "enqueue": 36641608000,
+        "locks": [
+          [
+            33761595000,
+            33768071000,
+            0
+          ],
+          [
+            33791610000,
+            33797712000,
+            0
+          ]
+        ],
+        "pid": 669,
+        "source": "health",
+        "start": 33472406000,
+        "trace": [
+          [
+            "sample",
+            "begin"
+          ],
+          [
+            "sample",
+            "admitted"
+          ],
+          [
+            "sample",
+            "submit",
+            33
+          ]
+        ]
+      },
+      {
+        "end": [
+          35101010000,
+          19200
+        ],
+        "enqueue": null,
+        "locks": [
+          [
+            33771182000,
+            33777507000,
+            0
+          ],
+          [
+            35071943000,
+            35099452000,
+            19200
+          ]
+        ],
+        "pid": 670,
+        "source": "events",
+        "start": 33480539000,
+        "trace": []
+      },
+      {
+        "end": [
+          53363329000,
+          0
+        ],
+        "enqueue": 53313730000,
+        "locks": [
+          [
+            51289585000,
+            51295556000,
+            0
+          ],
+          [
+            51301276000,
+            51307676000,
+            0
+          ]
+        ],
+        "pid": 1182,
+        "source": "health",
+        "start": 51089383000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            51
+          ]
+        ]
+      },
+      {
+        "end": [
+          87917844000,
+          0
+        ],
+        "enqueue": 87891889000,
+        "locks": [
+          [
+            85863298000,
+            85869733000,
+            0
+          ],
+          [
+            85875529000,
+            85891576000,
+            0
+          ]
+        ],
+        "pid": 2052,
+        "source": "health",
+        "start": 85653175000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            85
+          ]
+        ]
+      },
+      {
+        "end": [
+          100464484000,
+          0
+        ],
+        "enqueue": 100432373000,
+        "locks": [
+          [
+            93661614000,
+            93668023000,
+            0
+          ],
+          [
+            94476308000,
+            94492417000,
+            0
+          ]
+        ],
+        "pid": 2381,
+        "source": "events",
+        "start": 93482686000,
+        "trace": []
+      },
+      {
+        "end": [
+          116906598000,
+          0
+        ],
+        "enqueue": 116877900000,
+        "locks": [
+          [
+            115461659000,
+            115468026000,
+            0
+          ],
+          [
+            115481576000,
+            115487950000,
+            0
+          ]
+        ],
+        "pid": 3097,
+        "source": "health",
+        "start": 115264367000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            115
+          ]
+        ]
+      },
+      {
+        "end": [
+          147403236000,
+          0
+        ],
+        "enqueue": 147362888000,
+        "locks": [
+          [
+            145368559000,
+            145374489000,
+            0
+          ],
+          [
+            145381552000,
+            145387433000,
+            0
+          ]
+        ],
+        "pid": 3882,
+        "source": "health",
+        "start": 145174473000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            145
+          ]
+        ]
+      },
+      {
+        "end": [
+          160536897000,
+          0
+        ],
+        "enqueue": 160461865000,
+        "locks": [
+          [
+            153592123000,
+            153597883000,
+            0
+          ],
+          [
+            154003792000,
+            154010038000,
+            0
+          ]
+        ],
+        "pid": 4142,
+        "source": "events",
+        "start": 153491231000,
+        "trace": []
+      },
+      {
+        "end": [
+          178163949000,
+          0
+        ],
+        "enqueue": 178097727000,
+        "locks": [
+          [
+            175244442000,
+            175253898000,
+            0
+          ],
+          [
+            175261226000,
+            175267258000,
+            0
+          ]
+        ],
+        "pid": 4755,
+        "source": "health",
+        "start": 175043307000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            175
+          ]
+        ]
+      },
+      {
+        "end": [
+          212572987000,
+          0
+        ],
+        "enqueue": 212435796000,
+        "locks": [
+          [
+            209471686000,
+            209477576000,
+            0
+          ],
+          [
+            209484390000,
+            209500449000,
+            0
+          ]
+        ],
+        "pid": 5624,
+        "source": "health",
+        "start": 209242664000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            209
+          ]
+        ]
+      },
+      {
+        "end": [
+          219431510000,
+          0
+        ],
+        "enqueue": 219354055000,
+        "locks": [
+          [
+            213611269000,
+            213617032000,
+            0
+          ],
+          [
+            214021000000,
+            214026926000,
+            0
+          ]
+        ],
+        "pid": 5859,
+        "source": "events",
+        "start": 213511469000,
+        "trace": []
+      },
+      {
+        "end": [
+          242511974000,
+          0
+        ],
+        "enqueue": 242420156000,
+        "locks": [
+          [
+            239705143000,
+            239726436000,
+            0
+          ],
+          [
+            239745283000,
+            239777816000,
+            0
+          ]
+        ],
+        "pid": 6545,
+        "source": "health",
+        "start": 239387658000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            239
+          ]
+        ]
+      },
+      {
+        "end": [
+          270962522000,
+          0
+        ],
+        "enqueue": 270924267000,
+        "locks": [
+          [
+            269504111000,
+            269530249000,
+            0
+          ],
+          [
+            269536477000,
+            269542428000,
+            0
+          ]
+        ],
+        "pid": 7401,
+        "source": "health",
+        "start": 269178131000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            269
+          ]
+        ]
+      },
+      {
+        "end": [
+          281425680000,
+          0
+        ],
+        "enqueue": 281321060000,
+        "locks": [
+          [
+            273637358000,
+            273643268000,
+            0
+          ],
+          [
+            274043619000,
+            274049761000,
+            0
+          ]
+        ],
+        "pid": 7575,
+        "source": "events",
+        "start": 273531209000,
+        "trace": []
+      },
+      {
+        "end": [
+          301720083000,
+          0
+        ],
+        "enqueue": 301679870000,
+        "locks": [
+          [
+            300086870000,
+            300113344000,
+            0
+          ],
+          [
+            300127253000,
+            300160328000,
+            0
+          ]
+        ],
+        "pid": 8331,
+        "source": "health",
+        "start": 299777454000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            300
+          ]
+        ]
+      },
+      {
+        "end": [
+          332714695000,
+          0
+        ],
+        "enqueue": 332635662000,
+        "locks": [
+          [
+            329879523000,
+            329885978000,
+            0
+          ],
+          [
+            329897803000,
+            329924025000,
+            0
+          ]
+        ],
+        "pid": 9047,
+        "source": "health",
+        "start": 329406551000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            329
+          ]
+        ]
+      },
+      {
+        "end": null,
+        "enqueue": null,
+        "locks": [
+          [
+            333901994000,
+            333938173000,
+            0
+          ],
+          [
+            333945373000,
+            333971760000,
+            0
+          ]
+        ],
+        "pid": 9286,
+        "source": "health",
+        "start": 333573293000,
+        "trace": [
+          [
+            "sample",
+            "begin"
+          ],
+          [
+            "sample",
+            "admitted"
+          ]
+        ]
+      },
+      {
+        "end": null,
+        "enqueue": null,
+        "locks": [
+          [
+            333841567000,
+            333847393000,
+            0
+          ]
+        ],
+        "pid": 9287,
+        "source": "events",
+        "start": 333580000000,
+        "trace": []
+      }
+    ],
+    "trace_end": 334337932000
+  },
+  "offset-ref": {
+    "bounds": [
+      32821898000,
+      332820202000
+    ],
+    "pins": [
+      "96c2ad2a2a68ff34c4f8ecd1c0397005050bc89aa633fec448e55500c36ce3c9",
+      "0872a30b09205520442abc9a16b29f716e1d0538f10042c2e1a1f1e4a0c8ee93"
+    ],
+    "receipts": [
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 25,
+        "expired": false,
+        "id": 25597441000,
+        "input_uptime": 18,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 34,
+        "expired": false,
+        "id": 34938082000,
+        "input_uptime": 32,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 52,
+        "expired": false,
+        "id": 52384693000,
+        "input_uptime": 50,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 84,
+        "expired": false,
+        "id": 84545017000,
+        "input_uptime": 82,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 100,
+        "expired": false,
+        "id": 100048300000,
+        "input_uptime": 82,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 116,
+        "expired": false,
+        "id": 116602945000,
+        "input_uptime": 114,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 147,
+        "expired": false,
+        "id": 147745462000,
+        "input_uptime": 145,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 157,
+        "expired": false,
+        "id": 157374089000,
+        "input_uptime": 145,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 180,
+        "expired": false,
+        "id": 180568542000,
+        "input_uptime": 178,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 210,
+        "expired": false,
+        "id": 210088375000,
+        "input_uptime": 208,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 217,
+        "expired": false,
+        "id": 217449545000,
+        "input_uptime": 208,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 243,
+        "expired": false,
+        "id": 243410232000,
+        "input_uptime": 240,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 275,
+        "expired": false,
+        "id": 275214296000,
+        "input_uptime": 271,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 304,
+        "expired": false,
+        "id": 304876596000,
+        "input_uptime": 302,
+        "mode": "normal",
+        "policy_match": true
+      }
+    ],
+    "tail": 304876596000,
+    "tasks": [
+      {
+        "end": [
+          25720825000,
+          0
+        ],
+        "enqueue": 25590350000,
+        "locks": [
+          [
+            18339993000,
+            18346116000,
+            0
+          ],
+          [
+            18366073000,
+            18423384000,
+            0
+          ]
+        ],
+        "pid": 146,
+        "source": "health",
+        "start": 17734514000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            18
+          ]
+        ]
+      },
+      {
+        "end": [
+          34954767000,
+          0
+        ],
+        "enqueue": 34931839000,
+        "locks": [
+          [
+            32270069000,
+            32276055000,
+            0
+          ],
+          [
+            32291860000,
+            32297846000,
+            0
+          ]
+        ],
+        "pid": 695,
+        "source": "health",
+        "start": 32052044000,
+        "trace": [
+          [
+            "sample",
+            "begin"
+          ],
+          [
+            "sample",
+            "admitted"
+          ],
+          [
+            "sample",
+            "submit",
+            32
+          ]
+        ]
+      },
+      {
+        "end": [
+          33608944000,
+          19200
+        ],
+        "enqueue": null,
+        "locks": [
+          [
+            32417808000,
+            32450846000,
+            0
+          ],
+          [
+            33593737000,
+            33607359000,
+            19200
+          ]
+        ],
+        "pid": 696,
+        "source": "events",
+        "start": 32084507000,
+        "trace": []
+      },
+      {
+        "end": [
+          52402642000,
+          0
+        ],
+        "enqueue": 52377982000,
+        "locks": [
+          [
+            50780396000,
+            50786478000,
+            0
+          ],
+          [
+            50803226000,
+            50814901000,
+            0
+          ]
+        ],
+        "pid": 1272,
+        "source": "health",
+        "start": 50594532000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            50
+          ]
+        ]
+      },
+      {
+        "end": [
+          84564247000,
+          0
+        ],
+        "enqueue": 84538560000,
+        "locks": [
+          [
+            82380710000,
+            82387065000,
+            0
+          ],
+          [
+            82393644000,
+            82409683000,
+            0
+          ]
+        ],
+        "pid": 2111,
+        "source": "health",
+        "start": 82179753000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            82
+          ]
+        ]
+      },
+      {
+        "end": [
+          100069135000,
+          0
+        ],
+        "enqueue": 100041624000,
+        "locks": [
+          [
+            92459658000,
+            92466475000,
+            0
+          ],
+          [
+            93792296000,
+            93821448000,
+            0
+          ]
+        ],
+        "pid": 2478,
+        "source": "events",
+        "start": 92112568000,
+        "trace": []
+      },
+      {
+        "end": [
+          116638040000,
+          0
+        ],
+        "enqueue": 116586159000,
+        "locks": [
+          [
+            114699701000,
+            114705724000,
+            0
+          ],
+          [
+            114712695000,
+            114728651000,
+            0
+          ]
+        ],
+        "pid": 3247,
+        "source": "health",
+        "start": 114514941000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            114
+          ]
+        ]
+      },
+      {
+        "end": [
+          147769060000,
+          0
+        ],
+        "enqueue": 147738987000,
+        "locks": [
+          [
+            145794996000,
+            145820783000,
+            0
+          ],
+          [
+            145832204000,
+            145837873000,
+            0
+          ]
+        ],
+        "pid": 4094,
+        "source": "health",
+        "start": 145502938000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            145
+          ]
+        ]
+      },
+      {
+        "end": [
+          157515335000,
+          0
+        ],
+        "enqueue": 157366977000,
+        "locks": [
+          [
+            152271502000,
+            152277276000,
+            0
+          ],
+          [
+            152690077000,
+            152695834000,
+            0
+          ]
+        ],
+        "pid": 4360,
+        "source": "events",
+        "start": 152107490000,
+        "trace": []
+      },
+      {
+        "end": [
+          180594605000,
+          0
+        ],
+        "enqueue": 180561985000,
+        "locks": [
+          [
+            178381839000,
+            178387998000,
+            0
+          ],
+          [
+            178394731000,
+            178411058000,
+            0
+          ]
+        ],
+        "pid": 5085,
+        "source": "health",
+        "start": 178209601000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            178
+          ]
+        ]
+      },
+      {
+        "end": [
+          210115945000,
+          0
+        ],
+        "enqueue": 210081579000,
+        "locks": [
+          [
+            208509050000,
+            208514939000,
+            0
+          ],
+          [
+            208523277000,
+            208537512000,
+            0
+          ]
+        ],
+        "pid": 5960,
+        "source": "health",
+        "start": 208316038000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            208
+          ]
+        ]
+      },
+      {
+        "end": [
+          217478257000,
+          0
+        ],
+        "enqueue": 217443208000,
+        "locks": [
+          [
+            212222740000,
+            212228635000,
+            0
+          ],
+          [
+            212633357000,
+            212639501000,
+            0
+          ]
+        ],
+        "pid": 6134,
+        "source": "events",
+        "start": 212121890000,
+        "trace": []
+      },
+      {
+        "end": [
+          243440332000,
+          0
+        ],
+        "enqueue": 243403882000,
+        "locks": [
+          [
+            240302240000,
+            240318689000,
+            0
+          ],
+          [
+            240324436000,
+            240346206000,
+            0
+          ]
+        ],
+        "pid": 6956,
+        "source": "health",
+        "start": 240046126000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            240
+          ]
+        ]
+      },
+      {
+        "end": [
+          275275643000,
+          0
+        ],
+        "enqueue": 275197208000,
+        "locks": [
+          [
+            271241645000,
+            271247837000,
+            0
+          ],
+          [
+            271268658000,
+            271274489000,
+            0
+          ]
+        ],
+        "pid": 7820,
+        "source": "health",
+        "start": 271056999000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            271
+          ]
+        ]
+      },
+      {
+        "end": [
+          274442902000,
+          19200
+        ],
+        "enqueue": null,
+        "locks": [
+          [
+            272653374000,
+            272689953000,
+            0
+          ],
+          [
+            274404508000,
+            274432657000,
+            19200
+          ]
+        ],
+        "pid": 7896,
+        "source": "events",
+        "start": 272216460000,
+        "trace": []
+      },
+      {
+        "end": [
+          304909172000,
+          0
+        ],
+        "enqueue": 304870190000,
+        "locks": [
+          [
+            302674093000,
+            302690307000,
+            0
+          ],
+          [
+            302696322000,
+            302710922000,
+            0
+          ]
+        ],
+        "pid": 8691,
+        "source": "health",
+        "start": 302485531000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            302
+          ]
+        ]
+      },
+      {
+        "end": null,
+        "enqueue": null,
+        "locks": [
+          [
+            332501817000,
+            332507774000,
+            0
+          ],
+          [
+            332521988000,
+            332527949000,
+            0
+          ]
+        ],
+        "pid": 9519,
+        "source": "health",
+        "start": 332213658000,
+        "trace": [
+          [
+            "sample",
+            "begin"
+          ],
+          [
+            "sample",
+            "admitted"
+          ]
+        ]
+      },
+      {
+        "end": null,
+        "enqueue": null,
+        "locks": [
+          [
+            332513983000,
+            332547833000,
+            0
+          ]
+        ],
+        "pid": 9520,
+        "source": "events",
+        "start": 332220028000,
+        "trace": []
+      }
+    ],
+    "trace_end": 332979381000
+  },
+  "offset-web": {
+    "bounds": [
+      32808868000,
+      332807701000
+    ],
+    "pins": [
+      "26b6eb4ff293c965fe6ea1c36427721727e705777c48dea8e8493ed0ef211508",
+      "d25d3bbb6b123f954ddf77117935aa440d8c0a7db70e2ea8337589e3e817d2f1"
+    ],
+    "receipts": [
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 25,
+        "expired": false,
+        "id": 25587047000,
+        "input_uptime": 18,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 34,
+        "expired": false,
+        "id": 34892752000,
+        "input_uptime": 32,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 53,
+        "expired": false,
+        "id": 53455736000,
+        "input_uptime": 51,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 82,
+        "expired": false,
+        "id": 82952500000,
+        "input_uptime": 81,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 99,
+        "expired": false,
+        "id": 99555727000,
+        "input_uptime": 81,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 115,
+        "expired": false,
+        "id": 115783963000,
+        "input_uptime": 114,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 146,
+        "expired": false,
+        "id": 146853409000,
+        "input_uptime": 144,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 158,
+        "expired": false,
+        "id": 158056595000,
+        "input_uptime": 144,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 180,
+        "expired": false,
+        "id": 180282941000,
+        "input_uptime": 178,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 213,
+        "expired": false,
+        "id": 213527801000,
+        "input_uptime": 211,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 246,
+        "expired": false,
+        "id": 246772478000,
+        "input_uptime": 243,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 279,
+        "expired": false,
+        "id": 279270424000,
+        "input_uptime": 243,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 311,
+        "expired": false,
+        "id": 311838076000,
+        "input_uptime": 310,
+        "mode": "normal",
+        "policy_match": true
+      }
+    ],
+    "tail": 311838076000,
+    "tasks": [
+      {
+        "end": [
+          25624444000,
+          0
+        ],
+        "enqueue": 25561926000,
+        "locks": [
+          [
+            18360290000,
+            18366473000,
+            0
+          ],
+          [
+            18386744000,
+            18433203000,
+            0
+          ]
+        ],
+        "pid": 146,
+        "source": "health",
+        "start": 17770540000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            18
+          ]
+        ]
+      },
+      {
+        "end": [
+          34909374000,
+          0
+        ],
+        "enqueue": 34886408000,
+        "locks": [
+          [
+            32371876000,
+            32378025000,
+            0
+          ],
+          [
+            32392793000,
+            32412601000,
+            0
+          ]
+        ],
+        "pid": 666,
+        "source": "health",
+        "start": 32070448000,
+        "trace": [
+          [
+            "sample",
+            "begin"
+          ],
+          [
+            "sample",
+            "admitted"
+          ],
+          [
+            "sample",
+            "submit",
+            32
+          ]
+        ]
+      },
+      {
+        "end": [
+          33766698000,
+          19200
+        ],
+        "enqueue": null,
+        "locks": [
+          [
+            32381141000,
+            32387062000,
+            0
+          ],
+          [
+            33731861000,
+            33765068000,
+            19200
+          ]
+        ],
+        "pid": 667,
+        "source": "events",
+        "start": 32081427000,
+        "trace": []
+      },
+      {
+        "end": [
+          53473937000,
+          0
+        ],
+        "enqueue": 53449223000,
+        "locks": [
+          [
+            51316928000,
+            51339339000,
+            0
+          ],
+          [
+            51345071000,
+            51368404000,
+            0
+          ]
+        ],
+        "pid": 1200,
+        "source": "health",
+        "start": 51131329000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            51
+          ]
+        ]
+      },
+      {
+        "end": [
+          82991689000,
+          0
+        ],
+        "enqueue": 82935853000,
+        "locks": [
+          [
+            81243787000,
+            81260169000,
+            0
+          ],
+          [
+            81265937000,
+            81280595000,
+            0
+          ]
+        ],
+        "pid": 2003,
+        "source": "health",
+        "start": 81055574000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            81
+          ]
+        ]
+      },
+      {
+        "end": [
+          99576543000,
+          0
+        ],
+        "enqueue": 99549348000,
+        "locks": [
+          [
+            92522715000,
+            92550503000,
+            0
+          ],
+          [
+            93386191000,
+            93399888000,
+            0
+          ]
+        ],
+        "pid": 2377,
+        "source": "events",
+        "start": 92125732000,
+        "trace": []
+      },
+      {
+        "end": [
+          115806147000,
+          0
+        ],
+        "enqueue": 115777494000,
+        "locks": [
+          [
+            114170348000,
+            114176463000,
+            0
+          ],
+          [
+            114198204000,
+            114206645000,
+            0
+          ]
+        ],
+        "pid": 3077,
+        "source": "health",
+        "start": 113915313000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            114
+          ]
+        ]
+      },
+      {
+        "end": [
+          146876836000,
+          0
+        ],
+        "enqueue": 146846852000,
+        "locks": [
+          [
+            144958324000,
+            144964374000,
+            0
+          ],
+          [
+            144975674000,
+            144994476000,
+            0
+          ]
+        ],
+        "pid": 3858,
+        "source": "health",
+        "start": 144636719000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            144
+          ]
+        ]
+      },
+      {
+        "end": [
+          158116413000,
+          0
+        ],
+        "enqueue": 158049986000,
+        "locks": [
+          [
+            152263999000,
+            152269906000,
+            0
+          ],
+          [
+            152668934000,
+            152674863000,
+            0
+          ]
+        ],
+        "pid": 4112,
+        "source": "events",
+        "start": 152146782000,
+        "trace": []
+      },
+      {
+        "end": [
+          180309166000,
+          0
+        ],
+        "enqueue": 180272369000,
+        "locks": [
+          [
+            178441663000,
+            178447938000,
+            0
+          ],
+          [
+            178456506000,
+            178482747000,
+            0
+          ]
+        ],
+        "pid": 4796,
+        "source": "health",
+        "start": 178166998000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            178
+          ]
+        ]
+      },
+      {
+        "end": [
+          213555364000,
+          0
+        ],
+        "enqueue": 213521501000,
+        "locks": [
+          [
+            211052182000,
+            211079549000,
+            0
+          ],
+          [
+            211092182000,
+            211116916000,
+            0
+          ]
+        ],
+        "pid": 5599,
+        "source": "health",
+        "start": 210785412000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            211
+          ]
+        ]
+      },
+      {
+        "end": [
+          213221029000,
+          19200
+        ],
+        "enqueue": null,
+        "locks": [
+          [
+            212375855000,
+            212390506000,
+            0
+          ],
+          [
+            213201560000,
+            213219503000,
+            19200
+          ]
+        ],
+        "pid": 5689,
+        "source": "events",
+        "start": 212171716000,
+        "trace": []
+      },
+      {
+        "end": [
+          246861423000,
+          0
+        ],
+        "enqueue": 246745961000,
+        "locks": [
+          [
+            243757756000,
+            243785289000,
+            0
+          ],
+          [
+            243791815000,
+            243797776000,
+            0
+          ]
+        ],
+        "pid": 6436,
+        "source": "health",
+        "start": 243426578000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            243
+          ]
+        ]
+      },
+      {
+        "end": [
+          279300136000,
+          0
+        ],
+        "enqueue": 279264060000,
+        "locks": [
+          [
+            272431779000,
+            272437974000,
+            0
+          ],
+          [
+            273261068000,
+            273266964000,
+            0
+          ]
+        ],
+        "pid": 7195,
+        "source": "events",
+        "start": 272197655000,
+        "trace": []
+      },
+      {
+        "end": [
+          277439470000,
+          19200
+        ],
+        "enqueue": null,
+        "locks": [
+          [
+            277335801000,
+            277378948000,
+            0
+          ],
+          [
+            277390859000,
+            277437001000,
+            19200
+          ]
+        ],
+        "pid": 7346,
+        "source": "health",
+        "start": 276913083000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "lock9",
+            75
+          ]
+        ]
+      },
+      {
+        "end": [
+          311873732000,
+          0
+        ],
+        "enqueue": 311831541000,
+        "locks": [
+          [
+            310054833000,
+            310090994000,
+            0
+          ],
+          [
+            310096262000,
+            310122699000,
+            0
+          ]
+        ],
+        "pid": 8157,
+        "source": "health",
+        "start": 309746818000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            310
+          ]
+        ]
+      },
+      {
+        "end": null,
+        "enqueue": null,
+        "locks": [
+          [
+            332501819000,
+            332507854000,
+            0
+          ],
+          [
+            332521820000,
+            332527922000,
+            0
+          ]
+        ],
+        "pid": 8747,
+        "source": "health",
+        "start": 332223082000,
+        "trace": [
+          [
+            "sample",
+            "begin"
+          ],
+          [
+            "sample",
+            "admitted"
+          ]
+        ]
+      },
+      {
+        "end": null,
+        "enqueue": null,
+        "locks": [
+          [
+            332539727000,
+            332545619000,
+            0
+          ]
+        ],
+        "pid": 8748,
+        "source": "events",
+        "start": 332230584000,
+        "trace": []
+      }
+    ],
+    "trace_end": 332924851000
+  },
+  "standby-both": {
+    "bounds": [
+      33968837000,
+      333968681000
+    ],
+    "pins": [
+      "cfdc0e71326a55b171a9fb87ebcd8f60166bc9df4d384cfe151b315854940ae6",
+      "69bce0bf37209b5f8a3aeac5349de2fe6a07b8e1d805800778da4f74344a13b3"
+    ],
+    "receipts": [
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 23,
+        "expired": false,
+        "id": 23834048000,
+        "input_uptime": 19,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 51,
+        "expired": false,
+        "id": 51575442000,
+        "input_uptime": 48,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 81,
+        "expired": false,
+        "id": 81243977000,
+        "input_uptime": 80,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 114,
+        "expired": false,
+        "id": 114660449000,
+        "input_uptime": 80,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 141,
+        "expired": false,
+        "id": 141339645000,
+        "input_uptime": 139,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 174,
+        "expired": false,
+        "id": 174705472000,
+        "input_uptime": 139,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 201,
+        "expired": false,
+        "id": 201507134000,
+        "input_uptime": 199,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 233,
+        "expired": false,
+        "id": 233306009000,
+        "input_uptime": 199,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 265,
+        "expired": false,
+        "id": 265657421000,
+        "input_uptime": 264,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 294,
+        "expired": false,
+        "id": 294323687000,
+        "input_uptime": 264,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 325,
+        "expired": false,
+        "id": 325755824000,
+        "input_uptime": 324,
+        "mode": "normal",
+        "policy_match": true
+      }
+    ],
+    "tail": 325755824000,
+    "tasks": [
+      {
+        "end": [
+          23870258000,
+          0
+        ],
+        "enqueue": 23817162000,
+        "locks": [
+          [
+            19632499000,
+            19688544000,
+            0
+          ],
+          [
+            19711831000,
+            19717889000,
+            0
+          ]
+        ],
+        "pid": 146,
+        "source": "health",
+        "start": 19032947000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            19
+          ]
+        ]
+      },
+      {
+        "end": [
+          51592368000,
+          0
+        ],
+        "enqueue": 51568906000,
+        "locks": [
+          [
+            48476484000,
+            48505326000,
+            0
+          ],
+          [
+            48520655000,
+            48526770000,
+            0
+          ]
+        ],
+        "pid": 891,
+        "source": "health",
+        "start": 48182149000,
+        "trace": [
+          [
+            "sample",
+            "begin"
+          ],
+          [
+            "sample",
+            "admitted"
+          ],
+          [
+            "sample",
+            "submit",
+            48
+          ]
+        ]
+      },
+      {
+        "end": [
+          50492663000,
+          19200
+        ],
+        "enqueue": null,
+        "locks": [
+          [
+            48482300000,
+            48508225000,
+            0
+          ],
+          [
+            50422477000,
+            50488185000,
+            19200
+          ]
+        ],
+        "pid": 892,
+        "source": "events",
+        "start": 48200374000,
+        "trace": []
+      },
+      {
+        "end": [
+          50622809000,
+          19200
+        ],
+        "enqueue": null,
+        "locks": [
+          [
+            50572376000,
+            50620467000,
+            19200
+          ]
+        ],
+        "pid": 990,
+        "source": "health",
+        "start": 50032330000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "lock8",
+            75
+          ]
+        ]
+      },
+      {
+        "end": [
+          81262212000,
+          0
+        ],
+        "enqueue": 81237374000,
+        "locks": [
+          [
+            79982326000,
+            79988461000,
+            0
+          ],
+          [
+            79993453000,
+            79999381000,
+            0
+          ]
+        ],
+        "pid": 1703,
+        "source": "health",
+        "start": 79834618000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            80
+          ]
+        ]
+      },
+      {
+        "end": [
+          114683126000,
+          0
+        ],
+        "enqueue": 114653973000,
+        "locks": [
+          [
+            108421487000,
+            108427611000,
+            0
+          ],
+          [
+            109216282000,
+            109232458000,
+            0
+          ]
+        ],
+        "pid": 2402,
+        "source": "events",
+        "start": 108212565000,
+        "trace": []
+      },
+      {
+        "end": [
+          110439140000,
+          19200
+        ],
+        "enqueue": null,
+        "locks": [
+          [
+            110336001000,
+            110372814000,
+            0
+          ],
+          [
+            110382567000,
+            110430945000,
+            19200
+          ]
+        ],
+        "pid": 2510,
+        "source": "health",
+        "start": 109912944000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "lock9",
+            75
+          ]
+        ]
+      },
+      {
+        "end": [
+          141360557000,
+          0
+        ],
+        "enqueue": 141333100000,
+        "locks": [
+          [
+            139821821000,
+            139827985000,
+            0
+          ],
+          [
+            139841685000,
+            139847933000,
+            0
+          ]
+        ],
+        "pid": 3245,
+        "source": "health",
+        "start": 139484995000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            139
+          ]
+        ]
+      },
+      {
+        "end": [
+          174775169000,
+          0
+        ],
+        "enqueue": 174698838000,
+        "locks": [
+          [
+            168442181000,
+            168447928000,
+            0
+          ],
+          [
+            169236697000,
+            169247184000,
+            0
+          ]
+        ],
+        "pid": 3883,
+        "source": "events",
+        "start": 168247987000,
+        "trace": []
+      },
+      {
+        "end": [
+          169620419000,
+          19200
+        ],
+        "enqueue": null,
+        "locks": [
+          [
+            169553834000,
+            169580339000,
+            0
+          ],
+          [
+            169586194000,
+            169614915000,
+            19200
+          ]
+        ],
+        "pid": 3943,
+        "source": "health",
+        "start": 169256770000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "lock9",
+            75
+          ]
+        ]
+      },
+      {
+        "end": [
+          201530930000,
+          0
+        ],
+        "enqueue": 201497453000,
+        "locks": [
+          [
+            199635766000,
+            199641852000,
+            0
+          ],
+          [
+            199647316000,
+            199658034000,
+            0
+          ]
+        ],
+        "pid": 4667,
+        "source": "health",
+        "start": 199433416000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            199
+          ]
+        ]
+      },
+      {
+        "end": [
+          233330926000,
+          0
+        ],
+        "enqueue": 233299518000,
+        "locks": [
+          [
+            228361731000,
+            228367757000,
+            0
+          ],
+          [
+            228772187000,
+            228777836000,
+            0
+          ]
+        ],
+        "pid": 5377,
+        "source": "events",
+        "start": 228260920000,
+        "trace": []
+      },
+      {
+        "end": [
+          229636218000,
+          19200
+        ],
+        "enqueue": null,
+        "locks": [
+          [
+            229579335000,
+            229585323000,
+            0
+          ],
+          [
+            229601818000,
+            229633862000,
+            19200
+          ]
+        ],
+        "pid": 5442,
+        "source": "health",
+        "start": 229292508000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "lock9",
+            75
+          ]
+        ]
+      },
+      {
+        "end": [
+          265683518000,
+          0
+        ],
+        "enqueue": 265650918000,
+        "locks": [
+          [
+            264012382000,
+            264047220000,
+            0
+          ],
+          [
+            264055728000,
+            264072982000,
+            0
+          ]
+        ],
+        "pid": 6187,
+        "source": "health",
+        "start": 263728002000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            264
+          ]
+        ]
+      },
+      {
+        "end": [
+          294351005000,
+          0
+        ],
+        "enqueue": 294317328000,
+        "locks": [
+          [
+            288508408000,
+            288514587000,
+            0
+          ],
+          [
+            289003178000,
+            289009173000,
+            0
+          ]
+        ],
+        "pid": 6843,
+        "source": "events",
+        "start": 288301004000,
+        "trace": []
+      },
+      {
+        "end": [
+          293917507000,
+          19200
+        ],
+        "enqueue": null,
+        "locks": [
+          [
+            293835112000,
+            293867852000,
+            0
+          ],
+          [
+            293894042000,
+            293915168000,
+            19200
+          ]
+        ],
+        "pid": 7034,
+        "source": "health",
+        "start": 293580681000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "lock9",
+            75
+          ]
+        ]
+      },
+      {
+        "end": [
+          325784457000,
+          0
+        ],
+        "enqueue": 325749403000,
+        "locks": [
+          [
+            324045307000,
+            324075854000,
+            0
+          ],
+          [
+            324092054000,
+            324113321000,
+            0
+          ]
+        ],
+        "pid": 7683,
+        "source": "health",
+        "start": 323752356000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            324
+          ]
+        ]
+      }
+    ],
+    "trace_end": 334025050000
+  },
+  "standby-fan": {
+    "bounds": [
+      33178901000,
+      333178672000
+    ],
+    "pins": [
+      "5f4d36428e90721e2b3ae558536f54a414164e56e7e8d30f113d7f2f9f67fa8d",
+      "d48cd71524ffc5e1246c9f688f527c69a6fd3a0aba743cd70d5375e7aee2f19c"
+    ],
+    "receipts": [
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 23,
+        "expired": false,
+        "id": 23221355000,
+        "input_uptime": 19,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 50,
+        "expired": false,
+        "id": 50851853000,
+        "input_uptime": 47,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 81,
+        "expired": false,
+        "id": 81214389000,
+        "input_uptime": 79,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 114,
+        "expired": false,
+        "id": 114603356000,
+        "input_uptime": 79,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 142,
+        "expired": false,
+        "id": 142424245000,
+        "input_uptime": 139,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 172,
+        "expired": false,
+        "id": 172922088000,
+        "input_uptime": 139,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 177,
+        "expired": false,
+        "id": 177000385000,
+        "input_uptime": 174,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 205,
+        "expired": false,
+        "id": 205860624000,
+        "input_uptime": 204,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 232,
+        "expired": false,
+        "id": 232869388000,
+        "input_uptime": 204,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 235,
+        "expired": false,
+        "id": 235471852000,
+        "input_uptime": 233,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 265,
+        "expired": false,
+        "id": 265617299000,
+        "input_uptime": 263,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 294,
+        "expired": false,
+        "id": 294376019000,
+        "input_uptime": 263,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 325,
+        "expired": false,
+        "id": 325606144000,
+        "input_uptime": 323,
+        "mode": "normal",
+        "policy_match": true
+      }
+    ],
+    "tail": 325606144000,
+    "tasks": [
+      {
+        "end": [
+          23253078000,
+          0
+        ],
+        "enqueue": 23204938000,
+        "locks": [
+          [
+            18902868000,
+            18958777000,
+            0
+          ],
+          [
+            18981851000,
+            18987717000,
+            0
+          ]
+        ],
+        "pid": 146,
+        "source": "health",
+        "start": 18232605000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            19
+          ]
+        ]
+      },
+      {
+        "end": [
+          50868826000,
+          0
+        ],
+        "enqueue": 50845558000,
+        "locks": [
+          [
+            47755633000,
+            47782105000,
+            0
+          ],
+          [
+            47793846000,
+            47840415000,
+            0
+          ]
+        ],
+        "pid": 967,
+        "source": "health",
+        "start": 47442266000,
+        "trace": [
+          [
+            "sample",
+            "begin"
+          ],
+          [
+            "sample",
+            "admitted"
+          ],
+          [
+            "sample",
+            "submit",
+            47
+          ]
+        ]
+      },
+      {
+        "end": [
+          48915909000,
+          19200
+        ],
+        "enqueue": null,
+        "locks": [
+          [
+            47742183000,
+            47762561000,
+            0
+          ],
+          [
+            48897296000,
+            48914304000,
+            19200
+          ]
+        ],
+        "pid": 968,
+        "source": "events",
+        "start": 47460495000,
+        "trace": []
+      },
+      {
+        "end": [
+          49859140000,
+          19200
+        ],
+        "enqueue": null,
+        "locks": [
+          [
+            49806864000,
+            49835009000,
+            19200
+          ]
+        ],
+        "pid": 1080,
+        "source": "health",
+        "start": 49382335000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "lock8",
+            75
+          ]
+        ]
+      },
+      {
+        "end": [
+          81232391000,
+          0
+        ],
+        "enqueue": 81207904000,
+        "locks": [
+          [
+            79851653000,
+            79857632000,
+            0
+          ],
+          [
+            79868046000,
+            79883934000,
+            0
+          ]
+        ],
+        "pid": 1839,
+        "source": "health",
+        "start": 79508269000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            79
+          ]
+        ]
+      },
+      {
+        "end": [
+          114625850000,
+          0
+        ],
+        "enqueue": 114596975000,
+        "locks": [
+          [
+            107771803000,
+            107798317000,
+            0
+          ],
+          [
+            109223425000,
+            109280006000,
+            0
+          ]
+        ],
+        "pid": 2571,
+        "source": "events",
+        "start": 107490874000,
+        "trace": []
+      },
+      {
+        "end": [
+          110065991000,
+          19200
+        ],
+        "enqueue": null,
+        "locks": [
+          [
+            109970992000,
+            109977661000,
+            0
+          ],
+          [
+            109992616000,
+            110057740000,
+            19200
+          ]
+        ],
+        "pid": 2680,
+        "source": "health",
+        "start": 109406451000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "lock9",
+            75
+          ]
+        ]
+      },
+      {
+        "end": [
+          142465639000,
+          0
+        ],
+        "enqueue": 142407342000,
+        "locks": [
+          [
+            139356197000,
+            139370392000,
+            0
+          ],
+          [
+            139377536000,
+            139393599000,
+            0
+          ]
+        ],
+        "pid": 3453,
+        "source": "health",
+        "start": 139153672000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            139
+          ]
+        ]
+      },
+      {
+        "end": [
+          172944322000,
+          0
+        ],
+        "enqueue": 172916026000,
+        "locks": [
+          [
+            167572664000,
+            167578674000,
+            0
+          ],
+          [
+            168281927000,
+            168287995000,
+            0
+          ]
+        ],
+        "pid": 4183,
+        "source": "events",
+        "start": 167471147000,
+        "trace": []
+      },
+      {
+        "end": [
+          177024198000,
+          0
+        ],
+        "enqueue": 176993503000,
+        "locks": [
+          [
+            174121776000,
+            174127699000,
+            0
+          ],
+          [
+            174141684000,
+            174147671000,
+            0
+          ]
+        ],
+        "pid": 4399,
+        "source": "health",
+        "start": 173797588000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            174
+          ]
+        ]
+      },
+      {
+        "end": [
+          205885406000,
+          0
+        ],
+        "enqueue": 205854084000,
+        "locks": [
+          [
+            204021939000,
+            204045253000,
+            0
+          ],
+          [
+            204053492000,
+            204079896000,
+            0
+          ]
+        ],
+        "pid": 5167,
+        "source": "health",
+        "start": 203755311000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            204
+          ]
+        ]
+      },
+      {
+        "end": [
+          232895310000,
+          0
+        ],
+        "enqueue": 232862940000,
+        "locks": [
+          [
+            227594853000,
+            227600892000,
+            0
+          ],
+          [
+            227994214000,
+            228000184000,
+            0
+          ]
+        ],
+        "pid": 5838,
+        "source": "events",
+        "start": 227491229000,
+        "trace": []
+      },
+      {
+        "end": [
+          235502755000,
+          0
+        ],
+        "enqueue": 235465330000,
+        "locks": [
+          [
+            233577073000,
+            233592988000,
+            0
+          ],
+          [
+            233598157000,
+            233614533000,
+            0
+          ]
+        ],
+        "pid": 6083,
+        "source": "health",
+        "start": 233376141000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            233
+          ]
+        ]
+      },
+      {
+        "end": [
+          265646186000,
+          0
+        ],
+        "enqueue": 265610909000,
+        "locks": [
+          [
+            263677584000,
+            263683491000,
+            0
+          ],
+          [
+            263693543000,
+            263708066000,
+            0
+          ]
+        ],
+        "pid": 6866,
+        "source": "health",
+        "start": 263486711000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            263
+          ]
+        ]
+      },
+      {
+        "end": [
+          294472018000,
+          0
+        ],
+        "enqueue": 294355112000,
+        "locks": [
+          [
+            287610505000,
+            287616324000,
+            0
+          ],
+          [
+            288044692000,
+            288060599000,
+            0
+          ]
+        ],
+        "pid": 7478,
+        "source": "events",
+        "start": 287511344000,
+        "trace": []
+      },
+      {
+        "end": [
+          294000680000,
+          19200
+        ],
+        "enqueue": null,
+        "locks": [
+          [
+            293846020000,
+            293903431000,
+            0
+          ],
+          [
+            293939691000,
+            293998330000,
+            19200
+          ]
+        ],
+        "pid": 7758,
+        "source": "health",
+        "start": 293447983000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "lock9",
+            75
+          ]
+        ]
+      },
+      {
+        "end": [
+          325637601000,
+          0
+        ],
+        "enqueue": 325599878000,
+        "locks": [
+          [
+            323766216000,
+            323792212000,
+            0
+          ],
+          [
+            323801800000,
+            323808022000,
+            0
+          ]
+        ],
+        "pid": 8412,
+        "source": "health",
+        "start": 323488359000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            323
+          ]
+        ]
+      }
+    ],
+    "trace_end": 333198306000
+  },
+  "standby-ref": {
+    "bounds": [
+      36948835000,
+      336948672000
+    ],
+    "pins": [
+      "93f111e2dd7ac7d5d0964bf93e465db43480968857ea7c89f5c7f244be4845ae",
+      "bdce7ee39e279ab2666508c40ba7fff4a62212ed1b05114244f7896172d6ba12"
+    ],
+    "receipts": [
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 27,
+        "expired": false,
+        "id": 27137811000,
+        "input_uptime": 22,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 53,
+        "expired": false,
+        "id": 53944734000,
+        "input_uptime": 51,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 57,
+        "expired": false,
+        "id": 57650446000,
+        "input_uptime": 55,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 88,
+        "expired": false,
+        "id": 88602987000,
+        "input_uptime": 87,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 117,
+        "expired": false,
+        "id": 117876984000,
+        "input_uptime": 87,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 120,
+        "expired": false,
+        "id": 120651412000,
+        "input_uptime": 118,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 152,
+        "expired": false,
+        "id": 152105066000,
+        "input_uptime": 150,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 177,
+        "expired": false,
+        "id": 177548716000,
+        "input_uptime": 150,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 184,
+        "expired": false,
+        "id": 184271740000,
+        "input_uptime": 182,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 218,
+        "expired": false,
+        "id": 218014429000,
+        "input_uptime": 215,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 237,
+        "expired": false,
+        "id": 237185299000,
+        "input_uptime": 215,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 248,
+        "expired": false,
+        "id": 248898697000,
+        "input_uptime": 247,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 279,
+        "expired": false,
+        "id": 279657396000,
+        "input_uptime": 277,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 297,
+        "expired": false,
+        "id": 297258757000,
+        "input_uptime": 277,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 312,
+        "expired": false,
+        "id": 312228446000,
+        "input_uptime": 309,
+        "mode": "normal",
+        "policy_match": true
+      }
+    ],
+    "tail": 312228446000,
+    "tasks": [
+      {
+        "end": [
+          27163414000,
+          0
+        ],
+        "enqueue": 27123476000,
+        "locks": [
+          [
+            22562381000,
+            22611028000,
+            0
+          ],
+          [
+            22623627000,
+            22669184000,
+            0
+          ]
+        ],
+        "pid": 146,
+        "source": "health",
+        "start": 22023482000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            22
+          ]
+        ]
+      },
+      {
+        "end": [
+          53961431000,
+          0
+        ],
+        "enqueue": 53938225000,
+        "locks": [
+          [
+            51708351000,
+            51714692000,
+            0
+          ],
+          [
+            51732536000,
+            51789032000,
+            0
+          ]
+        ],
+        "pid": 1001,
+        "source": "health",
+        "start": 51223521000,
+        "trace": [
+          [
+            "sample",
+            "begin"
+          ],
+          [
+            "sample",
+            "admitted"
+          ],
+          [
+            "sample",
+            "submit",
+            51
+          ]
+        ]
+      },
+      {
+        "end": [
+          53037048000,
+          19200
+        ],
+        "enqueue": null,
+        "locks": [
+          [
+            51642072000,
+            51698340000,
+            0
+          ],
+          [
+            53021640000,
+            53035535000,
+            19200
+          ]
+        ],
+        "pid": 1003,
+        "source": "events",
+        "start": 51250407000,
+        "trace": []
+      },
+      {
+        "end": [
+          57698655000,
+          0
+        ],
+        "enqueue": 57627771000,
+        "locks": [
+          [
+            55792081000,
+            55798053000,
+            0
+          ],
+          [
+            55803713000,
+            55819699000,
+            0
+          ]
+        ],
+        "pid": 1228,
+        "source": "health",
+        "start": 55605049000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            55
+          ]
+        ]
+      },
+      {
+        "end": [
+          88622504000,
+          0
+        ],
+        "enqueue": 88596424000,
+        "locks": [
+          [
+            87085138000,
+            87111988000,
+            0
+          ],
+          [
+            87117283000,
+            87137621000,
+            0
+          ]
+        ],
+        "pid": 2079,
+        "source": "health",
+        "start": 86786731000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            87
+          ]
+        ]
+      },
+      {
+        "end": [
+          117897782000,
+          0
+        ],
+        "enqueue": 117870473000,
+        "locks": [
+          [
+            111612410000,
+            111649419000,
+            0
+          ],
+          [
+            112517172000,
+            112533268000,
+            0
+          ]
+        ],
+        "pid": 2795,
+        "source": "events",
+        "start": 111237940000,
+        "trace": []
+      },
+      {
+        "end": [
+          120704126000,
+          0
+        ],
+        "enqueue": 120634516000,
+        "locks": [
+          [
+            118671448000,
+            118677556000,
+            0
+          ],
+          [
+            118683168000,
+            118699111000,
+            0
+          ]
+        ],
+        "pid": 3147,
+        "source": "health",
+        "start": 118486549000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            118
+          ]
+        ]
+      },
+      {
+        "end": [
+          152128614000,
+          0
+        ],
+        "enqueue": 152098597000,
+        "locks": [
+          [
+            150203948000,
+            150210518000,
+            0
+          ],
+          [
+            150216188000,
+            150222088000,
+            0
+          ]
+        ],
+        "pid": 3984,
+        "source": "health",
+        "start": 150013675000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            150
+          ]
+        ]
+      },
+      {
+        "end": [
+          177593789000,
+          0
+        ],
+        "enqueue": 177531871000,
+        "locks": [
+          [
+            171364793000,
+            171370854000,
+            0
+          ],
+          [
+            171767980000,
+            171773893000,
+            0
+          ]
+        ],
+        "pid": 4589,
+        "source": "events",
+        "start": 171261193000,
+        "trace": []
+      },
+      {
+        "end": [
+          184297993000,
+          0
+        ],
+        "enqueue": 184265171000,
+        "locks": [
+          [
+            182496049000,
+            182512069000,
+            0
+          ],
+          [
+            182518198000,
+            182557735000,
+            0
+          ]
+        ],
+        "pid": 4931,
+        "source": "health",
+        "start": 182224523000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            182
+          ]
+        ]
+      },
+      {
+        "end": [
+          218041813000,
+          0
+        ],
+        "enqueue": 218007872000,
+        "locks": [
+          [
+            215883841000,
+            215899978000,
+            0
+          ],
+          [
+            215905766000,
+            215921033000,
+            0
+          ]
+        ],
+        "pid": 5788,
+        "source": "health",
+        "start": 215695603000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            215
+          ]
+        ]
+      },
+      {
+        "end": [
+          237257632000,
+          0
+        ],
+        "enqueue": 237178964000,
+        "locks": [
+          [
+            231496542000,
+            231518715000,
+            0
+          ],
+          [
+            232004537000,
+            232010381000,
+            0
+          ]
+        ],
+        "pid": 6290,
+        "source": "events",
+        "start": 231291797000,
+        "trace": []
+      },
+      {
+        "end": [
+          248962547000,
+          0
+        ],
+        "enqueue": 248861976000,
+        "locks": [
+          [
+            247003355000,
+            247019337000,
+            0
+          ],
+          [
+            247025361000,
+            247037960000,
+            0
+          ]
+        ],
+        "pid": 6805,
+        "source": "health",
+        "start": 246814734000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            247
+          ]
+        ]
+      },
+      {
+        "end": [
+          279692187000,
+          0
+        ],
+        "enqueue": 279651084000,
+        "locks": [
+          [
+            277900822000,
+            277907403000,
+            0
+          ],
+          [
+            277924337000,
+            277950581000,
+            0
+          ]
+        ],
+        "pid": 7658,
+        "source": "health",
+        "start": 277606968000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            277
+          ]
+        ]
+      },
+      {
+        "end": [
+          297294165000,
+          0
+        ],
+        "enqueue": 297252456000,
+        "locks": [
+          [
+            291402770000,
+            291408822000,
+            0
+          ],
+          [
+            292256887000,
+            292301897000,
+            0
+          ]
+        ],
+        "pid": 8022,
+        "source": "events",
+        "start": 291301310000,
+        "trace": []
+      },
+      {
+        "end": [
+          312262227000,
+          0
+        ],
+        "enqueue": 312221859000,
+        "locks": [
+          [
+            308965460000,
+            308977166000,
+            0
+          ],
+          [
+            308982497000,
+            309015127000,
+            0
+          ]
+        ],
+        "pid": 8573,
+        "source": "health",
+        "start": 308705321000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            309
+          ]
+        ]
+      }
+    ],
+    "trace_end": 336968212000
+  },
+  "standby-web": {
+    "bounds": [
+      32808859000,
+      332808690000
+    ],
+    "pins": [
+      "ca8d8abfa9f16dbedb61396baaa5cead0e413a9165c7aa9ce61ae21b72e54af8",
+      "c6d934e2fe11ce0ec0f316578fc03befae22329f46d3f502b8fbe98f848e489a"
+    ],
+    "receipts": [
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 22,
+        "expired": false,
+        "id": 22925625000,
+        "input_uptime": 18,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 49,
+        "expired": false,
+        "id": 49965654000,
+        "input_uptime": 47,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 53,
+        "expired": false,
+        "id": 53395525000,
+        "input_uptime": 51,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 84,
+        "expired": false,
+        "id": 84569138000,
+        "input_uptime": 82,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 114,
+        "expired": false,
+        "id": 114197566000,
+        "input_uptime": 82,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 145,
+        "expired": false,
+        "id": 145861999000,
+        "input_uptime": 144,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 172,
+        "expired": false,
+        "id": 172806752000,
+        "input_uptime": 144,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 176,
+        "expired": false,
+        "id": 176445833000,
+        "input_uptime": 174,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 207,
+        "expired": false,
+        "id": 207944088000,
+        "input_uptime": 205,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 232,
+        "expired": false,
+        "id": 232600722000,
+        "input_uptime": 205,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 237,
+        "expired": false,
+        "id": 237258631000,
+        "input_uptime": 235,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 267,
+        "expired": false,
+        "id": 267749140000,
+        "input_uptime": 266,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 293,
+        "expired": false,
+        "id": 293286213000,
+        "input_uptime": 266,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 299,
+        "expired": false,
+        "id": 299334729000,
+        "input_uptime": 297,
+        "mode": "normal",
+        "policy_match": true
+      },
+      {
+        "capacity_rc": 0,
+        "current": true,
+        "evaluated": 330,
+        "expired": false,
+        "id": 330686619000,
+        "input_uptime": 328,
+        "mode": "normal",
+        "policy_match": true
+      }
+    ],
+    "tail": 330686619000,
+    "tasks": [
+      {
+        "end": [
+          22950046000,
+          0
+        ],
+        "enqueue": 22918699000,
+        "locks": [
+          [
+            18432685000,
+            18488961000,
+            0
+          ],
+          [
+            18603923000,
+            18632797000,
+            0
+          ]
+        ],
+        "pid": 146,
+        "source": "health",
+        "start": 17843295000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            18
+          ]
+        ]
+      },
+      {
+        "end": [
+          49982349000,
+          0
+        ],
+        "enqueue": 49959169000,
+        "locks": [
+          [
+            47389750000,
+            47396082000,
+            0
+          ],
+          [
+            47416641000,
+            47442692000,
+            0
+          ]
+        ],
+        "pid": 955,
+        "source": "health",
+        "start": 47079576000,
+        "trace": [
+          [
+            "sample",
+            "begin"
+          ],
+          [
+            "sample",
+            "admitted"
+          ],
+          [
+            "sample",
+            "submit",
+            47
+          ]
+        ]
+      },
+      {
+        "end": [
+          48575265000,
+          19200
+        ],
+        "enqueue": null,
+        "locks": [
+          [
+            47361875000,
+            47367733000,
+            0
+          ],
+          [
+            48551221000,
+            48573741000,
+            19200
+          ]
+        ],
+        "pid": 956,
+        "source": "events",
+        "start": 47093296000,
+        "trace": []
+      },
+      {
+        "end": [
+          53413756000,
+          0
+        ],
+        "enqueue": 53389030000,
+        "locks": [
+          [
+            51462241000,
+            51491316000,
+            0
+          ],
+          [
+            51496971000,
+            51506833000,
+            0
+          ]
+        ],
+        "pid": 1156,
+        "source": "health",
+        "start": 51286017000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            51
+          ]
+        ]
+      },
+      {
+        "end": [
+          84588615000,
+          0
+        ],
+        "enqueue": 84562524000,
+        "locks": [
+          [
+            82539330000,
+            82545277000,
+            0
+          ],
+          [
+            82552331000,
+            82568172000,
+            0
+          ]
+        ],
+        "pid": 1944,
+        "source": "health",
+        "start": 82368722000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            82
+          ]
+        ]
+      },
+      {
+        "end": [
+          114248563000,
+          0
+        ],
+        "enqueue": 114190998000,
+        "locks": [
+          [
+            107271567000,
+            107277662000,
+            0
+          ],
+          [
+            108413439000,
+            108448673000,
+            0
+          ]
+        ],
+        "pid": 2646,
+        "source": "events",
+        "start": 107092397000,
+        "trace": []
+      },
+      {
+        "end": [
+          113880525000,
+          19200
+        ],
+        "enqueue": null,
+        "locks": [
+          [
+            113795882000,
+            113832138000,
+            0
+          ],
+          [
+            113846068000,
+            113871234000,
+            19200
+          ]
+        ],
+        "pid": 2946,
+        "source": "health",
+        "start": 113527086000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "lock9",
+            75
+          ]
+        ]
+      },
+      {
+        "end": [
+          145894187000,
+          0
+        ],
+        "enqueue": 145836412000,
+        "locks": [
+          [
+            144143124000,
+            144159119000,
+            0
+          ],
+          [
+            144164885000,
+            144180449000,
+            0
+          ]
+        ],
+        "pid": 3663,
+        "source": "health",
+        "start": 143955743000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            144
+          ]
+        ]
+      },
+      {
+        "end": [
+          172856361000,
+          0
+        ],
+        "enqueue": 172800182000,
+        "locks": [
+          [
+            167229761000,
+            167235850000,
+            0
+          ],
+          [
+            167633437000,
+            167639454000,
+            0
+          ]
+        ],
+        "pid": 4265,
+        "source": "events",
+        "start": 167114764000,
+        "trace": []
+      },
+      {
+        "end": [
+          176470885000,
+          0
+        ],
+        "enqueue": 176439293000,
+        "locks": [
+          [
+            174402376000,
+            174438846000,
+            0
+          ],
+          [
+            174463668000,
+            174489877000,
+            0
+          ]
+        ],
+        "pid": 4543,
+        "source": "health",
+        "start": 174214463000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            174
+          ]
+        ]
+      },
+      {
+        "end": [
+          207970391000,
+          0
+        ],
+        "enqueue": 207937472000,
+        "locks": [
+          [
+            205232292000,
+            205258904000,
+            0
+          ],
+          [
+            205272439000,
+            205298935000,
+            0
+          ]
+        ],
+        "pid": 5302,
+        "source": "health",
+        "start": 204932986000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            205
+          ]
+        ]
+      },
+      {
+        "end": [
+          232657768000,
+          0
+        ],
+        "enqueue": 232583526000,
+        "locks": [
+          [
+            227265207000,
+            227271074000,
+            0
+          ],
+          [
+            227696209000,
+            227702231000,
+            0
+          ]
+        ],
+        "pid": 5943,
+        "source": "events",
+        "start": 227139984000,
+        "trace": []
+      },
+      {
+        "end": [
+          237307377000,
+          0
+        ],
+        "enqueue": 237241918000,
+        "locks": [
+          [
+            235691943000,
+            235697920000,
+            0
+          ],
+          [
+            235713200000,
+            235726573000,
+            0
+          ]
+        ],
+        "pid": 6219,
+        "source": "health",
+        "start": 235505518000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            235
+          ]
+        ]
+      },
+      {
+        "end": [
+          267779149000,
+          0
+        ],
+        "enqueue": 267742505000,
+        "locks": [
+          [
+            266232094000,
+            266248185000,
+            0
+          ],
+          [
+            266253300000,
+            266279420000,
+            0
+          ]
+        ],
+        "pid": 7020,
+        "source": "health",
+        "start": 266045517000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            266
+          ]
+        ]
+      },
+      {
+        "end": [
+          293320715000,
+          0
+        ],
+        "enqueue": 293279755000,
+        "locks": [
+          [
+            287291115000,
+            287296915000,
+            0
+          ],
+          [
+            287694972000,
+            287701116000,
+            0
+          ]
+        ],
+        "pid": 7592,
+        "source": "events",
+        "start": 287161380000,
+        "trace": []
+      },
+      {
+        "end": [
+          299367441000,
+          0
+        ],
+        "enqueue": 299328444000,
+        "locks": [
+          [
+            297713811000,
+            297750114000,
+            0
+          ],
+          [
+            297761520000,
+            297767592000,
+            0
+          ]
+        ],
+        "pid": 7948,
+        "source": "health",
+        "start": 297376414000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            297
+          ]
+        ]
+      },
+      {
+        "end": [
+          330720815000,
+          0
+        ],
+        "enqueue": 330679866000,
+        "locks": [
+          [
+            328667416000,
+            328683668000,
+            0
+          ],
+          [
+            328694697000,
+            328701155000,
+            0
+          ]
+        ],
+        "pid": 8733,
+        "source": "health",
+        "start": 328489499000,
+        "trace": [
+          [
+            "thermal",
+            "begin"
+          ],
+          [
+            "thermal",
+            "admitted"
+          ],
+          [
+            "thermal",
+            "submit",
+            328
+          ]
+        ]
+      }
+    ],
+    "trace_end": 332868138000
+  }
+}

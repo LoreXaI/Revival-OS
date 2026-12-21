@@ -1,0 +1,27 @@
+{
+  "attachments": {
+    "integrated.json": "ccc40aa8a182cc2712708efd68a479333b178b5bfce26ffbc712348078cabf87",
+    "lifetimes-report.json": "9e876aec5003eb8f8a97004401a0596383dc8df0d39dd5d9c4b658496a5ff9bd",
+    "lifetimes.json": "69f99d4873a55a5c465b76eeb3b3c0737abc92da5524ec5c91dee7cf34583c8c",
+    "parity.json": "6266323a92047041cab11950375be1ca17468ae011f809936b5e3875a696ff69"
+  },
+  "reproduce": [
+    "From tools/sys-01 run python3 -B -m unittest discover",
+    "D=../../wiki/docs/testing/evidence/sys-01/operational-v1",
+    "python3 -B integrated_lifetimes.py --replay \"$D/lifetimes.json\" | cmp - \"$D/lifetimes-report.json\"",
+    "Full runs require archived inputs and QK-01; see README.md."
+  ],
+  "scope": "QK-01 synthetic 300 s with one boot per cell. Lifetime accounting starts at boot. No physical comparison or fit.",
+  "sources": {
+    "base": "004e57e60b6de6a611a2843628a53621b8085ebc",
+    "evaluator": "376b6dbf1a8ba46b817ad30000f367e89e655bf34fceda67cdfc3a998af4a39c",
+    "firmware": "ca0450c3db700fa10c1a6a503d785e74a82d44b489b92b984b385225eec4b325",
+    "guest_source": "9961af9402223266f074f99fde6bf04ec8777189705f03777ba84cfa1f93d95d",
+    "lifetime_audit": "885b10d42b33ec69ab501f9db1caad0969a15ce650965d715230a79adf08eb88",
+    "service_review": "99a28cee91e115cb76585d3501f85b84ef51c47a01dcedcb9baf155eed670f5d",
+    "sim": "3a179e423dfddf57c8049ea5749686b81e17cbe3",
+    "storage": "e08fad155df79cfed2047ac12942c120c614b9e2"
+  },
+  "topic": "sys-01",
+  "version": "operational-v1"
+}

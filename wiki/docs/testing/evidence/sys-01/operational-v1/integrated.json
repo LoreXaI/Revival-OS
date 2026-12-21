@@ -1,0 +1,1050 @@
+{
+  "arm_pins": {
+    "both": {
+      "fan": "207d210e38861faf69e24cfdee81b5180edba8486b14637a6bb00e07a4c89ebc",
+      "web": "9534d974cbd26ee150e39cc3550df76e296779013f6fc106dedc36982edd745f"
+    },
+    "fan": {
+      "fan": "207d210e38861faf69e24cfdee81b5180edba8486b14637a6bb00e07a4c89ebc",
+      "web": "1ecde8e9dfbdc6c0ce0f4e23953be857b441bcf644212c17fca77bc38b8c7d1c"
+    },
+    "ref": {
+      "fan": "2ea7ddaffb3e009c59841079dc0299ed10fdc46a39a0155f2aef849f6b5e0fde",
+      "web": "1ecde8e9dfbdc6c0ce0f4e23953be857b441bcf644212c17fca77bc38b8c7d1c"
+    },
+    "web": {
+      "fan": "2ea7ddaffb3e009c59841079dc0299ed10fdc46a39a0155f2aef849f6b5e0fde",
+      "web": "9534d974cbd26ee150e39cc3550df76e296779013f6fc106dedc36982edd745f"
+    }
+  },
+  "cases": {
+    "near-both": {
+      "bounds_ns": [
+        32819031000,
+        332818672000
+      ],
+      "console_trace_sha256": [
+        "e63ba43e4eb06d666f1ce739cb14ac762ce76b69f5bf95fd2ec621f43498216f",
+        "09507133edf078a136e51e95a00f51973735c244e6073942c77b9f39495c0469"
+      ],
+      "counts": {
+        "attempt_sample": 1,
+        "attempt_thermal": 10,
+        "fan_ok": 56,
+        "lock8_busy_sample": 1,
+        "lock9_busy_thermal": 1,
+        "matching_input_stamp": 9,
+        "power_rc_0": 18,
+        "refresh_acquired": 2,
+        "refresh_not-due": 16,
+        "smart_rc_0": 2,
+        "submitted_thermal": 9
+      },
+      "exits": {
+        "qcontrol-chassis/0": 61,
+        "revival-discovery/0": 18,
+        "revival-media/0": 1,
+        "revival-storage-events/19200": 4,
+        "revival-storage-health/19200": 2,
+        "revival-storage-mainten/0": 1,
+        "revival-web-tls/0": 113
+      },
+      "markers_at_snapshot": [],
+      "max_pic_gap_ns": 5412941000,
+      "max_publication_age_s": 65,
+      "max_sample_age_spinning_s": 210,
+      "pic_actions": 61,
+      "pic_cycles": 60,
+      "pins": {
+        "/qk-end": "4e376fa25f67e261e907de2bfa65e76fde387415f26c8938223edcb96f8eb920",
+        "/qk-init": "2c83ddb9082c7cf38bb2b52bf79e505c0d216cb1e974d47f9ce3559eccc3ed75",
+        "/usr/lib/revival/storage-protection.sh": "9360b1a65dfb81e885f0de1fa3e0f05323cd3fc30c5ed8377693b8cb21be9e7f",
+        "/usr/libexec/revival/config/adapters/storage-protection": "49515b4b0879e355321af1e354e7f0f509954aeed0a13e89c81fb5a2cce40c07",
+        "/usr/libexec/revival/storage-protection": "376b6dbf1a8ba46b817ad30000f367e89e655bf34fceda67cdfc3a998af4a39c",
+        "/usr/libexec/revival/storage-protection-actions": "0067ff15ff8b37b9867dce38f7447a791215a601ece18ef57f21483710f8d047",
+        "/usr/libexec/revival/storage-raid-boot": "9fb3a757573bf02748f40582357d3ecb50e1a5f910d0f93838b903580e39ce3e",
+        "/usr/libexec/revival/thermal/fan-sensors.sh": "becdecd73849a61cb09a4452d475e14e36568140e628d28136f50ab8a273c4b4",
+        "/usr/libexec/revival/thermal/thermal-checkpoint.sh": "826f88bed07c1b10c3bc53af8b4193a05673da82c80492620b884f6df8c6f358",
+        "/usr/sbin/revival-orderly-power": "11cafa547a96eb6cee84c8d24be30c01ea0d09d33e5631c3bfe942a752d51425",
+        "/usr/sbin/revival-storage-events": "881fbf0bce59e4a153d8f9262c21f2f22b04435da61eab9385f136f30adb0a10",
+        "/usr/sbin/revival-storage-health": "e806b7c667dd36d859b06d5f101270a20b7e6136305d0e0c6edaeaa6f4abfa00",
+        "/usr/sbin/revival-supervise": "ed83fb7a6919da8d3755edece80768fb2e0ae3f665200ddbd7523ae3483d1a7a",
+        "/usr/sbin/smartctl": "2361a3a06cf22cd809746f27330028fe44afc56e92906c13994f4072959019fd"
+      },
+      "receipt_expired_at_snapshot": 0,
+      "receipt_modes_at_snapshot": {
+        "normal": 11
+      },
+      "submitted_s": [
+        49,
+        78,
+        108,
+        138,
+        168,
+        198,
+        228,
+        262,
+        327
+      ],
+      "tasks": 7467,
+      "thermal_tasks": {
+        "12": 5,
+        "22": 55
+      },
+      "web": {
+        "cycles": 111,
+        "patterns": [
+          [
+            30,
+            6,
+            1,
+            2,
+            111
+          ]
+        ],
+        "period_ns": 2520223000
+      }
+    },
+    "near-fan": {
+      "bounds_ns": [
+        43078829000,
+        343078865000
+      ],
+      "console_trace_sha256": [
+        "34261975ec3b74b0f59c509f487deccf1410856fbde2ee5b1b234553a79e0248",
+        "7e4ad932115f65de8fd009400f0a37ec8bb2db40cd97beca7c00b4e26a59e285"
+      ],
+      "counts": {
+        "attempt_sample": 1,
+        "attempt_thermal": 10,
+        "fan_ok": 57,
+        "incomplete_thermal": 1,
+        "lock8_busy_sample": 1,
+        "lock9_busy_thermal": 2,
+        "matching_input_stamp": 7,
+        "power_rc_0": 14,
+        "refresh_acquired": 2,
+        "refresh_not-due": 12,
+        "smart_rc_0": 2,
+        "submitted_thermal": 7
+      },
+      "exits": {
+        "qcontrol-chassis/0": 61,
+        "revival-discovery/0": 18,
+        "revival-media/0": 1,
+        "revival-storage-events/19200": 1,
+        "revival-storage-health/19200": 3,
+        "revival-storage-mainten/0": 1,
+        "revival-web-tls/0": 111
+      },
+      "markers_at_snapshot": [],
+      "max_pic_gap_ns": 5476803000,
+      "max_publication_age_s": 64,
+      "max_sample_age_spinning_s": 219,
+      "pic_actions": 61,
+      "pic_cycles": 60,
+      "pins": {
+        "/qk-end": "4e376fa25f67e261e907de2bfa65e76fde387415f26c8938223edcb96f8eb920",
+        "/qk-init": "2c83ddb9082c7cf38bb2b52bf79e505c0d216cb1e974d47f9ce3559eccc3ed75",
+        "/usr/lib/revival/storage-protection.sh": "9360b1a65dfb81e885f0de1fa3e0f05323cd3fc30c5ed8377693b8cb21be9e7f",
+        "/usr/libexec/revival/config/adapters/storage-protection": "49515b4b0879e355321af1e354e7f0f509954aeed0a13e89c81fb5a2cce40c07",
+        "/usr/libexec/revival/storage-protection": "376b6dbf1a8ba46b817ad30000f367e89e655bf34fceda67cdfc3a998af4a39c",
+        "/usr/libexec/revival/storage-protection-actions": "0067ff15ff8b37b9867dce38f7447a791215a601ece18ef57f21483710f8d047",
+        "/usr/libexec/revival/storage-raid-boot": "9fb3a757573bf02748f40582357d3ecb50e1a5f910d0f93838b903580e39ce3e",
+        "/usr/libexec/revival/thermal/fan-sensors.sh": "becdecd73849a61cb09a4452d475e14e36568140e628d28136f50ab8a273c4b4",
+        "/usr/libexec/revival/thermal/thermal-checkpoint.sh": "826f88bed07c1b10c3bc53af8b4193a05673da82c80492620b884f6df8c6f358",
+        "/usr/sbin/revival-orderly-power": "11cafa547a96eb6cee84c8d24be30c01ea0d09d33e5631c3bfe942a752d51425",
+        "/usr/sbin/revival-storage-events": "881fbf0bce59e4a153d8f9262c21f2f22b04435da61eab9385f136f30adb0a10",
+        "/usr/sbin/revival-storage-health": "e806b7c667dd36d859b06d5f101270a20b7e6136305d0e0c6edaeaa6f4abfa00",
+        "/usr/sbin/revival-supervise": "ed83fb7a6919da8d3755edece80768fb2e0ae3f665200ddbd7523ae3483d1a7a",
+        "/usr/sbin/smartctl": "2361a3a06cf22cd809746f27330028fe44afc56e92906c13994f4072959019fd"
+      },
+      "receipt_expired_at_snapshot": 0,
+      "receipt_modes_at_snapshot": {
+        "normal": 12
+      },
+      "submitted_s": [
+        59,
+        89,
+        153,
+        218,
+        247,
+        281,
+        311
+      ],
+      "tasks": 8333,
+      "thermal_tasks": {
+        "12": 4,
+        "22": 56
+      },
+      "web": {
+        "cycles": 110,
+        "patterns": [
+          [
+            36,
+            8,
+            1,
+            2,
+            110
+          ]
+        ],
+        "period_ns": 2570022500.0
+      }
+    },
+    "near-ref": {
+      "bounds_ns": [
+        32718837000,
+        332718671000
+      ],
+      "console_trace_sha256": [
+        "0ba4cf8e87a941abcfe1b3e3374485f9e2e2ec17ff0e22a07cc93182c96dc4ba",
+        "614a20c75db3b8690c72e5467f16bf1a5bfe77a35acee7b6fefa6438f6429c7c"
+      ],
+      "counts": {
+        "attempt_sample": 1,
+        "attempt_thermal": 9,
+        "fan_ok": 56,
+        "lock8_busy_thermal": 1,
+        "lock9_busy_thermal": 1,
+        "matching_input_stamp": 8,
+        "power_rc_0": 16,
+        "refresh_acquired": 2,
+        "refresh_not-due": 14,
+        "smart_rc_0": 2,
+        "submitted_sample": 1,
+        "submitted_thermal": 7
+      },
+      "exits": {
+        "qcontrol-chassis/0": 57,
+        "revival-discovery/0": 18,
+        "revival-media/0": 1,
+        "revival-storage-events/19200": 1,
+        "revival-storage-health/19200": 2,
+        "revival-storage-mainten/0": 1,
+        "revival-web-tls/0": 109
+      },
+      "markers_at_snapshot": [],
+      "max_pic_gap_ns": 6254385000,
+      "max_publication_age_s": 60,
+      "max_sample_age_spinning_s": 222,
+      "pic_actions": 57,
+      "pic_cycles": 56,
+      "pins": {
+        "/qk-end": "4e376fa25f67e261e907de2bfa65e76fde387415f26c8938223edcb96f8eb920",
+        "/qk-init": "2c83ddb9082c7cf38bb2b52bf79e505c0d216cb1e974d47f9ce3559eccc3ed75",
+        "/usr/lib/revival/storage-protection.sh": "9360b1a65dfb81e885f0de1fa3e0f05323cd3fc30c5ed8377693b8cb21be9e7f",
+        "/usr/libexec/revival/config/adapters/storage-protection": "49515b4b0879e355321af1e354e7f0f509954aeed0a13e89c81fb5a2cce40c07",
+        "/usr/libexec/revival/storage-protection": "376b6dbf1a8ba46b817ad30000f367e89e655bf34fceda67cdfc3a998af4a39c",
+        "/usr/libexec/revival/storage-protection-actions": "0067ff15ff8b37b9867dce38f7447a791215a601ece18ef57f21483710f8d047",
+        "/usr/libexec/revival/storage-raid-boot": "9fb3a757573bf02748f40582357d3ecb50e1a5f910d0f93838b903580e39ce3e",
+        "/usr/libexec/revival/thermal/fan-sensors.sh": "9643eaf8192e77fbf83ad41ec0acdd6719bf13fb62ca5942b3844bc351c41ece",
+        "/usr/libexec/revival/thermal/thermal-checkpoint.sh": "826f88bed07c1b10c3bc53af8b4193a05673da82c80492620b884f6df8c6f358",
+        "/usr/sbin/revival-orderly-power": "11cafa547a96eb6cee84c8d24be30c01ea0d09d33e5631c3bfe942a752d51425",
+        "/usr/sbin/revival-storage-events": "881fbf0bce59e4a153d8f9262c21f2f22b04435da61eab9385f136f30adb0a10",
+        "/usr/sbin/revival-storage-health": "e806b7c667dd36d859b06d5f101270a20b7e6136305d0e0c6edaeaa6f4abfa00",
+        "/usr/sbin/revival-supervise": "ed83fb7a6919da8d3755edece80768fb2e0ae3f665200ddbd7523ae3483d1a7a",
+        "/usr/sbin/smartctl": "2361a3a06cf22cd809746f27330028fe44afc56e92906c13994f4072959019fd"
+      },
+      "receipt_expired_at_snapshot": 0,
+      "receipt_modes_at_snapshot": {
+        "normal": 13
+      },
+      "submitted_s": [
+        49,
+        82,
+        143,
+        176,
+        206,
+        240,
+        271,
+        303
+      ],
+      "tasks": 8670,
+      "thermal_tasks": {
+        "15": 1,
+        "31": 55
+      },
+      "web": {
+        "cycles": 108,
+        "patterns": [
+          [
+            36,
+            8,
+            1,
+            2,
+            108
+          ]
+        ],
+        "period_ns": 2579957500.0
+      }
+    },
+    "near-web": {
+      "bounds_ns": [
+        33268833000,
+        333268693000
+      ],
+      "console_trace_sha256": [
+        "1dbc6237a859591a5dba31b50d3c94d23cadcb355eca793e97d628ade7f13df6",
+        "e3e105a298b2d4504afe7ef9ac5405ae31d1565a149d1fee6a2fb42b6e5c6f7c"
+      ],
+      "counts": {
+        "attempt_sample": 1,
+        "attempt_thermal": 9,
+        "fan_ok": 55,
+        "lock9_busy_thermal": 1,
+        "matching_input_stamp": 9,
+        "power_rc_0": 16,
+        "refresh_acquired": 2,
+        "refresh_not-due": 16,
+        "smart_rc_0": 2,
+        "submitted_sample": 1,
+        "submitted_thermal": 8
+      },
+      "exits": {
+        "qcontrol-chassis/0": 56,
+        "revival-discovery/0": 18,
+        "revival-media/0": 1,
+        "revival-storage-events/19200": 1,
+        "revival-storage-health/19200": 1,
+        "revival-storage-mainten/0": 1,
+        "revival-web-tls/0": 109
+      },
+      "markers_at_snapshot": [],
+      "max_pic_gap_ns": 6280040000,
+      "max_publication_age_s": 63,
+      "max_sample_age_spinning_s": 229,
+      "pic_actions": 56,
+      "pic_cycles": 55,
+      "pins": {
+        "/qk-end": "4e376fa25f67e261e907de2bfa65e76fde387415f26c8938223edcb96f8eb920",
+        "/qk-init": "2c83ddb9082c7cf38bb2b52bf79e505c0d216cb1e974d47f9ce3559eccc3ed75",
+        "/usr/lib/revival/storage-protection.sh": "9360b1a65dfb81e885f0de1fa3e0f05323cd3fc30c5ed8377693b8cb21be9e7f",
+        "/usr/libexec/revival/config/adapters/storage-protection": "49515b4b0879e355321af1e354e7f0f509954aeed0a13e89c81fb5a2cce40c07",
+        "/usr/libexec/revival/storage-protection": "376b6dbf1a8ba46b817ad30000f367e89e655bf34fceda67cdfc3a998af4a39c",
+        "/usr/libexec/revival/storage-protection-actions": "0067ff15ff8b37b9867dce38f7447a791215a601ece18ef57f21483710f8d047",
+        "/usr/libexec/revival/storage-raid-boot": "9fb3a757573bf02748f40582357d3ecb50e1a5f910d0f93838b903580e39ce3e",
+        "/usr/libexec/revival/thermal/fan-sensors.sh": "9643eaf8192e77fbf83ad41ec0acdd6719bf13fb62ca5942b3844bc351c41ece",
+        "/usr/libexec/revival/thermal/thermal-checkpoint.sh": "826f88bed07c1b10c3bc53af8b4193a05673da82c80492620b884f6df8c6f358",
+        "/usr/sbin/revival-orderly-power": "11cafa547a96eb6cee84c8d24be30c01ea0d09d33e5631c3bfe942a752d51425",
+        "/usr/sbin/revival-storage-events": "881fbf0bce59e4a153d8f9262c21f2f22b04435da61eab9385f136f30adb0a10",
+        "/usr/sbin/revival-storage-health": "e806b7c667dd36d859b06d5f101270a20b7e6136305d0e0c6edaeaa6f4abfa00",
+        "/usr/sbin/revival-supervise": "ed83fb7a6919da8d3755edece80768fb2e0ae3f665200ddbd7523ae3483d1a7a",
+        "/usr/sbin/smartctl": "2361a3a06cf22cd809746f27330028fe44afc56e92906c13994f4072959019fd"
+      },
+      "receipt_expired_at_snapshot": 0,
+      "receipt_modes_at_snapshot": {
+        "normal": 14
+      },
+      "submitted_s": [
+        49,
+        53,
+        83,
+        146,
+        180,
+        214,
+        248,
+        278,
+        309
+      ],
+      "tasks": 8118,
+      "thermal_tasks": {
+        "15": 1,
+        "31": 54
+      },
+      "web": {
+        "cycles": 109,
+        "patterns": [
+          [
+            30,
+            6,
+            1,
+            2,
+            109
+          ]
+        ],
+        "period_ns": 2540161000
+      }
+    },
+    "offset-both": {
+      "bounds_ns": [
+        33227135000,
+        333230118000
+      ],
+      "console_trace_sha256": [
+        "ecc186c013328dd18b01a9b13663c499369146247617eb733351d18a3a81c764",
+        "83502c837eff2427a0fe833c36cd43038bc2dd5e9352f1375befebaebc70c098"
+      ],
+      "counts": {
+        "attempt_sample": 1,
+        "attempt_thermal": 10,
+        "fan_ok": 54,
+        "incomplete_thermal": 1,
+        "lock8_busy_sample": 1,
+        "matching_input_stamp": 9,
+        "power_rc_0": 18,
+        "refresh_acquired": 2,
+        "refresh_not-due": 16,
+        "smart_rc_0": 2,
+        "submitted_thermal": 9
+      },
+      "exits": {
+        "qcontrol-chassis/0": 61,
+        "revival-discovery/0": 18,
+        "revival-media/0": 1,
+        "revival-storage-events/19200": 2,
+        "revival-storage-health/19200": 1,
+        "revival-storage-mainten/0": 1,
+        "revival-web-tls/0": 113
+      },
+      "markers_at_snapshot": [],
+      "max_pic_gap_ns": 6007560000,
+      "max_publication_age_s": 34,
+      "max_sample_age_spinning_s": 219,
+      "pic_actions": 60,
+      "pic_cycles": 60,
+      "pins": {
+        "/qk-end": "4e376fa25f67e261e907de2bfa65e76fde387415f26c8938223edcb96f8eb920",
+        "/qk-init": "a2a3fbbdff366ee479e335bf9319a2081009f4204c9cea2f8769c634178cb2a6",
+        "/usr/lib/revival/storage-protection.sh": "9360b1a65dfb81e885f0de1fa3e0f05323cd3fc30c5ed8377693b8cb21be9e7f",
+        "/usr/libexec/revival/config/adapters/storage-protection": "49515b4b0879e355321af1e354e7f0f509954aeed0a13e89c81fb5a2cce40c07",
+        "/usr/libexec/revival/storage-protection": "376b6dbf1a8ba46b817ad30000f367e89e655bf34fceda67cdfc3a998af4a39c",
+        "/usr/libexec/revival/storage-protection-actions": "0067ff15ff8b37b9867dce38f7447a791215a601ece18ef57f21483710f8d047",
+        "/usr/libexec/revival/storage-raid-boot": "9fb3a757573bf02748f40582357d3ecb50e1a5f910d0f93838b903580e39ce3e",
+        "/usr/libexec/revival/thermal/fan-sensors.sh": "becdecd73849a61cb09a4452d475e14e36568140e628d28136f50ab8a273c4b4",
+        "/usr/libexec/revival/thermal/thermal-checkpoint.sh": "826f88bed07c1b10c3bc53af8b4193a05673da82c80492620b884f6df8c6f358",
+        "/usr/sbin/revival-orderly-power": "11cafa547a96eb6cee84c8d24be30c01ea0d09d33e5631c3bfe942a752d51425",
+        "/usr/sbin/revival-storage-events": "881fbf0bce59e4a153d8f9262c21f2f22b04435da61eab9385f136f30adb0a10",
+        "/usr/sbin/revival-storage-health": "e806b7c667dd36d859b06d5f101270a20b7e6136305d0e0c6edaeaa6f4abfa00",
+        "/usr/sbin/revival-supervise": "ed83fb7a6919da8d3755edece80768fb2e0ae3f665200ddbd7523ae3483d1a7a",
+        "/usr/sbin/smartctl": "2361a3a06cf22cd809746f27330028fe44afc56e92906c13994f4072959019fd"
+      },
+      "receipt_expired_at_snapshot": 0,
+      "receipt_modes_at_snapshot": {
+        "normal": 14
+      },
+      "submitted_s": [
+        49,
+        79,
+        109,
+        143,
+        174,
+        208,
+        238,
+        273,
+        303
+      ],
+      "tasks": 7772,
+      "thermal_tasks": {
+        "12": 7,
+        "22": 53
+      },
+      "web": {
+        "cycles": 112,
+        "patterns": [
+          [
+            30,
+            6,
+            1,
+            2,
+            112
+          ]
+        ],
+        "period_ns": 2519934000.0
+      }
+    },
+    "offset-fan": {
+      "bounds_ns": [
+        34238071000,
+        334239005000
+      ],
+      "console_trace_sha256": [
+        "8c08345f814b985cca72c64556b552813aeacdf08180e9fda525c42b2ec2cb38",
+        "8545634ec4adb0b25a33bf0ab05d81abdca14dcd68fa741cb76a127cd752a5de"
+      ],
+      "counts": {
+        "attempt_sample": 1,
+        "attempt_thermal": 10,
+        "fan_ok": 56,
+        "incomplete_sample": 1,
+        "matching_input_stamp": 10,
+        "power_rc_0": 20,
+        "refresh_acquired": 2,
+        "refresh_not-due": 18,
+        "smart_rc_0": 2,
+        "submitted_thermal": 10
+      },
+      "exits": {
+        "qcontrol-chassis/0": 60,
+        "revival-discovery/0": 18,
+        "revival-media/0": 1,
+        "revival-storage-events/19200": 1,
+        "revival-storage-mainten/0": 1,
+        "revival-web-tls/0": 110
+      },
+      "markers_at_snapshot": [],
+      "max_pic_gap_ns": 5754208000,
+      "max_publication_age_s": 34,
+      "max_sample_age_spinning_s": 220,
+      "pic_actions": 60,
+      "pic_cycles": 59,
+      "pins": {
+        "/qk-end": "4e376fa25f67e261e907de2bfa65e76fde387415f26c8938223edcb96f8eb920",
+        "/qk-init": "a2a3fbbdff366ee479e335bf9319a2081009f4204c9cea2f8769c634178cb2a6",
+        "/usr/lib/revival/storage-protection.sh": "9360b1a65dfb81e885f0de1fa3e0f05323cd3fc30c5ed8377693b8cb21be9e7f",
+        "/usr/libexec/revival/config/adapters/storage-protection": "49515b4b0879e355321af1e354e7f0f509954aeed0a13e89c81fb5a2cce40c07",
+        "/usr/libexec/revival/storage-protection": "376b6dbf1a8ba46b817ad30000f367e89e655bf34fceda67cdfc3a998af4a39c",
+        "/usr/libexec/revival/storage-protection-actions": "0067ff15ff8b37b9867dce38f7447a791215a601ece18ef57f21483710f8d047",
+        "/usr/libexec/revival/storage-raid-boot": "9fb3a757573bf02748f40582357d3ecb50e1a5f910d0f93838b903580e39ce3e",
+        "/usr/libexec/revival/thermal/fan-sensors.sh": "becdecd73849a61cb09a4452d475e14e36568140e628d28136f50ab8a273c4b4",
+        "/usr/libexec/revival/thermal/thermal-checkpoint.sh": "826f88bed07c1b10c3bc53af8b4193a05673da82c80492620b884f6df8c6f358",
+        "/usr/sbin/revival-orderly-power": "11cafa547a96eb6cee84c8d24be30c01ea0d09d33e5631c3bfe942a752d51425",
+        "/usr/sbin/revival-storage-events": "881fbf0bce59e4a153d8f9262c21f2f22b04435da61eab9385f136f30adb0a10",
+        "/usr/sbin/revival-storage-health": "e806b7c667dd36d859b06d5f101270a20b7e6136305d0e0c6edaeaa6f4abfa00",
+        "/usr/sbin/revival-supervise": "ed83fb7a6919da8d3755edece80768fb2e0ae3f665200ddbd7523ae3483d1a7a",
+        "/usr/sbin/smartctl": "2361a3a06cf22cd809746f27330028fe44afc56e92906c13994f4072959019fd"
+      },
+      "receipt_expired_at_snapshot": 0,
+      "receipt_modes_at_snapshot": {
+        "normal": 16
+      },
+      "submitted_s": [
+        51,
+        85,
+        115,
+        145,
+        175,
+        209,
+        239,
+        269,
+        300,
+        329
+      ],
+      "tasks": 8610,
+      "thermal_tasks": {
+        "12": 4,
+        "22": 55
+      },
+      "web": {
+        "cycles": 109,
+        "patterns": [
+          [
+            36,
+            8,
+            1,
+            2,
+            109
+          ]
+        ],
+        "period_ns": 2570037000
+      }
+    },
+    "offset-ref": {
+      "bounds_ns": [
+        32821898000,
+        332820202000
+      ],
+      "console_trace_sha256": [
+        "96c2ad2a2a68ff34c4f8ecd1c0397005050bc89aa633fec448e55500c36ce3c9",
+        "0872a30b09205520442abc9a16b29f716e1d0538f10042c2e1a1f1e4a0c8ee93"
+      ],
+      "counts": {
+        "attempt_sample": 1,
+        "attempt_thermal": 9,
+        "fan_ok": 57,
+        "incomplete_sample": 1,
+        "matching_input_stamp": 9,
+        "power_rc_0": 18,
+        "refresh_acquired": 2,
+        "refresh_not-due": 16,
+        "smart_rc_0": 2,
+        "submitted_thermal": 9
+      },
+      "exits": {
+        "qcontrol-chassis/0": 57,
+        "revival-discovery/0": 18,
+        "revival-media/0": 1,
+        "revival-storage-events/19200": 2,
+        "revival-storage-mainten/0": 1,
+        "revival-web-tls/0": 110
+      },
+      "markers_at_snapshot": [],
+      "max_pic_gap_ns": 6225676000,
+      "max_publication_age_s": 33,
+      "max_sample_age_spinning_s": 222,
+      "pic_actions": 57,
+      "pic_cycles": 56,
+      "pins": {
+        "/qk-end": "4e376fa25f67e261e907de2bfa65e76fde387415f26c8938223edcb96f8eb920",
+        "/qk-init": "a2a3fbbdff366ee479e335bf9319a2081009f4204c9cea2f8769c634178cb2a6",
+        "/usr/lib/revival/storage-protection.sh": "9360b1a65dfb81e885f0de1fa3e0f05323cd3fc30c5ed8377693b8cb21be9e7f",
+        "/usr/libexec/revival/config/adapters/storage-protection": "49515b4b0879e355321af1e354e7f0f509954aeed0a13e89c81fb5a2cce40c07",
+        "/usr/libexec/revival/storage-protection": "376b6dbf1a8ba46b817ad30000f367e89e655bf34fceda67cdfc3a998af4a39c",
+        "/usr/libexec/revival/storage-protection-actions": "0067ff15ff8b37b9867dce38f7447a791215a601ece18ef57f21483710f8d047",
+        "/usr/libexec/revival/storage-raid-boot": "9fb3a757573bf02748f40582357d3ecb50e1a5f910d0f93838b903580e39ce3e",
+        "/usr/libexec/revival/thermal/fan-sensors.sh": "9643eaf8192e77fbf83ad41ec0acdd6719bf13fb62ca5942b3844bc351c41ece",
+        "/usr/libexec/revival/thermal/thermal-checkpoint.sh": "826f88bed07c1b10c3bc53af8b4193a05673da82c80492620b884f6df8c6f358",
+        "/usr/sbin/revival-orderly-power": "11cafa547a96eb6cee84c8d24be30c01ea0d09d33e5631c3bfe942a752d51425",
+        "/usr/sbin/revival-storage-events": "881fbf0bce59e4a153d8f9262c21f2f22b04435da61eab9385f136f30adb0a10",
+        "/usr/sbin/revival-storage-health": "e806b7c667dd36d859b06d5f101270a20b7e6136305d0e0c6edaeaa6f4abfa00",
+        "/usr/sbin/revival-supervise": "ed83fb7a6919da8d3755edece80768fb2e0ae3f665200ddbd7523ae3483d1a7a",
+        "/usr/sbin/smartctl": "2361a3a06cf22cd809746f27330028fe44afc56e92906c13994f4072959019fd"
+      },
+      "receipt_expired_at_snapshot": 0,
+      "receipt_modes_at_snapshot": {
+        "normal": 14
+      },
+      "submitted_s": [
+        50,
+        82,
+        114,
+        145,
+        178,
+        208,
+        240,
+        271,
+        302
+      ],
+      "tasks": 8813,
+      "thermal_tasks": {
+        "31": 56
+      },
+      "web": {
+        "cycles": 110,
+        "patterns": [
+          [
+            36,
+            8,
+            1,
+            2,
+            110
+          ]
+        ],
+        "period_ns": 2575865000.0
+      }
+    },
+    "offset-web": {
+      "bounds_ns": [
+        32808868000,
+        332807701000
+      ],
+      "console_trace_sha256": [
+        "26b6eb4ff293c965fe6ea1c36427721727e705777c48dea8e8493ed0ef211508",
+        "d25d3bbb6b123f954ddf77117935aa440d8c0a7db70e2ea8337589e3e817d2f1"
+      ],
+      "counts": {
+        "attempt_sample": 1,
+        "attempt_thermal": 9,
+        "fan_ok": 56,
+        "incomplete_sample": 1,
+        "lock9_busy_thermal": 1,
+        "matching_input_stamp": 8,
+        "power_rc_0": 16,
+        "refresh_acquired": 2,
+        "refresh_not-due": 14,
+        "smart_rc_0": 2,
+        "submitted_thermal": 8
+      },
+      "exits": {
+        "qcontrol-chassis/0": 56,
+        "revival-discovery/0": 18,
+        "revival-media/0": 1,
+        "revival-storage-events/19200": 2,
+        "revival-storage-health/19200": 1,
+        "revival-storage-mainten/0": 1,
+        "revival-web-tls/0": 111
+      },
+      "markers_at_snapshot": [],
+      "max_pic_gap_ns": 6085506000,
+      "max_publication_age_s": 66,
+      "max_sample_age_spinning_s": 225,
+      "pic_actions": 56,
+      "pic_cycles": 55,
+      "pins": {
+        "/qk-end": "4e376fa25f67e261e907de2bfa65e76fde387415f26c8938223edcb96f8eb920",
+        "/qk-init": "a2a3fbbdff366ee479e335bf9319a2081009f4204c9cea2f8769c634178cb2a6",
+        "/usr/lib/revival/storage-protection.sh": "9360b1a65dfb81e885f0de1fa3e0f05323cd3fc30c5ed8377693b8cb21be9e7f",
+        "/usr/libexec/revival/config/adapters/storage-protection": "49515b4b0879e355321af1e354e7f0f509954aeed0a13e89c81fb5a2cce40c07",
+        "/usr/libexec/revival/storage-protection": "376b6dbf1a8ba46b817ad30000f367e89e655bf34fceda67cdfc3a998af4a39c",
+        "/usr/libexec/revival/storage-protection-actions": "0067ff15ff8b37b9867dce38f7447a791215a601ece18ef57f21483710f8d047",
+        "/usr/libexec/revival/storage-raid-boot": "9fb3a757573bf02748f40582357d3ecb50e1a5f910d0f93838b903580e39ce3e",
+        "/usr/libexec/revival/thermal/fan-sensors.sh": "9643eaf8192e77fbf83ad41ec0acdd6719bf13fb62ca5942b3844bc351c41ece",
+        "/usr/libexec/revival/thermal/thermal-checkpoint.sh": "826f88bed07c1b10c3bc53af8b4193a05673da82c80492620b884f6df8c6f358",
+        "/usr/sbin/revival-orderly-power": "11cafa547a96eb6cee84c8d24be30c01ea0d09d33e5631c3bfe942a752d51425",
+        "/usr/sbin/revival-storage-events": "881fbf0bce59e4a153d8f9262c21f2f22b04435da61eab9385f136f30adb0a10",
+        "/usr/sbin/revival-storage-health": "e806b7c667dd36d859b06d5f101270a20b7e6136305d0e0c6edaeaa6f4abfa00",
+        "/usr/sbin/revival-supervise": "ed83fb7a6919da8d3755edece80768fb2e0ae3f665200ddbd7523ae3483d1a7a",
+        "/usr/sbin/smartctl": "2361a3a06cf22cd809746f27330028fe44afc56e92906c13994f4072959019fd"
+      },
+      "receipt_expired_at_snapshot": 0,
+      "receipt_modes_at_snapshot": {
+        "normal": 13
+      },
+      "submitted_s": [
+        51,
+        81,
+        114,
+        144,
+        178,
+        211,
+        243,
+        310
+      ],
+      "tasks": 8071,
+      "thermal_tasks": {
+        "31": 55
+      },
+      "web": {
+        "cycles": 110,
+        "patterns": [
+          [
+            30,
+            6,
+            1,
+            2,
+            110
+          ]
+        ],
+        "period_ns": 2530046500.0
+      }
+    },
+    "standby-both": {
+      "bounds_ns": [
+        33968837000,
+        333968681000
+      ],
+      "console_trace_sha256": [
+        "cfdc0e71326a55b171a9fb87ebcd8f60166bc9df4d384cfe151b315854940ae6",
+        "69bce0bf37209b5f8a3aeac5349de2fe6a07b8e1d805800778da4f74344a13b3"
+      ],
+      "counts": {
+        "attempt_sample": 1,
+        "attempt_thermal": 10,
+        "fan_ok": 57,
+        "lock8_busy_thermal": 1,
+        "lock9_busy_thermal": 4,
+        "matching_input_stamp": 6,
+        "no_spinning_stamp": 114,
+        "power_rc_90": 12,
+        "refresh_standby": 12,
+        "submitted_sample": 1,
+        "submitted_thermal": 5
+      },
+      "exits": {
+        "qcontrol-chassis/0": 61,
+        "revival-discovery/0": 18,
+        "revival-media/0": 1,
+        "revival-storage-events/19200": 1,
+        "revival-storage-health/19200": 5,
+        "revival-storage-mainten/0": 1,
+        "revival-web-tls/0": 113
+      },
+      "markers_at_snapshot": [],
+      "max_pic_gap_ns": 5914758000,
+      "max_publication_age_s": 64,
+      "max_sample_age_spinning_s": null,
+      "pic_actions": 60,
+      "pic_cycles": 60,
+      "pins": {
+        "/qk-end": "4e376fa25f67e261e907de2bfa65e76fde387415f26c8938223edcb96f8eb920",
+        "/qk-init": "5718f6bd46b57e02754256654e011ec3de1a02547ee27376c9eb05fbb4479d56",
+        "/usr/lib/revival/storage-protection.sh": "9360b1a65dfb81e885f0de1fa3e0f05323cd3fc30c5ed8377693b8cb21be9e7f",
+        "/usr/libexec/revival/config/adapters/storage-protection": "49515b4b0879e355321af1e354e7f0f509954aeed0a13e89c81fb5a2cce40c07",
+        "/usr/libexec/revival/storage-protection": "376b6dbf1a8ba46b817ad30000f367e89e655bf34fceda67cdfc3a998af4a39c",
+        "/usr/libexec/revival/storage-protection-actions": "0067ff15ff8b37b9867dce38f7447a791215a601ece18ef57f21483710f8d047",
+        "/usr/libexec/revival/storage-raid-boot": "9fb3a757573bf02748f40582357d3ecb50e1a5f910d0f93838b903580e39ce3e",
+        "/usr/libexec/revival/thermal/fan-sensors.sh": "becdecd73849a61cb09a4452d475e14e36568140e628d28136f50ab8a273c4b4",
+        "/usr/libexec/revival/thermal/thermal-checkpoint.sh": "826f88bed07c1b10c3bc53af8b4193a05673da82c80492620b884f6df8c6f358",
+        "/usr/sbin/revival-orderly-power": "11cafa547a96eb6cee84c8d24be30c01ea0d09d33e5631c3bfe942a752d51425",
+        "/usr/sbin/revival-storage-events": "881fbf0bce59e4a153d8f9262c21f2f22b04435da61eab9385f136f30adb0a10",
+        "/usr/sbin/revival-storage-health": "e806b7c667dd36d859b06d5f101270a20b7e6136305d0e0c6edaeaa6f4abfa00",
+        "/usr/sbin/revival-supervise": "ed83fb7a6919da8d3755edece80768fb2e0ae3f665200ddbd7523ae3483d1a7a"
+      },
+      "receipt_expired_at_snapshot": 0,
+      "receipt_modes_at_snapshot": {
+        "normal": 11
+      },
+      "submitted_s": [
+        48,
+        80,
+        139,
+        199,
+        264,
+        324
+      ],
+      "tasks": 7351,
+      "thermal_tasks": {
+        "12": 4,
+        "22": 56
+      },
+      "web": {
+        "cycles": 112,
+        "patterns": [
+          [
+            30,
+            6,
+            1,
+            2,
+            112
+          ]
+        ],
+        "period_ns": 2510271000.0
+      }
+    },
+    "standby-fan": {
+      "bounds_ns": [
+        33178901000,
+        333178672000
+      ],
+      "console_trace_sha256": [
+        "5f4d36428e90721e2b3ae558536f54a414164e56e7e8d30f113d7f2f9f67fa8d",
+        "d48cd71524ffc5e1246c9f688f527c69a6fd3a0aba743cd70d5375e7aee2f19c"
+      ],
+      "counts": {
+        "attempt_sample": 1,
+        "attempt_thermal": 10,
+        "fan_ok": 56,
+        "lock8_busy_thermal": 1,
+        "lock9_busy_thermal": 2,
+        "matching_input_stamp": 8,
+        "no_spinning_stamp": 112,
+        "power_rc_90": 16,
+        "refresh_standby": 16,
+        "submitted_sample": 1,
+        "submitted_thermal": 7
+      },
+      "exits": {
+        "qcontrol-chassis/0": 60,
+        "revival-discovery/0": 18,
+        "revival-media/0": 1,
+        "revival-storage-events/19200": 1,
+        "revival-storage-health/19200": 3,
+        "revival-storage-mainten/0": 1,
+        "revival-web-tls/0": 111
+      },
+      "markers_at_snapshot": [],
+      "max_pic_gap_ns": 5948119000,
+      "max_publication_age_s": 60,
+      "max_sample_age_spinning_s": null,
+      "pic_actions": 60,
+      "pic_cycles": 59,
+      "pins": {
+        "/qk-end": "4e376fa25f67e261e907de2bfa65e76fde387415f26c8938223edcb96f8eb920",
+        "/qk-init": "5718f6bd46b57e02754256654e011ec3de1a02547ee27376c9eb05fbb4479d56",
+        "/usr/lib/revival/storage-protection.sh": "9360b1a65dfb81e885f0de1fa3e0f05323cd3fc30c5ed8377693b8cb21be9e7f",
+        "/usr/libexec/revival/config/adapters/storage-protection": "49515b4b0879e355321af1e354e7f0f509954aeed0a13e89c81fb5a2cce40c07",
+        "/usr/libexec/revival/storage-protection": "376b6dbf1a8ba46b817ad30000f367e89e655bf34fceda67cdfc3a998af4a39c",
+        "/usr/libexec/revival/storage-protection-actions": "0067ff15ff8b37b9867dce38f7447a791215a601ece18ef57f21483710f8d047",
+        "/usr/libexec/revival/storage-raid-boot": "9fb3a757573bf02748f40582357d3ecb50e1a5f910d0f93838b903580e39ce3e",
+        "/usr/libexec/revival/thermal/fan-sensors.sh": "becdecd73849a61cb09a4452d475e14e36568140e628d28136f50ab8a273c4b4",
+        "/usr/libexec/revival/thermal/thermal-checkpoint.sh": "826f88bed07c1b10c3bc53af8b4193a05673da82c80492620b884f6df8c6f358",
+        "/usr/sbin/revival-orderly-power": "11cafa547a96eb6cee84c8d24be30c01ea0d09d33e5631c3bfe942a752d51425",
+        "/usr/sbin/revival-storage-events": "881fbf0bce59e4a153d8f9262c21f2f22b04435da61eab9385f136f30adb0a10",
+        "/usr/sbin/revival-storage-health": "e806b7c667dd36d859b06d5f101270a20b7e6136305d0e0c6edaeaa6f4abfa00",
+        "/usr/sbin/revival-supervise": "ed83fb7a6919da8d3755edece80768fb2e0ae3f665200ddbd7523ae3483d1a7a"
+      },
+      "receipt_expired_at_snapshot": 0,
+      "receipt_modes_at_snapshot": {
+        "normal": 13
+      },
+      "submitted_s": [
+        47,
+        79,
+        139,
+        174,
+        204,
+        233,
+        263,
+        323
+      ],
+      "tasks": 8144,
+      "thermal_tasks": {
+        "12": 4,
+        "22": 55
+      },
+      "web": {
+        "cycles": 109,
+        "patterns": [
+          [
+            36,
+            8,
+            1,
+            2,
+            109
+          ]
+        ],
+        "period_ns": 2569867000
+      }
+    },
+    "standby-ref": {
+      "bounds_ns": [
+        36948835000,
+        336948672000
+      ],
+      "console_trace_sha256": [
+        "93f111e2dd7ac7d5d0964bf93e465db43480968857ea7c89f5c7f244be4845ae",
+        "bdce7ee39e279ab2666508c40ba7fff4a62212ed1b05114244f7896172d6ba12"
+      ],
+      "counts": {
+        "attempt_sample": 1,
+        "attempt_thermal": 9,
+        "fan_ok": 55,
+        "matching_input_stamp": 10,
+        "no_spinning_stamp": 110,
+        "power_rc_90": 18,
+        "refresh_standby": 20,
+        "submitted_sample": 1,
+        "submitted_thermal": 9
+      },
+      "exits": {
+        "qcontrol-chassis/0": 57,
+        "revival-discovery/0": 18,
+        "revival-media/0": 1,
+        "revival-storage-events/19200": 1,
+        "revival-storage-mainten/0": 1,
+        "revival-web-tls/0": 109
+      },
+      "markers_at_snapshot": [],
+      "max_pic_gap_ns": 6738877000,
+      "max_publication_age_s": 33,
+      "max_sample_age_spinning_s": null,
+      "pic_actions": 57,
+      "pic_cycles": 56,
+      "pins": {
+        "/qk-end": "4e376fa25f67e261e907de2bfa65e76fde387415f26c8938223edcb96f8eb920",
+        "/qk-init": "5718f6bd46b57e02754256654e011ec3de1a02547ee27376c9eb05fbb4479d56",
+        "/usr/lib/revival/storage-protection.sh": "9360b1a65dfb81e885f0de1fa3e0f05323cd3fc30c5ed8377693b8cb21be9e7f",
+        "/usr/libexec/revival/config/adapters/storage-protection": "49515b4b0879e355321af1e354e7f0f509954aeed0a13e89c81fb5a2cce40c07",
+        "/usr/libexec/revival/storage-protection": "376b6dbf1a8ba46b817ad30000f367e89e655bf34fceda67cdfc3a998af4a39c",
+        "/usr/libexec/revival/storage-protection-actions": "0067ff15ff8b37b9867dce38f7447a791215a601ece18ef57f21483710f8d047",
+        "/usr/libexec/revival/storage-raid-boot": "9fb3a757573bf02748f40582357d3ecb50e1a5f910d0f93838b903580e39ce3e",
+        "/usr/libexec/revival/thermal/fan-sensors.sh": "9643eaf8192e77fbf83ad41ec0acdd6719bf13fb62ca5942b3844bc351c41ece",
+        "/usr/libexec/revival/thermal/thermal-checkpoint.sh": "826f88bed07c1b10c3bc53af8b4193a05673da82c80492620b884f6df8c6f358",
+        "/usr/sbin/revival-orderly-power": "11cafa547a96eb6cee84c8d24be30c01ea0d09d33e5631c3bfe942a752d51425",
+        "/usr/sbin/revival-storage-events": "881fbf0bce59e4a153d8f9262c21f2f22b04435da61eab9385f136f30adb0a10",
+        "/usr/sbin/revival-storage-health": "e806b7c667dd36d859b06d5f101270a20b7e6136305d0e0c6edaeaa6f4abfa00",
+        "/usr/sbin/revival-supervise": "ed83fb7a6919da8d3755edece80768fb2e0ae3f665200ddbd7523ae3483d1a7a"
+      },
+      "receipt_expired_at_snapshot": 0,
+      "receipt_modes_at_snapshot": {
+        "normal": 15
+      },
+      "submitted_s": [
+        51,
+        55,
+        87,
+        118,
+        150,
+        182,
+        215,
+        247,
+        277,
+        309
+      ],
+      "tasks": 8723,
+      "thermal_tasks": {
+        "15": 2,
+        "31": 54
+      },
+      "web": {
+        "cycles": 108,
+        "patterns": [
+          [
+            36,
+            8,
+            1,
+            2,
+            108
+          ]
+        ],
+        "period_ns": 2580061000.0
+      }
+    },
+    "standby-web": {
+      "bounds_ns": [
+        32808859000,
+        332808690000
+      ],
+      "console_trace_sha256": [
+        "ca8d8abfa9f16dbedb61396baaa5cead0e413a9165c7aa9ce61ae21b72e54af8",
+        "c6d934e2fe11ce0ec0f316578fc03befae22329f46d3f502b8fbe98f848e489a"
+      ],
+      "counts": {
+        "attempt_sample": 1,
+        "attempt_thermal": 10,
+        "fan_ok": 58,
+        "lock9_busy_thermal": 1,
+        "matching_input_stamp": 10,
+        "no_spinning_stamp": 116,
+        "power_rc_90": 18,
+        "refresh_standby": 20,
+        "submitted_sample": 1,
+        "submitted_thermal": 9
+      },
+      "exits": {
+        "qcontrol-chassis/0": 58,
+        "revival-discovery/0": 18,
+        "revival-media/0": 1,
+        "revival-storage-events/19200": 1,
+        "revival-storage-health/19200": 1,
+        "revival-storage-mainten/0": 1,
+        "revival-web-tls/0": 114
+      },
+      "markers_at_snapshot": [],
+      "max_pic_gap_ns": 6005264000,
+      "max_publication_age_s": 61,
+      "max_sample_age_spinning_s": null,
+      "pic_actions": 58,
+      "pic_cycles": 57,
+      "pins": {
+        "/qk-end": "4e376fa25f67e261e907de2bfa65e76fde387415f26c8938223edcb96f8eb920",
+        "/qk-init": "5718f6bd46b57e02754256654e011ec3de1a02547ee27376c9eb05fbb4479d56",
+        "/usr/lib/revival/storage-protection.sh": "9360b1a65dfb81e885f0de1fa3e0f05323cd3fc30c5ed8377693b8cb21be9e7f",
+        "/usr/libexec/revival/config/adapters/storage-protection": "49515b4b0879e355321af1e354e7f0f509954aeed0a13e89c81fb5a2cce40c07",
+        "/usr/libexec/revival/storage-protection": "376b6dbf1a8ba46b817ad30000f367e89e655bf34fceda67cdfc3a998af4a39c",
+        "/usr/libexec/revival/storage-protection-actions": "0067ff15ff8b37b9867dce38f7447a791215a601ece18ef57f21483710f8d047",
+        "/usr/libexec/revival/storage-raid-boot": "9fb3a757573bf02748f40582357d3ecb50e1a5f910d0f93838b903580e39ce3e",
+        "/usr/libexec/revival/thermal/fan-sensors.sh": "9643eaf8192e77fbf83ad41ec0acdd6719bf13fb62ca5942b3844bc351c41ece",
+        "/usr/libexec/revival/thermal/thermal-checkpoint.sh": "826f88bed07c1b10c3bc53af8b4193a05673da82c80492620b884f6df8c6f358",
+        "/usr/sbin/revival-orderly-power": "11cafa547a96eb6cee84c8d24be30c01ea0d09d33e5631c3bfe942a752d51425",
+        "/usr/sbin/revival-storage-events": "881fbf0bce59e4a153d8f9262c21f2f22b04435da61eab9385f136f30adb0a10",
+        "/usr/sbin/revival-storage-health": "e806b7c667dd36d859b06d5f101270a20b7e6136305d0e0c6edaeaa6f4abfa00",
+        "/usr/sbin/revival-supervise": "ed83fb7a6919da8d3755edece80768fb2e0ae3f665200ddbd7523ae3483d1a7a"
+      },
+      "receipt_expired_at_snapshot": 0,
+      "receipt_modes_at_snapshot": {
+        "normal": 15
+      },
+      "submitted_s": [
+        47,
+        51,
+        82,
+        144,
+        174,
+        205,
+        235,
+        266,
+        297,
+        328
+      ],
+      "tasks": 8304,
+      "thermal_tasks": {
+        "31": 57
+      },
+      "web": {
+        "cycles": 113,
+        "patterns": [
+          [
+            30,
+            6,
+            1,
+            2,
+            113
+          ]
+        ],
+        "period_ns": 2510187000
+      }
+    }
+  },
+  "fit": false,
+  "scope": "QK-01 synthetic 300s, one boot per cell"
+}

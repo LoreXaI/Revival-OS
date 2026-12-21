@@ -1,0 +1,327 @@
+{
+  "cases": {
+    "near-both": {
+      "capacity_codes": {
+        "0": 11
+      },
+      "counts": {
+        "events.lock9.rc75": 4,
+        "events.receipt.rc0": 1,
+        "sample.lock8.rc75": 1,
+        "thermal.lock9.rc75": 1,
+        "thermal.receipt.rc0": 10
+      },
+      "events_reusing_health_stamp": 1,
+      "events_without_prior_stamp": 0,
+      "exec_starts": {
+        "pre": 1,
+        "window": 16
+      },
+      "expired": 0,
+      "max_input_age_s": 34,
+      "modes": {
+        "normal": 11
+      },
+      "policy_mismatch": 0,
+      "receipts": 11,
+      "superseded": 0
+    },
+    "near-fan": {
+      "capacity_codes": {
+        "0": 12
+      },
+      "counts": {
+        "events.lock9.rc75": 1,
+        "events.receipt.rc0": 4,
+        "sample.lock8.rc75": 1,
+        "thermal.censored": 1,
+        "thermal.lock9.rc75": 2,
+        "thermal.receipt.rc0": 8
+      },
+      "events_reusing_health_stamp": 4,
+      "events_without_prior_stamp": 0,
+      "exec_starts": {
+        "pre": 1,
+        "window": 16
+      },
+      "expired": 0,
+      "max_input_age_s": 37,
+      "modes": {
+        "normal": 12
+      },
+      "policy_mismatch": 0,
+      "receipts": 12,
+      "superseded": 0
+    },
+    "near-ref": {
+      "capacity_codes": {
+        "0": 13
+      },
+      "counts": {
+        "events.lock9.rc75": 1,
+        "events.receipt.rc0": 4,
+        "sample.receipt.rc0": 1,
+        "thermal.lock8.rc75": 1,
+        "thermal.lock9.rc75": 1,
+        "thermal.receipt.rc0": 8
+      },
+      "events_reusing_health_stamp": 4,
+      "events_without_prior_stamp": 0,
+      "exec_starts": {
+        "pre": 1,
+        "window": 15
+      },
+      "expired": 0,
+      "max_input_age_s": 34,
+      "modes": {
+        "normal": 13
+      },
+      "policy_mismatch": 0,
+      "receipts": 13,
+      "superseded": 0
+    },
+    "near-web": {
+      "capacity_codes": {
+        "0": 14
+      },
+      "counts": {
+        "events.lock9.rc75": 1,
+        "events.receipt.rc0": 4,
+        "sample.receipt.rc0": 1,
+        "thermal.lock9.rc75": 1,
+        "thermal.receipt.rc0": 9
+      },
+      "events_reusing_health_stamp": 4,
+      "events_without_prior_stamp": 0,
+      "exec_starts": {
+        "pre": 1,
+        "window": 15
+      },
+      "expired": 0,
+      "max_input_age_s": 34,
+      "modes": {
+        "normal": 14
+      },
+      "policy_mismatch": 0,
+      "receipts": 14,
+      "superseded": 0
+    },
+    "offset-both": {
+      "capacity_codes": {
+        "0": 14
+      },
+      "counts": {
+        "events.censored": 1,
+        "events.lock9.rc75": 2,
+        "events.receipt.rc0": 3,
+        "sample.lock8.rc75": 1,
+        "sample.receipt.rc0": 1,
+        "thermal.censored": 1,
+        "thermal.receipt.rc0": 10
+      },
+      "events_reusing_health_stamp": 3,
+      "events_without_prior_stamp": 0,
+      "exec_starts": {
+        "pre": 3,
+        "window": 16
+      },
+      "expired": 0,
+      "max_input_age_s": 20,
+      "modes": {
+        "normal": 14
+      },
+      "policy_mismatch": 0,
+      "receipts": 14,
+      "superseded": 0
+    },
+    "offset-fan": {
+      "capacity_codes": {
+        "0": 16
+      },
+      "counts": {
+        "events.censored": 1,
+        "events.lock9.rc75": 1,
+        "events.receipt.rc0": 4,
+        "sample.censored": 1,
+        "sample.receipt.rc0": 1,
+        "thermal.receipt.rc0": 11
+      },
+      "events_reusing_health_stamp": 4,
+      "events_without_prior_stamp": 0,
+      "exec_starts": {
+        "pre": 3,
+        "window": 16
+      },
+      "expired": 0,
+      "max_input_age_s": 15,
+      "modes": {
+        "normal": 16
+      },
+      "policy_mismatch": 0,
+      "receipts": 16,
+      "superseded": 0
+    },
+    "offset-ref": {
+      "capacity_codes": {
+        "0": 14
+      },
+      "counts": {
+        "events.censored": 1,
+        "events.lock9.rc75": 2,
+        "events.receipt.rc0": 3,
+        "sample.censored": 1,
+        "sample.receipt.rc0": 1,
+        "thermal.receipt.rc0": 10
+      },
+      "events_reusing_health_stamp": 3,
+      "events_without_prior_stamp": 0,
+      "exec_starts": {
+        "pre": 3,
+        "window": 15
+      },
+      "expired": 0,
+      "max_input_age_s": 18,
+      "modes": {
+        "normal": 14
+      },
+      "policy_mismatch": 0,
+      "receipts": 14,
+      "superseded": 0
+    },
+    "offset-web": {
+      "capacity_codes": {
+        "0": 13
+      },
+      "counts": {
+        "events.censored": 1,
+        "events.lock9.rc75": 2,
+        "events.receipt.rc0": 3,
+        "sample.censored": 1,
+        "sample.receipt.rc0": 1,
+        "thermal.lock9.rc75": 1,
+        "thermal.receipt.rc0": 9
+      },
+      "events_reusing_health_stamp": 3,
+      "events_without_prior_stamp": 0,
+      "exec_starts": {
+        "pre": 3,
+        "window": 15
+      },
+      "expired": 0,
+      "max_input_age_s": 36,
+      "modes": {
+        "normal": 13
+      },
+      "policy_mismatch": 0,
+      "receipts": 13,
+      "superseded": 0
+    },
+    "standby-both": {
+      "capacity_codes": {
+        "0": 11
+      },
+      "counts": {
+        "events.lock9.rc75": 1,
+        "events.receipt.rc0": 4,
+        "sample.receipt.rc0": 1,
+        "thermal.lock8.rc75": 1,
+        "thermal.lock9.rc75": 4,
+        "thermal.receipt.rc0": 6
+      },
+      "events_reusing_health_stamp": 4,
+      "events_without_prior_stamp": 0,
+      "exec_starts": {
+        "pre": 1,
+        "window": 16
+      },
+      "expired": 0,
+      "max_input_age_s": 35,
+      "modes": {
+        "normal": 11
+      },
+      "policy_mismatch": 0,
+      "receipts": 11,
+      "superseded": 0
+    },
+    "standby-fan": {
+      "capacity_codes": {
+        "0": 13
+      },
+      "counts": {
+        "events.lock9.rc75": 1,
+        "events.receipt.rc0": 4,
+        "sample.receipt.rc0": 1,
+        "thermal.lock8.rc75": 1,
+        "thermal.lock9.rc75": 2,
+        "thermal.receipt.rc0": 8
+      },
+      "events_reusing_health_stamp": 4,
+      "events_without_prior_stamp": 0,
+      "exec_starts": {
+        "pre": 1,
+        "window": 16
+      },
+      "expired": 0,
+      "max_input_age_s": 35,
+      "modes": {
+        "normal": 13
+      },
+      "policy_mismatch": 0,
+      "receipts": 13,
+      "superseded": 0
+    },
+    "standby-ref": {
+      "capacity_codes": {
+        "0": 15
+      },
+      "counts": {
+        "events.lock9.rc75": 1,
+        "events.receipt.rc0": 4,
+        "sample.receipt.rc0": 1,
+        "thermal.receipt.rc0": 10
+      },
+      "events_reusing_health_stamp": 4,
+      "events_without_prior_stamp": 0,
+      "exec_starts": {
+        "pre": 1,
+        "window": 15
+      },
+      "expired": 0,
+      "max_input_age_s": 30,
+      "modes": {
+        "normal": 15
+      },
+      "policy_mismatch": 0,
+      "receipts": 15,
+      "superseded": 0
+    },
+    "standby-web": {
+      "capacity_codes": {
+        "0": 15
+      },
+      "counts": {
+        "events.lock9.rc75": 1,
+        "events.receipt.rc0": 4,
+        "sample.receipt.rc0": 1,
+        "thermal.lock9.rc75": 1,
+        "thermal.receipt.rc0": 10
+      },
+      "events_reusing_health_stamp": 4,
+      "events_without_prior_stamp": 0,
+      "exec_starts": {
+        "pre": 1,
+        "window": 16
+      },
+      "expired": 0,
+      "max_input_age_s": 32,
+      "modes": {
+        "normal": 15
+      },
+      "policy_mismatch": 0,
+      "receipts": 15,
+      "superseded": 0
+    }
+  },
+  "fit": false,
+  "scope": "QK-01 boot trace including censored requests, not only MARK open-close"
+}

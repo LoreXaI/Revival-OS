@@ -94,3 +94,39 @@ In tutte le celle una piccola sonda compilata con la toolchain esistente disting
 Il conteggio per richiesta considera gli inizi interni ai 300 secondi. Le richieste ancora in corso al bordo sono cut e restano fuori dai comandi e dalle pubblicazioni complete. Un esito completo comprende due ruoli, le tre sostituzioni di file e il ritorno del valutatore. L'esecuzione interna di evaluate è distinta dal suo ritorno. Il massimo intervallo tra timestamp interni, l'età della pubblicazione al consumo e l'età SMART dei membri in rotazione sono grandezze separate. Con standby senza attributi il valore mancante resta nullo.
 
 Collision usa avvii separati senza il carico dei servizi, un lock RAID reale del guest e attese limitate dal lanciatore. Nella stessa sessione segue un controllo di stop, poi una contesa su evaluate.lock, il rilascio e un errore iniettato dopo il primo rename. Il file events di questi soli avvii contiene il protocollo di prova testuale. Nessuna delle serie modifica la calibrazione o abilita il banco. Conservare log e input, poi ritirare le copie disco e il materiale TLS provvisorio come per v1.
+
+## Dodici avvii sulla revisione funzionale
+
+Usare la stessa preparazione di QK-01 indicata sopra con la root di base
+`6a9f0aad`, il checkout del simulatore `3a179e4` e la revisione funzionale
+`e08fad1`. Controllare prima l'ELF di produzione ARM dinamico e le otto
+sorgenti rispetto alla distinta di firmware.json nella wiki funzionale v2.
+Il valore di Q è il percorso assoluto di qk01. Impostare PYTHONPATH a Q.
+WORK deve essere una nuova directory privata. La rete resta quella isolata
+del lanciatore QK. Conservarvi le prove e ritirare le copie delle immagini
+e le chiavi di prova dopo le verifiche.
+
+```sh
+export PYTHONPATH="$Q"
+python3 -B integrated.py "$WORK" "$FUNCTIONAL_CHECKOUT" "$EVALUATOR"
+python3 -B integrated_report.py "$WORK" > integrated.json
+python3 -B integrated_lifetimes.py --extract "$WORK" > lifetimes.json
+python3 -B integrated_lifetimes.py --replay lifetimes.json > lifetimes-report.json
+```
+
+La [nota metodologica](lifetimes.md) precisa le condizioni di attribuzione.
+Per ripetere il controllo sull'estratto pubblico basta eseguire il comando
+seguente da questa directory con Python e senza immagini.
+
+```sh
+d=../../wiki/docs/testing/evidence/sys-01/operational-v1
+python3 -B integrated_lifetimes.py --replay "$d/lifetimes.json" | cmp - "$d/lifetimes-report.json"
+python3 -B -m unittest discover
+```
+
+I campi matching_input_stamp contano pubblicazioni con almeno una ricevuta
+dello stesso uptime. Per assegnare un ID usare il secondo riduttore.
+Le righe QKE verificano pending e overflow al momento della lettura.
+La prova letterale last-skip del primo lanciatore non copre i nomi con
+suffisso di ruolo. Usare QKS e la catena dei processi per la contesa.
+Gli esiti grezzi Linux sono codificati come wait status.
