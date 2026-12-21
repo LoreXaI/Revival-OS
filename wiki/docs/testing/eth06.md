@@ -196,7 +196,7 @@ Il prossimo confronto utile mantiene fissi MSS, ritmo e ordine delle READ e vari
 
 ### Finestra TCP e taglio interno alla risposta
 
-QK-W02 ripete in quattro avvii ARM926 isolati lo stesso carico di Samba r4 con dieci READ complete da 122.880 o 122.944 B e varia la finestra TCP annunciata. Con MSS di 1.448 byte, senza timestamp né scala della finestra, il primo taglio interno più frequente cambia così.
+QK-W02 ripete in quattro avvii ARM926 isolati lo stesso carico di Samba r4 con dieci READ complete (due per ciascuna taglia di 120.032, 120.048, 120.064, 122.880 e 122.944 B) e una finale corta. Varia la finestra TCP annunciata. Con MSS di 1.448 byte, senza timestamp né scala della finestra, il primo taglio interno più frequente cambia così.
 
 | Finestra annunciata (B) | Primo taglio (B) | Risposte con questo taglio |
 | ---: | ---: | ---: |
