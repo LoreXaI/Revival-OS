@@ -1,0 +1,169 @@
+{
+  "census_close_ns": 18938216106,
+  "cleanup": true,
+  "coverage": {
+    "health": {
+      "max_reply_gap_ns": 4058177143,
+      "outstanding_overlap_ns": 300590301,
+      "post_sample": true,
+      "samples": 6,
+      "silence_limit_ns": 9000000000,
+      "tail_ns": 0
+    },
+    "irq": {
+      "max_reply_gap_ns": 1452868374,
+      "outstanding_overlap_ns": 851690185,
+      "post_sample": true,
+      "samples": 20,
+      "silence_limit_ns": 3000000000,
+      "tail_ns": 0
+    }
+  },
+  "deadline_ns": 25000000000,
+  "delta_nas": {
+    "bytes_retrans": 165072,
+    "data_segs_out": 35610,
+    "dsack_dups": 0,
+    "total_retrans": 114,
+    "total_rto": 0
+  },
+  "design": "397e8fe0806b97cc27831ea0c021c8597f90473da3052ee4b5e365bcfc197f31",
+  "edges": {
+    "admitted": true,
+    "authorizes_work": false,
+    "block_delta": {
+      "md": {
+        "discard_sectors": 0,
+        "discards": 0,
+        "flushes": 0,
+        "merged_discards": 0,
+        "merged_reads": 0,
+        "merged_writes": 0,
+        "read_sectors": 0,
+        "reads": 0,
+        "write_sectors": 0,
+        "writes": 0
+      },
+      "part0": {
+        "discard_sectors": 0,
+        "discards": 0,
+        "flushes": 0,
+        "merged_discards": 0,
+        "merged_reads": 0,
+        "merged_writes": 0,
+        "read_sectors": 0,
+        "reads": 0,
+        "write_sectors": 0,
+        "writes": 0
+      },
+      "part1": {
+        "discard_sectors": 0,
+        "discards": 0,
+        "flushes": 0,
+        "merged_discards": 0,
+        "merged_reads": 0,
+        "merged_writes": 0,
+        "read_sectors": 0,
+        "reads": 0,
+        "write_sectors": 0,
+        "writes": 0
+      },
+      "whole0": {
+        "discard_sectors": 0,
+        "discards": 0,
+        "flushes": 0,
+        "merged_discards": 0,
+        "merged_reads": 0,
+        "merged_writes": 0,
+        "read_sectors": 0,
+        "reads": 0,
+        "write_sectors": 0,
+        "writes": 0
+      },
+      "whole1": {
+        "discard_sectors": 0,
+        "discards": 0,
+        "flushes": 0,
+        "merged_discards": 0,
+        "merged_reads": 0,
+        "merged_writes": 0,
+        "read_sectors": 0,
+        "reads": 0,
+        "write_sectors": 0,
+        "writes": 0
+      }
+    },
+    "failures": [],
+    "member_delta": [
+      {
+        "acquisitions": 0,
+        "attempts": 0,
+        "power_probes": 1,
+        "wakes": 0
+      },
+      {
+        "acquisitions": 0,
+        "attempts": 0,
+        "power_probes": 1,
+        "wakes": 0
+      }
+    ],
+    "standby_samples": 6,
+    "transition_without_io_between_samples_excluded": false
+  },
+  "end_ns": 18941318179,
+  "fd": {
+    "attempts": 1,
+    "baseline": [
+      29,
+      19,
+      20
+    ],
+    "cold": [
+      28,
+      19,
+      19
+    ],
+    "fd_classes": null,
+    "fit_allowed": false,
+    "release": [
+      29,
+      19,
+      20
+    ],
+    "same_identities_and_sockets": true,
+    "timing_eligible": false
+  },
+  "fit_allowed": false,
+  "freeze": "d69d3f1d0deb0d6adcd8608a5ca6b1f5afaef82e0f6fc40ceeb608485eb2b9a9",
+  "gate": "30d7295649dbdde58d8e9359d1d3b9ea0e9a613f071f2b95205a48353d6f3424",
+  "get": {
+    "budget_ns": 20767265699,
+    "bytes": 51380224,
+    "dashboard": false,
+    "duration_ns": 4086955359,
+    "guard_manifest": "fa9aca517b092ad212915023a898724db4b945c346824bcc5c1bcbf4989df03d",
+    "sha256": "aad1a238b705cba837f47119f42a40f58d4271ebc33fff0be04eed37bc908c62",
+    "sink_ns": [
+      1217014429,
+      1306090262,
+      2579098773,
+      2678990360,
+      3866612857,
+      4077317347,
+      4086943939
+    ],
+    "tcp_segments_retransmitted": 114
+  },
+  "guard_clock": "host ns from first peer",
+  "halt_ns": 20096240370,
+  "inventory_n": 37,
+  "major_faults": 0,
+  "manifest": "e5514f25e5acd4d2a84c83b1f0e66d557da308473f62e348d9a93f7baa3b0ac0",
+  "postflight": true,
+  "profile": "e08-standby",
+  "publication_max_age_s": 34,
+  "stage": "stock",
+  "timing_eligible": false,
+  "worker_ticks": 197
+}

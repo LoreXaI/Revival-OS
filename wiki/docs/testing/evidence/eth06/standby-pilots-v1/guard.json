@@ -1,0 +1,141 @@
+{
+  "census_close_ns": 9251308319,
+  "cleanup": true,
+  "coverage": {
+    "health": {
+      "max_reply_gap_ns": 4008088380,
+      "outstanding_overlap_ns": 150288010,
+      "post_sample": true,
+      "samples": 4,
+      "silence_limit_ns": 9000000000,
+      "tail_ns": 0
+    },
+    "irq": {
+      "max_reply_gap_ns": 1052467356,
+      "outstanding_overlap_ns": 400941832,
+      "post_sample": true,
+      "samples": 12,
+      "silence_limit_ns": 3000000000,
+      "tail_ns": 0
+    }
+  },
+  "deadline_ns": 25000000000,
+  "design": "397e8fe0806b97cc27831ea0c021c8597f90473da3052ee4b5e365bcfc197f31",
+  "edges": {
+    "admitted": true,
+    "authorizes_work": false,
+    "block_delta": {
+      "md": {
+        "discard_sectors": 0,
+        "discards": 0,
+        "flushes": 0,
+        "merged_discards": 0,
+        "merged_reads": 0,
+        "merged_writes": 0,
+        "read_sectors": 0,
+        "reads": 0,
+        "write_sectors": 0,
+        "writes": 0
+      },
+      "part0": {
+        "discard_sectors": 0,
+        "discards": 0,
+        "flushes": 0,
+        "merged_discards": 0,
+        "merged_reads": 0,
+        "merged_writes": 0,
+        "read_sectors": 0,
+        "reads": 0,
+        "write_sectors": 0,
+        "writes": 0
+      },
+      "part1": {
+        "discard_sectors": 0,
+        "discards": 0,
+        "flushes": 0,
+        "merged_discards": 0,
+        "merged_reads": 0,
+        "merged_writes": 0,
+        "read_sectors": 0,
+        "reads": 0,
+        "write_sectors": 0,
+        "writes": 0
+      },
+      "whole0": {
+        "discard_sectors": 0,
+        "discards": 0,
+        "flushes": 0,
+        "merged_discards": 0,
+        "merged_reads": 0,
+        "merged_writes": 0,
+        "read_sectors": 0,
+        "reads": 0,
+        "write_sectors": 0,
+        "writes": 0
+      },
+      "whole1": {
+        "discard_sectors": 0,
+        "discards": 0,
+        "flushes": 0,
+        "merged_discards": 0,
+        "merged_reads": 0,
+        "merged_writes": 0,
+        "read_sectors": 0,
+        "reads": 0,
+        "write_sectors": 0,
+        "writes": 0
+      }
+    },
+    "failures": [],
+    "member_delta": [
+      {
+        "acquisitions": 0,
+        "attempts": 0,
+        "power_probes": 1,
+        "wakes": 0
+      },
+      {
+        "acquisitions": 0,
+        "attempts": 0,
+        "power_probes": 1,
+        "wakes": 0
+      }
+    ],
+    "standby_samples": 4,
+    "transition_without_io_between_samples_excluded": false
+  },
+  "end_ns": 9254483963,
+  "fit_allowed": false,
+  "freeze": "66aaafd1a78e46410486f85cd1e25e15d505e4c6d81d2daa99756bcb6ac5adb8",
+  "gate": "218c630e8fb159084e544ee832450f32c02555ca315843b83ba9049ac9fbc8cb",
+  "guard_clock": "host ns from first peer",
+  "halt_ns": 12080771828,
+  "inventory_n": 28,
+  "manifest": "fa9aca517b092ad212915023a898724db4b945c346824bcc5c1bcbf4989df03d",
+  "parity": {
+    "calls": [
+      "shell-1",
+      "helper-1",
+      "helper-2",
+      "shell-2"
+    ],
+    "durations_ns": [
+      3079164621,
+      963710718,
+      1413910151,
+      2399909314
+    ],
+    "fd_totals": [
+      66,
+      66,
+      66,
+      66
+    ],
+    "verdict": "same_members_and_descriptors"
+  },
+  "postflight": true,
+  "profile": "e08-standby",
+  "publication_max_age_s": 31,
+  "stage": "guard",
+  "timing_eligible": false
+}

@@ -372,6 +372,24 @@ Su ogni finestra il supervisore deve verificare identità, profilo, generazioni,
 
 Le [previsioni per fase](evidence/eth06/standby-v1/forecasts.json) sono tratte dalla griglia precedente. Nel caso centrale, a parità di fase, il quarto risparmio ordinato su otto è 105,1 ms per direct e 16,6 ms per socket rispetto ad A. Il pavimento di risoluzione della CPU complessiva è 100 ms. La distinzione sperimentale di direct dipende quindi dai nuovi margini. Il profilo resta escluso dal punteggio predittivo e dalla taratura. [Manifesto del piano](evidence/eth06/standby-v1/manifest.json) e [impronte](evidence/eth06/standby-v1/SHA256SUMS.txt) precedono la qualifica fisica.
 
+##### Qualifica fisica dei due piloti in standby
+
+Con il solo fix storage e S1 ordinario il GET cifrato da 49 MiB in RAM ha richiesto **4,087 s (11,989 MiB/s)**. Il digest è corretto. La dashboard autonoma era in servizio, senza richieste periodiche del benchmark. Le 114 ritrasmissioni del NAS per 165.072 byte escludono l’uso di questo valore come riferimento prestazionale. Rimangono separati il GET RAM-05 in rotazione e il futuro confronto A/A con dashboard.
+
+| Verifica | [Parità senza client](evidence/eth06/standby-pilots-v1/guard.json) | [GET diagnostico](evidence/eth06/standby-pilots-v1/stock.json) |
+|---|---:|---:|
+| Descrittori | 66 / 66 / 66 / 66 | 66 → 68 → 68 |
+| Campioni salute / IRQ | 4 / 12 | 6 / 20 |
+| Ultimo campione successivo alla finestra | Entrambi | Entrambi |
+| Variazione dei contatori I/O su RAID, dischi e partizioni | 0 | 0 |
+| Risvegli registrati / tentativi SMART | 0 / 0 | 0 / 0 |
+
+Il primo controllo ha trovato i due dischi ancora attivi. Il turno è rimasto fermo fino alla pubblicazione dello standby naturale. La parità ha verificato l’ordine shell, C, C, shell sullo stesso listener. Nel GET il numero di descrittori dopo la chiusura coincide con quello della stessa istanza dopo la negoziazione. La custodia si è conclusa entro il limite di 25 s. I controlli successivi e la pulizia sono riusciti. La cadenza ordinaria delle sonde energetiche è rimasta attiva. Le osservazioni non escludono un transitorio senza I/O fra campioni.
+
+Gli intervalli di consegna del pilota sono 1.217, 89, 1.273, 100, 1.188, 211 e 10 ms. Anche qui i primi sei blocchi arrivano a coppie. Il pilota resta separato dall’analisi retrospettiva dei 33 GET.
+
+Prima di iniziare le sei coppie con dashboard, il piano prevede di interrompere la serie se un caso già chiuso ha una ritrasmissione sul socket mittente del NAS o un major fault del worker. La procedura storica poteva proseguire per raccogliere dati descrittivi. Rimane il requisito di dodici finestre valide, senza sostituzioni né decisioni su mediane parziali. [Manifesto dei piloti](evidence/eth06/standby-pilots-v1/manifest.json) e [impronte dei file](evidence/eth06/standby-pilots-v1/SHA256SUMS.txt).
+
 **Ordine delle modifiche SYS-01.** La [selezione su nove avvii di QK-01](evidence/eth06/resume-v2/selection.json) privilegia il web autonomo. A parità di cicli, la variante riduce da 36 a 30 le creazioni per controllo LAN/TLS. La stima su 300 s è di 648, 660 e 648 creazioni evitate nelle tre fasi. La [doppia composizione offline](evidence/eth06/resume-v2/web-image.json) conserva i nove file storage e cambia soltanto la libreria web. Il ritorno usa l'immagine originale verificata. La prova non misura risparmio CPU sul NAS. I sensori restano separati e subordinati a continuità del PIC, freschezza dei dati e ripiego sicuro.
 
 La [prova di recupero in QEMU ARM926](evidence/eth06/resume-v2/web-rescue.json) ha eseguito i due percorsi e08 → web → e08 e web → e08 → web su supporti virtuali distinti. Sei avvii di soccorso senza rete, quattro riletture di p1, contenuto di p2 e GPT invariati, digest integrale del disco ripristinato in entrambi i versi. Due chiavi errate e quattro tentativi con p2 montata sono stati respinti. SWUpdate prepara su una copia separata. Il soccorso riceve il pacchetto già predisposto sul disco di prova. Rimangono da verificare la continuità sullo stesso supporto e l'avvio dei servizi della variante.

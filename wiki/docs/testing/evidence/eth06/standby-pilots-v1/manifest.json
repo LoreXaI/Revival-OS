@@ -1,0 +1,20 @@
+{
+  "attachments": {
+    "guard.json": "46cf43a490e0a83494a2501df6f296c4f38a16fc75debc0eb95bd9e8f08ee2d9",
+    "stock.json": "1e0f67fa8869df8d2c0664766daa428855d514c93dc40441fe3d7dcfd46eee33"
+  },
+  "reproduce": [
+    "sha256sum -c SHA256SUMS.txt",
+    "Check stock.get.guard_manifest against guard.manifest and divide 49 by stock.get.duration_ns / 1e9."
+  ],
+  "scope": "Two functional pilots in standby. No benchmark dashboard requests. No detected I/O or wake in the sampled intervals. A transient without I/O between probes remains possible. No speed comparison or recalibration.",
+  "sources": {
+    "design_commit": "ef7d2f88441277d5341de11423744f0f046efed0",
+    "policy": "194d0d07124c22bed0326f527c60b71506894ffb2c9ca465161ae3995fc65677",
+    "preflight_hold_sha256": "180dfb7cdfe62c25cb59276b196df3b91999c0ba1da7e89cff304004eb4635fd",
+    "review": "d7a9c193f8af64f8c99a312a245ab29968e02b8f407864aee42451156fd780e1",
+    "scope": "Physical H3 e08 stock. Natural standby. Both pilots exclude scoring."
+  },
+  "topic": "eth06",
+  "version": "standby-pilots-v1"
+}
