@@ -52,3 +52,9 @@ python3 -B close_test.py "$QEMU" -cpu arm926 -L "$P" "$T/fixture.arm"
 ~~~
 
 Serve ancora il controllo sul lato PC. Dopo aver chiuso stdin attendere entrambi gli EOF, verificare codice di uscita, assenza di byte residui e richieste pendenti. Un annullamento deve fermare entrambi i canali, anche durante l'avvio. Verificare anche la cadenza e una risposta a un nuovo invio dopo la fine del lavoro per ogni ruolo. Il successo delle pipe sintetiche lascia aperte la qualificazione del trasporto sul banco e l'equivalenza con il profilo dei dischi.
+
+### Scadenze dei lettori su pipe locali
+
+Da questa directory eseguire `python3 -B deadline_test.py "$T/fixture"` con percorso assoluto e asserzioni attive su Linux. Le nove coppie comprendono una chiusura con entrambi i campioni finali e, per ogni ruolo, lettore sospeso prima o dopo la prima risposta, uscita interrotta e richiesta troncata. Si controllano scadenze iniziali di 10 e 8 secondi e silenzi di 9 e 3 secondi rispettivamente per salute e IRQ. Il proprietario del processo verifica la chiusura. Un figlio sospeso non consuma il segnale di terminazione e richiede uccisione esplicita e raccolta. I 100 ms di attesa in quel caso appartengono alla fixture.
+
+In SYS-01 i 18 figli locali sono stati raccolti. La verifica indipendente col supervisore PC su pipe locali ha accettato due cicli nominali, prima e dopo dieci arresti attesi. Il supervisore ha segnalato il figlio ancora sospeso e il proprietario ne ha completato la raccolta. Resta da attestare la pulizia del processo remoto anche dopo perdita del canale SSH. Un profilo per dischi attivi respinge lo standby e richiede il listener privato previsto. Nessuna equivalenza implicita per profili diversi.
