@@ -24,7 +24,8 @@ def check(directory=DATA):
     samples = json.loads(gzip.decompress((directory / "reader.json.gz").read_bytes()))
     results = parity.report(samples)
     errors = score.score(results, prior)
-    for name, value in (("stock", control), ("accounts", accounts), ("measured", results), ("residuals", errors)):
+    for name, value in (("stock", control), ("accounts", accounts), ("measured", results), ("residuals", errors),
+                        ("qd1", parity.first_depth(results))):
         if value != read(name + ".json"):
             raise ValueError(f"{name} mismatch")
     return control, results, errors

@@ -102,3 +102,23 @@ def report(samples):
                                passed=gain is not None and gain >= 5 and not any(p["issues"] for p in pairs)))
     return dict(rows=rows, groups=groups, schema="mem03-md-observed-v1", source_kind="physical",
                 profile="X0D", fit_allowed=False)
+
+
+def first_depth(report):
+    """Post-hoc decomposition only. Neither arm is the kernel MD path."""
+    comparisons = []
+    for size in (16384, 262144):
+        pairs = []
+        for rep in (1, 2, 3):
+            block = {x["arm"]: x for x in report["rows"]
+                     if (x["size_B"], x["replica"]) == (size, rep)}
+            c, q = block["cpu"], block["qd1"]
+            require(c["reader_bytes_H"] and c["p95_gap_H_ns"] and q["p95_gap_H_ns"], "coverage")
+            d = q["reader_bytes_H"]-c["reader_bytes_H"]
+            pairs.append(dict(test=q["id"], control=c["id"], gain_B=d,
+                              gain_pct=100*d/c["reader_bytes_H"],
+                              p95_delta_ns=q["p95_gap_H_ns"]-c["p95_gap_H_ns"],
+                              parity_delta_ns=q["xor_wall_ns"]-c["xor_wall_ns"]))
+        comparisons.append(dict(size_B=size, pairs=pairs, median_pct=median(p["gain_pct"] for p in pairs)))
+    return dict(control="scalar-u32", test="DMAengine QD1", decision_eligible=False,
+                fit_allowed=False, groups=comparisons)
