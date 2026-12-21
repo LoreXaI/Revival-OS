@@ -1,0 +1,1079 @@
+{
+  "fit_allowed": false,
+  "manifest_sha256": "6b81c8a55da8cf22fbd97b55cdf9047166387a84cd61d689d07d10315e1a390b",
+  "role": "screen",
+  "rows": [
+    {
+      "MiB": 8,
+      "balance": {
+        "assumed_fcs_B": 4,
+        "assumed_header_B": 66,
+        "excess_excluding_fcs_B": 371646,
+        "extra_frames": 5631,
+        "fit_allowed": false,
+        "residual_B": 0,
+        "scope": "port"
+      },
+      "fit_allowed": false,
+      "headroom": true,
+      "health": {
+        "attr_age_s": null,
+        "cache_stale_members": 6,
+        "cadence_s": 1800,
+        "fresh_measurement": false,
+        "member_observations": 6,
+        "power": "standby",
+        "samples": 3,
+        "source": "diagnostic-cache"
+      },
+      "id": "eth06-f1-ge0-standby-pilot-01",
+      "mac": {
+        "good_frames_received": 547,
+        "good_frames_sent": 6019,
+        "good_octets_sent": 8830746,
+        "rx_dropped": 0,
+        "rx_errors": 0,
+        "tx_bytes": 8435024,
+        "tx_dropped": 0,
+        "tx_errors": 0,
+        "tx_packets": 388
+      },
+      "rate_MiB_s": 4,
+      "rate_match": true,
+      "rx": {
+        "body_Mbit_s": 33.39432990177648,
+        "body_MiB_s": 3.9809143426151845,
+        "drain_ns": 2050,
+        "host_busy_ns_per_MiB": 51250000.0,
+        "max_gap_ns": 27601366,
+        "max_lag_ns": 0,
+        "netdev": {
+          "collisions": 0,
+          "rx_bytes": 8779989,
+          "rx_crc_errors": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0,
+          "rx_over_errors": 0,
+          "rx_packets": 5914,
+          "tx_bytes": 51035,
+          "tx_dropped": 0,
+          "tx_errors": 0,
+          "tx_fifo_errors": 0,
+          "tx_packets": 460
+        },
+        "post_upper_ns": 2767829,
+        "pre_upper_ns": 2927260,
+        "process_cpu_fraction": 0.0031746393417196946,
+        "process_cpu_ns_per_MiB": 792605.0,
+        "progress_ns": [
+          242208475,
+          492291711,
+          742411057,
+          992237021,
+          1242218126,
+          1492386533,
+          1742300218,
+          1993888669
+        ],
+        "start_to_first_block_ns": 3453176,
+        "tick_ns": 10000000.0,
+        "ticks": [
+          29,
+          0,
+          11,
+          3148,
+          2,
+          0,
+          1,
+          0
+        ]
+      },
+      "source": "ge0",
+      "tail": {
+        "block_B": 65536,
+        "dsack_dups": 0,
+        "fit_allowed": false,
+        "host_loss_probes": 0,
+        "mean_retrans_B": null,
+        "remainder_B": 376,
+        "retrans": 0,
+        "retrans_B": 0,
+        "rto_count": 0,
+        "stable_endpoint_mss": 1448,
+        "tail_residual_B": null
+      },
+      "target": "ryzen",
+      "transport": {
+        "flow_id": "one",
+        "ratios": {
+          "retrans_B_per_sent_B": 0.0,
+          "retrans_per_acked_MiB": 0.0,
+          "retrans_per_data_seg_out": 0.0
+        },
+        "receiver": {
+          "delta": {
+            "busy_time": 0,
+            "bytes_acked": 0,
+            "bytes_received": 8388608,
+            "bytes_retrans": 0,
+            "bytes_sent": 0,
+            "data_segs_in": 5888,
+            "data_segs_out": 0,
+            "dsack_dups": 0,
+            "rcv_ooopack": 0,
+            "reord_seen": 0,
+            "rwnd_limited": 0,
+            "sndbuf_limited": 0,
+            "total_retrans": 0,
+            "total_rto": 0,
+            "total_rto_recoveries": 0,
+            "total_rto_time": 0
+          },
+          "ends": [
+            {
+              "notsent_bytes": 0,
+              "rqueue": 0,
+              "rto": 205000,
+              "rtt": 140,
+              "snd_cwnd": 10,
+              "snd_mss": 1448,
+              "unacked": 0,
+              "wqueue": 0
+            },
+            {
+              "notsent_bytes": 0,
+              "rqueue": 0,
+              "rto": 205000,
+              "rtt": 140,
+              "snd_cwnd": 10,
+              "snd_mss": 1448,
+              "unacked": 0,
+              "wqueue": 0
+            }
+          ],
+          "host_global": {
+            "TCPBacklogDrop": 0,
+            "TCPDSACKRecv": 0,
+            "TCPFastRetrans": 0,
+            "TCPLossProbes": 0,
+            "TCPSpuriousRTOs": 0,
+            "TCPSpuriousRtxHostQueues": 0,
+            "TCPTimeouts": 0,
+            "TcpInCsumErrors": 0
+          },
+          "span_ns": 2000113004
+        },
+        "sender": {
+          "delta": {
+            "busy_time": 0,
+            "bytes_acked": 8388608,
+            "bytes_received": 0,
+            "bytes_retrans": 0,
+            "bytes_sent": 8388608,
+            "data_segs_in": 0,
+            "data_segs_out": 5888,
+            "dsack_dups": 0,
+            "rcv_ooopack": 0,
+            "reord_seen": 0,
+            "rwnd_limited": 0,
+            "sndbuf_limited": 0,
+            "total_retrans": 0,
+            "total_rto": 0,
+            "total_rto_recoveries": 0,
+            "total_rto_time": 0
+          },
+          "ends": [
+            {
+              "notsent_bytes": 0,
+              "rqueue": 0,
+              "rto": 200000,
+              "rtt": 120,
+              "snd_cwnd": 10,
+              "snd_mss": 1448,
+              "unacked": 0,
+              "wqueue": 0
+            },
+            {
+              "notsent_bytes": 0,
+              "rqueue": 0,
+              "rto": 210000,
+              "rtt": 634,
+              "snd_cwnd": 72,
+              "snd_mss": 1448,
+              "unacked": 0,
+              "wqueue": 0
+            }
+          ],
+          "host_global": {
+            "TCPBacklogDrop": 0,
+            "TCPDSACKRecv": 0,
+            "TCPFastRetrans": 0,
+            "TCPLossProbes": 0,
+            "TCPSpuriousRTOs": 0,
+            "TCPSpuriousRtxHostQueues": 0,
+            "TCPTimeouts": 0,
+            "TcpInCsumErrors": 0
+          },
+          "span_ns": 2004720285
+        },
+        "window_id": "eth06-f1-ge0-standby-pilot-01"
+      },
+      "tx": {
+        "body_Mbit_s": 33.39774212220004,
+        "body_MiB_s": 3.9813211109876687,
+        "drain_ns": 8231090,
+        "host_busy_ns_per_MiB": 83750000.0,
+        "max_gap_ns": 27596010,
+        "max_lag_ns": 12499420,
+        "netdev": {
+          "collisions": 0,
+          "rx_bytes": 34227,
+          "rx_crc_errors": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0,
+          "rx_over_errors": 0,
+          "rx_packets": 461,
+          "tx_bytes": 8414156,
+          "tx_dropped": 0,
+          "tx_errors": 0,
+          "tx_fifo_errors": 0,
+          "tx_packets": 294
+        },
+        "post_upper_ns": 10264565,
+        "pre_upper_ns": 2194085,
+        "process_cpu_fraction": 0.01661864830580999,
+        "process_cpu_ns_per_MiB": 4142943.125,
+        "progress_ns": [
+          241993335,
+          492079995,
+          742199760,
+          992018260,
+          1242001100,
+          1492175975,
+          1742086190,
+          1993684955
+        ],
+        "start_to_first_block_ns": 673695,
+        "tick_ns": 10000000.0,
+        "ticks": [
+          15,
+          0,
+          51,
+          134,
+          0,
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "MiB": 8,
+      "balance": {
+        "assumed_fcs_B": 4,
+        "assumed_header_B": 66,
+        "excess_excluding_fcs_B": 264,
+        "extra_frames": 4,
+        "fit_allowed": false,
+        "residual_B": 0,
+        "scope": "port"
+      },
+      "fit_allowed": false,
+      "headroom": true,
+      "health": {
+        "attr_age_s": null,
+        "cache_stale_members": 6,
+        "cadence_s": 1800,
+        "fresh_measurement": false,
+        "member_observations": 6,
+        "power": "standby",
+        "samples": 3,
+        "source": "diagnostic-cache"
+      },
+      "id": "eth06-f1-ge0-standby-pilot-02",
+      "mac": {
+        "good_frames_received": 5984,
+        "good_frames_sent": 425,
+        "good_octets_sent": 43506,
+        "rx_dropped": 0,
+        "rx_errors": 0,
+        "tx_bytes": 41542,
+        "tx_dropped": 0,
+        "tx_errors": 0,
+        "tx_packets": 421
+      },
+      "rate_MiB_s": 4,
+      "rate_match": true,
+      "rx": {
+        "body_Mbit_s": 33.52157608323295,
+        "body_MiB_s": 3.996083269504661,
+        "drain_ns": 11610,
+        "host_busy_ns_per_MiB": 250000000.0,
+        "max_gap_ns": 26732170,
+        "max_lag_ns": 0,
+        "netdev": {
+          "collisions": 0,
+          "rx_bytes": 8806317,
+          "rx_crc_errors": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0,
+          "rx_over_errors": 0,
+          "rx_packets": 5910,
+          "tx_bytes": 24603,
+          "tx_dropped": 0,
+          "tx_errors": 0,
+          "tx_fifo_errors": 0,
+          "tx_packets": 346
+        },
+        "post_upper_ns": 2063975,
+        "pre_upper_ns": 6868720,
+        "process_cpu_fraction": 0.05139262926105447,
+        "process_cpu_ns_per_MiB": 12765226.25,
+        "progress_ns": [
+          233773320,
+          486334885,
+          733895095,
+          983372505,
+          1233217850,
+          1483396395,
+          1733432430,
+          1986319970
+        ],
+        "start_to_first_block_ns": 770620,
+        "tick_ns": 10000000.0,
+        "ticks": [
+          78,
+          0,
+          115,
+          0,
+          0,
+          0,
+          7,
+          0
+        ]
+      },
+      "source": "ryzen",
+      "tail": {
+        "block_B": 65536,
+        "dsack_dups": 9,
+        "fit_allowed": false,
+        "host_loss_probes": 9,
+        "mean_retrans_B": 376.0,
+        "remainder_B": 376,
+        "retrans": 9,
+        "retrans_B": 3384,
+        "rto_count": 0,
+        "stable_endpoint_mss": 1448,
+        "tail_residual_B": 0
+      },
+      "target": "ge0",
+      "transport": {
+        "flow_id": "one",
+        "ratios": {
+          "retrans_B_per_sent_B": 0.0004032415664838575,
+          "retrans_per_acked_MiB": 1.125,
+          "retrans_per_data_seg_out": 0.001526199762591148
+        },
+        "receiver": {
+          "delta": {
+            "busy_time": 0,
+            "bytes_acked": 0,
+            "bytes_received": 8388608,
+            "bytes_retrans": 0,
+            "bytes_sent": 0,
+            "data_segs_in": 5897,
+            "data_segs_out": 0,
+            "dsack_dups": 0,
+            "rcv_ooopack": 0,
+            "reord_seen": 0,
+            "rwnd_limited": 0,
+            "sndbuf_limited": 0,
+            "total_retrans": 0,
+            "total_rto": 0,
+            "total_rto_recoveries": 0,
+            "total_rto_time": 0
+          },
+          "ends": [
+            {
+              "notsent_bytes": 0,
+              "rqueue": 0,
+              "rto": 200000,
+              "rtt": 235,
+              "snd_cwnd": 10,
+              "snd_mss": 1448,
+              "unacked": 0,
+              "wqueue": 0
+            },
+            {
+              "notsent_bytes": 0,
+              "rqueue": 0,
+              "rto": 200000,
+              "rtt": 235,
+              "snd_cwnd": 10,
+              "snd_mss": 1448,
+              "unacked": 0,
+              "wqueue": 0
+            }
+          ],
+          "host_global": {
+            "TCPBacklogDrop": 0,
+            "TCPDSACKRecv": 0,
+            "TCPFastRetrans": 0,
+            "TCPLossProbes": 0,
+            "TCPSpuriousRTOs": 0,
+            "TCPSpuriousRtxHostQueues": 0,
+            "TCPTimeouts": 0,
+            "TcpInCsumErrors": 0
+          },
+          "span_ns": 1993916395
+        },
+        "sender": {
+          "delta": {
+            "busy_time": 210000,
+            "bytes_acked": 8388608,
+            "bytes_received": 0,
+            "bytes_retrans": 3384,
+            "bytes_sent": 8391992,
+            "data_segs_in": 0,
+            "data_segs_out": 5897,
+            "dsack_dups": 9,
+            "rcv_ooopack": 0,
+            "reord_seen": 0,
+            "rwnd_limited": 0,
+            "sndbuf_limited": 0,
+            "total_retrans": 9,
+            "total_rto": 0,
+            "total_rto_recoveries": 0,
+            "total_rto_time": 0
+          },
+          "ends": [
+            {
+              "notsent_bytes": 0,
+              "rqueue": 0,
+              "rto": 206000,
+              "rtt": 130,
+              "snd_cwnd": 10,
+              "snd_mss": 1448,
+              "unacked": 0,
+              "wqueue": 0
+            },
+            {
+              "notsent_bytes": 0,
+              "rqueue": 0,
+              "rto": 202000,
+              "rtt": 1576,
+              "snd_cwnd": 48,
+              "snd_mss": 1448,
+              "unacked": 0,
+              "wqueue": 0
+            }
+          ],
+          "host_global": {
+            "TCPBacklogDrop": 0,
+            "TCPDSACKRecv": 9,
+            "TCPFastRetrans": 0,
+            "TCPLossProbes": 9,
+            "TCPSpuriousRTOs": 0,
+            "TCPSpuriousRtxHostQueues": 0,
+            "TCPTimeouts": 0,
+            "TcpInCsumErrors": 0
+          },
+          "span_ns": 1991681576
+        },
+        "window_id": "eth06-f1-ge0-standby-pilot-02"
+      },
+      "tx": {
+        "body_Mbit_s": 33.5536063213101,
+        "body_MiB_s": 3.9999015714299793,
+        "drain_ns": 4191674,
+        "host_busy_ns_per_MiB": 73750000.0,
+        "max_gap_ns": 16005976,
+        "max_lag_ns": 450740,
+        "netdev": {
+          "collisions": 0,
+          "rx_bytes": 23632,
+          "rx_crc_errors": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0,
+          "rx_over_errors": 0,
+          "rx_packets": 342,
+          "tx_bytes": 8782129,
+          "tx_dropped": 0,
+          "tx_errors": 0,
+          "tx_fifo_errors": 0,
+          "tx_packets": 5906
+        },
+        "post_upper_ns": 7235635,
+        "pre_upper_ns": 2924300,
+        "process_cpu_fraction": 0.001788903923879611,
+        "process_cpu_ns_per_MiB": 443747.5,
+        "progress_ns": [
+          234443565,
+          484645152,
+          734644907,
+          984427110,
+          1234432646,
+          1484424751,
+          1734428946,
+          1984423831
+        ],
+        "start_to_first_block_ns": 20360,
+        "tick_ns": 10000000.0,
+        "ticks": [
+          43,
+          0,
+          16,
+          3119,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "MiB": 8,
+      "balance": {
+        "assumed_fcs_B": 4,
+        "assumed_header_B": 66,
+        "excess_excluding_fcs_B": 371664,
+        "extra_frames": 5631,
+        "fit_allowed": false,
+        "residual_B": 18,
+        "scope": "port"
+      },
+      "fit_allowed": false,
+      "headroom": true,
+      "health": {
+        "attr_age_s": null,
+        "cache_stale_members": 6,
+        "cadence_s": 1800,
+        "fresh_measurement": false,
+        "member_observations": 6,
+        "power": "standby",
+        "samples": 3,
+        "source": "diagnostic-cache"
+      },
+      "id": "eth06-f1-ge0-standby-pilot-03",
+      "mac": {
+        "good_frames_received": 330,
+        "good_frames_sent": 5976,
+        "good_octets_sent": 8819265,
+        "rx_dropped": 0,
+        "rx_errors": 0,
+        "tx_bytes": 8423697,
+        "tx_dropped": 0,
+        "tx_errors": 0,
+        "tx_packets": 345
+      },
+      "rate_MiB_s": 4,
+      "rate_match": true,
+      "rx": {
+        "body_Mbit_s": 33.400342148291124,
+        "body_MiB_s": 3.9816310582507994,
+        "drain_ns": 19581,
+        "host_busy_ns_per_MiB": 0.0,
+        "max_gap_ns": 26744174,
+        "max_lag_ns": 0,
+        "netdev": {
+          "collisions": 0,
+          "rx_bytes": 8777282,
+          "rx_crc_errors": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0,
+          "rx_over_errors": 0,
+          "rx_packets": 5889,
+          "tx_bytes": 16544,
+          "tx_dropped": 0,
+          "tx_errors": 0,
+          "tx_fifo_errors": 0,
+          "tx_packets": 250
+        },
+        "post_upper_ns": 1896487,
+        "pre_upper_ns": 1919463,
+        "process_cpu_fraction": 0.015454823893508595,
+        "process_cpu_ns_per_MiB": 3858819.5,
+        "progress_ns": [
+          243730485,
+          493527729,
+          743658028,
+          993537720,
+          1243717331,
+          1493720513,
+          1743653157,
+          1993529758
+        ],
+        "start_to_first_block_ns": 3940819,
+        "tick_ns": 10000000.0,
+        "ticks": [
+          0,
+          0,
+          0,
+          791,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "source": "ge0",
+      "tail": {
+        "block_B": 65536,
+        "dsack_dups": 0,
+        "fit_allowed": false,
+        "host_loss_probes": 0,
+        "mean_retrans_B": null,
+        "remainder_B": 376,
+        "retrans": 0,
+        "retrans_B": 0,
+        "rto_count": 0,
+        "stable_endpoint_mss": 1448,
+        "tail_residual_B": null
+      },
+      "target": "i3",
+      "transport": {
+        "flow_id": "one",
+        "ratios": {
+          "retrans_B_per_sent_B": 0.0,
+          "retrans_per_acked_MiB": 0.0,
+          "retrans_per_data_seg_out": 0.0
+        },
+        "receiver": {
+          "delta": {
+            "busy_time": 0,
+            "bytes_acked": 0,
+            "bytes_received": 8388608,
+            "bytes_retrans": 0,
+            "bytes_sent": 0,
+            "data_segs_in": 5888,
+            "data_segs_out": 0,
+            "dsack_dups": 0,
+            "rcv_ooopack": 0,
+            "reord_seen": 0,
+            "rwnd_limited": 0,
+            "sndbuf_limited": 0,
+            "total_retrans": 0,
+            "total_rto": 0,
+            "total_rto_recoveries": 0,
+            "total_rto_time": 0
+          },
+          "ends": [
+            {
+              "notsent_bytes": 0,
+              "rqueue": 0,
+              "rto": 201000,
+              "rtt": 339,
+              "snd_cwnd": 10,
+              "snd_mss": 1448,
+              "unacked": 0,
+              "wqueue": 0
+            },
+            {
+              "notsent_bytes": 0,
+              "rqueue": 0,
+              "rto": 201000,
+              "rtt": 339,
+              "snd_cwnd": 10,
+              "snd_mss": 1448,
+              "unacked": 0,
+              "wqueue": 0
+            }
+          ],
+          "host_global": {
+            "TCPBacklogDrop": 0,
+            "TCPDSACKRecv": 0,
+            "TCPFastRetrans": 0,
+            "TCPLossProbes": 0,
+            "TCPSpuriousRTOs": 0,
+            "TCPSpuriousRtxHostQueues": 0,
+            "TCPTimeouts": 0,
+            "TcpInCsumErrors": 0
+          },
+          "span_ns": 1999386305
+        },
+        "sender": {
+          "delta": {
+            "busy_time": 0,
+            "bytes_acked": 8388608,
+            "bytes_received": 0,
+            "bytes_retrans": 0,
+            "bytes_sent": 8388608,
+            "data_segs_in": 0,
+            "data_segs_out": 5888,
+            "dsack_dups": 0,
+            "rcv_ooopack": 0,
+            "reord_seen": 0,
+            "rwnd_limited": 0,
+            "sndbuf_limited": 0,
+            "total_retrans": 0,
+            "total_rto": 0,
+            "total_rto_recoveries": 0,
+            "total_rto_time": 0
+          },
+          "ends": [
+            {
+              "notsent_bytes": 0,
+              "rqueue": 0,
+              "rto": 210000,
+              "rtt": 499,
+              "snd_cwnd": 10,
+              "snd_mss": 1448,
+              "unacked": 0,
+              "wqueue": 0
+            },
+            {
+              "notsent_bytes": 0,
+              "rqueue": 0,
+              "rto": 210000,
+              "rtt": 813,
+              "snd_cwnd": 84,
+              "snd_mss": 1448,
+              "unacked": 0,
+              "wqueue": 0
+            }
+          ],
+          "host_global": {
+            "TCPBacklogDrop": 0,
+            "TCPDSACKRecv": 0,
+            "TCPFastRetrans": 0,
+            "TCPLossProbes": 0,
+            "TCPSpuriousRTOs": 0,
+            "TCPSpuriousRtxHostQueues": 0,
+            "TCPTimeouts": 0,
+            "TcpInCsumErrors": 0
+          },
+          "span_ns": 2006039225
+        },
+        "window_id": "eth06-f1-ge0-standby-pilot-03"
+      },
+      "tx": {
+        "body_Mbit_s": 33.401228444658244,
+        "body_MiB_s": 3.9817367130110553,
+        "drain_ns": 9844765,
+        "host_busy_ns_per_MiB": 81250000.0,
+        "max_gap_ns": 26735840,
+        "max_lag_ns": 13184960,
+        "netdev": {
+          "collisions": 0,
+          "rx_bytes": 19325,
+          "rx_crc_errors": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0,
+          "rx_over_errors": 0,
+          "rx_packets": 265,
+          "tx_bytes": 8407833,
+          "tx_dropped": 0,
+          "tx_errors": 0,
+          "tx_fifo_errors": 0,
+          "tx_packets": 274
+        },
+        "post_upper_ns": 11882310,
+        "pre_upper_ns": 2200175,
+        "process_cpu_fraction": 0.016093236377915505,
+        "process_cpu_ns_per_MiB": 4011358.75,
+        "progress_ns": [
+          243753785,
+          493476340,
+          743635015,
+          993479810,
+          1243662040,
+          1493655250,
+          1743628270,
+          1993476860
+        ],
+        "start_to_first_block_ns": 582585,
+        "tick_ns": 10000000.0,
+        "ticks": [
+          16,
+          0,
+          49,
+          136,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "MiB": 8,
+      "balance": {
+        "assumed_fcs_B": 4,
+        "assumed_header_B": 66,
+        "excess_excluding_fcs_B": 282,
+        "extra_frames": 4,
+        "fit_allowed": false,
+        "residual_B": 18,
+        "scope": "port"
+      },
+      "fit_allowed": false,
+      "headroom": true,
+      "health": {
+        "attr_age_s": null,
+        "cache_stale_members": 6,
+        "cadence_s": 1800,
+        "fresh_measurement": false,
+        "member_observations": 6,
+        "power": "standby",
+        "samples": 3,
+        "source": "diagnostic-cache"
+      },
+      "id": "eth06-f1-ge0-standby-pilot-04",
+      "mac": {
+        "good_frames_received": 5995,
+        "good_frames_sent": 369,
+        "good_octets_sent": 43398,
+        "rx_dropped": 0,
+        "rx_errors": 0,
+        "tx_bytes": 41640,
+        "tx_dropped": 0,
+        "tx_errors": 0,
+        "tx_packets": 365
+      },
+      "rate_MiB_s": 4,
+      "rate_match": true,
+      "rx": {
+        "body_Mbit_s": 33.56088837499825,
+        "body_MiB_s": 4.000769659876615,
+        "drain_ns": 10220,
+        "host_busy_ns_per_MiB": 92500000.0,
+        "max_gap_ns": 21337825,
+        "max_lag_ns": 0,
+        "netdev": {
+          "collisions": 0,
+          "rx_bytes": 8804431,
+          "rx_crc_errors": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0,
+          "rx_over_errors": 0,
+          "rx_packets": 5915,
+          "tx_bytes": 22319,
+          "tx_dropped": 0,
+          "tx_errors": 0,
+          "tx_fifo_errors": 0,
+          "tx_packets": 282
+        },
+        "post_upper_ns": 2076825,
+        "pre_upper_ns": 2150305,
+        "process_cpu_fraction": 0.047854811743660665,
+        "process_cpu_ns_per_MiB": 11891050.0,
+        "progress_ns": [
+          234018920,
+          484018955,
+          733959670,
+          983988145,
+          1234142795,
+          1484134720,
+          1734026865,
+          1983993250
+        ],
+        "start_to_first_block_ns": 3861190,
+        "tick_ns": 10000000.0,
+        "ticks": [
+          13,
+          0,
+          50,
+          125,
+          0,
+          0,
+          11,
+          0
+        ]
+      },
+      "source": "i3",
+      "tail": {
+        "block_B": 65536,
+        "dsack_dups": 1,
+        "fit_allowed": false,
+        "host_loss_probes": 1,
+        "mean_retrans_B": 376.0,
+        "remainder_B": 376,
+        "retrans": 1,
+        "retrans_B": 376,
+        "rto_count": 0,
+        "stable_endpoint_mss": 1448,
+        "tail_residual_B": 0
+      },
+      "target": "ge0",
+      "transport": {
+        "flow_id": "one",
+        "ratios": {
+          "retrans_B_per_sent_B": 4.482068388734559e-05,
+          "retrans_per_acked_MiB": 0.125,
+          "retrans_per_data_seg_out": 0.00016980811682798438
+        },
+        "receiver": {
+          "delta": {
+            "busy_time": 0,
+            "bytes_acked": 0,
+            "bytes_received": 8388608,
+            "bytes_retrans": 0,
+            "bytes_sent": 0,
+            "data_segs_in": 5889,
+            "data_segs_out": 0,
+            "dsack_dups": 0,
+            "rcv_ooopack": 0,
+            "reord_seen": 0,
+            "rwnd_limited": 0,
+            "sndbuf_limited": 0,
+            "total_retrans": 0,
+            "total_rto": 0,
+            "total_rto_recoveries": 0,
+            "total_rto_time": 0
+          },
+          "ends": [
+            {
+              "notsent_bytes": 0,
+              "rqueue": 0,
+              "rto": 200000,
+              "rtt": 233,
+              "snd_cwnd": 10,
+              "snd_mss": 1448,
+              "unacked": 0,
+              "wqueue": 0
+            },
+            {
+              "notsent_bytes": 0,
+              "rqueue": 0,
+              "rto": 200000,
+              "rtt": 233,
+              "snd_cwnd": 10,
+              "snd_mss": 1448,
+              "unacked": 0,
+              "wqueue": 0
+            }
+          ],
+          "host_global": {
+            "TCPBacklogDrop": 0,
+            "TCPDSACKRecv": 0,
+            "TCPFastRetrans": 0,
+            "TCPLossProbes": 0,
+            "TCPSpuriousRTOs": 0,
+            "TCPSpuriousRtxHostQueues": 0,
+            "TCPTimeouts": 0,
+            "TcpInCsumErrors": 0
+          },
+          "span_ns": 1989985965
+        },
+        "sender": {
+          "delta": {
+            "busy_time": 147000,
+            "bytes_acked": 8388608,
+            "bytes_received": 0,
+            "bytes_retrans": 376,
+            "bytes_sent": 8388984,
+            "data_segs_in": 0,
+            "data_segs_out": 5889,
+            "dsack_dups": 1,
+            "rcv_ooopack": 0,
+            "reord_seen": 0,
+            "rwnd_limited": 0,
+            "sndbuf_limited": 0,
+            "total_retrans": 1,
+            "total_rto": 0,
+            "total_rto_recoveries": 0,
+            "total_rto_time": 0
+          },
+          "ends": [
+            {
+              "notsent_bytes": 0,
+              "rqueue": 0,
+              "rto": 200000,
+              "rtt": 249,
+              "snd_cwnd": 10,
+              "snd_mss": 1448,
+              "unacked": 0,
+              "wqueue": 0
+            },
+            {
+              "notsent_bytes": 0,
+              "rqueue": 0,
+              "rto": 201000,
+              "rtt": 758,
+              "snd_cwnd": 84,
+              "snd_mss": 1448,
+              "unacked": 0,
+              "wqueue": 0
+            }
+          ],
+          "host_global": {
+            "TCPBacklogDrop": 0,
+            "TCPDSACKRecv": 1,
+            "TCPFastRetrans": 0,
+            "TCPLossProbes": 1,
+            "TCPSpuriousRTOs": 0,
+            "TCPSpuriousRtxHostQueues": 0,
+            "TCPTimeouts": 0,
+            "TcpInCsumErrors": 0
+          },
+          "span_ns": 1987737778
+        },
+        "window_id": "eth06-f1-ge0-standby-pilot-04"
+      },
+      "tx": {
+        "body_Mbit_s": 33.55027459791005,
+        "body_MiB_s": 3.9995043990504797,
+        "drain_ns": 1142408,
+        "host_busy_ns_per_MiB": 3750000.0,
+        "max_gap_ns": 15855676,
+        "max_lag_ns": 186921,
+        "netdev": {
+          "collisions": 0,
+          "rx_bytes": 17172,
+          "rx_crc_errors": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0,
+          "rx_over_errors": 0,
+          "rx_packets": 260,
+          "tx_bytes": 8777724,
+          "tx_dropped": 0,
+          "tx_errors": 0,
+          "tx_fifo_errors": 0,
+          "tx_packets": 5890
+        },
+        "post_upper_ns": 3025699,
+        "pre_upper_ns": 1487211,
+        "process_cpu_fraction": 0.017475956491210507,
+        "process_cpu_ns_per_MiB": 4335589.125,
+        "progress_ns": [
+          234631687,
+          484633321,
+          734623774,
+          984627687,
+          1234625630,
+          1484620897,
+          1734624536,
+          1984620895
+        ],
+        "start_to_first_block_ns": 89528,
+        "tick_ns": 10000000.0,
+        "ticks": [
+          0,
+          0,
+          3,
+          785,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 **Il confronto è aperto.** Il controllo Samba resta variabile anche senza ritrasmissioni. La configurazione di servizio rimane H3 con S1 sulla [candidata 1.91](https://github.com/LoreXaI/Revival-OS/commit/8caabe228351774008f58f93c66f67821f08e9f4). Per decidere su direct e socket serve un riferimento ripetibile. La sonda di laboratorio ETH-T0 resta separata.
 
-[Collaudi](index.md) · [Decisioni MEM-03](mem03-close.md) · [Simulazione QK-01](qk01.md) · [Sorgenti e test](https://github.com/LoreXaI/Revival-OS/tree/6e8952303b6986f10dc998e1d11f7d24f3fe410c/tools/kirkwood-sim/qk01/eth06)
+[Collaudi](index.md) · [Decisioni MEM-03](mem03-close.md) · [Simulazione QK-01](qk01.md) · [Sorgenti e test](https://github.com/LoreXaI/Revival-OS/tree/cb7e6f4eb6dbe230af7bce26651d4a4d72a6c8a2/tools/kirkwood-sim/qk01/eth06)
 
 ## La dashboard spiega la pausa fra quarta e quinta consegna?
 
@@ -24,6 +24,21 @@ Nella coppia 05 di MEM-03 la richiesta 5 era già pendente alla quarta consegna.
 Con un flusso IPv4 in RAM, blocchi da 64 KiB e MTU 1500, i [due piloti fra PC](evidence/eth06/v1/pc.json) hanno trasferito 8 MiB per verso. Ryzen verso i3 ha raggiunto 4,0003 MiB/s al ricevitore, il verso opposto 3,9998 MiB/s, circa 33,55 Mbit/s. Zero ritrasmissioni nei due flussi. Serve ancora il confronto a domanda maggiore e libera. Il client Intel usa TSO, GSO e GRO attivi. Sulla RTL8168h con Linux Ubuntu 6.8, SG e TSO sono spenti, GSO è richiesto ma inattivo e GRO è attivo. Le impostazioni rimangono quelle osservate.
 
 Il [primo pilota GE0 interrotto](evidence/eth06/v1/interrupted.json) ha concluso il trasferimento e la pulizia. Manca l'età SMART richiesta dalla guardia. Tre finestre successive non sono partite. Il record resta escluso dalla qualifica e dalla calibrazione. La protezione r5 può omettere il campione corrente con dischi in standby. Il tempo di pubblicazione dello stato e l'età della lettura diagnostica sono grandezze diverse.
+
+### Quattro piloti GE0 con dischi in standby
+
+La [nuova serie in RAM](evidence/eth06/v1/ge0.json) distingue la diagnosi in memoria, completa e risalente a oltre 30 minuti prima, dal campione corrente assente. Le verifiche di salute, integrità e pulizia dei quattro trasferimenti sono passate. Ogni direzione ha una sola osservazione da 8 MiB a domanda di 4 MiB/s. Le misure CPU includono gli altri servizi del NAS e il guardiano.
+
+| Verso | Ricezione MiB/s | CPU NAS ms/MiB | Ritrasmissioni | Byte ritrasmessi | Duplicati DSACK |
+|---|---:|---:|---:|---:|---:|
+| GE0 → Ryzen | 3,981 | 83,75 | 0 | 0 | 0 |
+| Ryzen → GE0 | 3,996 | 250,00 | 9 | 3.384 | 9 |
+| GE0 → i3 | 3,982 | 81,25 | 0 | 0 | 0 |
+| i3 → GE0 | 4,001 | 92,50 | 1 | 376 | 1 |
+
+Il mittente mostra MSS 1.448 byte agli estremi. La media di 376 byte ritrasmessi coincide con il resto di un blocco da 65.536 byte dopo 45 segmenti pieni. I contatori globali delle sonde TCP di recupero aumentano di 9 e 1 sui rispettivi mittenti, senza timeout sul socket. È compatibile con ritrasmissioni di fine raffica. I totali non identificano i segmenti individuali. Va verificata la ripetibilità a pari ritmo e a domanda libera. Nella prova da Ryzen il NAS ha zero tick idle e il processo ricevente consuma 12,77 ms/MiB. Il residuo rimane da attribuire.
+
+Nelle due prove in uscita le trame MAC superano gli SKB accettati di 5.631 in entrambi i casi. Con le ipotesi sotto riportate il residuo in byte è 0 verso Ryzen e 18 verso i3. Il calcolo usa lo stesso intervallo del dispositivo per tutte e quattro le grandezze.
 
 ## Come distinguere i due percorsi software
 
