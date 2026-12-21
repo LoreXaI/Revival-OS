@@ -80,10 +80,45 @@ Mediane di cinque serie di 100 chiamate, in microsecondi di CPU per chiamata. Le
 | 1 | 1 | 0,86 | 6,65 |
 | 6 | 32 | 86,16 | 112,38 |
 
-Il picco di memoria residente finale dei processi di prova è compreso fra 4.020 e 4.108 KiB e include il programma di prova. Non misura la RAM incrementale sul NAS. Mancano ancora il costo di pubblicazione su H3 e l’impatto su CPU, memoria e prestazioni dei servizi a domanda appaiata. Nessun nuovo processo residente.
+Il picco di memoria residente finale dei processi di prova è compreso fra 4.020 e 4.108 KiB e include il programma di prova. Non misura la RAM incrementale sul NAS. Le misure su H3 sono riportate sotto, con un perimetro diverso. La funzione non aggiunge processi residenti.
 
 [Esiti e limiti](evidence/private-areas/v1/checks.json) · [Misure CPU e memoria](evidence/private-areas/v1/cost.tsv) · [Provenienza e riproduzione](evidence/private-areas/v1/manifest.json) · [Impronte](evidence/private-areas/v1/SHA256SUMS.txt)
 
-## Decisione sperimentale
+## Qualifica fisica sul TS-419P+
 
-Prima dell’accettazione servono immagine completa riproducibile, installazione e ritorno in guest, verifica indipendente e un turno fisico separato. Per la prova su H3 verificare il volume già scrivibile e gestito, lo stato dei servizi, la disponibilità delle identità, l’assenza di alias e di sessioni e la possibilità di rientro. Usare una sola area, un gruppo e due account dedicati. Verificare il controllo ordinario, la revoca, la permanenza degli oggetti dopo la disattivazione e la corrispondenza delle policy preesistenti. Non estendere i diritti dei servizi o degli utenti ordinari per completare una prova.
+**Esito positivo per il percorso SMB privato su H3 e RAID1 esistente.** Il gruppo di prova era l'unico titolare di una nuova area. I due account Linux dedicati potevano ricevere diritti solo tramite gruppi. Nessuno dei due aveva una concessione sulla principale. Nessuna modifica ricorsiva ai dati ordinari, nessun cambio delle regole delle altre condivisioni.
+
+### Installazione e servizio
+
+La partizione di sistema è stata costruita due volte con lo stesso digest. Il soccorso ARM926 ha installato e ripristinato le immagini esatte, conservando GPT e p2. Sul NAS è stato eseguito il solo aggiornamento ordinario di andata, con un riavvio. Dopo l’archiviazione verificata del precedente lotto concluso, p2 aveva 176.384 KiB disponibili su 163.663 richiesti. Il kernel H3 e GPT sono rimasti invariati.
+
+Il primo confronto dei file in uso si è fermato su `/etc/group`. La partizione coincideva integralmente con l’immagine. Dieci file erano identici anche in esecuzione. Per l’undicesimo, `S36revival-accounts` pubblica una vista in sola lettura. Il riscontro indipendente ha verificato il prefisso di sistema, le righe gestite, la revisione e l’unicità del GID 457 senza membri né utenti primari. L’esito iniziale è conservato. Non è stato ripetuto l’aggiornamento.
+
+La prima predisposizione richiede una finestra di servizio. Rilevare le modalità correnti, verificare salute e attività dei membri, assenza di client e scrittori e disponibilità del ritorno. Sospendere ordinatamente i servizi interessati e prevedere il loro ripristino locale anche alla perdita del collegamento. Verificare che siano davvero fermi prima di predisporre l’area. Per NFS si controllano processi RPC, thread del server, stato di gestione ed export. Al ritorno verificare anche la modalità effettiva di ogni servizio.
+
+| Arresto conservato | Riscontro |
+|---|---|
+| Prima dell’aggiornamento | I dischi erano passati in standby. La lettura rapida SMART ha restituito un esito positivo senza riattivarli. Dopo la lettura separata dei superblocchi MD di entrambi i membri sono stati attesi dati di salute aggiornati. Nessun cambio alla politica energetica. |
+| Durante la prima pausa dei servizi | Il controllo iniziale dopo lo stop NFS ha restituito 25. I servizi sono tornati nelle modalità precedenti. Nessuna area o identità creata. La prova successiva ha usato i controlli nativi con attesa limitata e marcatori distinti. La causa esatta del primo residuo resta indeterminata. |
+
+### Matrice e chiusura
+
+| Prova fisica | Osservazione |
+|---|---|
+| Identità e isolamento | Diniego sulla principale per entrambi, diniego sull’area per il non membro. |
+| Scrittura e lettura SMB3 cifrate | Un solo file sintetico di 65.536 byte. Digest concorde, UID Linux dell’autore, GID collaborativo ereditato, modo `0660`. |
+| Passaggio in sola lettura | Lettura integra e scrittura negata. |
+| Trasferimento dell’appartenenza | Il primo membro ha perso accesso sulla connessione già aperta e al nuovo collegamento. Il secondo ha letto gli stessi byte senza poterli modificare. Il test copre una nuova apertura del file sul collegamento preesistente. |
+| Disattivazione | Pubblicazione disattivata, entrambi i login SMB revocati, entrambi gli account Linux bloccati, gruppo svuotato. Confronto delle policy ordinarie e delle altre identità superato. |
+
+Le 19 fasi comprendono nove verifiche funzionali e sei operazioni di chiusura riuscite. Sul RAID rimangono la radice protetta immutabile, l’area disattivata e il file con digest invariato. Si conservano catalogo e identificativi. Il riscontro conclusivo ha trovato RAID1 `[UU]` inattivo, Samba S1 e NFS in lettura e scrittura, rTorrent in esecuzione e nessun client ordinario rilevato.
+
+### Risorse e limiti
+
+Il turno funzionale ha richiesto 163,97 s. La preparazione con arresto, ritorno e controllo dei servizi ha occupato 22,00 s. La richiesta di pubblicazione in scrittura ha impiegato 10,11 s, quella in sola lettura 7,56 s, il trasferimento del membro 4,76 s e la disattivazione 8,53 s. Sono tempi osservati dal coordinatore. La misura del trasferimento include anche la gestione del gruppo. La fase 13 include le fasi 11 e 12 e non va sommata a queste. La durata dell’indisponibilità effettiva del servizio non è isolata.
+
+I contatori di sistema registrano 14.041 tick occupati su 16.397, esclusa l’attesa di I/O. La RAM disponibile passa da 478.260 a 478.968 KiB e la memoria residente del processo principale Samba da 13.548 a 13.540 KiB. I due estremi attraversano riavvii dei servizi. Comprendono il lavoro del sistema e dei controlli, senza un riferimento appaiato. Non permettono di stimare picchi o costo incrementale della funzione.
+
+**Prima della stabile** restano il confronto a carico appaiato dei servizi, la verifica delle applicazioni complete e la copertura dei percorsi effettivamente abilitati sul profilo di distribuzione. Sul ferro sono state verificate le modalità di NFS e rTorrent al ritorno. I controlli di accesso NFS, SFTP ed Esplora file, le prove di guasto, il ritorno alla versione precedente e il riavvio con un’area già popolata restano attestati nei guest. L’attivazione della funzione richiede sempre una predisposizione esplicita.
+
+[Controlli e arresti](evidence/private-areas/h3-v1/checks.json) · [Tempi e risorse](evidence/private-areas/h3-v1/turn.json) · [Provenienza](evidence/private-areas/h3-v1/manifest.json) · [Impronte](evidence/private-areas/h3-v1/SHA256SUMS.txt)

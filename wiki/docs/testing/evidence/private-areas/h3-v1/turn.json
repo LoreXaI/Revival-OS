@@ -1,0 +1,50 @@
+{
+  "available_kib": [
+    478260,
+    478968
+  ],
+  "elapsed_uptime_s": 163.97,
+  "phase_elapsed_ns": {
+    "01-prepare": 21995024610,
+    "02-group-create": 1486560594,
+    "03-account-0": 1293720611,
+    "04-password-0": 3008627355,
+    "05-link-0": 8357872777,
+    "06-account-1": 1321414537,
+    "07-password-1": 3186241762,
+    "08-link-1": 9455743143,
+    "09-membership": 5894231433,
+    "10-write-mode": 10110709945,
+    "11-read-only": 7560573897,
+    "12-membership-transfer": 4761817805,
+    "13-fixture": 18812482366,
+    "14-off": 8526131742,
+    "15-revoke-0": 8878052323,
+    "16-revoke-1": 6390481782,
+    "17-lock-0": 1455400812,
+    "18-lock-1": 2435182075,
+    "19-empty-group": 4515914392
+  },
+  "raw_delta_ticks": {
+    "idle": 2023,
+    "iowait": 333,
+    "irq": 0,
+    "nice": 0,
+    "softirq": 68,
+    "system": 5871,
+    "user": 8102
+  },
+  "resources": {
+    "kernel_tick_hz": 100,
+    "memavailable_delta_kib": 708,
+    "scope": "whole functional turn; process RSS and free RAM at endpoints",
+    "smbd_rss_delta_kib": -8,
+    "system_cpu_busy_ticks": 14041,
+    "wall_ns": 163971784667
+  },
+  "scope": "System activity across management, polling, SMB sessions, service stops and restarts. No paired baseline or fit. Phase 13 includes 11 and 12.",
+  "smbd_master_rss_kib": [
+    13548,
+    13540
+  ]
+}
