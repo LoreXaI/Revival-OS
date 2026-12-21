@@ -2,7 +2,7 @@
 
 **Il confronto è aperto.** Il controllo Samba resta variabile anche senza ritrasmissioni. La configurazione di servizio rimane H3 con S1 sulla [candidata 1.91](https://github.com/LoreXaI/Revival-OS/commit/8caabe228351774008f58f93c66f67821f08e9f4). Per decidere su direct e socket serve un riferimento ripetibile. La sonda di laboratorio ETH-T0 resta separata.
 
-[Collaudi](index.md) · [Decisioni MEM-03](mem03-close.md) · [Simulazione QK-01](qk01.md) · [Sorgenti e test](https://github.com/LoreXaI/Revival-OS/tree/cb7e6f4eb6dbe230af7bce26651d4a4d72a6c8a2/tools/kirkwood-sim/qk01/eth06)
+[Copertura F0–F6](eth06-coverage.md) · [Collaudi](index.md) · [Decisioni MEM-03](mem03-close.md) · [Simulazione QK-01](qk01.md) · [Sorgenti e test](https://github.com/LoreXaI/Revival-OS/tree/cb7e6f4eb6dbe230af7bce26651d4a4d72a6c8a2/tools/kirkwood-sim/qk01/eth06)
 
 ## La dashboard spiega la pausa fra quarta e quinta consegna?
 
@@ -60,6 +60,22 @@ Ryzen verso GE0, 32 MiB a 4 MiB/s. MSS 1.448 agli estremi. Tutte le chiamate pre
 | 2 × 32 KiB | 23.552 | 912 | 1 | 912 | 1 | 14 |
 
 L'ultimo caso mantiene il periodo di 15,625 ms del secondo e lo stesso numero atteso di segmenti. La seconda scrittura parte entro 37,6 µs dalla prima. L'unico evento favorisce la previsione per scrittura rispetto a quella per rilascio, con uno scarto di 536 byte rispetto alla seconda. Servono repliche per confrontare le frequenze.
+
+## Due flussi su GE0
+
+Il controllo a flusso singolo non basta per descrivere la trasmissione. Con due connessioni contemporanee su GE0 compaiono ritrasmissioni anche dal NAS verso Ryzen. Ciascun flusso trasferisce 16 MiB da RAM a 2 MiB/s con blocchi da 64 KiB. I sei trasferimenti sono integri. Per ogni gruppo, almeno il 99,87% di ciascun intervallo di trasferimento si sovrappone all'altro, calcolando gli intervalli sui rispettivi clock locali.
+
+| Versi dal NAS | Ritrasmissioni per socket | DSACK al mittente | CPU NAS ms/MiB |
+|---|---:|---:|---:|
+| TX e TX | 34 e 70 | 0 e 0 | 90,31 |
+| RX e RX | 7 e 10 | 7 e 10 | 160,00 |
+| TX e RX | 35 e 6 | 0 e 6 | 91,25 |
+
+In TX sono 139 ritrasmissioni su 35.467 segmenti dati inviati. I 198.056 byte ritrasmesse sono compatibili con 136 segmenti da 1.448 B e tre da 376 B se si ipotizzano solo queste due taglie. In RX sono 23 su 35.351 con 8.648 B complessivi, media 376 B. I delta RTO sono nulli. L'assenza di DSACK nel periodo osservato lascia aperta la distinzione fra perdita, conferma tardiva e altri meccanismi di recupero.
+
+Il tempo CPU occupato copre una sola finestra esterna del NAS per gruppo, comprende la sorveglianza e si divide per 32 MiB. Una sola osservazione per gruppo e un ritmo per socket diverso dal riferimento limitano l'attribuzione. Il prossimo controllo utile è un solo flusso a 2 MiB/s in ogni verso, a parità di quantità e geometria, seguito da ripetizioni appaiate.
+
+[Sei socket](evidence/eth06/multi-v1/observations.json) · [Provenienza](evidence/eth06/multi-v1/manifest.json) · [Impronte](evidence/eth06/multi-v1/SHA256SUMS.txt)
 
 ## Che cosa spiegano i 64 byte di scarto nello storico?
 
@@ -178,6 +194,12 @@ Le [osservazioni](evidence/eth06/seg-v1/observations.json) distinguono i contato
 
 Con ETH-T0 si potranno contare mapping, rilasci, copie di frammenti piccoli, linearizzazioni e occupazione del ring agli eventi di invio e recupero. Il ring può avere lavoro pendente ai bordi e le distribuzioni per evento non stimano la permanenza temporale. Se mappature e rilasci crescono insieme, il costo delle due fasi non è separabile dal solo totale. Servono campioni temporali distinti e controlli di risoluzione e perturbazione. Il costo della segmentazione generica richiede osservazione anche a monte del driver.
 
+### Sonda ETH-T0 per i completamenti
+
+Il [replay su H3](https://github.com/LoreXaI/Revival-OS/tree/c94c5ff8bda7609fe10971cb45e2cd882a1e94b8/tools/kirkwood-sim/qk01/eth06/t0) controlla la compatibilità della sonda sperimentale v4 con il driver di riferimento. Le due vie di applicazione della patch producono lo stesso sorgente e sono reversibili. Le prove host distinguono ingresso IRQ, cause simultanee, poll NAPI e recupero dei descrittori. Il decodificatore respinge 19 acquisizioni incoerenti. Il bit di richiesta IRQ sul descrittore finale interviene anche nel rilascio del buffer. Rimane invariato.
+
+Prima della misura fisica occorrono compilazione ARM, regressioni, verifica del clock, costo della sonda e conteggio degli eventi persi. Il replay host lascia aperto il peso dei singoli eventi sul NAS.
+
 ## Previsioni congelate
 
 Il [modello a due porte](evidence/eth06/v1/ports.json) esplora 78 scenari sintetici. Il [confronto di segmentazione](evidence/eth06/v1/segmentation.json) usa scritture da 64 KiB a 4 e 8 MiB/s. Simula gruppi fino a 8 o 32 segmenti e uno scenario lineare nello stack. Le scritture applicative non delimitano gli SKB reali. Con un MSS ipotetico di 1.448 byte, 64 KiB generano 46 segmenti. La sensibilità ai costi aggiuntivi è calcolata dopo il drenaggio, senza retroazione TCP.
@@ -185,3 +207,18 @@ Il [modello a due porte](evidence/eth06/v1/ports.json) esplora 78 scenari sintet
 Le stime sintetiche non includono il prezzo reale di mapping, rilascio o segmentazione. Il modulo `txcost` conserva separatamente i costi incrementali e lascia ignoto il totale se manca un costo necessario. I [controlli storici](evidence/eth06/v1/archive.json) già aperti sono esclusi dalla riserva. Per la verifica prospettica si riserva una sessione indipendente prima di leggerla. Se manca GE1 la verifica riguarda solo GE0.
 
 [Manifesto e riproduzione](evidence/eth06/v1/manifest.json) · [Impronte SHA-256](evidence/eth06/v1/SHA256SUMS.txt)
+
+## Riserva predittiva GE0
+
+Quale ipotesi predice meglio i segmenti TCP inviati dal NAS quando l'applicazione scrive 64 KiB alla volta? F5 fissa in anticipo una sessione di sei connessioni distinte da 32 MiB verso Ryzen. Le tre coppie alternano 4/8, 8/4 e 4/8 MiB/s. La sessione è l'unità di validazione. Lo stesso avvio di H3 limita l'indipendenza dallo sviluppo.
+
+| Ipotesi a MSS 1.448 B | Segmenti per 32 MiB | Segmenti/MiB |
+|---|---:|---:|
+| Un flusso continuo con un solo resto | 23.173 | 724,15625 |
+| Un resto di 376 B per ciascuna delle 512 scritture | 23.552 | 736 |
+
+Si confronta il delta di `data_segs_out` del mittente, incluse le ritrasmissioni. La quantità utile deve concordare ai due estremi e superare la verifica di integrità. Per prevalere, un modello deve avere errore assoluto strettamente inferiore in tutte le sei finestre e minore errore medio assoluto a entrambi i ritmi. In caso contrario l'esito è misto o insufficiente se manca una misura primaria. Si conservano anche gli scarti con segno e la dispersione.
+
+L'ordine dei segmenti/s riflette il ritmo imposto. Restano da validare la capacità libera, i costi per evento e la concorrenza fra porte, con una riserva distinta per GE1. I lotti già esaminati restano dati di sviluppo. Nessuna taratura usa la riserva.
+
+[Protocollo](evidence/eth06/f5-v1/protocol.json) · [Previsioni](evidence/eth06/f5-v1/forecast.json) · [Provenienza](evidence/eth06/f5-v1/manifest.json) · [Impronte](evidence/eth06/f5-v1/SHA256SUMS.txt)

@@ -1,0 +1,83 @@
+{
+  "MiB_per_flow": 16,
+  "fit_allowed": false,
+  "groups": [
+    {
+      "flows": [
+        {
+          "bytes_retrans": 49232,
+          "data_segs_out": 11810,
+          "direction": "TX",
+          "dsack_dups": 0,
+          "rx_MiB_s": 1.9992542665550601,
+          "total_retrans": 34,
+          "total_rto": 0
+        },
+        {
+          "bytes_retrans": 99216,
+          "data_segs_out": 11846,
+          "direction": "TX",
+          "dsack_dups": 0,
+          "rx_MiB_s": 1.998718439419424,
+          "total_retrans": 70,
+          "total_rto": 0
+        }
+      ],
+      "id": "eth06-f1-multi-tx",
+      "nas_busy_ms_per_MiB": 90.3125,
+      "overlap_min": 0.9996969803204045
+    },
+    {
+      "flows": [
+        {
+          "bytes_retrans": 2632,
+          "data_segs_out": 11783,
+          "direction": "RX",
+          "dsack_dups": 7,
+          "rx_MiB_s": 1.999871287970201,
+          "total_retrans": 7,
+          "total_rto": 0
+        },
+        {
+          "bytes_retrans": 3760,
+          "data_segs_out": 11786,
+          "direction": "RX",
+          "dsack_dups": 10,
+          "rx_MiB_s": 2.000295586895037,
+          "total_retrans": 10,
+          "total_rto": 0
+        }
+      ],
+      "id": "eth06-f1-multi-rx",
+      "nas_busy_ms_per_MiB": 160.0,
+      "overlap_min": 0.9997878818872491
+    },
+    {
+      "flows": [
+        {
+          "bytes_retrans": 49608,
+          "data_segs_out": 11811,
+          "direction": "TX",
+          "dsack_dups": 0,
+          "rx_MiB_s": 1.9977268481964296,
+          "total_retrans": 35,
+          "total_rto": 0
+        },
+        {
+          "bytes_retrans": 2256,
+          "data_segs_out": 11782,
+          "direction": "RX",
+          "dsack_dups": 6,
+          "rx_MiB_s": 2.000169813946576,
+          "total_retrans": 6,
+          "total_rto": 0
+        }
+      ],
+      "id": "eth06-f1-multi-bi",
+      "nas_busy_ms_per_MiB": 91.25,
+      "overlap_min": 0.9987047587719322
+    }
+  ],
+  "rate_MiB_s_per_flow": 2,
+  "source_manifest_sha256": "fbdaaa5c39e19da03a39878a60e147240d31f1143c9e3e5cc06e46fbcaad63a7"
+}

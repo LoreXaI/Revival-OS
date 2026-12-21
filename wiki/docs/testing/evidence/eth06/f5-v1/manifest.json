@@ -1,0 +1,21 @@
+{
+  "attachments": {
+    "forecast.json": "a954cd184e59d7f407d3e77a8237f4f51e1723ab7aa6d5ebb1b0e71cb4837415",
+    "protocol.json": "f76e446a62688b56c25b7b22c6d48a68939241560a981f09298d1773bd34a219"
+  },
+  "fit_allowed": false,
+  "promotion": false,
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01",
+    "python3 -B -m eth06.f5 ../../../wiki/docs/testing/evidence/eth06/f5-v1/protocol.json | cmp - ../../../wiki/docs/testing/evidence/eth06/f5-v1/forecast.json",
+    "python3 -B -m unittest test_eth06_f5"
+  ],
+  "sources": {
+    "branch": "experimental/kirkwood-sim",
+    "code": "c94c5ff8bda7609fe10971cb45e2cd882a1e94b8",
+    "development_base": "9b3edbd842eadf7cb732e5589989747c0eedc2dc",
+    "reviewer_sha256": "d7cf851fbb9d676d02fdc5283a46559b80cc2562a28e9f52c7f17b51da74a973"
+  },
+  "topic": "eth06",
+  "version": "f5-v1"
+}

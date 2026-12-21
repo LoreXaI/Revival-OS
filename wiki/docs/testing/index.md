@@ -2,7 +2,7 @@
 
 Il [laboratorio Kirkwood](kirkwood-sim.md) riproduce offline la contesa fra Ethernet, SATA e lavoro applicativo sulla r4.
 
-Il [dossier ETH-06](eth06.md) distingue la variabilità di Samba, il riferimento TCP fra PC e il costo della segmentazione nella Gigabit del NAS.
+Il [registro di copertura ETH-06](eth06-coverage.md) raccoglie i verdetti per obiettivo e le prove mancanti. Il [dossier ETH-06](eth06.md) distingue la variabilità di Samba, il riferimento TCP fra PC e il costo della segmentazione nella Gigabit del NAS.
 
 Il [dossier MEM-03](mem03-close.md) confronta il lavoro del lettore durante la parità e riporta il controllo Samba, la decisione per la 1.91 e il confronto fra XOR nativo e DMA QD1.
 

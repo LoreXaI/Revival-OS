@@ -1,0 +1,32 @@
+{
+  "session_id": "eth06-f5-r1",
+  "split": "reserve",
+  "fit_allowed": false,
+  "promote": false,
+  "one_shot": "consume the entire new acquisition at first opening, including stops, no retries, never reuse in ETH06-F4-R or K5/K6",
+  "boot": "same boot permitted, disclose dependence explicitly, one acquisition on one H3 boot",
+  "profile": "TS-419P+ H3 r5 native S1, GE0 TX to Ryzen IPv4 TCP RAM, one fresh connection per window, MTU 1500, TSO/GSO/GRO on, 250/0 us, 128/512 rings, no tuning, GE1 idle",
+  "windows": [
+    {"id":"eth06-f5-r1-01","rate_MiB_s":4},
+    {"id":"eth06-f5-r1-02","rate_MiB_s":8},
+    {"id":"eth06-f5-r1-03","rate_MiB_s":8},
+    {"id":"eth06-f5-r1-04","rate_MiB_s":4},
+    {"id":"eth06-f5-r1-05","rate_MiB_s":4},
+    {"id":"eth06-f5-r1-06","rate_MiB_s":8}
+  ],
+  "amount_MiB": 32,
+  "write_B": 65536,
+  "endpoint_snd_mss_B": 1448,
+  "coverage": "F1 verified integral payload, sender bytes_acked and receiver bytes_received, same connection, rate within 5% at both ends, TX lag <=100 ms, process fraction <85%, normal guards, cleanup and postflight, endpoint MSS stable. Never discard retransmissions. Keep partial rows and mask unavailable values.",
+  "primary": "sender TCP_INFO delta data_segs_out/MiB including repeats. Compare signed forecast minus observation, MAE, max absolute, MAPE if observed >=1, range and median at each rate. Secondary subtract total_retrans for diagnostic arithmetic only.",
+  "continuous_segments": 23173,
+  "burst_segments": 23552,
+  "point_coverage": "exact integer count, no tolerance. Also report inclusion between continuous and burst, not a confidence interval",
+  "decision": "insufficient if any primary missing. At both rates independently require strict smaller MAE and smaller absolute error on all three paired windows at that rate. If both rates agree record the closer geometry, else mixed. This compares counts only. No offload, cost or timing selection.",
+  "secondary": "data_segs_out/s from nominal demand versus observed count divided by local TX start to drained time. Sensitivity from first_block..end to enclosing pre+post. Compare adjacent AB,BA,AB at 8 minus 4. Predicted tie abstains. Overlapping time bounds or missing counters leave order unresolved. This tests offered cadence, never independent throughput.",
+  "diagnostics": "driver8 fixed reference, driver32 and stack sensitivities. IRQ30/MiB, port good_frames_sent and tx_packets/MiB, NAS busy ns/MiB on enclosing intervals are scale diagnostics only. Tick stress +/- ten ticks and enclosing margins. Leave missing unavailable. No prediction of polls, inter-port effects, application p95 or pauses.",
+  "sim_commit": "9b3edbd842eadf7cb732e5589989747c0eedc2dc",
+  "segmentation_sha256": "137fbdca1705ea9991f67b50dc5abed68b7887c1422d8ce8096a3f57d5b41076",
+  "seed": 17,
+  "jitter_ns": 0
+}
