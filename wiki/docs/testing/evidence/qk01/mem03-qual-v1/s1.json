@@ -6,6 +6,20 @@
   "postflight_verified": true,
   "profile": "H3 r5",
   "results": {
+    "both": {
+      "accelerated_file_B": 51380224,
+      "cbc_ops": 423,
+      "ecb_ops": 423,
+      "fallback_file_B": 0,
+      "fallback_ops": 0,
+      "gathered_B": 859712,
+      "heap_wipe_B": 860384,
+      "messages": 7,
+      "provider_actual": "marvell",
+      "read_max_bytes": 8388608,
+      "verified_bytes": 51380224,
+      "xored_B": 51380784
+    },
     "direct": {
       "accelerated_file_B": 51380224,
       "cbc_ops": 423,
@@ -13,6 +27,20 @@
       "fallback_file_B": 0,
       "fallback_ops": 0,
       "gathered_B": 859712,
+      "heap_wipe_B": 860384,
+      "messages": 7,
+      "provider_actual": "marvell",
+      "read_max_bytes": 8388608,
+      "verified_bytes": 51380224,
+      "xored_B": 51380784
+    },
+    "socket": {
+      "accelerated_file_B": 51380224,
+      "cbc_ops": 423,
+      "ecb_ops": 423,
+      "fallback_file_B": 0,
+      "fallback_ops": 0,
+      "gathered_B": 51380784,
       "heap_wipe_B": 860384,
       "messages": 7,
       "provider_actual": "marvell",
@@ -36,5 +64,6 @@
     }
   },
   "schema": "mem03-qualification-1",
+  "socket_syscalls_observed": false,
   "source_kind": "physical-diagnostic"
 }
