@@ -11,7 +11,7 @@ def require(condition, label):
         raise ValueError(f"mismatch: {label}")
 
 
-def check(root, direct=False):
+def check(root, direct=False, socket=False):
     def gathered(n):
         if not direct or n <= 131072:
             return n
@@ -24,7 +24,7 @@ def check(root, direct=False):
         require(errors.read_text().splitlines() == [
             "accept,send,recv,close,cbc,ecb,workspace_wipe_B,result",
             "1,0,0,2,0,0,122912,decline",
-            "2,1,1,3,1,0,122912,discard",
+            "2,69,69,3,69,0,122912,discard" if socket else "2,1,1,3,1,0,122912,discard",
         ], "first and second AF_ALG accept failures")
     bindings = (root / "bindings.txt").read_text().splitlines()
     s1 = "/usr/lib/revival/samba-s1/tx.so"
@@ -45,7 +45,7 @@ def check(root, direct=False):
                                          ["arm926", "nettle"]], "provider order")
     for row in checks:
         require(list(map(int, row[2:])) == [122880, 2, 30, 19, 6, 122864, 8388687,
-                                             8388688, 122912, 184], row[:2])
+                                             8388688, 122912, 192 if socket else 184], row[:2])
     batch = 122880
     sizes = [81, 95, 96, 97, 122815, 122816, 122817, 122863, 122864, 122865,
              122879, 122880, 122881, 122960, 131071, 131072, 131073, 131152,
@@ -63,7 +63,8 @@ def check(root, direct=False):
             a, b = (cbc + batch - 1) // batch, (ecb + batch - 1) // batch
             expected = [a, b, cbc, ecb, min(batch, cbc), gathered(n), n, 122912, min(batch, cbc),
                         min(batch, ecb), cbc - batch*(a-1), ecb - batch*(b-1)]
-            expected.extend([6, a+b, a+b, a+b, a+b+2] if path == "host-afalg.csv" else [0]*5)
+            counts = [6, 2, a+b, a+b, 4] if socket else [6, a+b, a+b, a+b, a+b+2]
+            expected.extend(counts if path == "host-afalg.csv" else [0]*5)
             require(list(map(int, row[3:])) == expected, (path, n, "batch accounting"))
     for mode in ("regular", "fixture", "nomem", "abort"):
         with (root / f"{mode}.csv").open() as stream:
@@ -95,6 +96,10 @@ def check(root, direct=False):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) not in (2, 3) or sys.argv[2:] not in ([], ["--direct"]):
-        raise SystemExit("usage: check.py DIR [--direct]")
-    check(Path(sys.argv[1]), direct=len(sys.argv) == 3)
+    from argparse import ArgumentParser
+    parser = ArgumentParser()
+    parser.add_argument("directory", type=Path)
+    parser.add_argument("--socket", action="store_true")
+    parser.add_argument("--direct", action="store_true")
+    args = parser.parse_args()
+    check(args.directory, args.direct, args.socket)

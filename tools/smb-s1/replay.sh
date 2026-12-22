@@ -115,6 +115,6 @@ for name in shapes shapes-s1; do
     test ! -s "$trace"
 done
 sed -E 's#^.*/(bridge|tx)\.c:#\1.c:#' bridge.su tx.su >stack.tsv
-python3 -B "$tests/check.py" "$PWD" --direct
+python3 -B "$tests/check.py" "$PWD" --socket --direct
 sha256sum bindings.txt overlay.sha256 checks.csv host.csv host-afalg.csv arm.csv regular.csv fixture.csv \
     nomem.csv abort.csv accept-errors.csv service.txt stack.tsv >results.sha256

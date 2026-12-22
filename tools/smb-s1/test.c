@@ -173,8 +173,8 @@ static void test_length(enum provider mode, size_t n)
     CHECK(s->cbc == (padded + 64 + batch - 1) / batch);
     CHECK(s->ecb == (padded + 16 + batch - 1) / batch);
     size_t ops = mode == NETTLE_FIXTURE ? 0 : s->cbc + s->ecb;
-    CHECK(s->accepts == ops && s->sends == ops && s->receives == ops);
-    CHECK(s->closes == (ops ? ops + 2 : 0) && s->setup == (ops ? 6 : 0));
+    CHECK(s->accepts == (ops ? 2 : 0) && s->sends == ops && s->receives == ops);
+    CHECK(s->closes == (ops ? 4 : 0) && s->setup == (ops ? 6 : 0));
     CHECK(s->largest <= batch);
     CHECK((s->cbc - 1) * batch + s->last_cbc == s->cbc_bytes);
     CHECK((s->ecb - 1) * batch + s->last_ecb == s->ecb_bytes);
@@ -235,7 +235,8 @@ static void discarded(struct tx *t)
             CHECK(!p[j]);
     }
     if (t->provider != NETTLE_FIXTURE)
-        CHECK(t->stats.sends + 2 == t->stats.closes);
+        CHECK(t->stats.accepts + 2 - (t->test && t->test->fail_accept != 0)
+              == t->stats.closes);
 }
 
 static void accept_errors(void)
@@ -253,9 +254,10 @@ static void accept_errors(void)
         enum outcome answer = tx_read(t, f.key);
         const struct counters *s = &t->stats;
         CHECK(atomic_load(&t->gate) == DECIDED);
-        CHECK(s->accepts == op && s->sends == op - 1 && s->receives == op - 1);
+        size_t done = op == 1 ? 0 : (LIMIT + PREFIX + BATCH - 1) / BATCH;
+        CHECK(s->accepts == op && s->sends == done && s->receives == done);
         CHECK(s->closes == op + 1 && s->wipe == workspace_bytes(t));
-        CHECK(s->cbc == op - 1 && !s->ecb && !s->xored);
+        CHECK(s->cbc == done && !s->ecb && !s->xored);
         for (size_t i = 0; i < sizeof(tag); ++i)
             CHECK(tag[i] == 0x7d);
         if (op == 1) {

@@ -53,6 +53,7 @@ static size_t workspace_bytes(const struct tx *t)
 
 struct cipher_pair {
     int cbc, ecb;
+    int cbc_op, ecb_op;
 #ifdef OFFLINE_CHECKS
     struct aes128_ctx fixture;
 #endif
@@ -100,6 +101,7 @@ static int keyed_socket(struct counters *s, const char *driver, const uint8_t *k
 
 static bool start(struct tx *t, struct cipher_pair *p, const uint8_t *key)
 {
+    p->cbc_op = p->ecb_op = -1;
 #ifdef OFFLINE_CHECKS
     if (t->provider == NETTLE_FIXTURE) {
         aes128_set_encrypt_key(&p->fixture, key);
@@ -119,9 +121,21 @@ static bool start(struct tx *t, struct cipher_pair *p, const uint8_t *key)
     return p->cbc >= 0;
 }
 
+/* Close once, including on failure. Never retry a possibly reused FD. */
+static bool end_phase(struct tx *t, int *slot)
+{
+    int fd = *slot;
+    if (fd < 0)
+        return true;
+    *slot = -1;
+    ++t->stats.closes;
+    return close(fd) == 0;
+}
+
 static bool finish(struct tx *t, struct cipher_pair *p)
 {
-    int err = 0;
+    int err = !end_phase(t, &p->cbc_op);
+    err |= !end_phase(t, &p->ecb_op);
     if (p->ecb >= 0) {
         ++t->stats.closes;
         err |= close(p->ecb);
@@ -134,10 +148,10 @@ static bool finish(struct tx *t, struct cipher_pair *p)
     return !err;
 }
 
-/* As in the r4 helper, one fresh operation socket and exact returns only.
+/* One child per pass, only within the current synchronous message.
  * Supply the CBC IV explicitly on every lot, including the initial zero IV.
  * No MSG_MORE, output published by the transport only into private scratch. */
-static bool afalg(struct tx *t, int fd, const uint8_t *input, uint8_t *blocks, size_t bytes,
+static bool afalg(struct tx *t, struct cipher_pair *p, const uint8_t *input, uint8_t *blocks, size_t bytes,
                   const uint8_t *iv, size_t tx_size, size_t rx_size)
 {
     enum { IV_DATA = sizeof(struct af_alg_iv) + BLOCK };
@@ -169,12 +183,17 @@ static bool afalg(struct tx *t, int fd, const uint8_t *input, uint8_t *blocks, s
         memcpy(CMSG_DATA(h), &size, sizeof(size));
         memcpy(CMSG_DATA(h) + sizeof(size), iv, BLOCK);
     }
-    ++t->stats.accepts;
+    int *slot = iv ? &p->cbc_op : &p->ecb_op;
+    if (*slot < 0) {
+        int fd = iv ? p->cbc : p->ecb;
+        ++t->stats.accepts;
 #ifdef OFFLINE_CHECKS
-    if (t->test && t->test->fail_accept == t->stats.accepts)
-        fd = -1;
+        if (t->test && t->test->fail_accept == t->stats.accepts)
+            fd = -1;
 #endif
-    int sock = accept4(fd, NULL, NULL, SOCK_CLOEXEC);
+        *slot = accept4(fd, NULL, NULL, SOCK_CLOEXEC);
+    }
+    int sock = *slot;
     bool ok = false;
     if (sock >= 0) {
         ++t->stats.sends;
@@ -182,15 +201,12 @@ static bool afalg(struct tx *t, int fd, const uint8_t *input, uint8_t *blocks, s
             ++t->stats.receives;
             ok = recv(sock, blocks, rx_size, MSG_WAITALL) == (ssize_t)bytes;
         }
-        ++t->stats.closes;
-        if (close(sock))
-            ok = false;
     }
     explicit_bzero(&control, sizeof(control));
     return ok;
 }
 
-static bool encrypt_blocks(struct tx *t, const struct cipher_pair *p,
+static bool encrypt_blocks(struct tx *t, struct cipher_pair *p,
                            struct workspace *w, const uint8_t *input, size_t n, bool cbc)
 {
     if (!n || n % BLOCK || n > t->batch || atomic_load(&t->gate) != PENDING)
@@ -220,7 +236,7 @@ static bool encrypt_blocks(struct tx *t, const struct cipher_pair *p,
             return false;
     } else
 #endif
-    if (!afalg(t, cbc ? p->cbc : p->ecb, input, w->blocks, n, cbc ? w->chain : NULL,
+    if (!afalg(t, p, input, w->blocks, n, cbc ? w->chain : NULL,
                       tx_size, rx_size))
         return false;
     if (cbc) {
@@ -275,7 +291,7 @@ static void visit(struct tx *t, struct cursor *c, uint8_t *b, size_t n, bool gat
     }
 }
 
-static bool ccm_mac(struct tx *t, const struct cipher_pair *p, struct workspace *w,
+static bool ccm_mac(struct tx *t, struct cipher_pair *p, struct workspace *w,
                     const uint8_t *nonce, const uint8_t *aad)
 {
     struct cursor c = {0};
@@ -306,10 +322,11 @@ static bool ccm_mac(struct tx *t, const struct cipher_pair *p, struct workspace 
         used = 0;
         left -= n;
     } while (left);
-    return true;
+    /* A failed close aborts before any in-place work. */
+    return end_phase(t, &p->cbc_op);
 }
 
-static bool ccm_stream(struct tx *t, const struct cipher_pair *p, struct workspace *w,
+static bool ccm_stream(struct tx *t, struct cipher_pair *p, struct workspace *w,
                        const uint8_t *nonce)
 {
     struct cursor c = {0};
