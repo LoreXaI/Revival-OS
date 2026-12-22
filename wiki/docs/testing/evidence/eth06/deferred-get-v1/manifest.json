@@ -1,0 +1,55 @@
+{
+  "attachments": {
+    "diagnostic.json": "2d309cadb0d0143a3af0b7db25b63768212af93dd066757521a4ce9e365fbff3",
+    "offline.json": "ee2c4fd8bf8815240a38eef9b71304899f0a3495befe083a6c8e98f632780515",
+    "policy.json": "dea3990ae7beb3772ef09b2619ffd5e7fd91ff0211ef7e54140d5d63b3b4aec1"
+  },
+  "authorizes_load": false,
+  "fit_allowed": false,
+  "private_manifests": {
+    "direct_03": {
+      "files": 62,
+      "sha256": "393559f1da4a27113205631c7c31e4d31953f8b2a36b2758ede7df2b7410facf"
+    }
+  },
+  "reproduce": [
+    "Verificare SHA256SUMS.txt. Dalla directory tools/kirkwood-sim/qk01 eseguire python3 -B -m unittest discover -t . -s eth06/observer/cumulative. Le prove locali esercitano i controlli sui dati sintetici.",
+    "Con gli archivi privati verificare il manifesto del tentativo, il rientro e le identità dei file. Ogni rilettura deve iniziare dopo la conferma indipendente del rientro. Confrontare il digest con SHA-256 di 51.380.224 byte nulli e verificare separatamente i due campioni finali."
+  ],
+  "sources": {
+    "decision.py": {
+      "commit": "6a27649588f1874d24da4a34a1779019590db295",
+      "path": "tools/kirkwood-sim/qk01/eth06/observer/cumulative/decision.py",
+      "sha256": "87dcb1ac2a6f96a1f1f2c81410a5ab00da11dcf05057b296af86ed05dcfb8b9b"
+    },
+    "deferred.py": {
+      "commit": "6a27649588f1874d24da4a34a1779019590db295",
+      "path": "tools/kirkwood-sim/qk01/eth06/observer/cumulative/deferred.py",
+      "sha256": "26cb440965e426979b71ef44ac6ee53f4e0a94cc2866c9393a06f74b2eeb29dc"
+    },
+    "history": {
+      "commit": "6a27649588f1874d24da4a34a1779019590db295",
+      "path": "wiki/docs/testing/evidence/eth06/direct-h3-interrupted-v1/results.json",
+      "sha256": "51d8c09e601df563135ef0600a79411c1266a4bafe22cf873df5ae0d7cb80282"
+    },
+    "session.py": {
+      "commit": "6a27649588f1874d24da4a34a1779019590db295",
+      "path": "tools/kirkwood-sim/qk01/eth06/observer/cumulative/session.py",
+      "sha256": "b0caf80464ad9a0ddf27d7d4ac59c0800f21c6b8b0ef713fe9faa39af741f486"
+    },
+    "stock": {
+      "commit": "6a27649588f1874d24da4a34a1779019590db295",
+      "path": "wiki/docs/testing/evidence/eth06/stock-h3-v1/results.json",
+      "sha256": "de5efff7587becb023a19c6aedec620a6a74afab30ee4d589d1104dc2b0e489f"
+    },
+    "test_deferred.py": {
+      "commit": "6a27649588f1874d24da4a34a1779019590db295",
+      "path": "tools/kirkwood-sim/qk01/eth06/observer/cumulative/test_deferred.py",
+      "sha256": "6d5eb9aafc8d4b08394f02a2b6468dc18cf628e1e9f22319cac72232bb6b382c"
+    }
+  },
+  "timing_eligible": false,
+  "topic": "eth06",
+  "version": "deferred-get-v1",
+  "worker_protocol_extension_sha256": "52465c645a59b5f767269e132678c50d587bd859d3e3bde95b0029ad291a6ae4"
+}

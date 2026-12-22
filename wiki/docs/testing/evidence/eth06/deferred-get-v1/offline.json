@@ -1,0 +1,141 @@
+{
+  "cross": {
+    "authorizes_load": false,
+    "fixture": true,
+    "policy": "76f5ebf522cf12d880094aad3ca743e6f4e13503580168cbdc5729a5df6f84a2",
+    "post_integrity_sha256": "2cf355bd7f8ce6507a165d452612f353c7c2c219eaeb4be72154375969947c73",
+    "results": {
+      "after-failed": {
+        "custody_verified": false,
+        "diagnostic_accepted": false,
+        "fit_allowed": false,
+        "gets": [
+          "match"
+        ],
+        "integrity_verified": true,
+        "worker_arm_eligible": false
+      },
+      "corrupt": {
+        "custody_verified": true,
+        "diagnostic_accepted": false,
+        "fit_allowed": false,
+        "gets": [
+          "match",
+          "match",
+          "mismatch",
+          "match",
+          "match"
+        ],
+        "integrity_verified": false,
+        "worker_arm_eligible": false
+      },
+      "nominal": {
+        "custody_verified": true,
+        "diagnostic_accepted": false,
+        "fit_allowed": false,
+        "gets": [
+          "match",
+          "match",
+          "match",
+          "match",
+          "match"
+        ],
+        "integrity_verified": true,
+        "worker_arm_eligible": true
+      },
+      "replaced": {
+        "custody_verified": true,
+        "diagnostic_accepted": false,
+        "fit_allowed": false,
+        "gets": [
+          "match",
+          "match",
+          "pending",
+          "match",
+          "match"
+        ],
+        "integrity_verified": false,
+        "worker_arm_eligible": false
+      },
+      "uncertain": {
+        "custody_verified": false,
+        "diagnostic_accepted": false,
+        "fit_allowed": false,
+        "gets": [
+          "pending",
+          "pending",
+          "pending",
+          "pending",
+          "pending"
+        ],
+        "integrity_verified": false,
+        "worker_arm_eligible": false
+      }
+    }
+  },
+  "replay": {
+    "authorizes_load": false,
+    "cases": [
+      {
+        "case": "pass",
+        "control": "complete 46 5",
+        "custody_verified": true,
+        "diagnostic_accepted": false,
+        "fit_allowed": false,
+        "gets": [
+          "match",
+          "match",
+          "match",
+          "match",
+          "match"
+        ],
+        "integrity_verified": true,
+        "worker_arm_eligible": true
+      },
+      {
+        "case": "after",
+        "control": "channel_eof 45 5",
+        "custody_verified": false,
+        "diagnostic_accepted": false,
+        "fit_allowed": false,
+        "gets": [
+          "match",
+          "match",
+          "match",
+          "match",
+          "match"
+        ],
+        "integrity_verified": true,
+        "worker_arm_eligible": false
+      },
+      {
+        "case": "mismatch",
+        "control": "complete 46 5",
+        "custody_verified": true,
+        "diagnostic_accepted": false,
+        "fit_allowed": false,
+        "gets": [
+          "match",
+          "match",
+          "mismatch",
+          "match",
+          "match"
+        ],
+        "integrity_verified": false,
+        "worker_arm_eligible": false
+      }
+    ],
+    "host_fixture": true,
+    "negatives": [
+      "protocol_error 1 0",
+      "protocol_error 2 0",
+      "protocol_error 2 0",
+      "partial_frame 1 0",
+      "channel_eof 2 0",
+      "protocol_error 46 5"
+    ],
+    "note": "Replay of C framing only. Progress replayed at file close. No SSH, service, physical timing or score.",
+    "physical": false,
+    "source": "07c872803dd5e8e5c52dd178967d2990c3573cdd56d90aa00cf6da6b0360ec77"
+  }
+}
