@@ -1,0 +1,77 @@
+{
+  "analysis": "supplementary_after_interruption",
+  "attachments": {
+    "custody.json": "0638bfe98d620c36a582791b0ca9cb9bf91d2900ec1dac627b218e2200492cf2",
+    "observations.json": "47ff801ef72a685260e6ab4aa5fce40ac3a74be9f317f4f38eb70cde1f965d37",
+    "secondary.json": "dc87540e7301914ccc630e2f874eb9cfb8d05df0b59e1344e003cb0a8a2e51ab",
+    "worker.json": "0165d3e792d60fee9c755c88edfa7311ac45166c4537c1b59b0d9cac3881eadf"
+  },
+  "confirmatory_verdict": null,
+  "contrast": "direct minus direct plus per-message socket reuse",
+  "fit_allowed": false,
+  "local_review_sha256": "c758044e6f9855ab2ad13442bc29bbd583641491b58340f3bd3bb3630dfa58bb",
+  "parent_manifest_sha256": "872a55b6f1387d5f4a82819e3ee451f933507ec44b21d7e6721b18abec5a5686",
+  "parent_verdict": "interrupted",
+  "private_inventory_count": {
+    "parent": 415,
+    "tail": 369
+  },
+  "promotion": null,
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01 set P=../../../wiki/docs/testing/evidence/eth06",
+    "python3 -B -m eth06.observer.cumulative.socket_worker \"$P/socket-five-v1/observations.json\" \"$P/socket-cost-v1/comparison-design.json\" --supplement \"$P/socket-stop-v1/supplement.json\" | cmp - \"$P/socket-five-v1/worker.json\"",
+    "python3 -B -m unittest eth06.observer.cumulative.test_socket_worker",
+    "Each session starts at its first sample. Replay covers worker arithmetic. Custody and hashes were verified separately on private source files."
+  ],
+  "sources": {
+    "decision.py": {
+      "commit": "8cd2d681fb9202c724ecadc5094b9ac8d4787b90",
+      "path": "tools/kirkwood-sim/qk01/eth06/observer/cumulative/decision.py",
+      "sha256": "87dcb1ac2a6f96a1f1f2c81410a5ab00da11dcf05057b296af86ed05dcfb8b9b"
+    },
+    "deferred.py": {
+      "commit": "8cd2d681fb9202c724ecadc5094b9ac8d4787b90",
+      "path": "tools/kirkwood-sim/qk01/eth06/observer/cumulative/deferred.py",
+      "sha256": "26cb440965e426979b71ef44ac6ee53f4e0a94cc2866c9393a06f74b2eeb29dc"
+    },
+    "design": {
+      "commit": "8cd2d681fb9202c724ecadc5094b9ac8d4787b90",
+      "path": "wiki/docs/testing/evidence/eth06/socket-cost-v1/comparison-design.json",
+      "sha256": "a612108207ae17e5852e172087d70d5a8e4886f438e67f987afb10ef767b748c"
+    },
+    "diagnostic": {
+      "commit": "8cd2d681fb9202c724ecadc5094b9ac8d4787b90",
+      "path": "wiki/docs/testing/evidence/eth06/socket-stop-v1/d02.json",
+      "sha256": "253584d8d75e70ae827096c37a0f5298e5d2ed28de1ec361174c8f7665a033c6"
+    },
+    "interruption": {
+      "commit": "8cd2d681fb9202c724ecadc5094b9ac8d4787b90",
+      "path": "wiki/docs/testing/evidence/eth06/socket-stop-v1/interruption.json",
+      "sha256": "c424b32f945cef424dbf6dbcb6d07c918a3eefba17aa992bd60f1c2b430213b4"
+    },
+    "mem02": {
+      "commit": "8cd2d681fb9202c724ecadc5094b9ac8d4787b90",
+      "path": "wiki/docs/testing/evidence/eth06/socket-cost-v1/costs.json",
+      "sha256": "0dee69be88a4e15f2d9fb0a428c1c9276c354b132dd172238963ffa1d14f18d9"
+    },
+    "session.py": {
+      "commit": "8cd2d681fb9202c724ecadc5094b9ac8d4787b90",
+      "path": "tools/kirkwood-sim/qk01/eth06/observer/cumulative/session.py",
+      "sha256": "b0caf80464ad9a0ddf27d7d4ac59c0800f21c6b8b0ef713fe9faa39af741f486"
+    },
+    "socket_worker.py": {
+      "commit": "8cd2d681fb9202c724ecadc5094b9ac8d4787b90",
+      "path": "tools/kirkwood-sim/qk01/eth06/observer/cumulative/socket_worker.py",
+      "sha256": "d8661495ed125f57c652d965882e844fc6a73e4dc0a774adb7d822ce9224bc27"
+    },
+    "supplement": {
+      "commit": "8cd2d681fb9202c724ecadc5094b9ac8d4787b90",
+      "path": "wiki/docs/testing/evidence/eth06/socket-stop-v1/supplement.json",
+      "sha256": "46ef723b1abb73c608a4c330301116ce158d80ed0187ed784b654d3d0e803c93"
+    }
+  },
+  "tail_approval_sha256": "b19437be50a6822aa991bf7c574d6d52ea2fdf6b88d32c24f0ca1a9f80fae30d",
+  "tail_manifest_sha256": "95baed5733f16f193b922335596619c07ef499deb9be575c62587fd761935e53",
+  "topic": "eth06",
+  "version": "socket-five-v1"
+}

@@ -816,6 +816,37 @@ Il [piano supplementare 3+3](evidence/eth06/socket-stop-v1/supplement.json) cons
 
 [Fonti e verifica](evidence/eth06/socket-stop-v1/manifest.json) · [Impronte](evidence/eth06/socket-stop-v1/SHA256SUMS.txt)
 
+#### Esito supplementare delle sei coppie
+
+**Il riuso per messaggio riduce la CPU del worker in tutte e sei le coppie.** Le [12 sessioni](evidence/eth06/socket-five-v1/observations.json) comprendono i sei bracci delle prime tre coppie e sei bracci nuovi. A indica direct, B aggiunge il riuso per messaggio. Ogni sessione mantiene lo stesso worker e lo stesso socket per cinque GET da 49 MiB. Le [ricevute di custodia](evidence/eth06/socket-five-v1/custody.json) attestano il rientro e la verifica differita dei 60 file distinti, per 3.082.813.440 byte. Nessun dato del braccio interrotto entra nella stima.
+
+| Coppia | Ordine | CPU worker A (ms/GET) | CPU worker B (ms/GET) | Risparmio (ms/GET) |
+| --- | --- | ---: | ---: | ---: |
+| 1 | AB | 1.792 | 1.780 | 12 |
+| 2 | BA | 1.788 | 1.764 | 24 |
+| 3 | AB | 1.788 | 1.784 | 4 |
+| 4 | AB | 1.796 | 1.736 | 60 |
+| 5 | BA | 1.832 | 1.784 | 48 |
+| 6 | BA | 1.802 | 1.732 | 70 |
+
+La [riduzione appaiata](evidence/eth06/socket-five-v1/worker.json) dà 1.799,67 → 1.763,33 ms per GET, **−2,02%**. Il risparmio medio è 36,33 ms per GET o 0,741 ms/MiB, con mediana 36 e MAD 24 ms per GET. La media vale 25,33 ms in ordine AB e 47,33 in BA. Sul primo GET vale 41,67 ms e sui quattro successivi 35,00 ms. Lo scarto di 4 ms della terza coppia è più piccolo del limite di 8 ms per il solo troncamento dei contatori su cinque GET.
+
+**La dimensione del beneficio cambia fra le due metà.** La media passa da 13,33 a 59,33 ms per GET. Sui 20 ordini bilanciati, uno solo raggiunge lo scarto osservato, pareggi inclusi. Il limite inferiore nominale al 95% è 14 ms per GET sotto l’ipotesi di effetto additivo costante. Anche lo scenario di utilità più basso, 19,7 ms, resta sopra questo limite. La ripresa dopo lo stop e la variabilità fra metà impediscono di trattare il risultato come conferma del piano originario. I 46,16 ms di MEM-02 misuravano il costo lordo in un processo autonomo. La misura Samba si conserva separatamente nel dataset.
+
+| Medie delle [misure secondarie](evidence/eth06/socket-five-v1/secondary.json) | A, direct | B, direct con riuso |
+| --- | ---: | ---: |
+| Throughput per sessione, pause fra GET incluse (MiB/s) | 11,438 | 11,773 |
+| CPU globale fra i campioni di sistema (ms/MiB) | 76,32 | 78,82 |
+| Primo GET (ms) | 4.525 | 4.246 |
+| GET successivi (ms/GET) | 4.227 | 4.140 |
+| Picco RSS del worker (KiB) | 29.358 | 29.525 |
+
+Il throughput cresce in cinque coppie su sei, ma la differenza media B meno A cambia segno fra le due metà, da −0,153 a +0,823 MiB/s. La CPU globale aumenta in quattro coppie su sei. La differenza fra i consumi passa da +6,16 a −1,17 ms/MiB. Le finestre globali comprendono anche lavoro esterno al worker. Nessun major fault e nessun RTO ai due estremi. Le ritrasmissioni del NAS si concentrano in una sola sessione per variante, 72 in A alla coppia 5 e 103 in B alla coppia 3. Mancano dati uniformi sulla memoria disponibile.
+
+**Decisione.** Conservare direct con riuso per messaggio fra le configurazioni finaliste. Verificare il costo globale nella prova combinata prevista, tenendo Samba identica durante il confronto dei CGI. Beneficio sistemico ancora aperto. Il riuso per sessione resta fuori dal confronto. Nessuna modifica alla candidata o ai parametri del simulatore per effetto di questa analisi.
+
+[Fonti e riproduzione](evidence/eth06/socket-five-v1/manifest.json) · [Impronte](evidence/eth06/socket-five-v1/SHA256SUMS.txt)
+
 ### Riconciliazione fra MEM-02 e il GET Samba
 
 **Il modello trasferisce il 100% dello scarto CPU selezionato.** La riduzione percentuale della CPU del thread TX riguarda solo una parte del tempo necessario a completare il GET. Il confronto direct è 0011→1011, con riuso disattivato. Tutte le differenze di questo paragrafo sono espresse come stock meno direct.

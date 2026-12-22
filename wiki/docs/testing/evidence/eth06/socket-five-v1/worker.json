@@ -1,0 +1,196 @@
+{
+  "authorizes_load": false,
+  "confirmatory_verdict": null,
+  "descriptive_mean_ms_per_get": {
+    "by_order": {
+      "AB": 25.333333333333332,
+      "BA": 47.333333333333336
+    },
+    "original_pairs": 13.333333333333334,
+    "resumed_pairs": 59.333333333333336
+  },
+  "design_sha256": "a612108207ae17e5852e172087d70d5a8e4886f438e67f987afb10ef767b748c",
+  "direct_minus_both": {
+    "cumulative": {
+      "gets_per_session": 5,
+      "mad": 24.0,
+      "mean": 36.333333333333336,
+      "mean_ms_per_mib": 0.7414965986394558,
+      "median": 36.0,
+      "ms_per_get": [
+        12.0,
+        24.0,
+        4.0,
+        60.0,
+        48.0,
+        70.0
+      ],
+      "truncation_only_abs_lt_ms_per_get": 8.0
+    },
+    "first": {
+      "gets_per_session": 1,
+      "mad": 15.0,
+      "mean": 41.666666666666664,
+      "mean_ms_per_mib": 0.8503401360544217,
+      "median": 55.0,
+      "ms_per_get": [
+        10.0,
+        70.0,
+        -10.0,
+        70.0,
+        50.0,
+        60.0
+      ],
+      "truncation_only_abs_lt_ms_per_get": 40.0
+    },
+    "steady": {
+      "gets_per_session": 4,
+      "mad": 20.0,
+      "mean": 35.0,
+      "mean_ms_per_mib": 0.7142857142857143,
+      "median": 30.0,
+      "ms_per_get": [
+        12.5,
+        12.5,
+        7.5,
+        57.5,
+        47.5,
+        72.5
+      ],
+      "truncation_only_abs_lt_ms_per_get": 10.0
+    }
+  },
+  "external_reference": {
+    "mem02_stock_gross_repeated_pair_sum_ns": 46162980,
+    "used_for_decision": false
+  },
+  "fit_allowed": false,
+  "interpretation": "Supplementary only. The 20-order test is a nominal reference after interruption.",
+  "local_only": {
+    "both_orders": {
+      "mean_positive": true,
+      "median_positive": true
+    },
+    "by_order": {
+      "AB": {
+        "mean": {
+          "ms_per_get": 25.333333333333332,
+          "ms_per_mib": 0.5170068027210885
+        },
+        "median": {
+          "ms_per_get": 12.0,
+          "ms_per_mib": 0.24489795918367346
+        },
+        "negative": 0,
+        "pairs": 3,
+        "positive": 3,
+        "zero": 0
+      },
+      "BA": {
+        "mean": {
+          "ms_per_get": 47.333333333333336,
+          "ms_per_mib": 0.9659863945578231
+        },
+        "median": {
+          "ms_per_get": 48.0,
+          "ms_per_mib": 0.9795918367346939
+        },
+        "negative": 0,
+        "pairs": 3,
+        "positive": 3,
+        "zero": 0
+      }
+    },
+    "effect": {
+      "mean": {
+        "ms_per_get": 36.333333333333336,
+        "ms_per_mib": 0.7414965986394558
+      },
+      "median": {
+        "ms_per_get": 36.0,
+        "ms_per_mib": 0.7346938775510204
+      },
+      "negative": 0,
+      "pairs": 6,
+      "positive": 6,
+      "zero": 0
+    },
+    "exact": {
+      "denominator": 20,
+      "numerator": 1,
+      "reject_zero_5pct": true,
+      "ties_including_observed": 1
+    },
+    "gets_per_arm": 5,
+    "lower95": {
+      "inclusive": true,
+      "model": "constant-additive-saving",
+      "ms_per_get": 14.0,
+      "ms_per_mib": 0.2857142857142857
+    },
+    "mib_per_get": 49,
+    "schema": "worker-paired-1",
+    "ticks_per_second": 100
+  },
+  "mapping": {
+    "A": "direct",
+    "B": "both"
+  },
+  "orders": [
+    "AB",
+    "BA",
+    "AB",
+    "AB",
+    "BA",
+    "BA"
+  ],
+  "orientation": "direct_minus_both",
+  "origin": "arithmetic_only_unattested",
+  "parent_verdict": "interrupted",
+  "promotion": null,
+  "schema": "sys01-socket-worker-supplement-v1",
+  "scope": "user+system between boundaries; only cumulative is primary",
+  "sensitivity": [
+    {
+      "lower95_above": false,
+      "mean_above": true,
+      "threshold_us_per_get": 19700
+    },
+    {
+      "lower95_above": false,
+      "mean_above": false,
+      "threshold_us_per_get": 39400
+    },
+    {
+      "lower95_above": false,
+      "mean_above": false,
+      "threshold_us_per_get": 59100
+    },
+    {
+      "lower95_above": false,
+      "mean_above": false,
+      "threshold_us_per_get": 98500
+    }
+  ],
+  "service_decision": null,
+  "supplement_sha256": "46ef723b1abb73c608a4c330301116ce158d80ed0187ed784b654d3d0e803c93",
+  "throughput_decision": null,
+  "worker_ticks": {
+    "both": [
+      890,
+      882,
+      892,
+      868,
+      892,
+      866
+    ],
+    "direct": [
+      896,
+      894,
+      894,
+      898,
+      916,
+      901
+    ]
+  }
+}
