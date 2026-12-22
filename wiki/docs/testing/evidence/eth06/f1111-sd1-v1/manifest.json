@@ -1,0 +1,28 @@
+{
+  "attachments": {
+    "block01.json": "aae145e2c89434bc91a7419a6c733c696e277ba720b37f9eef3ffe466594e34b",
+    "lot.json": "078b3811606cdc82d680a40c70d31ef8a63af5a4255e568aa4be677f813bb90d"
+  },
+  "conditions": "TS-419P+ H3 b9f89c0c, lot sys01-finalists-f1111-sd1-01, standby naturale, Samba in RAM e due HTTPS per blocco. SD1 temporaneo, stop al primo veto.",
+  "fit_allowed": false,
+  "limits": "Un solo blocco ammissibile. Nessun punteggio, adattamento o identificazione del processo che ha creato pending.",
+  "reproduce": [
+    "sha256sum -c SHA256SUMS.txt",
+    "Calcolare 245 × 1e9 / workload.wall_ns. Sommare i tick del worker e moltiplicare per dieci. Verificare i marcatori SD1 in ingresso e uscita in lot.json. Gli originali completi restano privati."
+  ],
+  "scored": false,
+  "sources": {
+    "diagnostic": "2c29cfd70a07ea6de630ec5ff97f2322b66971d260c20ec49471356fbaa33b6e",
+    "forecast": "1d30712711ccfd0fda22420a938fc7c112a0fcf247a9cafad18f7f945fd26836",
+    "independent": "e190a1a0b441ad83b7f201728ddec0de89ced1d8a2ca78e8c5a367d16318b50a",
+    "kit": "7222338f5cb85cb590d923900682c1d63d65be2629e09936aea31df41a477cc1",
+    "protocol": "36be6b027c281091108c941dc05a547dd7ee0a142bb30e7e3bcf89df25e2864d",
+    "reduction": "6d8ed97f7846ca113cfef836596596856fa78660da8eb4a4613189b6ac7c03c6",
+    "report": "58e9c2ea26d7699a5dd88af25f4fb465c158a2548eb167c2c77f4daf16e719da",
+    "review": "dc097c41a34a45b7afc40081e57c571e07c2887b4dd18c926168dad509ae4368"
+  },
+  "topic": "eth06",
+  "transformation": "Verifica indipendente degli inventari e delle ricevute. Blocco 01 separato. Nessuna riapertura dei payload o aggregazione con il lotto precedente.",
+  "units": "Tempi in ns salvo suffisso, tick CPU 10 ms, dimensioni in byte, velocità utile in MiB/s.",
+  "version": "f1111-sd1-v1"
+}

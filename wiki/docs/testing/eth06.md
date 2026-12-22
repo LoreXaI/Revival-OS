@@ -1009,7 +1009,7 @@ Il [registro](evidence/eth06/finalists-stop-v1/status.json) separa anche quattro
 
 Il [lettore diagnostico SD1](https://github.com/LoreXaI/Revival-OS/tree/74c13e88e03a1c1f9d9103d2e42a85df2729c419/tools/kirkwood-sim/qk01/eth06/observer/standby_diagnostic) registra il tempo monotono del primo rifiuto, il predicato, l’eventuale membro e l’ultimo motivo aggiuntivo. Distingue i marcatori all’ingresso, al controllo finale e dopo il veto. Conserva separatamente la generazione dello stato prima e dopo e l’ora di pubblicazione dell’ingresso quando disponibili. Il firmware pubblica i file in sequenza. Non esiste un’istantanea atomica comune.
 
-Su host e QEMU user ARM926 coincidono i 16 scenari. Su ciascuna piattaforma sono passate 118 prove salute, 2 IRQ e 10 rifiuti di messaggi malformati. Nella suite salute i 58 rifiuti storage hanno coperto 41 codici distinti. Il decodificatore conserva il rifiuto originale. I [costi su fixture](evidence/eth06/storage-veto-v1/cost.json) includono l’avvio e mostrano scarti di entrambi i segni. Su H3 il costo della lettura aggiuntiva di massimo 64 byte per campione resta da verificare. SD1 non è installato.
+Su host e QEMU user ARM926 coincidono i 16 scenari. Su ciascuna piattaforma sono passate 118 prove salute, 2 IRQ e 10 rifiuti di messaggi malformati. Nella suite salute i 58 rifiuti storage hanno coperto 41 codici distinti. Il decodificatore conserva il rifiuto originale. I [costi su fixture](evidence/eth06/storage-veto-v1/cost.json) includono l’avvio e mostrano scarti di entrambi i segni. Su H3 il costo della lettura aggiuntiva di massimo 64 byte per campione resta da verificare. SD1 resta uno strumento temporaneo del banco.
 
 #### Condizioni per il confronto indipendente
 
@@ -1020,6 +1020,24 @@ Il [piano di ripresa](evidence/eth06/storage-veto-v1/resume.json) conserva il bl
 3. Solo dopo la consegna indipendente dei sei blocchi completi applicare il valutatore congelato. Pubblicare errori, copertura, inversioni di graduatoria e limiti di identificabilità prima di qualsiasi ricalibrazione.
 
 [Manifesto della prova offline](evidence/eth06/storage-veto-v1/manifest.json) · [Impronte](evidence/eth06/storage-veto-v1/SHA256SUMS.txt)
+
+#### F1111 con SD1 su H3
+
+**Un blocco ammesso su sei.** Nel nuovo lotto SD1 ha identificato `PENDING` al controllo finale del campione salute 7. Il marcatore era assente all'ingresso, presente in uscita e ancora presente al riscontro. Overflow era assente all'ingresso e al riscontro. Il controllo intermedio di overflow non è stato eseguito. Nessun secondo codice. La guardia temporanea ha conservato il veto.
+
+La lettura rifiutata riporta 26.023,064110020 s monotoni sul NAS. Le generazioni lette da SD1 prima e dopo sono entrambe 25990268261990. Al rientro la protezione è normale, con generazione 26023037530235 e lo stesso tempo di ingresso di 25.987 s. Nessun delta dei contatori a blocchi o dei risvegli ai bordi e una verifica di alimentazione aggiuntiva per membro. È osservabile la sovrapposizione con lavoro pendente. Restano ignoti il processo richiedente e l'istante del commit. Una rilettura riservata al cambio di inode non sarebbe applicabile. Questa diagnosi non identifica retroattivamente il veto del lotto precedente.
+
+| Blocco | GET confermati con digest differito | HTTPS 200 | Esito |
+| --- | ---: | ---: | --- |
+| 01 | 5 | 2 | Ammesso, 35 READ, entrambi i campioni finali |
+| 02 | 4 | 2 | Quinto GET iniziato senza file attestato, escluso |
+| 03–06 | — | — | Mai avviati |
+
+Nel solo 01, 245 MiB in 19,956 s corrispondono a 12,277 MiB/s utili. Il worker impiega 8,850 s CPU. Le richieste HTTPS durano 294 e 305 ms, sovrapposte ai GET 1 e 4. Il PIC è normale ai bordi, con comando medio. Manca una misura della rotazione della ventola. Nel blocco 02 il rilascio dopo l'interruzione è verificato ma mancano i campioni finali nominali e il checkpoint indipendente di fine blocco. Logout e rientro verificati in entrambe le sessioni.
+
+La revisione ha verificato 134 file del lotto, inclusi gli inventari dei due blocchi da 76 e 53 file. I nove digest provengono dalle ricevute dopo rilascio. Il piano richiede sei blocchi dello stesso lotto. Il confronto delle previsioni resta sospeso, senza sommare dati delle serie precedenti o ricalibrare il modello.
+
+[Blocco 01](evidence/eth06/f1111-sd1-v1/block01.json) · [Lotto e primo veto](evidence/eth06/f1111-sd1-v1/lot.json) · [Metodo](evidence/eth06/f1111-sd1-v1/manifest.json) · [Impronte](evidence/eth06/f1111-sd1-v1/SHA256SUMS.txt)
 
 #### Decisione sulla rilettura immediata di gate
 
@@ -1307,6 +1325,39 @@ La griglia di 243 combinazioni varia l'eleggibilità del ciclo ordinario fra 0, 
 B confronterà blocchi da 300 s con standby naturale e identico stato NFS rispetto a una P0 contemporanea. Per il web controllare P2 meno P0 e P3 meno P1, per lo storage P1 meno P0 e P3 meno P2. Calcolare anche la differenza fra i contrasti web. Registrare errori e inversioni prima di ricalibrare. Il criterio web richiede una riduzione effettiva di CPU con protezioni equivalenti. Lo storage ha priorità di correttezza con costo esplicito. Conservare tutti i veti, la regolarità dei controlli, freschezza SMART, standby, contesa, salute HTTPS e convivenza Samba, verificando il rientro. Nessuna promozione da questa simulazione.
 
 [Ingressi e misure ARM926](evidence/eth06/web-storage-v1/inputs.json) · [Griglia e previsioni](evidence/eth06/web-storage-v1/forecast.json) · [Discovery](evidence/eth06/web-storage-v1/discovery.json) · [Supervisione e distribuzione](evidence/eth06/web-storage-v1/general.json) · [Regressioni](evidence/eth06/web-storage-v1/tests.json) · [Fonti e riproduzione](evidence/eth06/web-storage-v1/manifest.json) · [Impronte](evidence/eth06/web-storage-v1/SHA256SUMS.txt)
+
+#### Cadenze differenziate, sola valutazione offline
+
+**Per P0–P3 rimane il watcher già congelato.** Nei due prototipi isolati abbiamo anticipato una verifica completa all'avvio, poi separato le scadenze monotone di 2 s dai controlli integrali ogni 30 o 60 s. Alle scadenze brevi restano identità del processo, stop, listener e tutti e tre i marcatori di trial o candidato. Gli eventi conservano il controllo immediato per classe. Le notifiche anticipate non spostano il timer. Il ritorno LOST disattiva gli eventi, ricontrolla subito tutto e torna al polling integrale ogni due secondi.
+
+Tre finestre da 300,02 s per variante in un guest ARM926, dopo 5 s di riscaldamento. La base è l'eseguibile P2 a33fcb43. La misura riguarda solo il processo del watcher e sottrae il figlio sleep dell'osservatore dal conteggio delle nascite.
+
+| Verifica integrale | Tick CPU nelle tre finestre | CPU virtuale ms/s | Cambi volontari per finestra | Risparmio rispetto alla base |
+| --- | --- | ---: | ---: | ---: |
+| 2 s | 46, 47, 46 | 1,544 | 149 | — |
+| 30 s | 16, 16, 16 | 0,533 | 150 | 1,011 ms/s |
+| 60 s | 15, 15, 15 | 0,500 | 150 | 1,044 ms/s |
+
+Nessuna nascita ricorrente, otto FD e RSS osservato fra 4.428 e 4.724 KiB. La differenza fra 30 e 60 s equivale a un tick per finestra. Il vantaggio a 30 s vale circa 0,10 punti del core virtuale. L'intervallo assoluto dei prototipi spiega parte della differenza nei cambi di contesto rispetto al timer relativo della base. Nessuna conversione in CPU fisica o revisione delle previsioni.
+
+Le prove successive hanno usato iniezioni dopo 0,1 o 2,3 s. I tempi includono la modifica e il ritorno al padre, alla risoluzione di 10 ms. I massimi sono osservati, senza garanzia di latenza sotto carico.
+
+| Condizione | 30 s | 60 s |
+| --- | ---: | ---: |
+| File certificato cambiato, notifica consegnata | 10 ms | 10 ms |
+| Perdita segnalata al lettore durante il cambio | 10 ms | 10 ms |
+| Cambio successivo alla perdita segnalata, polling attivo | 1,81 s | 1,81 s |
+| Stop o trial, notifica soppressa nella fixture | 1,92 s | 1,92 s |
+| Chiusura del solo listener | 1,92 s | 1,91 s |
+| Raffica di 100 scritture e stop | 2,00 s | 2,00 s |
+| Certificato cambiato con notifica soppressa | 29,90 s | 59,90 s |
+| Cambio del nome host senza notifica pertinente | 29,90 s | 59,90 s |
+
+La fixture di perdita esplicita forza LOST alla lettura del canale file. La perdita silenziosa drena le notifiche dei file senza consegnare le invalidazioni. Il cambio di hostname riproduce un ritardo analogo senza iniezione di errore. Una modifica persistente può attendere l'intero intervallo più lavoro e latenza di scheduling. Una modifica transitoria non notificata può sfuggire. Il limite di 16 risvegli ha attivato il ripiego anche con scritture estranee ravvicinate e distanziate.
+
+Nella controprova separata dopo il ripristino del collegamento virtuale, con raffica dopo 0,3 s, il watcher originale ha restituito 75 in quattro casi su quattro. Il padre shell ripete la verifica e ricontrolla lo stop. Le varianti differenziate hanno restituito 0 in otto casi su otto, impiegando fino a 2 s. Non attribuiamo al codice 75 il significato di arresto concluso. Il sottocontrollo responsabile e il tempo di ripristino del servizio reale restano indeterminati.
+
+[Misure e anomalie](evidence/eth06/web-split-v1/guest.json) · [Metodo e provenienza](evidence/eth06/web-split-v1/manifest.json) · [Impronte](evidence/eth06/web-split-v1/SHA256SUMS.txt)
 
 ### Quiete dei servizi r5 in QEMU
 

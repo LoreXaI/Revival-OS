@@ -1,0 +1,232 @@
+{
+  "dashboard": {
+    "collector_reaped": true,
+    "connection_only_duration_ns": null,
+    "http": "1.1",
+    "requests": [
+      {
+        "due_rel_ns": 156531087,
+        "duration_ns": 293973991,
+        "end_rel_ns": 456172527,
+        "get_ordinal": 1,
+        "http_status": 200,
+        "lag_ns": 5667449,
+        "overlap_active_ns": 293973991,
+        "start_rel_ns": 162198536
+      },
+      {
+        "due_rel_ns": 15156531087,
+        "duration_ns": 304966354,
+        "end_rel_ns": 15469349600,
+        "get_ordinal": 4,
+        "http_status": 200,
+        "lag_ns": 7852159,
+        "overlap_active_ns": 304966354,
+        "start_rel_ns": 15164383246
+      }
+    ],
+    "route": "/api/telemetry",
+    "tls": "1.3"
+  },
+  "dual_posts_verified": true,
+  "fit_allowed": false,
+  "integrity": {
+    "custody_status": "verified",
+    "distinct": true,
+    "files_with_verified_digest": 5,
+    "payload_bytes_each": 51380224,
+    "readback_after_release": true,
+    "retained_payload_read_by_reduction": false,
+    "status": "verified"
+  },
+  "scored": false,
+  "status": "admitted",
+  "system": {
+    "busy_cpu_ms": 17170,
+    "busy_ticks": 1717,
+    "group_rss_sum_kib": null,
+    "mem_available_kib": [
+      413140,
+      412588
+    ],
+    "processes_created_delta": 914,
+    "same_interval_as_worker": false,
+    "tick_hz": 100,
+    "ticks_delta": [
+      454,
+      0,
+      1176,
+      587,
+      0,
+      0,
+      87,
+      0
+    ],
+    "total_ticks": 2304,
+    "worker_faults": {
+      "major": 0,
+      "minor": 62787
+    },
+    "worker_rss_kib": [
+      12692,
+      12940
+    ],
+    "worker_vm_hwm_kib": 29332
+  },
+  "tcp": {
+    "nas": {
+      "busy_time": 2980000,
+      "bytes_acked": 256913446,
+      "bytes_received": 8420,
+      "bytes_retrans": 0,
+      "bytes_sent": 256913446,
+      "data_segs_in": 139,
+      "data_segs_out": 177471,
+      "dsack_dups": 0,
+      "rcv_ooopack": 0,
+      "reord_seen": 0,
+      "rwnd_limited": 0,
+      "segs_in": 11825,
+      "segs_out": 177504,
+      "sndbuf_limited": 0,
+      "total_retrans": 0,
+      "total_rto": 0,
+      "total_rto_recoveries": 0,
+      "total_rto_time": 0
+    },
+    "pc": {
+      "busy_time": 127000,
+      "bytes_acked": 8420,
+      "bytes_received": 256913446,
+      "bytes_retrans": 226,
+      "bytes_sent": 8646,
+      "data_segs_in": 177471,
+      "data_segs_out": 139,
+      "dsack_dups": 2,
+      "rcv_ooopack": 0,
+      "reord_seen": 0,
+      "rwnd_limited": 0,
+      "segs_in": 177504,
+      "segs_out": 11825,
+      "sndbuf_limited": 0,
+      "total_retrans": 2,
+      "total_rto": 0,
+      "total_rto_recoveries": 0,
+      "total_rto_time": 0
+    }
+  },
+  "thermal_checkpoints": [
+    {
+      "fan_level_reported": "medium",
+      "fan_rotation_observed": null,
+      "native_thermal": {
+        "age_s": 0,
+        "mC": 35229,
+        "stop_mC": 50000
+      },
+      "pic_fan_last": "normal"
+    },
+    {
+      "fan_level_reported": "medium",
+      "fan_rotation_observed": null,
+      "native_thermal": {
+        "age_s": 4,
+        "mC": 38165,
+        "stop_mC": 50000
+      },
+      "pic_fan_last": "normal"
+    }
+  ],
+  "workload": {
+    "active_command_to_end_ns": 19914076709,
+    "bytes": 256901120,
+    "gap_ns": 41588745,
+    "gets": [
+      {
+        "active_trace_ns": 4104353944,
+        "command_rel_ns": 0,
+        "command_to_end_ns": 4110885031,
+        "end_rel_ns": 4110885031,
+        "mib_s": 11.919574405631195,
+        "ordinal": 1,
+        "system_ticks": 130,
+        "trace_start_rel_ns": 6531087,
+        "user_ticks": 45,
+        "worker_busy_ms": 1750.0
+      },
+      {
+        "active_trace_ns": 4013183105,
+        "command_rel_ns": 4121386208,
+        "command_to_end_ns": 4018049915,
+        "end_rel_ns": 8139436123,
+        "mib_s": 12.194970454965093,
+        "ordinal": 2,
+        "system_ticks": 132,
+        "trace_start_rel_ns": 4126253018,
+        "user_ticks": 45,
+        "worker_busy_ms": 1770.0
+      },
+      {
+        "active_trace_ns": 3926639194,
+        "command_rel_ns": 8148781499,
+        "command_to_end_ns": 3931507484,
+        "end_rel_ns": 12080288983,
+        "mib_s": 12.463412622108594,
+        "ordinal": 3,
+        "system_ticks": 132,
+        "trace_start_rel_ns": 8153649789,
+        "user_ticks": 48,
+        "worker_busy_ms": 1800.0
+      },
+      {
+        "active_trace_ns": 3909089067,
+        "command_rel_ns": 12089070363,
+        "command_to_end_ns": 3913876126,
+        "end_rel_ns": 16002946489,
+        "mib_s": 12.519558213529418,
+        "ordinal": 4,
+        "system_ticks": 130,
+        "trace_start_rel_ns": 12093857422,
+        "user_ticks": 46,
+        "worker_busy_ms": 1760.0
+      },
+      {
+        "active_trace_ns": 3924966562,
+        "command_rel_ns": 16015907301,
+        "command_to_end_ns": 3939758153,
+        "end_rel_ns": 19955665454,
+        "mib_s": 12.437311656475174,
+        "ordinal": 5,
+        "system_ticks": 129,
+        "trace_start_rel_ns": 16030698892,
+        "user_ticks": 48,
+        "worker_busy_ms": 1770.0
+      }
+    ],
+    "phase_summary": {
+      "first": {
+        "bytes": 51380224,
+        "gets": 1,
+        "worker_busy_ms": 1750.0,
+        "worker_ms_per_MiB": 35.714285714285715
+      },
+      "full": {
+        "bytes": 256901120,
+        "gets": 5,
+        "worker_busy_ms": 8850.0,
+        "worker_ms_per_MiB": 36.12244897959184
+      },
+      "regime": {
+        "bytes": 205520896,
+        "gets": 4,
+        "worker_busy_ms": 7100.0,
+        "worker_ms_per_MiB": 36.224489795918366
+      }
+    },
+    "read_count": 35,
+    "trace_active_ns": 19878231872,
+    "wall_ns": 19955665454,
+    "wall_useful_MiB_s": 12.277215238186464,
+    "worker_hz": 100
+  }
+}

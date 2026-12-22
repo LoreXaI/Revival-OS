@@ -1,0 +1,124 @@
+{
+  "admitted": 1,
+  "blocks": [
+    {
+      "block": 1,
+      "custody": "verified",
+      "https_200": 2,
+      "integrity": "verified",
+      "listener_cleanup": true,
+      "logout": true,
+      "manifest_sha256": "cb59003f688a57cd05df0bb2180bb245c29dbe36047a937ed5d2fa837b7042f3",
+      "matched_files": 5,
+      "nominal_guards": true,
+      "postflight": true,
+      "status": "complete",
+      "verified": 76
+    },
+    {
+      "block": 2,
+      "custody": "closed_after_abort",
+      "https_200": 2,
+      "integrity": "incomplete",
+      "listener_cleanup": true,
+      "logout": true,
+      "manifest_sha256": "9ffaa3d7d4330e0a064373b49d037cdcdaea5fc966813f3753a8b0516261a675",
+      "matched_files": 4,
+      "nominal_guards": false,
+      "postflight": true,
+      "status": "interrupted",
+      "verified": 53
+    }
+  ],
+  "diagnostic_work": {
+    "fifth_confirmed": false,
+    "fifth_started": true,
+    "frames_count": 37,
+    "https_statuses": [
+      200,
+      200
+    ],
+    "integrity": {
+      "custody_status": "closed_after_abort",
+      "distinct": true,
+      "files_with_verified_digest": 4,
+      "payload_bytes_each": 51380224,
+      "readback_after_release": true,
+      "retained_payload_read_by_reduction": false,
+      "status": "incomplete"
+    },
+    "watchdog_completed": 4
+  },
+  "fit_allowed": false,
+  "gate_sha256": "bb6e50e7b0613bf1a0907e7ea7b6a05050c0332b6118afc11ffcb68565dfcd34",
+  "limits": {
+    "exact_gate_commit_ns": null,
+    "exact_pending_creation_ns": null,
+    "live_smart_temperatures_available": false,
+    "prior_via72_veto_identified_by_this_run": false,
+    "publisher_process_identified": false
+  },
+  "manifest_sha256": "b4b0e9d5222d3068b48bce5780d88d3a95ecaa2111abe2cf29083d72f2fc4d2a",
+  "not_started": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "plan_sha256": "974548ac22ac04377080875549bd5d5aa47353b2ba3317b7f052f002570be21f",
+  "post_abort_protection": {
+    "current": true,
+    "evaluated_at": 26023,
+    "generation": 26023037530235,
+    "input_at": 25987,
+    "mode": "normal",
+    "policy_match": true
+  },
+  "scored": false,
+  "sd1": {
+    "admitted": false,
+    "first": {
+      "check": 2,
+      "code": "PENDING"
+    },
+    "generation_after": 25990268261990,
+    "generation_before": 25990268261990,
+    "input_uptime_s": 25987,
+    "markers": {
+      "after_veto": {
+        "overflow": "absent",
+        "pending": "present"
+      },
+      "entry": {
+        "overflow": "absent",
+        "pending": "absent"
+      },
+      "exit": {
+        "overflow": "not_checked",
+        "pending": "present"
+      }
+    },
+    "monotonic_ns": 26023064110020,
+    "schema": "storage-veto-sd1",
+    "secondary": null,
+    "sequence": 7
+  },
+  "storage_block_delta_seen": false,
+  "storage_member_delta": [
+    {
+      "acquisitions": 0,
+      "attempts": 0,
+      "last_activity": 0,
+      "power_probes": 1,
+      "wakes": 0
+    },
+    {
+      "acquisitions": 0,
+      "attempts": 0,
+      "last_activity": 0,
+      "power_probes": 1,
+      "wakes": 0
+    }
+  ],
+  "verified": 134
+}

@@ -1,0 +1,82 @@
+{
+  "attachments": {
+    "guest.json": "ee91ed9411395f4aed650604cdacb7fb5985bfb5cf73749046378c1b3a46f1ce"
+  },
+  "conditions": "ARM926 VersatilePB, 256 MiB, icount shift 3, rete interna, radice sintetica. Copie private su base P2. Iniezioni a 2,3 s e 0,1 s dopo avvio, raffica prima dello stop.",
+  "limits": "Estremi osservati, senza garanzia real-time. Nessun aggiornamento fisico o modifica alle previsioni. Il ritorno 75 durante la raffica precoce è riprodotto separatamente. La causa interna resta incerta.",
+  "reproduce": [
+    "sha256sum -c SHA256SUMS.txt",
+    "Raggruppare idle per variante e confrontare summary. Leggere le due matrici per nome e confrontare i massimi.",
+    "Per il replay integrale servono la ricetta e le fixture private split78. Su copia di web-watch.c usare timer assoluto ogni 2 s, prova iniziale e ogni 15 o 30 tick del timer, verifiche veloci e ripiego come descritto nel dossier."
+  ],
+  "sources": {
+    "build": {
+      "events": "a33fcb43218136ee511442112fbd20a35c021f2894666b596e38358be022fb75",
+      "std30": "9c783b8d79ce5a7fe3b1104f3c35bb809ed7c5be2b2bfd00d3cd000ef9017a86",
+      "std60": "e70df2135ddfa244ecb24918126eb9170e788f579b3516ac203a84ff91b1f3a8",
+      "variant.c": "c73a6664e7144db76bdcb6bb833476a271a3f584fe54b16c2bf2ad4ec9f2dc1d",
+      "web-watch-events.h": "d13563d12720807168e7adf76b4425793c5fdef80a4dfefea17383d3bfeddde8"
+    },
+    "compiler": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+    "consoles": {
+      "q4": "4ce8a220a46a58b807bb44d6a2ac2ecdd835758390044a28f7a261a4365ee00b",
+      "q5": "c3e9d8aaaa0559783662f5db9508acbb86cc64e3d49d13ec610824c0a80f871d",
+      "q7": "9a76e5d7c18fa2908595af5b43aba7230112354a556b4dcc9c0d506fcffd6941"
+    },
+    "early_burst_console": "49f4c7e7a03dd5462d13049231ad76977187fd31cba422b02c482c99fef37b89",
+    "early_burst_recipe": "60ab13f32a189d6d2dbf2843c0aa9efa5b25db9e568130aa668d9b5794a2bdad",
+    "excluded": [
+      {
+        "console": "e54a43e3a134bc42bcc9a0781eaa1a97ee37c9d35f47ffba3e5cf6ef60b77111",
+        "why": "Missing temporary directory in rename fixture."
+      },
+      {
+        "console": "2414fc6dd23fef7e72cabf1e9732efc1fc07de17381cdaafc996aed608ec13e1",
+        "why": "Unexpected 75 instead of 0 on early stop after burst, after interface reset. Origin unresolved. Separate timings and explicit carrier check in final runs."
+      }
+    ],
+    "inputs": [
+      {
+        "commit": "6744ea310ae7aff748f9c558eea9781bc00854d0",
+        "path": "buildroot/package/revival-lan-observer/web-watch.c",
+        "sha256": "38dc2a238fdd8a0f66f33a97a9dd94cdaf5180d51253ee311ab332d2a9db6f7f"
+      },
+      {
+        "commit": "6744ea310ae7aff748f9c558eea9781bc00854d0",
+        "path": "buildroot/package/revival-lan-observer/web-watch-events.h",
+        "sha256": "92ce812ce8a15e01c4e45ab854256bc15c8216fc6df55fcb59aeab2f7b5e3e0b"
+      },
+      {
+        "commit": "6744ea310ae7aff748f9c558eea9781bc00854d0",
+        "path": "buildroot/package/revival-lan-observer/watch-fds.h",
+        "sha256": "edb7ae6e0504f2266f2b316d95823f82f79f31aea0d799dbcc817d56f0e2c03e"
+      },
+      {
+        "commit": "6744ea310ae7aff748f9c558eea9781bc00854d0",
+        "path": "tools/web-watch/suite.sh",
+        "sha256": "c5276dea939d5c07d77c7e9311b368dbb9cecfe701c79b4c4e86dc8ec5d12aa5"
+      },
+      {
+        "commit": "6744ea310ae7aff748f9c558eea9781bc00854d0",
+        "path": "tools/web-watch/meter.c",
+        "sha256": "967ffb429476a0e065c74f0635caaa9ceebf1de65ec40dcfcf4ba88dabb0e7f9"
+      },
+      {
+        "commit": "6744ea310ae7aff748f9c558eea9781bc00854d0",
+        "path": "tools/web-watch/run.py",
+        "sha256": "1fbed325899147e6bcb4e11c597100f840b468d2e2f098121901cf511d0d3dfa"
+      },
+      {
+        "commit": "15b1cd9bcc03d996cb2d102ffcab572a1ab49e2c",
+        "path": "tools/kirkwood-sim/qk01/eth06/observer/idle/web_census/bench.py",
+        "sha256": "29ffac6ac0decb729ec39e355e614ac2911eece02a9ac666032d752a346ad3a5"
+      }
+    ],
+    "private_recipe_sha256": "59b5ceb7a428ff88ffc24cb9cf58e31041df3fd2da7d0c4d9cdf9fe6c93d36ad",
+    "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49"
+  },
+  "topic": "eth06",
+  "transformation": "Tre finestre da 300 s per variante dopo 5 s di riscaldamento. CPU = 10 × somma tick del watcher divisa per somma secondi. Punti percentuali virtuali = delta ms/s diviso dieci.",
+  "units": "100 tick/s. Durata in s, reazione in ms con risoluzione 10 ms, RSS KiB. I conteggi di perdita sono emessi soltanto da log ed err.",
+  "version": "web-split-v1"
+}
