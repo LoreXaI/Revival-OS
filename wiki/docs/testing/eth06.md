@@ -806,6 +806,16 @@ Con gli scarti stock delle sei coppie APP-v2, segni equiprobabili ed effetto add
 
 [Fonti e riproduzione](evidence/eth06/socket-cost-v1/manifest.json) · [Impronte](evidence/eth06/socket-cost-v1/SHA256SUMS.txt)
 
+### Riuso dei socket con direct su H3
+
+**La combinazione ha superato la verifica funzionale.** Il [primo tentativo](evidence/eth06/socket-stop-v1/d01.json) si è fermato prima del trasferimento durante il censimento delle tracce. Il secondo, con diagnostica più precisa a parità di controlli, ha completato [un GET da 49 MiB](evidence/eth06/socket-stop-v1/d02.json) con sette READ su Marvell e nessun ripiego software. Il digest dopo il rilascio corrisponde. Le copie di raccolta sono 859.712 byte, come per direct da solo. Questo controllo lascia aperta la misura della CPU risparmiata con il riuso.
+
+**Il primo lotto resta interrotto e senza punteggio.** Tre coppie hanno completato 30 GET verificati. Nella quarta coppia, durante il quarto GET del primo braccio, la guardia ha fermato la prova al sesto controllo storage. Ai due bordi i membri erano in standby, con contatori di I/O, risvegli e tentativi SMART invariati. I bordi non ricostruiscono lo stato intermedio. Il codice ricevuto identifica la famiglia di controlli, senza precisare la causa. Il [riscontro sui 415 file](evidence/eth06/socket-stop-v1/interruption.json) conferma il rientro e la pulizia. L’esclusione riguarda l’intero braccio, compresi i tre file già integri.
+
+Il [piano supplementare 3+3](evidence/eth06/socket-stop-v1/supplement.json) conserva i sei manifesti delle prime tre coppie e assegna nuovi identificativi alle coppie 4–6, in ordine AB, BA, BA. Ogni braccio prevede cinque GET con dashboard OFF. Le protezioni e i limiti restano invariati. Il calcolo richiede dodici bracci validi e 60 digest. Mostra anche gli scarti per metà cronologica e ordine di esecuzione. Il test sui 20 ordini resta un riferimento nominale, perché la ripresa è stata decisa dopo uno stop a carico iniziato. Nessuna promozione automatica o calibrazione da questo lotto.
+
+[Fonti e verifica](evidence/eth06/socket-stop-v1/manifest.json) · [Impronte](evidence/eth06/socket-stop-v1/SHA256SUMS.txt)
+
 ### Riconciliazione fra MEM-02 e il GET Samba
 
 **Il modello trasferisce il 100% dello scarto CPU selezionato.** La riduzione percentuale della CPU del thread TX riguarda solo una parte del tempo necessario a completare il GET. Il confronto direct è 0011→1011, con riuso disattivato. Tutte le differenze di questo paragrafo sono espresse come stock meno direct.

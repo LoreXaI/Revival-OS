@@ -1,0 +1,147 @@
+{
+  "analysis": "supplementary_after_interruption",
+  "arm": {
+    "A": "direct",
+    "B": "both"
+  },
+  "authorizes_load": false,
+  "automatic_promotion": false,
+  "dose_per_arm": 5,
+  "excluded_all_gets": true,
+  "excluded_manifest_sha256": "784258d2510eedce69d43d9b9242a4c04569b9d614a7fdeac73f7d804f480b14",
+  "excluded_session": "sys01-s1-e08-socket-five-p04-1",
+  "first_predecessor_sha256": "d819ed0de3bff6cb9646cce4a87a9adb64f0bebf2b258bc928b91dc6eb040143",
+  "fit_allowed": false,
+  "frozen_prefix": [
+    {
+      "manifest_sha256": "9b7dc718f9c94b67ddd28985ffb2d6f6f6462f876ec12aaa19a80c87ceb4a055",
+      "session_id": "sys01-s1-e08-socket-five-p01-1",
+      "verified_payloads": 5
+    },
+    {
+      "manifest_sha256": "dd5999648242c48cc455e7a035425bd1cc184233c4f7f105e816aa5c1847ee20",
+      "session_id": "sys01-s1-e08-socket-five-p01-2",
+      "verified_payloads": 5
+    },
+    {
+      "manifest_sha256": "7d0afe8efcec0e53b00f48f0692362e4398303d5a16bc2a39e3e581cacf66355",
+      "session_id": "sys01-s1-e08-socket-five-p02-1",
+      "verified_payloads": 5
+    },
+    {
+      "manifest_sha256": "bd528180360a7a0d504cadf64e4c463b3b8baab7b582f6d8e30bb29b9605743e",
+      "session_id": "sys01-s1-e08-socket-five-p02-2",
+      "verified_payloads": 5
+    },
+    {
+      "manifest_sha256": "fd5a33497ae33dfb03edf9d6bb8c91054f0930c77068fab16451763f1ba15e63",
+      "session_id": "sys01-s1-e08-socket-five-p03-1",
+      "verified_payloads": 5
+    },
+    {
+      "manifest_sha256": "d819ed0de3bff6cb9646cce4a87a9adb64f0bebf2b258bc928b91dc6eb040143",
+      "session_id": "sys01-s1-e08-socket-five-p03-2",
+      "verified_payloads": 5
+    }
+  ],
+  "guard_budget_sha256": "e39c31de34b3d3540efae14323e297592b1a9188cead4b26921255a78ff55d7a",
+  "order": [
+    "AB",
+    "BA",
+    "AB",
+    "AB",
+    "BA",
+    "BA"
+  ],
+  "original_design_sha256": "a612108207ae17e5852e172087d70d5a8e4886f438e67f987afb10ef767b748c",
+  "parent_gate_sha256": "1bd2b26668e95b968a4247e3cf03ed5b67c13b11760b9f788dde5b3b91723a1c",
+  "parent_manifest_sha256": "872a55b6f1387d5f4a82819e3ee451f933507ec44b21d7e6721b18abec5a5686",
+  "parent_scored": false,
+  "parent_verdict": "interrupted",
+  "required_verified_payloads": 60,
+  "schema": "sys01-socket-five-supplement-v1",
+  "stop_receipt_sha256": "c424b32f945cef424dbf6dbcb6d07c918a3eefba17aa992bd60f1c2b430213b4",
+  "tail_id": "sys01-s1-e08-socket-five-r2-tail-01",
+  "tail_sessions": [
+    {
+      "arm": "direct",
+      "dashboard_requests": 0,
+      "design_sha256": "a612108207ae17e5852e172087d70d5a8e4886f438e67f987afb10ef767b748c",
+      "extension_sha256": "52465c645a59b5f767269e132678c50d587bd859d3e3bde95b0029ad291a6ae4",
+      "gets": 5,
+      "pair": 4,
+      "payload_policy_sha256": "76f5ebf522cf12d880094aad3ca743e6f4e13503580168cbdc5729a5df6f84a2",
+      "position": 1,
+      "provider_trace": false,
+      "session_id": "sys01-s1-e08-socket-five-r2-p04-1"
+    },
+    {
+      "arm": "both",
+      "dashboard_requests": 0,
+      "design_sha256": "a612108207ae17e5852e172087d70d5a8e4886f438e67f987afb10ef767b748c",
+      "extension_sha256": "52465c645a59b5f767269e132678c50d587bd859d3e3bde95b0029ad291a6ae4",
+      "gets": 5,
+      "pair": 4,
+      "payload_policy_sha256": "76f5ebf522cf12d880094aad3ca743e6f4e13503580168cbdc5729a5df6f84a2",
+      "position": 2,
+      "provider_trace": false,
+      "session_id": "sys01-s1-e08-socket-five-r2-p04-2"
+    },
+    {
+      "arm": "both",
+      "dashboard_requests": 0,
+      "design_sha256": "a612108207ae17e5852e172087d70d5a8e4886f438e67f987afb10ef767b748c",
+      "extension_sha256": "52465c645a59b5f767269e132678c50d587bd859d3e3bde95b0029ad291a6ae4",
+      "gets": 5,
+      "pair": 5,
+      "payload_policy_sha256": "76f5ebf522cf12d880094aad3ca743e6f4e13503580168cbdc5729a5df6f84a2",
+      "position": 1,
+      "provider_trace": false,
+      "session_id": "sys01-s1-e08-socket-five-r2-p05-1"
+    },
+    {
+      "arm": "direct",
+      "dashboard_requests": 0,
+      "design_sha256": "a612108207ae17e5852e172087d70d5a8e4886f438e67f987afb10ef767b748c",
+      "extension_sha256": "52465c645a59b5f767269e132678c50d587bd859d3e3bde95b0029ad291a6ae4",
+      "gets": 5,
+      "pair": 5,
+      "payload_policy_sha256": "76f5ebf522cf12d880094aad3ca743e6f4e13503580168cbdc5729a5df6f84a2",
+      "position": 2,
+      "provider_trace": false,
+      "session_id": "sys01-s1-e08-socket-five-r2-p05-2"
+    },
+    {
+      "arm": "both",
+      "dashboard_requests": 0,
+      "design_sha256": "a612108207ae17e5852e172087d70d5a8e4886f438e67f987afb10ef767b748c",
+      "extension_sha256": "52465c645a59b5f767269e132678c50d587bd859d3e3bde95b0029ad291a6ae4",
+      "gets": 5,
+      "pair": 6,
+      "payload_policy_sha256": "76f5ebf522cf12d880094aad3ca743e6f4e13503580168cbdc5729a5df6f84a2",
+      "position": 1,
+      "provider_trace": false,
+      "session_id": "sys01-s1-e08-socket-five-r2-p06-1"
+    },
+    {
+      "arm": "direct",
+      "dashboard_requests": 0,
+      "design_sha256": "a612108207ae17e5852e172087d70d5a8e4886f438e67f987afb10ef767b748c",
+      "extension_sha256": "52465c645a59b5f767269e132678c50d587bd859d3e3bde95b0029ad291a6ae4",
+      "gets": 5,
+      "pair": 6,
+      "payload_policy_sha256": "76f5ebf522cf12d880094aad3ca743e6f4e13503580168cbdc5729a5df6f84a2",
+      "position": 2,
+      "provider_trace": false,
+      "session_id": "sys01-s1-e08-socket-five-r2-p06-2"
+    }
+  ],
+  "terms": [
+    "Six intact pairs only. One attempt per new position. No effect estimate until all 12 arms pass.",
+    "No replacement from the interrupted arm, pooling of partial cases, redraw, or changes to protections.",
+    "New passive admission per arm, same boot, binaries, timer bounds, custody and independent cleanup.",
+    "Same worker CPU contrast, same one-sided inclusive arithmetic over 20 orders. No claim of unconditional confirmatory error control after the interruption.",
+    "Report paired effects for each chronological half and each order after all six pairs close. No selection by effect.",
+    "First GET and steady state, system CPU, throughput, memory, service and TCP remain separate."
+  ]
+}

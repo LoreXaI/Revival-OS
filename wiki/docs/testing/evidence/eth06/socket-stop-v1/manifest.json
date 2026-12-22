@@ -1,0 +1,46 @@
+{
+  "attachments": {
+    "d01.json": "131932af42df427380b57fe204179afdbd16f0801da18303cdd7b32352958707",
+    "d02.json": "253584d8d75e70ae827096c37a0f5298e5d2ed28de1ec361174c8f7665a033c6",
+    "interruption.json": "c424b32f945cef424dbf6dbcb6d07c918a3eefba17aa992bd60f1c2b430213b4",
+    "supplement.json": "46ef723b1abb73c608a4c330301116ce158d80ed0187ed784b654d3d0e803c93"
+  },
+  "contrast": "direct minus direct plus per-message socket reuse",
+  "fit_allowed": false,
+  "promotion": null,
+  "reducer_sha256": "d8661495ed125f57c652d965882e844fc6a73e4dc0a774adb7d822ce9224bc27",
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01 run python3 -B -m unittest eth06.observer.cumulative.test_socket_worker",
+    "The tests use synthetic timing. The 415 original files were verified privately. There is no estimate on the interrupted batch."
+  ],
+  "score": null,
+  "sources": {
+    "decision.py": {
+      "commit": "2869d82396f2c081e9ece2c3c57d6b0b57460761",
+      "path": "tools/kirkwood-sim/qk01/eth06/observer/cumulative/decision.py",
+      "sha256": "87dcb1ac2a6f96a1f1f2c81410a5ab00da11dcf05057b296af86ed05dcfb8b9b"
+    },
+    "deferred.py": {
+      "commit": "2869d82396f2c081e9ece2c3c57d6b0b57460761",
+      "path": "tools/kirkwood-sim/qk01/eth06/observer/cumulative/deferred.py",
+      "sha256": "26cb440965e426979b71ef44ac6ee53f4e0a94cc2866c9393a06f74b2eeb29dc"
+    },
+    "design": {
+      "commit": "2869d82396f2c081e9ece2c3c57d6b0b57460761",
+      "path": "wiki/docs/testing/evidence/eth06/socket-cost-v1/comparison-design.json",
+      "sha256": "a612108207ae17e5852e172087d70d5a8e4886f438e67f987afb10ef767b748c"
+    },
+    "mem02": {
+      "commit": "2869d82396f2c081e9ece2c3c57d6b0b57460761",
+      "path": "wiki/docs/testing/evidence/eth06/socket-cost-v1/costs.json",
+      "sha256": "0dee69be88a4e15f2d9fb0a428c1c9276c354b132dd172238963ffa1d14f18d9"
+    },
+    "session.py": {
+      "commit": "2869d82396f2c081e9ece2c3c57d6b0b57460761",
+      "path": "tools/kirkwood-sim/qk01/eth06/observer/cumulative/session.py",
+      "sha256": "b0caf80464ad9a0ddf27d7d4ac59c0800f21c6b8b0ef713fe9faa39af741f486"
+    }
+  },
+  "topic": "eth06",
+  "version": "socket-stop-v1"
+}
