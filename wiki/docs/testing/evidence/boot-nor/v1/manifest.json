@@ -1,0 +1,221 @@
+{
+  "attachments": {
+    "observations.json": "919ecabe839f8f2e94b9c9c057baf8c4114a0cdfc4b598cfd8c341b276694fe5"
+  },
+  "campaign": "First Boot 2026-11-29, kexec 2026-11-30, RC11, transition79",
+  "conditions": "Una sola unità. Geometria QNAP stock. Misure dimensionali H3 con GCC 13.3.0, binutils 2.41 e XZ, toolchain identica fra m e y.",
+  "limits": [
+    "Non è una prova di resistenza alla mancanza di alimentazione. Le copie della stessa unità non contano come unità indipendenti.",
+    "Il riscontro dei registri usa il catalogo locale del TAR e copie su disco. Dump, sorgenti storici privati e build complete servono per ripetere la verifica integrale.",
+    "Nessun test fisico delle nuove varianti ext4. Nessuna modifica alle procedure."
+  ],
+  "reproduce": [
+    "Confrontare le impronte SHA-256 dei singoli file storici con gli estratti e la copia locale. La prima revisione censita del contenuto identifica ciascuna fonte privata.",
+    "Confrontare slot-evidence e first-hardware-evidence per impronta prevista e riletta. Separare i conteggi della simulazione transaction-bootstrap dai settori programmati.",
+    "Per ogni uImage calcolare (byte + 262143) // 262144. Verificare su copie private magic, CRC32 con campo CRC intestazione azzerato e CRC32 dei dati dichiarati. Confrontare tutto il suffisso da 1835008 fino a 2097152 in ciascuna rilettura.",
+    "Per ciascuna build verificare zImage + DTB + 64 = uImage e margine = 1835008 - uImage. Le righe m e y indicano ext4 modulare e integrato."
+  ],
+  "sources": [
+    {
+      "commit": "5344b79185b401789551d58f9d736167f8036b97",
+      "origin": "Revival-OS",
+      "path": "recovery/firstboot-qualification/replay-candidate.py",
+      "sha256": "8a7225743678baf4f85eaec25f8cb00236ace746b3c9b8a2edcdea688e3a086c"
+    },
+    {
+      "commit": "5344b79185b401789551d58f9d736167f8036b97",
+      "origin": "Revival-OS",
+      "path": "recovery/bootloader-engineering/replay.py",
+      "sha256": "c16e160f561b2ae884e71e1ecd51ac41117763d08cf8791c3f1d43d9739a44b5"
+    },
+    {
+      "commit": "5344b79185b401789551d58f9d736167f8036b97",
+      "origin": "Revival-OS",
+      "path": "kit/provision-kernel.py",
+      "sha256": "78609a617843a2ae53485ea97333e44f5e8cdc0c7233db62527367ac28313d55"
+    },
+    {
+      "commit": "5344b79185b401789551d58f9d736167f8036b97",
+      "origin": "Revival-OS",
+      "path": "kit/preflight-nor.py",
+      "sha256": "5f7c9ec36f4d8d6450d95b33085a23279cad748ed4d296e3f759562246060cbf"
+    },
+    {
+      "commit": "5344b79185b401789551d58f9d736167f8036b97",
+      "origin": "Revival-OS",
+      "path": "buildroot/full-system/direct-rootfs1/pack.py",
+      "sha256": "efcdc3ef82b63b8f7355852768885ed2dfe283381e915d5e2e15c2641ebc3537"
+    },
+    {
+      "commit": "84a80a2cc3f3eb8c0060404f17c94322fe5bfd8d",
+      "origin": "Revival-OS",
+      "path": "wiki/docs/testing/evidence/eth06/f25-v2/build.json",
+      "sha256": "0d1b7ca35bfdb6b3baeedb73c99c9b507817524f4642738a598786432c2b386a"
+    },
+    {
+      "commit": "fdad65123fbc2bc0446c6198f8ef7d917a4ba26f",
+      "origin": "Revival-OS",
+      "path": "recovery/nor-preflight/README.md",
+      "sha256": "78c80e9a4b842bdfdc5dc815e24460e849e2969175c6a6d4e1e9182e7ba5fb3d"
+    },
+    {
+      "commit": "575d6ea0c7dab39f14a1aa769a15a73cfea10b15",
+      "origin": "Archivio Git storico privato, indice del TAR e riscontro su copia locale",
+      "path": "recovery/firstboot-qualification/replay-candidate.py",
+      "sha256": "8a7225743678baf4f85eaec25f8cb00236ace746b3c9b8a2edcdea688e3a086c"
+    },
+    {
+      "commit": "575d6ea0c7dab39f14a1aa769a15a73cfea10b15",
+      "origin": "Archivio Git storico privato, indice del TAR e riscontro su copia locale",
+      "path": "recovery/firstboot-qualification/check-slot.py",
+      "sha256": "55870e598feffbb36283951465588eacef15bc241f2c0e3e25388c0d251c69e7"
+    },
+    {
+      "commit": "575d6ea0c7dab39f14a1aa769a15a73cfea10b15",
+      "origin": "Archivio Git storico privato, indice del TAR e riscontro su copia locale",
+      "path": "recovery/firstboot-qualification/publish-candidate.py",
+      "sha256": "165a33bf1b014efc32e7bc72c11d484c54b10dc66bc65172f51da84d183d8936"
+    },
+    {
+      "commit": "0f4d6d4af52959116faf5d007c16f613f2a354a3",
+      "origin": "Archivio Git storico privato, indice del TAR e riscontro su copia locale",
+      "path": "buildroot/full-system/kernel/pack-hardware-checkpoint.py",
+      "sha256": "57baeeba66eae18d415921559230bd030f9946a89da5dd47d3f904232cc28bd0"
+    },
+    {
+      "commit": "e8016c7fb0942d213917533abb9a8d613d25715b",
+      "origin": "Archivio Git storico privato, indice del TAR e riscontro su copia locale",
+      "path": "recovery/remote-final/transaction.py",
+      "sha256": "55ab9d3c79db4ef99048bfbab0ae3d6bcef64a5a510813633322961ba59eb2eb"
+    },
+    {
+      "commit": "2b03890e5ba095e983e7728c19affa4f49527925",
+      "origin": "Archivio Git storico privato, indice del TAR e riscontro su copia locale",
+      "path": "recovery/resolution/install-audit.py",
+      "sha256": "860d3fef85c0cde13ab84a535ee110e2797055d7cec18c1da58889f46824f164"
+    },
+    {
+      "commit": "b885548f9f65416accfd6c1e6624ce58a51783e5",
+      "origin": "Archivio Git storico privato, indice del TAR e riscontro su copia locale",
+      "path": "buildroot/full-system/kernel/README.md",
+      "sha256": "7d62806f77e0b9645ab3998c2ae5e2f55feafe2d640a252755534cb25f4a97f6"
+    },
+    {
+      "commit": "a4386a7a8231cc92ed1332bd9964aaa5339cddf2",
+      "origin": "Archivio Git storico privato, indice del TAR e riscontro su copia locale",
+      "path": "buildroot/full-system/kernel/direct-hardware.md",
+      "sha256": "ac8a96ff74abeac8b79433d972058c2f7dc6728712c0e4eedc78a5bb834c8608"
+    },
+    {
+      "commit": "23cdef2e779884c521c82cd25ce30cd469801068",
+      "origin": "Archivio Git storico privato, indice del TAR e riscontro su copia locale",
+      "path": "buildroot/full-system/kernel/feroceon-kexec.md",
+      "sha256": "070f75fa46a2ae1723fa4d27bc555e1c365314697f1c9e19830fb33606179f9b"
+    },
+    {
+      "commit": "85804b899c8c8246a52bc64c83020c2e48f7742d",
+      "origin": "Archivio Git storico privato, indice del TAR e riscontro su copia locale",
+      "path": "recovery/firstboot-qualification/deployment.md",
+      "sha256": "04c558fdbdbafc52c1bde70b88eef16f0c32da876e727a8f9b7de5e12d8f3e82"
+    },
+    {
+      "commit": "85804b899c8c8246a52bc64c83020c2e48f7742d",
+      "origin": "Archivio Git storico privato, indice del TAR e riscontro su copia locale",
+      "path": "recovery/firstboot-qualification/first-hardware-evidence.txt",
+      "sha256": "4225d7647773bc7f39905c685ed94091d160940fb6ac742ca55554c3bb2102dd"
+    },
+    {
+      "commit": "575d6ea0c7dab39f14a1aa769a15a73cfea10b15",
+      "origin": "Archivio Git storico privato, indice del TAR e riscontro su copia locale",
+      "path": "recovery/firstboot-qualification/image-evidence.txt",
+      "sha256": "602b1c654841f272880be9759618316804e468abde424844af3681cbd522a1d6"
+    },
+    {
+      "commit": "85804b899c8c8246a52bc64c83020c2e48f7742d",
+      "origin": "Archivio Git storico privato, indice del TAR e riscontro su copia locale",
+      "path": "recovery/firstboot-qualification/programming-register.md",
+      "sha256": "f27f6ce9b62198d0d430351760df0c8d2e3a212b2960e97c6d7861e5bfeefe0d"
+    },
+    {
+      "commit": "575d6ea0c7dab39f14a1aa769a15a73cfea10b15",
+      "origin": "Archivio Git storico privato, indice del TAR e riscontro su copia locale",
+      "path": "recovery/firstboot-qualification/slot-evidence.txt",
+      "sha256": "6c3a898270135252e8626823ed25fb4642c24ce02161f8ddf6d8f651c2db6ba9"
+    },
+    {
+      "commit": "85804b899c8c8246a52bc64c83020c2e48f7742d",
+      "origin": "Archivio Git storico privato, indice del TAR e riscontro su copia locale",
+      "path": "recovery/firstboot-qualification/thermal.md",
+      "sha256": "58be2bd50b21bcab5f138248c6abc8285ca9d2c346a3975e17652defbedd0abc"
+    },
+    {
+      "commit": "6e68cc4e771daf1057be583fc4c86f11093e2d51",
+      "origin": "Archivio Git storico privato, indice del TAR e riscontro su copia locale",
+      "path": "recovery/firstboot-qualification/tomato-recovery.md",
+      "sha256": "155a1426760d6dcf93e37b1217f23467c70da4e29a61287996daa0c81c0aef79"
+    },
+    {
+      "commit": "e8016c7fb0942d213917533abb9a8d613d25715b",
+      "origin": "Archivio Git storico privato, indice del TAR e riscontro su copia locale",
+      "path": "recovery/remote-final/README.md",
+      "sha256": "85d7cb3b3b1f93f74f0b5e252902cb2e1082bb6c5052261f1df7b92f70905014"
+    },
+    {
+      "commit": "e8016c7fb0942d213917533abb9a8d613d25715b",
+      "origin": "Archivio Git storico privato, indice del TAR e riscontro su copia locale",
+      "path": "recovery/remote-final/transaction-bootstrap.txt",
+      "sha256": "b2059610b3b3bc819b024d3dde0d171744d6faeda914b63c0edd3ad8b5426253"
+    },
+    {
+      "commit": "e8016c7fb0942d213917533abb9a8d613d25715b",
+      "origin": "Archivio Git storico privato, indice del TAR e riscontro su copia locale",
+      "path": "recovery/remote-final/watchdog.md",
+      "sha256": "944ac9680fcc1ae98918c1aeada285fb00dbccc5245aeff011e7a1c56ea1fd2d"
+    },
+    {
+      "base_commit": "5344b79185b401789551d58f9d736167f8036b97",
+      "origin": "Verifica privata transition79, base candidata e patch separata",
+      "path": "eighth.json",
+      "sha256": "be7a8bd9500e7118b5a8eb082af016fb0d09dec5a97af098bd38ce4c188d2ea7"
+    },
+    {
+      "base_commit": "5344b79185b401789551d58f9d736167f8036b97",
+      "origin": "Verifica privata transition79, base candidata e patch separata",
+      "path": "compare.json",
+      "sha256": "2c2556abe83ca9af11990f79f1f7c4004434ecb433eb89d9678608ae6c3b032b"
+    },
+    {
+      "base_commit": "5344b79185b401789551d58f9d736167f8036b97",
+      "origin": "Verifica privata transition79, base candidata e patch separata",
+      "path": "stable.json",
+      "sha256": "4a29a44c2e817ead001f8ccf03a94b16f85a4ccd55ec2653915495f98dace21c"
+    },
+    {
+      "base_commit": "5344b79185b401789551d58f9d736167f8036b97",
+      "origin": "Verifica privata transition79, base candidata e patch separata",
+      "path": "eighth.py",
+      "sha256": "5db6aa8ba965b1387dfe4a0490a8e1da1f62ba305def93e165f655c31de49344"
+    },
+    {
+      "base_commit": "5344b79185b401789551d58f9d736167f8036b97",
+      "origin": "Verifica privata transition79, base candidata e patch separata",
+      "path": "0001-ext4-sysfs.patch",
+      "sha256": "8789dda69f7b001d967119e3924b0b604ee77d7ba9ff7978f891f92fb499db05"
+    },
+    {
+      "base_commit": "5344b79185b401789551d58f9d736167f8036b97",
+      "origin": "Verifica privata transition79, base candidata e patch separata",
+      "path": "stable.sh",
+      "sha256": "bb33c3ab94e71181333fadfdd58157abb1497e817ef2c43f7c256aa8e5a1c331"
+    },
+    {
+      "base_commit": "5344b79185b401789551d58f9d736167f8036b97",
+      "origin": "Verifica privata transition79, base candidata e patch separata",
+      "path": "kernel.sh",
+      "sha256": "7ab6951574b36ca731fe6de1ba2a5905871b19f2e176ea5bd5503b58e26dd328"
+    }
+  ],
+  "topic": "boot-nor",
+  "units": "B, KiB, s, millesimi di grado Celsius, conteggi",
+  "version": "v1"
+}

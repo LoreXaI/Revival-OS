@@ -14,6 +14,8 @@ Questa pagina descrive il passaggio qualificato in laboratorio sul **QNAP TS-419
 
 ## Le tappe dimostrate sul banco
 
+Il primo esperimento del 29 novembre 2026 riguardò il solo kernel. La [storia della programmazione NOR](../testing/boot-nor.md) distingue quella prova dalla successiva installazione della coppia kernel e RootFS1 descritta qui.
+
 | Fase | Riscontro richiesto |
 | --- | --- |
 | **QTS e recupero** | Il recupero vendor ha riportato a QTS 4.0.1. L'avvio e l'accesso amministrativo sono stati verificati con i vassoi estratti. |

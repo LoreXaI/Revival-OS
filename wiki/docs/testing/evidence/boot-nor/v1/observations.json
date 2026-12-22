@@ -1,0 +1,131 @@
+{
+  "first_boot": {
+    "date": "2026-11-29",
+    "kernel": "6.12.119",
+    "memtotal_KiB": 515204,
+    "programmed_B": 1835008,
+    "readback_B_each": 2097152,
+    "readbacks": 2,
+    "root": "RAM",
+    "slot_matches_prediction": true,
+    "soc_milli_celsius": 40366,
+    "source_qts": "4.3.3 20240619",
+    "ssh_after_reboot_command_s": 175,
+    "untouched_regions": 5
+  },
+  "geometry": {
+    "eraseblock_B": 262144,
+    "mtd1_B": 2097152,
+    "nor_B": 16777216,
+    "qualified_blocks": 7
+  },
+  "later_qts_4_0_1_20130604": {
+    "block8_payload_B": 224764,
+    "block8_start": 3932160,
+    "block8_zero_padding_B": 37380,
+    "header_and_data_crc": true,
+    "matching_readbacks": 4,
+    "mtd1_start": 2097152,
+    "name": "Linux-2.6.33.2",
+    "records": 2,
+    "revival_prefix_padding_B": 170316,
+    "revival_uImage_B": 1664692,
+    "stock_exclusive_end": 4156924,
+    "stock_uImage_B": 2059772,
+    "unchanged": true
+  },
+  "offline_linux_6_12_119": [
+    {
+      "dtb_B": 11692,
+      "prefix_free_B": 169692,
+      "profile": "m-H3-control",
+      "uImage_B": 1665316,
+      "zImage_B": 1653560,
+      "zImage_sha256": "2f75e1e13ab658aad9e11211d98b3ce45f85730a00e8546495d586c24a38e50f"
+    },
+    {
+      "dtb_B": 11828,
+      "prefix_free_B": 169556,
+      "profile": "m-H3-01B",
+      "uImage_B": 1665452,
+      "zImage_B": 1653560,
+      "zImage_sha256": "2f75e1e13ab658aad9e11211d98b3ce45f85730a00e8546495d586c24a38e50f"
+    },
+    {
+      "dtb_B": 11692,
+      "prefix_free_B": 5532,
+      "profile": "y-H3-control",
+      "uImage_B": 1829476,
+      "zImage_B": 1817720,
+      "zImage_sha256": "009577c6222ebbdef679895ca485f1da9130293028f0720c100ec5b0eaa71860"
+    },
+    {
+      "dtb_B": 11828,
+      "prefix_free_B": 5396,
+      "profile": "y-H3-01B",
+      "uImage_B": 1829612,
+      "zImage_B": 1817720,
+      "zImage_sha256": "009577c6222ebbdef679895ca485f1da9130293028f0720c100ec5b0eaa71860"
+    },
+    {
+      "dtb_B": 11828,
+      "prefix_free_B": 164924,
+      "profile": "m-T0-F25-01B",
+      "uImage_B": 1670084,
+      "zImage_B": 1658192,
+      "zImage_sha256": "45cc9c456bcb24fa7309b1a7ec957989bafbc853bc95dd5b72c8a227123c62df"
+    },
+    {
+      "dtb_B": 11828,
+      "prefix_free_B": 356,
+      "profile": "y-T0-F25-01B",
+      "uImage_B": 1834652,
+      "zImage_B": 1822760,
+      "zImage_sha256": "f38dd3fc1e95ba9dd7733a6136db519751f0128242e64ac21dda2c4e5abc70c7"
+    }
+  ],
+  "platform": "TS-419P+ 88F6282",
+  "schema": "revival-nor-origins-v1",
+  "simulation": {
+    "install": {
+      "other": 12,
+      "rejected": 53,
+      "samples": 66,
+      "stock": 1
+    },
+    "restore": {
+      "other": 1,
+      "rejected": 52,
+      "samples": 66,
+      "stock": 13
+    },
+    "scope": "mtd1, 8 sectors, stock environment"
+  },
+  "sizes": {
+    "IPv4_lab": {
+      "min_blocks": 7,
+      "padding_to_block_B": 11276,
+      "uImage_B": 1823732
+    },
+    "QNAP_4.0.1": {
+      "min_blocks": 8,
+      "padding_to_block_B": 37380,
+      "uImage_B": 2059772
+    },
+    "RC11": {
+      "min_blocks": 7,
+      "padding_to_block_B": 170316,
+      "uImage_B": 1664692
+    },
+    "first_boot": {
+      "min_blocks": 7,
+      "padding_to_block_B": 73076,
+      "uImage_B": 1761932
+    },
+    "kexec_bootstrap": {
+      "min_blocks": 7,
+      "padding_to_block_B": 27516,
+      "uImage_B": 1807492
+    }
+  }
+}

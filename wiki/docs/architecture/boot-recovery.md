@@ -15,6 +15,8 @@ Il primo passaggio da QTS richiede la coppia per la flash interna NOR e il suppo
 
 ## Supporto USB e dati
 
+La [ricostruzione delle origini dell'avvio](../testing/boot-nor.md) documenta il passaggio dal bootstrap in RAM all'uso di RootFS1 e spiega perché la procedura conserva l'ottavo blocco di `mtd1`.
+
 RootFS1 verifica che la partizione candidata abbia l’identità ext4 attesa e appartenga a un dispositivo USB. Verifica anche la presenza di `init` e dell’indice dei moduli del kernel in esecuzione. La root viene montata in sola lettura, con il replay del journal disabilitato. Dopo l’avvio di Buildroot, il gestore dello stato associa `p2` al dispositivo da cui è montata `p1` e verifica identità e opzioni di mount prima di consentire scritture persistenti. I volumi SATA entrano in gioco più avanti, attraverso la configurazione [storage](../domains/storage.md). [Controlli della root USB](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/direct-rootfs1/usb-root) · [Controlli dello stato persistente](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/revival-state)
 
 ## Aggiornamento firmato

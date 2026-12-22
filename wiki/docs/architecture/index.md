@@ -13,6 +13,7 @@ Revival OS 1.0-rc25 è la prima base sorgente pubblica per il QNAP TS-419P+. Il 
 La separazione fra `p1`, `p2` e i dischi SATA permette di sostituire l’immagine di sistema mantenendo configurazione e dati. Le operazioni privilegiate passano da componenti nativi con controlli appropriati al dominio. Il pannello e la CLI `revivalctl` condividono il gestore delle configurazioni per le funzioni che espongono entrambi. [Assemblaggio della root](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/build-ext4-root.sh) · [Verifica della partizione di stato](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/revival-state) · [Gestore delle configurazioni](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/config/revivalctl.c)
 
 - [Avvio e ripristino](boot-recovery.md) segue il passaggio da RootFS1 alla root USB e il ciclo dell’aggiornamento firmato.
+- [Origini dell'avvio e programmazione NOR](../testing/boot-nor.md) ricostruisce il primo bootstrap, le prove kexec e la scelta dei sette blocchi.
 - [Archiviazione e RAID](../domains/storage.md) descrive volume primario, volumi aggiuntivi, SMART e registro eventi.
 - [Ventola e protezione termica](../domains/thermal.md) descrive la curva adattiva, la finestra ATA e le condizioni di protezione.
 - [Collaudi](../testing/index.md) distingue riscontri fisici, prove emulabili ed evidenze di rilascio.
