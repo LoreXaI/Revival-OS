@@ -11,7 +11,12 @@ def require(condition, label):
         raise ValueError(f"mismatch: {label}")
 
 
-def check(root):
+def check(root, direct=False):
+    def gathered(n):
+        if not direct or n <= 131072:
+            return n
+        return 122816 + ((n - 122816) % 122880 if n % 16 else 0)
+
     # RC-INT-01 receipts predate the two AF_ALG accept failure cases.
     errors = root / "accept-errors.csv"
     manifest = root / "results.sha256"
@@ -56,7 +61,7 @@ def check(root):
             padded = (n + 15) // 16 * 16
             cbc, ecb = padded + 64, padded + 16
             a, b = (cbc + batch - 1) // batch, (ecb + batch - 1) // batch
-            expected = [a, b, cbc, ecb, min(batch, cbc), n, n, 122912, min(batch, cbc),
+            expected = [a, b, cbc, ecb, min(batch, cbc), gathered(n), n, 122912, min(batch, cbc),
                         min(batch, ecb), cbc - batch*(a-1), ecb - batch*(b-1)]
             expected.extend([6, a+b, a+b, a+b, a+b+2] if path == "host-afalg.csv" else [0]*5)
             require(list(map(int, row[3:])) == expected, (path, n, "batch accounting"))
@@ -64,7 +69,7 @@ def check(root):
         with (root / f"{mode}.csv").open() as stream:
             records = list(csv.reader(stream))
         if mode == "abort":
-            require(records == ["discard,1048656,-40,9,2,1048720,245760,122880,1048656,122864,122912".split(",")],
+            require(records == [f"discard,1048656,-40,9,2,1048720,245760,122880,{gathered(1048656)},122864,122912".split(",")],
                     "withdraw after partial TX")
             continue
         data = "fixture" if mode == "fixture" else "decline"
@@ -82,7 +87,7 @@ def check(root):
                 padded = (n + 15) // 16 * 16
                 cbc, ecb = padded + 64, padded + 16
                 stats = [(cbc+122879)//122880, (ecb+122879)//122880, cbc, ecb,
-                         122880, n, n, 122912]
+                         122880, gathered(n), n, 122912]
             if route == "decline" and mode == "regular":
                 stats[-1] = 122912
             require(list(map(int, row[2:])) == [rc, *stats], (mode, i, "result"))
@@ -90,4 +95,6 @@ def check(root):
 
 
 if __name__ == "__main__":
-    check(Path(sys.argv[1]))
+    if len(sys.argv) not in (2, 3) or sys.argv[2:] not in ([], ["--direct"]):
+        raise SystemExit("usage: check.py DIR [--direct]")
+    check(Path(sys.argv[1]), direct=len(sys.argv) == 3)

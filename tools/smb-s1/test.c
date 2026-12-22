@@ -39,7 +39,7 @@ static void known_answers(enum provider mode)
         w->chain[i] = i;
     for (size_t i = 0; i < 2; ++i) {
         memcpy(w->blocks, p + i * BLOCK, BLOCK);
-        CHECK(encrypt_blocks(&c, &pair, w, BLOCK, true));
+        CHECK(encrypt_blocks(&c, &pair, w, w->blocks, BLOCK, true));
         CHECK(!memcmp(w->blocks, expected + i * BLOCK, BLOCK));
     }
     CHECK(finish(&c, &pair));
@@ -165,7 +165,10 @@ static void test_length(enum provider mode, size_t n)
     oracle(&f, n == 131073);
     const struct counters *s = &t->stats;
     size_t padded = (n + 15) / 16 * 16;
-    CHECK(s->gathered == n && s->xored == n && s->wipe == (batch + 2 * BLOCK));
+    size_t gathered = n <= 131072 ? n : batch - PREFIX;
+    if (n > 131072 && n % BLOCK)
+        gathered += (n + PREFIX) % batch;
+    CHECK(s->gathered == gathered && s->xored == n && s->wipe == (batch + 2 * BLOCK));
     CHECK(s->cbc_bytes == padded + 64 && s->ecb_bytes == padded + 16);
     CHECK(s->cbc == (padded + 64 + batch - 1) / batch);
     CHECK(s->ecb == (padded + 16 + batch - 1) / batch);

@@ -137,7 +137,7 @@ static bool finish(struct tx *t, struct cipher_pair *p)
 /* As in the r4 helper, one fresh operation socket and exact returns only.
  * Supply the CBC IV explicitly on every lot, including the initial zero IV.
  * No MSG_MORE, output published by the transport only into private scratch. */
-static bool afalg(struct tx *t, int fd, uint8_t *blocks, size_t bytes,
+static bool afalg(struct tx *t, int fd, const uint8_t *input, uint8_t *blocks, size_t bytes,
                   const uint8_t *iv, size_t tx_size, size_t rx_size)
 {
     enum { IV_DATA = sizeof(struct af_alg_iv) + BLOCK };
@@ -145,7 +145,7 @@ static bool afalg(struct tx *t, int fd, uint8_t *blocks, size_t bytes,
         struct cmsghdr align;
         uint8_t bytes[CMSG_SPACE(sizeof(uint32_t)) + CMSG_SPACE(IV_DATA)];
     } control = {0};
-    struct iovec data = {blocks, tx_size};
+    struct iovec data = {(void *)input, tx_size}; /* sendmsg only, never recv */
     struct msghdr request = {
         .msg_iov = &data, .msg_iovlen = 1, .msg_control = control.bytes,
         .msg_controllen = CMSG_SPACE(sizeof(uint32_t)) + (iv ? CMSG_SPACE(IV_DATA) : 0),
@@ -191,7 +191,7 @@ static bool afalg(struct tx *t, int fd, uint8_t *blocks, size_t bytes,
 }
 
 static bool encrypt_blocks(struct tx *t, const struct cipher_pair *p,
-                           struct workspace *w, size_t n, bool cbc)
+                           struct workspace *w, const uint8_t *input, size_t n, bool cbc)
 {
     if (!n || n % BLOCK || n > t->batch || atomic_load(&t->gate) != PENDING)
         return false;
@@ -211,7 +211,7 @@ static bool encrypt_blocks(struct tx *t, const struct cipher_pair *p,
         if (cbc) {
             uint8_t iv[BLOCK];
             memcpy(iv, w->chain, BLOCK);
-            cbc_aes128_encrypt(&p->fixture, iv, rx_size, w->blocks, w->blocks);
+            cbc_aes128_encrypt(&p->fixture, iv, rx_size, w->blocks, input);
             explicit_bzero(iv, sizeof(iv));
         } else {
             aes128_encrypt(&p->fixture, rx_size, w->blocks, w->blocks);
@@ -220,7 +220,7 @@ static bool encrypt_blocks(struct tx *t, const struct cipher_pair *p,
             return false;
     } else
 #endif
-    if (!afalg(t, cbc ? p->cbc : p->ecb, w->blocks, n, cbc ? w->chain : NULL,
+    if (!afalg(t, cbc ? p->cbc : p->ecb, input, w->blocks, n, cbc ? w->chain : NULL,
                       tx_size, rx_size))
         return false;
     if (cbc) {
@@ -283,11 +283,25 @@ static bool ccm_mac(struct tx *t, const struct cipher_pair *p, struct workspace 
     size_t used = PREFIX, left = t->length;
     do {
         size_t n = left < t->batch - used ? left : t->batch - used;
-        visit(t, &c, w->blocks + used, n, true);
+        /* Disjoint vectors, held exclusively by the caller until return.
+         * Borrow only a whole payload span through the synchronous send.
+         * Keep prefix, padding and all output private. */
+        const uint8_t *input = w->blocks;
+        if (!used && n % BLOCK == 0 && t->length > 131072 && t->count == 3 &&
+            c.i == 2 && c.offset < t->v[2].iov_len && n <= t->v[2].iov_len - c.offset) {
+            input = (const uint8_t *)t->v[2].iov_base + c.offset;
+            c.offset += n;
+            if (c.offset == t->v[2].iov_len) {
+                ++c.i;
+                c.offset = 0;
+            }
+        } else {
+            visit(t, &c, w->blocks + used, n, true);
+        }
         used += n;
         /* The prefix and every non-final lot are whole blocks. */
         memset(w->blocks + used, 0, block_round(used) - used);
-        if (!encrypt_blocks(t, p, w, block_round(used), true))
+        if (!encrypt_blocks(t, p, w, input, block_round(used), true))
             return false;
         used = 0;
         left -= n;
@@ -304,7 +318,7 @@ static bool ccm_stream(struct tx *t, const struct cipher_pair *p, struct workspa
         size_t n = left < t->batch - used ? left : t->batch - used;
         size_t bytes = used + block_round(n);
         counters(w->blocks, nonce, first, bytes);
-        if (!encrypt_blocks(t, p, w, bytes, false))
+        if (!encrypt_blocks(t, p, w, w->blocks, bytes, false))
             return false;
         if (!first)
             memxor3(w->tag, w->chain, w->blocks, BLOCK);
