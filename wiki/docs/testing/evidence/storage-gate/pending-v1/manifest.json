@@ -1,0 +1,55 @@
+{
+  "attachments": {
+    "pending.json": "925c01ef12e715d1bc08d651c0ed4980d10b4af5d4e70c32becaac77db1e16e1"
+  },
+  "conditions": "Cinque sequenze su host e su QEMU user ARM926. Valutatore e consumatore C compilati per ciascuna piattaforma. BusyBox ash host in entrambe le serie. Stato sintetico.",
+  "limits": "Nessuna durata fisica o stima di probabilità. Configurazioni di laboratorio del codice comune a P1 e P3. Nessuna modifica alle immagini o al lettore SD1.",
+  "reproduce": [
+    "Seguire qualification/README.md nel commit indicato, sezione Attesa di una decisione pendente.",
+    "Confrontare i due file con pending.json e verificare sha256sum -c SHA256SUMS.txt."
+  ],
+  "sources": {
+    "code": [
+      {
+        "commit": "25a82b347ac3d2dbc8c42ef87a40dbc3d9cef16c",
+        "path": "buildroot/full-system/storage-protection/qualification/test-pending.py",
+        "sha256": "c8bd8bda1939daf73e9a879e03f9a98fa4fcacc232f7465777f17d405a7becae"
+      },
+      {
+        "commit": "25a82b347ac3d2dbc8c42ef87a40dbc3d9cef16c",
+        "path": "buildroot/full-system/storage-protection/test-gate-proof.py",
+        "sha256": "4421262254dbe048e413e834747bdee969550315ae18ae67180867ec65cc8966"
+      },
+      {
+        "commit": "25a82b347ac3d2dbc8c42ef87a40dbc3d9cef16c",
+        "path": "buildroot/full-system/storage-protection/test-gate-transaction.py",
+        "sha256": "d5e0d6df2a4e7e4b9c6523fb7bc2f5747fb42b829d766d53689ecc8a345e6cda"
+      },
+      {
+        "commit": "25a82b347ac3d2dbc8c42ef87a40dbc3d9cef16c",
+        "path": "buildroot/full-system/storage-protection/test-generation.py",
+        "sha256": "4b2724eafc38c9572843cbd24b188e9f4b43d2a74becf4c069a60809b40c4ec7"
+      },
+      {
+        "commit": "25a82b347ac3d2dbc8c42ef87a40dbc3d9cef16c",
+        "path": "buildroot/full-system/storage-protection/generation.h",
+        "sha256": "bf9f7729ab5c133e33e1c43655e228b68c5a7ce0f6aad1a8f57c91b7a4892d63"
+      },
+      {
+        "commit": "25a82b347ac3d2dbc8c42ef87a40dbc3d9cef16c",
+        "path": "buildroot/full-system/storage-protection/storage-protection.c",
+        "sha256": "591655d709559334395d65f1656a8482f12dd44d71de109e70c36ca519d892cf"
+      },
+      {
+        "commit": "25a82b347ac3d2dbc8c42ef87a40dbc3d9cef16c",
+        "path": "buildroot/full-system/storage-protection/storage-protection.sh",
+        "sha256": "acdb211f65a36b410a2f2555e8574278dce95289273e2d1c18284ae42796aa91"
+      }
+    ],
+    "host_and_arm_sha256": "925c01ef12e715d1bc08d651c0ed4980d10b4af5d4e70c32becaac77db1e16e1"
+  },
+  "topic": "storage-gate",
+  "transformation": "Confronto byte per byte dei due JSON. Un bit in newer_block_by_class indica che l’ultima revisione bloccante pubblicata supera quella iniziale.",
+  "units": "Timestamp in secondi di uptime simulato. Bit P2P, indicizzazione, manutenzione, capacità, spegnimento.",
+  "version": "pending-v1"
+}

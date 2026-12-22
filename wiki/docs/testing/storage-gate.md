@@ -21,6 +21,26 @@ Il permesso iniziale vive nel processo per la sola operazione e nello stesso avv
 
 **La rivalidazione restringe la finestra, senza offrire ammissione atomica presso un altro processo.** Prima della comparsa di pending il vecchio permesso è ancora visibile. Dopo il controllo finale il valutatore può bloccare prima dell'invio, dell'avvio o della sospensione effettiva. Un servizio già in esecuzione richiede una sua azione di revoca. Nessuna deroga ai veti SD1, incluso il cambio inode. Nessuna riammissione di finestre escluse.
 
+## Attesa limitata con P1 e P3
+
+**Resta il veto su `PENDING`.** Il marcatore segnala una decisione ancora aperta. Nel [lotto F1111 con SD1](https://github.com/LoreXaI/Revival-OS/blob/40022f4a7c46651cd7fa89a326b4558187349da4/wiki/docs/testing/eth06.md#f1111-con-sd1-su-h3) compare durante il controllo. Le misure non identificano né il richiedente né la durata. Il protocollo transazionale dei profili P1 e P3 permette di riconoscere i blocchi pubblicati nel frattempo, con i limiti seguenti.
+
+Abbiamo accodato la stessa rivalutazione ordinaria, con campione valido e decisione iniziale normale. I lettori C e shell hanno rifiutato il permesso finché la coda era presente. La prova tiene traccia anche delle transizioni che un consumatore fermo in attesa può perdere. Le cinque sequenze restituiscono lo stesso risultato su host e QEMU user ARM926, con BusyBox sul sistema ospitante.
+
+| Durante l'attesa simulata | Decisione finale | Classi con blocco pubblicato dopo la revisione iniziale |
+| --- | --- | --- |
+| Nessuna variazione | Normale | Nessuna |
+| Volume indisponibile alla valutazione | Blocco | P2P, indicizzazione, manutenzione |
+| Volume scomparso e tornato prima della valutazione | Normale | Nessuna |
+| Blocco pubblicato e successivo rientro dopo isteresi | Normale | P2P, indicizzazione, manutenzione |
+| Coda piena, ingresso respinto, svuotamento e nuovo campione valido | Normale | Nessuna |
+
+Nel terzo caso il valutatore non vede l'indisponibilità. Nell'ultimo caso il trentatreesimo ingresso genera davvero overflow. Dopo lo svuotamento il veto persiste fino al campione valido. Al risveglio il consumatore non può dedurre dai cinque marcatori che nel frattempo c'è stato overflow. Le prove impongono un ordine di eventi, senza stimare la probabilità che ricadano in una particolare scadenza fisica.
+
+Un'eventuale attesa dovrebbe sospendere le nuove autorizzazioni e scartare il vecchio permesso. Servirebbero continuità verificabile sugli eventi di veto, compreso overflow, confronto delle cinque revisioni nello stesso avvio e rivalidazione completa entro il termine originario. Alla scadenza, in caso di dubbio o di blocco intermedio si interrompe. Una lettura finale valida non dimostra che un'operazione già ammessa si sia fermata durante l'attesa. Il banco conserva lo STOP immediato. Nessun nuovo ciclo di polling, nessun cambio al firmware.
+
+[Cinque sequenze](evidence/storage-gate/pending-v1/pending.json) · [Metodo e sorgenti](evidence/storage-gate/pending-v1/manifest.json) · [Impronte](evidence/storage-gate/pending-v1/SHA256SUMS.txt)
+
 ## Priorità del valutatore
 
 Sul singolo core host abbiamo ritardato, sospeso e terminato i lettori. Con 25 ms di ritardo imposto, le mediane di attesa alla prima presa del valutatore nei nove casi per cella sono espresse in ms.
