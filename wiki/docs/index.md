@@ -1,6 +1,6 @@
 # Revival OS
 
-[SYS-01 · Quattro finaliste](testing/sys-01-finalists.md) · La p1 sperimentale integra direct, riuso per messaggio, telemetria C e letture dei sensori.
+[SYS-01 · Quattro finaliste](testing/sys-01-finalists.md) · La p1 sperimentale integra direct, riuso per messaggio, telemetria C e letture dei sensori. Il ramo `experimental/sys01-finalists` deriva dalla candidata 1.91 r5. La qualifica sul NAS della combinazione rimane aperta.
 
 **SYS-01 · Protezione storage.** [Consegna dei campioni, contesa e ripresa](testing/sys-01-functional.md) documenta la correzione integrata nella candidata 1.91, le prove di guasto in laboratorio e la verifica sul NAS. La politica termica resta invariata.
 
