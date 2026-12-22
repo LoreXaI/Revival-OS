@@ -1,0 +1,58 @@
+{
+  "attachments": {
+    "admitted.json": "b84131c3d578be26b175d152801da0ebf65ad0b432f867953355027a6388c0a7",
+    "status.json": "f63d46266c2030eb41c9ae337a811b68f12ecaa8e4203b8d4a9491ad7032bff4",
+    "veto.json": "54658de2ba5cb16827998c1329e954a54dc988410861babf43999616a7d69668"
+  },
+  "campaign": "SYS-01 / ETH-06",
+  "conditions": "TS-419P+ H3, p1 sperimentale b9f89c0c, standby naturale. Samba isolato cifrato in RAM, direct e riuso per messaggio, CGI C nativa e lettura termica ottimizzata. Cinque GET da 49 MiB e due richieste HTTPS previste per blocco.",
+  "date": "2026-12-22",
+  "fit_allowed": false,
+  "limits": "Manca il sottocontrollo che ha prodotto il veto. Nessun timestamp NAS nel frame respinto. Nessuna osservazione tachimetrica o stima degli effetti individuali. Il confronto congelato richiede sei sessioni. Nessun punteggio o ricalibrazione.",
+  "promotion": null,
+  "reproduce": [
+    "Verificare sha256sum -c SHA256SUMS.txt nella cartella del dossier.",
+    "In admitted.json controllare cinque dimensioni di 51380224 byte, sette intervalli per trasferimento e due richieste. In veto.json verificare la distinzione tra cinque digest validi e quattro conferme del watchdog.",
+    "La verifica completa dei dieci file e delle ricevute richiede gli originali privati. Il campo total_inventory conta anche i manifesti annidati e i file del lotto. Le sessioni non avviate restano prive di osservazioni."
+  ],
+  "result": "Un blocco ammesso su sei. Veto storage nel secondo, quattro mai avviati. Confronto sospeso.",
+  "scored": false,
+  "sources": {
+    "comparator": {
+      "commit": "99450bbe179c766e1c8cdc53787ac60afe2ae538",
+      "path": "tools/kirkwood-sim/qk01/eth06/observer/finalists_compare.py",
+      "sha256": "12b0fdcbd127d8acf7a7ab85731323a7d38cdde91ed208197a5172ec2c7bd23a"
+    },
+    "forecast": {
+      "commit": "99450bbe179c766e1c8cdc53787ac60afe2ae538",
+      "path": "wiki/docs/testing/evidence/eth06/finalists-forecast-v1/forecast.json",
+      "sha256": "1d30712711ccfd0fda22420a938fc7c112a0fcf247a9cafad18f7f945fd26836"
+    },
+    "independent_lot_manifest_sha256": "d06d8fe0083f072db1cba391da8c0b3286816cf49f5b5291429f1397ae13e64c",
+    "listener_sha256": "1a9a4dcee3c79644c1ce8676482a11849913f1dd3f434aac61b4f32ff5cb6300",
+    "native_sha256": "7e680214b3b5cce273c1314e0d0f0ef6524791a2b12a40b7f29d85b5be0244b3",
+    "physical_plan_sha256": "974548ac22ac04377080875549bd5d5aa47353b2ba3317b7f052f002570be21f",
+    "private_adapters": {
+      "closure72.py": "1105f053abd8a88ccf0666a540295799d79c46479b61b6c4e1b3d1f82c44834b",
+      "convert.py": "803ddced210122e723896014a39cacacd807779c0f971c1add9ab91df4504cdc",
+      "interrupted72.py": "e08028e80d65a5984bc6650275e7218c88afd4ab67ee95507a040cf5dfe2d83c"
+    },
+    "private_assembly_sha256": "9955bac2ae6642ba24e400383e56f780308011be1b2677cd06992ad3a70bfc00",
+    "private_manifest_sha256": "94b4b372440b51ead27e38a097fc0e064f08144f6cf30a6f30a0e9e3510826ea",
+    "program_sha256": "bc99c25087a8eb02558a674b4b95882a55348e110152412f611fa19e3ff1637a",
+    "protocol": {
+      "commit": "99450bbe179c766e1c8cdc53787ac60afe2ae538",
+      "path": "wiki/docs/testing/evidence/eth06/finalists-forecast-v1/protocol.json",
+      "sha256": "36be6b027c281091108c941dc05a547dd7ee0a142bb30e7e3bcf89df25e2864d"
+    },
+    "reader_reference": {
+      "commit": "99450bbe179c766e1c8cdc53787ac60afe2ae538",
+      "path": "tools/kirkwood-sim/qk01/eth06/observer/health/health_reader.c",
+      "sha256": "bc522c8c003674441587eca9d347fd32ca4a2c1e417b89eb70cc3ff56cc746ec"
+    }
+  },
+  "topic": "eth06",
+  "transformation": "Verifica inventari annidati, controller e lettori, identità dell’immagine e dei servizi, protezioni, chiusure, digest differiti e rilettura indipendente. Sessione 01 con clock relativi. Sessione 02 limitata alla diagnosi. Quattro precedenti tentativi senza GET conservati separatamente.",
+  "units": "Intervalli locali in ns. Uptime NAS in centesimi di secondo e pubblicazioni NAS in secondi. Tick CPU a 100 Hz, RAM in KiB e temperature in millesimi di grado Celsius.",
+  "version": "finalists-stop-v1"
+}

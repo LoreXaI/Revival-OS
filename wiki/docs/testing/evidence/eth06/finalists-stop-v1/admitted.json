@@ -1,0 +1,216 @@
+{
+  "admission": "single-block-only",
+  "context": {
+    "checkpoints": {
+      "after": {
+        "fan_command": "normal",
+        "fan_level": "medium",
+        "fan_observation_age_s": 0,
+        "fan_write": "submitted",
+        "input_publication_age_s": 9,
+        "mode": "normal",
+        "native_thermal": {
+          "age_s": 1,
+          "mC": 38165,
+          "stop_mC": 50000
+        },
+        "pic_age_s": 0,
+        "protection_gate_age_s": 6,
+        "rotation_rpm": null,
+        "storage_power": "standby",
+        "thermal_publication_age_s": 9
+      },
+      "before": {
+        "fan_command": "normal",
+        "fan_level": "medium",
+        "fan_observation_age_s": 4,
+        "fan_write": "submitted",
+        "input_publication_age_s": 4,
+        "mode": "normal",
+        "native_thermal": {
+          "age_s": 1,
+          "mC": 35229,
+          "stop_mC": 50000
+        },
+        "pic_age_s": 4,
+        "protection_gate_age_s": 3,
+        "rotation_rpm": null,
+        "storage_power": "standby",
+        "thermal_publication_age_s": 4
+      }
+    },
+    "command_to_start_ns": [
+      5207593,
+      4894770,
+      9417847,
+      4896690,
+      12491688
+    ],
+    "control_ready_bracket_ns": 587726,
+    "delivery_end_to_confirmation_ns": [
+      12010,
+      10440,
+      8660,
+      10420,
+      12590
+    ],
+    "first_response_seq": [
+      2,
+      1,
+      1,
+      1,
+      1
+    ],
+    "guard_samples": {
+      "health": 9,
+      "irq": 33
+    },
+    "index": 1,
+    "interblock_gap_ns": null,
+    "manifest_entries": 76,
+    "observer_cpu_ns": 3793115,
+    "tcp": {
+      "nas": {
+        "bytes_retrans": 0,
+        "data_segs_out": 177481,
+        "dsack_dups": 0,
+        "rcv_ooopack": 0,
+        "retrans_B_per_MiB": 0.0,
+        "total_retrans": 0,
+        "total_rto": 0,
+        "total_rto_recoveries": 0,
+        "total_rto_time": 0
+      },
+      "pc": {
+        "bytes_retrans": 0,
+        "data_segs_out": 139,
+        "dsack_dups": 0,
+        "rcv_ooopack": 0,
+        "retrans_B_per_MiB": 0.0,
+        "total_retrans": 0,
+        "total_rto": 0,
+        "total_rto_recoveries": 0,
+        "total_rto_time": 0
+      }
+    }
+  },
+  "observation": {
+    "available_kib": [
+      414932,
+      413876
+    ],
+    "checks": {
+      "admitted": true,
+      "cleanup": true,
+      "clock_coverage": true,
+      "custody": true,
+      "digests": true,
+      "fixture": true,
+      "freshness": true,
+      "guard": true,
+      "https_success": true,
+      "identity": true,
+      "mapping": true,
+      "native_cgi": true,
+      "no_wake_or_io": true,
+      "postflight": true,
+      "same_boot": true,
+      "single_socket": true,
+      "single_worker": true,
+      "standby": true,
+      "thermal_protection": true
+    },
+    "elapsed_ns": 19950947436,
+    "get_ns": [
+      4279042536,
+      3852582029,
+      3932869603,
+      3871044287,
+      3924224203
+    ],
+    "get_start_ns": [
+      0,
+      4294381284,
+      8172598707,
+      12119579605,
+      16026723233
+    ],
+    "global_busy_ticks": 1701,
+    "global_tasks": 922,
+    "global_window_ns": [
+      22729973279,
+      22734371375
+    ],
+    "https_ns": [
+      284259464,
+      274284122
+    ],
+    "https_start_ns": [
+      157181227,
+      15153102117
+    ],
+    "index": 1,
+    "manifest_sha256": "356fd08337128a4fc55d9688e3fa5b8286d4a51bf0d5e09ded8990822bbcc4cf",
+    "payload_bytes": [
+      51380224,
+      51380224,
+      51380224,
+      51380224,
+      51380224
+    ],
+    "sink_intervals_ns": [
+      [
+        1448556161,
+        3428535,
+        1129498219,
+        68098040,
+        1477757681,
+        147744320,
+        3947570
+      ],
+      [
+        1146236081,
+        111016002,
+        1281625943,
+        74245924,
+        1065995615,
+        84209916,
+        89242108
+      ],
+      [
+        1206013565,
+        73655748,
+        1138133666,
+        94569803,
+        1296746328,
+        120647871,
+        3093962
+      ],
+      [
+        1172333959,
+        81666820,
+        1174974145,
+        73256724,
+        1205713061,
+        75492327,
+        87596831
+      ],
+      [
+        1173454220,
+        74235053,
+        1119555676,
+        76044402,
+        1297021840,
+        92132088,
+        91768334
+      ]
+    ],
+    "thermal_checks": null,
+    "ticks_per_s": 100,
+    "worker_first_ticks": 178,
+    "worker_rss_after_kib": 13312,
+    "worker_ticks": 881
+  },
+  "schema": "sys01-finalists-one-session-v1",
+  "scored": false
+}

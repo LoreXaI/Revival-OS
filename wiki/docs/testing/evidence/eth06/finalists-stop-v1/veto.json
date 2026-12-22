@@ -1,0 +1,75 @@
+{
+  "admitted": false,
+  "before_checkpoint": {
+    "fan_command": "normal",
+    "fan_observation_age_s": 2,
+    "fan_write": "submitted",
+    "input_publication_age_s": 11,
+    "mode": "normal",
+    "native_thermal": {
+      "age_s": 3,
+      "mC": 38165,
+      "stop_mC": 50000
+    },
+    "pic_age_s": 2,
+    "protection_gate_age_s": 8,
+    "rotation_rpm": null,
+    "storage_power": "standby",
+    "thermal_publication_age_s": 11
+  },
+  "cleanup_verified": true,
+  "custody_complete": false,
+  "guard_posts": null,
+  "health_rejection": {
+    "frame": "8 fail=storage,1",
+    "nas_failure_uptime_cs": null,
+    "nas_last_good_uptime_cs": 513789,
+    "nas_last_irq_uptime_cs": 514082,
+    "pc_ns_after_last_file_close": 2320651062,
+    "pc_reply_ns_from_first_reader": 28122001937,
+    "predicate": null,
+    "publication_s": [
+      5078,
+      5111,
+      5144
+    ],
+    "remote_rc": 1,
+    "sample": 8
+  },
+  "health_valid": 7,
+  "https_status": [
+    200,
+    200
+  ],
+  "integrity_after_abort": {
+    "bytes_each": 51380224,
+    "distinct": 5,
+    "match": 5,
+    "sha256": "aad1a238b705cba837f47119f42a40f58d4271ebc33fff0be04eed37bc908c62"
+  },
+  "inventory": 52,
+  "listener_reaped": true,
+  "logout": true,
+  "manifest_sha256": "11c1d7b5f48f525a71b1db9508f82daf3f5d2f7558aa59b366b2d50c468214ac",
+  "ordinal": 2,
+  "postflight": true,
+  "readers_reaped": true,
+  "status": "interrupted",
+  "storage_edges": {
+    "io_wake_smart_unchanged": true,
+    "normal_current": true,
+    "probe_delta": [
+      2,
+      2
+    ],
+    "raid_idle": true,
+    "standby_both": true
+  },
+  "watchdog": {
+    "confirmed": 4,
+    "end": false,
+    "frames": 44,
+    "last_progress_bytes": 51380224,
+    "last_progress_get": 5
+  }
+}

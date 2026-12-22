@@ -959,6 +959,28 @@ Prima di qualsiasi ricalibrazione applicheremo il [confronto congelato](https://
 
 Da `tools/kirkwood-sim/qk01` si rigenera il JSON con `python3 -B -m eth06.observer.finalists_forecast ../../../wiki/docs/testing/evidence`. Le istruzioni per la consegna successiva sono nel [manifesto](evidence/eth06/finalists-forecast-v1/manifest.json). Le [impronte](evidence/eth06/finalists-forecast-v1/SHA256SUMS.txt) fissano anche il protocollo.
 
+### Arresto sul secondo blocco della p1 b9f89c0c
+
+**Un blocco ammesso su sei. La qualifica congiunta resta aperta.** Il 22 dicembre 2026 il NAS ha completato l’aggiornamento ordinario alla p1 sperimentale. Dopo il riavvio sono stati verificati i cinque file previsti, i servizi, il kernel e il RAID. I due dischi hanno raggiunto lo standby naturale. La [previsione pubblicata prima delle prove](https://github.com/LoreXaI/Revival-OS/tree/99450bbe179c766e1c8cdc53787ac60afe2ae538/wiki/docs/testing/evidence/eth06/finalists-forecast-v1) resta invariata.
+
+| Blocco | GET confermati dal watchdog | SHA-256 corretti | HTTPS riuscite | Esito |
+|---|---:|---:|---:|---|
+| 01 | 5 | 5 | 2 | Ammesso, con entrambi i campioni finali delle guardie |
+| 02 | 4 | 5 | 2 | Interrotto dalla guardia storage, escluso |
+| 03–06 | — | — | — | Mai avviati |
+
+Nel [primo blocco](evidence/eth06/finalists-stop-v1/admitted.json) il listener Samba isolato in RAM usava direct e riuso per messaggio. Lo stesso worker e lo stesso socket hanno servito 35 READ cifrate. La dashboard nativa con CGI C ha risposto durante i GET. Le due letture termiche ai bordi avevano un secondo di età e indicavano 35,229 e 38,165 °C. Il PIC riportava modalità normale e livello medio. Il comando risulta inviato. La rotazione effettiva della ventola resta da verificare.
+
+Nel [secondo blocco](evidence/eth06/finalists-stop-v1/veto.json) il watchdog ha ricevuto 44 messaggi. L’ultimo segnalava 51.380.224 byte del quinto GET. Mancano la quinta conferma, il messaggio finale e i campioni di chiusura delle guardie. Il PC ha ricevuto il veto **2,321 s dopo la chiusura locale del quinto file**. Dopo il rilascio, due verifiche dei digest hanno confermato tutti e dieci i file distinti. L’integrità dei file resta separata dall’ammissione dei blocchi.
+
+L’ottava risposta della guardia salute era `8 fail=storage,1`. Il [lettore C](https://github.com/LoreXaI/Revival-OS/blob/99450bbe179c766e1c8cdc53787ac60afe2ae538/tools/kirkwood-sim/qk01/eth06/observer/health/health_reader.c#L392-L409) raggruppa sotto la stessa voce controlli sulla politica di protezione, sul RAID e sui dischi. L’ultimo campione valido a 5.137,89 s dall’avvio usava la pubblicazione a 5.111 s. Al controllo successivo al rilascio era disponibile quella a 5.144 s. La risposta di errore manca del tempo di attività del NAS. Questa successione lascia indeterminata la causa del veto.
+
+Ai due estremi del blocco entrambi i dischi erano in standby, il RAID era inattivo e le protezioni erano aggiornate in modalità normale. I contatori di I/O, risvegli e acquisizioni SMART erano invariati. Sono avanzate di due le verifiche di alimentazione per disco. I dati ai bordi non escludono un transitorio. I lettori e il listener sono stati rimossi e le due sessioni dashboard chiuse.
+
+Il [registro](evidence/eth06/finalists-stop-v1/status.json) separa anche quattro tentativi terminati prima del primo GET per problemi del banco. I primi tre riguardavano il passaggio dell’identità di avvio, il quarto il collegamento al collector HTTPS. Le cause specifiche sono state riprodotte offline. Il veto durante il carico ha invece concluso il lotto. Il valutatore richiede sei blocchi completi. Errori di previsione, copertura degli intervalli e inversioni restano indisponibili. Nessuna ricalibrazione o promozione. Il rientro fisico su e08 resta una verifica distinta.
+
+[Manifesto e metodo di verifica](evidence/eth06/finalists-stop-v1/manifest.json) · [Impronte](evidence/eth06/finalists-stop-v1/SHA256SUMS.txt)
+
 ### Riconciliazione fra MEM-02 e il GET Samba
 
 **Il modello trasferisce il 100% dello scarto CPU selezionato.** La riduzione percentuale della CPU del thread TX riguarda solo una parte del tempo necessario a completare il GET. Il confronto direct è 0011→1011, con riuso disattivato. Tutte le differenze di questo paragrafo sono espresse come stock meno direct.
