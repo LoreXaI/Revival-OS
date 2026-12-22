@@ -1,6 +1,6 @@
 # ETH-06 · Quanto costa trasmettere sulla Gigabit?
 
-**Prestazioni sospese, qualifiche funzionali aperte.** La [candidata 1.91 r5](https://github.com/LoreXaI/Revival-OS/commit/e7fc907e0dbbcfcca27256e5a6f19b7016e2a3ad) integra la sincronizzazione storage. Su H3 con S1 ordinario abbiamo un [riferimento in quiete](#quiete-fisica-del-solo-fix-e-costo-delle-chiamate). Il [GET RAM-01](#guardiano-c-su-h3-e-finestra-sotto-carico) resta escluso. [Stock-03](#s1-stock-su-h3-e-confronto-del-worker) conferma il provider Marvell. Direct-03 ha superato la verifica funzionale con SHA-256 dopo il rientro. Il confronto di CPU sul worker resta aperto. ETH-T0 resta una sonda di laboratorio.
+**Direct riduce la CPU del worker. Beneficio per il sistema ancora da qualificare.** La [candidata 1.91 r5](https://github.com/LoreXaI/Revival-OS/commit/e7fc907e0dbbcfcca27256e5a6f19b7016e2a3ad) integra la sincronizzazione storage. Su H3 con S1 ordinario abbiamo un [riferimento in quiete](#quiete-fisica-del-solo-fix-e-costo-delle-chiamate). Il [GET RAM-01](#guardiano-c-su-h3-e-finestra-sotto-carico) resta escluso. [Stock-03](#s1-stock-su-h3-e-confronto-del-worker) conferma il provider Marvell. Direct-03 ha superato la verifica funzionale con SHA-256 dopo il rientro. Le [sei coppie su H3](#sei-coppie-stock-e-direct-su-h3) misurano un risparmio medio di 132,67 ms/GET. ETH-T0 resta una sonda di laboratorio.
 
 [Copertura F0–F6](eth06-coverage.md) · [Collaudi](index.md) · [Decisioni MEM-03](mem03-close.md) · [Simulazione QK-01](qk01.md) · [Sorgenti e test](https://github.com/LoreXaI/Revival-OS/tree/9b50c0a15ddc0e67a9d353ff522a156cbd3ea410/tools/kirkwood-sim/qk01/eth06)
 
@@ -643,6 +643,48 @@ La [regola di ripresa](evidence/eth06/worker-five-v1/continuation.json) è stata
 Il disegno del confronto prevede sei coppie nell’ordine AB, AB, BA, BA, AB, BA. A indica stock e B direct. Ciascun braccio usa una nuova sessione da cinque GET, 245 MiB sullo stesso worker e socket, con tracce diagnostiche spente. Si riportano a parte il primo trasferimento e i quattro successivi. La statistica primaria include tutti e cinque e misura la differenza media appaiata stock meno direct della CPU del worker, sommando user e system a 100 Hz e normalizzando per GET e per MiB.
 
 Il test esatto unilaterale comprende i pareggi e valuta le 20 assegnazioni bilanciate con soglia 1/20. Su un riferimento di 1.970 ms per GET, gli scenari di utilità dell’1, 2, 3 e 5% valgono 19,7, 39,4, 59,1 e 98,5 ms. Nessuno è una soglia di promozione. La tolleranza storica di 100 ms non determina il beneficio minimo. CPU globale, servizio, memoria, ritrasmissioni e timeout rimangono controlli distinti. Nelle [sei coppie APP-v2](#sei-coppie-app-v2-e-risoluzione-della-cpu-del-worker) la deriva globale di −690 ms supera il margine di 300 ms, con +20 ms sul worker. Il giudizio sistemico rimane sospeso.
+
+### Sei coppie stock e direct su H3
+
+**Direct riduce la CPU del worker del 6,83% e rimane sperimentale.** Sui 60 GET in RAM il worker risparmia in media 132,67 ms per GET da 49 MiB, pari a 2,7075 ms/MiB. Il throughput medio delle sessioni cambia dello 0,13%. La CPU globale per MiB aumenta dello 0,88%. Il beneficio per il sistema resta da dimostrare.
+
+Il confronto conserva le prime quattro sessioni R2 e aggiunge le otto R3, a partire dalla posizione 03-1. Nessuna finestra avviata è stata sostituita. Il pilota e i tentativi interrotti restano fuori dal calcolo. Ogni coppia usa lo stesso metodo di avvio per entrambi i bracci. Le misure usano S1, dischi in standby, guardiano C, nessuna richiesta aggiuntiva alla dashboard e tracce del provider spente. Lo stesso worker serve tutti i cinque GET della singola sessione.
+
+| Coppia | Avvio | Ordine | Stock A, ms CPU/GET | Direct B, ms CPU/GET | Risparmio, ms/GET |
+|---:|:---:|:---:|---:|---:|---:|
+| 1 | R2 | AB | 1952 | 1800 | 152 |
+| 2 | R2 | AB | 1950 | 1802 | 148 |
+| 3 | R3 | BA | 1936 | 1808 | 128 |
+| 4 | R3 | BA | 1950 | 1822 | 128 |
+| 5 | R3 | AB | 1940 | 1816 | 124 |
+| 6 | R3 | BA | 1934 | 1818 | 116 |
+
+La media passa da 1.943,67 a 1.811,00 ms di CPU per GET. La parte utente scende di 134 ms e quella di sistema sale di 1,33 ms. La mediana dei risparmi appaiati è 128 ms, con MAD di 8 ms. Al primo GET la mediana è 155 ms e nei quattro successivi è 126,25 ms. La previsione centrale di 105,065 ms era una stima sui costi TX. Il risparmio medio osservato supera la stima di 27,60 ms, senza ricalibrazione.
+
+Il test unilaterale congelato dà **p = 1/20 = 0,05**, il valore minimo possibile con sei coppie bilanciate. Il limite inferiore unilaterale al 95% è 120 ms/GET sotto l’ipotesi di risparmio additivo costante. Supera tutti e quattro gli scenari di utilità. Il guadagno medio vale 141,33 ms nell’ordine AB e 124 ms nell’ordine BA. Prima della ripresa vale 150 ms, dopo 124 ms. Questi ultimi due gruppi differiscono per ordine e momento della misura. Non consentono di attribuire lo scarto al rendez-vous. La procedura di recupero è stata aggiunta dopo l’interruzione, prima del calcolo dei risultati. Le sei differenze e il test sono quelli del disegno originale.
+
+| Indicatore secondario | Stock | Direct |
+|---|---:|---:|
+| Throughput medio per sessione, pause fra GET incluse | 11,326 MiB/s | 11,341 MiB/s |
+| CPU globale media ai bordi | 77,68 ms/MiB | 78,36 ms/MiB |
+| Durata media primo GET | 4.121 ms | 4.268 ms |
+| Durata media per GET nella sequenza dei quattro successivi | 4.374 ms | 4.330 ms |
+| Massimo intervallo fra inizio GET o consegna precedente e consegna al client | 2.075 ms | 2.785 ms |
+| Media dei picchi di memoria residente del worker | 29.507 KiB | 29.463 KiB |
+| Major fault del worker, totali | 0 | 0 |
+| Ritrasmissioni NAS verso PC, totali | 0 | 0 |
+| Ritrasmissioni PC verso NAS, totali | 8 | 12 |
+| Timeout TCP, entrambi i versi | 0 | 0 |
+
+Il throughput favorisce direct in quattro coppie su sei. Il primo GET è mediamente più lento con direct e il massimo intervallo di consegna è maggiore. Sono segnali da conservare per la qualifica di convivenza. La CPU globale copre un intervallo più ampio di quello del worker. La differenza fra i due contatori non identifica il costo di altri processi. La memoria disponibile nel sistema non è stata campionata.
+
+I contatori TCP ai bordi coprono l’intero intervallo dei campioni del worker. I 3.082.960.965 byte netti inviati dal NAS coincidono con i byte ricevuti dal PC e con quelli confermati. I dati utili sono 3.082.813.440 byte. Nel verso opposto si osservano 20 ritrasmissioni, 2.461 byte ritrasmessi e 20 DSACK. I campioni agli estremi non localizzano i singoli eventi e non dimostrano perdite di rete.
+
+**Controlli e riproducibilità.** Verificati 779 file nei due inventari, 72 campioni di confine del worker, 420 READ e 60 file distinti con SHA-256 conforme. I lettori si sono chiusi entro 32,185 s dal primo avvio. In R3 l’apertura del canale ha richiesto fino a 781 ms. Il successivo intervallo ARM–READY è rimasto fra 0,465 e 0,670 ms. La rilettura è cominciata sempre dopo il rientro e ha richiesto in totale 1,687 s sul PC. Nessun incremento di I/O ai bordi, tentativi SMART o risvegli registrati. I due replay dello stesso riduttore producono byte identici.
+
+Il risultato qualifica l’efficienza locale. Conserviamo il verdetto APP-v2 e la candidata invariati. Restano separati la verifica di convivenza F3 con dashboard, il giudizio sulle regressioni di servizio e la scelta di integrazione. Nessun risultato è stato usato per ritarare il simulatore.
+
+[Contatori e tempi relativi](evidence/eth06/worker-five-v1/observations.json) · [Test appaiato](evidence/eth06/worker-five-v1/worker.json) · [Sistema e servizio](evidence/eth06/worker-five-v1/secondary.json) · [TCP](evidence/eth06/worker-five-v1/tcp.json) · [Custodia](evidence/eth06/worker-five-v1/custody.json) · [Controllore](evidence/eth06/worker-five-v1/control.json) · [Istruzioni di replay](evidence/eth06/worker-five-v1/manifest.json)
 
 [Esiti e interruzioni](evidence/eth06/stock-h3-v1/results.json) · [Disegno delle coppie](evidence/eth06/stock-h3-v1/worker-five.json) · [Copertura](evidence/eth06/stock-h3-v1/coverage.json) · [Fonti e verifica](evidence/eth06/stock-h3-v1/manifest.json) · [Impronte](evidence/eth06/stock-h3-v1/SHA256SUMS.txt)
 

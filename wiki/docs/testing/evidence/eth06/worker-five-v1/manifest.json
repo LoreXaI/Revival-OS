@@ -3,22 +3,39 @@
   "attachments": {
     "census-faults.json": "e7a5a62e6619d5ed5e8cd68c480284555bfada53048133741574102d95477714",
     "continuation.json": "ac3ff87c481578e7d3c905f75aed155a032ed7edb5e270304f66c110f33ca40a",
+    "control.json": "b027eca5926c9440913e55418e6b459e679870e57d459bd263daa1f2ae293d1e",
+    "custody.json": "1da3a76a8f7977208aeb0872e9aecf8291be0ca80df3abb432b8ebaa38cfa490",
     "first-attempt.json": "c8581cc414c8faa7fad4af05fec8eba2bc28ba582ed2cef3e94e962b39ad3337",
+    "observations.json": "236fc42bc8ca8dff27148d17f80d7992cf60dad17f6eab0d789e8ec6a7d8ce13",
     "pilot.json": "ef0db7a6ca11bfe3623b016d6c2ba42ba658d1f9a70013d3e3c6e7f6ae7e1f29",
     "rendezvous.json": "e67aabab05a62124f4750a837e8763ad458bdf8f288841fa1af4042e450bad1d",
     "restart-tests.json": "faca5c370afacb9d6b7e3ef06467d367e4b16ce8e7a9cf09a03cc3fbbe5ba65c",
-    "second-attempt.json": "5b842634236e6439543157c132108ce0cea09d7338449809c1570af6cb184618"
+    "second-attempt.json": "5b842634236e6439543157c132108ce0cea09d7338449809c1570af6cb184618",
+    "secondary.json": "e131ab518e2aa65131bdca4838ed35a05f6def488e9ff81ba924882007a70aea",
+    "tcp.json": "316b5e77922eeec4e6bf5d864e98ae3cddd8fe31ca9a8104c1fc5a53ef32e8c9",
+    "worker.json": "4b1a703b14279207ff4d47f16bc244f21c0cbaedfe21788afd3659e58218a109"
   },
   "authorizes_load": false,
   "budget_sha256": "b5b6f3ca87c9d99bda143111b77f7379eb3ce2576478725ec29c0aae48317a39",
+  "continuation_budget_sha256": "e39c31de34b3d3540efae14323e297592b1a9188cead4b26921255a78ff55d7a",
+  "continuation_manifest_sha256": "c3f0c1b1abb921b958ca22721acd866973ba2edbf98e850b9a2b60b77f015225",
+  "control_attestation_sha256": "b027eca5926c9440913e55418e6b459e679870e57d459bd263daa1f2ae293d1e",
   "design_sha256": "2cea046093e59b0f15b6d7bd9383dc7f7468359996d06b4bdf2aa32dc274962f",
   "extension_sha256": "52465c645a59b5f767269e132678c50d587bd859d3e3bde95b0029ad291a6ae4",
   "fit_allowed": false,
+  "lot_approval_sha256": "3104a9c52f38e672c45f552567ec94bfa9d27dfe23ae147ee93f24ba0216e2a5",
   "payload_policy_sha256": "76f5ebf522cf12d880094aad3ca743e6f4e13503580168cbdc5729a5df6f84a2",
+  "prefix_approval_sha256": "ed1ec712a2ebcf061dd423e338efbee9a376202764caef09e10fcf10e3a8a2ca",
+  "prefix_manifest_sha256": "980c2bd15a722882aa27b3c5278d6557c675f55b4072b86d6a7c188ad546e7ff",
+  "private_inventory_count": 779,
   "promotion": null,
+  "reducer_output_sha256": "20d19365cb9936b78d25e704056339111ea6c9682d19601519a457abbfaf0001",
   "reproduce": [
     "Verificare SHA256SUMS.txt. Il pilota H3 resta fuori dal confronto. I due avvii interrotti sono reali. I guasti di censimento e le prove di ritardo sono simulati.",
-    "Con i dati privati verificare ogni inventario, la custodia fino alla chiusura dei flussi, il controllo indipendente del rientro e la lettura successiva dei file. Il valore atteso è lo SHA-256 di 51.380.224 byte nulli."
+    "Con i dati privati verificare ogni inventario, la custodia fino alla chiusura dei flussi, il controllo indipendente del rientro e la lettura successiva dei file. Il valore atteso è lo SHA-256 di 51.380.224 byte nulli.",
+    "La verifica resume.complete accetta observations.json, sealed_prefix e stop da continuation.json. Controlla la continuità del prefisso prima di ripetere lo stesso calcolo integrale.",
+    "Da tools/kirkwood-sim/qk01 eseguire python3 -B -m eth06.observer.cumulative.compact ../../../wiki/docs/testing/evidence/eth06/worker-five-v1/observations.json e confrontare il JSON con worker.json.",
+    "Ogni orologio riparte dalla prima frontiera della propria sessione. Le identità sono state controllate prima della riduzione. Il replay pubblico ripete i calcoli sui contatori, senza acquisizioni sul NAS."
   ],
   "sources": {
     "compact.py": {

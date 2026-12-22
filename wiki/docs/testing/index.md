@@ -1,6 +1,6 @@
 # Collaudi
 
-**S1 su H3.** [Cinque GET consecutivi](eth06.md#cinque-get-consecutivi-su-h3) · [Stock-03 e Direct-03 verificati sul piano funzionale](eth06.md#s1-stock-su-h3-e-confronto-del-worker) · [Costo dei socket AF_ALG](eth06.md#quanto-vale-il-riuso-dei-socket-af_alg) · [Stato e ordine delle verifiche](eth06-coverage.md#prossime-decisioni) · [SATA-02 e riscontro SMART](eth06.md#risveglio-attraverso-uno-stato-ata-incerto) · [Guardiano e censimenti di Samba](eth06.md#guardiano-c-su-h3-e-finestra-sotto-carico).
+**S1 su H3.** [Direct e CPU del worker, sei coppie](eth06.md#sei-coppie-stock-e-direct-su-h3) · [Cinque GET consecutivi](eth06.md#cinque-get-consecutivi-su-h3) · [Stock-03 e Direct-03 verificati sul piano funzionale](eth06.md#s1-stock-su-h3-e-confronto-del-worker) · [Costo dei socket AF_ALG](eth06.md#quanto-vale-il-riuso-dei-socket-af_alg) · [Stato e ordine delle verifiche](eth06-coverage.md#prossime-decisioni) · [SATA-02 e riscontro SMART](eth06.md#risveglio-attraverso-uno-stato-ata-incerto) · [Guardiano e censimenti di Samba](eth06.md#guardiano-c-su-h3-e-finestra-sotto-carico).
 
 Il [laboratorio Kirkwood](kirkwood-sim.md) riproduce offline la contesa fra Ethernet, SATA e lavoro applicativo sulla r4.
 

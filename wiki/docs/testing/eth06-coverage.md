@@ -1,6 +1,6 @@
 # ETH-06 · Registro di copertura
 
-**38 obiettivi conservati.** La [candidata 1.91 r5](https://github.com/LoreXaI/Revival-OS/commit/e7fc907e0dbbcfcca27256e5a6f19b7016e2a3ad) include la correzione funzionale storage. H3 mantiene S1 incrementale e TSO/GSO nativi. La [serie Account](eth06.md#ripresa-dopo-la-qualifica-account) su `cf20505` e la [revisione 14](evidence/eth06/operational-v1/objectives.tsv) conservano i propri riferimenti. Restano sospese le decisioni prestazionali.
+**38 obiettivi conservati.** La [candidata 1.91 r5](https://github.com/LoreXaI/Revival-OS/commit/e7fc907e0dbbcfcca27256e5a6f19b7016e2a3ad) include la correzione funzionale storage. H3 mantiene S1 incrementale e TSO/GSO nativi. La [serie Account](eth06.md#ripresa-dopo-la-qualifica-account) su `cf20505` e la [revisione 14](evidence/eth06/operational-v1/objectives.tsv) conservano i propri riferimenti. La qualifica locale di direct è positiva. Le decisioni di promozione restano sospese.
 
 [Collaudi](index.md) · [Dossier e prove ETH-06](eth06.md) · [Decisioni MEM-03](mem03-close.md) · [Riferimento ufficiale](https://github.com/LoreXaI/Revival-OS/blob/main/wiki/docs/testing/laboratorio.md)
 
@@ -31,7 +31,7 @@ A ogni lotto chiuso si aggiorna la riga interessata con esito, fonte e prossimo 
 **F0 resta prioritario.** La [quiete fisica](eth06.md#quiete-fisica-del-solo-fix-e-costo-delle-chiamate), la [negoziazione senza login](eth06.md#come-verificare-il-rilascio-delle-risorse-di-samba) e la [parità del censimento](eth06.md#parita-fisica-e-get-s1-da-49-mib) precedono la serie APP-v2. La deriva globale conserva il veto per il giudizio sistemico. I dodici GET restano utilizzabili per il disegno della verifica locale del worker.
 
 1. La [custodia rinnovabile collegata ai GET](eth06.md#progresso-smb-e-rinnovo-della-custodia) supera la prova di cinque trasferimenti e lo stop controllato in ARM926. Il collegamento SSH con guardie e campionatore è verificato in ARM926. Sul NAS [Stock-03](eth06.md#s1-stock-su-h3-e-confronto-del-worker) conferma il provider hardware per un GET.
-2. [Direct-02](eth06.md#s1-stock-su-h3-e-confronto-del-worker) è escluso per censimento finale interrotto prima del digest. Direct-03 è valido con digest differito. [Pilota stock di cinque GET](eth06.md#cinque-get-consecutivi-su-h3) verificato fino al rientro. Confrontare poi stock e direct sul worker. Separare significatività e utilità pratica. I 100 ms storici restano una tolleranza del vecchio protocollo. Verificare anche la CPU globale e le regressioni sul servizio.
+2. [Direct-02](eth06.md#s1-stock-su-h3-e-confronto-del-worker) è escluso per censimento finale interrotto prima del digest. Direct-03 è valido con digest differito. [Pilota stock di cinque GET](eth06.md#cinque-get-consecutivi-su-h3) verificato fino al rientro. [Sei coppie completate](eth06.md#sei-coppie-stock-e-direct-su-h3) con 60 GET integri. Direct risparmia 132,67 ms/GET sul worker. Conservare separati beneficio locale e giudizio sistemico.
 3. Ammettere il riuso socket e la combinazione solo per un effetto distinguibile con la sensibilità disponibile.
 4. Decidere le modifiche [SYS-01](https://github.com/LoreXaI/Revival-OS/blob/experimental/sys-01/wiki/docs/testing/sys-01.md) a parità di protezioni, verificando freschezza, continuità del PIC e ripiego sicuro. La [variante SATA-02](eth06.md#risveglio-attraverso-uno-stato-ata-incerto) rimane separata.
 5. Concludere la convivenza Samba e dashboard in F3, includendo il CGI C. Mantenere separati OFF, browser e stress.
@@ -142,7 +142,7 @@ B1 e B2 qualificano i percorsi disponibili. B3 segue integrità, salute, manuten
 | F3.2a | HTTP | [GET ARM926 da 32 MiB](eth06.md#protocolli-e-strumentazione) riuscito. Nessun listener in chiaro attestato su H3. | GET e PUT se disponibili, isolando solo dati sintetici. |
 | F3.2b | HTTPS | [GET statico da p1](eth06.md#https-statico-da-usb) riuscito con TLS 1.3. [GET ARM926 da 32 MiB](eth06.md#protocolli-e-strumentazione) riuscito. Prestazioni e mTLS aperti. | GET e PUT se disponibili. Registrare TLS e cifrario effettivi, incluso ChaCha20 dove supportato. |
 | F3.3 | NFS | Servizio in lettura e scrittura. Mount NFSv3 TCP sotto autofs identificato. Piano sintetico pronto offline. Prova sospesa per isolamento incompleto della radice. | Lettura e scrittura isolate, ritmo controllato e libero, poi concorrenza. |
-| F3.4 | SMB cifrato | [GET RAM-01 escluso](eth06.md#guardiano-c-su-h3-e-finestra-sotto-carico). RAM-05 e 12 GET stock APP-v2 integri. [Stock-03](eth06.md#s1-stock-su-h3-e-confronto-del-worker) conferma Marvell senza ripiego. Direct-02 escluso prima della verifica SHA-256. Direct-03 integro con digest dopo il rientro. Cinque GET stock consecutivi verificati su H3. Giudizio prestazionale sospeso. | GET e PUT, firma, provider e continuità del socket. Separare diagnosi e prestazione a sonde spente. |
+| F3.4 | SMB cifrato | [GET RAM-01 escluso](eth06.md#guardiano-c-su-h3-e-finestra-sotto-carico). RAM-05 e 12 GET stock APP-v2 integri. [Stock-03](eth06.md#s1-stock-su-h3-e-confronto-del-worker) conferma Marvell senza ripiego. Direct-02 escluso prima della verifica SHA-256. Direct-03 integro con digest dopo il rientro. Sei coppie da cinque GET per sessione verificate. Beneficio locale del worker confermato. | GET e PUT, firma, provider e continuità del socket. Separare diagnosi e prestazione a sonde spente. |
 | F3.5 | SMB senza cifratura | Condizionato all'isolamento. | Solo dati sintetici e listener separato consentito. Conservare la protezione del servizio ordinario. |
 | F3.6 | SFTP | [Sessione isolata da 64 KiB in ARM926](eth06.md#protocolli-e-strumentazione) riuscita. [Precedenti RC25](performance.md) su profili distinti. | Servizio dati assente nel profilo fisico osservato. Qualificare separatamente il percorso LAN. |
 | F3.7 | DLNA | Demone atteso assente nel profilo osservato. | Riproduzione, pause e interazione con copie verificate. |
@@ -158,7 +158,7 @@ Il [bilancio funzionale MEM-03](mem03-close.md) attesta il lavoro evitato. La de
 | ID | Intervento | Verdetto attuale | Per ammetterlo |
 |---|---|---|---|
 | F3.11 | S1 stock | Controllo conservato. | Ripetere all'inizio e alla fine dei blocchi bilanciati. |
-| F3.12 | Direct | Copia evitata dimostrata. Sessioni cumulative in guest verificate. Giudizio fisico sospeso. | Verificare guadagno netto, memoria trattenuta e tempi per richiesta. |
+| F3.12 | Direct | [CPU worker −6,83%](eth06.md#sei-coppie-stock-e-direct-su-h3) su H3. Throughput +0,13%, CPU globale per MiB +0,88%. | Verificare convivenza e regressioni di servizio prima di promuovere. |
 | F3.13 | Riuso socket | Sospeso. Meno aperture AF_ALG nel replay host. | Separare il costo di accept4 del backend dalla connessione TCP e misurare sul NAS. |
 | F3.14 | Combinazione | Sospesa. Applicare la variante combinata sopra direct. | Confermare beneficio incrementale rispetto alla migliore modifica singola. |
 

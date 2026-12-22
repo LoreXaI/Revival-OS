@@ -1,0 +1,41 @@
+{
+  "arm926_checks": {
+    "five_arm_clock3": {
+      "eof_in_time": "complete",
+      "eof_late": "session_timeout",
+      "false_progress": "invalid",
+      "get": "get_timeout",
+      "guest": "complete",
+      "idle": "idle_timeout",
+      "missing_ack": "confirmation_missing",
+      "no_end": "unclosed",
+      "session": "session_timeout",
+      "skip_reads": "invalid"
+    },
+    "five_arm_hello3": {
+      "begin": "arm_protocol",
+      "double": "arm_protocol",
+      "expected": "accepted",
+      "expired": "arm_timeout",
+      "held_open": "arm_timeout",
+      "missing_lf": "arm_eof",
+      "no_input": "arm_eof",
+      "nul": "arm_protocol",
+      "wrong": "arm_protocol"
+    }
+  },
+  "arm_rebuild_identical": true,
+  "authorizes_load": false,
+  "budget_sha256": "e39c31de34b3d3540efae14323e297592b1a9188cead4b26921255a78ff55d7a",
+  "change": "HELLO, bounded ARM and READY before application. Control CPU includes rendezvous and is read before the terminal wall stamp. No change to measured work, frame parser or safety caps.",
+  "clock": "Earliest reader through mark and guard termination, 58/88 s. Acknowledge one ARM within 8 s. Bound control origin from before ARM write to READY within 600 ms.",
+  "control_sha256": "ab9047b75ba8182d9e0c3eaec2f459c4c4713a56845d037e08b77078ffc51985",
+  "fit_allowed": false,
+  "physical_r3_test": false,
+  "pilot_scope": "Original H3 physical feasibility only. The new rendezvous is qualified offline. Enforce all limits on each fresh arm.",
+  "prefix_sha256": "ac3ff87c481578e7d3c905f75aed155a032ed7edb5e270304f66c110f33ca40a",
+  "prior_budget_sha256": "b5b6f3ca87c9d99bda143111b77f7379eb3ce2576478725ec29c0aae48317a39",
+  "prior_control_sha256": "1cbdd9869c72df2508a250a5f596b616ea54a7b52a0239f18379894e8b738736",
+  "schema": "sys01-worker-five-preload-change-v1",
+  "source_sha256": "a1f09b325457b9151b4f1a96026d351410ac5df2bbb3b9ed11eb38281ee42c90"
+}
