@@ -1,0 +1,51 @@
+{
+  "direct_01": {
+    "get_started": false,
+    "independent_release": true,
+    "phase": "listener",
+    "status": "interrupted"
+  },
+  "direct_02": {
+    "admission": false,
+    "cleanup_verified": true,
+    "counters_only": {
+      "cbc": 423,
+      "difference_B": 50521072,
+      "direct_B": 859712,
+      "ecb": 423,
+      "stock_B": 51380784
+    },
+    "digest_reached": false,
+    "endpoint": "after-census-request",
+    "files": 44,
+    "final_posts": false,
+    "first_error": "transport-exit",
+    "fit_allowed": false,
+    "guards_verified": false,
+    "kit": "67cc3b30270d7db4b69c0d9203ecca6ee32e0f30deedc02375c77d906480b505",
+    "listener_verified": false,
+    "manifest": "f437a57b2f3bad6c36175e9c3698c3aba3d13508cec8dcfee1678a6e7915cfff",
+    "one_tree": true,
+    "payload_sha256": null,
+    "performance": null,
+    "phase": "window",
+    "postflight_verified": true,
+    "preflight_verified": true,
+    "recv_order": [
+      2,
+      1,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "same_worker_two_samples": true,
+    "scoring": false,
+    "sink_bytes": 51380224,
+    "status": "interrupted"
+  },
+  "schema": "eth06-direct-interrupted-v1",
+  "stock_manifest_sha256": "9c31b163dea79a564782c5b5163a9ae2d7454229a63cd7c9b6b344234591f7ec",
+  "worker_comparison_started": false
+}

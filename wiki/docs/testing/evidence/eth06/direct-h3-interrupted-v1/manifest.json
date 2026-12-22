@@ -1,0 +1,52 @@
+{
+  "attachments": {
+    "results.json": "51d8c09e601df563135ef0600a79411c1266a4bafe22cf873df5ae0d7cb80282"
+  },
+  "authorizes_load": false,
+  "fit_allowed": false,
+  "private_manifests": {
+    "direct-01": {
+      "files": 19,
+      "sha256": "57ff741d02f5c7447a32eb0b9fcb41bcd9fcf3f4ed1adbe2b37b31673dcadd6e"
+    },
+    "direct-01-inventory-01": {
+      "files": 2,
+      "sha256": "5e354a37d739c14ceb35bfad12124ecb79ffb984ee0283630ed2fa3284461215"
+    },
+    "direct-01-release-01": {
+      "files": 3,
+      "sha256": "eaae443b6040a3c719bfe80237325659d94b1d876f88339170cd9b10c4605f86"
+    },
+    "direct-01-survey-01": {
+      "files": 2,
+      "sha256": "610c6d50fab9711bafc1c642e690e2566bde6c74e7fd07afff58b432669f1385"
+    },
+    "direct-02": {
+      "files": 44,
+      "sha256": "f437a57b2f3bad6c36175e9c3698c3aba3d13508cec8dcfee1678a6e7915cfff"
+    },
+    "direct-02-raw": {
+      "files": 38,
+      "sha256": "e92bddfb767a84cfc5e0a90c0722e834a0e96be9c10a22d8279326c3cf7ba5fa"
+    }
+  },
+  "reproduce": [
+    "Verificare SHA256SUMS.txt. Per il GET da 49 MiB sommare 7 × 80 byte alla dimensione utile. Sottrarre 7 × 122816 byte raccolti da direct. Il delta riguarda le copie per comporre i lotti.",
+    "Con accesso agli archivi privati verificare le impronte dei manifesti e dei singoli file. Confrontare le sette righe Marvell con stock, i prefissi di sessione e le ricevute di rientro. Il payload non è disponibile per ricalcolare il digest."
+  ],
+  "sources": {
+    "design": {
+      "commit": "6175c5ff72e1c44a08ea40b6743ceab7d5e2a340",
+      "path": "wiki/docs/testing/evidence/eth06/stock-h3-v1/worker-five.json",
+      "sha256": "2cea046093e59b0f15b6d7bd9383dc7f7468359996d06b4bdf2aa32dc274962f"
+    },
+    "stock": {
+      "commit": "6175c5ff72e1c44a08ea40b6743ceab7d5e2a340",
+      "path": "wiki/docs/testing/evidence/eth06/stock-h3-v1/results.json",
+      "sha256": "de5efff7587becb023a19c6aedec620a6a74afab30ee4d589d1104dc2b0e489f"
+    }
+  },
+  "timing_eligible": false,
+  "topic": "eth06",
+  "version": "direct-h3-interrupted-v1"
+}
