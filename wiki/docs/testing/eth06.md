@@ -1237,6 +1237,77 @@ Applicando anche il rapporto dei tick del guest minimale e tenendo conto dei cic
 
 [Mappa delle nascite](evidence/eth06/web-supervision-v1/cycles.json) · [Confronto ARM926](evidence/eth06/web-supervision-v1/guest.json) · [Frequenze e recupero](evidence/eth06/web-supervision-v1/recovery.json) · [Sensibilità CPU](evidence/eth06/web-supervision-v1/sensitivity.json) · [Fonti e riproduzione](evidence/eth06/web-supervision-v1/manifest.json) · [Impronte](evidence/eth06/web-supervision-v1/SHA256SUMS.txt)
 
+### SYS-01 · Supervisione web, discovery e protezione storage
+
+**Proposta per il turno già previsto.** Tenere separati i supervisori e condividere le funzioni C. Per il web provare la variante a eventi con riconciliazione integrale ogni due secondi più il lavoro del ciclo. Per discovery isolare il controllo del listener SMB. Tenere il prototipo di discovery e il classificatore generale fuori dalle tre immagini per attribuire gli effetti. Il confronto F1111 sulla base b9 conserva la precedenza, le previsioni e i criteri originari.
+
+#### Cosa fanno le 399 esecuzioni di readlink?
+
+Nelle 12 registrazioni ARM926 esaminate il primo dei 19 aggiornamenti di discovery termina prima dell'apertura della finestra. **Dentro i 300 s ci sono 18 aggiornamenti e 378 esecuzioni di readlink.** La sequenza ricostruita identifica ogni nascita e il suo genitore. Il ciclo shell confronta i collegamenti in procfs dei descrittori del processo gestito con l'inode del socket IPv4 in ascolto sulla porta 445. Nella fixture con 21 descrittori trova il socket alla fine dell'ordine del glob. Il numero dipende dalla disposizione dei descrittori. Non sono 21 richieste di rete.
+
+Un secondo censimento, su otto avvii storici, separa 1.242 task del ramo generale in 18 giri da 69. Sono 7 di orchestrazione, 7 di controllo Samba, 7 per S55 e 48 per discovery compreso il lanciatore. Le esecuzioni di programmi sono 1.026, un conteggio diverso dalle nascite. La percentuale di tempo attribuita a un ramo del guest non è la sua quota fisica sul NAS.
+
+| Dato in comune | Perché i controlli restano distinti |
+| --- | --- |
+| Interfaccia, IPv4, portante | Il web verifica identità LAN, prefisso e bind. Discovery decide quali servizi annunciare. Un cambio di rete invalida la decisione di entrambi. |
+| Identità TLS e HTTPS | Il web controlla i file e l'impronta. Discovery verifica la disponibilità pubblicabile. Un listener locale non prova una richiesta HTTPS riuscita. |
+| PID, eseguibile, lock | Il supervisore generale distingue arresto intenzionale, gestione e recupero. Discovery verifica che il proprietario del listener sia il server gestito. |
+| Descrittori | Il lettore web verifica indirizzo, porta e UID in ascolto. Per SMB serve anche il legame fra inode e FD del processo ammesso. RTNL da solo non copre la chiusura del listener. |
+
+Il prototipo SMB riusa il principio del guardiano ETH-06 di controllare l'identità ai bordi e collegare il socket al processo. Apre la directory del PID, verifica dispositivo e inode di una delle tre build ammesse di smbd, cerca il LISTEN sull'indirizzo esatto e confronta i FD con readlinkat. Ricontrolla eseguibile e PID gestito. Il risultato è un'osservazione locale, soggetta alla chiusura del socket dopo l'ultima lettura. Nessuna autorizzazione a riutilizzarlo indefinitamente. In 26 casi host e ARM il lettore coincide 24 volte con la shell e rifiuta in più un PID multiplo e una riga TCP troncata. Nove scenari esercitano pubblicazione, ritiro e ripresa con sostituti dei demoni. Le funzioni di annuncio e di recupero restano alla shell.
+
+Sul solo predicato si passa da 22 figli a uno. In QEMU di sistema con socket reali su rete interna e servizi simulati, l'ordine originale, C, C, originale dà 368, 200, 200, 368 nascite per otto invocazioni dirette dello script. **Da 46 a 25 per aggiornamento**, con 442 tick complessivi contro 886. Qui mancano i costi esterni del giro supervisionato da 48 task. A 18 aggiornamenti invariati si risparmierebbero 378 task, portando discovery da 864 a 486 e il ramo generale da 1.242 a 864. Il periodo comprende anche il lavoro prima della pausa. Il conteggio futuro dei giri può cambiare.
+
+Il classificatore generale ha risolto quattro dei 18 stati sintetici come sicuri per evitare lavoro, rimandando gli altri al percorso ordinario. Per 0, 18 o 36 esiti utilizzabili fra i due servizi il modello sottrae rispettivamente 0, 72 o 144 task ulteriori. I casi incerti restano alla supervisione originale. Questi scenari sono esterni ai risultati delle immagini.
+
+#### Supervisori indipendenti o distributore?
+
+Il modulo condiviso watch-fds.h gestisce epoll, timerfd e l'eventuale pidfd. Ogni supervisore possiede i propri descrittori e mantiene la propria politica di recupero. Nel confronto ARM926 tre destinatari confermano ciascuno dei 64 eventi. L'invio diretto usa in media 9,118 ms CPU dei figli per prova. Con un quarto processo di inoltro si sale a 14,978 ms. La durata media della distribuzione passa da 12,14 a 16,69 ms e i cambi volontari da 188,5 a 255,5. Il massimo RSS individuale arriva a 228 KiB in entrambe le configurazioni. Il costo CPU include avvio e uscita dei figli ed esclude il generatore. La prova usa eventfd, senza le sottoscrizioni multicast o le verifiche di un servizio completo. Non emerge un motivo per aggiungere un processo centrale e una dipendenza comune.
+
+#### Web ordinario su ARM926
+
+Il kernel H3 associato al boot b9 è stato verificato offline mediante configurazione, note ELF, System.map e tabella delle chiamate ARM. Supporta inotify, NETLINK_ROUTE, epoll, timerfd e pidfd_open. La mancanza di NETLINK_DIAG non disabilita RTNL. HZ è 100, senza timer ad alta risoluzione. La disponibilità delle primitive sul kernel e i tempi del guest sono evidenze distinte.
+
+| Percorso | Task figli ricorrenti per giro | Tick per giro su due blocchi da otto |
+| --- | ---: | ---: |
+| Shell originale | 36 | 45,3125 |
+| Shell e lettore parziale | 24 | 34,7500 |
+| C periodico | 0 | 1,3750 |
+| C a eventi | 0 | 1,3750 |
+
+Le due versioni C avviano un figlio persistente. Le prove brevi ne includono l'avvio nel costo. Sugli eseguibili già caldi per 64,02 s abbiamo osservato 9 e 10 tick CPU rispettivamente, zero nascite, 32 cambi volontari e nessuno involontario, 4.492 KiB RSS in entrambi i casi e 3 contro 8 FD. I cambi di contesto sono un indicatore indiretto dei risvegli. RSS comprende pagine condivise e non misura gli oggetti kernel. **Il vantaggio osservato degli eventi è la reazione ai cambiamenti.** Nessun vantaggio CPU misurabile rispetto al C periodico.
+
+| Evento, iniezione a fase fissa | Periodico, ms | Eventi, ms |
+| --- | ---: | ---: |
+| Stop o ingresso in trial | 1.060 | 10 |
+| Sostituzione tramite rename | 1.060 | 30 |
+| Uscita del processo | 1.060 | 10 |
+| Perdita del solo listener | 1.060 | 1.060 |
+| Rimozione indirizzo | 1.060 | 20 |
+| Disattivazione interfaccia virtuale | 1.070 | 30 |
+| Raffica di scritture e stop | 1.040 | 1.990 |
+
+Tempi dall'iniezione al ritorno al padre con risoluzione di 10 ms. Non misurano il PHY o il completamento del recupero. La variante a eventi sorveglia file e directory genitrici, filtra interfaccia e IPv4 e controlla i cambiamenti pertinenti senza rinviare la scadenza piena. Quando la notifica è persa, troncata o eccessiva esegue un controllo completo e ripiega sul ciclo periodico. Il caso della raffica mostra perché va conservata la riconciliazione. Senza pidfd resta il controllo periodico del processo.
+
+Entrambe le versioni ricontrollano processo, stato di stop, LAN, identità, digest del certificato e listener a ogni scadenza. La verifica della validità X.509 resta nella procedura TLS di avvio. Il watcher non promette il rinnovo alla scadenza durante la stessa esecuzione. La shell mantiene avvio, configurazione, certificati importati, trial e recupero. Il codice 75 le restituisce la decisione per una verifica completa. Il codice 3 richiede la raccolta del figlio. Uscita e maschera dei segnali sono state esercitate anche in BusyBox. Una prova applicativa HTTPS rimane necessaria per attestare la disponibilità completa.
+
+#### Previsioni congelate prima del turno
+
+[Protocollo, aggiornamento e ritorno delle immagini](https://github.com/LoreXaI/Revival-OS/blob/6744ea310ae7aff748f9c558eea9781bc00854d0/wiki/docs/testing/storage-gate.md). Lo scenario di riferimento usa la finestra storica con mount NFS inattivo, il 50% di trasferibilità delle quote web e storage misurate nel guest, tutti i cicli web eleggibili, nessun risveglio aggiuntivo e 0,1 stat/s di costo accessorio.
+
+| Profilo | CPU di un core | Task/s | Estremi CPU a riposo nella griglia |
+| --- | ---: | ---: | ---: |
+| P0, b9 | 21,09% | 34,95 | 21,09–21,09% |
+| P1, transazione | 21,30% | 35,05 | 21,09–21,58% |
+| P2, web a eventi | 16,07% | 17,88 | 11,06–21,09% |
+| P3, entrambi | 16,27% | 17,98 | 11,06–21,58% |
+
+La griglia di 243 combinazioni varia l'eleggibilità del ciclo ordinario fra 0, metà e tutti, la trasferibilità web fra un quarto, metà e tutta, quella storage fra 0, metà e tutta. Aggiunge 0, 0,1 o 1 stat/s a 1 ms ipotetico ciascuno e 0, 1 o 16 risvegli aggiuntivi per periodo, addebitati come controlli completi. Il rapporto dei tick modifica la durata del lavoro prima della pausa di due secondi. Il rapporto CPU del valutatore è 1,2273. Gli estremi descrivono le ipotesi e non sono intervalli di confidenza. L'interazione prevista è zero per costruzione.
+
+B confronterà blocchi da 300 s con standby naturale e identico stato NFS rispetto a una P0 contemporanea. Per il web controllare P2 meno P0 e P3 meno P1, per lo storage P1 meno P0 e P3 meno P2. Calcolare anche la differenza fra i contrasti web. Registrare errori e inversioni prima di ricalibrare. Il criterio web richiede una riduzione effettiva di CPU con protezioni equivalenti. Lo storage ha priorità di correttezza con costo esplicito. Conservare tutti i veti, la regolarità dei controlli, freschezza SMART, standby, contesa, salute HTTPS e convivenza Samba, verificando il rientro. Nessuna promozione da questa simulazione.
+
+[Ingressi e misure ARM926](evidence/eth06/web-storage-v1/inputs.json) · [Griglia e previsioni](evidence/eth06/web-storage-v1/forecast.json) · [Discovery](evidence/eth06/web-storage-v1/discovery.json) · [Supervisione e distribuzione](evidence/eth06/web-storage-v1/general.json) · [Regressioni](evidence/eth06/web-storage-v1/tests.json) · [Fonti e riproduzione](evidence/eth06/web-storage-v1/manifest.json) · [Impronte](evidence/eth06/web-storage-v1/SHA256SUMS.txt)
+
 ### Quiete dei servizi r5 in QEMU
 
 **Il controllo termico crea processi anche a ventola stabile.** A parità di comando PIC abbiamo osservato sia 15 sia 31 creazioni per ciclo. La differenza segue il riesame della cache dischi. La maggiore differenza fra gli scenari completi riguarda invece il ciclo di controllo dei due server della dashboard. Sul NAS conosciamo gli estremi della quiete, ma mancano il genitore di ciascun task e la modalità del lanciatore web.
@@ -1289,7 +1360,7 @@ Nei 59 cicli, 3 hanno generato 15 task e 56 ne hanno generati 31. Il percorso br
 
 1. **Tenere fisso il lanciatore web autonomo** individuato nella [ricognizione del profilo](#passaggio-a-sys-01). A parità di due listener, il controllo semplice isolato ha generato 294 task contro 4.382 con il [ciclo autonomo](https://github.com/LoreXaI/Revival-OS/blob/cf205050549800bd6593fad9b82eab1fc34fc8c7/buildroot/package/revival-lan-observer/revival-observer-auto#L129-L163). Con gli altri servizi attivi il gruppo web passa da 293 a 3.985, di cui 2.099 nel ramo TLS. Prima di proporre modifiche confrontare lettura unica dello stato di rete e parsing corrente con cambio di indirizzo, certificato, revoca e rinnovo. Conservare rivalidazione, cadenza e chiusura in caso di errore.
 2. **Provare letture interne alla shell su copie della termica.** Iniziare dai quattro cat del RAID sano. Confrontare valori, codici e protezione con attributi mancanti, parziali, riordinati e dischi sostituiti. Mantenere controlli di identità, pulsante, timeout, isteresi e campionamento separato da SMART. Non ridurre la frequenza.
-3. **Isolare discovery e calendario.** Nel primo avvio 19 invocazioni di discovery includono 399 readlink. Verificare un percorso con meno processi conservando controllo di proprietario, eseguibile, socket e identità prima e dopo. Tenere separati i lavori cron e i due motivi di lettura della salute. Il costo di un demone residente richiede ancora una prova.
+3. **Isolare discovery e calendario.** La verifica successiva di discovery è nel confronto SYS-01 sopra. Nel primo avvio 19 invocazioni di discovery includono 399 readlink. Verificare un percorso con meno processi conservando controllo di proprietario, eseguibile, socket e identità prima e dopo. Tenere separati i lavori cron e i due motivi di lettura della salute. Il costo di un demone residente richiede ancora una prova.
 4. **Tornare al confronto fra guardiani** solo con protezioni equivalenti, stesso profilo di servizi e dischi, fase registrata e ordine invertito. Separare quiete e GET S1. Restano aperte la causalità per la coppia 05, la dispersione delle repliche e la decisione su direct e socket. Previsioni congelate e lotti originari restano intatti.
 
 #### Fedeltà e riproduzione

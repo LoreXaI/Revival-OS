@@ -1,0 +1,341 @@
+{
+  "attachments": {
+    "discovery.json": "9d313269a6f1fd7f25d7076a4691784aadf91ab08f74b5eeafe932ed4105873f",
+    "forecast.json": "8d5b4c380265090ce2c036bc6b8bbeddbc2ef4d8cf7700ec8be7ff845da410a8",
+    "general.json": "aa4357074f024b96630b9d140c61b2219156a9292a52c84bca89eca2eabf2fa4",
+    "inputs.json": "ff563e9fdb062387bee0029a26ef508d811ef22ee0144ba2ea6376626e614c01",
+    "tests.json": "71501357c1e69b48ccbb532d2910a64cb8195ebf178b560faff0f442aa13bf63"
+  },
+  "conditions": "QEMU ARM926 senza uplink, BusyBox, rete virtuale interna. Riposo H3 storico con NFS montato e inattivo. Nessuna osservazione fisica delle varianti.",
+  "limits": "Scenari di sensibilità senza probabilità o fit. Fanout sintetico. Listener della fixture su socket reali con sostituti dei servizi. Il censimento usa tracce di laboratorio private.",
+  "reproduce": [
+    "sha256sum -c SHA256SUMS.txt",
+    "Eseguire profiles.py inputs.json e confrontare il JSON con forecast.json. Eseguire unittest su test_profiles.py.",
+    "Usare tools/web-watch/README.md dal commit indicato per QEMU e regressioni. Il costo del guest dipende dal modello di clock."
+  ],
+  "sources": {
+    "arm": [
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "apps/amule/revival-amule",
+        "sha256": "f27832764fb214bfcdd9bc08513041278fe08ed1274993e29c58ba36d249c4c8"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "apps/media/revival-media",
+        "sha256": "97ab5c691ed846ac55c375c8eb6b0a1238cbb1a70f23a8a2261a50f0e7dcdf22"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "apps/rtorrent/web/revival-torrents.cpp",
+        "sha256": "5270da36ceafabda5fadc990afdb42147d02e376eed0e584b5cec828526de778"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "buildroot/full-system/revival-rtorrent",
+        "sha256": "5ae1c34cfa7bc3104296ffe46b1d81abb7d9a48c253e4378e0a4fc5780f07d57"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "buildroot/full-system/revival-supervise",
+        "sha256": "313dfe956fca8536f8ebf1ee65e8ee9730d61bdf25a43e0c443898bc3979d2d9"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "buildroot/full-system/storage-layout/storage-raid-boot",
+        "sha256": "2935aff8c3c8801582a48aab73876e25519714a1be39e69df6c108af7517e242"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "buildroot/full-system/storage-layout/test-raid-boot.py",
+        "sha256": "3dfb9fd4937c9ab8fb8280c385d5f607edec1f5b12d2aa25f393ddcdd0bfe7e3"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "buildroot/full-system/storage-maintenance/revival-storage-maintenance",
+        "sha256": "b4071c878f4371f4664af9a97d1a3ff183aa0ab9ac6001dd25a53766ca440b44"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "buildroot/full-system/storage-maintenance/test-scheduler.py",
+        "sha256": "c22fa461be80dd4326d2d1d46c07d1570472a0d4f3cb547e0c1b308fb25c1107"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "buildroot/full-system/storage-protection/admission.h",
+        "sha256": "0296f3a256bd2a5c8d21b02dfc9cdf762d9c0a2b543ac47cd47d444c350e99f0"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "buildroot/full-system/storage-protection/qualification/README.md",
+        "sha256": "f316db3394318238160e3e4ee0035dac88648b66adc07ca220d900d91f65273d"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "buildroot/full-system/storage-protection/qualification/boot.py",
+        "sha256": "ebf24f7aa3c659a92b1c99800ece1f7aa3a5d55963b0d7e28855f860384b97ad"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "buildroot/full-system/storage-protection/qualification/guest.sh",
+        "sha256": "4bd1884f18b2fd77814a6b36f7990f42f937c52d8088ffc2aabbbab42be897c4"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "buildroot/full-system/storage-protection/qualification/replay.sh",
+        "sha256": "9643120877415a345522e47c7e0c0f152b7707da5c42a8517de3712412750e81"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "buildroot/full-system/storage-protection/qualification/strategies.py",
+        "sha256": "856f5efc97b2dfa1c5adb1eeca588c92c22e633e6df336c605b32cd54ade34f2"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "buildroot/full-system/storage-protection/storage-protection-actions",
+        "sha256": "fd04e32f62dc28a7e853475f8a20f4d8baad24ca9b797af676246a9077d13efc"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "buildroot/full-system/storage-protection/storage-protection.c",
+        "sha256": "591655d709559334395d65f1656a8482f12dd44d71de109e70c36ca519d892cf"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "buildroot/full-system/storage-protection/storage-protection.sh",
+        "sha256": "acdb211f65a36b410a2f2555e8574278dce95289273e2d1c18284ae42796aa91"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "buildroot/full-system/storage-protection/test-admission.py",
+        "sha256": "e4e63cd04a0e4c87ee306c7b59db379c49af4f41450ec156260726936d1e1abd"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "buildroot/full-system/storage-protection/test-client-dispatch.py",
+        "sha256": "8d25b94edbfc46db32c7e8cf0027d8fe4fed3cac25ac8cfcaac5d584376e22d9"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "buildroot/full-system/storage-protection/test-gate-proof.py",
+        "sha256": "4421262254dbe048e413e834747bdee969550315ae18ae67180867ec65cc8966"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "buildroot/full-system/storage-protection/test-gate-transaction.py",
+        "sha256": "d5e0d6df2a4e7e4b9c6523fb7bc2f5747fb42b829d766d53689ecc8a345e6cda"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "buildroot/full-system/storage-protection/test-generation-sampler.py",
+        "sha256": "3946bafac4f04029caf2b82ca64ce131d5f0c10ffa8b442d2d7517905a1a2786"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "buildroot/full-system/storage-protection/test-shell-revalidation.py",
+        "sha256": "530bbfb5a85cf1385ca279250dc8cfcf11b287dba04fc4ce6e1a32fb85a4b3fb"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "buildroot/full-system/storage-protection/test-storage-protection-actions.py",
+        "sha256": "f0c4c5aa825c891ef986f3180ea2f2c8c0200b7b940ed1dca9632c7447c2396c"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "buildroot/full-system/test-service-supervision.py",
+        "sha256": "57233e68a126ddcd4ef1830236206f43d239b10037dafd8498e09ebd2cf6fd0d"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "buildroot/full-system/workload/launch-audit.py",
+        "sha256": "12a082b16e713785c418d45c03779d000d0c1ac2c3660109937f2cb153dedf31"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "buildroot/package/revival-lan-observer/amule-gateway.c",
+        "sha256": "88ef2eb96c056354dc0375ea5e079b6be85120be09ace708b1aa56ed5c11338a"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "buildroot/package/revival-lan-observer/install-admin.sh",
+        "sha256": "9b98bec5b6e5e29de43fe6a7037e8c03e8a4d2fbbb3ef9589aa1909c272a0958"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "buildroot/package/revival-lan-observer/revival-observer-auto",
+        "sha256": "f44aaf112947378c2c7ed0a77dd727b9b41d6fff76710a347ed438a31777db17"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "buildroot/package/revival-lan-observer/test-web-watch-events.c",
+        "sha256": "f1106f4a7007604f3d9cf55593fff2d7faa9168f3f17b01c8be3e89134bc4911"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "buildroot/package/revival-lan-observer/test-web-watch-shell.py",
+        "sha256": "703d826871dba7d26f26139b49689921f923279dc5a12a66c25dd9618edc3698"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "buildroot/package/revival-lan-observer/test-web-watch.py",
+        "sha256": "cdb068b73b8aa8b81f2e0cda465e1746868a2b598b0e84677a67743a69dc72cf"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "buildroot/package/revival-lan-observer/watch-fds.h",
+        "sha256": "edb7ae6e0504f2266f2b316d95823f82f79f31aea0d799dbcc817d56f0e2c03e"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "buildroot/package/revival-lan-observer/web-watch-events.h",
+        "sha256": "92ce812ce8a15e01c4e45ab854256bc15c8216fc6df55fcb59aeab2f7b5e3e0b"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "buildroot/package/revival-lan-observer/web-watch.c",
+        "sha256": "38dc2a238fdd8a0f66f33a97a9dd94cdaf5180d51253ee311ab332d2a9db6f7f"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "tools/sys01-profiles/README.md",
+        "sha256": "d9497c5bafe60af715fe468a1624c343e7b9776a7afc5dbd5710e107242656a3"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "tools/sys01-profiles/build.sh",
+        "sha256": "53f00d574040e2be4b017d16a606b92ee678ded4134ce26d1683a1eec7268442"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "tools/sys01-profiles/compose.py",
+        "sha256": "1f806f9151dfeefb4ee4c7b042fe5d134e5c90a3665e319e749c0d64b6abe997"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "tools/web-watch/README.md",
+        "sha256": "1c460f5724d4ff8f12867211ce6c4ee6581c00982291f015da602ee4735eed3c"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "tools/web-watch/discovery/build.sh",
+        "sha256": "aab0e0686963868142b090c7659a8e2b03b348e19353168f7d2ffc0917901695"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "tools/web-watch/discovery/census.py",
+        "sha256": "3aaa8c5f36f3b6c526a23cf4a8078756a9de2e1e98e104a725168cc3ca20be10"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "tools/web-watch/discovery/check.sh",
+        "sha256": "f61566cddc912e28479ff57523fd08c303b38cd69d6d89cb91e0063106a1e730"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "tools/web-watch/discovery/discovery-smb-listening.c",
+        "sha256": "56298fad970cf59262a8f5af89ebe3dd46504f1b7561b9bd7fc0fdd5ea34a4de"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "tools/web-watch/discovery/guest.py",
+        "sha256": "f5e811e2ec0bde83c828a96d781574d84d56e24b250498964efc00c4494f9de7"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "tools/web-watch/discovery/helper.patch",
+        "sha256": "0ca619899a9fc1e79d54585b67a63075430c530c591e63c8ffa44d70db92f051"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "tools/web-watch/discovery/lifecycle.py",
+        "sha256": "427a5ba2234777be29dbfd0887af78ab41183687ad33fd1c64b03692a357a4b4"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "tools/web-watch/discovery/listener.c",
+        "sha256": "e2e01b14404b16c5ba983b81d9fdc51ce42399ddb32ef740f47ec7fcc52d3b7d"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "tools/web-watch/discovery/measure.py",
+        "sha256": "1b22395ac0c03d5c31914263ab8d53d1c4c49e40e361828b7273c531f9c304de"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "tools/web-watch/discovery/qualify.py",
+        "sha256": "e70a0edad6d6ce480f96cc63f11ffd74243e3cba5a496329f3ce6e1a54393dd4"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "tools/web-watch/general/census.py",
+        "sha256": "95abc938cafc3b39a21f17be998c81359ba20cf6a0cb839a8c16fd3156a04944"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "tools/web-watch/general/check.py",
+        "sha256": "7e144243e5227b2922f3ecb8d39a0fc8f7c14d4308c2d374768e459b48dad734"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "tools/web-watch/general/classify.c",
+        "sha256": "3448cf2ef062cd17421d790f58b73c1bd1d0b5b60f194e16a481cb6ce1e260c2"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "tools/web-watch/general/fanout.c",
+        "sha256": "1c924040fbf1970f86ca8565c4290f88a834beb506ee15c117c937d0d9019b7c"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "tools/web-watch/general/guest.py",
+        "sha256": "45caaa0f105f2b35f64ea2dbda4ddf816d63a4e49346cb3136521c2f97774895"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "tools/web-watch/meter.c",
+        "sha256": "967ffb429476a0e065c74f0635caaa9ceebf1de65ec40dcfcf4ba88dabb0e7f9"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "tools/web-watch/replay.sh",
+        "sha256": "9eb5fa5259692413098a085393dac840c59e58be1e8bae93e4a2cf562d5b7570"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "tools/web-watch/run.py",
+        "sha256": "1fbed325899147e6bcb4e11c597100f840b468d2e2f098121901cf511d0d3dfa"
+      },
+      {
+        "commit": "5f3535a88a0b72692714afe946534b20241d769c",
+        "path": "tools/web-watch/suite.sh",
+        "sha256": "c5276dea939d5c07d77c7e9311b368dbb9cecfe701c79b4c4e86dc8ec5d12aa5"
+      }
+    ],
+    "model": [
+      {
+        "commit": "57a956973f82f736bfa3dce8f494038b878e0e94",
+        "path": "tools/kirkwood-sim/qk01/eth06/observer/idle/web_census/profiles.py",
+        "sha256": "c97ce9764e631e9ab6e48ec0b16e53944be971792a4e7e9f163dbb2d53a292b4"
+      },
+      {
+        "commit": "57a956973f82f736bfa3dce8f494038b878e0e94",
+        "path": "tools/kirkwood-sim/qk01/eth06/observer/idle/web_census/test_profiles.py",
+        "sha256": "db4a8fca6e182810562b5c8d3aea8d8c281fc289cd8b2804cf35a95a60719fec"
+      },
+      {
+        "commit": "57a956973f82f736bfa3dce8f494038b878e0e94",
+        "path": "wiki/docs/testing/evidence/eth06/idle-h3-v1/measurement.json",
+        "sha256": "78d549728a21a9c0c84030a6e1e5e481652bff13cb8bd37faa69c2ace6e75073"
+      },
+      {
+        "commit": "57a956973f82f736bfa3dce8f494038b878e0e94",
+        "path": "wiki/docs/testing/evidence/eth06/idle-census-v1/simulation.json",
+        "sha256": "aa7d927e67b4a018953e860aa5bb411a755b28e39f6c71c2f054a0acf41d85c8"
+      }
+    ]
+  },
+  "topic": "eth06",
+  "transformation": "Otto cicli per blocco, due blocchi per configurazione. Tempi caldi distinti. Griglia deterministica di 243 combinazioni con min, mediana e max per profilo.",
+  "units": "CPU guest in tick da 10 ms, reazione in ms, RSS in KiB. Fanout in ns e microsecondi secondo fields. Simulazione in percento del core e task/s.",
+  "version": "web-storage-v1"
+}

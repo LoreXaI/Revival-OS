@@ -1,0 +1,203 @@
+{
+  "images": [
+    "8ab7e83fe73b3970a6178c28971f31ab1dc89bbc52f3ee4f3bcc6c33f1b3de03",
+    "8ab7e83fe73b3970a6178c28971f31ab1dc89bbc52f3ee4f3bcc6c33f1b3de03"
+  ],
+  "report_sha256": "e8eb5642a2afc0819e5094afb6565537cddf3eb71c86dfe3eb907029ae50b0ba",
+  "shell": {
+    "calls": {
+      "absent": [
+        "lease",
+        "observer-cycle",
+        "ready",
+        "running",
+        "sleep2"
+      ],
+      "bootstrap": [
+        "lease",
+        "observer-cycle",
+        "ready",
+        "running",
+        "watch",
+        "sleep2"
+      ],
+      "changed": [
+        "lease",
+        "observer-cycle",
+        "ready",
+        "running",
+        "watch",
+        "lease",
+        "observer-cycle"
+      ],
+      "crash": [
+        "lease",
+        "observer-cycle",
+        "ready",
+        "running",
+        "watch",
+        "sleep2"
+      ],
+      "gone": [
+        "lease",
+        "observer-cycle",
+        "ready",
+        "running",
+        "watch"
+      ],
+      "imported": [
+        "lease",
+        "observer-cycle",
+        "ready",
+        "running",
+        "sleep2"
+      ],
+      "pending": [
+        "lease",
+        "observer-cycle",
+        "ready",
+        "running",
+        "sleep2"
+      ],
+      "rejected": [
+        "lease",
+        "observer-cycle",
+        "ready",
+        "running",
+        "sleep2"
+      ],
+      "retry": [
+        "lease",
+        "observer-cycle",
+        "ready",
+        "running",
+        "watch",
+        "lease",
+        "observer-cycle",
+        "watch"
+      ],
+      "retry75": [
+        "lease",
+        "observer-cycle",
+        "ready",
+        "running",
+        "watch",
+        "lease",
+        "observer-cycle",
+        "settings",
+        "effective",
+        "watch"
+      ],
+      "stable": [
+        "lease",
+        "observer-cycle",
+        "ready",
+        "running",
+        "watch"
+      ],
+      "term": [
+        "lease",
+        "observer-cycle",
+        "ready",
+        "running",
+        "watch",
+        "reaped"
+      ],
+      "tls-trial": [
+        "lease",
+        "observer-cycle",
+        "ready",
+        "running",
+        "sleep2"
+      ],
+      "trial": [
+        "lease",
+        "observer-cycle",
+        "ready",
+        "running",
+        "sleep2"
+      ]
+    },
+    "total": 14
+  },
+  "watch": {
+    "checks": {
+      "address": 0,
+      "bad-base-mode": 75,
+      "bad-digest": 75,
+      "bad-lease-mode": 75,
+      "bad-port-mode": 75,
+      "base": 0,
+      "bind-other": 75,
+      "changed-label": 75,
+      "changed-network": 75,
+      "changed-port": 75,
+      "changed-uid": 75,
+      "clock": 75,
+      "default": 0,
+      "eth1": 0,
+      "extra-lf": 75,
+      "gone": 3,
+      "gone-at-stop": 3,
+      "hardlink": 75,
+      "imported": 75,
+      "imported-native": 75,
+      "leading-zero": 75,
+      "lease": 75,
+      "listener-missing": 75,
+      "listener-trial": 75,
+      "ll": 0,
+      "ll-reserved": 75,
+      "ll-wrong": 75,
+      "lost-carrier": 75,
+      "missing-lf": 75,
+      "native": 0,
+      "non-private": 75,
+      "not-child": 3,
+      "nul": 75,
+      "other-address": 75,
+      "other-state": 75,
+      "oversize": 75,
+      "pid-reused": 3,
+      "port-replaced": 75,
+      "prefix-changed": 75,
+      "prefix-gap": 75,
+      "prefix-short": 75,
+      "reissued": 75,
+      "stale-alias": 75,
+      "static": 0,
+      "stop": 0,
+      "symlink": 75,
+      "tls-candidate.pem": 75,
+      "tls-trial": 75,
+      "trailing": 75,
+      "trial-created": 75,
+      "unknown-pid": 74,
+      "unknown-protocol": 75,
+      "unmanaged": 75,
+      "wrong-argc": 75
+    },
+    "events": {
+      "deadline": "pass",
+      "imported": {
+        "expired": {
+          "usable": 2,
+          "watch": 75
+        },
+        "future": {
+          "usable": 2,
+          "watch": 75
+        },
+        "valid": {
+          "usable": 0,
+          "watch": 75
+        }
+      },
+      "malformed": "pass",
+      "notifications": "pass",
+      "overflow": "pass",
+      "route_buffers": "pass"
+    },
+    "total": 54
+  }
+}

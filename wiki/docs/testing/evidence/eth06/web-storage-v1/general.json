@@ -1,0 +1,203 @@
+{
+  "census": {
+    "boot_ids": [
+      "both-a",
+      "both-b",
+      "fan-a",
+      "fan-b",
+      "ref-a",
+      "ref-b",
+      "web-a",
+      "web-b"
+    ],
+    "fit_allowed": false,
+    "per_boot": {
+      "discovery": {
+        "exec": 720,
+        "images": {
+          "awk": 90,
+          "cat": 36,
+          "flock": 18,
+          "grep": 54,
+          "hostname": 18,
+          "id": 36,
+          "ip": 18,
+          "ls": 18,
+          "mkdir": 18,
+          "readlink": 378,
+          "revival-discovery": 18,
+          "timeout": 18
+        },
+        "launches": 18,
+        "tasks": 864,
+        "wait_status": {
+          "0": 18
+        }
+      },
+      "observer": {
+        "exec": 108,
+        "images": {
+          "S55revival-observer": 18,
+          "flock": 36,
+          "id": 18,
+          "mkdir": 18,
+          "timeout": 18
+        },
+        "launches": 18,
+        "tasks": 126,
+        "wait_status": {
+          "768": 18
+        }
+      },
+      "skeleton": {
+        "exec": 90,
+        "images": {
+          "cmp": 18,
+          "flock": 18,
+          "mktemp": 18,
+          "rm": 18,
+          "sleep": 18
+        },
+        "tasks": 126
+      },
+      "smb": {
+        "exec": 108,
+        "images": {
+          "flock": 18,
+          "id": 18,
+          "mkdir": 18,
+          "readlink": 18,
+          "revival-smb-read-write": 18,
+          "timeout": 18
+        },
+        "launches": 18,
+        "tasks": 126,
+        "wait_status": {
+          "768": 18
+        }
+      }
+    },
+    "profile": "SYS-01 probe2 300s",
+    "traces_sha256": "b6e60de090c7315e02005afcbc54c96a9833bcedf473de80cc082744b4ff3f9b"
+  },
+  "classification": {
+    "busy": {
+      "c": 3,
+      "oracle_prefix": 3
+    },
+    "cesa": {
+      "c": 3,
+      "oracle_prefix": 3
+    },
+    "disarmed": {
+      "c": 75,
+      "oracle_prefix": 3
+    },
+    "gone": {
+      "c": 75,
+      "oracle_prefix": 75
+    },
+    "init": {
+      "c": 75,
+      "oracle_prefix": 75
+    },
+    "manager-busy": {
+      "c": 75
+    },
+    "mode": {
+      "c": 75,
+      "oracle_prefix": 3
+    },
+    "perms": {
+      "c": 75,
+      "oracle_prefix": 3
+    },
+    "s1": {
+      "c": 3,
+      "oracle_prefix": 3
+    },
+    "smb-busy": {
+      "c": 75,
+      "oracle_prefix": 1
+    },
+    "stock": {
+      "c": 3,
+      "oracle_prefix": 3
+    },
+    "suffix": {
+      "c": 75,
+      "oracle_prefix": 75
+    },
+    "symlink": {
+      "c": 75,
+      "oracle_prefix": 3
+    },
+    "two": {
+      "c": 75,
+      "oracle_prefix": 3
+    },
+    "worker-absent": {
+      "c": 75
+    },
+    "worker-free": {
+      "c": 75,
+      "oracle_prefix": 75
+    },
+    "wrong": {
+      "c": 75,
+      "oracle_prefix": 75
+    },
+    "zero": {
+      "c": 75,
+      "oracle_prefix": 75
+    }
+  },
+  "fanout": {
+    "arm": "e88464fe097aef5a44ac29c27ae2225e249c125c57e945365eae479f91dcaf98",
+    "console": "5391ec51c6909a04a0693bc887331d6b1deea1eb2ae99bbe9f3f238ef9ab0490",
+    "fields": [
+      "hub",
+      "rounds",
+      "worker_cpu_us",
+      "elapsed_ns",
+      "voluntary",
+      "maxrss_KiB"
+    ],
+    "fit_allowed": false,
+    "rows": [
+      [
+        0,
+        64,
+        9184,
+        12132000,
+        192,
+        224
+      ],
+      [
+        1,
+        64,
+        15051,
+        16727000,
+        256,
+        228
+      ],
+      [
+        1,
+        64,
+        14905,
+        16644000,
+        255,
+        228
+      ],
+      [
+        0,
+        64,
+        9052,
+        12155000,
+        185,
+        228
+      ]
+    ],
+    "source": "1c924040fbf1970f86ca8565c4290f88a834beb506ee15c117c937d0d9019b7c"
+  }
+}
