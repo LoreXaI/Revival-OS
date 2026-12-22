@@ -1,0 +1,2876 @@
+{
+  "arm_ms": 4000,
+  "auto_startup": {
+    "identity_retry_ms": 5000,
+    "missing_state_or_bind_ms": 2000,
+    "retry_sleep_ms": 2000,
+    "samples": 11,
+    "sleep_ms": 2000
+  },
+  "auto_variants": [
+    {
+      "broker_exit_ms": null,
+      "child_exit_first_outer_attempt_ms": {
+        "max": 4000,
+        "median": 3005.0,
+        "min": 2010,
+        "n": 200,
+        "p95": 3900
+      },
+      "if_event_delivered": null,
+      "no_event_or_lost": {
+        "child_stop": {
+          "latency_ms": {
+            "max": 2000,
+            "median": 1005.0,
+            "min": 10,
+            "n": 200,
+            "p95": 1900
+          },
+          "period_ms": 2000,
+          "samples_per_300s": [
+            150,
+            150
+          ],
+          "stop_no_slack_before_cleanup": 0,
+          "transient_250ms_missed": 176
+        },
+        "lan_label": {
+          "latency_ms": {
+            "max": 2000,
+            "median": 1005.0,
+            "min": 10,
+            "n": 200,
+            "p95": 1900
+          },
+          "period_ms": 2000,
+          "samples_per_300s": [
+            150,
+            150
+          ],
+          "transient_250ms_missed": 176
+        },
+        "policy_tls": {
+          "latency_ms": {
+            "max": 2000,
+            "median": 1005.0,
+            "min": 10,
+            "n": 200,
+            "p95": 1900
+          },
+          "period_ms": 2000,
+          "samples_per_300s": [
+            150,
+            150
+          ],
+          "transient_250ms_missed": 176
+        }
+      },
+      "periods_within_incumbent_sleep": true,
+      "profile": {
+        "child_stop": 2000,
+        "lan_label": 2000,
+        "name": "auto-b9",
+        "notify": false,
+        "policy_tls": 2000,
+        "readiness": false
+      },
+      "steady_https_stall_ms": null,
+      "steady_listen_loss_ms": null,
+      "synthetic_work_ms": 0,
+      "trial": {
+        "listener": {
+          "first_retry_ms": {
+            "max": 4000,
+            "median": 3005.0,
+            "min": 2010,
+            "n": 200,
+            "p95": 3900
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 57990,
+            "median": 56995.0,
+            "min": 56000,
+            "n": 200,
+            "p95": 57890
+          }
+        },
+        "tls": {
+          "first_retry_ms": {
+            "max": 4000,
+            "median": 3005.0,
+            "min": 2010,
+            "n": 200,
+            "p95": 3900
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 177990,
+            "median": 176995.0,
+            "min": 176000,
+            "n": 200,
+            "p95": 177890
+          }
+        }
+      },
+      "trial_if_timer_fires": null
+    },
+    {
+      "broker_exit_ms": null,
+      "child_exit_first_outer_attempt_ms": {
+        "max": 4250,
+        "median": 3130.0,
+        "min": 2010,
+        "n": 225,
+        "p95": 4140
+      },
+      "if_event_delivered": null,
+      "no_event_or_lost": {
+        "child_stop": {
+          "latency_ms": {
+            "max": 2250,
+            "median": 1130.0,
+            "min": 10,
+            "n": 225,
+            "p95": 2140
+          },
+          "period_ms": 2250,
+          "samples_per_300s": [
+            133,
+            134
+          ],
+          "stop_no_slack_before_cleanup": 0,
+          "transient_250ms_missed": 201
+        },
+        "lan_label": {
+          "latency_ms": {
+            "max": 2250,
+            "median": 1130.0,
+            "min": 10,
+            "n": 225,
+            "p95": 2140
+          },
+          "period_ms": 2250,
+          "samples_per_300s": [
+            133,
+            134
+          ],
+          "transient_250ms_missed": 201
+        },
+        "policy_tls": {
+          "latency_ms": {
+            "max": 2250,
+            "median": 1130.0,
+            "min": 10,
+            "n": 225,
+            "p95": 2140
+          },
+          "period_ms": 2250,
+          "samples_per_300s": [
+            133,
+            134
+          ],
+          "transient_250ms_missed": 201
+        }
+      },
+      "periods_within_incumbent_sleep": true,
+      "profile": {
+        "child_stop": 2000,
+        "lan_label": 2000,
+        "name": "auto-b9",
+        "notify": false,
+        "policy_tls": 2000,
+        "readiness": false
+      },
+      "steady_https_stall_ms": null,
+      "steady_listen_loss_ms": null,
+      "synthetic_work_ms": 250,
+      "trial": {
+        "listener": {
+          "first_retry_ms": {
+            "max": 4250,
+            "median": 3130.0,
+            "min": 2010,
+            "n": 225,
+            "p95": 4140
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 57990,
+            "median": 56870.0,
+            "min": 55750,
+            "n": 225,
+            "p95": 57880
+          }
+        },
+        "tls": {
+          "first_retry_ms": {
+            "max": 4250,
+            "median": 3130.0,
+            "min": 2010,
+            "n": 225,
+            "p95": 4140
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 177990,
+            "median": 176870.0,
+            "min": 175750,
+            "n": 225,
+            "p95": 177880
+          }
+        }
+      },
+      "trial_if_timer_fires": null
+    },
+    {
+      "broker_exit_ms": null,
+      "child_exit_first_outer_attempt_ms": {
+        "max": 4600,
+        "median": 3305.0,
+        "min": 2010,
+        "n": 260,
+        "p95": 4470
+      },
+      "if_event_delivered": null,
+      "no_event_or_lost": {
+        "child_stop": {
+          "latency_ms": {
+            "max": 2600,
+            "median": 1305.0,
+            "min": 10,
+            "n": 260,
+            "p95": 2470
+          },
+          "period_ms": 2600,
+          "samples_per_300s": [
+            115,
+            116
+          ],
+          "stop_no_slack_before_cleanup": 0,
+          "transient_250ms_missed": 236
+        },
+        "lan_label": {
+          "latency_ms": {
+            "max": 2600,
+            "median": 1305.0,
+            "min": 10,
+            "n": 260,
+            "p95": 2470
+          },
+          "period_ms": 2600,
+          "samples_per_300s": [
+            115,
+            116
+          ],
+          "transient_250ms_missed": 236
+        },
+        "policy_tls": {
+          "latency_ms": {
+            "max": 2600,
+            "median": 1305.0,
+            "min": 10,
+            "n": 260,
+            "p95": 2470
+          },
+          "period_ms": 2600,
+          "samples_per_300s": [
+            115,
+            116
+          ],
+          "transient_250ms_missed": 236
+        }
+      },
+      "periods_within_incumbent_sleep": true,
+      "profile": {
+        "child_stop": 2000,
+        "lan_label": 2000,
+        "name": "auto-b9",
+        "notify": false,
+        "policy_tls": 2000,
+        "readiness": false
+      },
+      "steady_https_stall_ms": null,
+      "steady_listen_loss_ms": null,
+      "synthetic_work_ms": 600,
+      "trial": {
+        "listener": {
+          "first_retry_ms": {
+            "max": 4600,
+            "median": 3305.0,
+            "min": 2010,
+            "n": 260,
+            "p95": 4470
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 57990,
+            "median": 56695.0,
+            "min": 55400,
+            "n": 260,
+            "p95": 57860
+          }
+        },
+        "tls": {
+          "first_retry_ms": {
+            "max": 4600,
+            "median": 3305.0,
+            "min": 2010,
+            "n": 260,
+            "p95": 4470
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 177990,
+            "median": 176695.0,
+            "min": 175400,
+            "n": 260,
+            "p95": 177860
+          }
+        }
+      },
+      "trial_if_timer_fires": null
+    },
+    {
+      "broker_exit_ms": null,
+      "child_exit_first_outer_attempt_ms": {
+        "max": 3000,
+        "median": 2505.0,
+        "min": 2010,
+        "n": 100,
+        "p95": 2950
+      },
+      "if_event_delivered": null,
+      "no_event_or_lost": {
+        "child_stop": {
+          "latency_ms": {
+            "max": 1000,
+            "median": 505.0,
+            "min": 10,
+            "n": 100,
+            "p95": 950
+          },
+          "period_ms": 1000,
+          "samples_per_300s": [
+            300,
+            300
+          ],
+          "stop_no_slack_before_cleanup": 0,
+          "transient_250ms_missed": 76
+        },
+        "lan_label": {
+          "latency_ms": {
+            "max": 1000,
+            "median": 505.0,
+            "min": 10,
+            "n": 100,
+            "p95": 950
+          },
+          "period_ms": 1000,
+          "samples_per_300s": [
+            300,
+            300
+          ],
+          "transient_250ms_missed": 76
+        },
+        "policy_tls": {
+          "latency_ms": {
+            "max": 1000,
+            "median": 505.0,
+            "min": 10,
+            "n": 100,
+            "p95": 950
+          },
+          "period_ms": 1000,
+          "samples_per_300s": [
+            300,
+            300
+          ],
+          "transient_250ms_missed": 76
+        }
+      },
+      "periods_within_incumbent_sleep": true,
+      "profile": {
+        "child_stop": 1000,
+        "lan_label": 1000,
+        "name": "full-1",
+        "notify": false,
+        "policy_tls": 1000,
+        "readiness": false
+      },
+      "steady_https_stall_ms": null,
+      "steady_listen_loss_ms": null,
+      "synthetic_work_ms": 0,
+      "trial": {
+        "listener": {
+          "first_retry_ms": {
+            "max": 3000,
+            "median": 2505.0,
+            "min": 2010,
+            "n": 100,
+            "p95": 2950
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 57990,
+            "median": 57495.0,
+            "min": 57000,
+            "n": 100,
+            "p95": 57940
+          }
+        },
+        "tls": {
+          "first_retry_ms": {
+            "max": 3000,
+            "median": 2505.0,
+            "min": 2010,
+            "n": 100,
+            "p95": 2950
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 177990,
+            "median": 177495.0,
+            "min": 177000,
+            "n": 100,
+            "p95": 177940
+          }
+        }
+      },
+      "trial_if_timer_fires": null
+    },
+    {
+      "broker_exit_ms": null,
+      "child_exit_first_outer_attempt_ms": {
+        "max": 3250,
+        "median": 2630.0,
+        "min": 2010,
+        "n": 125,
+        "p95": 3190
+      },
+      "if_event_delivered": null,
+      "no_event_or_lost": {
+        "child_stop": {
+          "latency_ms": {
+            "max": 1250,
+            "median": 630.0,
+            "min": 10,
+            "n": 125,
+            "p95": 1190
+          },
+          "period_ms": 1250,
+          "samples_per_300s": [
+            240,
+            240
+          ],
+          "stop_no_slack_before_cleanup": 0,
+          "transient_250ms_missed": 101
+        },
+        "lan_label": {
+          "latency_ms": {
+            "max": 1250,
+            "median": 630.0,
+            "min": 10,
+            "n": 125,
+            "p95": 1190
+          },
+          "period_ms": 1250,
+          "samples_per_300s": [
+            240,
+            240
+          ],
+          "transient_250ms_missed": 101
+        },
+        "policy_tls": {
+          "latency_ms": {
+            "max": 1250,
+            "median": 630.0,
+            "min": 10,
+            "n": 125,
+            "p95": 1190
+          },
+          "period_ms": 1250,
+          "samples_per_300s": [
+            240,
+            240
+          ],
+          "transient_250ms_missed": 101
+        }
+      },
+      "periods_within_incumbent_sleep": true,
+      "profile": {
+        "child_stop": 1000,
+        "lan_label": 1000,
+        "name": "full-1",
+        "notify": false,
+        "policy_tls": 1000,
+        "readiness": false
+      },
+      "steady_https_stall_ms": null,
+      "steady_listen_loss_ms": null,
+      "synthetic_work_ms": 250,
+      "trial": {
+        "listener": {
+          "first_retry_ms": {
+            "max": 3250,
+            "median": 2630.0,
+            "min": 2010,
+            "n": 125,
+            "p95": 3190
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 57990,
+            "median": 57370.0,
+            "min": 56750,
+            "n": 125,
+            "p95": 57930
+          }
+        },
+        "tls": {
+          "first_retry_ms": {
+            "max": 3250,
+            "median": 2630.0,
+            "min": 2010,
+            "n": 125,
+            "p95": 3190
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 177990,
+            "median": 177370.0,
+            "min": 176750,
+            "n": 125,
+            "p95": 177930
+          }
+        }
+      },
+      "trial_if_timer_fires": null
+    },
+    {
+      "broker_exit_ms": null,
+      "child_exit_first_outer_attempt_ms": {
+        "max": 3600,
+        "median": 2805.0,
+        "min": 2010,
+        "n": 160,
+        "p95": 3520
+      },
+      "if_event_delivered": null,
+      "no_event_or_lost": {
+        "child_stop": {
+          "latency_ms": {
+            "max": 1600,
+            "median": 805.0,
+            "min": 10,
+            "n": 160,
+            "p95": 1520
+          },
+          "period_ms": 1600,
+          "samples_per_300s": [
+            187,
+            188
+          ],
+          "stop_no_slack_before_cleanup": 0,
+          "transient_250ms_missed": 136
+        },
+        "lan_label": {
+          "latency_ms": {
+            "max": 1600,
+            "median": 805.0,
+            "min": 10,
+            "n": 160,
+            "p95": 1520
+          },
+          "period_ms": 1600,
+          "samples_per_300s": [
+            187,
+            188
+          ],
+          "transient_250ms_missed": 136
+        },
+        "policy_tls": {
+          "latency_ms": {
+            "max": 1600,
+            "median": 805.0,
+            "min": 10,
+            "n": 160,
+            "p95": 1520
+          },
+          "period_ms": 1600,
+          "samples_per_300s": [
+            187,
+            188
+          ],
+          "transient_250ms_missed": 136
+        }
+      },
+      "periods_within_incumbent_sleep": true,
+      "profile": {
+        "child_stop": 1000,
+        "lan_label": 1000,
+        "name": "full-1",
+        "notify": false,
+        "policy_tls": 1000,
+        "readiness": false
+      },
+      "steady_https_stall_ms": null,
+      "steady_listen_loss_ms": null,
+      "synthetic_work_ms": 600,
+      "trial": {
+        "listener": {
+          "first_retry_ms": {
+            "max": 3600,
+            "median": 2805.0,
+            "min": 2010,
+            "n": 160,
+            "p95": 3520
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 57990,
+            "median": 57195.0,
+            "min": 56400,
+            "n": 160,
+            "p95": 57910
+          }
+        },
+        "tls": {
+          "first_retry_ms": {
+            "max": 3600,
+            "median": 2805.0,
+            "min": 2010,
+            "n": 160,
+            "p95": 3520
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 177990,
+            "median": 177195.0,
+            "min": 176400,
+            "n": 160,
+            "p95": 177910
+          }
+        }
+      },
+      "trial_if_timer_fires": null
+    },
+    {
+      "broker_exit_ms": null,
+      "child_exit_first_outer_attempt_ms": {
+        "max": 7000,
+        "median": 4505.0,
+        "min": 2010,
+        "n": 500,
+        "p95": 6750
+      },
+      "if_event_delivered": null,
+      "no_event_or_lost": {
+        "child_stop": {
+          "latency_ms": {
+            "max": 5000,
+            "median": 2505.0,
+            "min": 10,
+            "n": 500,
+            "p95": 4750
+          },
+          "period_ms": 5000,
+          "samples_per_300s": [
+            60,
+            60
+          ],
+          "stop_no_slack_before_cleanup": 1,
+          "transient_250ms_missed": 476
+        },
+        "lan_label": {
+          "latency_ms": {
+            "max": 5000,
+            "median": 2505.0,
+            "min": 10,
+            "n": 500,
+            "p95": 4750
+          },
+          "period_ms": 5000,
+          "samples_per_300s": [
+            60,
+            60
+          ],
+          "transient_250ms_missed": 476
+        },
+        "policy_tls": {
+          "latency_ms": {
+            "max": 5000,
+            "median": 2505.0,
+            "min": 10,
+            "n": 500,
+            "p95": 4750
+          },
+          "period_ms": 5000,
+          "samples_per_300s": [
+            60,
+            60
+          ],
+          "transient_250ms_missed": 476
+        }
+      },
+      "periods_within_incumbent_sleep": false,
+      "profile": {
+        "child_stop": 5000,
+        "lan_label": 5000,
+        "name": "full-5",
+        "notify": false,
+        "policy_tls": 5000,
+        "readiness": false
+      },
+      "steady_https_stall_ms": null,
+      "steady_listen_loss_ms": null,
+      "synthetic_work_ms": 0,
+      "trial": {
+        "listener": {
+          "first_retry_ms": {
+            "max": 7000,
+            "median": 4505.0,
+            "min": 2010,
+            "n": 500,
+            "p95": 6750
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 57990,
+            "median": 55495.0,
+            "min": 53000,
+            "n": 500,
+            "p95": 57740
+          }
+        },
+        "tls": {
+          "first_retry_ms": {
+            "max": 7000,
+            "median": 4505.0,
+            "min": 2010,
+            "n": 500,
+            "p95": 6750
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 177990,
+            "median": 175495.0,
+            "min": 173000,
+            "n": 500,
+            "p95": 177740
+          }
+        }
+      },
+      "trial_if_timer_fires": null
+    },
+    {
+      "broker_exit_ms": null,
+      "child_exit_first_outer_attempt_ms": {
+        "max": 7250,
+        "median": 4630.0,
+        "min": 2010,
+        "n": 525,
+        "p95": 6990
+      },
+      "if_event_delivered": null,
+      "no_event_or_lost": {
+        "child_stop": {
+          "latency_ms": {
+            "max": 5250,
+            "median": 2630.0,
+            "min": 10,
+            "n": 525,
+            "p95": 4990
+          },
+          "period_ms": 5250,
+          "samples_per_300s": [
+            57,
+            58
+          ],
+          "stop_no_slack_before_cleanup": 26,
+          "transient_250ms_missed": 501
+        },
+        "lan_label": {
+          "latency_ms": {
+            "max": 5250,
+            "median": 2630.0,
+            "min": 10,
+            "n": 525,
+            "p95": 4990
+          },
+          "period_ms": 5250,
+          "samples_per_300s": [
+            57,
+            58
+          ],
+          "transient_250ms_missed": 501
+        },
+        "policy_tls": {
+          "latency_ms": {
+            "max": 5250,
+            "median": 2630.0,
+            "min": 10,
+            "n": 525,
+            "p95": 4990
+          },
+          "period_ms": 5250,
+          "samples_per_300s": [
+            57,
+            58
+          ],
+          "transient_250ms_missed": 501
+        }
+      },
+      "periods_within_incumbent_sleep": false,
+      "profile": {
+        "child_stop": 5000,
+        "lan_label": 5000,
+        "name": "full-5",
+        "notify": false,
+        "policy_tls": 5000,
+        "readiness": false
+      },
+      "steady_https_stall_ms": null,
+      "steady_listen_loss_ms": null,
+      "synthetic_work_ms": 250,
+      "trial": {
+        "listener": {
+          "first_retry_ms": {
+            "max": 7250,
+            "median": 4630.0,
+            "min": 2010,
+            "n": 525,
+            "p95": 6990
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 57990,
+            "median": 55370.0,
+            "min": 52750,
+            "n": 525,
+            "p95": 57730
+          }
+        },
+        "tls": {
+          "first_retry_ms": {
+            "max": 7250,
+            "median": 4630.0,
+            "min": 2010,
+            "n": 525,
+            "p95": 6990
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 177990,
+            "median": 175370.0,
+            "min": 172750,
+            "n": 525,
+            "p95": 177730
+          }
+        }
+      },
+      "trial_if_timer_fires": null
+    },
+    {
+      "broker_exit_ms": null,
+      "child_exit_first_outer_attempt_ms": {
+        "max": 7600,
+        "median": 4805.0,
+        "min": 2010,
+        "n": 560,
+        "p95": 7320
+      },
+      "if_event_delivered": null,
+      "no_event_or_lost": {
+        "child_stop": {
+          "latency_ms": {
+            "max": 5600,
+            "median": 2805.0,
+            "min": 10,
+            "n": 560,
+            "p95": 5320
+          },
+          "period_ms": 5600,
+          "samples_per_300s": [
+            53,
+            54
+          ],
+          "stop_no_slack_before_cleanup": 61,
+          "transient_250ms_missed": 536
+        },
+        "lan_label": {
+          "latency_ms": {
+            "max": 5600,
+            "median": 2805.0,
+            "min": 10,
+            "n": 560,
+            "p95": 5320
+          },
+          "period_ms": 5600,
+          "samples_per_300s": [
+            53,
+            54
+          ],
+          "transient_250ms_missed": 536
+        },
+        "policy_tls": {
+          "latency_ms": {
+            "max": 5600,
+            "median": 2805.0,
+            "min": 10,
+            "n": 560,
+            "p95": 5320
+          },
+          "period_ms": 5600,
+          "samples_per_300s": [
+            53,
+            54
+          ],
+          "transient_250ms_missed": 536
+        }
+      },
+      "periods_within_incumbent_sleep": false,
+      "profile": {
+        "child_stop": 5000,
+        "lan_label": 5000,
+        "name": "full-5",
+        "notify": false,
+        "policy_tls": 5000,
+        "readiness": false
+      },
+      "steady_https_stall_ms": null,
+      "steady_listen_loss_ms": null,
+      "synthetic_work_ms": 600,
+      "trial": {
+        "listener": {
+          "first_retry_ms": {
+            "max": 7600,
+            "median": 4805.0,
+            "min": 2010,
+            "n": 560,
+            "p95": 7320
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 57990,
+            "median": 55195.0,
+            "min": 52400,
+            "n": 560,
+            "p95": 57710
+          }
+        },
+        "tls": {
+          "first_retry_ms": {
+            "max": 7600,
+            "median": 4805.0,
+            "min": 2010,
+            "n": 560,
+            "p95": 7320
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 177990,
+            "median": 175195.0,
+            "min": 172400,
+            "n": 560,
+            "p95": 177710
+          }
+        }
+      },
+      "trial_if_timer_fires": null
+    },
+    {
+      "broker_exit_ms": null,
+      "child_exit_first_outer_attempt_ms": {
+        "max": 17000,
+        "median": 9505.0,
+        "min": 2010,
+        "n": 1500,
+        "p95": 16250
+      },
+      "if_event_delivered": null,
+      "no_event_or_lost": {
+        "child_stop": {
+          "latency_ms": {
+            "max": 15000,
+            "median": 7505.0,
+            "min": 10,
+            "n": 1500,
+            "p95": 14250
+          },
+          "period_ms": 15000,
+          "samples_per_300s": [
+            20,
+            20
+          ],
+          "stop_no_slack_before_cleanup": 1001,
+          "transient_250ms_missed": 1476
+        },
+        "lan_label": {
+          "latency_ms": {
+            "max": 15000,
+            "median": 7505.0,
+            "min": 10,
+            "n": 1500,
+            "p95": 14250
+          },
+          "period_ms": 15000,
+          "samples_per_300s": [
+            20,
+            20
+          ],
+          "transient_250ms_missed": 1476
+        },
+        "policy_tls": {
+          "latency_ms": {
+            "max": 15000,
+            "median": 7505.0,
+            "min": 10,
+            "n": 1500,
+            "p95": 14250
+          },
+          "period_ms": 15000,
+          "samples_per_300s": [
+            20,
+            20
+          ],
+          "transient_250ms_missed": 1476
+        }
+      },
+      "periods_within_incumbent_sleep": false,
+      "profile": {
+        "child_stop": 15000,
+        "lan_label": 15000,
+        "name": "full-15",
+        "notify": false,
+        "policy_tls": 15000,
+        "readiness": false
+      },
+      "steady_https_stall_ms": null,
+      "steady_listen_loss_ms": null,
+      "synthetic_work_ms": 0,
+      "trial": {
+        "listener": {
+          "first_retry_ms": {
+            "max": 17000,
+            "median": 9505.0,
+            "min": 2010,
+            "n": 1500,
+            "p95": 16250
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 57990,
+            "median": 50495.0,
+            "min": 43000,
+            "n": 1500,
+            "p95": 57240
+          }
+        },
+        "tls": {
+          "first_retry_ms": {
+            "max": 17000,
+            "median": 9505.0,
+            "min": 2010,
+            "n": 1500,
+            "p95": 16250
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 177990,
+            "median": 170495.0,
+            "min": 163000,
+            "n": 1500,
+            "p95": 177240
+          }
+        }
+      },
+      "trial_if_timer_fires": null
+    },
+    {
+      "broker_exit_ms": null,
+      "child_exit_first_outer_attempt_ms": {
+        "max": 17250,
+        "median": 9630.0,
+        "min": 2010,
+        "n": 1525,
+        "p95": 16490
+      },
+      "if_event_delivered": null,
+      "no_event_or_lost": {
+        "child_stop": {
+          "latency_ms": {
+            "max": 15250,
+            "median": 7630.0,
+            "min": 10,
+            "n": 1525,
+            "p95": 14490
+          },
+          "period_ms": 15250,
+          "samples_per_300s": [
+            19,
+            20
+          ],
+          "stop_no_slack_before_cleanup": 1026,
+          "transient_250ms_missed": 1501
+        },
+        "lan_label": {
+          "latency_ms": {
+            "max": 15250,
+            "median": 7630.0,
+            "min": 10,
+            "n": 1525,
+            "p95": 14490
+          },
+          "period_ms": 15250,
+          "samples_per_300s": [
+            19,
+            20
+          ],
+          "transient_250ms_missed": 1501
+        },
+        "policy_tls": {
+          "latency_ms": {
+            "max": 15250,
+            "median": 7630.0,
+            "min": 10,
+            "n": 1525,
+            "p95": 14490
+          },
+          "period_ms": 15250,
+          "samples_per_300s": [
+            19,
+            20
+          ],
+          "transient_250ms_missed": 1501
+        }
+      },
+      "periods_within_incumbent_sleep": false,
+      "profile": {
+        "child_stop": 15000,
+        "lan_label": 15000,
+        "name": "full-15",
+        "notify": false,
+        "policy_tls": 15000,
+        "readiness": false
+      },
+      "steady_https_stall_ms": null,
+      "steady_listen_loss_ms": null,
+      "synthetic_work_ms": 250,
+      "trial": {
+        "listener": {
+          "first_retry_ms": {
+            "max": 17250,
+            "median": 9630.0,
+            "min": 2010,
+            "n": 1525,
+            "p95": 16490
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 57990,
+            "median": 50370.0,
+            "min": 42750,
+            "n": 1525,
+            "p95": 57230
+          }
+        },
+        "tls": {
+          "first_retry_ms": {
+            "max": 17250,
+            "median": 9630.0,
+            "min": 2010,
+            "n": 1525,
+            "p95": 16490
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 177990,
+            "median": 170370.0,
+            "min": 162750,
+            "n": 1525,
+            "p95": 177230
+          }
+        }
+      },
+      "trial_if_timer_fires": null
+    },
+    {
+      "broker_exit_ms": null,
+      "child_exit_first_outer_attempt_ms": {
+        "max": 17600,
+        "median": 9805.0,
+        "min": 2010,
+        "n": 1560,
+        "p95": 16820
+      },
+      "if_event_delivered": null,
+      "no_event_or_lost": {
+        "child_stop": {
+          "latency_ms": {
+            "max": 15600,
+            "median": 7805.0,
+            "min": 10,
+            "n": 1560,
+            "p95": 14820
+          },
+          "period_ms": 15600,
+          "samples_per_300s": [
+            19,
+            20
+          ],
+          "stop_no_slack_before_cleanup": 1061,
+          "transient_250ms_missed": 1536
+        },
+        "lan_label": {
+          "latency_ms": {
+            "max": 15600,
+            "median": 7805.0,
+            "min": 10,
+            "n": 1560,
+            "p95": 14820
+          },
+          "period_ms": 15600,
+          "samples_per_300s": [
+            19,
+            20
+          ],
+          "transient_250ms_missed": 1536
+        },
+        "policy_tls": {
+          "latency_ms": {
+            "max": 15600,
+            "median": 7805.0,
+            "min": 10,
+            "n": 1560,
+            "p95": 14820
+          },
+          "period_ms": 15600,
+          "samples_per_300s": [
+            19,
+            20
+          ],
+          "transient_250ms_missed": 1536
+        }
+      },
+      "periods_within_incumbent_sleep": false,
+      "profile": {
+        "child_stop": 15000,
+        "lan_label": 15000,
+        "name": "full-15",
+        "notify": false,
+        "policy_tls": 15000,
+        "readiness": false
+      },
+      "steady_https_stall_ms": null,
+      "steady_listen_loss_ms": null,
+      "synthetic_work_ms": 600,
+      "trial": {
+        "listener": {
+          "first_retry_ms": {
+            "max": 17600,
+            "median": 9805.0,
+            "min": 2010,
+            "n": 1560,
+            "p95": 16820
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 57990,
+            "median": 50195.0,
+            "min": 42400,
+            "n": 1560,
+            "p95": 57210
+          }
+        },
+        "tls": {
+          "first_retry_ms": {
+            "max": 17600,
+            "median": 9805.0,
+            "min": 2010,
+            "n": 1560,
+            "p95": 16820
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 177990,
+            "median": 170195.0,
+            "min": 162400,
+            "n": 1560,
+            "p95": 177210
+          }
+        }
+      },
+      "trial_if_timer_fires": null
+    },
+    {
+      "broker_exit_ms": null,
+      "child_exit_first_outer_attempt_ms": {
+        "max": 4000,
+        "median": 3005.0,
+        "min": 2010,
+        "n": 200,
+        "p95": 3900
+      },
+      "if_event_delivered": {
+        "child_stop": {
+          "max": 50,
+          "median": 50.0,
+          "min": 10,
+          "n": 200,
+          "p95": 50
+        },
+        "lan_label": {
+          "max": 50,
+          "median": 50.0,
+          "min": 10,
+          "n": 200,
+          "p95": 50
+        },
+        "policy_tls": {
+          "max": 50,
+          "median": 50.0,
+          "min": 10,
+          "n": 1500,
+          "p95": 50
+        }
+      },
+      "no_event_or_lost": {
+        "child_stop": {
+          "latency_ms": {
+            "max": 2000,
+            "median": 1005.0,
+            "min": 10,
+            "n": 200,
+            "p95": 1900
+          },
+          "period_ms": 2000,
+          "samples_per_300s": [
+            150,
+            150
+          ],
+          "stop_no_slack_before_cleanup": 0,
+          "transient_250ms_missed": 176
+        },
+        "lan_label": {
+          "latency_ms": {
+            "max": 2000,
+            "median": 1005.0,
+            "min": 10,
+            "n": 200,
+            "p95": 1900
+          },
+          "period_ms": 2000,
+          "samples_per_300s": [
+            150,
+            150
+          ],
+          "transient_250ms_missed": 176
+        },
+        "policy_tls": {
+          "latency_ms": {
+            "max": 15000,
+            "median": 7505.0,
+            "min": 10,
+            "n": 1500,
+            "p95": 14250
+          },
+          "period_ms": 15000,
+          "samples_per_300s": [
+            20,
+            20
+          ],
+          "transient_250ms_missed": 1476
+        }
+      },
+      "periods_within_incumbent_sleep": false,
+      "profile": {
+        "child_stop": 2000,
+        "lan_label": 2000,
+        "name": "split-2-2-15",
+        "notify": true,
+        "policy_tls": 15000,
+        "readiness": false
+      },
+      "steady_https_stall_ms": null,
+      "steady_listen_loss_ms": null,
+      "synthetic_work_ms": 0,
+      "trial": {
+        "listener": {
+          "first_retry_ms": {
+            "max": 17000,
+            "median": 9505.0,
+            "min": 2010,
+            "n": 1500,
+            "p95": 16250
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 57990,
+            "median": 50495.0,
+            "min": 43000,
+            "n": 1500,
+            "p95": 57240
+          }
+        },
+        "tls": {
+          "first_retry_ms": {
+            "max": 17000,
+            "median": 9505.0,
+            "min": 2010,
+            "n": 1500,
+            "p95": 16250
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 177990,
+            "median": 170495.0,
+            "min": 163000,
+            "n": 1500,
+            "p95": 177240
+          }
+        }
+      },
+      "trial_if_timer_fires": {
+        "listener": {
+          "first_retry_ms": {
+            "max": 2050,
+            "median": 2050.0,
+            "min": 2010,
+            "n": 1500,
+            "p95": 2050
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 57990,
+            "median": 57950.0,
+            "min": 57950,
+            "n": 1500,
+            "p95": 57950
+          }
+        },
+        "tls": {
+          "first_retry_ms": {
+            "max": 2050,
+            "median": 2050.0,
+            "min": 2010,
+            "n": 1500,
+            "p95": 2050
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 177990,
+            "median": 177950.0,
+            "min": 177950,
+            "n": 1500,
+            "p95": 177950
+          }
+        }
+      }
+    },
+    {
+      "broker_exit_ms": null,
+      "child_exit_first_outer_attempt_ms": {
+        "max": 4250,
+        "median": 3130.0,
+        "min": 2010,
+        "n": 225,
+        "p95": 4140
+      },
+      "if_event_delivered": {
+        "child_stop": {
+          "max": 50,
+          "median": 50.0,
+          "min": 10,
+          "n": 225,
+          "p95": 50
+        },
+        "lan_label": {
+          "max": 50,
+          "median": 50.0,
+          "min": 10,
+          "n": 225,
+          "p95": 50
+        },
+        "policy_tls": {
+          "max": 50,
+          "median": 50.0,
+          "min": 10,
+          "n": 1525,
+          "p95": 50
+        }
+      },
+      "no_event_or_lost": {
+        "child_stop": {
+          "latency_ms": {
+            "max": 2250,
+            "median": 1130.0,
+            "min": 10,
+            "n": 225,
+            "p95": 2140
+          },
+          "period_ms": 2250,
+          "samples_per_300s": [
+            133,
+            134
+          ],
+          "stop_no_slack_before_cleanup": 0,
+          "transient_250ms_missed": 201
+        },
+        "lan_label": {
+          "latency_ms": {
+            "max": 2250,
+            "median": 1130.0,
+            "min": 10,
+            "n": 225,
+            "p95": 2140
+          },
+          "period_ms": 2250,
+          "samples_per_300s": [
+            133,
+            134
+          ],
+          "transient_250ms_missed": 201
+        },
+        "policy_tls": {
+          "latency_ms": {
+            "max": 15250,
+            "median": 7630.0,
+            "min": 10,
+            "n": 1525,
+            "p95": 14490
+          },
+          "period_ms": 15250,
+          "samples_per_300s": [
+            19,
+            20
+          ],
+          "transient_250ms_missed": 1501
+        }
+      },
+      "periods_within_incumbent_sleep": false,
+      "profile": {
+        "child_stop": 2000,
+        "lan_label": 2000,
+        "name": "split-2-2-15",
+        "notify": true,
+        "policy_tls": 15000,
+        "readiness": false
+      },
+      "steady_https_stall_ms": null,
+      "steady_listen_loss_ms": null,
+      "synthetic_work_ms": 250,
+      "trial": {
+        "listener": {
+          "first_retry_ms": {
+            "max": 17250,
+            "median": 9630.0,
+            "min": 2010,
+            "n": 1525,
+            "p95": 16490
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 57990,
+            "median": 50370.0,
+            "min": 42750,
+            "n": 1525,
+            "p95": 57230
+          }
+        },
+        "tls": {
+          "first_retry_ms": {
+            "max": 17250,
+            "median": 9630.0,
+            "min": 2010,
+            "n": 1525,
+            "p95": 16490
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 177990,
+            "median": 170370.0,
+            "min": 162750,
+            "n": 1525,
+            "p95": 177230
+          }
+        }
+      },
+      "trial_if_timer_fires": {
+        "listener": {
+          "first_retry_ms": {
+            "max": 2050,
+            "median": 2050.0,
+            "min": 2010,
+            "n": 1525,
+            "p95": 2050
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 57990,
+            "median": 57950.0,
+            "min": 57950,
+            "n": 1525,
+            "p95": 57950
+          }
+        },
+        "tls": {
+          "first_retry_ms": {
+            "max": 2050,
+            "median": 2050.0,
+            "min": 2010,
+            "n": 1525,
+            "p95": 2050
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 177990,
+            "median": 177950.0,
+            "min": 177950,
+            "n": 1525,
+            "p95": 177950
+          }
+        }
+      }
+    },
+    {
+      "broker_exit_ms": null,
+      "child_exit_first_outer_attempt_ms": {
+        "max": 4600,
+        "median": 3305.0,
+        "min": 2010,
+        "n": 260,
+        "p95": 4470
+      },
+      "if_event_delivered": {
+        "child_stop": {
+          "max": 50,
+          "median": 50.0,
+          "min": 10,
+          "n": 260,
+          "p95": 50
+        },
+        "lan_label": {
+          "max": 50,
+          "median": 50.0,
+          "min": 10,
+          "n": 260,
+          "p95": 50
+        },
+        "policy_tls": {
+          "max": 50,
+          "median": 50.0,
+          "min": 10,
+          "n": 1560,
+          "p95": 50
+        }
+      },
+      "no_event_or_lost": {
+        "child_stop": {
+          "latency_ms": {
+            "max": 2600,
+            "median": 1305.0,
+            "min": 10,
+            "n": 260,
+            "p95": 2470
+          },
+          "period_ms": 2600,
+          "samples_per_300s": [
+            115,
+            116
+          ],
+          "stop_no_slack_before_cleanup": 0,
+          "transient_250ms_missed": 236
+        },
+        "lan_label": {
+          "latency_ms": {
+            "max": 2600,
+            "median": 1305.0,
+            "min": 10,
+            "n": 260,
+            "p95": 2470
+          },
+          "period_ms": 2600,
+          "samples_per_300s": [
+            115,
+            116
+          ],
+          "transient_250ms_missed": 236
+        },
+        "policy_tls": {
+          "latency_ms": {
+            "max": 15600,
+            "median": 7805.0,
+            "min": 10,
+            "n": 1560,
+            "p95": 14820
+          },
+          "period_ms": 15600,
+          "samples_per_300s": [
+            19,
+            20
+          ],
+          "transient_250ms_missed": 1536
+        }
+      },
+      "periods_within_incumbent_sleep": false,
+      "profile": {
+        "child_stop": 2000,
+        "lan_label": 2000,
+        "name": "split-2-2-15",
+        "notify": true,
+        "policy_tls": 15000,
+        "readiness": false
+      },
+      "steady_https_stall_ms": null,
+      "steady_listen_loss_ms": null,
+      "synthetic_work_ms": 600,
+      "trial": {
+        "listener": {
+          "first_retry_ms": {
+            "max": 17600,
+            "median": 9805.0,
+            "min": 2010,
+            "n": 1560,
+            "p95": 16820
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 57990,
+            "median": 50195.0,
+            "min": 42400,
+            "n": 1560,
+            "p95": 57210
+          }
+        },
+        "tls": {
+          "first_retry_ms": {
+            "max": 17600,
+            "median": 9805.0,
+            "min": 2010,
+            "n": 1560,
+            "p95": 16820
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 177990,
+            "median": 170195.0,
+            "min": 162400,
+            "n": 1560,
+            "p95": 177210
+          }
+        }
+      },
+      "trial_if_timer_fires": {
+        "listener": {
+          "first_retry_ms": {
+            "max": 2050,
+            "median": 2050.0,
+            "min": 2010,
+            "n": 1560,
+            "p95": 2050
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 57990,
+            "median": 57950.0,
+            "min": 57950,
+            "n": 1560,
+            "p95": 57950
+          }
+        },
+        "tls": {
+          "first_retry_ms": {
+            "max": 2050,
+            "median": 2050.0,
+            "min": 2010,
+            "n": 1560,
+            "p95": 2050
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 177990,
+            "median": 177950.0,
+            "min": 177950,
+            "n": 1560,
+            "p95": 177950
+          }
+        }
+      }
+    },
+    {
+      "broker_exit_ms": null,
+      "child_exit_first_outer_attempt_ms": {
+        "max": 4000,
+        "median": 3005.0,
+        "min": 2010,
+        "n": 200,
+        "p95": 3900
+      },
+      "if_event_delivered": {
+        "child_stop": {
+          "max": 50,
+          "median": 50.0,
+          "min": 10,
+          "n": 200,
+          "p95": 50
+        },
+        "lan_label": {
+          "max": 50,
+          "median": 50.0,
+          "min": 10,
+          "n": 200,
+          "p95": 50
+        },
+        "policy_tls": {
+          "max": 50,
+          "median": 50.0,
+          "min": 10,
+          "n": 200,
+          "p95": 50
+        }
+      },
+      "no_event_or_lost": {
+        "child_stop": {
+          "latency_ms": {
+            "max": 2000,
+            "median": 1005.0,
+            "min": 10,
+            "n": 200,
+            "p95": 1900
+          },
+          "period_ms": 2000,
+          "samples_per_300s": [
+            150,
+            150
+          ],
+          "stop_no_slack_before_cleanup": 0,
+          "transient_250ms_missed": 176
+        },
+        "lan_label": {
+          "latency_ms": {
+            "max": 2000,
+            "median": 1005.0,
+            "min": 10,
+            "n": 200,
+            "p95": 1900
+          },
+          "period_ms": 2000,
+          "samples_per_300s": [
+            150,
+            150
+          ],
+          "transient_250ms_missed": 176
+        },
+        "policy_tls": {
+          "latency_ms": {
+            "max": 2000,
+            "median": 1005.0,
+            "min": 10,
+            "n": 200,
+            "p95": 1900
+          },
+          "period_ms": 2000,
+          "samples_per_300s": [
+            150,
+            150
+          ],
+          "transient_250ms_missed": 176
+        }
+      },
+      "periods_within_incumbent_sleep": true,
+      "profile": {
+        "child_stop": 2000,
+        "lan_label": 2000,
+        "name": "event-2",
+        "notify": true,
+        "policy_tls": 2000,
+        "readiness": false
+      },
+      "steady_https_stall_ms": null,
+      "steady_listen_loss_ms": null,
+      "synthetic_work_ms": 0,
+      "trial": {
+        "listener": {
+          "first_retry_ms": {
+            "max": 4000,
+            "median": 3005.0,
+            "min": 2010,
+            "n": 200,
+            "p95": 3900
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 57990,
+            "median": 56995.0,
+            "min": 56000,
+            "n": 200,
+            "p95": 57890
+          }
+        },
+        "tls": {
+          "first_retry_ms": {
+            "max": 4000,
+            "median": 3005.0,
+            "min": 2010,
+            "n": 200,
+            "p95": 3900
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 177990,
+            "median": 176995.0,
+            "min": 176000,
+            "n": 200,
+            "p95": 177890
+          }
+        }
+      },
+      "trial_if_timer_fires": {
+        "listener": {
+          "first_retry_ms": {
+            "max": 2050,
+            "median": 2050.0,
+            "min": 2010,
+            "n": 200,
+            "p95": 2050
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 57990,
+            "median": 57950.0,
+            "min": 57950,
+            "n": 200,
+            "p95": 57950
+          }
+        },
+        "tls": {
+          "first_retry_ms": {
+            "max": 2050,
+            "median": 2050.0,
+            "min": 2010,
+            "n": 200,
+            "p95": 2050
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 177990,
+            "median": 177950.0,
+            "min": 177950,
+            "n": 200,
+            "p95": 177950
+          }
+        }
+      }
+    },
+    {
+      "broker_exit_ms": null,
+      "child_exit_first_outer_attempt_ms": {
+        "max": 4250,
+        "median": 3130.0,
+        "min": 2010,
+        "n": 225,
+        "p95": 4140
+      },
+      "if_event_delivered": {
+        "child_stop": {
+          "max": 50,
+          "median": 50.0,
+          "min": 10,
+          "n": 225,
+          "p95": 50
+        },
+        "lan_label": {
+          "max": 50,
+          "median": 50.0,
+          "min": 10,
+          "n": 225,
+          "p95": 50
+        },
+        "policy_tls": {
+          "max": 50,
+          "median": 50.0,
+          "min": 10,
+          "n": 225,
+          "p95": 50
+        }
+      },
+      "no_event_or_lost": {
+        "child_stop": {
+          "latency_ms": {
+            "max": 2250,
+            "median": 1130.0,
+            "min": 10,
+            "n": 225,
+            "p95": 2140
+          },
+          "period_ms": 2250,
+          "samples_per_300s": [
+            133,
+            134
+          ],
+          "stop_no_slack_before_cleanup": 0,
+          "transient_250ms_missed": 201
+        },
+        "lan_label": {
+          "latency_ms": {
+            "max": 2250,
+            "median": 1130.0,
+            "min": 10,
+            "n": 225,
+            "p95": 2140
+          },
+          "period_ms": 2250,
+          "samples_per_300s": [
+            133,
+            134
+          ],
+          "transient_250ms_missed": 201
+        },
+        "policy_tls": {
+          "latency_ms": {
+            "max": 2250,
+            "median": 1130.0,
+            "min": 10,
+            "n": 225,
+            "p95": 2140
+          },
+          "period_ms": 2250,
+          "samples_per_300s": [
+            133,
+            134
+          ],
+          "transient_250ms_missed": 201
+        }
+      },
+      "periods_within_incumbent_sleep": true,
+      "profile": {
+        "child_stop": 2000,
+        "lan_label": 2000,
+        "name": "event-2",
+        "notify": true,
+        "policy_tls": 2000,
+        "readiness": false
+      },
+      "steady_https_stall_ms": null,
+      "steady_listen_loss_ms": null,
+      "synthetic_work_ms": 250,
+      "trial": {
+        "listener": {
+          "first_retry_ms": {
+            "max": 4250,
+            "median": 3130.0,
+            "min": 2010,
+            "n": 225,
+            "p95": 4140
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 57990,
+            "median": 56870.0,
+            "min": 55750,
+            "n": 225,
+            "p95": 57880
+          }
+        },
+        "tls": {
+          "first_retry_ms": {
+            "max": 4250,
+            "median": 3130.0,
+            "min": 2010,
+            "n": 225,
+            "p95": 4140
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 177990,
+            "median": 176870.0,
+            "min": 175750,
+            "n": 225,
+            "p95": 177880
+          }
+        }
+      },
+      "trial_if_timer_fires": {
+        "listener": {
+          "first_retry_ms": {
+            "max": 2050,
+            "median": 2050.0,
+            "min": 2010,
+            "n": 225,
+            "p95": 2050
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 57990,
+            "median": 57950.0,
+            "min": 57950,
+            "n": 225,
+            "p95": 57950
+          }
+        },
+        "tls": {
+          "first_retry_ms": {
+            "max": 2050,
+            "median": 2050.0,
+            "min": 2010,
+            "n": 225,
+            "p95": 2050
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 177990,
+            "median": 177950.0,
+            "min": 177950,
+            "n": 225,
+            "p95": 177950
+          }
+        }
+      }
+    },
+    {
+      "broker_exit_ms": null,
+      "child_exit_first_outer_attempt_ms": {
+        "max": 4600,
+        "median": 3305.0,
+        "min": 2010,
+        "n": 260,
+        "p95": 4470
+      },
+      "if_event_delivered": {
+        "child_stop": {
+          "max": 50,
+          "median": 50.0,
+          "min": 10,
+          "n": 260,
+          "p95": 50
+        },
+        "lan_label": {
+          "max": 50,
+          "median": 50.0,
+          "min": 10,
+          "n": 260,
+          "p95": 50
+        },
+        "policy_tls": {
+          "max": 50,
+          "median": 50.0,
+          "min": 10,
+          "n": 260,
+          "p95": 50
+        }
+      },
+      "no_event_or_lost": {
+        "child_stop": {
+          "latency_ms": {
+            "max": 2600,
+            "median": 1305.0,
+            "min": 10,
+            "n": 260,
+            "p95": 2470
+          },
+          "period_ms": 2600,
+          "samples_per_300s": [
+            115,
+            116
+          ],
+          "stop_no_slack_before_cleanup": 0,
+          "transient_250ms_missed": 236
+        },
+        "lan_label": {
+          "latency_ms": {
+            "max": 2600,
+            "median": 1305.0,
+            "min": 10,
+            "n": 260,
+            "p95": 2470
+          },
+          "period_ms": 2600,
+          "samples_per_300s": [
+            115,
+            116
+          ],
+          "transient_250ms_missed": 236
+        },
+        "policy_tls": {
+          "latency_ms": {
+            "max": 2600,
+            "median": 1305.0,
+            "min": 10,
+            "n": 260,
+            "p95": 2470
+          },
+          "period_ms": 2600,
+          "samples_per_300s": [
+            115,
+            116
+          ],
+          "transient_250ms_missed": 236
+        }
+      },
+      "periods_within_incumbent_sleep": true,
+      "profile": {
+        "child_stop": 2000,
+        "lan_label": 2000,
+        "name": "event-2",
+        "notify": true,
+        "policy_tls": 2000,
+        "readiness": false
+      },
+      "steady_https_stall_ms": null,
+      "steady_listen_loss_ms": null,
+      "synthetic_work_ms": 600,
+      "trial": {
+        "listener": {
+          "first_retry_ms": {
+            "max": 4600,
+            "median": 3305.0,
+            "min": 2010,
+            "n": 260,
+            "p95": 4470
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 57990,
+            "median": 56695.0,
+            "min": 55400,
+            "n": 260,
+            "p95": 57860
+          }
+        },
+        "tls": {
+          "first_retry_ms": {
+            "max": 4600,
+            "median": 3305.0,
+            "min": 2010,
+            "n": 260,
+            "p95": 4470
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 177990,
+            "median": 176695.0,
+            "min": 175400,
+            "n": 260,
+            "p95": 177860
+          }
+        }
+      },
+      "trial_if_timer_fires": {
+        "listener": {
+          "first_retry_ms": {
+            "max": 2050,
+            "median": 2050.0,
+            "min": 2010,
+            "n": 260,
+            "p95": 2050
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 57990,
+            "median": 57950.0,
+            "min": 57950,
+            "n": 260,
+            "p95": 57950
+          }
+        },
+        "tls": {
+          "first_retry_ms": {
+            "max": 2050,
+            "median": 2050.0,
+            "min": 2010,
+            "n": 260,
+            "p95": 2050
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 177990,
+            "median": 177950.0,
+            "min": 177950,
+            "n": 260,
+            "p95": 177950
+          }
+        }
+      }
+    },
+    {
+      "broker_exit_ms": null,
+      "child_exit_first_outer_attempt_ms": {
+        "max": 4000,
+        "median": 3005.0,
+        "min": 2010,
+        "n": 200,
+        "p95": 3900
+      },
+      "if_event_delivered": {
+        "child_stop": {
+          "max": 50,
+          "median": 50.0,
+          "min": 10,
+          "n": 200,
+          "p95": 50
+        },
+        "lan_label": {
+          "max": 50,
+          "median": 50.0,
+          "min": 10,
+          "n": 200,
+          "p95": 50
+        },
+        "policy_tls": {
+          "max": 50,
+          "median": 50.0,
+          "min": 10,
+          "n": 200,
+          "p95": 50
+        }
+      },
+      "no_event_or_lost": {
+        "child_stop": {
+          "latency_ms": {
+            "max": 2000,
+            "median": 1005.0,
+            "min": 10,
+            "n": 200,
+            "p95": 1900
+          },
+          "period_ms": 2000,
+          "samples_per_300s": [
+            150,
+            150
+          ],
+          "stop_no_slack_before_cleanup": 0,
+          "transient_250ms_missed": 176
+        },
+        "lan_label": {
+          "latency_ms": {
+            "max": 2000,
+            "median": 1005.0,
+            "min": 10,
+            "n": 200,
+            "p95": 1900
+          },
+          "period_ms": 2000,
+          "samples_per_300s": [
+            150,
+            150
+          ],
+          "transient_250ms_missed": 176
+        },
+        "policy_tls": {
+          "latency_ms": {
+            "max": 2000,
+            "median": 1005.0,
+            "min": 10,
+            "n": 200,
+            "p95": 1900
+          },
+          "period_ms": 2000,
+          "samples_per_300s": [
+            150,
+            150
+          ],
+          "transient_250ms_missed": 176
+        }
+      },
+      "periods_within_incumbent_sleep": true,
+      "profile": {
+        "child_stop": 2000,
+        "lan_label": 2000,
+        "name": "event-2-listen",
+        "notify": true,
+        "policy_tls": 2000,
+        "readiness": true
+      },
+      "steady_https_stall_ms": null,
+      "steady_listen_loss_ms": {
+        "max": 2000,
+        "median": 1005.0,
+        "min": 10,
+        "n": 200,
+        "p95": 1900
+      },
+      "synthetic_work_ms": 0,
+      "trial": {
+        "listener": {
+          "first_retry_ms": {
+            "max": 4000,
+            "median": 3005.0,
+            "min": 2010,
+            "n": 200,
+            "p95": 3900
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 57990,
+            "median": 56995.0,
+            "min": 56000,
+            "n": 200,
+            "p95": 57890
+          }
+        },
+        "tls": {
+          "first_retry_ms": {
+            "max": 4000,
+            "median": 3005.0,
+            "min": 2010,
+            "n": 200,
+            "p95": 3900
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 177990,
+            "median": 176995.0,
+            "min": 176000,
+            "n": 200,
+            "p95": 177890
+          }
+        }
+      },
+      "trial_if_timer_fires": {
+        "listener": {
+          "first_retry_ms": {
+            "max": 2050,
+            "median": 2050.0,
+            "min": 2010,
+            "n": 200,
+            "p95": 2050
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 57990,
+            "median": 57950.0,
+            "min": 57950,
+            "n": 200,
+            "p95": 57950
+          }
+        },
+        "tls": {
+          "first_retry_ms": {
+            "max": 2050,
+            "median": 2050.0,
+            "min": 2010,
+            "n": 200,
+            "p95": 2050
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 177990,
+            "median": 177950.0,
+            "min": 177950,
+            "n": 200,
+            "p95": 177950
+          }
+        }
+      }
+    },
+    {
+      "broker_exit_ms": null,
+      "child_exit_first_outer_attempt_ms": {
+        "max": 4250,
+        "median": 3130.0,
+        "min": 2010,
+        "n": 225,
+        "p95": 4140
+      },
+      "if_event_delivered": {
+        "child_stop": {
+          "max": 50,
+          "median": 50.0,
+          "min": 10,
+          "n": 225,
+          "p95": 50
+        },
+        "lan_label": {
+          "max": 50,
+          "median": 50.0,
+          "min": 10,
+          "n": 225,
+          "p95": 50
+        },
+        "policy_tls": {
+          "max": 50,
+          "median": 50.0,
+          "min": 10,
+          "n": 225,
+          "p95": 50
+        }
+      },
+      "no_event_or_lost": {
+        "child_stop": {
+          "latency_ms": {
+            "max": 2250,
+            "median": 1130.0,
+            "min": 10,
+            "n": 225,
+            "p95": 2140
+          },
+          "period_ms": 2250,
+          "samples_per_300s": [
+            133,
+            134
+          ],
+          "stop_no_slack_before_cleanup": 0,
+          "transient_250ms_missed": 201
+        },
+        "lan_label": {
+          "latency_ms": {
+            "max": 2250,
+            "median": 1130.0,
+            "min": 10,
+            "n": 225,
+            "p95": 2140
+          },
+          "period_ms": 2250,
+          "samples_per_300s": [
+            133,
+            134
+          ],
+          "transient_250ms_missed": 201
+        },
+        "policy_tls": {
+          "latency_ms": {
+            "max": 2250,
+            "median": 1130.0,
+            "min": 10,
+            "n": 225,
+            "p95": 2140
+          },
+          "period_ms": 2250,
+          "samples_per_300s": [
+            133,
+            134
+          ],
+          "transient_250ms_missed": 201
+        }
+      },
+      "periods_within_incumbent_sleep": true,
+      "profile": {
+        "child_stop": 2000,
+        "lan_label": 2000,
+        "name": "event-2-listen",
+        "notify": true,
+        "policy_tls": 2000,
+        "readiness": true
+      },
+      "steady_https_stall_ms": null,
+      "steady_listen_loss_ms": {
+        "max": 2250,
+        "median": 1130.0,
+        "min": 10,
+        "n": 225,
+        "p95": 2140
+      },
+      "synthetic_work_ms": 250,
+      "trial": {
+        "listener": {
+          "first_retry_ms": {
+            "max": 4250,
+            "median": 3130.0,
+            "min": 2010,
+            "n": 225,
+            "p95": 4140
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 57990,
+            "median": 56870.0,
+            "min": 55750,
+            "n": 225,
+            "p95": 57880
+          }
+        },
+        "tls": {
+          "first_retry_ms": {
+            "max": 4250,
+            "median": 3130.0,
+            "min": 2010,
+            "n": 225,
+            "p95": 4140
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 177990,
+            "median": 176870.0,
+            "min": 175750,
+            "n": 225,
+            "p95": 177880
+          }
+        }
+      },
+      "trial_if_timer_fires": {
+        "listener": {
+          "first_retry_ms": {
+            "max": 2050,
+            "median": 2050.0,
+            "min": 2010,
+            "n": 225,
+            "p95": 2050
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 57990,
+            "median": 57950.0,
+            "min": 57950,
+            "n": 225,
+            "p95": 57950
+          }
+        },
+        "tls": {
+          "first_retry_ms": {
+            "max": 2050,
+            "median": 2050.0,
+            "min": 2010,
+            "n": 225,
+            "p95": 2050
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 177990,
+            "median": 177950.0,
+            "min": 177950,
+            "n": 225,
+            "p95": 177950
+          }
+        }
+      }
+    },
+    {
+      "broker_exit_ms": null,
+      "child_exit_first_outer_attempt_ms": {
+        "max": 4600,
+        "median": 3305.0,
+        "min": 2010,
+        "n": 260,
+        "p95": 4470
+      },
+      "if_event_delivered": {
+        "child_stop": {
+          "max": 50,
+          "median": 50.0,
+          "min": 10,
+          "n": 260,
+          "p95": 50
+        },
+        "lan_label": {
+          "max": 50,
+          "median": 50.0,
+          "min": 10,
+          "n": 260,
+          "p95": 50
+        },
+        "policy_tls": {
+          "max": 50,
+          "median": 50.0,
+          "min": 10,
+          "n": 260,
+          "p95": 50
+        }
+      },
+      "no_event_or_lost": {
+        "child_stop": {
+          "latency_ms": {
+            "max": 2600,
+            "median": 1305.0,
+            "min": 10,
+            "n": 260,
+            "p95": 2470
+          },
+          "period_ms": 2600,
+          "samples_per_300s": [
+            115,
+            116
+          ],
+          "stop_no_slack_before_cleanup": 0,
+          "transient_250ms_missed": 236
+        },
+        "lan_label": {
+          "latency_ms": {
+            "max": 2600,
+            "median": 1305.0,
+            "min": 10,
+            "n": 260,
+            "p95": 2470
+          },
+          "period_ms": 2600,
+          "samples_per_300s": [
+            115,
+            116
+          ],
+          "transient_250ms_missed": 236
+        },
+        "policy_tls": {
+          "latency_ms": {
+            "max": 2600,
+            "median": 1305.0,
+            "min": 10,
+            "n": 260,
+            "p95": 2470
+          },
+          "period_ms": 2600,
+          "samples_per_300s": [
+            115,
+            116
+          ],
+          "transient_250ms_missed": 236
+        }
+      },
+      "periods_within_incumbent_sleep": true,
+      "profile": {
+        "child_stop": 2000,
+        "lan_label": 2000,
+        "name": "event-2-listen",
+        "notify": true,
+        "policy_tls": 2000,
+        "readiness": true
+      },
+      "steady_https_stall_ms": null,
+      "steady_listen_loss_ms": {
+        "max": 2600,
+        "median": 1305.0,
+        "min": 10,
+        "n": 260,
+        "p95": 2470
+      },
+      "synthetic_work_ms": 600,
+      "trial": {
+        "listener": {
+          "first_retry_ms": {
+            "max": 4600,
+            "median": 3305.0,
+            "min": 2010,
+            "n": 260,
+            "p95": 4470
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 57990,
+            "median": 56695.0,
+            "min": 55400,
+            "n": 260,
+            "p95": 57860
+          }
+        },
+        "tls": {
+          "first_retry_ms": {
+            "max": 4600,
+            "median": 3305.0,
+            "min": 2010,
+            "n": 260,
+            "p95": 4470
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 177990,
+            "median": 176695.0,
+            "min": 175400,
+            "n": 260,
+            "p95": 177860
+          }
+        }
+      },
+      "trial_if_timer_fires": {
+        "listener": {
+          "first_retry_ms": {
+            "max": 2050,
+            "median": 2050.0,
+            "min": 2010,
+            "n": 260,
+            "p95": 2050
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 57990,
+            "median": 57950.0,
+            "min": 57950,
+            "n": 260,
+            "p95": 57950
+          }
+        },
+        "tls": {
+          "first_retry_ms": {
+            "max": 2050,
+            "median": 2050.0,
+            "min": 2010,
+            "n": 260,
+            "p95": 2050
+          },
+          "no_time_left": 0,
+          "window_left_at_retry_ms": {
+            "max": 177990,
+            "median": 177950.0,
+            "min": 177950,
+            "n": 260,
+            "p95": 177950
+          }
+        }
+      }
+    }
+  ],
+  "claim_budget": 3,
+  "device_measured": false,
+  "event_if_available_ms": 50,
+  "fit_allowed": false,
+  "horizon_ms": 300000,
+  "launcher_loss_unlocked": {
+    "0": {
+      "max": 15000,
+      "median": 7505.0,
+      "min": 10,
+      "n": 1500,
+      "p95": 14250
+    },
+    "250": {
+      "max": 15250,
+      "median": 7630.0,
+      "min": 10,
+      "n": 1525,
+      "p95": 14490
+    },
+    "600": {
+      "max": 15600,
+      "median": 7805.0,
+      "min": 10,
+      "n": 1560,
+      "p95": 14820
+    }
+  },
+  "lifetime_ms": {
+    "listener": 60000,
+    "tls": 180000
+  },
+  "managed_child_loss": {
+    "0": {
+      "max": 1000,
+      "median": 505.0,
+      "min": 10,
+      "n": 100,
+      "p95": 950
+    },
+    "250": {
+      "max": 1250,
+      "median": 630.0,
+      "min": 10,
+      "n": 125,
+      "p95": 1190
+    },
+    "600": {
+      "max": 1600,
+      "median": 805.0,
+      "min": 10,
+      "n": 160,
+      "p95": 1520
+    }
+  },
+  "managed_startup": {
+    "max_address_wait_sleeps": 90,
+    "samples": 41,
+    "sleep_ms": 1000
+  },
+  "origin": "synthetic-phases",
+  "phase_step_ms": 10,
+  "s55_stop_sleep_budget_ms": 5000,
+  "schema": "web-recovery-v1",
+  "source": "ab2001cca92182ee5bfafc0fa1681532178173c1"
+}

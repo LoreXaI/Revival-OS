@@ -1180,6 +1180,63 @@ La shell di misura ha usato un tick di sistema, incluso nel totale. Il mount NFS
 
 [Contatori ed errori](evidence/eth06/idle-h3-v1/measurement.json) · [Metodo](evidence/eth06/idle-h3-v1/manifest.json) · [Impronte](evidence/eth06/idle-h3-v1/SHA256SUMS.txt)
 
+### Quanto costa la supervisione web a riposo
+
+**Conviene ridurre il lavoro di ogni giro e conservare i due secondi di attesa.** Il prototipo più economico in QEMU abbina la policy LAN ottimizzata a un lettore C per la configurazione della porta. Porta il ciclo da 36 a 24 creazioni, senza un nuovo demone. Rimane uno strumento del laboratorio. Sulla p1 b9 restano le verifiche originali.
+
+#### Che cosa occupa il ciclo
+
+In dodici avvii ARM926 archiviati si ricostruiscono **1.321 cicli completi e 43.554 nascite**. Le 654 iterazioni originali hanno tutte 36 task, di cui 23 con exec e 13 senza. Le 667 con la policy SYS-01 ne hanno 30. La traccia contiene parentela, eseguibili e uscite. I dettagli delle operazioni shell sono ricostruiti dal codice per l'indirizzo privato stabile della prova.
+
+| Fase autonoma a regime | b9 | Shell SYS-01 | Lavoro osservato o ricostruito |
+|---|---:|---:|---|
+| LAN, interfaccia e portante | 16 | 11 | Selezione, metadati, indirizzo corrente, prefisso, convalida e calcolo rete |
+| Policy e identità TLS | 19 | 18 | Identità di esecuzione, due fotografie dei metadati, porta, bind, trial, indirizzo e digest |
+| Attesa | 1 | 1 | Avvio di sleep dopo il lavoro |
+| **Totale** | **36** | **30** | Il supervisore è già residente |
+
+La policy SYS-01 concentra in un solo awk i tre passaggi di verifica e calcolo della rete. Toglie anche un processo di pipe alla convalida dell'indirizzo nel percorso TLS. Restano necessari i controlli in entrambi i punti di ingresso. Le letture dei metadati prima e dopo rilevano cambi concorrenti. Una differenza produce il codice 75 e il chiamante rilegge la configurazione effettiva. Il digest rileva cambi del contenuto. Ridurre queste verifiche alla sola data del file cambierebbe la copertura.
+
+Con termica uguale e dischi simulati in standby la traccia storica registra 109 cicli completi originali (3.924 nascite più 56 ai bordi) e 112 ottimizzati. Il tempo CPU guest dei soli discendenti per ciclo passa da 547,25 a 496,82 ms. Nel primo caso LAN, policy TLS e processo sleep assorbono rispettivamente 245,99, 287,87 e 13,39 ms. Il tempo addormentato è escluso. Il periodo mediano è 2,570 s, perché ai 2 s si somma il lavoro.
+
+#### Confronto isolato ARM926
+
+Un nuovo guest minimale esegue il corpo del ciclo autonomo con la vera BusyBox e una rete virtuale priva di uplink. Otto giri per variante in ordine alternato. La CPU comprende PID 1 e figli attesi, a differenza dei soli discendenti nella traccia storica. Tutti i rapporti della tabella usano lo stesso avvio.
+
+| Variante | Task per ciclo | Tick CPU medi | Differenza CPU guest da b9 |
+|---|---:|---:|---:|
+| Policy b9 | 36 | 44,875 | riferimento |
+| Shell SYS-01 | 30 | 41,625 | −7,2% |
+| Shell SYS-01 con stat nel lettore | 28 | 39,000 | −13,1% |
+| Shell SYS-01 con lettore C | 24 | 34,250 | −23,7% |
+
+Il lettore C sostituisce solo la lettura del deposito autonomo e di auto-port. Riunisce controlli di proprietario, modo, link, selezione native e formato canonico. Conserva la logica TLS esterna, delega il bind IP alla shell e in quel caso può aggiungere una chiamata. Il guest ha superato 19 verifiche per variante e il rifiuto con helper assente, **77/77**. Sono inclusi cambio prima del giro, sostituzione durante la lettura, permessi, link e porte invalide. Mancano ancora prove di recupero con servizi completi e tutte le possibili concorrenze fra scrittori e lettori.
+
+#### Disponibilità e recupero
+
+- **Processo locale.** Il ciclo verifica il launcher figlio e lo stop, rilegge LAN, hostname, selezione e identità. Il launcher attende il lighttpd nativo. Il lock del worker può rimanere occupato anche dopo la perdita del genitore.
+- **Listener.** In avvio il percorso autonomo controlla fino a 11 volte indirizzo, porta, UID e stato LISTEN. A regime discovery può ritirare l'annuncio se il listener manca. Il ritiro non riavvia il servizio. Il percorso gestito legacy è distinto, con attesa di 1 s e fino a 41 controlli iniziali.
+- **HTTPS completo.** Nessun handshake o GET nel ciclo. Un socket aperto con server bloccato può sfuggire indefinitamente. Una verifica applicativa dovrebbe osservare TLS, risposta HTTP e contenuto atteso, con costi e criteri di recupero propri.
+
+La simulazione sposta un guasto persistente su una griglia di 10 ms. I valori riportati assumono lavoro nullo. Gli allegati considerano anche 250 e 600 ms. Il ritardo è quello fino al prossimo controllo, prima di eventuale arresto, pulizia e riavvio.
+
+| Attesa dopo il lavoro | Controlli in 300 s | P95 simulato | Massimo | Fasi che esauriscono i 5 s di attesa di S55 prima della pulizia |
+|---|---:|---:|---:|---:|
+| 1 s | 300 | 0,95 s | 1 s | 0/100 |
+| 2 s | 150 | 1,90 s | 2 s | 0/200 |
+| 5 s | 60 | 4,75 s | 5 s | 1/500 |
+| 15 s | 20 | 14,25 s | 15 s | 1.001/1.500 |
+
+Separare i controlli locali a 2 s dalla policy a 15 s ritarda anche il cambio dell'identità se la notifica va persa. Un trial del listener da 60 s conserverebbe soltanto 43 s al primo nuovo tentativo nel caso peggiore ideale, contro 56 s oggi. Le scadenze possono scattare senza scrittura. Un evento può anticipare il controllo completo mantenendo la scadenza ordinaria, senza spostarla. Il supervisore esterno attende 15 s oltre al lavoro. Restano invariati stop volontario, lock, manutenzione, shutdown e massimo di tre tentativi fra riarmi. I tempi di attesa dei figli impediscono di garantire una durata assoluta del recupero.
+
+#### Quanto valgono i 100 ms al secondo
+
+Sul NAS la misura disponibile è **210,94 ms di CPU occupata al secondo per tutto il sistema**. In QEMU web e TLS pesano insieme per il 49,21% del tempo attribuito. Trasferendo tale quota al NAS si ottengono 103,8 ms/s. È un'ipotesi forte che comprende l'intera famiglia web. Manca una misura fisica per processo.
+
+Applicando anche il rapporto dei tick del guest minimale e tenendo conto dei cicli più ravvicinati, la variante con C risparmierebbe **22,6 ms/s** in quello scenario. Con quote ipotetiche del 25% e 75% il risparmio diventa 12,0 e 32,8 ms/s. Sono sensibilità, senza intervallo di confidenza. Il dato di 36,33 ms per GET riguarda invece il worker Samba e dipende dal numero di trasferimenti. Nessuna modifica alle previsioni congelate.
+
+[Mappa delle nascite](evidence/eth06/web-supervision-v1/cycles.json) · [Confronto ARM926](evidence/eth06/web-supervision-v1/guest.json) · [Frequenze e recupero](evidence/eth06/web-supervision-v1/recovery.json) · [Sensibilità CPU](evidence/eth06/web-supervision-v1/sensitivity.json) · [Fonti e riproduzione](evidence/eth06/web-supervision-v1/manifest.json) · [Impronte](evidence/eth06/web-supervision-v1/SHA256SUMS.txt)
+
 ### Quiete dei servizi r5 in QEMU
 
 **Il controllo termico crea processi anche a ventola stabile.** A parità di comando PIC abbiamo osservato sia 15 sia 31 creazioni per ciclo. La differenza segue il riesame della cache dischi. La maggiore differenza fra gli scenari completi riguarda invece il ciclo di controllo dei due server della dashboard. Sul NAS conosciamo gli estremi della quiete, ma mancano il genitore di ciascun task e la modalità del lanciatore web.

@@ -1,0 +1,208 @@
+{
+  "attachments": {
+    "cycles.json": "f1086eb017372aa8bafbe4d417940e771b33cf2a763c973429e8693528be7dba",
+    "guest.json": "b5b63a7ca9e82668d4d3e3a1461863e7b9214478ed20be83ad942c56247ad320",
+    "recovery.json": "23c2b728ef3e0319fe25a2c316a105720a915ca33fb6b33a24d7d583b55d7a64",
+    "sensitivity.json": "1e438600d4d28d655dc4058b2db07bb7483a2a0c9e87ab56784fcfdafbd981ef"
+  },
+  "conditions": "Laboratorio offline. Dodici tracce storiche da 300 s e un guest ARM926 isolato, 8 cicli per variante e 19 controlli per variante più helper assente. Listener già dichiarato pronto. Nessuna richiesta HTTPS.",
+  "limits": "Il costo TCG dipende dalla configurazione del guest. Nessuna attribuzione fisica per PID, nessun nuovo dato del NAS, nessuna ricalibrazione o modifica del firmware. Le fasi sono ipotesi e non certificano la disponibilità HTTPS.",
+  "reproduce": [
+    "sha256sum -c SHA256SUMS.txt",
+    "Aprire README.md in tools/kirkwood-sim/qk01/eth06/observer/idle/web_census alla revisione indicata. Da lì eseguire python3 -B -m unittest, web_recovery.py e sensitivity.py con i percorsi indicati. Il replay di web_census.py richiede le tracce private. bench.py richiede i materiali QK-01 e la toolchain. Il digest della console e i tempi possono variare."
+  ],
+  "sources": {
+    "b9": [
+      {
+        "commit": "ab2001cca92182ee5bfafc0fa1681532178173c1",
+        "path": "buildroot/package/revival-lan-observer/S55revival-observer",
+        "sha256": "da75f71518f0c398ad467bf6ec573492090137cc804bd7fd1f92058d9d532ef7"
+      },
+      {
+        "commit": "ab2001cca92182ee5bfafc0fa1681532178173c1",
+        "path": "buildroot/package/revival-lan-observer/revival-observer",
+        "sha256": "aba26eab234f86c1d0e646541894a72c8b36a2d587eefe51fa5b4e57eca3901f"
+      },
+      {
+        "commit": "ab2001cca92182ee5bfafc0fa1681532178173c1",
+        "path": "buildroot/package/revival-lan-observer/revival-observer-auto",
+        "sha256": "66e86d6eeb3a2b51e29802ddfa97280e7bcfc0d4e66eaeaa3e2ee10d6f7f2ec3"
+      },
+      {
+        "commit": "ab2001cca92182ee5bfafc0fa1681532178173c1",
+        "path": "buildroot/package/revival-lan-observer/revival-web-listener",
+        "sha256": "25e039edb22c2cc158fdd422da5e4d33e609ce917377d722c9f802fa65ad74f1"
+      },
+      {
+        "commit": "ab2001cca92182ee5bfafc0fa1681532178173c1",
+        "path": "buildroot/package/revival-lan-observer/revival-web-tls",
+        "sha256": "388fbccfbdf9c4bc5da4846cdb726dd1398cf890abe8aa32346dfc601c42c95c"
+      },
+      {
+        "commit": "ab2001cca92182ee5bfafc0fa1681532178173c1",
+        "path": "buildroot/package/revival-lan-observer/web-access-policy.sh",
+        "sha256": "1ecde8e9dfbdc6c0ce0f4e23953be857b441bcf644212c17fca77bc38b8c7d1c"
+      },
+      {
+        "commit": "ab2001cca92182ee5bfafc0fa1681532178173c1",
+        "path": "buildroot/package/revival-lan-observer/revival-web-provision",
+        "sha256": "a04a5d7566504825daa451be73c5b61ca0a67027668b486f04ee5fcb9af00ef2"
+      },
+      {
+        "commit": "ab2001cca92182ee5bfafc0fa1681532178173c1",
+        "path": "buildroot/package/revival-lan-observer/web-certificate.c",
+        "sha256": "5e11efc91097196bfab9164212267f037ebc55917ec2a737b28679023a3f5ba6"
+      },
+      {
+        "commit": "ab2001cca92182ee5bfafc0fa1681532178173c1",
+        "path": "buildroot/package/revival-lan-observer/web-tls-identity.c",
+        "sha256": "1984b39e551d9b811b25999a23bd4cb215917224e5d8c073f3694ffb2c30ae91"
+      },
+      {
+        "commit": "ab2001cca92182ee5bfafc0fa1681532178173c1",
+        "path": "buildroot/package/revival-lan-observer/test-web-auth-qemu.py",
+        "sha256": "2298fd0a9bce2abac6ef9340e31d7e3bb6f57639c92348207610b3017dee9cd4"
+      },
+      {
+        "commit": "ab2001cca92182ee5bfafc0fa1681532178173c1",
+        "path": "buildroot/full-system/service-recovery.sh",
+        "sha256": "5a64a1aa2f15d91dac6f01ed0aad78f138f2ac57aa820ad7e1fe8cb197ad2695"
+      },
+      {
+        "commit": "ab2001cca92182ee5bfafc0fa1681532178173c1",
+        "path": "buildroot/full-system/revival-supervise",
+        "sha256": "ed83fb7a6919da8d3755edece80768fb2e0ae3f665200ddbd7523ae3483d1a7a"
+      },
+      {
+        "commit": "ab2001cca92182ee5bfafc0fa1681532178173c1",
+        "path": "buildroot/full-system/network-native",
+        "sha256": "18094269d153b7d4f25712a8db2e3353e0cc3efb5b65e813e4727b3425c84506"
+      },
+      {
+        "commit": "ab2001cca92182ee5bfafc0fa1681532178173c1",
+        "path": "buildroot/full-system/discovery/revival-discovery",
+        "sha256": "d02431794fe95eea921cb266361c5c9c730a41c4c1418b513815737dbeb43afb"
+      },
+      {
+        "commit": "ab2001cca92182ee5bfafc0fa1681532178173c1",
+        "path": "buildroot/full-system/test-service-supervision.py",
+        "sha256": "be52bfab7b1cf934936bb4f4b74722b0c62879f2f327409e5c08c6ec775da894"
+      },
+      {
+        "commit": "ab2001cca92182ee5bfafc0fa1681532178173c1",
+        "path": "recovery/firstboot-qualification/network-common",
+        "sha256": "673f50e31a4e7394eff84d77b6ee37519d07f6a9bfa16f8955c6b00ca8eee550"
+      }
+    ],
+    "sim": [
+      {
+        "commit": "fc83501cf36c04edd90d1e1ad514f8bb8adf9406",
+        "path": "tools/kirkwood-sim/qk01/eth06/observer/idle/web_census/README.md",
+        "sha256": "c9caaa84264473a9e0331132246e2a79759feec4c66a7bd002a4ee56f0238f3d"
+      },
+      {
+        "commit": "fc83501cf36c04edd90d1e1ad514f8bb8adf9406",
+        "path": "tools/kirkwood-sim/qk01/eth06/observer/idle/web_census/bench.py",
+        "sha256": "29ffac6ac0decb729ec39e355e614ac2911eece02a9ac666032d752a346ad3a5"
+      },
+      {
+        "commit": "fc83501cf36c04edd90d1e1ad514f8bb8adf9406",
+        "path": "tools/kirkwood-sim/qk01/eth06/observer/idle/web_census/checks.sh",
+        "sha256": "7b2773993eec74b08598a71815eb5b65a1b599a94550eff9edd6200f2f573061"
+      },
+      {
+        "commit": "fc83501cf36c04edd90d1e1ad514f8bb8adf9406",
+        "path": "tools/kirkwood-sim/qk01/eth06/observer/idle/web_census/guest.sh",
+        "sha256": "a1b9718fb702bbcd14e735db9638794c99f1f49d9d4bb796ce8a5a0cd3d0ddda"
+      },
+      {
+        "commit": "fc83501cf36c04edd90d1e1ad514f8bb8adf9406",
+        "path": "tools/kirkwood-sim/qk01/eth06/observer/idle/web_census/inject.py",
+        "sha256": "7c133c3489d515936327b5df9b497b2f064d4b5bde9e83feee37ddb40bebffca"
+      },
+      {
+        "commit": "fc83501cf36c04edd90d1e1ad514f8bb8adf9406",
+        "path": "tools/kirkwood-sim/qk01/eth06/observer/idle/web_census/observer-stat.sh",
+        "sha256": "f72f165f77b2fcf14c4a165ecf8c7cc6eaf924a95a96c939fb65d69a86066123"
+      },
+      {
+        "commit": "fc83501cf36c04edd90d1e1ad514f8bb8adf9406",
+        "path": "tools/kirkwood-sim/qk01/eth06/observer/idle/web_census/observer-store.sh",
+        "sha256": "9122484a0d7ee0c852b56ca3da9edcdc9f4a90ba9a5137ca0c8a18a571a6e28b"
+      },
+      {
+        "commit": "fc83501cf36c04edd90d1e1ad514f8bb8adf9406",
+        "path": "tools/kirkwood-sim/qk01/eth06/observer/idle/web_census/sensitivity.py",
+        "sha256": "b60d970e7a3704b3d5bd15ed2df16d6ff99596c6b3dfd67d666bb61a933adb74"
+      },
+      {
+        "commit": "fc83501cf36c04edd90d1e1ad514f8bb8adf9406",
+        "path": "tools/kirkwood-sim/qk01/eth06/observer/idle/web_census/store.c",
+        "sha256": "e7ce03bdc2ad9ac199e75a5efc957929901c0c95f721c9aeba9a80e7bab526d2"
+      },
+      {
+        "commit": "fc83501cf36c04edd90d1e1ad514f8bb8adf9406",
+        "path": "tools/kirkwood-sim/qk01/eth06/observer/idle/web_census/test_sensitivity.py",
+        "sha256": "ab0be032a1e318c9341ef1594f3386d52c52261174a68142041ef5ce65c3b9bb"
+      },
+      {
+        "commit": "fc83501cf36c04edd90d1e1ad514f8bb8adf9406",
+        "path": "tools/kirkwood-sim/qk01/eth06/observer/idle/web_census/test_web_census.py",
+        "sha256": "72a5023791d9bacb0299788ad59c842ffec1195285092dc2067b44d42b51335c"
+      },
+      {
+        "commit": "fc83501cf36c04edd90d1e1ad514f8bb8adf9406",
+        "path": "tools/kirkwood-sim/qk01/eth06/observer/idle/web_census/test_web_recovery.py",
+        "sha256": "2ecefa70a2c7667001c6a0857200993bfcf307c19824de5e4ddf2986b5875fa9"
+      },
+      {
+        "commit": "fc83501cf36c04edd90d1e1ad514f8bb8adf9406",
+        "path": "tools/kirkwood-sim/qk01/eth06/observer/idle/web_census/web_census.py",
+        "sha256": "4bcda35019135caf19a4860dbf5dfae06981a189f75ed21512eb05849d1ec5fd"
+      },
+      {
+        "commit": "fc83501cf36c04edd90d1e1ad514f8bb8adf9406",
+        "path": "tools/kirkwood-sim/qk01/eth06/observer/idle/web_census/web_recovery.py",
+        "sha256": "be2b2a79f86534e4b90fd5e098c2683cd53f0e196af07d09947d878e62760fab"
+      }
+    ],
+    "simulation_inputs": [
+      {
+        "commit": "94f7e9429abfecb135884833a3c83432442d19ef",
+        "path": "wiki/docs/testing/evidence/eth06/idle-census-v1/simulation.json",
+        "sha256": "aa7d927e67b4a018953e860aa5bb411a755b28e39f6c71c2f054a0acf41d85c8"
+      },
+      {
+        "commit": "94f7e9429abfecb135884833a3c83432442d19ef",
+        "path": "wiki/docs/testing/evidence/eth06/idle-h3-v1/measurement.json",
+        "sha256": "78d549728a21a9c0c84030a6e1e5e481652bff13cb8bd37faa69c2ace6e75073"
+      }
+    ],
+    "sys01": [
+      {
+        "commit": "f4f1d65c42e7f3d81e6fda787e8acd41bd773411",
+        "path": "buildroot/package/revival-lan-observer/web-access-policy.sh",
+        "sha256": "9534d974cbd26ee150e39cc3550df76e296779013f6fc106dedc36982edd745f"
+      },
+      {
+        "commit": "f4f1d65c42e7f3d81e6fda787e8acd41bd773411",
+        "path": "buildroot/package/revival-lan-observer/test-web-cycle.py",
+        "sha256": "e094efa3eb0173d4955e23e5a4d7d5e3c010eb1ea43431ea4d5fbfd5572d9f94"
+      },
+      {
+        "commit": "f4f1d65c42e7f3d81e6fda787e8acd41bd773411",
+        "path": "wiki/docs/testing/evidence/sys-01/v1/checks.json",
+        "sha256": "5a438ccbeaea8b6c25a709e4f49340e3e0eaef91269f28e0dede9c160e63e81d"
+      },
+      {
+        "commit": "f4f1d65c42e7f3d81e6fda787e8acd41bd773411",
+        "path": "wiki/docs/testing/evidence/sys-01/operational-v1/integrated.json",
+        "sha256": "ccc40aa8a182cc2712708efd68a479333b178b5bfce26ffbc712348078cabf87"
+      }
+    ]
+  },
+  "topic": "eth06",
+  "transformation": "Verifica sequenze di parentela, exec e uscita. Confronto di quattro implementazioni a sleep invariato. Griglia di fase con incrementi di 10 ms. Scenari di quota web 25%, quota guest storica e 75%.",
+  "units": "Nascite per ciclo. Runtime storico dei figli in ns. CPU guest PID 1 con figli attesi in tick da 10 ms. Ritardi simulati in ms. Sensibilità CPU in ms per secondo.",
+  "version": "web-supervision-v1"
+}

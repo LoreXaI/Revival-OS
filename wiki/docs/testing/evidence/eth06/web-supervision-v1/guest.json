@@ -1,0 +1,181 @@
+{
+  "checks_per_variant": [
+    "auto",
+    "direct-ip",
+    "low",
+    "high",
+    "device",
+    "small",
+    "large",
+    "null",
+    "newline",
+    "leading",
+    "malformed",
+    "mode",
+    "owner",
+    "hardlink",
+    "symlink",
+    "swapped",
+    "native",
+    "native-mode",
+    "during"
+  ],
+  "console_sha256": "bf6c6ae6059b307481745929d078c76e337bea478b5ea20ac0371074b500341b",
+  "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+  "files": {
+    "bin/busybox": "2140553f24b1b34d1e29cba688e003dab85dca619bee1d67102a1e748979a897",
+    "checks.sh": "7b2773993eec74b08598a71815eb5b65a1b599a94550eff9edd6200f2f573061",
+    "etc/revival/network-common": "673f50e31a4e7394eff84d77b6ee37519d07f6a9bfa16f8955c6b00ca8eee550",
+    "init": "7ec74c6227461496b51fe693b82721d4d6cffd09b23c076b5ff023c1e93eb877",
+    "lib/ld-linux.so.3": "daaa066fce352eaee6434b2407a34c09c9dca7f5568fa939f8714a8803c23950",
+    "lib/libc.so.6": "e30f3a0e7476f722a283f638ecdbf8d40d1e822db6651d0bc8e1e10f30522a25",
+    "lib/libresolv.so.2": "2849b563a5d40e1485059e18e054ae91e94fe018d83083bd44f235cd40b7b63d",
+    "opaque": "ddd27fe4398c0afe7c4796e76b71f47f8d05a7abe2fcde625056ef56bd52ec75",
+    "policy-base": "1ecde8e9dfbdc6c0ce0f4e23953be857b441bcf644212c17fca77bc38b8c7d1c",
+    "policy-c": "9534d974cbd26ee150e39cc3550df76e296779013f6fc106dedc36982edd745f",
+    "policy-shell": "9534d974cbd26ee150e39cc3550df76e296779013f6fc106dedc36982edd745f",
+    "policy-stat": "9534d974cbd26ee150e39cc3550df76e296779013f6fc106dedc36982edd745f",
+    "qk-web": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "race-base": "57138da855c68eec02f1e07a786fcbc4e6e71f6d60aa0cc026b017197ba734e6",
+    "race-c": "8aef5f8c0ca5b7c50e82e47bbc18553b62c0b2a98b44a9612634849c265e213e",
+    "race-shell": "57138da855c68eec02f1e07a786fcbc4e6e71f6d60aa0cc026b017197ba734e6",
+    "race-stat": "c96d37cbe8793472ae57e4ab6065ed317a12bd5f338e31a6c4f36c155bc37b60",
+    "tls-base": "388fbccfbdf9c4bc5da4846cdb726dd1398cf890abe8aa32346dfc601c42c95c",
+    "tls-c": "29f9a7aec3c79dc768007a9ce4e904346ef9a371ee20ad95eabe8a3bcd91fb39",
+    "tls-shell": "388fbccfbdf9c4bc5da4846cdb726dd1398cf890abe8aa32346dfc601c42c95c",
+    "tls-stat": "94b3a8f879a7849612aa30c7c3d1be0fe5d7a50db76bafaf1fb384676b95d87c",
+    "usr/libexec/revival-observer/store-read": "f7242547b64eefb4153973b758142320086ff7ea9ed81b4fd32524b1ba3e641e",
+    "usr/libexec/revival/network-native": "18094269d153b7d4f25712a8db2e3353e0cc3efb5b65e813e4727b3425c84506"
+  },
+  "kernel": "2c0e1ba396acbaff5b01d05bbde7bfcb185c194026034667d1f4860631116819",
+  "order": [
+    "base",
+    "shell",
+    "stat",
+    "c",
+    "c",
+    "stat",
+    "shell",
+    "base",
+    "base",
+    "shell",
+    "stat",
+    "c",
+    "c",
+    "stat",
+    "shell",
+    "base",
+    "base",
+    "shell",
+    "stat",
+    "c",
+    "c",
+    "stat",
+    "shell",
+    "base",
+    "base",
+    "shell",
+    "stat",
+    "c",
+    "c",
+    "stat",
+    "shell",
+    "base"
+  ],
+  "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+  "schema": "web-cycle-qk-v1",
+  "variants": {
+    "base": {
+      "cpu_ticks": [
+        45,
+        46,
+        47,
+        45,
+        45,
+        44,
+        44,
+        43
+      ],
+      "mean_ticks": 44.875,
+      "processes": [
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36
+      ]
+    },
+    "c": {
+      "cpu_ticks": [
+        35,
+        34,
+        34,
+        35,
+        35,
+        33,
+        34,
+        34
+      ],
+      "mean_ticks": 34.25,
+      "processes": [
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24,
+        24
+      ]
+    },
+    "shell": {
+      "cpu_ticks": [
+        42,
+        42,
+        42,
+        41,
+        40,
+        42,
+        42,
+        42
+      ],
+      "mean_ticks": 41.625,
+      "processes": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ]
+    },
+    "stat": {
+      "cpu_ticks": [
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39
+      ],
+      "mean_ticks": 39,
+      "processes": [
+        28,
+        28,
+        28,
+        28,
+        28,
+        28,
+        28,
+        28
+      ]
+    }
+  }
+}

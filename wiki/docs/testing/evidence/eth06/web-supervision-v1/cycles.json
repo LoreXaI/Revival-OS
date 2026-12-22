@@ -1,0 +1,1315 @@
+{
+  "cases": {
+    "near-both": {
+      "births_checked": 3330,
+      "console_trace_sha256": [
+        "e63ba43e4eb06d666f1ce739cb14ac762ce76b69f5bf95fd2ec621f43498216f",
+        "09507133edf078a136e51e95a00f51973735c244e6073942c77b9f39495c0469"
+      ],
+      "cycles": 111,
+      "edge_births_excluded": 55,
+      "guest_runtime_ns_sum_by_phase": {
+        "lan": 21691059632,
+        "sleep": 1480846588,
+        "tls_policy": 31787133415
+      },
+      "guest_runtime_ns_sum_by_slot": [
+        1101181319,
+        1741822318,
+        1815270205,
+        5618758168,
+        1851090582,
+        651403371,
+        1956515532,
+        1893376575,
+        1555888244,
+        632089969,
+        2873663349,
+        6079797234,
+        1816132486,
+        1182123398,
+        1740548081,
+        1755009038,
+        1820074658,
+        1073418202,
+        1789676188,
+        1851253537,
+        612332997,
+        1677917427,
+        755163415,
+        2614574166,
+        624937298,
+        1775409287,
+        1688744352,
+        1187482547,
+        1742539104,
+        1480846588
+      ],
+      "mapping": "web_patch",
+      "period_median_ns": 2520223000
+    },
+    "near-fan": {
+      "births_checked": 3960,
+      "console_trace_sha256": [
+        "34261975ec3b74b0f59c509f487deccf1410856fbde2ee5b1b234553a79e0248",
+        "7e4ad932115f65de8fd009400f0a37ec8bb2db40cd97beca7c00b4e26a59e285"
+      ],
+      "cycles": 110,
+      "edge_births_excluded": 36,
+      "guest_runtime_ns_sum_by_phase": {
+        "lan": 26942808282,
+        "sleep": 1465049505,
+        "tls_policy": 31563628780
+      },
+      "guest_runtime_ns_sum_by_slot": [
+        1380145907,
+        1726725950,
+        1765133535,
+        5564420270,
+        1835222729,
+        645767126,
+        1936544733,
+        1877187201,
+        1539557199,
+        600250832,
+        2141598661,
+        517213624,
+        617645713,
+        2016196109,
+        604310118,
+        2174888575,
+        5948194282,
+        1799145988,
+        1175935541,
+        1720575808,
+        1737171490,
+        1801440037,
+        1063178628,
+        1772110899,
+        1832182165,
+        601175536,
+        1664039663,
+        744272458,
+        590733208,
+        2164117654,
+        621424336,
+        1760976656,
+        1668916692,
+        1179258164,
+        1718779575,
+        1465049505
+      ],
+      "mapping": "baseline",
+      "period_median_ns": 2570022500
+    },
+    "near-ref": {
+      "births_checked": 3888,
+      "console_trace_sha256": [
+        "0ba4cf8e87a941abcfe1b3e3374485f9e2e2ec17ff0e22a07cc93182c96dc4ba",
+        "614a20c75db3b8690c72e5467f16bf1a5bfe77a35acee7b6fefa6438f6429c7c"
+      ],
+      "cycles": 108,
+      "edge_births_excluded": 36,
+      "guest_runtime_ns_sum_by_phase": {
+        "lan": 26854580519,
+        "sleep": 1489148745,
+        "tls_policy": 31192451887
+      },
+      "guest_runtime_ns_sum_by_slot": [
+        1382079661,
+        1738104079,
+        1812275665,
+        5516823834,
+        1808767955,
+        634258377,
+        1909747337,
+        1844015163,
+        1553827077,
+        579400333,
+        2148055103,
+        576283664,
+        570245332,
+        2022320161,
+        581830206,
+        2176546572,
+        5914225021,
+        1773124688,
+        1156352652,
+        1698885832,
+        1716247777,
+        1776787450,
+        1052055532,
+        1748227950,
+        1801879200,
+        602824830,
+        1636512660,
+        738518027,
+        589598705,
+        2140526293,
+        608584334,
+        1738534086,
+        1646899822,
+        1159847250,
+        1692819778,
+        1489148745
+      ],
+      "mapping": "baseline",
+      "period_median_ns": 2579957500
+    },
+    "near-web": {
+      "births_checked": 3270,
+      "console_trace_sha256": [
+        "1dbc6237a859591a5dba31b50d3c94d23cadcb355eca793e97d628ade7f13df6",
+        "e3e105a298b2d4504afe7ef9ac5405ae31d1565a149d1fee6a2fb42b6e5c6f7c"
+      ],
+      "cycles": 109,
+      "edge_births_excluded": 5,
+      "guest_runtime_ns_sum_by_phase": {
+        "lan": 21639450469,
+        "sleep": 1534504710,
+        "tls_policy": 31401923981
+      },
+      "guest_runtime_ns_sum_by_slot": [
+        1133116093,
+        1761654859,
+        1837999081,
+        5575664226,
+        1823809864,
+        636592337,
+        1926358378,
+        1859718279,
+        1558213988,
+        673079112,
+        2853244252,
+        6082998008,
+        1792113914,
+        1162086162,
+        1715213491,
+        1728881378,
+        1796751081,
+        1050797621,
+        1759420426,
+        1834745628,
+        598657999,
+        1653885953,
+        739755837,
+        2570252609,
+        616897416,
+        1756540524,
+        1665893701,
+        1164790872,
+        1712241361,
+        1534504710
+      ],
+      "mapping": "web_patch",
+      "period_median_ns": 2540161000
+    },
+    "offset-both": {
+      "births_checked": 3360,
+      "console_trace_sha256": [
+        "ecc186c013328dd18b01a9b13663c499369146247617eb733351d18a3a81c764",
+        "83502c837eff2427a0fe833c36cd43038bc2dd5e9352f1375befebaebc70c098"
+      ],
+      "cycles": 112,
+      "edge_births_excluded": 30,
+      "guest_runtime_ns_sum_by_phase": {
+        "lan": 22023605624,
+        "sleep": 1497621384,
+        "tls_policy": 32124326121
+      },
+      "guest_runtime_ns_sum_by_slot": [
+        1118138283,
+        1787165245,
+        1863676030,
+        5677458595,
+        1869561341,
+        660382126,
+        1978550525,
+        1912118244,
+        1593284465,
+        661948397,
+        2901322373,
+        6164239827,
+        1841347117,
+        1193572170,
+        1755784130,
+        1774178152,
+        1838209200,
+        1082149308,
+        1809830750,
+        1870967087,
+        616668709,
+        1696496073,
+        761985411,
+        2634445371,
+        631363755,
+        1796403734,
+        1702590504,
+        1196322875,
+        1757771948,
+        1497621384
+      ],
+      "mapping": "web_patch",
+      "period_median_ns": 2519934000
+    },
+    "offset-fan": {
+      "births_checked": 3924,
+      "console_trace_sha256": [
+        "8c08345f814b985cca72c64556b552813aeacdf08180e9fda525c42b2ec2cb38",
+        "8545634ec4adb0b25a33bf0ab05d81abdca14dcd68fa741cb76a127cd752a5de"
+      ],
+      "cycles": 109,
+      "edge_births_excluded": 36,
+      "guest_runtime_ns_sum_by_phase": {
+        "lan": 26944981474,
+        "sleep": 1482024575,
+        "tls_policy": 31401303220
+      },
+      "guest_runtime_ns_sum_by_slot": [
+        1392758088,
+        1733901620,
+        1807353703,
+        5547575489,
+        1810541466,
+        634274112,
+        1914131231,
+        1850831905,
+        1549962289,
+        598553042,
+        2150414900,
+        553349673,
+        590943824,
+        2025337365,
+        602236581,
+        2182816186,
+        5946435484,
+        1788837318,
+        1164992856,
+        1711074845,
+        1730720491,
+        1794212210,
+        1056278473,
+        1760004162,
+        1818037374,
+        600867172,
+        1651101481,
+        738959500,
+        588124413,
+        2152308702,
+        614133674,
+        1748705212,
+        1663729569,
+        1166025879,
+        1706754405,
+        1482024575
+      ],
+      "mapping": "baseline",
+      "period_median_ns": 2570037000
+    },
+    "offset-ref": {
+      "births_checked": 3960,
+      "console_trace_sha256": [
+        "96c2ad2a2a68ff34c4f8ecd1c0397005050bc89aa633fec448e55500c36ce3c9",
+        "0872a30b09205520442abc9a16b29f716e1d0538f10042c2e1a1f1e4a0c8ee93"
+      ],
+      "cycles": 110,
+      "edge_births_excluded": 3,
+      "guest_runtime_ns_sum_by_phase": {
+        "lan": 27243242582,
+        "sleep": 1514188005,
+        "tls_policy": 31669476240
+      },
+      "guest_runtime_ns_sum_by_slot": [
+        1389134802,
+        1762689797,
+        1840312159,
+        5610634275,
+        1833167857,
+        641654582,
+        1937232453,
+        1868960324,
+        1578019782,
+        589258705,
+        2186149275,
+        564530543,
+        580464291,
+        2056457400,
+        592455876,
+        2212120461,
+        6015758107,
+        1804965985,
+        1175014955,
+        1721083953,
+        1741398529,
+        1804958010,
+        1065489758,
+        1775443907,
+        1834862359,
+        606723957,
+        1665437115,
+        745905414,
+        593737882,
+        2172297287,
+        617752275,
+        1761899855,
+        1669810319,
+        1178008959,
+        1718927614,
+        1514188005
+      ],
+      "mapping": "baseline",
+      "period_median_ns": 2575865000
+    },
+    "offset-web": {
+      "births_checked": 3300,
+      "console_trace_sha256": [
+        "26b6eb4ff293c965fe6ea1c36427721727e705777c48dea8e8493ed0ef211508",
+        "d25d3bbb6b123f954ddf77117935aa440d8c0a7db70e2ea8337589e3e817d2f1"
+      ],
+      "cycles": 110,
+      "edge_births_excluded": 30,
+      "guest_runtime_ns_sum_by_phase": {
+        "lan": 21545889001,
+        "sleep": 1468815733,
+        "tls_policy": 31664994363
+      },
+      "guest_runtime_ns_sum_by_slot": [
+        1087561901,
+        1734075617,
+        1812494658,
+        5583604999,
+        1828882538,
+        647008455,
+        1934292861,
+        1871171692,
+        1556948997,
+        645577746,
+        2844269537,
+        6079521961,
+        1803386403,
+        1174311706,
+        1732443794,
+        1748105529,
+        1819599539,
+        1065272628,
+        1782461318,
+        1840944544,
+        609465668,
+        1671363992,
+        751344829,
+        2596355244,
+        623838443,
+        1776015621,
+        1682014284,
+        1178997904,
+        1729550956,
+        1468815733
+      ],
+      "mapping": "web_patch",
+      "period_median_ns": 2530046500
+    },
+    "standby-both": {
+      "births_checked": 3360,
+      "console_trace_sha256": [
+        "cfdc0e71326a55b171a9fb87ebcd8f60166bc9df4d384cfe151b315854940ae6",
+        "69bce0bf37209b5f8a3aeac5349de2fe6a07b8e1d805800778da4f74344a13b3"
+      ],
+      "cycles": 112,
+      "edge_births_excluded": 30,
+      "guest_runtime_ns_sum_by_phase": {
+        "lan": 21989835844,
+        "sleep": 1495368619,
+        "tls_policy": 32158772329
+      },
+      "guest_runtime_ns_sum_by_slot": [
+        1109471171,
+        1779900372,
+        1856253776,
+        5694102701,
+        1857788864,
+        651751335,
+        1968952746,
+        1907433118,
+        1596533438,
+        664869372,
+        2902778951,
+        6186281712,
+        1840225232,
+        1196042704,
+        1762005986,
+        1774905465,
+        1844398868,
+        1082125454,
+        1804241440,
+        1874599777,
+        614301039,
+        1698860993,
+        763988118,
+        2636732117,
+        633687631,
+        1794857779,
+        1703368509,
+        1196556747,
+        1751592758,
+        1495368619
+      ],
+      "mapping": "web_patch",
+      "period_median_ns": 2510271000
+    },
+    "standby-fan": {
+      "births_checked": 3924,
+      "console_trace_sha256": [
+        "5f4d36428e90721e2b3ae558536f54a414164e56e7e8d30f113d7f2f9f67fa8d",
+        "d48cd71524ffc5e1246c9f688f527c69a6fd3a0aba743cd70d5375e7aee2f19c"
+      ],
+      "cycles": 109,
+      "edge_births_excluded": 56,
+      "guest_runtime_ns_sum_by_phase": {
+        "lan": 26813386156,
+        "sleep": 1459135821,
+        "tls_policy": 31378111489
+      },
+      "guest_runtime_ns_sum_by_slot": [
+        1360349292,
+        1726619377,
+        1806086204,
+        5539449742,
+        1810162786,
+        640853197,
+        1912190159,
+        1854523201,
+        1545574574,
+        568152711,
+        2145798236,
+        551915460,
+        583415535,
+        2018480361,
+        572109622,
+        2177705699,
+        5944094616,
+        1784144620,
+        1166734994,
+        1707526371,
+        1726252632,
+        1790381535,
+        1055442978,
+        1753440905,
+        1819412419,
+        598995372,
+        1651201657,
+        739930748,
+        587470627,
+        2148157703,
+        617741078,
+        1746228784,
+        1662603750,
+        1171164657,
+        1707186043,
+        1459135821
+      ],
+      "mapping": "baseline",
+      "period_median_ns": 2569867000
+    },
+    "standby-ref": {
+      "births_checked": 3888,
+      "console_trace_sha256": [
+        "93f111e2dd7ac7d5d0964bf93e465db43480968857ea7c89f5c7f244be4845ae",
+        "bdce7ee39e279ab2666508c40ba7fff4a62212ed1b05114244f7896172d6ba12"
+      ],
+      "cycles": 108,
+      "edge_births_excluded": 36,
+      "guest_runtime_ns_sum_by_phase": {
+        "lan": 26722691153,
+        "sleep": 1476058588,
+        "tls_policy": 31230542149
+      },
+      "guest_runtime_ns_sum_by_slot": [
+        1405456456,
+        1703634284,
+        1754829909,
+        5484238220,
+        1795409778,
+        632430834,
+        1904262857,
+        1842268365,
+        1549957749,
+        600693837,
+        2125440857,
+        529814652,
+        617010836,
+        2018466998,
+        604480379,
+        2154295142,
+        5914323899,
+        1777175036,
+        1155915040,
+        1699793319,
+        1719888947,
+        1777644736,
+        1049261247,
+        1752285883,
+        1809288084,
+        603371615,
+        1637496079,
+        736305717,
+        590208424,
+        2143388690,
+        611738955,
+        1737195078,
+        1651400703,
+        1161134830,
+        1702725867,
+        1476058588
+      ],
+      "mapping": "baseline",
+      "period_median_ns": 2580061000
+    },
+    "standby-web": {
+      "births_checked": 3390,
+      "console_trace_sha256": [
+        "ca8d8abfa9f16dbedb61396baaa5cead0e413a9165c7aa9ce61ae21b72e54af8",
+        "c6d934e2fe11ce0ec0f316578fc03befae22329f46d3f502b8fbe98f848e489a"
+      ],
+      "cycles": 113,
+      "edge_births_excluded": 46,
+      "guest_runtime_ns_sum_by_phase": {
+        "lan": 22276069013,
+        "sleep": 1540549371,
+        "tls_policy": 32383627860
+      },
+      "guest_runtime_ns_sum_by_slot": [
+        1169198961,
+        1836245127,
+        1866835077,
+        5741040863,
+        1878464940,
+        657331243,
+        1985696283,
+        1914929120,
+        1616425375,
+        679561169,
+        2930340855,
+        6243112294,
+        1850013661,
+        1198803162,
+        1774062163,
+        1793004958,
+        1849731370,
+        1087846917,
+        1823413316,
+        1886811484,
+        619365089,
+        1707678404,
+        767056131,
+        2657012189,
+        632819401,
+        1806534329,
+        1715139957,
+        1203001672,
+        1768221363,
+        1540549371
+      ],
+      "mapping": "web_patch",
+      "period_median_ns": 2510187000
+    }
+  },
+  "integrated_sha256": "ccc40aa8a182cc2712708efd68a479333b178b5bfce26ffbc712348078cabf87",
+  "schema": "sys01-web-task-census-v1",
+  "sources": {
+    "A": {
+      "commit": "ab2001cca92182ee5bfafc0fa1681532178173c1",
+      "path": "buildroot/package/revival-lan-observer/revival-observer-auto",
+      "sha256": "66e86d6eeb3a2b51e29802ddfa97280e7bcfc0d4e66eaeaa3e2ee10d6f7f2ec3"
+    },
+    "N": {
+      "commit": "ab2001cca92182ee5bfafc0fa1681532178173c1",
+      "path": "buildroot/full-system/network-native",
+      "sha256": "18094269d153b7d4f25712a8db2e3353e0cc3efb5b65e813e4727b3425c84506"
+    },
+    "P": {
+      "commit": "ab2001cca92182ee5bfafc0fa1681532178173c1",
+      "path": "buildroot/package/revival-lan-observer/web-access-policy.sh",
+      "sha256": "1ecde8e9dfbdc6c0ce0f4e23953be857b441bcf644212c17fca77bc38b8c7d1c"
+    },
+    "T": {
+      "commit": "ab2001cca92182ee5bfafc0fa1681532178173c1",
+      "path": "buildroot/package/revival-lan-observer/revival-web-tls",
+      "sha256": "388fbccfbdf9c4bc5da4846cdb726dd1398cf890abe8aa32346dfc601c42c95c"
+    },
+    "V": {
+      "commit": "f4f1d65c42e7f3d81e6fda787e8acd41bd773411",
+      "path": "buildroot/package/revival-lan-observer/web-access-policy.sh",
+      "sha256": "9534d974cbd26ee150e39cc3550df76e296779013f6fc106dedc36982edd745f"
+    }
+  },
+  "variants": {
+    "baseline": {
+      "exec_histogram": {
+        "awk": 8,
+        "busybox": 1,
+        "cat": 1,
+        "cmp": 1,
+        "cut": 1,
+        "id": 2,
+        "ls": 3,
+        "network-native": 1,
+        "revival-web-tls": 1,
+        "sha256sum": 1,
+        "sleep": 1,
+        "stat": 2
+      },
+      "multi_exec": 0,
+      "no_exec": 13,
+      "phases": {
+        "lan": 16,
+        "sleep": 1,
+        "tls_policy": 19
+      },
+      "slots": [
+        {
+          "at": "A:133 P:43",
+          "execs": [],
+          "parent": 0,
+          "phase": "lan",
+          "shell": "substitution:web_current_lan",
+          "slot": 1
+        },
+        {
+          "at": "P:44 P:30",
+          "execs": [
+            "ls"
+          ],
+          "parent": 1,
+          "phase": "lan",
+          "shell": "pipe-left",
+          "slot": 2
+        },
+        {
+          "at": "P:44 P:30",
+          "execs": [
+            "awk"
+          ],
+          "parent": 1,
+          "phase": "lan",
+          "shell": "pipe-right",
+          "slot": 3
+        },
+        {
+          "at": "P:45 N:21-29",
+          "execs": [
+            "network-native"
+          ],
+          "parent": 1,
+          "phase": "lan",
+          "shell": "substitution:current",
+          "slot": 4
+        },
+        {
+          "at": "N:13",
+          "execs": [
+            "id"
+          ],
+          "parent": 4,
+          "phase": "lan",
+          "shell": "substitution:uid",
+          "slot": 5
+        },
+        {
+          "at": "N:26",
+          "execs": [],
+          "parent": 4,
+          "phase": "lan",
+          "shell": "substitution:address_prefix",
+          "slot": 6
+        },
+        {
+          "at": "N:16",
+          "execs": [
+            "busybox"
+          ],
+          "parent": 6,
+          "phase": "lan",
+          "shell": "pipe-left:ip",
+          "slot": 7
+        },
+        {
+          "at": "N:16",
+          "execs": [
+            "awk"
+          ],
+          "parent": 6,
+          "phase": "lan",
+          "shell": "pipe-right",
+          "slot": 8
+        },
+        {
+          "at": "P:50",
+          "execs": [
+            "cat"
+          ],
+          "parent": 1,
+          "phase": "lan",
+          "shell": "substitution:carrier",
+          "slot": 9
+        },
+        {
+          "at": "P:60 P:3",
+          "execs": [],
+          "parent": 1,
+          "phase": "lan",
+          "shell": "pipe-left:printf",
+          "slot": 10
+        },
+        {
+          "at": "P:60 P:3",
+          "execs": [
+            "awk"
+          ],
+          "parent": 1,
+          "phase": "lan",
+          "shell": "pipe-right",
+          "slot": 11
+        },
+        {
+          "at": "P:61",
+          "execs": [],
+          "parent": 1,
+          "phase": "lan",
+          "shell": "substitution:network",
+          "slot": 12
+        },
+        {
+          "at": "P:61",
+          "execs": [],
+          "parent": 12,
+          "phase": "lan",
+          "shell": "pipe-left:printf",
+          "slot": 13
+        },
+        {
+          "at": "P:61-72",
+          "execs": [
+            "awk"
+          ],
+          "parent": 12,
+          "phase": "lan",
+          "shell": "pipe-right",
+          "slot": 14
+        },
+        {
+          "at": "P:73 P:3",
+          "execs": [],
+          "parent": 1,
+          "phase": "lan",
+          "shell": "pipe-left:printf",
+          "slot": 15
+        },
+        {
+          "at": "P:73 P:3",
+          "execs": [
+            "awk"
+          ],
+          "parent": 1,
+          "phase": "lan",
+          "shell": "pipe-right",
+          "slot": 16
+        },
+        {
+          "at": "A:136 T:137-178",
+          "execs": [
+            "revival-web-tls"
+          ],
+          "parent": 0,
+          "phase": "tls_policy",
+          "shell": "substitution:observer-cycle",
+          "slot": 17
+        },
+        {
+          "at": "T:131",
+          "execs": [
+            "id"
+          ],
+          "parent": 17,
+          "phase": "tls_policy",
+          "shell": "substitution:uid",
+          "slot": 18
+        },
+        {
+          "at": "T:143",
+          "execs": [],
+          "parent": 17,
+          "phase": "tls_policy",
+          "shell": "substitution:observer_stamp",
+          "slot": 19
+        },
+        {
+          "at": "T:120-128",
+          "execs": [
+            "stat"
+          ],
+          "parent": 19,
+          "phase": "tls_policy",
+          "shell": "stat:before",
+          "slot": 20
+        },
+        {
+          "at": "T:149 P:136 P:30",
+          "execs": [
+            "ls"
+          ],
+          "parent": 17,
+          "phase": "tls_policy",
+          "shell": "pipe-left",
+          "slot": 21
+        },
+        {
+          "at": "T:149 P:136 P:30",
+          "execs": [
+            "awk"
+          ],
+          "parent": 17,
+          "phase": "tls_policy",
+          "shell": "pipe-right",
+          "slot": 22
+        },
+        {
+          "at": "P:142",
+          "execs": [],
+          "parent": 17,
+          "phase": "tls_policy",
+          "shell": "substitution:web_saved_listener",
+          "slot": 23
+        },
+        {
+          "at": "P:124 P:30",
+          "execs": [
+            "ls"
+          ],
+          "parent": 23,
+          "phase": "tls_policy",
+          "shell": "pipe-left",
+          "slot": 24
+        },
+        {
+          "at": "P:124 P:30",
+          "execs": [
+            "awk"
+          ],
+          "parent": 23,
+          "phase": "tls_policy",
+          "shell": "pipe-right",
+          "slot": 25
+        },
+        {
+          "at": "P:127",
+          "execs": [],
+          "parent": 23,
+          "phase": "tls_policy",
+          "shell": "pipe-left:printf",
+          "slot": 26
+        },
+        {
+          "at": "P:127",
+          "execs": [
+            "cmp"
+          ],
+          "parent": 23,
+          "phase": "tls_policy",
+          "shell": "pipe-right",
+          "slot": 27
+        },
+        {
+          "at": "T:156 P:107",
+          "execs": [],
+          "parent": 17,
+          "phase": "tls_policy",
+          "shell": "substitution:web_effective_listener",
+          "slot": 28
+        },
+        {
+          "at": "T:162 P:37 P:3",
+          "execs": [],
+          "parent": 17,
+          "phase": "tls_policy",
+          "shell": "pipe-left:printf",
+          "slot": 29
+        },
+        {
+          "at": "T:162 P:37 P:3",
+          "execs": [
+            "awk"
+          ],
+          "parent": 17,
+          "phase": "tls_policy",
+          "shell": "pipe-right",
+          "slot": 30
+        },
+        {
+          "at": "T:166",
+          "execs": [],
+          "parent": 17,
+          "phase": "tls_policy",
+          "shell": "substitution:fingerprint",
+          "slot": 31
+        },
+        {
+          "at": "T:29",
+          "execs": [
+            "sha256sum"
+          ],
+          "parent": 31,
+          "phase": "tls_policy",
+          "shell": "pipe-left",
+          "slot": 32
+        },
+        {
+          "at": "T:29",
+          "execs": [
+            "cut"
+          ],
+          "parent": 31,
+          "phase": "tls_policy",
+          "shell": "pipe-right",
+          "slot": 33
+        },
+        {
+          "at": "T:169",
+          "execs": [],
+          "parent": 17,
+          "phase": "tls_policy",
+          "shell": "substitution:observer_stamp",
+          "slot": 34
+        },
+        {
+          "at": "T:120-128",
+          "execs": [
+            "stat"
+          ],
+          "parent": 34,
+          "phase": "tls_policy",
+          "shell": "stat:after",
+          "slot": 35
+        },
+        {
+          "at": "A:159",
+          "execs": [
+            "sleep"
+          ],
+          "parent": 0,
+          "phase": "sleep",
+          "shell": "delay",
+          "slot": 36
+        }
+      ],
+      "tasks": 36
+    },
+    "web_patch": {
+      "exec_histogram": {
+        "awk": 6,
+        "busybox": 1,
+        "cat": 1,
+        "cmp": 1,
+        "cut": 1,
+        "id": 2,
+        "ls": 3,
+        "network-native": 1,
+        "revival-web-tls": 1,
+        "sha256sum": 1,
+        "sleep": 1,
+        "stat": 2
+      },
+      "multi_exec": 0,
+      "no_exec": 9,
+      "phases": {
+        "lan": 11,
+        "sleep": 1,
+        "tls_policy": 18
+      },
+      "slots": [
+        {
+          "at": "A:133 V:67",
+          "execs": [],
+          "parent": 0,
+          "phase": "lan",
+          "shell": "substitution:web_current_lan",
+          "slot": 1
+        },
+        {
+          "at": "V:68 V:54",
+          "execs": [
+            "ls"
+          ],
+          "parent": 1,
+          "phase": "lan",
+          "shell": "pipe-left",
+          "slot": 2
+        },
+        {
+          "at": "V:68 V:54",
+          "execs": [
+            "awk"
+          ],
+          "parent": 1,
+          "phase": "lan",
+          "shell": "pipe-right",
+          "slot": 3
+        },
+        {
+          "at": "V:69 N:21-29",
+          "execs": [
+            "network-native"
+          ],
+          "parent": 1,
+          "phase": "lan",
+          "shell": "substitution:current",
+          "slot": 4
+        },
+        {
+          "at": "N:13",
+          "execs": [
+            "id"
+          ],
+          "parent": 4,
+          "phase": "lan",
+          "shell": "substitution:uid",
+          "slot": 5
+        },
+        {
+          "at": "N:26",
+          "execs": [],
+          "parent": 4,
+          "phase": "lan",
+          "shell": "substitution:address_prefix",
+          "slot": 6
+        },
+        {
+          "at": "N:16",
+          "execs": [
+            "busybox"
+          ],
+          "parent": 6,
+          "phase": "lan",
+          "shell": "pipe-left:ip",
+          "slot": 7
+        },
+        {
+          "at": "N:16",
+          "execs": [
+            "awk"
+          ],
+          "parent": 6,
+          "phase": "lan",
+          "shell": "pipe-right",
+          "slot": 8
+        },
+        {
+          "at": "V:74",
+          "execs": [
+            "cat"
+          ],
+          "parent": 1,
+          "phase": "lan",
+          "shell": "substitution:carrier",
+          "slot": 9
+        },
+        {
+          "at": "V:84",
+          "execs": [],
+          "parent": 1,
+          "phase": "lan",
+          "shell": "substitution:web_check_network",
+          "slot": 10
+        },
+        {
+          "at": "V:5-38",
+          "execs": [
+            "awk"
+          ],
+          "parent": 10,
+          "phase": "lan",
+          "shell": "here-document",
+          "slot": 11
+        },
+        {
+          "at": "A:136 T:137-178",
+          "execs": [
+            "revival-web-tls"
+          ],
+          "parent": 0,
+          "phase": "tls_policy",
+          "shell": "substitution:observer-cycle",
+          "slot": 12
+        },
+        {
+          "at": "T:131",
+          "execs": [
+            "id"
+          ],
+          "parent": 12,
+          "phase": "tls_policy",
+          "shell": "substitution:uid",
+          "slot": 13
+        },
+        {
+          "at": "T:143",
+          "execs": [],
+          "parent": 12,
+          "phase": "tls_policy",
+          "shell": "substitution:observer_stamp",
+          "slot": 14
+        },
+        {
+          "at": "T:120-128",
+          "execs": [
+            "stat"
+          ],
+          "parent": 14,
+          "phase": "tls_policy",
+          "shell": "stat:before",
+          "slot": 15
+        },
+        {
+          "at": "T:149 V:147 V:54",
+          "execs": [
+            "ls"
+          ],
+          "parent": 12,
+          "phase": "tls_policy",
+          "shell": "pipe-left",
+          "slot": 16
+        },
+        {
+          "at": "T:149 V:147 V:54",
+          "execs": [
+            "awk"
+          ],
+          "parent": 12,
+          "phase": "tls_policy",
+          "shell": "pipe-right",
+          "slot": 17
+        },
+        {
+          "at": "V:153",
+          "execs": [],
+          "parent": 12,
+          "phase": "tls_policy",
+          "shell": "substitution:web_saved_listener",
+          "slot": 18
+        },
+        {
+          "at": "V:135 V:54",
+          "execs": [
+            "ls"
+          ],
+          "parent": 18,
+          "phase": "tls_policy",
+          "shell": "pipe-left",
+          "slot": 19
+        },
+        {
+          "at": "V:135 V:54",
+          "execs": [
+            "awk"
+          ],
+          "parent": 18,
+          "phase": "tls_policy",
+          "shell": "pipe-right",
+          "slot": 20
+        },
+        {
+          "at": "V:138",
+          "execs": [],
+          "parent": 18,
+          "phase": "tls_policy",
+          "shell": "pipe-left:printf",
+          "slot": 21
+        },
+        {
+          "at": "V:138",
+          "execs": [
+            "cmp"
+          ],
+          "parent": 18,
+          "phase": "tls_policy",
+          "shell": "pipe-right",
+          "slot": 22
+        },
+        {
+          "at": "T:156 V:118",
+          "execs": [],
+          "parent": 12,
+          "phase": "tls_policy",
+          "shell": "substitution:web_effective_listener",
+          "slot": 23
+        },
+        {
+          "at": "T:162 V:61 V:42 V:5-38",
+          "execs": [
+            "awk"
+          ],
+          "parent": 12,
+          "phase": "tls_policy",
+          "shell": "here-document",
+          "slot": 24
+        },
+        {
+          "at": "T:166",
+          "execs": [],
+          "parent": 12,
+          "phase": "tls_policy",
+          "shell": "substitution:fingerprint",
+          "slot": 25
+        },
+        {
+          "at": "T:29",
+          "execs": [
+            "sha256sum"
+          ],
+          "parent": 25,
+          "phase": "tls_policy",
+          "shell": "pipe-left",
+          "slot": 26
+        },
+        {
+          "at": "T:29",
+          "execs": [
+            "cut"
+          ],
+          "parent": 25,
+          "phase": "tls_policy",
+          "shell": "pipe-right",
+          "slot": 27
+        },
+        {
+          "at": "T:169",
+          "execs": [],
+          "parent": 12,
+          "phase": "tls_policy",
+          "shell": "substitution:observer_stamp",
+          "slot": 28
+        },
+        {
+          "at": "T:120-128",
+          "execs": [
+            "stat"
+          ],
+          "parent": 28,
+          "phase": "tls_policy",
+          "shell": "stat:after",
+          "slot": 29
+        },
+        {
+          "at": "A:159",
+          "execs": [
+            "sleep"
+          ],
+          "parent": 0,
+          "phase": "sleep",
+          "shell": "delay",
+          "slot": 30
+        }
+      ],
+      "tasks": 30
+    }
+  }
+}
