@@ -1,0 +1,166 @@
+{
+  "central_ms": 1,
+  "comparison": "busy excluding idle and iowait / first 8 ticks, tasks/s",
+  "duration_s": 300,
+  "fit_allowed": false,
+  "primary": "standby",
+  "profiles": {
+    "near": {
+      "common_anchor_pct": 17.99585,
+      "guest_runtime_ns": 128055404443,
+      "guest_share_pct": {
+        "cron": 0.0037,
+        "cron_health": 0.0964,
+        "discovery": 10.3456,
+        "events": 7.6448,
+        "lcd": 4.3128,
+        "log": 0.001,
+        "maintenance": 0.8478,
+        "media": 0.3527,
+        "nfs": 0.0003,
+        "other": 0.7547,
+        "pic": 1.2151,
+        "samba": 0.0005,
+        "storage": 9.68,
+        "supervise": 4.7963,
+        "thermal": 12.3522,
+        "tls": 24.8751,
+        "torrent": 0.0349,
+        "web": 22.686
+      },
+      "scenario_ms": {
+        "0": {
+          "mean_pct": 24.54545,
+          "moving_11s_min_median_max_pct": [
+            24.54545,
+            24.54545,
+            24.54545
+          ]
+        },
+        "1": {
+          "mean_pct": 23.38676,
+          "moving_11s_min_median_max_pct": [
+            22.24545,
+            23.17727,
+            25.50909
+          ]
+        },
+        "3": {
+          "mean_pct": 21.06936,
+          "moving_11s_min_median_max_pct": [
+            17.64545,
+            20.44091,
+            27.43636
+          ]
+        }
+      },
+      "tasks": 8333,
+      "tasks_s": 27.77667
+    },
+    "offset": {
+      "common_anchor_pct": 18.08818,
+      "guest_runtime_ns": 132070330241,
+      "guest_share_pct": {
+        "cron": 0.003,
+        "cron_health": 0.9399,
+        "discovery": 10.0715,
+        "events": 7.467,
+        "lcd": 4.1819,
+        "log": 0.001,
+        "maintenance": 0.8096,
+        "media": 0.3096,
+        "nfs": 0.0003,
+        "other": 0.7516,
+        "pic": 1.1644,
+        "samba": 0.0005,
+        "storage": 11.7445,
+        "supervise": 4.6707,
+        "thermal": 11.8452,
+        "tls": 23.9928,
+        "torrent": 0.0333,
+        "web": 22.0132
+      },
+      "scenario_ms": {
+        "0": {
+          "mean_pct": 24.54545,
+          "moving_11s_min_median_max_pct": [
+            24.54545,
+            24.54545,
+            24.54545
+          ]
+        },
+        "1": {
+          "mean_pct": 23.47909,
+          "moving_11s_min_median_max_pct": [
+            22.31818,
+            23.34091,
+            25.43636
+          ]
+        },
+        "3": {
+          "mean_pct": 21.34636,
+          "moving_11s_min_median_max_pct": [
+            17.86364,
+            20.93182,
+            27.21818
+          ]
+        }
+      },
+      "tasks": 8610,
+      "tasks_s": 28.7
+    },
+    "standby": {
+      "common_anchor_pct": 17.93285,
+      "guest_runtime_ns": 123687159247,
+      "guest_share_pct": {
+        "cron": 0.0039,
+        "cron_health": 1.1477,
+        "discovery": 10.684,
+        "events": 6.5503,
+        "lcd": 3.6086,
+        "log": 0.0011,
+        "maintenance": 0.8883,
+        "media": 0.3533,
+        "nfs": 0.0004,
+        "other": 0.774,
+        "pic": 1.2352,
+        "samba": 0.0005,
+        "storage": 8.0877,
+        "supervise": 4.9646,
+        "thermal": 12.4577,
+        "tls": 25.8241,
+        "torrent": 0.0356,
+        "web": 23.3832
+      },
+      "scenario_ms": {
+        "0": {
+          "mean_pct": 18.54545,
+          "moving_11s_min_median_max_pct": [
+            18.54545,
+            18.54545,
+            18.54545
+          ]
+        },
+        "1": {
+          "mean_pct": 17.93285,
+          "moving_11s_min_median_max_pct": [
+            16.85455,
+            17.77273,
+            19.88182
+          ]
+        },
+        "3": {
+          "mean_pct": 16.70764,
+          "moving_11s_min_median_max_pct": [
+            13.47273,
+            16.22727,
+            22.55455
+          ]
+        }
+      },
+      "tasks": 8144,
+      "tasks_s": 27.14667
+    }
+  },
+  "target": "b9f89c0c"
+}
