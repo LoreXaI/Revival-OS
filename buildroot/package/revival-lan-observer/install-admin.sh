@@ -23,7 +23,14 @@ fi
 "$cc" -std=c11 -O2 -Wall -Wextra -Werror "$here/admin-cgi.c" -o "$build/admin.cgi" -lcrypto
 "$cc" -std=c11 -O2 -Wall -Wextra -Werror "$here/config-cgi.c" -o "$build/config.cgi" -lcrypto
 "$cc" -std=c11 -O2 -Wall -Wextra -Werror "$here/management-cgi.c" -o "$build/management.cgi" -lcrypto
-bins="admin-broker web-session.cgi web-files.cgi web-certificate web-tls-identity admin.cgi config.cgi management.cgi"
+case "${REVIVAL_WEB_WATCH_EVENTS:-0}" in
+    0) watch_flag= ;;
+    1) watch_flag=-DWEB_WATCH_EVENTS ;;
+    *) printf '%s\n' 'REVIVAL_WEB_WATCH_EVENTS must be 0 or 1' >&2; exit 2 ;;
+esac
+"$cc" -std=c11 -O2 -Wall -Wextra -Werror -s ${watch_flag:+"$watch_flag"} \
+    "$here/web-watch.c" -o "$build/web-watch" -lcrypto
+bins="web-watch admin-broker web-session.cgi web-files.cgi web-certificate web-tls-identity admin.cgi config.cgi management.cgi"
 if [ "${REVIVAL_AMULE_RUNTIME:-0}" = 1 ]; then
     curl_opts=
     if [ -n "${REVIVAL_AMULE_CURL_SYSROOT:-}" ]; then
