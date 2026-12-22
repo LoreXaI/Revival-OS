@@ -1,0 +1,590 @@
+--- a/drivers/ata/sata_mv.c
++++ b/drivers/ata/sata_mv.c
+@@ -37,6 +37,9 @@
+  */
+ 
+ #include <linux/kernel.h>
++#include <linux/ktime.h>
++#include <linux/slab.h>
++#include <linux/wait.h>
+ #include <linux/module.h>
+ #include <linux/pci.h>
+ #include <linux/init.h>
+@@ -513,6 +516,38 @@
+ 	u32			unknown_rsvd;
+ };
+ 
++/* Private laboratory counters. A report covers one ata_port since probe. */
++enum mv_diag_reason {
++	MVD_E5, MVD_98, MVD_SMART, MVD_ID, MVD_NODATA, MVD_PIO,
++	MVD_DMA, MVD_DSM, MVD_NCQ, MVD_OTHER, MVD_MODE, MVD_DELAYED,
++	MVD_FREEZE, MVD_TEARDOWN, MVD_RESET, MVD_COUNT,
++};
++
++struct mv_diag_row {
++	u64 cmd_ok, cmd_err, start, stop_ok, stop_fail, noop, idle_to, ns;
++};
++
++struct mv_diag_mark {
++	u64 begin_ns, ns;
++	enum mv_diag_reason reason;
++	bool irq_off;
++};
++
++struct mv_diag_stats {
++	struct mv_diag_row row[MVD_COUNT];
++	u64 idle_ns, idle_max_ns, ds_ns, ds_max_ns;
++	u64 self_dis, irq_off_count, irq_off_ns;
++	struct mv_diag_mark peak, last;
++};
++
++/* Caller-local. A single issue can stop EDMA, then restart in another mode. */
++struct mv_diag_event {
++	struct mv_port_priv *pp;
++	enum mv_diag_reason cmd, cause;
++	u64 begin_ns, idle_end_ns, end_ns;
++	bool start, stop, failed, noop, idle_to, irq_off;
++};
++
+ struct mv_port_priv {
+ 	struct mv_crqb		*crqb;
+ 	dma_addr_t		crqb_dma;
+@@ -527,6 +562,7 @@
+ 	u32			pp_flags;
+ 	struct mv_cached_regs	cached;
+ 	unsigned int		delayed_eh_pmp_map;
++	struct mv_diag_stats	diag;
+ };
+ 
+ struct mv_port_signal {
+@@ -632,8 +668,8 @@
+ 				  void __iomem *mmio, unsigned int port);
+ static void mv_reset_pci_bus(struct ata_host *host, void __iomem *mmio);
+ static void mv_reset_channel(struct mv_host_priv *hpriv, void __iomem *mmio,
+-			     unsigned int port_no);
+-static int mv_stop_edma(struct ata_port *ap);
++			     unsigned int port_no, struct ata_port *ap);
++static int mv_stop_edma(struct ata_port *ap, struct mv_diag_event *d);
+ static int mv_stop_edma_engine(void __iomem *port_mmio);
+ static void mv_edma_cfg(struct ata_port *ap, int want_ncq, int want_edma);
+ 
+@@ -654,6 +690,229 @@
+ static u8   mv_bmdma_status(struct ata_port *ap);
+ static u8 mv_sff_check_status(struct ata_port *ap);
+ 
++static const char * const mv_diag_names[MVD_COUNT] = {
++	"e5", "98", "smart", "identify", "nodata", "pio", "dma", "dsm",
++	"ncq", "other", "mode", "delayed_eh", "freeze", "teardown", "reset_ds",
++};
++
++static bool edma_diag;
++static unsigned int mv_diag_busy;
++static u64 mv_diag_epoch;
++static DEFINE_SPINLOCK(mv_diag_lock);
++static DECLARE_WAIT_QUEUE_HEAD(mv_diag_wait);
++
++/* Parameter writes serialized by the module parameter mutex. This private
++ * lock never nests an ata_host lock or covers a device register access.
++ */
++static int mv_diag_set(const char *val, const struct kernel_param *kp)
++{
++	unsigned long flags;
++	bool on;
++	int rc = kstrtobool(val, &on);
++
++	if (rc)
++		return rc;
++	spin_lock_irqsave(&mv_diag_lock, flags);
++	if (on && !edma_diag)
++		mv_diag_epoch++;
++	WRITE_ONCE(edma_diag, on);
++	spin_unlock_irqrestore(&mv_diag_lock, flags);
++	if (!on)
++		wait_event(mv_diag_wait, !READ_ONCE(mv_diag_busy));
++	return 0;
++}
++
++static const struct kernel_param_ops mv_diag_ops = {
++	.set = mv_diag_set,
++	.get = param_get_bool,
++};
++
++module_param_cb(edma_diag, &mv_diag_ops, &edma_diag, 0600);
++MODULE_PARM_DESC(edma_diag, "Collect cumulative per-port EDMA diagnostics (default off)");
++
++static enum mv_diag_reason mv_diag_command(const struct ata_taskfile *tf)
++{
++	switch (tf->command) {
++	case 0xe5:
++		return MVD_E5;
++	case 0x98:
++		return MVD_98;
++	case ATA_CMD_SMART:
++		return MVD_SMART;
++	case ATA_CMD_ID_ATA:
++	case ATA_CMD_ID_ATAPI:
++		return MVD_ID;
++	case ATA_CMD_DSM:
++		return MVD_DSM;
++	}
++	switch (tf->protocol) {
++	case ATA_PROT_NODATA:
++	case ATAPI_PROT_NODATA:
++		return MVD_NODATA;
++	case ATA_PROT_PIO:
++	case ATAPI_PROT_PIO:
++		return MVD_PIO;
++	case ATA_PROT_DMA:
++		return MVD_DMA;
++	case ATA_PROT_NCQ:
++		return MVD_NCQ;
++	}
++	return MVD_OTHER;
++}
++
++static struct mv_diag_event *mv_diag_begin(struct ata_port *ap,
++					  struct mv_diag_event *ev,
++					  enum mv_diag_reason cause)
++{
++	unsigned long flags;
++
++	spin_lock_irqsave(&mv_diag_lock, flags);
++	if (!edma_diag) {
++		spin_unlock_irqrestore(&mv_diag_lock, flags);
++		return NULL;
++	}
++	WRITE_ONCE(mv_diag_busy, mv_diag_busy + 1);
++	spin_unlock_irqrestore(&mv_diag_lock, flags);
++	*ev = (struct mv_diag_event) {
++		.pp = ap->private_data, .cause = cause, .cmd = MVD_COUNT,
++	};
++	return ev;
++}
++
++static void mv_diag_account(struct mv_diag_stats *s, struct mv_diag_event *d,
++			    unsigned int rc)
++{
++	struct mv_diag_row *r = &s->row[d->cause];
++	struct mv_diag_mark mark;
++	u64 idle, ds;
++
++	if (d->cmd != MVD_COUNT) {
++		struct mv_diag_row *cmd = &s->row[d->cmd];
++
++		if (rc)
++			cmd->cmd_err++;
++		else
++			cmd->cmd_ok++;
++		cmd->start += d->start;
++	}
++	r->noop += d->noop;
++	if (!d->stop)
++		return;
++	if (d->failed)
++		r->stop_fail++;
++	else
++		r->stop_ok++;
++	r->idle_to += d->idle_to;
++	idle = d->idle_end_ns - d->begin_ns;
++	ds = d->end_ns - d->idle_end_ns;
++	s->idle_ns += idle;
++	s->idle_max_ns = max(s->idle_max_ns, idle);
++	s->ds_ns += ds;
++	s->ds_max_ns = max(s->ds_max_ns, ds);
++	mark = (struct mv_diag_mark) {
++		.begin_ns = d->begin_ns, .ns = idle + ds,
++		.reason = d->cause, .irq_off = d->irq_off,
++	};
++	r->ns += mark.ns;
++	if (d->irq_off) {
++		s->irq_off_count++;
++		s->irq_off_ns += mark.ns;
++	}
++	if (!s->peak.begin_ns || mark.ns > s->peak.ns)
++		s->peak = mark;
++	if (mark.ns >= 100000 && mark.begin_ns >= s->last.begin_ns)
++		s->last = mark;
++}
++
++static void mv_diag_end(struct mv_diag_event *d, unsigned int rc)
++{
++	unsigned long flags;
++	bool wake;
++
++	spin_lock_irqsave(&mv_diag_lock, flags);
++	mv_diag_account(&d->pp->diag, d, rc);
++	WRITE_ONCE(mv_diag_busy, mv_diag_busy - 1);
++	wake = !edma_diag && !mv_diag_busy;
++	spin_unlock_irqrestore(&mv_diag_lock, flags);
++	if (wake)
++		wake_up(&mv_diag_wait);
++}
++
++static void mv_diag_self_dis(struct mv_port_priv *pp)
++{
++	unsigned long flags;
++
++	if (!READ_ONCE(edma_diag))
++		return;
++	spin_lock_irqsave(&mv_diag_lock, flags);
++	if (edma_diag)
++		pp->diag.self_dis++;
++	spin_unlock_irqrestore(&mv_diag_lock, flags);
++}
++
++static ssize_t edma_diag_show(struct device *dev, struct device_attribute *attr,
++			      char *buf)
++{
++	struct ata_port *ap = ata_shost_to_port(class_to_shost(dev));
++	struct mv_port_priv *pp = ap->private_data;
++	struct mv_diag_stats *s;
++	unsigned int i, active, busy;
++	unsigned long flags;
++	u64 epoch, snap_ns;
++	int n;
++
++	if (!pp)
++		return -ENODEV;
++	s = kmalloc(sizeof(*s), GFP_KERNEL);
++	if (!s)
++		return -ENOMEM;
++	spin_lock_irqsave(&mv_diag_lock, flags);
++	active = edma_diag;
++	busy = mv_diag_busy;
++	epoch = mv_diag_epoch;
++	*s = pp->diag;
++	snap_ns = ktime_get_ns();
++	spin_unlock_irqrestore(&mv_diag_lock, flags);
++	/* At most 15 rows of 8 u64s plus a bounded header on 4K pages. */
++	BUILD_BUG_ON(MVD_COUNT * 184 + 1024 > PAGE_SIZE);
++	n = sysfs_emit(buf,
++		       "v1 active=%u epoch=%llu busy=%u port=%u mono_ns=%llu\n"
++		       "idle_ns=%llu idle_max_ns=%llu ds_ns=%llu ds_max_ns=%llu\n"
++		       "irq_off_count=%llu irq_off_ns=%llu self_dis=%llu\n",
++		       active, epoch, busy, ap->port_no, snap_ns, s->idle_ns,
++		       s->idle_max_ns, s->ds_ns, s->ds_max_ns, s->irq_off_count,
++		       s->irq_off_ns, s->self_dis);
++	for (i = 0; i < 2; i++) {
++		const struct mv_diag_mark *m = i ? &s->last : &s->peak;
++
++		n += sysfs_emit_at(buf, n, "%s %llu %llu %s %u\n",
++				   i ? "last_ge_100us" : "peak",
++				   m->begin_ns, m->ns,
++				   m->begin_ns ? mv_diag_names[m->reason] : "-",
++				   m->irq_off);
++	}
++	n += sysfs_emit_at(buf, n,
++			   "reason cmd_ok cmd_err start stop_ok stop_fail noop idle_to ns\n");
++	for (i = 0; i < MVD_COUNT; i++) {
++		const struct mv_diag_row *r = &s->row[i];
++
++		n += sysfs_emit_at(buf, n,
++				   "%s %llu %llu %llu %llu %llu %llu %llu %llu\n",
++				   mv_diag_names[i], r->cmd_ok, r->cmd_err,
++				   r->start, r->stop_ok, r->stop_fail,
++				   r->noop, r->idle_to, r->ns);
++	}
++	kfree(s);
++	return n;
++}
++
++static DEVICE_ATTR(edma_diag, 0400, edma_diag_show, NULL);
++static struct attribute *mv_edma_attrs[] = {
++	&dev_attr_edma_diag.attr,
++	NULL,
++};
++ATTRIBUTE_GROUPS(mv_edma);
++
+ /* .sg_tablesize is (MV_MAX_SG_CT / 2) in the structures below
+  * because we have to allow room for worst case splitting of
+  * PRDs for 64K boundaries in mv_fill_sg().
+@@ -661,6 +920,7 @@
+ #ifdef CONFIG_PCI
+ static const struct scsi_host_template mv5_sht = {
+ 	ATA_BASE_SHT(DRV_NAME),
++	.shost_groups		= mv_edma_groups,
+ 	.sg_tablesize		= MV_MAX_SG_CT / 2,
+ 	.dma_boundary		= MV_DMA_BOUNDARY,
+ };
+@@ -668,6 +928,7 @@
+ static const struct scsi_host_template mv6_sht = {
+ 	__ATA_BASE_SHT(DRV_NAME),
+ 	.can_queue		= MV_MAX_Q_DEPTH - 1,
++	.shost_groups		= mv_edma_groups,
+ 	.sg_tablesize		= MV_MAX_SG_CT / 2,
+ 	.dma_boundary		= MV_DMA_BOUNDARY,
+ 	.sdev_groups		= ata_ncq_sdev_groups,
+@@ -1130,14 +1391,18 @@
+  *      Inherited from caller.
+  */
+ static void mv_start_edma(struct ata_port *ap, void __iomem *port_mmio,
+-			 struct mv_port_priv *pp, u8 protocol)
++			 struct mv_port_priv *pp, u8 protocol,
++			 struct mv_diag_event *d)
+ {
+ 	int want_ncq = (protocol == ATA_PROT_NCQ);
+ 
+ 	if (pp->pp_flags & MV_PP_FLAG_EDMA_EN) {
+ 		int using_ncq = ((pp->pp_flags & MV_PP_FLAG_NCQ_EN) != 0);
+-		if (want_ncq != using_ncq)
+-			mv_stop_edma(ap);
++		if (want_ncq != using_ncq) {
++			if (d)
++				d->cause = MVD_MODE;
++			mv_stop_edma(ap, d);
++		}
+ 	}
+ 	if (!(pp->pp_flags & MV_PP_FLAG_EDMA_EN)) {
+ 		struct mv_host_priv *hpriv = ap->host->private_data;
+@@ -1149,10 +1414,12 @@
+ 
+ 		writelfl(EDMA_EN, port_mmio + EDMA_CMD);
+ 		pp->pp_flags |= MV_PP_FLAG_EDMA_EN;
+-	}
+-}
+-
+-static void mv_wait_for_edma_empty_idle(struct ata_port *ap)
++		if (d)
++			d->start = true;
++	}
++}
++
++static bool mv_wait_for_edma_empty_idle(struct ata_port *ap)
+ {
+ 	void __iomem *port_mmio = mv_ap_base(ap);
+ 	const u32 empty_idle = (EDMA_STATUS_CACHE_EMPTY | EDMA_STATUS_IDLE);
+@@ -1173,6 +1440,7 @@
+ 		udelay(per_loop);
+ 	}
+ 	/* ata_port_info(ap, "%s: %u+ usecs\n", __func__, i); */
++	return i == timeout;
+ }
+ 
+ /**
+@@ -1199,22 +1467,51 @@
+ 	return -EIO;
+ }
+ 
+-static int mv_stop_edma(struct ata_port *ap)
++static int mv_stop_edma(struct ata_port *ap, struct mv_diag_event *d)
+ {
+ 	void __iomem *port_mmio = mv_ap_base(ap);
+ 	struct mv_port_priv *pp = ap->private_data;
+-	int err = 0;
+-
+-	if (!(pp->pp_flags & MV_PP_FLAG_EDMA_EN))
++	int err;
++	bool idle_to;
++
++	if (!(pp->pp_flags & MV_PP_FLAG_EDMA_EN)) {
++		if (d)
++			d->noop = true;
+ 		return 0;
++	}
+ 	pp->pp_flags &= ~MV_PP_FLAG_EDMA_EN;
+-	mv_wait_for_edma_empty_idle(ap);
+-	if (mv_stop_edma_engine(port_mmio)) {
++	if (d) {
++		d->stop = true;
++		d->irq_off = irqs_disabled();
++		d->begin_ns = ktime_get_ns();
++	}
++	idle_to = mv_wait_for_edma_empty_idle(ap);
++	if (d) {
++		d->idle_end_ns = ktime_get_ns();
++		d->idle_to = idle_to;
++	}
++	err = mv_stop_edma_engine(port_mmio);
++	if (d) {
++		d->end_ns = ktime_get_ns();
++		d->failed = err != 0;
++	}
++	if (err) {
+ 		ata_port_err(ap, "Unable to stop eDMA\n");
+ 		err = -EIO;
+ 	}
+ 	mv_edma_cfg(ap, 0, 0);
+ 	return err;
++}
++
++static void mv_diag_stop(struct ata_port *ap, enum mv_diag_reason cause)
++{
++	struct mv_diag_event ev, *d = NULL;
++
++	if (unlikely(READ_ONCE(edma_diag)))
++		d = mv_diag_begin(ap, &ev, cause);
++	mv_stop_edma(ap, d);
++	if (d)
++		mv_diag_end(d, 0);
+ }
+ 
+ static void mv_dump_mem(struct device *dev, void __iomem *start, unsigned bytes)
+@@ -1732,7 +2029,7 @@
+ 	unsigned long flags;
+ 
+ 	spin_lock_irqsave(ap->lock, flags);
+-	mv_stop_edma(ap);
++	mv_diag_stop(ap, MVD_TEARDOWN);
+ 	mv_enable_port_irqs(ap, 0);
+ 	spin_unlock_irqrestore(ap->lock, flags);
+ 	mv_port_free_dma_mem(ap);
+@@ -2295,7 +2592,8 @@
+  *      LOCKING:
+  *      Inherited from caller.
+  */
+-static unsigned int mv_qc_issue(struct ata_queued_cmd *qc)
++static unsigned int __mv_qc_issue(struct ata_queued_cmd *qc,
++				  struct mv_diag_event *d)
+ {
+ 	static int limit_warnings = 10;
+ 	struct ata_port *ap = qc->ap;
+@@ -2315,7 +2613,7 @@
+ 		}
+ 		fallthrough;
+ 	case ATA_PROT_NCQ:
+-		mv_start_edma(ap, port_mmio, pp, qc->tf.protocol);
++		mv_start_edma(ap, port_mmio, pp, qc->tf.protocol, d);
+ 		pp->req_idx = (pp->req_idx + 1) & MV_MAX_Q_DEPTH_MASK;
+ 		in_index = pp->req_idx << EDMA_REQ_Q_PTR_SHIFT;
+ 
+@@ -2361,7 +2659,7 @@
+ 	 * port.  Turn off EDMA so there won't be problems accessing
+ 	 * shadow block, etc registers.
+ 	 */
+-	mv_stop_edma(ap);
++	mv_stop_edma(ap, d);
+ 	mv_clear_and_enable_port_irqs(ap, mv_ap_base(ap), port_irqs);
+ 	mv_pmp_select(ap, qc->dev->link->pmp);
+ 
+@@ -2382,6 +2680,27 @@
+ 			return mv_qc_issue_fis(qc);
+ 	}
+ 	return ata_bmdma_qc_issue(qc);
++}
++
++static noinline unsigned int mv_diag_issue(struct ata_queued_cmd *qc)
++{
++	struct mv_diag_event ev, *d;
++	unsigned int rc;
++
++	d = mv_diag_begin(qc->ap, &ev, mv_diag_command(&qc->tf));
++	if (d)
++		d->cmd = d->cause;
++	rc = __mv_qc_issue(qc, d);
++	if (d)
++		mv_diag_end(d, rc);
++	return rc;
++}
++
++static unsigned int mv_qc_issue(struct ata_queued_cmd *qc)
++{
++	if (likely(!READ_ONCE(edma_diag)))
++		return __mv_qc_issue(qc, NULL);
++	return mv_diag_issue(qc);
+ }
+ 
+ static struct ata_queued_cmd *mv_get_active_qc(struct ata_port *ap)
+@@ -2501,7 +2820,7 @@
+ 
+ 	if (ap->nr_active_links <= failed_links && mv_req_q_empty(ap)) {
+ 		mv_process_crpb_entries(ap, pp);
+-		mv_stop_edma(ap);
++		mv_diag_stop(ap, MVD_DELAYED);
+ 		mv_eh_freeze(ap);
+ 		ata_port_info(ap, "%s: done\n", __func__);
+ 		return 1;	/* handled */
+@@ -2681,12 +3000,14 @@
+ 		eh_freeze_mask = EDMA_EH_FREEZE_5;
+ 		if (edma_err_cause & EDMA_ERR_SELF_DIS_5) {
+ 			pp->pp_flags &= ~MV_PP_FLAG_EDMA_EN;
++			mv_diag_self_dis(pp);
+ 			ata_ehi_push_desc(ehi, "EDMA self-disable");
+ 		}
+ 	} else {
+ 		eh_freeze_mask = EDMA_EH_FREEZE;
+ 		if (edma_err_cause & EDMA_ERR_SELF_DIS) {
+ 			pp->pp_flags &= ~MV_PP_FLAG_EDMA_EN;
++			mv_diag_self_dis(pp);
+ 			ata_ehi_push_desc(ehi, "EDMA self-disable");
+ 		}
+ 		if (edma_err_cause & EDMA_ERR_SERR) {
+@@ -3126,7 +3447,7 @@
+ {
+ 	void __iomem *port_mmio = mv_port_base(mmio, port);
+ 
+-	mv_reset_channel(hpriv, mmio, port);
++	mv_reset_channel(hpriv, mmio, port, NULL);
+ 
+ 	ZERO(0x028);	/* command */
+ 	writel(0x11f, port_mmio + EDMA_CFG);
+@@ -3409,7 +3730,7 @@
+ {
+ 	void __iomem *port_mmio = mv_port_base(mmio, port);
+ 
+-	mv_reset_channel(hpriv, mmio, port);
++	mv_reset_channel(hpriv, mmio, port, NULL);
+ 
+ 	ZERO(0x028);		/* command */
+ 	writel(0x101f, port_mmio + EDMA_CFG);
+@@ -3525,16 +3846,31 @@
+ }
+ 
+ static void mv_reset_channel(struct mv_host_priv *hpriv, void __iomem *mmio,
+-			     unsigned int port_no)
++			     unsigned int port_no, struct ata_port *ap)
+ {
+ 	void __iomem *port_mmio = mv_port_base(mmio, port_no);
+-
++	struct mv_diag_event ev, *d = NULL;
++	int rc;
++
++	/* Controller probe has no live port yet. */
++	if (ap && unlikely(READ_ONCE(edma_diag)))
++		d = mv_diag_begin(ap, &ev, MVD_RESET);
+ 	/*
+ 	 * The datasheet warns against setting EDMA_RESET when EDMA is active
+ 	 * (but doesn't say what the problem might be).  So we first try
+ 	 * to disable the EDMA engine before doing the EDMA_RESET operation.
+ 	 */
+-	mv_stop_edma_engine(port_mmio);
++	if (d) {
++		d->stop = true;
++		d->irq_off = irqs_disabled();
++		d->begin_ns = ktime_get_ns();
++		d->idle_end_ns = d->begin_ns;
++	}
++	rc = mv_stop_edma_engine(port_mmio);
++	if (d) {
++		d->end_ns = ktime_get_ns();
++		d->failed = rc != 0;
++	}
+ 	writelfl(EDMA_RESET, port_mmio + EDMA_CMD);
+ 
+ 	if (!IS_GEN_I(hpriv)) {
+@@ -3551,6 +3887,8 @@
+ 	writelfl(0, port_mmio + EDMA_CMD);
+ 
+ 	hpriv->ops->phy_errata(hpriv, mmio, port_no);
++	if (d)
++		mv_diag_end(d, 0);
+ 
+ 	if (IS_GEN_I(hpriv))
+ 		usleep_range(500, 1000);
+@@ -3595,7 +3933,7 @@
+ 	u32 sstatus;
+ 	bool online;
+ 
+-	mv_reset_channel(hpriv, mmio, ap->port_no);
++	mv_reset_channel(hpriv, mmio, ap->port_no, ap);
+ 	pp->pp_flags &= ~MV_PP_FLAG_EDMA_EN;
+ 	pp->pp_flags &=
+ 	  ~(MV_PP_FLAG_FBS_EN | MV_PP_FLAG_NCQ_EN | MV_PP_FLAG_FAKE_ATA_BUSY);
+@@ -3626,7 +3964,7 @@
+ 
+ static void mv_eh_freeze(struct ata_port *ap)
+ {
+-	mv_stop_edma(ap);
++	mv_diag_stop(ap, MVD_FREEZE);
+ 	mv_enable_port_irqs(ap, 0);
+ }
+ 

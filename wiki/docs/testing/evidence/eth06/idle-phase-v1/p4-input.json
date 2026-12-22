@@ -1,0 +1,291 @@
+{
+  "guest": {
+    "discovery": {
+      "console": "5086398cfbec0af15f6a3a302aa4bd31e4f0ab2ff561dfd1398b5c0165856e7f",
+      "cycles": 8,
+      "fit_allowed": false,
+      "results": [
+        {
+          "cpu_ticks": 441,
+          "name": "stock",
+          "tasks": 368
+        },
+        {
+          "cpu_ticks": 222,
+          "name": "helper",
+          "tasks": 200
+        },
+        {
+          "cpu_ticks": 220,
+          "name": "helper",
+          "tasks": 200
+        },
+        {
+          "cpu_ticks": 445,
+          "name": "stock",
+          "tasks": 368
+        }
+      ],
+      "sha256": {
+        "helper": "0e349fddbaea50fd3119bf7439551fc7ed11d5e686db152fe8fac91779399133",
+        "init": "40669ba93ec5b3fa486fff2ee0dc18a7de67a3e7d72244a72edb898ba599c900",
+        "stock": "d02431794fe95eea921cb266361c5c9c730a41c4c1418b513815737dbeb43afb",
+        "usr/libexec/revival/discovery-smb-listening": "163ae26c4a3765df27e4d0972f69caea4cf860f16352031b7ae3493a3524fa89",
+        "web": "05d6779495102b8afc2faa903e3a9e849f45d022545ae3363b152fd130fd36fe"
+      }
+    },
+    "storage": {
+      "dynamic-02": {
+        "completed": 45,
+        "refused": [
+          75,
+          75,
+          76
+        ],
+        "standby": {
+          "count": 6,
+          "delta_HZ100": {
+            "cache_and_policy_ticks": 74,
+            "power_probe_ticks": 22,
+            "smart_acquisition_ticks": 0
+          },
+          "means": {
+            "cpu_us": 215103.33333333334,
+            "elapsed_us": 219745.16666666666,
+            "inblock": 0,
+            "maxrss_kib": 1974.6666666666667,
+            "outblock": 0,
+            "processes": 20
+          },
+          "probe_count": 12,
+          "spacing_s": 30
+        },
+        "totals": {
+          "inblock": 0,
+          "outblock": 0,
+          "probes": 82,
+          "smart": 9,
+          "timer": 2
+        }
+      },
+      "dynamic60-01": {
+        "completed": 45,
+        "refused": [
+          75,
+          75,
+          76
+        ],
+        "standby": {
+          "count": 6,
+          "delta_HZ100": {
+            "cache_and_policy_ticks": 74,
+            "power_probe_ticks": 10,
+            "smart_acquisition_ticks": 0
+          },
+          "means": {
+            "cpu_us": 196471.66666666666,
+            "elapsed_us": 200186.16666666666,
+            "inblock": 0,
+            "maxrss_kib": 1960.6666666666667,
+            "outblock": 0,
+            "processes": 17
+          },
+          "probe_count": 6,
+          "spacing_s": 30
+        },
+        "totals": {
+          "inblock": 0,
+          "outblock": 0,
+          "probes": 66,
+          "smart": 9,
+          "timer": 2
+        }
+      },
+      "shell-03": {
+        "completed": 45,
+        "refused": [
+          75,
+          75,
+          76
+        ],
+        "standby": {
+          "count": 6,
+          "delta_HZ100": {
+            "cache_and_policy_ticks": 501,
+            "power_probe_ticks": 63,
+            "smart_acquisition_ticks": 0
+          },
+          "means": {
+            "cpu_us": 1077341.8333333333,
+            "elapsed_us": 1091668,
+            "inblock": 0,
+            "maxrss_kib": 2108.6666666666665,
+            "outblock": 0,
+            "processes": 121
+          },
+          "probe_count": 12,
+          "spacing_s": 30
+        },
+        "totals": {
+          "inblock": 0,
+          "outblock": 0,
+          "probes": 82,
+          "smart": 9,
+          "timer": 2
+        }
+      },
+      "shell60-01": {
+        "completed": 45,
+        "refused": [
+          75,
+          75,
+          76
+        ],
+        "standby": {
+          "count": 6,
+          "delta_HZ100": {
+            "cache_and_policy_ticks": 565,
+            "power_probe_ticks": 30,
+            "smart_acquisition_ticks": 0
+          },
+          "means": {
+            "cpu_us": 1137978.3333333333,
+            "elapsed_us": 1150850.3333333333,
+            "inblock": 0,
+            "maxrss_kib": 2142,
+            "outblock": 0,
+            "processes": 129
+          },
+          "probe_count": 6,
+          "spacing_s": 30
+        },
+        "totals": {
+          "inblock": 0,
+          "outblock": 0,
+          "probes": 66,
+          "smart": 9,
+          "timer": 2
+        }
+      }
+    }
+  },
+  "p012": [
+    {
+      "all_ticks": 30000,
+      "busy_ticks": 6391,
+      "mode": "P0 b9, natural standby, automount-only",
+      "natural_power_probes_delta": [
+        9,
+        9
+      ],
+      "sha256": "298ee51efb1a20395c5756ce5c4e06f4de8e97e8cfb5e4ab0b4848ec4719d161",
+      "tasks": 10651,
+      "zero_block_io_wakes_and_smart_attempts": true,
+      "zero_nfs_rpc_and_procedures": true
+    },
+    {
+      "all_ticks": 29999,
+      "busy_ticks": 6438,
+      "mode": "P1, natural standby, automount-only",
+      "natural_power_probes_delta": [
+        9,
+        9
+      ],
+      "sha256": "b3058b13346bc488b1f260ca6cc709df1802db11c01c1c75ee67495350ef2ca9",
+      "tasks": 10636,
+      "zero_block_io_wakes_and_smart_attempts": true,
+      "zero_nfs_rpc_and_procedures": true
+    },
+    {
+      "all_ticks": 30000,
+      "busy_ticks": 3456,
+      "mode": "P2, natural standby, automount-only",
+      "natural_power_probes_delta": [
+        9,
+        9
+      ],
+      "sha256": "454b5b2a2f50f833efdfe61a05f309d359b6290f9c2161e95a4fb7e992b3ba75",
+      "tasks": 5566,
+      "zero_block_io_wakes_and_smart_attempts": true,
+      "zero_nfs_rpc_and_procedures": true
+    }
+  ],
+  "profile": {
+    "base": "7105abaa7f92ed3f1db9bbc164aa377a365ee9656e057751953db348b3c4ad98",
+    "bytes": 134217728,
+    "entries": {
+      "etc/init.d/rcS": {
+        "bytes": 521,
+        "mode": "0o755",
+        "previous": "fe972753ee864f1276a2242be93b45ef5854ce54ce828b0c68f51f833b92ae9f",
+        "sha256": "c202d087452aa5b47cf63732bd68257e89c74d440aa944b1a0e26026c60a17ce"
+      },
+      "usr/libexec/revival/discovery-smb-listening": {
+        "bytes": 9656,
+        "mode": "0o755",
+        "previous": null,
+        "sha256": "163ae26c4a3765df27e4d0972f69caea4cf860f16352031b7ae3493a3524fa89"
+      },
+      "usr/libexec/revival/health-compat.sh": {
+        "bytes": 65711,
+        "mode": "0o644",
+        "previous": null,
+        "sha256": "9c2e547a2f29a4dcf6926d5a6ccef27c7d3a65d326cd28dec04fe2eef0d6a475"
+      },
+      "usr/libexec/revival/health-policy.sh": {
+        "bytes": 1984,
+        "mode": "0o644",
+        "previous": null,
+        "sha256": "78b5040a3b10ca9ae5bc125bedbfac4151693a5b0a807d11db35e36edf1860b3"
+      },
+      "usr/libexec/revival/thermal/thermal-checkpoint.sh": {
+        "bytes": 12427,
+        "mode": "0o755",
+        "previous": "78eb993906ffda00d16e8fc0815aa4932074301a8786993c9b5bc39ceece3ed6",
+        "sha256": "7ca4d7ccfa417e5e47ddcc97ba4b842d3b15bb67b076480aa786d54cb2777d9c"
+      },
+      "usr/sbin/revival-discovery": {
+        "bytes": 5335,
+        "mode": "0o755",
+        "previous": "d02431794fe95eea921cb266361c5c9c730a41c4c1418b513815737dbeb43afb",
+        "sha256": "0e349fddbaea50fd3119bf7439551fc7ed11d5e686db152fe8fac91779399133"
+      },
+      "usr/sbin/revival-rtorrent": {
+        "bytes": 27177,
+        "mode": "0o755",
+        "previous": "5ae1c34cfa7bc3104296ffe46b1d81abb7d9a48c253e4378e0a4fc5780f07d57",
+        "sha256": "49070eac4862d70b62bd70eb1853ff3da0b997ac210ce9dfe33936a1621e590f"
+      },
+      "usr/sbin/revival-storage-health-c": {
+        "bytes": 38404,
+        "mode": "0o755",
+        "previous": null,
+        "sha256": "e8939e700b995d19798083f9482e1c4cce06ae5063e5cab6a9007cbbbcd486da"
+      }
+    },
+    "profile": "P4",
+    "replicas": [
+      "c889f666edbdf3b580593174d07b55236017b86d9caf1a038c48e843d24ae276",
+      "c889f666edbdf3b580593174d07b55236017b86d9caf1a038c48e843d24ae276"
+    ],
+    "reviewed_audit": "95d6500706cdf306f890b284ec61da1c7e2a1077c9e1acd5282ce6de3c3959e1"
+  },
+  "qa": {
+    "P4/manifest.json": "0881096f9327908ed4ff56cd66b6e419b9141519948674e72b6d0c63d1984a63",
+    "health-qa/QA.sha256": "9c5c2c2b20ecdf7635f088eadd413d514b5be490f10238fcbfed8b0d26f86fc9",
+    "health-qa/report.json": "4b065a835654c1fa5e5904491671c5288c9d546b266e288184d96c8da4755bd1",
+    "health-qa/s53-02/SHA256SUMS": "170eda3ed378927144896267c2fd8e5bd0ac90bebc752c48b0fd83300526c4b5",
+    "p3-rtorrent-review-v2/boot-only.patch": "794394cc1e6cbc9c8867acdabc92fe78c79ba542dcee3ccbf11d61424717fb5f"
+  },
+  "rehearsal": {
+    "console.log": "2632f93a539e58d75b60fdda84aca89cdf983afab1be1281a235a5edb9c4549b",
+    "inputs.sha256": "93c88a5d3b6297a2464979df3f3ec1b98d6ae58fa884fc6ea6a2ce27d3787b22",
+    "pass": [
+      "PASS exact release images installed and rolled back by ARM926 rescue, with identical p2 and GPT",
+      "PASS SWUpdate prepare and authenticated Samba format of both images with read-only incumbent root"
+    ],
+    "revisions.sha256": "ecf3b16ce787843e08dc9b1f095978bae8bee2cfa66dfa75d684304ae4308981",
+    "verdict.log": "8423a7aa1b61eb8dec122590e3bde87314c2322558fab7a8a4408a288f7e360d"
+  },
+  "schema": "sys01-p4-v1"
+}

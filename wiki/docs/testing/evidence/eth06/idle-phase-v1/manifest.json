@@ -1,0 +1,40 @@
+{
+  "attachments": {
+    "edma.json": "12285aed21ce24bd338febca35e1ef0dc53283a900ed4572081f70846b58b2f9",
+    "module.json": "5d8ccdc0721aef82553f509536d2a35554fbdbb4f78c399ac307c479912ffbae",
+    "p4-forecast.json": "4e0c0979d32de7abc56b5dc5c9d8ad3885eab41097b8727d0746e7db4253c978",
+    "p4-input.json": "fe7c6207820b78f05a05bf1eedb9f129e75a16e6a3e0e6a1079ce8526822a59d",
+    "sat16.json": "bd711494a52869fc47208def908f2cbcc0bfec24985e38cc88677fe1185d9ac9",
+    "seconds.json": "6f709b51a1200ec81a5507f773f0d3ef8fdddeb04ce5544a3dfd85413db5a1b9",
+    "windows.json": "789022e27c3f98094a75877e45cb11c968765804c9e581789c814451b5a576db"
+  },
+  "fit_allowed": false,
+  "limits": "Public aggregate replay. Private QEMU fixtures, images and source traces. P0-P2 passive observations only. No physical P3/P4 input or physical SATA calibration.",
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01 with F the absolute path of this directory",
+    "python3 -B -m eth06.observer.idle.phase \"$F/../idle-v1/traces.json\" --seconds \"$F/seconds.json\" | cmp - \"$F/windows.json\"",
+    "python3 -B -m eth06.observer.idle.p4 \"$F/p4-input.json\" | cmp - \"$F/p4-forecast.json\"",
+    "python3 -B -m unittest eth06.observer.idle.test_phase_p4",
+    "From tools/kirkwood-sim",
+    "python3 -B -m devices.edma_probe | cmp - \"$F/edma.json\"",
+    "python3 -B -m unittest discover -s tests -p test_edma_probe.py"
+  ],
+  "sources": {
+    "idle": "0107c78e7c81b3332f01645cc9582be7e6f02e0dd59751e2ecf1b5e47caf6c01",
+    "main": "db12f65537e361a64909293c8ba5ec70c7ff579f",
+    "scripts": {
+      "devices/edma.py": "db993df561046ea1efe881bfe244ba60819d1000de299af4d13acf6b64a57785",
+      "devices/edma_probe.py": "1a3fb12cc6739f0b30dda50a5ffd0d32ceb992299a607c80ab0eb105f24b888f",
+      "qk01/eth06/observer/idle/p4.py": "7f73f47640e77f5de1da4116e36acd52eb9e7c233bb3ee19db760f48b7c954c9",
+      "qk01/eth06/observer/idle/phase.py": "e4f92a23436b6055beedbe5e3bca509e87a07988c0142cf62969e605d91e76c2",
+      "qk01/eth06/observer/idle/test_phase_p4.py": "93c3946202bddabd129ebae3043936af38ba5b4d9c858e86396de8c3832bab0a",
+      "qk01/eth06/t0/edma/README.md": "73fe15cf183032015372ccbc2c6107bd875529f3bba535141a683ae082b73050",
+      "qk01/eth06/t0/edma/sata-mv-v2.patch": "309d131e1412a4d20eb90187b90a7807b08dbaf3f189b0489646ad0991c09a98",
+      "tests/test_edma_probe.py": "50b918e4e3955e44a317179ae5c866c7fe0a4cde4c5a3a478b3043e3264285a7"
+    },
+    "sim": "84a80a2cc3f3eb8c0060404f17c94322fe5bfd8d",
+    "storage": "e4630be84930d2e8ba6a4597a127235700d662ad"
+  },
+  "topic": "eth06",
+  "version": "idle-phase-v1"
+}
