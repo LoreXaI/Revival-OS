@@ -1,0 +1,102 @@
+{
+  "observations": [
+    {
+      "profile": "P0",
+      "source": "298ee51efb1a20395c5756ce5c4e06f4de8e97e8cfb5e4ab0b4848ec4719d161",
+      "manifest": "7bedd5c0f66ece7a31354f4f4e3b46040c87afb3989d3e1512d737dd77559ba3",
+      "busy": 6391,
+      "ticks": 30000,
+      "cpu_pct": 21.303333333333335,
+      "tasks": 10651,
+      "tasks_s": 35.50333333333333,
+      "probes": [
+        9,
+        9
+      ],
+      "duration_ns": [
+        299980000000,
+        300020000000
+      ],
+      "error_pp": 0.20929733333333544,
+      "error_tasks_s": 0.5566663333333324
+    },
+    {
+      "profile": "P1",
+      "source": "b3058b13346bc488b1f260ca6cc709df1802db11c01c1c75ee67495350ef2ca9",
+      "manifest": "9c91fa65a770e1a0a48a0c3d11180b9e0d77f0ad573fd12753df42602098416b",
+      "busy": 6438,
+      "ticks": 29999,
+      "cpu_pct": 21.46071535717857,
+      "tasks": 10636,
+      "tasks_s": 35.45333333333333,
+      "probes": [
+        9,
+        9
+      ],
+      "duration_ns": [
+        299980000000,
+        300020000000
+      ],
+      "error_pp": 0.16276735717856994,
+      "error_tasks_s": 0.4066663333333338
+    },
+    {
+      "profile": "P2",
+      "source": "454b5b2a2f50f833efdfe61a05f309d359b6290f9c2161e95a4fb7e992b3ba75",
+      "manifest": "317e663c582b4b00654c2b847cad68f9b349e7318a7c065c66151b0c29d0d92e",
+      "busy": 3456,
+      "ticks": 30000,
+      "cpu_pct": 11.52,
+      "tasks": 5566,
+      "tasks_s": 18.553333333333335,
+      "probes": [
+        9,
+        9
+      ],
+      "duration_ns": [
+        299990000000,
+        300010000000
+      ],
+      "error_pp": -4.549965,
+      "error_tasks_s": 0.6724843333333332
+    },
+    {
+      "profile": "P3",
+      "source": "a4c4c1fcb4cdd0a82dee078edbab5fe5cfe9f8383aa79f2a51d5cd51b498f748",
+      "manifest": "74b411b59fe909140cac1a02a0d14cc3822821d7805f5558e76c0523b57011cd",
+      "busy": 3537,
+      "ticks": 30000,
+      "cpu_pct": 11.79,
+      "tasks": 5750,
+      "tasks_s": 19.166666666666668,
+      "probes": [
+        10,
+        10
+      ],
+      "duration_ns": [
+        299990000000,
+        300010000000
+      ],
+      "error_pp": -4.483878000000001,
+      "error_tasks_s": 1.1858176666666687
+    }
+  ],
+  "cpu_pp": {
+    "p1_p0": 0.15738202384523703,
+    "p2_p0": -9.783333333333335,
+    "p3_p1": -9.670715357178572,
+    "p3_p2": 0.2699999999999996,
+    "p3_p0": -9.513333333333335,
+    "interaction": 0.11261797615476254
+  },
+  "tasks": {
+    "p1_p0": -15,
+    "p2_p0": -5085,
+    "p3_p1": -4886,
+    "p3_p2": 184,
+    "p3_p0": -4901,
+    "interaction": 199
+  },
+  "fit_allowed": false,
+  "scored": false
+}

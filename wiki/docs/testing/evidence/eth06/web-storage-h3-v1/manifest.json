@@ -1,0 +1,44 @@
+{
+  "attachments": {
+    "comparison.json": "1daa26afad261e4cf0694d1978ea5a33f1f6c6979c7694f9060faf98f8b3ea3b",
+    "observations.json": "6242c033d91e4663a7fb47d56bd739e90350557e5206a3d04e4264ba624a8c48",
+    "p4-boot.json": "3d332dc789223167475aaa61d9d4ae55e42ccc6a67135d006093b1aff8a341e1"
+  },
+  "fit_allowed": false,
+  "limits": "Single fixed-order interval per profile. No estimate of between-boot variance. P3 after recovery of rTorrent. P4 boot verification only.",
+  "measures": {
+    "error": "Observed minus original forecast",
+    "system_ticks": [
+      "user",
+      "nice",
+      "system",
+      "idle",
+      "iowait",
+      "irq",
+      "softirq",
+      "steal"
+    ],
+    "tasks": "Delta processes in /proc/stat over nominal 300 s"
+  },
+  "reproduce": [
+    "From the repository root",
+    "H=wiki/docs/testing/evidence/eth06/web-storage-h3-v1",
+    "python3 -B tools/kirkwood-sim/qk01/eth06/observer/idle/h3_idle.py \"$H\" | cmp - \"$H/comparison.json\"",
+    "(cd \"$H\" && sha256sum -c SHA256SUMS.txt)"
+  ],
+  "scored": false,
+  "sources": {
+    "freeze_commit": "41cda3816c56762915e2c6bfe900922bec92d9f1",
+    "inputs": {
+      "idle-phase-v1/p4-forecast.json": "4e0c0979d32de7abc56b5dc5c9d8ad3885eab41097b8727d0746e7db4253c978",
+      "idle-phase-v1/p4-input.json": "fe7c6207820b78f05a05bf1eedb9f129e75a16e6a3e0e6a1079ce8526822a59d",
+      "web-storage-v1/forecast.json": "8d5b4c380265090ce2c036bc6b8bbeddbc2ef4d8cf7700ec8be7ff845da410a8"
+    },
+    "private": "Four H3 receipts and their five-file manifests are identified by digest per observation.",
+    "scripts": {
+      "tools/kirkwood-sim/qk01/eth06/observer/idle/h3_idle.py": "e455082819dddd2bc9a8a196493be91f46410982907d1cb13dcddf7cf02e796c"
+    }
+  },
+  "topic": "eth06",
+  "version": "web-storage-h3-v1"
+}

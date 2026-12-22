@@ -1328,6 +1328,27 @@ B confronterà blocchi da 300 s con standby naturale e identico stato NFS rispet
 
 [Ingressi e misure ARM926](evidence/eth06/web-storage-v1/inputs.json) · [Griglia e previsioni](evidence/eth06/web-storage-v1/forecast.json) · [Discovery](evidence/eth06/web-storage-v1/discovery.json) · [Supervisione e distribuzione](evidence/eth06/web-storage-v1/general.json) · [Regressioni](evidence/eth06/web-storage-v1/tests.json) · [Fonti e riproduzione](evidence/eth06/web-storage-v1/manifest.json) · [Impronte](evidence/eth06/web-storage-v1/SHA256SUMS.txt)
 
+#### Riposo sul Kirkwood con P0, P1, P2 e P3
+
+**Su P3 la CPU occupata è scesa dal 21,30% di P0 all’11,79%.** In 300 secondi il sistema ha creato 5.750 task contro 10.651 su P0. Lo scarto in tabella è la misura meno la previsione originale. La CPU comprende i tick utente, nice, sistema, IRQ e softIRQ. Il tasso di creazione dei task usa il delta di `processes` in `/proc/stat` diviso per la durata nominale.
+
+| Immagine | CPU prevista | CPU osservata | Scarto in punti | Task/s previsti | Task/s osservati | Sonde per membro |
+|---|---:|---:|---:|---:|---:|---:|
+| P0, quattro finaliste | 21,094% | 21,303% | +0,209 | 34,947 | 35,503 | 9 |
+| P1, transazione | 21,298% | 21,461% | +0,163 | 35,047 | 35,453 | 9 |
+| P2, watcher | 16,070% | 11,520% | −4,550 | 17,881 | 18,553 | 9 |
+| P3, entrambi | 16,274% | 11,790% | −4,484 | 17,981 | 19,167 | 10 |
+
+Con il watcher C le differenze P2−P0 e P3−P1 sono −9,783 e −9,671 punti, con 5.085 e 4.886 task in meno. Lo scenario centrale prevedeva −5,024 punti per entrambi i confronti. Per lo storage transazionale P1−P0 e P3−P2 valgono +0,157 e +0,270 punti. La differenza fra i due contrasti web vale +0,113 punti e +199 task. L’ordine CPU previsto è rispettato, P2 < P3 < P0 < P1. Per i task si invertono P0 e P1, distanti solo 15 task totali.
+
+In ciascuna finestra i dischi erano in standby naturale ai due estremi. I contatori di chiamate NFS, I/O a blocchi, risvegli e tentativi SMART sono rimasti invariati. Era attivo solo l’automount, mentre il riferimento storico delle previsioni aveva NFS montato e inattivo. I campioni ai bordi non escludono transitori privi di contatori. Su P3 si osserva una sonda in più per membro. Con un solo intervallo per immagine in ordine fisso è impossibile separarne il contributo o stimare la variabilità fra avvii.
+
+I primi tentativi su P1 e P2 sono stati esclusi prima della misura. Su P3 rTorrent risultava assente dopo l’aggiornamento. L’avvio ordinario è riuscito e la verifica dello stesso boot ha preceduto la misura. Il risultato riguarda il regime successivo al recupero. La causa iniziale rimane indeterminata.
+
+Il [riferimento additivo per P4](evidence/eth06/idle-phase-v1/p4-forecast.json) stimava per P3 l’11,677% e 5.551 task dopo P0–P2 e prima della misura P3. Lo scarto rispetto a questa stima coincide per costruzione con la differenza fra i contrasti web. Per valutare la previsione iniziale P3 resta valido lo scarto di −4,484 punti. Nessuna ricalibrazione.
+
+[Contatori aggregati](evidence/eth06/web-storage-h3-v1/observations.json) · [Errori e contrasti](evidence/eth06/web-storage-h3-v1/comparison.json) · [Fonti e riproduzione](evidence/eth06/web-storage-h3-v1/manifest.json) · [Impronte](evidence/eth06/web-storage-h3-v1/SHA256SUMS.txt)
+
 #### Cadenze differenziate, sola valutazione offline
 
 **Per P0–P3 rimane il watcher già congelato.** Nei due prototipi isolati abbiamo anticipato una verifica completa all'avvio, poi separato le scadenze monotone di 2 s dai controlli integrali ogni 30 o 60 s. Alle scadenze brevi restano identità del processo, stop, listener e tutti e tre i marcatori di trial o candidato. Gli eventi conservano il controllo immediato per classe. Le notifiche anticipate non spostano il timer. Il ritorno LOST disattiva gli eventi, ricontrolla subito tutto e torna al polling integrale ogni due secondi.
@@ -1449,6 +1470,12 @@ Una sola finestra per configurazione. Prima di ogni ricalibrazione riportare oss
 La richiesta termica parte al ciclo utile dopo 30 s. La verifica della potenza resta riutilizzabile per meno di 15 s, con le invalidazioni SATA-02. Il rinnovo SMART termico ordinario considera 210 s e le eccezioni di temperatura, errore, attività e quiete. La pubblicazione termica ha un limite distinto di 75 s. Un passaggio ogni 30 s con validità 45 o 60 s può rinviare la prossima misura reale fino al secondo passaggio. Nel guest il ramo a 60 s ha nascosto una transizione senza variazione dei contatori e un esito incerto a +33 s. Il controllo shell ogni 5 s ha consumato 3,612 s CPU guest su 100 cicli della fixture. La frequenza e il percorso SoC/PIC di P4 rimangono quelli qualificati.
 
 I [secondi ricostruiti](evidence/eth06/idle-phase-v1/seconds.json) e le [finestre da 15 s](evidence/eth06/idle-phase-v1/windows.json) usano le tracce ARM926 storiche. Il tempo è attribuito alla fine del quanto osservato. Sono escluse web e TLS dal contrasto, con coppie complete senza ricircolo ai bordi. In auto-full la seconda metà è più occupata in 9 coppie su 10, in media +11,30 punti, di cui +6,44 storage e +3,10 eventi. Spostando l'origine di 5 s il totale diventa −0,23 punti. In full il segno è positivo in 10 su 10 a fase zero. Nove invocazioni termiche di auto-full producono 1.003 task, 390 exec su 374 task distinti e 629 task privi di exec. Il tempo aggregato è 12,283 s. Questi dati non spiegano da soli l'oscillazione osservata sul NAS.
+
+#### Primo avvio di P4 sul NAS
+
+Il 22 dicembre 2026 il [controllo successivo all’aggiornamento USB](evidence/eth06/web-storage-h3-v1/p4-boot.json) ha confermato P4, con un nuovo avvio, 20 file verificati e kernel, GPT e selettore invariati. Il RAID era integro e inattivo, la protezione normale e aggiornata. Erano presenti entrambi i dischi in rotazione con dati SMART disponibili. La supervisione web e i servizi di discovery risultavano attivi. rTorrent ha superato i controlli di stato gestito, ascolto SCGI e abilitazione del recupero. Un avvio riuscito non permette di stabilire se si sia ripetuto il problema di P3 o se sia intervenuto il recupero.
+
+Il pacchetto di ritorno a P3 è stato verificato e conservato. Il ritorno è stato esercitato in QEMU. Sul NAS è rimasta installata P4 in attesa della misura a riposo e della verifica del risveglio. Nessun intervento sulla NOR.
 
 #### Diagnostica SATA separata dal firmware P4
 
