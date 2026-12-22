@@ -1,4 +1,55 @@
-# Protezione storage dopo un'interruzione del valutatore
+# Protezione storage e ammissione delle operazioni
+
+**Revisione 2, ramo sperimentale `experimental/storage-gate-transaction`.** Sul riferimento delle [quattro finaliste](sys-01-finalists.md) proponiamo di conservare la revisione della decisione e rivalidarla nel consumatore. Il valutatore pubblica su RAM senza attendere i lettori. Gli esperimenti di supervisione web hanno una patch e una radice di prova distinte.
+
+## Dalla decisione al servizio
+
+Il formato di `gate` v1 resta invariato. Il file aggiuntivo `gate-proof` contiene una riga canonica `v1 REV INO STAMP P I M C S LP LI LM LC LS`. La richiesta di valutazione e la decisione visibile sono distinte. Per REV si usa l'identificativo monotono della richiesta **effettivamente pubblicata**. La coda lo ricava da CLOCK_BOOTTIME in ns, avanzando rispetto agli identificativi già assegnati. INO e STAMP identificano il file e il tempo del gate. Per ciascuno dei cinque bit resta l'ultima REV pubblicata che ha imposto il blocco, anche dopo la rotazione delle 32 ricevute. Una rivalutazione degli stessi dati con un'altra richiesta riceve un nuovo identificativo. Il completamento del medesimo commit interrotto mantiene la revisione originale.
+
+Il valutatore conserva i lock esistenti. Dopo aver preparato il nuovo inode e la storia con predecessore e prova, pubblica gate, storia e prova in ordine, quindi toglie la richiesta dalla coda. Durante la transizione `pending` impedisce l'ammissione. Il recupero dopo il cambio del gate controlla la proposta e termina i passaggi mancanti senza ringiovanire il campione. Una proposta superata non sostituisce la decisione pubblicata. Quando la coda satura, resta il veto di overflow. Un blocco pubblicato fra due stati normali rimane rilevabile. Un passaggio fugace di pending o overflow o una valutazione superata possono invece sfuggire ai due estremi.
+
+Il permesso iniziale vive nel processo per la sola operazione e nello stesso avvio. Il lettore verifica directory, tipo, proprietario, modalità e numero di link, controlla contenuto, inode, corrispondenza delle viste ed età massima di 330 s. Una revisione diversa alla seconda lettura blocca anche a bit uguali. Gli identificativi appartengono alla politica del sistema nel boot corrente. Cambiare disco non trasferisce il permesso, riavviare elimina le prove volatili. Si richiede una radice runtime fidata e un unico produttore del protocollo.
+
+| Consumatore | Ultimo controllo e limite |
+| --- | --- |
+| rTorrent | Rivalidazione prima dell'invio dei comandi di caricamento e avvio. Ripristino del vincolo di sessione solo con mancato invio certo. Una sequenza di RPC può aver già prodotto effetti. |
+| aMule | Nuovi download, risultati di ricerca e riprese singole o multiple, inclusa la ripetizione del trasferimento dopo autenticazione. Restano disponibili le operazioni di arresto. |
+| Avvio P2P, indicizzazione e servizi multimediali | Gli script ricontrollano prima della consegna. Arresto intenzionale e sospensione per protezione restano distinti. |
+| Manutenzione SMART e RAID | Controllo all'ammissione e vincoli di manutenzione e recupero preesistenti. Una richiesta al kernel già accettata segue le regole del sottosistema. |
+| Termica e spegnimento | Politiche di isteresi, scadenza, conferma e arresto restano al valutatore. Nessun lock di un consumatore protegge la durata di un lavoro. |
+| Notifiche e ripresa | I vincoli di sospensione guidano le azioni successive. Un arresto dopo commit può perdere una notifica. Il recapito esattamente una volta resta fuori garanzia. |
+
+**La rivalidazione restringe la finestra, senza offrire ammissione atomica presso un altro processo.** Prima della comparsa di pending il vecchio permesso è ancora visibile. Dopo il controllo finale il valutatore può bloccare prima dell'invio, dell'avvio o della sospensione effettiva. Un servizio già in esecuzione richiede una sua azione di revoca. Nessuna deroga ai veti SD1, incluso il cambio inode. Nessuna riammissione di finestre escluse.
+
+## Priorità del valutatore
+
+Sul singolo core host abbiamo ritardato, sospeso e terminato i lettori. Con 25 ms di ritardo imposto, le mediane di attesa alla prima presa del valutatore nei nove casi per cella sono espresse in ms.
+
+| Strategia | Lavoro intermedio | Dopo la presa o punto equivalente | In lettura |
+| --- | ---: | ---: | ---: |
+| Revisioni senza lock del lettore | 0,00141 | 0,00142 | 0,00123 |
+| Lock condiviso | 25,250 | 25,240 | 25,242 |
+| Lock sul solo controllo finale | 0,00144 | 25,254 | 25,241 |
+
+Due lettori successivi sono entrati anche con il valutatore già in attesa, portando il ritardo a circa 81 ms con entrambe le forme di lock. La prova finita mostra un rinvio prolungabile. Scegliamo i marcatori per non far dipendere la tempestività della protezione da un processo sospeso. Nel caso inverso, con il valutatore già nel lock prima di pending, i lettori con lock rifiutano e quelli con marcatori possono ancora vedere la decisione precedente.
+
+## Prove offline e ritorno
+
+In due avvii ARM926 abbiamo interrotto preparazione, salvataggio, pubblicazione del gate, storia, prova e rimozione dalla coda. La ripresa ripetuta conserva la decisione. La suite comprende anche sostituzioni di identità, coda satura, rotazione, corruzioni e 18 rivalidazioni ritardate. A parità di fixture, 64 misure per variante con storia piena danno 39,80 → 48,84 ms CPU media per valutazione, 40,15 → 49,21 ms di durata mediana, 700 → 712 KiB di RSS massimo e 5.617 → 7.629 byte di storia. Il caso esteso ha raggiunto 15.598 byte. Il +22,7% CPU riguarda il singolo valutatore del guest. La frequenza e il costo sul NAS restano da misurare.
+
+| Radice ext4 | Variazione su P0 b9f89c0c | Prova rescue ARM926 |
+| --- | --- | --- |
+| P1 e5aeb5d7 | Solo storage | Aggiornamento e ritorno riusciti |
+| P2 8ab7e83f | Solo supervisione web C a eventi | Aggiornamento e ritorno riusciti |
+| P3 7105abaa | Unione disgiunta P1 e P2 | Aggiornamento e ritorno riusciti |
+
+Le repliche hanno digest identico. Il recupero ha preservato p2 e GPT e superato la preparazione SWUpdate e la verifica Samba autenticata nel guest. I pacchetti sono copie sperimentali con fiducia di laboratorio. Il cambio di versione richiede coda scarica, operazioni concluse e scarto dei permessi. Una transazione incompleta richiede il produttore compatibile. Le prove dei client usano sostituti del trasporto e, per alcune dipendenze, header di sviluppo host con librerie ARM. Prima di una release servono SDK definitivo e prova dei demoni reali. Il confronto F1111 sulla P0 ha precedenza su questi profili. Discovery e supervisione generale restano fuori dalle immagini.
+
+[Prove di recupero](evidence/storage-gate/v2/guest.json) · [Contesa](evidence/storage-gate/v2/strategies.json) · [Regressioni e rollback](evidence/storage-gate/v2/replay.json) · [Distinte delle immagini](evidence/storage-gate/v2/profiles.json) · [Fonti e riproduzione](evidence/storage-gate/v2/manifest.json) · [Impronte](evidence/storage-gate/v2/SHA256SUMS.txt)
+
+## Archivio della prima revisione
+
+La sezione seguente descrive il prototipo 058a4df, limitato al valutatore prima dell'estensione ai consumatori.
 
 **Prototipo sperimentale sul ramo `experimental/storage-gate-transaction`.** La base è la [revisione delle finaliste](sys-01-finalists.md) `ab2001cc`. Nessun nuovo processo residente. La correzione è circoscritta al valutatore. La p1 della candidata, i lettori installati e le previsioni congiunte restano invariati.
 

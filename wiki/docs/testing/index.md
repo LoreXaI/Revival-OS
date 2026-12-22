@@ -1,6 +1,6 @@
 # Collaudi
 
-**Ramo sperimentale di protezione storage.** [Recupero di gate e history](storage-gate.md) dopo un’interruzione del valutatore. Prototipo offline separato dalla candidata.
+**Ramo sperimentale di protezione storage.** [Recupero di gate e history, consumatori e profili P1–P3](storage-gate.md) dopo un’interruzione del valutatore. Prototipo offline separato dalla candidata.
 
 [SYS-01 · Quattro finaliste](sys-01-finalists.md) · Distinta, regressioni e ritorno alla r5 in QEMU.
 

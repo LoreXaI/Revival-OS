@@ -1,0 +1,167 @@
+{
+  "architectures": [
+    "host",
+    "qemu-arm -cpu arm926"
+  ],
+  "extra": [
+    "isolated pause/resume, holds, episode deduplication, expiry, republish, lock contention, pending queue, token and publication faults",
+    "ash descriptors, gate/proof format, bounds, stale, five history bits, swaps, holds and ABA",
+    "media stable admission and same-decision new revision blocked before dispatch",
+    "amule stable admission and same-decision new revision blocked before dispatch",
+    "rtorrent stable admission and same-decision new revision blocked before dispatch",
+    "maintenance stable admission and same-decision new revision blocked before dispatch",
+    "10 geometries, roles, duplicate IDs, 64-bit events, checksums, missing roles, offsets and state",
+    "degraded parity cannot enter native resync or replay",
+    "ext4 UUID, internal journal, error count, legacy upgrade, foreign and same-boot replay markers",
+    "active resync uses cached state, revoked write policy and holds request readonly",
+    "protected P2P waits without exhausting retries and resumes once",
+    "restart budget, intentional stop, RAID check and recovery holds, maintenance, shutdown and outcomes",
+    "watchdog policy distinguishes live init, unavailable init, maintenance and orderly shutdown"
+  ],
+  "fit_allowed": false,
+  "replay": "cc7ccfd14b04cf9f997aeefb7bec31abf4dce339e3972c1ac0aef866083399ce",
+  "rescue": {
+    "P1": {
+      "exit_code": 0,
+      "inputs": {
+        "console.log": "f4a90ab7ef4e6bd65839480f223e0b72c14721cd1f18bda535621aab02d32ec6",
+        "rescue-r4.patch": "db59ed217513b32356c3adfcfdfcd911000fce9e04658870bff26339b3d4fda7",
+        "rescue-r4.py": "48421c6dc45c928bdb32287a79b1c687d1e6f6ea5947a44caeb746ddfb510ef2",
+        "test-usb-release-rescue-qemu.py": "3477c020b3a375076084041d998a6aa62b3d3459d37197938dbb914093a450ed",
+        "usb-release-rescue.arm": "ebf4db61980b68f8601762d7306e0ff69ef99c2ad8f1a40aa5f860037a06c758",
+        "verdict.log": "8423a7aa1b61eb8dec122590e3bde87314c2322558fab7a8a4408a288f7e360d",
+        "zImage": "4e87cb81859f48581c16f26da2f5654c82ee847c09e88e6bcf1d925ff9617f2d"
+      },
+      "manifest": "7e3c1df4d387d9775fb6b532c1d75ec5588f43fd6ac32eca3fc031a70f18426d",
+      "receipt": "d1745fc93cd9b858be1a57b9013438b4a02605186f531db20979da6635be3158",
+      "verdict": [
+        "PASS exact release images installed and rolled back by ARM926 rescue, with identical p2 and GPT",
+        "PASS SWUpdate prepare and authenticated Samba format of both images with read-only incumbent root"
+      ]
+    },
+    "P2": {
+      "exit_code": 0,
+      "inputs": {
+        "console.log": "09397e7a346e04cf307fce7fb8fbfeba854de02967a65e6b02dae284a04c7618",
+        "rescue-r4.patch": "db59ed217513b32356c3adfcfdfcd911000fce9e04658870bff26339b3d4fda7",
+        "rescue-r4.py": "48421c6dc45c928bdb32287a79b1c687d1e6f6ea5947a44caeb746ddfb510ef2",
+        "test-usb-release-rescue-qemu.py": "3477c020b3a375076084041d998a6aa62b3d3459d37197938dbb914093a450ed",
+        "usb-release-rescue.arm": "ebf4db61980b68f8601762d7306e0ff69ef99c2ad8f1a40aa5f860037a06c758",
+        "verdict.log": "8423a7aa1b61eb8dec122590e3bde87314c2322558fab7a8a4408a288f7e360d",
+        "zImage": "4e87cb81859f48581c16f26da2f5654c82ee847c09e88e6bcf1d925ff9617f2d"
+      },
+      "manifest": "989111008efef94ecf43b6846a07ec8dc29f5327cb8c66c1546318da701fd87c",
+      "receipt": "48202028f4831828ddd586819fcacf67a49b0ef45735c2132e94a36f35c9e93a",
+      "verdict": [
+        "PASS exact release images installed and rolled back by ARM926 rescue, with identical p2 and GPT",
+        "PASS SWUpdate prepare and authenticated Samba format of both images with read-only incumbent root"
+      ]
+    },
+    "P3": {
+      "exit_code": 0,
+      "inputs": {
+        "console.log": "782674a027216e9125470851c07adb40b14e46e055d8f4fe9e1d66623c429c17",
+        "rescue-r4.patch": "db59ed217513b32356c3adfcfdfcd911000fce9e04658870bff26339b3d4fda7",
+        "rescue-r4.py": "48421c6dc45c928bdb32287a79b1c687d1e6f6ea5947a44caeb746ddfb510ef2",
+        "test-usb-release-rescue-qemu.py": "3477c020b3a375076084041d998a6aa62b3d3459d37197938dbb914093a450ed",
+        "usb-release-rescue.arm": "ebf4db61980b68f8601762d7306e0ff69ef99c2ad8f1a40aa5f860037a06c758",
+        "verdict.log": "8423a7aa1b61eb8dec122590e3bde87314c2322558fab7a8a4408a288f7e360d",
+        "zImage": "4e87cb81859f48581c16f26da2f5654c82ee847c09e88e6bcf1d925ff9617f2d"
+      },
+      "manifest": "cdf8dd5bbe4bd3d309c10bddddda05c6dcb21f5ab1ee477dc04b04c6130b8c43",
+      "receipt": "71605edd38cf772ca5ddd8f2c6d1b60150feb3f18d3bf620b8a93c3457485932",
+      "verdict": [
+        "PASS exact release images installed and rolled back by ARM926 rescue, with identical p2 and GPT",
+        "PASS SWUpdate prepare and authenticated Samba format of both images with read-only incumbent root"
+      ]
+    }
+  },
+  "sd1": "bc63f0d9bf773b82c11c54cf1455783b4ed0a753d0c10d57418eda81ce0501fb",
+  "tests": {
+    "arm": [
+      "original-hidden-veto-3209",
+      "original-hidden-veto-3210",
+      "migration-roundtrip",
+      "migration-queued",
+      "crash-prepared",
+      "crash-gate",
+      "crash-history",
+      "crash-proof",
+      "crash-dequeue",
+      "EIO-gate",
+      "EIO-history",
+      "EIO-gate-proof",
+      "crash-staging",
+      "EIO-gate.next",
+      "EIO-history.prepared",
+      "contention",
+      "same-stamp-veto",
+      "replaced-gate",
+      "same-bytes-prepared",
+      "queued-prepared",
+      "recovery-cut-prepared",
+      "same-bytes-gate",
+      "queued-gate",
+      "recovery-cut-gate",
+      "overlap-native",
+      "overlap-ash-wait",
+      "corrupt-id",
+      "corrupt-receipt",
+      "corrupt-format",
+      "corrupt-truncated",
+      "corrupt-request",
+      "corrupt-previous",
+      "corrupt-mode",
+      "corrupt-sample-time",
+      "corrupt-mode-status",
+      "corrupt-prior-receipt",
+      "shutdown-expired",
+      "shutdown-once",
+      "SD1",
+      "SD1-overlap"
+    ],
+    "proof-arm": [
+      "eviction",
+      "torn",
+      "abandon",
+      "malformed",
+      "changed_disk",
+      "shutdown",
+      "superseded",
+      "capacity",
+      "restart gate",
+      "restart history",
+      "restart proof",
+      "restart dequeue",
+      "corrupt gate",
+      "corrupt history",
+      "corrupt proof"
+    ],
+    "stress-arm": [
+      "disarm and resume staging",
+      "disarm and resume prepared",
+      "disarm and resume gate",
+      "disarm and resume history",
+      "queued resync full= False",
+      "queued resync full= True",
+      "4 disks, 7 saved volume states, 32 receipts, 4 policy overrides, 2 x 2047 ASCII, history bytes 15598"
+    ],
+    "test-generation-arm": [
+      "supersede",
+      "episode",
+      "rearm",
+      "retry",
+      "expired",
+      "full",
+      "locks"
+    ],
+    "test-policy-handoff-arm": [
+      "policy handoff sh",
+      "policy handoff busybox sh"
+    ],
+    "test-storage-protection-arm": [
+      "MD redundancy, simultaneous SMART failures, capacity, readonly, fan fault, stale readings, replacement and confirmed shutdown gate",
+      "independent capacity episodes, hysteresis, stale samples, mount and device generations, and thermal priority"
+    ]
+  }
+}
