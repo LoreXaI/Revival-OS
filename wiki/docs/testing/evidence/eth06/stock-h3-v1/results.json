@@ -1,0 +1,87 @@
+{
+  "fit_allowed": false,
+  "guard_01": {
+    "separate_cleanup_verified": true,
+    "status": "interrupted"
+  },
+  "guard_02": {
+    "get_count": 0,
+    "guard": {
+      "health": {
+        "post_sample": true,
+        "samples": 3
+      },
+      "irq": {
+        "post_sample": true,
+        "samples": 9
+      }
+    },
+    "independent_cleanup": true,
+    "login": false,
+    "passdb_implicit": "present_valid",
+    "status": "passed"
+  },
+  "physical_comparison_started": false,
+  "qualification": "functional only",
+  "stock_01": {
+    "get_count": 0,
+    "stage": "local discovery setup",
+    "status": "interrupted"
+  },
+  "stock_02": {
+    "first_release": "interrupted",
+    "independent_cleanup": true,
+    "read_rows": 0,
+    "reason_class": "ValueError",
+    "root_cause": null,
+    "second_release_plan": "unused",
+    "status": "interrupted"
+  },
+  "stock_03": {
+    "arm": "stock",
+    "block_counters_unchanged": true,
+    "cbc": 423,
+    "census_body_bytes": [
+      12960,
+      12960
+    ],
+    "dashboard_requests": 0,
+    "ecb": 423,
+    "fallback_ops": 0,
+    "file_bytes": 51380224,
+    "gather_bytes": 51380784,
+    "guard": {
+      "health": {
+        "post_sample": true,
+        "samples": 4
+      },
+      "irq": {
+        "post_sample": true,
+        "samples": 13
+      }
+    },
+    "hardware": "TS-419P+ H3",
+    "independent_cleanup": true,
+    "matched": true,
+    "postflight_verified": true,
+    "profile": "e08-standby",
+    "provider": "marvell",
+    "read_count": 7,
+    "read_sizes_MiB": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      1
+    ],
+    "recorded_wakes": 0,
+    "release_body_bytes": 9273,
+    "sha256_zero_payload": "aad1a238b705cba837f47119f42a40f58d4271ebc33fff0be04eed37bc908c62",
+    "single_socket_at_edges": true,
+    "single_tree": true,
+    "storage_fixture": "RAM"
+  },
+  "timing_eligible": false
+}

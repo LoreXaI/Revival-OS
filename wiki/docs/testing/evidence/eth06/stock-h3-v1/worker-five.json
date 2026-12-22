@@ -1,0 +1,57 @@
+{
+  "arm": {
+    "A": "stock",
+    "B": "direct"
+  },
+  "dashboard": "OFF no extra requests",
+  "decision_sha256": "87dcb1ac2a6f96a1f1f2c81410a5ab00da11dcf05057b296af86ed05dcfb8b9b",
+  "design_sha256": "7fd1ba88d81ed7c308b01caf429c8a0a7aaf2726a26cf933c2dc604da9dc0002",
+  "draw": "uniform lexicographic combinations(range(6),3) for AB positions",
+  "draw_index_zero_based": 2,
+  "first_regime": "report first and following four separately, primary includes all five",
+  "fit_allowed": false,
+  "gets_per_arm": 5,
+  "historical_app_v2": "aa_unstable_or_incomparable",
+  "inference": "one-sided exact inclusive p <= 1/20, no early benefit or partial score",
+  "order": [
+    "AB",
+    "AB",
+    "BA",
+    "BA",
+    "AB",
+    "BA"
+  ],
+  "pairs": 6,
+  "physical_authorized": false,
+  "prerequisites": [
+    "successful guard-02",
+    "separate hardware smoke for A and B on exact binaries",
+    "bounded cumulative custody through EOF/reap and independent recovery on exact kit",
+    "separate signed-off execution plan, fresh F0 and STOP before measurements"
+  ],
+  "primary": "mean paired stock minus direct worker delta(utime+stime) at 100 Hz, per GET and MiB",
+  "promotion_threshold": null,
+  "protocol": "e08-standby-worker-5",
+  "randomizations": 20,
+  "read_MiB": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    1
+  ],
+  "safety": "standby unchanged, 0 IO, 0 wakes, integrity and service gates retained, dual guards plus posts and independent cleanup",
+  "schema": "sys01-worker-five-design-v1",
+  "system": "global CPU, wall, service, memory, retransmissions and RTO separately; no automatic promotion",
+  "traces": "provider attested in separate smoke, OFF in comparison",
+  "unit": "one fresh session per arm, stable worker and socket throughout 5 GETs",
+  "useful_MiB_per_get": 49,
+  "utility_scenarios_us_per_get": [
+    19700,
+    39400,
+    59100,
+    98500
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "attachments": {
+    "coverage.json": "c031fa909fa31bb10b9d7ad9a0a4e44571180823f95edc57f099568d522e8b8f",
+    "results.json": "de5efff7587becb023a19c6aedec620a6a74afab30ee4d589d1104dc2b0e489f",
+    "worker-five.json": "2cea046093e59b0f15b6d7bd9383dc7f7468359996d06b4bdf2aa32dc274962f"
+  },
+  "conditions": "TS-419P+ 1.91 r5 H3, S1 incrementale stock, standby, guardiano C, nessuna richiesta aggiuntiva alla dashboard. File sintetico di zeri in RAM.",
+  "limits": "Singolo controllo funzionale. I contatori e i campioni non escludono una transizione tra osservazioni. Nessun beneficio stimato, calibrazione o promozione.",
+  "reproduce": [
+    "sha256sum -c SHA256SUMS.txt",
+    "Verificare 6 × 8 + 1 MiB e 80 B interni per READ. Confrontare sha256_zero_payload con SHA-256 di 51380224 byte nulli.",
+    "Dal sorgente del simulatore, in tools/kirkwood-sim/qk01, eseguire python3 -B -m unittest discover -s eth06/observer/cumulative -t .",
+    "La verifica del provider e del rientro richiede i grezzi privati. Verificare i manifesti, riprodurre le ricevute e confrontare le sette READ con le due tracce del provider e i controlli finali."
+  ],
+  "sources": {
+    "aa": {
+      "commit": "2078469f7641c99e96cc68e38e0af213ec4d7b17",
+      "path": "wiki/docs/testing/evidence/eth06/worker-aa-v1/reduced.json",
+      "sha256": "108880a593ac9cf8804f8c479b36f8e193d4bfc8c6a27f6a61aaabbba68b48ca"
+    },
+    "coverage": {
+      "commit": "2078469f7641c99e96cc68e38e0af213ec4d7b17",
+      "path": "wiki/docs/testing/evidence/eth06/resume-v2/coverage.json",
+      "sha256": "3bb54268f819d3a4b3a7cdd71ad02d9aa104ba5189ad897a6b544139dc13b422"
+    },
+    "decision": {
+      "commit": "2078469f7641c99e96cc68e38e0af213ec4d7b17",
+      "path": "tools/kirkwood-sim/qk01/eth06/observer/cumulative/decision.py",
+      "sha256": "87dcb1ac2a6f96a1f1f2c81410a5ab00da11dcf05057b296af86ed05dcfb8b9b"
+    },
+    "private_design_sha256": "2cea046093e59b0f15b6d7bd9383dc7f7468359996d06b4bdf2aa32dc274962f",
+    "private_manifest_digests": {
+      "guard-01": {
+        "files": 28,
+        "sha256": "76099dac45852f69f4ffb6be54808f11bff170150a7a1c7d7e8fc91d2f5089f0"
+      },
+      "guard-01-return": {
+        "files": 4,
+        "sha256": "b9481b3f32b838e7a9993b88858f21adb65ec3fa618e1db2e829edcedb34b80a"
+      },
+      "guard-02": {
+        "files": 29,
+        "sha256": "c78f556d63ae923c83f75dcb40d075fe50bafc49dd92200dc4c0da1174a28c36"
+      },
+      "stock-01": {
+        "files": 5,
+        "sha256": "d90f62ccbd607aab364c47dccf587165e19a7e69c396c16dee51e33cdebdf21a"
+      },
+      "stock-02": {
+        "files": 30,
+        "sha256": "675c1aa36b7092c17cdf13c63fb1664ce35252489ac46ccb0c52a76cdc2b3e1a"
+      },
+      "stock-02-return-1": {
+        "files": 3,
+        "sha256": "2eed6dfa82e9800c5533733eb88ad700448e2d7dbcf7883f82003ade3187a559"
+      },
+      "stock-02-return-3": {
+        "files": 3,
+        "sha256": "302eff4432e127acc320e8f7fb4c87db0246e27478eb27207e08be171f9adb77"
+      },
+      "stock-03": {
+        "files": 58,
+        "sha256": "9c31b163dea79a564782c5b5163a9ae2d7454229a63cd7c9b6b344234591f7ec"
+      }
+    },
+    "private_stock_runner_sha256": "8bec2b9c327de7d2a60cb53b15a5a43e10ee6d918b264c8d5b14dce67b52a4b7",
+    "standby": {
+      "commit": "5344b79185b401789551d58f9d736167f8036b97",
+      "path": "wiki/docs/testing/evidence/sys-01-functional/h3-v1/postflight.json",
+      "sha256": "219927a14537de2091eeed6a54669244bc7ed9ac336ecc3b708ddd134e1a662a"
+    }
+  },
+  "topic": "eth06",
+  "transformation": "Riepilogo delle ricevute verificate. Escluse identità, credenziali, indirizzi, comandi remoti e orari assoluti. Disegno prospettico conservato integralmente.",
+  "units": "Byte, MiB binari, operazioni, campioni, ms e microsecondi per GET secondo i nomi dei campi.",
+  "version": "stock-h3-v1"
+}

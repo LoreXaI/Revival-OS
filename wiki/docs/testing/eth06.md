@@ -1,6 +1,6 @@
 # ETH-06 · Quanto costa trasmettere sulla Gigabit?
 
-**Prestazioni sospese, qualifiche funzionali aperte.** La [candidata 1.91 r5](https://github.com/LoreXaI/Revival-OS/commit/e7fc907e0dbbcfcca27256e5a6f19b7016e2a3ad) integra la sincronizzazione storage. Su H3 con S1 ordinario abbiamo un [riferimento in quiete](#quiete-fisica-del-solo-fix-e-costo-delle-chiamate). Il [GET sotto carico](#guardiano-c-su-h3-e-finestra-sotto-carico) è escluso. Prima di decidere su direct e socket serve un riferimento ripetibile. ETH-T0 resta una sonda di laboratorio.
+**Prestazioni sospese, qualifiche funzionali aperte.** La [candidata 1.91 r5](https://github.com/LoreXaI/Revival-OS/commit/e7fc907e0dbbcfcca27256e5a6f19b7016e2a3ad) integra la sincronizzazione storage. Su H3 con S1 ordinario abbiamo un [riferimento in quiete](#quiete-fisica-del-solo-fix-e-costo-delle-chiamate). Il [GET RAM-01](#guardiano-c-su-h3-e-finestra-sotto-carico) resta escluso. [Stock-03](#s1-stock-su-h3-e-confronto-del-worker) conferma il provider Marvell. La verifica di direct precede il confronto sul worker. ETH-T0 resta una sonda di laboratorio.
 
 [Copertura F0–F6](eth06-coverage.md) · [Collaudi](index.md) · [Decisioni MEM-03](mem03-close.md) · [Simulazione QK-01](qk01.md) · [Sorgenti e test](https://github.com/LoreXaI/Revival-OS/tree/9b50c0a15ddc0e67a9d353ff522a156cbd3ea410/tools/kirkwood-sim/qk01/eth06)
 
@@ -583,8 +583,29 @@ Tre prove ARM926 hanno collegato Samba stock, un proprietario autonomo del liste
 
 Nel caso interrotto, il custode aveva ricevuto un progresso da 8 MiB e il client aveva osservato 16 MiB. Il file è rimasto privo di conferma finale. Il listener rileva EOF e rientra entro la propria lease assoluta. La prova da cinque GET ha verificato 245 MiB e 35 READ sullo stesso worker e socket. I sei campioni del worker sono stati raccolti con lo stesso processo osservatore. Il controllo si è chiuso con **2,631 s di margine** sul limite di 35 s. I timer sono rimasti invariati. [Esiti verificati](evidence/eth06/smb-owned-ssh-v1/sessions.json).
 
-La serie si ferma a cinque GET. In QEMU il riferimento stock da dieci richiedeva 48,061 s di soli GET attivi, oltre le scadenze di 35/40/45 s del raccordo. Cinque GET sono la prima dose candidata per una qualifica separata di H3. Anche quella dose supera i limiti storici di 25/30 s. Restano la prova del profilo standby effettivo, della strumentazione e del provider hardware su stock e direct. L’esito APP-v2 rimane sospeso. [Limiti e fonti](evidence/eth06/smb-owned-ssh-v1/limits.json) · [Manifesto](evidence/eth06/smb-owned-ssh-v1/manifest.json) · [Impronte](evidence/eth06/smb-owned-ssh-v1/SHA256SUMS.txt).
+La serie si ferma a cinque GET. In QEMU il riferimento stock da dieci richiedeva 48,061 s di soli GET attivi, oltre le scadenze di 35/40/45 s del raccordo. Cinque GET sono la prima dose candidata per una qualifica separata di H3. Anche quella dose supera i limiti storici di 25/30 s. Il [controllo fisico successivo](#s1-stock-su-h3-e-confronto-del-worker) copre un GET stock in standby. L’esito APP-v2 rimane sospeso. [Limiti e fonti](evidence/eth06/smb-owned-ssh-v1/limits.json) · [Manifesto](evidence/eth06/smb-owned-ssh-v1/manifest.json) · [Impronte](evidence/eth06/smb-owned-ssh-v1/SHA256SUMS.txt).
 
+##### S1 stock su H3 e confronto del worker
+
+**Stock-03 conferma il percorso hardware di S1 sulla r5 con la sola correzione storage.** Il TS-419P+ ha trasferito in RAM 49 MiB con l’impronta prevista. I due dischi erano in standby e il banco non ha aggiunto richieste alla dashboard. Le tracce diagnostiche servono a verificare il provider. Da questa prova non si stima la velocità della variante direct.
+
+| Prova fisica | Osservazione | Esito |
+|---|---|---|
+| Guard-01 | Samba ha creato `passdb.tdb` anche senza login. Il controllo si aspettava che mancasse. | Chiusura interrotta. Rimozione verificata in un intervento separato. |
+| Guard-02 | Stesso caso senza login o GET. Il banco ha riconosciuto il database temporaneo dai metadati e lo ha rimosso senza leggerne il contenuto. | Tre campioni di salute e nove IRQ, compresi i due finali. Canali chiusi, processi raccolti e assenza di residui verificata via SSH indipendente. |
+| Stock-01 | Il controllo locale dell’alias SSH si è fermato prima dell’avvio del listener. | Nessun GET. |
+| Stock-02 | Il client si è fermato con `ValueError` prima della prima READ registrata. La traccia ha solo le intestazioni. | Esclusa. Il primo rilascio è fallito. Al terzo piano di rilascio una sessione indipendente ha confermato l’assenza delle tre directory e della traccia CCM. La causa dell’arresto resta indeterminata. |
+| Stock-03 | Un solo albero SMB per sette READ da 6 × 8 MiB più 1 MiB. Marvell ha eseguito 423 operazioni CBC e 423 ECB senza ripiego software. | Integrità, protezioni e pulizia superate. Quattro campioni di salute e tredici IRQ, compresi i due finali. |
+
+I 51.380.784 byte raccolti dal percorso stock comprendono 51.380.224 byte utili e 80 byte interni per ciascuna READ. Le porzioni interne restano da 120 KiB. I due censimenti da 12.960 byte ciascuno e il rilascio da 9.273 byte sono passati su ingresso standard con verifica dell’impronta. I contatori di MD e dei membri sono rimasti invariati ai bordi e non risultano risvegli registrati. I campioni non escludono una transizione tra due osservazioni.
+
+**La prossima verifica è lo stesso controllo diagnostico su direct.** Prima del confronto cumulativo occorre dimostrare sul kit definitivo che la custodia copra cinque GET fino alla chiusura dei flussi, alla raccolta dei processi e alla verifica indipendente del rientro. I limiti di 25/30 s del GET singolo non bastano per questo carico.
+
+Il disegno del confronto prevede sei coppie nell’ordine AB, AB, BA, BA, AB, BA. A indica stock e B direct. Ciascun braccio usa una nuova sessione da cinque GET, 245 MiB sullo stesso worker e socket, con tracce diagnostiche spente. Si riportano a parte il primo trasferimento e i quattro successivi. La statistica primaria include tutti e cinque e misura la differenza media appaiata stock meno direct della CPU del worker, sommando user e system a 100 Hz e normalizzando per GET e per MiB.
+
+Il test esatto unilaterale comprende i pareggi e valuta le 20 assegnazioni bilanciate con soglia 1/20. Su un riferimento di 1.970 ms per GET, gli scenari di utilità dell’1, 2, 3 e 5% valgono 19,7, 39,4, 59,1 e 98,5 ms. Nessuno è una soglia di promozione. La tolleranza storica di 100 ms non determina il beneficio minimo. CPU globale, servizio, memoria, ritrasmissioni e timeout rimangono controlli distinti. Nelle [sei coppie APP-v2](#sei-coppie-app-v2-e-risoluzione-della-cpu-del-worker) la deriva globale di −690 ms supera il margine di 300 ms, con +20 ms sul worker. Il giudizio sistemico rimane sospeso.
+
+[Esiti e interruzioni](evidence/eth06/stock-h3-v1/results.json) · [Disegno delle coppie](evidence/eth06/stock-h3-v1/worker-five.json) · [Copertura](evidence/eth06/stock-h3-v1/coverage.json) · [Fonti e verifica](evidence/eth06/stock-h3-v1/manifest.json) · [Impronte](evidence/eth06/stock-h3-v1/SHA256SUMS.txt)
 
 **Ordine delle modifiche SYS-01.** La [selezione su nove avvii di QK-01](evidence/eth06/resume-v2/selection.json) privilegia il web autonomo. A parità di cicli, la variante riduce da 36 a 30 le creazioni per controllo LAN/TLS. La stima su 300 s è di 648, 660 e 648 creazioni evitate nelle tre fasi. La [doppia composizione offline](evidence/eth06/resume-v2/web-image.json) conserva i nove file storage e cambia soltanto la libreria web. Il ritorno usa l'immagine originale verificata. La prova non misura risparmio CPU sul NAS. I sensori restano separati e subordinati a continuità del PIC, freschezza dei dati e ripiego sicuro.
 
@@ -702,7 +723,7 @@ Il [bilancio per MiB](evidence/eth06/residual-v1/costs.csv) ripartisce anche la 
 
 ### Ingresso operativo dopo SYS-01
 
-**La riapertura prestazionale richiede ancora una A/A fisica valida.** Il [registro operativo](evidence/eth06/operational-v1/objectives.tsv) preserva i 38 obiettivi e gli 88 riferimenti della revisione 14. La fotografia riporta 3 obiettivi coperti, 1 verdetto negativo documentato, 17 in corso, 5 bloccati e 12 in attesa. Le prove funzionali successive riguardano requisiti specifici. Restano separati la [correzione delle protezioni](https://github.com/LoreXaI/Revival-OS/blob/e7fc907e0dbbcfcca27256e5a6f19b7016e2a3ad/wiki/docs/testing/sys-01-functional.md) e il [confronto della supervisione](https://github.com/LoreXaI/Revival-OS/blob/ef69a40bd5581dc613bf7f0fd07369c63477fcc5/wiki/docs/testing/sys-01.md).
+**Il giudizio sistemico resta sospeso per la deriva rilevata in APP-v2.** Il [registro operativo](evidence/eth06/operational-v1/objectives.tsv) preserva i 38 obiettivi e gli 88 riferimenti della revisione 14. La fotografia riporta 3 obiettivi coperti, 1 verdetto negativo documentato, 17 in corso, 5 bloccati e 12 in attesa. Le prove funzionali successive riguardano requisiti specifici. Restano separati la [correzione delle protezioni](https://github.com/LoreXaI/Revival-OS/blob/e7fc907e0dbbcfcca27256e5a6f19b7016e2a3ad/wiki/docs/testing/sys-01-functional.md) e il [confronto della supervisione](https://github.com/LoreXaI/Revival-OS/blob/ef69a40bd5581dc613bf7f0fd07369c63477fcc5/wiki/docs/testing/sys-01.md).
 
 #### Protocolli e strumentazione
 
