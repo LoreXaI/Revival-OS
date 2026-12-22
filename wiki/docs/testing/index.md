@@ -1,5 +1,7 @@
 # Collaudi
 
+**Ramo sperimentale di protezione storage.** [Recupero di gate e history](storage-gate.md) dopo un’interruzione del valutatore. Prototipo offline separato dalla candidata.
+
 [SYS-01 · Quattro finaliste](sys-01-finalists.md) · Distinta, regressioni e ritorno alla r5 in QEMU.
 
 **SYS-01 · Protezione storage.** [Consegna dei campioni, contesa e ripresa](sys-01-functional.md) documenta la correzione integrata nella candidata 1.91, le prove di guasto in laboratorio e la verifica sul NAS. La politica termica resta invariata.

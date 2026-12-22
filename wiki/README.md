@@ -1,5 +1,7 @@
 # Wiki di Revival OS
 
+**Ramo sperimentale di protezione storage.** [Recupero di gate e history](docs/testing/storage-gate.md) dopo un’interruzione del valutatore. Prototipo offline separato dalla candidata.
+
 **Candidata 1.91 r5.** [Consegna dei campioni storage e recupero dopo contesa](docs/testing/sys-01-functional.md) · [Avvio e ripristino di Samba S1](docs/testing/samba-s1.md) · [Indice delle qualifiche](docs/testing/index.md).
 
 La candidata 1.91 include il [riepilogo delle concessioni Samba per account](docs/testing/accounts.md) e le [aree private opzionali sul RAID](docs/testing/private-areas.md). La [wiki ufficiale](https://github.com/LoreXaI/Revival-OS/blob/main/wiki/docs/index.md) raccoglie la documentazione consolidata.

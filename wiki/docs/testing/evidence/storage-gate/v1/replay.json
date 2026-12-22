@@ -1,0 +1,394 @@
+{
+  "architectures": [
+    "host",
+    "qemu-arm -cpu arm926"
+  ],
+  "generation": [
+    "supersede",
+    "episode",
+    "rearm",
+    "retry",
+    "expired",
+    "full",
+    "locks"
+  ],
+  "limits": [
+    "LIMIT native in-flight old snapshot OPEN, new reader STOP",
+    "LIMIT ash-wait in-flight old snapshot OPEN, new reader STOP"
+  ],
+  "rehearsal": {
+    "console_sha256": [
+      "b995aa1509306c8e456a9b7418e34af5d7ad3393e7df0193c62deddd5774d639",
+      "67c8874fffbf5ea1e8e3b9620bbd18ee163b991f1aa0f7203b6b18b27bb82df0"
+    ],
+    "reason": "poweroff left the guest halted after TX_DONE. Both preliminary QEMU processes ended via TERM. Excluded from aggregates. Final init uses reboot with -no-reboot."
+  },
+  "replay_sha256": "c87becdb263f6627f21aed290dd971ca214a9d927d6984c684ac47608bf2fe55",
+  "sampler": {
+    "arm926-user": [
+      {
+        "current": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "disk_count": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "drain_rc": [
+          75,
+          0
+        ],
+        "extra_smart_on_drain": 0,
+        "modes": [
+          "paused",
+          "shutdown",
+          "shutdown",
+          "paused"
+        ],
+        "observed": [
+          [
+            [
+              "100",
+              "60"
+            ],
+            [
+              "100",
+              "60"
+            ]
+          ],
+          [
+            [
+              "160",
+              "60"
+            ],
+            [
+              "160",
+              "60"
+            ]
+          ],
+          [
+            [
+              "160",
+              "60"
+            ],
+            [
+              "160",
+              "60"
+            ]
+          ],
+          [
+            [
+              "190",
+              "28"
+            ],
+            [
+              "190",
+              "28"
+            ]
+          ]
+        ],
+        "shutdown_gate": false,
+        "skips_before_sampling": 3,
+        "submitted": [
+          100,
+          160,
+          161,
+          190
+        ]
+      },
+      {
+        "current": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "disk_count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "drain_rc": [
+          75,
+          0
+        ],
+        "extra_smart_on_drain": 0,
+        "modes": [
+          "normal",
+          "normal",
+          "normal",
+          "normal"
+        ],
+        "observed": [
+          [
+            [
+              "100",
+              "60"
+            ],
+            [
+              "100",
+              "60"
+            ]
+          ],
+          [
+            [
+              "160",
+              "60"
+            ],
+            [
+              "160",
+              "60"
+            ]
+          ],
+          [
+            [
+              "160",
+              "60"
+            ],
+            [
+              "160",
+              "60"
+            ]
+          ],
+          [
+            [
+              "190",
+              "28"
+            ],
+            [
+              "190",
+              "28"
+            ]
+          ]
+        ],
+        "shutdown_gate": false,
+        "skips_before_sampling": 3,
+        "submitted": [
+          100,
+          160,
+          161,
+          190
+        ]
+      }
+    ],
+    "host": [
+      {
+        "current": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "disk_count": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "drain_rc": [
+          75,
+          0
+        ],
+        "extra_smart_on_drain": 0,
+        "modes": [
+          "paused",
+          "shutdown",
+          "shutdown",
+          "paused"
+        ],
+        "observed": [
+          [
+            [
+              "100",
+              "60"
+            ],
+            [
+              "100",
+              "60"
+            ]
+          ],
+          [
+            [
+              "160",
+              "60"
+            ],
+            [
+              "160",
+              "60"
+            ]
+          ],
+          [
+            [
+              "160",
+              "60"
+            ],
+            [
+              "160",
+              "60"
+            ]
+          ],
+          [
+            [
+              "190",
+              "28"
+            ],
+            [
+              "190",
+              "28"
+            ]
+          ]
+        ],
+        "shutdown_gate": false,
+        "skips_before_sampling": 3,
+        "submitted": [
+          100,
+          160,
+          161,
+          190
+        ]
+      },
+      {
+        "current": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "disk_count": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "drain_rc": [
+          75,
+          0
+        ],
+        "extra_smart_on_drain": 0,
+        "modes": [
+          "normal",
+          "normal",
+          "normal",
+          "normal"
+        ],
+        "observed": [
+          [
+            [
+              "100",
+              "60"
+            ],
+            [
+              "100",
+              "60"
+            ]
+          ],
+          [
+            [
+              "160",
+              "60"
+            ],
+            [
+              "160",
+              "60"
+            ]
+          ],
+          [
+            [
+              "160",
+              "60"
+            ],
+            [
+              "160",
+              "60"
+            ]
+          ],
+          [
+            [
+              "190",
+              "28"
+            ],
+            [
+              "190",
+              "28"
+            ]
+          ]
+        ],
+        "shutdown_gate": false,
+        "skips_before_sampling": 3,
+        "submitted": [
+          100,
+          160,
+          161,
+          190
+        ]
+      }
+    ]
+  },
+  "sd1_arm": "bc63f0d9bf773b82c11c54cf1455783b4ed0a753d0c10d57418eda81ce0501fb",
+  "stress": {
+    "arm": [
+      "disarm and resume staging",
+      "disarm and resume prepared",
+      "disarm and resume gate",
+      "disarm and resume history",
+      "queued resync full= False",
+      "queued resync full= True",
+      "4 disks, 7 saved volume states, 32 receipts, 4 policy overrides, 2 x 2047 ASCII, history bytes 15348"
+    ],
+    "host": [
+      "disarm and resume staging",
+      "disarm and resume prepared",
+      "disarm and resume gate",
+      "disarm and resume history",
+      "queued resync full= False",
+      "queued resync full= True",
+      "4 disks, 7 saved volume states, 32 receipts, 4 policy overrides, 2 x 2047 ASCII, history bytes 15348"
+    ]
+  },
+  "tests": [
+    "original-hidden-veto-3209",
+    "original-hidden-veto-3210",
+    "migration-roundtrip",
+    "migration-queued",
+    "crash-prepared",
+    "crash-gate",
+    "crash-history",
+    "crash-dequeue",
+    "EIO-gate",
+    "EIO-history",
+    "crash-staging",
+    "EIO-gate.next",
+    "EIO-history.prepared",
+    "contention",
+    "same-stamp-veto",
+    "replaced-gate",
+    "same-bytes-prepared",
+    "queued-prepared",
+    "recovery-cut-prepared",
+    "same-bytes-gate",
+    "queued-gate",
+    "recovery-cut-gate",
+    "overlap-native",
+    "overlap-ash-wait",
+    "corrupt-id",
+    "corrupt-receipt",
+    "corrupt-format",
+    "corrupt-truncated",
+    "corrupt-request",
+    "corrupt-previous",
+    "corrupt-mode",
+    "corrupt-sample-time",
+    "corrupt-mode-status",
+    "corrupt-prior-receipt",
+    "shutdown-expired",
+    "shutdown-once",
+    "SD1",
+    "SD1-overlap"
+  ]
+}

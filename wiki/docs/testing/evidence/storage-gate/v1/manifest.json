@@ -1,0 +1,112 @@
+{
+  "attachments": {
+    "guest.json": "c5aae9f7543b9e23dc4523eebb7930aa039c75f93fefd07a72254646a846a15d",
+    "replay.json": "f14b95a4f2435f249b018d8d391826e5bcc1d632535a964b568b502b3177ab0d"
+  },
+  "conditions": "Host Linux e QEMU user ARM926 su fixture. Due avvii QEMU system ARM926, 256 MiB, nessuna rete, icount shift 3, root sintetica, dati in tmpfs. Valutatore statico nelle due varianti.",
+  "limits": "Costo del guest con fixture e cronologia piena. Granularità del kernel e tempo virtuale. Nessuna inferenza diretta sulla macchina fisica. Recupero su RAM nello stesso boot e compatibilità di ritorno a coda scarica.",
+  "reproduce": [
+    "sha256sum -c SHA256SUMS.txt",
+    "Seguire buildroot/full-system/storage-protection/qualification/README.md nel commit indicato.",
+    "Confrontare i casi PASS e le cinque fasi recovered per boot. Raggruppare rows per variante e ricalcolare summary. Impronte dei log, dimensioni e tempi possono variare."
+  ],
+  "sources": {
+    "code": [
+      {
+        "commit": "321829220a6bf70ff14c245316b643ee019f0686",
+        "path": "buildroot/full-system/storage-protection/storage-protection.c",
+        "sha256": "09f06cb4d815c164ec6004baafc45e6539669a5bf53bfd50f0397bbed66ee943"
+      },
+      {
+        "commit": "321829220a6bf70ff14c245316b643ee019f0686",
+        "path": "buildroot/full-system/storage-protection/generation.h",
+        "sha256": "bf9f7729ab5c133e33e1c43655e228b68c5a7ce0f6aad1a8f57c91b7a4892d63"
+      },
+      {
+        "commit": "321829220a6bf70ff14c245316b643ee019f0686",
+        "path": "buildroot/full-system/storage-protection/storage-protection.sh",
+        "sha256": "9360b1a65dfb81e885f0de1fa3e0f05323cd3fc30c5ed8377693b8cb21be9e7f"
+      },
+      {
+        "commit": "321829220a6bf70ff14c245316b643ee019f0686",
+        "path": "buildroot/full-system/storage-protection/admission.h",
+        "sha256": "a1c58193c8e179ad22a61afbc9cb8ba8f40610470500ba2aecdbf50e3d323a55"
+      },
+      {
+        "commit": "321829220a6bf70ff14c245316b643ee019f0686",
+        "path": "buildroot/full-system/storage-protection/test-gate-transaction.py",
+        "sha256": "d72ccd554da81d629fd8d4bdc760c183546f1c14488de86d5a2161fe2014b9ca"
+      },
+      {
+        "commit": "321829220a6bf70ff14c245316b643ee019f0686",
+        "path": "buildroot/full-system/storage-protection/test-generation.py",
+        "sha256": "4b2724eafc38c9572843cbd24b188e9f4b43d2a74becf4c069a60809b40c4ec7"
+      },
+      {
+        "commit": "321829220a6bf70ff14c245316b643ee019f0686",
+        "path": "buildroot/full-system/storage-protection/test-storage-protection.py",
+        "sha256": "76e4c497ac4d6330268e2420500b163d341a84f7915abf08d9c59e40a33cf19c"
+      },
+      {
+        "commit": "321829220a6bf70ff14c245316b643ee019f0686",
+        "path": "buildroot/full-system/storage-protection/test-generation-sampler.py",
+        "sha256": "2f0aab1994e03d22147c7a5a628946445fedac3e5490330d1d8645f39eb82fbb"
+      },
+      {
+        "commit": "321829220a6bf70ff14c245316b643ee019f0686",
+        "path": "buildroot/full-system/storage-protection/test-policy-handoff.py",
+        "sha256": "e308df1c895f73bdb3257c40440fbaa0d103b6b92af3d51bfc2a0f16b16a9ac5"
+      },
+      {
+        "commit": "321829220a6bf70ff14c245316b643ee019f0686",
+        "path": "buildroot/full-system/storage-protection/qualification/README.md",
+        "sha256": "9a48ffdb3b9fad3398405206ac2514a78bec9fc6855d955e12e18ec7589c7a41"
+      },
+      {
+        "commit": "321829220a6bf70ff14c245316b643ee019f0686",
+        "path": "buildroot/full-system/storage-protection/qualification/boot.py",
+        "sha256": "b3b8adcd4921bd0a8fcf97cce2ee09323ac90f4d6970e0cafdfdd15f3ed38653"
+      },
+      {
+        "commit": "321829220a6bf70ff14c245316b643ee019f0686",
+        "path": "buildroot/full-system/storage-protection/qualification/guest.sh",
+        "sha256": "5e5c895de46df7ad8a21e34f7822142b3778e94dea217c4520e7e993ed985dd9"
+      },
+      {
+        "commit": "321829220a6bf70ff14c245316b643ee019f0686",
+        "path": "buildroot/full-system/storage-protection/qualification/meter.c",
+        "sha256": "318ca14a0225a50a0d15042f00e422a93ffeb6dd90a3739de607442c575b84b2"
+      },
+      {
+        "commit": "321829220a6bf70ff14c245316b643ee019f0686",
+        "path": "buildroot/full-system/storage-protection/qualification/replay.sh",
+        "sha256": "ac0794ebb0f47ac9adf6d50394e65709f8f3ec3684c82b5510fc7d2ca324a99a"
+      },
+      {
+        "commit": "321829220a6bf70ff14c245316b643ee019f0686",
+        "path": "buildroot/full-system/storage-protection/qualification/stress.py",
+        "sha256": "29779d4811343f775b10709cfb1d76d62cfe99598f7033d5bed9514226baecf4"
+      }
+    ],
+    "jansson": "0b8f8f9279c6207d845620862e356ca18f7fc7de298d3c96b8a7bc5de4f6919b",
+    "legacy": {
+      "commit": "ab2001cca92182ee5bfafc0fa1681532178173c1",
+      "path": "buildroot/full-system/storage-protection/storage-protection.c",
+      "sha256": "219eebc040f6a2e4058c6df4985635e5fda5cb01dc7366d8e8892529ed9c4d75"
+    },
+    "sd1": {
+      "commit": "1bd7231983e32995980abd43107f251c578ed679",
+      "path": "tools/kirkwood-sim/qk01/eth06/observer/standby_diagnostic/profile.sha256",
+      "sha256": "ae1cf2e7e344401be03403d26e945ef80154b27dab2232da01a0bc5ae15273db"
+    },
+    "tools": {
+      "ARMCC": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+      "QARM": "fb33bdb2d95dcbe87c958c98edba56ff3370fac56b9d9555d1c7c09ca60e130c",
+      "QSYS": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49"
+    }
+  },
+  "topic": "storage-gate",
+  "transformation": "Ordine alternato invertito fra avvii. Escluse le prime 32 valutazioni per variante di ogni avvio. Media di user+system, mediana della durata e massimo RSS su 64 osservazioni per variante.",
+  "units": "Campi di rows in fields. Variante 0 storica, 1 prototipo. CPU figlio in microsecondi e durata inclusiva in ns. RSS massimo in KiB. Dimensioni di history in byte per variante.",
+  "version": "v1"
+}
