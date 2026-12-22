@@ -1,0 +1,27 @@
+{
+  "authorizes_install": false,
+  "fit_allowed": false,
+  "full_native_https_session": false,
+  "functional": {
+    "cgi_exact_get": "pass",
+    "cgi_exact_post": "reject-405",
+    "cgi_wrapper_arm_ash_post": "reject-405",
+    "samba_native_loader": "pass",
+    "samba_version": "4.22.11"
+  },
+  "p1_sha256": "b9f89c0c7442ae9b787d5a4923a5e6812a0ef3bd65a8c0fb6f819de4bb6eed2f",
+  "package_deltas_verified": 5,
+  "physical": false,
+  "qemu_user_sha256": "fb33bdb2d95dcbe87c958c98edba56ff3370fac56b9d9555d1c7c09ca60e130c",
+  "rollback_p1_sha256": "f84e7320300dc3f706383d9da3c0f14327514caa1ff747437447821bc6e63794",
+  "schema": "sys01-finalists-exact-p1-functional-v1",
+  "source": "486acd44ad34a3d06246714bf99096542b160069",
+  "thermal": {
+    "fixture_attributes": 12,
+    "pic_fan_physical": null,
+    "shell": "P1 BusyBox ash under ARM926 user-mode",
+    "strict_reads_fault_fallback_and_recovery": "pass"
+  },
+  "unsigned_manifest_sha256": "d2ec192749ca25da6ec957f82353e8e5fcd809f279cdab1b51b01fdba3c28504",
+  "user_mode_only": true
+}

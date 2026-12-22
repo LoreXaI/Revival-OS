@@ -1,5 +1,7 @@
 # Dashboard e CLI
 
+[SYS-01 · Quattro finaliste](../testing/sys-01-finalists.md) · La versione sperimentale compone la telemetria in C e conserva il contratto HTTPS.
+
 ![Panoramica di Revival OS 1.90 con volume, RAID, risorse e rete](../images/dashboard-1.90.png)
 
 Schermata Firefox degli asset della candidata 1.90 con telemetria di esempio. [Collaudo del NAS fisico](../testing/v1.90.md) · [Programma desktop](../flows/manager.md)

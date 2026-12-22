@@ -1,5 +1,7 @@
 # Samba S1 nella candidata 1.91
 
+[SYS-01 · Quattro finaliste](sys-01-finalists.md) · La combinazione sperimentale usa direct e riuso per messaggio.
+
 **Nella r5 con p1 `52406872`, Samba sceglie S1 all’avvio quando CESA è già abilitato e verificato.** S1 elabora le risposte SMB cifrate idonee in blocchi fino a 120 KiB. Il client può continuare a richiedere 8 MiB per lettura. Rimangono invariati i permessi, la scelta persistente di CESA e la stabile 1.90.
 
 ## Costruzione e selezione

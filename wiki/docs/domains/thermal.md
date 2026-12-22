@@ -1,5 +1,7 @@
 # Ventola e protezione termica
 
+[SYS-01 · Quattro finaliste](../testing/sys-01-finalists.md) · La patch autonoma riduce i processi di lettura dei sensori a politica invariata.
+
 Sul TS-419P+ il profilo adattivo combina il sensore SoC del kernel, le temperature SMART dei membri del RAID1 gestito e gli eventi del PIC. Qcontrol trasmette le richieste alla ventola. I livelli sono `low`, `medium`, `high` e `full`. La curva configurabile alza il regime immediatamente quando serve e scende di un livello per volta, dopo 60 secondi di condizioni favorevoli. [Configurazione Ventola e chassis](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/config/domains/thermal.json) · [Curva e isteresi](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/thermal-autonomy/stable/fan-policy.sh) · [Controllore termico](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/thermal-autonomy/stable/thermal-checkpoint.sh)
 
 ## Dischi in rotazione e in standby

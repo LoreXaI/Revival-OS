@@ -1,5 +1,7 @@
 # SYS-01 · Consegna dei campioni e protezione storage
 
+[SYS-01 · Quattro finaliste](sys-01-finalists.md) · La p1 sperimentale conserva questa correzione storage.
+
 **Aggiornamento del 21 dicembre 2026.** La [revisione operativa](#revisione-operativa-della-policy) supera il collaudo di laboratorio e la [verifica sul NAS](#verifica-sul-nas). La base è 1.91 r5 `cf20505`. La prima revisione [5585262](https://github.com/LoreXaI/Revival-OS/commit/55852628240498bb089bc457690c47de76a49423) rimane documentata per rendere verificabile la differenza. Sul NAS non è stata dimostrata una perdita delle protezioni.
 
 Nella base, due chiamate con esito zero potevano indicare una valutazione eseguita oppure un lock indisponibile. La [ricerca sulla sincronizzazione](https://github.com/LoreXaI/Revival-OS/blob/004e57e/wiki/docs/testing/sys-01.md) resta separata. Il produttore unico e le ottimizzazioni dei servizi non fanno parte di questa correzione.

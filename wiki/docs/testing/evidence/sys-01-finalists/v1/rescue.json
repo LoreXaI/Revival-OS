@@ -1,0 +1,34 @@
+{
+  "forward": {
+    "exit_status": 0,
+    "incumbent": "f84e7320300dc3f706383d9da3c0f14327514caa1ff747437447821bc6e63794",
+    "plan_sha256": "948ff9295fcd62902a8537b16290c869df1a5388de316ccc44f6cca4bdc48ac8",
+    "private_digests": {
+      "console.log": "1fe0a1ddebaf6814d216dbad8825d94e3d1b9c54eb7a462b729daa011d206b12",
+      "inputs.sha256": "2f2820a9a0a86f31d731a1f10459df60d51a185a6e268b79349381a5fe318b55",
+      "revisions.sha256": "11d965f1bf766e5285480a85bba9cf947309605cec30ca80858ef1e4f2c14551",
+      "verdict.log": "8423a7aa1b61eb8dec122590e3bde87314c2322558fab7a8a4408a288f7e360d"
+    },
+    "target": "b9f89c0c7442ae9b787d5a4923a5e6812a0ef3bd65a8c0fb6f819de4bb6eed2f",
+    "verdict": [
+      "PASS exact release images installed and rolled back by ARM926 rescue, with identical p2 and GPT",
+      "PASS SWUpdate prepare and authenticated Samba format of both images with read-only incumbent root"
+    ]
+  },
+  "reverse": {
+    "exit_status": 0,
+    "incumbent": "b9f89c0c7442ae9b787d5a4923a5e6812a0ef3bd65a8c0fb6f819de4bb6eed2f",
+    "plan_sha256": "52b316bf102dee18a15d68c4c5cc9890a10f3ea95a8670edd53b580d545fdf3c",
+    "private_digests": {
+      "console.log": "36beeef3ffa856c0e91cc5ea961a2b93faa8e53e42afb88c24ad58c344960985",
+      "inputs.sha256": "de87a092bd037374c7db08cfb463281f8dd3e740c6f27d368d9f3485335904c1",
+      "revisions.sha256": "cea4fadf75de0a9bbd8c35c0e39b6c5cbea29ce63e55102bdff3e784d1a27133",
+      "verdict.log": "8423a7aa1b61eb8dec122590e3bde87314c2322558fab7a8a4408a288f7e360d"
+    },
+    "target": "f84e7320300dc3f706383d9da3c0f14327514caa1ff747437447821bc6e63794",
+    "verdict": [
+      "PASS exact release images installed and rolled back by ARM926 rescue, with identical p2 and GPT",
+      "PASS SWUpdate prepare and authenticated Samba format of both images with read-only incumbent root"
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "adaptive": {
+    "checks": [
+      "PASS exact temperature boundaries, immediate upshifts, delayed downshifts and missing inputs",
+      "PASS the guardian requests full after SIGKILL of its child",
+      "PASS thermal cache, standby, bounded quiet fallback, expired samples, member identity and full on faults",
+      "PASS guardian waits for an orphaned actuator transaction before requesting full",
+      "PASS no data mount keeps the adaptive worker at full and its readiness remains usable"
+    ],
+    "log_sha256": "db6d239ab6a6d3cd347c8eab0e62d0f682ab2cc4e58bdd6bc0a9e5db65163a7b"
+  },
+  "fan-standby": {
+    "checks": [
+      "PASS 57 standby lookups, stale data, recovery, PIC/SoC/RAID/cooling",
+      "PASS 57 standby lookups, stale data, recovery, PIC/SoC/RAID/cooling",
+      "PASS 57 standby lookups, stale data, recovery, PIC/SoC/RAID/cooling",
+      "PASS 57 standby lookups, stale data, recovery, PIC/SoC/RAID/cooling"
+    ],
+    "log_sha256": "eb67f43b230a614732821fad58bcbae6e2eb803f563ef82099274c13cde3fcb6"
+  },
+  "fan-test": {
+    "checks": [
+      "PASS 12 attributes, full on faults, recovery and cache cadence, strict=no",
+      "PASS 12 attributes, full on faults, recovery and cache cadence, strict=yes"
+    ],
+    "log_sha256": "49597d239ce964bd2550d50138e892062ba55a11f2bee67374484d459bf3c610"
+  },
+  "lifetime": {
+    "accept": 14,
+    "child_close_faults": 2,
+    "close": 28,
+    "explicit_iv": 423,
+    "fd_delta": 0,
+    "recv": 846,
+    "send": 846
+  },
+  "reverse-source": {
+    "checks": [
+      "PASS reverse 486acd44",
+      "PASS reverse 363055f",
+      "PASS reverse 282ca94",
+      "PASS reverse 769b514"
+    ],
+    "log_sha256": "16dc2806cdcc99369819c05ab4c3ecd0fa0353b4ed0436c1be42809cec991e8a"
+  },
+  "samba": {
+    "checks": [
+      "PASS S1 loader, core receipts, ABI, fallback and discard"
+    ],
+    "log_sha256": "863ef48d46822daea10087266646ea42c24ad3470c49b502752d974ee3357ea4"
+  },
+  "telemetry-integrated": {
+    "checks": [
+      "PASS 6 BusyBox wrapper cases, including missing, mode, rc=1, invalid interpreter and method",
+      "PASS 62 CGI cases, 53 shell-equivalence byte comparisons, child/FD check per case"
+    ],
+    "log_sha256": "8c965f50d1b513d6be89a00fe8e1de5feb02d7e9bd227a27a9acaa9b77bc679d"
+  }
+}

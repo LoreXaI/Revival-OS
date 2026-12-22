@@ -1,0 +1,68 @@
+{
+  "attachments": {
+    "functional.json": "3d2ab3d79a0105261726ee577e330f9a6d0fa4afb6a5b29cfdcc9aadeeadef83",
+    "image.json": "9a3799f81c89bccfbd40aaca0240d70c5e455dd70b53f1c3fa00c1d3502b34a3",
+    "regression.json": "12c832d73ed276874c0c87dbf49626ff8ed3b224c14fda586fa551f89d064cca",
+    "rescue.json": "36f28d21c106b8bee1d6a51eb2b50a5fdb2c849b2c1e3bfc4183d84e752aa34b",
+    "standby.json": "d878998aca046b72e06ef5274e0eac445a9ef1648f52838d40f41abb7242f663"
+  },
+  "conditions": "R5 e08 su immagine privata di 128 MiB. Scrittura di cinque file, replica indipendente, QEMU ARM926 e test locali. Trust di prova limitato al guest.",
+  "limits": "Nessuna nuova misura sul NAS. I due profili storici in standby riguardano il simulatore. Verifica fisica della composizione e rilascio ancora aperti.",
+  "reproduce": [
+    "sha256sum -c SHA256SUMS.txt",
+    "Confrontare il primo hash immagini con il secondo e con la ricevuta funzionale. Invertire incumbent e target fra forward e reverse.",
+    "Seguire i comandi della pagina SYS-01 per i test locali. Per riprodurre le scritture servono immagini interne e ambiente di soccorso ARM926."
+  ],
+  "sources": {
+    "checks": {
+      "commit": "72ab42321263ce3eef423b28fe8081d4aa7fbabb",
+      "path": "wiki/docs/testing/evidence/eth06/finalists-v1/validation.json",
+      "sha256": "7732d4ec0c01141034dbd7f400a28c76a1054ff14138806dfb34318e66efdac3"
+    },
+    "lifecycle": {
+      "commit": "6ee0259188255a3b396d80185de82f3282d11886",
+      "path": "tools/kirkwood-sim/qk01/mem03/socket/lifetime.c",
+      "sha256": "ef559e9acdb6610e3e3a43f99a19e2ca7a7eabd65c45c03a0479605983a706f9"
+    },
+    "main_reference": "b3d20ef0a208fc6c8bea69a777cd399bf8443a5f",
+    "private_composition_sha256": "d2ec192749ca25da6ec957f82353e8e5fcd809f279cdab1b51b01fdba3c28504",
+    "private_functional_sha256": "3d2ab3d79a0105261726ee577e330f9a6d0fa4afb6a5b29cfdcc9aadeeadef83",
+    "private_standby_reduction_sha256": "48c7b909bfc1e7c410ccf30480d0fa932d617c2d5d03374a65aaf98144cc4b07",
+    "runtime": [
+      {
+        "commit": "486acd44ad34a3d06246714bf99096542b160069",
+        "path": "buildroot/full-system/samba-s1/tx.c",
+        "sha256": "e86e49428ae46003c5054bfeca146993f108cfdcf442985b7149d443cacc924f"
+      },
+      {
+        "commit": "486acd44ad34a3d06246714bf99096542b160069",
+        "path": "buildroot/package/revival-lan-observer/telemetry-cgi",
+        "sha256": "0599d8e7b77a8e26dffc5618395c550faff607f8b1501dd70ca0e489625d561b"
+      },
+      {
+        "commit": "486acd44ad34a3d06246714bf99096542b160069",
+        "path": "buildroot/thermal-autonomy/stable/fan-sensors.sh",
+        "sha256": "207d210e38861faf69e24cfdee81b5180edba8486b14637a6bb00e07a4c89ebc"
+      },
+      {
+        "commit": "486acd44ad34a3d06246714bf99096542b160069",
+        "path": "ui/phase4/telemetry.c",
+        "sha256": "4c3b8f02ccd413aac93db0dfdacb847a159a180f9088f0d25e47e2a54c8b5493"
+      }
+    ],
+    "test": {
+      "commit": "768feabafd66aea16aa697bfa3e37ad03642c7d3",
+      "path": "buildroot/thermal-autonomy/test-fan-standby.py",
+      "sha256": "7a7a9dea580ddb7fa96666359f66868a7674c84bd3237183154bd13fff63c4c8"
+    },
+    "thermal": {
+      "commit": "f4f1d65c42e7f3d81e6fda787e8acd41bd773411",
+      "path": "wiki/docs/testing/evidence/sys-01/thermal-v1/thermal.json",
+      "sha256": "816e1a477964cee3a457c68668214aa57c82bb831551bcb3a98414e4f339e0a5"
+    }
+  },
+  "topic": "sys-01-finalists",
+  "transformation": "Inventario dei soli file sostituiti e ricevute ridotte. Esclusi immagini, chiavi, indirizzi, dati di login e console integrali.",
+  "units": "Dimensioni in byte, tempi in ns o s secondo il nome del campo. I conteggi termici si riferiscono a cicli completi su fixture.",
+  "version": "v1"
+}

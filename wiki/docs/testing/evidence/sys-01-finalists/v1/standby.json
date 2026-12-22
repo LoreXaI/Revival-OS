@@ -1,0 +1,47 @@
+{
+  "contention_fixed": false,
+  "historical_both": "fan + web supervisor, different image",
+  "physical_pic": false,
+  "standby_300s": {
+    "standby-both": {
+      "busy": 5,
+      "cache": 4,
+      "check": 56,
+      "cut": 0,
+      "delivered": 6,
+      "events_receipts_full_trace": 4,
+      "lookups": 57,
+      "max_gap_ns": 5914758000,
+      "max_pub_s": 64,
+      "max_spin_s": null,
+      "pic_max_process_ns": 4593860000,
+      "tasks": 7351,
+      "web": 112
+    },
+    "standby-fan": {
+      "busy": 3,
+      "cache": 4,
+      "check": 55,
+      "cut": 0,
+      "delivered": 8,
+      "events_receipts_full_trace": 4,
+      "lookups": 56,
+      "max_gap_ns": 5948119000,
+      "max_pub_s": 60,
+      "max_spin_s": null,
+      "pic_max_process_ns": 4627758000,
+      "tasks": 8144,
+      "web": 109
+    }
+  },
+  "task_creations_per_complete_cycle": {
+    "cached": [
+      15,
+      12
+    ],
+    "revalidation": [
+      31,
+      22
+    ]
+  }
+}
