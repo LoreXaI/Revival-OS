@@ -1,0 +1,88 @@
+{
+  "attachments": {
+    "cost.json": "c14bd69312c34950c3a206d318e5ab861ad029a9beab0ebc9c62133f1262e30f",
+    "offline.json": "ebbbc0d8646d08893d0276b6704a385ee7569f5013d72271d915dec144cfeb7a",
+    "resume.json": "8257f6a917236377107a78cd8c76a869660b5bbf291439adeecfdddb4259ce65"
+  },
+  "conditions": "Filesystem sintetico su host e QEMU user ARM926. Nessuna attività su H3.",
+  "limits": "Le sequenze imposte illustrano cause possibili. Nessuna attribuzione al blocco 02. Il costo in emulazione include QEMU. Nessun aggiornamento del modello.",
+  "reproduce": [
+    "sha256sum -c SHA256SUMS.txt",
+    "Seguire README.md in tools/kirkwood-sim/qk01/eth06/observer/standby_diagnostic alla revisione indicata.",
+    "Confrontare check_overlap.py con cases, malformed_rejected e predicate_codes di offline.json. Ricavare i costi per campione dividendo gli scarti per 128. Le durate dipendono dalla macchina.",
+    "Verificare gli hash dei due dossier originali. Confrontare original_design con independent_batch del protocollo. Le ricevute del supervisore fisico restano private."
+  ],
+  "sources": {
+    "code": [
+      {
+        "commit": "74c13e88e03a1c1f9d9103d2e42a85df2729c419",
+        "path": "tools/kirkwood-sim/qk01/eth06/observer/standby_diagnostic/README.md",
+        "sha256": "a098f62e28d4a07b49f1f988743ae3872bf28b0df9f91674b3ee11c70fb8b9fa"
+      },
+      {
+        "commit": "74c13e88e03a1c1f9d9103d2e42a85df2729c419",
+        "path": "tools/kirkwood-sim/qk01/eth06/observer/standby_diagnostic/check_cost.py",
+        "sha256": "d12201a97e92d4db7e86cfb1abc477263eb8ec0537e8d17169602843daedb2a5"
+      },
+      {
+        "commit": "74c13e88e03a1c1f9d9103d2e42a85df2729c419",
+        "path": "tools/kirkwood-sim/qk01/eth06/observer/standby_diagnostic/check_overlap.py",
+        "sha256": "3616b113279d64db79b61f79ba670a429e7832bf22a499145507a57933c3dc1c"
+      },
+      {
+        "commit": "74c13e88e03a1c1f9d9103d2e42a85df2729c419",
+        "path": "tools/kirkwood-sim/qk01/eth06/observer/standby_diagnostic/decode.py",
+        "sha256": "7771a79c93cd6082e55bf083277fd3ceb9436f8aac17b321357d6af4653e743e"
+      },
+      {
+        "commit": "74c13e88e03a1c1f9d9103d2e42a85df2729c419",
+        "path": "tools/kirkwood-sim/qk01/eth06/observer/standby_diagnostic/prepare.sh",
+        "sha256": "d158a60091e4d6b0f5f714ee53dfd3a6f45d047447bf3f83f0e2e009c4b3c78f"
+      },
+      {
+        "commit": "74c13e88e03a1c1f9d9103d2e42a85df2729c419",
+        "path": "tools/kirkwood-sim/qk01/eth06/observer/standby_diagnostic/profile.sha256",
+        "sha256": "ae1cf2e7e344401be03403d26e945ef80154b27dab2232da01a0bc5ae15273db"
+      },
+      {
+        "commit": "74c13e88e03a1c1f9d9103d2e42a85df2729c419",
+        "path": "tools/kirkwood-sim/qk01/eth06/observer/standby_diagnostic/regression.py",
+        "sha256": "8fd88f1e4c13beffb2ac47aed315fad06d8cb0d95b84f3e7c8be2c0bb3e69fdc"
+      },
+      {
+        "commit": "74c13e88e03a1c1f9d9103d2e42a85df2729c419",
+        "path": "tools/kirkwood-sim/qk01/eth06/observer/standby_diagnostic/storage.patch",
+        "sha256": "d19201946b8e0919562ea4fb46ea95ef30ed00ff119f7f55bfe328097ce82f12"
+      },
+      {
+        "commit": "74c13e88e03a1c1f9d9103d2e42a85df2729c419",
+        "path": "tools/kirkwood-sim/qk01/eth06/observer/standby_diagnostic/veto.h",
+        "sha256": "df9670d6935408ca9e4605e001cee4cede83864e3b037335b4bd22210079c85b"
+      },
+      {
+        "commit": "74c13e88e03a1c1f9d9103d2e42a85df2729c419",
+        "path": "tools/kirkwood-sim/qk01/eth06/observer/standby_diagnostic/veto.inc",
+        "sha256": "1c03554a47c2ba279aa6c5e92b13bd1eaba017459808eb178e9b7034dc7d0eaf"
+      }
+    ],
+    "prior": {
+      "commit": "87ea4521fd6775fe7477f7e48728ebfde464996a",
+      "path": "wiki/docs/testing/evidence/eth06/finalists-stop-v1/manifest.json",
+      "sha256": "aa219b729331bdae51dca4184426e788a9ffdfd1f3cbe828cf27dadd798c9339"
+    },
+    "protocol": {
+      "commit": "99450bbe179c766e1c8cdc53787ac60afe2ae538",
+      "path": "wiki/docs/testing/evidence/eth06/finalists-forecast-v1/protocol.json",
+      "sha256": "36be6b027c281091108c941dc05a547dd7ee0a142bb30e7e3bcf89df25e2864d"
+    },
+    "publication": {
+      "commit": "5344b79185b401789551d58f9d736167f8036b97",
+      "path": "buildroot/full-system/storage-protection/storage-protection.c",
+      "sha256": "219eebc040f6a2e4058c6df4985635e5fda5cb01dc7366d8e8892529ed9c4d75"
+    }
+  },
+  "topic": "eth06",
+  "transformation": "Risposte negative decodificate senza identità e senza tempi assoluti. Verifica del timestamp monotono tra invio e ricezione. Costi SD1 meno originale, avvio incluso.",
+  "units": "Campioni, byte, generazioni sintetiche, uptime in secondi. Costi di processo in µs CPU e ns trascorsi. Scarti appaiati in µs per campione.",
+  "version": "storage-veto-v1"
+}

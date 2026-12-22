@@ -1,0 +1,401 @@
+{
+  "arm_device": {
+    "builds_identical": 2,
+    "installed": false,
+    "original": {
+      "bytes": 49308,
+      "sha256": "813b1600d895954e6cd6649962efe2d7a12004600ef9cecddce086d61f831e12"
+    },
+    "sd1": {
+      "bytes": 53800,
+      "sha256": "f0a816166be3c966f932dd1c4a66908b68dec266a89efa23f0dc9c7b48fe0c51"
+    }
+  },
+  "cases": {
+    "bad_bit": {
+      "admitted": false,
+      "first": {
+        "code": "GATE_BIT",
+        "field": 6
+      },
+      "generation_after": 1001,
+      "generation_before": 1001,
+      "input_uptime_s": null,
+      "markers": {
+        "after_veto": {
+          "overflow": "absent",
+          "pending": "absent"
+        },
+        "entry": {
+          "overflow": "absent",
+          "pending": "absent"
+        },
+        "exit": {
+          "overflow": "absent",
+          "pending": "absent"
+        }
+      },
+      "schema": "storage-veto-sd1",
+      "secondary": null,
+      "sequence": 1
+    },
+    "bad_member": {
+      "admitted": false,
+      "first": {
+        "code": "IN_SYNC",
+        "member": 2
+      },
+      "generation_after": 1001,
+      "generation_before": 1001,
+      "input_uptime_s": 3205,
+      "markers": {
+        "after_veto": {
+          "overflow": "absent",
+          "pending": "absent"
+        },
+        "entry": {
+          "overflow": "absent",
+          "pending": "absent"
+        },
+        "exit": {
+          "overflow": "absent",
+          "pending": "absent"
+        }
+      },
+      "schema": "storage-veto-sd1",
+      "secondary": null,
+      "sequence": 1
+    },
+    "before": {
+      "outcome": "success"
+    },
+    "both_markers": {
+      "admitted": false,
+      "first": {
+        "check": 2,
+        "code": "PENDING"
+      },
+      "generation_after": 1001,
+      "generation_before": 1001,
+      "input_uptime_s": 3205,
+      "markers": {
+        "after_veto": {
+          "overflow": "present",
+          "pending": "present"
+        },
+        "entry": {
+          "overflow": "absent",
+          "pending": "absent"
+        },
+        "exit": {
+          "overflow": "not_checked",
+          "pending": "present"
+        }
+      },
+      "schema": "storage-veto-sd1",
+      "secondary": null,
+      "sequence": 1
+    },
+    "degraded": {
+      "admitted": false,
+      "first": {
+        "code": "MD_DEGRADED"
+      },
+      "generation_after": 1002,
+      "generation_before": 1001,
+      "input_uptime_s": null,
+      "markers": {
+        "after_veto": {
+          "overflow": "absent",
+          "pending": "absent"
+        },
+        "entry": {
+          "overflow": "absent",
+          "pending": "absent"
+        },
+        "exit": {
+          "overflow": "not_checked",
+          "pending": "not_checked"
+        }
+      },
+      "schema": "storage-veto-sd1",
+      "secondary": {
+        "code": "GATE_INODE"
+      },
+      "sequence": 1
+    },
+    "double": {
+      "admitted": false,
+      "first": {
+        "code": "INPUT_INODE"
+      },
+      "generation_after": 1002,
+      "generation_before": 1001,
+      "input_uptime_s": null,
+      "markers": {
+        "after_veto": {
+          "overflow": "absent",
+          "pending": "absent"
+        },
+        "entry": {
+          "overflow": "absent",
+          "pending": "absent"
+        },
+        "exit": {
+          "overflow": "not_checked",
+          "pending": "not_checked"
+        }
+      },
+      "schema": "storage-veto-sd1",
+      "secondary": {
+        "code": "GATE_INODE"
+      },
+      "sequence": 1
+    },
+    "entry_overflow": {
+      "admitted": false,
+      "first": {
+        "check": 1,
+        "code": "OVERFLOW"
+      },
+      "generation_after": 1001,
+      "generation_before": 1001,
+      "input_uptime_s": null,
+      "markers": {
+        "after_veto": {
+          "overflow": "present",
+          "pending": "absent"
+        },
+        "entry": {
+          "overflow": "present",
+          "pending": "absent"
+        },
+        "exit": {
+          "overflow": "not_checked",
+          "pending": "not_checked"
+        }
+      },
+      "schema": "storage-veto-sd1",
+      "secondary": null,
+      "sequence": 1
+    },
+    "entry_pending": {
+      "admitted": false,
+      "first": {
+        "check": 1,
+        "code": "PENDING"
+      },
+      "generation_after": 1001,
+      "generation_before": 1001,
+      "input_uptime_s": null,
+      "markers": {
+        "after_veto": {
+          "overflow": "absent",
+          "pending": "present"
+        },
+        "entry": {
+          "overflow": "not_checked",
+          "pending": "present"
+        },
+        "exit": {
+          "overflow": "not_checked",
+          "pending": "not_checked"
+        }
+      },
+      "schema": "storage-veto-sd1",
+      "secondary": null,
+      "sequence": 1
+    },
+    "exit_overflow": {
+      "admitted": false,
+      "first": {
+        "check": 2,
+        "code": "OVERFLOW"
+      },
+      "generation_after": null,
+      "generation_before": null,
+      "input_uptime_s": 3205,
+      "markers": {
+        "after_veto": {
+          "overflow": "present",
+          "pending": "absent"
+        },
+        "entry": {
+          "overflow": "absent",
+          "pending": "absent"
+        },
+        "exit": {
+          "overflow": "present",
+          "pending": "absent"
+        }
+      },
+      "schema": "storage-veto-sd1",
+      "secondary": null,
+      "sequence": 1
+    },
+    "exit_pending": {
+      "admitted": false,
+      "first": {
+        "check": 2,
+        "code": "PENDING"
+      },
+      "generation_after": 1001,
+      "generation_before": 1001,
+      "input_uptime_s": 3205,
+      "markers": {
+        "after_veto": {
+          "overflow": "absent",
+          "pending": "present"
+        },
+        "entry": {
+          "overflow": "absent",
+          "pending": "absent"
+        },
+        "exit": {
+          "overflow": "not_checked",
+          "pending": "present"
+        }
+      },
+      "schema": "storage-veto-sd1",
+      "secondary": null,
+      "sequence": 1
+    },
+    "gate_removed": {
+      "admitted": false,
+      "first": {
+        "code": "GATE_LOOKUP"
+      },
+      "generation_after": 1001,
+      "generation_before": 1001,
+      "input_uptime_s": 3205,
+      "markers": {
+        "after_veto": {
+          "overflow": "absent",
+          "pending": "absent"
+        },
+        "entry": {
+          "overflow": "absent",
+          "pending": "absent"
+        },
+        "exit": {
+          "overflow": "not_checked",
+          "pending": "not_checked"
+        }
+      },
+      "schema": "storage-veto-sd1",
+      "secondary": null,
+      "sequence": 1
+    },
+    "input": {
+      "admitted": false,
+      "first": {
+        "code": "INPUT_INODE"
+      },
+      "generation_after": 1001,
+      "generation_before": 1001,
+      "input_uptime_s": null,
+      "markers": {
+        "after_veto": {
+          "overflow": "absent",
+          "pending": "absent"
+        },
+        "entry": {
+          "overflow": "absent",
+          "pending": "absent"
+        },
+        "exit": {
+          "overflow": "absent",
+          "pending": "absent"
+        }
+      },
+      "schema": "storage-veto-sd1",
+      "secondary": null,
+      "sequence": 1
+    },
+    "periodic": {
+      "admitted": false,
+      "first": {
+        "code": "GATE_INODE"
+      },
+      "generation_after": 1002,
+      "generation_before": 1001,
+      "input_uptime_s": 3205,
+      "markers": {
+        "after_veto": {
+          "overflow": "absent",
+          "pending": "absent"
+        },
+        "entry": {
+          "overflow": "absent",
+          "pending": "absent"
+        },
+        "exit": {
+          "overflow": "not_checked",
+          "pending": "not_checked"
+        }
+      },
+      "schema": "storage-veto-sd1",
+      "secondary": null,
+      "sequence": 8
+    },
+    "same_bytes": {
+      "admitted": false,
+      "first": {
+        "code": "GATE_INODE"
+      },
+      "generation_after": 1001,
+      "generation_before": 1001,
+      "input_uptime_s": 3205,
+      "markers": {
+        "after_veto": {
+          "overflow": "absent",
+          "pending": "absent"
+        },
+        "entry": {
+          "overflow": "absent",
+          "pending": "absent"
+        },
+        "exit": {
+          "overflow": "not_checked",
+          "pending": "not_checked"
+        }
+      },
+      "schema": "storage-veto-sd1",
+      "secondary": null,
+      "sequence": 1
+    },
+    "status_only": {
+      "outcome": "success"
+    },
+    "unavailable_status": {
+      "outcome": "success"
+    }
+  },
+  "fit_allowed": false,
+  "identical_normalized_cases": true,
+  "malformed_rejected": 10,
+  "origin": "synthetic only",
+  "per_platform": {
+    "distinct_first_codes_in_health": 41,
+    "monotonic_bracket_checked_for_every_overlap_refusal": true,
+    "original_health": 118,
+    "sd1_health": 118,
+    "sd1_irq": 2,
+    "storage_refusals_decoded_in_health": 58
+  },
+  "platforms": [
+    "host",
+    "qemu-user-arm926"
+  ],
+  "predicate_codes": 102,
+  "private_standby_decoder": {
+    "exact_frame_preserved": true,
+    "failure": "remote-storage",
+    "remote_rc": 1,
+    "tested_sequences": [
+      1,
+      8
+    ]
+  },
+  "schema": "eth06-storage-veto-fixture-v1"
+}

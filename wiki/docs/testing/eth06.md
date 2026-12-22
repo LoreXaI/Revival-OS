@@ -994,6 +994,33 @@ Il [registro](evidence/eth06/finalists-stop-v1/status.json) separa anche quattro
 
 [Manifesto e metodo di verifica](evidence/eth06/finalists-stop-v1/manifest.json) · [Impronte](evidence/eth06/finalists-stop-v1/SHA256SUMS.txt)
 
+### Diagnostica del veto storage e ripresa
+
+**La sostituzione atomica di un file durante il controllo può provocare il veto anche se il contenuto resta identico.** La [prova offline](evidence/eth06/storage-veto-v1/offline.json) impone sette campioni sani e sostituisce `gate` all’ottavo, mentre il lettore conserva aperto il file precedente. Il controllo finale rileva il cambio di inode. Il messaggio storico del blocco 02 non identifica quale controllo sia fallito.
+
+| Sequenza imposta nella prova | Esito |
+|---|---|
+| Pubblicazione completata prima del campione | Ammesso |
+| Avanza solo la generazione di `status.json` | Ammesso |
+| Sostituzione di `gate` a contenuto identico | Veto `GATE_INODE` |
+| Sostituzione di `protection-input` mentre è aperto | Veto `INPUT_INODE` |
+| RAID degradato e successivo cambio di `gate` | Primo motivo `MD_DEGRADED`, secondo `GATE_INODE` |
+| Compare un marcatore alla verifica finale | Veto `PENDING` o `OVERFLOW` con fase 2 |
+
+Il [lettore diagnostico SD1](https://github.com/LoreXaI/Revival-OS/tree/74c13e88e03a1c1f9d9103d2e42a85df2729c419/tools/kirkwood-sim/qk01/eth06/observer/standby_diagnostic) registra il tempo monotono del primo rifiuto, il predicato, l’eventuale membro e l’ultimo motivo aggiuntivo. Distingue i marcatori all’ingresso, al controllo finale e dopo il veto. Conserva separatamente la generazione dello stato prima e dopo e l’ora di pubblicazione dell’ingresso quando disponibili. Il firmware pubblica i file in sequenza. Non esiste un’istantanea atomica comune.
+
+Su host e QEMU user ARM926 coincidono i 16 scenari. Su ciascuna piattaforma sono passate 118 prove salute, 2 IRQ e 10 rifiuti di messaggi malformati. Nella suite salute i 58 rifiuti storage hanno coperto 41 codici distinti. Il decodificatore conserva il rifiuto originale. I [costi su fixture](evidence/eth06/storage-veto-v1/cost.json) includono l’avvio e mostrano scarti di entrambi i segni. Su H3 il costo della lettura aggiuntiva di massimo 64 byte per campione resta da verificare. SD1 non è installato.
+
+#### Condizioni per il confronto indipendente
+
+Il [piano di ripresa](evidence/eth06/storage-veto-v1/resume.json) conserva il blocco 01 come osservazione singola valida. Il blocco 02 rimane escluso e i quattro successivi risultano assenti. Il [protocollo congelato](evidence/eth06/finalists-forecast-v1/protocol.json) vieta di unire lotti parziali o sostituire le osservazioni mancanti.
+
+1. Prima di un nuovo carico verificare sul percorso completo le impronte del lettore e del decodificatore, la parità dei controlli, le scadenze e il rientro. Registrare nuovi identificativi e il collegamento alle sei posizioni originali. B conserva l’esclusiva del banco.
+2. Acquisire in un unico avvio sei blocchi indipendenti dal lotto interrotto. Per ciascuno servono cinque GET da 49 MiB in RAM, due richieste HTTPS a +150 e +15.150 ms e i controlli prima e dopo. Restano obbligatori i due campioni finali, la chiusura del watchdog, il rilascio verificato e i digest differiti. Al primo errore chiudere il lotto, conservando dati parziali ed esclusioni. Nessun tentativo automatico.
+3. Solo dopo la consegna indipendente dei sei blocchi completi applicare il valutatore congelato. Pubblicare errori, copertura, inversioni di graduatoria e limiti di identificabilità prima di qualsiasi ricalibrazione.
+
+[Manifesto della prova offline](evidence/eth06/storage-veto-v1/manifest.json) · [Impronte](evidence/eth06/storage-veto-v1/SHA256SUMS.txt)
+
 ### Riconciliazione fra MEM-02 e il GET Samba
 
 **Il modello trasferisce il 100% dello scarto CPU selezionato.** La riduzione percentuale della CPU del thread TX riguarda solo una parte del tempo necessario a completare il GET. Il confronto direct è 0011→1011, con riuso disattivato. Tutte le differenze di questo paragrafo sono espresse come stock meno direct.
