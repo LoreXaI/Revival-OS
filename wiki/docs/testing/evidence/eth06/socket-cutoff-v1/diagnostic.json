@@ -1,0 +1,817 @@
+{
+  "admitted_steps": 0,
+  "closed": [
+    "edge",
+    "padded",
+    "1-net",
+    "1-setup",
+    "2-setup",
+    "2-net",
+    "3-net",
+    "3-setup",
+    "4-setup"
+  ],
+  "cutoff_ns": 21001405611,
+  "files": 30,
+  "fit_allowed": false,
+  "listener_released": true,
+  "manifest_sha256": "d60be529e029a8c2d5a8e68dbcfb951dd2b0903726c3e0db99cb81279f5d34a0",
+  "measurement_eligible": false,
+  "merged": false,
+  "nominal_posts": false,
+  "observations": [
+    {
+      "id": "edge",
+      "result": {
+        "accept": 4,
+        "alloc_ns": 31960,
+        "blocks_mod64": 56,
+        "cbc": 2,
+        "cbc_B": 131152,
+        "close": 6,
+        "cpu_ns": 4799925,
+        "driver_cbc": "mv-cbc-aes",
+        "driver_ecb": "mv-ecb-aes",
+        "ecb": 2,
+        "ecb_B": 131104,
+        "empty_loop_cpu_ns": 928650,
+        "empty_loop_wall_ns": 930845,
+        "end_ns": 13300361,
+        "free_ns": 54635,
+        "gather_B": 131073,
+        "heap_post_B": 401408,
+        "heap_pre_B": 270336,
+        "held_ns": 13184440,
+        "inplace_B": 131073,
+        "majflt": 0,
+        "minflt": 32,
+        "nivcsw": 1,
+        "nvcsw": 4,
+        "payload_B": 130993,
+        "payload_mod64": 56,
+        "peak_post_kib": 1784,
+        "peak_pre_kib": 1536,
+        "recv": 4,
+        "schema": "mem02-s1-setup-v1",
+        "send": 4,
+        "setup": 6,
+        "stage": "edge",
+        "stages": {
+          "accept4_first": {
+            "cpu_ns": 46680,
+            "n": 2,
+            "wall_ns": 56110
+          },
+          "accept4_repeat": {
+            "cpu_ns": 72340,
+            "n": 2,
+            "wall_ns": 101890
+          },
+          "alg_set_key": {
+            "cpu_ns": 20695,
+            "n": 2,
+            "wall_ns": 25205
+          },
+          "bind": {
+            "cpu_ns": 20745,
+            "n": 2,
+            "wall_ns": 25725
+          },
+          "close_child_first": {
+            "cpu_ns": 44525,
+            "n": 2,
+            "wall_ns": 54630
+          },
+          "close_child_repeat": {
+            "cpu_ns": 46490,
+            "n": 2,
+            "wall_ns": 56235
+          },
+          "close_parent": {
+            "cpu_ns": 25835,
+            "n": 2,
+            "wall_ns": 30765
+          },
+          "empty": {
+            "cpu_ns": 286455,
+            "n": 256,
+            "wall_ns": 739160
+          },
+          "finish": {
+            "cpu_ns": 35455,
+            "n": 1,
+            "wall_ns": 38350
+          },
+          "socket": {
+            "cpu_ns": 125210,
+            "n": 2,
+            "wall_ns": 131195
+          },
+          "start": {
+            "cpu_ns": 196365,
+            "n": 1,
+            "wall_ns": 198940
+          }
+        },
+        "start_ns": 1,
+        "system_us": 0,
+        "usable_B": 122916,
+        "used_post_B": 266640,
+        "used_pre_B": 266640,
+        "user_us": 4798,
+        "variant": "stock",
+        "verified": true,
+        "verify_cpu_ns": 16314810,
+        "verify_wall_ns": 18091915,
+        "wall_ns": 13300360,
+        "workspace_B": 122912
+      }
+    },
+    {
+      "id": "padded",
+      "result": {
+        "accept": 5,
+        "alloc_ns": 15605,
+        "blocks_mod64": 48,
+        "cbc": 3,
+        "cbc_B": 245776,
+        "close": 7,
+        "cpu_ns": 7508835,
+        "driver_cbc": "mv-cbc-aes",
+        "driver_ecb": "mv-ecb-aes",
+        "ecb": 2,
+        "ecb_B": 245728,
+        "empty_loop_cpu_ns": 930340,
+        "empty_loop_wall_ns": 932765,
+        "end_ns": 262120846,
+        "free_ns": 6745,
+        "gather_B": 245697,
+        "heap_post_B": 630784,
+        "heap_pre_B": 630784,
+        "held_ns": 15266300,
+        "inplace_B": 245697,
+        "majflt": 0,
+        "minflt": 31,
+        "nivcsw": 0,
+        "nvcsw": 5,
+        "payload_B": 245617,
+        "payload_mod64": 56,
+        "peak_post_kib": 1856,
+        "peak_pre_kib": 1672,
+        "recv": 5,
+        "schema": "mem02-s1-setup-v1",
+        "send": 5,
+        "setup": 6,
+        "stage": "padded",
+        "stages": {
+          "accept4_first": {
+            "cpu_ns": 41290,
+            "n": 2,
+            "wall_ns": 50220
+          },
+          "accept4_repeat": {
+            "cpu_ns": 74895,
+            "n": 3,
+            "wall_ns": 88665
+          },
+          "alg_set_key": {
+            "cpu_ns": 20475,
+            "n": 2,
+            "wall_ns": 24970
+          },
+          "bind": {
+            "cpu_ns": 20370,
+            "n": 2,
+            "wall_ns": 25335
+          },
+          "close_child_first": {
+            "cpu_ns": 45055,
+            "n": 2,
+            "wall_ns": 55120
+          },
+          "close_child_repeat": {
+            "cpu_ns": 63655,
+            "n": 3,
+            "wall_ns": 76710
+          },
+          "close_parent": {
+            "cpu_ns": 37505,
+            "n": 2,
+            "wall_ns": 43450
+          },
+          "empty": {
+            "cpu_ns": 286640,
+            "n": 256,
+            "wall_ns": 736085
+          },
+          "finish": {
+            "cpu_ns": 50580,
+            "n": 1,
+            "wall_ns": 55225
+          },
+          "socket": {
+            "cpu_ns": 36230,
+            "n": 2,
+            "wall_ns": 41940
+          },
+          "start": {
+            "cpu_ns": 106695,
+            "n": 1,
+            "wall_ns": 109255
+          }
+        },
+        "start_ns": 246802606,
+        "system_us": 3753,
+        "usable_B": 122916,
+        "used_post_B": 496008,
+        "used_pre_B": 496008,
+        "user_us": 3753,
+        "variant": "stock",
+        "verified": true,
+        "verify_cpu_ns": 31162000,
+        "verify_wall_ns": 31324375,
+        "wall_ns": 15318240,
+        "workspace_B": 122912
+      }
+    },
+    {
+      "id": "1-net",
+      "result": {
+        "accept": 138,
+        "alloc_ns": 14890,
+        "blocks_mod64": 48,
+        "cbc": 69,
+        "cbc_B": 8388752,
+        "close": 140,
+        "cpu_ns": 222167565,
+        "driver_cbc": "mv-cbc-aes",
+        "driver_ecb": "mv-ecb-aes",
+        "ecb": 69,
+        "ecb_B": 8388704,
+        "end_ns": 1521351046,
+        "free_ns": 8115,
+        "gather_B": 8388688,
+        "heap_post_B": 16920576,
+        "heap_pre_B": 16920576,
+        "held_ns": 843587320,
+        "inplace_B": 8388688,
+        "majflt": 0,
+        "minflt": 31,
+        "nivcsw": 13,
+        "nvcsw": 138,
+        "payload_B": 8388608,
+        "payload_mod64": 56,
+        "peak_post_kib": 17900,
+        "peak_pre_kib": 17716,
+        "recv": 138,
+        "schema": "mem02-s1-net-v1",
+        "send": 138,
+        "setup": 6,
+        "stage": "full",
+        "start_ns": 677710131,
+        "system_us": 140981,
+        "usable_B": 122916,
+        "used_post_B": 16785800,
+        "used_pre_B": 16785800,
+        "user_us": 81188,
+        "variant": "stock",
+        "verified": true,
+        "verify_cpu_ns": 1069879260,
+        "verify_wall_ns": 1121852300,
+        "wall_ns": 843640915,
+        "workspace_B": 122912
+      }
+    },
+    {
+      "id": "1-setup",
+      "result": {
+        "accept": 138,
+        "alloc_ns": 15710,
+        "blocks_mod64": 48,
+        "cbc": 69,
+        "cbc_B": 8388752,
+        "close": 140,
+        "cpu_ns": 226862320,
+        "driver_cbc": "mv-cbc-aes",
+        "driver_ecb": "mv-ecb-aes",
+        "ecb": 69,
+        "ecb_B": 8388704,
+        "empty_loop_cpu_ns": 959580,
+        "empty_loop_wall_ns": 961935,
+        "end_ns": 3599847566,
+        "free_ns": 6675,
+        "gather_B": 8388688,
+        "heap_post_B": 16920576,
+        "heap_pre_B": 16920576,
+        "held_ns": 595636165,
+        "inplace_B": 8388688,
+        "majflt": 0,
+        "minflt": 33,
+        "nivcsw": 41,
+        "nvcsw": 138,
+        "payload_B": 8388608,
+        "payload_mod64": 56,
+        "peak_post_kib": 17864,
+        "peak_pre_kib": 17552,
+        "recv": 138,
+        "schema": "mem02-s1-setup-v1",
+        "send": 138,
+        "setup": 6,
+        "stage": "full",
+        "stages": {
+          "accept4_first": {
+            "cpu_ns": 41580,
+            "n": 2,
+            "wall_ns": 51495
+          },
+          "accept4_repeat": {
+            "cpu_ns": 5002890,
+            "n": 136,
+            "wall_ns": 69715890
+          },
+          "alg_set_key": {
+            "cpu_ns": 20435,
+            "n": 2,
+            "wall_ns": 25040
+          },
+          "bind": {
+            "cpu_ns": 22300,
+            "n": 2,
+            "wall_ns": 27285
+          },
+          "close_child_first": {
+            "cpu_ns": 144730,
+            "n": 2,
+            "wall_ns": 154920
+          },
+          "close_child_repeat": {
+            "cpu_ns": 3179865,
+            "n": 136,
+            "wall_ns": 3855620
+          },
+          "close_parent": {
+            "cpu_ns": 32225,
+            "n": 2,
+            "wall_ns": 37495
+          },
+          "empty": {
+            "cpu_ns": 304840,
+            "n": 256,
+            "wall_ns": 764760
+          },
+          "finish": {
+            "cpu_ns": 42700,
+            "n": 1,
+            "wall_ns": 46240
+          },
+          "socket": {
+            "cpu_ns": 34870,
+            "n": 2,
+            "wall_ns": 40510
+          },
+          "start": {
+            "cpu_ns": 107430,
+            "n": 1,
+            "wall_ns": 110095
+          }
+        },
+        "start_ns": 3004159696,
+        "system_us": 143443,
+        "usable_B": 122916,
+        "used_post_B": 16785800,
+        "used_pre_B": 16785800,
+        "user_us": 83418,
+        "variant": "stock",
+        "verified": true,
+        "verify_cpu_ns": 1073360670,
+        "verify_wall_ns": 1795174850,
+        "wall_ns": 595687870,
+        "workspace_B": 122912
+      }
+    },
+    {
+      "id": "2-setup",
+      "result": {
+        "accept": 138,
+        "alloc_ns": 15040,
+        "blocks_mod64": 48,
+        "cbc": 69,
+        "cbc_B": 8388752,
+        "close": 140,
+        "cpu_ns": 228576330,
+        "driver_cbc": "mv-cbc-aes",
+        "driver_ecb": "mv-ecb-aes",
+        "ecb": 69,
+        "ecb_B": 8388704,
+        "empty_loop_cpu_ns": 929615,
+        "empty_loop_wall_ns": 932090,
+        "end_ns": 6503127046,
+        "free_ns": 7300,
+        "gather_B": 8388688,
+        "heap_post_B": 16920576,
+        "heap_pre_B": 16920576,
+        "held_ns": 716047205,
+        "inplace_B": 8388688,
+        "majflt": 0,
+        "minflt": 32,
+        "nivcsw": 50,
+        "nvcsw": 138,
+        "payload_B": 8388608,
+        "payload_mod64": 56,
+        "peak_post_kib": 17808,
+        "peak_pre_kib": 17560,
+        "recv": 138,
+        "schema": "mem02-s1-setup-v1",
+        "send": 138,
+        "setup": 6,
+        "stage": "full",
+        "stages": {
+          "accept4_first": {
+            "cpu_ns": 41305,
+            "n": 2,
+            "wall_ns": 51060
+          },
+          "accept4_repeat": {
+            "cpu_ns": 5470705,
+            "n": 136,
+            "wall_ns": 150183670
+          },
+          "alg_set_key": {
+            "cpu_ns": 19935,
+            "n": 2,
+            "wall_ns": 24465
+          },
+          "bind": {
+            "cpu_ns": 21330,
+            "n": 2,
+            "wall_ns": 26330
+          },
+          "close_child_first": {
+            "cpu_ns": 43680,
+            "n": 2,
+            "wall_ns": 53110
+          },
+          "close_child_repeat": {
+            "cpu_ns": 3077935,
+            "n": 136,
+            "wall_ns": 3763910
+          },
+          "close_parent": {
+            "cpu_ns": 33240,
+            "n": 2,
+            "wall_ns": 38720
+          },
+          "empty": {
+            "cpu_ns": 285920,
+            "n": 256,
+            "wall_ns": 735105
+          },
+          "finish": {
+            "cpu_ns": 44370,
+            "n": 1,
+            "wall_ns": 48250
+          },
+          "socket": {
+            "cpu_ns": 35080,
+            "n": 2,
+            "wall_ns": 40670
+          },
+          "start": {
+            "cpu_ns": 106475,
+            "n": 1,
+            "wall_ns": 109135
+          }
+        },
+        "start_ns": 5787026631,
+        "system_us": 115097,
+        "usable_B": 122916,
+        "used_post_B": 16785800,
+        "used_pre_B": 16785800,
+        "user_us": 113478,
+        "variant": "stock",
+        "verified": true,
+        "verify_cpu_ns": 1068099355,
+        "verify_wall_ns": 1251685970,
+        "wall_ns": 716100415,
+        "workspace_B": 122912
+      }
+    },
+    {
+      "id": "2-net",
+      "result": {
+        "accept": 138,
+        "alloc_ns": 16540,
+        "blocks_mod64": 48,
+        "cbc": 69,
+        "cbc_B": 8388752,
+        "close": 140,
+        "cpu_ns": 224099080,
+        "driver_cbc": "mv-cbc-aes",
+        "driver_ecb": "mv-ecb-aes",
+        "ecb": 69,
+        "ecb_B": 8388704,
+        "end_ns": 8616479526,
+        "free_ns": 11620,
+        "gather_B": 8388688,
+        "heap_post_B": 16920576,
+        "heap_pre_B": 16920576,
+        "held_ns": 499341865,
+        "inplace_B": 8388688,
+        "majflt": 0,
+        "minflt": 32,
+        "nivcsw": 13,
+        "nvcsw": 138,
+        "payload_B": 8388608,
+        "payload_mod64": 56,
+        "peak_post_kib": 17908,
+        "peak_pre_kib": 17660,
+        "recv": 138,
+        "schema": "mem02-s1-net-v1",
+        "send": 138,
+        "setup": 6,
+        "stage": "full",
+        "start_ns": 8117079066,
+        "system_us": 110508,
+        "usable_B": 122916,
+        "used_post_B": 16785800,
+        "used_pre_B": 16785800,
+        "user_us": 113591,
+        "variant": "stock",
+        "verified": true,
+        "verify_cpu_ns": 1073036570,
+        "verify_wall_ns": 1354872620,
+        "wall_ns": 499400460,
+        "workspace_B": 122912
+      }
+    },
+    {
+      "id": "3-net",
+      "result": {
+        "accept": 138,
+        "alloc_ns": 16520,
+        "blocks_mod64": 48,
+        "cbc": 69,
+        "cbc_B": 8388752,
+        "close": 140,
+        "cpu_ns": 225296590,
+        "driver_cbc": "mv-cbc-aes",
+        "driver_ecb": "mv-ecb-aes",
+        "ecb": 69,
+        "ecb_B": 8388704,
+        "end_ns": 10848754426,
+        "free_ns": 11175,
+        "gather_B": 8388688,
+        "heap_post_B": 16920576,
+        "heap_pre_B": 16920576,
+        "held_ns": 497547665,
+        "inplace_B": 8388688,
+        "majflt": 0,
+        "minflt": 32,
+        "nivcsw": 11,
+        "nvcsw": 138,
+        "payload_B": 8388608,
+        "payload_mod64": 56,
+        "peak_post_kib": 17820,
+        "peak_pre_kib": 17572,
+        "recv": 138,
+        "schema": "mem02-s1-net-v1",
+        "send": 138,
+        "setup": 6,
+        "stage": "full",
+        "start_ns": 10351147741,
+        "system_us": 74754,
+        "usable_B": 122916,
+        "used_post_B": 16785800,
+        "used_pre_B": 16785800,
+        "user_us": 150547,
+        "variant": "stock",
+        "verified": true,
+        "verify_cpu_ns": 1069457825,
+        "verify_wall_ns": 1533240505,
+        "wall_ns": 497606685,
+        "workspace_B": 122912
+      }
+    },
+    {
+      "id": "3-setup",
+      "result": {
+        "accept": 138,
+        "alloc_ns": 15855,
+        "blocks_mod64": 48,
+        "cbc": 69,
+        "cbc_B": 8388752,
+        "close": 140,
+        "cpu_ns": 228281405,
+        "driver_cbc": "mv-cbc-aes",
+        "driver_ecb": "mv-ecb-aes",
+        "ecb": 69,
+        "ecb_B": 8388704,
+        "empty_loop_cpu_ns": 946745,
+        "empty_loop_wall_ns": 950885,
+        "end_ns": 13245387546,
+        "free_ns": 7810,
+        "gather_B": 8388688,
+        "heap_post_B": 16920576,
+        "heap_pre_B": 16920576,
+        "held_ns": 498298715,
+        "inplace_B": 8388688,
+        "majflt": 0,
+        "minflt": 32,
+        "nivcsw": 11,
+        "nvcsw": 138,
+        "payload_B": 8388608,
+        "payload_mod64": 56,
+        "peak_post_kib": 17820,
+        "peak_pre_kib": 17572,
+        "recv": 138,
+        "schema": "mem02-s1-setup-v1",
+        "send": 138,
+        "setup": 6,
+        "stage": "full",
+        "stages": {
+          "accept4_first": {
+            "cpu_ns": 42475,
+            "n": 2,
+            "wall_ns": 51560
+          },
+          "accept4_repeat": {
+            "cpu_ns": 4051520,
+            "n": 136,
+            "wall_ns": 4867185
+          },
+          "alg_set_key": {
+            "cpu_ns": 20085,
+            "n": 2,
+            "wall_ns": 24630
+          },
+          "bind": {
+            "cpu_ns": 20655,
+            "n": 2,
+            "wall_ns": 25905
+          },
+          "close_child_first": {
+            "cpu_ns": 43400,
+            "n": 2,
+            "wall_ns": 52755
+          },
+          "close_child_repeat": {
+            "cpu_ns": 3068215,
+            "n": 136,
+            "wall_ns": 3724120
+          },
+          "close_parent": {
+            "cpu_ns": 31670,
+            "n": 2,
+            "wall_ns": 36950
+          },
+          "empty": {
+            "cpu_ns": 299055,
+            "n": 256,
+            "wall_ns": 756935
+          },
+          "finish": {
+            "cpu_ns": 42675,
+            "n": 1,
+            "wall_ns": 45910
+          },
+          "socket": {
+            "cpu_ns": 34405,
+            "n": 2,
+            "wall_ns": 39945
+          },
+          "start": {
+            "cpu_ns": 104555,
+            "n": 1,
+            "wall_ns": 107260
+          }
+        },
+        "start_ns": 12747034171,
+        "system_us": 128330,
+        "usable_B": 122916,
+        "used_post_B": 16785800,
+        "used_pre_B": 16785800,
+        "user_us": 99950,
+        "variant": "stock",
+        "verified": true,
+        "verify_cpu_ns": 1073153100,
+        "verify_wall_ns": 1454831420,
+        "wall_ns": 498353375,
+        "workspace_B": 122912
+      }
+    },
+    {
+      "id": "4-setup",
+      "result": {
+        "accept": 138,
+        "alloc_ns": 16295,
+        "blocks_mod64": 48,
+        "cbc": 69,
+        "cbc_B": 8388752,
+        "close": 140,
+        "cpu_ns": 234431495,
+        "driver_cbc": "mv-cbc-aes",
+        "driver_ecb": "mv-ecb-aes",
+        "ecb": 69,
+        "ecb_B": 8388704,
+        "empty_loop_cpu_ns": 928845,
+        "empty_loop_wall_ns": 931075,
+        "end_ns": 16300866351,
+        "free_ns": 6640,
+        "gather_B": 8388688,
+        "heap_post_B": 16920576,
+        "heap_pre_B": 16920576,
+        "held_ns": 863173495,
+        "inplace_B": 8388688,
+        "majflt": 0,
+        "minflt": 31,
+        "nivcsw": 60,
+        "nvcsw": 138,
+        "payload_B": 8388608,
+        "payload_mod64": 56,
+        "peak_post_kib": 17768,
+        "peak_pre_kib": 17584,
+        "recv": 138,
+        "schema": "mem02-s1-setup-v1",
+        "send": 138,
+        "setup": 6,
+        "stage": "full",
+        "stages": {
+          "accept4_first": {
+            "cpu_ns": 77260,
+            "n": 2,
+            "wall_ns": 2458735
+          },
+          "accept4_repeat": {
+            "cpu_ns": 5573785,
+            "n": 136,
+            "wall_ns": 174149120
+          },
+          "alg_set_key": {
+            "cpu_ns": 20435,
+            "n": 2,
+            "wall_ns": 24910
+          },
+          "bind": {
+            "cpu_ns": 19680,
+            "n": 2,
+            "wall_ns": 24510
+          },
+          "close_child_first": {
+            "cpu_ns": 45900,
+            "n": 2,
+            "wall_ns": 56805
+          },
+          "close_child_repeat": {
+            "cpu_ns": 3148630,
+            "n": 136,
+            "wall_ns": 3856070
+          },
+          "close_parent": {
+            "cpu_ns": 32145,
+            "n": 2,
+            "wall_ns": 37440
+          },
+          "empty": {
+            "cpu_ns": 285650,
+            "n": 256,
+            "wall_ns": 734565
+          },
+          "finish": {
+            "cpu_ns": 42035,
+            "n": 1,
+            "wall_ns": 45240
+          },
+          "socket": {
+            "cpu_ns": 31575,
+            "n": 2,
+            "wall_ns": 36990
+          },
+          "start": {
+            "cpu_ns": 100705,
+            "n": 1,
+            "wall_ns": 103805
+          }
+        },
+        "start_ns": 15434712711,
+        "system_us": 105805,
+        "usable_B": 122916,
+        "used_post_B": 16785800,
+        "used_pre_B": 16785800,
+        "user_us": 128565,
+        "variant": "stock",
+        "verified": true,
+        "verify_cpu_ns": 1070838935,
+        "verify_wall_ns": 1467454515,
+        "wall_ns": 866153640,
+        "workspace_B": 122912
+      }
+    }
+  ],
+  "origin": "first start at 1 ns",
+  "original_reaped": true,
+  "postflight": true,
+  "probe_absence_at_cutoff": false,
+  "raw_sha256": "093274bcdef1b9fcc503b571712a111998703584a1c0bb35361eb67f39e9a2f2",
+  "schema": "mem02-cutoff",
+  "started_only": "4-net"
+}

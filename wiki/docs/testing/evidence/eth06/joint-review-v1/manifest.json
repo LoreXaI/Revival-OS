@@ -1,0 +1,46 @@
+{
+  "activation": false,
+  "attachments": {
+    "cgi.json": "324b0609985e6091ee9108a0479d7fd493afdb6c0b54626724c7cb29449d7e6c",
+    "thermal.json": "48c7b909bfc1e7c410ccf30480d0fa932d617c2d5d03374a65aaf98144cc4b07"
+  },
+  "fit_allowed": false,
+  "independent_new_boot_count": 0,
+  "promotion": null,
+  "reproduce": [
+    "From qk01 set SYS01 to a separate checkout at f4f1d65c42e7f3d81e6fda787e8acd41bd773411 with candidate 5344b79 and the experiment history",
+    "python3 -B -m eth06.observer.thermal_review $SYS01 | cmp - ../../../wiki/docs/testing/evidence/eth06/joint-review-v1/thermal.json",
+    "In SYS01 run python3 -B tools/sys-01/telemetry-cgi/verify-auth.py wiki/docs/testing/evidence/sys-01/telemetry-f3-v1/public.json and sh tools/sys-01/telemetry-cgi/replay.sh . with private TMPDIR. Firmware file hashes require the original p1 and the pinned ARM toolchain."
+  ],
+  "review_sha256": "0c504a967699b0de2cd215b013581575b0ae4b1a2173e7041d76ab29de40613e",
+  "scope": "Reuse of twelve QK boots and the previous 52-request CGI test",
+  "sources": {
+    "operational-v1/integrated": {
+      "commit": "f4f1d65c42e7f3d81e6fda787e8acd41bd773411",
+      "path": "wiki/docs/testing/evidence/sys-01/operational-v1/integrated.json",
+      "sha256": "ccc40aa8a182cc2712708efd68a479333b178b5bfce26ffbc712348078cabf87"
+    },
+    "operational-v1/lifetimes-report": {
+      "commit": "f4f1d65c42e7f3d81e6fda787e8acd41bd773411",
+      "path": "wiki/docs/testing/evidence/sys-01/operational-v1/lifetimes-report.json",
+      "sha256": "9e876aec5003eb8f8a97004401a0596383dc8df0d39dd5d9c4b658496a5ff9bd"
+    },
+    "operational-v1/parity": {
+      "commit": "f4f1d65c42e7f3d81e6fda787e8acd41bd773411",
+      "path": "wiki/docs/testing/evidence/sys-01/operational-v1/parity.json",
+      "sha256": "6266323a92047041cab11950375be1ca17468ae011f809936b5e3875a696ff69"
+    },
+    "telemetry-f3-v1/public": {
+      "commit": "f4f1d65c42e7f3d81e6fda787e8acd41bd773411",
+      "path": "wiki/docs/testing/evidence/sys-01/telemetry-f3-v1/public.json",
+      "sha256": "ccc9fa13a7f10fc2e02d6f47058a9d0f2c7b1aa17bbdd6ba0c5f4cf2dc1087d5"
+    },
+    "thermal-v1/thermal": {
+      "commit": "f4f1d65c42e7f3d81e6fda787e8acd41bd773411",
+      "path": "wiki/docs/testing/evidence/sys-01/thermal-v1/thermal.json",
+      "sha256": "816e1a477964cee3a457c68668214aa57c82bb831551bcb3a98414e4f339e0a5"
+    }
+  },
+  "topic": "eth06",
+  "version": "joint-review-v1"
+}

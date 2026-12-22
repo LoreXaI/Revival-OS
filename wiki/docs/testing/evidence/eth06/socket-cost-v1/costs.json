@@ -1,0 +1,140 @@
+{
+  "comparisons_same_mod64": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "fit_allowed": false,
+  "observed_stock": {
+    "cpu_ns": {
+      "empty_inner_mean": 1154.282924107143,
+      "empty_loop_per_iteration": 3726.5597098214284,
+      "first_pairs_total": 863215,
+      "full_pair_median": 53300.625,
+      "full_setup_minus_net_median": 5758737.5,
+      "parent_leaf_total": 854940,
+      "parent_leaves_per_read": [
+        107450,
+        112460,
+        106730,
+        111370,
+        110070,
+        197790,
+        109070
+      ],
+      "parent_lifecycle_inclusive": 1141170,
+      "repeated_pair_mean": 55484.35096153846,
+      "repeated_pairs_total": 46162980,
+      "residue_pair_mean": 53423.75,
+      "residue_setup_minus_net": 287275,
+      "serial_parent_leaves_after_first": 747490,
+      "setup_minus_net_sum": 27902230
+    },
+    "wall_ns": {
+      "empty_inner_mean": 15310.5859375,
+      "empty_loop_per_iteration": 16083.67466517857,
+      "first_pairs_total": 7811750,
+      "full_pair_median": 66749.24632352941,
+      "full_setup_minus_net_median": 1328837.5,
+      "parent_leaf_total": 1001165,
+      "parent_leaves_per_read": [
+        128695,
+        133240,
+        127180,
+        131965,
+        131080,
+        219275,
+        129730
+      ],
+      "parent_lifecycle_inclusive": 1186255,
+      "repeated_pair_mean": 234223.88221153847,
+      "repeated_pairs_total": 194874270,
+      "residue_pair_mean": 65465.625,
+      "residue_setup_minus_net": -13820410,
+      "serial_parent_leaves_after_first": 872470,
+      "setup_minus_net_sum": 298855090
+    }
+  },
+  "paired_reads": 7,
+  "promotion": null,
+  "saved_pairs_in_message_replay": 832,
+  "schema": "mem02-s1-socket-cost-v1",
+  "sensitivity": {
+    "alpha": 0.05,
+    "effects_ms_per_get": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      16,
+      20,
+      30,
+      40
+    ],
+    "gets_per_arm": 5,
+    "pairs": 6,
+    "rejection_fraction": {
+      "common": [
+        0.03391176911865569,
+        0.0746916259430727,
+        0.0746916259430727,
+        0.10771256644375857,
+        0.10771256644375857,
+        0.10771256644375857,
+        0.1728482135202332,
+        0.24956932120198902,
+        0.24956932120198902,
+        0.4259416661308299,
+        0.5736186128257887
+      ],
+      "independent": [
+        0.04478360783486846,
+        0.06889457854581832,
+        0.10162316658120897,
+        0.14394660445455076,
+        0.19616440427567702,
+        0.2577370756248349,
+        0.3272224268291345,
+        0.4802590800259344,
+        0.6325864017739832,
+        0.8976448727540558,
+        0.9841264321935199
+      ]
+    },
+    "scope": "synthetic additive shifts before any further tick rounding",
+    "sign_balanced_stock_delta_ns": [
+      40000000,
+      20000000,
+      10000000,
+      10000000,
+      90000000,
+      30000000
+    ]
+  },
+  "utility_scenarios": [
+    {
+      "us_per_pair": 23.677884615384617,
+      "utility_ms_per_get": 19.7
+    },
+    {
+      "us_per_pair": 47.35576923076923,
+      "utility_ms_per_get": 39.4
+    },
+    {
+      "us_per_pair": 71.03365384615384,
+      "utility_ms_per_get": 59.1
+    },
+    {
+      "us_per_pair": 118.38942307692308,
+      "utility_ms_per_get": 98.5
+    }
+  ],
+  "worker_saving_ns": null
+}

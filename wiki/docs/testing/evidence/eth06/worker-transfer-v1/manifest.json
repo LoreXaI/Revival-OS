@@ -1,0 +1,27 @@
+{
+  "attachments": {
+    "transfer.json": "84b128afa071a52cd170e137777665ff713aa4537a7df2ae714dad4fed8147d9"
+  },
+  "authorizes_load": false,
+  "basis": "8ac3583c8e495904ab08ddcf8d5b71842b1ebe3c",
+  "code": {
+    "test_worker_transfer.py": "54b6f9c800dee7e703c4c728c8dd3dec54b82b5b296d5a642b207fe09e3d27ce",
+    "worker_transfer.py": "24f7b2042d4982d18801b15f1e24ae9ac3cf83398d987a409ac7e38e05d20ab3"
+  },
+  "fit_allowed": false,
+  "promotion": null,
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01 set E=../../../wiki/docs/testing/evidence",
+    "python3 -B -m unittest eth06.observer.test_worker_transfer",
+    "python3 -B -m eth06.observer.worker_transfer \"$E\" | cmp - \"$E/eth06/worker-transfer-v1/transfer.json\"",
+    "Optional --grid FILE uses the frozen 9216-line JSONL in combined-v1 reproduction."
+  ],
+  "scope": "Same six physical pairs as worker-five-v1. Imputed TX contrast only. No timing eligibility, holdout, fit or authorization.",
+  "sources": {
+    "combined_manifest": "a5ed9e9c6f18ca02a0396a08ec8672cefb4a0e47925bce8994e61e998b14f942",
+    "frozen_grid": "39d712cfc99538723b86bf980431ad3981df02cf584008e714aa998ab3d34c2d",
+    "worker_manifest": "1091cde8758b073a5c62196d28e3b812b155f2bcf82631f44b9c05a5e92b47f5"
+  },
+  "topic": "eth06",
+  "version": "worker-transfer-v1"
+}

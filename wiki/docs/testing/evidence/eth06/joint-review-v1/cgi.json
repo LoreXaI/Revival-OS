@@ -1,0 +1,47 @@
+{
+  "auth_replay": {
+    "malformed": 3,
+    "negative_mutations_rejected": 11,
+    "requests": 52,
+    "same_guest_evidence": true,
+    "service_unavailable": 2,
+    "session_success": 20,
+    "telemetry_success": 12,
+    "unauthorized": 15
+  },
+  "fan_hold": "2e84a54a19c7f8151d5ceb4d1f4e59cdde273a80",
+  "functional": {
+    "arm_wrapper": 6,
+    "byte_equal": 53,
+    "host_cgi": 62,
+    "package_checks": 5
+  },
+  "paired_cgi_files": {
+    "candidate": {
+      "/usr/libexec/revival-observer/telemetry.cgi": {
+        "sha256": "0599d8e7b77a8e26dffc5618395c550faff607f8b1501dd70ca0e489625d561b",
+        "size_B": 278
+      },
+      "/usr/libexec/revival-telemetry": {
+        "sha256": "41b67691966f88ba1a7654ac59e1a838ec13aa6359ad61e4498fccd7da572a30",
+        "size_B": 34608
+      }
+    },
+    "stock": {
+      "/usr/libexec/revival-observer/telemetry.cgi": {
+        "sha256": "bd75c497624ef914e6086221b4c9ac6bb6b43c7f38d9b2bb5bfe96630ada55d3",
+        "size_B": 2302
+      },
+      "/usr/libexec/revival-telemetry": {
+        "sha256": "fdac8310f6bd383b3143e1f12a8835dd85a7384e11811b095349f1a18fb4257e",
+        "size_B": 24884
+      }
+    }
+  },
+  "physical_promotion": false,
+  "preserve_supervisor": "5344b79185b401789551d58f9d736167f8036b97",
+  "schema": "sys01-eth06-staging-v1",
+  "scope": "offline",
+  "stock_p1_sha256": "f84e7320300dc3f706383d9da3c0f14327514caa1ff747437447821bc6e63794",
+  "web": "1a70772b8034ef3527b9cd42ceed09d818c1f13e"
+}

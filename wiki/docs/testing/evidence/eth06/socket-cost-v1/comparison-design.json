@@ -1,0 +1,62 @@
+{
+  "arm": {
+    "A": "direct",
+    "B": "both"
+  },
+  "dashboard": "OFF no extra requests",
+  "decision_sha256": "87dcb1ac2a6f96a1f1f2c81410a5ab00da11dcf05057b296af86ed05dcfb8b9b",
+  "draw": "uniform lexicographic combinations(range(6),3) for AB positions",
+  "draw_index_zero_based": 4,
+  "first_regime": "report first and following four separately, primary includes all five",
+  "fit_allowed": false,
+  "gets_per_arm": 5,
+  "historical_app_v2": "aa_unstable_or_incomparable",
+  "inference": "one-sided exact inclusive p <= 1/20, no early benefit or partial score",
+  "input_manifest_sha256": "3bed4f8445aaee08acb065910c35f668cec34184865625c1c716f842f6c8600b",
+  "interruption": "Before first load in an arm: preserve completed pairs, verify zero transfer, recover, resume original order under an independently reviewed revision. No replacement based on estimates or outcome.",
+  "order": [
+    "AB",
+    "BA",
+    "AB",
+    "AB",
+    "BA",
+    "BA"
+  ],
+  "pairs": 6,
+  "parent_design_sha256": "2cea046093e59b0f15b6d7bd9383dc7f7468359996d06b4bdf2aa32dc274962f",
+  "physical_authorized": false,
+  "prerequisites": [
+    "successful guard-02",
+    "separate hardware smoke for A and B on exact binaries",
+    "bounded cumulative custody through EOF/reap and independent recovery on exact kit",
+    "separate signed-off execution plan, fresh F0 and STOP before measurements"
+  ],
+  "primary": "mean paired direct minus both worker delta(utime+stime) at 100 Hz, per GET and MiB",
+  "probes": "off; historical provider smoke valid only with documented binary match",
+  "promotion_threshold": null,
+  "protocol": "e08-standby-worker-5",
+  "question": "incremental reuse per message on top of direct",
+  "randomizations": 20,
+  "read_MiB": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    1
+  ],
+  "safety": "standby unchanged, 0 IO, 0 wakes, integrity and service gates retained, dual guards plus posts and independent cleanup",
+  "schema": "sys01-socket-five-design-v1",
+  "system": "global CPU, wall, service, memory, retransmissions and RTO separately; no automatic promotion",
+  "traces": "provider attested in separate smoke, OFF in comparison",
+  "unit": "one fresh session per arm, stable worker and socket throughout 5 GETs",
+  "useful_MiB_per_get": 49,
+  "utility_reference": "descriptive scenarios from historical 1970 ms; no threshold for promotion",
+  "utility_scenarios_us_per_get": [
+    19700,
+    39400,
+    59100,
+    98500
+  ]
+}

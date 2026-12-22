@@ -1,0 +1,54 @@
+{
+  "attachments": {
+    "comparison-design.json": "a612108207ae17e5852e172087d70d5a8e4886f438e67f987afb10ef767b748c",
+    "costs.json": "0dee69be88a4e15f2d9fb0a428c1c9276c354b132dd172238963ffa1d14f18d9",
+    "custody.json": "5d378feace326fe1183bd2ba9881bbcd0723381e2c1fca74769b27d748bdc936",
+    "observations.json": "cbb0ee64821a841e2998f77c4382cd36c59bec57e31cc930b65301b14fdf1f7c",
+    "reduction.json": "cb0f85f8e438a63db854d36e2125106e174f5f76d47a4cccdd8a4b8cabde5963"
+  },
+  "code_sha256": "f28eab0f00c13c9c79743165b6f3dbdced74cac57fe24094388a4efbc827bd2f",
+  "eligibility": "diagnostic only",
+  "fit_allowed": false,
+  "promotion": null,
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01 set P=../../../wiki/docs/testing/evidence/eth06/socket-cost-v1",
+    "python3 -B -m mem03.socket.setup_plan --rows \"$P/observations.json\" | cmp - \"$P/reduction.json\"",
+    "python3 -B -m mem03.socket.setup_cost \"$P/observations.json\" | cmp - \"$P/costs.json\"",
+    "python3 -B -m unittest mem03.socket.test_setup_cost mem03.socket.test_utility"
+  ],
+  "scope": "Physical standalone stock TX. First pair per parent retained. Observations start at relative origin 1 ns.",
+  "sources": {
+    "aa": {
+      "commit": "8ac3583c8e495904ab08ddcf8d5b71842b1ebe3c",
+      "path": "wiki/docs/testing/evidence/eth06/worker-aa-v1/reduced.json",
+      "sha256": "108880a593ac9cf8804f8c479b36f8e193d4bfc8c6a27f6a61aaabbba68b48ca"
+    },
+    "mem02/samba/net/check.py": {
+      "commit": "8ac3583c8e495904ab08ddcf8d5b71842b1ebe3c",
+      "path": "tools/kirkwood-sim/qk01/mem02/samba/net/check.py",
+      "sha256": "8569b8bb9d52a8aa8a041163bd62755448d9afb2e1ced0534c7cff7a05bb74e4"
+    },
+    "mem02/samba/setup/check.py": {
+      "commit": "8ac3583c8e495904ab08ddcf8d5b71842b1ebe3c",
+      "path": "tools/kirkwood-sim/qk01/mem02/samba/setup/check.py",
+      "sha256": "de8246623440ef46e1d1f352d9e23c685a10a64937cf761f2ebe7e943f1935e3"
+    },
+    "mem03/socket/setup_plan.py": {
+      "commit": "8ac3583c8e495904ab08ddcf8d5b71842b1ebe3c",
+      "path": "tools/kirkwood-sim/qk01/mem03/socket/setup_plan.py",
+      "sha256": "920bd42e64d9ec15b34213608c0738f6cbd2816db078386c94a43258d7c26e73"
+    },
+    "mem03/socket/utility.py": {
+      "commit": "8ac3583c8e495904ab08ddcf8d5b71842b1ebe3c",
+      "path": "tools/kirkwood-sim/qk01/mem03/socket/utility.py",
+      "sha256": "b3d8b7c7003e9167d9ad0a5a6887e52752538b48cd3c78100d91fb5ab979176a"
+    },
+    "plan": {
+      "commit": "8ac3583c8e495904ab08ddcf8d5b71842b1ebe3c",
+      "path": "wiki/docs/testing/evidence/eth06/socket-setup-v1/plan.json",
+      "sha256": "feea3474453903e8e9ecc2d99dadaf6d00703b87beab799a9cb8c78acd5214ba"
+    }
+  },
+  "topic": "eth06",
+  "version": "socket-cost-v1"
+}

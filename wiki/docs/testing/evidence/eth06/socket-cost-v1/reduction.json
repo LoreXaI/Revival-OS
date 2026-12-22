@@ -1,0 +1,104 @@
+{
+  "authorizes_load": false,
+  "fit_allowed": false,
+  "inclusive_stages": {
+    "accept4_first": {
+      "cpu_ns": 358540,
+      "n": 14,
+      "wall_ns": 7238235
+    },
+    "accept4_repeat": {
+      "cpu_ns": 27489795,
+      "n": 832,
+      "wall_ns": 172132085
+    },
+    "alg_set_key": {
+      "cpu_ns": 141245,
+      "n": 14,
+      "wall_ns": 173480
+    },
+    "bind": {
+      "cpu_ns": 141995,
+      "n": 14,
+      "wall_ns": 177070
+    },
+    "close_child_first": {
+      "cpu_ns": 504675,
+      "n": 14,
+      "wall_ns": 573515
+    },
+    "close_child_repeat": {
+      "cpu_ns": 18673185,
+      "n": 832,
+      "wall_ns": 22742185
+    },
+    "close_parent": {
+      "cpu_ns": 234125,
+      "n": 14,
+      "wall_ns": 274225
+    },
+    "empty": {
+      "cpu_ns": 2068475,
+      "n": 1792,
+      "wall_ns": 27436570
+    },
+    "finish": {
+      "cpu_ns": 312155,
+      "n": 7,
+      "wall_ns": 337255
+    },
+    "socket": {
+      "cpu_ns": 337575,
+      "n": 14,
+      "wall_ns": 376390
+    },
+    "start": {
+      "cpu_ns": 829015,
+      "n": 7,
+      "wall_ns": 849000
+    }
+  },
+  "metrics": {
+    "cpu_ns": {
+      "empty_loop_total": 6677995,
+      "full_median": 5758737.5,
+      "repeated_pair_total": 46162980,
+      "residue": 287275,
+      "setup_minus_net": [
+        7709045,
+        34815,
+        -1497120,
+        9850740,
+        5679330,
+        5838145,
+        287275
+      ]
+    },
+    "wall_ns": {
+      "empty_loop_total": 28821945,
+      "full_median": 1328837.5,
+      "repeated_pair_total": 194874270,
+      "residue": -13820410,
+      "setup_minus_net": [
+        1432290,
+        -9534125,
+        -5834575,
+        9051625,
+        316334900,
+        1225385,
+        -13820410
+      ]
+    }
+  },
+  "performance_gain": null,
+  "same_workspace_mod64": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "schema": "mem02-s1-setup-reduction-v1"
+}

@@ -632,8 +632,6 @@ In cinque prove locali il censimento è stato interrotto dopo ciascuna posizione
 
 Per il secondo avvio il client riceve un registro vuoto dedicato. Al ritorno, anche in caso di errore, il banco conserva le voci del client insieme ai controlli iniziali e segnala eventuali collisioni. La [regressione di ingresso](evidence/eth06/worker-five-v1/restart-tests.json) ha verificato entrambe le configurazioni e il mantenimento delle ricevute su errore, fermandosi prima del trasporto.
 
-**Primo avvio del confronto.** Il client si è fermato prima dell’invio del primo GET. La configurazione e la disponibilità del controllore avevano già scritto due voci nel registro che il client si aspettava vuoto. La [riproduzione locale](evidence/eth06/worker-five-v1/first-attempt.json) conferma il rifiuto con entrambe le voci e anche con ciascuna presa separatamente. Zero GET e zero coppie utilizzate.
-
 **Interruzione prima del carico e ripresa.** Al [secondo avvio](evidence/eth06/worker-five-v1/second-attempt.json) le prime due coppie hanno completato 20 GET. Alla posizione 03-1 sono trascorsi 616,105 ms tra l’avvio del canale SSH e la conferma del controllore, oltre il limite di 600 ms. Il client non era ancora stato avviato. Il controllore ha ricevuto zero messaggi di lavoro e nessun file è stato prodotto in quella posizione. Dopo ciascun arresto il banco ha rimosso i sei file temporanei del lettore di salute e ha confermato l’assenza della directory con una connessione indipendente.
 
 La [regola di ripresa](evidence/eth06/worker-five-v1/continuation.json) è stata introdotta dopo l’arresto e prima di confrontare i risultati. Il lotto interrotto rimane registrato come tale. Per conservare le coppie già chiuse si ricontrollano tutti i manifesti in ordine, il profilo e le ricevute, incluse le impronte dei 20 file trattenuti. Serve la prova che il carico della posizione successiva non sia iniziato. In caso di dubbio si sospende il confronto. Dopo il rientro verificato si assegna un nuovo identificativo alla posizione interrotta e si riparte con un controllo preliminare completo. Non si può ripetere una misura già iniziata con questa procedura.
@@ -682,6 +680,10 @@ I contatori TCP ai bordi coprono l’intero intervallo dei campioni del worker. 
 
 **Controlli e riproducibilità.** Verificati 779 file nei due inventari, 72 campioni di confine del worker, 420 READ e 60 file distinti con SHA-256 conforme. I lettori si sono chiusi entro 32,185 s dal primo avvio. In R3 l’apertura del canale ha richiesto fino a 781 ms. Il successivo intervallo ARM–READY è rimasto fra 0,465 e 0,670 ms. La rilettura è cominciata sempre dopo il rientro e ha richiesto in totale 1,687 s sul PC. Nessun incremento di I/O ai bordi, tentativi SMART o risvegli registrati. I due replay dello stesso riduttore producono byte identici.
 
+**Verifica della previsione del worker.** Nelle sei coppie il risparmio medio osservato supera di 27,601 ms/GET i 105,065 ms che il modello centrale assegnava al worker sulla base della misura TX. La differenza è di 56,601 ms sul primo GET e 20,351 ms sui quattro successivi. Il modello usava lo stesso valore per entrambi. Queste suddivisioni servono a leggere lo scarto complessivo. La previsione rimane congelata e la differenza non identifica il costo di una singola operazione.
+
+Il [confronto riproducibile](evidence/eth06/worker-transfer-v1/transfer.json) restituisce lo stesso risultato sulle 1.152 celle pubblicate e sulle 9.216 righe originarie. Le otto fasi di ciascuna cella condividono il termine TX. L’unità sperimentale resta la coppia di sessioni. [Istruzioni e sorgenti](evidence/eth06/worker-transfer-v1/manifest.json) · [Impronte](evidence/eth06/worker-transfer-v1/SHA256SUMS.txt)
+
 Il risultato qualifica l’efficienza locale. Conserviamo il verdetto APP-v2 e la candidata invariati. Restano separati la verifica di convivenza F3 con dashboard, il giudizio sulle regressioni di servizio e la scelta di integrazione. Nessun risultato è stato usato per ritarare il simulatore.
 
 [Contatori e tempi relativi](evidence/eth06/worker-five-v1/observations.json) · [Test appaiato](evidence/eth06/worker-five-v1/worker.json) · [Sistema e servizio](evidence/eth06/worker-five-v1/secondary.json) · [TCP](evidence/eth06/worker-five-v1/tcp.json) · [Custodia](evidence/eth06/worker-five-v1/custody.json) · [Controllore](evidence/eth06/worker-five-v1/control.json) · [Istruzioni di replay](evidence/eth06/worker-five-v1/manifest.json)
@@ -695,6 +697,23 @@ La [prova di recupero in QEMU ARM926](evidence/eth06/resume-v2/web-rescue.json) 
 [Stato dei 38 obiettivi](evidence/eth06/resume-v2/coverage.json) · [Manifesto dei controlli](evidence/eth06/resume-v2/manifest.json) · [Impronte](evidence/eth06/resume-v2/SHA256SUMS.txt)
 
 [Manifesto della ripresa](evidence/eth06/resume-v1/manifest.json) · [Impronte](evidence/eth06/resume-v1/SHA256SUMS.txt)
+
+### Selezione per il consolidamento SYS-01 ed ETH-06
+
+La [verifica delle protezioni](evidence/eth06/joint-review-v1/thermal.json) rilegge gli stessi dodici avvii ARM926 e confronta le decisioni in 60 condizioni sintetiche per versione. Sulle 673 consultazioni il quadro ha al massimo 66 s, gli attributi dei dischi attivi al massimo 229 s. I dischi in standby possono avere l’istante SMART assente. I 4,673 s massimi del processo PIC simulato e i 6,739 s fra azioni, bordi inclusi, misurano intervalli diversi.
+
+| Modifica | Task evitati sui cicli comuni di tre finestre da 300 s | Calo osservato su finestre intere | Consegne salute su tentativi |
+|---|---:|---:|---:|
+| Riferimento | — | — | 27 su 30 |
+| Soli sensori rispetto al riferimento | 1.485 | 1.119 | 25 su 33 |
+| Solo web rispetto al riferimento | 1.956 | 1.713 | 27 su 31 |
+| Sensori aggiunti alla variante web | 1.470 | 1.903 | 24 su 33 |
+
+Per ogni fase si confronta il numero comune di cicli completi per tipo. Contese, troncamenti e cicli aggiuntivi modificano il totale grezzo. La selezione conserva il supervisore con recupero storage e la politica termica della candidata. Il delta web isolato resta in valutazione per la configurazione combinata. Il risparmio di task dei sensori lascia aperte la verifica del PIC reale, dell’attuazione e della concorrenza con cron. La variante termica e le scorciatoie sullo standby restano archiviate.
+
+**Dashboard in F3.** La [coppia di file CGI](evidence/eth06/joint-review-v1/cgi.json) cambia insieme. Il [verbale ARM926](https://github.com/LoreXaI/Revival-OS/blob/f4f1d65c42e7f3d81e6fda787e8acd41bd773411/wiki/docs/testing/sys-01.md) copre già 52 richieste HTTPS, di cui 12 risposte di telemetria valide, 20 operazioni di sessione e 20 errori attesi, con ritorno all’originale. Il riesame riusa quel campione una volta. Il confronto fisico richiede Samba, profilo storage, servizio web e TLS invariati, con ordine originale, C, C, originale. Si tengono separati il primo GET e i quattro successivi, la cadenza sintetica a 15 s e lo stress storico a 1 Hz.
+
+[Fonti del riesame](evidence/eth06/joint-review-v1/manifest.json) · [Impronte](evidence/eth06/joint-review-v1/SHA256SUMS.txt)
 
 ### Previsioni combinate SYS-01 ed ETH-06
 
@@ -748,11 +767,44 @@ Nelle [dodici finestre APP-v2](evidence/eth06/worker-aa-v1/reduced.json) il rapp
 
 Conservando anche i due genitori per una sessione seriale e a contesto invariato si eviterebbero al massimo altre 48 chiamate su un GET o 272 su cinque GET, contro le 8.320 già evitate dal riuso per messaggio su cinque GET. La decisione dipende dal costo di creazione e configurazione dei genitori. Mantenerli aperti tra richieste richiederebbe regole aggiuntive per chiavi, revoca, concorrenza, fork, errori e riconnessioni. La variante per messaggio chiude ciascun figlio alla fine della sua fase e non conserva descrittori tra READ.
 
-**Controllo MEM-02 previsto.** La [sonda SETUP](https://github.com/LoreXaI/Revival-OS/tree/468b7ffe1eb4293f63eb8fb85def0acc0e342373/tools/kirkwood-sim/qk01/mem02/samba/setup) misura CPU del thread e tempo monotono. Le chiamate `socket`, `bind` e `ALG_SET_KEY` sono già incluse in `start()`. Le chiusure dei genitori sono incluse in `finish()`. Le prime `accept4` e chiusure dei figli restano separate dalle successive. Il controllo a vuoto viene conservato senza detrazioni automatiche.
+**Misura del costo dei socket in MEM-02.** La [sonda SETUP](https://github.com/LoreXaI/Revival-OS/tree/468b7ffe1eb4293f63eb8fb85def0acc0e342373/tools/kirkwood-sim/qk01/mem02/samba/setup) misura CPU del thread e tempo monotono. Le chiamate `socket`, `bind` e `ALG_SET_KEY` sono già incluse in `start()`. Le chiusure dei genitori sono incluse in `finish()`. Le prime `accept4` e chiusure dei figli restano separate dalle successive. Il controllo a vuoto viene conservato senza detrazioni automatiche.
 
-B riserva il primo intervallo fisico disponibile fuori dalle coppie Samba. Il [piano](evidence/eth06/socket-setup-v1/plan.json) prevede due controlli di forma e sette coppie NET/SETUP sul TX stock, con ordine alternato e offset 56. Confrontare la perturbazione sui sei messaggi pieni e tenere distinto il residuo. I tempi delle chiamate ripetute descrivono il lavoro interessato. Il risparmio netto si verifica solo nel confronto a sonde spente. Due build ARM identiche, il caricamento ARM926 e 24 verifiche host con offset 8 attestano la preparazione offline.
+La prova è autonoma e usa messaggi sintetici. Il [piano](evidence/eth06/socket-setup-v1/plan.json) prevede due controlli di forma e sette coppie NET/SETUP sul TX stock, con ordine alternato e offset 56. I sei messaggi pieni e il residuo da 1 MiB restano separati. I tempi delle chiamate ripetute descrivono il lavoro interessato. Il risparmio netto si verifica solo nel confronto a sonde spente. Due build ARM identiche, il caricamento ARM926 e 24 verifiche host con offset 8 attestano la preparazione offline.
 
 [Conteggi e scenari](evidence/eth06/socket-setup-v1/utility.json) · [Controlli offline](evidence/eth06/socket-setup-v1/offline.json) · [Fonti e riproduzione](evidence/eth06/socket-setup-v1/manifest.json) · [Impronte](evidence/eth06/socket-setup-v1/SHA256SUMS.txt)
+
+**Primo tentativo escluso.** A 21,001 s dall’avvio del primo lettore, la scadenza del banco ha interrotto l’esecuzione. Erano conclusi i due controlli, tre coppie NET/SETUP e il quarto SETUP. Il quarto NET aveva solo il marcatore di inizio. Le [nove righe diagnostiche](evidence/eth06/socket-cutoff-v1/diagnostic.json) conservano tempi relativi e contatori. Entrambi i lettori sono stati raccolti dopo l’annullamento. Mancano i campioni finali ordinari. Il riduttore respinge l’insieme incompleto e nessuna riga confluisce nella ripetizione. I 60 GET del confronto stock/direct restano indipendenti.
+
+[Controllo dell’esclusione](evidence/eth06/socket-cutoff-v1/manifest.json) · [Impronte](evidence/eth06/socket-cutoff-v1/SHA256SUMS.txt)
+
+#### Costo dei socket su H3
+
+**Il lavoro ripetuto interessa soprattutto i socket figli.** Dopo il rilascio verificato dei temporanei, la ripetizione ha completato [tutti i 16 passaggi](evidence/eth06/socket-cost-v1/observations.json) con due sonde autonome, senza trasferire file SMB o inviare richieste alla dashboard. La [chiusura dei lettori](evidence/eth06/socket-cost-v1/custody.json) ha richiesto 40,245 s dal primo avvio. Undici campioni di salute, entrambi i campioni finali, nessuna variazione dei contatori di I/O ai bordi e nessun risveglio registrato.
+
+La [riduzione](evidence/eth06/socket-cost-v1/reduction.json) somma sei trasmissioni da 8 MiB e una da 1 MiB su Marvell. I due controlli di forma sono esclusi. Le durate includono gli effetti della misura e della pianificazione dei processi.
+
+| Operazione | Numero | CPU del thread, ms | Tempo trascorso, ms |
+|---|---:|---:|---:|
+| `start()` inclusivo | 7 | 0,829 | 0,849 |
+| ↳ `socket` genitore | 14 | 0,338 | 0,376 |
+| ↳ `bind` | 14 | 0,142 | 0,177 |
+| ↳ `ALG_SET_KEY` | 14 | 0,141 | 0,173 |
+| Prime `accept4` | 14 | 0,358 | 7,238 |
+| Prime chiusure dei figli | 14 | 0,505 | 0,574 |
+| `accept4` successive | 832 | 27,490 | 172,132 |
+| Chiusure successive dei figli | 832 | 18,673 | 22,742 |
+| `finish()` inclusivo | 7 | 0,312 | 0,337 |
+| ↳ Chiusure dei genitori | 14 | 0,234 | 0,274 |
+
+I [costi per ambito](evidence/eth06/socket-cost-v1/costs.json) indicano **46,163 ms di CPU lorda** sulle 832 coppie ripetute, in media 55,48 µs per coppia. Le quattro operazioni sui genitori sommano 0,855 ms, di cui 0,747 dopo la prima READ. Qui il confronto utile è il riuso dei figli per messaggio. Conservare i genitori fra messaggi introdurrebbe stato durevole per una quota osservata molto più piccola.
+
+Le sette coppie NET e SETUP hanno lo stesso allineamento modulo 64. Sui messaggi pieni la differenza mediana SETUP meno NET vale +5,759 ms CPU e +1,329 ms trascorsi. Sul residuo vale +0,287 e −13,820 ms. In un caso la differenza di tempo trascorso raggiunge +316,335 ms. Il ciclo a vuoto include anche il lavoro esterno ai singoli intervalli. Sottrarre automaticamente questa differenza o il ciclo a vuoto dalle durate delle chiamate darebbe una stima ingiustificata del risparmio netto.
+
+**Scelta prima dei dati Samba.** Il [piano bilanciato](evidence/eth06/socket-cost-v1/comparison-design.json) misura quanto aggiunge il riuso per messaggio a direct. Il sorteggio uniforme fra 20 ordini ha dato AB, BA, AB, AB, BA, BA. A è direct, B è direct con riuso. Ogni sessione comprende cinque GET. La CPU del worker è la misura primaria, con il primo GET e i quattro successivi riportati anche separatamente. Il confronto autonomo NET/SETUP non partecipa al test.
+
+Con gli scarti stock delle sei coppie APP-v2, segni equiprobabili ed effetto additivo ipotetico di 40 ms per GET, il test unilaterale al 5% rileva il contrasto nel 98,4% dei casi con rumore indipendente fra GET, nel 57,4% con rumore comune al blocco. A 10 ms le quote scendono al 25,8% e al 10,8%. Il calcolo enumera la distribuzione dei minimi nei due ordini e conta i pareggi contro il rifiuto. Sono scenari di sensibilità, senza ulteriore arrotondamento ai tick. La quota effettiva di CPU recuperabile resta da misurare.
+
+[Fonti e riproduzione](evidence/eth06/socket-cost-v1/manifest.json) · [Impronte](evidence/eth06/socket-cost-v1/SHA256SUMS.txt)
 
 ### Riconciliazione fra MEM-02 e il GET Samba
 
