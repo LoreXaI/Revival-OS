@@ -1,0 +1,61 @@
+{
+  "arm": {
+    "arm926_user": true,
+    "authorizes_load": false,
+    "checks": {
+      "begin": "arm_protocol",
+      "double": "arm_protocol",
+      "expected": "accepted",
+      "expired": "arm_timeout",
+      "held_open": "arm_timeout",
+      "missing_lf": "arm_eof",
+      "no_input": "arm_eof",
+      "nul": "arm_protocol",
+      "wrong": "arm_protocol"
+    },
+    "physical": false,
+    "source": "a1f09b325457b9151b4f1a96026d351410ac5df2bbb3b9ed11eb38281ee42c90"
+  },
+  "limits": {
+    "arm926_user": true,
+    "authorizes_load": false,
+    "checks": {
+      "eof_in_time": "complete",
+      "eof_late": "session_timeout",
+      "false_progress": "invalid",
+      "get": "get_timeout",
+      "guest": "complete",
+      "idle": "idle_timeout",
+      "missing_ack": "confirmation_missing",
+      "no_end": "unclosed",
+      "session": "session_timeout",
+      "skip_reads": "invalid"
+    },
+    "clock": "injected host offsets and synthetic boundary cases, pure apply and expired, no service",
+    "physical": false,
+    "source": "a1f09b325457b9151b4f1a96026d351410ac5df2bbb3b9ed11eb38281ee42c90"
+  },
+  "timing": {
+    "after_arm": {
+      "accepted": false,
+      "bootstrap_ns": 637227,
+      "bracket_ns": 616192342,
+      "frames": 0,
+      "result": "channel_eof"
+    },
+    "authorizes_load": false,
+    "backend": "f92eab47b4d5f37b8e6ab85872dc2e6005422400c49527070a51a42c82492daf",
+    "before_hello": {
+      "accepted": true,
+      "bootstrap_ns": 616814299,
+      "bracket_ns": 22321,
+      "frames": 46,
+      "result": "complete"
+    },
+    "cap_ns": 600000000,
+    "control": "6a6fb263e35027e4c7c9b4b01cb288224b99839b06e8f0084343be1172eeda5d",
+    "injected_delay_ns": 616104669,
+    "offline": true,
+    "physical": false
+  }
+}

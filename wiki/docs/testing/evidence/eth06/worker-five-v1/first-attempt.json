@@ -1,0 +1,35 @@
+{
+  "admitted_sessions": 0,
+  "arm_files": 40,
+  "arm_manifest": "5c522391a031132be1c5097e1d521a885fec320852dcec4e684ea46b56ecd54a",
+  "attempted_sessions": 1,
+  "cleanup": {
+    "remaining": [
+      "health"
+    ],
+    "verified": false
+  },
+  "client_source": "dc445c230c48c3dcac8f21b0f5116f5a1feb8e7b70cbfff142bfadd51cb53252",
+  "files": 44,
+  "fit": false,
+  "frames": 0,
+  "gets": 0,
+  "listener_cleanup": true,
+  "manifest": "b6682be6aaa922b0f3bd06b25702358776f6f0ec2ee6ba116bfebfdb722e44c3",
+  "phase": "window",
+  "recovery": {
+    "absence_verified": true,
+    "files": 2,
+    "manifest_sha256": "3aca131c4558ba729c7902a42c36d2701cc129399d15e39d09e42429bc1574cf",
+    "receipt_sha256": "fb8c6e8eb952fd9236fa5d835dbced761c2f5942e81b83dacbfb1191f63b75d4",
+    "scope": "health-only",
+    "separate_from_admission": true
+  },
+  "reproduction": [
+    "worker runtime admission",
+    "worker runtime admission",
+    "worker runtime admission",
+    "blocked_at_transport"
+  ],
+  "score": false
+}

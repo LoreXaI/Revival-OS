@@ -1,0 +1,55 @@
+{
+  "arm": "stock",
+  "complete_posts": true,
+  "digest_required": true,
+  "fit_allowed": false,
+  "guard_cadence_s": {
+    "health": 4,
+    "irq": 1
+  },
+  "guard_pc_s": 88,
+  "guard_silence_s": {
+    "health": 9,
+    "irq": 3
+  },
+  "independent_return": true,
+  "listener_lease_s": 172,
+  "manifest_sha256": "4c46a6ff18fe0dd49d8b3b4ae33c326ef8910cfee52926e4f6ea03dce813a8a5",
+  "observer_cpu_ns": 3228230,
+  "physical": true,
+  "pilot_evidence": {
+    "data_reads": 35,
+    "distinct_payloads": 5,
+    "first_read_after_release_ns": 526365,
+    "frames": 46,
+    "gets": 5,
+    "guard_complete_ns": 32182020247,
+    "inventory": 51,
+    "latest_start_margin_ns": 9409003188,
+    "max_worker_bracket_ns": 682607,
+    "performance_eligible": false,
+    "pilot_only": true,
+    "readback_elapsed_ns": 145721398,
+    "reader_terminal_ns": 32182018467,
+    "retained": 5,
+    "sample_counts": {
+      "health": 9,
+      "irq": 32
+    },
+    "work_end_ns": 30773552082,
+    "worker_boundaries": 6
+  },
+  "profile": "e08-standby-worker-5",
+  "reader_lease_s": 120,
+  "recorded_wakes": 0,
+  "score": false,
+  "service_unchanged": true,
+  "storage_io_at_edges": 0,
+  "watchdog_s": {
+    "idle": 8,
+    "per_get": 15,
+    "session": 65
+  },
+  "work_pc_s": 58,
+  "worker_skew_limit_ns": 600000000
+}

@@ -1,0 +1,69 @@
+{
+  "authorizes_load": false,
+  "comparison_condition": "Require the original measured profile and a pre-dispatch only change on resumption.",
+  "decision": "all six original paired differences exactly once or no primary result",
+  "extension_sha256": "52465c645a59b5f767269e132678c50d587bd859d3e3bde95b0029ad291a6ae4",
+  "fit_allowed": false,
+  "interrupted_arm_sha256": "36babd4c79102f7261f208754940b208a0d6c19e4b2b7467c0ce6705c42a0990",
+  "interrupted_manifest_sha256": "980c2bd15a722882aa27b3c5278d6557c675f55b4072b86d6a7c188ad546e7ff",
+  "original_design_sha256": "2cea046093e59b0f15b6d7bd9383dc7f7468359996d06b4bdf2aa32dc274962f",
+  "original_gate_sha256": "ed1ec712a2ebcf061dd423e338efbee9a376202764caef09e10fcf10e3a8a2ca",
+  "partial_score": false,
+  "payload_policy_sha256": "76f5ebf522cf12d880094aad3ca743e6f4e13503580168cbdc5729a5df6f84a2",
+  "pre_load_recovery": [
+    "Record stop and preserve original IDs. Both gates stop at first fault.",
+    "Demonstrate no transfer from control, runner state and retained inventory. Require independent verified cleanup before resuming.",
+    "Freeze distinct replacement IDs and source pins. Resume at same unstarted position under identical workload and thresholds with fresh F0. Preserve all prior complete pairs without outcome selection.",
+    "If a pause splits a pair, require like-for-like work and instrumentation within that pair or withhold the comparison. Never replace a started workload under this rule.",
+    "Each run has one attempt per ID. Authorize a separate bounded continuation only after proof and targeted regression. No speculative retry."
+  ],
+  "prefix_pairs": [
+    1,
+    2
+  ],
+  "recovery": {
+    "absence_verified": true,
+    "files": 2,
+    "manifest_sha256": "3174522bdc2fd376a0164a53e852d76bb516555db05ac636b68870600efc1935",
+    "receipt_sha256": "5cd01b37351584a93c610111bff2074f199cd49b2cf3a4dd1c084e5dc1df928e",
+    "scope": "health-only",
+    "separate_from_admission": true
+  },
+  "remaining_pairs": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "scheduled_orders": [
+    "AB",
+    "AB",
+    "BA",
+    "BA",
+    "AB",
+    "BA"
+  ],
+  "schema": "sys01-worker-preload-resumption-v1",
+  "sealed_prefix": [
+    "b3e1d783e0ec22077b69bd29b6e27c4876d1754a55165e35f1afdbd36bb4fb46",
+    "341776b5b41b21f78ca033da5cb66bf4b5d47482461b6190228714c988a92a3a",
+    "6e5495234a89766ba9c465f5af0b6a34ad7d00d50a5c86458c09716fce248ebd",
+    "b4850d0c81ffd724c4fe0bd3a1d65751e4474ab1014a552825b2bb4fd910a4f0"
+  ],
+  "sensitivity": "report by instrumentation epoch only after full closure; order unbalanced within epochs; no pooling partial attempts or new p-value",
+  "stop": {
+    "before_dispatch": true,
+    "completed": 4,
+    "failed_manifest": "36babd4c79102f7261f208754940b208a0d6c19e4b2b7467c0ce6705c42a0990",
+    "frames": 0,
+    "gets": 0,
+    "independent_return": true,
+    "payloads": 0,
+    "position": [
+      3,
+      1
+    ],
+    "profile_preserved": true,
+    "recovery_manifest": "3174522bdc2fd376a0164a53e852d76bb516555db05ac636b68870600efc1935"
+  }
+}
