@@ -1134,6 +1134,52 @@ L'[inventario S1](evidence/eth06/operational-v1/s1.json) mantiene distinte le qu
 
 [Manifesto e comandi di replay](evidence/eth06/operational-v1/manifest.json) · [Impronte](evidence/eth06/operational-v1/SHA256SUMS.txt)
 
+### CPU a riposo e servizi periodici sulla variante b9
+
+**La verifica automatica dei servizi web è il primo costo nel guest.** In standby il gestore web controlla hostname, LAN, figlio e parametri TLS. Il controllo TLS confronta stato e certificato. Seguono due secondi di attesa. I 109 cicli completi durano in mediana 2,57 s e generano 36 task ciascuno, anche senza browser. Il conteggio per famiglia include le frazioni di ciclo ai bordi. Questi controlli locali non richiedono handshake HTTPS.
+
+| Famiglia nel guest in standby | Task creati in 300 s | Secondi di CPU attribuiti nel guest | Quota del tempo attribuito |
+|---|---:|---:|---:|
+| Verifiche web e TLS | 3.980 | 60,86 | 49,21% |
+| Supervisione e discovery | 1.242 | 19,36 | 15,65% |
+| Termica e PIC | 1.280 | 16,94 | 13,69% |
+| Storage e cron salute | 905 | 11,42 | 9,24% |
+| Eventi, manutenzione, media e cron residuo | 681 | 9,64 | 7,80% |
+| LCD | 56 | 4,46 | 3,61% |
+| Servizi rimanenti e non classificati | 0 | 1,00 | 0,81% |
+
+La supervisione aggiorna la discovery 18 volte. L'aggiornamento ricontrolla interfaccia e servizi e può lasciare intatti gli annunci. Sono presenti 59 cicli PIC. La base di confronto è la variante termica con politica web ordinaria, come nella p1 sperimentale `b9f89c0c`. I tre avvii storici ARM926 usano 36 °C, strumentazione e risposte PIC e SMART simulate. La classificazione per albero di processi usa il tempo contabilizzato alle uscite dalla CPU. **Non si possono applicare queste quote alla CPU fisica**, né stimare un risparmio spegnendo un servizio.
+
+#### Stima condizionata prima della misura
+
+Le due finestre storiche H3 di 11 s ancorano separatamente i profili. Sul singolo core si sottrae dal tempo occupato il costo ipotetico delle creazioni storiche, poi si sommano le creazioni di ciascun secondo ARM926 allo stesso costo. Il residuo di ciascun profilo rimane uniforme. Il caso centrale usa 1 ms per task e gli altri due casi usano 0 e 3 ms. Il parametro rappresenta una sensibilità al lavoro associato, non una durata misurata della fork.
+
+| Profilo simulato | Task in 300 s | CPU centrale | Sensibilità | CPU centrale con riferimento comune standby |
+|---|---:|---:|---:|---:|
+| Standby | 8.144 | 17,93% | 16,71–18,55% | 17,93% |
+| Rotazione, cron vicino al controllo termico | 8.333 | 23,39% | 21,07–24,55% | 18,00% |
+| Rotazione, cron sfasato | 8.610 | 23,48% | 21,35–24,55% | 18,09% |
+
+Con riferimento comune le diverse quantità di lavoro periodico spiegano solo 0,06–0,16 punti nel modello centrale. Lo scarto fra i due riferimenti reali include le fasi dei servizi. Le colonne di sensibilità non hanno copertura probabilistica. Il confronto previsto sulla p1 b9 usa i tick occupati esclusi idle e iowait sui primi otto contatori di CPU e le creazioni al secondo. Nessuna modifica alle previsioni congiunte sotto carico.
+
+[Ingressi e tracce aggregate](evidence/eth06/idle-census-v1/inputs.json) · [Simulazione](evidence/eth06/idle-census-v1/simulation.json) · [Fonti e riproduzione](evidence/eth06/idle-census-v1/manifest.json) · [Impronte](evidence/eth06/idle-census-v1/SHA256SUMS.txt)
+
+#### Confronto indipendente con il NAS
+
+B ha raccolto una finestra di 299,98–300,02 s dopo il congelamento della simulazione `aa7d927e`. La p1 b9 ha usato **21,09% di CPU**, 3,16 punti più della stima centrale e oltre tutti e tre gli scenari standby. Sono nati 10.484 task (34,95/s), 2.340 più del guest. Attribuendo ai soli task extra il costo centrale ipotetico di 1 ms si spiegano aritmeticamente 0,78 punti su 3,16. La parte restante non è identificabile con due letture. Nessuna ricalibrazione.
+
+| Contatore fisico | Tick su 29.999 | Quota del tempo totale |
+|---|---:|---:|
+| Sistema | 4.492 | 14,97% |
+| Utente | 1.781 | 5,94% |
+| Softirq | 55 | 0,18% |
+| Attesa I/O | 3 | 0,01% |
+| Inattivo | 23.668 | 78,90% |
+
+La shell di misura ha usato un tick di sistema, incluso nel totale. Il mount NFS preesistente è rimasto attivo. Nessuna variazione nei contatori nfsd/RPC e nelle 22 voci del mount sul PC. Ai due bordi entrambi i dischi erano in standby, con otto controlli energetici naturali ciascuno, nessun risveglio, nessuna acquisizione SMART e nessun I/O su MD, partizioni o dischi. La singola finestra descrive la quiete con mount presente. Mancano dati fisici per famiglia di processo e una finestra di pari durata con dischi in rotazione.
+
+[Contatori ed errori](evidence/eth06/idle-h3-v1/measurement.json) · [Metodo](evidence/eth06/idle-h3-v1/manifest.json) · [Impronte](evidence/eth06/idle-h3-v1/SHA256SUMS.txt)
+
 ### Quiete dei servizi r5 in QEMU
 
 **Il controllo termico crea processi anche a ventola stabile.** A parità di comando PIC abbiamo osservato sia 15 sia 31 creazioni per ciclo. La differenza segue il riesame della cache dischi. La maggiore differenza fra gli scenari completi riguarda invece il ciclo di controllo dei due server della dashboard. Sul NAS conosciamo gli estremi della quiete, ma mancano il genitore di ciascun task e la modalità del lanciatore web.

@@ -1,0 +1,27 @@
+{
+  "attachments": {
+    "measurement.json": "78d549728a21a9c0c84030a6e1e5e481652bff13cb8bd37faa69c2ace6e75073"
+  },
+  "conditions": "Una sessione SSH passiva, mount NFS preesistente, due letture distanti 300 s, nessuna richiesta di misura nel mezzo. Standby naturale ai bordi.",
+  "limits": "Nessuna attribuzione ai servizi sul NAS o esclusione continua di ogni transitorio. Una finestra con mount presente. Mancano rotazione e repliche su b9.",
+  "reproduce": [
+    "sha256sum -c SHA256SUMS.txt",
+    "Verificare forecast contro simulation.json di idle-census-v1. Sommare gli indici 0,1,2,5,6 di ticks e dividere per la somma di tutti gli otto. Moltiplicare per 100 e sottrarre profiles.standby.scenario_ms.1.mean_pct. Confrontare task_creations con profiles.standby.tasks. La verifica dei contatori originari richiede l’archivio privato."
+  ],
+  "sources": {
+    "archive": {
+      "files": 5,
+      "sha256": "4300af7a09842fccb7f513d51fa51f1a46c1502534bf5b61ba582358b38c1bdc"
+    },
+    "forecast": {
+      "commit": "e459f8c596bd2454b28f20fe727d0ae8ead7b2aa",
+      "path": "wiki/docs/testing/evidence/eth06/idle-census-v1/simulation.json",
+      "sha256": "aa7d927e67b4a018953e860aa5bb411a755b28e39f6c71c2f054a0acf41d85c8"
+    },
+    "sampler_sha256": "de32f23a2fdf978ebd353e71d8b53929f4199baea0738bc9fb53816f6aa27065"
+  },
+  "topic": "eth06",
+  "transformation": "Delta ultimo meno primo. Controllo contatori di tutti i livelli storage osservati, nfsd/rpc e operazioni PC. Solo delta anonimi e sintesi. La previsione era congelata prima della misura.",
+  "units": "Tick da 10 ms in ordine user nice system idle iowait irq softirq steal. processes conta le creazioni. Intervallo delimitato da uptime in ns con una tolleranza di un tick per lato.",
+  "version": "idle-h3-v1"
+}

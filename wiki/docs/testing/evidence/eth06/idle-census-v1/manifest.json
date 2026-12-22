@@ -1,0 +1,79 @@
+{
+  "attachments": {
+    "inputs.json": "35068d114bc5b1e353ecd18d5c5505cc12a201202dbd75a70ce3fcc128dfc734",
+    "simulation.json": "aa7d927e67b4a018953e860aa5bb411a755b28e39f6c71c2f054a0acf41d85c8"
+  },
+  "conditions": "Tre profili da 300 s ARM926, un avvio ciascuno, 36 °C, PIC e SMART simulati. H3 e08 su due finestre da 11 s.",
+  "limits": "Gli alberi condividono lavoro. Quote guest, fasi e tempi storici non identificano il costo dei processi fisici. Nessuna calibrazione. Archivio privato necessario per ricostruire gli ingressi.",
+  "reproduce": [
+    "sha256sum -c SHA256SUMS.txt",
+    "Da tools/kirkwood-sim/qk01 usare E=../../../wiki/docs/testing/evidence/eth06/idle-census-v1",
+    "python3 -B -m eth06.observer.idle.census \"$E/inputs.json\" | cmp - \"$E/simulation.json\"",
+    "python3 -B -m unittest eth06.observer.idle.test_census test_eth06_idle"
+  ],
+  "sources": {
+    "guest": {
+      "commit": "f4f1d65c42e7f3d81e6fda787e8acd41bd773411",
+      "path": "wiki/docs/testing/evidence/sys-01/operational-v1/integrated.json",
+      "sha256": "ccc40aa8a182cc2712708efd68a479333b178b5bfce26ffbc712348078cabf87"
+    },
+    "services": [
+      {
+        "commit": "ab2001cca92182ee5bfafc0fa1681532178173c1",
+        "path": "buildroot/package/revival-lan-observer/web-access-policy.sh",
+        "sha256": "1ecde8e9dfbdc6c0ce0f4e23953be857b441bcf644212c17fca77bc38b8c7d1c"
+      },
+      {
+        "commit": "ab2001cca92182ee5bfafc0fa1681532178173c1",
+        "path": "buildroot/thermal-autonomy/stable/fan-sensors.sh",
+        "sha256": "207d210e38861faf69e24cfdee81b5180edba8486b14637a6bb00e07a4c89ebc"
+      },
+      {
+        "commit": "ab2001cca92182ee5bfafc0fa1681532178173c1",
+        "path": "buildroot/package/revival-lan-observer/revival-observer-auto",
+        "sha256": "66e86d6eeb3a2b51e29802ddfa97280e7bcfc0d4e66eaeaa3e2ee10d6f7f2ec3"
+      },
+      {
+        "commit": "ab2001cca92182ee5bfafc0fa1681532178173c1",
+        "path": "buildroot/package/revival-lan-observer/revival-web-tls",
+        "sha256": "388fbccfbdf9c4bc5da4846cdb726dd1398cf890abe8aa32346dfc601c42c95c"
+      },
+      {
+        "commit": "ab2001cca92182ee5bfafc0fa1681532178173c1",
+        "path": "buildroot/full-system/revival-supervise",
+        "sha256": "ed83fb7a6919da8d3755edece80768fb2e0ae3f665200ddbd7523ae3483d1a7a"
+      },
+      {
+        "commit": "ab2001cca92182ee5bfafc0fa1681532178173c1",
+        "path": "buildroot/full-system/discovery/revival-discovery",
+        "sha256": "d02431794fe95eea921cb266361c5c9c730a41c4c1418b513815737dbeb43afb"
+      }
+    ],
+    "sim": [
+      {
+        "commit": "e459f8c596bd2454b28f20fe727d0ae8ead7b2aa",
+        "path": "tools/kirkwood-sim/qk01/eth06/observer/idle/census.py",
+        "sha256": "75e0d2e2184191e334c1c17af90d2bfdb77e949ba8e68f24a97a8ae9da00df87"
+      },
+      {
+        "commit": "e459f8c596bd2454b28f20fe727d0ae8ead7b2aa",
+        "path": "tools/kirkwood-sim/qk01/eth06/observer/idle/reduce.py",
+        "sha256": "dd3d37ee4d8a2e0931e5ebdfceea6c36183a57f0e104b5db9997b05635fe60ea"
+      },
+      {
+        "commit": "e459f8c596bd2454b28f20fe727d0ae8ead7b2aa",
+        "path": "tools/kirkwood-sim/core/clock.py",
+        "sha256": "de1c6f4d50b6c38198ce1e29e79317b140812c96585ede9dc92a09f60c2f2a60"
+      },
+      {
+        "commit": "e459f8c596bd2454b28f20fe727d0ae8ead7b2aa",
+        "path": "wiki/docs/testing/evidence/eth06/resume-v2/idle-review.json",
+        "sha256": "5124d1e3008f6d7a087f01ea777a6582eb8bc0de5aa8bb5872dd878dc2346b6d"
+      }
+    ]
+  },
+  "topic": "eth06",
+  "transformation": "Somma per albero di servizio e calendario su un core. Caso centrale 1 ms per task, sensibilità 0 e 3. Prima si sottrae il contributo ipotetico dai tick storici per evitare doppio conteggio.",
+  "units": "rows contiene processi, thread, exec, risvegli, uscite dalla CPU, runtime guest in ns. bins somma le creazioni per secondo. Tempi fisici storici in tick da 10 ms.",
+  "version": "idle-census-v1"
+}
