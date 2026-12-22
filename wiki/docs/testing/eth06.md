@@ -847,6 +847,33 @@ Il throughput cresce in cinque coppie su sei, ma la differenza media B meno A ca
 
 [Fonti e riproduzione](evidence/eth06/socket-five-v1/manifest.json) · [Impronte](evidence/eth06/socket-five-v1/SHA256SUMS.txt)
 
+### F3 · convivenza fra Samba e telemetria
+
+**La CGI in C riduce la latenza HTTPS in tutti e quattro i confronti appaiati.** La [mediana delle quattro richieste per variante](evidence/eth06/web-f3-v1/comparison.json) scende da 574,27 a 395,53 ms (−31,1%). Con due sole coppie e risultati discordanti sul throughput, il beneficio complessivo per il NAS resta aperto.
+
+Su H3 e08 con dischi in standby, ciascuna delle [quattro sessioni](evidence/eth06/web-f3-v1/observations.json) trasferisce cinque file sintetici da 49 MiB in RAM. Samba S1 cifrata stock e configurazione HTTPS restano identiche. A usa la CGI shell e B il prototipo C. L’ordine è A–B, poi B–A. Il client effettua due richieste autenticate a `/api/telemetry` a 0,15 e 15,15 s nominali dal primo GET. Le otto richieste ricadono nei GET 1 e 4. Il client apre una nuova connessione TLS per richiesta. La cadenza riproduce quella ordinaria della dashboard, mentre il riuso delle connessioni nel browser e lo stress a 1 Hz restano profili distinti.
+
+| Metrica | A, originale | B, C | B meno A, coppia 1 | B meno A, coppia 2 |
+|---|---:|---:|---:|---:|
+| Latenza media HTTPS (ms) | 586,43 | 382,82 | −238,59 | −168,63 |
+| CPU worker per GET (ms) | 1.948 | 1.933 | −28 | −2 |
+| Throughput del blocco (MiB/s) | 11,054 | 10,734 | −1,137 | +0,497 |
+| Primo GET (ms) | 4.346 | 4.146 | −29 | −371 |
+| Media GET 2–5 (ms) | 4.456 | 4.673 | +595 | −160 |
+| Massimo intervallo di consegna nei GET 2–5 (ms) | 1.802 | 2.158 | +600 | +111 |
+| CPU globale occupata (ms) | 20.020 | 20.745 | +3.810 | −2.360 |
+| Task creati sul NAS | 1.179,5 | 1.284 | +536 | −327 |
+| Variazione memoria disponibile (KiB) | −1.356 | +266 | +2.256 | +988 |
+| RSS worker al bordo finale (KiB) | 13.302 | 13.032 | −104 | −436 |
+
+Le colonne A e B sono medie delle due sessioni. Le finestre globali durano circa 2,30 s in più e 1,26 s in meno con B nelle rispettive coppie. Task e CPU includono tutto il sistema. Le letture di memoria ai bordi non misurano il picco. I massimi di B cadono entrambi fra l’avvio del quinto GET e la prima consegna ordinata, dopo la seconda risposta HTTPS. I dati non ne determinano la causa. Il NAS registra 26 ritrasmissioni nel primo B e zero nelle altre tre sessioni. Nessun RTO ai due estremi.
+
+La [verifica delle quattro sessioni](evidence/eth06/web-f3-v1/custody.json) copre i 20 digest riletti dopo il rientro, il controllo dei dischi e il ripristino indipendente del servizio originale. Due avvii precedenti si sono interrotti prima del login e del carico. Nel secondo il servizio riavviato aveva ereditato dal banco la disposizione di ignorare TERM. Il recupero ha ripristinato il servizio originale. Il banco corretto ripristina i segnali nel sottoprocesso di servizio e verifica che supervisore e figlio gestiscano TERM. I due tentativi esclusi non entrano nelle medie.
+
+**Decisione.** Mantenere la CGI C fra le finaliste per la verifica della configurazione combinata. Il riscontro riguarda la latenza della telemetria con Samba stock. Restano da verificare le pause SMB e il costo globale con la configurazione selezionata. Nessuna promozione o calibrazione del simulatore su queste sole quattro sessioni.
+
+[Metodo e fonti](evidence/eth06/web-f3-v1/manifest.json) · [Impronte](evidence/eth06/web-f3-v1/SHA256SUMS.txt)
+
 ### Riconciliazione fra MEM-02 e il GET Samba
 
 **Il modello trasferisce il 100% dello scarto CPU selezionato.** La riduzione percentuale della CPU del thread TX riguarda solo una parte del tempo necessario a completare il GET. Il confronto direct è 0011→1011, con riuso disattivato. Tutte le differenze di questo paragrafo sono espresse come stock meno direct.

@@ -1,0 +1,498 @@
+[
+  {
+    "global_observation": {
+      "interval_lower_ns": 24059660192,
+      "interval_upper_ns": 24063966086,
+      "memory_edges": [
+        {
+          "available_kib": 414608,
+          "group_rss_sum_kib": null,
+          "worker_rss_kib": 12952
+        },
+        {
+          "available_kib": 413256,
+          "group_rss_sum_kib": null,
+          "worker_rss_kib": 13104
+        }
+      ],
+      "ticks": {
+        "idle": 584,
+        "iowait": 0,
+        "irq": 0,
+        "nice": 0,
+        "softirq": 87,
+        "steal": 0,
+        "system": 1171,
+        "user": 564
+      }
+    },
+    "https": [
+      {
+        "get": 1,
+        "latency_ms": 558.571776,
+        "overlap_ms": 558.571776,
+        "send_delay_ms": 8.40697
+      },
+      {
+        "get": 4,
+        "latency_ms": 639.097238,
+        "overlap_ms": 639.097238,
+        "send_delay_ms": 4.347505
+      }
+    ],
+    "manifest_sha256": "7db9bc23232ed2a9fae0c2490a721cf62c35dfc4c424b76d1c2ba589e20020e4",
+    "measures": {
+      "active_mib_s": 11.530134310746114,
+      "available_delta_kib": -1352,
+      "first_get_ms": 4120.478535,
+      "global_busy_ms": 18220,
+      "global_tasks": 945,
+      "https_first_ms": 558.571776,
+      "https_mean_ms": 598.834507,
+      "https_next_ms": 639.097238,
+      "max_first_gap_ms": 1347.828007,
+      "max_steady_gap_ms": 1653.239958,
+      "nas_bytes_retrans": 0,
+      "nas_total_retrans": 0,
+      "nas_total_rto": 0,
+      "pc_bytes_retrans": 282,
+      "pc_total_retrans": 2,
+      "pc_total_rto": 0,
+      "steady_get_ms": 4296.231363,
+      "throughput_mib_s": 11.488107826747607,
+      "worker_cpu_ms_mib": 39.83673469387755,
+      "worker_rss_after_kib": 13104,
+      "worker_rss_before_kib": 12952
+    },
+    "pair": 1,
+    "position": 1,
+    "sink_intervals_ms": [
+      [
+        1347.828007,
+        70.672528,
+        1314.795292,
+        70.230734,
+        1152.535693,
+        71.366225,
+        93.039706
+      ],
+      [
+        1418.772179,
+        72.005852,
+        1146.653815,
+        81.465418,
+        1421.876182,
+        73.099574,
+        102.048757
+      ],
+      [
+        1592.177154,
+        72.240255,
+        1152.349304,
+        71.002301,
+        1286.979204,
+        119.515414,
+        3.224313
+      ],
+      [
+        1270.204463,
+        4.538347,
+        1653.239958,
+        71.278044,
+        1251.930309,
+        74.839261,
+        86.362898
+      ],
+      [
+        1266.332756,
+        3.324654,
+        1494.352964,
+        70.119983,
+        1140.622459,
+        124.198812,
+        3.393825
+      ]
+    ],
+    "variant": "stock",
+    "worker": {
+      "active_ns": 21248668350,
+      "elapsed_ns": 21326401501,
+      "payload_mib": 245,
+      "system_ticks": 650,
+      "user_ticks": 326,
+      "worker_ms_per_get": 1952.0
+    }
+  },
+  {
+    "global_observation": {
+      "interval_lower_ns": 26359674776,
+      "interval_upper_ns": 26364011860,
+      "memory_edges": [
+        {
+          "available_kib": 414876,
+          "group_rss_sum_kib": null,
+          "worker_rss_kib": 12784
+        },
+        {
+          "available_kib": 415780,
+          "group_rss_sum_kib": null,
+          "worker_rss_kib": 13000
+        }
+      ],
+      "ticks": {
+        "idle": 433,
+        "iowait": 0,
+        "irq": 0,
+        "nice": 0,
+        "softirq": 108,
+        "steal": 0,
+        "system": 1401,
+        "user": 694
+      }
+    },
+    "https": [
+      {
+        "get": 1,
+        "latency_ms": 284.197626,
+        "overlap_ms": 284.197626,
+        "send_delay_ms": 7.169451
+      },
+      {
+        "get": 4,
+        "latency_ms": 436.298858,
+        "overlap_ms": 436.298858,
+        "send_delay_ms": 0.832621
+      }
+    ],
+    "manifest_sha256": "4078a1c087911788c96d803e0d92853e7563c72a32e01784c67be34621efd28a",
+    "measures": {
+      "active_mib_s": 10.38298832891009,
+      "available_delta_kib": 904,
+      "first_get_ms": 4091.335328,
+      "global_busy_ms": 22030,
+      "global_tasks": 1481,
+      "https_first_ms": 284.197626,
+      "https_mean_ms": 360.248242,
+      "https_next_ms": 436.298858,
+      "max_first_gap_ms": 1416.854987,
+      "max_steady_gap_ms": 2253.698904,
+      "nas_bytes_retrans": 37648,
+      "nas_total_retrans": 26,
+      "nas_total_rto": 0,
+      "pc_bytes_retrans": 339,
+      "pc_total_retrans": 3,
+      "pc_total_rto": 0,
+      "steady_get_ms": 4890.76851725,
+      "throughput_mib_s": 10.351172660990914,
+      "worker_cpu_ms_mib": 39.265306122448976,
+      "worker_rss_after_kib": 13000,
+      "worker_rss_before_kib": 12784
+    },
+    "pair": 1,
+    "position": 2,
+    "sink_intervals_ms": [
+      [
+        1257.707565,
+        74.869822,
+        1416.854987,
+        71.994204,
+        1141.513472,
+        124.899193,
+        3.487145
+      ],
+      [
+        1381.632259,
+        3.457116,
+        1297.595533,
+        76.115146,
+        1246.148709,
+        129.035885,
+        3.411575
+      ],
+      [
+        1388.544581,
+        3.683448,
+        1200.504775,
+        73.243516,
+        1329.634932,
+        79.708523,
+        85.006296
+      ],
+      [
+        1421.830292,
+        74.071005,
+        1272.281048,
+        81.677263,
+        1373.929794,
+        75.288078,
+        112.664868
+      ],
+      [
+        2253.698904,
+        120.66691,
+        2205.000359,
+        70.995003,
+        1982.769304,
+        74.54246,
+        87.774575
+      ]
+    ],
+    "variant": "candidate",
+    "worker": {
+      "active_ns": 23596289646,
+      "elapsed_ns": 23668815894,
+      "payload_mib": 245,
+      "system_ticks": 630,
+      "user_ticks": 332,
+      "worker_ms_per_get": 1924.0
+    }
+  },
+  {
+    "global_observation": {
+      "interval_lower_ns": 24723499224,
+      "interval_upper_ns": 24727848739,
+      "memory_edges": [
+        {
+          "available_kib": 413600,
+          "group_rss_sum_kib": null,
+          "worker_rss_kib": 12924
+        },
+        {
+          "available_kib": 413228,
+          "group_rss_sum_kib": null,
+          "worker_rss_kib": 13064
+        }
+      ],
+      "ticks": {
+        "idle": 526,
+        "iowait": 0,
+        "irq": 0,
+        "nice": 0,
+        "softirq": 93,
+        "steal": 0,
+        "system": 1198,
+        "user": 655
+      }
+    },
+    "https": [
+      {
+        "get": 1,
+        "latency_ms": 354.759693,
+        "overlap_ms": 354.759693,
+        "send_delay_ms": 10.063995
+      },
+      {
+        "get": 4,
+        "latency_ms": 456.031298,
+        "overlap_ms": 456.031298,
+        "send_delay_ms": 2.804954
+      }
+    ],
+    "manifest_sha256": "0b6fbf5704c82b325072f3f9158f0e23fba9152c38a358eb4598be1e2736f544",
+    "measures": {
+      "active_mib_s": 11.158404693674994,
+      "available_delta_kib": -372,
+      "first_get_ms": 4201.51316,
+      "global_busy_ms": 19460,
+      "global_tasks": 1087,
+      "https_first_ms": 354.759693,
+      "https_mean_ms": 405.39549550000004,
+      "https_next_ms": 456.031298,
+      "max_first_gap_ms": 1417.515067,
+      "max_steady_gap_ms": 2061.3366,
+      "nas_bytes_retrans": 0,
+      "nas_total_retrans": 0,
+      "nas_total_rto": 0,
+      "pc_bytes_retrans": 140,
+      "pc_total_retrans": 1,
+      "pc_total_rto": 0,
+      "steady_get_ms": 4455.98656975,
+      "throughput_mib_s": 11.116262455191597,
+      "worker_cpu_ms_mib": 39.63265306122449,
+      "worker_rss_after_kib": 13064,
+      "worker_rss_before_kib": 12924
+    },
+    "pair": 2,
+    "position": 1,
+    "sink_intervals_ms": [
+      [
+        1417.515067,
+        71.168477,
+        1248.899765,
+        72.45165,
+        1266.00272,
+        68.073325,
+        57.391906
+      ],
+      [
+        1309.710017,
+        3.468006,
+        1269.281534,
+        72.514731,
+        1396.07358,
+        128.578933,
+        1.508395
+      ],
+      [
+        1247.132109,
+        4.036791,
+        1417.703111,
+        3.519396,
+        1691.249747,
+        3.528296,
+        152.609969
+      ],
+      [
+        1172.331416,
+        73.887525,
+        1426.050538,
+        72.046586,
+        1160.718818,
+        189.407825,
+        17.64304
+      ],
+      [
+        2061.3366,
+        73.823334,
+        1438.115013,
+        70.873844,
+        1152.216612,
+        129.086129,
+        15.535609
+      ]
+    ],
+    "variant": "candidate",
+    "worker": {
+      "active_ns": 21956543675,
+      "elapsed_ns": 22039781895,
+      "payload_mib": 245,
+      "system_ticks": 622,
+      "user_ticks": 349,
+      "worker_ms_per_get": 1942.0
+    }
+  },
+  {
+    "global_observation": {
+      "interval_lower_ns": 25986040152,
+      "interval_upper_ns": 26000839933,
+      "memory_edges": [
+        {
+          "available_kib": 414752,
+          "group_rss_sum_kib": null,
+          "worker_rss_kib": 13300
+        },
+        {
+          "available_kib": 413392,
+          "group_rss_sum_kib": null,
+          "worker_rss_kib": 13500
+        }
+      ],
+      "ticks": {
+        "idle": 417,
+        "iowait": 0,
+        "irq": 0,
+        "nice": 0,
+        "softirq": 106,
+        "steal": 0,
+        "system": 1387,
+        "user": 689
+      }
+    },
+    "https": [
+      {
+        "get": 1,
+        "latency_ms": 558.07415,
+        "overlap_ms": 558.07415,
+        "send_delay_ms": 7.744244
+      },
+      {
+        "get": 4,
+        "latency_ms": 589.971318,
+        "overlap_ms": 589.971318,
+        "send_delay_ms": 1.222213
+      }
+    ],
+    "manifest_sha256": "71efbda91a7ba3936769469b3e61e2c3d6f788fea6dd6ac6d29eaa23f180fb58",
+    "measures": {
+      "active_mib_s": 10.668284852085222,
+      "available_delta_kib": -1360,
+      "first_get_ms": 4572.040159,
+      "global_busy_ms": 21820,
+      "global_tasks": 1414,
+      "https_first_ms": 558.07415,
+      "https_mean_ms": 574.022734,
+      "https_next_ms": 589.971318,
+      "max_first_gap_ms": 1585.467741,
+      "max_steady_gap_ms": 1950.707255,
+      "nas_bytes_retrans": 0,
+      "nas_total_retrans": 0,
+      "nas_total_rto": 0,
+      "pc_bytes_retrans": 0,
+      "pc_total_retrans": 0,
+      "pc_total_rto": 0,
+      "steady_get_ms": 4616.07713375,
+      "throughput_mib_s": 10.619688861511392,
+      "worker_cpu_ms_mib": 39.673469387755105,
+      "worker_rss_after_kib": 13500,
+      "worker_rss_before_kib": 13300
+    },
+    "pair": 2,
+    "position": 2,
+    "sink_intervals_ms": [
+      [
+        1585.467741,
+        89.569807,
+        1368.888435,
+        73.881926,
+        1264.301986,
+        73.199009,
+        116.721144
+      ],
+      [
+        1239.722465,
+        74.687444,
+        1359.34979,
+        93.501816,
+        1841.19646,
+        128.638307,
+        5.84325
+      ],
+      [
+        1317.31933,
+        76.100958,
+        1213.776521,
+        72.160849,
+        1242.474244,
+        119.733885,
+        3.007311
+      ],
+      [
+        1431.251947,
+        75.306911,
+        1304.781173,
+        69.718573,
+        1553.219336,
+        71.985177,
+        87.285063
+      ],
+      [
+        1950.707255,
+        75.745825,
+        1502.78584,
+        71.119428,
+        1288.581599,
+        120.069859,
+        3.117432
+      ]
+    ],
+    "variant": "stock",
+    "worker": {
+      "active_ns": 22965266057,
+      "elapsed_ns": 23070355751,
+      "payload_mib": 245,
+      "system_ticks": 656,
+      "user_ticks": 316,
+      "worker_ms_per_get": 1944.0
+    }
+  }
+]

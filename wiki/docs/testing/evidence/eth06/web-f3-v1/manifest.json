@@ -1,0 +1,48 @@
+{
+  "attachments": {
+    "comparison.json": "69bdaa5d4733635d138419e81ef1181e9e747c53f6fa26aa62293c368019ee5a",
+    "custody.json": "5c8ad80bebf5f8f3c7a1c930ce24a33f59b79f28a3b42fb1845a136ee079b48e",
+    "observations.json": "633ae832d99cb12200a6bd4e0a34304ad098419aa6e83864844a81da0ae8ce53"
+  },
+  "conditions": "H3 e08, standby, encrypted stock S1 in RAM, unchanged HTTPS, two matched pairs. Two HTTPS starts per session at nominal offsets 150 and 15150 ms from first GET. Separate connections. CGI is the only treatment.",
+  "fit_allowed": false,
+  "promotion": null,
+  "reproduce": [
+    "sha256sum -c SHA256SUMS.txt",
+    "Use observations.json in order A1 B1 B2 A2. Compute B1 minus A1 and B2 minus A2 on each measures field. Average those two differences for the mean delta.",
+    "Pool the four HTTPS latency_ms values per variant for the median. For each block compute 245e9 / elapsed_ns for MiB/s and 10 times the sum of user_ticks and system_ticks divided by 5 for worker ms per GET.",
+    "Sink intervals run from GET start to first ordered delivery and between consecutive deliveries, in ms. The steady maximum covers GET 2 through 5 including their first deliveries.",
+    "Full replay of service lifecycles, storage and file verification requires the private receipts."
+  ],
+  "sources": {
+    "cgi": {
+      "commit": "5344b79185b401789551d58f9d736167f8036b97",
+      "path": "buildroot/package/revival-lan-observer/telemetry-cgi",
+      "sha256": "bd75c497624ef914e6086221b4c9ac6bb6b43c7f38d9b2bb5bfe96630ada55d3"
+    },
+    "cross_check_sha256": "a0cde8a60d68ce8d606f4476a37310c25fe4a0b79a0317efa1dbd46990da63aa",
+    "gate_sha256": "3b013bf0feda9e2a43aaec03c41a92a559800c206a3f97228cc5716d5c4e7ae4",
+    "predecessor_recovery_sha256": "a454cec5eb1109b67ff72ece50a70927bc45cf9a946a2808e598f03a90322566",
+    "private_manifest_sha256": "1da52a06a126096bf4565c9bb065d5bd112cb92fcf1033d410d44e0e77ce2450",
+    "review_sha256": "86e406cf662d37004ca4d6dddf34d4d771a35c970a5df048c61388f7c07def4d",
+    "staged_files": {
+      "revival-telemetry": "41b67691966f88ba1a7654ac59e1a838ec13aa6359ad61e4498fccd7da572a30",
+      "switch.sh": "9befa0c0b5dfe874abf0e003dc2f6ef3f0bc95619e9a6ffb72f8859a805e515d",
+      "telemetry.cgi": "0599d8e7b77a8e26dffc5618395c550faff607f8b1501dd70ca0e489625d561b"
+    },
+    "telemetry": {
+      "commit": "5344b79185b401789551d58f9d736167f8036b97",
+      "path": "ui/phase4/telemetry.c",
+      "sha256": "cc633d8d5854f4ea83d0da70f92a66ab0cf9b0b5a824b26795531434e0c4aaa3"
+    },
+    "template_sha256": "62e60f8f005b814dddb97c8acb38c907e6f35f0a54aa795ffa4d134b3572b1e8",
+    "worker_protocol": {
+      "commit": "8c9b328bb07b3eecbb42da82e7d35a679e89d2d0",
+      "path": "wiki/docs/testing/evidence/eth06/worker-five-v1/manifest.json",
+      "sha256": "1091cde8758b073a5c62196d28e3b812b155f2bcf82631f44b9c05a5e92b47f5"
+    }
+  },
+  "topic": "eth06",
+  "units": "100 Hz ticks, binary MiB, ns and ms as labelled. System task creations include all processes. RSS and available memory are endpoint samples.",
+  "version": "web-f3-v1"
+}
