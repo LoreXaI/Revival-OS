@@ -2,6 +2,8 @@
 
 Il TS-419P+ con RC25 separa la [root e lo stato su USB](../architecture/boot-recovery.md) dai dati sui dischi SATA. Il profilo fisico qualificato usa il RAID1 QNAP a due membri con filesystem ext4. Revival riconosce l’array e il mount con più riscontri, fra cui generazione del dispositivo, identità MD, identità ext4 e mount effettivo. Il nome Linux del disco può cambiare. [Importazione RAID](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/revival-raid-startup) · [Identità del volume gestito](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/storage-policy/storage-topology.sh)
 
+Per distinguere la rilevazione di un disco sul bus, l'avvio del motore e l'alimentazione della baia, consulta [BAY-01 · Avvio dei dischi](../testing/bay-01.md).
+
 ## Volume primario e volumi aggiuntivi
 
 L’importazione del primario in sola lettura verifica l’array e monta ext4 con il replay del journal disabilitato. Il passaggio alla scrittura è una transizione esplicita. Il gestore controlla salute dell’array, identità del filesystem e stato del mount. I consumatori gestiti verificano il volume prima di accedere ai dati. Il primario resta il riferimento dello scheduler per i test SMART e il controllo periodico di coerenza del RAID. [Importazione in sola lettura](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/revival-raid-read-only) · [Transizione in scrittura](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/revival-raid-read-write) · [Scheduler di manutenzione](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/storage-maintenance/revival-storage-maintenance)

@@ -1,0 +1,38 @@
+{
+  "qnap": {
+    "kernel": "2.6.33.2",
+    "copies_equal": 2,
+    "crc_header_and_payload_valid": true,
+    "decompressed_bytes": 4141248,
+    "wait_per_index_ms": [
+      0,
+      0,
+      5000,
+      5000
+    ],
+    "cumulative_wait_ms": [
+      0,
+      0,
+      5000,
+      10000
+    ],
+    "front_bay_mapping": null
+  },
+  "revival": {
+    "kernel": "6.12.119",
+    "controller": "Marvell 88SX7042",
+    "fixed_qnap_delay_in_pci_loop": false,
+    "modules": [
+      "pci_mvebu",
+      "sata_mv"
+    ],
+    "timeout_per_module_s": 8,
+    "member_search_window_after_modules_s": 20,
+    "matching_P1_scripts": [
+      "buildroot/full-system/revival-raid-startup",
+      "buildroot/full-system/revival-storage-health",
+      "buildroot/full-system/revival-orderly-power"
+    ]
+  },
+  "physical_tests_added": 0
+}

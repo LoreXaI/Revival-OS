@@ -1,0 +1,87 @@
+{
+  "topic": "bay-01",
+  "version": "v1",
+  "campaign": "BAY-01 · 2026-12-22",
+  "conditions": "TS-419P+, analisi statica di copie locali",
+  "units": "B, ms, s, conteggi",
+  "sources": [
+    {
+      "commit": "5344b79185b401789551d58f9d736167f8036b97",
+      "path": "buildroot/full-system/revival-raid-startup",
+      "sha256": "321a10d66af6294a015c2badc64cce3f97638ae4601f6b759708a291839d6db3"
+    },
+    {
+      "commit": "5344b79185b401789551d58f9d736167f8036b97",
+      "path": "buildroot/full-system/revival-storage-health",
+      "sha256": "1638217e4ecb956993d2009964c029b904260e2197e2ecee78f395a6fb92741d"
+    },
+    {
+      "commit": "5344b79185b401789551d58f9d736167f8036b97",
+      "path": "buildroot/full-system/revival-orderly-power",
+      "sha256": "11cafa547a96eb6cee84c8d24be30c01ea0d09d33e5631c3bfe942a752d51425"
+    },
+    {
+      "commit": "6fdc09c06b732a261fc7050324d702f64ff1c979",
+      "path": "wiki/docs/flows/qnap-recovery.md",
+      "lines": "19",
+      "sha256": "825df487c410193e15917bcd2196059701b9a5083d28895f3605f0f1cda5f169",
+      "url": "https://github.com/LoreXaI/Revival-OS/blob/6fdc09c06b732a261fc7050324d702f64ff1c979/wiki/docs/flows/qnap-recovery.md"
+    },
+    {
+      "commit": "e6555469d83530988a0ab3be951aa6ee86852347",
+      "path": "docs/evidence/v1.91-rc1/sata-mv/hardware.md",
+      "lines": "3–16, 61–67",
+      "sha256": "ca20f9015114c13901325f421d26b93ffe5e7ee5cdca8a85dd79671ad5179fce",
+      "url": "https://github.com/LoreXaI/Revival-OS/blob/e6555469d83530988a0ab3be951aa6ee86852347/docs/evidence/v1.91-rc1/sata-mv/hardware.md"
+    },
+    {
+      "version": "Linux 6.12.119",
+      "path": "drivers/ata/sata_mv.c",
+      "sha256": "a66456a982c5907c7fb01edac26da8555cdc0bf0c3777ccac7eb7183540f8577"
+    },
+    {
+      "version": "Linux 6.12.119",
+      "path": "drivers/ata/libata-core.c",
+      "sha256": "b6e4274855d9d435e3d67d27e3fb0822b80a824032b688ae34900afc0948d3f5"
+    },
+    {
+      "version": "Linux 6.12.119",
+      "path": "drivers/scsi/sd.c",
+      "sha256": "0960e5da297424320ecc2a4c50c8cffed5d828fba02cdf91fe7b8049e7e65c92"
+    },
+    {
+      "version": "Linux 6.12.119",
+      "path": "arch/arm/boot/dts/marvell/kirkwood-ts419.dtsi",
+      "sha256": "024d7184ec0b76ff7464828b2ec8e33f1c194901c3c7e3c61f61f05346b3a50b"
+    },
+    {
+      "id": "D019",
+      "origin": "Inventario QTS conservato in archivio privato",
+      "lines": "1–10, 67–69",
+      "sha256": "05ac80df309c90c8df9119078bb3aa71e79e47645c2e5cb9f79e966b698b1137"
+    },
+    {
+      "id": "BAY-01-QNAP",
+      "origin": "Kernel originale 2.6.33.2 decompresso, archivio privato",
+      "sha256": "356777491c9e9ae5927bf9d8c9d93159e706d57cf28257d562b60eaf2fbc6bb5"
+    },
+    {
+      "id": "P1",
+      "origin": "Immagine sperimentale locale, solo confronto statico",
+      "sha256": "e5aeb5d75dfb65557849c4c25168e584e8a57e8bbd3ddc5569034b72f0791b72"
+    }
+  ],
+  "attachments": {
+    "observations.json": "4832b192a896545be4f3b9be7a3ba3fac2d2fc5c4c11771ef37087d616ee4b20"
+  },
+  "reproduce": [
+    "Sulla copia privata di mtd1 verificare i CRC della uImage e identificare il kernel decompresso mediante SHA-256. Le due copie appartengono alla stessa macchina.",
+    "Nel ciclo di inizializzazione SCSI confrontare la soglia degli indici con i due rami di ritardo prima della maschera delle porte. Sommare le attese nominali per quattro iterazioni.",
+    "Verificare le impronte del driver e di libata. Ispezionare il percorso PCI in sata_mv.c alle righe 4413–4437 e async_port_probe in libata-core.c. Per lo spegnimento confrontare sd_shutdown con revival-orderly-power.",
+    "Confrontare i tre script Git con le copie sotto usr/sbin nella root P1 locale. Distinguere il timeout dei moduli dalla scadenza per il riconoscimento dei membri."
+  ],
+  "limits": [
+    "La replica completa richiede gli originali privati. Il kernel QTS 4.3.3 è distinto da quello della NOR analizzata.",
+    "Le attese del driver non misurano il tempo di avvio, la tensione né lo stato del motore. Nessun aggiornamento o accesso al NAS."
+  ]
+}
