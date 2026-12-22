@@ -1,0 +1,64 @@
+{
+  "eth06_objectives": 38,
+  "guest_only": {
+    "confirmed_B": 256901120,
+    "confirmed_gets": 5,
+    "digest_verified": true,
+    "frames": 46
+  },
+  "physical_APP_v2": {
+    "benchmark_dashboard": false,
+    "completed": 12,
+    "decision": "suspended",
+    "delta_global_ms": -690,
+    "delta_worker_ms": 20,
+    "gets_with_retrans": 12,
+    "gets_with_rto": 1,
+    "margin_global_ms": 300
+  },
+  "physical_comparison_started": false,
+  "physical_stock": {
+    "cbc": 423,
+    "ecb": 423,
+    "fallback_ops": 0,
+    "file_bytes": 51380224,
+    "independent_cleanup": true,
+    "matched": true,
+    "profile": "e08-standby",
+    "provider": "marvell",
+    "read_sizes_MiB": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      1
+    ],
+    "recorded_wakes": 0,
+    "sha256_zero_payload": "aad1a238b705cba837f47119f42a40f58d4271ebc33fff0be04eed37bc908c62"
+  },
+  "physical_update": {
+    "candidate": "e08fad155df79cfed2047ac12942c120c614b9e2",
+    "p1_sha256": "f84e7320300dc3f706383d9da3c0f14327514caa1ff747437447821bc6e63794",
+    "payload_files": 9,
+    "physical_rollback_executed": false,
+    "raid": "[UU] idle",
+    "result": "pass",
+    "samba": "S1"
+  },
+  "protection_after_boot": {
+    "current": true,
+    "disks": 2,
+    "overflow": false,
+    "pending": false,
+    "policy_match": true
+  },
+  "timing_eligible_stock_03": false,
+  "worker_plan": {
+    "gets_per_arm": 5,
+    "pairs": 6,
+    "promotion_threshold": null,
+    "useful_MiB_per_get": 49
+  }
+}

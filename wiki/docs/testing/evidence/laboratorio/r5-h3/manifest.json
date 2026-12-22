@@ -1,0 +1,53 @@
+{
+  "attachments": {
+    "results.json": "d4cb3663e97f33feca8a70a4993aa72c3fd9e819eed145d86716582098de230a"
+  },
+  "conditions": "TS-419P+ H3, r5 S1. Verifica dopo installazione distinta dai GET in standby. APP-v2 e Stock-03 usano RAM senza richieste aggiuntive alla dashboard.",
+  "limits": "Un solo controllo dopo il riavvio. Ripristino della p1 e cinque GET cumulativi qualificati nel guest. Stock-03 sul NAS è una verifica funzionale. Nessuna decisione sulle prestazioni delle varianti.",
+  "reproduce": [
+    "sha256sum -c SHA256SUMS.txt",
+    "Confrontare i campi con i JSON dei commit indicati. Verificare che il numero di READ e la loro somma corrispondano ai 49 MiB, quindi moltiplicare per cinque per il solo guest.",
+    "Controllare le derive globali e del worker in aa.drift.delta e i conteggi TCP in by_phase_arm.aa-A.network.nas."
+  ],
+  "sources": {
+    "app": {
+      "commit": "a0201f48df9823d5c5fe2f28d58397506edd62f3",
+      "path": "wiki/docs/testing/evidence/eth06/worker-aa-v1/reduced.json",
+      "sha256": "108880a593ac9cf8804f8c479b36f8e193d4bfc8c6a27f6a61aaabbba68b48ca"
+    },
+    "firmware": {
+      "commit": "5344b79185b401789551d58f9d736167f8036b97",
+      "path": "wiki/docs/testing/evidence/sys-01-functional/v2/firmware.json",
+      "sha256": "ca0450c3db700fa10c1a6a503d785e74a82d44b489b92b984b385225eec4b325"
+    },
+    "guest": {
+      "commit": "a0201f48df9823d5c5fe2f28d58397506edd62f3",
+      "path": "wiki/docs/testing/evidence/eth06/smb-owned-ssh-v1/sessions.json",
+      "sha256": "6171ae74167607ad81f04b4fa69d8297b7bf6d078b9e60ae5d1647af1f77d2b5"
+    },
+    "hardware": {
+      "commit": "a0201f48df9823d5c5fe2f28d58397506edd62f3",
+      "path": "wiki/docs/testing/evidence/eth06/stock-h3-v1/results.json",
+      "sha256": "de5efff7587becb023a19c6aedec620a6a74afab30ee4d589d1104dc2b0e489f"
+    },
+    "status": {
+      "commit": "a0201f48df9823d5c5fe2f28d58397506edd62f3",
+      "path": "wiki/docs/testing/evidence/eth06/stock-h3-v1/coverage.json",
+      "sha256": "c031fa909fa31bb10b9d7ad9a0a4e44571180823f95edc57f099568d522e8b8f"
+    },
+    "storage": {
+      "commit": "5344b79185b401789551d58f9d736167f8036b97",
+      "path": "wiki/docs/testing/evidence/sys-01-functional/h3-v1/postflight.json",
+      "sha256": "219927a14537de2091eeed6a54669244bc7ed9ac336ecc3b708ddd134e1a662a"
+    },
+    "worker": {
+      "commit": "a0201f48df9823d5c5fe2f28d58397506edd62f3",
+      "path": "wiki/docs/testing/evidence/eth06/stock-h3-v1/worker-five.json",
+      "sha256": "2cea046093e59b0f15b6d7bd9383dc7f7468359996d06b4bdf2aa32dc274962f"
+    }
+  },
+  "topic": "laboratorio",
+  "transformation": "Selezione dei campi di aggiornamento, guardie e protocollo. Derive in ms da differenze in ns divise per 1.000.000. I 38 obiettivi derivano dalle chiavi del registro storico.",
+  "units": "Byte utili, MiB binari, millisecondi di CPU e conteggi.",
+  "version": "r5-h3"
+}
