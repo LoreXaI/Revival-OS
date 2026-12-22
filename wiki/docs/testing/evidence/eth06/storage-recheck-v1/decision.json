@@ -1,0 +1,37 @@
+{
+  "authorizes_load": false,
+  "firmware_changed": false,
+  "fit_allowed": false,
+  "forecast_sha256": "1d30712711ccfd0fda22420a938fc7c112a0fcf247a9cafad18f7f945fd26836",
+  "modifies_protocol": false,
+  "needed_to_reopen": "Evidence covering every intervening gate publication and transient veto, including failed commits, without weakening the original checks or extending any deadline.",
+  "prior_lot": {
+    "admitted_sha256": "b84131c3d578be26b175d152801da0ebf65ad0b432f867953355027a6388c0a7",
+    "admitted_single_block_only": [
+      1
+    ],
+    "closed": true,
+    "excluded": [
+      2
+    ],
+    "lot_sha256": "d06d8fe0083f072db1cba391da8c0b3286816cf49f5b5291429f1397ae13e64c",
+    "not_started": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "storage_predicate": null,
+    "substitution_allowed": false
+  },
+  "prior_veto_cause": null,
+  "prospective": true,
+  "protocol_sha256": "36be6b027c281091108c941dc05a547dd7ee0a142bb30e7e3bcf89df25e2864d",
+  "reason": "Two observations can miss a gate that blocked work. Even the receipt count and the order of the observed generation IDs can match a clean publication.",
+  "result": "Reject automatic recovery. Keep the veto on both predicates, including the first isolated occurrence.",
+  "resume_sha256": "8257f6a917236377107a78cd8c76a869660b5bbf291439adeecfdddb4259ce65",
+  "runner_changed": false,
+  "schedule": "No change. Before a new independent lot, bind the exact SD1 observer and verify the full custody path and original budgets. First fault ends the lot.",
+  "schema": "eth06-storage-recheck-review-v1",
+  "scope": "Only isolated GATE_INODE considered. INPUT_INODE retained as a negative control."
+}

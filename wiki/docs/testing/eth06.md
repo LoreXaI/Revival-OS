@@ -1021,6 +1021,26 @@ Il [piano di ripresa](evidence/eth06/storage-veto-v1/resume.json) conserva il bl
 
 [Manifesto della prova offline](evidence/eth06/storage-veto-v1/manifest.json) · [Impronte](evidence/eth06/storage-veto-v1/SHA256SUMS.txt)
 
+#### Decisione sulla rilettura immediata di gate
+
+**Resta il veto al primo cambio di inode.** La [verifica offline](evidence/eth06/storage-recheck-v1/offline.json) ha riprodotto una transizione di protezione che due letture complete possono perdere. Il lettore diagnostico SD1 è stato esteso solo nella copia per fixture. La prova considera una sola rilettura immediata nella stessa richiesta in caso di `GATE_INODE` isolato. `INPUT_INODE` resta escluso dalla ripresa.
+
+| Momento | Pubblicazione ordinaria | Guasto al salvataggio della cronologia |
+|---|---|---|
+| Prima lettura | `v1 3209 0 0 0 0 0` | `v1 3209 0 0 0 0 0` |
+| Durante il controllo | Una pubblicazione ordinaria | Il volume primario sparisce dalla vista sintetica. Il valutatore pubblica `v1 3210 1 1 1 0 0` e resta del lavoro in sospeso. |
+| Prima del controllo finale dell’inode | Nessuna altra pubblicazione | Il volume torna visibile. Il recupero ripubblica un gate ordinario per la stessa generazione. |
+| Seconda lettura | `v1 3210 0 0 0 0 0` | `v1 3210 0 0 0 0 0` |
+| Ricevute aggiunte alla cronologia | Una | Una |
+
+Il [valutatore della candidata](https://github.com/LoreXaI/Revival-OS/blob/5344b79185b401789551d58f9d736167f8036b97/buildroot/full-system/storage-protection/storage-protection.c#L1183-L1284) pubblica `gate` prima di `history`. Il guasto simulato riguarda solo il salvataggio finale di `history`. Il comando `drain` rivaluta la richiesta rimasta in sospeso. La decisione intermedia di blocco era visibile sul filesystem. Al ritorno del lettore, i marcatori risultano assenti e le due osservazioni coincidono con quelle del caso ordinario anche per proprietà, identità, continuità e ordine delle generazioni. Lo stesso accade lasciando invariato il timestamp.
+
+I [22 scenari riproducibili](https://github.com/LoreXaI/Revival-OS/tree/614aa2c9b341ec7902c68b555d61d585a50c8be6/tools/kirkwood-sim/qk01/eth06/observer/standby_recheck) hanno dato gli stessi esiti su host e lettore ARM926 emulato, usando il valutatore su host. La scadenza sintetica resta unica. I casi includono pubblicazioni multiple, marcatori persistenti o transitori, cambio di decisione, regressione temporale, anomalie RAID o di rete e seconda lettura instabile. Il controesempio dimostra la possibilità di perdere un blocco. La frequenza e la causa dell’arresto storico rimangono ignote.
+
+La [revisione del protocollo](evidence/eth06/storage-recheck-v1/decision.json) respinge la deroga. Per riaprirla serve una prova di continuità che copra anche le decisioni pubblicate prima di un salvataggio fallito. Restano invariati candidato, runner, scadenze, previsioni e piano dei sei blocchi indipendenti.
+
+[Manifesto della controprova](evidence/eth06/storage-recheck-v1/manifest.json) · [Impronte](evidence/eth06/storage-recheck-v1/SHA256SUMS.txt)
+
 ### Riconciliazione fra MEM-02 e il GET Samba
 
 **Il modello trasferisce il 100% dello scarto CPU selezionato.** La riduzione percentuale della CPU del thread TX riguarda solo una parte del tempo necessario a completare il GET. Il confronto direct è 0011→1011, con riuso disattivato. Tutte le differenze di questo paragrafo sono espresse come stock meno direct.

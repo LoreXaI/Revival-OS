@@ -1,0 +1,94 @@
+{
+  "attachments": {
+    "decision.json": "97cbb3fc6651d2375a586df8c094571929e2a3de7b441d54055e6dd5f87c2764",
+    "offline.json": "321695f9f0361ddf43cdcb04287b45be04e72d36bc3236c5e05f621b618398da"
+  },
+  "conditions": "Filesystem sintetico. Lettore host e QEMU user ARM926 con lo stesso valutatore nativo su host. Solo fixture, nessun accesso al NAS.",
+  "limits": "Test di possibilità con concorrenza imposta e guasto simulato. Nessuna stima di frequenza, costo su H3 o attribuzione del veto storico. La generazione non conta le pubblicazioni.",
+  "reproduce": [
+    "sha256sum -c SHA256SUMS.txt",
+    "Seguire README.md in tools/kirkwood-sim/qk01/eth06/observer/standby_recheck alla revisione indicata.",
+    "Confrontare cases nelle due esecuzioni. Le durate dipendono dalla macchina. Verificare che observations coincida fra equal e unsafe_recovery e fra newer e unsafe_newer. In ciascuna coppia confrontare i gate intermedi in publisher.",
+    "Confrontare gli hash di decision.json con il piano SD1 e il protocollo con previsioni congelate."
+  ],
+  "sources": {
+    "code": [
+      {
+        "commit": "614aa2c9b341ec7902c68b555d61d585a50c8be6",
+        "path": "tools/kirkwood-sim/qk01/eth06/observer/standby_recheck/README.md",
+        "sha256": "6c99770aa3bf017049818f322e2d700831e11286f426dd601aa00c094debcc27"
+      },
+      {
+        "commit": "614aa2c9b341ec7902c68b555d61d585a50c8be6",
+        "path": "tools/kirkwood-sim/qk01/eth06/observer/standby_recheck/check.py",
+        "sha256": "27f6548815f1ec59764a3fa779eab70da797027b722544f519419e3e5fa9491e"
+      },
+      {
+        "commit": "614aa2c9b341ec7902c68b555d61d585a50c8be6",
+        "path": "tools/kirkwood-sim/qk01/eth06/observer/standby_recheck/compare.py",
+        "sha256": "dfa1ac57afe78c770f62ffc87c8aedd261124ed48495cd95145f0846b32895cf"
+      },
+      {
+        "commit": "614aa2c9b341ec7902c68b555d61d585a50c8be6",
+        "path": "tools/kirkwood-sim/qk01/eth06/observer/standby_recheck/history_fault.c",
+        "sha256": "f6e1f11170a02b02ed1c2d2956f70fce787eb726bea9c66008248b76dba8bbd0"
+      },
+      {
+        "commit": "614aa2c9b341ec7902c68b555d61d585a50c8be6",
+        "path": "tools/kirkwood-sim/qk01/eth06/observer/standby_recheck/prepare.py",
+        "sha256": "75a9e4b1c9cc329f9588a434a1cf1650709f31877a176e4e69917e5bbaac20b9"
+      },
+      {
+        "commit": "614aa2c9b341ec7902c68b555d61d585a50c8be6",
+        "path": "tools/kirkwood-sim/qk01/eth06/observer/standby_recheck/probe.inc",
+        "sha256": "f9f59c4f11fbf1b0507eb115e37b7fe9a4326bd6833c30fdf3dfa788ee003dd6"
+      }
+    ],
+    "protocol": {
+      "commit": "b34e5f5e0ed11b5e8fa3db275d75640739e852b9",
+      "path": "wiki/docs/testing/evidence/eth06/finalists-forecast-v1/protocol.json",
+      "sha256": "36be6b027c281091108c941dc05a547dd7ee0a142bb30e7e3bcf89df25e2864d"
+    },
+    "resume": {
+      "commit": "b34e5f5e0ed11b5e8fa3db275d75640739e852b9",
+      "path": "wiki/docs/testing/evidence/eth06/storage-veto-v1/resume.json",
+      "sha256": "8257f6a917236377107a78cd8c76a869660b5bbf291439adeecfdddb4259ce65"
+    },
+    "sd1": {
+      "commit": "b34e5f5e0ed11b5e8fa3db275d75640739e852b9",
+      "path": "wiki/docs/testing/evidence/eth06/storage-veto-v1/manifest.json",
+      "sha256": "22b19d460a90bd54a3062bc93fef7fd071d924a877e434e20c1aaea53ecf5953"
+    },
+    "storage": [
+      {
+        "commit": "5344b79185b401789551d58f9d736167f8036b97",
+        "path": "buildroot/full-system/storage-protection/storage-protection.c",
+        "sha256": "219eebc040f6a2e4058c6df4985635e5fda5cb01dc7366d8e8892529ed9c4d75"
+      },
+      {
+        "commit": "5344b79185b401789551d58f9d736167f8036b97",
+        "path": "buildroot/full-system/storage-protection/generation.h",
+        "sha256": "bf9f7729ab5c133e33e1c43655e228b68c5a7ce0f6aad1a8f57c91b7a4892d63"
+      },
+      {
+        "commit": "5344b79185b401789551d58f9d736167f8036b97",
+        "path": "buildroot/full-system/storage-protection/admission.h",
+        "sha256": "a1c58193c8e179ad22a61afbc9cb8ba8f40610470500ba2aecdbf50e3d323a55"
+      },
+      {
+        "commit": "5344b79185b401789551d58f9d736167f8036b97",
+        "path": "buildroot/full-system/storage-protection/storage-protection.sh",
+        "sha256": "9360b1a65dfb81e885f0de1fa3e0f05323cd3fc30c5ed8377693b8cb21be9e7f"
+      },
+      {
+        "commit": "5344b79185b401789551d58f9d736167f8036b97",
+        "path": "buildroot/full-system/storage-protection/test-storage-protection.py",
+        "sha256": "76e4c497ac4d6330268e2420500b163d341a84f7915abf08d9c59e40a33cf19c"
+      }
+    ]
+  },
+  "topic": "eth06",
+  "transformation": "Conservate entrambe le letture quando effettuate. Rimossi identificativi assoluti. Esiti e campi decisionali identici fra architetture, tempi separati. La sezione publisher osserva soltanto le invocazioni del valutatore.",
+  "units": "Timestamp di gate in secondi di uptime sintetico. Tempi monotoni relativi alla seconda richiesta in ns. Generazioni ordinali per caso.",
+  "version": "storage-recheck-v1"
+}

@@ -1,0 +1,1657 @@
+{
+  "authorizes_load": false,
+  "cases": {
+    "carrier_first": {
+      "admitted": false,
+      "endpoint_rule": "excluded",
+      "observations": [
+        {
+          "after": "00",
+          "attributes": true,
+          "body": "carrier",
+          "continuous": false,
+          "first": "GATE_INODE",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": [
+            1,
+            1
+          ],
+          "identity_matches": false,
+          "last": "-",
+          "markers": "00--00",
+          "outcome": "storage"
+        }
+      ],
+      "original_deadline_ns": 5000000000,
+      "publisher": [
+        {
+          "action": "evaluate",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": 1,
+          "history_fault": false,
+          "last_committed_mode": "normal",
+          "pending": false,
+          "receipt_count": 1
+        }
+      ]
+    },
+    "changed": {
+      "admitted": false,
+      "endpoint_rule": "decision",
+      "observations": [
+        {
+          "after": "00",
+          "attributes": true,
+          "body": "ok",
+          "continuous": true,
+          "first": "GATE_INODE",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": [
+            1,
+            1
+          ],
+          "identity_matches": true,
+          "last": "-",
+          "markers": "00--00",
+          "outcome": "storage"
+        },
+        {
+          "after": "00",
+          "attributes": true,
+          "body": "ok",
+          "continuous": true,
+          "first": "-",
+          "gate": "v1 3210 1 0 0 0 0",
+          "generation": [
+            1,
+            1
+          ],
+          "identity_matches": true,
+          "last": "-",
+          "markers": "0000--",
+          "outcome": "ok"
+        }
+      ],
+      "original_deadline_ns": 5000000000,
+      "publisher": [
+        {
+          "action": "evaluate",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": 1,
+          "history_fault": false,
+          "last_committed_mode": "normal",
+          "pending": false,
+          "receipt_count": 1
+        }
+      ]
+    },
+    "equal": {
+      "admitted": false,
+      "endpoint_rule": "would_continue",
+      "observations": [
+        {
+          "after": "00",
+          "attributes": true,
+          "body": "ok",
+          "continuous": true,
+          "first": "GATE_INODE",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": [
+            1,
+            2
+          ],
+          "identity_matches": true,
+          "last": "-",
+          "markers": "00--00",
+          "outcome": "storage"
+        },
+        {
+          "after": "00",
+          "attributes": true,
+          "body": "ok",
+          "continuous": true,
+          "first": "-",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": [
+            2,
+            2
+          ],
+          "identity_matches": true,
+          "last": "-",
+          "markers": "0000--",
+          "outcome": "ok"
+        }
+      ],
+      "original_deadline_ns": 5000000000,
+      "publisher": [
+        {
+          "action": "evaluate",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": 1,
+          "history_fault": false,
+          "last_committed_mode": "normal",
+          "pending": false,
+          "receipt_count": 1
+        },
+        {
+          "action": "evaluate",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": 2,
+          "history_fault": false,
+          "last_committed_mode": "normal",
+          "pending": false,
+          "receipt_count": 2
+        }
+      ]
+    },
+    "future": {
+      "admitted": false,
+      "endpoint_rule": "second_veto",
+      "observations": [
+        {
+          "after": "00",
+          "attributes": true,
+          "body": "ok",
+          "continuous": true,
+          "first": "GATE_INODE",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": [
+            1,
+            1
+          ],
+          "identity_matches": true,
+          "last": "-",
+          "markers": "00--00",
+          "outcome": "storage"
+        },
+        {
+          "after": "00",
+          "attributes": true,
+          "body": "storage",
+          "continuous": false,
+          "first": "GATE_FUTURE",
+          "gate": "v1 3211 0 0 0 0 0",
+          "generation": [
+            1,
+            1
+          ],
+          "identity_matches": false,
+          "last": "-",
+          "markers": "000000",
+          "outcome": "storage"
+        }
+      ],
+      "original_deadline_ns": 5000000000,
+      "publisher": [
+        {
+          "action": "evaluate",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": 1,
+          "history_fault": false,
+          "last_committed_mode": "normal",
+          "pending": false,
+          "receipt_count": 1
+        }
+      ]
+    },
+    "hold": {
+      "admitted": false,
+      "endpoint_rule": "second_veto",
+      "observations": [
+        {
+          "after": "00",
+          "attributes": true,
+          "body": "ok",
+          "continuous": true,
+          "first": "GATE_INODE",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": [
+            1,
+            1
+          ],
+          "identity_matches": true,
+          "last": "-",
+          "markers": "00--00",
+          "outcome": "storage"
+        },
+        {
+          "after": "00",
+          "attributes": true,
+          "body": "storage",
+          "continuous": false,
+          "first": "GATE_HOLD",
+          "gate": "v1 3210 1 1 1 0 0",
+          "generation": [
+            1,
+            1
+          ],
+          "identity_matches": false,
+          "last": "-",
+          "markers": "000000",
+          "outcome": "storage"
+        }
+      ],
+      "original_deadline_ns": 5000000000,
+      "publisher": [
+        {
+          "action": "evaluate",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": 1,
+          "history_fault": false,
+          "last_committed_mode": "normal",
+          "pending": false,
+          "receipt_count": 1
+        }
+      ]
+    },
+    "input": {
+      "admitted": false,
+      "endpoint_rule": "excluded",
+      "observations": [
+        {
+          "after": "00",
+          "attributes": true,
+          "body": "storage",
+          "continuous": false,
+          "first": "INPUT_INODE",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": [
+            1,
+            1
+          ],
+          "identity_matches": false,
+          "last": "-",
+          "markers": "000000",
+          "outcome": "storage"
+        }
+      ],
+      "original_deadline_ns": 5000000000,
+      "publisher": [
+        {
+          "action": "evaluate",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": 1,
+          "history_fault": false,
+          "last_committed_mode": "normal",
+          "pending": false,
+          "receipt_count": 1
+        }
+      ]
+    },
+    "late_pending": {
+      "admitted": false,
+      "endpoint_rule": "second_veto",
+      "observations": [
+        {
+          "after": "00",
+          "attributes": true,
+          "body": "ok",
+          "continuous": true,
+          "first": "GATE_INODE",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": [
+            1,
+            1
+          ],
+          "identity_matches": true,
+          "last": "-",
+          "markers": "00--00",
+          "outcome": "storage"
+        },
+        {
+          "after": "10",
+          "attributes": true,
+          "body": "ok",
+          "continuous": true,
+          "first": "PENDING",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": [
+            1,
+            1
+          ],
+          "identity_matches": true,
+          "last": "-",
+          "markers": "001-10",
+          "outcome": "storage"
+        }
+      ],
+      "original_deadline_ns": 5000000000,
+      "publisher": [
+        {
+          "action": "evaluate",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": 1,
+          "history_fault": false,
+          "last_committed_mode": "normal",
+          "pending": false,
+          "receipt_count": 1
+        }
+      ]
+    },
+    "mode": {
+      "admitted": false,
+      "endpoint_rule": "untrusted",
+      "observations": [
+        {
+          "after": "00",
+          "attributes": true,
+          "body": "ok",
+          "continuous": true,
+          "first": "GATE_INODE",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": [
+            1,
+            1
+          ],
+          "identity_matches": true,
+          "last": "-",
+          "markers": "00--00",
+          "outcome": "storage"
+        },
+        {
+          "after": "00",
+          "attributes": false,
+          "body": "ok",
+          "continuous": true,
+          "first": "-",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": [
+            1,
+            1
+          ],
+          "identity_matches": true,
+          "last": "-",
+          "markers": "0000--",
+          "outcome": "ok"
+        }
+      ],
+      "original_deadline_ns": 5000000000,
+      "publisher": [
+        {
+          "action": "evaluate",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": 1,
+          "history_fault": false,
+          "last_committed_mode": "normal",
+          "pending": false,
+          "receipt_count": 1
+        }
+      ]
+    },
+    "multiple": {
+      "admitted": false,
+      "endpoint_rule": "would_continue",
+      "observations": [
+        {
+          "after": "00",
+          "attributes": true,
+          "body": "ok",
+          "continuous": true,
+          "first": "GATE_INODE",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": [
+            1,
+            3
+          ],
+          "identity_matches": true,
+          "last": "-",
+          "markers": "00--00",
+          "outcome": "storage"
+        },
+        {
+          "after": "00",
+          "attributes": true,
+          "body": "ok",
+          "continuous": true,
+          "first": "-",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": [
+            3,
+            3
+          ],
+          "identity_matches": true,
+          "last": "-",
+          "markers": "0000--",
+          "outcome": "ok"
+        }
+      ],
+      "original_deadline_ns": 5000000000,
+      "publisher": [
+        {
+          "action": "evaluate",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": 1,
+          "history_fault": false,
+          "last_committed_mode": "normal",
+          "pending": false,
+          "receipt_count": 1
+        },
+        {
+          "action": "evaluate",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": 2,
+          "history_fault": false,
+          "last_committed_mode": "normal",
+          "pending": false,
+          "receipt_count": 2
+        },
+        {
+          "action": "evaluate",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": 3,
+          "history_fault": false,
+          "last_committed_mode": "normal",
+          "pending": false,
+          "receipt_count": 3
+        }
+      ]
+    },
+    "newer": {
+      "admitted": false,
+      "endpoint_rule": "would_continue",
+      "observations": [
+        {
+          "after": "00",
+          "attributes": true,
+          "body": "ok",
+          "continuous": true,
+          "first": "GATE_INODE",
+          "gate": "v1 3209 0 0 0 0 0",
+          "generation": [
+            1,
+            2
+          ],
+          "identity_matches": true,
+          "last": "-",
+          "markers": "00--00",
+          "outcome": "storage"
+        },
+        {
+          "after": "00",
+          "attributes": true,
+          "body": "ok",
+          "continuous": true,
+          "first": "-",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": [
+            2,
+            2
+          ],
+          "identity_matches": true,
+          "last": "-",
+          "markers": "0000--",
+          "outcome": "ok"
+        }
+      ],
+      "original_deadline_ns": 5000000000,
+      "publisher": [
+        {
+          "action": "evaluate",
+          "gate": "v1 3209 0 0 0 0 0",
+          "generation": 1,
+          "history_fault": false,
+          "last_committed_mode": "normal",
+          "pending": false,
+          "receipt_count": 1
+        },
+        {
+          "action": "evaluate",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": 2,
+          "history_fault": false,
+          "last_committed_mode": "normal",
+          "pending": false,
+          "receipt_count": 2
+        }
+      ]
+    },
+    "overflow": {
+      "admitted": false,
+      "endpoint_rule": "excluded",
+      "observations": [
+        {
+          "after": "01",
+          "attributes": true,
+          "body": "ok",
+          "continuous": true,
+          "first": "GATE_INODE",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": [
+            1,
+            1
+          ],
+          "identity_matches": true,
+          "last": "-",
+          "markers": "00--01",
+          "outcome": "storage"
+        }
+      ],
+      "original_deadline_ns": 5000000000,
+      "publisher": [
+        {
+          "action": "evaluate",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": 1,
+          "history_fault": false,
+          "last_committed_mode": "normal",
+          "pending": false,
+          "receipt_count": 1
+        }
+      ]
+    },
+    "pending": {
+      "admitted": false,
+      "endpoint_rule": "excluded",
+      "observations": [
+        {
+          "after": "10",
+          "attributes": true,
+          "body": "ok",
+          "continuous": true,
+          "first": "GATE_INODE",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": [
+            1,
+            1
+          ],
+          "identity_matches": true,
+          "last": "-",
+          "markers": "00--10",
+          "outcome": "storage"
+        }
+      ],
+      "original_deadline_ns": 5000000000,
+      "publisher": [
+        {
+          "action": "evaluate",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": 1,
+          "history_fault": false,
+          "last_committed_mode": "normal",
+          "pending": false,
+          "receipt_count": 1
+        }
+      ]
+    },
+    "raid_first": {
+      "admitted": false,
+      "endpoint_rule": "excluded",
+      "observations": [
+        {
+          "after": "00",
+          "attributes": true,
+          "body": "storage",
+          "continuous": false,
+          "first": "MD_DEGRADED",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": [
+            1,
+            1
+          ],
+          "identity_matches": false,
+          "last": "GATE_INODE",
+          "markers": "00--00",
+          "outcome": "storage"
+        }
+      ],
+      "original_deadline_ns": 5000000000,
+      "publisher": [
+        {
+          "action": "evaluate",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": 1,
+          "history_fault": false,
+          "last_committed_mode": "normal",
+          "pending": false,
+          "receipt_count": 1
+        }
+      ]
+    },
+    "raid_second": {
+      "admitted": false,
+      "endpoint_rule": "second_veto",
+      "observations": [
+        {
+          "after": "00",
+          "attributes": true,
+          "body": "ok",
+          "continuous": true,
+          "first": "GATE_INODE",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": [
+            1,
+            1
+          ],
+          "identity_matches": true,
+          "last": "-",
+          "markers": "00--00",
+          "outcome": "storage"
+        },
+        {
+          "after": "00",
+          "attributes": true,
+          "body": "storage",
+          "continuous": false,
+          "first": "MD_DEGRADED",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": [
+            1,
+            1
+          ],
+          "identity_matches": false,
+          "last": "-",
+          "markers": "000000",
+          "outcome": "storage"
+        }
+      ],
+      "original_deadline_ns": 5000000000,
+      "publisher": [
+        {
+          "action": "evaluate",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": 1,
+          "history_fault": false,
+          "last_committed_mode": "normal",
+          "pending": false,
+          "receipt_count": 1
+        }
+      ]
+    },
+    "regressed": {
+      "admitted": false,
+      "endpoint_rule": "regression",
+      "observations": [
+        {
+          "after": "00",
+          "attributes": true,
+          "body": "ok",
+          "continuous": true,
+          "first": "GATE_INODE",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": [
+            1,
+            1
+          ],
+          "identity_matches": true,
+          "last": "-",
+          "markers": "00--00",
+          "outcome": "storage"
+        },
+        {
+          "after": "00",
+          "attributes": true,
+          "body": "ok",
+          "continuous": true,
+          "first": "-",
+          "gate": "v1 3209 0 0 0 0 0",
+          "generation": [
+            1,
+            1
+          ],
+          "identity_matches": true,
+          "last": "-",
+          "markers": "0000--",
+          "outcome": "ok"
+        }
+      ],
+      "original_deadline_ns": 5000000000,
+      "publisher": [
+        {
+          "action": "evaluate",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": 1,
+          "history_fault": false,
+          "last_committed_mode": "normal",
+          "pending": false,
+          "receipt_count": 1
+        }
+      ]
+    },
+    "stale": {
+      "admitted": false,
+      "endpoint_rule": "second_veto",
+      "observations": [
+        {
+          "after": "00",
+          "attributes": true,
+          "body": "ok",
+          "continuous": true,
+          "first": "GATE_INODE",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": [
+            1,
+            1
+          ],
+          "identity_matches": true,
+          "last": "-",
+          "markers": "00--00",
+          "outcome": "storage"
+        },
+        {
+          "after": "00",
+          "attributes": true,
+          "body": "storage",
+          "continuous": false,
+          "first": "GATE_STALE",
+          "gate": "v1 2879 0 0 0 0 0",
+          "generation": [
+            1,
+            1
+          ],
+          "identity_matches": false,
+          "last": "-",
+          "markers": "000000",
+          "outcome": "storage"
+        }
+      ],
+      "original_deadline_ns": 5000000000,
+      "publisher": [
+        {
+          "action": "evaluate",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": 1,
+          "history_fault": false,
+          "last_committed_mode": "normal",
+          "pending": false,
+          "receipt_count": 1
+        }
+      ]
+    },
+    "transient_overflow": {
+      "admitted": false,
+      "endpoint_rule": "would_continue",
+      "observations": [
+        {
+          "after": "00",
+          "attributes": true,
+          "body": "ok",
+          "continuous": true,
+          "first": "GATE_INODE",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": [
+            1,
+            1
+          ],
+          "identity_matches": true,
+          "last": "-",
+          "markers": "00--00",
+          "outcome": "storage"
+        },
+        {
+          "after": "00",
+          "attributes": true,
+          "body": "ok",
+          "continuous": true,
+          "first": "-",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": [
+            1,
+            1
+          ],
+          "identity_matches": true,
+          "last": "-",
+          "markers": "0000--",
+          "outcome": "ok"
+        }
+      ],
+      "original_deadline_ns": 5000000000,
+      "publisher": [
+        {
+          "action": "evaluate",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": 1,
+          "history_fault": false,
+          "last_committed_mode": "normal",
+          "pending": false,
+          "receipt_count": 1
+        }
+      ]
+    },
+    "unsafe_newer": {
+      "admitted": false,
+      "endpoint_rule": "would_continue",
+      "observations": [
+        {
+          "after": "00",
+          "attributes": true,
+          "body": "ok",
+          "continuous": true,
+          "first": "GATE_INODE",
+          "gate": "v1 3209 0 0 0 0 0",
+          "generation": [
+            1,
+            2
+          ],
+          "identity_matches": true,
+          "last": "-",
+          "markers": "00--00",
+          "outcome": "storage"
+        },
+        {
+          "after": "00",
+          "attributes": true,
+          "body": "ok",
+          "continuous": true,
+          "first": "-",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": [
+            2,
+            2
+          ],
+          "identity_matches": true,
+          "last": "-",
+          "markers": "0000--",
+          "outcome": "ok"
+        }
+      ],
+      "original_deadline_ns": 5000000000,
+      "publisher": [
+        {
+          "action": "evaluate",
+          "gate": "v1 3209 0 0 0 0 0",
+          "generation": 1,
+          "history_fault": false,
+          "last_committed_mode": "normal",
+          "pending": false,
+          "receipt_count": 1
+        },
+        {
+          "action": "evaluate",
+          "gate": "v1 3210 1 1 1 0 0",
+          "generation": 2,
+          "history_fault": true,
+          "last_committed_mode": "normal",
+          "pending": true,
+          "receipt_count": 1
+        },
+        {
+          "action": "drain",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": 2,
+          "history_fault": false,
+          "last_committed_mode": "normal",
+          "pending": false,
+          "receipt_count": 2
+        }
+      ]
+    },
+    "unsafe_recovery": {
+      "admitted": false,
+      "endpoint_rule": "would_continue",
+      "observations": [
+        {
+          "after": "00",
+          "attributes": true,
+          "body": "ok",
+          "continuous": true,
+          "first": "GATE_INODE",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": [
+            1,
+            2
+          ],
+          "identity_matches": true,
+          "last": "-",
+          "markers": "00--00",
+          "outcome": "storage"
+        },
+        {
+          "after": "00",
+          "attributes": true,
+          "body": "ok",
+          "continuous": true,
+          "first": "-",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": [
+            2,
+            2
+          ],
+          "identity_matches": true,
+          "last": "-",
+          "markers": "0000--",
+          "outcome": "ok"
+        }
+      ],
+      "original_deadline_ns": 5000000000,
+      "publisher": [
+        {
+          "action": "evaluate",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": 1,
+          "history_fault": false,
+          "last_committed_mode": "normal",
+          "pending": false,
+          "receipt_count": 1
+        },
+        {
+          "action": "evaluate",
+          "gate": "v1 3210 1 1 1 0 0",
+          "generation": 2,
+          "history_fault": true,
+          "last_committed_mode": "normal",
+          "pending": true,
+          "receipt_count": 1
+        },
+        {
+          "action": "drain",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": 2,
+          "history_fault": false,
+          "last_committed_mode": "normal",
+          "pending": false,
+          "receipt_count": 2
+        }
+      ]
+    },
+    "unsafe_two": {
+      "admitted": false,
+      "endpoint_rule": "decision",
+      "observations": [
+        {
+          "after": "00",
+          "attributes": true,
+          "body": "ok",
+          "continuous": true,
+          "first": "GATE_INODE",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": [
+            1,
+            3
+          ],
+          "identity_matches": true,
+          "last": "-",
+          "markers": "00--00",
+          "outcome": "storage"
+        },
+        {
+          "after": "00",
+          "attributes": true,
+          "body": "ok",
+          "continuous": true,
+          "first": "-",
+          "gate": "v1 3210 1 0 0 0 0",
+          "generation": [
+            3,
+            3
+          ],
+          "identity_matches": true,
+          "last": "-",
+          "markers": "0000--",
+          "outcome": "ok"
+        }
+      ],
+      "original_deadline_ns": 5000000000,
+      "publisher": [
+        {
+          "action": "evaluate",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": 1,
+          "history_fault": false,
+          "last_committed_mode": "normal",
+          "pending": false,
+          "receipt_count": 1
+        },
+        {
+          "action": "evaluate",
+          "gate": "v1 3210 1 1 1 0 0",
+          "generation": 2,
+          "history_fault": false,
+          "last_committed_mode": "paused",
+          "pending": false,
+          "receipt_count": 2
+        },
+        {
+          "action": "evaluate",
+          "gate": "v1 3210 1 0 0 0 0",
+          "generation": 3,
+          "history_fault": false,
+          "last_committed_mode": "paused",
+          "pending": false,
+          "receipt_count": 3
+        }
+      ]
+    },
+    "unstable": {
+      "admitted": false,
+      "endpoint_rule": "second_veto",
+      "observations": [
+        {
+          "after": "00",
+          "attributes": true,
+          "body": "ok",
+          "continuous": true,
+          "first": "GATE_INODE",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": [
+            1,
+            1
+          ],
+          "identity_matches": true,
+          "last": "-",
+          "markers": "00--00",
+          "outcome": "storage"
+        },
+        {
+          "after": "00",
+          "attributes": true,
+          "body": "ok",
+          "continuous": true,
+          "first": "GATE_INODE",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": [
+            1,
+            1
+          ],
+          "identity_matches": true,
+          "last": "-",
+          "markers": "00--00",
+          "outcome": "storage"
+        }
+      ],
+      "original_deadline_ns": 5000000000,
+      "publisher": [
+        {
+          "action": "evaluate",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": 1,
+          "history_fault": false,
+          "last_committed_mode": "normal",
+          "pending": false,
+          "receipt_count": 1
+        }
+      ]
+    },
+    "version": {
+      "admitted": false,
+      "endpoint_rule": "second_veto",
+      "observations": [
+        {
+          "after": "00",
+          "attributes": true,
+          "body": "ok",
+          "continuous": true,
+          "first": "GATE_INODE",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": [
+            1,
+            1
+          ],
+          "identity_matches": true,
+          "last": "-",
+          "markers": "00--00",
+          "outcome": "storage"
+        },
+        {
+          "after": "00",
+          "attributes": true,
+          "body": "storage",
+          "continuous": false,
+          "first": "GATE_VERSION",
+          "gate": "v2 3210 0 0 0 0 0",
+          "generation": [
+            1,
+            1
+          ],
+          "identity_matches": false,
+          "last": "-",
+          "markers": "000000",
+          "outcome": "storage"
+        }
+      ],
+      "original_deadline_ns": 5000000000,
+      "publisher": [
+        {
+          "action": "evaluate",
+          "gate": "v1 3210 0 0 0 0 0",
+          "generation": 1,
+          "history_fault": false,
+          "last_committed_mode": "normal",
+          "pending": false,
+          "receipt_count": 1
+        }
+      ]
+    }
+  },
+  "equivalent": false,
+  "fit_allowed": false,
+  "runner_change": false,
+  "schema": "standby-recheck-fixture-v1",
+  "times_ns": {
+    "host": {
+      "carrier_first": {
+        "elapsed_ns": 726578,
+        "observations": [
+          {
+            "observed_ns": 572266,
+            "veto_ns": 551656
+          }
+        ]
+      },
+      "changed": {
+        "elapsed_ns": 1313623,
+        "observations": [
+          {
+            "observed_ns": 608096,
+            "veto_ns": 590676
+          },
+          {
+            "observed_ns": 1172491,
+            "veto_ns": null
+          }
+        ]
+      },
+      "equal": {
+        "elapsed_ns": 5017480,
+        "observations": [
+          {
+            "observed_ns": 4187612,
+            "veto_ns": 4166351
+          },
+          {
+            "observed_ns": 4855178,
+            "veto_ns": null
+          }
+        ]
+      },
+      "future": {
+        "elapsed_ns": 1042831,
+        "observations": [
+          {
+            "observed_ns": 686207,
+            "veto_ns": 667367
+          },
+          {
+            "observed_ns": 824018,
+            "veto_ns": 785388
+          }
+        ]
+      },
+      "hold": {
+        "elapsed_ns": 951770,
+        "observations": [
+          {
+            "observed_ns": 682357,
+            "veto_ns": 665547
+          },
+          {
+            "observed_ns": 814918,
+            "veto_ns": 777988
+          }
+        ]
+      },
+      "input": {
+        "elapsed_ns": 750478,
+        "observations": [
+          {
+            "observed_ns": 596916,
+            "veto_ns": 565906
+          }
+        ]
+      },
+      "late_pending": {
+        "elapsed_ns": 1369803,
+        "observations": [
+          {
+            "observed_ns": 620766,
+            "veto_ns": 603046
+          },
+          {
+            "observed_ns": 1225962,
+            "veto_ns": 1215012
+          }
+        ]
+      },
+      "mode": {
+        "elapsed_ns": 1489495,
+        "observations": [
+          {
+            "observed_ns": 750338,
+            "veto_ns": 729898
+          },
+          {
+            "observed_ns": 1329594,
+            "veto_ns": null
+          }
+        ]
+      },
+      "multiple": {
+        "elapsed_ns": 6433564,
+        "observations": [
+          {
+            "observed_ns": 5530955,
+            "veto_ns": 5506625
+          },
+          {
+            "observed_ns": 6237482,
+            "veto_ns": null
+          }
+        ]
+      },
+      "newer": {
+        "elapsed_ns": 4952840,
+        "observations": [
+          {
+            "observed_ns": 4113041,
+            "veto_ns": 4091791
+          },
+          {
+            "observed_ns": 4796438,
+            "veto_ns": null
+          }
+        ]
+      },
+      "overflow": {
+        "elapsed_ns": 1191572,
+        "observations": [
+          {
+            "observed_ns": 1001090,
+            "veto_ns": 972650
+          }
+        ]
+      },
+      "pending": {
+        "elapsed_ns": 935789,
+        "observations": [
+          {
+            "observed_ns": 768897,
+            "veto_ns": 747407
+          }
+        ]
+      },
+      "raid_first": {
+        "elapsed_ns": 385154,
+        "observations": [
+          {
+            "observed_ns": 227172,
+            "veto_ns": 113941
+          }
+        ]
+      },
+      "raid_second": {
+        "elapsed_ns": 919069,
+        "observations": [
+          {
+            "observed_ns": 660166,
+            "veto_ns": 643716
+          },
+          {
+            "observed_ns": 787958,
+            "veto_ns": 751807
+          }
+        ]
+      },
+      "regressed": {
+        "elapsed_ns": 1475435,
+        "observations": [
+          {
+            "observed_ns": 692397,
+            "veto_ns": 672676
+          },
+          {
+            "observed_ns": 1330603,
+            "veto_ns": null
+          }
+        ]
+      },
+      "stale": {
+        "elapsed_ns": 1015640,
+        "observations": [
+          {
+            "observed_ns": 727857,
+            "veto_ns": 709507
+          },
+          {
+            "observed_ns": 872728,
+            "veto_ns": 833438
+          }
+        ]
+      },
+      "transient_overflow": {
+        "elapsed_ns": 1466425,
+        "observations": [
+          {
+            "observed_ns": 757667,
+            "veto_ns": 739567
+          },
+          {
+            "observed_ns": 1320023,
+            "veto_ns": null
+          }
+        ]
+      },
+      "unsafe_newer": {
+        "elapsed_ns": 6496065,
+        "observations": [
+          {
+            "observed_ns": 5652936,
+            "veto_ns": 5625796
+          },
+          {
+            "observed_ns": 6316523,
+            "veto_ns": null
+          }
+        ]
+      },
+      "unsafe_recovery": {
+        "elapsed_ns": 8730477,
+        "observations": [
+          {
+            "observed_ns": 7832658,
+            "veto_ns": 7807938
+          },
+          {
+            "observed_ns": 8552446,
+            "veto_ns": null
+          }
+        ]
+      },
+      "unsafe_two": {
+        "elapsed_ns": 6502165,
+        "observations": [
+          {
+            "observed_ns": 5673427,
+            "veto_ns": 5649626
+          },
+          {
+            "observed_ns": 6347743,
+            "veto_ns": null
+          }
+        ]
+      },
+      "unstable": {
+        "elapsed_ns": 1415334,
+        "observations": [
+          {
+            "observed_ns": 659557,
+            "veto_ns": 641506
+          },
+          {
+            "observed_ns": 1273863,
+            "veto_ns": 1258503
+          }
+        ]
+      },
+      "version": {
+        "elapsed_ns": 907679,
+        "observations": [
+          {
+            "observed_ns": 628406,
+            "veto_ns": 611016
+          },
+          {
+            "observed_ns": 765858,
+            "veto_ns": 727387
+          }
+        ]
+      }
+    },
+    "qemu_user_arm926": {
+      "carrier_first": {
+        "elapsed_ns": 3190141,
+        "observations": [
+          {
+            "observed_ns": 1392984,
+            "veto_ns": 1070210
+          }
+        ]
+      },
+      "changed": {
+        "elapsed_ns": 4706227,
+        "observations": [
+          {
+            "observed_ns": 1602446,
+            "veto_ns": 1284003
+          },
+          {
+            "observed_ns": 3259713,
+            "veto_ns": null
+          }
+        ]
+      },
+      "equal": {
+        "elapsed_ns": 6334054,
+        "observations": [
+          {
+            "observed_ns": 3048251,
+            "veto_ns": 2743898
+          },
+          {
+            "observed_ns": 4759918,
+            "veto_ns": null
+          }
+        ]
+      },
+      "future": {
+        "elapsed_ns": 3871029,
+        "observations": [
+          {
+            "observed_ns": 1601496,
+            "veto_ns": 1297933
+          },
+          {
+            "observed_ns": 2413624,
+            "veto_ns": 2293163
+          }
+        ]
+      },
+      "hold": {
+        "elapsed_ns": 3896589,
+        "observations": [
+          {
+            "observed_ns": 1607456,
+            "veto_ns": 1291463
+          },
+          {
+            "observed_ns": 2444444,
+            "veto_ns": 2321233
+          }
+        ]
+      },
+      "input": {
+        "elapsed_ns": 3238382,
+        "observations": [
+          {
+            "observed_ns": 1450384,
+            "veto_ns": 1118171
+          }
+        ]
+      },
+      "late_pending": {
+        "elapsed_ns": 4885228,
+        "observations": [
+          {
+            "observed_ns": 1616666,
+            "veto_ns": 1309903
+          },
+          {
+            "observed_ns": 3410494,
+            "veto_ns": 3321393
+          }
+        ]
+      },
+      "mode": {
+        "elapsed_ns": 5380794,
+        "observations": [
+          {
+            "observed_ns": 1947830,
+            "veto_ns": 1601297
+          },
+          {
+            "observed_ns": 3793338,
+            "veto_ns": null
+          }
+        ]
+      },
+      "multiple": {
+        "elapsed_ns": 8062620,
+        "observations": [
+          {
+            "observed_ns": 4521695,
+            "veto_ns": 4106001
+          },
+          {
+            "observed_ns": 6487315,
+            "veto_ns": null
+          }
+        ]
+      },
+      "newer": {
+        "elapsed_ns": 9169272,
+        "observations": [
+          {
+            "observed_ns": 5538996,
+            "veto_ns": 5111291
+          },
+          {
+            "observed_ns": 7674857,
+            "veto_ns": null
+          }
+        ]
+      },
+      "overflow": {
+        "elapsed_ns": 3907649,
+        "observations": [
+          {
+            "observed_ns": 1808388,
+            "veto_ns": 1485174
+          }
+        ]
+      },
+      "pending": {
+        "elapsed_ns": 3525095,
+        "observations": [
+          {
+            "observed_ns": 1634066,
+            "veto_ns": 1334793
+          }
+        ]
+      },
+      "raid_first": {
+        "elapsed_ns": 2982060,
+        "observations": [
+          {
+            "observed_ns": 746408,
+            "veto_ns": 264853
+          }
+        ]
+      },
+      "raid_second": {
+        "elapsed_ns": 5537925,
+        "observations": [
+          {
+            "observed_ns": 2521305,
+            "veto_ns": 2023410
+          },
+          {
+            "observed_ns": 3847298,
+            "veto_ns": 3656096
+          }
+        ]
+      },
+      "regressed": {
+        "elapsed_ns": 4861808,
+        "observations": [
+          {
+            "observed_ns": 1636356,
+            "veto_ns": 1306293
+          },
+          {
+            "observed_ns": 3308593,
+            "veto_ns": null
+          }
+        ]
+      },
+      "stale": {
+        "elapsed_ns": 4741857,
+        "observations": [
+          {
+            "observed_ns": 1588266,
+            "veto_ns": 1278183
+          },
+          {
+            "observed_ns": 2512365,
+            "veto_ns": 2309263
+          }
+        ]
+      },
+      "transient_overflow": {
+        "elapsed_ns": 4776587,
+        "observations": [
+          {
+            "observed_ns": 1624926,
+            "veto_ns": 1321463
+          },
+          {
+            "observed_ns": 3290092,
+            "veto_ns": null
+          }
+        ]
+      },
+      "unsafe_newer": {
+        "elapsed_ns": 10759578,
+        "observations": [
+          {
+            "observed_ns": 7111641,
+            "veto_ns": 6718028
+          },
+          {
+            "observed_ns": 9016701,
+            "veto_ns": null
+          }
+        ]
+      },
+      "unsafe_recovery": {
+        "elapsed_ns": 8429295,
+        "observations": [
+          {
+            "observed_ns": 4945350,
+            "veto_ns": 4556606
+          },
+          {
+            "observed_ns": 6990470,
+            "veto_ns": null
+          }
+        ]
+      },
+      "unsafe_two": {
+        "elapsed_ns": 10213152,
+        "observations": [
+          {
+            "observed_ns": 6795598,
+            "veto_ns": 6327033
+          },
+          {
+            "observed_ns": 8742897,
+            "veto_ns": null
+          }
+        ]
+      },
+      "unstable": {
+        "elapsed_ns": 5158492,
+        "observations": [
+          {
+            "observed_ns": 1601666,
+            "veto_ns": 1294733
+          },
+          {
+            "observed_ns": 3630216,
+            "veto_ns": 3533165
+          }
+        ]
+      },
+      "version": {
+        "elapsed_ns": 4016670,
+        "observations": [
+          {
+            "observed_ns": 1731227,
+            "veto_ns": 1423314
+          },
+          {
+            "observed_ns": 2541375,
+            "veto_ns": 2422014
+          }
+        ]
+      }
+    }
+  }
+}
