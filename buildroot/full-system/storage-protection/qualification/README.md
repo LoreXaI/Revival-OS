@@ -53,4 +53,4 @@ python3 -B test-shell-revalidation.py
 JSON_PREFIX="$HOSTJSON" python3 -B qualification/strategies.py > "$LAB/strategies.json"
 ```
 
-Per le contese usare Linux, procfs con wchan e un singolo core. La fase work precede la possibile presa breve del lock, locked rappresenta il tratto subito successivo alla presa e reading include la rivalidazione. I tre interventi sono ritardo, sospensione con ripresa e terminazione. Le durate dipendono dallo scheduler. Gli esperimenti con lock condivisi rimangono nel test. I servizi distribuiti non detengono tali lock attraverso RPC o attività prolungate.
+Per le contese usare Linux, procfs con wchan e un singolo core. La fase work precede la possibile presa breve del lock, acquired rappresenta il tratto subito successivo alla presa e reading include la rivalidazione. I tre interventi sono ritardo, sospensione con ripresa e terminazione. Le durate dipendono dallo scheduler. Gli esperimenti con lock condivisi rimangono nel test. I servizi distribuiti non detengono tali lock attraverso RPC o attività prolungate.

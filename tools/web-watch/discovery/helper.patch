@@ -1,0 +1,25 @@
+--- a/revival-discovery
++++ b/revival-discovery
+@@ -67,21 +67,7 @@
+ }
+ 
+ smb_listening() {
+-    local record=/run/revival-smb/managed.pid pid extra sockets descriptor target inode
+-    [ -f "$record" ] && [ ! -L "$record" ] && read -r pid extra < "$record" && [ -z "$extra" ] || return 1
+-    case "$pid" in ''|*[!0-9]*|0|1) return 1 ;; esac
+-    { [ "/proc/$pid/exe" -ef /usr/sbin/smbd ] ||
+-        [ "/proc/$pid/exe" -ef /usr/libexec/revival/samba-cesa/smbd ] ||
+-        [ "/proc/$pid/exe" -ef /usr/libexec/revival/samba-s1/smbd ]; } || return 1
+-    sockets=$(awk -v endpoint="$address_hex:01BD" '$2==endpoint && $4=="0A" && $10~/^[0-9]+$/ {print $10}' /proc/net/tcp)
+-    [ -n "$sockets" ] || return 1
+-    for descriptor in /proc/"$pid"/fd/*; do
+-        target=$(readlink "$descriptor" 2>/dev/null) || continue
+-        for inode in $sockets; do
+-            if [ "$target" = "socket:[$inode]" ]; then return 0; fi
+-        done
+-    done
+-    return 1
++    /usr/libexec/revival/discovery-smb-listening "$address_hex"
+ }
+ 
+ https_port() {
