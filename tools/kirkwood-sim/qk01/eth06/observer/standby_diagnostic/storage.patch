@@ -1,0 +1,186 @@
+--- a/health/health.c
++++ b/health/health.c
+@@ -76,0 +77,2 @@
++#include "veto.h"
++
+@@ -81 +83 @@
+-    if(!complete(x) || !uptime(up,&now)) return 0;
++    if(BAD(GATE_LINE, !complete(x)) || BAD(GATE_CLOCK, !uptime(up,&now))) return 0;
+@@ -83,4 +85,5 @@
+-    if(!fields(x,v,7) || !eq(v[0],"v1") || v[1].n>12 ||
+-       !decimal(v[1],&stamp) || stamp>now || now-stamp>330) return 0;
+-    for(int i=2;i<7;++i) if(!eq(v[i],"0") && !eq(v[i],"1")) return 0;
+-    return eq(v[4],"0") && (now-stamp>30 || eq(v[6],"0"));
++    if(BAD(GATE_FIELDS, !fields(x,v,7)) || BAD(GATE_VERSION, !eq(v[0],"v1")) || BAD(GATE_WIDTH, v[1].n>12) ||
++       BAD(GATE_TIME, !decimal(v[1],&stamp)) || BAD(GATE_FUTURE, stamp>now) || BAD(GATE_STALE, now-stamp>330)) return 0;
++    for(int i=2;i<7;++i) if(BAD_AT(GATE_BIT, i, !eq(v[i],"0") && !eq(v[i],"1"))) return 0;
++    if(BAD(GATE_HOLD, !eq(v[4],"0"))) return 0;
++    return !BAD(GATE_SHUTDOWN, now-stamp<=30 && !eq(v[6],"0"));
+@@ -92 +95 @@
+-    if(!complete(x)) return 0;
++    if(BAD(MOUNT_LINE, !complete(x))) return 0;
+@@ -96,0 +100 @@
++    storage_reject("MOUNT_DATA",0);
+@@ -102,5 +106,5 @@
+-    if(!m || !storage_gate(m->gate,m->uptime) || !data_mount(m->mounts) ||
+-       !exact(m->action,"idle") || !exact(m->level,"raid1") || !exact(m->disks,"2") ||
+-       !exact(m->min,"0") || !exact(m->max,"max") ||
+-       !exact(m->speed_min,"1000 (system)") || !exact(m->speed_max,"200000 (system)") ||
+-       !exact(m->degraded,"0") || !exact(m->mismatch,"0") || !exact(m->ext4_errors,"0"))
++    if(BAD(MD_INPUT, !m) || !storage_gate(m->gate,m->uptime) || !data_mount(m->mounts) ||
++       BAD(MD_ACTION, !exact(m->action,"idle")) || BAD(MD_LEVEL, !exact(m->level,"raid1")) || BAD(MD_DISKS, !exact(m->disks,"2")) ||
++       BAD(MD_MIN, !exact(m->min,"0")) || BAD(MD_MAX, !exact(m->max,"max")) ||
++       BAD(MD_SPEED_MIN, !exact(m->speed_min,"1000 (system)")) || BAD(MD_SPEED_MAX, !exact(m->speed_max,"200000 (system)")) ||
++       BAD(MD_DEGRADED, !exact(m->degraded,"0")) || BAD(MD_MISMATCH, !exact(m->mismatch,"0")) || BAD(MD_EXT4_ERRORS, !exact(m->ext4_errors,"0")))
+@@ -115 +119 @@
+-    if(!out || !m || !uptime(m->uptime,&now) || !complete(m->publication)) return HALT;
++    if(BAD(NULL_RESULT, !out) || BAD(MEMBER_INPUT, !m) || BAD(MEMBER_CLOCK, !uptime(m->uptime,&now)) || BAD(INPUT_LINE, !complete(m->publication))) return HALT;
+@@ -118 +122 @@
+-        if(!complete(seq)) return HALT;
++        if(BAD_AT(SEQ_LINE, i, !complete(seq))) return HALT;
+@@ -120 +124 @@
+-        if(!decimal(seq,&id[i]) || !id[i]) return HALT;
++        if(BAD_AT(SEQ_FORMAT, i, !decimal(seq,&id[i])) || BAD_AT(SEQ_ZERO, i, !id[i])) return HALT;
+@@ -122 +126 @@
+-    if(!id[0] || !id[1] || id[0]==id[1]) return HALT;
++    if(BAD(ID0_ZERO, !id[0]) || BAD(ID1_ZERO, !id[1]) || BAD(SAME_IDS, id[0]==id[1])) return HALT;
+@@ -124,2 +128,3 @@
+-    if(!decimal(take(&pub,'\n'),&published) ||
+-       published>now || now-published>330) return HALT;
++    if(BAD(INPUT_TIME, !decimal(take(&pub,'\n'),&published)) ||
++       BAD(INPUT_FUTURE, published>now) || BAD(INPUT_STALE, now-published>330)) return HALT;
++    storage_publication(published);
+@@ -129 +134 @@
+-        if(!fields(take(&pub,'\n'),v,9) || !decimal(v[0],&key)) return HALT;
++        if(BAD(MEMBER_FIELDS, !fields(take(&pub,'\n'),v,9)) || BAD(MEMBER_KEY, !decimal(v[0],&key))) return HALT;
+@@ -132,2 +137,2 @@
+-        if((seen & (1u<<i)) || !eq(v[2],"standby") || !eq(v[3],"-") || !eq(v[4],"-") ||
+-           !eq(v[5],"passed") || !eq(v[6],"good")) return HALT;
++        if(BAD_AT(DUPLICATE, i, (seen & (1u<<i))) || BAD_AT(POWER, i, !eq(v[2],"standby")) || BAD_AT(ATTR_TIME, i, !eq(v[3],"-")) || BAD_AT(TEMP, i, !eq(v[4],"-")) ||
++           BAD_AT(FW, i, !eq(v[5],"passed")) || BAD_AT(HEALTH, i, !eq(v[6],"good"))) return HALT;
+@@ -136,4 +141,4 @@
+-        if(!complete(h) || !fields(take(&h,'\n'),a,5) || h.n ||
+-           !decimal(a[0],&seq) || seq!=key || !eq(a[1],"passed") ||
+-           !eq(a[2],"good") || !decimal(a[3],&stamp) || stamp>published ||
+-           !eq(a[4],"yes")) return HALT;
++        if(BAD_AT(DIAG_LINE, i, !complete(h)) || BAD_AT(DIAG_FIELDS, i, !fields(take(&h,'\n'),a,5)) || BAD_AT(DIAG_TAIL, i, h.n) ||
++           BAD_AT(DIAG_KEY, i, !decimal(a[0],&seq)) || BAD_AT(DIAG_DISK, i, seq!=key) || BAD_AT(DIAG_FW, i, !eq(a[1],"passed")) ||
++           BAD_AT(DIAG_HEALTH, i, !eq(a[2],"good")) || BAD_AT(DIAG_TIME, i, !decimal(a[3],&stamp)) || BAD_AT(DIAG_FUTURE, i, stamp>published) ||
++           BAD_AT(DIAG_READY, i, !eq(a[4],"yes"))) return HALT;
+@@ -145,3 +150,3 @@
+-    if(seen!=3 || !exact(m->state[0],"in_sync") || !exact(m->state[1],"in_sync") ||
+-       m->shutdown!=ABSENT || m->maintenance!=ABSENT ||
+-       m->layout_hold!=ABSENT || m->layout_pending!=ABSENT) return HALT;
++    if(BAD_AT(MEMBER_MISSING, seen==1 ? 1 : 0, seen!=3) || BAD_AT(IN_SYNC, 0, !exact(m->state[0],"in_sync")) || BAD_AT(IN_SYNC, 1, !exact(m->state[1],"in_sync")) ||
++       BAD(SHUTDOWN, m->shutdown!=ABSENT) || BAD(MAINTENANCE, m->maintenance!=ABSENT) ||
++       BAD(LAYOUT_HOLD, m->layout_hold!=ABSENT) || BAD(LAYOUT_PENDING, m->layout_pending!=ABSENT)) return HALT;
+@@ -155 +160 @@
+-    return exact(action,"idle") ? REQUIRE_OBSERVATIONS : HALT;
++    return BAD(MD_RECHECK, !exact(action,"idle")) ? HALT : REQUIRE_OBSERVATIONS;
+--- a/health/health_reader.c
++++ b/health/health_reader.c
+@@ -115,0 +116,2 @@
++#include "veto.inc"
++
+@@ -223 +225 @@
+-    if(dir<0) return false;
++    if(BAD(INPUT_DIR, dir<0)) return false;
+@@ -225 +227 @@
+-    if(pub<0){ close(dir); return false; }
++    if(BAD(INPUT_OPEN, pub<0)){ close(dir); return false; }
+@@ -230,5 +232,6 @@
+-    bool same=!fstat(pub,&held) &&
+-        !fstatat(dir,"protection-input",&live,AT_SYMLINK_NOFOLLOW) &&
+-        held.st_dev==live.st_dev && held.st_ino==live.st_ino;
+-    if(close(pub)) same=false;
+-    if(close(dir) || !same) return false;
++    barrier("input");
++    bool same=!BAD(INPUT_FSTAT, fstat(pub,&held)) &&
++        !BAD(INPUT_LOOKUP, fstatat(dir,"protection-input",&live,AT_SYMLINK_NOFOLLOW)) &&
++        !BAD(INPUT_DEVICE, held.st_dev!=live.st_dev) && !BAD(INPUT_INODE, held.st_ino!=live.st_ino);
++    if(BAD(INPUT_CLOSE, close(pub))) same=false;
++    if(BAD(INPUT_DIR_CLOSE, close(dir)) || !same) return false;
+@@ -257,0 +261,2 @@
++    bool policy=!strcmp(path,"usr/lib/revival/storage-protection.sh");
++#define PIN_BAD(id, expr) ((expr) && (!policy || storage_reject(#id,0)))
+@@ -259 +264 @@
+-    if(fd<0) return false;
++    if(PIN_BAD(POLICY_OPEN, fd<0)) return false;
+@@ -261,3 +266,3 @@
+-    if(fstat(fd,&saved) || (mode &&
+-       ((saved.st_mode&07777)!=mode || saved.st_uid!=OWNER || saved.st_gid!=GROUP ||
+-        faccessat(root,path,(mode&0111)?R_OK|X_OK:R_OK,0)))){
++    if(PIN_BAD(POLICY_STAT, fstat(fd,&saved)) || (mode &&
++       (PIN_BAD(POLICY_MODE, (saved.st_mode&07777)!=mode) || PIN_BAD(POLICY_UID, saved.st_uid!=OWNER) || PIN_BAD(POLICY_GID, saved.st_gid!=GROUP) ||
++        PIN_BAD(POLICY_ACCESS, faccessat(root,path,(mode&0111)?R_OK|X_OK:R_OK,0))))){
+@@ -274 +279 @@
+-        if(got<0 || total+(size_t)got>1024*1024){ close(fd); return false; }
++        if(PIN_BAD(POLICY_READ, got<0) || PIN_BAD(POLICY_SIZE, total+(size_t)got>1024*1024)){ close(fd); return false; }
+@@ -280,5 +285,7 @@
+-    bool same=!fstatat(root,path,&after,AT_SYMLINK_NOFOLLOW) &&
+-        saved.st_dev==after.st_dev && saved.st_ino==after.st_ino &&
+-        saved.st_uid==after.st_uid && saved.st_gid==after.st_gid &&
+-        saved.st_size==after.st_size && saved.st_mode==after.st_mode;
+-    return close(fd)==0 && total && same && !strcmp(expected,digest);
++    bool same=!PIN_BAD(POLICY_LOOKUP, fstatat(root,path,&after,AT_SYMLINK_NOFOLLOW)) &&
++        !PIN_BAD(POLICY_CHANGED_DEV, saved.st_dev!=after.st_dev) && !PIN_BAD(POLICY_CHANGED_INO, saved.st_ino!=after.st_ino) &&
++        !PIN_BAD(POLICY_CHANGED_UID, saved.st_uid!=after.st_uid) && !PIN_BAD(POLICY_CHANGED_GID, saved.st_gid!=after.st_gid) &&
++        !PIN_BAD(POLICY_CHANGED_SIZE, saved.st_size!=after.st_size) && !PIN_BAD(POLICY_CHANGED_MODE, saved.st_mode!=after.st_mode);
++    return !PIN_BAD(POLICY_CLOSE, close(fd)) && !PIN_BAD(POLICY_EMPTY, !total) &&
++        same && !PIN_BAD(POLICY_DIGEST, strcmp(expected,digest));
++#undef PIN_BAD
+@@ -444,2 +451 @@
+-#define PROTECT "run/revival-storage-protection/"
+-static bool settled(int fd)
++static bool settled(int fd,int offset)
+@@ -447,2 +453,12 @@
+-    return presence(fd,PROTECT "pending")==ABSENT &&
+-           presence(fd,PROTECT "overflow")==ABSENT;
++    char *m=diag.markers+offset;
++    m[0]=marker(fd,PROTECT "pending");
++    if(m[0]!='0'){
++        storage_reject(m[0]=='1'?"PENDING":"PENDING_STAT",offset/2+1);
++        return false;
++    }
++    m[1]=marker(fd,PROTECT "overflow");
++    if(m[1]!='0'){
++        storage_reject(m[1]=='1'?"OVERFLOW":"OVERFLOW_STAT",offset/2+1);
++        return false;
++    }
++    return true;
+@@ -453 +469,4 @@
+-    if(!settled(g->fd)) return "storage";
++    memset(&diag,0,sizeof(diag));
++    memcpy(diag.markers,"------",6);
++    diag.generation=generation(g->fd);
++    if(!settled(g->fd,0)) return "storage";
+@@ -455 +474 @@
+-    if(gate<0) return "storage";
++    if(BAD(GATE_OPEN, gate<0)) return "storage";
+@@ -458,5 +477,6 @@
+-    bool stable=!fstat(gate,&held) &&
+-        !fstatat(g->fd,PROTECT "gate",&live,AT_SYMLINK_NOFOLLOW) &&
+-        held.st_dev==live.st_dev && held.st_ino==live.st_ino &&
+-        settled(g->fd);
+-    if(close(gate) || !stable) return "storage";
++    barrier("gate");
++    bool stable=!BAD(GATE_FSTAT, fstat(gate,&held)) &&
++        !BAD(GATE_LOOKUP, fstatat(g->fd,PROTECT "gate",&live,AT_SYMLINK_NOFOLLOW)) &&
++        !BAD(GATE_DEVICE, held.st_dev!=live.st_dev) &&
++        !BAD(GATE_INODE, held.st_ino!=live.st_ino) && settled(g->fd,2);
++    if(BAD(GATE_CLOSE, close(gate)) || !stable) return "storage";
+@@ -488,2 +508,7 @@
+-        if(!why && expected>1 && (s->observed<prev.observed || s->published<prev.published ||
+-           memcmp(s->id,prev.id,sizeof(prev.id)) || memcmp(s->stamp,prev.stamp,sizeof(prev.stamp))))
++        if(!why && expected>1 && (
++           BAD(CLOCK_BACK, s->observed<prev.observed) ||
++           BAD(INPUT_BACK, s->published<prev.published) ||
++           BAD_AT(ID_CHANGED, 0, s->id[0]!=prev.id[0]) ||
++           BAD_AT(ID_CHANGED, 1, s->id[1]!=prev.id[1]) ||
++           BAD_AT(STAMP_CHANGED, 0, s->stamp[0]!=prev.stamp[0]) ||
++           BAD_AT(STAMP_CHANGED, 1, s->stamp[1]!=prev.stamp[1])))
+@@ -493 +518,3 @@
+-        int len=why ? snprintf(out,sizeof(out),"%s%u fail=%s,1\n",prefix,expected,why)
++        int len=why && !strcmp(why,"storage")
++            ? storage_frame(g->fd,out,sizeof(out),prefix,expected)
++            : why ? snprintf(out,sizeof(out),"%s%u fail=%s,1\n",prefix,expected,why)
