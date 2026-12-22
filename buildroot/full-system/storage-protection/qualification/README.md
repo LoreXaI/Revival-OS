@@ -54,3 +54,16 @@ JSON_PREFIX="$HOSTJSON" python3 -B qualification/strategies.py > "$LAB/strategie
 ```
 
 Per le contese usare Linux, procfs con wchan e un singolo core. La fase work precede la possibile presa breve del lock, acquired rappresenta il tratto subito successivo alla presa e reading include la rivalidazione. I tre interventi sono ritardo, sospensione con ripresa e terminazione. Le durate dipendono dallo scheduler. Gli esperimenti con lock condivisi rimangono nel test. I servizi distribuiti non detengono tali lock attraverso RPC o attività prolungate.
+
+## Attesa di una decisione pendente
+
+Dalla directory storage-protection usare gli stessi prerequisiti della prova transazionale. Le due compilazioni usano la fixture di test, senza rete o accesso a servizi. La shell BusyBox viene eseguita sul sistema ospitante in entrambi i casi.
+
+```bash
+JSON_PREFIX="$HOSTJSON" python3 -B qualification/test-pending.py > "$LAB/pending-host.json"
+CC="$ARMCC" CFLAGS='-static -D_FILE_OFFSET_BITS=64' JSON_PREFIX="$ARMJSON" \
+    RUNNER="$QARM -cpu arm926" python3 -B qualification/test-pending.py > "$LAB/pending-arm.json"
+cmp "$LAB/pending-host.json" "$LAB/pending-arm.json"
+```
+
+La prova trattiene evaluate.lock per fare accodare una rivalutazione. Il lettore osserva la coda e poi il risultato finale. I controlli interni della prova conoscono anche gli eventi fra le due osservazioni. I valori simulati di uptime determinano ordine e isteresi. Nessun tempo di attesa sul NAS deriva da questi valori.
