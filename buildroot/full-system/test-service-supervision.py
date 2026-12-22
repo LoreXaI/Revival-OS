@@ -81,6 +81,8 @@ with TemporaryDirectory(prefix="revival-service-supervision-") as temporary:
                      'test ! -e /proc/$$/fd/8 && test ! -e /proc/$$/fd/9 || exit 1\n'
                      f'touch "{protection}/drained"\n')
     drain.chmod(0o700)
+    (fixture / "guard").write_text("storage_guard() { protect_fresh=1 protect_token=current protect_shutdown=0; }\n"
+                                   "storage_guard_same() { [ \"$1\" = current ]; }\n")
     script = fixture / "supervisor"
     fixture_script(
         (HERE / "revival-supervise").read_text(), script,
@@ -89,7 +91,7 @@ with TemporaryDirectory(prefix="revival-service-supervision-") as temporary:
             "/sys/class/block/md0/md": md,
             "/usr/libexec/revival/storage-protection": drain,
             "/run/revival-storage-protection": protection,
-            "/usr/lib/revival/storage-protection.sh": fixture / "absent",
+            "/usr/lib/revival/storage-protection.sh": fixture / "guard",
             "/run/revival-smb/": str(service) + "/",
             "/run/revival-nfs-read-only/": str(fixture / "nfs") + "/",
             "/run/revival-rtorrent/": str(fixture / "rtorrent") + "/",

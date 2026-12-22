@@ -323,10 +323,11 @@ resume_services() {
         rm -f -- "$runtime/services"
         blocked service_failed
     fi
-    if [ -r "$guard" ]; then
-        . "$guard"
-        storage_guard && [ "$protect_fresh:$protect_shutdown" = 1:0 ] || return 0
-    fi
+    local launch_token
+    [ -r "$guard" ] || return 0
+    . "$guard"
+    storage_guard && [ "$protect_fresh:$protect_shutdown" = 1:0 ] || return 0
+    launch_token=$protect_token
     for service in $(cat "$runtime/services"); do
         case "$service" in
             S52revival-smb|S53revival-nfs) paused=0 ;;
@@ -338,7 +339,7 @@ resume_services() {
             *) blocked service_failed ;;
         esac
         [ -x "/etc/init.d/$service" ] || continue
-        if [ "$paused" = 0 ]; then
+        if [ "$paused" = 0 ] && storage_guard_same "$launch_token"; then
             if "/etc/init.d/$service" start 6>&-; then continue; fi
             failed=yes
         fi

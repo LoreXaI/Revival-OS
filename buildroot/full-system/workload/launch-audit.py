@@ -19,7 +19,7 @@ DISPATCH = {
     "etc/init.d/S50crond": "f95a35e05520a86da3770cb051eab3ad411385bb8ae505cb5ec4c7821821aa8a",
     # In normal mode only, drain pending protection input without inheriting
     # either supervisor lock. No worker is started for an empty queue.
-    "usr/sbin/revival-supervise": "ed83fb7a6919da8d3755edece80768fb2e0ae3f665200ddbd7523ae3483d1a7a",
+    "usr/sbin/revival-supervise": "313dfe956fca8536f8ebf1ee65e8ee9730d61bdf25a43e0c443898bc3979d2d9",
     # fs/cpio/init mounts devtmpfs and execs BusyBox init.
     "init": "b2b964a5b67f90fece2c83dad0986ae44189fc1b7128c5ed9a38c0ca38e89c90",
 }

@@ -232,6 +232,22 @@ static bool partial_download_target(json_t *body)
            !strcmp(state, "erroneous") || !strcmp(state, "insufficient_disk");
 }
 
+/* Only called for allowlisted routes. A result selected in the search
+ * screen is also a new acquisition. Pause, stop and deletion stay usable. */
+static bool starts_download(const char *method, const char *route, const char *body, size_t length)
+{
+    if (!strcmp(method,"POST"))
+        return !strcmp(route,"downloads") || !strncmp(route,"search/results/",15);
+    if (strcmp(method,"PATCH") || strncmp(route,"downloads",9) || !length)
+        return false;
+    json_auto_t *value = json_loadb(body, length, JSON_REJECT_DUPLICATES, NULL);
+    json_t *action = json_object_get(value,"action");
+    if (!value) return true;
+    if (!action) return false;
+    const char *name = json_string_value(action);
+    return !name || (strcmp(name,"stop") && strcmp(name,"pause"));
+}
+
 static bool safe_body(const char *method, const char *route, const char *body, size_t length)
 {
     bool link = !strcmp(method, "POST") && !strcmp(route, "downloads");
@@ -304,6 +320,10 @@ static int64_t monotonic_ms(void)
     return (int64_t)now.tv_sec * 1000 + now.tv_nsec / 1000000;
 }
 
+/* One request per CGI process. Retain the original generation through
+ * local authentication, including an eventual second API dispatch. */
+static struct revival_ticket acquisition;
+static int acquisition_required;
 static long request(const char *route, const char *method, const char *input, size_t length,
                     const char *authorization, bool login, struct bytes *result, int64_t deadline)
 {
@@ -342,6 +362,12 @@ static long request(const char *route, const char *method, const char *input, si
     curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, receive);
     curl_easy_setopt(curl, CURLOPT_WRITEDATA, result);
     long status = 0;
+    if (!login && acquisition_required && !revival_revalidate(&acquisition)) {
+        curl_slist_free_all(headers);
+        curl_easy_cleanup(curl);
+        explicit_bzero(header, sizeof(header));
+        return -409;
+    }
     CURLcode outcome = curl_easy_perform(curl);
     if (outcome == CURLE_OK)
         curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &status);
@@ -494,8 +520,6 @@ int main(void)
     bool post = strcmp(method, "GET") != 0;
     if (post && !same_origin())
         return json_reply(403, "{\"error\":\"origin\"}");
-    if (!strcmp(method,"POST") && !strcmp(route,"downloads") && revival_acquisition_blocked())
-        return json_reply(409, "{\"error\":\"storage_protection_active\"}");
     const char *size = variable("CONTENT_LENGTH");
     if (strlen(size) > 5 || size[strspn(size, "0123456789")])
         return json_reply(400, "{\"error\":\"length\"}");
@@ -504,6 +528,9 @@ int main(void)
     if (length > REQUEST_LIMIT || (!post && length) ||
         (post && (fread(body, 1, length, stdin) != length || !safe_body(method, route, body, length))))
         return json_reply(400, "{\"error\":\"body\"}");
+    acquisition_required = starts_download(method, route, body, length);
+    if (acquisition_required && !revival_permit(&acquisition))
+        return json_reply(409, "{\"error\":\"storage_protection_active\"}");
     for (const char *p = uri + path_length; *p; ++p)
         if ((unsigned char)*p <= 32 || (unsigned char)*p >= 127 || *p == '#')
             return json_reply(400, "{\"error\":\"query\"}");
@@ -523,6 +550,10 @@ int main(void)
         }
     }
     explicit_bzero(bearer, sizeof(bearer));
+    if (code == -409) {
+        free(result.data);
+        return json_reply(409, "{\"error\":\"storage_protection_active\"}");
+    }
     if (code < 200 || code > 599 || internal_auth_error(code, &result)) {
         free(result.data);
         return json_reply(503, "{\"error\":\"amule_unavailable\"}");

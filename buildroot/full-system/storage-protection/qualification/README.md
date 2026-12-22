@@ -38,3 +38,19 @@ Non eseguire guest.sh sul PC. Lo script è il processo iniziale del solo guest u
 In ciascuno dei due avvii, 32 valutazioni per variante riempiono la cronologia e scaldano la cache. Seguono 32 coppie ad ordine alternato. Il secondo avvio inverte il primo ordine. Il misuratore esegue un processo per valutazione, senza hook sulle due build cronometrate. wait4 fornisce CPU utente e sistema del figlio, massimo RSS e fault minori. Il monotono comprende fork, exec e attesa del padre. Conservare separatamente i due avvii e riferire il costo medio della CPU e la mediana delle durate. Considerare la granularità del kernel e il clock virtuale icount shift 3. L'RSS riguarda il processo. La dimensione di history è quella dei dati serializzati, senza allocatore o metadati tmpfs.
 
 Per ritirare la prova basta rimuovere la radice sintetica e il disco generati nel LAB dopo aver conservato console, impronte, log dei test e guest.json. Non sono richiesti mount sull'host, rete o modifiche al NAS.
+
+## Seconda revisione, permesso locale
+
+La sorgente storica in LEG serve anche per l'oracolo SD1. La nuova shell usa gate-proof. Il replay corrente comprende sei interruzioni nel guest, inclusa la pubblicazione della prova prima del rilascio della coda. Non confrontare come se fossero lo stesso binario le stime del primo prototipo e le misure di questa revisione.
+
+Dalla directory storage-protection, su una macchina di laboratorio con BusyBox e compilatore C++17, eseguire anche i test seguenti. ARM_ROOT indica la radice ARM completa con runtime C++. I test del client compilano i frammenti di decisione e compensazione delle sorgenti effettive. I comandi RPC sono simulati.
+
+```bash
+JSON_PREFIX="$HOSTJSON" python3 -B test-client-dispatch.py
+QEMU_LD_PREFIX="$ARM_ROOT" RUNNER="$QARM -cpu arm926" CC="$ARMCC" CXX="${ARMCC%gcc}g++" \
+    JSON_PREFIX="$ARMJSON" python3 -B test-client-dispatch.py
+python3 -B test-shell-revalidation.py
+JSON_PREFIX="$HOSTJSON" python3 -B qualification/strategies.py > "$LAB/strategies.json"
+```
+
+Per le contese usare Linux, procfs con wchan e un singolo core. La fase work precede la possibile presa breve del lock, locked rappresenta il tratto subito successivo alla presa e reading include la rivalidazione. I tre interventi sono ritardo, sospensione con ripresa e terminazione. Le durate dipendono dallo scheduler. Gli esperimenti con lock condivisi rimangono nel test. I servizi distribuiti non detengono tali lock attraverso RPC o attività prolungate.

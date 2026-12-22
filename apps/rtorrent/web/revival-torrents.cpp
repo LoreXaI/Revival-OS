@@ -66,6 +66,22 @@ constexpr size_t rpcLimit = 1024 * 1024;
 constexpr size_t jsonLimit = 7900;
 constexpr int pageSize = 32;
 constexpr int importReceiveSeconds = 12;
+// One CLI invocation processes exactly one request, including nested RPCs.
+struct StorageChanged {};
+revival_ticket acquisition{};
+
+bool requiresPermit(std::string_view action) {
+    return action == "add" || action == "add-file" || action == "prepare-magnet" ||
+           action == "apply-magnet" || action == "resume" || action == "recheck";
+}
+
+void beforeDispatch(std::string_view method) {
+    if ((method == "load.verbose" || method == "load.start_verbose" || method == "d.start" ||
+         method == "d.check_hash" || method == "revival.verify_only.recheck") &&
+        !revival_revalidate(&acquisition)) throw StorageChanged{};
+}
+
+
 struct Invalid {};
 struct Offline {};
 struct Rejected {};
@@ -108,7 +124,7 @@ std::string readInput(size_t limit) {
     return input;
 }
 
-std::string sendScgi(const char* data, size_t size, int receiveSeconds) {
+std::string sendScgi(const char* data, size_t size, int receiveSeconds, const char* method) {
     struct stat path{};
     if (lstat(SOCKET_PATH, &path) || !S_ISSOCK(path.st_mode) ||
         path.st_uid != PEER_UID || (path.st_mode & 077)) throw Offline{};
@@ -134,6 +150,9 @@ std::string sendScgi(const char* data, size_t size, int receiveSeconds) {
     headers.append("\0SCGI\0" "1\0", 8);
     std::string frame = std::to_string(headers.size()) + ":" + headers + ",";
     frame.append(data, size);
+    // Keep teardown, stop and compensation commands available after a veto.
+    // Once the first byte is sent, SCGI provides no revocation guarantee.
+    beforeDispatch(method);
     for (size_t offset = 0; offset < frame.size();) {
         ssize_t sent = send(connection.fd, frame.data() + offset, frame.size() - offset, MSG_NOSIGNAL);
         if (sent <= 0) throw Offline{};
@@ -193,7 +212,7 @@ public:
         xmlrpc_serialize_call(&env, xml.get(), method, args);
         check();
         const auto reply = sendScgi(static_cast<const char*>(xmlrpc_mem_block_contents(xml.get())),
-                                    xmlrpc_mem_block_size(xml.get()), receiveSeconds);
+                                    xmlrpc_mem_block_size(xml.get()), receiveSeconds, method);
         Value response(xmlrpc_parse_response(&env, reply.data(), reply.size()));
         if (allowMissing && env.fault_occurred && env.fault_code == XMLRPC_TYPE_ERROR &&
             !strcmp(env.fault_string, "Could not find info-hash.")) return {};
@@ -1371,6 +1390,14 @@ Json admitTorrent(Rpc& rpc, const TorrentMetadata& metadata, std::string input,
     waitLoaded(hash);
     std::vector<std::string> held;
     held.reserve(plan.conflicts.size());
+    const auto cancelUnstarted = [&]() {
+        rpc.call("d.erase", target(rpc, hash).get());
+        // The payload could only have been opened for reading. A failed
+        // release leaves its predecessor blocked until reviewed again.
+        for (const auto& predecessor : held) {
+            try { releaseSessionHold(rpc, predecessor, hash); } catch (...) {}
+        }
+    };
     try {
         setString(rpc, "d.tied_to_file.set", hash, "");
         setString(rpc, "d.directory_base.set", hash, plan.directory);
@@ -1389,6 +1416,7 @@ Json admitTorrent(Rpc& rpc, const TorrentMetadata& metadata, std::string input,
             setCustom(rpc, predecessor, "revival_hold", hash);
             durableSession(rpc, predecessor, hash);
         }
+        if (!revival_revalidate(&acquisition)) throw StorageChanged{};
         if (options.verifyOnly) {
             rpc.call("d.check_hash", target(rpc, hash).get());
         } else {
@@ -1396,16 +1424,19 @@ Json admitTorrent(Rpc& rpc, const TorrentMetadata& metadata, std::string input,
             durableSession(rpc, hash, "", &options);
         }
     } catch (...) {
-        rpc.call("d.erase", target(rpc, hash).get());
-        // The payload could only have been opened for reading. A failed
-        // release leaves its predecessor blocked until reviewed again.
-        for (const auto& predecessor : held) {
-            try { releaseSessionHold(rpc, predecessor, hash); } catch (...) {}
-        }
+        cancelUnstarted();
         throw;
     }
-    if (options.explicitMode && !options.verifyOnly)
-        rpc.call("d.start", target(rpc, hash).get());
+    if (options.explicitMode && !options.verifyOnly) {
+        try {
+            rpc.call("d.start", target(rpc, hash).get());
+        } catch (const StorageChanged&) {
+            // Definitely rejected before dispatch. A lost response after
+            // sending the command cannot safely trigger this rollback.
+            cancelUnstarted();
+            throw;
+        }
+    }
     return options.explicitMode ?
         Json(json_pack("{s:b,s:s,s:s}", "accepted", true, "hash", hash.c_str(),
                        "directory", plan.directory.c_str())) :
@@ -1595,9 +1626,20 @@ void resumeImport(Rpc& rpc, const std::string& hash, bool confirmDownload) {
     }
 
     if (verification) {
+        if (!revival_revalidate(&acquisition)) throw StorageChanged{};
         releaseSessionHold(rpc, hash, "verify");
     }
-    rpc.call("d.start", target(rpc, hash).get());
+    try {
+        rpc.call("d.start", target(rpc, hash).get());
+    } catch (const StorageChanged&) {
+        // This veto precedes the first byte of d.start. Never infer that
+        // a transport failure means the daemon has not started the item.
+        if (verification) {
+            setCustom(rpc, hash, "revival_hold", "verify");
+            durableSession(rpc, hash, "verify");
+        }
+        throw;
+    }
 }
 
 std::vector<std::string> heldPredecessors(Rpc& rpc, const std::string& successor) {
@@ -1856,8 +1898,7 @@ int main(int argc, char** argv) {
         action != "peers" && action != "queue" && action != "files" && action != "trackers" &&
         action != "pieces" && action != "file-priority" && action != "announce" && action != "stop")
         return error(2, "invalid_request", "Operazione torrent non valida.");
-    if ((action == "add" || action == "add-file" || action == "prepare-magnet" ||
-         action == "apply-magnet" || action == "resume") && revival_acquisition_blocked())
+    if (requiresPermit(action) && !revival_permit(&acquisition))
         return error(3, "storage_protection_active", "Nuove acquisizioni sospese dalla protezione storage.");
     try {
         int offset = 0;
@@ -1874,6 +1915,8 @@ int main(int argc, char** argv) {
         auto result = command(action, offset, argc == 3 && action != "list" ? argv[2] : nullptr);
         if (!result || json_dumpf(result.get(), stdout, JSON_COMPACT)) return 4;
         putchar('\n');
+    } catch (const StorageChanged&) {
+        return error(3, "storage_protection_active", "Autorizzazione storage cambiata.");
     } catch (const Invalid&) {
         return error(2, "invalid_request", action == "add" || action == "add-file" || action == "prepare-magnet"
                      ? "File .torrent o link magnet non valido." : "Dati torrent non validi.");

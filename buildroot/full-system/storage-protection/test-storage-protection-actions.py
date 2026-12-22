@@ -2,6 +2,7 @@
 """Exercise the actual service protection script with isolated service stubs."""
 
 import fcntl
+import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -59,7 +60,8 @@ esac
 """)
     guard = (SOURCE / "storage-protection.sh").read_text().replace(
         "/run/revival-storage-protection", str(runtime)
-    ).replace("/proc/uptime", str(root / "uptime"))
+    ).replace("/proc/uptime", str(root / "uptime")).replace(
+        "0:0:1:644", f"{os.geteuid()}:{os.getegid()}:1:644")
     (root / "guard.sh").write_text(guard)
     source = (SOURCE / "storage-protection-actions").read_text()
     for before, after in (
@@ -81,7 +83,12 @@ esac
     action.chmod(0o755)
 
     def evaluate(flags, stamp=100, rc=0):
-        (runtime / "gate").write_text(f"v1 {stamp} {flags}\n")
+        gate = runtime / "gate"
+        gate.write_text(f"v1 {stamp} {flags}\n")
+        proof = runtime / "gate-proof"
+        proof.write_text(f"v1 1 {gate.stat().st_ino} {stamp} {flags} {flags}\n")
+        gate.chmod(0o644)
+        proof.chmod(0o644)
         assert subprocess.run([action], timeout=4).returncode == rc
 
     evaluate("1 1 1 0 0", stamp=101)
@@ -173,6 +180,14 @@ esac
         confirm(b"4\n", 1)
         path.unlink()
         episode.write_bytes(b"5\n")
+    # Same episode, timestamp, gate inode and bits. A newer evaluation
+    # published during the UART probe must not reserve this old request.
+    script(change, f"""echo "v1 2 $(stat -c %i '{runtime}/gate') 100 {trigger} 2 2 2 0 2" >'{runtime}/gate-proof'
+touch '{changed}'
+""")
+    evaluate(trigger)
+    assert changed.exists()
+    confirm(b"4\n", 1)
     change.unlink()
 
     script(root / "mv", "exit 1\n")

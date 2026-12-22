@@ -34,7 +34,7 @@ LEGACY = {
     'generation.h': 'bf9f7729ab5c133e33e1c43655e228b68c5a7ce0f6aad1a8f57c91b7a4892d63',
 }
 RUN = '/run/revival-storage-protection'
-PHASES = ('prepared', 'gate', 'history', 'dequeue')
+PHASES = ('prepared', 'gate', 'history', 'proof', 'dequeue')
 OPEN = '0 0 0 0 0'
 STOP = '1 1 1 0 0'
 PAUSED = '1 0 0 0 0'
@@ -83,6 +83,8 @@ def build(tmp, old):
     code = (HERE/'admission.h').read_text().replace(RUN, RUN[1:])
     assert 'status.st_uid==0' in code and 'clock_gettime(CLOCK_BOOTTIME,&uptime)' in code
     code = code.replace('status.st_uid==0', 'status.st_uid==geteuid()')
+    code = code.replace('status.st_gid==0', 'status.st_gid==getegid()')
+    code = code.replace('s.st_uid==0', 's.st_uid==geteuid()').replace('s.st_gid==0','s.st_gid==getegid()')
     code = code.replace('clock_gettime(CLOCK_BOOTTIME,&uptime)', 'fixture_clock(&uptime)')
     code = """#define _GNU_SOURCE
 #include <time.h>
@@ -102,6 +104,8 @@ static int fixture_clock(struct timespec *t) {
     commands['native'] = runner + [str(tmp/'native')]
     shell = (HERE/'storage-protection.sh').read_text().replace(RUN, RUN[1:])
     shell = shell.replace('/proc/uptime', 'proc/uptime')
+    assert shell.count('prefix=0:0:1:644') == 1
+    shell = shell.replace('prefix=0:0:1:644', f'prefix={os.geteuid()}:{os.getegid()}:1:644')
     commands['guard'] = ['busybox', 'sh', '-c', shell + """
 storage_guard || exit 99
 echo "$protect_p2p $protect_index $protect_maintenance $protect_capacity $protect_shutdown $protect_fresh"
@@ -148,6 +152,14 @@ class Case(Lab):
                         env=dict(os.environ, FIXTURE_NOW=now))
         assert result.returncode == int(flags[0]), (flags, result)
 
+    def unverifiable(self):
+        # A legacy producer can still publish gate v1. Without a matching
+        # proof the new readers must deny the request, even with clear bits.
+        shell = sp.run(self.commands['guard'], cwd=self.path, capture_output=True, timeout=4)
+        assert shell.returncode == 99 and not shell.stdout
+        env = dict(os.environ, FIXTURE_NOW='3210')
+        assert sp.run(self.commands['native'], cwd=self.path, env=env, timeout=4).returncode == 1
+
     def blocked(self):
         assert self.pending.is_file()
         self.readers(STOP, 0)
@@ -156,12 +168,15 @@ class Case(Lab):
         assert not self.pending.exists() and not self.prepared.exists()
         assert not (self.r/'gate.next').exists() and not (self.r/'overflow').exists()
         assert self.gate.read_text() == f'v1 {stamp} {flags}\n', self.gate.read_bytes()
-        for name, mode in (('gate', 0o644), ('history', 0o600)):
+        for name, mode in (('gate', 0o644), ('gate-proof', 0o644), ('history', 0o600)):
             st = (self.r/name).lstat()
             assert st.st_nlink == 1 and st.st_uid == os.geteuid() and st.st_mode & 0o7777 == mode
         history = self.read('history')
         assert history['gate'] == self.gate.read_text()
         assert history['gate_inode'] == self.gate.stat().st_ino
+        assert history['gate_proof'] == (self.r/'gate-proof').read_text()
+        assert history['gate_proof'].startswith(
+            f"v1 {history['evaluated_id']} {history['gate_inode']} {stamp} {flags} ")
         assert history['receipts'][-1]['gate_published'] is True
         assert history['receipts'][-1]['gate'] == history['gate']
         ids = [r['id'] for r in history['receipts']]
@@ -172,7 +187,7 @@ class Case(Lab):
 
     def snapshot(self):
         return {name: ((self.r/name).stat().st_ino, (self.r/name).read_bytes())
-                for name in ('gate', 'history', 'status.json', 'pending', 'history.prepared', 'gate.next', 'overflow')
+                for name in ('gate', 'gate-proof', 'history', 'status.json', 'pending', 'history.prepared', 'gate.next', 'overflow')
                 if (self.r/name).exists()}
 
     def baseline(self, t=3209, legacy=False):
@@ -182,7 +197,11 @@ class Case(Lab):
         for i, disk in enumerate(('sdb', 'sdc')):
             self.write(f'sys/class/block/{disk}/diskseq', f'{81+i}\n')
         self.invoke(legacy=legacy)
-        self.readers(OPEN)
+        if legacy:
+            assert not (self.r/'gate-proof').exists()
+            self.unverifiable()
+        else:
+            self.readers(OPEN)
         assert self.gate.read_text() == f'v1 {t} {OPEN}\n'
         self.at(3210)
 
@@ -205,7 +224,7 @@ def interrupt(f, crash='', fail=''):
     assert f.gate.read_text() == ('v1 3210 '+STOP+'\n' if visible else 'v1 3209 '+OPEN+'\n')
     if crash != 'dequeue':
         f.blocked()
-    staged = crash in ('prepared', 'gate') or bool(fail)
+    staged = crash in ('prepared', 'gate') or fail in ('gate', 'history')
     assert f.prepared.exists() == staged
     if staged:
         assert f.prepared.stat().st_mode & 0o7777 == 0o600
@@ -257,7 +276,7 @@ def prestage(f, target=''):
     assert not f.prepared.exists()
     assert (f.r/'gate.next').exists() == (target != 'gate.next')
     pending, = f.read('pending')
-    for key in ('gate', 'history'):
+    for key in ('gate', 'gate-proof', 'history'):
         assert f.snapshot()[key] == state[key]
     f.mount.write_bytes(b'')
     f.at(3211)
@@ -369,8 +388,8 @@ def replaced_gate(f):
 
 
 def reader_overlap(f, reader):
-    # A witnessed limitation of the existing readers, not an admission test.
-    # A response already sampled before publication can still report OPEN.
+    # Overlap the last identity checks, not the action after the response.
+    # The earlier proof and newly published gate no longer form a pair.
     f.baseline()
     env = dict(os.environ, FIXTURE_NOW='3210', FIXTURE_READER_WAIT='1')
     with sp.Popen(f.commands[reader], cwd=f.path, env=env, stdin=sp.PIPE,
@@ -381,14 +400,14 @@ def reader_overlap(f, reader):
             f.invoke(crash='gate')
             assert f.pending.exists() and f.gate.read_text() == f'v1 3210 {STOP}\n'
             output = p.communicate('go\n', timeout=5)[0]
-            assert p.returncode == 0 and output.strip() == (OPEN+' 1' if reader=='ash-wait' else '')
+            assert p.returncode == (99 if reader == 'ash-wait' else 1) and not output
         finally:
             if p.poll() is None:
                 p.kill()
     f.blocked()
     f.invoke('drain')
     f.committed(3210, STOP)
-    print('LIMIT', reader, 'in-flight old snapshot OPEN, new reader STOP')
+    print('DENY', reader, 'in-flight replaced gate, new reader STOP')
 
 
 def legacy_witness(f, t):
@@ -402,7 +421,7 @@ def legacy_witness(f, t):
     f.invoke('drain', legacy=True)
     assert f.gate.read_text() == f'v1 3210 {OPEN}\n'
     assert len(f.read('history')['receipts']) == 2
-    f.readers(OPEN)
+    f.unverifiable()
 
 
 def migrate(f):
@@ -417,6 +436,7 @@ def migrate(f):
     f.at(3211)
     f.invoke(legacy=True)
     assert f.gate.read_text() == f'v1 3211 {PAUSED}\n'
+    f.unverifiable()  # old gate, stale proof from the earlier writer
     f.at(3241)
     f.invoke()
     assert len(f.committed(3241, OPEN)['receipts']) == 4
@@ -616,7 +636,7 @@ def main():
             print('SKIP legacy comparison')
         for name in PHASES:
             run('crash-'+name, interrupt, crash=name)
-        for name in ('gate', 'history'):
+        for name in ('gate', 'history', 'gate-proof'):
             run('EIO-'+name, interrupt, fail=name)
         run('crash-staging', prestage)
         for name in ('gate.next', 'history.prepared'):

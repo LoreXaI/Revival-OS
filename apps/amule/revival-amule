@@ -287,13 +287,14 @@ stop() {
 
 start() {
     local versions version worker_pid worker_stamp failure limit=45
-    if [ -r /usr/lib/revival/storage-protection.sh ]; then
-        . /usr/lib/revival/storage-protection.sh
-        if storage_guard && [ "$protect_p2p" = 1 ]; then
-            if [ "${1:-}" = boot ]; then return 0; fi
-            fail 3 storage_protection_active
-        fi
+    local launch_token
+    . /usr/lib/revival/storage-protection.sh
+    if ! storage_guard || [ "$protect_fresh:$protect_p2p" != 1:0 ]; then
+        if [ "${1:-}" = boot ]; then return 0; fi
+        fail 3 storage_protection_active
     fi
+    launch_token=$protect_token
+    if [ "${1:-}" = resume ] && [ "$launch_token" != "$2" ]; then fail 3 storage_protection_active; fi
     validated_settings
     if [ "${1:-}" = boot ] && [ "$autostart" != true ]; then return 0; fi
     [ "$enabled" = true ] || fail 3 service_disabled
@@ -313,7 +314,8 @@ start() {
         fail 4 package_materialization_failed
     versions=$(cat "$amule_payload/.version")
     [ "$version" = "$versions" ] || fail 3 package_changed
-    nohup "$0" worker "$version" </dev/null >"$runtime/start.log" 2>&1 7>&- 8>&- &
+    storage_guard_same "$launch_token" || fail 3 storage_protection_active
+    nohup "$0" worker "$version" "$launch_token" </dev/null >"$runtime/start.log" 2>&1 7>&- 8>&- &
     worker_pid=$!
     worker_stamp=$(proc_start "$worker_pid") || fail 4 service_start_failed
     while [ "$limit" -gt 0 ]; do
@@ -586,6 +588,9 @@ cleanup_worker() {
 }
 
 worker() {
+    local launch_token=$2
+    . /usr/lib/revival/storage-protection.sh
+    storage_guard_same "$launch_token" && [ "$protect_p2p" = 0 ] || fail 3 storage_protection_active
     local expected=$1 scratch limit secret next_api_retry=0 now ignored last_error raid_snapshot
     runtime_ok || fail 4 runtime_unavailable
     exec 9> "$service_lock"
@@ -620,6 +625,7 @@ worker() {
     secret=$(random_hex 32)
     printf '%s\n' "$secret" | grep -Eq '^[0-9a-f]{64}$' || fail 4 random_unavailable
     printf '%s\n' "$secret" | "$enter" amuleapi --config-dir=/api-state --set-admin-pass-stdin 9>&-
+    storage_guard_same "$launch_token" || fail 3 storage_protection_active
     "$enter" amuled -c /state --log-file=/logs/amuled.log >/dev/null 2>&1 9>&- &
     core=$! ; core_start=$(proc_start "$core")
     limit=10
@@ -681,7 +687,7 @@ transition() {
                 : >"$marker"
                 stop
             elif [ "$protect_p2p" = 0 ] && [ -f "$marker" ]; then
-                start && rm -f -- "$marker"
+                start resume "$protect_token" && rm -f -- "$marker"
             fi
             ;;
         *) fail 2 operation_invalid ;;
@@ -701,7 +707,7 @@ case "$#:${1:-}" in
         fi
         exit ;;
     2:config-owns-peer-socket) core_alive && owns_socket "$core" "$2"; exit ;;
-    2:worker) worker "$2"; exit ;;
+    3:worker) worker "$2" "$3"; exit ;;
     2:transition)
         [ "/proc/$$/fd/8" -ef "$runtime/manage.lock" ] && flock -n 8 || fail 3 service_busy
         transition "$2"

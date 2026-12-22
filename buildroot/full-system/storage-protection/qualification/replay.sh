@@ -9,7 +9,8 @@ out=${1:?absolute destination}
 mkdir "$out"
 export QEMU_LD_PREFIX=$P1 NETTLE_LIB=-l:libnettle.so.8
 flags=(-O2 -Wall -Wextra -Werror -std=c11)
-sh "$OBSERVER/standby_diagnostic/prepare.sh" "$PWD/storage-protection.sh" "$out/sd1"
+# Reproduce the pinned historical SD1 from its original shell oracle.
+sh "$OBSERVER/standby_diagnostic/prepare.sh" "$LEG/storage-protection.sh" "$out/sd1"
 for platform in host arm; do
     export CPPFLAGS="-I$HEADERS -DSTORAGE_BARRIER"
     if [[ "$platform" = host ]]; then
@@ -21,6 +22,7 @@ for platform in host arm; do
     sh "$out/sd1/protocol/build.sh" fixture "$out/sd-$platform"
     python3 -B test-gate-transaction.py --legacy-dir "$LEG" --sd1-tree "$out/sd1" \
       --sd1 "$out/sd-$platform" --sd1-barrier | tee "$out/$platform.log"
+    python3 -B test-gate-proof.py | tee "$out/proof-$platform.log"
     # RUNNER and CFLAGS are intentional word lists.
     for flavor in regular cuts; do
         extra=()
@@ -35,6 +37,7 @@ for platform in host arm; do
     unset CC CFLAGS RUNNER LDFLAGS CPPFLAGS
 done
 cmp "$out/host.log" "$out/arm.log"
+cmp "$out/proof-host.log" "$out/proof-arm.log"
 python3 -B test-generation-sampler.py "$out/host-regular" "$QARM" "$out/arm-regular" >"$out/sampler.log"
 python3 -B test-storage-protection-actions.py
 python3 -B test-admission.py

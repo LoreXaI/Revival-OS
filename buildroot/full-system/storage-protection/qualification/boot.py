@@ -42,8 +42,10 @@ def build(out):
     subprocess.run(flags+['-DSYS01_TEST', '-I'+str(JAN/'include'), NEW/'storage-protection.c',
                           JAN/'lib/libjansson.a', '-o', root/'cut'], check=True)
     guard = (NEW/'storage-protection.sh').read_text()
-    if guard.count('/proc/uptime') != 1:
-        raise ValueError('guard time source')
+    if guard.count('/proc/uptime') != 1 or guard.count('/run/revival-storage-protection') != 1:
+        raise ValueError('guard time source or path')
+    # Preserve the real reader's rejection of a symlink as the guard root.
+    guard = guard.replace('/run/revival-storage-protection', '/run/c/run/revival-storage-protection')
     (root/'guard').write_text(guard.replace('/proc/uptime', '/run/c/proc/uptime'))
     lab = runpy.run_path(str(NEW/'test-storage-protection.py'))['Fixture'](root/'fixture', [])
     lab.write('sys/class/block/md72/md/degraded', '0\n')
@@ -72,7 +74,7 @@ def boot(out, order):
             or any('Kernel panic' in x for x in lines)):
         raise ValueError(f'guest incomplete, inspect {log.name}')
     stages = [x.split()[1] for x in lines if x.startswith('TX_RECOVERED ')]
-    if stages != ['staging', 'prepared', 'gate', 'history', 'dequeue']:
+    if stages != ['staging', 'prepared', 'gate', 'history', 'proof', 'dequeue']:
         raise ValueError('recovery incomplete')
     return dict(recovered=stages, order=order, console_sha256=digest(log), rows=rows,
                 history_bytes=[int(x.split()[1]) for x in lines if x.startswith('TX_HISTORY ')])

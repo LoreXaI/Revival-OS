@@ -15,12 +15,15 @@ exec 8>"$runtime/actions.lock"
 managed_client() {
     local name=$1 service=$2 marker=$runtime/resume-$1
     [ -x "$service" ] || return 0
+    storage_guard || return 0
+    storage_unsettled "$runtime" && exit 75
     if [ "$protect_p2p" = 1 ]; then
         timeout -k 3 48 "$service" storage-pause 8>&- >/dev/null 2>&1 ||
             logger -t revival-storage-protection "$name: sospensione non riuscita"
-    elif [ -f "$marker" ]; then
+    elif [ "$protect_fresh" = 1 ] && [ -f "$marker" ]; then
         [ ! -e /var/lib/revival-state/storage-layout-hold ] &&
             [ ! -e /var/lib/revival-state/storage-layout-integrity-pending ] || return 0
+        storage_guard_same "$protect_token" || return 0
         timeout -k 3 65 "$service" storage-resume 8>&- >/dev/null 2>&1 || :
     fi
 }
@@ -54,8 +57,9 @@ power_check() {
     [ "$protect_shutdown" = 1 ] && read_token "$episode" || return 1
     if [ "$1" = check ]; then
         requested=$token
+        power_token=$protect_token
     else
-        [ "$requested" = "$token" ] || return 1
+        [ "$power_token" = "$protect_token" ] && [ "$requested" = "$token" ] || return 1
     fi
     if [ -e "$attempt" ] || [ -L "$attempt" ]; then
         read_token "$attempt" && [ "$token" != "$requested" ] || return 1

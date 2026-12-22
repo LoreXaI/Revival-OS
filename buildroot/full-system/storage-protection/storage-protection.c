@@ -874,7 +874,7 @@ static int authorize(const char *token)
 }
 
 /* A transaction lives on the same trusted /run tmpfs as the queue. The
- * queue head remains the veto until both renames have completed. Staging
+ * queue head remains the veto through the proof rename. Staging
  * the actual gate inode distinguishes two byte-identical publications.
  * Neither a probability of inode reuse nor a wall clock is a commit token:
  * here the new inode coexists with the old one until the atomic rename. */
@@ -937,6 +937,130 @@ static bool commit_history(void)
     return true;
 }
 
+/* One observation spans at most this boot and this writer version. The
+ * watermark in history survives receipt eviction. Neither a superseded
+ * input nor an abandoned proposal constitutes a publication. */
+#define PROOF RUN "/gate-proof"
+#define PROOF_SIZE 192
+#define CLASSES 5
+
+/* Strict decimal fields with exactly one separator. */
+static bool decimal_fields(const char *line,long long *numbers,size_t count)
+{
+    if (!line || strncmp(line,"v1 ",3))
+        return false;
+    line+=3;
+    for (size_t i=0;i<count;i++) {
+        char *end;
+        if (*line<'0' || *line>'9')
+            return false;
+        errno=0;
+        numbers[i]=strtoll(line,&end,10);
+        if (errno || (line[0]=='0' && end!=line+1) ||
+            *end!=(i+1==count ? '\n' : ' '))
+            return false;
+        line=end+1;
+    }
+    return !*line;
+}
+
+static bool proof_read(char data[PROOF_SIZE])
+{
+    int fd;
+    struct stat st;
+    char path[PATH_MAX];
+    if (!located(path,sizeof(path),PROOF))
+        return false;
+    data[0]='\0';
+    fd=open(path,O_RDONLY|O_CLOEXEC|O_NOFOLLOW|O_NONBLOCK);
+    if (fd<0)
+        return errno==ENOENT;
+    bool ok=fstat(fd,&st)==0 && S_ISREG(st.st_mode) && (st.st_mode&07777)==0644 &&
+        st.st_uid==geteuid() && st.st_gid==getegid() && st.st_nlink==1 && st.st_size>0 && st.st_size<PROOF_SIZE &&
+        read(fd,data,PROOF_SIZE)==st.st_size && !memchr(data,0,st.st_size);
+    if (ok)
+        data[st.st_size]='\0';
+    return close(fd)==0 && ok;
+}
+
+/* Gate and proof inherit the same trusted /run mount. First three numbers
+ * are published generation, gate inode, gate uptime. Then five gate bits
+ * and the most recent published set generation for each bit in v1 order. */
+static bool proof_make(json_t *history,const char *base,char out[PROOF_SIZE])
+{
+    long long gate[1+CLASSES], old[3+2*CLASSES]={0};
+    long long id=json_integer_value(json_object_get(history,"evaluated_id"));
+    long long ino=json_integer_value(json_object_get(history,"gate_inode"));
+    long long ack=json_integer_value(json_object_get(history,"previous_id"));
+    json_t *record=json_object_get(history,"gate");
+    const char *line=json_string_value(record);
+    if (!line || strlen(line)!=json_string_length(record) || !decimal_fields(line,gate,1+CLASSES) ||
+        ino<=0 || id<=ack || ack<0 || (*base &&
+        (!decimal_fields(base,old,3+2*CLASSES) || !old[0] || old[0]>ack || !old[1])))
+        return false;
+    long long last[CLASSES];
+    for (size_t i=0;i<CLASSES;i++) {
+        last[i]=old[3+CLASSES+i];
+        if (gate[1+i]>1 || old[3+i]>1 || last[i]>old[0] ||
+            (*base && (last[i]==old[0])!=(old[3+i]==1)))
+            return false;
+        if (gate[1+i])
+            last[i]=id;
+    }
+    int length=snprintf(out,PROOF_SIZE,
+        "v1 %lld %lld %lld %lld %lld %lld %lld %lld %lld %lld %lld %lld %lld\n",
+        id,ino,gate[0],gate[1],gate[2],gate[3],gate[4],gate[5],
+        last[0],last[1],last[2],last[3],last[4]);
+    return length>0 && length<PROOF_SIZE;
+}
+
+static const char *proof_value(json_t *value)
+{
+    const char *s=json_string_value(value);
+    return s && strlen(s)==json_string_length(value) ? s : NULL;
+}
+
+static bool proof_parent(json_t *previous,const char *base)
+{
+    json_t *record=json_object_get(previous,"gate_proof");
+    if (!record)
+        return true; /* First publication or a legacy history. */
+    const char *prior=proof_value(record);
+    return prior && *prior && same(base,prior);
+}
+
+static bool proof_stage(json_t *history,json_t *previous)
+{
+    char base[PROOF_SIZE], next[PROOF_SIZE];
+    if (!proof_read(base) || !proof_parent(previous,base) || !proof_make(history,base,next))
+        return false;
+    return !json_object_set_new(history,"proof_base",json_string(base)) &&
+        !json_object_set_new(history,"gate_proof",json_string(next));
+}
+
+static bool proof_publish(const char *next)
+{
+    if (!next || !publish(PROOF,next,0644))
+        return false;
+    transaction_cut("proof");
+    return true;
+}
+
+/* Replay only the missing renames, with pending still visible. A torn or
+ * unrelated predecessor is not a license to forget an intervening veto. */
+static bool recover_proof(json_t *history,json_t *previous,bool staged)
+{
+    char live[PROOF_SIZE], next[PROOF_SIZE];
+    const char *base=proof_value(json_object_get(history,"proof_base"));
+    const char *expected=proof_value(json_object_get(history,"gate_proof"));
+    if (!base || !expected || !proof_make(history,base,next) || !same(next,expected) ||
+        (staged && !proof_parent(previous,base)) || !proof_read(live))
+        return false;
+    if (!staged && same(live,next))
+        return true;
+    return same(live,base) && (!staged || commit_history()) && proof_publish(next);
+}
+
 static bool commit_gate(json_t *history,json_t *previous,json_t *row,const char *gate)
 {
     struct stat st;
@@ -953,13 +1077,14 @@ static bool commit_gate(json_t *history,json_t *previous,json_t *row,const char 
         json_object_set_new(history,"gate",json_string(gate)) ||
         json_object_set(last,"gate",json_object_get(history,"gate")) ||
         json_object_set_new(last,"gate_published",json_true()) ||
+        !proof_stage(history,previous) ||
         !save_history(PREPARED,history))
         return false;
     transaction_cut("prepared");
     if (!move_runtime(NEXT_GATE,GATE))
         return false;
     transaction_cut("gate");
-    return commit_history();
+    return commit_history() && proof_publish(proof_value(json_object_get(history,"gate_proof")));
 }
 
 static bool gate_matches(const char *name,json_t *history)
@@ -1032,7 +1157,7 @@ static bool recover_gate(json_t *rows,json_t *previous,long long ack)
     if (!waiting) {
         if (!json_is_true(published))
             return !staged;
-        return gate_matches(GATE,history) && (!staged || commit_history());
+        return gate_matches(GATE,history) && recover_proof(history,previous,staged!=0);
     }
     if (!gate_matches(NEXT_GATE,history))
         return false;
@@ -1052,7 +1177,11 @@ static bool recover_gate(json_t *rows,json_t *previous,long long ack)
             if (request_id(json_object_get(history,keys[i]))==id &&
                 json_object_set(history,keys[i],last))
                 return false;
-        if (!save_history(PREPARED,history) || !commit_history())
+        json_t *prior=json_object_get(previous,"gate_proof");
+        json_object_del(history,"proof_base");
+        json_object_del(history,"gate_proof");
+        if ((prior && json_object_set(history,"gate_proof",prior)) ||
+            !save_history(PREPARED,history) || !commit_history())
             return false;
     } else if (json_is_true(published))
         return false;
@@ -1330,8 +1459,8 @@ static bool evaluate(int handoff, json_t *previous, json_t *request, bool latest
     if (!current) {
         /* Do not clear the visible alert, renotify it, or rearm a past
          * shutdown. Carry forward only the last externally published ID. */
-        const char *keys[]={"alert","alert_id"};
-        for (size_t i=0;i<2;i++) {
+        const char *keys[]={"alert","alert_id","gate_proof"};
+        for (size_t i=0;i<sizeof(keys)/sizeof(*keys);i++) {
             json_t *val=json_object_get(previous,keys[i]);
             if (val && json_object_set(history,keys[i],val))
                 return false;

@@ -95,7 +95,7 @@ manage() {
         return
     fi
     [ "$#" -eq 1 ] || fail 'expected {start|stop|status|recover}'
-    local protected_action= resume_marker=/run/revival-storage-protection/resume-rtorrent
+    local launch_token= protected_action= resume_marker=/run/revival-storage-protection/resume-rtorrent
     storage_guard() { return 1; }
     if [ -r /usr/lib/revival/storage-protection.sh ]; then
         . /usr/lib/revival/storage-protection.sh
@@ -160,9 +160,12 @@ manage() {
     make_runtime
     exec 8>"$runtime/manage.lock"
     flock -n 8 || fail 'another managed lifecycle operation is active'
-    if [ "$1" != stop ] && storage_guard && [ "$protect_p2p" = 1 ]; then
-        if [ "$1" = recover ]; then return 3; fi
-        fail 'servizio sospeso dalla protezione storage'
+    if [ "$1" != stop ]; then
+        if ! storage_guard || [ "$protect_fresh:$protect_p2p" != 1:0 ]; then
+            if [ "$1" = recover ]; then return 3; fi
+            fail 'servizio sospeso dalla protezione storage'
+        fi
+        launch_token=$protect_token
     fi
     case "$protected_action" in
         pause)
@@ -170,7 +173,7 @@ manage() {
             : >"$resume_marker"
             ;;
         resume)
-            storage_guard && [ "$protect_p2p" = 0 ] && [ -f "$resume_marker" ] || return 0
+            [ -f "$resume_marker" ] && storage_guard_same "$launch_token" || return 0
             ;;
     esac
     if [ -r /usr/lib/revival/service-recovery.sh ]; then
@@ -203,7 +206,8 @@ manage() {
         return 0
     fi
     if owned_supervisor; then fail 'managed instance is already starting or stopping'; fi
-    nohup /usr/sbin/revival-rtorrent managed </dev/null >/dev/null 2>&1 8>&- &
+    storage_guard_same "$launch_token" || fail 'protezione storage cambiata'
+    nohup /usr/sbin/revival-rtorrent managed "$launch_token" </dev/null >/dev/null 2>&1 8>&- &
     worker=$!
     worker_generation=$(proc_start "$worker") || fail 'managed launch failed'
     for second in 1 2 3 4 5; do
@@ -228,7 +232,12 @@ fi
 
 operation=${1:-}
 case "$#:$operation" in
-    1:managed) [ "$(id -u)" = 0 ] || fail 'root required' ;;
+    2:managed)
+        [ "$(id -u)" = 0 ] || fail 'root required'
+        . /usr/lib/revival/storage-protection.sh
+        launch_token=$2
+        storage_guard_same "$launch_token" && [ "$protect_p2p" = 0 ] || fail 'protezione storage cambiata'
+        ;;
     2:run|2:production)
         seconds=$2
         case "$seconds" in ''|*[!0-9]*) fail 'expected a duration in seconds' ;; esac
@@ -570,6 +579,7 @@ stop_client() {
     exit
 }
 trap stop_client HUP INT TERM
+storage_guard_same "$launch_token" || fail 'protezione storage cambiata'
 "$@" 9>&- &
 child=$!
 record_client "$child" "$(proc_start "$child")"
