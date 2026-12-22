@@ -873,6 +873,192 @@ static int authorize(const char *token)
     return rename(from,to)==0 ? 0 : 1;
 }
 
+/* A transaction lives on the same trusted /run tmpfs as the queue. The
+ * queue head remains the veto until both renames have completed. Staging
+ * the actual gate inode distinguishes two byte-identical publications.
+ * Neither a probability of inode reuse nor a wall clock is a commit token:
+ * here the new inode coexists with the old one until the atomic rename. */
+#define PREPARED RUN "/history.prepared"
+#define NEXT_GATE RUN "/gate.next"
+#define HISTORY RUN "/history"
+#define GATE RUN "/gate"
+
+#ifdef SYS01_TEST
+static void transaction_cut(const char *point)
+{
+    const char *cut=getenv("SYS01_CRASH");
+    if (*fixture && cut && same(point,cut))
+        _exit(86);
+}
+#else
+#define transaction_cut(point) ((void)0)
+#endif
+
+static bool move_runtime(const char *source,const char *target)
+{
+    char from[PATH_MAX], to[PATH_MAX];
+    return located(from,sizeof(from),source) && located(to,sizeof(to),target) &&
+        rename(from,to)==0;
+}
+
+/* Return 1 for an admissible regular file, 0 for absence, -1 for any error. */
+static int staged_file(const char *name,mode_t mode,struct stat *st)
+{
+    char path[PATH_MAX];
+    if (!located(path,sizeof(path),name))
+        return -1;
+    if (lstat(path,st)<0)
+        return errno==ENOENT ? 0 : -1;
+    return S_ISREG(st->st_mode) && (st->st_mode&07777)==mode &&
+        st->st_uid==geteuid() && st->st_nlink==1 && st->st_size>0 ? 1 : -1;
+}
+
+static bool save_history(const char *target,json_t *history)
+{
+    /* Never install a history which the normal reader cannot reopen. */
+    char *text=json_dumps(history,JSON_COMPACT|JSON_ENSURE_ASCII);
+    bool ok=text && strlen(text)<=32768 && publish(target,text,0600);
+    free(text);
+    return ok;
+}
+
+static json_t *last_receipt(json_t *history)
+{
+    json_t *list=json_object_get(history,"receipts");
+    size_t n=json_array_size(list);
+    return n && n<=LIMIT ? json_array_get(list,n-1) : NULL;
+}
+
+static bool commit_history(void)
+{
+    if (!move_runtime(PREPARED,HISTORY))
+        return false;
+    transaction_cut("history");
+    return true;
+}
+
+static bool commit_gate(json_t *history,json_t *previous,json_t *row,const char *gate)
+{
+    struct stat st;
+    json_t *last=last_receipt(history);
+    long long ack=json_integer_value(json_object_get(previous,"evaluated_id"));
+    if (!last || !publish(NEXT_GATE,gate,0644))
+        return false;
+    transaction_cut("staging");
+    if (staged_file(NEXT_GATE,0644,&st)!=1 ||
+        (json_int_t)st.st_ino<=0 ||
+        json_object_set_new(history,"gate_inode",json_integer((json_int_t)st.st_ino)) ||
+        json_object_set_new(history,"previous_id",json_integer(ack)) ||
+        json_object_set(history,"request",row) ||
+        json_object_set_new(history,"gate",json_string(gate)) ||
+        json_object_set(last,"gate",json_object_get(history,"gate")) ||
+        json_object_set_new(last,"gate_published",json_true()) ||
+        !save_history(PREPARED,history))
+        return false;
+    transaction_cut("prepared");
+    if (!move_runtime(NEXT_GATE,GATE))
+        return false;
+    transaction_cut("gate");
+    return commit_history();
+}
+
+static bool gate_matches(const char *name,json_t *history)
+{
+    struct stat st;
+    char data[160];
+    json_t *gate=json_object_get(history,"gate");
+    json_int_t inode=json_integer_value(json_object_get(history,"gate_inode"));
+    size_t n=json_string_length(gate);
+    if (!n || n>=sizeof(data) || inode<=0 ||
+        staged_file(name,0644,&st)!=1 || (json_int_t)st.st_ino!=inode ||
+        st.st_size!=(off_t)n)
+        return false;
+    FILE *f=open_input(name);
+    if (!f)
+        return false;
+    bool ok=fread(data,1,n,f)==n && !memcmp(data,json_string_value(gate),n);
+    return fclose(f)==0 && ok;
+}
+
+/* Only the owner, under handoff.lock, may finish a staged head. Never
+ * recalculate a published decision, refresh its time or emit a second gate.
+ * Before the gate rename the world may have changed: keep the evidence and
+ * hysteresis, but require a new admitted sample before allowing service. */
+static bool recover_gate(json_t *rows,json_t *previous,long long ack)
+{
+    struct stat st;
+    int staged=staged_file(PREPARED,0600,&st);
+    if (staged<0 || (staged && st.st_size>32768))
+        return false;
+    json_t *row=json_array_get(rows,0);
+    long long id=request_id(row);
+    json_auto_t *history=staged ? record_read(PREPARED,32768,false) : json_incref(previous);
+    json_t *last=last_receipt(history);
+    json_t *published=json_object_get(last,"gate_published");
+    if (!staged && !published)
+        return !json_object_get(history,"gate_inode") &&
+            staged_file(NEXT_GATE,0644,&st)==0; /* Superseded or legacy. */
+    if (!last || id!=json_integer_value(json_object_get(history,"evaluated_id")) ||
+        id!=request_id(last) || !json_equal(row,json_object_get(history,"request")) ||
+        !json_is_boolean(published) || !json_equal(published,json_object_get(last,"current")) ||
+        !json_equal(json_object_get(history,"gate"),json_object_get(last,"gate")) ||
+        !json_is_boolean(json_object_get(history,"p2p_paused")) ||
+        !json_is_integer(json_object_get(history,"p2p_clear_since")) ||
+        !json_is_string(json_object_get(history,"policy")))
+        return false;
+    json_auto_t *status=record_read(RUN "/status.json",32768,false);
+    if (json_integer_value(json_object_get(status,"evaluated_generation"))!=id ||
+        !json_is_integer(json_object_get(last,"evaluated")) ||
+        !json_equal(json_object_get(status,"sample_uptime"),json_object_get(last,"evaluated")) ||
+        !json_is_string(json_object_get(last,"mode")) ||
+        !json_equal(json_object_get(status,"mode"),json_object_get(last,"mode")))
+        return false;
+    if (staged) {
+        json_t *prior=json_object_get(previous,"receipts");
+        json_t *next=json_object_get(history,"receipts");
+        size_t n=json_array_size(prior);
+        if (id<=ack || !json_is_integer(json_object_get(history,"previous_id")) ||
+            json_integer_value(json_object_get(history,"previous_id"))!=ack ||
+            n>LIMIT || json_array_size(next)!=(n==LIMIT ? LIMIT : n+1))
+            return false;
+        size_t first=n==LIMIT ? 1 : 0;
+        for (size_t i=first;i<n;i++)
+            if (!json_equal(json_array_get(prior,i),json_array_get(next,i-first)))
+                return false;
+    }
+    int waiting=staged_file(NEXT_GATE,0644,&st);
+    if (waiting<0)
+        return false;
+    if (!waiting) {
+        if (!json_is_true(published))
+            return !staged;
+        return gate_matches(GATE,history) && (!staged || commit_history());
+    }
+    if (!gate_matches(NEXT_GATE,history))
+        return false;
+    if (staged) {
+        bool resync=false;
+        for (size_t i=1;i<json_array_size(rows);i++)
+            if (json_is_true(json_object_get(json_array_get(rows,i),"submit")))
+                resync=true;
+        /* Never clear a real overflow. Only the normal submit path can. */
+        if (!resync && !publish(OVERFLOW,"sample-required\n",0600))
+            return false;
+        const char *keys[]={"last_confirmed","last_critical"};
+        if (json_object_set_new(last,"current",json_false()) ||
+            json_object_set_new(last,"gate_published",json_false()))
+            return false;
+        for (size_t i=0;i<sizeof(keys)/sizeof(*keys);i++)
+            if (request_id(json_object_get(history,keys[i]))==id &&
+                json_object_set(history,keys[i],last))
+                return false;
+        if (!save_history(PREPARED,history) || !commit_history())
+            return false;
+    } else if (json_is_true(published))
+        return false;
+    return remove_runtime(NEXT_GATE);
+}
+
 /* Called with evaluate.lock held, without any sampler or handoff lock. */
 static bool evaluate(int handoff, json_t *previous, json_t *request, bool latest, int *result)
 {
@@ -1086,7 +1272,7 @@ static bool evaluate(int handoff, json_t *previous, json_t *request, bool latest
     if (!same(key,live_key))
         return false;
     json_auto_t *rows=queue_read();
-    if (request_id(json_array_get(rows,0))!=id)
+    if (!json_equal(json_array_get(rows,0),request))
         return false;
     bool current=json_array_size(rows)==1 && !exists(OVERFLOW);
     long long clock=uptime_seconds();
@@ -1159,7 +1345,7 @@ static bool evaluate(int handoff, json_t *previous, json_t *request, bool latest
                 json_object_set_new(saved,"space",json_integer(v->previous_space)))
                 return false;
         }
-        return json_publish(RUN "/history",history,0600);
+        return save_history(HISTORY,history);
     }
     char gate[160];
     snprintf(gate,sizeof(gate),"v1 %lld %d %d %d %d %d\n",shutdown ? since : now,
@@ -1186,8 +1372,7 @@ static bool evaluate(int handoff, json_t *previous, json_t *request, bool latest
         !json_publish(RUN "/status.json",status,0644) ||
         !(episode && thermal_pause ? publish(RUN "/shutdown-episode",token,0600) :
                      remove_runtime(RUN "/shutdown-episode")) ||
-        !publish(RUN "/gate",gate,0644) ||
-        !json_publish(RUN "/history",history,0600))
+        !commit_gate(history,previous,request,gate))
         return false;
     /* Side effects are dispatched only after the history watermark, hence
      * never repeated on a stale queue tail. Delivery is not acknowledged. */
@@ -1227,6 +1412,11 @@ static int process_requests(bool submit, bool drain)
     json_auto_t *rows=queue_read();
     if (!rows)
         return 1;
+    struct stat st;
+    int staged=staged_file(PREPARED,0600,&st);
+    int waiting=staged_file(NEXT_GATE,0644,&st);
+    if (staged<0 || waiting<0 || ((staged || waiting) && !json_array_size(rows)))
+        return 1;
     bool full=json_array_size(rows)==LIMIT;
     if (submit && full) {
         /* Preserve the admitted FIFO. No old tail may authorize a power
@@ -1251,6 +1441,7 @@ static int process_requests(bool submit, bool drain)
         if (!json_array_size(rows)) {
             if (!remove_runtime(PENDING))
                 return 1;
+            transaction_cut("dequeue");
             /* No lost wakeup: unlock owner before opening admission again. */
             close(owner);
             close(handoff);
@@ -1267,7 +1458,15 @@ static int process_requests(bool submit, bool drain)
         if (ack<0 || ack>id || (ack && (!json_array_size(receipts) ||
             request_id(json_array_get(receipts,json_array_size(receipts)-1))!=ack)))
             return 1;
-        if (id>ack) {
+        if (staged || id==ack) {
+            if (!recover_gate(rows,previous,ack))
+                return 1;
+            staged=0;
+        } else {
+            /* Death before PREPARED: no gate was renamed, so discard the
+             * unpublished scratch inode and evaluate the queued request. */
+            if (waiting && !remove_runtime(NEXT_GATE))
+                return 1;
             if (flock(handoff,LOCK_UN)<0)
                 return 1;
             now=uptime_seconds();
@@ -1277,11 +1476,14 @@ static int process_requests(bool submit, bool drain)
             if (now<0 || !evaluate(handoff,previous,row,json_array_size(rows)==1,&result))
                 return 1;
         }
+        waiting=0;
         json_decref(rows);
         rows=queue_read();
         if (!rows || request_id(json_array_get(rows,0))!=id ||
             json_array_remove(rows,0) || (json_array_size(rows) && !json_publish(PENDING,rows,0600)))
             return 1;
+        if (json_array_size(rows))
+            transaction_cut("dequeue");
     }
 }
 
