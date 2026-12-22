@@ -1035,7 +1035,9 @@ La lettura rifiutata riporta 26.023,064110020 s monotoni sul NAS. Le generazioni
 
 Nel solo 01, 245 MiB in 19,956 s corrispondono a 12,277 MiB/s utili. Il worker impiega 8,850 s CPU. Le richieste HTTPS durano 294 e 305 ms, sovrapposte ai GET 1 e 4. Il PIC è normale ai bordi, con comando medio. Manca una misura della rotazione della ventola. Nel blocco 02 il rilascio dopo l'interruzione è verificato ma mancano i campioni finali nominali e il checkpoint indipendente di fine blocco. Logout e rientro verificati in entrambe le sessioni.
 
-La revisione ha verificato 134 file del lotto, inclusi gli inventari dei due blocchi da 76 e 53 file. I nove digest provengono dalle ricevute dopo rilascio. Il piano richiede sei blocchi dello stesso lotto. Il confronto delle previsioni resta sospeso, senza sommare dati delle serie precedenti o ricalibrare il modello.
+La revisione ha verificato 134 file del lotto, inclusi gli inventari dei due blocchi da 76 e 53 file. I nove digest provengono dalle ricevute dopo rilascio. Il piano richiede sei blocchi dello stesso lotto. **F1111 è archiviato come confronto incompleto.** La ripresa richiederebbe una nuova serie. Conserviamo il blocco 01 come osservazione individuale, senza accorparlo a prove precedenti. Il secondo lotto SD1 è rimasto una preparazione offline. Previsioni, soglie e modello restano immutati. Nessun verdetto statistico.
+
+La [verifica transazionale su cinque sequenze](https://github.com/LoreXaI/Revival-OS/blob/e4630be84930d2e8ba6a4597a127235700d662ad/wiki/docs/testing/storage-gate.md#attesa-limitata-con-p1-e-p3) distingue una rivalutazione pendente da una decisione bloccante. Il protocollo conserva i blocchi pubblicati. Non garantisce di vedere un overflow già rientrato o una condizione svanita prima della valutazione. SD1 mantiene il veto senza attesa anche su P1 e P3.
 
 [Blocco 01](evidence/eth06/f1111-sd1-v1/block01.json) · [Lotto e primo veto](evidence/eth06/f1111-sd1-v1/lot.json) · [Metodo](evidence/eth06/f1111-sd1-v1/manifest.json) · [Impronte](evidence/eth06/f1111-sd1-v1/SHA256SUMS.txt)
 
@@ -1257,7 +1259,7 @@ Applicando anche il rapporto dei tick del guest minimale e tenendo conto dei cic
 
 ### SYS-01 · Supervisione web, discovery e protezione storage
 
-**Proposta per il turno già previsto.** Tenere separati i supervisori e condividere le funzioni C. Per il web provare la variante a eventi con riconciliazione integrale ogni due secondi più il lavoro del ciclo. Per discovery isolare il controllo del listener SMB. Tenere il prototipo di discovery e il classificatore generale fuori dalle tre immagini per attribuire gli effetti. Il confronto F1111 sulla base b9 conserva la precedenza, le previsioni e i criteri originari.
+**Proposta per il turno già previsto.** Tenere separati i supervisori e condividere le funzioni C. Per il web provare la variante a eventi con riconciliazione integrale ogni due secondi più il lavoro del ciclo. Per discovery isolare il controllo del listener SMB. Tenere il prototipo di discovery e il classificatore generale fuori dalle tre immagini per attribuire gli effetti. La priorità passa al confronto fra P0, P1, P2 e P3. Discovery avrà una qualifica separata. Dopo la revisione delle sole modifiche promosse, il profilo consolidato avrà nuove previsioni congelate prima del confronto successivo. La serie F1111 conserva il proprio riferimento.
 
 #### Cosa fanno le 399 esecuzioni di readlink?
 
