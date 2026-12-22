@@ -4,9 +4,9 @@
 
 [Collaudi](index.md) · [Dossier e prove ETH-06](eth06.md) · [Decisioni MEM-03](mem03-close.md) · [Riferimento ufficiale](https://github.com/LoreXaI/Revival-OS/blob/main/wiki/docs/testing/laboratorio.md)
 
-La [verifica dei 38 identificativi](evidence/eth06/resume-v2/coverage.json) conserva i verdetti della revisione 14. Tre obiettivi coperti, un esito negativo documentato, 17 in corso, 12 da iniziare e 5 bloccati. Le prove aggiuntive sulla preparazione di Samba riguardano il banco e lasciano sospesi i confronti prestazionali.
+La [verifica dei 38 identificativi](evidence/eth06/resume-v2/coverage.json) conserva i verdetti della revisione 14. Tre obiettivi coperti, un esito negativo documentato, 17 in corso, 12 da iniziare e 5 bloccati. Questi conteggi si riferiscono alla revisione 14. Gli esiti successivi sono riportati nelle singole voci.
 
-La [separazione fra prestazioni e convivenza](eth06.md#prestazioni-samba-e-convivenza-con-https) mantiene i 38 obiettivi. Il primo GET con dashboard del banco si è chiuso con ritrasmissioni. Rimangono sospese la convivenza e la promozione. Anche il primo GET del riferimento OFF ha registrato ritrasmissioni. All’arresto v1 il [riepilogo successivo](evidence/eth06/app-standby-v2/coverage.json) conta 3 obiettivi coperti, 1 negativo documentato, 18 in corso, 7 in attesa e 9 bloccati. Il [piano APP-v2](eth06.md#ritrasmissioni-e-qualifica-applicativa-app-v2) separa l’ammissibilità applicativa dal vincolo predittivo.
+La [separazione fra prestazioni e convivenza](eth06.md#prestazioni-samba-e-convivenza-con-https) mantiene i 38 obiettivi. Il primo GET con dashboard del banco si è chiuso con ritrasmissioni. La serie di stress v1 resta sospesa. Il successivo [confronto F3](eth06.md#f3-convivenza-fra-samba-e-telemetria) usa Samba stock e una cadenza diversa. Anche il primo GET del riferimento OFF ha registrato ritrasmissioni. All’arresto v1 il [riepilogo successivo](evidence/eth06/app-standby-v2/coverage.json) conta 3 obiettivi coperti, 1 negativo documentato, 18 in corso, 7 in attesa e 9 bloccati. Il [piano APP-v2](eth06.md#ritrasmissioni-e-qualifica-applicativa-app-v2) separa l’ammissibilità applicativa dal vincolo predittivo.
 
 Le [sei coppie APP-v2](eth06.md#sei-coppie-app-v2-e-risoluzione-della-cpu-del-worker) sono complete. F0.2 resta bloccato per deriva della CPU globale. Il segnale del worker va esaminato separatamente. Le tre varianti restano fuori dalla qualifica fisica.
 
@@ -18,7 +18,7 @@ I [GET cumulativi in ARM926](eth06.md#get-cumulativi-smb-in-arm926) verificano l
 |---|---|---|
 | Variabilità di Samba | Inconclusivo. La pausa cresce anche senza ritrasmissioni. La dashboard da sola non spiega il segno della CPU. | Localizzare il lavoro fuori dal worker e misurare la ripetibilità a profilo identico. |
 | Trasporto e costo sul servizio | Parziale. Ritrasmissioni osservate in entrambe le direzioni di GE0, anche a flusso singolo. Le ritrasmissioni storiche SMB e NFS riguardano anche la trasmissione. | Incrociare protocollo, direzione, numero di flussi e impatto sulle pause a pari offerta. |
-| Direct, socket e combinazione | Sospesi separatamente. La riduzione delle operazioni è verificata nel rispettivo dominio. | Beneficio netto sul NAS e assenza di regressioni sotto carico concorrente. |
+| Direct, socket e combinazione | Direct riduce la CPU del worker. Il riuso per messaggio ha evidenza supplementare su direct. | Verificare insieme regressioni di servizio e continuità delle protezioni. |
 | Protocollo per impiego e protezione | Aperto. TCP fornisce un riferimento di trasporto. | Confrontare lettura, scrittura e concorrenza per classi di protezione e backend equivalenti. |
 | Capacità aggiunta da GE1 | Aperto. Manca la prova simultanea. | Confrontare una e due porte a carico totale uguale e misurare l'effetto sul servizio GE0. |
 | Previsione fuori campione | Parziale. In una sessione GE0 la previsione per raffiche ha errore inferiore in sei casi su sei. | Misurare errori e graduatorie su sessioni mai usate nella stima dei parametri. |
@@ -32,11 +32,11 @@ A ogni lotto chiuso si aggiorna la riga interessata con esito, fonte e prossimo 
 
 1. La [custodia rinnovabile collegata ai GET](eth06.md#progresso-smb-e-rinnovo-della-custodia) supera la prova di cinque trasferimenti e lo stop controllato in ARM926. Il collegamento SSH con guardie e campionatore è verificato in ARM926. Sul NAS [Stock-03](eth06.md#s1-stock-su-h3-e-confronto-del-worker) conferma il provider hardware per un GET.
 2. [Direct-02](eth06.md#s1-stock-su-h3-e-confronto-del-worker) è escluso per censimento finale interrotto prima del digest. Direct-03 è valido con digest differito. [Pilota stock di cinque GET](eth06.md#cinque-get-consecutivi-su-h3) verificato fino al rientro. [Sei coppie completate](eth06.md#sei-coppie-stock-e-direct-su-h3) con 60 GET integri. Direct risparmia 132,67 ms/GET sul worker. Conservare separati beneficio locale e giudizio sistemico.
-3. Ammettere il riuso socket e la combinazione solo per un effetto distinguibile con la sensibilità disponibile.
+3. Il [confronto supplementare 3+3](eth06.md#esito-supplementare-delle-sei-coppie) misura un risparmio medio di 36,33 ms/GET sul worker rispetto a direct. Conservare il veto storage del lotto originale e il carattere descrittivo del supplemento.
 4. Decidere le modifiche [SYS-01](https://github.com/LoreXaI/Revival-OS/blob/experimental/sys-01/wiki/docs/testing/sys-01.md) a parità di protezioni, verificando freschezza, continuità del PIC e ripiego sicuro. La [variante SATA-02](eth06.md#risveglio-attraverso-uno-stato-ata-incerto) rimane separata.
-5. Concludere la convivenza Samba e dashboard in F3, includendo il CGI C. Mantenere separati OFF, browser e stress.
-6. Integrare nella candidata soltanto le modifiche qualificate e reversibili, con revisione incrociata.
-7. Aggiornare dataset e simulatore conservando errori precedenti alla calibrazione, riserve e condizioni originali di ciascun lotto.
+5. [F3 con Samba stock](eth06.md#f3-convivenza-fra-samba-e-telemetria) ha coperto 20 GET e 8 richieste HTTPS. La latenza migliora nei due ordini. La combinazione completa rimane da verificare.
+6. Le [quattro modifiche sperimentali](https://github.com/LoreXaI/Revival-OS/blob/ab2001cca92182ee5bfafc0fa1681532178173c1/wiki/docs/testing/sys-01-finalists.md) sono state assemblate insieme. Aggiornamento e ritorno verificati in QEMU. Prima della promozione verificare su H3 servizi, freschezza dei campioni e risposta della ventola.
+7. Il [dataset di confronto](eth06.md#le-previsioni-descrivono-le-quattro-finaliste) conserva le 9.216 finestre previsionali e i risultati separati. La previsione congiunta resta aperta.
 
 La ripresa completa prosegue con TCP e ACK in F1, driver in F2, protocolli in F3 e doppia Ethernet in F4. F2 e F4 condividono il [turno con SATA-01B](#turno-congiunto-eth-t0-e-sata-01b). F5 distingue calibrazione e validazione, F6 decide le integrazioni Ethernet. Restano successive le attività SATA dedicate, SIM-07, SCHED-01 e librerie di sistema. BAY-01 è indipendente.
 
@@ -159,8 +159,8 @@ Il [bilancio funzionale MEM-03](mem03-close.md) attesta il lavoro evitato. La de
 |---|---|---|---|
 | F3.11 | S1 stock | Controllo conservato. | Ripetere all'inizio e alla fine dei blocchi bilanciati. |
 | F3.12 | Direct | [CPU worker −6,83%](eth06.md#sei-coppie-stock-e-direct-su-h3) su H3. Throughput +0,13%, CPU globale per MiB +0,88%. | Verificare convivenza e regressioni di servizio prima di promuovere. |
-| F3.13 | Riuso socket | Sospeso. Meno aperture AF_ALG nel replay host. | Separare il costo di accept4 del backend dalla connessione TCP e misurare sul NAS. |
-| F3.14 | Combinazione | Sospesa. Applicare la variante combinata sopra direct. | Confermare beneficio incrementale rispetto alla migliore modifica singola. |
+| F3.13 | Riuso socket | [MEM-02 su H3](eth06.md#costo-dei-socket-su-h3) misura 46,16 ms di CPU lorda per 832 coppie di chiamate. | Tenere il costo sintetico separato dal risparmio di Samba. |
+| F3.14 | Combinazione | [Riuso sopra direct](eth06.md#riuso-dei-socket-con-direct-su-h3) verificato su 60 GET con analisi supplementare. | Verificare il servizio con la p1 sperimentale completa. |
 
 Per ciascuna variante controllare integrità, più client, fork, annullamento, riconnessione, ripiego software, errori, rilascio delle risorse e andamento degli altri servizi.
 
