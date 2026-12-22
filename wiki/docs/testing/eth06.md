@@ -876,7 +876,7 @@ La [verifica delle quattro sessioni](evidence/eth06/web-f3-v1/custody.json) copr
 
 ### Le previsioni descrivono le quattro finaliste?
 
-La [p1 sperimentale](https://github.com/LoreXaI/Revival-OS/commit/486acd44ad34a3d06246714bf99096542b160069) unisce direct, riuso per messaggio, telemetria C e letture dei sensori nella shell. La [verifica del modello](evidence/eth06/finalists-v1/validation.json) confronta ogni misura con la corrispondente ipotesi congelata. La vecchia configurazione `1111` rappresenta interventi diversi. La previsione congiunta per questa immagine resta aperta.
+La [p1 sperimentale](https://github.com/LoreXaI/Revival-OS/commit/486acd44ad34a3d06246714bf99096542b160069) unisce direct, riuso per messaggio, telemetria C e letture dei sensori nella shell. La [verifica del modello](evidence/eth06/finalists-v1/validation.json) confronta ogni misura con la corrispondente ipotesi congelata. La vecchia configurazione `1111` rappresenta interventi diversi. La verifica storica lascia aperta la stima congiunta, sviluppata nel profilo separato qui sotto.
 
 | Risparmio CPU worker in ms per GET da 49 MiB | Scenario centrale | Osservato | Scarto |
 |---|---:|---:|---:|
@@ -888,6 +888,76 @@ Le due serie hanno riferimenti distinti. Sommarle produrrebbe una stima priva di
 Da `tools/kirkwood-sim/qk01` si rigenera il dataset con `python3 -B -m eth06.observer.finalists ../../../wiki/docs/testing/evidence`. Il comando rilegge gli estratti pubblici senza richiedere il NAS. Il controllo completo sulla griglia privata ha prodotto gli stessi valori.
 
 [Fonti e riproduzione](evidence/eth06/finalists-v1/manifest.json) · [Impronte](evidence/eth06/finalists-v1/SHA256SUMS.txt)
+
+### Previsione della p1 b9f89c0c prima delle misure
+
+**Il profilo centrale prevede 11,71 MiB/s con Samba cifrato e 403 ms di latenza HTTPS mediana.** La [previsione del 22 dicembre 2026](evidence/eth06/finalists-forecast-v1/forecast.json) riguarda un carico preciso sulla p1 sperimentale. B ha condiviso il piano prima dell'avvio e conserva separatamente i risultati del banco. Il [protocollo di verifica](evidence/eth06/finalists-forecast-v1/protocol.json) fissa identità, confronti e gestione dei dati mancanti. La verifica fisica è aperta.
+
+Il codice `F1111` identifica nell'ordine direct, riuso socket per messaggio, CGI C e ottimizzazione delle letture termiche. Questo profilo usa il motore temporale di SIM-05 e lascia intatti i coefficienti, le 9.216 finestre precedenti e le riserve K5/K6. Nel nuovo profilo simuliamo 12 combinazioni con quattro scenari di costo e sei sequenze temporali ciascuna. Le 288 simulazioni riutilizzano le stesse evidenze.
+
+#### Condizioni previste su H3
+
+Dopo il controllo passivo di e08, il piano di B prevede **sei sessioni sullo stesso avvio** di `b9f89c0c` con i due dischi in standby naturale. Ogni sessione trasferisce cinque file da 49 MiB in RAM sullo stesso worker e socket. Ogni GET comporta sei READ da 8 MiB e una da 1 MiB con porzioni interne da 120 KiB. La p1 contiene la libreria Samba `7e680214`. Il listener isolato usa la libreria `1a9a4dce`. Il servizio S55 funziona in automatico con la CGI C nativa.
+
+Il login precede la misura. Prevediamo due connessioni distinte a `/api/telemetry` senza parametri, HTTP/1.1 e TLS 1.3, a 0,150 e 15,150 s dal primo comando GET. I lettori di salute e IRQ hanno periodo di 4 e 1 s. Restano i due campioni successivi al carico, i limiti di 8 s di inattività, 15 s per GET e 65 s per sessione e la verifica dei digest dopo il rilascio. Il modello assume il completamento regolare e lascia fuori le pause operative fra le sei sessioni. Il rientro e08 verifica servizi e protezioni. Non fornisce un secondo braccio prestazionale.
+
+#### Valori da confrontare
+
+La colonna centrale è la media delle sei sessioni, salvo la mediana HTTPS sulle dodici risposte. La variabilità riporta gli estremi fra le sessioni centrali, o fra le dodici risposte per la mediana. La sensibilità riporta gli estremi della stessa statistica fra i quattro scenari. Gli intervalli descrivono i casi simulati e non assegnano probabilità.
+
+| Grandezza | Centrale | Variabilità | Sensibilità |
+|---|---:|---:|---:|
+| Samba con le pause fra GET, MiB/s | 11,713 | 11,249–12,042 | 10,360–12,391 |
+| Samba nei soli trasferimenti, MiB/s | 11,758 | 11,295–12,086 | 10,396–12,441 |
+| Cinque GET con le pause, s | 20,929 | 20,346–21,779 | 19,787–23,677 |
+| Primo GET, ms | 4.257 | 3.785–5.095 | 4.034–4.843 |
+| GET 2–5, ms per GET | 4.148 | 4.048–4.277 | 3.918–4.688 |
+| Massima attesa del primo GET, ms | 1.438 | 1.272–1.764 | 1.366–1.663 |
+| Massima attesa fra i GET 2–5, ms | 1.588 | 1.467–1.706 | 1.508–1.797 |
+| CPU worker, ms/GET | 1.763 | 1.732–1.784 | 1.728–1.799 |
+| CPU worker, ms/MiB | 35,99 | 35,35–36,41 | 35,27–36,71 |
+| CPU globale occupata, s | 17,244 | 16,710–17,499 | 13,158–22,758 |
+| Intervallo della CPU globale, s | 24,720 | 23,447–25,328 | 23,578–27,468 |
+| CPU globale, ms/MiB | 70,38 | 68,21–71,43 | 53,71–92,89 |
+| Prima HTTPS, ms | 330 | 284–369 | 304–443 |
+| Seconda HTTPS, ms | 452 | 436–492 | 424–603 |
+| Mediana HTTPS, ms | 403 | 284–492 | 376–535 |
+| Creazioni di task rappresentate | 790 | 561–968 | 781–865 |
+| Rivalidazioni termiche della cache dischi | 3,33 | 3–4 | 3,00–4,17 |
+
+Per ogni sessione dividiamo 245 MiB per il tempo fra il primo comando e la quinta conferma, oppure per la somma delle cinque durate. La CPU globale copre un intervallo più ampio. La somma dei tick user, nice, system, IRQ e softIRQ a 100 Hz include anche il lavoro del worker. La CPU del worker somma user e system. Il valore centrale trasferisce direttamente i costi della combinata osservati senza richieste HTTPS, con 1.772 ms per il primo GET e 1.761 ms per quelli successivi.
+
+Dal comando alla prima consegna e poi fra consegne ordinate, le sette attese medie previste sono **1.349, 49, 1.292, 68, 1.270, 93 e 49 ms**. La pausa massima considera anche la prima attesa. Il modello raggruppa le consegne in 16, 16 e 17 MiB e approssima la conferma finale con l'ultima consegna. L'alternanza riprende la forma delle tracce F3 e non identifica il momento delle ritrasmissioni. Nel caso centrale le richieste HTTPS si sovrappongono ai GET 1 e 4 in tutte le sessioni. Con costi più elevati la seconda può interessare già il terzo GET.
+
+#### Quanto pesano le ipotesi
+
+Le sei sequenze della combinata derivano da [socket-five](evidence/eth06/socket-five-v1/observations.json). Manteniamo i tempi dei cinque GET e le quattro pause come base comune. Per stock usiamo la media per posizione dei quattro blocchi R3 di [worker-five](evidence/eth06/worker-five-v1/observations.json). I tempi relativi fra le consegne e la latenza minima per richiesta derivano da [F3 con Samba stock](evidence/eth06/web-f3-v1/observations.json). Il motore simula una CPU con intervalli di servizio fino a 20 ms. Ogni gruppo attende sia il lavoro CPU sia il tempo di consegna di riferimento. Una parte del risparmio CPU può così lasciare invariata la durata.
+
+| Scenario | CPU worker e durate di base | Altro lavoro CPU per 8 MiB | Quota CPU della latenza HTTPS | Fondo e costo per task | Samba, MiB/s |
+|---|---|---:|---:|---|---:|
+| Basso | 98% e 95% | 100 ms | 15% | 50% e 0 ms | 12,391 |
+| Centrale | 100% e 100% | 150 ms | 30% | 100% e 1 ms | 11,713 |
+| Alto | 102% e 105% | 200 ms | 50% | 150% e 3 ms | 10,360 |
+| Pressione memoria | 100% e 100% | 150 + 30 ms | 30% | 100% e 1 ms | 10,849 |
+
+Lo scenario di pressione aggiunge anche 50 ms di attesa seriale per 8 MiB. La memoria disponibile varia di −438 KiB in media fra gli estremi storici F3 riutilizzati, da −1.360 a +904 KiB. La memoria residente finale del worker riprende 12.828–13.336 KiB da R3. Questi riferimenti restano costanti fra scenari. Non conosciamo il picco di memoria, la relazione fra KiB e rallentamento o il costo dei singoli fault.
+
+Per il fondo usiamo metà della CPU occupata nella [quiete storica](evidence/eth06/resume-v2/idle-review.json) e rappresentiamo separatamente guardie, servizio web, termica, supervisione, storage e cron a fasi diverse. La vigilanza web resta a 36 task per ciclo. Per la termica ipotizziamo 15→12 task nel ciclo breve e 31→22 durante la rivalidazione, con pausa di 4,5 s e scadenza della cache a 5 s di uptime intero. Per il CGI assumiamo 30→3 task per richiesta. Il conteggio omette i processi privi di classificazione. Il modello non prevede la temperatura o la risposta del PIC.
+
+#### Interazioni e verifica indipendente
+
+Sulla stessa sequenza simulata l'aggiunta del riuso a direct con CGI C e termica riduce la CPU worker di 36,33 ms/GET. Il throughput varia in media di +0,012 MiB/s e peggiora in due sequenze su sei. La CGI C con le altre tre modifiche riduce la latenza HTTPS media di 203 ms. La sola modifica termica sulla combinata con CGI C toglie in media 36 task e 36 ms di CPU globale per sessione nello scenario centrale. Il costo per task è ipotetico.
+
+Le differenze fra gli effetti simulati della CGI C con e senza le due modifiche Samba valgono −0,0084 MiB/s a termica invariata. L'interazione CGI C e termica a Samba combinata vale −0,0008 MiB/s. Dipendono dalle fasi e dalle ipotesi condivise. Manca una serie R3 omologa per il riuso senza direct. Il prossimo turno su una sola p1 consente di confrontare le previsioni con il comportamento congiunto. La graduatoria fisica fra patch rimane indeterminata.
+
+Prima di qualsiasi ricalibrazione applicheremo il [confronto congelato](https://github.com/LoreXaI/Revival-OS/blob/c5a57759080eb04d03e5110117fb951b4712edf1/tools/kirkwood-sim/qk01/eth06/observer/finalists_compare.py) ai dati verificati indipendentemente.
+
+1. Verificare manifesti, profilo, clock, protezioni, integrità, rientro e sei sessioni complete. Registrare esclusioni e lacune. Una misura facoltativa mancante rende indisponibile quel confronto. Non sostituire i blocchi mancanti.
+2. Confrontare con il centrale fissato gli errori osservato meno previsto, assoluto e relativo, lo scarto fra mediane, la copertura degli intervalli e la distanza assoluta media fra campioni ordinati. Gli indici storici non identificano l'ordine del nuovo banco. Riportare separatamente tutte le sensibilità.
+3. Contare le inversioni fra primo GET e successivi, fra le due HTTPS, fra i due massimi di attesa e nei 21 confronti fra posizioni delle consegne. Un pareggio rimane distinto. Ricostruire gli incroci dalle durate e dagli invii effettivi. Annotare separatamente ritrasmissioni per MiB, RTO, recuperi, freschezza dei sensori e comando ventola.
+4. Pubblicare lo scarto e i limiti di identificabilità prima di rivalutare i costi. Nessun aggiornamento automatico del modello o della candidata.
+
+Da `tools/kirkwood-sim/qk01` si rigenera il JSON con `python3 -B -m eth06.observer.finalists_forecast ../../../wiki/docs/testing/evidence`. Le istruzioni per la consegna successiva sono nel [manifesto](evidence/eth06/finalists-forecast-v1/manifest.json). Le [impronte](evidence/eth06/finalists-forecast-v1/SHA256SUMS.txt) fissano anche il protocollo.
 
 ### Riconciliazione fra MEM-02 e il GET Samba
 

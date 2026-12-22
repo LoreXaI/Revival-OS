@@ -1,0 +1,82 @@
+{
+  "attachments": {
+    "forecast.json": "1d30712711ccfd0fda22420a938fc7c112a0fcf247a9cafad18f7f945fd26836",
+    "protocol.json": "36be6b027c281091108c941dc05a547dd7ee0a142bb30e7e3bcf89df25e2864d"
+  },
+  "conditions": "H3 b9f89c0c, previsione prima del banco. Sei sessioni con cinque GET in RAM e due richieste HTTPS ciascuna.",
+  "fit_allowed": false,
+  "limits": "Scenarios share data and phases. No measured combined result, causal decomposition, fit or automatic promotion. B holds original independent receipts.",
+  "promotion": null,
+  "reproduce": [
+    "sha256sum -c SHA256SUMS.txt",
+    "From tools/kirkwood-sim/qk01 at the code commit, run python3 -B -m eth06.observer.finalists_forecast ../../../wiki/docs/testing/evidence and compare stdout byte-for-byte to forecast.json.",
+    "python3 -B -m unittest eth06.observer.test_finalists_forecast eth06.observer.test_finalists_compare",
+    "After independent release only, verify the normalized export against the original evidence. Run python3 -B -m eth06.observer.finalists_compare forecast.json FORECAST_SHA256 observations.json OBSERVATIONS_SHA256 with external digests."
+  ],
+  "sources": {
+    "clock": {
+      "commit": "2f7650215f57a20d818c87533844cbf59f43650d",
+      "path": "tools/kirkwood-sim/core/clock.py",
+      "sha256": "de1c6f4d50b6c38198ce1e29e79317b140812c96585ede9dc92a09f60c2f2a60"
+    },
+    "combined_manifest": {
+      "commit": "2f7650215f57a20d818c87533844cbf59f43650d",
+      "path": "wiki/docs/testing/evidence/eth06/combined-v1/manifest.json",
+      "sha256": "a5ed9e9c6f18ca02a0396a08ec8672cefb4a0e47925bce8994e61e998b14f942"
+    },
+    "finalists_compare": {
+      "commit": "c5a57759080eb04d03e5110117fb951b4712edf1",
+      "path": "tools/kirkwood-sim/qk01/eth06/observer/finalists_compare.py",
+      "sha256": "12b0fdcbd127d8acf7a7ab85731323a7d38cdde91ed208197a5172ec2c7bd23a"
+    },
+    "finalists_forecast": {
+      "commit": "c5a57759080eb04d03e5110117fb951b4712edf1",
+      "path": "tools/kirkwood-sim/qk01/eth06/observer/finalists_forecast.py",
+      "sha256": "df62c84a10a9190b765ea8ef5a69e8e9d77d1cd6a1bd0cb13f5169d872e37e3b"
+    },
+    "idle_review": {
+      "commit": "2f7650215f57a20d818c87533844cbf59f43650d",
+      "path": "wiki/docs/testing/evidence/eth06/resume-v2/idle-review.json",
+      "sha256": "5124d1e3008f6d7a087f01ea777a6582eb8bc0de5aa8bb5872dd878dc2346b6d"
+    },
+    "pre_data_design": {
+      "access": "private, only design shared",
+      "definitions_sha256": "974548ac22ac04377080875549bd5d5aa47353b2ba3317b7f052f002570be21f",
+      "plan_sha256": "bc99c25087a8eb02558a674b4b95882a55348e110152412f611fa19e3ff1637a"
+    },
+    "previous_validation": {
+      "commit": "2f7650215f57a20d818c87533844cbf59f43650d",
+      "path": "wiki/docs/testing/evidence/eth06/finalists-v1/manifest.json",
+      "sha256": "c51369e325483844ce0b855f959b794b75add8608b67de3e559fb1b8e2c8b7e5"
+    },
+    "socket_manifest": {
+      "commit": "2f7650215f57a20d818c87533844cbf59f43650d",
+      "path": "wiki/docs/testing/evidence/eth06/socket-five-v1/manifest.json",
+      "sha256": "62a855e729f2e5be54e0bf715401c678f9ce4cafa7466740d0f1edc28b987bd1"
+    },
+    "test_finalists_compare": {
+      "commit": "c5a57759080eb04d03e5110117fb951b4712edf1",
+      "path": "tools/kirkwood-sim/qk01/eth06/observer/test_finalists_compare.py",
+      "sha256": "49dde1cc13a23c856970afdbf04147ac26d1f8064de01c5f3dc529f3d9e05f0a"
+    },
+    "test_finalists_forecast": {
+      "commit": "c5a57759080eb04d03e5110117fb951b4712edf1",
+      "path": "tools/kirkwood-sim/qk01/eth06/observer/test_finalists_forecast.py",
+      "sha256": "5fec25936bfaa7299270dba4ab101ebf6ea45ed86f0e4c82b05d2ff4bde8bf5b"
+    },
+    "web_manifest": {
+      "commit": "2f7650215f57a20d818c87533844cbf59f43650d",
+      "path": "wiki/docs/testing/evidence/eth06/web-f3-v1/manifest.json",
+      "sha256": "e733f0671668f5d9825c6cd8ad7661f798c1e3ffd40df0c0fa64d0f4a385e8eb"
+    },
+    "worker_manifest": {
+      "commit": "2f7650215f57a20d818c87533844cbf59f43650d",
+      "path": "wiki/docs/testing/evidence/eth06/worker-five-v1/manifest.json",
+      "sha256": "1091cde8758b073a5c62196d28e3b812b155f2bcf82631f44b9c05a5e92b47f5"
+    }
+  },
+  "topic": "eth06",
+  "transformation": "Six H3 timing templates on one SIM-05 clock for 12 feature combinations and four sensitivity bundles. Historical R3 and F3 only.",
+  "units": "ms, MiB/s, ms/MiB, KiB, task counts, integer simulation ns converted at export",
+  "version": "finalists-forecast-v1"
+}
