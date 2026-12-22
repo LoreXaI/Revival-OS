@@ -1,0 +1,56 @@
+{
+  "attachments": {
+    "validation.json": "7732d4ec0c01141034dbd7f400a28c76a1054ff14138806dfb34318e66efdac3"
+  },
+  "conditions": "SYS-01, H3 e08, GET cifrati da 49 MiB in RAM. Confronti del worker senza carico dashboard. F3 con Samba stock. Quattro modifiche identificate da commit e p1, ancora senza misura congiunta.",
+  "fit_allowed": false,
+  "limits": "Il riuso ha evidenza supplementare. Non sommare i risparmi. Nessun costo termico attribuito, nessuna nuova osservazione, calibrazione o promozione.",
+  "promotion": null,
+  "reproduce": [
+    "sha256sum -c SHA256SUMS.txt",
+    "Da tools/kirkwood-sim/qk01 eseguire python3 -B -m eth06.observer.finalists ../../../wiki/docs/testing/evidence e confrontare con validation.json.",
+    "La verifica delle 9.216 righe richiede la griglia privata con --grid e controlla i due contrasti separatamente."
+  ],
+  "sources": {
+    "combined-v1": {
+      "commit": "2f5aa5de64d24d5f1cf43834b112b6e2f7ceee60",
+      "path": "wiki/docs/testing/evidence/eth06/combined-v1/manifest.json",
+      "sha256": "a5ed9e9c6f18ca02a0396a08ec8672cefb4a0e47925bce8994e61e998b14f942"
+    },
+    "finalists.py": {
+      "commit": "6dd70efe1c368fe688c80573675737aa8d2bdd0b",
+      "path": "tools/kirkwood-sim/qk01/eth06/observer/finalists.py",
+      "sha256": "123811d24f6e8fcffeeb670c8ffdf962de202ced86527aabd9a346bc300dd383"
+    },
+    "private_grid_replay_sha256": "a0bca2391ee918c61e4c1d4f67a70b113e54a475d8b0b2afe9f73681e09817d0",
+    "socket-cost-v1": {
+      "commit": "2f5aa5de64d24d5f1cf43834b112b6e2f7ceee60",
+      "path": "wiki/docs/testing/evidence/eth06/socket-cost-v1/manifest.json",
+      "sha256": "386a9d93e3766d39c40b3981f7e64c6c5c957d464c2d52d2f4fb2796ab7750b1"
+    },
+    "socket-five-v1": {
+      "commit": "2f5aa5de64d24d5f1cf43834b112b6e2f7ceee60",
+      "path": "wiki/docs/testing/evidence/eth06/socket-five-v1/manifest.json",
+      "sha256": "62a855e729f2e5be54e0bf715401c678f9ce4cafa7466740d0f1edc28b987bd1"
+    },
+    "test_finalists.py": {
+      "commit": "6dd70efe1c368fe688c80573675737aa8d2bdd0b",
+      "path": "tools/kirkwood-sim/qk01/eth06/observer/test_finalists.py",
+      "sha256": "13d7bd658148d5d19e492d98c48528aa5b04d4efdcaa4773f8e27226d4b1b83b"
+    },
+    "web-f3-v1": {
+      "commit": "2f5aa5de64d24d5f1cf43834b112b6e2f7ceee60",
+      "path": "wiki/docs/testing/evidence/eth06/web-f3-v1/manifest.json",
+      "sha256": "e733f0671668f5d9825c6cd8ad7661f798c1e3ffd40df0c0fa64d0f4a385e8eb"
+    },
+    "worker-five-v1": {
+      "commit": "2f5aa5de64d24d5f1cf43834b112b6e2f7ceee60",
+      "path": "wiki/docs/testing/evidence/eth06/worker-five-v1/manifest.json",
+      "sha256": "1091cde8758b073a5c62196d28e3b812b155f2bcf82631f44b9c05a5e92b47f5"
+    }
+  },
+  "topic": "eth06",
+  "transformation": "Ricalcolo da aggregati pubblici e osservazioni versionate. La verifica separata della griglia privata differisce soltanto nel campo raw_replayed.",
+  "units": "ns nel modello, ms/GET per il worker, ms per HTTPS, ms/MiB per la CPU globale, MiB/s per il trasferimento.",
+  "version": "finalists-v1"
+}

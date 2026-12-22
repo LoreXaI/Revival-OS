@@ -1,0 +1,152 @@
+{
+  "cgi_on_stock": {
+    "candidate_minus_stock_ms": [
+      -274.37415,
+      -202.79837999999995,
+      -203.314457,
+      -133.94002
+    ],
+    "cgi_cpu_ns": null,
+    "https_median_ms": {
+      "candidate": 395.52927550000004,
+      "stock": 574.271547
+    },
+    "nominal_offsets_ms": [
+      150,
+      15150
+    ],
+    "requests_each": 4,
+    "samba": "stock",
+    "secondary_pair_deltas": {
+      "global_busy_ms": [
+        3810,
+        -2360
+      ],
+      "max_steady_gap_ms": [
+        600.458946,
+        110.62934500000006
+      ],
+      "throughput_mib_s": [
+        -1.136935165756693,
+        0.49657359368020515
+      ]
+    }
+  },
+  "direct_worker_saving_ms_get": {
+    "R2": {
+      "cumulative": 150.0,
+      "first": 195.0,
+      "steady": 138.75
+    },
+    "R3": {
+      "cumulative": 124.0,
+      "first": 145.0,
+      "steady": 118.75
+    },
+    "all": {
+      "cumulative": 132.666667,
+      "first": 161.666667,
+      "steady": 125.416667
+    }
+  },
+  "evaluation": "descriptive scale checks on H3 e08, separate treatment populations",
+  "fit_allowed": false,
+  "frozen_rows": 9216,
+  "global_decision": null,
+  "new_samples": 0,
+  "profile_identity": {
+    "combined_v1_arm": null,
+    "commit": "486acd44ad34a3d06246714bf99096542b160069",
+    "fan_sensors": {
+      "cpu_ns": null,
+      "ordinary_reads_on_full_path": 9,
+      "retained_cat": [
+        "rdN/state",
+        "sync_action"
+      ]
+    },
+    "features": [
+      "direct",
+      "socket_per_message",
+      "telemetry_cgi_c",
+      "fan-sensors"
+    ],
+    "joint_measurement": null,
+    "joint_prediction": null,
+    "p1_sha256": "b9f89c0c7442ae9b787d5a4923a5e6812a0ef3bd65a8c0fb6f819de4bb6eed2f",
+    "source_sha256": {
+      "buildroot/full-system/samba-s1/tx.c": "e86e49428ae46003c5054bfeca146993f108cfdcf442985b7149d443cacc924f",
+      "buildroot/package/revival-lan-observer/telemetry-cgi": "0599d8e7b77a8e26dffc5618395c550faff607f8b1501dd70ca0e489625d561b",
+      "buildroot/thermal-autonomy/stable/fan-sensors.sh": "207d210e38861faf69e24cfdee81b5180edba8486b14637a6bb00e07a4c89ebc",
+      "ui/phase4/telemetry.c": "4c3b8f02ccd413aac93db0dfdacb847a159a180f9088f0d25e47e2a54c8b5493"
+    },
+    "status": "experimental"
+  },
+  "promotion": null,
+  "raw_replayed": false,
+  "reuse_on_direct": {
+    "analysis": "supplementary_after_interruption",
+    "avoided_accept_close": 832,
+    "confirmatory_verdict": null,
+    "mem02_stock_gross_cpu_ns": 46162980,
+    "original_then_supplement_ms_get": [
+      13.333333333333334,
+      59.333333333333336
+    ],
+    "parent": "interrupted",
+    "secondary": {
+      "cpu_global_ms_per_mib": {
+        "both": 78.81632653061224,
+        "direct": 76.31972789115646
+      },
+      "throughput_mib_s": {
+        "both": 11.773386835001961,
+        "direct": 11.438229102785039
+      }
+    },
+    "worker_saving_ms_get": {
+      "cumulative": 36.333333333333336,
+      "first": 41.666666666666664,
+      "steady": 35.0
+    }
+  },
+  "schema": "sys01-finalists-v1",
+  "score": null,
+  "sources": {
+    "combined_manifest": "a5ed9e9c6f18ca02a0396a08ec8672cefb4a0e47925bce8994e61e998b14f942",
+    "frozen_grid": "39d712cfc99538723b86bf980431ad3981df02cf584008e714aa998ab3d34c2d",
+    "socket_manifest": "62a855e729f2e5be54e0bf715401c678f9ce4cafa7466740d0f1edc28b987bd1",
+    "web_manifest": "e733f0671668f5d9825c6cd8ad7661f798c1e3ffd40df0c0fa64d0f4a385e8eb",
+    "worker_manifest": "1091cde8758b073a5c62196d28e3b812b155f2bcf82631f44b9c05a5e92b47f5"
+  },
+  "worker_scale_checks": {
+    "direct_minus_both": {
+      "central": {
+        "observed_minus_assumption_ms_get": 19.693333,
+        "worker_assumption_ns": 16640000
+      },
+      "high": {
+        "observed_minus_assumption_ms_get": -30.226667,
+        "worker_assumption_ns": 66560000
+      },
+      "null": {
+        "observed_minus_assumption_ms_get": 36.333333,
+        "worker_assumption_ns": 0
+      }
+    },
+    "stock_minus_direct": {
+      "central": {
+        "observed_minus_assumption_ms_get": 27.60122,
+        "worker_assumption_ns": 105065447
+      },
+      "high": {
+        "observed_minus_assumption_ms_get": 27.60122,
+        "worker_assumption_ns": 105065447
+      },
+      "null": {
+        "observed_minus_assumption_ms_get": 132.666667,
+        "worker_assumption_ns": 0
+      }
+    }
+  }
+}

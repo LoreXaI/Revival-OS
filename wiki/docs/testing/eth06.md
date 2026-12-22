@@ -874,6 +874,21 @@ La [verifica delle quattro sessioni](evidence/eth06/web-f3-v1/custody.json) copr
 
 [Metodo e fonti](evidence/eth06/web-f3-v1/manifest.json) · [Impronte](evidence/eth06/web-f3-v1/SHA256SUMS.txt)
 
+### Le previsioni descrivono le quattro finaliste?
+
+La [p1 sperimentale](https://github.com/LoreXaI/Revival-OS/commit/486acd44ad34a3d06246714bf99096542b160069) unisce direct, riuso per messaggio, telemetria C e letture dei sensori nella shell. La [verifica del modello](evidence/eth06/finalists-v1/validation.json) confronta ogni misura con la corrispondente ipotesi congelata. La vecchia configurazione `1111` rappresenta interventi diversi. La previsione congiunta per questa immagine resta aperta.
+
+| Risparmio CPU worker in ms per GET da 49 MiB | Scenario centrale | Osservato | Scarto |
+|---|---:|---:|---:|
+| Stock meno direct, sei coppie | 105,07 | 132,67 | +27,60 |
+| Direct meno combinata, supplemento 3+3 | 16,64 | 36,33 | +19,69 |
+
+Le due serie hanno riferimenti distinti. Sommarle produrrebbe una stima priva di un confronto appaiato. I 46,16 ms di MEM-02 misurano il costo lordo di 832 coppie di chiamate. F3 misura la latenza HTTPS con Samba stock. Il costo CPU isolato di CGI e ventola resta sconosciuto. La griglia originale conserva tutte le 9.216 finestre e i parametri originari.
+
+Da `tools/kirkwood-sim/qk01` si rigenera il dataset con `python3 -B -m eth06.observer.finalists ../../../wiki/docs/testing/evidence`. Il comando rilegge gli estratti pubblici senza richiedere il NAS. Il controllo completo sulla griglia privata ha prodotto gli stessi valori.
+
+[Fonti e riproduzione](evidence/eth06/finalists-v1/manifest.json) · [Impronte](evidence/eth06/finalists-v1/SHA256SUMS.txt)
+
 ### Riconciliazione fra MEM-02 e il GET Samba
 
 **Il modello trasferisce il 100% dello scarto CPU selezionato.** La riduzione percentuale della CPU del thread TX riguarda solo una parte del tempo necessario a completare il GET. Il confronto direct è 0011→1011, con riuso disattivato. Tutte le differenze di questo paragrafo sono espresse come stock meno direct.
