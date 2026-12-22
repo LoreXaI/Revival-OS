@@ -1,0 +1,152 @@
+{
+  "authorizes_load": false,
+  "fit_allowed": false,
+  "schema": "mem02-s1-setup-plan-v1",
+  "source_sha256": "7b38a4075ac4eaf1a316caa93b98c8cc82c70de5b75bb325c9034d38c5ae491f",
+  "steps": [
+    {
+      "argv": [
+        "stock",
+        "edge",
+        "56"
+      ],
+      "id": "edge",
+      "probe": "setup"
+    },
+    {
+      "argv": [
+        "stock",
+        "padded",
+        "56"
+      ],
+      "id": "padded",
+      "probe": "setup"
+    },
+    {
+      "argv": [
+        "stock",
+        "full",
+        "56"
+      ],
+      "id": "1-net",
+      "probe": "net"
+    },
+    {
+      "argv": [
+        "stock",
+        "full",
+        "56"
+      ],
+      "id": "1-setup",
+      "probe": "setup"
+    },
+    {
+      "argv": [
+        "stock",
+        "full",
+        "56"
+      ],
+      "id": "2-setup",
+      "probe": "setup"
+    },
+    {
+      "argv": [
+        "stock",
+        "full",
+        "56"
+      ],
+      "id": "2-net",
+      "probe": "net"
+    },
+    {
+      "argv": [
+        "stock",
+        "full",
+        "56"
+      ],
+      "id": "3-net",
+      "probe": "net"
+    },
+    {
+      "argv": [
+        "stock",
+        "full",
+        "56"
+      ],
+      "id": "3-setup",
+      "probe": "setup"
+    },
+    {
+      "argv": [
+        "stock",
+        "full",
+        "56"
+      ],
+      "id": "4-setup",
+      "probe": "setup"
+    },
+    {
+      "argv": [
+        "stock",
+        "full",
+        "56"
+      ],
+      "id": "4-net",
+      "probe": "net"
+    },
+    {
+      "argv": [
+        "stock",
+        "full",
+        "56"
+      ],
+      "id": "5-net",
+      "probe": "net"
+    },
+    {
+      "argv": [
+        "stock",
+        "full",
+        "56"
+      ],
+      "id": "5-setup",
+      "probe": "setup"
+    },
+    {
+      "argv": [
+        "stock",
+        "full",
+        "56"
+      ],
+      "id": "6-setup",
+      "probe": "setup"
+    },
+    {
+      "argv": [
+        "stock",
+        "full",
+        "56"
+      ],
+      "id": "6-net",
+      "probe": "net"
+    },
+    {
+      "argv": [
+        "stock",
+        "residue",
+        "56"
+      ],
+      "id": "7-net",
+      "probe": "net"
+    },
+    {
+      "argv": [
+        "stock",
+        "residue",
+        "56"
+      ],
+      "id": "7-setup",
+      "probe": "setup"
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "arm926_loader": true,
+  "arm_identical_builds": 2,
+  "arm_sha256": "92dcb636d6f576872322e378cc436b160184ce320bcaac935f2f645cb7296393",
+  "counts_per_build": [
+    {
+      "argv": [
+        "stock",
+        "edge",
+        "8"
+      ],
+      "stages": {
+        "accept4_first": 2,
+        "accept4_repeat": 2,
+        "alg_set_key": 2,
+        "bind": 2,
+        "close_child_first": 2,
+        "close_child_repeat": 2,
+        "close_parent": 2,
+        "empty": 256,
+        "finish": 1,
+        "socket": 2,
+        "start": 1
+      }
+    },
+    {
+      "argv": [
+        "align32",
+        "edge",
+        "8"
+      ],
+      "stages": {
+        "accept4_first": 2,
+        "accept4_repeat": 2,
+        "alg_set_key": 2,
+        "bind": 2,
+        "close_child_first": 2,
+        "close_child_repeat": 2,
+        "close_parent": 2,
+        "empty": 256,
+        "finish": 1,
+        "socket": 2,
+        "start": 1
+      }
+    },
+    {
+      "argv": [
+        "direct",
+        "edge",
+        "8"
+      ],
+      "stages": {
+        "accept4_first": 2,
+        "accept4_repeat": 2,
+        "alg_set_key": 2,
+        "bind": 2,
+        "close_child_first": 2,
+        "close_child_repeat": 2,
+        "close_parent": 2,
+        "empty": 256,
+        "finish": 1,
+        "socket": 2,
+        "start": 1
+      }
+    },
+    {
+      "argv": [
+        "stock",
+        "padded",
+        "8"
+      ],
+      "stages": {
+        "accept4_first": 2,
+        "accept4_repeat": 3,
+        "alg_set_key": 2,
+        "bind": 2,
+        "close_child_first": 2,
+        "close_child_repeat": 3,
+        "close_parent": 2,
+        "empty": 256,
+        "finish": 1,
+        "socket": 2,
+        "start": 1
+      }
+    },
+    {
+      "argv": [
+        "align32",
+        "padded",
+        "8"
+      ],
+      "stages": {
+        "accept4_first": 2,
+        "accept4_repeat": 3,
+        "alg_set_key": 2,
+        "bind": 2,
+        "close_child_first": 2,
+        "close_child_repeat": 3,
+        "close_parent": 2,
+        "empty": 256,
+        "finish": 1,
+        "socket": 2,
+        "start": 1
+      }
+    },
+    {
+      "argv": [
+        "direct",
+        "padded",
+        "8"
+      ],
+      "stages": {
+        "accept4_first": 2,
+        "accept4_repeat": 3,
+        "alg_set_key": 2,
+        "bind": 2,
+        "close_child_first": 2,
+        "close_child_repeat": 3,
+        "close_parent": 2,
+        "empty": 256,
+        "finish": 1,
+        "socket": 2,
+        "start": 1
+      }
+    },
+    {
+      "argv": [
+        "stock",
+        "residue",
+        "8"
+      ],
+      "stages": {
+        "accept4_first": 2,
+        "accept4_repeat": 16,
+        "alg_set_key": 2,
+        "bind": 2,
+        "close_child_first": 2,
+        "close_child_repeat": 16,
+        "close_parent": 2,
+        "empty": 256,
+        "finish": 1,
+        "socket": 2,
+        "start": 1
+      }
+    },
+    {
+      "argv": [
+        "align32",
+        "residue",
+        "8"
+      ],
+      "stages": {
+        "accept4_first": 2,
+        "accept4_repeat": 16,
+        "alg_set_key": 2,
+        "bind": 2,
+        "close_child_first": 2,
+        "close_child_repeat": 16,
+        "close_parent": 2,
+        "empty": 256,
+        "finish": 1,
+        "socket": 2,
+        "start": 1
+      }
+    },
+    {
+      "argv": [
+        "direct",
+        "residue",
+        "8"
+      ],
+      "stages": {
+        "accept4_first": 2,
+        "accept4_repeat": 16,
+        "alg_set_key": 2,
+        "bind": 2,
+        "close_child_first": 2,
+        "close_child_repeat": 16,
+        "close_parent": 2,
+        "empty": 256,
+        "finish": 1,
+        "socket": 2,
+        "start": 1
+      }
+    },
+    {
+      "argv": [
+        "stock",
+        "full",
+        "8"
+      ],
+      "stages": {
+        "accept4_first": 2,
+        "accept4_repeat": 136,
+        "alg_set_key": 2,
+        "bind": 2,
+        "close_child_first": 2,
+        "close_child_repeat": 136,
+        "close_parent": 2,
+        "empty": 256,
+        "finish": 1,
+        "socket": 2,
+        "start": 1
+      }
+    },
+    {
+      "argv": [
+        "align32",
+        "full",
+        "8"
+      ],
+      "stages": {
+        "accept4_first": 2,
+        "accept4_repeat": 136,
+        "alg_set_key": 2,
+        "bind": 2,
+        "close_child_first": 2,
+        "close_child_repeat": 136,
+        "close_parent": 2,
+        "empty": 256,
+        "finish": 1,
+        "socket": 2,
+        "start": 1
+      }
+    },
+    {
+      "argv": [
+        "direct",
+        "full",
+        "8"
+      ],
+      "stages": {
+        "accept4_first": 2,
+        "accept4_repeat": 136,
+        "alg_set_key": 2,
+        "bind": 2,
+        "close_child_first": 2,
+        "close_child_repeat": 136,
+        "close_parent": 2,
+        "empty": 256,
+        "finish": 1,
+        "socket": 2,
+        "start": 1
+      }
+    }
+  ],
+  "fit_allowed": false,
+  "hardware_performance": null,
+  "host": "AES-NI",
+  "host_cases_per_build": 12,
+  "host_rejected_as_hardware": 24,
+  "marvell_measured": false
+}

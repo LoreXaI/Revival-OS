@@ -1,0 +1,86 @@
+{
+  "attachments": {
+    "offline.json": "0ae44d63ab07a45a2b96f4c05df32228769382f0933b9b317789652e53ef0535",
+    "plan.json": "feea3474453903e8e9ecc2d99dadaf6d00703b87beab799a9cb8c78acd5214ba",
+    "utility.json": "d541e9507a8dc9c8c4a286f76c3e1332d64a09f578533466dfcf4b4668352988"
+  },
+  "conditions": "Replay funzionale locale AES-NI con offset 8, caricamento ARM926 e simulazione dei conteggi. Frequenze APP-v2 da 12 GET stock. Offset 56 del piano da MEM-02.",
+  "limits": "Nessuna misura dei tempi di setup sul NAS. I conteggi per sessione sono limiti condizionali. Nessuna autorizzazione, promozione o ricalibrazione.",
+  "reproduce": [
+    "sha256sum -c SHA256SUMS.txt",
+    "Da tools/kirkwood-sim/qk01 eseguire python3 -B -m mem03.socket.utility e python3 -B -m mem03.socket.setup_plan. Confrontare i JSON con utility.json e plan.json.",
+    "Ripetere la ricetta di mem02/samba/setup/README.md in due directory nuove e verificare le impronte ARM. Confrontare argv e conteggi in stages con offline.json."
+  ],
+  "sources": {
+    "accounting": {
+      "commit": "468b7ffe1eb4293f63eb8fb85def0acc0e342373",
+      "path": "tools/kirkwood-sim/qk01/mem03/socket/utility.py",
+      "sha256": "b3d8b7c7003e9167d9ad0a5a6887e52752538b48cd3c78100d91fb5ab979176a"
+    },
+    "bridge.c": {
+      "commit": "5344b79185b401789551d58f9d736167f8036b97",
+      "path": "buildroot/full-system/samba-s1/bridge.c",
+      "sha256": "33697e79540c58c05ff745cdb33dcd9b45b7aad2dbc6e69b557ef12f99bf7c8e"
+    },
+    "build": {
+      "commit": "468b7ffe1eb4293f63eb8fb85def0acc0e342373",
+      "path": "tools/kirkwood-sim/qk01/mem02/samba/setup/build.sh",
+      "sha256": "5f0954e27cec4782d588c4307176443e1767080e39511a5efc9808dec28fe2ae"
+    },
+    "decision": {
+      "commit": "468b7ffe1eb4293f63eb8fb85def0acc0e342373",
+      "path": "wiki/docs/testing/evidence/eth06/stock-h3-v1/worker-five.json",
+      "sha256": "2cea046093e59b0f15b6d7bd9383dc7f7468359996d06b4bdf2aa32dc274962f"
+    },
+    "generator": {
+      "commit": "468b7ffe1eb4293f63eb8fb85def0acc0e342373",
+      "path": "tools/kirkwood-sim/qk01/mem02/samba/setup/prepare.py",
+      "sha256": "e29bce02dfa7c9e6e8c38b77e83091431aa36f4ef3436d5e3859cd9c8411a6c3"
+    },
+    "host": {
+      "commit": "468b7ffe1eb4293f63eb8fb85def0acc0e342373",
+      "path": "wiki/docs/testing/evidence/mem03-close/v1/host.json",
+      "sha256": "fda1d844e5d30294af61fde2a4f27f3cd1c126e94da5200ce69cc030fdbde3a2"
+    },
+    "meter": {
+      "commit": "468b7ffe1eb4293f63eb8fb85def0acc0e342373",
+      "path": "tools/kirkwood-sim/qk01/mem02/samba/setup/meter.h",
+      "sha256": "e43303d7b08de27b825032262b45e224a58debe8ff80df3fe1d8a07491d221e5"
+    },
+    "net": {
+      "commit": "468b7ffe1eb4293f63eb8fb85def0acc0e342373",
+      "path": "wiki/docs/testing/evidence/qk01/mem-v1/net.json",
+      "sha256": "7b38a4075ac4eaf1a316caa93b98c8cc82c70de5b75bb325c9034d38c5ae491f"
+    },
+    "offline_seal_sha256": "7e8105fb90ede49d6e013ae5dee10c80103fb46d17fd06290167159b91eed98d",
+    "plan": {
+      "commit": "468b7ffe1eb4293f63eb8fb85def0acc0e342373",
+      "path": "tools/kirkwood-sim/qk01/mem03/socket/setup_plan.py",
+      "sha256": "920bd42e64d9ec15b34213608c0738f6cbd2816db078386c94a43258d7c26e73"
+    },
+    "tx.c": {
+      "commit": "5344b79185b401789551d58f9d736167f8036b97",
+      "path": "buildroot/full-system/samba-s1/tx.c",
+      "sha256": "8f3240bfb5c9b13c9d1b3a9596d053b2db6eb5293b36bb80f040bea9d4bc3d78"
+    },
+    "tx.h": {
+      "commit": "5344b79185b401789551d58f9d736167f8036b97",
+      "path": "buildroot/full-system/samba-s1/tx.h",
+      "sha256": "12bf82aae2165b1446a276f6dc22bdfb4d05d6eca9ae6dc846244417a4c36fd4"
+    },
+    "validation": {
+      "commit": "468b7ffe1eb4293f63eb8fb85def0acc0e342373",
+      "path": "tools/kirkwood-sim/qk01/mem02/samba/setup/check.py",
+      "sha256": "de8246623440ef46e1d1f352d9e23c685a10a64937cf761f2ebe7e943f1935e3"
+    },
+    "worker": {
+      "commit": "468b7ffe1eb4293f63eb8fb85def0acc0e342373",
+      "path": "wiki/docs/testing/evidence/eth06/worker-aa-v1/reduced.json",
+      "sha256": "108880a593ac9cf8804f8c479b36f8e193d4bfc8c6a27f6a61aaabbba68b48ca"
+    }
+  },
+  "topic": "eth06",
+  "transformation": "Validazione dei 24 esiti host. Omesse durate host e conservati conteggi comuni alle due build. Per i sette messaggi si usano le righe del replay e i passi di configurazione dal sorgente. Scenari divisi per 832 coppie evitate.",
+  "units": "Byte utili per READ, conteggi, READ/s, ms per GET e microsecondi per coppia di chiamate.",
+  "version": "socket-setup-v1"
+}

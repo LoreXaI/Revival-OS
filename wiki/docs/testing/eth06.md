@@ -650,6 +650,29 @@ Il profilo centrale e quello oneroso non raggiungono 10 MiB/s in nessuno dei ris
 
 Il [piano](evidence/eth06/combined-v1/plan.json), le [1.152 sintesi per configurazione e contesto](evidence/eth06/combined-v1/predictions.csv), i [contrasti](evidence/eth06/combined-v1/contrasts.json), il [manifesto riproducibile](evidence/eth06/combined-v1/manifest.json) e le [impronte](evidence/eth06/combined-v1/SHA256SUMS.txt) fissano la previsione prima del banco. I codici delle configurazioni vanno letti come stringhe di quattro cifre.
 
+### Quanto vale il riuso dei socket AF_ALG?
+
+**Conservare il riuso per messaggio per la qualifica. Rinviare quello per sessione.** Una riduzione CPU del worker piccola ma ripetibile può avere valore anche se il throughput resta stabile. Prima dell’adozione servono integrità, gestione degli errori, rilascio dei descrittori e assenza di regressioni sistemiche e nella convivenza. Se il beneficio resta sotto la risoluzione e non emergono vantaggi misurabili sulle risorse, la variante rimane sperimentale.
+
+Nel [replay host delle quattro varianti](evidence/mem03-close/v1/host.json) il GET sintetico da 49 MiB passa da 846 a 14 `accept4` e da 860 a 28 `close`. Sono **1.664 chiamate evitate**. Restano 846 invii, 846 ricezioni e i due socket genitori per READ. Il picco resta a tre descrittori. Durante la pausa osservata il numero di descrittori vivi sale da due a tre. Il replay ha verificato lo scarto nei dodici casi di errore di chiusura iniettato per variante.
+
+| Dati utili per READ | Coppie apertura e chiusura evitate | Impiego |
+|---|---:|---|
+| Fino a 130.992 B | 0 | Con 80 B interni la risposta rimane entro il limite che esclude S1. |
+| 128 KiB | 2 | Due lotti per fase. |
+| 1 MiB | 16 | Residuo del GET. |
+| 8 MiB | 136 | Sei risposte piene per GET. |
+
+Nelle [dodici finestre APP-v2](evidence/eth06/worker-aa-v1/reduced.json) il rapporto fra sette READ e tempo del GET va da 1,44 a 1,64 READ/s, mediana 1,55. La frequenza media non rappresenta le raffiche o i file piccoli. Per recuperare l’1% dei 1.970 ms mediani di CPU del worker occorrerebbero 23,7 µs netti per ciascuna delle 832 coppie evitate. Al 2% ne servirebbero 47,4. Sono scenari di utilità, senza stima del guadagno sul NAS.
+
+Conservando anche i due genitori per una sessione seriale e a contesto invariato si eviterebbero al massimo altre 48 chiamate su un GET o 272 su cinque GET, contro le 8.320 già evitate dal riuso per messaggio su cinque GET. La decisione dipende dal costo di creazione e configurazione dei genitori. Mantenerli aperti tra richieste richiederebbe regole aggiuntive per chiavi, revoca, concorrenza, fork, errori e riconnessioni. La variante per messaggio chiude ciascun figlio alla fine della sua fase e non conserva descrittori tra READ.
+
+**Controllo MEM-02 previsto.** La [sonda SETUP](https://github.com/LoreXaI/Revival-OS/tree/468b7ffe1eb4293f63eb8fb85def0acc0e342373/tools/kirkwood-sim/qk01/mem02/samba/setup) misura CPU del thread e tempo monotono. Le chiamate `socket`, `bind` e `ALG_SET_KEY` sono già incluse in `start()`. Le chiusure dei genitori sono incluse in `finish()`. Le prime `accept4` e chiusure dei figli restano separate dalle successive. Il controllo a vuoto viene conservato senza detrazioni automatiche.
+
+B riserva il primo intervallo fisico disponibile fuori dalle coppie Samba. Il [piano](evidence/eth06/socket-setup-v1/plan.json) prevede due controlli di forma e sette coppie NET/SETUP sul TX stock, con ordine alternato e offset 56. Confrontare la perturbazione sui sei messaggi pieni e tenere distinto il residuo. I tempi delle chiamate ripetute descrivono il lavoro interessato. Il risparmio netto si verifica solo nel confronto a sonde spente. Due build ARM identiche, il caricamento ARM926 e 24 verifiche host con offset 8 attestano la preparazione offline.
+
+[Conteggi e scenari](evidence/eth06/socket-setup-v1/utility.json) · [Controlli offline](evidence/eth06/socket-setup-v1/offline.json) · [Fonti e riproduzione](evidence/eth06/socket-setup-v1/manifest.json) · [Impronte](evidence/eth06/socket-setup-v1/SHA256SUMS.txt)
+
 ### Riconciliazione fra MEM-02 e il GET Samba
 
 **Il modello trasferisce il 100% dello scarto CPU selezionato.** La riduzione percentuale della CPU del thread TX riguarda solo una parte del tempo necessario a completare il GET. Il confronto direct è 0011→1011, con riuso disattivato. Tutte le differenze di questo paragrafo sono espresse come stock meno direct.
