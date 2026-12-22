@@ -973,7 +973,20 @@ Nel [primo blocco](evidence/eth06/finalists-stop-v1/admitted.json) il listener S
 
 Nel [secondo blocco](evidence/eth06/finalists-stop-v1/veto.json) il watchdog ha ricevuto 44 messaggi. L’ultimo segnalava 51.380.224 byte del quinto GET. Mancano la quinta conferma, il messaggio finale e i campioni di chiusura delle guardie. Il PC ha ricevuto il veto **2,321 s dopo la chiusura locale del quinto file**. Dopo il rilascio, due verifiche dei digest hanno confermato tutti e dieci i file distinti. L’integrità dei file resta separata dall’ammissione dei blocchi.
 
-L’ottava risposta della guardia salute era `8 fail=storage,1`. Il [lettore C](https://github.com/LoreXaI/Revival-OS/blob/99450bbe179c766e1c8cdc53787ac60afe2ae538/tools/kirkwood-sim/qk01/eth06/observer/health/health_reader.c#L392-L409) raggruppa sotto la stessa voce controlli sulla politica di protezione, sul RAID e sui dischi. L’ultimo campione valido a 5.137,89 s dall’avvio usava la pubblicazione a 5.111 s. Al controllo successivo al rilascio era disponibile quella a 5.144 s. La risposta di errore manca del tempo di attività del NAS. Questa successione lascia indeterminata la causa del veto.
+L’ottava risposta della guardia salute era `8 fail=storage,1`. Il [sorgente di riferimento](https://github.com/LoreXaI/Revival-OS/blob/99450bbe179c766e1c8cdc53787ac60afe2ae538/tools/kirkwood-sim/qk01/eth06/observer/health/health_reader.c#L392-L409) raggruppa controlli su politica di protezione, RAID e dischi. La variante standby usata su H3 aggiunge sotto la stessa voce i marcatori `pending` e `overflow` e la stabilità del file di protezione durante la lettura. Il suo [binario ARM](evidence/eth06/standby-v1/guard.json) ha impronta `813b1600…`. Il sorgente privato corrispondente ha SHA-256 `f3a71cd186e19c5899c86cae6ca2a5052946233d04506f377e1532037f30f04b`. Il turno riprende il binario con i tempi del protocollo congiunto.
+
+#### Quando è arrivato il veto
+
+Il frame respinto manca del tempo di attività del NAS. La ricostruzione indipendente usa gli intervalli fra richiesta e risposta del PC, in secondi dall’inizio della misura delle guardie.
+
+| Campione | Invio PC | Risposta PC | Tempo di attività NAS |
+|---|---:|---:|---:|
+| IRQ 28 | 26,011292418 | 26,061392507 | 5.140,82 s |
+| Salute 8 | 27,013424333 | 27,063542823 | Assente |
+
+Assumendo che i due orologi avanzino allo stesso ritmo per circa un secondo, al valore IRQ si aggiunge il tempo fra la risposta IRQ e l’invio salute per il limite inferiore. Per il superiore si aggiungono il tempo fra l’invio IRQ e la risposta salute e 10 ms di risoluzione. Il veto ricade così **fra 5.141,772 e 5.141,882 s** dall’avvio, con estremi arrotondati.
+
+A 5.137,89 s l’ultima lettura valida usava la pubblicazione a 5.111 s. Al veto quella pubblicazione avrebbe avuto circa 31 secondi, ben sotto il limite di 330 s. Al controllo dopo il rilascio era disponibile quella a 5.144 s. Mancano la versione e lo stato dei marcatori al momento del veto. Rimane quindi aperta la causa, compresa l’ipotesi di una scrittura concorrente.
 
 Ai due estremi del blocco entrambi i dischi erano in standby, il RAID era inattivo e le protezioni erano aggiornate in modalità normale. I contatori di I/O, risvegli e acquisizioni SMART erano invariati. Sono avanzate di due le verifiche di alimentazione per disco. I dati ai bordi non escludono un transitorio. I lettori e il listener sono stati rimossi e le due sessioni dashboard chiuse.
 
