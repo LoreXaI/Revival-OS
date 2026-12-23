@@ -1,0 +1,13 @@
+--- a/src/protocol/peer_connection_metadata.cc
++++ b/src/protocol/peer_connection_metadata.cc
+@@ -202,4 +202,10 @@
+   case ProtocolBase::BITFIELD:
+     // Discard the bitfield sent by the peer.
++    // A compact extension handshake may already follow in this short read.
++    // Consume a complete bitfield here, without waiting for another socket event.
++    if (length - 1 <= buf->remaining()) {
++      buf->consume(length - 1);
++      return true;
++    }
+     m_skipLength = length - 1;
+     m_down->set_state(ProtocolRead::READ_SKIP_PIECE);

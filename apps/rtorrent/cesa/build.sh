@@ -32,6 +32,7 @@ tree=$output/source
 patch -d "$tree" -p1 < "$here/queue.patch"
 patch -d "$tree" --fuzz=0 -p1 < "$here/padding.patch"
 patch -d "$tree" --fuzz=0 -p1 < "$here/magnet-uri.patch"
+patch -d "$tree" --fuzz=0 -p1 < "$here/magnet-buffered-bitfield.patch"
 patch -d "$tree" --fuzz=0 -p1 < "$here/block-transfer-reclaim.patch"
 patch -d "$tree" --fuzz=0 -p1 < "$here/hash-queue-cancel.patch"
 patch -d "$tree" --fuzz=0 -p1 < "$here/block-failed-budget.patch"
