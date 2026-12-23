@@ -1,0 +1,61 @@
+[data-md-color-scheme="default"],
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #122435;
+  --md-primary-fg-color--light: #254357;
+  --md-primary-fg-color--dark: #102230;
+  --md-primary-bg-color: #f1f7fa;
+  --md-primary-bg-color--light: #d1e2eb;
+  --revival-bar-focus: #87e4d1;
+}
+
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: #f2f5f7;
+  --md-default-fg-color: #192838;
+  --md-default-fg-color--light: #516378;
+  --md-default-fg-color--lighter: #53677a;
+  --md-default-fg-color--lightest: #d3dee5;
+  --md-typeset-a-color: #00695d;
+  --md-accent-fg-color: #005146;
+  --md-accent-fg-color--transparent: #ddf2eb;
+  --md-code-fg-color: #192838;
+  --md-code-bg-color: #eaf0f3;
+  --revival-panel: #fff;
+  --revival-line: #d3dee5;
+  --revival-focus: #a45100;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #101922;
+  --md-default-fg-color: #eaf0f5;
+  --md-default-fg-color--light: #b1c2ce;
+  --md-default-fg-color--lighter: #9fb3c1;
+  --md-default-fg-color--lightest: #344755;
+  --md-typeset-a-color: #81dac6;
+  --md-accent-fg-color: #a9e9da;
+  --md-accent-fg-color--transparent: #203d38;
+  --md-code-fg-color: #eaf0f5;
+  --md-code-bg-color: #14212c;
+  --revival-panel: #1b2a37;
+  --revival-line: #344755;
+  --revival-focus: #ffd08a;
+}
+
+.md-header { box-shadow: none; border-bottom: 1px solid #4a6374; }
+.md-header__title { font-weight: 720; letter-spacing: -.025em; }
+.md-typeset h1 { font-weight: 720; letter-spacing: -.035em; color: var(--md-default-fg-color); }
+.md-typeset h2 { font-weight: 680; letter-spacing: -.025em; }
+.md-typeset a:not(.headerlink) { text-decoration: underline; text-underline-offset: .15em; }
+.md-typeset table:not([class]) {
+  background: var(--revival-panel);
+  border-color: var(--revival-line);
+  border-radius: .65rem;
+}
+.md-typeset table:not([class]) thead { background: var(--md-code-bg-color); }
+.md-typeset table:not([class]) td { border-color: var(--revival-line); }
+.md-typeset :is(.admonition, details) { border-radius: .65rem; }
+.md-nav__link--active { font-weight: 680; }
+:is(a, button, summary, label):focus-visible {
+  outline: 2px solid var(--revival-focus);
+  outline-offset: 3px;
+}
+.md-header :is(a, button, label):focus-visible { outline-color: var(--revival-bar-focus); }

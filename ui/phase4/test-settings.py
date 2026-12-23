@@ -138,6 +138,8 @@ class Fixture(BaseHTTPRequestHandler):
     layout_unavailable_once = False
     layout_denied_once = False
     managed_layout_mode = ""
+    first_setup_fixture = False
+    first_setup_bad_activation = False
     rejoin_uuid = ""
     recovery_plan = None
     replacement_refusal = None
@@ -845,6 +847,18 @@ class Fixture(BaseHTTPRequestHandler):
                                         "format_profile": "thorough", "check_media": True,
                                         "layout": [{"disk": disk, "partition": 1, "start_bytes": 1048576,
                                                     "size_bytes": 1048576000, "role": "raid-member"} for disk in body["disks"]]})
+            if body["mode"] == "create-primary-raid1":
+                assert self.first_setup_fixture and body == {
+                    "revision": self.layout["revision"], "mode": "create-primary-raid1", "disks": ["c" * 64, "d" * 64],
+                }
+                return self.write(200, {
+                    "schema": 1, "mode": body["mode"], "plan_id": "e" * 32,
+                    "confirmation": "8dc826370eab", "expires_in": 120,
+                    "partition_table": "gpt", "filesystem": "ext4",
+                    "activation": "unexpected" if self.first_setup_bad_activation else "mount-managed",
+                    "layout": [{"disk": disk, "partition": 3, "start_bytes": 1048576,
+                                "size_bytes": 1048576000, "role": "raid1-member"} for disk in body["disks"]],
+                })
             if self.layout.get("managed") and body["mode"].endswith("-managed"):
                 mode = body["mode"]
                 assert body["revision"] == self.layout["revision"]
@@ -911,6 +925,16 @@ class Fixture(BaseHTTPRequestHandler):
             self.layout["job"] = {"id": "9" * 32, "phase": "prepared", "mode": "rejoin-member",
                                   "array_uuid": array["uuid"], "message": "Segui la ricostruzione nello stato del RAID."}
             return self.write(200, {"schema": 1, "job": self.layout["job"]})
+        if self.first_setup_fixture and body.get("plan_id") == "e" * 32:
+            assert action == "commit" and body["confirmation"] == "8dc826370eab"
+            self.layout.update(
+                revision="f" * 64,
+                managed={"state": "unmounted", "access": "unmounted", "array_uuid": "aaaaaaaa:bbbbbbbb:cccccccc:dddddddd",
+                         "filesystem_uuid": "aaaaaaab-1234-4321-8765-000000000001", "members": ["c" * 64, "d" * 64]},
+                choices=[{"mode": "mount-managed", "available": True, "target": "managed", "disks": 0, "candidates": []}],
+                job={"id": "e" * 32, "phase": "prepared", "mode": "create-primary-raid1", "message": "Fixture completata."},
+            )
+            return self.write(200, {"schema": 1, "job": self.layout["job"]})
         if body.get("plan_id") == "c" * 32:
             assert action == "commit" and body["confirmation"] == "8dc826370eab"
             mode = self.managed_layout_mode
@@ -918,6 +942,10 @@ class Fixture(BaseHTTPRequestHandler):
                 self.layout["managed"]["state"] = "unmounted"
                 for choice in self.layout["choices"]:
                     choice["available"] = choice["mode"] != "unmount-managed"
+            if self.first_setup_fixture and mode == "mount-managed":
+                self.layout["managed"].update(state="mounted", access="read-write")
+                self.layout["choices"] = [{"mode": "unmount-managed", "available": True, "target": "managed",
+                                           "disks": 0, "candidates": []}]
             self.layout["job"] = {"id": "c" * 32, "phase": "prepared", "mode": mode, "message": "Fixture completata."}
             return self.write(200, {"schema": 1, "job": self.layout["job"]})
         assert action == "commit" and body == {"plan_id": "a" * 32, "confirmation": "6b3133cfea22"}
@@ -959,6 +987,11 @@ class Fixture(BaseHTTPRequestHandler):
     def change_access(self, action, body):
         if body["revision"] != self.access["revision"]:
             return self.write(409, {"message": "Revisione scaduta."})
+        if action == "setup":
+            assert self.first_setup_fixture and self.access["setup_available"] and set(body) == {"revision"}
+            assert self.access["users"] == []
+            self.access["setup_available"] = False
+            return self.write(200, self.access)
         name = body["name"]
         if action == "create":
             row = {"name": name, "permission": body["permission"]}
@@ -1959,6 +1992,10 @@ def exercise(driver, browser_url, screenshots=None):
             "document.querySelector('#telemetry-refresh').click()")
         assert Fixture.telemetry_samples == samples
         run("delete document.hidden; document.dispatchEvent(new Event('visibilitychange'));")
+        assert run("return document.body.dataset.theme === 'light'")
+        run("document.querySelector('#theme-toggle').click()")
+        assert run("return document.body.dataset.theme === 'dark' && "
+                   "localStorage.getItem('revival-theme') === 'dark'")
         if screenshots:
             (screenshots / "revival-dashboard-dark.png").write_bytes(b64decode(browser_request(driver, path + "/screenshot")))
         run("document.querySelector('#theme-toggle').click()")
@@ -3516,6 +3553,76 @@ def exercise(driver, browser_url, screenshots=None):
         Fixture.layout.pop("managed")
         Fixture.layout["disks"] = current_disks
         Fixture.layout["choices"] = layout_choices
+
+        # A first-time administrator prepares a primary RAID, mounts it in a
+        # separate operation and reaches the access-management entry points.
+        original_layout = Fixture.layout
+        Fixture.first_setup_fixture = True
+        Fixture.layout = {
+            "schema": 1, "revision": "a" * 64, "controller": "ready", "job": None, "arrays": [],
+            "disks": [{**Fixture.storage_disk, "id": label * 64, "device": f"/dev/sd{label}", "port": f"ata{index}"}
+                      for index, label in enumerate(("c", "d"), 1)],
+            "choices": [{"mode": "create-primary-raid1", "target": "disk", "disks": 2, "available": True,
+                         "raid": {"level": "raid1", "matching": "logical_sector_bytes"},
+                         "candidates": ["c" * 64, "d" * 64]}],
+        }
+        run("document.querySelector('#layout-reload').click()")
+        eventually(lambda: run("return document.querySelector('#layout-options-heading').textContent === 'Primo volume dati'"))
+        if screenshots:
+            run("document.querySelector('#layout-options-heading').scrollIntoView({block: 'center'})")
+            (screenshots / "revival-primo-volume.png").write_bytes(b64decode(browser_request(driver, path + "/screenshot")))
+        start = len(Fixture.management_actions)
+        assert run("return !revivalDashboard.inspectStorageDisk('" + "b" * 64 + "')")
+        assert run("return revivalDashboard.inspectStorageDisk('" + "c" * 64 + "')")
+        eventually(lambda: run("return !document.querySelector('#layout-inspection').hidden"))
+        assert Fixture.management_actions[start:] == [("/api/storage-layout", "inspect",
+                                                        {"revision": "a" * 64, "disk": "c" * 64})]
+        run("document.querySelector('[name=mode][value=create-primary-raid1]').click()")
+        assert run("""return document.querySelectorAll('#layout-selection input:checked').length === 0 &&
+                      document.querySelector('#layout-form button[type=submit]').disabled""")
+        run("for (const disk of document.querySelectorAll('#layout-selection input')) disk.click()")
+        Fixture.first_setup_bad_activation = True
+        run("document.querySelector('#layout-form').requestSubmit()")
+        eventually(lambda: run("return document.querySelector('#layout-message').textContent === 'Piano di preparazione non valido.'"))
+        assert run("return document.querySelector('#layout-preview').hidden")
+        Fixture.first_setup_bad_activation = False
+        run("document.querySelector('#layout-form').requestSubmit()")
+        eventually(lambda: run("return !document.querySelector('#layout-preview').hidden"))
+        assert run("""return document.querySelector('#layout-plan').textContent.includes('Il montaggio sarà un passaggio separato') &&
+                      !document.querySelector('#layout-confirm-code').hidden &&
+                      document.querySelector('#layout-commit-button').disabled""")
+        before_commit = len(Fixture.management_actions)
+        run("document.querySelector('#layout-commit').requestSubmit()")
+        assert len(Fixture.management_actions) == before_commit
+        run("const code = document.querySelector('#layout-confirmation'); code.value = '8dc826370eab'; "
+            "code.dispatchEvent(new Event('input')); document.querySelector('#layout-commit').requestSubmit()")
+        eventually(lambda: run("return document.querySelector('#layout-mount-action').textContent === 'Monta volume'"))
+        assert run("return document.querySelector('#layout-existing-note').textContent.includes('Smontato')")
+        assert run("return document.querySelector('#layout-existing a[href=\"#access\"]').closest('.settings-toolbar').hidden")
+        run("document.querySelector('#layout-mount-action').click()")
+        eventually(lambda: run("return !document.querySelector('#layout-preview').hidden"))
+        assert run("return document.querySelector('#layout-confirm-code').hidden")
+        run("document.querySelector('#layout-commit').requestSubmit()")
+        eventually(lambda: run("return document.querySelector('#layout-existing-note').textContent.includes('Montato in lettura e scrittura')"))
+        assert run("return !document.querySelector('#layout-existing a[href=\"#access\"]').closest('.settings-toolbar').hidden")
+        assert [action for path, action, _ in Fixture.management_actions[before_commit:]] == ["commit", "plan", "commit"]
+        original_access = Fixture.access
+        Fixture.access = {"revision": "a" * 64, "share": "data", "writable": True, "setup_available": True, "users": []}
+        run("document.querySelector('#layout-existing a[href=\"#access\"]').click()")
+        eventually(lambda: run("return [...document.querySelectorAll('#access form button')].some(button => "
+                               "button.textContent === 'Configura SMB in lettura e scrittura' && button.getClientRects().length)"))
+        assert run("return document.querySelector('#access-create').hidden")
+        if screenshots:
+            (screenshots / "revival-primo-accesso-samba.png").write_bytes(b64decode(browser_request(driver, path + "/screenshot")))
+        run("[...document.querySelectorAll('#access form button')].find(button => "
+            "button.textContent === 'Configura SMB in lettura e scrittura').click()")
+        eventually(lambda: run("return document.querySelector('#access-message').textContent.startsWith('Samba configurata.')"))
+        assert run("return !document.querySelector('#access-create').hidden && "
+                   "Boolean(document.querySelector('#access a[href=\"#services\"]'))")
+        assert Fixture.access["users"] == [] and not Fixture.access["setup_available"]
+        Fixture.access = original_access
+        Fixture.layout = original_layout
+        Fixture.first_setup_fixture = False
 
         # Only the endpoint reached through the candidate HTTPS address allows confirmation.
         with confirmation_fixture() as candidate_url:

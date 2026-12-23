@@ -1,24 +1,34 @@
 .revival-login {
   display: grid;
-  min-height: 100vh;
+  min-height: 100dvh;
   place-items: center;
-  padding: 20px;
+  padding: clamp(12px, 4vw, 24px);
 }
 
 .revival-login .login-panel {
-  width: min(100%, 400px);
-  padding: clamp(24px, 6vw, 36px);
+  --login-padding: clamp(20px, 6vw, 36px);
+  width: min(100%, 440px);
+  padding: var(--login-padding);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--surface-radius);
   background: var(--panel);
+  overflow: clip;
 }
 
-.login-panel .brand { margin-bottom: 30px; }
-.login-panel h1 { margin-bottom: 18px; }
-.login-panel fieldset { display: grid; gap: 14px; min-width: 0; border: 0; padding: 0; }
+.revival-login .login-panel .brand {
+  width: auto;
+  margin: calc(-1 * var(--login-padding)) calc(-1 * var(--login-padding)) var(--login-padding);
+  padding: 16px var(--login-padding);
+  background: var(--bar);
+  color: var(--bar-fg);
+}
+.login-panel .brand-mark { background: var(--bar-accent); }
+.login-panel .brand-mark i { background: var(--bar); }
+.login-panel h1 { margin-bottom: 18px; font-size: clamp(24px, 5vw, 30px); letter-spacing: -.035em; }
+.login-panel fieldset { display: grid; gap: 14px; min-width: 0; border: 0; padding: 0; margin: 0; }
 .login-panel label { display: grid; gap: 5px; }
-.login-panel input { width: 100%; }
-.login-panel button { justify-self: start; }
+.login-panel input { width: 100%; min-height: 44px; }
+.login-panel button { justify-self: stretch; min-height: 44px; }
 
 #native-session-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 #native-session-warning { color: var(--warning); margin-bottom: 12px; }

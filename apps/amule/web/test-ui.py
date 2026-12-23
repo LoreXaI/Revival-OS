@@ -9,12 +9,15 @@ from pathlib import Path
 import runpy
 import socket
 import subprocess
+import sys
+from tempfile import TemporaryDirectory
 import threading
 import time
 from urllib.parse import parse_qs, urlsplit
 
 web = Path(__file__).resolve().parent
 repo = web.parents[2]
+sys.path.insert(0, str(repo / "ui/phase4"))
 dashboard = runpy.run_path(str(repo / "ui/phase4/test-settings.py"))
 Fixture = dashboard["Fixture"]
 browser_request = dashboard["browser_request"]
@@ -479,10 +482,11 @@ def main():
     parser.add_argument("--screenshots", type=Path)
     args = parser.parse_args()
     BrowserFixture.packaged_assets = args.assets.resolve(strict=True)
-    BrowserFixture.index = subprocess.check_output(["sh", dashboard["INDEX_RENDERER"], "1", "1"])
     if args.screenshots:
         args.screenshots.mkdir(parents=True, exist_ok=True)
-    with ThreadingHTTPServer(("127.0.0.1", 0), BrowserFixture) as server:
+    with TemporaryDirectory() as temporary, ThreadingHTTPServer(("127.0.0.1", 0), BrowserFixture) as server:
+        BrowserFixture.public = Path(temporary)
+        dashboard["build_public"](BrowserFixture.public, packages=True, media=True)
         threading.Thread(target=server.serve_forever, daemon=True).start()
         with socket.create_server(("127.0.0.1", 0)) as available:
             port = available.getsockname()[1]

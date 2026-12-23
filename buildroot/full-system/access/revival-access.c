@@ -1847,8 +1847,9 @@ static json_t *access_report(struct state *state, const struct share_policy *pol
         }
     }
     shared |= policy->primary_by_group;
-    json_t *output = json_pack("{s:s,s:s,s:O,s:O,s:b,s:b,s:s}", "revision", state->revision,
+    json_t *output = json_pack("{s:s,s:s,s:O,s:O,s:b,s:b,s:b,s:s}", "revision", state->revision,
         "share", state->share, "users", visible, "linux_candidates", candidates, "writable", writable,
+        "setup_available", writable && state->samba < 0,
         "primary_by_group", policy->primary_by_group, "file_identity", shared ? "shared" : "native");
     if (output && shared && json_object_set_new(output, "filesystem_user", json_string("revival")) != 0) {
         json_decref(output);
@@ -1885,6 +1886,78 @@ static json_t *read_body(char *data)
         return NULL;
     data[size] = '\0';
     return json_loadb(data, size, JSON_REJECT_DUPLICATES, NULL);
+}
+
+static int setup_samba(struct state *state, const json_t *body)
+{
+    const char *revision=field(body,"revision");
+    if (json_object_size(body)!=1 || !revision || strlen(revision)!=64 ||
+        strspn(revision,"0123456789abcdef")!=64)
+        return fail(INVALID,"invalid_request");
+    struct stat status;
+    if (strcmp(revision,state->revision) || state->samba>=0 ||
+        fstatat(state->directory,"system-update/request",&status,AT_SYMLINK_NOFOLLOW)==0 || errno!=ENOENT ||
+        fstatat(state->directory,"system-update/held",&status,AT_SYMLINK_NOFOLLOW)==0 || errno!=ENOENT)
+        return fail(CONFLICT,"samba_initial_setup_conflict");
+    int lifecycle=samba_lifecycle_lock(RUNTIME);
+    if (lifecycle<0)
+        return fail(UNAVAILABLE,"samba_lifecycle_busy");
+    char descriptor[16],mode[12];
+    snprintf(descriptor,sizeof(descriptor),"%d",lifecycle);
+    if (!data_write_allowed() || active_samba_mode(mode,descriptor)!=0) {
+        close(lifecycle);
+        return fail(UNAVAILABLE,"samba_initial_setup_unavailable");
+    }
+
+    char stage[]=STATE "/.samba-initial.XXXXXX";
+    if (!mkdtemp(stage)) {
+        close(lifecycle);
+        return fail(UNAVAILABLE,"samba_initial_setup_unavailable");
+    }
+    char private[sizeof(stage)+sizeof("/private")],cache[sizeof(stage)+sizeof("/state")];
+    char config[sizeof(stage)+sizeof("/smb.conf")],database[sizeof(private)+sizeof("/passdb.tdb")];
+    snprintf(private,sizeof(private),"%s/private",stage);
+    snprintf(cache,sizeof(cache),"%s/state",stage);
+    snprintf(config,sizeof(config),"%s/smb.conf",stage);
+    snprintf(database,sizeof(database),"%s/passdb.tdb",private);
+    int directory=guard_dir(stage);
+    int fd=directory>=0 && mkdir(private,0700)==0 && mkdir(cache,0700)==0 ?
+        open(config,O_WRONLY|O_CREAT|O_EXCL|O_NOFOLLOW|O_CLOEXEC,0600) : -1;
+    bool okay=fd>=0 && dprintf(fd,"[global]\nserver role = standalone server\nprivate dir = %s\n"
+        "state directory = %s\nlock directory = %s\ncache directory = %s\npassdb backend = tdbsam:%s\n",
+        private,cache,cache,cache,database)>0;
+    if (fd>=0 && close(fd)<0)
+        okay=false;
+    /* A native TDB listing initializes an empty database. No user is granted
+     * access until the administrator completes an ordinary account action. */
+    int listing=okay ? memfd_create("samba-empty-passdb",MFD_CLOEXEC) : -1;
+    char *const list[]={PDBEDIT,"-s",config,"-L",NULL};
+    okay=listing>=0 && command(list,-1,listing)==0 && fstat(listing,&status)==0 &&
+        status.st_size==0 && unlink(config)==0;
+    if (listing>=0)
+        close(listing);
+    fd=okay ? open(database,O_RDONLY|O_NOFOLLOW|O_NONBLOCK|O_CLOEXEC) : -1;
+    okay=fd>=0 && file_is(fd,S_IFREG,0600,16*1024*1024) && fstat(fd,&status)==0 && status.st_size>0;
+    if (fd>=0)
+        close(fd);
+    /* The service manager retains the separate normal start action and its guards. */
+    fd=okay ? openat(directory,"write-enabled",O_WRONLY|O_CREAT|O_EXCL|O_NOFOLLOW|O_CLOEXEC,0600) : -1;
+    okay=fd>=0 && syncfs(directory)==0 && data_write_allowed() &&
+        renameat2(AT_FDCWD,stage,state->directory,"samba",RENAME_NOREPLACE)==0;
+    if (fd>=0)
+        close(fd);
+    if (directory>=0)
+        close(directory);
+    if (!okay) {
+        char *const remove[]={"/bin/busybox","rm","-r","--",stage,NULL};
+        command(remove,-1,-1);
+    } else {
+        okay=fsync(state->directory)==0;
+        state->samba=openat(state->directory,"samba",O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC);
+        okay=okay && state->samba>=0;
+    }
+    close(lifecycle);
+    return okay ? view(state) : fail(UNAVAILABLE,"samba_initial_setup_unavailable");
 }
 
 static bool known_action(const char *action)
@@ -1942,13 +2015,14 @@ int main(int argc, char **argv)
         (argc == 3 && !strcmp(argv[1], "--legacy-reserved") && account_name(argv[2]));
     bool internal = argc == 4 && !strcmp(argv[1], "--apply") && known_action(argv[2]);
     const char *action = internal ? argv[2] : argc == 2 ? argv[1] : "";
+    bool setup = !strcmp(action,"setup");
     if (!prepare && !project && !reserved && !render && !internal && !linked_lookup && !sync && !shares_get && !state_format &&
         !shares_change && !shares_validate && !roots && !roots_locked &&
-        strcmp(action, "get") && !known_action(action))
+        strcmp(action, "get") && !setup && !known_action(action))
         return fail(INVALID, "invalid_action");
 
     if ((prepare || project || render || internal || sync || shares_get || shares_change || shares_validate || state_format ||
-         roots || roots_locked || known_action(action)) && !initial_mount_namespace())
+         roots || roots_locked || setup || known_action(action)) && !initial_mount_namespace())
         return fail(UNAVAILABLE, "initial_mount_namespace_required");
     struct state state = {0};
     int lock = shares_get || roots ? LOCK_SH :
@@ -2037,6 +2111,11 @@ int main(int argc, char **argv)
 
     char data[MAX_REQUEST + 2] = {0};
     json_auto_t *body = read_body(data);
+    if (setup) {
+        int result=setup_samba(&state,body);
+        explicit_bzero(data,sizeof(data));
+        return result;
+    }
     json_t *existing;
     bool linked;
     int result = sync ? sync_native(&state, body, argv[2], argv[3]) :

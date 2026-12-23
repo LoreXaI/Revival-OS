@@ -1626,8 +1626,8 @@ function applyTheme(light) {
   toggle.textContent = light ? "Tema scuro" : "Tema chiaro";
   drawTraffic();
 }
-try { applyTheme(localStorage.getItem("revival-theme") === "light"); }
-catch { applyTheme(false); }
+try { applyTheme(localStorage.getItem("revival-theme") !== "dark"); }
+catch { applyTheme(true); }
 document.querySelector("#theme-toggle").addEventListener("click", () => {
   const light = document.body.dataset.theme !== "light";
   applyTheme(light);
@@ -1734,6 +1734,7 @@ function renderView(data, {view, page}) {
     } else if (page === "events") {
       storageEvents(data);
     }
+    window.revivalDashboard.showStorageBays?.(data);
   } else if (view === "network-view" && page === "interfaces") {
     const point = currentTrafficRate();
     document.querySelector("#network-period").textContent = point

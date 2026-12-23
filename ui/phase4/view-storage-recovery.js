@@ -116,8 +116,11 @@ let recoveryMonitorForbidden = false;
 
 function rememberRecoveryInventory(data) {
   layoutRecoveryCache = {data, at: performance.now()};
+  bayLayoutTrusted = true;
   recoveryMonitorStale = false;
   recoveryMonitorFailures = recoveryMonitorRetry = 0;
+  if (currentRoute?.view === "layout" || currentRoute?.view === "storage" && currentRoute.page === "volumes")
+    queueMicrotask(() => showStorageBays());
 }
 
 function monitoredRecoveryArrays(data) {
@@ -249,3 +252,420 @@ function showSmartRaidContext(data) {
 
 Object.assign(window.revivalDashboard, {bootRecoveryRows, mdRecoveryRows, renderRaidRecovery,
   rememberRecoveryInventory, showRaidRecovery, readRaidRecovery, showSmartRaidContext});
+
+// The chassis follows existing telemetry and inventory. Selections never serve
+// as operands to the provisioning form or as evidence of a physical location.
+const bayWords = new Map([
+  ["empty", "Vuota"], ["unknown", "Sede non verificata"], ["error", "Rilevamento non riuscito"],
+  ["missing", "Membro mancante"], ["disk", "Disco rilevato"],
+]);
+const bayDevice = /^(?:\/dev\/)?(sd[a-z]{1,3})(?:([1-9][0-9]*))?$/;
+const bayIdentity = /^[a-f0-9]{64}$/;
+let baySelection;
+let baySmartFocus;
+let bayVersion;
+let bayLayoutTrusted = false;
+
+function bayNumber(value) {
+  return Number.isInteger(value) && value >= 1 && value <= 4 ? value : null;
+}
+
+function bayModel(sample, layout) {
+  const validHealth = sample?.storage_health?.schema === 1;
+  const fresh = validHealth && storageAge(sample) <= storageMaxAge;
+  const health = fresh ? sample.storage_health : null;
+  const observed = (Array.isArray(health?.disks) ? health.disks : []).filter(row => {
+    const device = bayDevice.exec(row?.name ?? "");
+    const system = bayDevice.exec(health.system_device ?? "");
+    return device && !device[2] && device[1] !== system?.[1];
+  });
+  const disks = (Array.isArray(layout?.disks) ? layout.disks.filter(row => row?.internal === true) : observed)
+    .flatMap(row => {
+      const match = bayDevice.exec(row?.device ?? row?.name ?? "");
+      if (!match || match[2]) return [];
+      const id = layout ? row.id : row.identity;
+      const stable = bayIdentity.test(id ?? "");
+      return [{key: stable ? "disk:" + id : "seen:" + match[1], stable, id: stable ? id : null,
+        device: match[1], bay: stable ? bayNumber(row.bay) : null, model: smartLabel(row.model),
+        size: row.size_bytes ?? row.capacity_bytes, port: smartLabel(row.port ?? row.ata_port),
+        health: smartHealth.get(row.diagnostics?.health), power: diskPowerStates.get(row.power_state),
+        temp: row.temperature_c, protection: smartLabel(row.protection), raw: row, groups: [], roles: []}];
+    });
+  const duplicateIds = new Set(disks.filter((disk, i) => disks.findIndex(row => row.key === disk.key) !== i).map(disk => disk.key));
+  for (const disk of disks) {
+    if (duplicateIds.has(disk.key)) {
+      disk.key = "seen:" + disk.device;
+      disk.stable = false;
+      disk.id = disk.bay = null;
+    }
+  }
+
+  const registry = Array.isArray(layout?.volumes) ? layout.volumes : [];
+  const sources = layout ? layout.arrays : (sample?.storage_protection?.arrays ?? sample?.raid);
+  const primary = Array.isArray(sample?.mounts) && sample.mounts.find(row => row?.name === "/srv/revival/data");
+  const groups = (Array.isArray(sources) ? sources : []).slice(0, 24).flatMap(array => {
+    const name = smartLabel(array?.device ?? array?.name).replace(/^\/dev\//, "");
+    if (!/^md[0-9]+$/.test(name)) return [];
+    const volume = registry.find(row => row?.array_uuid && row.array_uuid === array.uuid);
+    const isPrimary = layout ? (layout.managed?.array_uuid && layout.managed.array_uuid === array.uuid) ||
+      array.mountpoints?.includes?.("/srv/revival/data") : primary?.source === "/dev/" + name;
+    return [{key: "array:" + (smartLabel(array.uuid) || name), arrayName: name,
+      name: isPrimary ? "Volume dati principale" : smartLabel(volume?.name) || name,
+      volumeId: volume?.id, level: smartLabel(array.level).toUpperCase(), members: new Set(),
+      missing: Number.isInteger(array.degraded) ? array.degraded : array.missing,
+      partial: layout ? array.members_truncated === true || !Array.isArray(array.members) : true,
+      recovery: array.rejoin === true || layout?.recoveries?.some?.(row => row.array_uuid === array.uuid),
+      partitions: layout && Array.isArray(array.members) ? array.members.flatMap(row => {
+        const part = bayDevice.exec(row?.device ?? "");
+        const states = smartLabel(row?.state).split(",");
+        const role = states.includes("faulty") ? "Guasto" : states.includes("spare") ? "Riserva" :
+          states.includes("in_sync") ? "Sincronizzato" : states.includes("replacement") ? "Ricambio" : "Membro";
+        return part ? [{disk:part[1], part:Number(part[2]) || null, role}] : [];
+      }) : []}];
+  });
+  // Registered volumes without an attested member device remain discoverable as
+  // volumes. The registry's PARTUUID alone cannot be matched to a live disk here.
+  for (const row of registry) {
+    if (!row?.id || groups.some(group => group.volumeId === row.id)) continue;
+    groups.push({key: "volume:" + row.id, name: smartLabel(row.name) || "Volume registrato",
+      level: row.level === "single" ? "Disco singolo" : smartLabel(row.level).toUpperCase(),
+      volumeId: row.id, members: new Set(), partial: true, partitions: []});
+  }
+  for (const [index, group] of groups.entries()) {
+    group.mark = index < 26 ? String.fromCharCode(65 + index) : "V" + (index + 1);
+    group.tone = String(index % 6);
+    for (const disk of disks) {
+      // Only a partition from this inventory may join an MD member. Never
+      // resolve a path from another snapshot, nor translate an MD slot to bay.
+      const parts = group.partitions.filter(row => row.disk === disk.device &&
+        (row.part === null || disk.raw.partitions?.some?.(part => part.number === row.part)));
+      if (layout ? parts.length : disk.raw.raid_membership === group.arrayName) {
+        disk.groups.push(group);
+        group.members.add(disk.key);
+        if (parts.length) disk.roles.push(...parts.map(row => ({mark:group.mark,part:row.part,role:row.role})));
+      }
+    }
+  }
+  const slots = [1,2,3,4].map(number => {
+    const locations = disks.filter(disk => disk.bay === number);
+    const reports = (Array.isArray(layout?.bays) ? layout.bays : Array.isArray(health?.bays) ? health.bays : [])
+      .filter(row => row?.number === number);
+    const report = reports.length === 1 ? reports[0] : null;
+    const ambiguous = locations.length > 1 || reports.length > 1 ||
+      locations.length === 1 && ["empty","error","missing"].includes(report?.state);
+    if (!ambiguous && locations.length === 1) return {number, state:"disk", key:locations[0].key, disk:locations[0]};
+    const state = !ambiguous && ["empty","error","missing"].includes(report?.state) ? report.state : "unknown";
+    return {number,state,key:"bay:" + number};
+  });
+  return {slots, groups, disks, layout, fresh,
+    unknown: disks.filter(disk => !slots.some(slot => slot.disk === disk)),
+    external: layout?.disks?.some?.(disk => disk.internal === false) === true};
+}
+
+function bayLink(label, href) {
+  const link = element("a", label, "button");
+  link.href = href;
+  return link;
+}
+
+function bayButton(label, handler, className = "button") {
+  const button = element("button", label, className);
+  button.type = "button";
+  button.addEventListener("click", handler);
+  return button;
+}
+
+const bayWorkspace = element("section", undefined, "bay-workspace");
+const bayHeading = element("h2", "Dischi e volumi");
+bayHeading.id = "bay-workspace-heading";
+bayHeading.tabIndex = -1;
+bayWorkspace.setAttribute("aria-labelledby", bayHeading.id);
+const baySummary = element("p", undefined, "field-hint");
+const bayTop = element("div", undefined, "bay-workspace-header");
+const bayFirstVolume = bayLink("Crea il primo volume", "#storage/layout");
+bayFirstVolume.classList.add("primary");
+bayFirstVolume.hidden = true;
+function focusBaySetup(event) {
+  if (currentRoute?.view !== "layout") return;
+  event.preventDefault();
+  const heading = document.querySelector("#layout-options-heading");
+  if (heading && !heading.closest("[hidden]")) {heading.tabIndex = -1; heading.focus();}
+}
+bayFirstVolume.addEventListener("click", focusBaySetup);
+bayTop.append(bayHeading, baySummary, bayFirstVolume);
+const bayFigure = element("div", undefined, "bay-figure");
+const bayChassis = element("div", undefined, "bay-chassis");
+const bayConsole = element("div", undefined, "bay-console");
+bayConsole.setAttribute("aria-hidden", "true");
+bayConsole.append(element("span", "QNAP"), element("i"), element("b"));
+const bayRail = element("div", undefined, "bay-rail");
+bayRail.setAttribute("aria-hidden", "true");
+const bayButtons = element("div", undefined, "bay-buttons");
+const bayBandRows = element("div", undefined, "bay-band-rows");
+const bayMapNote = element("p", undefined, "field-hint bay-map-note");
+const bayTextList = element("details", undefined, "bay-text-list");
+bayTextList.append(element("summary", "Elenco testuale"));
+const bayTextRows = element("div", undefined, "bay-text-rows");
+bayTextList.append(bayTextRows);
+bayChassis.append(bayConsole, bayRail, bayButtons);
+bayFigure.append(bayChassis,bayBandRows,bayMapNote,bayTextList);
+const bayDetails = element("section", undefined, "bay-detail");
+bayDetails.id = "bay-detail";
+bayDetails.setAttribute("aria-label", "Dettaglio selezione");
+const bayGrid = element("div", undefined, "bay-grid");
+bayGrid.append(bayFigure,bayDetails);
+const bayVolumes = element("div", undefined, "bay-volumes");
+const bayVolumeHeading = element("h3", "Volumi");
+const bayVolumeRows = element("div");
+bayVolumes.append(bayVolumeHeading,bayVolumeRows);
+const bayLive = element("p", undefined, "visually-hidden");
+bayLive.setAttribute("role", "status");
+bayWorkspace.append(bayTop,bayGrid,bayVolumes,bayLive);
+let currentBays;
+
+function bayRow(disk) {
+  return [disk.model || "Disco", disk.id ? "ID " + disk.id.slice(-8) : "Identità stabile non disponibile",
+    disk.size ? bytes(disk.size) : ""].filter(Boolean).join(" · ");
+}
+
+function bayPick(key) {
+  baySelection = key;
+  updateBaySelection();
+}
+
+for (const n of [1,2,3,4]) {
+  const number = element("span", String(n), "bay-number");
+  const detail = element("span", undefined, "bay-size");
+  const grill = element("span", undefined, "bay-grill");
+  const handle = element("span", undefined, "bay-handle");
+  grill.setAttribute("aria-hidden","true");
+  handle.setAttribute("aria-hidden","true");
+  const button = bayButton(undefined, () => bayPick(currentBays.slots[n-1].key), "bay-tower");
+  button.setAttribute("aria-controls","bay-detail");
+  button.setAttribute("aria-pressed","false");
+  button.append(number,grill,handle,detail);
+  bayButtons.append(button);
+}
+
+function showBaySmart(disk, history) {
+  baySmartFocus = {device: disk.device, id: disk.id, history};
+  if (currentRoute?.view === "storage" && currentRoute.page === "disks") focusBaySmart();
+  else location.hash = "#storage/disks";
+}
+
+function focusBaySmart() {
+  if (!baySmartFocus || currentRoute?.page !== "disks") return;
+  const {device,id,history} = baySmartFocus;
+  baySmartFocus = undefined;
+  const card = [...smartDiskList.querySelectorAll(".smart-disk")].find(node => node.dataset.key === (id ?? device));
+  if (history && card?.querySelector(".smart-history-link:not([hidden])")) card.querySelector(".smart-history-link").click();
+  else if (card && !history) {
+    const details = card.querySelector(".smart-device-details");
+    if (details) details.open = true;
+    (details?.querySelector("summary") ?? card.querySelector("h3")).focus();
+  } else document.querySelector(history && !trendList.parentElement.hidden ? "#smart-trends-heading" : "#storage-smart-heading").focus();
+}
+
+function bayActionsForDisk(disk) {
+  const actions = element("div", undefined, "bay-actions");
+  if (currentRoute?.view === "layout" && !currentBays.layout) {
+    actions.append(bayLink("SMART", "#storage/disks"));
+    actions.append(element("p","Rileggi l’inventario per esaminare o preparare il disco.","field-hint"));
+    return actions;
+  }
+  if (currentRoute?.view === "layout" && disk.id) {
+    actions.append(bayButton("Esamina disco", () => {
+      if (!window.revivalDashboard.inspectStorageDisk?.(disk.id)) bayLive.textContent = "Rileggi l’inventario prima di esaminare il disco.";
+    }));
+    if (currentBays.layout?.job && !["prepared","partial"].includes(currentBays.layout.job.phase))
+      actions.append(element("p","Attendi il completamento dell’operazione prima di configurare i dischi.","field-hint"));
+    else if (!document.querySelector("#layout-options")?.hidden)
+      actions.append(bayLink("Configura", "#layout-options-heading"));
+    else actions.append(element("p","Consulta l’inventario sotto il frontale per verificare le operazioni disponibili.","field-hint"));
+    // The existing guarded setup form owns the destination selection.
+    if (actions.lastElementChild?.matches("a")) actions.lastElementChild.addEventListener("click", focusBaySetup);
+    actions.append(bayLink("SMART", "#storage/disks"));
+  } else {
+    actions.append(bayButton("SMART", () => showBaySmart(disk,false)));
+    if (latestSample?.smart_trends?.disks?.some?.(row => row.name === disk.device))
+      actions.append(bayButton("Storico SMART", () => showBaySmart(disk,true)));
+    if (administrator && routeAvailable(routes.get("storage/layout"))) actions.append(bayLink("Configura", "#storage/layout"));
+  }
+  return actions;
+}
+
+function updateBaySelection() {
+  const {slots, disks, groups} = currentBays;
+  const disk = disks.find(row => row.key === baySelection);
+  const volume = groups.find(row => row.key === baySelection);
+  const slot = slots.find(row => row.key === baySelection);
+  const associations = new Set(disk?.groups.flatMap(group => [...group.members]) ?? volume?.members);
+  for (const [index, row] of slots.entries()) {
+    const button = bayButtons.children[index];
+    const label = row.disk ? [...row.disk.groups.map(group => group.mark + " " + group.name), row.disk.size ? bytes(row.disk.size) : ""]
+      .filter(Boolean).join(" · ") : bayWords.get(row.state);
+    button.dataset.state = row.state;
+    button.setAttribute("aria-pressed", String(baySelection === row.key));
+    button.classList.toggle("bay-associated", baySelection !== row.key && associations.has(row.key));
+    button.lastElementChild.textContent = row.disk && !row.disk.size ? "Disco" : row.disk ? bytes(row.disk.size) : bayWords.get(row.state);
+    button.setAttribute("aria-label", ["Baia " + row.number, row.disk?.model, label || bayWords.get(row.state),
+      baySelection !== row.key && associations.has(row.key) ? "Membro associato" : ""].filter(Boolean).join(", "));
+  }
+  for (const button of bayWorkspace.querySelectorAll("[data-bay-key]")) {
+    button.setAttribute("aria-pressed", String(button.dataset.bayKey === baySelection));
+    button.classList.toggle("bay-associated", button.dataset.bayKey !== baySelection && associations.has(button.dataset.bayKey));
+  }
+
+  const title = element("h3", disk?.model || volume?.name || (slot ? "Baia " + slot.number : "Seleziona un disco o un volume"));
+  const label = disk ? (slot ? "Baia " + slot.number : "Identità disco") : volume ? "Volume" : slot ? "Posizione" : "Archiviazione";
+  const parts = [element("p",label,"bay-kicker"),title];
+  if (disk) {
+    parts.push(element("p", disk.groups.length ? disk.groups.map(g => [g.mark, g.name, g.level].filter(Boolean).join(" · ")).join(" / ") :
+      "Volume da verificare", "bay-role"));
+    const facts = [["Identità",disk.id ? "…"+disk.id.slice(-12) : "Non disponibile"],["Capacità",disk.size ? bytes(disk.size) : noData],
+      ["Temperatura",finite(disk.temp) ? measurement(disk.temp,"°C") : noData],["Stato",disk.health || disk.power || "Rilevato"]];
+    if (disk.roles.length) facts.push(["Membri",disk.roles.map(row =>
+      [row.mark,row.part ? "Part. " + row.part : "",row.role].filter(Boolean).join(" · ")).join(" / ")]);
+    const dl = element("dl");
+    for (const [name,value] of facts) {
+      const row = element("div");
+      row.append(element("dt",name),element("dd",value));
+      dl.append(row);
+    }
+    parts.push(dl);
+    if (disk.protection) parts.push(element("p","Il disco è protetto. Apri la preparazione dischi per verificare il motivo e le operazioni disponibili.","field-hint"));
+    parts.push(bayActionsForDisk(disk));
+  } else if (volume) {
+    parts.push(element("p",[volume.level,volume.missing > 0 ? volume.missing + " mancanti" : "",
+      volume.partial ? "Membri rilevati, elenco parziale" : ""].filter(Boolean).join(" · "),"bay-role"));
+    if (!volume.members.size) parts.push(element("p","La posizione dei membri non è disponibile.","field-hint"));
+    const actions = element("div",undefined,"bay-actions");
+    if (administrator && routeAvailable(routes.get("storage/layout"))) {
+      const manage = bayLink(volume.recovery ? "Recupero RAID" : "Gestisci volume","#storage/layout");
+      if (currentRoute.view === "layout") manage.addEventListener("click", event => {
+        event.preventDefault();
+        const section = document.querySelector(volume.recovery ? "#layout-recovery-heading" :
+          volume.volumeId ? "#layout-registered-heading" : "#layout-existing-heading");
+        const action = volume.volumeId && [...document.querySelectorAll("#layout-registered-volumes [data-volume]")]
+          .find(button => button.dataset.volume === volume.volumeId && !button.disabled);
+        const destination = action || (section && !section.closest("[hidden]") ? section : document.querySelector("#layout-heading"));
+        if (destination) {
+          if (destination.tagName !== "BUTTON") destination.tabIndex = -1;
+          destination.focus();
+        }
+      });
+      actions.append(manage);
+    }
+    else actions.append(bayLink("Volumi e RAID","#storage"));
+    parts.push(actions);
+  } else if (slot) {
+    parts.push(element("p",bayWords.get(slot.state),"bay-role"));
+    const notes = {empty:"Inserisci un disco compatibile e rileggi l’inventario.", error:"Rileggi l’inventario e verifica il collegamento.",
+      missing:"Verifica il collegamento prima di scegliere un ricambio.", unknown:"La mappa controller–baia non è attestata. Usa l’elenco per identificare un disco."};
+    parts.push(element("p",notes[slot.state],"field-hint"));
+    if (slot.state === "missing" && administrator) parts.push(bayLink("Opzioni di recupero","#storage/layout"));
+  } else parts.push(element("p","La selezione mostra stato, appartenenza e azioni disponibili.","field-hint"));
+  const live = [label,title.textContent,disk?.groups.map(group => group.name).join(", ")].filter(Boolean).join(" · ");
+  if (bayLive.textContent !== live) bayLive.textContent = live;
+  const actionFocus = bayDetails.contains(document.activeElement) ? document.activeElement.textContent : null;
+  bayDetails.replaceChildren(...parts);
+  if (actionFocus) {
+    const replacement = [...bayDetails.querySelectorAll("button,a")].find(node => node.textContent === actionFocus);
+    (replacement ?? bayHeading).focus({preventScroll:true});
+  }
+}
+
+function showStorageBays(sample = latestSample) {
+  const layoutPage = currentRoute?.view === "layout" && administrator;
+  const storagePage = currentRoute?.view === "storage" && ["volumes","disks"].includes(currentRoute.page);
+  const host = document.querySelector(layoutPage ? "#storage-bays-layout" :
+    storagePage ? "#storage-bays-" + currentRoute.page : "#storage-bays-volumes");
+  if (!host || !layoutPage && !storagePage) return;
+  if (bayWorkspace.parentElement !== host) host.append(bayWorkspace);
+  const verifiedPositions = sample?.storage_health?.disks?.some?.(row => bayNumber(row?.bay));
+  const recentLayout = administrator && !recoveryMonitorStale &&
+    performance.now() - layoutRecoveryCache?.at < samplePeriod * 2;
+  const layoutDisks = layoutRecoveryCache?.data?.disks;
+  const useInventory = recentLayout && storagePage && currentRoute.page === "volumes" &&
+    !verifiedPositions && Array.isArray(layoutDisks) && layoutDisks.some(row => row?.internal === true);
+  const layout = bayLayoutTrusted && (layoutPage || useInventory) ? layoutRecoveryCache?.data : null;
+  const state = bayModel(sample,layout);
+  const firstVolume = administrator && layout?.choices?.some?.(row =>
+    row.mode === "create-primary-raid1" && row.available === true) &&
+    (!layoutPage || !document.querySelector("#layout-options")?.hidden);
+  bayFirstVolume.hidden = !firstVolume;
+  // Preserve focus and scrolling across telemetry when the visible facts agree.
+  const signature = JSON.stringify([layoutPage,state.slots.map(({number,state,key}) => [number,state,key]),
+    state.disks.map(({raw,groups,...rest}) => [rest,groups.map(group => group.key)]),
+    state.groups.map(({members,partitions,...rest}) => [rest,[...members]]),state.external,Boolean(layout),state.fresh,layout?.job?.phase,
+    layoutPage && document.querySelector("#layout-options")?.hidden]);
+  if (signature === bayVersion) {
+    focusBaySmart();
+    return;
+  }
+  const focus = document.activeElement;
+  const focusedKey = focus?.dataset?.bayKey;
+  bayVersion = signature;
+  currentBays = state;
+  if (baySelection && !state.slots.some(row => row.key === baySelection) &&
+      !state.disks.some(row => row.key === baySelection) && !state.groups.some(row => row.key === baySelection))
+    baySelection = undefined;
+  if (baySelection?.startsWith("seen:")) baySelection = undefined;
+  baySummary.textContent = state.disks.length || state.fresh || layout ?
+    state.disks.length + (state.disks.length === 1 ? " disco rilevato" : " dischi rilevati") : "Inventario in attesa";
+  bayMapNote.textContent = state.slots.some(row => row.state === "unknown") || state.unknown.length ?
+    "Posizioni fisiche non verificate per alcuni dischi. Identificali nell’elenco testuale." : "Frontale TS-419P+ · posizioni riferite dal NAS.";
+  bayTextList.open ||= state.unknown.length > 0;
+  const bands = [];
+  for (const group of state.groups) {
+    const positions = state.slots.filter(slot => slot.disk && group.members.has(slot.disk.key)).map(slot => slot.number);
+    if (!positions.length) continue;
+    const line = element("div",undefined,"bay-band-line");
+    // Run-length grouping. A and A in bays 1 and 3 never span bay 2.
+    for (const start of positions.filter(number => !positions.includes(number-1))) {
+      let span = 1;
+      while (positions.includes(start+span)) span++;
+      const band = element("span",[group.mark,group.name,group.level].filter(Boolean).join(" · "),"bay-band");
+      band.dataset.start = String(start);
+      band.dataset.span = String(span);
+      band.dataset.tone = group.tone;
+      line.append(band);
+    }
+    bands.push(line);
+  }
+  bayBandRows.replaceChildren(...bands);
+  function selector(label,key,tone) {
+    const button = bayButton(label,() => bayPick(key),"bay-list-button");
+    button.dataset.bayKey = key;
+    if (tone !== undefined) button.dataset.tone = tone;
+    button.setAttribute("aria-controls","bay-detail");
+    return button;
+  }
+  const rows = state.slots.map(slot => selector("Baia " + slot.number + " · " +
+    (slot.disk ? bayRow(slot.disk) : bayWords.get(slot.state)),slot.key));
+  rows.push(...state.unknown.map(disk => selector("Sede ignota · " + bayRow(disk),disk.key)));
+  if (state.external) rows.push(element("p","USB e SATA esterni sono nell’inventario separato.","field-hint"));
+  bayTextRows.replaceChildren(...rows);
+  bayVolumeRows.replaceChildren(...(state.groups.length ? state.groups.map(group =>
+    selector([group.mark,group.name,group.level,group.missing > 0 ? "Degradato" : ""].filter(Boolean).join(" · "),group.key,group.tone)) :
+    [element("p","Nessun volume rilevato.","field-hint")]));
+  updateBaySelection();
+  if (focusedKey) ([...bayWorkspace.querySelectorAll("[data-bay-key]")].find(button => button.dataset.bayKey === focusedKey) ?? bayHeading)
+    .focus({preventScroll:true});
+  focusBaySmart();
+}
+
+document.addEventListener("revival-view", () => {
+  if (currentRoute?.view !== "storage" && currentRoute?.view !== "layout") {
+    if (!administrator) {baySelection = undefined; bayVersion = undefined; currentBays = undefined;}
+    return;
+  }
+  showStorageBays();
+});
+
+function forgetBayInventory() {
+  bayLayoutTrusted = false;
+  showStorageBays();
+}
+
+Object.assign(window.revivalDashboard,{showStorageBays,forgetBayInventory});

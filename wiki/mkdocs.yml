@@ -9,11 +9,27 @@ use_directory_urls: false
 theme:
   name: material
   language: it
+  font: false
+  palette:
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Passa al tema scuro
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Passa al tema chiaro
   features:
     - navigation.sections
     - navigation.indexes
     - navigation.top
     - search.highlight
+extra_css:
+  - stylesheets/revival.css
 plugins:
   - search:
       lang: it

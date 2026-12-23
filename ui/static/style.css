@@ -203,7 +203,8 @@ main.reveal { animation: appear .18s ease; }
   padding: 9px 10px; border: 0; border-radius: 6px; background: transparent;
   color: var(--muted); font: 650 14px/1.35 system-ui, sans-serif; text-align: start;
 }
-.revival-dashboard #view-nav a { transition: none; }
+.revival-dashboard #view-nav a,
+.revival-dashboard #view-nav .nav-section > button { border-radius: var(--control-radius); }
 .revival-dashboard #view-nav .nav-section > button { cursor: pointer; }
 .revival-dashboard #view-nav .nav-section > button::after {
   content: ""; flex: none; width: 6px; height: 6px; margin-inline-start: auto;
@@ -212,10 +213,12 @@ main.reveal { animation: appear .18s ease; }
 }
 .revival-dashboard #view-nav .nav-section > button[aria-expanded="true"]::after { transform: rotate(225deg); }
 .revival-dashboard #view-nav > a:hover,
-.revival-dashboard #view-nav .nav-section > button:hover { color: var(--fg); background: var(--panel); }
+.revival-dashboard #view-nav .nav-section > button:hover,
+.revival-dashboard #view-nav .subnav a:hover { color: var(--fg); background: var(--rail); }
 .revival-dashboard #view-nav a[aria-current="page"],
 .revival-dashboard #view-nav .nav-section > button[aria-current="location"] {
   color: var(--accent); background: var(--accent-bg); font-weight: 720;
+  box-shadow: inset 3px 0 var(--accent);
 }
 .revival-dashboard #view-nav .nav-section .subnav { margin-block: 4px 8px; gap: 2px; padding-inline-start: 9px; }
 .revival-dashboard #view-nav .subnav a { min-height: 36px; line-height: 1.4; }
@@ -225,7 +228,7 @@ main.reveal { animation: appear .18s ease; }
 }
 .button .console-icon { width: 15px; height: 15px; }
 .revival-dashboard #observer > .view h1:focus-visible {
-  width: fit-content; outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px;
+  width: fit-content; outline: 2px solid var(--focus); outline-offset: 4px; border-radius: 2px;
 }
 #navigation-shade { display: none; }
 
@@ -239,7 +242,8 @@ main.reveal { animation: appear .18s ease; }
     position: absolute; z-index: 1; inset: 100% 8px auto; max-height: 70vh; max-height: 70dvh;
     display: grid; grid-template-columns: minmax(0, 1fr);
     overflow-y: auto; overscroll-behavior: contain; gap: 4px; padding: 9px;
-    border: 1px solid var(--line); border-radius: 0 0 9px 9px; background: var(--rail);
+    border: 1px solid var(--line); border-radius: 0 0 var(--surface-radius) var(--surface-radius);
+    background: var(--panel);
   }
   .revival-dashboard .rail #view-nav > a,
   .revival-dashboard .rail #view-nav .nav-section > button { min-height: 44px; }

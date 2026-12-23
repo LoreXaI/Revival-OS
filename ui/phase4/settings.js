@@ -591,6 +591,17 @@ async function configurationRequest(domain, action, body) {
   const renameName = renameForm.elements.share_name;
   const renameButton = renameForm.querySelector('button[type="submit"]');
   const renameMessage = document.querySelector("#access-rename-message");
+  const setup = element("form", undefined, "detail-section");
+  setup.hidden = true;
+  const setupSubmit = element("button", "Configura SMB in lettura e scrittura", "button primary");
+  setupSubmit.type = "submit";
+  setup.append(element("h2", "Primo accesso Samba"),
+    element("p", "Prepara Samba per il volume dati. Poi autorizza un utente e avvia il servizio.", "field-hint"), setupSubmit);
+  const share = section.querySelector(".identity-share");
+  const serviceLink = element("a", "Stato servizi", "button");
+  serviceLink.href = "#services";
+  share.querySelector(".settings-toolbar").append(serviceLink);
+  share.after(setup);
   const permissions = new Map([["read", "Sola lettura"], ["write", "Lettura e scrittura"],
     ["groups", "Solo condivisioni di gruppo"]]);
   let state = null;
@@ -733,7 +744,8 @@ async function configurationRequest(domain, action, body) {
     identity.hidden = !identity.textContent;
     document.querySelector("#access-primary-individual").hidden = Boolean(data.primary_by_group);
     document.querySelector("#access-primary-groups").hidden = !data.primary_by_group;
-    creation.hidden = Boolean(data.primary_by_group);
+    setup.hidden = data.setup_available !== true || data.writable !== true;
+    creation.hidden = !setup.hidden || Boolean(data.primary_by_group);
     const linkPermission = linkForm.elements.permission;
     linkPermission.closest("label").hidden = Boolean(data.primary_by_group);
     if (data.primary_by_group) linkPermission.value = "groups";
@@ -744,9 +756,9 @@ async function configurationRequest(domain, action, body) {
       option.value = user.name;
       return option;
     }));
-    linking.hidden = !candidates.length;
+    linking.hidden = !setup.hidden || !candidates.length;
     if (!data.users.length) {
-      list.replaceChildren(element("p", "Nessun utente aggiunto. L'account proprietario resta disponibile."));
+      list.replaceChildren(element("p", setup.hidden ? "Nessun utente aggiunto." : "Configura il primo account Samba."));
       return;
     }
     const holder = element("div", undefined, "table-wrap");
@@ -864,7 +876,7 @@ async function configurationRequest(domain, action, body) {
         createForm.reset();
         linkForm.reset();
       }
-      const results = {create: "Utente aggiunto.", permission: "Permesso salvato.",
+      const results = {create: "Utente aggiunto.", setup: "Samba configurata. Aggiungi o collega il primo utente prima di avviare il servizio.", permission: "Permesso salvato.",
         password: "Password aggiornata.", revoke: "Accesso revocato."};
       message.textContent = values?.identity === "linux" ? "Accesso Samba abilitato." : results[action] ?? "";
     } catch (error) {
@@ -872,6 +884,10 @@ async function configurationRequest(domain, action, body) {
       let detail = error.message;
       if (detail === "samba_restart_unavailable")
         detail = "Samba non può riavviarsi. Verifica lo stato del volume e del servizio, poi riprova.";
+      else if (detail === "samba_initial_setup_conflict")
+        detail = "La configurazione iniziale non è più disponibile.";
+      else if (detail === "samba_initial_setup_unavailable")
+        detail = "Configurazione iniziale non confermata. Verifica che il volume sia montato in scrittura.";
       else if (values?.identity === "linux" && detail === "revision_or_account_conflict")
         detail = "Verifica la password Linux e la disponibilità dell’utente.";
       message.textContent = needsReload ? `${detail} Rileggi gli utenti prima di riprovare.` : detail;
@@ -882,6 +898,10 @@ async function configurationRequest(domain, action, body) {
     }
   }
 
+  setup.addEventListener("submit", event => {
+    event.preventDefault();
+    if (!setup.hidden && !setupSubmit.disabled) request("setup", {});
+  });
   linkForm.addEventListener("submit", event => {
     event.preventDefault();
     const {elements} = linkForm;
@@ -1750,6 +1770,17 @@ async function configurationRequest(domain, action, body) {
   const inspection = document.querySelector("#layout-inspection");
   const existing = document.querySelector("#layout-existing");
   const existingNote = document.querySelector("#layout-existing-note");
+  const volumeAccessLinks = element("div", undefined, "settings-toolbar");
+  for (const [route, label] of [
+    ["accounts", "Utenti e gruppi Linux"], ["access", "Utenti Samba"], ["settings/samba", "Samba (SMB)"],
+  ]) {
+    const link = element("a", label, "button");
+    link.href = `#${route}`;
+    link.dataset.route = route;
+    volumeAccessLinks.append(link);
+  }
+  volumeAccessLinks.hidden = true;
+  existing.append(volumeAccessLinks);
   const mountAction = document.querySelector("#layout-mount-action");
   const options = document.querySelector("#layout-options");
   const admission = document.querySelector("#layout-admission");
@@ -1781,7 +1812,9 @@ async function configurationRequest(domain, action, body) {
   const phrase = document.querySelector("#layout-confirmation");
   const commitButton = document.querySelector("#layout-commit-button");
   const message = document.querySelector("#layout-message");
+  const firstVolumeMode = "create-primary-raid1";
   const modeLabels = new Map([
+    [firstVolumeMode, ["Crea il volume dati principale", "Due dischi nuovi in RAID1. Dopo la preparazione potrai montare il volume e configurare gli accessi."]],
     ["format-managed", ["Formatta il volume", "Ricrea ext4 sui membri attuali. I file e i permessi delle cartelle verranno cancellati."]],
     ["recreate-managed", ["Ricrea il RAID1", "Scegli i due membri del nuovo RAID1. I dati dei dischi selezionati verranno cancellati."]],
     ["raid1-pair", ["Crea un RAID1", "I dischi contengono la stessa copia dei dati."]],
@@ -1830,6 +1863,7 @@ async function configurationRequest(domain, action, body) {
     ["filesystem_tools_unavailable", "Strumenti ext4 indisponibili"], ["raid_tools_unavailable", "Strumenti RAID indisponibili"],
     ["insufficient_candidates", "Nessun disco o partizione idonei con l’inventario attuale."],
     ["incompatible_sector_sizes", "Per il RAID1 servono dischi con la stessa dimensione del settore logico."],
+    ["primary_setup_unavailable", "Il volume dati principale richiede due dischi liberi, strumenti di montaggio e un registro senza altri volumi. Rileggi l’inventario prima di procedere."],
     ["thermal_readiness_required", "Monitoraggio termico da attivare prima della sincronizzazione RAID1"],
     ["managed_recovery_required", "Serve una verifica dopo un intervento incompleto sul volume."],
     ["managed_member_identity_required", "Per aggiornare l’identità dei dischi, rimonta e smonta il volume."],
@@ -1864,6 +1898,15 @@ async function configurationRequest(domain, action, body) {
     ["recover", "resync"].includes(array.sync_action));
 
   const restoring = () => Array.isArray(state?.boot_recovery) && state.boot_recovery.some(item => item?.active === true);
+
+  function inspectStorageDisk(id) {
+    if (!active || busy || !window.revivalDashboard.canRead() || state?.schema !== 1 ||
+        typeof id !== "string" || !/^[a-f0-9]{64}$/.test(id) || !diskById(id) ||
+        !/^[a-f0-9]{64}$/.test(state.revision)) return false;
+    request("inspect", {revision: state.revision, disk: id});
+    return true;
+  }
+  window.revivalDashboard.inspectStorageDisk = inspectStorageDisk;
 
   function watchJob(delay = slowPhases.has(job?.phase) || restoring() || rebuilding() ? 12000 : 4000) {
     clearTimeout(jobTimer);
@@ -2009,7 +2052,7 @@ async function configurationRequest(domain, action, body) {
     inspect.type = "button";
     inspect.dataset.inspectDisk = disk.id;
     inspect.setAttribute("aria-label", `Ispeziona firme di ${disk.device}`);
-    inspect.addEventListener("click", () => request("inspect", {revision: state.revision, disk: disk.id}));
+    inspect.addEventListener("click", () => inspectStorageDisk(disk.id));
     const name = element("h4", undefined, "layout-inventory-name");
     name.append(inventoryIcon("disk"), element("span", `${disk.device} · ${disk.model || "Modello n.d."}`));
     title.append(name, inspect);
@@ -2323,6 +2366,8 @@ async function configurationRequest(domain, action, body) {
       element("p", `${actionName(job.mode)}${job.message ? " · " + job.message : ""}`));
     if (job.phase === "prepared" && job.mode === "raid1-pair")
       label.append(element("p", "Il nuovo RAID1 è pronto per l’adozione. L’adozione verifica UUID, dischi e permessi prima di usare il volume.", "field-hint"));
+    if (job.phase === "prepared" && job.mode === firstVolumeMode)
+      label.append(element("p", "Seleziona Monta volume per verificare e attivare la scrittura. Configura gli utenti e le condivisioni dopo il montaggio.", "field-hint"));
     if (job.phase === "partial") {
       const advice = job.mode === "unmount-managed" ? "Chiudi eventuali file e sessioni sul volume, poi rileggi l’inventario." :
         job.mode === "mount-managed" ? "Controlla lo stato del volume e dei servizi. Il log riporta l’errore." :
@@ -2335,11 +2380,17 @@ async function configurationRequest(domain, action, body) {
     }
   }
 
-  function clearInventory() {
+  function discardInventory() {
     state = null;
+    window.revivalDashboard.forgetBayInventory?.();
+  }
+
+  function clearInventory() {
+    discardInventory();
     renderedInventory = renderedRecoveries = renderedArrays = undefined;
     options.hidden = true;
     existing.hidden = true;
+    volumeAccessLinks.hidden = true;
     mountAction.dataset.mode = "";
     raidInventory.hidden = true;
     registered.hidden = true;
@@ -2460,6 +2511,7 @@ async function configurationRequest(domain, action, body) {
     const availableMount = mountChoices.find(choice => choice.available === true);
     const mountedState = {mounted: "Montato", unmounted: "Smontato", unavailable: "Stato da verificare"};
     existing.hidden = activeJob || (!managed && (executable.size > 0 || (!existingPolicy && !blockers.has("active_md_or_swap"))));
+    volumeAccessLinks.hidden = existing.hidden || managed?.access !== "read-write";
     mountAction.hidden = !availableMount;
     mountAction.dataset.mode = availableMount?.mode ?? "";
     mountAction.textContent = availableMount ? actionName(availableMount.mode) : "";
@@ -2473,16 +2525,20 @@ async function configurationRequest(domain, action, body) {
       const reason = (!availableMount && applicable?.reason) || blockedEdit;
       const note = managed.state === "mounted" && availableMount ? "Smonta il volume per formattarlo o ricreare il RAID." :
         (reason ? protectedReason(reason) : "");
-      existingNote.textContent = [mountedState[managed.state] ?? mountedState.unavailable, note].filter(Boolean).join(" · ");
+      const stateLabel = managed.access === "read-write" ? "Montato in lettura e scrittura" :
+        managed.access === "read-only" ? "Montato in sola lettura" : mountedState[managed.state] ?? mountedState.unavailable;
+      existingNote.textContent = [stateLabel, note].filter(Boolean).join(" · ");
     }
     options.hidden = data.controller !== "ready" || !internal.length || activeJob ||
       (!newVolumes.length && (managed ? executable.size === 0 : !existing.hidden));
-    document.querySelector("#layout-options-heading").textContent = newVolumes.length ? "Operazioni disponibili" :
-      (managed ? "Interventi sul volume" : "Nuova configurazione");
+    document.querySelector("#layout-options-heading").textContent = executable.has(firstVolumeMode) ? "Primo volume dati" :
+      newVolumes.length ? "Operazioni disponibili" : managed ? "Interventi sul volume" : "Nuova configurazione";
     form.hidden = executable.size === 0;
     const blocker = [...blockers].find(reason => reason !== "insufficient_candidates") ?? blockers.values().next().value;
     const oldStatus = data.choices.some(choice => choice.available === true && !Array.isArray(choice.candidates));
-    admission.textContent = "Verifica il piano per controllare le firme sui dischi selezionati.";
+    admission.textContent = executable.has(firstVolumeMode)
+      ? "Per iniziare da due dischi nuovi, scegli il volume dati principale e verifica le firme nel piano."
+      : "Verifica il piano per controllare le firme sui dischi selezionati.";
     if (form.hidden)
       admission.textContent = oldStatus ? "Rileggi l’inventario con una versione aggiornata di Revival." : protectedReason(blocker);
     const controller = {
@@ -2501,6 +2557,11 @@ async function configurationRequest(domain, action, body) {
     if (other.length) inventory.append(element("h4", "Altri dispositivi rilevati", "layout-other"),
       ...other.map(disk => renderDisk(disk, openDisks)));
     choices.replaceChildren(element("legend", "Operazione"));
+    if (executable.has(firstVolumeMode)) {
+      const group = element("div", undefined, "layout-operation-group");
+      group.append(renderOperation(executable.get(firstVolumeMode), ...modeLabels.get(firstVolumeMode)));
+      choices.append(group);
+    }
     if (newVolumes.length) {
       const profiles = element("div", undefined, "layout-operation-group");
       profiles.append(element("h3", "Crea un volume"));
@@ -2511,7 +2572,7 @@ async function configurationRequest(domain, action, body) {
     const otherOperations = element("div", undefined, "layout-operation-group");
     for (const [mode, [labelText, description]] of modeLabels) {
       const choice = executable.get(mode);
-      if (!choice) continue;
+      if (!choice || mode === firstVolumeMode) continue;
       const tradeoff = choice.raid?.level === "raid1" && choice.raid.tolerated_failures === 1
         ? "Tollera il guasto di un disco. La capacità è limitata al disco più piccolo." : description;
       const copyText = mode === "recreate-managed" && choice.candidate_groups?.length > 1 ?
@@ -2579,6 +2640,7 @@ async function configurationRequest(domain, action, body) {
     const managedFormat = submitted.mode === "format-managed";
     const managedRecreate = submitted.mode === "recreate-managed";
     const newProfile = volumeProfiles.has(submitted.mode) ? state.choices.find(choice => choice.mode === submitted.mode) : null;
+    const firstVolume = submitted.mode === firstVolumeMode;
     const implicitMembers = primaryMount || managedFormat;
     const managed = state.managed;
     const volume = registeredAction ? state.volumes?.find(row => row.id === submitted.volume) : null;
@@ -2587,6 +2649,8 @@ async function configurationRequest(domain, action, body) {
     if (data?.schema !== 1 || !/^[a-f0-9]{32}$/.test(data.plan_id) || !/^[a-f0-9]{12}$/.test(data.confirmation) ||
         !Array.isArray(data.layout) || !Number.isInteger(data.expires_in) || data.expires_in <= 0 ||
         data.mode !== submitted.mode ||
+        (firstVolume && (data.activation !== "mount-managed" || data.partition_table !== "gpt" || data.filesystem !== "ext4" ||
+          data.layout.some(item => item.partition !== 3 || item.role !== "raid1-member"))) ||
         (recoveryAction && !validRecoveryPlan(data, submitted)) ||
         (newProfile && (data.raid_level !== newProfile.raid?.level || data.name !== submitted.name)) ||
         (registeredAction && (!volume || data.volume !== volume.id || data.mountpoint !== volume.mountpoint ||
@@ -2620,6 +2684,7 @@ async function configurationRequest(domain, action, body) {
       "recreate-managed": data.replacement_members ?
         "Revival prepara il nuovo volume sui due dischi scelti e conserva intatti i due membri precedenti." :
         "Revival ricrea il RAID1 sui membri attuali. I file del volume verranno cancellati.",
+      [firstVolumeMode]: "Revival prepara un RAID1 sui due dischi selezionati e li registra come volume dati principale. I dati dei dischi verranno cancellati. Il montaggio sarà un passaggio separato.",
       "format-partition": "La formattazione sovrascrive i dati presenti nella partizione scelta. La tabella GPT viene conservata.",
     };
     container.replaceChildren(element("p", contents[data.mode] ??
@@ -2656,7 +2721,7 @@ async function configurationRequest(domain, action, body) {
         "Se vuoi conservare i dati dei dischi selezionati, fai una copia prima di confermare.", "field-hint"));
       container.append(details(rows));
     }
-    if (data.mode === "raid1-pair") {
+    if (data.mode === "raid1-pair" || firstVolume) {
       const bytes = Math.min(...data.layout.map(item => item.size_bytes));
       container.append(element("p", `Capacità del RAID1 fino a ${capacity(bytes)} prima dei metadati. Il volume sarà smontato a fine preparazione.`, "field-hint"));
     }
@@ -2718,7 +2783,7 @@ async function configurationRequest(domain, action, body) {
         if (!data?.job) throw new Error("Esito preparazione non verificabile. Rileggi l'inventario.");
         const recovery = recoveryActions.has(data.job.mode);
         renderJob(data.job);
-        state = null;
+        discardInventory();
         options.hidden = true;
         existing.hidden = true;
         if (!recovery) raidInventory.hidden = true;
@@ -2742,7 +2807,7 @@ async function configurationRequest(domain, action, body) {
         clearInventory();
         document.querySelector("#layout-controller").textContent = "Inventario non disponibile.";
       } else if (!action || action === "commit" || error.status === 409) {
-        state = null;
+        discardInventory();
         options.hidden = true;
         existing.hidden = true;
         raidInventory.hidden = true;

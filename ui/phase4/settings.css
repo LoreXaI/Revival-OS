@@ -1,38 +1,50 @@
-:root[data-revival-theme="dark"] { color-scheme: dark; background: #10151d; }
-:root[data-revival-theme="light"] { color-scheme: light; background: #f7f9fb; }
+:root[data-revival-theme="dark"] { color-scheme: dark; background: #101922; }
+:root[data-revival-theme="light"] { color-scheme: light; background: #f2f5f7; }
 .revival-dashboard {
-  color-scheme: dark;
-  --background: #10151d;
-  --rail: #111922;
-  --panel: #19222e;
-  --line: #303d4a;
-  --control-line: #6a7f8e;
-  --fg: #eaf0f5;
-  --muted: #aebdca;
-  --accent: #78d3bd;
-  --accent-bg: #214039;
-  --accent-text: #102921;
-  --warning: #f0c281;
-  --danger: #f3a99f;
-  --traffic-tx: #79aefe;
-  color: var(--fg);
-  background: var(--background);
-}
-.revival-dashboard[data-theme="light"] {
   color-scheme: light;
-  --background: #f7f9fb;
-  --rail: #edf2f5;
+  --background: #f2f5f7;
+  --rail: #eaf0f3;
   --panel: #fff;
-  --line: #cdd9e0;
+  --line: #d3dee5;
   --control-line: #7b8d99;
-  --fg: #172431;
-  --muted: #526372;
-  --accent: #126a57;
-  --accent-bg: #d9eee7;
+  --fg: #192838;
+  --muted: #516378;
+  --accent: #00695d;
+  --accent-hover: #005146;
+  --accent-bg: #ddf2eb;
   --accent-text: #fff;
+  --focus: #a45100;
   --warning: #88550b;
   --danger: #9c342c;
   --traffic-tx: #2b5eab;
+  --bar: #122435;
+  --bar-line: #4a6374;
+  --bar-fg: #f1f7fa;
+  --bar-accent: #87e4d1;
+  --bar-hover: #254357;
+  --control-radius: 9px;
+  --surface-radius: 16px;
+  color: var(--fg);
+  background: var(--background);
+}
+.revival-dashboard[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #101922;
+  --rail: #14212c;
+  --panel: #1b2a37;
+  --line: #344755;
+  --control-line: #708797;
+  --fg: #eaf0f5;
+  --muted: #b1c2ce;
+  --accent: #81dac6;
+  --accent-hover: #a9e9da;
+  --accent-bg: #203d38;
+  --accent-text: #102921;
+  --focus: #ffd08a;
+  --warning: #f0c281;
+  --danger: #f3a99f;
+  --traffic-tx: #8cb8fc;
+  --bar: #102230;
 }
 .revival-dashboard [hidden] { display: none !important; }
 #session-check[open] {
@@ -60,23 +72,31 @@
 #apps-preview:empty { display: none; }
 #apps-preview { border-inline-start: 2px solid var(--accent); padding-inline-start: 10px; }
 .revival-dashboard .shell {
-  --bar-height: 60px;
-  grid-template: auto 1fr / minmax(172px, 220px) minmax(0, 1fr);
+  --bar-height: 64px;
+  grid-template: auto 1fr / minmax(176px, 212px) minmax(0, 1fr);
 }
 .revival-dashboard.files-only .shell { display: block; }
 .files-only :is(.rail, #navigation-toggle, [data-owner], #telemetry-meta) { display: none; }
 .revival-dashboard .shell > .bar {
   position: sticky; z-index: 4; top: 0; grid-column: 1 / -1;
   height: var(--bar-height); min-height: 0; padding: 8px 24px;
-  flex-wrap: nowrap; background: var(--rail);
+  flex-wrap: nowrap; background: var(--bar); color: var(--bar-fg);
+  border-color: var(--bar-line);
 }
 .revival-dashboard .shell > .rail {
-  top: var(--bar-height); height: calc(100dvh - var(--bar-height)); padding: 16px 12px;
+  top: var(--bar-height); height: calc(100dvh - var(--bar-height)); padding: 18px 12px;
+  background: var(--panel);
 }
 .revival-dashboard .brand { width: fit-content; margin: 0; padding: 0; gap: 8px; }
-.revival-dashboard .brand b { font: 730 clamp(16px, 2vw, 18px)/1.25 system-ui, sans-serif; letter-spacing: -.025em; white-space: nowrap; }
+.revival-dashboard .brand b { font: 760 clamp(16px, 2vw, 19px)/1.25 system-ui, sans-serif; letter-spacing: -.035em; white-space: nowrap; }
 .revival-dashboard .brand-mark { width: 30px; height: 30px; background: var(--accent); }
 .revival-dashboard .brand-mark i { background: var(--accent-text); }
+.revival-dashboard .bar .brand-mark { background: var(--bar-accent); }
+.revival-dashboard .bar .brand-mark i { background: var(--bar); }
+.revival-dashboard .bar > .button,
+.revival-dashboard .bar #console-menu > .button { border-color: var(--bar-line); color: var(--bar-fg); }
+.revival-dashboard .bar > .button:hover,
+.revival-dashboard .bar #console-menu > .button:hover { background: var(--bar-hover); }
 #console-menu { position: relative; margin-inline-start: auto; }
 #console-menu summary { list-style: none; }
 #console-menu > summary::after {
@@ -87,30 +107,33 @@
 .console-menu-options {
   position: absolute; inset: calc(100% + 6px) 0 auto auto; z-index: 1;
   display: grid; gap: 8px; min-width: 12rem; max-width: calc(100vw - 28px); padding: 12px;
-  background: var(--rail); border: 1px solid var(--control-line); border-radius: 6px;
+  background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: var(--control-radius);
+  box-shadow: 0 8px 22px rgb(7 22 32 / .2);
 }
 #observer-role, #native-session-user { display: block; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
 #console-menu #native-session-actions { display: grid; gap: 8px; }
 .revival-dashboard :is(.button, select, input:not([type="checkbox"]):not([type="radio"])) { border-color: var(--control-line); }
-.revival-dashboard .button { font-size: 13px; transition: none; }
+.revival-dashboard .button { font-size: 13px; border-radius: var(--control-radius); }
+.revival-dashboard main .button:not(.primary):not(:disabled):hover { background: var(--accent-bg); border-color: var(--accent); }
 .revival-dashboard main .button { white-space: normal; }
 .revival-dashboard .button.primary { font-size: 15px; }
-.revival-dashboard dialog { background: var(--panel); border-color: var(--control-line); }
-.revival-dashboard dialog[open] { animation: none; }
+.revival-dashboard dialog { background: var(--panel); border-color: var(--line); border-radius: var(--surface-radius); }
 .revival-dashboard h2 { font-size: 18px; }
 .revival-dashboard table { font-variant-numeric: tabular-nums; }
 .revival-dashboard thead th { font: 650 13px/1.4 system-ui, sans-serif; text-transform: none; letter-spacing: normal; }
 .revival-dashboard :is(th, td) { padding-block: 8px; }
 .revival-dashboard :is(a, button, summary, select, input, [tabindex]):focus-visible {
-  outline: 2px solid var(--accent); outline-offset: 3px;
+  outline: 2px solid var(--focus); outline-offset: 3px;
 }
+.revival-dashboard .bar :is(a, button, summary):focus-visible { outline-color: var(--bar-accent); }
+.revival-dashboard .bar .console-menu-options :is(a, button, summary):focus-visible { outline-color: var(--focus); }
 .revival-dashboard .skip { color: var(--accent-text); }
 .revival-dashboard .visually-hidden {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
 .telemetry-meta {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
   color: var(--muted); font-size: 13px;
 }
 #connection-state[data-state="stale"] { color: var(--warning); }
@@ -118,13 +141,13 @@
 #sample-time:empty, .action-message:empty { display: none; }
 #telemetry-refresh { margin-inline-start: 8px; }
 .revival-dashboard .button[aria-disabled="true"] { color: var(--muted); cursor: wait; }
-.revival-dashboard main { max-width: 1240px; padding: 24px clamp(14px, 4vw, 44px) 44px; }
+.revival-dashboard main { max-width: 1190px; padding: clamp(24px, 3vw, 36px) clamp(14px, 4vw, 44px) 44px; }
 .revival-dashboard .view { min-width: 0; scroll-margin-block-start: calc(var(--bar-height) + 10px); }
 .revival-dashboard #observer > .view .view-heading {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   gap: 8px 20px; margin-bottom: 20px;
 }
-.view-heading h1 { font-size: clamp(24px, 3vw, 28px); letter-spacing: -.025em; line-height: 1.2; }
+.view-heading h1 { font-size: clamp(25px, 3vw, 33px); letter-spacing: -.035em; line-height: 1.16; }
 .view-heading p { margin-top: 6px; color: var(--muted); overflow-wrap: anywhere; }
 .revival-dashboard main [tabindex="-1"] { scroll-margin-block: calc(var(--bar-height, 60px) + 10px) 16px; }
 .route-notice {
@@ -137,6 +160,10 @@
   display: grid; grid-template-columns: 12rem minmax(0, 1fr) 10rem;
   align-items: start; gap: 8px 20px; padding-block: 24px; border-block-start: 1px solid var(--line);
   font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
+.overview-row.volume-overview {
+  margin-bottom: 16px; padding: clamp(16px, 2.6vw, 24px);
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--surface-radius);
 }
 .overview-row h2 { line-height: 1.3; }
 .overview-row a, .storage-alert-link a { justify-self: end; font-size: 14px; font-weight: 600; }
@@ -298,10 +325,14 @@
 .revival-dashboard table { min-width: 300px; }
 .revival-dashboard .button { min-height: 36px; }
 .revival-dashboard .button.primary { color: var(--accent-text); }
-.revival-dashboard .button.primary:hover { background: var(--accent); filter: brightness(1.15); }
+.revival-dashboard .button.primary:not(:disabled):hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 .revival-dashboard .button:disabled { color: var(--muted); opacity: 1; }
 .revival-dashboard select {
-  color: var(--fg); background: var(--rail); border: 1px solid var(--line); border-radius: 5px; padding: 7px 9px;
+  color: var(--fg); background: var(--panel); border: 1px solid var(--control-line);
+  border-radius: var(--control-radius); padding: 7px 9px;
+}
+.revival-dashboard input:not([type="checkbox"]):not([type="radio"]) {
+  background: var(--panel); border-radius: var(--control-radius);
 }
 .revival-dashboard input::placeholder { color: var(--muted); opacity: 1; }
 .settings-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -384,6 +415,7 @@
 #power-dialog p { margin: 10px 0 14px; }
 #power-refresh { margin-top: 12px; }
 .revival-dashboard .button.danger { color: var(--danger); border-color: var(--danger); }
+.revival-dashboard main .button.danger:not(:disabled):hover { background: var(--rail); border-color: var(--danger); }
 .revival-dashboard .button.danger:not(:disabled):hover { background: var(--rail); }
 #remote-ssh-form, #remote-telnet-form { margin-top: 14px; }
 .inline-command {

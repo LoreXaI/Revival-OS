@@ -11,12 +11,18 @@ ApplicationWindow {
     minimumWidth: 1024
     minimumHeight: 700
     title: "Revival OS Manager"
-    color: "#f5f7f9"
+    color: "#f2f5f7"
     font.pixelSize: 15
-    readonly property color ink: "#24343e"
-    readonly property color muted: "#51656f"
-    readonly property color teal: "#216f6c"
-    readonly property color line: "#d8e2e5"
+    readonly property color ink: "#192838"
+    readonly property color muted: "#516378"
+    readonly property color teal: "#00695d"
+    readonly property color tealHover: "#005146"
+    readonly property color tealTint: "#ddf2eb"
+    readonly property color line: "#d3dee5"
+    readonly property color focusRing: "#a45100"
+    readonly property color bar: "#122435"
+    readonly property color barInk: "#f1f7fa"
+    readonly property color barMuted: "#d1e2eb"
     property bool en: api?.read("en", false) || false
     function t(it, eng) {
         return en ? eng : it;
@@ -236,6 +242,7 @@ ApplicationWindow {
         property bool primary: false
         property bool selected: false
         property bool plain: false
+        property bool onBar: false
         property int symbol: -1
         enabled: !busy
         implicitHeight: 42
@@ -243,10 +250,12 @@ ApplicationWindow {
         rightPadding: 15
         hoverEnabled: true
         background: Rectangle {
-            radius: 8
-            color: a.primary ? (a.hovered ? "#195d5b" : teal) : a.selected ? "#dcefeb" : a.hovered ? "#edf4f5" : a.plain ? "transparent" : "white"
-            border.width: a.visualFocus ? 2 : a.plain || a.primary ? 0 : 1
-            border.color: a.visualFocus ? "#1166ba" : line
+            radius: 9
+            color: a.onBar ? (a.hovered ? "#254357" : "transparent")
+                           : a.primary ? (a.hovered ? tealHover : teal)
+                           : a.selected ? tealTint : a.hovered ? "#eaf0f3" : a.plain ? "transparent" : "white"
+            border.width: a.visualFocus ? 2 : a.onBar ? 1 : a.plain || a.primary ? 0 : 1
+            border.color: a.onBar ? (a.visualFocus ? "#87e4d1" : "#4a6374") : (a.visualFocus ? focusRing : line)
         }
         contentItem: RowLayout {
             spacing: 11
@@ -259,7 +268,7 @@ ApplicationWindow {
             Label {
                 text: a.text
                 font.weight: a.selected || a.primary ? Font.DemiBold : Font.Medium
-                color: a.primary ? "white" : a.selected ? teal : ink
+                color: a.onBar ? barInk : a.primary ? "white" : a.selected ? teal : ink
                 Layout.fillWidth: true
                 horizontalAlignment: a.symbol >= 0 ? Text.AlignLeft : Text.AlignHCenter
             }
@@ -319,8 +328,8 @@ ApplicationWindow {
         onClicked: go(symbol)
     }
     header: Rectangle {
-        height: 70
-        color: "white"
+        height: 64
+        color: bar
         RowLayout {
             anchors.fill: parent
             anchors.leftMargin: 24
@@ -333,13 +342,16 @@ ApplicationWindow {
             }
             H {
                 text: win.title
+                color: barInk
             }
             Sub {
                 Layout.fillWidth: false
+                color: barMuted
                 text: hostOS + "   /   " + t("Ambiente locale", "Local workspace")
             }
             Act {
                 plain: true
+                onBar: true
                 text: en ? "IT" : "EN"
                 Accessible.name: en ? "Italiano" : "English"
                 onClicked: {
@@ -351,7 +363,7 @@ ApplicationWindow {
         Rectangle {
             height: 1
             width: parent.width
-            color: line
+            color: "#4a6374"
             anchors.bottom: parent.bottom
         }
     }
@@ -382,7 +394,7 @@ ApplicationWindow {
         Rectangle {
             Layout.preferredWidth: 244
             Layout.fillHeight: true
-            color: "#fcfdfd"
+            color: "white"
             Rectangle {
                 width: 1
                 height: parent.height

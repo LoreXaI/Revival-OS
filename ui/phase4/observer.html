@@ -114,6 +114,7 @@
           <div class="view-heading"><h1 id="storage-heading" tabindex="-1">Volumi e RAID</h1></div>
           <div data-page="volumes">
           <section id="raid-recovery" class="detail-section" hidden></section>
+          <div id="storage-bays-volumes"></div>
           <section class="detail-section" aria-labelledby="raid-heading">
             <h2 id="raid-heading" tabindex="-1">RAID</h2><div id="raid"></div>
           </section>
@@ -129,6 +130,7 @@
               <button id="storage-hardware-ack" type="button" class="button" hidden>Prendi visione</button>
               <span id="storage-hardware-feedback" class="field-hint" role="status"></span>
             </div>
+            <div id="storage-bays-disks"></div>
             <div class="smart-summary" id="storage-alert" data-health="unknown">
               <div class="smart-summary-title">
                 <span class="smart-assessment-icon" aria-hidden="true"></span>
@@ -827,6 +829,7 @@
             </button>
           </div>
           <p id="layout-message" class="action-message" role="status"></p>
+          <div id="storage-bays-layout"></div>
           <div id="layout-job" aria-live="polite"></div>
           <section id="layout-recovery" class="detail-section" aria-labelledby="layout-recovery-heading" hidden>
             <div class="view-toolbar">

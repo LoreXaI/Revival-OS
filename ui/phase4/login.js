@@ -53,6 +53,11 @@
 
   const login = document.querySelector("#login-form");
   if (login) {
+    let theme = "light";
+    try { if (localStorage.getItem("revival-theme") === "dark") theme = "dark"; }
+    catch { /* The login remains usable when browser storage is blocked. */ }
+    document.body.dataset.theme = theme;
+    document.documentElement.dataset.revivalTheme = theme;
     const fields = document.querySelector("#login-fields");
     const report = document.querySelector("#login-report");
     const notice = new URLSearchParams(location.search);

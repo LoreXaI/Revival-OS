@@ -8,6 +8,7 @@
 #include <limits.h>
 #include <linux/fs.h>
 #include <openssl/sha.h>
+#include <pwd.h>
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -64,7 +65,7 @@
 #define LIMIT 8192
 
 enum rc { OK=0, INVALID=2, CONFLICT, UNAVAILABLE };
-enum mode { PARTITION_ONLY, FORMAT_PARTITION, SINGLE_EXT4, RAID1_PAIR,
+enum mode { PARTITION_ONLY, FORMAT_PARTITION, SINGLE_EXT4, RAID1_PAIR, CREATE_PRIMARY_RAID1,
     UNMOUNT_MANAGED, MOUNT_MANAGED, FORMAT_MANAGED, RECREATE_MANAGED, CREATE_ARRAY,
     REJOIN_MEMBER, ASSEMBLE_DEGRADED, PREPARE_REPLACEMENT, REPLACE_MEMBER, RECONCILE_REPLACEMENT,
     MOUNT_VOLUME, UNMOUNT_VOLUME, FORMAT_VOLUME, RECREATE_VOLUME };
@@ -78,6 +79,7 @@ static const struct {
 } choices[] = {
     { PARTITION_ONLY, "partition-only", 1, NULL }, { FORMAT_PARTITION, "format-partition", 1, NULL },
     { SINGLE_EXT4, "single-ext4", 1, NULL }, { RAID1_PAIR, "raid1-pair", 2, "raid1" },
+    { CREATE_PRIMARY_RAID1, "create-primary-raid1", 2, "raid1" },
     { UNMOUNT_MANAGED, "unmount-managed", 0, NULL }, { MOUNT_MANAGED, "mount-managed", 0, NULL },
     { FORMAT_MANAGED, "format-managed", 0, NULL }, { RECREATE_MANAGED, "recreate-managed", 2, "raid1" },
     { CREATE_ARRAY, "create-raid1-2", 2, "raid1" }, { CREATE_ARRAY, "create-raid1-3", 3, "raid1" },
@@ -131,7 +133,7 @@ struct inventory {
     const struct disk *members[2];
     char md_uuid[36], fs_uuid[37], managed_mount_id[32];
     unsigned data_views,data_mounts;
-    bool integrity_pending, state_verified;
+    bool integrity_pending, state_verified, managed_mount_rw, managed_owner_rw;
 #endif
 };
 
@@ -560,8 +562,10 @@ static bool mark_mounts(struct inventory *inv)
                 inv->data_mounts++;
             if (md_present && dev==md_device && equals(mount,DATA_DIR) && equals(source_root,"/") &&
                 mount_id && strspn(mount_id,"0123456789")==strlen(mount_id) &&
-                strlen(mount_id)<sizeof(inv->managed_mount_id) && pos && strstr(pos," - ext4 "))
+                strlen(mount_id)<sizeof(inv->managed_mount_id) && pos && strstr(pos," - ext4 ")) {
                 strcpy(inv->managed_mount_id,mount_id);
+                inv->managed_mount_rw=begins(pos,"rw ") || begins(pos,"rw,");
+            }
         }
 #else
         (void)mount_id;
@@ -920,14 +924,15 @@ static bool matching_uuid(const char *actual,const char *expected)
     return digits==32 && !*actual && !*expected;
 }
 
-static bool managed_owner(const struct inventory *inv)
+static bool managed_owner(const struct inventory *inv,bool *write_owner)
 {
     char line[256], seq[24], dev[24], md[36], fs[37], mount_id[32], extra;
     char live_seq[24], live_dev[24], live_uuid[40];
     if (inv->data_mounts!=1 || !inv->managed_mount_id[0] ||
         !scalar(MD_SYS,"diskseq",live_seq,sizeof(live_seq)) || !scalar(MD_SYS,"dev",live_dev,sizeof(live_dev)))
         return false;
-    if (path_present("/run/revival-raid-write.owner")) {
+    bool write=path_present("/run/revival-raid-write.owner");
+    if (write) {
         if (!read_private_line("/run/revival-raid-write.owner",line,sizeof(line),false) ||
             sscanf(line,"%23s %23s %35s %36s %31s %c",seq,dev,md,fs,mount_id,&extra)!=5 ||
             !equals(fs,inv->fs_uuid))
@@ -935,9 +940,12 @@ static bool managed_owner(const struct inventory *inv)
     } else if (!read_private_line("/run/revival-raid-startup.owner",line,sizeof(line),false) ||
         sscanf(line,"%23s %23s %35s %31s %c",seq,dev,md,mount_id,&extra)!=4)
         return false;
-    return equals(live_seq,seq) && equals(live_dev,dev) && equals(inv->md_uuid,md) &&
+    bool matches=equals(live_seq,seq) && equals(live_dev,dev) && equals(inv->md_uuid,md) &&
         equals(inv->managed_mount_id,mount_id) &&
         (!native_array_uuid(MD_SYS,live_uuid) || matching_uuid(live_uuid,md));
+    if (matches && write_owner)
+        *write_owner=write;
+    return matches;
 }
 
 static void managed_online_members(struct inventory *inv)
@@ -984,7 +992,7 @@ static void managed_read(struct inventory *inv)
     inv->integrity_pending=path_present(STATE "/" PENDING);
     if (!inv->complete || !swap_idle() || !(inv->state_verified=p2_verified()))
         return;
-    if (managed_owner(inv)) {
+    if (managed_owner(inv,&inv->managed_owner_rw)) {
         inv->managed=MANAGED_MOUNTED;
         managed_online_members(inv);
         return;
@@ -1054,10 +1062,15 @@ static void read_array(struct inventory *inv,const char *name)
     inv->array_count++;
 }
 
-static void inventory_read(struct inventory *inv)
+static json_t *current_job(const struct inventory *inv);
+
+static void inventory_read(struct inventory *inv,json_t **job)
 {
     if (!scalar("/proc/sys/kernel/random","boot_id",inv->boot,sizeof(inv->boot)))
         reject(UNAVAILABLE,"Boot ID non disponibile.");
+    /* A completed job must not be paired with an inventory read before its writes. */
+    if (job)
+        *job=current_job(inv);
     DIR *root=opendir("/sys/block");
     if (!root)
         reject(UNAVAILABLE,"Inventario kernel non disponibile.");
@@ -1475,10 +1488,17 @@ static const char *capability(const struct inventory *inv,size_t choice,bool act
 #endif
     } else if (!inv->can_write)
         return inv->reason;
+#ifdef STORAGE_FDISK
+    if (choices[choice].mode==CREATE_PRIMARY_RAID1 && (!inv->volumes || json_array_size(inv->volumes) ||
+        inv->data_views || replacement_pending("primary") || path_present(STATE "/storage-layout-resume") ||
+        access(MANAGED_HELPER,X_OK)<0 || access("/usr/sbin/revival-raid-startup",X_OK)<0 ||
+        access("/usr/sbin/revival-raid-read-write",X_OK)<0))
+        return "primary_setup_unavailable";
+#endif
     if (choices[choice].mode!=PARTITION_ONLY &&
         (access("/sbin/mke2fs",X_OK)<0 || access("/sbin/e2fsck",X_OK)<0))
         return "filesystem_tools_unavailable";
-    if ((choices[choice].mode==RAID1_PAIR || choices[choice].mode==CREATE_ARRAY) &&
+    if (choices[choice].level &&
         (access("/sbin/mdadm",X_OK)<0 && access("/usr/sbin/mdadm",X_OK)<0))
         return "raid_tools_unavailable";
 #ifdef STORAGE_FDISK
@@ -1520,7 +1540,7 @@ static json_t *choice_json(const struct inventory *inv,size_t choice,bool therma
     json_t *option=json_pack("{s:s,s:i,s:b,s:o,s:s,s:o}","mode",choices[choice].name,
         "disks",(int)choices[choice].disks,"available",!why,"reason",why ? json_string(why) : json_null(),
         "target",mode==FORMAT_PARTITION ? "partition" : "disk","candidates",candidates);
-    if (mode==RAID1_PAIR)
+    if (mode==RAID1_PAIR || mode==CREATE_PRIMARY_RAID1)
         json_object_set_new(option,"raid",json_pack("{s:s,s:s,s:i,s:s}","level","raid1","metadata","1.0",
             "tolerated_failures",1,"matching","logical_sector_bytes"));
     if (mode==CREATE_ARRAY && why) {
@@ -1649,7 +1669,7 @@ static json_t *array_status(const struct inventory *inv,const struct md_array *a
     const char *id=native_id ? uuid : NULL;
 #ifdef STORAGE_FDISK
     /* If the kernel omits its UUID, only a verified owner can supply it. */
-    if (!id && inv->managed==MANAGED_MOUNTED && equals(array->name,"md0") && managed_owner(inv))
+    if (!id && inv->managed==MANAGED_MOUNTED && equals(array->name,"md0") && managed_owner(inv,NULL))
         id=inv->md_uuid;
 #else
     (void)inv;
@@ -2005,7 +2025,7 @@ static void attach_recoveries(json_t *result,const struct inventory *inv)
 }
 #endif
 
-static void status_response(const struct inventory *inv)
+static void status_response(const struct inventory *inv,json_t *job)
 {
     /* Share any cold resync sample with the corresponding inventory generation. */
     struct boot_sync_sample boot[MAX_ARRAYS]={0};
@@ -2058,7 +2078,7 @@ static void status_response(const struct inventory *inv)
         controller="ready";
 #endif
     json_t *result=json_pack("{s:i,s:s,s:s,s:o,s:o,s:o}","schema",1,"revision",inv->revision,
-        "controller",controller,"disks",disks,"choices",modes,"job",current_job(inv));
+        "controller",controller,"disks",disks,"choices",modes,"job",job);
     if (json_object_size(candidate_sets))
         json_object_set(result,"candidate_sets",candidate_sets);
 #ifdef STORAGE_FDISK
@@ -2073,8 +2093,13 @@ static void status_response(const struct inventory *inv)
         for (size_t i=0;i<2;i++)
             if (inv->members[i])
                 json_array_append_new(members,json_string(inv->members[i]->id));
-        json_object_set_new(result,"managed",json_pack("{s:s,s:s,s:s,s:o,s:b}","state",status,
-            "array_uuid",inv->md_uuid,"filesystem_uuid",inv->fs_uuid,"members",members,
+        const char *access="unknown";
+        if (inv->managed==MANAGED_UNMOUNTED)
+            access="unmounted";
+        else if (inv->managed==MANAGED_MOUNTED && inv->managed_mount_rw==inv->managed_owner_rw)
+            access=inv->managed_mount_rw ? "read-write" : "read-only";
+        json_object_set_new(result,"managed",json_pack("{s:s,s:s,s:s,s:s,s:o,s:b}","state",status,
+            "access",access,"array_uuid",inv->md_uuid,"filesystem_uuid",inv->fs_uuid,"members",members,
             "integrity_pending",inv->integrity_pending));
     }
     attach_boot_status(result,inv,boot);
@@ -2245,6 +2270,10 @@ struct operation {
     const struct disk *original[2];
     const char *recovery_target;
     char recovery_fingerprint[65], recovery_member[32], recovery_device[32];
+    char primary_serials[2][65], primary_fingerprint[65];
+    const char *primary_boot;
+    uid_t primary_uid;
+    gid_t primary_gid;
     unsigned recovery_slot, available_members, expected_members;
     bool recovery_thermal;
 };
@@ -2337,7 +2366,7 @@ static bool target_clear(const struct disk *disk,const struct partition *part)
 static int blank_recovery_device(const char *node,bool whole)
 {
     struct inventory inv={0};
-    inventory_read(&inv);
+    inventory_read(&inv,NULL);
     if (!inv.complete || equals(inv.reason,"inventory_unverified") || !swap_idle())
         return UNAVAILABLE;
     for (size_t i=0;i<inv.count;i++) {
@@ -2468,6 +2497,61 @@ static int capture_probe(const char *const command[],char *reply,size_t limit)
         return -1;
     reply[size]='\0';
     return result;
+}
+
+static bool primary_serial(const struct disk *disk,char serial[65])
+{
+    int fd=open_block(disk,NULL,O_RDONLY);
+    if (fd<0)
+        return false;
+    char device[24], text[4096];
+    snprintf(device,sizeof(device),"/dev/%s",disk->name);
+    const char *const command[]={"/bin/busybox","timeout","-k","1","4","smartctl","-i",device,NULL};
+    bool okay=capture_probe(command,text,sizeof(text))==0;
+    close(fd);
+    fd=okay ? open_block(disk,NULL,O_RDONLY) : -1;
+    if (fd<0)
+        return false;
+    close(fd);
+    size_t matches=0;
+    char *rest=NULL;
+    for (char *line=strtok_r(text,"\n",&rest);line;line=strtok_r(NULL,"\n",&rest)) {
+        static const char key[]="Serial Number:";
+        if (strncasecmp(line,key,sizeof(key)-1))
+            continue;
+        const char *value=line+sizeof(key)-1;
+        while (*value==' ' || *value=='\t')
+            value++;
+        size_t length=strlen(value);
+        while (length && (value[length-1]==' ' || value[length-1]=='\t' || value[length-1]=='\r'))
+            length--;
+        if (++matches!=1 || !length || length>=65 || !isalnum((unsigned char)value[0]) ||
+            strspn(value,"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.-")!=length)
+            return false;
+        memcpy(serial,value,length);
+        serial[length]='\0';
+    }
+    return matches==1;
+}
+
+static bool primary_identities(struct operation *op)
+{
+    struct passwd owner,*entry;
+    char buffer[2048];
+    if (getpwnam_r("revival",&owner,buffer,sizeof(buffer),&entry) || !entry || !owner.pw_uid || !owner.pw_gid ||
+        !primary_serial(op->disks[0],op->primary_serials[0]) ||
+        !primary_serial(op->disks[1],op->primary_serials[1]) ||
+        equals(op->primary_serials[0],op->primary_serials[1]))
+        return false;
+    op->primary_uid=owner.pw_uid;
+    op->primary_gid=owner.pw_gid;
+    char members[180];
+    int length=snprintf(members,sizeof(members),"%s:%s:%ju:%ju",op->primary_serials[0],op->primary_serials[1],
+        (uintmax_t)op->primary_uid,(uintmax_t)op->primary_gid);
+    if (length<0 || (size_t)length>=sizeof(members))
+        return false;
+    digest(members,(size_t)length,op->primary_fingerprint);
+    return true;
 }
 
 static void parse_rejoin(const struct inventory *inv,json_t *body,struct operation *op)
@@ -2670,7 +2754,7 @@ static void parse_operation(const struct inventory *inv,json_t *body,struct oper
     json_t *selected=json_object_get(body,"disks");
     if (!json_is_array(selected) || json_array_size(selected)!=op->count)
         reject(INVALID,"Selezione dei dischi non valida.");
-    op->part=op->mode==RAID1_PAIR ? 3 : 1;
+    op->part=op->mode==RAID1_PAIR || op->mode==CREATE_PRIMARY_RAID1 ? 3 : 1;
     op->start=MIB;
     op->size=UINT64_MAX;
     json_t *number=json_object_get(body,"partition");
@@ -2707,6 +2791,11 @@ static void parse_operation(const struct inventory *inv,json_t *body,struct oper
     }
     if (fresh_array && !new_members_clear(op))
         reject(CONFLICT,"Identità hardware già registrata o non verificabile.");
+    if (op->mode==CREATE_PRIMARY_RAID1) {
+        if (!primary_identities(op))
+            reject(CONFLICT,"Identità dei due dischi del primario non verificabile.");
+        op->primary_boot=inv->boot;
+    }
 }
 
 static int open_lock_at(int dir,const char *name)
@@ -2737,7 +2826,7 @@ static void plan_response(const struct inventory *inv,json_t *body,int runtime)
         json_array_append_new(layout,json_pack("{s:s,s:i,s:I,s:I,s:s}",
             "disk",op.disks[i]->id,"partition",(int)op.part,"start_bytes",(json_int_t)start,
             "size_bytes",(json_int_t)op.size,"role",op.mode==CREATE_ARRAY || recovery_mode(op.mode) ? "raid-member" :
-                op.mode==RAID1_PAIR || managed_mode(op.mode) ? "raid1-member" : "data"));
+                op.mode==RAID1_PAIR || op.mode==CREATE_PRIMARY_RAID1 || managed_mode(op.mode) ? "raid1-member" : "data"));
     }
     bool creates_filesystem=op.mode!=PARTITION_ONLY && !recovery_mode(op.mode) && op.mode!=UNMOUNT_MANAGED && op.mode!=MOUNT_MANAGED &&
         op.mode!=UNMOUNT_VOLUME && op.mode!=MOUNT_VOLUME;
@@ -2766,6 +2855,8 @@ static void plan_response(const struct inventory *inv,json_t *body,int runtime)
         json_object_set_new(public,"format_profile",json_string(op.quick ? "quick" : "thorough"));
         json_object_set_new(public,"check_media",json_boolean(op.check_media));
     }
+    if (op.mode==CREATE_PRIMARY_RAID1)
+        json_object_set_new(public,"activation",json_string("mount-managed"));
     if (volume_mode(op.mode)) {
         json_object_set_new(public,"volume",json_string(op.volume_id));
         json_object_set_new(public,"name",json_string(op.volume_name));
@@ -2802,6 +2893,8 @@ static void plan_response(const struct inventory *inv,json_t *body,int runtime)
         "deadline",(json_int_t)(uptime_seconds()+120));
     if (recovery_mode(op.mode))
         json_object_set_new(record,"recovery_fingerprint",json_string(op.recovery_fingerprint));
+    if (op.mode==CREATE_PRIMARY_RAID1)
+        json_object_set_new(record,"primary_fingerprint",json_string(op.primary_fingerprint));
     if (!save_record(runtime,PLAN,record))
         reject(UNAVAILABLE,"Piano temporaneo non salvato.");
     finish(OK,public);
@@ -2901,9 +2994,18 @@ static bool ext4_prepare(int fd,json_t *job,const struct operation *op)
     if (current!=0 ? (current!=1 || !replace || !matching_signature(current_signatures,"ext4",op->fs_uuid)) :
         op->mode==FORMAT_MANAGED)
         return false;
-    const char *mkfs[16]={"/sbin/mke2fs","-q","-t","ext4","-L","revival-data","-E",
-        op->quick ? "nodiscard,lazy_itable_init=1,lazy_journal_init=1" :
-            "nodiscard,lazy_itable_init=0,lazy_journal_init=0"};
+    const char *options=op->quick ? "nodiscard,lazy_itable_init=1,lazy_journal_init=1" :
+        "nodiscard,lazy_itable_init=0,lazy_journal_init=0";
+    char initial_options[128];
+    if (op->mode==CREATE_PRIMARY_RAID1) {
+        /* Dashboard file operations and ordinary managed shares use revival. */
+        int length=snprintf(initial_options,sizeof(initial_options),"%s,root_owner=%ju:%ju,root_perms=0755",
+            options,(uintmax_t)op->primary_uid,(uintmax_t)op->primary_gid);
+        if (length<0 || (size_t)length>=sizeof(initial_options))
+            return false;
+        options=initial_options;
+    }
+    const char *mkfs[16]={"/sbin/mke2fs","-q","-t","ext4","-L","revival-data","-E",options};
     size_t index=8;
     if (replace)
         mkfs[index++]="-F";
@@ -3052,6 +3154,96 @@ static bool register_array(const struct operation *op,const struct disk *members
         run(register_args,-1,90)==0;
 }
 
+static bool primary_member_roles(const char *sysfs,const struct disk *members,unsigned number)
+{
+    for (size_t i=0;i<2;i++) {
+        const struct partition *part=find_part(&members[i],number);
+        char path[80];
+        dev_t device;
+        if (!part || snprintf(path,sizeof(path),"%s/md/rd%zu/block",sysfs,i)>=(int)sizeof(path) ||
+            !device_id(path,&device) || device!=part->device)
+            return false;
+    }
+    return true;
+}
+
+static bool primary_data_unmounted(void)
+{
+    FILE *mounts=fopen("/proc/self/mountinfo","re");
+    if (!mounts)
+        return false;
+    bool clear=true;
+    char *line=NULL;
+    size_t capacity=0;
+    while (getline(&line,&capacity,mounts)>=0) {
+        char *rest=line;
+        for (size_t i=0;i<4;i++)
+            (void)strsep(&rest," ");
+        const char *target=strsep(&rest," ");
+        if (!target || equals(target,DATA_DIR) || begins(target,DATA_DIR "/")) {
+            clear=false;
+            break;
+        }
+    }
+    clear=clear && !ferror(mounts);
+    free(line);
+    fclose(mounts);
+    return clear;
+}
+
+static bool publish_new_policy(int state,const char *name,const char *value)
+{
+    char temp[64];
+    snprintf(temp,sizeof(temp),".storage-primary-%lu",(unsigned long)getpid());
+    int fd=openat(state,temp,O_WRONLY|O_CREAT|O_EXCL|O_NOFOLLOW|O_CLOEXEC,0600);
+    if (fd<0)
+        return false;
+    size_t count=strlen(value);
+    bool okay=write(fd,value,count)==(ssize_t)count && fsync(fd)==0;
+    if (close(fd)<0)
+        okay=false;
+    /* No destination may have appeared since admission. Never overwrite policy. */
+    if (okay)
+        okay=linkat(state,temp,state,name,0)==0;
+    return unlinkat(state,temp,0)==0 && fsync(state)==0 && okay;
+}
+
+static bool register_primary(const struct operation *op,const struct disk *members,const char *uuid,int state,json_t *job)
+{
+    const char *fs=field(job,"filesystem_uuid");
+    if (!uuid_text(uuid,true) || !uuid_text(fs,false) || !op->primary_boot)
+        return false;
+    for (size_t i=0;i<2;i++) {
+        char serial[65];
+        if (!primary_serial(&members[i],serial) || !equals(serial,op->primary_serials[i]))
+            return false;
+    }
+    if (!phase(state,job,"adopting","Registrazione del primo volume dati.") ||
+        flock(state,LOCK_EX|LOCK_NB)<0)
+        return false;
+    char boot[38];
+    bool okay=scalar("/proc/sys/kernel/random","boot_id",boot,sizeof(boot)) && equals(boot,op->primary_boot) &&
+        p2_verified() && swap_idle() && !foreign_md() && primary_data_unmounted() &&
+        !protected_policy() && !replacement_pending("primary") && !path_present(STATE "/storage-layout-resume");
+    if (okay) {
+        char policy[240], hold[208];
+        snprintf(policy,sizeof(policy),"readwrite %s %s %s %s\n",uuid,fs,op->primary_serials[0],op->primary_serials[1]);
+        snprintf(hold,sizeof(hold),"%s %s %s %s %ju %s %ju\nrw\n",uuid,fs,boot,
+            members[0].name,(uintmax_t)members[0].sequence,members[1].name,(uintmax_t)members[1].sequence);
+        /* S37 admits a primary only once raid-startup is published, and HOLD
+         * keeps it offline until an explicit, independently verified mount. */
+        okay=publish_new_policy(state,"raid-write",policy) &&
+            publish_new_policy(state,"raid-write-autostart","enable\n") &&
+            publish_new_policy(state,HOLD,hold);
+        if (okay) {
+            snprintf(policy,sizeof(policy),"readonly %s %s %s %s\n",uuid,fs,op->primary_serials[0],op->primary_serials[1]);
+            okay=publish_new_policy(state,"raid-startup",policy);
+        }
+    }
+    flock(state,LOCK_UN);
+    return okay;
+}
+
 static bool array_prepare(const struct operation *op,struct disk *members,int *fds,int state,json_t *job)
 {
     char random[33], uuid[36], option[48], paths[CREATE_MAX_MEMBERS][32];
@@ -3110,12 +3302,19 @@ static bool array_prepare(const struct operation *op,struct disk *members,int *f
     }
     if (okay && new_volume)
         okay=register_array(op,members,uuid,state,job);
+    if (okay && op->mode==CREATE_PRIMARY_RAID1)
+        okay=primary_member_roles(sysfs,members,op->part);
     if (array_members(sysfs,members,op->count,op->part) && array_uuid(device,sysfs,uuid)) {
         const char *const stop[]={mdadm_path(),"--stop",device,NULL};
         if (run(stop,-1,60)!=0)
             okay=false;
     } else {
         okay=false;
+    }
+    if (okay && op->mode==CREATE_PRIMARY_RAID1) {
+        for (unsigned attempt=0;attempt<50 && path_present(sysfs);attempt++)
+            usleep(50*1000);
+        okay=!path_present(sysfs) && register_primary(op,members,uuid,state,job);
     }
     return okay;
 }
@@ -3432,12 +3631,14 @@ static void commit_response(const struct inventory *inv,json_t *body,int runtime
         (!recovering && !managed && !secondary && selected!=CREATE_ARRAY && (protected_policy() || foreign_md())))
         reject(CONFLICT,"Stato o topologia storage cambiati.");
     struct inventory checked={0};
-    inventory_read(&checked);
+    inventory_read(&checked,NULL);
     require_revision(request,&checked);
     struct operation op={0};
     parse_operation(&checked,request,&op);
     if (recovering && !equals(field(plan,"recovery_fingerprint"),op.recovery_fingerprint))
         reject(CONFLICT,"Membro o stato del RAID cambiati. Rileggi lo stato e prepara un nuovo piano.");
+    if (op.mode==CREATE_PRIMARY_RAID1 && !equals(field(plan,"primary_fingerprint"),op.primary_fingerprint))
+        reject(CONFLICT,"Identità dei dischi cambiata. Rileggi l’inventario e prepara un nuovo piano.");
     if ((op.mode==MOUNT_MANAGED || op.mode==MOUNT_VOLUME) && flock(power,LOCK_SH|LOCK_NB)<0)
         reject(CONFLICT,"Spegnimento o preparazione storage in corso.");
     if (!equals(checked.boot,inv->boot) || unlinkat(runtime,PLAN,0)<0 || fsync(runtime)<0)
@@ -3476,6 +3677,7 @@ static void commit_response(const struct inventory *inv,json_t *body,int runtime
         const char *completed=recovering ? recovery_completed(op.mode) :
             op.mode==UNMOUNT_MANAGED || op.mode==UNMOUNT_VOLUME ? "Volume smontato." :
             op.mode==MOUNT_MANAGED || op.mode==MOUNT_VOLUME ? "Volume montato." :
+            op.mode==CREATE_PRIMARY_RAID1 ? "Volume dati registrato. Usa Monta volume per renderlo disponibile." :
             "Supporto preparato e verificato. Nessun montaggio o attivazione automatica.";
         const char *failed=recovering ? "Esito del recupero da verificare. Rileggi lo stato del RAID." :
             "Operazione incompleta. Verificare le firme e lo stato prima di intervenire.";
@@ -3517,9 +3719,10 @@ int main(int argc,char **argv)
         reject(INVALID,"Operazione storage non valida.");
     struct inventory inv={0};
     bool status=equals(argv[1],"status");
-    inventory_read(&inv);
+    json_t *job=NULL;
+    inventory_read(&inv,status ? &job : NULL);
     if (status)
-        status_response(&inv);
+        status_response(&inv,job);
     if (!equals(argv[1],"inspect") && !equals(argv[1],"plan") && !equals(argv[1],"commit"))
         reject(INVALID,"Operazione storage non valida.");
 #ifdef STORAGE_FDISK

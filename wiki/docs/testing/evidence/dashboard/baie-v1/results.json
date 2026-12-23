@@ -1,0 +1,47 @@
+{
+  "results": [
+    {
+      "case": "responsive",
+      "observation": "Stesso insieme di 12 richieste oltre al documento, nessun overflow ai quattro bordi.",
+      "status": "passed",
+      "viewport_width_px": [
+        320,
+        390,
+        768,
+        1280
+      ]
+    },
+    {
+      "browser_zoom_percent": 200,
+      "case": "accessibility",
+      "observation": "Tastiera e annunci Orca per baia occupata, baia vuota ed elenco testuale. Il focus resta sulla stessa baia alla sostituzione.",
+      "status": "passed"
+    },
+    {
+      "architecture": "ARM926",
+      "case": "native_https",
+      "observation": "Firefox su HTTPS nativo, 44 asset verificati byte per byte e quattro posizioni ignote in assenza di attestazione. Il setup Samba rifiuta richiesta anonima e origine estranea.",
+      "status": "passed"
+    },
+    {
+      "architecture": "ARM926",
+      "case": "first_volume",
+      "observation": "RAID1 vergine montato in scrittura con conferma distinta, scrittura come revival e controllo dopo riavvio.",
+      "status": "passed",
+      "synthetic_disks": 2
+    },
+    {
+      "architecture": "ARM926",
+      "case": "first_samba",
+      "observation": "Registro Samba iniziale vuoto, avvio esplicito, scrittura, rilettura identica e rimozione via SMB3 cifrato come utente Linux collegato.",
+      "protocol": "SMB3.1.1",
+      "status": "passed"
+    },
+    {
+      "case": "physical_mapping",
+      "observation": "La posizione delle baie sul TS-419P+ attende verifica fisica.",
+      "status": "pending"
+    }
+  ],
+  "scope": "Qualifica funzionale con dati sintetici e dischi virtuali"
+}

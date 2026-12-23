@@ -12,6 +12,8 @@ int main(void)
     assert(management_action("/api/network", "action=create", true) == 0);
     assert(management_action("/api/network/", "", false) == 0);
     assert(management_action("/api/access", "action=permission", true) == MANAGEMENT_ACCESS_PERMISSION);
+    assert(management_action("/api/access", "action=setup", true) == MANAGEMENT_ACCESS_SETUP);
+    assert(!management_action("/api/access", "action=setup", false));
     assert(management_action("/api/access", "action=confirm", true) == 0);
     assert(management_action("/api/accounts", "", false) == MANAGEMENT_ACCOUNTS_GET);
     assert(management_action("/api/accounts", "action=account-create", true) == MANAGEMENT_ACCOUNT_CREATE);

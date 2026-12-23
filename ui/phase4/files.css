@@ -10,7 +10,8 @@
   grid-template-columns: minmax(9rem, 11rem) minmax(0, 1fr);
   min-height: 22rem;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--surface-radius);
+  background: var(--panel);
 }
 #files .files-places {
   min-width: 0;
@@ -19,7 +20,7 @@
   gap: 8px;
   padding: 17px 13px;
   border-inline-end: 1px solid var(--line);
-  border-radius: 11px 0 0 11px;
+  border-radius: calc(var(--surface-radius) - 1px) 0 0 calc(var(--surface-radius) - 1px);
   background: var(--rail);
 }
 #files .files-places h2 {
@@ -45,7 +46,7 @@
   gap: 8px;
   min-height: 38px;
   padding: 6px 7px;
-  border-radius: 6px;
+  border-radius: var(--control-radius);
   font-size: .82rem;
   line-height: 1.25;
 }
@@ -106,6 +107,7 @@
   font-variant-numeric: tabular-nums;
 }
 #files-table tbody tr:hover { background: var(--rail); }
+#files-table tbody tr:last-child td { border-bottom-color: transparent; }
 #files-table tr[data-selected] { background: var(--accent-bg); }
 #files :is(tr, .files-place)[data-drop] {
   background: var(--accent-bg);

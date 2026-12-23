@@ -1,0 +1,67 @@
+{
+  "attachments": [
+    {
+      "path": "frontale-chiaro.png",
+      "sha256": "4ac2a4a0e3511856b57bd9dfd15eae55b715f762c8e8349151039b6466acc51a"
+    },
+    {
+      "path": "frontale-scuro.png",
+      "sha256": "184650a510fe0837c2ac6bd50b3afbdcc8a00fc0fa3d895b34c22a5e0aea489a"
+    },
+    {
+      "path": "results.json",
+      "sha256": "830a9d468997172a1a46b2b7643e89c2b165af078089c7afd2c8058f560badc7"
+    }
+  ],
+  "baseline_commit": "6604a989a8e33abe9bd89a86c65a9f4ea0610cae",
+  "limits": [
+    "I dischi di prova non attestano il cablaggio fisico del TS-419P+.",
+    "I log completi e i fixture del listener HTTPS e di SMB3 restano nel laboratorio."
+  ],
+  "preview_commit": "28119dc56ec43eef548623e0ba279becf6acb6d1",
+  "reproduce": [
+    "python3 -B ui/phase4/test-storage-bays.py",
+    "python3 -B ui/phase4/test-settings.py",
+    "python3 -B buildroot/full-system/storage-layout/test-first-storage-setup-qemu.py --help"
+  ],
+  "sources": [
+    {
+      "path": "storage/preview-final.log",
+      "sha256": "edc81a29f3a12fa364e293f77c227f8b7a21459d47f6398d5c3793f3f5de4cc8",
+      "visibility": "local"
+    },
+    {
+      "path": "storage/preview/resources.json",
+      "sha256": "c39cc765107477e9346c95e96f49ab1110ca319626e2fe2ab601fc2d8e4f3b31",
+      "visibility": "local"
+    },
+    {
+      "path": "storage/before/resources.json",
+      "sha256": "c39cc765107477e9346c95e96f49ab1110ca319626e2fe2ab601fc2d8e4f3b31",
+      "visibility": "local"
+    },
+    {
+      "path": "orca/annunci.txt",
+      "sha256": "16129638354b66736eeaf7c2baba2e9025746bd76ef919cb2e1033f77bf2ebae",
+      "visibility": "local"
+    },
+    {
+      "path": "qemu-web/result.log",
+      "sha256": "e0ce7dcb9481831644a454fbfdd6ffb4b0bb36b57eaa72dfe3a5c51e52d827c0",
+      "visibility": "local"
+    },
+    {
+      "path": "onboarding/first-volume-arm926-owner-02.log",
+      "sha256": "9a8ca8c2470a3839373e715e76c4cae476320007cedd32f0c1370e4b66e354c3",
+      "visibility": "local"
+    },
+    {
+      "path": "onboarding/native-samba-wire-result.log",
+      "sha256": "061eed235720d5a0854f90224a820e151aae43ba33f88ee3af55d4403d78b098",
+      "visibility": "local"
+    }
+  ],
+  "topic": "dashboard",
+  "transformation": "Estratto dei risultati funzionali e due schermate con dati sintetici.",
+  "version": "baie-v1"
+}

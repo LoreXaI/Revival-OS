@@ -1,3 +1,7 @@
+try {
+  if (localStorage.getItem("revival-theme") === "dark") document.documentElement.dataset.theme = "dark";
+} catch { /* Browser storage is optional. */ }
+
 const status = document.getElementById("amule-start-status");
 const placeholder = status.parentElement;
 let failed = false;

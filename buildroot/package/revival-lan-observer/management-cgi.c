@@ -23,6 +23,7 @@ static unsigned char management_action(const char *path, const char *query, bool
         {"/api/access", "action=permission", MANAGEMENT_ACCESS_PERMISSION},
         {"/api/access", "action=password", MANAGEMENT_ACCESS_PASSWORD},
         {"/api/access", "action=revoke", MANAGEMENT_ACCESS_REVOKE},
+        {"/api/access", "action=setup", MANAGEMENT_ACCESS_SETUP},
         {"/api/share-permissions", "", MANAGEMENT_SHARE_PERMISSIONS_GET},
         {"/api/share-permissions", "action=save", MANAGEMENT_SHARE_PERMISSIONS_SAVE},
         {"/api/logs", "", MANAGEMENT_LOGS},
