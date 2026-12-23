@@ -1,5 +1,21 @@
 # rTorrent e risoluzione dei magnet
 
+## Avvio automatico dopo la ricerca
+
+**Candidata 1.91 · RT-MAGNET-04 · 7879199.** **Aggiungi** autorizza il download del nuovo magnet nella destinazione scelta. Chiudere la pagina non interrompe la ricerca. Al ricevimento dei metadati il NAS riusa il controllo dei percorsi dei file torrent. Una destinazione libera permette l’avvio immediato. Se ci sono dati o sessioni sovrapposte resta la [scelta sulla destinazione](../flows/torrent-update.md). I magnet precedenti senza richiesta di avvio restano fermi. Per quelli già risolti basta **Avvia download** se la cartella è libera.
+
+La 1.90 chiedeva lo stato alla dashboard ogni cinque secondi a finestra aperta. In 4ea6c1b la finestra si chiudeva subito, ma anche per una destinazione libera occorreva riaprire il modulo. Ora il servizio gestito avvia un processo aggiuntivo con l’utente di rTorrent. Rimane in attesa su inotify e filtra le rinomine nella directory della sessione. Solo la pubblicazione di un manifesto statico con nome valido avvia il controllo. I salvataggi periodici dei file di ripresa possono svegliare il lettore, senza interrogazioni SCGI per quei file. Nessuna scansione a intervalli. Costo sul TS-419P+ da misurare.
+
+Il gestore conserva nella sessione la richiesta esplicita, la sottocartella e la modalità di completamento. Serializza l’ammissione con le altre importazioni. La composizione P4 conserva il controllo di accesso del volume, acquisisce un nuovo permesso per evento e lo ricontrolla prima di sostituire la ricerca e prima dell’avvio. Per il rientro usare il bundle firmato della base 5692ce4. La versione precedente può richiedere nuovamente **Continua**.
+
+### Prove e limiti
+
+Con il banco di riuso ARM eseguire `apps/rtorrent/web/test-rtorrent-reuse.py` con `--extended` e poi anche `--automatic`. Due trasferimenti da peer locale verificati byte per byte senza browser, anche in una sottocartella con genitore assente. File preesistente conservato. `python3 -B ui/phase4/test-settings.py` verifica il flusso Firefox con API simulate. Dal registro privato RT-MAGNET-04, in guest, eseguire `python3 -B run.py nuova-prova`. In ARM926 la prova 5 verifica l’avvio reale e una seconda ricerca trattenuta dalla protezione attivata prima della risposta del peer.
+
+Il primo guest con meno di 500 MiB liberi attivava la protezione nativa di rTorrent. Un veto durante la sostituzione ha lasciato la coda sintetica vuota. È stato aggiunto un controllo prima della rimozione. La sostituzione SCGI rimane composta da più chiamate. Un arresto o un cambio di permesso tra rimozione e caricamento può richiedere il reinserimento del magnet. L’ultima prova non simula un’interruzione in quel preciso intervallo. La prova in macchina virtuale usa una directory temporanea con limite di 2 GiB e arresta il client prima dello smontaggio. Nessun aggiornamento fisico in questa prova.
+
+[Esiti](evidence/rtorrent/magnet-v4/results.json) · [Manifesto](evidence/rtorrent/magnet-v4/manifest.json) · [Impronte](evidence/rtorrent/magnet-v4/SHA256SUMS.txt)
+
 ## Cartella del magnet inaccessibile
 
 **Candidata 1.91 · RT-MAGNET-03 · 5692ce4.** Sul TS-419P+ con P4 e 4ea6c1b la cartella del magnet fermo era vuota, di proprietà di rTorrent e con permessi `0640`. Mancava al proprietario il diritto di attraversarla per aprire il file `.meta`. La dashboard indicava avvio richiesto e verifica iniziale, con sessione chiusa e nessuna verifica attiva. Un file `.torrent` contiene già i metadati e salta questa fase.
@@ -8,7 +24,7 @@ Il gestore ereditava dal broker la maschera `0117` osservata sul NAS. Applicata 
 
 Entrambe le istruzioni sono già in 9679191 e in v1.90. La gestione dei gruppi SMB di dc10323 non le cambia. A parità di maschera il gestore estratto dalla 1.90 riproduce il problema. Rimane ignoto quali condizioni fossero diverse sulla stabile dell’utente. Il controllo di ammissione P4 e la correzione TCP di 9170e64 restano attivi. Configurazione DHT, porte UDP e binario rTorrent coincidono nelle immagini confrontate.
 
-Il gestore usa ora `0077` solo per creare la cartella privata `0700` e ripristina subito la maschera ereditata. Su richiesta esplicita, **Riprova ricerca** può aggiungere il solo bit di attraversamento del proprietario (`0640 → 0740`) per la cartella vuota attesa `Torrent-<hash>` del servizio. Richiede metadati in attesa, apertura fallita, sessione chiusa e inattiva, nessuna verifica in esecuzione o sospensione protetta. Rifiuta cartelle non vuote. Nessuna scansione periodica. Il download richiede ancora conferma.
+Il gestore usa ora `0077` solo per creare la cartella privata `0700` e ripristina subito la maschera ereditata. Su richiesta esplicita, **Riprova ricerca** può aggiungere il solo bit di attraversamento del proprietario (`0640 → 0740`) per la cartella vuota attesa `Torrent-<hash>` del servizio. Richiede metadati in attesa, apertura fallita, sessione chiusa e inattiva, nessuna verifica in esecuzione o sospensione protetta. Rifiuta cartelle non vuote. Nessuna scansione periodica. In 5692ce4 il download richiedeva ancora conferma.
 
 ### Riproduzione e limiti
 
@@ -28,7 +44,7 @@ La composizione offline sostituisce solo il gestore web su P4. Per il rientro us
 
 **RT-MAGNET-02 · candidata 1.91, 4ea6c1b.** Due letture della coda sul TS-419P+ hanno mostrato un magnet in attesa con avvio richiesto, sessione chiusa e nessun peer. rTorrent rispondeva, con 181 nodi DHT. Il numero di nodi non dice se un peer possiede i metadati di quello specifico magnet. La prova successiva RT-MAGNET-03 identifica il problema di accesso.
 
-Con rTorrent ARM e un peer locale, chiudere deliberatamente la sessione dei soli metadati riproduce lo stato osservato. Ripetere il solo avvio la lascia chiusa. **Riprova ricerca** riallinea lo stato con arresto e avvio della singola ricerca. La richiesta è esplicita e il gestore ricontrolla lo stato dei metadati. Restano esclusi i trasferimenti attivi, le verifiche e le sessioni protette. Quando i metadati arrivano, **Continua** mostra il piano dei dati. Vedi [procedura](../flows/torrent-update.md) e [prove della candidata](../domains/dashboard.md#dischi-e-volumi).
+Con rTorrent ARM e un peer locale, chiudere deliberatamente la sessione dei soli metadati riproduce lo stato osservato. Ripetere il solo avvio la lascia chiusa. **Riprova ricerca** riallinea lo stato con arresto e avvio della singola ricerca. La richiesta è esplicita e il gestore ricontrolla lo stato dei metadati. Restano esclusi i trasferimenti attivi, le verifiche e le sessioni protette. In 4ea6c1b, dopo l’arrivo dei metadati, **Continua** mostrava il piano dei dati. Vedi [procedura](../flows/torrent-update.md) e [prove della candidata](../domains/dashboard.md#dischi-e-volumi).
 
 Il test ARM usa il gestore della candidata. La composizione offline per P4 riapplica la modifica al gestore con il controllo di ammissione di e4630be. Dopo l’[aggiornamento del TS-419P+](../domains/dashboard.md#verifica-sul-ts-419p) la coda conteneva ancora una ricerca chiusa in attesa dei metadati. Il codice servito via HTTPS include **Riprova ricerca**. Il comando non è stato inviato. Sul NAS il successivo tentativo dell’utente ha restituito un avviso di verifica in corso.
 

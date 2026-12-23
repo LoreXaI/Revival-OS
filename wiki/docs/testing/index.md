@@ -1,6 +1,6 @@
 # Collaudi
 
-[rTorrent e risoluzione dei magnet](rtorrent.md) documenta i permessi della cartella del magnet, la ricerca chiusa, il blocco con peer connesso, la correzione nella candidata 1.91 e il confronto ARM926.
+[rTorrent e risoluzione dei magnet](rtorrent.md) documenta l’avvio automatico, i permessi della cartella del magnet, la ricerca chiusa, il blocco con peer connesso, la correzione nella candidata 1.91 e il confronto ARM926.
 
 [Origini dell'avvio e programmazione NOR](boot-nor.md) raccoglie la prima prova fisica, il replay delle interruzioni e la verifica dei margini del kernel per la 1.91.
 

@@ -1,0 +1,28 @@
+{
+  "id": "RT-MAGNET-04",
+  "version": "1.91 candidate",
+  "commit": "78791991da8c0b6e49b264ad10851ad7465b1928",
+  "base": "5692ce4 P4",
+  "main": "db12f65537e361a64909293c8ba5ec70c7ff579f",
+  "guest": "ARM926 VersatilePB loopback UDP tracker and TCP peer, synthetic single file, tmpfs, DHT disabled",
+  "archive_sha256": {
+    "autofinal.log": "6ab5af54a6693a5df5997710b568f30de5346012fcfb08f6fd305bca3145e2f7",
+    "extended.log": "3d9e05a520b7d163612309cdb820d033e7f638fba7dd3dc870a7ff53e595b101",
+    "ui2.log": "3399c288b884659bcde105550583f9f2c6694b9373e41093b9a04e4f4ead0663",
+    "guest/run.py": "c3ec0a117999f9dea0ff1730133ee151f6f12778ce5df452fd6197e56c3324cb",
+    "guest/init": "3b4bd8bc948be2014b3f2147dec85622660354c8aacaa46c0eff2757b447785e",
+    "guest/peer.c": "4d4fce32a3244a7f0bf0e5ff6dc5ede4a14fbd2c8d15f06292fa79ae854bcf2e",
+    "guest/trial5/sources.json": "354c8cdb6a2ea27a30f55560e58a185211f35a9c5c31f4cf0d560a63e64ad071",
+    "composition.json": "5138fbffec5786fdeacec46a9e4a8b2fe9558d9e40abf7b8ef12f32d5a88d7dd",
+    "build.sh": "a11e8af36f76a6403121286ca1198214dc449ac2cb6546c0b2c835df57e3061b",
+    "delta.patch": "9b080c602dc20407718debeccdb810db2498f67c51a9eaf0bf9f6d40b56d5a04",
+    "guest/trial1/console.log": "c4d8002e881150335af9d3469953ae4b2f81a1ffed03a4e60e7fe4ac4eea24e3",
+    "guest/trial2/console.log": "dd79c5b4e5ab35f850e1034ea4974d1235aea6c8a41ce76b0283a4b88f55a067",
+    "guest/trial3/console.log": "5e905aecd342af8190bcef2e79b10d3cb066ac6dd43c3b3a6f7ab88cd71fa3ee",
+    "guest/trial4/console.log": "82da7beae5f74d72bb718b811b452a85f10a38730b88d9a63bb6e3c2214029fb",
+    "guest/trial5/console.log": "4271f80523c4854a4aff4aa9c6e9a6a76c1f28fdcf1ef1bcf407b36175f5a4d7"
+  },
+  "transformation": "First queue row after response in ready and veto, sizes in bytes, PASS lines of qemu-arm tests and Firefox summary",
+  "results_sha256": "2367306a8003cc60089e245a4727f453c3358c916566e043cf73095c0de73a7a",
+  "reproduction": "See testing/rtorrent.md. Private P4 inputs required for guest/run.py."
+}

@@ -1,0 +1,45 @@
+{
+  "guest": {
+    "ready": {
+      "open": true,
+      "active": true,
+      "started": true,
+      "metadata_only": false,
+      "metadata_pending": false,
+      "size_bytes": 16384
+    },
+    "veto": {
+      "open": false,
+      "active": false,
+      "started": false,
+      "metadata_only": true,
+      "metadata_pending": false,
+      "size_bytes": 16384
+    }
+  },
+  "arm": {
+    "autofinal.log": [
+      "PASS automatic new/reuse/existing, changed file set and owner confirmation, separate path and legacy Full",
+      "PASS browser closed, new and custom downloads completed, existing data protected",
+      "PASS a resolved magnet uses the automatic plan and preserves Standard",
+      "PASS Standard and Full remain per session across restart and concurrent in-place completion"
+    ],
+    "extended.log": [
+      "PASS verify-only leaves absent files absent and preserves oversized and short payloads",
+      "PASS native restart stays stopped and normal Start creates zero-length files",
+      "PASS failed initial open, nonempty directory refused, owner traversal restored",
+      "PASS magnet metadata resolves within its isolated directory after restart",
+      "PASS total and partial overlap, in-place verification and unchanged data",
+      "PASS restart, confirmation, superseded session and session-only removal",
+      "PASS interrupted update keeps prior session protected across restart",
+      "PASS recheck detects an intervening edit and allows only an explicitly confirmed download",
+      "PASS locked operations reject contention and simultaneous uploads create one session",
+      "PASS inherited, standard and full completion on a controlled loopback peer",
+      "PASS standard rejects an altered piece received from the loopback seeder",
+      "PASS Standard and Full remain per session across restart and concurrent in-place completion",
+      "PASS magnet metadata-only through restart, reuse preview and explicit data confirmation"
+    ]
+  },
+  "firefox": "PASS one click for ready legacy magnet, review for existing files, no magnet timer",
+  "limitations": "No hardware test, no CPU or memory measurement. Initial guest too small, one veto during replacement lost the synthetic queue entry. Trial 5 places veto before metadata response."
+}
