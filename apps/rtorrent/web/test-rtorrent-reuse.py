@@ -248,6 +248,7 @@ def bridge_checks(args, root):
     payload = [("shared", b"u" * PIECE), ("unchanged", b"v" * PIECE)]
     if args.automatic:
         automatic_checks(args, root, call, rows, payload)
+        background_magnet_check(args, root, call, rows, payload)
         automatic_magnet_check(args, root, call, rows, payload)
         forced_update_checks(args, root, call, rows, payload, explicit_standard=True)
         return
@@ -480,6 +481,51 @@ def automatic_checks(args, root, call, rows, payload):
         assert all(not rows()[owner]["protected_by"] for owner in (original_id, second_id))
         assert sha_tree(update_target) == before
     print("PASS automatic new/reuse/existing, changed file set and owner confirmation, separate path and legacy Full")
+
+
+def background_magnet_check(args, root, call, rows, payload):
+    seed_root = root / "background-seed"
+    command = arm_command(args) + [str(root / "revival-torrents"), "watch-magnets", str(root / "session")]
+    with daemon(args, seed_root, config=CONFIG) as seed, daemon(args, root, config=CONFIG) as rpc:
+        watcher = subprocess.Popen(command, umask=0o077)
+        try:
+            for name in ("Fresh", "Existing", "Custom"):
+                write_fixture(seed_root / "downloads" / name, payload)
+                digest, manifest = metainfo(name, payload)
+                seed("load.raw_start", "", xmlrpc.client.Binary(manifest))
+                wait_for("seed ready", lambda: seed("d.is_active", digest))
+                uri = f"magnet:?xt=urn:btih:{digest}&tr=http%3A%2F%2F127.0.0.1%3A1%2Fannounce"
+                request = {"magnet": uri, "mode": "auto", "start": True, "completion": "standard"}
+                target = root / "downloads" / name
+                if name == "Custom":
+                    request.update(directory="Film/Caffè", completion="full")
+                    target = root / "downloads" / request["directory"]
+                if name == "Existing":
+                    target.mkdir()
+                    (target / payload[0][0]).write_bytes(b"keep")
+                assert call("prepare-magnet", request)["hash"] == digest
+                wait_for("lookup active", lambda: rpc("d.is_active", digest))
+                peer = f"127.0.0.1:{seed('network.listen.port', '')}"
+                rpc("add_peer", digest, peer)
+                wait_for("resolved without browser", lambda: not rpc("d.is_meta", digest))
+                if name == "Existing":
+                    wait_for("intent consumed", lambda: not rpc("d.custom", digest, "revival_auto"))
+                    assert rpc("d.revival_metadata_only", digest) and not rpc("d.state", digest)
+                    review = call("apply-magnet", {"hash": digest, "start": True})
+                    assert review["review"] and not review["accepted"] and review["completion"] == "standard"
+                    assert (target / payload[0][0]).read_bytes() == b"keep"
+                else:
+                    wait_for("automatic start without browser", lambda: rpc("d.is_active", digest))
+                    assert rows()[digest]["completion_policy"] == request["completion"]
+                    rpc("add_peer", digest, peer)
+                    wait_for("payload completed", lambda: rpc("d.complete", digest))
+                    assert all((target / path).read_bytes() == contents for path, contents in payload)
+                assert watcher.poll() is None
+                assert call("remove", {"hash": digest})["accepted"]
+        finally:
+            watcher.terminate()
+            watcher.wait(timeout=5)
+    print("PASS browser closed, new and custom downloads completed, existing data protected")
 
 
 def automatic_magnet_check(args, root, call, rows, payload):

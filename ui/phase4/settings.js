@@ -2998,7 +2998,6 @@ async function configurationRequest(domain, action, body) {
   let inspectedTorrent;
   let magnetLookup;
   // Keep only the selected destination and verification option for this view.
-  const magnetOptions = new Map();
 
   find("web-port").textContent = location.port || "443";
   try {
@@ -3092,7 +3091,7 @@ async function configurationRequest(domain, action, body) {
     if (hash(torrent.superseded_by)) return "Sostituita";
     if (hash(torrent.protected_by)) return "Sospesa per aggiornamento";
     if (torrent.metadata_only) {
-      if (!torrent.metadata_pending) return "Metadati pronti · Continua";
+      if (!torrent.metadata_pending) return "Metadati pronti";
       if (torrent.checking) return "Verifica magnet";
       if (torrent.active) return torrent.peers_connected ? "Ricezione metadati" : "Ricerca peer";
       return torrent.open ? "In attesa di avvio" : "Ricerca ferma";
@@ -3154,7 +3153,7 @@ async function configurationRequest(domain, action, body) {
         const pending = torrent.metadata_pending;
         control.disabled = active || !available || !automaticImport() || protectedSession(torrent) ||
           torrent.checking || (pending && (torrent.active || torrent.open !== false));
-        writeText(control.lastChild, pending ? "Riprova ricerca" : "Continua");
+        writeText(control.lastChild, pending ? "Riprova ricerca" : "Avvia download");
         continue;
       }
       control.disabled = active || !available || !torrent ||
@@ -3708,8 +3707,6 @@ async function configurationRequest(domain, action, body) {
       offset = page;
       nextOffset = Number.isSafeInteger(data.next_offset) && data.next_offset > offset ? data.next_offset : null;
       updateSummary(data);
-      for (const torrent of data.torrents)
-        if (!torrent.metadata_only) magnetOptions.delete(torrent.hash.toUpperCase());
       renderQueue(data.torrents);
       if (!available && state.dataset.state === "error") message("");
       available = true;
@@ -3766,7 +3763,6 @@ async function configurationRequest(domain, action, body) {
           remove: "Sessione rimossa. I file restano sul volume.",
         }[action];
         if (await refresh() && feedback) {
-          if (action === "remove") magnetOptions.delete(body.hash.toUpperCase());
           if (action === "remove" && entries.some(entry => entry.torrent.hash === body.hash))
             throw new Error("Il torrent è ancora presente nella coda.");
           message(feedback);
@@ -3825,6 +3821,10 @@ async function configurationRequest(domain, action, body) {
     const customDirectory = automaticImport() || (fromFile && summary.reuse_supported === true);
     const chooseCompletion = automaticImport() || summary.completion_policy_supported === true;
     const plan = inspectedTorrent?.plan;
+    const reviewMagnet = !fromFile && !!plan && plan !== "new";
+    addPanel.querySelector(".torrent-source").hidden = reviewMagnet;
+    magnetForm.hidden = fromFile || reviewMagnet;
+    writeText(find("add-heading"), reviewMagnet ? "File già presenti" : "Aggiungi torrent");
     const separate = addSeparate.checked;
     const ambiguous = plan === "ambiguous";
     const choosePrevious = ambiguous && inspectedTorrent.can_update !== false;
@@ -4016,27 +4016,31 @@ async function configurationRequest(domain, action, body) {
     showImportPlan(plan);
   }
 
-  function queueMagnet(infoHash, options) {
-    magnetOptions.set(infoHash, {directory:options.directory, completion:options.completion});
+  function queueMagnet(infoHash) {
     magnetLookup = null;
-    run(() => finishAdd(infoHash, "Magnet in coda. Quando i metadati sono pronti, scegli Continua."), addFailure, true);
+    run(() => finishAdd(infoHash, "Magnet in coda. Il download partirà appena saranno disponibili i metadati."), addFailure, true);
   }
 
-  function continueMagnet(torrent) {
+  function startMagnet(torrent) {
     const hash = torrent.hash.toUpperCase();
-    const saved = magnetOptions.get(hash);
-    showAdd(true);
-    find("source-magnet").checked = true;
-    setAddSource();
-    addDirectory.value = saved?.directory ?? "";
-    addCompletion.checked = saved?.completion === "full";
-    addAdvanced.open = Boolean(addDirectory.value || addCompletion.checked);
-    const magnet = "magnet:?xt=urn:btih:" + hash;
-    magnetForm.elements.magnet.value = magnet;
-    inspectMagnet({magnet, hash}, importOptions(), false);
+    const source = {hash, magnet: "magnet:?xt=urn:btih:" + hash};
+    run(async () => {
+      const result = await importRequest("apply-magnet", source, {start: true});
+      if (!result.review) return completeImport(result, source, {});
+      const options = {mode: "auto", verify_only: false, completion: result.completion || "standard",
+        ...(result.requested_directory ? {directory: result.requested_directory} : {})};
+      showAdd(true);
+      find("source-magnet").checked = true;
+      setAddSource();
+      addDirectory.value = options.directory || "";
+      addCompletion.checked = options.completion === "full";
+      magnetForm.elements.magnet.value = source.magnet;
+      await receiveImportPlan(result, source, options, false);
+      addSubmit.focus();
+    });
   }
 
-  function inspectMagnet(source, options, startNew = true) {
+  function inspectMagnet(source, options) {
     const controller = new AbortController();
     magnetLookup = {controller};
     addMessage("Controllo del magnet…");
@@ -4048,7 +4052,8 @@ async function configurationRequest(domain, action, body) {
       try {
         if (!source.hash) {
           const prepared = await window.revivalDashboard.request(base + "?action=prepare-magnet",
-            {magnet: source.magnet, mode: "auto"}, signal());
+            {magnet: source.magnet, mode: "auto", start: true, completion: options.completion,
+              ...(options.directory ? {directory: options.directory} : {})}, signal());
           if (cancelled()) return;
           if (!hash(prepared.hash)) throw new Error("rTorrent non ha confermato il magnet.");
           if (prepared.existing === true) {
@@ -4057,7 +4062,7 @@ async function configurationRequest(domain, action, body) {
             return;
           }
           source.hash = prepared.hash.toUpperCase();
-          if (prepared.metadata_pending === true) return queueMagnet(source.hash, options);
+          if (prepared.metadata_pending === true) return queueMagnet(source.hash);
         }
         const result = await importRequest("inspect-magnet", source, options, signal());
         if (cancelled()) return;
@@ -4068,11 +4073,11 @@ async function configurationRequest(domain, action, body) {
           return;
         }
         if (result.metadata_pending === true) {
-          return queueMagnet(source.hash, options);
+          return queueMagnet(source.hash);
         }
         if (result.metadata_pending !== false) throw new Error("Stato dei metadati non disponibile.");
         magnetLookup = null;
-        run(() => receiveImportPlan(result, source, options, startNew), addFailure, true);
+        run(() => receiveImportPlan(result, source, options), addFailure, true);
       } catch (error) {
         if (!cancelled()) addFailure(error);
       }
@@ -4295,7 +4300,7 @@ async function configurationRequest(domain, action, body) {
       removeDialog.showModal();
     } else if (action === "resume" && torrent.metadata_only) {
       if (torrent.metadata_pending) post("resume", {hash:torrent.hash, retry_metadata:true});
-      else continueMagnet(torrent);
+      else startMagnet(torrent);
     } else if (action === "resume" && torrent.verify_only && torrent.verification_ready) {
       post("resume", {hash: torrent.hash, confirm_download: true});
     } else {
@@ -4343,7 +4348,6 @@ async function configurationRequest(domain, action, body) {
   });
   document.addEventListener("revival-view", event => {
     const active = event.detail.administrator === true && event.detail.view === "torrents";
-    if (!event.detail.administrator) magnetOptions.clear();
     if (activeView === active) return;
     activeView = active;
     if (activeView) {

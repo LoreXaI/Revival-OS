@@ -30,6 +30,7 @@
 #include <string>
 #include <string_view>
 #include <sys/file.h>
+#include <sys/inotify.h>
 #include <sys/socket.h>
 #include <sys/prctl.h>
 #include <sys/stat.h>
@@ -762,10 +763,10 @@ struct Descriptor {
 struct ImportLock {
     Descriptor file{open((std::string(SOCKET_PATH) + ".import.lock").c_str(),
                          O_WRONLY | O_CLOEXEC | O_NOFOLLOW | O_CREAT, 0600)};
-    ImportLock() {
+    ImportLock(bool wait = false) {
         struct stat st{};
         if (file.fd < 0 || fstat(file.fd, &st) || !S_ISREG(st.st_mode) ||
-            st.st_uid != PEER_UID || (st.st_mode & 077) || flock(file.fd, LOCK_EX | LOCK_NB))
+            st.st_uid != PEER_UID || (st.st_mode & 077) || flock(file.fd, wait ? LOCK_EX : LOCK_EX | LOCK_NB))
             throw Busy{};
     }
 };
@@ -1304,6 +1305,26 @@ void removeProbeFiles(const std::string& folder, const std::string& hash) {
         unlinkat(parent.fd, leaf.c_str(), AT_REMOVEDIR);
 }
 
+// rTorrent creates the final root, but expects its parents to exist.
+// Only create explicitly requested components after the collision checks.
+void ensureMagnetParents(const std::string& base, std::string_view relative) {
+    constexpr int flags = O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC | O_RDONLY;
+    Descriptor parent{open((JAIL_ROOT + base).c_str(), flags)};
+    if (parent.fd < 0 || !safeRelativePath(relative)) throw Destination{};
+    for (auto end = relative.find('/'); end != relative.npos; end = relative.find('/')) {
+        const auto part = std::string(relative.substr(0, end));
+        const auto mask = umask(0077);
+        const int result = mkdirat(parent.fd, part.c_str(), 0700);
+        const int error = errno;
+        umask(mask);
+        if (result && error != EEXIST) throw Destination{};
+        Descriptor next{openat(parent.fd, part.c_str(), flags)};
+        if (next.fd < 0) throw Destination{};
+        std::swap(parent.fd, next.fd);
+        relative.remove_prefix(end + 1);
+    }
+}
+
 Json admitTorrent(Rpc& rpc, const TorrentMetadata& metadata, std::string input,
                   const ImportOptions& options, bool inspect, const std::string& probeFolder = {}) {
     if (options.explicitMode && !reuseCapability(rpc)) throw Rejected{};
@@ -1362,6 +1383,9 @@ Json admitTorrent(Rpc& rpc, const TorrentMetadata& metadata, std::string input,
     if (!probeFolder.empty()) {
         if (!property(rpc, hash, "d.revival_metadata_only") || property(rpc, hash, "d.is_meta"))
             throw Rejected{};
+        if (revival_acquisition_blocked()) throw Busy{};
+        if (options.automatic() && !options.separate && !options.directory.empty() && !options.verifyOnly)
+            ensureMagnetParents(defaultDirectory(rpc), options.directory);
         rpc.call("d.erase", target(rpc, hash).get());
         removeProbeFiles(probeFolder, hash);
     } else if (daemonHasTorrent(hash)) {
@@ -1507,7 +1531,7 @@ void retryMetadata(Rpc& rpc, const std::string& hash) {
     rpc.call("d.start", target(rpc, hash).get());
 }
 
-Json importMagnet(std::string magnet, std::string_view completion, bool probe, bool automatic) {
+Json importMagnet(std::string magnet, std::string_view completion, bool probe, bool automatic, const std::string& start = {}) {
     ImportLock lock;
     const auto identity = normalizeMagnet(magnet);
     Rpc rpc;
@@ -1538,6 +1562,9 @@ Json importMagnet(std::string magnet, std::string_view completion, bool probe, b
     if (probe) rpc.string(args.get(), "d.custom.set=revival_metadata_only,1");
     else if (completion != "inherit")
         rpc.string(args.get(), "d.custom.set=revival_completion," + std::string(completion));
+    // The native magnet factory preserves these commands across the metadata
+    // transition. Only an explicit Add request can opt into automatic admission.
+    if (!start.empty()) rpc.string(args.get(), "d.custom.set=revival_auto," + start);
     try {
         rpc.call("load.start_verbose", args.get());
         waitLoaded(identity.hash);
@@ -1570,11 +1597,28 @@ torrent::Object probeMetainfo(Rpc& rpc, const std::string& hash) {
     return manifest;
 }
 
-Json magnetAdmission(const std::string& hash, const ImportOptions& options, bool inspect) {
-    ImportLock lock;
+Json magnetAdmission(const std::string& hash, ImportOptions options, bool inspect, bool onArrival = false, bool useSaved = false) {
+    ImportLock lock(onArrival);
     Rpc rpc(importReceiveSeconds);
     if (!completionCapability(rpc)) throw Rejected{};
-    waitLoaded(hash);
+    if (!onArrival) waitLoaded(hash);
+    if (onArrival || useSaved) {
+        if (onArrival && (!property(rpc, hash, "d.revival_metadata_only") || property(rpc, hash, "d.is_meta")))
+            return {};
+        auto intent = custom(rpc, hash, "revival_auto");
+        if (onArrival && intent.empty()) return {};
+        if (!custom(rpc, hash, "revival_hold").empty()) throw VerificationPending{};
+        if (intent.empty()) intent = custom(rpc, hash, "revival_requested");
+        // Legacy metadata sessions had no saved options.
+        if (intent.empty()) intent = "S";
+        if (intent[0] != 'S' && intent[0] != 'F') throw Invalid{};
+        options.mode = "auto";
+        options.explicitMode = true;
+        options.completion = intent[0] == 'F' ? "full" : "standard";
+        options.directory = percentDecode(std::string_view(intent).substr(1));
+        if (!options.directory.empty() && !safeRelativePath(options.directory)) throw Destination{};
+        if (onArrival) setCustom(rpc, hash, "revival_requested", intent);
+    }
     if (!property(rpc, hash, "d.revival_metadata_only")) {
         if (options.automatic()) return existingImport(hash);
         throw Duplicate{hash};
@@ -1589,6 +1633,10 @@ Json magnetAdmission(const std::string& hash, const ImportOptions& options, bool
         folder.compare(folder.size() - suffix.size(), suffix.size(), suffix) ||
         property(rpc, hash, "d.state") || property(rpc, hash, "d.is_active") || property(rpc, hash, "d.is_open"))
         throw Rejected{};
+    if (onArrival) {
+        if (folder != defaultDirectory(rpc) + suffix) throw Destination{};
+        setCustom(rpc, hash, "revival_auto", "");
+    }
     TorrentMetadata metadata;
     std::string input;
     {
@@ -1604,8 +1652,41 @@ Json magnetAdmission(const std::string& hash, const ImportOptions& options, bool
         if (metadata.identity.hash != hash) throw Rejected{};
     }
     auto result = admitTorrent(rpc, metadata, std::move(input), options, inspect, folder);
+    if (useSaved && json_is_true(json_object_get(result.get(), "review"))) {
+        json_object_set_new(result.get(), "requested_directory", json_string(options.directory.c_str()));
+        json_object_set_new(result.get(), "completion", json_string(options.completion.c_str()));
+    }
     if (inspect) json_object_set_new(result.get(), "metadata_pending", json_false());
     return result;
+}
+
+// The daemon atomically publishes HASH.torrent when metadata resolves.
+// Resume saves only replace the sidecars. No timer or directory walk.
+int watchMagnets(const char* session) {
+    Descriptor events{inotify_init1(IN_CLOEXEC)};
+    if (events.fd < 0 || inotify_add_watch(events.fd, session, IN_MOVED_TO | IN_ONLYDIR | IN_DONT_FOLLOW) < 0)
+        return 3;
+    alignas(inotify_event) char buffer[4096];
+    for (;;) {
+        const auto size = read(events.fd, buffer, sizeof(buffer));
+        if (size < 0 && errno == EINTR) continue;
+        if (size <= 0) return 3;
+        for (auto pos = buffer; pos < buffer + size;) {
+            const auto* event = reinterpret_cast<const inotify_event*>(pos);
+            pos += sizeof(*event) + event->len;
+            if (event->mask & IN_IGNORED) return 3;
+            if (!(event->mask & IN_MOVED_TO) || !event->len) continue;
+            const std::string_view name(event->name);
+            if (name.size() != 48 || name.substr(40) != ".torrent" || !hashValid(name.substr(0, 40))) continue;
+            try {
+                if (!revival_acquisition_blocked())
+                    magnetAdmission(upperHex(name.substr(0, 40)), {}, false, true);
+            } catch (...) {
+                // Leave unresolved admissions to the normal manual action.
+                fputs("rTorrent: automatic admission unavailable. Check the queue.\n", stderr);
+            }
+        }
+    }
 }
 
 void resumeImport(Rpc& rpc, const std::string& hash, bool confirmDownload) {
@@ -1806,6 +1887,25 @@ Json command(std::string_view action, int offset, const char* importOptions) {
         auto* completion = json_object_get(body.get(), "completion");
         auto* mode = json_object_get(body.get(), "mode");
         const bool automatic = probe && mode && field(mode) == "auto";
+        if (automatic && json_is_true(json_object_get(body.get(), "start"))) {
+            auto* directory = json_object_get(body.get(), "directory");
+            if (fields != 4u + (directory ? 1u : 0u)) throw Invalid{};
+            const auto policy = field(completion);
+            if (policy != "standard" && policy != "full") throw Invalid{};
+            std::string intent = policy == "full" ? "F" : "S";
+            if (directory) {
+                const auto path = field(directory);
+                if (!safeRelativePath(path)) throw Destination{};
+                // Keep user text out of rTorrent's command syntax.
+                constexpr char digits[] = "0123456789ABCDEF";
+                for (unsigned char c : path) {
+                    intent += '%';
+                    intent += digits[c >> 4];
+                    intent += digits[c & 15];
+                }
+            }
+            return importMagnet(field(json_object_get(body.get(), "magnet")), policy, true, true, intent);
+        }
         if ((mode && !automatic) || fields != 1 + (automatic ? 1u : 0u) + (!probe && completion ? 1u : 0u))
             throw Invalid{};
         return importMagnet(field(json_object_get(body.get(), "magnet")),
@@ -1815,6 +1915,8 @@ Json command(std::string_view action, int offset, const char* importOptions) {
     const auto rawHash = field(json_object_get(body.get(), "hash"));
     if (!hashValid(rawHash)) throw Invalid{};
     const auto hash = upperHex(rawHash);
+    if (action == "apply-magnet" && fields == 2 && json_is_true(json_object_get(body.get(), "start")))
+        return magnetAdmission(hash, {}, false, false, true);
     if (action == "inspect-magnet" || action == "apply-magnet")
         return magnetAdmission(hash, parseOptions(body.get(), true), action == "inspect-magnet");
     rpc.string(args.get(), hash);
@@ -1895,6 +1997,7 @@ int main(int argc, char** argv) {
     if (prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0))
         return error(3, "rtorrent_unavailable", "Impossibile limitare i privilegi di rTorrent.");
     const std::string_view action = argc >= 2 ? argv[1] : "";
+    if (action == "watch-magnets" && argc == 3) return watchMagnets(argv[2]);
     if (action != "list" && action != "add" && action != "add-file" && action != "inspect-file" &&
         action != "prepare-magnet" && action != "inspect-magnet" && action != "apply-magnet" && action != "pause" &&
         action != "resume" && action != "remove" && action != "recheck" &&

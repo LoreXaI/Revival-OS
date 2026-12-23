@@ -654,7 +654,7 @@ class Fixture(BaseHTTPRequestHandler):
                         conflicts.append({"hash": item["hash"], "name": item["name"], "shared_files": 2})
         confirmation = "A" * 40 if self.torrent_review_changed else infohash
         layout = {"payload_bytes": 1536, "padding_bytes": 512} if name == "Versione aggiornata" else {}
-        review = action == "add-file" and plan != "new" and "confirmation" not in options
+        review = action in {"add-file", "apply-magnet"} and plan != "new" and "confirmation" not in options
         if action.startswith("inspect-") or review:
             assert "confirmation" not in options
             reply = {"hash": infohash, "name": name, "plan": plan, "metadata_pending": False,
@@ -696,6 +696,8 @@ class Fixture(BaseHTTPRequestHandler):
             return self.add_torrent("6" * 40, "Magnet rapido", completion_policy="standard",
                                     metadata_pending=True, started=True, size_bytes=0, done_bytes=0)
         if action in {"prepare-magnet", "inspect-magnet", "apply-magnet"}:
+            if action == "apply-magnet" and body.get("start"):
+                body = {"hash": body["hash"], "mode":"auto", "completion":"standard", "verify_only":False}
             assert body["mode"] == "auto"
             if action == "prepare-magnet":
                 staged_hash = body["magnet"].removeprefix("magnet:?xt=urn:btih:")
@@ -1778,7 +1780,7 @@ def exercise_torrents(run, screenshot, press, screenshots):
     wait_text("#torrents-state", "Magnet in coda")
     resume = '[data-torrent-command="resume"]'
     assert not value("#torrents-add-panel","open") and not run("return magnetTimers.size")
-    assert Fixture.torrent_actions[-1] == ("prepare-magnet", {"magnet": staged_link, "mode":"auto"})
+    assert Fixture.torrent_actions[-1] == ("prepare-magnet", {"magnet": staged_link, "mode":"auto", "start":True, "completion":"standard"})
     wait_text("#torrents-queue tr[data-selected=true]", "Ricerca ferma")
     wait_text(resume, "Riprova ricerca")
     click(resume)
@@ -1791,25 +1793,24 @@ def exercise_torrents(run, screenshot, press, screenshots):
     click("#torrents-add-completion")
     click("#torrents-add-submit")
     wait_text("#torrents-state", "Magnet in coda")
-    magnet_options = {"hash": stage_hash, "mode": "auto", "verify_only": False, "completion": "full", "directory": "Clip/Caffè"}
+    assert Fixture.torrent_actions[-1] == ("prepare-magnet", {"magnet": staged_link, "mode":"auto", "start":True,
+                                                           "completion":"full", "directory":"Clip/Caffè"})
+    magnet_options = {"hash":stage_hash, "start":True}
     assert sum(item["hash"] == stage_hash for item in Fixture.torrents) == 1
     staged = next(item for item in Fixture.torrents if item["hash"] == stage_hash)
     staged.update(metadata_pending=False, active=False, open=False, started=False)
     run("tickTorrents()")
-    wait_text(resume,"Continua")
+    wait_text(resume,"Avvia download")
     click(resume)
-    wait_text("#torrents-add-preview", "Magnet da archivio")
-    assert not any(action == "apply-magnet" for action, *_ in Fixture.torrent_actions)
-    click("#torrents-add-submit")
     wait_text("#torrents-selection", "Magnet da archivio")
-    assert Fixture.torrent_actions[-2:] == [("inspect-magnet", magnet_options), ("apply-magnet", magnet_options)]
+    assert Fixture.torrent_actions[-1] == ("apply-magnet", magnet_options)
     assert not value("#torrents-add-panel", "open") and not run("return magnetTimers.size")
 
     open_magnet(Fixture.torrent_hash)
     before = len(Fixture.torrent_actions)
     click("#torrents-add-submit")
     wait_text("#torrents-state", "Album sintetico è già nella coda")
-    assert Fixture.torrent_actions[before:] == [("prepare-magnet", {"magnet": "magnet:?xt=urn:btih:" + Fixture.torrent_hash, "mode": "auto"})]
+    assert Fixture.torrent_actions[before:] == [("prepare-magnet", {"magnet": "magnet:?xt=urn:btih:" + Fixture.torrent_hash, "mode": "auto", "start": True, "completion": "standard"})]
 
     shared_hash = Fixture.shared_magnet_hash
     open_magnet(shared_hash)
@@ -1819,13 +1820,14 @@ def exercise_torrents(run, screenshot, press, screenshots):
     shared["metadata_pending"] = False
     before = len(Fixture.torrent_actions)
     run("tickTorrents()")
-    wait_text(resume,"Continua")
+    wait_text(resume,"Avvia download")
     click(resume)
     wait_text("#torrents-add-preview", "Magnet con file esistenti")
     assert value("#torrents-add-panel", "open") and not value("#torrents-add-check-row", "hidden")
     assert shared["metadata_only"]
-    assert Fixture.torrent_actions[before:] == [("inspect-magnet", {
-        "hash": shared_hash, "mode": "auto", "verify_only": False, "completion": "standard"})]
+    assert value("#torrents-magnet-form", "hidden")
+    assert Fixture.torrent_actions[before:] == [("apply-magnet", {
+        "hash": shared_hash, "start": True})]
     run("location.hash = 'apps'")
     eventually(lambda: not value("#torrents-add-panel", "open"))
     assert shared["metadata_only"] and not run("return magnetTimers.size")

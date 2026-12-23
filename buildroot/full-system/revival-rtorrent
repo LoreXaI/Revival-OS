@@ -416,6 +416,10 @@ cleanup() {
     status=$?
     released=yes
     trap - EXIT
+    if [ -n "${magnet_watcher:-}" ]; then
+        kill "$magnet_watcher" 2>/dev/null || :
+        wait "$magnet_watcher" 2>/dev/null || :
+    fi
     for mounted in $mounts; do
         if ! umount "$mounted"; then
             printf 'Revival rTorrent: could not release %s\n' "$mounted" >&2
@@ -569,6 +573,10 @@ stop_client() {
     fi
     exit
 }
+if [ -n "$scgi" ]; then
+    /usr/sbin/revival-torrents watch-magnets "$jail$runtime/session" 9>&- </dev/null &
+    magnet_watcher=$!
+fi
 trap stop_client HUP INT TERM
 "$@" 9>&- &
 child=$!
