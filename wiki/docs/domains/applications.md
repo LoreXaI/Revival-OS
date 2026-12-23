@@ -6,6 +6,8 @@ La RC25 include rTorrent nell’immagine di sistema. aMule 3.2.7 e Revival Media
 
 L’istanza gestita conserva coda e avanzamento sulla partizione di stato. Scrive i dati direttamente nella destinazione del torrent sul volume verificato, dove rimangono i file completati. **Aggiungi torrent** gestisce file `.torrent` e link magnet. Per un magnet, rTorrent risolve prima i metadati e poi applica i controlli sui percorsi usati per i file `.torrent`. La destinazione indicata dalla dashboard incorpora la cartella approvata e l’eventuale sottocartella scelta. [Impostazioni rTorrent](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/config/domains/rtorrent.json) · [Gestore rTorrent](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/revival-rtorrent) · [Controllore della Download Station](https://github.com/LoreXaI/Revival-OS/blob/main/apps/rtorrent/web/revival-torrents.cpp)
 
+Nella candidata 1.91 il lettore dei magnet elabora subito la negoziazione dei metadati già ricevuta dopo un bitfield completo. Un tracker raggiungibile e un peer connesso da soli non garantiscono la disponibilità dei metadati. [Prova di risoluzione del nome in QEMU](../testing/rtorrent.md).
+
 | Caso | Comportamento |
 | --- | --- |
 | Torrent già in coda | L’interfaccia individua la sessione esistente e ne preserva lo stato. |

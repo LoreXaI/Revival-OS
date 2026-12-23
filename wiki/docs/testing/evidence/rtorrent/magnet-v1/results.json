@@ -1,0 +1,304 @@
+{
+  "guest": [
+    "TEST stock",
+    "WIRE tracker=1 handshake=1 bitfield_first=1 coalesced_bytes=56",
+    "STALL name=8ACB69CFC831FAB9D061A235B29F9A41C04494A0.meta request=0 socket_open=1 wait_min_ms=3000",
+    "REQUEST piece=0 remote_id=3 local_id=2 keepalive_injected=1",
+    "PASS stock name=Case is_meta=0 active=0 metadata_only=1",
+    "TEST fixed",
+    "WIRE tracker=1 handshake=1 bitfield_first=1 coalesced_bytes=56",
+    "REQUEST piece=0 remote_id=3 local_id=2 keepalive_injected=0",
+    "PASS fixed name=Case is_meta=0 active=0 metadata_only=1"
+  ],
+  "qemu_user": {
+    "before": [
+      {
+        "case": "compact",
+        "keepalive_injected": true,
+        "metadata_request": true,
+        "result": "name-resolved-paused"
+      },
+      {
+        "case": "short63",
+        "keepalive_injected": true,
+        "metadata_request": true,
+        "result": "name-resolved-paused"
+      },
+      {
+        "case": "full64",
+        "keepalive_injected": false,
+        "metadata_request": true,
+        "result": "name-resolved-paused"
+      },
+      {
+        "case": "split",
+        "keepalive_injected": false,
+        "metadata_request": true,
+        "result": "name-resolved-paused"
+      },
+      {
+        "case": "reverse",
+        "keepalive_injected": false,
+        "metadata_request": true,
+        "result": "name-resolved-paused"
+      },
+      {
+        "case": "silent",
+        "keepalive_injected": false,
+        "metadata_request": true,
+        "result": "pending"
+      },
+      {
+        "case": "torrent",
+        "keepalive_injected": false,
+        "metadata_request": false,
+        "result": "payload-ok"
+      }
+    ],
+    "after": [
+      {
+        "case": "compact",
+        "keepalive_injected": false,
+        "metadata_request": true,
+        "result": "name-resolved-paused"
+      },
+      {
+        "case": "short63",
+        "keepalive_injected": false,
+        "metadata_request": true,
+        "result": "name-resolved-paused"
+      },
+      {
+        "case": "full64",
+        "keepalive_injected": false,
+        "metadata_request": true,
+        "result": "name-resolved-paused"
+      },
+      {
+        "case": "split",
+        "keepalive_injected": false,
+        "metadata_request": true,
+        "result": "name-resolved-paused"
+      },
+      {
+        "case": "reverse",
+        "keepalive_injected": false,
+        "metadata_request": true,
+        "result": "name-resolved-paused"
+      },
+      {
+        "case": "silent",
+        "keepalive_injected": false,
+        "metadata_request": true,
+        "result": "pending"
+      },
+      {
+        "case": "torrent",
+        "keepalive_injected": false,
+        "metadata_request": false,
+        "result": "payload-ok"
+      }
+    ],
+    "rollback": [
+      {
+        "case": "compact",
+        "keepalive_injected": true,
+        "metadata_request": true,
+        "result": "name-resolved-paused"
+      },
+      {
+        "case": "short63",
+        "keepalive_injected": true,
+        "metadata_request": true,
+        "result": "name-resolved-paused"
+      },
+      {
+        "case": "full64",
+        "keepalive_injected": false,
+        "metadata_request": true,
+        "result": "name-resolved-paused"
+      },
+      {
+        "case": "split",
+        "keepalive_injected": false,
+        "metadata_request": true,
+        "result": "name-resolved-paused"
+      },
+      {
+        "case": "reverse",
+        "keepalive_injected": false,
+        "metadata_request": true,
+        "result": "name-resolved-paused"
+      },
+      {
+        "case": "silent",
+        "keepalive_injected": false,
+        "metadata_request": true,
+        "result": "pending"
+      },
+      {
+        "case": "torrent",
+        "keepalive_injected": false,
+        "metadata_request": false,
+        "result": "payload-ok"
+      }
+    ],
+    "memory": [
+      {
+        "metadata_bytes": 112281,
+        "file_count": 2049,
+        "guest_allocated_bytes_after_each_erase": [
+          13290848,
+          13294632,
+          13297232
+        ]
+      }
+    ],
+    "padding": [
+      {
+        "case": "PaddingWire",
+        "initial_pieces": 1,
+        "legacy_uploaded_bytes": 221105,
+        "logical_bytes": 221105,
+        "request_ranges": [
+          [
+            0,
+            0,
+            16384
+          ],
+          [
+            0,
+            32768,
+            16384
+          ],
+          [
+            0,
+            49152,
+            16384
+          ],
+          [
+            2,
+            0,
+            16384
+          ],
+          [
+            3,
+            0,
+            16384
+          ]
+        ],
+        "wire_padding_bytes": 9616,
+        "wire_payload_bytes": 81920
+      },
+      {
+        "case": "OrdinaryWire",
+        "initial_pieces": 0,
+        "logical_bytes": 98813,
+        "request_ranges": [
+          [
+            0,
+            0,
+            16384
+          ],
+          [
+            0,
+            16384,
+            16384
+          ],
+          [
+            0,
+            32768,
+            16384
+          ],
+          [
+            0,
+            49152,
+            16384
+          ],
+          [
+            1,
+            0,
+            16384
+          ],
+          [
+            1,
+            16384,
+            16384
+          ],
+          [
+            1,
+            32768,
+            509
+          ]
+        ],
+        "wire_padding_bytes": 0,
+        "wire_payload_bytes": 98813
+      },
+      {
+        "case": "PaddingResume",
+        "logical_bytes": 221105,
+        "request_ranges": [
+          [
+            0,
+            0,
+            16384
+          ],
+          [
+            0,
+            32768,
+            16384
+          ],
+          [
+            0,
+            49152,
+            16384
+          ],
+          [
+            2,
+            0,
+            16384
+          ],
+          [
+            3,
+            0,
+            16384
+          ]
+        ],
+        "request_ranges_before_restart": [
+          [
+            2,
+            0,
+            16384
+          ]
+        ],
+        "wire_padding_bytes": 9616,
+        "wire_payload_bytes": 81920
+      },
+      {
+        "case": "InvalidPaddingHash",
+        "completed": false,
+        "diagnostic": "Padding-only piece does not match the SHA-1 of zero bytes."
+      }
+    ]
+  },
+  "simulation": [
+    {
+      "bytes": 56,
+      "layouts": 1541,
+      "stalled_original": 11,
+      "stalled_fixed": 0
+    },
+    {
+      "bytes": 63,
+      "layouts": 1954,
+      "stalled_original": 11,
+      "stalled_fixed": 0
+    },
+    {
+      "bytes": 64,
+      "layouts": 2017,
+      "stalled_original": 0,
+      "stalled_fixed": 0
+    }
+  ]
+}

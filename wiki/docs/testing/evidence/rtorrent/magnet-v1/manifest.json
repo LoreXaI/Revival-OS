@@ -1,0 +1,83 @@
+{
+  "topic": "rtorrent",
+  "version": "magnet-v1",
+  "campaign": "RT-MAGNET-01",
+  "sources": {
+    "build.sh": {
+      "commit": "9170e640eb2e3137ee2b610603de262355ed75fd",
+      "path": "apps/rtorrent/cesa/build.sh",
+      "sha256": "2702729e4edff5c59f7bb1a9f396b8c1efc1dcd628787037b32648b11797ba7f"
+    },
+    "magnet-buffered-bitfield.patch": {
+      "commit": "9170e640eb2e3137ee2b610603de262355ed75fd",
+      "path": "apps/rtorrent/cesa/magnet-buffered-bitfield.patch",
+      "sha256": "9cba5d4113ebb523bc760b745722bb58a14a8a681244aa269597bccbe820ccde"
+    },
+    "test-rtorrent-reuse.py": {
+      "commit": "9170e640eb2e3137ee2b610603de262355ed75fd",
+      "path": "apps/rtorrent/web/test-rtorrent-reuse.py",
+      "sha256": "9e53509907f74e831d108f5d9cbb2fc57257a770efba751703d0453d56f9c0df"
+    },
+    "test-magnet-wire.py": {
+      "commit": "9170e640eb2e3137ee2b610603de262355ed75fd",
+      "path": "apps/rtorrent/web/test-magnet-wire.py",
+      "sha256": "c8feaa849d489f25436f8ebf27b34f91f59a0ccc30536898a5d9d3dd335c1007"
+    },
+    "test-magnet-memory.py": {
+      "commit": "9170e640eb2e3137ee2b610603de262355ed75fd",
+      "path": "apps/rtorrent/web/test-magnet-memory.py",
+      "sha256": "ec952a530d2a6b5470b049c4fbdbfbbc3c7c82491396783de5db3bc08daefab6"
+    },
+    "test-padding-wire.py": {
+      "commit": "9170e640eb2e3137ee2b610603de262355ed75fd",
+      "path": "apps/rtorrent/cesa/test-padding-wire.py",
+      "sha256": "692e1243021c187de70944cb191537394d683c2eaebea75ccb11f2a6a57b9e22"
+    },
+    "simulate-magnet-reads.py": {
+      "commit": "9170e640eb2e3137ee2b610603de262355ed75fd",
+      "path": "apps/rtorrent/web/simulate-magnet-reads.py",
+      "sha256": "fafbea8a1823edd6adba93bb39eea38642117716b344aa630415a21509f57828"
+    }
+  },
+  "attachments": {
+    "results.json": "1262dd9da1868a203c0388fcfaea76551f3c6b78840e0117f5943b2562912691"
+  },
+  "base": "6604a989a8e33abe9bd89a86c65a9f4ea0610cae",
+  "main": "db12f65537e361a64909293c8ba5ec70c7ff579f",
+  "conditions": [
+    "rTorrent 0.9.8 ARM, Rakshasa libtorrent 0.13.8 hardware-direct, config P4, CESA non esercitata",
+    "QEMU system ARM926 VersatilePB Linux 6.12.119 senza NIC, RAM, tracker e peer su loopback, SCGI locale",
+    "QEMU user ARM926 con DHT e PEX disattivati, tracker HTTP sintetico, un peer sul loopback",
+    "Modello di consegna di due messaggi completi in uno, due o tre intervalli di lettura, massimo 64 B"
+  ],
+  "units": {
+    "bytes": "B",
+    "wait_min_ms": "ms",
+    "layouts": "disposizioni di lettura",
+    "stalled": "disposizioni in attesa di nuovi dati"
+  },
+  "sha256": {
+    "P4": "c889f666edbdf3b580593174d07b55236017b86d9caf1a038c48e843d24ae276",
+    "linux": "4e87cb81859f48581c16f26da2f5654c82ee847c09e88e6bcf1d925ff9617f2d",
+    "rtorrent": "63036e153ea6d27b23ee30facbdd0e8128353ea2cbbb5e8762c1a3eab0f0b998",
+    "tar": "ed115a28f4ae8cfcd33b94a597c076ca74fd549867a26e4fac9505c27288e983",
+    "baseline": "9816f3f1ae640468834386e24efaef4ec803ecac264e4c397a66d8605ff6f5b5",
+    "rebuilt": "9816f3f1ae640468834386e24efaef4ec803ecac264e4c397a66d8605ff6f5b5",
+    "fixed": "8f1fdf1336efc2285c80ece598ce033e878685aae7b91481c2a231a0bfb131fb",
+    "guest_log": "49787a4aa2190f6b82b47dd1dc5ee6684ea0b642f99cb98d39b3a26d425cb79d",
+    "guest_sources": "985e8071cf004d9dd3c6013e29b97d9826e78e992cc47dacfd6e010ae1984e17",
+    "lab_inventory": "92a883285fdecaf6862197747758c3dd89ebc77416c14c1140e3a397472c88c8"
+  },
+  "transformation": "Righe TEST/WIRE/STALL/REQUEST/PASS del registro guest. Le liste delle prove utente e del modello conservano tutti gli oggetti JSON per riga.",
+  "reproduce": [
+    "Applicare la serie hardware-direct al riferimento configurato e confrontare baseline e variante a parità di build.",
+    "Da apps/rtorrent/web eseguire test-magnet-wire.py RTORRENT QEMU TARGET --expect-stall sulla P4 e poi con --lib DIR della variante al posto di --expect-stall. Ripetere la prima prova dopo il rientro.",
+    "python3 -B apps/rtorrent/web/simulate-magnet-reads.py",
+    "Per il guest di sistema usare la fixture privata RT-MAGNET-01 guest/v5, initramfs e ingressi verificati."
+  ],
+  "result": "I due casi brevi si risolvono senza keepalive dopo la correzione. Nessun avvio dei dati dal magnet.",
+  "limits": [
+    "Il fenomeno reale sul NAS resta da attribuire. Il modello non stima frequenze né tempi sul silicio.",
+    "Il rientro è della libreria nel test. Il firmware combinato richiede qualifica distinta."
+  ]
+}
