@@ -1,14 +1,36 @@
 # rTorrent e risoluzione dei magnet
 
-**Candidata 1.91 · RT-MAGNET-01.** Il client di P4 può restare su un nome provvisorio `.meta` anche con un peer connesso che offre i metadati. In QEMU ARM926 la correzione risolve il nome senza attendere un altro messaggio e conserva la pausa di [Download Station](../domains/applications.md). L’episodio osservato sul TS-419P+ resta da attribuire. La base P4 osservata con la dashboard 858ce2c include già questa correzione.
+## Cartella del magnet inaccessibile
+
+**Candidata 1.91 · RT-MAGNET-03 · 5692ce4.** Sul TS-419P+ con P4 e 4ea6c1b la cartella del magnet fermo era vuota, di proprietà di rTorrent e con permessi `0640`. Mancava al proprietario il diritto di attraversarla per aprire il file `.meta`. La dashboard indicava avvio richiesto e verifica iniziale, con sessione chiusa e nessuna verifica attiva. Un file `.torrent` contiene già i metadati e salta questa fase.
+
+Il gestore ereditava dal broker la maschera `0117` osservata sul NAS. Applicata a `mkdir(0755)` produce `0640` nel caso riprodotto. [rTorrent 0.9.8](https://github.com/rakshasa/rtorrent/blob/v0.9.8/src/core/manager.cc#L456-L514) può conservare lo stato iniziale dopo un errore di apertura. Il comando di 4ea6c1b interpretava anche quel fallimento come una verifica in corso.
+
+Entrambe le istruzioni sono già in 9679191 e in v1.90. La gestione dei gruppi SMB di dc10323 non le cambia. A parità di maschera il gestore estratto dalla 1.90 riproduce il problema. Rimane ignoto quali condizioni fossero diverse sulla stabile dell’utente. Il controllo di ammissione P4 e la correzione TCP di 9170e64 restano attivi. Configurazione DHT, porte UDP e binario rTorrent coincidono nelle immagini confrontate.
+
+Il gestore usa ora `0077` solo per creare la cartella privata `0700` e ripristina subito la maschera ereditata. Su richiesta esplicita, **Riprova ricerca** può aggiungere il solo bit di attraversamento del proprietario (`0640 → 0740`) per la cartella vuota attesa `Torrent-<hash>` del servizio. Richiede metadati in attesa, apertura fallita, sessione chiusa e inattiva, nessuna verifica in esecuzione o sospensione protetta. Rifiuta cartelle non vuote. Nessuna scansione periodica. Il download richiede ancora conferma.
+
+### Riproduzione e limiti
+
+Eseguire `apps/rtorrent/web/test-rtorrent-reuse.py` con il gestore compilato per ARM, `--extended` e poi anche `--automatic`. Le 13 verifiche estese e le 3 automatiche sono passate. Il confronto con maschere 0117 e 0077 riproduce il blocco prima della modifica con entrambe le librerie solo con 0117. Dopo la modifica la ricerca parte in tutti e quattro i casi.
+
+Nel registro privato RT-MAGNET-03 eseguire da guest `python3 -B run.py nuova-prova` con gli ingressi attestati. ARM926 VersatilePB usa tmpfs, tracker UDP e peer TCP locali, senza scheda di rete e con DHT disabilitato. La prova 4 ripete l’errore della candidata precedente, recupera il magnet e risolve anche un nuovo inserimento. In entrambi i casi arriva il nome corretto e i dati restano fermi. La 1.90 con 0077 completa il controllo con messaggi separati. Due tentativi con messaggi accorpati sulla stabile non sono conclusivi. Il controllo cambia anche la temporizzazione. Per il confronto dedicato al buffer vedere RT-MAGNET-01.
+
+La composizione offline sostituisce solo il gestore web su P4. Per il rientro usare il bundle precedente verificato. Il rientro del firmware conserva i permessi già presenti sui dati. Restano da verificare il recupero sul NAS e la rete pubblica. Nessuna modifica alla coda fisica durante la diagnosi.
+
+[Esiti](evidence/rtorrent/magnet-v3/results.json) · [Manifesto](evidence/rtorrent/magnet-v3/manifest.json) · [Impronte](evidence/rtorrent/magnet-v3/SHA256SUMS.txt)
+
+## Blocco dopo la connessione al peer
+
+**Candidata 1.91 · RT-MAGNET-01.** Il client di P4 può restare su un nome provvisorio `.meta` anche con un peer connesso che offre i metadati. In QEMU ARM926 la correzione risolve il nome senza attendere un altro messaggio e conserva la pausa di [Download Station](../domains/applications.md). Questo caso richiede una connessione già aperta. La base P4 osservata con la dashboard 858ce2c include già questa correzione.
 
 ## Magnet fermo con rTorrent in esecuzione
 
-**RT-MAGNET-02 · candidata 1.91, 4ea6c1b.** Due letture della coda sul TS-419P+ hanno mostrato un magnet in attesa con avvio richiesto, sessione chiusa e nessun peer. rTorrent rispondeva, con 181 nodi DHT. Il numero di nodi non dice se un peer possiede i metadati di quello specifico magnet. La causa della chiusura resta aperta.
+**RT-MAGNET-02 · candidata 1.91, 4ea6c1b.** Due letture della coda sul TS-419P+ hanno mostrato un magnet in attesa con avvio richiesto, sessione chiusa e nessun peer. rTorrent rispondeva, con 181 nodi DHT. Il numero di nodi non dice se un peer possiede i metadati di quello specifico magnet. La prova successiva RT-MAGNET-03 identifica il problema di accesso.
 
 Con rTorrent ARM e un peer locale, chiudere deliberatamente la sessione dei soli metadati riproduce lo stato osservato. Ripetere il solo avvio la lascia chiusa. **Riprova ricerca** riallinea lo stato con arresto e avvio della singola ricerca. La richiesta è esplicita e il gestore ricontrolla lo stato dei metadati. Restano esclusi i trasferimenti attivi, le verifiche e le sessioni protette. Quando i metadati arrivano, **Continua** mostra il piano dei dati. Vedi [procedura](../flows/torrent-update.md) e [prove della candidata](../domains/dashboard.md#dischi-e-volumi).
 
-Il test ARM usa il gestore della candidata. La composizione offline per P4 riapplica la modifica al gestore con il controllo di ammissione di e4630be. Dopo l’[aggiornamento del TS-419P+](../domains/dashboard.md#verifica-sul-ts-419p) la coda conteneva ancora una ricerca chiusa in attesa dei metadati. Il codice servito via HTTPS include **Riprova ricerca**. Il comando non è stato inviato. La ripresa sul NAS e la causa della chiusura restano da verificare.
+Il test ARM usa il gestore della candidata. La composizione offline per P4 riapplica la modifica al gestore con il controllo di ammissione di e4630be. Dopo l’[aggiornamento del TS-419P+](../domains/dashboard.md#verifica-sul-ts-419p) la coda conteneva ancora una ricerca chiusa in attesa dei metadati. Il codice servito via HTTPS include **Riprova ricerca**. Il comando non è stato inviato. Sul NAS il successivo tentativo dell’utente ha restituito un avviso di verifica in corso.
 
 ## Perché il file .torrent può funzionare
 

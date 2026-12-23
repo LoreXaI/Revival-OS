@@ -1,0 +1,35 @@
+{
+  "id": "RT-MAGNET-03",
+  "version": "1.91 candidate",
+  "commit": "5692ce4d2c27ded2223f34f2a4f6764fcad4c7ec",
+  "stable": "v1.90",
+  "base": "4ea6c1b P4 with e4630be admission",
+  "input_sha256": {
+    "/old": "a26ec8699195e3a9ac6f598a07486c74e0d8a925c997a2999552fbc04c3c8c25",
+    "/new": "56eb830fb9812984fc0cb9040615526f04dbc24e16056ffba327e93bdbad4f94",
+    "/stable": "cebc66c669652ac5f6a64c08974133d7b86001787c7e674160f06e5a9741079e",
+    "/usr/bin/rtorrent": "63036e153ea6d27b23ee30facbdd0e8128353ea2cbbb5e8762c1a3eab0f0b998",
+    "/stock/libtorrent.so.21": "9816f3f1ae640468834386e24efaef4ec803ecac264e4c397a66d8605ff6f5b5",
+    "/fixed/libtorrent.so.21": "8f1fdf1336efc2285c80ece598ce033e878685aae7b91481c2a231a0bfb131fb",
+    "initramfs": "bfe8242e03de9087649c48c07b086d6716c558fe53027068045229a5c1e2f831"
+  },
+  "archive_sha256": {
+    "before.log": "3f347a355b9da2e83edb7857586b0712252e971ce35afe2f154e73d2db396022",
+    "after.log": "4b86d2763436a137e6409164c049530fdf0984498cbf11c7a6094d612acb11b7",
+    "reuse.log": "e74ee44ca58b58dc26ba0c3ad17eac1fb1771341853a7d6647073a7f6ad0f444",
+    "auto.log": "da22206c614921e107298ca0ac45b99511b5fae9390f2ddd1cde43056e2c03dd",
+    "composition.json": "ff26971c955ba3c3808273963404b4b4387687476c6e6f74bc397cdc329e9a57",
+    "guest/init": "a619caaacabeb56ca073df7a530a360336a2b98f6691c9965b5d741baa20882a",
+    "guest/peer.c": "defbc3876ea045b66d95e952d2ef5dcc99603fe236f884b2b2bc20a2e663b476",
+    "guest/run.py": "2e2c1059b8879c781fdd351b9397f915171684c0521df01903175a5fee4fd27d",
+    "guest/case4/sources.json": "91f948d455fe9145db89f6dd2f240a3271d7e17c40cfd7b91d67f01701c54056",
+    "guest/case1/console.log": "071ab4717dc2a35726219fb5d71d75506e5144fde6320ac6d9901ca4dfd1a297",
+    "guest/case2/console.log": "028b93a3478a4cdfed3cc7abfb4d0d8d815a5d32809567cff25904ceee5bfe37",
+    "guest/case3/console.log": "a82bf0c68d6266c4f92b90fa994133059873352280eedc9a7a01a6406b0b7095",
+    "guest/case4/console.log": "1e312362ba4253ef3a59a469e773e3bd6a2b63bfd5fab8b5bbb8732f258af73b"
+  },
+  "extract": "First list snapshot and ordered mode and protocol lines per TEST from case4, separate passive NAS observation without identifiers",
+  "replay": "QEMU ARM926 loopback, synthetic UDP tracker and TCP peer, DHT disabled. Private archive required for guest/run.py. See testing/rtorrent.md.",
+  "limits": "No physical recovery, public peer or WAN DHT test. Stable control changes both umask and message timing. See paired mask tests.",
+  "results_sha256": "032b05a3146462c4976d1160ae0b1c206b1833c9277d468d557c703f1aeb0d80"
+}

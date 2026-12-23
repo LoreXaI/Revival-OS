@@ -1,0 +1,97 @@
+{
+  "guest": {
+    "stable": {
+      "umask": "0117",
+      "mode_samples": [
+        "640"
+      ],
+      "snapshot": {
+        "started": true,
+        "open": false,
+        "active": false,
+        "checking": false,
+        "check_phase": "initial",
+        "metadata_pending": true
+      },
+      "events": []
+    },
+    "control": {
+      "umask": "0077",
+      "mode_samples": [
+        "700",
+        "700"
+      ],
+      "snapshot": {
+        "started": false,
+        "open": false,
+        "active": false,
+        "checking": false,
+        "check_phase": null,
+        "metadata_pending": false
+      },
+      "events": [
+        "UDP PASS",
+        "WIRE tracker=1 handshake=1 bitfield_first=1 coalesced_bytes=0",
+        "REQUEST piece=0 remote_id=3 local_id=2 keepalive_injected=0",
+        "PASS stock name=Case is_meta=0 active=0 metadata_only=1"
+      ]
+    },
+    "old": {
+      "umask": "0117",
+      "mode_samples": [
+        "640",
+        "740"
+      ],
+      "snapshot": {
+        "started": true,
+        "open": false,
+        "active": false,
+        "checking": false,
+        "check_phase": "initial",
+        "metadata_pending": true
+      },
+      "events": [
+        "{\"error\":\"torrent_verification_pending\",\"message\":\"La verifica deve concludersi e il download richiede conferma.\"}",
+        "UDP PASS",
+        "WIRE tracker=1 handshake=1 bitfield_first=1 coalesced_bytes=56",
+        "REQUEST piece=0 remote_id=3 local_id=2 keepalive_injected=0",
+        "PASS fixed name=Case is_meta=0 active=0 metadata_only=1"
+      ]
+    },
+    "new": {
+      "umask": "0117",
+      "mode_samples": [
+        "700",
+        "700"
+      ],
+      "snapshot": {
+        "started": false,
+        "open": false,
+        "active": false,
+        "checking": false,
+        "check_phase": null,
+        "metadata_pending": false
+      },
+      "events": [
+        "UDP PASS",
+        "WIRE tracker=1 handshake=1 bitfield_first=1 coalesced_bytes=56",
+        "REQUEST piece=0 remote_id=3 local_id=2 keepalive_injected=0",
+        "PASS fixed name=Case is_meta=0 active=0 metadata_only=1"
+      ]
+    }
+  },
+  "units": "octal permissions and masks, bytes on wire",
+  "physical_read_only": {
+    "model": "TS-419P+",
+    "version": "4ea6c1b P4",
+    "empty": true,
+    "owner_matches": true,
+    "mode": "0640",
+    "broker_umask": "0117"
+  },
+  "arm_tests": {
+    "reuse.log": 13,
+    "auto.log": 3
+  },
+  "negative": "case2 interrupted, case3 short read with coalesced stock peer, case4 stock control split writes"
+}
