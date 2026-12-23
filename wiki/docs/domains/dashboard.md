@@ -51,7 +51,7 @@ Il primo inventario completo del controller 7042 legge da sysfs il numero di por
 
 ### Verifica sul TS-419P+
 
-La candidata 1.91 con codice `4ea6c1b` è installata sul NAS di collaudo con il profilo P4. Le porte SATA 1 e 2 coincidono con `port_no` di Linux e i due dischi corrispondono alle rispettive identità SMART. Entrambi hanno superato la verifica SMART (28 e 26 °C). RAID1 con entrambi i membri presenti, nessuna ricostruzione e protezione normale. Le porte 3 e 4 e la corrispondenza completa con i vassoi restano da verificare.
+La verifica delle baie sul NAS di collaudo risale alla candidata 1.91 con codice `4ea6c1b` e profilo P4. Il [successivo aggiornamento di Download Station](../testing/rtorrent.md#verifica-sul-ts-419p) ha sostituito il solo gestore dei torrent. Le porte SATA 1 e 2 coincidono con `port_no` di Linux e i due dischi corrispondono alle rispettive identità SMART. Entrambi hanno superato la verifica SMART (28 e 26 °C). RAID1 con entrambi i membri presenti, nessuna ricostruzione e protezione normale. Le porte 3 e 4 e la corrispondenza completa con i vassoi restano da verificare.
 
 Il primo controllo HTTPS ha restituito un errore. La ripetizione separata nello stesso avvio ha verificato CA, nome del server e identità dei sei file web confrontati. Nessuna operazione sui file o sulle sessioni torrent. Il rientro alla versione precedente è stato provato su ARM926. [Esiti fisici](../testing/evidence/dashboard/baie-v2-nas/results.json) · [Manifesto fisico](../testing/evidence/dashboard/baie-v2-nas/manifest.json) · [Impronte fisiche](../testing/evidence/dashboard/baie-v2-nas/SHA256SUMS.txt)
 

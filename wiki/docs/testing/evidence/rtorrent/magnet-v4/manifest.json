@@ -1,6 +1,6 @@
 {
   "id": "RT-MAGNET-04",
-  "version": "1.91 candidate",
+  "version": "magnet-v4",
   "commit": "78791991da8c0b6e49b264ad10851ad7465b1928",
   "base": "5692ce4 P4",
   "main": "db12f65537e361a64909293c8ba5ec70c7ff579f",
@@ -24,5 +24,41 @@
   },
   "transformation": "First queue row after response in ready and veto, sizes in bytes, PASS lines of qemu-arm tests and Firefox summary",
   "results_sha256": "2367306a8003cc60089e245a4727f453c3358c916566e043cf73095c0de73a7a",
-  "reproduction": "See testing/rtorrent.md. Private P4 inputs required for guest/run.py."
+  "reproduction": "See testing/rtorrent.md. Private P4 inputs required for guest/run.py.",
+  "reproduce": "Run test-rtorrent-reuse.py with --extended, then with --extended --automatic. Run test-settings.py. Guest replay requires the private RT-MAGNET-04 archive.",
+  "limits": "See results.json and testing/rtorrent.md for guest constraints, interruption window and physical checks still open.",
+  "conditions": "ARM926 VersatilePB loopback UDP tracker and TCP peer, synthetic single file, tmpfs, DHT disabled",
+  "topic": "rtorrent",
+  "campaign": "RT-MAGNET-04",
+  "units": "Bytes and octal permission bits where present. SHA-256 digests in hexadecimal.",
+  "sources": {
+    "revival-torrents.cpp": {
+      "commit": "78791991da8c0b6e49b264ad10851ad7465b1928",
+      "path": "apps/rtorrent/web/revival-torrents.cpp",
+      "sha256": "d6175812863f84b6c91043dde8415fb8a123a1e3e3ab98cadf5d04ec0a63cce2"
+    },
+    "test-rtorrent-reuse.py": {
+      "commit": "78791991da8c0b6e49b264ad10851ad7465b1928",
+      "path": "apps/rtorrent/web/test-rtorrent-reuse.py",
+      "sha256": "4d4621106e8650e220ad187ff92fd97e51a93f87e8fed2c2e6d440d97e9ec3c5"
+    },
+    "revival-rtorrent": {
+      "commit": "78791991da8c0b6e49b264ad10851ad7465b1928",
+      "path": "buildroot/full-system/revival-rtorrent",
+      "sha256": "07117eebc89d5c0ad5dd656cc067c36393e8b33a59cd167ab8ec1ece7ce3470f"
+    },
+    "settings.js": {
+      "commit": "78791991da8c0b6e49b264ad10851ad7465b1928",
+      "path": "ui/phase4/settings.js",
+      "sha256": "0f1a422ec035d328918cc34a794cf5ec7a3cad6a628d0244ec7e6c50414bd2b5"
+    },
+    "test-settings.py": {
+      "commit": "78791991da8c0b6e49b264ad10851ad7465b1928",
+      "path": "ui/phase4/test-settings.py",
+      "sha256": "228623c3d4da36db26d2bea45551570cb1b5f6fbaebd89910f46adac61a32072"
+    }
+  },
+  "attachments": {
+    "results.json": "2367306a8003cc60089e245a4727f453c3358c916566e043cf73095c0de73a7a"
+  }
 }

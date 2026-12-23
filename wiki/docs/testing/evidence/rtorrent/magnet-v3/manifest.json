@@ -1,6 +1,6 @@
 {
   "id": "RT-MAGNET-03",
-  "version": "1.91 candidate",
+  "version": "magnet-v3",
   "commit": "5692ce4d2c27ded2223f34f2a4f6764fcad4c7ec",
   "stable": "v1.90",
   "base": "4ea6c1b P4 with e4630be admission",
@@ -31,5 +31,25 @@
   "extract": "First list snapshot and ordered mode and protocol lines per TEST from case4, separate passive NAS observation without identifiers",
   "replay": "QEMU ARM926 loopback, synthetic UDP tracker and TCP peer, DHT disabled. Private archive required for guest/run.py. See testing/rtorrent.md.",
   "limits": "No physical recovery, public peer or WAN DHT test. Stable control changes both umask and message timing. See paired mask tests.",
-  "results_sha256": "032b05a3146462c4976d1160ae0b1c206b1833c9277d468d557c703f1aeb0d80"
+  "results_sha256": "032b05a3146462c4976d1160ae0b1c206b1833c9277d468d557c703f1aeb0d80",
+  "reproduce": "QEMU ARM926 loopback, synthetic UDP tracker and TCP peer, DHT disabled. Private archive required for guest/run.py. See testing/rtorrent.md.",
+  "conditions": "QEMU ARM926 loopback, two umasks, synthetic metadata. Separate read-only hardware observation.",
+  "topic": "rtorrent",
+  "campaign": "RT-MAGNET-03",
+  "units": "Bytes and octal permission bits where present. SHA-256 digests in hexadecimal.",
+  "sources": {
+    "revival-torrents.cpp": {
+      "commit": "5692ce4d2c27ded2223f34f2a4f6764fcad4c7ec",
+      "path": "apps/rtorrent/web/revival-torrents.cpp",
+      "sha256": "f0c9a02abda414c2ab627610af5f3a30f56c2a1075e01f34bca709e508ac2e11"
+    },
+    "test-rtorrent-reuse.py": {
+      "commit": "5692ce4d2c27ded2223f34f2a4f6764fcad4c7ec",
+      "path": "apps/rtorrent/web/test-rtorrent-reuse.py",
+      "sha256": "c2fe7bae6a771911010c7b35cd79fb2c5247b24af942f05ff17afe0a789428b7"
+    }
+  },
+  "attachments": {
+    "results.json": "032b05a3146462c4976d1160ae0b1c206b1833c9277d468d557c703f1aeb0d80"
+  }
 }

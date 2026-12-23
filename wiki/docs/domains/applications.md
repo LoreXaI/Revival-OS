@@ -6,7 +6,9 @@ La RC25 include rTorrent nell’immagine di sistema. aMule 3.2.7 e Revival Media
 
 L’istanza gestita conserva coda e avanzamento sulla partizione di stato. Scrive i dati direttamente nella destinazione del torrent sul volume verificato, dove rimangono i file completati. **Aggiungi torrent** gestisce file `.torrent` e link magnet. Per un magnet, rTorrent risolve prima i metadati e poi applica i controlli sui percorsi usati per i file `.torrent`. La destinazione indicata dalla dashboard incorpora la cartella approvata e l’eventuale sottocartella scelta. [Impostazioni rTorrent](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/config/domains/rtorrent.json) · [Gestore rTorrent](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/full-system/revival-rtorrent) · [Controllore della Download Station](https://github.com/LoreXaI/Revival-OS/blob/main/apps/rtorrent/web/revival-torrents.cpp)
 
-Nella candidata 1.91 il lettore dei magnet elabora subito la negoziazione dei metadati già ricevuta dopo un bitfield completo. Un tracker raggiungibile e un peer connesso da soli non garantiscono la disponibilità dei metadati. [Prova di risoluzione del nome in QEMU](../testing/rtorrent.md).
+**Candidata 1.91 da `7879199`.** Dopo **Aggiungi** puoi chiudere la dashboard. Il NAS cerca i metadati e avvia il download se la destinazione è libera e il volume consente nuove scritture. Per un magnet già risolto da una versione precedente usa **Avvia download**. Se i percorsi si sovrappongono a file o sessioni già presenti, controlla le opzioni di riuso prima di confermare.
+
+**Ricerca peer** indica che rTorrent sta cercando una fonte. **Ricezione metadati** indica che ha un peer connesso e attende di completare le informazioni sul contenuto. I nodi DHT aiutano a trovare le fonti. Il loro numero non indica quanti peer possiedono il torrent. [Procedura](../flows/torrent-update.md) · [Risultati distinti per versione e banco](../testing/rtorrent.md)
 
 | Caso | Comportamento |
 | --- | --- |

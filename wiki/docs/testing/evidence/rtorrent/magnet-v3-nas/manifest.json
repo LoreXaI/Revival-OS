@@ -1,0 +1,27 @@
+{
+  "id": "RT-MAGNET-03-NAS",
+  "commit": "5692ce4d2c27ded2223f34f2a4f6764fcad4c7ec",
+  "conditions": "TS-419P+ P4, 4ea6c1b to 5692ce4",
+  "receipt_sha256": "f2575d7754ff006679f796dc9e3e32390d86d1f6cf7559397b5057252fa752be",
+  "reproduce": "Compare the verified commit, root and boot proof digests with the original deployment receipt in the private archive. No live queue state is included.",
+  "limits": "Installation receipt only. No timing, download or autostart qualification.",
+  "topic": "rtorrent",
+  "version": "magnet-v3-nas",
+  "campaign": "RT-MAGNET-03-NAS",
+  "units": "Bytes and octal permission bits where present. SHA-256 digests in hexadecimal.",
+  "sources": {
+    "revival-torrents.cpp": {
+      "commit": "5692ce4d2c27ded2223f34f2a4f6764fcad4c7ec",
+      "path": "apps/rtorrent/web/revival-torrents.cpp",
+      "sha256": "f0c9a02abda414c2ab627610af5f3a30f56c2a1075e01f34bca709e508ac2e11"
+    },
+    "test-rtorrent-reuse.py": {
+      "commit": "5692ce4d2c27ded2223f34f2a4f6764fcad4c7ec",
+      "path": "apps/rtorrent/web/test-rtorrent-reuse.py",
+      "sha256": "c2fe7bae6a771911010c7b35cd79fb2c5247b24af942f05ff17afe0a789428b7"
+    }
+  },
+  "attachments": {
+    "results.json": "a5d55a22e81dfdf64d16c32017ee591e3eaa22d1fb6659a77de529c672ec1fa1"
+  }
+}

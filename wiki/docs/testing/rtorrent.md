@@ -4,7 +4,7 @@
 
 **Candidata 1.91 · RT-MAGNET-04 · 7879199.** **Aggiungi** autorizza il download del nuovo magnet nella destinazione scelta. Chiudere la pagina non interrompe la ricerca. Al ricevimento dei metadati il NAS riusa il controllo dei percorsi dei file torrent. Una destinazione libera permette l’avvio immediato. Se ci sono dati o sessioni sovrapposte resta la [scelta sulla destinazione](../flows/torrent-update.md). I magnet precedenti senza richiesta di avvio restano fermi. Per quelli già risolti basta **Avvia download** se la cartella è libera.
 
-La 1.90 chiedeva lo stato alla dashboard ogni cinque secondi a finestra aperta. In 4ea6c1b la finestra si chiudeva subito, ma anche per una destinazione libera occorreva riaprire il modulo. Ora il servizio gestito avvia un processo aggiuntivo con l’utente di rTorrent. Rimane in attesa su inotify e filtra le rinomine nella directory della sessione. Solo la pubblicazione di un manifesto statico con nome valido avvia il controllo. I salvataggi periodici dei file di ripresa possono svegliare il lettore, senza interrogazioni SCGI per quei file. Nessuna scansione a intervalli. Costo sul TS-419P+ da misurare.
+Nella 1.90, finché la finestra restava aperta, la dashboard chiedeva al NAS lo stato della ricerca ogni cinque secondi. In 4ea6c1b la finestra si chiudeva subito, ma anche per una destinazione libera occorreva riaprire il modulo. Ora il servizio gestito avvia un processo aggiuntivo con l’utente di rTorrent. Rimane in attesa su inotify e filtra le rinomine nella directory della sessione. Solo la pubblicazione di un manifesto statico con nome valido avvia il controllo. I salvataggi periodici dei file di ripresa possono svegliare il lettore, senza interrogazioni SCGI per quei file. Nessuna scansione a intervalli. Costo sul TS-419P+ da misurare.
 
 Il gestore conserva nella sessione la richiesta esplicita, la sottocartella e la modalità di completamento. Serializza l’ammissione con le altre importazioni. La composizione P4 conserva il controllo di accesso del volume, acquisisce un nuovo permesso per evento e lo ricontrolla prima di sostituire la ricerca e prima dell’avvio. Per il rientro usare il bundle firmato della base 5692ce4. La versione precedente può richiedere nuovamente **Continua**.
 
@@ -15,6 +15,14 @@ Con il banco di riuso ARM eseguire `apps/rtorrent/web/test-rtorrent-reuse.py` co
 Il primo guest con meno di 500 MiB liberi attivava la protezione nativa di rTorrent. Un veto durante la sostituzione ha lasciato la coda sintetica vuota. È stato aggiunto un controllo prima della rimozione. La sostituzione SCGI rimane composta da più chiamate. Un arresto o un cambio di permesso tra rimozione e caricamento può richiedere il reinserimento del magnet. L’ultima prova non simula un’interruzione in quel preciso intervallo. La prova in macchina virtuale usa una directory temporanea con limite di 2 GiB e arresta il client prima dello smontaggio. Nessun aggiornamento fisico in questa prova.
 
 [Esiti](evidence/rtorrent/magnet-v4/results.json) · [Manifesto](evidence/rtorrent/magnet-v4/manifest.json) · [Impronte](evidence/rtorrent/magnet-v4/SHA256SUMS.txt)
+
+## Verifica sul TS-419P+
+
+**Candidata 1.91 · P4 · `5692ce4`.** La ricevuta del banco conferma l’installazione della correzione dei permessi. Nella successiva osservazione in sola lettura, due ricerche erano aperte e attive. Entrambe riportavano solo la DHT. Una ha ricevuto i metadati da un peer e ha mostrato la dimensione del contenuto. L’altra era ancora in ricerca all’ultima lettura. La durata dipende anche dalle fonti disponibili. Queste letture non misurano le prestazioni della rete.
+
+Su questa versione la pausa dopo la risoluzione richiede **Continua**. L’avvio automatico di `7879199` è stato verificato in laboratorio. La ricevuta copre l’aggiornamento. L’osservazione della coda è separata e non include collegamenti, nomi, indirizzi o identificativi dei torrent.
+
+[Esito dell’installazione](evidence/rtorrent/magnet-v3-nas/results.json) · [Manifesto](evidence/rtorrent/magnet-v3-nas/manifest.json) · [Impronte](evidence/rtorrent/magnet-v3-nas/SHA256SUMS.txt)
 
 ## Cartella del magnet inaccessibile
 
