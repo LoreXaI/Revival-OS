@@ -159,11 +159,20 @@ static bool managed_destructive(enum mode mode)
 }
 #endif
 
-static void finish(int code, json_t *json)
+static void finish_response(int code, json_t *json, json_t *display_disks)
 {
     if (!json)
         exit(UNAVAILABLE);
     char *message = json_dumps(json, JSON_COMPACT | JSON_ENSURE_ASCII);
+    /* Keep the original API budget. Only serialize twice on overflow. */
+    if (display_disks && message && strlen(message)>=LIMIT) {
+        free(message);
+        for (size_t i=0;i<json_array_size(display_disks);i++) {
+            json_object_del(json_array_get(display_disks,i),"smart_identity");
+            json_object_del(json_array_get(display_disks,i),"sata_port");
+        }
+        message=json_dumps(json,JSON_COMPACT | JSON_ENSURE_ASCII);
+    }
     if (!message || strlen(message) >= LIMIT) {
         free(message);
         static const char compact[] = "{\"error\":\"Risposta storage troppo grande.\"}";
@@ -173,6 +182,11 @@ static void finish(int code, json_t *json)
     puts(message);
     free(message);
     exit(code);
+}
+
+static void finish(int code,json_t *json)
+{
+    finish_response(code,json,NULL);
 }
 
 static void reject(int code, const char *message)
@@ -2025,6 +2039,65 @@ static void attach_recoveries(json_t *result,const struct inventory *inv)
 }
 #endif
 
+#ifdef STORAGE_FDISK
+static bool save_record(int dir,const char *name,json_t *data);
+
+/* Reuse the inventory ID (boot, device, diskseq, size and sysfs path).
+ * This volatile association is for display only, never for admission. */
+static json_t *display_key(const struct disk *disk)
+{
+    char wwid[130], path[PATH_MAX], component[24], key[65];
+    uint64_t sequence,port;
+    json_auto_t *result=json_object();
+    /* Host-relative libata port, independent of global ataN numbering. */
+    snprintf(component,sizeof(component),"/%s/",disk->port);
+    const char *ata=disk->port[0] ? strstr(disk->path,component) : NULL;
+    if (ata && snprintf(path,sizeof(path),"%.*s/%s/ata_port/%s",
+        (int)(ata-disk->path),disk->path,disk->port,disk->port)<(int)sizeof(path) &&
+        number(path,"port_no",&port) && port>=1 && port<=4)
+        json_object_set_new(result,"sata_port",json_integer((json_int_t)port));
+    /* Hash exactly the WWID bytes accepted by storage-smart.sh. */
+    if (scalar(disk->path,"device/wwid",wwid,sizeof(wwid)) && strlen(wwid)>=12 &&
+        (begins(wwid,"naa.") || begins(wwid,"eui.") || begins(wwid,"t10.")) &&
+        strspn(wwid,"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_. -")==strlen(wwid)) {
+        digest(wwid,strlen(wwid),key);
+        json_object_set_new(result,"smart_identity",json_string(key));
+    }
+    if (!number(disk->path,"diskseq",&sequence) || disk->sequence!=sequence)
+        return NULL;
+    return json_incref(result);
+}
+
+static void attach_display_keys(const struct inventory *inv,json_t *disks,int runtime)
+{
+    json_auto_t *previous=load_record(runtime,"display.json");
+    json_auto_t *current=json_object();
+    for (size_t i=0;i<inv->count;i++) {
+        const struct disk *disk=&inv->disks[i];
+        if (!disk->internal) continue;
+        json_auto_t *item=json_incref(json_object_get(previous,disk->id));
+        if (!item) item=display_key(disk);
+        if (item) json_object_set(current,disk->id,item);
+    }
+    if (runtime>=0 && !json_equal(previous,current))
+        save_record(runtime,"display.json",current);
+    for (size_t i=0;i<inv->count;i++) {
+        json_t *item=json_object_get(current,inv->disks[i].id);
+        json_t *row=json_array_get(disks,i);
+        json_int_t port=json_integer_value(json_object_get(item,"sata_port"));
+        if (port>=1 && port<=4)
+            json_object_set_new(row,"sata_port",json_integer(port));
+        const char *key=field(item,"smart_identity");
+        if (!lower_hex(key,64)) continue;
+        size_t matches=0;
+        for (size_t j=0;j<inv->count;j++)
+            if (equals(key,field(json_object_get(current,inv->disks[j].id),"smart_identity"))) matches++;
+        if (matches==1)
+            json_object_set_new(row,"smart_identity",json_string(key));
+    }
+}
+#endif
+
 static void status_response(const struct inventory *inv,json_t *job)
 {
     /* Share any cold resync sample with the corresponding inventory generation. */
@@ -2109,7 +2182,14 @@ static void status_response(const struct inventory *inv,json_t *job)
     attach_recoveries(result,inv);
 #endif
     attach_array_progress(result,inv,boot);
-    finish(OK,result);
+#ifdef STORAGE_FDISK
+    if (!compact && inv->complete && inv->physical_controller) {
+        int runtime=directory(RUNTIME,true);
+        attach_display_keys(inv,disks,runtime);
+        if (runtime>=0) close(runtime);
+    }
+#endif
+    finish_response(OK,result,disks);
 }
 
 #ifdef STORAGE_FDISK

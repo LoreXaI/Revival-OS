@@ -11,6 +11,8 @@
   const status = find("status");
   const more = find("more");
   const mkdir = find("mkdir");
+  const clear = find("clear");
+  const summary = find("summary");
   const actions = Array.from(view.querySelectorAll("[data-file-action]"));
   const dialog = find("operation");
   const form = find("operation-form");
@@ -102,7 +104,7 @@
     target.replaceChildren();
     parts.forEach((part, index) => {
       if (index) {
-        const separator = node("span", "/");
+        const separator = node("span", "›");
         separator.setAttribute("aria-hidden", "true");
         target.append(separator);
       }
@@ -165,15 +167,14 @@
     if (!folder) return "";
     if (folder.amule_completed) {
       if (!mediaDestinations().length)
-        return "Qui sono visibili i download completati di aMule. La cartella è in sola lettura.";
+        return "I download completati sono in sola lettura.";
       if (selected && !canUseAction("move", selected))
-        return "Revival non ha una conferma di completamento per il file selezionato.";
-      return "Usa Sposta per trasferire il file nella libreria multimediale.";
+        return "aMule non ha ancora confermato il completamento del file.";
+      return "Puoi spostare i file completati nella libreria multimediale.";
     }
-    if (!folder.writable) return "Puoi consultare questa cartella. Per modificarla serve l’accesso in scrittura.";
-    if (!selected) return "Seleziona un elemento oppure usa la maniglia accanto al nome per spostarlo.";
-    if (selected.can_move) return "Trascina la maniglia su una cartella, oppure scegli Sposta.";
-    if (!selected.can_rename && !selected.can_delete) return "I permessi dell’elemento consentono solo la consultazione.";
+    if (!folder.writable) return "Per modificare questa cartella serve l’accesso in scrittura.";
+    if (selected && !selected.can_move && !selected.can_rename && !selected.can_delete)
+      return "Questo elemento è in sola lettura.";
     return "";
   }
 
@@ -192,8 +193,11 @@
       : mediaDestinations().length ? "Completati aMule" : "Sola lettura") : "";
     permission.dataset.writable = String(folder?.writable === true);
     find("guidance").textContent = guidance();
+    clear.hidden = !selected;
+    clear.disabled = frozen;
     for (const control of actions) {
-      control.disabled = frozen || !canUseAction(control.dataset.fileAction, selected);
+      control.hidden = !canUseAction(control.dataset.fileAction, selected);
+      control.disabled = frozen || control.hidden;
     }
     for (const row of entryRows.values()) {
       row.querySelector("input").disabled = frozen;
@@ -202,12 +206,22 @@
   }
 
   function select(entry) {
-    if (selected) entryRows.get(selected.name)?.removeAttribute("data-selected");
+    const previous = selected && entryRows.get(selected.name);
+    if (previous) {
+      previous.removeAttribute("data-selected");
+      previous.querySelector("input").checked = false;
+    }
     selected = entry;
     if (entry) {
       const row = entryRows.get(entry.name);
-      row?.setAttribute("data-selected", "");
-      if (row) row.querySelector("input").checked = true;
+      row.setAttribute("data-selected", "");
+      row.querySelector("input").checked = true;
+      summary.textContent = row.querySelector(".files-entry-name").textContent;
+    } else {
+      const count = folder?.entries.length;
+      const partial = folder?.next_offset != null || folder?.truncated;
+      const label = count === 1 ? "1 elemento" : count + " elementi";
+      summary.textContent = count ? label + (partial ? " · elenco parziale" : "") : "";
     }
     updateControls();
   }
@@ -236,10 +250,15 @@
         chooser.setAttribute("aria-label", "Seleziona " + visibleName);
         chooser.addEventListener("change", () => select(entry));
         const picker = node("td");
-        picker.append(chooser);
+        const mark = icon(entry.kind === "directory" ? "folder" : "file");
+        if (entry.kind === "file") {
+          const suffix = entry.name.match(/\.([a-z0-9]{1,4})$/i);
+          if (suffix) mark.textContent = suffix[1].toUpperCase();
+        }
+        chooser.title = "Seleziona " + visibleName;
+        picker.append(chooser, mark);
         const name = node("td");
         const label = node("span", undefined, "files-entry-name");
-        label.append(icon(entry.kind === "directory" ? "folder" : "file"));
         if (entry.kind === "directory") {
           label.append(button(visibleName, () => openFolder(folder.share, child(folder.path, entry.name)), "files-name"));
         } else {
@@ -544,6 +563,24 @@
   destinationMore.addEventListener("click", () => chooseDestination(destination.path, destination.next_offset));
   mkdir.addEventListener("click", () => openOperation("mkdir"));
   actions.forEach(control => control.addEventListener("click", () => openOperation(control.dataset.fileAction)));
+
+  function clearSelection() {
+    if (!selected || clear.disabled) return;
+    const radio = entryRows.get(selected.name).querySelector("input");
+    select(undefined);
+    radio.focus({preventScroll: true});
+  }
+  clear.addEventListener("click", clearSelection);
+  view.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !dialog.open && event.target !== shareSelect) clearSelection();
+  });
+  rows.addEventListener("click", event => {
+    if (event.target.closest("button, input") || !window.getSelection().isCollapsed) return;
+    const radio = event.target.closest("tr")?.querySelector("input");
+    if (!radio || radio.disabled) return;
+    radio.focus({preventScroll: true});
+    radio.click();
+  });
 
   function clearDrop() {
     highlighted?.removeAttribute("data-drop");

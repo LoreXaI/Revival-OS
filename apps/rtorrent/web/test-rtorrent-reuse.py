@@ -739,6 +739,16 @@ def prepared_magnet_checks(args, root, call, rows, payload):
         assert call("prepare-magnet", {"magnet": uri})["hash"] == digest
         wait_for("prepared magnet waits for metadata", lambda: rpc("d.is_meta", digest) == 1)
         assert rows()[digest]["metadata_only"] and rows()[digest]["metadata_pending"]
+        wait_for("active metadata lookup", lambda: rpc("d.is_active", digest))
+        retry = {"hash": digest, "retry_metadata": True}
+        assert call("resume", retry, allowed=(4,))["error"] == "torrent_verification_pending"
+        rpc("d.close", digest)
+        assert rpc("d.state", digest) and not rpc("d.is_open", digest)
+        rpc("d.start", digest)
+        assert not rpc("d.is_active", digest)
+        assert call("resume", retry)["accepted"]
+        wait_for("metadata lookup reopened", lambda: rpc("d.is_active", digest))
+        assert rpc("d.is_meta", digest) and rpc("d.revival_metadata_only", digest)
         assert rpc("d.save_full_session", digest)
 
     with daemon(args, seed_root, config=CONFIG) as seed, daemon(args, root, config=CONFIG) as rpc:
@@ -749,6 +759,7 @@ def prepared_magnet_checks(args, root, call, rows, payload):
         wait_for("prepared magnet has metadata", lambda: rpc("d.is_meta", digest) == 0)
         assert rows()[digest]["metadata_only"] and not rows()[digest]["metadata_pending"]
         assert not rpc("d.is_active", digest) and not rpc("d.state", digest)
+        assert call("resume", retry, allowed=(4,))["error"] == "torrent_verification_pending"
         assert rpc("d.down.total", digest) == 0
         assert sha_tree(destination) == prior_data and set(downloads.iterdir()) == prior_folders | {staging}
         assert {file.name.upper() for file in staging.iterdir()} == {f"{digest}.META"}

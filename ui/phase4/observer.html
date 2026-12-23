@@ -115,12 +115,15 @@
           <div data-page="volumes">
           <section id="raid-recovery" class="detail-section" hidden></section>
           <div id="storage-bays-volumes"></div>
+          <button type="button" class="button" id="storage-technical-toggle" aria-expanded="false" aria-controls="storage-technical">Dettagli RAID e filesystem</button>
+          <div id="storage-technical" hidden>
           <section class="detail-section" aria-labelledby="raid-heading">
             <h2 id="raid-heading" tabindex="-1">RAID</h2><div id="raid"></div>
           </section>
           <section class="detail-section" aria-labelledby="mounts-heading">
             <h2 id="mounts-heading" tabindex="-1">Filesystem</h2><div id="mounts"></div>
           </section>
+          </div>
           </div>
           <div data-page="disks">
           <section id="storage-health" aria-labelledby="storage-smart-heading">
@@ -130,7 +133,6 @@
               <button id="storage-hardware-ack" type="button" class="button" hidden>Prendi visione</button>
               <span id="storage-hardware-feedback" class="field-hint" role="status"></span>
             </div>
-            <div id="storage-bays-disks"></div>
             <div class="smart-summary" id="storage-alert" data-health="unknown">
               <div class="smart-summary-title">
                 <span class="smart-assessment-icon" aria-hidden="true"></span>
@@ -825,11 +827,10 @@
               <p id="layout-controller" role="status">Inventario SATA in attesa.</p>
             </div>
             <button id="layout-reload" class="button layout-icon-button" type="button">
-              <span class="layout-icon layout-icon-refresh" aria-hidden="true"></span>Rileggi inventario
+              <span class="layout-icon layout-icon-refresh" aria-hidden="true"></span>Aggiorna dischi
             </button>
           </div>
           <p id="layout-message" class="action-message" role="status"></p>
-          <div id="storage-bays-layout"></div>
           <div id="layout-job" aria-live="polite"></div>
           <section id="layout-recovery" class="detail-section" aria-labelledby="layout-recovery-heading" hidden>
             <div class="view-toolbar">
@@ -860,7 +861,6 @@
             <div class="view-toolbar">
               <h2 id="layout-existing-heading">Volume dati principale</h2>
               <div class="settings-toolbar">
-                <a class="button" href="#storage">Volumi e RAID</a>
                 <button id="layout-mount-action" class="button" type="button" hidden></button>
               </div>
             </div>
@@ -930,7 +930,7 @@
             </form>
           </section>
           <section id="layout-inventory" class="detail-section" aria-labelledby="layout-controller-heading">
-            <h2 id="layout-controller-heading">Inventario storage</h2>
+            <h2 id="layout-controller-heading">Configurazione attuale</h2>
             <section id="layout-raid" aria-labelledby="layout-raid-heading" hidden>
               <h3 id="layout-raid-heading">Volumi RAID</h3>
               <div id="layout-arrays"></div>

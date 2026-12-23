@@ -1466,6 +1466,21 @@ Json magnetStatus(Rpc& rpc, const std::string& hash) {
                           "metadata_pending", property(rpc, hash, "d.is_meta") != 0));
 }
 
+// A closed metadata session may still be in the started view. Repeating
+// d.start alone then leaves it closed. Only retry on explicit user action.
+void retryMetadata(Rpc& rpc, const std::string& hash) {
+    if (!property(rpc, hash, "d.revival_metadata_only") || !property(rpc, hash, "d.is_meta") ||
+        !custom(rpc, hash, "revival_hold").empty() || property(rpc, hash, "d.hashing") ||
+        property(rpc, hash, "d.is_hash_checking") || property(rpc, hash, "d.is_active") ||
+        property(rpc, hash, "d.is_open")) throw VerificationPending{};
+    if (property(rpc, hash, "d.state"))
+        rpc.call("d.stop", target(rpc, hash).get());
+    // Recheck before dispatch. The daemon also locks the resolved payload.
+    if (!property(rpc, hash, "d.is_meta") || !property(rpc, hash, "d.revival_metadata_only"))
+        throw VerificationPending{};
+    rpc.call("d.start", target(rpc, hash).get());
+}
+
 Json importMagnet(std::string magnet, std::string_view completion, bool probe, bool automatic) {
     ImportLock lock;
     const auto identity = normalizeMagnet(magnet);
@@ -1477,8 +1492,9 @@ Json importMagnet(std::string magnet, std::string_view completion, bool probe, b
             if (automatic) return existingImport(identity.hash);
             throw Duplicate{identity.hash};
         }
-        if (property(rpc, identity.hash, "d.is_meta") && !property(rpc, identity.hash, "d.state"))
-            rpc.call("d.start", target(rpc, identity.hash).get());
+        if (property(rpc, identity.hash, "d.is_meta") && !property(rpc, identity.hash, "d.is_open") &&
+            !property(rpc, identity.hash, "d.hashing"))
+            retryMetadata(rpc, identity.hash);
         return magnetStatus(rpc, identity.hash);
     }
     const auto base = defaultDirectory(rpc);
@@ -1807,14 +1823,17 @@ Json command(std::string_view action, int offset, const char* importOptions) {
     } else {
         const bool confirmDownload = action == "resume" && fields == 2 &&
                                      json_is_true(json_object_get(body.get(), "confirm_download"));
-        if (fields != 1 && !confirmDownload) throw Invalid{};
+        const bool retry = action == "resume" && fields == 2 &&
+                           json_is_true(json_object_get(body.get(), "retry_metadata"));
+        if (fields != 1 && !confirmDownload && !retry) throw Invalid{};
         if (action == "pieces") return pieceMap(rpc, args.get(), hash);
         ImportLock lock;
         if (action == "pause") rpc.call("d.stop", args.get());
         else if (action == "stop") {
             rpc.call("d.stop", args.get());
             rpc.call("d.close", args.get());
-        } else if (action == "resume") resumeImport(rpc, hash, confirmDownload);
+        } else if (retry) retryMetadata(rpc, hash);
+        else if (action == "resume") resumeImport(rpc, hash, confirmDownload);
         else if (action == "remove") removeImport(rpc, hash);
         else if (action == "announce") rpc.call("d.tracker_announce", args.get());
         else {

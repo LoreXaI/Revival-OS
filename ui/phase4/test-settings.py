@@ -708,7 +708,7 @@ class Fixture(BaseHTTPRequestHandler):
             if action == "prepare-magnet":
                 if staged is None:
                     staged = torrent_sample(staged_hash, "Magnet da confermare", active=False, download_bps=0)
-                    staged.update(metadata_only=True, metadata_pending=True, size_bytes=0, done_bytes=0)
+                    staged.update(metadata_only=True, metadata_pending=True, size_bytes=0, done_bytes=0, started=True, open=False)
                     self.torrents.insert(0, staged)
                 assert staged["metadata_only"]
                 return self.write(200, {"hash": staged_hash, "metadata_pending": staged["metadata_pending"]})
@@ -1775,37 +1775,33 @@ def exercise_torrents(run, screenshot, press, screenshots):
     staged_link = "magnet:?xt=urn:btih:" + stage_hash
     open_magnet(stage_hash)
     click("#torrents-add-submit")
-    eventually(lambda: run("return magnetTimers.size === 1"))
-    assert Fixture.torrent_actions[-2:] == [("prepare-magnet", {"magnet": staged_link, "mode": "auto"}), ("inspect-magnet", {
-        "hash": stage_hash, "mode": "auto", "verify_only": False, "completion": "standard"})]
-    assert value("#torrents-add-submit") == "Ricerca metadati…" and value("#torrents-add-submit", "disabled")
-    assert value("#torrents-add-context", "hidden") and not value("#torrents-close-add", "disabled")
-    click("#torrents-close-add")
-    eventually(lambda: run("return magnetTimers.size === 0"))
-    assert not any(action == "apply-magnet" for action, *_ in Fixture.torrent_actions)
-    run("tickTorrents()")
-    wait_text("#torrents-queue", "Magnet da confermare")
-    run("Array.from(document.querySelectorAll('.torrent-name')).find(n => n.textContent === 'Magnet da confermare').click()")
-    assert value('[data-torrent-command="resume"]', "disabled")
-    assert not value('[data-torrent-command="remove"]', "disabled")
-
+    wait_text("#torrents-state", "Magnet in coda")
+    resume = '[data-torrent-command="resume"]'
+    assert not value("#torrents-add-panel","open") and not run("return magnetTimers.size")
+    assert Fixture.torrent_actions[-1] == ("prepare-magnet", {"magnet": staged_link, "mode":"auto"})
+    wait_text("#torrents-queue tr[data-selected=true]", "Ricerca ferma")
+    wait_text(resume, "Riprova ricerca")
+    click(resume)
+    wait_text("#torrents-state", "Riavvio della ricerca")
+    assert Fixture.torrent_actions[-1] == ("resume", {"hash":stage_hash, "retry_metadata":True})
+    assert value(resume, "disabled")
     open_magnet(stage_hash)
     click("#torrents-add-advanced summary")
-    assert not value("#torrents-add-directory-row", "hidden")
     run("document.querySelector('#torrents-add-directory').value = 'Clip/Caffè'")
     click("#torrents-add-completion")
     click("#torrents-add-submit")
-    eventually(lambda: run("return magnetTimers.size === 1"))
+    wait_text("#torrents-state", "Magnet in coda")
     magnet_options = {"hash": stage_hash, "mode": "auto", "verify_only": False, "completion": "full", "directory": "Clip/Caffè"}
-    assert Fixture.torrent_actions[-2:] == [("prepare-magnet", {"magnet": staged_link, "mode": "auto"}), ("inspect-magnet", magnet_options)]
     assert sum(item["hash"] == stage_hash for item in Fixture.torrents) == 1
     staged = next(item for item in Fixture.torrents if item["hash"] == stage_hash)
-    staged["metadata_pending"] = False
-    run("Object.defineProperty(document, 'hidden', {configurable: true, value: true}); tickMagnet()")
-    try:
-        wait_text("#torrents-selection", "Magnet da archivio")
-    finally:
-        run("delete document.hidden; document.dispatchEvent(new Event('visibilitychange'))")
+    staged.update(metadata_pending=False, active=False, open=False, started=False)
+    run("tickTorrents()")
+    wait_text(resume,"Continua")
+    click(resume)
+    wait_text("#torrents-add-preview", "Magnet da archivio")
+    assert not any(action == "apply-magnet" for action, *_ in Fixture.torrent_actions)
+    click("#torrents-add-submit")
+    wait_text("#torrents-selection", "Magnet da archivio")
     assert Fixture.torrent_actions[-2:] == [("inspect-magnet", magnet_options), ("apply-magnet", magnet_options)]
     assert not value("#torrents-add-panel", "open") and not run("return magnetTimers.size")
 
@@ -1818,19 +1814,18 @@ def exercise_torrents(run, screenshot, press, screenshots):
     shared_hash = Fixture.shared_magnet_hash
     open_magnet(shared_hash)
     click("#torrents-add-submit")
-    eventually(lambda: run("return magnetTimers.size === 1"))
+    wait_text("#torrents-state", "Magnet in coda")
     shared = next(item for item in Fixture.torrents if item["hash"] == shared_hash)
     shared["metadata_pending"] = False
     before = len(Fixture.torrent_actions)
-    run("Object.defineProperty(document, 'hidden', {configurable: true, value: true}); tickMagnet()")
-    try:
-        wait_text("#torrents-add-preview", "Magnet con file esistenti")
-        assert value("#torrents-add-panel", "open") and not value("#torrents-add-check-row", "hidden")
-        assert shared["metadata_only"]
-        assert Fixture.torrent_actions[before:] == [("inspect-magnet", {
-            "hash": shared_hash, "mode": "auto", "verify_only": False, "completion": "standard"})]
-    finally:
-        run("delete document.hidden; document.dispatchEvent(new Event('visibilitychange'))")
+    run("tickTorrents()")
+    wait_text(resume,"Continua")
+    click(resume)
+    wait_text("#torrents-add-preview", "Magnet con file esistenti")
+    assert value("#torrents-add-panel", "open") and not value("#torrents-add-check-row", "hidden")
+    assert shared["metadata_only"]
+    assert Fixture.torrent_actions[before:] == [("inspect-magnet", {
+        "hash": shared_hash, "mode": "auto", "verify_only": False, "completion": "standard"})]
     run("location.hash = 'apps'")
     eventually(lambda: not value("#torrents-add-panel", "open"))
     assert shared["metadata_only"] and not run("return magnetTimers.size")
@@ -1899,7 +1894,8 @@ def exercise(driver, browser_url, screenshots=None):
         eventually(lambda: run("return location.hash === '#storage/disks/bay/2' && "
                                "document.activeElement.textContent === 'Baia 2 · sdc' && "
                                "document.querySelector('#storage-smart [data-selected]').dataset.bay === '2' && "
-                               "document.querySelector('#view-nav a[aria-current=page]').hash === '#storage/disks'"))
+                               "document.querySelector('#view-nav a[aria-current=page]').hash === '#storage' && "
+                               "document.querySelector('.storage-menu a[aria-current=page]').hash === '#storage/disks'"))
         run("history.back()")
         eventually(lambda: run("return !location.hash && document.activeElement.closest('#latest-storage-alert') !== null"))
         run("history.forward()")
@@ -1911,7 +1907,7 @@ def exercise(driver, browser_url, screenshots=None):
         eventually(lambda: run("return document.activeElement.id === 'storage-heading' && "
                                "document.querySelector('#raid [role=region]') !== null"))
         samples = Fixture.telemetry_samples
-        run("document.querySelector('#raid [role=region]').focus(); document.querySelector('#telemetry-refresh').click();")
+        run("document.querySelector('#storage-technical-toggle').click(); document.querySelector('#raid [role=region]').focus(); document.querySelector('#telemetry-refresh').click();")
         eventually(lambda: Fixture.telemetry_samples > samples and
                    run("return document.querySelector('#telemetry-refresh').getAttribute('aria-disabled') !== 'true'"))
         assert run("return document.activeElement === document.querySelector('#raid [role=region]')")
@@ -3334,7 +3330,7 @@ def exercise(driver, browser_url, screenshots=None):
             choice.update(available=False, reason="existing_data_policy", candidates=[])
         run("document.querySelector('#layout-reload').click()")
         eventually(lambda: run("return !document.querySelector('#layout-existing').hidden"))
-        assert run("return document.querySelector('#layout-existing a').hash === '#storage' && "
+        assert run("return document.querySelector('#layout .storage-menu a').hash === '#storage' && "
                    "document.querySelector('#layout-existing-note').textContent.includes('volume smontato') && "
                    "document.querySelector('#layout-form button[type=submit]').disabled")
         assert run(available_modes) == []

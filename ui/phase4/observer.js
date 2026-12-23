@@ -55,8 +55,8 @@ const routes = new Map([
   ["overview", {view: "overview", title: "Panoramica", telemetry: true}],
   ["storage", {view: "storage", group: "storage", page: "volumes", title: "Volumi e RAID", telemetry: true}],
   ["storage/disks", {view: "storage", group: "storage", page: "disks", title: "Dischi e SMART", telemetry: true}],
-  ["storage/maintenance", {view: "storage", group: "storage", page: "maintenance", title: "Manutenzione storage", telemetry: true}],
-  ["storage/events", {view: "storage", group: "storage", page: "events", title: "Eventi storage", telemetry: true}],
+  ["storage/maintenance", {view: "storage", group: "storage", page: "maintenance", title: "Manutenzione", telemetry: true}],
+  ["storage/events", {view: "storage", group: "storage", page: "events", title: "Eventi", telemetry: true}],
   ["storage/layout", {view: "layout", group: "storage", title: "Preparazione dischi", owner: true}],
   ["files", {view: "files", group: "access", title: "Esplora file", capability: "files"}],
   ["share-permissions", {view: "share-permissions", group: "access", title: "Permessi per cartella", owner: true, capability: "share-permissions"}],
@@ -89,10 +89,21 @@ for (const [hash, route] of routes) {
   if (!hash.startsWith("settings/")) continue;
   Object.assign(route, {view: "settings", domain: hash.slice("settings/".length), owner: true});
 }
+const storageSections = new Map([
+  ["storage", "Panoramica"], ["storage/disks", "SMART"], ["storage/layout", "Gestione RAID"],
+]);
+const storageMenu = element("nav", undefined, "storage-menu");
+storageMenu.setAttribute("aria-label", "Dischi e volumi");
+for (const [hash, label] of storageSections) {
+  const link = element("a", label);
+  link.href = "#" + hash;
+  storageMenu.append(link);
+}
 for (const [hash, route] of routes) {
+  if (storageSections.has(hash) && hash !== "storage") continue;
   if (!route.group || (route.domain && !route.menu)) continue;
   const branch = groups.find(item => item.item.dataset.group === route.group);
-  const link = element("a", route.title);
+  const link = element("a", hash === "storage" ? "Dischi e volumi" : route.title);
   link.href = "#" + hash;
   if (route.domain) link.dataset.domain = route.domain;
   if (hash === "settings") link.className = "settings-nav";
@@ -224,13 +235,14 @@ function showLoadedView(route, moveFocus) {
   displayedEntry = entry;
   displayedURL = location.href;
   const {view: next, group, page, domain, title, telemetry} = route;
+  const inStorage = storageSections.has(route.hash);
   let currentLink;
   for (const link of navigation) {
     const linkHash = link.getAttribute("href").slice(1);
     const target = routes.get(linkHash);
     link.hidden = !routeAvailable(target);
     if (target?.view === "sftp") link.textContent = routeTitle(target);
-    if (linkHash === route.hash && !link.hidden) {
+    if (linkHash === (inStorage ? "storage" : route.hash) && !link.hidden) {
       link.setAttribute("aria-current", "page");
       currentLink = link;
     } else link.removeAttribute("aria-current");
@@ -257,7 +269,18 @@ function showLoadedView(route, moveFocus) {
   }
   const heading = document.querySelector(`#${next} h1`);
   if (!heading) return;
-  heading.textContent = title;
+  heading.textContent = inStorage ? "Dischi e volumi" : title;
+  storageMenu.hidden = !inStorage;
+  if (inStorage) {
+    for (const link of storageMenu.children) {
+      const hash = link.hash.slice(1);
+      link.hidden = !routeAvailable(routes.get(hash));
+      if (hash === route.hash) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+    const header = heading.closest(".view-heading");
+    if (header.nextElementSibling !== storageMenu) header.after(storageMenu);
+  }
   document.title = title + " · Revival OS";
   if (next === "settings") {
     const link = document.querySelector("#settings-return");
@@ -597,6 +620,12 @@ smartLegendTrigger.addEventListener("click", () => {
   smartLegend.showModal();
 });
 
+const storageTechnical = document.querySelector("#storage-technical");
+document.querySelector("#storage-technical-toggle").addEventListener("click", event => {
+  storageTechnical.hidden = !storageTechnical.hidden;
+  event.currentTarget.setAttribute("aria-expanded", String(!storageTechnical.hidden));
+});
+
 const smartDiskList = document.querySelector("#storage-smart");
 let smartDiskRevision = "";
 let pendingBayFocus;
@@ -710,7 +739,8 @@ function smartTable(title, columns, rows) {
 }
 
 function smartDiskName(disk) {
-  return disk.bay ? "Baia " + disk.bay + " · " + disk.name : disk.name;
+  const label = disk.bay ? "Baia " + disk.bay : disk.sata ? "SATA " + disk.sata : "";
+  return label ? label + " · " + disk.name : disk.name;
 }
 
 function smartDetails(disk, open) {
@@ -720,9 +750,6 @@ function smartDetails(disk, open) {
   summary.setAttribute("aria-label", "Dettagli SMART · " + smartDiskName(disk));
   details.append(summary);
   const body = element("div", undefined, "smart-details-content");
-  const device = [smartLabel(disk.model), finite(disk.capacity_bytes) ? bytes(disk.capacity_bytes) : "",
-    smartLabel(disk.ata_port), smartLabel(disk.raid_membership)].filter(Boolean);
-  if (device.length) body.append(element("p", device.join(" · "), "field-hint"));
   body.append(element("p", undefined, "field-hint smart-firmware-summary"),
     element("p", undefined, "field-hint smart-energy-summary"));
   if (disk.evidence.length) {
@@ -808,7 +835,7 @@ function smartEnergySummary(disk) {
 }
 
 function renderSmartDiskMeta(node, disk) {
-  node.querySelector(".smart-sample-summary").textContent = smartAgeText(disk.age, disk.freshness);
+  node.querySelector(".smart-sample-summary").textContent = smartAgeText(disk.age, disk.freshness).replace(/^Campione (?=\d)/, "");
   node.querySelector(".smart-firmware-summary").textContent = smartDiskMeta(disk);
   const energy = node.querySelector(".smart-energy-summary");
   energy.textContent = smartEnergySummary(disk);
@@ -834,14 +861,18 @@ function smartDiskCard(disk, open) {
   const status = element("dl", undefined, "smart-key-metrics smart-disk-status");
   for (const [label, value] of [
     ["Salute", health], ["Causa", element("dd", disk.cause || "—")],
-    ["Campione", element("dd", undefined, "smart-sample-summary")],
+    ["Ultima lettura", element("dd", undefined, "smart-sample-summary")],
     ["Alimentazione", element("dd", disk.power)],
   ]) {
     const fact = element("div");
     fact.append(element("dt", label), value);
     status.append(fact);
   }
-  node.append(title, status);
+  node.append(title);
+  const device = [smartLabel(disk.model), finite(disk.capacity_bytes) ? bytes(disk.capacity_bytes) : "",
+    smartLabel(disk.ata_port), smartLabel(disk.raid_membership)].filter(Boolean);
+  if (device.length) node.append(element("p", device.join(" · "), "field-hint"));
+  node.append(status);
   const indicators = element("dl", undefined, "smart-key-metrics");
   for (const [key, label, unit] of smartAttributes) {
     const fact = element("div");
@@ -901,7 +932,8 @@ function smartInventory(data, health) {
     const bay = Number.isInteger(disk.bay) && disk.bay >= 1 && disk.bay <= 4 ? disk.bay : null;
     const evidence = Array.isArray(diagnostics.evidence) ? diagnostics.evidence.slice(0, 16)
       .map(code => smartEvidence.get(code)).filter(Boolean) : [];
-    return {...disk, diagnostics, bay, age, freshness, key: smartLabel(disk.identity) || disk.name,
+    const sata = window.revivalDashboard.knownSataPort?.(disk.identity, disk.ata_port);
+    return {...disk, diagnostics, bay, sata, age, freshness, key: smartLabel(disk.identity) || disk.name,
       evidence: evidence.map(([, detail]) => detail), cause: evidence[0]?.[0],
       energyActivityAge, energyIsFresh: powerIsFresh,
       firmware: smartFirmware.has(diagnostics.firmware) ? diagnostics.firmware : firmwareFallback,
@@ -995,8 +1027,8 @@ function storageHealth(data) {
   const protectRisk = {warning: "attention", limited: "attention", paused: "degrading", shutdown: "critical"}[data.storage_protection?.mode];
   const grade = ["critical", "degrading", "attention"].find(item => [diskRisk, raidRisk, fsRisk, hardwareRisk, protectRisk].includes(item))
     ?? (confirmed > 0 && confirmed === disks.length && health?.raid?.state === "healthy" && mounts?.length ? "good" : "unknown");
-  const titles = {good: "Storage in condizioni regolari", attention: "Storage da verificare",
-    degrading: "Degradamento rilevato", critical: "Anomalia critica", unknown: "Stato dello storage da confermare"};
+  const titles = {good: "Dischi e volumi in ordine", attention: "Controlla dischi e volumi",
+    degrading: "Degradamento rilevato", critical: "Anomalia critica", unknown: "Dati incompleti"};
   document.querySelector("#storage-alert").dataset.health = grade;
   document.querySelector("#storage-summary-title").textContent = titles[grade];
   document.querySelector("#storage-summary-age").textContent = smartAgeText(age);
@@ -1729,6 +1761,7 @@ function renderView(data, {view, page}) {
     } else if (page === "disks") {
       storageHealth(data);
       storageTrends(data);
+      window.revivalDashboard.focusBaySmart?.();
     } else if (page === "maintenance") {
       storageMaintenance(data);
     } else if (page === "events") {

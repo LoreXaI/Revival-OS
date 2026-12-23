@@ -201,6 +201,14 @@ def exercise(driver, url):
         assert "Completati aMule" in run("return document.querySelector('#files-location').textContent")
         click('#files-shortcuts [data-file-path="Download"]')
         wait_text("#files-entries", "trasferimento.mp4")
+        assert run("return [...document.querySelectorAll('[data-file-action]')].every(button => button.hidden)")
+        click("#files-entries tr:first-child td:nth-child(2)")
+        assert run("return document.querySelector('#files-summary').textContent === 'trasferimento.mp4' && "
+                   "document.querySelector('#files-entries tr[data-selected] input').checked && "
+                   "document.querySelector('[data-file-action=rename]').getClientRects().length > 0")
+        click("#files-clear")
+        assert run("return !document.querySelector('#files-entries input:checked') && "
+                   "document.activeElement.getAttribute('aria-label') === 'Seleziona trasferimento.mp4'")
         click("#files-mkdir")
         assert run("return document.activeElement.id === 'files-new-name' && document.querySelector('#files-operation-confirm').disabled")
         edit_name("Lavoro")

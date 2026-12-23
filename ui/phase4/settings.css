@@ -1019,3 +1019,25 @@
 @media (prefers-reduced-motion: reduce) {
   .identity-row-actions > summary::after { transition: none; }
 }
+
+/* Common surfaces for the overview, tools and settings. */
+.revival-dashboard .shell > .bar {
+  background:linear-gradient(110deg,var(--bar) 40%,color-mix(in srgb,var(--bar-accent) 10%,var(--bar)));
+}
+.revival-dashboard dialog:not(#session-check) { box-shadow:0 20px 70px #05182e38; }
+.revival-dashboard main .button.primary:not(:disabled) { box-shadow:0 2px 5px #071a2a19; }
+#overview .overview-row, #observer > .view:not(#layout,#files) > :is(.detail-section,.package-section,.package-system),
+#storage > :is([data-page="events"],[data-page="maintenance"]) > .detail-section {
+  margin-block:0 1rem; border:1px solid var(--line); border-radius:1rem;
+  padding:clamp(.85rem,2vw,1.35rem); background:var(--panel);
+}
+#overview .volume-overview {
+  background:linear-gradient(110deg,var(--panel) 30%,color-mix(in srgb,var(--accent-bg) 65%,var(--panel)));
+}
+#overview .overview-row a { text-decoration:none; }
+#overview .overview-row a:hover { text-decoration:underline; }
+#overview .overview-row a::after { content:" ›"; }
+.revival-dashboard main :is(select,input[type="checkbox"],input[type="radio"]) { accent-color:var(--accent); }
+.revival-dashboard main :is(summary,button:not(:disabled),select:not(:disabled)) { cursor:pointer; }
+.revival-dashboard main .table-wrap thead { background:var(--rail); }
+.revival-dashboard main .table-wrap tbody tr:hover { background:color-mix(in srgb,var(--accent-bg) 55%,transparent); }
