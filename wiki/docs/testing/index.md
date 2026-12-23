@@ -1,12 +1,12 @@
 # Collaudi
 
-[rTorrent e risoluzione dei magnet](rtorrent.md) documenta il blocco con peer connesso, la correzione nella candidata 1.91 e il confronto ARM926.
+[rTorrent e risoluzione dei magnet](rtorrent.md) documenta la ricerca chiusa, il blocco con peer connesso, la correzione nella candidata 1.91 e il confronto ARM926.
 
 [Origini dell'avvio e programmazione NOR](boot-nor.md) raccoglie la prima prova fisica, il replay delle interruzioni e la verifica dei margini del kernel per la 1.91.
 
 [BAY-01 · Avvio dei dischi](bay-01.md) confronta la sequenza software QNAP e Revival OS e indica quali misure servono per ricostruire l'alimentazione delle baie.
 
-[Primo volume e frontale della dashboard](../domains/dashboard.md#primo-volume-dati-e-frontale) raccoglie la prova ARM926 di creazione del volume, accesso SMB3 e verifica in Firefox.
+[Primo volume e frontale della dashboard](../domains/dashboard.md#primo-volume-dati-e-frontale) raccoglie la prova ARM926 di creazione del volume, accesso SMB3 e verifica in Firefox. [Dischi e volumi](../domains/dashboard.md#dischi-e-volumi) documenta anche le porte SATA e la selezione in Esplora file.
 
 **SYS-01 · Protezione storage.** [Consegna dei campioni, contesa e ripresa](sys-01-functional.md) documenta la correzione integrata nella candidata 1.91, le prove di guasto in laboratorio e la verifica sul NAS. La politica termica resta invariata.
 

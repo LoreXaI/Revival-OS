@@ -1,6 +1,14 @@
 # rTorrent e risoluzione dei magnet
 
-**Candidata 1.91 · RT-MAGNET-01.** Il client di P4 può restare su un nome provvisorio `.meta` anche con un peer connesso che offre i metadati. In QEMU ARM926 la correzione risolve il nome senza attendere un altro messaggio e conserva la pausa di [Download Station](../domains/applications.md). L’episodio osservato sul TS-419P+ resta da attribuire. La patch riguarda i sorgenti della candidata e attende il turno congiunto sul NAS.
+**Candidata 1.91 · RT-MAGNET-01.** Il client di P4 può restare su un nome provvisorio `.meta` anche con un peer connesso che offre i metadati. In QEMU ARM926 la correzione risolve il nome senza attendere un altro messaggio e conserva la pausa di [Download Station](../domains/applications.md). L’episodio osservato sul TS-419P+ resta da attribuire. La base P4 osservata con la dashboard 858ce2c include già questa correzione.
+
+## Magnet fermo con rTorrent in esecuzione
+
+**RT-MAGNET-02 · candidata 1.91, 4ea6c1b.** Due letture della coda sul TS-419P+ hanno mostrato un magnet in attesa con avvio richiesto, sessione chiusa e nessun peer. rTorrent rispondeva, con 181 nodi DHT. Il numero di nodi non dice se un peer possiede i metadati di quello specifico magnet. La causa della chiusura resta aperta.
+
+Con rTorrent ARM e un peer locale, chiudere deliberatamente la sessione dei soli metadati riproduce lo stato osservato. Ripetere il solo avvio la lascia chiusa. **Riprova ricerca** riallinea lo stato con arresto e avvio della singola ricerca. La richiesta è esplicita e il gestore ricontrolla lo stato dei metadati. Restano esclusi i trasferimenti attivi, le verifiche e le sessioni protette. Quando i metadati arrivano, **Continua** mostra il piano dei dati. Vedi [procedura](../flows/torrent-update.md) e [prove della candidata](../domains/dashboard.md#dischi-e-volumi).
+
+Il test ARM usa il gestore della candidata. La composizione offline per P4 riapplica la modifica al gestore con il controllo di ammissione di e4630be. La prova sul NAS dopo l’aggiornamento resta da svolgere.
 
 ## Perché il file .torrent può funzionare
 

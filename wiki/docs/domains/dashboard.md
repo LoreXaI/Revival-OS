@@ -15,7 +15,7 @@ All’apertura, dopo una ricarica e alla riattivazione della scheda, **Verifica 
 | Area | Informazioni e funzioni |
 | --- | --- |
 | **Panoramica** | Avviso storage attivo, disponibilità del volume dati, stato RAID e riepilogo di attività. |
-| **Archiviazione** | Volumi e RAID, dischi e SMART, manutenzione, eventi e preparazione dischi secondo il profilo. |
+| **Archiviazione** | Dischi e volumi, manutenzione ed eventi. Gli amministratori possono gestire il RAID. |
 | **File e accessi** | Esplora file, permessi per cartella, identità Linux, utenti Samba, SMB, NFS e SFTP dati. |
 | **Rete** | Interfacce e traffico, indirizzamento IPv4, accesso HTTPS e accesso remoto. |
 | **Applicazioni** | Download Station e Revival Media, secondo i componenti disponibili. |
@@ -27,11 +27,23 @@ La Panoramica carica gli asset della sola consultazione iniziale. Le viste opera
 
 ## Primo volume dati e frontale
 
-Nella candidata 1.91, **Archiviazione → Preparazione dischi** presenta **Crea il volume dati principale** quando il NAS riconosce due dischi SATA interni vergini idonei e il volume principale è ancora da configurare. Entra con un amministratore, scegli esplicitamente i due dischi, verifica il piano e leggi l’identità e gli effetti sui dati prima di confermare. Il piano crea e registra il RAID1. Usa poi **Monta volume** per abilitarne l’accesso. Con il volume in lettura e scrittura la dashboard apre i percorsi per utenti e condivisioni. Le concessioni si assegnano esplicitamente.
+Nella candidata 1.91, **Archiviazione → Dischi e volumi → Gestione RAID** presenta **Crea il volume dati principale** quando il NAS riconosce due dischi SATA interni vergini idonei e il volume principale è ancora da configurare. Entra con un amministratore, scegli esplicitamente i due dischi, verifica il piano e leggi l’identità e gli effetti sui dati prima di confermare. Il piano crea e registra il RAID1. Usa poi **Monta volume** per abilitarne l’accesso. Con il volume in lettura e scrittura la dashboard apre i percorsi per utenti e condivisioni. Le concessioni si assegnano esplicitamente.
 
 Per una prima configurazione Samba, apri **File e accessi → Utenti Samba** dopo aver montato il volume in scrittura. **Configura SMB in lettura e scrittura** inizializza il registro degli accessi vuoto quando il servizio è ancora da configurare. Scegli poi a quale utente concedere l’accesso e avvia Samba da **Stato servizi**. Gli utenti Linux e gli utenti dedicati a Samba possono ricevere concessioni secondo le regole della condivisione.
 
-Il frontale in **Volumi e RAID**, **Dischi e SMART** e **Preparazione dischi** mostra le posizioni attestate dal NAS. Per i dischi con sede ignota usa l’elenco per identità. Le fasce collegano solo le baie contigue dello stesso gruppo. Il collegamento tra controller, porta e baia frontale sul TS-419P+ attende [verifica fisica](../testing/bay-01.md). La selezione apre dettagli e azioni. La destinazione da preparare si sceglie separatamente nel modulo. Il disegno è elaborato nel browser con gli asset storage già caricati a richiesta.
+### Dischi e volumi
+
+Nella candidata 1.91 (4ea6c1b), **Panoramica** mostra il frontale una sola volta. Seleziona un disco per vedere a quale volume appartiene. **SMART** apre la scheda del disco e permette di confrontarla con le altre. **Gestione RAID** apre configurazione, partizioni e operazioni consentite. La scelta del disco nel piano resta esplicita. I collegamenti precedenti e il pulsante Indietro continuano a funzionare.
+
+Il primo inventario completo del controller 7042 legge da sysfs il numero di porta SATA e, quando disponibile, l’identità WWID usata da SMART. Il servizio conserva in RAM la corrispondenza per quella connessione. Un nuovo inserimento o un riavvio cambia la chiave. La cache serve solo alla visualizzazione. Non aggiunge interrogazioni SMART, timer o risvegli programmati. Se manca il numero della porta, la vista mostra i dischi rilevati con il nome ATA disponibile. L’ordine di Linux non identifica i vassoi. La corrispondenza fisica sul TS-419P+ attende [verifica sul banco](../testing/bay-01.md).
+
+**Esplora file** permette di selezionare la riga o l’icona e apre la cartella dal nome. La barra della selezione mostra le azioni consentite. Esc o × annullano la selezione. Nei testi dei comandi abbiamo seguito le [indicazioni di Designers Italia](https://designers.italia.it/design-system/fondamenti/linguaggio/) e usato la [raccolta di formule ricorrenti](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) come promemoria di revisione.
+
+[Panoramica](../testing/evidence/dashboard/baie-v2/sata-1280.png) · [SMART](../testing/evidence/dashboard/baie-v2/smart-1280.png) · [Gestione RAID](../testing/evidence/dashboard/baie-v2/gestione-1280.png) · [Telefono](../testing/evidence/dashboard/baie-v2/volumi-320.png) · [Esplora file](../testing/evidence/dashboard/baie-v2/file.png)
+
+**BAIE-02.** In Firefox su dati sintetici la panoramica conserva 12 richieste oltre al documento a 320, 390, 768 e 1280 px. I cinque asset modificati che usa crescono di 3.045 byte compressi. Il guest ARM926 ha servito tutti i 44 asset attesi. La prova copre anche il [percorso magnet](../testing/rtorrent.md). Restano da misurare i costi fisici e da verificare la numerazione sul NAS. Per tornare alla versione precedente usare il [percorso di ripristino](../flows/update-recovery.md) con la coppia P4 precedente. [Esiti](../testing/evidence/dashboard/baie-v2/results.json) · [Manifesto](../testing/evidence/dashboard/baie-v2/manifest.json) · [Impronte](../testing/evidence/dashboard/baie-v2/SHA256SUMS.txt)
+
+### Collaudo precedente del primo volume
 
 Il tema chiaro è quello iniziale. La scelta del tema scuro si conserva nel browser. In QEMU ARM926 due dischi sintetici hanno superato creazione e rimontaggio del RAID1. Un utente Linux collegato a Samba ha scritto, riletto e rimosso un file tramite SMB3 cifrato. [Schermata chiara](../testing/evidence/dashboard/baie-v1/frontale-chiaro.png) · [Schermata scura](../testing/evidence/dashboard/baie-v1/frontale-scuro.png) · [Esiti](../testing/evidence/dashboard/baie-v1/results.json) · [Manifesto](../testing/evidence/dashboard/baie-v1/manifest.json) · [Impronte](../testing/evidence/dashboard/baie-v1/SHA256SUMS.txt)
 

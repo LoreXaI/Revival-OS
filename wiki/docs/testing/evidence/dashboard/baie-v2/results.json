@@ -1,0 +1,137 @@
+{
+  "campaign": "BAIE-02 / RT-MAGNET-02",
+  "pre_patch": {
+    "build": "858ce2c + P4",
+    "hardware": "TS-419P+",
+    "source": "dashboard HTTPS, due letture della coda",
+    "disks": 2,
+    "bay": null,
+    "dht_nodes": 181,
+    "peers": 0,
+    "metadata_only": true,
+    "metadata_pending": true,
+    "started": true,
+    "open": false,
+    "active": false,
+    "checking": false,
+    "tracker": "DHT"
+  },
+  "firefox": {
+    "resources_before_and_after": [
+      {
+        "resources": [
+          "/api/admin",
+          "/api/session",
+          "/api/storage-layout",
+          "/api/telemetry",
+          "/dashboard-assets.js",
+          "/login.css",
+          "/login.js",
+          "/observer.js",
+          "/settings.css",
+          "/storage.css",
+          "/style.css",
+          "/view-storage-recovery.js"
+        ],
+        "scroll": 320,
+        "width": 320
+      },
+      {
+        "resources": [
+          "/api/admin",
+          "/api/session",
+          "/api/storage-layout",
+          "/api/telemetry",
+          "/dashboard-assets.js",
+          "/login.css",
+          "/login.js",
+          "/observer.js",
+          "/settings.css",
+          "/storage.css",
+          "/style.css",
+          "/view-storage-recovery.js"
+        ],
+        "scroll": 390,
+        "width": 390
+      },
+      {
+        "resources": [
+          "/api/admin",
+          "/api/session",
+          "/api/storage-layout",
+          "/api/telemetry",
+          "/dashboard-assets.js",
+          "/login.css",
+          "/login.js",
+          "/observer.js",
+          "/settings.css",
+          "/storage.css",
+          "/style.css",
+          "/view-storage-recovery.js"
+        ],
+        "scroll": 768,
+        "width": 768
+      },
+      {
+        "resources": [
+          "/api/admin",
+          "/api/session",
+          "/api/storage-layout",
+          "/api/telemetry",
+          "/dashboard-assets.js",
+          "/login.css",
+          "/login.js",
+          "/observer.js",
+          "/settings.css",
+          "/storage.css",
+          "/style.css",
+          "/view-storage-recovery.js"
+        ],
+        "scroll": 1280,
+        "width": 1280
+      }
+    ],
+    "checks": [
+      "menu interno, SMART e storico per identità, cambio disco, ispezione e piano senza preselezione",
+      "zoom 200%, tastiera, tema scuro",
+      "telemetria e viste nascoste",
+      "coda magnet, ripresa e conferma",
+      "selezione, trascinamento e operazioni file"
+    ],
+    "result": "PASS"
+  },
+  "chromium": {
+    "viewports_px": [
+      320,
+      390,
+      768,
+      1080
+    ],
+    "case": "Esplora file su fixture isolata",
+    "result": "PASS"
+  },
+  "gzip_bytes": {
+    "all_44": [
+      190935,
+      195502
+    ],
+    "changed_overview": [
+      55978,
+      59023
+    ],
+    "explorer": [
+      10347,
+      11391
+    ]
+  },
+  "host": "PASS cache, sostituzione, WWID duplicato e cambio diskseq durante la lettura",
+  "arm926": "PASS primo volume e persistenza su dischi sintetici. Guest HTTPS separato con 44 asset identici, accesso e apertura dettagli RAID.",
+  "qemu_user": {
+    "extended": 12,
+    "automatic": 3,
+    "result": "PASS",
+    "test": "rTorrent con peer locale, chiusura indotta, ripresa esplicita, conferma separata"
+  },
+  "physical_after": null,
+  "cpu_after": null
+}
