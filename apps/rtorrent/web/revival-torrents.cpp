@@ -1428,21 +1428,39 @@ std::string quoteCommand(const std::string& value) {
     return quoted + '"';
 }
 
-bool emptyMagnetDirectory(const std::string& path) {
+// admin-broker uses 0117 for its socket. Inheriting that file mask for
+// mkdir(0755) left the daemon unable to look up even its own .meta file.
+bool createMagnetDirectory(const std::string& path) {
+    // One single-threaded helper per request. Keep the mask local to mkdir.
+    const auto mask = umask(0077);
+    const int result = mkdir(path.c_str(), 0700);
+    const int error = errno;
+    umask(mask);
+    if (!result) return true;
+    if (error != EEXIST) throw Destination{};
+    return false;
+}
+
+void checkEmptyMagnetDirectory(const std::string& path, bool legacy) {
     Descriptor fd{open(path.c_str(), O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)};
     struct stat identity{};
     if (fd.fd < 0 || fstat(fd.fd, &identity) || identity.st_uid != PEER_UID ||
-        (identity.st_mode & (S_IWGRP | S_IWOTH))) return false;
+        (identity.st_mode & (S_IWGRP | S_IWOTH))) throw Destination{};
+    const auto mode = identity.st_mode & 07777;
+    const bool repair = legacy && mode == 0640;
+    if (!repair && (mode & 0700) != 0700) throw Destination{};
     auto closeEntries = [](DIR* directory) { closedir(directory); };
     std::unique_ptr<DIR, decltype(closeEntries)> entries(fdopendir(fd.fd), closeEntries);
-    if (!entries) return false;
+    if (!entries) throw Destination{};
     fd.fd = -1;
     errno = 0;
     while (const auto* entry = readdir(entries.get())) {
         const std::string_view name = entry->d_name;
-        if (name != "." && name != "..") return false;
+        if (name != "." && name != "..") throw Destination{};
     }
-    return errno == 0;
+    if (errno) throw Destination{};
+    // Only the open inode of an empty, failed, metadata-only session.
+    if (repair && fchmod(dirfd(entries.get()), mode | S_IXUSR)) throw Destination{};
 }
 
 void checkMagnetDirectory(Rpc& rpc, const std::string& folder) {
@@ -1470,9 +1488,17 @@ Json magnetStatus(Rpc& rpc, const std::string& hash) {
 // d.start alone then leaves it closed. Only retry on explicit user action.
 void retryMetadata(Rpc& rpc, const std::string& hash) {
     if (!property(rpc, hash, "d.revival_metadata_only") || !property(rpc, hash, "d.is_meta") ||
-        !custom(rpc, hash, "revival_hold").empty() || property(rpc, hash, "d.hashing") ||
+        !custom(rpc, hash, "revival_hold").empty() ||
         property(rpc, hash, "d.is_hash_checking") || property(rpc, hash, "d.is_active") ||
         property(rpc, hash, "d.is_open")) throw VerificationPending{};
+    if (property(rpc, hash, "d.hashing")) {
+        // A failed initial open leaves d.hashing set even though no check
+        // is running. Never interrupt a queued or running verification.
+        if (!property(rpc, hash, "d.hashing_failed")) throw VerificationPending{};
+        const auto folder = normalizeDirectory(rpc.text(rpc.call("d.directory", target(rpc, hash).get()).get()));
+        if (folder != defaultDirectory(rpc) + "/Torrent-" + hash) throw Destination{};
+        checkEmptyMagnetDirectory(JAIL_ROOT + folder, true);
+    }
     if (property(rpc, hash, "d.state"))
         rpc.call("d.stop", target(rpc, hash).get());
     // Recheck before dispatch. The daemon also locks the resolved payload.
@@ -1493,7 +1519,7 @@ Json importMagnet(std::string magnet, std::string_view completion, bool probe, b
             throw Duplicate{identity.hash};
         }
         if (property(rpc, identity.hash, "d.is_meta") && !property(rpc, identity.hash, "d.is_open") &&
-            !property(rpc, identity.hash, "d.hashing"))
+            (!property(rpc, identity.hash, "d.hashing") || property(rpc, identity.hash, "d.hashing_failed")))
             retryMetadata(rpc, identity.hash);
         return magnetStatus(rpc, identity.hash);
     }
@@ -1504,8 +1530,8 @@ Json importMagnet(std::string magnet, std::string_view completion, bool probe, b
     // Reserve the entire root while the payload manifest is unknown. A failed
     // native load can leave an empty root behind, so verify it before retry.
     checkMagnetDirectory(rpc, folder);
-    const bool created = mkdir(hostPath.c_str(), 0755) == 0;
-    if (!created && (errno != EEXIST || !emptyMagnetDirectory(hostPath))) throw Destination{};
+    const bool created = createMagnetDirectory(hostPath);
+    if (!created) checkEmptyMagnetDirectory(hostPath, false);
     auto args = target(rpc);
     rpc.string(args.get(), magnet);
     rpc.string(args.get(), "d.directory_base.set=" + quoteCommand(folder));

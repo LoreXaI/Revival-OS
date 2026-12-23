@@ -235,7 +235,8 @@ def bridge_checks(args, root):
             command.append(json.dumps(options))
         if isinstance(body, dict):
             body = json.dumps(body).encode()
-        result = subprocess.run(command, input=body or b"", capture_output=True, timeout=10)
+        # The production admin broker passes its socket umask through execve.
+        result = subprocess.run(command, input=body or b"", capture_output=True, timeout=10, umask=0o117)
         assert result.returncode in allowed, (action, result.returncode, result.stdout, result.stderr)
         return json.loads(result.stdout)
 
@@ -250,6 +251,7 @@ def bridge_checks(args, root):
         automatic_magnet_check(args, root, call, rows, payload)
         forced_update_checks(args, root, call, rows, payload, explicit_standard=True)
         return
+    legacy_magnet_directory(args, root, call, rows)
     magnet_checks(args, root, call, rows, payload)
 
     for path, contents in payload:
@@ -739,6 +741,7 @@ def prepared_magnet_checks(args, root, call, rows, payload):
         assert call("prepare-magnet", {"magnet": uri})["hash"] == digest
         wait_for("prepared magnet waits for metadata", lambda: rpc("d.is_meta", digest) == 1)
         assert rows()[digest]["metadata_only"] and rows()[digest]["metadata_pending"]
+        assert staging.stat().st_mode & 0o777 == 0o700
         wait_for("active metadata lookup", lambda: rpc("d.is_active", digest))
         retry = {"hash": digest, "retry_metadata": True}
         assert call("resume", retry, allowed=(4,))["error"] == "torrent_verification_pending"
@@ -779,6 +782,37 @@ def prepared_magnet_checks(args, root, call, rows, payload):
     print("PASS magnet metadata-only through restart, reuse preview and explicit data confirmation")
 
 
+def legacy_magnet_directory(args, root, call, rows):
+    digest = "1234567890ABCDEF1234567890ABCDEF12345678"
+    folder = root / "downloads" / f"Torrent-{digest}"
+    link = f"magnet:?xt=urn:btih:{digest}&tr=http%3A%2F%2F127.0.0.1%3A1%2Fannounce"
+    retry = {"hash": digest, "retry_metadata": True}
+    with daemon(args, root, config=CONFIG) as rpc:
+        folder.mkdir()
+        folder.chmod(0o640)
+        rpc("load.start_verbose", "", link, f"d.directory_base.set={folder}", "d.custom.set=revival_metadata_only,1")
+        wait_for("legacy magnet cannot open .meta", lambda: rpc("d.hashing_failed", digest))
+        item = rows()[digest]
+        assert item["started"] and item["check_phase"] == "initial" and not item["checking"]
+        assert not item["open"] and not item["active"]
+        folder.chmod(0o700)
+        sentinel = folder / "existing"
+        sentinel.write_bytes(b"keep")
+        folder.chmod(0o640)
+        assert call("resume", retry, allowed=(4,))["error"] == "torrent_destination"
+        assert folder.stat().st_mode & 0o777 == 0o640
+        folder.chmod(0o700)
+        assert sentinel.read_bytes() == b"keep"
+        sentinel.unlink()
+        folder.chmod(0o640)
+        assert call("resume", retry)["accepted"]
+        wait_for("metadata lookup after directory repair", lambda: rpc("d.is_active", digest))
+        assert folder.stat().st_mode & 0o777 == 0o740
+        assert rpc("d.is_meta", digest) and rpc("d.revival_metadata_only", digest)
+        assert call("remove", {"hash": digest})["accepted"]
+    print("PASS failed initial open, nonempty directory refused, owner traversal restored")
+
+
 def magnet_checks(args, root, call, rows, payload):
     seed_root = root / "seed"
     seed_destination = seed_root / "downloads" / "Magnet"
@@ -793,6 +827,8 @@ def magnet_checks(args, root, call, rows, payload):
         assert call("add", {"magnet": link})["hash"] == magnet
         wait_for("isolated pending magnet", lambda: rows()[magnet]["metadata_pending"])
         assert Path(rows()[magnet]["directory"]) == magnet_root
+        assert magnet_root.stat().st_mode & 0o777 == 0o700
+        wait_for("magnet opened under broker umask", lambda: rpc("d.is_active", magnet))
         assert rpc("d.save_full_session", magnet)
 
     with daemon(args, seed_root, config=CONFIG) as seed, daemon(args, root, config=CONFIG) as rpc:
