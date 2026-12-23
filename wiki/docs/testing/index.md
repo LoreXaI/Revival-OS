@@ -51,3 +51,9 @@ python3 buildroot/thermal-autonomy/test-adaptive-fan.py
 Le prove Firefox richiedono anche `firefox` e `geckodriver`. Per il controllo di rilascio, passa `--public` con la directory degli asset web estratti dall'immagine finale. Per le fixture QEMU, consulta `--help` nella versione dello script che corrisponde al sorgente in prova. Usa immagini e dischi di laboratorio separati. [Test Firefox](https://github.com/LoreXaI/Revival-OS/blob/main/ui/phase4/test-settings.py) · [Profili di build](https://github.com/LoreXaI/Revival-OS/blob/main/buildroot/README.md)
 
 Le verifiche dei sensori tramite fixture simulano gli ingressi. I tempi di standby ATA, la risposta del PIC e il comportamento termico dipendono anche dai dischi, dal controller e dallo chassis. La qualifica fisica documentata riguarda il TS-419P+ e il suo RAID1 a due membri. [Perimetro fisico della RC25](rc25.md#perimetro-della-qualifica)
+
+## Revisione visiva della dashboard
+
+Per ogni vista registrare compito, ruolo, tema, larghezza utile, stato iniziale e risultato atteso. Eseguire il percorso con dati sintetici distinguibili e ripeterlo in uno stato critico. In Esplora file, per esempio, provare a scegliere il file corretto fra nomi simili e verificare quale nome apre il comando **Rinomina**. Una schermata già selezionata non dimostra che la scelta fosse comprensibile.
+
+Seguire la [procedura di confronto](../domains/dashboard.md#come-valutare-una-nuova-interfaccia). Riportare separatamente il giudizio visivo, le azioni provate e i limiti di accessibilità e prestazioni. Per tornare alla versione precedente della procedura consultare il piano e il design al commit `6da3ef8`. Questa modifica documentale lascia invariati firmware e dashboard installati.

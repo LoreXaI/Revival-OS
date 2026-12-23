@@ -2,6 +2,8 @@
 
 La console del TS-419P+ serve a capire se i dati sono accessibili, individuare cosa richiede attenzione e intervenire sul componente giusto. La Panoramica risponde a queste domande prima di mostrare le metriche di attività. La stessa gerarchia guida le viste operative. Ogni vista identifica l’oggetto gestito, espone lo stato utile alla decisione e mette l’azione accanto al suo destinatario. Questo documento descrive il design di riferimento. Evidenze, priorità e sequenza di implementazione sono nel [piano canonico](dashboard-plan.md).
 
+Per richieste estetiche applicare la [procedura visiva](ui-review.md). Il riferimento grafico esplicito dell’utente guida l’integrazione. Una console può avere personalità, ritmo e profondità mantenendo il costo di presentazione sul client. Conservare il significato dei dati, i ruoli e le protezioni anche quando la composizione cambia.
+
 ## Profili e compiti
 
 | Profilo | Ingresso | Compito principale |
@@ -19,7 +21,7 @@ La navigazione permanente ha **Panoramica** e cinque aree. Ogni funzione ha una 
 
 | Area | Destinazioni |
 | --- | --- |
-| **Archiviazione** | Volumi e RAID · Dischi e SMART · Manutenzione storage · Eventi storage · Preparazione dischi |
+| **Archiviazione** | Dischi e volumi (Panoramica, SMART, Gestione RAID) · Manutenzione · Eventi |
 | **File e accessi** | Esplora file · Permessi per cartella · Utenti e gruppi Linux · Utenti Samba · Samba (SMB) · NFS · SFTP dati |
 | **Rete** | Interfacce e traffico · Indirizzamento IPv4 · Accesso HTTPS · Accesso remoto (SSH e Telnet secondo profilo) |
 | **Applicazioni** | Download Station, con accesso alle impostazioni rTorrent e aMule dalla vista relativa · Revival Media |
@@ -34,23 +36,23 @@ La barra comune raccoglie il marchio, la navigazione compatta e **Console** per 
 ```text
 Panoramica                         Dati ricevuti alle 14:32 · Aggiorna dati
 
-Avviso attivo · Baia 2 · Errori SATA                       Dischi e SMART →
+Avviso attivo · Baia 2 · Errori SATA                       SMART →
 
 Volume dati    1,5 TB disponibili su 2 TB · Lettura e scrittura
-RAID           Regolare                                   Volumi e RAID →
+RAID           Regolare                                   Dischi e volumi →
 
 CPU 70 % · RAM disponibile 236 MiB · SoC 34,3 °C · Tempo di attività 4 g 19 h
 Rete           Ricezione 1,2 MiB/s · Invio 43 KiB/s    Interfacce e traffico →
 ```
 
-In assenza di un episodio attivo, la riga dell’avviso lascia spazio al volume. Lo storico rimane in **Eventi storage**. Con un episodio in corso, anche dopo la presa visione, mostra il fatto, la baia quando disponibile e un collegamento diretto a **Dischi e SMART**. Il volume riporta separatamente stato del mount, accesso, capacità e salute RAID. Su schermo stretto i valori vanno a capo mantenendo ordine di lettura e link. A 390 × 700 CSS px, con un avviso attivo e i dati disponibili, avviso e stato del volume sono leggibili nel primo schermo.
+In assenza di un episodio attivo, la riga dell’avviso lascia spazio al volume. Lo storico rimane in **Eventi**. Con un episodio in corso, anche dopo la presa visione, mostra il fatto, la baia quando disponibile e un collegamento diretto a **SMART**. Il volume riporta separatamente stato del mount, accesso, capacità e salute RAID. Su schermo stretto i valori vanno a capo mantenendo ordine di lettura e link. A 390 × 700 CSS px, con un avviso attivo e i dati disponibili, avviso e stato del volume sono leggibili nel primo schermo.
 
 ## Viste operative
 
 | Vista | Prima della scelta | Dettagli e azioni |
 | --- | --- | --- |
-| **Volumi e RAID** | Una riga per array e volume, con stato, membri, modalità e capacità confrontabili. | Identità dei dispositivi, filesystem, percorsi e modalità tecniche restano disponibili. La preparazione dei dischi mostra destinazione e conseguenze prima di confermare. |
-| **Dischi e SMART** | Una riga per baia. Salute, causa di avviso, freschezza e alimentazione hanno etichette distinte. Temperatura e contatori principali restano confrontabili tra baie. | Il dettaglio della baia rende accessibili modello, appartenenza RAID, attributi, prova firmware, standby, soglie, ID consentito e storico. La presa visione preserva l’avviso attivo. |
+| **Dischi e volumi** | Frontale nella sola Panoramica. La selezione evidenzia stato, membri, capacità e azioni nel dettaglio. | Identità dei dispositivi, filesystem, percorsi e modalità tecniche restano disponibili. La preparazione dei dischi mostra destinazione e conseguenze prima di confermare. |
+| **SMART** | Schede o righe confrontabili per disco rilevato. Salute, causa di avviso, freschezza e alimentazione hanno etichette distinte. Temperatura e contatori principali restano confrontabili tra baie. | Il dettaglio della baia rende accessibili modello, appartenenza RAID, attributi, prova firmware, standby, soglie, ID consentito e storico. La presa visione preserva l’avviso attivo. |
 | **Download Station** | Toolbar della coda per aggiunta, ricerca e filtri. In riga, nome, stato e avanzamento con i valori confrontabili allineati. La selezione nomina esplicitamente il torrent cui si applicano i comandi. | Disponibilità di rTorrent e aMule, informazioni di trasferimento, priorità e opzioni di verifica restano consultabili. Nel dialogo di aggiunta mantenere destinazione, esiti dell’ispezione e scelta tra riuso sul posto e cartella separata. |
 | **Aggiornamenti e pacchetti** | Una riga **Sistema in uso** con versione e modalità della root. **Aggiorna il sistema** e **Installa un pacchetto** hanno ciascuno il proprio file e stato. | Mantenere verifica della firma, preparazione, attivazione, inventario, ripristino e rimozione applicativa. I comandi indicano se agiscono sull’immagine di sistema o su un pacchetto. |
 | **Esplora file, identità e permessi** | Percorso, origine, elemento selezionato e permesso effettivo orientano l’azione. Gli elenchi di utenti e gruppi mantengono leggibili identità e concessioni. | La toolbar gestisce le azioni sulla raccolta. Le azioni locali stanno vicino alla riga o esplicitano la selezione. Nei dialoghi di spostamento o rimozione restano visibili origine, destinazione ed effetti. |
@@ -61,7 +63,7 @@ Con i dati del caso SATA, la riga mostra **Baia 2 · sdc**, **Attenzione · Erro
 
 ### Continuità dei contenuti
 
-In caso di ripristino, **Volumi e RAID** mostra il nome del volume, la fase e il prossimo passaggio utile. Lo stato di montaggio mantiene la sua fonte e le sue etichette. La barra di avanzamento ha un nome accessibile e il valore è leggibile anche come testo. L’eventuale tempo residuo è una stima della fase MD. In **Preparazione dischi** una separazione visiva distingue l’attività osservata dalle azioni applicabili. Il piano di conferma resta associato al volume e alla destinazione verificati. La rilettura conserva focus e ricambio finché esistono, mentre la perdita del candidato richiede una nuova selezione.
+In caso di ripristino, **Dischi e volumi** mostra il nome del volume, la fase e il prossimo passaggio utile. Lo stato di montaggio mantiene la sua fonte e le sue etichette. La barra di avanzamento ha un nome accessibile e il valore è leggibile anche come testo. L’eventuale tempo residuo è una stima della fase MD. In **Gestione RAID** una separazione visiva distingue l’attività osservata dalle azioni applicabili. Il piano di conferma resta associato al volume e alla destinazione verificati. La rilettura conserva focus e ricambio finché esistono, mentre la perdita del candidato richiede una nuova selezione.
 
 Per ogni modifica tenere traccia di campo, unità, origine, stati, condizioni di accesso e azioni disponibili. Indicare il punto in cui ognuno si consulta prima e dopo. Preservare valori esatti, nomi, filtri, scorciatoie, comandi e messaggi operativi. I dettagli spostati rimangono raggiungibili dalla stessa entità con tastiera e touch. Stato in corso, guasto, freschezza ed effetti dell’azione rimangono visibili al momento della decisione. La ricerca dichiara il suo ambito, per esempio **Cerca nella pagina corrente** quando il filtro è locale alla pagina.
 
@@ -93,9 +95,10 @@ Usare l’italiano per stato e azione e conservare i nomi tecnici RAID, SMART, S
 
 ## Composizione, densità e accessibilità
 
-- Usare un piano di lavoro continuo con un titolo, una riga di contesto quando serve, sezioni separate, righe allineate e dettaglio espandibile. Riservare superfici distinte agli avvisi con una decisione, ai dialoghi e alle prove temporanee. Un controllo primario per compito, azioni secondarie accanto all’entità anche su schermi larghi. Le tabelle ampie usano la larghezza disponibile.
-- Usare `system-ui` con interlinea 1,4–1,5. Titoli di vista 24–28 px, titoli di sezione 17–18 px, corpo e azioni principali 15–16 px, metadati, intestazioni tabellari e controlli densi 13–14 px. Numeri tabulari nelle colonne e monospace per ID, percorsi, comandi e log. Usare la cassa normale per etichette e intestazioni, conservando gli acronimi. Il marchio **Revival OS** è un’unica etichetta leggibile, con il pittogramma esistente.
-- Usare spaziatura su multipli di 4 px, sezioni separate da 16–24 px, righe desktop 36–40 px e bersagli touch da 44 px nelle azioni frequenti. Consentire il ritorno a capo di percorsi, stati e controlli con testo lungo.
+- Scegliere la composizione dal compito. Un frontale con dettaglio laterale rende leggibile una relazione fisica, le colonne aiutano a confrontare misure e un menu interno evita di duplicare pagine. Lasciare in vista azione primaria e segnali critici. Avvicinare comandi e destinatari. Espandere sul posto i particolari occasionali.
+- Regolare tipografia e spazi guardando la vista intera. Le misure del [piano](dashboard-plan.md#design-rinnovato) sono punti di partenza. Usare il peso e la scala per separare oggetto, stato, dato e azione. Controllare nomi lunghi, leggibilità dei dettagli, cifre tabulari nelle colonne e comportamento al cambio di larghezza. Conservare il marchio **Revival OS** con il pittogramma.
+- Conservare bersagli da 44 px per le azioni touch frequenti. Consentire il ritorno a capo di percorsi, stati e controlli con testo lungo.
+- Conservare la semantica dei controlli anche quando se ne ridisegna l’aspetto. Una riga selezionabile può mostrare icona, evidenza e barra contestuale mantenendo il controllo accessibile da tastiera.
 - Usare elementi nativi per link, disclosure, tabelle, moduli e dialoghi. Il nome accessibile dei controlli include l’etichetta visibile. Rendere distinguibile il focus visibile con entrambi i temi e senza dipendere dal colore. Annunciare cambi di stato ed esiti significativi, con aggiornamenti numerici silenziosi. Ripristinare il focus dopo una chiusura o un refresh che interessa righe e controlli.
 - A 320 CSS px il documento scorre verticalmente. Per i confronti tabellari ampi usare una regione di scorrimento nominata, operabile da tastiera, con intestazioni e identità di riga riconoscibili. Provare nomi lunghi, zoom al 200%, tastiera, touch e preferenza di movimento ridotto.
 
@@ -118,7 +121,9 @@ Avviso e criticità associano testo e segno al colore. Le serie di rete usano ve
 
 ### Controllo dei pattern generici
 
-Eliminare griglie di KPI indistinti, pillole e icone ornamentali, gradienti, ombre decorative, animazioni d’ingresso, intestazioni duplicate, testi riempitivi e grafici privi di domanda operativa. Sostituire la scheda della versione installata con una riga di stato e il doppio marcatore nel menu con il trattamento unico di selezione. Conservare la fascia di guasto, il focus sulla baia, la barra di capacità e i dialoghi con effetti da confermare. La review confronta le viste renderizzate sugli stessi compiti. Ogni scelta visiva ha una funzione riconoscibile e l’esito atteso è zero pattern generici confermati. [Criteri di chiusura](dashboard-plan.md#criteri-di-chiusura)
+Verificare il risultato nel browser. Ombre, gradienti, icone, illustrazioni e pannelli possono distinguere livelli, dare forma all’hardware e sostenere l’identità del prodotto. Ridurli se competono con gli stati importanti. Correggere anche la piattezza che fa sembrare equivalenti titolo, allarme, metadato e azione. Mantenere distinguibili attenzione, selezione, focus e conferma.
+
+Confrontare [alternative e modello](ui-review.md#fedeltà-al-modello-fornito) sullo stesso compito. Registrare la motivazione e l’effetto visibile delle modifiche. I controlli automatici aiutano a trovare difetti. Il giudizio visivo richiede l’esame della pagina renderizzata secondo i [criteri di chiusura](dashboard-plan.md#criteri-di-chiusura).
 
 ## Confine fra client e NAS
 
