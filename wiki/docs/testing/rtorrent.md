@@ -8,7 +8,7 @@
 
 Con rTorrent ARM e un peer locale, chiudere deliberatamente la sessione dei soli metadati riproduce lo stato osservato. Ripetere il solo avvio la lascia chiusa. **Riprova ricerca** riallinea lo stato con arresto e avvio della singola ricerca. La richiesta è esplicita e il gestore ricontrolla lo stato dei metadati. Restano esclusi i trasferimenti attivi, le verifiche e le sessioni protette. Quando i metadati arrivano, **Continua** mostra il piano dei dati. Vedi [procedura](../flows/torrent-update.md) e [prove della candidata](../domains/dashboard.md#dischi-e-volumi).
 
-Il test ARM usa il gestore della candidata. La composizione offline per P4 riapplica la modifica al gestore con il controllo di ammissione di e4630be. La prova sul NAS dopo l’aggiornamento resta da svolgere.
+Il test ARM usa il gestore della candidata. La composizione offline per P4 riapplica la modifica al gestore con il controllo di ammissione di e4630be. Dopo l’[aggiornamento del TS-419P+](../domains/dashboard.md#verifica-sul-ts-419p) la coda conteneva ancora una ricerca chiusa in attesa dei metadati. Il codice servito via HTTPS include **Riprova ricerca**. Il comando non è stato inviato. La ripresa sul NAS e la causa della chiusura restano da verificare.
 
 ## Perché il file .torrent può funzionare
 

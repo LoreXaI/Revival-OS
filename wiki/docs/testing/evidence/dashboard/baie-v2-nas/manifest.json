@@ -1,0 +1,61 @@
+{
+  "topic": "dashboard",
+  "version": "baie-v2-nas",
+  "campaign": "C858CE2C-C4EA6C1B",
+  "origin": "physical",
+  "conditions": "TS-419P+, P4, candidate/1.91, stesso avvio",
+  "main": "db12f65537e361a64909293c8ba5ec70c7ff579f",
+  "sources": [
+    {
+      "path": "ui/phase4/view-storage-recovery.js",
+      "commit": "4ea6c1b13095d16d1f712e50919f184b444af6a0",
+      "sha256": "aae35a05428d564c6278b12c8ba96be4d54bed5716736e2a4e85c167f1ca9265"
+    },
+    {
+      "path": "ui/phase4/settings.js",
+      "commit": "4ea6c1b13095d16d1f712e50919f184b444af6a0",
+      "sha256": "e09aa181da9adedf2367d3510560419e540a3224d481f39ae3e6c1f9c0cde42e"
+    },
+    {
+      "path": "buildroot/full-system/storage-layout/storage-layout.c",
+      "commit": "4ea6c1b13095d16d1f712e50919f184b444af6a0",
+      "sha256": "d1c9759d8a80dcfcc98318f7979626f810a64ce7520f05688a9c5f337c035815"
+    },
+    {
+      "path": "apps/rtorrent/web/revival-torrents.cpp",
+      "commit": "4ea6c1b13095d16d1f712e50919f184b444af6a0",
+      "sha256": "8ad8d3ad37777e64e98001d4fabe11269668c13e22a10e3189d75b6aac78046d"
+    }
+  ],
+  "private_receipts": [
+    {
+      "path": "receipt.json",
+      "sha256": "36562443d6ccb0ce01177dade6008962e482cda82783d8b1565ffc00abb913c1"
+    },
+    {
+      "path": "feature-postflight.json",
+      "sha256": "6ea26dbf2cd4f7d833ace84f0af56a2fbb8808e4abf05514037b868e3cb6c7a9"
+    },
+    {
+      "path": "https-postflight.json",
+      "sha256": "77eaaace32519e89a1775b6edbe95c60690f7f7537ef6b3448dc3ef5fd32890a"
+    }
+  ],
+  "attachments": [
+    {
+      "path": "results.json",
+      "sha256": "35375d32d7075bfefb74d35703fdd5387c66408fdcf92fe3c620b8a6c75790fc"
+    }
+  ],
+  "units": "porte del controller, gradi Celsius, numero di dischi e sessioni, SHA-256 dei byte",
+  "transformation": "Proiezione dei campi di stato delle ricevute. Esclusi identificativi personali, di rete e dei dischi.",
+  "reproduce": [
+    "sha256sum -c SHA256SUMS.txt",
+    "Con archivio privato verificare live/SHA256SUMS dalla cartella della campagna, confrontare p1, prova di avvio e digest dei sei asset. Confrontare sata_port con port_no e corrispondenze SMART."
+  ],
+  "limits": [
+    "Due sole porte occupate. Nessuna prova di sostituzione o corrispondenza completa dei vassoi.",
+    "Verifica HTTPS iniziale fallita, ripetizione separata riuscita. Nessun clic sul magnet, nessuna modifica file o misura CPU.",
+    "La variante P4 conserva il controllo di ammissione di e4630be. Il rientro è stato provato su ARM926."
+  ]
+}

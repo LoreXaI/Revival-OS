@@ -1,0 +1,61 @@
+{
+  "boot": {
+    "boot_proof_sha256": "addb9d736fdde9eecfdf19ffc32d2d27e14de52b529b8c0ec054790bd2b23691",
+    "commit": "4ea6c1b13095d16d1f712e50919f184b444af6a0",
+    "p1_sha256": "eccffb21eaa1d27205af3055a632380be778e0f85a949b10e5c0e51761b59798",
+    "rollback_executed": false,
+    "verified": true
+  },
+  "storage": {
+    "controller_ports": [
+      1,
+      2
+    ],
+    "smart": [
+      {
+        "firmware": "passed",
+        "health": "good",
+        "port": 1,
+        "state": "spinning",
+        "temperature_c": 28
+      },
+      {
+        "firmware": "passed",
+        "health": "good",
+        "port": 2,
+        "state": "spinning",
+        "temperature_c": 26
+      }
+    ],
+    "smart_identity_matches": 2,
+    "verified": true
+  },
+  "raid": "[UU] idle",
+  "protection": "normal",
+  "queue": {
+    "closed_metadata_only_in_page": 1,
+    "first_page_truncated": false,
+    "metadata_only_pending_in_page": 1,
+    "retry_dispatched": false,
+    "total": 1,
+    "verified": true
+  },
+  "first_https": {
+    "error_type": "RuntimeError",
+    "verified": false
+  },
+  "https_recheck": {
+    "assets": {
+      "files.css": "476dfc606ed23e2ded3ff0ebe4bdf71fc48cfded5e4443831441495ac37812a5",
+      "files.html": "948dea74b533724c65b74c7dcc43d3ec8deb8b3c30f67d79debc7573bc227562",
+      "files.js": "351363ef3ab38227ee4f2973ccd909945c0735a66948b2593f0750534c40de5e",
+      "index.html": "2ffc8d7a6d057818cd0105cb70d8dde97fe610ecd99acfcf658b3d1e7ad0693e",
+      "view-storage-recovery.js": "aae35a05428d564c6278b12c8ba96be4d54bed5716736e2a4e85c167f1ca9265",
+      "view-torrents.js": "489df25277309d52441ad8f3392981d73b932eee1ee45bc5d0d6a60616fa6a74"
+    },
+    "ca_and_host_verified": true,
+    "verified": true
+  },
+  "physical_file_operations": false,
+  "physical_torrent_mutations": false
+}

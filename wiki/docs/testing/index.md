@@ -6,7 +6,7 @@
 
 [BAY-01 · Avvio dei dischi](bay-01.md) confronta la sequenza software QNAP e Revival OS e indica quali misure servono per ricostruire l'alimentazione delle baie.
 
-[Primo volume e frontale della dashboard](../domains/dashboard.md#primo-volume-dati-e-frontale) raccoglie la prova ARM926 di creazione del volume, accesso SMB3 e verifica in Firefox. [Dischi e volumi](../domains/dashboard.md#dischi-e-volumi) documenta anche le porte SATA e la selezione in Esplora file.
+[Primo volume e frontale della dashboard](../domains/dashboard.md#primo-volume-dati-e-frontale) raccoglie la prova ARM926 di creazione del volume, accesso SMB3 e verifica in Firefox. [Dischi e volumi](../domains/dashboard.md#dischi-e-volumi) documenta anche le porte SATA e la selezione in Esplora file. La [verifica fisica](../domains/dashboard.md#verifica-sul-ts-419p) riguarda le due porte occupate.
 
 **SYS-01 · Protezione storage.** [Consegna dei campioni, contesa e ripresa](sys-01-functional.md) documenta la correzione integrata nella candidata 1.91, le prove di guasto in laboratorio e la verifica sul NAS. La politica termica resta invariata.
 
