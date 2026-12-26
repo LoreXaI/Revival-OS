@@ -18,6 +18,55 @@
     "r3_source_sha256": "a1f09b325457b9151b4f1a96026d351410ac5df2bbb3b9ed11eb38281ee42c90",
     "schema": "eth06-f34-custodian-dry-v1"
   },
+  "host_owner": {
+    "arm_executed": false,
+    "cases": [
+      {
+        "lease_ms": 690000,
+        "mode": "stop",
+        "reason": "complete",
+        "verified": true
+      },
+      {
+        "lease_ms": 690000,
+        "mode": "eof",
+        "reason": "channel_eof",
+        "verified": true
+      },
+      {
+        "lease_ms": 690000,
+        "mode": "partial",
+        "reason": "channel_eof",
+        "verified": true
+      },
+      {
+        "lease_ms": 690000,
+        "mode": "invalid",
+        "reason": "protocol_error",
+        "verified": true
+      },
+      {
+        "lease_ms": 690000,
+        "mode": "signal",
+        "reason": "signal",
+        "verified": true
+      },
+      {
+        "lease_ms": 1500,
+        "mode": "expiry",
+        "reason": "timeout",
+        "verified": true
+      }
+    ],
+    "derived_arm_elf_sha256": "2ce4955039bc9d9f5715dad2bdddd6a7f2e3da97a234f6044432b05329de8c7e",
+    "derived_physical_source_sha256": "18b26f2687f6999a7c0e89415039c5974550e0587fbb297911d93537a2326454",
+    "foreign_receipts_rejected": 18,
+    "foreign_sibling_preserved": true,
+    "physical_allowed": false,
+    "receipt_contract_sha256": "caabb4b2b29ea90eabe4242eb5558180707732c03413a790af9f2f13825f2629",
+    "schema": "eth06-f34-listener-owner-dry-v1",
+    "source_sha256": "9fc11d0accd1cea5017232e54f48d2d1d51c2df2eb0c9448ebe7fb242bca85f5"
+  },
   "lease": {
     "compatible_with_sealed_custodian": false,
     "listener_adapter_sha256": "9aa0d3460e5a2322860cd32c6c1ac92ad68c6ed5a38af9dd01d05100cd689fc2",
@@ -46,6 +95,7 @@
     "schema": "eth06-f34-native-duration-dry-v1"
   },
   "native_manifest": "0d375c274d44f4f12e078c68f5b81ace61a5141890e0de7bdb1bb5e3b8ceb1ae",
+  "owner_manifest": "e3d7ae46766775d4ed8ae64023d08c6592a8ada249f8834cc913bab47f86364c",
   "storage": {
     "80c_source_sha256": "35868610678a4ee0283f800ea41ad70f253b1736927b5fbb952fa2e5f24541ff",
     "busybox_cases_pass": 12,
