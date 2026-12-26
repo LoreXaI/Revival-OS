@@ -1,0 +1,183 @@
+{
+  "physical": "TS-419P+ H3 GE0 P4 derived. Linux, standby, temporary listener only, no negotiation, login or GET.",
+  "runs": [
+    {
+      "consumed": true,
+      "error": "ValueError",
+      "files": 3,
+      "id": "sys01-eth06-p4-depth-custody-81",
+      "listener_staged": false,
+      "manifest_sha256": "6094825b88a2acc696a664ff3523918b3e8e23a2fcbb7845b2c14f470b901cd9",
+      "offline_finding": "One of 21 static pins obsolete. No live predicate code.",
+      "phase": "admission",
+      "preflight_verified": false,
+      "return_required": false,
+      "status": "interrupted",
+      "workload_B": 0
+    },
+    {
+      "block_delta": {
+        "md": {
+          "discard_sectors": 0,
+          "discards": 0,
+          "flushes": 0,
+          "merged_discards": 0,
+          "merged_reads": 0,
+          "merged_writes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "write_sectors": 0,
+          "writes": 0
+        },
+        "part0": {
+          "discard_sectors": 0,
+          "discards": 0,
+          "flushes": 0,
+          "merged_discards": 0,
+          "merged_reads": 0,
+          "merged_writes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "write_sectors": 0,
+          "writes": 0
+        },
+        "part1": {
+          "discard_sectors": 0,
+          "discards": 0,
+          "flushes": 0,
+          "merged_discards": 0,
+          "merged_reads": 0,
+          "merged_writes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "write_sectors": 0,
+          "writes": 0
+        },
+        "whole0": {
+          "discard_sectors": 0,
+          "discards": 0,
+          "flushes": 0,
+          "merged_discards": 0,
+          "merged_reads": 0,
+          "merged_writes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "write_sectors": 0,
+          "writes": 0
+        },
+        "whole1": {
+          "discard_sectors": 0,
+          "discards": 0,
+          "flushes": 0,
+          "merged_discards": 0,
+          "merged_reads": 0,
+          "merged_writes": 0,
+          "read_sectors": 0,
+          "reads": 0,
+          "write_sectors": 0,
+          "writes": 0
+        }
+      },
+      "checks": {
+        "cleanup_verified": true,
+        "guards_verified": true,
+        "listener_verified": true,
+        "postflight_verified": true,
+        "preflight_verified": true
+      },
+      "clock": "host monotonic ns relative to earliest reader",
+      "consumed": true,
+      "coverage": {
+        "health": {
+          "max_reply_gap_ns": 4008377546,
+          "outstanding_overlap_ns": 50094643,
+          "post_sample": true,
+          "samples": 3,
+          "silence_limit_ns": 9000000000,
+          "tail_ns": 0
+        },
+        "irq": {
+          "max_reply_gap_ns": 1002342998,
+          "outstanding_overlap_ns": 300736084,
+          "post_sample": true,
+          "samples": 9,
+          "silence_limit_ns": 3000000000,
+          "tail_ns": 0
+        }
+      },
+      "deadlines_s": {
+        "listener": 90,
+        "listener_reap": 10,
+        "pc": 25,
+        "readers": 30
+      },
+      "files": 34,
+      "id": "sys01-eth06-p4-depth-custody-81b",
+      "inputs": {
+        "boundary81.py": "bbc70edf0f3950c5fa3f4bfdfeb2c26ee8ce172fc83314970a6aa094798dc044",
+        "custody81.py": "97a71a806f9f40403ac97f13efd23c2897c8e596f05f9f32aeb8984dff1482c0",
+        "guard81.py": "befd4e919c308c579ba4380bbd8069b6e89cc6531f4620b66a6cb5d38830ddd6",
+        "turn81.py": "9429b32d5227d84751bf29a90c59a6d2ec5b1c38d7293bcf106765e0e3f75067",
+        "turn81b.py": "75cf6e6de1d81f65a54aff213256768a742ce46b49492ddd128e2cf1adb793ff"
+      },
+      "manifest_sha256": "f589b31fc74e000b082c6da014cebf6934e13bb3fe0e5386ee7127fad67ea40d",
+      "member_delta": [
+        {
+          "acquisitions": 0,
+          "attempts": 0,
+          "power_probes": 1,
+          "wakes": 0
+        },
+        {
+          "acquisitions": 0,
+          "attempts": 0,
+          "power_probes": 1,
+          "wakes": 0
+        }
+      ],
+      "parity": {
+        "calls": [
+          "shell-1",
+          "helper-1",
+          "helper-2",
+          "shell-2"
+        ],
+        "durations_ns": [
+          2278744105,
+          1004669724,
+          998497948,
+          2298378688
+        ],
+        "fd_totals": [
+          66,
+          66,
+          66,
+          66
+        ],
+        "stock_admitted": false,
+        "verdict": "same_members_and_descriptors"
+      },
+      "phase": "closed",
+      "roles": {
+        "health": {
+          "close_begin_ns": 8073279215,
+          "first_ns": 0,
+          "post_reply_ns": 8073096533,
+          "reap_ns": 8123383078,
+          "stderr_eof_ns": 8123374278,
+          "stdout_eof_ns": 8123371898
+        },
+        "irq": {
+          "close_begin_ns": 8073289785,
+          "first_ns": 378474,
+          "post_reply_ns": 8073240944,
+          "reap_ns": 8123400359,
+          "stderr_eof_ns": 8123395289,
+          "stdout_eof_ns": 8123393869
+        }
+      },
+      "status": "pass",
+      "workload_B": 0
+    }
+  ]
+}

@@ -38,6 +38,20 @@ Due avvii di P4 derivata in QEMU VersatilePB ARM926. Stessa base p1 `a9cf1df4`, 
 
 Con il buffer predefinito la pausa può variare sensibilmente anche fra prove adiacenti. Il margine più vicino a zero va letto insieme alle cinque durate. I due avvii condividono la macchina ospite. Le velocità includono emulazione e osservatore. La differenza fra una e due richieste è una prova funzionale in QEMU, insufficiente per selezionare un buffer di produzione o attribuire la pausa alla CESA.
 
+### Serve un’inversione delle risposte per creare la pausa?
+
+**No.** In tutti i 33 GET storici il margine è positivo già fra i ritorni del client in ordine temporale, e rimane positivo fra le consegne. In 27 casi i ritorni rispettano anche l’ordine delle richieste. Nei dieci GET del guest i cinque con profondità due alternano le consegne, quattro senza alcuna inversione. Nessuno dei cinque a profondità uno mostra il segno positivo.
+
+Per ogni intervallo fra due consegne il [ricalcolo delle durate](evidence/eth06/delivery-v1/delivery.json) distingue il tempo prima dell’invio della READ, quello ancora necessario fino al ritorno della sua callback e il residuo fino alla consegna. Ogni durata è limitata all’intervallo in esame. Le attese di una risposta precedente e gli anticipi sulla consegna precedente possono sovrapporsi. Sono riportati a parte ed esclusi dalla somma. Negli intervalli successivi alla prima consegna su H3 il residuo massimo è 11,76 ms. I tempi delle callback includono il lavoro del client e l’attesa del servizio. Per attribuirli alla rete occorrono altri osservatori.
+
+Il [piano fissato prima dei GET](evidence/eth06/delivery-v1/plan.txt) prevede una coppia descrittiva su P4 e il criterio di segno. Il ricalcolo riusa i dati già osservati e non produce altre repliche indipendenti. [Manifesto e riproduzione](evidence/eth06/delivery-v1/manifest.json) · [Impronte](evidence/eth06/delivery-v1/SHA256SUMS.txt)
+
+### La verifica dei descrittori su P4
+
+Su GE0 del TS-419P+ con kernel H3 e P4 derivata `a9cf1df4`, il primo tentativo si è fermato dopo la fotografia iniziale, prima di installare il listener. Il controllo offline ha isolato una vecchia impronta di `revival-access`. Il verbale di esecuzione riporta solo il tipo di errore. Dopo il confronto con l’immagine esatta, tutti e 21 i file attesi corrispondono ai due bordi.
+
+Nel [secondo tentativo](evidence/eth06/delivery-v1/custody.json), il censimento shell, C, C, shell concorda su processi, socket e 66 descrittori. Nessuna negoziazione o sessione SMB. I due lettori hanno restituito il campione finale e sono terminati dopo al massimo 8,124 s dal primo avvio. Il tempo include entrambe le chiusure dei flussi e la raccolta dei processi. Il campo storico `close_ns` indica soltanto l’inizio della chiusura dell’ingresso. Il limite PC resta a 25 s. Entrambi i membri sono rimasti in standby ai bordi con una sonda energetica nativa ciascuno, senza incremento di risvegli, I/O o tentativi SMART. Rimozione del listener verificata separatamente. La parità riguarda il servizio in ascolto e lascia da verificare la transizione dei descrittori durante una richiesta.
+
 ### Conseguenze per il banco Linux e F2.5
 
 Per distinguere client e servizio basta inizialmente una coppia descrittiva da 49 MiB, finestra predefinita e `-b 8388608`, sulla stessa P4 in RAM. Registrare profondità effettiva, crediti, ordine dei ritorni, byte utili, durata delle scritture, TCP ai due estremi e guardie. Mantenere identici geometria, servizi, gestione dei dischi e osservatori. Qualsiasi cambio di geometria o trasferimento interrotto esclude la coppia. Nessun punteggio se manca un braccio. Le prove lunghe su Linux restano distinte.

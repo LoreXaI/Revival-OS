@@ -1,0 +1,29 @@
+{
+  "attachments": {
+    "custody.json": "03d63c5fbad7782a76f761ee3d4f9d8a65553b62b4592ba7ab615e0fb965ac8b",
+    "delivery.json": "63824408f96591f887d87f3aaf130d63b72608af67c9fadeb141b225c90d108c",
+    "plan.txt": "ef6ac2c8e7958aa663b88c70f16da4625beb9fc72fcea5def71901c041464dd8"
+  },
+  "campaign": "ETH-06 F0 and F3.4 · 81/81b",
+  "candidate": "857cd0a4bfd96457a832a6a5ec7992f06a2c9d73",
+  "code": "1f443c4842066035863de21067d84e8f67e9c44d",
+  "limitations": "No P4 throughput or calibration from custody. Private raw records required to verify physical inventory. No evidence of continuous spindle state between samples.",
+  "main": "d1322840750f98ba5873c798cdfee51b44c38632",
+  "p1_sha256": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01 run python3 -B -m eth06.sustained.delivery ../../../wiki/docs/testing/evidence/eth06 and compare stdout with delivery.json.",
+    "python3 -B -m unittest eth06.sustained.test_client_csv eth06.sustained.test_delivery eth06.sustained.test_depth",
+    "For custody compare the latest of both EOF times and reap across both roles with the 25 s deadline. Verify private manifests independently.",
+    "sha256sum -c SHA256SUMS.txt"
+  ],
+  "sources": {
+    "tools/kirkwood-sim/qk01/eth06/sustained/client_csv.py": "8ed3c5f7099e432ada24271f0bed287987bf24f232cf9194300e31480b71f8a9",
+    "tools/kirkwood-sim/qk01/eth06/sustained/delivery.py": "d6a07642a49d2f9353e7202f6a1fdd9bb677657065bb6ffe4933ce2698f0f985",
+    "tools/kirkwood-sim/qk01/eth06/sustained/depth.py": "677d023f82476483546f6a4d8dc06c6c028a50beaed2564dcd02358471c091e9",
+    "wiki/docs/testing/evidence/eth06/depth-v1/guest.json": "8d9636690348d6b452fe3efc7b66faab3d46cb6b75fed3a401b5177dba7dab58",
+    "wiki/docs/testing/evidence/eth06/read-pairs-v1/input.json": "c95fc1aaa3260f2afdede456de894add9471e85719f97bb38f4b4334e2f165ca"
+  },
+  "topic": "eth06",
+  "transform": "Reuse 33 historical Linux deliveries on H3 and ten ARM926 guest GETs. Partition sink intervals by submission then callback completion, with clipping. Preserve signed callback and sink margins. Two new physical custody records with zero payload are separate.",
+  "version": "delivery-v1"
+}
