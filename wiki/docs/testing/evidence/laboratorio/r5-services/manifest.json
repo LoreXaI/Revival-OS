@@ -1,0 +1,54 @@
+{
+  "topic": "laboratorio",
+  "version": "r5-services",
+  "campaigns": [
+    "F1111 SD1",
+    "SYS-01 P0–P4",
+    "RT-MAGNET-03",
+    "RT-MAGNET-04"
+  ],
+  "sources": {
+    "sd1": {
+      "commit": "8fa80bc55edc62cf9faaf4d1cc9795b805cfeed9",
+      "path": "wiki/docs/testing/evidence/eth06/f1111-sd1-v1/lot.json",
+      "sha256": "078b3811606cdc82d680a40c70d31ef8a63af5a4255e568aa4be677f813bb90d"
+    },
+    "idle": {
+      "commit": "8fa80bc55edc62cf9faaf4d1cc9795b805cfeed9",
+      "path": "wiki/docs/testing/evidence/eth06/web-storage-h3-v1/observations.json",
+      "sha256": "6242c033d91e4663a7fb47d56bd739e90350557e5206a3d04e4264ba624a8c48"
+    },
+    "comparison": {
+      "commit": "8fa80bc55edc62cf9faaf4d1cc9795b805cfeed9",
+      "path": "wiki/docs/testing/evidence/eth06/web-storage-h3-v1/comparison.json",
+      "sha256": "1daa26afad261e4cf0694d1978ea5a33f1f6c6979c7694f9060faf98f8b3ea3b"
+    },
+    "boot": {
+      "commit": "8fa80bc55edc62cf9faaf4d1cc9795b805cfeed9",
+      "path": "wiki/docs/testing/evidence/eth06/web-storage-h3-v1/p4-boot.json",
+      "sha256": "3d332dc789223167475aaa61d9d4ae55e42ccc6a67135d006093b1aff8a341e1"
+    },
+    "magnet_nas": {
+      "commit": "4a1a5f817c3cb475c91e356016b69c5ff37f8144",
+      "path": "wiki/docs/testing/evidence/rtorrent/magnet-v3-nas/results.json",
+      "sha256": "a5d55a22e81dfdf64d16c32017ee591e3eaa22d1fb6659a77de529c672ec1fa1"
+    },
+    "magnet_guest": {
+      "commit": "4a1a5f817c3cb475c91e356016b69c5ff37f8144",
+      "path": "wiki/docs/testing/evidence/rtorrent/magnet-v4/results.json",
+      "sha256": "2367306a8003cc60089e245a4727f453c3358c916566e043cf73095c0de73a7a"
+    }
+  },
+  "attachments": {
+    "results.json": "5d04c8e88f5d48aa854fffcb17c2af4062f92cc01b6a023fe8cbc88eac9da876"
+  },
+  "conditions": "TS-419P+ H3. F1111 in RAM con HTTPS. Una finestra di 300 s per profilo da P0 a P3 con dischi in standby ai bordi. P4 dopo il riavvio. rTorrent su NAS e in ARM926.",
+  "units": "Tick CPU, percentuale occupata, task per finestra, file con digest verificato, risposte HTTPS 200.",
+  "limits": "Il veto SD1 esclude il blocco 02 e il confronto complessivo. Una finestra per profilo non misura la dispersione fra avvii. Il controllo P4 non misura la CPU. La ricevuta del NAS per rTorrent copre la sola installazione di 5692ce4. I casi ready e veto di RT-MAGNET-04 sono del guest.",
+  "reproduce": [
+    "Per ogni fonte estrarre il percorso dal commit indicato con git show e verificare lo SHA-256.",
+    "Dal lotto copiare stato, file, HTTPS, not_started e sd1.first.code. Non sommare i due blocchi.",
+    "Collegare observations a comparison mediante sha256 e source. Calcolare 100 × (utente + nice + sistema + IRQ + softIRQ) / totale degli otto contatori di system_ticks. Arrotondare a tre decimali e conservare tasks.",
+    "Per P4 estrarre i campi omonimi di p4-boot. Per rTorrent conservare la ricevuta NAS e il solo oggetto guest della serie successiva. Le osservazioni private richiedono gli archivi delle rispettive campagne."
+  ]
+}

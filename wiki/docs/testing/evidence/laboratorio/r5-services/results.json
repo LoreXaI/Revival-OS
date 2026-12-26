@@ -1,0 +1,108 @@
+{
+  "F1111_SD1": {
+    "admitted": 1,
+    "scored": false,
+    "first_veto": "PENDING",
+    "blocks": [
+      {
+        "block": 1,
+        "status": "complete",
+        "matched_files": 5,
+        "https_200": 2
+      },
+      {
+        "block": 2,
+        "status": "interrupted",
+        "matched_files": 4,
+        "https_200": 2
+      }
+    ],
+    "not_started": [
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "idle_300s": [
+    {
+      "profile": "P0",
+      "busy_ticks": 6391,
+      "ticks": 30000,
+      "cpu_pct": 21.303,
+      "tasks": 10651
+    },
+    {
+      "profile": "P1",
+      "busy_ticks": 6438,
+      "ticks": 29999,
+      "cpu_pct": 21.461,
+      "tasks": 10636
+    },
+    {
+      "profile": "P2",
+      "busy_ticks": 3456,
+      "ticks": 30000,
+      "cpu_pct": 11.52,
+      "tasks": 5566
+    },
+    {
+      "profile": "P3",
+      "busy_ticks": 3537,
+      "ticks": 30000,
+      "cpu_pct": 11.79,
+      "tasks": 5750
+    }
+  ],
+  "P4_boot": {
+    "new_root": "c889f666edbdf3b580593174d07b55236017b86d9caf1a038c48e843d24ae276",
+    "installed": true,
+    "verified": true,
+    "runtime_files_verified": 20,
+    "disks": {
+      "attributes_present": 2,
+      "cached_good": 2,
+      "other": 0,
+      "publication_age_s": 20,
+      "spinning": 2,
+      "standby": 0
+    },
+    "protection": {
+      "current": true,
+      "mode": "normal",
+      "overflow": false,
+      "pending": false,
+      "sampled_age_s": 20,
+      "thermal_sensor": "ok"
+    },
+    "rollback_executed": false,
+    "scope": "Postboot only. No standby CPU measurement."
+  },
+  "rtorrent": {
+    "nas_installation": {
+      "verified": true,
+      "commit": "5692ce4d2c27ded2223f34f2a4f6764fcad4c7ec",
+      "p1_sha256": "99ba2f3247ca0e9ce9aa84f7acff5e23f7504145ef1d63f1940f598be2877b09",
+      "boot_proof_sha256": "e8d08645d988c6cc94f798ac517359869cd671e875f1e3c8630a43e5d9833f1c",
+      "rollback_executed": false
+    },
+    "arm926": {
+      "ready": {
+        "open": true,
+        "active": true,
+        "started": true,
+        "metadata_only": false,
+        "metadata_pending": false,
+        "size_bytes": 16384
+      },
+      "veto": {
+        "open": false,
+        "active": false,
+        "started": false,
+        "metadata_only": true,
+        "metadata_pending": false,
+        "size_bytes": 16384
+      }
+    }
+  }
+}

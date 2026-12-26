@@ -1,6 +1,6 @@
 # Laboratorio e ricerca
 
-**TS-419P+ · 22 dicembre 2026.** Il registro segue le ricerche verso la 1.91. Per il sistema distribuito consultare la [qualifica della 1.90](v1.90.md). Il [metodo di laboratorio](metodo-laboratorio.md) spiega quali conclusioni si possono trarre da ciascun ambiente.
+**TS-419P+ · 26 dicembre 2026.** Il registro segue le ricerche verso la 1.91. Per il sistema distribuito consultare la [qualifica della 1.90](v1.90.md). Il [metodo di laboratorio](metodo-laboratorio.md) spiega quali conclusioni si possono trarre da ciascun ambiente.
 
 Le prove sul NAS, i controlli funzionali in QEMU e le stime del simulatore hanno scopi diversi. Le righe collegano il dossier alla revisione esaminata. Le campagne in corso riportano solo risultati già documentati.
 
@@ -33,15 +33,34 @@ La r5 integra la [correzione delle valutazioni storage](https://github.com/LoreX
 
 Le [sei coppie su H3](https://github.com/LoreXaI/Revival-OS/blob/2f7650215f57a20d818c87533844cbf59f43650d/wiki/docs/testing/eth06.md#sei-coppie-stock-e-direct-su-h3) mostrano un risparmio del 6,83% di CPU del worker con direct. Per il [riuso per messaggio](https://github.com/LoreXaI/Revival-OS/blob/2f7650215f57a20d818c87533844cbf59f43650d/wiki/docs/testing/eth06.md#esito-supplementare-delle-sei-coppie) il risparmio rispetto a direct è del 2,02% nel supplemento 3+3. Resta escluso il tentativo fermato dalla guardia storage. I due confronti non dimostrano un beneficio complessivo sul NAS.
 
-La [p1 sperimentale](https://github.com/LoreXaI/Revival-OS/blob/ab2001cca92182ee5bfafc0fa1681532178173c1/wiki/docs/testing/sys-01-finalists.md) combina direct, riuso, telemetria C e letture termiche ottimizzate. In [F3 con Samba stock](https://github.com/LoreXaI/Revival-OS/blob/2f7650215f57a20d818c87533844cbf59f43650d/wiki/docs/testing/eth06.md#f3-convivenza-fra-samba-e-telemetria) la latenza media HTTPS scende da 586,43 a 382,82 ms su otto richieste. Aggiornamento e ritorno della p1 combinata sono verificati in QEMU. La qualifica della combinazione sul NAS resta aperta.
+La [p1 sperimentale](https://github.com/LoreXaI/Revival-OS/blob/ab2001cca92182ee5bfafc0fa1681532178173c1/wiki/docs/testing/sys-01-finalists.md) combina direct, riuso, telemetria C e letture termiche ottimizzate. In [F3 con Samba stock](https://github.com/LoreXaI/Revival-OS/blob/2f7650215f57a20d818c87533844cbf59f43650d/wiki/docs/testing/eth06.md#f3-convivenza-fra-samba-e-telemetria) la latenza media HTTPS scende da 586,43 a 382,82 ms su otto richieste. Aggiornamento e ritorno della p1 combinata sono verificati in QEMU. La successiva serie sul NAS è rimasta incompleta.
 
 [Esiti H3 e guest](evidence/laboratorio/r5-h3/results.json) · [Fonti e condizioni](evidence/laboratorio/r5-h3/manifest.json) · [Impronte](evidence/laboratorio/r5-h3/SHA256SUMS.txt)
+
+### F1111, riposo e servizi della candidata
+
+**Il confronto [F1111 con SD1](https://github.com/LoreXaI/Revival-OS/blob/8fa80bc55edc62cf9faaf4d1cc9795b805cfeed9/wiki/docs/testing/eth06.md#f1111-con-sd1-su-h3) è archiviato incompleto.** Solo il primo dei sei blocchi è valido, con cinque GET verificati e due risposte HTTPS 200. Nel secondo la guardia ha rilevato `PENDING`. I quattro file verificati restano nella diagnostica. I blocchi da 03 a 06 non sono partiti. Manca quindi un verdetto sulla prestazione congiunta.
+
+Nelle [misure a riposo su H3](https://github.com/LoreXaI/Revival-OS/blob/8fa80bc55edc62cf9faaf4d1cc9795b805cfeed9/wiki/docs/testing/eth06.md#riposo-sul-kirkwood-con-p0-p1-p2-e-p3) i due profili con supervisione web in C hanno registrato la minore occupazione della CPU. Per ciascuna immagine si dispone di una sola finestra di 300 s, in ordine fisso, con entrambi i dischi in standby all’inizio e alla fine. Non si può stimare la variabilità fra avvii.
+
+| Profilo | Configurazione | CPU occupata | Task creati in 300 s |
+|---|---|---:|---:|
+| P0 | Quattro finaliste | 21,303% | 10.651 |
+| P1 | P0 con protezione storage transazionale | 21,461% | 10.636 |
+| P2 | P0 con supervisione web in C | 11,520% | 5.566 |
+| P3 | P0 con entrambi gli interventi | 11,790% | 5.750 |
+
+Su P3 la misura segue l’avvio manuale di rTorrent tramite il servizio ordinario. La causa del mancato avvio iniziale resta incerta. Al [primo avvio di P4](https://github.com/LoreXaI/Revival-OS/blob/8fa80bc55edc62cf9faaf4d1cc9795b805cfeed9/wiki/docs/testing/eth06.md#primo-avvio-di-p4-sul-nas) la root `c889f666` ha superato la verifica dei 20 file, dei servizi e delle protezioni. I dischi erano in rotazione. La ricevuta non misura la CPU in standby. Il ritorno a P3 è stato provato in QEMU.
+
+Per i [magnet di rTorrent](https://github.com/LoreXaI/Revival-OS/blob/4a1a5f817c3cb475c91e356016b69c5ff37f8144/wiki/docs/testing/rtorrent.md), la ricevuta del NAS attesta l’installazione di `5692ce4`, che corregge i permessi della cartella dei metadati. L’avvio automatico del download introdotto con `7879199` è stato verificato in ARM926. Il download parte con destinazione libera e autorizzazione valida, resta fermo se la protezione interviene prima della risposta del peer.
+
+[Esiti e contatori](evidence/laboratorio/r5-services/results.json) · [Fonti, calcolo e limiti](evidence/laboratorio/r5-services/manifest.json) · [Impronte](evidence/laboratorio/r5-services/SHA256SUMS.txt)
 
 ## Ethernet e allocazione RX
 
 | Campagna e fonte | Stato e ambiente | Risultato e decisione | Condizione per proseguire |
 |---|---|---|---|
-| [ETH-06](https://github.com/LoreXaI/Revival-OS/blob/2f7650215f57a20d818c87533844cbf59f43650d/wiki/docs/testing/eth06-coverage.md#prossime-decisioni) | 38 obiettivi · TS-419P+ e laboratorio | F0.2 resta sospeso. Direct ha dimostrato un beneficio locale. | Verificare la composizione sul NAS, poi riprendere Ethernet e il turno con SATA-01B. |
+| [ETH-06](https://github.com/LoreXaI/Revival-OS/blob/8fa80bc55edc62cf9faaf4d1cc9795b805cfeed9/wiki/docs/testing/eth06-coverage.md#prossime-decisioni) | 38 obiettivi · TS-419P+ e laboratorio | F0.2 resta sospeso. Direct ha dimostrato un beneficio locale. | F1111 archiviato incompleto. Tenere distinte le verifiche di ETH-T0 e SATA-01B. |
 | [ETH-01](https://github.com/LoreXaI/Revival-OS/blob/389ded37b221669903200be7f369efce8482325c/docs/evidence/v1.91-rc1/kernel-mv643xx-physical.md) | Archiviata · Host e modello IRQ | Con il riconoscimento ritardato una simulazione riproduce sette rientri senza lavoro su otto invocazioni. Un’altra ipotesi produce una sola invocazione. La causa hardware resta aperta. | Tracciare maschera, causa e riarmo nello stesso ciclo prima di riusare l'ordine degli accessi. |
 | [ETH-05A](https://github.com/LoreXaI/Revival-OS/blob/389ded37b221669903200be7f369efce8482325c/docs/evidence/v1.91-rc1/kernel-mv643xx-physical.md) | Archiviata con arresto · TS-419P+ | Quattro trasferimenti brevi integri. Il guardiano termina dopo 9,9 s del primo carico sostenuto. La causa esatta non è registrata. | Registrare l'esito del guardiano e gli IRQ non gestiti anche all'arresto. |
 | [ETH-05B](https://github.com/LoreXaI/Revival-OS/blob/389ded37b221669903200be7f369efce8482325c/docs/evidence/v1.91-rc1/kernel-mv643xx-physical.md) | Archiviata con arresto · TS-419P+ | In quiete 2.143 IRQ in 2,03 s per 25 pacchetti. Interrotta la prova breve. Nessuna finestra sostenuta. | Richiedere avanzamento e quiete verificabili prima del carico. |
@@ -52,7 +71,7 @@ La [p1 sperimentale](https://github.com/LoreXaI/Revival-OS/blob/ab2001cca92182ee
 
 | Campagna e fonte | Stato e ambiente | Risultato e decisione | Condizione per proseguire |
 |---|---|---|---|
-| [SYS-01](https://github.com/LoreXaI/Revival-OS/blob/ab2001cca92182ee5bfafc0fa1681532178173c1/wiki/docs/testing/sys-01-finalists.md) | Correzione storage nella candidata e quattro modifiche su ramo sperimentale | Curva termica e supervisione restano invariate. | Controllare insieme carico prolungato, servizi, freschezza e risposta del PIC. La contesa del campionatore è rinviata a SCHED-01. |
+| [SYS-01](#f1111-riposo-e-servizi-della-candidata) | TS-419P+ e ARM926 | Riposo misurato da P0 a P3. Avvio di P4 verificato sul NAS. | Valutare separatamente riposo e risveglio di P4. La contesa del campionatore è rinviata a SCHED-01. |
 | [SMB/CESA](https://github.com/LoreXaI/Revival-OS/blob/d6d3286878136ba77f5cbbb78daa9b6342ef4c23/wiki/docs/testing/samba-s1.md) | Diagnostica · TS-419P+ | Nelle prove con sonde su H3, S0 ha usato Nettle e S1 Marvell. Senza sonde il provider rimane ignoto. | Ripetere la verifica del provider se cambiano binari o formato dei messaggi. |
 | [S1](https://github.com/LoreXaI/Revival-OS/blob/d6d3286878136ba77f5cbbb78daa9b6342ef4c23/wiki/docs/testing/samba-s1.md) | Funzionale · Candidata | Avvio automatico e ritorno temporaneo a S0 verificati. Il controllo S0 ha superato il margine di memoria in due coppie. | Resta la convivenza durante il check RAID. Per stimare il guadagno servono controlli ripetibili. |
 | [RC-INT-01](https://github.com/LoreXaI/Revival-OS/blob/337fb49b2d0e5d9e19355c0ffa2517dd85e8366c/wiki/docs/testing/rc-int-01.md) | Decisione G4 · Rev2 | R0 → ETH-H → R1 → ETH-H → R0. La deriva di CPU, dashboard e memoria limita il confronto. Le guardie funzionali sono state verificate separatamente su H3. | Tenere separate revisioni, condizioni e finestre sospese. |
