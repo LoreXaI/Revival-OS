@@ -36,3 +36,18 @@ Il generatore lungo richiede un file con un solo collegamento e non è usato
 in questa prova. Il controllo nominato non risolve la visibilità del nome
 sulla radice di un volume eventualmente già esportato. Il caso anonimo
 non deve sbloccare un trasferimento sul NAS.
+
+## Stesso inode, nome sostituito
+
+Nel guest una seconda identità locale senza gruppi supplementari tenta di
+rinominare il controllo, ora di root con modo 0400. La directory di root con
+modo 0755 o 1777 impedisce la rinomina. Con 0777 il secondo utente sposta
+il nome e al suo posto crea un altro file. La vista in sola lettura conserva
+l'inode iniziale, mentre il nome originale indica l'altro oggetto. Il test
+rifiuta la pulizia ordinaria in questo caso. Solo nel guest, a scrittore
+terminato, il test ripristina lo scenario sintetico prima dello smontaggio.
+
+Il confronto di identità può rilevare una sostituzione già avvenuta.
+Rimane una finestra fra controllo e rimozione se altri possono ancora
+rinominare il file. Non cambiare i permessi della condivisione reale.
+La prova locale non verifica mapping di identità, ACL o scrittori privilegiati.

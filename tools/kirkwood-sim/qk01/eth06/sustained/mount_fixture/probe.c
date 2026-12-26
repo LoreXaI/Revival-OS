@@ -25,6 +25,50 @@ static void directory(int named)
         CHECK(!strcmp(e->d_name,".") || !strcmp(e->d_name,"..") || (named && !strcmp(e->d_name,"control")) || !strcmp(e->d_name,"lost+found"));
     CHECK(!errno && !closedir(d));
 }
+/* Second local identity on the disposable filesystem, no network export. */
+static void name_change(mode_t mode, int allowed)
+{
+    CHECK(!chmod("/vol",mode));
+    pid_t pid=fork();
+    CHECK(pid>=0);
+    if(!pid) {
+        CHECK(!setgroups(0,NULL) && !setgid(2345) && !setuid(2345));
+        int rc=rename("/vol/control","/vol/moved");
+        if(!allowed) {
+            CHECK(rc<0 && (errno==EACCES || errno==EPERM));
+        } else {
+            CHECK(rc==0);
+            int fd=open("/vol/control",O_WRONLY|O_CREAT|O_EXCL|O_NOFOLLOW,0600);
+            CHECK(fd>=0 && write(fd,"other",5)==5 && !close(fd));
+        }
+        _exit(0);
+    }
+    int status;
+    CHECK(waitpid(pid,&status,0)==pid && WIFEXITED(status) && WEXITSTATUS(status)==0);
+}
+static void check_names(int rd)
+{
+    struct stat expected, now;
+    CHECK(!fstat(rd,&expected));
+    CHECK(!chown("/vol/control",0,0) && !chmod("/vol/control",0400));
+    name_change(0755,0);
+    name_change(01777,0);
+    puts("NAMED_DENIED_0755_AND_STICKY");
+    CHECK(!lstat("/vol/control",&now) && now.st_ino==expected.st_ino);
+    name_change(0777,1);
+    CHECK(!lstat("/vol/control",&now) && now.st_ino!=expected.st_ino &&
+          now.st_uid==2345 && now.st_size==5);
+    CHECK(!stat("/area/payload",&now) && now.st_dev==expected.st_dev &&
+          now.st_ino==expected.st_ino && now.st_size==expected.st_size);
+    puts("NAMED_SUBSTITUTION_0777_VIEW_STABLE_CLEANUP_VETO");
+    /* Restore only the synthetic fixtures, after the simulated writer exits. */
+    CHECK(!chmod("/vol",0755));
+    CHECK(!rename("/vol/control","/vol/other"));
+    CHECK(!rename("/vol/moved","/vol/control"));
+    CHECK(!lstat("/vol/control",&now) && now.st_ino==expected.st_ino);
+    CHECK(!lstat("/vol/other",&now) && now.st_size==5 && now.st_uid==2345);
+    CHECK(!unlink("/vol/other"));
+}
 int main(void)
 {
     setbuf(stdout,NULL);
@@ -98,6 +142,7 @@ int main(void)
     directory(1);
     CHECK(umount("/area/payload")<0 && errno==EBUSY);
     puts("NAMED_BUSY_WHILE_OPEN");
+    check_names(rd);
     CHECK(!close(rd) && !umount("/area/payload"));
     CHECK(!unlink("/area/payload") && !umount("/area"));
     CHECK(!unlink("/vol/control")); sync();
