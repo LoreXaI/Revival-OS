@@ -6,6 +6,8 @@ The prerelease pairs the binary kit with a corresponding-source archive. The Git
 
 On the 1.91 candidate, automatic selection keeps the original LCD Net inputs on S0. The reviewed r5 template uses the sanitized GnuTLS build and includes S1 when its dependencies pass verification. Put `--samba-s1` before the two paths to require those inputs, or `--samba-s0` to omit the S1 payload. The [candidate service guide](../../wiki/docs/testing/samba-s1.md) covers the separate runtime override and offline replay.
 
+For the 1.91 P4 candidate, regenerate the rTorrent web stage with the matching source tree. The [staging script](../../apps/rtorrent/web/stage-arm.sh) writes `rtorrent-web/bridge.sha256` alongside the payload manifest. The template checks the bridge source, storage admission header and resulting ARM executable. An old stage with a missing or mismatched receipt must be rebuilt. Keep the matching libtorrent magnet fix in the prepared inputs. Historical tags retain their original recipes.
+
 | Input path | Preparation |
 | --- | --- |
 | `services/` | TS‑419P+ Buildroot 2025.02.20 output from [build-services.sh](../../buildroot/phase5/build-services.sh), including `images` and `host`. |

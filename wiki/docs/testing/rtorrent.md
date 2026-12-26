@@ -1,5 +1,7 @@
 # rTorrent e risoluzione dei magnet
 
+Per distinguere la mancata partenza del servizio al boot dalla ricerca dei metadati, vedere [Avvio di rTorrent in P4](p4.md#avvio-di-rtorrent).
+
 ## Avvio automatico dopo la ricerca
 
 **Candidata 1.91 · RT-MAGNET-04 · 7879199.** **Aggiungi** autorizza il download del nuovo magnet nella destinazione scelta. Chiudere la pagina non interrompe la ricerca. Al ricevimento dei metadati il NAS riusa il controllo dei percorsi dei file torrent. Una destinazione libera permette l’avvio immediato. Se ci sono dati o sessioni sovrapposte resta la [scelta sulla destinazione](../flows/torrent-update.md). I magnet precedenti senza richiesta di avvio restano fermi. Per quelli già risolti basta **Avvia download** se la cartella è libera.

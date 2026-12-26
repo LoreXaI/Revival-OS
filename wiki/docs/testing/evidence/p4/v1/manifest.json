@@ -1,0 +1,25 @@
+{
+  "attachments": {
+    "inventory.json": "598b15ce93ea906fb9f4cf59e830eea604aea4433e2c664a7fe272d8e3293550",
+    "tests.json": "772ab6dc6bbf8302cfd212d3e59f774569d67d6159918e1f94c6d264f9eeb802"
+  },
+  "id": "ETH06-80-P4-source-return",
+  "reproduce": [
+    "Verify SHA256SUMS.txt. Reconcile selected regular files with the private reference ext4, SHA-256, uid/gid 0:0 and mode. Mode is observed, not an installer requirement.",
+    "Set JSON_PREFIX for each target. Run test-gate-proof.py and test-gate-transaction.py --legacy-dir PREVIOUS --sd1-tree OLD_TREE --sd1 READER --sd1-barrier under buildroot/full-system/storage-protection. Use previous storage sources and archived SD1 fixtures. For ARM set CC, CFLAGS=-static -D_FILE_OFFSET_BITS=64 and RUNNER=qemu-arm -cpu arm926 with matching sysroot. Count PASS records separately by host and target.",
+    "See testing/p4.md for service fixtures. The full guest and replay require the private toolchain and fixtures. Original log hashes refer to the archived run.",
+    "Reuse comparison.json without recalibration and select five values from recovery.json in eth06/p4-derived-v1. No new sample or experimental authorization."
+  ],
+  "sources": {
+    "code": "857cd0a4bfd96457a832a6a5ec7992f06a2c9d73",
+    "comparison_sha256": "c2596c1170e5847e6ab042608b8f174212b581bb9a08b8054f315f4d2fbd9cbe",
+    "main_reference": "d1322840750f98ba5873c798cdfee51b44c38632",
+    "p1_sha256": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+    "physical_extract": "20fdd2491ee2b2462e2cf9f32ebc6d38d4546374",
+    "previous": "4a1a5f817c3cb475c91e356016b69c5ff37f8144",
+    "recovery_sha256": "a65bd3943e94c2b8f031a9bb46c9a8c17927536a8bdf4fd71f9b7c59a0c9c6b5",
+    "stable": "15850a19714bd41dd13674e608ebdb58d1ec97c7"
+  },
+  "topic": "p4",
+  "version": "v1"
+}

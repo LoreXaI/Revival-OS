@@ -1,0 +1,237 @@
+{
+  "arm926_guest": {
+    "full_update_tested_here": false,
+    "nic_for_rtorrent": "none",
+    "rcS_priorities": "pass",
+    "rtorrent_udp": [
+      "start when authorized",
+      "metadata only when pending"
+    ]
+  },
+  "arm926_user_and_host": {
+    "cgi_cases_per_shell": 62,
+    "cgi_equal_per_shell": 53,
+    "discovery_allowed": 7,
+    "discovery_rejected": 19,
+    "discovery_transitions": 9,
+    "web_checks": 54
+  },
+  "host": {
+    "S53_cases": 38,
+    "bridge_refusals": 4,
+    "bridge_valid": 1,
+    "thermal_fixture": "pass"
+  },
+  "id": "ETH06-80-P4-source-return",
+  "physical_reuse_only": {
+    "comparison": {
+      "below_p3_observed": {
+        "cpu": true,
+        "tasks": true
+      },
+      "below_p3_proxy": {
+        "cpu": true,
+        "tasks": true
+      },
+      "cpu_pct": 9.09,
+      "descriptive_only": true,
+      "fit_allowed": false,
+      "forecast_p1_sha256": "c889f666edbdf3b580593174d07b55236017b86d9caf1a038c48e843d24ae276",
+      "id": "sys01-77s-p4-derived-idle-300-01",
+      "inside_sensitivity": {
+        "busy_pct": true,
+        "tasks_300": true
+      },
+      "minus_original_center": {
+        "cpu_pp": -0.305566,
+        "relative_cpu_pct": -3.252236,
+        "relative_tasks_pct": 1.809851,
+        "tasks": 79.0
+      },
+      "minus_p3": {
+        "cpu_pp": -2.7,
+        "relative_cpu_pct": -22.900763,
+        "relative_tasks_pct": -22.713043,
+        "tasks": -1306
+      },
+      "p1_sha256": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+      "same_image": false,
+      "schema": "sys01-p4-transfer-v1",
+      "scored": false,
+      "tasks": 4444,
+      "tasks_per_s_nominal": 14.813333333333333
+    },
+    "reference": "TS-419P+ H3 GE0",
+    "resume": {
+      "exit_status": 0,
+      "final_power": [
+        "spinning",
+        "spinning"
+      ],
+      "fresh_smart_age_s": [
+        36,
+        4
+      ],
+      "id": "sys01-p4-derived-functional-resume-79l-01",
+      "lcd_pic_thermal_verified": true
+    }
+  },
+  "private_log_sha256": {
+    "discovery-arm.log": "1088164655f69c05b1a40110bf474cee7dd794081625caefd9683e4b116658ef",
+    "discovery-host.log": "1088164655f69c05b1a40110bf474cee7dd794081625caefd9683e4b116658ef",
+    "extended.log": "004846a16fbf58dc1d91fcffbe7df97e1db890c81ec8497a42f5d5cb1445f5d7",
+    "functional-final.log": "818f89f796f2298290d638e58d892450fed8a825c61d2cbbc352aefbdfade10e",
+    "guest.log": "2f90b000b332618913517f0a09a075b95d897b5525103025f26cd2d393271326",
+    "launch-final.log": "7ed3e08f782a0775775e265d44e9910ea96d6c8c7cdffc654471d1aedd3d56fe",
+    "magnet.log": "6ab5af54a6693a5df5997710b568f30de5346012fcfb08f6fd305bca3145e2f7",
+    "stage-check.log": "eb3bdfb624fd1b2d4ed2ecefa7af202c26dca4122db9efd9fd01bdfb5c89c1c7",
+    "thermal.log": "febf2419fce7708ce853d0f57b3f806312219e0f36c0b281f6aeb2b8afca9e14",
+    "verified.log": "642805e65874b1a393f88fc57ca2b256ed31324cf1340bb0ac941857e9ce611e",
+    "verify-final.json": "6ee8b4a398064549d79a2be97a593c6be58774ddc51f1b6e72d1ee8008001339",
+    "web-arm.log": "5496bf94ec484c73d48f7c8ef82fbbe5adf42347dd941373fce899aadb7e0689",
+    "web-host.log": "5496bf94ec484c73d48f7c8ef82fbbe5adf42347dd941373fce899aadb7e0689",
+    "web-shell.log": "6792048ca0e738d1cb48714561838e3d421563612b41d9eb0fd72e3132528cde"
+  },
+  "source_counts": {
+    "archived-unchanged": 5,
+    "rendered": 16,
+    "reproduced": 13,
+    "source": 12
+  },
+  "storage_regression": {
+    "arm-gate-proof": {
+      "count": 15,
+      "pass": [
+        "eviction",
+        "torn",
+        "abandon",
+        "malformed",
+        "changed_disk",
+        "shutdown",
+        "superseded",
+        "capacity",
+        "restart gate",
+        "restart history",
+        "restart proof",
+        "restart dequeue",
+        "corrupt gate",
+        "corrupt history",
+        "corrupt proof"
+      ],
+      "sha256": "4e96c8d3836a2492b2b9b125d0738cbd147aaaef9a5d4aa55e0f1c24f4a21b1c"
+    },
+    "arm-integration": {
+      "count": 40,
+      "pass": [
+        "original-hidden-veto-3209",
+        "original-hidden-veto-3210",
+        "migration-roundtrip",
+        "migration-queued",
+        "crash-prepared",
+        "crash-gate",
+        "crash-history",
+        "crash-proof",
+        "crash-dequeue",
+        "EIO-gate",
+        "EIO-history",
+        "EIO-gate-proof",
+        "crash-staging",
+        "EIO-gate.next",
+        "EIO-history.prepared",
+        "contention",
+        "same-stamp-veto",
+        "replaced-gate",
+        "same-bytes-prepared",
+        "queued-prepared",
+        "recovery-cut-prepared",
+        "same-bytes-gate",
+        "queued-gate",
+        "recovery-cut-gate",
+        "overlap-native",
+        "overlap-ash-wait",
+        "corrupt-id",
+        "corrupt-receipt",
+        "corrupt-format",
+        "corrupt-truncated",
+        "corrupt-request",
+        "corrupt-previous",
+        "corrupt-mode",
+        "corrupt-sample-time",
+        "corrupt-mode-status",
+        "corrupt-prior-receipt",
+        "shutdown-expired",
+        "shutdown-once",
+        "SD1",
+        "SD1-overlap"
+      ],
+      "sha256": "b8849c1c951a00525cdf21a8aef1ba42e5b94cfc70229dc90335e6f7dca1cff7"
+    },
+    "host-gate-proof": {
+      "count": 15,
+      "pass": [
+        "eviction",
+        "torn",
+        "abandon",
+        "malformed",
+        "changed_disk",
+        "shutdown",
+        "superseded",
+        "capacity",
+        "restart gate",
+        "restart history",
+        "restart proof",
+        "restart dequeue",
+        "corrupt gate",
+        "corrupt history",
+        "corrupt proof"
+      ],
+      "sha256": "4e96c8d3836a2492b2b9b125d0738cbd147aaaef9a5d4aa55e0f1c24f4a21b1c"
+    },
+    "host-integration": {
+      "count": 40,
+      "pass": [
+        "original-hidden-veto-3209",
+        "original-hidden-veto-3210",
+        "migration-roundtrip",
+        "migration-queued",
+        "crash-prepared",
+        "crash-gate",
+        "crash-history",
+        "crash-proof",
+        "crash-dequeue",
+        "EIO-gate",
+        "EIO-history",
+        "EIO-gate-proof",
+        "crash-staging",
+        "EIO-gate.next",
+        "EIO-history.prepared",
+        "contention",
+        "same-stamp-veto",
+        "replaced-gate",
+        "same-bytes-prepared",
+        "queued-prepared",
+        "recovery-cut-prepared",
+        "same-bytes-gate",
+        "queued-gate",
+        "recovery-cut-gate",
+        "overlap-native",
+        "overlap-ash-wait",
+        "corrupt-id",
+        "corrupt-receipt",
+        "corrupt-format",
+        "corrupt-truncated",
+        "corrupt-request",
+        "corrupt-previous",
+        "corrupt-mode",
+        "corrupt-sample-time",
+        "corrupt-mode-status",
+        "corrupt-prior-receipt",
+        "shutdown-expired",
+        "shutdown-once",
+        "SD1",
+        "SD1-overlap"
+      ],
+      "sha256": "b8849c1c951a00525cdf21a8aef1ba42e5b94cfc70229dc90335e6f7dca1cff7"
+    }
+  }
+}

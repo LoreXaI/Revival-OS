@@ -1,5 +1,7 @@
 # Download e archivio
 
+[Changelog della candidata 1.91](../../wiki/docs/changelog.md) · [Perimetro e limiti P4](../../wiki/docs/testing/p4.md)
+
 [Code signing policy](../../manager/docs/code-signing.md) · [Prove della 0.3.0](../../manager/docs/candidate-0.3.md) · [Contribuire](../../CONTRIBUTING.md) · [Segnalazioni di sicurezza](../../SECURITY.md)
 
 [Ultima stabile · firmware 1.90](https://github.com/LoreXaI/Revival-OS/releases/tag/v1.90) · [Tutte le pubblicazioni](https://github.com/LoreXaI/Revival-OS/releases)

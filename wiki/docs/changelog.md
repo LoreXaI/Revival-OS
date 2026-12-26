@@ -1,0 +1,35 @@
+# Changelog di Revival OS
+
+## 1.91 in preparazione · 26 dicembre 2026
+
+Prima raccolta delle modifiche rispetto alla [stabile 1.90](testing/v1.90.md). Il ramo `candidate/1.91` riporta ancora `1.91-rc1`. I tag di anteprima fotografano revisioni precedenti. Per la versione attuale fanno fede i [sorgenti e le verifiche di P4](testing/p4.md). La pubblicazione di un nuovo aggiornamento installabile resta da qualificare.
+
+### Novità
+
+- **Dischi e volumi.** La [dashboard](domains/dashboard.md#dischi-e-volumi) riunisce dischi, baie e RAID. Mostra le porte SATA riconosciute, i dati SMART disponibili e l’avanzamento della ricostruzione. Al primo accesso guida la configurazione iniziale.
+- **Recupero e manutenzione.** All’avvio il NAS può recuperare volumi MD registrati e completi dopo i controlli di identità e protezione. La vista Manutenzione mostra il carico e la velocità MD osservata. La pianificazione distingue i volumi gestiti.
+- **Aree private facoltative.** È possibile pubblicare via SMB un’[area riservata a un gruppo](testing/private-areas.md). L’abilitazione è esplicita. Per un’area personale occorre un gruppo con un solo membro.
+- **Download Station.** Con [Aggiungi](flows/torrent-update.md) la ricerca dei metadati prosegue anche a pagina chiusa. Per i nuovi magnet con avvio richiesto e destinazione libera, il download parte al termine della ricerca. Le sovrapposizioni richiedono una scelta. I magnet precedenti senza richiesta di avvio restano fermi.
+- **Samba cifrato.** Sui sistemi r5 idonei con CESA abilitato, [S1](testing/samba-s1.md) si seleziona all’avvio. Resta disponibile il ritorno esplicito a S0.
+
+### Bug risolti
+
+| Sintomo | Correzione nella candidata | Verifica |
+|---|---|---|
+| Un magnet restava senza nome mentre un file torrent partiva | Le nuove cartelle temporanee sono private e attraversabili dal proprietario. **Riprova ricerca** può riparare la sola cartella vuota riconosciuta. | [NAS e ARM926](testing/rtorrent.md) |
+| Con alcuni peer la ricerca poteva fermarsi anche con permessi corretti | libtorrent consuma il bitfield già completo prima di attendere altri dati. | [Riproduzione ARM926](testing/rtorrent.md) |
+| Un avvio automatico interrotto molto presto lasciava rTorrent fermo senza richiesta di recupero | Il percorso S53 gestisce il recupero limitato anche prima della prima conferma di disponibilità. Un arresto manuale conserva il proprio significato. | [Prove di avvio e limiti](testing/p4.md#avvio-di-rtorrent) |
+| Il riepilogo Samba poteva contraddire i gruppi | Utenti e gruppi mostra il diritto effettivo sulla condivisione principale e conserva separatamente la regola da modificare. | [ARM926 e NAS](testing/accounts.md) |
+| Gruppi ritirati potevano esaurire lo spazio dei gruppi attivi | Le prenotazioni persistenti dei GID sono separate dai gruppi Linux attivi. Gli identificativi ritirati restano protetti dal riuso. | [Controlli r5](testing/samba-s1.md) |
+| Un campione in attesa di valutazione poteva sembrare già elaborato | Ricevute e recupero distinguono consegna, valutazione e contesa. La revisione della decisione conserva anche i blocchi intermedi per classe di servizio. | [Consegna iniziale](testing/sys-01-functional.md) e [revisione P4](testing/p4.md) |
+
+### Prestazioni e affidabilità
+
+- La cifratura delle risposte SMB idonee usa il percorso diretto CESA e riutilizza il socket per il singolo messaggio.
+- La telemetria HTTPS usa una CGI in C. Il supervisore web reagisce agli eventi e mantiene il controllo periodico. Discovery verifica i listener SMB con un lettore nativo.
+- La lettura termica riutilizza le informazioni già disponibili. Per due membri ATA sincronizzati il campionatore C mantiene la protezione standby di `smartctl`. Le altre configurazioni conservano il percorso di compatibilità.
+- La manutenzione ricontrolla identità e protezioni dopo la misura del carico. I pacchetti compatibili possono indicare una classe di esecuzione in background.
+
+### Limiti aperti
+
+La [misura di riposo](testing/p4.md#misura-di-riposo) riguarda un’unica finestra di cinque minuti per configurazione. Il rallentamento di una copia SMB lunga e l’interruzione video durante il completamento di aMule restano segnalazioni da riprodurre in ETH-06 su Linux. Non è ancora disponibile una stima del beneficio sotto quei carichi.

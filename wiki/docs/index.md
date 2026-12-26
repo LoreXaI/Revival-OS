@@ -1,5 +1,7 @@
 # Revival OS
 
+[Changelog della candidata 1.91](changelog.md) · [Componenti e verifiche P4](testing/p4.md)
+
 **Candidata 1.91 · Download Station.** [Aggiungere un magnet](flows/torrent-update.md) · [Avvio automatico e prove sul NAS](testing/rtorrent.md) · [Dischi e volumi nella dashboard](domains/dashboard.md#dischi-e-volumi)
 
 **SYS-01 · Protezione storage.** [Consegna dei campioni, contesa e ripresa](testing/sys-01-functional.md) documenta la correzione integrata nella candidata 1.91, le prove di guasto in laboratorio e la verifica sul NAS. La politica termica resta invariata.

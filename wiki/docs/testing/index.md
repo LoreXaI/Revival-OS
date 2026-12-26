@@ -1,5 +1,7 @@
 # Collaudi
 
+[P4 nella candidata 1.91](p4.md) riunisce inventario, prove ARM926 e confronto a riposo sul NAS. Vedi anche il [changelog](../changelog.md).
+
 [Download Station e magnet](rtorrent.md) distingue la [risoluzione osservata sul NAS con 5692ce4](rtorrent.md#verifica-sul-ts-419p) dall’[avvio automatico provato in ARM926 con 7879199](rtorrent.md#avvio-automatico-dopo-la-ricerca).
 
 [Origini dell'avvio e programmazione NOR](boot-nor.md) raccoglie la prima prova fisica, il replay delle interruzioni e la verifica dei margini del kernel per la 1.91.
