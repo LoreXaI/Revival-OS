@@ -2083,6 +2083,16 @@ Con una coppia VETH e nessuna NIC esterna, il guest ha gestito la scadenza senza
 
 [guest.json](evidence/eth06/veth-v2/guest.json) · [manifest.json](evidence/eth06/veth-v2/manifest.json) · [SHA256SUMS.txt](evidence/eth06/veth-v2/SHA256SUMS.txt)
 
+### Rientro di due schede PCI nel guest
+
+**Un socket aperto può prolungare la vita della rete di prova.** Su ARM926 con Linux 6.12.119, chiuso il descrittore dello spazio di rete, il listener accetta ancora una nuova connessione e scambia 4.096 byte integri per verso. Chiudendo anche il listener la scheda torna nello spazio iniziale disattivata e senza IPv4. L’altra scheda viene disattivata e restituita esplicitamente, con lo stesso esito. Al rientro verificare quindi sia il rilascio dei socket sia la presenza, l’identità e lo stato della porta. La scomparsa della coppia VETH non copriva questo caso.
+
+Due RTL8139 C+ emulati sullo stesso hub QEMU senza accesso alla rete esterna. Il collegamento TCP di gestione usa il loopback iniziale. Si prova sia la consegna al destinatario atteso sia l’assenza di copie per 100 ms sull’altro socket UDP. Unicast, broadcast limitato, multicast e lo stesso indirizzo IPv4 assegnato nei due spazi seguono il percorso previsto. Riavviando il guest a connessione aperta, la nuova initramfs ritrova entrambe le schede disattivate e senza IPv4 prima di configurarle. La sequenza si ripete fino al rilascio verificato.
+
+La prova usa un kernel con spazi di rete e un avvio minimale. Sulla H3 installata mancano questi spazi. Restano aperti il comportamento del driver Marvell, il riconoscimento di GE1 da parte della strumentazione, il riavvio del firmware completo con cavo e il recupero indipendente della gestione.
+
+[Marcatori e ingressi](evidence/eth06/nic-v1/guest.json) · [Manifesto e riproduzione](evidence/eth06/nic-v1/manifest.json) · [Impronte](evidence/eth06/nic-v1/SHA256SUMS.txt)
+
 ## Ritorno della portante
 
 **In ARM926 l’IPv4 torna. Se cambia, Samba e NFS non seguono il nuovo indirizzo.** La proposta `39011f2` su `experimental/eth06-reconnect` rimane sperimentale. La [sottovoce F1/F4](eth06-coverage.md#riconnessione-automatica) conserva le condizioni per il banco. La diagnosi del guest non attribuisce una causa all’incidente del NAS.

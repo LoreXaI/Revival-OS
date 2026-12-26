@@ -1,0 +1,38 @@
+{
+  "inputs": {
+    "busybox": "6dcfb93226fb5b0632e35c5fed2ffeacf2bf4fad33f018e8ea16db2694fc8788",
+    "cc": "ae384bb386a61a51921951ea0b3157d17dfefd1d77f73572c775710af15c5a00",
+    "cpio": "9cebc331c98448fd023dd8e4da659b22978adba194e4e032155de7dc23f5b935",
+    "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+    "exit": "f38f2ec1c77a415f77b36144b0bc3e9dad5ecf5b95c9d6af3fc12cc84f0ef6ab",
+    "initrd": "50ceba822d66102fc80b0b8c9b5033bda7be55f81ef1eec946b7b7aaa963f907",
+    "kernel": "77512f50d41f5c2ed13b36bc920b88236918ffd269014ce128de21e23c676b1f",
+    "probe": "b3ea096085a338c095b3346736c29211efbc0e64b594d09a88e50d611a054655",
+    "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+    "source": "aeb12d36716d694b3ad0fbcd6e8650d52bc531d799e62cac9dfd5ad941b9563e"
+  },
+  "limitations": "Minimal initramfs. No H3, Marvell, production boot scripts or physical link.",
+  "log_sha256": "b9ce4fdf92fe43644f4ba13d0b54ab2f9fef13b4b5bb769829194244d462ae3c",
+  "markers": [
+    "NS_PCI_DOWN_ON_BOOT",
+    "NS_MOVE_OK",
+    "NS_WILDCARD_SEPARATE_OK",
+    "NS_TCP_4096_OK",
+    "NS_UNICAST_BROADCAST_MULTICAST_SEPARATE",
+    "NS_DUPLICATE_LOCAL_ADDRESS_SEPARATE",
+    "NS_READY_WITH_LIVE_SOCKETS",
+    "NS_PCI_DOWN_ON_BOOT",
+    "NS_MOVE_OK",
+    "NS_WILDCARD_SEPARATE_OK",
+    "NS_TCP_4096_OK",
+    "NS_UNICAST_BROADCAST_MULTICAST_SEPARATE",
+    "NS_DUPLICATE_LOCAL_ADDRESS_SEPARATE",
+    "NS_READY_WITH_LIVE_SOCKETS",
+    "NS_SOCKET_RETAINS_DOMAIN",
+    "NS_LOST_LAST_REF_PCI_DOWN_NO_ADDRESS",
+    "NS_EXPLICIT_PCI_RETURN_DOWN_NO_ADDRESS",
+    "NS_MANAGEMENT_OK",
+    "NS_PCI_EXIT=0"
+  ],
+  "scope": "ARM926 VersatilePB, two 8139cp on one internal hub, no host network or disks"
+}

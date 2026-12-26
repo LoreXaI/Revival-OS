@@ -1,0 +1,25 @@
+{
+  "attachments": {
+    "guest.json": "66d85ffca4f0cc8f7b6bc925afd82976e23fe75085f7f3b6649e8e40e168bf59"
+  },
+  "campaign": "ETH-06 F4.1",
+  "code": "8f4db6dd646848d71e6e7eace731455655c18683",
+  "exclusions": [
+    "Initial prototype required an unavailable emulated PXE ROM. The guest boots directly without that ROM. Intermediate runs excluded from the count."
+  ],
+  "fit_allowed": false,
+  "main": "d1322840750f98ba5873c798cdfee51b44c38632",
+  "promotion": false,
+  "reproduce": [
+    "Follow tools/kirkwood-sim/qk01/eth06/nic/README.md using the exact private guest inputs. Compare all markers in order.",
+    "sha256sum -c SHA256SUMS.txt"
+  ],
+  "sources": {
+    "tools/kirkwood-sim/qk01/eth06/nic/README.md": "95487715ad3894d9715d27a8c28e583c3e3290f0f49d76bbe534a329dacda00c",
+    "tools/kirkwood-sim/qk01/eth06/nic/guest.py": "1489207eb01cbece710b7e1af4db9e7f4f497eb811d9a1f2e427aeb41ea20649",
+    "tools/kirkwood-sim/qk01/eth06/nic/return.c": "aeb12d36716d694b3ad0fbcd6e8650d52bc531d799e62cac9dfd5ad941b9563e"
+  },
+  "topic": "eth06",
+  "transform": "Keep ordered 19 markers, log digest, synthetic guest inputs and limitations. No TCP samples for calibration.",
+  "version": "nic-v1"
+}
