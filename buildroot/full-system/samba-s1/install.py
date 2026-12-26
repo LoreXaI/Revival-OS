@@ -104,7 +104,7 @@ def main():
     parser.add_argument("cc", help="ARMv5 soft-float compiler")
     parser.add_argument("patchelf", help="Buildroot host patchelf")
     parser.add_argument("--headers", type=Path, help="target GnuTLS and Nettle includes outside CC sysroot")
-    parser.add_argument("--overlay", type=Path, help="new five-file overlay for unmodified candidate S0")
+    parser.add_argument("--overlay", type=Path, help="new S1 and discovery overlay for unmodified candidate S0")
     parser.add_argument("--template", action="store_true", help="require the sanitized r5 library")
     parser.add_argument("--auto", action="store_true", help="retain S0 for other verified CESA builds")
     args = parser.parse_args()
@@ -127,12 +127,20 @@ def main():
     destination = root
     with tempfile.TemporaryDirectory() as work:
         payload = build(root, Path(work), args.cc, args.patchelf, args.headers)
+        # The S1 manifest covers the daemon and bridge ABI. The accompanying
+        # service scripts and discovery probe belong to the overlay inventory.
+        checksums = pins | {name: digest(path) for name, path in payload.items()}
         if args.overlay:
+            discovery = runpy.run_path(str(HERE.parent / "discovery/install-discovery.py"))
+            listener = discovery["LISTENER"]
+            probe = Path(work) / listener
+            discovery["build_listener"](args.cc, probe)
+            CESA["check_arm"](probe)
             args.overlay.mkdir()
             destination = args.overlay.resolve(strict=True)
             payload.update(SCRIPTS)
+            payload[str(listener)] = probe
         manifest = Path(work) / "SHA256SUMS"
-        checksums = pins | {name: digest(path) for name, path in payload.items() if name not in SCRIPTS}
         manifest.write_text("".join(f"{sha}  {name}\n" for name, sha in checksums.items()), encoding="ascii")
         payload[MANIFEST] = manifest
         for name in payload:

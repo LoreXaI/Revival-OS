@@ -88,6 +88,72 @@ stop_worker() {
     [ "$generation" != "$(proc_start "$pid")" ]
 }
 
+# Only rcS may request deferred recovery for the first start in this boot.
+# Keep the token and all storage checks scoped to a single attempt.
+# Require a positive witness of release. An unreadable or truncated
+# mount table is not evidence that the worker has detached its jail.
+boot_runtime_clear() {
+    awk -v session="$runtime/session" -v root="$jail" '
+        NF < 10 || $1 !~ /^[0-9]+$/ || $5 !~ /^\// {bad=1}
+        $5=="/" {mounted=1}
+        $5==session || $5==root || index($5,root "/")==1 {busy=1}
+        END {if (!mounted || bad || busy) exit 1}
+    ' /proc/self/mountinfo
+}
+
+# Nest the worker lock inside the management lock only for this check.
+# A concurrent launch or a failed cleanup leaves recovery disarmed.
+defer_init() (
+    [ "$initial" = yes ] || return 0
+    local path
+    for path in "$record" "$runtime/recovery-intent" "$runtime/recovery-attempts" \
+        /run/revival-boot-primary.clients/services /run/revival-supervision/maintenance \
+        /run/revival-supervision/shutdown /var/lib/revival-state/storage-layout-hold \
+        /run/revival-storage-protection/resume-rtorrent; do
+        if [ -e "$path" ] || [ -L "$path" ]; then return 0; fi
+    done
+    if [ -L "$runtime/lock" ] || { [ -e "$runtime/lock" ] && [ ! -f "$runtime/lock" ]; }; then
+        return 0
+    fi
+    exec 9>>"$runtime/lock"
+    flock -n 9 || return 0
+    boot_runtime_clear || return 0
+    /usr/sbin/revival-state require || return 1
+    valid_autostart || return 1
+    . /usr/lib/revival/service-recovery.sh
+    recovery_arm managed || return 1
+    printf '%s\n' "$1" >"$runtime/boot-deferred"
+)
+
+# A failed worker cannot publish an intent by itself. The manager decides
+# under fd 8, after cleanup. Never infer a guard failure from an exit code.
+worker_guard_failure() {
+    if [ "${REVIVAL_RT_INIT:-}" = 1 ] && [ "$PPID" -gt 1 ]; then
+        if [ "${boot_cleanup:-}" = yes ]; then
+            boot_failure=guard
+        else
+            printf '%s\n' guard >"$runtime/.deferred.$PPID"
+        fi
+    fi
+    fail 'protezione storage cambiata'
+}
+
+worker_failed() {
+    if [ "$initial" = yes ] && [ -f "$runtime/.deferred.$$" ] && [ ! -L "$runtime/.deferred.$$" ]; then
+        local reason=
+        IFS= read -r reason <"$runtime/.deferred.$$" || reason=
+        rm -f -- "$runtime/.deferred.$$"
+        case "$reason" in guard|child) defer_init "$reason" ;; esac
+    fi
+    fail "$1"
+}
+
+valid_autostart() {
+    [ -f "$autostart" ] && [ ! -L "$autostart" ] &&
+        ls -ldn "$autostart" | awk '$1=="-rw-------" && $2==1 && $3==0 && $4==0 && $5==7 {ok=1} END {exit !ok}' &&
+        printf '%s\n' enable | cmp -s - "$autostart"
+}
+
 manage() {
     [ "$(id -u)" = 0 ] || fail 'root required'
     if [ "$#:${1:-}" = 2:config-owns-peer-socket ]; then
@@ -95,7 +161,13 @@ manage() {
         return
     fi
     [ "$#" -eq 1 ] || fail 'expected {start|stop|status|recover}'
-    local protected_action= resume_marker=/run/revival-storage-protection/resume-rtorrent
+    local initial=no
+    if [ "$1" = start ] && [ "${REVIVAL_RT_INIT:-}" = 1 ]; then
+        initial=yes
+    else
+        unset REVIVAL_RT_INIT
+    fi
+    local launch_token= protected_action= resume_marker=/run/revival-storage-protection/resume-rtorrent
     storage_guard() { return 1; }
     if [ -r /usr/lib/revival/storage-protection.sh ]; then
         . /usr/lib/revival/storage-protection.sh
@@ -160,9 +232,14 @@ manage() {
     make_runtime
     exec 8>"$runtime/manage.lock"
     flock -n 8 || fail 'another managed lifecycle operation is active'
-    if [ "$1" != stop ] && storage_guard && [ "$protect_p2p" = 1 ]; then
-        if [ "$1" = recover ]; then return 3; fi
-        fail 'servizio sospeso dalla protezione storage'
+    if [ "$initial" = yes ]; then rm -f -- "$runtime/.deferred.$$"; fi
+    if [ "$1" != stop ]; then
+        if ! storage_guard || [ "$protect_fresh:$protect_p2p" != 1:0 ]; then
+            if [ "$1" = recover ]; then return 3; fi
+            defer_init initial-guard
+            fail 'servizio sospeso dalla protezione storage'
+        fi
+        launch_token=$protect_token
     fi
     case "$protected_action" in
         pause)
@@ -170,7 +247,7 @@ manage() {
             : >"$resume_marker"
             ;;
         resume)
-            storage_guard && [ "$protect_p2p" = 0 ] && [ -f "$resume_marker" ] || return 0
+            [ -f "$resume_marker" ] && storage_guard_same "$launch_token" || return 0
             ;;
     esac
     if [ -r /usr/lib/revival/service-recovery.sh ]; then
@@ -203,21 +280,32 @@ manage() {
         return 0
     fi
     if owned_supervisor; then fail 'managed instance is already starting or stopping'; fi
-    nohup /usr/sbin/revival-rtorrent managed </dev/null >/dev/null 2>&1 8>&- &
+    if ! storage_guard_same "$launch_token"; then
+        defer_init before-worker
+        fail 'protezione storage cambiata'
+    fi
+    nohup /usr/sbin/revival-rtorrent managed "$launch_token" </dev/null >/dev/null 2>&1 8>&- &
     worker=$!
-    worker_generation=$(proc_start "$worker") || fail 'managed launch failed'
+    worker_generation=$(proc_start "$worker") || worker_failed 'managed launch failed'
     for second in 1 2 3 4 5; do
         if managed_ready; then break; fi
-        [ "$worker_generation" = "$(proc_start "$worker")" ] || fail 'managed launch prerequisites failed'
+        [ "$worker_generation" = "$(proc_start "$worker")" ] || worker_failed 'managed launch prerequisites failed'
         sleep 1
     done
     if managed_ready; then
         if [ "$1" = recover ]; then return 10; fi
         recovery_arm managed
+        if [ "$initial" = yes ]; then rm -f -- "$runtime/.deferred.$$"; fi
         if [ "$protected_action" = resume ]; then rm -f -- "$resume_marker"; fi
         return
     fi
     stop_worker "$worker" "$worker_generation" || fail 'managed launch timed out and worker is still active'
+
+    if [ "$initial" = yes ]; then
+        [ "$worker_generation" != "$(proc_start "$worker")" ] || fail 'worker still active'
+        rm -f -- "$runtime/.deferred.$$"
+        defer_init timeout
+    fi
     fail 'managed startup timed out before readiness (including the configured DHT socket)'
 }
 
@@ -228,7 +316,12 @@ fi
 
 operation=${1:-}
 case "$#:$operation" in
-    1:managed) [ "$(id -u)" = 0 ] || fail 'root required' ;;
+    2:managed)
+        [ "$(id -u)" = 0 ] || fail 'root required'
+        . /usr/lib/revival/storage-protection.sh
+        launch_token=$2
+        storage_guard_same "$launch_token" && [ "$protect_p2p" = 0 ] || worker_guard_failure
+        ;;
     2:run|2:production)
         seconds=$2
         case "$seconds" in ''|*[!0-9]*) fail 'expected a duration in seconds' ;; esac
@@ -242,9 +335,7 @@ esac
 
 /usr/sbin/revival-state require
 if [ "$operation" = managed ]; then
-    [ -f "$autostart" ] && [ ! -L "$autostart" ] &&
-        ls -ldn "$autostart" | awk '$1=="-rw-------" && $2==1 && $3==0 && $4==0 && $5==7 {ok=1} END {exit !ok}' &&
-        printf '%s\n' enable | cmp -s - "$autostart" || fail 'managed launch requires an enabled root-owned mode 0600 rtorrent-autostart'
+    valid_autostart || fail 'managed launch requires an enabled root-owned mode 0600 rtorrent-autostart'
 fi
 
 make_runtime
@@ -429,7 +520,12 @@ cleanup() {
     done
     if [ "$operation" = managed ]; then
         rm -f "$record.$$"
-        if [ "$released" = yes ]; then rm -f "$record"; fi
+        if [ "$released" = yes ]; then
+            rm -f "$record"
+            if [ -n "$boot_failure" ] && [ "$PPID" -gt 1 ] && [ ! -e "$runtime/recovery-intent" ]; then
+                printf '%s\n' "$boot_failure" >"$runtime/.deferred.$PPID"
+            fi
+        fi
     fi
     exit "$status"
 }
@@ -480,6 +576,7 @@ record_client() {
     mv "$record.$$" "$record"
 }
 
+boot_cleanup=yes boot_failure=
 trap cleanup EXIT
 trap 'exit 129' HUP
 trap 'exit 130' INT
@@ -578,7 +675,13 @@ if [ -n "$scgi" ]; then
     magnet_watcher=$!
 fi
 trap stop_client HUP INT TERM
+storage_guard_same "$launch_token" || worker_guard_failure
+boot_child=${REVIVAL_RT_INIT:-}
+unset REVIVAL_RT_INIT
 "$@" 9>&- &
 child=$!
 record_client "$child" "$(proc_start "$child")"
-wait "$child"
+rc=0
+wait "$child" || rc=$?
+if [ "$boot_child" = 1 ]; then boot_failure=child; fi
+exit "$rc"

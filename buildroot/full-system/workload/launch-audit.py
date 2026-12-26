@@ -19,7 +19,7 @@ DISPATCH = {
     "etc/init.d/S50crond": "f95a35e05520a86da3770cb051eab3ad411385bb8ae505cb5ec4c7821821aa8a",
     # In normal mode only, drain pending protection input without inheriting
     # either supervisor lock. No worker is started for an empty queue.
-    "usr/sbin/revival-supervise": "ed83fb7a6919da8d3755edece80768fb2e0ae3f665200ddbd7523ae3483d1a7a",
+    "usr/sbin/revival-supervise": "313dfe956fca8536f8ebf1ee65e8ee9730d61bdf25a43e0c443898bc3979d2d9",
     # fs/cpio/init mounts devtmpfs and execs BusyBox init.
     "init": "b2b964a5b67f90fece2c83dad0986ae44189fc1b7128c5ed9a38c0ca38e89c90",
 }
@@ -134,7 +134,15 @@ def audit(root, required_overlays=()):
             and "etc/revival/network-common" not in files):
         fail("etc/revival/network-common", "missing shell functions sourced by network event hook")
 
-    for path, digest in DISPATCH.items():
+    # Only the S53 profile carries the boot-only recovery hook. Do not
+    # allow the old dispatcher to pass the audit on a composed image.
+    dispatch = DISPATCH.copy()
+    s53 = "etc/init.d/S53revival-rtorrent"
+    if s53 in files:
+        dispatch["etc/init.d/rcS"] = "c202d087452aa5b47cf63732bd68257e89c74d440aa944b1a0e26026c60a17ce"
+        if not (root / s53).is_symlink() or os.readlink(root / s53) != "/usr/sbin/revival-rtorrent":
+            fail(s53, "unexpected recipient of the boot-only recovery flag")
+    for path, digest in dispatch.items():
         if path not in files and path not in {"etc/init.d/rcS", "etc/init.d/rcK"}:
             continue
         target = root / path

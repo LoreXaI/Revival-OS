@@ -14,6 +14,8 @@ import tempfile
 import time
 import xmlrpc.client
 
+from rtorrent_storage_fixture import admission_fixture, publish_storage
+
 here = Path(__file__).resolve().parent
 parser = argparse.ArgumentParser(description=__doc__)
 for name in ("rtorrent", "compiler", "xmlrpc", "jansson", "qemu", "target"):
@@ -44,6 +46,7 @@ with tempfile.TemporaryDirectory(prefix="revival-rtorrent-web-") as work:
     session = root / "session"
     session.mkdir()
     subprocess.run([args.compiler, "-std=c++17", "-Wall", "-Wextra", "-Werror", "-O2",
+                    "-D_FILE_OFFSET_BITS=64", "-include", admission_fixture(root),
                     f"-DCONTROL_UID={os.getuid()}", f"-DPEER_UID={os.getuid()}",
                     '-DJAIL_ROOT=""', f'-DDOWNLOAD_ROOT="{volume}"',
                     f'-DSOCKET_PATH="{control}"', f"-I{args.xmlrpc}/include",
@@ -51,6 +54,7 @@ with tempfile.TemporaryDirectory(prefix="revival-rtorrent-web-") as work:
                     f"-L{args.xmlrpc}/lib", f"-Wl,-rpath-link,{args.xmlrpc}/lib",
                     "-lxmlrpc", "-lxmlrpc_util", "-ltorrent",
                     args.jansson / "lib/libjansson.a", "-o", bridge], check=True, timeout=30)
+    publish_storage(root)
     arm = [str(args.qemu), "-cpu", "arm926", "-L", str(args.target), "-E",
            f"LD_LIBRARY_PATH={args.xmlrpc}/lib"]
     with socket.socket() as candidate:
@@ -101,7 +105,21 @@ with tempfile.TemporaryDirectory(prefix="revival-rtorrent-web-") as work:
     try:
         wait_for(control.is_socket)
         assert control.stat().st_mode & 0o777 == 0o700
-        assert call("list") == {"torrents": [], "truncated": False, "next_offset": None,
+        empty = call("list")
+        # A stock daemon and a daemon with the optional commands expose
+        # different capabilities. Check the flags and the original counters.
+        summary = empty["summary"]
+        completion = summary.pop("completion_policy_supported")
+        assert isinstance(completion, bool)
+        assert isinstance(summary.pop("incremental_policy_supported"), bool)
+        reuse = summary.pop("reuse_supported", False)
+        assert isinstance(reuse, bool)
+        if reuse:
+            assert summary.pop("reuse_magnet_supported") is completion
+        assert summary.pop("automatic_import_supported") is (reuse and completion)
+        if "padding_sizes_supported" in summary:
+            assert summary.pop("padding_sizes_supported") is True
+        assert empty == {"torrents": [], "truncated": False, "next_offset": None,
                                 "summary": {"total": 0, "active": 0, "download_bps": 0, "upload_bps": 0,
                                             "downloaded_bytes": 0, "uploaded_bytes": 0,
                                             "destination": str(downloads), "dht_nodes": None}}
@@ -139,6 +157,11 @@ with tempfile.TemporaryDirectory(prefix="revival-rtorrent-web-") as work:
         assert call("files", {"hash": digest})["files"][0]["priority"] == 2
         assert call("queue", {"hash": digest, "priority": 3})["accepted"]
         wait_for(lambda: item().get("priority") == 3)
+        pending = root / "storage/pending"
+        pending.touch()
+        assert call("resume", {"hash": digest}, 3)["error"] == "storage_protection_active"
+        assert not item()["started"]
+        pending.unlink()
         assert call("resume", {"hash": digest})["accepted"]
         wait_for(lambda: item().get("active"))
         assert call("announce", {"hash": digest})["accepted"]

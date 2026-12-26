@@ -1,0 +1,12 @@
+--- rcS
++++ rcS
+@@ -18,6 +18,9 @@
+ 				. "$i"
+ 			)
+ 			;;
++        /etc/init.d/S53revival-rtorrent)
++            REVIVAL_RT_INIT=1 "$i" start
++            ;;
+ 		*)
+ 			# No sh extension, so fork subprocess.
+ 			"$i" start

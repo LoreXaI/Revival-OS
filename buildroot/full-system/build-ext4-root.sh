@@ -367,7 +367,7 @@ fi
 
 if [[ -n $discovery_target ]]; then
     python3 "$here/discovery/install-discovery.py" "$scratch/root" "$discovery_target" "$wsdd_binary" \
-        "$build_host/bin/patchelf" "$build_host/bin/arm-linux-strip"
+        "$build_host/bin/patchelf" "$build_host/bin/arm-linux-strip" "$build_host/bin/arm-linux-gcc"
 fi
 
 if [[ -n $observer_target ]]; then
@@ -393,9 +393,15 @@ if [[ -n $observer_target ]]; then
     install -m 0755 "$observer_source/revival-observer" usr/sbin/revival-observer
     install -D -m 0755 "$observer_source/S55revival-observer" etc/init.d/S55revival-observer
     install -m 0644 "$observer_source/lighttpd.conf" usr/share/revival-observer/lighttpd.conf
+    # An existing observer target may still contain the pre-CGI adapter.
+    # Always pair the wrapper with the implementation from this checkout.
+    observer_cc="$(dirname -- "$observer_target")/host/bin/arm-linux-gcc"
+    "$observer_cc" -O2 -std=c11 -Wall -Wextra -Werror "$here/../../ui/phase4/telemetry.c" \
+        -o "$scratch/revival-telemetry"
+    readelf -h "$scratch/revival-telemetry" | grep -Eq 'Machine:[[:space:]]+ARM'
+    install -m 0755 "$scratch/revival-telemetry" usr/libexec/revival-telemetry
     install -m 0755 "$observer_source/telemetry-cgi" usr/libexec/revival-observer/telemetry.cgi
     if [[ $observer_admin == 1 ]]; then
-        observer_cc="$(dirname -- "$observer_target")/host/bin/arm-linux-gcc"
         sh "$observer_source/install-admin.sh" "$scratch/root" "$observer_cc"
         if [[ -n $swupdate_runtime ]]; then
             sh "$here/swupdate/install-staged.sh" "$swupdate_runtime" "$scratch/root"
@@ -435,7 +441,7 @@ fi
 audit_options=()
 if [[ $stable == 1 ]]; then
     audit_options+=(--require-overlay storage)
-    sh "$here/install-storage-health.sh" "$scratch/root"
+    sh "$here/install-storage-health.sh" "$scratch/root" "$observer_cc"
     sh "$here/install-storage-automation.sh" "$scratch/root" "$observer_cc"
     sh "$here/workload/install-work-exec.sh" "$scratch/root" "$observer_cc"
     if [[ ${REVIVAL_MEDIA_RUNTIME:-0} == 1 ]]; then

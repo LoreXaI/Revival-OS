@@ -45,6 +45,26 @@ def negative(root):
         assert result.returncode == 1 and f"/{path}:" in result.stderr and reason in result.stderr, result
         return result.stderr
 
+    # S53 alone can receive the boot-only recovery flag. Neither half of
+    # this overlay can be combined with the old dispatcher or a new target.
+    init = root / "etc/init.d"
+    stock = (init / "rcS").read_bytes()
+    hook = init / "S53revival-rtorrent"
+    for service in ("revival-rtorrent", "revival-raid-read-write"):
+        install(root / "usr/sbin" / service, "#!/bin/sh\nexit 0\n")
+    run("sh", HERE.parent / "install-rtorrent-service.sh", root)
+    run(AUDIT, root)
+    hook.unlink()
+    rejected("etc/init.d/rcS")
+    hook.symlink_to("/usr/sbin/revival-raid-read-write")
+    rejected("etc/init.d/S53revival-rtorrent", "unexpected recipient")
+    hook.unlink()
+    hook.symlink_to("/usr/sbin/revival-rtorrent")
+    (init / "rcS").write_bytes(stock)
+    rejected("etc/init.d/rcS")
+    hook.unlink()
+    run(AUDIT, root)
+
     for path, action in (
         ("etc/inittab", "::respawn:/usr/sbin/unmanaged"),
         ("etc/init.d/rcS", "/usr/sbin/unmanaged &"),

@@ -65,7 +65,8 @@ def exercise(work, busybox, volume_tests=False):
         ("ls -ldn -- ", f"{work}/owners "),
     ])
     protection = fixture_source("protection", HERE.parent / "storage-protection/storage-protection.sh", [
-        ("/run/revival-storage-protection/gate", run / "revival-storage-protection/gate"),
+        ("/run/revival-storage-protection", gate.parent),
+        ("0:0:1:644", f"{os.geteuid()}:{os.getegid()}:1:644"),
         ("/proc/uptime", work / "proc/uptime"),
     ])
     sysfs_record = work / "sysfs-mountinfo"
@@ -308,6 +309,12 @@ printf 'Self-test execution status:     ( %s) fixture\n' "$code"
         write(work / "proc/uptime", f"{uptime}.00 0.00\n")
         if fresh_protection and (not gate.exists() or gate.read_text().endswith(" 0 0 0 0 0\n")):
             write(gate, f"v1 {uptime} 0 0 0 0 0\n")
+        if gate.exists():
+            gate.chmod(0o644)
+            _, stamp, *bits = gate.read_text().split()
+            flags = " ".join(bits)
+            write(gate.with_name("gate-proof"),
+                  f"v1 1 {gate.stat().st_ino} {stamp} {flags} {flags}\n", 0o644)
         result = subprocess.run([busybox, "sh", script, action], capture_output=True, text=True, timeout=30,
                                 env=os.environ | {"data_mountpoint": "/srv/fixture/secondary"})
         assert result.returncode == expected, result

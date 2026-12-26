@@ -6,6 +6,8 @@ import os
 from pathlib import Path
 import runpy
 import shutil
+import subprocess
+import tempfile
 
 
 HERE = Path(__file__).resolve().parent
@@ -13,11 +15,19 @@ helpers = runpy.run_path(str(HERE.parent / "install-release-packages.py"))
 install_file = helpers["install_file"]
 verify_elf = helpers["verify_elf"]
 add_service_user = helpers["add_service_user"]
+LISTENER = Path("usr/libexec/revival/discovery-smb-listening")
+
+
+def build_listener(cc, destination):
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run([cc, "-std=c11", "-Os", "-Wall", "-Wextra", "-Werror", "-s",
+                    HERE / "discovery-smb-listening.c", "-o", destination], check=True)
+    destination.chmod(0o755)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("root", "avahi", "wsdd", "patchelf", "strip"):
+    for name in ("root", "avahi", "wsdd", "patchelf", "strip", "cc"):
         parser.add_argument(name, type=Path)
     args = parser.parse_args()
     root = args.root.resolve(strict=True)
@@ -39,7 +49,11 @@ def main():
         raise ValueError("Existing WSD daemon")
     shutil.copyfile(args.wsdd, wsdd)
     wsdd.chmod(0o755)
-    for binary in (*installed, wsdd):
+    with tempfile.TemporaryDirectory() as directory:
+        stage = Path(directory)
+        build_listener(args.cc, stage / LISTENER)
+        install_file(root, stage, LISTENER)
+    for binary in (*installed, wsdd, root / LISTENER):
         verify_elf(binary, root, args.patchelf, args.strip)
 
     add_service_user(root, "avahi", "1003", "Revival local discovery")

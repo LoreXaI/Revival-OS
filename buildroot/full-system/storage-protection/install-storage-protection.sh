@@ -12,7 +12,7 @@ if [ -n "${REVIVAL_CONFIG_JANSSON:-}" ]; then
 else
     set -- -ljansson
 fi
-"$cc" -std=c11 -O2 -Wall -Wextra -Werror "$here/storage-protection.c" "$@" -o "$build/evaluator"
+"$cc" -std=c11 -O2 -s -Wall -Wextra -Werror "$here/storage-protection.c" "$@" -o "$build/evaluator"
 readelf -h "$build/evaluator" | grep -Eq 'Machine:[[:space:]]+ARM'
 install -D -m 0755 "$build/evaluator" "$target/usr/libexec/revival/storage-protection"
 install -D -m 0755 "$here/storage-protection-actions" "$target/usr/libexec/revival/storage-protection-actions"

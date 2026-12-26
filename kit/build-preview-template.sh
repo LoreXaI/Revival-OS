@@ -29,6 +29,18 @@ gzip -dc -- "$inputs/services/images/rootfs.cpio.gz" >"$work/services.cpio"
 (
     cd "$inputs/rtorrent-web/root"
     sha256sum -c ../manifest.sha256
+    # A previous bridge has a valid manifest of its own, but does not check
+    # P4 admission immediately before an RPC. Tie the staged ELF to our tree.
+    (
+        cd "$repo"
+        sha256sum apps/rtorrent/web/revival-torrents.cpp buildroot/full-system/storage-protection/admission.h
+        cd "$inputs/rtorrent-web/root"
+        sha256sum usr/sbin/revival-torrents
+    ) >"$work/bridge.sha256"
+    cmp "$work/bridge.sha256" ../bridge.sha256 || {
+        echo 'Stale or missing rTorrent bridge receipt. Rebuild with apps/rtorrent/web/stage-arm.sh.' >&2
+        exit 1
+    }
     printf '%s\n' usr/sbin/revival-torrents usr/lib/libxmlrpc* |
         cpio --quiet --create --append --format=newc --owner 0:0 --file "$work/services.cpio"
 )

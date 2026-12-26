@@ -734,12 +734,13 @@ role_disk() {
 maintenance_protected() {
     if admission_hold; then return 0; fi
     protect_fresh=0 protect_maintenance=0 protect_shutdown=0
-    storage_guard || :
+    if ! storage_guard; then reason=protection_pending; return 0; fi
     if [ "$protect_maintenance" = 1 ] || [ "$protect_shutdown" = 1 ]; then
         reason=storage_protection
         return 0
     fi
-    if [ "$protect_fresh" != 1 ]; then
+    if [ "$protect_fresh" != 1 ] ||
+        { [ -n "$maintenance_token" ] && [ "$maintenance_token" != "$protect_token" ]; }; then
         reason=protection_pending
         return 0
     fi
@@ -759,7 +760,9 @@ admission_hold() {
 }
 preflight() {
     local disk_snapshot disk sampled=no
+    maintenance_token=
     if maintenance_protected; then return 1; fi
+    maintenance_token=$protect_token
     # admission_reason captured the generation immediately before this
     # function. Legacy split attempts need their own initial recheck.
     if [ "${phase:-}" = between ]; then reason=identity; same_topology || return 1; fi

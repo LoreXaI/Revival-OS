@@ -282,8 +282,8 @@ adaptive_sample() {
     thermal_sample
     if [ "$now" -ge "$next_disk" ]; then
         # A slow ATA transaction must not delay the SoC or PIC safety path.
-        if [ "$production" -eq 1 ] && [ -x /usr/sbin/revival-storage-health ]; then
-            /usr/sbin/revival-storage-health thermal 7>&- 9>&- </dev/null >/dev/null 2>&1 &
+        if [ "$production" -eq 1 ] && [ -x /usr/sbin/revival-storage-health-c ]; then
+            /usr/sbin/revival-storage-health-c thermal 7>&- 9>&- </dev/null >/dev/null 2>&1 &
         fi
         next_disk=$((now + 30))
     fi

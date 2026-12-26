@@ -46,8 +46,11 @@ if "${install_s1[@]}" --overlay "$PWD/refused" 2>tmp/changed; then exit 1; fi
 grep -q 'unreviewed S0 ABI' tmp/changed
 [[ ! -e refused ]]
 mv tmp/base "$base"
-# Normal build path after the updated service scripts were installed.
+# Normal build path after the service scripts and discovery probe were installed.
 cp overlay/usr/sbin/* "$root/usr/sbin/"
+probe=usr/libexec/revival/discovery-smb-listening
+[[ -x overlay/$probe ]]
+install -m 755 "overlay/$probe" "$root/$probe"
 "${install_s1[@]}" >normal.sha256
 (cd root && sha256sum -c ../overlay.sha256 &&
     sha256sum -c usr/share/revival/samba-{cesa,s1}/SHA256SUMS)
@@ -115,6 +118,6 @@ for name in shapes shapes-s1; do
     test ! -s "$trace"
 done
 sed -E 's#^.*/(bridge|tx)\.c:#\1.c:#' bridge.su tx.su >stack.tsv
-python3 -B "$tests/check.py" "$PWD"
+python3 -B "$tests/check.py" "$PWD" --socket --direct
 sha256sum bindings.txt overlay.sha256 checks.csv host.csv host-afalg.csv arm.csv regular.csv fixture.csv \
     nomem.csv abort.csv accept-errors.csv service.txt stack.tsv >results.sha256

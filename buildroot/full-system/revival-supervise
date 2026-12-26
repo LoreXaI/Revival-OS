@@ -51,6 +51,8 @@ recover() {
         managed) ;;
         *) return 0 ;;
     esac
+    # The second read is only needed for a real recovery intent.
+    if [ "$name" = rtorrent ]; then storage_guard_same "$protect_token" || return 0; fi
     result=0
     timeout -s TERM -k 2 55 "$service" recover 8>&- 9>&- </dev/null >/dev/null 2>&1 || result=$?
     case "$result" in
@@ -73,7 +75,7 @@ check() (
     {
         printf 'mode=%s\nraid=%s\n' "$mode" "$raid"
         if [ "$mode" = normal ]; then
-            protect_p2p=0
+            protect_p2p=0 protect_fresh=0 protect_token=
             protection=/run/revival-storage-protection
             if [ -e "$protection/pending" ]; then
                 # Recover an interrupted handoff at the existing supervisor
@@ -107,7 +109,7 @@ check() (
                 [ ! -L /var/lib/revival-state/storage-layout-hold ]; then
                 recover smb /run/revival-smb/recovery-intent /usr/sbin/revival-smb
                 recover nfs /run/revival-nfs-read-only/recovery-intent /usr/sbin/revival-nfs
-                if [ "$protect_p2p" = 0 ]; then
+                if [ "$protect_fresh:$protect_p2p" = 1:0 ]; then
                     recover rtorrent /run/revival-rtorrent/recovery-intent /etc/init.d/S53revival-rtorrent
                 fi
             fi

@@ -216,6 +216,8 @@ def native_hold(args, root):
 
 
 def bridge_checks(args, root):
+    from rtorrent_storage_fixture import admission_fixture, publish_storage
+
     compiler, xmlrpc, jansson = args.bridge_build
     name = "Collection"
     destination = root / "downloads" / name
@@ -223,6 +225,7 @@ def bridge_checks(args, root):
     bridge = root / "revival-torrents"
     source = Path(__file__).with_name("revival-torrents.cpp")
     subprocess.run([compiler, "-std=c++17", "-Wall", "-Wextra", "-Werror", "-O2",
+                    "-D_FILE_OFFSET_BITS=64", "-include", admission_fixture(root),
                     f"-DCONTROL_UID={os.getuid()}", f"-DPEER_UID={os.getuid()}",
                     '-DJAIL_ROOT=""', f'-DDOWNLOAD_ROOT="{root}"', f'-DSOCKET_PATH="{root / "scgi.sock"}"',
                     f"-I{xmlrpc}/include", f"-I{jansson}/include", source, f"-L{xmlrpc}/lib",
@@ -245,6 +248,12 @@ def bridge_checks(args, root):
         assert report["summary"]["reuse_supported"]
         return {entry["hash"]: entry for entry in report["torrents"]}
 
+    assert call("apply-magnet", allowed=(3,))["error"] == "storage_protection_active"
+    publish_storage(root)
+    pending = root / "storage/pending"
+    pending.touch()
+    assert call("prepare-magnet", allowed=(3,))["error"] == "storage_protection_active"
+    pending.unlink()
     payload = [("shared", b"u" * PIECE), ("unchanged", b"v" * PIECE)]
     if args.automatic:
         automatic_checks(args, root, call, rows, payload)

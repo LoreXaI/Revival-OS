@@ -299,13 +299,13 @@ EOF
 index_work() {
     local mode=adaptive check rev phase ignored sample now free volume live_volume port_hex
     running || return 0
-    if [ -r /usr/lib/revival/storage-protection.sh ]; then
-        . /usr/lib/revival/storage-protection.sh
-        if storage_guard && [ "$protect_index" = 1 ]; then
-            marker "$run/deferred" storage-protection
-            return 0
-        fi
+    local scan_token
+    . /usr/lib/revival/storage-protection.sh
+    if ! storage_guard || [ "$protect_fresh:$protect_index" != 1:0 ]; then
+        marker "$run/deferred" storage-protection
+        return 0
     fi
+    scan_token=$protect_token
     if [ -f "$run/index-request" ]; then
         mode=manual
     else
@@ -346,13 +346,17 @@ $sample
 EOF
     [ "$phase" != scanning ] || return 0
     rm -f -- "$run/deferred"
+    if ! storage_guard_same "$scan_token"; then
+        marker "$run/deferred" storage-protection
+        return 0
+    fi
     kill -USR2 "$pid" || return 1
     watch_scan "$rev" "$pid" "$started" </dev/null >/dev/null 2>&1 6>&- 8>&- 9>&- &
     exec 7>&-
 }
 
 case "$#:${1:-}" in
-    1:boot|1:start|1:stop|1:shutdown|1:restart|1:status|1:config-active|1:index|1:tick|1:log|1:catalog|2:catalog|1:file-directories|1:volume-root) ;;
+    2:resume-volume|1:boot|1:start|1:stop|1:shutdown|1:restart|1:status|1:config-active|1:index|1:tick|1:log|1:catalog|2:catalog|1:file-directories|1:volume-root) ;;
     *) die 2 invalid_media_action ;;
 esac
 [ "$(id -u)" -eq 0 ] || die 4 requires_root
@@ -399,18 +403,20 @@ EOF
         ;;
     config-active) if running; then printf '%s\n' running; fi; exit 0 ;;
     status) setting_values; status; exit ;;
-    boot|tick) [ -n "$version" ] || exit 0 ;;
+    resume-volume|boot|tick) [ -n "$version" ] || exit 0 ;;
 esac
 exec 9>"$run/manage.lock"
 if ! flock -n 9; then
-    case "$1" in boot|tick) exit 0 ;; *) die 3 media_busy ;; esac
+    case "$1" in resume-volume) exit 75 ;; boot|tick) exit 0 ;; *) die 3 media_busy ;; esac
 fi
 case "$1" in
     stop|shutdown) stop || die 4 media_stop_failed ;;
     *) setting_values ;;
 esac
 case "$1" in
-    boot)
+    boot|resume-volume)
+        # Recheck the selected root under manage.lock after the supervisor probe.
+        if [ "$1" = resume-volume ] && [ "$library_root" != "$2" ]; then exit 0; fi
         if ! running && [ "$enabled" = true ] && [ "$autostart" = true ]; then start; fi
         ;;
     tick) if [ "$enabled" = true ]; then index_work; fi ;;

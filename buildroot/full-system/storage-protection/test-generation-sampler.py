@@ -47,6 +47,7 @@ def setup(w):
     (w/"run/revival-supervision").chmod(0o755)
     write(w/"gate.sh", (Path("storage-protection.sh").read_text()
          .replace("/run/revival-storage-protection",str(r))
+         .replace("prefix=0:0:1:644",f"prefix={os.geteuid()}:{os.getegid()}:1:644")
          .replace("/proc/uptime",str(w/"proc/uptime"))))
     source = (BASE/"revival-supervise").read_text()
     for before, after in (
@@ -118,7 +119,7 @@ esac
             acquire(70,60,"thermal",75)
         with locked(w/"run/revival-raid-startup.lock"):
             acquire(80,60,"sample",75)
-        assert not any((r/path).exists() for path in ("pending","history","gate"))
+        assert not any((r/path).exists() for path in ("pending","history","gate","gate-proof"))
         assert not (w/"calls").exists() and not (h/"protection-input").exists()
         with locked(r/"evaluate.lock"):
             acquire(100,60,"thermal",75)
@@ -145,6 +146,11 @@ esac
         assert not (r/"pending").exists() and not (r/"shutdown-episode").exists()
         assert (r/"gate").read_text().split()[-1]=="0"
         history=read("history")
+        assert history["gate_proof"]==(r/"gate-proof").read_text()
+        proof=history["gate_proof"].split()
+        assert proof[:3]==["v1",str(history["evaluated_id"]),str((r/"gate").stat().st_ino)]
+        assert proof[3:9]==(r/"gate").read_text().split()[1:]
+        assert len(proof)==14 and proof[-1]=="0"
         rows=history["receipts"]
         assert [x["id"] for x in rows]==[x["id"] for x in snapshots]
         assert [x["current"] for x in rows]==[False,False,False,True]

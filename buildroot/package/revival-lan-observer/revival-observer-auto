@@ -17,6 +17,8 @@ certificate=/usr/libexec/revival-observer/web-certificate
 settings=/usr/sbin/revival-web-listener
 tls=/usr/sbin/revival-web-tls
 child=
+watcher=
+watch=/usr/libexec/revival-observer/web-watch
 stage=
 
 report() {
@@ -25,6 +27,11 @@ report() {
 }
 
 detach() {
+    if [ -n "$watcher" ]; then
+        kill -TERM "$watcher" 2>/dev/null || :
+        wait "$watcher" 2>/dev/null || :
+        watcher=
+    fi
     rm -f -- "$run/endpoint" "$run/endpoint.new" "$run/tls-active" "$run/tls-active.new"
     if [ -n "$child" ]; then
         kill -TERM "$child" 2>/dev/null || :
@@ -110,7 +117,7 @@ while [ ! -e "$run/stop" ]; do
         sleep 2 7>&-
         continue
     fi
-    port=$1
+    port=$1 bind=$2
     IFS= read -r alias < "$observer/hostname"
     printf '%s\n' "$alias" | grep -Eq '^revival-[0-9a-f]{12}\.local$' || exit 1
     tls_selection=$("$tls" effective "$address" "$port") || tls_selection=
@@ -155,6 +162,30 @@ while [ ! -e "$run/stop" ]; do
             else
                 elapsed=$((elapsed + 1))
             fi
+        fi
+        # After publication the read-only watcher owns the ordinary sleep
+        # and checks. Keep trials, imported identities and all writes here.
+        if [ "$elapsed" = -1 ] && [ -x "$watch" ] && [ -z "$native_bundle" ] &&
+            [ ! -e "$run/listener-trial" ] && [ ! -e "$run/tls-trial" ] &&
+            [ ! -e "$run/tls-candidate.pem" ] && [ ! -e "$observer/native-bundle.pem" ]; then
+            "$watch" "$child" "$device" "$address" "$network" "$label" "$port" \
+                "$bind" "$alias" "$tls_digest" "$uid" 7>&- &
+            watcher=$!
+            rc=0
+            wait "$watcher" || rc=$?
+            watcher=
+            # An ambiguous sample has already slept. Recheck with the
+            # original shell path immediately, without forcing a restart.
+            case "$rc" in
+                0) break ;;
+                3) # Gone or reused PID. Reap only our own original child.
+                    wait "$child" 2>/dev/null || :
+                    child=
+                    break
+                    ;;
+                75) continue ;;
+                *) watch= ;; # abnormal exit, stay on the original path
+            esac
         fi
         sleep 2 7>&-
     done
