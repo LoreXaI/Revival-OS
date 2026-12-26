@@ -1,0 +1,33 @@
+{
+  "attachments": {
+    "local.json": "5855bf5ec5d1a0e543df306dd8e6fc0fe3a227808a8f05564fabdc2d40501c22"
+  },
+  "campaign": "ETH-06 F3.4",
+  "code": "8d42b3806b2c0400753eacf17409216344f2cb95",
+  "fit_allowed": false,
+  "generator_arm_sha256": "846647ab053fb6e31be83b44d7183b8fba191e68bfa6a8f31413052420556f09",
+  "limits": "Local functionality only. Profiles, repeated zero ranges and sparse predecessor cannot establish offset ordering or real device behavior. A pipe read is not a network frame. Equipment tests require separate authorization.",
+  "main": "d1322840750f98ba5873c798cdfee51b44c38632",
+  "negative": [
+    "Generator declined a character device, extra argument, nonzero offset, hard link and populated file.",
+    "10 Python tests including truncation, surplus byte, wrong digest, client error, sync failure, callback failure, existing file, unsafe directory and replacement."
+  ],
+  "origin": "Linux ext4 on host. qemu-arm 10.2.1, ARM926 user, static arm-linux-gcc 13.3.0. Two consecutive local objects using identical bytes from sustained-v1. No physical NAS, SMB or Marvell timing.",
+  "private_record_sha256": "066b051ed029263e5b05d0fcaf63af1add092ee0672bbe43009574c6f9d0c3e2",
+  "promotion": false,
+  "reproduce": [
+    "Follow tools/kirkwood-sim/qk01/eth06/sustained/LONG.md on a private host directory. Compare bytes, SHA-256, first hole, progress count and crossings.",
+    "PC CLOCK_MONOTONIC ns. Allocation, sync, pipe fragmentation and event timestamps vary. The private archive contains timings and counts used for this summary."
+  ],
+  "sources": {
+    "tools/kirkwood-sim/qk01/eth06/sustained/LONG.md": "240958cf597e2d366d2832a4d867abdb66d01e79a594630d94879d5c2e1ee21e",
+    "tools/kirkwood-sim/qk01/eth06/sustained/__init__.py": "f733a026964254d3521ac7540097f916ec771b803bbff6b3247750a7bb6aab5b",
+    "tools/kirkwood-sim/qk01/eth06/sustained/long_sink.py": "0289f87bd8720f2ce944a6808f6b25d34996d3ab4a0a85fe1c09ae8deba3e370",
+    "tools/kirkwood-sim/qk01/eth06/sustained/long_source.c": "3def6231f547d49c9403794bdc0e329d7ad5e378c0ac62cc6f892d984c036a27",
+    "tools/kirkwood-sim/qk01/eth06/sustained/replay_long.py": "629fdf411c82934be8ff36f3c64ed48f626e4878d5f36caebaff52ba7be79bb4",
+    "tools/kirkwood-sim/qk01/eth06/sustained/test_long_sink.py": "296c2e350e09944b1d1940cc36abe631b0ed0e792a01329edb21390b552f03d9",
+    "wiki/docs/testing/evidence/eth06/sustained-v1/guest.json": "f8b49ac1c6dc04b8f0c28343216e8ea8eebd5ebac773242e0a0490c4853f61a1"
+  },
+  "topic": "eth06",
+  "version": "allocated-v1"
+}

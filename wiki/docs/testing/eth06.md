@@ -146,7 +146,17 @@ Nel guest VersatilePB ARM926, Linux 6.12.119, 256 MiB e 8139cp, la base USB P4 d
 
 Nell'analisi esplorativa **511 intervalli su 511** di almeno 500 ms dopo l'avvio cadono su multipli di 8 MiB. Fra questi intervalli la mediana è 708,90 ms prima di 2 GiB (255 casi) e 707,85 ms da 2 GiB a prima di 4 GiB (256 casi). A 2 GiB la pausa appartiene alla cadenza già presente. L'uscita a raffiche del client non localizza il ritardo sul server. L'opzione di buffer del client da sola non attesta la taglia delle READ sul filo.
 
-Il risultato riduce la plausibilità di un limite universale a 32 bit in questo percorso. Restano da verificare la destinazione Linux locale, il disco reale e il percorso di accelerazione hardware. Un file sparso con digest verso una pipe non riproduce il carico di una copia persistente.
+Il risultato riduce la plausibilità di un limite universale a 32 bit in questo percorso. Resta da verificare la copia dal RAID alla destinazione Linux attraverso il percorso fisico. Un file sparso con digest verso una pipe non riproduce il carico di una copia persistente.
+
+### File allocato e destinazione Linux
+
+**Le due estremità gestiscono 4.296.015.872 byte.** Il generatore C eseguito con QEMU ARM926 user scrive l’intero oggetto in sequenza su ext4 del PC. Una seconda implementazione ricostruisce il contenuto in Python e lo invia per pipe al ricevitore Linux. Quest’ultimo salva un file locale e calcola il digest durante la copia. La rilettura di ciascun file dopo la chiusura conferma lo SHA-256 del GET sparso nel guest. La prima lacuna rilevata con SEEK_HOLE coincide con la fine del file in entrambi i casi.
+
+Il consumatore registra i tempi di lettura e scrittura sullo stesso clock monotono. I 4.097 segnali di progresso seguono ciascun MiB scritto. L’ultimo supera 2³² byte. Durante la sincronizzazione finale del file sul PC, durata 950 ms in questa esecuzione, il contatore resta fermo. Il completamento richiede fine flusso, esito positivo del produttore, lunghezza, digest, sincronizzazione, chiusura e identità del file. La verifica indipendente su disco resta separata.
+
+Il percorso breve da 49 MiB ha un limite applicativo di 17,5 s e un limite di custodia sul PC di 25 s. Per la copia lunga servono contatori a 64 bit fino al guardiano, rinnovo e arresto provati, protezioni per dischi attivi, spazio e isolamento dell’oggetto sul volume. Il replay locale non attraversa la rete. Le zone ripetute di zeri richiedono anche il controllo di offset e lunghezze per verificare l’ordine delle richieste.
+
+[Esito locale](evidence/eth06/allocated-v1/local.json) · [Manifesto e replica](evidence/eth06/allocated-v1/manifest.json) · [Impronte](evidence/eth06/allocated-v1/SHA256SUMS.txt)
 
 ### F3.7, F3.8b e F3.9 · Il video si ferma prima o dopo la consegna?
 
