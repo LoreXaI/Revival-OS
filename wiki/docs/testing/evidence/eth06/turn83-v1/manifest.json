@@ -1,0 +1,131 @@
+{
+  "attachments": {
+    "ack.json": "6b7e5201a967a2ef6b5a3a0d45eeb04f325723eec42844b268b81e0d5c64ad69",
+    "amule.json": "3a31449d8c019c42f124e5d7295f12695844b124bc456e0c8c84ecd45e423c8c",
+    "check.json": "cf3dffe8d4ea307605b2cc18d1fd2f3527834f8c81a99bcfc0e84ff5f162600f",
+    "decode.json": "27adb1c363e73f2b81fddd7bf0b58a60f8c1eef67064425e17955f26de117342",
+    "dual-h3.json": "6b48a9e968d94dc7ae5e43f8d681888caf8202ddc8e5fe7ae17bc623b344f17c",
+    "dual.json": "bb7037f9b597ad09cac4d0e6b7abfc1883a28f02b980494ed5391f2519d5b17a",
+    "forecast.json": "0c9cead0676d7bc4f5e3173ab3e9be191d7866bee5faae9b980661c2b3321ed5",
+    "limits.json": "23b926c20b1547759b7412557c7336cb0bf6f493ddb7f6688c6b0912e0765f84",
+    "matrix-83i.json": "2e06198c898e5d09337e9890da895f314157d931fc8e931912d5d4162951a2ea",
+    "matrix-83j.json": "a0f1763bce7febdae09585f95f0313c1aac672276b76768d415e11cf8fdc006b",
+    "pilot.json": "751ef8e55f17a6fdf3456067847ab1f6a38192cb1c31f4050433ee89fedf95d5",
+    "protocol.json": "b02e7f60358a51091c91921d9a9ef6545b886f62fc600b7f16c542a95d12e396",
+    "qd83.json": "067850e02939e47c3155be987aa3e20f132ff1b2d22f84aeafe1102e2a80d7d9",
+    "rtorrent.json": "39ec6662f6295226b654fad2d6ef02bd6d0af02d4520a658fa8be76cca595614",
+    "score.json": "800f470bf93a1df8bf7de49c99c45778ec9030deee36584c0e0239c4b474fd93",
+    "sign.json": "b61ac4dac368563eccd0b8db39327fe261cfdf4f656574e3ca82bbb29750f673",
+    "singles.json": "a18279c86222a874b956201cd080cca5f81afa653755dffc85c70d2deb26e7bc"
+  },
+  "campaign": "ETH-06 83 F1/F3/F4/F5",
+  "conditions": "Host monotonic ns, sizes in bytes, Linux guest ticks 100 Hz. Two temporary virtual MD members metadata 1.0, synthetic health admission on dual/read/media. No driver inference. Protocol test has separate provenance.",
+  "fit_allowed": false,
+  "limitations": "Exploratory. No calibration or selection from reserved data. First read-limit harness interrupted at teardown of absent bind after default GET and excluded. Three local generation errors before dual boot excluded. No fit, no promotion.",
+  "origin": "Guest ARM926 Linux 6.12.119 256 MiB private SLIRP / P4; ACK replay uses two old H3 series. Forecast simulated. Physical P4 H3 pilot, 83g TX/TX reserve and follow-up matrices on one boot. Excluded 83h before GO due to local endpoint selection.",
+  "promotion": false,
+  "reproduce": [
+    "sha256sum -c SHA256SUMS.txt",
+    "From qk01 use python3 -B -m eth06.matrix83 and python3 -B -m eth06.sustained.compare83 PATH-TO-turn83-v1. Compare stdout to forecast.json and score.json.",
+    "From qk01 use python3 -B -m eth06.sustained.review83 PATH-TO-turn83-v1. No guest or credentials required. See wiki ETH-06 for settings. Private originals required to regenerate input traces.",
+    "Dual NIC columns from /proc/net/dev, mixed read starts after NFS file setup. Client overlap lower bound subtracts time to first SMB MiB, floored at zero.",
+    "Frame outputs compared with decode of the input, unpaced on Linux. HTTP request triples start_ns/end_ns/cumulative_B. Read limit rows: offset, length, gap to sink including first, submit to recv, local sink cost."
+  ],
+  "sources": {
+    "candidate": "28b861a5c37d776367237b0d59cc414a5a351d85",
+    "code_sha256": {
+      "ack83.py": "4bc9cc02a86017005c0b513ce91b3f812fb2c1fee512dcafd729dbffe3c787fc",
+      "matrix83.py": "552f1543c60a0bd1d3577aa4bf0d553c21c90330e434805f5b6f0ffe881e83a4",
+      "sustained/compare83.py": "9d5badd188da31dd2e8fd02433c6e5b35e1ba7d248588da02de377ad13b3f3d7",
+      "sustained/review83.py": "b8844a85f919cf7ce9330f912ede2405b3a7a8d433fa8ce1feb6361cf5c2b3e6"
+    },
+    "lab": "ee33e3dd0f97f8d4a375acd3fb5ac7c2ab9481ab",
+    "main": "d1322840750f98ba5873c798cdfee51b44c38632",
+    "private_sha256": {
+      "SHA256SUMS": "c4289f23b9bc9028f52f2607a3918ec5e286ebdabc22a5142c8892c52fbfe0d0",
+      "ack.py": "730369db5d2404b539ff53b22b9a6a3868b755c7e41891f863f97aea45f8e123",
+      "check-summary.py": "4da3b2e1bbe16990f23bb85d3701dba6dbf52c1b38cc15011534588788cb85e4",
+      "check83.py": "afa10d6c46a82da7dfb0c3b742143762b9e3d111aa33ca45c9f63be2189004c3",
+      "dual-summary.py": "7be1f62504c57e51d04377b3a52796cdec7b0e85221ec397f86d2df4480cb95e",
+      "dual_hw.py": "28d63a4709db6b4c6ac1fa43aedaef020dc8d0a68e93b8d98ba729047d1c9f5e",
+      "dualsvc.py": "fe230fddf866528d779873b205291467b8abb28bbcf1a0889259bf53074a9fba",
+      "export.py": "1fe30534a41f15b45edc1a43993caf771bba9062c4769f42f0f02ffe2b6c0161",
+      "guest.py": "1e6da00820575118fe2008aa987766d72a2952a2b713a70687de780beb54d46c",
+      "limits.py": "f32a9a58fbce35e064c40e221874f8e851678bc70e123703d15889c68ee337e0",
+      "matrix83.py": "552f1543c60a0bd1d3577aa4bf0d553c21c90330e434805f5b6f0ffe881e83a4",
+      "matrix_hw.py": "3dd46363dace886761f223ad2f681f4f809e3ec31174a4c4a4c9acff95b615f7",
+      "mixed.py": "181b0f872f20c913acebe7a9a89cfd13a3438c5aa9f7f813f8e2fa1d507b504e",
+      "paced.py": "e69de568475569b42383ad8fcb3739e7e1a9cefe888080a652b81768eb80c63f",
+      "pilot_extract.py": "290bb9be434f8afcb3b99d95c53c2fae6343abe56d74384fdfa1cedb25f408ca",
+      "playback.py": "8311984bdeff5f71127cec76788ec42ff14a7a85bbc00c00f138f58168db2ac7",
+      "protocol.py": "eb64ad289b43ee3cbbcb0f2fbd806c70c9cec626b749928f6ba0c7ceee16efcf",
+      "qd-summary.py": "39fe675b241c8888c2c7a077ce6b461f7b77baa4074c035c8f15d82168cf0197",
+      "requests83.py": "c268ba09af7bf17e61b4fc66c5ed3a562187f4a3a0e2211e66f37b2904eebcbc",
+      "rollup.py": "25e8a71f8a432f1b1296d8f7df7ca6875b553425ebf85cb0fc3be4401c772782",
+      "sign-summary.py": "d0f160369bf6666a06cbe1f071e663df29ebed8bfcf2dc3f51bf38394d416eb8",
+      "signing.py": "3d76cd166cd65099b0afe0c1bd17e7653c47c83e30f9280fc077787c9147640d",
+      "single_hw.py": "dc26e150da44cabf4f8f4c68353e7cc5121abce9d14faf0a2c5ec3200a4059b6",
+      "size-summary.py": "672e63c29b6d3d0a71d5fd623e8e8bef9ef570b71c3995f1c936357631296dd5"
+    },
+    "receipts": {
+      "check1": {
+        "guest": "dc4e74a4341027544c1b622cc9881d62eb31e7680c630e2dd01db2961f0b26dd",
+        "kernel": "2c0e1ba396acbaff5b01d05bbde7bfcb185c194026034667d1f4860631116819",
+        "log": "f5a8ce74565aa38788d4d45e8af71a19591dfb87dc8646a8421e04089f0ebd8d",
+        "p1": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+        "receipt": "e845147744120bcef42ae8d9735e7d72d91b8cb48bb7684c4668df88b673ab0e",
+        "root_unchanged": true
+      },
+      "media83": {
+        "guest": "84d701a9cd26f88dd7d05742cb6534bbe0299849d2635f1829b618465a4d9a7b",
+        "kernel": "2c0e1ba396acbaff5b01d05bbde7bfcb185c194026034667d1f4860631116819",
+        "log": "13d72d0af4841105cedaa30282d0697ff6fe439633cf78c48e99c9fb968f5a42",
+        "p1": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+        "receipt": "0872e0a80efd59c1bac679a1d656f325bf481c7e0907722cb519317248475d8f",
+        "root_unchanged": true
+      },
+      "ports4": {
+        "guest": "ed7d3f365c13ef2968c683a06fd785e3a34f40ea24c403f7f13c70cfb8bd2d7b",
+        "kernel": "2c0e1ba396acbaff5b01d05bbde7bfcb185c194026034667d1f4860631116819",
+        "log": "c844d356a52db56b4da7658f3c24bb26650a0917e6ed1e23c1f7c61c378593a6",
+        "p1": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+        "receipt": "b071b8164e175097f67a60aff04eae764b0a89a98d948dbf10cac7e05846df18",
+        "root_unchanged": true
+      },
+      "ports5": {
+        "guest": "1e7edbb12e16ac924db54d5d4e984902c9f118181d4b38e03e1117c87aa095ac",
+        "kernel": "2c0e1ba396acbaff5b01d05bbde7bfcb185c194026034667d1f4860631116819",
+        "log": "3886c9295b060af6755fa33912dd9b4d8ecee4382e8f845b236c598f1e6f913a",
+        "p1": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+        "receipt": "63545d299e2f47293f20eadefaeb70b843f8e58acf7e29237db7bfc5aedd4cb1",
+        "root_unchanged": true
+      },
+      "qd83": {
+        "guest": "f26d284f39b4565d35b0bd26c1fddbdd8654bc6c7e00119a82305201fde8dc48",
+        "kernel": "2c0e1ba396acbaff5b01d05bbde7bfcb185c194026034667d1f4860631116819",
+        "log": "53ec7be9f55972ea4fcb3257893de0d7deb1995bb395ecae49ad1cf7596f3ff8",
+        "p1": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+        "receipt": "ce451dfaaa9d77e25bf12e72de71a2e6bf186f284dd82405dd78316aaeb21a8d",
+        "root_unchanged": true
+      },
+      "read2": {
+        "guest": "a67228f94568f2b66574283614750d9576794b4518170d3ccb84f11db4c41517",
+        "kernel": "2c0e1ba396acbaff5b01d05bbde7bfcb185c194026034667d1f4860631116819",
+        "log": "72a1aa7bef0d1ac0a7a5f5686db7baca7eb4f920153be0e0671ed9b62179bd86",
+        "p1": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+        "receipt": "b94681f5fb753894a010e7f3ea75db7c5c74627d5f8ac0ea8c80afe76100f02e",
+        "root_unchanged": true
+      },
+      "sign1": {
+        "guest": "c5f5a40384662f2174dd80ae3371a0daa7b6c8f72ba963e67eaee6dfcde246d3",
+        "kernel": "2c0e1ba396acbaff5b01d05bbde7bfcb185c194026034667d1f4860631116819",
+        "log": "aff61f87c5a71efab1c3115f43a2b46ec4604a80912bc3f9f8b498eb2b6f2e86",
+        "p1": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+        "receipt": "db9b7634b41cd5ff596c5ecae80f08bd5d2600fb50eaa87a453250b0f81aa741",
+        "root_unchanged": true
+      }
+    }
+  },
+  "topic": "eth06",
+  "version": "turn83-v1"
+}

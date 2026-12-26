@@ -1,0 +1,316 @@
+{
+  "archive": {
+    "files": 9,
+    "sha256": "3bc218b29db47a2af828924fabc82235cbdaf5ea7176ca4584bb147243166fd7"
+  },
+  "equal_offer": {
+    "rx": {
+      "dual": {
+        "bytes": 33554432,
+        "connections": 2,
+        "nas_endpoint_cpu_ms_per_MiB": 12.3306878125,
+        "retrans": 5,
+        "retrans_per_MiB": 0.15625
+      },
+      "ge0": {
+        "bytes": 33554432,
+        "connections": 1,
+        "nas_endpoint_cpu_ms_per_MiB": 12.1727384375,
+        "retrans": 4,
+        "retrans_per_MiB": 0.125
+      },
+      "ge1": {
+        "bytes": 33554432,
+        "connections": 1,
+        "nas_endpoint_cpu_ms_per_MiB": 12.3477940625,
+        "retrans": 14,
+        "retrans_per_MiB": 0.4375
+      }
+    },
+    "tx": {
+      "dual": {
+        "bytes": 33554432,
+        "connections": 2,
+        "nas_endpoint_cpu_ms_per_MiB": 4.40107640625,
+        "retrans": 0,
+        "retrans_per_MiB": 0.0
+      },
+      "ge0": {
+        "bytes": 33554432,
+        "connections": 1,
+        "nas_endpoint_cpu_ms_per_MiB": 3.36752453125,
+        "retrans": 0,
+        "retrans_per_MiB": 0.0
+      },
+      "ge1": {
+        "bytes": 33554432,
+        "connections": 1,
+        "nas_endpoint_cpu_ms_per_MiB": 3.6031471875,
+        "retrans": 0,
+        "retrans_per_MiB": 0.0
+      }
+    }
+  },
+  "execution": "83k",
+  "executor_sha256": "0827dd09a549fce1be88fea7e16bb1960cfc50dbe6cb9f1cdfb047dfc003dfcf",
+  "fit_allowed": false,
+  "guard": {
+    "health": 12,
+    "irq": 44
+  },
+  "md_no_io": true,
+  "nic_deltas": {
+    "ge0": [
+      38008677,
+      27602,
+      0,
+      0,
+      33834986,
+      2854,
+      0,
+      0
+    ],
+    "ge1": [
+      35285547,
+      24411,
+      0,
+      0,
+      35618450,
+      2471,
+      0,
+      0
+    ]
+  },
+  "origin": "physical",
+  "plan_sha256": "995ff83d86ae01a2c83c18e0fd942a4f60bd90a224189a9e9dd3b04c0816e902",
+  "profile": "P4 derived H3 GE0 LAN and GE1 direct, MTU 1500 native TCP 64KiB writes. Spans H3 relative monotonic ns, first block complete to last block, one common origin. CPU ns per process.",
+  "reserve": false,
+  "returned": {
+    "ge0_equivalent": true,
+    "ge1_address_absent": true,
+    "laptop_other_ipv4_count": 0,
+    "laptop_rc": 0,
+    "laptop_verified": true,
+    "lease_exit": 0,
+    "matrix_verified": true,
+    "pilot_verified": true,
+    "proxy_dir_removed": true,
+    "stage": "closed",
+    "status": "pass",
+    "tcp_cleanup": true
+  },
+  "series": [
+    {
+      "id": "eth06-83k-ge0-tx",
+      "offer_MiB_s": 4,
+      "port": "ge0",
+      "receiver": "pc",
+      "role": "tx",
+      "rx": {
+        "body_MiB_s": 3.9963287916222097,
+        "cpu_ns": 27597420,
+        "max_gap_ns": 22013562,
+        "mss": [
+          1448,
+          1448
+        ],
+        "tcp": {
+          "bytes_acked": 0,
+          "bytes_received": 33554432,
+          "bytes_retrans": 0,
+          "bytes_sent": 0,
+          "data_segs_in": 23552,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        }
+      },
+      "sender": "ge0",
+      "size_B": 33554432,
+      "span_ns": [
+        0,
+        7991615880
+      ],
+      "tx": {
+        "body_MiB_s": 3.996375761743944,
+        "cpu_ns": 107760785,
+        "max_gap_ns": 21895305,
+        "mss": [
+          1448,
+          1448
+        ],
+        "tcp": {
+          "bytes_acked": 33554432,
+          "bytes_received": 0,
+          "bytes_retrans": 0,
+          "bytes_sent": 33554432,
+          "data_segs_in": 0,
+          "data_segs_out": 23552,
+          "dsack_dups": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        }
+      }
+    },
+    {
+      "id": "eth06-83k-ge1-tx",
+      "offer_MiB_s": 4,
+      "port": "ge1",
+      "receiver": "i3",
+      "role": "tx",
+      "rx": {
+        "body_MiB_s": 3.99681097946616,
+        "cpu_ns": 113763949,
+        "max_gap_ns": 25945073,
+        "mss": [
+          1448,
+          1448
+        ],
+        "tcp": {
+          "bytes_acked": 0,
+          "bytes_received": 33554432,
+          "bytes_retrans": 0,
+          "bytes_sent": 0,
+          "data_segs_in": 23551,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        }
+      },
+      "sender": "ge1",
+      "size_B": 33554432,
+      "span_ns": [
+        8880784815,
+        16871622900
+      ],
+      "tx": {
+        "body_MiB_s": 3.9967647523670227,
+        "cpu_ns": 115300710,
+        "max_gap_ns": 25877605,
+        "mss": [
+          1448,
+          1448
+        ],
+        "tcp": {
+          "bytes_acked": 33554432,
+          "bytes_received": 0,
+          "bytes_retrans": 0,
+          "bytes_sent": 33554432,
+          "data_segs_in": 0,
+          "data_segs_out": 23551,
+          "dsack_dups": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        }
+      }
+    },
+    {
+      "id": "eth06-83k-ge1-rx",
+      "offer_MiB_s": 4,
+      "port": "ge1",
+      "receiver": "ge1",
+      "role": "rx",
+      "rx": {
+        "body_MiB_s": 4.000155071373585,
+        "cpu_ns": 395129410,
+        "max_gap_ns": 26805765,
+        "mss": [
+          1448,
+          1448
+        ],
+        "tcp": {
+          "bytes_acked": 0,
+          "bytes_received": 33554432,
+          "bytes_retrans": 0,
+          "bytes_sent": 0,
+          "data_segs_in": 23566,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        }
+      },
+      "sender": "i3",
+      "size_B": 33554432,
+      "span_ns": [
+        17802505470,
+        25786570945
+      ],
+      "tx": {
+        "body_MiB_s": 3.999874399623048,
+        "cpu_ns": 173165291,
+        "max_gap_ns": 15872868,
+        "mss": [
+          1448,
+          1448
+        ],
+        "tcp": {
+          "bytes_acked": 33554432,
+          "bytes_received": 0,
+          "bytes_retrans": 5264,
+          "bytes_sent": 33559696,
+          "data_segs_in": 0,
+          "data_segs_out": 23566,
+          "dsack_dups": 14,
+          "total_retrans": 14,
+          "total_rto": 0
+        }
+      }
+    },
+    {
+      "id": "eth06-83k-ge0-rx",
+      "offer_MiB_s": 4,
+      "port": "ge0",
+      "receiver": "ge0",
+      "role": "rx",
+      "rx": {
+        "body_MiB_s": 4.00023211679558,
+        "cpu_ns": 389527630,
+        "max_gap_ns": 23611685,
+        "mss": [
+          1448,
+          1448
+        ],
+        "tcp": {
+          "bytes_acked": 0,
+          "bytes_received": 33554432,
+          "bytes_retrans": 0,
+          "bytes_sent": 0,
+          "data_segs_in": 23556,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        }
+      },
+      "sender": "pc",
+      "size_B": 33554432,
+      "span_ns": [
+        26076440715,
+        34060352415
+      ],
+      "tx": {
+        "body_MiB_s": 3.9999762091747697,
+        "cpu_ns": 12750930,
+        "max_gap_ns": 15863898,
+        "mss": [
+          1448,
+          1448
+        ],
+        "tcp": {
+          "bytes_acked": 33554432,
+          "bytes_received": 0,
+          "bytes_retrans": 1504,
+          "bytes_sent": 33555936,
+          "data_segs_in": 0,
+          "data_segs_out": 23556,
+          "dsack_dups": 4,
+          "total_retrans": 4,
+          "total_rto": 0
+        }
+      }
+    }
+  ]
+}

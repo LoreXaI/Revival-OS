@@ -1,0 +1,386 @@
+[
+  {
+    "guest": "ed7d3f365c13ef2968c683a06fd785e3a34f40ea24c403f7f13c70cfb8bd2d7b",
+    "kernel": "2c0e1ba396acbaff5b01d05bbde7bfcb185c194026034667d1f4860631116819",
+    "nfs": 1,
+    "p1": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+    "receipt_sha256": "b071b8164e175097f67a60aff04eae764b0a89a98d948dbf10cac7e05846df18",
+    "runs": [
+      {
+        "case": "nfs",
+        "mode": "free",
+        "nfs_read_ns": 788497354,
+        "nic": [
+          {
+            "rx_B": 0,
+            "rx_drop": 0,
+            "rx_err": 0,
+            "rx_packets": 0,
+            "tx_B": 0,
+            "tx_drop": 0,
+            "tx_err": 0,
+            "tx_packets": 0
+          },
+          {
+            "rx_B": 35862860,
+            "rx_drop": 0,
+            "rx_err": 0,
+            "rx_packets": 48254,
+            "tx_B": 34059788,
+            "tx_drop": 0,
+            "tx_err": 0,
+            "tx_packets": 4162
+          }
+        ],
+        "sha256": "83ee47245398adee79bd9c0a8bc57b821e92aba10f5f9ade8a5d1fae4d8c4302"
+      },
+      {
+        "case": "smb",
+        "mode": "free",
+        "nic": [
+          {
+            "rx_B": 1064105,
+            "rx_drop": 0,
+            "rx_err": 0,
+            "rx_packets": 23071,
+            "tx_B": 33604021,
+            "tx_drop": 0,
+            "tx_err": 0,
+            "tx_packets": 863
+          },
+          {
+            "rx_B": 0,
+            "rx_drop": 0,
+            "rx_err": 0,
+            "rx_packets": 0,
+            "tx_B": 0,
+            "tx_drop": 0,
+            "tx_err": 0,
+            "tx_packets": 0
+          }
+        ],
+        "sha256": "83ee47245398adee79bd9c0a8bc57b821e92aba10f5f9ade8a5d1fae4d8c4302",
+        "smb_first_MiB_ns": 1443257246,
+        "smb_ns": 2788235609,
+        "smb_trace_sha256": "482fb3b3802f888a6e2df809ccc85a2a90914d3839ccc6460afcf75fe63b8368"
+      },
+      {
+        "case": "mixed",
+        "client_overlap_ns": 1239039432,
+        "mode": "free",
+        "nfs_read_ns": 1239039432,
+        "nic": [
+          {
+            "rx_B": 1064151,
+            "rx_drop": 0,
+            "rx_err": 0,
+            "rx_packets": 23072,
+            "tx_B": 33603913,
+            "tx_drop": 0,
+            "tx_err": 0,
+            "tx_packets": 861
+          },
+          {
+            "rx_B": 35862722,
+            "rx_drop": 0,
+            "rx_err": 0,
+            "rx_packets": 48251,
+            "tx_B": 34059692,
+            "tx_drop": 0,
+            "tx_err": 0,
+            "tx_packets": 4160
+          }
+        ],
+        "overlap_lower_bound_after_first_smb_MiB_ns": 0,
+        "sha256": "83ee47245398adee79bd9c0a8bc57b821e92aba10f5f9ade8a5d1fae4d8c4302",
+        "smb_first_MiB_ns": 2083862841,
+        "smb_ns": 3559729177,
+        "smb_trace_sha256": "f29a79e18b78eead656886f0676e8ed133134a157ae8f8d99f7a08460be63cf7"
+      },
+      {
+        "case": "nfs",
+        "mode": "limited",
+        "nfs_read_ns": 4724294543,
+        "nic": [
+          {
+            "rx_B": 0,
+            "rx_drop": 0,
+            "rx_err": 0,
+            "rx_packets": 0,
+            "tx_B": 0,
+            "tx_drop": 0,
+            "tx_err": 0,
+            "tx_packets": 0
+          },
+          {
+            "rx_B": 35862722,
+            "rx_drop": 0,
+            "rx_err": 0,
+            "rx_packets": 48251,
+            "tx_B": 34059692,
+            "tx_drop": 0,
+            "tx_err": 0,
+            "tx_packets": 4160
+          }
+        ],
+        "sha256": "83ee47245398adee79bd9c0a8bc57b821e92aba10f5f9ade8a5d1fae4d8c4302"
+      },
+      {
+        "case": "smb",
+        "mode": "limited",
+        "nic": [
+          {
+            "rx_B": 1064289,
+            "rx_drop": 0,
+            "rx_err": 0,
+            "rx_packets": 23075,
+            "tx_B": 33604561,
+            "tx_drop": 0,
+            "tx_err": 0,
+            "tx_packets": 873
+          },
+          {
+            "rx_B": 0,
+            "rx_drop": 0,
+            "rx_err": 0,
+            "rx_packets": 0,
+            "tx_B": 0,
+            "tx_drop": 0,
+            "tx_err": 0,
+            "tx_packets": 0
+          }
+        ],
+        "sha256": "83ee47245398adee79bd9c0a8bc57b821e92aba10f5f9ade8a5d1fae4d8c4302",
+        "smb_first_MiB_ns": 1429630565,
+        "smb_ns": 5962441327,
+        "smb_trace_sha256": "89983e1a11bc01f4266133cdc5cd41ce41df3d10ef215d3c70d7ab9043b7f19d"
+      },
+      {
+        "case": "mixed",
+        "client_overlap_ns": 4967198692,
+        "mode": "limited",
+        "nfs_read_ns": 4967198692,
+        "nic": [
+          {
+            "rx_B": 1063197,
+            "rx_drop": 0,
+            "rx_err": 0,
+            "rx_packets": 23051,
+            "tx_B": 33599917,
+            "tx_drop": 0,
+            "tx_err": 0,
+            "tx_packets": 787
+          },
+          {
+            "rx_B": 35862768,
+            "rx_drop": 0,
+            "rx_err": 0,
+            "rx_packets": 48252,
+            "tx_B": 34059638,
+            "tx_drop": 0,
+            "tx_err": 0,
+            "tx_packets": 4159
+          }
+        ],
+        "overlap_lower_bound_after_first_smb_MiB_ns": 3301757513,
+        "sha256": "83ee47245398adee79bd9c0a8bc57b821e92aba10f5f9ade8a5d1fae4d8c4302",
+        "smb_first_MiB_ns": 1665441179,
+        "smb_ns": 6847417876,
+        "smb_trace_sha256": "f468c5791d05fbf3d05374e854c5d7cb3280112d482d02f3e9b7ee1753b095b8"
+      }
+    ],
+    "smb": 0
+  },
+  {
+    "guest": "1e7edbb12e16ac924db54d5d4e984902c9f118181d4b38e03e1117c87aa095ac",
+    "kernel": "2c0e1ba396acbaff5b01d05bbde7bfcb185c194026034667d1f4860631116819",
+    "nfs": 0,
+    "p1": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+    "receipt_sha256": "63545d299e2f47293f20eadefaeb70b843f8e58acf7e29237db7bfc5aedd4cb1",
+    "runs": [
+      {
+        "case": "nfs",
+        "mode": "free",
+        "nfs_read_ns": 781226890,
+        "nic": [
+          {
+            "rx_B": 35862860,
+            "rx_drop": 0,
+            "rx_err": 0,
+            "rx_packets": 48254,
+            "tx_B": 34059788,
+            "tx_drop": 0,
+            "tx_err": 0,
+            "tx_packets": 4162
+          },
+          {
+            "rx_B": 0,
+            "rx_drop": 0,
+            "rx_err": 0,
+            "rx_packets": 0,
+            "tx_B": 0,
+            "tx_drop": 0,
+            "tx_err": 0,
+            "tx_packets": 0
+          }
+        ],
+        "sha256": "83ee47245398adee79bd9c0a8bc57b821e92aba10f5f9ade8a5d1fae4d8c4302"
+      },
+      {
+        "case": "smb",
+        "mode": "free",
+        "nic": [
+          {
+            "rx_B": 0,
+            "rx_drop": 0,
+            "rx_err": 0,
+            "rx_packets": 0,
+            "tx_B": 0,
+            "tx_drop": 0,
+            "tx_err": 0,
+            "tx_packets": 0
+          },
+          {
+            "rx_B": 1064105,
+            "rx_drop": 0,
+            "rx_err": 0,
+            "rx_packets": 23071,
+            "tx_B": 33603481,
+            "tx_drop": 0,
+            "tx_err": 0,
+            "tx_packets": 853
+          }
+        ],
+        "sha256": "83ee47245398adee79bd9c0a8bc57b821e92aba10f5f9ade8a5d1fae4d8c4302",
+        "smb_first_MiB_ns": 1336854601,
+        "smb_ns": 2795181946,
+        "smb_trace_sha256": "8795fa750bd3ed363502ef3b642017f5d5e60f601aa71da40892eada06ddef3a"
+      },
+      {
+        "case": "mixed",
+        "client_overlap_ns": 1268891143,
+        "mode": "free",
+        "nfs_read_ns": 1268891143,
+        "nic": [
+          {
+            "rx_B": 35862722,
+            "rx_drop": 0,
+            "rx_err": 0,
+            "rx_packets": 48251,
+            "tx_B": 34059638,
+            "tx_drop": 0,
+            "tx_err": 0,
+            "tx_packets": 4159
+          },
+          {
+            "rx_B": 1063789,
+            "rx_drop": 0,
+            "rx_err": 0,
+            "rx_packets": 23064,
+            "tx_B": 33601213,
+            "tx_drop": 0,
+            "tx_err": 0,
+            "tx_packets": 811
+          }
+        ],
+        "overlap_lower_bound_after_first_smb_MiB_ns": 0,
+        "sha256": "83ee47245398adee79bd9c0a8bc57b821e92aba10f5f9ade8a5d1fae4d8c4302",
+        "smb_first_MiB_ns": 2206582102,
+        "smb_ns": 3539863346,
+        "smb_trace_sha256": "d9112424fa5e501930d3796e702f0ea3490183e07fb8bdecee9eff7b481586cb"
+      },
+      {
+        "case": "nfs",
+        "mode": "limited",
+        "nfs_read_ns": 4708970902,
+        "nic": [
+          {
+            "rx_B": 35862768,
+            "rx_drop": 0,
+            "rx_err": 0,
+            "rx_packets": 48252,
+            "tx_B": 34059638,
+            "tx_drop": 0,
+            "tx_err": 0,
+            "tx_packets": 4159
+          },
+          {
+            "rx_B": 0,
+            "rx_drop": 0,
+            "rx_err": 0,
+            "rx_packets": 0,
+            "tx_B": 0,
+            "tx_drop": 0,
+            "tx_err": 0,
+            "tx_packets": 0
+          }
+        ],
+        "sha256": "83ee47245398adee79bd9c0a8bc57b821e92aba10f5f9ade8a5d1fae4d8c4302"
+      },
+      {
+        "case": "smb",
+        "mode": "limited",
+        "nic": [
+          {
+            "rx_B": 0,
+            "rx_drop": 0,
+            "rx_err": 0,
+            "rx_packets": 0,
+            "tx_B": 0,
+            "tx_drop": 0,
+            "tx_err": 0,
+            "tx_packets": 0
+          },
+          {
+            "rx_B": 1063967,
+            "rx_drop": 0,
+            "rx_err": 0,
+            "rx_packets": 23068,
+            "tx_B": 33602995,
+            "tx_drop": 0,
+            "tx_err": 0,
+            "tx_packets": 844
+          }
+        ],
+        "sha256": "83ee47245398adee79bd9c0a8bc57b821e92aba10f5f9ade8a5d1fae4d8c4302",
+        "smb_first_MiB_ns": 1410324256,
+        "smb_ns": 6526960501,
+        "smb_trace_sha256": "5e9c436fef4046558a0bbb1299ff7382fd34c9107d687084e965a95b3c2c6692"
+      },
+      {
+        "case": "mixed",
+        "client_overlap_ns": 5007134646,
+        "mode": "limited",
+        "nfs_read_ns": 5007134646,
+        "nic": [
+          {
+            "rx_B": 35862722,
+            "rx_drop": 0,
+            "rx_err": 0,
+            "rx_packets": 48251,
+            "tx_B": 34059692,
+            "tx_drop": 0,
+            "tx_err": 0,
+            "tx_packets": 4160
+          },
+          {
+            "rx_B": 1063599,
+            "rx_drop": 0,
+            "rx_err": 0,
+            "rx_packets": 23060,
+            "tx_B": 33603103,
+            "tx_drop": 0,
+            "tx_err": 0,
+            "tx_packets": 846
+          }
+        ],
+        "overlap_lower_bound_after_first_smb_MiB_ns": 3504139436,
+        "sha256": "83ee47245398adee79bd9c0a8bc57b821e92aba10f5f9ade8a5d1fae4d8c4302",
+        "smb_first_MiB_ns": 1502995210,
+        "smb_ns": 5411914269,
+        "smb_trace_sha256": "201e48fdb5b5d84e7380f9e717200b46a7f97f68243994a0e7a6b9e002faf2be"
+      }
+    ],
+    "smb": 1
+  }
+]

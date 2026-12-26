@@ -1,0 +1,114 @@
+{
+  "commit": "28b861a5c37d776367237b0d59cc414a5a351d85",
+  "configuration": "ARM926 VersatilePB x2, rtl8139 via private socket, no default route, client 2048/128 KiB/s and peer 8192/8192 KiB/s down/up, 1536 MiB ext4 per endpoint",
+  "duration_ns": 10801685805,
+  "endpoints": {
+    "rx": {
+      "full": {
+        "application_ms_per_MiB": 155.0,
+        "application_ticks": 186,
+        "busy_ticks": 379,
+        "delta": {
+          "api_system": 2,
+          "api_user": 7,
+          "core_system": 113,
+          "core_user": 64,
+          "idle_ticks": 704,
+          "rx_bytes": 13053283,
+          "total_ticks": 1083,
+          "tx_bytes": 28973
+        },
+        "uptime_s": 10.83
+      },
+      "publication_interval": {
+        "application_ticks": 20,
+        "busy_ticks": 40,
+        "delta": {
+          "api_system": 0,
+          "api_user": 1,
+          "core_system": 4,
+          "core_user": 15,
+          "idle_ticks": 53,
+          "rx_bytes": 0,
+          "total_ticks": 93,
+          "tx_bytes": 0
+        },
+        "uptime_s": 0.94
+      }
+    },
+    "tx": {
+      "full": {
+        "application_ms_per_MiB": 137.5,
+        "application_ticks": 165,
+        "busy_ticks": 224,
+        "delta": {
+          "api_system": 0,
+          "api_user": 0,
+          "core_system": 72,
+          "core_user": 93,
+          "idle_ticks": 857,
+          "rx_bytes": 23611,
+          "total_ticks": 1081,
+          "tx_bytes": 12687851
+        },
+        "uptime_s": 10.82
+      },
+      "publication_interval": {
+        "application_ticks": 0,
+        "busy_ticks": 9,
+        "delta": {
+          "api_system": 0,
+          "api_user": 0,
+          "core_system": 0,
+          "core_user": 0,
+          "idle_ticks": 76,
+          "rx_bytes": 0,
+          "total_ticks": 85,
+          "tx_bytes": 0
+        },
+        "uptime_s": 0.85
+      }
+    }
+  },
+  "highid_both": true,
+  "id": "ETH06-83-ARM926-AMULE-02",
+  "inputs": {
+    "bench": "cfbbbf4129029b39c77f7560af8c299e47e58d13391d407fec58e18eb7101932",
+    "event": "images",
+    "fixture": {
+      "bytes": 12582912,
+      "ed2k": "702fb87b1734f3192b9993096600a9e9",
+      "name": "normal-1.bin",
+      "sha256": "95090562c6a106e671d48442f17504261d83d45eb20d43abc681a57fb4c6a647"
+    },
+    "host_ns": 291693257,
+    "kernel": "2c0e1ba396acbaff5b01d05bbde7bfcb185c194026034667d1f4860631116819",
+    "payload": {
+      "bin/amuleapi": "5883b0d13e256a24eb8ead40f71286227d7f77ba90ae10dcabd2d1ec3a5befc1",
+      "bin/amulecmd": "2bbeb3fb7ee1bf87ee167097e30c5ab92043855b02d7d0138278b77773e897bd",
+      "bin/amuled": "322c6d4383fd2caaf64922ca060656cda75cff7e9734fbf8e0c65be6f05f7eed",
+      "bin/ed2k": "3b20a49283df29b706fe585036745b83297b353814f33a2e07dd1f2df744f0b8",
+      "lib/libcryptopp.so.8": "696653bafd969c82d8d37f281ed548fd72c95b59733e70ea314eaa71a3beb96d",
+      "lib/libwx_baseu-3.2.so.0": "370611d9441c7911a8d14dcc5e754f6f93b79af1720f049382aacd37c5471b68",
+      "lib/libwx_baseu_net-3.2.so.0": "c6ce7d2750ec32a9407fa252bc4ff5d0d27e92b4132fa98a1942c426d29d85bb"
+    },
+    "primary": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+    "qemu": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441",
+    "server": "56962fdedb0e55701f7453952cd812b24b8ab77b98a155cb89d192160928c26c",
+    "wrapper": "d1b5ffa132dad211a58b6462be67d64d64efdf499bcaf6f37a77be9af67646a2"
+  },
+  "limits": [
+    "Application ticks at 100/s. Receiver core and API, sender core only. Snapshots are sequential.",
+    "From before submitting the link until the first observed publication. Independent SHA and sync are outside.",
+    "Last sampling interval includes the first observed publication and may include payload or idle time. No isolated worker cost.",
+    "Daemon SHA matches RC25 3.2.7. No signed bundle installation or launcher, no physical result."
+  ],
+  "origin": "emulated",
+  "previous_excluded_sha256": "76817c5ec90a4d0b60db8c72a5b8f8c746bedd5c9cfe19c7066be59e7703d4f8",
+  "raw_sha256": "61b4f31f30650e4d38ccbf3a6247b5205ac91f4c86f1178a03d493558f650083",
+  "same_inode": true,
+  "samples": 13,
+  "schema": "eth06-amule-83-v1",
+  "scope": "direct engine, one shared-filesystem eD2k transfer",
+  "sha256_verified": true
+}

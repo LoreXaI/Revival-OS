@@ -1,0 +1,169 @@
+{
+  "admission_83f": "stopped before test traffic",
+  "archives": {
+    "dual-83f": {
+      "files": 2,
+      "sha256": "4e0d29cdffe3cdc754c7be5ed1145af5e0b2c5fc31c9b316495118d570326ebd"
+    },
+    "dual-83g": {
+      "files": 7,
+      "sha256": "07fda53c1fcec17d5ab36293db28cacf34a51749618511d1b2659f8079b302d4"
+    }
+  },
+  "eligible": true,
+  "execution": "83g",
+  "executor_sha256": "506e12e4ec70bef094d168fea727a65349d4334c37fd7f9a03b164cd1bb9b53e",
+  "fit_allowed": false,
+  "forecast_sha256": "0c9cead0676d7bc4f5e3173ab3e9be191d7866bee5faae9b980661c2b3321ed5",
+  "guard": {
+    "health": 5,
+    "irq": 19
+  },
+  "id": "ETH06-F4-R",
+  "md_no_io": true,
+  "origin": "physical",
+  "overlap_ns": 7983678770,
+  "plan": "83f",
+  "plan_sha256": "8510211c93406547d93235d8c31c0cc0bc934358dfa2483067c4e4c1319434fd",
+  "previous_boot_independent": false,
+  "profile": "P4 derived H3 GE0 LAN and GE1 direct, MTU 1500 native TCP 64KiB writes, TX/TX; monotonic H3 relative ns after first complete block to last write. Process CPU ns.",
+  "reservation_consumed": true,
+  "returned": {
+    "ge0_equivalent": true,
+    "ge1_address_absent": true,
+    "laptop_other_ipv4_count": 0,
+    "laptop_rc": 0,
+    "laptop_verified": true,
+    "lease_exit": 0,
+    "pilot_verified": true,
+    "proxy_dir_removed": true,
+    "reserve_eligible": true,
+    "stage": "closed",
+    "status": "pass",
+    "tcp_cleanup": true
+  },
+  "series": [
+    {
+      "id": "eth06-83f-ge0-tx",
+      "nic": [
+        1709381,
+        2240,
+        0,
+        0,
+        16900428,
+        1009,
+        0,
+        0
+      ],
+      "offer_MiB_s": 2,
+      "receiver": "pc",
+      "rx": {
+        "body_MiB_s": 1.9956783433021619,
+        "cpu_ns": 14228360,
+        "max_gap_ns": 48843607,
+        "mss": [
+          1448,
+          1448
+        ],
+        "tcp": {
+          "bytes_acked": 0,
+          "bytes_received": 16777216,
+          "bytes_retrans": 0,
+          "bytes_sent": 0,
+          "data_segs_in": 11776,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        }
+      },
+      "sender": "ge0",
+      "size_B": 16777216,
+      "span_ns": [
+        27835,
+        7985442550
+      ],
+      "tx": {
+        "body_MiB_s": 1.9958262117636303,
+        "cpu_ns": 67737480,
+        "max_gap_ns": 48846615,
+        "mss": [
+          1448,
+          1448
+        ],
+        "tcp": {
+          "bytes_acked": 16777216,
+          "bytes_received": 0,
+          "bytes_retrans": 0,
+          "bytes_sent": 16777216,
+          "data_segs_in": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        }
+      }
+    },
+    {
+      "id": "eth06-83f-ge1-tx",
+      "nic": [
+        61741,
+        765,
+        0,
+        0,
+        17774392,
+        709,
+        0,
+        0
+      ],
+      "offer_MiB_s": 2,
+      "receiver": "i3",
+      "rx": {
+        "body_MiB_s": 1.9961799014732018,
+        "cpu_ns": 86453963,
+        "max_gap_ns": 48328503,
+        "mss": [
+          1448,
+          1448
+        ],
+        "tcp": {
+          "bytes_acked": 0,
+          "bytes_received": 16777216,
+          "bytes_retrans": 0,
+          "bytes_sent": 0,
+          "data_segs_in": 11776,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        }
+      },
+      "sender": "ge1",
+      "size_B": 16777216,
+      "span_ns": [
+        0,
+        7983706605
+      ],
+      "tx": {
+        "body_MiB_s": 1.996253217774653,
+        "cpu_ns": 73096965,
+        "max_gap_ns": 48229025,
+        "mss": [
+          1448,
+          1448
+        ],
+        "tcp": {
+          "bytes_acked": 16777216,
+          "bytes_received": 0,
+          "bytes_retrans": 0,
+          "bytes_sent": 16777216,
+          "data_segs_in": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        }
+      }
+    }
+  ]
+}

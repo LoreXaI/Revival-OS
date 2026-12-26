@@ -1,0 +1,213 @@
+{
+  "archive": {
+    "f0-83": {
+      "files": 2,
+      "sha256": "1abcb550b21b9b1b92317f1d3ff8023790e5a20238e5e38a9da141c7fceac6e9"
+    },
+    "link-83a": {
+      "files": 2,
+      "sha256": "58c87f825d3cffe99b22419b65baebc529c3f3b8ef16c9fda8ac7c82a0f20cd2"
+    },
+    "link-83b": {
+      "files": 2,
+      "sha256": "ec6d5c88f7d72108dfe654e20b8df9423f42aca946819a25a749442709e35c0c"
+    },
+    "link-83c": {
+      "files": 2,
+      "sha256": "7aff5474ebc9f19ec6a089bd40d9633db438b05b24cbcdc592c0a58a33f4aa75"
+    },
+    "pilot-83d": {
+      "files": 2,
+      "sha256": "5e307ad0de99b984dbf6fbe8b774a251b760aaa681f7d4315467959263e6516a"
+    },
+    "pilot-83e": {
+      "files": 7,
+      "sha256": "a5e0aacd1990d76d5785e8354ba532e883fe098eb38c4f02f5ca7cefe813d5a7"
+    }
+  },
+  "before": {
+    "forwarding": false,
+    "interfaces": {
+      "GE0": {
+        "carrier": true,
+        "duplex": "full",
+        "ifindex": 2,
+        "ipv4_count": 1,
+        "mtu": 1500,
+        "no_master_or_upper": true,
+        "speed_mbps": 1000
+      },
+      "GE1": {
+        "carrier": true,
+        "duplex": "full",
+        "ifindex": 3,
+        "ipv4_count": 0,
+        "mtu": 1500,
+        "no_master_or_upper": true,
+        "speed_mbps": 1000
+      }
+    },
+    "kernel_notes_verified": true,
+    "management": "GE0",
+    "md0": "healthy-idle-zero-in-flight",
+    "p1_sha256": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+    "p2_identity_verified": false,
+    "power_cached": "spinning",
+    "runtime_files_verified": 41,
+    "same_boot_as_install": false,
+    "storage_mode": "normal",
+    "wildcard_ipv4": {
+      "tcp": 4,
+      "udp": 3
+    }
+  },
+  "clock": "local monotonic ns, per-process CPU ns",
+  "fields": [
+    "rx_B",
+    "rx_packets",
+    "rx_errors",
+    "rx_dropped",
+    "tx_B",
+    "tx_packets",
+    "tx_errors",
+    "tx_dropped"
+  ],
+  "fit_allowed": false,
+  "guard": {
+    "health": 6,
+    "irq": 24
+  },
+  "hardware": "TS-419P+ H3 GE1 direct i3 TCP RAM 1G full MTU1500",
+  "id": "ETH06-83e",
+  "integrity": "every 64 KiB compared at receiver",
+  "interface_delta": [
+    17664764,
+    12441,
+    0,
+    0,
+    18770326,
+    1399,
+    0,
+    0
+  ],
+  "md_no_io": true,
+  "origin": "physical",
+  "post_sample": true,
+  "programs": {
+    "endpoint.c": "0fed0319a092afb8363fc8a1c56ff4f3ef9f2001ca59294e0c71ec9a56b47e28",
+    "f0.py": "3f4a5832716498695765d7c4c35612844fe2c62cfac10ba1f07ca12004ce99c5",
+    "link83c.py": "891c1669586d19b78e0ccc58b887a5b8930cffbd3af1cc06940a86c8f957c577",
+    "pilot.py": "3d368e37c77a82bfdb69c5539cabc4ec409f42ff6911f6624adf4824a1176adb",
+    "pilot83e.py": "1355024723dfb4a880482ae9cd83884f9df3a0c153f5ca5f6e7604c33994c9a0"
+  },
+  "reserve": false,
+  "returned": {
+    "ge0_equivalent": true,
+    "ge1_address_absent": true,
+    "laptop_other_ipv4_count": 0,
+    "laptop_rc": 0,
+    "laptop_verified": true,
+    "lease_exit": 0,
+    "pilot_verified": true,
+    "proxy_dir_removed": true,
+    "stage": "closed",
+    "status": "pass",
+    "tcp_cleanup": true
+  },
+  "series": [
+    {
+      "id": "eth06-83e-ge1-tx",
+      "offer_MiB_s": 2,
+      "receiver": "i3",
+      "rx": {
+        "body_MiB_s": 1.9999252159101601,
+        "cpu_ns": 64881053,
+        "max_gap_ns": 40185421,
+        "mss": [
+          1448,
+          1448
+        ],
+        "tcp": {
+          "bytes_acked": 0,
+          "bytes_received": 16777216,
+          "bytes_retrans": 0,
+          "bytes_sent": 0,
+          "data_segs_in": 11776,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        }
+      },
+      "sender": "ge1",
+      "size_B": 16777216,
+      "tx": {
+        "body_MiB_s": 1.9998929036174775,
+        "cpu_ns": 57881045,
+        "max_gap_ns": 40140415,
+        "mss": [
+          1448,
+          1448
+        ],
+        "tcp": {
+          "bytes_acked": 16777216,
+          "bytes_received": 0,
+          "bytes_retrans": 0,
+          "bytes_sent": 16777216,
+          "data_segs_in": 0,
+          "data_segs_out": 11776,
+          "dsack_dups": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        }
+      }
+    },
+    {
+      "id": "eth06-83e-ge1-rx",
+      "offer_MiB_s": 2,
+      "receiver": "ge1",
+      "rx": {
+        "body_MiB_s": 2.0001133755246796,
+        "cpu_ns": 200718535,
+        "max_gap_ns": 37260905,
+        "mss": [
+          1448,
+          1448
+        ],
+        "tcp": {
+          "bytes_acked": 0,
+          "bytes_received": 16777216,
+          "bytes_retrans": 0,
+          "bytes_sent": 0,
+          "data_segs_in": 11777,
+          "data_segs_out": 0,
+          "dsack_dups": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        }
+      },
+      "sender": "i3",
+      "size_B": 16777216,
+      "tx": {
+        "body_MiB_s": 1.9999400691841405,
+        "cpu_ns": 84889332,
+        "max_gap_ns": 31532604,
+        "mss": [
+          1448,
+          1448
+        ],
+        "tcp": {
+          "bytes_acked": 16777216,
+          "bytes_received": 0,
+          "bytes_retrans": 376,
+          "bytes_sent": 16777592,
+          "data_segs_in": 0,
+          "data_segs_out": 11777,
+          "dsack_dups": 1,
+          "total_retrans": 1,
+          "total_rto": 0
+        }
+      }
+    }
+  ]
+}

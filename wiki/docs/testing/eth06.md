@@ -4,6 +4,151 @@
 
 [Copertura F0–F6](eth06-coverage.md) · [Collaudi](index.md) · [Decisioni MEM-03](mem03-close.md) · [Simulazione QK-01](qk01.md) · [Sorgenti e test](https://github.com/LoreXaI/Revival-OS/tree/9b50c0a15ddc0e67a9d353ff522a156cbd3ea410/tools/kirkwood-sim/qk01/eth06)
 
+## GE1 diretta, protocolli e continuità in ricezione
+
+**Sul TS-419P+ le due Gigabit hanno lavorato insieme nei quattro versi a 2 e 4 MiB/s per porta.** Le 22 trasmissioni TCP di prova su P4 derivata coprono 416 MiB verificati, inclusi i riferimenti singoli. La capacità massima resta da misurare. Il [pilota 83e](evidence/eth06/turn83-v1/pilot.json) distingue i due versi sequenziali dalla riserva per il traffico simultaneo.
+
+### Cosa si osserva sulla seconda porta
+
+Sul nuovo avvio H3 il controllo iniziale ritrova la p1 `a9cf1df4`, 41 file, RAID1 integro senza operazioni in corso e protezione normale. L'identità completa della p2 resta fuori da questo controllo. Entrambe le porte negoziano 1 Gbit/s full duplex, MTU 1500. GE0 conserva la gestione. Il portatile fidato è collegato direttamente a GE1 su una subnet privata /30, senza gateway su questa interfaccia. B ha assegnato al NAS un indirizzo temporaneo con scadenza. La prova riguarda questi due terminali. I quattro listener TCP e tre UDP su indirizzo generico impediscono di estendere il risultato all'isolamento da un peer qualsiasi.
+
+| Verso visto dal NAS | Byte TCP confermati | Segmenti dati del mittente | Ritrasmissioni | DSACK | CPU del processo NAS |
+|---|---:|---:|---:|---:|---:|
+| TX | 16.777.216 | 11.776 | 0 | 0 | 57,88 ms |
+| RX | 16.777.216 | 11.777 | 1 da 376 B | 1 | 200,72 ms |
+
+Il ricevitore confronta il contenuto di ogni blocco da 64 KiB. La firma da 376 byte si ripresenta senza uno switch intermedio. Con MSS di 1.448 byte una scrittura da 65.536 byte ammette 45 segmenti pieni e un residuo di 376 byte. I totali sono compatibili con questa suddivisione. La posizione del segmento ritrasmesso e la causa restano sconosciute. Nessun errore o scarto nei contatori di GE1, nessun I/O MD rilevato e rientro verificato. Il profilo impostato dal proprietario sul portatile è rimasto al suo posto.
+
+Sono conservati anche i tentativi prima del traffico. In 83a e 83d la sintassi dei controlli non era compatibile con awk della BusyBox, in 83b l'espansione dei caratteri percentuali ha impedito il collegamento. In 83c è riuscita la connessione di gestione al portatile con successivo rilascio. Il controllo iniziale e le sessioni hanno ricevute distinte.
+
+### Due porte Marvell attive insieme
+
+Il [piano e la previsione](evidence/eth06/turn83-v1/forecast.json) precedono la prima sessione simultanea. L'ammissione 83f si è fermata sulla risoluzione del percorso di rete prima del traffico di prova. 83g ha usato gli indirizzi del canale di gestione verificati sulle due tabelle di instradamento. Il piano è rimasto invariato. La [coppia TX/TX](evidence/eth06/turn83-v1/dual-h3.json) consuma una sola volta la riserva ETH06-F4-R, sullo stesso avvio del pilota.
+
+Il NAS invia 16 MiB per porta con due flussi TCP in RAM, da GE0 al PC e da GE1 al portatile. Secondo l’orologio monotono di H3, dalla prima scrittura completa all'ultima, gli intervalli si sovrappongono per 7,983679 s, almeno il 99,978% di ciascuno contro il minimo del 95%. I due processi di invio consumano rispettivamente 67,74 e 73,10 ms di CPU. Le letture di salute e IRQ sono 5 e 19, con due controlli di salute finali. I contatori MD restano invariati.
+
+Il [confronto della riserva](evidence/eth06/turn83-v1/score.json) misura i segmenti dati emessi dal TCP del mittente, sottratte le ritrasmissioni. La previsione per scritture separate coincide con il conteggio osservato di **11.776 per porta**, con MSS 1.448 byte agli estremi. Il modello a flusso continuo ne prevede 11.587, 189 in meno per porta (1,60%). Il pareggio fra porte e l'errore nullo sulla geometria si riferiscono alla singola coppia. Non convalidano i costi CPU, la contesa sul bus, i tempi di NAPI o la banda massima. Le simulazioni a offerta e sfasamento variabili nello stesso allegato sono analisi di sensibilità. Coefficienti invariati.
+
+### In quale verso compaiono le ritrasmissioni?
+
+In queste otto coppie sul TS-419P+ le ritrasmissioni si concentrano **nei flussi diretti al NAS**, sia da LAN sia dal cavo diretto. La [matrice 83i](evidence/eth06/turn83-v1/matrix-83i.json) completa i tre versi mancanti al primo livello. Il primo tentativo 83h era stato fermato prima dell'avvio dei flussi per un errore nella scelta del mittente. La [matrice 83j](evidence/eth06/turn83-v1/matrix-83j.json) usa gli eseguibili storici che accettano il secondo livello di offerta, con la stessa geometria di scrittura. Le due serie successive alla riserva sono descrittive.
+
+| Verso GE0 / GE1 dal NAS | Intersezione minima a 2 MiB/s per porta | Ritrasmissioni GE0 / GE1 | Intersezione minima a 4 MiB/s per porta | Ritrasmissioni GE0 / GE1 |
+|---|---:|---:|---:|---:|
+| TX / TX | 99,978% | 0 / 0 | 99,992% | 0 / 0 |
+| RX / RX | 99,993% | 3 / 2 | 99,985% | 6 / 4 |
+| TX / RX | 99,942% | 0 / 1 | 99,821% | 0 / 2 |
+| RX / TX | 99,883% | 5 / 0 | 99,867% | 4 / 0 |
+
+Ogni colonna di ritrasmissioni riporta i due mittenti nell'ordine delle porte. Per flusso il ricevitore ha verificato 16 MiB blocco per blocco. L'intersezione sul clock del NAS va dal completamento del primo blocco di entrambi alla prima conclusione, divisa per la durata del flusso più lungo sullo stesso clock. I dati TCP sono differenze fra estremi sul medesimo socket. I 16 flussi totalizzano 256 MiB e 27 ritrasmissioni per 10.152 byte, 27 DSACK e nessun RTO. In ogni flusso il totale dei byte ritrasmessi coincide con 376 volte il numero delle ritrasmissioni. La coincidenza non prova la lunghezza di ogni segmento né una perdita sulla rete.
+
+A 4 MiB/s per porta i processi sul NAS impiegano da 60 a 77 ms di CPU per inviare e da 204 a 225 ms per ricevere 16 MiB. Il destinatario esegue anche il confronto del contenuto. Non si può attribuire la differenza al solo driver. I contatori delle interfacce non indicano errori o scarti e quelli del RAID non mostrano I/O. A fine sessione i controlli di salute, il rilascio degli endpoint, la rimozione dell'IPv4 temporaneo e il confronto della gestione su GE0 sono positivi.
+
+### Quanto costa distribuire la stessa offerta su due porte?
+
+I [quattro riferimenti singoli](evidence/eth06/turn83-v1/singles.json) sullo stesso avvio seguono l'ordine GE0 TX, GE1 TX, GE1 RX, GE0 RX. Il confronto usa 32 MiB totali in circa 8 secondi. Il singolo flusso offre 4 MiB/s, la coppia offre 2 MiB/s per porta. Tutte le scritture sono da 64 KiB.
+
+| Direzione NAS | CPU GE0 sola | CPU GE1 sola | CPU di entrambe | Ritrasmissioni GE0 sola / GE1 sola / entrambe |
+|---|---:|---:|---:|---:|
+| TX | 3,368 ms/MiB | 3,603 ms/MiB | 4,401 ms/MiB | 0 / 0 / 0 |
+| RX | 12,173 ms/MiB | 12,348 ms/MiB | 12,331 ms/MiB | 4 / 14 / 5 |
+
+Per ciascuna cella la CPU è la somma dei tempi dei processi di prova locali divisa per 32 MiB. Il costo in TX aumenta nel caso doppio, mentre in RX resta tra i due singoli. Cambiano anche numero di socket, client e, fra singolo e doppio, versione dell'eseguibile. Ogni cella ha una sola osservazione. Il confronto misura il lavoro nel profilo provato e lascia indeterminati il carico CPU di sistema, la dispersione e la massima banda aggregata.
+
+### Quando diminuiscono gli interrupt diminuisce la CPU?
+
+Il [riesame di F1 e 81d](evidence/eth06/turn83-v1/ack.json) confronta su GE0 due socket da 16 MiB a 2 MiB/s ciascuno con un socket da 32 MiB a 4 MiB/s. Nei quattro blocchi per verso, a parità di volume e offerta nominale totale, la porta genera sempre meno IRQ con due socket. In RX la CPU complessiva aumenta in tre confronti su quattro, in TX in uno su quattro. I due versi condividono i blocchi. In RX entrambe le configurazioni totalizzano 43 ritrasmissioni per 16.168 byte e 43 DSACK. I conteggi per blocco differiscono. Usare il solo numero di IRQ per scegliere una variante invertirebbe quattro giudizi su otto. Gli intervalli comprendono le attività di fondo e i costi del banco.
+
+### La cadenza SMB segue la lettura negoziata?
+
+**Sì, nel guest con una READ in volo.** A parità di client Linux, buffer richiesto da 1 MiB e file da 49 MiB, è cambiato soltanto il limite `smb2 max read` nella configurazione temporanea del server. Il servizio è stato riavviato per ciascun caso nella sequenza 8, 4, 1, 1, 4, 8 MiB. Il client registra la dimensione negoziata, la sequenza di richieste, le risposte e la scrittura locale. Le [sei copie verificate](evidence/eth06/turn83-v1/limits.json) hanno lo stesso digest. Il primo tentativo del banco si è interrotto per lo smontaggio di una vista assente dopo il riferimento ed è escluso.
+
+| Limite negoziato | READ per GET | Mediane intervalli a dimensione piena | Intervalli ≥500 ms per GET | Durate GET |
+|---|---:|---:|---:|---:|
+| 8 MiB | 7 | 684 e 682 ms | 6 e 6 | 4,195 e 4,198 s |
+| 4 MiB | 13 | 346 e 338 ms | 0 e 0 | 4,229 e 4,205 s |
+| 1 MiB | 49 | 87 e 87 ms | 0 e 0 | 4,301 e 4,315 s |
+
+La misura parte dall'inizio del GET e poi da ogni precedente scrittura completata. Le mediane escludono l'eventuale residuo corto da 1 MiB. Il ritorno a 8 MiB recupera la cadenza iniziale. Il meccanismo è sufficiente a produrre consegne distanziate in questo percorso. La [copia fisica](#copia-lunga-dal-raid-fisico-al-client-linux) misurava la pipe e la destinazione. Restano da verificare la configurazione reale del client segnalato, il costo delle richieste aggiuntive e la trasferibilità della controprova seguente. Nessun limite è stato cambiato sul NAS.
+
+### Cosa cambia con più READ in volo?
+
+La [controprova ARM926](evidence/eth06/turn83-v1/qd83.json) mantiene oggetto, sequenza, cifratura e verifiche. Senza imporre il buffer al client il numero massimo di richieste in volo cambia insieme al limite negoziato. Lo si ricava contando le richieste già inviate e ancora senza risposta a ogni invio.
+
+| Limite | Massimo di READ in volo | Intervalli ≥500 ms per GET | Intervalli massimi fino alla scrittura locale | Durate GET |
+|---|---:|---:|---:|---:|
+| 8 MiB | 2 | 4 e 3 | 1.425 e 1.345 ms | 4,369 e 4,063 s |
+| 4 MiB | 4 | 4 e 3 | 1.265 e 1.163 ms | 4,389 e 4,085 s |
+| 1 MiB | 16 | 0 e 0 | 225 e 340 ms | 4,203 e 4,243 s |
+
+Con 4 MiB le pause lunghe ricompaiono. In alcuni GET le risposte arrivano fuori ordine e il client scrive in ordine di offset. Anche la seconda copia da 4 MiB per READ, con risposte in ordine, presenta tre intervalli di almeno mezzo secondo. Cambiare il solo limite lato server richiede quindi una verifica con il client effettivo. Il profilo da 1 MiB merita confronto su H3 prima di qualsiasi proposta in F6. Non si può dedurre da questi GET la causa dell'episodio segnalato su un altro client.
+
+### Quanto incide un controllo RAID durante il GET?
+
+Una [terna su RAID1 virtuale](evidence/eth06/turn83-v1/check.json) usa due dischi da 512 MiB, metadata 1.0, ext4, limite di 8 MiB, una READ in volo e la stessa copia cifrata da 49 MiB. Nel solo guest il limite locale di velocità del controllo è 32.768 KiB/s. La lettura centrale inizia e finisce con `sync_action=check`. Il progresso passa da 65.536 a 458.752 settori su 1.048.448, pari a 192 MiB in più. Il terzo GET segue il ritorno a idle e il ripristino del limite di sistema.
+
+| Momento | Durata GET | Massimo intervallo fino alla scrittura |
+|---|---:|---:|
+| Prima | 4,151 s | 689 ms |
+| Durante | 6,038 s | 997 ms |
+| Dopo | 4,127 s | 683 ms |
+
+Nessun membro degradato o disaccordo segnalato ai bordi e tre file integri. Il controllo avanza mentre il servizio risponde. La durata cresce di circa il 46% rispetto alla media dei due estremi. La prova riguarda questo guest, inclusi i costi della CPU emulata e dei dischi virtuali. Non separa il tempo sul bus da quello nel kernel. Non è stato avviato alcun controllo del RAID fisico.
+### Firma e cifratura sullo stesso oggetto
+
+Un [confronto in guest](evidence/eth06/turn83-v1/sign.json) usa una condivisione sintetica separata in sola lettura, con firma obbligatoria sul server. L'unico inoltro SMB del guest è sul loopback del PC con SLIRP ristretto. Il servizio ordinario conserva l'obbligo di cifratura. La configurazione temporanea del guest viene smontata e confrontata con l'originale. Nessuna modifica al NAS.
+
+Il client Linux chiede in ordine cifratura, firma, firma e cifratura. Lo stesso file da 49 MiB, letto con una richiesta alla volta e limite da 8 MiB, passa quattro verifiche SHA-256. Le durate dal primo evento del GET alla chiusura del trasferimento sono 4,181, 2,745, 2,702 e 4,141 s. Questi sono i profili richiesti al client. Il codice del cifrario negoziato non descrive la protezione effettiva di ogni messaggio. Mancano osservazioni per messaggio e un confronto dei provider sul silicio. Nessuna indicazione di ridurre le protezioni.
+
+### Servizi su due interfacce emulati in ARM926
+
+[Due avvii con i ruoli scambiati](evidence/eth06/turn83-v1/dual.json) usano due 8139cp su reti SLIRP private distinte. Per ciascun servizio l'interfaccia viene scelta all'avvio. Il guest usa un RAID1 sintetico, un controllo di ammissione sostitutivo e NFSv3 TCP con `all_squash` e porte client non privilegiate ammesse nella sola rete emulata. La prova non include la configurazione automatica della LAN o discovery.
+
+Ogni caso usa 32 MiB per flusso. Il client verifica i contenuti. La scrittura NFS sincrona prepara la lettura, la copia SMB cifrata è preparata prima della serie. La tabella riporta le durate delle letture a richiesta libera. I tempi dipendono anche da QEMU e dall'host.
+
+| Porta SMB | SMB sola | SMB insieme | NFS sola | NFS insieme | Sovrapposizione minima con letture cadenzate |
+|---|---:|---:|---:|---:|---:|
+| eth0 | 2,788 s | 3,560 s | 0,789 s | 1,239 s | 3,302 s |
+| eth1 | 2,795 s | 3,540 s | 0,781 s | 1,269 s | 3,504 s |
+
+A richiesta libera NFS termina prima del primo MiB SMB. I cronometri includono anche l'avvio del client. Con un intervallo di 125 ms per MiB resta una sovrapposizione anche sottraendo l'intera attesa del primo MiB SMB. I delta per interfaccia confermano il percorso nelle due configurazioni. Resta da misurare la concorrenza dei servizi sui MAC reali.
+
+### Protocolli e completamento dei download
+
+- [HTTPS e SFTP](evidence/eth06/turn83-v1/protocol.json) su ARM926. Tre letture TLS 1.3 della stessa risorsa statica da 100.569 byte, con suite predefinita e con ChaCha20-Poly1305 e AES-128-GCM imposte separatamente. Una PUT respinta con 403 non ha creato l'oggetto. Due sessioni OpenSSH con ChaCha20-Poly1305 e AES-128-CTR hanno scritto e riletto 4 MiB ciascuna con digest concordi. La lettura segue la scrittura a cache calda.
+- [rTorrent](evidence/eth06/turn83-v1/rtorrent.json) in loopback in un guest, su tmpfs. Due istanze hanno trasferito 8 MiB e verificato 256 pezzi. Il ricevente consuma 44 tick applicativi nel trasferimento e 15 nella riverifica, il mittente 18 e 0. I tick valgono 10 ms nel guest. La prova esclude il costo della scheda di rete.
+- [aMule](evidence/eth06/turn83-v1/amule.json) fra due guest con collegamento privato. Il primo tentativo non aveva spazio rispetto alla soglia dell'applicazione ed è escluso. Il secondo usa il motore 3.2.7 verificato sul pacchetto RC25, avviato direttamente. Entrambi i peer raggiungono HighID. In 10,802 s dal campione prima dell'aggiunta a quello finale il ricevente ottiene 12 MiB con SHA-256 concorde. Il file passa da parziale a completo sullo stesso inode. I processi osservati consumano 155 ms/MiB lato ricevente (motore e API) e 137,5 lato mittente (motore). Gli ultimi 20 tick applicativi in ricezione includono eventuale altro lavoro. Da questi campioni non si può isolare il costo della rinomina o della verifica.
+
+### Si interrompe il video mentre continua l'audio?
+
+**Il difetto non si è riprodotto nella catena emulata.** La [decodifica durante la consegna DLNA](evidence/eth06/turn83-v1/decode.json) mette in relazione i 39 intervalli HTTP 206 di MiniDLNA, il completamento di 32 MiB sintetici nel guest e le uscite del decodificatore sul PC. Il contenuto di prova dura 45 s, con video H.264 e audio AAC silenzioso, per 9.963.103 byte. Il client richiede intervalli da 256 KiB a circa 1 MiB/s. FFmpeg decodifica dalla pipe senza attese di presentazione. Questa prova usa il componente di finalizzazione aMule, separato dal trasferimento fra due motori.
+
+| Fase | Durata della finalizzazione | Fotogrammi video e unità audio emesse durante la finalizzazione | Massimo intervallo fra uscite video nell'intera fase |
+|---|---:|---:|---:|
+| Solo film | — | — | 247,23 ms |
+| Rinomina sullo stesso volume | 26,96 ms | 29 e 48 | 242,67 ms |
+| Copia | 839,47 ms | 120 e 205 | 245,70 ms |
+| Ritorno al solo film | — | — | 236,58 ms |
+
+Ogni fase restituisce i medesimi digest, 1.125 fotogrammi e 1.938 unità audio. Le uscite sono righe di verifica ricevute da FFmpeg, soggette ad accorpamento. Non misurano il buffer né i tempi di visualizzazione del televisore. Rimangono da distinguere il comportamento sul disco reale, la rete, il decoder e la presentazione del lettore.
+
+### Come verificare il turno 83
+
+Il [manifesto](evidence/eth06/turn83-v1/manifest.json) identifica origine, configurazione, sorgenti e limiti. Verificare le [impronte](evidence/eth06/turn83-v1/SHA256SUMS.txt) dalla directory dell'estratto con `sha256sum -c SHA256SUMS.txt`. Dalla radice di QK-01 eseguire i comandi seguenti.
+
+```sh
+set -e
+base=../../../wiki/docs/testing/evidence/eth06
+lotto="$base/turn83-v1"
+python3 -B -m eth06.ack83 "$base" | cmp - "$lotto/ack.json"
+python3 -B -m eth06.matrix83 | cmp - "$lotto/forecast.json"
+python3 -B -m eth06.sustained.compare83 "$lotto" | cmp - "$lotto/score.json"
+python3 -B -m eth06.sustained.review83 "$lotto"
+python3 -B -m unittest eth06.sustained.test_review83
+```
+
+Per ripetere le riduzioni dei contatori bastano gli allegati del ramo. Le console dei guest, le identità degli endpoint e le ricevute integrali restano nell'archivio privato di ETH-06. Le esecuzioni interrotte conservano il loro esito. Nessuna modifica alle impostazioni del NAS, alla candidata o ai parametri del simulatore è proposta sulla sola base di questi dati.
+
 ## Copia lunga dal RAID fisico al client Linux
 
 **La copia supera 2 GiB senza un salto nelle pause.** Raggiunge 3.520 MiB prima del veto storage. Sulla P4 derivata `a9cf1df4`, H3 e GE0, il servizio D isolato richiede SMB cifrato. Il solo oggetto di prova misura 4.296.015.872 byte. Il programma registra gli avanzamenti della scrittura sul PC e separa chiusura del client, sincronizzazione e controllo del digest. Il buffer richiesto è di 1 MiB. Le pause alla destinazione includono anche il lavoro locale. La fonte è sintetica, con dati distintivi presso i confini. Prima di quei tratti il contenuto è costituito da zeri. Il confronto riguarda Linux. La copia originale segnalata dall'operatore resta un caso d'uso distinto.
@@ -63,7 +208,7 @@ Il controllo di integrità e la decodifica finale di entrambi i flussi sul PC so
 
 ### Due porte e confronto delle previsioni
 
-In [due avvii ARM926](evidence/eth06/pre-f6-v1/ports.json) ciascuna matrice contiene 6 casi a porta singola e 24 a due porte. Le quattro direzioni, i due ordini di partenza e i tre limiti di offerta producono 54 flussi per avvio con verifica dei byte, EOF e rientro. In tutti i casi doppi gli intervalli di ricezione si sovrappongono. La prova usa due hub privati e quattro 8139cp in namespace separati. H3 non offre questa barriera per GE1. Il precedente collegamento fisico conferma la portante. Restano da qualificare isolamento e rientro indipendente.
+In [due avvii ARM926](evidence/eth06/pre-f6-v1/ports.json) ciascuna matrice contiene 6 casi a porta singola e 24 a due porte. Le quattro direzioni, i due ordini di partenza e i tre limiti di offerta producono 54 flussi per avvio con verifica dei byte, EOF e rientro. In tutti i casi doppi gli intervalli di ricezione si sovrappongono. La prova usa due hub privati e quattro 8139cp in namespace separati. H3 non offre questa barriera per GE1. Il precedente collegamento fisico conferma la portante. Il [turno 83](#due-porte-marvell-attive-insieme) misura i due MAC in contemporanea su collegamento fidato. Restano da qualificare isolamento e rientro indipendente.
 
 Il [confronto dei ranghi](evidence/eth06/pre-f6-v1/contrast.json) appaia 35 configurazioni K5 con gli stessi parametri. Altre 57 righe hanno un solo motore. In 31 coppie resta la parità e in tre prevale C2. A fase 320 µs, profilo alto, mascheramento 50%, la differenza mediana di CPU C2 meno C1 passa da +96.960 ns nel modello atomico a −82.800 ns nel modello temporizzato. È una sensibilità alla modellazione del tempo. Nelle sei osservazioni TX storiche la geometria a raffiche ha errore assoluto percentuale per MiB inferiore alla continua, sullo stesso avvio dello sviluppo. La previsione per MiB era pari fra le offerte. In RX restano zero coppie informative. Nessun coefficiente è cambiato.
 
