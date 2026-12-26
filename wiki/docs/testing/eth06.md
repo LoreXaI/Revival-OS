@@ -4,6 +4,35 @@
 
 [Copertura F0–F6](eth06-coverage.md) · [Collaudi](index.md) · [Decisioni MEM-03](mem03-close.md) · [Simulazione QK-01](qk01.md) · [Sorgenti e test](https://github.com/LoreXaI/Revival-OS/tree/9b50c0a15ddc0e67a9d353ff522a156cbd3ea410/tools/kirkwood-sim/qk01/eth06)
 
+## Copia lunga dal RAID fisico al client Linux
+
+**La copia supera 2 GiB senza un salto nelle pause.** Raggiunge 3.520 MiB prima del veto storage. Sulla P4 derivata `a9cf1df4`, H3 e GE0, il servizio D isolato richiede SMB cifrato. Il solo oggetto di prova misura 4.296.015.872 byte. Il programma registra gli avanzamenti della scrittura sul PC e separa chiusura del client, sincronizzazione e controllo del digest. Il buffer richiesto è di 1 MiB. Le pause alla destinazione includono anche il lavoro locale. La fonte è sintetica, con dati distintivi presso i confini. Prima di quei tratti il contenuto è costituito da zeri. Il confronto riguarda Linux. La copia originale segnalata dall'operatore resta un caso d'uso distinto.
+
+**Primo trasferimento interrotto a 400 MiB.** La creazione sul RAID1 è riuscita. Il guardiano ha respinto il campione 11 del GET con `DIAG_FUTURE` sul primo membro (indice SD1 1, ruolo RAID 0). L'ultimo campione valido indicava 230 s per gli attributi di entrambi i dischi. La generazione osservata ai bordi del veto era invariata. I controlli di pending e overflow erano negativi all'ingresso, all'uscita e alla controverifica. Al rientro gli attributi di entrambi avevano 10 s.
+
+Il predicato confronta l'istante della diagnostica con quello dell'input pubblicato. Il campionatore può sostituire la diagnostica del primo membro prima di completare il secondo e consegnare l'input al valutatore. Questa sequenza spiega come si possano vedere versioni differenti. La ricevuta non consente di datare la singola sostituzione. Rimangono in vigore i controlli di coerenza e il veto immediato.
+
+In [questa copia parziale](evidence/eth06/long-h3-v1/attempt-05.json) tutti i 50 intervalli osservati di almeno 500 ms iniziano a multipli di 8 MiB, compreso l'avvio. Ogni intervallo include almeno 635 ms di attesa alla lettura dalla pipe del client. La più lunga scrittura locale osservata dura circa 13,4 ms. L'attesa successiva all'ultima consegna è censurata. La corrispondenza con la griglia del guest è descrittiva. Il prefisso non raggiunge 2 GiB e non entra nel confronto prestazionale. La rilettura indipendente del PC conferma solo i primi 419.430.400 byte. Il rientro conferma rimozione della vista e del file, arresto del listener e assenza dell'autenticazione temporanea. La ricevuta di cancellazione non attesta da sola il contenuto residuo della directory esterna.
+
+Le [quattro ammissioni precedenti](evidence/eth06/long-h3-v1/admission.json) si sono fermate prima di creare il file. La prima passava al decoder un elemento superfluo della configurazione. Per la seconda si conosce solo l'errore del trasporto. La terza documenta attributi SMART scaduti. La quarta richiedeva ancora input interattivo dopo il primo controllo. La versione successiva legge un solo bordo per richiesta e registra il motivo filtrato di un eventuale rifiuto. Il rinnovo si è appoggiato al campionatore ordinario dopo una lettura dei metadati per membro. Lo stesso limite di 300 s resta applicabile durante il trasferimento.
+
+**Secondo trasferimento interrotto a 3.520 MiB su 4.097.** La [seconda copia](evidence/eth06/long-h3-v1/attempt-06.json) riutilizza la stessa directory, verificata vuota e identificata tramite dispositivo e inode. Il digest del prefisso ricevuto sul PC coincide con quello ricostruito dal generatore, inclusi i marcatori a 2 GB decimali e 2 GiB. La tabella usa gli intervalli fra due scritture completate sul PC. Il punto esatto di 2 GiB appartiene anche al secondo gruppo.
+
+| Punto della copia | Intervallo osservato |
+|---|---:|
+| Attraversamento di 2.000.000.000 byte | 0,086 ms |
+| Mediana delle 255 pause da almeno 500 ms prima di 2 GiB, escluso l'avvio | 668,84 ms |
+| Prima consegna oltre 2.147.483.648 byte | 651,27 ms |
+| Mediana delle 184 pause da 2 GiB fino all'interruzione | 666,11 ms |
+
+Comprendendo l'avvio, tutti i 440 intervalli da almeno mezzo secondo iniziano a multipli di 8 MiB. L'intervallo maggiore dopo l'avvio dura 1,438 s e inizia a 296 MiB. Ogni pausa comprende almeno 630,97 ms durante la lettura dalla pipe. La singola scrittura locale più lunga dura 13,98 ms. Anche [nelle due prove ARM926](evidence/eth06/long-h3-v1/guest-split.json) il tratto predominante è l'attesa della pipe. Gli array di tempi separano, in nanosecondi, il tempo prima della lettura, la lettura dalla pipe e la scrittura sulla destinazione. Questo localizza l'attesa vista dal consumatore. Per separare lavoro del client, rete, server e dischi servono altri punti di osservazione. L'ultimo intervallo senza consegna resta incompleto.
+
+Il campione 80 ha rilevato `PENDING` all'uscita e alla controverifica. All'ingresso il marcatore era assente. La generazione letta ai bordi era invariata. Il controllo si è fermato prima di leggere overflow in uscita. Il veto è rimasto attivo anche dopo il rinnovo SMART avvenuto durante la copia. Il servizio di prova è stato chiuso e sono stati rimossi la vista e il file. Il controllo finale ha trovato I/O in corso. Il [rientro passivo successivo](evidence/eth06/long-h3-v1/return.json) sullo stesso avvio ha verificato RAID integro e inattivo, contatori I/O fermi, ext4 senza errori, protezioni e servizi regolari, assenza del listener e directory privata vuota. La directory 0700 è rimasta sul volume perché nella radice 0777 senza sticky un altro scrittore può sostituirne il nome fra verifica e rimozione.
+
+**Decisione per F3.4.** Il prefisso fisico attraversa 2 GiB senza mostrare una nuova discontinuità. La verifica a 4 GiB rimane limitata al guest. Entrambe le prove fisiche sono escluse dal calcolo delle prestazioni, con zero GET completi. Il controllo di rientro separato non cambia il verdetto. Prima di ripetere una copia lunga occorre distinguere le fasi della pubblicazione storage preservando la copertura delle transizioni bloccanti. Soglie e veti SD1 restano invariati.
+
+[Manifesto e metodo di verifica](evidence/eth06/long-h3-v1/manifest.json) · [Impronte SHA-256](evidence/eth06/long-h3-v1/SHA256SUMS.txt)
+
 ## Continuità dei trasferimenti prima di F6
 
 **Il client Linux ha superato i confini di 2 e 4 GiB in ARM926.** Una serie di pause si ripete già nella prima metà. La firma è osservabile al consumatore e lascia aperta la causa delle interruzioni sul NAS. Il [registro per obiettivo](eth06-coverage.md#riesame-dei-35-obiettivi-prima-di-f6) separa l'esperimento funzionale dai limiti sul silicio.

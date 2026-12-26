@@ -16,12 +16,14 @@ I [GET cumulativi in ARM926](eth06.md#get-cumulativi-smb-in-arm926) verificano l
 
 Il [bilancio per identificativo](evidence/eth06/pre-f6-v1/review.json) conserva l'ordine e gli obiettivi della revisione 14. Descrive la copertura al turno 82. Gli esiti delle singole prove restano distinti dal giudizio di promozione. I [dati di continuità](eth06.md#continuita-dei-trasferimenti-prima-di-f6) comprendono misure sul client Linux e prove funzionali nel guest.
 
+La [copia fisica successiva su RAID1](eth06.md#copia-lunga-dal-raid-fisico-al-client-linux) integra il bilancio congelato. I 3.520 MiB verificati su Linux includono il confine di 2 GiB. Entrambi i trasferimenti sono stati interrotti dalle protezioni storage. Rientro verificato separatamente. F3.4 resta parziale.
+
 | Fase | Risultato disponibile | Limite per la decisione |
 |---|---|---|
 | F0 | Controlli di protezione e spazio P4. Sei coppie APP-v2 storiche | La deriva globale esclude il verdetto prestazionale APP-v2 |
 | F1 | GE0 singolo e multistream. SMB e NFS insieme in QEMU | Il ritmo imposto al client non pareggia la domanda effettiva |
 | F2 | Replay dei decoder ETH-T0 e F2.5. Controprova TSO negativa | Servono clock e costo delle sonde su Marvell. Nessun nuovo avvio diagnostico |
-| F3 | Coppia SMB breve su H3, continuità oltre 4 GiB e DLNA con completamento aMule in ARM926 | Restano distinti PUT, provider, lettore reale, peer e manutenzione |
+| F3 | Coppia SMB breve e copia parziale su H3, continuità oltre 4 GiB e DLNA con completamento aMule in ARM926 | Restano distinti PUT, provider, lettore reale, peer e manutenzione |
 | F4 | Doppia porta ARM926 con traffico simultaneo e rientro | Mancano isolamento GE1 e controllo indipendente su H3 |
 | F5 | Replay TX e RX, confronto degli ordinamenti K5 | RX senza coppie informative. Nessun adattamento del modello |
 

@@ -1,0 +1,51 @@
+{
+  "attachments": {
+    "admission.json": "1023dc13d134e2f2ea8ebdaae0e4b125113331d63b2e87807c7187483a9b4077",
+    "attempt-05.json": "3e1f9a660b0b654453e5a91e38c89fa949e89251fcc1a63968cb17056d4f2c04",
+    "attempt-06.json": "d22bdfe98bdf9ff9fd838e767b84c16088dd8de7036f1e78dd47c44143f61a76",
+    "guest-split.json": "bd1201f9a7028f8db3527e2485cba682254c4e2fcddede5fa5257ae6023a741f",
+    "return.json": "6f2cba46a0958bc1f813212254f6f560eee3903a3002e46a861cbfd115470bbe"
+  },
+  "campaign": "ETH-06 F3.4 long Linux",
+  "code": "8ab99b336a371c9dd81235cd0c4b26ea793bd7f0 + SHA-256 owners and receipts",
+  "fit_allowed": false,
+  "limits": "No NIC timing, no attribution to controller or production SMB. Prefix may contain only zeros. Failed sessions excluded. Health/IRQ cadence 4/1 s. Application events per MiB. No automatic retry.",
+  "main": "d1322840750f98ba5873c798cdfee51b44c38632",
+  "origin": "TS-419P+ H3, P4 derived GE0, MD RAID1 to Linux. Isolated D encrypted SMB. Linux monotonic ns, per-read pipe and destination. QEMU reference separate. Exploratory, no fit.",
+  "p1": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+  "preflights": {
+    "82e": {
+      "files": 3,
+      "sha256": "e371a34667b22fde9e5170e8c7642a1470d3e26c3c0e3d58c408aef46ddfa5c1"
+    },
+    "82i": {
+      "files": 3,
+      "sha256": "cb8903d0787a5f729d9f89e7d67a76d79d0ce39bfd29a132f30e2348e6c7f400"
+    },
+    "82j": {
+      "files": 3,
+      "sha256": "bd5ca40008a50abeb094df54b9b29a8fa1c6a694cc5939875d80c2d94ab0d6f1"
+    }
+  },
+  "promotion": false,
+  "reproduce": [
+    "sha256sum -c SHA256SUMS.txt",
+    "Check against pre-f6-v1 using qk01/eth06/sustained/LONG.md. Private JSON rows [before_read, pipe_return, sink_write, cumulative_bytes]. Set previous=0 and offset=0. At each row with sink_write-previous >= 500000000 emit [offset,before_read-previous,pipe_return-before_read,sink_write-pipe_return], then set previous=sink_write and offset=cumulative_bytes for every row. Do not extrapolate a partial result.",
+    "Verify manifest for each independent archive and compare SD1 first reason and marker observations. Original RAM receipts and private pin lists required for complete reprocessing. Do not replay a physical gate."
+  ],
+  "sources": {
+    "active_boundary_r5.py": "2e0c0e2ed3e9b340da96616524a4f9cec2fa977a027385f0cd659b293d9c4eac",
+    "export-real.py": "698e2863daf26a1e2deafb2474f30bab9c8ddc297f42223765e80e131f08d579",
+    "fixture82.c": "a72ba9769212a9eb085f0ceff5b59fdfdcaed125edb463f3697f61f13d24f66e",
+    "fixture_reuse.py": "9bd1d38b58d5d8f2dcc859f00b65fa7ebc6b3fac6c98bdda2374518a398ed51f",
+    "linux82.py": "10e0f33dd0b77348003e5677a31798536138ea28760067468993854857dcb9b4",
+    "real82.py": "981339877e20f9331beec6e0c857dc86a3977dfba1aa56db4fc53928c56b27a8",
+    "return82k.py": "a7f1e11fa0baf851c8a6dd305cf82dbd560628a2541e47288851c1d485721bb1",
+    "runner.py": "9bf94fdf7224ce669027e23bfbe6005351ef8747fcf02b4692fe3551f0e2242f",
+    "runner_r5.py": "792ed38d9b6b0b75bd1c532c4f582492e341fb1d38c1aab7f12fe5c323b07341",
+    "runner_r6.py": "5f3dc0a4f2e679c4c9549bb731f3fdbb609db18e9fa6e853a2856903cdefc74c",
+    "split82.py": "aeccec3ff198386cd75c19fe274fa181be66c312536c1d17ba23386d0d23e74d"
+  },
+  "topic": "eth06",
+  "version": "long-h3-v1"
+}

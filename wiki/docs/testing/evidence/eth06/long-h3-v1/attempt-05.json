@@ -1,0 +1,498 @@
+{
+  "fit": false,
+  "gate": "dc41a8a4b6cb55ffb6a31c298890d1ea4ae81f48b9709ac03f296b24349876a4",
+  "get": {
+    "auth_absent": true,
+    "block_edges": {
+      "block_deltas": [
+        [
+          839680,
+          448
+        ],
+        [
+          741376,
+          458
+        ],
+        [
+          98304,
+          458
+        ]
+      ],
+      "includes_source_release": true,
+      "ordinary_nfs_requests": 0,
+      "stage": "get",
+      "verified": true
+    },
+    "cleanup_verified": true,
+    "listener_reaped": true,
+    "postflight": true,
+    "reader_termination": {
+      "health": {
+        "reaped": true,
+        "stderr_eof": true,
+        "stdout_eof": false
+      },
+      "irq": {
+        "reaped": true,
+        "stderr_eof": false,
+        "stdout_eof": false
+      }
+    },
+    "responses": {
+      "health": 11,
+      "irq": 41
+    },
+    "smart_age_s": [
+      [
+        181,
+        181
+      ],
+      [
+        10,
+        10
+      ]
+    ],
+    "status": "interrupted",
+    "timing_eligible": false,
+    "veto": {
+      "code": {
+        "code": "DIAG_FUTURE",
+        "member": 1
+      },
+      "device_monotonic_ns": 25562990253330,
+      "generation_unchanged": true,
+      "input_uptime_s": 25525,
+      "markers": {
+        "after_veto": {
+          "overflow": "absent",
+          "pending": "absent"
+        },
+        "entry": {
+          "overflow": "absent",
+          "pending": "absent"
+        },
+        "exit": {
+          "overflow": "absent",
+          "pending": "absent"
+        }
+      },
+      "prior_smart": [
+        {
+          "age_s": 230,
+          "firmware": "passed",
+          "health": "good"
+        },
+        {
+          "age_s": 230,
+          "firmware": "passed",
+          "health": "good"
+        }
+      ],
+      "secondary": null,
+      "sequence": 11
+    }
+  },
+  "manifest": {
+    "files": 56,
+    "sha256": "a0785385ffeac86eefd906fa4e5d08d8a182535fbdafd67c159782100e2eeb0a"
+  },
+  "pc": {
+    "cadence_without_start": {
+      "aligned_8MiB": 49,
+      "before_2GiB": {
+        "median_ns": 673094407,
+        "n": 49
+      },
+      "exploratory": true,
+      "first_after_start_B": 8388608,
+      "from_2_to_4GiB": {
+        "median_ns": null,
+        "n": 0
+      },
+      "offset_B": 310378496,
+      "other": 0,
+      "worst_after_first_ns": 1017816655
+    },
+    "complete": false,
+    "confirmed_gets": 0,
+    "length_B": 419430400,
+    "prefix": {
+      "grid_8MiB_until_observed_full_blocks": true,
+      "max_linux_write_ns": 13402570,
+      "not_a_rate": true,
+      "observed_only": true,
+      "pause_rows_B_then_scheduling_pipe_write_ns": [
+        [
+          0,
+          25110,
+          1404528910,
+          55210
+        ],
+        [
+          8388608,
+          35610,
+          917049082,
+          34001
+        ],
+        [
+          16777216,
+          43720,
+          662817559,
+          47460
+        ],
+        [
+          25165824,
+          55880,
+          659214041,
+          42891
+        ],
+        [
+          33554432,
+          40451,
+          715668110,
+          44090
+        ],
+        [
+          41943040,
+          44280,
+          781412207,
+          33510
+        ],
+        [
+          50331648,
+          40871,
+          682477693,
+          36301
+        ],
+        [
+          58720256,
+          36891,
+          652859905,
+          70550
+        ],
+        [
+          67108864,
+          40290,
+          635407283,
+          45290
+        ],
+        [
+          75497472,
+          40600,
+          640857760,
+          41430
+        ],
+        [
+          83886080,
+          36440,
+          650866774,
+          37401
+        ],
+        [
+          92274688,
+          40761,
+          641780299,
+          35420
+        ],
+        [
+          100663296,
+          37011,
+          666385456,
+          37110
+        ],
+        [
+          109051904,
+          38680,
+          703544534,
+          43190
+        ],
+        [
+          117440512,
+          40120,
+          675462911,
+          46830
+        ],
+        [
+          125829120,
+          38080,
+          866741228,
+          45740
+        ],
+        [
+          134217728,
+          39371,
+          715707051,
+          46740
+        ],
+        [
+          142606336,
+          38590,
+          646338107,
+          36911
+        ],
+        [
+          150994944,
+          38120,
+          640521336,
+          46351
+        ],
+        [
+          159383552,
+          36500,
+          697216138,
+          44161
+        ],
+        [
+          167772160,
+          36060,
+          678284931,
+          48480
+        ],
+        [
+          176160768,
+          38221,
+          653696183,
+          44241
+        ],
+        [
+          184549376,
+          47750,
+          688418837,
+          45690
+        ],
+        [
+          192937984,
+          36140,
+          668909503,
+          41501
+        ],
+        [
+          201326592,
+          35870,
+          660530416,
+          36630
+        ],
+        [
+          209715200,
+          38500,
+          658936019,
+          38040
+        ],
+        [
+          218103808,
+          39321,
+          720249498,
+          36661
+        ],
+        [
+          226492416,
+          37380,
+          701191840,
+          35780
+        ],
+        [
+          234881024,
+          38001,
+          644984093,
+          39110
+        ],
+        [
+          243269632,
+          38541,
+          665392906,
+          36050
+        ],
+        [
+          251658240,
+          36100,
+          647987385,
+          46740
+        ],
+        [
+          260046848,
+          36811,
+          649584101,
+          34950
+        ],
+        [
+          268435456,
+          36420,
+          680422343,
+          41891
+        ],
+        [
+          276824064,
+          35821,
+          746832696,
+          48371
+        ],
+        [
+          285212672,
+          37971,
+          656476813,
+          35080
+        ],
+        [
+          293601280,
+          35840,
+          672487571,
+          38570
+        ],
+        [
+          301989888,
+          36030,
+          822023531,
+          42341
+        ],
+        [
+          310378496,
+          35720,
+          1017734365,
+          46570
+        ],
+        [
+          318767104,
+          38031,
+          807212547,
+          43540
+        ],
+        [
+          327155712,
+          43140,
+          722645044,
+          38571
+        ],
+        [
+          335544320,
+          52611,
+          672545231,
+          41000
+        ],
+        [
+          343932928,
+          35560,
+          662515877,
+          40920
+        ],
+        [
+          352321536,
+          36171,
+          673020066,
+          38170
+        ],
+        [
+          360710144,
+          38030,
+          649208928,
+          38160
+        ],
+        [
+          369098752,
+          38620,
+          707055752,
+          39360
+        ],
+        [
+          377487360,
+          40451,
+          648176646,
+          34681
+        ],
+        [
+          385875968,
+          42990,
+          884605756,
+          39020
+        ],
+        [
+          394264576,
+          50870,
+          878228629,
+          45530
+        ],
+        [
+          402653184,
+          40310,
+          865437245,
+          38861
+        ],
+        [
+          411041792,
+          42260,
+          880658434,
+          42671
+        ]
+      ]
+    },
+    "progress_events": 401,
+    "sha256": "6ed5e85372e488807486f4446e2a3a501d319be812e969e3de426db798cc5704",
+    "watchdog_frames": 401,
+    "zero_prefix_only": true
+  },
+  "session": "eth06-f34-named-d-active-05",
+  "source": {
+    "allocated_B": 4296015872,
+    "auth_absent": true,
+    "block_edges": {
+      "block_deltas": [
+        [
+          0,
+          8391800
+        ],
+        [
+          0,
+          8391804
+        ],
+        [
+          0,
+          8391804
+        ]
+      ],
+      "includes_source_release": false,
+      "ordinary_nfs_requests": 0,
+      "stage": "source",
+      "verified": true
+    },
+    "cleanup_verified": true,
+    "listener_reaped": true,
+    "mark_interval_ns": 47632658165,
+    "postflight": true,
+    "reader_termination": {
+      "health": {
+        "reaped": true,
+        "stderr_eof": true,
+        "stdout_eof": true
+      },
+      "irq": {
+        "reaped": true,
+        "stderr_eof": true,
+        "stdout_eof": true
+      }
+    },
+    "responses": {
+      "health": 14,
+      "irq": 53
+    },
+    "smart_age_s": [
+      [
+        106,
+        106
+      ],
+      [
+        176,
+        176
+      ]
+    ],
+    "status": "transport-complete",
+    "timing_eligible": false
+  },
+  "stage": "closed",
+  "status": "interrupted",
+  "terminal": {
+    "all_files_released": true,
+    "nominal": false,
+    "outer_directory_retained": true,
+    "verified": true,
+    "view_gone": true
+  }
+}
