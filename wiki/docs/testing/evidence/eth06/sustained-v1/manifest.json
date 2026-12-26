@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "topic": "eth06",
+  "version": "sustained-v1",
+  "campaign": "ETH-06 F3.4 F3.7 F3.8b F3.9 F2.3 F5",
+  "sources": {
+    "main": "d1322840750f98ba5873c798cdfee51b44c38632",
+    "simulator_base": "20fdd2491ee2b2462e2cf9f32ebc6d38d4546374",
+    "p4_derived": "78791991da8c0b6e49b264ad10851ad7465b1928",
+    "candidate_lab_scripts": "4a1a5f817c3cb475c91e356016b69c5ff37f8144",
+    "host_mock_sha256": "472b026c972f40a73f685e9c1347a7530b7163e703cca9be13367b3c8cc3fda6",
+    "private_sha256": {
+      "full.py": "07830477b2d9fc3ddc8e93bc2a91d695b0220f61556eeb28fd03ae53b2706528",
+      "short.py": "7ae9484620f46e01d6ce93d962bc33f2159b9acab79f6c50ff8f8e7f870298f9",
+      "q2-root-active.log": "aa5dc17548c21f6e61861eccb51130305339e8a77d04d38aed675cd883165ca9",
+      "q3.log": "39958a08bcbecb3f55a3ed055c6ead5f64db9a8239e2febcbb937efcf59007d8",
+      "q3.jsonl": "195137e2ad79cf844bc79d673aea64186646d087c60cea3ee202db60af6608df",
+      "run.py": "6fb6fb048f68a11827f184635e85469b7ebf51dbe03ea4596864aa7be38bb1a8",
+      "bank.sh": "44ae58d6ea709d4d6455e672d060baa33cea0c588f8cf4c2fc4e53f6e323d842",
+      "publish.py": "063fff8dde27b7a7f87c9297fd670c8805871a9f850a2f52afc20178ed34104a",
+      "q1.jsonl": "cb428593e9ba2873c9d290793b592d00acf9da15d452e57921c0e791967a88b7",
+      "q2.jsonl": "7b69e6a41de0a53709d9d672077bd0a11eaae29d94cdc74424b6c491de5397ca",
+      "q1.log": "d31d3bb15b03f9a091a5e7ca5f129d5014aa95fa4167f3ca65b299e6dc9e1e7f",
+      "q2.log": "30d84b059ec724638b8ea69b21f75b298573251ef2fa8790c0be23d9c0832489",
+      "bank.log": "866dc79e6c01fbb74bc90d306eb1c93556bb786d06f4e1bfbe1e08ac5ef85683",
+      "t0.log": "4bf32720b9bdb20a011a8942e8179a47bfa447a829a07ffe2827f080c7c35b56"
+    },
+    "private_guest_adapter_sha256": "7bfa6f884a85da0b18c8b7dbc205e6cdf47ad2e5fc896609c6672682cfb53c21",
+    "files": [
+      {
+        "commit": "a4e9aecb5fde60cedc3d7f7cedaffa62f5fcd3c9",
+        "path": "tools/kirkwood-sim/qk01/eth06/sustained/__init__.py",
+        "sha256": "f733a026964254d3521ac7540097f916ec771b803bbff6b3247750a7bb6aab5b"
+      },
+      {
+        "commit": "a4e9aecb5fde60cedc3d7f7cedaffa62f5fcd3c9",
+        "path": "tools/kirkwood-sim/qk01/eth06/sustained/replay.py",
+        "sha256": "0d9413b30fb11c65361f63779a78e367fb18d7eecae227f6cc9caa5faab7aa42"
+      },
+      {
+        "commit": "a4e9aecb5fde60cedc3d7f7cedaffa62f5fcd3c9",
+        "path": "tools/kirkwood-sim/qk01/eth06/sustained/scenarios.py",
+        "sha256": "9071cac8b50172a20db365e471fb9f9c75d09544770e6f5ac0d175375dce47cb"
+      },
+      {
+        "commit": "a4e9aecb5fde60cedc3d7f7cedaffa62f5fcd3c9",
+        "path": "tools/kirkwood-sim/qk01/eth06/sustained/test_sustained.py",
+        "sha256": "83cf9b44e120e6e1e63bcacc8a284348c31c50284e8336751040ef7037f6563d"
+      },
+      {
+        "commit": "a4e9aecb5fde60cedc3d7f7cedaffa62f5fcd3c9",
+        "path": "tools/kirkwood-sim/qk01/eth06/t0/REPLAY.txt",
+        "sha256": "4bf32720b9bdb20a011a8942e8179a47bfa447a829a07ffe2827f080c7c35b56"
+      },
+      {
+        "commit": "a4e9aecb5fde60cedc3d7f7cedaffa62f5fcd3c9",
+        "path": "tools/kirkwood-sim/qk01/eth06/t0/SHA256SUMS",
+        "sha256": "d19d2a0c55562998196c35818fc13a834b636ee3b3cd182c75a4fbfd2279c362"
+      },
+      {
+        "commit": "a4e9aecb5fde60cedc3d7f7cedaffa62f5fcd3c9",
+        "path": "wiki/docs/testing/evidence/eth06/socket-five-v1/observations.json",
+        "sha256": "47ff801ef72a685260e6ab4aa5fce40ac3a74be9f317f4f38eb70cde1f965d37"
+      },
+      {
+        "commit": "a4e9aecb5fde60cedc3d7f7cedaffa62f5fcd3c9",
+        "path": "wiki/docs/testing/evidence/eth06/socket-stop-v1/supplement.json",
+        "sha256": "46ef723b1abb73c608a4c330301116ce158d80ed0187ed784b654d3d0e803c93"
+      },
+      {
+        "commit": "a4e9aecb5fde60cedc3d7f7cedaffa62f5fcd3c9",
+        "path": "wiki/docs/testing/evidence/eth06/socket-cost-v1/comparison-design.json",
+        "sha256": "a612108207ae17e5852e172087d70d5a8e4886f438e67f987afb10ef767b748c"
+      }
+    ]
+  },
+  "units": "Interi in byte e ns monotoni lato lettore. Minimi in MiB/s. Clock ETH-T0 sintetico separato.",
+  "status": "Funzionale nel guest. Controlli sintetici senza calibrazione. Segnalazioni fisiche aperte.",
+  "transform": "reads.tsv conserva per fase i delta fra consegne (origine 0), durata di read sulla pipe e byte utili. Somme cumulative ricostruiscono gli array canonici. La banca T0 contiene tre campi per poll dalla fixture peer.",
+  "limits": "Nessuna attribuzione a Windows, aMule, decoder, CESA, controller o supporto fisico. Nessuna autorizzazione al banco.",
+  "reproduce": [
+    "Da tools/kirkwood-sim/qk01 eseguire python3 -B -m eth06.sustained.replay ../../../wiki/docs/testing/evidence/eth06/sustained-v1",
+    "python3 -B -m unittest eth06.sustained.test_sustained eth06.observer.cumulative.test_socket_worker",
+    "Per la banca sintetica seguire eth06/t0/README.md, verify.sh e check_decode.py, selezionando peer. Per ripetere il guest servono la p1 e le fixture private. Per ricalcolare i risultati bastano gli allegati e i sorgenti del ramo."
+  ],
+  "attachments": {
+    "guest.json": "f8b49ac1c6dc04b8f0c28343216e8ea8eebd5ebac773242e0a0490c4853f61a1",
+    "t0.json": "0f2f8e13274bbfb121234e698d5202e639a17d81434d50b3483a6f6365363833",
+    "reads.tsv": "e69dc33fb945779295ef8ed4af0c70c6ccb706cd72205efd7be74a6448d2381b",
+    "results.json": "a7b482fce7fb3eeaa4100b9b62b40cbdc773969291feaf98dadd78165c7da09f"
+  }
+}

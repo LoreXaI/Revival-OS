@@ -1,0 +1,97 @@
+{
+  "origin": "QEMU ARM926 VersatilePB, 256 MiB, 8139cp, user restrict, loopback",
+  "source_p1_sha256": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+  "kernel_sha256": "2c0e1ba396acbaff5b01d05bbde7bfcb185c194026034667d1f4860631116819",
+  "system_arm_sha256": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441",
+  "fixture_p1_sha256": [
+    "f870150f0beb021423259824459621eb4249ed884cee63f8fbc7187215d7f607",
+    "f4c4724ad77cbdcaee57abcb68b67cefba74bafdd46b7f2c192533bb4629b7be",
+    "eb6064b93ea129ad77cb8040356880de5fb27d26c1131261ad4b41469deb8139"
+  ],
+  "root_unchanged": true,
+  "root_check": "q1 e q3 dopo chiusura. q2 dopo GET completo e prima della chiusura del guest.",
+  "sessions": {
+    "q1": "Tre reget. Pilota da 6 MiB escluso.",
+    "q2": "Solo GET lungo. Successiva serie breve esclusa perché il lettore della console ha mancato il delimitatore di fine rinomina.",
+    "q3": "Quattro GET brevi con delimitatore corretto, stesso client e stessa origine p1."
+  },
+  "transport": "SMB-encrypt",
+  "smbclient_sha256": "05b8a3f871e5748a2a3dcba73cc3ec1e33255a3187922058f15aa4d20737821c",
+  "smbclient_option_b": 1048576,
+  "fixture": "RAID1 metadata 1.0, due SCSI sparse da 6 GiB su tmpfs, ext4, autorizzazione RAID simulata, servizi avviati dalla console",
+  "boundaries": [
+    {
+      "first": 1999934464,
+      "edge": 2000000000,
+      "end": 2000065536,
+      "sha256": "c493be1f75f71d6b07b45783f1408d1761786bb2cb4202617f68e96628d2379e"
+    },
+    {
+      "first": 2147418112,
+      "edge": 2147483648,
+      "end": 2147549184,
+      "sha256": "73179d6ef98437d83884157103077f297f4bfcd8573f7ef9bc4b0c7692808a94"
+    },
+    {
+      "first": 4294901760,
+      "edge": 4294967296,
+      "end": 4295032832,
+      "sha256": "4807dac84422c313f5a3532065e6ed429ec0766a4355d5ff316db9a36ae95030"
+    }
+  ],
+  "excluded_pilot": "6 MiB, segnale di fine successivo all’ultima consegna, nessuna attribuzione alla concorrenza",
+  "runs": {
+    "single": {
+      "total": 4296015872,
+      "sha256": "afda47ace9aafd768ec4df9a234ab29cf4301af2046da8785b6fdacd0185ea74",
+      "last_ns": 367341352017,
+      "marks": {},
+      "rows": 65552,
+      "trace_sha256": "4db8895d34d0aa30009e8e034db6971df7b2caac9b33c504adb8f1e3373efbd3"
+    },
+    "alone": {
+      "total": 67108864,
+      "sha256": "3b6a07d0d404fab4e23b6d34bc6696a6a312dd92821332385e5af7c01c421351",
+      "last_ns": 5737784820,
+      "marks": {},
+      "rows": 1024,
+      "trace_sha256": "deaa920253ece4db5a3f152d131b31a2a5bfb25ce195f59e3ebe1eecedb88f5e"
+    },
+    "rename": {
+      "total": 67108864,
+      "sha256": "3b6a07d0d404fab4e23b6d34bc6696a6a312dd92821332385e5af7c01c421351",
+      "last_ns": 5818703341,
+      "marks": {
+        "dispatch": 1551181285,
+        "started": 1581869006,
+        "done": 1622080763
+      },
+      "rows": 1024,
+      "trace_sha256": "57e2b04a8920fd4523fd55a5bdd5c64a96189c43c7c787cfe680d74f2b97b05a"
+    },
+    "hash": {
+      "total": 67108864,
+      "sha256": "3b6a07d0d404fab4e23b6d34bc6696a6a312dd92821332385e5af7c01c421351",
+      "last_ns": 7154800088,
+      "marks": {
+        "dispatch": 1459646098,
+        "started": 1475299046,
+        "done": 4459149476
+      },
+      "rows": 1024,
+      "trace_sha256": "dc7d3c47c98dc3da2f7683e07714af5050ab674876a81f6886209525894b8677"
+    },
+    "copy": {
+      "total": 67108864,
+      "sha256": "3b6a07d0d404fab4e23b6d34bc6696a6a312dd92821332385e5af7c01c421351",
+      "last_ns": 6493139940,
+      "marks": {
+        "dispatch": 1631026304,
+        "started": 1649756003,
+        "done": 2191768141
+      },
+      "rows": 1024,
+      "trace_sha256": "3a7c152cac0387de510c760438ddf1033a744acc6447c0f0ba4749df0941322d"
+    }
+  }
+}

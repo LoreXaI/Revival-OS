@@ -1,0 +1,812 @@
+{
+  "schema": "eth06-sustained-v1",
+  "fit_allowed": false,
+  "physical_verdict": null,
+  "historic": {
+    "origin": "physical_supplement",
+    "sessions": 12,
+    "gets": 60,
+    "bytes_per_get": 51380224,
+    "total_B": 3082813440,
+    "within_get_progress": null,
+    "new_physical_observations": 0
+  },
+  "qemu_arm926": {
+    "single": {
+      "complete": true,
+      "duration_ns": 367341352017,
+      "received_B": 4296015872,
+      "first_delivery_ns": 954708198,
+      "first_gap_ge_500ms": {
+        "start_ns": 0,
+        "offset_B": 0,
+        "length_ns": 954708198,
+        "censored": false
+      },
+      "count_ge_500ms": 512,
+      "longest_gap_ns": 954708198,
+      "gap_start_ns": 0,
+      "gap_offset_B": 0,
+      "tail_censored_ns": null,
+      "minima": {
+        "1": {
+          "start_ns": 0,
+          "bytes": 8388608,
+          "MiB_s": 8.0
+        },
+        "5": {
+          "start_ns": 0,
+          "bytes": 50331648,
+          "MiB_s": 9.6
+        }
+      },
+      "latency": {
+        "count": 65552,
+        "p99_ns": 68770,
+        "max_ns": 954705428
+      },
+      "phase_ns": null,
+      "reference_Bps": null,
+      "recovery": null,
+      "crossings": [
+        {
+          "edge_B": 2000000000,
+          "before_B": 1999962112,
+          "after_B": 2000027648,
+          "completion_ns": 171711850767,
+          "gap_ns": 37671
+        },
+        {
+          "edge_B": 2147483648,
+          "before_B": 2147483648,
+          "after_B": 2147549184,
+          "completion_ns": 184670447025,
+          "gap_ns": 734365092
+        },
+        {
+          "edge_B": 4294967296,
+          "before_B": 4294967296,
+          "after_B": 4295032832,
+          "completion_ns": 367340541498,
+          "gap_ns": 88778948
+        }
+      ],
+      "cadence": {
+        "exploratory": true,
+        "worst_after_first_ns": 875704590,
+        "offset_B": 209715200,
+        "first_after_start_B": 8388608,
+        "aligned_8MiB": 511,
+        "other": 0,
+        "before_2GiB": {
+          "n": 255,
+          "median_ns": 708895372
+        },
+        "from_2_to_4GiB": {
+          "n": 256,
+          "median_ns": 707851954.5
+        }
+      }
+    },
+    "alone": {
+      "complete": true,
+      "duration_ns": 5737784820,
+      "received_B": 67108864,
+      "first_delivery_ns": 917088094,
+      "first_gap_ge_500ms": {
+        "start_ns": 0,
+        "offset_B": 0,
+        "length_ns": 917088094,
+        "censored": false
+      },
+      "count_ge_500ms": 8,
+      "longest_gap_ns": 917088094,
+      "gap_start_ns": 0,
+      "gap_offset_B": 0,
+      "tail_censored_ns": null,
+      "minima": {
+        "1": {
+          "start_ns": 0,
+          "bytes": 8388608,
+          "MiB_s": 8.0
+        },
+        "5": {
+          "start_ns": 0,
+          "bytes": 50331648,
+          "MiB_s": 9.6
+        }
+      },
+      "latency": {
+        "count": 1024,
+        "p99_ns": 74641,
+        "max_ns": 917085044
+      },
+      "phase_ns": null,
+      "reference_Bps": null,
+      "recovery": null,
+      "crossings": []
+    },
+    "rename": {
+      "complete": true,
+      "duration_ns": 5818703341,
+      "received_B": 67108864,
+      "first_delivery_ns": 829329887,
+      "first_gap_ge_500ms": {
+        "start_ns": 0,
+        "offset_B": 0,
+        "length_ns": 829329887,
+        "censored": false
+      },
+      "count_ge_500ms": 8,
+      "longest_gap_ns": 829329887,
+      "gap_start_ns": 0,
+      "gap_offset_B": 0,
+      "tail_censored_ns": null,
+      "minima": {
+        "1": {
+          "start_ns": 0,
+          "bytes": 8388608,
+          "MiB_s": 8.0
+        },
+        "5": {
+          "start_ns": 0,
+          "bytes": 50331648,
+          "MiB_s": 9.6
+        }
+      },
+      "latency": {
+        "count": 65,
+        "p99_ns": 734352695,
+        "max_ns": 734352695
+      },
+      "phase_ns": [
+        1551181285,
+        1622080763
+      ],
+      "reference_Bps": 11695953,
+      "recovery": {
+        "confirmed_ns": null,
+        "censored": true,
+        "follow_up_ns": 4196622578
+      },
+      "crossings": []
+    },
+    "hash": {
+      "complete": true,
+      "duration_ns": 7154800088,
+      "received_B": 67108864,
+      "first_delivery_ns": 788060479,
+      "first_gap_ge_500ms": {
+        "start_ns": 0,
+        "offset_B": 0,
+        "length_ns": 788060479,
+        "censored": false
+      },
+      "count_ge_500ms": 8,
+      "longest_gap_ns": 1349354181,
+      "gap_start_ns": 2738169142,
+      "gap_offset_B": 25165824,
+      "tail_censored_ns": null,
+      "minima": {
+        "1": {
+          "start_ns": 1462513677,
+          "bytes": 0,
+          "MiB_s": 0.0
+        },
+        "5": {
+          "start_ns": 0,
+          "bytes": 33554432,
+          "MiB_s": 6.4
+        }
+      },
+      "latency": {
+        "count": 321,
+        "p99_ns": 74181,
+        "max_ns": 1349323551
+      },
+      "phase_ns": [
+        1459646098,
+        4459149476
+      ],
+      "reference_Bps": 11695953,
+      "recovery": {
+        "confirmed_ns": null,
+        "censored": true,
+        "follow_up_ns": 2695650612
+      },
+      "crossings": []
+    },
+    "copy": {
+      "complete": true,
+      "duration_ns": 6493139940,
+      "received_B": 67108864,
+      "first_delivery_ns": 825164605,
+      "first_gap_ge_500ms": {
+        "start_ns": 0,
+        "offset_B": 0,
+        "length_ns": 825164605,
+        "censored": false
+      },
+      "count_ge_500ms": 8,
+      "longest_gap_ns": 1078694642,
+      "gap_start_ns": 1634178555,
+      "gap_offset_B": 16777216,
+      "tail_censored_ns": null,
+      "minima": {
+        "1": {
+          "start_ns": 1634178555,
+          "bytes": 0,
+          "MiB_s": 0.0
+        },
+        "5": {
+          "start_ns": 0,
+          "bytes": 41943040,
+          "MiB_s": 8.0
+        }
+      },
+      "latency": {
+        "count": 65,
+        "p99_ns": 1078664541,
+        "max_ns": 1078664541
+      },
+      "phase_ns": [
+        1631026304,
+        2191768141
+      ],
+      "reference_Bps": 11695953,
+      "recovery": {
+        "confirmed_ns": null,
+        "censored": true,
+        "follow_up_ns": 4301371799
+      },
+      "crossings": []
+    }
+  },
+  "eth_t0": {
+    "origin": "ring_source",
+    "synthetic_interval_ns": [
+      1283,
+      1293
+    ],
+    "error_ns": 1,
+    "possible_including_certain": 3,
+    "certain": 2,
+    "unobserved": 20,
+    "attribution": null
+  },
+  "synthetic": {
+    "origin": "synthetic",
+    "fit_allowed": false,
+    "lengths": {
+      "4000000000": {
+        "complete": true,
+        "duration_ns": 317891437530,
+        "received_B": 4000000000,
+        "first_delivery_ns": 83333333,
+        "first_gap_ge_500ms": null,
+        "count_ge_500ms": 0,
+        "longest_gap_ns": 83333333,
+        "gap_start_ns": 0,
+        "gap_offset_B": 0,
+        "tail_censored_ns": null,
+        "minima": {
+          "1": {
+            "start_ns": 0,
+            "bytes": 12582912,
+            "MiB_s": 12.0
+          },
+          "5": {
+            "start_ns": 0,
+            "bytes": 62914560,
+            "MiB_s": 12.0
+          }
+        },
+        "latency": {
+          "count": 3815,
+          "p99_ns": 83333333,
+          "max_ns": 83333333
+        },
+        "phase_ns": null,
+        "reference_Bps": null,
+        "recovery": null,
+        "crossings": [
+          {
+            "edge_B": 2000000000,
+            "before_B": 1999634432,
+            "after_B": 2000683008,
+            "completion_ns": 158999999364,
+            "gap_ns": 83333333
+          },
+          {
+            "edge_B": 2147483648,
+            "before_B": 2147483648,
+            "after_B": 2148532224,
+            "completion_ns": 170749999317,
+            "gap_ns": 83333333
+          }
+        ]
+      },
+      "4294967296": {
+        "complete": true,
+        "duration_ns": 341333331968,
+        "received_B": 4294967296,
+        "first_delivery_ns": 83333333,
+        "first_gap_ge_500ms": null,
+        "count_ge_500ms": 0,
+        "longest_gap_ns": 83333333,
+        "gap_start_ns": 0,
+        "gap_offset_B": 0,
+        "tail_censored_ns": null,
+        "minima": {
+          "1": {
+            "start_ns": 0,
+            "bytes": 12582912,
+            "MiB_s": 12.0
+          },
+          "5": {
+            "start_ns": 0,
+            "bytes": 62914560,
+            "MiB_s": 12.0
+          }
+        },
+        "latency": {
+          "count": 4096,
+          "p99_ns": 83333333,
+          "max_ns": 83333333
+        },
+        "phase_ns": null,
+        "reference_Bps": null,
+        "recovery": null,
+        "crossings": [
+          {
+            "edge_B": 2000000000,
+            "before_B": 1999634432,
+            "after_B": 2000683008,
+            "completion_ns": 158999999364,
+            "gap_ns": 83333333
+          },
+          {
+            "edge_B": 2147483648,
+            "before_B": 2147483648,
+            "after_B": 2148532224,
+            "completion_ns": 170749999317,
+            "gap_ns": 83333333
+          }
+        ]
+      },
+      "8589934592": {
+        "complete": true,
+        "duration_ns": 682666663936,
+        "received_B": 8589934592,
+        "first_delivery_ns": 83333333,
+        "first_gap_ge_500ms": null,
+        "count_ge_500ms": 0,
+        "longest_gap_ns": 83333333,
+        "gap_start_ns": 0,
+        "gap_offset_B": 0,
+        "tail_censored_ns": null,
+        "minima": {
+          "1": {
+            "start_ns": 0,
+            "bytes": 12582912,
+            "MiB_s": 12.0
+          },
+          "5": {
+            "start_ns": 0,
+            "bytes": 62914560,
+            "MiB_s": 12.0
+          }
+        },
+        "latency": {
+          "count": 8192,
+          "p99_ns": 83333333,
+          "max_ns": 83333333
+        },
+        "phase_ns": null,
+        "reference_Bps": null,
+        "recovery": null,
+        "crossings": [
+          {
+            "edge_B": 2000000000,
+            "before_B": 1999634432,
+            "after_B": 2000683008,
+            "completion_ns": 158999999364,
+            "gap_ns": 83333333
+          },
+          {
+            "edge_B": 2147483648,
+            "before_B": 2147483648,
+            "after_B": 2148532224,
+            "completion_ns": 170749999317,
+            "gap_ns": 83333333
+          },
+          {
+            "edge_B": 4294967296,
+            "before_B": 4294967296,
+            "after_B": 4296015872,
+            "completion_ns": 341416665301,
+            "gap_ns": 83333333
+          }
+        ]
+      }
+    },
+    "pauses": [
+      {
+        "complete": true,
+        "duration_ns": 687666663935,
+        "received_B": 8589934592,
+        "first_delivery_ns": 83333333,
+        "first_gap_ge_500ms": {
+          "start_ns": 158945718765,
+          "offset_B": 2000000000,
+          "length_ns": 5083333333,
+          "censored": false
+        },
+        "count_ge_500ms": 1,
+        "longest_gap_ns": 5083333333,
+        "gap_start_ns": 158945718765,
+        "gap_offset_B": 2000000000,
+        "tail_censored_ns": null,
+        "minima": {
+          "1": {
+            "start_ns": 158945718765,
+            "bytes": 0,
+            "MiB_s": 0.0
+          },
+          "5": {
+            "start_ns": 158945718765,
+            "bytes": 0,
+            "MiB_s": 0.0
+          }
+        },
+        "latency": {
+          "count": 8193,
+          "p99_ns": 83333333,
+          "max_ns": 5083333333
+        },
+        "phase_ns": null,
+        "reference_Bps": null,
+        "recovery": null,
+        "crossings": [
+          {
+            "edge_B": 2000000000,
+            "before_B": 2000000000,
+            "after_B": 2001048576,
+            "completion_ns": 164029052098,
+            "gap_ns": 5083333333
+          },
+          {
+            "edge_B": 2147483648,
+            "before_B": 2146800640,
+            "after_B": 2147849216,
+            "completion_ns": 175695718718,
+            "gap_ns": 83333333
+          },
+          {
+            "edge_B": 4294967296,
+            "before_B": 4294284288,
+            "after_B": 4295332864,
+            "completion_ns": 346362384702,
+            "gap_ns": 83333333
+          }
+        ]
+      },
+      {
+        "complete": true,
+        "duration_ns": 687666663936,
+        "received_B": 8589934592,
+        "first_delivery_ns": 83333333,
+        "first_gap_ge_500ms": {
+          "start_ns": 170666665984,
+          "offset_B": 2147483648,
+          "length_ns": 5083333333,
+          "censored": false
+        },
+        "count_ge_500ms": 1,
+        "longest_gap_ns": 5083333333,
+        "gap_start_ns": 170666665984,
+        "gap_offset_B": 2147483648,
+        "tail_censored_ns": null,
+        "minima": {
+          "1": {
+            "start_ns": 170666665984,
+            "bytes": 0,
+            "MiB_s": 0.0
+          },
+          "5": {
+            "start_ns": 170666665984,
+            "bytes": 0,
+            "MiB_s": 0.0
+          }
+        },
+        "latency": {
+          "count": 8192,
+          "p99_ns": 83333333,
+          "max_ns": 5083333333
+        },
+        "phase_ns": null,
+        "reference_Bps": null,
+        "recovery": null,
+        "crossings": [
+          {
+            "edge_B": 2000000000,
+            "before_B": 1999634432,
+            "after_B": 2000683008,
+            "completion_ns": 158999999364,
+            "gap_ns": 83333333
+          },
+          {
+            "edge_B": 2147483648,
+            "before_B": 2147483648,
+            "after_B": 2148532224,
+            "completion_ns": 175749999317,
+            "gap_ns": 5083333333
+          },
+          {
+            "edge_B": 4294967296,
+            "before_B": 4294967296,
+            "after_B": 4296015872,
+            "completion_ns": 346416665301,
+            "gap_ns": 83333333
+          }
+        ]
+      },
+      {
+        "complete": true,
+        "duration_ns": 687666663936,
+        "received_B": 8589934592,
+        "first_delivery_ns": 83333333,
+        "first_gap_ge_500ms": {
+          "start_ns": 341333331968,
+          "offset_B": 4294967296,
+          "length_ns": 5083333333,
+          "censored": false
+        },
+        "count_ge_500ms": 1,
+        "longest_gap_ns": 5083333333,
+        "gap_start_ns": 341333331968,
+        "gap_offset_B": 4294967296,
+        "tail_censored_ns": null,
+        "minima": {
+          "1": {
+            "start_ns": 341333331968,
+            "bytes": 0,
+            "MiB_s": 0.0
+          },
+          "5": {
+            "start_ns": 341333331968,
+            "bytes": 0,
+            "MiB_s": 0.0
+          }
+        },
+        "latency": {
+          "count": 8192,
+          "p99_ns": 83333333,
+          "max_ns": 5083333333
+        },
+        "phase_ns": null,
+        "reference_Bps": null,
+        "recovery": null,
+        "crossings": [
+          {
+            "edge_B": 2000000000,
+            "before_B": 1999634432,
+            "after_B": 2000683008,
+            "completion_ns": 158999999364,
+            "gap_ns": 83333333
+          },
+          {
+            "edge_B": 2147483648,
+            "before_B": 2147483648,
+            "after_B": 2148532224,
+            "completion_ns": 170749999317,
+            "gap_ns": 83333333
+          },
+          {
+            "edge_B": 4294967296,
+            "before_B": 4294967296,
+            "after_B": 4296015872,
+            "completion_ns": 346416665301,
+            "gap_ns": 5083333333
+          }
+        ]
+      },
+      {
+        "complete": true,
+        "duration_ns": 687666663936,
+        "received_B": 8589934592,
+        "first_delivery_ns": 83333333,
+        "first_gap_ge_500ms": {
+          "start_ns": 255999998976,
+          "offset_B": 3221225472,
+          "length_ns": 5083333333,
+          "censored": false
+        },
+        "count_ge_500ms": 1,
+        "longest_gap_ns": 5083333333,
+        "gap_start_ns": 255999998976,
+        "gap_offset_B": 3221225472,
+        "tail_censored_ns": null,
+        "minima": {
+          "1": {
+            "start_ns": 255999998976,
+            "bytes": 0,
+            "MiB_s": 0.0
+          },
+          "5": {
+            "start_ns": 255999998976,
+            "bytes": 0,
+            "MiB_s": 0.0
+          }
+        },
+        "latency": {
+          "count": 8192,
+          "p99_ns": 83333333,
+          "max_ns": 5083333333
+        },
+        "phase_ns": null,
+        "reference_Bps": null,
+        "recovery": null,
+        "crossings": [
+          {
+            "edge_B": 2000000000,
+            "before_B": 1999634432,
+            "after_B": 2000683008,
+            "completion_ns": 158999999364,
+            "gap_ns": 83333333
+          },
+          {
+            "edge_B": 2147483648,
+            "before_B": 2147483648,
+            "after_B": 2148532224,
+            "completion_ns": 170749999317,
+            "gap_ns": 83333333
+          },
+          {
+            "edge_B": 4294967296,
+            "before_B": 4294967296,
+            "after_B": 4296015872,
+            "completion_ns": 346416665301,
+            "gap_ns": 83333333
+          }
+        ]
+      }
+    ],
+    "playback": {
+      "alone": {
+        "audio_gap_ns": 0,
+        "video_gap_ns": 0,
+        "delivery": {
+          "complete": true,
+          "duration_ns": 30000000000,
+          "received_B": 62914560,
+          "first_delivery_ns": 125000000,
+          "first_gap_ge_500ms": null,
+          "count_ge_500ms": 0,
+          "longest_gap_ns": 125000000,
+          "gap_start_ns": 0,
+          "gap_offset_B": 0,
+          "tail_censored_ns": null,
+          "minima": {
+            "1": {
+              "start_ns": 0,
+              "bytes": 2097152,
+              "MiB_s": 2.0
+            },
+            "5": {
+              "start_ns": 0,
+              "bytes": 10485760,
+              "MiB_s": 2.0
+            }
+          },
+          "latency": {
+            "count": 40,
+            "p99_ns": 125000000,
+            "max_ns": 125000000
+          },
+          "phase_ns": [
+            10000000000,
+            15000000000
+          ],
+          "reference_Bps": 2097152,
+          "recovery": {
+            "confirmed_ns": 2000000000,
+            "censored": false
+          },
+          "crossings": []
+        }
+      },
+      "delivery_gap": {
+        "audio_gap_ns": 0,
+        "video_gap_ns": 3000000000,
+        "delivery": {
+          "complete": true,
+          "duration_ns": 30000000000,
+          "received_B": 52428800,
+          "first_delivery_ns": 125000000,
+          "first_gap_ge_500ms": {
+            "start_ns": 10000000000,
+            "offset_B": 20971520,
+            "length_ns": 5125000000,
+            "censored": false
+          },
+          "count_ge_500ms": 1,
+          "longest_gap_ns": 5125000000,
+          "gap_start_ns": 10000000000,
+          "gap_offset_B": 20971520,
+          "tail_censored_ns": null,
+          "minima": {
+            "1": {
+              "start_ns": 10000000000,
+              "bytes": 0,
+              "MiB_s": 0.0
+            },
+            "5": {
+              "start_ns": 10000000000,
+              "bytes": 0,
+              "MiB_s": 0.0
+            }
+          },
+          "latency": {
+            "count": 1,
+            "p99_ns": 5125000000,
+            "max_ns": 5125000000
+          },
+          "phase_ns": [
+            10000000000,
+            15000000000
+          ],
+          "reference_Bps": 2097152,
+          "recovery": {
+            "confirmed_ns": 2000000000,
+            "censored": false
+          },
+          "crossings": []
+        }
+      },
+      "presentation_gap": {
+        "audio_gap_ns": 0,
+        "video_gap_ns": 3000000000,
+        "delivery": {
+          "complete": true,
+          "duration_ns": 30000000000,
+          "received_B": 62914560,
+          "first_delivery_ns": 125000000,
+          "first_gap_ge_500ms": null,
+          "count_ge_500ms": 0,
+          "longest_gap_ns": 125000000,
+          "gap_start_ns": 0,
+          "gap_offset_B": 0,
+          "tail_censored_ns": null,
+          "minima": {
+            "1": {
+              "start_ns": 0,
+              "bytes": 2097152,
+              "MiB_s": 2.0
+            },
+            "5": {
+              "start_ns": 0,
+              "bytes": 10485760,
+              "MiB_s": 2.0
+            }
+          },
+          "latency": {
+            "count": 40,
+            "p99_ns": 125000000,
+            "max_ns": 125000000
+          },
+          "phase_ns": [
+            10000000000,
+            15000000000
+          ],
+          "reference_Bps": 2097152,
+          "recovery": {
+            "confirmed_ns": 2000000000,
+            "censored": false
+          },
+          "crossings": []
+        }
+      }
+    }
+  }
+}

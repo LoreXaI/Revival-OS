@@ -16,6 +16,80 @@ Il [controllo offline F3](https://github.com/LoreXaI/Revival-OS/blob/cac3bb6fe04
 
 Per SMB usare un'area dedicata quando serve. Per HTTP, HTTPS e SFTP verificare prima la disponibilità di listener temporanei e percorsi separati. Su H3 il [gestore NFS](https://github.com/LoreXaI/Revival-OS/blob/cf205050549800bd6593fad9b82eab1fc34fc8c7/buildroot/full-system/revival-nfs-read-only#L139-L175) richiede un solo export del volume dati. Un secondo export anche in sola lettura e ristretto al client renderebbe incoerente lo stato del servizio. Verificare in guest il percorso NFS separato. Escludere i tempi del guest dal confronto fisico e lasciare intatti gli export ordinari.
 
+## Trasferimenti lunghi e riproduzione concorrente
+
+**La copia cifrata supera 2 e 4 GiB nella configurazione ARM926 provata. Le due segnalazioni restano aperte sul NAS.** Una copia Windows indicata come 4 GB procedeva a scatti da circa metà file. Durante il salvataggio di aMule il video del film si è interrotto mentre l'audio proseguiva. **La verifica reale prevista usa esclusivamente Linux.** Windows identifica soltanto la segnalazione iniziale. Mancano dimensione esatta, primo offset, protocollo del lettore e una traccia comune ai due estremi.
+
+Il [registro F3](eth06-coverage.md#f3-protocolli-storage-e-servizio) conserva le due domande in ETH-06. Si applica il [Metodo Revival 1.1](https://github.com/LoreXaI/Revival-OS/blob/main/wiki/docs/testing/metodo-laboratorio.md) a livello L2. Prima si cerca di distinguere i percorsi effettivi. Per ora restano invariati firmware, protezioni, previsioni e banco. La contesa fra memoria, lettura e scrittura è materia di SIM-07. Eventuali priorità dinamiche restano a SCHED-01, con valutazione dell'apprendimento ancora successiva.
+
+### F3.4 · Il primo scatto dipende dal numero di byte?
+
+I [60 GET storici](evidence/eth06/socket-five-v1/observations.json) coprono 2.940 MiB in dodici sessioni. Il replay del protocollo supplementare verifica l'identità delle sessioni e i 60 digest registrati. Ogni GET riparte da zero e termina a 49 MiB. I soli estremi temporali non consentono di ricostruire gli intervalli senza progresso interni a ogni GET.
+
+Per **4 GB decimali**, metà file cade a 2.000.000.000 B. Per **4 GiB**, metà file coincide con 2³¹ B e il secondo confine coincide con EOF. Per verificare anche la consegna successiva a 2³² B serve un file più lungo.
+
+Nel guest VersatilePB ARM926, Linux 6.12.119, 256 MiB e 8139cp, la base USB P4 derivata è quella di [questa qualifica](#p4-derivata-e-condizioni-del-confronto). La copia di lavoro usa una fixture per il consenso RAID e due dischi SCSI virtuali sparsi da 6 GiB su tmpfs, RAID1 con metadata 1.0 ed ext4. Servizi avviati da console, rete utente QEMU isolata e inoltro su loopback. Il client Linux richiede SMB cifrato. Per le letture mirate e la serie concorrente si è verificata la copia della partizione root dopo la chiusura del guest. Per il GET lungo la verifica è avvenuta dopo il trasferimento, a guest ancora acceso.
+
+1. Per ciascun confine si prepara un file sparso fino a 64 KiB oltre il punto. Con una destinazione locale già lunga fino a 64 KiB prima del punto, `reget` restituisce i 128 KiB attesi in tutti e tre i casi.
+2. **Un solo GET da byte zero**, lunghezza 4.296.015.872 B (4 GiB + 1 MiB), opzione client `-b 1048576`. Tre zone da 128 KiB, centrate sui confini in ordine crescente, contengono rispettivamente il byte ASCII 1, 2 o 3. Dal byte esatto del confine si sostituiscono sei byte con `EDGE-0`, `EDGE-1` o `EDGE-2`. Il resto è a zero. Il consumatore calcola SHA-256 durante la lettura. Il [replay](evidence/eth06/sustained-v1/results.json) ricostruisce il digest atteso senza creare il file.
+3. Il simulatore controlla anche 4 GB, 4 GiB e 8 GiB, inserendo una pausa nota di 5 s sul caso da 8 GiB a ciascun confine e a 3 GiB come controllo. Il rilevatore deve ritrovare l'offset imposto anche fuori dai confini.
+
+**Il digest del GET lungo coincide.** In 367,34 s il lettore Linux ha osservato 65.552 consegne. Minimi mobili di 8,0 e 9,6 MiB/s su 1 e 5 s. L'attesa iniziale di 955 ms è il massimo complessivo. Dopo l'avvio il primo intervallo di almeno mezzo secondo cade a 8 MiB, il massimo di 876 ms a 200 MiB.
+
+| Byte già consegnati al confine | Intervallo fino alla consegna che lo supera |
+|---|---:|
+| 2.000.000.000 B, interno a una consegna | 0,038 ms |
+| 2 GiB | 734,365 ms |
+| 4 GiB, resta 1 MiB | 88,779 ms |
+
+Nell'analisi esplorativa **511 intervalli su 511** di almeno 500 ms dopo l'avvio cadono su multipli di 8 MiB. Fra questi intervalli la mediana è 708,90 ms prima di 2 GiB (255 casi) e 707,85 ms da 2 GiB a prima di 4 GiB (256 casi). A 2 GiB la pausa appartiene alla cadenza già presente. L'uscita a raffiche del client non localizza il ritardo sul server. L'opzione di buffer del client da sola non attesta la taglia delle READ sul filo.
+
+Il risultato riduce la plausibilità di un limite universale a 32 bit in questo percorso. Restano da verificare la destinazione Linux locale, il disco reale e il percorso di accelerazione hardware. Un file sparso con digest verso una pipe non riproduce il carico di una copia persistente.
+
+### F3.7, F3.8b e F3.9 · Il video si ferma prima o dopo la consegna?
+
+La prova preliminare da 6 MiB ha restituito il segnale di fine del lavoro concorrente dopo l'ultima consegna. L'abbiamo esclusa dal confronto. Nella prima serie da 64 MiB successiva al GET lungo, il lettore della console ha mancato il delimitatore della conferma di rinomina. La conferma è nel buffer, ma manca il suo istante. Quella serie breve è esclusa per intero. Corretto il riconoscimento del delimitatore, si è ripetuta soltanto la serie breve in un nuovo guest. Nel confronto ammesso il client consuma 64 MiB a domanda libera. Dopo 12 MiB il guest opera su un file temporaneo distinto da 32 MiB sullo stesso volume. I dati sintetici sono a zero. Si confrontano la lettura sola, due rinomine di andata e ritorno, una lettura con SHA-256 e una copia con rinomina e `sync` globale. L'intervallo osservato comprende invio del comando sulla console e ricezione della conferma. La conferma iniziale precede quella finale, entrambe prima dell'ultima consegna.
+
+| Condizione | Pausa massima, ms | Minimo 1 s e 5 s, MiB/s | Letture nella fase | p99 e massimo nella fase, ms | Osservazione dopo la fase |
+|---|---:|---:|---:|---:|---:|
+| Sola lettura | 917 | 8,0 e 9,6 | — | — | — |
+| Rinomine | 829 | 8,0 e 9,6 | 65 | 734,35 e 734,35 | 4,20 s |
+| Lettura e hash | 1.349 | 0 e 6,4 | 321 | 0,074 e 1.349,32 | 2,70 s |
+| Copia, rinomina e drenaggio | 1.079 | 0 e 8,0 | 65 | 1.078,66 e 1.078,66 | 4,30 s |
+
+**Con hash e copia c'è almeno un secondo intero senza una nuova consegna.** Nell'hash il p99 rimane sotto 0,1 ms perché poche letture concentrano l'attesa. Con 65 letture, il rango p99 coincide per definizione con il massimo. Il criterio di recupero non ha trovato conferma prima della fine in nessuno dei tre casi. L'alternanza fra finestre da 8 e 16 MiB può impedire due superamenti consecutivi anche a ritmo medio ripristinato. Conservare questo limite e l'esito censurato.
+
+Queste operazioni isolano componenti possibili della finalizzazione. Il gruppo copia include il drenaggio globale. SHA-256 produce carico di lettura e calcolo, mentre la verifica aMule effettiva può coinvolgere MD4 e AICH. Il guest non esegue aMule, Windows o un lettore multimediale. Ordine fisso, cache non pareggiate, una sola osservazione per caso. I tempi comprendono emulazione, buffering del client e costo dell'osservatore. Nessuna classifica prestazionale.
+
+Il **controllo sintetico** consegna 256 KiB ogni 125 ms per 30 s. Ogni consegna alimenta entrambe le tracce per un intervallo. Con riserve iniziali di 6 s audio e 2 s video, sospendendo la consegna da 10 a 15 s si perdono 3 s di video e zero di audio. In un secondo scenario i dati continuano ad arrivare e si scartano solo i fotogrammi da 12 a 15 s. Stesso sintomo, minimo mobile su 5 s rispettivamente **0 e 2 MiB/s**. Basta cambiare le riserve per cambiare l'esito. Questi parametri illustrano come distinguere le ipotesi e non stimano il buffer dell'utente.
+
+### Misure comuni per i due casi
+
+- **Progresso** · Tempo monotono e byte utili cumulativi visibili al consumatore, escludendo ritrasmissioni e doppie contabilizzazioni. Conservare ritardo iniziale, pausa massima con istante e numero di byte già consegnati, prima pausa di almeno 500 ms e numero di tali pause. La soglia descrittiva serve per localizzare il primo episodio. Conservare anche i valori inferiori. Se si interrompe, indicare il tratto finale come censurato.
+- **Banda minima** · Minimo di `[B(t+w) − B(t)] / w` per finestre mobili complete da 1 e 5 s. La funzione a gradini conta i completamenti in `(t, t+w]`. Basta valutare l'origine e gli istanti di consegna. Nessuna interpolazione. Se manca una finestra intera il minimo è assente.
+- **Latenza** · Misurare separatamente richiesta e completamento allo stesso livello. Conservare numerosità, massimo e p99 al rango intero superiore di 0,99 × n per le richieste che intersecano la fase, anche se iniziate prima. Qui si misura la lettura seriale della pipe di `smbclient`, fino a 64 KiB per chiamata. Il tempo fra due consegne comprende anche il lavoro esterno alla chiamata. La durata della READ SMB sul server rimane da acquisire.
+- **Recupero** · Dal termine osservato della perturbazione fino alla fine di due secondi consecutivi, ciascuno ad almeno il 90% della velocità media della lettura sola. Finestre di 1 s ancorate al termine. Conferma minima 2 s anche senza calo. Se la serie finisce prima della conferma si riporta la durata osservabile, senza attribuire uno zero. Senza perturbazione identificata il recupero resta inapplicabile.
+
+### Come discriminare le cause alla ripresa di ETH-06
+
+| Ordine | Riscontro da conservare durante la stessa pausa |
+|---|---|
+| 1 · Offset | Dimensione esatta e hash di un singolo file sintetico allocato da 4–8 GiB. Variare dimensione e ritmo. Confrontare lo stesso offset con lo stesso tempo trascorso. Verificare anche la destinazione oltre 4 GiB. |
+| 2 · Memoria | Delta di memoria disponibile, cache, reclaim, fault, allocazioni fallite, pagine sporche e writeback. Separare NAS e destinazione. |
+| 3 · TX | In F2.3 usare ETH-T0 per riempimento del ring, stop e risvegli coda, descrittori inviati e recuperati, IRQ, poll NAPI e riarmo. Registrare copertura temporale, costo e perdite della sonda. |
+| 4 · TCP | In F1 confrontare ACK, ritrasmissioni, RTO, DSACK e finestra ricevente per il flusso. Distinguere gli aumenti globali e la pressione lato ricevente. |
+| 5 · Samba | Richiesta READ, completamento, offset, stato del worker, cifrario e provider CESA effettivo, attese e ripieghi. |
+| 6 · Storage | Latenza e profondità delle code MD e di ciascun membro, I/O, manutenzione, scritture e drenaggio. Confrontare sorgente calda e lettura da disco nei limiti del banco. |
+| 7 · Client | Su Linux fissare versione del client, librerie, cifrario e opzioni. Confrontare lo stesso flusso verso digest in memoria e verso un file su filesystem locale compatibile con file grandi. Registrare consegna, tempo bloccato in scrittura, cache sporca, writeback, spazio, latenza del disco e completamento del flush finale separato. Distinguere il percorso CIFS del kernel se è quello usato dal lettore. |
+
+Per il film riprodurre lo stesso contenuto sintetico prima da locale e poi sul protocollo osservato, mantenendo codec, bitrate e lettore. Verificare disponibilità e versione dei servizi. Con peer locale controllato marcare inizio e fine di verifica integrità, lettura temporaneo, eventuale copia o rinomina, metadata e writeback. Distinguere i filesystem di partenza e arrivo. Confrontare lettura sola e finalizzazione concorrente. Registrare sul client consegna, occupazione dei buffer audio e video, PTS presentati, frame scartati ed errori del decoder. Se i byte continuano ad arrivare, verificare che alimentino davvero la traccia video.
+
+**Correlazione F2/F5.** Abbinare soltanto la stessa sessione e lo stesso flusso. Stimare scarto e deriva fra clock con intervalli ai bordi e distinguere sovrapposizione certa, possibile e dati mancanti. Il [controllo ETH-T0](evidence/eth06/sustained-v1/t0.json) riusa la banca sintetica `peer` del [replay host](https://github.com/LoreXaI/Revival-OS/tree/a4e9aecb5fde60cedc3d7f7cedaffa62f5fcd3c9/tools/kirkwood-sim/qk01/eth06/t0). Con passo 3 contiene 10 poll su 30. Per un intervallo fittizio [1283,1293) ns e incertezza ±1 ns, due poll si sovrappongono certamente e un terzo solo potenzialmente. Mancano i tempi degli altri 20. Il test non associa eventi sintetici ai tempi del guest. La 8139cp lascia aperta la verifica Marvell.
+
+Conservare anomalie, interruzioni e indisponibilità dei sensori. Per una prova reale servono area isolata, spazio e guardie adatte alla durata, rientro e integrità verificati. Le finestre brevi precedenti non autorizzano un GET lungo. Se uno dei servizi manca, resta aperto il caso reale.
+
+[Ambiente e digest del guest](evidence/eth06/sustained-v1/guest.json) · [Consegne complete in TSV](evidence/eth06/sustained-v1/reads.tsv) · [Risultati e controlli](evidence/eth06/sustained-v1/results.json) · [Fonti e replica](evidence/eth06/sustained-v1/manifest.json) · [Impronte](evidence/eth06/sustained-v1/SHA256SUMS.txt)
+
 ## La dashboard spiega la pausa fra quarta e quinta consegna?
 
 Otto GET Samba isolati hanno trasferito ciascuno 49 MiB verificati da RAM, con sei READ da 8 MiB e una da 1 MiB. Il guardiano è rimasto sempre attivo. Solo le richieste periodiche della dashboard di benchmark cambiano fra OFF e ON. Tutte le finestre hanno zero ritrasmissioni. Con le sonde disattivate il provider di ciascuna risposta rimane ignoto.

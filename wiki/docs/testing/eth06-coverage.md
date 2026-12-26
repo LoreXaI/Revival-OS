@@ -146,6 +146,11 @@ Confrontare ON con ciascun OFF e misurare la deriva fra OFF sulle metriche ester
 
 ## F3 · Protocolli, storage e servizio
 
+**Due segnalazioni di uso prolungato** entrano come [sottocasi F3 e controlli offline](eth06.md#trasferimenti-lunghi-e-riproduzione-concorrente). Restano i 38 obiettivi con i rispettivi verdetti. Per ogni sessione misurare anche pausa massima, minimi mobili a 1 e 5 s, latenza p99 e massima durante la concorrenza e tempo di recupero. Indicare le grandezze mancanti.
+
+- **F3.4** · Una copia SMB cifrata da 4–8 GiB. Distinguere il primo offset senza progresso dal tempo trascorso. Sul banco reale usare Linux con digest in memoria e file locale. Windows rimane solo il contesto della segnalazione.
+- **F3.7, F3.8b e F3.9** · Riproduzione durante la finalizzazione aMule. Identificare prima il protocollo effettivo del lettore. Confrontare consegna, buffer e presentazione per traccia con e senza concorrenza e con riproduzione locale. Restano aperte disponibilità dei servizi e riproduzione sul dispositivo reale.
+
 La [telemetria autenticata](https://github.com/LoreXaI/Revival-OS/blob/f4f1d65c42e7f3d81e6fda787e8acd41bd773411/wiki/docs/testing/sys-01.md#telemetria-cgi-in-arm926) supera 52 richieste HTTPS in ARM926, inclusi guasti e ritorno alla coppia originale. In F3 confrontare CGI originale e C sullo stesso Samba e con HTTPS invariato. Misurare CPU globale e del worker, task NAS, memoria, latenza ed errori dashboard, throughput, pause SMB e ritrasmissioni. Distinguere il browser con periodo nominale di 15 s dallo stress a 1 Hz con connessioni fredde. La promozione richiede la prova di convivenza sul dispositivo.
 
 
@@ -188,6 +193,8 @@ Per ciascuna variante controllare integrità, più client, fork, annullamento, r
 | F4.3 | A2, B1, B2 | Capacità e qualità del servizio aperte. | Offerta uguale per porta, stesso totale e domanda libera. Scambiare ruoli SMB o DLNA e NFS o HTTP, misurare sovrapposizione, starvation e recupero. |
 
 ## F5 · Simulatore e previsione
+
+Per i [transitori F3](eth06.md#trasferimenti-lunghi-e-riproduzione-concorrente) allineare i dati TCP di F1 e gli intervalli ETH-T0 di F2.3 solo con incertezza nota. Conservare i casi sintetici separati dai dati per la previsione. Nessun aggiornamento dei coefficienti da queste osservazioni.
 
 | ID | Responsabili | Stato e prova | Prossimo riscontro |
 |---|---|---|---|
