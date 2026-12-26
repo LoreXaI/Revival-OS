@@ -12,6 +12,21 @@ Le [sei coppie APP-v2](eth06.md#sei-coppie-app-v2-e-risoluzione-della-cpu-del-wo
 
 I [GET cumulativi in ARM926](eth06.md#get-cumulativi-smb-in-arm926) verificano la continuità del worker e del trasporto per stock e direct. Le otto sessioni e i 72 digest completano la prova funzionale in guest. F0.2 e il verdetto APP-v2 restano invariati.
 
+## Riesame dei 35 obiettivi prima di F6
+
+Il [bilancio per identificativo](evidence/eth06/pre-f6-v1/review.json) conserva l'ordine e gli obiettivi della revisione 14. Descrive la copertura al turno 82. Gli esiti delle singole prove restano distinti dal giudizio di promozione. I [dati di continuità](eth06.md#continuita-dei-trasferimenti-prima-di-f6) comprendono misure sul client Linux e prove funzionali nel guest.
+
+| Fase | Risultato disponibile | Limite per la decisione |
+|---|---|---|
+| F0 | Controlli di protezione e spazio P4. Sei coppie APP-v2 storiche | La deriva globale esclude il verdetto prestazionale APP-v2 |
+| F1 | GE0 singolo e multistream. SMB e NFS insieme in QEMU | Il ritmo imposto al client non pareggia la domanda effettiva |
+| F2 | Replay dei decoder ETH-T0 e F2.5. Controprova TSO negativa | Servono clock e costo delle sonde su Marvell. Nessun nuovo avvio diagnostico |
+| F3 | Coppia SMB breve su H3, continuità oltre 4 GiB e DLNA con completamento aMule in ARM926 | Restano distinti PUT, provider, lettore reale, peer e manutenzione |
+| F4 | Doppia porta ARM926 con traffico simultaneo e rientro | Mancano isolamento GE1 e controllo indipendente su H3 |
+| F5 | Replay TX e RX, confronto degli ordinamenti K5 | RX senza coppie informative. Nessun adattamento del modello |
+
+Gli esiti «guest» riguardano il software emulato. «Retained» conserva la prova storica entro il suo profilo. La voce «partial» indica copertura parziale. Le voci «blocked» e «deferred» specificano la condizione ancora necessaria. F6.1–F6.3 restano alla discussione con il responsabile.
+
 ## Domande da chiudere
 
 | Obiettivo originale | Verdetto attuale | Per decidere |

@@ -4,6 +4,42 @@
 
 [Copertura F0–F6](eth06-coverage.md) · [Collaudi](index.md) · [Decisioni MEM-03](mem03-close.md) · [Simulazione QK-01](qk01.md) · [Sorgenti e test](https://github.com/LoreXaI/Revival-OS/tree/9b50c0a15ddc0e67a9d353ff522a156cbd3ea410/tools/kirkwood-sim/qk01/eth06)
 
+## Continuità dei trasferimenti prima di F6
+
+**Il client Linux ha superato i confini di 2 e 4 GiB in ARM926.** Una serie di pause si ripete già nella prima metà. La firma è osservabile al consumatore e lascia aperta la causa delle interruzioni sul NAS. Il [registro per obiettivo](eth06-coverage.md#riesame-dei-35-obiettivi-prima-di-f6) separa l'esperimento funzionale dai limiti sul silicio.
+
+### SMB cifrato con un file unico
+
+Un GET da 4 GiB + 1 MiB per caso, con il client Linux, attraversa tre confini. Per ogni confine si misura l'intervallo fra l'ultima consegna che termina entro il confine e la prima che lo supera. Nel precedente sparso si osservava la lettura dalla pipe. Nei due casi allocati si attende anche la scrittura locale. Le durate escludono la sincronizzazione finale e la verifica indipendente.
+
+| Origine nel guest | Durata (s) | A 2 GB (ms) | A 2 GiB (ms) | A 4 GiB (ms) | Minimo 1 s e 5 s (MiB/s) |
+|---|---:|---:|---:|---:|---:|
+| Sparso storico | 367,341 | 0,038 | 734,365 | 88,779 | 8 e 9,6 |
+| Allocato su RAID1 | 367,677 | 0,064 | 691,480 | 86,810 | 8 e 9,6 |
+| Allocato con custode | 365,969 | 0,058 | 728,501 | 88,360 | 0 e 9,6 |
+
+I [tempi di consegna](evidence/eth06/pre-f6-v1/long.json) mostrano in ciascun caso 512 intervalli di almeno 500 ms. Iniziano a 0, 8, 16 MiB e così via fino a 4.088 MiB. La griglia è stata individuata a posteriori. Nell'ultima prova l'attesa iniziale di 1.034 ms spiega il minimo nullo su un secondo. Per i blocchi completi successivi le mediane delle due metà sono 704,5 e 703,1 ms. Il confine di 2 GiB coincide con un punto della griglia. Questi dati non localizzano l'attesa nel client, nel server o nella rete.
+
+La base P4 derivata `a9cf1df4` è stata adattata al guest ARM926 con dischi sintetici e controllo di ammissione RAID sostituito. Il client ha usato un buffer richiesto da 1 MiB. Il custode ha creato l'unico file nella directory privata e pubblicato una vista in sola lettura. Una seconda vista nel guest lo ha reso disponibile al servizio di prova. Il ricevitore ha verificato 4.296.015.872 byte con il digest previsto, senza buchi nella destinazione Linux. I 4.099 eventi applicativi hanno prodotto 4.100 messaggi incluso il termine. Dopo lo smontaggio il custode ha rimosso il file. Una prova separata da 8 MiB ha mantenuto intatto il sostituto dopo il cambio del nome della directory.
+
+Sul TS-419P+ le due letture di risveglio sono riuscite. La prima verifica dello spazio non ha prodotto una misura utilizzabile. Un controllo successivo ha rilevato 1.374.697.709.568 byte disponibili e una radice 0777 senza sticky bit. Un altro scrittore può spostare il nome anche di un file di root. Per questo la rimozione interna opera sul descrittore della directory e la rimozione esterna richiede una verifica separata. Il controllo dello spazio da solo non autorizza il carico.
+
+### Concorrenza fra servizi nel guest
+
+Nel [confronto NFSv3 e SMB](evidence/eth06/pre-f6-v1/mixed.json) si trasferiscono 32 MiB per flusso. Il client verifica i contenuti dopo PUT e GET SMB cifrati e dopo scrittura, sincronizzazione e lettura NFS. Con domanda libera il GET passa da 2,854 a 3,722 s insieme a NFS. La lettura NFS passa da 0,777 a 1,337 s. Con pause richieste di 125 ms per MiB le durate sono 6,027 e 6,423 s per SMB, 4,769 e 5,166 s per NFS. L'intervallo SMB include l'avvio del client. La sovrapposizione sul PC non dimostra simultaneità di ogni richiesta. Una prova per condizione, porte inoltrate solo nel laboratorio, export adattato a QEMU.
+
+Nel [caso DLNA](evidence/eth06/pre-f6-v1/dlna.json) MiniDLNA 1.3.3 serve un filmato sintetico H.264 con audio AAC silenzioso di 45 s. Il vero codice di completamento aMule pubblica 32 MiB. La vista comune conserva l'inode. Due mount distinti sullo stesso volume impongono la copia. Nella serie con 39 richieste HTTP 206 da 256 KiB a ritmo nominale di 1 MiB/s, il completamento dura rispettivamente 29,9 e 905,5 ms inclusa l'attivazione. Tre richieste cadono interamente nella copia, con massimo di 36,05 ms. Nessuna cade interamente nella rinomina. La massima pausa fra consegne resta sotto 270 ms, compresa la cadenza imposta. Nella serie senza pause imposte la copia termina dopo il filmato.
+
+Il controllo di integrità e la decodifica finale di entrambi i flussi sul PC sono riusciti. Il decoder non era in riproduzione durante il trasferimento. La prova copre il componente di completamento isolato. Restano aperti i tempi del lettore reale, il demone con peer, la verifica del download e la contesa su dischi meccanici.
+
+### Due porte e confronto delle previsioni
+
+In [due avvii ARM926](evidence/eth06/pre-f6-v1/ports.json) ciascuna matrice contiene 6 casi a porta singola e 24 a due porte. Le quattro direzioni, i due ordini di partenza e i tre limiti di offerta producono 54 flussi per avvio con verifica dei byte, EOF e rientro. In tutti i casi doppi gli intervalli di ricezione si sovrappongono. La prova usa due hub privati e quattro 8139cp in namespace separati. H3 non offre questa barriera per GE1. Il precedente collegamento fisico conferma la portante. Restano da qualificare isolamento e rientro indipendente.
+
+Il [confronto dei ranghi](evidence/eth06/pre-f6-v1/contrast.json) appaia 35 configurazioni K5 con gli stessi parametri. Altre 57 righe hanno un solo motore. In 31 coppie resta la parità e in tre prevale C2. A fase 320 µs, profilo alto, mascheramento 50%, la differenza mediana di CPU C2 meno C1 passa da +96.960 ns nel modello atomico a −82.800 ns nel modello temporizzato. È una sensibilità alla modellazione del tempo. Nelle sei osservazioni TX storiche la geometria a raffiche ha errore assoluto percentuale per MiB inferiore alla continua, sullo stesso avvio dello sviluppo. La previsione per MiB era pari fra le offerte. In RX restano zero coppie informative. Nessun coefficiente è cambiato.
+
+[Stato dei 35 obiettivi](evidence/eth06/pre-f6-v1/review.json) · [Origini dei dati](evidence/eth06/pre-f6-v1/origins.json) · [Manifesto e riproduzione](evidence/eth06/pre-f6-v1/manifest.json) · [Impronte](evidence/eth06/pre-f6-v1/SHA256SUMS.txt)
+
 ## Ripresa dopo la qualifica Account
 
 Il riferimento della ripresa è la candidata `cf20505`. Per quella serie l'immagine proveniva da `dc10323`. La successiva [correzione storage](#passaggio-a-sys-01) ha cambiato l'immagine di riferimento. La verifica passiva ha ritrovato l'avvio già attestato nella qualifica, H3, Samba S1 e GE0 a 1 Gbit/s con MTU 1500 e coalescenza RX/TX 250/0 µs. GE1 era scollegata. È cambiato il selettore SMB. Il binario smbd è invariato. Le serie precedenti conservano la propria identità di origine.

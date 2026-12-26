@@ -1,0 +1,52 @@
+{
+  "attachments": {
+    "contrast.json": "1463571161aefeeb9e8ba950b98be0823fbc8931e0e725ef94d80d5a426746ec",
+    "dlna.json": "a99c69c6a7636b6bcc5ca94b0a02c5f1d883ed6fd30e3ab72eae0bad317fd8d9",
+    "long.json": "a869ce40bdaaf5e466cd79a309e2ddb5e53da1b926e53b4593ff7129ddea21df",
+    "mixed.json": "a764ae87dd75f8fdf28e1ae1901cfddb9ea61154d6a99762dc8619eaec226c5d",
+    "origins.json": "9e91c0ff73c03cf188417305e10712b77433e25df2d9de2b2ba2e53fc84c2f7a",
+    "ports.json": "535d2eeac94109d227a80f74a55a90939a1ce2f5cd386b47a9750f94d5fecf9a",
+    "review.json": "f4e7f1b7d9b798959bfd536acd9e4998a9e127adf3b8b7f0371c651847960e9d"
+  },
+  "campaign": "ETH-06 82, F0–F5 review",
+  "candidate_source": "28b861a5c37d776367237b0d59cc414a5a351d85",
+  "code": "e5352dd72b60ea7b069afc3af4dfcf008b7e1c72 + source SHA-256",
+  "excluded": "Initial media catalog not populated, port reuse failure, initial guest harness path and variable errors. Fixed before retained runs.",
+  "fit_allowed": false,
+  "limits": "Single cases. Guest adapters and synthetic RAID. No Marvell or player inference. Guest clocks unrelated to H3. Exploratory, not independent validation.",
+  "main": "d1322840750f98ba5873c798cdfee51b44c38632",
+  "origin": "QEMU ARM926 + Linux client monotonic ns and cumulative bytes. Physical H3 GE0 P4 preflight only. Prior TX and RX scores and K5 contrasts reused.",
+  "promotion": false,
+  "reproduce": [
+    "qk01: python3 -B -m unittest test_eth06_continuity",
+    "qk01: python3 -B -m eth06.sustained.review82 ../../../wiki/docs/testing/evidence/eth06/pre-f6-v1",
+    "See eth06/nic/README.md and eth06/sustained/LONG.md. Exact guests, original rows and private launchers require the lab archive."
+  ],
+  "sources": {
+    "client_linux": "05b8a3f871e5748a2a3dcba73cc3ec1e33255a3187922058f15aa4d20737821c",
+    "completion_header": "5e0210b027e78bffe799ea50dea81f96c77b0375716ed3731b16d7bd3bbd75f2",
+    "eth06/nic/dual.c": "837517f7d9632515b03fb62e47c2ad71b3dc3c68bd9896f6cf00f83d206ab096",
+    "eth06/nic/dual.py": "75359f2c6bad3c7b99b26276836bbe30a7b57f5d351c15973d64fb4eb9a25617",
+    "eth06/sustained/continuity.py": "94856fca6f06d075ce948acd71ce1d361d20e693db59c910d2930559aae14291",
+    "eth06/sustained/long_sink.py": "0289f87bd8720f2ce944a6808f6b25d34996d3ab4a0a85fe1c09ae8deba3e370",
+    "eth06/sustained/long_source.c": "3def6231f547d49c9403794bdc0e329d7ad5e378c0ac62cc6f892d984c036a27",
+    "eth06/sustained/review82.py": "a0f35f6fc519bbad13887f57a9f86eff5ecaec908dd54043944ffb63c1a981c8",
+    "export.py": "2a8d0aaff058988bb483f76f9149060658c5ba72371de85acbcdb4282d6149f7",
+    "held.c": "44483cc4eb83727028b2accb1e525957b98f6bb7d8301aebd1de3fd307da92e3",
+    "held.py": "c8512ca3efc600567456f504abf19c33462df19d449e0cd11de2ba72f94b371d",
+    "linux82.py": "10e0f33dd0b77348003e5677a31798536138ea28760067468993854857dcb9b4",
+    "long.py": "86b5dbe2b1ebfb5da10d0fc0843de6ab1f6dd3a71199158b99e64129dbf480ee",
+    "media/guest.py": "894bc626f34af717a07e54525c918fa6156467907ffbe55500e964094e7c52cc",
+    "media/helper.cpp": "16c8cc39361bf9fe6d0b9903816f7ccff77da13908e890569a565dbbd1bbb56d",
+    "media/paced.py": "e69de568475569b42383ad8fcb3739e7e1a9cefe888080a652b81768eb80c63f",
+    "media_binary": "3d1399900f254330d67450db770595826e2b999b8f1b3e4d7037bc687df82626",
+    "mixed.py": "181b0f872f20c913acebe7a9a89cfd13a3438c5aa9f7f813f8e2fa1d507b504e",
+    "parent_receipts": {
+      "a": "9a1677746905172b771a5db57220492a9eeb1e6e940f55f491b352ad282380b3",
+      "b": "0fd7a7c8e780797ea93f81f2f2d31218e318ee4ae64ce250e3430bb6d0d08f16",
+      "c": "d8c04e301af96bf5212bbb7df346b1818280e9c8494f90dcade7642ad2c2f471"
+    }
+  },
+  "topic": "eth06",
+  "version": "pre-f6-v1"
+}

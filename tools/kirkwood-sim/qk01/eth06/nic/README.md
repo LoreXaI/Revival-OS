@@ -47,3 +47,21 @@ amministrativo e assenza di IPv4. L’altra scheda viene disattivata ed
 esplicitamente restituita. Sul ferro servono comunque la compatibilità
 del driver, la politica di avvio, un mezzo di recupero indipendente e il
 controllo dei servizi reali.
+
+## F4.2 e F4.3 nel guest
+
+Con gli stessi argomenti di guest.py eseguire `python3 -B eth06/nic/dual.py`
+su una nuova destinazione. Lanciare solo dal PC con un kernel guest dotato di
+NET_NS. Il programma di init allestisce quattro domini e due hub interni
+senza collegamento alla LAN. Riusa le primitive di return.c. Ogni direzione
+è vista dal lato pari della coppia di schede. Il primo mittente consegna un
+blocco da 16 KiB al socket prima di sbloccare il secondo. L'ordine di arrivo
+resta libero. Le prove misurano il primo e ultimo blocco ricevuto e il
+massimo intervallo fra completamenti. Il controllo finale comprende EOF,
+ritorno delle porte e disponibilità del servizio sintetico di gestione.
+
+In dual.json il valore null del limite per flusso indica domanda libera.
+Ogni flusso trasporta 512 KiB. Confrontare una linea a 4 MiB/s con due
+linee a 2 MiB/s per la stessa offerta nominale totale. Usare il confronto
+a pari limite per linea per studiare la concorrenza. Il tempo virtuale di
+icount e i costi della 8139cp non stimano la capacità del Kirkwood.
