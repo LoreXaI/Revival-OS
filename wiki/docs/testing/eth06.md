@@ -18,7 +18,7 @@ Per SMB usare un'area dedicata quando serve. Per HTTP, HTTPS e SFTP verificare p
 
 ## Una o due READ in volo cambiano il ritmo delle consegne?
 
-**Sì nel guest ARM926.** A parità di client, file e dimensione delle READ, la consegna alterna attese lunghe e brevi soltanto con due richieste in volo nei dieci GET osservati. L'effetto sul NAS rimane da verificare. La domanda riguarda la regolarità sul client Linux. Resta separata dal confronto prestazionale F0.2 e dalla qualifica di un file lungo.
+**Sì nel guest ARM926 e nella [coppia su P4](#consegne-smb-su-p4-e-ge0).** A parità di client, file e dimensione delle READ, la consegna alterna attese lunghe e brevi soltanto con due richieste in volo nei dieci GET osservati. La domanda riguarda la regolarità sul client Linux. Resta separata dal confronto prestazionale F0.2 e dalla qualifica di un file lungo.
 
 ### Dal segnale storico al controllo su P4
 
@@ -48,17 +48,50 @@ Il [piano fissato prima dei GET](evidence/eth06/delivery-v1/plan.txt) prevede un
 
 ### La verifica dei descrittori su P4
 
+Le [verifiche passive 80–80g](evidence/eth06/depth-v1/admission.json) distinguono tre interruzioni e un controllo riuscito. La prima conserva solo il codice di uscita, la seconda identifica la cache storage. La terza distingue stati energetici diversi nella stessa pubblicazione, con dati singolarmente validi. In 80g entrambi i dischi erano in standby naturale, pubblicazione di 15 s, servizi e protezioni validi. I controlli ai bordi includono `gate-proof` e le impronte del percorso termico. Quattro autorizzazioni consumate, zero GET. Il controllo passivo vale per quell’istante.
+
 Su GE0 del TS-419P+ con kernel H3 e P4 derivata `a9cf1df4`, il primo tentativo si è fermato dopo la fotografia iniziale, prima di installare il listener. Il controllo offline ha isolato una vecchia impronta di `revival-access`. Il verbale di esecuzione riporta solo il tipo di errore. Dopo il confronto con l’immagine esatta, tutti e 21 i file attesi corrispondono ai due bordi.
 
 Nel [secondo tentativo](evidence/eth06/delivery-v1/custody.json), il censimento shell, C, C, shell concorda su processi, socket e 66 descrittori. Nessuna negoziazione o sessione SMB. I due lettori hanno restituito il campione finale e sono terminati dopo al massimo 8,124 s dal primo avvio. Il tempo include entrambe le chiusure dei flussi e la raccolta dei processi. Il campo storico `close_ns` indica soltanto l’inizio della chiusura dell’ingresso. Il limite PC resta a 25 s. Entrambi i membri sono rimasti in standby ai bordi con una sonda energetica nativa ciascuno, senza incremento di risvegli, I/O o tentativi SMART. Rimozione del listener verificata separatamente. La parità riguarda il servizio in ascolto e lascia da verificare la transizione dei descrittori durante una richiesta.
 
+### Consegne SMB su P4 e GE0
+
+**Il segno previsto è confermato in entrambi i GET.** Il 26 dicembre 2026 B ha trasferito dal TS-419P+ al PC Linux lo stesso oggetto sintetico di 49 MiB, dalla RAM alla tmpfs. Nuova sessione SMB 3.1.1 cifrata per ciascun GET, stesso servizio isolato D, sonde server spente e nessuna richiesta aggiuntiva di dashboard. Il client predefinito ha mantenuto due READ in volo per 3,630 s. Con `-b 8388608` il massimo è stato una. Sei READ da 8 MiB e una da 1 MiB, nessun blocco per crediti e ordine di completamento 1–7 in entrambi i casi.
+
+| Indicatore | Due READ, primo GET | Una READ, secondo GET |
+|---|---:|---:|
+| Durata e media | 3,653 s · 13,412 MiB/s | 3,864 s · 12,683 MiB/s |
+| g2–g6 in ms | 80,0 · 1.115,3 · 74,5 · 1.106,7 · 132,5 | 614,7 · 620,8 · 624,0 · 661,6 · 634,9 |
+| Margine di alternanza alla consegna | +974,190 ms | −14,092 ms |
+| Margine al termine del passaggio nel proxy | +970,174 ms | −15,387 ms |
+| Attesa massima di consegna, incluso avvio | 1.140,7 ms | 661,6 ms |
+| Minimo consegnato in un secondo mobile | 0 MiB | 8 MiB |
+| CPU worker, utente + sistema | 500 + 1.360 ms | 580 + 1.240 ms |
+| Segmenti dati TX del NAS e ritrasmissioni | 35.511 · 14 | 35.536 · 33 |
+| Byte ritrasmessi dal NAS | 20.272 | 47.784 |
+| Nuovi RTO ai due estremi | 0 | 0 |
+
+Una richiesta alla volta ha ridotto del 42,0% il massimo intervallo senza consegna e del 5,4% la velocità media in questa coppia. La prima attesa pesa sul massimo. Anche escludendola, la pausa maggiore con due richieste raggiunge 1,115 s. Si contano solo blocchi consegnati al programma. Durante un secondo a zero consegne il socket può continuare a ricevere dati. Entrambi i GET sono troppo brevi per la metrica su cinque secondi. Il secondo GET ha più ritrasmissioni pur mostrando pause minori. I contatori TCP coprono l’intero intervallo fra i campioni e non localizzano i singoli eventi.
+
+#### Dove compare l’alternanza
+
+Il proxy sul PC registra il primo byte letto dell’intestazione e la fine dell’inoltro dopo `drain()`. Sulle prime sei risposte cifrate di taglia grande la durata di inoltro è **554,0 · 80,6 · 550,8 · 76,5 · 551,3 · 132,6 ms** con due READ. Fra la fine della risposta dispari e il primo byte osservato della successiva passano circa 4 µs. Con una READ le sei durate sono comprese fra 74,0 e 84,6 ms. In questo caso il proxy attende fra 534 e 577 ms prima del primo byte di ciascuna risposta, a partire dall’avvio o dalla fine della precedente.
+
+Il proxy usa blocchi fino a 64 KiB e risente della pressione del ricevitore. Il confronto segue l’ordine temporale. Le sei dimensioni uguali nel flusso cifrato impediscono di dedurre gli offset dai soli messaggi. Gli orari sono osservazioni applicative del PC. Per distinguere la produzione del server, lo svuotamento delle code e il servizio di rete servono i riferimenti temporali di F2.
+
+Il [ricalcolo degli stessi 60 GET storici](evidence/eth06/depth-h3-v1/history.json) delle [sei coppie da cinque](evidence/eth06/worker-five-v1/observations.json) mostra un margine positivo sia al proxy sia alla consegna in 30/30 GET stock e 30/30 direct. I GET condividono dodici sessioni. La persistenza della firma nelle due varianti esclude che serva la modifica direct per produrla.
+
+#### Integrità e decisione
+
+Il [lettore P4](#lettore-di-salute-p4-e-finestre-di-cattura) copre entrambe le sessioni con il profilo breve D. Censimenti prima e dopo sullo stesso worker e socket, stessa connessione all’albero SMB, campioni finali di salute e IRQ. Ultima chiusura dei flussi e raccolta dei processi a 12,132 e 12,131 s dal primo lettore. Rispetto al percorso RAM-05, qui il listener è pronto prima dei lettori e manca la verifica specifica di passaggio da 66 a 68 descrittori durante la pre-negoziazione. Lo scenario 80f da 26,968 s riguardava quel percorso. La previsione prudenziale del profilo breve era 18,994 s, con limite PC invariato a 25 s. I due tempi misurati non costituiscono un limite superiore per prove future.
+
+Dopo il rientro, entrambi i digest SHA-256 coincidono con l’atteso. Standby ai bordi, una sonda energetica nativa per membro per prova, nessun incremento dei contatori I/O, di risveglio o di acquisizione SMART. Il [tentativo iniziale escluso](evidence/eth06/depth-h3-v1/exclusions.json) si è arrestato prima della prima READ confermata. La connessione è stata chiusa. La ricognizione indipendente 81c ha verificato l’assenza di tutti i residui. La riproduzione offline ha evidenziato un riferimento mancante nella verifica della connessione e la mancata registrazione del rilascio. Il verbale originale non identifica una causa unica. Corretto il banco, le verifiche di ogni profilo rifiutano anche la traccia dell’altro.
+
+Una sola coppia in ordine fisso permette il confronto descrittivo previsto. Nessuna modifica al buffer di produzione, ai coefficienti o alla candidata. Restano aperti la ripetibilità della differenza, il caso di un file lungo e la concorrenza. Un ordine invertito è utile prima di scegliere una politica del client.
+
+[Osservazioni e impronte](evidence/eth06/depth-h3-v1/observations.json) · [Riduzione](evidence/eth06/depth-h3-v1/results.json) · [Metodo di replica](evidence/eth06/depth-h3-v1/manifest.json) · [Verifica degli allegati](evidence/eth06/depth-h3-v1/SHA256SUMS.txt)
+
 ### Conseguenze per il banco Linux e F2.5
-
-Per distinguere client e servizio basta inizialmente una coppia descrittiva da 49 MiB, finestra predefinita e `-b 8388608`, sulla stessa P4 in RAM. Registrare profondità effettiva, crediti, ordine dei ritorni, byte utili, durata delle scritture, TCP ai due estremi e guardie. Mantenere identici geometria, servizi, gestione dei dischi e osservatori. Qualsiasi cambio di geometria o trasferimento interrotto esclude la coppia. Nessun punteggio se manca un braccio. Le prove lunghe su Linux restano distinte.
-
-**Sul NAS la coppia è ancora da eseguire.** Le [verifiche passive 80–80g](evidence/eth06/depth-v1/admission.json) distinguono tre interruzioni e un controllo riuscito. La prima conserva solo il codice di uscita, la seconda identifica la cache storage. La terza distingue stati energetici diversi nella stessa pubblicazione, con dati singolarmente validi. In 80g entrambi i dischi erano in standby naturale, pubblicazione di 15 s, servizi e protezioni validi. I controlli ai bordi includono `gate-proof` e le impronte del percorso termico. Quattro autorizzazioni consumate, zero GET. Il controllo passivo vale per quell’istante.
-
-**Prima di eseguire il carico** occorre verificare il [lettore P4](#lettore-di-salute-p4-e-finestre-di-cattura) nella custodia reale. Resta anche da dimostrare la chiusura entro 25 s, inclusi EOF e raccolta dei processi. Lo scenario prudenziale 80f combina il tratto iniziale, il GET storico con 117,397 ms di sensibilità dal guest, l’attesa per richiedere i controlli finali, un periodo salute di 4 s, la risposta osservata e 3 s di riserva. La somma è 26,968 s, oltre il limite di 1,968 s. È una proiezione condizionale. La durata fisica con una sola READ in volo resta da misurare.
 
 **Una cattura lineare completa da 4–8 GiB supera le capacità nel modello.** Per ognuno dei [28 profili fisici di 49 MiB](evidence/eth06/f25-v2/history.json) si moltiplicano i conteggi modellati per il rapporto fra lunghezze e si arrotonda all'intero superiore. Si mantengono le ipotesi GSO16, GSO4, senza aggregazione e densa, passo 1, senza aggiungere margine. Anche concedendo a una sola porta 524.288 eventi e 65.536 poll, nessun profilo rientra per 4 GB, 4 GiB + 1 MiB o 8 GiB. Nel caso favorevole GSO16 e 4 GiB + 1 MiB servirebbero 958.531–1.281.024 eventi e 194.817–273.998 poll. Le densità storiche includono costi ai bordi e possono cambiare con la durata. È una sensibilità, senza stima della latenza fisica.
 

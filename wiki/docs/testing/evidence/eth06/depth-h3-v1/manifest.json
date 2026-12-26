@@ -1,0 +1,37 @@
+{
+  "archive_proxy_source_sha256": "9649c33daf04f8fba73ae90d8cbd23e2e9149431690b33c2e7345d7a891790a6",
+  "attachments": {
+    "exclusions.json": "31a7c2294252e68dbfd427fec402886ebd6a327465823669181fe2f106a3ab50",
+    "history.json": "dc4ae1ff294be420ab5a0943f9f36e4326fd5d28b6999383a86ba5f15ec1afbb",
+    "observations.json": "3f810fd6dc4107e396b557e864caf65d5f0b4dcd4db4351467540980c1a3be95",
+    "results.json": "b36b1b1d95cf9b52330415f82e944c3f22227885d9a4d11e900dd3888b880836"
+  },
+  "campaign": "ETH-06 F3.4 · 81d",
+  "candidate": "857cd0a4bfd96457a832a6a5ec7992f06a2c9d73",
+  "code": "fc63ed658666abf2e4c2fa13468dba72b199a4a8",
+  "conditions": "H3 TS-419P+, P4 derived. Linux GE0 RAM to tmpfs, one SMB3.11 CCM session per GET. D isolated variant, server trace off. Standby edges, no requested dashboard traffic. Fixed order. QD2 default then QD1 -b 8388608. No additional IO probe. Health/IRQ 4/1 s, app 17.5 s, PC 25 s, readers 30 s, listener 90 s plus 10 s reap.",
+  "fit_allowed": false,
+  "limitations": "Observed completion cadence only. The two depths are sequential. The proxy uses backpressure. No message-to-offset mapping inferred from ciphertext. No client recommendation, long-file validation or attribution of gaps to MAC, protocol, hardware or retransmissions. Missing 5 s window in both sessions.",
+  "main": "d1322840750f98ba5873c798cdfee51b44c38632",
+  "p1_sha256": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+  "promotion": false,
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01 run python3 -B -m eth06.sustained.proxy_frames ../../../wiki/docs/testing/evidence/eth06/depth-h3-v1 and compare stdout against results.json.",
+    "python3 -B -m unittest discover -s eth06/sustained -t .",
+    "Verify SHA256SUMS.txt. The raw custody records, traces, manifests, payloads and endpoint identities require the private archive."
+  ],
+  "sources": {
+    "tools/kirkwood-sim/qk01/eth06/sustained/client_csv.py": "8ed3c5f7099e432ada24271f0bed287987bf24f232cf9194300e31480b71f8a9",
+    "tools/kirkwood-sim/qk01/eth06/sustained/delivery.py": "d6a07642a49d2f9353e7202f6a1fdd9bb677657065bb6ffe4933ce2698f0f985",
+    "tools/kirkwood-sim/qk01/eth06/sustained/depth.py": "677d023f82476483546f6a4d8dc06c6c028a50beaed2564dcd02358471c091e9",
+    "tools/kirkwood-sim/qk01/eth06/sustained/proxy_frames.py": "244529e1093cd157c8fd3f1449f6fe2cbc57c46c1ebc3dae91a4bc625c68718e",
+    "tools/kirkwood-sim/qk01/eth06/sustained/test_proxy_frames.py": "c87c81983011ddf107cc13b8293ad856d14497ad1182d5ad732086e76f082713",
+    "wiki/docs/testing/evidence/eth06/delivery-v1/custody.json": "03d63c5fbad7782a76f761ee3d4f9d8a65553b62b4592ba7ab615e0fb965ac8b",
+    "wiki/docs/testing/evidence/eth06/delivery-v1/plan.txt": "ef6ac2c8e7958aa663b88c70f16da4625beb9fc72fcea5def71901c041464dd8",
+    "wiki/docs/testing/evidence/eth06/worker-five-v1/observations.json": "236fc42bc8ca8dff27148d17f80d7992cf60dad17f6eab0d789e8ec6a7d8ce13"
+  },
+  "topic": "eth06",
+  "transform": "Check sealed manifest membership. Recompute GET digest after release. Project get.csv via client_csv.project. Keep seven transform frames >= 1 MiB per GET in the PC time interval, relative to begin. Compare rank only. Historical series from 12 pre-existing worker-five sessions, five GETs each. Exclude interrupted attempt and its independent postflight from the pair.",
+  "units": "Relative host monotonic ns, bytes, MiB/s. frames = [SMB original message bytes, first byte observed ns, relay end ns]. TCP_INFO deltas across the bracket, time fields us. Worker USER_HZ 100. Storage deltas measured at edges.",
+  "version": "depth-h3-v1"
+}

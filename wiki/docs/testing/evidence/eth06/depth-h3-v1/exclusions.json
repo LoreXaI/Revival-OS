@@ -1,0 +1,40 @@
+[
+  {
+    "auth_absent": true,
+    "gate_consumed": true,
+    "id": "sys01-eth06-p4-depth-get-81-qd2",
+    "independent_follow_up": {
+      "id": "sys01-eth06-p4-depth-get-81-qd2-survey-81c",
+      "manifest_sha256": "cf2f729e1d9609d764e882036f89179b74a04201b8e6d1af5bb73b85a610cc29",
+      "result": {
+        "paths": {
+          "data": "absent",
+          "outer": "absent",
+          "proof": "absent"
+        },
+        "pending": false,
+        "private_port_entries": 0,
+        "processes": {
+          "master": "absent",
+          "owner": "absent"
+        },
+        "return_verified": true
+      }
+    },
+    "listener_reaped": true,
+    "live_error": "proxy response sizes",
+    "manifest_sha256": "bdf89746e2484506eb8c66a0672d90b946bbbb3684ade7f469043fa8cc513bc3",
+    "mode": "qd2",
+    "offline_findings": [
+      "NameError during simulated client tuple binding",
+      "missing release reporter"
+    ],
+    "payload_retained": false,
+    "phase": "window",
+    "reads_confirmed": 0,
+    "release_in_first_run": false,
+    "result": "interrupted",
+    "trace": "header only",
+    "unique_cause_known": false
+  }
+]
