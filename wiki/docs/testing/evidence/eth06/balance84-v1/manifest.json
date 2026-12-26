@@ -1,0 +1,55 @@
+{
+  "attachments": {
+    "obiettivi.csv": "890209463bba50b569cae526071c716f921369a142b27f2349cd352e0a370202"
+  },
+  "base": "bab1c6cd280ebc40b99cd4afbe2501193cc57099",
+  "by_phase": {
+    "F0": {
+      "negativo": 1,
+      "parziale": 1
+    },
+    "F1": {
+      "guest": 1,
+      "parziale": 1,
+      "riferimento": 2
+    },
+    "F2": {
+      "negativo": 1,
+      "parziale": 3,
+      "vincolo": 3
+    },
+    "F3": {
+      "guest": 6,
+      "parziale": 6,
+      "riferimento": 2,
+      "vincolo": 2
+    },
+    "F4": {
+      "parziale": 3
+    },
+    "F5": {
+      "parziale": 3
+    },
+    "F6": {
+      "riservato": 3
+    }
+  },
+  "campaign": "ETH-06 84e",
+  "reproduce": [
+    "Verificare le impronte delle fonti rispetto alla radice degli allegati ETH-06 alla revisione indicata.",
+    "Confrontare in ordine id e obiettivo_rev14 con id e objective della tabella TSV e gli id con review-84e.csv. Richiesti 38 id distinti e identici.",
+    "Un giudizio motivato per voce, anche se una prova riguarda più voci. Raggruppare stato_84e per prefisso prima del punto. Separare F6 e non sommare come repliche le prove riutilizzate.",
+    "Consultare il registro ETH-06 per definizioni e prove per identificativo. Nessuna modifica delle soglie, del firmware o dei coefficienti."
+  ],
+  "sources": {
+    "gro-v1/manifest.json": "f6ec0b1dc24d459dc1199df07e51c53ca8cf844dc8129809b927a9f1644cd4ab",
+    "mixed84-v1/manifest.json": "4050ed3e699f55e562a6558b6d831bc23765d1d830604c8f875325fa11174cc3",
+    "mixed84-v1/review-84e.csv": "d58a05252d7c7a31cd654631949e6e94ff460cadd8ba46daa7719806e5f6f788",
+    "operational-v1/objectives.tsv": "5695297991a54b942f95dd2ed92fd95373e4dfd0997fda5cf631da3e4ff6cdba",
+    "pre-f6-v1/review.json": "f4e7f1b7d9b798959bfd536acd9e4998a9e127adf3b8b7f0371c651847960e9d",
+    "turn83-v1/manifest.json": "b21935fa3242e9f846c2a70d041d60b5120bd1666e60dbb1a33176df2b225948",
+    "turn84-v1/manifest.json": "f6bb6778c19cd41d876421680915fc1901a7b3214f220f8fd7769849e141d11c"
+  },
+  "topic": "eth06",
+  "version": "balance84-v1"
+}

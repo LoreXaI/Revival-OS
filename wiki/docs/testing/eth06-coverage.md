@@ -1,6 +1,6 @@
 # ETH-06 · Registro di copertura
 
-**38 obiettivi conservati.** La [candidata 1.91 r5](https://github.com/LoreXaI/Revival-OS/commit/e7fc907e0dbbcfcca27256e5a6f19b7016e2a3ad) include la correzione funzionale storage. H3 mantiene S1 incrementale e TSO/GSO nativi. La [serie Account](eth06.md#ripresa-dopo-la-qualifica-account) su `cf20505` e la [revisione 14](evidence/eth06/operational-v1/objectives.tsv) conservano i propri riferimenti. La qualifica locale di direct è positiva. Le decisioni di promozione restano sospese.
+**[Bilancio dei 38 obiettivi dopo 84e](#punto-di-controllo-sui-38-obiettivi).** La [candidata 1.91 r5](https://github.com/LoreXaI/Revival-OS/commit/e7fc907e0dbbcfcca27256e5a6f19b7016e2a3ad) include la correzione funzionale storage. H3 mantiene S1 incrementale e TSO/GSO nativi. La [serie Account](eth06.md#ripresa-dopo-la-qualifica-account) su `cf20505` e la [revisione 14](evidence/eth06/operational-v1/objectives.tsv) conservano i propri riferimenti. La qualifica locale di direct è positiva. Le decisioni di promozione restano sospese.
 
 [Collaudi](index.md) · [Dossier e prove ETH-06](eth06.md) · [Decisioni MEM-03](mem03-close.md) · [Riferimento ufficiale](https://github.com/LoreXaI/Revival-OS/blob/main/wiki/docs/testing/laboratorio.md)
 
@@ -14,9 +14,43 @@ I [GET cumulativi in ARM926](eth06.md#get-cumulativi-smb-in-arm926) verificano l
 
 ## Punto di controllo sui 38 obiettivi
 
-[Bilancio dei 38 obiettivi al turno 84e](evidence/eth06/mixed84-v1/review-84e.csv) · [Stato per identificativo al turno 84b](evidence/eth06/turn84-v1/review-84.csv) · [Origine e verifica](evidence/eth06/turn84-v1/manifest.json) · [Impronte](evidence/eth06/turn84-v1/SHA256SUMS.txt)
+**Bilancio al 26 dicembre 2026, dopo 84e.** Sulla P4 derivata con kernel H3 abbiamo verificato due servizi contemporanei sulle porte fisiche. Il GET da 4.097 MiB resta interrotto sotto protezione SD1. La spiegazione dell'asimmetria RX/TX richiede ancora misure interne al driver. Possiamo discutere le priorità F6 mantenendo queste tre conclusioni separate.
 
-**Relazione intermedia.** Il prospetto affianca alla fotografia dei 35 obiettivi F0–F5 i risultati successivi e le tre decisioni F6 riservate. Le prove miste SMB e HTTPS sono complete [nel guest](eth06.md#smb-e-https-avanzano-insieme-su-due-interfacce). Sul NAS il [doppio TCP](eth06.md#quanto-aggiunge-la-seconda-porta-sotto-carico) misura banda e ritrasmissioni senza distinguere i tempi del driver. Le [pause SMB](eth06.md#quanto-si-accorciano-le-pause-dei-get-in-arm926) sono misurabili dal client indipendentemente da ETH-T0. Per localizzare nel MAC il ritardo fra ricezione, IRQ, NAPI e completamenti serve invece ETH-T0 sul silicio. La [prova fisica SMB su GE0 e HTTPS su GE1](eth06.md#smb-e-https-procedono-insieme-sulle-due-porte-fisiche) conferma la sovrapposizione con due client fidati. Resta aperto il GET da 4.097 MiB con SD1 e digest finale. Nessuna selezione di patch o modifica dei coefficienti segue da questo prospetto.
+[Verdetto, evidenza e limite per ciascun ID](evidence/eth06/balance84-v1/obiettivi.csv) · [Fonti e conteggi](evidence/eth06/balance84-v1/manifest.json) · [Impronte](evidence/eth06/balance84-v1/SHA256SUMS.txt)
+
+| Fase | Riferimenti | Esiti negativi | Solo guest per il caso richiesto | Parziali | Con prerequisito bloccante | Totale |
+|---|---:|---:|---:|---:|---:|---:|
+| F0 · Riferimento Samba | 0 | 1 | 0 | 1 | 0 | 2 |
+| F1 · TCP e più flussi | 2 | 0 | 1 | 1 | 0 | 4 |
+| F2 · Driver | 0 | 1 | 0 | 3 | 3 | 7 |
+| F3 · Servizi e storage | 2 | 0 | 6 | 6 | 2 | 16 |
+| F4 · Due porte | 0 | 0 | 0 | 3 | 0 | 3 |
+| F5 · Simulatore | 0 | 0 | 0 | 3 | 0 | 3 |
+| **Prima di F6** | **4** | **2** | **7** | **17** | **5** | **35** |
+
+Le altre tre voci, F6.1–F6.3, sono riservate alla decisione congiunta. Ogni ID riceve un solo giudizio di sintesi. La classificazione attuale affianca quelle storiche della revisione 14 e dei turni successivi. Non rappresenta una percentuale di completamento.
+
+- **Riferimento** indica una prova riutilizzabile nel profilo documentato. F1.1 e F1.3 coprono il TCP, F3.1 ne riutilizza le misure e F3.11 conserva il controllo S1 stock. Contare quattro riferimenti come quattro repliche indipendenti falserebbe il bilancio.
+- **Negativo** conserva l'esito che limita la scelta. In [F0.2](eth06.md#sei-coppie-app-v2-e-risoluzione-della-cpu-del-worker) la deriva della serie è −690 ms contro un margine di 300 ms. Il massimo scarto in valore assoluto nelle coppie resta entro soglia (300 su 346,5 ms). È la deriva globale a escludere il giudizio sistemico. F2.SEG esclude la disattivazione di TSO nel profilo provato. In entrambi i casi il limite rimane valido.
+- **Guest** classifica la domanda funzionale provata soltanto in emulazione, anche quando esistono misure di singole componenti sul NAS. **Parziale** indica che è stata risolta solo una parte della domanda. Include risultati fisici positivi quali F4.3 e modelli con validazione limitata.
+- **Vincolo** identifica i cinque casi in cui manca il presupposto per la misura decisiva. Per F2.1, F2.3 e F2.4 servono un percorso di avvio e rientro qualificato e una copertura adeguata delle sonde. F3.5 richiede isolamento per SMB in chiaro. F3.10 richiede una manutenzione concordata.
+
+### Quali risultati cambiano le decisioni?
+
+1. **Ricezione.** Con [256 MiB per porta](eth06.md#quanto-aggiunge-la-seconda-porta-sotto-carico) il TX simultaneo raggiunge 152,898 MiB/s contro 112,319 del miglior singolo. RX si ferma a 69,557 contro 71,586. Le finestre hanno la stessa dose per porta e diversa dose totale. Già i singoli RX esauriscono il tempo idle osservato. Nel doppio RX 616 ritrasmissioni e 616 DSACK con RTO zero rendono importante sincronizzare gli ACK con il servizio RX. I totali non identificano i segmenti né distinguono ritardo, riordino e perdita.
+2. **Aggregazione.** La [media IPv4](eth06.md#quanto-aggrega-ipv4-in-ricezione) è ricostruibile dagli archivi HW1 e verificata contro i conteggi della scheda virtuale in 20 casi. Su H3, a pari offerta, due socket abbassano sia il rapporto indiretto segmenti/passaggi sia gli IRQ in quattro blocchi su quattro. Il tempo CPU occupato sale in tre. Usare i contatori IP completi ai prossimi bordi RX e separare il lavoro per pacchetto da quello per interrupt. Lo stato GRO nelle vecchie finestre P4 resta ignoto.
+3. **Continuità SMB.** Nei [sei GET in ARM926](eth06.md#quanto-si-accorciano-le-pause-dei-get-in-arm926), passando da READ di 8 MiB a 1 MiB e 256 KiB, le pause massime scendono rispettivamente da 1.363–1.409 ms a 367–416 e 55–106 ms. Il picco di READ in volo sale da 2 a 16 e 64. Occorre separare dimensione e profondità prima di attribuire il beneficio. Su H3 [direct](eth06.md#sei-coppie-stock-e-direct-su-h3) riduce il lavoro del worker del 6,83%. Il risultato sulla CPU dell'intero NAS resta aperto.
+4. **Copia RAID1.** Il [veto SD1](eth06.md#copia-lunga-dal-raid-fisico-al-client-linux) è riproducibile durante la pubblicazione parziale anche senza `PENDING`. Il tentativo -06 ha oltrepassato 2 GiB e si è fermato per `PENDING`. In -10 la sorgente completa ha superato i controlli, poi il GET si è fermato per `DIAG_FUTURE`. Prima di un nuovo confronto verificare offline la coerenza fra generazione e diagnostica durante tutta la copia, mantenendo i veti per dati vecchi, marcatori e cambi d'identità. Resta necessario un GET completo con digest e rientro.
+5. **Servizi in parallelo.** [SMB cifrato GE0 e HTTPS GE1](eth06.md#smb-e-https-procedono-insieme-sulle-due-porte-fisiche) si sovrappongono sul NAS con entrambi i digest validi, su peer fidato e dati in RAM. Rimangono da distinguere il costo rispetto ai singoli servizi, i ruoli inversi e l'isolamento generale. Nel [caso di riconnessione](eth06.md#ritorno-della-portante) in ARM926, con IPv4 cambiato, SMB e NFS possono conservare il vecchio indirizzo. È un problema di disponibilità distinto dal trasferimento su link stabile.
+6. **Simulatore.** Nella [riserva F4-R](eth06.md#due-porte-marvell-attive-insieme) il modello per scritture separate prevede gli 11.776 segmenti TX osservati per porta. Il modello a flusso continuo ne prevede 11.587. L'esito riguarda una coppia sullo stesso avvio. Per attribuire un costo a RX, DMA e contesa servono confronti indipendenti. La riserva è consumata e i coefficienti restano invariati.
+
+### Quali domande giustificano ETH-T0?
+
+Il [turno diagnostico](eth06.md#preparazione-del-turno-eth-t0) serve per localizzare il tempo fra arrivo, IRQ, poll, esaurimento budget, refill, completamento e riarmo, associarlo agli ACK e distinguere produzione TX da recupero dei descrittori. La distribuzione degli aggregati GRO e le cause di flush richiedono copertura specifica. Misurare prima la perturbazione con sonda spenta, accesa e nuovamente spenta. Conservare i budget 64/64/64 nel riferimento.
+
+Nella pianificazione comune con SATA-01B verificare esplicitamente quali componenti siano presenti insieme nella build avviabile. L'abbinamento offline T0/F2.5/01B non attesta la presenza delle sonde EDMA e `forced_shutdown`. Separare traffico in RAM e I/O SATA, correlando le attese EDMA su clock compatibile. Le ritrasmissioni in RAM restano un controllo indispensabile. Per discutere F6 bastano i limiti documentati. Per decidere sui parametri del driver manca la prova sul silicio.
+
+[Cronologia fino a 84e](evidence/eth06/mixed84-v1/review-84e.csv) · [Stato per identificativo al turno 84b](evidence/eth06/turn84-v1/review-84.csv) · [Origine 84b](evidence/eth06/turn84-v1/manifest.json) · [Impronte 84b](evidence/eth06/turn84-v1/SHA256SUMS.txt)
 
 ## Riesame dei 35 obiettivi prima di F6
 
@@ -53,7 +87,7 @@ A ogni lotto chiuso si aggiorna la riga interessata con esito, fonte e prossimo 
 
 ## Prossime decisioni
 
-**Dopo il turno 84.** Il [riepilogo delle misure fisiche](eth06.md#misure-tcp-per-porta-e-direzione) completa i quattro versi a ritmo controllato e il confronto con una porta sola. Per F2 resta da correlare la ricezione con IRQ e NAPI su un kernel strumentato. Per F3 la [copia lunga](eth06.md#copia-lunga-dal-raid-fisico-al-client-linux) resta esclusa dal confronto prestazionale. Per F4 restano aperte saturazione prolungata, servizi simultanei sul NAS e isolamento generale di GE1. F5 conserva la previsione e il suo esito senza ricalibrare. F6 richiede una decisione congiunta.
+**Dopo il turno 84e.** Il [riepilogo delle misure fisiche](eth06.md#misure-tcp-per-porta-e-direzione) completa i quattro versi a ritmo controllato e il confronto con una porta sola. Per F2 resta da correlare la ricezione con IRQ e NAPI su un kernel strumentato. Per F3 la [copia lunga](eth06.md#copia-lunga-dal-raid-fisico-al-client-linux) resta esclusa dal confronto prestazionale. Per F4 restano aperte saturazione prolungata, confronto con i servizi singoli e isolamento generale di GE1. F5 conserva la previsione e il suo esito senza ricalibrare. F6 richiede una decisione congiunta.
 
 **Ripresa su P4 derivata, 26 dicembre 2026.** Il [controllo Linux in ARM926](eth06.md#una-o-due-read-in-volo-cambiano-il-ritmo-delle-consegne) separa le READ simultanee dalle connessioni TCP di F1.3. La [coppia descrittiva su GE0](eth06.md#consegne-smb-su-p4-e-ge0) conferma il ritmo alternato con due READ in volo e consegne più regolari con una sola. Entrambi i GET da 49 MiB superano custodia, rientro e integrità. Dopo la disomogeneità degli stati energetici in 80c, il controllo passivo 80g è riuscito con entrambi i dischi in standby. [Lettore P4 e finestre F2.5](eth06.md#lettore-di-salute-p4-e-finestre-di-cattura) sono verificati offline. La [parità dei descrittori su P4](eth06.md#la-verifica-dei-descrittori-su-p4) è confermata in ascolto senza GET. F0.2 resta sospeso. Si conserva la numerazione delle attività esistenti.
 
@@ -203,7 +237,7 @@ B1 e B2 qualificano i percorsi disponibili. B3 segue integrità, salute, manuten
 | F3.7 | DLNA | Demone assente nel profilo fisico osservato. [MiniDLNA in ARM926](eth06.md#concorrenza-fra-servizi-nel-guest) con decodifica finale sul PC. [Decodifica durante il completamento](eth06.md#si-interrompe-il-video-mentre-continua-laudio) in ARM926 con lettore Linux. | Riprodurre sul lettore reale osservando buffer e presentazione. |
 | F3.8a | rTorrent | [Precedenti di recheck e hashing](performance.md). [Due peer in loopback](eth06.md#protocolli-e-completamento-dei-download) in guest con trasferimento da 8 MiB e recheck. | Separare NIC, storage e costo per connessione su H3. |
 | F3.8b | aMule | Demone assente nel profilo fisico osservato. [Completamento isolato in ARM926](eth06.md#concorrenza-fra-servizi-nel-guest) con copia o rinomina. [Due motori aMule in guest distinti](eth06.md#protocolli-e-completamento-dei-download) e 12 MiB integri. | Isolare hashing e completamento su storage fisico. |
-| F3.9 | Storage | Prime misure TCP e SMB in RAM. I due file da 96 MiB sono rimasti offline. Successivamente il [caso F3.4](eth06.md#copia-lunga-dal-raid-fisico-al-client-linux) ha allocato 4 GiB + 1 MiB su RAID1 in una cartella privata. Entrambi i GET sono esclusi. La vista isolata di D non copre NFS. | Confrontare RAM e RAID1 inattivo con settori MD e membri, distinguendo accettazione, persistenza e drenaggio. |
+| F3.9 | Storage | Prime misure TCP e SMB in RAM. I due file da 96 MiB sono rimasti offline. Successivamente il [caso F3.4](eth06.md#copia-lunga-dal-raid-fisico-al-client-linux) ha allocato 4 GiB + 1 MiB su RAID1 in una cartella privata. I GET lunghi -05, -06 e -10 sono esclusi. La vista isolata di D non copre NFS. | Confrontare RAM e RAID1 inattivo con settori MD e membri, distinguendo accettazione, persistenza e drenaggio. |
 | F3.10 | Manutenzione | [GET più lento nel guest durante il controllo RAID1](eth06.md#quanto-incide-un-controllo-raid-durante-il-get). Nessuna manutenzione fisica avviata. | Ripetere solo i casi discriminanti durante un check sano programmato o concordato. Niente ricostruzioni forzate. |
 
 ### Decisioni separate per Samba

@@ -70,3 +70,34 @@ class Turn84(unittest.TestCase):
         self.assertEqual(model['observed_T0_pairs'], 0)
         self.assertFalse(model['live_authorization'])
         self.assertEqual(model['padded_prefix_B'] - model['probe_B'], 164924)
+
+    def test_balance_84e(self):
+        import csv
+        import hashlib
+        from collections import Counter
+
+        folder = DATA.parent / 'balance84-v1'
+        def rows(path, delimiter=','):
+            with path.open(encoding='utf-8', newline='') as stream:
+                return list(csv.DictReader(stream, delimiter=delimiter))
+
+        original = rows(DATA.parent / 'operational-v1/objectives.tsv', '\t')
+        history = rows(DATA.parent / 'mixed84-v1/review-84e.csv')
+        current = rows(folder / 'obiettivi.csv')
+        ids = [row['id'] for row in current]
+        self.assertEqual(len(ids), 38)
+        self.assertEqual(len(set(ids)), 38)
+        self.assertEqual(ids, [row['id'] for row in history])
+        self.assertEqual([(r['id'], r['obiettivo_rev14']) for r in current],
+                         [(r['id'], r['objective']) for r in original])
+        manifest = json.loads((folder / 'manifest.json').read_bytes())
+        for name, digest in manifest['sources'].items():
+            self.assertEqual(hashlib.sha256((DATA.parent / name).read_bytes()).hexdigest(), digest)
+        totals = {f'F{i}': Counter() for i in range(7)}
+        for row in current:
+            self.assertTrue(all(row.values()))
+            phase = row['id'].split('.')[0]
+            self.assertEqual(row['stato_84e'] == 'riservato', phase == 'F6')
+            totals[phase][row['stato_84e']] += 1
+        self.assertEqual(totals, manifest['by_phase'])
+        self.assertEqual(totals['F6'], {'riservato': 3})
