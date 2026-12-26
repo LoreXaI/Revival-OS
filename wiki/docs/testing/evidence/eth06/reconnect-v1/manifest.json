@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "topic": "eth06",
+  "version": "reconnect-v1",
+  "campaign": "ETH-06 F1/F4 · F5/F6",
+  "sources": {
+    "main": "d1322840750f98ba5873c798cdfee51b44c38632",
+    "candidate": "4a1a5f817c3cb475c91e356016b69c5ff37f8144",
+    "proof_of_install": "78791991da8c0b6e49b264ad10851ad7465b1928",
+    "experimental": "39011f2d628a7dafe387df8d61bc92afa8aa3a36",
+    "tests": "79cd23f43bfe943753dfad7841ff429b814a1e8e",
+    "input_sha256": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+    "output_sha256": "caeea79e7701196b55cae490885897e0397deb95fb1a1a395f4357e9689138ac",
+    "service_replay_private_sha256": "7bfa6f884a85da0b18c8b7dbc205e6cdf47ad2e5fc896609c6672682cfb53c21",
+    "assembly_private_sha256": "85f66ea52b9154679792ddbb7c820208427391a1d731ffe5f1f54db578745e59",
+    "review": "B 79i, lettura indipendente",
+    "qualification_manifest_sha256": "732900a7aceea20b32570053aaf840e66c6b23897dcd5dbf465266ff63297eff",
+    "synthesis_base": "8fa80bc55edc62cf9faaf4d1cc9795b805cfeed9",
+    "private_79d_sha256": "badea8836fdebc7eb3c4879c18319ec86c58ae72dfb84e6b595f2df19f0ba27d",
+    "transcription_79h_sha256": "0a1794a7391e89799083a6e62223a0ea71824381089184c9214eb24b040f5933"
+  },
+  "reproduce": [
+    "Verificare SHA256SUMS.txt e attachments. Le immagini, le tracce integrali e i dati di accesso restano privati.",
+    "Sulla copia della p1 indicata applicare i cinque file di install-network.sh, verificare digest e modi. Per i sette casi usare il test parametrico e le opzioni descritte nel dossier del ramo. Confrontare le prime osservazioni ai bordi e le nuove sessioni, senza ricalibrare i clock.",
+    "Per i servizi confrontare i due insiemi services nel risultato. Nella serie con nuovo IP verificare entrambi i bind alla fine, stato prima e dopo recover e risultato applicativo. Per la riproduzione integrale servono archivio e fixture private.",
+    "Verificare gli asset di observers.json dai commit e dalle misure citate. Contare le coincidenze in composition.json. Tenere distinti i due avvii 79d e 79h. Il confronto P4 è differito."
+  ],
+  "attachments": {
+    "composition.json": "f33bb479e749c5922c9e9bb9256deff61e384d1244c4cd8fc80bfd2e98a1c05a",
+    "history.json": "d9d1f40f08035f445ff44aac2a484ab4e3489662f36f78e8696d378ea19d14a8",
+    "ports.json": "0a1794a7391e89799083a6e62223a0ea71824381089184c9214eb24b040f5933",
+    "results.json": "760b1287ecda66d13126a40738e156a9621ca045257016e9bf26167b13845c02",
+    "observers.json": "2d3c648276cdf7f2f1e2b5ab5cb8b904f07b2134dbd19c0bf9341e71c4ca4e94"
+  }
+}

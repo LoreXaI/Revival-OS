@@ -36,7 +36,7 @@ A ogni lotto chiuso si aggiorna la riga interessata con esito, fonte e prossimo 
 4. Decidere le modifiche [SYS-01](https://github.com/LoreXaI/Revival-OS/blob/experimental/sys-01/wiki/docs/testing/sys-01.md) a parità di protezioni, verificando freschezza, continuità del PIC e ripiego sicuro. La [variante SATA-02](eth06.md#risveglio-attraverso-uno-stato-ata-incerto) rimane separata.
 5. [F3 con Samba stock](eth06.md#f3-convivenza-fra-samba-e-telemetria) ha coperto 20 GET e 8 richieste HTTPS. La latenza migliora nei due ordini. La qualifica della combinazione completa resta aperta.
 6. Le [quattro modifiche sperimentali](https://github.com/LoreXaI/Revival-OS/blob/ab2001cca92182ee5bfafc0fa1681532178173c1/wiki/docs/testing/sys-01-finalists.md) sono state assemblate insieme. Aggiornamento e ritorno verificati in QEMU. Su H3 è riuscita l’andata ordinaria. Il [veto storage nel secondo blocco](eth06.md#arresto-sul-secondo-blocco-della-p1-b9f89c0c) ha fermato la qualifica. Restano aperti la verifica prolungata, la risposta fisica della ventola e il rientro su e08.
-7. Il [dataset di confronto](eth06.md#le-previsioni-descrivono-le-quattro-finaliste) conserva le 9.216 finestre previsionali e i risultati separati. La [previsione congiunta della p1 sperimentale](eth06.md#previsione-della-p1-b9f89c0c-prima-delle-misure) è congelata in un profilo separato. Una sessione ammessa su sei. La [diagnostica storage verificata offline](eth06.md#diagnostica-del-veto-storage-e-ripresa) conserva il primo blocco. La [rilettura immediata di gate](eth06.md#decisione-sulla-rilettura-immediata-di-gate) può perdere una decisione intermedia di blocco. Resta il veto al primo cambio di inode. Per confrontare il modello invariato occorre un nuovo lotto completo.
+7. Il [dataset di confronto](eth06.md#le-previsioni-descrivono-le-quattro-finaliste) conserva le 9.216 finestre previsionali e i risultati separati. La [previsione congiunta della p1 sperimentale](eth06.md#previsione-della-p1-b9f89c0c-prima-delle-misure) è congelata in un profilo separato. Una sessione ammessa su sei. La [diagnostica storage verificata offline](eth06.md#diagnostica-del-veto-storage-e-ripresa) conserva il primo blocco. La [rilettura immediata di gate](eth06.md#decisione-sulla-rilettura-immediata-di-gate) può perdere una decisione intermedia di blocco. Resta il veto al primo cambio di inode. Il [lotto SD1](eth06.md#f1111-con-sd1-su-h3) è archiviato incompleto. Nessuna ripartenza di F1111 per il confronto con il modello.
 
 La ripresa completa prosegue con TCP e ACK in F1, driver in F2, protocolli in F3 e doppia Ethernet in F4. F2 e F4 condividono il [turno con SATA-01B](#turno-congiunto-eth-t0-e-sata-01b). F5 distingue calibrazione e validazione, F6 decide le integrazioni Ethernet. Restano successive le attività SATA dedicate, SIM-07, SCHED-01 e librerie di sistema. BAY-01 è indipendente.
 
@@ -80,6 +80,21 @@ Storico della revisione 4 · [Stati](evidence/eth06/scope-v1/coverage.json) · [
 | F1.2 | A2, A3, B2 | [Cadenza e taglia delle scritture](eth06.md#controprova-a-domanda-costante) verificate. [QK-TCP](eth06.md#qk-tcp-serve-il-marvell-per-produrre-la-stessa-firma) riproduce firme analoghe con cause diverse. [QK-W02](eth06.md#finestra-tcp-e-taglio-interno-alla-risposta) respinge la regola del taglio sempre uguale alla finestra. | [QK-W03](eth06.md#che-cosa-succede-appena-sotto-e-sopra-22-mss) lascia aperti lo stato della finestra al mittente e i tempi di elaborazione degli ACK. |
 | F1.3 | A3, B2 | [Tre gruppi con due flussi](eth06.md#due-flussi-su-ge0) su RAM, con domanda totale di 4 MiB/s. | [Controlli singoli a 2 MiB/s](eth06.md#un-flusso-a-2-mibs) chiusi nei due versi. [32 repliche appaiate](eth06.md#quattro-blocchi-a-uno-e-due-flussi) senza aumento ripetibile con due flussi. Verificare su servizi reali. |
 | F1.4 | A3, B1, B2 | Parziale. [Dati storici](eth06.md#che-cosa-spiegano-i-64-byte-di-scarto-nello-storico) disponibili. | Misurare NFS e SMB isolati e concorrenti a pari domanda. Separare costi per MiB, tempi di servizio e ritrasmissioni per segmento e per byte. |
+
+### Riconnessione automatica
+
+Sottovoce di [F1](#f1-lan-e-tcp) e [F4](#f4-seconda-porta) nella r5. Diagnosi L2 e modifiche di rete L3 secondo il [Metodo Revival 1.1](https://github.com/LoreXaI/Revival-OS/blob/main/wiki/docs/testing/metodo-laboratorio.md). Restano i 38 obiettivi e i relativi verdetti.
+
+| Domanda | Presa in carico |
+|---|---|
+| Obiettivo e vincolo | Recuperare automaticamente la raggiungibilità dopo il ritorno del cavo sulla porta autorizzata. Salvaguardare stop, configurazione, restrizioni dei servizi e accesso amministrativo. |
+| Percorso e riuso | Dopo il reinserimento del cavo il proprietario ha visto tornare i LED, senza riuscire a raggiungere il NAS. Riprodurre la perdita di portante in ARM926 con interfaccia amministrativamente attiva. Seguire proprietario della rete, DHCP o indirizzo statico, route, listener e nuova operazione da un client. |
+| Ipotesi concorrenti | Distinguere uscita del supervisore, lease assente o diverso e servizi rimasti sul vecchio IP. In assenza di portante confermata dal kernel rinviare la verifica hardware a F2/F4. |
+| Decisione | Il [replay ARM926](eth06.md#ritorno-della-portante) individua l’uscita del gestore DHCP e il ripiego dello statico. La patch recupera SSH. L’indirizzo cambiato lascia SMB e NFS sul vecchio IP. Integrazione sospesa. |
+
+Il [modello Linux](https://docs.kernel.org/networking/operstates.html) distingue abilitazione amministrativa e portante. In QEMU il cambio di portante deve provenire dall’esterno. Il piano comprende avvio senza cavo, distacco breve e prolungato, DHCP assente o variato, link-local, indirizzo statico con controllo dei conflitti, eventi ravvicinati o persi, termine del client, stop e cambio di configurazione. Registrare su clock monotono portante, indirizzo, route, disponibilità e prima operazione utile. Separare le attese del server DHCP.
+
+Nel turno F4, prima di intervenire sulla porta di gestione, B verifica insieme al proprietario le prese, una via di controllo indipendente e il piano di rientro. La console TTL predisposta in sola lettura non permette di impartire comandi. GE0 rimane sul router, GE1 verso i3 senza gateway, DNS o server DHCP. Nessun distacco con aggiornamenti, trasferimenti o misure in corso. Controllare da un client nuove sessioni di amministrazione, HTTPS, Samba, NFS secondo export e discovery, oltre all’indirizzo visualizzato quando il pannello è disponibile. Verificare anche la porta rimasta attiva, route, DNS, accessi, servizi, salute RAID e assenza di residui al rientro.
 
 ## F2 · Driver e sonda ETH-T0
 
@@ -168,7 +183,7 @@ Per ciascuna variante controllare integrità, più client, fork, annullamento, r
 
 | ID | Responsabili | Stato e prova | Prossimo riscontro |
 |---|---|---|---|
-| F4.1 | B2, B3 | GE1 scollegata, i3 sulla LAN, gestione su GE0. Sette listener su indirizzo generico e isolamento insufficiente su H3. [Prova VETH nel secondo guest](eth06.md#seconda-porta-e-isolamento-dei-servizi) superata con NIC assente. Guasti del controllo verificati sul peer virtuale. Restano aperti gestione reale e riavvio. | Verificare identità fisica, isolamento dei servizi, profilo locale temporaneo i3 e ritorno indipendente da SSH prima del cavo. A fine turno ripristinare LAN, profilo i3, GE1 e listener. |
+| F4.1 | B2, B3 | Originariamente GE1 scollegata, i3 sulla LAN e gestione su GE0. [79h](eth06.md#seconda-porta-e-isolamento-dei-servizi) accerta ora la portante di entrambe le porte. Sette listener su indirizzo generico e isolamento insufficiente su H3. [Prova VETH nel secondo guest](eth06.md#seconda-porta-e-isolamento-dei-servizi) superata con NIC assente. Guasti del controllo verificati sul peer virtuale. Restano aperti gestione reale e riavvio. | Verificare identità fisica, isolamento dei servizi, profilo locale temporaneo i3 e ritorno indipendente da SSH prima di assegnare un IP o toccare la gestione. A fine turno ripristinare LAN, profilo i3, GE1 e listener. |
 | F4.2 | B, B2 | In attesa dell'isolamento e dell'operatore. | Quiete, entrambe le porte isolate, TX/TX, RX/RX, TX/RX, RX/TX e ordine di partenza invertito. |
 | F4.3 | A2, B1, B2 | Capacità e qualità del servizio aperte. | Offerta uguale per porta, stesso totale e domanda libera. Scambiare ruoli SMB o DLNA e NFS o HTTP, misurare sovrapposizione, starvation e recupero. |
 
@@ -179,6 +194,10 @@ Per ciascuna variante controllare integrità, più client, fork, annullamento, r
 | F5.1 | A1, A2 | [Due porte e geometrie](eth06.md#previsioni-congelate) simulate. [W04](eth06.md#quanto-credito-resta-dopo-due-gruppi-di-segmenti) prevede il primo taglio in quattro nuove connessioni guest. Simulati anche i costi per descrittore in NAPI. | Collegare produzione, ACK, code, memoria, TSO, DMA e NAPI dove le osservazioni sono identificabili. |
 | F5.2 | A2, A3, B | Calibrazione aperta. [Previsioni GE0](eth06.md#riserva-predittiva-ge0) fissate prima dei dati. [Riserva consumata](eth06.md#verifica-della-previsione), stesso avvio, nessuna taratura. | Una sola valutazione per sessione. Misurare dispersione, errore assoluto e relativo, copertura e ordine. Riserva separata ETH06-F4-R fra porte. Dichiarare la dipendenza se si condivide l'avvio. |
 | F5.3 | A, A2 | Nessun nuovo coefficiente adottato. | Confrontare errori e inversioni SIM-05. Portare a SIM-07 le ipotesi discriminanti con provenienza, controlli, vecchi profili e limiti. |
+
+### Osservatori di sistema
+
+Sottovoce di [F5](#f5-simulatore-e-previsione) e [F6](#f6-decisioni-e-consegna). Il [censimento di 15 voci](eth06.md#osservatori-e-garanzie) usa le tracce SYS-01 ed ETH-06 e i produttori effettivi della root P4 derivata. La sola duplicazione eliminabile nel testo LCD non risparmia processi. Confrontare frequenza, costo, garanzia aggiunta e riuso per rete, pannello, storage e processi. Distinguere un segnale che invalida la cache dalla prova che autorizza un’azione. La riconnessione procede indipendentemente dal censimento. Nessuna nuova campagna di riposo o apertura di SCHED-01.
 
 ## F6 · Decisioni e consegna
 

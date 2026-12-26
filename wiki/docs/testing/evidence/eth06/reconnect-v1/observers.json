@@ -1,0 +1,312 @@
+{
+  "schema": 1,
+  "ambito": "ETH-06 F5/F6, riesame offline. Nessun dato di costo fisico per singolo osservatore, nessun accesso al banco.",
+  "p1_sha256": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+  "sorgente_delta": "78791991da8c0b6e49b264ad10851ad7465b1928",
+  "scarti_fra_i_20_file_P4": [
+    "usr/sbin/revival-rtorrent",
+    "usr/sbin/revival-torrents"
+  ],
+  "sorgenti_sha256_per_commit": {
+    "e4630be84930d2e8ba6a4597a127235700d662ad": {
+      "buildroot/package/revival-lan-observer/web-watch.c": "38dc2a238fdd8a0f66f33a97a9dd94cdaf5180d51253ee311ab332d2a9db6f7f",
+      "buildroot/package/revival-lan-observer/web-watch-events.h": "92ce812ce8a15e01c4e45ab854256bc15c8216fc6df55fcb59aeab2f7b5e3e0b",
+      "tools/web-watch/discovery/discovery-smb-listening.c": "56298fad970cf59262a8f5af89ebe3dd46504f1b7561b9bd7fc0fdd5ea34a4de",
+      "buildroot/full-system/revival-supervise": "313dfe956fca8536f8ebf1ee65e8ee9730d61bdf25a43e0c443898bc3979d2d9"
+    },
+    "78791991da8c0b6e49b264ad10851ad7465b1928": {
+      "buildroot/full-system/remote-access/remote-access.c": "b03602771af329b6711b2e7dd6b32b77695ab30c775c1ecbb0b667ec8caefc08",
+      "buildroot/full-system/network-change.c": "fa421f072e588ecd0398f1c6b50f106295dcbf9aad3b667d0a720151a523846a",
+      "buildroot/thermal-autonomy/lcd/qcontrol-a125-monitor.patch": "f7edb31132dff8356404d818286819227ec9a6b158568d1e778683d8c1549555",
+      "buildroot/thermal-autonomy/qcontrol-ts41x-chassis.patch": "d9b72742830fc74932b4cd42a6b28b63a68a7a297879928e1a5148b0bfa4c6f4",
+      "buildroot/thermal-autonomy/qcontrol-ts41x-power-button.patch": "b8f1ee4b3ab0a41e190e32cc89e94ab24be29d8594e403cc02cefb89e369f2c5"
+    },
+    "8fa80bc55edc62cf9faaf4d1cc9795b805cfeed9": {
+      "wiki/docs/testing/evidence/eth06/idle-v1/traces.json": "0107c78e7c81b3332f01645cc9582be7e6f02e0dd59751e2ecf1b5e47caf6c01",
+      "wiki/docs/testing/evidence/eth06/web-storage-v1/inputs.json": "ff563e9fdb062387bee0029a26ef508d811ef22ee0144ba2ea6376626e614c01",
+      "wiki/docs/testing/evidence/eth06/web-storage-v1/general.json": "aa4357074f024b96630b9d140c61b2219156a9292a52c84bca89eca2eabf2fa4",
+      "wiki/docs/testing/evidence/eth06/idle-phase-v1/p4-input.json": "fe7c6207820b78f05a05bf1eedb9f129e75a16e6a3e0e6a1079ce8526822a59d",
+      "wiki/docs/testing/evidence/eth06/web-storage-h3-v1/observations.json": "6242c033d91e4663a7fb47d56bd739e90350557e5206a3d04e4264ba624a8c48",
+      "wiki/docs/testing/evidence/eth06/web-storage-h3-v1/p4-boot.json": "3d332dc789223167475aaa61d9d4ae55e42ccc6a67135d006093b1aff8a341e1",
+      "wiki/docs/testing/evidence/eth06/sata-v1/h3.json": "db11f2749033689a87704bd9c6f3ffb0805908146c224cc666a6046caba7edc6",
+      "wiki/docs/testing/evidence/eth06/t0-sata01b-v1/inputs.json": "5577ca98219a41cd6fec1291cd555873450361b2101583481caba00e60d9c0e9"
+    }
+  },
+  "h3": {
+    "config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+    "dtb": "d0f1a865bbe99b5a4d41a97827a1626229eb04851b00c481af2d8aea114488bb",
+    "mv643xx_eth.c": "1898d6741ad3be5a6d1d08d7750cec2e9ea6f0c15a7a70fe94de29a90bcb86dd",
+    "kernel_notes": "9ce679ae4df0c0a17b2d8946589cc843e12a625c8c52ed77a16dbae2bb9fd7b7",
+    "profilo": "CONFIG_INPUT=n, CONFIG_NEW_LEDS=n, CONFIG_PHYLIB=y, CONFIG_MARVELL_PHY=y. USB Copy mpp43 e Reset mpp37, serial0 e serial1 attive. Nessuna attribuzione del LED LAN."
+  },
+  "ricevuta_79d_sha256": "badea8836fdebc7eb3c4879c18319ec86c58ae72dfb84e6b595f2df19f0ba27d",
+  "riscontro_fisico_79d": {
+    "file_verificati": 41,
+    "watcher_verificato": true,
+    "lcd_stage": "ready",
+    "modo_termico": "adaptive",
+    "web": "autonomous",
+    "limite": "Stato al bordo. Nessuna misura ottica o prova di riconnessione."
+  },
+  "file_p1_sha256": {
+    "etc/cron/crontabs/root": "343be260a53d9ae5d48c91587e30c3a6e4e8db57003284258ec4b4d964ad99ce",
+    "etc/init.d/S29revival-lcd": "f089a2bf9aaf2c02356abbb6e87010c2babc7deb5e3d6093edd2ff6e9bf3f113",
+    "etc/init.d/S36revival-thermal": "d09be4c520c2f6dc0cc170e766d763fbc74b67d5f3e72fe96ce2da893f0413df",
+    "etc/init.d/S40revival-network": "ec6e70e982f2726fc82925da446a5b10459e10ec99f4c9e101865f3765f14239",
+    "etc/init.d/S44revival-storage-events": "f7cca3673ec07823f903b69ca7791b60ba798e2e46db237de6c9cf0d1fd04717",
+    "etc/init.d/S52revival-smb": "45c4ae1999117c0065bc7d452390e7f55b867fd204f2f87b6e7d37268d34f04f",
+    "etc/init.d/S53revival-nfs": "ec19efaff9a6569049db4e1eb6331773857dc689adb0b3f698479cfd497a6e70",
+    "etc/init.d/S55revival-observer": "da75f71518f0c398ad467bf6ec573492090137cc804bd7fd1f92058d9d532ef7",
+    "etc/init.d/S57revival-discovery": "70b9a9328ff82ded9aa7a68762db54fb0d35306d444474188a72351c9bd803bc",
+    "etc/init.d/S58revival-supervise": "290187591f594c5e717211ca069ef89bf4bf7d22ac4ccbe0b3ee503aa25c508a",
+    "etc/init.d/S99revival-lcd-ready": "c5838e508645eebec3b910705c9a590e3d87249419342ffefb256d60655dd465",
+    "etc/init.d/rcS": "c202d087452aa5b47cf63732bd68257e89c74d440aa944b1a0e26026c60a17ce",
+    "etc/revival/network-event": "84bb15b43475af38b0c494c16f37cd674a9140da80ecad82f2664365e4fe0ccf",
+    "etc/revival/network-event-lan": "a1b558db8e6308618272d9fc62725d2005d345daa179247901de3610ad6f538f",
+    "sbin/firstboot-network": "6ec725816e02d96dca61bd71354b7e83c31a1d426e65ec6a9f145ba2e1473589",
+    "sbin/mdadm": "dc0fdbc5ba1af6523eaabd1f31da8070407372eeadac5c48450d826982bc46cd",
+    "usr/lib/revival/storage-defaults.tsv": "40eec1bcc983f9b73ccb93867456a15773c87bdc0fbd763190872af83e3f72a4",
+    "usr/lib/revival/storage-protection.sh": "acdb211f65a36b410a2f2555e8574278dce95289273e2d1c18284ae42796aa91",
+    "usr/lib/revival/web-access-policy.sh": "1ecde8e9dfbdc6c0ce0f4e23953be857b441bcf644212c17fca77bc38b8c7d1c",
+    "usr/libexec/revival-observer/amule-gateway.cgi": "3f82f863120f0464835a160462d0a9d73aacb780a04660791384e2e446a49df1",
+    "usr/libexec/revival-observer/revival-observer-auto": "f44aaf112947378c2c7ed0a77dd727b9b41d6fff76710a347ed438a31777db17",
+    "usr/libexec/revival-observer/web-watch": "a33fcb43218136ee511442112fbd20a35c021f2894666b596e38358be022fb75",
+    "usr/libexec/revival-telemetry": "41b67691966f88ba1a7654ac59e1a838ec13aa6359ad61e4498fccd7da572a30",
+    "usr/libexec/revival/chassis/a125-monitor.lua": "de38edb6a1718c9a76ba8f8621e29fe2e28cabeb198bc5e9d9f832c583aa4ef0",
+    "usr/libexec/revival/chassis/qcontrol-lcd": "aa0507823a49b44a53d7735a56c758c866d7a4af8f1f8f46fbef28d64bb9ecb8",
+    "usr/libexec/revival/discovery-smb-listening": "163ae26c4a3765df27e4d0972f69caea4cf860f16352031b7ae3493a3524fa89",
+    "usr/libexec/revival/health-compat.sh": "9c2e547a2f29a4dcf6926d5a6ccef27c7d3a65d326cd28dec04fe2eef0d6a475",
+    "usr/libexec/revival/health-policy.sh": "78b5040a3b10ca9ae5bc125bedbfac4151693a5b0a807d11db35e36edf1860b3",
+    "usr/libexec/revival/network-change": "d1bbb376e488a3582df9de076f512c61f6801219e895d4c1dd02d26b0822b029",
+    "usr/libexec/revival/network-native": "18094269d153b7d4f25712a8db2e3353e0cc3efb5b65e813e4727b3425c84506",
+    "usr/libexec/revival/remote-access": "5270a5a7f591248644aefebbc2ddc140c925aaa6ac86b677b449030415d9b155",
+    "usr/libexec/revival/storage-md-event": "b76c376f2cc6bfee144490cf9ab6e0d567674f20d01e73f4b04e0233f079d993",
+    "usr/libexec/revival/storage-protection": "6f049b00a2f6a6989d4adc874287a95f1dc024a50657bcb52a4ad8c93cba87aa",
+    "usr/libexec/revival/storage-protection-actions": "fd04e32f62dc28a7e853475f8a20f4d8baad24ca9b797af676246a9077d13efc",
+    "usr/libexec/revival/storage-raid-boot": "2935aff8c3c8801582a48aab73876e25519714a1be39e69df6c108af7517e242",
+    "usr/libexec/revival/thermal/fan-sensors.sh": "207d210e38861faf69e24cfdee81b5180edba8486b14637a6bb00e07a4c89ebc",
+    "usr/libexec/revival/thermal/qcontrol-chassis": "cb71dbf9487b27a43224a4f877fa7eff8f1472d6f82b2920ed46aef2e920b373",
+    "usr/libexec/revival/thermal/thermal-checkpoint.sh": "7ca4d7ccfa417e5e47ddcc97ba4b842d3b15bb67b076480aa786d54cb2777d9c",
+    "usr/sbin/revival-amule": "f27832764fb214bfcdd9bc08513041278fe08ed1274993e29c58ba36d249c4c8",
+    "usr/sbin/revival-discovery": "0e349fddbaea50fd3119bf7439551fc7ed11d5e686db152fe8fac91779399133",
+    "usr/sbin/revival-media": "ce14610087906f77cee3764a4953a8d863749f5b97e7c3925c71be653590dbc8",
+    "usr/sbin/revival-nfs-read-only": "3f5314be8a5fbbffadfbcb04430e07ca8a71ed103da11d8a3f4ee4853a76c5d8",
+    "usr/sbin/revival-observer": "aba26eab234f86c1d0e646541894a72c8b36a2d587eefe51fa5b4e57eca3901f",
+    "usr/sbin/revival-rtorrent": "deefaaee28f17b83b25c43d517345218853bd8a38ac1899e0cafef422c7f53b9",
+    "usr/sbin/revival-smb-read-only": "27249e8c9369644cd7856a28e7f7fffe66b6e0da601c5662e8549a307f4676dd",
+    "usr/sbin/revival-storage-events": "881fbf0bce59e4a153d8f9262c21f2f22b04435da61eab9385f136f30adb0a10",
+    "usr/sbin/revival-storage-health-c": "e8939e700b995d19798083f9482e1c4cce06ae5063e5cab6a9007cbbbcd486da",
+    "usr/sbin/revival-storage-maintenance": "b4071c878f4371f4664af9a97d1a3ff183aa0ab9ac6001dd25a53766ca440b44",
+    "usr/sbin/revival-supervise": "313dfe956fca8536f8ebf1ee65e8ee9730d61bdf25a43e0c443898bc3979d2d9",
+    "usr/sbin/revival-torrents": "71a5d972f2cdb2a6eab5a2fadc70a004c9c23829a02eadbc0589942161c0f43c",
+    "usr/share/revival-observer/public/observer.js": "10f2a41b619e986c8b03de50827325145f79582cc5ebde868e892bb2d3e9e38a"
+  },
+  "guest_ARM926": {
+    "idle-v1 auto-full 300 s": {
+      "colonne": [
+        "processi",
+        "thread",
+        "exec",
+        "risvegli",
+        "uscite_CPU",
+        "tempo_CPU_guest_ns"
+      ],
+      "alberi_separati": {
+        "lcd": [
+          56,
+          0,
+          112,
+          1170,
+          1521,
+          4475824319
+        ],
+        "supervise": [
+          378,
+          0,
+          306,
+          567,
+          1867,
+          6149356520
+        ],
+        "discovery": [
+          864,
+          0,
+          720,
+          1870,
+          5146,
+          13223862409
+        ],
+        "web": [
+          1886,
+          0,
+          1220,
+          3911,
+          10350,
+          28949742570
+        ],
+        "tls": [
+          2099,
+          0,
+          1327,
+          3069,
+          10386,
+          31754312347
+        ],
+        "events": [
+          612,
+          0,
+          385,
+          1055,
+          3308,
+          8425517055
+        ],
+        "pic": [
+          171,
+          0,
+          114,
+          421,
+          861,
+          1452737495
+        ],
+        "thermal": [
+          1580,
+          0,
+          1185,
+          4056,
+          10946,
+          22462147525
+        ],
+        "cron_health": [
+          113,
+          0,
+          45,
+          216,
+          639,
+          1393374240
+        ],
+        "storage": [
+          1003,
+          0,
+          390,
+          1752,
+          5294,
+          12282877750
+        ]
+      },
+      "exec_lcd": {
+        "busybox": 56,
+        "sh": 56
+      },
+      "exec_discovery": {
+        "awk": 90,
+        "cat": 36,
+        "flock": 18,
+        "grep": 54,
+        "hostname": 18,
+        "id": 36,
+        "ip": 18,
+        "ls": 18,
+        "mkdir": 18,
+        "readlink": 378,
+        "revival-discovery": 18,
+        "timeout": 18
+      },
+      "limite": "Profilo storico shell con due seriali simulate e storage sintetico. CPU ai cambi di contesto. S40 non misurato."
+    },
+    "web-watch": [
+      {
+        "cpu_ticks": 9,
+        "fds": 3,
+        "involuntary": 0,
+        "mode": "live-poll",
+        "rss_kib": 4492,
+        "seconds": 64.02,
+        "tasks": 0,
+        "voluntary": 32
+      },
+      {
+        "cpu_ticks": 10,
+        "fds": 8,
+        "involuntary": 0,
+        "mode": "live-event",
+        "rss_kib": 4492,
+        "seconds": 64.02,
+        "tasks": 0,
+        "voluntary": 32
+      }
+    ],
+    "discovery_per_8_refresh": [
+      {
+        "cpu_ticks": 441,
+        "name": "stock",
+        "tasks": 368
+      },
+      {
+        "cpu_ticks": 222,
+        "name": "helper",
+        "tasks": 200
+      },
+      {
+        "cpu_ticks": 220,
+        "name": "helper",
+        "tasks": 200
+      },
+      {
+        "cpu_ticks": 445,
+        "name": "stock",
+        "tasks": 368
+      }
+    ],
+    "cpu_figli_us_per_64_eventi_sintetici": {
+      "diretto": [
+        9184,
+        9052
+      ],
+      "inoltro": [
+        15051,
+        14905
+      ]
+    },
+    "salute_6_ingressi_30_s": {
+      "shell-03": {
+        "media_CPU_us": 1077341.8333333333,
+        "media_processi": 121,
+        "sonde_totali": 12
+      },
+      "dynamic-02": {
+        "media_CPU_us": 215103.33333333334,
+        "media_processi": 20,
+        "sonde_totali": 12
+      }
+    }
+  },
+  "TS419_300_s_P0_P3": {
+    "ordine": "P0, P1, P2, P3 in standby, un avvio ciascuna. P3 dopo ripristino rTorrent. Non attribuire i contrasti a una sola lettura.",
+    "tick_busy_totali_task": [
+      [
+        6391,
+        30000,
+        10651
+      ],
+      [
+        6438,
+        29999,
+        10636
+      ],
+      [
+        3456,
+        30000,
+        5566
+      ],
+      [
+        3537,
+        30000,
+        5750
+      ]
+    ]
+  },
+  "riproduzione": [
+    "Leggere i file con git show al commit indicato. Con archivio p1 verificare sha256sum e usare debugfs in sola lettura con cat /PERCORSO per ciascun file. Per H3 servono i reperti originali. Confrontare notes e DTB con il profilo H3 in t0-sata01b-v1, Kconfig in sata-v1.",
+    "Leggere cases.auto-full.windows.300 ed exec_by_service in idle-v1, web.steady e discovery.results in web-storage-v1, fanout.rows in general.json, guest.storage.*.standby in idle-phase-v1. Confrontare solo scenari omogenei. Somma dei tick in posizioni 0,1,2,5,6 sul totale degli otto campi di observations.json, in ordine P0–P3."
+  ]
+}

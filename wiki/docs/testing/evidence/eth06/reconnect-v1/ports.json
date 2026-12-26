@@ -1,0 +1,35 @@
+{
+  "exercised": "passive link status only",
+  "id": "sys01-p4-derived-79h-two-link",
+  "interfaces": {
+    "eth0": {
+      "carrier": true,
+      "driver_port": "mv643xx_eth_port.0",
+      "duplex": "full",
+      "mtu": 1500,
+      "operstate": "up",
+      "speed_mbps": 1000
+    },
+    "eth1": {
+      "carrier": true,
+      "driver_port": "mv643xx_eth_port.1",
+      "duplex": "full",
+      "ipv4_count": 0,
+      "master_present": false,
+      "mtu": 1500,
+      "operstate": "up",
+      "speed_mbps": 1000
+    }
+  },
+  "ipv4_forwarding": false,
+  "ipv4_wildcard_socket_count": 7,
+  "isolated_service_path_verified": false,
+  "management": {
+    "device": "eth0",
+    "mode": "dhcp",
+    "ssh_reachable": true
+  },
+  "payload_exercised": false,
+  "same_boot_as_79d": false,
+  "source": "retrospective transcription of observed one-shot SSH read in B turn 79h"
+}

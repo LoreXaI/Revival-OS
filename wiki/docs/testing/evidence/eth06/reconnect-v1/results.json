@@ -1,0 +1,246 @@
+{
+  "origin": "QEMU ARM926, guest software only",
+  "units": "ms dal ritorno QMP, clock monotono host. Una osservazione per caso. DHCP sul clock della cattura in us.",
+  "windows": {
+    "before-dhcp": [
+      {
+        "down": 3168.2,
+        "carrier": 79.7,
+        "address": null,
+        "route": null,
+        "listener": null,
+        "ssh_ok": null
+      }
+    ],
+    "before-static": [
+      {
+        "down": 3166.6,
+        "carrier": 89.2,
+        "address": 4177.3,
+        "route": 4177.3,
+        "listener": 4177.3,
+        "ssh_ok": 7401.3
+      }
+    ],
+    "dhcp": [
+      {
+        "down": 9561.7,
+        "carrier": 82.4,
+        "address": 1305.0,
+        "route": 1676.3,
+        "listener": 2478.4,
+        "ssh_ok": 2692.9
+      },
+      {
+        "down": 3204.2,
+        "carrier": 82.2,
+        "address": 1331.0,
+        "route": 1698.2,
+        "listener": 2441.2,
+        "ssh_ok": 2655.0
+      },
+      {
+        "down": 86.6,
+        "carrier": 85.7,
+        "address": 2857.3,
+        "route": 3223.5,
+        "listener": 4069.3,
+        "ssh_ok": 4284.7
+      },
+      {
+        "down": 972.1,
+        "carrier": 6085.0,
+        "address": null,
+        "route": null,
+        "listener": null,
+        "ssh_ok": null
+      }
+    ],
+    "static": [
+      {
+        "down": 9568.6,
+        "carrier": 82.9,
+        "address": 3782.2,
+        "route": 3782.2,
+        "listener": 3782.2,
+        "ssh_ok": 4003.9
+      },
+      {
+        "down": 3185.9,
+        "carrier": 83.1,
+        "address": 2798.2,
+        "route": 2798.2,
+        "listener": 2798.2,
+        "ssh_ok": 3010.2
+      },
+      {
+        "down": 86.0,
+        "carrier": 86.4,
+        "address": 5657.5,
+        "route": 5657.5,
+        "listener": 5657.5,
+        "ssh_ok": 5866.7
+      },
+      {
+        "down": 2001.2,
+        "carrier": 6085.2,
+        "address": null,
+        "route": null,
+        "listener": null,
+        "ssh_ok": null
+      }
+    ],
+    "conflict": [],
+    "unavailable": [
+      {
+        "down": 22170.6,
+        "carrier": 81.7,
+        "address": 995.7,
+        "route": 995.7,
+        "listener": 1805.9,
+        "ssh_ok": 2015.8
+      }
+    ],
+    "link-local": [
+      {
+        "down": 3170.0,
+        "carrier": 80.4,
+        "address": 2073.0,
+        "route": 2436.8,
+        "listener": 3270.5,
+        "ssh_ok": 3476.9
+      }
+    ]
+  },
+  "services": {
+    "same": {
+      "sha256": "163ab75bd11de901becf4cea2c087bb260240772a84c669012b89931ca001cfe",
+      "after": [
+        {
+          "t": 48.5194,
+          "event": "https",
+          "stage": "after",
+          "rc": 0,
+          "ok": true
+        },
+        {
+          "t": 48.6511,
+          "event": "smb",
+          "stage": "after",
+          "rc": 0,
+          "ok": true
+        },
+        {
+          "t": 48.806,
+          "event": "nfs",
+          "stage": "after",
+          "ok": true
+        },
+        {
+          "t": 51.2326,
+          "event": "discovery",
+          "stage": "after",
+          "refresh": true,
+          "avahi": true,
+          "wsdd": true,
+          "smb": true,
+          "https": true,
+          "smb_listener": true
+        }
+      ],
+      "last_observed_binds": {
+        "t": 48.1538,
+        "event": "state",
+        "u": 47.01,
+        "carrier": 1,
+        "admin": 1,
+        "owner": 1,
+        "v4": true,
+        "default": true,
+        "smb": [
+          "initial"
+        ],
+        "nfs": [
+          "initial"
+        ],
+        "https": [
+          "initial"
+        ],
+        "ssh": [
+          "initial"
+        ]
+      }
+    },
+    "changed": {
+      "sha256": "90462586450320aee6e37e25d97bd7a8773deaaa126a8f1b41b1632c930c08c5",
+      "after": [
+        {
+          "t": 50.2495,
+          "event": "https",
+          "stage": "after",
+          "rc": 0,
+          "ok": true
+        },
+        {
+          "t": 50.2704,
+          "event": "smb",
+          "stage": "after",
+          "rc": 1,
+          "ok": false
+        },
+        {
+          "t": 58.3933,
+          "event": "nfs",
+          "stage": "after",
+          "ok": false
+        },
+        {
+          "t": 62.9695,
+          "event": "discovery",
+          "stage": "after",
+          "refresh": true,
+          "avahi": true,
+          "wsdd": false,
+          "smb": false,
+          "https": true,
+          "smb_listener": false
+        }
+      ],
+      "last_observed_binds": {
+        "t": 49.8817,
+        "event": "state",
+        "u": 48.72,
+        "carrier": 1,
+        "admin": 1,
+        "owner": 1,
+        "v4": true,
+        "default": true,
+        "smb": [
+          "initial"
+        ],
+        "nfs": [
+          "initial"
+        ],
+        "https": [
+          "second"
+        ],
+        "ssh": [
+          "second"
+        ]
+      }
+    }
+  },
+  "release": "hold",
+  "lcd": [
+    "prima di 5 s conserva la cache",
+    "solo GE1 visibile e pubblicazione GE0 obsoleta mostra GE1",
+    "nessun IPv4",
+    "scelta esplicita del secondo IPv4 sulla stessa porta",
+    "ritorno al primo IPv4"
+  ],
+  "update": [
+    "PASS exact release images installed and rolled back by ARM926 rescue, with identical p2 and GPT",
+    "PASS SWUpdate prepare and authenticated Samba format of both images with read-only incumbent root"
+  ],
+  "P4_idle_300s": null
+}
