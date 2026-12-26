@@ -88,3 +88,11 @@ class Sustained(unittest.TestCase):
             bank_control(dict(bank, source='physical'))
         with self.assertRaises(ValueError):
             bank_control(dict(bank, lost=1))
+
+    def test_alignment_excludes_startup(self):
+        from .replay import cadence
+        rows = [(0, NS, 8 << 20), (NS, 2*NS, 9 << 20), (2*NS, 4*NS, 10 << 20)]
+        stats = cadence(rows)
+        self.assertEqual((stats['aligned_8MiB'], stats['other']), (1, 1))
+        self.assertEqual(stats['offset_B'], 9 << 20)
+        self.assertIsNone(stats['from_2_to_4GiB']['median_ns'])

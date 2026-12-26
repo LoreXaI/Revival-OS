@@ -4,6 +4,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import sys
+from statistics import median
 
 from . import EDGES, MIB, NS, measure, require
 from .scenarios import controls
@@ -78,6 +79,21 @@ def decode(path):
     return traces
 
 
+def cadence(rows):
+    """Post hoc check at the historical 8 MiB geometry, excluding startup."""
+    gaps = [(t-p, offset) for (_, p, offset), (_, t, _) in zip(rows, rows[1:])]
+    worst, pos = max(gaps)
+    slow = [(gap, offset) for gap, offset in gaps if gap >= NS//2]
+    def half(lo, hi):
+        group = [gap for gap, off in slow if lo <= off < hi]
+        return dict(n=len(group), median_ns=median(group) if group else None)
+    return dict(exploratory=True, worst_after_first_ns=worst, offset_B=pos,
+                first_after_start_B=slow[0][1] if slow else None,
+                aligned_8MiB=sum(off % (8*MIB) == 0 for _, off in slow),
+                other=len([1 for _, off in slow if off % (8*MIB)]),
+                before_2GiB=half(0, 2**31), from_2_to_4GiB=half(2**31, 2**32))
+
+
 def guest(receipt, traces):
     require(receipt['root_unchanged'] is True and receipt['transport'] == 'SMB-encrypt',
             'fixture receipt')
@@ -108,6 +124,7 @@ def guest(receipt, traces):
                     'incomplete guest action')
             phase = [marks['dispatch'], marks['done']]
         result[key] = measure(rows, size, phase=phase, reference_Bps=reference if phase else None)
+    result['single']['cadence'] = cadence(traces['single'])
     return result
 
 
