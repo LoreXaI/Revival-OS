@@ -1,0 +1,46 @@
+{
+  "attachments": {
+    "flows.csv": "8f578f6e5b872e469f9309780e55fe1c07ffdfd1105d8941f4b00c5f98b4f1c9"
+  },
+  "campaign": "ETH-06 F4 · TS-419P+ H3, P4 derivata, Linux 6.12.119",
+  "conditions": "Un avvio. GE0 su LAN e GE1 diretta, full duplex 1 Gbit/s, MTU 1500, MSS 1448. TCP in RAM, blocchi verificati da 64 KiB, ritmo imposto. TX e RX dal NAS.",
+  "fit_allowed": false,
+  "limits": "Vista dei dati esistenti, nessuna replica supplementare. Nessuna stima della capacità massima o della CPU di sistema. 83g è la sola riserva F4-R, già valutata.",
+  "origin": "physical",
+  "promotion": false,
+  "reproduce": [
+    "cd tools/kirkwood-sim/qk01",
+    "base=../../../wiki/docs/testing/evidence/eth06",
+    "python3 -B -m eth06.sustained.flows83 \"$base/turn83-v1\" | cmp - \"$base/flows83-v1/flows.csv\"",
+    "python3 -B -m unittest eth06.sustained.test_flows83",
+    "(cd \"$base/flows83-v1\" && sha256sum -c SHA256SUMS.txt)"
+  ],
+  "result": {
+    "dsack": 46,
+    "flows": 22,
+    "paired_flows": 16,
+    "paired_retrans": 27,
+    "rto": 0,
+    "total_retrans": 46,
+    "total_retrans_B": 17296,
+    "verified_MiB": 416
+  },
+  "sources": {
+    "commit": "799c4a14aaf88a41ba398a595ea669dfa61b8056",
+    "exporter": "tools/kirkwood-sim/qk01/eth06/sustained/flows83.py",
+    "exporter_sha256": "0d70a188f5cdc29dabc280e6153482176575fbd81861f4bf1560ad4b4ac60125",
+    "inputs": [
+      "pilot.json",
+      "dual-h3.json",
+      "matrix-83i.json",
+      "matrix-83j.json",
+      "singles.json"
+    ],
+    "path": "wiki/docs/testing/evidence/eth06/turn83-v1/manifest.json",
+    "sha256": "b21935fa3242e9f846c2a70d041d60b5120bd1666e60dbb1a33176df2b225948"
+  },
+  "topic": "eth06",
+  "transform": "Una riga per flow_id. execution distingue il lotto dal nome del piano. Le due righe di una coppia condividono overlap_ns sul monotono del NAS. Campi coppia vuoti nei singoli. Segmenti originali = data_segs_out meno total_retrans.",
+  "units": "Byte utili, MiB/s, tempi locali in ns. CPU del processo NAS in ns e ms/MiB. Contatori TCP del mittente per flusso.",
+  "version": "flows83-v1"
+}

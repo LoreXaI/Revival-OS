@@ -1,5 +1,9 @@
 # Collaudi
 
+**Doppia Ethernet su H3** · [Misure TCP e CSV](eth06.md#misure-tcp-per-porta-e-direzione) · [Una o due porte a pari offerta](eth06.md#quanto-costa-distribuire-la-stessa-offerta-su-due-porte) · [Stato F0–F6](eth06-coverage.md#riesame-dei-35-obiettivi-prima-di-f6)
+
+**SMB e servizi** · [Copia fisica interrotta a 3.520 MiB](eth06.md#copia-lunga-dal-raid-fisico-al-client-linux) · [Letture simultanee nel guest](eth06.md#cosa-cambia-con-piu-read-in-volo) · [Concorrenza con il controllo RAID1](eth06.md#quanto-incide-un-controllo-raid-durante-il-get) · [Riproduzione DLNA](eth06.md#si-interrompe-il-video-mentre-continua-laudio)
+
 **ETH-06** · [Ritmo delle READ su Linux](eth06.md#una-o-due-read-in-volo-cambiano-il-ritmo-delle-consegne) · [SMB oltre 4 GiB e video durante il completamento aMule](eth06.md#trasferimenti-lunghi-e-riproduzione-concorrente) · [P4 su H3, riposo e risveglio](eth06.md#p4-derivata-e-condizioni-del-confronto) · [Riconnessione automatica su F1 e F4](eth06-coverage.md#riconnessione-automatica) · [Osservatori di sistema su F5 e F6](eth06-coverage.md#osservatori-di-sistema)
 
 **S1 su H3.** [Direct e CPU del worker, sei coppie](eth06.md#sei-coppie-stock-e-direct-su-h3) · [Cinque GET consecutivi](eth06.md#cinque-get-consecutivi-su-h3) · [Stock-03 e Direct-03 verificati sul piano funzionale](eth06.md#s1-stock-su-h3-e-confronto-del-worker) · [Costo dei socket AF_ALG](eth06.md#quanto-vale-il-riuso-dei-socket-af_alg) · [Stato e ordine delle verifiche](eth06-coverage.md#prossime-decisioni) · [SATA-02 e riscontro SMART](eth06.md#risveglio-attraverso-uno-stato-ata-incerto) · [Guardiano e censimenti di Samba](eth06.md#guardiano-c-su-h3-e-finestra-sotto-carico).

@@ -1,5 +1,7 @@
 # Revival OS
 
+**Ethernet del TS-419P+** · [22 flussi TCP sulle due Gigabit](testing/eth06.md#misure-tcp-per-porta-e-direzione) · [Copia SMB su RAID1](testing/eth06.md#copia-lunga-dal-raid-fisico-al-client-linux) · [Prove con i servizi in ARM926](testing/eth06.md#servizi-su-due-interfacce-emulati-in-arm926)
+
 **Laboratorio Kirkwood · r5.** [Copertura dei 38 obiettivi ETH-06](testing/eth06-coverage.md) · [Quiete con la correzione storage](testing/eth06.md#quiete-fisica-del-solo-fix-e-costo-delle-chiamate) · [Risveglio SATA-02](testing/eth06.md#risveglio-attraverso-uno-stato-ata-incerto) · [GET escluso e verifica successiva](testing/eth06.md#guardiano-c-su-h3-e-finestra-sotto-carico).
 
 **Simulazione offline.** Parti dal [modello Kirkwood](testing/kirkwood-sim.md) e usa [QK-01](testing/qk01.md) per seguire Linux MD, SMB e NFS dal guest ARM926 ai modelli SATA ed Ethernet. Per la documentazione consolidata consulta la [wiki ufficiale su main](https://github.com/LoreXaI/Revival-OS/blob/main/wiki/docs/index.md).

@@ -8,6 +8,24 @@
 
 **Sul TS-419P+ le due Gigabit hanno lavorato insieme nei quattro versi a 2 e 4 MiB/s per porta.** Le 22 trasmissioni TCP di prova su P4 derivata coprono 416 MiB verificati, inclusi i riferimenti singoli. La capacità massima resta da misurare. Il [pilota 83e](evidence/eth06/turn83-v1/pilot.json) distingue i due versi sequenziali dalla riserva per il traffico simultaneo.
 
+### Misure TCP per porta e direzione
+
+[Scarica i 22 flussi in CSV](evidence/eth06/flows83-v1/flows.csv) · [Origine, unità e riproduzione](evidence/eth06/flows83-v1/manifest.json) · [Impronte SHA-256](evidence/eth06/flows83-v1/SHA256SUMS.txt)
+
+Sul TS-419P+ del 26 dicembre 2026 le ritrasmissioni compaiono solo quando il NAS riceve. La tabella riunisce il pilota, le otto coppie simultanee e i quattro riferimenti singoli dello stesso avvio. TX e RX indicano la direzione vista dal NAS. I contatori TCP sono letti sul mittente, quindi in RX provengono dal PC o dal portatile.
+
+| Porta e direzione | Flussi | MiB verificati | Ritrasmissioni | Byte ritrasmessi | DSACK | RTO |
+|---|---:|---:|---:|---:|---:|---:|
+| GE0 TX | 5 | 96 | 0 | 0 | 0 | 0 |
+| GE1 TX | 6 | 112 | 0 | 0 | 0 | 0 |
+| GE0 RX | 5 | 96 | 22 | 8.272 | 22 | 0 |
+| GE1 RX | 6 | 112 | 24 | 9.024 | 24 | 0 |
+| **Totale** | **22** | **416** | **46** | **17.296** | **46** | **0** |
+
+Delle 46 ritrasmissioni, 27 riguardano il traffico simultaneo, 18 i riferimenti singoli e una il pilota. Il pilota aggiunge 16 MiB per verso solo a GE1. Le porte hanno client e percorsi diversi, quindi questi totali non stabiliscono quale porta sia migliore. Anche la coincidenza numerica con i DSACK non dimostra l'origine delle ritrasmissioni.
+
+Nel CSV `execution` identifica la sessione riuscita. Gli identificativi di flusso conservano il nome del piano, 83f per l'esecuzione 83g e 83h per 83i. Le due righe di una coppia riportano lo stesso intervallo di sovrapposizione. Per calcolare il tempo comune contarlo una sola volta. Per ricavare il costo complessivo dei processi di prova sommare i tempi CPU e dividere per i MiB totali. Le velocità riguardano il trasferimento utile con ritmo imposto.
+
 ### Cosa si osserva sulla seconda porta
 
 Sul nuovo avvio H3 il controllo iniziale ritrova la p1 `a9cf1df4`, 41 file, RAID1 integro senza operazioni in corso e protezione normale. L'identità completa della p2 resta fuori da questo controllo. Entrambe le porte negoziano 1 Gbit/s full duplex, MTU 1500. GE0 conserva la gestione. Il portatile fidato è collegato direttamente a GE1 su una subnet privata /30, senza gateway su questa interfaccia. B ha assegnato al NAS un indirizzo temporaneo con scadenza. La prova riguarda questi due terminali. I quattro listener TCP e tre UDP su indirizzo generico impediscono di estendere il risultato all'isolamento da un peer qualsiasi.
@@ -144,7 +162,8 @@ python3 -B -m eth06.ack83 "$base" | cmp - "$lotto/ack.json"
 python3 -B -m eth06.matrix83 | cmp - "$lotto/forecast.json"
 python3 -B -m eth06.sustained.compare83 "$lotto" | cmp - "$lotto/score.json"
 python3 -B -m eth06.sustained.review83 "$lotto"
-python3 -B -m unittest eth06.sustained.test_review83
+python3 -B -m eth06.sustained.flows83 "$lotto" | cmp - "$base/flows83-v1/flows.csv"
+python3 -B -m unittest eth06.sustained.test_review83 eth06.sustained.test_flows83
 ```
 
 Per ripetere le riduzioni dei contatori bastano gli allegati del ramo. Le console dei guest, le identità degli endpoint e le ricevute integrali restano nell'archivio privato di ETH-06. Le esecuzioni interrotte conservano il loro esito. Nessuna modifica alle impostazioni del NAS, alla candidata o ai parametri del simulatore è proposta sulla sola base di questi dati.
