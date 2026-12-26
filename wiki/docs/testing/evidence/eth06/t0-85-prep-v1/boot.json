@@ -1,0 +1,30 @@
+{
+  "loader": {
+    "kernel_copy_B": 2097152,
+    "root_copy_B": 9437184,
+    "scope": "archived bootcmd only",
+    "tftp_before_kernel": false,
+    "usb_before_kernel": false
+  },
+  "pairs": {
+    "forward": {
+      "dtb_sha256": "5864b79f62f17c212a2459d99eed70e85aee853463e56a6f064c7c7d67e96c9a",
+      "executed": false,
+      "initramfs_B": 16193024,
+      "kernel_B": 1670084,
+      "root_margin_B": 3486126,
+      "static_probe_strings": true
+    },
+    "return": {
+      "dtb_sha256": "d0f1a865bbe99b5a4d41a97827a1626229eb04851b00c481af2d8aea114488bb",
+      "executed": false,
+      "initramfs_B": 16185344,
+      "kernel_B": 1665316,
+      "root_margin_B": 3486946,
+      "static_probe_strings": false
+    }
+  },
+  "physical_authorization": false,
+  "schema": "eth06-direct-85-v1",
+  "scope": "static layout only"
+}

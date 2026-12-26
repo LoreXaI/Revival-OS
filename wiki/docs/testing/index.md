@@ -1,5 +1,7 @@
 # Collaudi
 
+**ETH-T0** · [Recupero, stessa USB e ciclo delle sonde](eth06.md#quale-rischio-comporta-il-passaggio-a-qts) · [Bilancio dei 38 obiettivi](eth06-coverage.md#punto-di-controllo-sui-38-obiettivi)
+
 **Doppia Ethernet su H3** · [Misure TCP e CSV](eth06.md#misure-tcp-per-porta-e-direzione) · [Una o due porte a pari offerta](eth06.md#quanto-costa-distribuire-la-stessa-offerta-su-due-porte) · [Stato F0–F6](eth06-coverage.md#riesame-dei-35-obiettivi-prima-di-f6)
 
 **SMB e servizi** · [Copia fisica interrotta a 3.520 MiB](eth06.md#copia-lunga-dal-raid-fisico-al-client-linux) · [Letture simultanee nel guest](eth06.md#cosa-cambia-con-piu-read-in-volo) · [Concorrenza con il controllo RAID1](eth06.md#quanto-incide-un-controllo-raid-durante-il-get) · [Riproduzione DLNA](eth06.md#si-interrompe-il-video-mentre-continua-laudio)

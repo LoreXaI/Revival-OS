@@ -1,0 +1,37 @@
+{
+  "attachments": {
+    "boot.json": "4ff67b0ca57fb62ce152927434ac3b71356055658f3a289f4d0bd00d6d4d5569",
+    "cycle.json": "1b6910f1215d1eb379dbce7a99a3b57d52ed53fe9125b333adf5c0fa07c47a51",
+    "history.json": "69c1f3024c75d5bdc07d9a471a7cb0e55c240a471d80af6e6747c8d0c2af5cbc",
+    "kit.json": "81d01b2d98e6fa6294e5d47d234d5cb1dd3ddd67687d3fe970ed5cd555426f45"
+  },
+  "campaign": "ETH-06 F2/F5, TS-419P+ H3 and P4, turn 85 offline",
+  "code": "ecd1f96856cd3d14d48224604e20ab1e9f58dad8",
+  "fit_allowed": false,
+  "main": "606f54c9dd4b2cb9458042133d967add26201e87",
+  "physical_turn": false,
+  "reproduce": "tools/kirkwood-sim/qk01/eth06/t0_85/README.md. Reproduction requires original private files. From qk01 run python3 -B -m unittest eth06.t0_85.test_turn for public synthetic tests.",
+  "sources": {
+    "T0.c": "65ccd2cbd5bde7b9ae17bfcb160a3482a218e1ab2769b0f8648091bee2a9726b",
+    "h3_config": "e6f1dd0846f208efe38330dc95c6bc0ce3b46c450e68a847b108ae424d547d06",
+    "private_receipts_sha256": "6ba90e518e6d471c52ab34fb8128a6b78b57138bd464c0004cd9bb53c5bccce3",
+    "receipts": {
+      "config85.json": "7a2005e63639f53caca799f6e25ca619e67c9493c177b929d70ffe075d9e872b",
+      "endpoint85.json": "9b99c66a271226ddc48837f07449f2ff91f68be4a8bac8cd20ccf51627841a4c",
+      "historical85.json": "a2392ab301b2d9e7a2f03b277ccad30e5ef45778c10d5f23d4cd30c988b9500f",
+      "qts-mock85.json": "94278cff8a40e8a556db20702d8a044a294d1eef5d5bc8edb1eae17efae72836",
+      "qts-selector85.json": "33259861d7f22cb34a6d30198d40ecd743a88560292e54b0ae322bd92d5b93d0",
+      "rescue/verdict.log": "8423a7aa1b61eb8dec122590e3bde87314c2322558fab7a8a4408a288f7e360d",
+      "sameusb85.json": "b9d4d08a8136bfacf05c9507c4270795449055beaccd32d7ca39c182e4888ced",
+      "signed-usb.json": "30c4efbc6ce18371aa1801b3b01e7efc2399a0af05cb1e343d8360551a00e955"
+    }
+  },
+  "sources_scope": {
+    "boot.json": "CRC and static checks of archived loader geometry, wrappers, appended DTB and initramfs. No boot.",
+    "cycle.json": "ARM926 userspace shim. Synthetic zero-budget polls and synthetic event stream. No NIC clock or throughput.",
+    "history.json": "Historical archive, first reads paired by session, QTS transitions by archive mtime. Offsets in bytes relative to mtd5. No current device or causal claim.",
+    "kit.json": "Private mock transport, USB regular files, signed p1 rescue replay ARM926, TCP host loopback."
+  },
+  "topic": "eth06",
+  "version": "t0-85-prep-v1"
+}

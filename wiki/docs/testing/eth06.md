@@ -8,6 +8,41 @@
 
 [Cronologia fino a 84e](evidence/eth06/mixed84-v1/review-84e.csv) · [Registro precedente 84b](evidence/eth06/turn84-v1/review-84.csv)
 
+## Quale rischio comporta il passaggio a QTS?
+
+**Il turno 85 si può preparare con una sola USB.** Per il TS-419P+ H3 con P4 derivata, il recupero su una chiavetta simulata ha ricostruito la GPT e le due partizioni byte per byte. Prima di cambiare firmware servono la copia integrale corrente verificata su un supporto esterno, la custodia separata dei dati e della configurazione e il mezzo di recupero disponibile. Questa scheda riguarda esclusivamente la preparazione. Il costo delle sonde, il caricamento effettivo dei componenti diagnostici e il ritorno operativo restano da misurare sul banco.
+
+[Regione NAS Config](evidence/eth06/t0-85-prep-v1/history.json) · [Avvio e layout](evidence/eth06/t0-85-prep-v1/boot.json) · [Kit e rientro simulato](evidence/eth06/t0-85-prep-v1/kit.json) · [Ciclo ARM926](evidence/eth06/t0-85-prep-v1/cycle.json) · [Provenienza e riproduzione](evidence/eth06/t0-85-prep-v1/manifest.json) · [Impronte](evidence/eth06/t0-85-prep-v1/SHA256SUMS.txt)
+
+### I dieci byte di differenza
+
+Nelle 29 sessioni QTS della stessa macchina le due letture iniziali concordano all’interno di ciascuna sessione. Confrontando ogni ingresso con RC11 cambiano esattamente **10 byte su 1.310.720** di mtd5. Tutti ricadono nei metadati ext2. I sei file attivi, l’identità del filesystem e il resto della regione sono identici. Le frequenze sotto contano i 28 passaggi fra acquisizioni QTS adiacenti ordinate per data di archivio. Due confronti sono identici. Includendo anche il primo passaggio da RC11 si aggiunge una variazione per ciascun campo.
+
+| Byte variabili relativi a mtd5 | Campo | Passaggi con variazione su 28 |
+|---|---|---:|
+| `0x42c–0x42e` | `s_mtime`, ora di montaggio | 26 |
+| `0x430–0x432` | `s_wtime`, ora di scrittura del filesystem | 26 |
+| `0x434` | Byte basso di `s_mnt_count`, incremento unitario | 26 |
+| `0x2588–0x258a` | `i_atime` dell’inode 12, ultimo accesso a `customise.conf` | 1 |
+
+La tabella degli inode comincia al blocco 8 di 1.024 byte. Con inode da 128 byte il campo di accesso del dodicesimo è a `8 × 1024 + 11 × 128 + 8`. Il file conserva i suoi 27 byte. Il valore storico di `s_max_mnt_count` è −1. Riferimenti per i campi comuni del formato Linux sono il [superblocco](https://docs.kernel.org/filesystems/ext4/super.html) e la [struttura dell’inode](https://docs.kernel.org/filesystems/ext4/inodes.html).
+
+**Effetti separati.** In tutte le 26 sessioni con doppia rilettura finale, il writer Revival ha conservato l’intera mtd5, il loader, l’ambiente, l’ultimo blocco di mtd1 e RootFS2 rispetto all’ingresso QTS. Tre sessioni hanno solo dati iniziali. La regione di distribuzione QNAP differisce da quella osservata dopo l’avvio QTS. Manca una coppia di letture che racchiuda il solo ripristino vendor sulla P4 corrente. Le variazioni sono compatibili con montaggi e accessi. Gli archivi non isolano la fase che le produce e non offrono una probabilità di perdita per il prossimo ciclo. Il rischio storico per i contenuti risulta basso. Conservare integralmente i confronti, senza escludere questi offset nelle verifiche di scrittura.
+
+### Avvio e rientro con la stessa chiavetta
+
+L’ambiente U-Boot d’archivio supera il controllo CRC. Il percorso ordinario copia 2 MiB di kernel e 9 MiB di RootFS1 dalla NOR. La USB interviene dopo il kernel. H3 ha Ethernet integrata e manca di MTD e kexec. Il soccorso in RAM mantiene il kernel installato. La console passiva ha restituito zero byte. Il caricamento temporaneo via prompt e TFTP rimane privo di prova fisica. Il percorso con precedenti passa dal [recupero QNAP](https://github.com/LoreXaI/Revival-OS/blob/606f54c9dd4b2cb9458042133d967add26201e87/wiki/docs/flows/qnap-recovery.md) e dalla [prima installazione](../flows/first-install.md), con baseline QTS nuova e due letture integrali concordi prima e dopo il writer per ogni tratta.
+
+Il controllo statico distingue l’initrd ext2 vendor dall’initramfs gzip/newc di Revival. Verifica le due coppie, gli indirizzi, il DTB accodato e la riga di comando incorporata. Il margine diagnostico è 164.924 byte entro sette blocchi per il kernel e 3.486.126 byte per RootFS1. Ext4 entra prima di p1 e H3 impedisce lo scaricamento dei moduli. Per osservare `forced_shutdown` serve quindi anche RootFS1 abbinata. Prima del carico verificare sul sistema avviato identità del kernel e del DTB SATA-01B, T0, F2.5, binding SATA, EDMA inizialmente spenta e attributo ext4. Un nome di versione comune non prova la corrispondenza.
+
+La coppia di aggiornamenti p1 firmati supera installazione e rollback nel soccorso ARM926 con p2 e GPT identiche. Il replay su file da 15.461.253.120 byte conserva tutto fuori da p1, ritorna a P4 e recupera anche una GPT di riserva danneggiata artificialmente. Sul supporto fisico identificare e verificare la copia corrente a NAS spento e USB smontata. Durante il funzionamento p2 può cambiare. Il ripristino integrale riporta p2 all’istantanea salvata. Verificare in sequenza soccorso, sola USB, poi vassoi nelle posizioni originali a macchina spenta. Controllare servizio, volume, manutenzioni e protezioni al rientro. Il ripristino della USB non ricostruisce i dati SATA.
+
+### Dalla prova ARM926 alla misura di perturbazione
+
+Con 8 MiB allocati il ciclo sintetico OFF → T0 → T0 con F2.5 → OFF ha prodotto 85 campioni su 8.192 poll per fase attiva e 40.960 eventi nella fase mista. La prima perdita al passo 97 compare al poll 24.833. Il banco ARM simula i poll T0 e gli eventi F2.5 separatamente. La copertura binaria verifica il formato e la logica di cattura. Il tempo e la perturbazione sul Marvell rimangono ignoti.
+
+Il [riduttore del turno 85](https://github.com/LoreXaI/Revival-OS/tree/ecd1f96856cd3d14d48224604e20ab1e9f58dad8/tools/kirkwood-sim/qk01/eth06/t0_85) confronta ciascuna fase con entrambi gli OFF e separa deriva, memoria liberata e riferimento H3. Per F2.5 usare solo RX singolo, socket già stabilito, congelamento dopo l’ACK finale e prima della chiusura. In loopback sono passati il caso ordinario e due arresti. Conservare distinta la verifica indipendente [F5](#quali-previsioni-puo-verificare-eth-t0). Nessuna misura sintetica entra nel lotto fisico. SD1 resta separata.
+
 ## Quali previsioni può verificare ETH-T0?
 
 **Il dato da spiegare è la differenza tra TX e RX a parità di porte.** Nella serie 84a, tenere conto dell'unico core riduce lo scarto in TX da +46,70% a +6,64%. In RX due ipotesi danno quasi lo stesso numero. Servono i contatori interni per distinguere il lavoro per descrittore da quello successivo al raggruppamento dei pacchetti.

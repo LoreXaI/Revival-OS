@@ -1,0 +1,117 @@
+{
+  "adjacent_qts_only": {
+    "adjacent_identical": 2,
+    "distinct_regions": 27,
+    "field_changes": {
+      "inode12_i_atime": 1,
+      "s_mnt_count": 26,
+      "s_mtime": 26,
+      "s_wtime": 26
+    },
+    "mount_increments": {
+      "0": 2,
+      "1": 26
+    },
+    "offset_changes": {
+      "0x2588": 1,
+      "0x2589": 1,
+      "0x258a": 1,
+      "0x42c": 26,
+      "0x42d": 26,
+      "0x42e": 2,
+      "0x430": 26,
+      "0x431": 26,
+      "0x432": 2,
+      "0x434": 26
+    },
+    "pairs": 28,
+    "unclassified_bytes": 0
+  },
+  "current_read": false,
+  "earlier_writer_checks": 2,
+  "extra_older_pair": {
+    "adjacent_identical": 0,
+    "distinct_regions": 1,
+    "field_changes": {
+      "inode12_i_atime": 0,
+      "s_mnt_count": 1,
+      "s_mtime": 1,
+      "s_wtime": 1
+    },
+    "mount_increments": {
+      "-1": 1
+    },
+    "offset_changes": {
+      "0x42c": 1,
+      "0x42d": 1,
+      "0x42e": 1,
+      "0x430": 1,
+      "0x431": 1,
+      "0x432": 1,
+      "0x434": 1
+    },
+    "pairs": 1,
+    "unclassified_bytes": 0,
+    "versus_rc11_bytes_changed": {
+      "7": 1
+    }
+  },
+  "fields": {
+    "inode12_i_atime": [
+      "0x2588",
+      4
+    ],
+    "s_mnt_count": [
+      "0x434",
+      2
+    ],
+    "s_mtime": [
+      "0x42c",
+      4
+    ],
+    "s_wtime": [
+      "0x430",
+      4
+    ]
+  },
+  "history": {
+    "adjacent_identical": 2,
+    "distinct_regions": 27,
+    "field_changes": {
+      "inode12_i_atime": 2,
+      "s_mnt_count": 27,
+      "s_mtime": 27,
+      "s_wtime": 27
+    },
+    "mount_increments": {
+      "0": 2,
+      "1": 27
+    },
+    "offset_changes": {
+      "0x2588": 2,
+      "0x2589": 2,
+      "0x258a": 2,
+      "0x42c": 27,
+      "0x42d": 27,
+      "0x42e": 3,
+      "0x430": 27,
+      "0x431": 27,
+      "0x432": 3,
+      "0x434": 27
+    },
+    "pairs": 29,
+    "unclassified_bytes": 0,
+    "versus_rc11_bytes_changed": {
+      "10": 29
+    }
+  },
+  "mount_limit": -1,
+  "no_post_pair": 3,
+  "order": "archive mtime, first transition from RC11",
+  "physical_authorization": false,
+  "protected_writer_pairs": 26,
+  "region_B": 1310720,
+  "schema": "eth06-config-history-v1",
+  "scope": "historical_only",
+  "vendor_causality": null
+}

@@ -1,0 +1,51 @@
+{
+  "fit_allowed": false,
+  "loopback": [
+    {
+      "case": "complete",
+      "child_reap": "2/2",
+      "outcome": "complete",
+      "same_established_tuple_through_freeze": true
+    },
+    {
+      "case": "arm",
+      "child_reap": "2/2",
+      "outcome": "interrupted",
+      "same_established_tuple_through_freeze": false
+    },
+    {
+      "case": "freeze",
+      "child_reap": "2/2",
+      "outcome": "interrupted",
+      "same_established_tuple_through_freeze": true
+    }
+  ],
+  "manifest_sha256": "6ba90e518e6d471c52ab34fb8128a6b78b57138bd464c0004cd9bb53c5bccce3",
+  "p1_round_trip": "ARM926-rescue",
+  "p1_sha256": {
+    "forward": "77be40441c22fdcd6b416915c8f51cd29660732c47473addc2ec12c51ded6eba",
+    "return": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21"
+  },
+  "physical": false,
+  "qts_mock": {
+    "historical_h3_pairs": 5,
+    "negative_cases": 6,
+    "selector_cases": 6,
+    "simulated_round_trips": 5
+  },
+  "schema": "eth06-kit-offline-85-v1",
+  "signed_routes": [
+    "P4-T0",
+    "T0-P4"
+  ],
+  "simulated_usb": {
+    "bytes": 15461253120,
+    "full_return_gpt_p1_p2_byte_exact": true,
+    "live_authorization": false,
+    "p4_t0_p1_only_protected_outside_p1_byte_exact": true,
+    "scope": "regular files from the historical USB geometry only",
+    "synthetic_gpt_backup_damage_detected": true,
+    "t0_p4_p1_only_return_entire_image_byte_exact": true,
+    "verified_external_backup": true
+  }
+}
