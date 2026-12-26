@@ -16,6 +16,40 @@ Il [controllo offline F3](https://github.com/LoreXaI/Revival-OS/blob/cac3bb6fe04
 
 Per SMB usare un'area dedicata quando serve. Per HTTP, HTTPS e SFTP verificare prima la disponibilità di listener temporanei e percorsi separati. Su H3 il [gestore NFS](https://github.com/LoreXaI/Revival-OS/blob/cf205050549800bd6593fad9b82eab1fc34fc8c7/buildroot/full-system/revival-nfs-read-only#L139-L175) richiede un solo export del volume dati. Un secondo export anche in sola lettura e ristretto al client renderebbe incoerente lo stato del servizio. Verificare in guest il percorso NFS separato. Escludere i tempi del guest dal confronto fisico e lasciare intatti gli export ordinari.
 
+## Una o due READ in volo cambiano il ritmo delle consegne?
+
+**Sì nel guest ARM926.** A parità di client, file e dimensione delle READ, la consegna alterna attese lunghe e brevi soltanto con due richieste in volo nei dieci GET osservati. L'effetto sul NAS rimane da verificare. La domanda riguarda la regolarità sul client Linux. Resta separata dal confronto prestazionale F0.2 e dalla qualifica di un file lungo.
+
+### Dal segnale storico al controllo su P4
+
+Lo [storico di 33 GET](evidence/eth06/read-pairs-v1/result.json) mostra l'alternanza anche nei 15 casi con contatori di ritrasmissione nulli a entrambi gli estremi. La prova [oltre 4 GiB](#trasferimenti-lunghi-e-riproduzione-concorrente) usava un altro osservatore, una pipe a blocchi fino a 64 KiB e l'opzione `-b 1048576`. La sola dimensione delle consegne nella pipe non identifica quante READ siano pendenti.
+
+Due avvii di P4 derivata in QEMU VersatilePB ARM926. Stessa base p1 `a9cf1df4`, dati sintetici su ext4 e MD virtuale, controllo di disponibilità RAID sostituito dalla fixture del guest. Per ogni GET nuova connessione Linux con `smbclient` 4.23.6, cifratura obbligatoria e nuovo file locale in tmpfs. Traccia delle chiamate del client, creazione, completamento e consegna in ordine. Integrità SHA-256 su 49 MiB, sette richieste accettate, sei da 8 MiB e coda da 1 MiB. Nessun credito bloccato. Dimensione massima dichiarata di 8 MiB, identificativo cifrario 1. La profondità osservata conta le richieste fra ritorno della submit e ritorno della ricezione. Non misura il parallelismo nel NAS.
+
+- Nel primo avvio, sei GET esplorativi con buffer rispettivamente predefinito, 8 MiB, 1 MiB, 16 MiB meno 256 byte, 8 MiB e predefinito. Il valore di 1 MiB lascia READ di 8 MiB con una sola richiesta in volo. Il predefinito e 16 MiB meno 256 byte ne consentono due.
+- Nel secondo, ordine e criterio fissati dopo l'esplorazione e prima dell'avvio. Per ogni GET, g1 arriva alla prima consegna, g2 misura l'intervallo successivo e così via. Il margine storico è `min(g3,g5) − max(g2,g4,g6)`. Un valore positivo indica alternanza anche escludendo l'avvio e la coda. La ripetizione richiedeva la concordanza di tutti e quattro i GET.
+
+| Buffer del secondo avvio | READ simultanee massime | g2, g3, g4, g5, g6 in ms | Margine, ms | MiB/s |
+|---|---:|---|---:|---:|
+| 8 MiB | 1 | 669,7 · 693,3 · 669,7 · 676,2 · 682,2 | -6,0 | 11,7996 |
+| Predefinito | 2 | 124,9 · 784,4 · 604,1 · 1233,3 · 126,0 | 180,3 | 11,6007 |
+| Predefinito | 2 | 140,5 · 1219,8 · 122,5 · 1229,9 · 123,6 | 1079,3 | 11,8336 |
+| 8 MiB | 1 | 690,7 · 679,6 · 670,8 · 678,7 · 669,1 | -12,0 | 11,75 |
+
+Con il buffer predefinito la pausa può variare sensibilmente anche fra prove adiacenti. Il margine più vicino a zero va letta insieme alle cinque durate. I due avvii condividono la macchina ospite. Le velocità includono emulazione e osservatore. La differenza fra una e due richieste è una prova funzionale in QEMU, insufficiente per selezionare un buffer di produzione o attribuire la pausa alla CESA.
+
+### Conseguenze per il banco Linux e F2.5
+
+Per distinguere client e servizio basta inizialmente una coppia descrittiva da 49 MiB, finestra predefinita e `-b 8388608`, sulla stessa P4 in RAM. Registrare profondità effettiva, crediti, ordine dei ritorni, byte utili, durata delle scritture, TCP ai due estremi e guardie. Mantenere identici geometria, servizi, gestione dei dischi e osservatori. Qualsiasi cambio di geometria o trasferimento interrotto esclude la coppia. Nessun punteggio se manca un braccio. Le prove lunghe su Linux restano distinte.
+
+**Sul NAS la coppia è ancora da eseguire.** Le [tre verifiche passive](evidence/eth06/depth-v1/admission.json) si sono fermate prima del controllo finale. La prima conserva solo il codice di uscita, la seconda identifica la cache storage. Soltanto la terza distingue stati energetici diversi nella stessa pubblicazione, con dati singolarmente validi. Nessun GET, tutte e tre le autorizzazioni consumate. Per riprendere servono entrambi i dischi in standby naturale e il controllo congiunto di `gate` e `gate-proof` della P4 derivata. La custodia storica verificava solo il primo file. Il cambio delle impronte da solo è insufficiente.
+
+**Una cattura lineare completa da 4–8 GiB supera le capacità nel modello.** Per ognuno dei [28 profili fisici di 49 MiB](evidence/eth06/f25-v2/history.json) si moltiplicano i conteggi modellati per il rapporto fra lunghezze e si arrotonda all'intero superiore. Si mantengono le ipotesi GSO16, GSO4, senza aggregazione e densa, passo 1, senza aggiungere margine. Anche concedendo a una sola porta 524.288 eventi e 65.536 poll, nessun profilo rientra per 4 GB, 4 GiB + 1 MiB o 8 GiB. Nel caso favorevole GSO16 e 4 GiB + 1 MiB servirebbero 958.531–1.281.024 eventi e 194.817–273.998 poll. Le densità storiche includono costi ai bordi e possono cambiare con la durata. È una sensibilità, senza stima della latenza fisica.
+
+Sul file lungo conservare per intero il progresso applicativo Linux. Riservare ETH-T0 con F2.5 a tratti delimitati e marcati o alla storia circolare di un evento compatibile. Uno stop su ritrasmissione può mancare una pausa senza ritrasmissioni. Registrare le perdite e la copertura temporale effettiva. Vietato attribuire il comportamento del GET intero a un estratto del buffer circolare.
+
+[Tempi e impronte del guest](evidence/eth06/depth-v1/guest.json) · [Confronto e capienza](evidence/eth06/depth-v1/results.json) · [Provenienza e replica](evidence/eth06/depth-v1/manifest.json) · [Impronte](evidence/eth06/depth-v1/SHA256SUMS.txt)
+
 ## Trasferimenti lunghi e riproduzione concorrente
 
 **La copia cifrata supera 2 e 4 GiB nella configurazione ARM926 provata. Le due segnalazioni restano aperte sul NAS.** Una copia Windows indicata come 4 GB procedeva a scatti da circa metà file. Durante il salvataggio di aMule il video del film si è interrotto mentre l'audio proseguiva. **La verifica reale prevista usa esclusivamente Linux.** Windows identifica soltanto la segnalazione iniziale. Mancano dimensione esatta, primo offset, protocollo del lettore e una traccia comune ai due estremi.

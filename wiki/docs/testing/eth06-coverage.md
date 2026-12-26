@@ -28,6 +28,8 @@ A ogni lotto chiuso si aggiorna la riga interessata con esito, fonte e prossimo 
 
 ## Prossime decisioni
 
+**Ripresa su P4 derivata, 26 dicembre 2026.** Il [controllo Linux in ARM926](eth06.md#una-o-due-read-in-volo-cambiano-il-ritmo-delle-consegne) separa le READ simultanee dalle connessioni TCP di F1.3. La coppia descrittiva su GE0 richiede due sedute complete, una per profondità, e il controllo della pubblicazione transazionale. La verifica passiva si è fermata sulla disomogeneità degli stati energetici. F0.2 resta sospeso. Si conserva la numerazione delle attività esistenti.
+
 **F0 resta prioritario.** La [quiete fisica](eth06.md#quiete-fisica-del-solo-fix-e-costo-delle-chiamate), la [negoziazione senza login](eth06.md#come-verificare-il-rilascio-delle-risorse-di-samba) e la [parità del censimento](eth06.md#parita-fisica-e-get-s1-da-49-mib) precedono la serie APP-v2. La deriva globale conserva il veto per il giudizio sistemico. I dodici GET restano utilizzabili per il disegno della verifica locale del worker.
 
 1. La [custodia rinnovabile collegata ai GET](eth06.md#progresso-smb-e-rinnovo-della-custodia) supera la prova di cinque trasferimenti e lo stop controllato in ARM926. Il collegamento SSH con guardie e campionatore è verificato in ARM926. Sul NAS [Stock-03](eth06.md#s1-stock-su-h3-e-confronto-del-worker) conferma il provider hardware per un GET.
@@ -111,6 +113,8 @@ L'estensione TX appartiene a F2. L'analisi di RX, NAPI e dei due percorsi simult
 | F2.6 | Concorrenza | Prova GE0 nei due versi acquisita. Interferenza fra porte da misurare. | Controllo GE0, poi F4. Separare attesa, tempo CPU e attività autonoma DMA sul core condiviso. |
 
 ### Turno congiunto ETH-T0 e SATA-01B
+
+Per i GET da 4–8 GiB usare [intervalli F2.5 delimitati](eth06.md#conseguenze-per-il-banco-linux-e-f25) accanto alla traccia completa di progresso Linux. La proiezione sui 28 profili storici eccede la capienza anche a porta singola.
 
 **Piano per F2 e F4 dopo Samba e SYS-01.** H3 originale resta il riferimento esterno. Si prevede una sola configurazione sperimentale, con ETH-T0 v4 e DTB SATA-01B sullo stesso avvio ordinario per OFF → ON → OFF. Il soccorso e il ritorno a H3 sono passaggi distinti. Il numero di RESET dipenderà dalla procedura di recupero. Nessun dispositivo è stato programmato.
 

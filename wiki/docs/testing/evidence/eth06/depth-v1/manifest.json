@@ -1,0 +1,45 @@
+{
+  "schema": "eth06-depth-manifest-v1",
+  "topic": "eth06",
+  "version": "depth-v1",
+  "date": "2026-12-26",
+  "campaign": "ETH-06 F1/F3 80b",
+  "reducer_commit": "7d1710103dc06a8fe1d376a274b2abdea830dc7a",
+  "main_ref": "d1322840750f98ba5873c798cdfee51b44c38632",
+  "source_commit": "78791991da8c0b6e49b264ad10851ad7465b1928",
+  "source_p1": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+  "sources": {
+    "tools/kirkwood-sim/qk01/eth06/sustained/depth.py": "677d023f82476483546f6a4d8dc06c6c028a50beaed2564dcd02358471c091e9",
+    "tools/kirkwood-sim/qk01/eth06/sustained/test_depth.py": "c9fc6ce4f2f3076e8632aaecf637c22e17ead9d61b6637141c58789f07e191d9",
+    "wiki/docs/testing/evidence/eth06/f25-v2/history.json": "e9502f792170b7553b755bf6a5c1ea5d3fadc8503f33eead951a3470093714df",
+    "wiki/docs/testing/evidence/eth06/read-pairs-v1/input.json": "c95fc1aaa3260f2afdede456de894add9471e85719f97bb38f4b4334e2f165ca",
+    "wiki/docs/testing/evidence/eth06/read-pairs-v1/result.json": "e36d23d87bb8b997438010dce2f90201b6800c8ad8aa348045c9e58b61bbd458"
+  },
+  "private_sha256": {
+    "guest.py": "1e6da00820575118fe2008aa987766d72a2952a2b713a70687de780beb54d46c",
+    "reverse.py": "ee68ca1fd875d4551f8e43044ccd11afcf2829e96de4ecacd74bd340c3585bf8",
+    "extract.py": "30827dd3f7c9d14cc8db0404adff1264ec9f131e542793f80249b4ea691d258d",
+    "plan.md": "d17bc21d0030661185d2c2b96c6ef9b4a57638406a42ade207bd83be8bcdbbab",
+    "freeze.sha256": "4f6b89c2e7726974c20c779cc2ebf666c984d25f944b5dfe92e9b3c58c944825",
+    "w1.jsonl": "f80a8e7cce5b9c42ac266d46a6a6a324eb9fa769a7a5a59620fa309416ac0bf2",
+    "w2.jsonl": "1271045f88cc2d12f9cf41ae4d3aa95975dbd992645bf6e9fd0952573b3dab7a",
+    "timeline.c": "85ba2444251bc006e8ec14bc6866c488da05c8be70b73e25fa9907f660b1f5c8",
+    "timeline.so": "16a11b7c3ce2f8ffbf671c9daffc7cf24117303fab68c5d0b4468982084a71ca",
+    "v2.py": "7bfa6f884a85da0b18c8b7dbc205e6cdf47ad2e5fc896609c6672682cfb53c21",
+    "80b-fattibilita.md": "bb5e27a52a01857d3e7ac8edf652f97bb8618d96a1926ea0f77093c860af2c8b"
+  },
+  "attachments": {
+    "guest.json": "8d9636690348d6b452fe3efc7b66faab3d46cb6b75fed3a401b5177dba7dab58",
+    "results.json": "438efdc7ebfeb76d24fc000cd547401a149e4d198086c5776315ac5bed8136c5",
+    "admission.json": "abcbc277ef8b6b508a76f20f8fa07e04c57224be647ffa0b18c47e323ff0b85a"
+  },
+  "conditions": "Linux smbclient 4.23.6 encrypted GET, synthetic 49 MiB, new tmpfs output per session. VersatilePB ARM926, guest RAID1, availability fixture. w1 exploration and w2 predeclared check. No hardware throughput estimate.",
+  "units": "PC monotonic ns relative to begin. Bytes. MiB/s over GET. window_B 0 means default. submit and recv by READ index, sink by delivery. 5 s window absent for GET shorter than 5 s.",
+  "transform": "Validate 30 client records per GET, status, offsets, lengths, credit, SHA-256. Extract end_ns minus begin.start_ns. Reduce by request lifetimes and gaps. Separate physical holds, historical sessions and linear F2.5 projection.",
+  "limitations": "Raw traces and guest harness require private archive. No NAS GET here. No server provider attribution, no fit, no promotion.",
+  "reproduce": [
+    "cd wiki/docs/testing/evidence/eth06/depth-v1 && sha256sum -c SHA256SUMS.txt",
+    "cd tools/kirkwood-sim/qk01 && python3 -B -m eth06.sustained.depth ../../../wiki/docs/testing/evidence/eth06/depth-v1",
+    "cd tools/kirkwood-sim/qk01 && python3 -B -m unittest eth06.sustained.test_depth eth06.sustained.test_sustained"
+  ]
+}

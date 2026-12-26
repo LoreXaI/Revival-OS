@@ -1,6 +1,6 @@
 # Collaudi
 
-**ETH-06** · [SMB oltre 4 GiB e video durante il completamento aMule](eth06.md#trasferimenti-lunghi-e-riproduzione-concorrente) · [P4 su H3, riposo e risveglio](eth06.md#p4-derivata-e-condizioni-del-confronto) · [Riconnessione automatica su F1 e F4](eth06-coverage.md#riconnessione-automatica) · [Osservatori di sistema su F5 e F6](eth06-coverage.md#osservatori-di-sistema)
+**ETH-06** · [Ritmo delle READ su Linux](eth06.md#una-o-due-read-in-volo-cambiano-il-ritmo-delle-consegne) · [SMB oltre 4 GiB e video durante il completamento aMule](eth06.md#trasferimenti-lunghi-e-riproduzione-concorrente) · [P4 su H3, riposo e risveglio](eth06.md#p4-derivata-e-condizioni-del-confronto) · [Riconnessione automatica su F1 e F4](eth06-coverage.md#riconnessione-automatica) · [Osservatori di sistema su F5 e F6](eth06-coverage.md#osservatori-di-sistema)
 
 **S1 su H3.** [Direct e CPU del worker, sei coppie](eth06.md#sei-coppie-stock-e-direct-su-h3) · [Cinque GET consecutivi](eth06.md#cinque-get-consecutivi-su-h3) · [Stock-03 e Direct-03 verificati sul piano funzionale](eth06.md#s1-stock-su-h3-e-confronto-del-worker) · [Costo dei socket AF_ALG](eth06.md#quanto-vale-il-riuso-dei-socket-af_alg) · [Stato e ordine delle verifiche](eth06-coverage.md#prossime-decisioni) · [SATA-02 e riscontro SMART](eth06.md#risveglio-attraverso-uno-stato-ata-incerto) · [Guardiano e censimenti di Samba](eth06.md#guardiano-c-su-h3-e-finestra-sotto-carico).
 

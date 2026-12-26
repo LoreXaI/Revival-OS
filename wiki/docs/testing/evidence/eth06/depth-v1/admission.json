@@ -1,0 +1,55 @@
+{
+  "schema": "eth06-depth-admission-v1",
+  "origin": "physical",
+  "host": "H3 GE0 P4 derived requested, incomplete identity check",
+  "measurements": [],
+  "runs": [
+    {
+      "step": "80",
+      "manifest_sha256": "8e5542e4faf839625b55f23c1421eef4f11b2cff4b6dd8fb62038328eb27e0de",
+      "receipt_sha256": "6a715379fa94f6b01756b2b6249957199b6950584596b02a77e26dc1c542fa44",
+      "receipt": {
+        "failure": "RuntimeError",
+        "reason": null,
+        "remote_rc": 1,
+        "status": "hold"
+      },
+      "consumed": true,
+      "postflight": false,
+      "load": false
+    },
+    {
+      "step": "80a",
+      "manifest_sha256": "26b0c076464fd5a1dda4a782057c2fbc685ef52fa8a915c29f45cf3707ba20e2",
+      "receipt_sha256": "6620abb839f2d736068d0aa7f4d624f88cdbc09d9316652488b846a78a038411",
+      "receipt": {
+        "consumed": true,
+        "first_predicate": "storage-cache",
+        "partial_frames": 2,
+        "remote_rc": 1,
+        "status": "hold",
+        "window_or_load_authorized": false
+      },
+      "consumed": true,
+      "postflight": false,
+      "load": false
+    },
+    {
+      "step": "80c",
+      "manifest_sha256": "521105590d10d117216cc32cc16ea4264b73abf5a1033d85d282e12973cd0b4a",
+      "receipt_sha256": "77a1b953aea9a1d4f19919da5606906dfe04f9c5de3eb42f286238a28367afe4",
+      "receipt": {
+        "consumed": true,
+        "first_predicate": "storage-cache",
+        "partial_frames": 2,
+        "remote_rc": 1,
+        "status": "hold",
+        "storage_predicate": "role-power-mismatch",
+        "window_or_load_authorized": false
+      },
+      "consumed": true,
+      "postflight": false,
+      "load": false
+    }
+  ]
+}
