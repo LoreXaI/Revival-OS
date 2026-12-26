@@ -14,6 +14,8 @@ I [GET cumulativi in ARM926](eth06.md#get-cumulativi-smb-in-arm926) verificano l
 
 ## Riesame dei 35 obiettivi prima di F6
 
+**Campagna aperta.** Il [registro originale](https://github.com/LoreXaI/Revival-OS/blob/97c27dbb9f3fa2df0cd83a00f2d97407b17e623c/wiki/docs/testing/eth06-coverage.md) e quello corrente contengono gli stessi 38 identificativi. Il riesame riguarda le 35 voci F0–F5, comprese le prove bloccate, parziali e solo emulabili nel banco attuale. Le tre voci F6 restano da discutere. Il confronto fisico fra una e due Gigabit è ancora aperto in [F4](#f4-seconda-porta).
+
 Il [bilancio per identificativo](evidence/eth06/pre-f6-v1/review.json) conserva l'ordine e gli obiettivi della revisione 14. Descrive la copertura al turno 82. Gli esiti delle singole prove restano distinti dal giudizio di promozione. I [dati di continuità](eth06.md#continuita-dei-trasferimenti-prima-di-f6) comprendono misure sul client Linux e prove funzionali nel guest.
 
 La [copia fisica successiva su RAID1](eth06.md#copia-lunga-dal-raid-fisico-al-client-linux) integra il bilancio congelato. I 3.520 MiB verificati su Linux includono il confine di 2 GiB. Entrambi i trasferimenti sono stati interrotti dalle protezioni storage. Rientro verificato separatamente. F3.4 resta parziale.
@@ -24,7 +26,7 @@ La [copia fisica successiva su RAID1](eth06.md#copia-lunga-dal-raid-fisico-al-cl
 | F1 | GE0 singolo e multistream. SMB e NFS insieme in QEMU | Il ritmo imposto al client non pareggia la domanda effettiva |
 | F2 | Replay dei decoder ETH-T0 e F2.5. Controprova TSO negativa | Servono clock e costo delle sonde su Marvell. Nessun nuovo avvio diagnostico |
 | F3 | Coppia SMB breve e copia parziale su H3, continuità oltre 4 GiB e DLNA con completamento aMule in ARM926 | Restano distinti PUT, provider, lettore reale, peer e manutenzione |
-| F4 | Doppia porta ARM926 con traffico simultaneo e rientro | Mancano isolamento GE1 e controllo indipendente su H3 |
+| F4 | Due porte simultanee in ARM926. Su H3 è verificata la negoziazione a 1 Gbit/s su entrambe | Mancano isolamento GE1, rientro indipendente e confronto fisico a una e due porte |
 | F5 | Replay TX e RX, confronto degli ordinamenti K5 | RX senza coppie informative. Nessun adattamento del modello |
 
 Gli esiti «guest» riguardano il software emulato. «Retained» conserva la prova storica entro il suo profilo. La voce «partial» indica copertura parziale. Le voci «blocked» e «deferred» specificano la condizione ancora necessaria. F6.1–F6.3 restano alla discussione con il responsabile.
@@ -37,7 +39,7 @@ Gli esiti «guest» riguardano il software emulato. «Retained» conserva la pro
 | Trasporto e costo sul servizio | Parziale. Ritrasmissioni osservate in entrambe le direzioni di GE0, anche a flusso singolo. Le ritrasmissioni storiche SMB e NFS riguardano anche la trasmissione. | Incrociare protocollo, direzione, numero di flussi e impatto sulle pause a pari offerta. |
 | Direct, socket e combinazione | Direct riduce la CPU del worker. Il riuso per messaggio ha evidenza supplementare su direct. | Verificare insieme regressioni di servizio e continuità delle protezioni. |
 | Protocollo per impiego e protezione | Aperto. TCP fornisce un riferimento di trasporto. | Confrontare lettura, scrittura e concorrenza per classi di protezione e backend equivalenti. |
-| Capacità aggiunta da GE1 | Aperto. Manca la prova simultanea. | Confrontare una e due porte a carico totale uguale e misurare l'effetto sul servizio GE0. |
+| Capacità aggiunta da GE1 | Aperto. Manca la prova simultanea sul TS-419P+. | Confrontare una e due porte a carico totale uguale e misurare l'effetto sul servizio GE0. |
 | Previsione fuori campione | Parziale. In una sessione GE0 la previsione per raffiche ha errore inferiore in sei casi su sei. | Misurare errori e graduatorie su sessioni mai usate nella stima dei parametri. |
 | Integrazione e consegna | Mantenere H3 nativa. Strumenti, diagnosi e risultati negativi sono riutilizzabili. | Scheda per intervento, regressioni, decisione congiunta e inventario dei limiti per SIM-07. |
 
@@ -186,14 +188,14 @@ B1 e B2 qualificano i percorsi disponibili. B3 segue integrità, salute, manuten
 | F3.1 | TCP sintetico | Riferimenti a uno e due flussi acquisiti in F1. | Riutilizzare le stesse finestre per confrontare i protocolli a pari domanda. |
 | F3.2a | HTTP | [GET ARM926 da 32 MiB](eth06.md#protocolli-e-strumentazione) riuscito. Nessun listener in chiaro attestato su H3. | GET e PUT se disponibili, isolando solo dati sintetici. |
 | F3.2b | HTTPS | [GET statico da p1](eth06.md#https-statico-da-usb) riuscito con TLS 1.3. [GET ARM926 da 32 MiB](eth06.md#protocolli-e-strumentazione) riuscito. Prestazioni e mTLS aperti. | GET e PUT se disponibili. Registrare TLS e cifrario effettivi, incluso ChaCha20 dove supportato. |
-| F3.3 | NFS | Servizio in lettura e scrittura. Mount NFSv3 TCP sotto autofs identificato. Piano sintetico pronto offline. Prova sospesa per isolamento incompleto della radice. | Lettura e scrittura isolate, ritmo controllato e libero, poi concorrenza. |
-| F3.4 | SMB cifrato | [GET RAM-01 escluso](eth06.md#guardiano-c-su-h3-e-finestra-sotto-carico). RAM-05 e 12 GET stock APP-v2 integri. [Stock-03](eth06.md#s1-stock-su-h3-e-confronto-del-worker) conferma Marvell senza ripiego. Direct-02 escluso prima della verifica SHA-256. Direct-03 integro con digest dopo il rientro. Sei coppie da cinque GET per sessione verificate. Beneficio locale del worker confermato. [P4 e proxy](eth06.md#consegne-smb-su-p4-e-ge0) separano il ritmo delle consegne dalla media. | GET e PUT, firma, provider e continuità del socket. Separare diagnosi e prestazione a sonde spente. |
+| F3.3 | NFS | Servizio in lettura e scrittura. Mount NFSv3 TCP sotto autofs identificato. [Scrittura, sincronizzazione e lettura in ARM926](eth06.md#concorrenza-fra-servizi-nel-guest). Su H3 resta da isolare la radice esportata. | Lettura e scrittura isolate, ritmo controllato e libero, poi concorrenza. |
+| F3.4 | SMB cifrato | [GET RAM-01 escluso](eth06.md#guardiano-c-su-h3-e-finestra-sotto-carico). RAM-05 e 12 GET stock APP-v2 integri. [Stock-03](eth06.md#s1-stock-su-h3-e-confronto-del-worker) conferma Marvell senza ripiego. Direct-02 escluso prima della verifica SHA-256. Direct-03 integro con digest dopo il rientro. Sei coppie da cinque GET per sessione verificate. Beneficio locale del worker confermato. [P4 e proxy](eth06.md#consegne-smb-su-p4-e-ge0) separano il ritmo delle consegne dalla media. [Copia RAID1 su H3](eth06.md#copia-lunga-dal-raid-fisico-al-client-linux) interrotta dopo 3.520 MiB verificati. | GET e PUT, firma, provider e continuità del socket. Separare diagnosi e prestazione a sonde spente. |
 | F3.5 | SMB senza cifratura | Condizionato all'isolamento. | Solo dati sintetici e listener separato consentito. Conservare la protezione del servizio ordinario. |
 | F3.6 | SFTP | [Sessione isolata da 64 KiB in ARM926](eth06.md#protocolli-e-strumentazione) riuscita. [Precedenti RC25](performance.md) su profili distinti. | Servizio dati assente nel profilo fisico osservato. Qualificare separatamente il percorso LAN. |
-| F3.7 | DLNA | Demone atteso assente nel profilo osservato. | Riproduzione, pause e interazione con copie verificate. |
+| F3.7 | DLNA | Demone assente nel profilo fisico osservato. [MiniDLNA in ARM926](eth06.md#concorrenza-fra-servizi-nel-guest) con decodifica finale sul PC. | Riproduzione, pause e interazione con copie verificate. |
 | F3.8a | rTorrent | [Precedenti di recheck e hashing](performance.md). | Peer locali controllati, distinguere connessioni, trasferimenti, hash e recheck. |
-| F3.8b | aMule | Bloccato. Demone assente nel profilo osservato. | Peer locali controllati, misurare hashing, trasferimenti e impatto sugli altri servizi. |
-| F3.9 | Storage | Prime misure TCP e SMB in RAM. Due file sintetici da 96 MiB verificati offline. Dischi tornati attivi spontaneamente. Resta il problema di isolamento. Nessuna creazione su RAID1. | Confrontare RAM e RAID1 inattivo con settori MD e membri, distinguendo accettazione, persistenza e drenaggio. |
+| F3.8b | aMule | Demone assente nel profilo fisico osservato. [Completamento isolato in ARM926](eth06.md#concorrenza-fra-servizi-nel-guest) con copia o rinomina. | Peer locali controllati, misurare hashing, trasferimenti e impatto sugli altri servizi. |
+| F3.9 | Storage | Prime misure TCP e SMB in RAM. I due file da 96 MiB sono rimasti offline. Successivamente il [caso F3.4](eth06.md#copia-lunga-dal-raid-fisico-al-client-linux) ha allocato 4 GiB + 1 MiB su RAID1 in una cartella privata. Entrambi i GET sono esclusi. La vista isolata di D non copre NFS. | Confrontare RAM e RAID1 inattivo con settori MD e membri, distinguendo accettazione, persistenza e drenaggio. |
 | F3.10 | Manutenzione | Aperto. | Ripetere solo i casi discriminanti durante un check sano programmato o concordato. Niente ricostruzioni forzate. |
 
 ### Decisioni separate per Samba
@@ -211,11 +213,13 @@ Per ciascuna variante controllare integrità, più client, fork, annullamento, r
 
 ## F4 · Seconda porta
 
+**La capacità aggiunta da GE1 sul Kirkwood è ancora ignota.** Due socket sulla sola GE0 appartengono a F1.3. Per F4 servono misure su ciascuna porta da sola e sulle due insieme, con sovrapposizione verificata. La [build diagnostica F2.5](#turno-congiunto-eth-t0-e-sata-01b) mantiene i limiti di isolamento di H3. Verificare anche la visibilità di entrambe le porte nelle sonde prima di accorpare i turni. La [riconnessione](#f1-lan-e-tcp) resta un controllo funzionale separato.
+
 | ID | Responsabili | Stato e prova | Prossimo riscontro |
 |---|---|---|---|
 | F4.1 | B2, B3 | Originariamente GE1 scollegata, i3 sulla LAN e gestione su GE0. [79h](eth06.md#seconda-porta-e-isolamento-dei-servizi) accerta ora la portante di entrambe le porte. Sette listener su indirizzo generico e isolamento insufficiente su H3. [Prova VETH nel secondo guest](eth06.md#seconda-porta-e-isolamento-dei-servizi) superata con NIC assente. [Due schede PCI emulate](eth06.md#rientro-di-due-schede-pci-nel-guest) superano isolamento UDP, riavvio del guest e restituzione. Il listener aperto mantiene vivo lo spazio di rete. I [selettori del driver](eth06.md#la-sonda-riconosce-una-porta-isolata) divergono fuori da `init_net`. Restano aperti gestione reale e riavvio della r5. | Verificare identità fisica, isolamento dei servizi, profilo locale temporaneo i3 e ritorno indipendente da SSH prima di assegnare un IP o toccare la gestione. A fine turno ripristinare LAN, profilo i3, GE1 e listener. |
-| F4.2 | B, B2 | In attesa dell'isolamento e dell'operatore. | Quiete, entrambe le porte isolate, TX/TX, RX/RX, TX/RX, RX/TX e ordine di partenza invertito. |
-| F4.3 | A2, B1, B2 | Capacità e qualità del servizio aperte. | Offerta uguale per porta, stesso totale e domanda libera. Scambiare ruoli SMB o DLNA e NFS o HTTP, misurare sovrapposizione, starvation e recupero. |
+| F4.2 | B, B2 | [Due avvii ARM926](eth06.md#due-porte-e-confronto-delle-previsioni) con 6 casi singoli e 24 simultanei ciascuno su 8139cp. Matrice fisica Marvell da eseguire dopo F4.1. | Quiete, entrambe le porte isolate, TX/TX, RX/RX, TX/RX, RX/TX e ordine di partenza invertito. |
+| F4.3 | A2, B1, B2 | Limiti di offerta provati nel guest. Mancano capacità aggiunta e qualità dei servizi sul NAS. | Offerta uguale per porta, stesso totale e domanda libera. Scambiare ruoli SMB o DLNA e NFS o HTTP, misurare sovrapposizione, starvation e recupero. |
 
 ## F5 · Simulatore e previsione
 
