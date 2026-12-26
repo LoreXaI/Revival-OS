@@ -1,0 +1,53 @@
+{
+  "counter_order": "rx_bytes rx_packets rx_errors rx_drops tx_bytes tx_packets tx_errors tx_drops",
+  "first_attempt": "preflight not reached, no application traffic, web released, warning reproduced offline",
+  "first_last_smb_sink_ns": [
+    0,
+    3071470408
+  ],
+  "fit": false,
+  "fixture": "P4 H3 temporary servers in RAM, trusted peer, single window",
+  "guarded": true,
+  "https_B": 4194304,
+  "https_pc_envelope_ns": [
+    155471,
+    2082709278
+  ],
+  "https_peer_elapsed_ns": 1307085814,
+  "https_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+  "interfaces": [
+    {
+      "counters": [
+        3723648,
+        6094,
+        0,
+        0,
+        51814625,
+        2748,
+        0,
+        0
+      ],
+      "port": "GE0"
+    },
+    {
+      "counters": [
+        25365,
+        287,
+        0,
+        0,
+        4226643,
+        288,
+        0,
+        0
+      ],
+      "port": "GE1"
+    }
+  ],
+  "origin": "physical",
+  "returned": true,
+  "smb_B": 51380224,
+  "smb_sha256": "aad1a238b705cba837f47119f42a40f58d4271ebc33fff0be04eed37bc908c62",
+  "status": "pass",
+  "storage_io": false,
+  "tls": "TLSv1.3"
+}

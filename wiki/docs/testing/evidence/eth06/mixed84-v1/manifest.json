@@ -1,0 +1,69 @@
+{
+  "attachments": {
+    "mixed.json": "6ca63bad6e633b9505535f49888e79b75a6e7c6f5e11e5e294dd875aa215e0be",
+    "order.json": "192c94489bc54de9e8ec7488ce9638bb9ad7ca31ce5f3e8202a53128c0ffbdbd",
+    "review-84e.csv": "d58a05252d7c7a31cd654631949e6e94ff460cadd8ba46daa7719806e5f6f788",
+    "sd1.json": "36895721ade65e495ca7ce6beb370f5e7aca769360528735de43cd896db22a8b"
+  },
+  "base": "8500f9270a5e1c3df9141e954e0de927c3dc72ab",
+  "campaign": "ETH-06 F4.3 / F3.4 · P4 H3",
+  "code": {
+    "close84_private.py": "3eba60a4c07ff0721c82a94fa88c9dee3c0ab2f421790421c9e4500cfc572419",
+    "deployed_compat_sha256": "9c2e547a2f29a4dcf6926d5a6ccef27c7d3a65d326cd28dec04fe2eef0d6a475",
+    "firmware_source": "857cd0a",
+    "mixed84c.py": "4fd75d80763e74b1a8059feb86b1f81a32b2fe04509da9804e5b7652055294f9",
+    "mixed84c_r3.py": "2a9164ac29e39d74cb936130c0b011ece6b0ff778d7d5e97827e798635e58e5b",
+    "order_replay.py": "945d7c2e1ead95e29351867503cb0a3c8c22c72be4ed331be87ffcb743679b8a",
+    "private_web.py": "377edb3444d8ffe61c8d096aa42158b9137937dd3cdfeb175a85d02306799257",
+    "sd1_arm_fixture": "69a9e784c512512c125e672601fedc5d29e116af992a6e63eed454fffa141ace",
+    "sd1_detached.py": "d1cf14250cff8b5bef34b5a227a356417095cf0f277ce5ce491e1d0f243355b3",
+    "sd1_detached_r2.py": "b09a22b5d327a6e2e375a3f471f81837eaba8619a5fb60334ffd0f4c1eb8f3e8",
+    "sd1_final.py": "09252615691b866dd0d68933ac8afc659b6ee9e879a64ef1daddd4168f271c62",
+    "web84c_warning.py": "8a286f904e300a864d19676bd8f363c1300f3f85f5ae0637973023b17cba5fe6"
+  },
+  "fit_allowed": false,
+  "limits": "Single mixed RAM observation on trusted GE1. No throughput model. SD1 interrupted the RAID tests. No full-size copy admitted through -10.",
+  "p1": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+  "private_reducer_sha256": "dcc18a9e8ec3fd8e332eed0bdf3bd203bab982d2497b7766acc578532bb357f6",
+  "reproduce": [
+    "Verify SHA256SUMS.txt. The physical originals and operator receipts stay private.",
+    "mixed.json: require 0 <= both endpoints of https_pc_envelope_ns <= first_last_smb_sink_ns[1] on the same monotonic Linux client clock. Peer duration is independent. Check complete sizes, zero errors and drops, guards, no MD traffic and return.",
+    "sd1.json: keep both vetoes excluded. First rejection is in source transport; after-f0 is later than the failed health check. Slot index on the wire is one based.",
+    "84e SD1. Last client progress checked against the prefix receipt and 57 archived entries. Compare the three timestamps of the final good sample, veto and subsequent postflight. No full-size GET admitted.",
+    "order.json. Replay archived active-3 fixtures on a temporary synthetic tree. Two healthy members, unchanged gate and proof. Replace the first and both diagnostics before the input, check pending and reverse ordering separately. Compare the host fixture and qemu-arm -cpu arm926, without transfer clocks.",
+    "review-84e.csv appends three deltas to review-84.csv. Original column values and all 38 identifiers unchanged."
+  ],
+  "sources": {
+    "08": {
+      "count": 3,
+      "sha256": "23cba07eda8ac920fb2d2114b346ef04ab4958e9db58b53f8916791ed6cb963a"
+    },
+    "09": {
+      "count": 22,
+      "sha256": "bc796a24a230d141a7cb93768ef608f0140f35dd8b6a9f84c4294c845fd684a9"
+    },
+    "10": {
+      "count": 57,
+      "sha256": "d824c95866c06b7888108f5379c333bc2da98906e6db645c0b186f89b22542bd"
+    },
+    "84c": {
+      "count": 4,
+      "sha256": "d3234f5949191123ee3652ee0c9177bf8e99ff6b9bbbf1ba2d030744891fe778"
+    },
+    "84c-r3": {
+      "count": 50,
+      "sha256": "3fbd173a57997115771ca88062616cb4fa3536536fd189522f6c840e114ff800"
+    },
+    "84d": {
+      "count": 3,
+      "sha256": "ee98d2615f4281878ecfb8895e351cf817081ced8b12a40c884649966c4e0df3"
+    },
+    "84e": {
+      "count": 3,
+      "sha256": "e3ed119a2fae4f66451e8abc8e27f2a71e7e44242d3fe9c0534ad89bf7b9277a"
+    },
+    "prior_review_sha256": "d25920b477147470a64831edd214e23ecf371e703ad3231fa529f087ed13a2da"
+  },
+  "topic": "eth06",
+  "version": "mixed84-v1"
+}

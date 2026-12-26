@@ -1,0 +1,119 @@
+{
+  "admission": [
+    3,
+    3
+  ],
+  "admission_84e": {
+    "directory": "same-empty",
+    "return_09_verified": true,
+    "smart_age_s": [
+      4,
+      4
+    ]
+  },
+  "attempt_08": "ge1-link, before staging, wrong module binding",
+  "attempt_09": {
+    "fixture_released": true,
+    "get_started": false,
+    "host_reply_after_start_ns": 27102477156,
+    "post_smart_age_s": [
+      15,
+      15
+    ],
+    "pre_smart_age_s": [
+      191,
+      191
+    ],
+    "secondary_edge": "block activity, raw counter unavailable",
+    "source_complete": false,
+    "veto": {
+      "admitted": false,
+      "first": {
+        "code": "DIAG_FUTURE",
+        "member": 1
+      },
+      "generation_after": 6938062844230,
+      "generation_before": 6938062844230,
+      "input_uptime_s": 6936,
+      "markers": {
+        "after_veto": {
+          "overflow": "absent",
+          "pending": "absent"
+        },
+        "entry": {
+          "overflow": "absent",
+          "pending": "absent"
+        },
+        "exit": {
+          "overflow": "absent",
+          "pending": "absent"
+        }
+      },
+      "monotonic_ns": 6975542082200,
+      "schema": "storage-veto-sd1",
+      "secondary": null,
+      "sequence": 8
+    }
+  },
+  "attempt_10": {
+    "app_control": "channel_eof",
+    "bytes_delivered": 1098907648,
+    "confirmed": false,
+    "fit": false,
+    "fixture_released": true,
+    "host_reply_after_start_ns": 94038338104,
+    "last_good_attributes_s": [
+      7422,
+      7422
+    ],
+    "last_good_uptime_cs": 765670,
+    "next_attributes_s": [
+      7655,
+      7655
+    ],
+    "next_diag_time_at_veto": null,
+    "next_edge_time_s": 7670,
+    "next_publication_s": 7655,
+    "pc_prefix_released": true,
+    "phase": "GET",
+    "postflight": true,
+    "prefix_sha256": "291c2e0651e784d3d77116844dbd4a29508a483e35acc324d1f946713bdbdbc8",
+    "source_before_age_s": [
+      50,
+      50
+    ],
+    "source_health_samples": 14,
+    "source_ns": 48173762066,
+    "source_size_B": 4296015872,
+    "veto": {
+      "admitted": false,
+      "first": {
+        "code": "DIAG_FUTURE",
+        "member": 1
+      },
+      "generation_after": 7623799125670,
+      "generation_before": 7623799125670,
+      "input_uptime_s": 7622,
+      "markers": {
+        "after_veto": {
+          "overflow": "absent",
+          "pending": "absent"
+        },
+        "entry": {
+          "overflow": "absent",
+          "pending": "absent"
+        },
+        "exit": {
+          "overflow": "absent",
+          "pending": "absent"
+        }
+      },
+      "monotonic_ns": 7660714567410,
+      "schema": "storage-veto-sd1",
+      "secondary": null,
+      "sequence": 25
+    }
+  },
+  "fit": false,
+  "profile": "P4 H3 GE1 detached, SD1"
+}

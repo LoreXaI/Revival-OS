@@ -1,0 +1,34 @@
+{
+  "attachments": {
+    "arm926.json": "67135a6337db6e7149c74b97139540366ec0663e3e65512850900e58d3f87f4d",
+    "h3.json": "494bb71f53cbad68e2cc6a5f2d467eded71a8eb04c8e7339d92a5827141a91bd",
+    "hw1.json": "45ae3408e0344be895d84d38e55a6e1a07ae7737c0c02ca845c1b2bfea0f7101",
+    "origins.json": "b0f2718dd66c3f951fa613adb75e6ab0dfec5465ba872b01a3879cdd6267d857"
+  },
+  "base": "8500f9270a5e1c3df9141e954e0de927c3dc72ab",
+  "campaign": "ETH-06 F2.5 GRO, QK-01 offline",
+  "fit_allowed": false,
+  "p1": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+  "profiles": [
+    "HW1 physical historical TS-419P+ 1.0-rc7 6.12.119, five TCP transfers each way, GE0 MTU 1500, offloads from baseline, NAS clock unreliable. Packet counter deltas only.",
+    "ARM926 8139cp guest, QEMU user network, 8 MiB each, serial control, initial GRO on restored. Captured guest RX via QK-01 filter-dump, prefixes discarded. P4 copy, no ordinary services. No host speed projection.",
+    "H3 physical F1 pre-P4, then 83i/j/k and 84/84a P4 derived. Single core. No per-flow IP counters or per-port GRO outcomes. Exploratory reuse only. F4-R excluded."
+  ],
+  "promotion": false,
+  "reduction": "Intervals are local within a session. No matching absolute clocks. Subtract each ECN group, sum and divide by delta InReceives. For H3 use TCP_INFO and the outer span of the shared processed counter once. Missing direct IPv4 ratio stays null.",
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01 run python3 -B -m eth06.gro ../../../wiki/docs/testing/evidence/eth06/gro-v1",
+    "python3 -B -m unittest test_eth06_gro",
+    "See eth06/gro/README.md. Rebuilding the extracts needs the private snapshots, QEMU harness and physical originals identified by origins.json and pair hashes. No capture cost or per-port H3 aggregation inferred."
+  ],
+  "sources": {
+    "README.md": "60bf3f9cb3c276c5b1e45167f2d5537a553714b10bdca26827a14efde4cdef23",
+    "__init__.py": "d1147d5381d7bbf09bdef59fd54150a9dc45fd466e775196345e51ab8225f4d1",
+    "__main__.py": "9993cbf53a8f383b677de010adf86e183245e2dbd4bb9d901baa48d5e6fa026a",
+    "edges.sh": "5e56580e3e1fc1706bc97a2f3a6bbde4babb39fbb30e1405f727d7f93b7443ac",
+    "receiver.c": "0fd214117445e1a45d35e7aae80c3029b1ecde05d8dcaf374f1ddbb557873f45"
+  },
+  "topic": "eth06",
+  "units": "Cumulative counts at edges. Ratios in segment equivalents per IPv4 SKB or socket data segments per global softnet processing pass. Size B, duration s.",
+  "version": "gro-v1"
+}

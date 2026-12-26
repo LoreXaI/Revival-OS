@@ -4,7 +4,7 @@
 
 [Copertura F0–F6](eth06-coverage.md) · [Collaudi](index.md) · [Decisioni MEM-03](mem03-close.md) · [Simulazione QK-01](qk01.md) · [Sorgenti e test](https://github.com/LoreXaI/Revival-OS/tree/9b50c0a15ddc0e67a9d353ff522a156cbd3ea410/tools/kirkwood-sim/qk01/eth06)
 
-[Bilancio intermedio sui 38 obiettivi](evidence/eth06/turn84-v1/review-84.csv) · [Lettura e limiti del bilancio](eth06-coverage.md#punto-di-controllo-sui-38-obiettivi)
+[Bilancio sui 38 obiettivi al turno 84e](evidence/eth06/mixed84-v1/review-84e.csv) · [Registro precedente 84b](evidence/eth06/turn84-v1/review-84.csv) · [Lettura e limiti del bilancio](eth06-coverage.md#punto-di-controllo-sui-38-obiettivi)
 
 ## Quanto aggiunge la seconda porta sotto carico?
 
@@ -28,6 +28,74 @@ Si dividono i byte utili per l'intervallo dal primo I/O positivo all'ultimo comp
 **La ricezione merita una prova sulle cause.** Sui 256 MiB doppi RX il mittente su GE0 registra 313 ritrasmissioni e 313 DSACK, quello su GE1 303 e 303. Nei singoli si osservano 28 e 53. RTO zero. Nessun pacchetto fuori ordine segnalato da TCP_INFO sui socket riceventi del NAS. I conteggi coincidenti da soli non associano ogni DSACK a una specifica ritrasmissione. Si osservano anche 317 e 322 sonde di perdita nei contatori dei due host mittenti, globali. Servono i tempi degli ACK e il percorso driver per distinguere una conferma tardiva da altri fenomeni.
 
 Durante il doppio RX il campione globale del NAS che segue GE1 misura 736 tick, nessun tick idle e 311 di softirq. Il campione GE0 include più preparazione e si sovrappone al primo. Sommarli conterebbe due volte il lavoro del core. Il singolo RX su ciascuna porta registra già zero tick idle. La disponibilità di CPU è un limite plausibile. Mancano ancora le misure ETH-T0 per attribuire il costo a IRQ, NAPI e completamenti. Questi carichi brevi caratterizzano la capacità raggiunta, senza dimostrare la saturazione sostenuta dei due link.
+
+### Quanto aggrega IPv4 in ricezione?
+
+**Il 30 novembre su HW1 misuriamo 13,70 segmenti equivalenti per SKB IPv4 con un flusso e 9,97 con quattro.** Le dieci coppie di istantanee recuperate contengono le due famiglie di contatori. Su H3 i lotti 83 e 84 conservano un indicatore diverso. La media IPv4 diretta per quei lotti resta mancante. L'esperimento lascia invariati driver, politiche GRO e budget 64/64/64.
+
+#### Che cosa conta Linux 6.12.119
+
+In [ip_rcv_core](https://github.com/gregkh/linux/blob/v6.12.119/net/ipv4/ip_input.c#L470-L504) i percorsi singolo e in lista aggiornano `Ip.InReceives` una volta per SKB. La [macro a 64 bit](https://github.com/gregkh/linux/blob/v6.12.119/include/net/snmp.h#L174-L185) vale anche su ARM a 32 bit. Poco dopo, Linux aggiorna una delle [quattro classi ECN](https://github.com/gregkh/linux/blob/v6.12.119/net/ipv4/proc.c#L117-L120) con il massimo fra 1 e `gso_segs`. Si calcolano i delta prima di dividere.
+
+```text
+segmenti equivalenti = ΔInNoECTPkts + ΔInECT0Pkts + ΔInECT1Pkts + ΔInCEPkts
+media IPv4 = segmenti equivalenti / ΔInReceives
+```
+
+Il denominatore precede alcuni controlli di validità e può aumentare anche quando il numeratore non avanza. Scartare intervalli vuoti, ripartenze, letture incoerenti, errori, scarti e riassemblaggi. La media include anche SKB singoli, traffico di controllo, loopback e altri ingressi IPv4 nello stesso namespace. Il valore dipende anche da eventuali altre forme di aggregazione. Per attribuirlo a GRO occorrono una sorgente controllata, dispositivi e offload noti e una verifica del traffico estraneo. Con due porte la media è comune. `TCPRcvCoalesce` riguarda la coda TCP successiva e `data_segs_in` del socket include la molteplicità dei segmenti dati.
+
+#### Recupero delle finestre HW1
+
+[Dieci coppie storiche](evidence/eth06/gro-v1/hw1.json) · Revival 1.0-rc7, dossier D268, Linux 6.12.119 HW1, mv643xx_eth, MTU 1500, GRO software attivo nell'inventario e GRO hardware spento. Profilo iperf3 TCP, 30 s utili dopo 2 s omessi. Gli estremi di sistema coprono anche preparazione e drenaggio. Le velocità di iperf3 hanno una base temporale diversa. La sigla storica `p4` identifica quattro flussi sul firmware HW1.
+
+| PC verso NAS | Segmenti equivalenti | SKB IPv4 | Media | Passaggi softnet | TCPRcvCoalesce |
+|---|---:|---:|---:|---:|---:|
+| Un flusso A | 2.537.583 | 185.266 | 13,697 | 185.279 | 1.950 |
+| Un flusso B | 2.526.519 | 184.460 | 13,697 | 184.477 | 2.017 |
+| Quattro flussi | 2.537.317 | 254.489 | 9,970 | 254.499 | 46.362 |
+| Finestra richiesta 160 KiB | 2.497.688 | 183.556 | 13,607 | 183.568 | 1.807 |
+| Finestra richiesta 64 KiB | 2.070.460 | 197.154 | 10,502 | 197.161 | 10.514 |
+
+In ricezione, con quattro flussi, una unità è ECT(1). Sommare tutte e quattro le colonne evita di perderla. I pacchetti RX di GE0 differiscono dal numeratore di 19–29 unità. GE1 non riceve traffico, il loopback avanza di 32–36 pacchetti. Gli errori e scarti standard, gli overrun e gli scarti softnet restano a zero. Il MIB Marvell `rx_discard` avanza rispettivamente di 26, 5, 3, 7 e 18. Il rapporto descrive ciò che arriva al livello IP e non recupera le trame scartate a monte. Nei cinque versi inversi la media in ingresso è tra 1,00004 e 1,00005 con traffico di ritorno prevalentemente di controllo. Queste prove sono anteriori alla candidata. La data deriva dalle marche dei file sul PC, poiché l'orologio NAS indicava il 1970. Le impronte dei file sono state calcolate al recupero. Manca una firma contemporanea delle singole coppie.
+
+#### Controprova ARM926
+
+[20 trasferimenti](evidence/eth06/gro-v1/arm926.json) in cinque avvii di VersatilePB con 8139cp e Linux 6.12.119. Root P4 derivata su copia di laboratorio, avvio minimale, una connessione TCP da 8 MiB alla volta, disegno OFF–ON–ON–OFF o inverso. Il ricevente verifica tutti i byte, legge il flag effettivo e ripristina quello iniziale. Il conteggio indipendente usa i prefissi Ethernet di QEMU prima della scheda virtuale.
+
+| GRO nel guest | Copie | Trame IPv4 in ingresso per copia | SKB IPv4 | Rapporto | TCPRcvCoalesce |
+|---|---:|---:|---:|---:|---:|
+| Spento | 10 | 5.749 | 5.749 | 1,000 | 49–52 |
+| Acceso | 10 | 5.749–5.751 | 456–459 | 12,525–12,612 | 6–12 |
+
+La somma ECN coincide con le trame IPv4 in 20/20 casi. Anche con GRO spento la coda TCP continua ad accorpare dati. Campioni NoECT nel guest, altre classi coperte dai test del riduttore. L'ultima sessione conserva in privato le tre tabelle integrali per bordo, con il secondo `snmp` a controllo della stabilità. Le letture precedenti erano selettive. Nessun tempo della 8139cp è trasferito al Marvell.
+
+#### Quanto si può ricostruire su H3
+
+[17 finestre fisiche](evidence/eth06/gro-v1/h3.json) · Il vecchio endpoint apriva entrambi i file e si fermava alla coppia di righe richiesta per `Tcp` e `TcpExt`. Non abbiamo trovato il necessario `Ip` più `IpExt` nei lotti esaminati. I grezzi salvano invece i segmenti dati TCP del ricevente e il primo campo di `softnet_stat`. [Il kernel conta](https://github.com/gregkh/linux/blob/v6.12.119/net/core/dev.c#L5667-L5678) passaggi nello stack, inclusi altri protocolli e possibili ripassaggi. Su questo core singolo si divide la somma dei delta `data_segs_in` per l'intervallo globale esterno, massimo finale meno minimo iniziale. Si contano una volta sola i passaggi comuni. Si usano solo ricezioni omogenee sovrapposte sullo stesso avvio.
+
+- **84a, 256 MiB per porta**. GE0 singola 186.246 / 14.567 = 12,79. GE1 singola 186.497 / 15.900 = 11,73. Doppia 372.705 / 30.444 = 12,24 segmenti dati per passaggio. La doppia è tra le due singole.
+- **F1, sola GE0**. Nei [quattro blocchi a offerta e volume uguali](evidence/eth06/turn83-v1/ack.json), un socket dà 10,53–10,90 e due socket danno 7,64–9,78. Il rapporto diminuisce in tutti i blocchi, come gli IRQ. La CPU occupata cresce in tre blocchi. Vale la pena distinguere quante volte il core attraversa lo stack da quanti interrupt riceve.
+- **Limite della sostituzione**. Su HW1 il denominatore softnet supera quello IPv4 di 7–17 passaggi nelle cinque ricezioni. Nel guest si possono confrontare entrambi i rapporti in 16 finestre. Lo scarto relativo assoluto massimo osservato è 0,49%. Non vale come errore garantito su H3. Anche i bordi di TCP_INFO e softnet sono sequenziali.
+
+#### Decisione prima di ETH-T0
+
+Per le prossime finestre RX dedicate raccogliere su ciascun host le tabelle complete in quiete a inizio e fine. Dalla p1 P4 il percorso verificato di `ethtool` è `/usr/libexec/revival/chassis/ethtool`. Le letture `-k` e `-S` sono state provate nel guest. Verificare su entrambe le NIC fisiche stato attivo, errori, scarti e delta di traffico anche sulla porta estranea. Mantenere separati flussi, clock e costo dell'osservazione. Leggere dal canale di misura già aperto, senza introdurre una nuova sessione a ogni bordo. Nel simulatore mantenere distinti media IPv4, indicatore softnet e valori mancanti. Nessuna taratura né decisione su F6 da questa sola serie.
+
+Conservare ETH-T0 per le domande rimaste aperte. Al ritorno di `napi_gro_receive` ci sono cinque esiti, incluso `GRO_CONSUMED`. `GRO_HELD` lascia aperta la possibilità di un successivo invio singolo. Per la distribuzione servono i completamenti e la dimensione alla consegna. Per le cause occorre distinguere protocollo, limite del bucket, fine del poll e ripetizione del poll. Correlare per porta con budget, refill, IRQ e NAPI e misurare la perturbazione a sonda spenta, accesa e nuovamente spenta. Nessuna estensione del kernel in questa verifica.
+
+[Origini](evidence/eth06/gro-v1/origins.json) · [Manifesto e riproduzione](evidence/eth06/gro-v1/manifest.json) · [Impronte](evidence/eth06/gro-v1/SHA256SUMS.txt)
+
+### SMB e HTTPS procedono insieme sulle due porte fisiche?
+
+**Sì, per la coppia verificata su P4 derivata.** [Esito 84c r3](evidence/eth06/mixed84-v1/mixed.json) su H3, due client Linux e dati in RAM. Il PC ha ricevuto 49 MiB con SMB cifrato dal servizio D su GE0. Il portatile fidato ha ricevuto 4 MiB su GE1 con TLS 1.3 e certificato verificato. Entrambi i contenuti coincidono con i digest attesi.
+
+Sul clock monotono del PC tra la prima e l'ultima consegna al destinatario SMB passano 3.071,470 ms. Il PC avvia la richiesta al portatile a +0,155 ms e ne riceve l'esito a +2.082,709 ms. Anche includendo il controllo remoto la richiesta è contenuta interamente nella finestra SMB. Sul portatile l'operazione HTTPS dura 1.307,086 ms. I due orologi restano indipendenti.
+
+La prima esecuzione si era arrestata prima del carico. Il controllo della configurazione ARM ha riprodotto un avviso per una chiave ignorata, con codice di uscita zero. Il messaggio fisico originale non è disponibile. Tolta la sola chiave nella configurazione temporanea, la verifica offline ha restituito 200 con digest corretto per il file, 403 per radice, percorso estraneo e PUT. La seconda esecuzione fisica ha superato i controlli di standby, sorveglianza e rientro. Nessun I/O MD, errore o scarto delle porte osservato. Rimossi servizi temporanei, indirizzo GE1 e collegamento di controllo. GE0 invariata.
+
+È una verifica funzionale di due servizi temporanei su collegamento fidato. Restano aperti inversione dei ruoli, confronto di latenza rispetto ai singoli servizi, ripetibilità e isolamento verso peer non fidati.
+
+[Provenienza e verifica](evidence/eth06/mixed84-v1/manifest.json) · [Impronte](evidence/eth06/mixed84-v1/SHA256SUMS.txt)
 
 ### Quanto si accorciano le pause dei GET in ARM926?
 
@@ -186,7 +254,7 @@ Ogni caso usa 32 MiB per flusso. Il client verifica i contenuti. La scrittura NF
 | eth0 | 2,788 s | 3,560 s | 0,789 s | 1,239 s | 3,302 s |
 | eth1 | 2,795 s | 3,540 s | 0,781 s | 1,269 s | 3,504 s |
 
-A richiesta libera NFS termina prima del primo MiB SMB. I cronometri includono anche l'avvio del client. Con un intervallo di 125 ms per MiB resta una sovrapposizione anche sottraendo l'intera attesa del primo MiB SMB. I delta per interfaccia confermano il percorso nelle due configurazioni. Resta da misurare la concorrenza dei servizi sui MAC reali.
+A richiesta libera NFS termina prima del primo MiB SMB. I cronometri includono anche l'avvio del client. Con un intervallo di 125 ms per MiB resta una sovrapposizione anche sottraendo l'intera attesa del primo MiB SMB. I delta per interfaccia confermano il percorso nelle due configurazioni. Resta da misurare questa coppia SMB e NFS sui MAC reali.
 
 ### Protocolli e completamento dei download
 
@@ -227,9 +295,19 @@ Per ripetere le riduzioni dei contatori bastano gli allegati del ramo. Le consol
 
 ## Copia lunga dal RAID fisico al client Linux
 
+**[84d con GE1 scollegata](evidence/eth06/mixed84-v1/sd1.json).** La prima esecuzione (-08) caricava ancora il controllo per il cavo collegato. Si è fermata prima della creazione. Corretto il richiamo del controllo nella funzione effettiva, la seconda (-09) ha visto dati SMART di 191 s all'ingresso. La sorgente è stata interrotta al campione 8, +27,102 s. SD1 ha rilevato `DIAG_FUTURE` sul primo disco, indice 1 sul canale, ruolo RAID 0. La diagnostica superava la marca della pubblicazione, con generazione invariata e senza marcatori pending o overflow. Gli attributi erano arrivati a 230 s al campione precedente. Un rinnovo durante la scrittura è compatibile con la soglia termica di 210 s. Il ramo di attivazione preciso resta ignoto.
+
+Il controllo di attività block al rientro è fallito successivamente. Manca il record per individuare il dispositivo. Le ricevute attestano rilascio del file e della vista, chiusura del listener e conservazione della directory. Nessun GET in questi due tentativi. La lettura del solo errore finale avrebbe nascosto il primo veto.
+
+**[84e, tentativo -10](evidence/eth06/mixed84-v1/sd1.json).** La nuova ammissione ha verificato il rientro di -09 e la stessa directory vuota. La generazione di 4.296.015.872 byte è terminata in 48,174 s con 14 controlli validi. Durante il GET, dopo 1.048 MiB ricevuti dal client, SD1 ha fermato la copia al campione 25 (+94,038 s). Ancora `DIAG_FUTURE` sul ruolo 0, stessa generazione ai bordi e marcatori assenti. L'ultimo campione valido riportava attributi a 7.422 s dall'avvio. Al veto l'ingresso pubblicato era a 7.622 s. Sappiamo solo che la diagnostica era più recente. Il controllo finale a 7.670 s ha trovato pubblicazione e attributi a 7.655 s.
+
+Il prefisso sul PC corrisponde al generatore ed è stato rimosso dopo verifica SHA-256. Rientro verificato, con rimozione del file sul NAS, della vista e dei servizi temporanei. La directory privata è stata conservata. Nessun GET lungo confermato, nessun digest integrale e nessuna misura prestazionale ammessa.
+
+**[Riproduzione dell'ordine di pubblicazione](evidence/eth06/mixed84-v1/order.json).** Nella composizione P4, il percorso compatibile aggiorna la diagnostica dei singoli ruoli prima che il valutatore pubblichi l'ingresso comune. Sull'host e con il lettore ARM in emulazione, avanzare la diagnostica del primo ruolo o di entrambi lasciando il vecchio ingresso riproduce `DIAG_FUTURE`. Invertire l'ordine produce `DIAG_SAMPLE`. I due stati coerenti passano e `PENDING` mantiene il veto. Il replay dimostra un meccanismo sufficiente. Per individuare l'ordine fisico esatto mancano le marche intermedie. Prima di ripetere il GET occorre verificare come leggere una generazione coerente preservando le scadenze e tutti i veti SD1.
+
 **[Ammissione 84b](evidence/eth06/turn84-v1/admission-84b.json) su nuovo avvio con seconda porta collegata.** Dopo una lettura dei metadati per membro, entrambi attivi e SMART di 6 secondi, il controllo finale di quiete GE1 non ha confermato l'uguaglianza dei contatori. Uscita 29. Il frame conservato non distingue verso, causa o errore di rilettura. Autorizzazione di sola ammissione consumata, rientro funzionale attestato, nessuna creazione e nessun GET. Le due copie precedenti restano escluse e SD1 resta invariato.
 
-**La copia supera 2 GiB senza un salto nelle pause.** Raggiunge 3.520 MiB prima del veto storage. Sulla P4 derivata `a9cf1df4`, H3 e GE0, il servizio D isolato richiede SMB cifrato. Il solo oggetto di prova misura 4.296.015.872 byte. Il programma registra gli avanzamenti della scrittura sul PC e separa chiusura del client, sincronizzazione e controllo del digest. Il buffer richiesto è di 1 MiB. Le pause alla destinazione includono anche il lavoro locale. La fonte è sintetica, con dati distintivi presso i confini. Prima di quei tratti il contenuto è costituito da zeri. Il confronto riguarda Linux. La copia originale segnalata dall'operatore resta un caso d'uso distinto.
+**Il tentativo -06 supera 2 GiB senza un salto nelle pause.** Raggiunge 3.520 MiB prima del veto storage. Sulla P4 derivata `a9cf1df4`, H3 e GE0, il servizio D isolato richiede SMB cifrato. Il solo oggetto di prova misura 4.296.015.872 byte. Il programma registra gli avanzamenti della scrittura sul PC e separa chiusura del client, sincronizzazione e controllo del digest. Il buffer richiesto è di 1 MiB. Le pause alla destinazione includono anche il lavoro locale. La fonte è sintetica, con dati distintivi presso i confini. Prima di quei tratti il contenuto è costituito da zeri. Il confronto riguarda Linux. La copia originale segnalata dall'operatore resta un caso d'uso distinto.
 
 **Primo trasferimento interrotto a 400 MiB.** La creazione sul RAID1 è riuscita. Il guardiano ha respinto il campione 11 del GET con `DIAG_FUTURE` sul primo membro (indice SD1 1, ruolo RAID 0). L'ultimo campione valido indicava 230 s per gli attributi di entrambi i dischi. La generazione osservata ai bordi del veto era invariata. I controlli di pending e overflow erano negativi all'ingresso, all'uscita e alla controverifica. Al rientro gli attributi di entrambi avevano 10 s.
 
