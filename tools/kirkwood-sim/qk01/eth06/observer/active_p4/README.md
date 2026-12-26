@@ -42,7 +42,20 @@ SMART. La sovrapposizione delle pubblicazioni è provata separatamente con
 barriere. Il decoder originale invocato dalla prova di sovrapposizione
 descrive soltanto i rifiuti.
 
-Prima dell'uso su hardware mancano l'integrazione con il supervisore e il
-suo parser di successo, la copertura temporale end-to-end con le lease,
+Prima dell'uso su hardware mancano l’integrazione con il supervisore completo, il
+controllo dei due ruoli reali, la copertura temporale end-to-end con le lease,
 l'osservazione della pubblicazione spontanea e l'ammissione del file sul
 volume. Il profilo di laboratorio non autorizza il banco.
+
+## Confronto con il decoder storico
+
+Ripetere il comando di check.py sostituendo `check.py` con
+`check_decoder.py "$FRESH_HEALTH"`. Serve l'archivio privato di B con
+`fresh_health.py` e i relativi ingressi verificati per digest. Il test
+esercita gli stessi frame e tredici anomalie aggiuntive. Il profilo attivo
+rifiuta il formato standby. I due diskseq in ordine provengono dalla fixture.
+Nel banco dovranno provenire dal controllo iniziale. Il parser verifica di
+nuovo l'età a fine lettura, conserva gli istanti e passa le età al decoder
+storico solo dopo il successo del C. Una risposta SD1 negativa conserva
+il proprio motivo. La prova riguarda il decoder, senza trasporto remoto,
+orchestrazione del carico o qualifica delle lease.

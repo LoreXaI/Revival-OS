@@ -13,8 +13,8 @@ folder = Path(sys.argv[1]).resolve()
 tree = folder/'source'
 cmd = sys.argv[2:]
 sys.path[:0] = [str(folder), str(tree/'health'), str(tree/'listener')]
-from decode import decode
-from fixture import args, create_health, locked
+from decode import decode, diagnostic_decoder
+from fixture import args, create_health, locked, digest
 from listener_fixture import create_listener
 
 
@@ -37,6 +37,8 @@ def exercise(case, verdict, stop):
         gate = prot/'gate'
         stamps = [3200,3190]
         updates = [0,0]
+        consumer = build(diagnostic_decoder) if 'build' in globals() else None
+        previous = None
         with locked(root), subprocess.Popen(cmd+args(root), stdin=-1, stdout=-1,
                                            stderr=-1) as proc:
             try:
@@ -89,6 +91,12 @@ def exercise(case, verdict, stop):
                     assert select.select([proc.stdout],[],[],5)[0]
                     line = proc.stdout.readline()
                     assert line.endswith(b'\n') and len(line)<256,(case,seq,line)
+                    if consumer:
+                        previous,row = consumer(line[:-1],'health',seq,digest(root),baseline,previous)
+                        if seq==stop and verdict:
+                            assert row['failure']=='remote-storage' and row['storage_veto']['first']['code']==verdict
+                        else:
+                            assert 'failure' not in row and row['attributes_s']==stamps
                     if seq==stop and verdict:
                         assert decode(line[:-1],seq)['first']['code']==verdict,(case,seq,line)
                     else:
