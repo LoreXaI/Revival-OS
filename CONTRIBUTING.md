@@ -20,6 +20,8 @@ Before building in a new clone, exclude local outputs and private records in `.g
 
 ## Review depth
 
+For a new feature, an uncertain failure or a performance claim, follow the [lab method](wiki/docs/testing/metodo-laboratorio.md). Identify the user outcome and invariants, trace the active path, check existing evidence and the best applicable native alternative, then choose the smallest test that can change the decision. Record the reasoning in the existing issue, plan or report. No separate form is needed.
+
 For editorial changes check accuracy, links and rendering. For behavior changes run focused regression tests and describe remaining limits. For boot, storage, recovery, trust, dependencies or CI, identify failure and recovery paths and review the exact code, inputs and workflow changes before approving a run. Reuse earlier results where their dependencies are unchanged. Record which checks need repeating and why. External workflow runs require approval. Release decisions follow the [release procedure](docs/releasing.md).
 
 ## Release branches

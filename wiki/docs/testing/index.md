@@ -9,7 +9,7 @@
 | Prime qualifiche | [XOR/DMA, Linux MD, contesa CESA, cache e regressioni hardware](archivio-hw1.md) |
 | Archivio RC25 | [Qualifica e identità delle immagini storiche](rc25.md) |
 
-Per confrontare le [prestazioni misurate](performance.md) verifica versione, carico e banco di prova. Per documentare una campagna segui il [metodo di deposito degli allegati](metodo-laboratorio.md#dove-depositare-le-prove).
+Per confrontare le [prestazioni misurate](performance.md) verifica versione, carico e banco di prova. Per scegliere quanto verificare in base al rischio usa il [Metodo Revival 1.1](metodo-laboratorio.md#quanto-metodo-serve). Per le campagne segui le [regole di deposito degli allegati](metodo-laboratorio.md#dove-depositare-le-prove).
 
 ## Copertura per ambiente
 
