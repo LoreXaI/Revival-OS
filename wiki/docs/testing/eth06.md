@@ -8,6 +8,67 @@
 
 [Cronologia fino a 84e](evidence/eth06/mixed84-v1/review-84e.csv) · [Registro precedente 84b](evidence/eth06/turn84-v1/review-84.csv)
 
+## Quali previsioni può verificare ETH-T0?
+
+**Il dato da spiegare è la differenza tra TX e RX a parità di porte.** Nella serie 84a, tenere conto dell'unico core riduce lo scarto in TX da +46,70% a +6,64%. In RX due ipotesi danno quasi lo stesso numero. Servono i contatori interni per distinguere il lavoro per descrittore da quello successivo al raggruppamento dei pacchetti.
+
+Il consolidamento F5 riguarda il simulatore sperimentale dopo 84e, H3 Linux 6.12.119 e P4 derivata sul TS-419P+. Le prove fisiche sono quelle storiche. Le previsioni per la nuova build sono ancora da verificare. Nessuna modifica ai coefficienti di produzione, alle politiche del driver o alla candidata.
+
+[CPU e confronto 84a](evidence/eth06/f5-84-v1/core.json) · [Rete e 41 scenari](evidence/eth06/f5-84-v1/network.json) · [Servizi](evidence/eth06/f5-84-v1/services.json) · [Composizione e casi SD1](evidence/eth06/f5-84-v1/preparation.json) · [Previsioni congelate](evidence/eth06/f5-84-v1/forecast.json) · [Fonti e riproduzione](evidence/eth06/f5-84-v1/manifest.json) · [Impronte](evidence/eth06/f5-84-v1/SHA256SUMS.txt)
+
+### Che cosa spiega già il core condiviso?
+
+Stessa dose di 256 MiB per porta, TCP in RAM a domanda libera. Si stimano i tempi del doppio dai due singoli dello stesso avvio. Il modello indipendente usa la maggiore delle due durate. Il modello a core condiviso impone anche il tempo necessario alla somma dei tick occupati nelle due prove singole. Il modello seriale somma le durate. In tutti i casi si dividono 512 MiB per il tempo ottenuto.
+
+| Verso dal NAS | Doppio misurato | Porte indipendenti | Core condiviso | Seriale |
+|---|---:|---:|---:|---:|
+| TX, MiB/s | 152,898 | 224,295 | 163,057 | 112,233 |
+| RX, MiB/s | 69,557 | 126,127 | 67,016 | 67,055 |
+
+In RX ciascun singolo aveva già esaurito il tempo CPU disponibile, 358/358 e 406/406 tick. La vicinanza delle due stime è quindi attesa. I flussi doppi RX si sovrappongono per il 99,68% e i mittenti riportano in totale 616 ritrasmissioni e 616 duplicati DSACK. I totali non identificano i singoli eventi né ne determinano la causa. In TX la sovrapposizione è del 78,92%. Il confronto è retrospettivo, i singoli sono successivi al doppio. Gli intervalli CPU a 100 Hz includono lavoro di fondo. Non si sommano finestre sovrapposte del medesimo host e non si sottrae il 9,09% misurato in standby.
+
+### Quanto lavoro rimane dopo il raggruppamento RX?
+
+Il modello a eventi conserva CPU, DMA, attese e drenaggio separati. In 125 ms a 4 MiB/s, singolo RX, i limiti sintetici di 1, 16 e 32 segmenti per gruppo producono rispettivamente 368, 40 e 24 consegne. In tutti e tre i casi il driver gestisce 368 descrittori e 368 rifornimenti. Gli ACK sono 184 per ipotesi. La simulazione non riproduce la retroazione TCP. I costi di mapping, le cause di flush GRO e la distribuzione osservata restano aperti. R1, R1B e Page Pool restano ipotesi storiche disattivate.
+
+Il replay distingue 20 prove ARM926 su 8139cp, 10 finestre fisiche HW1 e 17 indicatori H3. Sul nuovo avvio misurare ai bordi RX la variazione della somma dei quattro contatori ECN IPv4 divisa per quella di `Ip.InReceives`. Conservare per intero le tabelle anonimizzate, le intestazioni e gli orari delle due letture SNMP che racchiudono netstat. Controllare feature e statistiche di entrambe le interfacce. Anche il canale di gestione contribuisce al namespace. Lasciare la misura mancante se il traffico estraneo non è delimitabile. L'indicatore TCP per incremento di `softnet.processed` resta separato. F2.5 osserva RX prima di GRO.
+
+### Quattro casi GE0 prima delle nuove misure
+
+GE1 scollegata, GE0 IPv4, MTU 1500, MSS 1448, RAM, scritture da 64 KiB, budget 64/64/64 e offload nativi. Ogni riga trasferisce 32 MiB a 4 MiB/s complessivi, circa 8 s. La coppia usa due socket da 16 MiB a 2 MiB/s ciascuno, partenza sincronizzata e sovrapposizione minima del 95%. La tabella riporta previsioni nell'ordine fissato. I poll derivano dal modello a eventi. CPU e IRQ riportano la mediana dei quattro blocchi F1 sul profilo corrispondente.
+
+| Caso | Poll | Ripetizioni per budget | CPU ms/MiB | IRQ/MiB |
+|---|---:|---:|---:|---:|
+| TX singolo | 2.560 | 512 | 123,125 | 107,875 |
+| RX singolo | 6.144 | 0 | 102,344 | 104,500 |
+| RX coppia | 5.632 | 0 | 122,031 | 90,547 |
+| TX coppia | 2.304 | 512 | 105,313 | 97,109 |
+
+- **TCP**. La segmentazione per scrittura prevede 23.552 segmenti complessivi. La segmentazione continua ne prevede 23.173 sul singolo e 23.174 sulla coppia. Conservare il contatore del mittente e le ritrasmissioni separatamente prima della differenza.
+- **TX**. Con gruppi fino a 32 segmenti il modello prevede 1.024 SKB e 47.104 descrittori prodotti. Con gruppi fino a 8 prevede 3.072 SKB. Con un SKB lineare per trama prevede 23.552 descrittori. Separare i descrittori prodotti da quelli recuperati.
+- **RX**. La prima ipotesi dà 9,2 segmenti per SKB IPv4 in entrambi i casi. La previsione alternativa trasferisce esplicitamente le mediane dell'indicatore softnet di F1, 10,65 e 7,94. La trasferibilità è da verificare. Il controllo dei poll ipotizza un poll per IRQ storico.
+- **CPU e IRQ**. Si confrontano la mediana per configurazione e quella comune al verso. Escludendo a turno un intero blocco storico, in RX doppio l'errore assoluto medio sugli IRQ scende da 6,40 a 1,28 per MiB. In RX singolo quello sulla CPU sale da 21,41 a 25,55 ms/MiB. Quattro blocchi storici non bastano a scegliere una politica.
+
+La riserva F4-R è consumata e RX r2 resta senza coppie informative. Ogni nuova sessione madre richiede un avvio distinto. Con un solo avvio usare esclusivamente la validazione `eth06-t0-85-val`. Calibrazione e riserva restano pendenti. Il custode registra gli alias, la cronologia, il commit delle previsioni e le impronte prima dell'apertura delle ricevute. Contare anche casi esclusi e valori mancanti. Confrontare gli errori assoluti solo a copertura completa per metrica. Il punteggio include scarto firmato, dispersione, errore relativo quando definito e inversioni. Gli intervalli storici non sono intervalli di confidenza.
+
+### Quali osservatori entrano nel turno?
+
+A memoria allocata costante confrontare OFF iniziale, T0, T0 con F2.5 sul solo RX singolo, quindi OFF finale. Controllare anche OFF dopo il rilascio. Il riferimento H3 esterno cambia boot e DTB. La previsione primaria riguarda T0 da solo. Registrare costi di CPU e memoria, IRQ, softirq, code, errori, byte confermati e integrità per socket prima di interpretare i tempi.
+
+La banca classica di 256 record per porta riparte dal poll 1, poi seleziona un poll ogni 97. L'ultimo posto corrisponde al poll 24.736, la prima perdita possibile al 24.833. Tenere distinti totali, campioni, poll saltati per disegno e record persi. Il passo fisso può privilegiare determinate fasi. F2.5 ha banche separate e una sola tupla IPv4 per porta in `init_net`. Dimostrare capacità e copertura prima di usare la correlazione. La fase EDMA resta distinta. Il clock locale comune richiede riscontro sulla stessa epoca e porta con estremi inattivi. Conteggi, somme, massimo e ultima attesa da 100 µs in su non ricostruiscono un p99.
+
+**Build sperimentale offline.** La uImage con ETH-T0 v4, F2.5 v2 e DTB SATA-01B occupa 1.670.084 B, con 164.924 B liberi nei sette blocchi. RootFS1 diagnostica contiene 25 moduli e lascia 3.486.126 B. Su 49 moduli di partenza e 1.624 voci della p1 P4 verificate cambiano solo `sata_mv.ko` con EDMA v2 ed `ext4.ko` con `forced_shutdown` in lettura. RootFS1 carica ext4 prima della p1 e H3 impedisce lo scaricamento. Occorre la combinazione coerente, che allinea anche md-mod e CESA nel soccorso. Il replay EDMA host e ARM concorda su 14 comandi e 32.198 operazioni MMIO simulate.
+
+Le cinque coppie storiche di riletture H3, le cinque transizioni con trasporto simulato e i sei veti riprodotti verificano il modello. Il passaggio vendor richiede un riferimento proprio e non garantisce di preservare la configurazione P4 iniziale. Il soccorso USB condivide il kernel NOR. Restano da qualificare controllo indipendente, avvio e ritorno coordinato di kernel, RootFS1 e USB, proteggendo dati, p2 e configurazione. Nessuna immagine installabile o autorizzazione al turno fisico.
+
+### Continuità dei servizi e veto SD1
+
+Per 49 MiB, ridurre il limite di READ da 8 MiB a 256 KiB aumenta le READ da 7 a 196 e le chiamate S1 stimate con riuso da 1.776 a 4.704. Il provider Marvell è attestato in Stock-03. A 12 MiB/s imposti, consegnare insieme due READ da 8 MiB invece di una porta la pausa massima da 0,667 a 1,333 s. Il minimo su un secondo passa da 8 a 0 MiB/s. È una sensibilità sintetica. In 81d il singolo ordine QD2 → QD1 aveva pause massime di 1,141 e 0,662 s. Il caso SMB e HTTPS di 84c prova la sovrapposizione, senza quantificare il costo incrementale.
+
+I 15 stati sintetici SD1 danno lo stesso esito sull'host e con il lettore ARM926 emulato. Anticipare la diagnostica del secondo membro riproduce anche `DIAG_FUTURE` con indice 2. Anticipare il marcatore mantiene il veto `PENDING`. Una variante che sceglie la vecchia diagnostica coerente lascia passare un caso in cui quella nuova riporta un esito SMART negativo sul primo membro. Questa variante è scartata. La correzione richiede una pubblicazione coerente per generazione, con entrambi i ruoli e ogni veto osservabile conservato. Resta esclusa la copia lunga interrotta. Nessuna attesa dopo un veto o variazione delle cadenze 4/1 s.
+
+Per riprodurre le quattro uscite da `tools/kirkwood-sim/qk01` eseguire `python3 -B -m eth06.f5_84 replay`. Per i controlli e il formato delle future ricevute vedere il [protocollo F5](https://github.com/LoreXaI/Revival-OS/tree/ace685b6d32619dba8f02aa9a76b200b82ec2fb8/tools/kirkwood-sim/qk01/eth06/f5_84). Le fixture di preparazione richiedono l'archivio privato. F6 resta da discutere dopo la validazione.
+
 ## Quanto aggiunge la seconda porta sotto carico?
 
 **Sul TS-419P+ il guadagno si concentra in trasmissione.** A domanda libera, 256 MiB per flusso, le due porte insieme portano la media da circa 112 a 153 MiB/s. In ricezione il totale resta fra i due valori singoli. Ciascun gruppo è una sola osservazione. Il carico simultaneo raddoppia i byte del singolo. Restano da verificare la tenuta prolungata, la ripetibilità e l'effetto sui servizi.

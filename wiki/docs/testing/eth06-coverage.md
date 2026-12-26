@@ -265,13 +265,15 @@ Per ciascuna variante controllare integrità, più client, fork, annullamento, r
 
 ## F5 · Simulatore e previsione
 
+**[Consolidamento dopo 84e](eth06.md#quali-previsioni-puo-verificare-eth-t0)**. Il CSV del turno 84 conserva il bilancio storico. La [composizione diagnostica](evidence/eth06/f5-84-v1/preparation.json) è verificata offline. I prerequisiti fisici di F2 restano aperti.
+
 Per i [transitori F3](eth06.md#trasferimenti-lunghi-e-riproduzione-concorrente) allineare i dati TCP di F1 e gli intervalli ETH-T0 di F2.3 solo con incertezza nota. Conservare i casi sintetici separati dai dati per la previsione. Nessun aggiornamento dei coefficienti da queste osservazioni.
 
 | ID | Responsabili | Stato e prova | Prossimo riscontro |
 |---|---|---|---|
-| F5.1 | A1, A2 | [Due porte e geometrie](eth06.md#previsioni-congelate) simulate. [W04](eth06.md#quanto-credito-resta-dopo-due-gruppi-di-segmenti) prevede il primo taglio in quattro nuove connessioni guest. Simulati anche i costi per descrittore in NAPI. | Collegare produzione, ACK, code, memoria, TSO, DMA e NAPI dove le osservazioni sono identificabili. |
-| F5.2 | A2, A3, B | Calibrazione aperta. [Previsioni GE0](eth06.md#riserva-predittiva-ge0) fissate prima dei dati. [Riserva consumata](eth06.md#verifica-della-previsione), stesso avvio, nessuna taratura. | Una sola valutazione per sessione. Misurare dispersione, errore assoluto e relativo, copertura e ordine. La [riserva ETH06-F4-R](eth06.md#due-porte-marvell-attive-insieme) è consumata sullo stesso avvio del pilota. Nessuna seconda selezione. |
-| F5.3 | A, A2 | Nessun nuovo coefficiente adottato. | Confrontare errori e inversioni SIM-05. Portare a SIM-07 le ipotesi discriminanti con provenienza, controlli, vecchi profili e limiti. |
+| F5.1 | A1, A2 | Riprodotti CPU, servizi e 41 scenari a eventi. [Due porte e geometrie](eth06.md#previsioni-congelate) simulate. [W04](eth06.md#quanto-credito-resta-dopo-due-gruppi-di-segmenti) prevede il primo taglio in quattro nuove connessioni guest. Simulati anche i costi per descrittore in NAPI. | Collegare produzione, ACK, code, memoria, TSO, DMA e NAPI dove le osservazioni sono identificabili. |
+| F5.2 | A2, A3, B | [Nuove previsioni GE0](evidence/eth06/f5-84-v1/forecast.json) fissate per quattro casi T0. Con un avvio solo, usare la validazione e lasciare intatte calibrazione e riserva. Calibrazione aperta. [Previsioni GE0](eth06.md#riserva-predittiva-ge0) fissate prima dei dati. [Riserva consumata](eth06.md#verifica-della-previsione), stesso avvio, nessuna taratura. | Una sola valutazione per sessione. Misurare dispersione, errore assoluto e relativo, copertura e ordine. La [riserva ETH06-F4-R](eth06.md#due-porte-marvell-attive-insieme) è consumata sullo stesso avvio del pilota. Nessuna seconda selezione. |
+| F5.3 | A, A2 | Riesame storico di F1 e 84a. In RX la sola banda aggregata non distingue core condiviso e serializzazione. Nessun nuovo coefficiente adottato. | Confrontare errori e inversioni SIM-05. Portare a SIM-07 le ipotesi discriminanti con provenienza, controlli, vecchi profili e limiti. |
 
 ### Osservatori di sistema
 

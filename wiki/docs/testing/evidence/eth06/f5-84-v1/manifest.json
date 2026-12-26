@@ -1,0 +1,47 @@
+{
+  "attachments": {
+    "core.json": "bb0307bafe2fde8dd63c594e2230582e5854e852a7dcc54598dd1403abc3ba69",
+    "forecast.json": "f9393ad59f9751131b86e2356604f5f76b65204cfcdbbfff541a56533998c9ea",
+    "network.json": "9ac22b45a94381a9e07104f1455149f8038fc442775d456fa6aa3cd698511513",
+    "preparation.json": "23bcb87e2f48a621b7a50bb7bd9854c398f3e036464be1af13cec98a44f212ab",
+    "services.json": "fd761b963c078436475de0702a171c2720469dee3e77053a343b8c2ec6d3ff98"
+  },
+  "campaign": "ETH-06 F5 and ETH-T0 offline preparation",
+  "fit_allowed": false,
+  "new_physical_sessions": 0,
+  "promotion": false,
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01 with this evidence present",
+    "python3 -B -m unittest discover -s eth06/f5_84 -t .",
+    "python3 -B -m eth06.f5_84 replay",
+    "Detailed receipt and ledger contract in eth06/f5_84/README.md. External custodian supplies the published forecast commit and SHA before any physical review.",
+    "The private offline preparation extract compares module identities, composition, mock readback and host/ARM SD1 cuts. Independent reproduction requires the original private archives and fixtures."
+  ],
+  "sources": {
+    "code": "ace685b6d32619dba8f02aa9a76b200b82ec2fb8",
+    "input_base": "154b7494e6e56ecb0bc2abf055b1b2e479f13261",
+    "input_sha256": {
+      "depth-h3-v1/observations.json": "3f810fd6dc4107e396b557e864caf65d5f0b4dcd4db4351467540980c1a3be95",
+      "f1111-sd1-v1/block01.json": "aae145e2c89434bc91a7419a6c733c696e277ba720b37f9eef3ffe466594e34b",
+      "finalists-v1/validation.json": "7732d4ec0c01141034dbd7f400a28c76a1054ff14138806dfb34318e66efdac3",
+      "gro-v1/arm926.json": "67135a6337db6e7149c74b97139540366ec0663e3e65512850900e58d3f87f4d",
+      "gro-v1/h3.json": "494bb71f53cbad68e2cc6a5f2d467eded71a8eb04c8e7339d92a5827141a91bd",
+      "gro-v1/hw1.json": "45ae3408e0344be895d84d38e55a6e1a07ae7737c0c02ca845c1b2bfea0f7101",
+      "mixed84-v1/mixed.json": "6ca63bad6e633b9505535f49888e79b75a6e7c6f5e11e5e294dd875aa215e0be",
+      "mixed84-v1/sd1.json": "36895721ade65e495ca7ce6beb370f5e7aca769360528735de43cd896db22a8b",
+      "p4-derived-v1/observation.json": "762aa0360c615707f3f0802036521a6ac34dacd1536747b7999a42c0dff0147b",
+      "repeats-v1/blocks.json": "cfdde01607542340cacc4f2cb79e497035afc1b083230436b8dd4cf158400cac",
+      "repeats-v1/review.json": "500142a30e5378ab2558c904cf9a34cd71c1057ebf98120c5083295bee130d1a",
+      "stock-h3-v1/results.json": "de5efff7587becb023a19c6aedec620a6a74afab30ee4d589d1104dc2b0e489f",
+      "turn83-v1/limits.json": "23b926c20b1547759b7412557c7336cb0bf6f493ddb7f6688c6b0912e0765f84",
+      "turn83-v1/qd83.json": "067850e02939e47c3155be987aa3e20f132ff1b2d22f84aeafe1102e2a80d7d9",
+      "turn84-v1/parallel-arm.json": "b6727a8688f9bb0a8a9a92da13618badf87ab8f19ca1471346288f4607ddcab3",
+      "turn84-v1/plateau-84a.json": "8c4850469e741d21153e5bb8f485e41840cfc709a7f7664f181730ec1e6bf065",
+      "turn84-v1/qd84.json": "d9958bca8b479bd846bc557dc24facc62d72857e543c6321de016e8b898b17b8"
+    },
+    "main": "606f54c9dd4b2cb9458042133d967add26201e87",
+    "offline": "See preparation.json for private B1/B2/B3 and SD1 pins. No images or raw device identifiers."
+  },
+  "topic": "eth06",
+  "version": "f5-84-v1"
+}

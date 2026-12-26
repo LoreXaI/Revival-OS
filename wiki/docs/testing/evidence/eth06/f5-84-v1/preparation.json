@@ -1,0 +1,173 @@
+{
+  "b1_offline_tests": 48,
+  "checks": {
+    "actual_module_loading_tested": false,
+    "boot_qualified": false,
+    "depmod_diagnostics": 0,
+    "installable_bundle": false,
+    "modules_verified": 49,
+    "nor_model": {
+      "divergent_nor_copies_veto": true,
+      "oversize_one_byte_veto": true,
+      "prefix_free_B": 164924,
+      "preserves_eighth_sector": true,
+      "slot_free_B": 427068,
+      "synthetic_roundtrip": [
+        "historical-zero",
+        "generic-ff"
+      ],
+      "uImage_B": 1670084,
+      "uImage_sha256": "b09d179856270e6fe3f5a0f0f5a61a65ff49dc204ccf81ea6b94381294f7f59e"
+    },
+    "release": "6.12.119-lcd-lab-revival-direct-services",
+    "rootfs1_model_gzip_B": 5951058,
+    "rootfs1_model_slot_free_B": 3486126,
+    "runtime_policy_changed": false
+  },
+  "controls": {
+    "p4": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+    "stock_kernel": "180279fab746aa9adb491fd4dc784abf2aa5590e24dbe06dda0d8d420d2a2b6c",
+    "stock_rootfs1": "8c0fe2a5822c8911756de5d0f048e3ca6d54ffce3737d01d7be2ed55da460f9a"
+  },
+  "edma_mock": {
+    "commands": 14,
+    "host_arm_match": true,
+    "mmio_ops": 32198
+  },
+  "private_sha256": {
+    "SHA256SUMS": "caa6f98eab2746c1d07806e9ec632f28b631ff81cc34faf20d3fc21ebc4d314d",
+    "SHA256SUMS.r1": "4a1ab9a01df152d4b70b62cd96e81eb79f8703e965befb94b49a9a21d85118b3",
+    "b1/REVIEW.md": "e71235427771c49515e8c8e8a8abc922a23476d06b2ee48de8a89e8eac227576",
+    "b2/SHA256SUMS": "c0c8261907b9d6ffb7d44fff25a3fe9e68ae52453c834b16d442eb2bdbea5f72",
+    "b2/composition.json": "4d7c7810cf394d786aa10fa2ff1429020c2954b40a682afc8c715c6a0df4d9f2",
+    "b2/edma-replay.log": "48588454898469c2807cc6731208215806c08cfcfc5dbfe0585e0ae9ce8e72a6",
+    "b2/materialized.json": "f087fb50743b7d1fd3cf562f9c50d08aa3c7aaf62673c1c757b7c69b66aa8f44",
+    "b3/recovery-edma.json": "94278cff8a40e8a556db20702d8a044a294d1eef5d5bc8edb1eae17efae72836"
+  },
+  "rescue": {
+    "changed_modules": [
+      "ext4.ko",
+      "marvell-cesa.ko",
+      "md-mod.ko",
+      "sata_mv.ko"
+    ],
+    "module_count": 25
+  },
+  "return_model": {
+    "kind": "local archive replay and mock transport",
+    "live_authorization": false,
+    "matched_historical_H3_readback_pairs": 5,
+    "negative_replays": {
+      "bad final readback": {
+        "reads": 5,
+        "veto": true,
+        "writes_emulated": 1
+      },
+      "direct rollback without vendor baseline": {
+        "reads": 2,
+        "veto": true,
+        "writes_emulated": 0
+      },
+      "initial disagreement": {
+        "reads": 2,
+        "veto": true,
+        "writes_emulated": 0
+      },
+      "missing close marker": {
+        "reads": 3,
+        "veto": true,
+        "writes_emulated": 1
+      },
+      "stage mismatch": {
+        "reads": 3,
+        "veto": true,
+        "writes_emulated": 0
+      },
+      "stale NOR": {
+        "reads": 3,
+        "veto": true,
+        "writes_emulated": 0
+      }
+    },
+    "observed_probe_hardware_pairs": 0,
+    "probe_round_trips_emulated": 5
+  },
+  "revision": "Only B2 README changed between the two inventories. All nine other entries match.",
+  "rig": {
+    "kernel_dtb": "b09d179856270e6fe3f5a0f0f5a61a65ff49dc204ccf81ea6b94381294f7f59e",
+    "modules": {
+      "ext4.ko": "bb83c1c65ca43caaa930206fa53558539f88d9eb3cc4db311fcdf47e1a9c1672",
+      "sata_mv.ko": "7f7546e5d56bf16b32b829c031fa164922d54305e37d8b212818a0ef90fa9dd4"
+    },
+    "p1": "77be40441c22fdcd6b416915c8f51cd29660732c47473addc2ec12c51ded6eba",
+    "rootfs1": "dda59140802c4800e31607816ab747d0bf07b88217c3705b92b6e8a4c0566b46"
+  },
+  "schema": "eth06-t0-prep-v1",
+  "scope": "Verified offline, no boot, signature, installation or physical authorization.",
+  "sd1": {
+    "cuts": {
+      "after": "coherent",
+      "bad_after_commit": {
+        "code": "DIAG_FW",
+        "member": 1
+      },
+      "before": "coherent",
+      "both_first": {
+        "code": "DIAG_FUTURE",
+        "member": 1
+      },
+      "input_first": {
+        "code": "DIAG_SAMPLE",
+        "member": 1
+      },
+      "overflow_published": {
+        "check": 1,
+        "code": "OVERFLOW"
+      },
+      "pending_bad": {
+        "check": 1,
+        "code": "PENDING"
+      },
+      "pending_before_change": {
+        "check": 1,
+        "code": "PENDING"
+      },
+      "pending_both": {
+        "check": 1,
+        "code": "PENDING"
+      },
+      "pending_published": {
+        "check": 1,
+        "code": "PENDING"
+      },
+      "pending_role0": {
+        "check": 1,
+        "code": "PENDING"
+      },
+      "role0_first": {
+        "code": "DIAG_FUTURE",
+        "member": 1
+      },
+      "role1_first": {
+        "code": "DIAG_FUTURE",
+        "member": 2
+      },
+      "stale_view_hides_bad": "coherent",
+      "visible_bad": {
+        "code": "DIAG_FW",
+        "member": 1
+      }
+    },
+    "fixture": "active-3, synthetic file cuts, host and qemu-arm -cpu arm926, no timings",
+    "fixture_sha256": {
+      "arm-fixture": "69a9e784c512512c125e672601fedc5d29e116af992a6e63eed454fffa141ace",
+      "host-fixture": "8dd55865b91a68ea281b60ea39e60707b288679b4871a9e2f3dfe730bae357f9"
+    },
+    "result_sha256": "7ec97594657249576dde922ac59d0e4a3f22f445514185116fb5a2b43b2147f0"
+  },
+  "usb": {
+    "bytes": 134217728,
+    "e2fsck_fn": 0,
+    "filesystem_entries_compared": 1624
+  }
+}

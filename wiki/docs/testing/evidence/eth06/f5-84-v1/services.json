@@ -1,0 +1,425 @@
+{
+  "fit_allowed": false,
+  "guest_arm926": {
+    "mixed": [
+      {
+        "https_pc_ns": 924516782,
+        "id": "both1",
+        "owner_checked": false,
+        "smb_sink_span_pc_ns": 3173917591
+      },
+      {
+        "https_pc_ns": 990620195,
+        "id": "both2",
+        "owner_checked": true,
+        "smb_sink_span_pc_ns": 3299375988
+      }
+    ],
+    "turn83": [
+      {
+        "default_depth": 2,
+        "default_ge_500ms": 4,
+        "default_max_gap_ns": 1425217777,
+        "max_read_B": 8388608,
+        "reads": 7,
+        "single_ge_500ms": 6,
+        "single_max_gap_ns": 710531606
+      },
+      {
+        "default_depth": 4,
+        "default_ge_500ms": 4,
+        "default_max_gap_ns": 1265029636,
+        "max_read_B": 4194304,
+        "reads": 13,
+        "single_ge_500ms": 0,
+        "single_max_gap_ns": 352771712
+      },
+      {
+        "default_depth": 16,
+        "default_ge_500ms": 0,
+        "default_max_gap_ns": 224674010,
+        "max_read_B": 1048576,
+        "reads": 49,
+        "single_ge_500ms": 0,
+        "single_max_gap_ns": 100358905
+      },
+      {
+        "default_depth": 16,
+        "default_ge_500ms": 0,
+        "default_max_gap_ns": 340259389,
+        "max_read_B": 1048576,
+        "reads": 49,
+        "single_ge_500ms": 0,
+        "single_max_gap_ns": 100298974
+      },
+      {
+        "default_depth": 4,
+        "default_ge_500ms": 3,
+        "default_max_gap_ns": 1162635983,
+        "max_read_B": 4194304,
+        "reads": 13,
+        "single_ge_500ms": 0,
+        "single_max_gap_ns": 354670262
+      },
+      {
+        "default_depth": 2,
+        "default_ge_500ms": 3,
+        "default_max_gap_ns": 1345161687,
+        "max_read_B": 8388608,
+        "reads": 7,
+        "single_ge_500ms": 6,
+        "single_max_gap_ns": 702752726
+      }
+    ],
+    "turn84": [
+      {
+        "MiB_s": 11.569487817168772,
+        "gap_ns": 1409383689,
+        "id": "sample1-0",
+        "max_outstanding": 2,
+        "max_read_B": 8388608,
+        "min_1s_MiB_s": 0.0,
+        "min_5s_MiB_s": null,
+        "reads": 7
+      },
+      {
+        "MiB_s": 11.28378832602205,
+        "gap_ns": 416076738,
+        "id": "sample1-1",
+        "max_outstanding": 16,
+        "max_read_B": 1048576,
+        "min_1s_MiB_s": 6.0,
+        "min_5s_MiB_s": null,
+        "reads": 49
+      },
+      {
+        "MiB_s": 13.303753778043438,
+        "gap_ns": 105788350,
+        "id": "sample1-2",
+        "max_outstanding": 64,
+        "max_read_B": 262144,
+        "min_1s_MiB_s": 12.25,
+        "min_5s_MiB_s": null,
+        "reads": 196
+      },
+      {
+        "MiB_s": 9.977284086105232,
+        "gap_ns": 54652082,
+        "id": "sample1-3",
+        "max_outstanding": 64,
+        "max_read_B": 262144,
+        "min_1s_MiB_s": 8.25,
+        "min_5s_MiB_s": null,
+        "reads": 196
+      },
+      {
+        "MiB_s": 11.635805584682114,
+        "gap_ns": 367141057,
+        "id": "sample1-4",
+        "max_outstanding": 16,
+        "max_read_B": 1048576,
+        "min_1s_MiB_s": 8.0,
+        "min_5s_MiB_s": null,
+        "reads": 49
+      },
+      {
+        "MiB_s": 11.480982637819103,
+        "gap_ns": 1362964846,
+        "id": "sample1-5",
+        "max_outstanding": 2,
+        "max_read_B": 8388608,
+        "min_1s_MiB_s": 0.0,
+        "min_5s_MiB_s": null,
+        "reads": 7
+      }
+    ]
+  },
+  "limitations": [
+    "S1 geometry assumes full READs until EOF, no retry and all non-size checks passed.",
+    "Only Stock-03 identifies the provider here. Calls are not CPU time.",
+    "12 MiB/s is an input. Publication groups are hypothetical and independent of QD.",
+    "81d gaps start at GET start. Full READ periods use each observed mean rate.",
+    "84c uses first to last SMB sink. PC envelope includes remote control.",
+    "F1111 has one block. CGI comparison uses stock Samba only.",
+    "Guest clocks are local to the Linux client. No timing transfer to H3."
+  ],
+  "physical_h3": {
+    "cgi_on_stock": {
+      "cpu_ns": null,
+      "medians_ms": {
+        "candidate": 395.52927550000004,
+        "stock": 574.271547
+      },
+      "pair_deltas_ms": [
+        -274.37415,
+        -202.79837999999995,
+        -203.314457,
+        -133.94002
+      ]
+    },
+    "f1111_one_block": {
+      "gets": 5,
+      "https_median_ns": 299470172.5,
+      "scored": false,
+      "worker_mean_ms_get": 1770.0
+    },
+    "p4_81d": [
+      {
+        "duration_ns": 3653386774,
+        "id": "sys01-eth06-p4-depth-get-81d-qd2",
+        "margin_ns": 974189725,
+        "max_gap_in_full_read_periods": 1.9124329214123332,
+        "max_gap_ns": 1140711370,
+        "min_MiB_s": {
+          "1": 0.0,
+          "5": null
+        },
+        "outstanding": 2
+      },
+      {
+        "duration_ns": 3863519412,
+        "id": "sys01-eth06-p4-depth-get-81d-qd1",
+        "margin_ns": -14092236,
+        "max_gap_in_full_read_periods": 1.0488482703849813,
+        "max_gap_ns": 661591127,
+        "min_MiB_s": {
+          "1": 8.0,
+          "5": null
+        },
+        "outstanding": 1
+      }
+    ],
+    "p4_84c": {
+      "envelope_end_margin_pc_ns": 988761130,
+      "https_duration_peer_ns": 1307085814,
+      "https_envelope_pc_ns": 2082553807,
+      "latency_delta_ns": null,
+      "smb_sink_span_pc_ns": 3071470408
+    },
+    "sd1_10": {
+      "confirmed": false,
+      "reason": "DIAG_FUTURE",
+      "throughput_MiB_s": null
+    },
+    "stock03": {
+      "cbc": 423,
+      "ecb": 423,
+      "profile": "e08-standby",
+      "provider": "marvell",
+      "reads": 7,
+      "timing_eligible": false
+    }
+  },
+  "promotion": null,
+  "schema": "eth06-f5-services-v1",
+  "sensitivity": {
+    "constant_rate": [
+      {
+        "deliveries": 7,
+        "duration_ns": 4083333334,
+        "max_gap_ns": 666666667,
+        "max_read_B": 8388608,
+        "min_1s_MiB_s": 8.0,
+        "min_5s_MiB_s": null,
+        "payload_Bps": 12582912,
+        "publish_every": 1,
+        "read_count": 7
+      },
+      {
+        "deliveries": 4,
+        "duration_ns": 4083333334,
+        "max_gap_ns": 1333333334,
+        "max_read_B": 8388608,
+        "min_1s_MiB_s": 0.0,
+        "min_5s_MiB_s": null,
+        "payload_Bps": 12582912,
+        "publish_every": 2,
+        "read_count": 7
+      },
+      {
+        "deliveries": 13,
+        "duration_ns": 4083333334,
+        "max_gap_ns": 333333334,
+        "max_read_B": 4194304,
+        "min_1s_MiB_s": 12.0,
+        "min_5s_MiB_s": null,
+        "payload_Bps": 12582912,
+        "publish_every": 1,
+        "read_count": 13
+      },
+      {
+        "deliveries": 7,
+        "duration_ns": 4083333334,
+        "max_gap_ns": 666666667,
+        "max_read_B": 4194304,
+        "min_1s_MiB_s": 8.0,
+        "min_5s_MiB_s": null,
+        "payload_Bps": 12582912,
+        "publish_every": 2,
+        "read_count": 13
+      },
+      {
+        "deliveries": 49,
+        "duration_ns": 4083333334,
+        "max_gap_ns": 83333334,
+        "max_read_B": 1048576,
+        "min_1s_MiB_s": 12.0,
+        "min_5s_MiB_s": null,
+        "payload_Bps": 12582912,
+        "publish_every": 1,
+        "read_count": 49
+      },
+      {
+        "deliveries": 25,
+        "duration_ns": 4083333334,
+        "max_gap_ns": 166666667,
+        "max_read_B": 1048576,
+        "min_1s_MiB_s": 12.0,
+        "min_5s_MiB_s": null,
+        "payload_Bps": 12582912,
+        "publish_every": 2,
+        "read_count": 49
+      },
+      {
+        "deliveries": 196,
+        "duration_ns": 4083333334,
+        "max_gap_ns": 20833334,
+        "max_read_B": 262144,
+        "min_1s_MiB_s": 12.0,
+        "min_5s_MiB_s": null,
+        "payload_Bps": 12582912,
+        "publish_every": 1,
+        "read_count": 196
+      },
+      {
+        "deliveries": 98,
+        "duration_ns": 4083333334,
+        "max_gap_ns": 41666667,
+        "max_read_B": 262144,
+        "min_1s_MiB_s": 12.0,
+        "min_5s_MiB_s": null,
+        "payload_Bps": 12582912,
+        "publish_every": 2,
+        "read_count": 196
+      }
+    ],
+    "geometry": [
+      {
+        "cbc": 423,
+        "ecb": 423,
+        "eligible": 7,
+        "max_read_B": 8388608,
+        "message_calls": 1776,
+        "outside_s1": 0,
+        "reads": 7,
+        "saved_pairs": 832,
+        "size_B": 51380224,
+        "stock_calls": 3440,
+        "tail_B": 1048576
+      },
+      {
+        "cbc": 429,
+        "ecb": 429,
+        "eligible": 13,
+        "max_read_B": 4194304,
+        "message_calls": 1872,
+        "outside_s1": 0,
+        "reads": 13,
+        "saved_pairs": 832,
+        "size_B": 51380224,
+        "stock_calls": 3536,
+        "tail_B": 1048576
+      },
+      {
+        "cbc": 441,
+        "ecb": 441,
+        "eligible": 49,
+        "max_read_B": 1048576,
+        "message_calls": 2352,
+        "outside_s1": 0,
+        "reads": 49,
+        "saved_pairs": 784,
+        "size_B": 51380224,
+        "stock_calls": 3920,
+        "tail_B": 0
+      },
+      {
+        "cbc": 588,
+        "ecb": 588,
+        "eligible": 196,
+        "max_read_B": 262144,
+        "message_calls": 4704,
+        "outside_s1": 0,
+        "reads": 196,
+        "saved_pairs": 784,
+        "size_B": 51380224,
+        "stock_calls": 6272,
+        "tail_B": 0
+      },
+      {
+        "cbc": 35337,
+        "ecb": 35337,
+        "eligible": 513,
+        "max_read_B": 8388608,
+        "message_calls": 147504,
+        "outside_s1": 0,
+        "reads": 513,
+        "saved_pairs": 69648,
+        "size_B": 4296015872,
+        "stock_calls": 286800,
+        "tail_B": 1048576
+      },
+      {
+        "cbc": 35849,
+        "ecb": 35849,
+        "eligible": 1025,
+        "max_read_B": 4194304,
+        "message_calls": 155696,
+        "outside_s1": 0,
+        "reads": 1025,
+        "saved_pairs": 69648,
+        "size_B": 4296015872,
+        "stock_calls": 294992,
+        "tail_B": 1048576
+      },
+      {
+        "cbc": 36873,
+        "ecb": 36873,
+        "eligible": 4097,
+        "max_read_B": 1048576,
+        "message_calls": 196656,
+        "outside_s1": 0,
+        "reads": 4097,
+        "saved_pairs": 65552,
+        "size_B": 4296015872,
+        "stock_calls": 327760,
+        "tail_B": 0
+      },
+      {
+        "cbc": 49164,
+        "ecb": 49164,
+        "eligible": 16388,
+        "max_read_B": 262144,
+        "message_calls": 393312,
+        "outside_s1": 0,
+        "reads": 16388,
+        "saved_pairs": 65552,
+        "size_B": 4296015872,
+        "stock_calls": 524416,
+        "tail_B": 0
+      }
+    ]
+  },
+  "sources_sha256": {
+    "depth-h3-v1/observations.json": "3f810fd6dc4107e396b557e864caf65d5f0b4dcd4db4351467540980c1a3be95",
+    "f1111-sd1-v1/block01.json": "aae145e2c89434bc91a7419a6c733c696e277ba720b37f9eef3ffe466594e34b",
+    "finalists-v1/validation.json": "7732d4ec0c01141034dbd7f400a28c76a1054ff14138806dfb34318e66efdac3",
+    "mixed84-v1/mixed.json": "6ca63bad6e633b9505535f49888e79b75a6e7c6f5e11e5e294dd875aa215e0be",
+    "mixed84-v1/sd1.json": "36895721ade65e495ca7ce6beb370f5e7aca769360528735de43cd896db22a8b",
+    "stock-h3-v1/results.json": "de5efff7587becb023a19c6aedec620a6a74afab30ee4d589d1104dc2b0e489f",
+    "turn83-v1/limits.json": "23b926c20b1547759b7412557c7336cb0bf6f493ddb7f6688c6b0912e0765f84",
+    "turn83-v1/qd83.json": "067850e02939e47c3155be987aa3e20f132ff1b2d22f84aeafe1102e2a80d7d9",
+    "turn84-v1/parallel-arm.json": "b6727a8688f9bb0a8a9a92da13618badf87ab8f19ca1471346288f4607ddcab3",
+    "turn84-v1/qd84.json": "d9958bca8b479bd846bc557dc24facc62d72857e543c6321de016e8b898b17b8"
+  }
+}

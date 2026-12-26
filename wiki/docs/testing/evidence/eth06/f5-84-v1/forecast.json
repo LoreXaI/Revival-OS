@@ -1,0 +1,1187 @@
+{
+  "comparison": [
+    "net_segments: discrete writes versus continuous per socket, minus retransmits.",
+    "CPU, IRQ and softnet: F1 arm median versus pooled direction. Range is historical.",
+    "TX driver32 versus driver8 for SKB and stack for descriptor and TSO counts.",
+    "Poll counts versus one per historical IRQ, repoll versus none.",
+    "RX synchronized poll16 versus proxy carry-over for IPv4 and continuous RX descriptors.",
+    "No phase choice after measurement. Other simulated variants stay descriptive."
+  ],
+  "fit_allowed": false,
+  "model": {
+    "cases": [
+      {
+        "burst_segments": 23552,
+        "continuous_segments": 23173,
+        "direction": "tx",
+        "layout": "single",
+        "per_socket_MiB": 32,
+        "per_socket_MiB_s": 4,
+        "predictions": {
+          "driver32": {
+            "irq": 2048,
+            "polls": 2560,
+            "repoll": 512,
+            "rx_desc": 11776,
+            "tso_segments": 23552,
+            "tx_desc": 47104,
+            "tx_skb": 1024
+          },
+          "driver8": {
+            "irq": 3584,
+            "polls": 3584,
+            "repoll": 0,
+            "rx_desc": 11776,
+            "tso_segments": 23552,
+            "tx_desc": 47104,
+            "tx_skb": 3072
+          },
+          "stack": {
+            "irq": 23552,
+            "polls": 23552,
+            "repoll": 0,
+            "rx_desc": 11776,
+            "tso_segments": 0,
+            "tx_desc": 23552,
+            "tx_skb": 23552
+          }
+        },
+        "sockets": 1,
+        "writes": 512
+      },
+      {
+        "burst_segments": 23552,
+        "continuous_segments": 23174,
+        "direction": "tx",
+        "layout": "pair",
+        "per_socket_MiB": 16,
+        "per_socket_MiB_s": 2,
+        "predictions": {
+          "driver32": {
+            "irq": 1792,
+            "polls": 2304,
+            "repoll": 512,
+            "rx_desc": 11776,
+            "tso_segments": 23552,
+            "tx_desc": 47104,
+            "tx_skb": 1024
+          },
+          "driver32_half": {
+            "irq": 2048,
+            "polls": 2560,
+            "repoll": 512,
+            "rx_desc": 11776,
+            "tso_segments": 23552,
+            "tx_desc": 47104,
+            "tx_skb": 1024
+          },
+          "driver8": {
+            "irq": 3840,
+            "polls": 3840,
+            "repoll": 0,
+            "rx_desc": 11776,
+            "tso_segments": 23552,
+            "tx_desc": 47104,
+            "tx_skb": 3072
+          },
+          "driver8_half": {
+            "irq": 3584,
+            "polls": 3584,
+            "repoll": 0,
+            "rx_desc": 11776,
+            "tso_segments": 23552,
+            "tx_desc": 47104,
+            "tx_skb": 3072
+          },
+          "stack": {
+            "irq": 22272,
+            "polls": 22272,
+            "repoll": 0,
+            "rx_desc": 11776,
+            "tso_segments": 0,
+            "tx_desc": 23552,
+            "tx_skb": 23552
+          },
+          "stack_half": {
+            "irq": 23552,
+            "polls": 23552,
+            "repoll": 0,
+            "rx_desc": 11776,
+            "tso_segments": 0,
+            "tx_desc": 23552,
+            "tx_skb": 23552
+          }
+        },
+        "sockets": 2,
+        "writes": 512
+      },
+      {
+        "burst_segments": 23552,
+        "continuous_segments": 23173,
+        "direction": "rx",
+        "layout": "single",
+        "per_socket_MiB": 32,
+        "per_socket_MiB_s": 4,
+        "predictions": {
+          "poll16": {
+            "data_groups": 2560,
+            "irq": 6144,
+            "polls": 6144,
+            "repoll": 0,
+            "rx_desc": 23552,
+            "segments_per_group": 9.2,
+            "tso_segments": 0,
+            "tx_desc": 11776,
+            "tx_skb": 11776
+          }
+        },
+        "sockets": 1,
+        "writes": 512
+      },
+      {
+        "burst_segments": 23552,
+        "continuous_segments": 23174,
+        "direction": "rx",
+        "layout": "pair",
+        "per_socket_MiB": 16,
+        "per_socket_MiB_s": 2,
+        "predictions": {
+          "poll16": {
+            "data_groups": 2560,
+            "irq": 5632,
+            "polls": 5632,
+            "repoll": 0,
+            "rx_desc": 23552,
+            "segments_per_group": 9.2,
+            "tso_segments": 0,
+            "tx_desc": 11776,
+            "tx_skb": 11776
+          },
+          "poll16_half": {
+            "data_groups": 2560,
+            "irq": 6144,
+            "polls": 6144,
+            "repoll": 0,
+            "rx_desc": 23552,
+            "segments_per_group": 9.2,
+            "tso_segments": 0,
+            "tx_desc": 11776,
+            "tx_skb": 11776
+          }
+        },
+        "sockets": 2,
+        "writes": 512
+      }
+    ],
+    "duration_nominal_s": 8,
+    "evaluation": [
+      "Require matching geometry, native H3 policy, full byte verification, receiver and sender counters, guard and return.",
+      "Score burst and continuous against sender data_segs_out minus total_retrans. Keep retransmissions separately.",
+      "Compare per-bank T0 IRQ, polls, repoll, tx_desc and rx_desc against named totals. Report prediction minus actual and divide by actual when nonzero.",
+      "Compare TX tx_skb with xmit-busy-drop, tso_segments with segments. RX IPv4 ratio tests the group hypothesis only on clean scoped edges.",
+      "Compare pair minus single at fixed dose. Keep both phase predictions and background traffic. No phase selection after measurement."
+    ],
+    "exclusions": [
+      "incomplete coverage",
+      "changed MSS at edges",
+      "forced reclaim",
+      "unmatched port or boot"
+    ],
+    "fit_allowed": false,
+    "hypotheses": [
+      "Repeat drained periods. Pair releases aligned or offset by half a period.",
+      "IPv4 TCP. Each write ends in a short segment. No losses, retries or competing traffic.",
+      "TX stack presents one linear skb per frame. Driver groups cap at 8 or 32, one data descriptor plus one header per segment.",
+      "RX groups end at 16 segments, a short tail or poll exit. One fixed socket charge per group.",
+      "ACK trigger per two segments and write tail. ACKs do not pace the sender."
+    ],
+    "interface": "GE0",
+    "mss_B": 1448,
+    "mtu_B": 1500,
+    "period_model_ns": 125000000,
+    "profile": {
+      "ack_every": 2,
+      "app_ns_B": 2,
+      "burst_B": 65536,
+      "bus_MiB_s": 256,
+      "driver": "mid",
+      "jitter_ns": 0,
+      "mss_B": 1448,
+      "name": "F5 nominal",
+      "peer_ns": 20000,
+      "phase_ppm": 0,
+      "rx_us": 250,
+      "skb_segments": 8,
+      "socket_ns_skb": 1200,
+      "submit_ns_desc": 180,
+      "tx_ring": 512,
+      "tx_us": 0
+    },
+    "schema": "eth06-tcp-f5-84-v1",
+    "source_kind": "simulated",
+    "unknown": [
+      "physical cost",
+      "GRO distribution and flush reason",
+      "ACK timing",
+      "fragmentation",
+      "loss cause"
+    ],
+    "write_B": 65536
+  },
+  "profile": {
+    "budget": [
+      64,
+      64,
+      64
+    ],
+    "classic_bank": {
+      "capacity": 256,
+      "first": 1,
+      "stride": 97
+    },
+    "controls": [
+      "allocated-off-before",
+      "T0",
+      "T0+F2.5 RX single only",
+      "allocated-off-after",
+      "released-off"
+    ],
+    "duration_nominal_s": 8,
+    "exclusion": [
+      "wrong profile, identity or clock",
+      "guard or return failure",
+      "missing bytes, integrity or overlap",
+      "truncated bank or untracked traffic"
+    ],
+    "missing": "Record null and reason for unavailable measurements. Do not rank incomplete comparisons.",
+    "order": [
+      "tx-single",
+      "rx-single",
+      "rx-pair",
+      "tx-pair"
+    ],
+    "paired_overlap_min": 0.95,
+    "platform": "TS-419P+ 88F6282 UP Linux 6.12.119 H3 + T0 v4 F2.5 v2 DTB 01B",
+    "primary": "T0 alone, one fresh bank per case, fixed allocated memory, GE1 detached",
+    "priority_if_one_boot": "validation only, unobserved calibration and reserve remain pending",
+    "rig": {
+      "kernel_dtb": "b09d179856270e6fe3f5a0f0f5a61a65ff49dc204ccf81ea6b94381294f7f59e",
+      "modules": {
+        "ext4.ko": "bb83c1c65ca43caaa930206fa53558539f88d9eb3cc4db311fcdf47e1a9c1672",
+        "sata_mv.ko": "7f7546e5d56bf16b32b829c031fa164922d54305e37d8b212818a0ef90fa9dd4"
+      },
+      "p1": "77be40441c22fdcd6b416915c8f51cd29660732c47473addc2ec12c51ded6eba",
+      "rootfs1": "dda59140802c4800e31607816ab747d0bf07b88217c3705b92b6e8a4c0566b46"
+    },
+    "sampling": "Compare poll totals, not sample counts. Record phase, gaps, unselected polls and losses.",
+    "scope": "No physical authorization. Each split requires a distinct parent and boot.",
+    "scoring": "Compare paired absolute errors in each session and metric. Ties are inconclusive. No overall winner.",
+    "starts": "One synchronized release per connection. Preserve actual jitter and skew.",
+    "storage": "P4 derived, RAID1 standby, EDMA counters off, no block IO",
+    "total_MiB": 32,
+    "total_MiB_s": 4,
+    "transport": "GE0 only, trusted Linux peer, IPv4 RAM 1500/1448, native TSO GRO",
+    "write_B": 65536
+  },
+  "promotion": false,
+  "references": {
+    "rx-pair": {
+      "busy_ms_mib": {
+        "historical_span": [
+          114.0625,
+          126.5625
+        ],
+        "loo_error": [
+          [
+            -0.3125,
+            -4.21875
+          ],
+          [
+            0.3125,
+            -3.75
+          ],
+          [
+            -4.6875,
+            -8.59375
+          ],
+          [
+            8.125,
+            2.1875
+          ]
+        ],
+        "loo_mae": [
+          3.359375,
+          4.6875
+        ],
+        "median": 122.03125,
+        "observed": [
+          122.1875,
+          121.875,
+          126.5625,
+          114.0625
+        ],
+        "pooled": 117.96875
+      },
+      "irq_mib": {
+        "historical_span": [
+          90.0625,
+          92.84375
+        ],
+        "loo_error": [
+          [
+            -0.78125,
+            6.640625
+          ],
+          [
+            0.78125,
+            7.421875
+          ],
+          [
+            -2.6875,
+            3.78125
+          ],
+          [
+            0.875,
+            7.75
+          ]
+        ],
+        "loo_mae": [
+          1.28125,
+          6.3984375
+        ],
+        "median": 90.546875,
+        "observed": [
+          90.9375,
+          90.15625,
+          92.84375,
+          90.0625
+        ],
+        "pooled": 97.578125
+      },
+      "tcp_per_processed": {
+        "historical_span": [
+          7.64255595199481,
+          9.780406807804068
+        ],
+        "loo_error": [
+          [
+            0.1778387378317916,
+            2.306308209013334
+          ],
+          [
+            0.38538271921473033,
+            2.570286403556569
+          ],
+          [
+            -1.9303068744263197,
+            -0.5002327337102503
+          ],
+          [
+            -0.1778387378317916,
+            2.1284694711815426
+          ]
+        ],
+        "loo_mae": [
+          0.6678417673261583,
+          1.876324204365424
+        ],
+        "median": 7.939019302293644,
+        "observed": [
+          7.850099933377749,
+          7.64255595199481,
+          9.780406807804068,
+          8.02793867120954
+        ],
+        "pooled": 10.156408142391083
+      }
+    },
+    "rx-single": {
+      "busy_ms_mib": {
+        "historical_span": [
+          93.125,
+          145.625
+        ],
+        "loo_error": [
+          [
+            -16.5625,
+            7.34375
+          ],
+          [
+            16.5625,
+            24.0625
+          ],
+          [
+            17.5,
+            24.84375
+          ],
+          [
+            -51.5625,
+            -29.375
+          ]
+        ],
+        "loo_mae": [
+          25.546875,
+          21.40625
+        ],
+        "median": 102.34375,
+        "observed": [
+          110.625,
+          94.0625,
+          93.125,
+          145.625
+        ],
+        "pooled": 117.96875
+      },
+      "irq_mib": {
+        "historical_span": [
+          102.3125,
+          106.78125
+        ],
+        "loo_error": [
+          [
+            -3.4375,
+            -8.640625
+          ],
+          [
+            -4.0,
+            -9.203125
+          ],
+          [
+            3.4375,
+            -6.15625
+          ],
+          [
+            3.90625,
+            -4.5
+          ]
+        ],
+        "loo_mae": [
+          3.6953125,
+          7.125
+        ],
+        "median": 104.5,
+        "observed": [
+          106.21875,
+          106.78125,
+          102.78125,
+          102.3125
+        ],
+        "pooled": 97.578125
+      },
+      "tcp_per_processed": {
+        "historical_span": [
+          10.532409476978096,
+          10.90282276723739
+        ],
+        "loo_error": [
+          [
+            0.015509070921121193,
+            -0.4888697609076065
+          ],
+          [
+            0.12837749724171488,
+            -0.31956712142671684
+          ],
+          [
+            -0.25754486393870124,
+            -1.6226486931435726
+          ],
+          [
+            -0.015509070921121193,
+            -0.5043788318287277
+          ]
+        ],
+        "loo_mae": [
+          0.10423512575566463,
+          0.7338661018266559
+        ],
+        "median": 10.65303243875925,
+        "observed": [
+          10.64527790329869,
+          10.532409476978096,
+          10.90282276723739,
+          10.66078697421981
+        ],
+        "pooled": 10.156408142391083
+      }
+    },
+    "tx-pair": {
+      "busy_ms_mib": {
+        "historical_span": [
+          93.125,
+          188.75
+        ],
+        "loo_error": [
+          [
+            13.75,
+            30.0
+          ],
+          [
+            -85.0,
+            -83.4375
+          ],
+          [
+            3.125,
+            11.09375
+          ],
+          [
+            -3.125,
+            6.40625
+          ]
+        ],
+        "loo_mae": [
+          26.25,
+          32.734375
+        ],
+        "median": 105.3125,
+        "observed": [
+          93.125,
+          188.75,
+          103.75,
+          106.875
+        ],
+        "pooled": 114.84375
+      },
+      "irq_mib": {
+        "historical_span": [
+          88.8125,
+          113.6875
+        ],
+        "loo_error": [
+          [
+            11.28125,
+            18.078125
+          ],
+          [
+            -19.5625,
+            -13.953125
+          ],
+          [
+            -5.96875,
+            0.625
+          ],
+          [
+            5.96875,
+            13.75
+          ]
+        ],
+        "loo_mae": [
+          10.6953125,
+          11.6015625
+        ],
+        "median": 97.109375,
+        "observed": [
+          88.8125,
+          113.6875,
+          100.09375,
+          94.125
+        ],
+        "pooled": 101.078125
+      }
+    },
+    "tx-single": {
+      "busy_ms_mib": {
+        "historical_span": [
+          100.625,
+          127.8125
+        ],
+        "loo_error": [
+          [
+            22.8125,
+            22.5
+          ],
+          [
+            0.625,
+            -17.5
+          ],
+          [
+            -5.0,
+            -12.96875
+          ],
+          [
+            -0.625,
+            -10.15625
+          ]
+        ],
+        "loo_mae": [
+          7.265625,
+          15.78125
+        ],
+        "median": 123.125,
+        "observed": [
+          100.625,
+          122.8125,
+          127.8125,
+          123.4375
+        ],
+        "pooled": 114.84375
+      },
+      "irq_mib": {
+        "historical_span": [
+          99.375,
+          119.5
+        ],
+        "loo_error": [
+          [
+            11.625,
+            4.828125
+          ],
+          [
+            -17.4375,
+            -19.765625
+          ],
+          [
+            -11.625,
+            -12.96875
+          ],
+          [
+            14.3125,
+            8.5
+          ]
+        ],
+        "loo_mae": [
+          13.75,
+          11.515625
+        ],
+        "median": 107.875,
+        "observed": [
+          102.0625,
+          119.5,
+          113.6875,
+          99.375
+        ],
+        "pooled": 101.078125
+      }
+    }
+  },
+  "schema": "eth06-f5-84-forecast-v1",
+  "validation": {
+    "profile_sha256": "10948457b91f8ca4244b25c3b25fd3f2938894e8b03c1f410a17f6cd94bc2356",
+    "schema": "eth06-t0-plan-v1",
+    "sessions": [
+      {
+        "cases": [
+          {
+            "id": "tx-single",
+            "metrics": {
+              "busy_ms_mib": {
+                "baseline": 114.84375,
+                "high": 127.8125,
+                "low": 100.625,
+                "point": 123.125
+              },
+              "irq_mib": {
+                "baseline": 101.078125,
+                "high": 119.5,
+                "low": 99.375,
+                "point": 107.875
+              },
+              "net_segments": {
+                "baseline": 23173,
+                "point": 23552
+              },
+              "polls": {
+                "baseline": 3452.0,
+                "point": 2560
+              },
+              "repoll": {
+                "baseline": 0,
+                "point": 512
+              },
+              "tso_segments": {
+                "baseline": 0,
+                "point": 23552
+              },
+              "tx_desc": {
+                "baseline": 23552,
+                "point": 47104
+              },
+              "tx_skb": {
+                "baseline": 3072,
+                "point": 1024
+              }
+            }
+          },
+          {
+            "id": "rx-single",
+            "metrics": {
+              "busy_ms_mib": {
+                "baseline": 117.96875,
+                "high": 145.625,
+                "low": 93.125,
+                "point": 102.34375
+              },
+              "ipv4_ratio": {
+                "baseline": 10.65303243875925,
+                "point": 9.2
+              },
+              "irq_mib": {
+                "baseline": 97.578125,
+                "high": 106.78125,
+                "low": 102.3125,
+                "point": 104.5
+              },
+              "net_segments": {
+                "baseline": 23173,
+                "point": 23552
+              },
+              "polls": {
+                "baseline": 3344.0,
+                "point": 6144
+              },
+              "repoll": {
+                "baseline": 0,
+                "point": 0
+              },
+              "rx_desc": {
+                "baseline": 23173,
+                "point": 23552
+              },
+              "tcp_per_processed": {
+                "baseline": 10.156408142391083,
+                "point": 10.65303243875925
+              }
+            }
+          },
+          {
+            "id": "rx-pair",
+            "metrics": {
+              "busy_ms_mib": {
+                "baseline": 117.96875,
+                "high": 126.5625,
+                "low": 114.0625,
+                "point": 122.03125
+              },
+              "ipv4_ratio": {
+                "baseline": 7.939019302293644,
+                "point": 9.2
+              },
+              "irq_mib": {
+                "baseline": 97.578125,
+                "high": 92.84375,
+                "low": 90.0625,
+                "point": 90.546875
+              },
+              "net_segments": {
+                "baseline": 23174,
+                "point": 23552
+              },
+              "polls": {
+                "baseline": 2897.5,
+                "point": 5632
+              },
+              "repoll": {
+                "baseline": 0,
+                "point": 0
+              },
+              "rx_desc": {
+                "baseline": 23174,
+                "point": 23552
+              },
+              "tcp_per_processed": {
+                "baseline": 10.156408142391083,
+                "point": 7.939019302293644
+              }
+            }
+          },
+          {
+            "id": "tx-pair",
+            "metrics": {
+              "busy_ms_mib": {
+                "baseline": 114.84375,
+                "high": 188.75,
+                "low": 93.125,
+                "point": 105.3125
+              },
+              "irq_mib": {
+                "baseline": 101.078125,
+                "high": 113.6875,
+                "low": 88.8125,
+                "point": 97.109375
+              },
+              "net_segments": {
+                "baseline": 23174,
+                "point": 23552
+              },
+              "polls": {
+                "baseline": 3107.5,
+                "point": 2304
+              },
+              "repoll": {
+                "baseline": 0,
+                "point": 512
+              },
+              "tso_segments": {
+                "baseline": 0,
+                "point": 23552
+              },
+              "tx_desc": {
+                "baseline": 23552,
+                "point": 47104
+              },
+              "tx_skb": {
+                "baseline": 3072,
+                "point": 1024
+              }
+            }
+          }
+        ],
+        "parent": "eth06-t0-85-cal",
+        "split": "calibration"
+      },
+      {
+        "cases": [
+          {
+            "id": "tx-single",
+            "metrics": {
+              "busy_ms_mib": {
+                "baseline": 114.84375,
+                "high": 127.8125,
+                "low": 100.625,
+                "point": 123.125
+              },
+              "irq_mib": {
+                "baseline": 101.078125,
+                "high": 119.5,
+                "low": 99.375,
+                "point": 107.875
+              },
+              "net_segments": {
+                "baseline": 23173,
+                "point": 23552
+              },
+              "polls": {
+                "baseline": 3452.0,
+                "point": 2560
+              },
+              "repoll": {
+                "baseline": 0,
+                "point": 512
+              },
+              "tso_segments": {
+                "baseline": 0,
+                "point": 23552
+              },
+              "tx_desc": {
+                "baseline": 23552,
+                "point": 47104
+              },
+              "tx_skb": {
+                "baseline": 3072,
+                "point": 1024
+              }
+            }
+          },
+          {
+            "id": "rx-single",
+            "metrics": {
+              "busy_ms_mib": {
+                "baseline": 117.96875,
+                "high": 145.625,
+                "low": 93.125,
+                "point": 102.34375
+              },
+              "ipv4_ratio": {
+                "baseline": 10.65303243875925,
+                "point": 9.2
+              },
+              "irq_mib": {
+                "baseline": 97.578125,
+                "high": 106.78125,
+                "low": 102.3125,
+                "point": 104.5
+              },
+              "net_segments": {
+                "baseline": 23173,
+                "point": 23552
+              },
+              "polls": {
+                "baseline": 3344.0,
+                "point": 6144
+              },
+              "repoll": {
+                "baseline": 0,
+                "point": 0
+              },
+              "rx_desc": {
+                "baseline": 23173,
+                "point": 23552
+              },
+              "tcp_per_processed": {
+                "baseline": 10.156408142391083,
+                "point": 10.65303243875925
+              }
+            }
+          },
+          {
+            "id": "rx-pair",
+            "metrics": {
+              "busy_ms_mib": {
+                "baseline": 117.96875,
+                "high": 126.5625,
+                "low": 114.0625,
+                "point": 122.03125
+              },
+              "ipv4_ratio": {
+                "baseline": 7.939019302293644,
+                "point": 9.2
+              },
+              "irq_mib": {
+                "baseline": 97.578125,
+                "high": 92.84375,
+                "low": 90.0625,
+                "point": 90.546875
+              },
+              "net_segments": {
+                "baseline": 23174,
+                "point": 23552
+              },
+              "polls": {
+                "baseline": 2897.5,
+                "point": 5632
+              },
+              "repoll": {
+                "baseline": 0,
+                "point": 0
+              },
+              "rx_desc": {
+                "baseline": 23174,
+                "point": 23552
+              },
+              "tcp_per_processed": {
+                "baseline": 10.156408142391083,
+                "point": 7.939019302293644
+              }
+            }
+          },
+          {
+            "id": "tx-pair",
+            "metrics": {
+              "busy_ms_mib": {
+                "baseline": 114.84375,
+                "high": 188.75,
+                "low": 93.125,
+                "point": 105.3125
+              },
+              "irq_mib": {
+                "baseline": 101.078125,
+                "high": 113.6875,
+                "low": 88.8125,
+                "point": 97.109375
+              },
+              "net_segments": {
+                "baseline": 23174,
+                "point": 23552
+              },
+              "polls": {
+                "baseline": 3107.5,
+                "point": 2304
+              },
+              "repoll": {
+                "baseline": 0,
+                "point": 512
+              },
+              "tso_segments": {
+                "baseline": 0,
+                "point": 23552
+              },
+              "tx_desc": {
+                "baseline": 23552,
+                "point": 47104
+              },
+              "tx_skb": {
+                "baseline": 3072,
+                "point": 1024
+              }
+            }
+          }
+        ],
+        "parent": "eth06-t0-85-val",
+        "split": "validation"
+      },
+      {
+        "cases": [
+          {
+            "id": "tx-single",
+            "metrics": {
+              "busy_ms_mib": {
+                "baseline": 114.84375,
+                "high": 127.8125,
+                "low": 100.625,
+                "point": 123.125
+              },
+              "irq_mib": {
+                "baseline": 101.078125,
+                "high": 119.5,
+                "low": 99.375,
+                "point": 107.875
+              },
+              "net_segments": {
+                "baseline": 23173,
+                "point": 23552
+              },
+              "polls": {
+                "baseline": 3452.0,
+                "point": 2560
+              },
+              "repoll": {
+                "baseline": 0,
+                "point": 512
+              },
+              "tso_segments": {
+                "baseline": 0,
+                "point": 23552
+              },
+              "tx_desc": {
+                "baseline": 23552,
+                "point": 47104
+              },
+              "tx_skb": {
+                "baseline": 3072,
+                "point": 1024
+              }
+            }
+          },
+          {
+            "id": "rx-single",
+            "metrics": {
+              "busy_ms_mib": {
+                "baseline": 117.96875,
+                "high": 145.625,
+                "low": 93.125,
+                "point": 102.34375
+              },
+              "ipv4_ratio": {
+                "baseline": 10.65303243875925,
+                "point": 9.2
+              },
+              "irq_mib": {
+                "baseline": 97.578125,
+                "high": 106.78125,
+                "low": 102.3125,
+                "point": 104.5
+              },
+              "net_segments": {
+                "baseline": 23173,
+                "point": 23552
+              },
+              "polls": {
+                "baseline": 3344.0,
+                "point": 6144
+              },
+              "repoll": {
+                "baseline": 0,
+                "point": 0
+              },
+              "rx_desc": {
+                "baseline": 23173,
+                "point": 23552
+              },
+              "tcp_per_processed": {
+                "baseline": 10.156408142391083,
+                "point": 10.65303243875925
+              }
+            }
+          },
+          {
+            "id": "rx-pair",
+            "metrics": {
+              "busy_ms_mib": {
+                "baseline": 117.96875,
+                "high": 126.5625,
+                "low": 114.0625,
+                "point": 122.03125
+              },
+              "ipv4_ratio": {
+                "baseline": 7.939019302293644,
+                "point": 9.2
+              },
+              "irq_mib": {
+                "baseline": 97.578125,
+                "high": 92.84375,
+                "low": 90.0625,
+                "point": 90.546875
+              },
+              "net_segments": {
+                "baseline": 23174,
+                "point": 23552
+              },
+              "polls": {
+                "baseline": 2897.5,
+                "point": 5632
+              },
+              "repoll": {
+                "baseline": 0,
+                "point": 0
+              },
+              "rx_desc": {
+                "baseline": 23174,
+                "point": 23552
+              },
+              "tcp_per_processed": {
+                "baseline": 10.156408142391083,
+                "point": 7.939019302293644
+              }
+            }
+          },
+          {
+            "id": "tx-pair",
+            "metrics": {
+              "busy_ms_mib": {
+                "baseline": 114.84375,
+                "high": 188.75,
+                "low": 93.125,
+                "point": 105.3125
+              },
+              "irq_mib": {
+                "baseline": 101.078125,
+                "high": 113.6875,
+                "low": 88.8125,
+                "point": 97.109375
+              },
+              "net_segments": {
+                "baseline": 23174,
+                "point": 23552
+              },
+              "polls": {
+                "baseline": 3107.5,
+                "point": 2304
+              },
+              "repoll": {
+                "baseline": 0,
+                "point": 512
+              },
+              "tso_segments": {
+                "baseline": 0,
+                "point": 23552
+              },
+              "tx_desc": {
+                "baseline": 23552,
+                "point": 47104
+              },
+              "tx_skb": {
+                "baseline": 3072,
+                "point": 1024
+              }
+            }
+          }
+        ],
+        "parent": "eth06-t0-85-res",
+        "split": "reserve"
+      }
+    ],
+    "units": {
+      "busy_ms_mib": "busy ms/MiB",
+      "ipv4_ratio": "ECN weighted IPv4 segments/IPv4 SKB",
+      "irq_mib": "GE0 interrupts/MiB",
+      "net_segments": "TCP data segments",
+      "polls": "polls",
+      "repoll": "repolls",
+      "rx_desc": "RX descriptors",
+      "tcp_per_processed": "TCP data segments/softnet pass",
+      "tso_segments": "TSO data segments",
+      "tx_desc": "TX descriptors",
+      "tx_skb": "accepted TX SKB"
+    }
+  }
+}
