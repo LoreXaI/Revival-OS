@@ -3,7 +3,7 @@
   "topic": "eth06",
   "version": "depth-v1",
   "date": "2026-12-26",
-  "campaign": "ETH-06 F1/F3 80b",
+  "campaign": "ETH-06 F1/F3 80b and passive admission through 80g",
   "reducer_commit": "7d1710103dc06a8fe1d376a274b2abdea830dc7a",
   "main_ref": "d1322840750f98ba5873c798cdfee51b44c38632",
   "source_commit": "78791991da8c0b6e49b264ad10851ad7465b1928",
@@ -31,11 +31,11 @@
   "attachments": {
     "guest.json": "8d9636690348d6b452fe3efc7b66faab3d46cb6b75fed3a401b5177dba7dab58",
     "results.json": "438efdc7ebfeb76d24fc000cd547401a149e4d198086c5776315ac5bed8136c5",
-    "admission.json": "abcbc277ef8b6b508a76f20f8fa07e04c57224be647ffa0b18c47e323ff0b85a"
+    "admission.json": "c867ff6123beccbe912fc97fed3c65e16caf4936c8d3fc037a198a7763a3e6cd"
   },
   "conditions": "Linux smbclient 4.23.6 encrypted GET, synthetic 49 MiB, new tmpfs output per session. VersatilePB ARM926, guest RAID1, availability fixture. w1 exploration and w2 predeclared check. No hardware throughput estimate.",
   "units": "PC monotonic ns relative to begin. Bytes. MiB/s over GET. window_B 0 means default. submit and recv by READ index, sink by delivery. 5 s window absent for GET shorter than 5 s.",
-  "transform": "Validate 30 client records per GET, status, offsets, lengths, credit, SHA-256. Extract end_ns minus begin.start_ns. Reduce by request lifetimes and gaps. Separate physical holds, historical sessions and linear F2.5 projection.",
+  "transform": "Validate 30 client records per GET, status, offsets, lengths, credit, SHA-256. Extract end_ns minus begin.start_ns. Reduce by request lifetimes and gaps. Separate physical holds, historical sessions and linear F2.5 projection. Extract non-identifying admission fields from 80g. Keep 80f offline sensitivity separate from physical checks. Sum pre_get, native_get, projected_delta, get_end_to_post_requestable, health_phase, observed_post_reply and close_reserve in ns.",
   "limitations": "Raw traces and guest harness require private archive. No NAS GET here. No server provider attribution, no fit, no promotion.",
   "reproduce": [
     "cd wiki/docs/testing/evidence/eth06/depth-v1 && sha256sum -c SHA256SUMS.txt",

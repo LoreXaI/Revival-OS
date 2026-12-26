@@ -1,7 +1,7 @@
 {
   "schema": "eth06-depth-admission-v1",
   "origin": "physical",
-  "host": "H3 GE0 P4 derived requested, incomplete identity check",
+  "host": "H3 GE0 P4 derived. Incomplete checks in 80, 80a, 80c. Passive admission only in 80g.",
   "measurements": [],
   "runs": [
     {
@@ -50,6 +50,61 @@
       "consumed": true,
       "postflight": false,
       "load": false
+    },
+    {
+      "step": "80g",
+      "manifest_sha256": "f189d79a73095bd3f6b685ed1ff62dad9e5d4860467e7f733191d27024f00f25",
+      "receipt_sha256": "acf9f270ba149860a3887281957813c14150f835c72ba8a4982bace617bf45bb",
+      "receipt": {
+        "status": "pass",
+        "consumed": true,
+        "publication_age_s": 15,
+        "power": "standby",
+        "ge1_no_carrier": true,
+        "ge1_no_ipv4": true,
+        "data_sessions_seen_at_edges": false,
+        "nfs_rpc_equal_at_edges": true,
+        "rTorrent_transfers_not_measured": true,
+        "same_boot_as_79k": true,
+        "window_or_load_authorized": false,
+        "remote_rc": 0
+      },
+      "storage_cache": {
+        "attributes_present": 0,
+        "cached_good": 2,
+        "other": 0,
+        "publication_age_s": 15,
+        "spinning": 0,
+        "standby": 2
+      },
+      "protection": {
+        "pending": false,
+        "overflow": false,
+        "current": true,
+        "policy_match": true,
+        "mode": "normal",
+        "thermal_sensor": "ok"
+      },
+      "consumed": true,
+      "postflight": true,
+      "load": false
     }
-  ]
+  ],
+  "offline_budget_80f": {
+    "measurement": false,
+    "hardware_bound": false,
+    "source_sha256": "6c7a3ce7826d6ef03c1c60e4536c2431321c5fedcbb5c6043d3b29090ef5d56a",
+    "composed_sensitivity": {
+      "close_reserve_ns": 3000000000,
+      "get_end_to_post_requestable_ns": 3102648387,
+      "health_phase_ns": 4000000000,
+      "max_get_if_other_terms_fixed_ns": 2879891822,
+      "native_get_ns": 4730065140,
+      "observed_post_reply_ns": 50183023,
+      "over_25s_ns": 1967569940,
+      "pre_get_ns": 11967276768,
+      "projected_delta_ns": 117396622,
+      "sum_ns": 26967569940
+    }
+  }
 }
