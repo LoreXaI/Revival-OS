@@ -1,0 +1,1339 @@
+{
+  "authorization": false,
+  "calibration": false,
+  "cases": {
+    "1+0": {
+      "extra_B": 0,
+      "max_extent_B": 25165824,
+      "profiles": {
+        "dense": {
+          "dual": {
+            "bytes": 10223616,
+            "events_per_port": 65536,
+            "polls_per_port": 16384
+          },
+          "single": {
+            "bytes": 5111808,
+            "events_per_port": 65536,
+            "polls_per_port": 16384
+          },
+          "upper": {
+            "events": 43540,
+            "polls": 8027
+          }
+        },
+        "gso16": {
+          "dual": {
+            "bytes": 2555904,
+            "events_per_port": 16384,
+            "polls_per_port": 4096
+          },
+          "single": {
+            "bytes": 1277952,
+            "events_per_port": 16384,
+            "polls_per_port": 4096
+          },
+          "upper": {
+            "events": 9382,
+            "polls": 2008
+          }
+        },
+        "gso4": {
+          "dual": {
+            "bytes": 3604480,
+            "events_per_port": 32768,
+            "polls_per_port": 4096
+          },
+          "single": {
+            "bytes": 1802240,
+            "events_per_port": 32768,
+            "polls_per_port": 4096
+          },
+          "upper": {
+            "events": 17512,
+            "polls": 4014
+          }
+        },
+        "plain": {
+          "dual": {
+            "bytes": 5701632,
+            "events_per_port": 65536,
+            "polls_per_port": 4096
+          },
+          "single": {
+            "bytes": 2850816,
+            "events_per_port": 65536,
+            "polls_per_port": 4096
+          },
+          "upper": {
+            "events": 33982,
+            "polls": 4014
+          }
+        },
+        "poll_overflow": {
+          "dual": {
+            "bytes": 20447232,
+            "events_per_port": 131072,
+            "polls_per_port": 32768
+          },
+          "single": {
+            "bytes": 10223616,
+            "events_per_port": 131072,
+            "polls_per_port": 32768
+          },
+          "upper": {
+            "events": 77648,
+            "polls": 24077
+          }
+        },
+        "stress": {
+          "dual": {
+            "bytes": 10223616,
+            "events_per_port": 65536,
+            "polls_per_port": 16384
+          },
+          "single": {
+            "bytes": 5111808,
+            "events_per_port": 65536,
+            "polls_per_port": 16384
+          },
+          "upper": {
+            "events": 61597,
+            "polls": 16052
+          }
+        },
+        "whole_guard": {
+          "dual": {
+            "bytes": 10223616,
+            "events_per_port": 65536,
+            "polls_per_port": 16384
+          },
+          "single": {
+            "bytes": 5111808,
+            "events_per_port": 65536,
+            "polls_per_port": 16384
+          },
+          "upper": {
+            "events": 35915,
+            "polls": 4788
+          }
+        }
+      },
+      "windows": [
+        {
+          "after_B": 13265920,
+          "before_B": 11899904,
+          "clipped": false,
+          "end_exclusive_B": 2013265920,
+          "offset_B": 2000000000,
+          "start_B": 1988100096
+        },
+        {
+          "after_B": 8388608,
+          "before_B": 8388608,
+          "clipped": false,
+          "end_exclusive_B": 2155872256,
+          "offset_B": 2147483648,
+          "start_B": 2139095040
+        },
+        {
+          "after_B": 8388608,
+          "before_B": 8388608,
+          "clipped": false,
+          "end_exclusive_B": 3229614080,
+          "offset_B": 3221225472,
+          "start_B": 3212836864
+        },
+        {
+          "after_B": 1048576,
+          "before_B": 8388608,
+          "clipped": true,
+          "end_exclusive_B": 4296015872,
+          "offset_B": 4294967296,
+          "start_B": 4286578688
+        }
+      ]
+    },
+    "1+2": {
+      "extra_B": 16777216,
+      "max_extent_B": 41943040,
+      "profiles": {
+        "dense": {
+          "dual": {
+            "bytes": 14417920,
+            "events_per_port": 131072,
+            "polls_per_port": 16384
+          },
+          "single": {
+            "bytes": 7208960,
+            "events_per_port": 131072,
+            "polls_per_port": 16384
+          },
+          "upper": {
+            "events": 72567,
+            "polls": 13377
+          }
+        },
+        "gso16": {
+          "dual": {
+            "bytes": 2555904,
+            "events_per_port": 16384,
+            "polls_per_port": 4096
+          },
+          "single": {
+            "bytes": 1277952,
+            "events_per_port": 16384,
+            "polls_per_port": 4096
+          },
+          "upper": {
+            "events": 15634,
+            "polls": 3345
+          }
+        },
+        "gso4": {
+          "dual": {
+            "bytes": 8126464,
+            "events_per_port": 32768,
+            "polls_per_port": 16384
+          },
+          "single": {
+            "bytes": 4063232,
+            "events_per_port": 32768,
+            "polls_per_port": 16384
+          },
+          "upper": {
+            "events": 29184,
+            "polls": 6689
+          }
+        },
+        "plain": {
+          "dual": {
+            "bytes": 10223616,
+            "events_per_port": 65536,
+            "polls_per_port": 16384
+          },
+          "single": {
+            "bytes": 5111808,
+            "events_per_port": 65536,
+            "polls_per_port": 16384
+          },
+          "upper": {
+            "events": 56634,
+            "polls": 6689
+          }
+        },
+        "poll_overflow": {
+          "dual": {
+            "bytes": 32505856,
+            "events_per_port": 131072,
+            "polls_per_port": 65536
+          },
+          "single": {
+            "bytes": 16252928,
+            "events_per_port": 131072,
+            "polls_per_port": 65536
+          },
+          "upper": {
+            "events": 129412,
+            "polls": 40128
+          }
+        },
+        "stress": {
+          "dual": {
+            "bytes": 20447232,
+            "events_per_port": 131072,
+            "polls_per_port": 32768
+          },
+          "single": {
+            "bytes": 10223616,
+            "events_per_port": 131072,
+            "polls_per_port": 32768
+          },
+          "upper": {
+            "events": 102662,
+            "polls": 26752
+          }
+        },
+        "whole_guard": {
+          "dual": {
+            "bytes": 10223616,
+            "events_per_port": 65536,
+            "polls_per_port": 16384
+          },
+          "single": {
+            "bytes": 5111808,
+            "events_per_port": 65536,
+            "polls_per_port": 16384
+          },
+          "upper": {
+            "events": 59859,
+            "polls": 7979
+          }
+        }
+      },
+      "windows": [
+        {
+          "after_B": 13265920,
+          "before_B": 11899904,
+          "clipped": false,
+          "end_exclusive_B": 2013265920,
+          "offset_B": 2000000000,
+          "start_B": 1988100096
+        },
+        {
+          "after_B": 8388608,
+          "before_B": 8388608,
+          "clipped": false,
+          "end_exclusive_B": 2155872256,
+          "offset_B": 2147483648,
+          "start_B": 2139095040
+        },
+        {
+          "after_B": 8388608,
+          "before_B": 8388608,
+          "clipped": false,
+          "end_exclusive_B": 3229614080,
+          "offset_B": 3221225472,
+          "start_B": 3212836864
+        },
+        {
+          "after_B": 1048576,
+          "before_B": 8388608,
+          "clipped": true,
+          "end_exclusive_B": 4296015872,
+          "offset_B": 4294967296,
+          "start_B": 4286578688
+        }
+      ]
+    },
+    "1+4": {
+      "extra_B": 33554432,
+      "max_extent_B": 58720256,
+      "profiles": {
+        "dense": {
+          "dual": {
+            "bytes": 20447232,
+            "events_per_port": 131072,
+            "polls_per_port": 32768
+          },
+          "single": {
+            "bytes": 10223616,
+            "events_per_port": 131072,
+            "polls_per_port": 32768
+          },
+          "upper": {
+            "events": 101593,
+            "polls": 18727
+          }
+        },
+        "gso16": {
+          "dual": {
+            "bytes": 8126464,
+            "events_per_port": 32768,
+            "polls_per_port": 16384
+          },
+          "single": {
+            "bytes": 4063232,
+            "events_per_port": 32768,
+            "polls_per_port": 16384
+          },
+          "upper": {
+            "events": 21888,
+            "polls": 4683
+          }
+        },
+        "gso4": {
+          "dual": {
+            "bytes": 10223616,
+            "events_per_port": 65536,
+            "polls_per_port": 16384
+          },
+          "single": {
+            "bytes": 5111808,
+            "events_per_port": 65536,
+            "polls_per_port": 16384
+          },
+          "upper": {
+            "events": 40858,
+            "polls": 9364
+          }
+        },
+        "plain": {
+          "dual": {
+            "bytes": 14417920,
+            "events_per_port": 131072,
+            "polls_per_port": 16384
+          },
+          "single": {
+            "bytes": 7208960,
+            "events_per_port": 131072,
+            "polls_per_port": 16384
+          },
+          "upper": {
+            "events": 79288,
+            "polls": 9364
+          }
+        },
+        "poll_overflow": {
+          "dual": {
+            "bytes": 40894464,
+            "events_per_port": 262144,
+            "polls_per_port": 65536
+          },
+          "single": {
+            "bytes": 20447232,
+            "events_per_port": 262144,
+            "polls_per_port": 65536
+          },
+          "upper": {
+            "events": 181177,
+            "polls": 56178
+          }
+        },
+        "stress": {
+          "dual": {
+            "bytes": 40894464,
+            "events_per_port": 262144,
+            "polls_per_port": 65536
+          },
+          "single": {
+            "bytes": 20447232,
+            "events_per_port": 262144,
+            "polls_per_port": 65536
+          },
+          "upper": {
+            "events": 143725,
+            "polls": 37453
+          }
+        },
+        "whole_guard": {
+          "dual": {
+            "bytes": 14417920,
+            "events_per_port": 131072,
+            "polls_per_port": 16384
+          },
+          "single": {
+            "bytes": 7208960,
+            "events_per_port": 131072,
+            "polls_per_port": 16384
+          },
+          "upper": {
+            "events": 83803,
+            "polls": 11169
+          }
+        }
+      },
+      "windows": [
+        {
+          "after_B": 13265920,
+          "before_B": 11899904,
+          "clipped": false,
+          "end_exclusive_B": 2013265920,
+          "offset_B": 2000000000,
+          "start_B": 1988100096
+        },
+        {
+          "after_B": 8388608,
+          "before_B": 8388608,
+          "clipped": false,
+          "end_exclusive_B": 2155872256,
+          "offset_B": 2147483648,
+          "start_B": 2139095040
+        },
+        {
+          "after_B": 8388608,
+          "before_B": 8388608,
+          "clipped": false,
+          "end_exclusive_B": 3229614080,
+          "offset_B": 3221225472,
+          "start_B": 3212836864
+        },
+        {
+          "after_B": 1048576,
+          "before_B": 8388608,
+          "clipped": true,
+          "end_exclusive_B": 4296015872,
+          "offset_B": 4294967296,
+          "start_B": 4286578688
+        }
+      ]
+    },
+    "2+0": {
+      "extra_B": 0,
+      "max_extent_B": 41943040,
+      "profiles": {
+        "dense": {
+          "dual": {
+            "bytes": 14417920,
+            "events_per_port": 131072,
+            "polls_per_port": 16384
+          },
+          "single": {
+            "bytes": 7208960,
+            "events_per_port": 131072,
+            "polls_per_port": 16384
+          },
+          "upper": {
+            "events": 72567,
+            "polls": 13377
+          }
+        },
+        "gso16": {
+          "dual": {
+            "bytes": 2555904,
+            "events_per_port": 16384,
+            "polls_per_port": 4096
+          },
+          "single": {
+            "bytes": 1277952,
+            "events_per_port": 16384,
+            "polls_per_port": 4096
+          },
+          "upper": {
+            "events": 15634,
+            "polls": 3345
+          }
+        },
+        "gso4": {
+          "dual": {
+            "bytes": 8126464,
+            "events_per_port": 32768,
+            "polls_per_port": 16384
+          },
+          "single": {
+            "bytes": 4063232,
+            "events_per_port": 32768,
+            "polls_per_port": 16384
+          },
+          "upper": {
+            "events": 29184,
+            "polls": 6689
+          }
+        },
+        "plain": {
+          "dual": {
+            "bytes": 10223616,
+            "events_per_port": 65536,
+            "polls_per_port": 16384
+          },
+          "single": {
+            "bytes": 5111808,
+            "events_per_port": 65536,
+            "polls_per_port": 16384
+          },
+          "upper": {
+            "events": 56634,
+            "polls": 6689
+          }
+        },
+        "poll_overflow": {
+          "dual": {
+            "bytes": 32505856,
+            "events_per_port": 131072,
+            "polls_per_port": 65536
+          },
+          "single": {
+            "bytes": 16252928,
+            "events_per_port": 131072,
+            "polls_per_port": 65536
+          },
+          "upper": {
+            "events": 129412,
+            "polls": 40128
+          }
+        },
+        "stress": {
+          "dual": {
+            "bytes": 20447232,
+            "events_per_port": 131072,
+            "polls_per_port": 32768
+          },
+          "single": {
+            "bytes": 10223616,
+            "events_per_port": 131072,
+            "polls_per_port": 32768
+          },
+          "upper": {
+            "events": 102662,
+            "polls": 26752
+          }
+        },
+        "whole_guard": {
+          "dual": {
+            "bytes": 10223616,
+            "events_per_port": 65536,
+            "polls_per_port": 16384
+          },
+          "single": {
+            "bytes": 5111808,
+            "events_per_port": 65536,
+            "polls_per_port": 16384
+          },
+          "upper": {
+            "events": 59859,
+            "polls": 7979
+          }
+        }
+      },
+      "windows": [
+        {
+          "after_B": 21654528,
+          "before_B": 20288512,
+          "clipped": false,
+          "end_exclusive_B": 2021654528,
+          "offset_B": 2000000000,
+          "start_B": 1979711488
+        },
+        {
+          "after_B": 16777216,
+          "before_B": 16777216,
+          "clipped": false,
+          "end_exclusive_B": 2164260864,
+          "offset_B": 2147483648,
+          "start_B": 2130706432
+        },
+        {
+          "after_B": 16777216,
+          "before_B": 16777216,
+          "clipped": false,
+          "end_exclusive_B": 3238002688,
+          "offset_B": 3221225472,
+          "start_B": 3204448256
+        },
+        {
+          "after_B": 1048576,
+          "before_B": 16777216,
+          "clipped": true,
+          "end_exclusive_B": 4296015872,
+          "offset_B": 4294967296,
+          "start_B": 4278190080
+        }
+      ]
+    },
+    "2+2": {
+      "extra_B": 16777216,
+      "max_extent_B": 58720256,
+      "profiles": {
+        "dense": {
+          "dual": {
+            "bytes": 20447232,
+            "events_per_port": 131072,
+            "polls_per_port": 32768
+          },
+          "single": {
+            "bytes": 10223616,
+            "events_per_port": 131072,
+            "polls_per_port": 32768
+          },
+          "upper": {
+            "events": 101593,
+            "polls": 18727
+          }
+        },
+        "gso16": {
+          "dual": {
+            "bytes": 8126464,
+            "events_per_port": 32768,
+            "polls_per_port": 16384
+          },
+          "single": {
+            "bytes": 4063232,
+            "events_per_port": 32768,
+            "polls_per_port": 16384
+          },
+          "upper": {
+            "events": 21888,
+            "polls": 4683
+          }
+        },
+        "gso4": {
+          "dual": {
+            "bytes": 10223616,
+            "events_per_port": 65536,
+            "polls_per_port": 16384
+          },
+          "single": {
+            "bytes": 5111808,
+            "events_per_port": 65536,
+            "polls_per_port": 16384
+          },
+          "upper": {
+            "events": 40858,
+            "polls": 9364
+          }
+        },
+        "plain": {
+          "dual": {
+            "bytes": 14417920,
+            "events_per_port": 131072,
+            "polls_per_port": 16384
+          },
+          "single": {
+            "bytes": 7208960,
+            "events_per_port": 131072,
+            "polls_per_port": 16384
+          },
+          "upper": {
+            "events": 79288,
+            "polls": 9364
+          }
+        },
+        "poll_overflow": {
+          "dual": {
+            "bytes": 40894464,
+            "events_per_port": 262144,
+            "polls_per_port": 65536
+          },
+          "single": {
+            "bytes": 20447232,
+            "events_per_port": 262144,
+            "polls_per_port": 65536
+          },
+          "upper": {
+            "events": 181177,
+            "polls": 56178
+          }
+        },
+        "stress": {
+          "dual": {
+            "bytes": 40894464,
+            "events_per_port": 262144,
+            "polls_per_port": 65536
+          },
+          "single": {
+            "bytes": 20447232,
+            "events_per_port": 262144,
+            "polls_per_port": 65536
+          },
+          "upper": {
+            "events": 143725,
+            "polls": 37453
+          }
+        },
+        "whole_guard": {
+          "dual": {
+            "bytes": 14417920,
+            "events_per_port": 131072,
+            "polls_per_port": 16384
+          },
+          "single": {
+            "bytes": 7208960,
+            "events_per_port": 131072,
+            "polls_per_port": 16384
+          },
+          "upper": {
+            "events": 83803,
+            "polls": 11169
+          }
+        }
+      },
+      "windows": [
+        {
+          "after_B": 21654528,
+          "before_B": 20288512,
+          "clipped": false,
+          "end_exclusive_B": 2021654528,
+          "offset_B": 2000000000,
+          "start_B": 1979711488
+        },
+        {
+          "after_B": 16777216,
+          "before_B": 16777216,
+          "clipped": false,
+          "end_exclusive_B": 2164260864,
+          "offset_B": 2147483648,
+          "start_B": 2130706432
+        },
+        {
+          "after_B": 16777216,
+          "before_B": 16777216,
+          "clipped": false,
+          "end_exclusive_B": 3238002688,
+          "offset_B": 3221225472,
+          "start_B": 3204448256
+        },
+        {
+          "after_B": 1048576,
+          "before_B": 16777216,
+          "clipped": true,
+          "end_exclusive_B": 4296015872,
+          "offset_B": 4294967296,
+          "start_B": 4278190080
+        }
+      ]
+    },
+    "2+4": {
+      "extra_B": 33554432,
+      "max_extent_B": 75497472,
+      "profiles": {
+        "dense": {
+          "dual": {
+            "bytes": 20447232,
+            "events_per_port": 131072,
+            "polls_per_port": 32768
+          },
+          "single": {
+            "bytes": 10223616,
+            "events_per_port": 131072,
+            "polls_per_port": 32768
+          },
+          "upper": {
+            "events": 130619,
+            "polls": 24077
+          }
+        },
+        "gso16": {
+          "dual": {
+            "bytes": 8126464,
+            "events_per_port": 32768,
+            "polls_per_port": 16384
+          },
+          "single": {
+            "bytes": 4063232,
+            "events_per_port": 32768,
+            "polls_per_port": 16384
+          },
+          "upper": {
+            "events": 28142,
+            "polls": 6020
+          }
+        },
+        "gso4": {
+          "dual": {
+            "bytes": 10223616,
+            "events_per_port": 65536,
+            "polls_per_port": 16384
+          },
+          "single": {
+            "bytes": 5111808,
+            "events_per_port": 65536,
+            "polls_per_port": 16384
+          },
+          "upper": {
+            "events": 52532,
+            "polls": 12039
+          }
+        },
+        "plain": {
+          "dual": {
+            "bytes": 14417920,
+            "events_per_port": 131072,
+            "polls_per_port": 16384
+          },
+          "single": {
+            "bytes": 7208960,
+            "events_per_port": 131072,
+            "polls_per_port": 16384
+          },
+          "upper": {
+            "events": 101942,
+            "polls": 12039
+          }
+        },
+        "poll_overflow": {
+          "dual": null,
+          "single": null,
+          "upper": {
+            "events": 232942,
+            "polls": 72229
+          }
+        },
+        "stress": {
+          "dual": {
+            "bytes": 40894464,
+            "events_per_port": 262144,
+            "polls_per_port": 65536
+          },
+          "single": {
+            "bytes": 20447232,
+            "events_per_port": 262144,
+            "polls_per_port": 65536
+          },
+          "upper": {
+            "events": 184789,
+            "polls": 48153
+          }
+        },
+        "whole_guard": {
+          "dual": {
+            "bytes": 14417920,
+            "events_per_port": 131072,
+            "polls_per_port": 16384
+          },
+          "single": {
+            "bytes": 7208960,
+            "events_per_port": 131072,
+            "polls_per_port": 16384
+          },
+          "upper": {
+            "events": 107745,
+            "polls": 14360
+          }
+        }
+      },
+      "windows": [
+        {
+          "after_B": 21654528,
+          "before_B": 20288512,
+          "clipped": false,
+          "end_exclusive_B": 2021654528,
+          "offset_B": 2000000000,
+          "start_B": 1979711488
+        },
+        {
+          "after_B": 16777216,
+          "before_B": 16777216,
+          "clipped": false,
+          "end_exclusive_B": 2164260864,
+          "offset_B": 2147483648,
+          "start_B": 2130706432
+        },
+        {
+          "after_B": 16777216,
+          "before_B": 16777216,
+          "clipped": false,
+          "end_exclusive_B": 3238002688,
+          "offset_B": 3221225472,
+          "start_B": 3204448256
+        },
+        {
+          "after_B": 1048576,
+          "before_B": 16777216,
+          "clipped": true,
+          "end_exclusive_B": 4296015872,
+          "offset_B": 4294967296,
+          "start_B": 4278190080
+        }
+      ]
+    },
+    "4+0": {
+      "extra_B": 0,
+      "max_extent_B": 75497472,
+      "profiles": {
+        "dense": {
+          "dual": {
+            "bytes": 20447232,
+            "events_per_port": 131072,
+            "polls_per_port": 32768
+          },
+          "single": {
+            "bytes": 10223616,
+            "events_per_port": 131072,
+            "polls_per_port": 32768
+          },
+          "upper": {
+            "events": 130619,
+            "polls": 24077
+          }
+        },
+        "gso16": {
+          "dual": {
+            "bytes": 8126464,
+            "events_per_port": 32768,
+            "polls_per_port": 16384
+          },
+          "single": {
+            "bytes": 4063232,
+            "events_per_port": 32768,
+            "polls_per_port": 16384
+          },
+          "upper": {
+            "events": 28142,
+            "polls": 6020
+          }
+        },
+        "gso4": {
+          "dual": {
+            "bytes": 10223616,
+            "events_per_port": 65536,
+            "polls_per_port": 16384
+          },
+          "single": {
+            "bytes": 5111808,
+            "events_per_port": 65536,
+            "polls_per_port": 16384
+          },
+          "upper": {
+            "events": 52532,
+            "polls": 12039
+          }
+        },
+        "plain": {
+          "dual": {
+            "bytes": 14417920,
+            "events_per_port": 131072,
+            "polls_per_port": 16384
+          },
+          "single": {
+            "bytes": 7208960,
+            "events_per_port": 131072,
+            "polls_per_port": 16384
+          },
+          "upper": {
+            "events": 101942,
+            "polls": 12039
+          }
+        },
+        "poll_overflow": {
+          "dual": null,
+          "single": null,
+          "upper": {
+            "events": 232942,
+            "polls": 72229
+          }
+        },
+        "stress": {
+          "dual": {
+            "bytes": 40894464,
+            "events_per_port": 262144,
+            "polls_per_port": 65536
+          },
+          "single": {
+            "bytes": 20447232,
+            "events_per_port": 262144,
+            "polls_per_port": 65536
+          },
+          "upper": {
+            "events": 184789,
+            "polls": 48153
+          }
+        },
+        "whole_guard": {
+          "dual": {
+            "bytes": 14417920,
+            "events_per_port": 131072,
+            "polls_per_port": 16384
+          },
+          "single": {
+            "bytes": 7208960,
+            "events_per_port": 131072,
+            "polls_per_port": 16384
+          },
+          "upper": {
+            "events": 107745,
+            "polls": 14360
+          }
+        }
+      },
+      "windows": [
+        {
+          "after_B": 38431744,
+          "before_B": 37065728,
+          "clipped": false,
+          "end_exclusive_B": 2038431744,
+          "offset_B": 2000000000,
+          "start_B": 1962934272
+        },
+        {
+          "after_B": 33554432,
+          "before_B": 33554432,
+          "clipped": false,
+          "end_exclusive_B": 2181038080,
+          "offset_B": 2147483648,
+          "start_B": 2113929216
+        },
+        {
+          "after_B": 33554432,
+          "before_B": 33554432,
+          "clipped": false,
+          "end_exclusive_B": 3254779904,
+          "offset_B": 3221225472,
+          "start_B": 3187671040
+        },
+        {
+          "after_B": 1048576,
+          "before_B": 33554432,
+          "clipped": true,
+          "end_exclusive_B": 4296015872,
+          "offset_B": 4294967296,
+          "start_B": 4261412864
+        }
+      ]
+    },
+    "4+2": {
+      "extra_B": 16777216,
+      "max_extent_B": 92274688,
+      "profiles": {
+        "dense": {
+          "dual": {
+            "bytes": 28835840,
+            "events_per_port": 262144,
+            "polls_per_port": 32768
+          },
+          "single": {
+            "bytes": 14417920,
+            "events_per_port": 262144,
+            "polls_per_port": 32768
+          },
+          "upper": {
+            "events": 159644,
+            "polls": 29427
+          }
+        },
+        "gso16": {
+          "dual": {
+            "bytes": 10223616,
+            "events_per_port": 65536,
+            "polls_per_port": 16384
+          },
+          "single": {
+            "bytes": 5111808,
+            "events_per_port": 65536,
+            "polls_per_port": 16384
+          },
+          "upper": {
+            "events": 34395,
+            "polls": 7358
+          }
+        },
+        "gso4": {
+          "dual": {
+            "bytes": 10223616,
+            "events_per_port": 65536,
+            "polls_per_port": 16384
+          },
+          "single": {
+            "bytes": 5111808,
+            "events_per_port": 65536,
+            "polls_per_port": 16384
+          },
+          "upper": {
+            "events": 64205,
+            "polls": 14714
+          }
+        },
+        "plain": {
+          "dual": {
+            "bytes": 14417920,
+            "events_per_port": 131072,
+            "polls_per_port": 16384
+          },
+          "single": {
+            "bytes": 7208960,
+            "events_per_port": 131072,
+            "polls_per_port": 16384
+          },
+          "upper": {
+            "events": 124595,
+            "polls": 14714
+          }
+        },
+        "poll_overflow": {
+          "dual": null,
+          "single": null,
+          "upper": {
+            "events": 284705,
+            "polls": 88279
+          }
+        },
+        "stress": {
+          "dual": {
+            "bytes": 40894464,
+            "events_per_port": 262144,
+            "polls_per_port": 65536
+          },
+          "single": {
+            "bytes": 20447232,
+            "events_per_port": 262144,
+            "polls_per_port": 65536
+          },
+          "upper": {
+            "events": 225853,
+            "polls": 58853
+          }
+        },
+        "whole_guard": {
+          "dual": {
+            "bytes": 28835840,
+            "events_per_port": 262144,
+            "polls_per_port": 32768
+          },
+          "single": {
+            "bytes": 14417920,
+            "events_per_port": 262144,
+            "polls_per_port": 32768
+          },
+          "upper": {
+            "events": 131689,
+            "polls": 17552
+          }
+        }
+      },
+      "windows": [
+        {
+          "after_B": 38431744,
+          "before_B": 37065728,
+          "clipped": false,
+          "end_exclusive_B": 2038431744,
+          "offset_B": 2000000000,
+          "start_B": 1962934272
+        },
+        {
+          "after_B": 33554432,
+          "before_B": 33554432,
+          "clipped": false,
+          "end_exclusive_B": 2181038080,
+          "offset_B": 2147483648,
+          "start_B": 2113929216
+        },
+        {
+          "after_B": 33554432,
+          "before_B": 33554432,
+          "clipped": false,
+          "end_exclusive_B": 3254779904,
+          "offset_B": 3221225472,
+          "start_B": 3187671040
+        },
+        {
+          "after_B": 1048576,
+          "before_B": 33554432,
+          "clipped": true,
+          "end_exclusive_B": 4296015872,
+          "offset_B": 4294967296,
+          "start_B": 4261412864
+        }
+      ]
+    },
+    "4+4": {
+      "extra_B": 33554432,
+      "max_extent_B": 109051904,
+      "profiles": {
+        "dense": {
+          "dual": {
+            "bytes": 40894464,
+            "events_per_port": 262144,
+            "polls_per_port": 65536
+          },
+          "single": {
+            "bytes": 20447232,
+            "events_per_port": 262144,
+            "polls_per_port": 65536
+          },
+          "upper": {
+            "events": 188670,
+            "polls": 34778
+          }
+        },
+        "gso16": {
+          "dual": {
+            "bytes": 10223616,
+            "events_per_port": 65536,
+            "polls_per_port": 16384
+          },
+          "single": {
+            "bytes": 5111808,
+            "events_per_port": 65536,
+            "polls_per_port": 16384
+          },
+          "upper": {
+            "events": 40649,
+            "polls": 8695
+          }
+        },
+        "gso4": {
+          "dual": {
+            "bytes": 20447232,
+            "events_per_port": 131072,
+            "polls_per_port": 32768
+          },
+          "single": {
+            "bytes": 10223616,
+            "events_per_port": 131072,
+            "polls_per_port": 32768
+          },
+          "upper": {
+            "events": 75879,
+            "polls": 17389
+          }
+        },
+        "plain": {
+          "dual": {
+            "bytes": 28835840,
+            "events_per_port": 262144,
+            "polls_per_port": 32768
+          },
+          "single": {
+            "bytes": 14417920,
+            "events_per_port": 262144,
+            "polls_per_port": 32768
+          },
+          "upper": {
+            "events": 147249,
+            "polls": 17389
+          }
+        },
+        "poll_overflow": {
+          "dual": null,
+          "single": null,
+          "upper": {
+            "events": 336470,
+            "polls": 104330
+          }
+        },
+        "stress": {
+          "dual": null,
+          "single": null,
+          "upper": {
+            "events": 266918,
+            "polls": 69554
+          }
+        },
+        "whole_guard": {
+          "dual": {
+            "bytes": 28835840,
+            "events_per_port": 262144,
+            "polls_per_port": 32768
+          },
+          "single": {
+            "bytes": 14417920,
+            "events_per_port": 262144,
+            "polls_per_port": 32768
+          },
+          "upper": {
+            "events": 155632,
+            "polls": 20743
+          }
+        }
+      },
+      "windows": [
+        {
+          "after_B": 38431744,
+          "before_B": 37065728,
+          "clipped": false,
+          "end_exclusive_B": 2038431744,
+          "offset_B": 2000000000,
+          "start_B": 1962934272
+        },
+        {
+          "after_B": 33554432,
+          "before_B": 33554432,
+          "clipped": false,
+          "end_exclusive_B": 2181038080,
+          "offset_B": 2147483648,
+          "start_B": 2113929216
+        },
+        {
+          "after_B": 33554432,
+          "before_B": 33554432,
+          "clipped": false,
+          "end_exclusive_B": 3254779904,
+          "offset_B": 3221225472,
+          "start_B": 3187671040
+        },
+        {
+          "after_B": 1048576,
+          "before_B": 33554432,
+          "clipped": true,
+          "end_exclusive_B": 4296015872,
+          "offset_B": 4294967296,
+          "start_B": 4261412864
+        }
+      ]
+    }
+  },
+  "history_sha256": "e9502f792170b7553b755bf6a5c1ea5d3fadc8503f33eead951a3470093714df",
+  "modeled_profiles": 28,
+  "schema": "eth06-f25-windows-v1",
+  "stride": 1,
+  "trace_mode": 2
+}

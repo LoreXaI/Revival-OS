@@ -1,0 +1,43 @@
+{
+  "attachments": {
+    "checks.json": "2172f06f70f699b27c4258a093c9ff2958d2c72b4581e8d907915cf9b992b38c",
+    "windows.json": "cd402d206dda5cca4ae9202275b9cc5a1a0e538422616d11d13549107104f058"
+  },
+  "campaign": "ETH-06 81 · F0 / F2.5 / F3.4",
+  "candidate": "857cd0a4bfd96457a832a6a5ec7992f06a2c9d73",
+  "code": "eaa503b97dca28c50c1c3fafec31bfb8f6ad8234",
+  "conditions": "Host and QEMU ARM926 user mode on synthetic trees. Same SD1 barriers. CPU includes process start and emulation. Eight alternating pairs of 128 requests. No NAS timings.",
+  "legacy": "5344b79185b401789551d58f9d736167f8036b97",
+  "limitations": "The 28 profiles are reused. Density, margins and capture alignment are hypothetical. The guard cannot see all transient unpublished states. No score, calibration or deployment.",
+  "main": "d1322840750f98ba5873c798cdfee51b44c38632",
+  "p1_sha256": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+  "private_inputs": {
+    "exact/arm.json": "adf0a7e0f2f1bad18ccbbcadb8e12bb7526120a241c661566eccdc751ce67ed4",
+    "p4/arm-cost.json": "4274391b3ec6fa28b5f8fb1d5cd9dfd2ae0c2c1e00148454b97cb54851ba495c",
+    "p4/arm-overlap.json": "f4ab0403af55b0bd2666e86113e59c2146e40dcb42312a11bc0651406e5e2766",
+    "p4/arm.log": "4c8ad4e9ba1c4ebaa80ba1ad6e34db941749c533f0909e21c1a438de339fd61c",
+    "p4/check-arm.json": "adf0a7e0f2f1bad18ccbbcadb8e12bb7526120a241c661566eccdc751ce67ed4",
+    "p4/check-host.json": "adf0a7e0f2f1bad18ccbbcadb8e12bb7526120a241c661566eccdc751ce67ed4",
+    "p4/host-cost.json": "e612beb89030c3e52c844e3b4e14b68e361a5a436a303125524c6a7fa218dcbb",
+    "p4/host-overlap.json": "f4ab0403af55b0bd2666e86113e59c2146e40dcb42312a11bc0651406e5e2766",
+    "p4/host.log": "4c8ad4e9ba1c4ebaa80ba1ad6e34db941749c533f0909e21c1a438de339fd61c"
+  },
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01 follow eth06/observer/standby_p4/README.md. Exact pins require private ext4.",
+    "python3 -B -m eth06.sustained.windows ../../../wiki/docs/testing/evidence/eth06/f25-v2/history.json",
+    "python3 -B -m unittest eth06.sustained.test_windows",
+    "Use sha256sum -c SHA256SUMS.txt in this directory."
+  ],
+  "sources": {
+    "tools/kirkwood-sim/qk01/eth06/observer/standby_p4/check.py": "f96c97fcd55a742a72d98dfcbc3462c5c62ac9774fdbf182e44d16ef003a1d74",
+    "tools/kirkwood-sim/qk01/eth06/observer/standby_p4/prepare.py": "2583a157bcf3d8b62be0e2d7ae4c7e7a7223486a5dde1f18c0f9edcbd0599075",
+    "tools/kirkwood-sim/qk01/eth06/observer/standby_p4/proof.inc": "7198147ac146c573aa92481a795f9042b3acc3a9fda395367c5b6acf62f79d11",
+    "tools/kirkwood-sim/qk01/eth06/sustained/test_windows.py": "683af39eea00217f83b4e9513e00d1d69ea25eead78a2f66eed29dc64a2f3c90",
+    "tools/kirkwood-sim/qk01/eth06/sustained/windows.py": "8f51ffed6610df0b9ca8260d2f9746c18884e6d7371bd87e15e101919db0b16b",
+    "wiki/docs/testing/evidence/eth06/f25-v2/history.json": "e9502f792170b7553b755bf6a5c1ea5d3fadc8503f33eead951a3470093714df"
+  },
+  "topic": "eth06",
+  "transform": "Keep common outcomes after exact equality checks. Divide elapsed child CPU by 128. For each bank, scale 28 historical profiles by maximum window extent in bytes, ceil, add 25 percent and ceil again. Enumerate supported capacities.",
+  "units": "bytes, microseconds of host CPU per request, events and polls per port",
+  "version": "p4-reader-v1"
+}

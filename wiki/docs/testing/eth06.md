@@ -36,7 +36,7 @@ Due avvii di P4 derivata in QEMU VersatilePB ARM926. Stessa base p1 `a9cf1df4`, 
 | Predefinito | 2 | 140,5 · 1219,8 · 122,5 · 1229,9 · 123,6 | 1079,3 | 11,8336 |
 | 8 MiB | 1 | 690,7 · 679,6 · 670,8 · 678,7 · 669,1 | -12,0 | 11,75 |
 
-Con il buffer predefinito la pausa può variare sensibilmente anche fra prove adiacenti. Il margine più vicino a zero va letta insieme alle cinque durate. I due avvii condividono la macchina ospite. Le velocità includono emulazione e osservatore. La differenza fra una e due richieste è una prova funzionale in QEMU, insufficiente per selezionare un buffer di produzione o attribuire la pausa alla CESA.
+Con il buffer predefinito la pausa può variare sensibilmente anche fra prove adiacenti. Il margine più vicino a zero va letto insieme alle cinque durate. I due avvii condividono la macchina ospite. Le velocità includono emulazione e osservatore. La differenza fra una e due richieste è una prova funzionale in QEMU, insufficiente per selezionare un buffer di produzione o attribuire la pausa alla CESA.
 
 ### Conseguenze per il banco Linux e F2.5
 
@@ -44,13 +44,32 @@ Per distinguere client e servizio basta inizialmente una coppia descrittiva da 4
 
 **Sul NAS la coppia è ancora da eseguire.** Le [verifiche passive 80–80g](evidence/eth06/depth-v1/admission.json) distinguono tre interruzioni e un controllo riuscito. La prima conserva solo il codice di uscita, la seconda identifica la cache storage. La terza distingue stati energetici diversi nella stessa pubblicazione, con dati singolarmente validi. In 80g entrambi i dischi erano in standby naturale, pubblicazione di 15 s, servizi e protezioni validi. I controlli ai bordi includono `gate-proof` e le impronte del percorso termico. Quattro autorizzazioni consumate, zero GET. Il controllo passivo vale per quell’istante.
 
-**Prima di eseguire il carico** serve un lettore di salute che controlli la coerenza di `gate` e `gate-proof` durante la finestra. Resta anche da dimostrare la chiusura entro 25 s, inclusi EOF e raccolta dei processi. Lo scenario prudenziale 80f combina il tratto iniziale, il GET storico con 117,397 ms di sensibilità dal guest, l’attesa per richiedere i controlli finali, un periodo salute di 4 s, la risposta osservata e 3 s di riserva. La somma è 26,968 s, oltre il limite di 1,968 s. È una proiezione condizionale. La durata fisica con una sola READ in volo resta da misurare.
+**Prima di eseguire il carico** occorre verificare il [lettore P4](#lettore-di-salute-p4-e-finestre-di-cattura) nella custodia reale. Resta anche da dimostrare la chiusura entro 25 s, inclusi EOF e raccolta dei processi. Lo scenario prudenziale 80f combina il tratto iniziale, il GET storico con 117,397 ms di sensibilità dal guest, l’attesa per richiedere i controlli finali, un periodo salute di 4 s, la risposta osservata e 3 s di riserva. La somma è 26,968 s, oltre il limite di 1,968 s. È una proiezione condizionale. La durata fisica con una sola READ in volo resta da misurare.
 
 **Una cattura lineare completa da 4–8 GiB supera le capacità nel modello.** Per ognuno dei [28 profili fisici di 49 MiB](evidence/eth06/f25-v2/history.json) si moltiplicano i conteggi modellati per il rapporto fra lunghezze e si arrotonda all'intero superiore. Si mantengono le ipotesi GSO16, GSO4, senza aggregazione e densa, passo 1, senza aggiungere margine. Anche concedendo a una sola porta 524.288 eventi e 65.536 poll, nessun profilo rientra per 4 GB, 4 GiB + 1 MiB o 8 GiB. Nel caso favorevole GSO16 e 4 GiB + 1 MiB servirebbero 958.531–1.281.024 eventi e 194.817–273.998 poll. Le densità storiche includono costi ai bordi e possono cambiare con la durata. È una sensibilità, senza stima della latenza fisica.
 
 Sul file lungo conservare per intero il progresso applicativo Linux. Riservare ETH-T0 con F2.5 a tratti delimitati e marcati o alla storia circolare di un evento compatibile. Uno stop su ritrasmissione può mancare una pausa senza ritrasmissioni. Registrare le perdite e la copertura temporale effettiva. Vietato attribuire il comportamento del GET intero a un estratto del buffer circolare.
 
 [Tempi e impronte del guest](evidence/eth06/depth-v1/guest.json) · [Confronto e capienza](evidence/eth06/depth-v1/results.json) · [Provenienza e replica](evidence/eth06/depth-v1/manifest.json) · [Impronte](evidence/eth06/depth-v1/SHA256SUMS.txt)
+
+### Lettore di salute P4 e finestre di cattura
+
+**Il lettore di laboratorio distingue la sostituzione del file dalla revisione della decisione.** Per tutta la durata del campione mantiene aperti `gate` e `gate-proof`. I dati passati alla verifica RAID provengono dallo stesso descrittore. Controlla contenuto, inode, proprietario, permessi, orologio e ultime cinque revisioni di blocco. Tra due campioni sani dello stesso lettore ammette una nuova pubblicazione coerente, anche nello stesso secondo. Una nuova revisione che ricorda un blocco intermedio fa interrompere la prova. Restano veti immediati il cambio di inode durante la lettura, `pending`, overflow e informazioni incoerenti. Un evento non pubblicato e già scomparso fra campioni può ancora sfuggire.
+
+| Verifica offline | Host | ARM926 in modalità utente |
+|---|---:|---:|
+| Salute in standby e canale IRQ | 118 + 2 | 118 + 2 |
+| Sovrapposizioni SD1 e risposte malformate | 16 + 10 | 16 + 10 |
+| Casi P4 specifici, compreso blocco intermedio per ognuna delle cinque classi | 43 | 43 |
+| CPU mediana per richiesta SD1 → P4, µs sul PC | 485 → 514 | 1.242 → 1.307 |
+
+Le prove usano alberi sintetici. La replica dei 43 casi con i quattro file di produzione estratti dalla root `a9cf1df4` ha restituito gli stessi verdetti. Le otto coppie alternate di 128 richieste includono avvio ed eventuale emulazione. I frame positivi coincidono byte per byte. L’eseguibile ARM passa da 46.516 a 50.612 B. Il costo su H3 rimane da misurare. Nel registro storico RAM-05 `close_ns` indica l’inizio della chiusura dell’ingresso. Per il margine residuo serve l’ultimo fra EOF e raccolta di entrambi i processi.
+
+**F2.5 su un file da 4 GiB + 1 MiB.** Conservare il progresso applicativo Linux per tutto il trasferimento. Per restringere il campo della sonda del driver sono modellate finestre distinte intorno a 2.000.000.000 B, 2 GiB, 3 GiB come controllo e 4 GiB. Su griglia da 8 MiB, una lettura per lato richiede al massimo 24 MiB perché il confine decimale cade dentro una lettura. A 4 GiB resta 1 MiB prima della fine del file. La cattura va riferita alla connessione corretta e alle consegne effettive. Una finestra tagliata o spostata non attesta la copertura del confine.
+
+Con altri 16 MiB ipotetici per anticipo e coda, l’estensione massima sale a 40 MiB. Proiettando separatamente i 28 profili con riserva del 25%, il caso denso richiede 13.377 poll e 72.567 eventi. Su una porta bastano nel modello 16.384 poll e 131.072 eventi, pari a 6,875 MiB. Nel caso estremo di pressione sui poll servono 65.536 poll e 131.072 eventi, pari a 15,5 MiB. A 72 MiB servirebbero 72.229 poll, oltre la capacità anche con la banca massima. Questi scenari orientano la scelta della finestra. Restano da verificare la densità istantanea, l’allineamento dei clock e la perturbazione reale prima di usare i dati per l’attribuzione.
+
+[Controlli e costi](evidence/eth06/p4-reader-v1/checks.json) · [Griglie e capacità](evidence/eth06/p4-reader-v1/windows.json) · [Manifesto e riproduzione](evidence/eth06/p4-reader-v1/manifest.json) · [SHA-256](evidence/eth06/p4-reader-v1/SHA256SUMS.txt)
 
 ## Trasferimenti lunghi e riproduzione concorrente
 

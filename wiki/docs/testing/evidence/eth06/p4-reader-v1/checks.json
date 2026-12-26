@@ -1,0 +1,180 @@
+{
+  "authorizes_load": false,
+  "device_B": 50612,
+  "exact_fixture": "four installed pins substituted in ARM fixture only, same 43 results",
+  "fit_allowed": false,
+  "hashes": {
+    "arm-device": "2d4315a402d627b98bd33ee81498ea450be0fdfe18bccaa20d779d04e6935d64",
+    "decode.py": "55853f03e35cef357ae9d58ab95de6e545644332b7a9f4272bbf0ba2bda933f5",
+    "source/health/fixture.py": "fa8fd3a67e6768e97ea0833c013cad67b47d2a4556afc56e14c6aaa6f065c40a",
+    "source/health/health.c": "c36149251374311db985ec4645c8c2c5d897439af44ebfd2e6a54c7597675f3b",
+    "source/health/health_reader.c": "3dd9d6f16bfbde5584f0b9fa99ccd8453cfece6644e2c18ea51c912f01486756",
+    "source/health/proof.inc": "7198147ac146c573aa92481a795f9042b3acc3a9fda395367c5b6acf62f79d11"
+  },
+  "historical_interleavings": {
+    "bad_bit": [
+      "GATE_BIT",
+      null
+    ],
+    "bad_member": [
+      "IN_SYNC",
+      null
+    ],
+    "before": "pass",
+    "both_markers": [
+      "PENDING",
+      null
+    ],
+    "degraded": [
+      "MD_DEGRADED",
+      "GATE_INODE"
+    ],
+    "double": [
+      "INPUT_INODE",
+      "GATE_INODE"
+    ],
+    "entry_overflow": [
+      "OVERFLOW",
+      null
+    ],
+    "entry_pending": [
+      "PENDING",
+      null
+    ],
+    "exit_overflow": [
+      "OVERFLOW",
+      null
+    ],
+    "exit_pending": [
+      "PENDING",
+      null
+    ],
+    "gate_removed": [
+      "GATE_LOOKUP",
+      null
+    ],
+    "input": [
+      "INPUT_INODE",
+      null
+    ],
+    "periodic": [
+      "GATE_INODE",
+      null
+    ],
+    "same_bytes": [
+      "GATE_INODE",
+      null
+    ],
+    "status_only": "pass",
+    "unavailable_status": "pass"
+  },
+  "host_and_arm_cases": {
+    "changed-gate": "GATE_CHANGED",
+    "changed-proof": "PROOF_CHANGED",
+    "decision-0": "PROOF_DECISION",
+    "decision-1": "PROOF_DECISION",
+    "decision-2": "PROOF_DECISION",
+    "decision-3": "PROOF_DECISION",
+    "decision-4": "PROOF_DECISION",
+    "embedded-zero": "PROOF_META",
+    "gate-mode": "GATE_META",
+    "hardlink": "PROOF_META",
+    "healthy": "admitted",
+    "helper-drift": "thermal-maintenance",
+    "hidden-0": "PROOF_BLOCK",
+    "hidden-1": "PROOF_BLOCK",
+    "hidden-2": "PROOF_BLOCK",
+    "hidden-3": "PROOF_BLOCK",
+    "hidden-4": "PROOF_BLOCK",
+    "inode": "PROOF_BIND",
+    "last-0": "PROOF_LAST",
+    "last-1": "PROOF_LAST",
+    "last-2": "PROOF_LAST",
+    "last-3": "PROOF_LAST",
+    "last-4": "PROOF_LAST",
+    "link": "PROOF_OPEN",
+    "missing": "PROOF_OPEN",
+    "mode": "PROOF_META",
+    "overflow": "PROOF_FIELDS",
+    "overflow-after": "OVERFLOW",
+    "oversized": "PROOF_META",
+    "padded": "PROOF_FIELDS",
+    "pending-after": "PENDING",
+    "proof-gone": "PROOF_LOOKUP",
+    "replace-both": "GATE_INODE",
+    "rev-null": "PROOF_REV",
+    "revision-back": "PROOF_BACK",
+    "rewritten": "PROOF_REWRITE",
+    "same-proof-bytes": "PROOF_INODE",
+    "same-second": "admitted",
+    "second-line": "PROOF_FIELDS",
+    "time": "PROOF_DECISION",
+    "time-back": "PROOF_BACK",
+    "valid-replacement": "admitted",
+    "version": "PROOF_FIELDS"
+  },
+  "malformed": 10,
+  "max_frame_B": 256,
+  "measurements": {
+    "arm": {
+      "cpu_us_including_spawn_per_sample": {
+        "p4": [
+          1287.765625,
+          1313.1875,
+          1288.0546875,
+          1265.4140625,
+          1323.3046875,
+          1301.3828125,
+          1324.5390625,
+          1326.1875
+        ],
+        "sd1": [
+          1308.6953125,
+          1234.6796875,
+          1216.0703125,
+          1224.09375,
+          1220.9140625,
+          1321.4296875,
+          1249.7421875,
+          1268.796875
+        ]
+      },
+      "health": 118,
+      "irq": 2
+    },
+    "host": {
+      "cpu_us_including_spawn_per_sample": {
+        "p4": [
+          563.3671875,
+          491.203125,
+          511.59375,
+          519.2421875,
+          515.5390625,
+          510.890625,
+          506.875,
+          527.3984375
+        ],
+        "sd1": [
+          490.3203125,
+          475.921875,
+          486.953125,
+          483.1015625,
+          503.9453125,
+          509.34375,
+          483.078125,
+          469.078125
+        ]
+      },
+      "health": 118,
+      "irq": 2
+    }
+  },
+  "physical": false,
+  "previous_device_B": 46516,
+  "role": "health",
+  "schema": "eth06-p4-guard-v1",
+  "tokens": [
+    "gate",
+    "gate-proof"
+  ]
+}
