@@ -1,0 +1,30 @@
+{
+  "attachments": {
+    "ports.txt": "0def542af9db92c14117d300e168b45403fda7c7310ccc83fd6076e413f219bc"
+  },
+  "campaign": "F4.1 + F2.5",
+  "code": "f1e9740212a3a4d9d53dcf7e201837f594e95c3d",
+  "driver_sha256": "65ccd2cbd5bde7b9ae17bfcb160a3482a218e1ab2769b0f8648091bee2a9726b",
+  "fit_allowed": false,
+  "limits": "Selectors only. Not a measurement of hardware, actual interface numbering, namespace moves or service isolation. -1 indicates no bank. For unequal peer/index only TCP callbacks and selectors are tested.",
+  "main": "d1322840750f98ba5873c798cdfee51b44c38632",
+  "negative": "Wrong driver rejected. Before anchor, foreign namespace ignored by F2.5 including unanchored counter.",
+  "origin": "qemu-arm 10.2.1, ARM926 user, synthetic events and namespace pointer comparisons in the F2.5 v2 harness. No actual network, kernel boot or calibration.",
+  "promotion": false,
+  "reproduce": [
+    "Follow tools/kirkwood-sim/qk01/eth06/nic/PORTS.md with the archived driver or rebuild it from the pinned T0 and TCP sources via f25/capture/derive.py. Compare ports.txt byte for byte."
+  ],
+  "sources": {
+    "tools/kirkwood-sim/qk01/eth06/f25/arm/exercise.h": "63af57b9e7cc7624aa991bd34085596df3651229a1ef466abc840155e2b70490",
+    "tools/kirkwood-sim/qk01/eth06/f25/arm/harness.py": "4834b2f490921ee45ea34f0587059e61781ef3a094e91d86958c3db60ecfb418",
+    "tools/kirkwood-sim/qk01/eth06/f25/arm/negative.inc": "cceaf0114ed0cedd3ae19f070c89ac8b6f95505f28c19881be09c675a4cf036b",
+    "tools/kirkwood-sim/qk01/eth06/f25/arm/shim.h": "ca2d3f1ff266d83832b334fc2a2ce46d86175ce9cf6e96d7e75031ff78f689c9",
+    "tools/kirkwood-sim/qk01/eth06/nic/PORTS.md": "eb337310936394de64274c131daf70dfd95f7d84f2f8fb8f52cb872e0c164d8b",
+    "tools/kirkwood-sim/qk01/eth06/nic/port_selection.py": "eb916a5dc76bfd71d33d3b41d724845b02928589368e8f73bbb2fcc74434e3de",
+    "tools/kirkwood-sim/qk01/eth06/nic/selectors.inc": "7029015897ed9b18edf92bb66d401a1644d100e9f19cfeef0bc6976982d2c9c8",
+    "wiki/docs/testing/evidence/eth06/f25-v2/build.json": "0d1b7ca35bfdb6b3baeedb73c99c9b507817524f4642738a598786432c2b386a"
+  },
+  "topic": "eth06",
+  "translation_unit_sha256": "dedfebfe09dfea53b522626f47554e0b1818fb60827ccd8b1ea84ba418d5d85c",
+  "version": "nic-selectors-v1"
+}

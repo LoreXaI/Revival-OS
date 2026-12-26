@@ -2126,6 +2126,22 @@ La prova usa un kernel con spazi di rete e un avvio minimale. Sulla H3 installat
 
 [Marcatori e ingressi](evidence/eth06/nic-v1/guest.json) · [Manifesto e riproduzione](evidence/eth06/nic-v1/manifest.json) · [Impronte](evidence/eth06/nic-v1/SHA256SUMS.txt)
 
+### La sonda riconosce una porta isolata?
+
+**T0 v4 e F2.5 v2 selezionano gli eventi in modo diverso.** In QEMU ARM926 user abbiamo eseguito i selettori del driver assemblato, sostituendo il confronto sempre vero della vecchia fixture con due identità di rete simulate. Le prove PCI precedenti esercitavano il ciclo di vita della porta. Questa verifica riguarda esclusivamente la selezione dei campioni.
+
+| Caso sintetico | T0 v4 | F2.5 v2 |
+|---|---|---|
+| Due porte in `init_net`, indici 2 e 3 | Una banca distinta per porta | Entrambi i flussi ricevono pacchetti e callback TCP |
+| Seconda porta in un altro spazio, stesso indice 3 | Seleziona la seconda banca | Ignora dispositivo e socket anche prima del primo pacchetto |
+| Seconda porta isolata con indice 2 come la gestione | Seleziona la banca della gestione | Ignora dispositivo e socket |
+| Rientro nell’ambiente iniziale con indice 4 e stessa tupla TCP simulata | Nessuna banca | Nessuna banca per il dispositivo, entrambe le callback TCP accettate |
+| Ritornano indice 3 e spazio iniziale | Seconda banca | Riprende la corrispondenza completa |
+
+Il filtro TCP verifica lo spazio e la tupla indipendentemente dall’indice di interfaccia. Un contatore a zero, compreso quello degli eventi senza ancoraggio, può indicare che il filtro scarta il flusso. Il cambio di indice è un caso ipotetico. Per ogni sessione servono identità stabili delle porte, spazi e socket, una prova positiva su ogni percorso atteso e un controllo della separazione. Un cambio di identità invalida l’intervallo. Il profilo H3 attuale è privo di NET_NS. Abilitare solo questa opzione e trasferirvi GE1 lascerebbe incompleta l’osservazione.
+
+[Sette casi](evidence/eth06/nic-selectors-v1/ports.txt) · [Manifesto e replica](evidence/eth06/nic-selectors-v1/manifest.json) · [Impronte](evidence/eth06/nic-selectors-v1/SHA256SUMS.txt)
+
 ## Ritorno della portante
 
 **In ARM926 l’IPv4 torna. Se cambia, Samba e NFS non seguono il nuovo indirizzo.** La proposta `39011f2` su `experimental/eth06-reconnect` rimane sperimentale. La [sottovoce F1/F4](eth06-coverage.md#riconnessione-automatica) conserva le condizioni per il banco. La diagnosi del guest non attribuisce una causa all’incidente del NAS.
