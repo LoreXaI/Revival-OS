@@ -1455,7 +1455,7 @@ Abbiamo verificato la continuità dell'avvio della p1 con gli archivi fisici. Le
 |---|---|---|
 | Discovery | Un helper C verifica il listener Samba e i descrittori del processo proprietario | 24 casi concordi, rifiuto più severo per record PID multiplo e tabella TCP parziale. Per otto cicli i task passano da 368 a 200. |
 | Salute storage | Orchestrazione C15 v2 per l'ingresso termico ordinario. Restano smartctl, shell per casi speciali, valutatore, lock e pubblicazioni P3 | 48 confronti ARM926 e cinque variazioni durante la sonda. In sei turni quieti da 121 a 20 task per ingresso e da 1.077 a 215 ms CPU **guest**, con dodici sonde per variante. SMART simulato. |
-| rTorrent | Il solo avvio S53 da rcS può lasciare una richiesta di recupero limitato. Ogni tentativo richiede una nuova ammissione | 23 casi ARM926, con figlio controllato e servizi sostituiti. Verifica del rilascio, esclusione dei mount residui e dei lock occupati. L'avvio ordinario del demone sul NAS resta da verificare al prossimo boot. |
+| rTorrent | Il solo avvio S53 da rcS può lasciare una richiesta di recupero limitato. Ogni tentativo richiede una nuova ammissione | 23 casi ARM926, con figlio controllato e servizi sostituiti. Verifica del rilascio, esclusione dei mount residui e dei lock occupati. Il [primo avvio di P4](#primo-avvio-di-p4-sul-nas) ha confermato la disponibilità del demone. |
 
 P3 ha trovato l'avvio automatico abilitato, senza processo, record, intento di recupero o lock di sessione. Il pathname SCGI era presente senza registrazione attiva. Un avvio ordinario ha restituito lo stesso processo pronto anche dopo 12,22 s. Il [launcher di partenza](https://github.com/LoreXaI/Revival-OS/blob/e4630be84930d2e8ba6a4597a127235700d662ad/buildroot/full-system/revival-rtorrent#L209-L225) arma il recupero dopo la prima disponibilità. Un rifiuto per cambio generazione o un'uscita del figlio prima di quel punto può lasciare il servizio fermo. La causa esatta del primo insuccesso resta indeterminata. aMule può saltare un avvio protetto senza avere ancora un processo da sospendere. Il suo percorso resta separato.
 
@@ -1475,15 +1475,36 @@ I [secondi ricostruiti](evidence/eth06/idle-phase-v1/seconds.json) e le [finestr
 
 Il 22 dicembre 2026 il [controllo successivo all’aggiornamento USB](evidence/eth06/web-storage-h3-v1/p4-boot.json) ha confermato P4, con un nuovo avvio, 20 file verificati e kernel, GPT e selettore invariati. Il RAID era integro e inattivo, la protezione normale e aggiornata. Erano presenti entrambi i dischi in rotazione con dati SMART disponibili. La supervisione web e i servizi di discovery risultavano attivi. rTorrent ha superato i controlli di stato gestito, ascolto SCGI e abilitazione del recupero. Un avvio riuscito non permette di stabilire se si sia ripetuto il problema di P3 o se sia intervenuto il recupero.
 
-Il pacchetto di ritorno a P3 è stato verificato e conservato. Il ritorno è stato esercitato in QEMU. Sul NAS è rimasta installata P4 in attesa della misura a riposo e della verifica del risveglio. Nessun intervento sulla NOR.
+Il pacchetto di ritorno a P3 è stato verificato e conservato. Il ritorno è stato esercitato in QEMU. Sul NAS il primo avvio è stato seguito dagli aggiornamenti applicativi indicati sotto. Nessun intervento sulla NOR.
 
 #### P4 derivata e condizioni del confronto
 
 Il controllo 79d del 26 dicembre 2026 sul TS-419P+ H3 verifica la [composizione](evidence/eth06/reconnect-v1/composition.json) della root USB `a9cf1df4` e 41 file attesi. La [catena delle installazioni](evidence/eth06/reconnect-v1/history.json) conserva i riferimenti di ritorno in archivio. In quel momento RAID1 era completo e inattivo, protezioni normali, servizi presenti e due dischi ancora in rotazione. La prima richiesta SSH lunga è terminata con 255 prima di produrre dati. L’invio dello script su ingresso standard è riuscito. L’errore non dimostra un guasto di link.
 
-**Nessun campione P4 di 300 s.** Il proprietario ha segnalato un distacco accidentale di GE0. La gestione è risultata irraggiungibile e poi disponibile in un nuovo avvio. Il [riscontro sulle due porte](#seconda-porta-e-isolamento-dei-servizi) non sostituisce la verifica iniziale. Il lotto è rinviato, senza consumo dell’autorizzazione di misura. Per riprenderlo, B verifica nuovamente immagine, avvio, servizi, protezioni, standby naturale di entrambi i membri e quiete con sola GE0, automount senza mount NFS, dashboard chiusa e nessun trasferimento. Controllare ai bordi identità, clock, RAID, I/O, risvegli, SMART e RPC. La successiva verifica funzionale di ripresa resta separata.
+**Il 26 dicembre 2026 la P4 derivata ha superato la prova di riposo e la ripresa funzionale sul NAS.** Rimane operativa con la root USB `a9cf1df4` derivata da `7879199`. Il rientro fisico non è stato necessario. La qualifica riguarda questa composizione di laboratorio. Un nuovo assemblaggio della candidata richiede il confronto dei file effettivi.
 
-Il confronto con P3 (11,79%, 5.750 task in 300 s) sarà **descrittivo**. Il proprietario riferisce il pannello attivo con letture diagnostiche su P3 e spento ora. Lo stadio logico LCD `ready` non misura il consumo del pannello né prova che il lettore si sia fermato. Sono intervenuti anche aggiornamenti applicativi. La [previsione per la prima P4](evidence/eth06/idle-phase-v1/p4-forecast.json) rimane immutata. Nessuna sottrazione stimata del costo del display o ricalibrazione.
+Il distacco accidentale di GE0 e il successivo cambio di avvio hanno invalidato il primo controllo prima della misura. Dopo la [prova separata delle porte](#seconda-porta-e-isolamento-dei-servizi), B ha verificato sul nuovo avvio gli stessi 41 file, RAID1 completo e inattivo, protezioni normali, servizi, GE0 Gigabit, GE1 scollegata, due membri in standby naturale. Il proprietario ha ripristinato il pannello LCD prima della finestra e confermato dashboard chiusa e assenza di trasferimenti. Il PC aveva solo automount, senza volume NFS montato.
+
+| Misura in 300 s | P3 su H3 | Centro previsto per P4 originale | P4 derivata su H3 | Scarto dal centro |
+|---|---:|---:|---:|---:|
+| CPU occupata | 11,79% | 9,395566% | **9,09%** | −0,305566 punti |
+| Task creati | 5.750 | 4.365 | **4.444** | +79 |
+
+La [finestra ammessa](evidence/eth06/p4-derived-v1/observation.json) dura fra 299,990 e 300,020 s. I 2.727 tick occupati su 30.000 sommano utente, nice, sistema, IRQ e softIRQ. La shell non ha accumulato tick misurabili fra i due estremi. Le differenze dei contatori di I/O su array, partizioni e dischi sono nulle, come quelle di risvegli, tentativi e acquisizioni SMART e RPC NFS. Gli otto controlli energetici per membro non identificano il numero di invocazioni del campionatore. Le pubblicazioni ai bordi avevano 10 e 17 s, con generazioni valutate coerenti. I bordi lasciano possibili transitori privi di traccia nei contatori.
+
+Il [confronto descrittivo](evidence/eth06/p4-derived-v1/comparison.json) con [P3](evidence/eth06/web-storage-h3-v1/comparison.json) dà −2,70 punti di CPU (−8,10 s occupati) e −1.306 creazioni di task. Entrambe le grandezze scendono nella direzione prevista. Gli scarti relativi dal [centro congelato](evidence/eth06/idle-phase-v1/p4-forecast.json) sono −3,25% e +1,81%, entro gli scenari di sensibilità. Una finestra per configurazione, avvii diversi e aggiornamenti applicativi impediscono di stimare la variabilità o il contributo delle singole patch. L'immagine prevista era `c889f666`. Lo stadio LCD `ready` non misura il lavoro del lettore. Nessuna correzione per il display, valutazione statistica o ricalibrazione.
+
+**Ripresa dopo la chiusura del riposo.** In una sessione distinta sullo stesso avvio, B ha letto una volta i metadati RAID di ciascun membro con `mdadm --examine`. I due comandi hanno impiegato 6,94 e 6,83 s, inclusa l'attesa. La [sequenza delle pubblicazioni](evidence/eth06/p4-derived-v1/recovery.json) distingue tre stati.
+
+| Uptime della pubblicazione (s) | Ruolo 0 | Ruolo 1 | Contesto |
+|---:|---|---|---|
+| 12.991 | standby | standby | Prima delle letture |
+| 13.024 | spinning | unknown | Durante la seconda lettura, rilevato dopo il suo completamento |
+| 13.056 | spinning | spinning | Rivalidazione nativa entro 60 s |
+
+Le osservazioni ripetute della stessa pubblicazione non sono nuovi esiti ATA. A 13.059,75 s il primo campione con entrambe le temperature valide mostra la nuova generazione già valutata. Al controllo finale le età SMART sono 36 e 4 s. Il transitorio ricorda SATA-02, ma il motivo di `unknown` resta indeterminato. Le verifiche di protezione, LCD, PIC, termica e presenza dei servizi previsti, incluso il watcher dei magnet, sono riuscite. Nessuna misura dei giri ventola o di traffico applicativo. Entrambe le autorizzazioni monouso sono state consumate con chiusura regolare.
+
+[Manifesto e riproduzione offline](evidence/eth06/p4-derived-v1/manifest.json) · [Impronte](evidence/eth06/p4-derived-v1/SHA256SUMS.txt). La replica pubblica ricalcola P0–P3, previsione e scarti. Gli archivi privati servono per risalire alle sessioni fisiche.
 
 #### Diagnostica SATA separata dal firmware P4
 

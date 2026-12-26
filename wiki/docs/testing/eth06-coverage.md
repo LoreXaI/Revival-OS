@@ -199,6 +199,8 @@ Per ciascuna variante controllare integrità, più client, fork, annullamento, r
 
 Sottovoce di [F5](#f5-simulatore-e-previsione) e [F6](#f6-decisioni-e-consegna). Il [censimento di 15 voci](eth06.md#osservatori-e-garanzie) usa le tracce SYS-01 ed ETH-06 e i produttori effettivi della root P4 derivata. La sola duplicazione eliminabile nel testo LCD non risparmia processi. Confrontare frequenza, costo, garanzia aggiunta e riuso per rete, pannello, storage e processi. Distinguere un segnale che invalida la cache dalla prova che autorizza un’azione. La riconnessione procede indipendentemente dal censimento. Nessuna nuova campagna di riposo o apertura di SCHED-01.
 
+La [misura della P4 derivata e la ripresa](eth06.md#p4-derivata-e-condizioni-del-confronto) chiudono il turno fisico SYS-01 previsto. Il confronto con P3 è descrittivo. Restano separati i verdetti Ethernet e la verifica dei servizi dopo un cambio di indirizzo.
+
 ## F6 · Decisioni e consegna
 
 | ID | Responsabili | Stato e prova | Prossimo riscontro |

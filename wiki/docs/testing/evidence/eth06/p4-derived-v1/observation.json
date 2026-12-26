@@ -1,0 +1,126 @@
+{
+  "all_ticks": 30000,
+  "baseline_seal_sha256": "bc79faf031aa24f2e4134a6a7f3c18b181d88ce2242a89b4de5883f67e9cb9c4",
+  "boot_proof_sha256": "63c895536bc8b86b3603417830f8be6f48076ec3b201191e52f6a0e3d63ede5f",
+  "busy_ticks": 2727,
+  "cpu_pct": 9.09,
+  "duration_bounds_ns": [
+    299990000000,
+    300020000000
+  ],
+  "fit_allowed": false,
+  "id": "sys01-77s-p4-derived-idle-300-01",
+  "input_sha256": {
+    "evidence.json": "074d59763a9ecc9fba6ca232929d9fc6cc5b1d256a0ca14d3025bc249f9df44f",
+    "result.json": "7457bd2cdb234193f6924afadf2024b18ea534641a466acad839442ca66eac75",
+    "scope.json": "cf5bed76519f1cef306f74f7f4829fd7579c30abd0a31c011a9f7d040dd273a5",
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout": "46d328a726ebf5f0a5a0456c842157be499c31fdf6aa9010fd8875ec8ce49211"
+  },
+  "manifest_sha256": "f25adb9ad500ed37a4deaf65f5f428cf894812a6ebdd1f79c88c6894b3946fc0",
+  "mode": "P4-DERIVED, natural standby, automount-only",
+  "mount_context_unchanged": true,
+  "natural_power_probes_delta": [
+    8,
+    8
+  ],
+  "pc_send_delta_ns": 300000096437,
+  "performance_evidence": false,
+  "profile": "P4-DERIVED",
+  "schema": "sys01-profile-idle-independent-v1",
+  "scored": false,
+  "shell_ticks": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "status": "admitted",
+  "storage_evaluated_generation": [
+    12440115665345,
+    12733156352605
+  ],
+  "storage_publication_uptime_s": [
+    12439,
+    12732
+  ],
+  "system_ticks": [
+    875,
+    0,
+    1838,
+    27272,
+    1,
+    0,
+    14,
+    0
+  ],
+  "tasks": 4444,
+  "tasks_per_s_nominal": 14.813333333333333,
+  "transient_without_io_between_edges_excluded": false,
+  "zero_block_io_wakes_and_smart_attempts": true,
+  "zero_nfs_rpc_and_procedures": true,
+  "origin": "physical TS-419P+ H3, RAID1, 2026-12-26",
+  "p1_sha256": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+  "candidate": "78791991da8c0b6e49b264ad10851ad7465b1928",
+  "eof_verified": true,
+  "protection_edges_ok": true,
+  "publication_age_s": [
+    10,
+    17
+  ],
+  "p3_observation_sha256": "a4c4c1fcb4cdd0a82dee078edbab5fe5cfe9f8383aa79f2a51d5cd51b498f748",
+  "forecast_sha256": "4e0c0979d32de7abc56b5dc5c9d8ad3885eab41097b8727d0746e7db4253c978",
+  "sha256": "445c281eb1b50762105d4404aa0c9f809a6850e8f65f3313342268267edd8d11",
+  "clock": "NAS /proc/uptime and /proc/stat at USER_HZ 100, PC monotonic ns",
+  "runner_sha256": "cd0d534b5bb315d34ec57edce4aebdd6731bc1a5a26cf27a44dacb0c01bcb92a",
+  "gate_sha256": "d5b9fcc11aa02d885ac15178f918da08db50785980c7cde4422c8141141e22ce",
+  "phase": "closed",
+  "consumed": true,
+  "boot_services": {
+    "crond_present": true,
+    "h3_same_boot": true,
+    "network": {
+      "ge0": "gigabit",
+      "ge1": "down"
+    },
+    "samba": "s1",
+    "storage_cache": {
+      "attributes_present": 0,
+      "cached_good": 2,
+      "other": 0,
+      "publication_age_s": 22,
+      "spinning": 0,
+      "standby": 2
+    },
+    "supervision": {
+      "avahi": true,
+      "cached_mode": "normal",
+      "workers": 2,
+      "wsdd2": true
+    },
+    "thermal": {
+      "cached_pic_age_s": 3,
+      "cached_pic_read": "sampled",
+      "checkpoint_processes": 1,
+      "lcd_stage": "ready",
+      "pic_watch_processes_seen": 1,
+      "runtime_chassis_mode": "adaptive"
+    },
+    "uptime_s": "12330.31",
+    "web": {
+      "auto_children": 1,
+      "auto_supervisors": 1,
+      "launcher": "autonomous",
+      "lighttpd": 2,
+      "managed_wrappers": 0,
+      "state": "running",
+      "tls_active_marker": "present"
+    }
+  },
+  "apps": {
+    "amule": false,
+    "media": false
+  },
+  "operator": "LCD restored, GE1 disconnected, dashboard closed, transfers stopped",
+  "runtime_files_verified": 41
+}

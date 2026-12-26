@@ -1,0 +1,37 @@
+{
+  "schema": "sys01-p4-transfer-v1",
+  "id": "sys01-77s-p4-derived-idle-300-01",
+  "p1_sha256": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21",
+  "forecast_p1_sha256": "c889f666edbdf3b580593174d07b55236017b86d9caf1a038c48e843d24ae276",
+  "fit_allowed": false,
+  "scored": false,
+  "same_image": false,
+  "descriptive_only": true,
+  "cpu_pct": 9.09,
+  "tasks": 4444,
+  "tasks_per_s_nominal": 14.813333333333333,
+  "minus_p3": {
+    "cpu_pp": -2.7,
+    "tasks": -1306,
+    "relative_cpu_pct": -22.900763,
+    "relative_tasks_pct": -22.713043
+  },
+  "minus_original_center": {
+    "cpu_pp": -0.305566,
+    "tasks": 79.0,
+    "relative_cpu_pct": -3.252236,
+    "relative_tasks_pct": 1.809851
+  },
+  "inside_sensitivity": {
+    "busy_pct": true,
+    "tasks_300": true
+  },
+  "below_p3_observed": {
+    "cpu": true,
+    "tasks": true
+  },
+  "below_p3_proxy": {
+    "cpu": true,
+    "tasks": true
+  }
+}

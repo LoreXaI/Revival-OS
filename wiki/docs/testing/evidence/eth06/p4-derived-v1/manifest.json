@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "topic": "eth06",
+  "version": "p4-derived-v1",
+  "campaign": "SYS-01 · P4 derivata su H3",
+  "sources": {
+    "boot_receipt": "63c895536bc8b86b3603417830f8be6f48076ec3b201191e52f6a0e3d63ede5f",
+    "simulator_baseline": "e5d8bd0ac4c8b1b761151a911ec51e7d850ea919",
+    "main": "d1322840750f98ba5873c798cdfee51b44c38632",
+    "profile": "reconnect-v1/composition.json",
+    "forecast": "4e0c0979d32de7abc56b5dc5c9d8ad3885eab41097b8727d0746e7db4253c978",
+    "p3": "a4c4c1fcb4cdd0a82dee078edbab5fe5cfe9f8383aa79f2a51d5cd51b498f748",
+    "script": "be6a5732794a185c4cfc608d34e37a6d5a6961ebdc4ee1ac9700c88a35fb1159",
+    "private_projection": "7e03060045dc89b00c9dd84aa34b06cbc5229b4894e01f139cbf4b994c70824f",
+    "idle": "f25adb9ad500ed37a4deaf65f5f428cf894812a6ebdd1f79c88c6894b3946fc0",
+    "resume": "d975cf642cb5f2f2906563cd2a9566d08ca408c49a5ddf0716bd56ef9aff6b59"
+  },
+  "reproduce": [
+    "Da tools/kirkwood-sim/qk01 eseguire python3 -B -m eth06.observer.idle.derived ../../../wiki/docs/testing/evidence/eth06 e confrontare comparison.json.",
+    "La proiezione privata sottrae contatori ai bordi e verifica sigilli, stesso avvio e ruoli. recovery.json conserva i tempi di ogni osservazione in ordine, con membri 0 e 1.",
+    "Servono gli archivi privati per riprodurre le verifiche di identità e le estrazioni dalle sessioni. Nessun accesso al NAS per il replay."
+  ],
+  "attachments": {
+    "observation.json": "762aa0360c615707f3f0802036521a6ac34dacd1536747b7999a42c0dff0147b",
+    "comparison.json": "c2596c1170e5847e6ab042608b8f174212b581bb9a08b8054f315f4d2fbd9cbe",
+    "recovery.json": "a65bd3943e94c2b8f031a9bb46c9a8c17927536a8bdf4fd71f9b7c59a0c9c6b5"
+  }
+}

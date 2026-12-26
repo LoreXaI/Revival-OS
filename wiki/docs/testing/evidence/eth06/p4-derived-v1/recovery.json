@@ -1,0 +1,306 @@
+{
+  "authorizes_load": false,
+  "command_sha256": "3f8bab19094f8b640850f3ed949ec35d6af2a8db2853cef41d5984d8cfe901d4",
+  "consumed": true,
+  "evaluated_generation": 13058106654195,
+  "exit_status": 0,
+  "final_power": [
+    "spinning",
+    "spinning"
+  ],
+  "fresh_smart_age_s": [
+    36,
+    4
+  ],
+  "gate_sha256": "5027ada7002a7c4bd0d7e7616b6cbeafb68657ac26c6275a17f9a88dac2eec85",
+  "id": "sys01-p4-derived-functional-resume-79l-01",
+  "lcd_pic_thermal_verified": true,
+  "new_nas_attempts": 1,
+  "path": "resume-from-standby",
+  "phase": "closed",
+  "protection_verified": true,
+  "read_passed": [
+    0,
+    1
+  ],
+  "read_started": [
+    0,
+    1
+  ],
+  "services_verified": true,
+  "skipped_already_active": [],
+  "status": "complete",
+  "manifest_sha256": "d975cf642cb5f2f2906563cd2a9566d08ca408c49a5ddf0716bd56ef9aff6b59",
+  "input_sha256": {
+    "gate.json": "5027ada7002a7c4bd0d7e7616b6cbeafb68657ac26c6275a17f9a88dac2eec85",
+    "observed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "observed.stdout": "a106c68acc9119ee97e204cde6c40ec1ade4e720326cebdf9023e2fb1aeecc44",
+    "result.json": "d4c83f6b2e4e06291525c8e7ff9acf7a0e87fc4052b8e841483da8cbcc9aa744"
+  },
+  "idle_manifest_sha256": "f25adb9ad500ed37a4deaf65f5f428cf894812a6ebdd1f79c88c6894b3946fc0",
+  "runner_sha256": "50169b0c80dff016c033e81e6a00edeeefc8d7b8cd4c4ca28af3c598335ccd3b",
+  "origin": "physical TS-419P+ H3, RAID1, 2026-12-26",
+  "clock": "NAS uptime seconds, SMART and publication in whole seconds",
+  "reads": [
+    {
+      "role": 0,
+      "start_s": 13016.06,
+      "end_s": 13023.0
+    },
+    {
+      "role": 1,
+      "start_s": 13023.56,
+      "end_s": 13030.39
+    }
+  ],
+  "samples": [
+    {
+      "label": "pre0",
+      "start_s": 13015.95,
+      "members": [
+        {
+          "power": "standby",
+          "smart_s": null,
+          "temperature_c": null
+        },
+        {
+          "power": "standby",
+          "smart_s": null,
+          "temperature_c": null
+        }
+      ],
+      "publication_s": 12991,
+      "evaluated_s": 13012,
+      "end_s": 13016.05
+    },
+    {
+      "label": "post0",
+      "start_s": 13023.01,
+      "members": [
+        {
+          "power": "standby",
+          "smart_s": null,
+          "temperature_c": null
+        },
+        {
+          "power": "standby",
+          "smart_s": null,
+          "temperature_c": null
+        }
+      ],
+      "publication_s": 12991,
+      "evaluated_s": 13012,
+      "end_s": 13023.11
+    },
+    {
+      "label": "pre1",
+      "start_s": 13023.45,
+      "members": [
+        {
+          "power": "standby",
+          "smart_s": null,
+          "temperature_c": null
+        },
+        {
+          "power": "standby",
+          "smart_s": null,
+          "temperature_c": null
+        }
+      ],
+      "publication_s": 12991,
+      "evaluated_s": 13012,
+      "end_s": 13023.54
+    },
+    {
+      "label": "post1",
+      "start_s": 13030.39,
+      "members": [
+        {
+          "power": "spinning",
+          "smart_s": 13024,
+          "temperature_c": 23
+        },
+        {
+          "power": "unknown",
+          "smart_s": null,
+          "temperature_c": null
+        }
+      ],
+      "publication_s": 13024,
+      "evaluated_s": 13030,
+      "end_s": 13030.48
+    },
+    {
+      "label": "wait0",
+      "start_s": 13030.79,
+      "members": [
+        {
+          "power": "spinning",
+          "smart_s": 13024,
+          "temperature_c": 23
+        },
+        {
+          "power": "unknown",
+          "smart_s": null,
+          "temperature_c": null
+        }
+      ],
+      "publication_s": 13024,
+      "evaluated_s": 13030,
+      "end_s": 13030.88
+    },
+    {
+      "label": "wait1",
+      "start_s": 13034.92,
+      "members": [
+        {
+          "power": "spinning",
+          "smart_s": 13024,
+          "temperature_c": 23
+        },
+        {
+          "power": "unknown",
+          "smart_s": null,
+          "temperature_c": null
+        }
+      ],
+      "publication_s": 13024,
+      "evaluated_s": 13030,
+      "end_s": 13035.02
+    },
+    {
+      "label": "wait2",
+      "start_s": 13039.05,
+      "members": [
+        {
+          "power": "spinning",
+          "smart_s": 13024,
+          "temperature_c": 23
+        },
+        {
+          "power": "unknown",
+          "smart_s": null,
+          "temperature_c": null
+        }
+      ],
+      "publication_s": 13024,
+      "evaluated_s": 13030,
+      "end_s": 13039.15
+    },
+    {
+      "label": "wait3",
+      "start_s": 13043.18,
+      "members": [
+        {
+          "power": "spinning",
+          "smart_s": 13024,
+          "temperature_c": 23
+        },
+        {
+          "power": "unknown",
+          "smart_s": null,
+          "temperature_c": null
+        }
+      ],
+      "publication_s": 13024,
+      "evaluated_s": 13030,
+      "end_s": 13043.28
+    },
+    {
+      "label": "wait4",
+      "start_s": 13047.34,
+      "members": [
+        {
+          "power": "spinning",
+          "smart_s": 13024,
+          "temperature_c": 23
+        },
+        {
+          "power": "unknown",
+          "smart_s": null,
+          "temperature_c": null
+        }
+      ],
+      "publication_s": 13024,
+      "evaluated_s": 13030,
+      "end_s": 13047.44
+    },
+    {
+      "label": "wait5",
+      "start_s": 13051.48,
+      "members": [
+        {
+          "power": "spinning",
+          "smart_s": 13024,
+          "temperature_c": 23
+        },
+        {
+          "power": "unknown",
+          "smart_s": null,
+          "temperature_c": null
+        }
+      ],
+      "publication_s": 13024,
+      "evaluated_s": 13030,
+      "end_s": 13051.58
+    },
+    {
+      "label": "wait6",
+      "start_s": 13055.62,
+      "members": [
+        {
+          "power": "spinning",
+          "smart_s": 13024,
+          "temperature_c": 23
+        },
+        {
+          "power": "unknown",
+          "smart_s": null,
+          "temperature_c": null
+        }
+      ],
+      "publication_s": 13024,
+      "evaluated_s": 13030,
+      "end_s": 13055.71
+    },
+    {
+      "label": "wait7",
+      "start_s": 13059.75,
+      "members": [
+        {
+          "power": "spinning",
+          "smart_s": 13024,
+          "temperature_c": 23
+        },
+        {
+          "power": "spinning",
+          "smart_s": 13056,
+          "temperature_c": 22
+        }
+      ],
+      "publication_s": 13056,
+      "evaluated_s": 13058,
+      "end_s": 13059.84
+    },
+    {
+      "label": "final-ready",
+      "start_s": 13060.06,
+      "members": [
+        {
+          "power": "spinning",
+          "smart_s": 13024,
+          "temperature_c": 23
+        },
+        {
+          "power": "spinning",
+          "smart_s": 13056,
+          "temperature_c": 22
+        }
+      ],
+      "publication_s": 13056,
+      "evaluated_s": 13058,
+      "end_s": 13060.15
+    }
+  ],
+  "fit_allowed": false
+}
