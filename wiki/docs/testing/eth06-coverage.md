@@ -12,9 +12,15 @@ Le [sei coppie APP-v2](eth06.md#sei-coppie-app-v2-e-risoluzione-della-cpu-del-wo
 
 I [GET cumulativi in ARM926](eth06.md#get-cumulativi-smb-in-arm926) verificano la continuità del worker e del trasporto per stock e direct. Le otto sessioni e i 72 digest completano la prova funzionale in guest. F0.2 e il verdetto APP-v2 restano invariati.
 
+## Punto di controllo sui 38 obiettivi
+
+[Stato per identificativo al turno 84b](evidence/eth06/turn84-v1/review-84.csv) · [Origine e verifica](evidence/eth06/turn84-v1/manifest.json) · [Impronte](evidence/eth06/turn84-v1/SHA256SUMS.txt)
+
+**Relazione intermedia.** Il prospetto affianca alla fotografia dei 35 obiettivi F0–F5 i risultati successivi e le tre decisioni F6 riservate. Le prove miste SMB e HTTPS sono complete [nel guest](eth06.md#smb-e-https-avanzano-insieme-su-due-interfacce). Sul NAS il [doppio TCP](eth06.md#quanto-aggiunge-la-seconda-porta-sotto-carico) misura banda e ritrasmissioni senza distinguere i tempi del driver. Le [pause SMB](eth06.md#quanto-si-accorciano-le-pause-dei-get-in-arm926) sono misurabili dal client indipendentemente da ETH-T0. Per localizzare nel MAC il ritardo fra ricezione, IRQ, NAPI e completamenti serve invece ETH-T0 sul silicio. Restano aperti la concomitanza dei servizi sui due MAC reali e il GET da 4.097 MiB con SD1 e digest finale. Nessuna selezione di patch o modifica dei coefficienti segue da questo prospetto.
+
 ## Riesame dei 35 obiettivi prima di F6
 
-**Campagna aperta.** Il [registro originale](https://github.com/LoreXaI/Revival-OS/blob/97c27dbb9f3fa2df0cd83a00f2d97407b17e623c/wiki/docs/testing/eth06-coverage.md) e quello corrente contengono gli stessi 38 identificativi. Il riesame riguarda le 35 voci F0–F5, comprese le prove bloccate, parziali e solo emulabili nel banco attuale. Le tre voci F6 restano da discutere. In [F4](#f4-seconda-porta) sono ora misurati sul NAS i quattro versi simultanei a due livelli di traffico controllato. La banda massima resta aperta.
+**Campagna aperta.** Il [registro originale](https://github.com/LoreXaI/Revival-OS/blob/97c27dbb9f3fa2df0cd83a00f2d97407b17e623c/wiki/docs/testing/eth06-coverage.md) e quello corrente contengono gli stessi 38 identificativi. Il riesame riguarda le 35 voci F0–F5, comprese le prove bloccate, parziali e solo emulabili nel banco attuale. Le tre voci F6 restano da discutere. In [F4](#f4-seconda-porta) sono ora misurati sul NAS i quattro versi simultanei a due livelli di traffico controllato. Il [turno 84](eth06.md#quanto-aggiunge-la-seconda-porta-sotto-carico) aggiunge 16 flussi e riferimenti a domanda libera. Resta aperta la tenuta prolungata.
 
 Il [bilancio per identificativo](evidence/eth06/pre-f6-v1/review.json) conserva l'ordine e gli obiettivi della revisione 14. Descrive la copertura al turno 82. Gli esiti delle singole prove restano distinti dal giudizio di promozione. I [dati di continuità](eth06.md#continuita-dei-trasferimenti-prima-di-f6) comprendono misure sul client Linux e prove funzionali nel guest.
 
@@ -26,7 +32,7 @@ La [copia fisica successiva su RAID1](eth06.md#copia-lunga-dal-raid-fisico-al-cl
 | F1 | GE0 singolo e multistream. SMB e NFS insieme in QEMU | Il ritmo imposto al client non pareggia la domanda effettiva |
 | F2 | Replay dei decoder ETH-T0 e F2.5. Controprova TSO negativa | Servono clock e costo delle sonde su Marvell. Nessun nuovo avvio diagnostico |
 | F3 | Coppia SMB breve e copia parziale su H3, continuità oltre 4 GiB e DLNA con completamento aMule in ARM926 | Verificati peer in guest. Restano distinti PUT, provider, lettore reale e manutenzione |
-| F4 | [Due Marvell su H3](eth06.md#due-porte-marvell-attive-insieme) con traffico TCP verificato, servizi scambiati in ARM926 | Mancano isolamento generale di GE1, capacità libera e servizi concorrenti sui MAC reali |
+| F4 | [Due Marvell su H3](eth06.md#due-porte-marvell-attive-insieme) con traffico TCP verificato, servizi scambiati in ARM926 | Restano isolamento generale di GE1, tenuta prolungata e servizi concorrenti sui MAC reali |
 | F5 | Replay TX e RX, confronto degli ordinamenti K5 | RX senza coppie informative. Nessun adattamento del modello |
 
 Gli esiti «guest» riguardano il software emulato. «Retained» conserva la prova storica entro il suo profilo. La voce «partial» indica copertura parziale. Le voci «blocked» e «deferred» specificano la condizione ancora necessaria. F6.1–F6.3 restano alla discussione con il responsabile.
@@ -39,7 +45,7 @@ Gli esiti «guest» riguardano il software emulato. «Retained» conserva la pro
 | Trasporto e costo sul servizio | Parziale. Ritrasmissioni osservate in entrambe le direzioni di GE0, anche a flusso singolo. Le ritrasmissioni storiche SMB e NFS riguardano anche la trasmissione. | Incrociare protocollo, direzione, numero di flussi e impatto sulle pause a pari offerta. |
 | Direct, socket e combinazione | Direct riduce la CPU del worker. Il riuso per messaggio ha evidenza supplementare su direct. | Verificare insieme regressioni di servizio e continuità delle protezioni. |
 | Protocollo per impiego e protezione | Aperto. TCP fornisce un riferimento di trasporto. | Confrontare lettura, scrittura e concorrenza per classi di protezione e backend equivalenti. |
-| Capacità aggiunta da GE1 | Misurata la contemporaneità con entrambi i versi su ciascuna porta del TS-419P+. Capacità massima ignota. | A pari offerta abbiamo il costo dei processi TCP. Resta da misurare l'effetto sul servizio GE0. |
+| Capacità aggiunta da GE1 | Misurata la contemporaneità con entrambi i versi su ciascuna porta del TS-419P+. Sul doppio da 256 MiB sotto domanda libera il NAS raggiunge 152,90 MiB/s TX e 69,56 MiB/s RX. | A pari offerta abbiamo il costo dei processi TCP. Resta da misurare l'effetto sul servizio GE0. |
 | Previsione fuori campione | Parziale. La previsione F4-R coincide con i segmenti osservati su entrambe le porte. In una sessione GE0 la previsione per raffiche ha errore inferiore in sei casi su sei. | Misurare errori e graduatorie su sessioni mai usate nella stima dei parametri. |
 | Integrazione e consegna | Mantenere H3 nativa. Strumenti, diagnosi e risultati negativi sono riutilizzabili. | Scheda per intervento, regressioni, decisione congiunta e inventario dei limiti per SIM-07. |
 
@@ -47,7 +53,7 @@ A ogni lotto chiuso si aggiorna la riga interessata con esito, fonte e prossimo 
 
 ## Prossime decisioni
 
-**Dopo il turno 83.** Il [riepilogo delle misure fisiche](eth06.md#misure-tcp-per-porta-e-direzione) completa i quattro versi a ritmo controllato e il confronto con una porta sola. Per F2 resta da correlare la ricezione con IRQ e NAPI su un kernel strumentato. Per F3 la [copia lunga](eth06.md#copia-lunga-dal-raid-fisico-al-client-linux) resta esclusa dal confronto prestazionale. Per F4 restano aperte saturazione, servizi simultanei sul NAS e isolamento generale di GE1. F5 conserva la previsione e il suo esito senza ricalibrare. F6 richiede una decisione congiunta.
+**Dopo il turno 84.** Il [riepilogo delle misure fisiche](eth06.md#misure-tcp-per-porta-e-direzione) completa i quattro versi a ritmo controllato e il confronto con una porta sola. Per F2 resta da correlare la ricezione con IRQ e NAPI su un kernel strumentato. Per F3 la [copia lunga](eth06.md#copia-lunga-dal-raid-fisico-al-client-linux) resta esclusa dal confronto prestazionale. Per F4 restano aperte saturazione prolungata, servizi simultanei sul NAS e isolamento generale di GE1. F5 conserva la previsione e il suo esito senza ricalibrare. F6 richiede una decisione congiunta.
 
 **Ripresa su P4 derivata, 26 dicembre 2026.** Il [controllo Linux in ARM926](eth06.md#una-o-due-read-in-volo-cambiano-il-ritmo-delle-consegne) separa le READ simultanee dalle connessioni TCP di F1.3. La [coppia descrittiva su GE0](eth06.md#consegne-smb-su-p4-e-ge0) conferma il ritmo alternato con due READ in volo e consegne più regolari con una sola. Entrambi i GET da 49 MiB superano custodia, rientro e integrità. Dopo la disomogeneità degli stati energetici in 80c, il controllo passivo 80g è riuscito con entrambi i dischi in standby. [Lettore P4 e finestre F2.5](eth06.md#lettore-di-salute-p4-e-finestre-di-cattura) sono verificati offline. La [parità dei descrittori su P4](eth06.md#la-verifica-dei-descrittori-su-p4) è confermata in ascolto senza GET. F0.2 resta sospeso. Si conserva la numerazione delle attività esistenti.
 
@@ -215,13 +221,13 @@ Per ciascuna variante controllare integrità, più client, fork, annullamento, r
 
 ## F4 · Seconda porta
 
-**La capacità aggiunta da GE1 sul Kirkwood è ancora ignota.** Due socket sulla sola GE0 appartengono a F1.3. La [matrice a offerta controllata](eth06.md#in-quale-verso-compaiono-le-ritrasmissioni) verifica consegna e sovrapposizione. La connessione diretta al portatile fidato lascia aperta la separazione da client estranei. La [build diagnostica F2.5](#turno-congiunto-eth-t0-e-sata-01b) mantiene i limiti di isolamento di H3. Verificare anche la visibilità di entrambe le porte nelle sonde prima di accorpare i turni. La [riconnessione](#f1-lan-e-tcp) resta un controllo funzionale separato.
+**A domanda libera il [doppio TX](eth06.md#quanto-aggiunge-la-seconda-porta-sotto-carico) supera i singoli. Il doppio RX resta fra i due singoli.** Due socket sulla sola GE0 appartengono a F1.3. La [matrice a offerta controllata](eth06.md#in-quale-verso-compaiono-le-ritrasmissioni) verifica consegna e sovrapposizione. La connessione diretta al portatile fidato lascia aperta la separazione da client estranei. La [build diagnostica F2.5](#turno-congiunto-eth-t0-e-sata-01b) mantiene i limiti di isolamento di H3. Verificare anche la visibilità di entrambe le porte nelle sonde prima di accorpare i turni. La [riconnessione](#f1-lan-e-tcp) resta un controllo funzionale separato.
 
 | ID | Responsabili | Stato e prova | Prossimo riscontro |
 |---|---|---|---|
 | F4.1 | B2, B3 | Originariamente GE1 scollegata, i3 sulla LAN e gestione su GE0. [79h](eth06.md#seconda-porta-e-isolamento-dei-servizi) accerta ora la portante di entrambe le porte. Sette listener su indirizzo generico e isolamento insufficiente su H3. [Prova VETH nel secondo guest](eth06.md#seconda-porta-e-isolamento-dei-servizi) superata con NIC assente. [Due schede PCI emulate](eth06.md#rientro-di-due-schede-pci-nel-guest) superano isolamento UDP, riavvio del guest e restituzione. Il listener aperto mantiene vivo lo spazio di rete. I [selettori del driver](eth06.md#la-sonda-riconosce-una-porta-isolata) divergono fuori da `init_net`. Resta da provare il recupero sul NAS dopo perdita della gestione. [Pilota in entrambi i versi](eth06.md#cosa-si-osserva-sulla-seconda-porta) con portatile collegato e rientro del profilo temporaneo. | Prima di estendere ad altri peer o interrompere GE0 servono isolamento e controllo indipendente. |
-| F4.2 | B, B2 | [Due avvii ARM926](eth06.md#due-porte-e-confronto-delle-previsioni) con 6 casi singoli e 24 simultanei ciascuno su 8139cp. [Quattro versi su H3](eth06.md#in-quale-verso-compaiono-le-ritrasmissioni) a 2 e 4 MiB/s per porta. | Restano da isolare gli effetti dell’ordine di partenza e della saturazione. |
-| F4.3 | A2, B1, B2 | Limiti di offerta provati nel guest. [Costo TCP a pari offerta su H3](eth06.md#quanto-costa-distribuire-la-stessa-offerta-su-due-porte). Mancano capacità aggiunta e qualità dei servizi sul NAS. [Inversione di SMB e NFS](eth06.md#servizi-su-due-interfacce-emulati-in-arm926) con sovrapposizione verificata nel guest a ritmo controllato. | Su hardware isolato confrontare domanda libera e traffico di servizi, con ruoli scambiati. Misurare eventuali blocchi e tempi di recupero. |
+| F4.2 | B, B2 | [Due avvii ARM926](eth06.md#due-porte-e-confronto-delle-previsioni) con 6 casi singoli e 24 simultanei ciascuno su 8139cp. [Quattro versi su H3](eth06.md#in-quale-verso-compaiono-le-ritrasmissioni) a 2 e 4 MiB/s per porta. [TX/TX e RX/RX](eth06.md#quanto-aggiunge-la-seconda-porta-sotto-carico) anche a 8 e senza limite imposto. | Restano da isolare gli effetti dell’ordine di partenza e della saturazione. |
+| F4.3 | A2, B1, B2 | Limiti di offerta provati nel guest. [Costo TCP a pari offerta su H3](eth06.md#quanto-costa-distribuire-la-stessa-offerta-su-due-porte). A domanda libera aumenta soprattutto la banda TX. La qualità dei servizi richiede una misura dedicata. [Inversione di SMB e NFS](eth06.md#servizi-su-due-interfacce-emulati-in-arm926) con sovrapposizione verificata nel guest a ritmo controllato. | Su hardware isolato confrontare domanda libera e traffico di servizi, con ruoli scambiati. Misurare eventuali blocchi e tempi di recupero. |
 
 ## F5 · Simulatore e previsione
 
@@ -240,6 +246,11 @@ Sottovoce di [F5](#f5-simulatore-e-previsione) e [F6](#f6-decisioni-e-consegna).
 La [misura della P4 derivata e la ripresa](eth06.md#p4-derivata-e-condizioni-del-confronto) chiudono il turno fisico SYS-01 previsto. Il confronto con P3 è descrittivo. Restano separati i verdetti Ethernet e la verifica dei servizi dopo un cambio di indirizzo.
 
 ## F6 · Decisioni e consegna
+
+**Decisione congiunta dopo la relazione sui 38 obiettivi.** Prima si completa la raccolta fisica e si distingue per ogni obiettivo ciò che è provato da ciò che richiede ancora il silicio. I [due limiti Samba provati in ARM926](eth06.md#quanto-si-accorciano-le-pause-dei-get-in-arm926) restano alternative sperimentali. Il confronto include il miglior riferimento disponibile, i risultati negativi e i costi per gli altri servizi.
+
+Dopo il riesame A+B e la definizione del perimetro con il responsabile, A consolida accuratezza, QEMU, simulatore e dataset. Gli specialisti ricevono obiettivi ed evidenze per ricercare cause e soluzioni, incluse cronologie netdev, patch ritirate, implementazioni alternative e primitive già disponibili. La selezione in simulazione precede implementazione e regressioni offline delle finaliste. B confronta sul NAS soltanto le finaliste ammesse. Integrazione in candidata, regressioni e allineamento della wiki precedono la decisione di rilascio stabile. Prima del riordino dei rami si conservano fonti, riproducibilità e limiti anche degli esperimenti scartati.
+
 
 | ID | Responsabili | Stato e prova | Prossimo riscontro |
 |---|---|---|---|

@@ -1,0 +1,63 @@
+{
+  "cases": [
+    {
+      "events_sha256": "0a083f38fb156e4ef64375b545ec5b1723f87411823c3da5a28ac7abacdd97e9",
+      "guest_root_unchanged": true,
+      "https": {
+        "bytes": 4194304,
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+        "tls": "TLSv1.3"
+      },
+      "id": "both1",
+      "owner_pid_check": false,
+      "recipe_sha256": "81f83acf2035984ec943a1c61338d87942bbb756ec66a04a6ab23fa58e5c6f9c",
+      "sinks_ns": [
+        0,
+        3417244,
+        1645545800,
+        1767679609,
+        2975781140,
+        3097437615,
+        3173917591
+      ],
+      "smb_B": 51380224,
+      "smb_sha": "aad1a238b705cba837f47119f42a40f58d4271ebc33fff0be04eed37bc908c62",
+      "tls_end_ns": 957244044,
+      "tls_start_ns": 32727262,
+      "trace": "944415927a7f6e67338af3d401e6b7637781dd50033625b9da9074f29842f28c",
+      "web": "85519b7f93548964cae2d24565ba134cecdd3124c2d2911eeaf1e724fd723c37"
+    },
+    {
+      "events_sha256": "9387b221dd7cafe57326e26a0dad17b27325479dc238526540d93ba366e2ae7c",
+      "guest_root_unchanged": true,
+      "https": {
+        "bytes": 4194304,
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+        "tls": "TLSv1.3"
+      },
+      "id": "both2",
+      "owner_pid_check": true,
+      "recipe_sha256": "67bf648f3f2f21643b25f2bc32cf92fbbaa414ef1a6bd1b7d5715547fef1863a",
+      "sinks_ns": [
+        0,
+        123318894,
+        1304628469,
+        1883936791,
+        3099474874,
+        3220898039,
+        3299375988
+      ],
+      "smb_B": 51380224,
+      "smb_sha": "aad1a238b705cba837f47119f42a40f58d4271ebc33fff0be04eed37bc908c62",
+      "tls_end_ns": 1024208217,
+      "tls_start_ns": 33588022,
+      "trace": "327f5c78f74c3227c4c7d691002f33101c01f53d4d1aa1cc2744dbc38b2cbf0e",
+      "web": "377edb3444d8ffe61c8d096aa42158b9137937dd3cdfeb175a85d02306799257"
+    }
+  ],
+  "clock": "PC monotonic ns relative to first SMB sink end, TLS includes handshake",
+  "nics": "2 x 8139cp user networks, forwarded to Linux loopback",
+  "origin": "emulated"
+}

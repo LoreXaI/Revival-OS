@@ -4,9 +4,66 @@
 
 [Copertura F0–F6](eth06-coverage.md) · [Collaudi](index.md) · [Decisioni MEM-03](mem03-close.md) · [Simulazione QK-01](qk01.md) · [Sorgenti e test](https://github.com/LoreXaI/Revival-OS/tree/9b50c0a15ddc0e67a9d353ff522a156cbd3ea410/tools/kirkwood-sim/qk01/eth06)
 
+[Bilancio intermedio sui 38 obiettivi](evidence/eth06/turn84-v1/review-84.csv) · [Lettura e limiti del bilancio](eth06-coverage.md#punto-di-controllo-sui-38-obiettivi)
+
+## Quanto aggiunge la seconda porta sotto carico?
+
+**Sul TS-419P+ il guadagno si concentra in trasmissione.** A domanda libera, 256 MiB per flusso, le due porte insieme portano la media da circa 112 a 153 MiB/s. In ricezione il totale resta fra i due valori singoli. Ciascun gruppo è una sola osservazione. Il carico simultaneo raddoppia i byte del singolo. Restano da verificare la tenuta prolungata, la ripetibilità e l'effetto sui servizi.
+
+[Gradini da 64 MiB](evidence/eth06/turn84-v1/ladder-84.json) · [Doppi e singoli da 256 MiB](evidence/eth06/turn84-v1/plateau-84a.json) · [Riduzione riproducibile](evidence/eth06/turn84-v1/reduced.json) · [Metodo e provenienza](evidence/eth06/turn84-v1/manifest.json) · [SHA-256](evidence/eth06/turn84-v1/SHA256SUMS.txt)
+
+P4 derivata, Linux 6.12.119 H3, avvio del turno 83. GE0 sulla LAN, GE1 diretta al portatile fidato, entrambe Gigabit full duplex MTU 1500. TCP in RAM, scritture da 64 KiB. TX e RX dal NAS. Prima due coppie a 8 MiB/s per porta, poi domanda libera. Sullo stesso avvio seguono i 256 MiB, doppi prima dei singoli. I 16 flussi totalizzano 2.560 MiB confermati e ricevuti. Nessun I/O MD osservato. Rientro verificato, gestione GE0 invariata, indirizzo temporaneo GE1 rimosso. Picco IRQ 5.151/s, soglia 5.500/s. Nessuna ulteriore salita.
+
+| Dose per porta | Verso | MiB/s complessivi | MiB/s fino al drenaggio | Sovrapposizione | Minimo 1 s / 5 s in MiB/s | Ritrasmissioni GE0 / GE1 |
+|---|---|---:|---:|---:|---:|---:|
+| 64 MiB a 8 MiB/s | TX | 16,015 | 15,992 | 99,99% | 14 / 15,6 | 0 / 0 |
+| 64 MiB a 8 MiB/s | RX | 16,011 | 16,006 | 99,97% | 14 / 15,8 | 2 / 5 |
+| 64 MiB liberi | TX | 173,470 | 169,016 | 78,03% | — / — | 0 / 0 |
+| 64 MiB liberi | RX | 62,455 | 62,455 | 98,79% | 60 / — | 82 / 81 |
+| 256 MiB liberi | TX | 152,898 | 151,916 | 78,92% | 135 / — | 0 / 0 |
+| 256 MiB liberi | RX | 69,557 | 69,557 | 99,68% | 55 / 66,4 | 313 / 303 |
+
+Si dividono i byte utili per l'intervallo dal primo I/O positivo all'ultimo completamento sul clock del NAS. La colonna successiva prolunga la misura fino all'ultimo `drained_ns` locale. La sovrapposizione rapporta l'intersezione alla durata maggiore. I minimi usano avanzamenti per MiB sulle finestre mobili complete, con trattino quando il trasferimento dura meno della finestra. Sono tempi applicativi. A parità di metodo i singoli GE0/GE1 danno 112,148/112,319 MiB/s TX e 71,586/63,063 RX. La metrica nativa `body_MiB_s` riportata nei singoli dà risultati leggermente diversi. Per il confronto si usa sempre la stessa formula sull’intera dose.
+
+**La ricezione merita una prova sulle cause.** Sui 256 MiB doppi RX il mittente su GE0 registra 313 ritrasmissioni e 313 DSACK, quello su GE1 303 e 303. Nei singoli si osservano 28 e 53. RTO zero. Nessun pacchetto fuori ordine segnalato da TCP_INFO sui socket riceventi del NAS. I conteggi coincidenti da soli non associano ogni DSACK a una specifica ritrasmissione. Si osservano anche 317 e 322 sonde di perdita nei contatori dei due host mittenti, globali. Servono i tempi degli ACK e il percorso driver per distinguere una conferma tardiva da altri fenomeni.
+
+Durante il doppio RX il campione globale del NAS che segue GE1 misura 736 tick, nessun tick idle e 311 di softirq. Il campione GE0 include più preparazione e si sovrappone al primo. Sommarli conterebbe due volte il lavoro del core. Il singolo RX su ciascuna porta registra già zero tick idle. La disponibilità di CPU è un limite plausibile. Mancano ancora le misure ETH-T0 per attribuire il costo a IRQ, NAPI e completamenti. Questi carichi brevi caratterizzano la capacità raggiunta, senza dimostrare la saturazione sostenuta dei due link.
+
+### Quanto si accorciano le pause dei GET in ARM926?
+
+[Sei GET cifrati con eventi per READ](evidence/eth06/turn84-v1/qd84.json) · [Delta sperimentale 1 MiB](evidence/eth06/turn84-v1/read-1024.patch) · [Delta sperimentale 256 KiB](evidence/eth06/turn84-v1/read-256.patch)
+
+P4 derivata, QEMU ARM926, Linux 6.12.119. Si confrontano i limiti di lettura lato Samba fino a 256 KiB, mantenendo il client Linux con buffer predefinito. In un solo avvio sono stati letti 49 MiB di zeri per GET, con controllo SHA-256, stato di ogni risposta, cifratura e lunghezze negoziate. L’ordine è 8 MiB, 1 MiB, 256 KiB e ritorno in ordine inverso. Tempi monotoni del client. Pausa fra completamenti di scrittura locale, comprese le attese ai due estremi del GET. La granularità di consegna cambia anche quanto il client può osservare.
+
+| Massimo per READ | READ per GET | Picco in volo | Pausa massima nei due GET, ms | Minimo mobile su 1 s, MiB/s | Media per GET, MiB/s |
+|---|---:|---:|---:|---:|---:|
+| 8 MiB | 7 | 2 | 1.409 / 1.363 | 0 / 0 | 11,57 / 11,48 |
+| 1 MiB | 49 | 16 | 416 / 367 | 6 / 8 | 11,28 / 11,64 |
+| 256 KiB | 196 | 64 | 106 / 55 | 12,25 / 8,25 | 13,30 / 9,98 |
+
+I due delta sono alternativi e cambiano una sola direttiva globale nel modello `buildroot/full-system/smb-read-only.conf`. Verificati applicazione e ritorno byte per byte su copia. Nel guest si è sovrapposto il modello sotto `/etc/revival` con bind temporaneo a servizio fermo, controllato il digest, riavviato il servizio e infine ripristinato il modello iniziale. I sei GET hanno superato la verifica. Nessuna modifica applicata al NAS o alla candidata. Le finestre CPU e MemAvailable del guest includono il sistema e gli osservatori.
+
+La lettura più piccola riduce l'intervallo fra consegne anche quando la banda varia molto. Cambia pure la profondità di coda. Il risultato non identifica l'effetto isolato del limite, né l'impatto su CPU, memoria, scrittura o altri client nel NAS. La [prova del client sul NAS](#una-o-due-read-in-volo-cambiano-il-ritmo-delle-consegne) agiva sulla profondità con diversa geometria. Le due verifiche restano distinte.
+
+### SMB e HTTPS avanzano insieme su due interfacce?
+
+[Due avvii di controllo in ARM926](evidence/eth06/turn84-v1/parallel-arm.json). Nel guest P4 con due 8139cp su reti distinte, il GET HTTPS di 4 MiB dalla seconda scheda è iniziato dopo il primo completamento locale SMB sulla prima. Il trasferimento TLS 1.3 è terminato prima dell'ultimo completamento SMB in entrambi i casi. Sul clock monotono del client Linux, con il primo completamento SMB a zero, gli intervalli HTTPS sono 33–957 ms e 34–1.024 ms. L'ultimo completamento SMB avviene a 3.174 e 3.299 ms. Verificati entrambi i digest e il ritorno della root di prova. Il secondo avvio controlla anche il processo lighttpd privato e il suo listener prima della chiusura.
+
+Il guest usa SMB cifrato di 49 MiB su RAID1 virtuale con servizio P4, oggetto HTTPS sintetico in RAM e inoltro locale verso le due schede. L'intervallo comprende l'apertura TLS. Il contenimento temporale dimostra due richieste in corso sulla stessa macchina. Manca l'osservazione dell'attività del MAC all'interno dell'intervallo. Il piano fisico prevede Samba D privato con dati in RAM e un secondo client indipendente.
+
+[Controlli preliminari dei due profili](evidence/eth06/turn84-v1/preparation.json). La prima bozza di prova mista conservava le impronte del profilo a porta singola. La seconda vincola al piano effettivo il lettore, la verifica iniziale e i due bordi. Per il profilo separato della copia lunga si è provato anche il ripristino di eth1 da disattivazione amministrativa in ARM926. Con IPv6 link-local il controllo rifiuta l'interfaccia. Allineando eth1 ad H3 senza IPv6 si verifica il ritorno per STOP, fine del canale e scadenza di due secondi, ogni volta con nuova connessione di gestione su eth0. Un indirizzo IPv4 preesistente su eth1 impedisce la disattivazione. La verifica riguarda lo script su interfaccia emulata. La prova fisica prevista per la copia usa la sola GE0 con GE1 scollegata.
+
+### Preparazione del turno ETH-T0
+
+[Confronto dei moduli e del rientro](evidence/eth06/turn84-v1/module-check.json). Sull'immagine ext4 P4 derivata di riferimento, 49 su 49 moduli dell'inventario H3 sono identici per percorso e SHA-256. Per ripetere il confronto usare l'inventario fissato in `eth06/t0/arm/image/wrapper/wrapper.py`, verificare i file dell'archivio e leggere dalla p1 locale ciascun percorso `.ko` senza prefisso `modroot` mediante `debugfs` in sola lettura. Le impronte del kernel di ritorno H3 e di RootFS1 coincidono con quelle del controllo originale. Nel simulatore, da `qk01/eth06/f25/build-v2`, `sha256sum -c SHA256SUMS` e `python3 -B verify.py` confermano provenienza, nove configurazioni guest e sette controprove. Restano da verificare caricamento reale, avvio diagnostico, misure e rientro fisico secondo i [prerequisiti F2](eth06-coverage.md#turno-congiunto-eth-t0-e-sata-01b). Nessuna scrittura NOR effettuata.
+
+[Prova del modello di rientro](evidence/eth06/turn84-v1/historical-H3.json). La ricostruzione dopo il riordino riproduce il [manifesto F2.5 v2](evidence/eth06/f25-v2/build.json) byte per byte. Una seconda esecuzione ha trattenuto in laboratorio il contenitore di prova da 1.670.084 B, separato da qualsiasi procedura di scrittura. Cinque interventi storici H3 hanno ciascuno due letture del riferimento QTS e due riletture finali. Per ogni intervento si confronta il modello storico di riempimento a zero con l'intera NOR riletta. Tutti e cinque i confronti coincidono. A parità di riferimento QTS, ripetendo il calcolo con l'immagine diagnostica al posto di H3, la differenza prevista resta nei primi sette blocchi di mtd1. Il percorso da QTS coinvolge anche RootFS1, comune alle due coppie.
+
+Gli orari dei file storici danno circa 199–226 s dal preflight QTS alla seconda rilettura. Mancano preparazione e recupero vendor, avvii, prove, verifica del servizio e tempo dell'operatore. I dump, il materiale QNAP e le identità del banco restano privati. Il replay storico non autorizza il turno sul NAS. Prima del passaggio servono copie verificate di USB e stato, recupero indipendente, due acquisizioni correnti, regioni protette verificate e piano di rientro H3 presidiato.
+
 ## GE1 diretta, protocolli e continuità in ricezione
 
-**Sul TS-419P+ le due Gigabit hanno lavorato insieme nei quattro versi a 2 e 4 MiB/s per porta.** Le 22 trasmissioni TCP di prova su P4 derivata coprono 416 MiB verificati, inclusi i riferimenti singoli. La capacità massima resta da misurare. Il [pilota 83e](evidence/eth06/turn83-v1/pilot.json) distingue i due versi sequenziali dalla riserva per il traffico simultaneo.
+**Sul TS-419P+ le due Gigabit hanno lavorato insieme nei quattro versi a 2 e 4 MiB/s per porta.** Le 22 trasmissioni TCP di prova su P4 derivata coprono 416 MiB verificati, inclusi i riferimenti singoli. Il turno 84 estende il confronto alla domanda libera. Il [pilota 83e](evidence/eth06/turn83-v1/pilot.json) distingue i due versi sequenziali dalla riserva per il traffico simultaneo.
 
 ### Misure TCP per porta e direzione
 
@@ -169,6 +226,8 @@ python3 -B -m unittest eth06.sustained.test_review83 eth06.sustained.test_flows8
 Per ripetere le riduzioni dei contatori bastano gli allegati del ramo. Le console dei guest, le identità degli endpoint e le ricevute integrali restano nell'archivio privato di ETH-06. Le esecuzioni interrotte conservano il loro esito. Nessuna modifica alle impostazioni del NAS, alla candidata o ai parametri del simulatore è proposta sulla sola base di questi dati.
 
 ## Copia lunga dal RAID fisico al client Linux
+
+**[Ammissione 84b](evidence/eth06/turn84-v1/admission-84b.json) su nuovo avvio con seconda porta collegata.** Dopo una lettura dei metadati per membro, entrambi attivi e SMART di 6 secondi, il controllo finale di quiete GE1 non ha confermato l'uguaglianza dei contatori. Uscita 29. Il frame conservato non distingue verso, causa o errore di rilettura. Autorizzazione di sola ammissione consumata, rientro funzionale attestato, nessuna creazione e nessun GET. Le due copie precedenti restano escluse e SD1 resta invariato.
 
 **La copia supera 2 GiB senza un salto nelle pause.** Raggiunge 3.520 MiB prima del veto storage. Sulla P4 derivata `a9cf1df4`, H3 e GE0, il servizio D isolato richiede SMB cifrato. Il solo oggetto di prova misura 4.296.015.872 byte. Il programma registra gli avanzamenti della scrittura sul PC e separa chiusura del client, sincronizzazione e controllo del digest. Il buffer richiesto è di 1 MiB. Le pause alla destinazione includono anche il lavoro locale. La fonte è sintetica, con dati distintivi presso i confini. Prima di quei tratti il contenuto è costituito da zeri. Il confronto riguarda Linux. La copia originale segnalata dall'operatore resta un caso d'uso distinto.
 

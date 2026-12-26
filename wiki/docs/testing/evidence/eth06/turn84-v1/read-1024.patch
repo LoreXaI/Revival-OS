@@ -1,0 +1,8 @@
+--- a/buildroot/full-system/smb-read-only.conf
++++ b/buildroot/full-system/smb-read-only.conf
+@@ -1,4 +1,5 @@
+ [global]
++    smb2 max read = 1048576
+     workgroup = WORKGROUP
+     netbios name = REVIVAL
+     server role = standalone server

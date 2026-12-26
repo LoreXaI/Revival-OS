@@ -1,0 +1,63 @@
+{
+  "attachments": {
+    "admission-84b.json": "b925bc380e3afa03257d2e239dc2affcd9695c9ca79596d74838305d4e5c5613",
+    "historical-H3.json": "59d321ec986de15a84c2d1e37864b257676dcbbd48075e6fac3deccb75ffa83c",
+    "ladder-84.json": "45704c76773927c118bddf9e17c1f91b4031a8c198f2411ee5435bb61c3d639f",
+    "module-check.json": "18051251862e6340875ea131bc0e3642a5e407ccc8496e0a45209d76b2a0aa33",
+    "parallel-arm.json": "b6727a8688f9bb0a8a9a92da13618badf87ab8f19ca1471346288f4607ddcab3",
+    "plateau-84a.json": "8c4850469e741d21153e5bb8f485e41840cfc709a7f7664f181730ec1e6bf065",
+    "preparation.json": "8b0f479fec4c8a8cfbeedca4ae858b15405c7998066b3ac8b01ab2a1cb8e11ed",
+    "qd84.json": "d9958bca8b479bd846bc557dc24facc62d72857e543c6321de016e8b898b17b8",
+    "read-1024.patch": "fc98e1ea6fbe5a4a2c9a13636c1686ef55bb4f2f6054461c1fbe3f233de71dae",
+    "read-256.patch": "eb8dcff07b14e9298cb2aa9e176cfecdf8b4f21b162f752bce824ffda4ca7af8",
+    "reduced.json": "e579e4adefe5d6838bae924b5d93c97ff41907015e2dc31ddcd3d7678d318e4b",
+    "review-84.csv": "d25920b477147470a64831edd214e23ecf371e703ad3231fa529f087ed13a2da"
+  },
+  "campaign": "ETH-06 F4.2 + F3 continuous delivery",
+  "clock": "H3 relative monotonic [start,first_io,end,drained]. progress is each completed MiB relative to first_io. CPU ticks span may include setup. Guest submit, receive, sink on Linux client.",
+  "conditions": "TS-419P+ H3 Linux 6.12.119 P4 derived. GE0 LAN and GE1 direct trusted, 1G full MTU 1500, 64 KiB writes. Same boot as 83. RAM. Sequential physical groups. Separate QEMU ARM926 single boot, encrypted 49 MiB GET x6 with default Linux client.",
+  "fit": false,
+  "limits": "Short runs. No saturation or causal attribution. CPU spans can overlap. No use of reserve or model fit. Guest timing cannot predict Kirkwood.",
+  "origin": {
+    "emulated": [
+      "qd84",
+      "parallel-arm"
+    ],
+    "physical": [
+      "ladder-84",
+      "plateau-84a",
+      "admission-84b"
+    ]
+  },
+  "promotion": false,
+  "reproduce": [
+    "cd tools/kirkwood-sim/qk01",
+    "base=../../../wiki/docs/testing/evidence/eth06/turn84-v1",
+    "python3 -B -m eth06.sustained.review84 \"$base\" | cmp - \"$base/reduced.json\"",
+    "python3 -B -m unittest eth06.sustained.test_review84",
+    "(cd \"$base\" && sha256sum -c SHA256SUMS.txt)"
+  ],
+  "sources": {
+    "base": "a5db0a3735b6a89cb67868984b2ae264c0a49c77",
+    "endpoints": {
+      "arm": "9d766cd836c45604464c8a7422c3d5d823cc824c7e3d00efd30a2a71f9b0527b",
+      "x86": "31c320f56f544a997d3dd0e73c6d38fabd2122800d050761a6772528437dbf37"
+    },
+    "guest_base": "1e6da00820575118fe2008aa987766d72a2952a2b713a70687de780beb54d46c",
+    "guest_client": "05b8a3f871e5748a2a3dcba73cc3ec1e33255a3187922058f15aa4d20737821c",
+    "guest_images": {
+      "guest": "a9a0c6180572040b32ab577031bf36da627ca583ea5722923b227224a29b4cd7",
+      "kernel": "2c0e1ba396acbaff5b01d05bbde7bfcb185c194026034667d1f4860631116819",
+      "primary": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21"
+    },
+    "guest_recipe": "786d8fafd96115380aaf333df89c26e5ae6c268385af93d9b5f68241934926a9",
+    "raw": "Private manifests and plans by SHA-256 inside each series. qd84 has session and trace digests. Source captures required for extraction.",
+    "reducer": "e796b5c5d2d4970967110371ddd2472195e043876fb7def2286ac4992770375f",
+    "review_82_sha256": "f4e7f1b7d9b798959bfd536acd9e4998a9e127adf3b8b7f0371c651847960e9d",
+    "review_84": "35 previous rows plus 3 decisions. Check exact ID set against scope-v3/coverage.json objective_status, empty update means no new verdict here."
+  },
+  "topic": "eth06",
+  "transform": "Verify manifest, ACK, sent minus retransmitted, received and socket identity. Rebase H3 only. Guest trace by offset, all statuses zero, cipher 1, contiguous full 49 MiB SHA-256 per run. Temporary settings restored.",
+  "units": "Binary MiB, ns, TCP_INFO per socket, sender_global per host, NAS CPU deltas in ticks [user,nice,system,idle,iowait,irq,softirq,steal], guest edges [ticks,MemAvailable KiB].",
+  "version": "turn84-v1"
+}
