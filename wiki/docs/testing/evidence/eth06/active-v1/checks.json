@@ -1,0 +1,234 @@
+{
+  "decoder_rejected": 13,
+  "irq_cases": 2,
+  "overlap_cases": 16,
+  "predicate_codes": 123,
+  "proof_cases": {
+    "changed-gate": "GATE_CHANGED",
+    "changed-proof": "PROOF_CHANGED",
+    "decision-0": "PROOF_DECISION",
+    "decision-1": "PROOF_DECISION",
+    "decision-2": "PROOF_DECISION",
+    "decision-3": "PROOF_DECISION",
+    "decision-4": "PROOF_DECISION",
+    "embedded-zero": "PROOF_META",
+    "gate-mode": "GATE_META",
+    "hardlink": "PROOF_META",
+    "healthy": "admitted",
+    "helper-drift": "thermal-maintenance",
+    "hidden-0": "PROOF_BLOCK",
+    "hidden-1": "PROOF_BLOCK",
+    "hidden-2": "PROOF_BLOCK",
+    "hidden-3": "PROOF_BLOCK",
+    "hidden-4": "PROOF_BLOCK",
+    "inode": "PROOF_BIND",
+    "last-0": "PROOF_LAST",
+    "last-1": "PROOF_LAST",
+    "last-2": "PROOF_LAST",
+    "last-3": "PROOF_LAST",
+    "last-4": "PROOF_LAST",
+    "link": "PROOF_OPEN",
+    "missing": "PROOF_OPEN",
+    "mode": "PROOF_META",
+    "overflow": "PROOF_FIELDS",
+    "overflow-after": "OVERFLOW",
+    "oversized": "PROOF_META",
+    "padded": "PROOF_FIELDS",
+    "pending-after": "PENDING",
+    "proof-gone": "PROOF_LOOKUP",
+    "replace-both": "GATE_INODE",
+    "rev-null": "PROOF_REV",
+    "revision-back": "PROOF_BACK",
+    "rewritten": "PROOF_REWRITE",
+    "same-proof-bytes": "PROOF_INODE",
+    "same-second": "admitted",
+    "second-line": "PROOF_FIELDS",
+    "time": "PROOF_DECISION",
+    "time-back": "PROOF_BACK",
+    "valid-replacement": "admitted",
+    "version": "PROOF_FIELDS"
+  },
+  "raw": {
+    "arm-decoded.json": "e4ce5c773c183566f64910ad87802c747865a30dedfa44d2e6afaa49c09e37f1",
+    "arm-fixture": "69a9e784c512512c125e672601fedc5d29e116af992a6e63eed454fffa141ace",
+    "arm-long.json": "e4ce5c773c183566f64910ad87802c747865a30dedfa44d2e6afaa49c09e37f1",
+    "arm-proof.json": "adf0a7e0f2f1bad18ccbbcadb8e12bb7526120a241c661566eccdc751ce67ed4",
+    "arm-races.json": "89bf2c94011747b440137b83063d19cf49303dcd982cb89ae85aa6c9ccd0577d",
+    "decode.py": "64fe11e92e777a0124db0fbf992db6e7531107450b3aa23c82f2ef22583e134b",
+    "host-fixture": "8dd55865b91a68ea281b60ea39e60707b288679b4871a9e2f3dfe730bae357f9"
+  },
+  "rejected_malformed": 10,
+  "renewals": {
+    "age-300": {
+      "elapsed_s": 0,
+      "expected": "admitted",
+      "frames": 1,
+      "renewals": [
+        0,
+        0
+      ]
+    },
+    "age-301": {
+      "elapsed_s": 0,
+      "expected": "ATTR_STALE",
+      "frames": 1,
+      "renewals": [
+        0,
+        0
+      ]
+    },
+    "blocked": {
+      "elapsed_s": 8,
+      "expected": "PROOF_BLOCK",
+      "frames": 3,
+      "renewals": [
+        0,
+        0
+      ]
+    },
+    "different": {
+      "elapsed_s": 4,
+      "expected": "DIAG_SAMPLE",
+      "frames": 2,
+      "renewals": [
+        0,
+        0
+      ]
+    },
+    "foreign": {
+      "elapsed_s": 4,
+      "expected": "UNKNOWN_MEMBER",
+      "frames": 2,
+      "renewals": [
+        0,
+        0
+      ]
+    },
+    "future": {
+      "elapsed_s": 0,
+      "expected": "ATTR_TIME",
+      "frames": 1,
+      "renewals": [
+        0,
+        0
+      ]
+    },
+    "hot": {
+      "elapsed_s": 0,
+      "expected": "TEMP",
+      "frames": 1,
+      "renewals": [
+        0,
+        0
+      ]
+    },
+    "invalid-temp": {
+      "elapsed_s": 0,
+      "expected": "TEMP",
+      "frames": 1,
+      "renewals": [
+        0,
+        0
+      ]
+    },
+    "missing-renewal": {
+      "elapsed_s": 284,
+      "expected": "ATTR_STALE",
+      "frames": 72,
+      "renewals": [
+        0,
+        0
+      ]
+    },
+    "missing-temp": {
+      "elapsed_s": 0,
+      "expected": "TEMP",
+      "frames": 1,
+      "renewals": [
+        0,
+        0
+      ]
+    },
+    "new-temp": {
+      "elapsed_s": 4,
+      "expected": "admitted",
+      "frames": 2,
+      "renewals": [
+        0,
+        0
+      ]
+    },
+    "overflow": {
+      "elapsed_s": 4,
+      "expected": "OVERFLOW",
+      "frames": 2,
+      "renewals": [
+        0,
+        0
+      ]
+    },
+    "pending": {
+      "elapsed_s": 4,
+      "expected": "PENDING",
+      "frames": 2,
+      "renewals": [
+        0,
+        0
+      ]
+    },
+    "refresh": {
+      "elapsed_s": 540,
+      "expected": "admitted",
+      "frames": 136,
+      "renewals": [
+        2,
+        2
+      ]
+    },
+    "regression": {
+      "elapsed_s": 4,
+      "expected": "STAMP_CHANGED",
+      "frames": 2,
+      "renewals": [
+        0,
+        0
+      ]
+    },
+    "rewrite": {
+      "elapsed_s": 4,
+      "expected": "TEMP_CHANGED",
+      "frames": 2,
+      "renewals": [
+        0,
+        0
+      ]
+    },
+    "standby": {
+      "elapsed_s": 4,
+      "expected": "POWER",
+      "frames": 2,
+      "renewals": [
+        0,
+        0
+      ]
+    },
+    "unknown": {
+      "elapsed_s": 4,
+      "expected": "POWER",
+      "frames": 2,
+      "renewals": [
+        0,
+        0
+      ]
+    },
+    "warm": {
+      "elapsed_s": 0,
+      "expected": "admitted",
+      "frames": 1,
+      "renewals": [
+        0,
+        0
+      ]
+    }
+  }
+}

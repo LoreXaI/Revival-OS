@@ -1,0 +1,56 @@
+{
+  "custody": {
+    "clock_cases_pass": 5,
+    "control_source_sha256": "2c702d9a497fc6b4b47bdc46757685e63a1b3d19a94dbd3f0b41464c454c8c81",
+    "deadlines_ms": {
+      "absolute": 570000,
+      "get": 540000,
+      "idle": 8000
+    },
+    "fixture_sha256": "afda47ace9aafd768ec4df9a234ab29cf4301af2046da8785b6fdacd0185ea74",
+    "fixture_size_B": 4296015872,
+    "linux_replay_events": 4099,
+    "linux_replay_max_gap_ns": 956410038,
+    "linux_replay_pass": true,
+    "linux_replay_sha256": "066b051ed029263e5b05d0fcaf63af1add092ee0672bbe43009574c6f9d0c3e2",
+    "physical_allowed": false,
+    "pipes_pass": 13,
+    "r3_source_sha256": "a1f09b325457b9151b4f1a96026d351410ac5df2bbb3b9ed11eb38281ee42c90",
+    "schema": "eth06-f34-custodian-dry-v1"
+  },
+  "lease": {
+    "compatible_with_sealed_custodian": false,
+    "listener_adapter_sha256": "9aa0d3460e5a2322860cd32c6c1ac92ad68c6ed5a38af9dd01d05100cd689fc2",
+    "native_guard_max_ms": 120000,
+    "negatives": 10,
+    "physical_allowed": false,
+    "physical_blocker": "no-attested-isolated-source",
+    "positive": 1,
+    "schema": "eth06-f34-envelope-dry-v1",
+    "sealed_listener_ms": 172000
+  },
+  "manifests": [
+    "813f58b57020c277a19f5c136413a1b3d5ea47431c4103d9241c96215495708d",
+    "d1108be6987137a505560fe211afddda71ea5d8ba4ed0f9aae47359498f4dd56"
+  ],
+  "native_lease": {
+    "binding_source_sha256": "dfe4352dd44ee5c030de7fc03f1e3a6d294731a3e4b860814b8658c8adfa2874",
+    "candidate_listener_ms": 690000,
+    "candidate_reader_ms": 630000,
+    "cases_pass": 6,
+    "foreign_receipts_rejected": 10,
+    "listener_exercised": false,
+    "listener_source_sha256": "18b26f2687f6999a7c0e89415039c5974550e0587fbb297911d93537a2326454",
+    "physical_allowed": false,
+    "reader_source_sha256": "9effd2ec96271b30c14e141d36dd336b3101b95c301288da1b0379aa584fb63b",
+    "schema": "eth06-f34-native-duration-dry-v1"
+  },
+  "native_manifest": "0d375c274d44f4f12e078c68f5b81ace61a5141890e0de7bdb1bb5e3b8ceb1ae",
+  "storage": {
+    "80c_source_sha256": "35868610678a4ee0283f800ea41ad70f253b1736927b5fbb952fa2e5f24541ff",
+    "busybox_cases_pass": 12,
+    "fixture_awk_sha256": "21cc28e751142b4a22965c7dad1ca68d56e9838df9f310ba405672a7c87e3d6d",
+    "physical_allowed": false,
+    "schema": "eth06-f34-active-storage-dry-v1"
+  }
+}

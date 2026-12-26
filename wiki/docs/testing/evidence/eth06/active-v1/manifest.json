@@ -1,0 +1,38 @@
+{
+  "attachments": {
+    "checks.json": "24526236777c7b9ed6e63b93e57f9a832ed905dc5af89c08cd939828536c5b48",
+    "custody.json": "d8eab42d2eec7c0159e95da16a6bb0a6b71ec5843788a4d5ea11ab776c6ca9df",
+    "mount.json": "104baeaa56b0a9a7a90d10e7882a6ff15c5f7431962f2f46c84bf740167632ca",
+    "parent.json": "95d498626e6c3e382c0222f25bf625ef80d52e3ed6f97ae4b1766387c24540b3",
+    "samba.json": "4771d64a391ac12149b73463907f87793fe03ba34df2a74fae87226ab499ed6a"
+  },
+  "campaign": "ETH-06 F3.4",
+  "code": "70b0885f5caf24606d321df4f5d86ad72ecd99e8",
+  "excluded": "Initial fixture decoder omitted new predicate inventory. Corrected before admitted runs. Initial guest scripts lacked an exit-code applet, final marker emitted via cat and checked against independent rerun.",
+  "fit_allowed": false,
+  "limits": "No physical workload, real SMART update, live decoder deployment, long leases or isolated production path. Named file only in disposable guest. No changes to H3 or firmware.",
+  "main": "d1322840750f98ba5873c798cdfee51b44c38632",
+  "origin": "Host + qemu-arm ARM926 fixtures with synthetic uptime. Separate QEMU system ARM926 VersatilePB boot for ext4 mount test. Independent local B guardian replay. Separate physical admission check stopped before parent metadata.",
+  "promotion": false,
+  "reproduce": [
+    "Follow tools/kirkwood-sim/qk01/eth06/observer/active_p4/README.md. Compare counts and decisions on both architectures. Historical supervisor inputs and the B archives require the private lab.",
+    "Follow tools/kirkwood-sim/qk01/eth06/sustained/mount_fixture/README.md. Compare the ordered markers.",
+    "For the separate SMB positive control, use the private ARM926 fixture and pinned service generator, synthetic MD consent and encrypted Linux client. Eight MiB of zeros on a named inode, read-only bind to the tmpfs mount, request through Samba. Check digest, release both mounts normally and verify the working root. Verify the local client receipt against allocated-v1 and run sha256sum -c SHA256SUMS.txt."
+  ],
+  "sources": {
+    "tools/kirkwood-sim/qk01/eth06/observer/active_p4/README.md": "ac34075ee58908fd31a4040051d4fb0cf8b2b73362a433326c62940783deedf7",
+    "tools/kirkwood-sim/qk01/eth06/observer/active_p4/active_decode.py": "c9017e4654de5e550dee0635ab0165e7904aaa21cd497e06c59a79bc2914133a",
+    "tools/kirkwood-sim/qk01/eth06/observer/active_p4/check.py": "d2506cffb19759e181fa8a7cc58b6e2c636801f4e256b074d277eae29bcc5306",
+    "tools/kirkwood-sim/qk01/eth06/observer/active_p4/check_decoder.py": "2b32f8e6530a93e5a367ad57bd99005f87a098352a9a96102f7d1d45b80bcbcc",
+    "tools/kirkwood-sim/qk01/eth06/observer/active_p4/prepare.py": "149483e3fa3378045345579daf7d51fb79facfcde43cf4d41d4038f88bf2970a",
+    "tools/kirkwood-sim/qk01/eth06/sustained/mount_fixture/README.md": "e66b9574ff12ba9589306bf153455dd7e5e7cd9dcddfface4b1422e0bdf10399",
+    "tools/kirkwood-sim/qk01/eth06/sustained/mount_fixture/expected.txt": "6f4a780194c03b8f81d9c4f60183e9cf5f9391fee3c6a5a76c537eb0660fdff2",
+    "tools/kirkwood-sim/qk01/eth06/sustained/mount_fixture/probe.c": "5912f666662f734e7a2f83d680b34f47288c9fcd1f718b1f5205bbc3cdecb146",
+    "tools/kirkwood-sim/qk01/eth06/sustained/mount_fixture/run.sh": "2478fd4d6148ca3b147b47a1ca272042d444193881afbf44801627603a4b18a0",
+    "wiki/docs/testing/evidence/eth06/allocated-v1/manifest.json": "3e5d83789b20deeb2ec579432d5797f3d5dc796a458e4d241e28e127ba87ebf4",
+    "wiki/docs/testing/evidence/eth06/nic-v1/guest.json": "66d85ffca4f0cc8f7b6bc925afd82976e23fe75085f7f3b6649e8e40e168bf59",
+    "wiki/docs/testing/evidence/eth06/p4-reader-v1/manifest.json": "09ee94fedc2136a0d4bf3ac6d49dfd7aec3c2c844e04cbd4e8f057398bf2dfce"
+  },
+  "topic": "eth06",
+  "version": "active-v1"
+}
