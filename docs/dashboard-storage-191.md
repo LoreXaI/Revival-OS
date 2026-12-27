@@ -46,6 +46,15 @@ La lettura dell'inventario non carica moduli. `raid_personality_unavailable` seg
 
 Una scelta assente non equivale a una scelta negata con un motivo. `choice_json` omette i nuovi array aggiuntivi non ammessi. `volume_status` omette la ricreazione di un volume aggiuntivo quando riceve `managed_tools_unavailable`. Mostrare solo i motivi ricevuti per l'operazione pertinente. La disponibilità iniziale non sostituisce la verifica delle firme, delle identità e della revisione nel piano e alla conferma.
 
+## Come leggere la diagnostica aggiuntiva?
+
+[telemetry.c](../ui/phase4/telemetry.c) include le istantanee già pubblicate in `status.json`. Il browser non richiede altri campioni. Se una fonte è assente o un valore non è valido il pannello omette il relativo dato. Lo zero rimane visibile.
+
+* [Salute dei dischi](../buildroot/full-system/storage-health-native/health.c) e [percorso delegato](../buildroot/full-system/revival-storage-health) pubblicano in `storage_health.disks[].energy` le acquisizioni SMART riuscite, i tentativi e i rinvii, i controlli dell'alimentazione e gli errori di applicazione del timer ATA. I rinvii non sono letture fallite. I contatori dipendono dallo stato locale del rilevatore e possono ripartire, per esempio cambiando disco.
+* `storage_health.cpu_usage` riporta il tempo CPU cumulativo del monitor in tick e la frequenza di conteggio. Le tre voci distinguono controlli di alimentazione, letture SMART e residuo per cache e criteri. Il residuo per differenza può essere negativo. Non rappresentano la percentuale di occupazione della macchina.
+* [Protezione](../buildroot/full-system/storage-protection/storage-protection.c) pubblica in `storage_protection` il momento della valutazione in secondi dall'avvio (`sample_uptime`) e il numero della generazione valutata (`evaluated_generation`). Per ogni array, `smart_failed_members` conta i membri il cui firmware segnala SMART fallito, distinti dai membri mancanti.
+* [Pianificazione](../buildroot/full-system/storage-maintenance/revival-storage-maintenance) invia `jobs[].overdue_at` come istante UTC. È la soglia di ritardo, separata dalla fine della finestra preferita e dal prossimo tentativo. Il servizio applica due giorni al test breve, sette al test esteso e al controllo RAID. La vista usa la soglia trasmessa anche per i volumi aggiuntivi.
+
 ## Risorse e prove
 
 La grafica legge la telemetria e l'inventario già acquisiti. Nessun nuovo timer, endpoint, controllo SMART o accesso ai dischi. Scaduto l'inventario, la panoramica torna alla telemetria e può perdere le informazioni di gestione. Gestione RAID verifica il proprio inventario prima delle azioni. Esplora file può riusare l’elenco datato dei dispositivi esterni al controller SATA. Il dato non attesta il trasporto, il montaggio o il diritto di accesso. Nessuna misura di CPU o sonno dei dischi sul silicio.
@@ -55,9 +64,10 @@ Riprodurre dalla radice con Firefox e geckodriver disponibili.
 ```sh
 python3 -B ui/phase4/test-storage-bays.py --screenshots "$(mktemp -d)"
 python3 -B ui/phase4/test-share-permissions.py
+python3 -B ui/phase4/test-storage-counters.py --screenshots "$(mktemp -d)"
 ```
 
-La seconda prova esercita su fixture separata permessi, ereditarietà, revoca, directory annidate, conflitti, gruppi e aree private. Non dimostra la condivisione del disco 3. La regressione sulle baie comprende 320, 390, 768 e 1280 px, zoom 200%, tastiera, cambio identità, due RAID sullo stesso disco, volume senza azioni, accesso e spazio libero, storico SMART e prima configurazione. La prova verifica anche gli avvisi lunghi e la ricerca degli eventi a 320 e 1280 px.
+La terza prova verifica i contatori, anche lo zero e il residuo negativo, la soglia del pianificatore, l'assenza di richieste per inventario e carico all'apertura di SMART e la rimozione dei dati mancanti senza ricreare la scheda aperta. La seconda prova esercita su fixture separata permessi, ereditarietà, revoca, directory annidate, conflitti, gruppi e aree private. Non dimostra la condivisione del disco 3. La regressione sulle baie comprende 320, 390, 768 e 1280 px, zoom 200%, tastiera, cambio identità, due RAID sullo stesso disco, volume senza azioni, accesso e spazio libero, storico SMART e prima configurazione. La prova verifica anche gli avvisi lunghi e la ricerca degli eventi a 320 e 1280 px.
 
 Il confronto visivo tra le due prove del frontale favorisce la seconda, con lo stato SMART vicino alla baia selezionata, l’alimentazione nei dati e lo spazio libero sotto il disegno. La vista SMART tiene affiancati due dischi ma richiede scorrimento per i dettagli tecnici. Gestione RAID distingue le schede interne, mentre l'intestazione degli altri dispositivi merita una riga dedicata. In Manutenzione l'avviso sulla finestra saltata si distingue dallo stato in corso. In Eventi la gravità è leggibile in una colonna dedicata, con il messaggio sotto sui telefoni.
 

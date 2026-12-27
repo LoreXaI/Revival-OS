@@ -1,0 +1,598 @@
+for (const name of ["summary", "legend"]) {
+  const template = document.querySelector("#smart-" + name + "-template");
+  template.replaceWith(template.content);
+}
+const smartLegend = document.querySelector("#smart-legend");
+const smartLegendTrigger = document.querySelector("#smart-legend-open");
+smartLegendTrigger.addEventListener("click", () => {
+  smartLegendTrigger.focus({preventScroll: true});
+  smartLegend.showModal();
+});
+
+// Included in the storage module by dashboard_assets.py.
+function smartCell(value) {
+  return typeof value === "number" && Number.isFinite(value) ? format.format(value) : smartLabel(value) || "n.d.";
+}
+
+function smartTable(title, columns, rows) {
+  const wrap = element("div", undefined, "table-wrap");
+  wrap.tabIndex = 0;
+  wrap.setAttribute("role", "region");
+  wrap.setAttribute("aria-label", title);
+  const table = element("table");
+  const thead = element("thead");
+  const heading = element("tr");
+  for (const column of columns) {
+    const th = element("th", column);
+    th.scope = "col";
+    heading.append(th);
+  }
+  thead.append(heading);
+  const tbody = element("tbody");
+  for (const row of rows) {
+    const line = element("tr");
+    for (const value of row) line.append(element("td", smartCell(value)));
+    tbody.append(line);
+  }
+  table.append(thead, tbody);
+  wrap.append(table);
+  return wrap;
+}
+
+function smartDiskName(disk) {
+  const label = disk.bay ? "Baia " + disk.bay : disk.sata ? "SATA " + disk.sata : "";
+  return label ? label + " · " + disk.name : disk.name;
+}
+
+function smartDetails(disk, open) {
+  const details = element("details", undefined, "smart-device-details");
+  details.open = open;
+  const summary = element("summary", "Dettagli SMART");
+  summary.setAttribute("aria-label", "Dettagli SMART · " + smartDiskName(disk));
+  details.append(summary);
+  const body = element("div", undefined, "smart-details-content");
+  body.append(element("p", undefined, "field-hint smart-firmware-summary"),
+    element("p", undefined, "field-hint smart-energy-summary"),
+    element("dl", undefined, "smart-counters smart-disk-counters"));
+  if (disk.evidence.length) {
+    const evidence = element("ul", undefined, "smart-evidence");
+    evidence.append(...disk.evidence.map(message => element("li", message)));
+    body.append(evidence);
+  }
+  const diagnosis = disk.diagnostics;
+  const attrs = Array.isArray(diagnosis.attributes) ? diagnosis.attributes.slice(0, 255)
+    .filter(attr => Number.isInteger(attr?.id) && attr.id >= 1 && attr.id <= 255) : [];
+  const labels = new Map(attrs.map(attr => [attr.id, smartLabel(attr.name) || smartAttributeNames.get(attr.id) || "Attributo " + attr.id]));
+  if (attrs.length) {
+    body.append(smartTable("Attributi SMART", ["ID", "Attributo", "Valore grezzo", "Normalizzato", "Soglia OEM"],
+      attrs.map(attr => [attr.id, labels.get(attr.id), attr.raw, attr.normalized, attr.threshold])));
+  } else {
+    body.append(element("p", "Attributi dettagliati non disponibili.", "field-hint"));
+  }
+  const trends = Array.isArray(diagnosis.trends) ? diagnosis.trends.slice(0, 24)
+    .filter(trend => Number.isInteger(trend?.id) && trend.id >= 1 && trend.id <= 255) : [];
+  if (trends.length) {
+    const changes = element("details", undefined, "smart-window-changes");
+    changes.append(element("summary", "Tendenze per intervallo"));
+    changes.append(smartTable("Tendenze SMART", ["Attributo", "Iniziale", "Ultimo", "Δ dal campione precedente", "24 ore", "7 giorni", "30 giorni", "Incrementi", "Ultima variazione"],
+      trends.map(item => [
+        smartAttributeNames.get(item.id) ?? labels.get(item.id) ?? "Attributo " + item.id,
+        item.initial, item.last, item.delta, item.delta_24h, item.delta_7d, item.delta_30d, item.increments,
+        scheduleDate(item.last_change) || null,
+      ])));
+    if (trends.some(item => item.accelerating === true)) {
+      changes.append(element("p", "Incrementi ripetuti in accelerazione.", "field-hint"));
+    }
+    body.append(changes);
+  }
+  const test = diagnosis.self_test;
+  const result = new Map([["passed", "Superato"], ["failed", "Fallito"], ["in-progress", "In corso"],
+    ["interrupted", "Interrotto"], ["aborted", "Interrotto"], ["incomplete", "Non completato per causa incerta"],
+    ["unknown", "Non determinato"]]).get(test?.result);
+  const lifetime = finite(test?.lifetime_hours) ? " · " + measurement(test.lifetime_hours, "h") + " di funzionamento" : "";
+  body.append(element("p", "Ultimo self-test · " + (result || "Non disponibile") + lifetime, "field-hint"));
+  if (finite(diagnosis.error_count)) {
+    body.append(element("p", "Errori nel registro SMART · " + format.format(diagnosis.error_count), "field-hint"));
+  }
+  if (finite(disk.kernel_timeouts)) {
+    body.append(element("p", "Timeout rilevati dal kernel · " + format.format(disk.kernel_timeouts), "field-hint"));
+  }
+  body.append(element("p", undefined, "field-hint smart-wake-summary"));
+  if (administrator && /^[0-9a-f]{64}$/.test(disk.identity ?? "")) {
+    const identity = element("label", undefined, "smart-device-id");
+    const input = element("input");
+    input.type = "text";
+    input.value = disk.identity;
+    input.readOnly = true;
+    input.addEventListener("focus", () => input.select());
+    identity.append("ID disco per le soglie di protezione", input);
+    body.append(identity);
+  }
+  details.append(body);
+  return details;
+}
+
+function smartDiskMeta(disk) {
+  const timer = disk.timer && !diskEnergyModes.has(disk.energy?.mode)
+    ? "Timer ATA " + disk.timer.toLocaleLowerCase("it-IT") : "";
+  return [
+    "Firmware SMART " + smartFirmware.get(disk.firmware).toLocaleLowerCase("it-IT"),
+    disk.readFailed && disk.energy?.smart_refresh !== "failed" ? "Lettura non riuscita" : "", timer,
+  ].filter(Boolean).join(" · ");
+}
+
+function smartEnergySummary(disk) {
+  const energy = disk.energy;
+  const mode = diskEnergyModes.get(energy?.mode);
+  if (!mode) return "";
+  const quiet = disk.energyActivityAge ?? energy.quiet_seconds;
+  let activity = "";
+  if (disk.energyIsFresh && finite(quiet) && quiet >= 0) {
+    const elapsed = quiet < 60 ? measurement(quiet, "s") : duration(quiet);
+    activity = disk.energyActivityAge === null ? "Quiete osservata da " + elapsed : "Ultima attività dati " + elapsed + " fa";
+  }
+  const timer = disk.timer_state === "default" ? "" : disk.timer;
+  return [mode, timer, activity, disk.energyIsFresh ? smartRefreshStates.get(energy.smart_refresh) : ""]
+    .filter(Boolean).join(" · ");
+}
+
+function smartCount(value) {
+  return Number.isSafeInteger(value) && value >= 0;
+}
+
+// These are totals from the existing snapshot, not instantaneous CPU load.
+// The residual cache/policy count may be signed due to tick granularity.
+function smartCounters(node, values) {
+  const valid = values.filter(([label, value, signed]) => signed ? Number.isSafeInteger(value) : smartCount(value));
+  const revision = JSON.stringify(valid);
+  if (node.dataset.revision === revision) return;
+  node.dataset.revision = revision;
+  node.hidden = !valid.length;
+  node.replaceChildren(...valid.map(([label, value]) => {
+    const row = element("div");
+    row.append(element("dt",label),element("dd",format.format(value)));
+    return row;
+  }));
+}
+
+const smartCpu = element("details",undefined,"smart-protection smart-cpu");
+const smartTicks = element("dl",undefined,"smart-counters");
+smartCpu.append(element("summary","Tempo CPU del monitor dischi · tick cumulativi"),smartTicks,
+  element("p","Il conteggio per cache e criteri si ottiene per differenza. L’arrotondamento dei tick può dare un valore negativo.","field-hint"));
+smartCpu.hidden = true;
+document.querySelector("#storage-system-device").after(smartCpu);
+
+function renderSmartDiskMeta(node, disk) {
+  smartCounters(node.querySelector(".smart-disk-counters"), [
+    ["Letture SMART riuscite",disk.energy?.smart_acquisitions],
+    ["Tentativi di lettura",disk.energy?.smart_attempts],
+    ["Rinvii SMART",disk.energy?.smart_deferred],
+    ["Controlli alimentazione",disk.energy?.power_probes],
+    ["Errori timer ATA",disk.energy?.timer_failures],
+  ]);
+  node.querySelector(".smart-sample-summary").textContent = smartAgeText(disk.age, disk.freshness).replace(/^Campione (?=\d)/, "");
+  node.querySelector(".smart-firmware-summary").textContent = smartDiskMeta(disk);
+  const energy = node.querySelector(".smart-energy-summary");
+  energy.textContent = smartEnergySummary(disk);
+  energy.hidden = !energy.textContent;
+  const wakes = node.querySelector(".smart-wake-summary");
+  const count = disk.energy?.observed_wakes;
+  const cause = disk.energy?.last_wake_cause === "block-io" ? " · Ultimo risveglio associato a I/O" : "";
+  wakes.hidden = !Number.isSafeInteger(count) || count < 0;
+  wakes.textContent = wakes.hidden ? "" : "Risvegli osservati · " + format.format(count) + (count > 0 ? cause : "");
+}
+
+function smartDiskCard(disk, open) {
+  const node = element("article", undefined, "smart-disk");
+  node.dataset.key = disk.key;
+  if (disk.bay) node.dataset.bay = String(disk.bay);
+  node.dataset.health = disk.health;
+  const title = element("h3", smartDiskName(disk));
+  title.tabIndex = -1;
+  const health = element("dd", undefined, "smart-assessment");
+  const indicator = element("span", undefined, "smart-assessment-icon");
+  indicator.setAttribute("aria-hidden", "true");
+  health.append(indicator, smartHealth.get(disk.health));
+  const status = element("dl", undefined, "smart-key-metrics smart-disk-status");
+  for (const [label, value] of [
+    ["Salute", health], ["Causa", element("dd", disk.cause || "—")],
+    ["Ultima lettura", element("dd", undefined, "smart-sample-summary")],
+    ["Alimentazione", element("dd", disk.power)],
+  ]) {
+    const fact = element("div");
+    fact.append(element("dt", label), value);
+    status.append(fact);
+  }
+  node.append(title);
+  const device = [smartLabel(disk.model), finite(disk.capacity_bytes) ? bytes(disk.capacity_bytes) : "",
+    smartLabel(disk.ata_port), smartLabel(disk.raid_membership)].filter(Boolean);
+  if (device.length) node.append(element("p", device.join(" · "), "field-hint"));
+  node.append(status);
+  const indicators = element("dl", undefined, "smart-key-metrics");
+  for (const [key, label, unit] of smartAttributes) {
+    const fact = element("div");
+    fact.append(element("dt", label), element("dd", smartValue(disk[key], unit)));
+    indicators.append(fact);
+  }
+  node.append(indicators);
+  if (disk.health === "degrading" || disk.health === "critical") {
+    node.append(element("p", "Verifica il backup e valuta la sostituzione del disco.", "smart-recommendation"));
+  }
+  const history = element("button", "Storico SMART", "button smart-history-link");
+  history.type = "button";
+  history.setAttribute("aria-label", "Storico SMART · " + smartDiskName(disk));
+  history.dataset.disk = disk.name;
+  history.hidden = !trendList.querySelector(`details[data-disk="${disk.name}"]`);
+  node.append(smartDetails(disk, open), history);
+  renderSmartDiskMeta(node, disk);
+  return node;
+}
+
+function smartInventory(data, health) {
+  const disks = new Map();
+  for (const source of [data.disks, health?.disks]) {
+    if (!Array.isArray(source)) continue;
+    for (const row of source.slice(0, 16)) {
+      if (!/^sd[a-z]{1,3}$/.test(row?.name ?? "")) continue;
+      const merged = {...disks.get(row.name), ...row};
+      for (const key of ["model", "capacity_bytes"]) {
+        if (row[key] == null) merged[key] = disks.get(row.name)?.[key] ?? null;
+      }
+      disks.set(row.name, merged);
+    }
+  }
+  const root = Array.isArray(data.mounts) && data.mounts.find(mount => mount.name === "/");
+  const systemName = /^(?:\/dev\/)?(sd[a-z]{1,3})(?:[0-9]+)?$/.exec(health?.system_device ?? root?.source ?? "")?.[1];
+  const system = document.querySelector("#storage-system-device");
+  system.hidden = !systemName;
+  if (systemName) {
+    const disk = disks.get(systemName);
+    const label = [systemName, smartLabel(disk?.model), finite(disk?.capacity_bytes) ? bytes(disk.capacity_bytes) : ""];
+    system.replaceChildren(element("strong", "Supporto di sistema"), element("span", label.filter(Boolean).join(" · ")));
+    disks.delete(systemName);
+  }
+  const powerIsFresh = storageAge(data) <= storageMaxAge;
+  return [...disks.values()].map(disk => {
+    const diagnostics = disk.diagnostics ?? {};
+    const age = finite(disk.sampled_uptime_seconds) ? data.uptime_seconds - disk.sampled_uptime_seconds : null;
+    const lastActivity = disk.energy?.last_activity_uptime_seconds;
+    const energyActivityAge = finite(lastActivity) && lastActivity >= 0 && lastActivity <= health?.uptime_seconds
+      ? health.uptime_seconds - lastActivity : null;
+    const firmwareBefore = disk.last_smart_state ?? disk.state;
+    const firmwareFallback = firmwareBefore === "failed" ? "failed" : firmwareBefore === "healthy" ? "passed" : "unknown";
+    const healthFallback = new Map([["healthy", "good"], ["warning", "attention"], ["failed", "critical"]]).get(firmwareBefore) ?? "unknown";
+    const freshness = !finite(age) || age < 0 ? "unavailable"
+      : ["fresh", "stale", "unavailable"].includes(diagnostics.freshness) ? diagnostics.freshness
+        : age > storageMaxAge ? "stale" : "fresh";
+    const bay = Number.isInteger(disk.bay) && disk.bay >= 1 && disk.bay <= 4 ? disk.bay : null;
+    const evidence = Array.isArray(diagnostics.evidence) ? diagnostics.evidence.slice(0, 16)
+      .map(code => smartEvidence.get(code)).filter(Boolean) : [];
+    const sata = window.revivalDashboard.knownSataPort?.(disk.identity, disk.ata_port);
+    return {...disk, diagnostics, bay, sata, age, freshness, key: smartLabel(disk.identity) || disk.name,
+      evidence: evidence.map(([, detail]) => detail), cause: evidence[0]?.[0],
+      energyActivityAge, energyIsFresh: powerIsFresh,
+      firmware: smartFirmware.has(diagnostics.firmware) ? diagnostics.firmware : firmwareFallback,
+      health: smartHealth.has(diagnostics.health) ? diagnostics.health : healthFallback,
+      readFailed: disk.state === "unavailable" && disk.last_smart_state && disk.last_smart_state !== "unavailable",
+      power: powerIsFresh ? diskPowerStates.get(disk.power_state) ?? "Energia non rilevata" : "Energia non rilevata",
+      timer: diskTimerStates.get(disk.timer_state),
+    };
+  }).sort((a, b) => (a.bay ?? 5) - (b.bay ?? 5) || a.name.localeCompare(b.name));
+}
+
+function renderStorageProtection(protection) {
+  const mode = protectionModes.get(protection?.mode);
+  protectionSection.hidden = !mode;
+  protectionSettings.hidden = !mode || !administrator;
+  if (!mode) return;
+  protectionMode.textContent = [
+    mode, alertMessages.get(protection.reason), smartLabel(protection.reason_volume),
+    smartCount(protection.sample_uptime) ? "Valutazione a " + measurement(protection.sample_uptime,"s") + " dall’avvio" : "",
+    smartCount(protection.evaluated_generation) ? "Generazione " + protection.evaluated_generation : "",
+    protection.shutdown_armed === true ? "Arresto protettivo abilitato" : "",
+  ].filter(Boolean).join(" · ");
+  const arrays = Array.isArray(protection.arrays) ? protection.arrays.slice(0, 12) : [];
+  const volumes = Array.isArray(protection.volumes) ? protection.volumes.slice(0, 12) : [];
+  const revision = JSON.stringify([arrays, volumes]);
+  if (revision === protectionRevision) return;
+  protectionRevision = revision;
+  protectionDetails.replaceChildren();
+  if (arrays.length) {
+    const failures = arrays.some(array => smartCount(array.smart_failed_members));
+    protectionDetails.append(element("h3", "Array RAID"),
+      smartTable("Array RAID", ["Array", "Livello", "Stato", "Membri mancanti", "Guasti ancora tollerati",
+        ...(failures ? ["Membri con SMART fallito"] : []), "Disponibilità"],
+        arrays.map(array => [
+          array.name, smartLabel(array.level).toUpperCase(), arrayHealth.get(array.state) ?? storageStates.get(array.state) ?? null,
+          array.missing, array.tolerance_remaining,
+          ...(failures ? [smartCount(array.smart_failed_members) ? array.smart_failed_members : null] : []),
+          storageAvailability.get(array.availability),
+        ])));
+  }
+  if (volumes.length) {
+    protectionDetails.append(element("h3", "Filesystem"),
+      smartTable("Filesystem", ["Mount", "Dispositivo", "Disponibilità", "Spazio occupato", "Servizi dipendenti"],
+        volumes.map(volume => [
+          volume.mountpoint, volume.device, storageAvailability.get(volume.availability),
+          [finite(volume.used_percent) && measurement(volume.used_percent, "%"),
+            capacityLabels.get(volume.space)].filter(Boolean).join(" · "),
+          Array.isArray(volume.services) ? volume.services.map(service => volumeServices.get(service)).filter(Boolean).join(", ") : null,
+        ])));
+  }
+}
+
+function storageHealth(data) {
+  const health = data.storage_health?.schema === 1 ? data.storage_health : null;
+  const disks = smartInventory(data, health);
+  const empty = Array.isArray(health?.bays) ? health.bays.slice(0, 4)
+    .filter(bay => bay?.state === "empty" && Number.isInteger(bay.number) && bay.number >= 1 && bay.number <= 4 &&
+      !disks.some(disk => disk.bay === bay.number)) : [];
+  const age = storageAge(data);
+  const raid = storageStates.get(health?.raid?.state) ?? "Non determinato";
+  const mounts = Array.isArray(data.mounts) ? data.mounts.filter(mount =>
+    typeof mount.name === "string" && (mount.name === "/srv/revival/data" || /^\/srv\/revival\/volumes\/[^/]+$/.test(mount.name))) : null;
+  const reportedVolumes = Array.isArray(data.storage_protection?.volumes) && data.storage_protection.volumes.length
+    ? data.storage_protection.volumes : null;
+  const confirmed = disks.filter(disk => disk.health === "good" && disk.freshness === "fresh").length;
+  const diskRisk = ["critical", "degrading", "attention"].find(level => disks.some(disk => disk.health === level));
+  const hasHardwareAlert = activeStorageAlert(data.storage_alert);
+  const raidRisk = health?.raid?.state === "degraded" ? "degrading"
+    : health?.raid?.state === "unavailable" ? "attention" : null;
+  const fsRisk = mounts?.some(mount => mount.readonly) ? "attention" : null;
+  const hardwareRisk = hasHardwareAlert ? data.storage_alert.severity === "error" ? "critical" : "attention" : null;
+  const protectRisk = {warning: "attention", limited: "attention", paused: "degrading", shutdown: "critical"}[data.storage_protection?.mode];
+  const grade = ["critical", "degrading", "attention"].find(item => [diskRisk, raidRisk, fsRisk, hardwareRisk, protectRisk].includes(item))
+    ?? (confirmed > 0 && confirmed === disks.length && health?.raid?.state === "healthy" && mounts?.length ? "good" : "unknown");
+  const titles = {good: "Dischi e volumi in ordine", attention: "Controlla dischi e volumi",
+    degrading: "Degradamento rilevato", critical: "Anomalia critica", unknown: "Dati incompleti"};
+  document.querySelector("#storage-alert").dataset.health = grade;
+  document.querySelector("#storage-summary-title").textContent = titles[grade];
+  document.querySelector("#storage-summary-age").textContent = smartAgeText(age);
+  document.querySelector("#storage-summary-disks").textContent = disks.length ? confirmed + " / " + disks.length + " regolari" : "n.d.";
+  document.querySelector("#storage-summary-raid").textContent = raid;
+  const volumeStates = reportedVolumes ? reportedVolumes.map(volume => volume.availability)
+    : mounts?.map(mount => mount.readonly ? "read-only" : "read-write");
+  document.querySelector("#storage-summary-filesystems").textContent = volumeStates
+    ? volumeStates.length ? volumeStates.filter(state => state === "read-write").length + " / " + volumeStates.length + " scrivibili"
+      : "Nessuno montato"
+    : "Non determinato";
+  const temperatures = disks.filter(disk => disk.freshness === "fresh" && finite(disk.temperature_c)).map(disk => disk.temperature_c);
+  const low = Math.min(...temperatures);
+  const high = Math.max(...temperatures);
+  document.querySelector("#storage-summary-temperatures").textContent = temperatures.length
+    ? (low === high ? measurement(low, "°C") : format.format(low) + "–" + measurement(high, "°C")) : "n.d.";
+  document.querySelector("#storage-energy-settings").hidden = !administrator;
+  const policyLabel = document.querySelector("#storage-standby-policy");
+  const policy = health?.timer_policy;
+  const timer = ["30", "60", "90", "120"].includes(policy) ? policy + " minuti richiesti"
+    : policy === "off" ? "Disattivazione richiesta"
+      : policy === "default" ? "Impostazione del disco, intervallo non leggibile" : diskTimerStates.get(policy);
+  policyLabel.hidden = !timer;
+  policyLabel.textContent = timer ? "Timer ATA · " + timer : "";
+  const cpu = health?.cpu_usage;
+  smartCounters(smartTicks, [
+    ["Controlli alimentazione",cpu?.power_probe_ticks],
+    ["Letture SMART",cpu?.smart_acquisition_ticks],
+    ["Cache e criteri",cpu?.cache_and_policy_ticks,true],
+    ["Tick al secondo",cpu?.clock_ticks_per_second > 0 ? cpu.clock_ticks_per_second : null],
+  ]);
+  smartCpu.hidden = smartTicks.hidden;
+  renderHardwareAlert(data.storage_alert);
+  renderStorageProtection(data.storage_protection);
+  window.revivalDashboard.showSmartRaidContext?.(data);
+
+  const revision = JSON.stringify([disks.map(({age, energy, energyActivityAge, energyIsFresh, ...disk}) => disk), empty, administrator]);
+  if (revision === smartDiskRevision) {
+    const cards = smartDiskList.querySelectorAll(".smart-disk");
+    disks.forEach((disk, index) => renderSmartDiskMeta(cards[index], disk));
+    showSelectedBay();
+    return;
+  }
+  smartDiskRevision = revision;
+  const state = new Map(Array.from(smartDiskList.querySelectorAll(".smart-disk"), node => [
+    node.dataset.key, [node.querySelector(".smart-device-details")?.open, node.querySelector(".smart-window-changes")?.open],
+  ]));
+  const previous = Array.from(smartDiskList.querySelectorAll(".smart-disk"));
+  const focusedControl = document.activeElement;
+  const focused = focusedControl?.closest(".smart-disk");
+  const controls = ".smart-disk h3, summary, input, .table-wrap, .smart-history-link";
+  const controlList = focused?.querySelectorAll(controls);
+  const controlIndex = controlList ? Array.from(controlList).indexOf(focusedControl) : -1;
+  const offsets = focused ? Array.from(focused.querySelectorAll(".table-wrap"), node => [node.getAttribute("aria-label"), node.scrollLeft]) : [];
+  const selection = focusedControl?.matches("input") ? [focusedControl.selectionStart, focusedControl.selectionEnd] : null;
+  const items = disks.map(disk => smartDiskCard(disk, state.get(disk.key)?.[0] ?? false));
+  for (const item of items) {
+    const inner = item.querySelector(".smart-window-changes");
+    if (inner) inner.open = state.get(item.dataset.key)?.[1] ?? false;
+  }
+  for (const bay of empty) items.push(element("p", "Baia " + bay.number + " · Libera", "smart-empty-bay"));
+  if (!items.length) items.push(element("p", "Nessun disco dati rilevato.", "loading"));
+  smartDiskList.replaceChildren(...items);
+  if (focused) {
+    const current = items.find(item => item.dataset.key === focused.dataset.key)
+      ?? items[Math.min(previous.indexOf(focused), disks.length - 1)];
+    const sameDisk = current?.dataset.key === focused.dataset.key;
+    const candidate = sameDisk ? current.querySelectorAll(controls)[controlIndex] : null;
+    const replacement = candidate?.matches(focusedControl.tagName) ? candidate
+      : current?.querySelector(".smart-device-details > summary") ?? document.querySelector("#storage-smart-heading");
+    replacement.focus({preventScroll: true});
+    if (sameDisk) {
+      for (const wrap of current.querySelectorAll(".table-wrap"))
+        wrap.scrollLeft = offsets.find(([name]) => name === wrap.getAttribute("aria-label"))?.[1] ?? 0;
+      if (selection && replacement.matches("input")) replacement.setSelectionRange(...selection);
+    }
+  }
+  showSelectedBay();
+}
+
+function showSelectedBay() {
+  const bay = currentRoute?.bay;
+  let target;
+  for (const disk of smartDiskList.querySelectorAll(".smart-disk")) {
+    const selected = bay === Number(disk.dataset.bay);
+    disk.toggleAttribute("data-selected", selected);
+    if (selected) target = disk.querySelector("h3");
+  }
+  const notice = document.querySelector("#storage-bay-notice");
+  notice.hidden = !bay || Boolean(target);
+  notice.textContent = notice.hidden ? "" : `Baia ${bay} non presente nei dati disponibili.`;
+  if (!bay || pendingBayFocus !== bay) return;
+  if ([document.body, document.querySelector("#storage-heading")].includes(document.activeElement))
+    (target ?? document.querySelector("#storage-smart-heading")).focus();
+  pendingBayFocus = null;
+}
+
+const trendSection = document.querySelector("#smart-trends");
+const trendList = document.querySelector("#smart-trend-list");
+const smartAttributes = [
+  ["temperature_c", "Temperatura", "°C"], ["reallocated_sectors", "Riallocati", ""],
+  ["pending_sectors", "Pendenti", ""], ["uncorrectable_sectors", "Non correggibili", ""],
+];
+let trendRevision = "";
+
+function smartValue(value, unit) {
+  return finite(value) ? format.format(value) + (unit ? " " + unit : "") : "n.d.";
+}
+
+const smartDayFormat = new Intl.DateTimeFormat("it-IT", {dateStyle: "medium", timeZone: "UTC"});
+
+function trendDate(seconds) {
+  const date = timestamp(seconds);
+  const time = element("time", smartDayFormat.format(date));
+  time.dateTime = date.toISOString();
+  return time;
+}
+
+function trendHistory(disk, open) {
+  const details = element("details");
+  details.dataset.disk = disk.name;
+  details.open = open;
+  const caption = element("summary", "Campioni datati");
+  caption.setAttribute("aria-label", "Campioni datati · " + (disk.context || disk.name));
+  const wrap = element("div", undefined, "table-wrap");
+  wrap.tabIndex = 0;
+  wrap.setAttribute("role", "region");
+  wrap.setAttribute("aria-label", "Campioni SMART di " + disk.name);
+  const table = element("table");
+  const thead = element("thead");
+  const headings = element("tr");
+  for (const heading of ["Giorno UTC", ...smartAttributes.map(([, label]) => label)]) {
+    const cell = element("th", heading);
+    cell.scope = "col";
+    headings.append(cell);
+  }
+  thead.append(headings);
+  const tbody = element("tbody");
+  for (const point of disk.points) {
+    const row = element("tr");
+    const when = element("th");
+    when.scope = "row";
+    when.append(trendDate(point.time));
+    row.append(when, ...smartAttributes.map(([key, , unit]) => element("td", smartValue(point[key], unit))));
+    tbody.append(row);
+  }
+  table.append(thead, tbody);
+  wrap.append(table);
+  const back = element("button", "Torna al disco", "button smart-history-back");
+  back.type = "button";
+  back.dataset.disk = disk.name;
+  back.hidden = !disk.context;
+  details.append(caption, wrap, back);
+  return details;
+}
+
+function trendDisk(disk, open) {
+  const section = element("article", undefined, "smart-trend");
+  const heading = element("div", undefined, "smart-trend-heading");
+  const latest = disk.points[0];
+  heading.append(element("h3", disk.name));
+  const windowLabel = element("p", undefined, "field-hint");
+  windowLabel.append(disk.points.length === 1 ? "1 giorno · " : `${disk.points.length} giorni rilevati · `,
+    trendDate(disk.points.at(-1).time));
+  if (disk.points.length > 1) windowLabel.append(" – ", trendDate(latest.time));
+  windowLabel.append(" UTC");
+  const metrics = element("dl", undefined, "smart-trend-metrics");
+  for (const [key, label, unit] of smartAttributes) {
+    const value = latest[key];
+    const baseline = disk.points.slice(1).find(point => finite(point[key]));
+    const delta = finite(value) && baseline ? value - baseline[key] : null;
+    const item = element("div");
+    const measurement = element("dd", smartValue(value, unit));
+    if (delta !== null) {
+      const difference = element("small", (delta > 0 ? "+" : "") + smartValue(delta, unit));
+      difference.className = "field-hint";
+      difference.setAttribute("aria-label", "Variazione " + smartValue(delta, unit));
+      measurement.append(" ", difference);
+    }
+    item.append(element("dt", label), measurement);
+    metrics.append(item);
+  }
+  section.append(heading, windowLabel, metrics, trendHistory(disk, open));
+  return section;
+}
+
+function storageTrends(data) {
+  const sample = data.smart_trends;
+  const disks = [];
+  const links = Array.from(smartDiskList.querySelectorAll(".smart-history-link"));
+  if (sample?.schema === 1 && Array.isArray(sample.disks)) {
+    for (const disk of sample.disks.slice(0, 4)) {
+      if (!/^sd[a-z]{1,3}$/.test(disk?.name) || !Array.isArray(disk.points)) continue;
+      const points = disk.points.filter(point => timestamp(point?.time))
+        .sort((first, second) => second.time - first.time).slice(0, 32).map(point => {
+          const values = {time: point.time};
+          for (const [key, , unit] of smartAttributes) {
+            const value = point[key];
+            values[key] = unit ? (finite(value) ? value : null)
+              : (Number.isSafeInteger(value) && value >= 0 ? value : null);
+          }
+          return values;
+        });
+      if (points.length) {
+        const origin = links.find(link => link.dataset.disk === disk.name)?.closest(".smart-disk");
+        disks.push({name: disk.name, points, context: origin?.querySelector("h3").textContent});
+      }
+    }
+  }
+  const names = new Set(disks.map(disk => disk.name));
+  for (const link of links) link.hidden = !names.has(link.dataset.disk);
+  const focus = document.activeElement;
+  const parent = focus?.closest("#smart-trend-list details");
+  const previous = parent ? Array.from(trendList.querySelectorAll("details")) : [];
+  trendSection.hidden = !disks.length;
+  const revision = JSON.stringify(disks);
+  if (revision === trendRevision) return;
+  trendRevision = revision;
+  const expanded = new Set(Array.from(trendList.querySelectorAll("details[open]"), node => node.dataset.disk));
+  trendList.replaceChildren(...disks.map(disk => trendDisk(disk, expanded.has(disk.name))));
+  if (parent) {
+    const row = trendList.querySelector(`details[data-disk="${parent.dataset.disk}"]`)
+      ?? trendList.querySelectorAll("details")[Math.min(previous.indexOf(parent), disks.length - 1)];
+    const replacement = row?.querySelector(focus.matches("button") ? ".smart-history-back:not([hidden])" :
+      focus.matches(".table-wrap") ? ".table-wrap" : "summary") ?? row?.querySelector("summary")
+      ?? document.querySelector("#storage-smart-heading");
+    replacement.focus({preventScroll: true});
+    if (replacement.matches(".table-wrap")) replacement.scrollLeft = focus.scrollLeft;
+  }
+}
+
+smartDiskList.addEventListener("click", event => {
+  const link = event.target.closest(".smart-history-link");
+  if (!link) return;
+  const history = Array.from(trendList.querySelectorAll("details")).find(item => item.dataset.disk === link.dataset.disk);
+  if (!history) return;
+  history.open = true;
+  history.querySelector("summary").focus();
+});
+trendList.addEventListener("click", event => {
+  const back = event.target.closest(".smart-history-back");
+  if (!back) return;
+  const link = Array.from(smartDiskList.querySelectorAll(".smart-history-link"))
+    .find(item => item.dataset.disk === back.dataset.disk);
+  if (link) {
+    back.closest("details").open = false;
+    link.focus();
+  }
+});
+
+Object.assign(window.revivalDashboard, {storageHealth, storageTrends});

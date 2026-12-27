@@ -138,6 +138,7 @@ function maintenanceJobRows(sample, volumeName) {
       waiting, maintenanceReasons.get(job.reason), maintenanceProgress(job, mode, members), maintenanceAdmission.get(job.admission),
       maintenanceLine("Turno previsto", scheduleDate(job.due)),
       maintenanceLine("Finestra preferita fino a", scheduleDate(job.preferred_until)),
+      maintenanceLine("Soglia di ritardo", Number.isSafeInteger(job.overdue_at) ? scheduleDate(job.overdue_at) : ""),
       maintenanceLine(mode === "pending" ? "Rivalutazione da" : "Riprova da", scheduleDate(job.next_retry)),
       maintenanceLine("Prossimo appuntamento di calendario", scheduleDate(job.next_appointment)),
     ], [

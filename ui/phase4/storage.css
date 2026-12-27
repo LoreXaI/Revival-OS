@@ -310,7 +310,8 @@
   color:var(--smart-color); background:color-mix(in srgb,var(--smart-color) 12%,transparent);
   padding:.35rem .7rem; border-radius:1rem; text-transform:none; letter-spacing:normal;
 }
-.bay-health[data-health="good"] { --smart-color:#196746; }
+#storage-health [data-health="good"], .bay-health[data-health="good"] { --smart-color:#196746; }
+[data-theme="dark"] #storage-health [data-health="good"],
 [data-theme="dark"] .bay-health[data-health="good"] { --smart-color:#91dfbc; }
 .bay-detail .field-hint { padding: .8rem; background: var(--hover); border-radius: .5rem; }
 @media (max-width: 640px) {
@@ -383,27 +384,11 @@
 #layout-disks .layout-disk { border:0; border-radius:.8rem; background:var(--background); padding:1rem; }
 #layout-disks .layout-disk:has(details[open]) { grid-column:1/-1; }
 
-#storage-maintenance, #storage-notifications {
-  background:var(--panel); border:1px solid var(--line); border-radius:1.125rem;
-  padding:clamp(.85rem,2.1vw,1.6rem);
+.smart-counters:not([hidden]) {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));
+  gap:.9rem; padding:1rem; margin:.8rem 0;
+  background:var(--background); border-radius:.9rem;
 }
-#storage-maintenance .view-toolbar, #storage-notifications .view-toolbar { margin-bottom:1rem; }
-#maintenance-status, #maintenance-missed {
-  white-space:normal; overflow-wrap:anywhere; max-width:100%;
-  display:block; padding:.75rem 1rem; border-radius:.8rem; margin-block:1rem .5rem;
-  background:color-mix(in srgb,currentColor 8%,transparent);
-}
-#storage-maintenance .status[hidden] { display:none; }
-#maintenance-workload { font-variant-numeric:tabular-nums; }
-#storage-maintenance details { margin-bottom:1.4rem; }
-#maintenance-jobs table { line-height:1.55; }
-#storage-notifications .settings-toolbar { gap:.7rem; }
-#storage-event-filter { flex:1 1 11rem; min-width:0; max-width:100%; }
-#storage-notifications #storage-event-list li { padding-block:1rem; align-items:center; }
-@media (min-width:661px) {
-  #storage-notifications #storage-event-list li { grid-template-columns:9rem minmax(0,1fr) auto; }
-}
-#storage-event-list .status {
-  justify-self:start; margin:0; padding:.28rem .6rem; border-radius:2rem;
-  background:color-mix(in srgb,currentColor 10%,transparent);
-}
+.smart-counters dt { font-size:.84rem; color:var(--muted); }
+.smart-counters dd { font-weight:650; font-variant-numeric:tabular-nums; margin:.2rem 0 0; }
+.smart-cpu { margin-top:1rem; }
