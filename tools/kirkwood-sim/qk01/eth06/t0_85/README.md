@@ -39,3 +39,21 @@ Ogni riga contiene il formato di `repeats.window`, `phase`, `boot`, `ifindex`, `
 - La proiezione `classic` lascia la fonte senza attestazione. Il confronto F5 riguarda solo T0 senza cattura F2.5, con le verifiche esterne e la procedura originale di `f5_84`. La fixture ARM926 sintetizza poll T0 a budget zero e record F2.5 su chiamate indipendenti. Non usare questa coppia per misurare perturbazione o attribuire lavoro a un poll reale.
 
 Per annullare il solo esperimento software tornare alla revisione precedente del simulatore. Conservare estratti e grezzi. L’avvio e il ritorno fisici restano di competenza del custode.
+
+## Verifica delle ricevute fisiche
+
+Sui soli archivi del custode, da QK-01, con `B` radice delle prove B di ETH-06 e `ARCHIVE` archivio storico indicato sopra, si possono ripetere questi controlli senza accesso ai dispositivi.
+
+```sh
+python3 -B -m eth06.t0_85.physical "$B" "$ARCHIVE"
+python3 -B -m eth06.t0_85.evidence "$B/network-repeats"
+python3 -B -m unittest eth06.t0_85.test_evidence eth06.t0_85.test_turn
+```
+
+`physical` verifica le impronte delle ricevute di custodia e del passaggio a QTS, legge le coppie NOR archiviate e confronta l’intera andata contro la coppia prevista. Per la USB si basa sulla ricevuta della doppia acquisizione con rilettura esterna. Il confronto con RC11 non misura gli effetti di un singolo recupero vendor. Nel rapporto RAID la dicitura ereditata `storage diskless` accompagna i conteggi delle porte anche dopo il reinserimento. Usare le righe specifiche di presenza e salute MD e il risultato del programma abbinato.
+
+`evidence` rilegge i gruppi B e C dei quattro blocchi storici F1 nei due versi. Controlla prima i digest delle coppie, poi clock, dose, sovrapposizione, MSS e contatori CPU e IRQ contro le riduzioni archiviate. Per RX controlla anche la compatibilità degli estremi softnet condivisi. Il replay verifica la lettura dei dati. Non consuma una sessione F5.
+
+Dopo la consegna verificare il sigillo dell’intero lotto, la distinta del custode, l’avvio e il profilo. Solo allora chiamare `window.window(root, manifest, item, boot, ifindex, profile, externally_attested=True)` per ogni finestra completa. Passare il dizionario delle impronte relative e la riga del risultato. La funzione restituisce riga per `controls.contrast`, contatori per `gro.proxy` se RX e durate dei controlli. Tenere separati i tempi degli endpoint sul NAS, quelli dei due comandi sul PC e i bordi CPU. Le operazioni di controllo su GE0 possono contribuire agli IRQ e ai poll. L’esportazione delle banche segue il bordo finale. La banca classica conta l’intera porta, F2.5 filtra la tupla prevista. Mantenere mancante il rapporto IPv4 se non è disponibile una finestra dedicata ammissibile.
+
+Conservare ciascun arresto o caso mai iniziato. Un eventuale confronto incompleto OFF → ON → OFF resta escluso dalla quantificazione della perturbazione. Registrare separatamente il verdetto di ogni finestra primaria T0 secondo il [protocollo F5](../f5_84/README.md). Il riduttore non apre le previsioni, non applica correzioni di costo e non interviene sul driver.
