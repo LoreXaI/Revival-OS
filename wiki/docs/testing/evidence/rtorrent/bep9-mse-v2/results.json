@@ -1,0 +1,2250 @@
+{
+  "c": [
+    {
+      "bitfield_B": 1,
+      "blocks_received": 0,
+      "client": "slot",
+      "complete": false,
+      "file": "1-split-slot-mse.json",
+      "mode": "mse",
+      "requests_delegated": 1,
+      "seed": "split",
+      "sha256": "aeea7bf30b3ec35ce0affd4c38ba7a322fe4ab5f473083acc1dd6c8f20cc7c07"
+    },
+    {
+      "bitfield_B": 1,
+      "blocks_received": 37,
+      "client": "fix",
+      "complete": true,
+      "file": "2-split-fix-mse.json",
+      "mode": "mse",
+      "requests_delegated": 37,
+      "seed": "split",
+      "sha256": "bf2910cb35b328046caa9dc2e00d5528ca947c00ca6f2bd5876f0b4a6325ce94"
+    },
+    {
+      "bitfield_B": 1,
+      "blocks_received": 37,
+      "client": "fix",
+      "complete": true,
+      "file": "3-split-fix-mse.json",
+      "mode": "mse",
+      "requests_delegated": 37,
+      "seed": "split",
+      "sha256": "36fc78fe8d19aed9bae527f9c723d63ab1ef203a81dbe07190da09f3a169712f"
+    },
+    {
+      "bitfield_B": 1,
+      "blocks_received": 0,
+      "client": "slot",
+      "complete": false,
+      "file": "4-split-slot-mse.json",
+      "mode": "mse",
+      "requests_delegated": 1,
+      "seed": "split",
+      "sha256": "2ce832cec489a110ddc546b4e9219cb90b1455045c6558d0bab3293da19f1251"
+    },
+    {
+      "bitfield_B": 1,
+      "blocks_received": 37,
+      "client": "slot",
+      "complete": true,
+      "file": "5-split-slot-plain.json",
+      "mode": "plain",
+      "requests_delegated": 37,
+      "seed": "split",
+      "sha256": "1ded658ac7ae5d8bfde5182b32618ac3e2864f4179c9e0cc2718ac1bc70da6ce"
+    },
+    {
+      "bitfield_B": 1,
+      "blocks_received": 37,
+      "client": "fix",
+      "complete": true,
+      "file": "6-split-fix-plain.json",
+      "mode": "plain",
+      "requests_delegated": 37,
+      "seed": "split",
+      "sha256": "43983649e1cb429d46b7175c456bc3c8a2b0f2ae8282e265641c767767c20c5f"
+    },
+    {
+      "bitfield_B": 1,
+      "blocks_received": 1,
+      "client": "stream",
+      "complete": false,
+      "file": "7-split-stream-mse.json",
+      "mode": "mse",
+      "requests_delegated": 6,
+      "seed": "split",
+      "sha256": "673888dfe1baa4b167ec0d51ed660d38cd3e8ae84afbb7e2520de3f5e5c06019"
+    },
+    {
+      "bitfield_B": 1,
+      "blocks_received": 0,
+      "client": "import",
+      "complete": false,
+      "file": "8-split-import-mse.json",
+      "mode": "mse",
+      "requests_delegated": 5,
+      "seed": "split",
+      "sha256": "e8e79a23384a91f7b5d596df66a3c0f6437189014b42308a32436c5754d1508f"
+    },
+    {
+      "bitfield_B": 1,
+      "blocks_received": 37,
+      "client": "fix",
+      "complete": true,
+      "file": "9-ref-fix-mse.json",
+      "mode": "mse",
+      "requests_delegated": 37,
+      "seed": "ref",
+      "sha256": "926b3f980122871ebe6332a048ddaefa183ab680c5f9a68a30c908e71d7641b7"
+    },
+    {
+      "bitfield_B": 1,
+      "blocks_received": 1,
+      "client": "stream",
+      "complete": false,
+      "file": "10-ref-stream-mse.json",
+      "mode": "mse",
+      "requests_delegated": 6,
+      "seed": "ref",
+      "sha256": "da333da6a5a0d2f9802a4e30ed64901c203562d679d3abb843126e4242962a47"
+    },
+    {
+      "bitfield_B": 1,
+      "blocks_received": 37,
+      "client": "stream",
+      "complete": true,
+      "file": "11-retry-stream-mse.json",
+      "mode": "mse",
+      "requests_delegated": 37,
+      "seed": "retry",
+      "sha256": "9e5751f1afa023621d037c1514f250d807e11a7e552513be4e96a9c54fdc503e"
+    },
+    {
+      "bitfield_B": 1,
+      "blocks_received": 37,
+      "client": "fix",
+      "complete": true,
+      "file": "12-retry-fix-mse.json",
+      "mode": "mse",
+      "requests_delegated": 37,
+      "seed": "retry",
+      "sha256": "94aeb3cc4fde9ddddea10809f6068061e7758c62723bfc71b44a3594dfab0a99"
+    }
+  ],
+  "checks": [
+    {
+      "bitfield_B": 1,
+      "blocks_received": 0,
+      "buffered": [],
+      "client": "mslot",
+      "complete": false,
+      "direct": [
+        1
+      ],
+      "file": "mslot.json",
+      "first_events": {
+        "client": [
+          [
+            "start",
+            "0"
+          ],
+          [
+            "prepared",
+            "25"
+          ],
+          [
+            "written_body",
+            "25"
+          ],
+          [
+            "direct",
+            "1"
+          ],
+          [
+            "incoming",
+            "0"
+          ],
+          [
+            "incoming",
+            "64"
+          ],
+          [
+            "closed",
+            "0"
+          ]
+        ],
+        "seed": [
+          [
+            "start",
+            "0"
+          ],
+          [
+            "start",
+            "2"
+          ],
+          [
+            "metadata",
+            "0"
+          ],
+          [
+            "reply",
+            "0"
+          ],
+          [
+            "prepared",
+            "16430"
+          ],
+          [
+            "written_body",
+            "16430"
+          ],
+          [
+            "closed",
+            "0"
+          ]
+        ]
+      },
+      "mode": "mse",
+      "prefix": [],
+      "requests_delegated": 1,
+      "seed": "msplit",
+      "sha256": "1d6b5221b8fed1ab82862c470bdd573504ad721c8a40697ca495a9f0b0b3b603"
+    },
+    {
+      "bitfield_B": 1,
+      "blocks_received": 37,
+      "buffered": [],
+      "client": "mfix",
+      "complete": true,
+      "direct": [
+        1
+      ],
+      "file": "mfix.json",
+      "first_events": {
+        "client": [
+          [
+            "start",
+            "0"
+          ],
+          [
+            "prepared",
+            "25"
+          ],
+          [
+            "written_body",
+            "25"
+          ],
+          [
+            "direct",
+            "1"
+          ],
+          [
+            "incoming",
+            "0"
+          ],
+          [
+            "incoming",
+            "64"
+          ],
+          [
+            "start",
+            "2"
+          ],
+          [
+            "metadata",
+            "0"
+          ],
+          [
+            "incoming",
+            "0"
+          ],
+          [
+            "prepared",
+            "25"
+          ],
+          [
+            "written_body",
+            "25"
+          ],
+          [
+            "incoming",
+            "6"
+          ]
+        ],
+        "seed": [
+          [
+            "start",
+            "0"
+          ],
+          [
+            "start",
+            "2"
+          ],
+          [
+            "metadata",
+            "0"
+          ],
+          [
+            "reply",
+            "0"
+          ],
+          [
+            "prepared",
+            "16430"
+          ],
+          [
+            "written_body",
+            "16430"
+          ],
+          [
+            "start",
+            "2"
+          ],
+          [
+            "metadata",
+            "0"
+          ],
+          [
+            "reply",
+            "1"
+          ],
+          [
+            "prepared",
+            "16430"
+          ],
+          [
+            "written_body",
+            "16430"
+          ],
+          [
+            "start",
+            "2"
+          ]
+        ]
+      },
+      "mode": "mse",
+      "prefix": [],
+      "requests_delegated": 37,
+      "seed": "msplit",
+      "sha256": "e90f183470169af2f663822adb3a346a6309aec0555323698b6340b06ed7fd54"
+    },
+    {
+      "bitfield_B": 129,
+      "blocks_received": 37,
+      "buffered": [],
+      "client": "mfix",
+      "complete": true,
+      "direct": [
+        129
+      ],
+      "file": "g-1025-mfix.json",
+      "first_events": {
+        "client": [
+          [
+            "start",
+            "0"
+          ],
+          [
+            "direct",
+            "129"
+          ],
+          [
+            "incoming",
+            "0"
+          ],
+          [
+            "prepared",
+            "25"
+          ],
+          [
+            "written_body",
+            "25"
+          ],
+          [
+            "incoming",
+            "6"
+          ],
+          [
+            "start",
+            "2"
+          ],
+          [
+            "metadata",
+            "0"
+          ],
+          [
+            "incoming",
+            "0"
+          ],
+          [
+            "prepared",
+            "25"
+          ],
+          [
+            "written_body",
+            "25"
+          ],
+          [
+            "incoming",
+            "6"
+          ]
+        ],
+        "seed": [
+          [
+            "start",
+            "0"
+          ],
+          [
+            "start",
+            "2"
+          ],
+          [
+            "metadata",
+            "0"
+          ],
+          [
+            "reply",
+            "0"
+          ],
+          [
+            "prepared",
+            "16430"
+          ],
+          [
+            "written_body",
+            "16430"
+          ],
+          [
+            "start",
+            "2"
+          ],
+          [
+            "metadata",
+            "0"
+          ],
+          [
+            "reply",
+            "1"
+          ],
+          [
+            "prepared",
+            "16430"
+          ],
+          [
+            "written_body",
+            "16430"
+          ],
+          [
+            "start",
+            "2"
+          ]
+        ]
+      },
+      "mode": "mse",
+      "prefix": [],
+      "requests_delegated": 37,
+      "seed": "mfix",
+      "sha256": "d34ab8fa98c9b2254b775524e71de5aae9c5aeec8e9c9cd08ed10c82de85b82b"
+    },
+    {
+      "bitfield_B": 129,
+      "blocks_received": 37,
+      "buffered": [],
+      "client": "mfix",
+      "complete": true,
+      "direct": [
+        129
+      ],
+      "file": "g-1025-msplit.json",
+      "first_events": {
+        "client": [
+          [
+            "start",
+            "0"
+          ],
+          [
+            "prepared",
+            "25"
+          ],
+          [
+            "written_body",
+            "25"
+          ],
+          [
+            "direct",
+            "129"
+          ],
+          [
+            "incoming",
+            "0"
+          ],
+          [
+            "incoming",
+            "64"
+          ],
+          [
+            "start",
+            "2"
+          ],
+          [
+            "metadata",
+            "0"
+          ],
+          [
+            "incoming",
+            "0"
+          ],
+          [
+            "prepared",
+            "25"
+          ],
+          [
+            "written_body",
+            "25"
+          ],
+          [
+            "incoming",
+            "6"
+          ]
+        ],
+        "seed": [
+          [
+            "start",
+            "0"
+          ],
+          [
+            "start",
+            "2"
+          ],
+          [
+            "metadata",
+            "0"
+          ],
+          [
+            "reply",
+            "0"
+          ],
+          [
+            "prepared",
+            "16430"
+          ],
+          [
+            "written_body",
+            "16430"
+          ],
+          [
+            "start",
+            "2"
+          ],
+          [
+            "metadata",
+            "0"
+          ],
+          [
+            "reply",
+            "1"
+          ],
+          [
+            "prepared",
+            "16430"
+          ],
+          [
+            "written_body",
+            "16430"
+          ],
+          [
+            "start",
+            "2"
+          ]
+        ]
+      },
+      "mode": "mse",
+      "prefix": [],
+      "requests_delegated": 37,
+      "seed": "msplit",
+      "sha256": "4ace750d713dde17c42ab4439ff8283f73f8f1a3430d76e7a785d13fe10b2c1a"
+    },
+    {
+      "bitfield_B": 3,
+      "blocks_received": 37,
+      "buffered": [],
+      "client": "mfix",
+      "complete": true,
+      "direct": [
+        3
+      ],
+      "file": "g-17-mfix.json",
+      "first_events": {
+        "client": [
+          [
+            "start",
+            "0"
+          ],
+          [
+            "direct",
+            "3"
+          ],
+          [
+            "incoming",
+            "0"
+          ],
+          [
+            "prepared",
+            "25"
+          ],
+          [
+            "written_body",
+            "25"
+          ],
+          [
+            "incoming",
+            "6"
+          ],
+          [
+            "start",
+            "2"
+          ],
+          [
+            "metadata",
+            "0"
+          ],
+          [
+            "incoming",
+            "0"
+          ],
+          [
+            "prepared",
+            "25"
+          ],
+          [
+            "written_body",
+            "25"
+          ],
+          [
+            "incoming",
+            "6"
+          ]
+        ],
+        "seed": [
+          [
+            "start",
+            "0"
+          ],
+          [
+            "start",
+            "2"
+          ],
+          [
+            "metadata",
+            "0"
+          ],
+          [
+            "reply",
+            "0"
+          ],
+          [
+            "prepared",
+            "16430"
+          ],
+          [
+            "written_body",
+            "16430"
+          ],
+          [
+            "start",
+            "2"
+          ],
+          [
+            "metadata",
+            "0"
+          ],
+          [
+            "reply",
+            "1"
+          ],
+          [
+            "prepared",
+            "16430"
+          ],
+          [
+            "written_body",
+            "16430"
+          ],
+          [
+            "start",
+            "2"
+          ]
+        ]
+      },
+      "mode": "mse",
+      "prefix": [],
+      "requests_delegated": 37,
+      "seed": "mfix",
+      "sha256": "1ee4fd20a757ec2d1f94be00b015d62afd2d14fe6602b7fb57ee9381f086bb83"
+    },
+    {
+      "bitfield_B": 3,
+      "blocks_received": 37,
+      "buffered": [],
+      "client": "mfix",
+      "complete": true,
+      "direct": [
+        3
+      ],
+      "file": "g-17-msplit.json",
+      "first_events": {
+        "client": [
+          [
+            "start",
+            "0"
+          ],
+          [
+            "prepared",
+            "25"
+          ],
+          [
+            "written_body",
+            "25"
+          ],
+          [
+            "direct",
+            "3"
+          ],
+          [
+            "incoming",
+            "0"
+          ],
+          [
+            "incoming",
+            "64"
+          ],
+          [
+            "start",
+            "2"
+          ],
+          [
+            "metadata",
+            "0"
+          ],
+          [
+            "incoming",
+            "0"
+          ],
+          [
+            "prepared",
+            "25"
+          ],
+          [
+            "written_body",
+            "25"
+          ],
+          [
+            "incoming",
+            "6"
+          ]
+        ],
+        "seed": [
+          [
+            "start",
+            "0"
+          ],
+          [
+            "start",
+            "2"
+          ],
+          [
+            "metadata",
+            "0"
+          ],
+          [
+            "reply",
+            "0"
+          ],
+          [
+            "prepared",
+            "16430"
+          ],
+          [
+            "written_body",
+            "16430"
+          ],
+          [
+            "start",
+            "2"
+          ],
+          [
+            "metadata",
+            "0"
+          ],
+          [
+            "reply",
+            "1"
+          ],
+          [
+            "prepared",
+            "16430"
+          ],
+          [
+            "written_body",
+            "16430"
+          ],
+          [
+            "start",
+            "2"
+          ]
+        ]
+      },
+      "mode": "mse",
+      "prefix": [],
+      "requests_delegated": 37,
+      "seed": "msplit",
+      "sha256": "c38d7327689a6a928d4b421e332be41f233aa081ddad27845eb0cd205951a539"
+    },
+    {
+      "bitfield_B": 65,
+      "blocks_received": 37,
+      "buffered": [],
+      "client": "mfix",
+      "complete": true,
+      "direct": [
+        65
+      ],
+      "file": "g-513-mfix.json",
+      "first_events": {
+        "client": [
+          [
+            "start",
+            "0"
+          ],
+          [
+            "direct",
+            "65"
+          ],
+          [
+            "incoming",
+            "0"
+          ],
+          [
+            "prepared",
+            "25"
+          ],
+          [
+            "written_body",
+            "25"
+          ],
+          [
+            "incoming",
+            "6"
+          ],
+          [
+            "start",
+            "2"
+          ],
+          [
+            "metadata",
+            "0"
+          ],
+          [
+            "incoming",
+            "0"
+          ],
+          [
+            "prepared",
+            "25"
+          ],
+          [
+            "written_body",
+            "25"
+          ],
+          [
+            "incoming",
+            "6"
+          ]
+        ],
+        "seed": [
+          [
+            "start",
+            "0"
+          ],
+          [
+            "start",
+            "2"
+          ],
+          [
+            "metadata",
+            "0"
+          ],
+          [
+            "reply",
+            "0"
+          ],
+          [
+            "prepared",
+            "16430"
+          ],
+          [
+            "written_body",
+            "16430"
+          ],
+          [
+            "start",
+            "2"
+          ],
+          [
+            "metadata",
+            "0"
+          ],
+          [
+            "reply",
+            "1"
+          ],
+          [
+            "prepared",
+            "16430"
+          ],
+          [
+            "written_body",
+            "16430"
+          ],
+          [
+            "start",
+            "2"
+          ]
+        ]
+      },
+      "mode": "mse",
+      "prefix": [],
+      "requests_delegated": 37,
+      "seed": "mfix",
+      "sha256": "55f1f6627f7b755b1ed9e5a8dad76417a2af87f7e9639ad1c542dc6752d5b087"
+    },
+    {
+      "bitfield_B": 65,
+      "blocks_received": 37,
+      "buffered": [],
+      "client": "mfix",
+      "complete": true,
+      "direct": [
+        65
+      ],
+      "file": "g-513-msplit.json",
+      "first_events": {
+        "client": [
+          [
+            "incoming",
+            "64"
+          ],
+          [
+            "start",
+            "0"
+          ],
+          [
+            "incoming",
+            "5"
+          ],
+          [
+            "prepared",
+            "25"
+          ],
+          [
+            "written_body",
+            "25"
+          ],
+          [
+            "direct",
+            "65"
+          ],
+          [
+            "incoming",
+            "0"
+          ],
+          [
+            "incoming",
+            "64"
+          ],
+          [
+            "start",
+            "2"
+          ],
+          [
+            "metadata",
+            "0"
+          ],
+          [
+            "incoming",
+            "0"
+          ],
+          [
+            "prepared",
+            "25"
+          ]
+        ],
+        "seed": [
+          [
+            "start",
+            "0"
+          ],
+          [
+            "start",
+            "2"
+          ],
+          [
+            "metadata",
+            "0"
+          ],
+          [
+            "reply",
+            "0"
+          ],
+          [
+            "prepared",
+            "16430"
+          ],
+          [
+            "written_body",
+            "16430"
+          ],
+          [
+            "start",
+            "2"
+          ],
+          [
+            "metadata",
+            "0"
+          ],
+          [
+            "reply",
+            "1"
+          ],
+          [
+            "prepared",
+            "16430"
+          ],
+          [
+            "written_body",
+            "16430"
+          ],
+          [
+            "start",
+            "2"
+          ]
+        ]
+      },
+      "mode": "mse",
+      "prefix": [],
+      "requests_delegated": 37,
+      "seed": "msplit",
+      "sha256": "ce0db1c9594dc1815e865a5d10e93cd21895612f6bb5201633da0042bdd33caf"
+    },
+    {
+      "bitfield_B": 129,
+      "blocks_received": 37,
+      "buffered": [],
+      "client": "mshort",
+      "complete": true,
+      "direct": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        3
+      ],
+      "file": "short-mse.json",
+      "first_events": {
+        "client": [
+          [
+            "start",
+            "0"
+          ],
+          [
+            "prepared",
+            "25"
+          ],
+          [
+            "written_body",
+            "25"
+          ],
+          [
+            "direct",
+            "7"
+          ],
+          [
+            "direct",
+            "7"
+          ],
+          [
+            "direct",
+            "7"
+          ],
+          [
+            "direct",
+            "7"
+          ],
+          [
+            "direct",
+            "7"
+          ],
+          [
+            "direct",
+            "7"
+          ],
+          [
+            "direct",
+            "7"
+          ],
+          [
+            "direct",
+            "7"
+          ],
+          [
+            "direct",
+            "7"
+          ]
+        ],
+        "seed": [
+          [
+            "start",
+            "0"
+          ],
+          [
+            "start",
+            "2"
+          ],
+          [
+            "metadata",
+            "0"
+          ],
+          [
+            "reply",
+            "0"
+          ],
+          [
+            "prepared",
+            "16430"
+          ],
+          [
+            "written_body",
+            "16430"
+          ],
+          [
+            "start",
+            "2"
+          ],
+          [
+            "metadata",
+            "0"
+          ],
+          [
+            "reply",
+            "1"
+          ],
+          [
+            "prepared",
+            "16430"
+          ],
+          [
+            "written_body",
+            "16430"
+          ],
+          [
+            "start",
+            "2"
+          ]
+        ]
+      },
+      "mode": "mse",
+      "prefix": [],
+      "requests_delegated": 37,
+      "seed": "msplit",
+      "sha256": "5349fb7c080bdb9bf88b29c9e6ee69b218628a9eb315e6e8126625700fe451e3"
+    },
+    {
+      "bitfield_B": 129,
+      "blocks_received": 37,
+      "buffered": [],
+      "client": "mshort",
+      "complete": true,
+      "direct": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        3
+      ],
+      "file": "short-plain.json",
+      "first_events": {
+        "client": [
+          [
+            "incoming",
+            "64"
+          ],
+          [
+            "start",
+            "0"
+          ],
+          [
+            "incoming",
+            "5"
+          ],
+          [
+            "prepared",
+            "25"
+          ],
+          [
+            "direct",
+            "7"
+          ],
+          [
+            "direct",
+            "7"
+          ],
+          [
+            "direct",
+            "7"
+          ],
+          [
+            "direct",
+            "7"
+          ],
+          [
+            "direct",
+            "7"
+          ],
+          [
+            "direct",
+            "7"
+          ],
+          [
+            "direct",
+            "7"
+          ],
+          [
+            "direct",
+            "7"
+          ]
+        ],
+        "seed": [
+          [
+            "start",
+            "0"
+          ],
+          [
+            "start",
+            "2"
+          ],
+          [
+            "metadata",
+            "0"
+          ],
+          [
+            "reply",
+            "0"
+          ],
+          [
+            "prepared",
+            "16430"
+          ],
+          [
+            "written_body",
+            "16430"
+          ],
+          [
+            "start",
+            "2"
+          ],
+          [
+            "metadata",
+            "0"
+          ],
+          [
+            "reply",
+            "1"
+          ],
+          [
+            "prepared",
+            "16430"
+          ],
+          [
+            "written_body",
+            "16430"
+          ],
+          [
+            "start",
+            "2"
+          ]
+        ]
+      },
+      "mode": "plain",
+      "prefix": [],
+      "requests_delegated": 37,
+      "seed": "msplit",
+      "sha256": "9a7d69aeb9d2ffc626a4455fb1ca618ee3126c80b690cb90371a4699c6d4af7c"
+    },
+    {
+      "bitfield_B": 65,
+      "blocks_received": 37,
+      "buffered": [],
+      "client": "mfix",
+      "complete": true,
+      "direct": [
+        6
+      ],
+      "file": "native-513-mfix.json",
+      "first_events": {
+        "client": [
+          [
+            "incoming",
+            "64"
+          ],
+          [
+            "start",
+            "0"
+          ],
+          [
+            "incoming",
+            "64"
+          ],
+          [
+            "prefix",
+            "59"
+          ],
+          [
+            "direct",
+            "6"
+          ],
+          [
+            "incoming",
+            "0"
+          ],
+          [
+            "prepared",
+            "25"
+          ],
+          [
+            "written_body",
+            "25"
+          ],
+          [
+            "incoming",
+            "6"
+          ],
+          [
+            "start",
+            "2"
+          ],
+          [
+            "metadata",
+            "0"
+          ],
+          [
+            "incoming",
+            "0"
+          ]
+        ],
+        "seed": [
+          [
+            "start",
+            "0"
+          ],
+          [
+            "start",
+            "2"
+          ],
+          [
+            "metadata",
+            "0"
+          ],
+          [
+            "reply",
+            "0"
+          ],
+          [
+            "prepared",
+            "16430"
+          ],
+          [
+            "written_body",
+            "16430"
+          ],
+          [
+            "start",
+            "2"
+          ],
+          [
+            "metadata",
+            "0"
+          ],
+          [
+            "reply",
+            "1"
+          ],
+          [
+            "prepared",
+            "16430"
+          ],
+          [
+            "written_body",
+            "16430"
+          ],
+          [
+            "start",
+            "2"
+          ]
+        ]
+      },
+      "mode": "mse",
+      "prefix": [
+        59
+      ],
+      "requests_delegated": 37,
+      "seed": "mfix",
+      "sha256": "4cb3e1b73663ff142e495152b05aa0dd9e2bfc03a799d428b37371f58123ea14"
+    },
+    {
+      "bitfield_B": 65,
+      "blocks_received": 0,
+      "buffered": [],
+      "client": "mslot",
+      "complete": false,
+      "direct": [
+        65
+      ],
+      "file": "native-513-mslot.json",
+      "first_events": {
+        "client": [
+          [
+            "start",
+            "0"
+          ],
+          [
+            "direct",
+            "65"
+          ],
+          [
+            "incoming",
+            "0"
+          ],
+          [
+            "prepared",
+            "25"
+          ],
+          [
+            "written_body",
+            "25"
+          ],
+          [
+            "incoming",
+            "6"
+          ],
+          [
+            "closed",
+            "0"
+          ]
+        ],
+        "seed": [
+          [
+            "start",
+            "0"
+          ],
+          [
+            "start",
+            "2"
+          ],
+          [
+            "metadata",
+            "0"
+          ],
+          [
+            "reply",
+            "0"
+          ],
+          [
+            "prepared",
+            "16430"
+          ],
+          [
+            "written_body",
+            "16430"
+          ],
+          [
+            "closed",
+            "0"
+          ]
+        ]
+      },
+      "mode": "mse",
+      "prefix": [],
+      "requests_delegated": 1,
+      "seed": "mfix",
+      "sha256": "2be4668eb13756d78537d3df1c0fb69db65a8a6d3cfd8acb9a78b77db114ea05"
+    },
+    {
+      "bitfield_B": 1,
+      "blocks_received": 37,
+      "buffered": [],
+      "client": "mfix",
+      "complete": true,
+      "direct": [
+        1
+      ],
+      "file": "native-mfix.json",
+      "first_events": {
+        "client": [
+          [
+            "start",
+            "0"
+          ],
+          [
+            "direct",
+            "1"
+          ],
+          [
+            "incoming",
+            "0"
+          ],
+          [
+            "prepared",
+            "25"
+          ],
+          [
+            "written_body",
+            "25"
+          ],
+          [
+            "incoming",
+            "6"
+          ],
+          [
+            "start",
+            "2"
+          ],
+          [
+            "metadata",
+            "0"
+          ],
+          [
+            "incoming",
+            "0"
+          ],
+          [
+            "prepared",
+            "25"
+          ],
+          [
+            "written_body",
+            "25"
+          ],
+          [
+            "incoming",
+            "6"
+          ]
+        ],
+        "seed": [
+          [
+            "start",
+            "0"
+          ],
+          [
+            "start",
+            "2"
+          ],
+          [
+            "metadata",
+            "0"
+          ],
+          [
+            "reply",
+            "0"
+          ],
+          [
+            "prepared",
+            "16430"
+          ],
+          [
+            "written_body",
+            "16430"
+          ],
+          [
+            "start",
+            "2"
+          ],
+          [
+            "metadata",
+            "0"
+          ],
+          [
+            "reply",
+            "1"
+          ],
+          [
+            "prepared",
+            "16430"
+          ],
+          [
+            "written_body",
+            "16430"
+          ],
+          [
+            "start",
+            "2"
+          ]
+        ]
+      },
+      "mode": "mse",
+      "prefix": [],
+      "requests_delegated": 37,
+      "seed": "mfix",
+      "sha256": "30750db337d5a35d0dbbc7c676f79aab7339cf1377a054d6cbb8afb5cf011ac1"
+    },
+    {
+      "bitfield_B": 1,
+      "blocks_received": 37,
+      "buffered": [
+        1
+      ],
+      "client": "mslot",
+      "complete": true,
+      "direct": [],
+      "file": "native-mslot.json",
+      "first_events": {
+        "client": [
+          [
+            "incoming",
+            "13"
+          ],
+          [
+            "start",
+            "0"
+          ],
+          [
+            "incoming",
+            "6"
+          ],
+          [
+            "buffered",
+            "1"
+          ],
+          [
+            "prepared",
+            "25"
+          ],
+          [
+            "written_body",
+            "25"
+          ],
+          [
+            "incoming",
+            "6"
+          ],
+          [
+            "start",
+            "2"
+          ],
+          [
+            "metadata",
+            "0"
+          ],
+          [
+            "incoming",
+            "0"
+          ],
+          [
+            "prepared",
+            "25"
+          ],
+          [
+            "written_body",
+            "25"
+          ]
+        ],
+        "seed": [
+          [
+            "start",
+            "0"
+          ],
+          [
+            "start",
+            "2"
+          ],
+          [
+            "metadata",
+            "0"
+          ],
+          [
+            "reply",
+            "0"
+          ],
+          [
+            "prepared",
+            "16430"
+          ],
+          [
+            "written_body",
+            "16430"
+          ],
+          [
+            "start",
+            "2"
+          ],
+          [
+            "metadata",
+            "0"
+          ],
+          [
+            "reply",
+            "1"
+          ],
+          [
+            "prepared",
+            "16430"
+          ],
+          [
+            "written_body",
+            "16430"
+          ],
+          [
+            "start",
+            "2"
+          ]
+        ]
+      },
+      "mode": "mse",
+      "prefix": [],
+      "requests_delegated": 37,
+      "seed": "mfix",
+      "sha256": "1cf9aa5a69cf538958e044cd18fb60580e6b0d8c7213f90ff669986f960c3f6c"
+    },
+    {
+      "bitfield_B": 1,
+      "blocks_received": 37,
+      "client": "fix",
+      "complete": true,
+      "file": "p4-1.json",
+      "mode": "mse",
+      "requests_delegated": 37,
+      "seed": "ref",
+      "sha256": "7503fa63663f4677aa1a18f503555781553070dd85693013cc1ab69dccdccfcb"
+    },
+    {
+      "bitfield_B": 3,
+      "blocks_received": 37,
+      "client": "fix",
+      "complete": true,
+      "file": "p4-17.json",
+      "mode": "mse",
+      "requests_delegated": 37,
+      "seed": "ref",
+      "sha256": "54d4dcb10726ee5c16344aa46b3a1a5a0c864c1cefc2878212b351fc7eab9193"
+    },
+    {
+      "bitfield_B": 65,
+      "blocks_received": 37,
+      "client": "fix",
+      "complete": true,
+      "file": "p4-513.json",
+      "mode": "mse",
+      "requests_delegated": 37,
+      "seed": "ref",
+      "sha256": "0022a3c0cafe6972e315b35b4fd6c8b4c34f3c8cb8253c0ef7cb45f777b67933"
+    }
+  ],
+  "ideal_ns": [
+    {
+      "delay_ms": 10,
+      "kib_s": 0,
+      "native": 70000000,
+      "one": 370000000
+    },
+    {
+      "delay_ms": 10,
+      "kib_s": 128,
+      "native": 4511342774,
+      "one": 4871342774
+    },
+    {
+      "delay_ms": 80,
+      "kib_s": 0,
+      "native": 560000000,
+      "one": 2960000000
+    },
+    {
+      "delay_ms": 80,
+      "kib_s": 128,
+      "native": 4581342774,
+      "one": 7461342774
+    },
+    {
+      "delay_ms": 250,
+      "kib_s": 0,
+      "native": 1750000000,
+      "one": 9250000000
+    },
+    {
+      "delay_ms": 250,
+      "kib_s": 128,
+      "native": 4751342774,
+      "one": 13751342774
+    }
+  ],
+  "libraries": {
+    "2ce1b10cad768495648164e56b9feb8b165578ec4ab417c525c311b381522578": "import",
+    "2fa850b6feb1f69fbb813ee75a157ca225da4bc0662b63f4b3563dccc0d0e017": "split",
+    "5b5d75ea30c175b74c3d60e42dbe53d22757c92274c4c911e4123e146df5d5e2": "stream",
+    "656bd74ebb02f5432608f0105c08ef9016c49fa8492b0472b64e5a54afb708f6": "retry",
+    "65a8e2db5a61f42a78b6024e3c2e02fbda2a1206e348463b36239c642ae45321": "slot",
+    "8f1fdf1336efc2285c80ece598ce033e878685aae7b91481c2a231a0bfb131fb": "ref",
+    "94f0ab309cba5f96e064853839b735159bf1f81badb8afe21c242da036ec6ca8": "mslot",
+    "a6c1cc21e727210f9af3690a828ad2d952cf6915afc5a4869a5f365c35bbbca7": "mfix",
+    "a6ee6300402dc06dfe22dcf9ba0e0756087b5bbd20dea55fe90bc06b56813f3d": "msplit",
+    "b0ff61547dc6d99cd82a5da18590eed5984d1f4fcb082d285fbc77d416caea12": "mshort",
+    "ed3fbdce4b0898d8f6fe0c64cb7ab6de7c27f9f8ad8ede71ca613add12003a44": "fix"
+  },
+  "patch_sha256": "5d29a09cd128a4e327770e2761d9acd00dca7cbcf3d52fe88386a3281922f53f",
+  "regression": {
+    "r/memory.jsonl": {
+      "rows": [
+        {
+          "file_count": 2049,
+          "guest_allocated_bytes_after_each_erase": [
+            13291304,
+            13295448,
+            13297872
+          ],
+          "metadata_bytes": 112281
+        }
+      ],
+      "sha256": "a11cf0c396853909181e38e602b22cafbc93d761699f157b68596a0e9ec6b889"
+    },
+    "r/padding.log": {
+      "rows": [
+        {
+          "case": "PaddingWire",
+          "initial_pieces": 1,
+          "legacy_uploaded_bytes": 221105,
+          "logical_bytes": 221105,
+          "request_ranges": [
+            [
+              0,
+              0,
+              16384
+            ],
+            [
+              0,
+              32768,
+              16384
+            ],
+            [
+              0,
+              49152,
+              16384
+            ],
+            [
+              2,
+              0,
+              16384
+            ],
+            [
+              3,
+              0,
+              16384
+            ]
+          ],
+          "wire_padding_bytes": 9616,
+          "wire_payload_bytes": 81920
+        },
+        {
+          "case": "OrdinaryWire",
+          "initial_pieces": 0,
+          "logical_bytes": 98813,
+          "request_ranges": [
+            [
+              0,
+              0,
+              16384
+            ],
+            [
+              0,
+              16384,
+              16384
+            ],
+            [
+              0,
+              32768,
+              16384
+            ],
+            [
+              0,
+              49152,
+              16384
+            ],
+            [
+              1,
+              0,
+              16384
+            ],
+            [
+              1,
+              16384,
+              16384
+            ],
+            [
+              1,
+              32768,
+              509
+            ]
+          ],
+          "wire_padding_bytes": 0,
+          "wire_payload_bytes": 98813
+        },
+        {
+          "case": "PaddingResume",
+          "logical_bytes": 221105,
+          "request_ranges": [
+            [
+              0,
+              0,
+              16384
+            ],
+            [
+              0,
+              32768,
+              16384
+            ],
+            [
+              0,
+              49152,
+              16384
+            ],
+            [
+              2,
+              0,
+              16384
+            ],
+            [
+              3,
+              0,
+              16384
+            ]
+          ],
+          "request_ranges_before_restart": [
+            [
+              2,
+              0,
+              16384
+            ]
+          ],
+          "wire_padding_bytes": 9616,
+          "wire_payload_bytes": 81920
+        },
+        {
+          "case": "InvalidPaddingHash",
+          "completed": false,
+          "diagnostic": "Padding-only piece does not match the SHA-1 of zero bytes."
+        }
+      ],
+      "sha256": "72bbde7e14770c323f642e4a800b3c519ae4cdbfcf88ade92a65532df5b3e4bf"
+    },
+    "r/wire.jsonl": {
+      "rows": [
+        {
+          "case": "compact",
+          "keepalive_injected": false,
+          "metadata_request": true,
+          "result": "name-resolved-paused"
+        },
+        {
+          "case": "short63",
+          "keepalive_injected": false,
+          "metadata_request": true,
+          "result": "name-resolved-paused"
+        },
+        {
+          "case": "full64",
+          "keepalive_injected": false,
+          "metadata_request": true,
+          "result": "name-resolved-paused"
+        },
+        {
+          "case": "split",
+          "keepalive_injected": false,
+          "metadata_request": true,
+          "result": "name-resolved-paused"
+        },
+        {
+          "case": "reverse",
+          "keepalive_injected": false,
+          "metadata_request": true,
+          "result": "name-resolved-paused"
+        },
+        {
+          "case": "silent",
+          "keepalive_injected": false,
+          "metadata_request": true,
+          "result": "pending"
+        },
+        {
+          "case": "torrent",
+          "keepalive_injected": false,
+          "metadata_request": false,
+          "result": "payload-ok"
+        }
+      ],
+      "sha256": "bfff8fb63dd539cc29f6f8baa0ef0a17490c53af4968f6c6fb8865a60282f13f"
+    },
+    "s/wire.jsonl": {
+      "rows": [
+        {
+          "case": "compact",
+          "keepalive_injected": false,
+          "metadata_request": true,
+          "result": "name-resolved-paused"
+        },
+        {
+          "case": "short63",
+          "keepalive_injected": false,
+          "metadata_request": true,
+          "result": "name-resolved-paused"
+        },
+        {
+          "case": "full64",
+          "keepalive_injected": false,
+          "metadata_request": true,
+          "result": "name-resolved-paused"
+        },
+        {
+          "case": "split",
+          "keepalive_injected": false,
+          "metadata_request": true,
+          "result": "name-resolved-paused"
+        },
+        {
+          "case": "reverse",
+          "keepalive_injected": false,
+          "metadata_request": true,
+          "result": "name-resolved-paused"
+        },
+        {
+          "case": "silent",
+          "keepalive_injected": false,
+          "metadata_request": true,
+          "result": "pending"
+        },
+        {
+          "case": "torrent",
+          "keepalive_injected": false,
+          "metadata_request": false,
+          "result": "payload-ok"
+        }
+      ],
+      "sha256": "bfff8fb63dd539cc29f6f8baa0ef0a17490c53af4968f6c6fb8865a60282f13f"
+    }
+  },
+  "v": [
+    {
+      "bitfield_B": 1,
+      "blocks_received": 37,
+      "client": "fix",
+      "complete": true,
+      "file": "1-ref-fix-mse.json",
+      "mode": "mse",
+      "requests_delegated": 37,
+      "seed": "ref",
+      "sha256": "fca917215eeec3acb65bb57ee529e94eca3bd73ccc0c3fa51d73ed77ee078721"
+    },
+    {
+      "bitfield_B": 1,
+      "blocks_received": 37,
+      "client": "fix",
+      "complete": true,
+      "file": "2-fix-fix-mse.json",
+      "mode": "mse",
+      "requests_delegated": 37,
+      "seed": "fix",
+      "sha256": "a07914084682c386b2d785c03b3351b8189d6b2a9e247fa2ab3ea71cb3ee40fb"
+    },
+    {
+      "bitfield_B": 1,
+      "blocks_received": 37,
+      "client": "fix",
+      "complete": true,
+      "file": "3-retry-fix-mse.json",
+      "mode": "mse",
+      "requests_delegated": 37,
+      "seed": "retry",
+      "sha256": "63b56211f09bab1fc570325207fb96162b513d9e9d0516ec55618dd666529742"
+    },
+    {
+      "bitfield_B": 1,
+      "blocks_received": 37,
+      "client": "fix",
+      "complete": true,
+      "file": "4-ref-fix-plain.json",
+      "mode": "plain",
+      "requests_delegated": 37,
+      "seed": "ref",
+      "sha256": "85bff64cf40cc0561f068e91b3820cb1df7543a4c8c422ab186309d0579aa7ea"
+    },
+    {
+      "bitfield_B": 1,
+      "blocks_received": 37,
+      "client": "fix",
+      "complete": true,
+      "file": "5-ref-fix-mse.json",
+      "mode": "mse",
+      "requests_delegated": 37,
+      "seed": "ref",
+      "sha256": "31b0b40fa6a6131369acff9c43577867cda62532e291d74ad53e2846e4578466"
+    },
+    {
+      "bitfield_B": 1,
+      "blocks_received": 37,
+      "client": "fix",
+      "complete": true,
+      "file": "6-fix-fix-mse.json",
+      "mode": "mse",
+      "requests_delegated": 37,
+      "seed": "fix",
+      "sha256": "254a9fdf7fd20c42039b0f1cb8b8e1f2c600f3283b9f20a6fc8f85af5ed5a6aa"
+    },
+    {
+      "bitfield_B": 1,
+      "blocks_received": 37,
+      "client": "fix",
+      "complete": true,
+      "file": "7-retry-fix-mse.json",
+      "mode": "mse",
+      "requests_delegated": 37,
+      "seed": "retry",
+      "sha256": "5f8ae76771b0ce2d5ef3c3a113ca03dd79da61abafe5513b25296478906c2a89"
+    },
+    {
+      "bitfield_B": 1,
+      "blocks_received": 37,
+      "client": "fix",
+      "complete": true,
+      "file": "8-ref-fix-plain.json",
+      "mode": "plain",
+      "requests_delegated": 37,
+      "seed": "ref",
+      "sha256": "f121046de1ff81b8d5b43366b154115c5be9bb3117f389b491111b588f0544ab"
+    },
+    {
+      "bitfield_B": 1,
+      "blocks_received": 37,
+      "client": "fix",
+      "complete": true,
+      "file": "9-ref-fix-mse.json",
+      "mode": "mse",
+      "requests_delegated": 37,
+      "seed": "ref",
+      "sha256": "347ff01fae25695c0e2c6111d67771b51e4f02ccfdfc31939ae30f854e981fae"
+    },
+    {
+      "bitfield_B": 1,
+      "blocks_received": 37,
+      "client": "fix",
+      "complete": true,
+      "file": "10-fix-fix-mse.json",
+      "mode": "mse",
+      "requests_delegated": 37,
+      "seed": "fix",
+      "sha256": "bcea4e716835813324a32af4ed527ba469f703041fde6e946821ebbd44e8337e"
+    },
+    {
+      "bitfield_B": 1,
+      "blocks_received": 37,
+      "client": "fix",
+      "complete": true,
+      "file": "11-retry-fix-mse.json",
+      "mode": "mse",
+      "requests_delegated": 37,
+      "seed": "retry",
+      "sha256": "1c7735d7a9c33c548bb1fd7f296f45bcabbd5575ad224eb8f22b5d22f86d6ef6"
+    },
+    {
+      "bitfield_B": 1,
+      "blocks_received": 37,
+      "client": "fix",
+      "complete": true,
+      "file": "12-ref-fix-plain.json",
+      "mode": "plain",
+      "requests_delegated": 37,
+      "seed": "ref",
+      "sha256": "6d0314a742be886f0363b1d189855a6a7823c2e4acfd777f164e38aecd9260a5"
+    },
+    {
+      "bitfield_B": 1,
+      "blocks_received": 37,
+      "client": "fix",
+      "complete": true,
+      "file": "13-ref-fix-mse.json",
+      "mode": "mse",
+      "requests_delegated": 37,
+      "seed": "ref",
+      "sha256": "222b9151316b0ca053d39b1e94bf46d28e02f9c2aa5fb6f4fcab7cc496c73657"
+    },
+    {
+      "bitfield_B": 1,
+      "blocks_received": 37,
+      "client": "fix",
+      "complete": true,
+      "file": "14-fix-fix-mse.json",
+      "mode": "mse",
+      "requests_delegated": 37,
+      "seed": "fix",
+      "sha256": "50746302d4a69d8b7957c2246054ca5c09cddc2e7d058f349bc332839655b4a3"
+    },
+    {
+      "bitfield_B": 1,
+      "blocks_received": 37,
+      "client": "fix",
+      "complete": true,
+      "file": "15-retry-fix-mse.json",
+      "mode": "mse",
+      "requests_delegated": 37,
+      "seed": "retry",
+      "sha256": "c80227f4887cf7ac50ed495197aaa1caa5be8bcfdfc85aa3c3c62469f83fe65e"
+    },
+    {
+      "bitfield_B": 1,
+      "blocks_received": 37,
+      "client": "fix",
+      "complete": true,
+      "file": "16-ref-fix-plain.json",
+      "mode": "plain",
+      "requests_delegated": 37,
+      "seed": "ref",
+      "sha256": "53b8126a4ba2f29022d5e70675d67407542c6e2474769b0cdee7bf85cf870f27"
+    }
+  ]
+}

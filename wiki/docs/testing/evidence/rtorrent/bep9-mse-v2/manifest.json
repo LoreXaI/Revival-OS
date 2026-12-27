@@ -1,0 +1,62 @@
+{
+  "attachments": {
+    "results.json": "61cad1bfddffce671d392530460d4ecb50c7ef8b2efd94bf083fea1a1b3cf400"
+  },
+  "conditions": "qemu-arm -cpu arm926, due processi rTorrent e loopback senza DHT o PEX. Il limite di 8 s decorre dopo add_peer. 590000 byte di metadati in 37 blocchi. Nessun NAS.",
+  "groups": {
+    "c": "12 confronti di sviluppo. split attende 120 ms prima del corpo del bitfield.",
+    "checks": "17 prove di percorso e geometria, anche strumentate. Non sommare alle conferme.",
+    "regression": "Controlli ARM e scritture brevi. Il caso silent resta pendente, il padding errato non deve completare.",
+    "v": "16 conferme senza diagnostica interna o pausa imposta. Quattro processi nuovi per profilo."
+  },
+  "limits": [
+    "t1.json preliminare con marcatori estesi separato. Gli esiti non stimano probabilità in rete.",
+    "Nessuna nuova p1, nessun accesso al NAS e nessuna integrazione nella candidata. Build parziali riusano archivi locali.",
+    "Il prefisso peer non identifica con certezza una build. Rifiuti e sorgenti Internet non qualificati in MSE."
+  ],
+  "reproduce": [
+    "tools/rt-bep9/README.md sezione RT-BEP9-04, riproduzione e inversione del delta con mse-package.py.",
+    "python3 -B mse_report.py BASE03 LAB KIRKWOOD_SIM sul deposito privato originale. Verificare i digest dei JSON sotto c, v e nella radice per checks. Conservare anche i casi incompleti con uscita 2."
+  ],
+  "sources": {
+    "base": "rt-bep9-03",
+    "branch": "experimental/rtorrent-bep9",
+    "candidate": "8bdba7591515ca70f85b681cca91c3c22b744a04",
+    "code": "ff8f146224c48f0a78f97bc3243fbda0695d012b",
+    "inputs": {
+      "elf/exports.candidate": "e244c166ea4d6205cf2564bfcb3bcf5ca8cc7ad75da189e5e8c05c36ad304552",
+      "elf/needed.candidate": "b71eb1a52aea0a044eb78b4cf3fd8e4b0db51206cf58b49f9744b84ab751c8f3",
+      "fix/libtorrent.so.21": "ed3fbdce4b0898d8f6fe0c64cb7ab6de7c27f9f8ad8ede71ca613add12003a44",
+      "mse-191.patch": "5d29a09cd128a4e327770e2761d9acd00dca7cbcf3d52fe88386a3281922f53f",
+      "rebuild/libtorrent.so.21": "ed3fbdce4b0898d8f6fe0c64cb7ab6de7c27f9f8ad8ede71ca613add12003a44",
+      "s/log-arm": "ff09c348c094027b61e39e870796a9473e133a65293d9e014c9b93fe383c872c",
+      "t1.json": "93b45bfbc7995f4c916b026c9bf47f91154d2d9aae5c4ff4324515c7c12d148d",
+      "undo/libtorrent.so.21": "2ce1b10cad768495648164e56b9feb8b165578ec4ab417c525c311b381522578"
+    },
+    "raw": "rt-bep9-04",
+    "rtorrent": "63036e153ea6d27b23ee30facbdd0e8128353ea2cbbb5e8762c1a3eab0f0b998",
+    "simulator": "83771aa2cf2caae6d3882467ec2d6bbd01a4a7a4",
+    "upstream": "d41412aa662172df247ace5f98f42f7452a45c3a"
+  },
+  "topic": "rtorrent",
+  "units": {
+    "bitfield_B": "byte",
+    "buffered": "corpo interamente nel buffer in byte",
+    "direct": "byte letti direttamente per chiamata",
+    "first_events": "primi 12 eventi di ciascun processo in ordine locale. prepared, written_body e incoming in byte. reply contiene indice di blocco. metadata indica risposta già pendente. start indica ID estensione. Nessun orologio condiviso.",
+    "ideal_ns": "modello ideale in ns, ritardo in ms, limite KiB/s con zero libero. Nessuna calibrazione.",
+    "prefix": "byte del prefisso nel buffer",
+    "requests_delegated": "deleghe del richiedente, non ricevute del peer"
+  },
+  "variants": {
+    "fix": "slot + stream",
+    "import": "1.91 aggiornata in chiaro",
+    "m": "prefisso per marcatori locali. mshort equivale a mfix con letture dirette da massimo 7 byte.",
+    "ref": "P4",
+    "retry": "P4 con adattamento upstream sul seed",
+    "slot": "import + limite per -lt0D80- in MSE",
+    "split": "P4 con ritardo sul seed",
+    "stream": "import + trattamento del bitfield frammentato"
+  },
+  "version": "bep9-mse-v2"
+}
