@@ -47,6 +47,12 @@ Per una funzione con più esiti riusare gli identificativi già presenti nel pia
 
 Fermare la ricerca quando il dato mancante si può ottenere solo provando. Se tutti gli esiti portano alla stessa scelta, evitare la prova facoltativa. Restano obbligatori i controlli di integrità, protezione, rilascio e recupero pertinenti.
 
+### Quando basta verificare lo stato?
+
+Prima di modificare il sistema, verificare se lo stato desiderato è già raggiunto, quando la verifica è sicura e utile. Se una lettura affidabile garantisce lo stesso risultato fino al momento dell’uso, evitare scritture, acquisizioni di lock e transizioni superflue. Non aggiungere una lettura che provoca effetti collaterali o duplica un controllo già svolto atomicamente dal sistema.
+
+Verificare anche la funzione del comando. Un selettore già impostato può richiedere soltanto una rilettura. Se un altro processo può cambiarlo prima dell’uso, conservare la sincronizzazione necessaria. Un valore uguale non attesta da solo proprietà esclusiva, persistenza o completamento. Per esempio, rileggere il dato dalla cache non sostituisce un `fsync` richiesto. Se una scrittura precedente ha avuto esito incerto, verificare lo stato effettivo e mantenere il recupero finché il rilascio è confermato.
+
 ### Scegliere la prova che distingue le alternative
 
 Una riproduzione dimostra che un meccanismo può causare il sintomo. Per attribuirgli l’episodio osservato occorre localizzare la prima fase che si è interrotta. Nei [due casi magnet di rTorrent](https://github.com/LoreXaI/Revival-OS/blob/4a1a5f817c3cb475c91e356016b69c5ff37f8144/wiki/docs/testing/rtorrent.md), il lettore poteva attendere dati già ricevuti. Sul NAS la cartella inaccessibile impediva di aprire il file dei metadati ancora prima dello scambio. Tenere separati i casi di regressione.
