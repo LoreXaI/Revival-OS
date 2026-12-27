@@ -26,9 +26,29 @@ Confronto fra [modalità del controller](../buildroot/full-system/storage-layout
 | Manutenzione | Turni SMART e verifica degli array con ridondanza, carico, esiti, rinvii e accesso alla pianificazione | Avvisi leggibili su 320 px anche con la scadenza. Il carico resta richiesto nella sola vista dedicata. |
 | Eventi | Ricerca, gravità, presa visione per ID e svuotamento per revisione | I filtri sono locali. Nessuna azione sullo storico durante le prove visive. |
 
+## Quale RAID1 a due dischi scegliere?
+
+Per il primo spazio destinato a Esplora file e alle condivisioni serve **Crea il volume dati principale**. Il solo livello RAID1 descrive la ridondanza. Non stabilisce chi potrà montare il filesystem o pubblicare una cartella.
+
+| Modalità | Preparazione sulla coppia selezionata | Esito dopo la verifica di ext4 |
+| --- | --- | --- |
+| `create-primary-raid1` | Partizione 3, metadati MD 1.0, due identità verificate. La radice di ext4 riceve proprietario e gruppo previsti per i dati e permessi 0755 | Controllo dei ruoli, arresto dell'array e registrazione del principale. Montare con `mount-managed` prima di configurare gli accessi. |
+| `create-raid1-2` | Partizione 1, metadati MD 1.2, membri verificati rispetto al registro. Nome facoltativo e profilo di formattazione | Registrazione di un volume aggiuntivo, poi arresto dell'array. Montare con `mount-volume`. Non sostituisce Dati. |
+| `raid1-pair` | Partizione 3, metadati MD 1.0. Preparazione di una coppia senza configurare il volume dati | Arresto dell'array. Nessuna registrazione come principale o aggiuntivo e nessun montaggio automatico. |
+
+Tutti e tre scrivono sui supporti selezionati. A parità di settore logico, il membro più piccolo limita la capacità della coppia. La sincronizzazione iniziale precede la formattazione. Verificare l'esito finale prima di montare. Un lavoro parziale può avere già scritto sui dischi. La tabella deriva da `capability`, `choice_json`, `ext4_prepare`, `register_array` e `register_primary` in [storage-layout.c](../buildroot/full-system/storage-layout/storage-layout.c). La prova Firefox non crea fisicamente questi array.
+
+### Come interpretare un'operazione assente
+
+Per il volume principale servono anche il registro senza volumi aggiuntivi, gli strumenti di avvio e montaggio e l'assenza di interventi pendenti. Per i volumi registrati, `identity_unavailable` indica che il controller non conferma lo stato di montaggio. `managed_not_mounted` spiega perché non si può smontare un volume già smontato. Un recupero pendente o la presa in carico all'avvio possono bloccare le modifiche.
+
+La lettura dell'inventario non carica moduli. `raid_personality_unavailable` segnala che il livello MD richiesto non è disponibile al controllo. Non prova l'assenza del modulo dal firmware. `thermal_readiness_required` può riguardare anche altre configurazioni e interventi sui volumi. La compatibilità geometrica richiede settori logici uguali tra i membri scelti.
+
+Una scelta assente non equivale a una scelta negata con un motivo. `choice_json` omette i nuovi array aggiuntivi non ammessi. `volume_status` omette la ricreazione di un volume aggiuntivo quando riceve `managed_tools_unavailable`. Mostrare solo i motivi ricevuti per l'operazione pertinente. La disponibilità iniziale non sostituisce la verifica delle firme, delle identità e della revisione nel piano e alla conferma.
+
 ## Risorse e prove
 
-La grafica legge la telemetria e l'inventario già acquisiti. Nessun nuovo timer, endpoint, controllo SMART o accesso ai dischi. Scaduto l'inventario, la panoramica torna alla telemetria e può perdere le informazioni di gestione. Gestione RAID verifica il proprio inventario prima delle azioni. Nessuna misura di CPU o sonno dei dischi sul silicio.
+La grafica legge la telemetria e l'inventario già acquisiti. Nessun nuovo timer, endpoint, controllo SMART o accesso ai dischi. Scaduto l'inventario, la panoramica torna alla telemetria e può perdere le informazioni di gestione. Gestione RAID verifica il proprio inventario prima delle azioni. Esplora file può riusare l’elenco datato dei dispositivi esterni al controller SATA. Il dato non attesta il trasporto, il montaggio o il diritto di accesso. Nessuna misura di CPU o sonno dei dischi sul silicio.
 
 Riprodurre dalla radice con Firefox e geckodriver disponibili.
 
@@ -37,6 +57,8 @@ python3 -B ui/phase4/test-storage-bays.py --screenshots "$(mktemp -d)"
 python3 -B ui/phase4/test-share-permissions.py
 ```
 
-La seconda prova esercita su fixture separata permessi, ereditarietà, revoca, directory annidate, conflitti, gruppi e aree private. Non dimostra la condivisione del disco 3. La regressione sulle baie comprende 320, 390, 768 e 1280 px, zoom 200%, tastiera, cambio identità, due RAID sullo stesso disco, volume senza azioni, accesso e spazio libero, storico SMART e prima configurazione. Il confronto visivo privilegia il frontale selezionato e il dato di salute in alto. La barra di capacità è secondaria. SMART richiede ancora spazio per leggere i valori tecnici e la gestione conserva i passaggi di sicurezza del controller.
+La seconda prova esercita su fixture separata permessi, ereditarietà, revoca, directory annidate, conflitti, gruppi e aree private. Non dimostra la condivisione del disco 3. La regressione sulle baie comprende 320, 390, 768 e 1280 px, zoom 200%, tastiera, cambio identità, due RAID sullo stesso disco, volume senza azioni, accesso e spazio libero, storico SMART e prima configurazione. La prova verifica anche gli avvisi lunghi e la ricerca degli eventi a 320 e 1280 px.
+
+Il confronto visivo tra le due prove del frontale favorisce la seconda, con lo stato SMART vicino alla baia selezionata, l’alimentazione nei dati e lo spazio libero sotto il disegno. La vista SMART tiene affiancati due dischi ma richiede scorrimento per i dettagli tecnici. Gestione RAID distingue le schede interne, mentre l'intestazione degli altri dispositivi merita una riga dedicata. In Manutenzione l'avviso sulla finestra saltata si distingue dallo stato in corso. In Eventi la gravità è leggibile in una colonna dedicata, con il messaggio sotto sui telefoni.
 
 Per il ritorno ripristinare insieme gli asset della stessa revisione. Nessuna migrazione di dati. Prima dell'integrazione occorre verificare il pacchetto completo in ARM926 e i percorsi effettivamente abilitati sul profilo di destinazione.
