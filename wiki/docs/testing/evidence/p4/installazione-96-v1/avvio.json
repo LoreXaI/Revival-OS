@@ -1,0 +1,40 @@
+{
+  "fit_allowed": false,
+  "gpt_and_p2_preserved": true,
+  "hardware": "TS-419P+",
+  "limits": [
+    "No traffic benchmark, no connection or data transfer test in the postflight",
+    "No physical rollback attempt on 96, no induced storage fault, no inference on eSATA or LEDs"
+  ],
+  "nor_readbacks": 2,
+  "origin": "physical",
+  "p1_sha256": "5bec08e69cad18944475978bb5659edbe7901f2f9f8ba8b64266087f457bed9d",
+  "pair_sha256": "ec53dde349cdddf75a1e0826d65916186d1b6cc6eeeba1ae9cee4a63dda08f87",
+  "postflight": {
+    "GE0_Mbps": 1000,
+    "GE1": "down, no IPv4",
+    "errors_count": 0,
+    "forced_shutdown": 0,
+    "guard_fresh": true,
+    "p2": "bound to same USB",
+    "pc_monotonic_duration_ns": 10182412203,
+    "processes": [
+      "smbd",
+      "nfsd",
+      "rtorrent",
+      "dropbear",
+      "crond",
+      "lighttpd"
+    ],
+    "raid": "RAID1, 2/2, idle, rw",
+    "root": "p1 ro",
+    "status": "pass",
+    "thermal_ready": true
+  },
+  "protected_unchanged_in_qts_session": true,
+  "rescue_notes_sha256": "ae6beb31593c8e28ee77e7e9f441b43fd9e8e940843311ce8b42c92577f722be",
+  "schema": "p4-hardware-96-v1",
+  "tftp_released": true,
+  "version": "1.91-rc1 experimental 96",
+  "writer": "rc 0, legacy two-line receipt reconciled by digest, no retry"
+}

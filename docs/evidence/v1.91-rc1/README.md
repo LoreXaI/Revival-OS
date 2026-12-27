@@ -1,5 +1,9 @@
 # Revival OS 1.91-rc1 · Evidenze della preview
 
+## Candidata 96 · 27 dicembre 2026
+
+La candidata sperimentale avviata sul TS-419P+ usa H3 con riarmo NAPI condizionale, DTB SATA-01B, ext4 modulare e P4 riconciliata. [Riscontro di avvio e limiti](../../../wiki/docs/testing/p4.md) · [Changelog](../../../wiki/docs/changelog.md) · [Ricostruzione e ripiego](../../../kernel/candidate-191/README.md). La stessa etichetta 1.91-rc1 compare sulle anteprime storiche. Verificare sempre le impronte.
+
 ## TS-419P+ · Aggiornamento fisico del 18 dicembre 2026
 
 Il NAS di riferimento è passato dalla 1.90 alla 1.91-rc1 tramite aggiornamento firmato, riavvio ordinato e scrittura da RootFS1. Il sistema è rimasto sulla candidata. I sorgenti pubblicati corrispondono al commit `c3604a7`. La root del dispositivo e i bundle firmati sono privati.

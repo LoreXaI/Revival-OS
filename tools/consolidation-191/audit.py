@@ -44,9 +44,10 @@ def make(snapshot, base):
     return output
 
 
-def audit(folder):
+def audit(folder, published=False):
     receipt = json.loads((folder/'branches.json').read_bytes())
-    for side in ('local', 'remote'):
+    scope = ('remote',) if published else ('local', 'remote')
+    for side in scope:
         source = receipt[side]
         if source != make({name: row['commit'] for name, row in source.items()}, receipt['base']):
             raise ValueError(side)
@@ -59,14 +60,19 @@ def audit(folder):
     for branch, review in receipt['comparisons'].items():
         if receipt['local'][branch]['commit'] != review['commit']:
             raise ValueError('review commit')
+        if published and branch not in receipt['remote']:
+            continue
         for path, pair in review['blob_ids'].items():
             for side, sha in [('branch', review['commit']), ('candidate', receipt['base'])]:
                 if pair[side] and git('rev-parse', sha+':'+path).decode().strip() != pair[side]:
                     raise ValueError(path)
-    print(len(names), 'experimental histories reviewed')
+    count = len(receipt['remote']) if published else len(names)
+    print(count, 'experimental histories verified,', len(names)-count, 'local-only histories omitted')
 
 
 if __name__ == '__main__':
     cli = argparse.ArgumentParser()
     cli.add_argument('folder', type=Path)
-    audit(cli.parse_args().folder)
+    cli.add_argument('--published', action='store_true', help='only recheck trees available on GitHub')
+    args = cli.parse_args()
+    audit(args.folder, args.published)

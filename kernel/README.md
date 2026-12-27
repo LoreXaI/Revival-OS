@@ -1,6 +1,6 @@
 # Kernel Revival · Linux 6.12
 
-Il ramo `kernel/revival-6.12` contiene la base riproducibile del kernel Kirkwood condivisa con la candidata firmware. Il ramo `candidate/1.91` integra la root, le applicazioni e la distribuzione. Gli esperimenti di Ethernet, TCP, NAPI e memoria trovano posto in `experimental/kernel-network`. Il ramo `maintenance/1.90` continua a seguire la linea stabile.
+La base riproducibile del kernel Kirkwood è conservata a `8e196b6` e nel tag `v1.91-rc1-r4`. La [composizione 96](candidate-191/README.md) della candidata usa H3, il riarmo condizionale e il DTB SATA-01B. Il [laboratorio](https://github.com/LoreXaI/Revival-OS/tree/experimental/kirkwood-sim) conserva gli esperimenti e il tag `archive/191-96/experimental/kernel-network` ne fissa gli strumenti storici. La linea stabile resta separata.
 
 ## Sorgente, serie e configurazioni
 

@@ -1,8 +1,17 @@
 # Changelog di Revival OS
 
-## 1.91 in preparazione · 26 dicembre 2026
+## 1.91 in preparazione · 27 dicembre 2026
 
 Prima raccolta delle modifiche rispetto alla [stabile 1.90](testing/v1.90.md). Il ramo `candidate/1.91` riporta ancora `1.91-rc1`. I tag di anteprima fotografano revisioni precedenti. Per la versione attuale fanno fede i [sorgenti e le verifiche di P4](testing/p4.md). La pubblicazione di un nuovo aggiornamento installabile resta da qualificare.
+
+### Candidata 96 sul TS-419P+
+
+- **Ethernet.** Il supervisore recupera la portante con DHCP o indirizzo statico. Al cambio di indirizzo, Samba e NFS possono tornare in ascolto sul nuovo IP dopo la verifica delle autorizzazioni e del volume. La prova in ARM926 riguarda nuove connessioni. La riconnessione fisica dopo aver sfilato il cavo resta da verificare.
+- **Driver.** H3 riabilita le interruzioni solo quando Linux accetta il completamento NAPI. La correzione rispetta il contratto del kernel. Nessun guadagno di velocità attribuito al cambiamento.
+- **Dischi.** Il DTB SATA-01B configura i pin del controller integrato. La supervisione recupera un risveglio attraverso una risposta ATA incerta entro 75 secondi, a identità invariata. Il nuovo modulo ext4 segnala l’arresto forzato anche con zero errori storici. La protezione sospende P2P, indicizzazione e manutenzione.
+- **Aggiornamento.** Installata la p1 firmata dal soccorso in RAM sulla stessa USB. GPT e p2 invariate. [Avvio verificato, distinta, prove e limiti](testing/p4.md#quale-versione-e-avviata-sul-nas).
+
+Il limite SMB da 1 MiB resta in qualifica separata. Il riciclo TX e R1 RX restano nel laboratorio. La candidata non contiene sonde o selettori ETH-06.
 
 ### Novità
 
@@ -32,4 +41,4 @@ Prima raccolta delle modifiche rispetto alla [stabile 1.90](testing/v1.90.md). I
 
 ### Limiti aperti
 
-La [misura di riposo](testing/p4.md#misura-di-riposo) riguarda un’unica finestra di cinque minuti per configurazione. Il rallentamento di una copia SMB lunga e l’interruzione video durante il completamento di aMule restano segnalazioni da riprodurre in ETH-06 su Linux. Non è ancora disponibile una stima del beneficio sotto quei carichi.
+La [misura di riposo](testing/p4.md#misura-di-riposo) riguarda un’unica finestra di cinque minuti per configurazione. Restano aperte la coerenza SD1, la copia Linux da 4.097 MiB, la segnalazione Windows da 4 GB e la continuità video durante il completamento di aMule. Anche eSATA, identificazione delle baie e LED richiedono riscontri dedicati. Non è ancora disponibile una stima del beneficio sotto quei carichi.

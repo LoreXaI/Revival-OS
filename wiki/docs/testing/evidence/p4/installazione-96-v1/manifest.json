@@ -1,0 +1,23 @@
+{
+  "attachments": {
+    "avvio.json": "91f6eee434b35bf294e24824a62dcaf41993127ba9cfd2325ecdc52481e2c2fc",
+    "rami.csv": "58bdfe316cd750382e6ccfecb220d9d90a19f4194e674a5f449c78f9257aa986",
+    "ricevute.json": "809256dc5b6ce9e4e99918f7d2b527ee36256aac440d1d6aa3f292dbd22f6ea4"
+  },
+  "reproduce": [
+    "sha256sum -c SHA256SUMS.txt",
+    "python3 -B tools/consolidation-191/verify-archive.py",
+    "python3 -B tools/consolidation-191/audit.py --published wiki/docs/testing/evidence/p4/consolidamento-96-v1",
+    "Nel deposito privato, sha256sum -c SHA256SUMS-deploy96. Le osservazioni finali derivano dai controlli superati di final_profile."
+  ],
+  "sources": {
+    "branch_review": "08fee4e1c2d72346d38a8fd4af698fc4fd80897a4bc6f31aea0f29e7500afb04",
+    "code": "ad9648d5a296c1d21f1d82765af81c62d59fb2ec",
+    "composition": "8b258dc30b199a1b8e3c2d6c3a7fffd6da6f382c",
+    "inventory_sha256": "8d5ec854de340e7790802ab86d0bc8ff77ed6ddf9b38ee2bf5138bf11d682251",
+    "lab": "83771aa2cf2caae6d3882467ec2d6bbd01a4a7a4",
+    "private_archive": "out/lab-results/eth-06/b/deploy-96"
+  },
+  "topic": "p4",
+  "version": "installazione-96-v1"
+}

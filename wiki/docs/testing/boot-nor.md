@@ -69,7 +69,7 @@ Le build offline per la candidata 1.91 usano Linux 6.12.119, GCC 13.3.0, binutil
 | H3 senza sonde, DTB SATA-01B | 169.556 B | 5.396 B |
 | ETH-T0 v4, F2.5 v2 e SATA-01B | 164.924 B | 356 B |
 
-**Conservare ext4 modulare.** Il costo di integrazione nel profilo diagnostico è 164.568 B. Il margine modulare lascia più spazio alle revisioni LTS e ai driver. Una futura versione richiederà una build dedicata. [Manutenzione del kernel](../architecture/kernel-maintenance.md) · [Ramo Linux 6.12](https://github.com/LoreXaI/Revival-OS/tree/kernel/revival-6.12) · [Manifesto ETH-T0 e SATA-01B](https://github.com/LoreXaI/Revival-OS/blob/84a80a2cc3f3eb8c0060404f17c94322fe5bfd8d/wiki/docs/testing/evidence/eth06/f25-v2/build.json)
+**Conservare ext4 modulare.** Il costo di integrazione nel profilo diagnostico è 164.568 B. Il margine modulare lascia più spazio alle revisioni LTS e ai driver. Una futura versione richiederà una build dedicata. [Manutenzione del kernel](../architecture/kernel-maintenance.md) · [Archivio Linux 6.12](https://github.com/LoreXaI/Revival-OS/tree/8e196b60a6d73fac3d5d5e93a74d8785533a9250) · [Manifesto ETH-T0 e SATA-01B](https://github.com/LoreXaI/Revival-OS/blob/84a80a2cc3f3eb8c0060404f17c94322fe5bfd8d/wiki/docs/testing/evidence/eth06/f25-v2/build.json)
 
 ## Principi di revisione e fonti
 
