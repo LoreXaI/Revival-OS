@@ -1,0 +1,56 @@
+{
+  "attachments": {
+    "ack-counters.json": "d4e98ac136c900f74f0f31175e5f537906148fe3b7007990a5ea754e27a53dd9",
+    "ack.json": "f112368234a6e33bca8b569f9498e9f69855d29a132b34f0002a4443de91449b",
+    "audit.json": "7136edcb37615d38ba16252722a261ba866b0d0e36b638030b290c8b9e50b833",
+    "batches.json": "75705e0a8e19a5f5c16fda6e7a97001f2ec942f67ef7d14448d64ee7002065ec",
+    "block189.json": "376ded2651a3ab43397f43d04498450e65afacd5c3a987cb9e380ae41f1ab606",
+    "cache.json": "2f3e8aaf969a95b454501a27570aeb2a6a1769d62d3325f5d8c98a0225d841ea",
+    "cross.json": "abb873ba89909dc0614daf91c00768015a982aa0c49bb9bab9b171fecb2e45d5",
+    "envelope.json": "f8adc478b77957e8c1eebd03d5c9c255c80943c893699a4ff415cb1a19879a42",
+    "guest-history.json": "389655b8002737904d13d08adea0a18502e5717faa2c8b40337493a335c740ac",
+    "guest.json": "e1abaf159a329313994445859db0275727173c0bd7d38d0b967bd6918644be0c",
+    "history.json": "74492d3be852ed579c5a47c48c04f6ffeda430ca2bfacdf13003f376a9735a72",
+    "napi.json": "e204d3bc84c3f65cf7cc29d6297c3d8c1cadcae5a8ec6ca2ab49e6991122d1b9",
+    "native.json": "d6e4d460b947c520e966bd160ffa9d30bd81b6606d2a59826c5dc026c2692b1e",
+    "pc-after.json": "f227b71ceab470a756846f5df15333191f2f06d384d8db46fcaa60375bd8aa0f",
+    "pc.json": "bea5322c991d07e9f8bcb064d2ab7945df022cc9e53bf7100832e2d802a95106",
+    "rearm.json": "ede57391169d4ce9eb591da5e05fd9631722d2e26c83e7352f454d5fa52e0f37",
+    "s1-arm.csv": "7acfea60f463e8617b457585def77825398e85dc518b1b726f47c42ff95ef9d4",
+    "s1-host.csv": "4b4bd0721807063330700dcb340a501bf659550ac7bdc3001c3ef1b0818a03de",
+    "services.json": "6188eb5a51a4dc1b4424a5b916528e51ce3f08f4b301469ea55ebcb6ec1d06a8",
+    "smb-report.json": "cffa4ad8f9bd1c1cdc6067bf959dcf3118f99c1ec5fb2a9639d022ca44d95891",
+    "smb.json": "4a8f17211c91fdadbf1a0acf01707d7eb59d741ba957cfc2409e44cc50a5f3cb"
+  },
+  "branch": "experimental/kirkwood-sim",
+  "campaign": "ETH-06 F6",
+  "code": "8e920262bdea2741f33c2f7590527715ea192e88",
+  "fit_allowed": false,
+  "main": "5a193c8a1ffefe823bb6e562b49ed6c7b6202528",
+  "promotion": false,
+  "reproduce": [
+    "From tools/kirkwood-sim/qk01, python3 -B -m eth06.f6",
+    "python3 -B -m eth06.f6_verify",
+    "See testing/eth06-f6.md for individual reducers. Private manifests needed for original acquisitions, PC journal, F2.5 trace, configuration and raw client CSV."
+  ],
+  "scope": "Offline. H3 Kirkwood 6.12.119 historical, PC Linux, QEMU ARM926 8139cp and qemu-user. ns unless specified. One boot per new guest series, no hardware timing transfer. No firmware change.",
+  "sources": {
+    "candidate": "28b861a5c37d776367237b0d59cc414a5a351d85",
+    "client_smbXcli_base_c_sha256": "0f20d39f565fc09aa54f3dd2f20ae82d8995d8908cd5cebb0ea294dd765b8218",
+    "code": "tools/kirkwood-sim/qk01/eth06/f6*.py and F6-LINUX.md",
+    "control_BUS01": "714a4b72d790a1ca55a15b4e4f4e67376d59344abbeb9fd5655245b2b0645388",
+    "development": "MEM-02, MEM-03, ETH-06 F1, 81d, 83 and 84. Per-input SHA256 in code and results. Independent reserves excluded from selection.",
+    "private_manifest_sha256": {
+      "guest": "fcafc9b53dd296acd93f12adfcd565c0c060ed55c1d6220c15427c1eac83e127",
+      "native": "0d334b0fb85333eb06889bdaf2405869e45d42e98ad754dc8509cef541dd8131",
+      "pc": "8d831a82156f24900dfb870d517d652648f0920d5c95cfeba6380d0839a44434",
+      "raw85": "0c1e5c4f6a9ad854be0ba61c20a3e616864183ad784d07b7bed11da5bd74dd58",
+      "s1lab": "ccf4c9c817adb0a91e6bfeb02fafe374729d16757dc38ea2f61a179cce6e32fd",
+      "smb": "321d66f63a2e8416088a1ebdb4a6908f5944e101933cdbf84cc299055795eb78"
+    },
+    "s1_source_sha256": "e86e49428ae46003c5054bfeca146993f108cfdcf442985b7149d443cacc924f",
+    "turn_85_post_hoc_only": "e6abe8a8e5d4066229c29f51fe2a4c84684a1e082331f86b7579f1aeb111d212"
+  },
+  "topic": "eth06",
+  "version": "f6-86-v1"
+}

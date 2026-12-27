@@ -1,5 +1,7 @@
 # ETH-06 · Registro di copertura
 
+**ETH-06 F6** · [Quali modifiche meritano la qualifica?](eth06-f6.md) Lotti S1 Direct, pause, duplicati TCP e costo delle due porte.
+
 **Turno 85** · [Confronto F2 e F5 con le previsioni congelate](eth06.md#che-cosa-cambia-per-f6-dopo-eth-t0). GE0, 14 finestre valide su 17. Due confronti OFF/ON/OFF completi a memoria costante. Nessuna ricalibrazione o promozione.
 
 **[Bilancio dei 38 obiettivi dopo 84e](#punto-di-controllo-sui-38-obiettivi).** La [candidata 1.91 r5](https://github.com/LoreXaI/Revival-OS/commit/e7fc907e0dbbcfcca27256e5a6f19b7016e2a3ad) include la correzione funzionale storage. H3 mantiene S1 incrementale e TSO/GSO nativi. La [serie Account](eth06.md#ripresa-dopo-la-qualifica-account) su `cf20505` e la [revisione 14](evidence/eth06/operational-v1/objectives.tsv) conservano i propri riferimenti. La qualifica locale di direct è positiva. Le decisioni di promozione restano sospese.
@@ -294,6 +296,6 @@ Dopo il riesame A+B e la definizione del perimetro con il responsabile, A consol
 
 | ID | Responsabili | Stato e prova | Prossimo riscontro |
 |---|---|---|---|
-| F6.1 | A, A3, B | Verificata applicazione e rimozione delle patch S1 sulla candidata. Mantenere il profilo nativo. Nessuna promozione da un singolo confronto. | Scheda per modifica con beneficio, rischio, controprova, limiti e procedura inversa. Eventuali modifiche di driver richiedono riscontro fisico separato. |
+| F6.1 | A, A3, B | Verificata applicazione e rimozione delle patch S1 sulla candidata. [Selezione offline](eth06-f6.md) con dieci GET ARM926, S1 separato e modelli. Mantenere il profilo nativo. Nessuna promozione da un singolo confronto. | Scheda per modifica con beneficio, rischio, controprova, limiti e procedura inversa. Eventuali modifiche di driver richiedono riscontro fisico separato. |
 | F6.2 | A, B | Integrazione subordinata al singolo verdetto. | Commit isolati, build pulita, replay, QEMU, boot, aggiornamento, rollback, manutenzioni e servizi. Per il driver includere regressioni RAID. Verificare gli artefatti finali e ottenere doppia approvazione. |
 | F6.3 | A, B, B3 | Rientro dopo la controprova GE0 verificato. | A ogni blocco attestare RAID, filesystem, servizi, connettività, rimozione delle risorse temporanee e ripristino delle impostazioni. Registrare per ogni domanda fonti, revisione, dominio, verdetto e lacune. Trasferire le decisioni consolidate al registro ufficiale con l'integrazione autorizzata. |

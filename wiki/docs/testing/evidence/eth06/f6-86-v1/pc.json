@@ -1,0 +1,116 @@
+{
+  "fit_allowed": false,
+  "identity": {
+    "direct_sender_kernel_in_pair": false,
+    "journal_rows": 9,
+    "nearest_after_last_us": 46188692,
+    "nearest_before_first_us": 57764309,
+    "pair_mtime_minus_projected_complete_ns": [
+      -593315,
+      -592315
+    ],
+    "single_boot_in_150s": true
+  },
+  "kernel": {
+    "HZ": 1000,
+    "config": [
+      "HZ",
+      "HZ_1000",
+      "HIGH_RES_TIMERS",
+      "NO_HZ_FULL",
+      "PREEMPT_DYNAMIC"
+    ],
+    "dpkg": {
+      "linux-headers-7.0.0-56-generic": [
+        "linux",
+        "7.0.0-56.56"
+      ],
+      "linux-image-7.0.0-56-generic": [
+        "linux-signed",
+        "7.0.0-56.56"
+      ],
+      "linux-modules-7.0.0-56-generic": [
+        "linux",
+        "7.0.0-56.56"
+      ]
+    },
+    "header_sha256": {
+      "config-7.0.0-56-generic": "48a75643d29a1ca173c8b20af86c14c87e6dcd4f291b362feb54d5276a00eb38",
+      "include/generated/autoconf.h": "e952d06d05cdbd76d7c72cf549b3a5bd319728a8572f634235143f864401d9ec",
+      "include/generated/utsrelease.h": "21f63b3138a4988a7d1e4893b0b3a9cf5d7b3b059efb9c8eeb992d789b98e769",
+      "include/linux/jiffies.h": "dcca23afbf49c92372078d6e58ae8ce744764f8e1ddcd1a0c66d3565b68c18bf",
+      "include/linux/tcp.h": "71e25d1c4ca9a657ba60baf9398350c06dd1628789940831e8fbcc413ef30836",
+      "include/net/inet_connection_sock.h": "3b9cb67c4f83250a6266e0cb6cf1d6b7c17b5c129090453bc25911e4d3c6952b",
+      "include/net/tcp.h": "d953efc9a6e4646ec776fec3ed647e790ab92cc00a1d415c3f3e926501a022be",
+      "include/uapi/linux/tcp.h": "6d981a5001fb09d406e1eb5046c1809743b9618e66d4d6f3360837986dc4c211"
+    },
+    "release": "7.0.0-56-generic",
+    "signature": "Ubuntu 7.0.0-56.56-generic 7.0.14"
+  },
+  "limits": [
+    "TCP_INFO rtt, rttvar, rto in us. No sender state during block 189.",
+    "Journal and local file metadata support the identity. Neither is sealed by the workload manifest.",
+    "Header definitions establish timing units, not the actual probe arm, expiration or packet count."
+  ],
+  "pair_sha256": "76de3e567e5523bb89c9f48e20be86f038279fa255d1426b066404ab05172732",
+  "schema": "eth06-85-pc-identity-v1",
+  "slot": 7,
+  "socket": {
+    "bytes_retrans": 376,
+    "data_segs_out": 23553,
+    "dsack_dups": 1,
+    "edges": [
+      "before",
+      "after"
+    ],
+    "info_len": [
+      280,
+      280
+    ],
+    "lost": [
+      0,
+      0
+    ],
+    "notsent_bytes": [
+      0,
+      0
+    ],
+    "options_in_record": false,
+    "retrans": [
+      0,
+      0
+    ],
+    "rto": [
+      205000,
+      201000
+    ],
+    "rtt": [
+      120,
+      571
+    ],
+    "rttvar": [
+      60,
+      366
+    ],
+    "sacked": [
+      0,
+      0
+    ],
+    "segs_in": 1004,
+    "snd_cwnd": [
+      10,
+      97
+    ],
+    "snd_mss": [
+      1448,
+      1448
+    ],
+    "total_retrans": 1,
+    "total_rto": 0,
+    "unacked": [
+      0,
+      0
+    ]
+  },
+  "source_sha256": "e6abe8a8e5d4066229c29f51fe2a4c84684a1e082331f86b7579f1aeb111d212"
+}

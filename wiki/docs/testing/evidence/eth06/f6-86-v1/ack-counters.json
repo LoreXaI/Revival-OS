@@ -1,0 +1,2079 @@
+{
+  "fit_allowed": false,
+  "schema": "eth06-t0-85-ack-counters-v1",
+  "scope": [
+    "Existing validation, diagnostic only. Slots 4, 8 and 15 stay excluded.",
+    "Direction relative to NAS. Socket deltas per flow. RTT, RTT variation and RTO in us at both edges only.",
+    "Selected global TCP deltas once per host per window after identical boundary values across sockets.",
+    "Outer NAS init_net TcpExt includes SSH and guards. Missing on TX, before only on slot 8. No flow attribution.",
+    "No PC packet capture, ACK option bytes or timer arm/expiry in these six manifests. RTO is not PTO."
+  ],
+  "selection_allowed": false,
+  "source_sha256": "e6abe8a8e5d4066229c29f51fe2a4c84684a1e082331f86b7579f1aeb111d212",
+  "windows": [
+    {
+      "case": "tx-single",
+      "flows": [
+        {
+          "nas": {
+            "delta": {
+              "bytes_retrans": 0,
+              "data_segs_in": 0,
+              "data_segs_out": 23552,
+              "dsack_dups": 0,
+              "rcv_ooopack": 0,
+              "segs_in": 1606,
+              "segs_out": 23552,
+              "total_retrans": 0,
+              "total_rto": 0
+            },
+            "rto_us": [
+              200000,
+              210000
+            ],
+            "rtt_us": [
+              117,
+              625
+            ],
+            "rttvar_us": [
+              58,
+              160
+            ]
+          },
+          "pair_sha256": "6481c30e5247b2c977f95b84a85c385f1772ab305ba8391dfb0df005184e626a",
+          "pc": {
+            "delta": {
+              "bytes_retrans": 0,
+              "data_segs_in": 23552,
+              "data_segs_out": 0,
+              "dsack_dups": 0,
+              "rcv_ooopack": 0,
+              "segs_in": 23552,
+              "segs_out": 1606,
+              "total_retrans": 0,
+              "total_rto": 0
+            },
+            "rto_us": [
+              205000,
+              205000
+            ],
+            "rtt_us": [
+              184,
+              184
+            ],
+            "rttvar_us": [
+              92,
+              92
+            ]
+          }
+        }
+      ],
+      "global_delta": {
+        "nas": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPSpuriousRTOs": 0,
+          "TCPSpuriousRtxHostQueues": 0,
+          "TCPTimeouts": 0
+        },
+        "pc": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPSpuriousRTOs": 0,
+          "TCPSpuriousRtxHostQueues": 0,
+          "TCPTimeouts": 0
+        }
+      },
+      "index": 1,
+      "manifest_sha256": "6a01874ec7d3a13016e89dd68a8a38ecbea37feb4be59102a5089ee2004f4554",
+      "nas_tcp_ext": {
+        "delta": null,
+        "edges": {}
+      },
+      "phase": "off-initial",
+      "sender": "nas",
+      "status": "complete"
+    },
+    {
+      "case": "tx-single",
+      "flows": [
+        {
+          "nas": {
+            "delta": {
+              "bytes_retrans": 140136,
+              "data_segs_in": 0,
+              "data_segs_out": 23650,
+              "dsack_dups": 0,
+              "rcv_ooopack": 0,
+              "segs_in": 2031,
+              "segs_out": 23650,
+              "total_retrans": 99,
+              "total_rto": 0
+            },
+            "rto_us": [
+              200000,
+              210000
+            ],
+            "rtt_us": [
+              114,
+              549
+            ],
+            "rttvar_us": [
+              57,
+              126
+            ]
+          },
+          "pair_sha256": "796972e5a6a40d595f859bd947fcb81e63193b9a053645be382f63b7c7fe1432",
+          "pc": {
+            "delta": {
+              "bytes_retrans": 0,
+              "data_segs_in": 23551,
+              "data_segs_out": 0,
+              "dsack_dups": 0,
+              "rcv_ooopack": 68,
+              "segs_in": 23551,
+              "segs_out": 2031,
+              "total_retrans": 0,
+              "total_rto": 0
+            },
+            "rto_us": [
+              205000,
+              205000
+            ],
+            "rtt_us": [
+              133,
+              133
+            ],
+            "rttvar_us": [
+              66,
+              66
+            ]
+          }
+        }
+      ],
+      "global_delta": {
+        "nas": {
+          "RetransSegs": 99,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 97,
+          "TCPLossProbes": 2,
+          "TCPSpuriousRTOs": 0,
+          "TCPSpuriousRtxHostQueues": 0,
+          "TCPTimeouts": 0
+        },
+        "pc": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPSpuriousRTOs": 0,
+          "TCPSpuriousRtxHostQueues": 0,
+          "TCPTimeouts": 0
+        }
+      },
+      "index": 2,
+      "manifest_sha256": "6a01874ec7d3a13016e89dd68a8a38ecbea37feb4be59102a5089ee2004f4554",
+      "nas_tcp_ext": {
+        "delta": null,
+        "edges": {}
+      },
+      "phase": "t0",
+      "sender": "nas",
+      "status": "complete"
+    },
+    {
+      "case": "tx-single",
+      "flows": [
+        {
+          "nas": {
+            "delta": {
+              "bytes_retrans": 36576,
+              "data_segs_in": 0,
+              "data_segs_out": 23578,
+              "dsack_dups": 0,
+              "rcv_ooopack": 0,
+              "segs_in": 2107,
+              "segs_out": 23578,
+              "total_retrans": 26,
+              "total_rto": 0
+            },
+            "rto_us": [
+              200000,
+              210000
+            ],
+            "rtt_us": [
+              110,
+              549
+            ],
+            "rttvar_us": [
+              55,
+              123
+            ]
+          },
+          "pair_sha256": "8fc7a6c28f7f9ba1f54b79147bcc9ab5a53e6099ce40c6dd712fc6129548eb49",
+          "pc": {
+            "delta": {
+              "bytes_retrans": 0,
+              "data_segs_in": 23552,
+              "data_segs_out": 0,
+              "dsack_dups": 0,
+              "rcv_ooopack": 27,
+              "segs_in": 23552,
+              "segs_out": 2107,
+              "total_retrans": 0,
+              "total_rto": 0
+            },
+            "rto_us": [
+              205000,
+              205000
+            ],
+            "rtt_us": [
+              130,
+              130
+            ],
+            "rttvar_us": [
+              65,
+              65
+            ]
+          }
+        }
+      ],
+      "global_delta": {
+        "nas": {
+          "RetransSegs": 26,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 25,
+          "TCPLossProbes": 1,
+          "TCPSpuriousRTOs": 0,
+          "TCPSpuriousRtxHostQueues": 0,
+          "TCPTimeouts": 0
+        },
+        "pc": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPSpuriousRTOs": 0,
+          "TCPSpuriousRtxHostQueues": 0,
+          "TCPTimeouts": 0
+        }
+      },
+      "index": 3,
+      "manifest_sha256": "883338547f6e1fe228bf5575972888435d322d8b5d27b3fb5438abf4f63f9a08",
+      "nas_tcp_ext": {
+        "delta": null,
+        "edges": {}
+      },
+      "phase": "off-final",
+      "sender": "nas",
+      "status": "complete"
+    },
+    {
+      "case": "tx-single",
+      "flows": [
+        {
+          "nas": {
+            "delta": {
+              "bytes_retrans": 174512,
+              "data_segs_in": 0,
+              "data_segs_out": 23653,
+              "dsack_dups": 0,
+              "rcv_ooopack": 0,
+              "segs_in": 2157,
+              "segs_out": 23653,
+              "total_retrans": 122,
+              "total_rto": 2
+            },
+            "rto_us": [
+              200000,
+              210000
+            ],
+            "rtt_us": [
+              114,
+              471
+            ],
+            "rttvar_us": [
+              57,
+              91
+            ]
+          },
+          "pair_sha256": "9a64fc57653a98c8aba5bc2e19c2d0cb2e46942a749cb76f89188138ebf4645c",
+          "pc": {
+            "delta": {
+              "bytes_retrans": 0,
+              "data_segs_in": 23531,
+              "data_segs_out": 0,
+              "dsack_dups": 0,
+              "rcv_ooopack": 49,
+              "segs_in": 23531,
+              "segs_out": 2157,
+              "total_retrans": 0,
+              "total_rto": 0
+            },
+            "rto_us": [
+              205000,
+              205000
+            ],
+            "rtt_us": [
+              171,
+              171
+            ],
+            "rttvar_us": [
+              85,
+              85
+            ]
+          }
+        }
+      ],
+      "global_delta": {
+        "nas": {
+          "RetransSegs": 122,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 48,
+          "TCPLossProbes": 1,
+          "TCPSpuriousRTOs": 0,
+          "TCPSpuriousRtxHostQueues": 0,
+          "TCPTimeouts": 2
+        },
+        "pc": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPSpuriousRTOs": 0,
+          "TCPSpuriousRtxHostQueues": 0,
+          "TCPTimeouts": 0
+        }
+      },
+      "index": 4,
+      "manifest_sha256": "883338547f6e1fe228bf5575972888435d322d8b5d27b3fb5438abf4f63f9a08",
+      "nas_tcp_ext": {
+        "delta": null,
+        "edges": {}
+      },
+      "phase": "off-released",
+      "reason": "pacing",
+      "sender": "nas",
+      "status": "excluded"
+    },
+    {
+      "case": "rx-single",
+      "flows": [
+        {
+          "nas": {
+            "delta": {
+              "bytes_retrans": 0,
+              "data_segs_in": 23557,
+              "data_segs_out": 0,
+              "dsack_dups": 0,
+              "rcv_ooopack": 0,
+              "segs_in": 23557,
+              "segs_out": 1117,
+              "total_retrans": 0,
+              "total_rto": 0
+            },
+            "rto_us": [
+              200000,
+              200000
+            ],
+            "rtt_us": [
+              232,
+              232
+            ],
+            "rttvar_us": [
+              116,
+              116
+            ]
+          },
+          "pair_sha256": "a5c57d3011e846dbda8ab2efa0ced45ca4b5acf97437ff8b5ce6fe0cf6d6c046",
+          "pc": {
+            "delta": {
+              "bytes_retrans": 1880,
+              "data_segs_in": 0,
+              "data_segs_out": 23557,
+              "dsack_dups": 5,
+              "rcv_ooopack": 0,
+              "segs_in": 1117,
+              "segs_out": 23557,
+              "total_retrans": 5,
+              "total_rto": 0
+            },
+            "rto_us": [
+              205000,
+              201000
+            ],
+            "rtt_us": [
+              119,
+              578
+            ],
+            "rttvar_us": [
+              59,
+              224
+            ]
+          }
+        }
+      ],
+      "global_delta": {
+        "nas": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPSpuriousRTOs": 0,
+          "TCPSpuriousRtxHostQueues": 0,
+          "TCPTimeouts": 0
+        },
+        "pc": {
+          "RetransSegs": 5,
+          "TCPDSACKRecv": 5,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 5,
+          "TCPSpuriousRTOs": 0,
+          "TCPSpuriousRtxHostQueues": 0,
+          "TCPTimeouts": 0
+        }
+      },
+      "index": 5,
+      "manifest_sha256": "b7bbfe0348e3348b56377dbdd0994fbef3ac06099917ff9e52b9ff3804967c01",
+      "nas_tcp_ext": {
+        "delta": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 5,
+          "DelayedACKs": 24,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 5
+        },
+        "edges": {
+          "after": {
+            "sha256": "ce1cbd8cf10b5e177b8700c57bdfb862faff174a07f666e1ab504cd5f943a85e",
+            "values": {
+              "DelayedACKLocked": 0,
+              "DelayedACKLost": 7,
+              "DelayedACKs": 889,
+              "TCPDSACKOfoSent": 0,
+              "TCPDSACKOldSent": 7
+            }
+          },
+          "before": {
+            "sha256": "aff31cc39d2337e02f50edcd10e4e43b5a4a695d65dcb4a4f7eee5170ffb431d",
+            "values": {
+              "DelayedACKLocked": 0,
+              "DelayedACKLost": 2,
+              "DelayedACKs": 865,
+              "TCPDSACKOfoSent": 0,
+              "TCPDSACKOldSent": 2
+            }
+          }
+        }
+      },
+      "phase": "off-initial",
+      "sender": "pc",
+      "status": "complete"
+    },
+    {
+      "case": "rx-single",
+      "flows": [
+        {
+          "nas": {
+            "delta": {
+              "bytes_retrans": 0,
+              "data_segs_in": 23559,
+              "data_segs_out": 0,
+              "dsack_dups": 0,
+              "rcv_ooopack": 0,
+              "segs_in": 23559,
+              "segs_out": 1086,
+              "total_retrans": 0,
+              "total_rto": 0
+            },
+            "rto_us": [
+              200000,
+              200000
+            ],
+            "rtt_us": [
+              237,
+              237
+            ],
+            "rttvar_us": [
+              118,
+              118
+            ]
+          },
+          "pair_sha256": "de956a10d85ece4c444d9dd3d86d735bef700ea138b54f8ce864d087617a819b",
+          "pc": {
+            "delta": {
+              "bytes_retrans": 2632,
+              "data_segs_in": 0,
+              "data_segs_out": 23559,
+              "dsack_dups": 7,
+              "rcv_ooopack": 0,
+              "segs_in": 1086,
+              "segs_out": 23559,
+              "total_retrans": 7,
+              "total_rto": 0
+            },
+            "rto_us": [
+              205000,
+              201000
+            ],
+            "rtt_us": [
+              115,
+              986
+            ],
+            "rttvar_us": [
+              57,
+              702
+            ]
+          }
+        }
+      ],
+      "global_delta": {
+        "nas": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPSpuriousRTOs": 0,
+          "TCPSpuriousRtxHostQueues": 0,
+          "TCPTimeouts": 0
+        },
+        "pc": {
+          "RetransSegs": 7,
+          "TCPDSACKRecv": 7,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 7,
+          "TCPSpuriousRTOs": 0,
+          "TCPSpuriousRtxHostQueues": 0,
+          "TCPTimeouts": 0
+        }
+      },
+      "index": 6,
+      "manifest_sha256": "b7bbfe0348e3348b56377dbdd0994fbef3ac06099917ff9e52b9ff3804967c01",
+      "nas_tcp_ext": {
+        "delta": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 7,
+          "DelayedACKs": 27,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 7
+        },
+        "edges": {
+          "after": {
+            "sha256": "c03ec49788aa12feb244c05b586ea22fe77e1052637cb4673535d03a86a29497",
+            "values": {
+              "DelayedACKLocked": 0,
+              "DelayedACKLost": 14,
+              "DelayedACKs": 1010,
+              "TCPDSACKOfoSent": 0,
+              "TCPDSACKOldSent": 14
+            }
+          },
+          "before": {
+            "sha256": "0e4e75255486f155a7e086c3a7a0e5d1b89a78dc0f81e45930e653d8108c6a06",
+            "values": {
+              "DelayedACKLocked": 0,
+              "DelayedACKLost": 7,
+              "DelayedACKs": 983,
+              "TCPDSACKOfoSent": 0,
+              "TCPDSACKOldSent": 7
+            }
+          }
+        }
+      },
+      "phase": "t0",
+      "sender": "pc",
+      "status": "complete"
+    },
+    {
+      "case": "rx-single",
+      "flows": [
+        {
+          "nas": {
+            "delta": {
+              "bytes_retrans": 0,
+              "data_segs_in": 23553,
+              "data_segs_out": 0,
+              "dsack_dups": 0,
+              "rcv_ooopack": 0,
+              "segs_in": 23553,
+              "segs_out": 1004,
+              "total_retrans": 0,
+              "total_rto": 0
+            },
+            "rto_us": [
+              200000,
+              200000
+            ],
+            "rtt_us": [
+              233,
+              233
+            ],
+            "rttvar_us": [
+              116,
+              116
+            ]
+          },
+          "pair_sha256": "76de3e567e5523bb89c9f48e20be86f038279fa255d1426b066404ab05172732",
+          "pc": {
+            "delta": {
+              "bytes_retrans": 376,
+              "data_segs_in": 0,
+              "data_segs_out": 23553,
+              "dsack_dups": 1,
+              "rcv_ooopack": 0,
+              "segs_in": 1004,
+              "segs_out": 23553,
+              "total_retrans": 1,
+              "total_rto": 0
+            },
+            "rto_us": [
+              205000,
+              201000
+            ],
+            "rtt_us": [
+              120,
+              571
+            ],
+            "rttvar_us": [
+              60,
+              366
+            ]
+          }
+        }
+      ],
+      "global_delta": {
+        "nas": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPSpuriousRTOs": 0,
+          "TCPSpuriousRtxHostQueues": 0,
+          "TCPTimeouts": 0
+        },
+        "pc": {
+          "RetransSegs": 1,
+          "TCPDSACKRecv": 1,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 1,
+          "TCPSpuriousRTOs": 0,
+          "TCPSpuriousRtxHostQueues": 0,
+          "TCPTimeouts": 0
+        }
+      },
+      "index": 7,
+      "manifest_sha256": "b7bbfe0348e3348b56377dbdd0994fbef3ac06099917ff9e52b9ff3804967c01",
+      "nas_tcp_ext": {
+        "delta": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 1,
+          "DelayedACKs": 34,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 1
+        },
+        "edges": {
+          "after": {
+            "sha256": "23bb9700884ff648883880b31c9fe18806a48b3021f881a44a04e49d428a627a",
+            "values": {
+              "DelayedACKLocked": 0,
+              "DelayedACKLost": 15,
+              "DelayedACKs": 1143,
+              "TCPDSACKOfoSent": 0,
+              "TCPDSACKOldSent": 15
+            }
+          },
+          "before": {
+            "sha256": "b35a5c7f8e18e3cf55f932d806977d5a46a9a058e6d8d3cc64763d559076f9ba",
+            "values": {
+              "DelayedACKLocked": 0,
+              "DelayedACKLost": 14,
+              "DelayedACKs": 1109,
+              "TCPDSACKOfoSent": 0,
+              "TCPDSACKOldSent": 14
+            }
+          }
+        }
+      },
+      "phase": "t0-f25",
+      "sender": "pc",
+      "status": "complete"
+    },
+    {
+      "case": "rx-single",
+      "flows": [
+        {
+          "pair_sha256": "a6520c95ba8bed3f740b2219c33926ca77f48342d200e38dde8bafc9f821f884"
+        }
+      ],
+      "global_delta": {},
+      "index": 8,
+      "manifest_sha256": "b7bbfe0348e3348b56377dbdd0994fbef3ac06099917ff9e52b9ff3804967c01",
+      "nas_tcp_ext": {
+        "delta": null,
+        "edges": {
+          "before": {
+            "sha256": "fe931fac6dabfeaef9082f4b13a94b65a8e8f29fe092ca18d3ba2fb2f95735ad",
+            "values": {
+              "DelayedACKLocked": 0,
+              "DelayedACKLost": 15,
+              "DelayedACKs": 1248,
+              "TCPDSACKOfoSent": 0,
+              "TCPDSACKOldSent": 15
+            }
+          }
+        }
+      },
+      "phase": "off-final",
+      "reason": "pre-close-control-lock-timeout",
+      "sender": "pc",
+      "status": "excluded"
+    },
+    {
+      "case": "rx-single",
+      "flows": [
+        {
+          "nas": {
+            "delta": {
+              "bytes_retrans": 0,
+              "data_segs_in": 23561,
+              "data_segs_out": 0,
+              "dsack_dups": 0,
+              "rcv_ooopack": 0,
+              "segs_in": 23561,
+              "segs_out": 986,
+              "total_retrans": 0,
+              "total_rto": 0
+            },
+            "rto_us": [
+              200000,
+              200000
+            ],
+            "rtt_us": [
+              232,
+              232
+            ],
+            "rttvar_us": [
+              116,
+              116
+            ]
+          },
+          "pair_sha256": "ad40494f465c69c55aacb76dd06f609372fc239f4e3c487ea4478da5070ed40d",
+          "pc": {
+            "delta": {
+              "bytes_retrans": 3384,
+              "data_segs_in": 0,
+              "data_segs_out": 23561,
+              "dsack_dups": 9,
+              "rcv_ooopack": 0,
+              "segs_in": 986,
+              "segs_out": 23561,
+              "total_retrans": 9,
+              "total_rto": 0
+            },
+            "rto_us": [
+              205000,
+              201000
+            ],
+            "rtt_us": [
+              120,
+              961
+            ],
+            "rttvar_us": [
+              60,
+              832
+            ]
+          }
+        }
+      ],
+      "global_delta": {
+        "nas": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPSpuriousRTOs": 0,
+          "TCPSpuriousRtxHostQueues": 0,
+          "TCPTimeouts": 0
+        },
+        "pc": {
+          "RetransSegs": 9,
+          "TCPDSACKRecv": 9,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 9,
+          "TCPSpuriousRTOs": 0,
+          "TCPSpuriousRtxHostQueues": 0,
+          "TCPTimeouts": 0
+        }
+      },
+      "index": 9,
+      "manifest_sha256": "49f5946a911758cce960226c5ad786b351ef0b41a8f504531a642cf9ab12e28a",
+      "nas_tcp_ext": {
+        "delta": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 9,
+          "DelayedACKs": 18,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 9
+        },
+        "edges": {
+          "after": {
+            "sha256": "ddad906e4a870ec66135ff3ef0ac11692b7cbedf7a388e3323b83db84ad97b12",
+            "values": {
+              "DelayedACKLocked": 0,
+              "DelayedACKLost": 28,
+              "DelayedACKs": 1343,
+              "TCPDSACKOfoSent": 0,
+              "TCPDSACKOldSent": 28
+            }
+          },
+          "before": {
+            "sha256": "9a177d75645d918b6fcb9a8aaf1a916cc44438031434c70cc58754db9d90f25b",
+            "values": {
+              "DelayedACKLocked": 0,
+              "DelayedACKLost": 19,
+              "DelayedACKs": 1325,
+              "TCPDSACKOfoSent": 0,
+              "TCPDSACKOldSent": 19
+            }
+          }
+        }
+      },
+      "phase": "off-released",
+      "sender": "pc",
+      "status": "complete"
+    },
+    {
+      "case": "rx-pair",
+      "flows": [
+        {
+          "nas": {
+            "delta": {
+              "bytes_retrans": 0,
+              "data_segs_in": 11784,
+              "data_segs_out": 0,
+              "dsack_dups": 0,
+              "rcv_ooopack": 0,
+              "segs_in": 11784,
+              "segs_out": 443,
+              "total_retrans": 0,
+              "total_rto": 0
+            },
+            "rto_us": [
+              200000,
+              200000
+            ],
+            "rtt_us": [
+              228,
+              228
+            ],
+            "rttvar_us": [
+              114,
+              114
+            ]
+          },
+          "pair_sha256": "654099cefc0bad4c9313a61fb60a6260f44a375619969dc18eea80827adfa03d",
+          "pc": {
+            "delta": {
+              "bytes_retrans": 3008,
+              "data_segs_in": 0,
+              "data_segs_out": 11784,
+              "dsack_dups": 8,
+              "rcv_ooopack": 0,
+              "segs_in": 443,
+              "segs_out": 11784,
+              "total_retrans": 8,
+              "total_rto": 0
+            },
+            "rto_us": [
+              205000,
+              202000
+            ],
+            "rtt_us": [
+              138,
+              1024
+            ],
+            "rttvar_us": [
+              69,
+              413
+            ]
+          }
+        },
+        {
+          "nas": {
+            "delta": {
+              "bytes_retrans": 0,
+              "data_segs_in": 11784,
+              "data_segs_out": 0,
+              "dsack_dups": 0,
+              "rcv_ooopack": 0,
+              "segs_in": 11784,
+              "segs_out": 652,
+              "total_retrans": 0,
+              "total_rto": 0
+            },
+            "rto_us": [
+              200000,
+              200000
+            ],
+            "rtt_us": [
+              229,
+              229
+            ],
+            "rttvar_us": [
+              114,
+              114
+            ]
+          },
+          "pair_sha256": "a240647776ee52fe2916777829fffae9df70b43fc6bc097f5700e2e691cd7d71",
+          "pc": {
+            "delta": {
+              "bytes_retrans": 3008,
+              "data_segs_in": 0,
+              "data_segs_out": 11784,
+              "dsack_dups": 8,
+              "rcv_ooopack": 0,
+              "segs_in": 652,
+              "segs_out": 11784,
+              "total_retrans": 8,
+              "total_rto": 0
+            },
+            "rto_us": [
+              205000,
+              202000
+            ],
+            "rtt_us": [
+              119,
+              1230
+            ],
+            "rttvar_us": [
+              59,
+              716
+            ]
+          }
+        }
+      ],
+      "global_delta": {
+        "nas": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPSpuriousRTOs": 0,
+          "TCPSpuriousRtxHostQueues": 0,
+          "TCPTimeouts": 0
+        },
+        "pc": {
+          "RetransSegs": 16,
+          "TCPDSACKRecv": 16,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 16,
+          "TCPSpuriousRTOs": 0,
+          "TCPSpuriousRtxHostQueues": 0,
+          "TCPTimeouts": 0
+        }
+      },
+      "index": 10,
+      "manifest_sha256": "49f5946a911758cce960226c5ad786b351ef0b41a8f504531a642cf9ab12e28a",
+      "nas_tcp_ext": {
+        "delta": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 16,
+          "DelayedACKs": 23,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 16
+        },
+        "edges": {
+          "after": {
+            "sha256": "c78c81a199a64fc4ae73ea67f0ae63c6be5c07a55f31619433d3e89003ac3f39",
+            "values": {
+              "DelayedACKLocked": 0,
+              "DelayedACKLost": 44,
+              "DelayedACKs": 1434,
+              "TCPDSACKOfoSent": 0,
+              "TCPDSACKOldSent": 44
+            }
+          },
+          "before": {
+            "sha256": "abd783a37731a127fe7580335fa6754a60866655b9c4028395cd60b13f7fd655",
+            "values": {
+              "DelayedACKLocked": 0,
+              "DelayedACKLost": 28,
+              "DelayedACKs": 1411,
+              "TCPDSACKOfoSent": 0,
+              "TCPDSACKOldSent": 28
+            }
+          }
+        }
+      },
+      "phase": "off-initial",
+      "sender": "pc",
+      "status": "complete"
+    },
+    {
+      "case": "rx-pair",
+      "flows": [
+        {
+          "nas": {
+            "delta": {
+              "bytes_retrans": 0,
+              "data_segs_in": 11780,
+              "data_segs_out": 0,
+              "dsack_dups": 0,
+              "rcv_ooopack": 0,
+              "segs_in": 11780,
+              "segs_out": 442,
+              "total_retrans": 0,
+              "total_rto": 0
+            },
+            "rto_us": [
+              200000,
+              200000
+            ],
+            "rtt_us": [
+              229,
+              229
+            ],
+            "rttvar_us": [
+              114,
+              114
+            ]
+          },
+          "pair_sha256": "537f1dbe0b55a22caac4aa4ae3501724c580d32b679ee1a1022f54a31250173e",
+          "pc": {
+            "delta": {
+              "bytes_retrans": 1504,
+              "data_segs_in": 0,
+              "data_segs_out": 11780,
+              "dsack_dups": 4,
+              "rcv_ooopack": 0,
+              "segs_in": 442,
+              "segs_out": 11780,
+              "total_retrans": 4,
+              "total_rto": 0
+            },
+            "rto_us": [
+              204000,
+              202000
+            ],
+            "rtt_us": [
+              140,
+              1264
+            ],
+            "rttvar_us": [
+              70,
+              295
+            ]
+          }
+        },
+        {
+          "nas": {
+            "delta": {
+              "bytes_retrans": 0,
+              "data_segs_in": 11781,
+              "data_segs_out": 0,
+              "dsack_dups": 0,
+              "rcv_ooopack": 0,
+              "segs_in": 11781,
+              "segs_out": 598,
+              "total_retrans": 0,
+              "total_rto": 0
+            },
+            "rto_us": [
+              200000,
+              200000
+            ],
+            "rtt_us": [
+              217,
+              217
+            ],
+            "rttvar_us": [
+              108,
+              108
+            ]
+          },
+          "pair_sha256": "a874a06421eac6d8e6fdc6111d43ff6367539bc5ea90975bd5f99fd9213eadac",
+          "pc": {
+            "delta": {
+              "bytes_retrans": 1880,
+              "data_segs_in": 0,
+              "data_segs_out": 11781,
+              "dsack_dups": 5,
+              "rcv_ooopack": 0,
+              "segs_in": 598,
+              "segs_out": 11781,
+              "total_retrans": 5,
+              "total_rto": 0
+            },
+            "rto_us": [
+              204000,
+              201000
+            ],
+            "rtt_us": [
+              145,
+              784
+            ],
+            "rttvar_us": [
+              72,
+              458
+            ]
+          }
+        }
+      ],
+      "global_delta": {
+        "nas": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPSpuriousRTOs": 0,
+          "TCPSpuriousRtxHostQueues": 0,
+          "TCPTimeouts": 0
+        },
+        "pc": {
+          "RetransSegs": 9,
+          "TCPDSACKRecv": 9,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 9,
+          "TCPSpuriousRTOs": 0,
+          "TCPSpuriousRtxHostQueues": 0,
+          "TCPTimeouts": 0
+        }
+      },
+      "index": 11,
+      "manifest_sha256": "4603781aa21685ec12174fba737ec2b4a4d21e23662f64f22615629f4a515d6f",
+      "nas_tcp_ext": {
+        "delta": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 9,
+          "DelayedACKs": 27,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 9
+        },
+        "edges": {
+          "after": {
+            "sha256": "b34a323a24b2c525e8b07154ec09df96d3122af40a093e55305ab513a9f71d1e",
+            "values": {
+              "DelayedACKLocked": 0,
+              "DelayedACKLost": 53,
+              "DelayedACKs": 1608,
+              "TCPDSACKOfoSent": 0,
+              "TCPDSACKOldSent": 53
+            }
+          },
+          "before": {
+            "sha256": "f3542bf76c4afb375bf49f655847d80985c2e07ba982b5ffa221a493b37b369e",
+            "values": {
+              "DelayedACKLocked": 0,
+              "DelayedACKLost": 44,
+              "DelayedACKs": 1581,
+              "TCPDSACKOfoSent": 0,
+              "TCPDSACKOldSent": 44
+            }
+          }
+        }
+      },
+      "phase": "t0",
+      "sender": "pc",
+      "status": "complete"
+    },
+    {
+      "case": "rx-pair",
+      "flows": [
+        {
+          "nas": {
+            "delta": {
+              "bytes_retrans": 0,
+              "data_segs_in": 11782,
+              "data_segs_out": 0,
+              "dsack_dups": 0,
+              "rcv_ooopack": 0,
+              "segs_in": 11782,
+              "segs_out": 558,
+              "total_retrans": 0,
+              "total_rto": 0
+            },
+            "rto_us": [
+              200000,
+              200000
+            ],
+            "rtt_us": [
+              229,
+              229
+            ],
+            "rttvar_us": [
+              114,
+              114
+            ]
+          },
+          "pair_sha256": "2505b4b3eea6de706a4ddad5c29127d64ef96ed66fb24a1c5d01dc252c63e521",
+          "pc": {
+            "delta": {
+              "bytes_retrans": 2256,
+              "data_segs_in": 0,
+              "data_segs_out": 11782,
+              "dsack_dups": 6,
+              "rcv_ooopack": 0,
+              "segs_in": 558,
+              "segs_out": 11782,
+              "total_retrans": 6,
+              "total_rto": 0
+            },
+            "rto_us": [
+              205000,
+              201000
+            ],
+            "rtt_us": [
+              124,
+              871
+            ],
+            "rttvar_us": [
+              62,
+              656
+            ]
+          }
+        },
+        {
+          "nas": {
+            "delta": {
+              "bytes_retrans": 0,
+              "data_segs_in": 11785,
+              "data_segs_out": 0,
+              "dsack_dups": 0,
+              "rcv_ooopack": 0,
+              "segs_in": 11785,
+              "segs_out": 678,
+              "total_retrans": 0,
+              "total_rto": 0
+            },
+            "rto_us": [
+              200000,
+              200000
+            ],
+            "rtt_us": [
+              232,
+              232
+            ],
+            "rttvar_us": [
+              116,
+              116
+            ]
+          },
+          "pair_sha256": "1630703b8c917604a40004d25791e0fb1c4ac28eff5d7c9620cf4e362dce0ec6",
+          "pc": {
+            "delta": {
+              "bytes_retrans": 3384,
+              "data_segs_in": 0,
+              "data_segs_out": 11785,
+              "dsack_dups": 9,
+              "rcv_ooopack": 0,
+              "segs_in": 678,
+              "segs_out": 11785,
+              "total_retrans": 9,
+              "total_rto": 0
+            },
+            "rto_us": [
+              205000,
+              201000
+            ],
+            "rtt_us": [
+              129,
+              924
+            ],
+            "rttvar_us": [
+              64,
+              272
+            ]
+          }
+        }
+      ],
+      "global_delta": {
+        "nas": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPSpuriousRTOs": 0,
+          "TCPSpuriousRtxHostQueues": 0,
+          "TCPTimeouts": 0
+        },
+        "pc": {
+          "RetransSegs": 15,
+          "TCPDSACKRecv": 15,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 15,
+          "TCPSpuriousRTOs": 0,
+          "TCPSpuriousRtxHostQueues": 0,
+          "TCPTimeouts": 0
+        }
+      },
+      "index": 12,
+      "manifest_sha256": "4603781aa21685ec12174fba737ec2b4a4d21e23662f64f22615629f4a515d6f",
+      "nas_tcp_ext": {
+        "delta": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 15,
+          "DelayedACKs": 24,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 15
+        },
+        "edges": {
+          "after": {
+            "sha256": "90d2c356cf63c7b5ada09c20cdcbbdaef308f01d0754eedb28f8f14062aa8b07",
+            "values": {
+              "DelayedACKLocked": 0,
+              "DelayedACKLost": 68,
+              "DelayedACKs": 1733,
+              "TCPDSACKOfoSent": 0,
+              "TCPDSACKOldSent": 68
+            }
+          },
+          "before": {
+            "sha256": "1c895a12c52353a80f9d6b7109701d36b1fe3e6310279125f2d31ceada1063d7",
+            "values": {
+              "DelayedACKLocked": 0,
+              "DelayedACKLost": 53,
+              "DelayedACKs": 1709,
+              "TCPDSACKOfoSent": 0,
+              "TCPDSACKOldSent": 53
+            }
+          }
+        }
+      },
+      "phase": "off-final",
+      "sender": "pc",
+      "status": "complete"
+    },
+    {
+      "case": "rx-pair",
+      "flows": [
+        {
+          "nas": {
+            "delta": {
+              "bytes_retrans": 0,
+              "data_segs_in": 11777,
+              "data_segs_out": 0,
+              "dsack_dups": 0,
+              "rcv_ooopack": 0,
+              "segs_in": 11777,
+              "segs_out": 332,
+              "total_retrans": 0,
+              "total_rto": 0
+            },
+            "rto_us": [
+              200000,
+              200000
+            ],
+            "rtt_us": [
+              232,
+              232
+            ],
+            "rttvar_us": [
+              116,
+              116
+            ]
+          },
+          "pair_sha256": "12ccd6f31eaf10fce862892c99d3aa161a3d6c7230ecf0bb370035b14429d485",
+          "pc": {
+            "delta": {
+              "bytes_retrans": 376,
+              "data_segs_in": 0,
+              "data_segs_out": 11777,
+              "dsack_dups": 1,
+              "rcv_ooopack": 0,
+              "segs_in": 332,
+              "segs_out": 11777,
+              "total_retrans": 1,
+              "total_rto": 0
+            },
+            "rto_us": [
+              205000,
+              202000
+            ],
+            "rtt_us": [
+              122,
+              1997
+            ],
+            "rttvar_us": [
+              61,
+              939
+            ]
+          }
+        },
+        {
+          "nas": {
+            "delta": {
+              "bytes_retrans": 0,
+              "data_segs_in": 11779,
+              "data_segs_out": 0,
+              "dsack_dups": 0,
+              "rcv_ooopack": 0,
+              "segs_in": 11779,
+              "segs_out": 765,
+              "total_retrans": 0,
+              "total_rto": 0
+            },
+            "rto_us": [
+              200000,
+              200000
+            ],
+            "rtt_us": [
+              236,
+              236
+            ],
+            "rttvar_us": [
+              118,
+              118
+            ]
+          },
+          "pair_sha256": "b12f676314c62697affdfb249039754d9b57984fd710aa02670aea6bb9027db9",
+          "pc": {
+            "delta": {
+              "bytes_retrans": 1128,
+              "data_segs_in": 0,
+              "data_segs_out": 11779,
+              "dsack_dups": 3,
+              "rcv_ooopack": 0,
+              "segs_in": 765,
+              "segs_out": 11779,
+              "total_retrans": 3,
+              "total_rto": 0
+            },
+            "rto_us": [
+              205000,
+              202000
+            ],
+            "rtt_us": [
+              127,
+              1040
+            ],
+            "rttvar_us": [
+              63,
+              725
+            ]
+          }
+        }
+      ],
+      "global_delta": {
+        "nas": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPSpuriousRTOs": 0,
+          "TCPSpuriousRtxHostQueues": 0,
+          "TCPTimeouts": 0
+        },
+        "pc": {
+          "RetransSegs": 4,
+          "TCPDSACKRecv": 4,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 4,
+          "TCPSpuriousRTOs": 0,
+          "TCPSpuriousRtxHostQueues": 0,
+          "TCPTimeouts": 0
+        }
+      },
+      "index": 13,
+      "manifest_sha256": "4603781aa21685ec12174fba737ec2b4a4d21e23662f64f22615629f4a515d6f",
+      "nas_tcp_ext": {
+        "delta": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 4,
+          "DelayedACKs": 17,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 4
+        },
+        "edges": {
+          "after": {
+            "sha256": "519efd34472522b5ac971a7cf7cf6d05300c6eab856429477f5db8373333cd70",
+            "values": {
+              "DelayedACKLocked": 1,
+              "DelayedACKLost": 72,
+              "DelayedACKs": 1820,
+              "TCPDSACKOfoSent": 0,
+              "TCPDSACKOldSent": 72
+            }
+          },
+          "before": {
+            "sha256": "b2768f6097b0365e3075af47e5db48af0ea015d24470b5b8d704d315fdb0f08e",
+            "values": {
+              "DelayedACKLocked": 1,
+              "DelayedACKLost": 68,
+              "DelayedACKs": 1803,
+              "TCPDSACKOfoSent": 0,
+              "TCPDSACKOldSent": 68
+            }
+          }
+        }
+      },
+      "phase": "off-released",
+      "sender": "pc",
+      "status": "complete"
+    },
+    {
+      "case": "tx-pair",
+      "flows": [
+        {
+          "nas": {
+            "delta": {
+              "bytes_retrans": 0,
+              "data_segs_in": 0,
+              "data_segs_out": 11776,
+              "dsack_dups": 0,
+              "rcv_ooopack": 0,
+              "segs_in": 1118,
+              "segs_out": 11776,
+              "total_retrans": 0,
+              "total_rto": 0
+            },
+            "rto_us": [
+              200000,
+              210000
+            ],
+            "rtt_us": [
+              117,
+              693
+            ],
+            "rttvar_us": [
+              58,
+              140
+            ]
+          },
+          "pair_sha256": "84ed0f30815918288b195917a3ec273bf5b03edf925548084b3bf1cddc8486a9",
+          "pc": {
+            "delta": {
+              "bytes_retrans": 0,
+              "data_segs_in": 11776,
+              "data_segs_out": 0,
+              "dsack_dups": 0,
+              "rcv_ooopack": 0,
+              "segs_in": 11776,
+              "segs_out": 1118,
+              "total_retrans": 0,
+              "total_rto": 0
+            },
+            "rto_us": [
+              204000,
+              204000
+            ],
+            "rtt_us": [
+              134,
+              134
+            ],
+            "rttvar_us": [
+              67,
+              67
+            ]
+          }
+        },
+        {
+          "nas": {
+            "delta": {
+              "bytes_retrans": 46712,
+              "data_segs_in": 0,
+              "data_segs_out": 11809,
+              "dsack_dups": 0,
+              "rcv_ooopack": 0,
+              "segs_in": 1098,
+              "segs_out": 11809,
+              "total_retrans": 33,
+              "total_rto": 0
+            },
+            "rto_us": [
+              200000,
+              210000
+            ],
+            "rtt_us": [
+              114,
+              583
+            ],
+            "rttvar_us": [
+              57,
+              105
+            ]
+          },
+          "pair_sha256": "1f5c0eb88dee4d8737d6e5dc7f07fa304d1c49fb76161bb19aa92a8565449eaf",
+          "pc": {
+            "delta": {
+              "bytes_retrans": 0,
+              "data_segs_in": 11776,
+              "data_segs_out": 0,
+              "dsack_dups": 0,
+              "rcv_ooopack": 35,
+              "segs_in": 11776,
+              "segs_out": 1098,
+              "total_retrans": 0,
+              "total_rto": 0
+            },
+            "rto_us": [
+              204000,
+              204000
+            ],
+            "rtt_us": [
+              132,
+              132
+            ],
+            "rttvar_us": [
+              66,
+              66
+            ]
+          }
+        }
+      ],
+      "global_delta": {
+        "nas": {
+          "RetransSegs": 33,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 32,
+          "TCPLossProbes": 1,
+          "TCPSpuriousRTOs": 0,
+          "TCPSpuriousRtxHostQueues": 0,
+          "TCPTimeouts": 0
+        },
+        "pc": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPSpuriousRTOs": 0,
+          "TCPSpuriousRtxHostQueues": 0,
+          "TCPTimeouts": 0
+        }
+      },
+      "index": 14,
+      "manifest_sha256": "4603781aa21685ec12174fba737ec2b4a4d21e23662f64f22615629f4a515d6f",
+      "nas_tcp_ext": {
+        "delta": null,
+        "edges": {}
+      },
+      "phase": "off-initial",
+      "sender": "nas",
+      "status": "complete"
+    },
+    {
+      "case": "tx-pair",
+      "flows": [
+        {
+          "nas": {
+            "delta": {
+              "bytes_retrans": 40920,
+              "data_segs_in": 0,
+              "data_segs_out": 11800,
+              "dsack_dups": 0,
+              "rcv_ooopack": 0,
+              "segs_in": 1142,
+              "segs_out": 11800,
+              "total_retrans": 29,
+              "total_rto": 1
+            },
+            "rto_us": [
+              200000,
+              210000
+            ],
+            "rtt_us": [
+              132,
+              619
+            ],
+            "rttvar_us": [
+              66,
+              136
+            ]
+          },
+          "pair_sha256": "900593650176efc4acbeacd4018833278741cd5698fe778f703f1ba0489dcfe8",
+          "pc": {
+            "delta": {
+              "bytes_retrans": 0,
+              "data_segs_in": 11771,
+              "data_segs_out": 0,
+              "dsack_dups": 0,
+              "rcv_ooopack": 1,
+              "segs_in": 11771,
+              "segs_out": 1142,
+              "total_retrans": 0,
+              "total_rto": 0
+            },
+            "rto_us": [
+              205000,
+              205000
+            ],
+            "rtt_us": [
+              149,
+              149
+            ],
+            "rttvar_us": [
+              74,
+              74
+            ]
+          }
+        },
+        {
+          "nas": {
+            "delta": {
+              "bytes_retrans": 20648,
+              "data_segs_in": 0,
+              "data_segs_out": 11791,
+              "dsack_dups": 0,
+              "rcv_ooopack": 0,
+              "segs_in": 1065,
+              "segs_out": 11791,
+              "total_retrans": 15,
+              "total_rto": 0
+            },
+            "rto_us": [
+              200000,
+              210000
+            ],
+            "rtt_us": [
+              108,
+              641
+            ],
+            "rttvar_us": [
+              54,
+              134
+            ]
+          },
+          "pair_sha256": "f6ad6ed629f3e570a24eb993b0886ada338b9f9534a3df8b213ff3f238d3ee83",
+          "pc": {
+            "delta": {
+              "bytes_retrans": 0,
+              "data_segs_in": 11776,
+              "data_segs_out": 0,
+              "dsack_dups": 0,
+              "rcv_ooopack": 4,
+              "segs_in": 11776,
+              "segs_out": 1065,
+              "total_retrans": 0,
+              "total_rto": 0
+            },
+            "rto_us": [
+              205000,
+              205000
+            ],
+            "rtt_us": [
+              130,
+              130
+            ],
+            "rttvar_us": [
+              65,
+              65
+            ]
+          }
+        }
+      ],
+      "global_delta": {
+        "nas": {
+          "RetransSegs": 44,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 33,
+          "TCPLossProbes": 2,
+          "TCPSpuriousRTOs": 0,
+          "TCPSpuriousRtxHostQueues": 0,
+          "TCPTimeouts": 1
+        },
+        "pc": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPSpuriousRTOs": 0,
+          "TCPSpuriousRtxHostQueues": 0,
+          "TCPTimeouts": 0
+        }
+      },
+      "index": 15,
+      "manifest_sha256": "4603781aa21685ec12174fba737ec2b4a4d21e23662f64f22615629f4a515d6f",
+      "nas_tcp_ext": {
+        "delta": null,
+        "edges": {}
+      },
+      "phase": "t0",
+      "reason": "pacing",
+      "sender": "nas",
+      "status": "excluded"
+    },
+    {
+      "case": "tx-pair",
+      "flows": [
+        {
+          "nas": {
+            "delta": {
+              "bytes_retrans": 65536,
+              "data_segs_in": 0,
+              "data_segs_out": 11822,
+              "dsack_dups": 0,
+              "rcv_ooopack": 0,
+              "segs_in": 1139,
+              "segs_out": 11822,
+              "total_retrans": 46,
+              "total_rto": 0
+            },
+            "rto_us": [
+              200000,
+              210000
+            ],
+            "rtt_us": [
+              112,
+              545
+            ],
+            "rttvar_us": [
+              56,
+              126
+            ]
+          },
+          "pair_sha256": "45cbabdb96dfac51bef17a77ac5de204d5001a09e40f54aabcf22e6d74c906c9",
+          "pc": {
+            "delta": {
+              "bytes_retrans": 0,
+              "data_segs_in": 11776,
+              "data_segs_out": 0,
+              "dsack_dups": 0,
+              "rcv_ooopack": 4,
+              "segs_in": 11776,
+              "segs_out": 1139,
+              "total_retrans": 0,
+              "total_rto": 0
+            },
+            "rto_us": [
+              204000,
+              204000
+            ],
+            "rtt_us": [
+              131,
+              131
+            ],
+            "rttvar_us": [
+              65,
+              65
+            ]
+          }
+        },
+        {
+          "nas": {
+            "delta": {
+              "bytes_retrans": 47088,
+              "data_segs_in": 0,
+              "data_segs_out": 11810,
+              "dsack_dups": 0,
+              "rcv_ooopack": 0,
+              "segs_in": 993,
+              "segs_out": 11810,
+              "total_retrans": 34,
+              "total_rto": 0
+            },
+            "rto_us": [
+              200000,
+              210000
+            ],
+            "rtt_us": [
+              136,
+              556
+            ],
+            "rttvar_us": [
+              68,
+              126
+            ]
+          },
+          "pair_sha256": "d548784499cb97f9a843c5746fb4c8ded64fc26414c9f9cda351cd1c2bfa5302",
+          "pc": {
+            "delta": {
+              "bytes_retrans": 0,
+              "data_segs_in": 11776,
+              "data_segs_out": 0,
+              "dsack_dups": 0,
+              "rcv_ooopack": 37,
+              "segs_in": 11776,
+              "segs_out": 993,
+              "total_retrans": 0,
+              "total_rto": 0
+            },
+            "rto_us": [
+              204000,
+              204000
+            ],
+            "rtt_us": [
+              152,
+              152
+            ],
+            "rttvar_us": [
+              76,
+              76
+            ]
+          }
+        }
+      ],
+      "global_delta": {
+        "nas": {
+          "RetransSegs": 80,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 78,
+          "TCPLossProbes": 2,
+          "TCPSpuriousRTOs": 0,
+          "TCPSpuriousRtxHostQueues": 0,
+          "TCPTimeouts": 0
+        },
+        "pc": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPSpuriousRTOs": 0,
+          "TCPSpuriousRtxHostQueues": 0,
+          "TCPTimeouts": 0
+        }
+      },
+      "index": 16,
+      "manifest_sha256": "4603781aa21685ec12174fba737ec2b4a4d21e23662f64f22615629f4a515d6f",
+      "nas_tcp_ext": {
+        "delta": null,
+        "edges": {}
+      },
+      "phase": "off-final",
+      "sender": "nas",
+      "status": "complete"
+    },
+    {
+      "case": "tx-pair",
+      "flows": [
+        {
+          "nas": {
+            "delta": {
+              "bytes_retrans": 46712,
+              "data_segs_in": 0,
+              "data_segs_out": 11809,
+              "dsack_dups": 0,
+              "rcv_ooopack": 0,
+              "segs_in": 1088,
+              "segs_out": 11809,
+              "total_retrans": 33,
+              "total_rto": 0
+            },
+            "rto_us": [
+              200000,
+              210000
+            ],
+            "rtt_us": [
+              115,
+              568
+            ],
+            "rttvar_us": [
+              57,
+              119
+            ]
+          },
+          "pair_sha256": "49a49b0b968385f2eee34db80c95b1ae95081b1f23eb43fd5ed3d40b5b8ea7c4",
+          "pc": {
+            "delta": {
+              "bytes_retrans": 0,
+              "data_segs_in": 11776,
+              "data_segs_out": 0,
+              "dsack_dups": 0,
+              "rcv_ooopack": 36,
+              "segs_in": 11776,
+              "segs_out": 1088,
+              "total_retrans": 0,
+              "total_rto": 0
+            },
+            "rto_us": [
+              204000,
+              204000
+            ],
+            "rtt_us": [
+              132,
+              132
+            ],
+            "rttvar_us": [
+              66,
+              66
+            ]
+          }
+        },
+        {
+          "nas": {
+            "delta": {
+              "bytes_retrans": 0,
+              "data_segs_in": 0,
+              "data_segs_out": 11776,
+              "dsack_dups": 0,
+              "rcv_ooopack": 0,
+              "segs_in": 1076,
+              "segs_out": 11776,
+              "total_retrans": 0,
+              "total_rto": 0
+            },
+            "rto_us": [
+              200000,
+              210000
+            ],
+            "rtt_us": [
+              115,
+              580
+            ],
+            "rttvar_us": [
+              57,
+              135
+            ]
+          },
+          "pair_sha256": "921e075e40a21f41a6ad21a2d152da209ce256682bc694d60272653cf66df3a4",
+          "pc": {
+            "delta": {
+              "bytes_retrans": 0,
+              "data_segs_in": 11776,
+              "data_segs_out": 0,
+              "dsack_dups": 0,
+              "rcv_ooopack": 0,
+              "segs_in": 11776,
+              "segs_out": 1076,
+              "total_retrans": 0,
+              "total_rto": 0
+            },
+            "rto_us": [
+              204000,
+              204000
+            ],
+            "rtt_us": [
+              134,
+              134
+            ],
+            "rttvar_us": [
+              67,
+              67
+            ]
+          }
+        }
+      ],
+      "global_delta": {
+        "nas": {
+          "RetransSegs": 33,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 32,
+          "TCPLossProbes": 1,
+          "TCPSpuriousRTOs": 0,
+          "TCPSpuriousRtxHostQueues": 0,
+          "TCPTimeouts": 0
+        },
+        "pc": {
+          "RetransSegs": 0,
+          "TCPDSACKRecv": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbes": 0,
+          "TCPSpuriousRTOs": 0,
+          "TCPSpuriousRtxHostQueues": 0,
+          "TCPTimeouts": 0
+        }
+      },
+      "index": 17,
+      "manifest_sha256": "4603781aa21685ec12174fba737ec2b4a4d21e23662f64f22615629f4a515d6f",
+      "nas_tcp_ext": {
+        "delta": null,
+        "edges": {}
+      },
+      "phase": "off-released",
+      "sender": "nas",
+      "status": "complete"
+    }
+  ]
+}

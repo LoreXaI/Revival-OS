@@ -1,0 +1,883 @@
+{
+  "clock": "Relay monotonic ns relative to forwarding the original 376 B.",
+  "fit_allowed": false,
+  "limits": "Whole guest counters. Relay duplicates one frame. No sender timer cause, MAC timing or production recommendation.",
+  "origin": "emulated",
+  "pins": {
+    "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+    "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+    "f6_guest.c": "ba13818dcf4bcfa82a47977ba27b1b1e2c6e94d874530a8f8ab2d23a4762e3a2",
+    "f6_guest.py": "c1e4ba88fd6dfc3c702b85d8e90e86979f684e9aff57985c1eb95afbd202daa0",
+    "init": "2a327fb6a69bc1c31c953c0a259af6a4413ae6f1344316ac45a48f024b1759a6",
+    "kconfig": "da0aea5b6e0b6d62968af93788c2bab469319255c1dbda427b79514bf7f0c019",
+    "kernel": "2c0e1ba396acbaff5b01d05bbde7bfcb185c194026034667d1f4860631116819",
+    "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+    "qk_tcp/endpoint.c": "fa80dea7b3aaea498262bcd93b710d57aed8aa8a71bbf585a72e92c44b595297",
+    "qk_tcp/run.py": "627ed0f913c6ab346656801ec18b779eadaadde6e10bc9a140e0e5000c008b4b",
+    "sequence.py": "0a7a4a28c78be557bc307dda4ac52d3bd21f9ee0b7838769a754c6c3462fb8a8",
+    "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+  },
+  "requested_copy_delay_ns": 3947170,
+  "rows": [
+    {
+      "counters": {
+        "DelayedACKLocked": 0,
+        "DelayedACKLost": 0,
+        "DelayedACKs": 0,
+        "TCPDSACKOfoSent": 0,
+        "TCPDSACKOldSent": 0
+      },
+      "covering_acks": [
+        {
+          "exact_tail_dsack": false,
+          "ns": 264993
+        }
+      ],
+      "duplicate_identical": false,
+      "eligible": true,
+      "exact_geometry": true,
+      "injected_ns": null,
+      "intermediate_ack_B": [],
+      "mode": "native",
+      "mss": 1448,
+      "original": {
+        "flags": 24,
+        "last_ack_B": 65160,
+        "psh_ack": true,
+        "size_B": 376,
+        "timestamp": true
+      },
+      "pre_arm_retrans": 0,
+      "prefix_B": 65160,
+      "quickack_zero": false,
+      "sender_retrans": 0,
+      "suffix_segments": 1,
+      "syn": [
+        {
+          "sack_permitted": true,
+          "ts": true
+        },
+        {
+          "sack_permitted": true,
+          "ts": true
+        }
+      ],
+      "verified_B": 589824
+    },
+    {
+      "counters": {
+        "DelayedACKLocked": 0,
+        "DelayedACKLost": 1,
+        "DelayedACKs": 1,
+        "TCPDSACKOfoSent": 0,
+        "TCPDSACKOldSent": 1
+      },
+      "covering_acks": [
+        {
+          "exact_tail_dsack": false,
+          "ns": 45409910
+        },
+        {
+          "exact_tail_dsack": true,
+          "ns": 45987186
+        }
+      ],
+      "duplicate_identical": true,
+      "eligible": true,
+      "exact_geometry": true,
+      "injected_ns": 45490351,
+      "intermediate_ack_B": [],
+      "mode": "after_ack",
+      "mss": 1448,
+      "original": {
+        "flags": 24,
+        "last_ack_B": 65160,
+        "psh_ack": true,
+        "size_B": 376,
+        "timestamp": true
+      },
+      "pre_arm_retrans": 0,
+      "prefix_B": 65160,
+      "quickack_zero": false,
+      "sender_retrans": 0,
+      "suffix_segments": 1,
+      "syn": [
+        {
+          "sack_permitted": true,
+          "ts": true
+        },
+        {
+          "sack_permitted": true,
+          "ts": true
+        }
+      ],
+      "verified_B": 589824
+    },
+    {
+      "counters": {
+        "DelayedACKLocked": 0,
+        "DelayedACKLost": 1,
+        "DelayedACKs": 0,
+        "TCPDSACKOfoSent": 0,
+        "TCPDSACKOldSent": 1
+      },
+      "covering_acks": [
+        {
+          "exact_tail_dsack": true,
+          "ns": 4326766
+        }
+      ],
+      "duplicate_identical": true,
+      "eligible": true,
+      "exact_geometry": true,
+      "injected_ns": 4123174,
+      "intermediate_ack_B": [],
+      "mode": "early",
+      "mss": 1448,
+      "original": {
+        "flags": 24,
+        "last_ack_B": 65160,
+        "psh_ack": true,
+        "size_B": 376,
+        "timestamp": true
+      },
+      "pre_arm_retrans": 0,
+      "prefix_B": 65160,
+      "quickack_zero": false,
+      "sender_retrans": 0,
+      "suffix_segments": 1,
+      "syn": [
+        {
+          "sack_permitted": true,
+          "ts": true
+        },
+        {
+          "sack_permitted": true,
+          "ts": true
+        }
+      ],
+      "verified_B": 589824
+    },
+    {
+      "counters": {
+        "DelayedACKLocked": 0,
+        "DelayedACKLost": 0,
+        "DelayedACKs": 1,
+        "TCPDSACKOfoSent": 0,
+        "TCPDSACKOldSent": 0
+      },
+      "covering_acks": [
+        {
+          "exact_tail_dsack": false,
+          "ns": 44836323
+        }
+      ],
+      "duplicate_identical": false,
+      "eligible": true,
+      "exact_geometry": true,
+      "injected_ns": null,
+      "intermediate_ack_B": [],
+      "mode": "native",
+      "mss": 1448,
+      "original": {
+        "flags": 24,
+        "last_ack_B": 65160,
+        "psh_ack": true,
+        "size_B": 376,
+        "timestamp": true
+      },
+      "pre_arm_retrans": 0,
+      "prefix_B": 65160,
+      "quickack_zero": true,
+      "sender_retrans": 0,
+      "suffix_segments": 1,
+      "syn": [
+        {
+          "sack_permitted": true,
+          "ts": true
+        },
+        {
+          "sack_permitted": true,
+          "ts": true
+        }
+      ],
+      "verified_B": 589824
+    },
+    {
+      "counters": {
+        "DelayedACKLocked": 0,
+        "DelayedACKLost": 1,
+        "DelayedACKs": 1,
+        "TCPDSACKOfoSent": 0,
+        "TCPDSACKOldSent": 1
+      },
+      "covering_acks": [
+        {
+          "exact_tail_dsack": false,
+          "ns": 45351169
+        },
+        {
+          "exact_tail_dsack": true,
+          "ns": 45682483
+        }
+      ],
+      "duplicate_identical": true,
+      "eligible": true,
+      "exact_geometry": true,
+      "injected_ns": 45399610,
+      "intermediate_ack_B": [],
+      "mode": "after_ack",
+      "mss": 1448,
+      "original": {
+        "flags": 24,
+        "last_ack_B": 65160,
+        "psh_ack": true,
+        "size_B": 376,
+        "timestamp": true
+      },
+      "pre_arm_retrans": 0,
+      "prefix_B": 65160,
+      "quickack_zero": true,
+      "sender_retrans": 0,
+      "suffix_segments": 1,
+      "syn": [
+        {
+          "sack_permitted": true,
+          "ts": true
+        },
+        {
+          "sack_permitted": true,
+          "ts": true
+        }
+      ],
+      "verified_B": 589824
+    },
+    {
+      "counters": {
+        "DelayedACKLocked": 0,
+        "DelayedACKLost": 1,
+        "DelayedACKs": 0,
+        "TCPDSACKOfoSent": 0,
+        "TCPDSACKOldSent": 1
+      },
+      "covering_acks": [
+        {
+          "exact_tail_dsack": true,
+          "ns": 4326105
+        }
+      ],
+      "duplicate_identical": true,
+      "eligible": true,
+      "exact_geometry": true,
+      "injected_ns": 4108823,
+      "intermediate_ack_B": [],
+      "mode": "early",
+      "mss": 1448,
+      "original": {
+        "flags": 24,
+        "last_ack_B": 65160,
+        "psh_ack": true,
+        "size_B": 376,
+        "timestamp": true
+      },
+      "pre_arm_retrans": 0,
+      "prefix_B": 65160,
+      "quickack_zero": true,
+      "sender_retrans": 0,
+      "suffix_segments": 1,
+      "syn": [
+        {
+          "sack_permitted": true,
+          "ts": true
+        },
+        {
+          "sack_permitted": true,
+          "ts": true
+        }
+      ],
+      "verified_B": 589824
+    },
+    {
+      "counters": {
+        "DelayedACKLocked": 0,
+        "DelayedACKLost": 0,
+        "DelayedACKs": 1,
+        "TCPDSACKOfoSent": 0,
+        "TCPDSACKOldSent": 0
+      },
+      "covering_acks": [
+        {
+          "exact_tail_dsack": false,
+          "ns": 45150097
+        }
+      ],
+      "duplicate_identical": false,
+      "eligible": true,
+      "exact_geometry": true,
+      "injected_ns": null,
+      "intermediate_ack_B": [
+        65160
+      ],
+      "mode": "native",
+      "mss": 1448,
+      "original": {
+        "flags": 24,
+        "last_ack_B": 63712,
+        "psh_ack": true,
+        "size_B": 376,
+        "timestamp": true
+      },
+      "pre_arm_retrans": 0,
+      "prefix_B": 63712,
+      "quickack_zero": false,
+      "sender_retrans": 0,
+      "suffix_segments": 2,
+      "syn": [
+        {
+          "sack_permitted": true,
+          "ts": true
+        },
+        {
+          "sack_permitted": true,
+          "ts": true
+        }
+      ],
+      "verified_B": 589824
+    },
+    {
+      "counters": {
+        "DelayedACKLocked": 0,
+        "DelayedACKLost": 1,
+        "DelayedACKs": 1,
+        "TCPDSACKOfoSent": 0,
+        "TCPDSACKOldSent": 1
+      },
+      "covering_acks": [
+        {
+          "exact_tail_dsack": false,
+          "ns": 44958596
+        },
+        {
+          "exact_tail_dsack": true,
+          "ns": 45393310
+        }
+      ],
+      "duplicate_identical": true,
+      "eligible": true,
+      "exact_geometry": true,
+      "injected_ns": 45016976,
+      "intermediate_ack_B": [
+        65160
+      ],
+      "mode": "after_ack",
+      "mss": 1448,
+      "original": {
+        "flags": 24,
+        "last_ack_B": 63712,
+        "psh_ack": true,
+        "size_B": 376,
+        "timestamp": true
+      },
+      "pre_arm_retrans": 0,
+      "prefix_B": 63712,
+      "quickack_zero": false,
+      "sender_retrans": 0,
+      "suffix_segments": 2,
+      "syn": [
+        {
+          "sack_permitted": true,
+          "ts": true
+        },
+        {
+          "sack_permitted": true,
+          "ts": true
+        }
+      ],
+      "verified_B": 589824
+    },
+    {
+      "counters": {
+        "DelayedACKLocked": 0,
+        "DelayedACKLost": 1,
+        "DelayedACKs": 0,
+        "TCPDSACKOfoSent": 0,
+        "TCPDSACKOldSent": 1
+      },
+      "covering_acks": [
+        {
+          "exact_tail_dsack": false,
+          "ns": 172791
+        },
+        {
+          "exact_tail_dsack": true,
+          "ns": 4436677
+        }
+      ],
+      "duplicate_identical": true,
+      "eligible": true,
+      "exact_geometry": true,
+      "injected_ns": 4263495,
+      "intermediate_ack_B": [
+        65160
+      ],
+      "mode": "early",
+      "mss": 1448,
+      "original": {
+        "flags": 24,
+        "last_ack_B": 63712,
+        "psh_ack": true,
+        "size_B": 376,
+        "timestamp": true
+      },
+      "pre_arm_retrans": 0,
+      "prefix_B": 63712,
+      "quickack_zero": false,
+      "sender_retrans": 0,
+      "suffix_segments": 2,
+      "syn": [
+        {
+          "sack_permitted": true,
+          "ts": true
+        },
+        {
+          "sack_permitted": true,
+          "ts": true
+        }
+      ],
+      "verified_B": 589824
+    },
+    {
+      "counters": {
+        "DelayedACKLocked": 0,
+        "DelayedACKLost": 0,
+        "DelayedACKs": 0,
+        "TCPDSACKOfoSent": 0,
+        "TCPDSACKOldSent": 0
+      },
+      "covering_acks": [
+        {
+          "exact_tail_dsack": false,
+          "ns": 166412
+        }
+      ],
+      "duplicate_identical": false,
+      "eligible": true,
+      "exact_geometry": true,
+      "injected_ns": null,
+      "intermediate_ack_B": [],
+      "mode": "native",
+      "mss": 1448,
+      "original": {
+        "flags": 24,
+        "last_ack_B": 63712,
+        "psh_ack": true,
+        "size_B": 376,
+        "timestamp": true
+      },
+      "pre_arm_retrans": 0,
+      "prefix_B": 63712,
+      "quickack_zero": true,
+      "sender_retrans": 0,
+      "suffix_segments": 2,
+      "syn": [
+        {
+          "sack_permitted": true,
+          "ts": true
+        },
+        {
+          "sack_permitted": true,
+          "ts": true
+        }
+      ],
+      "verified_B": 589824
+    },
+    {
+      "counters": {
+        "DelayedACKLocked": 0,
+        "DelayedACKLost": 1,
+        "DelayedACKs": 0,
+        "TCPDSACKOfoSent": 0,
+        "TCPDSACKOldSent": 1
+      },
+      "covering_acks": [
+        {
+          "exact_tail_dsack": false,
+          "ns": 163582
+        },
+        {
+          "exact_tail_dsack": true,
+          "ns": 4447977
+        }
+      ],
+      "duplicate_identical": true,
+      "eligible": true,
+      "exact_geometry": true,
+      "injected_ns": 4269545,
+      "intermediate_ack_B": [],
+      "mode": "after_ack",
+      "mss": 1448,
+      "original": {
+        "flags": 24,
+        "last_ack_B": 63712,
+        "psh_ack": true,
+        "size_B": 376,
+        "timestamp": true
+      },
+      "pre_arm_retrans": 0,
+      "prefix_B": 63712,
+      "quickack_zero": true,
+      "sender_retrans": 0,
+      "suffix_segments": 2,
+      "syn": [
+        {
+          "sack_permitted": true,
+          "ts": true
+        },
+        {
+          "sack_permitted": true,
+          "ts": true
+        }
+      ],
+      "verified_B": 589824
+    },
+    {
+      "counters": {
+        "DelayedACKLocked": 0,
+        "DelayedACKLost": 1,
+        "DelayedACKs": 0,
+        "TCPDSACKOfoSent": 0,
+        "TCPDSACKOldSent": 1
+      },
+      "covering_acks": [
+        {
+          "exact_tail_dsack": false,
+          "ns": 165731
+        },
+        {
+          "exact_tail_dsack": true,
+          "ns": 4433376
+        }
+      ],
+      "duplicate_identical": true,
+      "eligible": true,
+      "exact_geometry": true,
+      "injected_ns": 4258955,
+      "intermediate_ack_B": [],
+      "mode": "early",
+      "mss": 1448,
+      "original": {
+        "flags": 24,
+        "last_ack_B": 63712,
+        "psh_ack": true,
+        "size_B": 376,
+        "timestamp": true
+      },
+      "pre_arm_retrans": 0,
+      "prefix_B": 63712,
+      "quickack_zero": true,
+      "sender_retrans": 0,
+      "suffix_segments": 2,
+      "syn": [
+        {
+          "sack_permitted": true,
+          "ts": true
+        },
+        {
+          "sack_permitted": true,
+          "ts": true
+        }
+      ],
+      "verified_B": 589824
+    },
+    {
+      "counters": {
+        "DelayedACKLocked": 0,
+        "DelayedACKLost": 1,
+        "DelayedACKs": 0,
+        "TCPDSACKOfoSent": 0,
+        "TCPDSACKOldSent": 1
+      },
+      "covering_acks": [
+        {
+          "exact_tail_dsack": true,
+          "ns": 16388823
+        }
+      ],
+      "duplicate_identical": false,
+      "eligible": false,
+      "exact_geometry": false,
+      "injected_ns": null,
+      "intermediate_ack_B": [],
+      "mode": "native",
+      "mss": 1448,
+      "original": {
+        "flags": 24,
+        "last_ack_B": 5792,
+        "psh_ack": true,
+        "size_B": 376,
+        "timestamp": true
+      },
+      "pre_arm_retrans": 0,
+      "prefix_B": 5792,
+      "quickack_zero": false,
+      "sender_retrans": 1,
+      "suffix_segments": 43,
+      "syn": [
+        {
+          "sack_permitted": true,
+          "ts": true
+        },
+        {
+          "sack_permitted": true,
+          "ts": true
+        }
+      ],
+      "verified_B": 589824
+    },
+    {
+      "counters": {
+        "DelayedACKLocked": 0,
+        "DelayedACKLost": 2,
+        "DelayedACKs": 0,
+        "TCPDSACKOfoSent": 0,
+        "TCPDSACKOldSent": 2
+      },
+      "covering_acks": [
+        {
+          "exact_tail_dsack": true,
+          "ns": 15824646
+        },
+        {
+          "exact_tail_dsack": true,
+          "ns": 16091869
+        }
+      ],
+      "duplicate_identical": true,
+      "eligible": false,
+      "exact_geometry": false,
+      "injected_ns": 15868536,
+      "intermediate_ack_B": [
+        28960,
+        52128
+      ],
+      "mode": "after_ack",
+      "mss": 1448,
+      "original": {
+        "flags": 24,
+        "last_ack_B": 5792,
+        "psh_ack": true,
+        "size_B": 376,
+        "timestamp": true
+      },
+      "pre_arm_retrans": 0,
+      "prefix_B": 5792,
+      "quickack_zero": false,
+      "sender_retrans": 1,
+      "suffix_segments": 43,
+      "syn": [
+        {
+          "sack_permitted": true,
+          "ts": true
+        },
+        {
+          "sack_permitted": true,
+          "ts": true
+        }
+      ],
+      "verified_B": 589824
+    },
+    {
+      "counters": {
+        "DelayedACKLocked": 0,
+        "DelayedACKLost": 1,
+        "DelayedACKs": 0,
+        "TCPDSACKOfoSent": 0,
+        "TCPDSACKOldSent": 1
+      },
+      "covering_acks": [
+        {
+          "exact_tail_dsack": true,
+          "ns": 4298786
+        }
+      ],
+      "duplicate_identical": true,
+      "eligible": true,
+      "exact_geometry": true,
+      "injected_ns": 4112414,
+      "intermediate_ack_B": [],
+      "mode": "early",
+      "mss": 1448,
+      "original": {
+        "flags": 24,
+        "last_ack_B": 5792,
+        "psh_ack": true,
+        "size_B": 376,
+        "timestamp": true
+      },
+      "pre_arm_retrans": 0,
+      "prefix_B": 5792,
+      "quickack_zero": false,
+      "sender_retrans": 0,
+      "suffix_segments": 42,
+      "syn": [
+        {
+          "sack_permitted": true,
+          "ts": true
+        },
+        {
+          "sack_permitted": true,
+          "ts": true
+        }
+      ],
+      "verified_B": 589824
+    },
+    {
+      "counters": {
+        "DelayedACKLocked": 0,
+        "DelayedACKLost": 0,
+        "DelayedACKs": 0,
+        "TCPDSACKOfoSent": 0,
+        "TCPDSACKOldSent": 0
+      },
+      "covering_acks": [
+        {
+          "exact_tail_dsack": false,
+          "ns": 683417
+        }
+      ],
+      "duplicate_identical": false,
+      "eligible": true,
+      "exact_geometry": true,
+      "injected_ns": null,
+      "intermediate_ack_B": [
+        28960,
+        52128
+      ],
+      "mode": "native",
+      "mss": 1448,
+      "original": {
+        "flags": 24,
+        "last_ack_B": 5792,
+        "psh_ack": true,
+        "size_B": 376,
+        "timestamp": true
+      },
+      "pre_arm_retrans": 0,
+      "prefix_B": 5792,
+      "quickack_zero": true,
+      "sender_retrans": 0,
+      "suffix_segments": 42,
+      "syn": [
+        {
+          "sack_permitted": true,
+          "ts": true
+        },
+        {
+          "sack_permitted": true,
+          "ts": true
+        }
+      ],
+      "verified_B": 589824
+    },
+    {
+      "counters": {
+        "DelayedACKLocked": 0,
+        "DelayedACKLost": 1,
+        "DelayedACKs": 1,
+        "TCPDSACKOfoSent": 0,
+        "TCPDSACKOldSent": 1
+      },
+      "covering_acks": [
+        {
+          "exact_tail_dsack": false,
+          "ns": 44996465
+        },
+        {
+          "exact_tail_dsack": true,
+          "ns": 45280858
+        }
+      ],
+      "duplicate_identical": true,
+      "eligible": true,
+      "exact_geometry": true,
+      "injected_ns": 45042076,
+      "intermediate_ack_B": [
+        28960,
+        52128,
+        65160
+      ],
+      "mode": "after_ack",
+      "mss": 1448,
+      "original": {
+        "flags": 24,
+        "last_ack_B": 5792,
+        "psh_ack": true,
+        "size_B": 376,
+        "timestamp": true
+      },
+      "pre_arm_retrans": 0,
+      "prefix_B": 5792,
+      "quickack_zero": true,
+      "sender_retrans": 0,
+      "suffix_segments": 42,
+      "syn": [
+        {
+          "sack_permitted": true,
+          "ts": true
+        },
+        {
+          "sack_permitted": true,
+          "ts": true
+        }
+      ],
+      "verified_B": 589824
+    },
+    {
+      "counters": {
+        "DelayedACKLocked": 0,
+        "DelayedACKLost": 1,
+        "DelayedACKs": 0,
+        "TCPDSACKOfoSent": 0,
+        "TCPDSACKOldSent": 1
+      },
+      "covering_acks": [
+        {
+          "exact_tail_dsack": true,
+          "ns": 4394367
+        }
+      ],
+      "duplicate_identical": true,
+      "eligible": true,
+      "exact_geometry": true,
+      "injected_ns": 4139224,
+      "intermediate_ack_B": [],
+      "mode": "early",
+      "mss": 1448,
+      "original": {
+        "flags": 24,
+        "last_ack_B": 5792,
+        "psh_ack": true,
+        "size_B": 376,
+        "timestamp": true
+      },
+      "pre_arm_retrans": 0,
+      "prefix_B": 5792,
+      "quickack_zero": true,
+      "sender_retrans": 0,
+      "suffix_segments": 42,
+      "syn": [
+        {
+          "sack_permitted": true,
+          "ts": true
+        },
+        {
+          "sack_permitted": true,
+          "ts": true
+        }
+      ],
+      "verified_B": 589824
+    }
+  ],
+  "schema": "eth06-qk-duplicate-v1",
+  "scope": "Unmodified ARM926 Linux. Eight warmup writes at 15.625 ms, ninth split after prefix ACK. TCP_NODELAY. Last 376 B in separate send with no wait. Read suffix only after counters."
+}

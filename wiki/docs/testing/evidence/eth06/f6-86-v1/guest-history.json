@@ -1,0 +1,100 @@
+{
+  "diagnostic_04_case15": {
+    "counters": {
+      "DelayedACKLocked": 0,
+      "DelayedACKLost": 1,
+      "DelayedACKs": 0,
+      "TCPDSACKOfoSent": 0,
+      "TCPDSACKOldSent": 1
+    },
+    "covering_acks": [
+      {
+        "exact_tail_dsack": true,
+        "ns": 4404876
+      }
+    ],
+    "duplicate_identical": true,
+    "eligible": true,
+    "exact_geometry": true,
+    "injected_ns": 4125513,
+    "intermediate_ack_B": [],
+    "mode": "early",
+    "mss": 1448,
+    "original": {
+      "flags": 16,
+      "last_ack_B": 5792,
+      "psh_ack": false,
+      "size_B": 376,
+      "timestamp": true
+    },
+    "pre_arm_retrans": 0,
+    "prefix_B": 5792,
+    "quickack_zero": false,
+    "sender_retrans": 0,
+    "suffix_segments": 42,
+    "syn": [
+      {
+        "sack_permitted": true,
+        "ts": true
+      },
+      {
+        "sack_permitted": true,
+        "ts": true
+      }
+    ],
+    "verified_B": 589824
+  },
+  "fit_allowed": false,
+  "origin": "emulated",
+  "schema": "eth06-qk-duplicate-history-v1",
+  "scope": "Earlier attempts are separate diagnostics only. Source copies and serial logs remain private. All row numbers one-based.",
+  "series": [
+    {
+      "log_sha256": "e8de8fef7fd7a2c1566fed3863a70063d67131b8d3eea0d140ff3f5c0a2b865e",
+      "note": "01 Unpaced warmup. Stop case 4 on combined MSS, full socket retransmissions and SYN test. Subcondition unknown.",
+      "rows": 3,
+      "source_sha256": {
+        "c": "77fd6f165c677b2a7bbeb70f694d73bc63e695058e4b8b30eaa7c8afe58a4dec",
+        "py": "bfeff85bae865bc895737514c4d0bf71f1f6a6fe66f469c9949a4af5112d2258"
+      }
+    },
+    {
+      "json_sha256": "790beeb5fb95b00aabbc0cc578c78214be60248dd07cd351fedd5f1ba2938ee9",
+      "log_sha256": "0b8fccafd81fdd50d5b48e9839eca136a7fa9007f9ddf6f506f31084bb6cc72a",
+      "note": "02 Unpaced warmup. Complete, warmup retransmissions seen. Bracket isolated. Separate geometry check added afterwards.",
+      "rows": 18,
+      "source_sha256": {
+        "c": "2a2f194cf460ff135f348c101b1ff218965974b1cf1d8d8007f3336ad9d24adc",
+        "py": "ceef1eb95de88ec9f76899be26692d8496b611cc26cc95c62a2dc04793c9edd3"
+      }
+    },
+    {
+      "log_sha256": "4457d61b875f914984865d0a706a5277b51704ebf39c3c26a0242180f60ab80c",
+      "note": "03 Paced warmup. Timeout 65s case 15. Scope of wait unresolved. Temporary disk and seed retired after QEMU shutdown.",
+      "rows": 14,
+      "source_sha256": {
+        "c": "45f5d071cd328034fdab73282ff32c0ab9cec08371d66ea1dfc9aa935e40f707",
+        "py": "9f9b6182d4f914ea89f170008b04d68611017b244d86e6dd85afb49c66a99471"
+      }
+    },
+    {
+      "log_sha256": "d2c93bbb4c31a0eebfbbf9238bd0a05d9ed88d97f99308296d9f9e69b9f96b40",
+      "note": "04 Larger relay socket buffers and per-case deadline. Timeout case 17 on DRAIN or PREFIX. One suffix write, ACK flag without PSH for case 15.",
+      "rows": 16,
+      "source_sha256": {
+        "c": "45f5d071cd328034fdab73282ff32c0ab9cec08371d66ea1dfc9aa935e40f707",
+        "py": "88d8f70eeb65c142bf1ccb7100ee5e29f2dd2b50ebdd96e1c3f95d0157f18a23"
+      }
+    },
+    {
+      "json_sha256": "e1abaf159a329313994445859db0275727173c0bd7d38d0b967bd6918644be0c",
+      "log_sha256": "af7b5de3eedceb7d5483cf9f8c99a83746bc54ba05548b743ed8f1a1069c78ee",
+      "note": "05 Final series. Last 376 B in separate send without wait. No sender flags rewritten. Exclude cases 13 and 14 for actual sender retransmissions and different geometry.",
+      "rows": 18,
+      "source_sha256": {
+        "c": "ba13818dcf4bcfa82a47977ba27b1b1e2c6e94d874530a8f8ab2d23a4762e3a2",
+        "py": "c1e4ba88fd6dfc3c702b85d8e90e86979f684e9aff57985c1eb95afbd202daa0"
+      }
+    }
+  ]
+}

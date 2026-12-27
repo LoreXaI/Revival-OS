@@ -1,0 +1,143 @@
+{
+  "contexts": [
+    {
+      "changed": 0,
+      "deltas": {
+        "denied": {
+          "0": 144
+        },
+        "irq": {
+          "0": 144
+        },
+        "polls": {
+          "0": 144
+        },
+        "writes": {
+          "0": 144
+        }
+      },
+      "failure": null,
+      "matched": 144,
+      "missed": false
+    },
+    {
+      "changed": 27,
+      "deltas": {
+        "denied": {
+          "0": 144
+        },
+        "irq": {
+          "0": 144
+        },
+        "polls": {
+          "0": 144
+        },
+        "writes": {
+          "-1": 27,
+          "0": 117
+        }
+      },
+      "failure": "fail_at",
+      "matched": 144,
+      "missed": false
+    },
+    {
+      "changed": 27,
+      "deltas": {
+        "denied": {
+          "0": 144
+        },
+        "irq": {
+          "0": 144
+        },
+        "polls": {
+          "0": 144
+        },
+        "writes": {
+          "-1": 27,
+          "0": 117
+        }
+      },
+      "failure": "map_error_at",
+      "matched": 144,
+      "missed": false
+    },
+    {
+      "changed": 144,
+      "deltas": {
+        "denied": {
+          "-1": 108,
+          "0": 36
+        },
+        "irq": {
+          "-1": 108,
+          "0": 36
+        },
+        "polls": {
+          "-1": 108,
+          "0": 36
+        },
+        "writes": {
+          "-1": 36,
+          "-2": 108
+        }
+      },
+      "failure": null,
+      "matched": 144,
+      "missed": true
+    },
+    {
+      "changed": 144,
+      "deltas": {
+        "denied": {
+          "-1": 81,
+          "0": 63
+        },
+        "irq": {
+          "-1": 108,
+          "0": 36
+        },
+        "polls": {
+          "-1": 81,
+          "0": 63
+        },
+        "writes": {
+          "-1": 27,
+          "-2": 117
+        }
+      },
+      "failure": "fail_at",
+      "matched": 144,
+      "missed": true
+    },
+    {
+      "changed": 144,
+      "deltas": {
+        "denied": {
+          "-1": 81,
+          "0": 63
+        },
+        "irq": {
+          "-1": 108,
+          "0": 36
+        },
+        "polls": {
+          "-1": 81,
+          "0": 63
+        },
+        "writes": {
+          "-1": 27,
+          "-2": 117
+        }
+      },
+      "failure": "map_error_at",
+      "matched": 144,
+      "missed": true
+    }
+  ],
+  "fit_allowed": false,
+  "promotion": false,
+  "schema": "eth06-f6-rearm-v1",
+  "scope": "Atomic C2 callbacks, forced MISSED only. No timing, busy polling, NETPOLL, teardown, Orion propagation, or deferred IRQ timer. Second arrival after first completion request. Immediate OOM timer firing after pending IRQ, not wall time. Fault at first refill if enabled.",
+  "sign": "conditional minus H3"
+}

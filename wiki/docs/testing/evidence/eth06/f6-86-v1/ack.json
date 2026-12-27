@@ -1,0 +1,414 @@
+{
+  "ack": {
+    "added_delay_ms": [
+      0,
+      1,
+      4,
+      8
+    ],
+    "baseline_ns": {
+      "ack_deferral": 0,
+      "forward": 100000,
+      "pre_stack": 100000,
+      "reverse_path": 100000
+    },
+    "burst_period_ns": 15625000,
+    "elapsed_tick_quarters": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "exclusions": "No new data, outstanding probe, queued clone or recovery before expiry.",
+    "intervention": "Remove pending ACK deferral only, an optimistic bound on a one-shot TCP_QUICKACK.",
+    "rows": [
+      {
+        "avoided_with_ideal_early_ack": {},
+        "hz": 100,
+        "ideal_early_ack": {
+          "outside_burst": 144
+        },
+        "packets_out": 1,
+        "reference": {
+          "outside_burst": 144
+        },
+        "scenarios": 144
+      },
+      {
+        "avoided_with_ideal_early_ack": {},
+        "hz": 250,
+        "ideal_early_ack": {
+          "outside_burst": 144
+        },
+        "packets_out": 1,
+        "reference": {
+          "outside_burst": 144
+        },
+        "scenarios": 144
+      },
+      {
+        "avoided_with_ideal_early_ack": {},
+        "hz": 1000,
+        "ideal_early_ack": {
+          "outside_burst": 144
+        },
+        "packets_out": 1,
+        "reference": {
+          "outside_burst": 144
+        },
+        "scenarios": 144
+      },
+      {
+        "avoided_with_ideal_early_ack": {
+          "ack_deferral": 12
+        },
+        "hz": 100,
+        "ideal_early_ack": {
+          "ack_first": 120,
+          "repeat_after_driver": 12,
+          "repeat_before_driver": 12
+        },
+        "packets_out": 2,
+        "reference": {
+          "ack_first": 108,
+          "repeat_after_driver": 12,
+          "repeat_before_driver": 24
+        },
+        "scenarios": 144
+      },
+      {
+        "avoided_with_ideal_early_ack": {
+          "ack_deferral": 22
+        },
+        "hz": 250,
+        "ideal_early_ack": {
+          "ack_first": 100,
+          "repeat_after_driver": 22,
+          "repeat_before_driver": 22
+        },
+        "packets_out": 2,
+        "reference": {
+          "ack_first": 78,
+          "repeat_after_driver": 22,
+          "repeat_before_driver": 44
+        },
+        "scenarios": 144
+      },
+      {
+        "avoided_with_ideal_early_ack": {
+          "ack_deferral": 20
+        },
+        "hz": 1000,
+        "ideal_early_ack": {
+          "ack_first": 104,
+          "repeat_after_driver": 20,
+          "repeat_before_driver": 20
+        },
+        "packets_out": 2,
+        "reference": {
+          "ack_first": 84,
+          "repeat_after_driver": 20,
+          "repeat_before_driver": 40
+        },
+        "scenarios": 144
+      }
+    ],
+    "scope": "Factorial grid counts with zero delay repeated per cause. No probabilities or timer inferred.",
+    "srtt_us": [
+      125,
+      500,
+      2000
+    ],
+    "timer": "Ideal tick boundaries. Fresh SACK Open arm, min RTO and cap 200 ms. No partial ACK rearm."
+  },
+  "decision": "Keep native ACK and buffer policies. Seek pending ACK and queue occupancy evidence first.",
+  "fit_allowed": false,
+  "historical": {
+    "guest_repeated_cases_out_of_two": {
+      "123080": {
+        "hold": 2,
+        "loss": 2,
+        "native": 0
+      },
+      "65536": {
+        "hold": 2,
+        "loss": 2,
+        "native": 0
+      }
+    },
+    "post_hoc": true,
+    "rx": {
+      "block_1based": 189,
+      "peer_expiry_ns": null,
+      "repeat_B": 376,
+      "repeat_before_driver_ack_ns": 45105
+    },
+    "source_sha256": {
+      "qk-tcp-v1/condition01.json": "0123f683ced5d9dd3d1e948f17aec80d7171b73e2634e2da0ea847059f5324fe",
+      "t0-85-v1/ack.json": "b910c3ffe88e2cd72123381ffa101c1b39caa7bea8fc2081f427ca1a2c11067b",
+      "t0-85-v1/observed.json": "59f4a832bb27a9042e57762107e0333028024cae797bb4a1f919b8b8b47d75d1"
+    },
+    "tx_excluded": {
+      "15": [
+        {
+          "lower_bound_ns": 185523960,
+          "max_block_gap_ns": 240978965,
+          "max_lag_ns": 185532185,
+          "rto": 1
+        },
+        {
+          "lower_bound_ns": 0,
+          "max_block_gap_ns": 42255135,
+          "max_lag_ns": 11341450,
+          "rto": 0
+        }
+      ],
+      "4": [
+        {
+          "lower_bound_ns": 106982110,
+          "max_block_gap_ns": 227413175,
+          "max_lag_ns": 201706075,
+          "rto": 2
+        }
+      ]
+    }
+  },
+  "live_allowed": false,
+  "promotion": false,
+  "references": [
+    "Linux 6.12.119 net/ipv4/tcp_output.c tcp_schedule_loss_probe and tcp_send_loss_probe",
+    "net/ipv4/tcp.c __tcp_sock_set_quickack, include/net/tcp.h",
+    "eth06/geometry.py and eth06/t0_85/reduce85.py lag"
+  ],
+  "reverse": {
+    "already_in_progress": {
+      "duplicate": 4000000,
+      "first": 4050000,
+      "order": "natural"
+    },
+    "duplicate_first": {
+      "duplicate": 4000000,
+      "first": 4050000,
+      "order": "copy"
+    },
+    "scope": "Same first ACK time, different causes. No second ACK model.",
+    "unit": "ns"
+  },
+  "schema": "eth06-f6-ack-v1",
+  "source_kind": "synthetic",
+  "tests_needed": [
+    "Peer per-socket timer arm, packets_out, fire, original and repeat sequence. No cross-clock subtraction.",
+    "NAS receive, ACK scheduled, application read and driver entry. An earlier forced ACK needs a pending ACK.",
+    "TX deadline, write entry and exit, sleep and recovery on the same socket clock. Compare sibling progress.",
+    "Count queue memory, confirmed delivery, ACK load and IRQ before any change."
+  ],
+  "tx": {
+    "aggregate_MiB": 32,
+    "aggregate_MiB_s": 4,
+    "limit": "Slots are payload units, not socket buffer memory. No congestion control.",
+    "phases": 16,
+    "rows": [
+      {
+        "delivery_lag_ns": 101000000,
+        "flows": 1,
+        "marker_max_bound_ns": 69750000,
+        "marker_visible_phases": 5,
+        "max_lag_ns": 69750000,
+        "max_pending_B": 65536,
+        "pause_ms": 100,
+        "shared_lag_each_ns": 100000000,
+        "slots": 1
+      },
+      {
+        "delivery_lag_ns": 101000000,
+        "flows": 1,
+        "marker_max_bound_ns": 22875000,
+        "marker_visible_phases": 2,
+        "max_lag_ns": 22875000,
+        "max_pending_B": 262144,
+        "pause_ms": 100,
+        "shared_lag_each_ns": 100000000,
+        "slots": 4
+      },
+      {
+        "delivery_lag_ns": 101000000,
+        "flows": 1,
+        "marker_max_bound_ns": 0,
+        "marker_visible_phases": 0,
+        "max_lag_ns": 0,
+        "max_pending_B": 458752,
+        "pause_ms": 100,
+        "shared_lag_each_ns": 100000000,
+        "slots": 16
+      },
+      {
+        "delivery_lag_ns": 201000000,
+        "flows": 1,
+        "marker_max_bound_ns": 169750000,
+        "marker_visible_phases": 12,
+        "max_lag_ns": 169750000,
+        "max_pending_B": 65536,
+        "pause_ms": 200,
+        "shared_lag_each_ns": 200000000,
+        "slots": 1
+      },
+      {
+        "delivery_lag_ns": 201000000,
+        "flows": 1,
+        "marker_max_bound_ns": 122875000,
+        "marker_visible_phases": 9,
+        "max_lag_ns": 122875000,
+        "max_pending_B": 262144,
+        "pause_ms": 200,
+        "shared_lag_each_ns": 200000000,
+        "slots": 4
+      },
+      {
+        "delivery_lag_ns": 201000000,
+        "flows": 1,
+        "marker_max_bound_ns": 0,
+        "marker_visible_phases": 0,
+        "max_lag_ns": 0,
+        "max_pending_B": 851968,
+        "pause_ms": 200,
+        "shared_lag_each_ns": 200000000,
+        "slots": 16
+      },
+      {
+        "delivery_lag_ns": 401000000,
+        "flows": 1,
+        "marker_max_bound_ns": 369750000,
+        "marker_visible_phases": 16,
+        "max_lag_ns": 369750000,
+        "max_pending_B": 65536,
+        "pause_ms": 400,
+        "shared_lag_each_ns": 400000000,
+        "slots": 1
+      },
+      {
+        "delivery_lag_ns": 401000000,
+        "flows": 1,
+        "marker_max_bound_ns": 322875000,
+        "marker_visible_phases": 16,
+        "max_lag_ns": 322875000,
+        "max_pending_B": 262144,
+        "pause_ms": 400,
+        "shared_lag_each_ns": 400000000,
+        "slots": 4
+      },
+      {
+        "delivery_lag_ns": 401000000,
+        "flows": 1,
+        "marker_max_bound_ns": 135375000,
+        "marker_visible_phases": 10,
+        "max_lag_ns": 135375000,
+        "max_pending_B": 1048576,
+        "pause_ms": 400,
+        "shared_lag_each_ns": 400000000,
+        "slots": 16
+      },
+      {
+        "delivery_lag_ns": 101000000,
+        "flows": 2,
+        "marker_max_bound_ns": 38500000,
+        "marker_visible_phases": 2,
+        "max_lag_ns": 38500000,
+        "max_pending_B": 65536,
+        "pause_ms": 100,
+        "shared_lag_each_ns": 100000000,
+        "slots": 1
+      },
+      {
+        "delivery_lag_ns": 101000000,
+        "flows": 2,
+        "marker_max_bound_ns": 0,
+        "marker_visible_phases": 0,
+        "max_lag_ns": 0,
+        "max_pending_B": 262144,
+        "pause_ms": 100,
+        "shared_lag_each_ns": 100000000,
+        "slots": 4
+      },
+      {
+        "delivery_lag_ns": 101000000,
+        "flows": 2,
+        "marker_max_bound_ns": 0,
+        "marker_visible_phases": 0,
+        "max_lag_ns": 0,
+        "max_pending_B": 262144,
+        "pause_ms": 100,
+        "shared_lag_each_ns": 100000000,
+        "slots": 16
+      },
+      {
+        "delivery_lag_ns": 201000000,
+        "flows": 2,
+        "marker_max_bound_ns": 138500000,
+        "marker_visible_phases": 5,
+        "max_lag_ns": 138500000,
+        "max_pending_B": 65536,
+        "pause_ms": 200,
+        "shared_lag_each_ns": 200000000,
+        "slots": 1
+      },
+      {
+        "delivery_lag_ns": 201000000,
+        "flows": 2,
+        "marker_max_bound_ns": 44750000,
+        "marker_visible_phases": 2,
+        "max_lag_ns": 44750000,
+        "max_pending_B": 262144,
+        "pause_ms": 200,
+        "shared_lag_each_ns": 200000000,
+        "slots": 4
+      },
+      {
+        "delivery_lag_ns": 201000000,
+        "flows": 2,
+        "marker_max_bound_ns": 0,
+        "marker_visible_phases": 0,
+        "max_lag_ns": 0,
+        "max_pending_B": 458752,
+        "pause_ms": 200,
+        "shared_lag_each_ns": 200000000,
+        "slots": 16
+      },
+      {
+        "delivery_lag_ns": 401000000,
+        "flows": 2,
+        "marker_max_bound_ns": 338500000,
+        "marker_visible_phases": 12,
+        "max_lag_ns": 338500000,
+        "max_pending_B": 65536,
+        "pause_ms": 400,
+        "shared_lag_each_ns": 400000000,
+        "slots": 1
+      },
+      {
+        "delivery_lag_ns": 401000000,
+        "flows": 2,
+        "marker_max_bound_ns": 244750000,
+        "marker_visible_phases": 9,
+        "max_lag_ns": 244750000,
+        "max_pending_B": 262144,
+        "pause_ms": 400,
+        "shared_lag_each_ns": 400000000,
+        "slots": 4
+      },
+      {
+        "delivery_lag_ns": 401000000,
+        "flows": 2,
+        "marker_max_bound_ns": 0,
+        "marker_visible_phases": 0,
+        "max_lag_ns": 0,
+        "max_pending_B": 851968,
+        "pause_ms": 400,
+        "shared_lag_each_ns": 400000000,
+        "slots": 16
+      }
+    ],
+    "scope": "One flow blocked, sibling unaffected. Shared pause stops all aligned writers.",
+    "service_ns": 1000000,
+    "slots": "64 KiB each. Delivery lag from scheduled release to service end. Absolute deadlines."
+  }
+}

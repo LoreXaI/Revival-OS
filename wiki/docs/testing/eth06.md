@@ -1,5 +1,7 @@
 # ETH-06 · Quanto costa trasmettere sulla Gigabit?
 
+**ETH-06 F6** · [Quali modifiche meritano la qualifica?](eth06-f6.md) Lotti S1 Direct, pause, duplicati TCP e costo delle due porte.
+
 **Direct riduce la CPU del worker. Beneficio per il sistema ancora da qualificare.** La [candidata 1.91 r5](https://github.com/LoreXaI/Revival-OS/commit/e7fc907e0dbbcfcca27256e5a6f19b7016e2a3ad) integra la sincronizzazione storage. Su H3 con S1 ordinario abbiamo un [riferimento in quiete](#quiete-fisica-del-solo-fix-e-costo-delle-chiamate). Il [GET RAM-01](#guardiano-c-su-h3-e-finestra-sotto-carico) resta escluso. [Stock-03](#s1-stock-su-h3-e-confronto-del-worker) conferma il provider Marvell. Direct-03 ha superato la verifica funzionale con SHA-256 dopo il rientro. Le [sei coppie su H3](#sei-coppie-stock-e-direct-su-h3) misurano un risparmio medio di 132,67 ms/GET. ETH-T0 resta una sonda di laboratorio.
 
 [Copertura F0–F6](eth06-coverage.md) · [Collaudi](index.md) · [Decisioni MEM-03](mem03-close.md) · [Simulazione QK-01](qk01.md) · [Sorgenti e test](https://github.com/LoreXaI/Revival-OS/tree/9b50c0a15ddc0e67a9d353ff522a156cbd3ea410/tools/kirkwood-sim/qk01/eth06)
@@ -7,6 +9,16 @@
 [Bilancio dei 38 obiettivi](eth06-coverage.md#punto-di-controllo-sui-38-obiettivi) · [Verdetti in CSV](evidence/eth06/balance84-v1/obiettivi.csv) · [Fonti](evidence/eth06/balance84-v1/manifest.json) · [Impronte](evidence/eth06/balance84-v1/SHA256SUMS.txt)
 
 [Cronologia fino a 84e](evidence/eth06/mixed84-v1/review-84e.csv) · [Registro precedente 84b](evidence/eth06/turn84-v1/review-84.csv)
+
+## Quali patch meritano la qualifica F6?
+
+La [graduatoria motivata](eth06-f6.md) propone 1 MiB come primo limite di lettura da qualificare. Confronta 960 e 1.920 KiB con i tagli binari sullo stesso oggetto. La verifica del blocco 189 distingue la reazione del ricevitore al duplicato dalla programmazione della sonda del mittente. Il turno 85 conserva il proprio esito di validazione.
+
+- **Client SMB e S1** · [smb.json](evidence/eth06/f6-86-v1/smb.json) · [smb-report.json](evidence/eth06/f6-86-v1/smb-report.json) · [s1-arm.csv](evidence/eth06/f6-86-v1/s1-arm.csv) · [s1-host.csv](evidence/eth06/f6-86-v1/s1-host.csv) · [batches.json](evidence/eth06/f6-86-v1/batches.json) · [services.json](evidence/eth06/f6-86-v1/services.json)
+- **Riscontri TCP** · [pc.json](evidence/eth06/f6-86-v1/pc.json) · [pc-after.json](evidence/eth06/f6-86-v1/pc-after.json) · [block189.json](evidence/eth06/f6-86-v1/block189.json) · [ack-counters.json](evidence/eth06/f6-86-v1/ack-counters.json) · [history.json](evidence/eth06/f6-86-v1/history.json) · [envelope.json](evidence/eth06/f6-86-v1/envelope.json)
+- **Stack ARM926** · [native.json](evidence/eth06/f6-86-v1/native.json) · [guest.json](evidence/eth06/f6-86-v1/guest.json) · [guest-history.json](evidence/eth06/f6-86-v1/guest-history.json)
+- **Modelli e confronto** · [ack.json](evidence/eth06/f6-86-v1/ack.json) · [audit.json](evidence/eth06/f6-86-v1/audit.json) · [cache.json](evidence/eth06/f6-86-v1/cache.json) · [cross.json](evidence/eth06/f6-86-v1/cross.json) · [napi.json](evidence/eth06/f6-86-v1/napi.json) · [rearm.json](evidence/eth06/f6-86-v1/rearm.json)
+- **Origine e verifica** · [manifest.json](evidence/eth06/f6-86-v1/manifest.json) · [SHA256SUMS.txt](evidence/eth06/f6-86-v1/SHA256SUMS.txt)
 
 ## Che cosa cambia per F6 dopo ETH-T0?
 

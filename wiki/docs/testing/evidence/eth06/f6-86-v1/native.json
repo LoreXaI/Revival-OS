@@ -1,0 +1,3992 @@
+{
+  "clock": "Relay elapsed ns from first suffix data. Snapshot span uses sender guest time only.",
+  "fit_allowed": false,
+  "hz": 100,
+  "limits": "Guest MIBs are global. tr=1 combines RETRANS, REO and LOSS_PROBE. A sampled state cannot date timer expiry.",
+  "origin": "emulated",
+  "pins": {
+    "dtb": "c206bc0262f5573d19b640473b989c6b72a35b3171c70ff33add562e951cd216",
+    "dtc": "16e580e4f34445206ead5d78ea6ff1c6423a2f2c9b9ae957748c4737926ca126",
+    "f6_guest.py": "c1e4ba88fd6dfc3c702b85d8e90e86979f684e9aff57985c1eb95afbd202daa0",
+    "f6_native.c": "2eb5d950cb4b4041a7604bc48d0bc3c5a68133753f16b28f3dc488ef7ef2bc76",
+    "f6_native.py": "6c181129157143946d61dc3ababa4b16aa876eb49556e913a79ac05eff524d50",
+    "init": "96f5ee05db45674a3e24fb35d1b0d4c8d8bd86a85cb04405c723a7508195572b",
+    "kconfig": "da0aea5b6e0b6d62968af93788c2bab469319255c1dbda427b79514bf7f0c019",
+    "kernel": "2c0e1ba396acbaff5b01d05bbde7bfcb185c194026034667d1f4860631116819",
+    "qemu": "1b1bc4619af201162eae68483251c2f7c3b875218cdb270b296a9982f8decd49",
+    "qk_tcp/endpoint.c": "fa80dea7b3aaea498262bcd93b710d57aed8aa8a71bbf585a72e92c44b595297",
+    "qk_tcp/run.py": "627ed0f913c6ab346656801ec18b779eadaadde6e10bc9a140e0e5000c008b4b",
+    "sequence.py": "0a7a4a28c78be557bc307dda4ac52d3bd21f9ee0b7838769a754c6c3462fb8a8",
+    "system_arm": "d241423572ea719cbb726118a6dbe48c0907069cdc27f72de8befadb05e06441"
+  },
+  "rows": [
+    {
+      "events": [
+        {
+          "end": 7240,
+          "flags": 16,
+          "ns": 0,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 5792,
+          "ts_delta": 0
+        },
+        {
+          "end": 8688,
+          "flags": 16,
+          "ns": 15581,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 7240,
+          "ts_delta": 0
+        },
+        {
+          "end": 10136,
+          "flags": 16,
+          "ns": 28331,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 8688,
+          "ts_delta": 0
+        },
+        {
+          "end": 11584,
+          "flags": 16,
+          "ns": 35541,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 10136,
+          "ts_delta": 0
+        },
+        {
+          "end": 13032,
+          "flags": 16,
+          "ns": 44771,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 11584,
+          "ts_delta": 0
+        },
+        {
+          "end": 14480,
+          "flags": 16,
+          "ns": 51061,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 13032,
+          "ts_delta": 0
+        },
+        {
+          "end": 15928,
+          "flags": 16,
+          "ns": 56971,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 14480,
+          "ts_delta": 0
+        },
+        {
+          "end": 17376,
+          "flags": 16,
+          "ns": 64881,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 15928,
+          "ts_delta": 0
+        },
+        {
+          "end": 18824,
+          "flags": 16,
+          "ns": 70891,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 17376,
+          "ts_delta": 0
+        },
+        {
+          "end": 20272,
+          "flags": 16,
+          "ns": 78851,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 18824,
+          "ts_delta": 0
+        },
+        {
+          "end": 21720,
+          "flags": 16,
+          "ns": 84671,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 20272,
+          "ts_delta": 0
+        },
+        {
+          "end": 23168,
+          "flags": 16,
+          "ns": 90551,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 21720,
+          "ts_delta": 0
+        },
+        {
+          "end": 24616,
+          "flags": 16,
+          "ns": 98391,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 23168,
+          "ts_delta": 0
+        },
+        {
+          "end": 26064,
+          "flags": 16,
+          "ns": 104161,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 24616,
+          "ts_delta": 0
+        },
+        {
+          "end": 27512,
+          "flags": 16,
+          "ns": 110021,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 26064,
+          "ts_delta": 0
+        },
+        {
+          "end": 28960,
+          "flags": 16,
+          "ns": 117872,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 27512,
+          "ts_delta": 0
+        },
+        {
+          "end": 30408,
+          "flags": 16,
+          "ns": 123602,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 28960,
+          "ts_delta": 0
+        },
+        {
+          "end": 31856,
+          "flags": 16,
+          "ns": 131402,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 30408,
+          "ts_delta": 0
+        },
+        {
+          "end": 33304,
+          "flags": 16,
+          "ns": 137192,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 31856,
+          "ts_delta": 0
+        },
+        {
+          "end": 34752,
+          "flags": 16,
+          "ns": 143282,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 33304,
+          "ts_delta": 0
+        },
+        {
+          "end": 36200,
+          "flags": 16,
+          "ns": 151632,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 34752,
+          "ts_delta": 0
+        },
+        {
+          "end": 37648,
+          "flags": 16,
+          "ns": 158162,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 36200,
+          "ts_delta": 0
+        },
+        {
+          "end": 39096,
+          "flags": 16,
+          "ns": 164532,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 37648,
+          "ts_delta": 0
+        },
+        {
+          "end": 40544,
+          "flags": 16,
+          "ns": 172872,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 39096,
+          "ts_delta": 0
+        },
+        {
+          "end": 41992,
+          "flags": 16,
+          "ns": 179282,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 40544,
+          "ts_delta": 0
+        },
+        {
+          "end": 43440,
+          "flags": 16,
+          "ns": 192052,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 41992,
+          "ts_delta": 0
+        },
+        {
+          "end": 44888,
+          "flags": 16,
+          "ns": 198552,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 43440,
+          "ts_delta": 0
+        },
+        {
+          "end": 46336,
+          "flags": 16,
+          "ns": 204702,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 44888,
+          "ts_delta": 0
+        },
+        {
+          "end": 47784,
+          "flags": 16,
+          "ns": 213062,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 46336,
+          "ts_delta": 0
+        },
+        {
+          "end": 49232,
+          "flags": 16,
+          "ns": 219292,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 47784,
+          "ts_delta": 0
+        },
+        {
+          "end": 50680,
+          "flags": 16,
+          "ns": 227543,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 49232,
+          "ts_delta": 0
+        },
+        {
+          "end": 52128,
+          "flags": 16,
+          "ns": 233713,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 50680,
+          "ts_delta": 0
+        },
+        {
+          "end": 53576,
+          "flags": 16,
+          "ns": 239833,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 52128,
+          "ts_delta": 0
+        },
+        {
+          "end": 55024,
+          "flags": 16,
+          "ns": 248223,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 53576,
+          "ts_delta": 0
+        },
+        {
+          "end": 56472,
+          "flags": 16,
+          "ns": 254563,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 55024,
+          "ts_delta": 0
+        },
+        {
+          "end": 57920,
+          "flags": 16,
+          "ns": 261003,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 56472,
+          "ts_delta": 0
+        },
+        {
+          "end": 59368,
+          "flags": 16,
+          "ns": 269413,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 57920,
+          "ts_delta": 0
+        },
+        {
+          "end": 60816,
+          "flags": 16,
+          "ns": 275643,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 59368,
+          "ts_delta": 0
+        },
+        {
+          "end": 62264,
+          "flags": 16,
+          "ns": 283913,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 60816,
+          "ts_delta": 0
+        },
+        {
+          "end": 63712,
+          "flags": 16,
+          "ns": 290173,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 62264,
+          "ts_delta": 0
+        },
+        {
+          "end": 65160,
+          "flags": 16,
+          "ns": 296373,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 63712,
+          "ts_delta": 0
+        },
+        {
+          "end": 65536,
+          "flags": 24,
+          "ns": 305033,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 65160,
+          "ts_delta": 1
+        },
+        {
+          "end": 65536,
+          "flags": 24,
+          "ns": 12807208,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 376,
+          "seq": 65160,
+          "ts_delta": 13
+        },
+        {
+          "ack": 65536,
+          "dsack": true,
+          "echo_delta": 0,
+          "flags": 16,
+          "ns": 13346583,
+          "options": [
+            1,
+            1,
+            8,
+            1,
+            1,
+            5
+          ],
+          "sacks": [
+            [
+              65160,
+              65536
+            ]
+          ],
+          "ts_delta": 0
+        }
+      ],
+      "exact": true,
+      "local_snapshot_span_ns": 144000,
+      "negotiated": [
+        {
+          "sack_permitted": true,
+          "ts": true
+        },
+        {
+          "sack_permitted": true,
+          "ts": true
+        }
+      ],
+      "prefix_B": 5792,
+      "reader": "after_covering_ack",
+      "rx_guest": {
+        "delta": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 1,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 1,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 0,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        },
+        "post": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 1,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 1,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 0,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        },
+        "pre": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 0,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 0,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        }
+      },
+      "timer_snapshot": null,
+      "tx_guest": {
+        "delta": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 0,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 1,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        },
+        "post": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 0,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 1,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        },
+        "pre": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 0,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 0,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        }
+      },
+      "tx_socket": {
+        "delta": {
+          "bytes_acked": 59744,
+          "bytes_retrans": 376,
+          "data_segs_out": 43,
+          "dsack_dups": 1,
+          "total_retrans": 1,
+          "total_rto": 0
+        },
+        "post": {
+          "bytes_acked": 589825,
+          "bytes_retrans": 376,
+          "ca_state": 0,
+          "cwnd": 94,
+          "data_segs_out": 415,
+          "dsack_dups": 1,
+          "mss_B": 1448,
+          "notsent_B": 0,
+          "options": 7,
+          "retransmits": 0,
+          "rto_us": 210000,
+          "rttvar_us": 4129,
+          "srtt_us": 3719,
+          "total_retrans": 1,
+          "total_rto": 0,
+          "unacked": 0
+        },
+        "pre": {
+          "bytes_acked": 530081,
+          "bytes_retrans": 0,
+          "ca_state": 0,
+          "cwnd": 94,
+          "data_segs_out": 372,
+          "dsack_dups": 0,
+          "mss_B": 1448,
+          "notsent_B": 0,
+          "options": 7,
+          "retransmits": 0,
+          "rto_us": 210000,
+          "rttvar_us": 1588,
+          "srtt_us": 2250,
+          "total_retrans": 0,
+          "total_rto": 0,
+          "unacked": 0
+        },
+        "sent": {
+          "bytes_acked": 530081,
+          "bytes_retrans": 0,
+          "ca_state": 0,
+          "cwnd": 94,
+          "data_segs_out": 414,
+          "dsack_dups": 0,
+          "mss_B": 1448,
+          "notsent_B": 0,
+          "options": 7,
+          "retransmits": 0,
+          "rto_us": 210000,
+          "rttvar_us": 1588,
+          "srtt_us": 2250,
+          "total_retrans": 0,
+          "total_rto": 0,
+          "unacked": 42
+        }
+      },
+      "verified_B": 589824
+    },
+    {
+      "events": [
+        {
+          "end": 7240,
+          "flags": 16,
+          "ns": 0,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 5792,
+          "ts_delta": 0
+        },
+        {
+          "end": 8688,
+          "flags": 16,
+          "ns": 20250,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 7240,
+          "ts_delta": 0
+        },
+        {
+          "end": 10136,
+          "flags": 16,
+          "ns": 28640,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 8688,
+          "ts_delta": 0
+        },
+        {
+          "end": 11584,
+          "flags": 16,
+          "ns": 35580,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 10136,
+          "ts_delta": 0
+        },
+        {
+          "end": 13032,
+          "flags": 16,
+          "ns": 44190,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 11584,
+          "ts_delta": 0
+        },
+        {
+          "end": 14480,
+          "flags": 16,
+          "ns": 50640,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 13032,
+          "ts_delta": 0
+        },
+        {
+          "end": 15928,
+          "flags": 16,
+          "ns": 59421,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 14480,
+          "ts_delta": 0
+        },
+        {
+          "end": 17376,
+          "flags": 16,
+          "ns": 65871,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 15928,
+          "ts_delta": 0
+        },
+        {
+          "end": 18824,
+          "flags": 16,
+          "ns": 71921,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 17376,
+          "ts_delta": 0
+        },
+        {
+          "end": 20272,
+          "flags": 16,
+          "ns": 80091,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 18824,
+          "ts_delta": 0
+        },
+        {
+          "end": 21720,
+          "flags": 16,
+          "ns": 86061,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 20272,
+          "ts_delta": 0
+        },
+        {
+          "end": 23168,
+          "flags": 16,
+          "ns": 91661,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 21720,
+          "ts_delta": 0
+        },
+        {
+          "end": 24616,
+          "flags": 16,
+          "ns": 99151,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 23168,
+          "ts_delta": 0
+        },
+        {
+          "end": 26064,
+          "flags": 16,
+          "ns": 104751,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 24616,
+          "ts_delta": 0
+        },
+        {
+          "end": 27512,
+          "flags": 16,
+          "ns": 112161,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 26064,
+          "ts_delta": 0
+        },
+        {
+          "end": 28960,
+          "flags": 16,
+          "ns": 117891,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 27512,
+          "ts_delta": 0
+        },
+        {
+          "end": 30408,
+          "flags": 16,
+          "ns": 123731,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 28960,
+          "ts_delta": 0
+        },
+        {
+          "end": 31856,
+          "flags": 16,
+          "ns": 131311,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 30408,
+          "ts_delta": 0
+        },
+        {
+          "end": 33304,
+          "flags": 16,
+          "ns": 137271,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 31856,
+          "ts_delta": 0
+        },
+        {
+          "end": 34752,
+          "flags": 16,
+          "ns": 145511,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 33304,
+          "ts_delta": 0
+        },
+        {
+          "end": 36200,
+          "flags": 16,
+          "ns": 151741,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 34752,
+          "ts_delta": 0
+        },
+        {
+          "end": 37648,
+          "flags": 16,
+          "ns": 157761,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 36200,
+          "ts_delta": 0
+        },
+        {
+          "end": 39096,
+          "flags": 16,
+          "ns": 165872,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 37648,
+          "ts_delta": 0
+        },
+        {
+          "end": 40544,
+          "flags": 16,
+          "ns": 171752,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 39096,
+          "ts_delta": 0
+        },
+        {
+          "end": 41992,
+          "flags": 16,
+          "ns": 177572,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 40544,
+          "ts_delta": 0
+        },
+        {
+          "end": 43440,
+          "flags": 16,
+          "ns": 185572,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 41992,
+          "ts_delta": 0
+        },
+        {
+          "end": 44888,
+          "flags": 16,
+          "ns": 191782,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 43440,
+          "ts_delta": 0
+        },
+        {
+          "end": 46336,
+          "flags": 16,
+          "ns": 199842,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 44888,
+          "ts_delta": 0
+        },
+        {
+          "end": 47784,
+          "flags": 16,
+          "ns": 205922,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 46336,
+          "ts_delta": 0
+        },
+        {
+          "end": 49232,
+          "flags": 16,
+          "ns": 211902,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 47784,
+          "ts_delta": 0
+        },
+        {
+          "end": 50680,
+          "flags": 16,
+          "ns": 219742,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 49232,
+          "ts_delta": 0
+        },
+        {
+          "end": 52128,
+          "flags": 16,
+          "ns": 225742,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 50680,
+          "ts_delta": 0
+        },
+        {
+          "end": 53576,
+          "flags": 16,
+          "ns": 231692,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 52128,
+          "ts_delta": 0
+        },
+        {
+          "end": 55024,
+          "flags": 16,
+          "ns": 239742,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 53576,
+          "ts_delta": 0
+        },
+        {
+          "end": 56472,
+          "flags": 16,
+          "ns": 245752,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 55024,
+          "ts_delta": 0
+        },
+        {
+          "end": 57920,
+          "flags": 16,
+          "ns": 253622,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 56472,
+          "ts_delta": 0
+        },
+        {
+          "end": 59368,
+          "flags": 16,
+          "ns": 259622,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 57920,
+          "ts_delta": 0
+        },
+        {
+          "end": 60816,
+          "flags": 16,
+          "ns": 265612,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 59368,
+          "ts_delta": 0
+        },
+        {
+          "end": 62264,
+          "flags": 16,
+          "ns": 273583,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 60816,
+          "ts_delta": 0
+        },
+        {
+          "end": 63712,
+          "flags": 16,
+          "ns": 279663,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 62264,
+          "ts_delta": 0
+        },
+        {
+          "end": 65160,
+          "flags": 16,
+          "ns": 287603,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 63712,
+          "ts_delta": 0
+        },
+        {
+          "end": 65536,
+          "flags": 24,
+          "ns": 293903,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 65160,
+          "ts_delta": 0
+        },
+        {
+          "ack": 28960,
+          "dsack": false,
+          "echo_delta": 0,
+          "flags": 16,
+          "ns": 605356,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "sacks": [],
+          "ts_delta": 0
+        },
+        {
+          "ack": 52128,
+          "dsack": false,
+          "echo_delta": 0,
+          "flags": 16,
+          "ns": 921398,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "sacks": [],
+          "ts_delta": 0
+        },
+        {
+          "ack": 65536,
+          "dsack": false,
+          "echo_delta": 0,
+          "flags": 16,
+          "ns": 1153670,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "sacks": [],
+          "ts_delta": 0
+        }
+      ],
+      "exact": true,
+      "local_snapshot_span_ns": 62000,
+      "negotiated": [
+        {
+          "sack_permitted": true,
+          "ts": true
+        },
+        {
+          "sack_permitted": true,
+          "ts": true
+        }
+      ],
+      "prefix_B": 5792,
+      "reader": "immediate",
+      "rx_guest": {
+        "delta": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 0,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 0,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        },
+        "post": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 1,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 1,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 0,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        },
+        "pre": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 1,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 1,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 0,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        }
+      },
+      "timer_snapshot": null,
+      "tx_guest": {
+        "delta": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 0,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 0,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        },
+        "post": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 0,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 1,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        },
+        "pre": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 0,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 1,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        }
+      },
+      "tx_socket": {
+        "delta": {
+          "bytes_acked": 59744,
+          "bytes_retrans": 0,
+          "data_segs_out": 42,
+          "dsack_dups": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "post": {
+          "bytes_acked": 589825,
+          "bytes_retrans": 0,
+          "ca_state": 0,
+          "cwnd": 72,
+          "data_segs_out": 414,
+          "dsack_dups": 0,
+          "mss_B": 1448,
+          "notsent_B": 0,
+          "options": 7,
+          "retransmits": 0,
+          "rto_us": 210000,
+          "rttvar_us": 322,
+          "srtt_us": 1082,
+          "total_retrans": 0,
+          "total_rto": 0,
+          "unacked": 0
+        },
+        "pre": {
+          "bytes_acked": 530081,
+          "bytes_retrans": 0,
+          "ca_state": 0,
+          "cwnd": 72,
+          "data_segs_out": 372,
+          "dsack_dups": 0,
+          "mss_B": 1448,
+          "notsent_B": 0,
+          "options": 7,
+          "retransmits": 0,
+          "rto_us": 210000,
+          "rttvar_us": 477,
+          "srtt_us": 1068,
+          "total_retrans": 0,
+          "total_rto": 0,
+          "unacked": 0
+        },
+        "sent": {
+          "bytes_acked": 530081,
+          "bytes_retrans": 0,
+          "ca_state": 0,
+          "cwnd": 72,
+          "data_segs_out": 414,
+          "dsack_dups": 0,
+          "mss_B": 1448,
+          "notsent_B": 0,
+          "options": 7,
+          "retransmits": 0,
+          "rto_us": 210000,
+          "rttvar_us": 477,
+          "srtt_us": 1068,
+          "total_retrans": 0,
+          "total_rto": 0,
+          "unacked": 42
+        }
+      },
+      "verified_B": 589824
+    },
+    {
+      "events": [
+        {
+          "end": 65536,
+          "flags": 24,
+          "ns": 0,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 65160,
+          "ts_delta": 0
+        },
+        {
+          "ack": 65536,
+          "dsack": false,
+          "echo_delta": 0,
+          "flags": 16,
+          "ns": 252142,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "sacks": [],
+          "ts_delta": 0
+        }
+      ],
+      "exact": true,
+      "local_snapshot_span_ns": 63000,
+      "negotiated": [
+        {
+          "sack_permitted": true,
+          "ts": true
+        },
+        {
+          "sack_permitted": true,
+          "ts": true
+        }
+      ],
+      "prefix_B": 65160,
+      "reader": "after_covering_ack",
+      "rx_guest": {
+        "delta": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 0,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 0,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        },
+        "post": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 1,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 1,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 0,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        },
+        "pre": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 1,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 1,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 0,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        }
+      },
+      "timer_snapshot": null,
+      "tx_guest": {
+        "delta": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 0,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 0,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        },
+        "post": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 0,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 1,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        },
+        "pre": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 0,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 1,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        }
+      },
+      "tx_socket": {
+        "delta": {
+          "bytes_acked": 376,
+          "bytes_retrans": 0,
+          "data_segs_out": 1,
+          "dsack_dups": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "post": {
+          "bytes_acked": 589825,
+          "bytes_retrans": 0,
+          "ca_state": 0,
+          "cwnd": 99,
+          "data_segs_out": 414,
+          "dsack_dups": 0,
+          "mss_B": 1448,
+          "notsent_B": 0,
+          "options": 7,
+          "retransmits": 0,
+          "rto_us": 210000,
+          "rttvar_us": 175,
+          "srtt_us": 998,
+          "total_retrans": 0,
+          "total_rto": 0,
+          "unacked": 0
+        },
+        "pre": {
+          "bytes_acked": 589449,
+          "bytes_retrans": 0,
+          "ca_state": 0,
+          "cwnd": 99,
+          "data_segs_out": 413,
+          "dsack_dups": 0,
+          "mss_B": 1448,
+          "notsent_B": 0,
+          "options": 7,
+          "retransmits": 0,
+          "rto_us": 210000,
+          "rttvar_us": 160,
+          "srtt_us": 1075,
+          "total_retrans": 0,
+          "total_rto": 0,
+          "unacked": 0
+        },
+        "sent": {
+          "bytes_acked": 589449,
+          "bytes_retrans": 0,
+          "ca_state": 0,
+          "cwnd": 99,
+          "data_segs_out": 414,
+          "dsack_dups": 0,
+          "mss_B": 1448,
+          "notsent_B": 0,
+          "options": 7,
+          "retransmits": 0,
+          "rto_us": 210000,
+          "rttvar_us": 160,
+          "srtt_us": 1075,
+          "total_retrans": 0,
+          "total_rto": 0,
+          "unacked": 1
+        }
+      },
+      "verified_B": 589824
+    },
+    {
+      "events": [
+        {
+          "end": 65536,
+          "flags": 24,
+          "ns": 0,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 65160,
+          "ts_delta": 0
+        },
+        {
+          "ack": 65536,
+          "dsack": false,
+          "echo_delta": 0,
+          "flags": 16,
+          "ns": 710707,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "sacks": [],
+          "ts_delta": 0
+        }
+      ],
+      "exact": true,
+      "local_snapshot_span_ns": 60000,
+      "negotiated": [
+        {
+          "sack_permitted": true,
+          "ts": true
+        },
+        {
+          "sack_permitted": true,
+          "ts": true
+        }
+      ],
+      "prefix_B": 65160,
+      "reader": "immediate",
+      "rx_guest": {
+        "delta": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 0,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 0,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        },
+        "post": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 1,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 1,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 0,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        },
+        "pre": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 1,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 1,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 0,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        }
+      },
+      "timer_snapshot": null,
+      "tx_guest": {
+        "delta": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 0,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 0,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        },
+        "post": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 0,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 1,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        },
+        "pre": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 0,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 1,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        }
+      },
+      "tx_socket": {
+        "delta": {
+          "bytes_acked": 376,
+          "bytes_retrans": 0,
+          "data_segs_out": 1,
+          "dsack_dups": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "post": {
+          "bytes_acked": 589825,
+          "bytes_retrans": 0,
+          "ca_state": 0,
+          "cwnd": 46,
+          "data_segs_out": 414,
+          "dsack_dups": 0,
+          "mss_B": 1448,
+          "notsent_B": 0,
+          "options": 7,
+          "retransmits": 0,
+          "rto_us": 210000,
+          "rttvar_us": 256,
+          "srtt_us": 943,
+          "total_retrans": 0,
+          "total_rto": 0,
+          "unacked": 0
+        },
+        "pre": {
+          "bytes_acked": 589449,
+          "bytes_retrans": 0,
+          "ca_state": 0,
+          "cwnd": 46,
+          "data_segs_out": 413,
+          "dsack_dups": 0,
+          "mss_B": 1448,
+          "notsent_B": 0,
+          "options": 7,
+          "retransmits": 0,
+          "rto_us": 210000,
+          "rttvar_us": 339,
+          "srtt_us": 942,
+          "total_retrans": 0,
+          "total_rto": 0,
+          "unacked": 0
+        },
+        "sent": {
+          "bytes_acked": 589449,
+          "bytes_retrans": 0,
+          "ca_state": 0,
+          "cwnd": 46,
+          "data_segs_out": 414,
+          "dsack_dups": 0,
+          "mss_B": 1448,
+          "notsent_B": 0,
+          "options": 7,
+          "retransmits": 0,
+          "rto_us": 210000,
+          "rttvar_us": 339,
+          "srtt_us": 942,
+          "total_retrans": 0,
+          "total_rto": 0,
+          "unacked": 1
+        }
+      },
+      "verified_B": 589824
+    },
+    {
+      "events": [
+        {
+          "end": 7240,
+          "flags": 16,
+          "ns": 0,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 5792,
+          "ts_delta": 0
+        },
+        {
+          "end": 8688,
+          "flags": 16,
+          "ns": 13950,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 7240,
+          "ts_delta": 0
+        },
+        {
+          "end": 10136,
+          "flags": 16,
+          "ns": 26290,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 8688,
+          "ts_delta": 0
+        },
+        {
+          "end": 11584,
+          "flags": 16,
+          "ns": 33140,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 10136,
+          "ts_delta": 0
+        },
+        {
+          "end": 13032,
+          "flags": 16,
+          "ns": 42270,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 11584,
+          "ts_delta": 0
+        },
+        {
+          "end": 14480,
+          "flags": 16,
+          "ns": 49280,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 13032,
+          "ts_delta": 0
+        },
+        {
+          "end": 15928,
+          "flags": 16,
+          "ns": 55740,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 14480,
+          "ts_delta": 0
+        },
+        {
+          "end": 17376,
+          "flags": 16,
+          "ns": 64060,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 15928,
+          "ts_delta": 0
+        },
+        {
+          "end": 18824,
+          "flags": 16,
+          "ns": 70280,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 17376,
+          "ts_delta": 0
+        },
+        {
+          "end": 20272,
+          "flags": 16,
+          "ns": 76850,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 18824,
+          "ts_delta": 0
+        },
+        {
+          "end": 21720,
+          "flags": 16,
+          "ns": 84991,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 20272,
+          "ts_delta": 0
+        },
+        {
+          "end": 23168,
+          "flags": 16,
+          "ns": 91581,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 21720,
+          "ts_delta": 0
+        },
+        {
+          "end": 24616,
+          "flags": 16,
+          "ns": 99571,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 23168,
+          "ts_delta": 0
+        },
+        {
+          "end": 26064,
+          "flags": 16,
+          "ns": 105521,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 24616,
+          "ts_delta": 0
+        },
+        {
+          "end": 27512,
+          "flags": 16,
+          "ns": 111311,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 26064,
+          "ts_delta": 0
+        },
+        {
+          "end": 28960,
+          "flags": 16,
+          "ns": 118881,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 27512,
+          "ts_delta": 0
+        },
+        {
+          "end": 30408,
+          "flags": 16,
+          "ns": 124751,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 28960,
+          "ts_delta": 0
+        },
+        {
+          "end": 31856,
+          "flags": 16,
+          "ns": 132501,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 30408,
+          "ts_delta": 0
+        },
+        {
+          "end": 33304,
+          "flags": 16,
+          "ns": 138361,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 31856,
+          "ts_delta": 0
+        },
+        {
+          "end": 34752,
+          "flags": 16,
+          "ns": 144181,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 33304,
+          "ts_delta": 0
+        },
+        {
+          "end": 36200,
+          "flags": 16,
+          "ns": 151831,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 34752,
+          "ts_delta": 0
+        },
+        {
+          "end": 37648,
+          "flags": 16,
+          "ns": 157631,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 36200,
+          "ts_delta": 0
+        },
+        {
+          "end": 39096,
+          "flags": 16,
+          "ns": 163391,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 37648,
+          "ts_delta": 0
+        },
+        {
+          "end": 40544,
+          "flags": 16,
+          "ns": 171051,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 39096,
+          "ts_delta": 0
+        },
+        {
+          "end": 41992,
+          "flags": 16,
+          "ns": 176931,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 40544,
+          "ts_delta": 0
+        },
+        {
+          "end": 43440,
+          "flags": 16,
+          "ns": 188961,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 41992,
+          "ts_delta": 0
+        },
+        {
+          "end": 44888,
+          "flags": 16,
+          "ns": 194842,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 43440,
+          "ts_delta": 0
+        },
+        {
+          "end": 46336,
+          "flags": 16,
+          "ns": 200592,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 44888,
+          "ts_delta": 0
+        },
+        {
+          "end": 47784,
+          "flags": 16,
+          "ns": 208402,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 46336,
+          "ts_delta": 0
+        },
+        {
+          "end": 49232,
+          "flags": 16,
+          "ns": 214362,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 47784,
+          "ts_delta": 0
+        },
+        {
+          "end": 50680,
+          "flags": 16,
+          "ns": 220212,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 49232,
+          "ts_delta": 0
+        },
+        {
+          "end": 52128,
+          "flags": 16,
+          "ns": 227792,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 50680,
+          "ts_delta": 0
+        },
+        {
+          "end": 53576,
+          "flags": 16,
+          "ns": 233722,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 52128,
+          "ts_delta": 0
+        },
+        {
+          "end": 55024,
+          "flags": 16,
+          "ns": 241622,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 53576,
+          "ts_delta": 0
+        },
+        {
+          "end": 56472,
+          "flags": 16,
+          "ns": 247492,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 55024,
+          "ts_delta": 0
+        },
+        {
+          "end": 57920,
+          "flags": 16,
+          "ns": 253262,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 56472,
+          "ts_delta": 0
+        },
+        {
+          "end": 59368,
+          "flags": 16,
+          "ns": 260962,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 57920,
+          "ts_delta": 0
+        },
+        {
+          "end": 60816,
+          "flags": 16,
+          "ns": 266742,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 59368,
+          "ts_delta": 0
+        },
+        {
+          "end": 62264,
+          "flags": 16,
+          "ns": 274452,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 60816,
+          "ts_delta": 0
+        },
+        {
+          "end": 63712,
+          "flags": 16,
+          "ns": 280182,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 62264,
+          "ts_delta": 0
+        },
+        {
+          "end": 65160,
+          "flags": 16,
+          "ns": 285982,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 63712,
+          "ts_delta": 0
+        },
+        {
+          "end": 65536,
+          "flags": 24,
+          "ns": 293922,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 65160,
+          "ts_delta": 1
+        },
+        {
+          "ack": 28960,
+          "dsack": false,
+          "echo_delta": 0,
+          "flags": 16,
+          "ns": 558425,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "sacks": [],
+          "ts_delta": 0
+        },
+        {
+          "ack": 52128,
+          "dsack": false,
+          "echo_delta": 0,
+          "flags": 16,
+          "ns": 753927,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "sacks": [],
+          "ts_delta": 0
+        },
+        {
+          "ack": 65160,
+          "dsack": false,
+          "echo_delta": 0,
+          "flags": 16,
+          "ns": 959488,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "sacks": [],
+          "ts_delta": 0
+        },
+        {
+          "ack": 65536,
+          "dsack": false,
+          "echo_delta": 1,
+          "flags": 16,
+          "ns": 43895761,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "sacks": [],
+          "ts_delta": 43
+        }
+      ],
+      "exact": true,
+      "local_snapshot_span_ns": 2275000,
+      "negotiated": [
+        {
+          "sack_permitted": true,
+          "ts": true
+        },
+        {
+          "sack_permitted": true,
+          "ts": true
+        }
+      ],
+      "prefix_B": 5792,
+      "reader": "after_covering_ack",
+      "rx_guest": {
+        "delta": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 0,
+          "DelayedACKs": 1,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 0,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        },
+        "post": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 1,
+          "DelayedACKs": 1,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 1,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 0,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        },
+        "pre": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 1,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 1,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 0,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        }
+      },
+      "timer_snapshot": {
+        "remaining_user_ticks": 21,
+        "tr": 1
+      },
+      "tx_guest": {
+        "delta": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 0,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 0,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        },
+        "post": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 0,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 1,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        },
+        "pre": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 0,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 1,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        }
+      },
+      "tx_socket": {
+        "delta": {
+          "bytes_acked": 59744,
+          "bytes_retrans": 0,
+          "data_segs_out": 42,
+          "dsack_dups": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "post": {
+          "bytes_acked": 589825,
+          "bytes_retrans": 0,
+          "ca_state": 0,
+          "cwnd": 102,
+          "data_segs_out": 414,
+          "dsack_dups": 0,
+          "mss_B": 1448,
+          "notsent_B": 0,
+          "options": 7,
+          "retransmits": 0,
+          "rto_us": 210000,
+          "rttvar_us": 10907,
+          "srtt_us": 6478,
+          "total_retrans": 0,
+          "total_rto": 0,
+          "unacked": 0
+        },
+        "pre": {
+          "bytes_acked": 530081,
+          "bytes_retrans": 0,
+          "ca_state": 0,
+          "cwnd": 102,
+          "data_segs_out": 372,
+          "dsack_dups": 0,
+          "mss_B": 1448,
+          "notsent_B": 0,
+          "options": 7,
+          "retransmits": 0,
+          "rto_us": 210000,
+          "rttvar_us": 437,
+          "srtt_us": 1149,
+          "total_retrans": 0,
+          "total_rto": 0,
+          "unacked": 0
+        },
+        "sent": {
+          "bytes_acked": 530081,
+          "bytes_retrans": 0,
+          "ca_state": 0,
+          "cwnd": 102,
+          "data_segs_out": 414,
+          "dsack_dups": 0,
+          "mss_B": 1448,
+          "notsent_B": 0,
+          "options": 7,
+          "retransmits": 0,
+          "rto_us": 210000,
+          "rttvar_us": 437,
+          "srtt_us": 1149,
+          "total_retrans": 0,
+          "total_rto": 0,
+          "unacked": 42
+        }
+      },
+      "verified_B": 589824
+    },
+    {
+      "events": [
+        {
+          "end": 7240,
+          "flags": 16,
+          "ns": 0,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 5792,
+          "ts_delta": 0
+        },
+        {
+          "end": 8688,
+          "flags": 16,
+          "ns": 14811,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 7240,
+          "ts_delta": 0
+        },
+        {
+          "end": 10136,
+          "flags": 16,
+          "ns": 22721,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 8688,
+          "ts_delta": 0
+        },
+        {
+          "end": 11584,
+          "flags": 16,
+          "ns": 33591,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 10136,
+          "ts_delta": 0
+        },
+        {
+          "end": 13032,
+          "flags": 16,
+          "ns": 39781,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 11584,
+          "ts_delta": 0
+        },
+        {
+          "end": 14480,
+          "flags": 16,
+          "ns": 48201,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 13032,
+          "ts_delta": 0
+        },
+        {
+          "end": 15928,
+          "flags": 16,
+          "ns": 54641,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 14480,
+          "ts_delta": 0
+        },
+        {
+          "end": 17376,
+          "flags": 16,
+          "ns": 60521,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 15928,
+          "ts_delta": 0
+        },
+        {
+          "end": 18824,
+          "flags": 16,
+          "ns": 68751,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 17376,
+          "ts_delta": 0
+        },
+        {
+          "end": 20272,
+          "flags": 16,
+          "ns": 75561,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 18824,
+          "ts_delta": 0
+        },
+        {
+          "end": 21720,
+          "flags": 16,
+          "ns": 83451,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 20272,
+          "ts_delta": 0
+        },
+        {
+          "end": 23168,
+          "flags": 16,
+          "ns": 89241,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 21720,
+          "ts_delta": 0
+        },
+        {
+          "end": 24616,
+          "flags": 16,
+          "ns": 94901,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 23168,
+          "ts_delta": 0
+        },
+        {
+          "end": 26064,
+          "flags": 16,
+          "ns": 100621,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 24616,
+          "ts_delta": 0
+        },
+        {
+          "end": 27512,
+          "flags": 16,
+          "ns": 106191,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 26064,
+          "ts_delta": 0
+        },
+        {
+          "end": 28960,
+          "flags": 16,
+          "ns": 111831,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 27512,
+          "ts_delta": 0
+        },
+        {
+          "end": 30408,
+          "flags": 16,
+          "ns": 117581,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 28960,
+          "ts_delta": 0
+        },
+        {
+          "end": 31856,
+          "flags": 16,
+          "ns": 123312,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 30408,
+          "ts_delta": 0
+        },
+        {
+          "end": 33304,
+          "flags": 16,
+          "ns": 130912,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 31856,
+          "ts_delta": 0
+        },
+        {
+          "end": 34752,
+          "flags": 16,
+          "ns": 136542,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 33304,
+          "ts_delta": 0
+        },
+        {
+          "end": 36200,
+          "flags": 16,
+          "ns": 142372,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 34752,
+          "ts_delta": 0
+        },
+        {
+          "end": 37648,
+          "flags": 16,
+          "ns": 149992,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 36200,
+          "ts_delta": 0
+        },
+        {
+          "end": 39096,
+          "flags": 16,
+          "ns": 155592,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 37648,
+          "ts_delta": 0
+        },
+        {
+          "end": 40544,
+          "flags": 16,
+          "ns": 163092,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 39096,
+          "ts_delta": 0
+        },
+        {
+          "end": 41992,
+          "flags": 16,
+          "ns": 168782,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 40544,
+          "ts_delta": 0
+        },
+        {
+          "end": 43440,
+          "flags": 16,
+          "ns": 174542,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 41992,
+          "ts_delta": 0
+        },
+        {
+          "end": 44888,
+          "flags": 16,
+          "ns": 182242,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 43440,
+          "ts_delta": 0
+        },
+        {
+          "end": 46336,
+          "flags": 16,
+          "ns": 187912,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 44888,
+          "ts_delta": 0
+        },
+        {
+          "end": 47784,
+          "flags": 16,
+          "ns": 193512,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 46336,
+          "ts_delta": 0
+        },
+        {
+          "end": 49232,
+          "flags": 16,
+          "ns": 201192,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 47784,
+          "ts_delta": 0
+        },
+        {
+          "end": 50680,
+          "flags": 16,
+          "ns": 206822,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 49232,
+          "ts_delta": 0
+        },
+        {
+          "end": 52128,
+          "flags": 16,
+          "ns": 214292,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 50680,
+          "ts_delta": 0
+        },
+        {
+          "end": 53576,
+          "flags": 16,
+          "ns": 219972,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 52128,
+          "ts_delta": 0
+        },
+        {
+          "end": 55024,
+          "flags": 16,
+          "ns": 225632,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 53576,
+          "ts_delta": 0
+        },
+        {
+          "end": 56472,
+          "flags": 16,
+          "ns": 233153,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 55024,
+          "ts_delta": 0
+        },
+        {
+          "end": 57920,
+          "flags": 16,
+          "ns": 238903,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 56472,
+          "ts_delta": 0
+        },
+        {
+          "end": 59368,
+          "flags": 16,
+          "ns": 244573,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 57920,
+          "ts_delta": 0
+        },
+        {
+          "end": 60816,
+          "flags": 16,
+          "ns": 252203,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 59368,
+          "ts_delta": 0
+        },
+        {
+          "end": 62264,
+          "flags": 16,
+          "ns": 257923,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 60816,
+          "ts_delta": 0
+        },
+        {
+          "end": 63712,
+          "flags": 16,
+          "ns": 265933,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 62264,
+          "ts_delta": 0
+        },
+        {
+          "end": 65160,
+          "flags": 16,
+          "ns": 271633,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 63712,
+          "ts_delta": 0
+        },
+        {
+          "end": 65536,
+          "flags": 24,
+          "ns": 277463,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 65160,
+          "ts_delta": 1
+        },
+        {
+          "ack": 28960,
+          "dsack": false,
+          "echo_delta": 0,
+          "flags": 16,
+          "ns": 585266,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "sacks": [],
+          "ts_delta": 0
+        },
+        {
+          "ack": 52128,
+          "dsack": false,
+          "echo_delta": 0,
+          "flags": 16,
+          "ns": 817468,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "sacks": [],
+          "ts_delta": 0
+        },
+        {
+          "ack": 65160,
+          "dsack": false,
+          "echo_delta": 0,
+          "flags": 16,
+          "ns": 996730,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "sacks": [],
+          "ts_delta": 0
+        },
+        {
+          "ack": 65536,
+          "dsack": false,
+          "echo_delta": 1,
+          "flags": 16,
+          "ns": 1607175,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "sacks": [],
+          "ts_delta": 1
+        }
+      ],
+      "exact": true,
+      "local_snapshot_span_ns": 946000,
+      "negotiated": [
+        {
+          "sack_permitted": true,
+          "ts": true
+        },
+        {
+          "sack_permitted": true,
+          "ts": true
+        }
+      ],
+      "prefix_B": 5792,
+      "reader": "immediate",
+      "rx_guest": {
+        "delta": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 0,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 0,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        },
+        "post": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 1,
+          "DelayedACKs": 1,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 1,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 0,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        },
+        "pre": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 1,
+          "DelayedACKs": 1,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 1,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 0,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        }
+      },
+      "timer_snapshot": {
+        "remaining_user_ticks": 1,
+        "tr": 1
+      },
+      "tx_guest": {
+        "delta": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 0,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 0,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        },
+        "post": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 0,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 1,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        },
+        "pre": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 0,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 1,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        }
+      },
+      "tx_socket": {
+        "delta": {
+          "bytes_acked": 59744,
+          "bytes_retrans": 0,
+          "data_segs_out": 42,
+          "dsack_dups": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "post": {
+          "bytes_acked": 589825,
+          "bytes_retrans": 0,
+          "ca_state": 0,
+          "cwnd": 102,
+          "data_segs_out": 414,
+          "dsack_dups": 0,
+          "mss_B": 1448,
+          "notsent_B": 0,
+          "options": 7,
+          "retransmits": 0,
+          "rto_us": 210000,
+          "rttvar_us": 328,
+          "srtt_us": 1174,
+          "total_retrans": 0,
+          "total_rto": 0,
+          "unacked": 0
+        },
+        "pre": {
+          "bytes_acked": 530081,
+          "bytes_retrans": 0,
+          "ca_state": 0,
+          "cwnd": 102,
+          "data_segs_out": 372,
+          "dsack_dups": 0,
+          "mss_B": 1448,
+          "notsent_B": 0,
+          "options": 7,
+          "retransmits": 0,
+          "rto_us": 210000,
+          "rttvar_us": 434,
+          "srtt_us": 1172,
+          "total_retrans": 0,
+          "total_rto": 0,
+          "unacked": 0
+        },
+        "sent": {
+          "bytes_acked": 530081,
+          "bytes_retrans": 0,
+          "ca_state": 0,
+          "cwnd": 102,
+          "data_segs_out": 414,
+          "dsack_dups": 0,
+          "mss_B": 1448,
+          "notsent_B": 0,
+          "options": 7,
+          "retransmits": 0,
+          "rto_us": 210000,
+          "rttvar_us": 434,
+          "srtt_us": 1172,
+          "total_retrans": 0,
+          "total_rto": 0,
+          "unacked": 42
+        }
+      },
+      "verified_B": 589824
+    },
+    {
+      "events": [
+        {
+          "end": 65536,
+          "flags": 24,
+          "ns": 0,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 65160,
+          "ts_delta": 0
+        },
+        {
+          "ack": 65536,
+          "dsack": false,
+          "echo_delta": 0,
+          "flags": 16,
+          "ns": 43194145,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "sacks": [],
+          "ts_delta": 0
+        }
+      ],
+      "exact": true,
+      "local_snapshot_span_ns": 752000,
+      "negotiated": [
+        {
+          "sack_permitted": true,
+          "ts": true
+        },
+        {
+          "sack_permitted": true,
+          "ts": true
+        }
+      ],
+      "prefix_B": 65160,
+      "reader": "after_covering_ack",
+      "rx_guest": {
+        "delta": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 0,
+          "DelayedACKs": 1,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 0,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        },
+        "post": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 1,
+          "DelayedACKs": 2,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 1,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 0,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        },
+        "pre": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 1,
+          "DelayedACKs": 1,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 1,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 0,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        }
+      },
+      "timer_snapshot": {
+        "remaining_user_ticks": 21,
+        "tr": 1
+      },
+      "tx_guest": {
+        "delta": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 0,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 0,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        },
+        "post": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 0,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 1,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        },
+        "pre": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 0,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 1,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        }
+      },
+      "tx_socket": {
+        "delta": {
+          "bytes_acked": 376,
+          "bytes_retrans": 0,
+          "data_segs_out": 1,
+          "dsack_dups": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "post": {
+          "bytes_acked": 589825,
+          "bytes_retrans": 0,
+          "ca_state": 0,
+          "cwnd": 102,
+          "data_segs_out": 414,
+          "dsack_dups": 0,
+          "mss_B": 1448,
+          "notsent_B": 0,
+          "options": 7,
+          "retransmits": 0,
+          "rto_us": 210000,
+          "rttvar_us": 10868,
+          "srtt_us": 6481,
+          "total_retrans": 0,
+          "total_rto": 0,
+          "unacked": 0
+        },
+        "pre": {
+          "bytes_acked": 589449,
+          "bytes_retrans": 0,
+          "ca_state": 0,
+          "cwnd": 102,
+          "data_segs_out": 413,
+          "dsack_dups": 0,
+          "mss_B": 1448,
+          "notsent_B": 0,
+          "options": 7,
+          "retransmits": 0,
+          "rto_us": 210000,
+          "rttvar_us": 415,
+          "srtt_us": 1203,
+          "total_retrans": 0,
+          "total_rto": 0,
+          "unacked": 0
+        },
+        "sent": {
+          "bytes_acked": 589449,
+          "bytes_retrans": 0,
+          "ca_state": 0,
+          "cwnd": 102,
+          "data_segs_out": 414,
+          "dsack_dups": 0,
+          "mss_B": 1448,
+          "notsent_B": 0,
+          "options": 7,
+          "retransmits": 0,
+          "rto_us": 210000,
+          "rttvar_us": 415,
+          "srtt_us": 1203,
+          "total_retrans": 0,
+          "total_rto": 0,
+          "unacked": 1
+        }
+      },
+      "verified_B": 589824
+    },
+    {
+      "events": [
+        {
+          "end": 65536,
+          "flags": 24,
+          "ns": 0,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "repeat": 0,
+          "seq": 65160,
+          "ts_delta": 0
+        },
+        {
+          "ack": 65536,
+          "dsack": false,
+          "echo_delta": 0,
+          "flags": 16,
+          "ns": 322803,
+          "options": [
+            1,
+            1,
+            8
+          ],
+          "sacks": [],
+          "ts_delta": 0
+        }
+      ],
+      "exact": true,
+      "local_snapshot_span_ns": 952000,
+      "negotiated": [
+        {
+          "sack_permitted": true,
+          "ts": true
+        },
+        {
+          "sack_permitted": true,
+          "ts": true
+        }
+      ],
+      "prefix_B": 65160,
+      "reader": "immediate",
+      "rx_guest": {
+        "delta": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 0,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 0,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        },
+        "post": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 1,
+          "DelayedACKs": 2,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 1,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 0,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        },
+        "pre": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 1,
+          "DelayedACKs": 2,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 1,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 0,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        }
+      },
+      "timer_snapshot": {
+        "remaining_user_ticks": 0,
+        "tr": 0
+      },
+      "tx_guest": {
+        "delta": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 0,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 0,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        },
+        "post": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 0,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 1,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        },
+        "pre": {
+          "DelayedACKLocked": 0,
+          "DelayedACKLost": 0,
+          "DelayedACKs": 0,
+          "TCPDSACKOfoSent": 0,
+          "TCPDSACKOldSent": 0,
+          "TCPFastRetrans": 0,
+          "TCPLossProbeRecovery": 0,
+          "TCPLossProbes": 1,
+          "TCPRetransFail": 0,
+          "TCPTimeouts": 0,
+          "rx_dropped": 0,
+          "rx_errors": 0,
+          "rx_fifo_errors": 0,
+          "rx_missed_errors": 0
+        }
+      },
+      "tx_socket": {
+        "delta": {
+          "bytes_acked": 376,
+          "bytes_retrans": 0,
+          "data_segs_out": 1,
+          "dsack_dups": 0,
+          "total_retrans": 0,
+          "total_rto": 0
+        },
+        "post": {
+          "bytes_acked": 589825,
+          "bytes_retrans": 0,
+          "ca_state": 0,
+          "cwnd": 102,
+          "data_segs_out": 414,
+          "dsack_dups": 0,
+          "mss_B": 1448,
+          "notsent_B": 0,
+          "options": 7,
+          "retransmits": 0,
+          "rto_us": 210000,
+          "rttvar_us": 418,
+          "srtt_us": 1080,
+          "total_retrans": 0,
+          "total_rto": 0,
+          "unacked": 0
+        },
+        "pre": {
+          "bytes_acked": 589449,
+          "bytes_retrans": 0,
+          "ca_state": 0,
+          "cwnd": 102,
+          "data_segs_out": 413,
+          "dsack_dups": 0,
+          "mss_B": 1448,
+          "notsent_B": 0,
+          "options": 7,
+          "retransmits": 0,
+          "rto_us": 210000,
+          "rttvar_us": 410,
+          "srtt_us": 1161,
+          "total_retrans": 0,
+          "total_rto": 0,
+          "unacked": 0
+        },
+        "sent": {
+          "bytes_acked": 589449,
+          "bytes_retrans": 0,
+          "ca_state": 0,
+          "cwnd": 102,
+          "data_segs_out": 414,
+          "dsack_dups": 0,
+          "mss_B": 1448,
+          "notsent_B": 0,
+          "options": 7,
+          "retransmits": 0,
+          "rto_us": 210000,
+          "rttvar_us": 410,
+          "srtt_us": 1161,
+          "total_retrans": 0,
+          "total_rto": 0,
+          "unacked": 1
+        }
+      },
+      "verified_B": 589824
+    }
+  ],
+  "schema": "eth06-qk-native-v1",
+  "scope": "TCP_NODELAY, eight paced warmup writes and prefix drain. 376 B separate send. Exact sequence relative to ninth block.",
+  "source": "QK-TCP ARM926 6.12.119"
+}

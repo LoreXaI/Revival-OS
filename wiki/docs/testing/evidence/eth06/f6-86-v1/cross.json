@@ -1,0 +1,454 @@
+{
+  "conditional_rx_per_frame": {
+    "frames": 1,
+    "groups": 1,
+    "map_B": 1536,
+    "metadata_zeroed_B": 180,
+    "payload_copy_before_gro_B": 0,
+    "refills": 1,
+    "unmap_B": 1536
+  },
+  "fit_allowed": false,
+  "limits": [
+    "84a process CPU includes endpoint work and receiver checks. TCP data counters include repeats.",
+    "Whole-host ticks include setup. Dual windows overlap. No per-port GRO or driver CPU attribution.",
+    "One core point at unchanged duration. Per-segment and per-processed prices are alternatives.",
+    "MEM-02 RX ranges assume successful refill and MTU 1500. No wire count derived from TCP.",
+    "84c PC interval encloses HTTPS. No isolated service control or observed AF_ALG counts.",
+    "Host counts check only the 8 MiB cap. Other S1 shapes assume eligibility and one successful pass per operation."
+  ],
+  "physical_84a": {
+    "same_total_bytes": {
+      "rx": {
+        "concurrent_minus_sequential_body_ns": -274619335,
+        "concurrent_minus_sequential_endpoint_cpu_ns": 61645290,
+        "two_singles_cpu_ns_per_segment": 17448.27308628197
+      },
+      "tx": {
+        "concurrent_minus_sequential_body_ns": -1213291960,
+        "concurrent_minus_sequential_endpoint_cpu_ns": 984086190,
+        "two_singles_cpu_ns_per_segment": 2567.992027767964
+      }
+    },
+    "windows": {
+      "rx_dual": {
+        "body_ns": 7360885075,
+        "dose_MiB": 512,
+        "endpoint_cpu_ns": 6565366945,
+        "endpoint_cpu_ns_per_segment": 17615.451751385142,
+        "global_ticks_100Hz": null,
+        "ids": [
+          "eth06-84a-rx-dual-ge0",
+          "eth06-84a-rx-dual-ge1"
+        ],
+        "overlap_ns": 7337161280,
+        "segment_counter": "data_segs_in",
+        "segments": 372705,
+        "sender_retrans": 616,
+        "sensitivity_ns_for_one_core_point": {
+          "per_processed": 2417.8442632374195,
+          "per_tcp_data_segment": 197.49896231604083
+        },
+        "softnet": {
+          "data_per_processed": 12.242313756405203,
+          "processed": 30444,
+          "segments_per_ipv4_skb": null,
+          "tcp_data_segments": 372705
+        }
+      },
+      "rx_ge0": {
+        "body_ns": 3576112055,
+        "dose_MiB": 256,
+        "endpoint_cpu_ns": 3216800865,
+        "endpoint_cpu_ns_per_segment": 17271.784977932413,
+        "global_ticks_100Hz": {
+          "busy": 358,
+          "busy_pct": 100.0,
+          "idle": 0,
+          "iowait": 0,
+          "softirq": 136,
+          "total": 358
+        },
+        "ids": [
+          "eth06-84a-rx-solo-ge0"
+        ],
+        "overlap_ns": null,
+        "segment_counter": "data_segs_in",
+        "segments": 186246,
+        "sender_retrans": 28,
+        "sensitivity_ns_for_one_core_point": {
+          "per_processed": 2454.9406569643716,
+          "per_tcp_data_segment": 192.01014008354542
+        },
+        "softnet": {
+          "data_per_processed": 12.785474016612891,
+          "processed": 14567,
+          "segments_per_ipv4_skb": null,
+          "tcp_data_segments": 186246
+        }
+      },
+      "rx_ge1": {
+        "body_ns": 4059392355,
+        "dose_MiB": 256,
+        "endpoint_cpu_ns": 3286920790,
+        "endpoint_cpu_ns_per_segment": 17624.523665260032,
+        "global_ticks_100Hz": {
+          "busy": 406,
+          "busy_pct": 100.0,
+          "idle": 0,
+          "iowait": 0,
+          "softirq": 141,
+          "total": 406
+        },
+        "ids": [
+          "eth06-84a-rx-solo-ge1"
+        ],
+        "overlap_ns": null,
+        "segment_counter": "data_segs_in",
+        "segments": 186497,
+        "sender_retrans": 53,
+        "sensitivity_ns_for_one_core_point": {
+          "per_processed": 2553.0769528301885,
+          "per_tcp_data_segment": 217.6652897901843
+        },
+        "softnet": {
+          "data_per_processed": 11.72937106918239,
+          "processed": 15900,
+          "segments_per_ipv4_skb": null,
+          "tcp_data_segments": 186497
+        }
+      },
+      "tx_dual": {
+        "body_ns": 3348627665,
+        "dose_MiB": 512,
+        "endpoint_cpu_ns": 1936264250,
+        "endpoint_cpu_ns_per_segment": 5213.869396393873,
+        "global_ticks_100Hz": null,
+        "ids": [
+          "eth06-84a-tx-dual-ge0",
+          "eth06-84a-tx-dual-ge1"
+        ],
+        "overlap_ns": 2642111065,
+        "segment_counter": "data_segs_out",
+        "segments": 371368,
+        "sender_retrans": 0,
+        "sensitivity_ns_for_one_core_point": {
+          "per_tcp_data_segment": 90.17006486827083
+        },
+        "softnet": null
+      },
+      "tx_ge0": {
+        "body_ns": 2282705075,
+        "dose_MiB": 256,
+        "endpoint_cpu_ns": 546401235,
+        "endpoint_cpu_ns_per_segment": 2947.2115633562753,
+        "global_ticks_100Hz": {
+          "busy": 180,
+          "busy_pct": 78.26086956521739,
+          "idle": 50,
+          "iowait": 0,
+          "softirq": 100,
+          "total": 230
+        },
+        "ids": [
+          "eth06-84a-tx-solo-ge0"
+        ],
+        "overlap_ns": null,
+        "segment_counter": "data_segs_out",
+        "segments": 185396,
+        "sender_retrans": 0,
+        "sensitivity_ns_for_one_core_point": {
+          "per_tcp_data_segment": 123.12590751688278
+        },
+        "softnet": null
+      },
+      "tx_ge1": {
+        "body_ns": 2279214550,
+        "dose_MiB": 256,
+        "endpoint_cpu_ns": 405776825,
+        "endpoint_cpu_ns_per_segment": 2188.7622646191026,
+        "global_ticks_100Hz": {
+          "busy": 134,
+          "busy_pct": 58.26086956521739,
+          "idle": 96,
+          "iowait": 0,
+          "softirq": 98,
+          "total": 230
+        },
+        "ids": [
+          "eth06-84a-tx-solo-ge1"
+        ],
+        "overlap_ns": null,
+        "segment_counter": "data_segs_out",
+        "segments": 185391,
+        "sender_retrans": 0,
+        "sensitivity_ns_for_one_core_point": {
+          "per_tcp_data_segment": 122.94094912913788
+        },
+        "softnet": null
+      }
+    }
+  },
+  "promotion": false,
+  "schema": "eth06-f6-cross-v1",
+  "services": {
+    "conditional_shapes": [
+      {
+        "bypassed_B": 50521072,
+        "direct_gather_B": 859712,
+        "message_accept": 14,
+        "message_calls": 1776,
+        "read_cap_B": 8388608,
+        "reads": 7,
+        "size_B": 51380224,
+        "stock_accept": 846,
+        "stock_calls": 3440,
+        "stock_gather_B": 51380784
+      },
+      {
+        "bypassed_B": 49784656,
+        "direct_gather_B": 1596608,
+        "message_accept": 26,
+        "message_calls": 1872,
+        "read_cap_B": 4194304,
+        "reads": 13,
+        "size_B": 51380224,
+        "stock_accept": 858,
+        "stock_calls": 3536,
+        "stock_gather_B": 51381264
+      },
+      {
+        "bypassed_B": 48311824,
+        "direct_gather_B": 3070400,
+        "message_accept": 50,
+        "message_calls": 2064,
+        "read_cap_B": 2097152,
+        "reads": 25,
+        "size_B": 51380224,
+        "stock_accept": 882,
+        "stock_calls": 3728,
+        "stock_gather_B": 51382224
+      },
+      {
+        "bypassed_B": 48066352,
+        "direct_gather_B": 3316032,
+        "message_accept": 54,
+        "message_calls": 2104,
+        "read_cap_B": 1966080,
+        "reads": 27,
+        "size_B": 51380224,
+        "stock_accept": 890,
+        "stock_calls": 3776,
+        "stock_gather_B": 51382384
+      },
+      {
+        "bypassed_B": 47943616,
+        "direct_gather_B": 3438848,
+        "message_accept": 56,
+        "message_calls": 2016,
+        "read_cap_B": 1835008,
+        "reads": 28,
+        "size_B": 51380224,
+        "stock_accept": 840,
+        "stock_calls": 3584,
+        "stock_gather_B": 51382464
+      },
+      {
+        "bypassed_B": 45366160,
+        "direct_gather_B": 6017984,
+        "message_accept": 98,
+        "message_calls": 2352,
+        "read_cap_B": 1048576,
+        "reads": 49,
+        "size_B": 51380224,
+        "stock_accept": 882,
+        "stock_calls": 3920,
+        "stock_gather_B": 51384144
+      },
+      {
+        "bypassed_B": 44875216,
+        "direct_gather_B": 6509248,
+        "message_accept": 106,
+        "message_calls": 2520,
+        "read_cap_B": 983040,
+        "reads": 53,
+        "size_B": 51380224,
+        "stock_accept": 942,
+        "stock_calls": 4192,
+        "stock_gather_B": 51384464
+      },
+      {
+        "bypassed_B": 43893328,
+        "direct_gather_B": 7491776,
+        "message_accept": 122,
+        "message_calls": 2424,
+        "read_cap_B": 851968,
+        "reads": 61,
+        "size_B": 51380224,
+        "stock_accept": 846,
+        "stock_calls": 3872,
+        "stock_gather_B": 51385104
+      },
+      {
+        "bypassed_B": 39352096,
+        "direct_gather_B": 12035968,
+        "message_accept": 196,
+        "message_calls": 3136,
+        "read_cap_B": 524288,
+        "reads": 98,
+        "size_B": 51380224,
+        "stock_accept": 980,
+        "stock_calls": 4704,
+        "stock_gather_B": 51388064
+      },
+      {
+        "bypassed_B": 27323968,
+        "direct_gather_B": 24071936,
+        "message_accept": 392,
+        "message_calls": 4704,
+        "read_cap_B": 262144,
+        "reads": 196,
+        "size_B": 51380224,
+        "stock_accept": 1176,
+        "stock_calls": 6272,
+        "stock_gather_B": 51395904
+      },
+      {
+        "bypassed_B": 4233052304,
+        "direct_gather_B": 63004608,
+        "message_accept": 1026,
+        "message_calls": 147504,
+        "read_cap_B": 8388608,
+        "reads": 513,
+        "size_B": 4296015872,
+        "stock_accept": 70674,
+        "stock_calls": 286800,
+        "stock_gather_B": 4296056912
+      },
+      {
+        "bypassed_B": 4170211472,
+        "direct_gather_B": 125886400,
+        "message_accept": 2050,
+        "message_calls": 155696,
+        "read_cap_B": 4194304,
+        "reads": 1025,
+        "size_B": 4296015872,
+        "stock_accept": 71698,
+        "stock_calls": 294992,
+        "stock_gather_B": 4296097872
+      },
+      {
+        "bypassed_B": 4044529808,
+        "direct_gather_B": 251649984,
+        "message_accept": 4098,
+        "message_calls": 172080,
+        "read_cap_B": 2097152,
+        "reads": 2049,
+        "size_B": 4296015872,
+        "stock_accept": 73746,
+        "stock_calls": 311376,
+        "stock_gather_B": 4296179792
+      },
+      {
+        "bypassed_B": 4027714976,
+        "direct_gather_B": 268475776,
+        "message_accept": 4372,
+        "message_calls": 174820,
+        "read_cap_B": 1966080,
+        "reads": 2186,
+        "size_B": 4296015872,
+        "stock_accept": 74294,
+        "stock_calls": 314664,
+        "stock_gather_B": 4296190752
+      },
+      {
+        "bypassed_B": 4008568160,
+        "direct_gather_B": 287635072,
+        "message_accept": 4684,
+        "message_calls": 168576,
+        "read_cap_B": 1835008,
+        "reads": 2342,
+        "size_B": 4296015872,
+        "stock_accept": 70236,
+        "stock_calls": 299680,
+        "stock_gather_B": 4296203232
+      },
+      {
+        "bypassed_B": 3793166480,
+        "direct_gather_B": 503177152,
+        "message_accept": 8194,
+        "message_calls": 196656,
+        "read_cap_B": 1048576,
+        "reads": 4097,
+        "size_B": 4296015872,
+        "stock_accept": 73746,
+        "stock_calls": 327760,
+        "stock_gather_B": 4296343632
+      },
+      {
+        "bypassed_B": 3759536816,
+        "direct_gather_B": 536828736,
+        "message_accept": 8742,
+        "message_calls": 209780,
+        "read_cap_B": 983040,
+        "reads": 4371,
+        "size_B": 4296015872,
+        "stock_accept": 78664,
+        "stock_calls": 349624,
+        "stock_gather_B": 4296365552
+      },
+      {
+        "bypassed_B": 3677058224,
+        "direct_gather_B": 619361088,
+        "message_accept": 10086,
+        "message_calls": 201708,
+        "read_cap_B": 851968,
+        "reads": 5043,
+        "size_B": 4296015872,
+        "stock_accept": 70596,
+        "stock_calls": 322728,
+        "stock_gather_B": 4296419312
+      },
+      {
+        "bypassed_B": 3290317088,
+        "direct_gather_B": 1006354304,
+        "message_accept": 16388,
+        "message_calls": 262208,
+        "read_cap_B": 524288,
+        "reads": 8194,
+        "size_B": 4296015872,
+        "stock_accept": 81940,
+        "stock_calls": 393312,
+        "stock_gather_B": 4296671392
+      },
+      {
+        "bypassed_B": 2284618304,
+        "direct_gather_B": 2012708608,
+        "message_accept": 32776,
+        "message_calls": 393312,
+        "read_cap_B": 262144,
+        "reads": 16388,
+        "size_B": 4296015872,
+        "stock_accept": 98328,
+        "stock_calls": 524416,
+        "stock_gather_B": 4297326912
+      }
+    ],
+    "cpu_overlap_ns": null,
+    "host_verified_read_cap_B": 8388608,
+    "pc_envelope_fraction": 0.6780315387625899,
+    "physical_84c": {
+      "envelope_end_margin_pc_ns": 988761130,
+      "https_duration_peer_ns": 1307085814,
+      "https_envelope_pc_ns": 2082553807,
+      "latency_delta_ns": null,
+      "smb_sink_span_pc_ns": 3071470408
+    }
+  },
+  "sources": {
+    "eth06/gro-v1/h3.json": "494bb71f53cbad68e2cc6a5f2d467eded71a8eb04c8e7339d92a5827141a91bd",
+    "eth06/mixed84-v1/mixed.json": "6ca63bad6e633b9505535f49888e79b75a6e7c6f5e11e5e294dd875aa215e0be",
+    "eth06/turn84-v1/plateau-84a.json": "8c4850469e741d21153e5bb8f485e41840cfc709a7f7664f181730ec1e6bf065",
+    "mem03-close/v1/host.json": "fda1d844e5d30294af61fde2a4f27f3cd1c126e94da5200ce69cc030fdbde3a2"
+  }
+}

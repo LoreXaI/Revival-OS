@@ -1,0 +1,205 @@
+{
+  "ack_advance_B": {
+    "1824": 1,
+    "20648": 4,
+    "22096": 1,
+    "23544": 1,
+    "3272": 3,
+    "376": 3,
+    "4720": 1,
+    "56848": 2,
+    "58296": 7,
+    "59744": 80,
+    "61192": 150,
+    "62640": 214,
+    "65536": 44,
+    "9064": 1
+  },
+  "contexts": {
+    "original_poll": 3,
+    "other_poll": 1,
+    "outside": 508
+  },
+  "covering_acks": 512,
+  "driver_tx": 1004,
+  "fit_allowed": false,
+  "other_max_lag_ns": 3549920,
+  "parent_sha256": "e6abe8a8e5d4066229c29f51fe2a4c84684a1e082331f86b7579f1aeb111d212",
+  "post_hoc": true,
+  "repeat_poll_blocks": [
+    189
+  ],
+  "sample": {
+    "advance_B": 59744,
+    "block": 189,
+    "context": "other_poll",
+    "in_repeat_poll": true,
+    "lag_ns": 3992275
+  },
+  "schema": "eth06-f6-tail-v1",
+  "scope": "One NAS clock. Timeline from previous ACK. RX rows only for the two tails. Temporal containment in poll, no kernel stack trace, SACK option or sender timer.",
+  "stream": "594ecc58e1094be1122f745fd44c0e587d239f97b4faa21444d04780abe7030f",
+  "timeline": [
+    {
+      "ack_relative_B": -59744,
+      "flags": 16,
+      "kind": "tx",
+      "length_B": 0,
+      "offset_ns": -379515,
+      "poll_relative": -3
+    },
+    {
+      "ack_relative_B": null,
+      "flags": null,
+      "kind": "irq",
+      "length_B": null,
+      "offset_ns": -369570,
+      "poll_relative": -3
+    },
+    {
+      "ack_relative_B": null,
+      "flags": null,
+      "kind": "poll_begin",
+      "length_B": null,
+      "offset_ns": -362735,
+      "poll_relative": -2
+    },
+    {
+      "ack_relative_B": null,
+      "flags": null,
+      "kind": "poll_end",
+      "length_B": null,
+      "offset_ns": -354590,
+      "poll_relative": -2
+    },
+    {
+      "ack_relative_B": null,
+      "flags": null,
+      "kind": "irq",
+      "length_B": null,
+      "offset_ns": -336875,
+      "poll_relative": -2
+    },
+    {
+      "ack_relative_B": null,
+      "flags": null,
+      "kind": "poll_begin",
+      "length_B": null,
+      "offset_ns": -333295,
+      "poll_relative": -1
+    },
+    {
+      "ack_relative_B": null,
+      "flags": null,
+      "kind": "poll_end",
+      "length_B": null,
+      "offset_ns": -138765,
+      "poll_relative": -1
+    },
+    {
+      "ack_relative_B": null,
+      "flags": null,
+      "kind": "irq",
+      "length_B": null,
+      "offset_ns": -85845,
+      "poll_relative": -1
+    },
+    {
+      "ack_relative_B": null,
+      "flags": null,
+      "kind": "poll_begin",
+      "length_B": null,
+      "offset_ns": -80555,
+      "poll_relative": 0
+    },
+    {
+      "ack_relative_B": null,
+      "flags": 24,
+      "kind": "rx",
+      "length_B": 376,
+      "offset_ns": 0,
+      "poll_relative": 0
+    },
+    {
+      "ack_relative_B": null,
+      "flags": null,
+      "kind": "poll_end",
+      "length_B": null,
+      "offset_ns": 50935,
+      "poll_relative": 0
+    },
+    {
+      "ack_relative_B": null,
+      "flags": null,
+      "kind": "irq",
+      "length_B": null,
+      "offset_ns": 163810,
+      "poll_relative": 0
+    },
+    {
+      "ack_relative_B": null,
+      "flags": null,
+      "kind": "poll_begin",
+      "length_B": null,
+      "offset_ns": 168635,
+      "poll_relative": 1
+    },
+    {
+      "ack_relative_B": null,
+      "flags": null,
+      "kind": "poll_end",
+      "length_B": null,
+      "offset_ns": 170690,
+      "poll_relative": 1
+    },
+    {
+      "ack_relative_B": null,
+      "flags": null,
+      "kind": "irq",
+      "length_B": null,
+      "offset_ns": 3935500,
+      "poll_relative": 1
+    },
+    {
+      "ack_relative_B": null,
+      "flags": null,
+      "kind": "poll_begin",
+      "length_B": null,
+      "offset_ns": 3941195,
+      "poll_relative": 2
+    },
+    {
+      "ack_relative_B": null,
+      "flags": 24,
+      "kind": "rx",
+      "length_B": 376,
+      "offset_ns": 3947170,
+      "poll_relative": 2
+    },
+    {
+      "ack_relative_B": 0,
+      "flags": 16,
+      "kind": "tx",
+      "length_B": 0,
+      "offset_ns": 3992275,
+      "poll_relative": 2
+    },
+    {
+      "ack_relative_B": null,
+      "flags": null,
+      "kind": "irq",
+      "length_B": null,
+      "offset_ns": 4001450,
+      "poll_relative": 2
+    },
+    {
+      "ack_relative_B": null,
+      "flags": null,
+      "kind": "poll_end",
+      "length_B": null,
+      "offset_ns": 4004815,
+      "poll_relative": 2
+    }
+  ],
+  "window": 7
+}
