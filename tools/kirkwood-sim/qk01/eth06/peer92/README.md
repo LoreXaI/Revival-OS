@@ -40,3 +40,45 @@ Per ogni ARM del guest (solo 10005–10008), passare al loader qk92, IP locale, 
 ## Come riutilizzare i dati
 
 `replay.flow` accetta metadati decodificati di una connessione con SYN in entrambi i versi e consegne osservate sullo stesso clock monotono del PC. Ricostruisce intervalli relativi, ripetizioni, ACK, SACK/DSACK, chiusura dei buchi, finestre grezze e stato delle consegne. Per il confronto con F2.5 usare `join_ranges` solo dopo aver verificato direzione, sessione e origine di sequenza comune. Se esiste un proxy usare il socket lato rete. Conservare tutti i candidati in caso di ripetizione. Non sottrarre clock di host diversi. Per il TCP a blocchi usare 65536, per SMB ricavare le frontiere delle READ dal proxy. Una copia locale o un aggregato GSO non provano il numero di frame sul cavo. L'assenza di eventi richiede anche il controllo dei contatori di scarto, del percorso scelto e della copertura.
+
+## Come invertire QK-TCP con 8139cp e virtio-net?
+
+Per il lotto 93 usare la stessa immagine ARM926 VersatilePB 6.12.119 con
+8139CP e VIRTIO_NET built-in. A partire dal .config QK RAID1 abilitare
+VIRTIO_PCI, VIRTIO_PCI_LEGACY e VIRTIO_NET, quindi olddefconfig e zImage.
+Conservare il diffconfig e i digest. La configurazione è comune ai due avvii.
+Il campo images.kernel del costruttore storico controlla ancora il prerequisito
+QK originale. Per la nuova zImage fanno fede il parametro passato a QEMU, il
+piano e la verifica closed.kernel. smb93.py va eseguito dal worktree di
+laboratorio con gli ingressi privati di 86. Lo stato del RAID è sintetico.
+
+Ricompilare observer.c senza le opzioni TAP e SENDER, confezionare con pack93.py
+e conservare l'output in privato. Il responsabile B crea un namespace nuovo per
+ciascun avvio, con solo loopback e una coda TAP effimera qk93 con NAPI, NO_PI,
+senza FRAGS, intestazioni vnet o vhost. MTU 1500 e GRO attivo. Passa al processo
+guest senza privilegi il descrittore aperto, piano e destinazione nuova.
+Il protocollo richiede quattro cicli ARM 445, READY, STOP, STOPPED e termina
+con la conferma esatta di check_root seguita da DONE. Il dump QEMU è privato
+anche con prefisso a 128 B. Il caricatore libbpf conserva soltanto metadati.
+Piano per ogni NIC, GET da RAM di 49 MiB con max read 8 e 1 MiB a QD1,
+poi 1 e 8 MiB con finestra predefinita. Il nome del modulo virtio_net e
+quello di 8139cp sono verificati da sysfs. Nessuna interfaccia del NAS.
+
+Da qk01, per un replay senza privilegi sul deposito privato di B
+
+```sh
+python3 -B -m eth06.peer92.reduce93 "$T/rtl-output-02" "$T/inverse-captures-02" 8139cp
+python3 -B -m eth06.peer92.reduce93 "$T/virtio-output-02" "$T/inverse-captures-02" virtio-net
+python3 -B -m unittest discover -s eth06/peer92 -t .
+```
+
+Verificare prima gli SHA nel deposito e i digest dei due PCAP in delivery.json.
+Il replay usa gli intervalli del simulatore, i metadati del socket e la
+proiezione delivery92. La cronologia di consegna è relativa al begin del client
+sullo stesso CLOCK_MONOTONIC. Le sequenze sono relative a ISN+1 per verso.
+Un intervallo tra due sink include tutto il traffico TCP dati del server che vi
+cade, anche se riguarda altre READ. I tempi to_ack_ns misurano il primo ACK
+cumulativo osservato sul Ryzen dopo i dati. Il dump QEMU serve solo al confronto
+degli header e dell'ordine per verso. I contatori di scheda del guest restano
+separati dai segmenti TCP sul TAP. Gli scarti RX del guest possono riguardare
+il ritorno anche a catture concordi. Nessun fit dei coefficienti fisici.
