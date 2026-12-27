@@ -1,0 +1,43 @@
+{
+  "attachments": {
+    "linee.csv": "f8fe7a40a79cb498ba574575e156c890f0381715751e9be69f8c26511729bede",
+    "qualifica.json": "3c592cdaa23b599e8238b96f59f57d31242879e91d394dd8efcf4de20041cdbd"
+  },
+  "reproduce": [
+    "sha256sum -c SHA256SUMS.txt",
+    "Confrontare le punte di linee.csv con i tag dereferenziati nel clone completo della candidata mediante tools/consolidation-191/verify-archive.py.",
+    "Confrontare il riscontro fisico con avvio.json e la distinta con composition.json. Le ricevute originali restano nel laboratorio privato."
+  ],
+  "sources": {
+    "wiki/docs/testing/evidence/eth06/close-95-v1/manifest.json": {
+      "commit": "83771aa2cf2caae6d3882467ec2d6bbd01a4a7a4",
+      "sha256": "2e0ace7c2c9b1c2e39da967cfb73f8227b669eb2bcd86fdcef930e786713e6ac"
+    },
+    "wiki/docs/testing/evidence/p4/consolidamento-96-v1/composition.json": {
+      "commit": "a10ad8e6b058a84cb33755b7400c7bc6ce863b56",
+      "sha256": "8753aeb4cb1dd0a606d899ade4aa7a28f24e6b627808a97a394b85085f6eab60"
+    },
+    "wiki/docs/testing/evidence/p4/consolidamento-96-v1/decision95.json": {
+      "commit": "a10ad8e6b058a84cb33755b7400c7bc6ce863b56",
+      "sha256": "2fe9837781a9a8106bd80128c95b2b01ab12bc1e3f7bc31d92eb8ae14a4cda84"
+    },
+    "wiki/docs/testing/evidence/p4/consolidamento-96-v1/manifest.json": {
+      "commit": "a10ad8e6b058a84cb33755b7400c7bc6ce863b56",
+      "sha256": "08fee4e1c2d72346d38a8fd4af698fc4fd80897a4bc6f31aea0f29e7500afb04"
+    },
+    "wiki/docs/testing/evidence/p4/installazione-96-v1/avvio.json": {
+      "commit": "a10ad8e6b058a84cb33755b7400c7bc6ce863b56",
+      "sha256": "91f6eee434b35bf294e24824a62dcaf41993127ba9cfd2325ecdc52481e2c2fc"
+    },
+    "wiki/docs/testing/evidence/p4/installazione-96-v1/manifest.json": {
+      "commit": "a10ad8e6b058a84cb33755b7400c7bc6ce863b56",
+      "sha256": "197aa6f22fb55478a7cf53d822d4641ecc5b77643d9292bc396f9dfaa8593b81"
+    },
+    "wiki/docs/testing/evidence/p4/installazione-96-v1/rami.csv": {
+      "commit": "a10ad8e6b058a84cb33755b7400c7bc6ce863b56",
+      "sha256": "58bdfe316cd750382e6ccfecb220d9d90a19f4194e674a5f449c78f9257aa986"
+    }
+  },
+  "topic": "laboratorio",
+  "version": "p4-96"
+}

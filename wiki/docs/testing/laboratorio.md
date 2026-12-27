@@ -1,10 +1,31 @@
 # Laboratorio e ricerca
 
-**TS-419P+ · 26 dicembre 2026.** Il registro segue le ricerche verso la 1.91. Per il sistema distribuito consultare la [qualifica della 1.90](v1.90.md). Il [metodo di laboratorio](metodo-laboratorio.md) spiega quali conclusioni si possono trarre da ciascun ambiente.
+**TS-419P+ · 27 dicembre 2026.** Il registro segue le ricerche verso la 1.91. Per il sistema distribuito consultare la [qualifica della 1.90](v1.90.md). Il [metodo di laboratorio](metodo-laboratorio.md) spiega quali conclusioni si possono trarre da ciascun ambiente.
 
 Le prove sul NAS, i controlli funzionali in QEMU e le stime del simulatore hanno scopi diversi. Le righe collegano il dossier alla revisione esaminata. Le campagne in corso riportano solo risultati già documentati.
 
 **Sigle del registro.** RX e TX indicano ricezione e trasmissione. NAPI è il meccanismo Linux che elabora gli eventi di rete con un budget per ciclo. MD gestisce il RAID software di Linux. C2 è il profilo Ethernet con crediti separati per ricezione, recupero TX e rifornimento dei buffer RX. H3 aggiunge le guardie usate nella r5. S0 è il percorso Samba precedente. S1 usa il percorso incrementale di cifratura delle risposte idonee. QK-01 collega le catture del guest ARM926 al simulatore Kirkwood. K5 e K6 identificano le campagne e i relativi contratti di scambio dati.
+
+## Candidata 1.91 · composizione 96
+
+**Il TS-419P+ ha avviato la [candidata sperimentale 96](https://github.com/LoreXaI/Revival-OS/blob/a10ad8e6b058a84cb33755b7400c7bc6ce863b56/wiki/docs/testing/p4.md).** La stabile rimane 1.90. La sigla 1.91-rc1 è comune a più prove. Per identificare questa versione verificare il kernel e la root USB. Il [changelog della candidata](https://github.com/LoreXaI/Revival-OS/blob/a10ad8e6b058a84cb33755b7400c7bc6ce863b56/wiki/docs/changelog.md) separa le modifiche dagli aspetti ancora in qualifica.
+
+| Ambito | Esito e limite |
+| --- | --- |
+| Avvio e recupero | Coppia NOR verificata con due riletture. Installazione p1 dal soccorso in RAM sulla stessa USB, p2 e GPT conservate. RAID1 sano, protezione fresca, servizi presenti, GE0 a 1 Gb/s. Ripiego originale preparato, ritorno della p1 verificato in ARM926. |
+| Ethernet | H3 riabilita le IRQ solo a completamento NAPI accettato. Riconnessione e spostamento dei listener Samba e NFS verificati nel guest. GE1 scollegata al controllo finale sul NAS. |
+| Storage | DTB SATA-01B e modulo ext4 con rilevamento dell’arresto forzato. Recupero dei risvegli attraverso una risposta incerta entro 75 s verificato con SMART simulato. eSATA, baie e LED restano da verificare. |
+| Prestazioni | Il [turno ETH-06 95](https://github.com/LoreXaI/Revival-OS/blob/83771aa2cf2caae6d3882467ec2d6bbd01a4a7a4/wiki/docs/testing/eth06-f6.md#quali-patch-superano-il-confronto-applicativo) si chiude con sei finestre ammesse, tre diagnostiche e tre mai avviate. R1 e riciclo TX restano sperimentali. SMB 1 MiB è separata dai cambiamenti già integrati. Resta aperta la coerenza SD1 per la copia lunga. |
+
+[Esito essenziale della 96](evidence/laboratorio/p4-96/qualifica.json) · [Linee e tag di archivio](evidence/laboratorio/p4-96/linee.csv) · [Fonti e verifica](evidence/laboratorio/p4-96/manifest.json) · [Impronte](evidence/laboratorio/p4-96/SHA256SUMS.txt)
+
+### Dove prosegue il lavoro?
+
+- `main` conserva la documentazione ufficiale e la distribuzione stabile. `maintenance/1.90` segue le correzioni della 1.90.
+- `candidate/1.91` è la sola linea integrata. [Manifesto dei rami e dei residui](https://github.com/LoreXaI/Revival-OS/blob/a10ad8e6b058a84cb33755b7400c7bc6ce863b56/wiki/docs/testing/evidence/p4/installazione-96-v1/rami.csv). Il riferimento storico a `feature/manager-workload` riguarda i sorgenti desktop già integrati. Per le versioni distribuite consultare la [guida Manager](../flows/manager.md).
+- [experimental/kirkwood-sim](https://github.com/LoreXaI/Revival-OS/tree/83771aa2cf2caae6d3882467ec2d6bbd01a4a7a4/tools/kirkwood-sim) conserva simulatore, dataset, strumenti, esiti negativi e [ponte ARM926 QK-01](https://github.com/LoreXaI/Revival-OS/tree/83771aa2cf2caae6d3882467ec2d6bbd01a4a7a4/tools/kirkwood-sim/qk01). L’origine del ponte, `174b2cf`, è già nella sua storia.
+
+Per le 19 linee archiviate usare il prefisso `archive/191-96/` seguito dal nome precedente completo. I tag fissano la storia e consentono di ricreare una linea di lavoro. Nessuno di questi tag identifica un firmware installabile. I vecchi riferimenti delle campagne rimangono nelle edizioni storiche con le rispettive impronte.
 
 ## Candidata 1.91 r5
 

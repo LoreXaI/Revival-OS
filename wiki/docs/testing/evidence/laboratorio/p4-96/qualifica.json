@@ -1,0 +1,66 @@
+{
+  "build": {
+    "dtb": "5864b79f62f17c212a2459d99eed70e85aee853463e56a6f064c7c7d67e96c9a",
+    "ext4": "bb83c1c65ca43caaa930206fa53558539f88d9eb3cc4db311fcdf47e1a9c1672",
+    "forward": "ec53dde349cdddf75a1e0826d65916186d1b6cc6eeeba1ae9cee4a63dda08f87",
+    "prefix_free_B": 169804,
+    "rollback": "d0d61949b27ddd063a57990e44c816588af9ac43f9a0b5c47b0c2db392e6e129",
+    "rootfs": "217a04359f43607524f885fec439ab102dbcc9854ce5780844b66fe95ff0a86b",
+    "uImage": "6f23c4f91ce9e44790cc3d2f8df6906eb9bcb3928587a40f28e1a9118e3a3b2a"
+  },
+  "limits": [
+    "SMB 1 MiB, SD1, Windows 4 GB",
+    "hardware eSATA and bay/LED mapping",
+    "link reconnection under load and NAPI stop/reopen"
+  ],
+  "origin": "TS-419P+, boot and supervision only",
+  "p1": "5bec08e69cad18944475978bb5659edbe7901f2f9f8ba8b64266087f457bed9d",
+  "posted": {
+    "GE0_Mbps": 1000,
+    "GE1": "down, no IPv4",
+    "errors_count": 0,
+    "forced_shutdown": 0,
+    "guard_fresh": true,
+    "p2": "bound to same USB",
+    "pc_monotonic_duration_ns": 10182412203,
+    "processes": [
+      "smbd",
+      "nfsd",
+      "rtorrent",
+      "dropbear",
+      "crond",
+      "lighttpd"
+    ],
+    "raid": "RAID1, 2/2, idle, rw",
+    "root": "p1 ro",
+    "status": "pass",
+    "thermal_ready": true
+  },
+  "prior_eth06": {
+    "accepted": [
+      1,
+      2,
+      3,
+      4,
+      7,
+      8
+    ],
+    "diagnostic": [
+      5,
+      6,
+      9
+    ],
+    "performance_promotions": [],
+    "unstarted": [
+      10,
+      11,
+      12
+    ]
+  },
+  "recovery": {
+    "nor_readbacks": 2,
+    "p1_rollback": "ARM926 guest only",
+    "p2_gpt": true
+  },
+  "scope": "experimental 1.91, 96"
+}

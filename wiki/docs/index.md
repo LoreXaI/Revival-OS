@@ -1,6 +1,6 @@
 # Revival OS
 
-**Documentazione ufficiale.** Consulta la [stabile 1.90](testing/v1.90.md), la [candidata 1.91 r5](testing/laboratorio.md#candidata-191-r5) o le [campagne sperimentali](testing/laboratorio.md). L’ultima anteprima sorgente pubblicata è la [1.91-rc1 r4](https://github.com/LoreXaI/Revival-OS/releases/tag/v1.91-rc1-r4).
+**Documentazione ufficiale.** Consulta la [stabile 1.90](testing/v1.90.md), la [candidata 1.91 · composizione 96](testing/laboratorio.md#candidata-191-composizione-96), le [campagne sperimentali](testing/laboratorio.md) e il [registro dei rami](testing/laboratorio.md#dove-prosegue-il-lavoro). L’ultima anteprima sorgente pubblicata è la [1.91-rc1 r4](https://github.com/LoreXaI/Revival-OS/releases/tag/v1.91-rc1-r4).
 
 Revival OS è un sistema operativo Linux per riportare in servizio il NAS QNAP TS-419P+. Il rilascio sorgente **1.90** usa il profilo TS-419P+ basato su Linux 6.12.119 e Buildroot 2025.02.20 per Kirkwood ARMv5. [Note del rilascio 1.90](https://github.com/LoreXaI/Revival-OS/blob/main/docs/releases/v1.90.md)
 
