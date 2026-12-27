@@ -6,7 +6,9 @@ Prima raccolta delle modifiche rispetto alla [stabile 1.90](testing/v1.90.md). I
 
 ### Dopo la composizione 96
 
-- **[Dashboard 1.91](testing/console-191.md)**. Integrate nei sorgenti le viste della dashboard, il modello locale delle risorse e la guida ai LED. La riproduzione di una prova importata è locale. Il lampeggio fisico resta da qualificare.
+- **[Dashboard 1.91](testing/console-191.md)**. I sorgenti integrano le nuove viste, il modello locale delle risorse e la guida alle baie. Il frontale SVG riproduce sul PC una prova importata. La versione installata sul NAS resta la 96.
+- **[Identifica disco](testing/console-191.md#quale-comportamento-e-previsto-dopo-la-qualifica)**. Scelto il LED verde di attività per i dischi installati. Dopo la qualifica fisica, il comando è previsto immediato per un disco attivo e con conferma esplicita per un disco in standby. Per un vano vuoto basta il frontale grafico. Il pilotaggio dei LED rossi è rinviato alla gestione hardware e allarmi.
+- **[Percorso verso l’uso quotidiano](testing/p4.md#come-si-passa-dalla-96-alla-191-consolidata)**. Resta da completare la modifica BitTorrent prima di fissare la build per la prova ARM926 di aggiornamento e ritorno alla 96. L’installazione ordinaria prevista lascia invariata la NOR.
 
 ### Candidata 96 sul TS-419P+
 

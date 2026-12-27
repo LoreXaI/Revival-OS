@@ -125,6 +125,21 @@ Il primo carico passa da 202 480 a 203 310 byte in sette asset, sotto il limite 
 
 [Disco selezionato](evidence/dashboard/identify-v1/identify.png) · [Guida a 320 pixel](evidence/dashboard/identify-v1/empty.png) · [Risultati](evidence/dashboard/identify-v1/results.json) · [Manifesto](evidence/dashboard/identify-v1/manifest.json) · [Impronte](evidence/dashboard/identify-v1/SHA256SUMS.txt)
 
+### Quale comportamento è previsto dopo la qualifica?
+
+La scelta per **Identifica disco** è il LED verde di attività del disco installato. Il comando fisico resta da implementare dopo la [prova delle porte 1 e 2](p4.md#come-si-passa-dalla-96-alla-191-consolidata). La qualifica deve dimostrare che il segnale è riconoscibile e attribuibile al solo membro scelto. L’esito su due porte non qualifica automaticamente le altre due.
+
+| Stato al momento del comando | Comportamento previsto |
+| --- | --- |
+| Disco attivo, identità e porta confermate | Un clic avvia subito la breve sequenza sul disco selezionato. Il frontale SVG segue la sequenza. |
+| Disco in standby | Prima di qualsiasi lettura mostrare «Identificare questo disco potrebbe risvegliarlo. Vuoi continuare?». Procedere solo con **Identifica disco**. **Annulla** lascia il disco a riposo. |
+| Vano vuoto confermato | Mostrare la posizione sul frontale. Nessuna lettura e nessun lampeggio. |
+| Stato energetico incerto, identità cambiata o posizione ambigua | Sospendere la richiesta e spiegare quale informazione manca. Un disco non rilevato non dimostra che il vano sia vuoto. |
+
+Al momento dell’esecuzione il servizio dovrà ricontrollare identità, stato energetico, protezioni e attività concorrenti. Se il disco è passato in standby, chiedere conferma. Una conferma non si trasferisce a un disco sostituito. Le letture dovranno terminare autonomamente anche se si chiude il browser. Nessun aggiornamento periodico aggiuntivo per animare il frontale.
+
+Il pilotaggio dei LED rossi è rinviato a una futura revisione della gestione hardware e degli allarmi. La guida manuale rimane disponibile per il laboratorio. La qualifica della dashboard prosegue senza interventi sulla NOR.
+
 ### Si può fare lampeggiare il verde leggendo un disco in rotazione?
 
 Una lettura diretta su un membro può generare attività visibile. Leggere il volume MD lascerebbe al RAID la scelta del membro. La cache del disco, la temporizzazione dell'indicatore e il traffico concorrente rendono incerto il risultato visivo. `O_DIRECT` evita la cache delle pagine del sistema operativo. Può spostare il termine dello standby o risvegliare il disco. Anche dopo una verifica ATA riuscita il firmware può cambiare stato prima della lettura. Per questo la prova controllata resta esterna alla dashboard e alla p1. Un vincolo assoluto di zero risvegli esclude la prova attiva.

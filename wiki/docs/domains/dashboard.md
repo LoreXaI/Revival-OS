@@ -41,6 +41,8 @@ Per una prima configurazione Samba, apri **File e accessi → Utenti Samba** dop
 
 ### Dischi e volumi
 
+**Identifica disco** nella dashboard successiva alla 96 apre il risultato di una prova già registrata e ne riproduce il ritmo sul frontale. Aprire il risultato non invia letture ai dischi. **Verifica baie** apre la guida anche se i vani sono vuoti. Per il futuro comando fisico e la conferma in standby consulta [Identificazione con il LED verde](../testing/console-191.md#quale-comportamento-e-previsto-dopo-la-qualifica).
+
 Nella candidata 1.91 (4ea6c1b), **Panoramica** mostra il frontale una sola volta. Seleziona un disco per vedere a quale volume appartiene. **SMART** apre la scheda del disco e permette di confrontarla con le altre. **Gestione RAID** apre configurazione, partizioni e operazioni consentite. La scelta del disco nel piano resta esplicita. I collegamenti precedenti e il pulsante Indietro continuano a funzionare.
 
 Il primo inventario completo del controller 7042 legge da sysfs il numero di porta SATA e, quando disponibile, l’identità WWID usata da SMART. Il servizio conserva in RAM la corrispondenza per quella connessione. Un nuovo inserimento o un riavvio cambia la chiave. La cache serve solo alla visualizzazione. Non aggiunge interrogazioni SMART, timer o risvegli programmati. Se manca il numero della porta, la vista mostra i dischi rilevati con il nome ATA disponibile. L’ordine di Linux non identifica i vassoi. La sequenza di [avvio dei dischi](../testing/bay-01.md) è una verifica separata.
