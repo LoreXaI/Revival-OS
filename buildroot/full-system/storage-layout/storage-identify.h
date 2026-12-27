@@ -133,6 +133,9 @@ static bool identify_ready(const struct identify_request *q)
         !path_present("/run/revival-supervision/shutdown") &&
         !path_present("/run/revival-supervision/maintenance") &&
         !path_present("/run/revival-storage-maintenance/active") &&
+        /* The normal maintenance gate can coexist with a SMART warning.
+         * The publisher removes active-alert when the episode clears. */
+        !path_present("/run/revival-storage-events/active-alert") &&
         !path_present("/run/revival-storage-health/stopping") &&
         !path_present(STATE "/" PENDING) && !path_present(STATE "/" HOLD) &&
         !replacement_pending("primary") && identify_idle(POWERLK) && identify_idle(RAIDLK) &&
@@ -175,13 +178,15 @@ static bool identify_sleeping(unsigned role,const struct disk *disk,const char *
         stamp<=uptime_seconds() && uptime_seconds()-stamp<15;
 }
 
-static void identify_read(const struct identify_request *q,int fd,off_t offset)
+static void identify_read(const struct identify_request *q,int fd,off_t offset,uint64_t last_start)
 {
     unsigned char page[4096] __attribute__((aligned(4096)));
     uint64_t seq;
     if (!identify_ready(q)) reject(CONFLICT,"identify_interlock");
     if (ioctl(fd,BLKGETDISKSEQ,&seq) || seq!=q->disk->sequence)
         reject(CONFLICT,"identify_changed");
+    /* Include admission time in the same start window as the lab pulse. */
+    if (identify_ms()>last_start) reject(UNAVAILABLE,"identify_io_failed");
     ssize_t n=pread(fd,page,sizeof(page),offset);
     explicit_bzero(page,sizeof(page));
     if (n!=sizeof(page) || identify_ms()>=q->deadline) reject(UNAVAILABLE,"identify_io_failed");
@@ -193,9 +198,9 @@ static void identify_signal(const struct identify_request *q,int fd)
     for (unsigned i=0;i<8;i++) {
         uint64_t due=start+100*i;
         struct timespec when={due/1000,(long)(due%1000)*1000000L};
-        if (clock_nanosleep(CLOCK_BOOTTIME,TIMER_ABSTIME,&when,NULL) || identify_ms()>due+20)
+        if (clock_nanosleep(CLOCK_BOOTTIME,TIMER_ABSTIME,&when,NULL))
             reject(UNAVAILABLE,"identify_io_failed");
-        identify_read(q,fd,(8+i)*MIB);
+        identify_read(q,fd,(8+i)*MIB,due+20);
         if (identify_ms()>due+50) reject(UNAVAILABLE,"identify_io_failed");
     }
 }
@@ -258,7 +263,7 @@ static void identify_response(json_t *body)
     json_auto_t *rate=json_pack("{s:I}","until",(json_int_t)uptime_seconds()+15);
     if (!rate || !save_record(runtime,"identify.json",rate)) reject(CONFLICT,"identify_interlock");
     if (power==POWER_STANDBY) {
-        identify_read(&q,fd,7*MIB);
+        identify_read(&q,fd,7*MIB,q.deadline-1);
         if (!identify_ready(&q)) reject(CONFLICT,"identify_interlock");
         if (identify_power(whole)!=POWER_SPINNING) reject(UNAVAILABLE,"identify_power_unknown");
     }

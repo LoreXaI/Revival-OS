@@ -119,6 +119,7 @@ static int fake_ioctl(int fd,unsigned int op,void *arg)
 {
     if (op==BLKGETDISKSEQ) {
         assert(fd==8);
+        if (CASE("late")) ticks+=21;
         *(uint64_t *)arg=CASE("swap") && reads>=3?42:41;
         return 0;
     }
@@ -151,7 +152,8 @@ static bool fake_permit(struct revival_ticket *t)
 
 static bool fake_present(const char *name)
 {
-    return (CASE("cooldown") && strstr(name,"identify.json")) ||
+    return (CASE("alert") && reads==2 && strstr(name,"active-alert")) ||
+           (CASE("cooldown") && strstr(name,"identify.json")) ||
            (CASE("maintenance") && strstr(name,"maintenance"));
 }
 
@@ -201,6 +203,14 @@ int main(int argc,char **argv)
         for (size_t i=0;i<inv.count;i++) json_array_append_new(disks,fake_key(&inv.disks[i]));
         json_t *status=json_object();
         identify_capabilities(&inv,disks,status);
+        if (CASE("budget")) {
+            char payload[8001];
+            memset(payload,'x',sizeof(payload)-1);
+            payload[8000]=0;
+            json_object_set_new(status,"payload",json_string(payload));
+            json_object_set(status,"disks",disks);
+            finish_response(OK,status,disks);
+        }
         finish(OK,status);
     }
     json_t *body=json_loads(argv[3],JSON_REJECT_DUPLICATES,NULL);

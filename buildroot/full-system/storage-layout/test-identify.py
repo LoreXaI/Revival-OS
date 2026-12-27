@@ -42,6 +42,7 @@ with tempfile.TemporaryDirectory() as work:
             check("active", status={"identify_ports": [1]})
         else:
             check("active", status={"identify_ports": [1, 2]})
+            check("budget", status={"payload": "x"*8000, "disks": [{}, {}]})
             for why in ("absent", "bad_profile", "lcd", "pci", "dt", "bdf", "incomplete"):
                 check(why, status={})
                 check(why, "identify_unsupported", rc=4)
@@ -65,6 +66,8 @@ with tempfile.TemporaryDirectory() as work:
             for why in ("detached", "duplicate", "wwid"):
                 check(why, "identify_changed")
             check("rate_error", "identify_interlock", (0, 1, 2))
+            check("late", "identify_io_failed", (0, 1, 2), rc=4)
+            check("alert", "identify_interlock", (2, 1, 2))
             check("resync", "identify_interlock", (2, 1, 2))
             check("revoked", "identify_interlock", (1, 1, 2))
             check("swap", "identify_changed", (3, 1, 2))

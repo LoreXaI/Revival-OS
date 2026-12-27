@@ -6,8 +6,8 @@
 #include <assert.h>
 
 /* Never run a real storage helper from a broker test. */
-static const char identify_body[] = "{\"id\":\"fixture\",\"wake\":false}";
-static const char identify_reply[] = "{\"error\":\"standby\"}";
+static const char identify_body[] = "{\"disk\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"revision\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"wake\":false}";
+static const char identify_reply[] = "{\"error\":\"wake_confirmation_required\"}";
 
 int fixture_execve(const char *path, char *const argv[], char *const envp[])
 {
