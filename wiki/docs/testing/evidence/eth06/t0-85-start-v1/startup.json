@@ -1,0 +1,87 @@
+{
+  "boots": [
+    "RAM rescue",
+    "USB without SATA",
+    "USB with RAID1"
+  ],
+  "custody": {
+    "bytes": 15461253120,
+    "data_raid_copied": false,
+    "direct_reads": 2,
+    "external_reread": true,
+    "fsck": "p1 and p2 PASS",
+    "gpt_verified": true,
+    "receipt_sha256": "5627170b12f1b01c157f871917db62003ef2c65e49dc7ba8b0b028e79b3e4a76"
+  },
+  "fit_allowed": false,
+  "forward": {
+    "config_against_rc11": {
+      "adjacent_identical": 0,
+      "distinct_regions": 1,
+      "field_changes": {
+        "inode12_i_atime": 1,
+        "s_mnt_count": 1,
+        "s_mtime": 1,
+        "s_wtime": 1
+      },
+      "mount_increments": {
+        "28": 1
+      },
+      "offset_changes": {
+        "0x2588": 1,
+        "0x2589": 1,
+        "0x258a": 1,
+        "0x42c": 1,
+        "0x42d": 1,
+        "0x42e": 1,
+        "0x430": 1,
+        "0x431": 1,
+        "0x432": 1,
+        "0x434": 1
+      },
+      "pairs": 1,
+      "unclassified_bytes": 0,
+      "versus_rc11_bytes_changed": {
+        "10": 1
+      }
+    },
+    "direction": "forward",
+    "kernel_padding_B": 164924,
+    "kernel_sha256": "b09d179856270e6fe3f5a0f0f5a61a65ff49dc204ccf81ea6b94381294f7f59e",
+    "paired_readbacks_after": 2,
+    "paired_reads_before": 2,
+    "pre_vendor_image_available": false,
+    "protected_bytes_equal": true,
+    "qts_manifest_sha256": "72007c88e2130ad76b5893f8ff1c5e59af5d268355e472cb64de6d770486bc81",
+    "rootfs1_sha256": "dda59140802c4800e31607816ab747d0bf07b88217c3705b92b6e8a4c0566b46"
+  },
+  "observed": {
+    "dtb_property_delta_static": 8,
+    "edma_inactive_ports": 6,
+    "forced_shutdown": 0,
+    "ge0_Mbit_s": 1000,
+    "ge1_enumerated": true,
+    "md0": "idle, healthy, RW",
+    "readonly_exports": 4,
+    "sata_active_pins": [
+      15,
+      16
+    ]
+  },
+  "p1_sha256": {
+    "forward": "77be40441c22fdcd6b416915c8f51cd29660732c47473addc2ec12c51ded6eba",
+    "return": "a9cf1df48ca2af6a825d6978c428bae9782f5e3a16b74cbb183eabb4be098b21"
+  },
+  "physical": true,
+  "private_artifacts_sha256": {
+    "diagnostics": "ecb09136a1c20c3323de095d44ef4455f456436f3bc376c790ceb9dc9a1fff66",
+    "diagnostics_script": "00bb73f589eabec00c6a603a57c35326a56ed0981b7aa969c453f2a3e03192fd",
+    "raid": "830bcbc578b1c1480ca6df8afadf681bf0fa76dbcf8e4b2ff8a6f9e8cbb718b5",
+    "raid_script": "e97bd6bb1f48690c3b6a1c538e913bbc47fd2335cd33f1c2946475902b1d4816",
+    "rescue": "57317d42dccad93b80d9c0ec7f0f5b3738bf6453d4fbdf2c4e3329c5d4f2a942",
+    "usb": "3d0d7e61d9e7b1ba53b4f2fd81915f401ea5d2f0f5566aa70fdd18b557c3006a"
+  },
+  "return_verified": null,
+  "schema": "eth06-physical-startup-85-v1",
+  "scope": "boot and interface presence only"
+}

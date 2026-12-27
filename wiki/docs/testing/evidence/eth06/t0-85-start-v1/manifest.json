@@ -1,0 +1,23 @@
+{
+  "attachments": {
+    "history-replay.json": "aec0c2a3c6a681bef4bc898bae8a84f9b68e42429d74d8979333f9d7f0fb0881",
+    "startup.json": "e117a08e1b7ef59c4a27e02978bfbcbf27f9ebf55153c4ce1827a258ffdf66e9"
+  },
+  "campaign": "ETH-06 F2/F5, TS-419P+ 88F6282 Linux 6.12.119 P4 derived, physical startup only",
+  "code": "59a7bfc09f294c01ca8e9fe5491dc6e4bb401abf",
+  "fit_allowed": false,
+  "main": "606f54c9dd4b2cb9458042133d967add26201e87",
+  "reproduce": "From tools/kirkwood-sim/qk01 follow eth06/t0_85/README.md. Run modules physical and evidence separately on the private archives. Public regression tests use synthetic inputs only.",
+  "scope": {
+    "history-replay.json": "Historical physical F1 groups reused to check parsing, no new traffic. Whole bracket CPU ticks at 100 Hz and GE0 IRQ counts checked, no scoring or calibration.",
+    "startup.json": "Physical USB custody receipt and NOR window comparison, boot reports and interface presence. Byte offsets relative to mtd5. The mount count delta spans RC11 to QTS, not this vendor recovery alone. No RAID data backup. No return or performance result."
+  },
+  "sources": {
+    "historical": "F1 blocks 1 to 4, B and C both directions. Each group digest binds individual socket receipts.",
+    "offline_kit_manifest_sha256": "6ba90e518e6d471c52ab34fb8128a6b78b57138bd464c0004cd9bb53c5bccce3",
+    "private_qts_forward_manifest_sha256": "72007c88e2130ad76b5893f8ff1c5e59af5d268355e472cb64de6d770486bc81",
+    "private_usb_manifest_sha256": "86ec171be6f1067fde3309ed26989b40e895855e39137e888a986cb9514b627c"
+  },
+  "topic": "eth06",
+  "version": "t0-85-start-v1"
+}

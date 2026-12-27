@@ -1,6 +1,6 @@
 # Collaudi
 
-**ETH-T0** · [Recupero, stessa USB e ciclo delle sonde](eth06.md#quale-rischio-comporta-il-passaggio-a-qts) · [Bilancio dei 38 obiettivi](eth06-coverage.md#punto-di-controllo-sui-38-obiettivi)
+**ETH-T0** · [Avvio fisico con RAID1](eth06.md#che-cosa-e-stato-verificato-sul-nas-nel-turno-85) · [Recupero, stessa USB e ciclo delle sonde](eth06.md#quale-rischio-comporta-il-passaggio-a-qts) · [Bilancio dei 38 obiettivi](eth06-coverage.md#punto-di-controllo-sui-38-obiettivi)
 
 **Doppia Ethernet su H3** · [Misure TCP e CSV](eth06.md#misure-tcp-per-porta-e-direzione) · [Una o due porte a pari offerta](eth06.md#quanto-costa-distribuire-la-stessa-offerta-su-due-porte) · [Stato F0–F6](eth06-coverage.md#riesame-dei-35-obiettivi-prima-di-f6)
 

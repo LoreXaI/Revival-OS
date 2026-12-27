@@ -12,7 +12,7 @@ Le [sei coppie APP-v2](eth06.md#sei-coppie-app-v2-e-risoluzione-della-cpu-del-wo
 
 I [GET cumulativi in ARM926](eth06.md#get-cumulativi-smb-in-arm926) verificano la continuità del worker e del trasporto per stock e direct. Le otto sessioni e i 72 digest completano la prova funzionale in guest. F0.2 e il verdetto APP-v2 restano invariati.
 
-**F2 e F5, turno 85.** La [verifica del rischio di recupero e delle sonde](eth06.md#quale-rischio-comporta-il-passaggio-a-qts) aggiunge un replay della stessa USB e una lettura dei metadati storici. Restano aperti avvio fisico, perturbazione, misure e rientro. Il bilancio 84e conserva i suoi verdetti.
+**F2 e F5, turno 85.** La [verifica del rischio di recupero e delle sonde](eth06.md#quale-rischio-comporta-il-passaggio-a-qts) aggiunge un replay della stessa USB e una lettura dei metadati storici. L’[avvio fisico con RAID1](eth06.md#che-cosa-e-stato-verificato-sul-nas-nel-turno-85) conferma la presenza delle interfacce diagnostiche. Restano aperti perturbazione, misure e rientro. Il bilancio 84e conserva i suoi verdetti.
 
 ## Punto di controllo sui 38 obiettivi
 

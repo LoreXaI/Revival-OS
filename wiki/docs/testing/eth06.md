@@ -8,9 +8,28 @@
 
 [Cronologia fino a 84e](evidence/eth06/mixed84-v1/review-84e.csv) · [Registro precedente 84b](evidence/eth06/turn84-v1/review-84.csv)
 
+## Che cosa è stato verificato sul NAS nel turno 85?
+
+**Il TS-419P+ ha avviato il kernel diagnostico ETH-T0 con la P4 derivata e il RAID1.** Al controllo del 27 dicembre 2026 il volume era in lettura e scrittura, i due membri in sync, la protezione aggiornata e i servizi previsti attivi. L'esperimento lascia invariati i parametri prestazionali del driver. Questa tappa copre l'avvio. Restano da qualificare la perturbazione, le misure F2 e F5 e il ritorno fisico a H3/P4.
+
+[Avvio e componenti](evidence/eth06/t0-85-start-v1/startup.json) · [Replay del lettore F1](evidence/eth06/t0-85-start-v1/history-replay.json) · [Provenienza e limiti](evidence/eth06/t0-85-start-v1/manifest.json) · [Impronte](evidence/eth06/t0-85-start-v1/SHA256SUMS.txt)
+
+| Passaggio fisico | Evidenza | Limite |
+|---|---|---|
+| Custodia P4 a NAS spento | Due letture dirette della stessa USB e rilettura della copia esterna concordano su 15.461.253.120 B. GPT, p1 e p2 verificate | La copia copre la chiavetta. In questo turno l'operatore ha scelto di procedere senza copia dei dati RAID |
+| QTS con USB e vassoi fuori | Le due letture iniziali concordano. Rispetto a RC11 cambiano i dieci byte di metadati [già identificati](#i-dieci-byte-di-differenza) | Manca una fotografia immediatamente precedente al passaggio vendor. Lo scarto rispetto a RC11 comprende più sessioni |
+| Installazione diagnostica | Due riletture finali concordi. Corrispondono kernel con DTB, riempimento e RootFS1. Restano identici alla lettura iniziale U-Boot, ambiente, configurazione, ultimo blocco del kernel e RootFS2 | Confronto entro la stessa sessione QTS |
+| Soccorso RAM e avvio con la sola USB | Identità kernel verificata, GE0 e termica disponibili. Root p1 in sola lettura, p2 associata, GE0 a 1 Gbit/s, GE1 enumerata | La verifica del volume dati proviene dal successivo avvio con vassoi, reinseriti a macchina spenta |
+| Avvio con RAID1 | MD inattivo e integro, ext4 con `forced_shutdown=0`. Due gruppi SATA-01B sui pin 15 e 16 e riferimenti del controller verificati nell'albero attivo | Il valore zero attesta lo stato osservato. Nessun arresto del filesystem è stato provocato |
+| Interfacce di misura | Parametri T0 e F2.5 presenti. Quattro esportatori in sola lettura. Diagnostica EDMA inattiva sulle quattro porte PCIe e due integrate | Presenza e stato iniziale. Nessuna misura di attesa EDMA o di efficacia delle sonde |
+
+Il [lettore del turno 85](https://github.com/LoreXaI/Revival-OS/tree/59a7bfc09f294c01ca8e9fe5491dc6e4bb401abf/tools/kirkwood-sim/qk01/eth06/t0_85) ha ritrovato gli stessi tick CPU e conteggi IRQ in 16 gruppi F1 storici con 24 flussi. La coppia condivide il bordo CPU. Gli otto gruppi RX consentono il controllo di compatibilità con il contatore softnet. Il rapporto IPv4 richiede finestre proprie. Questi dati di sviluppo rimangono esclusi dalla [validazione F5](#quali-previsioni-puo-verificare-eth-t0).
+
+Per il rientro conservare la [coppia H3/P4 e le verifiche di recupero](#quale-rischio-comporta-il-passaggio-a-qts). Il ripristino della sola p1 lascerebbe in NOR il kernel diagnostico. Richiedere le riletture della nuova sessione, poi un controllo indipendente di avvio, volumi, servizi, protezioni e rimozione delle risorse temporanee. SD1 resta una prova distinta.
+
 ## Quale rischio comporta il passaggio a QTS?
 
-**Il turno 85 si può preparare con una sola USB.** Per il TS-419P+ H3 con P4 derivata, il recupero su una chiavetta simulata ha ricostruito la GPT e le due partizioni byte per byte. Prima di cambiare firmware servono la copia integrale corrente verificata su un supporto esterno, la custodia separata dei dati e della configurazione e il mezzo di recupero disponibile. Questa scheda riguarda esclusivamente la preparazione. Il costo delle sonde, il caricamento effettivo dei componenti diagnostici e il ritorno operativo restano da misurare sul banco.
+**Il turno 85 si può preparare con una sola USB.** Per il TS-419P+ H3 con P4 derivata, il recupero su una chiavetta simulata ha ricostruito la GPT e le due partizioni byte per byte. Prima di cambiare firmware servono la copia integrale corrente verificata su un supporto esterno, la custodia separata dei dati e della configurazione e il mezzo di recupero disponibile. Le prove qui sotto riguardano la preparazione offline. Per il riscontro sul NAS vedere l’[avvio fisico](#che-cosa-e-stato-verificato-sul-nas-nel-turno-85).
 
 [Regione NAS Config](evidence/eth06/t0-85-prep-v1/history.json) · [Avvio e layout](evidence/eth06/t0-85-prep-v1/boot.json) · [Kit e rientro simulato](evidence/eth06/t0-85-prep-v1/kit.json) · [Ciclo ARM926](evidence/eth06/t0-85-prep-v1/cycle.json) · [Provenienza e riproduzione](evidence/eth06/t0-85-prep-v1/manifest.json) · [Impronte](evidence/eth06/t0-85-prep-v1/SHA256SUMS.txt)
 
